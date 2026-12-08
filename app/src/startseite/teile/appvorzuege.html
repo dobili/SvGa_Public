@@ -1,0 +1,23 @@
+<!--
+  Baustein „Vorzüge der App“ für die Buchseiten (deutsch unter /, englisch unter /en/, Wunsch des
+  Autors 8.12.2026: „auf der Buchwebsite dürfen auch gerne die Vorzüge der App beschrieben werden
+  inklusive Bilder, und dazu gehört natürlich auch das Spiel“). Die Bilderreihen setzt der Bau aus
+  den Werbebildern ein (src/startseite/werbebilder.ts); ohne Fotos fallen sie weg.
+-->
+<section class="karte" aria-labelledby="vorzuege-app" data-testid="vorzuege-app">
+  <h2 id="vorzuege-app" class="karte-titel">{{webseite.app.titel}}</h2>
+  <ul class="vorzuege">
+    <li>{{webseite.app.punkt1}}</li>
+    <li>{{webseite.app.punkt2}}</li>
+    <li>{{webseite.app.punkt3}}</li>
+    <li>{{webseite.app.punkt4}}</li>
+    <li>{{webseite.app.punkt5}}</li>
+  </ul>
+  <!-- bilder: app -->
+</section>
+<section class="karte" aria-labelledby="vorzuege-spiel" data-testid="vorzuege-spiel">
+  <h2 id="vorzuege-spiel" class="karte-titel">{{webseite.spiel.titel}}</h2>
+  <p>{{webseite.spiel.text1}}</p>
+  <p>{{webseite.spiel.text2}}</p>
+  <!-- bilder: spiel -->
+</section>

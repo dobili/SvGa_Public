@@ -21,6 +21,7 @@ const APP = resolve(__dirname, "../..");
 /** Die HTML-Seiten außerhalb von src/ mit „{{schluessel}}“ (Startseite, Installation, Recht). */
 const SEITEN = [
   "index.html",
+  "en/index.html",
   "app/index.html",
   "installieren/index.html",
   "admin/index.html",

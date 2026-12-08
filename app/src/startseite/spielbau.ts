@@ -2,9 +2,9 @@
  * Die Seiten im Bau der eigenen Spielseite Chessfare (APP_FASSUNG=spiel, Wunsch des Autors
  * 3.12.2026, docs/spiel/CHESSFARE_WEB.md).
  *
- * Rolle im Gesamtbild: Die Spielseite entsteht aus derselben Codebasis wie die Buch-App. Nur zwei
- * HTML-Seiten unterscheiden sich: Unter / steht statt der Startseite des Buches die schlichte
- * Seite src/startseite/chessfare.html, und die Einstiegsseite der App unter /app/ heißt
+ * Rolle im Gesamtbild: Die Spielseite entsteht aus derselben Codebasis wie die Buch-App. Nur drei
+ * HTML-Seiten unterscheiden sich: Unter / und /en/ steht statt der Startseite des Buches die
+ * Seite src/startseite/chessfare.html (chessfare.com, deutsch und englisch), und die Einstiegsseite der App unter /app/ heißt
  * „Chessfare“ und trägt dessen Symbol (Titel im Tab, Name und Symbol auf dem iPhone-Home-Bildschirm,
  * die nicht aus dem Manifest kommen). vite.config.ts wendet das als Plugin „spielseiten“ an,
  * bevor die Texte aus de.json eingesetzt werden.
@@ -16,6 +16,8 @@ import { SPIELNAME } from "../pwa/manifest";
 /** Pfade der Seiten, wie Vite sie beim Bauen nennt. */
 export const STARTSEITE_PFAD = "/index.html";
 export const APPSEITE_PFAD = "/app/index.html";
+/** Englische Startseite (seit 8.12.2026): im Buchbau die Buchseite, im Spielbau die Spielseite. */
+export const ENGLISCHE_STARTSEITE_PFAD = "/en/index.html";
 
 /** Apple-Symbol und Seitensymbol der Spielseite (Chessfare-Monogramm „holz weich“). */
 const APPLE_SYMBOL = "/symbole/chessfare-apple-touch-icon.png";
@@ -75,7 +77,8 @@ export function alsSpielAppseite(html: string): string {
  * Eingaben: Standardfassung des Baus, Pfad der Seite (wie Vite ihn nennt), ihr HTML und eine
  * Funktion, die die Vorlage der Spielseite liest (nur bei Bedarf).
  * Ausgabe: das HTML, das Vite weiterverarbeitet.
- * Beispiel: („spiel“, „/index.html“, Startseite des Buches) → Inhalt von chessfare.html.
+ * Beispiel: („spiel“, „/index.html“, Startseite des Buches) → Inhalt von chessfare.html; ebenso
+ * „/en/index.html“, dort mit den englischen Texten (texteInHtml nimmt für /en/ en.json).
  * Sonderfälle: Außer im Spielbau bleibt jede Seite unverändert; Impressum, Datenschutz und alle
  * übrigen Seiten bleiben es auch dort.
  */
@@ -86,7 +89,7 @@ export function seiteImBau(
   liesSpielstartseite: () => string,
 ): string {
   if (fassung !== "spiel") return html;
-  if (pfad === STARTSEITE_PFAD) return liesSpielstartseite();
+  if (pfad === STARTSEITE_PFAD || pfad === ENGLISCHE_STARTSEITE_PFAD) return liesSpielstartseite();
   if (pfad === APPSEITE_PFAD) return alsSpielAppseite(html);
   return html;
 }

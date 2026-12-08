@@ -3,11 +3,18 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { alsSpielAppseite, APPSEITE_PFAD, seiteImBau, STARTSEITE_PFAD } from "./spielbau";
+import {
+  alsSpielAppseite,
+  APPSEITE_PFAD,
+  ENGLISCHE_STARTSEITE_PFAD,
+  seiteImBau,
+  STARTSEITE_PFAD,
+} from "./spielbau";
 
 const lies = (pfad: string) => readFileSync(new URL(pfad, import.meta.url), "utf8");
 const APPSEITE = lies("../../app/index.html");
 const SPIELSTARTSEITE = lies("./chessfare.html");
+const DOWNLOADTEIL = lies("./teile/chessfaredownload.html");
 const OEFFENTLICH = fileURLToPath(new URL("../../public", import.meta.url));
 
 describe("alsSpielAppseite", () => {
@@ -43,14 +50,30 @@ describe("seiteImBau", () => {
     expect(seiteImBau("buch", APPSEITE_PFAD, APPSEITE, vorlage)).toBe(APPSEITE);
   });
 
-  it("zeigt im Spielbau unter / die Spielseite mit Spielen, Impressum und Datenschutz", () => {
+  it("zeigt im Spielbau unter / und /en/ die Spielseite mit Impressum und Datenschutz", () => {
     const wurzel = seiteImBau("spiel", STARTSEITE_PFAD, "<buch/>", vorlage);
     expect(wurzel).toBe(SPIELSTARTSEITE);
-    for (const ziel of ['href="/app/"', 'href="/impressum/"', 'href="/datenschutz/"']) {
+    expect(seiteImBau("spiel", ENGLISCHE_STARTSEITE_PFAD, "<buch/>", vorlage)).toBe(
+      SPIELSTARTSEITE,
+    );
+    for (const ziel of ['href="/impressum/"', 'href="/datenschutz/"']) {
       expect(wurzel).toContain(ziel);
     }
     // Keine Buchseiten derselben Adresse (Training, Installation, Messplan).
     expect(wurzel).not.toMatch(/href="\/(training|installieren|messplan)/);
+  });
+
+  it("wirbt für das Buch, verweist aber nicht auf die Buchseite (Wunsch des Autors, 8.12.2026)", () => {
+    expect(SPIELSTARTSEITE).toContain("<!-- teil: buchkauf -->");
+    expect(SPIELSTARTSEITE).not.toContain("schach-von-grund-auf.com");
+    expect(SPIELSTARTSEITE).not.toContain("chess-from-the-ground-up.com");
+  });
+
+  it("hat Spielen im Browser nur im entfernbaren Bereich ganz unten", () => {
+    expect(SPIELSTARTSEITE).not.toContain('href="/app/"');
+    expect(DOWNLOADTEIL).toContain('href="/app/"');
+    const main = SPIELSTARTSEITE.slice(0, SPIELSTARTSEITE.indexOf("</main>"));
+    expect(main.trimEnd().endsWith("<!-- teil: chessfaredownload -->")).toBe(true);
   });
 
   it("lässt im Spielbau Impressum und Datenschutz, wie sie sind", () => {

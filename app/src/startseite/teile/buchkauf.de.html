@@ -1,0 +1,22 @@
+<!--
+  Baustein „Buchkauf“ (deutsch): wo es das Buch gibt. Steht auf der Buchseite (/) und auf der
+  Spielseite Chessfare (/), dort ausdrücklich ohne Link auf die Buchseite (Wunsch des Autors,
+  8.12.2026: Wer Chessfare sucht, soll das Spiel später bei Google Play kaufen, statt auf der
+  Buchseite die kostenlose App zu finden). Englisch: buchkauf.en.html.
+-->
+<section class="karte" aria-labelledby="shops-titel" data-testid="shops">
+  <h2 id="shops-titel" class="karte-titel">{{startseite.shops.titel}}</h2>
+  <ul class="shops">
+    <li>
+      <a class="shop" href="https://www.thalia.de/shop/home/artikeldetails/A1082446964"
+        >{{startseite.shops.thalia}}</a
+      >
+    </li>
+    <li>
+      <a class="shop" href="https://www.amazon.de/Schach-von-Grund-auf-strategischen/dp/3982471583/"
+        >{{startseite.shops.amazon}}</a
+      >
+    </li>
+  </ul>
+  <p class="hinweis">{{startseite.shops.buchhandel}} <span class="isbn">978-3-9824715-8-7</span></p>
+</section>

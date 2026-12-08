@@ -316,3 +316,33 @@ Schluss: eine zweite Bau-Einstellung für den Zweig beta im Dashboard. Rückfrag
   Pia „Wenn der Weg frei ist, greift sie an. Bumm. Gegen starke Leute ist er selten frei.“, Leyla
   „Taktik sehe ich schnell … zack, wenn eine da ist.“ (de und en); Grenzen nach beiden Messungen
   (Pia 0,5, Leyla 0,25), beide erfüllt.
+
+## Spieltest Punkt 4: Spaß-Bots und Clubchefs, mit Messlauf (Auftrag des Hauptchats, 18 Uhr)
+
+Messlauf: `ansagen.messung.ts` mit neuem `ANSAGE_ZUSATZ` (Gegner ohne Ansage) und neuem Merkmal
+`figurEingestellt` (Figur ab Leichtfigur ohne Rückschlag verloren, erste 40 Halbzüge, Test in
+`ansagemerkmale.test.ts`). „Vorher“ ist der Spieltest-Stand 0.3.159 (52d6b440) in einem eigenen
+Arbeitsbaum, „nachher“ der aktuelle Stand; Lesestärke 800.
+
+| Gegner | König früh vorher → nachher | Figur eingestellt vorher → nachher (30 Partien) |
+| --- | --- | --- |
+| Kiki, Onkel Otto, Tante Hilde, Bodo (10 Partien je) | 0,2 · 0,2 · 0,4 · 0,1 → 0,2 · 0,2 · 0,0 · 0,0 | – |
+| Dr. Lin | 0,07 → 0,10 | 0,20 → 0,30 |
+| Miss Odile | 0,17 → 0,13 | 0,27 → 0,20 |
+| Ward | 0,07 → 0,07 | 0,27 → 0,20 |
+| Victor im Finale (+700) | 0,07 → 0,03 | 0,23 → 0,23 |
+| Victor im Finale (+900, neu) | – | 0,23 → **0,13** |
+
+- **Spaß-Bots:** Die Zufallszüge sind seit 0.3.161 gewichtet; Königszüge ohne Not unter den
+  Zufallszügen fielen von gut 5 % auf unter 1 % (Test über 10 000 Züge). In ganzen Partien sinkt der
+  Anteil mit frühem Königszug von 0,23 auf 0,10 im Mittel; was bleibt, kommt aus ihren normalen
+  Zügen auf Stufe 3 bis 6.
+- **Fehlergewichte wirken kaum:** Die halben Gewichte für `figurHaengen` und `drohungIgnoriert`
+  (Ward, Victor, jetzt auch Lin und Odile) ändern den Anteil eingestellter Figuren nicht messbar
+  (Unterschiede im Rauschen von 30 Partien, ±0,08). Bei Victor (menschlich, Maia) greifen sie
+  vermutlich gar nicht. Die Gewichte bleiben als Beschreibung des Profils, die Aussagen in N3409 und
+  N3410 („lässt seltener hängen“) sind damit nicht belegt (Korrektur N3411).
+- **Victor im Finale ernst (geändert):** Der wirksame Hebel ist die Stärke: Abstand zum Leser
+  +900 statt +700. Eingestellte Figuren 0,23 → 0,13. Das Finale wird damit schwerer; es ist die
+  letzte Partie, und Victor soll ernst spielen (Auftrag). Ward, Lin und Odile bleiben bei ihrer
+  Stärke.

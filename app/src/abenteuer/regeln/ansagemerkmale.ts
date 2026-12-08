@@ -44,6 +44,11 @@ export interface Partiemerkmale {
   readonly damentausch: boolean;
   /** Die Dame des Gegners ging verloren, ohne dass gleich danach die andere fiel. */
   readonly dameVerloren: boolean;
+  /**
+   * Der Gegner verlor eine Figur (ab Leichtfigur), ohne im Halbzug davor oder danach eine
+   * mindestens gleich wertvolle zu schlagen (Einsteller; Schlussrunde 8.12.2026, Clubchefs).
+   */
+  readonly figurEingestellt: boolean;
   /** Ein Königszug ohne Rochade, ohne Schach davor, bis KOENIG_FRUEH_BIS. */
   readonly koenigFrueh: boolean;
   /** Der Gegner hat rochiert (Ansage „Mein König bleibt in der Mitte“). */
@@ -126,6 +131,25 @@ function gleicherAbtausch(z: readonly Halbzug[], i: number): boolean {
   return Math.abs(FIGURENWERT[erster.geschlagen] - FIGURENWERT[zweiter.geschlagen]) <= GLEICH;
 }
 
+/** Wert ab dem eine verlorene Figur als eingestellt zählt (Leichtfigur, Kapitel 1). */
+const FIGUR_AB = 3;
+
+/**
+ * Verliert der Gegner eine Figur ab Leichtfigur, ohne im Halbzug davor oder danach mindestens
+ * gleich viel zu schlagen? Beispiel: 6. Lg5? h6 7. … Lxf6 fällt nicht darunter (Tausch), Lg5 hxg5
+ * ohne Rückschlag schon.
+ */
+function figurverlust(z: readonly Halbzug[], gegner: Color): boolean {
+  return z.some((h, i) => {
+    if (h.farbe === gegner || !h.geschlagen) return false;
+    const wert = FIGURENWERT[h.geschlagen];
+    if (wert < FIGUR_AB) return false;
+    const ausgleich = (x: Halbzug | undefined) =>
+      x?.farbe === gegner && x.geschlagen !== null && FIGURENWERT[x.geschlagen] >= wert;
+    return !ausgleich(z[i - 1]) && !ausgleich(z[i + 1]);
+  });
+}
+
 /** Fällt die Dame des Gegners, ohne dass im Halbzug davor oder danach die andere fällt? */
 function damenverlust(z: readonly Halbzug[], gegner: Color): boolean {
   return z.some((h, i) => {
@@ -181,6 +205,7 @@ export function partiemerkmale(
     damentauschSelbst: damentauschVon(z, gegner),
     damentausch: damentauschVon(z, gegner) || damentauschVon(z, andere),
     dameVerloren: damenverlust(z, gegner),
+    figurEingestellt: figurverlust(z, gegner),
     koenigFrueh: fruehKoenig,
     rochiert: eigene.some((h) => h.rochade),
     gabeln: eigene.filter(istGabel).length,

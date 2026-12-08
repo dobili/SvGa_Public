@@ -1060,7 +1060,9 @@
       },
       "gewichte": {
         "koenigPassiv": 1.5,
-        "taktikUebersehen": 0.8
+        "taktikUebersehen": 0.8,
+        "figurHaengen": 0.5,
+        "drohungIgnoriert": 0.5
       },
       "stil": "positionsspieler",
       "eroeffnung": {
@@ -1098,7 +1100,9 @@
       },
       "gewichte": {
         "koenigsschild": 1.6,
-        "tempoverlust": 1.2
+        "tempoverlust": 1.2,
+        "figurHaengen": 0.5,
+        "drohungIgnoriert": 0.5
       },
       "stil": "positionsspieler",
       "eroeffnung": {
@@ -1610,13 +1614,13 @@
       "portraet": "portraets/victor.svg",
       "staerke": {
         "art": "eingang",
-        "versatz": 700
+        "versatz": 900
       },
       "menschlich": true,
       "gewichte": {
         "ungenau": 0.6,
-        "figurHaengen": 0.5,
-        "drohungIgnoriert": 0.5
+        "figurHaengen": 0.25,
+        "drohungIgnoriert": 0.25
       },
       "stil": "positionsspieler",
       "eroeffnung": {

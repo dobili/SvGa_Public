@@ -281,6 +281,7 @@ function merkmalszeile(gegner: string, partien: readonly Ansagepartie[]): string
     (partien.filter(f).length / Math.max(1, partien.length)).toFixed(2);
   return (
     `MERKMALE ${gegner}: Dame verloren ${anteil((p) => p.merkmale.dameVerloren)}, ` +
+    `Figur eingestellt ${anteil((p) => p.merkmale.figurEingestellt)}, ` +
     `König früh ${anteil((p) => p.merkmale.koenigFrueh)}, Partien ${partien.length}`
   );
 }

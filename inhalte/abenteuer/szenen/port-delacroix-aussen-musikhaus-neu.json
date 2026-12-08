@@ -1322,9 +1322,9 @@
     {
       "name": "pelikane",
       "typ": "tier",
-      "feld": [55, 20],
+      "feld": [55, 23],
       "eigenschaften": {
-        "von": "55,19",
+        "von": "55,22",
         "bis": "55,24",
         "verhalten": "sitzen"
       }

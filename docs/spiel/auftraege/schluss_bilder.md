@@ -163,3 +163,28 @@ Herbst-Montage): `orte.json` `jahreszeit_zustaende` für `mapleFalls.aussen` und
   (`jahreszeitfarben.test.ts`, `test_abenteuer_winter.py`); im Herbst bleiben Blumen und Pfützen.
 - `jahreszeit.py`: Herbst nur in Maple Falls, Schnee neben Herbst ist ein Sprung, Stand „Epilog im Herbst“;
   0 Befunde. `jahreszeit_wetter.py` braucht nichts (Herbst ändert das Wetter nicht).
+
+## Runde 7: Bündel Akt 2 bis 4 auf Bildfunde (8.12.2026 abends, Auftrag des Hauptchats)
+
+Durchgesehen: `akt2-` bis `akt4-buendel.md` mit den Einzelfunden (Kennung B7 Verdeckung, X2 Text gegen Bild).
+Ein Bündel für Akt 1 und das Nachspiel liegt nicht vor; aus den Akt-1-Fotos kam der Fund im Gras.
+
+| Szene | Fund | Lösung |
+| --- | --- | --- |
+| Akt 1, Landstraße | Fund „Formular“ unter dem Flohmarktschild, Held steht im Schild (Text: „im Gras unter einem Busch“) | Auslöser von [97,13] nach [99,13] in allen vier Fassungen |
+| Akt 3, 200–204, 305–308, 355 | Pelikan sitzt vor Elias (55,17) am Kai von Port Delacroix | Sitzplatz der Pelikane drei Felder weiter südlich (55,22 bis 55,24), beide Fassungen |
+| Akt 3, 313, 366 | Held steht im Fachwerk der Canyonbrücke | Fund „Nieten“ vom Brückenträger [52,19] an den Fuß des Pfeilers mit der Platte 1879 [52,21]; der Text nennt die Platte am Pfeiler |
+| Akt 3, 189 | Held hinter dem Gebäckwagen, nur die Haare sichtbar | Sperre des Wagens deckt den ganzen Kasten (zwei Reihen mehr); hinter den Wagen kommt man nicht mehr |
+| Akt 3, 283, 296, 347 | Held hinter dem geparkten Auto vor dem Motel, Liegestuhl und Tisch fehlen (Text) | Fassung „meisterschaft“: Auto drei Felder nach rechts, Liegestuhl und Tisch wie in der Grundfassung, Katze daneben |
+| Akt 4, 174 | Held am Viehgatter hinter der Straßenlaterne | Laterne drei Felder nach links (53,23), beide Fassungen |
+
+Schon behoben (kein Handgriff nötig): Wegweiser „Capital Arena“ (Runde 6), Bus in Ghost Town steht an der
+Haltestelle, Erik steht in Cedar Creek nicht mehr unter einer Laterne, Drachenfest hat 18 Bretter auf sechs
+Bierbänken und zwei Drachenbretter (ab `wardBleibGesehen`).
+
+Für den Hauptchat (Logik, Ansprechen, Text): Held und Begleiter hinter der Theke bei Mr. Okoro (287, 335),
+bei Darlene (170) und am Ticketschalter (370–375): Die App sucht für das Ansprechen ein Nachbarfeld der
+Figur und findet es auf der Verkäuferseite. Abhilfe in der Ansprechlogik (über die Theke ansprechen) oder ein
+Auslöser vor der Theke. Linse am Leuchtturm (228): Draußen steht ein Rettungsring, die Linse liegt im
+Wärterhaus; Abes Zeile draußen erzählt das Wärterhaus. Feldbelegung (Juno, Mama, Pruitt, Abe, Ward, Dash,
+Rosie) gehört zu `feldbelegung.py`, ebenso Mama im Busch am Fernrohr (Akt 4, 116–119, Begleiterplatz 12,8).

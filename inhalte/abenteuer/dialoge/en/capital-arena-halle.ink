@@ -143,7 +143,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
     The tournament has been played. The board stays up until tomorrow. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
 - else:
-    {vorDemFinaleGesehen:You play the final on the stage. {rivale} is already sitting in the circle of light.|You play the final on the stage. {rivale} is waiting in the corridor.} #sprecher:turnierleiterin #stimmung:neutral
+    {vorDemFinaleGesehen:You play the final on the stage. {rivale} is already sitting in the circle of light.|You play the final on the stage. {rivale} is waiting back by the vending machine.} #sprecher:turnierleiterin #stimmung:neutral
     -> END
 }
 
@@ -286,7 +286,7 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 {angesprochen:The tournament director comes over to you. Behind her, your name is on the board, right at the top.|The tournament director writes your name on the board, right at the top.} #sprecher:erzaehler
 {punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt
 You stand up. Your legs are made of cotton wool. #sprecher:erzaehler
-Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich
+Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
 At table two a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler
 His hair falls over his ears. #sprecher:erzaehler
@@ -482,7 +482,7 @@ And not even that one alone. #sprecher:ambrose #stimmung:lacht
 // Wohin danach (Wunsch des Autors, 19.11.2026): Victor wartet im Gang hinter der Halle
 // (vor_dem_finale); wer schon dort ist, hört den Satz nicht.
 === halbfinale_zum_gang ===
-{not vorDemFinaleGesehen: The tournament director announces the final. {rivale} is waiting in the corridor behind the hall. #sprecher:erzaehler}
+{not vorDemFinaleGesehen: The tournament director announces the final. {rivale} is waiting back by the vending machine. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Victor: vor dem Finale und Finale
@@ -506,9 +506,9 @@ And not even that one alone. #sprecher:ambrose #stimmung:lacht
 // Roman Kapitel 64: der Gang hinter der Halle, drei Gespräche nacheinander (Hales, Mama, Ambrose).
 {not halbfinaleDanachGesehen: -> halbfinale_danach}
 ~ vorDemFinaleGesehen = true
-Behind the hall is a long, bare corridor with neon light and a vending machine. #sprecher:erzaehler #musik:aus #geraeusch:gang
-You sit on the floor and wait for your hands to stop shaking. #sprecher:erzaehler
-At the other end stand Graham Hale and {rivale}. The corridor carries every word. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
+At the back of the hall, by the vending machine, it is quiet. The neon light hums. #sprecher:erzaehler #musik:aus #geraeusch:gang
+You lean against the wall and wait for your hands to stop shaking. #sprecher:erzaehler
+A few steps away stand Graham Hale and {rivale}. You can hear every word. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
 Graham isn't holding a phone. #sprecher:erzaehler
 For eight years I recalculated every game. I'm not a player. #sprecher:grahamHale #stimmung:nachdenklich
 I'm an engineer. I can measure. #sprecher:grahamHale #stimmung:nachdenklich
@@ -527,7 +527,7 @@ Try it. It feels lighter. #sprecher:victor #stimmung:laechelt
 -> vor_dem_finale_mama
 
 === vor_dem_finale_mama ===
-Mom comes down the corridor and sits next to you on the floor. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
+Mom comes over and leans against the wall next to you. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
 I had a final like this once too. For twenty-six years I thought the most important thing about it was losing. #sprecher:mutter #stimmung:nachdenklich
 I looked at the score sheet again. Not move thirty-three. #sprecher:mutter #stimmung:laechelt
 The other thirty-two. They were really good. #sprecher:mutter #stimmung:laechelt
@@ -562,7 +562,7 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
 }
 No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
 + [“I'm ready.”]
-    The hand you shake is dry and warm. #sprecher:erzaehler
+    The hand you shake is dry and warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")
     -> END
 + [“In a moment.”]
@@ -789,7 +789,7 @@ A long banner hangs above the stands: “State Championship”. At one corner th
 {ausgangCapitalArenaHalbfinale == "sieg" and not halbfinaleDanachGesehen: -> halbfinale_danach}
 {ausgangCapitalArenaHalbfinale:
 - "sieg": Semifinal won. You play the final on the stage. #sprecher:turnierleiterin #stimmung:laechelt
-{rivale} is waiting in the corridor. #sprecher:turnierleiterin #stimmung:laechelt
+{rivale} is waiting back by the vending machine. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Semifinal drawn. That isn't enough for the final. #sprecher:turnierleiterin #stimmung:neutral
 - else: The semifinal is lost. #sprecher:turnierleiterin #stimmung:neutral
 }

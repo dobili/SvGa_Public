@@ -9842,3 +9842,25 @@ Das Bild (Dutt, Brille, grünes T-Shirt) zeigt eine Frau, der Text sagte „jung
 bleiben (`erik`, `alt-erik`, `botErik`, `geschwisterMaraErik`), geändert sind Anzeigename,
 Pronomen und Beschreibung in App und Abenteuer (de und en). Mara ist die ältere Schwester von
 Erika.
+
+## Schlussrunde Akt 3 und 4: Uhr, Licht, Geist, Partieende (8.12.2026, Helfer schluss/logik-akt34)
+
+Grundlage: alle Spieltestfunde P6 Akt 3 und 4, am heutigen Stand nachgesehen; Laufliste in
+`docs/spiel/auftraege/schluss_logik_akt34.md`.
+
+- **Partien kosten Spielzeit** (Empfehlung umgesetzt, N3200): Nach jeder zu Ende gespielten
+  Partie rückt die Spieluhr um eine Minute je Zug vor, 10 bis 60 Minuten (`spieluhrNachPartie`,
+  regeln/rueckweg.ts). Die Uhr läuft in der Partie weiterhin nicht mit.
+- **Winterlicht:** Vom Kauf des Werks (`kaufGesehen`) bis zum Aufbruch zum Highway
+  (`highwayAufbruchGesehen`) dunkelt es abends 2 Stunden früher und wird morgens 1 Stunde später
+  hell, im ganzen Land (oberwelt/uhrtoenung.ts `WINTERLICHT`, tageslicht.ts `lichtminute`).
+  Tagesabläufe und Texte bleiben an der Uhr.
+- **`#geist:NAME`:** Ambrose erscheint als Geist auch in Erzählzeilen, die ihn als anwesend
+  beschreiben, nicht nur, wenn er spricht (oberwelt/useBuehne.ts).
+- **Art des Partieendes als Dialogvariable** `endeX` („matt“, „aufgabe“, „zeit“, …): Nachsätze
+  sagen „Matt“ nur nach einem Matt (regeln/dialogvariablen.ts).
+- **Zugerraten im Halbfinale** setzt zusätzlich `zugerratenVorne` (Held hat mindestens 3
+  Bauerneinheiten mehr); der Text erzählt dann keine Not, Ambrose beim Abschied ebenso.
+- **Prüfung `sichtbarkeit`:** Dialoge an Übergängen mit `nachher` werden auf der Zielkarte geprüft.
+- **Meldungen:** Dieselbe Meldung direkt hintereinander erscheint nur einmal.
+- **Steckbrief:** Eröffnungsnamen mit deutscher Familie (wie theorienamen.ts, Entscheidung R12).

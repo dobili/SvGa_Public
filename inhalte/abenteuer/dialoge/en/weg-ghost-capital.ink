@@ -215,7 +215,7 @@ The path leads back south, to Ghost Town. #sprecher:erzaehler
 - weltschachtagBegonnen: -> weltschachtag_angebot
 }
 ~ weltschachtagBegonnen = true
-On the shore stands a stage with two flags, black and white. In front of it a long table with five boards, and at each one sits someone you know. #sprecher:erzaehler
+On the shore stands a stage with two flags, black and white. In front of it a long table with five boards. The opponents wait in the shade of the stage and sit down as soon as you begin; you know every one of them. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren, lighthouse keeper. Today I'm also the arbiter. #sprecher:abe #stimmung:laechelt

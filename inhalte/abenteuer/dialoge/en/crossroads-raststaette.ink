@@ -149,9 +149,8 @@ Will you help me? #sprecher:nova #stimmung:nachdenklich
 - She nods and pulls the hot chocolate toward her. #sprecher:erzaehler
 I'm scared. Not of them. #sprecher:nova #stimmung:bitter
 Of what I am when it's not in my ear anymore. Maybe I'm bad. #sprecher:nova #stimmung:bitter
-* [“Seventy-four percent.”]
-- “I've seen your training games. You're better than me.” #sprecher:erzaehler
-“In training you never had it. Those were yours.” #sprecher:erzaehler #pause
+* [“Seventy-four percent. I've seen your training games.”]
+- You explain it to her: in training, without the device, she played better than you. Those moves were her own. #sprecher:erzaehler #pause
 She stares at you. Then something crosses her face. #sprecher:erzaehler #bild:nova_laechelt
 Not a podium smile. It takes longer, and it doesn't switch off again. #sprecher:erzaehler
 -> kaffeehaus_pruefen

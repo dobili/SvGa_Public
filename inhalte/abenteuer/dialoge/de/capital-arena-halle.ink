@@ -143,7 +143,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
     Das Turnier ist gespielt. Die Tafel bleibt bis morgen hängen. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
 - else:
-    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} sitzt schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet im Gang.} #sprecher:turnierleiterin #stimmung:neutral
+    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} sitzt schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet hinten beim Getränkeautomaten.} #sprecher:turnierleiterin #stimmung:neutral
     -> END
 }
 
@@ -286,7 +286,7 @@ Das ist im Turnier am schwersten. Sich erinnern, wenn alle laut sind. #sprecher:
 {angesprochen:Die Turnierleiterin kommt zu dir. Hinter ihr steht dein Name an der Tafel, ganz oben.|Die Turnierleiterin schreibt deinen Namen an die Tafel, ganz oben.} #sprecher:erzaehler
 {punktetext()} von 4 Punkten. Du stehst im Halbfinale. Gratuliere. #sprecher:turnierleiterin #stimmung:laechelt
 Du stehst auf. Deine Beine sind aus Watte. #sprecher:erzaehler
-Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich
+Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich
 An Tisch zwei räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler
 Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
@@ -482,7 +482,7 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 // Wohin danach (Wunsch des Autors, 19.11.2026): Victor wartet im Gang hinter der Halle
 // (vor_dem_finale); wer schon dort ist, hört den Satz nicht.
 === halbfinale_zum_gang ===
-{not vorDemFinaleGesehen: Die Turnierleiterin ruft das Finale aus. {rivale} wartet im Gang hinter der Halle. #sprecher:erzaehler}
+{not vorDemFinaleGesehen: Die Turnierleiterin ruft das Finale aus. {rivale} wartet hinten beim Getränkeautomaten. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Victor: vor dem Finale und Finale
@@ -506,9 +506,9 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 // Roman Kapitel 64: der Gang hinter der Halle, drei Gespräche nacheinander (Hales, Mama, Ambrose).
 {not halbfinaleDanachGesehen: -> halbfinale_danach}
 ~ vorDemFinaleGesehen = true
-Hinter der Halle ist ein langer, kahler Gang mit Neonlicht und einem Getränkeautomaten. #sprecher:erzaehler #musik:aus #geraeusch:gang
-Du sitzt auf dem Boden und wartest, dass deine Hände aufhören zu zittern. #sprecher:erzaehler
-Am anderen Ende stehen Graham Hale und {rivale}. Der Gang trägt jedes Wort. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
+Hinten in der Halle, beim Getränkeautomaten, ist es still. Das Neonlicht summt. #sprecher:erzaehler #musik:aus #geraeusch:gang
+Du lehnst an der Wand und wartest, dass deine Hände aufhören zu zittern. #sprecher:erzaehler
+Ein paar Schritte weiter stehen Graham Hale und {rivale}. Man hört jedes Wort. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
 Graham hält kein Telefon in der Hand. #sprecher:erzaehler
 Acht Jahre habe ich jede Partie nachgerechnet. Ich bin kein Spieler. #sprecher:grahamHale #stimmung:nachdenklich
 Ich bin Ingenieur. Ich kann messen. #sprecher:grahamHale #stimmung:nachdenklich
@@ -527,7 +527,7 @@ Probier's. Es ist luftig. #sprecher:victor #stimmung:laechelt
 -> vor_dem_finale_mama
 
 === vor_dem_finale_mama ===
-Mama kommt den Gang herunter und setzt sich neben dich auf den Boden. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
+Mama kommt herüber und lehnt sich neben dich an die Wand. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
 Ich hatte auch mal so ein Finale. Sechsundzwanzig Jahre dachte ich, das Wichtigste daran war das Verlieren. #sprecher:mutter #stimmung:nachdenklich
 Ich hab das Formular wieder angeguckt. Nicht Zug dreiunddreißig. #sprecher:mutter #stimmung:laechelt
 Die anderen zweiunddreißig. Die waren richtig gut. #sprecher:mutter #stimmung:laechelt
@@ -562,7 +562,7 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
 }
 Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
 + [„Ich bin bereit.“]
-    {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler
+    {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")
     -> END
 + [„Gleich.“]
@@ -789,7 +789,7 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
 {ausgangCapitalArenaHalbfinale == "sieg" and not halbfinaleDanachGesehen: -> halbfinale_danach}
 {ausgangCapitalArenaHalbfinale:
 - "sieg": Halbfinale gewonnen. Das Finale spielst du auf der Bühne. #sprecher:turnierleiterin #stimmung:laechelt
-{rivale} wartet im Gang. #sprecher:turnierleiterin #stimmung:laechelt
+{rivale} wartet hinten beim Getränkeautomaten. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Halbfinale remis. Für das Finale reicht das nicht. #sprecher:turnierleiterin #stimmung:neutral
 - else: Das Halbfinale ist verloren. #sprecher:turnierleiterin #stimmung:neutral
 }

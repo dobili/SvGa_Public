@@ -126,7 +126,7 @@ You take the pieces off, one by one, and remember where each one belongs. #sprec
 + [“No clock. No device. It counts for nothing.”]
 - That's a kid's board. #sprecher:victor #stimmung:nachdenklich
 + [“Juno has been losing on it for years, and she's doing fine.”]
-- {rivale} looks at you. Then {rv_he} comes over. #sprecher:erzaehler
+- {rivale} looks at you. Then {rv_er} comes over. #sprecher:erzaehler
 ~ victorReisebrettBereit = true
 ~ beginnePartie("summitCity.victorFrei")
 -> END

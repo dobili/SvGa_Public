@@ -44,6 +44,7 @@ VAR solKarteGegeben = false
 VAR ausgangSummitCitySol = ""
 // Setzt die Hülle nach der Partie am Drachenfest (R42).
 VAR ausgangSummitCityDrachenfest = ""
+VAR partienSummitCityDrachenfest = 0
 VAR nadelSummitCity = 0
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
@@ -269,7 +270,7 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
 - else:
     Mein Drache war schneller. Er ist immer schneller, wenn man ihn zu früh holt. #sprecher:sol #stimmung:laechelt
 }
-{not abschiedGesehen:
+{not abschiedGesehen and partienSummitCityDrachenfest <= 1:
     Du hast gegen einen Drachen gespielt. Das hätte mir im Kaffeehaus keiner geglaubt. #sprecher:ambrose #stimmung:lacht
 }
 + [„Noch eine Partie.“]

@@ -360,7 +360,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
         "cedar-creek-aussen:Es ist Oktober geworden. Ihr", "maple-falls-park:Juno geht neben dir her, den",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",
-        "capital-arena-halle:Hinter der Halle ist ein", "capital-arena-halle:Als die Halle leer wird,",
+        "capital-arena-halle:Hinten in der Halle, beim", "capital-arena-halle:Als die Halle leer wird,",
         "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:In der Nacht schlaft ihr im",
         "ironwood-aussen:Im Dezember, auf der Treppe", "maple-falls-park:Ihr geht ein Stück am Teich",
     ),

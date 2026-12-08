@@ -865,3 +865,20 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
       mit Gegnern im ganzen Land, die mit Hale war die letzte (so jetzt in der Story-Bibel). Der
       Roman sagt jetzt wie das Spiel „hundertsechzig Jahre lang darauf gestarrt“ statt „seit New
       York“. Schon umgesetzt, Widerspruch genügt.
+
+### Schlussrunde: Logik der Akte 3 und 4 (8.12.2026, Helfer schluss/logik-akt34)
+
+- [ ] N3200. **Rückfrage: Partien kosten Spielzeit.** Bisher stand die Spieluhr während Partien;
+      im Spieltest war es nach 13 Partien noch immer 19 Uhr. Jetzt rückt sie nach jeder zu Ende
+      gespielten Partie um eine Spielminute je Zug vor, mindestens 10 und höchstens 60 Minuten
+      (abgebrochene Partien kosten nichts). Schon umgesetzt, Widerspruch genügt.
+- [ ] N3201. **Winterabende:** Akt 3 spielen (nach dem Kauf des Werks in Ironwood). Um 17 Uhr
+      dämmert es, um 19 Uhr ist draußen Nacht und die Laternen brennen. Nach „Es ist Sommer“ in
+      Desert Springs ist es um 19 Uhr wieder hell.
+- [ ] N3202. **Ambrose als Geist in Erzählzeilen:** Auf der Fähre den Bug ansehen („Am Bug steht
+      Ambrose“). Ambrose erscheint durchsichtig neben dir und blendet nach dem Gespräch aus.
+- [ ] N3203. **„Matt!“ nur nach Matt:** Gegen Henry (oder Tom) eine Partie durch Aufgeben
+      verlieren. Henry sagt „Gewonnen!“ statt „Matt!“. Nach einem echten Matt sagt er „Matt!“.
+- [ ] N3204. **Halbfinale und Abschied:** Nach der Aussage in der Capital Arena kündigt die
+      Turnierleiterin das Halbfinale gleich an; es geht ohne Suchen weiter. Beim Abschied auf der
+      Treppe sitzt du oben, Victor und sein Vater gehen unten sichtbar über den Platz.

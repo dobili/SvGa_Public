@@ -44,6 +44,7 @@ VAR solKarteGegeben = false
 VAR ausgangSummitCitySol = ""
 // Setzt die Hülle nach der Partie am Drachenfest (R42).
 VAR ausgangSummitCityDrachenfest = ""
+VAR partienSummitCityDrachenfest = 0
 VAR nadelSummitCity = 0
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
@@ -182,7 +183,7 @@ Again, before it rains? #sprecher:sol #stimmung:laechelt
     Up at the mountain station, {rivale} is still sitting by the railing. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
     The attendant at the valley station points upward: {rivalin:“A girl just ran up the path.”|“A boy just ran up the path.”} #sprecher:erzaehler
-    {rv_He} shouted that {rv_he} wants to be alone. #sprecher:erzaehler
+    {rv_Er} shouted that {rv_er} wants to be alone. #sprecher:erzaehler
 - else:
     The gondola sways uphill, over fir trees and marmot burrows, until it's above the clouds. #sprecher:erzaehler
 }
@@ -269,7 +270,7 @@ The dragon comes onto the board when a piece moves off the back rank for the fir
 - else:
     My dragon was faster. It's always faster when you bring yours out too early. #sprecher:sol #stimmung:laechelt
 }
-{not abschiedGesehen:
+{not abschiedGesehen and partienSummitCityDrachenfest <= 1:
     You played against a dragon. Nobody in the coffeehouse would have believed me. #sprecher:ambrose #stimmung:lacht
 }
 + [“Another game.”]

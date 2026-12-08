@@ -68,7 +68,7 @@ What did I play? #sprecher:ambrose #stimmung:jung
     Then the knight from a5 takes my queen. I played: 37. Rxd7. #sprecher:ambrose #stimmung:jung
 * [37. Qxa5]
     The knight is protected. I played: 37. Rxd7. #sprecher:ambrose #stimmung:jung
-- His queen drives into my position and takes a pawn. 37… Qxf2. #sprecher:erzaehler
+- His queen drives into my position and takes a pawn. 37… Qxf2. #sprecher:ambrose #stimmung:jung
 Crude, greedy, nothing like the man who moves her. #sprecher:erzaehler
 -> zug38
 
@@ -122,7 +122,7 @@ Any child would have found it. #sprecher:ambrose #stimmung:jung
 
 === letzter_brief ===
 Gideon holds the sheet. The pen scratches. #sprecher:erzaehler
-Twice I have to stop. #sprecher:erzaehler
+Twice I have to stop. #sprecher:ambrose #stimmung:jung
 “40. King takes g3.” #sprecher:erzaehler #pause
 Below it I wanted to write that I had forgiven him. Somewhere around move twenty, without noticing. #sprecher:ambrose #stimmung:jung
 The hand won't do it anymore. #sprecher:ambrose #stimmung:jung

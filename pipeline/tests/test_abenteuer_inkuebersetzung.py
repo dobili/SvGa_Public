@@ -74,6 +74,16 @@ def test_alle_dialoge_uebersetzen_sich_ohne_fehler_und_warnungen():
     assert int(schluss.split()[0]) > 0, bericht
 
 
+def test_englische_dialoge_uebersetzen_sich_ohne_fehler_und_warnungen():
+    """Auch dialoge/en: Der Paketbau übersetzt beide Sprachen (Schlussrunde 8.12.2026: „{rv_He}“
+    war in der englischen Fassung unbekannt, der Build brach ab, dieser Test sah nur Deutsch)."""
+    lauf = _pruefe("--ordner", str(HAUPTORDNER / "inhalte" / "abenteuer" / "dialoge" / "en"))
+    bericht = "Ink-Übersetzung dialoge/en:\n" + lauf.stdout + lauf.stderr
+    assert lauf.returncode == 0, bericht
+    schluss = lauf.stdout.strip().splitlines()[-1]
+    assert schluss.endswith(", 0 Warnungen, 0 Fehler"), bericht
+
+
 def test_doppelte_var_wird_mit_datei_und_zeile_gemeldet(tmp_path):
     lauf = _pruefe_quelle(tmp_path, DOPPELTE_VAR)
     assert lauf.returncode == 1

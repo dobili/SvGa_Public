@@ -242,7 +242,7 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
-{musikhausOffen:Das Musikhaus|Die Turnhalle} ist voll, es ist Abend, und nach der Arbeit sind sie alle gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
+Es ist Abend. Nach und nach kommen Leute {musikhausOffen:ins Musikhaus|in die Turnhalle}, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
 Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler
 Miss Odile setzt sich dir gegenüber, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler
 Ein Plan ist kein Sprint. Ich spiele langsam. #sprecher:odile #stimmung:laechelt
@@ -339,7 +339,7 @@ Sie steht auf. Sie ist nicht groß. #sprecher:erzaehler
 Aber als sie steht, steht die ganze Halle mit ihr. #sprecher:erzaehler
 Das war deine Partie. Jeder hier hat es gesehen. #sprecher:odile #stimmung:laechelt
 Niemand klatscht. Aber Gesichter, die dich nach dem Turnier nicht angesehen haben, sehen dich an. #sprecher:erzaehler
-Remy steht an der Wand, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
+Remy steht zwischen den Tischen, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
 Er nickt. Einmal. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
     Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #schwenk:held

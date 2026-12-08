@@ -6,6 +6,7 @@ import { wendeWirkungenAn } from "../regeln/quests";
 import { leererAbenteuerstand } from "../regeln/spielstand";
 import {
   deckwahlsteckbrief,
+  eroeffnungsname,
   freigeschalteteZeilen,
   gegnerakten,
   lupenzeilen,
@@ -73,5 +74,15 @@ describe("Steckbrief", () => {
     expect(mit.titel).toBe("Was die Lupe verrät");
     expect(mit.zeilen.filter((z) => z.includes("Rückzüge"))).toHaveLength(1);
     expect(deckwahlsteckbrief(stand, GEGNER, "mapleFalls.sam", false).zeilen).toEqual([]);
+  });
+});
+
+describe("Eröffnungsname im Steckbrief (Spieltest Akt 3 und 4: englische Namen)", () => {
+  it("übersetzt die Familie, die Variante bleibt", () => {
+    expect(eroeffnungsname("praxis:Queen's Gambit Declined")).toBe("Abgelehntes Damengambit");
+    expect(eroeffnungsname("Italian Game: Two Knights Defense")).toBe(
+      "Italienische Partie: Two Knights Defense",
+    );
+    expect(eroeffnungsname("Unbekannte Eröffnung")).toBe("Unbekannte Eröffnung");
   });
 });

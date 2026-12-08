@@ -239,6 +239,7 @@ export function partieAus(roh: unknown): Partie | null {
     if (!zug) break;
     zuege.push(zug);
   }
+  const zeitklasse = auswahl(WERTUNGSTEMPI, roh.zeitklasse);
   const partie: Partie = {
     id: roh.id,
     begonnen: roh.begonnen,
@@ -247,6 +248,7 @@ export function partieAus(roh: unknown): Partie | null {
     ruecknahmen: istZahl(roh.ruecknahmen) ? Math.max(0, Math.floor(roh.ruecknahmen)) : 0,
     uhr: einstellung.uhr ? (uhrstandAus(roh.uhr) ?? neueUhr(einstellung.uhr)) : null,
     ende: partieendeAus(roh.ende),
+    ...(zeitklasse ? { zeitklasse } : {}),
   };
   const gespielt = gespielteZuege(partie);
   if (gespielt === null || gespielt === roheZuege.length) return partie;
@@ -268,6 +270,7 @@ function vorliebenAus(roh: unknown): Spielvorlieben {
     ruhigeAnsicht: roh.ruhigeAnsicht === true,
     erlaubteFehlerarten: fehlerartenAus(roh.erlaubteFehlerarten),
     blindeFlecken: blindeFleckenAus(roh.blindeFlecken),
+    ...(roh.zeitklasseNachUhr === true ? { zeitklasseNachUhr: true } : {}),
     ...feinheitenDerStufeAus(roh),
   };
 }

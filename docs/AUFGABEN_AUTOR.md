@@ -714,6 +714,15 @@ einige Sekunden.
       Tablet gut an?
       Vorgeprüft: Karten lesbar, die nächste schaut rechts hervor, wirkt nicht wie ein Formular;
       Zähler, Pfeile, Phasenkarten, hell, dunkel, quer (Chromium, Handygröße).
+- [ ] N3044. **Zeitklasse nach genutzter Zeit:** Eine gewertete Partie mit „Klassisch 30 + 20“
+      gegen einen schwachen Bot schnell herunterspielen (mindestens 20 eigene Züge, zusammen nur
+      wenige Minuten), dann aufgeben. Steht in „Zuletzt gespielt“ (Partienliste) „gewertet als
+      Blitz“, und bewegt sich im Profil die Blitz-Wertung statt der klassischen? Danach unter
+      Einstellungen, „Bots und Wertung“, den Schalter „Zeitklasse nach genutzter Zeit“ ausschalten
+      und dasselbe noch einmal: Jetzt zählt die Partie für Klassisch.
+      Regel: Nur herabstufen, nie hinauf, erst ab 20 eigenen Zügen, Grenzen wie bei der Uhrwahl
+      (Schnitt je Zug mal 40 Züge: unter 8 Minuten Blitz, unter 25 Schnellschach). Gilt auch für
+      Partien gegen Bots aus dem Abenteuer, die für die App zählen.
 
 ### App: Varianten
 

@@ -11,7 +11,8 @@
  * „Wertung zurücksetzen“ leert sie, weil danach alle bisherigen Partien als ungewertet gelten.
  * Abhängigkeiten: spiel/partie.ts, spiel/elomodell.ts (Zeitklasse).
  */
-import { WERTUNGSTEMPI, wertungstempo, type Wertungstempo } from "../spiel/elomodell";
+import { WERTUNGSTEMPI, type Wertungstempo } from "../spiel/elomodell";
+import { tempoDerPartie } from "../spiel/genutztezeit";
 import type { Partie } from "../spiel/partie";
 
 /** Je Zeitklasse die Kennungen der besiegten Bots. */
@@ -44,7 +45,7 @@ export function besiegterBot(partie: Partie): string | null {
 export function mitBesiegtem(liste: Besiegte, partie: Partie): Besiegte {
   const bot = besiegterBot(partie);
   if (!bot) return liste;
-  const tempo = wertungstempo(partie.einstellung.uhr);
+  const tempo = tempoDerPartie(partie);
   if (liste[tempo].includes(bot)) return liste;
   return { ...liste, [tempo]: [...liste[tempo], bot].slice(-MAX_BESIEGT) };
 }

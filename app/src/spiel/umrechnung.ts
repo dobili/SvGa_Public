@@ -9,7 +9,11 @@
  * (spiel/umrechnung-daten.ts): eigene Wertung → chess.com Blitz → Zielliste. Klassisch wird auf
  * chess.com mit Schnellschach verglichen, weil chess.com keine klassische Wertung führt. Der Bereich
  * ist der, in dem die Hälfte vergleichbarer Spieler liegt (beide Streuungen zusammengenommen).
- * Außerhalb der Tabellen gibt es keine Entsprechung (FIDE erst ab etwa chess.com Blitz 1100).
+ * Unterhalb der Tabellen (chess.com Blitz unter 500, also Lichess Blitz unter etwa 1090) geht die
+ * Umrechnung auf chess.com mit gleichem Abstand weiter und gilt als Schätzung mit doppelt breitem
+ * Bereich (Befund des Autors 8.12.2026: Er stellte von Lichess auf chess.com um und sah bei allen
+ * drei Zeitklassen nur „–“, weil Einsteiger fast immer unter den Tabellen liegen). Auf FIDE gibt es
+ * darunter keine Zahl; die Oberfläche nennt dann „unter …“ (FIDE erst ab etwa chess.com Blitz 1100).
  * Abhängigkeiten: spiel/umrechnung-daten.ts, spiel/elomodell-daten.ts (Zeitklasse).
  */
 import type { Wertungstempo } from "./elomodell-daten";
@@ -37,6 +41,10 @@ export const ZIELLISTE: Readonly<Record<Wertungstempo, Zielliste>> = {
 const RUNDUNG = 10;
 /** Die Grenzen des Vergleichsbereichs auf fünf Punkte gerundet. */
 const GRENZRUNDUNG = 5;
+/** Kleinste Wertung bei chess.com (darunter vergibt chess.com keine Zahl). */
+export const CHESSCOM_MINDESTWERT = 100;
+/** Unterhalb der Tabellen ist der Bereich so viel breiter: Es gibt dort keine Vergleichsdaten. */
+const SCHAETZBREITE_FAKTOR = 2;
 
 /** Die umgerechnete Zahl: Mitte und Bereich, in dem die Hälfte vergleichbarer Spieler liegt. */
 export interface Umrechnung {
@@ -45,6 +53,8 @@ export interface Umrechnung {
   readonly bis: number;
   /** Die Wertung, mit der verglichen wird: chess.com Blitz, chess.com Schnellschach oder FIDE. */
   readonly ziel: "chesscomBlitz" | Zielspalte;
+  /** true unterhalb der Tabellen: mit gleichem Abstand fortgesetzt, nur eine Schätzung. */
+  readonly geschaetzt: boolean;
 }
 
 /** Wert der Kurve an einer Stelle, linear dazwischen, außerhalb der Randwert. */
@@ -70,6 +80,29 @@ function innerhalb(kurve: Kurve, x: number): number | null {
   return kurvenwert(kurve, x);
 }
 
+/**
+ * Wert der Kurve innerhalb ihrer Stützstellen, außerhalb fortgesetzt (dann `fortgesetzt`).
+ * Unterhalb mit gleichem Abstand zur ersten Stützstelle (Steigung 1): Die Kurven sind unten
+ * steiler als 1, deren Steigung weiterzuführen ergäbe schon wenig unter der Tabelle Zahlen unter
+ * null. Oberhalb mit der Steigung des letzten Abschnitts: Dort flachen die Kurven ab, und das soll
+ * so bleiben (chess.com Schnellschach wächst oben viel langsamer als chess.com Blitz).
+ * Beispiel: Lichess Blitz 990 → chess.com Blitz 400 (erste Stützstelle 1090 → 500), fortgesetzt;
+ * Lichess Blitz 2800 → etwa 3080 (letzte Stützstellen 2675 → 2900, 2745 → 3000).
+ */
+function mitFortsetzung(kurve: Kurve, x: number): { wert: number; fortgesetzt: boolean } | null {
+  const erste = kurve[0];
+  const letzte = kurve.at(-1);
+  const vorletzte = kurve.at(-2);
+  if (!erste || !letzte) return null;
+  if (x < erste[0]) return { wert: erste[1] - (erste[0] - x), fortgesetzt: true };
+  if (x > letzte[0] && vorletzte) {
+    const steigung = (letzte[1] - vorletzte[1]) / (letzte[0] - vorletzte[0]);
+    return { wert: letzte[1] + (x - letzte[0]) * steigung, fortgesetzt: true };
+  }
+  const wert = innerhalb(kurve, x);
+  return wert === null ? null : { wert, fortgesetzt: false };
+}
+
 /** Mit welcher Wertung verglichen wird: chess.com nach Zeitklasse (Klassisch mit Schnellschach). */
 function zielVon(tempo: Wertungstempo, liste: Zielliste): Umrechnung["ziel"] {
   if (liste === "fide") return "fide";
@@ -85,24 +118,79 @@ const gerundet = (x: number, auf: number) => Math.round(x / auf) * auf;
  * und der Zielspalte (je gegen chess.com Blitz gemessen) werden quadratisch zusammengenommen.
  * Beispiel: Schnellschach 1680 auf chess.com → Mitte etwa 1340, Bereich etwa 1190 bis 1490;
  * Blitz 1500 auf chess.com → etwa 1110, Bereich 1040 bis 1180; Klassisch 1500 auf FIDE → null.
+ * Sonderfall: unter und über den Tabellen auf chess.com geschätzt (mitFortsetzung, Bereich
+ * doppelt so breit, nie unter CHESSCOM_MINDESTWERT); auf FIDE dort null (grenzeDerListe).
  */
 export function umgerechnet(
   tempo: Wertungstempo,
   wertung: number,
   liste: Zielliste,
 ): Umrechnung | null {
-  const blitz = innerhalb(LICHESS_ZU_CHESSCOM_BLITZ[tempo], wertung);
+  const blitz = mitFortsetzung(LICHESS_ZU_CHESSCOM_BLITZ[tempo], wertung);
   if (blitz === null) return null;
   const ziel = zielVon(tempo, liste);
-  const wert = ziel === "chesscomBlitz" ? blitz : innerhalb(CHESSCOM_BLITZ_ZU[ziel], blitz);
+  const wert = zielwert(ziel, blitz);
   if (wert === null) return null;
-  const breite = Math.hypot(HALBE_BREITE[tempo], ziel === "chesscomBlitz" ? 0 : HALBE_BREITE[ziel]);
+  const grundbreite = Math.hypot(
+    HALBE_BREITE[tempo],
+    ziel === "chesscomBlitz" ? 0 : HALBE_BREITE[ziel],
+  );
+  const breite = wert.fortgesetzt ? grundbreite * SCHAETZBREITE_FAKTOR : grundbreite;
+  const boden = ziel === "fide" ? Number.NEGATIVE_INFINITY : CHESSCOM_MINDESTWERT;
+  const auf = (x: number) => Math.max(boden, gerundet(x, RUNDUNG));
   return {
-    mitte: gerundet(wert, RUNDUNG),
-    von: gerundet(wert - breite, RUNDUNG),
-    bis: gerundet(wert + breite, RUNDUNG),
+    mitte: auf(wert.wert),
+    von: auf(wert.wert - breite),
+    bis: auf(wert.wert + breite),
     ziel,
+    geschaetzt: wert.fortgesetzt,
   };
+}
+
+/** Von chess.com Blitz auf die Zielwertung; FIDE nur innerhalb der Tabelle. */
+function zielwert(
+  ziel: Umrechnung["ziel"],
+  blitz: { wert: number; fortgesetzt: boolean },
+): { wert: number; fortgesetzt: boolean } | null {
+  if (ziel === "chesscomBlitz") return blitz;
+  if (ziel === "fide") {
+    if (blitz.fortgesetzt) return null;
+    const wert = innerhalb(CHESSCOM_BLITZ_ZU.fide, blitz.wert);
+    return wert === null ? null : { wert, fortgesetzt: false };
+  }
+  const weiter = mitFortsetzung(CHESSCOM_BLITZ_ZU[ziel], blitz.wert);
+  return weiter && { wert: weiter.wert, fortgesetzt: weiter.fortgesetzt || blitz.fortgesetzt };
+}
+
+/** Wo die eigene Wertung zur Tabelle der Liste liegt, wenn es keine Zahl gibt. */
+export interface Listengrenze {
+  readonly richtung: "unter" | "ueber";
+  /** Die kleinste oder größte Zahl der Liste, die die Umrechnung kennt. */
+  readonly grenze: number;
+}
+
+/**
+ * Liegt die eigene Wertung unter oder über der Tabelle der Zielliste: Richtung und Grenze; sonst
+ * null. Nur FIDE (chess.com wird außerhalb geschätzt). Warum: „–“ las der Autor als „keine
+ * Wertung“ (8.12.2026); „unter 1660“ oder „über 2480“ sagt, was die Umrechnung weiß.
+ * Beispiel: Klassisch 1500 auf FIDE → unter 1660; Blitz 2800 auf FIDE → über 2480.
+ */
+export function grenzeDerListe(
+  tempo: Wertungstempo,
+  wertung: number,
+  liste: Zielliste,
+): Listengrenze | null {
+  if (liste !== "fide") return null;
+  const bereich = vergleichsbereich(tempo, liste);
+  const kurve = CHESSCOM_BLITZ_ZU.fide;
+  const erste = kurve[0];
+  const letzte = kurve.at(-1);
+  if (!bereich || !erste || !letzte) return null;
+  if (wertung < bereich.von) return { richtung: "unter", grenze: gerundet(erste[1], RUNDUNG) };
+  if (wertung > bereich.bis) {
+    return { richtung: "ueber", grenze: Math.floor(letzte[1] / RUNDUNG) * RUNDUNG };
+  }
+  return null;
 }
 
 /**

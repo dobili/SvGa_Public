@@ -15,6 +15,7 @@ import {
   schreibeKarte,
   FOTOS_HOECHSTENS,
   figurName,
+  merkeRivale,
   sprecherImBild,
   sprecherName,
   waehleFotos,
@@ -173,6 +174,14 @@ describe("Namen und Fotos (Lauf Akt 3, 7.12.2026)", () => {
     expect(figurName("unbekannteKennung")).toBe("unbekannteKennung");
     expect(figurName("junoClub")).toBe(figurName("juno"));
     expect(figurName("begleiter:ambrose")).toBe(`${figurName("ambrose")} (Begleitung)`);
+  });
+
+  it("setzt den Rivalen des Laufs ein und kennt Graham Hale (Spieltest 8.12.2026 abends)", () => {
+    merkeRivale([zeile("mapleFalls.clubraum", "Victoria Hale", 1)]);
+    expect(figurName("victor")).toBe("Victoria Hale");
+    expect(figurName("haleClub")).toBe("Graham Hale");
+    merkeRivale([]);
+    expect(figurName("victor")).toContain("{rivale}");
   });
 
   it("zeigt lange Szenen mit mehr Fotos, höchstens FOTOS_HOECHSTENS", () => {

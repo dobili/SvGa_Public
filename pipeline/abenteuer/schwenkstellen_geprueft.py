@@ -159,7 +159,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Owen dreht die Karten um.",
         "maple-falls-clubraum:Coach Delgado sieht von Sams",
         "maple-falls-clubraum:Sam liegt mit dem Kopf auf", "maple-falls-clubraum:Sam schiebt dir eine Karte",
-        "maple-falls-clubraum:Coach Delgado schaltet ihn", "maple-falls-diner:{dinerAbendGesehen:Hector",
+        "maple-falls-clubraum:Coach Delgado dreht ihn", "maple-falls-diner:{dinerAbendGesehen:Hector",
         "maple-falls-diner:Ein Gast kommt herein. Hector", "maple-falls-diner:Hector wischt die Theke. Er",
         "maple-falls-park:Auf der Kante der Halfpipe", "maple-falls-park:Rot-weißes Absperrband vor",
         "maple-falls-wohnzimmer:Du stellst dich mit dem Brett",

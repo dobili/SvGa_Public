@@ -91,7 +91,7 @@ Nur die Veranden kenne ich. Auf einer Veranda sitzt man in jedem Jahrhundert gle
 === blick_mapleFalls_park_skater ===
 {ambroseFehlt(): -> END}
 Ein Fluss, eine Eiche, eine Bank. So sieht ein Ort aus, an dem man in Ruhe verlieren darf. #sprecher:ambrose #stimmung:laechelt
-Und dort steht ein Kind auf einem Brett mit Rädern. Donnerwetter, es fällt nicht einmal. #sprecher:ambrose #stimmung:ueberrascht
+Und das Kind dort hat Schrammen an beiden Knien und lacht trotzdem. Donnerwetter. #sprecher:ambrose #stimmung:ueberrascht
 * [Das ist ein Skateboard. #gedanke]
     Ein Brett, auf dem man fährt, statt zu denken. Ich bleibe bei meinem. #sprecher:ambrose #stimmung:lacht
 * [Ist der Fluss wie der Mississippi? #gedanke]

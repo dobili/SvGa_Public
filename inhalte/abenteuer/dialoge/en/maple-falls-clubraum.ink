@@ -560,12 +560,14 @@ Luck. That happens once. #sprecher:victor #stimmung:kalt
 -> victor_ambrose
 
 === victor_ambrose ===
+// ereignisfolge (8.12.2026): Die Fassung „bildschirm“ gilt erst beim nächsten Betreten (orte.json
+// fassung_beim_betreten); in dieser Szene liegt nur Hales Prospekt auf dem Pult.
 ~ kenntHale = true
 // Roman, Kapitel 9 (neu): Der Bildschirm bleibt im Clubraum stehen; Coach Delgado ist verlockt,
 // nicht böse (docs/spiel/19, Abschnitt 3). Ihre Entscheidung fällt in Akt 2. Klang: Konzernmotiv
 // (ein kalter Ton), dann Stille. Danach still wie auf dem Dachboden im Roman: nur Wind.
-The screen is still standing on the desk. On it the pieces move by themselves. #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
-Coach Delgado switches it off. She stands in front of it for a while. #sprecher:erzaehler #pause
+Hale's brochure lies on the desk. A screen on it, and the line: “Arrives next week. Free of charge.” #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
+Coach Delgado turns it face down. She stands in front of it for a while. #sprecher:erzaehler #pause
 Costs nothing at first. #sprecher:coachDelgado #stimmung:ernst
 She says it to nobody. #sprecher:erzaehler
 While the others pack up, you take the board out of your bag and lay it on a desk. #sprecher:erzaehler #schwenk:held
@@ -592,7 +594,7 @@ In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch
 -> END
 
 === victor_weg ===
-{rivale} and Graham Hale have left. The screen is still on the desk – switched off. #sprecher:erzaehler
+{rivale} and Graham Hale have left. Hale's brochure is still lying on the desk. #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Juno, sonst wie bisher.

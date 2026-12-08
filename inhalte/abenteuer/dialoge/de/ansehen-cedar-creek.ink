@@ -52,7 +52,7 @@ VAR abschiedGesehen = false
     Das Schild „Bitte flüstern“ hängt schief. Vielleicht hat jemand zu laut gelacht. #sprecher:erzaehler
 - else:
     ~ angesehenSchildFluestern = true
-    Ein Schild am Tresen: „Bitte flüstern“. #sprecher:erzaehler
+    Neben dem Fenster hängt ein kleines Schild: „Bitte flüstern“. #sprecher:erzaehler
     {not abschiedGesehen:
         Flüstern. Das kann ich. #sprecher:ambrose #stimmung:laechelt
         Mich hörst ohnehin nur du. #sprecher:ambrose #stimmung:laechelt
@@ -79,7 +79,7 @@ VAR abschiedGesehen = false
     Die Kellertür bleibt zu. Dahinter tropft es leise. #sprecher:erzaehler
 - else:
     ~ angesehenKellertuer = true
-    Eine schwere Tür mit rostigem Riegel. Auf einem Zettel steht: „Heizung und Lager. Schlüssel beim Hausmeister.“ #sprecher:erzaehler
+    Eine schlichte Holztür, abgeschlossen. Dahinter liegen Heizung und Lager, den Schlüssel hat der Hausmeister. #sprecher:erzaehler
     Abgeschlossen. #sprecher:erzaehler
 }
 -> END
@@ -101,7 +101,7 @@ VAR abschiedGesehen = false
     Der Springer an der Wand greift von seinem Feld aus drei Kartons auf einmal an. #sprecher:erzaehler
 - else:
     ~ angesehenWasserfleck = true
-    An der Wand ein Wasserfleck, genau in der Form eines Springers. #sprecher:erzaehler
+    Auf dem Boden ein dunkler Fleck, genau in der Form eines Springers. #sprecher:erzaehler
     {not abschiedGesehen:
         Ein Springer. Das Wasser hat sich Mühe gegeben. #sprecher:ambrose #stimmung:laechelt
     }

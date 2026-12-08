@@ -12,6 +12,7 @@ import {
   wegauftraege,
   wegZu,
   zweiterRing,
+  ueberDieTheke,
 } from "./gefuehrterweg";
 
 /** Ein 6 × 5 Raum mit einer Wand bei x = 2 (y 0 bis 3), unten offen. */
@@ -113,5 +114,29 @@ describe("Platz machen und dazustellen (Spieltest P7, 7.12.2026)", () => {
     const ring = zweiterRing({ x: 5, y: 5 }, (x, y) => !(Math.abs(x - 5) + Math.abs(y - 5) <= 1));
     expect(ring).toHaveLength(8);
     expect(ring[0]).toEqual({ x: 7, y: 5 });
+  });
+});
+
+describe("ueberDieTheke (Spieltest 8.12.2026: Okoro, Darlene, Ticketschalter)", () => {
+  // Raum 9 × 7; Theke auf Zeile 2 von x = 1 bis 7, Durchgang nur ganz links und rechts (x = 0, 8).
+  // Die Verkäuferin steht hinter der Theke auf (4, 1), der Held kommt von (4, 6).
+  const theke = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < 9 && y < 7 && !(y === 2 && x >= 1 && x <= 7);
+  const figur = { x: 4, y: 1 };
+  const nebenan = endfelder(figur, true, theke);
+
+  it("endet vor der Theke, statt hinten herum auf die Verkäuferseite zu gehen", () => {
+    expect(nebenan.every((f) => f.y <= 1)).toBe(true);
+    expect(ueberDieTheke({ x: 4, y: 6 }, figur, nebenan, theke)).toEqual([{ x: 4, y: 3 }]);
+  });
+
+  it("geht im offenen Raum weiter neben die Figur", () => {
+    const offen = (x: number, y: number) => x >= 0 && y >= 0 && x < 9 && y < 7;
+    const daneben = endfelder(figur, true, offen);
+    expect(ueberDieTheke({ x: 4, y: 6 }, figur, daneben, offen)).toEqual(daneben);
+  });
+
+  it("bleibt neben der Figur, wenn der Gehende schon auf ihrer Seite steht", () => {
+    expect(ueberDieTheke({ x: 1, y: 0 }, figur, nebenan, theke)).toEqual(nebenan);
   });
 });

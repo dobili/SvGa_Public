@@ -346,3 +346,15 @@ Arbeitsbaum, „nachher“ der aktuelle Stand; Lesestärke 800.
   +900 statt +700. Eingestellte Figuren 0,23 → 0,13. Das Finale wird damit schwerer; es ist die
   letzte Partie, und Victor soll ernst spielen (Auftrag). Ward, Lin und Odile bleiben bei ihrer
   Stärke.
+
+## Ansprechen über die Theke (Auftrag des Hauptchats, teilweise)
+
+- **Gebaut:** `ueberDieTheke` (gefuehrterweg.ts, Test mit Theke, offenem Raum und Gehendem auf der
+  Verkäuferseite): Geht eine Figur oder der Held geführt zu einer Figur (`fuehre`, also `#gehe:X>Figur`
+  und Auftritte), und liegt zwischen ihr und einem freien Feld zwei Felder davor ein gesperrtes
+  Feld (Theke, Tresen, Schalter), endet der Weg dort, wenn er um mehr als drei Schritte kürzer ist
+  als der Weg neben die Figur. Sonst wie bisher.
+- **Offen:** In den Dialogen von Antiquariat (Okoro), Raststätte (Darlene) und Wartesaal gibt es
+  keinen `#gehe` des Helden oder der Begleiter zur Figur; das Ansprechen (ansprechschicht.ts) lässt
+  nur die Figur zum Helden gehen. Welcher Ablauf den Helden hinter die Theke führt, ist ohne
+  Szenennummern nicht sicher; Rückfrage an den Hauptchat.

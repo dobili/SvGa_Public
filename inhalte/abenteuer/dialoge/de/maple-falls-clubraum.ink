@@ -109,7 +109,7 @@ Die Nadel holt man gegen mich. #sprecher:coachDelgado #stimmung:laechelt
 * [„Was muss ich tun?“]
     Erst die Aufgaben von Sam und Juno. Dann eine Partie gegen mich. #sprecher:coachDelgado #stimmung:neutral
 - Das ist hier Gesetz, und ich bin die Polizei. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-Am Fenster sitzt ein Junge, die Füße auf dem Stuhl. Er hat die ganze Zeit zugehört, ohne herzusehen. Das ist Sam. #sprecher:erzaehler #schwenk:sam
+Mitten im Raum sitzt ein Junge an einem Brett, die Füße auf dem Stuhl gegenüber. Er hat die ganze Zeit zugehört, ohne herzusehen. Das ist Sam. #sprecher:erzaehler #schwenk:sam
 // Lektorat 19.11.2026: Wer das Brett schon angesehen hat (ansehen-maple-falls), liest es nicht zweimal.
 {angesehenBrettOhneDame:Der Radiergummi steht noch auf d8. #sprecher:erzaehler}
 {not angesehenBrettOhneDame:Auf einem der Bretter fehlt die schwarze Dame. An ihrer Stelle steht ein Radiergummi. #sprecher:erzaehler}
@@ -135,7 +135,7 @@ Sie hat die Aufgaben selbst aufgeschrieben. #sprecher:coachDelgado #stimmung:lae
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-Die Tische stehen anders. Eine Insel in der Mitte, die Stühle der anderen im Halbkreis. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+Heute ist ein Tisch für den Clubkampf freigeräumt. Die anderen drängen sich drumherum. #sprecher:erzaehler #musik:mapleFalls.clubkampf
 Die Pfeife liegt auf dem Pult. #sprecher:erzaehler
 Die Aufgaben sind erledigt. Dann ist es so weit: du gegen mich, um die Clubnadel. #sprecher:coachDelgado #stimmung:nachdenklich
 Eine Partie. Ich spiele, wie ich spiele, ich schenke dir nichts. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -317,7 +317,7 @@ Ich sage dir, wo es gut war und wo nicht. Mehr nicht, fürs Erste. #sprecher:amb
 // Sams Aufgaben erst nach dem ersten Treffen mit dem Coach: Die Quest „Das vierte Brett“ beginnt dort
 // und wartet zuerst auf Sams Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
 === sam_vor_dem_coach ===
-Am Fenster sitzt ein Junge, die Füße auf dem Stuhl, und sieht nicht hoch. #sprecher:erzaehler #schwenk:sam
+Mitten im Raum sitzt ein Junge an einem Brett, die Füße auf dem Stuhl gegenüber, und sieht nicht hoch. #sprecher:erzaehler #schwenk:sam
 Erst zum Coach. Ohne Aufstellung keine Aufgaben. #sprecher:sam #stimmung:laechelt
 -> END
 
@@ -566,15 +566,15 @@ Auf dem Pult steht noch der Bildschirm. Darauf ziehen die Figuren von selbst. #s
 Coach Delgado schaltet ihn aus. Sie steht eine Weile davor. #sprecher:erzaehler #pause
 Kostet zunächst nichts. #sprecher:coachDelgado #stimmung:ernst
 Sie sagt es zu niemandem. #sprecher:erzaehler
-Als der Raum leer ist, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held
+Während die anderen einpacken, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held
 {ausgangMapleFallsVictor == "niederlage":
     Ambrose zeigt dir zwei Stellen. Genau und ohne ein Wort zu viel. #sprecher:erzaehler
 - else:
     Du hast eine schwere Stellung gehalten, mit einem Springer weniger. Damit stand man früher in der Zeitung. #sprecher:ambrose #stimmung:stolz
 }
-* [„Du bist erschrocken. Vorhin.“]
+* [Du bist erschrocken. Vorhin. #gedanke]
     Bin ich das. #sprecher:ambrose #stimmung:bitter
-    * * [„Hale.“]
+    * * [Hale. #gedanke]
         Er steht mit dem Rücken zu dir. Die alte Stellung liegt zwischen euch. #sprecher:erzaehler
         Schwarz ist am Zug, seit damals. #sprecher:erzaehler #pause
         Ein Name. Es gibt viele Hales. #sprecher:ambrose #stimmung:traurig

@@ -145,14 +145,14 @@ Auf der dritten Seite, zwischen einer Anzeige für Schiffspassagen und dem Preis
 Du liest es zweimal. #sprecher:erzaehler
 Leg es weg. #sprecher:ambrose #stimmung:bitter #pause:2
 Er steht neben dem Tisch, im Lichtkegel. Zum ersten Mal sieht er alt aus. #sprecher:erzaehler
-* [„Hale.“]
+* [Hale. #gedanke]
     Es gibt viele. #sprecher:ambrose #stimmung:bitter
-* [„Ambrose.“]
+* [Ambrose. #gedanke]
 - Die Lampe flackert. Irgendwo tropft Wasser. #sprecher:erzaehler #pause:2
 Vier zu drei. Sieben Partien, in einem Saal über einem Kaffeehaus, und die halbe Stadt stand auf der Treppe. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.erinnerung
 Ich war siebenundzwanzig und der Beste, den sie hatten. Ich wusste es. #sprecher:ambrose #stimmung:bitter
 Das war das Unglück. #sprecher:ambrose #stimmung:bitter
-* [„Und der andere?“]
+* [Und der andere? #gedanke]
 * [Warten]
 - Er beginnt, auf und ab zu gehen. Drei Schritte, die Wand, drei Schritte zurück. #sprecher:erzaehler
 Ein Ingenieur, Brückenbauer aus dem Norden. Er spielte, wie man eine Brücke baut. #sprecher:ambrose #stimmung:nachdenklich
@@ -163,7 +163,7 @@ Einen Bauern nehmen und nach Hause gehen. #sprecher:ambrose #stimmung:nachdenkli
 Aber ich sah ein Opfer. Einen Turm, mitten in seine Stellung. #sprecher:ambrose #stimmung:nachdenklich
 Ich wusste nicht einmal, ob es stimmte. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe es gespielt, weil die Leute auf der Treppe standen. Sie sollten in hundert Jahren noch davon reden. #sprecher:ambrose #stimmung:bitter
-* [„Hat es gestimmt?“]
+* [Hat es gestimmt? #gedanke]
 * [Warten]
 - -> erzaehlung_1858_nein
 
@@ -175,17 +175,17 @@ Er brauchte vierzig Minuten. #sprecher:ambrose #stimmung:nachdenklich
 Er sah mich nicht an dabei. Dann stellte er einen Läufer ein Feld zurück, und alles fiel zusammen. #sprecher:ambrose #stimmung:bitter #bild:stellung1858
 Bemerkenswert unnötig. Er hatte recht. #sprecher:ambrose #stimmung:bitter
 Das habe ich ihm nie verziehen. #sprecher:ambrose #stimmung:bitter
-* {ausgangMapleFallsVictor == "niederlage"} [„Das ist wie bei mir gegen {rivale}.“]
+* {ausgangMapleFallsVictor == "niederlage"} [Das ist wie bei mir gegen {rivale}. #gedanke]
     Nein. Du hattest eine verlorene Stellung. #sprecher:ambrose #stimmung:nachdenklich
     Ich hatte eine gewonnene und habe sie verschenkt. #sprecher:ambrose #stimmung:bitter
 * [Nichts sagen]
 - Ich habe Revanche verlangt. Im Jahr darauf, in einem langen Brief. #sprecher:ambrose #stimmung:bitter
 Er schrieb zurück. Ein Wort. #sprecher:ambrose #stimmung:bitter
-* [„Welches?“]
+* [Welches? #gedanke]
 * [Warten]
 - Später. #sprecher:ambrose #stimmung:bitter #klang:spaeter #musik:aus #geraeusch:aus #pause:2
 {ersterTagSpaeter: Du hast es am ersten Tag zu ihm gesagt, auf dem Dachboden, ohne nachzudenken. Er hat so seltsam geantwortet. #sprecher:erzaehler}
-* {kenntHale} [„Hale wie {rivale}?“]
+* {kenntHale} [Hale wie {rivale}? #gedanke]
     ~ ambroseVertrauen = ambroseVertrauen + 1
     Hale wie viele. #sprecher:ambrose #stimmung:nachdenklich
     Aber er sieht dich an dabei. Er weiß es nicht. #sprecher:erzaehler

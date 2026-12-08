@@ -95,8 +95,8 @@ Eine Bitte noch. Unten im Archiv stehen die nassen Kartons, und allein schaffe i
 // das lange Ansehen, „Whitlock.“ mit Stille (Klang: alles setzt aus bis auf die Uhr), die sechs
 // Wörter, „Aha.“ und kein Weiterfragen. Klang: Stille S13 bei „Whitlock“.
 ~ okaforGetroffen = true
-Hohe Regale, grüne Leselampen, zwei Bretter, an denen niemand sitzt. Eine kleine Frau steht auf einer Leiter. #sprecher:erzaehler
-Sie stellt ein Buch zurück und steigt herunter, ohne sich festzuhalten. #sprecher:erzaehler
+Hohe Regale, grüne Leselampen, zwei Bretter, an denen niemand sitzt. Eine kleine Frau stellt auf Zehenspitzen ein Buch ganz oben ins Regal. #sprecher:erzaehler
+Dann dreht sie sich um, ohne Eile. #sprecher:erzaehler
 {teamAngekommen: Das Team aus Maple Falls. Grace Okafor. #sprecher:okafor #stimmung:laechelt|Ihr seid die Vorhut. Grace Okafor. Die Matten liegen im Lesesaal. #sprecher:okafor #stimmung:laechelt}
 Juno Martínez. Du hast im Frühjahr gegen Mae deine Dame auf ein Feld gestellt, auf dem ein Springer stand. #sprecher:okafor #stimmung:nachdenklich
 Ich dachte, der gehört mir. #sprecher:juno #stimmung:ueberrascht
@@ -190,7 +190,7 @@ Das Team! #sprecher:juno #stimmung:froh
 // nicht). Die Partie spielt cedarCreek.clubkampf; die Momente darin stehen in begegnungen.json.
 In der Bibliothek flüstert man auch beim Schach. Der lange Tisch ist geräumt bis auf ein Brett. #sprecher:erzaehler
 Daneben liegt die Nadel: ein kleines Buch aus Metall, aufgeschlagen, mit einem Springer. #sprecher:erzaehler
-{teamAngekommen: Außerhalb des Lichtkreises sitzen sie alle. Der Coach hält die Pfeife in der Faust, damit sie nicht pfeift. #sprecher:erzaehler}
+{teamAngekommen: Außerhalb des Lichtkreises hält das ganze Team den Atem an. #sprecher:erzaehler}
 {sternennachtGesehen:
     Ich bin gestern zu lange aufgeblieben. Das ist deine Schuld und die der Sterne. #sprecher:okafor #stimmung:laechelt
     Ich beschwere mich nicht. #sprecher:okafor #stimmung:laechelt
@@ -226,7 +226,7 @@ Setz dich. #sprecher:okafor #stimmung:laechelt
     Die Bronzenadel gehört dir. #sprecher:okafor #stimmung:laechelt
     -> okafor_nadel
 }
-Sie legt die Hände in den Schoß und sieht dich über die Brille an. #sprecher:erzaehler
+Sie faltet die Hände und sieht dich über die Brille an. #sprecher:erzaehler
 {clubkampfBauerGesehen and not clubkampfBauerAbgelehnt:Den Bauern wolltest du. Danach hast du hingesehen, und das zählt.|Das war keine Falle wert. Du hast sie alle gesehen.} #sprecher:okafor #stimmung:laechelt
 * [„Nicht alle.“]
 * [Nicken]
@@ -298,7 +298,7 @@ Diesmal nicht. Aber du hast lange gehalten – noch einmal? #sprecher:okafor #st
 
 === dex_erstes_treffen ===
 ~ dexGetroffen = true
-Ein Junge sitzt zwischen Kabeln und einem halb gebauten Roboter. Daneben ein Brett. #sprecher:erzaehler
+Ein Junge steht zwischen Kabeln und einem halb gebauten Roboter. Daneben ein Brett. #sprecher:erzaehler
 Dex. Halt mal. #sprecher:dex #stimmung:neutral
 Er drückt dir eine Zange in die Hand. #sprecher:erzaehler
 Fast fertig. Es ist immer fast fertig. #sprecher:dex #stimmung:nachdenklich

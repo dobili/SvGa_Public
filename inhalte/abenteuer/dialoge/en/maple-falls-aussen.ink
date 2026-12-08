@@ -481,7 +481,7 @@ Late August. Three days of packing, one long day in the car. #sprecher:erzaehler
 Past the Maple Falls town sign, water is rushing somewhere. #sprecher:erzaehler
 Birch Lane. An old wooden house with a porch, a maple in front whose leaves are already red at the edges. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
 The moving truck stands at the curb with its tailgate open. #sprecher:erzaehler #schwenk:fz11LkwRechts
-Mom turns off the engine and stays seated for a moment, her hands still on the wheel. #sprecher:erzaehler #bild:aus #schwenk:held
+Mom turns off the engine. Then the two of you stand in front of the house. #sprecher:erzaehler #bild:aus #schwenk:held
 This is it. Our house. #sprecher:mutter #stimmung:muede
 I know it's not the old apartment. But it has a yard. #sprecher:mutter #stimmung:laechelt
 And an attic as big as our whole old kitchen. #sprecher:mutter #stimmung:laechelt

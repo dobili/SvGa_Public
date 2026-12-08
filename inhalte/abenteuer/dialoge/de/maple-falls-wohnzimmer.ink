@@ -143,7 +143,7 @@ Die Schule ist die Straße runter. Frag nach Coach Delgado und dem Schachteam, j
 ~ treppeAbendGesehen = true
 Du kommst mit dem alten Brett die Treppe herunter. Auf der neunten Stufe knarrt es. #sprecher:erzaehler #klang:knarren
 Die hat schon geknarrt, als das Haus neu war. #sprecher:ambrose #stimmung:laechelt
-Unten im Wohnzimmer sitzt Mama auf dem Boden zwischen den Kartons und schraubt an einem Tisch. #sprecher:erzaehler #schwenk:mutter
+Unten im Wohnzimmer steht Mama zwischen den Kartons und sucht die Schrauben für einen Tisch. #sprecher:erzaehler #schwenk:mutter
 -> END
 
 === ankunft ===

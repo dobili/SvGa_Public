@@ -274,8 +274,7 @@
           "text": "quest.besserWerden.schritt5",
           "ereignis": {
             "art": "ort",
-            "karte": "mapleFalls.park",
-            "ausloeser": "bushaltestelle"
+            "karte": "cedarCreek.aussen"
           }
         }
       ]

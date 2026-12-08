@@ -53,6 +53,21 @@ Gegenprobe: eigener Spieler-Durchlauf Akt 2 (Hauptquest, Stand 0.3.159 mit den �
 | Ray legt die Hand auf den Stein, kein Tisch in Reichweite (008) | Ray steht zwei Felder vom Tisch | Ray geht an den Steintisch (`#gehe:ray>18,9`) |
 | Slick hat „den Tisch mit der Mulde“ freigeräumt, die Mulde ist an Rays Tisch (009) | Text | „den Steintisch neben sich“ |
 
+Gegenprobe Akt 1: eigener Spieler-Durchlauf (Hauptquest, frischer Start bis Akt 2), 45
+Szenenkarten, von einem Helfer gelesen (41 Funde). Viele Uhrfunde dort sind ein Lesefehler: Der Kopf
+der Szenenkarte nennt die Stunde am Anfang der Szene, die Zeilen selbst tragen die richtige Zeit
+(etwa „Das Wasser ist rot von der Sonne“ um 19 Uhr, Licht Abend); uhrfolge-lauf meldet 0 Funde.
+Daraus behoben:
+
+| Fund (Szene im Durchlauf) | Ursache | Behebung |
+| --- | --- | --- |
+| Questschritt „Mit Juno zu Fuß nach Cedar Creek gehen“ erledigt sich an der Bushaltestelle im Park; danach ist bis Cedar Creek keine Quest offen (016 bis 027) | Ereignis des Schritts war die Haltestelle | Der Schritt erledigt sich bei der Ankunft in Cedar Creek |
+| Juno spricht im Oktober in Cedar Creek, ist aber nicht da (043) | Am Ende von Akt 1 endet die Begleitung; Cedar Creek hatte keine Regel für Juno | Juno begleitet in Cedar Creek nach Akt 1 wie auf dem Zedernwaldweg |
+| „Juno geht neben dir her … Zwei Stunden“ bei jedem Gang über die Landstraße, auch zurück (022, 024, 027); „Juno wartet an der Landstraße“, obwohl sie schon mitgeht (016) | Übergangsdialog ohne Gedächtnis | Einmal (Variable `landstrasseMitJuno`); an der Haltestelle „Juno ist schon bei dir“ |
+| Held antwortet Ambrose laut, Juno und der Coach stehen daneben (013, 030) | Antworten als gesprochene Sätze | Im Archiv und im Clubraum als Gedanken (`#gedanke`) |
+| Karte zeigt die alte Fassung, bis man den Raum verlässt (Archiv geordnet, Kauf des Werks mit Schnee, Musikhaus, Schuppen, Neonschild) | Fassung und Jahreszeit wurden nur beim Laden gewählt | Nach einem Gespräch, das Fassung oder Jahreszeit der aktuellen Karte umschaltet, stellt sie sich neu auf (`fassungswechsel.ts`, Test) |
+| Haltungen im Text, die das Bild nicht zeigt: Mama im Auto und auf dem Boden, Okafor auf der Leiter und mit den Händen im Schoß, Dex sitzt, Sam am Fenster, Team „sitzt“ mit Coach und Pfeife, „Als der Raum leer ist“, Tische „anders“ beim Clubkampf | Text gegen Karte | Texte nach dem Bild (DE und EN; im Englischen hatte der Coach „his whistle“) |
+
 ## Offen, mit Grund
 
 | Fund | Grund |

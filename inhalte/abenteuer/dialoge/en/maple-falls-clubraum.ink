@@ -108,7 +108,7 @@ You win the pin against me. #sprecher:coachDelgado #stimmung:laechelt
 * [“What do I have to do?”]
     First the puzzles from Sam and Juno. Then a game against me. #sprecher:coachDelgado #stimmung:neutral
 - That's the law here, and I'm the police. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-By the window sits a boy with his feet up on the chair. He's been listening the whole time without looking over. That's Sam. #sprecher:erzaehler #schwenk:sam
+In the middle of the room a boy sits at a board, his feet up on the chair opposite. He's been listening the whole time without looking over. That's Sam. #sprecher:erzaehler #schwenk:sam
 // Lektorat 19.11.2026: Wer das Brett schon angesehen hat (ansehen-maple-falls), liest es nicht zweimal.
 {angesehenBrettOhneDame:The eraser is still standing on d8. #sprecher:erzaehler}
 {not angesehenBrettOhneDame:One of the boards is missing its black queen. An eraser stands in her place. #sprecher:erzaehler}
@@ -134,7 +134,7 @@ She wrote the puzzles down herself. #sprecher:coachDelgado #stimmung:laechelt
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-The desks are arranged differently. One island in the middle, the others' chairs in a semicircle. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+Today one desk is cleared for the match. The others crowd around. #sprecher:erzaehler #musik:mapleFalls.clubkampf
 The whistle lies on the teacher's desk. #sprecher:erzaehler
 The puzzles are done. Then it's time: you against me, for the club pin. #sprecher:coachDelgado #stimmung:nachdenklich
 One game. I play the way I play; I won't give you anything. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -316,7 +316,7 @@ I'll tell you where it was good and where it wasn't. Nothing more, for now. #spr
 // Sams Aufgaben erst nach dem ersten Treffen mit dem Coach: Die Quest „Das vierte Brett“ beginnt dort
 // und wartet zuerst auf Sams Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
 === sam_vor_dem_coach ===
-By the window sits a boy with his feet up on the chair, not looking up. #sprecher:erzaehler #schwenk:sam
+In the middle of the room a boy sits at a board, his feet up on the chair opposite, not looking up. #sprecher:erzaehler #schwenk:sam
 Coach first. No lineup, no puzzles. #sprecher:sam #stimmung:laechelt
 -> END
 
@@ -565,15 +565,15 @@ The screen is still standing on the desk. On it the pieces move by themselves. #
 Coach Delgado switches it off. She stands in front of it for a while. #sprecher:erzaehler #pause
 Costs nothing at first. #sprecher:coachDelgado #stimmung:ernst
 She says it to nobody. #sprecher:erzaehler
-When the room is empty, you take the board out of your bag and lay it on a desk. #sprecher:erzaehler #schwenk:held
+While the others pack up, you take the board out of your bag and lay it on a desk. #sprecher:erzaehler #schwenk:held
 {ausgangMapleFallsVictor == "niederlage":
     Ambrose shows you two moments. Precisely, and without a word too many. #sprecher:erzaehler
 - else:
     You held a difficult position, a knight down. In my day that got you into the newspaper. #sprecher:ambrose #stimmung:stolz
 }
-* [“You were startled. Earlier.”]
+* [You were startled. Earlier. #gedanke]
     Was I. #sprecher:ambrose #stimmung:bitter
-    * * [“Hale.”]
+    * * [Hale. #gedanke]
         He has his back to you. The old position lies between you. #sprecher:erzaehler
         Black to move, ever since back then. #sprecher:erzaehler #pause
         A name. There are many Hales. #sprecher:ambrose #stimmung:traurig

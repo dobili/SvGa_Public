@@ -481,7 +481,7 @@ Ende August. Drei Tage Packen, ein langer Tag im Auto. #sprecher:erzaehler #bild
 Hinter dem Ortsschild von Maple Falls rauscht irgendwo Wasser. #sprecher:erzaehler
 Birch Lane. Ein altes Holzhaus mit Veranda, davor ein Ahorn, dessen Blätter an den Rändern schon rot sind. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
 Am Bordstein steht der Umzugswagen mit offener Klappe. #sprecher:erzaehler #schwenk:fz11LkwRechts
-Mama stellt den Motor ab und bleibt einen Moment sitzen, die Hände noch am Lenkrad. #sprecher:erzaehler #bild:aus #schwenk:held
+Mama stellt den Motor ab. Dann steht ihr zusammen vor dem Haus. #sprecher:erzaehler #bild:aus #schwenk:held
 Das ist es. Unser Haus. #sprecher:mutter #stimmung:muede
 Ich weiß, es ist nicht die alte Wohnung. Aber es hat einen Garten. #sprecher:mutter #stimmung:laechelt
 Und einen Dachboden, so groß wie unsere ganze alte Küche. #sprecher:mutter #stimmung:laechelt

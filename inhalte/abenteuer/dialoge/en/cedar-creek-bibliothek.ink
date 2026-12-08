@@ -91,8 +91,8 @@ One more request. Down in the archive there are the wet boxes, and I can't manag
 // das lange Ansehen, „Whitlock.“ mit Stille (Klang: alles setzt aus bis auf die Uhr), die sechs
 // Wörter, „Aha.“ und kein Weiterfragen. Klang: Stille S13 bei „Whitlock“.
 ~ okaforGetroffen = true
-Tall shelves, green reading lamps, two boards with nobody sitting at them. A small woman is standing on a ladder. #sprecher:erzaehler
-She puts a book back and climbs down without holding on. #sprecher:erzaehler
+Tall shelves, green reading lamps, two boards with nobody sitting at them. A small woman stands on tiptoe, putting a book back on the top shelf. #sprecher:erzaehler
+Then she turns around, unhurried. #sprecher:erzaehler
 {teamAngekommen: The team from Maple Falls. Grace Okafor. #sprecher:okafor #stimmung:laechelt|You're the advance party. Grace Okafor. The mats are in the reading room. #sprecher:okafor #stimmung:laechelt}
 Juno Martínez. This spring against Mae you put your queen on a square where a knight was standing. #sprecher:okafor #stimmung:nachdenklich
 I thought it was mine for the taking. #sprecher:juno #stimmung:ueberrascht
@@ -180,7 +180,7 @@ The team! #sprecher:juno #stimmung:froh
 // nicht). Die Partie spielt cedarCreek.clubkampf; die Momente darin stehen in begegnungen.json.
 In the library you whisper even at chess. The long table has been cleared except for one board. #sprecher:erzaehler
 Next to it lies the pin: a little metal book, open, with a knight on it. #sprecher:erzaehler
-{teamAngekommen: Outside the circle of light they're all sitting. The coach holds his whistle in his fist so it won't blow. #sprecher:erzaehler}
+{teamAngekommen: Outside the circle of light the whole team holds its breath. #sprecher:erzaehler}
 {sternennachtGesehen:
     I stayed up too late last night. That's your fault, and the stars'. #sprecher:okafor #stimmung:laechelt
     I'm not complaining. #sprecher:okafor #stimmung:laechelt
@@ -216,7 +216,7 @@ Sit down. #sprecher:okafor #stimmung:laechelt
     The bronze pin is yours. #sprecher:okafor #stimmung:laechelt
     -> okafor_nadel
 }
-She folds her hands in her lap and looks at you over her glasses. #sprecher:erzaehler
+She folds her hands and looks at you over her glasses. #sprecher:erzaehler
 {clubkampfBauerGesehen and not clubkampfBauerAbgelehnt:You wanted the pawn. Afterward you looked, and that counts.|That wasn't worth a trap. You saw them all.} #sprecher:okafor #stimmung:laechelt
 * [“Not all of them.”]
 * [Nod]
@@ -288,7 +288,7 @@ Not this time. But you held on a long time – once more? #sprecher:okafor #stim
 
 === dex_erstes_treffen ===
 ~ dexGetroffen = true
-A boy sits among cables and a half-built robot. Next to him, a board. #sprecher:erzaehler
+A boy stands among cables and a half-built robot. Next to him, a board. #sprecher:erzaehler
 Dex. Hold this. #sprecher:dex #stimmung:neutral
 He presses a pair of pliers into your hand. #sprecher:erzaehler
 Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich

@@ -264,7 +264,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-aussen:Der Bach glitzert unter dem", "cedar-creek-aussen:Der Bus fährt um sieben. Am",
         "crossroads-aussen:Ganz oben, neu angeschraubt:", "ironwood-aussen:Der Bus nach Riverton fährt",
         "ironwood-kantine:Wo das Stahlbrett stand, ist", "lockport-aussen:Ein Tau rutscht, das Boot",
-        "maple-falls-park:Die Bank ist leer. Mr.", "maple-falls-park:Juno wartet an der",
+        "maple-falls-park:Die Bank ist leer. Mr.", "maple-falls-park:{begleiter == \"juno\":Juno ist schon",
         "pinewood-camp-aussen:Der Kiosk des Camps. Ezra hat", "riverton-aussen:Am Brückenkopf ist es still.",
         "riverton-aussen:Am Brückenkopf, wo sonst",
         "riverton-aussen:Am Anleger liegt ein Boot", "riverton-pavillon:Am Geländer zum Fluss steht",
@@ -350,7 +350,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "erzaehlt": (
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
-        "cedar-creek-aussen:Es ist Oktober geworden. Ihr", "maple-falls-park:Juno geht neben dir her, den",
+        "cedar-creek-aussen:Es ist Oktober geworden. Ihr",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",
         "capital-arena-halle:Hinter der Halle ist ein", "capital-arena-halle:Als die Halle leer wird,",
         "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:In der Nacht schlaft ihr im",

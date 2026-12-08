@@ -587,6 +587,12 @@
     },
     {
       "kennung": "cedarCreek",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        }
+      ],
       "brett": "ahorn",
       "name": "ort.cedarCreek.name",
       "nummer": 2,

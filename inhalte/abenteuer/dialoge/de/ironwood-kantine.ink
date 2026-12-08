@@ -79,11 +79,11 @@ VAR amplatz = true
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
-    Der Ofen in der Ecke knackt, an den langen Tischen klappern Figuren. #sprecher:erzaehler
+    Der Ofen in der Ecke knackt. Auf den Tischen warten aufgebaute Bretter. #sprecher:erzaehler
 - nadelIronwood > clubkampfIronwoodNadel:
     Es riecht nach Kaffee, Eisen und nassen Jacken. #sprecher:erzaehler
 - else:
-    {~Der Ofen in der Ecke knackt, an den langen Tischen klappern Figuren.|Big Joe stellt Figuren auf sein Stahlbrett, eine nach der anderen. Es klirrt kein einziges Mal.|Es riecht nach Kaffee, Eisen und nassen Jacken.} #sprecher:erzaehler
+    {~Der Ofen in der Ecke knackt. Auf den Tischen warten aufgebaute Bretter.|Big Joe stellt Figuren auf sein Stahlbrett, eine nach der anderen. Es klirrt kein einziges Mal.|Es riecht nach Kaffee, Eisen und nassen Jacken.} #sprecher:erzaehler
 }
 {
 - not bigJoeGetroffen: -> big_joe_erkennt
@@ -133,7 +133,7 @@ Steckt sie noch die Hände in die Ärmel? Wenn sie nachdenkt? #sprecher:bigJoe #
     Eine Lücke, so breit wie eine Hand. Darunter ein Schildchen aus Messing: 2001. #sprecher:erzaehler
 }
 ~ pokalregalGesehen = true
-Deine Oma wohnt noch in der Elm Street. Nummer zehn, das Eckhaus mit dem grünen Geländer. #sprecher:bigJoe #stimmung:nachdenklich
+Deine Oma wohnt noch in der Elm Street. Nummer zehn, das braune Haus mit den Blumenkästen. #sprecher:bigJoe #stimmung:nachdenklich
 Geh hin. Ruth hat dich nicht mehr gesehen, seit du so klein warst. #sprecher:bigJoe #stimmung:nachdenklich
 Und wenn du deine Mutter siehst: Big Joe lässt grüßen. #sprecher:bigJoe #stimmung:laechelt
 Und dass es ihm leidtut. #sprecher:bigJoe #stimmung:ernst #pause:2
@@ -171,7 +171,7 @@ Du weißt es nicht. #sprecher:erzaehler
 
 = morgen
 ~ morgenNachFeier = true
-Big Joe hat Ringe unter den Augen wie Kohlestriche. Er hält sich an seinem Kaffee fest. #sprecher:erzaehler #musik:aus
+Big Joe hat Ringe unter den Augen wie Kohlestriche. Er gähnt zweimal hintereinander. #sprecher:erzaehler #musik:aus
 Kumpel, ich hab drei Stunden geschlafen. Wenn ich heute verliere, liegt es an deiner Mutter und am Schinken. #sprecher:bigJoe #stimmung:muede
 * [„Sie können es verschieben.“]
     Verschieben! Hier wird nicht verschoben, hier wird geschichtet. #sprecher:bigJoe #stimmung:lacht
@@ -236,14 +236,14 @@ Festgehalten, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
 }
 Ach, Kumpel. Ach, Kumpel. #sprecher:bigJoe #stimmung:muede #musik:aus
 Er legt seinen König um, mit einem Finger. Auf dem Stahl klingt es leise. #sprecher:erzaehler #pause
-In der ersten Reihe hat Mama beide Hände vor dem Mund. #sprecher:erzaehler
+Neben dem Tisch hat Mama beide Hände vor dem Mund. #sprecher:erzaehler
 Grundreihe. Du hast es dem Kumpel gesagt, Laurie. #sprecher:bigJoe #stimmung:froh
 Dreißig Jahre, und du kennst mich immer noch. #sprecher:bigJoe #stimmung:froh
 Er steckt dir das Zahnrad an die Jacke, neben die anderen Nadeln. #sprecher:erzaehler #klang:fanfare
 {feierGesehen:
     Revanche, wenn ich ausgeschlafen bin! #sprecher:bigJoe #stimmung:froh
 }
-Die Kantine brüllt. #sprecher:erzaehler
+Big Joe lacht so laut, dass die Fenster klirren. #sprecher:erzaehler
 {not abschiedGesehen:
     Im Lärm sagt Ambrose etwas. Du verstehst es fast nicht. #sprecher:erzaehler #pause
     Es war schön, und es hat gestimmt. Beides. #sprecher:ambrose #stimmung:still #musik:ambrose.mama
@@ -304,7 +304,7 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 === feier ===
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
-{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Jemand holt einen Schinken aus dem Kühlraum.} Priya steigt auf einen Stuhl und hält eine Rede über Tragwerke. Alle klatschen. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
+{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Big Joe holt einen Schinken aus dem Kühlraum.} Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
 Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler #schwenk:hank
 Laurie kam mit neun zum ersten Mal her, an der Hand ihres Vaters. Hat das Stahlbrett angefasst und gesagt: Das ist kalt. #sprecher:bigJoe #stimmung:froh #schwenk:held
 Den Pokal von 2001 hatte ich schon gekauft. Vorher. #sprecher:bigJoe #stimmung:nachdenklich
@@ -313,11 +313,11 @@ Wo ist er? #sprecher:mutter #stimmung:ueberrascht #musik:aus
 Im Schrank. Bei mir zu Hause. #sprecher:bigJoe #stimmung:traurig
 Ich hab ihn nicht zurückgeben können. Und hinstellen auch nicht. #sprecher:bigJoe #stimmung:traurig
 Mama legt ihm die Hand auf den Arm. Mehr nicht. #sprecher:erzaehler #pause:2
-Du hast Mama noch nie so gesehen: rote Wangen, die Ärmel hochgeschoben, mitten unter Leuten, die sie Laurie nennen. #sprecher:erzaehler #musik:ironwood.feier
-Um eins singt jemand. Um halb zwei schläft Juno auf zwei Stühlen. #sprecher:erzaehler #uhr:1
+Du hast Mama noch nie so gesehen: rote Wangen, die Ärmel hochgeschoben, zwischen Big Joe, Hank und Priya, die sie Laurie nennen. #sprecher:erzaehler #musik:ironwood.feier
+Um eins singt Big Joe. Um halb zwei fallen Juno die Augen zu. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
-Am Morgen riecht die Kantine nach kaltem Kaffee. Jemand hat dir eine Arbeitsjacke übergelegt. #sprecher:erzaehler #uhr:morgen
+Am Morgen riecht die Kantine nach kaltem Kaffee. #sprecher:erzaehler #uhr:morgen
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 
@@ -351,10 +351,10 @@ Am Morgen riecht die Kantine nach kaltem Kaffee. Jemand hat dir eine Arbeitsjack
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
 Ihr fahrt am Samstag, mit dem Wagen, Juno auf der Rückbank. Mama redet die ganze Fahrt über das Wetter. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+6
 An der Eisenbrücke wird sie still. #sprecher:erzaehler
-Vor dem Haus mit dem grünen Geländer bleibt sie eine Minute sitzen, die Hände am Lenkrad. #sprecher:erzaehler #pause:2
+Vor dem Haus mit den Blumenkästen bleibt sie eine Minute sitzen, die Hände am Lenkrad. #sprecher:erzaehler #pause:2
 Was sie und Oma Ruth an der Tür sagen, weißt du nicht. Du bleibst im Wagen. #sprecher:erzaehler
 Manche Dinge gehören einem nicht. #sprecher:erzaehler
-In der Kantine bullert der Ofen. Sie sind alle da, Hank und Priya und ein Dutzend andere in Arbeitsjacken. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus
+In der Kantine bullert der Ofen. Hank und Priya sind schon da, in ihren Arbeitsjacken. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
 Als Mama in der Tür steht, wird es still wie in einer Kirche. #sprecher:erzaehler #schwenk:held #gehe:mama>bigJoe>nebenbei

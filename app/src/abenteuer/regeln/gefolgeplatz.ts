@@ -107,11 +107,32 @@ export interface Folgelage {
  * sonst das freie Feld beim Helden (freiesFeldBeim). Ist nirgends etwas frei, das Spurfeld wie
  * bisher.
  * Steht der Held (`andere` gesetzt), gilt dasselbe zuerst nur für Felder, über und unter denen
- * niemand steht; erst wenn keines frei ist, wie oben.
+ * niemand steht; erst wenn keines frei ist, wie oben. Dann nie das Feld des Helden oder das direkt
+ * davor (verdecktHelden), solange irgendein anderes Feld beim Helden frei ist.
  * Beispiel: Der Held geht auf Junos Feld zurück; die Spur liefert sein Feld → Juno tritt seitlich
  * neben ihn. Mrs. Okafor steht auf Junos Spurfeld → Juno bleibt neben dem Helden.
  */
 export function folgeziel(lage: Folgelage, frei: Feldfrage, begehbar: Feldfrage): Kachelfeld {
+  const { held, andere } = lage;
+  const feld = folgezielOhneSchutz(lage, frei, begehbar);
+  if (!andere || !verdecktHelden(feld, held)) return feld;
+  // Im Gespräch nie auf dem Feld des Helden oder direkt davor (Akt-2-Nachprüfung S2, 8.12.2026).
+  const daneben: Feldfrage = (x, y) => frei(x, y) && !verdecktHelden({ x, y }, held);
+  return freiesFeldBeim(held, lage.blick, daneben, begehbar) ?? feld;
+}
+
+/**
+ * Deckte ein Begleiter auf diesem Feld den Helden zu? Auf seinem Feld oder direkt davor (eine Zeile
+ * darunter, dort wird er über ihm gezeichnet). Warum (strenge Akt-2-Nachprüfung S2, 8.12.2026):
+ * Juno stand im Gespräch auf oder vor dem Feld des Helden und verdeckte ihn.
+ * Beispiel: Held (5, 5) → (5, 5) und (5, 6) ja, (4, 5) und (5, 4) nein.
+ */
+export function verdecktHelden(feld: Kachelfeld, held: Kachelfeld): boolean {
+  return feld.x === held.x && (feld.y === held.y || feld.y === held.y + 1);
+}
+
+/** folgeziel ohne den Schutz des Helden im Gespräch (die bisherige Wahl). */
+function folgezielOhneSchutz(lage: Folgelage, frei: Feldfrage, begehbar: Feldfrage): Kachelfeld {
   const { ziel, held, aktuell, andere } = lage;
   if (andere) {
     const passt: Feldfrage = (x, y) => frei(x, y) && !senkrechtBesetzt({ x, y }, andere);

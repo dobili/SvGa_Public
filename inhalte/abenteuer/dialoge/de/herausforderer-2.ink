@@ -299,7 +299,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_derya_erst ===
 ~ getroffenBotDerya = true
-Ein Mädchen mit Kopfhörern um den Hals tippt mit dem Fuß im Takt. #sprecher:erzaehler
+Ein Mädchen im lila Pulli tippt mit dem Fuß einen Takt, den nur sie hört. #sprecher:erzaehler
 Hey. Derya. Mein Zug kommt erst in einer Stunde. Schach? #sprecher:botDerya #stimmung:laechelt
 Ich suche Gabeln, schneller als alle in meiner Klasse und schneller als mein Cousin Yusuf. Finden ist was anderes. #sprecher:botDerya #stimmung:laechelt
 Nur meine eigenen Fehler sehe ich nicht so schnell. Die sind leiser. #sprecher:botDerya #stimmung:laechelt

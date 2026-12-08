@@ -245,7 +245,7 @@ Unsere Waschfrau hätte geweint. Vor Glück, nehme ich an. #sprecher:ambrose #st
 === blick_wegCedarRiverton_zedernwald_bach ===
 {ambroseFehlt(): -> END}
 Wir gehen zu Fuß in die nächste Stadt. Das hätte meinen Schuhen gefallen und meinem Stolz weniger. #sprecher:ambrose #stimmung:lacht
-Aber der Bach hält Schritt. Ein Weg mit Wasser daneben ist nie ganz einsam. #sprecher:ambrose #stimmung:laechelt
+Und die Zedern halten Schritt. Ein Weg unter Bäumen ist nie ganz einsam. #sprecher:ambrose #stimmung:laechelt
 * [Zu Fuß sieht man mehr. #gedanke]
     So ist es. Aus der Kutsche sah ich immer nur den Rücken des Kutschers. #sprecher:ambrose #stimmung:lacht
 * [Meine Füße tun weh. #gedanke]

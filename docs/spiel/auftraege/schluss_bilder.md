@@ -251,3 +251,19 @@ Nachtrag (8.12.2026 abends):
   GEPRUEFT mit Grund. Weitere Fenster statt Türen gibt es nicht; auch die Glastüren mit dem höchsten
   Glasanteil (Polizei, Post, Feuerwache, Lobby, Waschsalon, Diner Maple Falls) habe ich am Bild geprüft.
   Dauertest `test_abenteuer_tuerbild.py` mit SVGA_PRIVAT (15 Sekunden).
+
+## Bildwünsche aus der strengen Nachprüfung Akt 1 und 2 (8.12.2026 nachts)
+
+- Ankünfte am Kartenrand: Ironwood (Abhang von der Brücke) bekommt am oberen Ende der Gasse eine Steintreppe
+  `iw12AbhangTreppe` (flach gezeichnet), Riverton am Treidelpfad einen Pfeilwegweiser `wc5Wegweiser` (alle Fassungen).
+- Pavillon Riverton: Die Spielerpaare sitzen sich am Steintisch gegenüber, zu jeder Zeit (vorher nebeneinander, nur am Tag).
+- Kantine Ironwood: zwölf Festgäste abends (16 bis 24 Uhr) an den langen Tischen, einander gegenüber.
+- Wohnwagen Slick: drei Dosenpokale (rot, blau, grün) auf dem Brett über dem Bett, neu gezeichnet.
+- Brückenwärterhaus: Schild „Brückenwärter. Bitte klopfen.“ neben der vernagelten Tür (im Bild).
+- Busfahrt nach Silicon Bay: Zeile geteilt, erst Bus im Schnee, dann neues Szenenbild an der Küste (Gemini S32,
+  `fernbusKueste`).
+- Imani: Klapptisch mit deutlichem Tablet, Imani schaut zum Tisch.
+- Blechschild am Anleger: steht neben dem Auslöser, im Ausschnitt der Szene.
+- Akt 1: Busse in Cedar Creek und im Park gelb wie im Szenenbild der Fahrt; Geländer an der Nordkante des Stegs in
+  Cedar Creek. Offen: Treppe im Dachboden (Vorgabe des Autors RO32: Treppe im Loch mit 25 % Deckkraft, deshalb
+  wirkt es schwarz; Rückfrage), Clubraumtür (die Tür ist da, der Ausschnitt der Ankunft zeigt sie nicht, Kamera).

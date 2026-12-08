@@ -88,11 +88,11 @@ VAR ablauf = "szene"
 === slick_erstes_treffen ===
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
-Steintische mit eingelassenen Brettern, glatt gespielt von sehr vielen Händen. An zweien schlagen Leute auf die Uhren. #sprecher:erzaehler
-{angesprochen:Daneben steht einer mit Kuriertasche. Er spielt im Stehen gegen die am Tisch, ohne hinzusehen, und redet dabei.|Einer mit Kuriertasche lässt seine Partie am Steintisch stehen und kommt herüber. Über die Schulter ruft er noch zum Tisch zurück:} #sprecher:erzaehler
+Steintische mit eingelassenen Brettern, glatt gespielt von sehr vielen Händen. #sprecher:erzaehler
+{angesprochen:Mitten im Pavillon steht einer mit Kuriertasche und redet, ohne Luft zu holen.|Einer mit Kuriertasche kommt herüber und redet schon, bevor er da ist:} #sprecher:erzaehler #schwenk:slick
 Zwei Angriffe, ein Zug. Das nennt man Gabel, und ich esse damit. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Schade um deinen Turm. #sprecher:slick #stimmung:froh
-{angesprochen:Er schlägt auf die Uhr. Dann sieht er euch.|Am Tisch drückt jemand für ihn auf die Uhr. Er grinst euch an.} #sprecher:erzaehler
+{angesprochen:Dann sieht er euch richtig an.|Er grinst euch an.} #sprecher:erzaehler
 Kundschaft! #sprecher:slick #stimmung:lacht
 Slick. Eigentlich Marcus, aber so nennt mich keiner. #sprecher:slick #stimmung:laechelt
 Nicht mal meine Mutter. #sprecher:slick #stimmung:laechelt
@@ -144,13 +144,13 @@ Sonntag ist das letzte Spiel. Bist du so weit? #sprecher:slick #stimmung:nachden
     Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
 Trotzdem sind alle gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu. #sprecher:erzaehler
-Slick hat den Steintisch neben sich freigeräumt. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler
+Slick wartet in der Mitte des Pavillons, am großen Bodenbrett. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler #schwenk:slick
 Er redet kaum. #sprecher:erzaehler
 Blitz? Drei Minuten. #sprecher:slick #stimmung:laechelt
 Wie es sich gehört. #sprecher:slick #stimmung:laechelt
 Eile ist sein Pferd. Steig nicht mit auf. #sprecher:ambrose #stimmung:nachdenklich
 * [„Fünfundvierzig Minuten.“]
-    Draußen am Geländer geht ein Murmeln durch die Schirme. Tamsin verdreht die Augen. #sprecher:erzaehler
+    Am Geländer murmeln Pops und Mr. Harlan. Tamsin verdreht die Augen. #sprecher:erzaehler #schwenk:harlanPavillon
     Slick grinst, schief, mit einem Mundwinkel. #sprecher:erzaehler
     Die Okafor hat dich verdorben. #sprecher:slick #stimmung:lacht
     Gut. Dann eben lang. #sprecher:slick #stimmung:laechelt
@@ -176,7 +176,7 @@ Jedes Mal. Vierzehn Jahre lang. #sprecher:slick #stimmung:nachdenklich
 
 === slick_nach_niederlage ===
 // Lektorat 19.11.2026: Der Applaus gehört zum Sonntag, nicht zu jedem späteren Ansprechen.
-{not slickNiederlageGesehen: Die Leute unter den Schirmen klatschen. Es war ihr Mann. #sprecher:erzaehler}
+{not slickNiederlageGesehen: Am Geländer klatschen sie. Es war ihr Mann. #sprecher:erzaehler}
 ~ slickNiederlageGesehen = true
 Gut gekämpft. Aber Riverton bleibt bei mir. #sprecher:slick #stimmung:laechelt
 Noch einmal, solange es den Pavillon gibt? #sprecher:slick #stimmung:laechelt
@@ -258,8 +258,8 @@ Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müs
 ~ rivertonMontagErlebt = true
 Im Pavillon stehen Bildschirmtische. Sechs Stück, links und rechts je drei, weiß. #sprecher:erzaehler #musik:konzern.flaeche #gehe:held>slick
 Die Steintische sind weg. Am Rand stehen Kisten mit dem Logo von Perfect Move. #sprecher:erzaehler
-Auf dem Boden sieht man noch, wo sie standen: vier helle Flecken im Holz. #sprecher:erzaehler #pause:2
-Slick steht in der Mitte und packt die Steinplatte mit der Mulde in seine Kuriertasche. Ohne das Reden sieht er jünger aus. #sprecher:erzaehler #schwenk:slick
+Von den Steintischen ist nichts geblieben. #sprecher:erzaehler #pause:2
+Slick steht in der Mitte, die Kuriertasche über der Schulter. Darin steckt die Steinplatte mit der Mulde. Ohne das Reden sieht er jünger aus. #sprecher:erzaehler #schwenk:slick
 Die haben sie mir gelassen. Einer von den Arbeitern hat weggeguckt. #sprecher:slick #stimmung:laechelt
 * [Warten]
 - Er zieht den Riemen fest. #sprecher:erzaehler
@@ -374,7 +374,7 @@ Der Tisch redet auch nicht. Vielleicht deshalb. #sprecher:tamsin #stimmung:nachd
 
 === ray_erstes_treffen ===
 ~ rayGetroffen = true
-{angesprochen:Ein älterer Herr in seinem besten braunen Filzhut kommt zu dir, zwei Figuren noch in der Hand.|Ein älterer Herr in seinem besten braunen Filzhut stellt geduldig die Figuren auf.} #sprecher:erzaehler
+{angesprochen:Ein älterer Herr in seinem besten braunen Filzhut kommt zu dir.|Ein älterer Herr in seinem besten braunen Filzhut wartet im Pavillon, als hätte er einen Fahrplan.} #sprecher:erzaehler #schwenk:ray
 Ray. Dreißig Jahre Bus gefahren, sechzig Jahre hier gespielt, beides mit Fahrplan. #sprecher:ray #stimmung:laechelt
 {reiheTamsinBestanden: -> ray_reihe}
 -> ray_erst_tamsin
@@ -392,7 +392,7 @@ Also fährst du zu der anderen. #sprecher:ray #stimmung:laechelt
 
 === ray_mulde ===
 ~ moldeGefuehlt = true
-Er geht zum Steintisch und legt seine große Hand auf den Stein. #sprecher:erzaehler #gehe:ray>18,9
+Er geht zum Steintisch und legt seine große Hand auf den Stein. #sprecher:erzaehler #gehe:ray>18,9;held>20,10
 Hier hab ich neunundsechzig gegen Odum verloren. Und zweiundsiebzig. #sprecher:ray #stimmung:laechelt
 Und jedes Jahr danach. Der Stein ist hier dünner als da drüben – fühl mal. #sprecher:ray #stimmung:laechelt
 * [Die Hand auf den Stein legen]
@@ -400,7 +400,7 @@ Und jedes Jahr danach. Der Stein ist hier dünner als da drüben – fühl mal. 
     Du nickst. Dann legst du die Hand doch hin. #sprecher:erzaehler
 - Es stimmt. Eine flache Mulde, wo sechzig Jahre lang Hände gelegen haben. #sprecher:erzaehler #pause:2
 Eine Gabel ist ein Zug, der zwei Briefe auf einmal zustellt. #sprecher:ambrose #stimmung:laechelt
-Ambrose sagt es freundlich. Aber zwischen zwei Sätzen geht sein Blick hinaus auf die Wiese. #sprecher:erzaehler
+Ambrose sagt es freundlich. Aber zwischen zwei Sätzen sieht er weg, hinaus über das Geländer. #sprecher:erzaehler
 -> ray_reihe_wahl
 
 === ray_reihe_wahl ===
@@ -495,7 +495,7 @@ Hast du's gesehen? Er guckt nur nach vorn. #sprecher:tamsin #stimmung:nachdenkli
 === slick_unterwegs ===
 {ablauf == "nacht": In der Bahnhofshalle sitzt Slick auf einer Bank, den Rucksack als Kissen, und spielt Blitz gegen sich selbst.|Slick sitzt auf einer Bank am Brunnen und dreht eine Limonadendose in der Hand.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Clubkampf sagt er, wo es weitergeht.
-{rivertonMontagGesehen:Ohne Pavillon ist Pause. Blitz gibt's wieder auf der Treppe unter der Steinbrücke.|Blitz gibt's später. Jetzt ist Pause, sogar für mich.} #sprecher:slick #stimmung:lacht
+{rivertonMontagGesehen:Ohne Pavillon ist Pause. Blitz gibt's wieder auf der Treppe unter der Steinbrücke.|{~Blitz gibt's später. Jetzt ist Pause, sogar für mich.|Auch ich muss mal Luft holen. Selten, aber es kommt vor.}} #sprecher:slick #stimmung:lacht
 -> END
 
 // Zuschauer beim Clubkampf (Fund des Autors 8.12.2026): Pops, Harlan und Albescu stehen am Geländer,

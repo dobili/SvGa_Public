@@ -245,7 +245,7 @@ Our washerwoman would have wept. For joy, I presume. #sprecher:ambrose #stimmung
 === blick_wegCedarRiverton_zedernwald_bach ===
 {ambroseFehlt(): -> END}
 We're walking to the next town. My shoes would have liked that, my pride less so. #sprecher:ambrose #stimmung:lacht
-But the creek keeps pace. A road with water beside it is never quite lonely. #sprecher:ambrose #stimmung:laechelt
+And the cedars keep pace. A road under trees is never quite lonely. #sprecher:ambrose #stimmung:laechelt
 * [You see more on foot. #gedanke]
     So it is. From the coach I only ever saw the coachman's back. #sprecher:ambrose #stimmung:lacht
 * [My feet hurt. #gedanke]

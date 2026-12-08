@@ -3346,14 +3346,7 @@
       "moebel": "wg4Zettelschild",
       "feld": [25, 16]
     },
-    {
-      "moebel": "cc3Raetseltafel",
-      "feld": [3, 12]
-    },
-    {
-      "moebel": "wg4Schild",
-      "feld": [7, 12]
-    },
+    { "moebel": "wg12OrtsschildTafel", "feld": [3, 10] },
     {
       "moebel": "wg5Wegweiser",
       "feld": [51, 16]

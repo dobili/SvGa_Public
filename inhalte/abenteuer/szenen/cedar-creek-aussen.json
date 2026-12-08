@@ -68,6 +68,7 @@
     "##################################################~~~~~#####"
   ],
   "objekte": [
+    { "moebel": "gelaenderHolzWaagrecht", "feld": [50, 14], "versatz": [0, -12] },
     {
       "moebel": "cc4Drechslerei",
       "feld": [1, 9]
@@ -695,7 +696,7 @@
       "feld": [44, 38]
     },
     {
-      "moebel": "caBus",
+      "moebel": "heSchulbus",
       "feld": [31, 23],
       "bauteil_ok": true,
       "wenn": "endeAkt1Gesehen"

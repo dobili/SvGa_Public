@@ -7352,6 +7352,31 @@
       "maske": ["......", "......", "######", "######", "######", "######"],
       "sortierlinie": 90,
       "boden_bereiche": [[44, 94, 60, 98]]
+    },
+    "mf12Postbuendel": {
+      "quelle": "spiel/eigene/postbuendel.png",
+      "breite": 12,
+      "hoehe": 8,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "liegt auf dem Esstisch",
+      "beschreibung": "Ein Jahr Post mit Gummiband (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Wohnzimmer nach dem Epilog)"
+    },
+    "mf12Geigenkasten": {
+      "quelle": "spiel/eigene/geigenkasten.png",
+      "breite": 24,
+      "hoehe": 10,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "liegt flach auf dem Boden",
+      "ebene": "boden",
+      "beschreibung": "Geigenkasten, in dem die Figuren reisten (flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Dachboden im Epilog, Nachspiel-Bündel D, 011)"
     }
   }
 }

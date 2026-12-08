@@ -704,7 +704,10 @@
     }
   ],
   "figuren": [
-    { "name": "botSimon", "feld": [16, 14] },
+    {
+      "name": "botSimon",
+      "feld": [16, 14]
+    },
     {
       "name": "slick",
       "feld": [6, 11]
@@ -740,6 +743,39 @@
         "tun": "sitzt am Brett und wettet um eine Limonade",
         "wann": "tag",
         "sagt": "statist.riverton.pavillon.wettender",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "gegenspieler",
+      "typ": "statist",
+      "feld": [19, 7],
+      "eigenschaften": {
+        "tun": "sitzt neben dem Wettenden am Steintisch und schlägt auf die Uhr",
+        "wann": "tag",
+        "sagt": "statist.riverton.pavillon.gegenspieler",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "blitzerin",
+      "typ": "statist",
+      "feld": [3, 7],
+      "eigenschaften": {
+        "tun": "sitzt am Steintisch und spielt Blitz",
+        "wann": "tag",
+        "sagt": "statist.riverton.pavillon.blitzerin",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "blitzer",
+      "typ": "statist",
+      "feld": [5, 7],
+      "eigenschaften": {
+        "tun": "sitzt am Steintisch und spielt Blitz",
+        "wann": "tag",
+        "sagt": "statist.riverton.pavillon.blitzer",
         "sitzt": "unten"
       }
     }

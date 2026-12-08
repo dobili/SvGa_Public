@@ -119,8 +119,15 @@ function Momente(p: AuswertungEigenschaften & { seite: Color; beiSeite: (s: Colo
   const partie = p.eintrag.partie;
   const [phasenwahl, setzePhasenwahl] = useState<Phasenwahl | null>(null);
   const [versuch, setzeVersuch] = useState<{ moment: Moment; titel: string } | null>(null);
-  const kontext: Momentkontext = { partie, urteile: p.urteile, seite: p.seite, phasen: p.phasen };
+  const kontext: Momentkontext = {
+    partie,
+    urteile: p.urteile,
+    seite: p.seite,
+    phasen: p.phasen,
+    werte: p.eintrag.werte,
+  };
   const alle = momente(kontext);
+  const entschieden = alle.find((m) => m.art === "entschieden");
   const zeichenAn = (index: number) => p.urteile.find((u) => u.index === index)?.zeichen ?? "";
   const grund = { eintrag: p.eintrag, urteile: p.urteile, theorie: p.theorie };
   return (
@@ -141,6 +148,7 @@ function Momente(p: AuswertungEigenschaften & { seite: Color; beiSeite: (s: Colo
         werte={p.eintrag.werte}
         urteile={p.urteile}
         wechsel={phasenwechsel(p.phasen)}
+        entschieden={entschieden ? entschieden.index + 1 : null}
         beiStelle={(stelle) => p.beiSprung({ stelle, marken: [] })}
         beiPhase={(phase) => setzePhasenwahl((alt) => ({ phase, mal: (alt?.mal ?? 0) + 1 }))}
         zugname={(stelle) =>

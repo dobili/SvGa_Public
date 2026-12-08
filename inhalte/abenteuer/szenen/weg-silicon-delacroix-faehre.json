@@ -1306,6 +1306,13 @@
     {
       "moebel": "cc5Poller",
       "feld": [18, 73]
+    },
+    {
+      "moebel": "sd12BrettGerahmt",
+      "feld": [12, 65],
+      "versatz": [4, 2],
+      "vorn": true,
+      "ebene": 12
     }
   ],
   "ausloeser": [
@@ -1446,10 +1453,10 @@
     {
       "name": "delfin",
       "typ": "tier",
-      "feld": [25, 60],
+      "feld": [24, 54],
       "eigenschaften": {
-        "von": "25,70",
-        "bis": "25,45",
+        "von": "24,58",
+        "bis": "24,47",
         "verhalten": "schwimmen"
       }
     },

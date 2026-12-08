@@ -672,6 +672,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### App: Website, erster Start und Rundgang
 
+- [ ] N3043. **Drei Webseiten (8.12.2026):** Erst nach dem Einrichten in Cloudflare (Teil 2,
+      W1). Auf dem Handy nacheinander öffnen:
+      chessfare.com: Logo, ein Satz, „Bald bei Google Play“, Geschichte, Merkmale, Fotos aus dem
+      Spiel, das Buch mit Thalia, Amazon und ISBN (kein Link auf schach-von-grund-auf.com), „Für
+      Eltern und Lehrkräfte“, ganz unten „Jetzt schon spielen“; oben „English“ wechselt auf
+      chessfare.com/en/.
+      chess-from-the-ground-up.com: englische Buchseite mit englischem Cover, bei den Shops
+      Platzhalter („link to follow“), Vorzüge von App und Spiel mit Fotos; „Open the app“ startet
+      die App auf Englisch.
+      schach-von-grund-auf.com: nach den Shops neu „Was die App kann“ und „Chessfare: das
+      Schach-Abenteuer in der App“ mit Fotos, oben „English“.
+      Stimmen Texte und Reihenfolge? Gibt es einen Satz, den du anders willst?
 - [ ] N2156. **Website, Shops:** Fehlt auf schach-von-grund-auf.com neben „bei Thalia“ und „bei
       Amazon“ ein Shop (etwa der Verlag)? Vorgeprüft: Links, ISBN, Lizenzen-Link, Wortlaut im
       Impressum (GPL „oder jeder späteren Version“) und Absatz zum Teilen im Datenschutz.
@@ -714,6 +726,21 @@ einige Sekunden.
       Tablet gut an?
       Vorgeprüft: Karten lesbar, die nächste schaut rechts hervor, wirkt nicht wie ein Formular;
       Zähler, Pfeile, Phasenkarten, hell, dunkel, quer (Chromium, Handygröße).
+- [ ] N3044. **Zeitklasse nach genutzter Zeit:** Eine gewertete Partie mit „Klassisch 30 + 20“
+      gegen einen schwachen Bot schnell herunterspielen (mindestens 20 eigene Züge, zusammen nur
+      wenige Minuten), dann aufgeben. Steht in „Zuletzt gespielt“ (Partienliste) „gewertet als
+      Blitz“, und bewegt sich im Profil die Blitz-Wertung statt der klassischen? Danach unter
+      Einstellungen, „Bots und Wertung“, den Schalter „Zeitklasse nach genutzter Zeit“ ausschalten
+      und dasselbe noch einmal: Jetzt zählt die Partie für Klassisch.
+      Regel: Nur herabstufen, nie hinauf, erst ab 20 eigenen Zügen, Grenzen wie bei der Uhrwahl
+      (Schnitt je Zug mal 40 Züge: unter 8 Minuten Blitz, unter 25 Schnellschach). Gilt auch für
+      Partien gegen Bots aus dem Abenteuer, die für die App zählen.
+- [ ] N3045. **Uhrstand je Zug:** Nach einer Partie mit Uhr in der Zugliste zurückgehen: Zeigen
+      die Uhren über und unter dem Brett den Stand nach dem gezeigten Zug? In der Zeitleiste der
+      Auswertung trägt jede Momentkarte klein „4:32 auf der Uhr · 3 s überlegt“; passt das zu
+      dem, was du gespielt hast? Beim PGN-Export steht hinter jedem Zug {[%clk 0:04:32]}; Lichess
+      zeigt das beim Einlesen als Uhr an. Gilt nur für Partien, die ab dieser Version gespielt
+      werden.
 
 ### App: Varianten
 
@@ -790,6 +817,22 @@ Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfeh
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
 
+### W1 Webseiten: in Cloudflare einrichten (8.12.2026)
+
+Die Seiten sind gebaut; damit sie unter den neuen Domains erscheinen, braucht es drei Schritte
+im Dashboard von Cloudflare (Workers & Pages):
+
+1. Worker `schach-von-grund-auf` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+   `chess-from-the-ground-up.com`, danach ebenso `www.chess-from-the-ground-up.com`.
+2. Worker `chessfare` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+   `www.chessfare.com` (chessfare.com selbst ist schon eingetragen).
+3. Die alte Adresse `chessfare.schach-von-grund-auf.com` bleibt eingetragen: Ihre Startseite
+   leitet jetzt auf chessfare.com um, die App darunter bleibt, damit dein Spielstand dort nicht
+   verloren geht.
+
+Die englische Buchseite kommt vom Haupt-Worker und erscheint deshalb erst, wenn die Änderung auf
+main ist; chessfare.com zeigt sie, sobald sie auf beta ist. Danach N3043 testen.
+
 ### Q22 Schach-Abenteuer: Runde 7 (10.11.2026)
 
 - [ ] Q22-1. **Der Wanderer mit dem gelben Rucksack:** Seit „Das Spiel steht für sich“ (13.11.2026)
@@ -865,3 +908,252 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
       mit Gegnern im ganzen Land, die mit Hale war die letzte (so jetzt in der Story-Bibel). Der
       Roman sagt jetzt wie das Spiel „hundertsechzig Jahre lang darauf gestarrt“ statt „seit New
       York“. Schon umgesetzt, Widerspruch genügt.
+
+### Schlussrunde 8.12.2026 (Helfer, Zweig `schluss/release`)
+
+Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
+Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
+
+- [ ] N3400. **Vorgeprüft in der Schlussrunde:** N3034 (Bots ohne Titel unter 2400: Dauertest
+      `titelregel.test.ts` grün, dazu jetzt auch die Stufennamen, siehe N3401), N3020 (Profilkarten
+      zuklappen: Oberflächentest „zuklappen, nach Neuladen zu, wieder aufklappen“ grün), N2997
+      (Besiegte Bots und Bot-Album: Oberflächentests grün), N3026 (Brocken: Luca, Erika, Johanna,
+      Samira, Elias, Tanaka, Ole, Melek und Opa Walter stehen mit ihren Stärken 945 bis 2496 in den
+      Daten der Orte). Bei diesen Punkten bleibt für dich nur der Eindruck am Handy.
+- [ ] N3401. **Namen der Spielstufen nach ihrer Stärke (Schach-App):** Schon umgesetzt,
+      Widerspruch genügt. Stufe 9 hieß „Großmeister“, gemessen spielt sie um 2050 (Lichess
+      Schnellschach, etwa FIDE 1800); Stufe 8 „Meister“ bei 1977. Nach deiner Titelregel (Titel erst
+      ab 2400) heißen sie jetzt: Stufe 7 „Erfahrener Vereinsspieler“ (vorher „Experte“), Stufe 8
+      „Turnierspieler“, Stufe 9 „Starker Turnierspieler“. Stufe 1 bis 6 und 10 (Engine) bleiben.
+      Ansehen unter Spielen › Gegner › Stufe.
+- [ ] N3402. **Lupe mit deutschen Eröffnungsnamen (Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Die Lupe vor einer Partie zeigte englische Namen („Eröffnung: French
+      Defense“), jetzt „Französische Verteidigung“, „Italienische Partie“, „Spanische Partie“,
+      „Londoner System“ usw. Ansehen: vor einer Herausforderung mit der Lupe im Deck.
+- [ ] N3403. **Wirtschaft nachgestimmt (Schach-Abenteuer, ändert N3041):** Schon umgesetzt,
+      Widerspruch genügt. Seit die Endspielkarten zur Endspielfibel zusammengelegt sind, schenkt
+      Ward Karten, die man früher für 300 Münzen kaufte, und der geschenkte Bauernkompass enthält
+      die schwachen Felder (früher 110). Am Ende blieben 925 Münzen übrig. Jetzt kosten die
+      Dauerkarten ab Akt 3 mehr: Warnsignale 200 (vorher 160), Taktikspürnase 180 (140),
+      Figurenplatz 160 (120), Elementarmatt 220 (150), Endspielkompass 120 (80), Erkennungsbild 260
+      (180), Planfinder 180 (120), Phasenblick 140 (90). Der Lohn der Nachspiel-Abenteuer ist
+      halbiert (10 bis 15 Münzen), weil es danach nichts mehr zu kaufen gibt. Rechnung der
+      Gesamtsimulation: Am Ende hat der sparsame Spieler 455 Münzen (beim Abspann 155), der normale
+      450; jeder Clubkampf mindestens Silber, vor jedem Clubkampf eine leichte Karte kaufbar, jede
+      Dauerkarte erreichbar. Die Zahlen in N3041 (925 und 870) gelten nicht mehr.
+- [ ] N3404. **Bot-Texte zu ihrer Stärke (Schach-App):** Schon umgesetzt, Widerspruch genügt. Alle
+      81 Beschreibungen gelesen: Fast alle passen zu Stärke und Spielweise. Zu stark klangen nur
+      Holger (994, „grundsolide“), Lars („hat die Stufe verstanden“) und Nele (1012, „verzeiht noch
+      seltener“); sie sind neu gefasst. Henry (478) passt: Er will sofort matt setzen.
+- [ ] Q-REL1. **Schritt nach main: was nur du tun kannst** (alles andere ist vorbereitet und
+      geprüft: Bau, Leserbau, Leserfassung, Übernahme der Speicherstände von main, Lizenzen,
+      Versionsnotizen bis 0.3.159). (1) **Durchspielen und Freigabe** (B1). (2) **Sichtbar oder
+      verborgen** (F1, früher N2896): **Empfehlung verborgen lassen**, bis Sensibilitätslesung und
+      Datenschutz geklärt sind; dann blendet Claude den Reiter „Abenteuer“ in der Fassung für main
+      aus. (3) **Cloudflare** (B4): Ist `GRAFIK_TOKEN` auch für die Produktion eingetragen?
+      `NODE_VERSION` 22? Ohne Schlüssel bricht der Bau von main bewusst ab, die alte Fassung bleibt
+      online. (4) **Nach dem Push** (B8, B9): am Handy „Neue Version“ antippen, Nummer prüfen, Daten
+      noch da; `/app/#abenteuer` öffnen, eine Partie und ein Rätsel, im Flugmodus neu öffnen.
+      **Antwort:** etwa „Q-REL1: verborgen, Token ist da“.
+- [ ] N3405. **Kleines aus dem Spieltest Akt 4 (Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. (1) „Neu im Tagebuch“ und „Simultan beendet“ kommen nie mehr zweimal hintereinander.
+      (2) Capital Arena, Halle: Das Banner über der Bühne heißt im Text wie im Bild „STATE
+      CHAMPIONSHIP“, die Landesmeisterschaft. (3) Wards Nadel ist im Text „ein kleiner Berggipfel
+      aus Metall“, damit „Goldnadel“ im Fenster nicht dem „Silbergipfel“ widerspricht. (4) Ghost
+      Town, Saloon: Das Abzeichen hinter dem Tresen ist nach dem Aufheben weg. (5) Ambroses Gesicht
+      wechselte im Gespräch, weil sein Porträt „nachdenklich“ älter gezeichnet ist als die anderen;
+      bis zu einem neuen Bild zeigt er dort sein Grundgesicht. Ansehen: Ghost Town mit Ambrose an
+      den Fassaden.
+- [ ] N3406. **Nadelstufen statt Nadelmaterial (Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. Gold, Silber und Bronze sind die Stufe deines Clubkampfs, die Nadeln selbst sind aus
+      Glas, Metall usw. Das Fenster nach dem Clubkampf sagt jetzt „Clubnadel für Schachakademie
+      Silicon Bay, Stufe Gold!“ statt „Goldnadel …“, das Tagebuch „Nadel, Stufe Gold“. Dazu nennt die
+      Turnierleiterin beim Schnee- und Strandturnier den Preis („die Karte Kühler Kopf“).
+- [ ] N3407. **Spaß-Bots ziehen nicht mehr ohne Not den König (App und Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Kiki, Onkel Otto, Tante Hilde und Bodo spielen einen Teil ihrer
+      Züge zufällig; bisher war jeder legale Zug gleich wahrscheinlich, deshalb kamen Züge wie
+      1. e4 e5 2. Sf3 Ke7 oft vor. Jetzt sind Königszüge ohne Schach und außerhalb des Endspiels
+      selten, Figuren entwickeln, rochieren und schlagen häufiger. Die Stärke bleibt gemessen fast
+      gleich (der Zufallszug verliert im Mittel 4,3 statt 4,5 Bauern). Ansehen: eine Partie gegen
+      Kiki unter Spielen oder einen Spaß-Bot im Abenteuer.
+### Schlussrunde: Logik der Akte 3 und 4 (8.12.2026, Helfer schluss/logik-akt34)
+
+- [ ] N3200. **Rückfrage: Partien kosten Spielzeit.** Bisher stand die Spieluhr während Partien;
+      im Spieltest war es nach 13 Partien noch immer 19 Uhr. Jetzt rückt sie nach jeder zu Ende
+      gespielten Partie um eine Spielminute je Zug vor, mindestens 10 und höchstens 60 Minuten
+      (abgebrochene Partien kosten nichts). Schon umgesetzt, Widerspruch genügt.
+- [ ] N3201. **Winterabende:** Akt 3 spielen (nach dem Kauf des Werks in Ironwood). Um 17 Uhr
+      dämmert es, um 19 Uhr ist draußen Nacht und die Laternen brennen. Nach „Es ist Sommer“ in
+      Desert Springs ist es um 19 Uhr wieder hell.
+- [ ] N3202. **Ambrose als Geist in Erzählzeilen:** Auf der Fähre den Bug ansehen („Am Bug steht
+      Ambrose“). Ambrose erscheint durchsichtig neben dir und blendet nach dem Gespräch aus.
+- [ ] N3203. **„Matt!“ nur nach Matt:** Gegen Henry (oder Tom) eine Partie durch Aufgeben
+      verlieren. Henry sagt „Gewonnen!“ statt „Matt!“. Nach einem echten Matt sagt er „Matt!“.
+- [ ] N3204. **Halbfinale und Abschied:** Nach der Aussage in der Capital Arena kündigt die
+      Turnierleiterin das Halbfinale gleich an; es geht ohne Suchen weiter. Beim Abschied auf der
+      Treppe sitzt du oben, Victor und sein Vater gehen unten sichtbar über den Platz.
+### Schlussrunde Bilder „Text gegen Bild“ (8.12.2026, Tests)
+
+- [ ] N3300. **Akt 4, neue Bilder an der Strecke:** Crossroads: Wegweiser mit neuem Blechschild
+      „CAPITAL ARENA“ oben, grauer Werksbus mit Rost und „IRONWOOD“ auf dem Parkplatz, Rinder am
+      Straßenrand nach dem Öffnen des Gatters. Raststätte: Variantentisch mit Brett, Reisebrett,
+      Kiste mit Märchenfiguren, Holzente und Glasdrache, Postkarten an der Wand. Summit City: am
+      Festabend Biertische mit Brettern rund um den Drachenbrunnen, Mamas blaues Auto am
+      Ortsausgang, Brett und Uhr vor Sol auf dem Gipfel. Ghost Town: Überlandbus an der
+      Haltestelle bis zur Grabszene, Amboss mit Hufeisen vor der Schmiede, Laterne auf der Theke
+      im Saloon, Hotel mit Schlüsselbrett und Gästebuch, Post mit Postfächern und Schaltergitter.
+      Seeufer: lange Tafel mit fünf Brettern vor der Bühne, Spieler und Zuschauer; Bank unter dem
+      Wanderer. Leuchtturm: die Linse liegt jetzt im Wärterhaus, Abe kommt durch die Tür herein,
+      auf der Truhe ein Logbuch; vor dem Turm Netzgestell und Kiste mit Brett. Capital Arena: vor
+      der Arena Werksbus, Kleinbus „RIVERTON“, türkiser Foodtruck, Pick-up; in der Halle
+      Scheinwerfer und Bildschirme mit Partien. Sieht alles passend aus und steht nichts im Weg?
+- [ ] N3301. **Akt 3, neue Bilder:** Silicon Bay: alte Fischhalle mit Netzen und „FRESH FISH
+      DAILY“ am Hafen; der Eisenwarenladen in der Altstadt hat jetzt einen Innenraum (Tür an der
+      Fassade „HARDWARE“) mit altem Mann hinter der Theke und Gläsern voller Schrauben, die
+      Batterie für das Leuchtfeuer gibt es dort. Port Delacroix: Boot kieloben auf Böcken am Kai
+      bei Batiste, Brett auf seinem Eimer. Desert Springs: leeres Schwimmbecken mit Kakteen,
+      Liegestuhl und Tisch mit Fernschachbrief vor dem Motel; in der Garage Dots kleine Theke mit
+      Steckbrett, dahinter die Weltkarte voller Nadeln. Deich: Muschel in einer Sandstelle. Passt
+      es, und findest du den Eisenwarenladen?
+- [ ] N3302. **Akt 2, neue Bilder:** Riverton: Kameras vor Novas Podium (bis zu ihrer Szene),
+      Lastkahn Ashford Belle am Anleger, wenn er fährt. Kanalweg: Haltestellenschild und
+      Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
+      genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
+      Abfahrt nach Silicon Bay. Passt es?
+
+### Schlussrunde: Logik in Akt 1, Akt 2 und Nachspiel (8.12.2026)
+
+- [ ] N3100. **Montag im Pavillon (Akt 2, Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. Nach dem gewonnenen Clubkampf in Riverton Slick ansprechen: Er erzählt den Montag,
+      das Bild blendet um, und der Pavillon steht jetzt mit sechs weißen Bildschirmtischen da,
+      Kisten am Rand, Slick in der Mitte; du gehst zu ihm, und er packt die Steinplatte ein.
+      Vorher sah man am Montag noch die Steintische. Am Sonntag spielen jetzt drei Leute an den
+      Steintischen, die Zuschauer stehen draußen am Geländer.
+      **Antwort:** „N3100 ok“ oder was stört.
+- [ ] N3101. **Karte ändert sich gleich nach dem Gespräch (Akt 1 und 2):** Schon umgesetzt,
+      Widerspruch genügt. Wenn ein Gespräch einen Ort verändert, siehst du es jetzt sofort, nicht
+      erst nach dem Verlassen: das geordnete Archiv in Cedar Creek, der erste Schnee in Ironwood
+      nach dem Kauf des Werks, der geöffnete Schuppen in Riverton. Achte darauf, dass du dabei nicht
+      eingesperrt wirst und nichts flackert.
+      **Antwort:** „N3101 ok“ oder Ort und was stört.
+- [ ] N3102. **Juno geht mit (Akt 1 und 2):** Schon umgesetzt, Widerspruch genügt. Juno steht nicht
+      mehr auf dem Feld von Big Joe oder Mama fest, sondern tritt zur Seite. Im Oktober in Cedar
+      Creek (Anfang Akt 2) ist sie dabei, wenn sie dir das Foto zeigt. Die Aufgabe „Mit Juno zu
+      Fuß nach Cedar Creek“ erledigt sich erst in Cedar Creek, nicht schon an der Bushaltestelle.
+      **Antwort:** „N3102 ok“ oder wo.
+- [ ] N3303. **Akt 3 und 4, Bilder aus dem Spieltest:** Summit City, Wards Hütte: Thermometer
+      und leerer Haken (mit hellem Fleck an der Wand) liegen jetzt dort, wo Ward von ihnen
+      spricht; Holz bis unter die Decke, Teekanne auf der Kommode. Bergladen: drei gerahmte
+      Gipfelkarten über der Theke. Silicon Bay, Akademie: Fernsehkamera neben Novas Ringlicht.
+      Port Delacroix: Henris Werkstatt mit ovalem Foto, Musikhaus-Ruine mit schief hängendem
+      Schild „MAISON DE MUSIQUE“. Desert Springs: Buck hat einen rostigen Pick-up mit Brett auf
+      der Motorhaube, an der Tankstelle eine Lagertür mit Blechschild „LAGER“. Passt es?
+- [ ] N3304. **Akt 2 bis 4, weitere Bilder aus dem Spieltest:** Riverton: Über jedem
+      Bildschirmtisch im Park steht ein kleines Glasdach auf vier Stützen; Mrs. Albescus Werkstatt
+      hat einen heruntergelassenen Rollladen und ein abblätterndes Schild „ALBESCU BIKES“, neben
+      ihrem Hocker lehnt ein Besen. Silicon Bay: neben Dashs Bank steht ein Fahrrad mit grüner
+      Lieferkiste. Port Delacroix: In der Musikhaus-Ruine fällt Regen durch das Dachloch in die
+      Pfütze. Diner an der Wüstenstraße: Über dem Tisch des Testteams parkt der blaue Lastwagen.
+      Summit City: Am Fernrohr erscheint tagsüber ein Bild vom Tal mit der Gondel, am Geländer
+      der Bergstation (außer nachts) ein Bild vom Wolkenmeer mit Gipfeln und Gondel. Passt es?
+- [ ] N3305. **Akt 2, Gegenstände aus dem Text:** Riverton: Der Handyladen trägt das Springer-Logo
+      von Perfect Move, im Schaufenster liegen Tablets, tagsüber stehen zwei Leute davor; neben
+      Johanna liegt ihr Skateboard. Ironwood: Während des Verkaufs der Kantine stehen Graham Hales
+      schwarzer Wagen und Big Joes weißer Lieferwagen auf dem Platz. Kanalweg: An der Fabrikruine
+      liegt ein rostiges Zahnrad am Zaun (bis du es aufhebst), dort sitzen jetzt die Krähen; am
+      Rastanleger treibt die Konservendose neben dem Steg; bei Dime läuft eine Taube herum.
+      Passt es?
+- [ ] Q-CF3. **Cloudflare: zweiter, roter Bau bei jedem Push auf beta (ersetzt Q-CF1 und Q-CF2):**
+      Die Beta selbst ist in Ordnung: Ihre Vorschau baut bei jedem Push grün („Ready“, wie du
+      gesehen hast). Seit dem 7.12.2026, 18 Uhr, startet derselbe Push auf beta aber einen
+      zweiten Bau von `schach-von-grund-auf`, der keine Vorschau ist und scheitert; GitHub zeigt
+      unter „Workers Builds: schach-von-grund-auf“ den zuletzt fertigen, also den roten. Andere
+      Zweige bekommen diesen zweiten Bau nicht, main baut grün. Es liegt also an einer Einstellung
+      für den Zweig beta, nicht am Code. Beispiel 0.3.162 (fcdb22b2): grün die Vorschau
+      0bf2157f, rot der Bau 9e753d16.
+      **Bitte nachsehen:** Workers & Pages › `schach-von-grund-auf` › Deployments, oben „View
+      build history“ (alle Bauten, nicht nur die Vorschau „beta“): den roten Bau 9e753d16 öffnen.
+      Dort stehen Zweig, Build command, Deploy command und unten das Protokoll. Die letzten
+      30 Zeilen bitte in den Chat. **Empfehlung:** Steht dort ein eigener Auftrag für den Zweig
+      beta (etwa unter Settings › Build ein zweiter Eintrag, eine zweite Git-Verbindung oder ein
+      Deploy command `npx wrangler deploy` für beta), diesen Eintrag entfernen; für beta reicht
+      die Vorschau. Löschen musst du sonst nichts. **Antwort:** „Q-CF3: …“ mit den Zeilen.
+- [ ] N3408. **Licht und Clubchefs aus dem Spieltest Akt 3 (Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. (1) Erzählt eine Gesprächszeile die Nacht („In der Nacht sitzt du am Rand
+      des Schwimmbeckens …“), ist es in dieser Zeile schon dunkel, nicht erst zwei Sekunden später.
+      (2) Cedar Creek blieb nach dem Ende von Akt 1 zu jeder Stunde im Abendlicht; jetzt folgt es
+      der Uhr (mittags hell, nachts dunkel). (3) Mira spielt ihre Gambits jetzt auch mit Schwarz
+      (Lettisch, Elefant, Englund), und Ambrose spricht nur noch von ihrem Opfer, wenn sie wirklich
+      etwas hergegeben hat. (4) Dr. Lin sagt „In der Eröffnung spiele ich, was die Theorie sagt“,
+      Miss Odile „Ich will langsam spielen“; beide bleiben bei ihrer Eröffnung. Ansehen: Clubkampf
+      in Desert Springs, abends am Motel.
+- [ ] N3409. **Ward patzt seltener, Ambrose lobt nur lange Partien (Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Im Spieltest stellte Großmeisterin Ward nach zehn Zügen die
+      Dame ein, und Ambrose nannte die Partie danach „makellos“. Ward lässt jetzt seltener eine
+      Figur hängen und übersieht seltener eine Drohung (ihre Stärke gegenüber den anderen
+      Clubchefs bleibt die höchste). Nach einem Sieg in weniger als 20 Zügen sagt Ambrose: „Kurz
+      war sie. Sie hat sich einmal verrechnet, und du hast es gesehen.“
+- [ ] N3410. **Victor im Finale (Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt. Im
+      Spieltest stellte Victor im Finale nach 4…a6 eine Figur ein; er lässt jetzt wie Ward seltener
+      eine Figur hängen und übersieht seltener eine Drohung (seine Stärke im Verhältnis zu dir bleibt
+      die höchste im Spiel). Endet das Finale mit Matt, erzählt der Text jetzt das Matt statt „legt
+      seinen König mit einem Finger um“.
+- [ ] N3411. **Entscheidungszug in der Auswertung:** Spiel eine Partie, in der eine Seite früh
+      klar gewinnt (etwa eine Dame einstellen und weiterspielen), und öffne die Auswertung. In der
+      Kurve steht beim Zug, mit dem die Partie entschieden war, eine lila Linie, der Teil danach ist
+      abgedunkelt. In „Die Partie in Momenten“ gibt es dazu eine Karte mit Schloss: „Ab hier stand
+      Weiß bis zum Schluss auf Gewinn (96 %) …“ mit dem Hinweis, dass die Züge danach nicht mehr für
+      die Spielstärke zählen. Bleibt die Partie bis zum Ende offen, fehlen Linie und Karte.
+- [ ] N3306. **Akt 4 und Nachspiel:** Die Capital Arena ist jetzt rund und weiß mit einem Dach wie
+      eine Muschel (wie das Bild aus dem Hotelfenster), über dem Eingang hängt ein Band mit acht
+      Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem
+      schwarzen König. Kommst du über die Treppe zur Tür hinein? Im Wohnzimmer liegt nach dem
+      Epilog der Poststapel mit Gummiband auf dem Esstisch. Passt es?
+- [ ] N3103. **Knopf spricht die Figur an (Akt 1):** Schon umgesetzt, Widerspruch genügt. Stehst du
+      vor Coach Cedar und zugleich auf dem Plakat, spricht der Knopf jetzt Coach Cedar an. Das
+      gilt überall: Eine Figur vor dir geht vor einem Schild oder Plakat unter dir; Türen gehen
+      weiter vor. **Antwort:** „N3103 ok“ oder wo der Knopf das Falsche nimmt.
+- [ ] N3104. **Uhr und Licht am Abend (Akt 1 und 2):** Schon umgesetzt, Widerspruch genügt. Sagt
+      ein Gespräch „Es wird dunkel“, obwohl es schon 23 Uhr ist, bleibt die Uhr stehen und springt
+      nicht auf den nächsten Abend. Springt die Uhr in einem Gespräch, wird es gleich hell oder
+      dunkel, nicht erst nach dem Kartenwechsel. Mama kommt nach dem Foto „am nächsten
+      Nachmittag“ von der Frühschicht. **Antwort:** „N3104 ok“ oder Stelle und Uhrzeit.
+- [ ] N3105. **Nach der Niederlage (Akt 1 und 2):** Schon umgesetzt, Widerspruch genügt. Verlierst
+      du den Clubkampf in weniger als 15 Zügen, sagen Coach Cedar, Okafor und Ambrose etwas
+      anderes als nach einer langen Partie. Nach Herausforderern hat Ambrose vier Sätze mehr.
+      Kein Sommer mehr im Schnee (Libellen, Beet, Laub). **Antwort:** „N3105 ok“ oder welcher
+      Satz stört.
+- [ ] N3106. **Epilog nach dem Abspann:** Schon umgesetzt, Widerspruch genügt. Nach „Zurück in die
+      Welt“ stehst du in deinem Zimmer, nicht auf dem Dachboden. Das Brett auf dem Schreibtisch
+      zeigt den Herbst (Birch Lane, Veranda, Keller), danach ist es Nachmittag. Dann gehst du
+      hinauf, und Lily kommt die Treppe herauf. Die Aufgabe „Epilog“ wird danach erledigt. Im
+      Nachspiel: Mama erzählt nicht mehr, dass Lily dringend geklingelt hat; Hector ruft niemanden
+      an, der nicht kommt; Carla räumt nachts auf, statt auf Kinder zu warten. **Antwort:** „N3106 ok“ oder was fehlt.
+- [ ] N3205. **Akt 4, Summit City bis Ghost Town:** Nach Victors Flucht fährst du allein zur
+      Bergstation: Juno und Mama bleiben an der Talstation und sind beim Gespräch am Geländer nicht
+      dabei. In Wards Hütte heißt es danach „Mama ist mit dir hier oben, zum ersten Mal“. Auf der
+      Reise läuft die Uhr: Pinewood Camp erreichst du am Mittag, das Lagerfeuer ist am Abend, der
+      Sternenhimmel am Steg um 22 Uhr; über die Minenstraße übernachtet ihr am Gatter und kommt am
+      Abend des nächsten Tages in Ghost Town an. Im Wärterhaus am Leuchtturm spricht Abe nur seine
+      eigenen Worte und schickt dich danach zu seinem Brett am Turm. Passt es?
+- [ ] N3307. **Akt 3 und 4, weitere Bilder:** Am Plakat an der Seilbahn in Summit City sind
+      acht Gesichter, das achte bist du mit Ketchup am Kinn (so auch auf dem Band über der
+      Arena). In Desert Springs steht beim Aufbruch Dots blaues Auto am Ortsausgang. Im Saloon
+      fällt morgens Licht schräg auf den Spieltisch. Im Serverraum stehen acht Schränke in zwei
+      Reihen. Auf der Fähre hängt an der Kajüte ein gerahmtes Brett mit drei Zetteln, am Deich
+      liegt neben dem Messwagen die Mappe im Gras. Passt es?
+- [ ] N3308. **Nachspiel:** Auf dem Dachboden steht im Epilog das Brett mit Figuren auf dem Tisch
+      unter dem runden Fenster, der Geigenkasten liegt daneben. Im Park steht nach deiner ersten
+      Ankunft in Cedar Creek der Bus an der Haltestelle. Beim Schachabend im Diner stehen auf fünf
+      Tischen Bretter. Im Clubraum sitzen zwei Sechstklässler bei Carla. Passt es?
+- [ ] N3309. **Herbst im Epilog:** Nach dem Zeitsprung in den Herbst sind in Maple Falls (Straße und
+      Park) die Laubbäume rot, orange und gelb, das Gras etwas gelber; Nadelbäume, Häuser und
+      Blumen bleiben. Gefällt dir die Farbe, oder soll es weniger kräftig sein?
+- [ ] N3206. **Akt 4, Meisterschaft in der Capital Arena:** Vor jeder Runde gehst du mit deinem
+      Gegner an einen Tisch. Zu Novas Rede geht sie nach vorn, du stehst in der ersten Reihe. Das
+      Gespräch mit Victor und seinem Vater spielt jetzt am Fanshop am Rand der Halle (es gibt
+      keinen eigenen Gang). Zum Finale gehst du mit Victor an den Bühnentisch. Nach dem Sieg gibt
+      es eine Siegerehrung mit Pokal, die Turnierleiterin und Mama sagen etwas. Ambroses Satz vor
+      dem schweren Zug im Halbfinale passt jetzt zur Stellung („Keine Rettung“ nur, wenn es eng
+      ist). Beim Abschied auf der Treppe hältst du das Brett in den Händen, Ambrose steht neben
+      dir. Das Abzeichen im Saloon verschwindet sofort, wenn du es aufhebst. Passt es?

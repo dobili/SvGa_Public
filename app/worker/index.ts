@@ -9,10 +9,13 @@
  * - POST /api/wiki: Seiten des Wikis aus GitHub Actions (derselbe Schlüssel, Paket D).
  * - /api/admin/*: Schnittstellen des Dashboards (nur mit Cloudflare Access).
  * - /admin/: die Seite des Dashboards (statische Datei, nur mit Cloudflare Access).
+ * - /, /index.html, /app/, /app/index.html, /manifest.webmanifest: Weiche nach Domain
+ *   (domains.ts, seit 8.12.2026: englische Buchdomain, www., alte Spieladresse).
  * Zeitplan: täglich aufräumen (Datenschutz), montags eine Wochenübersicht per Mail.
  * Abhängigkeiten: alle Dateien in worker/.
  */
 import { nimmBerichtAn } from "./bericht";
+import { DAUERHAFT, englischeBuchdomain, umleitungsziel } from "./domains";
 import { nimmMeldungAn } from "./meldungen";
 import { taeglich } from "./woche";
 import { fehler, type Ausfuehrung, type Umgebung } from "./umgebung";
@@ -61,6 +64,16 @@ async function adminseite(anfrage: Request, env: Umgebung): Promise<Response> {
   return antwort;
 }
 
+/**
+ * Statische Dateien, vorher die Weiche nach Domain (domains.ts, 8.12.2026): www. und die alte
+ * Spieladresse leiten um, die englische Buchdomain bekommt ihre Startseite und englische Namen.
+ */
+async function statisch(anfrage: Request, env: Umgebung): Promise<Response> {
+  const ziel = umleitungsziel(new URL(anfrage.url));
+  if (ziel !== null) return Response.redirect(ziel, DAUERHAFT);
+  return (await englischeBuchdomain(anfrage, env.ASSETS)) ?? env.ASSETS.fetch(anfrage);
+}
+
 /** Verteilt eine Anfrage; Fehler landen im Protokoll und als 500 beim Aufrufer. */
 async function beantworte(
   anfrage: Request,
@@ -91,7 +104,7 @@ async function beantworte(
     return nurMitZugang(anfrage, env, () => adminseite(anfrage, env));
   }
   if (pathname.startsWith("/api/")) return fehler(404, "unbekannt");
-  return env.ASSETS.fetch(anfrage);
+  return statisch(anfrage, env);
 }
 
 export default {

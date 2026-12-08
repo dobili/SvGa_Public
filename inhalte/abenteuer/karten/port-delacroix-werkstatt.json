@@ -981,12 +981,12 @@
     },
     {
      "id": 10,
-     "name": "pd6FotoAlt",
+     "name": "pd12FotoOval",
      "type": "moebel",
      "x": 224,
-     "y": 20,
+     "y": 18,
      "width": 16,
-     "height": 32,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [

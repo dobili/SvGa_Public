@@ -22,6 +22,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -91,8 +92,8 @@ My trainer says I'm not allowed to play anyone who isn't in the plan. #sprecher:
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
 Below the platform the clouds lie in the valley like milk in a bowl. The peaks rise out of them like islands. #sprecher:erzaehler #musik:aus
-{rivale} is sitting by the railing, knees drawn up, in shirtsleeves. The white jacket lies alongside. #sprecher:erzaehler
-* [Sit down a few feet away]
+{rivale} is leaning on the railing, the white jacket open, as if {rv_er} weren't cold. #sprecher:erzaehler
+* [Lean on the railing a few feet away]
 - You say nothing. Mrs. Okafor taught you how to do that. #sprecher:erzaehler
 Behind the glass gate the wheel turns; a gondola glides down. #sprecher:erzaehler
 I was five when he put the first board in front of me. The one thing where you always know who's better. #sprecher:victor #stimmung:nachdenklich
@@ -126,7 +127,7 @@ You take the pieces off, one by one, and remember where each one belongs. #sprec
 + [“No clock. No device. It counts for nothing.”]
 - That's a kid's board. #sprecher:victor #stimmung:nachdenklich
 + [“Juno has been losing on it for years, and she's doing fine.”]
-- {rivale} looks at you. Then scoots over. #sprecher:erzaehler
+- {rivale} looks at you. Then {rv_er} comes over. #sprecher:erzaehler
 ~ victorReisebrettBereit = true
 ~ beginnePartie("summitCity.victorFrei")
 -> END
@@ -180,7 +181,7 @@ What is he saying? #sprecher:victor #stimmung:ueberrascht #pause:2
 * [“Who?”]
 - The one you talk to. I wrote you that I believe you. #sprecher:victor #stimmung:nachdenklich
 Because of the board. #sprecher:victor #stimmung:nachdenklich
-You glance at Ambrose. He nods. #sprecher:erzaehler #pause
+You glance at Ambrose. He nods. #sprecher:erzaehler #pause #geist:ambrose
 * [“He says your ancestor was conscientious and insufferable.”]
 - And that he waited a lifetime and longer for this move. #sprecher:erzaehler
 What's it like? The move. #sprecher:victor #stimmung:laechelt
@@ -228,8 +229,14 @@ The cable car timetable: a gondola every half hour, none in a storm. Below it, a
 
 // Aussicht vom Geländer der Plattform (Umbau 15.11.2026: Plattform mit Wolkenmeer, Wunsch des Autors).
 === aussicht ===
-Beyond the railing the rock drops straight down. Below, the sea of clouds rolls to the horizon, white and silent; a few peaks stand in it like pieces on an empty board. #sprecher:erzaehler
-A gondola glides down the cable and dips into the white as if it were sinking. #sprecher:erzaehler
+// Szenenbild Wolkenmeer (Spieltest P6 Akt 4, 8.12.2026): Abendlicht, nachts ohne Bild.
+{tageszeit != "nacht":
+    Beyond the railing the rock drops straight down. Below, the sea of clouds rolls to the horizon, white and silent; a few peaks stand in it like pieces on an empty board. #sprecher:erzaehler #szenenbild:wolkenmeer
+    A gondola glides down the cable and dips into the white as if it were sinking. #sprecher:erzaehler
+- else:
+    Beyond the railing the rock drops straight down. Below, the sea of clouds rolls to the horizon, white and silent; a few peaks stand in it like pieces on an empty board. #sprecher:erzaehler
+    A gondola glides down the cable and dips into the white as if it were sinking. #sprecher:erzaehler
+}
 -> END
 
 // Gutachten M2.9: geführter Moment in der freien Partie (begegnungen.json, summitCity.victorFrei, ab dem

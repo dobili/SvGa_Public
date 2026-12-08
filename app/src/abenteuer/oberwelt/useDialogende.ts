@@ -8,19 +8,21 @@
  * dem gemeinsamen Kern (kern.ts) und startet Partien und Runden über usePartiestart.ts und
  * useAufgabenrunde.ts.
  * Abhängigkeiten: regeln/dialogvariablen.ts, oberwelt/dialogwirkungen.ts, oberwelt/weltdaten.ts,
- * dialog/stillesende.ts (Übergang ohne Text: kein Fenster).
+ * dialog/stillesende.ts (Übergang ohne Text: kein Fenster), oberwelt/fassungswechsel.ts.
  */
 import { useRef, useState } from "react";
 import type { Dialogvariablen, Wirkungen } from "../dialog/geschichte";
 import { stillesEnde } from "../dialog/stillesende";
 import { erfuellt } from "../regeln/bedingung";
-import { bedingteFigurUmgeschlagen } from "../regeln/figurbedingung";
+import { bedingteFigurUmgeschlagen, moebelbedingungen } from "../regeln/figurbedingung";
 import { begleiterFuer, begleiterGeaendert } from "../regeln/gefolge";
 import { variablenAusBesitz, variablenNachDialog } from "../regeln/dialogvariablen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { dialogwirkungen, type Nachdialogmerker } from "./dialogwirkungen";
 import { szeneAus, type Oberweltkern } from "./kern";
+import { fassungGewechselt } from "./fassungswechsel";
+import { findeKarte } from "../daten/laden";
 import { AUFTRITT } from "./auftrittsbild";
 import { mitGemerktemDialog } from "./nachergebnis";
 import type { Runden } from "./useAufgabenrunde";
@@ -134,6 +136,7 @@ function begleiterNeu(w: Weltdaten | null, variablen: Readonly<Record<string, un
  * Beispiel: Hale und {rivale} verlassen den Clubraum, sobald kenntHale gilt. Dazu `auftritt.wartet`
  * (regeln/auftritt.ts): Wartet eine Figur noch am Übergang (`wartetNoch`, kein `#gehe` hat sie
  * geholt), kommt sie nach dem Neuaufbau herein; wer schon hereinkam, bleibt ohne Neuaufbau stehen.
+ * Dazu Möbel mit `wenn` (das Abzeichen im Saloon verschwindet gleich nach dem Aufheben).
  */
 function figurenNeu(
   w: Weltdaten | null,
@@ -145,10 +148,27 @@ function figurenNeu(
     wartetNoch(f.kennung.slice(f.kennung.indexOf(".") + 1)),
   );
   return bedingteFigurUmgeschlagen(
-    [...w.ort.figuren.map((f) => f.wenn), ...wartende.map((f) => f.auftritt?.wartet)],
+    [
+      ...w.ort.figuren.map((f) => f.wenn),
+      ...wartende.map((f) => f.auftritt?.wartet),
+      ...moebelbedingungen(w.karte),
+    ],
     staende.vorher,
     staende.nachher,
   );
+}
+
+/**
+ * Schaltet das Gespräch die Fassung oder Jahreszeit der Karte um, auf der der Held steht
+ * (fassungswechsel.ts)? Beispiel: archivGeordnet im Archiv von Cedar Creek. In Erinnerungen nie.
+ */
+function fassungNeu(
+  w: Weltdaten | null,
+  staende: { readonly vorher: Variablen; readonly nachher: Variablen },
+): boolean {
+  if (!w || w.ort.art === "erinnerung") return false;
+  const fund = findeKarte(w.daten, w.kennung);
+  return fund ? fassungGewechselt(fund.karte, staende.vorher, staende.nachher) : false;
 }
 
 export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden): Dialoge {
@@ -245,10 +265,15 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     // Wie bisher gewinnt der Übergang, wenn beide da sind (er wechselte zuletzt).
     const wechsel = weiter ?? reise;
     if (wechsel) k.wechsleKarte(wechsel.karte, wechsel.ausloeser);
-    // Neuer Begleiter (regeln/gefolge.ts) oder eine Figur, deren Bedingung umschlug: Die Karte
-    // stellt sich neu auf (wer zur Tür ging, ist dann fort und versperrt sie nicht mehr).
+    // Neuer Begleiter (regeln/gefolge.ts), eine neue Fassung der Karte (fassungswechsel.ts) oder eine
+    // Figur, deren Bedingung umschlug: Die Karte stellt sich neu auf (wer zur Tür ging, ist dann
+    // fort und versperrt sie nicht mehr; das geordnete Archiv ist gleich zu sehen).
     else if (
       begleiterNeu(k.weltRef.current, neu.dialogvariablen) ||
+      fassungNeu(k.weltRef.current, {
+        vorher: variablenBeimOeffnen.current,
+        nachher: neu.dialogvariablen,
+      }) ||
       figurenNeu(
         k.weltRef.current,
         { vorher: variablenBeimOeffnen.current, nachher: neu.dialogvariablen },

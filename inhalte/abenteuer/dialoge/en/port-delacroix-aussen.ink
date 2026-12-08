@@ -26,6 +26,7 @@ EXTERNAL oeffneLaden(laden)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+VAR hatKarteBauernkompass = false
 VAR celesteNachPartieGesehen = false
 VAR held = "Du"
 VAR ankunftPortDelacroixGesehen = false
@@ -76,13 +77,14 @@ Along the walls of the houses, at hip height, runs a brown line, from house to h
 * [“What's that?”]
 - That's where the water stood. #sprecher:mutter #stimmung:nachdenklich #pause
 There's a gap on the quay. Walls without a roof; through the empty windows you can see the sky. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
-Above the entrance, a sign hangs from a single screw: “Maison de Musique. Club d'Échecs, depuis 1889.” #sprecher:erzaehler
+Above the entrance only two bent screws are left. The sign has fallen off; inside, it leans against the wall. #sprecher:erzaehler
 The music house. My father tuned the organ in there. #sprecher:ambrose #stimmung:fern
 I used to sit under the gallery and wait until he was finished. #sprecher:ambrose #stimmung:fern
 * [Wait]
 - He takes a step toward it. Then another. #sprecher:erzaehler
 From a tent next to the ruin comes a trumpet, slow at first, then suddenly fast, as if it can't make up its mind. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
 I'm going to the relief tent, they need hands there. The tournament is in the gym. #sprecher:mutter #stimmung:ernst
+She walks over to the tent. #sprecher:erzaehler
 See you tonight. #sprecher:mutter #stimmung:ernst
 -> END
 
@@ -94,6 +96,7 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     The desert train heading west is waiting at the station. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
+    The train rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag
 - else:
     A westbound train stands at the station. First you want to finish something here. #sprecher:erzaehler
 }
@@ -105,7 +108,7 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for two more weeks. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
+In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
 Go, {held}. In six months you've come further than I did in twenty-five years. #sprecher:mutter #stimmung:laechelt
 I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 * [Hug Mom]
@@ -196,7 +199,8 @@ She sings softly while she works, something in French that sounds very old. #spr
 At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erzaehler #schwenk:remy
 Then he looks away. #sprecher:erzaehler
 * [Go to the tent]
-- In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #uhr:abend #schwenk:held
+- Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #uhr:abend #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend
 “Maple Falls! We play under the old stone bridge now.” #sprecher:erzaehler
 “We've got a roof, no walls. Tamsin says that counts as a pavilion.” #sprecher:erzaehler
 “Eleven kids last Saturday. The stone sits in the middle.” #sprecher:erzaehler
@@ -265,10 +269,15 @@ A position where nothing is hanging and everything depends on which pawn goes wh
     Not even you, for a while. #sprecher:batiste #stimmung:laechelt
     // „Kühler Kopf“ hat schon Mr. Quinn geschenkt; Batiste gibt den Bauernkompass (Bauer um Bauer,
     // ohne Uhr; Dokument 11 schlug ihn für Port Delacroix vor).
-    He slides two cards across the board to you. One for a second try, one with a pawn and a compass needle. #sprecher:erzaehler
-    Which pawn goes where. That's the whole thing. #sprecher:batiste #stimmung:nachdenklich
-    ~ gibKarte("zweiteChance")
-    ~ gibKarte("bauernkompass")
+    {hatKarteBauernkompass:
+        He slides one card across the board, for a second try. He sees you already have the compass, and nods. #sprecher:erzaehler
+        ~ gibKarte("zweiteChance")
+    - else:
+        He slides two cards across the board to you. One for a second try, one with a pawn and a compass needle. #sprecher:erzaehler
+        Which pawn goes where. That's the whole thing. #sprecher:batiste #stimmung:nachdenklich
+        ~ gibKarte("zweiteChance")
+        ~ gibKarte("bauernkompass")
+    }
 - else:
     Well played. No words, just moves. #sprecher:batiste #stimmung:laechelt
     That's how I like it. #sprecher:batiste #stimmung:laechelt
@@ -356,6 +365,6 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === batiste_unterwegs ===
-Mr. Batiste sits on the bench at the edge of the gym, watching the games. There's still pitch on his hands. #sprecher:erzaehler
+Mr. Batiste sits on the bench at the edge of the gym, watching the children chase each other round the boards. There's still pitch on his hands. #sprecher:erzaehler
 The boat has to dry overnight. Till then, I'm watching. #sprecher:batiste #stimmung:laechelt
 -> END

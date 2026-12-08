@@ -85,9 +85,10 @@
       "id": "tankstelle"
     },
     {
-      "moebel": "iw5AutoB",
-      "feld": [35, 11],
-      "id": "bucksWagen"
+      "moebel": "ds30PickupAlt",
+      "feld": [34, 13],
+      "id": "bucksWagen",
+      "bauteil_ok": true
     },
     {
       "moebel": "wds6Motelzeile",
@@ -783,6 +784,18 @@
       "moebel": "mf27DachLuke",
       "auf": "tankstelle",
       "versatz": [68, -45]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "bucksWagen",
+      "versatz": [-19, -6]
+    },
+    {
+      "moebel": "wsrAutoLinks1",
+      "feld": [3, 15],
+      "bauteil_ok": true,
+      "id": "dotsAuto",
+      "wenn": "nicht highwayAufbruchGesehen"
     }
   ],
   "ausloeser": [

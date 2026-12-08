@@ -132,7 +132,26 @@ def lade_karten(daten: Path = DATEN) -> tuple[dict[str, Karte], list[Einstieg]]:
             karte.ankunft = karte.ankunft or karte.felder.get("start", set())
             karten[karte.kennung] = karte
             einstiege += _einstiege(ort, angabe, karte, dialoge)
+    einstiege += _nachher_einstiege(orte, karten)
     return karten, einstiege
+
+
+def _nachher_einstiege(orte: list[dict], karten: dict[str, "Karte"]) -> list[Einstieg]:
+    """Dialoge an Übergängen mit ``nachher``: Sie laufen erst auf der Zielkarte, der Held steht am
+    Zielauslöser (Spieltest Akt 3, Szene 082: {rivale} sprach bei der Ankunft in Silicon Bay außer
+    Bild, die Prüfung sah den Dialog vorher nur auf der Glasbrücke).
+    Beispiel: weiterSilicon (nachher, Ziel siliconBay.aussen/glasbruecke) → Einstieg dort.
+    """
+    ergebnis: list[Einstieg] = []
+    for ort in orte:
+        for a in ort.get("ausloeser", []):
+            ziel = a.get("ziel") or {}
+            karte = karten.get(ziel.get("karte", ""))
+            if not (a.get("nachher") and a.get("dialog") and karte and ziel.get("ausloeser")):
+                continue
+            if ziel["ausloeser"] in karte.felder:
+                ergebnis.append(Einstieg(a["dialog"], karte.kennung, "ausloeser", ziel["ausloeser"]))
+    return ergebnis
 
 
 def _einstiege(ort: dict, angabe: dict, karte: Karte, dialoge: dict[str, str | None]) -> list[Einstieg]:
@@ -150,7 +169,8 @@ def _einstiege(ort: dict, angabe: dict, karte: Karte, dialoge: dict[str, str | N
         elif ausloeser.get("karte") is None:
             passend.setdefault(ausloeser["name"], ausloeser)
     for name, ausloeser in passend.items():
-        if ausloeser.get("dialog") and name in karte.felder:
+        # Mit `nachher` läuft der Dialog auf der Zielkarte (_nachher_einstiege).
+        if ausloeser.get("dialog") and name in karte.felder and not ausloeser.get("nachher"):
             ergebnis.append(Einstieg(ausloeser["dialog"], karte.kennung, "ausloeser", name))
     if dialog := (angabe.get("eingang") or {}).get("dialog"):
         ergebnis.append(Einstieg(dialog, karte.kennung, "eingang", ""))

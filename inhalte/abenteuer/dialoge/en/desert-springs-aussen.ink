@@ -15,6 +15,16 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
 VAR ankunftDesertSpringsGesehen = false
 VAR versoehnungGesehen = false
 VAR buckGetroffen = false
@@ -171,24 +181,24 @@ A draw! Filling up isn't enough, you've got to drive off too – again? #spreche
 // Kapitel 46 (Roman): Nacht am Beckenrand, Sternschnuppen (#teilchen), eigenes Stück motel.nacht;
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
-At night you sit at the edge of the pool, feet among the cacti. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht
+At night you sit at the edge of the pool, feet among the cacti. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,34
 Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
 Seven! I counted again. #sprecher:juno #stimmung:froh
 Leaf, book, octagon, gear, glass, lyre, cactus. The cactus gets glitter. #sprecher:juno #stimmung:froh
 How is he? #sprecher:juno #stimmung:nachdenklich
-He stands at the edge of the pool and looks up. #sprecher:erzaehler
+He stands at the edge of the pool and looks up. #sprecher:erzaehler #geist:ambrose
 * [“He laughed. For a quarter of an hour.”]
 - About what? #sprecher:juno #stimmung:ueberrascht
 * [“About himself.”]
 - Oh. Oh, that's good. #sprecher:juno #stimmung:laechelt
 I'm writing that down. #sprecher:juno #stimmung:laechelt
-After she hangs up, there's one more message. No greeting. #sprecher:erzaehler
+After she hangs up, there's one more message. No greeting, from {rivale}. #sprecher:erzaehler
 “Word about Port Delacroix got around. Cheaters don't lug an old board around.” #sprecher:erzaehler
 “I believe you. Because of the board.” #sprecher:erzaehler
 A minute later: “State championship in the summer. Nova's playing too.” #sprecher:erzaehler
 “My father got me a trainer. It's not a person.” #sprecher:erzaehler
 You don't like that last sentence. #sprecher:erzaehler #pause
-The glass box from the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
+Theo's tablet, the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
 Give it back to him when you see him. #sprecher:ambrose #stimmung:nachdenklich
 I don't need it anymore. #sprecher:ambrose #stimmung:still
 * [“Are you sure?”]
@@ -203,7 +213,7 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 - abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
 - endeAkt3Gesehen: -> bahnhof_fahrten
 - else:
-    Once a day a train stops at the old station. There's a secondhand bookshop in the hall. #sprecher:erzaehler
+    Once a day a train stops at the old station. There's a secondhand bookshop in the hall. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
     -> END
 }
 
@@ -211,7 +221,7 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
-The next morning Mom steps off the train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen
+Two days later, in the morning, Mom steps off the train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #gehe:mamaZug>held
 It's gotten thicker. #sprecher:erzaehler
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt

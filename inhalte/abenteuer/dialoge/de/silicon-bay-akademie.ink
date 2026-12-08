@@ -87,7 +87,7 @@ VAR amplatz = true
 
 === lin_erstes_treffen ===
 ~ linGetroffen = true
-Ein Raum ohne Ecken. Dreißig Plätze im Halbkreis, in jeden Tisch ist ein leuchtendes Brett eingelassen. #sprecher:erzaehler
+Ein heller Saal. Dreißig Plätze in langen Tischreihen, in jeden Tisch ist ein leuchtendes Brett eingelassen. #sprecher:erzaehler
 Es riecht nach nichts. #sprecher:erzaehler
 Die Frau, die auf dich zukommt, sieht dir als Erste in dieser Stadt in die Augen. Auf ihrem Kittel: „Dr. E. Lin“. #sprecher:erzaehler #gehe:lin>held
 Du bist das Kind mit den vier Nadeln. {rivale} hat von dir erzählt. #sprecher:lin #stimmung:froh
@@ -139,7 +139,7 @@ Du lässt es. #sprecher:erzaehler
 -> lin_clubkampf
 
 === lin_clubkampf ===
-Bereit? Ich spiele, was die Theorie sagt. #sprecher:lin #stimmung:laechelt
+Bereit? In der Eröffnung spiele ich, was die Theorie sagt. #sprecher:lin #stimmung:laechelt
 Mal sehen, was du dagegen hast. #sprecher:lin #stimmung:laechelt
 + [„Ich bin bereit.“]
     ~ beginnePartie("siliconBay.clubkampf")
@@ -173,7 +173,7 @@ Gut gespielt bis zum Mittelspiel. Danach kannte ich die Stellung aus der Theorie
     Die Nadel gehört dir. #sprecher:lin #stimmung:laechelt
     -> lin_tisch_aus
 }
-Dr. Lin sitzt lange still. Dann nimmt sie die Nadel aus der Kitteltasche: klares Glas in einem {nadelSiliconBay >= 3:goldenen|{nadelSiliconBay == 2:silbernen|bronzenen}} Rand, darin ein einzelner Bauer. #sprecher:erzaehler #klang:fanfare.gedaempft
+Dr. Lin sitzt lange still. Dann nimmt sie die Nadel aus der Kitteltasche: klares Glas in einem {nadelSiliconBay >= 3:goldenen|{nadelSiliconBay == 2:silbernen|bronzenen}} Rand, darin ein einzelner Bauer. Sie steckt sie dir an. #sprecher:erzaehler #klang:fanfare.gedaempft
 Ich habe Sie nichts gelehrt. Sie mich. #sprecher:lin #stimmung:laechelt
 Sie sagt „Sie“. Zu dir. #sprecher:erzaehler
 Einmal. #sprecher:erzaehler
@@ -256,7 +256,7 @@ Damit trainierst du in einer Woche mehr als in einem Jahr. #sprecher:theo #stimm
 Die Maschine. Die, die nie verliert. #sprecher:theo #stimmung:nachdenklich
 Weiß und Schwarz bauen sich auf, und es spielt gegen sich selbst. Die Züge fallen wie Regen. #sprecher:erzaehler #musik:zero
 Zwölf Sekunden, vielleicht dreizehn, und der schwarze König liegt um. #sprecher:erzaehler
-Ambrose steht über das Tablet gebeugt. So hast du ihn noch nie stehen sehen. #sprecher:erzaehler
+Ambrose steht über das Tablet gebeugt. So hast du ihn noch nie stehen sehen. #sprecher:erzaehler #geist:ambrose
 Noch einmal. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 * [Noch einmal tippen]
 - Eine andere Partie. Ein Opfer in der Mitte, ein Turm, der stehen bleibt, und alles fällt ineinander wie ein Uhrwerk. #sprecher:erzaehler
@@ -306,7 +306,7 @@ Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja al
 
 === nova_erstes_treffen ===
 ~ novaGetroffen = true
-{angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Neben dem Ringlicht hockt Nova Sinclair, die Knie angezogen. Vor ihr eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
+{angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Ein paar Schritte vom Ringlicht entfernt sitzt Nova Sinclair, mit dem Rücken zu dir. An der Wand das Ringlicht und eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
 {angesprochen:Sie bleibt vor dir stehen und lächelt.|Als sie merkt, dass du sie ansiehst, lächelt sie.} Das Lächeln vom Podium in Riverton. #sprecher:erzaehler
 Es geht an und wieder aus. #sprecher:erzaehler #pause
 -> END
@@ -326,7 +326,7 @@ Die Frage ist, ob du sie siehst, bevor du reinfällst. #sprecher:nova #stimmung:
 
 === nova_karte ===
 ~ lernkarteWasDroht = true
-Du bist in keine reingefallen. Die meisten fragen erst hinterher, was ich vorhatte. #sprecher:nova #stimmung:laechelt
+Du hast fast jede gesehen, bevor du reingefallen bist. Die meisten fragen erst hinterher, was ich vorhatte. #sprecher:nova #stimmung:laechelt
 {hatKarteWasDroht:
     Die Karte hast du ja schon. Gut. #sprecher:nova #stimmung:laechelt
     Dann frag weiter vorher. #sprecher:nova #stimmung:laechelt

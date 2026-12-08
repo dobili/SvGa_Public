@@ -212,17 +212,17 @@ Du steckst ihn ein. Du hast dir angewöhnt, Dinge einzustecken. #sprecher:erzaeh
 // Übergang ins Gespräch mit ihr (orte.json, `wenn` am Übergang mit derselben Bedingung).
 {einladungGesehen and not testteamBrueckeDurch and not ankunftSiliconBayGesehen: -> testteam_bruecke}
 {glasbrueckeGesehen:
-    Glas unter den Schuhen. Zwölf Meter tiefer die Autobahn, ein Fluss aus weißen und roten Lichtern. #sprecher:erzaehler
+    Glas unter den Schuhen. Zwölf Meter tiefer die Autobahn, ein Fluss aus weißen und roten Lichtern. #sprecher:erzaehler #stelle:held>92,19
     -> END
 }
 ~ glasbrueckeGesehen = true
-Die Brücke ist aus Glas. Der Boden, das Geländer, alles. #sprecher:erzaehler
+Die Brücke ist aus Glas. Der Boden, das Geländer, alles. #sprecher:erzaehler #stelle:held>92,19
 Zwölf Meter tiefer fließen die Lichter der Autobahn. #sprecher:erzaehler
 Juno geht auf Zehenspitzen und hält sich an dir fest. #sprecher:erzaehler
 Woher weißt du, dass das trägt? #sprecher:juno #stimmung:ueberrascht
 * [„Das trägt.“]
 * [„Ich weiß es nicht.“]
-- Du denkst an eine andere Brücke, aus schwarzem Eisen, mit Tausenden von Nieten, jede signiert. An der hast du nicht gezweifelt. #sprecher:erzaehler
+- Du denkst an eine andere Brücke, aus rostrotem Eisen, mit Tausenden von Nieten, jede signiert. An der hast du nicht gezweifelt. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis: Live auf der Glasbrücke

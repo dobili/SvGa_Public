@@ -18,6 +18,8 @@ app/public/daten/en/trainer/
 app/public/abenteuer/
 # Gekaufte Grafik des Schach-Abenteuers (LimeZu-Lizenz, Entscheidung A10): nur lokal.
 app/inhalte-privat/
+# Bildschirmfotos der Webseiten aus dem privaten Repository (app/skripte/kopiere-werbebilder.mjs)
+app/public/werbung/
 app/src/daten/generiert/
 .wrangler/
 

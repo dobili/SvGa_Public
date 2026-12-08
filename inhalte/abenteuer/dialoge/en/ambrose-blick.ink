@@ -534,12 +534,12 @@ I live in a board. I should be the last to marvel at its lodgings. #sprecher:amb
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. A baker, a post office, a music shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh
+Ah. A baker, a post office, a record shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh
 For the first time since the glass bridge, I know where I am. #sprecher:ambrose #stimmung:laechelt
 * [It's cozier here. #gedanke]
     Cozy means: someone made mistakes and left them standing. Crooked doors, winding alleys. #sprecher:ambrose #stimmung:laechelt
-* [Shall we look at the music shop? #gedanke]
-    Gladly. I look at pianos the way other people look at horses. #sprecher:ambrose #stimmung:froh
+* [Shall we look in at the record shop again? #gedanke]
+    Gladly. Music on black discs you can hold in your hand. I like that better than boxes that hum. #sprecher:ambrose #stimmung:froh
 * [Even here a robot is cleaning. #gedanke]
     It sweeps very thoroughly and greets nobody. Our street sweeper could do both. #sprecher:ambrose #stimmung:lacht
 - -> END
@@ -986,7 +986,7 @@ I know about waiting. Only it has nobody who listens to it. #sprecher:ambrose #s
 === blick_ghostTown_aussen_fassaden ===
 {ambroseFehlt(): -> END}
 The facades are taller than the houses behind them. It was like that back then too: first you built the pride, then the roof. #sprecher:ambrose #stimmung:laechelt
-Back then mules stood all the way to the end of the street. Now I hear only the wind. #sprecher:ambrose #stimmung:still
+Back then mules stood all the way to the end of the street. Today only Mr. Pruitt's old horse stands here. #sprecher:ambrose #stimmung:still
 * [Do you want to be alone? #gedanke]
     No. I've been alone here before. Stay beside me. #sprecher:ambrose #stimmung:friedlich
 * [It's just an empty town. #gedanke]
@@ -1098,7 +1098,7 @@ I always said so. Nobody believed me for a hundred and sixty years. #sprecher:am
 Nine boards, a stage, and everyone whispering. That's how a hall sounds that knows what's at stake. #sprecher:ambrose #stimmung:nachdenklich
 Over there they're selling souvenirs of a tournament that isn't even over. You are a confident century. #sprecher:ambrose #stimmung:laechelt
 * [Should I buy you something? #gedanke]
-    A little flag, please. Put it on the board. By my standards I was never vain enough. #sprecher:ambrose #stimmung:lacht
+    A scarf, please. Wear it when you play. By my standards I was never vain enough. #sprecher:ambrose #stimmung:lacht
 * [Everyone's looking over here. #gedanke]
     Let them look. You see only sixty-four squares. The rest is wallpaper. #sprecher:ambrose #stimmung:stolz
 * [Will you stay close? #gedanke]
@@ -1172,7 +1172,7 @@ Now you can find the tavern even at midnight. Whether that's progress, the innke
 
 === blick_riverton_aussen_handyladen ===
 {ambroseFehlt(): -> END}
-A whole shop full of pocket mirrors with voices. And people stand in front of them the way we used to stand at the jeweler's. #sprecher:ambrose #stimmung:ueberrascht
+A whole shop full of pocket mirrors with voices. That's how we used to stand at the jeweler's. #sprecher:ambrose #stimmung:ueberrascht
 * [Everyone has one. #gedanke]
     Everyone carries half the world in their pocket and checks the weather in it. I had a window for that. #sprecher:ambrose #stimmung:lacht
 * [You can play chess on it too. #gedanke]
@@ -1423,7 +1423,7 @@ An iron draft horse. It eats no oats and shies at nothing. #sprecher:ambrose #st
 
 === blick_riverton_aussen_zebrastreifen ===
 {ambroseFehlt(): -> END}
-White stripes on the road, and the wagons stop in front of them. Who taught them that? #sprecher:ambrose #stimmung:ueberrascht
+White stripes across the road, like a carpet for people on foot. Who thought of that? #sprecher:ambrose #stimmung:ueberrascht
 * [That's a crosswalk. #gedanke]
     Striped like a zebra, you say? I see it. You have more humor than I thought. #sprecher:ambrose #stimmung:lacht
 * [Whoever's on foot goes first. #gedanke]

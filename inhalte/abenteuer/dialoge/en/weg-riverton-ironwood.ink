@@ -20,6 +20,7 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL schreibeTagebuch(name)
 
 VAR dimeGetroffen = false
+VAR wetter = ""
 VAR wegRivertonIronwoodTafelBestanden = false
 VAR daleGetroffen = false
 VAR zahnradGefunden = false
@@ -114,13 +115,13 @@ The rook gets ultramarine. Grandpa would have said: too colorful. #sprecher:noor
 
 === tafel ===
 {wegRivertonIronwoodTafelBestanden:
-    Under the timetable, in chalk: “Solved. The bus still isn't coming.” #sprecher:erzaehler
+    On the board, in chalk: “Solved. The bus still isn't coming.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegRivertonIronwoodTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-At a bus stop with no bus hangs a tin puzzle board: “What's pinned down can't get away.” #sprecher:erzaehler
+On an old wooden shelter where no bus stops anymore hangs a tin puzzle board: “What's pinned down can't get away.” #sprecher:erzaehler
 {not abschiedGesehen:
     Pinned down. A harsh word for a piece that's only being loyal. #sprecher:ambrose #stimmung:laechelt
 }
@@ -185,11 +186,11 @@ Ambrose stays at the railing a moment longer. One hand stretched out, just above
 
 === zeitnot_trick ===
 {zeitnotTrickErhalten:
-    The wind sings in the girders. At the end of the valley a chimney is smoking. #sprecher:erzaehler
+    The wind sings in the girders. Far off, a chimney is smoking. #sprecher:erzaehler
     -> END
 }
 ~ zeitnotTrickErhalten = true
-A bridge of black iron spans the valley, very old and very beautiful, in a stern way. Nothing but triangles, each exactly as big as the next. #sprecher:erzaehler #musik:aus #geraeusch:wind_traeger
+A bridge of rust-red iron spans the canal, very old and very beautiful, in a stern way. Nothing but triangles, each exactly as big as the next. #sprecher:erzaehler #musik:aus #geraeusch:wind_traeger
 And thousands of rivets, round heads in straight rows. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) gibt es Ambroses Kaffeehaus-Trick und seine Karte nicht mehr
 // (die Karte „Großes Maul“ schenkt auch Buck in Desert Springs); es bleibt der Fund an den Nieten.
@@ -229,7 +230,7 @@ A milestone of red sandstone, half sunk in the grass: “Mile 0”. From here on
 -> END
 
 === rast_kanal ===
-A bench by the reeds. Dragonflies hover above the water as if they had all the time in the world. #sprecher:erzaehler
+{wetter == "schnee":A bench by the reeds. The reeds stand brown and still; at the bank the water has frozen.|A bench by the reeds. Dragonflies hover above the water as if they had all the time in the world.} #sprecher:erzaehler
 -> END
 
 === fund_konservendose ===
@@ -356,7 +357,7 @@ On the note on the door, he crosses out “Really.” #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===
-Far below, the canal lies like a pencil line. At the end of the valley, chimneys stand in the haze. #sprecher:erzaehler
+Below you the canal runs wide and slow to the south. Far off, chimneys stand in the haze. #sprecher:erzaehler
 Smoke rises from one of them. #sprecher:erzaehler
 -> END
 
@@ -400,7 +401,9 @@ The password is “Rd8”. #sprecher:erzaehler
 === brueckenbauern ===
 {not amplatz: -> brueckenbauern_unterwegs}
 {gefundenKreide1 == false:
-    Under the bridge stand three folding tables. A man in a flat cap is talking without pausing for breath. #sprecher:erzaehler
+    // Spieltest P6 Akt 2 (8.12.2026): Nach der Nadel in Ironwood sind die Klapptische weggeräumt
+    // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
+    {nadelIronwood >= 1:Under the bridge stands a man in a flat cap. He has packed the folding tables away for the winter, but not the talking.|Under the bridge stand three folding tables. A man in a flat cap is talking without pausing for breath.} #sprecher:erzaehler
     Ten cents a game, three minutes, two seconds added, and I pick the opening. But first the password. #sprecher:dime #stimmung:laechelt
     The password's on the pillar, if you look properly. Most people don't look properly. #sprecher:dime #stimmung:laechelt
     -> END
@@ -415,12 +418,13 @@ The password is “Rd8”. #sprecher:erzaehler
 }
 ~ dimeGetroffen = true
 “Rd8”? Correct. #sprecher:dime #stimmung:lacht
-Sit down. I'm Dime, like the coin, and I never lose. #sprecher:dime #stimmung:lacht
+{nadelIronwood >= 1:Come here.|Sit down.} #sprecher:dime #stimmung:lacht
+I'm Dime, like the coin, and I never lose. #sprecher:dime #stimmung:lacht
 Almost never. All right, sometimes. I like to exaggerate. #sprecher:dime #stimmung:lacht
 {gefundenSpurPM1:
-    Above the canal the drone whirs and turns toward the table. #sprecher:erzaehler
+    Above the canal the drone whirs and turns toward you. #sprecher:erzaehler
 - else:
-    Something is whirring above the canal. A small drone hovers in the air and turns toward the table. #sprecher:erzaehler
+    Something is whirring above the canal. A small drone hovers in the air and turns toward you. #sprecher:erzaehler
 }
 That thing? Two weeks now. #sprecher:dime #stimmung:nachdenklich
 Films every game. Nobody asks what for. #sprecher:dime #stimmung:nachdenklich
@@ -466,7 +470,7 @@ Another one? #sprecher:dime #stimmung:laechelt
     -> END
 }
 A drone hovers above the canal. A logo glows on its underside: Perfect Move. #sprecher:erzaehler
-It turns slowly toward the folding tables, as if it were watching. #sprecher:erzaehler
+It turns slowly toward Dime, as if it were watching. #sprecher:erzaehler
 ~ gibFund("spurPM1")
 ~ spurenPM = spurenPM + 1
 -> END
@@ -498,7 +502,7 @@ A little tin finch hangs at the foot of the bridge. Beneath it, in the gap betwe
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
 {ablauf == "nacht": Mr. Dale sits under the streetlamp at the bus stop, chewing a blade of grass, as if waiting for a bus that no longer comes.|Mr. Dale sits on a bench under a poplar by the canal, chewing a blade of grass.} #sprecher:erzaehler
-The patch grows even when I'm not looking. So they say. #sprecher:dale #stimmung:nachdenklich
+{wetter == "schnee":The patch is sleeping under the snow. In spring it grows again, even when I'm not looking.|The patch grows even when I'm not looking. So they say.} #sprecher:dale #stimmung:nachdenklich
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dime zu manchen Stunden
@@ -506,6 +510,6 @@ The patch grows even when I'm not looking. So they say. #sprecher:dale #stimmung
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === brueckenbauern_unterwegs ===
-Dime sits on the bench at the canal bus stop, flat cap in hand, talking to a pigeon. #sprecher:erzaehler
+Dime sits on the bench at the canal bus stop, flat cap pulled low, talking to a pigeon. #sprecher:erzaehler
 The tables under the bridge are closed for the day. I'm not; I'm still talking. #sprecher:dime #stimmung:lacht
 -> END

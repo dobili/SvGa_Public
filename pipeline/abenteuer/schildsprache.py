@@ -37,15 +37,16 @@ from pipeline.abenteuer.schildbild import SCHILDER
 # Englische Namen auf Schildern, Fassaden und Werbung (Regel oben).
 NAMEN = frozenset(
     {
-        "ACADEMY", "ARENA", "ASSAY", "BAKERY", "BANK", "BARBER", "BASIN", "BOOKS", "CABLE CAR",
+        "ACADEMY", "ALBESCU BIKES", "ARENA", "ASSAY", "BAKERY", "BANK", "BARBER", "BASIN", "BOOKS",
+        "CABLE CAR",
         "CANDY", "CANTEEN", "CAPITAL", "CEDAR CREEK", "CHAMPIONSHIP", "CHESS PLAYERS 211", "CLOCKS",
         "COFFEE", "COFFEE HOUSE",
         "COMING SOON", "CROSSROADS", "DELI", "DEPOT", "DEPT STORE", "DEPUIS 1889", "DESERT",
         "DESERT SPRINGS", "DINER", "ELECTRONICS", "FAIR", "FAN SHOP", "FASHION", "FERRY", "FISH",
         "FISH HALL", "FLOWERS", "FOR", "GALLERY", "GAS", "GELATO", "GOLD", "GYM", "HARBOR MASTER", "HARDWARE",
-        "HATS", "HITLOCK", "HOME", "HOTEL", "HOTEL BAYVIEW", "ICE", "KING", "KING'S", "KIOSK",
-        "LANE", "LAUNDROMAT", "LIVERY", "LODGE", "LONG", "MISTAKES", "MOTEL", "MOVE", "MUSEUM", "MUSIC",
-        "MUSIQUE",
+        "HATS", "HITLOCK", "HOME", "HOTEL", "HOTEL BAYVIEW", "ICE", "IRONWOOD", "KING", "KING'S", "KIOSK",
+        "LANE", "LAUNDROMAT", "LIVERY", "LODGE", "LONG", "MAISON DE", "MISTAKES", "MOTEL", "MOVE", "MUSEUM",
+        "MUSIC", "MUSIQUE",
         "NO MORE", "NOW HERE", "OBSERVATORY", "OFFICE", "OUTFITTERS", "PERFECT", "PERFECT MOVE",
         "PHARMACY", "POP. 211", "PORT DELACROIX", "PRESS", "RANGER", "RARE BOOKS", "RESCUE",
         "REST STOP", "RIDGE", "RIVERTON", "SALE", "SALOON", "SHAVE", "SHERIFF", "SHIP STORE", "SHIP SUPPLY",
@@ -58,6 +59,7 @@ NAMEN = frozenset(
 # Deutsche Hinweise des Spiels, je mit Grund.
 HINWEISE = {
     "GESPERRT": "Sperre, die der Spieler verstehen muss",
+    "LAGER": "Schild an der Lagertür der Tankstelle Desert Springs (Hinweis: hier geht es nicht weiter)",
     "ZUR SCHLEUSE": "Wegweiser zum Questziel Schleuse (Lockport)",
     "FAHRPLAN": "Fahrplan am Bahnhof, sagt dem Spieler, wann der Zug fährt",
     "ERST": "Lehrsatz „Erst zählen“ (Buch, Kapitel 1)",

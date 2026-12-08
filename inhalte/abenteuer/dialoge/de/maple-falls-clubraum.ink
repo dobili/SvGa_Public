@@ -57,6 +57,7 @@ VAR hatKarteAbzaehlen = false
 // Dialogprüfung 17.11.2026: endeAkt1Gesehen setzt cedar-creek-aussen.ink; hier nur gelesen, damit
 // Coach und Sam nach Akt 1 nicht mehr vom kommenden Samstag in Cedar Creek reden.
 VAR endeAkt1Gesehen = false
+VAR zuegeMapleFallsClubkampf = 0
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
 VAR einladungGesehen = false
@@ -109,7 +110,7 @@ Die Nadel holt man gegen mich. #sprecher:coachDelgado #stimmung:laechelt
 * [„Was muss ich tun?“]
     Erst die Aufgaben von Sam und Juno. Dann eine Partie gegen mich. #sprecher:coachDelgado #stimmung:neutral
 - Das ist hier Gesetz, und ich bin die Polizei. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-Am Fenster sitzt ein Junge, die Füße auf dem Stuhl. Er hat die ganze Zeit zugehört, ohne herzusehen. Das ist Sam. #sprecher:erzaehler #schwenk:sam
+Mitten im Raum sitzt ein Junge an einem Brett, die Füße auf dem Stuhl gegenüber. Er hat die ganze Zeit zugehört, ohne herzusehen. Das ist Sam. #sprecher:erzaehler #schwenk:sam
 // Lektorat 19.11.2026: Wer das Brett schon angesehen hat (ansehen-maple-falls), liest es nicht zweimal.
 {angesehenBrettOhneDame:Der Radiergummi steht noch auf d8. #sprecher:erzaehler}
 {not angesehenBrettOhneDame:Auf einem der Bretter fehlt die schwarze Dame. An ihrer Stelle steht ein Radiergummi. #sprecher:erzaehler}
@@ -135,7 +136,7 @@ Sie hat die Aufgaben selbst aufgeschrieben. #sprecher:coachDelgado #stimmung:lae
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-Die Tische stehen anders. Eine Insel in der Mitte, die Stühle der anderen im Halbkreis. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+Heute ist ein Tisch für den Clubkampf freigeräumt. Die anderen drängen sich drumherum. #sprecher:erzaehler #musik:mapleFalls.clubkampf
 Die Pfeife liegt auf dem Pult. #sprecher:erzaehler
 Die Aufgaben sind erledigt. Dann ist es so weit: du gegen mich, um die Clubnadel. #sprecher:coachDelgado #stimmung:nachdenklich
 Eine Partie. Ich spiele, wie ich spiele, ich schenke dir nichts. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -208,12 +209,14 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 -> END
 
 === coach_nach_niederlage ===
-Das war nichts für heute. Aber du hast in der Eröffnung gut gekämpft. #sprecher:coachDelgado #stimmung:laechelt
+// Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
+// Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
+{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:Das ging schnell. Zu schnell, für dich und für mich.|Das war nichts für heute. Aber du hast in der Eröffnung gut gekämpft.} #sprecher:coachDelgado #stimmung:laechelt
 Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Der Coach hat recht mit der Eröffnung. Danach hast du aufgehört zu zählen. #sprecher:ambrose #stimmung:nachdenklich
+    {zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:Du hast nicht gezählt. Kein einziges Mal.|Der Coach hat recht mit der Eröffnung. Danach hast du aufgehört zu zählen.} #sprecher:ambrose #stimmung:nachdenklich
     Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
     -> besprechung_ankuendigen ->
 }
@@ -317,7 +320,7 @@ Ich sage dir, wo es gut war und wo nicht. Mehr nicht, fürs Erste. #sprecher:amb
 // Sams Aufgaben erst nach dem ersten Treffen mit dem Coach: Die Quest „Das vierte Brett“ beginnt dort
 // und wartet zuerst auf Sams Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
 === sam_vor_dem_coach ===
-Am Fenster sitzt ein Junge, die Füße auf dem Stuhl, und sieht nicht hoch. #sprecher:erzaehler #schwenk:sam
+Mitten im Raum sitzt ein Junge an einem Brett, die Füße auf dem Stuhl gegenüber, und sieht nicht hoch. #sprecher:erzaehler #schwenk:sam
 Erst zum Coach. Ohne Aufstellung keine Aufgaben. #sprecher:sam #stimmung:laechelt
 -> END
 
@@ -566,15 +569,15 @@ Auf dem Pult steht noch der Bildschirm. Darauf ziehen die Figuren von selbst. #s
 Coach Delgado schaltet ihn aus. Sie steht eine Weile davor. #sprecher:erzaehler #pause
 Kostet zunächst nichts. #sprecher:coachDelgado #stimmung:ernst
 Sie sagt es zu niemandem. #sprecher:erzaehler
-Als der Raum leer ist, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held
+Während die anderen einpacken, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held
 {ausgangMapleFallsVictor == "niederlage":
     Ambrose zeigt dir zwei Stellen. Genau und ohne ein Wort zu viel. #sprecher:erzaehler
 - else:
     Du hast eine schwere Stellung gehalten, mit einem Springer weniger. Damit stand man früher in der Zeitung. #sprecher:ambrose #stimmung:stolz
 }
-* [„Du bist erschrocken. Vorhin.“]
+* [Du bist erschrocken. Vorhin. #gedanke]
     Bin ich das. #sprecher:ambrose #stimmung:bitter
-    * * [„Hale.“]
+    * * [Hale. #gedanke]
         Er steht mit dem Rücken zu dir. Die alte Stellung liegt zwischen euch. #sprecher:erzaehler
         Schwarz ist am Zug, seit damals. #sprecher:erzaehler #pause
         Ein Name. Es gibt viele Hales. #sprecher:ambrose #stimmung:traurig
@@ -639,7 +642,7 @@ Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam 
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === coach_unterwegs ===
 {ablauf == "nacht": Im Diner sitzt Coach Delgado in einer Nische, ein Heft mit Partien vor sich und einen Kaffee, der längst kalt ist.|Coach Delgado sitzt im Park auf der Bank an der Halfpipe und sieht den Skatern zu, ein Heft mit Partien auf dem Knie.} #sprecher:erzaehler
-Auch Trainer haben Feierabend. Meistens denken sie dann trotzdem an Eröffnungen. #sprecher:coachDelgado #stimmung:laechelt
+{ablauf == "nacht":Der Kaffee hier ist schlecht, aber Hector schenkt nach, ohne zu fragen. Dafür komme ich.|Auch Trainer haben Feierabend. Meistens denken sie dann trotzdem an Eröffnungen.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt sam zu manchen Stunden

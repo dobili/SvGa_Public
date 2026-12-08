@@ -109,7 +109,7 @@ The only move that wins. You only see it fourteen moves later. #sprecher:erzaehl
 He doesn't answer right away. #sprecher:erzaehler #pause
 No. Not I. #sprecher:ambrose #stimmung:fern
 * [Go to sleep]
-- The next morning {rivale} is waiting in the lobby, having found the same spots. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
+- The next morning {rivale} is waiting outside by the fountain, having found the same spots. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 For the first time, {rivale} says it out loud. #sprecher:erzaehler
 This is wrong. #sprecher:victor #stimmung:ernst
 Don't tell my father anything. Not yet – I need to think. #sprecher:victor #stimmung:muede
@@ -199,7 +199,7 @@ My father says it was the only waste of time he ever allowed himself. #sprecher:
 ~ notizbuchseiteFotografiert = true
 {tabletNachtGesehen:You take a photo for Juno.|Juno takes a photo.} The flash reflects in the glass. In the photo, every move on the left page is legible. #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
-    Ambrose stands before the glass, hand raised, and doesn't touch it. #sprecher:erzaehler
+    Ambrose stands before the glass, hand raised, and doesn't touch it. #sprecher:erzaehler #geist:ambrose
     He kept them. My moves – in a book. #sprecher:ambrose #stimmung:lacht
 }
 -> END

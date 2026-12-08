@@ -22,7 +22,15 @@ const path = require("path");
 
 const HAUPTORDNER = path.join(__dirname, "..", "..");
 const INKJS = path.join(HAUPTORDNER, "app", "node_modules", "inkjs");
-const DIALOGE = path.join(HAUPTORDNER, "inhalte", "abenteuer", "dialoge", "de");
+const DIALOGE_ORDNER = path.join(
+  HAUPTORDNER,
+  "inhalte",
+  "abenteuer",
+  "dialoge",
+);
+// Beide Sprachen: Eine englische Zeile mit einem falschen Variablennamen ({rv_he} statt {rv_er})
+// brach am 8.12.2026 den Paketbau ab, weil die Prüfung nur die deutschen Dialoge übersetzte.
+const SPRACHEN = ["de", "en"];
 const SCHALTER_ORDNER = "--ordner";
 const ENDUNG = ".ink";
 
@@ -112,13 +120,31 @@ function pruefeOrdner(ordner) {
   return { dateien: dateien.length, befunde };
 }
 
-/** Liest den Ordner aus den Argumenten („--ordner PFAD“); ohne Schalter die deutschen Dialoge. */
+/** Liest die Ordner aus den Argumenten („--ordner PFAD“); ohne Schalter die Dialoge aller Sprachen. */
 function ordnerAus(argumente) {
   const stelle = argumente.indexOf(SCHALTER_ORDNER);
-  if (stelle < 0) return DIALOGE;
+  if (stelle < 0)
+    return SPRACHEN.map((sprache) => path.join(DIALOGE_ORDNER, sprache));
   const ordner = argumente[stelle + 1];
   if (!ordner) throw new Error(`${SCHALTER_ORDNER} braucht einen Ordner`);
-  return ordner;
+  return [ordner];
+}
+
+/** Prüft mehrere Ordner; Befunde tragen den Sprachordner im Dateinamen. */
+function pruefeOrdnerListe(ordnerListe) {
+  const ergebnisse = ordnerListe.map((ordner) => {
+    const { dateien, befunde } = pruefeOrdner(ordner);
+    // Bei mehreren Ordnern den Sprachordner davor (de/…, en/…), bei einem Ordner wie bisher.
+    const vorsatz = ordnerListe.length > 1 ? `${path.basename(ordner)}/` : "";
+    return {
+      dateien,
+      befunde: befunde.map((b) => ({ ...b, datei: `${vorsatz}${b.datei}` })),
+    };
+  });
+  return {
+    dateien: ergebnisse.reduce((summe, e) => summe + e.dateien, 0),
+    befunde: ergebnisse.flatMap((e) => e.befunde),
+  };
 }
 
 /** Schreibt die Befunde und die Schlusszeile; gibt die Zahl der Fehler zurück. */
@@ -132,8 +158,13 @@ function berichte({ dateien, befunde }) {
 }
 
 if (require.main === module) {
-  const fehler = berichte(pruefeOrdner(ordnerAus(process.argv.slice(2))));
+  const fehler = berichte(pruefeOrdnerListe(ordnerAus(process.argv.slice(2))));
   process.exitCode = fehler > 0 ? 1 : 0;
 }
 
-module.exports = { pruefeOrdner, uebersetze, zerlegeMeldung };
+module.exports = {
+  pruefeOrdner,
+  pruefeOrdnerListe,
+  uebersetze,
+  zerlegeMeldung,
+};

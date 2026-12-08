@@ -59,6 +59,20 @@ const LUECKENZIELE: Readonly<Record<string, Zielangabe>> = {
   ...Object.fromEntries(HAUPTLUECKEN.map((l) => [l.text, l.ziel])),
 };
 
+/**
+ * Umwege in einer Lücke wie `umwege` im Questschritt: Der Weg vom Leuchtturm zur Capital Arena
+ * öffnet erst nach dem Gespräch mit Abe (orte.json weiterCapital, `wenn: abeGetroffen`). Spieler-
+ * Durchlauf Akt 4 (8.12.2026): Der Pfeil zeigte auf die Arena, der Läufer pendelte am gesperrten
+ * Übergang; jetzt zeigt er zuerst auf Abe.
+ */
+const LUECKENUMWEGE: Readonly<
+  Record<string, readonly { readonly wenn: string; readonly ziel: Zielangabe }[]>
+> = {
+  "tagebuch.wasJetzt.capitalArena": [
+    { wenn: "nicht abeGetroffen", ziel: { karte: "wegGhostCapital.leuchtturm", objekt: "abe" } },
+  ],
+};
+
 /** Figur nach Kennung („mapleFalls.sam“) als Zielangabe: Objektname „sam“ im Ort. */
 function figurangabe(kennung: string | undefined): Zielangabe | null {
   if (!kennung) return null;
@@ -151,7 +165,10 @@ export function lueckenziel(
   quests: Parameters<typeof wasJetzt>[1] = [],
 ): { readonly luecke: string; readonly angabe: Zielangabe } | null {
   const luecke = wasJetzt(variablen, quests);
-  const angabe = luecke ? LUECKENZIELE[luecke] : undefined;
+  const umweg = luecke
+    ? (LUECKENUMWEGE[luecke] ?? []).find((u) => erfuellt(u.wenn, variablen))
+    : undefined;
+  const angabe = umweg?.ziel ?? (luecke ? LUECKENZIELE[luecke] : undefined);
   return luecke && angabe ? { luecke, angabe } : null;
 }
 

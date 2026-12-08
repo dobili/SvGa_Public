@@ -81,7 +81,7 @@
   ],
   "objekte": [
     {
-      "moebel": "iw8StrassenbrueckeGehwegQuer10",
+      "moebel": "iw12StahlbrueckeQuer10",
       "feld": [0, 28],
       "versatz": [0, -2],
       "bauteil_ok": true
@@ -1793,6 +1793,22 @@
       "feld": [56, 57],
       "versatz": [8, 6],
       "massstab": 0.75
+    },
+    {
+      "moebel": "iw12BusRechts",
+      "feld": [14, 29],
+      "bauteil_ok": true,
+      "wenn": "nadelIronwood > 0 und nicht abfahrtSiliconGesehen"
+    },
+    {
+      "moebel": "dz12Lieferwagen",
+      "feld": [54, 18],
+      "wenn": "nadelIronwood > 0 und nicht kaufGesehen"
+    },
+    {
+      "moebel": "iw12AutoSchwarz",
+      "feld": [57, 18],
+      "wenn": "nadelIronwood > 0 und nicht kaufGesehen"
     }
   ],
   "ausloeser": [
@@ -1892,7 +1908,7 @@
     },
     {
       "name": "victor",
-      "feld": [12, 33],
+      "feld": [8, 32],
       "standbild": "tablet"
     },
     {

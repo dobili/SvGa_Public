@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 67,
+ "nextobjectid": 72,
  "layers": [
   {
    "id": 1,
@@ -1355,12 +1355,12 @@
       {
        "name": "maske",
        "type": "string",
-       "value": "../##"
+       "value": "##/##"
       },
       {
        "name": "maske_fein",
        "type": "string",
-       "value": "......../......../......../......../.######./.######./.######./.##..##."
+       "value": "......../......../.######./.######./.######./.######./.######./.##..##."
       }
      ]
     },
@@ -1434,12 +1434,12 @@
       {
        "name": "maske",
        "type": "string",
-       "value": "../##"
+       "value": "##/##"
       },
       {
        "name": "maske_fein",
        "type": "string",
-       "value": "......../......../......../......../.######./.######./.######./.##..##."
+       "value": "......../......../.######./.######./.######./.######./.######./.##..##."
       }
      ]
     },
@@ -1513,12 +1513,12 @@
       {
        "name": "maske",
        "type": "string",
-       "value": "../##"
+       "value": "##/##"
       },
       {
        "name": "maske_fein",
        "type": "string",
-       "value": "......../......../......../......../.######./.######./.######./.##..##."
+       "value": "......../......../.######./.######./.######./.######./.######./.##..##."
       }
      ]
     },
@@ -1948,6 +1948,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (mapleFallsPachtSetsBestanden und nicht pachtFertig)"
       }
      ]
     },
@@ -2067,12 +2072,12 @@
       {
        "name": "maske",
        "type": "string",
-       "value": "../##"
+       "value": "##/##"
       },
       {
        "name": "maske_fein",
        "type": "string",
-       "value": "......../......../......../......../.######./.######./.######./.##..##."
+       "value": "......../......../.######./.######./.######./.######./.######./.##..##."
       }
      ]
     },
@@ -2096,6 +2101,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (mapleFallsPachtSetsBestanden und nicht pachtFertig)"
       }
      ]
     },
@@ -2169,12 +2179,12 @@
       {
        "name": "maske",
        "type": "string",
-       "value": "../##"
+       "value": "##/##"
       },
       {
        "name": "maske_fein",
        "type": "string",
-       "value": "......../......../......../......../.######./.######./.######./.##..##."
+       "value": "......../......../.######./.######./.######./.######./.######./.##..##."
       }
      ]
     },
@@ -2300,6 +2310,176 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (mapleFallsPachtSetsBestanden und nicht pachtFertig)"
+      }
+     ]
+    },
+    {
+     "id": 67,
+     "name": "mf2SchachbrettFiguren",
+     "type": "moebel",
+     "x": 201,
+     "y": 44,
+     "width": 13,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": -0.999
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
+      }
+     ]
+    },
+    {
+     "id": 68,
+     "name": "mf2SchachbrettFiguren",
+     "type": "moebel",
+     "x": 201,
+     "y": 76,
+     "width": 13,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 31.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
+      }
+     ]
+    },
+    {
+     "id": 69,
+     "name": "mf2SchachbrettFiguren",
+     "type": "moebel",
+     "x": 201,
+     "y": 140,
+     "width": 13,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 144.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
+      }
+     ]
+    },
+    {
+     "id": 70,
+     "name": "mf2SchachbrettFiguren",
+     "type": "moebel",
+     "x": 201,
+     "y": 172,
+     "width": 13,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 176.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
+      }
+     ]
+    },
+    {
+     "id": 71,
+     "name": "mf2SchachbrettFiguren",
+     "type": "moebel",
+     "x": 121,
+     "y": 156,
+     "width": 13,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 160.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
       }
      ]
     }

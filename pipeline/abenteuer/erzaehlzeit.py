@@ -40,6 +40,9 @@ ANKOMMEN = re.compile(
 
 # Angesehen und passend: „datei:knoten:Anfang der Zeile“ → Grund.
 GEPRUEFT: dict[str, str] = {
+    "desert-springs-antiquariat:okoro_kiste:Er verschwindet die Kellertreppe hinunter": (
+        "Mr. Okoro holt die Kiste im Gespräch herauf; der Held bleibt am Schalter (Spieltest Akt 3)."
+    ),
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
     "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Wendeltreppe": "Sie geht im Gespräch (#gehe).",
@@ -48,7 +51,6 @@ GEPRUEFT: dict[str, str] = {
     ),
     "capital-arena-halle:halbfinale_danach:Du gehst um den Tisch": "Bewegung im Gespräch.",
     "cedar-creek-aussen:ankunft:Auf ihrer Treppe sitzen zwei Kinder": "Ankunftsdialog beim Betreten.",
-    "cedar-creek-aussen:zwillinge:Die Treppe ist leer": "Beschreibt, was man vor sich sieht.",
     "cedar-creek-aussen:zwillinge_a:Die Zwillinge sitzen noch auf der Treppe": "Sie sitzen dort.",
     "cedar-creek-aussen:zwillinge_b:Die Zwillinge sitzen wieder auf der Treppe": "Sie sitzen dort.",
     "cedar-creek-bibliothek:zwillinge:Die Zwillinge sitzen draußen auf der Treppe": "Hinweis, wo sie sind.",
@@ -64,8 +66,6 @@ GEPRUEFT: dict[str, str] = {
     # Anwesenheit (28.11.2026): Mama auf den Stufen spielt beim Betreten der Außenkarte (Eingang).
     "port-delacroix-turnhalle:vorwurf_ende:Du gehst hinaus in den Regen": "Der Weg hinaus; danach "
     "wechselt die Karte (reise, Eingang der Außenkarte mit vorwurf_stufen).",
-    "port-delacroix-turnhalle:vorwurf_stufen:Es ist Abend geworden. Mama kommt im Kittel": "Eingang "
-    "der Außenkarte; Mama (mamaStufen) kommt im Gespräch aus dem Notzelt zu dir (#gehe).",
     "capital-arena-aussen:treppe_gaeste:{~Sie winken dir zu": "Gäste vor der Treppe, die Halle liegt "
     "vor dir; kein Weg im Gespräch.",
     "ironwood-aussen:bus_silicon_bay_abfahrt:Im Dezember, auf der Treppe vor der Schule": "Erzählter "

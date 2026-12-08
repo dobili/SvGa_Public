@@ -1143,6 +1143,11 @@
     {
       "moebel": "cc3Busch",
       "feld": [69, 37]
+    },
+    {
+      "moebel": "sb12Lieferrad",
+      "feld": [8, 65],
+      "versatz": [6, 0]
     }
   ],
   "ausloeser": [

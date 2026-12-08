@@ -137,6 +137,17 @@ def _uhr_vor_spieler(tisch: dict, gesetzt: list[dict], moebel: dict, eintraege: 
     return befunde
 
 
+def schliessen_sich_aus(a: dict, b: dict) -> bool:
+    """Ob zwei Einträge nie zugleich auf der Karte stehen: die eine Bedingung ist „nicht (…)“ der anderen.
+
+    Warum: Auf einer Platte darf je Zustand nur eines liegen (10.81); ein Teller, der am Schachabend
+    einem Brett weicht, ist kein Übereinander. Beispiel: wenn „X und nicht Y“ und wenn
+    „nicht (X und nicht Y)“ → True; ohne Bedingung oder mit anderen Bedingungen → False.
+    """
+    wa, wb = a.get("wenn"), b.get("wenn")
+    return bool(wa and wb and (wa == f"nicht ({wb})" or wb == f"nicht ({wa})"))
+
+
 def pruefe_platten(gesetzt: list[dict], moebel: dict, eintraege: dict) -> list[str]:
     """10.81: Nichts übereinander auf einer Platte, nichts auf dem, was im Tischbild schon liegt."""
     nach_id = {s["id"]: s for s in gesetzt}
@@ -157,6 +168,8 @@ def pruefe_platten(gesetzt: list[dict], moebel: dict, eintraege: dict) -> list[s
                 if ueberlappen(fa, fb):
                     befunde.append(f"10.81 {a['name']} liegt auf {belegt[1]} im Bild von {unter['name']}")
             for b, fb2 in flaechen[i + 1 :]:
+                if schliessen_sich_aus(eintraege.get(a["id"], {}), eintraege.get(b["id"], {})):
+                    continue  # nie zugleich zu sehen (Teller tagsüber, Brett am Schachabend)
                 if ueberlappen(fa, fb2):
                     befunde.append(f"10.81 {a['name']} und {b['name']} übereinander auf {basis}")
     return befunde

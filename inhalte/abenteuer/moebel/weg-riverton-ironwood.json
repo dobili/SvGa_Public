@@ -1288,6 +1288,55 @@
       ],
       "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Mauern und Schornstein ab der Oberkante der Hinterwand",
       "sortierlinie": 111
+    },
+    "wr12RaetseltafelBlech": {
+      "quelle": "spiel/eigene/raetseltafel_blech.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "beschreibung": "Verbeulte Rätseltafel aus Blech an einem Pfosten, kleines Brettdiagramm und Fragezeichen (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Bushaltestelle am Kanalweg, Spieltest Akt 2, 176)",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##."
+      ],
+      "maske_fein_von_hand": "Kontur: nur der Pfosten am Fuß sperrt; Claude 8.12.2026",
+      "sortierlinie": 30
+    },
+    "ri12KonservendoseTreibend": {
+      "quelle": "spiel/eigene/konservendose_treibend.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "treibt im Wasser, dort läuft niemand",
+      "untergrund": "wasser",
+      "beschreibung": "Konservendose mit Deckel, treibt am Rastanleger (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 2 abends, 064)"
+    },
+    "wr12ZahnradRost": {
+      "quelle": "spiel/eigene/zahnrad_rost.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "industrie",
+      "begehbar": true,
+      "begehbar_grund": "liegt flach im Gras, man hebt es auf",
+      "ebene": "boden",
+      "beschreibung": "Rostiges Zahnrad am Zaun der Fabrikruine (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 2 abends, 062)"
     }
   }
 }

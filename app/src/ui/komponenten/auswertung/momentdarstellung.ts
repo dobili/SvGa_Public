@@ -26,7 +26,8 @@ import type { Moment, Momentart } from "./momente";
 import { sprungNach, sprungZu, zugtext, type Sprung } from "./sprung";
 
 /** Marke links an der Zeitleiste: eine Zugklasse oder ein eigenes Zeichen (auch je Phase). */
-export type Momentmarke = Zugklasse | "engine" | "ende" | "mittelspiel" | "endspiel";
+export type Momentmarke =
+  Zugklasse | "engine" | "entschieden" | "ende" | "mittelspiel" | "endspiel";
 
 /** Was eine Karte zeigt. */
 export interface Momentbild {
@@ -67,6 +68,9 @@ export interface Darstellungsgrund {
 
 /** Klassen einer Antwort, die einen Fehler der Engine sicher genutzt haben. */
 const GENUTZT: ReadonlySet<Zugklasse> = new Set<Zugklasse>(["brillant", "stark", "bester"]);
+/** Volle und halbe Gewinnchance in Prozent (Karte „Entschieden“). */
+const PROZENT = 100;
+const HALBE_CHANCE = 50;
 /** Ohne Moment: alles leer. */
 const LEER = { zusatz: "", besser: "", sprung: null, brett: false, buchbezug: null } as const;
 
@@ -165,6 +169,28 @@ function phasenbild(
   };
 }
 
+/**
+ * Karte „Entschieden“ (8.12.2026): wer ab hier gewonnen stand, mit der Gewinnchance danach, und
+ * dass die Züge danach nicht mehr in die Spielstärke zählen. Beispiel: „14... Dxb2??“, „Ab hier
+ * stand Weiß auf Gewinn (96 %) …“.
+ */
+function entschiedenbild(g: Darstellungsgrund, m: Moment): Momentbild {
+  const weiss = gewinnchanceVorNach(g.eintrag.werte, m.index, true).nachher;
+  const weissVorn = weiss >= HALBE_CHANCE;
+  return {
+    ...LEER,
+    marke: "entschieden",
+    titel: titelVon(g, m.index),
+    text: t("auswertungneu.entschieden.text", {
+      seite: farbname(weissVorn ? "white" : "black"),
+      chance: weissVorn ? weiss : PROZENT - weiss,
+    }),
+    zusatz: t("auswertungneu.entschieden.zusatz"),
+    sprung: { stelle: m.index + 1, marken: [] },
+    brett: true,
+  };
+}
+
 /** Je Momentart die Karte. Neue Art: Eintrag hier und in MOMENTQUELLEN (momente.ts). */
 export const MOMENTDARSTELLUNG: Readonly<Record<Momentart, Darstellung>> = {
   mittelspiel: (g, m) => phasenbild(g, m, "mittelspiel"),
@@ -220,6 +246,7 @@ export const MOMENTDARSTELLUNG: Readonly<Record<Momentart, Darstellung>> = {
       buchbezug: null,
     };
   },
+  entschieden: entschiedenbild,
   ende: (g, m) => ({
     ...LEER,
     marke: "ende",

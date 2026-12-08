@@ -5,6 +5,8 @@ Zwei Jahreszeiten (Szeneneigenschaft ``jahreszeit``, RO53.5 vom 24.11.2026):
   Herbstlaub; Häuser tragen Schnee auf dem Dach (``dachschnee``).
 - ``winter_mild``: Winter ohne Schnee (Süden). Gras wird fahl (``fahlfarbe``), Laubbäume kahl
   (``kahlbaum.py``), Büsche und Hecken gedämpft; Nadelbäume und Häuser bleiben.
+- ``herbst`` (Epilog in Maple Falls, ``epilogHerbst``, 8.12.2026): buntes Laub, gilbendes Gras, kein
+  Schnee; die Regeln stehen in ``herbst.py``.
 Welche Sorte ein Möbel ist, sagt ``sorte`` nach Katalogart und Name.
 
 Warum: Die gekauften Pakete haben keinen Schnee. Die Geschichte spielt aber im Winter (Ironwood,
@@ -245,6 +247,10 @@ def faerbe(
 ) -> list:
     """Ein Möbelbild (zeilenweise RGBA) für die Jahreszeit nach seiner ``sorte``; ``hell``
     (Katalogfeld ``boden_hell``): kahler Baum auf hellem Belag mit halbem Schleier (kahlbaum.py)."""
+    if zeit == "herbst":
+        from pipeline.abenteuer.herbst import herbstlich  # herbst.py nutzt die Farbregeln dieser Datei
+
+        return herbstlich(wie, pixel, breite, hoehe)
     if zeit == "winter_mild":
         if wie == "laubbaum":  # der Schatten am Boden wird fahl wie das Gras
             kahler = kahl(breite, hoehe, pixel, hell)
@@ -277,15 +283,18 @@ def winterliche_moebel(
 
 def winterlich(bild: Image.Image, szene=None, wasser: bool = True) -> Image.Image:
     """Das ganze Bild umgefärbt (RGBA, Transparenz bleibt); je Farbe nur einmal gerechnet.
-    Im Winter ohne Schnee (``szene`` mit ``winter_mild``) wird Grün fahl statt Schnee."""
+    Im Winter ohne Schnee (``szene`` mit ``winter_mild``) wird Grün fahl statt Schnee, im Herbst gilbt es."""
     rgba = bild.convert("RGBA")
-    mild = szene is not None and jahreszeit(szene) == "winter_mild"
+    zeit = jahreszeit(szene) if szene is not None else "winter"
+    from pipeline.abenteuer.herbst import herbstgras
+
+    regel = {"winter_mild": fahlfarbe, "herbst": herbstgras}.get(zeit or "winter")
     gemerkt: dict[tuple[int, int, int], tuple[int, int, int]] = {}
 
     def farbe(px: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
         rgb = px[:3]
         if rgb not in gemerkt:
-            gemerkt[rgb] = fahlfarbe(*rgb) if mild else winterfarbe(*rgb, wasser=wasser)
+            gemerkt[rgb] = regel(*rgb) if regel else winterfarbe(*rgb, wasser=wasser)
         return (*gemerkt[rgb], px[3])
 
     from PIL import Image
@@ -296,7 +305,7 @@ def winterlich(bild: Image.Image, szene=None, wasser: bool = True) -> Image.Imag
 
 
 def jahreszeit(szene: dict) -> str | None:
-    """Die Jahreszeit der Szene (``winter``, ``winter_mild``) oder None (wie die Bilder der Pakete)."""
+    """Die Jahreszeit der Szene (``winter``, ``winter_mild``, ``herbst``) oder None (wie die Pakete)."""
     wert = szene.get("jahreszeit")
     return wert if wert in JAHRESZEITEN else None
 
@@ -321,8 +330,9 @@ PFUETZE = re.compile(r"pfuetze", re.I)
 
 
 def winterbefunde(szene: dict) -> list[str]:
-    """Blumen und Pilze in einer Winterszene, Pfützen in einer Szene mit Schnee (sie gehören weg)."""
-    if not jahreszeit(szene):
+    """Blumen und Pilze in einer Winterszene, Pfützen in einer Szene mit Schnee (sie gehören weg).
+    Im Herbst bleiben beide."""
+    if jahreszeit(szene) in (None, "herbst"):
         return []
     objekte = [o.get("moebel", "") for o in szene.get("objekte", [])]
     befunde = [

@@ -39,41 +39,50 @@ VAR spieltBotHenry = false
 VAR ausgangHerausfordererHenry = ""
 VAR siegeHerausfordererHenry = 0
 VAR partienHerausfordererHenry = 0
+VAR remisHerausfordererHenry = 0
+VAR endeHerausfordererHenry = ""
 VAR getroffenBotMoritz = false
 VAR spieltBotMoritz = false
 VAR ausgangHerausfordererMoritz = ""
 VAR siegeHerausfordererMoritz = 0
 VAR partienHerausfordererMoritz = 0
+VAR remisHerausfordererMoritz = 0
 VAR getroffenBotDerya = false
 VAR spieltBotDerya = false
 VAR ausgangHerausfordererDerya = ""
 VAR siegeHerausfordererDerya = 0
 VAR partienHerausfordererDerya = 0
+VAR remisHerausfordererDerya = 0
 VAR getroffenBotJakob = false
 VAR spieltBotJakob = false
 VAR ausgangHerausfordererJakob = ""
 VAR siegeHerausfordererJakob = 0
 VAR partienHerausfordererJakob = 0
+VAR remisHerausfordererJakob = 0
 VAR getroffenBotRolf = false
 VAR spieltBotRolf = false
 VAR ausgangHerausfordererRolf = ""
 VAR siegeHerausfordererRolf = 0
 VAR partienHerausfordererRolf = 0
+VAR remisHerausfordererRolf = 0
 VAR getroffenBotHerrWolff = false
 VAR spieltBotHerrWolff = false
 VAR ausgangHerausfordererHerrWolff = ""
 VAR siegeHerausfordererHerrWolff = 0
 VAR partienHerausfordererHerrWolff = 0
+VAR remisHerausfordererHerrWolff = 0
 VAR getroffenBotFelix = false
 VAR spieltBotFelix = false
 VAR ausgangHerausfordererFelix = ""
 VAR siegeHerausfordererFelix = 0
 VAR partienHerausfordererFelix = 0
+VAR remisHerausfordererFelix = 0
 VAR getroffenBotRonja = false
 VAR spieltBotRonja = false
 VAR ausgangHerausfordererRonja = ""
 VAR siegeHerausfordererRonja = 0
 VAR partienHerausfordererRonja = 0
+VAR remisHerausfordererRonja = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -116,7 +125,7 @@ Meistens komm ich gar nicht bis zum ersten Schach. Dann steht mein König plötz
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.|Das ist zu schaffen. Zähl trotzdem, bevor du schlägst.|Ein freundlicher Gegner für heute. Freundlich heißt nicht harmlos.|Du bist im Vorteil. Verschenk ihn nicht in den ersten zehn Zügen.|Gut machbar. Nimm dir trotzdem Zeit, die hast du.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -157,19 +166,19 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererHenry >= 3:
         Okay. Luis sagt, ich soll erst gucken, dann Schach geben. Vielleicht probier ich's. #sprecher:botHenry #stimmung:laechelt
     - siegeHerausfordererHenry == 2:
-        Schon wieder Matt. Diesmal bei mir. Wie geht das? #sprecher:botHenry #stimmung:ueberrascht
+        {endeHerausfordererHenry == "matt":Schon wieder Matt. Diesmal bei mir. Wie geht das?|Schon wieder verloren. Diesmal ich. Wie geht das?} #sprecher:botHenry #stimmung:ueberrascht
     - else:
-        Was? Matt? Ich wollte doch dich mattsetzen! #sprecher:botHenry #stimmung:ueberrascht
+        {endeHerausfordererHenry == "matt":Was? Matt? Ich wollte doch dich mattsetzen!|Was? Verloren? Ich wollte doch dich mattsetzen!} #sprecher:botHenry #stimmung:ueberrascht
     }
 - ausgangHerausfordererHenry == "niederlage":
     {
     - partienHerausfordererHenry >= siegeHerausfordererHenry + 2:
-        Schon wieder Matt! Zweimal hintereinander! #sprecher:botHenry #stimmung:lacht
+        {endeHerausfordererHenry == "matt":Schon wieder Matt! Zweimal hintereinander!|Schon wieder gewonnen! Zweimal hintereinander!} #sprecher:botHenry #stimmung:lacht
     - else:
-        Matt! Hab ich doch gesagt. Sofort! #sprecher:botHenry #stimmung:lacht
+        {endeHerausfordererHenry == "matt":Matt! Hab ich doch gesagt. Sofort!|Gewonnen! Hab ich doch gesagt. Sofort!} #sprecher:botHenry #stimmung:lacht
     }
 - ausgangHerausfordererHenry == "remis":
-    Remis? Mann. Ich hab zu schnell gemacht. #sprecher:botHenry #stimmung:laechelt
+    {remisHerausfordererHenry >= 2:Noch mal unentschieden! Remis? Mann. Ich hab zu schnell gemacht.|Remis? Mann. Ich hab zu schnell gemacht.} #sprecher:botHenry #stimmung:laechelt
 - else:
     Dann werf ich eben Körbe. #sprecher:botHenry #stimmung:neutral
     -> END
@@ -206,7 +215,7 @@ Ich hab jetzt Seite zwei gelesen. Da geht es um Pläne. #sprecher:botMoritz #sti
 {ambroseFehlt(): ->->}
 {
 - einschaetzungGrob == "leichter":
-    Er hat den ersten Satz der Regel gelernt und nicht den zweiten. Hab einen Plan für danach, er hat keinen. #sprecher:ambrose #stimmung:nachdenklich
+    Er hat den ersten Satz der Regel gelernt und nicht den zweiten. Man braucht einen Plan für danach, und er hat keinen. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
     Gute Gewohnheiten, aber kein Ziel. Wer nach der Eröffnung ein Ziel hat, führt ihn spazieren. #sprecher:ambrose #stimmung:nachdenklich
 - else:
@@ -214,7 +223,7 @@ Ich hab jetzt Seite zwei gelesen. Da geht es um Pläne. #sprecher:botMoritz #sti
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.|Das ist zu schaffen. Zähl trotzdem, bevor du schlägst.|Ein freundlicher Gegner für heute. Freundlich heißt nicht harmlos.|Du bist im Vorteil. Verschenk ihn nicht in den ersten zehn Zügen.|Gut machbar. Nimm dir trotzdem Zeit, die hast du.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -267,7 +276,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gewonnen! Siehst du? Mitte! #sprecher:botMoritz #stimmung:lacht
     }
 - ausgangHerausfordererMoritz == "remis":
-    Remis. Genau in der Mitte zwischen Sieg und Niederlage. #sprecher:botMoritz #stimmung:laechelt
+    {remisHerausfordererMoritz >= 2:Schon wieder remis. Genau in der Mitte zwischen Sieg und Niederlage.|Remis. Genau in der Mitte zwischen Sieg und Niederlage.} #sprecher:botMoritz #stimmung:laechelt
 - else:
     Ich lese so lange weiter. #sprecher:botMoritz #stimmung:neutral
     -> END
@@ -312,7 +321,7 @@ Mein Zug hat Verspätung. Wie immer. Noch eine? #sprecher:botDerya #stimmung:lae
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.|Das ist zu schaffen. Zähl trotzdem, bevor du schlägst.|Ein freundlicher Gegner für heute. Freundlich heißt nicht harmlos.|Du bist im Vorteil. Verschenk ihn nicht in den ersten zehn Zügen.|Gut machbar. Nimm dir trotzdem Zeit, die hast du.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -365,7 +374,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Zack! Gewonnen. Ob mit Gabel, weiß ich gar nicht mehr. #sprecher:botDerya #stimmung:lacht
     }
 - ausgangHerausfordererDerya == "remis":
-    Remis. Dann eben noch eine, bis der Zug kommt. #sprecher:botDerya #stimmung:laechelt
+    {remisHerausfordererDerya >= 2:Schon wieder remis. Dann eben noch eine, bis der Zug kommt.|Remis. Dann eben noch eine, bis der Zug kommt.} #sprecher:botDerya #stimmung:laechelt
 - else:
     Okay. Ich hör wieder Musik. #sprecher:botDerya #stimmung:neutral
     -> END
@@ -386,7 +395,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_jakob_erst ===
 ~ getroffenBotJakob = true
-Ein junger Mann zählt am Obststand Äpfel ab. Dann holt er ein kleines Brett hervor. #sprecher:erzaehler
+Ein junger Mann kommt vom Obststand herüber und zählt halblaut Äpfel auf. Dann holt er ein kleines Brett hervor. #sprecher:erzaehler
 Ich bin Jakob und wohne mit Pia und Ella am Markt. Ich mag es, wenn das Brett leer wird. #sprecher:botJakob #stimmung:laechelt
 Am liebsten tauschen, tauschen, tauschen, bis nur noch Könige und Bauern übrig sind. Dann wär ich gut. #sprecher:botJakob #stimmung:laechelt
 Nur geht mir vorher meistens was verloren, bevor ich zum Tauschen komme. Stört mich aber nicht. #sprecher:botJakob #stimmung:laechelt
@@ -410,7 +419,7 @@ Ich hab geübt, keinen Bauern mehr zu verschenken. Fast. #sprecher:botJakob #sti
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.|Das ist zu schaffen. Zähl trotzdem, bevor du schlägst.|Ein freundlicher Gegner für heute. Freundlich heißt nicht harmlos.|Du bist im Vorteil. Verschenk ihn nicht in den ersten zehn Zügen.|Gut machbar. Nimm dir trotzdem Zeit, die hast du.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -463,7 +472,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         König und Bauer gegen König. Mein Lieblingsende! #sprecher:botJakob #stimmung:lacht
     }
 - ausgangHerausfordererJakob == "remis":
-    Remis. Zwei Könige allein, das ist auch ein schönes Ende. #sprecher:botJakob #stimmung:laechelt
+    {remisHerausfordererJakob >= 2:Schon wieder remis. Zwei Könige allein, das ist auch ein schönes Ende.|Remis. Zwei Könige allein, das ist auch ein schönes Ende.} #sprecher:botJakob #stimmung:laechelt
 - else:
     Okay. Ich zähle weiter Äpfel. #sprecher:botJakob #stimmung:neutral
     -> END
@@ -508,7 +517,7 @@ Ich hab einen neuen schönen Zug gefunden. Darf ich ihn an dir ausprobieren? #sp
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.|Das ist zu schaffen. Zähl trotzdem, bevor du schlägst.|Ein freundlicher Gegner für heute. Freundlich heißt nicht harmlos.|Du bist im Vorteil. Verschenk ihn nicht in den ersten zehn Zügen.|Gut machbar. Nimm dir trotzdem Zeit, die hast du.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -561,7 +570,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Hast du das Opfer gesehen? Ich glaube, es war sogar richtig! #sprecher:botRolf #stimmung:lacht
     }
 - ausgangHerausfordererRolf == "remis":
-    Remis. Kein schöner Schluss, aber ein ehrlicher. #sprecher:botRolf #stimmung:laechelt
+    {remisHerausfordererRolf >= 2:Schon wieder remis. Kein schöner Schluss, aber ein ehrlicher.|Remis. Kein schöner Schluss, aber ein ehrlicher.} #sprecher:botRolf #stimmung:laechelt
 - else:
     Dann suche ich weiter. #sprecher:botRolf #stimmung:neutral
     -> END
@@ -590,7 +599,7 @@ Ich spiele ohne Kniffe, einfach drauflos. Mein Enkel Tom stürmt los, ich nicht.
 -> bot_herr_wolff_angebot
 
 === bot_herr_wolff_wieder ===
-Das alte Brett wartet. Noch eine Partie? #sprecher:botHerrWolff #stimmung:laechelt
+{abschiedGesehen:Die Meisterschaft, ja? Tom hat es in der Zeitung gelesen und mir vorgelesen, zweimal. Noch eine Partie?|Das alte Brett wartet. Noch eine Partie?} #sprecher:botHerrWolff #stimmung:laechelt
 {siegeHerausfordererHerrWolff == 0: -> bot_herr_wolff_rat ->}
 -> bot_herr_wolff_angebot
 
@@ -606,7 +615,7 @@ Das alte Brett wartet. Noch eine Partie? #sprecher:botHerrWolff #stimmung:laeche
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.|Das ist zu schaffen. Zähl trotzdem, bevor du schlägst.|Ein freundlicher Gegner für heute. Freundlich heißt nicht harmlos.|Du bist im Vorteil. Verschenk ihn nicht in den ersten zehn Zügen.|Gut machbar. Nimm dir trotzdem Zeit, die hast du.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -645,7 +654,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererHerrWolff == "sieg":
     {
     - siegeHerausfordererHerrWolff >= 3:
-        Ich zeige dir mal das Brett aus dem Koffer. Du hast es dir verdient. #sprecher:botHerrWolff #stimmung:laechelt
+        Drei Siege. Nächstes Mal hole ich die gute Teekanne, die nimmt meine Frau nur für Gäste. #sprecher:botHerrWolff #stimmung:laechelt
     - siegeHerausfordererHerrWolff == 2:
         Wieder gut gespielt. Mein Urgroßvater hätte zweimal genickt. #sprecher:botHerrWolff #stimmung:ueberrascht
     - else:
@@ -659,7 +668,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Ich hab gewonnen. Ohne Kniffe. Das geht also auch. #sprecher:botHerrWolff #stimmung:lacht
     }
 - ausgangHerausfordererHerrWolff == "remis":
-    Remis. Das Brett wollte heute keinen Sieger. #sprecher:botHerrWolff #stimmung:laechelt
+    {remisHerausfordererHerrWolff >= 2:Schon wieder remis. Das Brett wollte heute keinen Sieger.|Remis. Das Brett wollte heute keinen Sieger.} #sprecher:botHerrWolff #stimmung:laechelt
 - else:
     Gut. Die Hecke wartet ohnehin. #sprecher:botHerrWolff #stimmung:neutral
     -> END
@@ -704,7 +713,7 @@ Ich hab eine neue Eröffnung gelernt. Willst du sie ausprobieren? #sprecher:botF
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.|Das ist zu schaffen. Zähl trotzdem, bevor du schlägst.|Ein freundlicher Gegner für heute. Freundlich heißt nicht harmlos.|Du bist im Vorteil. Verschenk ihn nicht in den ersten zehn Zügen.|Gut machbar. Nimm dir trotzdem Zeit, die hast du.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -757,7 +766,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gewonnen! Und alles nach Plan. Na ja, bis Zug zehn. #sprecher:botFelix #stimmung:lacht
     }
 - ausgangHerausfordererFelix == "remis":
-    Remis. Das ist auch eine Art, die Eröffnung zu überleben. #sprecher:botFelix #stimmung:laechelt
+    {remisHerausfordererFelix >= 2:Schon wieder remis. Das ist auch eine Art, die Eröffnung zu überleben.|Remis. Das ist auch eine Art, die Eröffnung zu überleben.} #sprecher:botFelix #stimmung:laechelt
 - else:
     Gut, dann lerne ich weiter. #sprecher:botFelix #stimmung:neutral
     -> END
@@ -802,7 +811,7 @@ Die Fische beißen nicht. Du vielleicht? #sprecher:botRonja #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.|Das ist zu schaffen. Zähl trotzdem, bevor du schlägst.|Ein freundlicher Gegner für heute. Freundlich heißt nicht harmlos.|Du bist im Vorteil. Verschenk ihn nicht in den ersten zehn Zügen.|Gut machbar. Nimm dir trotzdem Zeit, die hast du.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -855,7 +864,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Angebissen! Ich wusste, dass du was versuchst. #sprecher:botRonja #stimmung:lacht
     }
 - ausgangHerausfordererRonja == "remis":
-    Remis. Kein Fisch heute. Auch gut. #sprecher:botRonja #stimmung:laechelt
+    {remisHerausfordererRonja >= 2:Schon wieder remis. Kein Fisch heute. Auch gut.|Remis. Kein Fisch heute. Auch gut.} #sprecher:botRonja #stimmung:laechelt
 - else:
     Okay. Ich angle weiter. #sprecher:botRonja #stimmung:neutral
     -> END

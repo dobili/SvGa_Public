@@ -163,7 +163,7 @@ Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
 Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
 Sie strahlt eine Woche lang. #sprecher:erzaehler
 Jetzt ist Januar. An der Haltestelle an der Schnellstraße liegt der Schnee fest. #sprecher:erzaehler #geraeusch:schnee_schritte #uhr:9+40
-Der Bus nach Silicon Bay hat den Motor an. #sprecher:erzaehler #gehe:mamaBus>held
+Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held
 Ich hab Nachtschicht. Die ganze Woche. #sprecher:mutter #stimmung:nachdenklich
 Sonst käme ich mit. Juno, du passt auf. #sprecher:mutter #stimmung:nachdenklich
 Ich passe immer auf. #sprecher:juno #stimmung:laechelt
@@ -344,7 +344,7 @@ Sie tragen die Kisten zum Lieferwagen. #sprecher:erzaehler
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
-An der alten Stahlbrücke hinter dem Werkstor. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend
+An der alten Stahlbrücke über den Kanal, am Ortsrand. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend
 {rv_Er} weiß nicht, wohin mit den Händen. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 Du hast vier. #sprecher:victor #stimmung:nachdenklich

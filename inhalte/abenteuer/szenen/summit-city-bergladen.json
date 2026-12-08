@@ -103,6 +103,12 @@
     {
       "moebel": "ld5Seil",
       "feld": [9, 6]
+    },
+    {
+      "moebel": "sc12Gipfelkarten",
+      "feld": [1, 0],
+      "an_wand": true,
+      "versatz": [0, 8]
     }
   ],
   "ausloeser": [

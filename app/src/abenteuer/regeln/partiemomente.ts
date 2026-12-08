@@ -9,7 +9,9 @@
  * auslöst. Weil das allein aus dem Partieverlauf folgt, braucht es keinen Speicher: Nach dem
  * Neuladen kommt ein schon gezeigter Moment nicht wieder.
  * Merkmale gelten für den letzten Halbzug (Flanke, nicht Zustand): `materialMinus3` löst aus, wenn
- * der Held mit diesem Halbzug auf drei Bauerneinheiten Rückstand fällt, nicht bei jedem Zug danach.
+ * der Held mit diesem Halbzug auf drei Bauerneinheiten Rückstand fällt, nicht bei jedem Zug danach;
+ * `materialPlus1` umgekehrt, wenn der Held erstmals vorn liegt (der Gegner hat geopfert oder
+ * etwas hängen lassen; Spieltest Akt 3, 8.12.2026: Ambrose sprach von Miras Opfer ohne Opfer).
  * Geführte Momente (T11): `koeder` und `turmopfer` gelten vor dem Zug des Helden
  * (regeln/gelegenheiten.ts); `uhrUnter` vergleicht die Uhr des Helden. Weil die Uhr nicht im
  * Verlauf steht, merkt sich die Anzeige solche Momente selbst (anbindung/Momentzeile.tsx).
@@ -42,6 +44,8 @@ const MS_JE_SEKUNDE = 1000;
 
 /** Rückstand in Bauerneinheiten, ab dem `materialMinus3` auslöst. */
 const RUECKSTAND = 3;
+/** Vorsprung des Helden, ab dem der Gegner etwas hergegeben hat (`materialPlus1`): ein Bauer. */
+const VORSPRUNG = 1;
 const PRAEFIX_GESCHLAGEN = "geschlagen:";
 
 /** Figurennamen der Daten (wie im Buch, ohne Umlaute) zu den Rollen von chessops. */
@@ -120,6 +124,12 @@ export function merkmalTrifft(merkmal: string, verlauf: Partieverlauf, h: number
     return (
       materialbilanz(s.vor, verlauf.held) > -RUECKSTAND &&
       materialbilanz(s.nach, verlauf.held) <= -RUECKSTAND
+    );
+  }
+  if (merkmal === "materialPlus1") {
+    return (
+      materialbilanz(s.vor, verlauf.held) < VORSPRUNG &&
+      materialbilanz(s.nach, verlauf.held) >= VORSPRUNG
     );
   }
   // Opposition und Gabel (regeln/stellungsmerkmale.ts) entstehen mit diesem Halbzug.

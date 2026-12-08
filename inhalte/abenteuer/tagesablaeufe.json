@@ -1239,7 +1239,7 @@
           "von": 21,
           "bis": 22,
           "karte": "mapleFalls.diner",
-          "feld": [14, 11],
+          "feld": [11, 11],
           "tut": "sitzt"
         },
         {
@@ -1252,7 +1252,7 @@
           "von": 1,
           "bis": 6,
           "karte": "mapleFalls.diner",
-          "feld": [14, 11],
+          "feld": [11, 11],
           "tut": "sitzt"
         }
       ]
@@ -1370,7 +1370,7 @@
           "von": 21,
           "bis": 1,
           "karte": "mapleFalls.diner",
-          "feld": [14, 4],
+          "feld": [11, 4],
           "tut": "sitzt"
         },
         {
@@ -1383,7 +1383,7 @@
           "von": 4,
           "bis": 6,
           "karte": "mapleFalls.diner",
-          "feld": [14, 4],
+          "feld": [11, 4],
           "tut": "sitzt"
         }
       ],
@@ -3114,7 +3114,8 @@
           "bis": 7
         }
       ],
-      "questorte": ["desertSprings.garage"]
+      "questorte": ["desertSprings.garage"],
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
     },
     "mo": {
       "ort": "capitalArena",
@@ -4263,7 +4264,7 @@
       ],
       "questorte": ["riverton.pavillon"],
       "festhalten": "regel1",
-      "fest_wenn": "nicht clubkampfRivertonBesprochen"
+      "fest_wenn": "nicht clubkampfRivertonBesprochen oder nicht rivertonMontagErlebt"
     },
     "sol": {
       "ort": "summitCity",
@@ -4632,7 +4633,8 @@
           "feld": [21, 6],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
     },
     "turnierleiterin": {
       "ort": "capitalArena",

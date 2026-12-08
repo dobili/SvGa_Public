@@ -57,6 +57,9 @@
           "kennung": "mapleFalls.aussen",
           "datei": "karten/maple-falls-aussen.json",
           "name": "ort.mapleFalls.aussen",
+          "jahreszeit_zustaende": {
+            "epilogHerbst": "herbst"
+          },
           "innen": false,
           "musik": "musik/maple-falls.m4a",
           "geraeusch": "klang/wasserfall.m4a",
@@ -81,6 +84,9 @@
           "kennung": "mapleFalls.park",
           "datei": "karten/maple-falls-park.json",
           "name": "ort.mapleFalls.park",
+          "jahreszeit_zustaende": {
+            "epilogHerbst": "herbst"
+          },
           "innen": false,
           "musik": "musik/maple-falls.m4a",
           "geraeusch": "klang/wasserfall.m4a",
@@ -222,7 +228,7 @@
           "name": "figur.lily.name",
           "sprite": "figuren/lily.png",
           "dialog": "maple-falls-dachboden.epilog_lily",
-          "wenn": "abschiedGesehen und nicht epilogGesehen"
+          "wenn": "epilogHinauf und nicht epilogGesehen"
         },
         {
           "kennung": "mapleFalls.hector",
@@ -587,6 +593,12 @@
     },
     {
       "kennung": "cedarCreek",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        }
+      ],
       "brett": "ahorn",
       "name": "ort.cedarCreek.name",
       "nummer": 2,
@@ -604,10 +616,6 @@
           },
           "musik": "musik/cedar-creek.m4a",
           "geraeusch": "klang/bach.m4a",
-          "licht": "tag",
-          "licht_zustaende": {
-            "endeAkt1Gesehen": "abend"
-          },
           "klangquellen": [
             {
               "objekt": "mf2Bibliothek",
@@ -1522,7 +1530,12 @@
           "name": "ort.riverton.pavillon",
           "innen": true,
           "musik": "musik/riverton.pavillon.m4a",
+          "eingang": {
+            "dialog": "riverton-pavillon.montag",
+            "wenn": "rivertonMontagGesehen und nicht rivertonMontagErlebt"
+          },
           "zustaende": {
+            "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",
             "slickAbschiedGesehen": "karten/riverton-pavillon-perfect-move.json"
           }
         },
@@ -3518,6 +3531,13 @@
           "musik_nacht": "musik/silicon-bay.nacht.m4a"
         },
         {
+          "kennung": "siliconBay.eisenwaren",
+          "datei": "karten/silicon-bay-eisenwaren.json",
+          "name": "ort.siliconBay.eisenwaren",
+          "innen": true,
+          "musik": "musik/silicon-bay.m4a"
+        },
+        {
           "kennung": "siliconBay.akademie",
           "datei": "karten/silicon-bay-akademie.json",
           "name": "ort.siliconBay.akademie",
@@ -3857,9 +3877,27 @@
         },
         {
           "name": "eisenwaren",
-          "karte": "siliconBay.altstadt",
+          "karte": "siliconBay.eisenwaren",
           "art": "dialog",
           "dialog": "silicon-bay-aussen.eisenwaren"
+        },
+        {
+          "name": "eisenwarenTuer",
+          "karte": "siliconBay.altstadt",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.eisenwaren",
+            "ausloeser": "eisenwarenAusgang"
+          }
+        },
+        {
+          "name": "eisenwarenAusgang",
+          "karte": "siliconBay.eisenwaren",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.altstadt",
+            "ausloeser": "eisenwarenTuer"
+          }
         },
         {
           "name": "plattenladenTuer",
@@ -4875,6 +4913,17 @@
           "wenn": "versoehnungGesehen"
         },
         {
+          "kennung": "desertSprings.mamaZug",
+          "name": "figur.mutter.name",
+          "sprite": "figuren/mutter.png",
+          "dialog": "desert-springs-aussen.bahnhof",
+          "wenn": "abendMotelGesehen und nicht endeAkt3Gesehen",
+          "auftritt": {
+            "wartet": "nicht endeAkt3Gesehen",
+            "von": "antiquariatTuer"
+          }
+        },
+        {
           "kennung": "desertSprings.tomas",
           "name": "figur.tomas.name",
           "sprite": "figuren/tomas.png",
@@ -5471,13 +5520,17 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen",
+          "wenn_karte": {
+            "summitCity.bergstation": "nicht victorKriseGesehen oder wardLaurieGesagt"
+          }
         },
         {
           "name": "mutter",
           "wenn": "endeAkt3Gesehen und nicht abschiedGesehen",
           "wenn_karte": {
-            "summitCity.huette": "victorSeiteGegeben"
+            "summitCity.huette": "victorSeiteGegeben",
+            "summitCity.bergstation": "nicht victorKriseGesehen oder wardLaurieGesagt"
           }
         }
       ],
@@ -7239,6 +7292,17 @@
           "dialog": "weg-ghost-capital.abe"
         },
         {
+          "kennung": "wegGhostCapital.abeWaerterhaus",
+          "name": "figur.abe.name",
+          "sprite": "figuren/abe.png",
+          "dialog": "weg-ghost-capital.abe",
+          "wenn": "nicht linseGefunden",
+          "auftritt": {
+            "wartet": "nicht linseGefunden",
+            "von": "waerterhausAusgang"
+          }
+        },
+        {
           "kennung": "wegGhostCapital.odette",
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
@@ -7300,7 +7364,7 @@
         },
         {
           "name": "fundLinse",
-          "karte": "wegGhostCapital.leuchtturm",
+          "karte": "wegGhostCapital.waerterhaus",
           "art": "gegenstand",
           "dialog": "weg-ghost-capital.fund_linse"
         },
@@ -7506,7 +7570,22 @@
           "kennung": "capitalArena.grahamHale",
           "name": "figur.grahamHale.name",
           "sprite": "figuren/graham-hale.png",
-          "dialog": "capital-arena-halle.graham_hale"
+          "dialog": "capital-arena-halle.graham_hale",
+          "wenn": "nicht finaleBesprochen oder abschiedGesehen"
+        },
+        {
+          "kennung": "capitalArena.victorAbschied",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "capital-arena-aussen.victor_abschied",
+          "wenn": "finaleBesprochen und nicht abschiedGesehen"
+        },
+        {
+          "kennung": "capitalArena.grahamAbschied",
+          "name": "figur.grahamHale.name",
+          "sprite": "figuren/graham-hale.png",
+          "dialog": "capital-arena-aussen.graham_abschied",
+          "wenn": "finaleBesprochen und nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.bea",
@@ -7548,7 +7627,7 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "capital-arena-halle.victor",
-          "wenn": "ankunftCapitalArenaGesehen",
+          "wenn": "ankunftCapitalArenaGesehen und (nicht finaleBesprochen oder abschiedGesehen)",
           "gegner": "capitalArena.victor"
         },
         {

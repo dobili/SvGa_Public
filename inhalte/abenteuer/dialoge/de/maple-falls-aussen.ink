@@ -31,6 +31,7 @@ VAR fahrradErhalten = false
 VAR epilogGesehen = false
 VAR wasHaengtBegonnen = false
 VAR wasHaengtFertig = false
+VAR samstagLilyGesehen = false
 VAR mapleFallsLilyLektionBestanden = false
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefCallowayZugestellt diese Datei (calloway_brief).
@@ -151,7 +152,7 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 }
 * [Mit Juno nach Riverton fahren]
     Im Zug lehnt das grüne Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
-    ~ reise("riverton.aussen", "kanalweg")
+    ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Noch nicht]
     Ich warte. Das Rad auch. #sprecher:juno #stimmung:laechelt
@@ -356,7 +357,7 @@ Sie sagt „hat“. Nicht mehr „spielt“. #sprecher:erzaehler #pause
 // es von Owen. Endet warm.
 === calloway_d ===
 Zwischen den beiden Stühlen steht ein kleiner Tisch, darauf ein Schachbrett. Owen, der Junge von gegenüber, erklärt. #sprecher:erzaehler
-Mrs. Calloway runzelt die Stirn. #sprecher:erzaehler
+Mrs. Calloway runzelt die Stirn. #sprecher:erzaehler #schwenk:calloway
 Der Springer, sagt der Junge, springt immer auf die andere Farbe. Stimmt das? #sprecher:calloway #stimmung:nachdenklich #brett:springerfarbe
 * [„Das stimmt. Immer.“]
     {lilyGeholfen:
@@ -432,7 +433,9 @@ Vor dem Fenster des Clubraums steht Carla und sieht hinein. Drinnen spielen zwei
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
 // das Zählen bei. Gehört dann in den Clubraum.
 === carla_d ===
-Carla sitzt am Brett mit dem Radiergummi. Vor ihr zwei Kinder aus der Sechsten. #sprecher:erzaehler
+// Nachspiel S5 (8.12.2026, Bündel B): Um 22 Uhr baute sie noch für Kinder auf, „die gleich kommen“.
+{tageszeit == "nacht": -> carla_d_spaet}
+Carla sitzt am Brett mit dem Radiergummi und baut eine Stellung für die Kinder aus der Sechsten auf, die gleich kommen. #sprecher:erzaehler
 Wer greift an? Wer verteidigt? #sprecher:carla #stimmung:laechelt
 Erst zählen, dann schlagen. #sprecher:carla #stimmung:laechelt
 Sie sieht dich und zuckt die Schultern. #sprecher:erzaehler
@@ -481,7 +484,7 @@ Ende August. Drei Tage Packen, ein langer Tag im Auto. #sprecher:erzaehler #bild
 Hinter dem Ortsschild von Maple Falls rauscht irgendwo Wasser. #sprecher:erzaehler
 Birch Lane. Ein altes Holzhaus mit Veranda, davor ein Ahorn, dessen Blätter an den Rändern schon rot sind. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
 Am Bordstein steht der Umzugswagen mit offener Klappe. #sprecher:erzaehler #schwenk:fz11LkwRechts
-Mama stellt den Motor ab und bleibt einen Moment sitzen, die Hände noch am Lenkrad. #sprecher:erzaehler #bild:aus #schwenk:held
+Mama stellt den Motor ab. Dann steht ihr zusammen vor dem Haus. #sprecher:erzaehler #bild:aus #schwenk:held
 Das ist es. Unser Haus. #sprecher:mutter #stimmung:muede
 Ich weiß, es ist nicht die alte Wohnung. Aber es hat einen Garten. #sprecher:mutter #stimmung:laechelt
 Und einen Dachboden, so groß wie unsere ganze alte Küche. #sprecher:mutter #stimmung:laechelt
@@ -508,7 +511,7 @@ Nimm einen Karton, irgendeinen. Wir gehen zusammen rein. #sprecher:mutter #stimm
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === calloway_unterwegs ===
-{ablauf == "nacht": Im Diner sitzt Mrs. Calloway an einem runden Tisch und legt eine Patience, ohne hinzusehen.|Auf der Parkbank unter dem Ahorn sitzen Mrs. Calloway und Owen Fisk und spielen Karten auf dem Knie.} #sprecher:erzaehler
+{ablauf == "nacht": Im Diner sitzt Mrs. Calloway an einem runden Tisch und legt eine Patience, ohne hinzusehen.|Auf der Parkbank unter dem Ahorn sitzt Mrs. Calloway und legt Karten auf dem Knie aus.} #sprecher:erzaehler
 Auf der Veranda sitzt man den ganzen Tag. Abends sitzt man woanders, sonst wird man ein Möbelstück. #sprecher:calloway #stimmung:laechelt
 -> END
 
@@ -516,6 +519,11 @@ Auf der Veranda sitzt man den ganzen Tag. Abends sitzt man woanders, sonst wird 
 // woanders hin (Parkbank an der Bushaltestelle, nachts Diner);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== carla_d_spaet ===
+Carla sitzt allein im Clubraum und räumt die Figuren in die Schachtel, eine nach der anderen. Die Kinder aus der Sechsten sind längst zu Hause. #sprecher:erzaehler #schwenk:carla
+Morgen um vier wieder. Erst zählen, dann schlagen. Das sag ich so oft, dass ich es im Schlaf kann. #sprecher:carla #stimmung:laechelt
+-> END
+
 === carla_unterwegs ===
 {ablauf == "nacht": Carla sitzt im Diner in einer Nische, einen Milchshake vor sich, und zeichnet Zahnräder auf eine Serviette.|Carla sitzt auf der Parkbank an der Bushaltestelle, das Fahrrad neben sich angelehnt, und dreht an einem Pedal.} #sprecher:erzaehler
 Feierabend für das Rad. Für mich noch nicht ganz. #sprecher:carla #stimmung:laechelt
@@ -598,7 +606,14 @@ Lily sagt es vor sich hin wie einen Abzählreim. #sprecher:erzaehler
 -> lily_samstag
 
 === lily_samstag ===
-Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler
+// Schlussrunde 8.12.2026: Der Samstag stellt die Uhr einmal auf den nächsten Tag (nach „Gleich“
+// läuft der Knoten wieder, ohne noch einen Tag zu springen).
+{samstagLilyGesehen:
+    Caleb steht wieder neben Lilys Kreidebrett und kickt gegen den Bordstein. #sprecher:erzaehler
+- else:
+    ~ samstagLilyGesehen = true
+    Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler #uhr:10+1
+}
 Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler
 Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du hast Weiß. Acht Züge. #sprecher:erzaehler
 * [„Abgemacht.“]
@@ -626,7 +641,8 @@ Im zwölften Zug zieht Caleb seinen Turm in die Mitte. Lily zählt mit dem Finge
 Dann nimmt sie den Turm mit dem Springer und schaut kurz zu dir herüber. #sprecher:erzaehler
 Caleb sagt eine Weile gar nichts. Dann: „Noch mal.“ #sprecher:erzaehler
 Der hat gehangen! Ich hab's ganz allein gesehen! #sprecher:lily #stimmung:froh
-Sie drückt dir ein Stück Kreide in die Hand. Für dein Brett. Damit du nicht vergisst, wer's dir beigebracht hat. #sprecher:lily #stimmung:laechelt
+Sie drückt dir ein Stück Kreide in die Hand. #sprecher:erzaehler
+Für dein Brett. Damit du nicht vergisst, wer's dir beigebracht hat. #sprecher:lily #stimmung:laechelt
 ~ gibFund("kreideLily")
 ~ schreibeTagebuch("wasHaengt")
 -> END

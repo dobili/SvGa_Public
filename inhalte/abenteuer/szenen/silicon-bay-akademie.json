@@ -418,6 +418,10 @@
       "moebel": "sb5BildschirmC",
       "feld": [9, 0],
       "an_wand": true
+    },
+    {
+      "moebel": "rv12TvKamera",
+      "feld": [1, 8]
     }
   ],
   "ausloeser": [

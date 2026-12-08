@@ -143,7 +143,7 @@ Die Schule ist die Straße runter. Frag nach Coach Delgado und dem Schachteam, j
 ~ treppeAbendGesehen = true
 Du kommst mit dem alten Brett die Treppe herunter. Auf der neunten Stufe knarrt es. #sprecher:erzaehler #klang:knarren
 Die hat schon geknarrt, als das Haus neu war. #sprecher:ambrose #stimmung:laechelt
-Unten im Wohnzimmer sitzt Mama auf dem Boden zwischen den Kartons und schraubt an einem Tisch. #sprecher:erzaehler #schwenk:mutter
+Unten im Wohnzimmer steht Mama zwischen den Kartons und sucht die Schrauben für einen Tisch. #sprecher:erzaehler #schwenk:mutter
 -> END
 
 === ankunft ===
@@ -264,11 +264,11 @@ Brett nicht verlieren. #sprecher:mutter #stimmung:froh
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
 Du legst das Foto auf den Küchentisch. Dorthin, wo der Zettel gelegen hat. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-Mama ist eben von der Frühschicht gekommen. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15
+Am nächsten Nachmittag kommt Mama von der Frühschicht. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15+1
 Dann sieht sie es. #sprecher:erzaehler
-* [„Ich hab das gefunden.“]
-- Sie setzt sich. Nicht auf den Stuhl, an dem sie steht. #sprecher:erzaehler
-Auf den nächsten, als wäre der Weg zu weit. #sprecher:erzaehler #pause:2
+* [„Das hat mir Oma Ruth gegeben.“]
+- Sie sucht mit einer Hand nach Halt. #sprecher:erzaehler
+Der nächste Stuhl ist zu weit weg. Sie bleibt stehen. #sprecher:erzaehler #pause:2
 {held}. Du warst in Ironwood, bei Oma Ruth. #sprecher:mutter #stimmung:verschlossen
 * [„Und bei Big Joe. Er lässt grüßen.“]
 - Und es tut ihm leid. Das sagst du auch. #sprecher:erzaehler
@@ -297,7 +297,7 @@ Du. Es ging ja. #sprecher:mutter #stimmung:nachdenklich
 - Zwei. Es waren zwei. #sprecher:mutter #stimmung:lachtOhneSpott
 Ich hab mich so erschrocken. #sprecher:mutter #stimmung:lachtOhneSpott
 Du legst das blaue Heft neben das Foto, aufgeschlagen auf der letzten Seite. Mama sieht auf die leere Stelle. #sprecher:erzaehler #bild:blaues_heft
-Sie steht auf, geht zum Fenster und schiebt die Hände in die Ärmel ihrer Strickjacke. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
+Sie geht zum Fenster und schiebt die Hände in die Ärmel ihrer Strickjacke. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
 Gut. Eine Partie. #sprecher:mutter #stimmung:denktNach
 In Ironwood. Ich will den Raum sehen. #sprecher:mutter #stimmung:laechelt
 Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmung:laechelt
@@ -564,7 +564,7 @@ Eine Postkarte aus Ironwood, mit einem alten Bahnhof darauf. Mr. Teague. Bei dem
 ~ briefHectorGelesen = true
 Ganz unten ein Tischset aus dem Diner, gefaltet. Auf der Rückseite steht mit Kuli: „Schachabend im Diner. Wir brauchen jeden. Dich besonders. – Hector“ #sprecher:erzaehler
 Hector. Der hat Sorgen wegen der Pacht, das sagt hier jeder. #sprecher:mutter #stimmung:nachdenklich
-Wenn es so weit ist, sag mir Bescheid. Ich spiele mit, ich hab ja geübt. #sprecher:mutter #stimmung:lacht
+Ich hab die ganze Woche Spätschicht. Erzähl mir hinterher, wer am meisten gezahlt hat. #sprecher:mutter #stimmung:lacht
 -> post_brief_tamsin
 
 === post_brief_hector_bekannt ===
@@ -601,9 +601,20 @@ Eine Postkarte von Theo aus Silicon Bay, mit einer Tabelle hinten drauf. Im Kell
 
 === post_rest ===
 Der Rest ist Werbung. #sprecher:erzaehler
+// Nachspiel S5 (8.12.2026, Bündel C): Nach dem Epilog war Lily eben auf dem Dachboden; dann
+// klingelt sie nicht mehr „dringend“, sondern kommt wieder.
+{epilogGesehen: -> post_rest_lily_war_da}
 Ach, und Lily von nebenan hat zweimal geklingelt. Sie wollte nicht sagen, warum. Nur, dass es eilt. #sprecher:mutter #stimmung:laechelt
 * [„Ich geh gleich rüber.“]
     Sie malt bestimmt wieder vor dem Haus auf den Gehweg. #sprecher:mutter #stimmung:laechelt
+* [Die Briefe einstecken]
+    Du steckst die Briefe ein. Die Karte von {rivale} legst du obenauf. #sprecher:erzaehler
+- -> END
+
+=== post_rest_lily_war_da ===
+Und Lily fragt, ob morgen wieder Schach ist. Sie hat schon ihren Stuhl ans Fenster gerückt. #sprecher:mutter #stimmung:laechelt
+* [„Morgen wieder.“]
+    Dann sag ich ihr Bescheid. #sprecher:mutter #stimmung:laechelt
 * [Die Briefe einstecken]
     Du steckst die Briefe ein. Die Karte von {rivale} legst du obenauf. #sprecher:erzaehler
 - -> END

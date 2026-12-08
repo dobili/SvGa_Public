@@ -70,7 +70,7 @@ Behind the bar. The mail rider waited down here. #sprecher:ambrose #stimmung:fer
 In the morning Mr. Pruitt sweeps the saloon, right into the corners, as if company were coming. He moves a table under the hole in the roof, where the sun falls in a slanting column. #sprecher:erzaehler #klang:besen #uhr:morgen
 I spent thirty years here looking for gold. I think the whole time I was waiting for something else. #sprecher:pruitt #stimmung:nachdenklich
 You lay the board on the table. Old wood, dark corners. #sprecher:erzaehler #bild:tagebuch_zettel
-A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from seven towns. #sprecher:erzaehler
+A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from eight towns. #sprecher:erzaehler
 {briefGelesen:
     And Hale's letter with the broken seal, four moves on the back in upright handwriting. #sprecher:erzaehler
 }
@@ -160,7 +160,7 @@ You don't know. #sprecher:erzaehler #pause:2
     There's nothing more to play for. Draw? #sprecher:victor #stimmung:laechelt
     -> verzaehlt ->
 }
-Ambrose stands beside the table and looks at the whole board. He is crying. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus
+Ambrose stands beside the table and looks at the whole board. He is crying. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus #geist:ambrose
 The tears run down his face, and he is smiling. #sprecher:erzaehler #stimmung:weintUndLaechelt #pause:3
 A hundred and sixty years. And it's beautiful. #sprecher:ambrose #stimmung:weintUndLaechelt
 It's finished. Someone played it to the end. #sprecher:ambrose #stimmung:nachdenklich
@@ -211,14 +211,14 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
 // erinnerung-siedlung.kerze); das Abzeichen selbst ist nur ein Fund fürs Album.
 {
 - abzeichenGefunden:
-    Behind the bar there's only dust now. You carry the badge with you. #sprecher:erzaehler
+    There's nothing left behind the bar. You carry the badge with you. #sprecher:erzaehler
     -> END
 - not grabGesehen:
     Behind the bar it's dark and dusty. Only junk lies here. #sprecher:erzaehler
     -> END
 }
 ~ abzeichenGefunden = true
-That night you sleep on the saloon floor. Mr. Pruitt has set a lantern on the counter. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 You can't sleep. #sprecher:erzaehler
 {hatLaterne:
     You shine your lantern behind the bar. Between the bottles lies a brass badge: a horse and the number 1866. #sprecher:erzaehler

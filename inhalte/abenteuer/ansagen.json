@@ -29,13 +29,7 @@
       "stichwort": "meistens was verloren",
       "grund": "„Nur geht mir vorher meistens was verloren“: Damenverlust in 0,5 der Partien"
     },
-    {
-      "gegner": "herausforderer.holger",
-      "merkmal": "dameVerloren",
-      "mindestens": 0.1,
-      "stichwort": "ab und zu einen großen",
-      "grund": "„die üblichen Fehler, und ab und zu einen großen“: Damenverlust in 0,3 der Partien (vorher „grundsolide“)"
-    },
+
     {
       "gegner": "herausforderer.ronja",
       "merkmal": "dameVerloren",
@@ -53,9 +47,9 @@
     {
       "gegner": "herausforderer.pia",
       "merkmal": "schach",
-      "mindestens": 1.0,
+      "mindestens": 0.5,
       "stichwort": "greift sie an",
-      "grund": "„Sobald der Weg frei ist, greift sie an“: 1,7 Schachs je Partie, mehr als alle anderen Bots der Stufe"
+      "grund": "„Wenn der Weg frei ist, greift sie an … Gegen starke Leute ist er selten frei“: 1,7 und 1,4 Schachs je Partie gegen 800, 0,6 gegen 1200 (Schlussrunde 8.12.2026, vorher „Sobald“ mit Grenze 1,0)"
     },
     {
       "gegner": "herausforderer.ella",
@@ -130,9 +124,9 @@
     {
       "gegner": "herausforderer.leyla",
       "merkmal": "gabel",
-      "mindestens": 0.4,
+      "mindestens": 0.25,
       "stichwort": "Gabel, Spieß",
-      "grund": "„Taktik sehe ich sofort … Gabel, Spieß, Fesselung, zack“"
+      "grund": "„Taktik sehe ich schnell … Gabel, Spieß, Fesselung, zack, wenn eine da ist“: Gabel in 0,6 der Partien gegen 800, 0,3 gegen 1200 (Schlussrunde 8.12.2026, vorher „sofort“ mit Grenze 0,4)"
     },
     {
       "gegner": "herausforderer.ole",

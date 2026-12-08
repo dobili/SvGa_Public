@@ -17,6 +17,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL beginneGedaechtnis(kennung)
 
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR ambroseSprichtWieder = false
 VAR wegDelacroixDesertTafelBestanden = false
@@ -69,7 +70,7 @@ It's pleasant. #sprecher:ambrose #stimmung:still
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegDelacroixDesertTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-On the trail sign “Desert Springs, 4 miles” hangs a puzzle board, the metal hot from the sun: “The king stands in the open. Attack!” #sprecher:erzaehler
+On the trail sign “Desert Springs, 4 miles” hangs a puzzle board, {tageszeit == "nacht":the metal cool in the night wind|the metal hot from the sun}: “The king stands in the open. Attack!” #sprecher:erzaehler
 + [Solve the puzzles]
     ~ beginneAufgaben("wegDelacroixDesert.tafel")
     -> END
@@ -95,7 +96,7 @@ Behind you lies the lonely platform where the desert train stops. If you want, y
 ~ ambroseSprichtWieder = true
 The walls are red and striped, layer upon layer, as if someone had sliced time open. #sprecher:erzaehler #musik:aus #geraeusch:canyon
 A lizard doesn't move. High above, a bird circles without moving its wings. #sprecher:erzaehler
-Ambrose is still pale, but he's there. #sprecher:erzaehler
+Ambrose is still pale, but he's there. #sprecher:erzaehler #geist:ambrose
 I was never in a desert. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.gitarre
 It's as quiet as a club. As a good one. #sprecher:ambrose #stimmung:laechelt
 One where you can hear someone thinking. #sprecher:ambrose #stimmung:laechelt
@@ -134,7 +135,7 @@ In the canyon, the echo answers. At the board, it doesn't. #sprecher:mira #stimm
 That's why I like the board. #sprecher:mira #stimmung:nachdenklich
 I'm Mira. Come to the garage by the motel tomorrow. #sprecher:mira #stimmung:laechelt
 If you're good, we'll play. If not, we'll play anyway, but shorter. #sprecher:mira #stimmung:laechelt
-She jumps off the stone and runs off barefoot across the hot sand, the board under her arm. #sprecher:erzaehler
+She jumps off the stone and runs off barefoot across the hot sand, the board under her arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Versöhnung
@@ -239,7 +240,7 @@ You practice until the light is gone. #sprecher:erzaehler
 Tomorrow to the garage by the motel, Mira said. If you're good, you'll play. #sprecher:erzaehler
 In the violin case lies a card you haven't touched since Port Delacroix. #sprecher:erzaehler
 {nietenCanyonGefunden:
-    As you climb down, in the last gray light, you both stop at the bridge beneath the rock arch. J. #sprecher:erzaehler
+    As you climb down, in the last gray light, you both stop at the bridge beneath the rock arch. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
     H. on every rivet, and on the pier the plate: 1879. #sprecher:erzaehler
     -> fund_nieten.nieten_ambrose
 }
@@ -250,7 +251,7 @@ As you climb down, in the last gray light, you see something you hadn't noticed 
 
 === fund_eidechsenhaut ===
 {eidechsenhautGefunden:
-    A lizard is sunning itself between the stones. It has a new skin. #sprecher:erzaehler
+    {tageszeit == "nacht":A lizard sleeps between the stones.|A lizard is sunning itself between the stones.} It has a new skin. #sprecher:erzaehler
     -> END
 }
 ~ eidechsenhautGefunden = true
@@ -281,7 +282,7 @@ Between two stones lies a lizard skin, thin as paper and completely whole. #spre
 }
 {nietenCanyonGefunden: -> nieten_ambrose}
 ~ nietenCanyonGefunden = true
-Beneath the rock arch a bridge spans the gorge where it is narrowest. Black iron, nothing but triangles. #sprecher:erzaehler
+Beneath the rock arch a bridge spans the gorge where it is narrowest. Black iron, nothing but triangles. #sprecher:erzaehler #schwenk:dd6Bruecke1879
 On every rivet, small and neat: J. H. #sprecher:erzaehler #bild:platte_1879
 On the pier, cast into a plate: 1879. #sprecher:erzaehler
 ~ gibFund("nietenCanyonbruecke")
@@ -292,7 +293,7 @@ On the pier, cast into a plate: 1879. #sprecher:erzaehler
 {versoehnungGesehen:
     -> nieten_ambrose
 }
-Ambrose says nothing. But you can feel him looking. #sprecher:erzaehler #bild:aus
+Ambrose says nothing. But you can feel him looking. #sprecher:erzaehler #bild:aus #schwenk:held
 -> END
 
 = nieten_ambrose
@@ -300,8 +301,8 @@ Ambrose says nothing. But you can feel him looking. #sprecher:erzaehler #bild:au
 * [“Thirteen years later.”]
 - He lived. For a long time. #sprecher:ambrose #stimmung:laechelt #musik:hale.horn #bild:aus
 He kept on building, all the way out here, to the end of everything. #sprecher:ambrose #stimmung:laechelt
-He lays his hand on the iron. #sprecher:erzaehler
-Good. #sprecher:ambrose #stimmung:still
+He looks across at the bridge, as if his hand already lay on the iron. #sprecher:erzaehler
+Good. #sprecher:ambrose #stimmung:still #schwenk:held
 -> END
 
 // >>> Runde 6 (mittel-4)

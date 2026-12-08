@@ -50,6 +50,12 @@ const SPRUNG_FELDER = 4;
 const MS_JE_SEKUNDE = 1000;
 /** Näher als so viele Pixel (Breite des Fußkörpers, heldkoerper.ts) geht ein Begleiter nicht an den Helden heran. */
 const NAEHE_PX = 12;
+/**
+ * Gesperrt ist nur ein Weg, der mitten durch den Helden führt (näher als so viele Pixel an seinem
+ * Fußpunkt). Spieltest P6 Akt 2 (8.12.2026): Juno stand auf Big Joes Feld neben dem Helden und kam
+ * nicht weg, weil schon der schräge Schritt zum freien Feld sie kurz näher an den Helden brachte.
+ */
+const DURCH_PX = 6;
 /** So lange (ms) steht der Held still, bevor Begleiter Felder über und unter anderen meiden. */
 const RUHE_MS = 400;
 
@@ -182,7 +188,7 @@ function gehe(
   const tempo = GRUNDTEMPO * (1 + weite / kachel);
   const schritt = Math.min(weite, (tempo * delta) / MS_JE_SEKUNDE);
   const neu = { x: g.sprite.x + (dx / weite) * schritt, y: g.sprite.y + (dy / weite) * schritt };
-  if (draengt(g.sprite, neu, z.held)) return false;
+  if (draengt(g.sprite, neu, z.held, { x: zx, y: zy })) return false;
   g.sprite.setPosition(neu.x, neu.y);
   g.richtung = sektorZu(winkelVon(dx, dy), g.richtung);
   g.blick = blickZu(g.richtung, g.blick);
@@ -193,15 +199,26 @@ function gehe(
  * Ginge der Begleiter in den Helden hinein? Näher als NAEHE_PX an seinen Punkt und dabei näher als
  * vorher. Warum (Befund des Autors, 7.12.2026, Bus in Cedar Creek): Begleiter haben keinen Körper
  * und laufen der Spur nach; kehrt der Held um (ein geführter Weg zurück), lief Juno in ihn hinein.
- * Jetzt wartet sie, bis er vorbei ist; wegzugehen ist immer erlaubt.
+ * Jetzt wartet sie, bis er vorbei ist; wegzugehen ist immer erlaubt. Mit `ziel` gilt das nur, wenn
+ * die Strecke zum Ziel mitten durch den Helden führt (DURCH_PX); seitlich an ihm vorbei darf sie.
  */
-export function draengt(
-  sprite: { readonly x: number; readonly y: number },
-  neu: { readonly x: number; readonly y: number },
-  held: { readonly x: number; readonly y: number },
-): boolean {
+export function draengt(sprite: Punkt, neu: Punkt, held: Punkt, ziel?: Punkt): boolean {
   const nachher = Math.hypot(neu.x - held.x, neu.y - held.y);
-  return nachher < NAEHE_PX && nachher < Math.hypot(sprite.x - held.x, sprite.y - held.y);
+  const naeher = nachher < NAEHE_PX && nachher < Math.hypot(sprite.x - held.x, sprite.y - held.y);
+  return naeher && (ziel === undefined || abstandZurStrecke(held, sprite, ziel) < DURCH_PX);
+}
+
+/**
+ * Kürzester Abstand eines Punkts zur Strecke von `a` nach `b` (Pixel).
+ * Beispiel: Punkt (100, 100), Strecke (84, 100) → (100, 116) → etwa 11,3.
+ */
+export function abstandZurStrecke(p: Punkt, a: Punkt, b: Punkt): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const laenge2 = dx * dx + dy * dy;
+  const t =
+    laenge2 === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / laenge2));
+  return Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);
 }
 
 /** Richtung der Laufbilder: die Schräge, wenn es ihre Animation gibt, sonst der Blick. */

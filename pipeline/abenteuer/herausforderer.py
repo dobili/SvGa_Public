@@ -100,6 +100,16 @@ EROEFFNUNG_FEST = {
         "abweichung": 0,
         "system": True,
     },
+    "frau-demir": {
+        "art": "fest",
+        "eroeffnungen": [
+            "praxis:Queen's Gambit Declined: Exchange Variation",
+            "praxis:French Defense: Exchange Variation",
+        ],
+        "alsSchwarz": ["praxis:Philidor Defense: Exchange Variation"],
+        "abweichung": 0,
+        "system": True,
+    },
 }
 
 

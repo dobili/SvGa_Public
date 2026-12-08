@@ -7,6 +7,13 @@ Figur nach Regel 1 am Platz). Neue Funde erst beheben (Fassung mit ``amplatz``, 
 """
 
 GEPRUEFT: dict[str, str] = {
+    "schwenk:okoro:desert-springs-antiquariat.kiste_keller": (
+        "Mr. Okoro steht rund um die Uhr hinter dem Tresen des Antiquariats (Tagesablauf 0 bis 0,"
+        " Dienst ohne Schlaf); Kiste sieben kommt aus dem Keller desselben Ladens (8.12.2026)."
+    ),
+    "schwenk:darlene:crossroads-raststaette.eingang": (
+        "Darlene steht rund um die Uhr am Platz hinter der Theke (Tagesablauf 0 bis 0, Dienst ohne Schlaf)."
+    ),
     "schwenk:hector:maple-falls-diner.hector_sets_danach": (
         "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach der Runde,"
         " die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner (ein Block, Dienst)."

@@ -17,15 +17,17 @@ oberwelt/kartenjahreszeit.ts). Der erste Schnee fällt mit dem Kauf des Werks (`
 „Es beginnt zu schneien“) und liegt bis zum Ende von Akt 3 (``WINTERZEIT``).
 
 Werte der Jahreszeit (winter.py): ``winter`` (Schnee), ``winter_mild`` (Winter ohne Schnee: fahles
-Gras, kahle Laubbäume), keine (so, wie die Bilder der Pakete sind: Sommer, Herbst).
+Gras, kahle Laubbäume), ``herbst`` (Epilog in Maple Falls ab ``epilogHerbst``: buntes Laub, gilbendes
+Gras), keine (so, wie die Bilder der Pakete sind: Sommer).
 
 Regeln (nur Außenkarten, je Stand und Fassung):
 1. Pflicht: Die Karten in ``PFLICHT`` haben genau diese Jahreszeit (Entscheidung des Autors).
 2. Ort: ``winter`` nur in ``SCHNEE_ORTE`` (Norden, Berge), ``winter_mild`` nur in ``SUED_ORTE`` oder
-   als Übergang in ``UEBERGANG_MILD``.
+   als Übergang in ``UEBERGANG_MILD``, ``herbst`` nur in ``HERBST_ORTE`` (Epilog).
 3. Nachbarn: Zwei Karten, die über einen Ausgang am Kartenrand aneinanderstoßen (zu Fuß, keine Bus-
    oder Fährfahrt), dürfen im selben Stand nicht Schnee und keine Jahreszeit haben (Sprung vom Schnee
-   in den Sommer). Winter ohne Schnee liegt dazwischen und darf an beide grenzen.
+   in den Sommer), ebenso nicht Schnee und Herbst. Winter ohne Schnee liegt dazwischen und darf an
+   beide grenzen.
 Wetterwörter der Dialoge gegen das Kartenwetter: jahreszeit_wetter.py.
 Aufruf: ``python -m pipeline.abenteuer.jahreszeit [--alternativen]``. Dauertest
 ``test_abenteuer_jahreszeit.py`` (0 Befunde).
@@ -44,7 +46,7 @@ from pipeline.abenteuer.winter import BLUEHT, PFUETZE
 
 INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 SZENEN = INHALTE / "szenen"
-JAHRESZEITEN = ("winter", "winter_mild")
+JAHRESZEITEN = ("winter", "winter_mild", "herbst")
 # Karte → Jahreszeit (RO53.5: Süden im Winter von Akt 3, ohne Schnee; Raststätte an der Küste).
 # Nicht hier: Desert Springs und der Canyon (erste Wärme, blühende Kakteen), das Bayou (im Winter
 # und im Sommer besucht, delta.md), Innenräume (die Fenster zeigen nur Glas).
@@ -73,7 +75,10 @@ SUED_ORTE = {
 UEBERGANG_MILD = {
     "wegCedarRiverton.bahndamm": "Winter von Akt 3: zwischen dem verschneiten Riverton und Cedar Creek",
 }
-GEGENSATZ = {"winter", None}  # Schnee neben Sommer ist ein Sprung
+# Herbst nur im Epilog in Maple Falls (Entscheidung des Hauptchats 8.12.2026, Variable epilogHerbst).
+HERBST_ORTE = {"mapleFalls"}
+# Schnee neben Sommer oder neben Herbst ist ein Sprung.
+GEGENSAETZE = ({"winter", None}, {"winter", "herbst"})
 # (Karte, Nachbar) → Grund.
 AUSNAHMEN: dict[tuple[str, str], str] = {}
 # Die Zeit, in der im Norden Schnee liegt (orte.json, jahreszeit_zustaende): vom Kauf des Werks
@@ -93,6 +98,7 @@ _SCHRITTE = [
     ("Wintereinbruch und Akt 3", {"kaufGesehen": True, "einladungGesehen": True}),
     ("Ende Akt 3", {"nadelDesertSprings": 1, "endeAkt3Gesehen": True}),
     ("Akt 4 und Finale", {"ausgangCapitalArenaFinale": "sieg"}),
+    ("Epilog im Herbst", {"epilogHerbst": True}),
 ]
 STAENDE = [(name, dict(itertools.chain.from_iterable(s.items() for _, s in _SCHRITTE[: i + 1])))
            for i, (name, _) in enumerate(_SCHRITTE)]  # fmt: skip
@@ -210,7 +216,7 @@ def fuer_jahreszeit(szene: dict, zeit: str) -> dict:
     """Die Szene in der Jahreszeit ``zeit``, wie die App sie zeigt (oberwelt/kartenjahreszeit.ts,
     mitJahreszeit): Eigenschaft gesetzt, Blumen und Pilze fort, im Schnee auch Pfützen (winter.py).
     Beispiel: Kanalweg in ``winter`` → ohne Wildblumen am Ufer; kartenbild.py zeichnet sie."""
-    fremd = [BLUEHT] + ([PFUETZE] if zeit == "winter" else [])
+    fremd = ([BLUEHT] if zeit != "herbst" else []) + ([PFUETZE] if zeit == "winter" else [])
     objekte = [o for o in szene.get("objekte", []) if not any(r.search(o.get("moebel", "")) for r in fremd)]
     return {**szene, "jahreszeit": zeit, "objekte": objekte}
 
@@ -237,6 +243,8 @@ def _ortsbefunde(karte: str, name: str, zeit: str | None) -> list[str]:
         befunde.append(f"{name}: Schnee, aber {ort} liegt nicht im Norden oder in den Bergen")
     if zeit == "winter_mild" and ort not in SUED_ORTE and karte not in UEBERGANG_MILD:
         befunde.append(f"{name}: Winter ohne Schnee, aber {ort} liegt nicht im Süden von Akt 3")
+    if zeit == "herbst" and ort not in HERBST_ORTE:
+        befunde.append(f"{name}: Herbst, aber {ort} gehört nicht zum Epilog in Maple Falls")
     return befunde
 
 
@@ -253,11 +261,12 @@ def pruefe() -> list[str]:
         for stand, _ in STAENDE:
             links = {(s, z) for st, s, z in zeiten[a] if st == stand}
             rechts = {(s, z) for st, s, z in zeiten[b] if st == stand}
-            sprung = [(x, y) for x in links for y in rechts if {x[1], y[1]} == GEGENSATZ]
+            sprung = [(x, y) for x in links for y in rechts if {x[1], y[1]} in GEGENSAETZE]
             if sprung and (a, b) not in AUSNAHMEN:
                 (sa, za), (sb, zb) = sorted(sprung)[0]
                 links_, rechts_ = f"{a} ({sa}, {za or 'keine'})", f"{b} ({sb}, {zb or 'keine'})"
-                befunde.append(f"{stand}: {links_} grenzt an {rechts_}, Schnee neben Sommer (Sprung)")
+                anders = "Herbst" if "herbst" in (za, zb) else "Sommer"
+                befunde.append(f"{stand}: {links_} grenzt an {rechts_}, Schnee neben {anders} (Sprung)")
     return befunde
 
 

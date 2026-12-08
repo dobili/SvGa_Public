@@ -962,6 +962,18 @@
         "bild": "statist-18",
         "sitzt": "rechts"
       }
+    },
+    {
+      "name": "sechstklaesslerJunge",
+      "typ": "statist",
+      "feld": [20, 8],
+      "eigenschaften": {"von": "20,8", "bis": "20,8", "tun": "sitzt bei Carla am Brett und zählt Angreifer", "sitzt": "links"}
+    },
+    {
+      "name": "sechstklaesslerMaedchen",
+      "typ": "statist",
+      "feld": [19, 9],
+      "eigenschaften": {"von": "19,9", "bis": "19,9", "tun": "steht am Tisch und zählt mit dem Finger mit", "blick": "oben"}
     }
   ],
   "zustand": ["neu", "gebraucht"],

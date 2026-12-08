@@ -534,12 +534,12 @@ Ich wohne in einem Brett. Ich sollte der Letzte sein, der sich über ihre Wohnun
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. Ein Bäcker, ein Postamt, ein Musikladen. Hier hat die Stadt ihr altes Gesicht aufgehoben. #sprecher:ambrose #stimmung:froh
+Ah. Ein Bäcker, ein Postamt, ein Plattenladen. Hier hat die Stadt ihr altes Gesicht aufgehoben. #sprecher:ambrose #stimmung:froh
 Zum ersten Mal seit der gläsernen Brücke weiß ich, wo ich bin. #sprecher:ambrose #stimmung:laechelt
 * [Hier ist es gemütlicher. #gedanke]
     Gemütlich heißt: Jemand hat Fehler gemacht und sie stehen lassen. Schiefe Türen, krumme Gassen. #sprecher:ambrose #stimmung:laechelt
-* [Schauen wir zum Musikladen? #gedanke]
-    Gern. Ich sehe mir Klaviere an, wie andere Leute sich Pferde ansehen. #sprecher:ambrose #stimmung:froh
+* [Schauen wir noch mal in den Plattenladen? #gedanke]
+    Gern. Musik auf schwarzen Scheiben, die man in der Hand halten kann. Das gefällt mir mehr als Kästen, die summen. #sprecher:ambrose #stimmung:froh
 * [Sogar hier putzt ein Roboter. #gedanke]
     Er kehrt sehr gründlich und grüßt niemanden. Unser Straßenfeger konnte beides. #sprecher:ambrose #stimmung:lacht
 - -> END
@@ -986,7 +986,7 @@ Das Warten kenne ich. Nur hat er keinen, der ihm zuhört. #sprecher:ambrose #sti
 === blick_ghostTown_aussen_fassaden ===
 {ambroseFehlt(): -> END}
 Die Fassaden sind höher als die Häuser dahinter. Das war schon damals so: Man baute erst den Stolz und dann das Dach. #sprecher:ambrose #stimmung:laechelt
-Damals standen hier Maultiere bis ans Ende der Straße. Jetzt höre ich nur den Wind. #sprecher:ambrose #stimmung:still
+Damals standen hier Maultiere bis ans Ende der Straße. Heute steht nur noch Mr. Pruitts altes Pferd hier. #sprecher:ambrose #stimmung:still
 * [Möchtest du allein sein? #gedanke]
     Nein. Allein war ich hier schon. Bleib ruhig neben mir. #sprecher:ambrose #stimmung:friedlich
 * [Es ist nur eine leere Stadt. #gedanke]
@@ -1098,7 +1098,7 @@ Ich habe es immer gesagt. Es hat mir nur hundertsechzig Jahre lang niemand gegla
 Neun Bretter, eine Bühne, und alle flüstern. So klingt ein Saal, der weiß, worum es geht. #sprecher:ambrose #stimmung:nachdenklich
 Dort drüben verkaufen sie Andenken an ein Turnier, das noch gar nicht vorbei ist. Ihr seid ein zuversichtliches Jahrhundert. #sprecher:ambrose #stimmung:laechelt
 * [Soll ich dir etwas kaufen? #gedanke]
-    Ein Fähnchen, bitte. Steck es ans Brett. Für meine Verhältnisse war ich nie eitel genug. #sprecher:ambrose #stimmung:lacht
+    Einen Schal, bitte. Leg ihn um, wenn du spielst. Für meine Verhältnisse war ich nie eitel genug. #sprecher:ambrose #stimmung:lacht
 * [Alle schauen her. #gedanke]
     Lass sie schauen. Du siehst nur vierundsechzig Felder. Der Rest ist Tapete. #sprecher:ambrose #stimmung:stolz
 * [Bleibst du in der Nähe? #gedanke]
@@ -1172,7 +1172,7 @@ Jetzt findet man das Wirtshaus noch um Mitternacht. Ob das ein Fortschritt ist, 
 
 === blick_riverton_aussen_handyladen ===
 {ambroseFehlt(): -> END}
-Ein ganzer Laden voller Taschenspiegel mit Stimmen. Und die Leute stehen davor wie wir früher vor dem Juwelier. #sprecher:ambrose #stimmung:ueberrascht
+Ein ganzer Laden voller Taschenspiegel mit Stimmen. So standen wir früher vor dem Juwelier. #sprecher:ambrose #stimmung:ueberrascht
 * [Jeder hat so eins. #gedanke]
     Jeder trägt die halbe Welt in der Tasche und schaut darin nach dem Wetter. Ich hatte dafür ein Fenster. #sprecher:ambrose #stimmung:lacht
 * [Damit kann man auch Schach spielen. #gedanke]
@@ -1423,7 +1423,7 @@ Ein eisernes Zugpferd. Es frisst keinen Hafer und scheut vor nichts. #sprecher:a
 
 === blick_riverton_aussen_zebrastreifen ===
 {ambroseFehlt(): -> END}
-Weiße Streifen auf der Straße, und die Wagen halten davor an. Wer hat ihnen das beigebracht? #sprecher:ambrose #stimmung:ueberrascht
+Weiße Streifen quer über die Straße, wie ein Teppich für Fußgänger. Wer hat sich das ausgedacht? #sprecher:ambrose #stimmung:ueberrascht
 * [Das ist ein Zebrastreifen. #gedanke]
     Nach dem gestreiften Tier? Ich sehe es. Ihr habt mehr Humor, als ich dachte. #sprecher:ambrose #stimmung:lacht
 * [Wer zu Fuß geht, darf zuerst. #gedanke]

@@ -11,7 +11,7 @@
  * Abhängigkeiten: training/duelle.ts, training/rivalen.ts, speicher/besiegt.ts,
  * speicher/verdient.ts, spiel/elomodell.ts, speicher/format.ts (Typ).
  */
-import { wertungstempo } from "../spiel/elomodell";
+import { tempoDerPartie } from "../spiel/genutztezeit";
 import type { Partie } from "../spiel/partie";
 import { besiegterBot } from "../speicher/besiegt";
 import type { Nutzerdaten } from "../speicher/format";
@@ -27,7 +27,7 @@ import { aktuellerRivale, mitRivale, RIVALE_VERDIENT, waehleRivale } from "./riv
 function vorDemSieg(daten: Nutzerdaten, partie: Partie): Nutzerdaten {
   const bot = besiegterBot(partie);
   if (!bot) return daten;
-  const tempo = wertungstempo(partie.einstellung.uhr);
+  const tempo = tempoDerPartie(partie);
   const besiegt = { ...daten.spiel.besiegt, [tempo]: daten.spiel.besiegt[tempo].filter((k) => k !== bot) };
   return { ...daten, spiel: { ...daten.spiel, besiegt } };
 }

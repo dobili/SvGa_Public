@@ -87,7 +87,7 @@ VAR amplatz = true
 
 === lin_erstes_treffen ===
 ~ linGetroffen = true
-A room without corners. Thirty seats in a semicircle, a glowing board set into every table. #sprecher:erzaehler
+A bright hall. Thirty seats in long rows of tables, a glowing board set into every table. #sprecher:erzaehler
 It smells of nothing. #sprecher:erzaehler
 The woman coming toward you is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin”. #sprecher:erzaehler #gehe:lin>held
 You're the kid with the four pins. {rivale} told me about you. #sprecher:lin #stimmung:froh
@@ -139,7 +139,7 @@ You let it go. #sprecher:erzaehler
 -> lin_clubkampf
 
 === lin_clubkampf ===
-Ready? I'll play what the theory says. #sprecher:lin #stimmung:laechelt
+Ready? In the opening I'll play what the theory says. #sprecher:lin #stimmung:laechelt
 Let's see what you have against it. #sprecher:lin #stimmung:laechelt
 + [“I'm ready.”]
     ~ beginnePartie("siliconBay.clubkampf")
@@ -173,7 +173,7 @@ Well played up to the middlegame. After that I knew the position from theory, an
     The pin is yours. #sprecher:lin #stimmung:laechelt
     -> lin_tisch_aus
 }
-Dr. Lin sits still for a long time. Then she takes the pin from her coat pocket: clear glass in a {nadelSiliconBay >= 3:gold|{nadelSiliconBay == 2:silver|bronze}} rim, a single pawn inside. #sprecher:erzaehler #klang:fanfare.gedaempft
+Dr. Lin sits still for a long time. Then she takes the pin from her coat pocket: clear glass in a {nadelSiliconBay >= 3:gold|{nadelSiliconBay == 2:silver|bronze}} rim, a single pawn inside. She pins it on you. #sprecher:erzaehler #klang:fanfare.gedaempft
 I didn't teach you anything. You taught me. #sprecher:lin #stimmung:laechelt
 She says it the way she'd say it to a grown-up. To you. #sprecher:erzaehler
 Just this once. #sprecher:erzaehler
@@ -256,7 +256,7 @@ With it you'll train more in a week than in a year. #sprecher:theo #stimmung:lae
 The machine. The one that never loses. #sprecher:theo #stimmung:nachdenklich
 White and Black set themselves up, and it plays against itself. The moves fall like rain. #sprecher:erzaehler #musik:zero
 Twelve seconds, maybe thirteen, and the black king is tipped over. #sprecher:erzaehler
-Ambrose stands bent over the tablet. You've never seen him stand like that. #sprecher:erzaehler
+Ambrose stands bent over the tablet. You've never seen him stand like that. #sprecher:erzaehler #geist:ambrose
 Again. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 * [Tap again]
 - A different game. A sacrifice in the center, a rook left standing, and everything meshes like clockwork. #sprecher:erzaehler
@@ -306,7 +306,7 @@ The raw data is downstairs in the server room. Nobody locks it, everything here 
 
 === nova_erstes_treffen ===
 ~ novaGetroffen = true
-{angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|Nova Sinclair is crouching beside the ring light, knees drawn up. In front of her, a camera on a tripod, its red light off.} #sprecher:erzaehler
+{angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|A few steps from the ring light sits Nova Sinclair, her back to you. By the wall, the ring light and a camera on a tripod, its red light off.} #sprecher:erzaehler
 {angesprochen:She stops in front of you and smiles.|When she notices you looking at her, she smiles.} The smile from the podium in Riverton. #sprecher:erzaehler
 It switches on and off again. #sprecher:erzaehler #pause
 -> END
@@ -326,7 +326,7 @@ The question is whether you see them before you fall in. #sprecher:nova #stimmun
 
 === nova_karte ===
 ~ lernkarteWasDroht = true
-You didn't fall into a single one. Most people only ask afterward what I was up to. #sprecher:nova #stimmung:laechelt
+You saw almost every one before you fell in. Most people only ask afterward what I was up to. #sprecher:nova #stimmung:laechelt
 {hatKarteWasDroht:
     You've already got the card. Good. #sprecher:nova #stimmung:laechelt
     Then keep asking beforehand. #sprecher:nova #stimmung:laechelt

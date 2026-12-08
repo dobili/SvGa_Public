@@ -38,6 +38,16 @@ describe("merkmalTrifft", () => {
     expect(merkmalTrifft("schachGegen", v, 3)).toBe(false);
   });
 
+  it("erkennt, wenn der Gegner Material hergibt (materialPlus1, Spieltest Akt 3)", () => {
+    // Lettisches Gambit: 1.e4 e5 2.Sf3 f5 3.exf5 – der Held liegt mit dem 5. Halbzug vorn.
+    const v = verlauf(["e4", "e5", "Nf3", "f5", "exf5"]);
+    expect(merkmalTrifft("materialPlus1", v, 5)).toBe(true);
+    expect(merkmalTrifft("materialPlus1", v, 4)).toBe(false);
+    // Danach nur noch auf der Flanke: Bleibt der Vorsprung, löst es nicht wieder aus.
+    const weiter = verlauf(["e4", "e5", "Nf3", "f5", "exf5", "Nc6", "Nc3"]);
+    expect(merkmalTrifft("materialPlus1", weiter, 7)).toBe(false);
+  });
+
   it("erkennt geschlagene Figuren des Helden", () => {
     const v = verlauf(VERLUST);
     // 2.exd5: Der Held schlägt selbst; 2...Dxd5 nimmt seinen Bauern zurück.

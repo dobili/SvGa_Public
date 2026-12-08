@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 39,
+ "nextobjectid": 41,
  "layers": [
   {
    "id": 1,
@@ -635,7 +635,7 @@
      "id": 3,
      "name": "pokal",
      "type": "ausloeser",
-     "x": 224,
+     "x": 64,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -657,7 +657,7 @@
      "id": 5,
      "name": "foto",
      "type": "ausloeser",
-     "x": 64,
+     "x": 224,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -932,12 +932,12 @@
     },
     {
      "id": 17,
-     "name": "cc4Holzstapel",
+     "name": "sc12HolzstapelHoch",
      "type": "moebel",
      "x": 96,
-     "y": 32,
+     "y": 0,
      "width": 32,
-     "height": 32,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -955,12 +955,12 @@
     },
     {
      "id": 18,
-     "name": "cc4Holzstapel",
+     "name": "sc12HolzstapelHoch",
      "type": "moebel",
      "x": 176,
-     "y": 32,
+     "y": 0,
      "width": 32,
-     "height": 32,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -1443,6 +1443,52 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "name": "sc12HakenLeer",
+     "type": "moebel",
+     "x": 224,
+     "y": 18,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "name": "sc12Teekanne",
+     "type": "moebel",
+     "x": 224,
+     "y": 35,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 56.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

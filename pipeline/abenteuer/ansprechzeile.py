@@ -70,9 +70,10 @@ GEPRUEFT: dict[str, str] = {
     "Zeile stimmt also auch, wenn er den Helden anspricht.",
     "riverton-pavillon:slick_nach_sieg:Eine bessere Nadel": "„Die Treppe zählt genauso“ heißt: Sie "
     "gilt so viel wie der Pavillon; keine Tätigkeit an einem Platz.",
-    "capital-arena-halle:finale_angebot:Auf der Bühne steht ein einziger Tisch": "Auf der Bühne steht "
-    "ein Tisch, keine Figur; {rivale} kommt erst in der nächsten Zeile dazu (gefunden, seit der "
-    "Ink-Leser die Zweige trennt, 3.12.2026).",
+    "capital-arena-halle:finale_angebot:Am Abend steht auf der Bühne ein einziger Tisch": (
+        "Auf der Bühne steht ein Tisch, keine Figur; {rivale} kommt erst in der nächsten Zeile dazu"
+        " (gefunden, seit der Ink-Leser die Zweige trennt, 3.12.2026)."
+    ),
     "cedar-creek-aussen:team_kommt:Auf der Straße steht der Bus": "Es steht der Bus, keine Figur; "
     "die Szene beginnt am Plakat oder an der Haltestelle, Coach und Sam kommen erst in der nächsten "
     "Zeile heran (Spieltest Akt 1, 7.12.2026).",

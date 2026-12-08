@@ -2,11 +2,12 @@
 import { describe, expect, it } from "vitest";
 import {
   MINUTEN_JE_TAG,
+  START_SPIELMINUTE,
   naechsteStunde,
   phase,
   rueckeVor,
   spieltag,
-  START_SPIELMINUTE,
+  spieluhrNachPartie,
   stundeAus,
   stundeJetzt,
   uhrNachAngabe,
@@ -58,7 +59,12 @@ describe("Spieluhr", () => {
     // Nachlauf (Spieltest Akt 1, 7.12.2026): kurz nach dem Ziel bleibt die Uhr, statt einen Tag zu springen.
     expect(uhrNachAngabe(um(22), "abend")).toBe(um(22));
     expect(uhrNachAngabe(um(1, 2), "nacht")).toBe(um(1, 2));
-    expect(uhrNachAngabe(um(23), "abend")).toBe(um(19, 2));
+    // Abend und Nacht bis in den frühen Morgen (Spieltest Akt 1, 8.12.2026 abends): „Es wird dunkel“
+    // um 23 Uhr springt nicht auf den nächsten Abend.
+    expect(uhrNachAngabe(um(23), "abend")).toBe(um(23));
+    expect(uhrNachAngabe(um(2, 2), "abend")).toBe(um(2, 2));
+    expect(uhrNachAngabe(um(6, 2), "abend")).toBe(um(19, 2));
+    expect(uhrNachAngabe(um(23), "mittag")).toBe(um(12, 2));
     expect(uhrNachAngabe(um(16), "mittag")).toBe(um(16));
     // Mehrtägige Sprünge (Spieltest Akt 2, 8.12.2026): „Es dauert neun Tage.“
     expect(uhrNachAngabe(um(22), "morgen+1")).toBe(um(7, 2));
@@ -79,5 +85,14 @@ describe("Spieluhr im gespeicherten Stand (23.11.2026)", () => {
       JSON.parse(JSON.stringify(leererAbenteuerstand(jetzt, "Kim", 600, false))),
     );
     expect(alt?.spieluhr).toBeUndefined();
+  });
+});
+
+describe("spieluhrNachPartie (Spieltest Akt 3 und 4: 13 Partien um 19 Uhr)", () => {
+  const neunzehn = 19 * 60;
+  it("rückt eine Minute je Zug vor, mindestens 10, höchstens 60", () => {
+    expect(spieluhrNachPartie(neunzehn, 60)).toBe(neunzehn + 30);
+    expect(spieluhrNachPartie(neunzehn, 3)).toBe(neunzehn + 10);
+    expect(spieluhrNachPartie(neunzehn, 200)).toBe(neunzehn + 60);
   });
 });

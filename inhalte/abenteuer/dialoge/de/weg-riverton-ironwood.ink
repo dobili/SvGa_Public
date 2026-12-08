@@ -20,6 +20,7 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL schreibeTagebuch(name)
 
 VAR dimeGetroffen = false
+VAR wetter = ""
 VAR wegRivertonIronwoodTafelBestanden = false
 VAR daleGetroffen = false
 VAR zahnradGefunden = false
@@ -114,13 +115,13 @@ Der Turm kriegt Ultramarin. Opa hätte gesagt: zu bunt. #sprecher:noor #stimmung
 
 === tafel ===
 {wegRivertonIronwoodTafelBestanden:
-    Unter dem Fahrplan steht in Kreide: „Gelöst. Der Bus kommt trotzdem nicht.“ #sprecher:erzaehler
+    Auf der Tafel steht in Kreide: „Gelöst. Der Bus kommt trotzdem nicht.“ #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegRivertonIronwoodTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-An einer Bushaltestelle ohne Bus hängt eine Rätseltafel aus Blech: „Was festgenagelt ist, kann nicht weg.“ #sprecher:erzaehler
+An einem alten Wartehäuschen aus Holz, an dem kein Bus mehr hält, hängt eine Rätseltafel aus Blech: „Was festgenagelt ist, kann nicht weg.“ #sprecher:erzaehler
 {not abschiedGesehen:
     Festgenagelt. Ein hartes Wort für eine Figur, die nur treu ist. #sprecher:ambrose #stimmung:laechelt
 }
@@ -185,11 +186,11 @@ Ambrose steht noch einen Augenblick am Geländer. Eine Hand ausgestreckt, dicht 
 
 === zeitnot_trick ===
 {zeitnotTrickErhalten:
-    Der Wind singt in den Trägern. Am Ende des Tals raucht ein Schornstein. #sprecher:erzaehler
+    Der Wind singt in den Trägern. Weit hinten raucht ein Schornstein. #sprecher:erzaehler
     -> END
 }
 ~ zeitnotTrickErhalten = true
-Über das Tal läuft eine Brücke aus schwarzem Eisen, sehr alt und sehr schön, auf eine strenge Art. Lauter Dreiecke, jedes genau so groß wie das nächste. #sprecher:erzaehler #musik:aus #geraeusch:wind_traeger
+Über den Kanal läuft eine Brücke aus rostrotem Eisen, sehr alt und sehr schön, auf eine strenge Art. Lauter Dreiecke, jedes genau so groß wie das nächste. #sprecher:erzaehler #musik:aus #geraeusch:wind_traeger
 Und Tausende Nieten, runde Köpfe in geraden Reihen. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) gibt es Ambroses Kaffeehaus-Trick und seine Karte nicht mehr
 // (die Karte „Großes Maul“ schenkt auch Buck in Desert Springs); es bleibt der Fund an den Nieten.
@@ -229,7 +230,7 @@ Ein Meilenstein aus rotem Sandstein, halb im Gras: „Meile 0“. Von hier an z�
 -> END
 
 === rast_kanal ===
-Eine Bank am Schilf. Über dem Wasser stehen Libellen in der Luft, als hätten sie alle Zeit der Welt. #sprecher:erzaehler
+{wetter == "schnee":Eine Bank am Schilf. Das Schilf steht braun und still, am Ufer ist das Wasser gefroren.|Eine Bank am Schilf. Über dem Wasser stehen Libellen in der Luft, als hätten sie alle Zeit der Welt.} #sprecher:erzaehler
 -> END
 
 === fund_konservendose ===
@@ -356,7 +357,7 @@ Auf dem Zettel an der Tür streicht er „Wirklich“ durch. #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===
-Tief unten liegt der Kanal wie ein Strich. Am Ende des Tals stehen Schornsteine im Dunst. #sprecher:erzaehler
+Unter dir zieht der Kanal breit und langsam nach Süden. Weit hinten stehen Schornsteine im Dunst. #sprecher:erzaehler
 Aus einem kommt Rauch. #sprecher:erzaehler
 -> END
 
@@ -400,7 +401,9 @@ Das Wort ist „Td8“. #sprecher:erzaehler
 === brueckenbauern ===
 {not amplatz: -> brueckenbauern_unterwegs}
 {gefundenKreide1 == false:
-    Unter der Brücke stehen drei Klapptische. Ein Mann mit Schiebermütze redet, ohne Luft zu holen. #sprecher:erzaehler
+    // Spieltest P6 Akt 2 (8.12.2026): Nach der Nadel in Ironwood sind die Klapptische weggeräumt
+    // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
+    {nadelIronwood >= 1:Unter der Brücke steht ein Mann mit Schiebermütze. Die Klapptische hat er für den Winter weggeräumt, das Reden nicht.|Unter der Brücke stehen drei Klapptische. Ein Mann mit Schiebermütze redet, ohne Luft zu holen.} #sprecher:erzaehler
     Zehn Cent die Partie, drei Minuten, zwei Sekunden dazu, und die Eröffnung such ich aus. Aber erst das Wort. #sprecher:dime #stimmung:laechelt
     Das Wort steht am Pfeiler, wenn man richtig hinschaut. Die meisten schauen nicht richtig. #sprecher:dime #stimmung:laechelt
     -> END
@@ -415,12 +418,13 @@ Das Wort ist „Td8“. #sprecher:erzaehler
 }
 ~ dimeGetroffen = true
 „Td8“? Richtig. #sprecher:dime #stimmung:lacht
-Setz dich. Ich bin Dime, wie die Münze, und ich verliere nie. #sprecher:dime #stimmung:lacht
+{nadelIronwood >= 1:Komm her.|Setz dich.} #sprecher:dime #stimmung:lacht
+Ich bin Dime, wie die Münze, und ich verliere nie. #sprecher:dime #stimmung:lacht
 Fast nie. Na gut, manchmal. Ich übertreibe gern. #sprecher:dime #stimmung:lacht
 {gefundenSpurPM1:
-    Über dem Kanal surrt die Drohne und dreht sich zum Tisch. #sprecher:erzaehler
+    Über dem Kanal surrt die Drohne und dreht sich zu euch. #sprecher:erzaehler
 - else:
-    Über dem Kanal surrt etwas. Eine kleine Drohne steht in der Luft und dreht sich zum Tisch. #sprecher:erzaehler
+    Über dem Kanal surrt etwas. Eine kleine Drohne steht in der Luft und dreht sich zu euch. #sprecher:erzaehler
 }
 Die da? Seit zwei Wochen. #sprecher:dime #stimmung:nachdenklich
 Filmt jede Partie. Fragt keiner, wozu. #sprecher:dime #stimmung:nachdenklich
@@ -466,7 +470,7 @@ Noch eine? #sprecher:dime #stimmung:laechelt
     -> END
 }
 Über dem Kanal steht eine Drohne. Auf der Unterseite leuchtet ein Logo: Perfect Move. #sprecher:erzaehler
-Sie dreht sich langsam zu den Klapptischen, als würde sie zuschauen. #sprecher:erzaehler
+Sie dreht sich langsam zu Dime, als würde sie zuschauen. #sprecher:erzaehler
 ~ gibFund("spurPM1")
 ~ spurenPM = spurenPM + 1
 -> END
@@ -498,7 +502,7 @@ Am Brückenfuß hängt ein kleiner Fink aus Blech. Darunter, im Spalt zwischen z
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
 {ablauf == "nacht": Mr. Dale sitzt unter der Laterne an der Haltestelle und kaut einen Halm, als wartete er auf einen Bus, der nicht mehr kommt.|Mr. Dale sitzt auf einer Bank unter einer Pappel am Kanal und kaut einen Halm.} #sprecher:erzaehler
-Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man. #sprecher:dale #stimmung:nachdenklich
+{wetter == "schnee":Unter dem Schnee schläft das Beet. Im Frühjahr wächst es wieder, auch wenn ich nicht hinsehe.|Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man.} #sprecher:dale #stimmung:nachdenklich
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dime zu manchen Stunden
@@ -506,6 +510,6 @@ Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man. #sprecher:dale #stimmun
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === brueckenbauern_unterwegs ===
-Dime sitzt auf der Bank an der Haltestelle am Kanal, die Schiebermütze in der Hand, und redet mit einer Taube. #sprecher:erzaehler
+Dime sitzt auf der Bank an der Haltestelle am Kanal, die Schiebermütze tief in der Stirn, und redet mit einer Taube. #sprecher:erzaehler
 Die Tische unter der Brücke haben Feierabend. Ich nicht, ich rede noch. #sprecher:dime #stimmung:lacht
 -> END

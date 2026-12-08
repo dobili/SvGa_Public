@@ -169,9 +169,11 @@ function wirke(st, wirkungen) {
 
 /**
  * Schon eingetreten (wie schonEingetreten in regeln/quests.ts): Runde bestanden oder Partie mit
- * passendem Ausgang, ablesbar an den Variablen `<ort><Name>Bestanden` und `ausgang<Begegnung>`.
+ * passendem Ausgang, ablesbar an den Variablen `<ort><Name>Bestanden` und `ausgang<Begegnung>`;
+ * Dialogschritt mit `variable`, sobald sie wahr ist.
  */
 function schonEingetreten(st, e) {
+  if (e.art === "dialog") return e.variable !== undefined && st.vars[e.variable] === true;
   if (e.art === "aufgaben") {
     const teile = e.runde.split(".");
     const name = teile.pop();

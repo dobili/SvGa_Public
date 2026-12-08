@@ -49,6 +49,10 @@ VAR erinnerungHastingsBesprochen = false
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
+VAR endeSummitCityClubkampf = ""
+VAR zuegeSummitCityClubkampf = 0
+// Unter so vielen Zügen ist eine Partie gegen Ward kurz (wie KURZE_PARTIE im Dachboden).
+CONST KURZE_WARDPARTIE = 20
 VAR nadelSummitCity = 0
 VAR clubkampfSummitCityNadel = 0
 VAR kitGetroffen = false
@@ -129,7 +133,7 @@ Sieben. #sprecher:ward #stimmung:neutral
 - Und die kleine Castillo? #sprecher:ward #stimmung:nachdenklich
 * [„Ein Läufer, der nicht ging. Dann vierzig Züge Endspiel.“]
 - Vierzig Züge. Dann hast du schon einmal gesehen, wie es aussieht. #sprecher:ward #stimmung:nachdenklich
-Setz dich. #sprecher:ward #stimmung:nachdenklich
+Komm ans Brett. #sprecher:ward #stimmung:nachdenklich
 Auf dem Brett stehen drei Figuren. Ein weißer König, ein weißer Bauer, ein schwarzer König, sonst nichts. #sprecher:erzaehler #musik:aus #geraeusch:aus
 * [„Das ist alles?“]
 - Das ist alles, was übrig bleibt, wenn man lange genug spielt. #sprecher:ward #stimmung:nachdenklich
@@ -162,7 +166,7 @@ Dann sehen wir weiter. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Genug für heute. Morgen wieder, gleich nach dem Frühstück. #sprecher:ward #stimmung:neutral
-Am dritten Abend, auf dem Weg hinunter, gehen in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
+Am dritten Abend gehen unten in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
 * [„Die Fernpartie. Das ist auch ein Endspiel.“]
 - Ein Turm gegen zwei Springer. Und Bauern. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe hundertsechzig Jahre lang darauf gestarrt. #sprecher:ambrose #stimmung:nachdenklich
@@ -202,15 +206,15 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 // mit Victors Seite in die Hütte (orte.json, summitCity, wenn_karte); vorher „Mama bleibt unten“.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
-{rivale} wärmt sich am Kamin, in einem Pullover von Mr. Haraldsen, der {rv_ihm} zu groß ist. Die weiße Jacke hat {rv_er} zurückgegeben. #sprecher:erzaehler
-Mama ist mit dir den Pfad heraufgekommen, zum ersten Mal. #sprecher:erzaehler
+{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler
+Mama ist mit dir hier oben, zum ersten Mal. #sprecher:erzaehler
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 Du warst die Beste in dem Jahr. Ich hätte es dir sagen sollen. #sprecher:ward #stimmung:nachdenklich #pause:2
 Mama sagt nichts. Sie setzt sich und steckt die Hände in die Ärmel, und ihre Augen glänzen. #sprecher:erzaehler
 * [Zum Brett gehen]
-- Die Nadel liegt auf dem Kaminsims. Ein Berggipfel aus Silber, schlicht, ohne alles. #sprecher:erzaehler
+- Die Nadel liegt auf dem Kaminsims. Ein kleiner Berggipfel aus Metall, schlicht, ohne alles. #sprecher:erzaehler
 -> ward_clubkampf
 
 // Geführter Moment beim Damentausch (begegnungen.json, summitCity.clubkampf).
@@ -254,23 +258,23 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
 ~ clubkampfSummitCityNadel = nadelSummitCity
 {ausgangSummitCityClubkampf == "remis":
     Remis. Bis zum letzten Bauern. #sprecher:ward #stimmung:neutral
-    Sie nimmt den Silbergipfel vom Kaminsims. Ein Remis genügt. #sprecher:erzaehler
+    Sie nimmt den kleinen Gipfel vom Kaminsims. Ein Remis genügt. #sprecher:erzaehler
     -> ward_nadel
 }
-Sie spielt es zu Ende, jeden Zug, bis zum letzten Bauern. Dann lehnt sie sich zurück und sieht dich lange an. #sprecher:erzaehler
+{endeSummitCityClubkampf == "matt":Sie spielt es zu Ende, jeden Zug, bis ihr König kein Feld mehr hat.|Sie spielt es zu Ende, jeden Zug, bis zum letzten Bauern.} Dann lehnt sie sich zurück und sieht dich lange an. #sprecher:erzaehler
 Du hast mich besiegt. Gut. #sprecher:ward #stimmung:neutral #pause
-Sie nimmt den Silbergipfel vom Kaminsims. Sie gibt ihn dir nicht. #sprecher:erzaehler
+Sie nimmt den kleinen Gipfel vom Kaminsims. Sie gibt ihn dir nicht. #sprecher:erzaehler
 Jetzt zeig mir, wie. #sprecher:ward #stimmung:nachdenklich
 * [„Was?“]
 - Wo habe ich verloren? Nicht der Zug. #sprecher:ward #stimmung:nachdenklich
 Der Gedanke. #sprecher:ward #stimmung:nachdenklich
 * [Den König aus der Ecke zeigen]
 // Lektorat 1.12.2026: Earls Königsrennen am Diner ist eine Nebenbegegnung; ohne sie kein Fernfahrer.
-- Du zeigst ihr, dass du ein Jahr gelernt hast, ihn zu verstecken.{ausgangWegDesertSummitKoenigsrennen != "": Dass ein Fernfahrer dir gezeigt hat, wie er läuft.| Und dass er im Endspiel laufen muss.} #sprecher:erzaehler
+- Du zeigst ihr, dass du ein Jahr gelernt hast, ihn zu verstecken.{ausgangWegDesertSummitKoenigsrennen != "": Dass ein Fernfahrer dir gezeigt hat, wie er läuft.|{endeSummitCityClubkampf == "matt": Und dass er stehen bleiben darf, wenn ihrer zuerst fällt.| Und dass er im Endspiel laufen muss.}} #sprecher:erzaehler
 Dass du gezählt hast, so gut du konntest, und dann gegangen bist. #sprecher:erzaehler
 Du hast gehofft. #sprecher:ward #stimmung:ueberrascht
 * [„Ja.“]
-- In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen. #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Gegen mich. Ich habe vierzig Jahre geglaubt, gegen mich gebe es nichts zu hoffen. Du hast es nicht einmal bis ins Endspiel kommen lassen.|In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen.} #sprecher:ward #stimmung:nachdenklich
 Nur zu wissen. #sprecher:ward #stimmung:nachdenklich
 {erinnerungHastingsBesprochen:Sie lächelt, zum zweiten Mal in sechs Tagen.|Dann lächelt sie. Es macht sie zwanzig Jahre jünger.} #sprecher:erzaehler
 Da siehst du, wie alt man werden kann, ohne fertig zu sein. #sprecher:ward #stimmung:laechelt
@@ -285,15 +289,23 @@ Ich hab eine Seite frei gelassen! #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
 {abschiedGesehen: -> END}
 * [„Es war keine schöne Partie.“]
-- Sie war makellos. #sprecher:ambrose #stimmung:laechelt
+// Spieltest Akt 4 (Bündel B, 8.12.2026): Nach einem Sieg in zehn Zügen (Ward stellte die Dame
+// ein) lobte Ambrose eine makellose Partie. Kurze Partien bekommen jetzt eigene Sätze.
+- {zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < KURZE_WARDPARTIE: -> ward_kurze_partie}
+Sie war makellos. #sprecher:ambrose #stimmung:laechelt
 Fast. Ein, zwei Züge waren ungenau. #sprecher:ambrose #stimmung:froh
 Aber sie war schön. Ich wusste nicht, dass etwas so Stilles schön sein kann. #sprecher:ambrose #stimmung:froh
 Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
 -> END
 
+=== ward_kurze_partie ===
+Kurz war sie. Sie hat sich einmal verrechnet, und du hast es gesehen. #sprecher:ambrose #stimmung:laechelt
+Das ist nicht wenig. Gegen sie sieht man so etwas einmal im Jahr. #sprecher:ambrose #stimmung:froh
+-> END
+
 === ward_alltag ===
 // Tee gibt es nur in der Hütte; auf der Parkbank (abends, Tagesablauf) eine Zeile zum Platz.
-{~Ein Endspiel ist eine Wahrheit. Man kann sie nicht wegreden.|{hierKarte == "summitCity.huette":Tee? Die Kanne hat einen Sprung und hält trotzdem seit vierzig Jahren.|Abends sitze ich hier und sehe der Seilbahn zu. Sie fährt immer bis ganz oben.}|Ich habe einmal sieben Stunden um einen halben Punkt gespielt. Es hat sich gelohnt.} #sprecher:ward #stimmung:laechelt
+{~Ein Endspiel ist eine Wahrheit. Man kann sie nicht wegreden.|{hierKarte == "summitCity.huette":Der Tee zieht noch. Die Kanne hat einen Sprung und hält trotzdem seit vierzig Jahren.|Abends sitze ich hier und sehe der Seilbahn zu. Sie fährt immer bis ganz oben.}|Ich habe einmal sieben Stunden um einen halben Punkt gespielt. Es hat sich gelohnt.} #sprecher:ward #stimmung:laechelt
 + {wardBleibGesehen and not erinnerungHastingsBestanden} [„Das Heft im Packpapier.“]
     -> ward_heft
 + {nadelSummitCity > 0 and nadelSummitCity < 3} [„Revanche um eine bessere Nadel?“]
@@ -311,7 +323,7 @@ Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
 // noch eine Weiterleitung hierher ohne Verweis, ist am 16.11.2026 entfallen.)
 === ward_bleib ===
 ~ wardBleibGesehen = true
-Bleib. Unten ist heute das Drachenfest. #sprecher:ward #stimmung:neutral #uhr:abend
+Bleib. Unten fängt heute das Drachenfest an. Es geht die ganze Woche. #sprecher:ward #stimmung:neutral #uhr:abend
 Die halbe Stadt spielt mit einer Figur, die es nicht gibt. #sprecher:ward #stimmung:neutral
 Big Joe hat mich angerufen. Da komme ein Kind, das zählt, bevor es schlägt, und trotzdem opfert. #sprecher:ward #stimmung:neutral
 Das Kind sei von Laurie. #sprecher:ward #stimmung:neutral
@@ -376,7 +388,7 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
     Das ist meine Partie gegen Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
 * [Hinaussehen]
-- {victorKriseGesehen:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler
+- {victorKriseGesehen or drachenfestVorbei:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler
 {not abschiedGesehen and not victorKriseGesehen:
     Ein Drache auf dem Brett. Dame und Springer in einer Figur. #sprecher:ambrose #stimmung:lacht
     Zu meiner Zeit hätte man mich dafür aus dem Kaffeehaus geworfen. Herrlich. #sprecher:ambrose #stimmung:lacht
@@ -406,7 +418,7 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
-Du sitzt am Clubtisch. {rivale} legt nichts auf den Tisch. #sprecher:erzaehler
+Du stehst am Clubtisch. {rivale} steht neben dir und legt nichts auf den Tisch. #sprecher:erzaehler
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
 * [Zusehen]
@@ -562,7 +574,7 @@ Es hält. Mit einem stillen Königszug – dieser alte Seilbahnschaffner. #sprec
 === haraldsen_reihe ===
 {not haraldsenGetroffen:
     ~ haraldsenGetroffen = true
-    {angesprochen:Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, kommt vom Kamin herüber, eine halb polierte Turmfigur in der Hand.|Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, sitzt am Kamin und poliert eine Turmfigur.} #sprecher:erzaehler
+    {angesprochen:Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, kommt vom Brett herüber, eine halb polierte Turmfigur in der Hand.|Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, steht am Brett und poliert eine Turmfigur.} #sprecher:erzaehler
     Haraldsen. Ich fahre die Seilbahn, seit sie gebaut wurde. #sprecher:haraldsen #stimmung:laechelt
     Und ich spiele Turmendspiele, seit ich denken kann. #sprecher:haraldsen #stimmung:laechelt
 }
@@ -645,9 +657,8 @@ Steinitz hätte auch nicht jeden Zug gefunden. Nicht beim ersten Mal. #sprecher:
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ward_unterwegs ===
-{drachenschuppeGefunden and not drachenfestVorbei:
-    ~ drachenfestVorbei = true
-}
+// Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
+// solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sitzt auf der Parkbank, ein Taschenschach auf den Knien, und spielt eine Stellung zu Ende. #sprecher:erzaehler
 Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher:ward #stimmung:nachdenklich

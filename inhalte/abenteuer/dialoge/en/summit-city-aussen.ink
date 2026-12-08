@@ -25,6 +25,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 
+VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -43,6 +44,7 @@ VAR solKarteGegeben = false
 VAR ausgangSummitCitySol = ""
 // Setzt die Hülle nach der Partie am Drachenfest (R42).
 VAR ausgangSummitCityDrachenfest = ""
+VAR partienSummitCityDrachenfest = 0
 VAR nadelSummitCity = 0
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
@@ -76,7 +78,7 @@ Something whistles between the houses, shrill and short. #sprecher:erzaehler #kl
 Marmots. They're warning each other. #sprecher:mutter #stimmung:laechelt
 * [“About what?”]
 - About us. #sprecher:mutter #stimmung:lacht
-At the cable car station a poster gleams: “State Youth Championship. Presented by Perfect Move.” Eight faces. #sprecher:erzaehler #schwenk:sc7Plakat
+At the cable car station a poster gleams: “State Youth Championship. Presented by Perfect Move.” Eight faces. #sprecher:erzaehler #schwenk:sc12PlakatGesichter
 The second is Nova. The fourth is {rivale}. #sprecher:erzaehler
 The eighth is you. #sprecher:erzaehler
 That's from my photo! You've got ketchup on your chin! #sprecher:juno #stimmung:froh
@@ -107,10 +109,10 @@ She beat me in nineteen moves. I don't want to run into her on the very first da
 // zweite Vorstellung.
 {
 - drachenschuppeGefunden:
-    Sol sits on the summit rock, her climbing rope over her shoulder. In front of her, a board and a clock. #sprecher:erzaehler
+    Sol stands on the summit rock, her climbing rope over her shoulder, a travel board and a clock under her arm. #sprecher:erzaehler
     You again! The dragon has the day off. #sprecher:sol #stimmung:lacht
 - else:
-    On the summit rock sits a woman with a climbing rope over her shoulder. In front of her, a board and a clock. #sprecher:erzaehler
+    On the summit rock stands a woman with a climbing rope over her shoulder, a travel board and a clock under her arm. #sprecher:erzaehler
     Sol. Mountain guide. #sprecher:sol #stimmung:laechelt
 }
 Anyone who makes it up here plays a game against me. #sprecher:sol #stimmung:laechelt
@@ -134,7 +136,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
 {not solKarteGegeben:
     ~ solKarteGegeben = true
     You won, and not one second of panic. That's how you climb a mountain. #sprecher:sol #stimmung:froh
-    Take this. For the game where the clock is chasing you. #sprecher:sol #stimmung:laechelt
+    Take this card. Cool Head – for the game where the clock is chasing you. #sprecher:sol #stimmung:laechelt
     ~ gibKarte("kuehlerKopf")
     // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
     // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
@@ -143,7 +145,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
         A saying card from the same series as your Pointer. You say the saying yourself, that's your business, not mine. #sprecher:ambrose #stimmung:laechelt
     }
 }
-Another one? The sun will hold a while longer. #sprecher:sol #stimmung:laechelt
+{tageszeit == "abend" or tageszeit == "nacht":Another one? There is time before it is fully dark.|Another one? The sun will hold a while longer.} #sprecher:sol #stimmung:laechelt
 + [“Another one.”]
     ~ beginnePartie("summitCity.sol")
     -> END
@@ -178,10 +180,12 @@ Again, before it rains? #sprecher:sol #stimmung:laechelt
 {
 // Lektorat 20.11.2026: „eben“ nur, bis {held} oben bei Victor war.
 - victorKriseGesehen and not victorSeiteGegeben and victorBergstationGesprochen:
-    Up at the mountain station, {rivale} is still sitting by the railing. #sprecher:erzaehler
+    Up at the mountain station, {rivale} is still leaning on the railing. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
     The attendant at the valley station points upward: {rivalin:“A girl just ran up the path.”|“A boy just ran up the path.”} #sprecher:erzaehler
-    “Not down. Alone.” #sprecher:erzaehler
+    {rv_Er} shouted that {rv_er} wants to be alone. #sprecher:erzaehler
+    Juno and Mom stay at the valley station. #sprecher:erzaehler
+    You go. It's you {rv_er} wants to see. #sprecher:juno #stimmung:nachdenklich
 - else:
     The gondola sways uphill, over fir trees and marmot burrows, until it's above the clouds. #sprecher:erzaehler
 }
@@ -261,14 +265,14 @@ The dragon comes onto the board when a piece moves off the back rank for the fir
 === drachenfest_danach ===
 {ausgangSummitCityDrachenfest:
 - "sieg":
-    Sol laughs and holds up her captured dragon. The kids at the next table applaud. #sprecher:erzaehler
+    Sol laughs and slides her dragon across the table to you. The kids at the next table applaud. #sprecher:erzaehler
     You earned that one. At the festival, whoever still has their dragon at the end wins. #sprecher:sol #stimmung:lacht
 - "remis":
     A draw at the Dragon Festival. That brings luck for the whole year, people here say. #sprecher:sol #stimmung:laechelt
 - else:
     My dragon was faster. It's always faster when you bring yours out too early. #sprecher:sol #stimmung:laechelt
 }
-{not abschiedGesehen:
+{not abschiedGesehen and partienSummitCityDrachenfest <= 1:
     You played against a dragon. Nobody in the coffeehouse would have believed me. #sprecher:ambrose #stimmung:lacht
 }
 + [“Another game.”]
@@ -315,7 +319,7 @@ Red rock towers, and falcons circling above them. #sprecher:erzaehler
     -> END
 }
 ~ abschiedSummitGesehen = true
-At the edge of town Mom is waiting with the car, Juno already in the back. #sprecher:erzaehler
+At the edge of town Mom shoulders her backpack. Juno is already a few steps ahead. #sprecher:erzaehler
 The page for the eighth pin is full. Now all that's left is the championship. #sprecher:juno #stimmung:froh
 It's still a few days to the Capital Arena. Past the geysers, then on to Crossroads. #sprecher:mutter #stimmung:nachdenklich
 Past Summit City the road levels out. Far ahead, the ground is steaming. #sprecher:erzaehler
@@ -332,7 +336,12 @@ A poster on the square: “State Championship – Final at the Capital Arena”.
 -> END
 
 === fernrohr ===
-From the rock plateau you can see over the whole valley. The gondola hangs over the drop like a piece on a string. #sprecher:erzaehler
+// Bild Tal mit Gondel (Spieltest P6 Akt 4, 8.12.2026), taghell: nur am Tag und Morgen (tageszeit, regeln/ortstreue.ts).
+{tageszeit == "tag" or tageszeit == "morgen":
+    From the rock plateau you can see over the whole valley. The gondola hangs over the drop like a piece on a string. #sprecher:erzaehler #bild:talGondel
+- else:
+    From the rock plateau you can see over the whole valley. The gondola hangs over the drop like a piece on a string. #sprecher:erzaehler
+}
 {ambroseSprichtWieder:
     {not abschiedGesehen:
         From up here the valley looks like a board after the opening. Everything is still standing, nothing is decided. #sprecher:ambrose #stimmung:nachdenklich

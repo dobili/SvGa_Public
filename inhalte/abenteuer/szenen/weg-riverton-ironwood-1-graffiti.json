@@ -568,12 +568,6 @@
       "feld": [11, 37]
     },
     {
-      "moebel": "cc3Raetseltafel",
-      "feld": [6, 37],
-      "zuschnitt": [0, 0, 0, 8],
-      "versatz": [0, 7]
-    },
-    {
       "moebel": "mf4Laterne",
       "feld": [4, 36]
     },
@@ -2355,6 +2349,25 @@
     {
       "moebel": "ld5Seil",
       "feld": [22, 167]
+    },
+    {
+      "moebel": "iw5Haltestellenschild",
+      "feld": [5, 36]
+    },
+    {
+      "moebel": "wr12RaetseltafelBlech",
+      "feld": [7, 37]
+    },
+    {
+      "moebel": "ri12KonservendoseTreibend",
+      "feld": [22, 167],
+      "versatz": [2, 10],
+      "wenn": "nicht gefundenKonservendose"
+    },
+    {
+      "moebel": "wr12ZahnradRost",
+      "feld": [14, 18],
+      "wenn": "nicht zahnradGefunden"
     }
   ],
   "ausloeser": [
@@ -2563,30 +2576,30 @@
     {
       "name": "kraehe1",
       "typ": "tier",
-      "feld": [7, 27],
+      "feld": [13, 16],
       "eigenschaften": {
-        "von": "7,27",
-        "bis": "7,27",
+        "von": "13,16",
+        "bis": "13,16",
         "verhalten": "sitzen"
       }
     },
     {
       "name": "kraehe2",
       "typ": "tier",
-      "feld": [4, 28],
+      "feld": [14, 20],
       "eigenschaften": {
-        "von": "4,28",
-        "bis": "4,28",
+        "von": "14,20",
+        "bis": "14,20",
         "verhalten": "sitzen"
       }
     },
     {
       "name": "kraehe3",
       "typ": "tier",
-      "feld": [9, 29],
+      "feld": [13, 21],
       "eigenschaften": {
-        "von": "9,29",
-        "bis": "9,29",
+        "von": "13,21",
+        "bis": "13,21",
         "verhalten": "sitzen"
       }
     },

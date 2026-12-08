@@ -60,7 +60,7 @@ Was hier liegt, hat schon einmal jemandem gehört. #sprecher:okoro #stimmung:lae
 
 === okoro_kiste ===
 {kisteGesehen:
-    Das Blatt mit dem Siegel liegt noch auf der Kiste im Keller. #sprecher:erzaehler
+    Das Blatt mit dem Siegel liegt noch auf der Kiste am Schalter. #sprecher:erzaehler
     -> kiste_wahl
 }
 // Kapitel 44 (Roman): sieben Kisten im Keller, Ambroses eigene Briefe nach Jahren gebündelt,
@@ -73,8 +73,9 @@ Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
 {gefundenUmschlag:
     Du legst den Umschlag aus Ironwood auf den Schalter. Mr. Okoro sieht ihn lange an. #sprecher:erzaehler
 }
-Die Treppe hinunter und dann links. #sprecher:okoro #stimmung:neutral
-Sieben Kisten. In der vierten Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr. 1863. 1864. 1865. #sprecher:erzaehler #bild:briefbuendel
+Warte. Ich hole sie dir herauf. #sprecher:okoro #stimmung:neutral
+Er verschwindet die Kellertreppe hinunter und kommt mit einer staubigen Kiste wieder. Darin sieben Bündel. #sprecher:erzaehler
+In der Kiste Briefe, In der vierten Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr. 1863. 1864. 1865. #sprecher:erzaehler #bild:briefbuendel
 Die Schrift darauf ist schräg und ungeduldig. Meine. #sprecher:ambrose #stimmung:still #bild:aus
 Er hat sie aufgehoben. Jeden. #sprecher:ambrose #stimmung:still
 Unter dem Bündel 1866 liegt ein einzelnes Blatt, zweimal gefaltet, mit Wachs verschlossen. Ins Wachs ist eine Stellung gedrückt. #sprecher:erzaehler
@@ -112,7 +113,7 @@ Du liest laut, bei einer Glühbirne, für jemanden, der sehr lange gewartet hat.
 „Wir spielen die letzten Züge an einem Brett, von Angesicht zu Angesicht. Ich lasse ein Zimmer richten.“ #sprecher:erzaehler
 „Ich warte. J.“ #sprecher:erzaehler
 „Hale“ #sprecher:erzaehler #pause:5
-Ambrose hat die Hand vor den Mund gelegt. Seine Schultern beben, und du hörst nichts, das ist schlimmer. #sprecher:erzaehler #bild:aus #pause:3
+Ambrose hat die Hand vor den Mund gelegt. Seine Schultern beben, und du hörst nichts, das ist schlimmer. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
 Er hat gewartet. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 Er hat wirklich gewartet. Er hat ein Zimmer richten lassen. #sprecher:ambrose #stimmung:ueberrascht
 Mut. Er schreibt, es war Mut. #sprecher:ambrose #stimmung:ueberrascht
@@ -135,7 +136,7 @@ Sie steht auf der Seite, die fehlt. #sprecher:ambrose #stimmung:still
     Du faltest den Brief und legst ihn in den Umschlag aus Ironwood. Er passt genau. #sprecher:erzaehler
 }
 ~ gibFund("halesBrief")
-Oben sieht Mr. Okoro dein Gesicht und fragt nichts. #sprecher:erzaehler
+Mr. Okoro sieht dein Gesicht und fragt nichts. #sprecher:erzaehler
 Manche Bücher stehen fünfzig Jahre im Regal, bis jemand sie braucht. Das ist kein Unglück. #sprecher:okoro #stimmung:laechelt
 Das ist ein Antiquariat. #sprecher:okoro #stimmung:laechelt
 -> END
@@ -204,15 +205,15 @@ Revanche. Seit dem Finale schulde ich dir eine. #sprecher:victor #stimmung:laech
 }
 Mr. Okoro hat die ganze Zeit hinter seinem Tresen zugesehen. Jetzt nimmt er die Brille ab. #sprecher:erzaehler
 Ihr spielt wie Leute, nicht wie Firmen. #sprecher:okoro #stimmung:laechelt
-Kommt. Die Treppe hinunter und dann links. Kiste sieben. #sprecher:okoro #stimmung:laechelt
+Wartet. Ich hole Kiste sieben herauf. #sprecher:okoro #stimmung:laechelt
 -> kiste_keller
 
 === kiste_keller_angebot ===
-Kiste sieben. Kommst du mit runter? #sprecher:victor #stimmung:ernst
+Kiste sieben. Mr. Okoro holt sie herauf. #sprecher:victor #stimmung:ernst
 -> kiste_keller
 
 === kiste_keller ===
-Im Keller stehen die sieben Kisten noch so, wie du sie kennst. Die siebte ist die schwerste. #sprecher:erzaehler
+Mr. Okoro stellt die siebte Kiste auf den Tresen. Sie ist die schwerste von allen. #sprecher:erzaehler #schwenk:okoro
 Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten. Dazwischen Endspielstudien, sauber wie mit dem Lineal gezogen. #sprecher:erzaehler
 Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am Zug ist, gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
 {rivale} schiebt dir das Heft hin. Zusammen? #sprecher:erzaehler

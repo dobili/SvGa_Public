@@ -7,15 +7,15 @@ Chessfare läuft zusätzlich als eigene installierbare Web-App (PWA, offline, Up
 unter einer eigenen Adresse. Sie entsteht aus derselben Codebasis wie die Buch-App und die Beta;
 nur der Bau ist ein anderer:
 
-| Was                    | Buch-App und Beta (`wrangler.jsonc`) | Spielseite Chessfare (`wrangler.chessfare.jsonc`)                                         |
-| ---------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Worker bei Cloudflare  | `schach-von-grund-auf`               | `chessfare`                                                                               |
-| Bau                    | `npm run build`                      | `npm run build:chessfare` (`APP_FASSUNG=spiel`)                                           |
-| Adresse                | `schach-von-grund-auf.com`           | `chessfare.schach-von-grund-auf.com` (vorerst)                                            |
-| `/`                    | Startseite des Buches                | schlichte Spielseite: Symbol, „Spielen“, Hinweis zum Installieren, Impressum, Datenschutz |
-| `/app/` ohne Parameter | Buch-App (Fassung `voll`)            | gleich das Schach-Abenteuer (Fassung `spiel`)                                             |
-| Manifest               | „Schach von Grund auf“, Springer     | „Chessfare“ (aus `beta` gebaut: „Chessfare (Beta)“), Monogramm „C“                        |
-| Zweig                  | `main` (App), `beta` (Vorschau)      | vorerst `beta`, später `main`                                                             |
+| Was                    | Buch-App und Beta (`wrangler.jsonc`) | Spielseite Chessfare (`wrangler.chessfare.jsonc`)                      |
+| ---------------------- | ------------------------------------ | ---------------------------------------------------------------------- |
+| Worker bei Cloudflare  | `schach-von-grund-auf`               | `chessfare`                                                            |
+| Bau                    | `npm run build`                      | `npm run build:chessfare` (`APP_FASSUNG=spiel`)                        |
+| Adresse                | `schach-von-grund-auf.com`           | `chessfare.com` (seit 8.12.2026; alte Adresse leitet / um)             |
+| `/`                    | Startseite des Buches                | Spielseite (deutsch, `/en/` englisch), siehe Abschnitt „Domains“ unten |
+| `/app/` ohne Parameter | Buch-App (Fassung `voll`)            | gleich das Schach-Abenteuer (Fassung `spiel`)                          |
+| Manifest               | „Schach von Grund auf“, Springer     | „Chessfare“ (aus `beta` gebaut: „Chessfare (Beta)“), Monogramm „C“     |
+| Zweig                  | `main` (App), `beta` (Vorschau)      | vorerst `beta`, später `main`                                          |
 
 Im Code:
 
@@ -105,3 +105,13 @@ eintragen und `SPIELDOMAIN` in `app/src/android/twabeschreibung.ts` ändern, dan
 `node skripte/android.mjs beschreibung`. Eine schon installierte Spielseite unter der alten Adresse
 bleibt eine eigene App mit eigenem Speicher; deshalb die Adresse am besten vor dem ersten Leser
 festlegen.
+
+## Domains (8.12.2026)
+
+Seit dem 8.12.2026 hat Chessfare die Domain `chessfare.com` (Custom Domain am Worker
+`chessfare`, dazu `www.chessfare.com`). Die Spielseite unter `/` und `/en/` wirbt für das Spiel
+und ausführlich für das Buch, verlinkt die Buchseite aber nicht; „Jetzt schon spielen“ steht ganz
+unten im entfernbaren Baustein `app/src/startseite/teile/chessfaredownload.html`.
+`chessfare.schach-von-grund-auf.com/` leitet auf `chessfare.com` um, `/app/` bleibt dort
+erreichbar (Spielstände). Einzelheiten und die englische Buchdomain: `docs/ENTSCHEIDUNGEN.md`,
+Eintrag „Drei Webseiten“; Weiche nach Domain in `app/worker/domains.ts`.

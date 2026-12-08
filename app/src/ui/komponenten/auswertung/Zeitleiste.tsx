@@ -21,10 +21,11 @@
  * Endspiel mit einer Karte zum Typ der Stellung (Struktur bzw. Material) mit „Typischer Plan“,
  * Buchstelle und „Üben“ (Phasenverweise.tsx).
  * Abhängigkeiten: momente.ts, zeitleiste.ts, momentdarstellung.ts, useWischreihe.ts,
- * Buchzeilen.tsx, buchzeilen.ts, spiel/buchzuege.ts, ui/brett/Brett.tsx, i18n, lucide.
+ * Buchzeilen.tsx, buchzeilen.ts, Zugzeit.tsx (Uhrstand und Bedenkzeit), spiel/buchzuege.ts, ui/brett/Brett.tsx, i18n, lucide.
  */
-import { Bot, ChevronLeft, ChevronRight, Flag, RotateCcw, ThumbsUp } from "lucide-react";
+import { Bot, ChevronLeft, ChevronRight, Flag, Lock, RotateCcw, ThumbsUp } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { Zugzeit } from "./Zugzeit";
 import { t } from "../../../i18n/sprache";
 import { phasenurteil, type Phasenurteil, type Seitenbilanz } from "../../../spiel/genauigkeit";
 import { stellungen } from "../../../spiel/partie";
@@ -53,26 +54,23 @@ export interface Phasenwahl {
   readonly mal: number;
 }
 
+/** Marken mit eigenem Symbol statt Zugzeichen (Engine, Entschieden seit 8.12.2026, Ende). */
+const SYMBOLMARKEN = { engine: Bot, entschieden: Lock, ende: Flag } as const;
+
 /** Marke vor dem Zug; Zugklassen mit ihrem Zeichen, dazu der Name für Bildschirmleser. */
 function Marke({ marke }: { marke: Momentmarke }) {
   if (marke === "mittelspiel" || marke === "endspiel") return <Phasenmarke phase={marke} />;
-  const name =
-    marke === "engine" || marke === "ende"
-      ? t(`auswertungneu.marke.${marke}`)
-      : t(`zugklasse.${marke}`);
+  const symbolmarke = marke === "engine" || marke === "entschieden" || marke === "ende";
+  const name = symbolmarke ? t(`auswertungneu.marke.${marke}`) : t(`zugklasse.${marke}`);
+  const Symbol = symbolmarke ? SYMBOLMARKEN[marke] : null;
   return (
     <span className={`zeitleiste-marke zeitleiste-marke-${marke}`}>
-      {marke === "engine" && (
-        <span className="klassenmarke klassenmarke-engine" aria-hidden="true">
-          <Bot size={SYMBOLGROESSE} strokeWidth={2.5} />
+      {Symbol && (
+        <span className={`klassenmarke klassenmarke-${marke}`} aria-hidden="true">
+          <Symbol size={SYMBOLGROESSE} strokeWidth={2.5} />
         </span>
       )}
-      {marke === "ende" && (
-        <span className="klassenmarke klassenmarke-ende" aria-hidden="true">
-          <Flag size={SYMBOLGROESSE} strokeWidth={2.5} />
-        </span>
-      )}
-      {marke !== "engine" && marke !== "ende" && <Klassenmarke klasse={marke} />}
+      {!symbolmarke && <Klassenmarke klasse={marke} />}
       <span className="nur-vorlesen">{name}</span>
     </span>
   );
@@ -196,6 +194,7 @@ function Momentkarte({
             <h4 className="zeitleiste-titel">{bild.titel}</h4>
           </div>
           <p className="zeitleiste-text">{bild.text}</p>
+          <Zugzeit partie={grund.eintrag.partie} index={moment.index} />
         </div>
         {bild.brett && sprung && (
           <Kleinbrett

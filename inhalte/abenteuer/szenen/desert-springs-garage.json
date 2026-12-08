@@ -121,10 +121,6 @@
       "feld": [1, 5]
     },
     {
-      "moebel": "pd6Kanister",
-      "feld": [1, 7]
-    },
-    {
       "moebel": "rv5ReifenLiegend",
       "feld": [12, 6]
     },
@@ -141,6 +137,22 @@
       "moebel": "ds20RolltorInnen",
       "feld": [2, 10],
       "deckkraft": 75
+    },
+    {
+      "moebel": "ds12WeltkarteNadeln",
+      "feld": [11, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "rv5Ladentisch",
+      "feld": [11, 3],
+      "id": "dotTheke",
+      "maske_fein": ["########", "########", "########", "########", "########", "##....##", "........", "........"]
+    },
+    {
+      "moebel": "ds12Steckbrett",
+      "auf": "dotTheke",
+      "versatz": [0, -7]
     }
   ],
   "ausloeser": [
@@ -168,7 +180,8 @@
     },
     {
       "name": "dot",
-      "feld": [9, 4]
+      "feld": [10, 4],
+      "blick": "rechts"
     }
   ],
   "zustand": ["gebraucht", "alt", "neu"],

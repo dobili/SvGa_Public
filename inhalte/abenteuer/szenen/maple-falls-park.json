@@ -270,6 +270,12 @@
     {
       "moebel": "mf9Trinkbrunnen",
       "feld": [12, 17]
+    },
+    {
+      "moebel": "fz11BusRechts",
+      "feld": [15, 14],
+      "bauteil_ok": true,
+      "wenn": "ankunftCedarCreekGesehen"
     }
   ],
   "ausloeser": [

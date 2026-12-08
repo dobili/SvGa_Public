@@ -140,7 +140,7 @@ The school's just down the street. Ask about Coach Delgado and the chess team, o
 ~ treppeAbendGesehen = true
 You come down the stairs with the old board. The ninth step creaks. #sprecher:erzaehler #klang:knarren
 That one creaked when the house was new. #sprecher:ambrose #stimmung:laechelt
-Down in the living room Mom is sitting on the floor between the boxes, screwing together a table. #sprecher:erzaehler #schwenk:mutter
+Down in the living room Mom stands between the boxes, looking for the screws for a table. #sprecher:erzaehler #schwenk:mutter
 -> END
 
 === ankunft ===
@@ -260,11 +260,11 @@ Don't lose the board. #sprecher:mutter #stimmung:froh
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
 You put the photo on the kitchen table. Where the note used to lie. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-Mom has just come home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15
+The next afternoon Mom comes home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15+1
 Then she sees it. #sprecher:erzaehler
-* [“I found this.”]
-- She sits down. Not on the chair she's standing at. #sprecher:erzaehler
-On the next one, as if the way were too far. #sprecher:erzaehler #pause:2
+* [“Grandma Ruth gave me this.”]
+- She feels for something to hold on to. #sprecher:erzaehler
+The nearest chair is too far away. She stays standing. #sprecher:erzaehler #pause:2
 {held}. You were in Ironwood, at Grandma Ruth's. #sprecher:mutter #stimmung:verschlossen
 * [“And at Big Joe's. He says hi.”]
 - And that he's sorry. You say that too. #sprecher:erzaehler
@@ -293,7 +293,7 @@ You. It worked out. #sprecher:mutter #stimmung:nachdenklich
 - Two. It was two. #sprecher:mutter #stimmung:lachtOhneSpott
 I gave myself such a fright. #sprecher:mutter #stimmung:lachtOhneSpott
 You lay the blue notebook next to the photo, open at the last page. Mom looks at the empty space. #sprecher:erzaehler #bild:blaues_heft
-She gets up, goes to the window and pushes her hands into the sleeves of her cardigan. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
+She goes to the window and pushes her hands into the sleeves of her cardigan. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
 All right. One game. #sprecher:mutter #stimmung:denktNach
 In Ironwood. I want to see the room. #sprecher:mutter #stimmung:laechelt
 And if I win, you empty the dishwasher. #sprecher:mutter #stimmung:laechelt
@@ -557,7 +557,7 @@ A postcard from Ironwood, with an old railroad station on it. Mr. Teague. You've
 ~ briefHectorGelesen = true
 At the very bottom, a placemat from the diner, folded. On the back, in ballpoint: “Chess night at the diner. We need everyone. You especially. – Hector” #sprecher:erzaehler
 Hector. He's worried about the lease, everybody here says so. #sprecher:mutter #stimmung:nachdenklich
-When it's time, let me know. I'll play too, I've been practicing. #sprecher:mutter #stimmung:lacht
+I'm on the late shift all week. Tell me afterwards who paid the most. #sprecher:mutter #stimmung:lacht
 -> post_brief_tamsin
 
 === post_brief_hector_bekannt ===
@@ -594,9 +594,20 @@ A postcard from Theo in Silicon Bay, with a table on the back. You've already be
 
 === post_rest ===
 The rest is junk mail. #sprecher:erzaehler
+// Nachspiel S5 (8.12.2026, Bündel C): Nach dem Epilog war Lily eben auf dem Dachboden; dann
+// klingelt sie nicht mehr „dringend“, sondern kommt wieder.
+{epilogGesehen: -> post_rest_lily_war_da}
 Oh, and Lily from next door rang the bell twice. She wouldn't say why. Just that it's urgent. #sprecher:mutter #stimmung:laechelt
 * [“I'll go over right away.”]
     She's probably drawing on the sidewalk in front of the house again. #sprecher:mutter #stimmung:laechelt
+* [Put the letters in your pocket]
+    You put the letters in your pocket. You put {rivale}'s card on top. #sprecher:erzaehler
+- -> END
+
+=== post_rest_lily_war_da ===
+And Lily wants to know if there's chess again tomorrow. She has already pushed her chair to the window. #sprecher:mutter #stimmung:laechelt
+* [“Tomorrow again.”]
+    Then I'll tell her. #sprecher:mutter #stimmung:laechelt
 * [Put the letters in your pocket]
     You put the letters in your pocket. You put {rivale}'s card on top. #sprecher:erzaehler
 - -> END

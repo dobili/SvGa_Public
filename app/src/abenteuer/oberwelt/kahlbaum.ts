@@ -125,6 +125,18 @@ function krone(d: Uint8ClampedArray, breite: number, hoehe: number): Krone | nul
   return { maske, holz, oben, unten };
 }
 
+/**
+ * Die Kronenmaske eines Baumbilds (true = Krone), null ohne Laub; wie _krone in kahlbaum.py.
+ * Warum: Im Herbst wird nur die Krone bunt, der Schatten am Boden gilbt wie das Gras (jahreszeitfarben.ts).
+ */
+export function kronenmaske(
+  d: Uint8ClampedArray,
+  breite: number,
+  hoehe: number,
+): readonly boolean[] | null {
+  return krone(d, breite, hoehe)?.maske ?? null;
+}
+
 /** Mitte des sichtbaren Stamms und seine Astfarbe (ein dunkles Holzpixel). */
 function stamm(d: Uint8ClampedArray, breite: number, k: Krone): [number, Farbe] {
   const sichtbar = k.holz.filter((i) => !k.maske[i]);

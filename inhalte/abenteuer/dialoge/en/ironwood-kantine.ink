@@ -87,9 +87,11 @@ VAR amplatz = true
 }
 {
 - not bigJoeGetroffen: -> big_joe_erkennt
-- not briefFuerRuben and not lastkahnFrei: -> big_joe_brief
+// Spieltest P6 Akt 2 (8.12.2026): Nach dem Sieg erst die Nadel, dann der Brief (vorher kam der
+// Umschlag dazwischen, und der Satz vom Kaffee lief zweimal).
 - nadelIronwood > clubkampfIronwoodNadel: -> big_joe_nach_sieg
 - revancheIronwood: -> big_joe_nach_revanche
+- not briefFuerRuben and not lastkahnFrei: -> big_joe_brief
 - kaufGesehen: -> big_joe_nach_kauf
 - ausgangIronwoodMama != "" and ausgangIronwoodMama != "abgebrochen" and not mamaSpielt: -> mama_nach_partie
 - not (reiheHankBestanden and reihePriyaBestanden): -> big_joe_reihe_offen
@@ -105,13 +107,13 @@ VAR amplatz = true
 // der Frage setzt alles aus (Klangplan S35), danach kommt die Musik der Karte zurück.
 ~ bigJoeGetroffen = true
 ~ elmStreetBekannt = true
-{angesprochen:From the trophy shelf comes a man who looks cast from the same iron as the stove. He sets a steel chessboard down in front of you.|At the end of the room, under the trophy shelf, sits a man who looks cast from the same iron as the stove. In front of him, a steel chessboard.} #sprecher:erzaehler
+{angesprochen:From the trophy shelf comes a man who looks cast from the same iron as the stove. He sets a steel chessboard down in front of you.|At the end of the room, under the trophy shelf, stands a man who looks cast from the same iron as the stove, bent over a steel chessboard.} #sprecher:erzaehler
 He sets a piece down as if it were made of glass. #sprecher:erzaehler #gehe:priya>bigJoe
 A pin is like a crane hook, Priya. Whatever hangs on it can't get away. #sprecher:bigJoe #stimmung:laechelt #brett:fesselung
-A skewer is a pin from behind. Statics. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
+A skewer is a pin turned around: the more valuable piece in front, the other one behind it. Statics. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
 Statics! #sprecher:bigJoe #stimmung:lacht
 He laughs so hard the cups rattle. Then he sees you and stops. #sprecher:erzaehler
-He stands up. It takes a while for him to get all the way up. #sprecher:erzaehler
+He straightens up. It takes a while for him to get all the way up. #sprecher:erzaehler
 Pal. You've got a face I know. #sprecher:bigJoe #stimmung:ueberrascht
 The eyes. The way you look at the board before you look at me. #sprecher:bigJoe #stimmung:nachdenklich
 Are you Laurie's kid? #sprecher:bigJoe #stimmung:ueberrascht #musik:aus #pause:3
@@ -243,7 +245,7 @@ He pins the gear to your jacket, next to the other pins. #sprecher:erzaehler #kl
 }
 The canteen roars. #sprecher:erzaehler
 {not abschiedGesehen:
-    On the way out, in all the noise, Ambrose says something. You almost don't catch it. #sprecher:erzaehler #pause
+    In all the noise, Ambrose says something. You almost don't catch it. #sprecher:erzaehler #pause
     It was beautiful, and it was sound. Both. #sprecher:ambrose #stimmung:still #musik:ambrose.mama
 }
 -> END
@@ -360,7 +362,9 @@ When Mama appears in the doorway, it goes as quiet as a church. #sprecher:erzaeh
 // spricht erst vier Zeilen später, die Zeilen dazwischen erzählen ihren Weg.
 // Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
 // Stahlbrett war „Weiter“ bei „Am Stahlbrett“ über 8 Sekunden gesperrt).
-Big Joe stands up. He says nothing, she says nothing. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+Big Joe straightens up. He says nothing, she says nothing. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+// Spieltest P6 Akt 2 (8.12.2026): Die Umarmung kam, bevor Mama nach 26 Feldern da war.
+Her footsteps on the floorboards are the only sound. #sprecher:erzaehler #pause:2
 She walks the whole length of the long room. He comes three steps toward her and holds her as if she might break. #sprecher:erzaehler #pause:2
 Laurie. #sprecher:bigJoe #stimmung:ueberrascht
 You could have rung the bell again. #sprecher:mutter #stimmung:bitter
@@ -423,18 +427,20 @@ There's oil in the cupboard. #sprecher:bigJoe #stimmung:lacht
 ~ mamaMomentGesehen = true
 // Gutachten L1.1: Das Bild von 2001 und „Ich hab ihn gesehen“ fallen in der Partie, unabhängig vom
 // Ausgang; als Einblendung, nicht als Aussage über die Stellung der Engine.
-Her pieces advance, one after another, beautiful and determined, toward your king. #sprecher:erzaehler
-A few moves later you see it. Her queen, far forward. #sprecher:erzaehler #musik:aus #bild:schraege
-Behind it, on the same diagonal, the square her rook wants. And your bishop, in the corner. #sprecher:erzaehler
-You go cold. Not exactly the same position, but the same picture. #sprecher:erzaehler #pause:2
+// Spieltest P6 Akt 2 (8.12.2026): Der Moment kommt nach Zug 28 in jeder Stellung (Mama hatte
+// schon keine Dame mehr). Deshalb erzählt er das Bild von 2001, nicht das Brett.
+Mama plays faster now, beautiful and determined, the way she used to. #sprecher:erzaehler
+Then a picture slides in front of the board, the final of 2001. Her queen, far forward. #sprecher:erzaehler #musik:aus #bild:schraege
+Behind it, on the same diagonal, the square her rook wanted. And Joe's bishop, in the corner. #sprecher:erzaehler
+You go cold. It isn't this game. But Mama looks at the board as if it were. #sprecher:erzaehler #pause:2
 * [“Ambrose.”]
 - I see it. #sprecher:ambrose #stimmung:ueberrascht
 * [“What do I do?”]
 - He is silent. The stove rumbles. #sprecher:erzaehler #pause:2
 You play chess. With your mother. #sprecher:ambrose #stimmung:nachdenklich #bild:aus
 She didn't come here to be spared. #sprecher:ambrose #stimmung:nachdenklich
-Mama's hand is already hovering over the rook. Then she stops. #sprecher:erzaehler
-She isn't looking at her attack. Her eyes travel along the diagonal, square by square, into your corner. #sprecher:erzaehler #pause:3
+Mama's hand is already hovering over the board. Then she stops. #sprecher:erzaehler
+She isn't looking at her attack. Her eyes travel along the diagonals, square by square, into every corner. #sprecher:erzaehler #pause:3
 Big Joe has closed his eyes. Mama pulls her hand back. #sprecher:erzaehler
 I saw it. The bishop. #sprecher:mutter #stimmung:hatIhnGesehen #musik:mama.vollstaendig
 This time I saw it. #sprecher:mutter #stimmung:hatIhnGesehen
@@ -470,7 +476,7 @@ And look him in the face while you do. That's half of it. #sprecher:ambrose #sti
 
 // Kapitel 27: Mamas Satz unter dem Finale (Tunnel, nur mit dem blauen Heft).
 === heft_satz ===
-Mama opens the blue notebook and takes a ballpoint pen out of Hank's breast pocket without asking. #sprecher:erzaehler
+Mama opens the blue notebook and takes the ballpoint pen out of Big Joe's breast pocket without asking. #sprecher:erzaehler
 Under “Final. May 12, 2001” she writes a single sentence: “It happens to everyone. Me too.” #sprecher:erzaehler #bild:heft_neuer_satz
 She turns the page. On the next page there are three sentences in your handwriting. #sprecher:erzaehler #bild:aus
 You've been writing in my notebook. #sprecher:mutter #stimmung:ueberrascht
@@ -505,12 +511,12 @@ Anyone who only counts pieces will never understand it. #sprecher:mutter #stimmu
 // Hanks Reihe erst nach Big Joe: Die Quest „Clubkampf in Ironwood“ wartet zuerst auf Big Joe und
 // dann auf Hanks Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
 - not bigJoeGetroffen:
-    A man in overalls stands alone at the end of the table and barely looks up. #sprecher:erzaehler
+    A man in overalls stands alone between the tables and barely looks up. #sprecher:erzaehler
     See Big Joe first. He decides who plays here. #sprecher:hank #stimmung:neutral
     -> END
 - not hankGetroffen:
     ~ hankGetroffen = true
-    A man in overalls stands alone at the end of the table, pushing a piece back and forth. #sprecher:erzaehler
+    A man in overalls stands alone between the tables and watches you come over. #sprecher:erzaehler
     Hank. Pinned. #sprecher:hank #stimmung:neutral
     Can't move. Like me after the night shift. #sprecher:hank #stimmung:laechelt
     -> hank_reihe
@@ -534,7 +540,7 @@ Pins. Want some? #sprecher:hank #stimmung:laechelt
 - not priyaGetroffen:
     ~ priyaGetroffen = true
     A young woman with a hard hat and a notebook waves at you. In the notebook: bridges and chess diagrams. #sprecher:erzaehler
-    Priya. Work-study student. #sprecher:priya #stimmung:froh
+    {bigJoeGetroffen:I'm Priya, the one with the statics. Work-study student.|Priya. Work-study student.} #sprecher:priya #stimmung:froh
     I want to build bridges someday. And skewers are like a statics calculation! #sprecher:priya #stimmung:laechelt
     {reiheHankBestanden: -> priya_reihe}
     But Hank first. Big Joe wants it that way. #sprecher:priya #stimmung:laechelt
@@ -545,7 +551,7 @@ Pins. Want some? #sprecher:hank #stimmung:laechelt
     -> END
 - not reihePriyaBestanden: -> priya_reihe
 - else:
-    {~A skewer is a pin from behind. Statics!|Attack the valuable piece first, then take the one behind it. Engineering.|The bridge over the canal is old, but well calculated. I wonder who built it?} #sprecher:priya #stimmung:laechelt
+    {~In a skewer the more valuable piece stands in front. It has to move, and the one behind it falls. Statics!|Attack the valuable piece first, then take the one behind it. Engineering.|The bridge over the canal is old, but well calculated. I wonder who built it?} #sprecher:priya #stimmung:laechelt
     -> END
 }
 

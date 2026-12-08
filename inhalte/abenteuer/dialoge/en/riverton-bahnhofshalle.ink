@@ -86,8 +86,8 @@ Now it's right. And I'll give you an extra minute, for the day you need it. #spr
     Mr. Harlan looks up from his board. #sprecher:erzaehler
     Sit down. Nothing ticks here. #sprecher:harlan #stimmung:laechelt
 - else:
-    On the bench under the clock, Tamsin is playing against Mr. Harlan. Without a clock. #sprecher:erzaehler
-    She isn't counting. #sprecher:erzaehler
+    On the bench under the clock stands a second board, the pieces in the middle of a game. #sprecher:erzaehler
+    Tamsin comes by after school. We play without a clock, and she doesn't count. #sprecher:harlan #stimmung:laechelt
     She's the first in years who waits until I move. #sprecher:harlan #stimmung:laechelt
 }
 + [“A game, Mr. Harlan?”]

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 30,
+ "nextobjectid": 32,
  "layers": [
   {
    "id": 1,
@@ -586,12 +586,19 @@
      "id": 5,
      "name": "dot",
      "type": "figur",
-     "x": 144,
+     "x": 160,
      "y": 64,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
     },
     {
      "id": 6,
@@ -1042,29 +1049,6 @@
     },
     {
      "id": 25,
-     "name": "pd6Kanister",
-     "type": "moebel",
-     "x": 16,
-     "y": 112,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 26,
      "name": "rv5ReifenLiegend",
      "type": "moebel",
      "x": 192,
@@ -1087,7 +1071,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 26,
      "name": "rv5ReifenLiegend",
      "type": "moebel",
      "x": 192,
@@ -1110,7 +1094,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 27,
      "name": "rv5TuerSuedHell",
      "type": "moebel",
      "x": 112,
@@ -1138,7 +1122,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 28,
      "name": "ds20RolltorInnen",
      "type": "moebel",
      "x": 32,
@@ -1162,6 +1146,85 @@
        "name": "deckkraft",
        "type": "int",
        "value": 75
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "name": "ds12WeltkarteNadeln",
+     "type": "moebel",
+     "x": 176,
+     "y": 16,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "name": "rv5Ladentisch",
+     "type": "moebel",
+     "x": 176,
+     "y": 48,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "########/########/########/########/########/##....##/......../........"
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "name": "ds12Steckbrett",
+     "type": "moebel",
+     "x": 184,
+     "y": 44,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 72.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

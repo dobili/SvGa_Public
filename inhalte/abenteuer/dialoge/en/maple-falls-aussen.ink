@@ -31,6 +31,7 @@ VAR fahrradErhalten = false
 VAR epilogGesehen = false
 VAR wasHaengtBegonnen = false
 VAR wasHaengtFertig = false
+VAR samstagLilyGesehen = false
 VAR mapleFallsLilyLektionBestanden = false
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefCallowayZugestellt diese Datei (calloway_brief).
@@ -151,7 +152,7 @@ You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 }
 * [Ride to Riverton with Juno]
     On the train the green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
-    ~ reise("riverton.aussen", "kanalweg")
+    ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Not yet]
     I'll wait. So will the bike. #sprecher:juno #stimmung:laechelt
@@ -356,7 +357,7 @@ She says “played”. Not “plays” anymore. #sprecher:erzaehler #pause
 // es von Owen. Endet warm.
 === calloway_d ===
 Between the two chairs stands a small table with a chessboard on it. Owen, the boy from across the street, is explaining. #sprecher:erzaehler
-Mrs. Calloway frowns. #sprecher:erzaehler
+Mrs. Calloway frowns. #sprecher:erzaehler #schwenk:calloway
 The knight, the boy says, always jumps onto the other color. Is that true? #sprecher:calloway #stimmung:nachdenklich #brett:springerfarbe
 * [“That's true. Always.”]
     {lilyGeholfen:
@@ -432,7 +433,9 @@ Carla is standing at the clubroom window, looking in. Inside, two sixth-graders 
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
 // das Zählen bei. Gehört dann in den Clubraum.
 === carla_d ===
-Carla sits at the board with the eraser. In front of her, two sixth-graders. #sprecher:erzaehler
+// Nachspiel S5 (8.12.2026, Bündel B): Um 22 Uhr baute sie noch für Kinder auf, „die gleich kommen“.
+{tageszeit == "nacht": -> carla_d_spaet}
+Carla sits at the board with the eraser, setting up a position for the sixth-graders who are coming soon. #sprecher:erzaehler
 Who's attacking? Who's defending? #sprecher:carla #stimmung:laechelt
 Count first, then capture. #sprecher:carla #stimmung:laechelt
 She sees you and shrugs. #sprecher:erzaehler
@@ -481,7 +484,7 @@ Late August. Three days of packing, one long day in the car. #sprecher:erzaehler
 Past the Maple Falls town sign, water is rushing somewhere. #sprecher:erzaehler
 Birch Lane. An old wooden house with a porch, a maple in front whose leaves are already red at the edges. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
 The moving truck stands at the curb with its tailgate open. #sprecher:erzaehler #schwenk:fz11LkwRechts
-Mom turns off the engine and stays seated for a moment, her hands still on the wheel. #sprecher:erzaehler #bild:aus #schwenk:held
+Mom turns off the engine. Then the two of you stand in front of the house. #sprecher:erzaehler #bild:aus #schwenk:held
 This is it. Our house. #sprecher:mutter #stimmung:muede
 I know it's not the old apartment. But it has a yard. #sprecher:mutter #stimmung:laechelt
 And an attic as big as our whole old kitchen. #sprecher:mutter #stimmung:laechelt
@@ -508,7 +511,7 @@ Grab a box, any box. We'll go in together. #sprecher:mutter #stimmung:muede
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === calloway_unterwegs ===
-{ablauf == "nacht": In the diner Mrs. Calloway sits at a round table, laying out solitaire without looking.|On the park bench under the maple, Mrs. Calloway and Owen Fisk are playing cards on their knees.} #sprecher:erzaehler
+{ablauf == "nacht": In the diner Mrs. Calloway sits at a round table, laying out solitaire without looking.|On the park bench under the maple, Mrs. Calloway sits laying out cards on her knee.} #sprecher:erzaehler
 On the porch you sit all day. In the evening you sit somewhere else, or you turn into furniture. #sprecher:calloway #stimmung:laechelt
 -> END
 
@@ -516,6 +519,11 @@ On the porch you sit all day. In the evening you sit somewhere else, or you turn
 // woanders hin (Parkbank an der Bushaltestelle, nachts Diner);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== carla_d_spaet ===
+Carla sits alone in the club room, putting the pieces back in the box, one by one. The sixth-graders went home long ago. #sprecher:erzaehler #schwenk:carla
+Tomorrow at four again. Count first, then capture. I say it so often I could say it in my sleep. #sprecher:carla #stimmung:laechelt
+-> END
+
 === carla_unterwegs ===
 {ablauf == "nacht": Carla sits in a booth at the diner, a milkshake in front of her, drawing gears on a napkin.|Carla sits on the park bench at the bus stop, her bike leaning beside her, turning a pedal.} #sprecher:erzaehler
 Quitting time for the bike. Not quite for me. #sprecher:carla #stimmung:laechelt
@@ -598,7 +606,14 @@ Lily says it to herself like a counting rhyme. #sprecher:erzaehler
 -> lily_samstag
 
 === lily_samstag ===
-On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler
+// Schlussrunde 8.12.2026: Der Samstag stellt die Uhr einmal auf den nächsten Tag (nach „Gleich“
+// läuft der Knoten wieder, ohne noch einen Tag zu springen).
+{samstagLilyGesehen:
+    Caleb is standing by Lily's chalk board again, kicking the curb. #sprecher:erzaehler
+- else:
+    ~ samstagLilyGesehen = true
+    On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler #uhr:10+1
+}
 He looks at you. “You're the person from the newspaper. If you're so good, play me first.” #sprecher:erzaehler
 Caleb sets up a position he copied out of a book. You have White. Eight moves. #sprecher:erzaehler
 * [“Deal.”]
@@ -626,7 +641,8 @@ On move twelve Caleb puts his rook in the middle. Lily counts with her finger, v
 Then she takes the rook with her knight and glances over at you. #sprecher:erzaehler
 For a while Caleb says nothing at all. Then: “Again.” #sprecher:erzaehler
 That one was hanging! I saw it all by myself! #sprecher:lily #stimmung:froh
-She presses a piece of chalk into your hand. For your board. So you don't forget who taught you. #sprecher:lily #stimmung:laechelt
+She presses a piece of chalk into your hand. #sprecher:erzaehler
+For your board. So you don't forget who taught you. #sprecher:lily #stimmung:laechelt
 ~ gibFund("kreideLily")
 ~ schreibeTagebuch("wasHaengt")
 -> END

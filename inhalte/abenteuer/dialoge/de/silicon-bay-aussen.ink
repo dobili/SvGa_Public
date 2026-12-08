@@ -68,6 +68,7 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = ""
 === ankunft_zu_fuss ===
 {ankunftSiliconBayGesehen:
     Die Glasbrücke endet am Campus von Silicon Bay. Kein Baum, kein Vogel, nur Glas. #sprecher:erzaehler #schwenk:sb5AkademieBau
@@ -88,7 +89,7 @@ Kein Baum. Keine Taube. #sprecher:ambrose #stimmung:ueberrascht
 Nicht einmal eine Ratte. #sprecher:ambrose #stimmung:ueberrascht
 Ich habe in Hafenstädten gelebt. Ich weiß, wie eine Stadt ohne Ratten aussieht: gar nicht. #sprecher:ambrose #stimmung:laechelt
 Wo wohnen hier die Tiere? #sprecher:ambrose #stimmung:laechelt
-Die stören die Sensoren. #sprecher:victor #stimmung:bitter
+Die stören die Sensoren. #sprecher:victor #stimmung:bitter #stelle:victor>69,33
 * [Dich umdrehen]
 - {rivale} steht hinter euch, ganz in Weiß. {rv_Er} sieht aus, als hätte {rv_er} nicht geschlafen. #sprecher:erzaehler
 Ihr seid gekommen. #sprecher:victor #stimmung:ueberrascht
@@ -132,14 +133,14 @@ Die Glasbrücke führt zurück zur Raststätte an der Schnellstraße. #sprecher:
 Auf der Holzbank vor Rosies Wagen sitzt ein junger Mann neben einem Lieferrad, einen Burrito in der Hand. #sprecher:erzaehler #musik:rosie
 Tick, tack. Dein König hat Angst. #sprecher:dash #stimmung:lacht
 Guck, wie der zittert. Denkst du noch oder verlierst du schon? #sprecher:dash #stimmung:lacht
-Der Mann im Anzug gegenüber stellt einen Turm ein, steht auf und geht. #sprecher:erzaehler
+Auf dem Klappbrett neben ihm liegt ein umgeworfener König. Sein letzter Gegner ist schon fort. #sprecher:erzaehler
 Nächster! Du da, mit den Blechdingern an der Jacke. #sprecher:dash #stimmung:lacht
 Drei Minuten, um einen Burrito. #sprecher:dash #stimmung:lacht
 Ich bin Dash. Ich rede dabei. #sprecher:dash #stimmung:lacht
 Stört dich das? Mich nicht. #sprecher:dash #stimmung:lacht
 * [„Mich auch nicht.“]
 - Im Park redet man. Und das hier ist ein Park. #sprecher:ambrose #stimmung:froh
-Wenn auch einer aus Glas, mit einer einzigen Bank. #sprecher:ambrose #stimmung:froh
+Wenn auch einer aus Glas, in dem keiner mit dem Nachbarn spricht. #sprecher:ambrose #stimmung:froh
 -> dash_angebot
 
 === dash_angebot ===
@@ -196,7 +197,7 @@ Nach der Partie lacht er, laut und ohne Groll. #sprecher:erzaehler #gehe:victor>
 Das war nicht fein. #sprecher:ambrose #stimmung:nachdenklich
 * [„Du hast gesagt, im Park redet man.“]
 - Ich habe nicht gesagt, dass es fein ist. #sprecher:ambrose #stimmung:laechelt
-Dash kauft dir den Burrito selbst. Rosie reicht eine Karte durch die Klappe, ein Gesicht mit gerunzelter Stirn. #sprecher:erzaehler
+Dash kauft dir den Burrito selbst. Rosie kommt aus ihrem Wagen herüber und reicht dir eine Karte, ein Gesicht mit gerunzelter Stirn. #sprecher:erzaehler
 Die lag in der Kasse, seit ich den Wagen gekauft hab. Von einem alten Mann in Riverton. #sprecher:rosie #stimmung:laechelt
 Er hat gesagt, die gehört dem, der Dash zum Schweigen bringt. #sprecher:rosie #stimmung:lacht
 * [Die Karte nehmen]
@@ -230,7 +231,7 @@ Das kann man nicht messen. #sprecher:victor #stimmung:nachdenklich
 }
 ~ rosieGetroffen = true
 Ein alter Lastwagen, türkis, mit Beulen. Aus der Klappe kommen Dampf und der Geruch von gebratenen Zwiebeln. #sprecher:erzaehler #musik:rosie
-Auf dem Dach dreht sich ein Blechschild, von Hand gemalt: „Rosies“. Die Frau in der Klappe hat Mehl an den Armen. #sprecher:erzaehler
+Auf dem Dach dreht sich ein Blechschild, von Hand gemalt: „Rosies“. Die Frau vor dem Wagen hat Mehl an den Armen. #sprecher:erzaehler
 Ich bin das Einzige in dieser Stadt, das nicht leuchtet. Was darf's sein? #sprecher:rosie #stimmung:lacht
 Sag nicht Salat. #sprecher:rosie #stimmung:lacht
 Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #stimmung:laechelt
@@ -249,7 +250,7 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
     Schlafen kannst du nach der Partie gegen Dr. Lin. #sprecher:erzaehler
     -> END
 - tabletNachtGesehen:
-    Im Hotelzimmer liegt das Tablet neben dem Brett. Der Bildschirm ist dunkel. #sprecher:erzaehler
+    Das Hotelzimmer ist aufgeräumt. Das Tablet trägst du im Rucksack; der Bildschirm bleibt dunkel. #sprecher:erzaehler
     -> END
 }
 -> hotel_nacht
@@ -262,7 +263,7 @@ Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero
 Ein weißes, flackerndes Licht läuft über die Decke. #sprecher:erzaehler
 Das Tablet steht aufgeklappt in seiner Tastaturhülle auf dem Schreibtisch. ZERO spielt darauf gegen sich selbst, zwölf Sekunden, dann die nächste. #sprecher:erzaehler
 In der Ecke: „Partie 1847“. #sprecher:erzaehler
-Du hast es nicht eingeschaltet. Ambrose sitzt davor, auf der Kante des Stuhls. #sprecher:erzaehler
+Du hast es nicht eingeschaltet. Ambrose sitzt davor, auf der Kante des Stuhls. #sprecher:erzaehler #geist:ambrose
 Das Licht geht durch ihn hindurch. #sprecher:erzaehler
 * [„Wie hast du das angemacht?“]
 - Ich weiß es nicht. Ich habe es mir gewünscht. #sprecher:ambrose #stimmung:gebannt
@@ -299,7 +300,7 @@ In einer Schachtel, die ein Kind verschenkt. #sprecher:ambrose #stimmung:gebannt
 - Er dreht sich um. #sprecher:erzaehler
 Was ist mit dir? #sprecher:ambrose #stimmung:nachdenklich
 * [„Einundsiebzig Prozent. Was bin dann ich?“]
-- Ambrose sieht dich an. Er öffnet den Mund. #sprecher:erzaehler
+- Ambrose sieht dich an. Er öffnet den Mund. #sprecher:erzaehler #geist:ambrose
 * [Warten]
 - Auf dem Tablet beginnt Partie 1853, und sein Blick geht hin. Nur einen Augenblick. #sprecher:erzaehler
 Aber er geht hin. Er antwortet nicht. #sprecher:erzaehler
@@ -311,7 +312,7 @@ Du machst die Augen zu und siehst es trotzdem. #sprecher:erzaehler
 // Kapitel 34, Schluss: Juno fährt zurück und merkt, dass der Held nichts mehr erzählt.
 === hotel_morgen ===
 ~ junoHeimGesehen = true
-Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke, sie hat die Mütze auf. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus
+Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke, sie hat die Mütze auf. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
 Pass auf ihn auf. #sprecher:juno #stimmung:nachdenklich
 * [„Du hörst ihn doch gar nicht.“]
 - Nein. Aber ich höre dich. #sprecher:juno #stimmung:nachdenklich
@@ -320,7 +321,7 @@ Seit gestern erzählst du nichts. #sprecher:juno #stimmung:bitter
 Sie schlägt das Tagebuch auf, hält den Stift darüber und klappt es wieder zu. #sprecher:erzaehler
 Du klingst komisch, wenn du nichts erzählst. #sprecher:juno #stimmung:bitter
 * [Ihr nachsehen]
-- Sie geht über das Glas, klein und rot in dem ganzen Weiß, dreht sich in der Mitte um und winkt mit beiden Armen. #sprecher:erzaehler
+- Sie geht über das Glas, klein und rot in dem ganzen Weiß, dreht sich in der Mitte um und winkt mit beiden Armen. #sprecher:erzaehler #figur:juno:aus
 Du stehst da mit einem Brett im Rucksack, einem Reisebrett in der Jackentasche und einem Tablet unter dem Arm. #sprecher:erzaehler
 Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 -> END
@@ -364,7 +365,7 @@ Hol dir die Nadel im Club, dann kennt man dich. #sprecher:faehrmann #stimmung:na
 === werbetafel ===
 Auf der Werbetafel leuchtet ZERO in weißer Schrift auf blauem Grund: „No more mistakes.“ Nie wieder Fehler. #sprecher:erzaehler
 {abschiedGesehen or ambroseSchweigt(): -> END}
-{tabletNachtGesehen: Ambrose sieht lange hin. Er sagt nichts dazu. #sprecher:erzaehler|Nie wieder Fehler. Das ist ein großes Versprechen. #sprecher:ambrose #stimmung:nachdenklich}
+{tabletNachtGesehen: Ambrose sieht lange hin. Er sagt nichts dazu. #sprecher:erzaehler #geist:ambrose|Nie wieder Fehler. Das ist ein großes Versprechen. #sprecher:ambrose #stimmung:nachdenklich}
 -> END
 
 === netze ===
@@ -384,11 +385,11 @@ An der Fassade der alten Fischhalle hängen Netze zum Trocknen, steif vor Salz. 
 
 === eisenwaren ===
 {batterieErhalten:
-    Im Schaufenster des Eisenwarenladens liegen Schrauben, Taschenlampen und ein Schild: „Wir reparieren noch selbst.“ #sprecher:erzaehler
+    Walt sortiert weiter Schrauben in Gläser. Neben der Kasse steht ein Schild: „Wir reparieren noch selbst.“ #sprecher:erzaehler
     -> END
 }
-Der Eisenwarenladen riecht nach Öl und Holz. Hinter der Theke sortiert ein alter Mann Schrauben in Gläser. #sprecher:erzaehler
-„Was brauchst du? Bei mir gibt es noch Dinge, die man mit den Händen repariert.“ #sprecher:erzaehler
+Im Laden riecht es nach Öl und Holz. Hinter der Theke sortiert ein alter Mann Schrauben in Gläser und sieht auf. #sprecher:erzaehler
+„Walt, Eisenwaren. Was brauchst du? Bei mir gibt es noch Dinge, die man mit den Händen repariert.“ #sprecher:erzaehler
 + {leuchtfeuerAuftrag} [„Eine Batterie für das Leuchtfeuer auf der Pelikaninsel.“]
     -> eisenwaren_batterie
 + [„Ich schaue nur.“]
@@ -417,5 +418,5 @@ Er zieht unter der Theke eine schwere Bootsbatterie hervor. #sprecher:erzaehler
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dash_unterwegs ===
 Dash sitzt auf einer Bank weiter unten an der Straße, das Lieferrad angelehnt, und zählt sein Trinkgeld. #sprecher:erzaehler
-Schicht vorbei. Rosies Burritos schmecken auch nach Feierabend. #sprecher:dash #stimmung:lacht
+{tageszeit == "morgen":Gleich fängt die Schicht an. Erst noch ein Burrito von Rosie.|Schicht vorbei. Rosies Burritos schmecken auch nach Feierabend.} #sprecher:dash #stimmung:lacht
 -> END

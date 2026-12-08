@@ -4,7 +4,14 @@
  * pipeline/tests/test_abenteuer_winter.py: App und Pipeline färben Pixel für Pixel gleich.
  */
 import { describe, expect, it } from "vitest";
-import { fahlfarbe, faerbeDaten, jahreszeitDer, sorte } from "./jahreszeitfarben";
+import {
+  fahlfarbe,
+  faerbeDaten,
+  herbstgras,
+  herbstlaub,
+  jahreszeitDer,
+  sorte,
+} from "./jahreszeitfarben";
 import { kahl } from "./kahlbaum";
 import { dachende, dachschnee } from "./winter";
 
@@ -39,6 +46,34 @@ function pruefsumme(d: Uint8ClampedArray): number {
   }
   return summe;
 }
+
+describe("Herbst im Epilog (epilogHerbst)", () => {
+  it("Gras gilbt, Laub wird rot, orange, gelb, der Rand rotbraun", () => {
+    expect(herbstgras(106, 170, 72)).toEqual([114, 155, 75]);
+    expect(herbstgras(150, 110, 70)).toEqual([150, 110, 70]);
+    expect(herbstlaub(60, 120, 50)).toEqual([187, 84, 33]);
+    expect(herbstlaub(150, 210, 110)).toEqual([232, 180, 64]);
+    expect(herbstlaub(20, 50, 20)).toEqual([70, 22, 15]);
+    expect(herbstlaub(31, 97, 79)).toEqual([31, 97, 79]);
+    expect(herbstlaub(31, 97, 79, 0.5)).toEqual([151, 57, 30]);
+  });
+
+  it("Baum und Busch Pixel für Pixel wie die Pipeline, Nadelbaum bleibt", () => {
+    const baum = probebaum();
+    faerbeDaten("laubbaum", "herbst", baum, BREITE, HOEHE);
+    expect(pruefsumme(baum)).toBe(515226902);
+    const busch = probebaum();
+    faerbeDaten("busch", "herbst", busch, BREITE, HOEHE);
+    expect(pruefsumme(busch)).toBe(515554265);
+    const nadel = probebaum();
+    faerbeDaten("nadelbaum", "herbst", nadel, BREITE, HOEHE);
+    expect([...nadel]).toEqual([...probebaum()]);
+  });
+
+  it("die Karteneigenschaft herbst wird gelesen", () => {
+    expect(jahreszeitDer({ properties: [{ name: "jahreszeit", value: "herbst" }] })).toBe("herbst");
+  });
+});
 
 describe("Winter ohne Schnee", () => {
   it("Gras wird fahl, Erde bleibt", () => {

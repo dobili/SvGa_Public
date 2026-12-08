@@ -8,11 +8,13 @@
  * Nacht …), gilt vor der Uhr. Reihenfolge: Dialogvariable `toenung.<karte>` („keine“ hebt auf),
  * dann ein Licht aus orte.json, dann die Tönung der Szene, dann die Uhr. `licht: tag` in orte.json
  * heißt hier „kein besonderes Licht“: Dann gilt die Uhr. Erinnerungen (Ambroses Zeit) bleiben ohne
- * Uhr. Die Tönungsschicht blendet beim Wechsel weich über (toenungsschicht.ts).
+ * Uhr. Die Tönungsschicht blendet beim Wechsel weich über (toenungsschicht.ts). Im Winter
+ * (WINTERLICHT) dunkelt es früher (tageslicht.ts, lichtminute).
  * Rolle im Gesamtbild: gerufen beim Laden der Karte (useWeltladen.ts), bei Dialogwirkungen
  * (dialogwirkungen.ts) und beim Stundenwechsel (useSpieluhr.ts). Abhängigkeiten: toenung.ts,
  * regeln/spieluhr.ts.
  */
+import { erfuellt } from "../regeln/bedingung";
 import { spielminuteJetzt } from "../regeln/spieluhr";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tageslicht } from "./tageslicht";
@@ -40,6 +42,13 @@ export interface Toenungswelt {
 type Uhrstand = Pick<Abenteuerstand, "dialogvariablen" | "spieluhr">;
 
 /**
+ * Wann die Tage kurz sind: vom ersten Schnee (Kauf des Werks, Akt 2, kartenjahreszeit.ts) bis zum
+ * Sommer in Desert Springs („Es ist Sommer, und du bist fünfzehn“, Aufbruch zum Highway). Dazwischen
+ * liegen Januar in Ironwood und der Winter von Akt 3; im ganzen Land, auch im Süden.
+ */
+export const WINTERLICHT = "kaufGesehen und nicht highwayAufbruchGesehen";
+
+/**
  * Das Licht, das jetzt gilt (Reihenfolge im Dateikopf): Tönung mit Namen und Schleier.
  * Beispiel: Maple Falls außen ohne Szenentönung um 22 Uhr → „nacht“; um 17 Uhr → „nachmittag“
  * mit dem Licht der Viertelstunde; Bayou mit Nebel → „nebel“.
@@ -55,7 +64,7 @@ export function lichtJetzt(w: Toenungswelt, stand: Uhrstand): Licht {
   const ausKarte = ausOrten === undefined ? toenungAusKarte(w.karte) : null;
   if (ausKarte) return lichtAus(ausKarte);
   if (w.erinnerung) return lichtAus(null);
-  return tageslicht(spielminuteJetzt(stand), w.innen);
+  return tageslicht(spielminuteJetzt(stand), w.innen, erfuellt(WINTERLICHT, variablen));
 }
 
 /** Nur der Name der Tönung, die jetzt gilt (für Tests und Hülle). Beispiel: 22 Uhr → „nacht“. */

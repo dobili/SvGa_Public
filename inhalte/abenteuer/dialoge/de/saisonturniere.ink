@@ -72,7 +72,7 @@ Brett eins. Die Uhr läuft. #sprecher:turnierleiterin #stimmung:neutral
 === schnee_preis ===
 ~ schneeturnierJahr = saisonJahr
 Ins Protokoll: {schneeturnierPunkte} von 3. #sprecher:erzaehler
-Gewonnen! Hier ist dein Preis. Wer in der Kälte ruhig bleibt, bleibt es überall. #sprecher:turnierleiterin #stimmung:froh
+Gewonnen! Hier ist dein Preis: die Karte Kühler Kopf. Wer in der Kälte ruhig bleibt, bleibt es überall. #sprecher:turnierleiterin #stimmung:froh
 ~ gibKarte("kuehlerKopf")
 Im nächsten Winter gibt es wieder ein Schneeturnier. Ich zähle auf dich. #sprecher:turnierleiterin #stimmung:laechelt
 -> END
@@ -183,7 +183,7 @@ Brett eins. Die Uhr läuft. #sprecher:turnierleiterin #stimmung:neutral
 === strand_preis ===
 ~ strandturnierJahr = saisonJahr
 Ins Protokoll: {strandturnierPunkte} von 3. #sprecher:erzaehler
-Gewonnen! Hier ist dein Preis. Eine Auszeit, für die Partie, in der es zählt. #sprecher:turnierleiterin #stimmung:froh
+Gewonnen! Hier ist dein Preis: die Karte Auszeit, für die Partie, in der es zählt. #sprecher:turnierleiterin #stimmung:froh
 ~ gibKarte("auszeit")
 Im nächsten Sommer gibt es wieder ein Strandturnier. Ich zähle auf dich. #sprecher:turnierleiterin #stimmung:laechelt
 -> END

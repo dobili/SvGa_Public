@@ -59,6 +59,9 @@ AUSNAHMEN: dict[tuple[str, str], str] = {
     ("riverton-aussen", "rv5Reihenhaus"): "Reihenhaus: zwei gleiche Häuser Wand an Wand sind die Bauform",
     ("riverton-aussen-nachspiel", "rv5Brett"): "Nachspiel: fünf Tische mit Brett erzählen die Geschichte",
     ("summit-city-aussen", "sc7Seil"): "Seil der Seilbahn aus gleichen Stücken bis zum Bildrand (Reihenteil)",
+    ("summit-city-aussen", "ccSchachbrettKlein"): (
+        "Drachenfest: „zwanzig Bretter auf Bierbänken“ rund um den Brunnen (Text 096, Schlussrunde 8.12.2026)"
+    ),
 }
 
 

@@ -5,6 +5,9 @@
  * - `winter` (Norden und Berge): Schneekappen auf Bäumen und Büschen, Schnee auf Dächern (winter.ts).
  * - `winter_mild` (Süden): Laubbäume kahl (kahlbaum.ts), Büsche und Hecken gedämpft, Schilf und
  *   Strandgras fahl; Nadelbäume und Häuser bleiben.
+ * - `herbst` (Epilog in Maple Falls ab `epilogHerbst`, 8.12.2026): grünes Laub der Laubbäume nach
+ *   seiner Helligkeit dunkelrot, orange oder gelb, Büsche halb so stark, Schilf und Gras gilben leicht;
+ *   Nadelbäume, Häuser und Blumen bleiben, kein Schnee.
  * Den Hintergrund (Gras) färbt die Pipeline (pipeline/abenteuer/winter.py); dort steht dieselbe Regel
  * für die Möbel (faerbe, sorte, fahlfarbe). Änderungen gehören in beide.
  *
@@ -12,13 +15,13 @@
  * Möbel; die Jahreszeit kommt aus der Karteneigenschaft `jahreszeit` (kartenbau schreibt sie).
  */
 import type Phaser from "phaser";
-import { kahl } from "./kahlbaum";
+import { kahl, kronenmaske } from "./kahlbaum";
 import type { Teilchenart } from "./teilchen";
 import { toeneWasserDaten, wassertonDer } from "./wasserpalette";
 import { type Dachangabe, dachschnee, faerbeMoebelDaten, hls, laub, winterlaub } from "./winter";
 
 /** Die Jahreszeiten einer Karte (ohne Eigenschaft: wie die Bilder der Pakete). */
-export type Jahreszeit = "winter" | "winter_mild";
+export type Jahreszeit = "winter" | "winter_mild" | "herbst";
 
 /** Wie ein Möbel umgefärbt wird. */
 export type Sorte = "laubbaum" | "nadelbaum" | "busch" | "pflanze" | "haus" | "sonst";
@@ -48,6 +51,84 @@ export function fahlfarbe(r: number, g: number, b: number): readonly [number, nu
     return Math.round(c * (1 - FAHL_ANTEIL) + (grau * f + d) * FAHL_ANTEIL);
   };
   return [misch(r, 0), misch(g, 1), misch(b, 2)];
+}
+
+const HERBST_GRAS_ANTEIL = 0.3;
+const HERBST_ROT = [128, 40, 28] as const;
+const HERBST_ORANGE = [206, 98, 34] as const;
+const HERBST_GELB = [232, 180, 64] as const;
+const HERBST_DUNKEL = 0.2;
+const HERBST_SPANNE = 0.35;
+const HERBST_RAND = [70, 22, 15] as const;
+const HERBST_BUSCH_ANTEIL = 0.5;
+/** In der Krone zählt auch Blaugrün (Schattenseite der LimeZu-Bäume) als Laub. */
+const HERBST_KRONE_BIS = 0.5;
+const RAND_HELLIGKEIT = 0.22;
+const HALB = 0.5;
+
+function gruen(r: number, g: number, b: number, bis: number = GRUEN[1]): boolean {
+  const [h, , s] = hls(r, g, b);
+  return h > GRUEN[0] && h < bis && s > GRUEN_SAETTIGUNG;
+}
+
+/**
+ * Herbst: Grün gilbt leicht (30 % zum Stroh wie `fahlfarbe`), alles andere bleibt; wie herbstgras in
+ * herbst.py. Beispiel: Gras (106, 170, 72) → (114, 155, 75).
+ */
+export function herbstgras(r: number, g: number, b: number): readonly [number, number, number] {
+  if (!gruen(r, g, b)) return [r, g, b];
+  const grau = (r + g + b) / 3;
+  const misch = (c: number, k: 0 | 1 | 2) => {
+    const [f, d] = FAHL_STROH[k];
+    return Math.round(c * (1 - HERBST_GRAS_ANTEIL) + (grau * f + d) * HERBST_GRAS_ANTEIL);
+  };
+  return [misch(r, 0), misch(g, 1), misch(b, 2)];
+}
+
+/**
+ * Herbstlaub: grünes Laub wird nach seiner Helligkeit dunkelrot, orange oder gelb; der dunkle
+ * Kronenrand wird tiefes Rotbraun. Wie herbstlaub in herbst.py. Beispiel: (60, 120, 50) → (187, 84, 33).
+ */
+export function herbstlaub(
+  r: number,
+  g: number,
+  b: number,
+  grenze: number = GRUEN[1],
+): readonly [number, number, number] {
+  if (!gruen(r, g, b, grenze)) return [r, g, b];
+  const hell = hls(r, g, b)[1];
+  if (hell < RAND_HELLIGKEIT) return HERBST_RAND;
+  const t = Math.min(1, Math.max(0, (hell - HERBST_DUNKEL) / HERBST_SPANNE));
+  const [von, bis, anteil] =
+    t < HALB ? [HERBST_ROT, HERBST_ORANGE, t * 2] : [HERBST_ORANGE, HERBST_GELB, t * 2 - 1];
+  return [0, 1, 2].map((k) => {
+    const a = von[k] ?? 0;
+    return Math.round(a + ((bis[k] ?? 0) - a) * anteil);
+  }) as unknown as readonly [number, number, number];
+}
+
+/** Büsche und Hecken im Herbst: halb zum Herbstlaub (wie herbstbusch in herbst.py). */
+export function herbstbusch(r: number, g: number, b: number): readonly [number, number, number] {
+  const ziel = herbstlaub(r, g, b);
+  return [r, g, b].map((c, k) =>
+    Math.round(c + ((ziel[k] ?? c) - c) * HERBST_BUSCH_ANTEIL),
+  ) as unknown as readonly [number, number, number];
+}
+
+/**
+ * Laubbaum im Herbst: die Krone wird bunt, der Schatten am Boden gilbt nur wie das Gras; ohne
+ * erkennbare Krone wird alles Grün bunt. Wie herbstbaum in herbst.py.
+ */
+function herbstbaum(d: Uint8ClampedArray, breite: number, hoehe: number): void {
+  const maske = kronenmaske(d, breite, hoehe);
+  for (let i = 0; i < d.length; i += KANAELE) {
+    if ((d[i + 3] ?? 0) === 0) continue;
+    const [r, g, b] = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
+    const krone = !maske || maske[i / KANAELE];
+    [d[i], d[i + 1], d[i + 2]] = krone
+      ? herbstlaub(r, g, b, HERBST_KRONE_BIS)
+      : herbstgras(r, g, b);
+  }
 }
 
 /** Die Sorte nach Katalogart und Name. Beispiel: („pw7Tanne“, baum) → nadelbaum. */
@@ -89,6 +170,12 @@ export function faerbeDaten(
     else faerbeMoebelDaten(d, breite, hoehe);
     return;
   }
+  if (zeit === "herbst") {
+    if (sorte_ === "laubbaum") herbstbaum(d, breite, hoehe);
+    else if (sorte_ === "busch") jedesPixel(d, herbstbusch);
+    else if (sorte_ === "pflanze") jedesPixel(d, herbstgras);
+    return;
+  }
   if (sorte_ === "laubbaum") {
     kahl(d, breite, hoehe, hell);
     jedesPixel(d, fahlfarbe);
@@ -104,7 +191,7 @@ export function jahreszeitDer(karte: object): Jahreszeit | null {
   const eigenschaften = (karte as { properties?: readonly { name?: string; value?: unknown }[] })
     .properties;
   const wert = (eigenschaften ?? []).find((e) => e.name === "jahreszeit")?.value;
-  return wert === "winter" || wert === "winter_mild" ? wert : null;
+  return wert === "winter" || wert === "winter_mild" || wert === "herbst" ? wert : null;
 }
 
 /** Ein Möbel auf einer Textur: Rahmen (x, y, Breite, Höhe; null = ganzes Bild) und Sorte. */

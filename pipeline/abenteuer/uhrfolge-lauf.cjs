@@ -53,6 +53,8 @@ const PHASEN = [
 ];
 /** Nachlauf nach dem Ziel einer Phase wie NACHLAUF_STUNDEN in regeln/spieluhr.ts. */
 const NACHLAUF_STUNDEN = 3;
+/** Abend und Nacht reichen bis vor diese Stunde (DUNKEL_BIS in regeln/spieluhr.ts). */
+const DUNKEL_BIS = 5;
 /** So viele Erzählzeilen vor dem `#uhr` dürfen den neuen Tag erzählen. */
 const ERZAEHLT_VORHER = 3;
 /** Wendungen, die einen neuen Tag oder eine Nacht dazwischen erzählen. */
@@ -95,7 +97,7 @@ function phase(stunde) {
  * Die Uhr nach `#uhr:<angabe>` wie uhrNachAngabe in regeln/spieluhr.ts: die nächste solche Zeit,
  * unverändert in derselben Stunde (Zahl) oder Phase (Name) oder kurz nach dem Ziel eines Namens
  * (NACHLAUF_STUNDEN). Eingabe und Ausgabe in Spielminuten.
- * Beispiel: 23 Uhr (Tag 1), „abend“ → 19 Uhr an Tag 2; 22 Uhr, „abend“ → bleibt; 11 Uhr (Tag 1),
+ * Beispiel: 23 Uhr (Tag 1), „abend“ → bleibt (DUNKEL_BIS); 6 Uhr, „abend“ → 19 Uhr; 22 Uhr, „abend“ → bleibt; 11 Uhr (Tag 1),
  * „tag+9“ → 12 Uhr an Tag 10.
  */
 function uhrNach(minute, angabe) {
@@ -112,7 +114,10 @@ function uhrNach(minute, angabe) {
   const ziel = zahl ?? ZIELE[angabe];
   if (ziel === undefined || ziel >= STUNDEN_JE_TAG) return minute;
   const danach = (stunde - ziel + STUNDEN_JE_TAG) % STUNDEN_JE_TAG;
-  const bleibt = zahl !== null ? stunde === ziel : phase(stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN;
+  // Abend und Nacht bis vor DUNKEL_BIS wie in regeln/spieluhr.ts (Spieltest 8.12.2026 abends).
+  const dunkel = zahl === null && ziel >= ZIELE.abend && (stunde >= ziel || stunde < DUNKEL_BIS);
+  const bleibt =
+    zahl !== null ? stunde === ziel : phase(stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN || dunkel;
   if (bleibt) return minute;
   const tagbeginn = minute - (minute % MINUTEN_JE_TAG);
   const heute = tagbeginn + ziel * MINUTEN_JE_STUNDE;

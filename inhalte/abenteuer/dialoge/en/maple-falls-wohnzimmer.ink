@@ -263,8 +263,8 @@ You put the photo on the kitchen table. Where the note used to lie. #sprecher:er
 Mom has just come home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15
 Then she sees it. #sprecher:erzaehler
 * [“I found this.”]
-- She sits down. Not on the chair she's standing at. #sprecher:erzaehler
-On the next one, as if the way were too far. #sprecher:erzaehler #pause:2
+- She feels for something to hold on to. #sprecher:erzaehler
+The nearest chair is too far away. She stays standing. #sprecher:erzaehler #pause:2
 {held}. You were in Ironwood, at Grandma Ruth's. #sprecher:mutter #stimmung:verschlossen
 * [“And at Big Joe's. He says hi.”]
 - And that he's sorry. You say that too. #sprecher:erzaehler
@@ -293,7 +293,7 @@ You. It worked out. #sprecher:mutter #stimmung:nachdenklich
 - Two. It was two. #sprecher:mutter #stimmung:lachtOhneSpott
 I gave myself such a fright. #sprecher:mutter #stimmung:lachtOhneSpott
 You lay the blue notebook next to the photo, open at the last page. Mom looks at the empty space. #sprecher:erzaehler #bild:blaues_heft
-She gets up, goes to the window and pushes her hands into the sleeves of her cardigan. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
+She goes to the window and pushes her hands into the sleeves of her cardigan. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
 All right. One game. #sprecher:mutter #stimmung:denktNach
 In Ironwood. I want to see the room. #sprecher:mutter #stimmung:laechelt
 And if I win, you empty the dishwasher. #sprecher:mutter #stimmung:laechelt

@@ -6,6 +6,7 @@ import { wendeWirkungenAn } from "../regeln/quests";
 import { leererAbenteuerstand } from "../regeln/spielstand";
 import {
   deckwahlsteckbrief,
+  eroeffnungsname,
   freigeschalteteZeilen,
   gegnerakten,
   lupenzeilen,
@@ -20,6 +21,16 @@ describe("Steckbrief", () => {
       for (const z of g.steckbrief) {
         const text = steckbriefzeile(z);
         expect(text, `${g.kennung} ${z.wert}`).not.toMatch(/^steckbrief\.|\{/);
+      }
+    }
+  });
+
+  it("nennt jede Eröffnung des Steckbriefs deutsch, nicht mit dem Lichess-Namen", () => {
+    expect(eroeffnungsname("praxis:French Defense")).toBe("Französische Verteidigung");
+    for (const g of GEGNER) {
+      for (const z of g.steckbrief) {
+        if (z.art !== "eroeffnung" || !z.wert.startsWith("praxis:")) continue;
+        expect(eroeffnungsname(z.wert), `${g.kennung} ${z.wert}`).not.toBe(z.wert.slice(7));
       }
     }
   });

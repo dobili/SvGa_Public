@@ -28,3 +28,10 @@ auf den ein Möbel zeigt, ist dabei.
 
 **Beim Autor:** nach dem nächsten Bau von beta im Dashboard nachsehen (Rückfrage in
 AUFGABEN_AUTOR Teil 2).
+
+## C Feinschliff
+
+- **Eröffnungsnamen in der Lupe (erledigt):** Die Lupe vor der Partie zeigte die englischen
+  Lichess-Namen („Eröffnung: French Defense“). Jetzt deutsche Namen über die Spieltexte
+  (`steckbrief.eroeffnungsname.*`, englisch weiter die Lichess-Namen), Test: jede Eröffnung aller
+  Gegner hat einen deutschen Namen.

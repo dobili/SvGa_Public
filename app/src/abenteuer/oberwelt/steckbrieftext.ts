@@ -20,6 +20,20 @@ export const LUPENZEILEN = 2;
 const PRAXIS = "praxis:";
 
 /**
+ * Name einer Eröffnung des Steckbriefs in der Sprache des Spiels (Schlussrunde 8.12.2026: die Lupe
+ * zeigte die englischen Lichess-Namen). Warum eigene Texte statt der Eröffnungsbänder der App:
+ * Die Lupe zeigt vor der Partie, die Bänder laden erst mit dem Praxisbuch.
+ * Eingabe: Wert aus gegner.json, etwa „praxis:French Defense“ oder „Italienisch“.
+ * Ausgabe: „Französische Verteidigung“ (englisch „French Defense“); ohne Text der Wert selbst.
+ */
+export function eroeffnungsname(wert: string): string {
+  const name = wert.replace(PRAXIS, "");
+  const schluessel = `steckbrief.eroeffnungsname.${name.toLowerCase().replace(/[^a-z]/g, "")}`;
+  const text = tSpiel(schluessel);
+  return text === schluessel ? name : text;
+}
+
+/**
  * Eine Zeile als Satz. Beispiel: { art: „fehlerart“, wert: „figurHaengen“ } → „Schwäche: eine
  * Figur hängen lassen (W1)“; { art: „stil“, wert: „angreifer“ } → „Stil: Angreifer“.
  */
@@ -40,7 +54,7 @@ export function steckbriefzeile(zeile: Gegnerdaten["steckbrief"][number]): strin
     case "fleck":
       return tSpiel(`steckbrief.fleck.${zeile.wert}`);
     case "eroeffnung":
-      return tSpiel("steckbrief.eroeffnung", { text: zeile.wert.replace(PRAXIS, "") });
+      return tSpiel("steckbrief.eroeffnung", { text: eroeffnungsname(zeile.wert) });
     case "text":
       // Freier Satz (Mrs. Okafor: Lagos); der Wert ist ein Textschlüssel der Spieltexte.
       return tSpiel(zeile.wert);

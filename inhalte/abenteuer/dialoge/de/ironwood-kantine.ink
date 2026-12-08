@@ -110,7 +110,7 @@ VAR amplatz = true
 {angesprochen:Vom Pokalregal kommt ein Mann herüber wie aus demselben Stück wie der Ofen. Er stellt ein Schachbrett aus Stahl vor dir ab.|Am Ende des Raums, unter dem Pokalregal, steht ein Mann wie aus demselben Stück wie der Ofen, über ein Schachbrett aus Stahl gebeugt.} #sprecher:erzaehler
 Er setzt eine Figur hin, als wäre sie aus Glas. #sprecher:erzaehler #gehe:priya>bigJoe
 Eine Fesselung ist wie ein Kranhaken, Priya. Was dranhängt, kann nicht weg. #sprecher:bigJoe #stimmung:laechelt #brett:fesselung
-Ein Spieß ist eine Fesselung von hinten. Statik. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
+Ein Spieß ist die umgekehrte Fesselung: vorn das Wertvollere, dahinter das andere. Statik. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
 Statik! #sprecher:bigJoe #stimmung:lacht
 Er lacht, dass die Tassen klirren. Dann sieht er dich und hört auf. #sprecher:erzaehler
 Er richtet sich auf. Es dauert, bis er oben ist. #sprecher:erzaehler
@@ -551,7 +551,7 @@ Fesselungen. Willst du? #sprecher:hank #stimmung:laechelt
     -> END
 - not reihePriyaBestanden: -> priya_reihe
 - else:
-    {~Ein Spieß ist eine Fesselung von hinten. Statik!|Erst das Wertvolle angreifen, dann das dahinter nehmen. Ingenieurwesen.|Die Brücke über den Kanal ist alt, aber gut gerechnet. Wer die wohl gebaut hat?} #sprecher:priya #stimmung:laechelt
+    {~Beim Spieß steht das Wertvollere vorn. Es muss weg, und das dahinter fällt. Statik!|Erst das Wertvolle angreifen, dann das dahinter nehmen. Ingenieurwesen.|Die Brücke über den Kanal ist alt, aber gut gerechnet. Wer die wohl gebaut hat?} #sprecher:priya #stimmung:laechelt
     -> END
 }
 

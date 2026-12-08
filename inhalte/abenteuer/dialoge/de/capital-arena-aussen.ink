@@ -251,7 +251,9 @@ Das obere ist aufgeschlagen, bei der Seite mit dem Glitzerrahmen. #sprecher:erza
 Sie hält dir den Stift hin. Du überlegst lange. #sprecher:erzaehler
 Dann schreibst du, in deiner eigenen Schrift: Er ist angekommen. #sprecher:erzaehler #pause:2
 ~ zeigeAbspann()
-~ reise("mapleFalls.dachboden", "treppe")
+// Nachspiel S5 (8.12.2026, Bündel A): Nach dem Abspann ins Zimmer, wo das Brett den Epilog beginnt
+// (Zielhinweis mapleFalls.epilog); vorher landete der Held auf dem Dachboden, wo Lily schon wartete.
+~ reise("mapleFalls.zimmer", "start")
 -> END
 
 // ---------------------------------------------------------------- Ansehen (Runde 6)

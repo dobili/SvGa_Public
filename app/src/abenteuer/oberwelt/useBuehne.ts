@@ -208,6 +208,18 @@ export function useBuehne(k: Oberweltkern): Buehne {
       gehe(tags);
       begleite(tags);
       stelleUhr(tags.uhr);
+      // Licht folgt der neuen Uhr gleich, nicht erst am Ende des Gesprächs (Spieltest Akt 2,
+      // 8.12.2026 abends, Bündel I: nach dem Sprung auf 9 Uhr war die Haltestelle noch dunkel).
+      const welt = k.weltRef.current;
+      const stand = k.standRef.current;
+      if (
+        tags.uhr !== undefined &&
+        anweisung.licht === undefined &&
+        uhrGeaendert.current &&
+        welt &&
+        stand
+      )
+        k.zeigeToenung(lichtJetzt(welt, stand));
     },
     ende: () => {
       const szene = szeneAus(k.spiel);

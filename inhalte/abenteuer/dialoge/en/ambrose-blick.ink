@@ -1172,7 +1172,7 @@ Now you can find the tavern even at midnight. Whether that's progress, the innke
 
 === blick_riverton_aussen_handyladen ===
 {ambroseFehlt(): -> END}
-A whole shop full of pocket mirrors with voices. And people stand in front of them the way we used to stand at the jeweler's. #sprecher:ambrose #stimmung:ueberrascht
+A whole shop full of pocket mirrors with voices. That's how we used to stand at the jeweler's. #sprecher:ambrose #stimmung:ueberrascht
 * [Everyone has one. #gedanke]
     Everyone carries half the world in their pocket and checks the weather in it. I had a window for that. #sprecher:ambrose #stimmung:lacht
 * [You can play chess on it too. #gedanke]
@@ -1423,7 +1423,7 @@ An iron draft horse. It eats no oats and shies at nothing. #sprecher:ambrose #st
 
 === blick_riverton_aussen_zebrastreifen ===
 {ambroseFehlt(): -> END}
-White stripes on the road, and the wagons stop in front of them. Who taught them that? #sprecher:ambrose #stimmung:ueberrascht
+White stripes across the road, like a carpet for people on foot. Who thought of that? #sprecher:ambrose #stimmung:ueberrascht
 * [That's a crosswalk. #gedanke]
     Striped like a zebra, you say? I see it. You have more humor than I thought. #sprecher:ambrose #stimmung:lacht
 * [Whoever's on foot goes first. #gedanke]

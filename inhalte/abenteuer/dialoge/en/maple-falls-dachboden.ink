@@ -27,6 +27,9 @@ VAR mentorzugFreiGespielt = false
 VAR epilogGesehen = false
 // Der Held geht im Epilog auf den Dachboden; dessen Eingang spielt epilog_oben (orte.json).
 VAR epilogHinauf = false
+// Herbst nach „Ein Jahr später“ (Hauptchat 8.12.2026): schaltet die Jahreszeit „herbst“ für Maple Falls
+// (orte.json jahreszeit_zustaende, kartenjahreszeit.ts); bleibt gesetzt.
+VAR epilogHerbst = false
 VAR abschiedGesehen = false
 // Durchlauf der Geschichte (1, ab „Neues Spiel+“ 2 und mehr; regeln/durchlauf.ts).
 VAR durchlauf = 1
@@ -501,7 +504,8 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 // epilogGesehen erst am Ende (epilog_lily): Wer den Epilog abbricht, kann ihn noch einmal beginnen.
 // Szenenbilder (Wunsch des Autors 30.11.2026): Die Montage zeigt je Abschnitt ihren Ort (Birch Lane
 // im Herbst, die Veranda, der Keller in Silicon Bay) statt des stehenden Zimmers; endet mit dem Dialog.
-In autumn the maples on Birch Lane turn red again. At the edges first. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst
+~ epilogHerbst = true
+In autumn the maples on Birch Lane turn red again. At the edges first. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst #uhr:15+1
 You can still hear the waterfall. #sprecher:erzaehler
 On her porch, Mrs. Calloway loses to an eight-year-old every afternoon. In Room Twelve, Carla teaches the new kids to count. #sprecher:erzaehler #szenenbild:epilogVeranda
 In a basement in Silicon Bay, a woman teaches eight children beside a space heater. #sprecher:erzaehler #szenenbild:epilogKeller

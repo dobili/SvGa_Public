@@ -32,6 +32,11 @@
             "knoten": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$"
+            },
+            "variable": {
+              "description": "Dialogvariable, die den Schritt auch erfüllt, wenn sie wahr ist (etwa ein späterer Knoten, der den Knoten übersprang)",
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9]*$"
             }
           }
         },

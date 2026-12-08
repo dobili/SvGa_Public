@@ -251,7 +251,9 @@ The top one is open, at the page with the glitter border. #sprecher:erzaehler
 She holds out the pen. You think for a long time. #sprecher:erzaehler
 Then you write, in your own handwriting: He has arrived. #sprecher:erzaehler #pause:2
 ~ zeigeAbspann()
-~ reise("mapleFalls.dachboden", "treppe")
+// Nachspiel S5 (8.12.2026, Bündel A): Nach dem Abspann ins Zimmer, wo das Brett den Epilog beginnt
+// (Zielhinweis mapleFalls.epilog); vorher landete der Held auf dem Dachboden, wo Lily schon wartete.
+~ reise("mapleFalls.zimmer", "start")
 -> END
 
 // ---------------------------------------------------------------- Ansehen (Runde 6)

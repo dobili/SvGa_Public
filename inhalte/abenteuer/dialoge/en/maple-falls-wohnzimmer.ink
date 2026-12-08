@@ -260,7 +260,7 @@ Don't lose the board. #sprecher:mutter #stimmung:froh
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
 You put the photo on the kitchen table. Where the note used to lie. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-Mom has just come home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15
+The next afternoon Mom comes home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15+1
 Then she sees it. #sprecher:erzaehler
 * [“Grandma Ruth gave me this.”]
 - She feels for something to hold on to. #sprecher:erzaehler
@@ -557,7 +557,7 @@ A postcard from Ironwood, with an old railroad station on it. Mr. Teague. You've
 ~ briefHectorGelesen = true
 At the very bottom, a placemat from the diner, folded. On the back, in ballpoint: “Chess night at the diner. We need everyone. You especially. – Hector” #sprecher:erzaehler
 Hector. He's worried about the lease, everybody here says so. #sprecher:mutter #stimmung:nachdenklich
-When it's time, let me know. I'll play too, I've been practicing. #sprecher:mutter #stimmung:lacht
+I'm on the late shift all week. Tell me afterwards who paid the most. #sprecher:mutter #stimmung:lacht
 -> post_brief_tamsin
 
 === post_brief_hector_bekannt ===
@@ -594,9 +594,20 @@ A postcard from Theo in Silicon Bay, with a table on the back. You've already be
 
 === post_rest ===
 The rest is junk mail. #sprecher:erzaehler
+// Nachspiel S5 (8.12.2026, Bündel C): Nach dem Epilog war Lily eben auf dem Dachboden; dann
+// klingelt sie nicht mehr „dringend“, sondern kommt wieder.
+{epilogGesehen: -> post_rest_lily_war_da}
 Oh, and Lily from next door rang the bell twice. She wouldn't say why. Just that it's urgent. #sprecher:mutter #stimmung:laechelt
 * [“I'll go over right away.”]
     She's probably drawing on the sidewalk in front of the house again. #sprecher:mutter #stimmung:laechelt
+* [Put the letters in your pocket]
+    You put the letters in your pocket. You put {rivale}'s card on top. #sprecher:erzaehler
+- -> END
+
+=== post_rest_lily_war_da ===
+And Lily wants to know if there's chess again tomorrow. She has already pushed her chair to the window. #sprecher:mutter #stimmung:laechelt
+* [“Tomorrow again.”]
+    Then I'll tell her. #sprecher:mutter #stimmung:laechelt
 * [Put the letters in your pocket]
     You put the letters in your pocket. You put {rivale}'s card on top. #sprecher:erzaehler
 - -> END

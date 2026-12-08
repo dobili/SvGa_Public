@@ -110,7 +110,7 @@ VAR amplatz = true
 {angesprochen:From the trophy shelf comes a man who looks cast from the same iron as the stove. He sets a steel chessboard down in front of you.|At the end of the room, under the trophy shelf, stands a man who looks cast from the same iron as the stove, bent over a steel chessboard.} #sprecher:erzaehler
 He sets a piece down as if it were made of glass. #sprecher:erzaehler #gehe:priya>bigJoe
 A pin is like a crane hook, Priya. Whatever hangs on it can't get away. #sprecher:bigJoe #stimmung:laechelt #brett:fesselung
-A skewer is a pin from behind. Statics. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
+A skewer is a pin turned around: the more valuable piece in front, the other one behind it. Statics. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
 Statics! #sprecher:bigJoe #stimmung:lacht
 He laughs so hard the cups rattle. Then he sees you and stops. #sprecher:erzaehler
 He straightens up. It takes a while for him to get all the way up. #sprecher:erzaehler
@@ -551,7 +551,7 @@ Pins. Want some? #sprecher:hank #stimmung:laechelt
     -> END
 - not reihePriyaBestanden: -> priya_reihe
 - else:
-    {~A skewer is a pin from behind. Statics!|Attack the valuable piece first, then take the one behind it. Engineering.|The bridge over the canal is old, but well calculated. I wonder who built it?} #sprecher:priya #stimmung:laechelt
+    {~In a skewer the more valuable piece stands in front. It has to move, and the one behind it falls. Statics!|Attack the valuable piece first, then take the one behind it. Engineering.|The bridge over the canal is old, but well calculated. I wonder who built it?} #sprecher:priya #stimmung:laechelt
     -> END
 }
 

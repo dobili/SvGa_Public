@@ -106,6 +106,65 @@ statt „Ich hab das gefunden.“ (Oma Ruth hatte das Foto mitgegeben).
 | Ambrose „im Bett“ (r155c) | Stelle nicht gefunden; Akt nicht genannt |
 | Plattformtür, Glasbrücke, Diner-Anreise, Bläserin (r155c) | Akt 3 und 4, nicht in diesem Auftrag |
 
+## Nachtrag 8.12.2026 abends (Bündel Akt 1 B bis M, Akt 2 A bis H, Bildhelfer)
+
+Erledigt:
+
+- **Ansprechvorrang (Akt 1 K):** Steht eine Figur vor dem Helden und unter ihm nur ein Auslöser ohne
+  Durchgang (Plakat vor Coach Cedar), spricht der Knopf die Figur an. Allgemein gelöst in
+  `ausloeserebene.ts` (Figur vor Statist vor Auslöser je Feld), mit Test. Türen und Durchgänge
+  unter dem Helden behalten Vorrang.
+- **Uhr bei Dunkelheit (Akt 1 C, Akt 2 C):** `#uhr:abend` oder `#uhr:nacht` springt nicht mehr auf den
+  nächsten Abend, wenn es schon dunkel ist (bis 5 Uhr früh, `DUNKEL_BIS`), in App und Simulation.
+  Springt die Uhr in einem Gespräch, folgt jetzt auch das Licht (`useBuehne.ts`).
+- **Niederlage nach Länge (Akt 1 M):** Coach Cedar, Ambrose und Okafor reagieren nach weniger als 15
+  Zügen anders („Das ging schnell“) als nach einer langen Partie.
+- **Wiederholte Sätze (Akt 2 G):** Vier weitere leichte Fassungen von Ambrose nach Herausforderer-
+  Partien (alle elf Dateien, DE und EN); Clara, Wolff, Jo mit neuen Sätzen.
+- **Sommerwörter im Schnee (Akt 2 A, Szenen 138 und 145):** `jahreszeit_wetter` prüft jetzt auch
+  Libellen, Grillen, Blüten, Baden und Laub an Orten mit Schnee; Libellen, Dales Beet und Albescus
+  Laub haben eine Fassung je Wetter. 0 Befunde.
+- **Priyas Spieß (Akt 2 F):** Erklärung neu (der wertvollere Stein steht vorn und muss weichen).
+- **Calloway auf der Parkbank (Akt 1):** allein, ohne Owen.
+- **Laden in Riverton doppelt (Bildhelfer):** Der Auslöser am Handyladen nennt nur noch das
+  Schaufenster; Ambroses Blickpunkt behauptet keine Leute davor mehr.
+- **Dimes Mütze (Bildhelfer):** Er trägt sie im Text auf dem Kopf, wie im Bild.
+- **Zebrastreifen (Szene 030):** Ambrose spricht nicht mehr von haltenden Wagen (es fährt keiner).
+- **Epilog blieb offen (Nachspiel S5, Vorrang):** Nach dem Abspann stand Lily schon auf dem Dachboden
+  (`abschiedGesehen und nicht epilogGesehen`); ihr Gespräch spielte `epilog_lily` ohne die
+  Herbst-Montage, und `mapleFalls.epilog` wartete für immer auf den Knoten `epilog`. Lily steht
+  jetzt erst nach der Montage oben (`epilogHinauf und nicht epilogGesehen`). Dazu allgemein: Ein
+  Dialogschritt in quests.json kann eine `variable` nennen, die ihn auch erfüllt (Schema, App,
+  Simulation, Test); der Epilogschritt nennt `epilogGesehen`, so holen auch alte Stände ihn nach.
+- **Nachspiel (Bündel B, C, E):** Nach dem Abspann kommt der Held im Zimmer an (nicht mehr auf dem
+  Dachboden); die Montage stellt die Uhr auf den Nachmittag des nächsten Tages (`#uhr:15+1`).
+  Auslöser bekommen `tageszeit` nach der Uhr jetzt statt nach dem Aufbau der Karte
+  (`useAusloeser.ts`; Bus „golden vom Abendlicht“ um 22 Uhr). Carla räumt nachts im Clubraum
+  auf, statt für Kinder aufzubauen, „die gleich kommen“. Mama sagt nach dem Epilog nicht mehr, dass
+  Lily dringend geklingelt hat. Hector ruft niemanden an, der nicht kommt; „doppelt gezahlt“
+  widerspricht dem Zettel nicht mehr; „Die Bank ist leer“ neben Abernathy ist weg. Delgado sagt im
+  Diner etwas anderes als im Park; Wolff erinnert sich nach dem Abschied an die Meisterschaft, und
+  das Koffer-Brett kommt nicht ein zweites Mal.
+- **Nachspiel, zweite Runde (Hauptchat 8.12.2026):** `epilogHerbst` wird am Anfang der Montage gesetzt
+  (für die Jahreszeit „herbst“ von S3); Kamera schwenkt auf Calloway, wenn sie spricht (017), und
+  auf Carla nachts; Mama verspricht nicht mehr, beim Schachabend mitzuspielen (Spätschicht). Owen
+  auf der Parkbank war schon behoben (Calloway sitzt allein).
+- **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
+  stillen Tagessprungs.
+
+Offen, mit Grund:
+
+| Fund | Grund |
+| --- | --- |
+| Hank und Priya tragen das Stahlbrett (Bildhelfer) | Figurenhandlung steht schon (`#gehe` beider in der Kaufszene); ein getragenes Brett ist ein Bildwunsch |
+| Wiederholte Sätze ab dem dritten Sieg (Akt 2 G, zweiter Teil) | Mehr Fassungen geschrieben; eine Sperre gegen Wiederholung über Partien hinweg bräuchte eine neue Variable je Gegner, nach dem Spieltest |
+| Herbst nach „Ein Jahr später“ (Bündel B) | Es gibt keine Jahreszeit „herbst“ (nur winter, winter_mild); neue Hintergründe für Maple Falls sind Bildarbeit, an S3 |
+| Text gegen Bild im Nachspiel (Bündel D) | Liste an S3 (Dachboden mit Brett, Schaukelstuhl, Geigenkasten; Bus; Owen und Calloway; volles Diner; Kinder bei Carla; Wasserfall vom Steg) |
+| Held Gesicht an Gesicht mit Hector (041 bis 049) | Ansprechen von der Seite stellt den Helden auf das Nachbarfeld; die Köpfe überlappen durch die Bildbreite, keine Logik im Text; Empfehlung: Ansprechfeld unterhalb bevorzugen, nach dem Spieltest |
+| Held auf der Tischplatte im Diner (051) | Kein Ankunftsfeld (die Ankunft liegt in beiden Fassungen auf 5,11, freier Boden); er stand zum Ansprechen von Delgado in der Nische auf 13,4, also eine Kollisionslücke am Nischentisch, an S3 (Bauteile) |
+| Wasserfall vom Steg nicht zu sehen (029) | Das Schwenkziel `mf12WasserfallBand` liegt am oberen Kartenrand (30,1), das Bild ragt fast ganz hinaus; Kartenbild, an S3 |
+| Flussweg-Gegnerin ohne Aktion | Kein Auslöser in der Nähe, also nicht der Ansprechvorrang; Ursache noch nicht gefunden |
+
 ## Bildwünsche (an den Bild-Helfer)
 
 - Drohne über dem Kanal an der Brücke (203 bis 213).

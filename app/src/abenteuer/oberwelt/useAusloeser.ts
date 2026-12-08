@@ -18,6 +18,7 @@ import { herausfordererVariablen } from "../regeln/herausforderer";
 import { ansprechenAmTag, tagDesGeraets } from "../regeln/tagesgegner";
 import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import { buchraetselVariablen } from "../regeln/buchraetsel";
+import { stundeJetzt } from "../regeln/spieluhr";
 import { ankunftNachher } from "./eingang";
 import { tSpiel } from "../texte/texte";
 import { szeneAus, type Oberweltkern } from "./kern";
@@ -134,8 +135,11 @@ export function useAusloeser(
     const welt = k.weltRef.current;
     const a = welt ? ausloeserFuer(welt.ort, welt.kennung, name) : undefined;
     if (!welt || !a?.dialog) return;
-    // Ein Auslöser ist keine Figur am falschen Platz: Ortsvariablen wie in der Szene.
-    setzeVariablen({ [ANGESPROCHEN]: vonSelbst, ...ortsvariablen(undefined, welt.stunde) });
+    // Ein Auslöser ist keine Figur am falschen Platz: Ortsvariablen wie in der Szene. Die Tageszeit
+    // nach der Uhr jetzt, nicht nach dem Aufbau der Karte (Nachspiel S5, 8.12.2026: Bus „golden vom
+    // Abendlicht“ um 22 Uhr, weil die Karte um 19 Uhr aufgebaut war).
+    const stunde = k.standRef.current ? stundeJetzt(k.standRef.current) : welt.stunde;
+    setzeVariablen({ [ANGESPROCHEN]: vonSelbst, ...ortsvariablen(undefined, stunde) });
     dialoge.oeffneDialog(a.dialog);
   };
 

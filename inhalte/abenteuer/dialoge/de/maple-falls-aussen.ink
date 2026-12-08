@@ -357,7 +357,7 @@ Sie sagt „hat“. Nicht mehr „spielt“. #sprecher:erzaehler #pause
 // es von Owen. Endet warm.
 === calloway_d ===
 Zwischen den beiden Stühlen steht ein kleiner Tisch, darauf ein Schachbrett. Owen, der Junge von gegenüber, erklärt. #sprecher:erzaehler
-Mrs. Calloway runzelt die Stirn. #sprecher:erzaehler
+Mrs. Calloway runzelt die Stirn. #sprecher:erzaehler #schwenk:calloway
 Der Springer, sagt der Junge, springt immer auf die andere Farbe. Stimmt das? #sprecher:calloway #stimmung:nachdenklich #brett:springerfarbe
 * [„Das stimmt. Immer.“]
     {lilyGeholfen:
@@ -433,6 +433,8 @@ Vor dem Fenster des Clubraums steht Carla und sieht hinein. Drinnen spielen zwei
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
 // das Zählen bei. Gehört dann in den Clubraum.
 === carla_d ===
+// Nachspiel S5 (8.12.2026, Bündel B): Um 22 Uhr baute sie noch für Kinder auf, „die gleich kommen“.
+{tageszeit == "nacht": -> carla_d_spaet}
 Carla sitzt am Brett mit dem Radiergummi und baut eine Stellung für die Kinder aus der Sechsten auf, die gleich kommen. #sprecher:erzaehler
 Wer greift an? Wer verteidigt? #sprecher:carla #stimmung:laechelt
 Erst zählen, dann schlagen. #sprecher:carla #stimmung:laechelt
@@ -509,7 +511,7 @@ Nimm einen Karton, irgendeinen. Wir gehen zusammen rein. #sprecher:mutter #stimm
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === calloway_unterwegs ===
-{ablauf == "nacht": Im Diner sitzt Mrs. Calloway an einem runden Tisch und legt eine Patience, ohne hinzusehen.|Auf der Parkbank unter dem Ahorn sitzen Mrs. Calloway und Owen Fisk und spielen Karten auf dem Knie.} #sprecher:erzaehler
+{ablauf == "nacht": Im Diner sitzt Mrs. Calloway an einem runden Tisch und legt eine Patience, ohne hinzusehen.|Auf der Parkbank unter dem Ahorn sitzt Mrs. Calloway und legt Karten auf dem Knie aus.} #sprecher:erzaehler
 Auf der Veranda sitzt man den ganzen Tag. Abends sitzt man woanders, sonst wird man ein Möbelstück. #sprecher:calloway #stimmung:laechelt
 -> END
 
@@ -517,6 +519,11 @@ Auf der Veranda sitzt man den ganzen Tag. Abends sitzt man woanders, sonst wird 
 // woanders hin (Parkbank an der Bushaltestelle, nachts Diner);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== carla_d_spaet ===
+Carla sitzt allein im Clubraum und räumt die Figuren in die Schachtel, eine nach der anderen. Die Kinder aus der Sechsten sind längst zu Hause. #sprecher:erzaehler #schwenk:carla
+Morgen um vier wieder. Erst zählen, dann schlagen. Das sag ich so oft, dass ich es im Schlaf kann. #sprecher:carla #stimmung:laechelt
+-> END
+
 === carla_unterwegs ===
 {ablauf == "nacht": Carla sitzt im Diner in einer Nische, einen Milchshake vor sich, und zeichnet Zahnräder auf eine Serviette.|Carla sitzt auf der Parkbank an der Bushaltestelle, das Fahrrad neben sich angelehnt, und dreht an einem Pedal.} #sprecher:erzaehler
 Feierabend für das Rad. Für mich noch nicht ganz. #sprecher:carla #stimmung:laechelt

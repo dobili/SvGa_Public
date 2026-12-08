@@ -90,3 +90,43 @@ describe("Schritte, deren Ereignis schon eingetreten ist", () => {
     );
   });
 });
+
+describe("Dialogschritt mit Variable (Nachspiel S5, 8.12.2026)", () => {
+  const epilog = {
+    art: "dialog",
+    knoten: "maple-falls-dachboden.epilog",
+    variable: "epilogGesehen",
+  } as const;
+
+  it("zählt, sobald die Variable wahr ist, sonst nicht", () => {
+    expect(schonEingetreten(epilog, { ...START, dialogvariablen: { epilogGesehen: true } })).toBe(
+      true,
+    );
+    expect(schonEingetreten(epilog, START)).toBe(false);
+  });
+
+  it("die Epilog-Quest wird nach Lilys Teil beim Betreten des Zimmers erledigt", () => {
+    const stand: Abenteuerstand = {
+      ...START,
+      dialogvariablen: { epilogGesehen: true },
+      quests: [
+        {
+          kennung: "capitalArena.meisterschaft",
+          schritt: 0,
+          erledigt: true,
+          angenommen: JETZT.toISOString(),
+          erledigtAm: JETZT.toISOString(),
+        },
+      ],
+    };
+    const ergebnis = werteEreignisAus(
+      stand,
+      QUESTS,
+      { art: "ort", karte: "mapleFalls.zimmer" },
+      JETZT,
+    );
+    expect(ergebnis.stand.quests.find((q) => q.kennung === "mapleFalls.epilog")?.erledigt).toBe(
+      true,
+    );
+  });
+});

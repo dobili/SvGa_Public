@@ -357,7 +357,7 @@ She says “played”. Not “plays” anymore. #sprecher:erzaehler #pause
 // es von Owen. Endet warm.
 === calloway_d ===
 Between the two chairs stands a small table with a chessboard on it. Owen, the boy from across the street, is explaining. #sprecher:erzaehler
-Mrs. Calloway frowns. #sprecher:erzaehler
+Mrs. Calloway frowns. #sprecher:erzaehler #schwenk:calloway
 The knight, the boy says, always jumps onto the other color. Is that true? #sprecher:calloway #stimmung:nachdenklich #brett:springerfarbe
 * [“That's true. Always.”]
     {lilyGeholfen:
@@ -433,6 +433,8 @@ Carla is standing at the clubroom window, looking in. Inside, two sixth-graders 
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
 // das Zählen bei. Gehört dann in den Clubraum.
 === carla_d ===
+// Nachspiel S5 (8.12.2026, Bündel B): Um 22 Uhr baute sie noch für Kinder auf, „die gleich kommen“.
+{tageszeit == "nacht": -> carla_d_spaet}
 Carla sits at the board with the eraser, setting up a position for the sixth-graders who are coming soon. #sprecher:erzaehler
 Who's attacking? Who's defending? #sprecher:carla #stimmung:laechelt
 Count first, then capture. #sprecher:carla #stimmung:laechelt
@@ -509,7 +511,7 @@ Grab a box, any box. We'll go in together. #sprecher:mutter #stimmung:muede
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === calloway_unterwegs ===
-{ablauf == "nacht": In the diner Mrs. Calloway sits at a round table, laying out solitaire without looking.|On the park bench under the maple, Mrs. Calloway and Owen Fisk are playing cards on their knees.} #sprecher:erzaehler
+{ablauf == "nacht": In the diner Mrs. Calloway sits at a round table, laying out solitaire without looking.|On the park bench under the maple, Mrs. Calloway sits laying out cards on her knee.} #sprecher:erzaehler
 On the porch you sit all day. In the evening you sit somewhere else, or you turn into furniture. #sprecher:calloway #stimmung:laechelt
 -> END
 
@@ -517,6 +519,11 @@ On the porch you sit all day. In the evening you sit somewhere else, or you turn
 // woanders hin (Parkbank an der Bushaltestelle, nachts Diner);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== carla_d_spaet ===
+Carla sits alone in the club room, putting the pieces back in the box, one by one. The sixth-graders went home long ago. #sprecher:erzaehler #schwenk:carla
+Tomorrow at four again. Count first, then capture. I say it so often I could say it in my sleep. #sprecher:carla #stimmung:laechelt
+-> END
+
 === carla_unterwegs ===
 {ablauf == "nacht": Carla sits in a booth at the diner, a milkshake in front of her, drawing gears on a napkin.|Carla sits on the park bench at the bus stop, her bike leaning beside her, turning a pedal.} #sprecher:erzaehler
 Quitting time for the bike. Not quite for me. #sprecher:carla #stimmung:laechelt

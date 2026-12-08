@@ -237,6 +237,8 @@ function angesprochen(st, objekt) {
 
 /** Nachlauf nach dem Ziel einer Phase wie NACHLAUF_STUNDEN in regeln/spieluhr.ts. */
 const NACHLAUF_STUNDEN = 3;
+/** Abend und Nacht reichen bis vor diese Stunde (DUNKEL_BIS in regeln/spieluhr.ts). */
+const DUNKEL_BIS = 5;
 
 /**
  * `#uhr:…` aus Ink: die Uhr auf diese Stunde (nur mit Uhr), wie uhrNachAngabe in regeln/spieluhr.ts:
@@ -254,7 +256,9 @@ function stelleUhr(st, tags) {
     const ziel = name ?? Number(m[1]);
     if (!Number.isInteger(ziel)) continue;
     const danach = (st.stunde - ziel + STUNDEN) % STUNDEN;
-    const gleich = phase(st.stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN;
+    // Abend und Nacht bis vor DUNKEL_BIS wie in regeln/spieluhr.ts (Spieltest 8.12.2026 abends).
+    const dunkel = ziel >= ZIELE.abend && (st.stunde >= ziel || st.stunde < DUNKEL_BIS);
+    const gleich = phase(st.stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN || dunkel;
     const bleibt = m[2] === undefined && name !== undefined && gleich;
     if (!bleibt) st.stunde = ziel % STUNDEN;
   }

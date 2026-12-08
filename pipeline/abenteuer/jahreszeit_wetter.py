@@ -31,6 +31,10 @@ DIALOGE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "dialo
 WETTERWORT = re.compile(
     r"\b(Regen|regnet|regnen|geregnet|Nieselregen|Schnee\w*|schneit|schneien|geschneit|Flocken)\b"
 )
+# Sommerwörter (Spieltest 8.12.2026 abends, Akt 2 Bündel A: „Über dem Wasser stehen Libellen“ im
+# Schneetreiben am Kanalweg): an Orten, die im Lauf der Geschichte verschneit sind, brauchen auch sie
+# eine Fassung je Wetter.
+SOMMERWORT = re.compile(r"\b(Libelle\w*|Grille\w*|blüh\w*|Blüte\w*|bade\w*|Laub)\b")
 ZWEIG = re.compile(r"^(\s*)-\s*(.*):\s*$")
 # (Datei, Anfang der Zeile) → Grund, warum die Zeile nur bei einem Wetter läuft.
 GEPRUEFT = {
@@ -84,13 +88,15 @@ def _zweigbedingung(zeilen: list[str], nr: int) -> str:
     return ""
 
 
-def befunde_der_datei(pfad: Path) -> list[str]:
-    """Wetterzeilen einer Ink-Datei ohne Fassung je Wetter."""
+def befunde_der_datei(pfad: Path, mit_sommer: bool = False) -> list[str]:
+    """Wetterzeilen einer Ink-Datei ohne Fassung je Wetter; mit `mit_sommer` auch Sommerwörter."""
     zeilen = pfad.read_text(encoding="utf-8").splitlines()
     befunde = []
     for nr, zeile in enumerate(zeilen):
         text = zeile.strip()
-        if text.startswith("//") or not WETTERWORT.search(text.split("#")[0]):
+        rein = text.split("#")[0]
+        wort = WETTERWORT.search(rein) or (mit_sommer and SOMMERWORT.search(rein))
+        if text.startswith("//") or not wort:
             continue
         if "wetter" in text or "#teilchen:" in text or "wetter" in _zweigbedingung(zeilen, nr):
             continue
@@ -109,7 +115,7 @@ def pruefe() -> list[str]:
         name = ortsname(ort)
         for pfad in sorted(DIALOGE.glob("*.ink")):
             if pfad.stem == name or pfad.stem.startswith(f"{name}-"):
-                befunde += befunde_der_datei(pfad)
+                befunde += befunde_der_datei(pfad, "schnee" in wetter)
     return befunde
 
 

@@ -15,6 +15,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
 VAR held = "Du"
+VAR zuegeCedarCreekClubkampf = 0
 VAR okaforGetroffen = false
 VAR archivGeordnet = false
 // Gesetzt auch in cedar-creek-archiv.ordnen; mit ihr bietet der Karton das Ordnen nach der Nadel an.
@@ -248,7 +249,9 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 -> END
 
 === okafor_nach_niederlage ===
-Not this time. But you held on a long time – once more? #sprecher:okafor #stimmung:laechelt
+// Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
+// Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
+{zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:Not this time. That was quick. Once more, and slowly this time?|Not this time. But you held on a long time – once more?} #sprecher:okafor #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:

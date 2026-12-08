@@ -155,6 +155,13 @@ export function naechsteStunde(spielminute: number, stunde: number): number {
 export const NACHLAUF_STUNDEN = 3;
 
 /**
+ * Abend und Nacht reichen bis in den frühen Morgen: `#uhr:abend` oder `#uhr:nacht` lassen die Uhr
+ * ab ihrem Ziel bis vor diese Stunde stehen. Spieltest Akt 1 (8.12.2026 abends, Bündel B): Wer bis
+ * nach 22 Uhr Nebenquests machte, bekam bei „Es wird dunkel“ (`#uhr:abend`) 19 Uhr am nächsten Tag.
+ */
+export const DUNKEL_BIS = 5;
+
+/**
  * Mehrtägige Sprünge (Spieltest Akt 2, 8.12.2026: „Es dauert neun Tage“, die Uhr ging nur von 11 auf
  * 12 Uhr): `#uhr:<angabe>+<tage>` stellt die Uhr auf die Zeit der Angabe am Tag, der so viele Tage
  * nach dem heutigen liegt (+1 morgen, +9 in neun Tagen). Die Zeile erzählt den Sprung.
@@ -169,7 +176,8 @@ const MIT_TAGEN = /^(\w+)\+(\d{1,2})$/;
  * `+<tage>` die Zeit am so vielten Tag danach (MIT_TAGEN).
  * Ausgabe: null bei unbekannter Angabe.
  * Beispiel: 14 Uhr, „abend“ → 19 Uhr desselben Tages; 19:30, „abend“ → bleibt; „22“ um 22:10 → bleibt;
- * 22 Uhr, „abend“ → bleibt (Nachlauf); 1 Uhr, „nacht“ → bleibt; 23 Uhr, „morgen“ → 7 Uhr am nächsten Tag.
+ * 22 Uhr, „abend“ → bleibt (Nachlauf); 23 Uhr oder 2 Uhr, „abend“ → bleibt (DUNKEL_BIS); 1 Uhr, „nacht“ →
+ * bleibt; 23 Uhr, „morgen“ → 7 Uhr am nächsten Tag.
  */
 export function uhrNachAngabe(spielminute: number, angabe: string): number | null {
   const text = angabe.trim().toLowerCase();
@@ -190,7 +198,8 @@ export function uhrNachAngabe(spielminute: number, angabe: string): number | nul
   if (ziel === undefined) return null;
   const stunde = stundeAus(spielminute);
   const danach = (stunde - ziel + STUNDEN_JE_TAG) % STUNDEN_JE_TAG;
-  const bleibt = phase(stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN;
+  const dunkel = ziel >= (ZIELE.abend ?? ziel) && (stunde >= ziel || stunde < DUNKEL_BIS);
+  const bleibt = phase(stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN || dunkel;
   return bleibt ? spielminute : naechsteStunde(spielminute, ziel);
 }
 

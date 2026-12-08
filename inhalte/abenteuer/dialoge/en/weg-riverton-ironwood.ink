@@ -20,6 +20,7 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL schreibeTagebuch(name)
 
 VAR dimeGetroffen = false
+VAR wetter = ""
 VAR wegRivertonIronwoodTafelBestanden = false
 VAR daleGetroffen = false
 VAR zahnradGefunden = false
@@ -229,7 +230,7 @@ A milestone of red sandstone, half sunk in the grass: “Mile 0”. From here on
 -> END
 
 === rast_kanal ===
-A bench by the reeds. Dragonflies hover above the water as if they had all the time in the world. #sprecher:erzaehler
+{wetter == "schnee":A bench by the reeds. The reeds stand brown and still; at the bank the water has frozen.|A bench by the reeds. Dragonflies hover above the water as if they had all the time in the world.} #sprecher:erzaehler
 -> END
 
 === fund_konservendose ===
@@ -501,7 +502,7 @@ A little tin finch hangs at the foot of the bridge. Beneath it, in the gap betwe
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
 {ablauf == "nacht": Mr. Dale sits under the streetlamp at the bus stop, chewing a blade of grass, as if waiting for a bus that no longer comes.|Mr. Dale sits on a bench under a poplar by the canal, chewing a blade of grass.} #sprecher:erzaehler
-The patch grows even when I'm not looking. So they say. #sprecher:dale #stimmung:nachdenklich
+{wetter == "schnee":The patch is sleeping under the snow. In spring it grows again, even when I'm not looking.|The patch grows even when I'm not looking. So they say.} #sprecher:dale #stimmung:nachdenklich
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dime zu manchen Stunden
@@ -509,6 +510,6 @@ The patch grows even when I'm not looking. So they say. #sprecher:dale #stimmung
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === brueckenbauern_unterwegs ===
-Dime sits on the bench at the canal bus stop, flat cap in hand, talking to a pigeon. #sprecher:erzaehler
+Dime sits on the bench at the canal bus stop, flat cap pulled low, talking to a pigeon. #sprecher:erzaehler
 The tables under the bridge are closed for the day. I'm not; I'm still talking. #sprecher:dime #stimmung:lacht
 -> END

@@ -78,6 +78,18 @@ describe("Auslöser der Karte", () => {
     expect(triffAusloeser([brett], { x: 3, y: 3, richtung: "unten" }).treffer).toBeNull();
   });
 
+  it("gibt Figuren den Vorrang vor Dingen (Plakat unter Coach Delgado, Spieltest 8.12.2026)", () => {
+    const plakat = { name: "plakat", typ: "ausloeser" as const, x: 38, y: 29 };
+    const coach = { name: "coachCedar", typ: "figur" as const, x: 38, y: 29 };
+    expect(triffAusloeser([plakat, coach], { x: 38, y: 30, richtung: "oben" }).treffer).toBe(coach);
+    const schild = { name: "schild", typ: "ausloeser" as const, x: 5, y: 5 };
+    const juno = { name: "juno", typ: "figur" as const, x: 5, y: 4 };
+    const unten = triffAusloeser([schild, juno], { x: 5, y: 5, richtung: "oben" });
+    expect(unten).toEqual({ treffer: juno, darauf: schild });
+    const tuer = { ...schild, name: "tuer", durchgang: ["oben"] };
+    expect(triffAusloeser([tuer, juno], { x: 5, y: 5, richtung: "oben" }).treffer).toBe(tuer);
+  });
+
   // Gehweg (Reihe 3) vor einem Haus (Reihe 2 gesperrt), Türfeld auf (3, 3); R060.
   const gehweg = (x: number, y: number) => x >= 0 && x < 8 && y >= 3 && y < 6;
   const tuer: Ausloeser = { name: "tuer", typ: "ausloeser", x: 3, y: 3 };

@@ -51,8 +51,9 @@ export function passtEreignis(erwartet: Questereignis, ereignis: Questereignis):
 }
 
 /**
- * Ist das Ereignis eines Schritts schon früher eingetreten? Nur für Runden und Partien, deren
- * Ergebnis der Spielstand festhält (stand.runden, Dialogvariable `ausgang<Begegnung>`).
+ * Ist das Ereignis eines Schritts schon früher eingetreten? Für Runden und Partien, deren Ergebnis
+ * der Spielstand festhält (stand.runden, Dialogvariable `ausgang<Begegnung>`), und für Dialogschritte
+ * mit `variable`, sobald diese Dialogvariable wahr ist.
  * Warum (Auftrag „Quests verfehlen“, 20.11.2026): Quests laufen streng der Reihe nach. Wer in
  * Riverton zuerst Tamsins Aufgabenreihe löst und dann erst Slick anspricht (Schritt 3 von
  * „riverton.parkclub“), hätte Schritt 4 (die Reihe) für immer verpasst: Tamsin bietet sie danach
@@ -60,6 +61,11 @@ export function passtEreignis(erwartet: Questereignis, ereignis: Questereignis):
  * Beispiel: Runde riverton.reiheTamsin bestanden → Schritt „aufgaben riverton.reiheTamsin“ ist erfüllt.
  */
 export function schonEingetreten(erwartet: Questereignis, stand: Abenteuerstand): boolean {
+  // Dialogschritt mit Variable (Nachspiel S5, 8.12.2026): Der Epilog lief über Lily, ohne den
+  // Knoten `epilog` zu betreten; `epilogGesehen` erfüllt den Schritt trotzdem.
+  if (erwartet.art === "dialog") {
+    return erwartet.variable !== undefined && stand.dialogvariablen[erwartet.variable] === true;
+  }
   if (erwartet.art === "aufgaben") {
     return stand.runden.some((r) => r.kennung === erwartet.runde && r.bestanden);
   }

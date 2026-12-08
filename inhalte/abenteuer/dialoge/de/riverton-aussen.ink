@@ -171,7 +171,7 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 // Handyladen); ihr Mann lebt nicht mehr. Juno fragt, weil sie mit jedem redet.
 ~ albescuGetroffen = true
 Hinter dem Park eine Werkstatt mit heruntergelassenem Rollladen: „Albescu. Fahrräder. Reparatur am selben Tag.“ Die Buchstaben blättern ab. #sprecher:erzaehler
-Davor sitzt eine Frau auf einem Hocker, den Besen an die Knie gelehnt, und sieht dem Laub zu, das der Wind über den Platz treibt. #sprecher:erzaehler
+Davor sitzt eine Frau auf einem Hocker, den Besen an die Knie gelehnt, und sieht {wetter == "schnee":dem Schnee|dem Laub} zu, {wetter == "schnee":den|das} der Wind über den Platz treibt. #sprecher:erzaehler
 Juno fragt nach dem Weg zu einem Laden, den sie gar nicht sucht. Die Frau stützt das Kinn auf den Besenstiel. #sprecher:erzaehler
 Im Frühjahr hab ich zugemacht. Die Leute bestellen ihre Räder jetzt im Handyladen. #sprecher:albescu #stimmung:bitter
 Man tippt eine Zahl ein, und nach drei Tagen kommt ein Karton. #sprecher:albescu #stimmung:bitter
@@ -333,10 +333,9 @@ Er sagt es laut, mit seiner alten Stimme. Aber er sieht weiter hin. #sprecher:er
 -> END
 
 === handyladen ===
-Ein Laden voller Tablets mit dem Logo von Perfect Move. Im Schaufenster: „Dein persönlicher Trainer, schon ab heute.“ #sprecher:erzaehler
-{not abschiedGesehen:
-    Ein Trainer in einem Glaskasten. Hoffentlich bekommt er genug Luft. #sprecher:ambrose #stimmung:laechelt
-}
+// Spieltest 8.12.2026 abends (Bildhelfer): Ambroses Blickpunkt beschreibt den Laden schon; hier nur
+// noch das Schaufenster, ohne zweite Beschreibung.
+Im Schaufenster, unter dem Logo von Perfect Move: „Dein persönlicher Trainer, schon ab heute.“ #sprecher:erzaehler
 -> END
 
 === fund_laeufer ===

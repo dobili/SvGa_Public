@@ -9938,3 +9938,20 @@ Bild-Helfer; der Montag im Pavillon ist ein Schnitt mit eigener Kartenfassung; e
 nach einem Gespräch neu auf, wenn es ihre Fassung oder Jahreszeit umschaltet (fassungswechsel.ts),
 auch bei einer Reise auf dieselbe Karte; Begleiter dürfen seitlich am Helden vorbei. Liste
 erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
+
+## Schlussrunde Akt 1 und 2, Nachtrag (8.12.2026 abends)
+
+- **Ansprechvorrang:** Je Feld geht eine Figur vor einem Statisten vor einem Auslöser. Eine Figur
+  vor dem Helden schlägt einen Auslöser ohne Durchgang unter ihm (Plakat vor Coach Cedar); Türen
+  und Durchgänge bleiben vorn (`ausloeserebene.ts`). Grund: Questfiguren waren hinter Schildern
+  nicht ansprechbar.
+- **Uhr bei Dunkelheit:** `#uhr:abend`/`#uhr:nacht` bleibt stehen, solange es schon dunkel ist (bis
+  5 Uhr, `DUNKEL_BIS`); sonst sprang „Es wird dunkel“ um 23 Uhr auf den nächsten Abend. Licht folgt
+  einem Uhrsprung im Gespräch sofort.
+- **Niederlage nach Länge:** Unter 15 Zügen eigene Sätze für Coach Cedar, Okafor und Ambrose
+  (Variablen `zuege<Begegnung>` aus der App).
+- **Sommerwörter:** `jahreszeit_wetter` prüft Libellen, Grillen, Blüten, Baden, Laub an Orten mit
+  Schnee.
+- **Epilog nach dem Abspann:** Lily erscheint auf dem Dachboden erst nach der Herbst-Montage
+  (`epilogHinauf`). Dialogschritte in quests.json dürfen eine `variable` nennen, die den Schritt
+  ebenfalls erfüllt (nachgeholt wie Runden und Partien); `mapleFalls.epilog` nennt `epilogGesehen`.

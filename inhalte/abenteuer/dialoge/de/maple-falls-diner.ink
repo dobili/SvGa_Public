@@ -207,7 +207,9 @@ Siehst du? Gemein. Genau die richtigen fürs Plakat. #sprecher:hector #stimmung:
 
 === pacht_sets_geloest ===
 Hector heftet die drei Sets an die Pinnwand und schreibt darüber: „Schachabend. Heute.“ #sprecher:erzaehler #schwenk:hector
-Ich ruf ein paar Leute an. Deine Mutter, Juno, Sam, Mr. Abernathy und die Trainerin. #sprecher:hector #stimmung:froh
+// Nachspiel S5 (8.12.2026, Bündel C): Hector rief Mama und Juno an, die nie kamen; Calloway und Sam
+// saßen schon vorher im Diner.
+Mrs. Calloway und Sam sitzen ja schon hier. Den Rest erledigt das Plakat, das liest in Maple Falls jeder. #sprecher:hector #stimmung:froh
 Komm wieder zu mir an die Theke, wenn du so weit bist. #sprecher:hector #stimmung:froh
 -> END
 
@@ -238,7 +240,7 @@ Noch eine Runde? Die Bretter stehen noch, und der Kaffee ist frisch. #sprecher:h
 {pachtFertig: -> END}
 ~ pachtFertig = true
 Nach dem letzten Brett klatscht das ganze Diner. Hector schüttet die Dose auf die Theke und zählt, zweimal. #sprecher:erzaehler #schwenk:hector
-{schachabendPunkte >= 4:Du hast fast alle geschlagen, und sie haben trotzdem gezahlt. Doppelt, die meisten.|Drei Siege. Genau wie ausgerechnet.} #sprecher:hector #stimmung:froh
+{schachabendPunkte >= 4:Du hast fast alle geschlagen, und keiner ist gegangen. Die meisten haben noch was bestellt.|Drei Siege. Genau wie ausgerechnet.} #sprecher:hector #stimmung:froh
 Mit dem, was heute bestellt wurde, zahl ich die Pacht für ein Jahr im Voraus. Knapp. Aber es reicht. #sprecher:hector #stimmung:froh
 Und der Eigentümer hat angerufen. Er hat von dem Abend gehört. Er verkauft nicht, solange hier jemand Schach spielt. #sprecher:hector #stimmung:laechelt
 Hector nimmt das Bild mit der Pflanze von der Wand und hängt einen zweiten Rahmen hin. Darin ein Tischset, auf dem ein Pfeil eingezeichnet ist. #sprecher:erzaehler

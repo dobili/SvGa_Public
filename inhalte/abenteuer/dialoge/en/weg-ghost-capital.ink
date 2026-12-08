@@ -173,11 +173,11 @@ A board with three diagrams hangs at the pier: “In the endgame the king is a p
 
 === fund_linse ===
 {linseGefunden:
-    The stand next to the lighthouse is empty. #sprecher:erzaehler
+    The stand in the keeper's house is empty. #sprecher:erzaehler
     -> END
 }
 ~ linseGefunden = true
-Next to the lighthouse an old lens of thick glass stands on a stand, as big as a plate. #sprecher:erzaehler
+In the keeper's house an old lens of thick glass stands on a stand, as big as a plate. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     A man with a netting needle stands in the doorway. Abe Lindgren, I look after the tower here. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held

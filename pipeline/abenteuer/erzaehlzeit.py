@@ -45,7 +45,7 @@ GEPRUEFT: dict[str, str] = {
     ),
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
-    "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Wendeltreppe": "Sie geht im Gespräch (#gehe).",
+    "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Treppe": "Sie geht im Gespräch (#gehe).",
     "capital-arena-halle:finale_lauf:Als die Halle leer wird, gehst du hinaus auf die Treppe": (
         "Erzählter Szenenwechsel nach dem Finale (Rückmeldung, mittel-3)."
     ),

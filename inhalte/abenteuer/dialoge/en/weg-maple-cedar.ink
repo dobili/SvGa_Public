@@ -65,7 +65,7 @@ VAR ablauf = "szene"
 === tafel ===
 {not amplatz: -> tafel_unterwegs}
 {wegMapleCedarTafelBestanden:
-    On the board it says in chalk: “Solved!” Someone has drawn a smiley next to it. #sprecher:erzaehler
+    The magnetic pieces on the board are still where you left them when you solved it. Nobody has moved them. #sprecher:erzaehler
     {junoErzaehltNoch(): -> juno_weg}
     -> END
 }

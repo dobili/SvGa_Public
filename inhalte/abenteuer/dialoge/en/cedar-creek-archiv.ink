@@ -60,7 +60,7 @@ VAR abschiedGesehen = false
 
 === eingang ===
 ~ archivBetreten = true
-A spiral staircase leads down. It smells of books that got wet. #sprecher:erzaehler
+A narrow staircase leads down. It smells of books that got wet. #sprecher:erzaehler
 A single lamp hangs from the ceiling on its cord. It flickers. #sprecher:erzaehler
 -> END
 
@@ -123,7 +123,7 @@ I have to go up. Otherwise Prudence will close out the register wrong. #sprecher
 You'll find your way. #sprecher:okafor #stimmung:laechelt
 // Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Wendeltreppe,
 // Mrs. Okafor blieb stehen. Sie geht jetzt durch den Kellerausgang hinaus (auftrittsbild.ts).
-Her steps on the spiral staircase. Then nothing. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
+Her steps on the stairs. Then nothing. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
 * [Open the box]
     -> karton_1858
 * [Not now]
@@ -287,7 +287,7 @@ Or “apprentice”. #sprecher:erzaehler
 * [“Yes?”]
 * [Leave the lid open]
 - I've never told anyone that. #sprecher:ambrose #stimmung:nachdenklich
-He looks toward the spiral staircase. #sprecher:erzaehler
+He looks toward the stairs. #sprecher:erzaehler
 Then again, there was never anyone to tell. #sprecher:ambrose #stimmung:nachdenklich #musik:karte
 -> END
 

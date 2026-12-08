@@ -60,7 +60,7 @@ VAR abschiedGesehen = false
 
 === eingang ===
 ~ archivBetreten = true
-Eine Wendeltreppe hinunter. Es riecht nach Büchern, die nass geworden sind. #sprecher:erzaehler
+Eine schmale Treppe hinunter. Es riecht nach Büchern, die nass geworden sind. #sprecher:erzaehler
 Eine einzige Lampe hängt am Kabel von der Decke. Sie flackert. #sprecher:erzaehler
 -> END
 
@@ -123,7 +123,7 @@ Ich muss nach oben. Prudence schließt sonst die Kasse falsch ab. #sprecher:okaf
 Du findest dich zurecht. #sprecher:okafor #stimmung:laechelt
 // Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Wendeltreppe,
 // Mrs. Okafor blieb stehen. Sie geht jetzt durch den Kellerausgang hinaus (auftrittsbild.ts).
-Ihre Schritte auf der Wendeltreppe. Dann nichts mehr. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
+Ihre Schritte auf der Treppe. Dann nichts mehr. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
 * [Den Karton öffnen]
     -> karton_1858
 * [Nicht jetzt]
@@ -288,7 +288,7 @@ Oder „Lehrling“. #sprecher:erzaehler
 * [„Ja?“]
 * [Den Deckel offen lassen]
 - Ich habe das noch niemandem erzählt. #sprecher:ambrose #stimmung:nachdenklich
-Er sieht zur Wendeltreppe. #sprecher:erzaehler
+Er sieht zur Treppe. #sprecher:erzaehler
 Es gab allerdings auch niemanden. #sprecher:ambrose #stimmung:nachdenklich #musik:karte
 -> END
 

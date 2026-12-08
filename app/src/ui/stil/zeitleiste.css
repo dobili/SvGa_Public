@@ -201,6 +201,11 @@
   background: #5c6f8f;
 }
 
+/* Karte „Entschieden“ (8.12.2026): ab hier zählt nichts mehr für die Spielstärke. */
+.klassenmarke-entschieden {
+  background: #6b5a8e;
+}
+
 .klassenmarke-ende {
   background: var(--navy);
   box-shadow: 0 0 0 1px var(--linie-stark);

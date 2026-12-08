@@ -13,6 +13,9 @@
  * fahren zeigt darüber den Zug („23. Sf5“), Loslassen springt dorthin; zwei Finger zoomen
  * (useKurvenzoom.ts). Seit 1.11.2026 rücken dieselben Knöpfe in der Zeitleiste darunter den
  * Abschnitt der Phase nach vorn (beiPhase).
+ * Seit 8.12.2026 (Wunsch des Autors) steht der Zug, mit dem die Partie entschieden war, als
+ * durchgezogene Linie; der Teil danach ist abgedunkelt, weil er nicht in die Spielstärke zählt
+ * (spiel/entscheidung.ts, Karte „Entschieden“ in der Zeitleiste).
  * Abhängigkeiten: spiel/rueckblick.ts, spiel/auswertung.ts, useKurvenzoom.ts, i18n.
  */
 import type { Zugklasse, Zugurteil } from "../../../spiel/auswertung";
@@ -50,6 +53,8 @@ function Zoomknoepfe({
   ganz: boolean;
   beiWahl: (a: Ausschnitt | null) => void;
   beiPhase?: (phase: Phase | null) => void;
+  /** Stellung nach dem Zug, mit dem die Partie entschieden war; null, wenn alles zählt. */
+  entschieden?: number | null;
 }) {
   const vorhanden = PHASEN_DER_KURVE.filter((ph) => phasen[ph] !== undefined);
   if (vorhanden.length < 2) return null;
@@ -87,6 +92,21 @@ function Zoomknoepfe({
 }
 
 /**
+ * x der Grenze „entschieden“ im gezeigten Ausschnitt: links vom Ausschnitt 0 (alles danach),
+ * rechts davon null (nichts zu zeigen), ohne Entscheidung null.
+ */
+function entschiedenAb(
+  stelle: number | null,
+  von: number,
+  bis: number,
+  punktAn: (stelle: number) => { x: number } | undefined,
+): number | null {
+  if (stelle === null || stelle > bis) return null;
+  if (stelle < von) return 0;
+  return punktAn(stelle)?.x ?? null;
+}
+
+/**
  * Die Kurve mit Zoom und Fingerfahren.
  *
  * Eingaben: Werte je Stellung, Urteile je Halbzug, Übergänge der Phasen (Index der ersten
@@ -100,6 +120,7 @@ export function Verlaufskurve({
   beiStelle,
   zugname,
   beiPhase,
+  entschieden = null,
 }: {
   werte: readonly number[];
   urteile: readonly Zugurteil[];
@@ -108,6 +129,8 @@ export function Verlaufskurve({
   zugname?: (stelle: number) => string;
   /** Tipp auf „Ganze Partie“ (null) oder eine Phase, für die Zeitleiste darunter (1.11.2026). */
   beiPhase?: (phase: Phase | null) => void;
+  /** Stellung nach dem Zug, mit dem die Partie entschieden war; null, wenn alles zählt. */
+  entschieden?: number | null;
 }) {
   const zoom = useKurvenzoom(werte.length, beiStelle);
   const { von, bis } = zoom.ausschnitt;
@@ -125,6 +148,7 @@ export function Verlaufskurve({
     return p ? [{ ph, x: p.x }] : [];
   });
   const finger = zoom.finger !== null ? punktAn(zoom.finger) : undefined;
+  const grenze = entschiedenAb(entschieden, von, bis, punktAn);
   return (
     <div className="verlaufskurve-rahmen" data-tour="auswertung-kurve">
       <p className="verlaufskurve-finger" aria-live="polite">
@@ -150,6 +174,12 @@ export function Verlaufskurve({
             </text>
           </g>
         ))}
+        {grenze !== null && (
+          <g className="verlaufskurve-entschieden" data-testid="kurve-entschieden">
+            <rect x={grenze} y={0} width={BREITE - grenze} height={HOEHE} />
+            <line x1={grenze} y1={0} x2={grenze} y2={HOEHE} />
+          </g>
+        )}
         {fehler.map((u) => {
           const p = punktAn(u.index + 1);
           return p ? (

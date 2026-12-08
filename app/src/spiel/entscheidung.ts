@@ -31,14 +31,35 @@ const PROZENT = 100;
  */
 export function gewerteteHalbzuege(chancen: readonly number[]): number {
   const halbzuege = Math.max(0, chancen.length - 1);
+  return entscheidungsstelle(chancen) ?? halbzuege;
+}
+
+/**
+ * Der Halbzug, mit dem die Partie entschieden war: der letzte Zug, der für die Spielstärke zählt
+ * (Wunsch des Autors, 8.12.2026: in Verlaufskurve und Zeitleiste zeigen, ab wann nichts mehr in
+ * die Wertung einging). Eingaben wie `gewerteteHalbzuege`. Ausgabe: Index des Halbzuges (0 =
+ * erster Zug) oder null, wenn alle Halbzüge zählen.
+ * Beispiel: Chancen 50, 55, 60, 92, 95, 97 → 2 (der dritte Halbzug führte zu 92 %).
+ * Sonderfall: Wird die Partie erst mit dem letzten Zug entschieden, zählt alles; dann null.
+ */
+export function entscheidungszug(chancen: readonly number[]): number | null {
+  const stelle = entscheidungsstelle(chancen);
+  const halbzuege = Math.max(0, chancen.length - 1);
+  return stelle === null || stelle >= halbzuege ? null : stelle - 1;
+}
+
+/**
+ * Erste Stellung, ab der eine Seite bis zum Ende mindestens 90 % behält; null, wenn es keine gibt
+ * oder schon die Startstellung entschieden ist (dann zählt alles, siehe oben).
+ */
+function entscheidungsstelle(chancen: readonly number[]): number | null {
   let ab = chancen.length;
   for (const seite of [weissEntschieden, schwarzEntschieden]) {
     let k = chancen.length;
     while (k > 0 && seite(chancen[k - 1] ?? 0)) k -= 1;
     if (k < chancen.length) ab = Math.min(ab, k);
   }
-  if (ab >= chancen.length) return halbzuege;
-  return ab === 0 ? halbzuege : ab;
+  return ab >= chancen.length || ab === 0 ? null : ab;
 }
 
 function weissEntschieden(chance: number): boolean {

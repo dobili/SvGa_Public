@@ -7,6 +7,7 @@
  * stehen in momentdarstellung.ts. Wunsch des Autors: weitere Momente sollen dazukommen, ohne
  * umzubauen. Deshalb sammelt jede Momentart ihre Momente selbst; eine neue Art ist ein Eintrag in
  * MOMENTQUELLEN und einer in MOMENTDARSTELLUNG.
+ * Seit 8.12.2026 die Karte „Entschieden“: der Zug, nach dem nichts mehr in die Spielstärke zählt.
  * Regeln: Die erste klare Abweichung ist der erste Zug des Lesers mit „?“ oder „??“
  * (spiel/auswertung.ts, ersteAbweichung; Konzept 8.3); Fehler sind die Klassen „Fehler“,
  * „Verpasst“ und „Patzer“ (wie bisher in der Liste „Fehler und Patzer“, R55).
@@ -21,12 +22,21 @@ import {
   type Zugurteil,
 } from "../../../spiel/auswertung";
 import { besprechbarePartie } from "../../../spiel/besprechbar";
+import { entscheidungszug } from "../../../spiel/entscheidung";
 import { stellungen, type Partie } from "../../../spiel/partie";
 import { phasenwechsel, type Phase } from "../../../spiel/phasen";
+import { gewinnwahrscheinlichkeit } from "../../../spiel/zuggenauigkeit";
 
 /** Die Arten der Momente; die Reihenfolge entscheidet bei gleichem Zug, was zuerst steht. */
 export type Momentart =
-  "mittelspiel" | "endspiel" | "theorie" | "abweichung" | "fehler" | "engine" | "ende";
+  | "mittelspiel"
+  | "endspiel"
+  | "theorie"
+  | "abweichung"
+  | "fehler"
+  | "engine"
+  | "entschieden"
+  | "ende";
 
 /** Ein Moment: ein Zug der Partie, der in der Zeitleiste eine eigene Karte bekommt. */
 export interface Moment {
@@ -49,6 +59,11 @@ export interface Momentkontext {
    * fehlt sie, gibt es diese Karten nicht.
    */
   readonly phasen?: readonly Phase[];
+  /**
+   * Bewertung je Stellung aus Sicht von Weiß für die Karte „Entschieden“ (8.12.2026); fehlt sie,
+   * gibt es diese Karte nicht.
+   */
+  readonly werte?: readonly number[];
 }
 
 /** Eine Momentart mit ihrer Rechnung. */
@@ -125,6 +140,18 @@ function engine(k: Momentkontext): readonly Moment[] {
     }));
 }
 
+/**
+ * Der Zug, mit dem die Partie entschieden war (spiel/entscheidung.ts): Danach zählt nichts mehr
+ * für Spielstärke und Urteilswort (Wunsch des Autors, 8.12.2026). Gilt für beide Seiten, gleich
+ * welche gewählt ist. Beispiel: Schwarz verliert mit 14... Dxb2?? die Dame und steht danach bis
+ * zum Schluss unter 10 % → Moment bei 14... Dxb2.
+ */
+function entschieden(k: Momentkontext): readonly Moment[] {
+  if (!k.werte) return [];
+  const index = entscheidungszug(k.werte.map(gewinnwahrscheinlichkeit));
+  return index === null ? [] : [{ art: "entschieden", index, klasse: null, zahl: 0 }];
+}
+
 /** Der letzte Zug der Partie, wenn sie beendet ist. */
 function ende(k: Momentkontext): readonly Moment[] {
   const letzter = k.partie.zuege.length - 1;
@@ -165,6 +192,7 @@ export const MOMENTQUELLEN: readonly Momentquelle[] = [
   },
   { art: "fehler", sammle: fehler },
   { art: "engine", sammle: engine },
+  { art: "entschieden", sammle: entschieden },
   { art: "ende", sammle: ende },
 ];
 

@@ -1098,6 +1098,12 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       eine Figur hängen und übersieht seltener eine Drohung (seine Stärke im Verhältnis zu dir bleibt
       die höchste im Spiel). Endet das Finale mit Matt, erzählt der Text jetzt das Matt statt „legt
       seinen König mit einem Finger um“.
+- [ ] N3411. **Entscheidungszug in der Auswertung:** Spiel eine Partie, in der eine Seite früh
+      klar gewinnt (etwa eine Dame einstellen und weiterspielen), und öffne die Auswertung. In der
+      Kurve steht beim Zug, mit dem die Partie entschieden war, eine lila Linie, der Teil danach ist
+      abgedunkelt. In „Die Partie in Momenten“ gibt es dazu eine Karte mit Schloss: „Ab hier stand
+      Weiß bis zum Schluss auf Gewinn (96 %) …“ mit dem Hinweis, dass die Züge danach nicht mehr für
+      die Spielstärke zählen. Bleibt die Partie bis zum Ende offen, fehlen Linie und Karte.
 - [ ] N3306. **Akt 4 und Nachspiel:** Die Capital Arena ist jetzt rund und weiß mit einem Dach wie
       eine Muschel (wie das Bild aus dem Hotelfenster), über dem Eingang hängt ein Band mit acht
       Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem

@@ -1,8 +1,10 @@
 <!doctype html>
 <!--
   Startseite des Buches unter / (Entscheidung des Autors, 15.10.2026): Cover, kurze
-  Beschreibung, Shops, darunter der Installationsteil der App, unten Impressum, Datenschutz und
-  Lizenzen. Statisches HTML für Suchmaschinen und die Vorschau beim Teilen (Open Graph).
+  Beschreibung, Shops (teile/buchkauf.de.html), seit 8.12.2026 die Vorzüge von App und Spiel mit
+  Bildschirmfotos (teile/appvorzuege.html), darunter der Installationsteil der App, unten
+  Impressum, Datenschutz und Lizenzen. Statisches HTML für Suchmaschinen und die Vorschau beim
+  Teilen (Open Graph).
   Die Texte in doppelten geschweiften Klammern setzt der Build aus src/i18n/de.json ein
   (vite.config.ts, texteInHtml). Das kleine Skript im Kopf schickt die installierte App sofort
   nach /app/; src/startseite/startseite.ts zeigt die passende Anleitung und den Offline-Stand.
@@ -25,6 +27,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Schach" />
     <link rel="canonical" href="https://schach-von-grund-auf.com/" />
+    <link rel="alternate" hreflang="de" href="https://schach-von-grund-auf.com/" />
+    <link rel="alternate" hreflang="en" href="https://chess-from-the-ground-up.com/" />
     <link rel="icon" href="/symbole/symbol.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/symbole/apple-touch-icon.png" />
     <!-- Schriften vorab (V5, Nutzungsprüfung 25.10.2026): Sonst fragt der Browser sie erst nach dem
@@ -71,6 +75,15 @@
         <nav class="startseite-aktionen" aria-label="{{startseite.aktionen}}">
           <a class="startseite-aktion-haupt" href="/app/">{{startseite.appOeffnen}}</a>
           <a class="startseite-aktion-zweit" href="#installieren">{{startseite.zurInstallation}}</a>
+          <a
+            class="startseite-aktion-zweit"
+            href="{{seite.sprachwechsel.buch}}"
+            hreflang="{{seite.sprachwechsel.code}}"
+            lang="{{seite.sprachwechsel.code}}"
+            aria-label="{{seite.sprachwechsel.titel}}: {{seite.sprachwechsel.text}}"
+            data-testid="sprachwechsel"
+            >{{seite.sprachwechsel.text}}</a
+          >
         </nav>
       </header>
       <main class="startseite-inhalt">
@@ -79,26 +92,8 @@
           <p>{{startseite.buch.text1}}</p>
           <p>{{startseite.buch.text2}}</p>
         </section>
-        <section class="karte" aria-labelledby="shops-titel" data-testid="shops">
-          <h2 id="shops-titel" class="karte-titel">{{startseite.shops.titel}}</h2>
-          <ul class="shops">
-            <li>
-              <a class="shop" href="https://www.thalia.de/shop/home/artikeldetails/A1082446964"
-                >{{startseite.shops.thalia}}</a
-              >
-            </li>
-            <li>
-              <a
-                class="shop"
-                href="https://www.amazon.de/Schach-von-Grund-auf-strategischen/dp/3982471583/"
-                >{{startseite.shops.amazon}}</a
-              >
-            </li>
-          </ul>
-          <p class="hinweis">
-            {{startseite.shops.buchhandel}} <span class="isbn">978-3-9824715-8-7</span>
-          </p>
-        </section>
+        <!-- teil: buchkauf -->
+        <!-- teil: appvorzuege -->
         <section class="karte" aria-labelledby="training-titel" data-testid="training-karte">
           <h2 id="training-titel" class="karte-titel">{{training.uebersicht.titel}}</h2>
           <p>{{startseite.training.text}}</p>

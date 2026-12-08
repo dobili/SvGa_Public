@@ -1,7 +1,7 @@
 {
   "name": "schach-von-grund-auf",
   "private": true,
-  "version": "0.3.55",
+  "version": "0.3.56",
   "description": "Companion-App zum Buch „Schach von Grund auf“",
   "license": "GPL-3.0-or-later",
   "type": "module",
@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "vorbereiten": "node skripte/erzeuge-typen.mjs && node skripte/kopiere-engine.mjs && node skripte/kopiere-maia-laufzeit.mjs && node skripte/kopiere-trainerdaten.mjs",
+    "vorbereiten": "node skripte/erzeuge-typen.mjs && node skripte/kopiere-engine.mjs && node skripte/kopiere-maia-laufzeit.mjs && node skripte/kopiere-trainerdaten.mjs && node skripte/hole-werbebilder.mjs && node skripte/kopiere-werbebilder.mjs",
     "dev": "npm run vorbereiten && vite",
     "typen": "npm run vorbereiten && tsc --noEmit",
     "stil": "eslint . --max-warnings 0 && prettier --check .",

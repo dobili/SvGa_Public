@@ -1,0 +1,96 @@
+/**
+ * Sprache der statischen Seiten und die Bildschirmfotos (Werbebilder) auf den Webseiten.
+ *
+ * Rolle im Gesamtbild: Seit dem 8.12.2026 gibt es drei Webseiten aus einer Codebasis
+ * (Wunsch des Autors): die Buchseite schach-von-grund-auf.com (deutsch), die englische Buchseite
+ * chess-from-the-ground-up.com (Seite /en/ desselben Baus) und die Spielseite chessfare.com
+ * (deutsch unter /, englisch unter /en/). vite.config.ts (Plugin „texteInHtml“) nimmt für jede
+ * Seite die Texte ihrer Sprache und setzt an „<!-- bilder: BEREICH -->“ die Bildschirmfotos ein.
+ * Die Fotos zeigen die gekaufte Spielgrafik; sie liegen deshalb im privaten Repository
+ * (werbung/) und kommen erst beim Bau nach public/werbung/ (skripte/kopiere-werbebilder.mjs).
+ * Fehlen sie (Bau ohne Privatgrafik), entfällt die Bilderreihe ohne Lücke.
+ * Abhängigkeiten: keine (reine Funktionen, auch im Bau unter Node).
+ */
+
+/** Sprachen der statischen Seiten: Deutsch, und Englisch für Seiten unter /en/. */
+export type Seitensprache = "de" | "en";
+
+/** Bereiche der Fotos: die App zum Buch und das Spiel Chessfare. */
+export type Werbebereich = "app" | "spiel";
+
+/** Die Fotos je Bereich in der Reihenfolge auf der Seite (Dateien NAME.webp, 390 × 844). */
+export const WERBEBILDER: Readonly<Record<Werbebereich, readonly string[]>> = {
+  app: ["abbildung", "training", "partie", "fortschritt"],
+  spiel: ["titel", "welt", "gespraech", "partie", "karte"],
+};
+
+/** Maße der Hochformat-Fotos in CSS-Pixeln (aufgenommen mit doppelter Pixeldichte). */
+const BREITE = 390;
+const HOEHE = 844;
+
+/**
+ * Die Sprache einer statischen Seite nach ihrem Pfad.
+ *
+ * Zweck: Seiten unter /en/ bekommen die englischen Texte aus en.json, alle übrigen die deutschen.
+ * Eingabe: Pfad, wie Vite ihn nennt. Ausgabe: „de“ oder „en“.
+ * Beispiel: „/en/index.html“ → „en“; „/index.html“ → „de“.
+ */
+export function seitensprache(pfad: string): Seitensprache {
+  return pfad.startsWith("/en/") ? "en" : "de";
+}
+
+/** Maskiert Text für HTML (Inhalt und Attribute in doppelten Anführungszeichen). */
+function maskiere(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Pfad eines Fotos in der Auslieferung, englisch mit deutschem Ersatz.
+ *
+ * Warum der Ersatz: Das Spiel ist noch nicht ganz übersetzt; fehlt ein englisches Foto, zeigt die
+ * englische Seite das deutsche, statt eine Lücke zu lassen.
+ * Ausgabe: etwa „werbung/spiel/en/welt.webp“, oder null, wenn es das Foto in keiner Sprache gibt.
+ */
+export function werbebildPfad(
+  bereich: Werbebereich,
+  name: string,
+  sprache: Seitensprache,
+  vorhanden: (pfad: string) => boolean,
+): string | null {
+  const kandidaten = [sprache, "de"].map((code) => `werbung/${bereich}/${code}/${name}.webp`);
+  return kandidaten.find(vorhanden) ?? null;
+}
+
+/**
+ * Die Bilderreihe eines Bereichs als HTML.
+ *
+ * Zweck: zeigt auf den Webseiten, wie App und Spiel aussehen (Wunsch des Autors, 8.12.2026).
+ * Eingaben: Bereich, Sprache der Seite, Prüfung „liegt die Datei in public/?“ und die Texte der
+ * Seite (Bildunterschrift je Foto unter „werbung.BEREICH.NAME“).
+ * Ausgabe: eine waagerecht wischbare Reihe von Bildern mit Unterschrift, oder "" ohne Fotos.
+ * Beispiel: („spiel“, „de“, …) → <div class="bilderreihe">…5 Bilder…</div>.
+ * Sonderfall: Fehlt ein Text, bricht der Bau ab (wie bei jedem Doppelklammer-Feld).
+ */
+export function bilderreiheHtml(
+  bereich: Werbebereich,
+  sprache: Seitensprache,
+  vorhanden: (pfad: string) => boolean,
+  text: (schluessel: string) => string,
+): string {
+  const bilder = WERBEBILDER[bereich].flatMap((name) => {
+    const pfad = werbebildPfad(bereich, name, sprache, vorhanden);
+    if (pfad === null) return [];
+    const unterschrift = maskiere(text(`werbung.${bereich}.${name}`));
+    return [
+      `<figure class="bilderreihe-bild"><img src="/${pfad}" alt="${unterschrift}" ` +
+        `width="${BREITE}" height="${HOEHE}" loading="lazy" decoding="async" />` +
+        `<figcaption>${unterschrift}</figcaption></figure>`,
+    ];
+  });
+  if (bilder.length === 0) return "";
+  return `<div class="bilderreihe" data-testid="bilderreihe-${bereich}">${bilder.join("")}</div>`;
+}

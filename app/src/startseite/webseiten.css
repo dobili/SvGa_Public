@@ -1,0 +1,104 @@
+/*
+ * Ergänzungen der Webseiten seit dem 8.12.2026 (Buchseite deutsch und englisch, Spielseite
+ * Chessfare): Sprachwechsel im Kopf, Platzhalter bis zum Erscheinen (Google Play, englische
+ * Shops), Listen der Vorzüge, Buchwerbung mit Cover und die waagerecht wischbare Reihe der
+ * Bildschirmfotos (src/startseite/werbebilder.ts). Baut auf startseite.css auf.
+ */
+
+/* Der Sprachwechsel ist ein kurzes Wort und nimmt nur seine Breite. */
+.startseite-aktionen [data-testid="sprachwechsel"] {
+  flex: 0 0 auto;
+  padding: 0 calc(var(--raster) * 2);
+}
+
+/* Platzhalter sehen aus wie ihr späterer Knopf, sind aber gedämpft und nicht klickbar. */
+.startseite-aktionen .platzhalter {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--raster);
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.shop-platzhalter {
+  color: var(--text-leise, var(--text));
+  border-style: dashed;
+  font-weight: 400;
+}
+
+.vorzuege {
+  margin: 0 0 var(--raster);
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}
+
+.buch-untertitel {
+  font-style: italic;
+}
+
+.buchwerbung {
+  display: flex;
+  gap: calc(var(--raster) * 2);
+  align-items: flex-start;
+}
+
+.buchwerbung img {
+  flex: 0 0 auto;
+  width: 96px;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+
+.buchwerbung p {
+  margin: 0;
+}
+
+/*
+ * Bildschirmfotos: eine Reihe zum Wischen, Fotos in Handygröße mit Unterschrift; die Reihe
+ * reicht bis an den Rand der Karte, damit man sieht, dass es weitergeht.
+ */
+.bilderreihe {
+  display: flex;
+  gap: calc(var(--raster) * 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: var(--raster) 0 calc(var(--raster) * 2);
+  margin-top: var(--raster);
+}
+
+.bilderreihe-bild {
+  flex: 0 0 auto;
+  width: min(62vw, 220px);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.bilderreihe-bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--linie-stark);
+  background: var(--navy);
+}
+
+.bilderreihe-bild figcaption {
+  margin-top: var(--raster);
+  font-size: var(--groesse-klein, 0.9em);
+  text-align: center;
+}
+
+.chessfare-download .knopf-haupt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

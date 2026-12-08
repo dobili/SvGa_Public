@@ -12,6 +12,10 @@ app/public/engine/
 app/public/maia/ort/
 app/public/daten/de/trainer/
 app/public/daten/en/trainer/
+# Privates Repository (nur der Ordner werbung/, app/skripte/hole-werbebilder.mjs): nur lokal.
+app/inhalte-privat/
+# Bildschirmfotos der Webseiten aus dem privaten Repository (app/skripte/kopiere-werbebilder.mjs)
+app/public/werbung/
 app/src/daten/generiert/
 .wrangler/
 

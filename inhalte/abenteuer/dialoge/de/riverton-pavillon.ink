@@ -143,7 +143,7 @@ Sonntag ist das letzte Spiel. Bist du so weit? #sprecher:slick #stimmung:nachden
     Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
 Trotzdem sind alle gekommen. Wer unter dem Dach keinen Platz findet, steht mit Schirm draußen am Geländer. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn zwischen zwei Zügen. #sprecher:erzaehler
-Slick hat den Tisch mit der Mulde freigeräumt. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler
+Slick hat den Steintisch neben sich freigeräumt. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler
 Er redet kaum. #sprecher:erzaehler
 Blitz? Drei Minuten. #sprecher:slick #stimmung:laechelt
 Wie es sich gehört. #sprecher:slick #stimmung:laechelt
@@ -299,7 +299,7 @@ Meine Aufgaben sind Springer, die auf zwei Figuren gleichzeitig zeigen. Du finde
 {slickAbschiedGesehen:
     Ich hab Slick und Ray mitgeschrieben, bevor die Bildschirme kamen. Die ganze Blitzpartie. #sprecher:tamsin #stimmung:froh
 - else:
-    Willst du was sehen? Slick und Ray spielen gleich Blitz. #sprecher:tamsin #stimmung:laechelt
+    Willst du was sehen? Ich hab Slick und Ray beim Blitz mitgeschrieben, Zug für Zug. #sprecher:tamsin #stimmung:laechelt
 }
 Achte nicht auf die Züge. Achte darauf, was Slick nicht sieht. #sprecher:tamsin #stimmung:nachdenklich
 + [„Ich schau zu.“]
@@ -318,7 +318,7 @@ Achte nicht auf die Züge. Achte darauf, was Slick nicht sieht. #sprecher:tamsin
     -> END
 
 === tamsin_zuschauen_wieder ===
-{slickAbschiedGesehen:Der Zettel mit Slick und Ray? Willst du ihn sehen?|Zuschauen? Slick und Ray spielen schon wieder.} #sprecher:tamsin #stimmung:laechelt
+{slickAbschiedGesehen:Der Zettel mit Slick und Ray? Willst du ihn sehen?|Mein Zettel mit Slick und Ray? Willst du ihn sehen?} #sprecher:tamsin #stimmung:laechelt
 + [„Ja.“]
     ~ beginneAufgaben("riverton.slickBeobachten")
     -> END
@@ -380,7 +380,7 @@ Also fährst du zu der anderen. #sprecher:ray #stimmung:laechelt
 
 === ray_mulde ===
 ~ moldeGefuehlt = true
-Er legt seine große Hand auf den Stein. #sprecher:erzaehler
+Er geht zum Steintisch und legt seine große Hand auf den Stein. #sprecher:erzaehler #gehe:ray>18,9
 Hier hab ich neunundsechzig gegen Odum verloren. Und zweiundsiebzig. #sprecher:ray #stimmung:laechelt
 Und jedes Jahr danach. Der Stein ist hier dünner als da drüben – fühl mal. #sprecher:ray #stimmung:laechelt
 * [Die Hand auf den Stein legen]

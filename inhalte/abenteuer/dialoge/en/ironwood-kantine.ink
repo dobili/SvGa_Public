@@ -87,9 +87,11 @@ VAR amplatz = true
 }
 {
 - not bigJoeGetroffen: -> big_joe_erkennt
-- not briefFuerRuben and not lastkahnFrei: -> big_joe_brief
+// Spieltest P6 Akt 2 (8.12.2026): Nach dem Sieg erst die Nadel, dann der Brief (vorher kam der
+// Umschlag dazwischen, und der Satz vom Kaffee lief zweimal).
 - nadelIronwood > clubkampfIronwoodNadel: -> big_joe_nach_sieg
 - revancheIronwood: -> big_joe_nach_revanche
+- not briefFuerRuben and not lastkahnFrei: -> big_joe_brief
 - kaufGesehen: -> big_joe_nach_kauf
 - ausgangIronwoodMama != "" and ausgangIronwoodMama != "abgebrochen" and not mamaSpielt: -> mama_nach_partie
 - not (reiheHankBestanden and reihePriyaBestanden): -> big_joe_reihe_offen
@@ -360,7 +362,9 @@ When Mama appears in the doorway, it goes as quiet as a church. #sprecher:erzaeh
 // spricht erst vier Zeilen später, die Zeilen dazwischen erzählen ihren Weg.
 // Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
 // Stahlbrett war „Weiter“ bei „Am Stahlbrett“ über 8 Sekunden gesperrt).
-Big Joe stands up. He says nothing, she says nothing. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+Big Joe straightens up. He says nothing, she says nothing. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+// Spieltest P6 Akt 2 (8.12.2026): Die Umarmung kam, bevor Mama nach 26 Feldern da war.
+Her footsteps on the floorboards are the only sound. #sprecher:erzaehler #pause:2
 She walks the whole length of the long room. He comes three steps toward her and holds her as if she might break. #sprecher:erzaehler #pause:2
 Laurie. #sprecher:bigJoe #stimmung:ueberrascht
 You could have rung the bell again. #sprecher:mutter #stimmung:bitter
@@ -423,18 +427,20 @@ There's oil in the cupboard. #sprecher:bigJoe #stimmung:lacht
 ~ mamaMomentGesehen = true
 // Gutachten L1.1: Das Bild von 2001 und „Ich hab ihn gesehen“ fallen in der Partie, unabhängig vom
 // Ausgang; als Einblendung, nicht als Aussage über die Stellung der Engine.
-Her pieces advance, one after another, beautiful and determined, toward your king. #sprecher:erzaehler
-A few moves later you see it. Her queen, far forward. #sprecher:erzaehler #musik:aus #bild:schraege
-Behind it, on the same diagonal, the square her rook wants. And your bishop, in the corner. #sprecher:erzaehler
-You go cold. Not exactly the same position, but the same picture. #sprecher:erzaehler #pause:2
+// Spieltest P6 Akt 2 (8.12.2026): Der Moment kommt nach Zug 28 in jeder Stellung (Mama hatte
+// schon keine Dame mehr). Deshalb erzählt er das Bild von 2001, nicht das Brett.
+Mama plays faster now, beautiful and determined, the way she used to. #sprecher:erzaehler
+Then a picture slides in front of the board, the final of 2001. Her queen, far forward. #sprecher:erzaehler #musik:aus #bild:schraege
+Behind it, on the same diagonal, the square her rook wanted. And Joe's bishop, in the corner. #sprecher:erzaehler
+You go cold. It isn't this game. But Mama looks at the board as if it were. #sprecher:erzaehler #pause:2
 * [“Ambrose.”]
 - I see it. #sprecher:ambrose #stimmung:ueberrascht
 * [“What do I do?”]
 - He is silent. The stove rumbles. #sprecher:erzaehler #pause:2
 You play chess. With your mother. #sprecher:ambrose #stimmung:nachdenklich #bild:aus
 She didn't come here to be spared. #sprecher:ambrose #stimmung:nachdenklich
-Mama's hand is already hovering over the rook. Then she stops. #sprecher:erzaehler
-She isn't looking at her attack. Her eyes travel along the diagonal, square by square, into your corner. #sprecher:erzaehler #pause:3
+Mama's hand is already hovering over the board. Then she stops. #sprecher:erzaehler
+She isn't looking at her attack. Her eyes travel along the diagonals, square by square, into every corner. #sprecher:erzaehler #pause:3
 Big Joe has closed his eyes. Mama pulls her hand back. #sprecher:erzaehler
 I saw it. The bishop. #sprecher:mutter #stimmung:hatIhnGesehen #musik:mama.vollstaendig
 This time I saw it. #sprecher:mutter #stimmung:hatIhnGesehen
@@ -470,7 +476,7 @@ And look him in the face while you do. That's half of it. #sprecher:ambrose #sti
 
 // Kapitel 27: Mamas Satz unter dem Finale (Tunnel, nur mit dem blauen Heft).
 === heft_satz ===
-Mama opens the blue notebook and takes a ballpoint pen out of Hank's breast pocket without asking. #sprecher:erzaehler
+Mama opens the blue notebook and takes the ballpoint pen out of Big Joe's breast pocket without asking. #sprecher:erzaehler
 Under “Final. May 12, 2001” she writes a single sentence: “It happens to everyone. Me too.” #sprecher:erzaehler #bild:heft_neuer_satz
 She turns the page. On the next page there are three sentences in your handwriting. #sprecher:erzaehler #bild:aus
 You've been writing in my notebook. #sprecher:mutter #stimmung:ueberrascht
@@ -534,7 +540,7 @@ Pins. Want some? #sprecher:hank #stimmung:laechelt
 - not priyaGetroffen:
     ~ priyaGetroffen = true
     A young woman with a hard hat and a notebook waves at you. In the notebook: bridges and chess diagrams. #sprecher:erzaehler
-    Priya. Work-study student. #sprecher:priya #stimmung:froh
+    {bigJoeGetroffen:I'm Priya, the one with the statics. Work-study student.|Priya. Work-study student.} #sprecher:priya #stimmung:froh
     I want to build bridges someday. And skewers are like a statics calculation! #sprecher:priya #stimmung:laechelt
     {reiheHankBestanden: -> priya_reihe}
     But Hank first. Big Joe wants it that way. #sprecher:priya #stimmung:laechelt

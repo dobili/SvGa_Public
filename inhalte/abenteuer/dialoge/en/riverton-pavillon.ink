@@ -143,7 +143,7 @@ Sunday's the last game. Are you ready? #sprecher:slick #stimmung:nachdenklich
     On Sunday it really pours. It drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
 Everyone came anyway. Whoever can't find a spot under the roof stands outside at the railing with an umbrella. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn between two moves. #sprecher:erzaehler
-Slick has cleared off the table with the hollow. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler
+Slick has cleared the stone table next to him. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler
 He hardly talks. #sprecher:erzaehler
 Blitz? Three minutes. #sprecher:slick #stimmung:laechelt
 The way it should be. #sprecher:slick #stimmung:laechelt
@@ -299,7 +299,7 @@ My puzzles are knights pointing at two pieces at once. You find them before I ge
 {slickAbschiedGesehen:
     I wrote down Slick and Ray before the screens came. The whole blitz game. #sprecher:tamsin #stimmung:froh
 - else:
-    Want to see something? Slick and Ray are about to play blitz. #sprecher:tamsin #stimmung:laechelt
+    Want to see something? I wrote down Slick and Ray playing blitz, move by move. #sprecher:tamsin #stimmung:laechelt
 }
 Don't watch the moves. Watch what Slick doesn't see. #sprecher:tamsin #stimmung:nachdenklich
 + [“I'll watch.”]
@@ -318,7 +318,7 @@ Don't watch the moves. Watch what Slick doesn't see. #sprecher:tamsin #stimmung:
     -> END
 
 === tamsin_zuschauen_wieder ===
-{slickAbschiedGesehen:The note with Slick and Ray? Want to see it?|Watch? Slick and Ray are playing again.} #sprecher:tamsin #stimmung:laechelt
+{slickAbschiedGesehen:The note with Slick and Ray? Want to see it?|My note with Slick and Ray? Want to see it?} #sprecher:tamsin #stimmung:laechelt
 + [“Yes.”]
     ~ beginneAufgaben("riverton.slickBeobachten")
     -> END
@@ -380,7 +380,7 @@ So you drive to the other. #sprecher:ray #stimmung:laechelt
 
 === ray_mulde ===
 ~ moldeGefuehlt = true
-He lays his big hand on the stone. #sprecher:erzaehler
+He walks over to the stone table and lays his big hand on the stone. #sprecher:erzaehler #gehe:ray>18,9
 This is where I lost to Odum in sixty-nine. And seventy-two. #sprecher:ray #stimmung:laechelt
 And every year after. The stone is thinner here than over there – feel it. #sprecher:ray #stimmung:laechelt
 * [Put your hand on the stone]

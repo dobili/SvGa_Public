@@ -267,8 +267,8 @@ Du legst das Foto auf den Küchentisch. Dorthin, wo der Zettel gelegen hat. #spr
 Mama ist eben von der Frühschicht gekommen. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15
 Dann sieht sie es. #sprecher:erzaehler
 * [„Ich hab das gefunden.“]
-- Sie setzt sich. Nicht auf den Stuhl, an dem sie steht. #sprecher:erzaehler
-Auf den nächsten, als wäre der Weg zu weit. #sprecher:erzaehler #pause:2
+- Sie sucht mit einer Hand nach Halt. #sprecher:erzaehler
+Der nächste Stuhl ist zu weit weg. Sie bleibt stehen. #sprecher:erzaehler #pause:2
 {held}. Du warst in Ironwood, bei Oma Ruth. #sprecher:mutter #stimmung:verschlossen
 * [„Und bei Big Joe. Er lässt grüßen.“]
 - Und es tut ihm leid. Das sagst du auch. #sprecher:erzaehler
@@ -297,7 +297,7 @@ Du. Es ging ja. #sprecher:mutter #stimmung:nachdenklich
 - Zwei. Es waren zwei. #sprecher:mutter #stimmung:lachtOhneSpott
 Ich hab mich so erschrocken. #sprecher:mutter #stimmung:lachtOhneSpott
 Du legst das blaue Heft neben das Foto, aufgeschlagen auf der letzten Seite. Mama sieht auf die leere Stelle. #sprecher:erzaehler #bild:blaues_heft
-Sie steht auf, geht zum Fenster und schiebt die Hände in die Ärmel ihrer Strickjacke. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
+Sie geht zum Fenster und schiebt die Hände in die Ärmel ihrer Strickjacke. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
 Gut. Eine Partie. #sprecher:mutter #stimmung:denktNach
 In Ironwood. Ich will den Raum sehen. #sprecher:mutter #stimmung:laechelt
 Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmung:laechelt

@@ -107,7 +107,10 @@ def schalter(daten: Path = DATEN) -> dict[str, dict[str, str]]:
         for angabe in ort["karten"]:
             dateien = [angabe["datei"], *(angabe.get("zustaende") or {}).values()]
             namen_je_karte[angabe["kennung"]] = set().union(*(_objektnamen(daten / d) for d in dateien))
+            spaet = set(angabe.get("fassung_beim_betreten") or [])
             for bedingung in angabe.get("zustaende") or {}:
+                if bedingung in spaet:  # gilt erst beim nächsten Betreten (orte.json, 8.12.2026)
+                    continue
                 trage(bedingung, angabe["kennung"], "fassung")
             szene = daten / "szenen" / Path(angabe["datei"]).name
             if szene.exists():

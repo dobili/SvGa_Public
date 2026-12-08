@@ -47,15 +47,15 @@ Sie macht Kakao und stellt Juno Fragen, als wäre Juno die Hauptperson. Juno bea
 Komm. Ich zeig dir was. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,5>nebenbei #schwenk:omaRuth
 Sie wird mir böse sein. Soll sie. #sprecher:omaRuth #stimmung:laechelt
 Mamas altes Zimmer, gleich neben der Küche. Von damals weißt du nur noch den Kakao, nicht diese Tür. #sprecher:erzaehler #gehe:held>10,5 #schwenk:held
-Poster von Bands, eine gehäkelte Decke. Durchs Fenster sieht man die Schornsteine. #sprecher:erzaehler
-An der Wand ein Foto: ein Mädchen, die Hände in den Ärmeln, über einem Brett. #sprecher:erzaehler #bild:foto2001
+Ein schmales Bett mit lila Decke, ein Schreibtisch, ein Kleiderschrank. Alles noch da. #sprecher:erzaehler
+Oma Ruth holt ein Foto aus der Schreibtischschublade: ein Mädchen, die Hände in den Ärmeln, über einem Brett. #sprecher:erzaehler #bild:foto2001
 „Jugendmeisterschaft des Bundesstaats 2001. Finale. Laura M., Stahlwerker-Club Ironwood.“ #sprecher:erzaehler
 ~ gibFund("foto2001")
 Sie sieht so sicher aus. #sprecher:erzaehler #bild:aus #pause
 // Lektorat Akt 2 (17.11.2026): Das Formular ist damit gesehen; beim Ansehen danach kommt nur
 // noch der kurze Satz, nicht dieselbe Beschreibung ein zweites Mal.
 ~ partieformular2001Gesehen = true
-Daneben unter Glas ein Partieformular. Um den dreiunddreißigsten Zug ist ein Kreis, so fest gedrückt, dass das Papier fast durch ist. #sprecher:erzaehler #bild:partieformular2001
+An der Wand hängt unter Glas ein Partieformular. Um den dreiunddreißigsten Zug ist ein Kreis, so fest gedrückt, dass das Papier fast durch ist. #sprecher:erzaehler #bild:partieformular2001
 Sie hat es eingerahmt und nie wieder angesehen. #sprecher:omaRuth #stimmung:nachdenklich #bild:aus
 Deine Mutter war das stillste Kind der Straße. Außer, wenn sie gewonnen hat. #sprecher:omaRuth #stimmung:laechelt
 Dann hat man sie bis zum Werkstor gehört. #sprecher:omaRuth #stimmung:laechelt

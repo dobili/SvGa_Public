@@ -29,6 +29,7 @@ VAR held = "Du"
 VAR kiraGetroffen = false
 VAR annekGetroffen = false
 VAR annekSchachGelernt = false
+VAR diplomtagAufgebaut = false
 VAR jossGetroffen = false
 // Setzt die Hülle nach der Partie gegen Kira (R42).
 VAR ausgangHochebeneFalkeUndBison = ""
@@ -165,6 +166,7 @@ Your knight jumps like our hawk. Only more cowardly. #sprecher:annek #stimmung:l
 It isn't allowed to fly on afterward. #sprecher:annek #stimmung:lacht
 And the rook is a bison that forgot how to jump. Poor thing. #sprecher:annek #stimmung:lacht
 After a quarter of an hour she plays her first game. She loses, laughs and sets up again right away. #sprecher:erzaehler
+Tomorrow is Diploma Day. Come by again, you won't recognise the schoolyard. #sprecher:annek #stimmung:froh
 {not abschiedGesehen:
     Two games on the same board. I always thought there was only one. #sprecher:ambrose #stimmung:friedlich
 }
@@ -258,6 +260,9 @@ VAR ambroseSprichtWieder = false
 - not annekSchachGelernt:
     The poster says “Diploma Day – coming soon!”. Three stone tables are already waiting with boards. #sprecher:erzaehler
     -> END
+- not diplomtagAufgebaut:
+    The poster now says “Diploma Day – tomorrow!”. #sprecher:erzaehler
+    -> END
 - diplomFertig:
     Kira has taped her diploma to the bleachers. With a hawk and a bison. #sprecher:erzaehler
     -> END
@@ -339,3 +344,11 @@ A signpost: “School 400 m”. Someone has drawn a little bison underneath. #sp
 The yellow school bus. A forgotten pocket chess set lies on the back seat. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Ereignisfolge (Wunsch des Autors, 8.12.2026): Der Schulhof wird über Nacht umgebaut. Die Fassung
+// gilt erst beim nächsten Betreten (orte.json `fassung_beim_betreten`); dieser Eingang erzählt es.
+=== diplomtag_aufgebaut ===
+~ diplomtagAufgebaut = true
+Overnight they have rebuilt the schoolyard: a grandstand of planks, stone tables with boards, pennants between the lamps. #sprecher:erzaehler #uhr:morgen
+Kira comes running across the yard, a stack of painted diplomas in her hands. #sprecher:erzaehler
+-> END

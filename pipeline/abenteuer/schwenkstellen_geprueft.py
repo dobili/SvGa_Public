@@ -117,6 +117,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "capital-arena-halle:Am Pressetisch sitzt Dr. Lin", "capital-arena-halle:Dr. Lin legt die Mappe auf",
         "capital-arena-halle:Nova sieht auf die Stellung,", "capital-arena-halle:Kade sitzt bei Nova. Sie",
         "capital-arena-halle:Kade Sterling sieht auf einen", "capital-arena-halle:Kade Sterling gibt dir die",
+        "ironwood-kantine:Big Joe lacht so laut, dass", "ironwood-kantine:Du hast Mama noch nie so",
+        "ironwood-kantine:Um eins singt Big Joe. Um", "ironwood-mamas-zimmer:Oma Ruth holt ein Foto aus",
         "capital-arena-halle:Du legst Dr. Lin deine eigene", "cedar-creek-aussen:Ein großes, glänzendes",
         "cedar-creek-aussen:Das Wort liegt zwischen euch", "cedar-creek-aussen:{gefundenSchluessel:Die Frau",
         "cedar-creek-aussen:Rosa klappt das Magnetbrett auf", "cedar-creek-aussen:Das Plakat hängt über",
@@ -206,7 +208,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-bahnhofshalle:Die Uhr schlägt, schwer", "riverton-bahnhofshalle:Juno schläft noch auf der",
         "riverton-bahnhofshalle:Du sitzt wieder auf der Bank",
         "riverton-bahnhofshalle:Auf Mr. Harlans Bank liegen", "riverton-bahnhofshalle:Auf der Bank neben",
-        "riverton-pavillon:{~Regen trommelt aufs", "riverton-pavillon:Slick hat den Steintisch neben",
+        "riverton-pavillon:{~Regen trommelt aufs",
         "riverton-pavillon:Slick grinst, schief, mit", "riverton-pavillon:Er beugt sich vor, und einen",
         "riverton-pavillon:Slick legt seinen König nicht", "riverton-pavillon:Slick spielt unten auf der",
         "riverton-pavillon:Slick nickt dir zu.",
@@ -292,7 +294,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "port-delacroix-turnhalle:Sechs Züge später steht dein",
         "port-delacroix-werkstatt:Das größte ist der König. Das",
         "port-delacroix-werkstatt:„Zeig es noch mal. Das mit",
-        "riverton-pavillon:Steintische mit eingelassenen", "riverton-pavillon:{angesprochen:Er schlägt auf",
         "riverton-pavillon:Er steckt dir die Nadel an,", "silicon-bay-akademie:Eine andere Partie. Ein Opfer",
         "silicon-bay-aussen:Seine Uhr lief. Er hat",
         "summit-city-aussen:Auf dem Gipfelfelsen steht", "summit-city-huette:Ein Turm, der hängt und hängt",
@@ -377,7 +378,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "pinewood-camp-aussen:Ein junger Mann mit Gitarre",
     ),
     "kurz": (
-        "riverton-pavillon:Draußen am Geländer geht ein Murmeln",
     ),
     "aufbruch": (
         "capital-arena-aussen:Der Weg führt zurück zum", "port-delacroix-aussen:Zurück auf den Deichweg",

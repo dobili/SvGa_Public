@@ -7,6 +7,10 @@ spät wie möglich spielt.
 """
 
 AUSNAHMEN: dict[str, str] = {
+    "riverton.parkclub:5": "Schritt 5 ist der Clubkampf (Sieg oder Remis). Die Montagsfassung ohne "
+    "Ray setzt erst eingang_pavillon, und dessen Eingang gilt nur nach clubkampfRivertonBesprochen, "
+    "das slick_nach_sieg nach Sieg oder Remis setzt; der Schritt ist dann schon erfüllt (Befund des "
+    "Autors 8.12.2026 abends: Montag erst beim nächsten Betreten).",
     "desertSprings.postRivale:1": "Schritt 1 ist kiste_beginn, das erste Gespräch mit {rivale} im "
     "Antiquariat (setzt kisteBegonnen). kisteSiebenFertig setzt erst kiste_ende, das der Verteiler "
     "victor nur nach kisteBegonnen, Revanche und Studie erreicht. Wer zuerst bei {rivale} war, liest "

@@ -493,7 +493,7 @@ Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprech
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
 // Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
-Am Samstag klingelt draußen eine Fahrradklingel. Vor der Haustür wartet Juno{fahrradErhalten:, schon neben deinem grünen Rad| mit einem geliehenen grünen Rad}. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
+Am Samstag klingelt es draußen. Vor der Haustür wartet Juno, den Rucksack schon auf dem Rücken. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
 ~ reise("mapleFalls.aussen", "start")
 -> END
 

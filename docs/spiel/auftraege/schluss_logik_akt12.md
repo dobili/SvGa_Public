@@ -160,6 +160,19 @@ Erledigt:
   Lieferungen“, Kiste unter Maries Brett, Kiste am Flussufer, Blechschild mit Finken, Schild am Steg.
   Juno im Zedernwald (begleiter_fort): im Spiel über die Begleiterregel cedarCreek dabei; das Werkzeug
   kennt `begleiter` aus orte.json nicht und sein Test hält den Fund als Beispiel des Autors offen.
+- **Montag im Pavillon erst nach dem Verlassen (Befund des Autors, 8.12.2026 abends):** Nach dem
+  Sieg gegen Slick sprang das nächste Gespräch sofort zum Montag („fahrt ihr noch einmal hin“), der
+  Held stand noch im Pavillon. Grundsatz des Autors: Eine Karte wechselt ihre Fassung nicht, solange
+  der Held auf ihr steht. Jetzt sagt Slick nach dem Clubkampf nur „Komm am Montag wieder“
+  (slick_bis_montag); der Schnitt mit `#uhr:15+1` und der Reise in die Montagsfassung kommt als
+  Eingang beim nächsten Betreten (eingang_pavillon, orte.json). Der Questschritt „Montag“ wartet auf
+  den Knoten `montag` und zeigt auf den Pavilloneingang in Riverton.
+- **Keine Karte wechselt unter den Füßen (ereignisfolge, Akt 1–2):** Pavillon-Schnitt setzt die
+  Variable direkt vor die Reise; die ausgepackte Wohnzimmerfassung gilt erst ab `nachtImLesesaal`
+  (der Held ist in Cedar Creek), nicht schon beim Gespräch über den Aufbruch. 20 Fälle mit Grund in
+  ereignisfolge_geprueft.py (Figuren kommen und gehen sichtbar über die Auftrittsregel; Dialoge,
+  die mit Szenenbild oder Reise enden, weil die App erst am Dialogende umbaut; unmittelbare Folgen
+  einer Handlung: Kartons, Steg, Taue, Fahrrad, Tisch). Obergrenze 52 → 30.
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 
@@ -174,6 +187,9 @@ Offen, mit Grund:
 | Held Gesicht an Gesicht mit Hector (041 bis 049) | Hector steht auf 6,3 hinter der Theke; das Feld davor ist Theke, also kommt man nur seitlich auf 7,3 an ihn heran. Empfehlung: Ansprechen über einen Tresen (Treffer zwei Felder weit, wenn das Feld davor Tresen ist), eigene Regel in ausloeserebene.ts mit Kollisionswissen; nicht in dieser Runde |
 | Held auf der Tischplatte im Diner (051) | Kein Ankunftsfeld (die Ankunft liegt in beiden Fassungen auf 5,11, freier Boden); er stand zum Ansprechen von Delgado in der Nische auf 13,4, also eine Kollisionslücke am Nischentisch, an S3 (Bauteile) |
 | Wasserfall vom Steg nicht zu sehen (029) | Das Schwenkziel `mf12WasserfallBand` liegt am oberen Kartenrand (30,1), das Bild ragt fast ganz hinaus; Kartenbild, an S3 |
+| Team kommt in Cedar Creek an (ereignisfolge, teamAngekommen) | Die Fassung „samstag“ mit dem Bus erscheint erst nach dem Gespräch, der Text sagt aber gleich „Auf der Straße steht der Bus“. Empfehlung: Schnitt wie beim Pavillon (Variable setzen, Reise auf dieselbe Karte, Rest als Eingang); cedarCreek.aussen hat schon einen Eingang (ankunft), daher Verteilerknoten nötig |
+| Kauf des Werks in Ironwood (ereignisfolge, kaufGesehen) | Schnee, Schild und vermietete Fassung kommen erst nach dem Gespräch („Es dauert neun Tage“). Big Joe, Hank, Priya, Mama hängen mit `nicht kaufGesehen` und Auftritt am Beginn der Szene. Empfehlung: neue Variable kaufSzene für die Figuren, Schnitt mit Reise auf dieselbe Karte, Rest als Eingang |
+| Bildschirm im Clubraum (ereignisfolge, victorGesehen) | Hale lässt den Bildschirm da, er erscheint erst nach dem Gespräch. Empfehlung: Rollpult als Möbel mit Auftritt (wie Figuren) oder Fassung erst beim nächsten Betreten |
 | Flussweg-Gegnerin ohne Aktion | Kein Auslöser in der Nähe, also nicht der Ansprechvorrang; Ursache noch nicht gefunden |
 
 ## Bildwünsche (an den Bild-Helfer)

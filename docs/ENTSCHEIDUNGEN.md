@@ -9955,3 +9955,6 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
 - **Epilog nach dem Abspann:** Lily erscheint auf dem Dachboden erst nach der Herbst-Montage
   (`epilogHinauf`). Dialogschritte in quests.json dürfen eine `variable` nennen, die den Schritt
   ebenfalls erfüllt (nachgeholt wie Runden und Partien); `mapleFalls.epilog` nennt `epilogGesehen`.
+- **Fassungswechsel nur außerhalb (Befund des Autors 8.12.2026 abends):** Was eine Karte durch ein
+  Ereignis verändert, zeigt sie erst beim nächsten Betreten; der Schnitt läuft dann als Eingang
+  (Beispiel Pavillon Riverton: eingang_pavillon nach clubkampfRivertonBesprochen).

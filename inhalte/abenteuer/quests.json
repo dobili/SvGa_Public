@@ -794,11 +794,11 @@
           "text": "quest.parkclub.schrittMontag",
           "ereignis": {
             "art": "dialog",
-            "knoten": "riverton-pavillon.slick_alltag"
+            "knoten": "riverton-pavillon.montag"
           },
           "ziel": {
-            "karte": "riverton.pavillon",
-            "objekt": "slick"
+            "karte": "riverton.aussen",
+            "objekt": "pavillonEingang"
           }
         },
         {

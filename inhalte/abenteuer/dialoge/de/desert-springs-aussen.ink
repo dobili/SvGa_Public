@@ -265,7 +265,6 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
     Der Highway führt nach Norden, durch die Wüste, Richtung Berge. #sprecher:erzaehler
     -> END
 }
-~ highwayAufbruchGesehen = true
 // Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
 Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9+90
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
@@ -279,6 +278,9 @@ Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm 
 * [Weiterfahren]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose ist leichter seit dem Canyon. Er lobt einen Bauern, der einfach ein Feld vorrückt. #sprecher:erzaehler #szenenbild:wuestenhighway
+// Ereignisfolge (8.12.2026): erst unter dem Szenenbild, damit die Meisterschaftsfassung (Autos, Banner)
+// und Juno nicht vor den Augen des Helden erscheinen.
+~ highwayAufbruchGesehen = true
 Hässlich. Und vollkommen richtig. #sprecher:ambrose #stimmung:lacht
 Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprecher:ambrose #stimmung:lacht
 Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, über der Tür ein Neonschild: „ING'S DINER“. #sprecher:erzaehler #uhr:10

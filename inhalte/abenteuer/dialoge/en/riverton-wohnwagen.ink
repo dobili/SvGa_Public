@@ -26,7 +26,7 @@ VAR slickAbschiedGesehen = false
 
 === slick_abschied ===
 ~ slickAbschiedGesehen = true
-Inside it's cramped and warm. His courier bag leans in the corner. #sprecher:erzaehler #musik:riverton.wohnwagen
+Inside it's cramped and warm. Slick still has his courier bag over his shoulder. #sprecher:erzaehler #musik:riverton.wohnwagen
 On a shelf above the bed stand trophies. #sprecher:erzaehler
 They're made of soda cans, cut open, bent, held with wire. “Park Champion 2019.” “Best Loser 2017.” #sprecher:erzaehler
 The old man built those. One every year. #sprecher:slick #stimmung:nachdenklich

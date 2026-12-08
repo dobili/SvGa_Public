@@ -47,13 +47,6 @@ GEPRUEFT: dict[str, str] = {
     "ausser_sicht_quer:slick:riverton-pavillon.slick_alltag@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht_quer:slick:riverton-pavillon.slick_nach_revanche@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht_quer:slick:riverton-pavillon.slick_unterwegs@riverton.pavillon": NACH_PARTIE_MONTAG,
-    "ausser_sicht:pruitt:goldmine.eingang_offen@ghostTown.aussen": (
-        "Erzählt, was Mr. Pruitt vorher getan hat (Bretter abgenommen); der Stollen ist erst nach "
-        "grabGesehen offen, dann ist Pruitt im Saloon (ghostTown.pruittAussen nur bis zum Grab)"
-    ),
-    "ausser_sicht_quer:pruitt:goldmine.eingang_offen@ghostTown.aussen": (
-        "Wie ausser_sicht: frühere Handlung, Pruitt ist dann nicht mehr draußen"
-    ),
     "ausser_sicht:mutter:ironwood-kantine.mama_nach_partie@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:mutter:ironwood-kantine.heft_satz@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:mutter:ironwood-kantine.mama_karte@ironwood.kantine": NACH_PARTIE_KANTINE,

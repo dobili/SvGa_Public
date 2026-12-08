@@ -45,7 +45,7 @@
           "geraeusch": "klang/wasserfall.m4a",
           "zustaende": {
             "ersterAbendGesehen": "karten/maple-falls-wohnzimmer-tisch.json",
-            "aufbruchGesehen": "karten/maple-falls-wohnzimmer-ausgepackt.json"
+            "nachtImLesesaal": "karten/maple-falls-wohnzimmer-ausgepackt.json"
           },
           "eingang": {
             "dialog": "maple-falls-wohnzimmer.eingang",
@@ -1531,8 +1531,8 @@
           "innen": true,
           "musik": "musik/riverton.pavillon.m4a",
           "eingang": {
-            "dialog": "riverton-pavillon.montag",
-            "wenn": "rivertonMontagGesehen und nicht rivertonMontagErlebt"
+            "dialog": "riverton-pavillon.eingang_pavillon",
+            "wenn": "clubkampfRivertonBesprochen und nicht rivertonMontagErlebt"
           },
           "zustaende": {
             "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",
@@ -4362,8 +4362,9 @@
           "innen": true,
           "musik": "musik/port-delacroix.innen.m4a",
           "zustaende": {
-            "musikhausOffen": "karten/port-delacroix-musikhaus-neu.json"
-          }
+            "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json"
+          },
+          "fassung_beim_betreten": ["simultanGedankt und nadelDesertSprings > 0"]
         },
         {
           "kennung": "portDelacroix.villa",
@@ -4892,7 +4893,7 @@
           "kennung": "desertSprings.aussen",
           "datei": "karten/desert-springs-aussen.json",
           "zustaende": {
-            "endeAkt3Gesehen": "karten/desert-springs-aussen-meisterschaft.json"
+            "highwayAufbruchGesehen": "karten/desert-springs-aussen-meisterschaft.json"
           },
           "name": "ort.desertSprings.aussen",
           "innen": false,
@@ -5380,6 +5381,11 @@
           "musik_nacht": "musik/hochebene.nacht.m4a",
           "zustaende": {
             "nicht annekSchachGelernt": "karten/hochebene-schule-vor-diplom.json"
+          },
+          "fassung_beim_betreten": ["nicht annekSchachGelernt"],
+          "eingang": {
+            "dialog": "hochebene.diplomtag_aufgebaut",
+            "wenn": "annekSchachGelernt und nicht diplomtagAufgebaut"
           }
         },
         {
@@ -5396,7 +5402,7 @@
           "name": "figur.kira.name",
           "sprite": "figuren/kira.png",
           "dialog": "hochebene.ereignis_diplom",
-          "wenn": "annekSchachGelernt und nicht diplomFertig"
+          "wenn": "diplomtagAufgebaut und nicht diplomFertig"
         },
         {
           "kennung": "hochebene.kira",

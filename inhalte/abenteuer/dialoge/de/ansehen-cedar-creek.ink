@@ -79,7 +79,7 @@ VAR abschiedGesehen = false
     Die Kellertür bleibt zu. Dahinter tropft es leise. #sprecher:erzaehler
 - else:
     ~ angesehenKellertuer = true
-    Eine schlichte Holztür, abgeschlossen. Dahinter liegen Heizung und Lager, den Schlüssel hat der Hausmeister. #sprecher:erzaehler
+    Eine schwere Tür mit rostigem Riegel. Auf einem Zettel steht: „Heizung und Lager. Schlüssel beim Hausmeister.“ #sprecher:erzaehler
     Abgeschlossen. #sprecher:erzaehler
 }
 -> END
@@ -101,7 +101,7 @@ VAR abschiedGesehen = false
     Der Springer an der Wand greift von seinem Feld aus drei Kartons auf einmal an. #sprecher:erzaehler
 - else:
     ~ angesehenWasserfleck = true
-    Auf dem Boden ein dunkler Fleck, genau in der Form eines Springers. #sprecher:erzaehler
+    An der Wand ein Wasserfleck, genau in der Form eines Springers. #sprecher:erzaehler
     {not abschiedGesehen:
         Ein Springer. Das Wasser hat sich Mühe gegeben. #sprecher:ambrose #stimmung:laechelt
     }

@@ -79,7 +79,7 @@ VAR abschiedGesehen = false
     The basement door stays shut. Behind it, something drips quietly. #sprecher:erzaehler
 - else:
     ~ angesehenKellertuer = true
-    A plain wooden door, locked. Behind it are the heating and the storeroom; the janitor has the key. #sprecher:erzaehler
+    A heavy door with a rusty bolt. A note says: “Heating and storage. Key with the janitor.” #sprecher:erzaehler
     Locked. #sprecher:erzaehler
 }
 -> END
@@ -101,7 +101,7 @@ VAR abschiedGesehen = false
     From its square, the knight on the wall attacks three boxes at once. #sprecher:erzaehler
 - else:
     ~ angesehenWasserfleck = true
-    A dark stain on the floor, exactly in the shape of a knight. #sprecher:erzaehler
+    A water stain on the wall, exactly in the shape of a knight. #sprecher:erzaehler
     {not abschiedGesehen:
         A knight. The water really made an effort. #sprecher:ambrose #stimmung:laechelt
     }

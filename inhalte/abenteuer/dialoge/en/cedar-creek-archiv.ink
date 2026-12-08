@@ -60,10 +60,9 @@ VAR abschiedGesehen = false
 
 === eingang ===
 ~ archivBetreten = true
-// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 22, 23): Die Treppe ist gerade, die Lampe steht
-// auf dem Lesetisch; der Text folgt dem Bild.
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 22): Die Treppe ist gerade; der Text folgt dem Bild.
 A steep wooden staircase leads down. It smells of books that got wet. #sprecher:erzaehler
-A single lamp burns on the reading table. It flickers. #sprecher:erzaehler
+A single lamp hangs from the ceiling on its cord. It flickers. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Karton

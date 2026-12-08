@@ -1020,20 +1020,6 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
       genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
       Abfahrt nach Silicon Bay. Passt es?
-- [ ] Q-CF2. **Cloudflare: Beta baut rot, weil die Vorschau „beta“ voll ist (ersetzt Q-CF1):** Der
-      Bau von beta ist lokal genau nachgestellt (Stand 00f9419d, `npm ci && npm run build` mit
-      Zweig beta): grün in 2 Minuten, Größe und Dateizahl in den Grenzen. Bei Cloudflare baut
-      derselbe Inhalt unter einem anderen Zweignamen grün (Vorschau `schluss-release`, viermal),
-      ebenso main und chessfare. Rot ist nur die Vorschau „beta“ des Workers
-      `schach-von-grund-auf`. Cloudflare erlaubt höchstens 100 Deployments je Vorschau; die
-      Beta bekommt seit dem 7.11. bei jedem Push eines und ist am 7.12. an diese Grenze gestoßen.
-      **Empfehlung:** Workers & Pages › `schach-von-grund-auf` › Deployments (oder „Previews“) ›
-      die Vorschau „beta“ löschen (alte Deployments gehen weg, der nächste Push legt sie neu an;
-      die Adresse `beta-schach-von-grund-auf…workers.dev` bleibt gleich, Access bleibt bestehen).
-      Zum Bestätigen vorher: den roten Bau öffnen (etwa ba46de19 vom 8.12., 0.3.161) und in den
-      letzten Zeilen nach „limit“, „preview“ oder „deployments“ sehen; die Zeilen gern in den Chat.
-      Steht dort etwas anderes (etwa „timed out“ oder „cache“), stattdessen Settings › Build ›
-      Build cache › „Clear cache“. **Antwort:** „Q-CF2 gelöscht“ oder die Protokollzeilen.
 
 ### Schlussrunde: Logik in Akt 1, Akt 2 und Nachspiel (8.12.2026)
 
@@ -1112,3 +1098,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem
       schwarzen König. Kommst du über die Treppe zur Tür hinein? Im Wohnzimmer liegt nach dem
       Epilog der Poststapel mit Gummiband auf dem Esstisch. Passt es?
+- [ ] Q-CF4. **Cloudflare: Grafiktoken der Beta erneuern:** Die Beta (Vorschau „beta“ von
+      schach-von-grund-auf) lieferte am 8.12.2026 das Spiel ohne Grafik aus (nur Farbquadrate),
+      weil ihr GRAFIK_TOKEN nicht mehr galt. Oben bei Cloudflare den Zweig auf „beta“ stellen,
+      Settings › Variables and Secrets › GRAFIK_TOKEN durch das neue Token von heute ersetzen.
+      Seit 0.3.163 bricht der beta-Bau ohne gültiges Token ab, statt Platzhalter auszuliefern;
+      die letzte gute Fassung bleibt dann online. **Antwort:** „Q-CF4 erledigt“.

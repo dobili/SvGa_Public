@@ -4,7 +4,9 @@
   inklusive Bilder, und dazu gehört natürlich auch das Spiel“). Die Bilderreihen setzt der Bau aus
   den Werbebildern ein (src/startseite/werbebilder.ts); ohne Fotos fallen sie weg. Auf main ist das
   Spiel noch nicht in der App (Wunsch des Autors, 8.12.2026: auf der Buchseite die Leser-App ohne
-  Spiel); der Abschnitt zum Spiel verweist deshalb auf chessfare.com.
+  Spiel); der Abschnitt zum Spiel verweist deshalb auf chessfare.com. Unter beiden Bilderreihen
+  steht ein Vorschauhinweis (Wunsch des Autors, 8.12.2026: „eine Art Teaser“, einige gezeigte
+  Inhalte sind noch nicht veröffentlicht).
 -->
 <section class="karte" aria-labelledby="vorzuege-app" data-testid="vorzuege-app">
   <h2 id="vorzuege-app" class="karte-titel">{{webseite.app.titel}}</h2>
@@ -16,6 +18,7 @@
     <li>{{webseite.app.punkt5}}</li>
   </ul>
   <!-- bilder: app -->
+  <p class="hinweis" data-testid="vorschau-app">{{webseite.vorschau}}</p>
 </section>
 <section class="karte" aria-labelledby="vorzuege-spiel" data-testid="vorzuege-spiel">
   <h2 id="vorzuege-spiel" class="karte-titel">{{webseite.spiel.titel}}</h2>
@@ -28,4 +31,5 @@
     >
   </p>
   <!-- bilder: spiel -->
+  <p class="hinweis" data-testid="vorschau-spiel">{{webseite.vorschau}}</p>
 </section>

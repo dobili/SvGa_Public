@@ -92,7 +92,7 @@ Mein Trainer sagt, ich darf mit niemandem spielen, der nicht im Plan steht. #spr
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
 Unter der Plattform liegen die Wolken im Tal wie Milch in einer Schüssel. Die Gipfel ragen daraus hervor wie Inseln. #sprecher:erzaehler #musik:aus
-{rivale} lehnt am Geländer, nur im Hemd, die weiße Jacke über dem Arm. #sprecher:erzaehler
+{rivale} lehnt am Geländer, die weiße Jacke offen, als wäre {rv_ihm} nicht kalt. #sprecher:erzaehler
 * [Dich zwei Meter weiter ans Geländer stellen]
 - Du sagst nichts. Von Mrs. Okafor hast du gelernt, wie man das macht. #sprecher:erzaehler
 Hinter dem Glastor dreht sich das Rad, eine Gondel fährt hinunter. #sprecher:erzaehler

@@ -133,7 +133,7 @@ Sieben. #sprecher:ward #stimmung:neutral
 - Und die kleine Castillo? #sprecher:ward #stimmung:nachdenklich
 * [„Ein Läufer, der nicht ging. Dann vierzig Züge Endspiel.“]
 - Vierzig Züge. Dann hast du schon einmal gesehen, wie es aussieht. #sprecher:ward #stimmung:nachdenklich
-Setz dich. #sprecher:ward #stimmung:nachdenklich
+Komm ans Brett. #sprecher:ward #stimmung:nachdenklich
 Auf dem Brett stehen drei Figuren. Ein weißer König, ein weißer Bauer, ein schwarzer König, sonst nichts. #sprecher:erzaehler #musik:aus #geraeusch:aus
 * [„Das ist alles?“]
 - Das ist alles, was übrig bleibt, wenn man lange genug spielt. #sprecher:ward #stimmung:nachdenklich
@@ -206,8 +206,8 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 // mit Victors Seite in die Hütte (orte.json, summitCity, wenn_karte); vorher „Mama bleibt unten“.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
-{rivale} wärmt sich am Kamin, in einem Pullover von Mr. Haraldsen, der {rv_ihm} zu groß ist. Die weiße Jacke hat {rv_er} zurückgegeben. #sprecher:erzaehler
-Mama ist mit dir den Pfad heraufgekommen, zum ersten Mal. #sprecher:erzaehler
+{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler
+Mama ist mit dir hier oben, zum ersten Mal. #sprecher:erzaehler
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
@@ -418,7 +418,7 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
-Du sitzt am Clubtisch. {rivale} steht neben dir und legt nichts auf den Tisch. #sprecher:erzaehler
+Du stehst am Clubtisch. {rivale} steht neben dir und legt nichts auf den Tisch. #sprecher:erzaehler
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
 * [Zusehen]
@@ -574,7 +574,7 @@ Es hält. Mit einem stillen Königszug – dieser alte Seilbahnschaffner. #sprec
 === haraldsen_reihe ===
 {not haraldsenGetroffen:
     ~ haraldsenGetroffen = true
-    {angesprochen:Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, kommt vom Kamin herüber, eine halb polierte Turmfigur in der Hand.|Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, sitzt am Kamin und poliert eine Turmfigur.} #sprecher:erzaehler
+    {angesprochen:Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, kommt vom Brett herüber, eine halb polierte Turmfigur in der Hand.|Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, steht am Brett und poliert eine Turmfigur.} #sprecher:erzaehler
     Haraldsen. Ich fahre die Seilbahn, seit sie gebaut wurde. #sprecher:haraldsen #stimmung:laechelt
     Und ich spiele Turmendspiele, seit ich denken kann. #sprecher:haraldsen #stimmung:laechelt
 }

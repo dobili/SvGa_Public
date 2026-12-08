@@ -85,7 +85,7 @@ In the galley a man in a chef's hat is stirring a pot. A board sits on the count
 Ruiz, ship's cook. Two days to Port Delacroix, and nobody on board will play with me. #sprecher:schiffskoch #stimmung:laechelt
 // Lektorat 20.11.2026: Nach der Ankunft bleibt Mama im Notzelt; auf späteren Fahrten ist sie nicht an Bord.
 // Spieltest Akt 3 (Fund 158): Mama setzt sich dazu und bleibt sichtbar, statt zum Kaffee zu gehen.
-{not ankunftPortDelacroixGesehen: Mama sits down with you. #sprecher:erzaehler}
+{not ankunftPortDelacroixGesehen: Mom leans against the counter next to you. #sprecher:erzaehler}
 {not ankunftPortDelacroixGesehen: Go ahead and play. I'll watch. #sprecher:mutter #stimmung:laechelt}
 -> ruiz_angebot
 
@@ -168,7 +168,7 @@ Wedged between two life rings is a bottle with a rolled-up note inside. On it, a
     -> END
 }
 ~ muschelGefunden = true
-In the sand by the levee lies a shell with a small round hole, as if made for a necklace. #sprecher:erzaehler
+At the foot of the levee lies a shell with a small round hole, as if made for a necklace. #sprecher:erzaehler
 ~ gibFund("muschelMitLoch")
 {not tiefpunktGesehen: My sister collected those. She strung them together and wore them on Sundays. #sprecher:ambrose #stimmung:fern}
 -> END

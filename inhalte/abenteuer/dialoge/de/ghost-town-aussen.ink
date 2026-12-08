@@ -145,7 +145,7 @@ Der Schmied hat den Stein gemacht. Der Fremde hat ihm in drei Tagen das Spiel be
 Ambrose steht lange vor dem Stein. #sprecher:erzaehler #pause:3 #geist:ambrose
 Hier bin ich angekommen. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.angekommen
 Nur nicht dort, wo ich wollte. #sprecher:ambrose #stimmung:friedlich
-Er kniet nieder und legt die Hand auf den Stein. Sie geht nicht hindurch. #sprecher:erzaehler
+Er beugt sich zum Stein hinunter und legt die Hand darauf. Sie geht nicht hindurch. #sprecher:erzaehler
 Ein Schmied. Er hieß Gideon. #sprecher:ambrose #stimmung:lachtOhneSpott
 Er hat jeden Springerzug laut mitgezählt. Eins, zwei, und eins. #sprecher:ambrose #stimmung:lachtOhneSpott
 Ich habe ihn ganz vergessen. #sprecher:ambrose #stimmung:lachtOhneSpott

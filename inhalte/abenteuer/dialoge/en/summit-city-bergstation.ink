@@ -92,7 +92,7 @@ My trainer says I'm not allowed to play anyone who isn't in the plan. #sprecher:
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
 Below the platform the clouds lie in the valley like milk in a bowl. The peaks rise out of them like islands. #sprecher:erzaehler #musik:aus
-{rivale} is leaning on the railing in shirtsleeves, the white jacket over one arm. #sprecher:erzaehler
+{rivale} is leaning on the railing, the white jacket open, as if {rv_er} weren't cold. #sprecher:erzaehler
 * [Lean on the railing a few feet away]
 - You say nothing. Mrs. Okafor taught you how to do that. #sprecher:erzaehler
 Behind the glass gate the wheel turns; a gondola glides down. #sprecher:erzaehler

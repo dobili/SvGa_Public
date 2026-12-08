@@ -67,7 +67,7 @@ VAR arenaGesehen = false
 // Kapitel 55 (Roman): vierzig Kinder aus dem ganzen Staat, ein Drittel kennt {held}.
 {not esIstStillGesagt: -> es_ist_still ->}
 ~ ankunftCampGesehen = true
-The camp lies on a lake among the trees. Tents in a semicircle, a dock, canoes turned keel-up. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen
+The camp lies on a lake among the trees. Tents in a semicircle, a dock, canoes turned keel-up. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag
 A sign made from half a tree trunk: “Pinewood Camp. Chess, Swimming, Sleeping. In that order.” #sprecher:erzaehler #bild:schild_camp
 Forty kids from all over the state. You know a third of them. #sprecher:erzaehler #bild:aus
 Dex has built something that turns marshmallows by itself. It almost works. #sprecher:erzaehler #schwenk:dex
@@ -183,7 +183,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 }
 // Kapitel 55 wird erzählt (Lou gewinnt das Räuberschach). Selbst spielen geht bei Ezra
 // (ezra_angebot, seit 26.11.2026). VARIANTE-FEHLT: Tandem (mittel-4).
-In the evening the fire is burning. You sit next to Sam, across from Dex and Mae, and pieces fly across the table. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend
+In the evening the fire is burning. You stand next to Sam, across from Dex and Mae, and pieces fly across the table. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend
 {not ezraGetroffen:
     ~ ezraGetroffen = true
     // Lektorat 19.11.2026: Vom Lebendschach auf der Lichtung kennt man ihn schon.
@@ -219,7 +219,7 @@ Lou wins. She had a plan. #sprecher:erzaehler
 
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
-When the little ones are in their tents, you all lie on the dock. Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen
+When the little ones are in their tents, you all go out onto the dock. Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22
 Cassiopeia. Looks like a W. #sprecher:mae #stimmung:laechelt
 You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. #sprecher:mae #stimmung:laechelt

@@ -76,7 +76,7 @@ VAR raststaetteBetreten = false
 === eingang ===
 ~ raststaetteBetreten = true
 Drinnen ist es laut und warm. An der Wand ein großes Brett aus Kork, darauf an Nägeln kleine Tafeln: Königsrennen, Atomschach, Falke und Bison, Der Drache. #sprecher:erzaehler #bild:korkwand
-Hinter der Theke schenkt eine Frau Kaffee ein, ohne hinzusehen. #sprecher:erzaehler #bild:aus
+Hinter der Theke schenkt eine Frau Kaffee ein, ohne hinzusehen. #sprecher:erzaehler #bild:aus #schwenk:darlene
 -> END
 
 // ---------------------------------------------------------------- Darlene

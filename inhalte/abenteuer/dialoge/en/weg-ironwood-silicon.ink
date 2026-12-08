@@ -212,11 +212,11 @@ You pocket it. You've gotten into the habit of pocketing things. #sprecher:erzae
 // Übergang ins Gespräch mit ihr (orte.json, `wenn` am Übergang mit derselben Bedingung).
 {einladungGesehen and not testteamBrueckeDurch and not ankunftSiliconBayGesehen: -> testteam_bruecke}
 {glasbrueckeGesehen:
-    Glass under your shoes. Twelve meters below, the highway, a river of white and red lights. #sprecher:erzaehler
+    Glass under your shoes. Twelve meters below, the highway, a river of white and red lights. #sprecher:erzaehler #stelle:held>92,19
     -> END
 }
 ~ glasbrueckeGesehen = true
-The bridge is made of glass. The floor, the railing, everything. #sprecher:erzaehler
+The bridge is made of glass. The floor, the railing, everything. #sprecher:erzaehler #stelle:held>92,19
 Twelve meters below, the lights of the highway flow by. #sprecher:erzaehler
 Juno walks on tiptoe, holding on to you. #sprecher:erzaehler
 How do you know this will hold? #sprecher:juno #stimmung:ueberrascht

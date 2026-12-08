@@ -68,6 +68,7 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = ""
 === ankunft_zu_fuss ===
 {ankunftSiliconBayGesehen:
     Die Glasbrücke endet am Campus von Silicon Bay. Kein Baum, kein Vogel, nur Glas. #sprecher:erzaehler #schwenk:sb5AkademieBau
@@ -368,7 +369,7 @@ Auf der Werbetafel leuchtet ZERO in weißer Schrift auf blauem Grund: „No more
 -> END
 
 === netze ===
-An der Fassade der alten Fischhalle hängen Netze zum Trocknen, steif vor Salz. Über dem Tor steht verblichen: „Fresh Fish Daily“. #sprecher:erzaehler
+An der Fassade der alten Fischhalle hängen Netze zum Trocknen, steif vor Salz. Über dem Tor steht verblichen: „Fresh Fish Daily“. #sprecher:erzaehler #schwenk:sb12Fischhalle
 // Lektorat 20.11.2026: „Zum ersten Mal“ nur beim ersten Besuch.
 {not angesehenNetze and not abschiedGesehen and not ambroseSchweigt():
     Hier riecht es. Nach Salz, nach Fisch. #sprecher:ambrose #stimmung:laechelt
@@ -384,11 +385,11 @@ An der Fassade der alten Fischhalle hängen Netze zum Trocknen, steif vor Salz. 
 
 === eisenwaren ===
 {batterieErhalten:
-    Im Schaufenster des Eisenwarenladens liegen Schrauben, Taschenlampen und ein Schild: „Wir reparieren noch selbst.“ #sprecher:erzaehler
+    Walt sortiert weiter Schrauben in Gläser. Neben der Kasse steht ein Schild: „Wir reparieren noch selbst.“ #sprecher:erzaehler
     -> END
 }
-Die Tür des Eisenwarenladens steht offen, es riecht nach Öl und Holz. Drinnen sortiert ein alter Mann Schrauben in Gläser und ruft dir zu: #sprecher:erzaehler
-„Was brauchst du? Bei mir gibt es noch Dinge, die man mit den Händen repariert.“ #sprecher:erzaehler
+Im Laden riecht es nach Öl und Holz. Hinter der Theke sortiert ein alter Mann Schrauben in Gläser und sieht auf. #sprecher:erzaehler
+„Walt, Eisenwaren. Was brauchst du? Bei mir gibt es noch Dinge, die man mit den Händen repariert.“ #sprecher:erzaehler
 + {leuchtfeuerAuftrag} [„Eine Batterie für das Leuchtfeuer auf der Pelikaninsel.“]
     -> eisenwaren_batterie
 + [„Ich schaue nur.“]
@@ -417,5 +418,5 @@ Er zieht unter der Theke eine schwere Bootsbatterie hervor. #sprecher:erzaehler
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dash_unterwegs ===
 Dash sitzt auf einer Bank weiter unten an der Straße, das Lieferrad angelehnt, und zählt sein Trinkgeld. #sprecher:erzaehler
-Schicht vorbei. Rosies Burritos schmecken auch nach Feierabend. #sprecher:dash #stimmung:lacht
+{tageszeit == "morgen":Gleich fängt die Schicht an. Erst noch ein Burrito von Rosie.|Schicht vorbei. Rosies Burritos schmecken auch nach Feierabend.} #sprecher:dash #stimmung:lacht
 -> END

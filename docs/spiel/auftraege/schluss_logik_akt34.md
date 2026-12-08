@@ -55,6 +55,36 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Akt 4 (zweiter Lauf): bis zum Leuchtturm ohne Hänger, dann wieder Pendeln am gesperrten Übergang: Der Pfeil („Was jetzt?“ zwischen Fernpartie und Meisterschaft) zeigte auf die Arena, der Weg öffnet aber erst nach Abe (`abeGetroffen`). Behoben: Umweg in zielsuche.ts (`LUECKENUMWEGE`), der Pfeil zeigt zuerst auf Abe; der Planer des Durchlaufs nimmt ohne laufende Hauptquest „Was jetzt?“ wie das Spiel.
 - Akt 4 (dritter Lauf, ab `kerzeGesehen`): über Abe, Meisterschaft, Halbfinale, Finale und Abschied ohne Hänger bis zum Abspann (9 Minuten).
 
+## Kamera und Text nach dem Bildhelfer (8.12.2026)
+
+- Glasbrücke (Weg Ironwood–Silicon): Der Held steht bei den Zeilen auf dem Deck (`#stelle:held>92,19`).
+- Felsbogen (Weg Delacroix–Desert): Die Kamera schwenkt bei „an der Brücke“ auf die Eisenbrücke (`#schwenk:dd6Bruecke1879`) und danach zurück; „Hand auf dem Eisen“ ist jetzt ein Blick hinüber, weil der Aussichtspunkt 40 Felder von der Brücke liegt.
+- Desert Springs: Nachts am Schwimmbecken sitzt der Held am Becken (`#stelle:held>9,34`), der alte Bahnhof wird mit `#schwenk:ds6BahnhofAlt` gezeigt.
+- Akademie Silicon Bay: Text an das Bild angeglichen („Dreißig Plätze in langen Tischreihen“ statt Halbkreis).
+
+## Akt-4-Bündel von S5 (8.12.2026 abends, beta 0.3.159)
+
+- A Hänger am Leuchtturm: lief auf 0.3.159, als die Linse noch neben Abe auf der Außenkarte lag. Seit dem Zusammenführen (0.3.160) liegt sie im Wärterhaus, Abe am Turm (68,15) hat keine Bedingung und setzt `abeGetroffen`, der Pfeil zeigt über `LUECKENUMWEGE` auf ihn. Zusätzlich sagt Abe im Wärterhaus jetzt, ohne `abeGetroffen`, dass sein Brett draußen am Turm steht.
+- F 031: Abes Zeile im Wärterhaus geteilt: Erzähler („steht in der Tür und kommt herein“, mit `#gehe`), dann Abe.
+- C: Juno und Mama gehen nach Victors Flucht nicht mit zur Bergstation (orte.json `wenn_karte` für `summitCity.bergstation`: „nicht victorKriseGesehen oder wardLaurieGesagt“), die Seilbahn erzählt es. Wards Hütte: „Mama ist mit dir hier oben, zum ersten Mal.“ Seilbahn: Victor „lehnt“ statt „sitzt“ am Geländer. Crossroads: Die Frau hinter der Theke wird mit `#schwenk:darlene` gezeigt.
+- D: Pinewood-Ankunft `#uhr:tag` (Mittag), Steg `#uhr:22`, Minenstraße mit Nachtlager am Gatter (`#uhr:morgen`, dann `#uhr:abend`).
+- Gegenprobe (Spieler-Durchlauf „nur Hauptquest“ ab `aktstand --akt 4`, Stand 41cdc18e): Desert Springs bis Abspann in 26 Minuten ohne Hänger; Juno und Mama bleiben an der Talstation, „Mama ist mit dir hier oben“ in der Hütte, „Was jetzt?“ führt über Ghost Town und Seeufer direkt zu Abe am Turm.
+- Nicht hier: B (Ward, S4), Bildanteile aus E (S3), Überlandbus und Dots Auto (Bild).
+
+## Akt-3-Bündel I und J, Bildhelfer Runde 5 (8.12.2026 abends)
+
+- Hartmann sagt auch nach dem dritten Sieg „du“ (herausforderer-6.ink).
+- Dr. Lin steckt dir die Nadel nach dem Sieg an (silicon-bay-akademie.ink, `lin_nach_sieg`).
+- Ambroses Blick in der Altstadt nennt den Plattenladen statt eines Musikladens mit Klavieren.
+- Dash am Morgen: „Gleich fängt die Schicht an“ statt „Schicht vorbei“ (`tageszeit`).
+- Partien schieben die Uhr seit 0.3.160 (spieluhrNachPartie); der Lauf lief auf 0.3.159.
+- „nur du hörst ihn“ erscheint, wenn andere in Hörweite sind (begleiter.ts `gefluestert`); allein mit Ambrose fehlt der Zusatz mit Absicht.
+- Eisenwarenladen: Der Dialog spielt im Laden (Karte siliconBay.eisenwaren mit dem alten Mann hinter der Theke), der Text erzählt jetzt von drinnen, der Mann stellt sich als Walt vor.
+- Fischhalle: `#schwenk:sb12Fischhalle`. Nova sitzt „ein paar Schritte vom Ringlicht entfernt“. Victoria in der Lobby und Rosie in der Klappe waren schon behoben. Mama lehnt in der Kombüse an der Arbeitsplatte, statt sich zu setzen. Deich: „Am Fuß des Deichs liegt eine Muschel“.
+- Fähre: Der Delfin schwimmt näher am Auslöser (24,47 bis 24,58 statt 25,45 bis 25,70), damit er beim Ansehen im Bild ist.
+- Weltschachtag-Aufsteller doppelt: Folge des Hängers am Leuchtturm im Lauf auf 0.3.159 (der Held lief immer wieder über den Auslöser), kein Textfehler.
+- Offen: Mama „wartet schon an Bord“ ohne Ankündigung, Pelikaninsel und „Vogel“ ohne Einführung, Kapitän Falls Horn (klein, nicht mehr geschafft).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

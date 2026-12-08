@@ -36,6 +36,9 @@ NOTIZFELDER = {
     "begehbar_grund",
     "freigeben_grund",
 }
+# Bedingungen je Karte (orte.json, Begleiter `wenn_karte`, 8.12.2026): Schlüssel sind Kartenkennungen,
+# Werte Bedingungen wie „nicht victorKriseGesehen oder wardLaurieGesagt“.
+BEDINGUNGEN_JE_KARTE = {"wenn_karte"}
 # Bauhilfen des Kartenbauers; sie kommen nicht ins Spielpaket. Dazu ansagen.json (8.12.2026): Prüfdaten
 # des Messlaufs ansagen.messung.ts und von pipeline/abenteuer/ansage.py; Stichworte zitieren die
 # Dialoge, Gründe sind Notizen; baue-abenteuerpaket.mjs nimmt die Datei nicht mit.
@@ -64,6 +67,8 @@ def _funde(objekt, feld: str | None = None):
             yield from _funde(objekt["value"], objekt["name"])
             return
         for schluessel, wert in objekt.items():
+            if schluessel in BEDINGUNGEN_JE_KARTE:  # Kartenkennung → Bedingung, kein Text
+                continue
             yield from _funde(wert, schluessel)
     elif isinstance(objekt, list):
         for wert in objekt:

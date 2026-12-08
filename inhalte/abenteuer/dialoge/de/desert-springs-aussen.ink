@@ -181,7 +181,7 @@ Unentschieden! Volltanken reicht nicht, du musst auch losfahren – noch mal? #s
 // Kapitel 46 (Roman): Nacht am Beckenrand, Sternschnuppen (#teilchen), eigenes Stück motel.nacht;
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
-In der Nacht sitzt du am Rand des Schwimmbeckens, die Füße zwischen den Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht
+In der Nacht sitzt du am Rand des Schwimmbeckens, die Füße zwischen den Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,34
 Das Telefon summt. Juno. #sprecher:erzaehler #klang:handy
 Sieben! Ich hab's nachgezählt. #sprecher:juno #stimmung:froh
 Blatt, Buch, Achteck, Zahnrad, Glas, Lyra, Kaktus. Der Kaktus kriegt Glitzer. #sprecher:juno #stimmung:froh
@@ -213,7 +213,7 @@ Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhne
 - abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
 - endeAkt3Gesehen: -> bahnhof_fahrten
 - else:
-    Am alten Bahnhof hält einmal am Tag ein Zug. In der Halle ist ein Antiquariat. #sprecher:erzaehler
+    Am alten Bahnhof hält einmal am Tag ein Zug. In der Halle ist ein Antiquariat. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
     -> END
 }
 

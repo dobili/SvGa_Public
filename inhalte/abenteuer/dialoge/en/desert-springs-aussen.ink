@@ -181,7 +181,7 @@ A draw! Filling up isn't enough, you've got to drive off too – again? #spreche
 // Kapitel 46 (Roman): Nacht am Beckenrand, Sternschnuppen (#teilchen), eigenes Stück motel.nacht;
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
-At night you sit at the edge of the pool, feet among the cacti. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht
+At night you sit at the edge of the pool, feet among the cacti. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,34
 Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
 Seven! I counted again. #sprecher:juno #stimmung:froh
 Leaf, book, octagon, gear, glass, lyre, cactus. The cactus gets glitter. #sprecher:juno #stimmung:froh
@@ -213,7 +213,7 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 - abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
 - endeAkt3Gesehen: -> bahnhof_fahrten
 - else:
-    Once a day a train stops at the old station. There's a secondhand bookshop in the hall. #sprecher:erzaehler
+    Once a day a train stops at the old station. There's a secondhand bookshop in the hall. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
     -> END
 }
 

@@ -218,7 +218,7 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
     -> END
 }
 ~ abzeichenGefunden = true
-That night you sleep on the saloon floor. Mr. Pruitt has set a lantern on the counter. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 You can't sleep. #sprecher:erzaehler
 {hatLaterne:
     You shine your lantern behind the bar. Between the bottles lies a brass badge: a horse and the number 1866. #sprecher:erzaehler

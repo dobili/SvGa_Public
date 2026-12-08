@@ -180,10 +180,12 @@ Noch mal, bevor es regnet? #sprecher:sol #stimmung:laechelt
 {
 // Lektorat 20.11.2026: „eben“ nur, bis {held} oben bei Victor war.
 - victorKriseGesehen and not victorSeiteGegeben and victorBergstationGesprochen:
-    Oben an der Bergstation sitzt {rivale} noch am Geländer. #sprecher:erzaehler
+    Oben an der Bergstation lehnt {rivale} noch am Geländer. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
     Der Wärter an der Talstation zeigt nach oben: {rivalin:„Ein Mädchen ist eben den Pfad hinaufgerannt.“|„Ein Junge ist eben den Pfad hinaufgerannt.“} #sprecher:erzaehler
     {rv_Er} hat gerufen, {rv_er} will allein sein. #sprecher:erzaehler
+    Juno und Mama bleiben an der Talstation. #sprecher:erzaehler
+    Geh du. Dich will {rv_er} sehen. #sprecher:juno #stimmung:nachdenklich
 - else:
     Die Gondel schaukelt bergauf, über Tannen und Murmeltierbauten, bis über die Wolken. #sprecher:erzaehler
 }

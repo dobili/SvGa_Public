@@ -240,7 +240,7 @@ You practice until the light is gone. #sprecher:erzaehler
 Tomorrow to the garage by the motel, Mira said. If you're good, you'll play. #sprecher:erzaehler
 In the violin case lies a card you haven't touched since Port Delacroix. #sprecher:erzaehler
 {nietenCanyonGefunden:
-    As you climb down, in the last gray light, you both stop at the bridge beneath the rock arch. J. #sprecher:erzaehler
+    As you climb down, in the last gray light, you both stop at the bridge beneath the rock arch. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
     H. on every rivet, and on the pier the plate: 1879. #sprecher:erzaehler
     -> fund_nieten.nieten_ambrose
 }
@@ -282,7 +282,7 @@ Between two stones lies a lizard skin, thin as paper and completely whole. #spre
 }
 {nietenCanyonGefunden: -> nieten_ambrose}
 ~ nietenCanyonGefunden = true
-Beneath the rock arch a bridge spans the gorge where it is narrowest. Black iron, nothing but triangles. #sprecher:erzaehler
+Beneath the rock arch a bridge spans the gorge where it is narrowest. Black iron, nothing but triangles. #sprecher:erzaehler #schwenk:dd6Bruecke1879
 On every rivet, small and neat: J. H. #sprecher:erzaehler #bild:platte_1879
 On the pier, cast into a plate: 1879. #sprecher:erzaehler
 ~ gibFund("nietenCanyonbruecke")
@@ -293,7 +293,7 @@ On the pier, cast into a plate: 1879. #sprecher:erzaehler
 {versoehnungGesehen:
     -> nieten_ambrose
 }
-Ambrose says nothing. But you can feel him looking. #sprecher:erzaehler #bild:aus
+Ambrose says nothing. But you can feel him looking. #sprecher:erzaehler #bild:aus #schwenk:held
 -> END
 
 = nieten_ambrose
@@ -301,8 +301,8 @@ Ambrose says nothing. But you can feel him looking. #sprecher:erzaehler #bild:au
 * [“Thirteen years later.”]
 - He lived. For a long time. #sprecher:ambrose #stimmung:laechelt #musik:hale.horn #bild:aus
 He kept on building, all the way out here, to the end of everything. #sprecher:ambrose #stimmung:laechelt
-He lays his hand on the iron. #sprecher:erzaehler
-Good. #sprecher:ambrose #stimmung:still
+He looks across at the bridge, as if his hand already lay on the iron. #sprecher:erzaehler
+Good. #sprecher:ambrose #stimmung:still #schwenk:held
 -> END
 
 // >>> Runde 6 (mittel-4)

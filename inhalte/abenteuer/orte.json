@@ -5514,13 +5514,17 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen",
+          "wenn_karte": {
+            "summitCity.bergstation": "nicht victorKriseGesehen oder wardLaurieGesagt"
+          }
         },
         {
           "name": "mutter",
           "wenn": "endeAkt3Gesehen und nicht abschiedGesehen",
           "wenn_karte": {
-            "summitCity.huette": "victorSeiteGegeben"
+            "summitCity.huette": "victorSeiteGegeben",
+            "summitCity.bergstation": "nicht victorKriseGesehen oder wardLaurieGesagt"
           }
         }
       ],

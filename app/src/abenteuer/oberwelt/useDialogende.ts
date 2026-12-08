@@ -14,7 +14,7 @@ import { useRef, useState } from "react";
 import type { Dialogvariablen, Wirkungen } from "../dialog/geschichte";
 import { stillesEnde } from "../dialog/stillesende";
 import { erfuellt } from "../regeln/bedingung";
-import { bedingteFigurUmgeschlagen } from "../regeln/figurbedingung";
+import { bedingteFigurUmgeschlagen, moebelbedingungen } from "../regeln/figurbedingung";
 import { begleiterFuer, begleiterGeaendert } from "../regeln/gefolge";
 import { variablenAusBesitz, variablenNachDialog } from "../regeln/dialogvariablen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
@@ -136,6 +136,7 @@ function begleiterNeu(w: Weltdaten | null, variablen: Readonly<Record<string, un
  * Beispiel: Hale und {rivale} verlassen den Clubraum, sobald kenntHale gilt. Dazu `auftritt.wartet`
  * (regeln/auftritt.ts): Wartet eine Figur noch am Übergang (`wartetNoch`, kein `#gehe` hat sie
  * geholt), kommt sie nach dem Neuaufbau herein; wer schon hereinkam, bleibt ohne Neuaufbau stehen.
+ * Dazu Möbel mit `wenn` (das Abzeichen im Saloon verschwindet gleich nach dem Aufheben).
  */
 function figurenNeu(
   w: Weltdaten | null,
@@ -147,7 +148,11 @@ function figurenNeu(
     wartetNoch(f.kennung.slice(f.kennung.indexOf(".") + 1)),
   );
   return bedingteFigurUmgeschlagen(
-    [...w.ort.figuren.map((f) => f.wenn), ...wartende.map((f) => f.auftritt?.wartet)],
+    [
+      ...w.ort.figuren.map((f) => f.wenn),
+      ...wartende.map((f) => f.auftritt?.wartet),
+      ...moebelbedingungen(w.karte),
+    ],
     staende.vorher,
     staende.nachher,
   );

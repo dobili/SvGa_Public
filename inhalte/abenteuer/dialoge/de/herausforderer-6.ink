@@ -168,7 +168,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererHerrHartmann == "sieg":
     {
     - siegeHerausfordererHerrHartmann >= 3:
-        Sie sollten unterrichten, nicht ich. Nun ja, vielleicht beide. #sprecher:botHerrHartmann #stimmung:laechelt
+        Du solltest unterrichten, nicht ich. Nun ja, vielleicht wir beide. #sprecher:botHerrHartmann #stimmung:laechelt
     - siegeHerausfordererHerrHartmann == 2:
         Schon wieder etwas, das in keinem Buch steht. Ich brauche ein neues Heft. #sprecher:botHerrHartmann #stimmung:ueberrascht
     - else:

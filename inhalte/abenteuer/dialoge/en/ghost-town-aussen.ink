@@ -145,7 +145,7 @@ The blacksmith made the stone. The stranger taught him the game in three days, b
 Ambrose stands in front of the stone for a long time. #sprecher:erzaehler #pause:3 #geist:ambrose
 This is where I arrived. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.angekommen
 Just not where I meant to. #sprecher:ambrose #stimmung:friedlich
-He kneels and lays his hand on the stone. It doesn't pass through. #sprecher:erzaehler
+He bends down to the stone and lays his hand on it. It doesn't pass through. #sprecher:erzaehler
 A blacksmith. His name was Gideon. #sprecher:ambrose #stimmung:lachtOhneSpott
 He counted every knight move out loud. One, two, and one. #sprecher:ambrose #stimmung:lachtOhneSpott
 I had forgotten him completely. #sprecher:ambrose #stimmung:lachtOhneSpott

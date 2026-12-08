@@ -85,9 +85,9 @@ Ein türkisfarbener Lastwagen, aus dem es dampft. Ein Pick-up mit einem Zahnstoc
 Sie sind alle gekommen. #sprecher:mutter #stimmung:ueberrascht
 * [Zur Treppe sehen]
 - Coach Delgado zählt Köpfe. Mrs. Okafor sehr aufrecht neben Mr. Boateng mit seinem besten Hut. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
-Slick auf dem Geländer, mit drei Kindern. #sprecher:erzaehler #schwenk:slickTreppe
-Big Joe braucht allein zwei Stufen. Dr. Lin ohne Kittel. #sprecher:erzaehler #schwenk:bigJoeTreppe
-Miss Odile, Remy, Lou. Mira auf Tomás' Schultern – Dot mit Lockenwicklern. #sprecher:erzaehler #schwenk:odileTreppe
+Slick, mit drei Kindern im Schlepptau. #sprecher:erzaehler #schwenk:slickTreppe
+Big Joe, so breit wie zwei. Dr. Lin ohne Kittel. #sprecher:erzaehler #schwenk:bigJoeTreppe
+Miss Odile, Remy, Lou. Mira neben Tomás, auf Zehenspitzen – Dot mit Lockenwicklern. #sprecher:erzaehler #schwenk:odileTreppe
 Ward steht ein wenig abseits und betrachtet alles, als wäre es eine Stellung. #sprecher:erzaehler #schwenk:wardTreppe
 Acht Clubs. Acht Nadeln an deiner Jacke, und zu jeder gehört ein Gesicht. #sprecher:erzaehler #pause #schwenk:held
 Das kommt ins Tagebuch. Ich hab zwei dabei. #sprecher:juno #stimmung:froh
@@ -185,14 +185,14 @@ Das hier sind dreitausend. Und kein Einziger raucht. #sprecher:ambrose #stimmung
 // Abspann und Reise kommen aber erst am Ende des Gesprächs. Wer mitten im Abschied die App schloss,
 // fand danach nur noch „Auf der Treppe … still geworden“, ohne Abspann und Epilog (schwacher
 // Spieler im Spieler-Durchlauf, 19.11.2026). So beginnt der Abschied nach dem Neuladen von vorn.
-Der Abend ist lang und golden. Kinder aus acht Städten rennen zwischen den Fahnenmasten herum. #sprecher:erzaehler #musik:abschied.treppe #uhr:abend #licht:abend
-Du setzt dich auf die Treppe, ganz oben. #sprecher:erzaehler #gehe:held>39,30
-Du legst das alte Brett auf die Stufe und stellst die Figuren von Junos Reisebrett darauf. Die Schlussstellung der Fernpartie, so wie sie im Saloon stand. #sprecher:erzaehler
-Er sitzt neben dir, die Hände auf den Knien. Durch ihn hindurch siehst du die Fahnen. #sprecher:erzaehler #geist:ambrose
+Der Abend ist lang und golden. Unten auf dem Platz knattern die Fahnen im Wind. #sprecher:erzaehler #musik:abschied.treppe #uhr:abend #licht:abend #schwenk:fahnen
+Du gehst die Treppe hinauf, ganz nach oben. #sprecher:erzaehler #schwenk:held #gehe:held>39,30
+Du hältst das alte Brett in den Händen und stellst die Figuren von Junos Reisebrett darauf. Die Schlussstellung der Fernpartie, so wie sie im Saloon stand. #sprecher:erzaehler
+Er steht neben dir, die Hände auf dem Rücken. Durch ihn hindurch siehst du die Fahnen. #sprecher:erzaehler #geist:ambrose
 * [„Hast du es gesehen?“]
 - Jeden Zug. Ich habe an der Wand gestanden und mir auf die Zunge gebissen. #sprecher:ambrose #stimmung:laechelt
 Die Großmeisterin hat mich angesehen, als wüsste sie es. #sprecher:ambrose #stimmung:laechelt
-Ich habe mir gewünscht, dass du ihn merkst. Dass du danach so spielst, habe ich nicht zu wünschen gewagt. #sprecher:ambrose #stimmung:laechelt
+Ich habe mir gewünscht, dass du im Halbfinale den stillen Zug siehst. Dass du danach so spielst, habe ich nicht zu wünschen gewagt. #sprecher:ambrose #stimmung:laechelt
 * [„War es richtig?“]
 - Ich weiß es nicht. Ich habe es nicht nachgerechnet. #sprecher:ambrose #stimmung:lacht
 Ich wollte nicht. #sprecher:ambrose #stimmung:lacht
@@ -233,7 +233,7 @@ Die Sonne steht tief. Er ist jetzt so durchsichtig, dass du nicht mehr sicher bi
 - Das hoffe ich doch. Ich war lange genug eine Fußnote. #sprecher:ambrose #stimmung:laechelt
 Ich möchte wenigstens einem Menschen fehlen. #sprecher:ambrose #stimmung:laechelt
 Und ich dich. Wo immer man das tut, wohin ich gehe. #sprecher:ambrose #stimmung:nachdenklich
-Er steht auf und macht eine kleine, steife Verbeugung. Wie am ersten Tag. #sprecher:erzaehler
+Er tritt einen Schritt zurück und macht eine kleine, steife Verbeugung. Wie am ersten Tag. #sprecher:erzaehler
 Ambrose Whitlock, zu Diensten. Es war mir eine Ehre, {held}. #sprecher:ambrose #stimmung:laechelt
 * [„Später?“]
 - Er sieht dich an. #sprecher:erzaehler #musik:aus #pause:2
@@ -244,9 +244,9 @@ Nein. Dieses eine Mal nicht später. #sprecher:ambrose #stimmung:lacht #musik:am
 === abschied_ende ===
 ~ abschiedGesehen = true
 Das Licht verändert sich, wie wenn eine Wolke weiterzieht. Du stehst allein auf der Treppe. #sprecher:erzaehler #pause:3 #figur:ambrose:aus
-Auf der Stufe liegt ein Brett aus altem Holz, darauf die Schlussstellung. Am Rand eingebrannte Buchstaben. #sprecher:erzaehler
+In deinen Händen liegt ein Brett aus altem Holz, darauf die Schlussstellung. Am Rand eingebrannte Buchstaben. #sprecher:erzaehler
 Das Holz ist warm von der Sonne. #sprecher:erzaehler
-Jemand setzt sich neben dich. Juno, mit zwei Tagebüchern auf dem Schoß. #sprecher:erzaehler #gehe:junoAbschied>held
+Jemand stellt sich neben dich. Juno, mit ihren zwei Tagebüchern. #sprecher:erzaehler #gehe:junoAbschied>held
 Das obere ist aufgeschlagen, bei der Seite mit dem Glitzerrahmen. #sprecher:erzaehler
 Sie hält dir den Stift hin. Du überlegst lange. #sprecher:erzaehler
 Dann schreibst du, in deiner eigenen Schrift: Er ist angekommen. #sprecher:erzaehler #pause:2

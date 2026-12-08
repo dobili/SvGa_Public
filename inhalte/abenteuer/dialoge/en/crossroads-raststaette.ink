@@ -76,7 +76,7 @@ VAR raststaetteBetreten = false
 === eingang ===
 ~ raststaetteBetreten = true
 Inside it's loud and warm. On the wall hangs a big corkboard with little signs on nails: Racing Kings, Atomic Chess, Hawk and Bison, The Dragon. #sprecher:erzaehler #bild:korkwand
-Behind the counter a woman pours coffee without looking. #sprecher:erzaehler #bild:aus
+Behind the counter a woman pours coffee without looking. #sprecher:erzaehler #bild:aus #schwenk:darlene
 -> END
 
 // ---------------------------------------------------------------- Darlene

@@ -130,6 +130,7 @@
       "feld": [12, 8],
       "zu": "schach1"
     },
+    { "moebel": "cc12RoboterHalb", "feld": [7, 7], "versatz": [0, -2] },
     {
       "moebel": "cc4Tresen",
       "feld": [6, 8]

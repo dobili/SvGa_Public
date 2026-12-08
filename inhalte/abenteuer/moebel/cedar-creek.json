@@ -1,5 +1,30 @@
 {
   "moebel": {
+    "cc12RoboterHalb": {
+      "quelle": "spiel/eigene/roboter_halb.png",
+      "breite": 16,
+      "hoehe": 18,
+      "kollision": true,
+      "art": "deko",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "maske_fein": ["....", "....", "....", "###."],
+      "sortierlinie": 15,
+      "beschreibung": "Dex' halb gebauter Roboter mit offener Klappe und Kabeln am Boden (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; cedar-creek-bibliothek.ink dex_erstes_treffen)"
+    },
+    "cc12NadelBuch": {
+      "quelle": "spiel/eigene/nadel_buch.png",
+      "breite": 7,
+      "hoehe": 5,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "liegt auf dem Clubtisch neben dem Brett",
+      "beschreibung": "Clubnadel von Cedar Creek: kleines aufgeschlagenes Buch aus Metall mit Springer (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; cedar-creek-bibliothek.ink okafor_clubkampf)"
+    },
     "cc12KellertuerRiegel": {
       "quelle": "spiel/eigene/kellertuer_riegel.png",
       "breite": 16,

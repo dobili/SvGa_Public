@@ -80,6 +80,7 @@
       "auf": "schach1",
       "versatz": [-2, 3]
     },
+    { "moebel": "cc12NadelBuch", "auf": "schach1", "versatz": [10, 2] },
     {
       "moebel": "cc4StuhlVorn",
       "feld": [10, 6],
@@ -92,6 +93,7 @@
       "versatz": [8, 0],
       "zu": "schach1"
     },
+    { "moebel": "cc12RoboterHalb", "feld": [7, 7], "versatz": [0, -2] },
     {
       "moebel": "cc4Tresen",
       "feld": [6, 8]

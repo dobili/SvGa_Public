@@ -3,7 +3,7 @@
 //
 // Zweck: Jeder Bot der App wohnt irgendwo im Abenteuer und spielt so stark wie in der App, fest,
 // ohne sich dem Helden anzupassen (regeln/herausforderer.ts). Hier stehen die Bots der Gruppe
-// 4: Dennis, Mara, Erik, Opa Heinz, Leyla, Simon, Luca, Holger.
+// 4: Dennis, Mara, Erika, Opa Heinz, Leyla, Simon, Luca, Holger.
 // Lockport (Bauernhaus, Hütte am Südkai), Riverton (Pegelhaus, Spielwarenladen, Pavillon, Bahnhofshalle), Weg Riverton–Ironwood (Brücke, Scheune am Kanalweg).
 // Aufbau je Bot (Knoten = Figurname in orte.json, etwa `botDennis`): beim ersten Treffen Erzählzeile
 // und Vorstellung (wie der Bot spielt, seine Schachgeschichte, seine Familie), dann Ambroses
@@ -198,7 +198,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Im Pegelhaus trägt eine Frau Zahlen in ein dickes Heft ein, ohne aufzusehen. #sprecher:erzaehler
 Mara. Ich messe hier den Fluss. Jeden Tag, Strich für Strich. #sprecher:botMara #stimmung:nachdenklich
 Am Brett sichere ich erst alles ab. Danach überlege ich, was ich eigentlich will. #sprecher:botMara #stimmung:laechelt
-Mein kleiner Bruder Erik radelt gerade den Fluss hinauf bis nach Cedar Creek, als gäbe es keine Bremsen. Einer von uns muss ja vorsichtig sein. #sprecher:botMara #stimmung:laechelt
+Meine kleine Schwester Erika radelt gerade den Fluss hinauf bis nach Cedar Creek, als gäbe es keine Bremsen. Einer von uns muss ja vorsichtig sein. #sprecher:botMara #stimmung:laechelt
 -> bot_mara_rat ->
 -> bot_mara_angebot
 
@@ -258,7 +258,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererMara == "sieg":
     {
     - siegeHerausfordererMara >= 3:
-        Erik würde lachen. Ich sage ihm nichts. #sprecher:botMara #stimmung:laechelt
+        Erika würde lachen. Ich sage ihr nichts. #sprecher:botMara #stimmung:laechelt
     - siegeHerausfordererMara == 2:
         Schon wieder eine Lücke. Der Damm braucht Arbeit. #sprecher:botMara #stimmung:ueberrascht
     - else:
@@ -282,7 +282,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 + [„Gleich.“]
     -> END
 
-// ---------------------------------------------------------------- Erik
+// ---------------------------------------------------------------- Erika (Kennung erik)
 
 === bot_erik ===
 {
@@ -293,8 +293,8 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_erik_erst ===
 ~ getroffenBotErik = true
-Ein junger Mann mit orangem Dutt, Brille und grünem T-Shirt tritt ungeduldig von einem Fuß auf den anderen. #sprecher:erzaehler
-Erik! Schnell, schnell. Ich bin auf Radtour den Fluss hinauf und mache hier nur kurz Rast. #sprecher:botErik #stimmung:lacht
+Eine junge Frau mit orangem Dutt, Brille und grünem T-Shirt tritt ungeduldig von einem Fuß auf den anderen. #sprecher:erzaehler
+Erika! Schnell, schnell. Ich bin auf Radtour den Fluss hinauf und mache hier nur kurz Rast. #sprecher:botErik #stimmung:lacht
 Am Brett genauso: ziehen, angreifen, auf deinen König zu. Deine Drohungen sehe ich dabei oft nicht. #sprecher:botErik #stimmung:laechelt
 Meine große Schwester Mara misst im Pegelhaus von Riverton den Fluss. Sie sagt, ich soll bremsen. Ich bremse nie. #sprecher:botErik #stimmung:lacht
 -> bot_erik_rat ->
@@ -309,11 +309,11 @@ Na? Noch eine schnelle Runde? #sprecher:botErik #stimmung:laechelt
 {ambroseFehlt(): ->->}
 {
 - einschaetzungGrob == "leichter":
-    Er rast wie eine Postkutsche ohne Bremse. Stelle dich ihm mit einer Drohung in den Weg. #sprecher:ambrose #stimmung:nachdenklich
+    Sie rast wie eine Postkutsche ohne Bremse. Stelle dich ihr mit einer Drohung in den Weg. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
-    Er sieht deinen König und nicht seinen eigenen. Wehre den ersten Ansturm ab, dann ist er offen. #sprecher:ambrose #stimmung:nachdenklich
+    Sie sieht deinen König und nicht ihren eigenen. Wehre den ersten Ansturm ab, dann ist sie offen. #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    Er ist schnell, und du bist es noch nicht. Halte deinen König in Sicherheit, dann sehen wir weiter. #sprecher:ambrose #stimmung:nachdenklich
+    Sie ist schnell, und du bist es noch nicht. Halte deinen König in Sicherheit, dann sehen wir weiter. #sprecher:ambrose #stimmung:nachdenklich
 }
 {
 - einschaetzung == "leicht":

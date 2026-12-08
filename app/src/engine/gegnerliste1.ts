@@ -37,7 +37,7 @@ export const GEGNER_GRUPPE_1_BIS_5: readonly Gegner[] = [
   bot("philipp", "Philipp", "lukas", [1, 1, 1], "materialist", 0, "vereinfacher"),
   bot("frau-albrecht", "Frau Albrecht", "frau-berger", [2, 1, 1], "traeumer", 0, "universell"),
   bot("ella", "Ella", "lotta", [1, 1, 1], "solide", 0, "universell"),
-  bot("erik", "Erik", "jan", [2, 3, 3], "hektiker", 0, "angreifer"),
+  bot("erik", "Erika", "jan", [2, 3, 3], "hektiker", 0, "angreifer"),
   bot("dennis", "Dennis", "timo", [3, 3, 2], "stratege", 0, "positionsspieler"),
   bot("leyla", "Leyla", "ayse", [2, 3, 2], "taktiker", 1, "taktiker"),
   bot("mara", "Mara", "zoe", [3, 3, 2], "vorsichtig", 0, "verteidiger"),

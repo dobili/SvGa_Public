@@ -88,7 +88,7 @@ export const BOTARCHIV: readonly Gegner[] = [
   // gemessen 1923 (Schnellschach, 24.10.2026)
   bot("alt-mara", "Mara (alt)", "zoe", [6, 6, 5], "taktiker", 1, "taktiker"),
   // gemessen 1879 (Schnellschach, 24.10.2026)
-  bot("alt-erik", "Erik (alt)", "jan", [6, 6, 6], "materialist", 0, "taktiker"),
+  bot("alt-erik", "Erika (alt)", "jan", [6, 6, 6], "materialist", 0, "taktiker"),
   // gemessen 2228 (Schnellschach, 24.10.2026)
   bot("alt-guenter", "Günter (alt)", "kurt", [6, 6, 7], "endspieler", -1, "vereinfacher"),
   // gemessen 2049 (Schnellschach, 24.10.2026)

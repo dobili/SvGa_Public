@@ -64,7 +64,7 @@ function geordnet(bots: readonly string[]): string[] {
 
 /**
  * „Kiki, Ben, Mira“ (höchstens drei, dann „Kiki, Ben, Mira und weitere“).
- * Ohne „…“: Die Sätze ziel.ring.* enden mit einem Punkt, „Erik ….“ war ein Befund
+ * Ohne „…“: Die Sätze ziel.ring.* enden mit einem Punkt, „Erika ….“ war ein Befund
  * (Selbstprüfung N2190, 6.12.2026).
  */
 export function namensliste(bots: readonly string[]): string {

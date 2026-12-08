@@ -179,7 +179,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       den Revanche-Hinweis, auch am nächsten Spieltag?
 - [ ] N3026. **Ein Brocken in jedem Ort, Karten in Herausforderungen (0.3.152):** Schon
       umgesetzt, Widerspruch genügt. In jedem Hauptort steht jetzt ein Bot 550 bis 765 Elo über
-      dem Niveau des Orts: Luca (945) in Maple Falls vor dem Diner, Erik (886) in Cedar Creek,
+      dem Niveau des Orts: Luca (945) in Maple Falls vor dem Diner, Erika (886) in Cedar Creek,
       Johanna (1190) in Riverton, Samira (1457) in Lockport, Elias (1729) in Ironwood, Tanaka
       (2155) in Silicon Bay, Ole (2282) in Port Delacroix, Melek (2294) in Desert Springs, Opa
       Walter (2496) in Summit City. Jeder sagt, warum er hier ist (Ferien, Radtour, Luftkur …).
@@ -324,8 +324,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Kapitels 1 bis 12 die Karte „Kapiteltest“: bis zu 10 Aufgaben nur aus dem Buch (Übungen, Taktik aus
       Abbildungen, Warum-Fragen), ein Versuch je Aufgabe, bestanden ab 80 %. Danach Haken am Kapitel, Doktorhut
       an der Lernpfad-Station, Titel „Prüfling“ (erster Test) und „Buchkenner“ (alle 12). Kapitel 0 hat bewusst
-      keinen Test (nur eine Aufgabe mit Zug). Vorgeprüft: Ziehung, Bestehensgrenze, Oberflächentest in Kapitel
-      12. Offen nur: Sind die Aufgaben für dich eine faire Prüfung des Kapitels?
+      keinen Test (nur eine Aufgabe mit Zug). Vorgeprüft: Ziehung, Bestehensgrenze, Oberflächentest in Kapitel 12. Offen nur: Sind die Aufgaben für dich eine faire Prüfung des Kapitels?
 - [ ] N3013. **Erinnerung an die Datensicherung (Wunsch des Autors 6.12.):** Schon umgesetzt, Widerspruch
       genügt. Wer etwas in der App gemacht und seit 4 Wochen nicht gesichert hat (frühestens 3 Tage nach dem
       ersten Start; Safari ohne Installation schon nach einer Woche), sieht oben auf Buch, Training, Spielen,

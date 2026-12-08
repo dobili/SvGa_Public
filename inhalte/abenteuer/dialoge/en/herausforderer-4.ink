@@ -3,7 +3,7 @@
 //
 // Zweck: Jeder Bot der App wohnt irgendwo im Abenteuer und spielt so stark wie in der App, fest,
 // ohne sich dem Helden anzupassen (regeln/herausforderer.ts). Hier stehen die Bots der Gruppe
-// 4: Dennis, Mara, Erik, Opa Heinz, Leyla, Simon, Luca, Holger.
+// 4: Dennis, Mara, Erika, Opa Heinz, Leyla, Simon, Luca, Holger.
 // Lockport (Bauernhaus, Hütte am Südkai), Riverton (Pegelhaus, Spielwarenladen, Pavillon, Bahnhofshalle), Weg Riverton–Ironwood (Brücke, Scheune am Kanalweg).
 // Aufbau je Bot (Knoten = Figurname in orte.json, etwa `botDennis`): beim ersten Treffen Erzählzeile
 // und Vorstellung (wie der Bot spielt, seine Schachgeschichte, seine Familie), dann Ambroses
@@ -198,7 +198,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 In the gauge house a woman is entering numbers into a thick notebook without looking up. #sprecher:erzaehler
 Mara. I measure the river here. Every day, mark by mark. #sprecher:botMara #stimmung:nachdenklich
 At the board I secure everything first. Then I think about what I actually want. #sprecher:botMara #stimmung:laechelt
-My little brother Erik is cycling up the river all the way to Cedar Creek, as if there were no brakes. One of us has to be careful. #sprecher:botMara #stimmung:laechelt
+My little sister Erika is cycling up the river all the way to Cedar Creek, as if there were no brakes. One of us has to be careful. #sprecher:botMara #stimmung:laechelt
 -> bot_mara_rat ->
 -> bot_mara_angebot
 
@@ -258,7 +258,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererMara == "sieg":
     {
     - siegeHerausfordererMara >= 3:
-        Erik would laugh. I won't tell him. #sprecher:botMara #stimmung:laechelt
+        Erika would laugh. I won't tell her. #sprecher:botMara #stimmung:laechelt
     - siegeHerausfordererMara == 2:
         Another gap. The dam needs work. #sprecher:botMara #stimmung:ueberrascht
     - else:
@@ -282,7 +282,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 + [“In a minute.”]
     -> END
 
-// ---------------------------------------------------------------- Erik
+// ---------------------------------------------------------------- Erika (Kennung erik)
 
 === bot_erik ===
 {
@@ -293,8 +293,8 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_erik_erst ===
 ~ getroffenBotErik = true
-A young man with an orange bun, glasses and a green T-shirt shifts impatiently from one foot to the other. #sprecher:erzaehler
-Erik! Quick, quick. I'm on a bike tour up the river and just taking a short break here. #sprecher:botErik #stimmung:lacht
+A young woman with an orange bun, glasses and a green T-shirt shifts impatiently from one foot to the other. #sprecher:erzaehler
+Erika! Quick, quick. I'm on a bike tour up the river and just taking a short break here. #sprecher:botErik #stimmung:lacht
 Same at the board: move, attack, straight at your king. I often don't see your threats while I'm at it. #sprecher:botErik #stimmung:laechelt
 My big sister Mara measures the river in the gauge house in Riverton. She says I should brake. I never brake. #sprecher:botErik #stimmung:lacht
 -> bot_erik_rat ->
@@ -309,11 +309,11 @@ Well? Another quick round? #sprecher:botErik #stimmung:laechelt
 {ambroseFehlt(): ->->}
 {
 - einschaetzungGrob == "leichter":
-    He races like a stagecoach without brakes. Step into his path with a threat. #sprecher:ambrose #stimmung:nachdenklich
+    She races like a stagecoach without brakes. Step into her path with a threat. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
-    He sees your king and not his own. Fend off the first charge, and he's wide open. #sprecher:ambrose #stimmung:nachdenklich
+    She sees your king and not her own. Fend off the first charge, and she's wide open. #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    He's fast, and you're not yet. Keep your king safe, and then we'll see. #sprecher:ambrose #stimmung:nachdenklich
+    She's fast, and you're not yet. Keep your king safe, and then we'll see. #sprecher:ambrose #stimmung:nachdenklich
 }
 {
 - einschaetzung == "leicht":

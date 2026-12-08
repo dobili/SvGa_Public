@@ -8870,10 +8870,8 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   Bauern kosten, spielen Menschen zu selten, um im Praxisbuch (ab 2 %) zu stehen. Mit 0,5 kommen
   drei klassische Fallen dazu; darunter wäre der „Köder“ ein normaler Zug und der Schlag ein bloßer
   Fehler (1. e4 e5 2. d4 f6 3. dxe5 fxe5??: Köder nur 0,1).
-- **Ergebnis:** 4 Praxisfallen (Herkunft `praxis`, Kennung `falle-p-…`): 2. f4 d6 3. fxe5?? und
-  2. f4 Sc6 3. fxe5?? (Dh4+, Dxe4+; als „imBuch 4.38“ markiert, weil Schlag und Widerlegung der
-  Falle aus Abb. 4.38 gleichen), Englund-artig 4. exd6 Se7 5. dxe7?? Lxf2+ und Zweispringerspiel
-  4. Sg5 Sxe4 5. Sxe4?? d5. Alle vier selbst begutachtet: echte Fallen mit klarer Lehre
+- **Ergebnis:** 4 Praxisfallen (Herkunft `praxis`, Kennung `falle-p-…`): 2. f4 d6 3. fxe5?? und 2. f4 Sc6 3. fxe5?? (Dh4+, Dxe4+; als „imBuch 4.38“ markiert, weil Schlag und Widerlegung der
+  Falle aus Abb. 4.38 gleichen), Englund-artig 4. exd6 Se7 5. dxe7?? Lxf2+ und Zweispringerspiel 4. Sg5 Sxe4 5. Sxe4?? d5. Alle vier selbst begutachtet: echte Fallen mit klarer Lehre
   (Schachgebot mit Doppelangriff, Abzug auf die Dame, Gabeltrick); keine aussortiert. Mehr gibt
   der Baum nicht her; die Stichprobe von zehn war deshalb nicht möglich.
 - **App:** Vor der Entscheidung zeigt die Herkunftszeile nur „Aus der freien Lichess-Datenbank“
@@ -8884,7 +8882,6 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
 - **Offen:** Mehr Fallen bräuchten tiefere Zählungen (die vollen Zählungen liegen nur lokal in
   `buch/arbeit/praxisbuch/`) oder stille naheliegende Antworten (übersehene Gabel ohne Schlag);
   dafür müsste der Trainer statt „Nehmen“ auch „Spielen“ fragen.
-
 
 ## Buch-Fassung ohne Spielcode beim Start, Variantenengine mit Fassung im Namen (4.12.2026)
 
@@ -9248,6 +9245,7 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
 - **Grenzen:** Die Bilanz zählt nur die gespeicherten Partien (die letzten 50); ältere Siege bleiben im Album
   mit Datum, tragen aber nichts mehr zur Bilanz bei. Siege, deren Partie schon vor dem Album gelöscht oder
   herausgefallen war, stehen ohne Datum („besiegt“). Eigene Bots gehören nicht ins Album.
+
 ## Sicherung als Datei mit Erinnerung (6.12.2026, Wunsch des Autors)
 
 **Was:** Ist eine Datensicherung fällig, erscheint oben ein Band „Deine Daten liegen nur auf diesem
@@ -9263,6 +9261,7 @@ Erinnerung dort stehen, wo man täglich hinschaut, und das Sichern darf nicht er
 Einstellungen führen.
 
 **Wie:**
+
 - Fälligkeit (`app/sicherungshinweis.ts`, `erinnerungFaellig`): eigene Daten vorhanden
   (`hatEigeneDaten`), Einstellung nicht „nie“, mindestens drei Tage seit dem ersten Start, keine
   Ruhe nach „Später“, und der Abstand seit der letzten Sicherung (ohne Sicherung seit dem ersten
@@ -9290,6 +9289,7 @@ Einstellungen führen.
 wieder und wählt dann „nie“ (Beta). Auf dem iPhone weiß die App nach dem Teilen nicht, ob die
 Datei wirklich gespeichert wurde, nur dass das Menü nicht abgebrochen wurde. Die Erinnerung
 erscheint nur bei einem Besuch; wer die App wochenlang nicht öffnet, wird nicht erinnert.
+
 ## Kapiteltest am Ende jedes Buchkapitels (6.12.2026, Wunsch des Autors)
 
 - **Was:** Am Ende jeder Kapitelseite (nach den Abbildungen, vor dem Arbeitsblatt) steht die Karte „Kapiteltest“
@@ -9323,6 +9323,7 @@ erscheint nur bei einem Besuch; wer die App wochenlang nicht öffnet, wird nicht
   Laden, zieht der Test ohne sie (Warnung in der Konsole). Ein Rahmen nach allen Tests, Anstecker je Buchteil und
   ein freigeschalteter Bot sind Vorschläge (Bericht): Rahmen und Anstecker brauchen neue Bilder, und Bots sind
   nirgends gesperrt (nur der Gruppenmodus wartet, bis jeder Bot einer Stufe besiegt ist).
+
 ## Monatsturnier gegen Bots (6.12.2026, Wunsch des Autors)
 
 **Was:** Je Kalendermonat ein kleines Rundenturnier aus dem Leser und fünf Bots nahe seiner
@@ -9338,6 +9339,7 @@ den Titel „Turniersieger“ (Profil › Aussehen) freischaltet.
 im Stil von Rivale und Wochenaufträgen.
 
 **Wie:**
+
 - Zeitklasse: wählt der Leser bei der Anmeldung (Vorgabe: die Zeitklasse mit den meisten
   gewerteten Partien, sonst Schnellschach). Wertung: die der Zeitklasse wie auf „Schnell eine
   Partie“ (mit Schätzung aus einer anderen Zeitklasse), ohne gewertete Partie 600.
@@ -9360,6 +9362,7 @@ im Stil von Rivale und Wochenaufträgen.
 **Grenzen:** Eine Partie gegen einen Turnierbot, die nicht über das Turnier begonnen wurde, zählt
 nicht. Läuft am Monatsende noch eine Turnierpartie, zählt sie nicht mehr. Die Bots spielen nicht
 wirklich gegeneinander. Ohne gespielte Partie stehen alle auf Platz 1 (geteilt).
+
 ## Abweichung eigener Bots je Partie (6.12.2026, Selbstprüfung N1083)
 
 - **Was:** Die „Abweichung“ eines eigenen Bots mit festen Eröffnungen gilt je Partie, nicht mehr je Buchzug. Zu
@@ -9542,13 +9545,14 @@ Vierfachen vergrößern. Die Vorschau oben im Editor zeigt das Ergebnis kurz nac
 echten Porträtrahmen des Lesers (Rahmen, Schmuck, Anstecker). Erst „Speichern“ übernimmt es.
 
 **Wie groß, wie gespeichert:**
+
 - Angenommen werden Bilddateien bis 25 MB (Handyfotos haben 3 bis 10 MB); was der Browser nicht
   öffnen kann (etwa HEIC in Chrome), ergibt einen Hinweis.
 - Ins Profil kommt nur der Ausschnitt, auf dem Gerät auf 256 × 256 Bildpunkte verkleinert, als
   JPEG (Güte 0,86; Safari kann kein WebP schreiben): meist 15 bis 30 KB. Das reicht für den
   Profilkopf auf Retina-Bildschirmen.
 - Gespeichert als Daten-URL direkt im Profil der Nutzerdaten (`profil.bild = { art: "eigen",
-  daten }`), also in IndexedDB wie alles andere und automatisch in der Sicherungsdatei. Kein
+daten }`), also in IndexedDB wie alles andere und automatisch in der Sicherungsdatei. Kein
   neues Speicherformat: Ältere Stände kennen die Art nicht und lesen „kein Bild“.
 - Beim Lesen gelten nur `data:image/jpeg|png|webp;base64,…` bis 200 000 Zeichen; fremde Adressen,
   SVG oder Übergroßes fallen weg (eine Sicherungsdatei von außen kann so nichts nachladen).
@@ -9830,3 +9834,11 @@ Karte, Céleste mit Kopfhörern auf dem Kopf, der Kapitän mit weißer Mütze (d
 dem Helden schenkt, bleibt blau wie das Fundbild), die Bots nach ihrem Bild; kleine Gegenstände
 holen sie im Text hervor. Gideon blieb, „hält das Blatt“ ist Handlung. Offen: Erik wirkt im Bild
 wie ein Mädchen, der Text sagt „junger Mann“.
+
+## Erik wird Erika (8.12.2026, Entscheidung des Autors)
+
+Der Bot Erik (Kennung `erik`, im Abenteuer `botErik`) ist eine junge Frau und heißt jetzt Erika:
+Das Bild (Dutt, Brille, grünes T-Shirt) zeigt eine Frau, der Text sagte „junger Mann“. Kennungen
+bleiben (`erik`, `alt-erik`, `botErik`, `geschwisterMaraErik`), geändert sind Anzeigename,
+Pronomen und Beschreibung in App und Abenteuer (de und en). Mara ist die ältere Schwester von
+Erika.

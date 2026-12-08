@@ -25,4 +25,11 @@ describe("Porträtblatt", () => {
     expect(blattpfad("coachDelgado", "froh")).toBe("portraets/blatt/coach-delgado.png");
     expect(blattpfad("ambrose", "jung")).toBe("portraets/blatt/ambrose-jung.png");
   });
+
+  it("zeigt bei Ambrose statt des älter gezeichneten „nachdenklich“ die Grundfassung (Bündel H)", () => {
+    expect(blattfeld(AUFBAU, "nachdenklich", "ambrose")).toEqual({ spalte: 0, zeile: 0 });
+    expect(blattfeld(AUFBAU, "still", "ambrose")).toEqual({ spalte: 0, zeile: 0 });
+    expect(blattfeld(AUFBAU, "nachdenklich", "ward")).toEqual({ spalte: 2, zeile: 0 });
+    expect(blattfeld(AUFBAU, "laechelt", "ambrose")).toEqual({ spalte: 1, zeile: 0 });
+  });
 });

@@ -154,7 +154,8 @@
     },
     {
       "moebel": "gt10Abzeichen",
-      "feld": [14, 4]
+      "feld": [14, 4],
+      "wenn": "nicht abzeichenGefunden"
     }
   ],
   "ausloeser": [

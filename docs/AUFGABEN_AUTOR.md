@@ -922,3 +922,12 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       online. (4) **Nach dem Push** (B8, B9): am Handy „Neue Version“ antippen, Nummer prüfen, Daten
       noch da; `/app/#abenteuer` öffnen, eine Partie und ein Rätsel, im Flugmodus neu öffnen.
       **Antwort:** etwa „Q-REL1: verborgen, Token ist da“.
+- [ ] N3405. **Kleines aus dem Spieltest Akt 4 (Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. (1) „Neu im Tagebuch“ und „Simultan beendet“ kommen nie mehr zweimal hintereinander.
+      (2) Capital Arena, Halle: Das Banner über der Bühne heißt im Text wie im Bild „STATE
+      CHAMPIONSHIP“, die Landesmeisterschaft. (3) Wards Nadel ist im Text „ein kleiner Berggipfel
+      aus Metall“, damit „Goldnadel“ im Fenster nicht dem „Silbergipfel“ widerspricht. (4) Ghost
+      Town, Saloon: Das Abzeichen hinter dem Tresen ist nach dem Aufheben weg. (5) Ambroses Gesicht
+      wechselte im Gespräch, weil sein Porträt „nachdenklich“ älter gezeichnet ist als die anderen;
+      bis zu einem neuen Bild zeigt er dort sein Grundgesicht. Ansehen: Ghost Town mit Ambrose an
+      den Fassaden.

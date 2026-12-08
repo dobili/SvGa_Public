@@ -209,7 +209,7 @@ Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 You were the best that year. I should have told you. #sprecher:ward #stimmung:nachdenklich #pause:2
 Mom says nothing. She sits down and tucks her hands into her sleeves, and her eyes are shining. #sprecher:erzaehler
 * [Go to the board]
-- The pin lies on the mantelpiece. A mountain peak in silver, plain, nothing more. #sprecher:erzaehler
+- The pin lies on the mantelpiece. A small mountain peak in metal, plain, nothing more. #sprecher:erzaehler
 -> ward_clubkampf
 
 // Geführter Moment beim Damentausch (begegnungen.json, summitCity.clubkampf).
@@ -253,12 +253,12 @@ Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
 ~ clubkampfSummitCityNadel = nadelSummitCity
 {ausgangSummitCityClubkampf == "remis":
     A draw. Down to the last pawn. #sprecher:ward #stimmung:neutral
-    She takes the silver peak from the mantelpiece. A draw is enough. #sprecher:erzaehler
+    She takes the little peak from the mantelpiece. A draw is enough. #sprecher:erzaehler
     -> ward_nadel
 }
 She plays it out to the end, every move, down to the last pawn. Then she leans back and looks at you for a long time. #sprecher:erzaehler
 You beat me. Good. #sprecher:ward #stimmung:neutral #pause
-She takes the silver peak from the mantelpiece. She doesn't hand it to you. #sprecher:erzaehler
+She takes the little peak from the mantelpiece. She doesn't hand it to you. #sprecher:erzaehler
 Now show me how. #sprecher:ward #stimmung:nachdenklich
 * [“What?”]
 - Where did I lose? Not the move. #sprecher:ward #stimmung:nachdenklich

@@ -131,3 +131,30 @@ fehlgeschlagenen Baus öffnen und die letzten Zeilen schicken; Empfehlung mit M�
 - **Schritt nach main, Versionsnummer:** bewusst nicht erhöht (Auftrag), beim Autor (Q-REL1).
 - **Cloudflare-Protokoll:** nur einsehbar für den Autor; nötig nur, wenn beta nach der Übernahme
   des Teilklons weiter rot baut (Q-CF1).
+
+## C Nachtrag: Spieltest Akt 4, Bündel H „Kleines“ (Auftrag des Hauptchats, 8.12.2026)
+
+Quelle: `arbeit/spieltest-0812/p6akt4/akt4-buendel.md` im privaten Paket (Bündel H) und die
+Kinderberichte mit den Szenennummern.
+- **Doppelte Meldungen (erledigt):** „Neu im Tagebuch: …“ (Szenen 158, 175, 248) und „Simultan
+  beendet“ (222) kamen zweimal direkt hintereinander. Wahrscheinliche Ursache ist dieselbe wie bei
+  der doppelten Münzmeldung (behoben in 0.3.153: ein Effekt setzte den Stand zurück, Ereignisse
+  wurden zweimal ausgewertet); der Spieltest lief auf dem Stand davor. Zusätzlich jetzt im
+  Meldungsstau: Dieselbe Meldung wie die zuletzt gezeigte oder wartende fällt weg
+  (`meldungsstau.ts`, Test).
+- **Banner „STATE CHAMPIONSHIP“ (erledigt):** Das Bild zeigt die englische Aufschrift über der
+  Bühne (Name, nach RO53.6 englisch). Der Text sagte „Über den Tribünen … ‚Landesmeisterschaft‘“;
+  jetzt „Über der Bühne hängt ein langes Banner: ‚STATE CHAMPIONSHIP‘, die Landesmeisterschaft.“
+  (de und en).
+- **Goldnadel gegen Silber (erledigt):** Das Fenster nennt die erspielte Stufe (Gold, Silber,
+  Bronze), der Text beschrieb Wards Nadel fest als „Berggipfel aus Silber“. Jetzt „ein kleiner
+  Berggipfel aus Metall“ und „der kleine Gipfel“ (de und en).
+- **Stern am Tresen (erledigt):** Das Abzeichen in Ghost Town (Saloon, `gt10Abzeichen`) lag nach
+  dem Aufheben weiter da. Jetzt mit `wenn: nicht abzeichenGefunden`, Karte neu gebaut.
+- **Ambrose-Porträt wechselt (erledigt, Bildwunsch offen):** Auf Ambroses Porträtblatt ist das
+  Feld „nachdenklich“ deutlich älter gezeichnet (Falten, graue Schläfen, Hand am Kinn) als die
+  anderen fünf. Neu im Porträtblatt: `abweichungen` je Figur (Schema, `blattfeld`); für Ambrose
+  zeigt „nachdenklich“ (auch „still“, „ernst“ …) die Grundfassung. Ein neues Feld „nachdenklich“
+  im Stil der übrigen bleibt als Bildwunsch (Gemini), dann die Abweichung streichen.
+- **Mamas Rückansicht:** schon erledigt (Bericht r155c, Etappe 1). **Erzähler du/ich** (179) und
+  die übrigen Punkte aus Akt 4 bearbeitet laut Hauptchat „Schluss 2“.

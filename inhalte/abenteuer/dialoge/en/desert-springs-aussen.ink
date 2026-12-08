@@ -15,6 +15,16 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
 VAR ankunftDesertSpringsGesehen = false
 VAR versoehnungGesehen = false
 VAR buckGetroffen = false
@@ -182,7 +192,7 @@ He stands at the edge of the pool and looks up. #sprecher:erzaehler #geist:ambro
 * [“About himself.”]
 - Oh. Oh, that's good. #sprecher:juno #stimmung:laechelt
 I'm writing that down. #sprecher:juno #stimmung:laechelt
-After she hangs up, there's one more message. No greeting. #sprecher:erzaehler
+After she hangs up, there's one more message. No greeting, from {rivale}. #sprecher:erzaehler
 “Word about Port Delacroix got around. Cheaters don't lug an old board around.” #sprecher:erzaehler
 “I believe you. Because of the board.” #sprecher:erzaehler
 A minute later: “State championship in the summer. Nova's playing too.” #sprecher:erzaehler

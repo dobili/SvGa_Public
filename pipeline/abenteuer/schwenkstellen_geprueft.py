@@ -296,7 +296,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "port-delacroix-werkstatt:„Zeig es noch mal. Das mit",
         "riverton-pavillon:Steintische mit eingelassenen", "riverton-pavillon:Er schlägt auf die Uhr. Dann",
         "riverton-pavillon:Er steckt dir die Nadel an,", "silicon-bay-akademie:Eine andere Partie. Ein Opfer",
-        "silicon-bay-aussen:Der Mann im Anzug gegenüber", "silicon-bay-aussen:Seine Uhr lief. Er hat",
+        "silicon-bay-aussen:Seine Uhr lief. Er hat",
         "summit-city-aussen:Auf dem Gipfelfelsen steht", "summit-city-huette:Ein Turm, der hängt und hängt",
         "summit-city-huette:Nach dreißig Zügen hat", "summit-city-huette:{rivale} zieht den Turm.",
         "summit-city-huette:Ward zieht ihren König ein", "summit-city-huette:Er stellt die polierte",

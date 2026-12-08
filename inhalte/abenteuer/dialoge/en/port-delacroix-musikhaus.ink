@@ -13,6 +13,7 @@
 EXTERNAL gibFund(kennung)
 EXTERNAL beginnePartie(begegnung)
 
+VAR wetter = ""
 VAR tageszeit = "tag"
 VAR set1GelobtGesehen = false
 VAR ambroseSprichtWieder = false
@@ -171,11 +172,11 @@ She hands you a crumpled sheet: next to every song a number between 0 and 959, t
     -> END
 }
 {angesehenLochImDach:
-    {tageszeit == "nacht" or tageszeit == "abend":Through the hole in the roof you see dark sky above the wet floorboards.|Light falls through the hole in the roof onto the wet floorboards.} #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend" or wetter == "regen":Through the hole in the roof you see dark sky above the wet floorboards.|Light falls through the hole in the roof onto the wet floorboards.} #sprecher:erzaehler
     -> END
 }
 ~ angesehenLochImDach = true
-Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tageszeit == "abend":Through the hole you see dark sky. It drips into a puddle on the floorboards.|A strip of light falls on the floorboards, right into a puddle.} #sprecher:erzaehler
+Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tageszeit == "abend" or wetter == "regen":Through the hole you see dark sky. It drips into a puddle on the floorboards.|A strip of light falls on the floorboards, right into a puddle.} #sprecher:erzaehler
 {ambroseSprichtWieder and not abschiedGesehen: Once someone played the trumpet here until the windows shook. Now only the water trembles. #sprecher:ambrose #stimmung:fern}
 -> END
 

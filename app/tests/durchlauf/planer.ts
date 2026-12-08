@@ -3,7 +3,6 @@
  * Zielhinweis des Spiels zeigt (laufende Quests, oberwelt/zielsuche.ts), dann zum Beginn der
  * nächsten Hauptquest, sonst sieht er sich um: alles ansprechen und ansehen, was in der Nähe
  * steht, und unbesuchte Karten betreten, im Gebiet der Geschichte zuerst.
- *
  * Warum: Ein Mensch folgt dem Zielhinweis und dem Tagebuch und probiert sonst aus. Der Planer
  * merkt sich, was er im selben Stand der Geschichte schon versucht hat, damit er nicht ewig
  * dieselbe Figur anspricht; hat nichts mehr Wirkung, meldet er „kein Ziel“ (dort hängt ein
@@ -210,12 +209,9 @@ export class Planer {
     // „stur“ (nurHauptquest): nur die Anfänge, die jetzt dran sind, keine Nebenquests.
     const anfaenge = art === "haupt" ? [] : this.naechsteHauptquests(stand);
     const angaben: { a: Zielangabe; grund: string }[] = anfaenge.filter((h) => !h.spaeter);
-    // Ohne laufende Hauptquest zuerst „Was jetzt?“ wie der Pfeil im Spiel: Es kennt Umwege (Abe am
-    // Leuchtturm vor der Meisterschaft, zielsuche.ts LUECKENUMWEGE; Durchlauf Akt 4, 8.12.2026).
-    const luecke = laufend.some(({ d }) => d?.haupt === true)
-      ? null
-      : lueckenziel(stand.dialogvariablen, stand.quests);
-    if (art !== "haupt" && luecke) angaben.unshift({ a: luecke.angabe, grund: "Was jetzt?" });
+    const ohne = art !== "haupt" && !laufend.some(({ d }) => d?.haupt === true);
+    const luecke = ohne ? lueckenziel(stand.dialogvariablen, stand.quests) : null;
+    if (luecke) angaben.unshift({ a: luecke.angabe, grund: "Was jetzt?" }); // wie im Spiel (Abe)
     for (const { q, d } of art === "stur" ? [] : laufend) {
       const schritt = d?.schritte[q.schritt] as Schritt | undefined;
       const a =

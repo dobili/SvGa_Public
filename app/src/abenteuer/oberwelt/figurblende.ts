@@ -16,11 +16,13 @@ const BLENDEN_MS = 1000;
  * Ziel. Ausgabe: true, wenn es die Figur gibt. Beispiel: („ambrose“, 0.5) → Ambrose als Geist.
  */
 export function blendeFigur(szene: Phaser.Scene, name: string, ziel: number): boolean {
-  const figur = szene.children.getByName(name);
-  if (!(figur instanceof Phaser.Physics.Arcade.Sprite)) return false;
+  // Auch eine Begleiterin („gefolge:juno“, gefolgeschicht.ts): Juno geht in Silicon Bay über die
+  // Glasbrücke davon und blendet aus (Spieltest Akt 3 abends, 8.12.2026: sie lief weiter mit).
+  const figur = szene.children.getByName(name) ?? szene.children.getByName(`gefolge:${name}`);
+  if (!(figur instanceof Phaser.GameObjects.Sprite)) return false;
   szene.tweens.killTweensOf(figur);
   szene.tweens.add({ targets: figur, alpha: ziel, duration: BLENDEN_MS });
   // Unsichtbare Figuren stehen nicht im Weg; sichtbare sperren wieder (szene.ts, Kollision).
-  if (figur.body) figur.body.enable = ziel > 0;
+  if (figur instanceof Phaser.Physics.Arcade.Sprite && figur.body) figur.body.enable = ziel > 0;
   return true;
 }

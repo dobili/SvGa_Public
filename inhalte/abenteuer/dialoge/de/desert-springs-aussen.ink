@@ -15,6 +15,16 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
 VAR ankunftDesertSpringsGesehen = false
 VAR versoehnungGesehen = false
 VAR buckGetroffen = false
@@ -182,7 +192,7 @@ Er steht am Beckenrand und sieht hinauf. #sprecher:erzaehler #geist:ambrose
 * [„Über sich.“]
 - Oh. Oh, das ist gut. #sprecher:juno #stimmung:laechelt
 Das schreib ich auf. #sprecher:juno #stimmung:laechelt
-Als sie aufgelegt hat, ist da noch eine Nachricht. Ohne Gruß. #sprecher:erzaehler
+Als sie aufgelegt hat, ist da noch eine Nachricht. Ohne Gruß, von {rivale}. #sprecher:erzaehler
 „Port Delacroix hat sich herumgesprochen. Wer schummelt, schleppt kein altes Brett mit.“ #sprecher:erzaehler
 „Ich glaube dir. Wegen des Bretts.“ #sprecher:erzaehler
 Eine Minute später: „Landesmeisterschaft im Sommer. Nova spielt auch.“ #sprecher:erzaehler

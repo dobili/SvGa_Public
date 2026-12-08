@@ -2,7 +2,6 @@
  * Geführte Wege in der Szene (gefuehrterweg.ts): Der Held folgt dem Weg Kachel für Kachel mit
  * seiner gewöhnlichen Laufbewegung (Animation, Kamera, Kollision wie beim Spieler), andere Figuren
  * gehen mit einer Bewegung von Kachel zu Kachel und ihrer Laufanimation.
- *
  * Warum: Die Nachtszene beginnt im Bett, und der Held geht von selbst zu Ambrose ans Fenster; am
  * Spielanfang geht er mit Mama zur Haustür, statt ins Haus gebeamt zu werden (Wunsch des Autors,
  * 20.11.2026). Während des Wegs nimmt die Szene keine Eingaben an (Dialog offen, szene.ts).
@@ -156,10 +155,11 @@ export function freiFuer(
   if (heldAuf && wer !== z.held) besetzt.add(`${heldAuf.x},${heldAuf.y}`);
   // Zielfelder laufender Wege (wegregister.ts): Zwei Figuren enden nie auf einem Feld.
   for (const f of reservierteFelder(z.szene, wer)) besetzt.add(`${f.x},${f.y}`);
-  // Andere Figuren und, wenn eine Figur geht, auch der Held stehen im Weg.
+  // Andere Figuren, Begleiter („gefolge:…“) und, wenn eine Figur geht, auch der Held im Weg.
   for (const kind of z.szene.children.list) {
-    if (kind === wer || !(kind instanceof Phaser.Physics.Arcade.Sprite)) continue;
-    if (kind !== z.held && (!kind.name || !kind.visible)) continue;
+    const begleiter = kind instanceof Phaser.GameObjects.Sprite && kind.name.startsWith("gefolge:");
+    if (kind === wer || !(kind instanceof Phaser.Physics.Arcade.Sprite || begleiter)) continue;
+    if (kind !== z.held && (!kind.name || !kind.visible || kind.alpha <= 0)) continue;
     if (kind === z.held && heldAuf !== undefined) continue;
     // Wer schon losgeht, macht sein Feld frei (sein Ziel ist reserviert, wegregister.ts).
     if (kind !== z.held && gehtGerade(z.szene, kind)) continue;

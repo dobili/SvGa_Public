@@ -132,7 +132,7 @@ Die Glasbrücke führt zurück zur Raststätte an der Schnellstraße. #sprecher:
 Auf der Holzbank vor Rosies Wagen sitzt ein junger Mann neben einem Lieferrad, einen Burrito in der Hand. #sprecher:erzaehler #musik:rosie
 Tick, tack. Dein König hat Angst. #sprecher:dash #stimmung:lacht
 Guck, wie der zittert. Denkst du noch oder verlierst du schon? #sprecher:dash #stimmung:lacht
-Der Mann im Anzug gegenüber stellt einen Turm ein, steht auf und geht. #sprecher:erzaehler
+Auf dem Klappbrett neben ihm liegt ein umgeworfener König. Sein letzter Gegner ist schon fort. #sprecher:erzaehler
 Nächster! Du da, mit den Blechdingern an der Jacke. #sprecher:dash #stimmung:lacht
 Drei Minuten, um einen Burrito. #sprecher:dash #stimmung:lacht
 Ich bin Dash. Ich rede dabei. #sprecher:dash #stimmung:lacht
@@ -320,7 +320,7 @@ Seit gestern erzählst du nichts. #sprecher:juno #stimmung:bitter
 Sie schlägt das Tagebuch auf, hält den Stift darüber und klappt es wieder zu. #sprecher:erzaehler
 Du klingst komisch, wenn du nichts erzählst. #sprecher:juno #stimmung:bitter
 * [Ihr nachsehen]
-- Sie geht über das Glas, klein und rot in dem ganzen Weiß, dreht sich in der Mitte um und winkt mit beiden Armen. #sprecher:erzaehler
+- Sie geht über das Glas, klein und rot in dem ganzen Weiß, dreht sich in der Mitte um und winkt mit beiden Armen. #sprecher:erzaehler #figur:juno:aus
 Du stehst da mit einem Brett im Rucksack, einem Reisebrett in der Jackentasche und einem Tablet unter dem Arm. #sprecher:erzaehler
 Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 -> END

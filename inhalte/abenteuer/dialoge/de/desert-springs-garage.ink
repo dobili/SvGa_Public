@@ -266,7 +266,7 @@ Ambrose sagt nichts. Aber er sieht dich an, wie er dich noch nie angesehen hat. 
     Die Stellung von 1858 liegt noch auf dem Clubtisch, zwischen Zündkerze und Keksdose. #sprecher:erzaehler
     -> mira_erinnerung_wahl
 }
-Abend in der Garage. Grillen, ein Radio aus dem Motel. #sprecher:erzaehler #geraeusch:garage
+Abend in der Garage. Grillen, ein Radio aus dem Motel. #sprecher:erzaehler #geraeusch:garage #uhr:abend
 Mira hockt auf einem Reifenstapel, isst Kekse und tut, als höre sie nicht zu. #sprecher:erzaehler
 Die Partie von 1858 habe ich niemandem gezeigt. Man hat nur das Ergebnis gedruckt. #sprecher:ambrose #stimmung:alt
 * [„Er hat geschrieben, es war Mut.“]

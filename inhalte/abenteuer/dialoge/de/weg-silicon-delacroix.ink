@@ -267,7 +267,7 @@ Zug vierzehn. #sprecher:ambrose #stimmung:nachdenklich
 - Der Läufer. Es gab einen besseren. #sprecher:ambrose #stimmung:nachdenklich
 * [„Welchen?“]
 - Den, den die Maschine gespielt hätte. #sprecher:ambrose #stimmung:fern
-Er spricht von ZERO, als säße sie mit am Brett. #sprecher:erzaehler #pause
+Er spricht von ZERO, als säße es mit am Brett. #sprecher:erzaehler #pause
 // Spieltest Akt 3 (Bündel A): Die Fahrt dauert zwei Tage (Ruiz); die Uhr springt auf den dritten Morgen.
 Am dritten Morgen kommt vorn die Küste als brauner Strich aus dem Dunst. #sprecher:erzaehler #uhr:morgen+2
 -> END

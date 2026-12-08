@@ -132,7 +132,7 @@ The glass bridge leads back to the rest stop on the highway. #sprecher:erzaehler
 On the wooden bench in front of Rosie's truck sits a young man next to a delivery bike, a burrito in his hand. #sprecher:erzaehler #musik:rosie
 Tick, tock. Your king is scared. #sprecher:dash #stimmung:lacht
 Look at him shake. Are you still thinking or already losing? #sprecher:dash #stimmung:lacht
-The man in the suit across from him hangs a rook, stands up and leaves. #sprecher:erzaehler
+On the folding board beside him lies a toppled king. His last opponent is already gone. #sprecher:erzaehler
 Next! You there, with the tin things on your jacket. #sprecher:dash #stimmung:lacht
 Three minutes, for a burrito. #sprecher:dash #stimmung:lacht
 I'm Dash. I talk while I play. #sprecher:dash #stimmung:lacht
@@ -320,7 +320,7 @@ Since yesterday you haven't told me anything. #sprecher:juno #stimmung:bitter
 She opens the journal, holds the pen above it, and closes it again. #sprecher:erzaehler
 You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 * [Watch her go]
-- She walks across the glass, small and red in all that white, turns around in the middle and waves with both arms. #sprecher:erzaehler
+- She walks across the glass, small and red in all that white, turns around in the middle and waves with both arms. #sprecher:erzaehler #figur:juno:aus
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 -> END

@@ -77,7 +77,7 @@ An den Hauswänden läuft in Hüfthöhe ein brauner Strich entlang, von Haus zu 
 * [„Was ist das?“]
 - Da stand das Wasser. #sprecher:mutter #stimmung:nachdenklich #pause
 Am Kai ist eine Lücke. Mauern ohne Dach, durch die leeren Fenster sieht man den Himmel. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
-Über dem Eingang hängt ein Schild an einer einzigen Schraube: „Maison de Musique. Club d'Échecs, depuis 1889.“ #sprecher:erzaehler
+Über dem Eingang stecken nur noch zwei krumme Schrauben. Das Schild ist abgefallen; drinnen lehnt es an der Wand. #sprecher:erzaehler
 Das Musikhaus. Mein Vater hat die Orgel darin gestimmt. #sprecher:ambrose #stimmung:fern
 Ich habe unter der Empore gesessen und gewartet, bis er fertig war. #sprecher:ambrose #stimmung:fern
 * [Warten]

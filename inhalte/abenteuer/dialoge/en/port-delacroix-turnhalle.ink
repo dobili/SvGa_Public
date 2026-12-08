@@ -245,7 +245,7 @@ She sends the violin case along with you. #sprecher:erzaehler
 It's evening. One by one people drift into {musikhausOffen:the music house|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
 You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler
 Miss Odile sits down across from you, in a dress with little treble clefs. #sprecher:erzaehler
-A plan is not a sprint. I play slowly. #sprecher:odile #stimmung:laechelt
+A plan is not a sprint. I mean to play slowly. #sprecher:odile #stimmung:laechelt
 You'll think nothing is happening. #sprecher:odile #stimmung:laechelt
 Something is happening the whole time. Listen to the pawns. #sprecher:odile #stimmung:laechelt
 * [Lay your hands on the table]

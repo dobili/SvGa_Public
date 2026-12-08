@@ -240,3 +240,21 @@ Alle 680 Tests lokal (mit privatem Paket, also auch mit Werbebildern und echter 
   auf „abend“, zu jeder Stunde (Lichtfotos 12, 19, 20, 22 Uhr gleich). Die Endszene setzt Uhr und
   Licht selbst (`#uhr:abend #licht:abend`); der Zustand und das wirkungslose `licht: tag` sind
   entfernt. Danach folgt das Licht der Uhr (12 Uhr hell, 22 Uhr Nacht).
+
+## Spieltest Akt 3, Bündel G: Gegner wie angekündigt (Auftrag des Hauptchats)
+
+Die Clubchefs haben keine Zufallszüge; ihre Patzer kommen aus der Stärke, die dem Leser folgt
+(`staerke: eingang`), und bleiben. Angepasst sind Eröffnung, Ansage und Ambroses Kommentar:
+- **Mira (Desert Springs):** „Ich opfere früh“, im Spieltest tauschte sie im 8. Zug die Damen, und
+  Ambrose sprach trotzdem von ihrem Opfer (Moment fest ab Zug 8). Jetzt spielt sie ihre Gambits
+  ohne Abweichung und als Systemeröffnung, mit Schwarz das Lettische, das Elefanten- oder das
+  Englund-Gambit (`alsSchwarz`, bisher fiel sie mit Schwarz ins Praxisbuch). Ambroses „Sie opfert,
+  weil es schön ist“ kommt nur noch, wenn der Held tatsächlich im Material vorn liegt (neues
+  Partiemerkmal `materialPlus1`, Schema und Test). Ihre Zeile: „Ich opfere früh. Meistens kannst du
+  es nicht verhindern.“
+- **Dr. Lin (Silicon Bay):** „Ich spiele, was die Theorie sagt“, dann 6. Lg5? mit Figurverlust.
+  Eröffnung ohne Abweichung und als System; Zeile jetzt „In der Eröffnung spiele ich, was die
+  Theorie sagt“ (danach patzt sie auf ihrer Stärke, das darf sie).
+- **Miss Odile (Port Delacroix):** „Ich spiele langsam … Hör auf die Bauern“, dann h5, h4 und ein
+  Läuferopfer. Die Bauernzüge vor dem König passen zu ihrem Steckbrief (Königsschild); Eröffnung
+  ohne Abweichung und als System, Zeile jetzt „Ich will langsam spielen“.

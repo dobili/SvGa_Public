@@ -1069,7 +1069,8 @@
           "praxis:Italian Game",
           "praxis:Queen's Gambit Declined"
         ],
-        "abweichung": 5
+        "abweichung": 0,
+        "system": true
       },
       "steckbrief": [
         {
@@ -1103,7 +1104,8 @@
       "eroeffnung": {
         "art": "fest",
         "eroeffnungen": ["praxis:French Defense", "praxis:English Opening"],
-        "abweichung": 15
+        "abweichung": 0,
+        "system": true
       },
       "steckbrief": [
         {
@@ -1168,7 +1170,13 @@
           "praxis:King's Gambit",
           "praxis:Italian Game: Evans Gambit"
         ],
-        "abweichung": 10
+        "alsSchwarz": [
+          "praxis:Latvian Gambit",
+          "praxis:Elephant Gambit",
+          "praxis:Englund Gambit"
+        ],
+        "abweichung": 0,
+        "system": true
       },
       "steckbrief": [
         {

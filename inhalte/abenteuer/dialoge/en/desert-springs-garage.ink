@@ -148,7 +148,7 @@ But you decide. #sprecher:ambrose #stimmung:nachdenklich
 I've learned what happens when it goes the other way round. #sprecher:ambrose #stimmung:still
 Mira sits down. Her feet don't reach the floor. #sprecher:erzaehler
 - (wahl)
-I sacrifice early. You can't stop it. #sprecher:mira #stimmung:laechelt
+I sacrifice early. Most of the time you can't stop it. #sprecher:mira #stimmung:laechelt
 + [“I want to see if it works.”]
     She grins. For the first time she looks ten. #sprecher:erzaehler #musik:desertSprings.clubkampf
     ~ atmeInDieserPartie = false

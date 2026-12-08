@@ -1044,3 +1044,12 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       letzten Zeilen nach „limit“, „preview“ oder „deployments“ sehen; die Zeilen gern in den Chat.
       Steht dort etwas anderes (etwa „timed out“ oder „cache“), stattdessen Settings › Build ›
       Build cache › „Clear cache“. **Antwort:** „Q-CF2 gelöscht“ oder die Protokollzeilen.
+- [ ] N3408. **Licht und Clubchefs aus dem Spieltest Akt 3 (Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. (1) Erzählt eine Gesprächszeile die Nacht („In der Nacht sitzt du am Rand
+      des Schwimmbeckens …“), ist es in dieser Zeile schon dunkel, nicht erst zwei Sekunden später.
+      (2) Cedar Creek blieb nach dem Ende von Akt 1 zu jeder Stunde im Abendlicht; jetzt folgt es
+      der Uhr (mittags hell, nachts dunkel). (3) Mira spielt ihre Gambits jetzt auch mit Schwarz
+      (Lettisch, Elefant, Englund), und Ambrose spricht nur noch von ihrem Opfer, wenn sie wirklich
+      etwas hergegeben hat. (4) Dr. Lin sagt „In der Eröffnung spiele ich, was die Theorie sagt“,
+      Miss Odile „Ich will langsam spielen“; beide bleiben bei ihrer Eröffnung. Ansehen: Clubkampf
+      in Desert Springs, abends am Motel.

@@ -68,6 +68,7 @@
     "##################################################~~~~~#####"
   ],
   "objekte": [
+    { "moebel": "gelaenderHolzWaagrecht", "feld": [50, 14], "versatz": [0, -12] },
     {
       "moebel": "cc4Drechslerei",
       "feld": [1, 9]

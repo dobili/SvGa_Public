@@ -1,3 +1,44 @@
+Stand: 9.12.2026 morgens (Haupt-Chat): **0.3.178** (Rennbilder, Ansprechen vor dem Gesicht, strenge
+Prüfung Akt 3/4/Nachspiel, Begleiter gehen und Figuren sitzen im Gespräch, Bilder von S3). Kontingent
+fast leer; die nächste Sitzung macht genau hier weiter.
+
+**Nächster Schritt: offene Punkte aus der strengen Prüfung (gesammelt von S2, S3, S5), wichtigste zuerst.**
+Ausführlich privat: schluss/spieltest `arbeit/spieltest-0812-abends/offene-funde-akt3-4-nachspiel.md`.
+
+1. Sitzen zurück mit `#stelle:wer>x,y>sitzt[:blick]` (stellschicht.ts), wo ein Stuhlbild da ist; je
+   Feld mit stationslage prüfen: summit-city-huette victor_krise (~421/437), ghost-town-saloon
+   victor_aufstellen (72–108, gt10TischDunkel 6,8/11,8), ghost-town-aussen nacht_ambrose (~190/202),
+   capital-arena-halle (Held an den Turniertischen), erinnerung-siedlung (Gideon am Bett),
+   maple-falls-dachboden (Lily, mf12SchaukelstuhlVorn 11,7), port-delacroix-turnhalle 98/117/248/339
+   (Remy, Odile, dazu #klang:stuhl_faellt), weg-delacroix-desert 165/226 (Ambrose auf dem Fels, Wahl
+   „Setz dich.“; Mira auf dem Stein), desert-springs-garage, silicon-bay-akademie (Lin).
+2. Begleiter mit `#gehe` statt Text (begleiterweg.ts): ghost-town-aussen ~160 (Blume) und ~189
+   (Saloon), silicon-bay-aussen:333 (Juno zur Brücke), port-delacroix-aussen:97 (Mama zum Zelt),
+   summit-city-aussen weg_crossroads (Juno voraus: Ausgang am Kartenrand 5–6,59, besser „Juno
+   wartet schon am Schild“ oder #gehe:juno>7,58), pinewood-camp-aussen (Gruppe auf den Steg).
+3. Fertige Bilder von S3 einsetzen (privat fertig): Wüstenzug am Bahnsteig Port Delacroix
+   (wuestenzug_oben.png, feld [1,12], beide Fassungen), Brückenkopf Glasbrücke silicon-bay-aussen
+   (glasbruecke_deck.png [69,31], glasgelaender.png [69,30]/[69,33]), Schneekuppe Summit City
+   (schneekuppe_summit.png, [0,0], Boden), Küste vor der Fähre (kueste_faehre.png, wenn
+   kuesteInSicht), stehende Tribüne ca27TribuenePublikumSteht ab aussageGesehen, Flutstrich an
+   pd6HausGruen, pd10WerkGrau, ca8Laden8, by9HuetteKrebs (eigene …Flut-Einträge).
+4. Sätze zurück, weil das Bild jetzt da ist: musikhaus.ink:47 (Ruine ohne Schild), Saloonbalkon,
+   Gipfel im Wolkenmeer, Flutstrich, `#teilchen:vogel` weg-delacroix-desert:98; Szenenbildmarken
+   hotelzimmerNacht → hotelzimmerNachtAmbrose (silicon-bay-aussen:262/282), zimmerOben →
+   zimmerObenMondAmbrose (erinnerung-siedlung:151), dazu schild_darlene_speisewagen
+   (crossroads-aussen:56), ortsschild_211_abend, wuestenhighwayDiner, siegerehrung,
+   epilogKellerLehrerin, Dex' Maschine (30,17, „zeigt auf“).
+5. Licht: weg-delacroix-desert:168 und versoehnung_abend `#licht:abendrot` statt abend; Bergstation
+   victor_seite „alles wird rot“ mit abendrot. Feuerstelle Pinewood (pw7Feuerstelle 25,15): Fassung
+   nach `tageszeit` mit Bild kalte Asche, bis dahin Text „Glut vom Vorabend“.
+6. Turnhalle: Odile laut Protokoll auf 16,5 statt 17,4 verdrängt (Feld oder Stuhlmaske).
+7. Im nächsten Spieler-Durchlauf bestätigen: Begleiter nie auf einem Feld (42,14; 0,21; Mama auf
+   Abes 68,15; Zoe und Juno 2,16), Ambrose bei #bild im Antiquariat, Rennbilder nach Dialogen
+   (Rennprobe, Kopf von tests/durchlauf/rennprobe.spec.ts). Akt 3 mit dem neuen Fotoprotokoll neu.
+8. PixelLab beim Autor (N3421, N3423); bis dahin erzählt der Text das Stehen.
+9. CI-Oberfläche: nach 0.3.177 prüfen, ob Chromium/WebKit grün sind (S4 hat vier Tests repariert;
+   flaky: abenteuer-kartenhand:121, abenteuer-affentest:151).
+
 Stand: 7.12.2026 (Haupt-Chat): **0.3.151: neue Karten werden einmal eingeblendet, mit Ambroses Erklärung; 0.3.150: Gehwege im Gespräch ohne Hängen, Zappeln und Möbel (Spieltest P7); 0.3.149: Cedar Creek und Ironwood dorisch und schneller, Kampfmusik in jeder Partie; 0.3.148: erste Funde des Spieltests behoben.** Spieltest läuft (docs/spiel/auftraege/spieltest_07-12.md): P2a, P2b (fertig, Zweig spieltest-p2b), App-Chat P1, P3 bis P5.
 
 - Profil-Aussehen (Zweige `profil-aussehen`, `profil-bilder` des Schach-App-Chats): Porträt,

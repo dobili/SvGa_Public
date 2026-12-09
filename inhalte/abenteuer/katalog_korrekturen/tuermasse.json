@@ -290,6 +290,10 @@
     "rahmen": [81, 434, 125, 459],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/glas/sb9KonzernturmHoch.png": {
+    "rahmen": [81, 434, 125, 459],
+    "herkunft": "von Hand"
+  },
   "spiel/eigene/pfahlhaus_blau.png": {
     "rahmen": [32, 27, 49, 52],
     "herkunft": "von Hand"
@@ -415,6 +419,10 @@
     "herkunft": "gemessen"
   },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/16_Office_Singles_16x16/ME_Singles_Office_16x16_Example_2.png": {
+    "rahmen": [92, 260, 117, 281],
+    "herkunft": "gemessen"
+  },
+  "spiel/eigene/glas/sb5AkademieBau.png": {
     "rahmen": [92, 260, 117, 281],
     "herkunft": "gemessen"
   },

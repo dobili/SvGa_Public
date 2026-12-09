@@ -449,7 +449,7 @@ Nach siebzig Zügen hat {rv_er} verloren. Ein gewonnenes Endspiel, mit einem Bau
 - {rv_Er} wirft etwas Graues, Flaches auf den Tisch. Es schlittert über das Brett und stößt die Könige um. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 Es hat gesagt, plus zwei Komma eins. Die ganze Zeit. #sprecher:victor #stimmung:muede
 Ich hab doch gemacht, was es gesagt hat. #sprecher:victor #stimmung:muede
-{rivalin:{rv_Er} tritt vom Sessel zurück. Er bleibt stehen.|{rv_Er} steht auf. Der Sessel bleibt stehen.} #sprecher:erzaehler
+{rivalin:{rv_Er} tritt vom Sessel zurück. Er bleibt stehen.|{rv_Er} steht auf. Der Sessel bleibt stehen.} #sprecher:erzaehler #gehe:victorHuette>6,7
 {rv_Er} ist zu gut erzogen, um einen Sessel umzuwerfen. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Draußen ruft der Mann im grauen Anzug, dann rennende Schritte auf dem Pfad. Aufwärts, nicht hinunter. #sprecher:erzaehler #pause:2
 Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #pause

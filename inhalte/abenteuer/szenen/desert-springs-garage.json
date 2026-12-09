@@ -176,7 +176,8 @@
     {
       "name": "mira",
       "feld": [10, 7],
-      "sitzt": "unten"
+      "sitzt": "unten",
+      "zustand": "sitzboden"
     },
     {
       "name": "dot",

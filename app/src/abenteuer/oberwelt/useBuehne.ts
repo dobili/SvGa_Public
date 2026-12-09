@@ -22,7 +22,7 @@ import { durchblickDer } from "./durchblickschicht";
 import { fuehre } from "./fuehrungsschicht";
 import { stehAuf, stelle } from "./stellschicht";
 import { wendeSprecherZu, wendeZurueck } from "./zuwendungsschicht";
-import { stellauftrag, wegauftraege } from "./gefuehrterweg";
+import { stellauftrag, wegauftraege, WEGTRENNER } from "./gefuehrterweg";
 import { buehnenanweisung } from "./buehne";
 import { blendeFigur } from "./figurblende";
 import { szeneAus, type Oberweltkern } from "./kern";
@@ -159,8 +159,11 @@ export function useBuehne(k: Oberweltkern): Buehne {
    */
   const gehe = (tags: Readonly<Record<string, string>>) => {
     const zugang = szeneAus(k.spiel)?.fuehrungszugang();
-    const versetzen = stellauftrag(tags.stelle);
-    if (zugang && versetzen) stelle(zugang, versetzen);
+    // Mehrere `#stelle` einer Zeile kommen mit „;“ verbunden (geschichte.ts, tagsAus).
+    for (const teil of (tags.stelle ?? "").split(WEGTRENNER)) {
+      const versetzen = stellauftrag(teil);
+      if (zugang && versetzen) stelle(zugang, versetzen);
+    }
     const wege = wegauftraege(tags.gehe);
     if (!zugang || wege.length === 0) return;
     setzeLaeuft(true);

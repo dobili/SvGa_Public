@@ -161,6 +161,12 @@ You don't know. #sprecher:erzaehler #pause:2
 // Kapitel 58, Schluss: jeder Ausgang führt weiter, Ambroses Schlusssatz bleibt derselbe
 // (ambrose.schluss, zum ersten Mal mit Schlusston). Porträt „weint und lächelt“ nur hier.
 ~ fernpartieGespielt = true
+// Spieltest 0.3.181: Nach der Partie war {rivale} nicht im Bild; beide sitzen noch am Tisch.
+{rivalin:
+    You are still sitting at the table; {rivale} stands across from you. #sprecher:erzaehler #stelle:held>7,8>sitzt:rechts #gehe:victor>10,9
+- else:
+    You are both still sitting across the table from each other. #sprecher:erzaehler #stelle:held>7,8>sitzt:rechts #stelle:victor>10,8>sitzt:links
+}
 // Gutachten M3.7: stellungsneutral; eine Niederlage erzählt das Spiel hier als Remis.
 {ausgangGhostTownFernpartie == "sieg":
     {rivale} looks at the board for a long time. Then {rv_er} shakes your hand. #sprecher:erzaehler

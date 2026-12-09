@@ -107,6 +107,19 @@
   color: var(--spiel-navy);
 }
 
+/* Mit Spielkarten liegt der Fächer direkt auf Navy, ohne Pergament und Pixelrahmen (Frage des
+   Autors, 9.12.2026: „Warum ein extra weißes Feld?“). Der helle Kasten stammt aus der Zeit, als die
+   Leiste nur Text und Knöpfe trug (Entscheidung G2, 9.11.2026); die Bildkarten seit dem 6.12.2026
+   haben eigene helle Ränder, auf Pergament verschwammen sie, und der Rahmen kostete Breite.
+   Zustand, Funkansage und Meldungen stehen dann in Creme. Ohne Karten (nur der Zustand des
+   Gegners) bleibt die Leiste ein Kasten mit Rahmen wie bisher. */
+.abenteuer-huelle .abenteuer-kartenleiste:has(.abenteuer-faecher) {
+  border: 0;
+  border-image: none;
+  background: transparent;
+  color: var(--spiel-creme);
+}
+
 /* Blindschach in der Hülle: Figuren unsichtbar (wie .rahmen-blindschach im Rahmen der App). */
 .abenteuer-huelle-blind .brett-figur {
   visibility: hidden;

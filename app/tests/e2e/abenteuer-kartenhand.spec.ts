@@ -122,6 +122,11 @@ for (const format of FORMATE) {
       await partieMitHand(page, format.anzahl);
       const faecher = page.locator(".abenteuer-faecher");
       if (format.lage) await expect(faecher).toHaveAttribute("data-lage", format.lage);
+      // Ohne Pergament und Rahmen: Der Fächer liegt direkt auf Navy (Frage des Autors 9.12.2026).
+      await expect(page.getByTestId("abenteuer-kartenleiste")).toHaveCSS(
+        "background-color",
+        "rgba(0, 0, 0, 0)",
+      );
       const lage = await faecher.getAttribute("data-lage");
       console.log(`${format.name}: ${format.anzahl} Karten als ${lage}`);
       const links = await kanten(page);

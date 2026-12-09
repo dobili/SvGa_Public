@@ -908,7 +908,7 @@
       ]
     },
     "sb5AkademieBau": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/16_Office_Singles_16x16/ME_Singles_Office_16x16_Example_2.png",
+      "quelle": "spiel/eigene/glas/sb5AkademieBau.png",
       "breite": 304,
       "hoehe": 288,
       "kollision": true,
@@ -3069,6 +3069,7 @@
     },
     "sb8StuhlVorn": {
       "quelle": "spiel/eigene/akademie_stuhl_vorn.png",
+      "sitzkante": 0.8,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -5364,7 +5365,7 @@
       ]
     },
     "sb9KonzernturmHoch": {
-      "quelle": "spiel/eigene/konzernturm_hoch.png",
+      "quelle": "spiel/eigene/glas/sb9KonzernturmHoch.png",
       "breite": 192,
       "hoehe": 464,
       "kollision": true,

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 399,
+ "nextobjectid": 401,
  "layers": [
   {
    "id": 1,
@@ -14776,7 +14776,14 @@
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "unten"
+      }
+     ]
     },
     {
      "id": 26,
@@ -24020,6 +24027,52 @@
        "name": "maske_fein",
        "type": "string",
        "value": "..../###./..../...."
+      }
+     ]
+    },
+    {
+     "id": 399,
+     "name": "iw18KabeltrommelHocker",
+     "type": "moebel",
+     "x": 928,
+     "y": 880,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 888
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 400,
+     "name": "iw18KabeltrommelTisch",
+     "type": "moebel",
+     "x": 924,
+     "y": 896,
+     "width": 24,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 908
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     }

@@ -724,6 +724,14 @@
     "korrektur": "mittel-2",
     "nur_pfad": true
   },
+  "spiel/eigene/glas/sb5AkademieBau.png": {
+    "beschreibung": "Breites Bürohaus von schräg oben, 19 × 18 Kacheln: großes leeres Flachdach, rechts ein niedrigerer Flügel, vier Geschosse mit Fenstern, Glaseingang unten in der Mitte; Firmenschild „G-NERIC CORP“ über dem Eingang (im Spiel überdecken).",
+    "art": "gebaeude",
+    "ganz": true,
+    "sicher": 0.85,
+    "korrektur": "mittel-2",
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_1.png": {
     "paket": "modern-exteriors",
     "thema": "city props",

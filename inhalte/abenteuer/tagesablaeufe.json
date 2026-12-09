@@ -2169,7 +2169,7 @@
           "bis": 10,
           "karte": "ironwood.aussen",
           "feld": [58, 55],
-          "tut": "steht"
+          "tut": "sitzt"
         },
         {
           "art": "arbeit",
@@ -2177,7 +2177,7 @@
           "bis": 18,
           "karte": "ironwood.aussen",
           "feld": [58, 55],
-          "tut": "steht"
+          "tut": "sitzt"
         },
         {
           "art": "freizeit",

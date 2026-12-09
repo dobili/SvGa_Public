@@ -206,7 +206,7 @@ Er betrachtet seine Hand. Sie ist durchsichtiger als sonst. #sprecher:erzaehler
 Ich könnte, glaube ich, ein paar Schritte weiter vom Brett weggehen als bisher. Ich habe es nicht versucht. #sprecher:ambrose #stimmung:nachdenklich
 * [„Warum nicht?“]
 - Weil ich nicht weiß, ob ich dann zurückkäme. Und es gibt noch etwas, das ich sehen will. #sprecher:ambrose #stimmung:nachdenklich
-Er setzt sich neben dich, die Füße im Staub. Das vierte Mal. #sprecher:erzaehler #stelle:ambrose>46,20>sitzt:unten
+Er stellt sich neben dich, die Füße im Staub. Das vierte Mal bleibt er. #sprecher:erzaehler #gehe:ambrose>46,20
 Du hast mitgezählt. #sprecher:erzaehler
 Noch eine Partie. Deine. #sprecher:ambrose #stimmung:friedlich
 Gegen ihn. In der großen Halle, vor allen Leuten. #sprecher:ambrose #stimmung:friedlich

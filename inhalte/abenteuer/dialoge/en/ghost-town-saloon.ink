@@ -84,7 +84,8 @@ A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from e
 - else:
     {rivale} pulls a yellowed page out of {rv_sein} book. For the day someone plays on. #sprecher:erzaehler
 }
-Who sets up? #sprecher:victor #stimmung:nachdenklich #bild:aus
+You sit down across from each other. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+Who sets up? #sprecher:victor #stimmung:nachdenklich #bild:aus #stelle:held>7,8>sitzt:rechts
 + [“Both of us.”]
 - From the beginning, move by move, the way you read a story aloud. You move for White, {rivale} for Black. #sprecher:erzaehler #musik:fernpartie
 The pawn offered on move four. My gambit. #sprecher:ambrose #stimmung:froh

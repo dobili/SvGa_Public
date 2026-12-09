@@ -193,10 +193,10 @@ function starteSpiel(
       start,
       // Übergänge dieser Karte: Sie wechseln erst beim Gehen in den Durchgang (R060).
       uebergaenge,
-      // Fahrrad (docs/spiel/08, W3): doppeltes Tempo draußen.
-      tempofaktor: !w.innen && stand.gegenstaende.includes(FAHRRAD) ? FAHRRAD_TEMPO : 1,
-      // Rennen draußen zu Fuß (Wunsch des Autors, 21.11.2026; gangart.ts).
-      rennenErlaubt: !w.innen && !stand.gegenstaende.includes(FAHRRAD),
+      // Fahrrad (docs/spiel/08, W3): Rennen draußen doppelt so schnell wie Gehen (gangart.ts).
+      tempofaktor: stand.gegenstaende.includes(FAHRRAD) ? FAHRRAD_TEMPO : undefined,
+      // Rennen draußen, zu Fuß und mit Fahrrad (21.11.2026; Befund des Autors 9.12.2026).
+      rennenErlaubt: !w.innen,
       // Figuren innen größer (Wunsch des Autors, 20.11.2026; weltmassstab.ts).
       figurfaktor: w.innen ? INNEN_FIGURFAKTOR : 1,
       innen: w.innen, // Lampenschein endet an Wänden (scheinmaske.ts)

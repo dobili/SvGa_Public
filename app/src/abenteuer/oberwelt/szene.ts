@@ -310,7 +310,7 @@ export class Oberweltszene extends Phaser.Scene {
     // Der Held kommt mit Blick vom Durchgang weg an; die Gegenrichtung führte zurück hinein.
     const zurueck = gewuenscht?.blick === gegenrichtung(this.daten.start.richtung);
     this.pause = pausenschritt(this.pause, delta, gewuenscht !== null, zurueck);
-    const tempo = TEMPO * (this.daten.tempofaktor ?? 1) * this.gangart.faktor();
+    const tempo = TEMPO * this.gangart.faktor(this.daten.tempofaktor); // Fahrrad: schneller rennen
     const gefuehrt = this.fuehrung?.schritt(this.held, tempo, delta); // ohne Laufhilfe
     const zug = gefuehrt ?? (gefuehrt === null || !this.laufen || this.pause ? null : gewuenscht);
     this.geht = zug !== null;

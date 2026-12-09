@@ -1,7 +1,8 @@
 /**
  * Protokollhaken der Szene für den Spieler-Durchlauf (Auftrag Spieltest P1, 7.12.2026): schreibt
  * etwa fünfmal je Sekunde, welche Figuren im Kameraausschnitt stehen (Name, Fußkachel,
- * Blickrichtung), als JSON an die Leinwand (`data-protokoll-figuren`).
+ * Blickrichtung), als JSON an die Leinwand (`data-protokoll-figuren`), dazu die Lage der Kamera
+ * (`data-protokoll-kamera`, „x,y“ in ganzen Pixeln), damit das Foto erst nach einem Schwenk entsteht.
  *
  * Warum: Aus dem Durchlauf sollen Szenenkarten entstehen (pipeline/abenteuer, Werkzeug
  * `szenenkarten`); ein Modell prüft darauf, ob Sprecher und Anwesende zum Bild passen
@@ -68,9 +69,12 @@ export function richteProtokollhakenEin(h: Haken | null): void {
     seit += delta;
     if (seit < TAKT_MS) return;
     seit = 0;
-    h.szene.game.canvas?.setAttribute(
-      "data-protokoll-figuren",
-      JSON.stringify(figurenImAusschnitt(h)),
+    const leinwand = h.szene.game.canvas;
+    leinwand?.setAttribute("data-protokoll-figuren", JSON.stringify(figurenImAusschnitt(h)));
+    const kamera = h.szene.cameras.main;
+    leinwand?.setAttribute(
+      "data-protokoll-kamera",
+      `${Math.round(kamera.scrollX)},${Math.round(kamera.scrollY)}`,
     );
   });
 }

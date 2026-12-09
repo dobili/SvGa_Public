@@ -9964,3 +9964,12 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   quer; Steuerkreuz und Aktionsknopf erscheinen im Dialog ohnehin nicht. Löst die Regel vom
   30.11.2026 ab, nach der Menü und Tagebuch im Gespräch oben links blieben. Dauertest
   abenteuer-leistenknoepfe (kein antippbarer Knopf außerhalb des Dialogs).
+- **Schulstuhl: Sitzhöhe und Lehne (Befund des Autors mit Foto, 9.12.2026):** Sitzkante des
+  Schulstuhls von vorn (LimeZu Classroom 1: ca7/cc4/pd6/rv5StuhlVorn) 0,82 → 0,70; 0,82 lag am
+  Bild auf den Stuhlbeinen, 0,70 ist die Vorderkante der Sitzfläche (sitzkante.ts unverändert).
+  Neue Katalogangabe `vordergrund.luecken` (Rechtecke im Rahmen, vordergrund.ts): Die Lehne liegt
+  in Stücken über dem Rücken, Lücken zwischen den Streben bleiben offen; Schulstuhl von hinten
+  (Classroom 2) ab 0,31 mit Lücke [4, 17, 8, 1]. Eine breitere Sperre des Stuhls (ab der
+  Sitzfläche), damit niemand hinter ihm bis in die Sitzfläche läuft, brach sechs Dauertests
+  (Feinmaske innerhalb der alten, Erreichbarkeit von Odile und Tomás, Gehwege, Tagesabläufe)
+  und bleibt offen.

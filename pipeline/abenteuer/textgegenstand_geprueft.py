@@ -102,10 +102,6 @@ GEPRUEFT: dict[str, str] = {
     "fehlt_auf_karte:fernrohr:pinewood-camp-aussen.ankunft_camp@pinewoodCamp.aussen": (
         "Mae hat ihr Teleskop dabei (Gepäck), es steht erst am Abend am Steg"
     ),
-    "buehne_kollision:ca7Buehne:karte.capitalArena.halle@capitalArena.halle": (
-        "Szene übersteuert mit begehbar_grund: mit Sperre kommt niemand von der Bühne (gehweg, 10 Wege); "
-        "erst Treppe frei räumen"
-    ),
     "fehlt_auf_karte:leiter:weg-desert-summit.earl_k@wegDesertSummit.diner": (
         "Earl holt die Leiter in diesem Satz aus dem Lastwagen"
     ),

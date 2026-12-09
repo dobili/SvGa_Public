@@ -725,6 +725,32 @@
     ],
     "geprueft": "von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)"
   },
+  "ca12BuehneTief": {
+    "bauteile": [
+      {
+        "typ": "veranda",
+        "rahmen": [0, 4, 96, 49],
+        "hinweis": "Bühnenfläche mit rotem Teppich, drei Deckreihen"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [0, 49, 28, 60],
+        "hinweis": "Bühnenfront links"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [52, 49, 96, 60],
+        "hinweis": "Bühnenfront rechts"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [28, 49, 52, 64],
+        "hinweis": "drei Stufen vorn, Öffnung über Kachel 3 (Pixel 32 bis 48)",
+        "richtung": "unten"
+      }
+    ],
+    "geprueft": "Claude, verlängerte Fassung von ca7Buehne, 9.12.2026"
+  },
   "ca7Buehne": {
     "bauteile": [
       {

@@ -331,7 +331,7 @@ Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
 Die Scheinwerfer gehen an. Die Turnierleiterin klopft mit dem Stift auf ihren Tisch. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 Es wird nicht sofort still. Dann wird es still. #sprecher:erzaehler
 Die Turnierleitung hat eine Erklärung entgegengenommen. Die Betroffene möchte selbst sprechen. #sprecher:turnierleiterin #stimmung:nachdenklich
-Nova geht nach vorn. Allein. #sprecher:erzaehler #gehe:nova>12,6;held>13,8>nebenbei
+Nova geht nach vorn. Allein. #sprecher:erzaehler #gehe:nova>12,7;held>13,8>nebenbei
 Dr. Lin bleibt zwei Schritte hinter ihr. Novas Knie zittern, und sie drückt sie durch. #sprecher:erzaehler #gehe:lin>nova #schwenk:nova
 {novaHilfeZugesagt: Du stehst in der ersten Reihe, wie versprochen. Sie sucht dich und findet dich. #sprecher:erzaehler}
 Ich bin sechzehn. Seit zwei Jahren habe ich in jedem Turnier ein Gerät im Ohr getragen, das mir Züge angesagt hat. #sprecher:nova #stimmung:ernst
@@ -622,7 +622,7 @@ Wie soll ich das denn aufschreiben? #sprecher:juno #stimmung:froh
 - Ganz hinten an der Wand steht Ward und hat den Kopf zur Seite gedreht, als stünde jemand neben ihr. #sprecher:erzaehler #schwenk:wardHalle
 Neben ihr ist ein hellerer Fleck vor der Wand, schmal, hochgeschlossen. Er sieht {rivale} nach. #sprecher:erzaehler
 Du kannst ihn nicht hören. Aber du weißt, dass er lächelt. #sprecher:erzaehler #pause:2
-{ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>held
+{ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,5
 {ausgangCapitalArenaFinale == "sieg":Die Landesmeisterschaft geht nach Maple Falls. Ehrlich gespielt, von der ersten Runde bis zum Finale.|Zweiter Platz der Landesmeisterschaft. Ehrlich gespielt, von der ersten Runde bis zum Finale.} #sprecher:turnierleiterin #stimmung:laechelt
 Gespielt in der {ligapunkte() >= 22:Gold-Liga|{ligapunkte() >= 16:Silberliga|Bronze-Liga}}, mit {ligapunkte()} Punkten aus den Clubs. #sprecher:turnierleiterin #stimmung:laechelt
 Mama kommt durch die Leute und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held
@@ -789,7 +789,7 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
     -> END
 }
 ~ angesehenBanner = true
-Über der Bühne hängt ein langes Banner: „STATE CHAMPIONSHIP“, die Landesmeisterschaft. An einer Ecke hat sich die Naht gelöst und flattert. #sprecher:erzaehler #schwenk:ca7Buehne
+Über der Bühne hängt ein langes Banner: „STATE CHAMPIONSHIP“, die Landesmeisterschaft. An einer Ecke hat sich die Naht gelöst und flattert. #sprecher:erzaehler #schwenk:ca12BuehneTief
 -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).

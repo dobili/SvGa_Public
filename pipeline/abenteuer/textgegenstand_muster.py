@@ -17,7 +17,9 @@ import re
 GEGENSTAENDE: dict[str, tuple[re.Pattern, re.Pattern]] = {
     "schild": (
         re.compile(r"\b(?:Blech|Holz|Orts|Straßen|Wander|Laden|Hinweis|Warn)?[Ss]child\b"),
-        re.compile(r"schild|sign|wegweiser|tafel|plakat", re.I),
+        # Absperrböcke tragen das Schild „GESPERRT“ (mf9AbsperrbockBreit, Lockport- und Park-Steg),
+        # ein Aushang ist ein Schild auf Pfosten (hb7Aushang, Hochebene; 9.12.2026).
+        re.compile(r"schild|sign|wegweiser|tafel|plakat|absperrbock|aushang", re.I),
     ),
     "plakat": (re.compile(r"\bPlakat(?:e|en)?\b"), re.compile(r"plakat|poster|anschlag|litfa", re.I)),
     "mikrofon": (re.compile(r"\bMikrofon\b"), re.compile(r"mikro|micro", re.I)),

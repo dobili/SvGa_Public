@@ -50,6 +50,7 @@
       "auf": "theke",
       "versatz": [4, -9]
     },
+    { "moebel": "rq12AufstellerSchild", "auf": "theke", "versatz": [18, -6] },
     {
       "moebel": "sc27RegalSeile",
       "feld": [4, 1]

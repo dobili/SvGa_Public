@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 31,
+ "nextobjectid": 32,
  "layers": [
   {
    "id": 1,
@@ -981,6 +981,29 @@
     },
     {
      "id": 10,
+     "name": "pd12SchildWhitlockDuval",
+     "type": "moebel",
+     "x": 120,
+     "y": 20,
+     "width": 64,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 11,
      "name": "pd12FotoOval",
      "type": "moebel",
      "x": 224,
@@ -1003,7 +1026,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "pd6Werkzeugschrank",
      "type": "moebel",
      "x": 272,
@@ -1026,7 +1049,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "pd6KlavierHell",
      "type": "moebel",
      "x": 16,
@@ -1049,7 +1072,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "pd6KlavierRot",
      "type": "moebel",
      "x": 16,
@@ -1072,7 +1095,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "pd6KlavierPlane",
      "type": "moebel",
      "x": 48,
@@ -1095,7 +1118,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "pd6Fluegel",
      "type": "moebel",
      "x": 240,
@@ -1118,7 +1141,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "pd6Tisch",
      "type": "moebel",
      "x": 240,
@@ -1141,7 +1164,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "pd6Laptop",
      "type": "moebel",
      "x": 248,
@@ -1164,7 +1187,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "cc7Werkbank",
      "type": "moebel",
      "x": 80,
@@ -1187,7 +1210,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "pd27HolzscheiteInnen",
      "type": "moebel",
      "x": 192,
@@ -1210,7 +1233,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "pd6Fussmatte",
      "type": "moebel",
      "x": 160,
@@ -1233,7 +1256,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "pd6Tuer",
      "type": "moebel",
      "x": 160,
@@ -1261,7 +1284,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "pd9Werkbank",
      "type": "moebel",
      "x": 128,
@@ -1284,7 +1307,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "pd9KlavierBeige",
      "type": "moebel",
      "x": 48,
@@ -1307,7 +1330,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "cc4Hocker",
      "type": "moebel",
      "x": 64,
@@ -1330,7 +1353,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "cc27SpaeneGross",
      "type": "moebel",
      "x": 112,
@@ -1353,7 +1376,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "cc27SpaeneMittel",
      "type": "moebel",
      "x": 164,
@@ -1376,7 +1399,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "cc27SpaeneKlein",
      "type": "moebel",
      "x": 100,
@@ -1399,7 +1422,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "cc27SpaeneKlein",
      "type": "moebel",
      "x": 144,
@@ -1422,7 +1445,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "pd6Bretterstapel",
      "type": "moebel",
      "x": 272,
@@ -1445,7 +1468,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "pd6Kanister",
      "type": "moebel",
      "x": 176,

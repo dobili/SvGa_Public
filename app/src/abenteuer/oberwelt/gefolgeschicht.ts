@@ -30,7 +30,14 @@ import { FOLGEABSTAND, Spur } from "../regeln/gefolge";
 import { folgeziel, freiesFeldBeim, verdecktHelden } from "../regeln/gefolgeplatz";
 import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { sektorZu, winkelVon } from "./joystick";
-import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
+import {
+  erzeugeLaufanimationen,
+  fussUrsprungY,
+  laufname,
+  rennname,
+  standbild,
+} from "./figurbilder";
+import { naechstesGangbild, STEHT, type Gangbild } from "./gefolgegang";
 import { PLATZHALTER_BILD } from "./zuwendung";
 import { ZUM_HELDEN } from "./zuwendungsschicht";
 import { blickZu as blickAuf } from "./gefuehrterweg";
@@ -84,6 +91,8 @@ interface Glied {
   blick: Blick;
   /** Laufrichtung in acht Werten (Hysterese an den Sektorgrenzen, joystick.ts); null: steht. */
   richtung: Achtrichtung | null;
+  /** Geglättetes Tempo und Wahl Geh- oder Rennbilder (gefolgegang.ts). */
+  gang: Gangbild;
 }
 
 /**
@@ -163,7 +172,7 @@ function stelleNeben(
   sprite.setName(`gefolge:${name}`);
   sprite.setOrigin(MITTE, eigen ? fussUrsprungY(sprite, z.kachel) : MITTE);
   if (eigen) erzeugeLaufanimationen(z.szene, schluessel);
-  return { name, sprite, eigen, blick, richtung: null };
+  return { name, sprite, eigen, blick, richtung: null, gang: STEHT };
 }
 
 /** Namen der sichtbaren Figuren der Karte (Sprites mit Namen, ohne Gefolge und Held). */
@@ -182,33 +191,33 @@ function sichtbareFiguren(z: Gefolgezugang): string[] {
 
 /**
  * Bewegt ein Glied in diesem Bild auf sein Ziel zu (Standpunkt der Kachel oder, im Vorlauf, ein
- * Punkt auf dem Weg des Helden); Ausgabe: ob es geht.
+ * Punkt auf dem Weg des Helden); Ausgabe: Tempo in diesem Bild (px/s), 0, wenn es steht.
  */
 function gehe(
   g: Glied,
   ziel: Kachelfeld | { readonly punkt: Punkt },
   z: Gefolgezugang,
   delta: number,
-): boolean {
+): number {
   const kachel = z.kachel;
   const { x: zx, y: zy } = "punkt" in ziel ? ziel.punkt : punktAuf(standVon(z), ziel, kachel);
   const dx = zx - g.sprite.x;
   const dy = zy - g.sprite.y;
   const weite = Math.hypot(dx, dy);
-  if (weite < ANGEKOMMEN_PX) return false;
+  if (weite < ANGEKOMMEN_PX) return 0;
   if (weite > SPRUNG_FELDER * kachel) {
     g.sprite.setPosition(zx, zy);
-    return false;
+    return 0;
   }
   // Je weiter hinten, desto schneller: So holt er den Helden auch auf dem Fahrrad wieder ein.
   const tempo = GRUNDTEMPO * (1 + weite / kachel);
   const schritt = Math.min(weite, (tempo * delta) / MS_JE_SEKUNDE);
   const neu = { x: g.sprite.x + (dx / weite) * schritt, y: g.sprite.y + (dy / weite) * schritt };
-  if (draengt(g.sprite, neu, z.held, { x: zx, y: zy })) return false;
+  if (draengt(g.sprite, neu, z.held, { x: zx, y: zy })) return 0;
   g.sprite.setPosition(neu.x, neu.y);
   g.richtung = sektorZu(winkelVon(dx, dy), g.richtung);
   g.blick = blickZu(g.richtung, g.blick);
-  return true;
+  return (schritt * MS_JE_SEKUNDE) / delta;
 }
 
 /**
@@ -253,8 +262,11 @@ function zeige(g: Glied, geht: boolean, z: Gefolgezugang, ruhig = false): void {
   if (!geht && g.sprite.getData(ZUM_HELDEN) === true)
     g.blick = blickAuf(g.sprite, z.held) ?? g.blick;
   if (!g.eigen) g.sprite.setFrame(PLATZHALTER_BILD[g.blick]);
-  else if (geht) g.sprite.anims.play(laufname(schluessel, bildrichtung(g)), true);
-  else {
+  else if (geht) {
+    // Mit Renntempo hinter dem rennenden Helden: Rennbilder (gefolgegang.ts, 9.12.2026).
+    const bild = g.gang.rennt ? rennname : laufname;
+    g.sprite.anims.play(bild(schluessel, bildrichtung(g)), true);
+  } else {
     g.richtung = null;
     g.sprite.anims.stop();
     g.sprite.setFrame(standbild(g.blick));
@@ -334,7 +346,9 @@ export function richteGefolgeEin(
     glieder.forEach((g, i) => {
       const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;
       const ziel = voraus ? { punkt: voraus } : (felder[i] ?? spur.ziel(FOLGEABSTAND + i));
-      zeige(g, gehe(g, ziel, z, delta), z, ruhig);
+      const tempo = gehe(g, ziel, z, delta);
+      g.gang = naechstesGangbild(g.gang, tempo, delta);
+      zeige(g, tempo > 0, z, ruhig);
     });
     const lage = glieder.map((g) => {
       const f = fusskachel(g.sprite, z.kachel);

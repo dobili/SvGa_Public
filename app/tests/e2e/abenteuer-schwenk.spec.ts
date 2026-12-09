@@ -15,6 +15,8 @@ const FOTOS = process.env.SCHWENK_FOTOS ?? "";
 const FAHRT_HOECHSTENS_MS = 12000;
 /** Nach einem Tippen während der Fahrt steht die Zeile so schnell da. */
 const SPRUNG_MS = 600;
+/** So lange darf ein Tipp im Dialog auf sein Ziel warten (ms). */
+const KLICK_MS = 2000;
 /** So weit (Kartenpixel) muss die Kamera mindestens gefahren sein. */
 const MINDESTWEG = 48;
 
@@ -40,6 +42,28 @@ async function kamera(s: Page): Promise<{ x: number; y: number }> {
     const letzter = p.at(-1);
     return letzter ? { x: letzter.x, y: letzter.y } : { x: Number.NaN, y: Number.NaN };
   });
+}
+
+/** Ab so vielen Kartenpixeln von einem Bild zum nächsten springt die Kamera (Kartenwechsel). */
+const SPRUNG_PX = 300;
+
+/**
+ * Kamerastand beim Aufbau der neuen Karte: der erste Eintrag nach dem letzten Sprung im Protokoll.
+ * Warum nicht der Stand beim Lesen (WebKit quer, 9.12.2026): Ist die Fahrt zur Bibliothek kurz und
+ * der Browser langsam, ist sie schon am Ziel, bevor der Test hinsieht; dann war der Weg 0.
+ */
+async function kameraBeiAnkunft(s: Page): Promise<{ x: number; y: number }> {
+  return s.evaluate((sprung) => {
+    const p = (window as unknown as { __kameraprotokoll: { x: number; y: number }[] })
+      .__kameraprotokoll;
+    let ankunft = p[0];
+    for (let i = 1; i < p.length; i++) {
+      const a = p[i - 1];
+      const b = p[i];
+      if (a && b && Math.abs(b.x - a.x) + Math.abs(b.y - a.y) > sprung) ankunft = b;
+    }
+    return ankunft ? { x: ankunft.x, y: ankunft.y } : { x: Number.NaN, y: Number.NaN };
+  }, SPRUNG_PX);
 }
 
 async function kachel(s: Page): Promise<string> {
@@ -75,9 +99,13 @@ async function weiterBis(s: Page, text: string): Promise<void> {
   for (let i = 0; i < 16 && !(await dialogtext(s)).includes(text); i++) {
     const wahl = s.locator(".abenteuer-dialog-wahlen button").first();
     const weiter = s.locator(".abenteuer-dialog-weiter");
-    if (await wahl.isVisible().catch(() => false)) await wahl.click();
-    else if (await weiter.isVisible().catch(() => false)) await weiter.click();
-    else if (await meldung.isVisible().catch(() => false)) await meldung.click();
+    // Mit kurzer Frist: Beim Kartenwechsel ist eine Meldung sichtbar, aber noch nicht zu tippen;
+    // ohne Frist wartete der Klick bis zum Ende des Tests (6 Minuten, flaky unter Last, 9.12.2026).
+    // Danach fragt die Schleife wieder nach der Zeile.
+    const tippe = (ziel: typeof wahl) => ziel.click({ timeout: KLICK_MS }).catch(() => undefined);
+    if (await wahl.isVisible().catch(() => false)) await tippe(wahl);
+    else if (await weiter.isVisible().catch(() => false)) await tippe(weiter);
+    else if (await meldung.isVisible().catch(() => false)) await tippe(meldung);
     await s.waitForTimeout(250);
   }
   await expect(dialog).toContainText(text);
@@ -107,7 +135,7 @@ for (const format of [
       // Angekommen am Flussweg von Cedar Creek (x 0 bis 1), nicht mehr am Übergang (x 117 bis 119).
       await expect.poll(() => kachel(page), { timeout: 10000 }).toMatch(/^[01],/);
       const feld = await kachel(page);
-      const vorher = await kamera(page);
+      const vorher = await kameraBeiAnkunft(page);
       // Die Zeile wartet, bis die Kamera an der Bibliothek ist.
       await amZiel(page);
       const bibliothek = await kamera(page);

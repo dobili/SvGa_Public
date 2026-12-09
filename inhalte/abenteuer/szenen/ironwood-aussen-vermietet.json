@@ -81,6 +81,8 @@
     "##~~~~~~~~######################################################################"
   ],
   "objekte": [
+    { "moebel": "wrLastkahnBug", "feld": [4, 15], "versatz": [11, 0], "wenn": "lastkahnFrei" },
+    { "moebel": "wrLastkahnHeck", "feld": [4, 21], "versatz": [11, 0], "wenn": "lastkahnFrei" },
     { "moebel": "iw12AbhangTreppe", "feld": [24, 0], "ebene": -2 },
     {
       "moebel": "iw12StahlbrueckeQuer10",
@@ -1894,7 +1896,7 @@
     },
     {
       "name": "anleger",
-      "feld": [12, 22]
+      "feld": [11, 22]
     }
   ],
   "figuren": [

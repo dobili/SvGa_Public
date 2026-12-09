@@ -1,5 +1,32 @@
 {
   "moebel": {
+    "rq12PickupAntennen": {
+      "quelle": "spiel/eigene/pickup_antennen.png",
+      "lauf": "waagrecht",
+      "breite": 64,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "fahrzeug",
+      "blick": "links",
+      "zustand": "alt",
+      "stil": "rustikal",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "################",
+        "################",
+        "################",
+        "################",
+        ".##############.",
+        "..###.....###..."
+      ],
+      "sortierlinie": 40,
+      "beschreibung": "Verbeulter alter Pick-up voller Antennen: zwei Stäbe auf dem Dach, Schüssel und Mast auf der Ladefläche (flach auf pickup_alt.png gemalt, werkzeuge/schilder_0912.py, 9.12.2026; weg-summit-crossroads.ink ray)"
+    },
     "rq12NamensschildTisch": {
       "quelle": "spiel/eigene/tischkarte.png",
       "breite": 8,

@@ -113,8 +113,9 @@
       "feld": [9, 29]
     },
     {
-      "moebel": "fz11SchulbusAb",
-      "feld": [46, 25]
+      "moebel": "fz11SchulbusRechts",
+      "feld": [2, 30],
+      "bauteil_ok": true
     },
     {
       "moebel": "haltestellenschild",
@@ -525,7 +526,7 @@
     },
     {
       "name": "bus",
-      "feld": [33, 36]
+      "feld": [9, 32]
     },
     {
       "name": "ereignisDiplom",
@@ -547,7 +548,7 @@
     },
     {
       "name": "joss",
-      "feld": [8, 30]
+      "feld": [9, 30]
     }
   ],
   "belebung": [

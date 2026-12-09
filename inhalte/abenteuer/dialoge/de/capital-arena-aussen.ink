@@ -81,8 +81,8 @@ Am Morgen steht ihr davor. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 Deines hat noch immer Ketchup am Kinn. #sprecher:erzaehler
 Auf dem Platz stehen Busse. Der graue mit den Rostflecken. #sprecher:erzaehler
 Ein Kleinbus mit „RIVERTON“ aus Klebeband. #sprecher:erzaehler
-Ein türkisfarbener Lastwagen, aus dem es dampft. Ein Pick-up mit einem Zahnstocher am Rückspiegel. #sprecher:erzaehler
-Sie sind alle gekommen. #sprecher:mutter #stimmung:ueberrascht
+Ein türkisfarbener Lastwagen, aus dem es dampft. Ein Pick-up mit einem Zahnstocher am Rückspiegel. #sprecher:erzaehler #schwenk:58,40
+Sie sind alle gekommen. #sprecher:mutter #stimmung:ueberrascht #schwenk:held
 * [Zur Treppe sehen]
 - Coach Delgado zählt Köpfe. Mrs. Okafor sehr aufrecht neben Mr. Boateng mit seinem besten Hut. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
 Slick, mit drei Kindern im Schlepptau. #sprecher:erzaehler #schwenk:slickTreppe

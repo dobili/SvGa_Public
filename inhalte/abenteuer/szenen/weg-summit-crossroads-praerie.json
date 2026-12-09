@@ -183,6 +183,7 @@
     "##############sss#############"
   ],
   "objekte": [
+    { "moebel": "rq12PickupAntennen", "feld": [24, 93] },
     {
       "moebel": "sx7MaisGruen",
       "feld": [28, 36],

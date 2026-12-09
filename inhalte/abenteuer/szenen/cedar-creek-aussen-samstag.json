@@ -68,6 +68,7 @@
     "##################################################~~~~~#####"
   ],
   "objekte": [
+    { "moebel": "wc5Kiste", "feld": [44, 5], "id": "marieKiste" },
     { "moebel": "rq12Hinweisschild", "feld": [20, 9], "versatz": [17, 12], "an_wand": true },
     {
       "moebel": "rq12SchluesselRostig",
@@ -1092,7 +1093,8 @@
     {
       "moebel": "cc4Nadelbaum",
       "feld": [57, 34]
-    }
+    },
+    { "moebel": "ccSchachbrettKlein", "auf": "marieKiste", "versatz": [-1, 0] }
   ],
   "ausloeser": [
     {
@@ -1207,7 +1209,8 @@
     },
     {
       "name": "botMarie",
-      "feld": [43, 5]
+      "feld": [43, 5],
+      "blick": "rechts"
     },
     {
       "name": "rosa",

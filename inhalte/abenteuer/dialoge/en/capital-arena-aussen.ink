@@ -81,8 +81,8 @@ In the morning you're standing in front of it. #sprecher:erzaehler #uhr:morgen #
 Yours still has ketchup on the chin. #sprecher:erzaehler
 Buses are parked on the square. The gray one with the rust spots. #sprecher:erzaehler
 A minibus with “RIVERTON” spelled out in tape. #sprecher:erzaehler
-A turquoise truck with steam rising from it. A pickup with a toothpick hanging from the rearview mirror. #sprecher:erzaehler
-They all came. #sprecher:mutter #stimmung:ueberrascht
+A turquoise truck with steam rising from it. A pickup with a toothpick hanging from the rearview mirror. #sprecher:erzaehler #schwenk:58,40
+They all came. #sprecher:mutter #stimmung:ueberrascht #schwenk:held
 * [Look at the steps]
 - Coach Delgado is counting heads. Mrs. Okafor, very upright, next to Mr. Boateng in his best hat. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
 Slick, with three kids in tow. #sprecher:erzaehler #schwenk:slickTreppe

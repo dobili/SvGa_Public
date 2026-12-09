@@ -1,5 +1,46 @@
 {
   "moebel": {
+    "iw18KabeltrommelTisch": {
+      "quelle": "spiel/eigene/kabeltrommel_tisch.png",
+      "breite": 24,
+      "hoehe": 20,
+      "kollision": true,
+      "art": "tisch",
+      "zustand": "alt",
+      "stil": "industrie",
+      "beschreibung": "große umgedrehte Kabeltrommel als Tisch, darauf Brett und Schachuhr (S5, 9.12.2026, ironwood-aussen.ink: „vor sich ein Brett und eine Uhr“; werkzeuge/kartenbilder_0912.py)",
+      "maske": ["##", ".."],
+      "sortierlinie": 19,
+      "maske_fein": [
+        ".####...",
+        ".####...",
+        ".####...",
+        ".####...",
+        "........",
+        "........",
+        "........",
+        "........"
+      ]
+    },
+    "iw18KabeltrommelHocker": {
+      "quelle": "spiel/eigene/kabeltrommel_hocker.png",
+      "sitzkante": 0.45,
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "bank",
+      "zustand": "alt",
+      "stil": "industrie",
+      "blick": "unten",
+      "beschreibung": "umgedrehte kleine Kabeltrommel als Hocker am Güterbahnhof, Gus' Sitz (S5, 9.12.2026, ironwood-aussen.ink: „sitzt ein Rangierer auf einer umgedrehten Kabeltrommel“; werkzeuge/kartenbilder_0912.py)",
+      "sortierlinie": 15,
+      "maske_fein": [
+        "####",
+        "####",
+        "####",
+        "####"
+      ]
+    },
     "iw12AbhangTreppe": {
       "quelle": "spiel/eigene/abhang_treppe.png",
       "breite": 32,

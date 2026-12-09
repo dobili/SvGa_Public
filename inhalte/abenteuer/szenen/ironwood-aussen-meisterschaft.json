@@ -1802,6 +1802,16 @@
       "feld": [56, 57],
       "versatz": [8, 6],
       "massstab": 0.75
+    },
+    {
+      "moebel": "iw18KabeltrommelHocker",
+      "feld": [58, 55],
+      "id": "gusTrommel"
+    },
+    {
+      "moebel": "iw18KabeltrommelTisch",
+      "feld": [57, 56],
+      "versatz": [12, 0]
     }
   ],
   "ausloeser": [
@@ -1897,7 +1907,8 @@
     { "name": "botElias", "feld": [50, 25] },
     {
       "name": "gus",
-      "feld": [58, 55]
+      "feld": [58, 55],
+      "sitzt": "unten"
     },
     {
       "name": "edna",

@@ -47,6 +47,7 @@ VAR reiheHaraldsenBestanden = false
 VAR erinnerungHastingsBestanden = false
 VAR erinnerungHastingsBesprochen = false
 VAR victorKriseGesehen = false
+VAR brueckeWardGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
 VAR endeSummitCityClubkampf = ""
@@ -110,6 +111,7 @@ In the armchair by the fire a woman sits reading. She doesn't look up. #sprecher
 - not (reiheKitBestanden and reiheHaraldsenBestanden): -> ward_reihe_offen
 - not fernpartieEndspielGesagt: -> abend_fernpartie
 - not wardBleibGesehen: -> ward_bleib
+- not brueckeWardGesehen: -> ward_woche
 - not victorKriseGesehen: -> victor_krise
 - not victorSeiteGegeben: -> ward_victor_fort
 - studieDabei and nadelSummitCity == 0: -> ward_studie
@@ -413,6 +415,15 @@ Ward doesn't know where it came from. #sprecher:erzaehler
 - else:
     I'm just watching. Ward says whoever watches is quiet. #sprecher:victor #stimmung:laechelt
 }
+-> END
+
+=== ward_woche ===
+~ brueckeWardGesehen = true
+Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimmung:neutral
+On the first morning you chop wood in the snow. Ward stacks the logs without counting and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
+On the fourth day you climb on snowshoes up to the mountain station. At the top the cable car disappears into the white. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
 === victor_krise ===

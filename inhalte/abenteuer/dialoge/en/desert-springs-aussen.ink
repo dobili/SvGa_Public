@@ -39,6 +39,8 @@ VAR nadelDesertSprings = 0
 VAR abendMotelGesehen = false
 VAR endeAkt3Gesehen = false
 VAR highwayAufbruchGesehen = false
+VAR brueckeCanyonGesehen = false
+VAR brueckeFruehlingGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -217,6 +219,7 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 
 === bahnhof ===
 {
+- abendMotelGesehen and not brueckeCanyonGesehen: -> canyon_tage
 - abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
 - endeAkt3Gesehen: -> bahnhof_fahrten
 - else:
@@ -224,12 +227,20 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
     -> END
 }
 
+=== canyon_tage ===
+~ brueckeCanyonGesehen = true
+A note hangs at the station: the train from Port Delacroix won't come until the day after tomorrow. #sprecher:erzaehler #schwenk:bahnhof
+Mira picks you up with a rope over her shoulder. At the rock arch she climbs ahead, you follow, and she calls out every hold. #sprecher:erzaehler #szenenbild:brueckeCanyonKlettern #uhr:10+1
+At night a small fire burns under the arch. Above you the Milky Way; Mira counts shooting stars, and you count along. #sprecher:erzaehler #szenenbild:brueckeCanyonSterne #uhr:nacht
+On the second morning you're back at the station. The morning train will be here soon. #sprecher:erzaehler #szenenbild:aus #uhr:morgen+1 #schwenk:bahnhof
+-> END
+
 === bahnhof_ende ===
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-Two days later, Mom arrives on the morning train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #licht:tag #gehe:mamaZug>held
+The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held
 It's gotten thicker. #sprecher:erzaehler
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
@@ -264,6 +275,15 @@ The train's about to leave. Where to? #sprecher:erzaehler
 
 // ---------------------------------------------------------------- Highway nach Summit City (Akt 4)
 
+=== fruehling ===
+~ brueckeFruehlingGesehen = true
+First you go home. Mom has to get back to the hospital, and you to school. The long-distance bus takes you to Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
+In March, you and Lily draw a chalk board on the park path. The lanterns come on, and you play until the pieces disappear in the dark. #sprecher:erzaehler #szenenbild:brueckeKreidenacht #uhr:abend+30
+At Easter, Big Joe hides eggs in Grandma Ruth's garden, one in an empty chess box. Grandma Ruth laughs until she has to sit down. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
+On the last day of school, Juno holds up her bus ticket: summer vacation, Desert Springs. You hold your report card next to it. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
+In June the long-distance bus brings you back to Desert Springs. Mom is already there. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
+-> END
+
 === highway ===
 {not endeAkt3Gesehen:
     At the end of the main street, the highway north begins. The desert is too far to cross on foot. #sprecher:erzaehler
@@ -274,7 +294,8 @@ The train's about to leave. Where to? #sprecher:erzaehler
     -> END
 }
 // Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
-It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9+90
+{not brueckeFruehlingGesehen: -> fruehling}
+From the end of Main Street a horn honks twice. It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
 // den Sommerferien mit dem Bus nach Desert Springs und folgt ab hier (orte.json `begleiter`:
 // highwayAufbruchGesehen).

@@ -39,6 +39,8 @@ VAR nadelDesertSprings = 0
 VAR abendMotelGesehen = false
 VAR endeAkt3Gesehen = false
 VAR highwayAufbruchGesehen = false
+VAR brueckeCanyonGesehen = false
+VAR brueckeFruehlingGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -217,6 +219,7 @@ Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhne
 
 === bahnhof ===
 {
+- abendMotelGesehen and not brueckeCanyonGesehen: -> canyon_tage
 - abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
 - endeAkt3Gesehen: -> bahnhof_fahrten
 - else:
@@ -224,12 +227,23 @@ Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhne
     -> END
 }
 
+// Zeitbrücke B5 (Plan zeitbruecken_09-12.md, 9.12.2026): Die zwei Tage bis zu Mamas Zug vergehen
+// erzählt, mit Mira im Canyon. Danach freies Spiel; nach 60 s pfeift der Morgenzug (zeitbruecken.json,
+// Mechanik S4), sonst führt der Bahnhof weiter zu bahnhof_ende.
+=== canyon_tage ===
+~ brueckeCanyonGesehen = true
+Am Bahnhof hängt ein Zettel: Der Zug aus Port Delacroix kommt erst übermorgen. #sprecher:erzaehler #schwenk:bahnhof
+Mira holt dich mit einem Seil über der Schulter ab. Am Felsbogen klettert sie vorn, du hinterher, und sie sagt dir jeden Griff an. #sprecher:erzaehler #szenenbild:brueckeCanyonKlettern #uhr:10+1
+In der Nacht brennt unter dem Bogen ein kleines Feuer. Über euch die Milchstraße; Mira zählt Sternschnuppen, du zählst mit. #sprecher:erzaehler #szenenbild:brueckeCanyonSterne #uhr:nacht
+Am zweiten Morgen stehst du wieder am Bahnhof. Bald kommt der Morgenzug. #sprecher:erzaehler #szenenbild:aus #uhr:morgen+1 #schwenk:bahnhof
+-> END
+
 === bahnhof_ende ===
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-Zwei Tage später kommt Mama mit dem Morgenzug aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #licht:tag #gehe:mamaZug>held
+Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held
 Es ist dicker geworden. #sprecher:erzaehler
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt
@@ -264,6 +278,18 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
 
 // ---------------------------------------------------------------- Highway nach Summit City (Akt 4)
 
+// Zeitbrücke B6 (Plan zeitbruecken_09-12.md, 9.12.2026): Der Frühling zu Hause als Bildfolge über drei
+// Monate. Danach freies Spiel in Desert Springs; nach 60 s hupt Dots Auto (zeitbruecken.json, S4),
+// sonst führt der Highway weiter zum Aufbruch.
+=== fruehling ===
+~ brueckeFruehlingGesehen = true
+Erst geht es nach Hause. Mama muss in die Klinik, du in die Schule. Der Fernbus bringt euch nach Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
+Im März malt ihr ein Brett aus Kreide auf den Parkweg, Lily und du. Die Laternen gehen an, und ihr spielt, bis die Figuren im Dunkeln verschwinden. #sprecher:erzaehler #szenenbild:brueckeKreidenacht #uhr:abend+30
+Zu Ostern versteckt Big Joe Eier in Oma Ruths Garten, eins in einem leeren Schachkasten. Oma Ruth lacht, bis sie sich setzen muss. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
+Am letzten Schultag hält Juno ihre Busfahrkarte hoch: Sommerferien, Desert Springs. Du hältst dein Zeugnis daneben. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
+Im Juni bringt dich der Fernbus zurück nach Desert Springs. Mama ist schon da. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
+-> END
+
 === highway ===
 {not endeAkt3Gesehen:
     Am Ende der Hauptstraße beginnt der Highway nach Norden. Zu Fuß ist die Wüste zu weit. #sprecher:erzaehler
@@ -274,7 +300,8 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
     -> END
 }
 // Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
-Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9+90
+{not brueckeFruehlingGesehen: -> fruehling}
+Vom Ende der Hauptstraße hupt es zweimal. Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
 // den Sommerferien mit dem Bus nach Desert Springs und folgt ab hier (orte.json `begleiter`:
 // highwayAufbruchGesehen).

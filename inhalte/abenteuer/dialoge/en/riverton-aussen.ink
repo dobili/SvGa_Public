@@ -70,7 +70,7 @@ VAR ablauf = "szene"
 
 === ankunft_zu_fuss ===
 {ankunftRivertonGesehen:
-    The dirt road ends at Riverton station. #sprecher:erzaehler #schwenk:bahnhof
+    The dirt road ends at Riverton station. {wetter == "schnee":It is snowing.|It is drizzling, as it almost always is here.} #sprecher:erzaehler #schwenk:bahnhof
     -> END
 }
 The dirt road beside the tracks ends at a red-brick station. It starts to rain. #sprecher:erzaehler #schwenk:bahnhof

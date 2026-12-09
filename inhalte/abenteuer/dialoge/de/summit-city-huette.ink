@@ -428,7 +428,12 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
-{rivale} setzt sich Ward gegenüber in den Ohrensessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    {rivale} stellt sich Ward gegenüber an den Sessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler
+- else:
+    {rivale} setzt sich Ward gegenüber in den Ohrensessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
+}
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
 * [Zusehen]
@@ -444,7 +449,7 @@ Nach siebzig Zügen hat {rv_er} verloren. Ein gewonnenes Endspiel, mit einem Bau
 - {rv_Er} wirft etwas Graues, Flaches auf den Tisch. Es schlittert über das Brett und stößt die Könige um. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 Es hat gesagt, plus zwei Komma eins. Die ganze Zeit. #sprecher:victor #stimmung:muede
 Ich hab doch gemacht, was es gesagt hat. #sprecher:victor #stimmung:muede
-{rv_Er} steht auf. Der Sessel bleibt stehen. #sprecher:erzaehler
+{rivalin:{rv_Er} tritt vom Sessel zurück. Er bleibt stehen.|{rv_Er} steht auf. Der Sessel bleibt stehen.} #sprecher:erzaehler
 {rv_Er} ist zu gut erzogen, um einen Sessel umzuwerfen. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Draußen ruft der Mann im grauen Anzug, dann rennende Schritte auf dem Pfad. Aufwärts, nicht hinunter. #sprecher:erzaehler #pause:2
 Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #pause

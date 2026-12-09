@@ -84,7 +84,12 @@ A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln aus acht Städt
 - else:
     {rivale} zieht eine vergilbte Seite aus {rv_sein}em Buch. Für den Tag, an dem jemand weiterspielt. #sprecher:erzaehler
 }
-Ihr setzt euch einander gegenüber. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    Du setzt dich, {rivale} bleibt dir gegenüber am Tisch stehen. #sprecher:erzaehler #gehe:victor>10,9
+- else:
+    Ihr setzt euch einander gegenüber. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+}
 Wer baut auf? #sprecher:victor #stimmung:nachdenklich #bild:aus #stelle:held>7,8>sitzt:rechts
 + [„Wir beide.“]
 - Von vorn, Zug um Zug, wie man eine Geschichte vorliest. Du ziehst für Weiß, {rivale} für Schwarz. #sprecher:erzaehler #musik:fernpartie

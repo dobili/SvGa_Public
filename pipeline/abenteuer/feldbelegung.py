@@ -40,7 +40,7 @@ STUNDEN = range(24)
 
 # Schlüssel → Grund. Nur eintragen, wenn zwei Figuren auf einem Feld gewollt sind.
 GEPRUEFT: dict[str, str] = {
-    "gehe:summit-city-huette.ink:431@summitCity.huette@6,6:victorHuette+mutterHuette": (
+    "gehe:summit-city-huette.ink:435@summitCity.huette@6,6:victorHuette+mutterHuette": (
         "Nie zugleich: {rivale} sitzt im Ohrensessel nur bei der Partie gegen Ward (victor_krise, vor "
         "Victors Seite); Mama ist erst ab victorSeiteGegeben in der Hütte (orte.json "
         "summitCity.mutterHuette) und setzt sich dann in denselben Sessel (Spieltest S5, 9.12.2026)"

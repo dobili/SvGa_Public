@@ -161,7 +161,7 @@ VAR nadelSummitCity = 0
     -> END
 - else:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 47): {rivale} sitzt auf der Bühne, nicht am Fanshop; er geht mit {held} hinüber (vor_dem_finale).
-    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} sitzt schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet oben auf der Bühne.} #sprecher:turnierleiterin #stimmung:neutral
+    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} {rivalin:steht|sitzt} schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet oben auf der Bühne.} #sprecher:turnierleiterin #stimmung:neutral
     -> END
 }
 
@@ -599,14 +599,19 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
 // Lektorat 20.11.2026: Nach „Gleich.“ dreht Victor die Taschen nicht ein zweites Mal um.
 {
 - finaleTischGesehen:
-    {rivale} sitzt im Lichtkreis und wartet. Die Taschen hängen noch nach außen. #sprecher:erzaehler #musik:aus #gehe:held>13,4;victor>16,4
+    {rivale} {rivalin:steht|sitzt} im Lichtkreis und wartet. Die Taschen hängen noch nach außen. #sprecher:erzaehler #musik:aus #gehe:held>13,4;victor>16,4
 - else:
     ~ finaleTischGesehen = true
     Am Abend steht auf der Bühne ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,4
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.
     {rivale} kommt in der weißen Jacke. {rv_Er} dreht vor der Schiedsrichterin die Taschen nach außen, obwohl niemand es verlangt. #sprecher:erzaehler #gehe:victor>16,4;turnierleiterin>held
 }
-Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,4>sitzt:links
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
+- else:
+    Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,4>sitzt:links
+}
 + [„Ich bin bereit.“]
     {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")

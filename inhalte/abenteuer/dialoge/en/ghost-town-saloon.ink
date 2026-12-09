@@ -84,7 +84,12 @@ A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from e
 - else:
     {rivale} pulls a yellowed page out of {rv_sein} book. For the day someone plays on. #sprecher:erzaehler
 }
-You sit down across from each other. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    You sit down; {rivale} stays standing across the table from you. #sprecher:erzaehler #gehe:victor>10,9
+- else:
+    You sit down across from each other. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+}
 Who sets up? #sprecher:victor #stimmung:nachdenklich #bild:aus #stelle:held>7,8>sitzt:rechts
 + [“Both of us.”]
 - From the beginning, move by move, the way you read a story aloud. You move for White, {rivale} for Black. #sprecher:erzaehler #musik:fernpartie

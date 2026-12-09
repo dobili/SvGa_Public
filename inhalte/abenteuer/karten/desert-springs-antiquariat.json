@@ -1627,8 +1627,8 @@
      "id": 33,
      "name": "iw9VitrineFahrkarten",
      "type": "moebel",
-     "x": 272,
-     "y": 128,
+     "x": 288,
+     "y": 96,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1637,7 +1637,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 136
       },
       {
        "name": "kollision",

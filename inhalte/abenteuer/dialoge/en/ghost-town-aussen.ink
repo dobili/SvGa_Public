@@ -156,7 +156,7 @@ He counted every knight move out loud. One, two, and one. #sprecher:ambrose #sti
 I had forgotten him completely. #sprecher:ambrose #stimmung:lachtOhneSpott
 Is he here? Is that his? #sprecher:juno #stimmung:ueberrascht
 * [Nod]
-- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>grab
+- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>held
 Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.

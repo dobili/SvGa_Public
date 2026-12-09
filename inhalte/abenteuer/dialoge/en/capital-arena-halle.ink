@@ -161,7 +161,7 @@ VAR nadelSummitCity = 0
     -> END
 - else:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 47): {rivale} sitzt auf der Bühne, nicht am Fanshop; er geht mit {held} hinüber (vor_dem_finale).
-    {vorDemFinaleGesehen:You play the final on the stage. {rivale} is already sitting in the circle of light.|You play the final on the stage. {rivale} is waiting up on the stage.} #sprecher:turnierleiterin #stimmung:neutral
+    {vorDemFinaleGesehen:You play the final on the stage. {rivale} is already {rivalin:standing|sitting} in the circle of light.|You play the final on the stage. {rivale} is waiting up on the stage.} #sprecher:turnierleiterin #stimmung:neutral
     -> END
 }
 
@@ -599,14 +599,19 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
 // Lektorat 20.11.2026: Nach „Gleich.“ dreht Victor die Taschen nicht ein zweites Mal um.
 {
 - finaleTischGesehen:
-    {rivale} is sitting in the circle of light, waiting. The pockets are still turned out. #sprecher:erzaehler #musik:aus #gehe:held>13,4;victor>16,4
+    {rivale} is {rivalin:standing|sitting} in the circle of light, waiting. The pockets are still turned out. #sprecher:erzaehler #musik:aus #gehe:held>13,4;victor>16,4
 - else:
     ~ finaleTischGesehen = true
     In the evening a single table with a wooden board stands on the stage, under a spotlight. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,4
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.
     {rivale} comes in, in the white jacket, and turns out both pockets in front of the arbiter, though nobody asked. #sprecher:erzaehler #gehe:victor>16,4;turnierleiterin>held
 }
-No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,4>sitzt:links
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
+- else:
+    No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,4>sitzt:links
+}
 + [“I'm ready.”]
     The hand you shake is dry and warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")

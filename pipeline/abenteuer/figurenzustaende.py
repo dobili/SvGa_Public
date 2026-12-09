@@ -134,7 +134,7 @@ def _aus_ink(daten: Path, bilder: dict[str, str], bedarf: dict[str, Bedarf]) -> 
                     bedarf.setdefault(bild, Bedarf(bild)).merke(zustand, pfad.stem)
     bedarf.setdefault(HELD, Bedarf(HELD)).merke("rennen", "draußen (Joystick)")
     for wer, zustand, stelle in A.TEXTWUENSCHE:
-        bild = namen.get(wer)
+        bild = namen.get(wer, wer)  # Ink-Name oder gleich der Bildname (victoria)
         if bild:
             bedarf.setdefault(bild, Bedarf(bild)).merke(zustand, stelle)
 

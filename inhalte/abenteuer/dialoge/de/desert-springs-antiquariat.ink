@@ -67,7 +67,7 @@ Was hier liegt, hat schon einmal jemandem gehört. #sprecher:okoro #stimmung:lae
 // das Siegel mit einer Fesselung wie in Ironwood.
 ~ okoroGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Der Held stand hinter dem Schalter neben Mr. Okoro; er geht davor.
-Dot hat dich geschickt? Der Kram von dem Brückenbauer liegt im Keller. #sprecher:okoro #stimmung:nachdenklich #geraeusch:antiquariat #gehe:held>16,8
+Dot hat dich geschickt? Der Kram von dem Brückenbauer liegt im Keller. #sprecher:okoro #stimmung:nachdenklich #geraeusch:antiquariat
 Mein Vorgänger hat ihn mit dem Gebäude von der Bahn übernommen. #sprecher:okoro #stimmung:nachdenklich
 Pläne, Rechnungen, ein Sextant. Ich wollte es immer durchsehen. #sprecher:okoro #stimmung:laechelt
 Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
@@ -75,9 +75,9 @@ Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
     Du legst den Umschlag aus Ironwood auf den Schalter. Mr. Okoro sieht ihn lange an. #sprecher:erzaehler
 }
 Warte. Ich hole sie dir herauf. #sprecher:okoro #stimmung:neutral
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe, aber eine Bodenluke hinten im Laden; der Satz mit der Kiste war kaputt.
-Er geht nach hinten zur Bodenluke und holt eine staubige Kiste herauf. #sprecher:erzaehler #gehe:okoro>3,8
-Er trägt sie zum Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel #gehe:okoro>16,5
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe; seit der Theke mit Klappe (S3) bleibt Okoro dahinter, die Luke liegt hinter dem Schalter.
+Er klappt hinter dem Schalter eine Bodenluke auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
+Er stellt sie auf den Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
 Die Schrift darauf ist schräg und ungeduldig. Meine. #sprecher:ambrose #stimmung:still #bild:aus
 Er hat sie aufgehoben. Jeden. #sprecher:ambrose #stimmung:still
 Unter dem Bündel 1866 liegt ein einzelnes Blatt, zweimal gefaltet, mit Wachs verschlossen. Ins Wachs ist eine Stellung gedrückt. #sprecher:erzaehler

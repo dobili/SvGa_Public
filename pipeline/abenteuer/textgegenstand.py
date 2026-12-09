@@ -36,8 +36,8 @@ Abhängigkeiten: sichtbarkeit.py (Durchlauf, Kamera), sichtbarkeit_karte.py, fig
 textgegenstand_muster.py, textgegenstand_geprueft.py.
 """
 
-import re
 import json
+import re
 import sys
 from collections import deque
 from dataclasses import dataclass, field, replace

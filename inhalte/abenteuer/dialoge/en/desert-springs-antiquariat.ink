@@ -67,7 +67,7 @@ Everything here once belonged to somebody. #sprecher:okoro #stimmung:laechelt
 // das Siegel mit einer Fesselung wie in Ironwood.
 ~ okoroGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Der Held stand hinter dem Schalter neben Mr. Okoro; er geht davor.
-Dot sent you? The bridge builder's stuff is in the cellar. #sprecher:okoro #stimmung:nachdenklich #geraeusch:antiquariat #gehe:held>16,8
+Dot sent you? The bridge builder's stuff is in the cellar. #sprecher:okoro #stimmung:nachdenklich #geraeusch:antiquariat
 My predecessor took it over from the railroad along with the building. #sprecher:okoro #stimmung:nachdenklich
 Plans, invoices, a sextant. I always meant to go through it. #sprecher:okoro #stimmung:laechelt
 Then a book always got in the way. #sprecher:okoro #stimmung:laechelt
@@ -76,8 +76,8 @@ Then a book always got in the way. #sprecher:okoro #stimmung:laechelt
 }
 Wait. I'll bring it up for you. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe, aber eine Bodenluke hinten im Laden; der Satz mit der Kiste war kaputt.
-He goes to the floor hatch at the back of the shop and brings up a dusty crate. #sprecher:erzaehler #gehe:okoro>3,8
-He carries it to the counter. In the crate, letters, bundled with string, one bundle per year: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel #gehe:okoro>16,5
+Behind the counter he opens a floor hatch and brings up a dusty crate. #sprecher:erzaehler
+He sets it on the counter. In the crate, letters, bundled with string, one bundle per year: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
 The handwriting on them is slanted and impatient. Mine. #sprecher:ambrose #stimmung:still #bild:aus
 He kept them. Every one. #sprecher:ambrose #stimmung:still
 Under the 1866 bundle lies a single sheet, folded twice, sealed with wax. A position is pressed into the wax. #sprecher:erzaehler

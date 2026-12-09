@@ -54,6 +54,8 @@ VAR steinZeile = ""
 // den Laden und das Zimmer darüber.
 ~ ankunftGhostTownGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38 (006-023)): Ankunft war um 22 Uhr bei Nacht, der Text und das Zwischenbild am Grab erzählen den Tag; die Uhr springt auf den Tag.
+// Zeitbrücken (9.12.2026, uhrfolge „sprung“): Die Nacht wird erzählt.
+Ihr schlaft eine Nacht unter freiem Himmel und brecht früh auf. #sprecher:erzaehler
 Mit jedem Kilometer wird alles blasser. Das Rot der Erde, das Grün der Büsche, das Blau am Himmel. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
 Guck mal. Es sieht aus wie ein altes Foto. #sprecher:juno #stimmung:ueberrascht
 Die Stadt kommt ohne Schild. Häuser aus Brettern, die das Wetter silbern gemacht hat. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede

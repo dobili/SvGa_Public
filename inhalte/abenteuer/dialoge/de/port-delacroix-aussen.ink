@@ -106,7 +106,8 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     Am Bahnhof wartet der Wüstenzug nach Westen. Hinter den Bergen liegt Desert Springs. #sprecher:erzaehler
-    Der Zug rattert stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag
+    Der Zug fährt durch die Nacht. #sprecher:erzaehler #uhr:nacht
+    Dann rattert er stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1
 - else:
     Am Bahnhof steht ein Zug nach Westen. Erst willst du hier noch etwas zu Ende bringen. #sprecher:erzaehler
 }

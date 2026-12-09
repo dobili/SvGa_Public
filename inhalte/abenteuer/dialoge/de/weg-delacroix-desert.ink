@@ -24,6 +24,7 @@ VAR wegDelacroixDesertTafelBestanden = false
 VAR hollowayGetroffen = false
 VAR miraSteinGesehen = false
 VAR versoehnungGesehen = false
+VAR brueckeHollowayGesehen = false
 VAR umschlagGeoeffnet = false
 VAR eidechsenhautGefunden = false
 VAR nietenCanyonGefunden = false
@@ -39,8 +40,20 @@ VAR finchLaeuferBGezaehlt = false
 
 // ---------------------------------------------------------------- Mrs. Holloway
 
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, mittel, 9.12.2026): Bis zum Abend am Felsbogen
+// hilft {held} Mrs. Holloway, den Pfad zu markieren (Bitte am Bogen, Szene am Wanderschild).
+=== holloway_hilfe ===
+~ brueckeHollowayGesehen = true
+~ hollowayGetroffen = true
+Mrs. Holloway drückt dir einen Eimer Farbe in die Hand. Weiße Striche an die Felsen, alle fünfzig Schritte, damit sich keiner verläuft. #sprecher:erzaehler #uhr:13
+Wer zurückfindet, kann wieder angreifen. #sprecher:holloway #stimmung:laechelt
+Ihr markiert den Pfad bis zur Biegung und zurück. Sie erzählt von einem Turnier in einem Bus, das sie einmal gewonnen hat. #sprecher:erzaehler #uhr:16
+Die Schatten werden lang. Jetzt zum Bogen. Wenn die Sonne flach kommt, ist er am schönsten. #sprecher:holloway #stimmung:laechelt #uhr:18
+-> END
+
 === holloway ===
 {not amplatz: -> holloway_unterwegs}
+{miraSteinGesehen and not versoehnungGesehen and not brueckeHollowayGesehen: -> holloway_hilfe}
 // Kapitel 41 (Roman): Mrs. Holloway füllt am Wanderschild ihre Flasche. Der stille Canyon und
 // Ambroses erste Sätze stehen am Anfang von mira_stein (Pflichtschritt, Gutachten M1.7).
 {hollowayGetroffen:
@@ -154,6 +167,10 @@ Sie klemmt das Brett unter den Arm und läuft barfuß über den heißen Sand dav
 - not miraSteinGesehen:
     Der Felsbogen wirft einen kurzen Schatten. Es ist noch früh am Tag. #sprecher:erzaehler
     Hinten im Canyon klappern Figuren. #sprecher:erzaehler
+    -> END
+- not brueckeHollowayGesehen:
+    Der Felsbogen wirft einen kurzen Schatten. Er leuchtet erst am Abend, hat Mrs. Holloway gesagt. #sprecher:erzaehler
+    Bis dahin braucht sie Hilfe, hinten am Canyonpfad. #sprecher:erzaehler
     -> END
 }
 -> versoehnung_abend

@@ -28,6 +28,8 @@ VAR held = "Du"
 VAR ankunftCampGesehen = false
 VAR ezraGetroffen = false
 VAR lagerfeuerGesehen = false
+VAR brueckeKanuGebeten = false
+VAR brueckeKanuGesehen = false
 VAR stockGefunden = false
 VAR varianteRaeuberschachGelernt = false
 VAR varianteTandemGelernt = false
@@ -70,7 +72,9 @@ VAR arenaGesehen = false
 {not esIstStillGesagt: -> es_ist_still ->}
 ~ ankunftCampGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 31): Zelte stehen in einer Reihe; See, Steg und Boot im zweiten Satz mit eigenem Schwenk, keine Kanus kieloben.
-Das Camp liegt zwischen den Bäumen. Zelte in einer Reihe, Blockhütten, in der Mitte der Feuerplatz. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag
+// Zeitbrücken (9.12.2026, uhrfolge „sprung“): Die Nacht wird erzählt.
+Ihr schlaft eine Nacht unter den Riesenbäumen. #sprecher:erzaehler #uhr:nacht
+Das Camp liegt zwischen den Bäumen. Zelte in einer Reihe, Blockhütten, in der Mitte der Feuerplatz. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag+1
 Unten liegt der See, mit Stegen und einem Boot. #sprecher:erzaehler #schwenk:pw7Bootssteg3
 Ein Schild aus einem halben Baumstamm: „Pinewood Camp. Schach, Schwimmen, Schlafen. In dieser Reihenfolge.“ #sprecher:erzaehler #bild:schild_camp
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.
@@ -176,9 +180,27 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 - not ankunftCampGesehen:
     Ein Kreis aus Steinen, darin Glut vom Vorabend. #sprecher:erzaehler
     -> END
+- not lagerfeuerGesehen and not brueckeKanuGesehen: -> kanu_bitte
 - not lagerfeuerGesehen: -> lagerfeuer_abend
 - else: -> lagerfeuer_alltag
 }
+
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, mittel, 9.12.2026): Bis zum Lagerfeuer am Abend
+// vergehen Stunden; Dex und Mae nehmen {held} im Kanu mit (Bitte am Feuerplatz, Fahrt an den Kanus).
+=== kanu_bitte ===
+~ brueckeKanuGebeten = true
+Ein Kreis aus Steinen, darin Glut vom Vorabend. Bis heute Abend ist es noch lang. #sprecher:erzaehler
+Dex kommt mit einem Paddel über der Schulter. #sprecher:erzaehler #gehe:dex>held
+Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei den Kanus am Ufer. #sprecher:dex #stimmung:froh
+-> END
+
+=== kanu_fahrt ===
+~ brueckeKanuGesehen = true
+Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #uhr:14 #gehe:dex>held;mae>held
+Mae zählt die Fische unter dem Kanu und kommt jedes Mal auf eine andere Zahl. Dex sagt, das sei wie Varianten rechnen. #sprecher:erzaehler #schwenk:dex
+Auf der Insel esst ihr Brote und spielt auf dem Kanuboden eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16
+Als ihr zurückpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzfeuer. #sprecher:erzaehler #uhr:abend #schwenk:held
+-> END
 
 === lagerfeuer_abend ===
 // Kapitel 55 (Roman): die letzte unbeschwerte Nacht. Lagerfeuer mit Ezras Gitarre, Tandem als
@@ -444,6 +466,7 @@ Der Steg ragt in den See. Das Wasser ist so klar, dass man die Fische zählen k�
 -> END
 
 === kanus ===
+{brueckeKanuGebeten and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
 Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbrett gemalt. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)

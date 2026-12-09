@@ -54,6 +54,7 @@ VAR steinZeile = ""
 // den Laden und das Zimmer darüber.
 ~ ankunftGhostTownGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38 (006-023)): Ankunft war um 22 Uhr bei Nacht, der Text und das Zwischenbild am Grab erzählen den Tag; die Uhr springt auf den Tag.
+You sleep one night under the open sky and set off early. #sprecher:erzaehler
 With every mile everything grows paler. The red of the earth, the green of the bushes, the blue of the sky. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
 Look. It looks like an old photo. #sprecher:juno #stimmung:ueberrascht
 The town arrives without a sign. Houses of planks the weather has turned silver. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede

@@ -413,3 +413,11 @@ schlägt ohne die Änderung fehl.
   Ziel mit dem Blick des laufenden Schritts (unten), und der Aktionsknopf vor Mama fehlte. Jetzt
   trägt das Feldziel den Blick (`Wegziel.blick`), die Heldführung merkt ihn (`zielfeldMit`,
   `zielblick`), und `szene.position()` sichert ihn. Test heldfuehrung.test.ts.
+
+## Rennen mit Fahrrad (9.12.2026, Befund des Autors „immer noch nur Gehen statt Rennen“)
+
+Ursache: Mit Fahrrad (ab Riverton) setzte useWeltladen.ts draußen `rennenErlaubt: false` und
+`tempofaktor: 2`. Die Heldin lief dann immer doppelt so schnell mit Gehbildern, auch beim großen
+Ausschlag. Die Rennprobe davor lief mit einem Stand ohne Fahrrad. Jetzt: Rennen draußen auch mit
+Fahrrad; `tempofaktor` ist der Faktor beim Rennen (Fahrrad 2, sonst RENNFAKTOR 1,8), Gehen bleibt 1.
+Rennprobe mit Fahrrad: klein lauf@24 60 px/s, groß renn@120/132 112 bis 119 px/s, Juno ebenso.

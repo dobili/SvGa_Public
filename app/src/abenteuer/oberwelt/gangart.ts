@@ -6,8 +6,8 @@
  * wieder (Hysterese, damit es an der Grenze nicht flackert). Die Schwelle liegt im Ring; der
  * Daumen muss nicht mehr über den Rand des Kreuzes hinaus, darum gibt es keine eigene Schwelle
  * zum Bildschirmrand mehr (früher rennschwelle.ts). Auf der Tastatur rennt er mit gehaltener
- * Umschalttaste. Gerannt wird nur auf Außenkarten (orte.json, `innen`); auf dem Fahrrad gilt das
- * Fahrradtempo, Rennen ändert dort nichts.
+ * Umschalttaste. Gerannt wird nur auf Außenkarten (orte.json, `innen`); mit Fahrrad ist Rennen
+ * schneller (faktor, 9.12.2026).
  * Warum eine eigene Datei: szene.ts ist an der Größengrenze; hier liegen die reine Regel
  * (gangartZu) und der kleine Zustand (Gangart), den die Szene je Bild fragt.
  * Bild: Figuren ohne Rennreihe rennen mit schnelleren Laufbildern (figurbilder.ts, rennname).
@@ -44,7 +44,7 @@ export function gangartZu(ausschlag: number, alt: Gangart): Gangart {
 
 /**
  * Zustand des Rennens für die Szene: Joystick (setzeKreuz) und Umschalttaste.
- * `erlaubt` ist false innen und auf dem Fahrrad; dann bleibt es immer beim Gehen.
+ * `erlaubt` ist false innen; dann bleibt es immer beim Gehen (draußen auch mit Fahrrad erlaubt).
  */
 export class Gangartsteuerung {
   private readonly umschalt: Phaser.Input.Keyboard.Key | null;
@@ -77,8 +77,14 @@ export class Gangartsteuerung {
     return this.erlaubt && (kreuz || this.umschalt?.isDown === true || umschaltGehalten());
   }
 
-  /** Faktor auf das Tempo und auf die Bildrate der Laufbilder. */
-  faktor(): number {
-    return this.rennt() ? RENNFAKTOR : 1;
+  /**
+   * Faktor auf das Tempo: 1 beim Gehen, beim Rennen RENNFAKTOR oder `rennfaktor` (Fahrrad: 2).
+   * Warum (Befund des Autors 9.12.2026, Weg nach Ironwood): Mit Fahrrad galt draußen nie Rennen,
+   * sondern immer doppeltes Tempo mit Gehbildern; „immer nur Gehen statt Rennen“. Jetzt geht der
+   * Held auch mit Fahrrad beim kleinen Ausschlag und rennt beim großen, das Fahrrad macht ihn dann
+   * schneller (es gibt kein Fahrradbild, darum die Rennbilder).
+   */
+  faktor(rennfaktor = RENNFAKTOR): number {
+    return this.rennt() ? rennfaktor : 1;
   }
 }

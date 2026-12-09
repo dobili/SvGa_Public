@@ -74,9 +74,9 @@ export interface Szenendaten {
   /** Namen der Auslöser, die Übergänge sind: Sie lösen erst beim Gehen in den Durchgang aus. */
   readonly uebergaenge?: readonly string[];
   readonly melder: Melder;
-  /** Rennen erlaubt (draußen, nicht auf dem Fahrrad; gangart.ts). */
+  /** Rennen erlaubt (draußen, auch mit Fahrrad; gangart.ts). */
   readonly rennenErlaubt?: boolean;
-  readonly tempofaktor?: number; // Faktor auf das Lauftempo (Fahrrad draußen: 2; sonst 1)
+  readonly tempofaktor?: number; // Faktor beim Rennen (Fahrrad draußen: 2; fehlt: RENNFAKTOR)
   /** Faktor auf die Größe der Figuren (Innenräume: INNEN_FIGURFAKTOR, weltmassstab.ts; sonst 1). */
   readonly figurfaktor?: number;
   /** Innenraum: Der Lampenschein endet an den Wänden (scheinmaske.ts, toenungsschicht.ts). */

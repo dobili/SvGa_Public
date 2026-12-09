@@ -191,6 +191,10 @@ GEPRUEFT: dict[str, str] = {
         "Aufbruchzeile vor dem Kartenwechsel (schwenkstellen_geprueft: aufbruch); der Bus steht an "
         "der Einfahrt der Raststätte (fz11BusAuf)"
     ),
+    "fehlt_im_bild:auto:ironwood-aussen.kauf@ironwood.aussen": (
+        "Mama und Big Joe handeln in der Zeile und bleiben im Bild; der Lieferwagen steht links am "
+        "Platz (56,16) zwei Felder außerhalb, ein Schwenk nähme die beiden heraus (9.12.2026)"
+    ),
     "fehlt_im_bild:auto:ironwood-aussen.kauf_danach@ironwood.aussen": (
         "Big Joe, Hank und Priya tragen die Kisten (sie handeln in der Zeile und bleiben im Bild); der "
         "Lieferwagen steht links am Platz (56,16) zwei Felder außerhalb, ein Schwenk nähme die Träger "

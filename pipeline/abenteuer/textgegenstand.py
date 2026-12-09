@@ -36,6 +36,7 @@ Abhängigkeiten: sichtbarkeit.py (Durchlauf, Kamera), sichtbarkeit_karte.py, fig
 textgegenstand_muster.py, textgegenstand_geprueft.py.
 """
 
+import re
 import json
 import sys
 from collections import deque
@@ -233,6 +234,9 @@ def _pruefe_handlung(lauf: Lauf, stand: sv.Stand, zeile, datei: str, text: str, 
     if STEHT_AUF.search(text):
         lauf.gesetzt.add(wer)
     elif SETZT_SICH.search(text) and wer not in lauf.gesetzt and any(o in lauf.sitzend for o in objekte):
+        # Setzt die Zeile sie selbst (`#stelle:wer>x,y>sitzt`, stellschicht.ts, 9.12.2026), passt es.
+        if any(re.search(rf"#stelle:{re.escape(o)}>[^\s#]*>sitzt", zeile.text) for o in objekte):
+            return
         lauf.funde.append(Fund("haltung", wer, datei, zeile.nummer, zeile.knoten, karte.kennung, text))
 
 

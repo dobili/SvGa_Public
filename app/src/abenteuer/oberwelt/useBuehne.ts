@@ -19,7 +19,8 @@
  */
 import { useRef, useState } from "react";
 import { durchblickDer } from "./durchblickschicht";
-import { fuehre, stehAuf, stelle } from "./fuehrungsschicht";
+import { fuehre } from "./fuehrungsschicht";
+import { stehAuf, stelle } from "./stellschicht";
 import { wendeSprecherZu, wendeZurueck } from "./zuwendungsschicht";
 import { stellauftrag, wegauftraege } from "./gefuehrterweg";
 import { buehnenanweisung } from "./buehne";

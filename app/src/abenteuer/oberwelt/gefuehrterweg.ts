@@ -47,6 +47,11 @@ export interface Stellauftrag {
   readonly wer: string;
   readonly feld: Feld;
   readonly liegt: boolean;
+  /**
+   * `#stelle:held>13,8>sitzt:links` (Spieltest S5, 9.12.2026): sitzend, mit Blick; auf dem
+   * Sitzmöbel des Felds, ohne Möbel am Boden (Gehsteigkante). `>sitzt` allein: Blick nach unten.
+   */
+  readonly sitzt?: Blick;
 }
 
 /** Trenner zwischen Figur, Ziel und Haltung im Tag. */
@@ -68,6 +73,9 @@ const NACHBARN: readonly { readonly d: Feld; readonly blick: Blick }[] = [
 /** Weitere Teile eines `#gehe`: Die Figur rennt; der Dialog wartet nicht auf den Weg. */
 const RENNT = "rennt";
 const NEBENBEI = "nebenbei";
+/** Haltung „sitzt“ im `#stelle`-Tag und die erlaubten Blicke danach. */
+const SITZT = "sitzt";
+const BLICKE: readonly Blick[] = ["oben", "unten", "links", "rechts"];
 
 /** Liest „3,21“ als Feld, sonst null. */
 function feldAus(text: string): Feld | null {
@@ -92,13 +100,15 @@ export function wegauftraege(wert: string | undefined): Wegauftrag[] {
   });
 }
 
-/** Der Auftrag eines `#stelle`-Werts („held>13,8>liegt“), oder null. */
+/** Der Auftrag eines `#stelle`-Werts („held>13,8>liegt“, „lily>4,6>sitzt:links“), oder null. */
 export function stellauftrag(wert: string | undefined): Stellauftrag | null {
   if (!wert) return null;
   const [wer, ziel, haltung] = wert.split(PFEIL).map((s) => s.trim());
   const feld = feldAus(ziel ?? "");
   if (!wer || !feld) return null;
-  return { wer, feld, liegt: haltung === "liegt" };
+  const [art, blick] = (haltung ?? "").split(":");
+  if (art !== SITZT) return { wer, feld, liegt: haltung === "liegt" };
+  return { wer, feld, liegt: false, sitzt: BLICKE.find((b) => b === blick) ?? "unten" };
 }
 
 /**

@@ -119,3 +119,15 @@ export function verschiebeFigurbild(
   if (sitz.dx !== 0 || sitz.dy !== 0) sprite.setData(SITZVERSATZ, sitz);
   legeFigurkoerper(sprite); // Fußstreifen oder Kachel, Sitzende bis zu den Füßen im Bild
 }
+
+/**
+ * Die Figur steht vom Sitz auf (`#stelle … >sitzt` im Gespräch, stellschicht.ts): Vordergrund des
+ * Möbels weg, Merker „sitzt“ und Sitzversatz weg. Den Ursprung auf den Füßen setzt danach
+ * stelleAufKachel (figurbilder.ts). Wer nicht saß, bleibt unverändert.
+ */
+export function stehtVomSitzAuf(sprite: Phaser.GameObjects.Sprite): void {
+  if (sprite.getData(SITZT) !== true) return;
+  zerstoere(sprite.getData(VORDERGRUND));
+  sprite.setData(VORDERGRUND, undefined);
+  sprite.setData(SITZT, false).setData(SITZVERSATZ, undefined);
+}

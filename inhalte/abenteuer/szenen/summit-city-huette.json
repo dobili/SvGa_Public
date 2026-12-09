@@ -210,6 +210,11 @@
   ],
   "figuren": [
     {
+      "name": "mutterHuette",
+      "feld": [6, 6],
+      "sitzt": "rechts"
+    },
+    {
       "name": "ward",
       "feld": [10, 6],
       "sitzt": "links"

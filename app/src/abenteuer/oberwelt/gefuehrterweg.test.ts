@@ -50,6 +50,18 @@ describe("Tags", () => {
     expect(stellauftrag("held>13,8")?.liegt).toBe(false);
     expect(stellauftrag("held>bett")).toBeNull();
   });
+
+  it("lesen #stelle sitzend mit Blick (Spieltest S5, Akt 4)", () => {
+    expect(stellauftrag("lily>6,4>sitzt:links")).toEqual({
+      wer: "lily",
+      feld: { x: 6, y: 4 },
+      liegt: false,
+      sitzt: "links",
+    });
+    expect(stellauftrag("held>6,4>sitzt")?.sitzt).toBe("unten");
+    expect(stellauftrag("held>6,4>sitzt:quer")?.sitzt).toBe("unten");
+    expect(stellauftrag("held>6,4>steht")?.sitzt).toBeUndefined();
+  });
 });
 
 describe("Weg", () => {

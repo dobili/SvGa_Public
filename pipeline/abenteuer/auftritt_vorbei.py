@@ -43,7 +43,9 @@ AUFTRITT = re.compile(
     r"läuft vorbei|lauf(?:en|t) .{0,40}entgegen|komm(?:t|en) .{0,40}entgegen|kommt .{0,30}gerannt|"
     r"kommt .{0,30}entlanggelaufen|kommt gelaufen|kommt angerannt"
 )
-STELLE = re.compile(r"#stelle:([^>\s]+)>")
+# Hinsetzen (`#stelle:wer>x,y>sitzt`, stellschicht.ts, Spieltest S5 9.12.2026) zählt nicht als Beamen:
+# Die Figur geht vorher mit `#gehe` neben den Sitz und setzt sich dann auf ihn.
+STELLE = re.compile(r"#stelle:([^>\s]+)>(?![^\s#]*>sitzt)")
 # Wendungen, die einen Abgang erzählen (Erzählzeilen, Prüfung 8).
 ABGANG = re.compile(
     r"geht nach (?:oben|unten|draußen|hinten|Hause)|gehen nach Hause|geht hinaus|gehen hinaus|"

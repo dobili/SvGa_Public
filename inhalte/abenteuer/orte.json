@@ -5566,7 +5566,7 @@
           "name": "mutter",
           "wenn": "endeAkt3Gesehen und nicht abschiedGesehen",
           "wenn_karte": {
-            "summitCity.huette": "victorSeiteGegeben",
+            "summitCity.huette": "nicht endeAkt3Gesehen",
             "summitCity.bergstation": "nicht victorKriseGesehen oder wardLaurieGesagt"
           }
         }
@@ -5684,6 +5684,17 @@
           "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
         },
         {
+          "kennung": "summitCity.mutterHuette",
+          "name": "figur.mutter.name",
+          "sprite": "figuren/mutter.png",
+          "dialog": "summit-city-huette.mutter_huette",
+          "wenn": "victorSeiteGegeben und nicht abschiedSummitGesehen",
+          "auftritt": {
+            "wartet": "nicht wardLaurieGesagt",
+            "von": "huetteAusgang"
+          }
+        },
+        {
           "kennung": "summitCity.victorHuette",
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
@@ -5706,7 +5717,8 @@
           "kennung": "summitCity.botDoktorFalk",
           "name": "figur.botDoktorFalk.name",
           "sprite": "figuren/bot-doktor-falk.png",
-          "dialog": "herausforderer-8.bot_doktor_falk"
+          "dialog": "herausforderer-8.bot_doktor_falk",
+          "wenn": "nicht victorKriseGesehen oder wardLaurieGesagt"
         },
         {
           "kennung": "summitCity.botGmNovak",

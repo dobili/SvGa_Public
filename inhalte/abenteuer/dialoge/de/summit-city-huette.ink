@@ -202,17 +202,19 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
     Das Feuer brennt noch eine Weile. #sprecher:ward #stimmung:neutral
     -> END
 
-// Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf. Sie begleitet {held} erst
-// mit Victors Seite in die Hütte (orte.json, summitCity, wenn_karte); vorher „Mama bleibt unten“.
+// Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf, am Morgen nach Victors
+// Seite (orte.json summitCity.mutterHuette); als Begleiterin geht sie nie mit in die Hütte.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
+// Spieltest S5 (9.12.2026): Mama kam am Vorabend schon mit herein. Jetzt kommt sie am Morgen den
+// Pfad herauf und durch die Tür (orte.json summitCity.mutterHuette, auftritt.wartet).
+Am Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #gehe:mutterHuette>held
 {rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler
-Mama ist mit dir hier oben, zum ersten Mal. #sprecher:erzaehler
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
-Du warst die Beste in dem Jahr. Ich hätte es dir sagen sollen. #sprecher:ward #stimmung:nachdenklich #pause:2
-Mama sagt nichts. Sie setzt sich und steckt die Hände in die Ärmel, und ihre Augen glänzen. #sprecher:erzaehler
+Du warst die Beste in dem Jahr. Ich hätte es dir sagen sollen. #sprecher:ward #stimmung:nachdenklich #pause:2 #gehe:mutterHuette>6,7
+Mama sagt nichts. Sie setzt sich in den zweiten Ohrensessel und steckt die Hände in die Ärmel, und ihre Augen glänzen. #sprecher:erzaehler #stelle:mutterHuette>6,6>sitzt:rechts
 * [Zum Brett gehen]
 - Die Nadel liegt auf dem Kaminsims. Ein kleiner Berggipfel aus Metall, schlicht, ohne alles. #sprecher:erzaehler
 -> ward_clubkampf
@@ -415,10 +417,10 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 ~ victorKriseGesehen = true
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
+Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
-Du stehst am Clubtisch. {rivale} steht neben dir und legt nichts auf den Tisch. #sprecher:erzaehler
+{rivale} setzt sich Ward gegenüber in den Ohrensessel und legt nichts auf den Tisch. Du siehst vom Clubtisch aus zu. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
 * [Zusehen]
@@ -434,8 +436,8 @@ Nach siebzig Zügen hat {rv_er} verloren. Ein gewonnenes Endspiel, mit einem Bau
 - {rv_Er} wirft etwas Graues, Flaches auf den Tisch. Es schlittert über das Brett und stößt die Könige um. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 Es hat gesagt, plus zwei Komma eins. Die ganze Zeit. #sprecher:victor #stimmung:muede
 Ich hab doch gemacht, was es gesagt hat. #sprecher:victor #stimmung:muede
-{rv_Er} steht auf. Der Stuhl bleibt stehen. #sprecher:erzaehler
-{rv_Er} ist zu gut erzogen, um einen Stuhl umzuwerfen. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
+{rv_Er} steht auf. Der Sessel bleibt stehen. #sprecher:erzaehler
+{rv_Er} ist zu gut erzogen, um einen Sessel umzuwerfen. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Draußen ruft der Mann im grauen Anzug, dann rennende Schritte auf dem Pfad. Aufwärts, nicht hinunter. #sprecher:erzaehler #pause:2
 Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #pause
 {rv_Er} spielt, als wäre {rv_er} nicht da. #sprecher:ward #stimmung:nachdenklich
@@ -662,4 +664,9 @@ Steinitz hätte auch nicht jeden Zug gefunden. Nicht beim ersten Mal. #sprecher:
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sitzt auf der Parkbank, ein Taschenschach auf den Knien, und spielt eine Stellung zu Ende. #sprecher:erzaehler
 Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher:ward #stimmung:nachdenklich
+-> END
+
+// Mama in der Hütte nach dem Gespräch mit Ward (orte.json summitCity.mutterHuette, Spieltest S5).
+=== mutter_huette ===
+{~Geh nur. Ich sitze hier gut.|Sie hat sich kein bisschen verändert. Ich schon.|Der Tee ist stark genug, um damit Türme zu tauschen.} #sprecher:mutter #stimmung:laechelt
 -> END

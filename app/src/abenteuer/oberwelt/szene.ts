@@ -1,6 +1,5 @@
 /**
  * Die Phaser-Szene der Oberwelt: eine Tiled-Karte, der Held, Kollision, Auslöser.
- *
  * Rolle im Gesamtbild: Phaser zeichnet nur Karte und Figuren (Entscheidung C4); alles andere ist
  * React (oberwelt/Oberwelt.tsx). Die Schnittstelle nach oben ist der `Melder` (Held steht auf
  * einem Auslöser, Held hat ihn verlassen, Position beim Verlassen); nach unten `setzeSteuerung`
@@ -44,7 +43,7 @@ import { stelleFigurenAuf } from "./figurenaufstellung";
 import { richteDurchblickEin } from "./durchblickschicht";
 import { richteGefolgeEin } from "./gefolgeschicht";
 import { sitzmoebelAus } from "./sitzplatz";
-import { LIEGT } from "./sitzrichtung";
+import { heldRuht } from "./stellschicht";
 import { moebelbildMerker, sichtbarImSprite, sichtbarMesser } from "./sitzumriss";
 import { erscheineAlsGeist } from "./geisterscheinung";
 import type { Fuehrungszugang, Heldfuehrung } from "./fuehrungsschicht";
@@ -296,6 +295,7 @@ export class Oberweltszene extends Phaser.Scene {
       ausloeser: this.ausloeser,
       uebergaenge: this.daten.uebergaenge ?? [],
       moebel: this.daten.moebel ?? [],
+      sitze: sitzmoebelAus(this.daten.moebel ?? [], KACHEL, sichtbarMesser(this)), // `>sitzt`
       setzeFuehrung: (f: Heldfuehrung | null) => (this.fuehrung = f),
       blicke: (b: Richtung) => ((this.blick = b), this.zeigeHeld(null)),
     };
@@ -324,7 +324,7 @@ export class Oberweltszene extends Phaser.Scene {
       else bewegeHeld(this.held, zug.richtung, tempo, delta, KACHEL, zelle, stand.punkt);
     }
     const umriss = sichtbarImSprite(this.held); // liegend: Führung, sonst sichtbarer Held
-    if (!this.held.getData(LIEGT)) setzeHeldtiefe(this.held, this.tiefen, KACHEL, umriss);
+    if (!heldRuht(this.held)) setzeHeldtiefe(this.held, this.tiefen, KACHEL, umriss);
     this.kamerafuehrung?.schritt(delta, zug?.blick ?? null, { x: this.held.x, y: this.held.y });
     this.toenungsschicht?.folge(this.held.x, this.held.y);
     // Während eines geführten Wegs löst der Held nichts aus (keine Tür, kein Gespräch).
@@ -347,7 +347,7 @@ export class Oberweltszene extends Phaser.Scene {
    */
   private zeigeHeld(zug: Steuereingabe | null): void {
     const held = this.held;
-    if (!held || held.getData(LIEGT)) return; // liegend: Liegebild (fuehrungsschicht.ts)
+    if (!held || heldRuht(held)) return; // liegend oder sitzend: eigenes Bild (stellschicht.ts)
     if (!this.daten.heldfigur) {
       if (zug) held.setFrame(BILD_JE_RICHTUNG[zug.blick]);
       return;

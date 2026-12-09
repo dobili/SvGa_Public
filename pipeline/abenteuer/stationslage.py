@@ -232,7 +232,9 @@ class Karte:
     def sitzend(self, st: Station) -> list[tuple[str, str]]:
         """Sitzende: Lage auf dem Möbel und Tiefe gegen die anderen Bilder."""
         sitz = finde_sitz(self.sitze, st.feld)
-        if sitz is None and st.fassung:  # Szene ohne Möbel: am Boden (BODENSITZ, Lily am Bordstein)
+        # Szene oder Ink ohne Möbel: am Boden (BODENSITZ, Lily am Bordstein; `#stelle … >sitzt` setzt
+        # ohne Sitzmöbel auf den Boden, stellschicht.ts, Ambrose auf der Gehsteigkante 9.12.2026).
+        if sitz is None and (st.fassung or st.quelle.startswith("ink ")):
             return self.stehend(st)
         if sitz is None:
             return [("kein_sitz", "sitzt, aber kein Sitzmöbel auf dem Feld")]

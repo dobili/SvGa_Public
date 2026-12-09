@@ -151,7 +151,7 @@ Er hat jeden Springerzug laut mitgezählt. Eins, zwei, und eins. #sprecher:ambro
 Ich habe ihn ganz vergessen. #sprecher:ambrose #stimmung:lachtOhneSpott
 Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 * [Nicken]
-- Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4
+- Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>grab
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 Ein Überlandbus hält am Ende der Hauptstraße, wo seit hundert Jahren nichts gehalten hat. #sprecher:erzaehler #klang:bus
@@ -183,11 +183,11 @@ Ein Überlandbus hält am Ende der Hauptstraße, wo seit hundert Jahren nichts g
 Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt auf den Stufen eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 Glitzer ist für alles, was man nicht vergessen will. Das ist die Regel. #sprecher:juno #stimmung:froh
 Ich hab sie gemacht. #sprecher:juno #stimmung:froh
-Draußen liegt Mondlicht auf den Brettern. Die Stadt kommt dir nicht mehr leer vor. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck
+Draußen liegt Mondlicht auf den Brettern. Die Stadt kommt dir nicht mehr leer vor. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei
 Sie kommt dir vor wie etwas, das fertig ist. #sprecher:erzaehler
 Ambrose wartet am Ende des Gehsteigs, wo die Bretter aufhören. #sprecher:erzaehler #geist:ambrose
 Setz dich. #sprecher:ambrose #stimmung:nachdenklich
-Du setzt dich auf die Kante. Der Staub ist noch warm vom Tag. #sprecher:erzaehler
+Du setzt dich auf die Kante. Der Staub ist noch warm vom Tag. #sprecher:erzaehler #stelle:held>47,20>sitzt:unten
 Ich muss dir etwas sagen. Ich glaube, du weißt es schon. #sprecher:ambrose #stimmung:still
 {esIstStillGesagt:
     Im Wald habe ich dir erzählt, dass es still geworden ist. Seit heute Mittag ist es mehr als das. #sprecher:ambrose #stimmung:nachdenklich
@@ -199,7 +199,7 @@ Er betrachtet seine Hand. Sie ist durchsichtiger als sonst. #sprecher:erzaehler
 Ich könnte, glaube ich, ein paar Schritte weiter vom Brett weggehen als bisher. Ich habe es nicht versucht. #sprecher:ambrose #stimmung:nachdenklich
 * [„Warum nicht?“]
 - Weil ich nicht weiß, ob ich dann zurückkäme. Und es gibt noch etwas, das ich sehen will. #sprecher:ambrose #stimmung:nachdenklich
-Er setzt sich neben dich, die Füße im Staub. Das vierte Mal. #sprecher:erzaehler
+Er setzt sich neben dich, die Füße im Staub. Das vierte Mal. #sprecher:erzaehler #stelle:ambrose>46,20>sitzt:unten
 Du hast mitgezählt. #sprecher:erzaehler
 Noch eine Partie. Deine. #sprecher:ambrose #stimmung:friedlich
 Gegen ihn. In der großen Halle, vor allen Leuten. #sprecher:ambrose #stimmung:friedlich

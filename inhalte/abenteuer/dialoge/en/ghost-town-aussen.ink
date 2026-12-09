@@ -151,7 +151,7 @@ He counted every knight move out loud. One, two, and one. #sprecher:ambrose #sti
 I had forgotten him completely. #sprecher:ambrose #stimmung:lachtOhneSpott
 Is he here? Is that his? #sprecher:juno #stimmung:ueberrascht
 * [Nod]
-- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4
+- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>grab
 Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 A long-distance bus stops at the end of main street, where nothing has stopped for a hundred years. #sprecher:erzaehler #klang:bus
@@ -183,11 +183,11 @@ A long-distance bus stops at the end of main street, where nothing has stopped f
 It smells of beans from the saloon; Mr. Pruitt is cooking. On the steps, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 Glitter is for everything you don't want to forget. That's the rule. #sprecher:juno #stimmung:froh
 I made it. #sprecher:juno #stimmung:froh
-Outside, moonlight lies on the boards. The town doesn't seem empty to you anymore. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck
+Outside, moonlight lies on the boards. The town doesn't seem empty to you anymore. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei
 It seems like something that is finished. #sprecher:erzaehler
 Ambrose is waiting at the end of the boardwalk, where the planks stop. #sprecher:erzaehler #geist:ambrose
 Sit down. #sprecher:ambrose #stimmung:nachdenklich
-You sit down on the edge. The dust is still warm from the day. #sprecher:erzaehler
+You sit down on the edge. The dust is still warm from the day. #sprecher:erzaehler #stelle:held>47,20>sitzt:unten
 I have to tell you something. I think you already know. #sprecher:ambrose #stimmung:still
 {esIstStillGesagt:
     In the forest I told you it had grown quiet. Since noon today it's more than that. #sprecher:ambrose #stimmung:nachdenklich
@@ -199,7 +199,7 @@ He studies his hand. It's more transparent than usual. #sprecher:erzaehler
 I think I could walk a few steps farther from the board than before. I haven't tried. #sprecher:ambrose #stimmung:nachdenklich
 * [“Why not?”]
 - Because I don't know whether I would come back. And there's one more thing I want to see. #sprecher:ambrose #stimmung:nachdenklich
-He sits down beside you, his feet in the dust. The fourth time. #sprecher:erzaehler
+He sits down beside you, his feet in the dust. The fourth time. #sprecher:erzaehler #stelle:ambrose>46,20>sitzt:unten
 You've been counting. #sprecher:erzaehler
 One more game. Yours. #sprecher:ambrose #stimmung:friedlich
 Against Hale's heir. In the great hall, in front of everyone. #sprecher:ambrose #stimmung:friedlich

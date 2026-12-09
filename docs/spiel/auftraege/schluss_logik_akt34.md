@@ -155,6 +155,15 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Regen am Samstag: Die zweite Ankunft in Riverton erzählt den Regen („Es nieselt, wie fast immer hier“, bei Schnee „Es schneit“).
 - Bühne in der Capital-Arena-Halle: nicht gelöst. Tisch und Stühle füllen das ganze Deck (Spalten 13 bis 16), die Treppe liegt unter dem Tisch; im Kachelraster bleibt kein freies Feld zwischen Treppe und Stühlen. Versuche (Treppe auf eine volle Kachel verbreitert, Versatz der Bühne) ließen 10 Wege hängen. Vorschlag für S3: Tisch und Stühle so stellen, dass über der Treppe ein freies Deckfeld bleibt (etwa Tisch eine Kachel nach links, Stühle an die Enden), oder eine breitere Bühne. Bis dahin bleibt der Szenen-Override `kollision: false`.
 
+## Strenge Prüfung Akt 4 (S5, 9.12.2026)
+
+- Begleiter mit `#gehe`/`#stelle` (begleiterweg.ts): Juno, Mama und Ambrose als Geist gehen ihren Weg und bleiben bis zum Gesprächsende stehen; `#gehe:ambrose>zurueck` tritt einen Schritt vom Helden weg. Eingetragen: Juno legt die Blume auf den Stein, Juno und Mama gehen nachts in den Saloon, Ambrose tritt zum Abschied zurück.
+- Sitzen im Gespräch (stellschicht.ts): `#stelle:wer>x,y>sitzt[:richtung]` auf das Sitzmöbel des Felds, ohne Möbel am Boden; Held ohne Körper, steht am Gesprächsende auf. Eingetragen: Held und Ambrose auf der Gehsteigkante (Ghost Town), {rivale} im Ohrensessel bei der Partie gegen Ward, Mama im zweiten Ohrensessel.
+- Begleiter nie auf einem Feld (gefolgeschicht.ts): Ist das Feld schon vergeben, nimmt der zweite das nächste freie beim Helden.
+- Wards Hütte: Mama kommt am Morgen durch die Tür (Figur summitCity.mutterHuette mit Auftritt); als Begleiterin geht sie nicht mehr mit hinein.
+- Bergstation: neue Tönung `abendrot` bei „alles wird rot“; Dr. Falk ist fort, solange {rivale} oben allein sein will (`wenn` am Herausforderer erlaubt).
+- Prüfwerkzeuge: stationslage (Ink-Sitzen ohne Möbel = Boden), auftritt (Hinsetzen ist kein Beamen), textgegenstand (Zeile setzt die Figur selbst), feldbelegung (Sessel nie zugleich, mit Grund).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

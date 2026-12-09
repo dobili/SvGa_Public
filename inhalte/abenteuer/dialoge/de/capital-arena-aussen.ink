@@ -233,7 +233,7 @@ Die Sonne steht tief. Er ist jetzt so durchsichtig, dass du nicht mehr sicher bi
 - Das hoffe ich doch. Ich war lange genug eine Fußnote. #sprecher:ambrose #stimmung:laechelt
 Ich möchte wenigstens einem Menschen fehlen. #sprecher:ambrose #stimmung:laechelt
 Und ich dich. Wo immer man das tut, wohin ich gehe. #sprecher:ambrose #stimmung:nachdenklich
-Er tritt einen Schritt zurück und macht eine kleine, steife Verbeugung. Wie am ersten Tag. #sprecher:erzaehler
+Er tritt einen Schritt zurück und macht eine kleine, steife Verbeugung. Wie am ersten Tag. #sprecher:erzaehler #gehe:ambrose>zurueck
 Ambrose Whitlock, zu Diensten. Es war mir eine Ehre, {held}. #sprecher:ambrose #stimmung:laechelt
 * [„Später?“]
 - Er sieht dich an. #sprecher:erzaehler #musik:aus #pause:2

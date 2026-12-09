@@ -205,13 +205,13 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 // Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
+In the morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #gehe:mutterHuette>held
 {rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler
-Mom is up here with you, for the first time. #sprecher:erzaehler
 She and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
-You were the best that year. I should have told you. #sprecher:ward #stimmung:nachdenklich #pause:2
-Mom says nothing. She sits down and tucks her hands into her sleeves, and her eyes are shining. #sprecher:erzaehler
+You were the best that year. I should have told you. #sprecher:ward #stimmung:nachdenklich #pause:2 #gehe:mutterHuette>6,7
+Mom says nothing. She sits down in the other wing chair and tucks her hands into her sleeves, and her eyes are shining. #sprecher:erzaehler #stelle:mutterHuette>6,6>sitzt:rechts
 * [Go to the board]
 - The pin lies on the mantelpiece. A small mountain peak in metal, plain, nothing more. #sprecher:erzaehler
 -> ward_clubkampf
@@ -412,10 +412,10 @@ Ward doesn't know where it came from. #sprecher:erzaehler
 ~ victorKriseGesehen = true
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
+On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
 Ward won't let him into the hut. #sprecher:erzaehler
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
-You stand at the club table. {rivale} stands beside you and puts nothing on the table. #sprecher:erzaehler
+{rivale} sits down across from Ward in the wing chair and puts nothing on the table. You watch from the club table. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
 {rivale}'s right hand stays in the jacket pocket. #sprecher:erzaehler
 After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen showed it to you: the bridge. #sprecher:erzaehler
 * [Watch]
@@ -431,8 +431,8 @@ A phone rings. The screen says “Dad”. #sprecher:erzaehler #klang:telefon
 - {rivale} throws something gray and flat onto the table. It skids across the board and knocks over the kings. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 It said plus two point one. The whole time. #sprecher:victor #stimmung:muede
 I did what it told me. #sprecher:victor #stimmung:muede
-{rivale} stands up. The chair stays upright. #sprecher:erzaehler
-{rivale} is too well brought up to knock over a chair. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
+{rivale} stands up. The wing chair stays where it is. #sprecher:erzaehler
+{rivale} is too well brought up to knock a chair over. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Outside, the man in the gray suit calls out, then running footsteps on the path. Uphill, not down. #sprecher:erzaehler #pause:2
 Ward picks up the black king and sets it back in place. #sprecher:erzaehler #pause
 {rivale} plays as if not even there. #sprecher:ward #stimmung:nachdenklich
@@ -659,4 +659,8 @@ Steinitz wouldn't have found every move either. Not the first time. #sprecher:wa
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
 The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich
+-> END
+
+=== mutter_huette ===
+{~Go on. I'm fine sitting here.|She hasn't changed one bit. I have.|This tea is strong enough to trade rooks with.} #sprecher:mutter #stimmung:laechelt
 -> END

@@ -11,6 +11,7 @@
  * Abhängigkeiten: Phaser.
  */
 import Phaser from "phaser";
+import { stehtVomSitzAuf } from "./figurensitz";
 import { SCHRAEGEN, type Achtrichtung } from "./achtrichtung";
 import {
   diagonalbeginnDerAdresse,
@@ -221,6 +222,7 @@ export function fussUrsprungY(sprite: Phaser.GameObjects.Sprite, kachel: number)
  * zwei Pixel über dem Rand).
  */
 export function stelleAufKachel(sprite: Phaser.Physics.Arcade.Sprite, kachel: number): void {
+  stehtVomSitzAuf(sprite); // saß sie (`#stelle … >sitzt`), steht sie jetzt auf (figurensitz.ts)
   sprite.setOrigin(0.5, fussUrsprungY(sprite, kachel));
   // Körpermaße im Rahmen des Bildes: Phaser multipliziert sie mit dem Maßstab der Figur, damit der
   // Körper in der Welt wieder genau der Fußstreifen ist (Unterkante auf der Fußlinie).

@@ -47,6 +47,7 @@ import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { tiefeIn } from "./stehtiefe";
 import { punktAuf, type Begehbar } from "./standlage";
 import { vorlaufziel } from "./vorlauf";
+import { GEHALTEN } from "./begleiterweg";
 import { gehtGerade, reservierteFelder, vorlaufVon } from "./wegregister";
 
 /** Ein Punkt in Kartenpixeln. */
@@ -302,7 +303,11 @@ function folgefelder(
     const aktuell = fusskachel(g.sprite, z.kachel);
     // Steht der Held, nicht direkt über oder unter jemandem (gefolgeplatz.ts, andere).
     const andere = ruhig ? besetzt : undefined;
-    const feld = folgeziel({ ziel, held, blick, aktuell, andere }, frei, stand);
+    const gewaehlt = folgeziel({ ziel, held, blick, aktuell, andere }, frei, stand);
+    // Nie zwei Begleiter auf einem Feld (Spieltest S5, Akt 4: Juno und Mama auf 42,14): Ist das
+    // Feld schon vergeben, das nächste freie beim Helden.
+    const vergeben = besetzt(gewaehlt.x, gewaehlt.y);
+    const feld = (vergeben && freiesFeldBeim(held, blick, frei, stand)) || gewaehlt;
     belegt.add(`${feld.x},${feld.y}`);
     return feld;
   });
@@ -344,6 +349,7 @@ export function richteGefolgeEin(
     const felder = folgefelder(z, spur, glieder, blick(), ruhig);
     const vorlauf = vorlaufVon(z.szene); // geführter Weg des Helden (vorlauf.ts)
     glieder.forEach((g, i) => {
+      if (g.sprite.getData(GEHALTEN) === true) return; // vom Dialog hingestellt (begleiterweg.ts)
       const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;
       const ziel = voraus ? { punkt: voraus } : (felder[i] ?? spur.ziel(FOLGEABSTAND + i));
       const tempo = gehe(g, ziel, z, delta);

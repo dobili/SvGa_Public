@@ -24,9 +24,6 @@ import { laufname, rennname, standbild, stelleAufKachel } from "./figurbilder";
 import { pruefeRuecken } from "./figurkoerper";
 import type { Ausloeser } from "./ausloeserebene";
 import type { Moebel } from "./moebel";
-import { LIEGT } from "./sitzrichtung";
-import { legeHin, MITTE } from "./liegen";
-import { nimmDeckeWeg } from "./vordergrund";
 import { GEFUEHRT, GRUNDBILD } from "./zuwendungsschicht";
 import { gehtHinaus, istAusgang, rueckeAusloeser, trittHervor } from "./auftrittsbild";
 import {
@@ -38,7 +35,6 @@ import {
   wegZu,
   type Blick,
   type Feld,
-  type Stellauftrag,
   type Wegauftrag,
 } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
@@ -53,10 +49,13 @@ import {
   setzeVorlauf,
   starteBahn,
 } from "./wegregister";
-import { mitSchritt, punktAuf, stelleAuf, type Begehbar, type Zellfrei } from "./standlage";
+import { mitSchritt, punktAuf, type Begehbar, type Zellfrei } from "./standlage";
 import { tiefeIn } from "./stehtiefe";
+import { fuehreBegleiter } from "./begleiterweg";
+import { aufstehen, heldRuht } from "./stellschicht";
+import type { Sitzmoebel } from "./sitzplatz";
 import { sichtbarZuerst } from "./durchblick";
-import { seitlichGestuft, stellfeld } from "./feldfrei";
+import { seitlichGestuft } from "./feldfrei";
 import { feldVerdeckt } from "./durchblickschicht";
 import type { Tiefenmoebel } from "./heldtiefe";
 export type { Heldfuehrung } from "./heldfuehrung";
@@ -106,23 +105,22 @@ export interface Fuehrungszugang {
    * Wegsuche nimmt die Kacheln der eingeschalteten beim Planen und Neuplanen als besetzt.
    */
   readonly statisten?: () => readonly Phaser.GameObjects.Rectangle[];
+  /** Sitzmöbel der Karte (sitzplatz.ts) für `#stelle … >sitzt` (stellschicht.ts). */
+  readonly sitze?: readonly Sitzmoebel[];
   readonly setzeFuehrung: (f: Heldfuehrung | null) => void;
   readonly blicke: (b: Blick) => void;
 }
 
-/** Kachel eines Sprites: die unter seinem Fußkörper (heldkoerper.ts, dicht unter einer Bank). */
-function kachelVon(sprite: Phaser.GameObjects.Sprite, kachel: number): Feld {
-  return fusskachel(sprite, kachel);
-}
+const kachelVon = fusskachel; // Kachel unter dem Fußkörper (heldkoerper.ts, dicht unter einer Bank)
 
 /** Eine Figur der Karte (Sprite mit Namen) oder, mit dem Namen „held“, der Held. */
-function figurNamens(z: Fuehrungszugang, name: string): Phaser.Physics.Arcade.Sprite | null {
+export function figurNamens(z: Fuehrungszugang, name: string): Phaser.Physics.Arcade.Sprite | null {
   const figur = name === "held" ? z.held : z.szene.children.getByName(name);
   return figur instanceof Phaser.Physics.Arcade.Sprite ? figur : null;
 }
 
 /** Wohin ein Weg führt: Endfelder und das Feld, auf das die Figur am Ende schaut. */
-function ziele(
+export function ziele(
   z: Fuehrungszugang,
   auftrag: Wegauftrag,
   frei: (x: number, y: number) => boolean,
@@ -182,7 +180,7 @@ export function freiFuer(
  */
 export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): Promise<void> {
   const wer = figurNamens(z, auftrag.wer);
-  if (!wer) return Promise.resolve();
+  if (!wer) return fuehreBegleiter(z, auftrag); // Juno, Mama, Ambrose (begleiterweg.ts)
   // Wartet sie am Übergang (auftrittsbild.ts), tritt sie jetzt hervor und geht herein.
   if (wer !== z.held) trittHervor(z, wer);
   const frei = freiFuer(z, wer);
@@ -258,7 +256,7 @@ function fuehreHeld(
   blick: Blick | null,
 ): Promise<void> {
   // Wer im Bett lag (`#stelle … >liegt`), steht auf und bekommt seinen Körper zurück.
-  if (z.held.getData(LIEGT)) aufstehen(z);
+  if (heldRuht(z.held)) aufstehen(z);
   const neuPlanen = () => {
     const frei = freiFuer(z, z.held);
     const neu = wegZu(kachelVon(z.held, z.kachel), ziele(z, auftrag, frei).felder, frei);
@@ -355,46 +353,4 @@ function steheStill(
   if (blick && z.szene.textures.exists(`figur:${name}`)) figur.setFrame(standbild(blick));
   figur.setDepth(tiefeIn(z, figur));
   pruefeRuecken(figur, z.frei, z.kachel); // Fußstreifen oder Kachel (figurkoerper.ts)
-}
-
-/** Der Held steht auf: Standbild, Ursprung auf den Füßen, Körper wieder an. */
-function aufstehen(z: Fuehrungszugang): void {
-  nimmDeckeWeg(z.held);
-  z.held.setData(LIEGT, false).setRotation(0);
-  stelleAufKachel(z.held, z.kachel);
-  z.blicke("unten");
-  if (z.held.body instanceof Phaser.Physics.Arcade.Body) z.held.body.enable = true;
-}
-
-/**
- * Versetzt eine Figur sofort (`#stelle`), liegend im Bett (legeHin: Liegebild oder gekippt). Ein
- * liegender Held hat keinen Körper, damit ihn das Bett nicht hinausschiebt; der nächste Weg stellt
- * ihn wieder auf.
- */
-export function stelle(z: Fuehrungszugang, auftrag: Stellauftrag): void {
-  const figur = figurNamens(z, auftrag.wer);
-  if (!figur) return;
-  // Stehend auf den Standpunkt eines freien Felds (Steg, feldfrei.ts), liegend auf die Mitte (Bett).
-  const stand = { feld: auftrag.feld, frei: z.weg ?? z.frei };
-  const ort = auftrag.liegt
-    ? { x: (auftrag.feld.x + MITTE) * z.kachel, y: (auftrag.feld.y + MITTE) * z.kachel }
-    : punktAuf(stand.frei, stellfeld(z.szene, z.held, z.kachel, figur, stand), z.kachel);
-  figur.setPosition(ort.x, ort.y);
-  if (auftrag.liegt) legeHin(z, figur, auftrag.feld);
-  else nimmDeckeWeg(figur.setDepth(tiefeIn(z, figur)));
-  if (figur.body instanceof Phaser.Physics.Arcade.Body) figur.body.enable = !auftrag.liegt;
-  pruefeRuecken(figur, z.frei, z.kachel); // Fußstreifen oder Kachel (figurkoerper.ts)
-}
-
-/**
- * Am Ende des Dialogs: Liegt der Held noch (`#stelle … >liegt`), steht er neben dem Bett auf, auf
- * einem freien Nachbarfeld, mit Körper. Sonst kehrte er liegend und ohne Kollision in die Welt
- * zurück.
- */
-export function stehAuf(z: Fuehrungszugang): void {
-  if (!z.held.getData(LIEGT)) return;
-  const hier = kachelVon(z.held, z.kachel);
-  const neben = endfelder(hier, true, z.weg ?? z.frei)[0] ?? hier;
-  stelleAuf(z.held, z.weg ?? z.frei, neben, z.kachel);
-  aufstehen(z);
 }

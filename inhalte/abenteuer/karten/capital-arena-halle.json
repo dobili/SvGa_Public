@@ -1928,8 +1928,8 @@
      "id": 6,
      "name": "banner",
      "type": "ausloeser",
-     "x": 192,
-     "y": 48,
+     "x": 256,
+     "y": 80,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2474,12 +2474,12 @@
     },
     {
      "id": 33,
-     "name": "ca7Buehne",
+     "name": "ca12BuehneTief",
      "type": "moebel",
      "x": 192,
      "y": 48,
      "width": 96,
-     "height": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -2491,7 +2491,7 @@
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },

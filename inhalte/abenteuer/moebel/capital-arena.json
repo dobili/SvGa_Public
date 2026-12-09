@@ -1,5 +1,80 @@
 {
   "moebel": {
+    "ca12BuehneTief": {
+      "quelle": "spiel/eigene/buehne_finale_tief.png",
+      "blickziel": true,
+      "breite": 96,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "buehne",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "ebene": "boden",
+      "maske": [
+        "#....#",
+        "#....#",
+        "#....#",
+        "##.###"
+      ],
+      "maske_fein": [
+        "........................",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "#......................#",
+        "########....############",
+        "########....############",
+        ".......#....#..........."
+      ],
+      "teilbereiche": [
+        {
+          "rechteck": [
+            0,
+            49,
+            32,
+            60
+          ],
+          "sortierlinie": 52
+        },
+        {
+          "rechteck": [
+            48,
+            49,
+            96,
+            60
+          ],
+          "sortierlinie": 52
+        },
+        {
+          "rechteck": [
+            28,
+            60,
+            32,
+            64
+          ],
+          "sortierlinie": 63
+        },
+        {
+          "rechteck": [
+            48,
+            60,
+            52,
+            64
+          ],
+          "sortierlinie": 63
+        }
+      ],
+      "tiefe_von_hand": "Wie ca7Buehne (Claude 7.12.2026), umgerechnet auf die tiefere Fassung (9.12.2026): Vorderwand links und rechts der Treppenöffnung (x 0–31 und 48–95) ab Pixel 49 mit Linie 52 (Oberkante der Sperre, unter jedem Fuß auf dem Deck), die Wangen unten an der Treppe (x 28–31 und 48–51, ab Pixel 60) mit Linie 63: Wer auf den Stufen steht, steht hinter ihnen; vom Deck aus berührt der Held sie nicht (heldtiefe.karten.test.ts).",
+      "beschreibung": "Finalbühne der Capital-Halle, eine Deckreihe tiefer als ca7Buehne und die Treppe 8 px weiter links (Öffnung genau über einer Kachel): vor Tisch und Stühlen bleibt eine Laufreihe frei, damit die Bühne sperren kann (Auftrag S2, 9.12.2026; Bild aus buehne_finale.png verlängert)"
+    },
     "caLeuchtturmSockel": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Lighthouse_Bottom_Door_Closed.png",
       "breite": 112,

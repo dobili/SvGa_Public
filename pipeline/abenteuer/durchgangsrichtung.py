@@ -50,7 +50,7 @@ def app_durchgang(feld: Feld, angabe: str | None, frei, gleiche: set[Feld]) -> l
 
 # Große Möbel mit Kollision, die kein Haus sind: Die Bühne in Riverton sperrt seit dem 8.12.2026
 # (Spieltest abends, Kollision der Bühne), die Bahnhofstür daneben führt aber in den Bahnhof.
-KEIN_GEBAEUDE = {"ca7Buehne"}
+KEIN_GEBAEUDE = {"ca7Buehne", "ca12BuehneTief"}
 
 
 def ist_gebaeude(stueck: dict) -> bool:

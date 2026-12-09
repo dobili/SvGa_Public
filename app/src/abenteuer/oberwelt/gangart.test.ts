@@ -1,6 +1,6 @@
 /** Tests der Gangart (gangart.ts): Ausschlag des Joysticks → gehen oder rennen. */
 import { afterEach, describe, expect, it } from "vitest";
-import { GEHEN_UNTER, Gangartsteuerung, RENNEN_AB, RENNFAKTOR, gangartZu } from "./gangart";
+import { GEHEN_UNTER, Gangartsteuerung, RENNEN_AB, gangartZu } from "./gangart";
 import { merkeJoystick, merkeJoystickRennen, vergissEingaben } from "./gehalteneeingabe";
 
 describe("gangartZu", () => {
@@ -47,16 +47,5 @@ describe("Gangartsteuerung", () => {
     merkeJoystick({ richtung: "oben", blick: "oben" });
     merkeJoystickRennen(true);
     expect(new Gangartsteuerung(true).rennt()).toBe(true);
-  });
-});
-
-describe("Fahrrad (Befund des Autors, 9.12.2026: draußen immer schnell, nie Gehen)", () => {
-  it("kleiner Ausschlag bleibt Gehen, großer bringt das Fahrradtempo", () => {
-    const g = new Gangartsteuerung(true);
-    g.setzeKreuz(false);
-    expect(g.faktor(2 / RENNFAKTOR)).toBe(1);
-    g.setzeKreuz(true);
-    expect(g.faktor(2 / RENNFAKTOR)).toBeCloseTo(2);
-    g.setzeKreuz(false);
   });
 });

@@ -76,7 +76,7 @@ export interface Szenendaten {
   readonly melder: Melder;
   /** Rennen erlaubt (draußen, nicht auf dem Fahrrad; gangart.ts). */
   readonly rennenErlaubt?: boolean;
-  readonly tempofaktor?: number; // Faktor auf das Renntempo (Fahrrad draußen: 2 / 1,8; sonst 1), nur bei großem Ausschlag
+  readonly tempofaktor?: number; // Faktor auf das Lauftempo (Fahrrad draußen: 2; sonst 1)
   /** Faktor auf die Größe der Figuren (Innenräume: INNEN_FIGURFAKTOR, weltmassstab.ts; sonst 1). */
   readonly figurfaktor?: number;
   /** Innenraum: Der Lampenschein endet an den Wänden (scheinmaske.ts, toenungsschicht.ts). */

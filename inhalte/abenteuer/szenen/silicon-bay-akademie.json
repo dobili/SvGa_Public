@@ -302,6 +302,12 @@
       "zu": "lin"
     },
     {
+      "moebel": "sb8StuhlVorn",
+      "feld": [20, 12],
+      "versatz": [0, 10],
+      "id": "linStuhl"
+    },
+    {
       "moebel": "buecherregal",
       "feld": [23, 12]
     },

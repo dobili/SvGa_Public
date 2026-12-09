@@ -26,8 +26,11 @@ export interface Feld {
 /** Blickrichtung wie in der Szene. */
 export type Blick = "oben" | "unten" | "links" | "rechts";
 
-/** Wohin: ein Feld oder ein Name (Figur oder Auslöser der Karte). */
-export type Wegziel = { readonly feld: Feld } | { readonly name: string };
+/**
+ * Wohin: ein Feld (mit dem Blick dort, etwa zur Figur, vor die sich der Held stellt) oder ein Name
+ * (Figur oder Auslöser der Karte).
+ */
+export type Wegziel = { readonly feld: Feld; readonly blick?: Blick } | { readonly name: string };
 
 /** Ein Weg aus einem `#gehe`-Tag. */
 export interface Wegauftrag {

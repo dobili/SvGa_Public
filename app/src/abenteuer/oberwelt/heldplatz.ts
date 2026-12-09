@@ -73,8 +73,10 @@ export async function stelleVorsGesicht(z: Fuehrungszugang, name: string): Promi
   const schritte = (ziel: { x: number; y: number }) => wegZu(hk, [ziel], frei)?.length ?? null;
   const ziel = gesichtsfeld(fk, richtung, hk, frei, schritte);
   if (!ziel) return false;
-  await fuehre(z, { wer: "held", ziel: { feld: ziel } });
-  const zurFigur = blickZu(ziel, fk);
+  // Der Blick zur Figur gehört zum Ziel: Baut sich die Welt mitten im Weg neu auf, sichert die
+  // Szene ihn mit (szene.ts, position; Oberflächentest abenteuer-portraet, 9.12.2026).
+  const zurFigur = blickZu(ziel, fk) ?? undefined;
+  await fuehre(z, { wer: "held", ziel: { feld: ziel, blick: zurFigur } });
   if (zurFigur) z.blicke(zurFigur);
   return true;
 }

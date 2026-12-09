@@ -52,7 +52,7 @@ test("Nochmal versuchen an 12. O-O-O??: Hinweis, Lösung, gefunden", async ({ pa
   );
   await expect(pfeile).toHaveCount(1);
   // Die Partie bleibt: dieselben Karten, 12. O-O-O?? steht weiter als Patzer da.
-  await expect(page.getByTestId("zeitleiste").locator("li[data-testid^='moment-']")).toHaveCount(6); // mit der Mittelspielkarte (Q15-1)
+  await expect(page.getByTestId("zeitleiste").locator("li[data-testid^='moment-']")).toHaveCount(7); // mit Mittelspielkarte (Q15-1) und „Partie entschieden“ (N3411)
   await expect(page.getByTestId("moment-fehler").filter({ hasText: "12. O-O-O??" })).toHaveCount(1);
   await bereich.getByRole("button", { name: "Schließen" }).click();
   await expect(bereich).toBeHidden();

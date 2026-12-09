@@ -436,3 +436,18 @@ Rennprobe mit Fahrrad: klein lauf@24 60 px/s, groß renn@120/132 112 bis 119 px/
 - Radprobe (tests/durchlauf/radprobe.spec.ts, Stand aktstand.cjs --akt 3, ironwood.aussen):
   langsam und schnell Fahrbilder für Heldin und Juno, zu Fuß Rennbilder, nach dem Neuladen
   abgestiegen, wieder aufgestiegen.
+
+## Funde S5, Spieltest 0.3.181 (9.12.2026)
+
+- (1) Begleiter auf einem Feld bei Ankunft vom Kartenrand: Im Spiel nicht nachgestellt (direkter
+  Start auf ghostTown.aussen 0,21 und capitalArena.aussen 0,40 und 37,36 stellt Juno und Mama auf
+  eigene Felder; der Weg über wegGhostCapital endet an Ambroses Turmspiel). Im Code fielen
+  `stelleNeben` (Feld des Helden) und `folgeziel`/die Vergabe je Bild (das besetzte Feld) zurück,
+  wenn in drei Schritten nichts frei war. Jetzt sucht `freiesFeldWeit` (regeln/gefolgeplatz.ts)
+  bis acht Schritte weit, bevor es den Notbehelf nimmt. Tests gefolgeplatz.test.ts.
+- (8) Ambrose als Geist: zuerst nur Kacheln ganz ohne Möbel (`z.frei`), die Standkarte eines Stegs
+  nur noch als Notbehelf (begleiterschicht.ts); nie das Feld direkt südlich vor dem Helden
+  (regeln/begleiter.ts). Test begleiter.test.ts.
+- (9) Nach dem Absteigen zeigte Juno beim Rennen etwa 40 % Gehbilder, bis ihr gleitendes Tempo die
+  Rennschwelle erreichte. Jetzt Rennbilder auch, solange der Held rennt (gefolgeschicht.ts,
+  heldRennt). Radprobe: zu Fuß rennend Juno nur noch Rennbilder.

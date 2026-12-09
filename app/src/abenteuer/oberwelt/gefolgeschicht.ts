@@ -27,7 +27,7 @@
 import Phaser from "phaser";
 import type { Blick, Kachelfeld } from "../regeln/begleiter";
 import { FOLGEABSTAND, Spur } from "../regeln/gefolge";
-import { folgeziel, freiesFeldBeim, verdecktHelden } from "../regeln/gefolgeplatz";
+import { folgeziel, freiesFeldWeit, verdecktHelden } from "../regeln/gefolgeplatz";
 import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { sektorZu, winkelVon } from "./joystick";
 import {
@@ -159,8 +159,7 @@ function stelleNeben(
   const stand = standVon(z);
   const frei = (x: number, y: number) => stand(x, y) && !besetzt.has(`${x},${y}`);
   // Stand er bis eben an seinem Platz auf dieser Karte, geht er von dort los (nie zwei zugleich).
-  const neben =
-    start && frei(start.x, start.y) ? start : (freiesFeldBeim(held, blick, frei, stand) ?? held);
+  const neben = start && frei(start.x, start.y) ? start : freiesFeldWeit(held, blick, frei, stand);
   // Auf einem Steg gleich auf der anderen Bahn (gefolgebahn.ts), sonst ginge sie erst hinüber und
   // stünde danach mit dem Rücken zum Bild.
   const feld = folgefeld(neben, held, stand, z.frei, (x, y) => besetzt.has(`${x},${y}`));
@@ -256,6 +255,11 @@ function bildrichtung(g: Glied): Achtrichtung {
   return g.blick;
 }
 
+/** Zeigt der Held gerade Rennbilder (szene.ts, zeigeHeld: Schlüssel mit „:renn:“)? */
+function heldRennt(held: Phaser.GameObjects.Sprite): boolean {
+  return held.anims.isPlaying && (held.anims.currentAnim?.key.includes(":renn:") ?? false);
+}
+
 /**
  * Bild eines Glieds: Laufanimation in Bewegung, sonst Standbild seines Blicks. Hat es im Gespräch
  * gesprochen (ZUM_HELDEN, zuwendungsschicht.ts), schaut es stehend den Helden an (Bündel 8).
@@ -271,8 +275,9 @@ function zeige(g: Glied, geht: boolean, z: Gefolgezugang, ruhig = false, rad?: R
   else if (zeigeBegleiterRad(g.sprite, g.name, rad?.index, fahrend, z.kachel)) {
     if (!geht) g.richtung = null;
   } else if (geht) {
-    // Mit Renntempo hinter dem rennenden Helden: Rennbilder (gefolgegang.ts, 9.12.2026).
-    const bild = g.gang.rennt ? rennname : laufname;
+    // Rennbilder, wenn er schnell ist oder der Held rennt (gefolgegang.ts, 9.12.2026; nach dem
+    // Absteigen zeigte Juno sonst gut ein Drittel Gehbilder, bis ihr Mittel die Schwelle erreichte).
+    const bild = g.gang.rennt || heldRennt(z.held) ? rennname : laufname;
     g.sprite.anims.play(bild(schluessel, bildrichtung(g)), true);
   } else {
     g.richtung = null;
@@ -320,7 +325,7 @@ function folgefelder(
     // Nie zwei Begleiter auf einem Feld (Spieltest S5, Akt 4: Juno und Mama auf 42,14): Ist das
     // Feld schon vergeben, das nächste freie beim Helden.
     const vergeben = besetzt(gewaehlt.x, gewaehlt.y);
-    const feld = (vergeben && freiesFeldBeim(held, blick, frei, stand)) || gewaehlt;
+    const feld = vergeben ? freiesFeldWeit(held, blick, frei, stand, gewaehlt) : gewaehlt;
     belegt.add(`${feld.x},${feld.y}`);
     return feld;
   });

@@ -85,7 +85,12 @@ export function zeigeBegleiter(z: Fuehrungszugang, name: string, blick: Blick): 
   // der Begleiter steht dort auf dem Standpunkt wie der Held, nicht in der Kachelmitte (Geländer).
   const stand = z.weg ?? z.frei;
   const andere = (x: number, y: number) => besetzt.has(`${x},${y}`);
-  const feld = begleiterfeld(held, blick, (x, y) => stand(x, y) && !andere(x, y), andere);
+  // Zuerst ganz freie Kacheln (ohne Möbel darin: Ambrose stand in der Topfpflanze, im Schuppen,
+  // in einer Brettfigur, Spieltest 0.3.181); nur wenn keine frei ist, der Standpunkt eines Stegs.
+  const ganz = (x: number, y: number) => z.frei(x, y) && !andere(x, y);
+  const feld =
+    begleiterfeld(held, blick, ganz, andere) ??
+    begleiterfeld(held, blick, (x, y) => stand(x, y) && !andere(x, y), andere);
   if (!feld) return false;
   const mitte = punktAuf(stand, feld, z.kachel);
   const richtung = begleiterblick(feld, held, blick);

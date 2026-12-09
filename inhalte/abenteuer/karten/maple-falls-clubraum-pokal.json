@@ -1403,8 +1403,8 @@
      "id": 13,
      "name": "prattClub",
      "type": "figur",
-     "x": 160,
-     "y": 192,
+     "x": 192,
+     "y": 208,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1413,7 +1413,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "oben"
+       "value": "links"
       }
      ]
     },

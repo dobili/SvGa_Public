@@ -51,8 +51,8 @@ GEPRUEFT = {
     ("capital-arena-aussen.ink", "Die breite Treppe vor der Arena. Am Abend wird hier gefeiert"): (
         "Ortsbeschreibung bei jedem Besuch; „am Abend“ ist eine Ankündigung, nicht die Zeit"
     ),
-    ("cedar-creek-aussen.ink", "{nachtImLesesaal: Am Morgen liegt Nebel"): (
-        "bedingter Satz im Steg-Alltag (bei jedem Besuch); setzte sonst immer den Morgen"
+    ("cedar-creek-aussen.ink", '{nachtImLesesaal and tageszeit == "morgen": Am Morgen liegt Nebel'): (
+        "bedingter Satz im Steg-Alltag, nur am Morgen (tageszeit); setzte sonst immer den Morgen"
     ),
     ("maple-falls-wohnzimmer.ink", "Draußen ist es dunkel geworden."): (
         "diner_abend folgt direkt auf diner_einladung, deren Weg ins Diner („Am Abend …“) die Uhr "

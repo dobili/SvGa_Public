@@ -52,7 +52,7 @@ VAR abschiedGesehen = false
     Das Schild „Bitte flüstern“ hängt schief. Vielleicht hat jemand zu laut gelacht. #sprecher:erzaehler
 - else:
     ~ angesehenSchildFluestern = true
-    Ein Schild am Tresen: „Bitte flüstern“. #sprecher:erzaehler
+    Neben dem Fenster hängt ein kleines Schild: „Bitte flüstern“. #sprecher:erzaehler
     {not abschiedGesehen:
         Flüstern. Das kann ich. #sprecher:ambrose #stimmung:laechelt
         Mich hörst ohnehin nur du. #sprecher:ambrose #stimmung:laechelt

@@ -52,7 +52,7 @@ VAR abschiedGesehen = false
     The “Please whisper” sign hangs crooked. Maybe someone laughed too loud. #sprecher:erzaehler
 - else:
     ~ angesehenSchildFluestern = true
-    A sign on the counter: “Please whisper”. #sprecher:erzaehler
+    A small sign hangs next to the window: “Please whisper”. #sprecher:erzaehler
     {not abschiedGesehen:
         Whispering. That I can do. #sprecher:ambrose #stimmung:laechelt
         You're the only one who can hear me anyway. #sprecher:ambrose #stimmung:laechelt

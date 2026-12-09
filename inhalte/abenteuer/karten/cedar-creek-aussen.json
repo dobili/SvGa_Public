@@ -9435,7 +9435,7 @@
      "id": 32,
      "name": "coachCedar",
      "type": "figur",
-     "x": 608,
+     "x": 624,
      "y": 464,
      "width": 16,
      "height": 16,
@@ -9453,7 +9453,7 @@
      "id": 33,
      "name": "samCedar",
      "type": "figur",
-     "x": 624,
+     "x": 640,
      "y": 464,
      "width": 16,
      "height": 16,
@@ -13182,6 +13182,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "endeAkt1Gesehen"
       }
      ]
     },

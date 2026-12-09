@@ -143,6 +143,7 @@ Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === boateng_unterwegs ===
-{ablauf == "nacht": Mr. Boateng sitzt noch auf der grünen Bank am Bahnsteig. Die Fenster des Waschsalons sind dunkel.|Mr. Boateng sitzt auf der grünen Bank am Bahnsteig, einen Wäschekorb auf den Knien, und faltet Handtücher.} #sprecher:erzaehler
-Die Maschinen haben Feierabend. Ich falte noch ein bisschen. #sprecher:boateng #stimmung:laechelt
+// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 6): Wäschekorb und Handtücher sind nicht im Bild.
+{ablauf == "nacht": Mr. Boateng sitzt noch auf der grünen Bank am Bahnsteig. Die Fenster des Waschsalons sind dunkel.|Mr. Boateng sitzt auf der grünen Bank am Bahnsteig und sieht den Gleisen nach.} #sprecher:erzaehler
+Die Maschinen haben Feierabend. Ich auch, ein bisschen. #sprecher:boateng #stimmung:laechelt
 -> END

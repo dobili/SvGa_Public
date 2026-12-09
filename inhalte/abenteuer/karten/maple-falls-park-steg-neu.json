@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 78,
+ "nextobjectid": 79,
  "layers": [
   {
    "id": 1,
@@ -4462,12 +4462,19 @@
      "id": 16,
      "name": "botOmaErna",
      "type": "figur",
-     "x": 496,
-     "y": 384,
+     "x": 480,
+     "y": 400,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
     },
     {
      "id": 17,
@@ -4507,7 +4514,14 @@
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
     },
     {
      "id": 20,
@@ -5781,6 +5795,29 @@
     },
     {
      "id": 70,
+     "name": "mf3BrettKleinFiguren",
+     "type": "moebel",
+     "x": 280,
+     "y": 390,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 391
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 71,
      "name": "mf4BaumRot",
      "type": "moebel",
      "x": 480,
@@ -5803,7 +5840,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 72,
      "name": "mf4Busch",
      "type": "moebel",
      "x": 608,
@@ -5826,7 +5863,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 73,
      "name": "mf6Busch",
      "type": "moebel",
      "x": 528,
@@ -5849,7 +5886,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 74,
      "name": "mf9Trinkbrunnen",
      "type": "moebel",
      "x": 192,
@@ -5872,7 +5909,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 75,
      "name": "fz11SchulbusRechts",
      "type": "moebel",
      "x": 240,
@@ -5900,7 +5937,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 76,
      "name": "rq12Thermoskanne",
      "type": "moebel",
      "x": 67,
@@ -5923,7 +5960,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 77,
      "name": "pd6Ball",
      "type": "moebel",
      "x": 126,
@@ -5946,7 +5983,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 78,
      "name": "rv12Skateboard",
      "type": "moebel",
      "x": 246,

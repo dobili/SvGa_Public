@@ -81,7 +81,9 @@ VAR briefKetteringZugestellt = false
 ~ ankunftCedarCreekGesehen = true
 {not schildCedarGesehen: Somewhere between the trees a clock strikes, slowly, stroke after stroke. #sprecher:erzaehler #klang:turmuhr #musik:aus #pause:3}
 Cedar Creek is smaller than Maple Falls and looks older. In the middle, where other towns have a church, stands the library. #sprecher:erzaehler #musik:karte #schwenk:mf2Bibliothek
-On its steps sit two children who look exactly alike, chess pieces in their hands and no board. #sprecher:erzaehler #schwenk:zwillinge
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 20): Die Zwillinge stehen auf dem Gehweg gegenüber,
+// nicht auf der Treppe; der Text folgt dem Bild.
+Across the street, on the sidewalk, stand two children who look exactly alike, chess pieces in their hands and no board. #sprecher:erzaehler #schwenk:zwillinge
 I won! #sprecher:ivy #stimmung:laechelt
 You moved the rook when I wasn't looking! #sprecher:jonah #stimmung:bitter
 You never look! #sprecher:ivy #stimmung:lacht
@@ -150,7 +152,7 @@ Among the books lie an old chess clock, a well-thumbed chess book and a small wo
 // „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Ambrose stands at the railing, looking at the water. He says nothing. #sprecher:erzaehler #pause:2
+Ambrose stops at the railing and looks at the water. He says nothing. #sprecher:erzaehler #pause:2
 Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the jetty. #sprecher:erzaehler
 -> END
 
@@ -159,8 +161,8 @@ Down in the library archive, the box with the years 1850 to 1859 is still waitin
 // ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
-Ambrose is already standing at the railing, looking at the water. He is waiting for you. #sprecher:erzaehler
-* [Join him on the jetty]
+Ambrose stops at the railing and looks at the water, as if he were waiting for something. #sprecher:erzaehler
+* [Go out on the jetty with him]
     -> ende_akt1
 * [In a moment. Something else first. #gedanke]
     He nods without turning around. #sprecher:erzaehler
@@ -169,17 +171,20 @@ Ambrose is already standing at the railing, looking at the water. He is waiting 
 === sterne_angebot ===
 // Anwesenheit (25.11.2026): Mae, Dex und Mrs. Okafor stehen jetzt am Steg (cedarCreek.maeSteg,
 // dexSteg, okaforSteg), solange die Sternennacht aussteht; Maes Teleskop steht schon dort.
-It is getting dark. On the jetty, Mae, Dex and Juno are spreading out a blanket. #sprecher:erzaehler #uhr:abend #schwenk:maeSteg
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 25, 26): Die drei stehen am Fernrohr beim roten
+// Schuppen, oberhalb des Stegs, die Decke (rv8Plane) liegt darunter; Juno geht mit {held}. Niemand hat ein
+// Bild für das Sitzen am Boden, also erzählt der Text kein Hinsetzen.
+It is getting dark. Above the jetty, by the big telescope, Mae and Dex have spread out a blanket. #sprecher:erzaehler #uhr:abend #schwenk:maeSteg
 Mrs. Okafor has brought a thermos. #sprecher:erzaehler
 There you are! It's about to start! #sprecher:mae #stimmung:froh
-* [Sit down with them]
+* [Go over to them]
     -> sterne
 // Nicht zu verpassen (19.11.2026): Die Nacht im Lesesaal beginnt erst nach den Sternen (sterne_ende).
 // Wer müde ist, wird von Mae überredet; vorher ging die Szene hier verloren, in der Simulation in
 // neun von zwölf Läufen.
 * [“I'm too tired. Another time.”]
     Just a few minutes! The first one's bound to come soon. #sprecher:mae #stimmung:froh
-    Juno shifts over on the blanket and pats the spot beside her. #sprecher:erzaehler
+    Juno takes you by the sleeve and pulls you along to the telescope. #sprecher:erzaehler
     -> sterne
 
 === sterne ===
@@ -189,14 +194,14 @@ There you are! It's about to start! #sprecher:mae #stimmung:froh
 // dann das Nachtstück.
 // sternennachtGesehen erst am Ende (sterne_ende): Wer mitten in der Nacht abbricht, bekommt die
 // Sternennacht am Steg wieder angeboten, sonst bliebe die Quest offen (19.11.2026).
-Mae has set up a telescope that is taller than she is. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
+Mae has aimed the telescope, which is taller than she is. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
 Dex has rigged up a red lamp, “so your eyes don't get a fright”. Every few minutes it goes out. #sprecher:erzaehler
 That one's Cassiopeia. It looks like a W. #sprecher:mae #stimmung:laechelt
 And that's the Big Dipper, and that … #sprecher:mae #stimmung:laechelt
 Mae. You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. Otherwise you don't know what you're seeing. #sprecher:mae #stimmung:laechelt
 * {not abschiedGesehen} [Put your hand on the board]
-    The board lies beside you on the blanket, wrapped in its towel. #sprecher:erzaehler
+    The board is in your backpack, wrapped in its towel. You rest your hand on it. #sprecher:erzaehler
     -> sterne_ambrose ->
 * [Look up]
     Above the cedars, more stars come out than you have ever seen. #sprecher:erzaehler #bild:sternenhimmel
@@ -208,7 +213,7 @@ Did you make a wish? #sprecher:juno #stimmung:laechelt #musik:nachtstueck
 * [Look up]
 - You're not allowed to say it. #sprecher:mae #stimmung:laechelt
 You did make a wish. It has to do with the board, and with someone who still owes a move. #sprecher:erzaehler #pause
-Mrs. Okafor has got up and stands behind you, the blanket around her shoulders. #sprecher:erzaehler
+Mrs. Okafor pulls her cardigan tighter around her shoulders. #sprecher:erzaehler
 When I was your age, my uncle taught me chess. On a rooftop in Lagos. #sprecher:okafor #stimmung:laechelt
 He said: Patience, Grace. The night is long, and your opponent tires before you do. #sprecher:okafor #stimmung:laechelt #pause
 For sixty years I believed that was advice about chess. #sprecher:okafor #stimmung:nachdenklich
@@ -230,9 +235,9 @@ Dex's lamp goes out for good. Nobody misses it. #sprecher:erzaehler
 // Befund des Autors 30.11.2026 („teleportiert“): Der Weg zur Bibliothek ist zu sehen. {held} geht
 // in zwei Zeilen bis vor die Tür (je unter 8 Sekunden; Juno folgt, regeln/gefolge.ts), Mrs. Okafor
 // geht voraus und hinein (`>nebenbei`, ihr Weg ist länger als eine Zeile). Erst dann der Wechsel.
-At some point you roll up the blanket. Mae and Dex pack up the telescope. #sprecher:erzaehler
+At some point you roll up the blanket. Mae puts the cap on the telescope. #sprecher:erzaehler
 Mrs. Okafor walks ahead with the thermos and unlocks the library. #sprecher:erzaehler #gehe:okaforSteg>bibliothekTuer>nebenbei #gehe:held>34,20
-You follow with Juno, across the quiet street to the library. Inside, mats and sleeping bags are waiting between the shelves. #sprecher:erzaehler #gehe:held>23,17
+You follow with Juno, across the quiet street to the library. Inside, two sleeping bags are waiting in front of the chess table. #sprecher:erzaehler #gehe:held>23,17
 // Auftritt (26.11.2026): Der Text bringt {held} in den Lesesaal, also geht die Szene dorthin. Sonst
 // stand {held} um Mitternacht noch am Steg, und der Coach und Sam (nachtImLesesaal) kamen dort an,
 // Stunden vor ihrem Bus am Morgen (team_kommt).
@@ -247,9 +252,11 @@ You follow with Juno, across the quiet street to the library. Inside, mats and s
 ~ endeAkt1Gesehen = true
 // Befund des Autors 30.11.2026: Es war Tag, der Schritt hieß „Am Abend“. Jetzt wartet {held} hier
 // bis zum Abend (Juno hat es nach dem Clubkampf vorgeschlagen), und die Uhr springt mit dieser Zeile.
-You stay by the creek until the afternoon is gone. Juno has her headphones in and is counting clouds. #sprecher:erzaehler #uhr:abend #licht:abend
-The water is red with the sun. The cedars stand black against it. #sprecher:erzaehler #musik:cedarCreek.steg
-You sit down at the end of the planks and lay the board beside you, without its towel. He stands at the railing. #sprecher:erzaehler #gehe:held>52,15
+You stay by the creek until the afternoon is gone. Juno is counting clouds. #sprecher:erzaehler #uhr:abend #licht:abend
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 31): kein rotes Wasser, niemand
+// sitzt; der Text folgt dem Bild ({held} steht, Ambrose als Begleiter daneben; Geländer seit dem Bilder-Helfer).
+The sun hangs low over the creek. The water glitters. #sprecher:erzaehler #musik:cedarCreek.steg
+You walk to the end of the planks, the board under your arm without its towel. Ambrose stops beside you. #sprecher:erzaehler #gehe:held>52,15
 -> fehler_am_steg ->
 * [“What is it you actually want?”]
 * [“You find counting boring. What do you want?”]
@@ -309,7 +316,7 @@ Up front, the coach is working something out on a score sheet. Not a chess probl
 * [Ask Juno what the coach is calculating]
     No idea. She turned the sheet over when I looked. #sprecher:juno #stimmung:nachdenklich
 * [Look out of the window]
-    The cedars fall behind, one after another. #sprecher:erzaehler
+    Outside, the cedars go by, one after another. #sprecher:erzaehler
 - Two club pins. A maple leaf, a book. {sternennachtGesehen:Shooting stars: eleven.} #sprecher:juno #stimmung:laechelt
 Her phone buzzes. Her face changes. #sprecher:erzaehler #klang:handy
 My cousin. From Riverton. #sprecher:juno #stimmung:laechelt
@@ -351,7 +358,7 @@ I would look up and think that one day I would be as well known as one of those.
 You can't answer him out loud, not in front of the others. In your thoughts you can. #sprecher:erzaehler
 * [I know your name. That's one already. #gedanke]
     He looks up for a long time. #sprecher:erzaehler
-    A child on a blanket knows it. Perhaps that is enough. #sprecher:ambrose #stimmung:still
+    A child under this sky knows it. Perhaps that is enough. #sprecher:ambrose #stimmung:still
 * [Keep your hand on the board]
 * [Look up]
 - ->->
@@ -360,9 +367,10 @@ You can't answer him out loud, not in front of the others. In your thoughts you 
 // Übergreifender Fund E4.2 (Bibel, Szene 23): Auflösung in Riverton bei Mrs. Albescu (Szene 33).
 // gefundenSchluessel setzt die Hülle bei gibFund (regeln/dialogvariablen.ts). Runde 11 (VC84,
 // VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
-{nachtImLesesaal: In the morning there is mist on the creek. Somewhere a fishing line whirs. #sprecher:erzaehler #klang:angelschnur}
-In the reeds by the jetty something rusty glints: a big key with a round bow. #sprecher:erzaehler
-{not rosaGetroffen: At the end of the jetty sits a woman with a fishing rod. She doesn't turn around. #sprecher:erzaehler}
+{nachtImLesesaal and tageszeit == "morgen": In the morning there is mist on the creek. Somewhere a fishing line whirs. #sprecher:erzaehler #klang:angelschnur}
+You crouch by the reeds next to the jetty. Between the stalks something rusty is stuck: a big key with a round bow. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
+{not rosaGetroffen: At the end of the jetty stands a woman in a straw hat, her fishing rod in a holder beside her, looking at the water. She doesn't turn around. #sprecher:erzaehler}
 An angler lost that. Two years ago already. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
 Take it with you. Maybe you'll find the lock. #sprecher:rosa #stimmung:laechelt
 ~ gibFund("schluessel")
@@ -391,7 +399,7 @@ Take it with you. Maybe you'll find the lock. #sprecher:rosa #stimmung:laechelt
 
 === rosa_erstes_treffen ===
 ~ rosaGetroffen = true
-{gefundenSchluessel:The woman with the fishing rod does turn around now. Beside her is a board with magnetic pieces.|At the end of the jetty sits a woman with a fishing rod. Beside her is a board with magnetic pieces.} #sprecher:erzaehler
+{gefundenSchluessel:The woman in the straw hat does turn around now. From her vest pocket she pulls a small board with magnetic pieces.|At the end of the jetty stands a woman in a straw hat. From her vest pocket she pulls a small board with magnetic pieces.} #sprecher:erzaehler
 Easy, easy. The fish can tell when you fidget. #sprecher:rosa #stimmung:laechelt
 So can your opponent. I'm Rosa. #sprecher:rosa #stimmung:laechelt
 -> rosa_angebot
@@ -407,7 +415,7 @@ Ten moves. No fidgeting. #sprecher:rosa #stimmung:laechelt
 
 === rosa_duell ===
 ~ beginnePartie("cedarCreek.rosaDuell")
-Rosa lays the rod across her knees and sets up the pieces. #sprecher:erzaehler
+Rosa flips open the magnetic board and sets up the pieces. #sprecher:erzaehler
 -> END
 
 === rosa_nach_sieg ===
@@ -501,9 +509,10 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
 - not ankunftCedarCreekGesehen: -> ankunft
 - nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
 - endeAkt1Gesehen:
-    The bus to Maple Falls. {tageszeit == "abend":The windows are golden in the evening light.|The engine idles.} #sprecher:erzaehler #klang:bus
+    // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
+    The bus to Maple Falls. The engine idles. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
-    The bus leaves at seven. At the jetty the water is red with the sun. #sprecher:erzaehler
+    The bus leaves at seven. There is still time until then. #sprecher:erzaehler
 - else:
     // Lektorat der Lesefassung, 17.11.2026: nicht mehr „fährt jede Stunde“; in Maple Falls hängt der
     // Zettel „Mr. Kettering fährt nach Cedar Creek nur samstags“, deshalb gehen die beiden zu Fuß.
@@ -576,7 +585,8 @@ We have to go there. Before it's gone. #sprecher:juno #stimmung:ueberrascht #sch
     I don't know. Whatever was there before. #sprecher:juno #stimmung:nachdenklich
 * [Nod]
 - Coach Delgado can't come. A meeting at the school board. #sprecher:erzaehler #schwenk:held
-When she said it, she glanced at the screen on her desk. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (Bündel E, 141): {held} war nicht dabei, also erzählt es Juno.
+Juno says the coach glanced at the screen on her desk as she said it. #sprecher:erzaehler
 On your phone, a message from Mom: “Riverton. Take the train back, before it gets dark.” #sprecher:erzaehler
 She didn't ask why. She asks less these days. #sprecher:erzaehler
 * [“Let's go, then. On foot through the forest.”]
@@ -598,13 +608,13 @@ She didn't ask why. She asks less these days. #sprecher:erzaehler
 // angekommen ist (cedarCreek.coachCedar, samCedar); teamAngekommen erst am Ende, sonst verschwänden
 // sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
 === team_kommt ===
-Out on the street stands the bus from Maple Falls, its engine still ticking. #sprecher:erzaehler #klang:bus #uhr:morgen
+From the street you hear the bus from Maple Falls, its engine still ticking. #sprecher:erzaehler #klang:bus #uhr:morgen
 Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morning, advance party! Is the library still standing? #sprecher:coachDelgado #stimmung:laechelt
 I slept on the bus. With my head on the chess case, and that thing is hard. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [“We saw eleven shooting stars.”]
     Eleven? And I was asleep – typical. #sprecher:sam #stimmung:ueberrascht
-* [“We slept on mats. Between the shelves.”]
+* [“We slept in sleeping bags. Between the shelves.”]
     Between books? I'd never have fallen asleep there. #sprecher:sam #stimmung:lacht
     Yes, I would. #sprecher:sam #stimmung:lacht
 - Club match this morning. Until then: clear heads, pieces sorted. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
@@ -646,7 +656,7 @@ Tell the man at the museum the line is still running. #sprecher:kettering #stimm
 -> bus_zurueck.wahl
 
 === kettering_a ===
-The bus driver has pushed his cap back and is reading the paper. #sprecher:erzaehler #gehe:held>kettering
+The bus driver has pushed his cap back. #sprecher:erzaehler #gehe:held>kettering
 Thirty-one years I've been driving this route. Every bend has a name. #sprecher:kettering #stimmung:laechelt
 Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
 + [“Which bend is the nicest?”]
@@ -657,7 +667,7 @@ Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
 
 === kettering_b ===
 The line's under review, they told me. What there is to review, I couldn't say. #sprecher:kettering #stimmung:nachdenklich #gehe:held>kettering
-He folds up the newspaper. #sprecher:erzaehler
+He looks down the street. #sprecher:erzaehler
 I'll keep driving it, anyway, as long as they let me. #sprecher:kettering #stimmung:nachdenklich
 -> bus_zurueck.wahl
 
@@ -676,9 +686,9 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
 
 // ================================================================ Runde 11: Roman, Kapitel 11
 // Kleine Geschichte der Zwillinge Ivy und Jonah Pell (Dokument 20, Cedar Creek), draußen auf der
-// Bibliothekstreppe: A bis zur Nadel von Cedar Creek, B danach bis zur Nadel von Riverton. Ab
-// Stufe C sitzen sie drinnen (cedar-creek-bibliothek.zwillinge). Kennungen ivy und jonah.
-// Auslöser für die Karte (fehlt noch): zwillinge (Figur auf der Treppe, Stufe A und B).
+// Bibliothek, auf dem Gehweg gegenüber (Spieltest 8.12.2026 abends: nicht auf der Treppe): A bis zur
+// Nadel von Cedar Creek, B danach bis zur Nadel von Riverton. Ab Stufe C sitzen sie drinnen
+// (cedar-creek-bibliothek.zwillinge). Kennungen ivy und jonah.
 
 === zwillinge ===
 {not amplatz: -> zwillinge_unterwegs}
@@ -692,7 +702,7 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
 
 === zwillinge_a ===
 // Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
-The twins are still sitting on the steps. Now each of them has a rook in their fist. #sprecher:erzaehler
+The twins are still standing on the sidewalk. Now each of them has a rook in their fist. #sprecher:erzaehler
 This time I'm watching the whole time. #sprecher:jonah #stimmung:nachdenklich
 Then you'll never move! #sprecher:ivy #stimmung:lacht
 * [“So who won?”]
@@ -704,18 +714,19 @@ Then you'll never move! #sprecher:ivy #stimmung:lacht
 -> END
 
 === zwillinge_b ===
-The twins are sitting on the steps again. Between them now lies a slip of paper with tally marks. #sprecher:erzaehler
-Miss Ashby keeps count. She's the referee – she always watches. #sprecher:ivy #stimmung:laechelt
+The twins are standing on the sidewalk again. Ivy now has a slip of paper with tally marks. #sprecher:erzaehler
+Miss Ashby from the library keeps the list. She's the referee; the list hangs on the counter. #sprecher:ivy #stimmung:laechelt
 Thirteen to twelve. For me. #sprecher:jonah #stimmung:laechelt
 For me! #sprecher:ivy #stimmung:bitter
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt zwillinge zu manchen Stunden
-// woanders hin (Ivy und Jonah auf der Bank am Bach, nicht auf der Bibliothekstreppe);
+// woanders hin (Ivy auf der Bank am Bach, Jonah daneben, nicht vor der Bibliothek);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === zwillinge_unterwegs ===
-The twins are sitting on the bench by the creek, swinging their legs. A rook lies between them. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 12): Die Bank hat einen Platz; Jonah steht daneben.
+The twins are at the bench by the creek. Ivy is swinging her legs, Jonah is counting boats. #sprecher:erzaehler
 Nobody wins today. We agreed: a draw until tomorrow. #sprecher:ivy #stimmung:lacht
 Until tomorrow morning. #sprecher:jonah #stimmung:laechelt
 -> END
@@ -725,6 +736,6 @@ Until tomorrow morning. #sprecher:jonah #stimmung:laechelt
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === rosa_unterwegs ===
-Rosa is sitting on the bench by the creek, her rod taken apart beside her, tying on a new hook. #sprecher:erzaehler
+Rosa is sitting on the bench by the creek, looking at the dark water. #sprecher:erzaehler
 The fish are on a break now. So am I. #sprecher:rosa #stimmung:laechelt
 -> END

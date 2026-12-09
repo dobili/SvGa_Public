@@ -93,7 +93,7 @@ VAR abschiedGesehen = false
     The plastic horse is still lying on the chalk board. It's waiting. #sprecher:erzaehler
 - else:
     ~ angesehenKreidebrett = true
-    A chessboard drawn in chalk on the sidewalk, crooked, with nine squares in a row. A plastic horse stands on it. #sprecher:erzaehler #klang:kreide
+    A chessboard drawn in chalk on the sidewalk, crooked, with nine squares in a row, one too many. A plastic horse stands on it. #sprecher:erzaehler #klang:kreide
 }
 -> END
 
@@ -171,7 +171,7 @@ VAR abschiedGesehen = false
     One spot in the trophy case is empty. Next to it, a note in Coach Delgado's handwriting: “Reserved”. #sprecher:erzaehler
 - else:
     ~ angesehenPokalvitrine = true
-    The trophy case holds three trophies, all from 1994, engraved “County Chess Champions, Maple Falls School”. #sprecher:erzaehler
+    The trophy case holds two trophies, both from 1994, engraved “County Chess Champions, Maple Falls School”. #sprecher:erzaehler
 }
 -> END
 
@@ -207,10 +207,10 @@ VAR abschiedGesehen = false
     Someone has switched the screen back on. The pieces move by themselves. #sprecher:erzaehler
     Nobody is watching. Almost nobody. #sprecher:erzaehler
 - angesehenBildschirmPult:
-    Coach Delgado has hung a towel over the screen. It keeps sliding off. #sprecher:erzaehler
+    The screen is still off. Coach Delgado walks around it in a little curve every time. #sprecher:erzaehler
 - else:
     ~ angesehenBildschirmPult = true
-    A screen on the desk, switched off. A sticker on the frame: “Perfect Move – Pilot School”. #sprecher:erzaehler
+    A screen on a stand next to the teacher's desk, switched off. A sticker on the frame: “Perfect Move – Pilot School”. #sprecher:erzaehler
     {not abschiedGesehen:
         A board that plays by itself. Against whom, exactly? #sprecher:ambrose #stimmung:still
     }

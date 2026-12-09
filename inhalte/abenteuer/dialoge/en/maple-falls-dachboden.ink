@@ -83,7 +83,7 @@ VAR ersterTagSpaeter = false
     The white king lies on the floorboards where it rolled. You go back and pick it up. #sprecher:erzaehler #musik:aus
     -> ambrose
 }
-{brettBeruehrt:Dust, boxes, a lampshade without a lamp. The blanket lies bunched up beside the table.|Dust, boxes, a lampshade without a lamp. Under a blanket lies something flat and heavy.} #sprecher:erzaehler #musik:aus
+{brettBeruehrt:Dust, boxes, a standing mirror with a crack. The blanket lies bunched up beside the table.|Dust, boxes, a standing mirror with a crack. Under a blanket lies something flat and heavy.} #sprecher:erzaehler #musik:aus
 // Roman, Kapitel 2: Die Decke ist das Einzige ohne Staub (Mrs. Whitlock hat das Brett gepflegt).
 { not brettBeruehrt:
     There's dust on everything up here. Except on this blanket. #sprecher:erzaehler
@@ -396,7 +396,7 @@ Though I was, admittedly, indisposed for a while. #sprecher:ambrose #stimmung:la
 // Fragen steht {held} auf und geht zu Ambrose ans Fenster (#stelle, #gehe; oberwelt/gefuehrterweg.ts).
 Night. The house is quiet, all but you. #sprecher:erzaehler #musik:aus #licht:nacht #geraeusch:kuehlschrank #stelle:held>13,8>liegt #uhr:nacht
 The shadows are standing in the wrong places. #sprecher:erzaehler
-The board from the attic sits on the desk under your window. #sprecher:erzaehler #klang:knarren
+The board from the attic sits on the desk in your room. #sprecher:erzaehler #klang:knarren
 Downstairs the fridge hums. From far off comes the rush of the waterfall. #sprecher:erzaehler
 * [“Are you awake?”]
     I don't sleep. It's one of the inconveniences. #sprecher:ambrose #stimmung:laechelt
@@ -415,7 +415,7 @@ He has no idea what a fridge is. And he's too proud to ask. #sprecher:erzaehler
     I may have missed a thing or two. #sprecher:ambrose #stimmung:lacht
 * [“A box that keeps the food cold.”]
     An icehouse in the kitchen. Good heavens – you're spoiled. #sprecher:ambrose #stimmung:lacht
-- Under the window lies the old position. Nobody has touched it. #sprecher:erzaehler #klang:auto_nacht
+- On the desk lies the old position. Nobody has touched it. #sprecher:erzaehler #klang:auto_nacht
 * [“Who played this game?”]
 * (warum) [“Why isn't anyone allowed to touch the pieces?”]
 - For a long time there's no answer. The waterfall rushes. #sprecher:erzaehler #pause:3
@@ -444,8 +444,8 @@ In the morning, keys rattle downstairs. #sprecher:erzaehler #licht:tag #uhr:morg
 ~ abendSamGesehen = true
 Evening. Crickets chirp through the open window. #sprecher:erzaehler #licht:abend #musik:mapleFalls.lernen #uhr:abend
 You go through Sam's positions one more time. #sprecher:erzaehler
-Ambrose paces up and down by the window. With someone you can see right through, that's very distracting. #sprecher:erzaehler
-You count correctly. But you count like a bookkeeper. #sprecher:ambrose #stimmung:streng
+Ambrose paces up and down by the window. With someone you can see right through, that's very distracting. #sprecher:erzaehler #gehe:ambrose>9,3
+You count correctly. But you count like a bookkeeper. #sprecher:ambrose #stimmung:streng #gehe:ambrose>11,3
 It's not just about how many. It's about who captures first and what they're putting on the line. #sprecher:ambrose #stimmung:nachdenklich
 You don't start a trade with the queen. You send the pawn in first. #sprecher:ambrose #stimmung:nachdenklich
 * [“Why?”]
@@ -457,7 +457,7 @@ You don't start a trade with the queen. You send the pawn in first. #sprecher:am
 
 === abend_nach_juno ===
 ~ abendJunoGesehen = true
-Evening. Juno's puzzles are spread out on your bed, in pink ink. #sprecher:erzaehler #licht:abend #musik:mapleFalls.lernen #uhr:abend
+Evening. Juno's puzzles lie in front of you, in pink ink. #sprecher:erzaehler #licht:abend #musik:mapleFalls.lernen #uhr:abend
 Next to the good moves there's a star sticker. #sprecher:erzaehler
 There aren't many stars. It doesn't bother her. #sprecher:erzaehler
 She writes everything down. That's worth more than she thinks. #sprecher:ambrose #stimmung:laechelt
@@ -465,7 +465,7 @@ Whoever writes things down can leaf back. #sprecher:ambrose #stimmung:laechelt
 * [“And you? Did you write your games down?”]
     Every one. On scraps of paper that smelled of coffee and candle wax. #sprecher:ambrose #stimmung:still
     I lost them all. #sprecher:ambrose #stimmung:still
-    Except one. It's standing here under the window. #sprecher:ambrose #stimmung:still
+    Except one. It's standing here on the desk. #sprecher:ambrose #stimmung:still
 * [“She can't read her own handwriting.”]
     Then you'll be her spectacles. That's a job too. #sprecher:ambrose #stimmung:lacht
 - -> END
@@ -491,7 +491,7 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 // Kartenpunkt fest (Einstieg maple-falls-dachboden.fensterbank).
 === fensterbank ===
 // Lektorat 19.11.2026: Am Einzugstag ist noch nichts gefunden.
-{ersteNachtGesehen:On the windowsill stands everything you've found along the way. The room tells the story of the journey.|The windowsill is still empty. There's room here for everything you'll find.} #sprecher:erzaehler
+{ersteNachtGesehen:You look at everything you've found along the way. The room tells the story of the journey.|The windowsill is still empty. There's room here for everything you'll find.} #sprecher:erzaehler
 ~ zeigeFensterbank()
 -> END
 

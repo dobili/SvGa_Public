@@ -302,7 +302,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 === bot_erik_erst ===
 ~ getroffenBotErik = true
 Eine junge Frau mit orangem Dutt, Brille und grünem T-Shirt tritt ungeduldig von einem Fuß auf den anderen. #sprecher:erzaehler
-Erika! Schnell, schnell. Ich bin auf Radtour den Fluss hinauf und mache hier nur kurz Rast. #sprecher:botErik #stimmung:lacht
+Erika! Schnell, schnell. Ich wandere den Fluss hinauf und mache hier nur kurz Rast. #sprecher:botErik #stimmung:lacht
 Am Brett genauso: ziehen, angreifen, auf deinen König zu. Deine Drohungen sehe ich dabei oft nicht. #sprecher:botErik #stimmung:laechelt
 Meine große Schwester Mara misst im Pegelhaus von Riverton den Fluss. Sie sagt, ich soll bremsen. Ich bremse nie. #sprecher:botErik #stimmung:lacht
 -> bot_erik_rat ->
@@ -708,7 +708,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
-Ein junger Mann blättert in einem dicken Eröffnungsbuch und folgt den Zügen mit dem Finger. #sprecher:erzaehler
+Ein junger Mann murmelt Züge vor sich hin und zählt sie an den Fingern ab. #sprecher:erzaehler
 Luca. Ich studiere in der Stadt und verbringe die Ferien bei meiner Tante. Hier draußen ist es still genug zum Lernen. #sprecher:botLuca #stimmung:laechelt
 Ich habe viele Eröffnungen studiert und weiß früh, was ich will. #sprecher:botLuca #stimmung:laechelt
 Nur je länger die Partie dauert, desto weniger davon steht in meinen Heften. Dann verliere ich manchmal den Faden. #sprecher:botLuca #stimmung:nachdenklich

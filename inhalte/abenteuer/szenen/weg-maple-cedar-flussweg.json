@@ -63,6 +63,18 @@
     { "moebel": "wg4Zeder", "feld": [116, 23] },
     { "moebel": "wg4Zeder", "feld": [113, 22] },
     {
+      "moebel": "wc5Kiste",
+      "feld": [28, 9]
+    },
+    {
+      "moebel": "pd7Angel",
+      "feld": [93, 20]
+    },
+    {
+      "moebel": "wg13Zapfeneimer",
+      "feld": [57, 24]
+    },
+    {
       "moebel": "wg14LandstrasseSchraegOben",
       "feld": [10, 14]
     },
@@ -1291,7 +1303,8 @@
     },
     {
       "name": "fundMuenzen",
-      "feld": [28, 9]
+      "feld": [28, 9],
+      "auf_moebel": true
     },
     {
       "name": "rast",
@@ -1328,7 +1341,8 @@
   "figuren": [
     {
       "name": "botRonja",
-      "feld": [92, 19]
+      "feld": [92, 20],
+      "blick": "unten"
     },
     {
       "name": "tessaFluss",

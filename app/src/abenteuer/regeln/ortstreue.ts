@@ -126,3 +126,31 @@ export function figureigenschaften(
   }
   return undefined;
 }
+
+/** Was ausloeserfigur von einer Figur aus orte.json liest. */
+interface Dialogfigur {
+  readonly kennung: string;
+  readonly dialog?: string;
+}
+
+/**
+ * Die Figur dieser Karte, deren Dialog ein Auslöser öffnet, als Objektname der Karte.
+ * Warum (Spieltest Akt 1, 8.12.2026, Spieltest-Helfer Punkt 5): Der Steg in Maple Falls öffnet
+ * Pratts Dialog, der Karton im Archiv Okafors. Ein Auslöser setzte `amplatz` immer auf wahr; stellte
+ * die Uhr die Figur woanders hin, erzählte ihr Dialog den falschen Ort. Jetzt nimmt der Auslöser die
+ * Ortsvariablen der Figur, wenn sie auf dieser Karte steht.
+ * Eingaben: Figuren des Orts, Kennung des Orts, Tiled-Karte, Dialog des Auslösers.
+ * Ausgabe: Objektname der Figur (etwa "prattSteg") oder undefined, wenn keine solche Figur auf der
+ * Karte steht. Beispiel: Steg (maple-falls-park.steg) mit Figur mapleFalls.prattSteg → "prattSteg".
+ */
+export function ausloeserfigur(
+  figuren: readonly Dialogfigur[],
+  ort: string,
+  karte: object,
+  dialog: string,
+): string | undefined {
+  return figuren
+    .filter((f) => f.dialog === dialog)
+    .map((f) => (f.kennung.startsWith(`${ort}.`) ? f.kennung.slice(ort.length + 1) : f.kennung))
+    .find((name) => figureigenschaften(karte, name) !== undefined);
+}

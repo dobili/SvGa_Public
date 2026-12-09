@@ -9,7 +9,9 @@ import os
 from pathlib import Path
 
 import pytest
-from PIL import Image, ImageDraw
+
+pytest.importorskip("PIL")  # Pillow fehlt in CI; die Prüfung läuft lokal mit Paket
+from PIL import Image, ImageDraw  # noqa: E402
 
 from pipeline.abenteuer import tuerbild as T
 

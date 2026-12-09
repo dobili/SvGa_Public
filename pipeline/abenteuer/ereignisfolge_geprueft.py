@@ -13,6 +13,26 @@ _AUFTRITT = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    "unter_den_fuessen_figur:teamAngekommen:cedar-creek-aussen.team_kommt@cedarCreek.aussen": (
+        "Figur kommt oder geht sichtbar: Die App lässt Figuren, deren Bedingung nach dem "
+        "Gespräch umschlägt, durch den nächsten Übergang herein- oder hinausgehen "
+        "(regeln/auftritt.ts, Prüfung auftritt 0 Befunde); die Kartenfassung gilt erst beim "
+        "nächsten Betreten (fassung_beim_betreten)"
+    ),
+    "unter_den_fuessen_figur:kaufGesehen:ironwood-aussen.kauf@ironwood.aussen": (
+        "Figur kommt oder geht sichtbar: Die App lässt Figuren, deren Bedingung nach dem "
+        "Gespräch umschlägt, durch den nächsten Übergang herein- oder hinausgehen "
+        "(regeln/auftritt.ts, Prüfung auftritt 0 Befunde); die Kartenfassung gilt erst beim "
+        "nächsten Betreten (fassung_beim_betreten)"
+    ),
+    "vor_dem_sprung_figur:endeAkt1Gesehen:cedar-creek-aussen.ende_akt1@cedarCreek.aussen": (
+        "Die App baut Figuren erst am Ende des Gesprächs um (useDialogende.ts); dieses endet mit "
+        "Szenenbild und Reise (Busfahrt nach Maple Falls)"
+    ),
+    "unter_den_fuessen_figur:clubkampfRivertonBesprochen:riverton-pavillon.slick_nach_sieg@riverton.pavillon": (  # noqa: E501
+        "Die Zuschauer (Pops, Harlan, Mrs. Albescu) gehen nach Applaus und Nadel nach Hause; die App "
+        "lässt sie sichtbar durch den Ausgang gehen (regeln/auftritt.ts, Prüfung auftritt 0 Befunde)"
+    ),
     # ---- Akt 3–4 (S2, 8.12.2026)
     "unter_den_fuessen_figur:arenaGesehen:capital-arena-aussen.arena_ankunft@capitalArena.halle": (_AUFTRITT),
     "vor_dem_sprung_figur:abschiedGesehen:capital-arena-aussen.abschied_ende@capitalArena.aussen": (

@@ -1222,6 +1222,12 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       am Montag wieder“. Erst wenn du den Pavillon verlässt und wieder betrittst, springt die
       Geschichte zum Montag (Nachmittag am nächsten Tag) und du siehst die Bildschirmtische.
       **Antwort:** „N3107 ok“ oder was stört.
+- [ ] N3108. **Karten ändern sich erst beim nächsten Besuch (Akt 1 und 2):** Schon umgesetzt,
+      Widerspruch genügt. Nach dem Besuch von Graham Hale im Clubraum liegt nur sein Prospekt auf
+      dem Pult; der Bildschirm steht erst da, wenn du das nächste Mal kommst. Am Samstag in Cedar
+      Creek hörst du den Bus nur; vor der Bibliothek steht er, wenn du wiederkommst. Nach dem Kauf
+      des Werks in Ironwood siehst du das neue Schild als Bild, die vermietete Straße beim nächsten
+      Betreten. **Antwort:** „N3108 ok“ oder Ort.
 - [ ] N3314. **Bilder aus der strengen Nachprüfung:** In Ironwood führt oben aus der Gasse eine
       Steintreppe zur Brücke, in Riverton steht am Treidelpfad ein Wegweiser. Im Pavillon sitzen
       sich die Spieler am Steintisch gegenüber. Die Kantinenfeier ist voll besetzt. Über Slicks Bett

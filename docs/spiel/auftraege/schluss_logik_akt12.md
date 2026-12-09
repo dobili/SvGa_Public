@@ -173,6 +173,27 @@ Erledigt:
   ereignisfolge_geprueft.py (Figuren kommen und gehen sichtbar über die Auftrittsregel; Dialoge,
   die mit Szenenbild oder Reise enden, weil die App erst am Dialogende umbaut; unmittelbare Folgen
   einer Handlung: Kartons, Steg, Taue, Fahrrad, Tisch). Obergrenze 52 → 30.
+- **Kartenfassung erst beim nächsten Betreten (fassung_beim_betreten von S2):** Cedar Creek „samstag“
+  (den Bus hört man in der Szene nur), Clubraum „bildschirm“ (Hale lässt in der Szene einen Prospekt
+  da, der Bildschirm steht beim nächsten Besuch), Ironwood „vermietet“ (das Schild zeigt die Szene als
+  Bild, der Schnee beginnt im Text). ereignisfolge 0 offen, Obergrenze 0.
+- **Strenge Akt-1-Funde, Rest nach Absprache mit S5:** Ein Auslöser, der den Dialog einer Figur
+  öffnet (Steg → Pratt, Karton → Okafor, 18 Stellen), nimmt jetzt deren Ortsvariablen (`amplatz`,
+  `ablauf`; regeln/ortstreue.ts ausloeserfigur, Test). Texte gegen Bild: Lucas Eröffnungsbuch,
+  Erikas Rad, Jo auf dem Skateboard (ambrose-blick), Schild „am Tresen“, Wasserfleck „an der Wand“,
+  Kellertür mit Riegel und Zettel. Uhr 22 → 19 bei „Es wird dunkel“ war schon mit DUNKEL_BIS
+  behoben, Juno beim Aufbruch mit der Begleiterregel cedarCreek.
+- **Nachzügler Akt 1 (S3 und S5):** Mr. Pratt steht im Clubraum an der Doppeltür (12,13, Blick zu
+  den Pokalen), der Schwenk geht auf ihn; der Bus in der Grundfassung von Cedar Creek steht erst ab
+  `endeAkt1Gesehen` (in Akt 1 fährt Mr. Kettering nur samstags, der Samstag hat seine eigene
+  Fassung). Nebel „am Morgen“ nur bei `tageszeit == "morgen"`; Wolff grüßt nach der Tageszeit
+  (`VAR tageszeit` in herausforderer-2).
+- **Logikreste von S3 (Akt 1):** Odette sitzt beim offenen Flohmarkt als Figur auf einem Campingstuhl
+  vor dem Wohnmobil (87,21; orte.json wegMapleCedar.odette, Dialog des Flohmarkts); Ivy (Figur
+  zwillinge) hat einen Tagesablauf, abends auf der Bank am Bach neben Jonah; Silas steht am Ufer statt
+  auf einem Klappstuhl zu sitzen; Tom ohne Klappbrett; {rivale} in Ironwood ohne Tablet. Kettering mit
+  Zeitung, Victoria mit Tablet in Cedar Creek und im Clubraum sowie Mae und die Decke bleiben bis zur
+  Meldung von S5 liegen (Dateien bei S5).
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 
@@ -187,9 +208,9 @@ Offen, mit Grund:
 | Held Gesicht an Gesicht mit Hector (041 bis 049) | Hector steht auf 6,3 hinter der Theke; das Feld davor ist Theke, also kommt man nur seitlich auf 7,3 an ihn heran. Empfehlung: Ansprechen über einen Tresen (Treffer zwei Felder weit, wenn das Feld davor Tresen ist), eigene Regel in ausloeserebene.ts mit Kollisionswissen; nicht in dieser Runde |
 | Held auf der Tischplatte im Diner (051) | Kein Ankunftsfeld (die Ankunft liegt in beiden Fassungen auf 5,11, freier Boden); er stand zum Ansprechen von Delgado in der Nische auf 13,4, also eine Kollisionslücke am Nischentisch, an S3 (Bauteile) |
 | Wasserfall vom Steg nicht zu sehen (029) | Das Schwenkziel `mf12WasserfallBand` liegt am oberen Kartenrand (30,1), das Bild ragt fast ganz hinaus; Kartenbild, an S3 |
-| Team kommt in Cedar Creek an (ereignisfolge, teamAngekommen) | Die Fassung „samstag“ mit dem Bus erscheint erst nach dem Gespräch, der Text sagt aber gleich „Auf der Straße steht der Bus“. Empfehlung: Schnitt wie beim Pavillon (Variable setzen, Reise auf dieselbe Karte, Rest als Eingang); cedarCreek.aussen hat schon einen Eingang (ankunft), daher Verteilerknoten nötig |
-| Kauf des Werks in Ironwood (ereignisfolge, kaufGesehen) | Schnee, Schild und vermietete Fassung kommen erst nach dem Gespräch („Es dauert neun Tage“). Big Joe, Hank, Priya, Mama hängen mit `nicht kaufGesehen` und Auftritt am Beginn der Szene. Empfehlung: neue Variable kaufSzene für die Figuren, Schnitt mit Reise auf dieselbe Karte, Rest als Eingang |
-| Bildschirm im Clubraum (ereignisfolge, victorGesehen) | Hale lässt den Bildschirm da, er erscheint erst nach dem Gespräch. Empfehlung: Rollpult als Möbel mit Auftritt (wie Figuren) oder Fassung erst beim nächsten Betreten |
+| Wolff spricht mit dem Rücken zum Helden (052) | Die Zuwendung (zuwendungsschicht.ts) dreht ihn eigentlich; das Protokoll zeigt „blickt unten“ bei Held darüber, also hat sie nicht gegriffen. Ursache ohne Nachstellen nicht sicher (Kandidaten: Tagesablauf-Standbildrahmen, Ansprechen durch die Figur); Ansprechprobe auf mapleFalls.aussen empfohlen |
+| Okafor und Juno auf einem Feld (085), Held überdeckt die Stammbank (128) | Begleiterin auf einem Spurfeld, auf das Okafor geht; Ansprechfeld vor Sitzbänken wie die Theken-Regel von S4; nicht in dieser Runde |
+| Offene Treppe neben der verschlossenen Treppenhaustür (Bibliothek) | Karte oder Bauteile (S3) |
 | Flussweg-Gegnerin ohne Aktion | Kein Auslöser in der Nähe, also nicht der Ansprechvorrang; Ursache noch nicht gefunden |
 
 ## Bildwünsche (an den Bild-Helfer)

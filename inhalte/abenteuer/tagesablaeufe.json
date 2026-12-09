@@ -2245,7 +2245,7 @@
           "von": 21,
           "bis": 23,
           "karte": "ironwood.kantine",
-          "feld": [14, 9],
+          "feld": [12, 6],
           "tut": "steht",
           "blick": "unten"
         },
@@ -2259,7 +2259,7 @@
           "von": 2,
           "bis": 6,
           "karte": "ironwood.kantine",
-          "feld": [14, 9],
+          "feld": [12, 6],
           "tut": "steht",
           "blick": "unten"
         }
@@ -4623,7 +4623,7 @@
           "von": 6,
           "bis": 10,
           "karte": "desertSprings.garage",
-          "feld": [4, 5],
+          "feld": [9, 4],
           "tut": "steht"
         },
         {
@@ -4631,7 +4631,7 @@
           "von": 10,
           "bis": 18,
           "karte": "desertSprings.garage",
-          "feld": [4, 5],
+          "feld": [9, 4],
           "tut": "steht"
         },
         {

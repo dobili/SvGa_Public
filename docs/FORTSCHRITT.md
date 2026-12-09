@@ -1,3 +1,11 @@
+Stand: 9.12.2026 mittags (Haupt-Chat): **0.3.181** (Fahrradsymbol in der Leiste, Rad schneller als
+Rennen, Joystick ohne Hänger, Abstand vor „Weiter“); **0.3.180** (echte Radbilder für Held,
+Heldin, Juno; Logik S1/S2, Bilder S3, Gangart S4). Kontingent wieder voll; neue Runde verteilt:
+S1 Punkte 2, 4, 5 (Begleiter-#gehe, Sätze zurück, Licht), S2 Punkt 1 und 6 (Sitzen), S3 Punkt 3
+(restliche Bilder, Gemini), S4 Punkt 9 und Radreste (CI, Auf/Ab speichern, Paketskript unter 400
+Zeilen, Browserprobe), S5 Punkt 7 (Spieler-Durchlauf, Funde nur melden). Die Liste unten ist der
+Stand vor dieser Runde; Erledigtes melden die Helfer.
+
 Stand: 9.12.2026 morgens (Haupt-Chat): **0.3.179** (dazu: Abendrot am Felsbogen, Glut in Pinewood, Hotelzimmer mit Ambrose); **0.3.178** (Rennbilder, Ansprechen vor dem Gesicht, strenge
 Prüfung Akt 3/4/Nachspiel, Begleiter gehen und Figuren sitzen im Gespräch, Bilder von S3). Kontingent
 fast leer; die nächste Sitzung macht genau hier weiter.

@@ -46,7 +46,7 @@ import { radbilderFuer, type Radbilder } from "./radbogen";
 const LATERNE = "laterne";
 /** Gegenstand Fahrrad und sein Tempofaktor draußen beim großen Ausschlag (docs/spiel/08, W3). */
 const FAHRRAD = "fahrrad";
-const FAHRRAD_TEMPO = 2;
+const FAHRRAD_TEMPO = 2.8;
 const MS_JE_SEKUNDE = 1000;
 
 /** Was die Oberwelt beim Laden mitgibt. */

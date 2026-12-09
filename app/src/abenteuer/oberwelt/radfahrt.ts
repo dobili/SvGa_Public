@@ -17,9 +17,9 @@
  */
 
 /** Tempofaktor auf dem Rad beim kleinen Ausschlag (Gehen = 1). */
-export const RAD_LANGSAM = 1.3;
+export const RAD_LANGSAM = 1.5;
 /** Tempofaktor auf dem Rad beim großen Ausschlag, wenn die Szene keinen nennt. */
-export const RAD_SCHNELL = 2;
+export const RAD_SCHNELL = 2.8;
 
 /** Was der Knopf zeigt: ob es hier ein Rad gibt und ob der Held gerade auf ihm sitzen will. */
 export interface Radlage {

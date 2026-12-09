@@ -1,4 +1,5 @@
 /** Tests der Radregeln (radfahrt.ts): Knopf, Kartenwechsel, Tempo und Tretbilder. */
+import { RENNFAKTOR } from "./gangart";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   RAD_LANGSAM,
@@ -73,5 +74,10 @@ describe("Tempo auf dem Rad", () => {
     expect(radbildzeit(RAD_LANGSAM)).toBeCloseTo(1);
     expect(radbildzeit(2)).toBeCloseTo(2 / RAD_LANGSAM);
     expect(radbildzeit(0)).toBeGreaterThan(0);
+  });
+
+  it("Rad schnell ist schneller als Rennen, Rad langsam schneller als Gehen (Autor 9.12.2026)", () => {
+    expect(radfaktor(true)).toBeGreaterThan(RENNFAKTOR * 1.4);
+    expect(radfaktor(false)).toBeGreaterThan(1);
   });
 });

@@ -14,9 +14,8 @@
  * Ring. Ein Daumen darauf ist gewöhnliche Joystick-Eingabe; mit der Tastatur ausgelöst (Enter,
  * Leertaste) machen sie einen Schritt. Die Oberflächentests tippen sie an wie früher die Pfeile.
  * Für Tests steht die Lage an `data-richtung`, `data-blick` und `data-gangart` des Joysticks.
- * Mit Fahrrad draußen dazu der Knopf „Absteigen“/„Aufsteigen“ (Radknopf.tsx, 9.12.2026).
  * Abhängigkeiten: joystick.ts, joystick.css, achtrichtung.ts, heldsteuerung.ts (Typ),
- * gehalteneeingabe.ts, Radknopf.tsx.
+ * gehalteneeingabe.ts.
  */
 import {
   useEffect,
@@ -32,7 +31,6 @@ import type { Hauptrichtung } from "./achtrichtung";
 import { merkeJoystick } from "./gehalteneeingabe";
 import type { Steuereingabe } from "./heldsteuerung";
 import { joystickLage, RUHE, type Joysticklage } from "./joystick";
-import { Radknopf } from "./Radknopf";
 import "./joystick.css";
 
 const MARKEN: readonly Hauptrichtung[] = ["oben", "links", "rechts", "unten"];
@@ -51,6 +49,45 @@ function mitteVon(feld: HTMLElement): { readonly x: number; readonly y: number }
 /** Die Eingabe zu einer Lage (null ohne Richtung). */
 function eingabeAus(lage: Joysticklage): Steuereingabe | null {
   return lage.richtung && lage.blick ? { richtung: lage.richtung, blick: lage.blick } : null;
+}
+
+/**
+ * Sicherheitsnetz gegen einen hängenden Joystick (Befund des Autors 9.12.2026: etwa einmal am Tag
+ * lief der Held nach dem Loslassen allein weiter, nur ein Neustart half). Warum: Safari meldet das
+ * Loslassen nicht immer am Joystick (er war kurz verdeckt oder ein Fenster lag darüber, eine
+ * Systemgeste nahm den Finger, die App ging in den Hintergrund). Darum lassen auch los: Loslassen
+ * oder Abbruch desselben Fingers irgendwo im Fenster, das Verstecken der Seite und der Verlust des
+ * Fokus, und das Verschwinden des Joysticks. Eingaben: Ref des gehaltenen Fingers, Rückruf zum
+ * Loslassen (tut ohne Finger nichts).
+ */
+function useNotloslassen(finger: { readonly current: number | null }, lasseLos: () => void): void {
+  const rueckruf = useRef(lasseLos);
+  useEffect(() => {
+    rueckruf.current = lasseLos;
+  });
+  useEffect(() => {
+    const amFinger = (e: globalThis.PointerEvent) => {
+      if (e.pointerId === finger.current) rueckruf.current();
+    };
+    const immer = () => rueckruf.current();
+    const versteckt = () => {
+      if (document.visibilityState === "hidden") rueckruf.current();
+    };
+    window.addEventListener("pointerup", amFinger, true);
+    window.addEventListener("pointercancel", amFinger, true);
+    window.addEventListener("blur", immer);
+    window.addEventListener("pagehide", immer);
+    document.addEventListener("visibilitychange", versteckt);
+    return () => {
+      // Verschwindet der Joystick mit dem Daumen darauf, hält auch die Szene an.
+      rueckruf.current();
+      window.removeEventListener("pointerup", amFinger, true);
+      window.removeEventListener("pointercancel", amFinger, true);
+      window.removeEventListener("blur", immer);
+      window.removeEventListener("pagehide", immer);
+      document.removeEventListener("visibilitychange", versteckt);
+    };
+  }, [finger]);
 }
 
 /** Zeiger auf dem Joystick: Lage verfolgen, Wechsel melden, Loslassen hält an. */
@@ -78,7 +115,16 @@ function useJoystickzeiger(
     const mitte = mitteVon(e.currentTarget);
     melde(joystickLage(e.clientX - mitte.x, e.clientY - mitte.y, lageRef.current));
   };
+  const lasseLos = () => {
+    if (finger.current === null) return;
+    finger.current = null;
+    melde(RUHE);
+  };
+  useNotloslassen(finger, lasseLos);
   const beginne = (e: PointerEvent<HTMLDivElement>) => {
+    // Ein Finger, dessen Loslassen nie ankam (Joystick kurz verdeckt, Systemgeste), hält nicht
+    // mehr fest: Der neue Finger übernimmt (Befund des Autors 9.12.2026, Held lief allein weiter).
+    if (finger.current !== null && !e.currentTarget.hasPointerCapture(finger.current)) lasseLos();
     if (finger.current !== null) return;
     e.preventDefault();
     finger.current = e.pointerId;
@@ -89,9 +135,7 @@ function useJoystickzeiger(
     if (e.pointerId === finger.current) folge(e);
   };
   const ende = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerId !== finger.current) return;
-    finger.current = null;
-    melde(RUHE);
+    if (e.pointerId === finger.current) lasseLos();
   };
   return { lage, beginne, bewege, ende };
 }
@@ -189,7 +233,6 @@ export function Joystick({
           {zweiteAktion.text}
         </button>
       )}
-      <Radknopf />
     </>
   );
 }

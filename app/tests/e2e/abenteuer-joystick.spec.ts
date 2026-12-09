@@ -140,3 +140,29 @@ for (const format of [
     });
   });
 }
+
+test("Joystick hängt nicht: Fokusverlust mit dem Daumen darauf hält den Helden an", async ({
+  page,
+}) => {
+  // Befund des Autors 9.12.2026: Der Held lief nach dem Loslassen allein weiter, weil das
+  // Loslassen nicht am Joystick ankam (App im Hintergrund, Systemgeste).
+  await starteMitStand(page, WIESE);
+  const joystick = page.getByTestId("abenteuer-joystick");
+  const box = await joystick.boundingBox();
+  if (!box) throw new Error("Joystick ohne Lage");
+  const mitte = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await page.mouse.move(mitte.x, mitte.y);
+  await page.mouse.down();
+  await page.mouse.move(mitte.x - SCHRAEG_PX * 2, mitte.y, { steps: 4 });
+  await expect(joystick).toHaveAttribute("data-richtung", "links");
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(joystick).not.toHaveAttribute("data-richtung", /./);
+  // Der Held läuft noch bis zur Mitte seiner Kachel aus, dann steht er.
+  await page.waitForTimeout(HALTEN_MS);
+  const stand = await kachel(page);
+  await page.waitForTimeout(HALTEN_MS);
+  expect(await kachel(page)).toEqual(stand);
+  await page.mouse.up();
+  // Ein neuer Druck steuert wieder.
+  await ziehe(page, -SCHRAEG_PX * 2, 0, "links");
+});

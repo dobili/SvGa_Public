@@ -17,6 +17,7 @@ import { spielminuteJetzt } from "../regeln/spieluhr";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { Muenzanzeige } from "./Muenzanzeige";
+import { Radknopf } from "./Radknopf";
 import { Sonnenstand } from "./Sonnenstand";
 
 /** Ein Knopf der Leiste: Zeichen (sichtbar) und Name (zugänglicher Name). */
@@ -92,6 +93,7 @@ export function Kopfleiste(props: {
             beiKlick={props.beiReisen}
           />
         )}
+        <Radknopf />
         <Sonnenstand spielminute={spielminuteJetzt(props.stand)} />
       </nav>
       <Muenzanzeige muenzen={props.stand.muenzen} immer={props.imLaden} />

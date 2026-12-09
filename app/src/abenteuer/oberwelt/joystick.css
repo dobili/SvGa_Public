@@ -97,38 +97,8 @@
   hyphens: manual;
 }
 
-/* Knopf „Absteigen“/„Aufsteigen“ (Radknopf.tsx, 9.12.2026): klein über dem Joystick auf seiner
-   Seite, damit der Daumen ihn ohne Umgreifen trifft; quer über dem Joystick links. */
-.bildschirm-abenteuer .abenteuer-radknopf {
-  position: absolute;
-  z-index: 2;
-  right: var(--daumen-rand);
-  bottom: calc(var(--kreuz-unten) + var(--kreuz-hoehe));
-  min-height: var(--leistenknopf, 44px);
-  font-size: var(--groesse-klein, 0.875rem);
-}
-
-[data-steuerkreuz="links"] .abenteuer-radknopf {
-  right: auto;
-  left: var(--daumen-rand);
-}
-
-@media (orientation: landscape) and (max-height: 600px) {
-  .bildschirm-abenteuer .abenteuer-radknopf {
-    right: auto;
-    left: var(--daumen-links, var(--daumen-rand));
-    bottom: calc(var(--daumen-unten) + var(--kreuz-hoehe));
-  }
-}
-
-/* Hinter Fenstern mit Pflichtknopf ruht er wie der Joystick (bedienung.css). */
-.abenteuer-welt:has(
-    :is(
-      .abenteuer-ergebnis:not(.abenteuer-meldung, .lade, .fehlertext),
-      .abenteuer-meldung > .abenteuer-fundbild,
-      .abenteuer-menue
-    )
-  )
-  .abenteuer-radknopf {
-  visibility: hidden;
+/* Fahrradknopf: seit 9.12.2026 als Symbol oben in der Leiste (Kopfleiste.tsx, Radknopf.tsx);
+   zu Fuß ist das Symbol blass. */
+.abenteuer-radknopf[data-faehrt="nein"] .abenteuer-leiste-zeichen {
+  opacity: 0.45;
 }

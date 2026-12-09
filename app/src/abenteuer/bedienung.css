@@ -193,11 +193,12 @@
   display: block;
   min-width: 40%;
   min-height: 48px;
-  margin: var(--raster) auto 0 0;
+  /* Abstand zum letzten Satz (Wunsch des Autors 9.12.2026: „Weiter“ klebte am Text). */
+  margin: calc(var(--raster) * 3) auto 0 0;
 }
 
 [data-steuerkreuz="links"] .abenteuer-dialog-weiter {
-  margin: var(--raster) 0 0 auto;
+  margin: calc(var(--raster) * 3) 0 0 auto;
 }
 
 .abenteuer-dialog-text[data-weiter="ja"] {

@@ -259,6 +259,7 @@ export function zeigeBegleiterRad(
 ): boolean {
   const fuss = `figur:${name}`;
   const richteAus = (s: Phaser.GameObjects.Sprite) => s.setOrigin(MITTE, fussUrsprungY(s, kachel));
+  if (index && wechseltRad(sprite, fuss, index, lage, richteAus)) return true;
   if (lage.faehrt && index) {
     const zeitmass = radbildzeit(lage.tempo / GEHTEMPO);
     const zeige = { richtung: lage.richtung, blick: lage.blick, zeitmass };
@@ -266,4 +267,43 @@ export function zeigeBegleiterRad(
   }
   zeigeZuFuss(sprite, fuss, standbild(lage.blick), richteAus);
   return false;
+}
+
+/** Sprite-Daten: Ende der laufenden Auf- oder Absteigeanimation eines Begleiters (Spielzeit). */
+const WECHSEL_BIS = "radwechselBis";
+/** Sprite-Daten: Der Begleiter wurde schon einmal gezeigt (beim ersten Bild kein Aufsteigen). */
+const SCHON_GEZEIGT = "radSchonGezeigt";
+/** Sprite-Daten: Ziel der laufenden Animation (true: auf dem Rad, false: zu Fuß). */
+const WECHSEL_ZIEL = "radwechselZiel";
+
+/**
+ * Auf- und Absteigen eines Begleiters (Wunsch des Autors 9.12.2026: Juno hat eine eigene
+ * Aufsteigeanimation). Wechselt der Held zwischen Rad und zu Fuß, spielt der Begleiter seine
+ * Aufsteigebilder (vorwärts oder rückwärts) und behält sie, bis sie durch sind.
+ * Ausgabe: true, solange die Animation läuft (der Aufrufer zeigt dann nichts anderes).
+ * Sonderfall: beim ersten Bild nach dem Laden kein Wechsel, die Figur erscheint gleich passend.
+ */
+function wechseltRad(
+  sprite: Phaser.GameObjects.Sprite,
+  fuss: string,
+  index: Radindex,
+  lage: Begleiterlage,
+  richteAus: (s: Phaser.GameObjects.Sprite) => void,
+): boolean {
+  const jetzt = sprite.scene.time.now;
+  const bis = sprite.getData(WECHSEL_BIS) as number | undefined;
+  if (bis !== undefined && jetzt < bis) return true;
+  const ersteMal = sprite.getData(SCHON_GEZEIGT) !== true;
+  sprite.setData(SCHON_GEZEIGT, true);
+  // Nach einer Animation zählt ihr Ziel (beim Absteigen liegt noch der Radbogen auf der Figur).
+  const ziel = sprite.getData(WECHSEL_ZIEL) as boolean | undefined;
+  sprite.setData(WECHSEL_BIS, undefined);
+  sprite.setData(WECHSEL_ZIEL, undefined);
+  const aufRad = ziel ?? sprite.texture.key === radschluessel(fuss);
+  if (ersteMal || aufRad === lage.faehrt) return false;
+  const dauer = spieleAufsteigen(sprite, fuss, index, { blick: lage.blick, ab: aufRad }, richteAus);
+  if (dauer <= 0) return false;
+  sprite.setData(WECHSEL_ZIEL, lage.faehrt);
+  sprite.setData(WECHSEL_BIS, jetzt + dauer);
+  return true;
 }

@@ -1,5 +1,79 @@
 {
   "moebel": {
+    "ca12WandbildschirmAus": {
+      "quelle": "spiel/eigene/wandbildschirm_aus.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "beschreibung": "Wandbildschirm wie ca12Wandbildschirm, ausgeschaltet: dunkle Bildfläche mit Glanzstreifen (S5, 9.12.2026, capital-arena-halle.ink: „An den Wänden gehen die Bildschirme aus“; werkzeuge/akt34_bilder_0912.py)"
+    },
+    "ca27TribuenePublikumSteht": {
+      "quelle": "spiel/eigene/tribuene_publikum_stehend.png",
+      "lauf": "waagrecht",
+      "breite": 64,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "bank",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "blick": "unten",
+      "hinweis": "Holztribüne wie ca27TribuenePublikum, dasselbe Publikum im Stehen, Schals über den Köpfen (S5, 9.12.2026, capital-arena-halle.ink: „Nova sucht, und sie findet ihre Eltern – sie stehen auch“; werkzeuge/akt34_bilder_0912.py)",
+      "maske_fein": [
+        "................",
+        "................",
+        "#..............#",
+        "################",
+        "#..............#",
+        "#..............#",
+        "#..............#",
+        "#..............#",
+        "#..............#",
+        "#..............#",
+        "#..............#",
+        "#..............#"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": [
+        "#..#",
+        "....",
+        "...."
+      ],
+      "sortierlinie": 15,
+      "teilbereiche": [
+        {
+          "rechteck": [
+            3,
+            23,
+            61,
+            31
+          ],
+          "sortierlinie": 23
+        },
+        {
+          "rechteck": [
+            3,
+            31,
+            61,
+            38
+          ],
+          "sortierlinie": 31
+        },
+        {
+          "rechteck": [
+            3,
+            38,
+            61,
+            46
+          ],
+          "sortierlinie": 38
+        }
+      ]
+    },
     "ca12BuehneTief": {
       "quelle": "spiel/eigene/buehne_finale_tief.png",
       "blickziel": true,

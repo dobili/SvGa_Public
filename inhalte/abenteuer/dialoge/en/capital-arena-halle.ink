@@ -56,6 +56,7 @@ VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR vorrundeGeschafft = false
 VAR aussageGesehen = false
+VAR bildschirmeAus = false
 VAR vorDemFinaleGesehen = false
 VAR finaleBesprochen = false
 VAR angesehenBanner = false
@@ -365,7 +366,8 @@ That is my mistake, and it isn't a small one. The children did what adults asked
 I'll name one name, because it's on the contracts: Mr. Dorrance, Sales. He no longer works for the company. #sprecher:turnierleiterin #stimmung:nachdenklich
 * [Look at the walls]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38): Die Bildschirme hängen nur an der Nordwand über den Tribünen, ohne Fassung „aus“ (Bildwunsch); Kamera dorthin.
-- Above the stands the screens go dark. One after another. #sprecher:erzaehler #klang:abschaltton #pause:2 #schwenk:ca7Banner
+- ~ bildschirmeAus = true
+Above the stands the screens go dark. One after another. #sprecher:erzaehler #klang:abschaltton #pause:2 #schwenk:ca7Banner
 -> aussage_victor
 
 === aussage_victor ===

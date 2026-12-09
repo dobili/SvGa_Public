@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 91,
+ "nextobjectid": 94,
  "layers": [
   {
    "id": 1,
@@ -3799,11 +3799,44 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht bildschirmeAus"
       }
      ]
     },
     {
      "id": 89,
+     "name": "ca12WandbildschirmAus",
+     "type": "moebel",
+     "x": 80,
+     "y": 8,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "bildschirmeAus"
+      }
+     ]
+    },
+    {
+     "id": 90,
      "name": "ca12Wandbildschirm",
      "type": "moebel",
      "x": 128,
@@ -3822,11 +3855,44 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht bildschirmeAus"
       }
      ]
     },
     {
-     "id": 90,
+     "id": 91,
+     "name": "ca12WandbildschirmAus",
+     "type": "moebel",
+     "x": 128,
+     "y": 8,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "bildschirmeAus"
+      }
+     ]
+    },
+    {
+     "id": 92,
      "name": "ca12Wandbildschirm",
      "type": "moebel",
      "x": 368,
@@ -3845,6 +3911,39 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht bildschirmeAus"
+      }
+     ]
+    },
+    {
+     "id": 93,
+     "name": "ca12WandbildschirmAus",
+     "type": "moebel",
+     "x": 368,
+     "y": 8,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "bildschirmeAus"
       }
      ]
     }

@@ -1,5 +1,18 @@
 {
   "moebel": {
+    "sc16GipfelWolken": {
+      "quelle": "spiel/eigene/gipfel_wolken.png",
+      "breite": 48,
+      "hoehe": 36,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "ragt aus dem Wolkenmeer, die Felder darunter sperren ohnehin",
+      "hinweis": "zwei verschneite Gipfel, die aus dem Wolkenmeer ragen, der Fuß in Wolken (S5, 9.12.2026, summit-city-bergstation.ink: „Die Gipfel ragen daraus hervor wie Inseln“; werkzeuge/akt34_bilder_0912.py)",
+      "ebene": "boden"
+    },
     "sc15OhrensesselBlickRechts": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_217.png",
       "varianten": {

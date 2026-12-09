@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 45,
+ "nextobjectid": 47,
  "layers": [
   {
    "id": 1,
@@ -2029,6 +2029,57 @@
     },
     {
      "id": 43,
+     "name": "sc16GipfelWolken",
+     "type": "moebel",
+     "x": 32,
+     "y": 10,
+     "width": 48,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "name": "sc16GipfelWolken",
+     "type": "moebel",
+     "x": 176,
+     "y": 4,
+     "width": 48,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 45,
      "name": "sc27BankHolz",
      "type": "moebel",
      "x": 48,
@@ -2051,7 +2102,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "sc27BankHolz",
      "type": "moebel",
      "x": 112,

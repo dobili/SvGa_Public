@@ -56,6 +56,7 @@ VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR vorrundeGeschafft = false
 VAR aussageGesehen = false
+VAR bildschirmeAus = false
 VAR vorDemFinaleGesehen = false
 VAR finaleBesprochen = false
 VAR angesehenBanner = false
@@ -365,7 +366,8 @@ Das ist mein Fehler, und er ist nicht klein. Die Kinder haben getan, was Erwachs
 Ich nenne einen Namen, weil er auf den Verträgen steht: Mr. Dorrance, Vertrieb. Er ist nicht mehr im Haus. #sprecher:turnierleiterin #stimmung:nachdenklich
 * [Zu den Wänden sehen]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38): Die Bildschirme hängen nur an der Nordwand über den Tribünen, ohne Fassung „aus“ (Bildwunsch); Kamera dorthin.
-- Über den Tribünen gehen die Bildschirme aus. Einer nach dem anderen. #sprecher:erzaehler #klang:abschaltton #pause:2 #schwenk:ca7Banner
+- ~ bildschirmeAus = true
+Über den Tribünen gehen die Bildschirme aus. Einer nach dem anderen. #sprecher:erzaehler #klang:abschaltton #pause:2 #schwenk:ca7Banner
 -> aussage_victor
 
 === aussage_victor ===

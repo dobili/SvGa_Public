@@ -164,6 +164,17 @@
       "feld": [17, 4]
     },
     {
+      "moebel": "sc16GipfelWolken",
+      "feld": [2, 0],
+      "versatz": [0, 10]
+    },
+    {
+      "moebel": "sc16GipfelWolken",
+      "feld": [11, 0],
+      "versatz": [0, 4],
+      "spiegeln": true
+    },
+    {
       "moebel": "ca7StuhlRechts",
       "feld": [4, 12],
       "zu": "brett1"

@@ -1270,3 +1270,28 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Blickrichtung), höchstens vier Schritte. Dann siehst du sie im Gespräch von vorn, nicht ihren
       Hinterkopf (Herr Wolff). Ist das Feld besetzt oder zu weit, bleibst du stehen. **Antwort:**
       „N3110 ok“ oder wo es stört.
+
+- [ ] N3423. **Weitere Figurenbilder für PixelLab (Schach-Abenteuer, Akt 3 und 4, strenge Prüfung
+      9.12.2026):** Gleicher Weg wie N3421. Bis die Bilder da sind, erzählen die Texte das Stehen.
+      Sitzen auf Möbeln geht im Spiel inzwischen (`#stelle:wer>x,y>sitzt`), sobald die Figur ein
+      Stuhlbild hat. Mira hat es schon, für Mira auf dem flachen Stein (Canyon) und auf dem
+      Reifenstapel (Garage) braucht es also nichts Neues. In PixelLab je Figur „Create State“ mit
+      diesem Wortlaut, ein Export je Zustand:
+      1. Ambrose: „Sitting on an invisible chair, eyes open, hands on lap“ (Stein am Felsbogen,
+         Ölfass in der Garage). Am Fenster steht er mit dem Rücken zum Betrachter, dafür reicht
+         das vorhandene Bild nach Norden.
+      2. Ambrose: „Standing, crying, one hand covering the mouth“ (Antiquariat Desert Springs).
+      3. Tomás: „Lying on the back on the floor, arms raised as if working on something above“
+         (unter dem Auto in der Garage).
+      4. Graham Hale und Victor, je: „Standing, hugging someone in front, both arms wrapped
+         around“ (Umarmung nach dem Finale). Dazu für Graham Hale, dessen Bild das Telefon am
+         Ohr hat: „Standing, arms relaxed at the sides, hands empty, no phone“ (Finale).
+      5. Mama im Kittel, als neue Figur aus Mama („Create Character“ mit ihrem Bild als
+         Vorlage): „same woman, wearing a light blue work smock over her clothes“ (Notzelt Port
+         Delacroix).
+      6. Bote, neue Figur: „Man in his forties, plain grey suit, white shirt, no tie, short dark
+         hair, carrying a thin envelope“ (Summit City, Hütte).
+      Das stehende Publikum auf der Tribüne der Capital Arena ist kein PixelLab-Bild, sondern
+      ein Kartenbild; das zeichnet Claude.
+      Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
+      **Antwort:** „N3423 geliefert“ (mit Dateinamen) oder „N3423: ohne Nr. X“.

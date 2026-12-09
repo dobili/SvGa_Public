@@ -677,6 +677,33 @@
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
   },
+  "ca27TribuenePublikumSteht": {
+    "bauteile": [
+      {
+        "typ": "gelaender",
+        "rahmen": [0, 7, 3, 47],
+        "hinweis": "Pfosten links"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [61, 7, 64, 47],
+        "hinweis": "Pfosten rechts"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [3, 10, 61, 15],
+        "hinweis": "Rückenlehne oben"
+      },
+      {
+        "typ": "sitzstufe",
+        "rahmen": [3, 15, 61, 46],
+        "richtung": "unten",
+        "reihen": 4,
+        "hinweis": "vier Sitzstufen mit Publikum, begehbar"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 28.11.2026"
+  },
   "ca7Arena": {
     "bauteile": [
       {

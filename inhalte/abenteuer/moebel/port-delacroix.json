@@ -956,7 +956,7 @@
       "blick": "unten"
     },
     "pd6Werkstatt": {
-      "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_2_16x16.png",
+      "quelle": "spiel/eigene/flut/pd6Werkstatt.png",
       "breite": 160,
       "hoehe": 144,
       "kollision": true,
@@ -1392,7 +1392,7 @@
       "blick": "unten"
     },
     "pd18MusikhausRuine": {
-      "quelle": "spiel/eigene/musikhaus_ruine_schild.png",
+      "quelle": "spiel/eigene/flut/pd18MusikhausRuine.png",
       "breite": 208,
       "hoehe": 160,
       "kollision": true,
@@ -1404,7 +1404,7 @@
         [6, 10],
         [7, 10]
       ],
-      "beschreibung": "Musikhaus von Port Delacroix als Ruine vor dem Wiederaufbau (Gemini K6, 26.11.2026): Schindeldach mit Loch und Planen, vernagelte Fenster, schiefe Tür, Gras am Sockel; etwa 10 Kacheln breit, mittig auf 13",
+      "beschreibung": "Musikhaus von Port Delacroix als Ruine vor dem Wiederaufbau (Gemini K6, 26.11.2026): Schindeldach mit Loch und Planen, vernagelte Fenster, schiefe Tür, Gras am Sockel; über dem Eingang kein Schild mehr, nur zwei krumme Schrauben (S5, 9.12.2026, port-delacroix-aussen.ink: „Das Schild ist abgefallen“); etwa 10 Kacheln breit, mittig auf 13",
       "maske_fein": [
         "....................................................",
         "....................................................",
@@ -2022,7 +2022,7 @@
       "gebaeude": true
     },
     "pd7Villa2": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Villa_2.png",
+      "quelle": "spiel/eigene/flut/pd7Villa2.png",
       "breite": 144,
       "hoehe": 208,
       "kollision": true,
@@ -2298,7 +2298,7 @@
       "gebaeude": true
     },
     "pd7Laden4": {
-      "quelle": "spiel/eigene/laden_tabak.png",
+      "quelle": "spiel/eigene/flut/pd7Laden4.png",
       "breite": 80,
       "hoehe": 128,
       "kollision": true,
@@ -2368,7 +2368,7 @@
       "gebaeude": true
     },
     "pd7Markt5": {
-      "quelle": "spiel/eigene/laden_buecher.png",
+      "quelle": "spiel/eigene/flut/pd7Markt5.png",
       "breite": 112,
       "hoehe": 144,
       "kollision": true,
@@ -2658,7 +2658,7 @@
       "gebaeude": true
     },
     "pd7Reihenhaus2": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_7_Example_2.png",
+      "quelle": "spiel/eigene/flut/pd7Reihenhaus2.png",
       "breite": 48,
       "hoehe": 192,
       "kollision": true,
@@ -2733,7 +2733,7 @@
       "gebaeude": true
     },
     "pd7Stadthaus": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_44.png",
+      "quelle": "spiel/eigene/flut/pd7Stadthaus.png",
       "breite": 96,
       "hoehe": 128,
       "kollision": true,
@@ -3868,7 +3868,7 @@
       "ebene": "boden"
     },
     "pd17Turnhalle": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_6.png",
+      "quelle": "spiel/eigene/flut/pd17Turnhalle.png",
       "breite": 208,
       "hoehe": 256,
       "kollision": true,
@@ -4039,7 +4039,7 @@
       "ebene": "boden"
     },
     "pd01KreolhausGelb": {
-      "quelle": "spiel/eigene/kreolhaus_gelb.png",
+      "quelle": "spiel/eigene/flut/pd01KreolhausGelb.png",
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4107,7 +4107,7 @@
       "boden_bereiche": [[52, 146, 76, 154]]
     },
     "pd01KreolhausBlau": {
-      "quelle": "spiel/eigene/kreolhaus_blau.png",
+      "quelle": "spiel/eigene/flut/pd01KreolhausBlau.png",
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4175,7 +4175,7 @@
       "boden_bereiche": [[52, 146, 76, 154]]
     },
     "pd01KreolhausGruen": {
-      "quelle": "spiel/eigene/kreolhaus_gruen.png",
+      "quelle": "spiel/eigene/flut/pd01KreolhausGruen.png",
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4243,7 +4243,7 @@
       "boden_bereiche": [[52, 146, 76, 154]]
     },
     "pd01KreolhausRosa": {
-      "quelle": "spiel/eigene/kreolhaus_rosa.png",
+      "quelle": "spiel/eigene/flut/pd01KreolhausRosa.png",
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4310,7 +4310,7 @@
       "sortierlinie": 150
     },
     "pd01KreolladenBlau": {
-      "quelle": "spiel/eigene/kreolladen_blau.png",
+      "quelle": "spiel/eigene/flut/pd01KreolladenBlau.png",
       "breite": 80,
       "hoehe": 128,
       "kollision": true,
@@ -4359,7 +4359,7 @@
       "sortierlinie": 120
     },
     "pd01KreolladenGelb": {
-      "quelle": "spiel/eigene/kreolladen_gelb.png",
+      "quelle": "spiel/eigene/flut/pd01KreolladenGelb.png",
       "breite": 80,
       "hoehe": 128,
       "kollision": true,
@@ -4408,7 +4408,7 @@
       "sortierlinie": 120
     },
     "pd01KreolladenMinze": {
-      "quelle": "spiel/eigene/kreolladen_minze.png",
+      "quelle": "spiel/eigene/flut/pd01KreolladenMinze.png",
       "breite": 112,
       "hoehe": 144,
       "kollision": true,

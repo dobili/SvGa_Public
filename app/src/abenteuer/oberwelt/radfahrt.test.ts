@@ -11,6 +11,8 @@ import {
   setzeRadVerfuegbar,
   sollFahren,
   merkeRadSpeicher,
+  radImGespraech,
+  setzeRadImGespraech,
   RAD_VARIABLE,
   setzeRadWunsch,
   vergissRad,
@@ -101,5 +103,28 @@ describe("Abgestiegen im Spielstand (9.12.2026)", () => {
     expect(sollFahren()).toBe(false);
     setzeRadWunsch({});
     expect(sollFahren()).toBe(true);
+  });
+});
+
+describe("im Gespräch zu Fuß (Spieltest 0.3.181)", () => {
+  afterEach(vergissRad);
+
+  it("steigt im Gespräch ab und danach wieder auf, ohne den Wunsch zu ändern", () => {
+    setzeRadVerfuegbar(true);
+    setzeRadImGespraech(true);
+    expect(sollFahren()).toBe(false);
+    expect(radImGespraech()).toBe(true);
+    expect(radlage().faehrt).toBe(true); // der Wunsch bleibt
+    setzeRadImGespraech(false);
+    expect(sollFahren()).toBe(true);
+  });
+
+  it("wer schon abgestiegen war, bleibt nach dem Gespräch zu Fuß", () => {
+    setzeRadVerfuegbar(true);
+    wechsleRad();
+    setzeRadImGespraech(true);
+    expect(radImGespraech()).toBe(false);
+    setzeRadImGespraech(false);
+    expect(sollFahren()).toBe(false);
   });
 });

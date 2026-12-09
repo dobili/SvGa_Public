@@ -20,6 +20,7 @@ import { FIGURFAKTOR } from "./figurbilder";
 import { richteProtokollhakenEin } from "./protokollhaken";
 import { richteGehwegmessungEin } from "./gehwegmessung";
 import { richteRennmessungEin } from "./rennmessung";
+import { SZENE_BEREIT } from "./szenebereit";
 import { raeumePhaserNachlassAuf } from "./phaserNachlass";
 import { Oberweltszene, type Szenendaten } from "./szene";
 import { legeSpeicherAn } from "./texturanbindung";
@@ -229,6 +230,7 @@ function starteSzene(s: Sitzung, daten: Szenendaten): void {
     // Erst anmelden, dann starten: Liegt alles schon im Texturspeicher, läuft create sofort.
     s.spiel.scene.add(SZENE, szene, false);
     szene.events.once(Phaser.Scenes.Events.CREATE, () => {
+      s.spiel.registry.set(SZENE_BEREIT, true);
       schreibeDiagnose(s);
       richteProtokollhakenEin(szene.fuehrungszugang()); // nur im Spieler-Durchlauf
       richteGehwegmessungEin(szene.fuehrungszugang()); // nur in der Gehwegprobe
@@ -254,6 +256,7 @@ export function zeigeKarte(
   haengeAn(s, element);
   // Hörer am Spiel vor dem Start: Liegt alles im Texturspeicher, läuft create sofort.
   vorStart(s.spiel);
+  s.spiel.registry.set(SZENE_BEREIT, false); // bis create der neuen Szene (wennSzeneBereit)
   const los = () => starteSzene(s, daten);
   if (s.spiel.isRunning) los();
   else s.wartet = los; // nur die zuletzt gewünschte Karte zählt

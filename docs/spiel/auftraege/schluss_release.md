@@ -451,3 +451,19 @@ Rennprobe mit Fahrrad: klein lauf@24 60 px/s, groß renn@120/132 112 bis 119 px/
 - (9) Nach dem Absteigen zeigte Juno beim Rennen etwa 40 % Gehbilder, bis ihr gleitendes Tempo die
   Rennschwelle erreichte. Jetzt Rennbilder auch, solange der Held rennt (gefolgeschicht.ts,
   heldRennt). Radprobe: zu Fuß rennend Juno nur noch Rennbilder.
+
+## Rad im Gespräch, Abstand, Glasbrücke (9.12.2026, S5 Akt 3)
+
+- Abstand auf dem Rad: zwei Felder je Begleiter (regeln/gefolge.ts, spurplatz), damit sich die
+  Räder nicht berühren; zu Fuß wie bisher.
+- (A) Im Gespräch zu Fuß: kern.ts meldet das Gespräch an radfahrt.ts (setzeRadImGespraech);
+  sollFahren ist dann false, der Wunsch im Spielstand bleibt. heldbild.ts steigt sofort ab, ohne
+  Animation; danach steigt der Held wieder auf, wenn er vorher fuhr. Juno folgt dem Helden.
+- (B) Glasbrücke: Ursache gefunden. Der Ankunftsdialog öffnet, sobald die Kartendaten da sind; die
+  neue Szene startet erst danach (außerhalb des Takts, Bilder laden). `#stelle:held>72,11` der
+  ersten Zeile traf die alte Szene, der Held blieb an der Ankunft 138,18. Jetzt wartet eine Zeile
+  mit `#stelle` oder `#gehe`, bis die Szene steht (szenebereit.ts, höchstens 3 s; oberweltspiel.ts
+  setzt den Zustand). Probe im Spiel: vorher 138,18, nachher 72,11. „Spiel geladen“ war die Meldung
+  „Ton fertig geladen“ (paket/aktton.ts), kein Neuladen; sie erscheint nicht mehr im Gespräch.
+- Lagerfeuer Pinewood (Juno mit Rad auf dem Baumstamm): durch (A) zu Fuß; die Platzwahl dort nicht
+  eigens geprüft.

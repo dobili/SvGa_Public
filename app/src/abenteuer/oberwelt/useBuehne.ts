@@ -20,6 +20,7 @@
 import { useRef, useState } from "react";
 import { durchblickDer } from "./durchblickschicht";
 import { fuehre } from "./fuehrungsschicht";
+import { wennSzeneBereit } from "./szenebereit";
 import { stehAuf, stelle } from "./stellschicht";
 import { wendeSprecherZu, wendeZurueck } from "./zuwendungsschicht";
 import { stellauftrag, wegauftraege } from "./gefuehrterweg";
@@ -157,7 +158,21 @@ export function useBuehne(k: Oberweltkern): Buehne {
    * Versetzen sofort, dann alle Wege der Zeile zugleich; der Dialog wartet auf den letzten (nicht
    * auf Wege mit `>nebenbei`, gefuehrterweg.ts).
    */
-  const gehe = (tags: Readonly<Record<string, string>>) => {
+  const gehe = (tags: Readonly<Record<string, string>>): void => {
+    // Steht die Szene der neuen Karte noch nicht (Ankunftsdialog gleich nach dem Wechsel), wartet
+    // die Zeile, bis sie steht; sonst traf `#stelle` die alte Szene (oberweltspiel.ts).
+    if (tags.stelle === undefined && tags.gehe === undefined) return;
+    let wartet = false;
+    const bereit = wennSzeneBereit(k.spiel.current, () => {
+      if (!wartet) return; // stand schon: weiter unten wie bisher
+      setzeLaeuft(false);
+      gehe(tags);
+    });
+    if (!bereit) {
+      wartet = true;
+      setzeLaeuft(true); // die Zeile wartet auf die Szene
+      return;
+    }
     const zugang = szeneAus(k.spiel)?.fuehrungszugang();
     const versetzen = stellauftrag(tags.stelle);
     if (zugang && versetzen) stelle(zugang, versetzen);

@@ -80,9 +80,27 @@ export function wechsleRad(): void {
   speicher?.(!lage.faehrt);
 }
 
-/** Soll der Held jetzt auf dem Rad sitzen? (verfügbar und nicht abgestiegen) */
+/** Läuft gerade ein Gespräch? Dann steigt der Held ab (Spieltest 0.3.181, Auftrag 9.12.2026). */
+let imGespraech = false;
+
+/**
+ * Der Kern meldet Anfang und Ende eines Gesprächs (kern.ts, dialogOffen). Der Wunsch im Spielstand
+ * bleibt: Nach dem Gespräch sitzt der Held wieder auf, wenn er vorher fuhr.
+ * Warum: Auf dem Rad standen Held und Juno die ganze Abschiedsszene an der Arena-Treppe, Juno „auf
+ * Zehenspitzen“ auf der Glasbrücke, mit Rad auf einem Baumstamm am Lagerfeuer.
+ */
+export function setzeRadImGespraech(offen: boolean): void {
+  imGespraech = offen;
+}
+
+/** Ist der Held nur wegen eines Gesprächs abgestiegen? (heldbild.ts: sofort, ohne Animation) */
+export function radImGespraech(): boolean {
+  return imGespraech && lage.verfuegbar && lage.faehrt;
+}
+
+/** Soll der Held jetzt auf dem Rad sitzen? (verfügbar, nicht abgestiegen, kein Gespräch) */
 export function sollFahren(): boolean {
-  return lage.verfuegbar && lage.faehrt;
+  return lage.verfuegbar && lage.faehrt && !imGespraech;
 }
 
 /** Für Tests: Grundzustand (kein Rad, aufgestiegen). */
@@ -90,6 +108,7 @@ export function vergissRad(): void {
   lage = { verfuegbar: false, faehrt: true };
   hoerer.clear();
   speicher = null;
+  imGespraech = false;
 }
 
 /**

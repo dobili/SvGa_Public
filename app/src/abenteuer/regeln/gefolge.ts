@@ -23,6 +23,18 @@ export const BEGLEITER_VARIABLE = "begleiter";
 
 /** So viele Schritte (Felder) geht der erste Begleiter hinter dem Helden, jeder weitere einen mehr. */
 export const FOLGEABSTAND = 1;
+/** Auf dem Rad so viele Felder je Begleiter: Ein Rad ist länger als ein Feld (9.12.2026). */
+export const RADABSTAND = 2;
+
+/**
+ * Der Platz eines Begleiters auf der Spur (Felder hinter dem Helden). Zu Fuß FOLGEABSTAND und je
+ * weiterem Begleiter eines mehr; fährt der Held, RADABSTAND je Begleiter, damit sich die Räder
+ * nicht berühren (Spieltest 0.3.181: Junos Rad ragte ins Rad des Helden).
+ * Beispiel: zu Fuß 0 → 1, 1 → 2; auf dem Rad 0 → 2, 1 → 4.
+ */
+export function spurplatz(nummer: number, faehrt: boolean): number {
+  return faehrt ? RADABSTAND * (nummer + 1) : FOLGEABSTAND + nummer;
+}
 
 /** Ein Feld der Karte in Kachelkoordinaten. */
 export interface Spurfeld {

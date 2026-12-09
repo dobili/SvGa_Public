@@ -154,6 +154,13 @@
   text-align: right;
 }
 
+/* „Spiel geladen“ nicht mitten im Gespräch (Spieltest 0.3.181, Glasbrücke): Der Ton war fertig,
+   die Zeile las sich wie ein Neuladen. Der Fortschritt („lädt … %“) bleibt sichtbar. */
+.bildschirm-abenteuer:has(.abenteuer-dialog:not(.abenteuer-sprechblase))
+  .abenteuer-ladestand[data-art="vollstaendig"] {
+  display: none;
+}
+
 /* Die Münzen stehen allein oben rechts. */
 .bildschirm-abenteuer .abenteuer-muenzen {
   right: calc(env(safe-area-inset-right) + var(--raster));

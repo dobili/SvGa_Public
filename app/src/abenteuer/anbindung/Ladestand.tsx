@@ -43,7 +43,12 @@ export function Ladestand() {
   const satz = text(stand);
   if (!zeigen || !satz) return null;
   return (
-    <p className="abenteuer-ladestand" role="status" data-testid="abenteuer-ladestand">
+    <p
+      className="abenteuer-ladestand"
+      role="status"
+      data-testid="abenteuer-ladestand"
+      data-art={stand.art}
+    >
       {satz}
     </p>
   );

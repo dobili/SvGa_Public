@@ -41,6 +41,7 @@ import { INNEN_FIGURFAKTOR } from "./weltmassstab";
 import { meldeStandquelle } from "./sicherungswunsch";
 import { anfangsausloeser, meldeKartenanfang } from "./kartenanfang";
 import { radbilderFuer, type Radbilder } from "./radbogen";
+import { merkeRadSpeicher, RAD_VARIABLE, setzeRadWunsch } from "./radfahrt";
 
 /** Gegenstand für den Lichtkreis auf dunklen Karten (Sperren S4, S9, S11, S14). */
 const LATERNE = "laterne";
@@ -116,6 +117,14 @@ function merkeAbbau(k: Oberweltkern, karte: string, platz: string, w: Weltdaten 
   merkeAufstellung({ karte, ...szene, stunde: w.stunde, objekte }, platz);
 }
 
+/** Schreibt den Radwunsch als Dialogvariable in den Spielstand (radfahrt.ts, RAD_VARIABLE). */
+function merkeAbgestiegen(k: Oberweltkern, abgestiegen: boolean): void {
+  const aktuell = k.standRef.current;
+  if (!aktuell) return;
+  const dialogvariablen = { ...aktuell.dialogvariablen, [RAD_VARIABLE]: abgestiegen };
+  k.schreibe({ ...aktuell, dialogvariablen });
+}
+
 /**
  * Zeigt eine geladene Welt im Phaser-Spiel der Oberwelt. Ausgabe: Abmelden der Hörer, die diese
  * Karte am Spiel angemeldet hat (das Spiel lebt länger als die Karte).
@@ -132,6 +141,9 @@ function starteSpiel(
   const rahmen = a.rahmen.current;
   if (!rahmen) return () => undefined;
   meldeFigurenblick(k); // für den Spieler-Durchlauf: wo Figuren nach #gehe stehen
+  // Abgestiegen bleibt abgestiegen, auch nach dem Neuladen (radfahrt.ts, Dialogvariable).
+  setzeRadWunsch(stand.dialogvariablen);
+  merkeRadSpeicher((abgestiegen) => merkeAbgestiegen(k, abgestiegen));
   const uebergaenge = w.ort.ausloeser
     .filter((x) => x.art === "uebergang" && (!x.karte || x.karte === w.kennung))
     .map((x) => x.name);

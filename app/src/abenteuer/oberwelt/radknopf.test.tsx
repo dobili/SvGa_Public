@@ -2,7 +2,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { Radknopf } from "./Radknopf";
-import { setzeRadVerfuegbar, vergissRad, wechsleRad } from "./radfahrt";
+import { setzeRadImGespraech, setzeRadVerfuegbar, vergissRad, wechsleRad } from "./radfahrt";
 
 describe("Radknopf", () => {
   afterEach(vergissRad);
@@ -18,5 +18,13 @@ describe("Radknopf", () => {
     const html = renderToStaticMarkup(<Radknopf />);
     expect(html).toContain("Aufsteigen");
     expect(html).toContain('data-faehrt="nein"');
+  });
+
+  it("ist im Gespräch weg und danach wieder da (nie über dem Dialogfenster, 9.12.2026)", () => {
+    setzeRadVerfuegbar(true);
+    setzeRadImGespraech(true);
+    expect(renderToStaticMarkup(<Radknopf />)).toBe("");
+    setzeRadImGespraech(false);
+    expect(renderToStaticMarkup(<Radknopf />)).toContain("Absteigen");
   });
 });

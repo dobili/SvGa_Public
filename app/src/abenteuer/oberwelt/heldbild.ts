@@ -18,7 +18,7 @@ import { BILD_JE_RICHTUNG, laufname, rennname, standbild, stelleAufKachel } from
 import type { Steuereingabe } from "./heldsteuerung";
 import { erzeugeRadanimationen, spieleAufsteigen, zeigeAufRad, zeigeZuFuss } from "./radbild";
 import type { Radbild } from "./radbogen";
-import { radbildzeit, setzeRadVerfuegbar, sollFahren } from "./radfahrt";
+import { radbildzeit, radImGespraech, setzeRadVerfuegbar, sollFahren } from "./radfahrt";
 import { heldRuht } from "./stellschicht";
 import type { Richtung } from "./szene";
 
@@ -67,6 +67,12 @@ export class Heldbild {
     return this.wechsel !== null;
   }
 
+  /** Im Gespräch: sofort vom Rad, ohne Animation. */
+  private steigeSofortAb(blick: Richtung): void {
+    this.aufRad = false;
+    this.zuFuss(blick);
+  }
+
   /** Vor dem Hinsetzen oder Hinlegen (`#stelle`): sofort zu Fuß, ohne Animation. */
   zuFuss(blick: Richtung): void {
     this.wechsel = null;
@@ -88,6 +94,8 @@ export class Heldbild {
     }
     const soll = this.radDa() && sollFahren();
     if (soll === this.aufRad || heldRuht(this.held) || !this.fuss || !this.rad) return;
+    // Im Gespräch sofort zu Fuß, ohne Animation (radfahrt.ts, radImGespraech).
+    if (!soll && radImGespraech()) return this.steigeSofortAb(blick);
     const lage = { blick, ab: !soll };
     const dauer = spieleAufsteigen(this.held, this.fuss, this.rad, lage, this.richteAus);
     if (dauer > 0) this.wechsel = { rest: dauer, ziel: soll };

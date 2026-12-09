@@ -126,10 +126,9 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
     await expect(dialog).toBeVisible({ timeout: 3000 });
   }).toPass({ timeout: 20000 });
   await expect(page.getByTestId("abenteuer-dialog")).toContainText("Staub, Kisten");
-  // Die Hauptquest hat beim Betreten begonnen und steht im Tagebuch; der Dialog bleibt offen.
-  await page.getByTestId("abenteuer-tagebuchknopf").click();
-  await expect(page.getByTestId("abenteuer-tagebuch")).toContainText("Das Brett auf dem Dachboden");
-  await page.getByRole("button", { name: "Schließen" }).click();
+  // Im Gespräch ist das Tagebuch nicht zu erreichen (Wunsch des Autors, 9.12.2026: kein Knopf
+  // über dem Dialogfenster).
+  await expect(page.getByTestId("abenteuer-tagebuchknopf")).not.toBeVisible();
 
   // Immer die erste Wahl, sonst „Weiter“, bis die Partie beginnt. Seit der Selbsteinschätzung
   // (7.12.2026, drei Fragen von Ambrose; erste Antworten → 600) einige Schritte mehr.

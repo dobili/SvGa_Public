@@ -1,12 +1,12 @@
 {
-  "beschreibung": "Zeitbrücken (Auftrag 9.12.2026, docs/spiel/auftraege/zeitbruecken_09-12.md): Ereignisse, die nach einer erzählten Zeitspanne erst nach etwa einer Minute freiem Spiel kommen. Die App zählt nur Sekunden freien Spiels, solange `wenn` gilt, und startet dann `dialog` an der Stelle des Helden; der Dialog setzt selbst die Variable, die `wenn` beendet.",
+  "beschreibung": "Zeitbrücken (Auftrag 9.12.2026, docs/spiel/auftraege/zeitbruecken_09-12.md): Ereignisse, die nach einer erzählten Zeitspanne erst nach etwa einer Minute freiem Spiel kommen. Die App (regeln/zeitbruecken.ts) zählt nur Sekunden freien Spiels, solange `wenn` gilt (und, falls angegeben, nur auf `karte`), spielt `klang` (spiel/klang, optional) und startet 1,5 Sekunden danach `dialog` an der Stelle des Helden; der Dialog setzt selbst die Variable, die `wenn` beendet. Prüfung: python -m pipeline.abenteuer.zeitbruecken.",
   "eintraege": [
     {
       "kennung": "joeRuftAn",
       "wenn": "studientageGesehen und nicht joeAngerufen",
       "dialog": "ironwood-aussen.joe_ruft_an",
       "sekunden": 60,
-      "klang": "telefon"
+      "klang": "handy"
     },
     {
       "kennung": "samAngeln",
@@ -20,7 +20,7 @@
       "wenn": "einladungGesehen und nicht weihnachtenGesehen",
       "dialog": "ironwood-aussen.weihnachten_anruf",
       "sekunden": 60,
-      "klang": "telefon"
+      "klang": "handy"
     }
   ]
 }

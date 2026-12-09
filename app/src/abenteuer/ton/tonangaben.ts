@@ -82,9 +82,17 @@ export function weicheAnhebung(ctx: BaseAudioContext, db: number): WaveShaperNod
   return former;
 }
 
-/** Liest eine JSON-Tabelle; fehlt sie oder ist sie kaputt, null (mit Warnung bei Kaputtem). */
+/**
+ * Liest eine JSON-Tabelle; fehlt sie, bricht das Laden ab oder ist sie kaputt, null (mit Warnung
+ * bei Abbruch und Kaputtem). Warum der Abbruch: Wechselt die Seite, während die Tabellen laden,
+ * bricht der Abruf ab (WebKit: „due to access control checks“); ohne Abfangen wurde daraus eine
+ * unbehandelte Ausnahme (Affentest Deckwahl, 9.12.2026). Ohne Tabellen klingt alles ungemischt.
+ */
 async function liesJson(lade: Bytesladen, pfad: string): Promise<unknown> {
-  const bytes = await lade(pfad);
+  const bytes = await lade(pfad).catch((fehler: unknown) => {
+    console.warn(`Tontabelle nicht geladen: ${pfad}`, fehler);
+    return null;
+  });
   if (!bytes) return null;
   try {
     return JSON.parse(new TextDecoder().decode(bytes)) as unknown;

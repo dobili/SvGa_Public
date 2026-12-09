@@ -4,7 +4,13 @@
  */
 import { describe, expect, it } from "vitest";
 import { Spur } from "./gefolge";
-import { folgeziel, freiesFeldBeim, schritteVom, verdecktHelden } from "./gefolgeplatz";
+import {
+  folgeziel,
+  freiesFeldBeim,
+  freiesFeldWeit,
+  schritteVom,
+  verdecktHelden,
+} from "./gefolgeplatz";
 
 const HELD = { x: 5, y: 5 };
 const WIESE = () => true;
@@ -131,5 +137,33 @@ describe("Begleiter im Gespräch verdecken den Helden nie (Akt-2-Nachprüfung S2
 
   it("geht unterwegs (ohne Gespräch) weiter der Spur nach", () => {
     expect(folgeziel(lage, frei, offen)).toEqual({ x: 5, y: 6 });
+  });
+});
+
+describe("weite Suche vor dem besetzten Feld (Spieltest 0.3.181, Ankunft am Kartenrand)", () => {
+  // Ringsum bis drei Schritte ist alles besetzt, erst fünf Schritte rechts ist ein Feld frei.
+  const frei = (x: number, y: number) => x === 10 && y === 5;
+
+  it("sucht weiter, statt das Feld des Helden zu nehmen", () => {
+    expect(freiesFeldBeim(HELD, "oben", frei, WIESE)).toBeNull();
+    expect(freiesFeldWeit(HELD, "oben", frei, WIESE)).toEqual({ x: 10, y: 5 });
+  });
+
+  it("nimmt den Notfall nur, wenn auch weit nichts frei ist", () => {
+    expect(freiesFeldWeit(HELD, "oben", () => false, WIESE)).toEqual(HELD);
+    expect(freiesFeldWeit(HELD, "oben", () => false, WIESE, { x: 1, y: 1 })).toEqual({
+      x: 1,
+      y: 1,
+    });
+  });
+
+  it("folgeziel nimmt das weite freie Feld statt des besetzten Spurfelds", () => {
+    const lage = {
+      held: HELD,
+      blick: "oben" as const,
+      ziel: { x: 5, y: 6 },
+      aktuell: { x: 5, y: 7 },
+    };
+    expect(folgeziel(lage, frei, WIESE)).toEqual({ x: 10, y: 5 });
   });
 });

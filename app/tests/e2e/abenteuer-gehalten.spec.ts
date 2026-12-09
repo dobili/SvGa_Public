@@ -18,6 +18,8 @@ const WECHSEL_FRIST_MS = 30_000;
 const MINDESTFELDER = 2;
 /** Im Park liegt der Eingang am linken Rand: Kachel x unter diesem Wert heißt angekommen. */
 const ANKUNFT_X_UNTER = 4;
+/** So oft sieht der Test beim Ankommen nach (ms). */
+const DICHT_MS = 50;
 /** Der Daumen liegt so weit rechts der Mitte des Joysticks (Pixel, kleiner Ausschlag: gehen). */
 const DAUMEN_PX = 20;
 
@@ -51,8 +53,14 @@ async function kachel(seite: Page): Promise<{ x: number; y: number }> {
 
 /** Hält die Eingabe bis in den Park und prüft, dass der Held dort weiterläuft. */
 async function laeuftWeiter(seite: Page): Promise<void> {
+  // Dicht nachsehen: Der Held läuft weiter und hat den Eingang nach gut einer Sekunde verlassen.
+  // Mit den Abständen von expect.poll (bis 1 s) sah der Test in WebKit oft erst x 43 und wartete
+  // vergeblich auf „unter 4“ (flaky, 9.12.2026).
   await expect
-    .poll(async () => (await kachel(seite)).x, { timeout: WECHSEL_FRIST_MS })
+    .poll(async () => (await kachel(seite)).x, {
+      timeout: WECHSEL_FRIST_MS,
+      intervals: [DICHT_MS],
+    })
     .toBeLessThan(ANKUNFT_X_UNTER);
   const ankunft = await kachel(seite);
   await expect

@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import orte from "../../../../inhalte/abenteuer/orte.json";
 import {
+  spurplatz,
   begleiterAus,
   begleiterFuer,
   begleiterGeaendert,
@@ -116,5 +117,12 @@ describe("Spur", () => {
     ecke.merke({ x: 6, y: 5 }, 3, wand);
     ecke.merke({ x: 6, y: 6 }, 3, wand);
     expect(ecke.ziel(1)).toEqual({ x: 6, y: 5 });
+  });
+});
+
+describe("spurplatz (Abstand auf dem Rad, 9.12.2026)", () => {
+  it("zu Fuß ein Feld je Begleiter, auf dem Rad zwei", () => {
+    expect([0, 1].map((n) => spurplatz(n, false))).toEqual([1, 2]);
+    expect([0, 1].map((n) => spurplatz(n, true))).toEqual([2, 4]);
   });
 });

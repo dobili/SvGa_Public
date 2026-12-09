@@ -25,12 +25,13 @@ function eintraege() {
 const EINTRAEGE = eintraege();
 
 /**
- * Nach dem Betreten einer Karte: der erste fällige Eintrag läuft (höchstens einer je Betreten, wie
+ * Nach dem Betreten von `karte`: der erste fällige Eintrag läuft (höchstens einer je Betreten, wie
  * die App, die nach dem Dialog neu zählt). Beispiel: studientageGesehen, nicht joeAngerufen →
  * ironwood-aussen.joe_ruft_an, danach reist {held} mit Mama nach Ironwood.
  */
-function zeitbruecke(welt, st) {
-  const faellig = EINTRAEGE.find((e) => gilt(st, e.wenn));
+function zeitbruecke(welt, st, karte) {
+  // Feld „karte“ (S4, regeln/zeitbruecken.ts): gezählt und ausgelöst wird dann nur dort.
+  const faellig = EINTRAEGE.find((e) => (!e.karte || e.karte === karte) && gilt(st, e.wenn));
   if (!faellig) return;
   const folgen = dialog(welt, st, faellig.dialog);
   wendeFolgenAn(welt, st, folgen, null, () => true);

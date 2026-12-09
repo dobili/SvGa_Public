@@ -16,6 +16,11 @@ import { senkrechtBesetzt, type Besetztfrage } from "./feldbelegung";
 
 /** So viele Schritte weit sucht ein Begleiter um den Helden nach einem freien Feld. */
 export const SUCHSCHRITTE = 3;
+/**
+ * So weit sucht er, bevor er doch ein besetztes Feld nimmt (Spieltest 0.3.181: Juno und Mama auf
+ * einem Feld am Kartenrand, Mama auf dem Feld des Helden in Capital Arena).
+ */
+export const WEITE_SUCHSCHRITTE = 8;
 /** Ein Feld aus `begleiterfelder` gilt als nah, wenn es so viele Schritte entfernt ist (schräg: 2). */
 const NAH_SCHRITTE = 2;
 
@@ -73,8 +78,9 @@ export function freiesFeldBeim(
   blick: Blick,
   frei: Feldfrage,
   begehbar: Feldfrage,
+  grenze = SUCHSCHRITTE,
 ): Kachelfeld | null {
-  const schritte = schritteVom(held, begehbar, SUCHSCHRITTE);
+  const schritte = schritteVom(held, begehbar, grenze);
   const nah = begleiterfelder(held, blick).find(
     (f) => frei(f.x, f.y) && (schritte.get(schluessel(f))?.schritte ?? Infinity) <= NAH_SCHRITTE,
   );
@@ -83,6 +89,27 @@ export function freiesFeldBeim(
     if (s > 0 && frei(feld.x, feld.y)) return feld;
   }
   return null;
+}
+
+/**
+ * Ein freies Feld beim Helden, erst nah (SUCHSCHRITTE), dann weiter (WEITE_SUCHSCHRITTE); nur wenn
+ * auch weit nichts frei ist, `notfall` (sonst das Feld des Helden). Für das Erscheinen der
+ * Begleiter beim Aufbau der Karte und für ein schon vergebenes Feld (gefolgeschicht.ts; Spieltest
+ * 0.3.181, Ankunft am Kartenrand).
+ * Beispiel: ringsum drei Schritte alles besetzt, fünf Schritte weiter frei → jenes Feld.
+ */
+export function freiesFeldWeit(
+  held: Kachelfeld,
+  blick: Blick,
+  frei: Feldfrage,
+  begehbar: Feldfrage,
+  notfall: Kachelfeld = held,
+): Kachelfeld {
+  return (
+    freiesFeldBeim(held, blick, frei, begehbar) ??
+    freiesFeldBeim(held, blick, frei, begehbar, WEITE_SUCHSCHRITTE) ??
+    notfall
+  );
 }
 
 /** Was ein Begleiter über seinen Platz weiß. */
@@ -142,5 +169,9 @@ function folgezielOhneSchutz(lage: Folgelage, frei: Feldfrage, begehbar: Feldfra
   const istHeld = (f: Kachelfeld) => f.x === held.x && f.y === held.y;
   if (!istHeld(ziel) && frei(ziel.x, ziel.y)) return ziel;
   if (nebenDemHelden(aktuell, held) && frei(aktuell.x, aktuell.y)) return aktuell;
-  return freiesFeldBeim(held, lage.blick, frei, begehbar) ?? ziel;
+  return (
+    freiesFeldBeim(held, lage.blick, frei, begehbar) ??
+    freiesFeldBeim(held, lage.blick, frei, begehbar, WEITE_SUCHSCHRITTE) ??
+    ziel
+  );
 }

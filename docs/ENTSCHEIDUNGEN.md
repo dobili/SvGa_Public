@@ -9974,3 +9974,26 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   Hintergrund und Verschwinden; ein neuer Finger löst einen hängenden ab (Befund des Autors: etwa
   einmal am Tag lief der Held allein weiter, nur ein Neustart half).
 - **Dialog:** mehr Abstand zwischen letztem Satz und „Weiter“.
+- **Im Gespräch keine Knöpfe (Wunsch des Autors, 9.12.2026):** Solange ein Dialogfenster offen ist
+  (keine Sprechblase), sind Menüknopf, die Reihe oben links mit Tagebuch, Übungspartie, Reisen,
+  Rad und Sonnenstand sowie die Münzen unsichtbar und nicht antippbar (bedienung.css), hoch und
+  quer; Steuerkreuz und Aktionsknopf erscheinen im Dialog ohnehin nicht. Löst die Regel vom
+  30.11.2026 ab, nach der Menü und Tagebuch im Gespräch oben links blieben. Dauertest
+  abenteuer-leistenknoepfe (kein antippbarer Knopf außerhalb des Dialogs).
+- **Schulstuhl: Sitzhöhe und Lehne (Befund des Autors mit Foto, 9.12.2026):** Sitzkante des
+  Schulstuhls von vorn (LimeZu Classroom 1: ca7/cc4/pd6/rv5StuhlVorn) 0,82 → 0,70; 0,82 lag am
+  Bild auf den Stuhlbeinen, 0,70 ist die Vorderkante der Sitzfläche (sitzkante.ts unverändert).
+  Neue Katalogangabe `vordergrund.luecken` (Rechtecke im Rahmen, vordergrund.ts): Die Lehne liegt
+  in Stücken über dem Rücken, Lücken zwischen den Streben bleiben offen; Schulstuhl von hinten
+  (Classroom 2) ab 0,31 mit Lücke [4, 17, 8, 1]. Eine breitere Sperre des Stuhls (ab der
+  Sitzfläche), damit niemand hinter ihm bis in die Sitzfläche läuft, brach sechs Dauertests
+  (Feinmaske innerhalb der alten, Erreichbarkeit von Odile und Tomás, Gehwege, Tagesabläufe)
+  und bleibt offen.
+- **Zeitbrücken (Auftrag Hauptchat und S1, 9.12.2026):** Ereignisse nach einer erzählten Zeitspanne
+  kommen erst nach freier Spielzeit. Daten in `inhalte/abenteuer/zeitbruecken.json` (kennung, wenn,
+  dialog, sekunden, klang optional, karte optional). Die App (regeln/zeitbruecken.ts,
+  oberwelt/useZeitbruecken.ts) zählt nur freie Spielzeit wie bei den Blickpunkten (kein Fenster,
+  keine Meldung, kein Warten, kein Eingangsdialog), spielt den Klang und öffnet 1,5 Sekunden später
+  den Dialog an der Stelle des Helden; nach dem Neuladen zählt sie neu (kein Speicherformat). Der
+  Dialog setzt seine Variable selbst; Dauertest pipeline/abenteuer/zeitbruecken.py. Die Einträge
+  liefern S1 und S2 mit ihren Dialogen.

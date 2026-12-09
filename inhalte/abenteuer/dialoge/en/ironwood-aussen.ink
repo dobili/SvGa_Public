@@ -330,7 +330,7 @@ Father. Maybe … #sprecher:victor #stimmung:nachdenklich #pause
 Graham Hale turns around. Friendly – questioning. #sprecher:erzaehler
 Nothing. #sprecher:victor #stimmung:bitter
 {mamaSpielt:
-    Mom crosses the square, past the black car, and takes the box from Big Joe. Together they lift it into the van. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
+    Mom crosses the square and takes the box from Big Joe. Together they lift it into the van. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
 }
 It starts to snow. The first flakes of the year settle on the sign and on the roof of the black car. #sprecher:erzaehler #musik:mama.schnee #teilchen:schnee
 -> END

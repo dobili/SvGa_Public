@@ -330,7 +330,7 @@ Vater. Vielleicht … #sprecher:victor #stimmung:nachdenklich #pause
 Graham Hale dreht sich zu {rv_ihm} um. Freundlich – fragend. #sprecher:erzaehler
 Nichts. #sprecher:victor #stimmung:bitter
 {mamaSpielt:
-    Mama geht über den Platz, an dem schwarzen Wagen vorbei, und nimmt Big Joe den Karton ab. Zusammen heben sie ihn in den Lieferwagen. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
+    Mama geht über den Platz und nimmt Big Joe den Karton ab. Zusammen heben sie ihn in den Lieferwagen. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
 }
 Es beginnt zu schneien. Die ersten Flocken des Jahres bleiben auf dem Schild liegen und auf dem Dach des schwarzen Wagens. #sprecher:erzaehler #musik:mama.schnee #teilchen:schnee
 -> END

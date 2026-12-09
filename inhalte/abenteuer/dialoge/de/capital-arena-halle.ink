@@ -386,10 +386,10 @@ In Summit City hatte ich selbst eines in der Tasche. Ich hab es getragen. #sprec
 - {victorCedarCreekGesehen:Jemand hat mich gefragt, ob mir das Spaß macht. Vor einem Jahr, an einer Bushaltestelle. Ich hab ein Jahr für die Antwort gebraucht.|Ich hab mich jahrelang nicht gefragt, ob mir das Spaß macht. Ich hab ein Jahr für die Frage gebraucht.} #sprecher:victor #stimmung:nachdenklich
 Niemand klatscht. Aber hinten an der Wand richtet sich Ward auf, ganz gerade. #sprecher:erzaehler #schwenk:wardHalle
 Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehler #schwenk:bigJoeHalle
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Auf der Tribüne sitzen alle (Bild ohne Stehende, Bildwunsch); die Clubs stehen in der Halle.
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Seit dem Bild ca27TribuenePublikumSteht (S3) steht das Publikum auf der Tribüne.
 // Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026.
 ~ publikumSteht = true
-In der Halle stehen acht Clubs. Nova sucht auf der Tribüne, und sie findet ihre Eltern. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
+Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,13>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
 Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral

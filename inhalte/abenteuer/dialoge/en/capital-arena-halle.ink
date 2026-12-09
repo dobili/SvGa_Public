@@ -389,7 +389,7 @@ Then Big Joe, down by the stands, with hands like shovels. #sprecher:erzaehler #
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Auf der Tribüne sitzen alle (Bild ohne Stehende, Bildwunsch); die Clubs stehen in der Halle.
 // Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026.
 ~ publikumSteht = true
-Eight clubs are standing in the hall. Nova searches the stands, and she finds her parents. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
+In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 The tournament director clears her throat. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,13>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
 The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral

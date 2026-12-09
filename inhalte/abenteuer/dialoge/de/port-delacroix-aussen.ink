@@ -63,8 +63,8 @@ VAR tageszeit = "tag"
 
 === ankunft_zu_fuss ===
 {ankunftPortDelacroixGesehen:
-    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): an den Fassaden ist kein Flutstrich gezeichnet (Bildwunsch); pd9StrichQ16 ist die Fahrbahnmarkierung. Die Türen am Kai sind fleckig.
-    Der Deichweg endet am Kai von Port Delacroix. Die Türen am Kai sind unten fleckig, wo das Wasser stand. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Flutstrich an den Fassaden (S3); pd9StrichQ16 ist die Fahrbahnmarkierung, deshalb Schwenk aufs rosa Haus.
+    Der Deichweg endet am Kai von Port Delacroix. An allen Häusern läuft der braune Strich entlang. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
@@ -75,15 +75,15 @@ Ich kenne diese Luft. #sprecher:ambrose #stimmung:fern
 - Ich bin hier weggegangen. Das ist nicht dasselbe. #sprecher:ambrose #stimmung:bitter
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 28): keine Palme im Ausschnitt, Planen nur auf der Ruine.
 Schmale Häuser mit Balkonen aus geschmiedetem Eisen, Fensterläden in Grün und Blau. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): kein Flutstrich im Bild (Bildwunsch); die Haustür des rosa Hauses ist unten fleckig. Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
-Die Haustüren sind unten dunkel und fleckig, bei allen Häusern gleich hoch. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Der Flutstrich ist jetzt an allen Häusern gezeichnet (S3, …Flut-Bilder). Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
+An den Hauswänden läuft in Hüfthöhe ein brauner Strich entlang, von Haus zu Haus, schnurgerade. #sprecher:erzaehler
 * [„Was ist das?“]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Mama spricht, die Kamera kommt zu ihr zurück.
 - Da stand das Wasser. #sprecher:mutter #stimmung:nachdenklich #pause #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): die Ruine hat ein eingebrochenes Dach mit Planen und vernagelte Fenster.
 Weiter vorn am Kai steht ein Haus mit eingebrochenem Dach, Planen darüber, die Fenster vernagelt. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): das Schild „MAISON DE MUSIQUE“ hängt im Bild über der Tür (Bildwunsch: Ruine ohne Schild, dann der alte Satz).
-Über dem Eingang hängt noch das alte Schild, verblasst und voller Salzflecken. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): Die Ruine (pd18MusikhausRuine, S3) hat kein Schild mehr, nur zwei Schrauben; das Schild lehnt drinnen (port-delacroix-musikhaus.ink).
+Über dem Eingang stecken nur noch zwei krumme Schrauben. Das Schild ist abgefallen; drinnen lehnt es an der Wand. #sprecher:erzaehler
 Das Musikhaus. Mein Vater hat die Orgel darin gestimmt. #sprecher:ambrose #stimmung:fern
 Ich habe unter der Empore gesessen und gewartet, bis er fertig war. #sprecher:ambrose #stimmung:fern
 * [Warten]

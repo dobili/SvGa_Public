@@ -58,7 +58,7 @@ With every mile everything grows paler. The red of the earth, the green of the b
 Look. It looks like an old photo. #sprecher:juno #stimmung:ueberrascht
 The town arrives without a sign. Houses of planks the weather has turned silver. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Der Balkon im Bild ist gerade (Bildwunsch abgesacktes Balkonende notiert).
-A saloon with a rotting balcony. #sprecher:erzaehler #schwenk:gt7SaloonFassade
+A saloon with a balcony sagging down on one side. #sprecher:erzaehler #schwenk:gt7SaloonFassade
 Nobody is here. Not for a hundred years. #sprecher:erzaehler
 The wind pushes a tumbleweed across the street. #sprecher:erzaehler
 {abschiedGesehen: -> END}

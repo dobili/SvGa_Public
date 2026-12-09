@@ -57,8 +57,8 @@ VAR steinZeile = ""
 Mit jedem Kilometer wird alles blasser. Das Rot der Erde, das Grün der Büsche, das Blau am Himmel. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
 Guck mal. Es sieht aus wie ein altes Foto. #sprecher:juno #stimmung:ueberrascht
 Die Stadt kommt ohne Schild. Häuser aus Brettern, die das Wetter silbern gemacht hat. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Der Balkon im Bild ist gerade (Bildwunsch abgesacktes Balkonende notiert).
-Ein Saloon mit einem morschen Balkon. #sprecher:erzaehler #schwenk:gt7SaloonFassade
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Das Bild saloon_fassade_abgesackt (S3) zeigt den abgesackten Balkon.
+Ein Saloon mit einem Balkon, der an einer Seite herunterhängt. #sprecher:erzaehler #schwenk:gt7SaloonFassade
 Es ist niemand da. Seit hundert Jahren. #sprecher:erzaehler
 Der Wind schiebt einen Busch über die Straße. #sprecher:erzaehler
 {abschiedGesehen: -> END}

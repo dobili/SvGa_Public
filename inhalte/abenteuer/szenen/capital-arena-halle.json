@@ -66,21 +66,47 @@
     },
     {
       "moebel": "ca27TribuenePublikum",
-      "feld": [1, 3]
+      "feld": [1, 3],
+      "wenn": "nicht publikumSteht"
+    },
+    {
+      "moebel": "ca27TribuenePublikumSteht",
+      "feld": [1, 3],
+      "wenn": "publikumSteht"
     },
     {
       "moebel": "ca27TribuenePublikum",
       "feld": [5, 3],
-      "spiegeln": true
+      "spiegeln": true,
+      "wenn": "nicht publikumSteht"
+    },
+    {
+      "moebel": "ca27TribuenePublikumSteht",
+      "feld": [5, 3],
+      "spiegeln": true,
+      "wenn": "publikumSteht"
     },
     {
       "moebel": "ca27TribuenePublikum",
-      "feld": [21, 3]
+      "feld": [21, 3],
+      "wenn": "nicht publikumSteht"
+    },
+    {
+      "moebel": "ca27TribuenePublikumSteht",
+      "feld": [21, 3],
+      "wenn": "publikumSteht"
     },
     {
       "moebel": "ca27TribuenePublikum",
       "feld": [25, 3],
-      "spiegeln": true
+      "spiegeln": true,
+      "wenn": "nicht publikumSteht"
+    },
+    {
+      "moebel": "ca27TribuenePublikumSteht",
+      "feld": [25, 3],
+      "spiegeln": true,
+      "wenn": "publikumSteht"
     },
     {
       "moebel": "ca8KlapptischBrett",

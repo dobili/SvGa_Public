@@ -28,6 +28,35 @@
     ],
     "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
+  "by9HuetteKrebsFlut": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 0, 80, 40],
+        "hinweis": "Wellblechdach mit Flicken, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 38, 76, 72],
+        "hinweis": "Bretterwand"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [8, 46, 26, 60]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [32, 46, 48, 72],
+        "hinweis": "Brettertür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [58, 46, 70, 64],
+        "hinweis": "zerbrochen"
+      }
+    ],
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
+  },
   "by9HuetteTheron": {
     "bauteile": [
       {
@@ -1850,6 +1879,45 @@
     "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen)"
   },
   "ca8Laden8": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 4, 80, 78],
+        "hinweis": "Flachdach mit Rand, Draufsicht"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [8, 72, 40, 88]
+      },
+      {
+        "typ": "markise",
+        "rahmen": [42, 78, 74, 94],
+        "hinweis": "gestreift"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [0, 74, 80, 128],
+        "hinweis": "Ladenfront"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [16, 90, 34, 126],
+        "hinweis": "Ladentür"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [0, 118, 80, 128],
+        "hinweis": "Ziegelsockel"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [40, 90, 76, 128],
+        "hinweis": "Erker mit schrägem Sockel, ragt vor"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen)"
+  },
+  "ca8Laden8Flut": {
     "bauteile": [
       {
         "typ": "dach",
@@ -13189,6 +13257,65 @@
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
   },
+  "pd10WerkGrauFlut": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 8, 104, 112],
+        "hinweis": "Satteldach Haupthaus, Giebel zum Betrachter"
+      },
+      {
+        "typ": "schornstein",
+        "rahmen": [44, 6, 62, 80]
+      },
+      {
+        "typ": "dach",
+        "rahmen": [96, 54, 158, 104],
+        "hinweis": "Pultdach des Anbaus rechts, Balken davor"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 78, 104, 140],
+        "hinweis": "Giebelwand Haupthaus"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [100, 104, 156, 140],
+        "hinweis": "Wand Anbau"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [48, 80, 62, 94],
+        "hinweis": "Rundfenster im Giebel"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [22, 100, 82, 116],
+        "hinweis": "Vordach über dem Fenster"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [26, 112, 80, 128],
+        "hinweis": "breites Fenster"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [112, 108, 128, 140],
+        "hinweis": "Haustür im Anbau"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [134, 106, 148, 134],
+        "hinweis": "schmales Fenster"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [4, 136, 156, 144],
+        "hinweis": "Steinsockel"
+      }
+    ],
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+  },
   "pd10WerkGruen": {
     "bauteile": [
       {
@@ -13510,6 +13637,43 @@
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
   },
   "pd6HausGruen": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [12, 0, 70, 32],
+        "hinweis": "Walmdach mit Gaube"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [12, 28, 72, 54]
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [16, 34, 30, 46]
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [54, 34, 68, 46]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [34, 30, 48, 50]
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [12, 48, 72, 56],
+        "hinweis": "Sockel mit Gras; Rahmen auf Wandbreite (Vorsprung 6–12 nur Zierkante, in Maple Falls steht der Zaun daneben, Berichtigung 28.11.2026)"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [32, 52, 48, 60],
+        "richtung": "unten",
+        "hinweis": "Stufe, führt zum Betrachter hinunter"
+      }
+    ],
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+  },
+  "pd6HausGruenFlut": {
     "bauteile": [
       {
         "typ": "dach",

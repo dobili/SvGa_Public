@@ -62,6 +62,10 @@ VAR ablauf = "szene"
 VAR studientageGesehen = false
 VAR joeAngerufen = false
 VAR weihnachtenGesehen = false
+VAR einladungVerabredet = false
+VAR gusAbendGesehen = false
+// tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Verbot
 
@@ -201,6 +205,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 
 === gus ===
 {not amplatz: -> gus_unterwegs}
+{einladungVerabredet and not gusAbendGesehen and not einladungGesehen: -> gus_abend}
 {
 - not gusGetroffen: -> gus_erstes_treffen
 - ausgangIronwoodGus == "" or ausgangIronwoodGus == "abgebrochen": -> gus_angebot
@@ -293,7 +298,8 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
 - not kaufGesehen:
     {rivale} stands at the works gate looking at the tablet. {rv_Er} doesn't look up. #sprecher:erzaehler
     -> END
-- kaufGesehen and not einladungGesehen: -> einladung
+- kaufGesehen and not einladungGesehen and (gusAbendGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> einladung
+- kaufGesehen and not einladungGesehen: -> einladung_verabreden
 - einladungGesehen:
     At the bus stop, a few snowflakes lie on the bench where {rivale} sat. #sprecher:erzaehler
     -> END
@@ -404,10 +410,32 @@ Grandma Ruth is asking, by the way, if we'll come for Christmas. Joe too. He say
 They carry the boxes to the van. #sprecher:erzaehler
 -> END
 
+=== einladung_verabreden ===
+{rivale} stands at the works gate, hands in {rv_sein} jacket pockets. #sprecher:erzaehler
+Tonight. At the old steel bridge over the canal, at the edge of town. Come alone. #sprecher:victor #stimmung:nachdenklich
+~ einladungVerabredet = true
+{gusGetroffen:That's hours away. Gus at the freight yard keeps asking when you'll finally play him.|That's hours away. At the freight yard there's someone sitting on a cable drum playing against himself. We could go there.} #sprecher:juno #stimmung:laechelt
+-> END
+
+=== gus_abend ===
+~ gusAbendGesehen = true
+{not gusGetroffen:
+    ~ gusGetroffen = true
+    At the freight yard a shunter sits on an upturned cable drum, a board and a clock in front of him. Gus. #sprecher:erzaehler
+}
+Sit down. I've got time until the evening shift comes. #sprecher:gus #stimmung:laechelt
+* [Play]
+- You play game after game. In between Gus shunts a wagon and comes back as if nothing happened. Juno counts the freight cars and loses track at forty-seven. #sprecher:erzaehler
+When the lamps along the track come on, Gus pushes the pieces together. #sprecher:erzaehler #uhr:abend
+Go. Someone in white is waiting for you at the steel bridge. #sprecher:gus #stimmung:nachdenklich
+-> END
+
+
 === einladung ===
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
+~ einladungVerabredet = true
 At the old steel bridge over the canal, at the edge of town. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
 {rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich

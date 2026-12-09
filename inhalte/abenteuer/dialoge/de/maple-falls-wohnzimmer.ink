@@ -102,6 +102,10 @@ VAR joeAngerufen = false
 VAR angelnOffen = false
 VAR angelnGesehen = false
 VAR weihnachtenGesehen = false
+VAR dinerLilyOffen = false
+VAR lilyKreideGesehen = false
+VAR dinerLos = false
+VAR lilyGetroffen = false
 
 === mutter ===
 {
@@ -122,6 +126,8 @@ VAR weihnachtenGesehen = false
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
 - joGetroffen and not dinerAbendGesehen: -> diner_einladung
+- dinerLilyOffen and not dinerLos and (lilyKreideGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> diner_los
+- dinerLilyOffen and not dinerLos: -> diner_warten
 - epilogGesehen and not postGesehen: -> post_nach_epilog
 - else: -> mutter_alltag
 }
@@ -352,6 +358,10 @@ Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt 
 ~ reise("ironwood.aussen", "bushaltestelle")
 -> END
 
+=== diner_warten ===
+Um sieben. Lily wartet draußen an ihrem Kreidebrett. #sprecher:mutter #stimmung:laechelt
+-> END
+
 === mutter_alltag ===
 // Je Akt eine Stufe (Querschnitt 17.11.2026), damit Mama nie hinter der Geschichte zurückbleibt:
 // Akt 4 Stolz, Akt 3 Nähe am Telefon (nach dem Vorwurf: sie glaubt {held}), nach Ironwood das
@@ -436,7 +446,16 @@ Diner? Ich lade dich ein. #sprecher:mutter #stimmung:froh
 // spielt den Abend (diner_abend).
 // Spieltest Akt 1 (7.12.2026, Bündel 3): Der Abend im Diner lief um 8 Uhr morgens („Draußen ist es dunkel
 // geworden“); jetzt stellt der Weg dorthin die Uhr auf den Abend.
-- Am Abend nimmt Mama die Jacke vom Haken. Ihr geht die Hauptstraße hinunter, bis die Leuchtschrift vom Diner über euch summt. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
+- {tageszeit == "abend" or tageszeit == "nacht": -> diner_los}
+// Stundenbrücke H12 (Zeitbrücken, 9.12.2026): Bis zum Abend sind es Stunden. Mama bittet {held},
+// bis sieben zu Lily an ihr Kreidebrett vor dem Haus zu gehen (maple-falls-aussen.lily_kreide_neu).
+Um sieben gehen wir. Bis dahin: {lilyGetroffen:Lily|Das kleine Mädchen mit der Kreide} hat vorhin nach dir gefragt. Sie sitzt draußen vor dem Haus an ihrem Kreidebrett. #sprecher:mutter #stimmung:laechelt
+~ dinerLilyOffen = true
+-> END
+
+=== diner_los ===
+~ dinerLos = true
+Am Abend nimmt Mama die Jacke vom Haken. Ihr geht die Hauptstraße hinunter, bis die Leuchtschrift vom Diner über euch summt. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
 ~ reise("mapleFalls.diner", "dinerAusgang")
 -> END
 

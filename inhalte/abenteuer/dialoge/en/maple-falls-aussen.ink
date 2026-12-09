@@ -72,6 +72,8 @@ VAR ablauf = "szene"
 VAR tageszeit = "tag"
 VAR angelnOffen = false
 VAR angelnGesehen = false
+VAR dinerLilyOffen = false
+VAR lilyKreideGesehen = false
 
 === juno ===
 // Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
@@ -209,10 +211,22 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 {epilogGesehen and lilyGeholfen: -> lily_nachspiel}
 {
 - not lilyGetroffen: -> lily_fragt
+- dinerLilyOffen and not lilyKreideGesehen: -> lily_kreide_neu
 - springerLilyBestanden and not lilyGeholfen: -> lily_danke
 - lilyGeholfen: -> lily_alltag
 - else: -> lily_wartet
 }
+
+=== lily_kreide_neu ===
+~ lilyKreideGesehen = true
+Lily has drawn a new chalk board on the sidewalk, bigger than the old one, with eight squares in every row. #sprecher:erzaehler
+Your mom said you have until seven. That's enough for three games. #sprecher:lily #stimmung:froh
+* [“Let's go.”]
+- You play with the plastic horse and pebbles instead of pawns. Lily loses the first, wins the second and doesn't want the third, because then it would be a tie. #sprecher:erzaehler
+When the streetlights come on, she wipes the chalk off her hands. #sprecher:erzaehler #uhr:abend
+Go home. Your mom's probably got her jacket on already. #sprecher:lily #stimmung:laechelt
+-> END
+
 
 === lily_fragt ===
 // Szene 8 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM43 bis VM47).

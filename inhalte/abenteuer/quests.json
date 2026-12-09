@@ -1281,7 +1281,23 @@
           "ziel": {
             "karte": "ironwood.aussen",
             "objekt": "victor"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht einladungVerabredet",
+              "ziel": {
+                "karte": "ironwood.aussen",
+                "objekt": "victor"
+              }
+            },
+            {
+              "wenn": "einladungVerabredet und nicht gusAbendGesehen",
+              "ziel": {
+                "karte": "ironwood.aussen",
+                "objekt": "gus"
+              }
+            }
+          ]
         }
       ]
     },

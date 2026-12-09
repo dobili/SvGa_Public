@@ -195,6 +195,10 @@ Da bist du ja! Gleich geht es los! #sprecher:mae #stimmung:froh
 // dann das Nachtstück.
 // sternennachtGesehen erst am Ende (sterne_ende): Wer mitten in der Nacht abbricht, bekommt die
 // Sternennacht am Steg wieder angeboten, sonst bliebe die Quest offen (19.11.2026).
+// Stundenbrücke H2 (Zeitbrücken, 9.12.2026): Von der Dämmerung bis zur Nacht vergehen Stunden. Mae
+// bittet {held}, ihr beim Einstellen des Fernrohrs zu helfen, hier am Steg.
+Hilfst du mir beim Einstellen? Erst den Mond, dann warten wir, bis es richtig dunkel ist. #sprecher:mae #stimmung:froh
+Ihr sucht den Mond, dann den Abendstern, dann Saturn, der in diesem Fernrohr aussieht wie ein Knopf mit Hut. Mrs. Okafor schenkt zweimal Kakao aus der Thermoskanne nach. #sprecher:erzaehler
 Mae hat das Fernrohr ausgerichtet, das größer ist als sie selbst. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
 Dex hat eine rote Lampe gebastelt, „damit die Augen sich nicht erschrecken“. Alle paar Minuten geht sie aus. #sprecher:erzaehler
 Die da ist Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt

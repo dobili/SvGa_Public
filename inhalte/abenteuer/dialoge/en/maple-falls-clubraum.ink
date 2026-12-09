@@ -92,6 +92,7 @@ VAR ablauf = "szene"
 === coach_erstes_treffen ===
 // Szene 5, zweiter Teil, nach dem Roman, Kapitel 5, und der Dialogprüfung (VM30 bis VM33).
 ~ clubBeigetreten = true
+In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. At the long break she shows you the way, twice. #sprecher:erzaehler
 After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:tag
 Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZaehlen
 // Auftritt (26.11.2026): Juno kommt mit {held} herein; bis hierher wartet sie unsichtbar in der Tür

@@ -55,6 +55,8 @@ VAR revancheRiverton = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+// tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Slick
 
@@ -355,6 +357,10 @@ You didn't get that from me. #sprecher:tamsin #stimmung:laechelt
 === tamsin_eli ===
 // Kapitel 19, Schluss: Eli am Bildschirmtisch in der Dämmerung.
 ~ tamsinEliErzaehlt = true
+{tageszeit == "morgen" or tageszeit == "tag":
+    Will you copy today's games with me? Otherwise Slick throws the notebook away when it's full. #sprecher:tamsin #stimmung:nachdenklich
+    You lean on the railing and copy move after move. Tamsin counts, from memory, the seconds Slick took for every move. #sprecher:erzaehler #uhr:abend
+}
 {londonNachgespraechGesehen:Outside it's long since dark.|Outside it's getting dark.} The six tables keep glowing, white and patient. A boy sits at one of them, alone. #sprecher:erzaehler #musik:konzern.flaeche #uhr:abend
 That's Eli. He used to come here. #sprecher:tamsin #stimmung:nachdenklich
 He doesn't like to talk. #sprecher:tamsin #stimmung:nachdenklich

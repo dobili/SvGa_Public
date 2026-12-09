@@ -49,7 +49,12 @@ Stell ihn irgendwo hin, wo gespielt wird. #sprecher:slick #stimmung:nachdenklich
 Er ist kalt und schwer. #sprecher:erzaehler #pause:2
 Vor dem Pavillon steht schon ein Absperrbock. Daneben stapeln sie Kisten. #sprecher:slick #stimmung:bitter
 * [Hinausgehen]
-- -> slick_fluss
+// Stundenbrücke H7 (Zeitbrücken, 9.12.2026): Zwischen dem Abschied im Wohnwagen (nachmittags) und
+// dem Fluss am Abend liegen Stunden. Slick bittet {held}, beim Einpacken der Dosenpokale zu helfen.
+- Warte. Hilf mir, die Dosen einzupacken. Die kommen mit, wohin ich auch geh. #sprecher:slick #stimmung:nachdenklich
+Ihr wickelt jeden Pokal in Zeitungspapier. Slick erzählt zu jedem die Partie, für die er ihn bekommen hat, mit allen Zügen. Juno schreibt mit, bis ihr der Stift ausgeht. #sprecher:erzaehler
+Als die letzte Dose im Karton liegt, ist es draußen dunkel. Slick klebt den Karton zu und schreibt „Zerbrechlich“ darauf, zweimal. #sprecher:erzaehler
+-> slick_fluss
 
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===

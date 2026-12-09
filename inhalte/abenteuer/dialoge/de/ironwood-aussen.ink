@@ -62,6 +62,10 @@ VAR ablauf = "szene"
 VAR studientageGesehen = false
 VAR joeAngerufen = false
 VAR weihnachtenGesehen = false
+VAR einladungVerabredet = false
+VAR gusAbendGesehen = false
+// tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Verbot
 
@@ -202,6 +206,7 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 
 === gus ===
 {not amplatz: -> gus_unterwegs}
+{einladungVerabredet and not gusAbendGesehen and not einladungGesehen: -> gus_abend}
 {
 - not gusGetroffen: -> gus_erstes_treffen
 - ausgangIronwoodGus == "" or ausgangIronwoodGus == "abgebrochen": -> gus_angebot
@@ -297,7 +302,8 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 - not kaufGesehen:
     {rivale} steht am Werkstor und sieht auf das Tablet. {rv_Er} sieht nicht auf. #sprecher:erzaehler
     -> END
-- kaufGesehen and not einladungGesehen: -> einladung
+- kaufGesehen and not einladungGesehen and (gusAbendGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> einladung
+- kaufGesehen and not einladungGesehen: -> einladung_verabreden
 - einladungGesehen:
     An der Bushaltestelle liegen ein paar Schneeflocken auf der Bank, wo {rivale} saß. #sprecher:erzaehler
     -> END
@@ -425,10 +431,36 @@ Oma Ruth fragt übrigens, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stah
 Sie tragen die Kisten zum Lieferwagen. #sprecher:erzaehler
 -> END
 
+// ---------------------------------------------------------------- Stundenbrücke H10
+// Zeitbrücken (9.12.2026): Zwischen dem Kauf (nachmittags) und Victors Einladung an der Stahlbrücke
+// (abends) liegen Stunden. {rivale} verabredet sich für den Abend; Juno schlägt Gus am Güterbahnhof
+// vor; dort vergeht der Nachmittag (gus_abend, #uhr:abend), danach führt {rivale} zur Brücke.
+=== einladung_verabreden ===
+{rivale} steht am Werkstor, die Hände in den Jackentaschen. #sprecher:erzaehler
+Heute Abend. An der alten Stahlbrücke über den Kanal, am Ortsrand. Komm allein. #sprecher:victor #stimmung:nachdenklich
+~ einladungVerabredet = true
+{gusGetroffen:Bis dahin sind es Stunden. Gus am Güterbahnhof fragt dauernd, wann du endlich gegen ihn spielst.|Bis dahin sind es Stunden. Am Güterbahnhof sitzt einer auf einer Kabeltrommel und spielt gegen sich selbst. Da könnten wir hin.} #sprecher:juno #stimmung:laechelt
+-> END
+
+=== gus_abend ===
+~ gusAbendGesehen = true
+{not gusGetroffen:
+    ~ gusGetroffen = true
+    Am Güterbahnhof sitzt ein Rangierer auf einer umgedrehten Kabeltrommel, vor sich ein Brett und eine Uhr. Gus. #sprecher:erzaehler
+}
+Setz dich. Bis die Abendschicht kommt, hab ich Zeit. #sprecher:gus #stimmung:laechelt
+* [Spielen]
+- Ihr spielt Partie um Partie. Zwischendurch rangiert Gus einen Waggon und kommt zurück, als wäre nichts. Juno zählt die Güterwagen und verliert bei siebenundvierzig den Faden. #sprecher:erzaehler
+Als die Lampen am Gleis angehen, schiebt Gus die Figuren zusammen. #sprecher:erzaehler #uhr:abend
+Geh. Da wartet einer in Weiß auf dich, an der Stahlbrücke. #sprecher:gus #stimmung:nachdenklich
+-> END
+
+
 === einladung ===
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
+~ einladungVerabredet = true
 An der alten Stahlbrücke über den Kanal, am Ortsrand. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
 {rv_Er} weiß nicht, wohin mit den Händen. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich

@@ -55,6 +55,8 @@ VAR revancheRiverton = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+// tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Slick
 
@@ -355,6 +357,12 @@ Hast du nicht von mir. #sprecher:tamsin #stimmung:laechelt
 === tamsin_eli ===
 // Kapitel 19, Schluss: Eli am Bildschirmtisch in der Dämmerung.
 ~ tamsinEliErzaehlt = true
+{tageszeit == "morgen" or tageszeit == "tag":
+    // Stundenbrücke H6 (Zeitbrücken, 9.12.2026): Bis zur Dämmerung sind es Stunden. Tamsin bittet
+    // {held}, mit ihr die Partien des Tages aus Slicks Heft abzuschreiben, hier im Pavillon.
+    Schreibst du mit mir die Partien von heute ab? Slick wirft das Heft sonst weg, wenn es voll ist. #sprecher:tamsin #stimmung:nachdenklich
+    Ihr lehnt am Geländer und schreibt Zug um Zug ab. Tamsin zählt die Sekunden mit, die Slick für jeden Zug gebraucht hat, aus dem Gedächtnis. #sprecher:erzaehler #uhr:abend
+}
 {londonNachgespraechGesehen:Draußen ist es längst dunkel.|Draußen wird es dunkel.} Die sechs Tische leuchten weiter, weiß und geduldig. An einem sitzt ein Junge, allein. #sprecher:erzaehler #musik:konzern.flaeche #uhr:abend
 Das ist Eli. Der war früher hier. #sprecher:tamsin #stimmung:nachdenklich
 Der redet nicht gern. #sprecher:tamsin #stimmung:nachdenklich

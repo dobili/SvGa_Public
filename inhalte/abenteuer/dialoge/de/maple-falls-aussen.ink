@@ -72,6 +72,8 @@ VAR ablauf = "szene"
 VAR tageszeit = "tag"
 VAR angelnOffen = false
 VAR angelnGesehen = false
+VAR dinerLilyOffen = false
+VAR lilyKreideGesehen = false
 
 === juno ===
 // Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
@@ -214,10 +216,24 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 {epilogGesehen and lilyGeholfen: -> lily_nachspiel}
 {
 - not lilyGetroffen: -> lily_fragt
+- dinerLilyOffen and not lilyKreideGesehen: -> lily_kreide_neu
 - springerLilyBestanden and not lilyGeholfen: -> lily_danke
 - lilyGeholfen: -> lily_alltag
 - else: -> lily_wartet
 }
+
+// Stundenbrücke H12 (9.12.2026): Mama hat {held} bis sieben zu Lily geschickt
+// (maple-falls-wohnzimmer.diner_einladung); danach geht es ins Diner (diner_los).
+=== lily_kreide_neu ===
+~ lilyKreideGesehen = true
+Lily hat ein neues Kreidebrett auf den Gehweg gemalt, größer als das alte, mit acht Feldern in jeder Reihe. #sprecher:erzaehler
+Deine Mama hat gesagt, du hast Zeit bis sieben. Das reicht für drei Partien. #sprecher:lily #stimmung:froh
+* [„Dann los.“]
+- Ihr spielt mit dem Plastikpferd und Kieseln statt Bauern. Lily verliert die erste, gewinnt die zweite und will die dritte nicht, weil es dann unentschieden steht. #sprecher:erzaehler
+Als die Laternen angehen, wischt sie sich die Kreide von den Händen. #sprecher:erzaehler #uhr:abend
+Geh heim. Deine Mama hat bestimmt schon die Jacke an. #sprecher:lily #stimmung:laechelt
+-> END
+
 
 === lily_fragt ===
 // Szene 8 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM43 bis VM47).

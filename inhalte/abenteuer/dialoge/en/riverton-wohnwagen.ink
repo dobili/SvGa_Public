@@ -49,7 +49,10 @@ Put it somewhere people play. #sprecher:slick #stimmung:nachdenklich
 It's cold and heavy. #sprecher:erzaehler #pause:2
 There's already a barrier in front of the pavilion. They're stacking crates beside it. #sprecher:slick #stimmung:bitter
 * [Go outside]
-- -> slick_fluss
+- Wait. Help me pack the cans. They're coming with me, wherever I go. #sprecher:slick #stimmung:nachdenklich
+You wrap every trophy in newspaper. For each one Slick tells you the game he won it for, every move of it. Juno writes it down until her pen runs dry. #sprecher:erzaehler
+By the time the last can is in the box, it's dark outside. Slick tapes the box shut and writes “Fragile” on it, twice. #sprecher:erzaehler
+-> slick_fluss
 
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===

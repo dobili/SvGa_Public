@@ -194,6 +194,8 @@ There you are! It's about to start! #sprecher:mae #stimmung:froh
 // dann das Nachtstück.
 // sternennachtGesehen erst am Ende (sterne_ende): Wer mitten in der Nacht abbricht, bekommt die
 // Sternennacht am Steg wieder angeboten, sonst bliebe die Quest offen (19.11.2026).
+Will you help me set it up? The moon first, then we wait until it's properly dark. #sprecher:mae #stimmung:froh
+You find the moon, then the evening star, then Saturn, which in this telescope looks like a button with a hat. Mrs. Okafor pours cocoa from the thermos, twice. #sprecher:erzaehler
 Mae has aimed the telescope, which is taller than she is. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
 Dex has rigged up a red lamp, “so your eyes don't get a fright”. Every few minutes it goes out. #sprecher:erzaehler
 That one's Cassiopeia. It looks like a W. #sprecher:mae #stimmung:laechelt

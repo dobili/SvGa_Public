@@ -237,5 +237,22 @@ Umgesetzt (DE und EN, Bilder im privaten main):
 Offen:
 
 - Mechanik in der App (S4); bis dahin tragen die dritten Wege die Geschichte.
-- Kurze und mittlere Stundenbrücken ohne Bild (H1, H2, H6, H7, H10, H12): Anruf, Weg und Szene auf
-  der Karte; brauchen je eine kleine Szene mit Figur und Ort, folgen als nächstes.
+- App-Mechanik der Zeitbrücken (S4).
+
+Kurze und mittlere Stundenbrücken (S1, 9.12.2026 nachts), jede Bitte sagt, wer bittet und wohin:
+
+- **H12** Mama (Mittag): „Um sieben gehen wir. Bis dahin hat Lily nach dir gefragt, draußen an ihrem
+  Kreidebrett.“ Freies Spiel, Szene bei Lily (`lily_kreide_neu`, #uhr:abend), dann Mama, Diner
+  (`diner_los`, neue Variable `dinerLos` steuert Eingang und Mama im Diner; Hectors Rückblicke auf
+  den Abend hängen jetzt an `dinerAbendErlebt`). Abends geht es ohne Umweg los.
+- **H10** {rivale} am Werkstor: „Heute Abend, an der alten Stahlbrücke am Kanal.“ Juno schlägt Gus
+  am Güterbahnhof vor; dort vergeht der Nachmittag (`gus_abend`, #uhr:abend); Questschritt 6 mit
+  Umweg auf Gus. Abends direkt zur Einladung.
+- **H7** Slick im Wohnwagen bittet, die Dosenpokale einzupacken (Szene im Dialog, keine Karte für
+  die Treppe mit Auslöser).
+- **H6** Tamsin bittet im Pavillon, die Partien des Tages abzuschreiben (nur tagsüber).
+- **H2** Mae bittet am Steg, beim Einstellen des Fernrohrs zu helfen.
+- **H1** Junos Zettel im Unterricht: „Raum 12! Nach der letzten Stunde!!“ (Schulvormittag erzählt).
+
+H1, H2, H6 und H7 laufen als kurze Szene im Dialog, weil die Stunden dort mitten in einer Szene
+liegen; H10 und H12 haben echtes freies Spiel zwischen Bitte und Ereignis.

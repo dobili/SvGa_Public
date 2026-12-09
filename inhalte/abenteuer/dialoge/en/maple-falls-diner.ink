@@ -20,6 +20,7 @@
 
 VAR held = "Du"
 VAR dinerAbendGesehen = false
+VAR dinerAbendErlebt = false
 VAR nadelMapleFalls = 0
 VAR endeAkt1Gesehen = false
 VAR nadelIronwood = 0
@@ -50,13 +51,13 @@ EXTERNAL gibFund(kennung)
 - pachtFertig: -> hector_e
 - nadelIronwood > 0: -> hector_d
 - endeAkt1Gesehen: -> hector_c
-- nadelMapleFalls > 0 and dinerAbendGesehen: -> hector_b
+- nadelMapleFalls > 0 and dinerAbendErlebt: -> hector_b
 - else: -> hector_a
 }
 
 === hector_a ===
 {hectorGetroffen:
-    {dinerAbendGesehen:
+    {dinerAbendErlebt:
         New week, new puzzle. I can't figure it out. #sprecher:hector #stimmung:nachdenklich
         But since your arrow, I know it can be done. #sprecher:hector #stimmung:nachdenklich
     - else:
@@ -67,9 +68,9 @@ EXTERNAL gibFund(kennung)
 }
 ~ hectorGetroffen = true
 Order up! #sprecher:hector #stimmung:froh
-{dinerAbendGesehen:Hector is standing behind the counter.|Behind the counter stands a man in an apron.} Next to the register lies a stack of paper placemats, each with a chess puzzle on it. #sprecher:erzaehler
+{dinerAbendErlebt:Hector is standing behind the counter.|Behind the counter stands a man in an apron.} Next to the register lies a stack of paper placemats, each with a chess puzzle on it. #sprecher:erzaehler
 Those are lying there because I never solve one. I buy them every week anyway. #sprecher:hector #stimmung:laechelt
-{dinerAbendGesehen:Since your arrow the other day, I know: it can be done. If I ever get one myself, fries are on the house.|Someday somebody's gonna walk in who can do it. Then fries are on the house.} #sprecher:hector #stimmung:laechelt
+{dinerAbendErlebt:Since your arrow the other day, I know: it can be done. If I ever get one myself, fries are on the house.|Someday somebody's gonna walk in who can do it. Then fries are on the house.} #sprecher:hector #stimmung:laechelt
 * [“Can I take a look?”]
     Take one with you. But eat first. #sprecher:hector #stimmung:laechelt
     On an empty stomach you can't see a thing. #sprecher:hector #stimmung:laechelt
@@ -111,14 +112,14 @@ When you pay, you hear it a third time. #sprecher:erzaehler
 
 === hector_d ===
 Hector is wiping the counter. He's been wiping it for a long time, in the same spot. #sprecher:erzaehler
-{dinerAbendGesehen:The man in the suit was back. This time he didn't ask about the school.|The other day a guy sat here. Suit, two phones, no smile.} #sprecher:hector #stimmung:nachdenklich
+{dinerAbendErlebt:The man in the suit was back. This time he didn't ask about the school.|The other day a guy sat here. Suit, two phones, no smile.} #sprecher:hector #stimmung:nachdenklich
 He wanted to know what I pay for the lease. And how long the contract still runs. #sprecher:hector #stimmung:nachdenklich
 * [“What did you tell him?”]
     The truth. That I don't know. #sprecher:hector #stimmung:nachdenklich
     My father signed the contract. #sprecher:hector #stimmung:nachdenklich
 * [“He can't do anything to you.”]
     Maybe not. But he wrote everything down. #sprecher:hector #stimmung:bitter
-- He hangs the dish towel over his shoulder. {dinerAbendGesehen and nadelMapleFalls > 0:The framed placemat on the wall hangs a little crooked.|The stack of placemats next to the register is a little crooked.} #sprecher:erzaehler
+- He hangs the dish towel over his shoulder. {dinerAbendErlebt and nadelMapleFalls > 0:The framed placemat on the wall hangs a little crooked.|The stack of placemats next to the register is a little crooked.} #sprecher:erzaehler
 Order up. #sprecher:hector #stimmung:nachdenklich
 -> hector_sets
 

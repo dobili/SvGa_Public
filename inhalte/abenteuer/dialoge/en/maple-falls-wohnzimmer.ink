@@ -99,6 +99,10 @@ VAR joeAngerufen = false
 VAR angelnOffen = false
 VAR angelnGesehen = false
 VAR weihnachtenGesehen = false
+VAR dinerLilyOffen = false
+VAR lilyKreideGesehen = false
+VAR dinerLos = false
+VAR lilyGetroffen = false
 
 === mutter ===
 {
@@ -119,6 +123,8 @@ VAR weihnachtenGesehen = false
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
 - joGetroffen and not dinerAbendGesehen: -> diner_einladung
+- dinerLilyOffen and not dinerLos and (lilyKreideGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> diner_los
+- dinerLilyOffen and not dinerLos: -> diner_warten
 - epilogGesehen and not postGesehen: -> post_nach_epilog
 - else: -> mutter_alltag
 }
@@ -340,6 +346,10 @@ A few days after New Year you pack your backpack for Silicon Bay. Mom takes you 
 ~ reise("ironwood.aussen", "bushaltestelle")
 -> END
 
+=== diner_warten ===
+At seven. Lily is waiting outside by her chalk board. #sprecher:mutter #stimmung:laechelt
+-> END
+
 === mutter_alltag ===
 // Je Akt eine Stufe (Querschnitt 17.11.2026), damit Mama nie hinter der Geschichte zurückbleibt:
 // Akt 4 Stolz, Akt 3 Nähe am Telefon (nach dem Vorwurf: sie glaubt {held}), nach Ironwood das
@@ -422,7 +432,14 @@ Diner? My treat. #sprecher:mutter #stimmung:froh
 // dort, und Mama fragte „Gibt es hier Ketchup?“. Jetzt geht ihr ins Diner; dort sitzt Mama in der
 // Nische (mapleFalls.mutterDiner), Hector steht hinter der Theke, und der Eingang des Diners
 // spielt den Abend (diner_abend).
-- In the evening Mom takes her jacket off the hook. You walk down Main Street until the diner's neon sign is humming above you. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
+- {tageszeit == "abend" or tageszeit == "nacht": -> diner_los}
+We'll go at seven. Until then: {lilyGetroffen:Lily|The little girl with the chalk} was asking for you earlier. She's sitting outside the house by her chalk board. #sprecher:mutter #stimmung:laechelt
+~ dinerLilyOffen = true
+-> END
+
+=== diner_los ===
+~ dinerLos = true
+In the evening Mom takes her jacket off the hook. You walk down Main Street until the diner's neon sign is humming above you. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
 ~ reise("mapleFalls.diner", "dinerAusgang")
 -> END
 

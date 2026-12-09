@@ -13,14 +13,6 @@ Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintrage
 # Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen fiel am 3.12.2026
 # heraus: Sie trägt seit dem 30.11.2026 ein Szenenbild und zählt nicht mehr.
 EINZELN: dict[str, str] = {
-    # Zeitbrücken (9.12.2026): Begleiterin Juno, Szenenbild der Brücke oder Reise direkt danach.
-    "maple-falls-aussen:„Kommt ihr mit an den Fluss?": "Sams Nachricht, von Juno vorgelesen; der Fluss "
-    "ist nicht auf dieser Karte, die Bildfolge zeigt ihn.",
-    "maple-falls-aussen:Juno hält dir ihr Telefon hin.": "Juno ist Begleiterin und steht neben dem Helden.",
-    "maple-falls-aussen:Am Samstag früh klingelt es": "Zeitsprung direkt vor reise() an die Haustür, "
-    "wo Juno als Begleiterin mit dem Helden ankommt.",
-    "maple-falls-wohnzimmer:Ein paar Tage nach Neujahr": "Steht unter dem Szenenbild brueckeSilvesterWerk "
-    "bis zur Reise an die Haltestelle; die Karte ist nicht zu sehen.",
     "summit-city-bergstation:Hinter dir in der Halle summt das Seil": "Nur zu hören: Seil und Gondel "
     "sind in der Halle hinter dem Helden, die Kamera bleibt bei {rivale} am Geländer (Spieltest "
     "9.12.2026, streng-0175-akt4 Nr. 10).",
@@ -161,7 +153,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Lily sieht dich an, als", "maple-falls-aussen:Auf dem zweiten Stuhl sitzt",
         "maple-falls-aussen:Owen dreht die Karten um.", "maple-falls-clubraum:Coach Delgado sieht von Sams",
         "maple-falls-clubraum:Sam liegt mit dem Kopf auf", "maple-falls-clubraum:Sam schiebt dir eine Karte",
-        "maple-falls-clubraum:Coach Delgado dreht ihn", "maple-falls-diner:{dinerAbendGesehen:Hector",
+        "maple-falls-clubraum:Coach Delgado dreht ihn", "maple-falls-diner:{dinerAbendErlebt:Hector",
         "maple-falls-diner:Ein Gast kommt herein. Hector", "maple-falls-diner:Hector wischt die Theke. Er",
         "maple-falls-park:Auf der Kante der Halfpipe", "maple-falls-park:Rot-weißes Absperrband vor",
         "maple-falls-wohnzimmer:Du stellst dich mit dem Brett",
@@ -229,6 +221,9 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "gespraech": (
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.
+        "ironwood-aussen:Ihr spielt Partie um Partie.", "ironwood-aussen:Als die Lampen am Gleis",
+        "maple-falls-aussen:Juno hält dir ihr Telefon hin.",
+        "maple-falls-aussen:Lily hat ein neues Kreidebrett", "maple-falls-aussen:Ihr spielt mit dem",
         "cedar-creek-bibliothek:Mrs. Okafor zeigt dir die Nadel", "maple-falls-park:Du reichst Jo die kalte",
         "silicon-bay-akademie:Am Abend ist die Akademie fast", "silicon-bay-lobby:{rivale} wartet draußen am",
         "cedar-creek-waschsalon:Maschinen brummen, warme",
@@ -319,6 +314,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "anderer ort": (
         "weg-ironwood-silicon:Du denkst an eine andere Brücke",
+        "riverton-pavillon:Ihr lehnt am Geländer und schreibt", "maple-falls-aussen:„Kommt ihr mit an den",
         "desert-springs-antiquariat:Obenauf liegt ein Heft",
         # Abenteuer 4 und 5 (5.12.2026): Postkarte von Teague, Tischset von Hector im Poststapel.
         "maple-falls-wohnzimmer:Eine Postkarte mit einem", "maple-falls-wohnzimmer:Eine Postkarte aus Iron",
@@ -357,6 +353,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:{rivale} klatscht, allein,",
     ),
     "erzaehlt": (
+        "maple-falls-aussen:Am Samstag früh klingelt es", "maple-falls-wohnzimmer:Ein paar Tage nach",
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
         "cedar-creek-aussen:Es ist Oktober geworden. Ihr",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",

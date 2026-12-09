@@ -8,7 +8,7 @@
  * PROBE_VARIABLEN (JSON, überschreibt Dialogvariablen), PROBE_STUNDE (Spieluhr am zweiten Spieltag;
  * für Figuren nach dem Tagesablauf, etwa Kit und Sol abends vor dem Plakat in Summit City),
  * PROBE_FELD (Startfeld des Helden „x,y,richtung“, etwa über Ward an der Bank: 41,35,unten),
- * PROBE_FORMAT=quer (Querformat).
+ * PROBE_FORMAT=quer (Querformat), PROBE_HELDFIGUR (heldin-0, held-0), RENN_MESSUNG=1 (rennmessung.ts).
  * Abhängigkeiten: simstand.ts, welt.ts, eingabe.ts, messung.ts, schwach.ts, e2e/abenteuer-affe.ts.
  */
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -86,9 +86,12 @@ export async function starteProbe(name: string): Promise<Probe> {
   const geladen = standAus(daten, datei);
   const [x, y, richtung = "unten"] = FELD.split(",");
   const blick = richtung as Abenteuerstand["position"]["richtung"];
-  const stand: Abenteuerstand = FELD
+  const mitFeld: Abenteuerstand = FELD
     ? { ...geladen, position: { karte: KARTE, x: Number(x), y: Number(y), richtung: blick } }
     : geladen;
+  // PROBE_HELDFIGUR („heldin-0“, „held-0“): mit welcher Figur der Held spielt (Rennprobe).
+  const figur = process.env.PROBE_HELDFIGUR as Abenteuerstand["held"]["figur"] | undefined;
+  const stand: Abenteuerstand = figur ? { ...mitFeld, held: { ...mitFeld.held, figur } } : mitFeld;
   const pfad = process.env.CHROMIUM_PFAD;
   const browser = await chromium.launch(pfad ? { executablePath: pfad } : {});
   const format = QUER ? geraet("iPhone 15 landscape") : devices["Pixel 7"];
@@ -99,6 +102,8 @@ export async function starteProbe(name: string): Promise<Probe> {
   // Gehwegprobe (Spieltest P7): Messhaken der Szene einschalten (oberwelt/gehwegmessung.ts).
   if (process.env.GEHWEG_MESSUNG === "1")
     await seite.addInitScript("window.__gehwegMessung = true;");
+  // Rennprobe (9.12.2026): Animation und Rahmen von Held und Begleitern (oberwelt/rennmessung.ts).
+  if (process.env.RENN_MESSUNG === "1") await seite.addInitScript("window.__rennMessung = true;");
   await starteMitStand(seite, { ...stand, ...uhr });
   await schliesseHinweise(seite);
   const lauf: Lauf = {

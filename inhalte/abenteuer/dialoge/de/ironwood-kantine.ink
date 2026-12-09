@@ -357,12 +357,14 @@ Manche Dinge gehören einem nicht. #sprecher:erzaehler
 In der Kantine bullert der Ofen. Hank und Priya sind schon da, in ihren Arbeitsjacken. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
-Als Mama in der Tür steht, wird es still wie in einer Kirche. #sprecher:erzaehler #schwenk:held #gehe:mama>bigJoe>nebenbei
+Als Mama in der Tür steht, wird es still wie in einer Kirche. #sprecher:erzaehler #schwenk:held #gehe:mama>33,7>nebenbei
 // Mama geht nebenbei durch den Raum (gehdauer.py, 3.12.2026: 26 Felder, sonst 8 s gesperrt); sie
 // spricht erst vier Zeilen später, die Zeilen dazwischen erzählen ihren Weg.
+// Spieltest 0.3.181 (S5): Mit dem Ziel „bigJoe“ endete sie im Stuhl am Clubtisch (32,6); jetzt
+// feste Felder unter Big Joe (Mama 33,7) und daneben (Held 34,7), damit auch Juno frei steht.
 // Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
 // Stahlbrett war „Weiter“ bei „Am Stahlbrett“ über 8 Sekunden gesperrt).
-Big Joe richtet sich auf. Er sagt nichts, sie sagt nichts. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+Big Joe richtet sich auf. Er sagt nichts, sie sagt nichts. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>34,7>nebenbei
 // Spieltest P6 Akt 2 (8.12.2026): Die Umarmung kam, bevor Mama nach 26 Feldern da war.
 Ihre Schritte auf den Dielen sind das Einzige, was man hört. #sprecher:erzaehler #pause:2
 Sie geht durch den ganzen langen Raum. Er kommt ihr drei Schritte entgegen und hält sie fest, als könnte sie zerbrechen. #sprecher:erzaehler #pause:2
@@ -376,7 +378,7 @@ Ich weiß. Jetzt. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte
 // Gehdauer (gehdauer.py, 3.12.2026): Kommt {held} nach einer abgebrochenen Partie wieder herein,
 // beginnt der Weg an der Tür (26 Felder); der Held geht nebenbei, der Dialog wartet nicht.
 === mama_partie_angebot ===
-Am Stahlbrett. Mama hat Weiß. #sprecher:erzaehler #gehe:held>bigJoe>nebenbei #schwenk:held
+Am Stahlbrett. Mama hat Weiß. #sprecher:erzaehler #gehe:held>34,7>nebenbei #schwenk:held
 Sie sieht die Figuren an, eine nach der anderen, als müsste sie sich an ihre Namen erinnern. #sprecher:erzaehler
 + [„Ich bin bereit.“]
     Ihre Hand zittert, als sie den ersten Bauern anfasst. Damenbauer, zwei Felder. Du stellst deinen dagegen, und sie schiebt den daneben nach. #sprecher:erzaehler

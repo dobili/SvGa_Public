@@ -259,9 +259,9 @@ Don't lose the board. #sprecher:mutter #stimmung:froh
 // Kapitel 27, erster Teil (Roman). Mamas Erzählung ohne Musik; bei „jede Nacht“ Mamas Thema,
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
-You put the photo on the kitchen table. Where the note used to lie. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-The next afternoon Mom comes home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15+1
-Then she sees it. #sprecher:erzaehler
+You don't say anything yet. You put the photo on the kitchen table, where the note used to lie, and go upstairs. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank #bild:foto2001
+The next afternoon Mom comes home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15+1 #bild:foto2001
+Then she sees it. #sprecher:erzaehler #bild:aus
 * [“Grandma Ruth gave me this.”]
 - She feels for something to hold on to. #sprecher:erzaehler
 The nearest chair is too far away. She stays standing. #sprecher:erzaehler #pause:2

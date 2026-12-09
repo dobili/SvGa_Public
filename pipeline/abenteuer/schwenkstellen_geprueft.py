@@ -205,7 +205,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-bahnhofshalle:Du sitzt wieder auf der Bank",
         "riverton-bahnhofshalle:Auf Mr. Harlans Bank liegen", "riverton-bahnhofshalle:Auf der Bank neben",
         "riverton-pavillon:{~Regen trommelt aufs",
-        "riverton-pavillon:Slick grinst, schief, mit", "riverton-pavillon:Er beugt sich vor, und einen",
+        "riverton-pavillon:Er beugt sich vor, und einen",
         "riverton-pavillon:Slick legt seinen König nicht", "riverton-pavillon:Slick spielt unten auf der",
         "riverton-pavillon:Slick nickt dir zu.",
         "riverton-pavillon:{angesprochen:Ein Mädchen mit", "riverton-wohnwagen:Draußen läuft der Fluss",
@@ -346,7 +346,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "port-delacroix-werkstatt:Die Werkstatt wird wieder",
         "port-delacroix-werkstatt:Das Gold verblasst. Du stehst",
         "riverton-pavillon:Der Regen trommelt noch immer", "riverton-pavillon:Vom Fluss weht ein kühler",
-        "riverton-pavillon:Ambrose steht nicht neben",
         "summit-city-huette:{rivale} klatscht, allein,",
     ),
     "erzaehlt": (

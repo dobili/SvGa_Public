@@ -113,7 +113,7 @@ They let us keep the pavilion. Until Sunday. #sprecher:slick #stimmung:bitter
 Sunday's the last game. Who's playing it? #sprecher:tamsin #stimmung:nachdenklich #schwenk:tamsin
 Who do you think. If it's ending, then with guests. #sprecher:slick #stimmung:laechelt #schwenk:held
 Before that, Tamsin and Ray will quiz you. #sprecher:slick #stimmung:laechelt
-Ambrose isn't standing next to you. He stands at the edge of the pavilion, where the roof ends, looking out at the tables. #sprecher:erzaehler
+Ambrose isn't standing next to you. He stands at the edge of the pavilion, where the roof ends, looking out at the tables. #sprecher:erzaehler #geist:ambrose #gehe:ambrose>24,10
 -> END
 
 === slick_reihe_offen ===
@@ -151,7 +151,7 @@ The way it should be. #sprecher:slick #stimmung:laechelt
 Haste is his horse. Don't climb on with him. #sprecher:ambrose #stimmung:nachdenklich
 * [“Forty-five minutes.”]
     At the railing, Pops and Mr. Harlan mutter. Tamsin rolls her eyes. #sprecher:erzaehler #schwenk:harlanPavillon
-    Slick grins, crooked, with one corner of his mouth. #sprecher:erzaehler
+    Slick grins, crooked, with one corner of his mouth. #sprecher:erzaehler #schwenk:slick
     Okafor's spoiled you. #sprecher:slick #stimmung:lacht
     Fine. Long, then. #sprecher:slick #stimmung:laechelt
     Something ought to stay with us, after all. #sprecher:slick #stimmung:laechelt

@@ -77,7 +77,8 @@ Und ein Mann mit Dosenpokalen kann keines von beiden ganz. Was heißt das? #spre
 // Lektorat Akt 2 (17.11.2026): der Anlass für Ironwood. Juno liest die Nachricht des Coachs; den
 // Zettel zeigt {held} zu Hause Mama (maple-falls-wohnzimmer.nicht_ironwood, Quest ironwood.turnier).
 === turnier_nachricht ===
-Juno sieht auf ihr Telefon. Das Licht vom Bildschirm macht ihr Gesicht blau. #sprecher:erzaehler #pause
+// Spieltest 0.3.181 (S5): Juno stand als Begleiterin hinter Slick und war verdeckt; sie tritt neben {held}.
+Juno tritt neben dich und sieht auf ihr Telefon. Das Licht vom Bildschirm macht ihr Gesicht blau. #sprecher:erzaehler #pause #gehe:juno>held
 Coach Delgado hat geschrieben. Freundschaftsturnier in Ironwood, beim Stahlwerker-Club. #sprecher:juno #stimmung:ueberrascht
 Vier Bretter. Drei Ausrufezeichen. #sprecher:juno #stimmung:ueberrascht
 Der Zettel liegt bei dir zu Hause. Deine Mama muss unterschreiben. #sprecher:juno #stimmung:laechelt

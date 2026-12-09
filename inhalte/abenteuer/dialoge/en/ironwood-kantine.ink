@@ -357,12 +357,12 @@ Some things don't belong to you. #sprecher:erzaehler
 In the canteen the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
-When Mama appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:held #gehe:mama>bigJoe>nebenbei
+When Mama appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:held #gehe:mama>33,7>nebenbei
 // Mama geht nebenbei durch den Raum (gehdauer.py, 3.12.2026: 26 Felder, sonst 8 s gesperrt); sie
 // spricht erst vier Zeilen später, die Zeilen dazwischen erzählen ihren Weg.
 // Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
 // Stahlbrett war „Weiter“ bei „Am Stahlbrett“ über 8 Sekunden gesperrt).
-Big Joe straightens up. He says nothing, she says nothing. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+Big Joe straightens up. He says nothing, she says nothing. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>34,7>nebenbei
 // Spieltest P6 Akt 2 (8.12.2026): Die Umarmung kam, bevor Mama nach 26 Feldern da war.
 Her footsteps on the floorboards are the only sound. #sprecher:erzaehler #pause:2
 She walks the whole length of the long room. He comes three steps toward her and holds her as if she might break. #sprecher:erzaehler #pause:2
@@ -376,7 +376,7 @@ I know. Now. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte
 // Gehdauer (gehdauer.py, 3.12.2026): Kommt {held} nach einer abgebrochenen Partie wieder herein,
 // beginnt der Weg an der Tür (26 Felder); der Held geht nebenbei, der Dialog wartet nicht.
 === mama_partie_angebot ===
-At the steel board. Mama has White. #sprecher:erzaehler #gehe:held>bigJoe>nebenbei #schwenk:held
+At the steel board. Mama has White. #sprecher:erzaehler #gehe:held>34,7>nebenbei #schwenk:held
 She looks at the pieces, one after another, as if she had to remember their names. #sprecher:erzaehler
 + [“I'm ready.”]
     Her hand trembles as she touches the first pawn. Queen's pawn, two squares. You put yours against it, and she pushes the one next to it. #sprecher:erzaehler

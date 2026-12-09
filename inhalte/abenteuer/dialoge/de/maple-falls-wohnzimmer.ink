@@ -263,9 +263,11 @@ Brett nicht verlieren. #sprecher:mutter #stimmung:froh
 // Kapitel 27, erster Teil (Roman). Mamas Erzählung ohne Musik; bei „jede Nacht“ Mamas Thema,
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
-Du legst das Foto auf den Küchentisch. Dorthin, wo der Zettel gelegen hat. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-Am nächsten Nachmittag kommt Mama von der Frühschicht. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15+1
-Dann sieht sie es. #sprecher:erzaehler
+// Spieltest 0.3.181 (S5): Mama stand schon am Abend im Zimmer, als sie „am nächsten Nachmittag“
+// kam. Jetzt sagt {held} noch nichts und geht nach oben; das Foto deckt den Zeitsprung (Großbild).
+Du sagst noch nichts. Du legst das Foto auf den Küchentisch, dorthin, wo der Zettel gelegen hat, und gehst nach oben. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank #bild:foto2001
+Am nächsten Nachmittag kommt Mama von der Frühschicht. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15+1 #bild:foto2001
+Dann sieht sie es. #sprecher:erzaehler #bild:aus
 * [„Das hat mir Oma Ruth gegeben.“]
 - Sie sucht mit einer Hand nach Halt. #sprecher:erzaehler
 Der nächste Stuhl ist zu weit weg. Sie bleibt stehen. #sprecher:erzaehler #pause:2

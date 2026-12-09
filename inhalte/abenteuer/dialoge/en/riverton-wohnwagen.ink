@@ -77,7 +77,7 @@ And a man with soda-can trophies can't fully do either. What does that mean? #sp
 // Lektorat Akt 2 (17.11.2026): der Anlass für Ironwood. Juno liest die Nachricht des Coachs; den
 // Zettel zeigt {held} zu Hause Mama (maple-falls-wohnzimmer.nicht_ironwood, Quest ironwood.turnier).
 === turnier_nachricht ===
-Juno looks at her phone. The light from the screen turns her face blue. #sprecher:erzaehler #pause
+Juno steps up beside you and looks at her phone. The light from the screen turns her face blue. #sprecher:erzaehler #pause #gehe:juno>held
 Coach Delgado texted. Friendly tournament in Ironwood, at the Steelworkers' Club. #sprecher:juno #stimmung:ueberrascht
 Four boards. Three exclamation marks. #sprecher:juno #stimmung:ueberrascht
 The permission slip is at your place. Your mom has to sign it. #sprecher:juno #stimmung:laechelt

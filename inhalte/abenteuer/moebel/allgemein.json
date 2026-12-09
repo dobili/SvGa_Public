@@ -1,5 +1,43 @@
 {
   "moebel": {
+    "rq12ThekeSeiteKlappe": {
+      "quelle": "spiel/eigene/theke_seite_klappe.png",
+      "breite": 16,
+      "hoehe": 60,
+      "kollision": true,
+      "art": "theke",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "maske": ["#", "#", "#", "#"],
+      "maske_fein": ["####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####", "####"],
+      "sortierlinie": 59,
+      "beschreibung": "Seitenschenkel der Holztheke mit Klappe (Farben von theke_holz_laengs_4.png, werkzeuge/akt34_bilder_0912.py, 9.12.2026; Antiquariat Desert Springs: niemand läuft hinter den Schalter)"
+    },
+    "rq12MarshmallowMaschine": {
+      "quelle": "spiel/eigene/marshmallow_maschine.png",
+      "breite": 16,
+      "hoehe": 14,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "maske_fein": ["....", "....", "....", "####"],
+      "sortierlinie": 13,
+      "beschreibung": "Dex' Marshmallow-Maschine: zwei Böcke, Spieß mit drei Marshmallows, Kurbel mit Gummiband an einem kleinen Motor (flach gezeichnet, werkzeuge/akt34_bilder_0912.py, 9.12.2026; pinewood-camp-aussen.ink)"
+    },
+    "rq12BrettDreiFiguren": {
+      "quelle": "spiel/eigene/schachbrett_drei_figuren.png",
+      "breite": 18,
+      "hoehe": 14,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "liegt auf Wards Tisch",
+      "beschreibung": "Wards Brett mit drei Figuren: Könige in Opposition, ein weißer Bauer (aus schachbrett_figuren.png, werkzeuge/akt34_bilder_0912.py, 9.12.2026; summit-city-huette.ink)"
+    },
     "rq12PickupAntennen": {
       "quelle": "spiel/eigene/pickup_antennen.png",
       "lauf": "waagrecht",

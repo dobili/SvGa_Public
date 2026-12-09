@@ -209,8 +209,15 @@ def _ziele(szene: dict) -> dict[str, tuple[set[Feld], bool]]:
     return ziele
 
 
-def _erreicht(felder: set[Feld], nebenan: bool, kacheln: set[Feld], gesperrt: set[Feld]) -> bool:
+def _erreicht(
+    felder: set[Feld], nebenan: bool, kacheln: set[Feld], gesperrt: set[Feld], figur: bool = False
+) -> bool:
+    """Ob ein Ziel erreicht ist; eine Figur auch über die Theke (karten.ueber_theke, wie die App)."""
+    from pipeline.abenteuer.karten import ueber_theke
+
     nah = {(x + dx, y + dy) for x, y in felder for dx, dy in NACHBARN}
+    if figur and any(ueber_theke(f, kacheln, gesperrt) for f in felder):
+        return True
     if nebenan or felder <= gesperrt:
         return bool((nah | felder) & kacheln)
     return bool(felder & kacheln)
@@ -260,7 +267,11 @@ def pruefe_engstellen(szene: dict, zeilen: list[str], gesetzt: list[dict], moebe
     for name, (felder, nebenan) in sorted(ziele.items()):
         if name == startname:
             continue
-        ist = {(art, k): _erreicht(felder, nebenan, erreicht[(art, k)], gesperrt[art]) for art, k in erreicht}
+        figur = name.startswith("Figur ")
+        ist = {
+            (art, k): _erreicht(felder, nebenan, erreicht[(art, k)], gesperrt[art], figur)
+            for art, k in erreicht
+        }
         if ist[("ohne", HELD)] and not ist[("mit", HELD)]:
             befunde.append(
                 f"Engstelle: {name} {sorted(felder)} ist mit den feinen Sperren nicht mehr erreichbar "

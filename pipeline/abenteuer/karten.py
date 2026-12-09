@@ -178,9 +178,23 @@ def objekt_erreichbar(objekt: Kartenobjekt, begehbar: set[Feld], gesperrt: set[F
     """
     x, y = objekt.feld
     nachbar = any((x + dx, y + dy) in begehbar for dx, dy in NACHBARN)
-    if objekt.figur or objekt.feld in gesperrt:
+    if objekt.figur:
+        return nachbar or ueber_theke(objekt.feld, begehbar, gesperrt)
+    if objekt.feld in gesperrt:
         return nachbar
     return objekt.feld in begehbar
+
+
+def ueber_theke(feld: Feld, begehbar: set[Feld], gesperrt: set[Feld]) -> bool:
+    """Ob man eine Figur über eine Theke hinweg anspricht: zwei Felder vor ihr frei, dazwischen gesperrt.
+
+    Warum: Die App trifft eine Figur zwei Felder weit, wenn das Feld davor gesperrt ist (Theke, Tresen,
+    Schalter; ausloeserebene.ts ueberTheke, Spieltest 8.12.2026: Hector, Okoro, Darlene). Sonst liefe
+    man hinter den Schalter, um sie zu erreichen.
+    Beispiel: Okoro (16, 6), Theke (16, 7), Held (16, 8) → True.
+    """
+    x, y = feld
+    return any((x + dx, y + dy) in gesperrt and (x + 2 * dx, y + 2 * dy) in begehbar for dx, dy in NACHBARN)
 
 
 def offene_randfelder(karte: dict, erlaubt: set[Feld]) -> list[Feld]:

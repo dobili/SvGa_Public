@@ -48,6 +48,7 @@ NAMEN = frozenset(
         "LANE", "LAUNDROMAT", "LIVERY", "LODGE", "LONG", "MAISON DE", "MAPLE FALLS", "MISTAKES", "MOTEL",
         "MOVE", "MUSEUM",
         "MUSIC", "MUSIQUE", "WHITLOCK-DUVAL", "1826", "ROSIES",
+        "DARLENE'S", "ING'S",
         "NO MORE", "NOW HERE", "OBSERVATORY", "OFFICE", "OUTFITTERS", "PERFECT", "PERFECT MOVE",
         "PHARMACY", "POP. 211", "POP. 2140", "PORT DELACROIX", "PRESS", "RANGER", "RARE BOOKS", "RESCUE",
         "REST STOP", "RIDGE", "RIVERTON", "SALE", "SALOON", "SHAVE", "SHERIFF", "SHIP STORE", "SHIP SUPPLY",
@@ -60,6 +61,8 @@ NAMEN = frozenset(
 # Deutsche Hinweise des Spiels, je mit Grund.
 HINWEISE = {
     "GESPERRT": "Sperre, die der Spieler verstehen muss",
+    "ALLE WEGE.": "Werbespruch auf Darlenes Dachschild, wie der Text ihn sagt (Szenenbild, Crossroads)",
+    "ALLE SPIELE.": "Werbespruch auf Darlenes Dachschild, wie der Text ihn sagt (Szenenbild, Crossroads)",
     "LAGER": "Schild an der Lagertür der Tankstelle Desert Springs (Hinweis: hier geht es nicht weiter)",
     "ZUR SCHLEUSE": "Wegweiser zum Questziel Schleuse (Lockport)",
     "FAHRPLAN": "Fahrplan am Bahnhof, sagt dem Spieler, wann der Zug fährt",

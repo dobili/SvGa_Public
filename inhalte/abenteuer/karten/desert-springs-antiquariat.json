@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 40,
+ "nextobjectid": 41,
  "layers": [
   {
    "id": 1,
@@ -969,7 +969,7 @@
      "name": "okoro",
      "type": "figur",
      "x": 256,
-     "y": 80,
+     "y": 96,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1076,6 +1076,29 @@
     },
     {
      "id": 10,
+     "name": "rq12ThekeSeiteKlappe",
+     "type": "moebel",
+     "x": 208,
+     "y": 64,
+     "width": 16,
+     "height": 60,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 116
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 11,
      "name": "cc6TuerSued",
      "type": "moebel",
      "x": 160,
@@ -1103,7 +1126,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 160,
@@ -1126,7 +1149,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "cc4RegalA",
      "type": "moebel",
      "x": 16,
@@ -1149,7 +1172,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 48,
@@ -1172,7 +1195,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "cc4RegalC",
      "type": "moebel",
      "x": 112,
@@ -1195,7 +1218,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "cc4RegalD",
      "type": "moebel",
      "x": 144,
@@ -1218,7 +1241,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "cc4RegalA",
      "type": "moebel",
      "x": 208,
@@ -1241,7 +1264,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 240,
@@ -1264,7 +1287,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 80,
@@ -1287,7 +1310,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "cc6RegalSeiteDunkel",
      "type": "moebel",
      "x": 16,
@@ -1310,7 +1333,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "cc6RegalSeiteDunkel",
      "type": "moebel",
      "x": 16,
@@ -1333,7 +1356,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "cc6RegalSeiteDunkel",
      "type": "moebel",
      "x": 288,
@@ -1371,33 +1394,10 @@
      ]
     },
     {
-     "id": 22,
-     "name": "cc4RegalD",
-     "type": "moebel",
-     "x": 64,
-     "y": 64,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 23,
      "name": "cc4RegalD",
      "type": "moebel",
-     "x": 96,
+     "x": 64,
      "y": 64,
      "width": 32,
      "height": 48,
@@ -1418,6 +1418,29 @@
     },
     {
      "id": 24,
+     "name": "cc4RegalD",
+     "type": "moebel",
+     "x": 96,
+     "y": 64,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 104
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 25,
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 64,
@@ -1440,7 +1463,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 96,
@@ -1463,7 +1486,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 160,
@@ -1486,7 +1509,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "cc4Leselampe",
      "type": "moebel",
      "x": 178,
@@ -1509,7 +1532,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 168,
@@ -1532,7 +1555,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "rv5Bahnhofsuhr",
      "type": "moebel",
      "x": 176,
@@ -1555,7 +1578,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "iw8Theke4",
      "type": "moebel",
      "x": 224,
@@ -1578,7 +1601,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 270,
@@ -1601,7 +1624,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 33,
      "name": "iw9VitrineFahrkarten",
      "type": "moebel",
      "x": 272,
@@ -1624,7 +1647,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "ds12LukeZu",
      "type": "moebel",
      "x": 32,
@@ -1647,7 +1670,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "ds6KisteBriefe",
      "type": "moebel",
      "x": 32,
@@ -1670,7 +1693,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "mf2Zeitungsstapel",
      "type": "moebel",
      "x": 32,
@@ -1693,7 +1716,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "cc6TuerSued",
      "type": "moebel",
      "x": 176,
@@ -1721,7 +1744,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 176,
@@ -1744,7 +1767,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "rv5Teppich",
      "type": "moebel",
      "x": 144,
@@ -1767,7 +1790,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "mf11BahnsteigbankHinten",
      "type": "moebel",
      "x": 224,

@@ -161,6 +161,23 @@ export function triffAusloeser(
   return { treffer: figurVorne ? davor : (darauf ?? davor), darauf };
 }
 
+/**
+ * Die Felder, von denen aus der Held ein Ziel anspricht oder ansieht: die vier Nachbarn, bei einer
+ * Figur oder einem Statisten dazu die Felder zwei weiter, wenn dazwischen gesperrt ist (über die
+ * Theke, wie triffAusloeser). Warum: Prüfungen der Erreichbarkeit (uebergangslauf.test.ts) sollen
+ * dieselbe Regel nutzen wie das Spiel. Beispiel: Okoro (16, 6), Theke (16, 7) → auch (16, 8).
+ */
+export function ansprechfelder(
+  ziel: Pick<Ausloeser, "x" | "y" | "typ">,
+  frei: (x: number, y: number) => boolean,
+): { readonly x: number; readonly y: number }[] {
+  const richtungen = Object.values(KACHEL_VOR);
+  const nah = richtungen.map((r) => ({ x: ziel.x + r.x, y: ziel.y + r.y }));
+  if (ziel.typ === "ausloeser") return nah;
+  const zu = richtungen.filter((r) => !frei(ziel.x + r.x, ziel.y + r.y));
+  return [...nah, ...zu.map((r) => ({ x: ziel.x + 2 * r.x, y: ziel.y + 2 * r.y }))];
+}
+
 /** Figur oder Statist zwei Felder vor dem Helden, wenn das Feld dazwischen gesperrt ist. */
 function ueberTheke(
   alle: readonly Ausloeser[],

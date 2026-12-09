@@ -9958,3 +9958,19 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
 - **Fassungswechsel nur außerhalb (Befund des Autors 8.12.2026 abends):** Was eine Karte durch ein
   Ereignis verändert, zeigt sie erst beim nächsten Betreten; der Schnitt läuft dann als Eingang
   (Beispiel Pavillon Riverton: eingang_pavillon nach clubkampfRivertonBesprochen).
+
+## Fahrrad sichtbar, Joystick ohne Hänger (9.12.2026, 0.3.180 und 0.3.181)
+
+- **Fahrradbilder (N3424, erledigt):** Der Autor hat in PixelLab für Held, Heldin und Juno je drei
+  Zustände auf 48 × 48 erzeugt (Fahren 8 Richtungen × 11, Stehen auf dem Rad, Aufsteigen in
+  4 Richtungen); Figur im Maßstab wie beim Gehen, Reifen auf der Fußlinie. Juno fährt ein grünes
+  Rad. Import `pipeline/abenteuer/pixellabrad.py`, Bogen `figurenrad/` im Paket.
+- **Bedienung:** Fahrradsymbol oben in der Leiste neben Tagebuch und Buskarte (Wunsch des Autors,
+  statt eines Knopfs am Joystick), zu Fuß blass, im Dialog weg. Drinnen und vor Sitzen zu Fuß,
+  draußen wieder auf dem Rad. Juno steigt mit ihrer eigenen Animation mit auf und ab.
+- **Tempo:** Rad langsam 1,5, schnell 2,8 (Gehen 1, Rennen 1,8); Befund des Autors: das Rad
+  fühlte sich bei 2 langsamer an als Rennen.
+- **Joystick:** lässt auch los bei Loslassen irgendwo im Fenster, Fokusverlust, Seite im
+  Hintergrund und Verschwinden; ein neuer Finger löst einen hängenden ab (Befund des Autors: etwa
+  einmal am Tag lief der Held allein weiter, nur ein Neustart half).
+- **Dialog:** mehr Abstand zwischen letztem Satz und „Weiter“.

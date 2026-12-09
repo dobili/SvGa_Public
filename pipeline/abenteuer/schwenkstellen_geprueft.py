@@ -23,9 +23,6 @@ EINZELN: dict[str, str] = {
     "ghost-town-saloon:Gegenüber, auf der anderen Seite der Straße": "Der Laden steht draußen "
     "gegenüber (ghostTown.aussen), nicht auf der Saloonkarte; die Kamera bleibt beim Helden am Tresen "
     "(Spieltest 9.12.2026, streng-0175-akt4 006-023 Nr. 49).",
-    "capital-arena-halle:{rivale} sieht zu Tisch eins. Dort sitzt": "Nova sitzt an Tisch eins am "
-    "anderen Ende der Halle; die Kamera bleibt bei {rivale}, der gleich weiterspricht (Spieltest "
-    "9.12.2026, streng-0175-akt4 Nr. 28).",
     "capital-arena-aussen:Du gehst durch die Glastür in die Halle": "Kurzer Satz nach dem Betreten "
     "(halleTuer mit nachher); der Held steht an der Glastür, die Kamera ist schon dort.",
     "port-delacroix-aussen:„Dach haben wir, Wände nicht": "Text der Postkarte aus Riverton; der "

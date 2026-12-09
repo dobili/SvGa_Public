@@ -79,10 +79,6 @@ GEPRUEFT: dict[str, str] = {
     "sitzt:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "„Sie sitzt schon da“ meint Nova (eigener Eintrag), nicht die Turnierleiterin."
     ),
-    "sitzt:turnierleiterin:capital-arena-halle.pause_nach_runde2": (
-        "„Dort sitzt schon Nova Sinclair“ meint Nova an Tisch eins (Szene: sitzt), nicht die "
-        "Turnierleiterin (Spieltest 9.12.2026, streng-0175-akt4 Nr. 28)."
-    ),
 }
 
 GEMELDET: dict[str, str] = {

@@ -112,7 +112,7 @@ The path leads back to the lighthouse and on to Ghost Town. #sprecher:erzaehler
 === arena_ankunft ===
 ~ arenaGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Keine Tribünen im Kreis und keine Wandbildschirme am Eingang; Kamera zur Bühne mit Tribünen, Scheinwerfern und Bildschirmen, dann zurück.
-Inside it is cool and echoing. The stage up front, stands on both sides, spotlights, tables in long rows. #sprecher:erzaehler #musik:aus #schwenk:ca7Buehne
+Inside it is cool and echoing. The stage up front, stands on both sides, spotlights, tables in long rows. #sprecher:erzaehler #musik:aus #schwenk:ca12BuehneTief
 Above the stands, screens show games nobody is playing. #sprecher:erzaehler
 Sixteen points for Silver, twenty-two for Gold. You have … {ligapunkte()}. #sprecher:juno #stimmung:neutral #schwenk:held
 {

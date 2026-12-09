@@ -19,10 +19,11 @@ const TOLERANZ = 0.05;
 /** Höher als dieser Anteil des Fensters darf die Reihe nicht sein (vorher etwa 2,5 Fenster). */
 const HOECHSTENS_FENSTER = 0.6;
 /**
- * Die Partie hat sechs Momente: fünf seit 6.11.2026 (ohne die Kleinigkeiten der Engine), dazu seit
- * 4.12.2026 die Karte zum Beginn des Mittelspiels (Q15-1).
+ * Die Partie hat sieben Momente: fünf seit 6.11.2026 (ohne die Kleinigkeiten der Engine), dazu seit
+ * 4.12.2026 die Karte zum Beginn des Mittelspiels (Q15-1) und seit 8.12.2026 die Karte
+ * „Partie entschieden“ mit Schloss (N3411).
  */
-const MOMENTE = 6;
+const MOMENTE = 7;
 
 /** Rechteck eines Elements; der Test bricht ab, wenn es keines hat. */
 async function rechteck(page: Page, testid: string, nr = 0) {

@@ -7,7 +7,7 @@
  * Ziel) und Befund des Autors 7.12.2026 (Blick flackert links/rechts, Held hängt; Spieltest P7).
  */
 import { describe, expect, it, vi } from "vitest";
-import { Heldfuehrung } from "./heldfuehrung";
+import { Heldfuehrung, zielfeldMit } from "./heldfuehrung";
 import type { Wegpunkt } from "./wegpunkte";
 
 /** Tempo des Helden (szene.ts, TEMPO) und ein Bild bei 60 Bildern je Sekunde (ms). */
@@ -105,5 +105,32 @@ describe("Heldfuehrung", () => {
     }
     expect(fertig).toHaveBeenCalled();
     expect(schritte).toBeLessThan(100);
+  });
+});
+
+describe("Blick am Ziel (Oberflächentest abenteuer-portraet, 9.12.2026)", () => {
+  it("merkt sich Feld und Blick am Ende des Wegs", () => {
+    const ziel = zielfeldMit(
+      [
+        { x: 16, y: 7 },
+        { x: 17, y: 8 },
+      ],
+      "oben",
+    );
+    expect(ziel).toEqual({ x: 17, y: 8, blick: "oben" });
+    const f = new Heldfuehrung([{ x: 40, y: 8, blick: "unten" }], ziel, () => undefined);
+    // Das Ziel bleibt ein Feld, der Blick gilt fürs Sichern mitten im Weg (szene.ts, position).
+    expect(f.ziel).toEqual({ x: 17, y: 8 });
+    expect(f.zielblick).toBe("oben");
+  });
+
+  it("nimmt den Blick aus dem Feldziel des Auftrags (vor das Gesicht, heldplatz.ts)", () => {
+    const auftrag = { wer: "held", ziel: { feld: { x: 17, y: 8 }, blick: "oben" as const } };
+    expect(zielfeldMit([{ x: 17, y: 8 }], null, auftrag)?.blick).toBe("oben");
+  });
+
+  it("ohne Weg kein Ziel, ohne Figur am Ziel kein Blick", () => {
+    expect(zielfeldMit([], "oben")).toBeNull();
+    expect(new Heldfuehrung([], { x: 1, y: 1 }, () => undefined).zielblick).toBeNull();
   });
 });

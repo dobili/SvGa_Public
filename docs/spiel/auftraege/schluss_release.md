@@ -398,3 +398,18 @@ Feld oder das Feld eine Zeile darunter, solange irgendein anderes Feld beim Held
 Ist gar nichts frei, zeichnet `oberwelt/gefolgeschicht.ts` ihn hinter den Helden. Tests in
 `gefolgeplatz.test.ts` (enge Stelle, Wiese, unterwegs unverändert); der Test der engen Stelle
 schlägt ohne die Änderung fehl.
+
+## CI-Oberfläche grün (9.12.2026, Stand schluss/logik-akt12)
+
+- `auswertung-nochmal:35`, `auswertung-zeitleiste:48`: Seit der Karte „Partie entschieden“
+  (dcdc62260, N3411) hat die Opernpartie 7 statt 6 Momente; Zählung im Test angepasst. Auf
+  320 × 568 war die neue Karte die höchste der Reihe (346 px) und hob die Reihe über 60 % des
+  Fensters: Text und Zusatz gekürzt (`auswertungneu.entschieden.*`, de/en), Reihe wieder 338 px.
+- `tour:171`: Die Buch-Tour hat seit „WIP Tour“ (051d16580) den Schritt „Dein Weg durchs Buch“
+  vorn, also 5 statt 4 Schritte; Test angepasst.
+- `abenteuer-portraet:113`: Ursache im Spiel. Vor dem Ansprechen stellt sich der Held vor das
+  Gesicht der Figur (heldplatz.ts, `stelleVorsGesicht`), den Blick zur Figur setzte er erst nach
+  dem Weg. Baute sich die Welt mitten im Weg neu auf (Sprung „#abenteuer“), sicherte die Szene das
+  Ziel mit dem Blick des laufenden Schritts (unten), und der Aktionsknopf vor Mama fehlte. Jetzt
+  trägt das Feldziel den Blick (`Wegziel.blick`), die Heldführung merkt ihn (`zielfeldMit`,
+  `zielblick`), und `szene.position()` sichert ihn. Test heldfuehrung.test.ts.

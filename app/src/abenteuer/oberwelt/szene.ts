@@ -275,7 +275,7 @@ export class Oberweltszene extends Phaser.Scene {
     if (!this.held) return { ...this.daten.start, richtung: this.blick };
     // Mitten in einem geführten Weg zählt schon das Ziel: Nach dem Neuladen steht er dort.
     const ziel = this.fuehrung?.ziel;
-    if (ziel) return { karte: "", ...ziel, richtung: this.blick };
+    if (ziel) return { karte: "", ...ziel, richtung: this.fuehrung?.zielblick ?? this.blick };
     // Die Kachel unter dem Fußkörper (heldkoerper.ts): Dicht an einer Bank liegt der Punkt darüber.
     return { karte: "", ...fusskachel(this.held, KACHEL), richtung: this.blick };
   }

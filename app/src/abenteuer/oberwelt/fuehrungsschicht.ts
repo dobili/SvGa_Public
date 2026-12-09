@@ -42,7 +42,7 @@ import {
   type Wegauftrag,
 } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
-import { Heldfuehrung } from "./heldfuehrung";
+import { Heldfuehrung, zielfeldMit } from "./heldfuehrung";
 import { seitenwahl } from "./vorlauf";
 import { wegpunkte } from "./wegpunkte";
 import {
@@ -271,7 +271,7 @@ function fuehreHeld(
       if (blick) z.blicke(blick);
       fertig();
     };
-    const punkte = punkteFuer(z, z.held, weg);
+    const [punkte, ziel] = [punkteFuer(z, z.held, weg), zielfeldMit(weg, blick, auftrag)];
     const andere = () => figurenpunkte(z.szene, z.held);
     const los = () => {
       // Begleiter auf dem Weg gehen voraus und treten am Ende zur Seite (vorlauf.ts).
@@ -280,7 +280,7 @@ function fuehreHeld(
         seite: seitenpunkt(z, weg),
       };
       setzeVorlauf(z.szene, vorlauf);
-      z.setzeFuehrung(new Heldfuehrung(punkte, weg.at(-1) ?? null, ende, neuPlanen, andere));
+      z.setzeFuehrung(new Heldfuehrung(punkte, ziel, ende, neuPlanen, andere));
     };
     const verzug = starteBahn(z.szene, z.held, punkte, HELD_TEMPO);
     if (verzug > 0) z.szene.time.delayedCall(verzug, los);

@@ -85,6 +85,7 @@
     "################################pppp####################################"
   ],
   "objekte": [
+    { "moebel": "rq12BlechschildRosies", "feld": [9, 57], "versatz": [6, 22], "vorn": true, "ebene": 80 },
     {
       "moebel": "sb9KonzernturmHoch",
       "feld": [3, 2],

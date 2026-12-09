@@ -92,6 +92,7 @@
       "feld": [8, 9],
       "id": "r8_9"
     },
+    { "moebel": "rq12NamensschildTisch", "auf": "r8_9", "versatz": [10, 2] },
     {
       "moebel": "ca7StuhlRechts",
       "feld": [7, 9],

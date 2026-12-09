@@ -1,5 +1,29 @@
 {
   "moebel": {
+    "rq12NamensschildTisch": {
+      "quelle": "spiel/eigene/tischkarte.png",
+      "breite": 8,
+      "hoehe": 5,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "steht auf dem Turniertisch",
+      "beschreibung": "Gefaltete Namenskarte für einen Turniertisch (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; Sinclair an Tisch eins in Capital)"
+    },
+    "rq12BlechschildRosies": {
+      "quelle": "spiel/eigene/blechschild_rosies.png",
+      "breite": 28,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "steht auf dem Dach des Imbisswagens, nur Bild",
+      "beschreibung": "Ovales Blechschild „ROSIES“ auf einer Drehstange, von Hand gemalt (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; silicon-bay-aussen.ink rosie)"
+    },
     "rq12Hinweisschild": {
       "quelle": "spiel/eigene/hinweisschild.png",
       "breite": 12,

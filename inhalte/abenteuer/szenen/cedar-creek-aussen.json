@@ -68,6 +68,7 @@
     "##################################################~~~~~#####"
   ],
   "objekte": [
+    { "moebel": "rq12Hinweisschild", "feld": [20, 9], "versatz": [17, 12], "an_wand": true },
     {
       "moebel": "rq12SchluesselRostig",
       "feld": [49, 16],

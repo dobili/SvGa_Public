@@ -298,8 +298,8 @@ Das ist im Turnier am schwersten. Sich erinnern, wenn alle laut sind. #sprecher:
 
 === vorrunde_geschafft ===
 ~ vorrundeGeschafft = true
-{angesprochen:Die Turnierleiterin kommt zu dir. Hinter ihr steht dein Name an der Tafel, ganz oben.|Die Turnierleiterin schreibt deinen Namen an die Tafel, ganz oben.} #sprecher:erzaehler
-{punktetext()} von 4 Punkten. Du stehst im Halbfinale. Gratuliere. #sprecher:turnierleiterin #stimmung:laechelt
+{angesprochen:Die Turnierleiterin kommt zu dir. Hinter ihr steht dein Name an der Tafel, ganz oben.|Die Turnierleiterin schreibt deinen Namen an die Tafel, ganz oben.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
+{punktetext()} von 4 Punkten. Du stehst im Halbfinale. Gratuliere. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Deine Beine sind aus Watte. #sprecher:erzaehler
 Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich

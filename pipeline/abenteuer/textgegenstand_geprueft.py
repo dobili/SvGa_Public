@@ -136,4 +136,27 @@ GEPRUEFT: dict[str, str] = {
     "fehlt_im_bild:tafel:weg-cedar-riverton.zugpartie_geloest@wegCedarRiverton.bahndamm": (
         "Die Tafel hält eine Hand aus dem Führerhaus des vorbeifahrenden Güterzugs, kein Kartenobjekt"
     ),
+    "fehlt_im_bild:schild:pinewood-camp-aussen.ankunft_camp@pinewoodCamp.aussen": (
+        "#bild:schild_camp zeigt das Schild aus dem halben Baumstamm in dieser Zeile"
+    ),
+    "fehlt_im_bild:schild:weg-maple-cedar.finch_bauer_a@wegMapleCedar.flussweg": (
+        "Das Blechschild mit dem Finken steht am Pfosten neben der Bank (mf8Finkenzeichen, 55,20); "
+        "der Name enthält kein „Schild“"
+    ),
+    "fehlt_im_bild:schild:ghost-town-aussen.grab@ghostTown.aussen": (
+        "Der Zweig steinSchildGesehen setzt grabGesehen voraus und läuft darum nie über "
+        "ghostTown.victorBus (nur vor grabGesehen); vom Auslöser grab (50,34) ist gtSteinSchild "
+        "(50,31) im Bild"
+    ),
+    "fehlt_im_bild:tafel:weg-desert-summit.testteam_gitter_fehlversuch@wegDesertSummit.diner": (
+        "Rat nach der Niederlage: weist auf die Tafel im Diner hin, die Szene spielt draußen beim Testteam"
+    ),
+    "fehlt_auf_karte:tafel:weg-silicon-delacroix.tafel@wegSiliconDelacroix.faehre": (
+        "Die Tafel ist ins Bild des Salons gemalt (grünes Diagramm an der Wand neben der Tür) und "
+        "steht direkt am Auslöser tafel"
+    ),
+    "fehlt_auf_karte:schild:weg-riverton-ironwood.waerterhaus_zettel@wegRivertonIronwood.bruecke": (
+        "Das alte Schild ist ins Bild des Wärterhauses gemalt (wie waerterhaus); der Zettel darunter "
+        "ist für ein eigenes Kartenobjekt zu klein"
+    ),
 }

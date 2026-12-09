@@ -87,11 +87,7 @@
     max-width: 100%;
   }
 
-  /* Menü und Tagebuch bleiben im Gespräch oben links (bedienung.css, 30.11.2026); die Münzen rücken
-     links neben die Spalte, solange ein Dialog offen ist. */
-  .bildschirm-abenteuer:has(.abenteuer-dialog:not(.abenteuer-sprechblase)) .abenteuer-muenzen {
-    right: calc(env(safe-area-inset-right) + var(--textspalte) + var(--raster) * 3);
-  }
+  /* Menü, Reihe oben links und Münzen sind im Gespräch weg (bedienung.css, 9.12.2026). */
 
   /* Der Ladestand („Geräusche werden geladen … 76 %“) lag oben unter dem Menü (Durchlauf quer,
      20.11.2026): im Gespräch unten in die Mitte der freien Fläche, dort ist nichts (kein

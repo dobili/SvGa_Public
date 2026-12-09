@@ -85,9 +85,13 @@
   pointer-events: none;
 }
 
-/* Im Dialog über Meldungen (z-index 3) wie der Menüknopf: Das Tagebuch bleibt erreichbar. */
-.abenteuer-welt:has(.abenteuer-dialog) .abenteuer-leiste {
-  z-index: 4;
+/* Im Gespräch liegt kein Knopf über dem Dialogfenster (Wunsch des Autors, 9.12.2026): Menü,
+   die ganze Reihe oben links (Tagebuch, Übungspartie, Reisen, Rad, Sonnenstand) und die Münzen
+   sind weg und nicht antippbar, hoch wie quer. Bedient wird nur der Dialog (Weiter, Antworten). */
+.bildschirm-abenteuer:has(.abenteuer-dialog:not(.abenteuer-sprechblase))
+  :is(.abenteuer-menueknopf, .abenteuer-leiste, .abenteuer-muenzen) {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .abenteuer-leiste > * {
@@ -132,7 +136,7 @@
   display: none;
 }
 
-/* In der Welt (auch im Dialog) steht der Menüknopf am Anfang der Reihe oben links. */
+/* In der Welt steht der Menüknopf am Anfang der Reihe oben links. */
 .bildschirm-abenteuer:has(> .abenteuer-welt) > .abenteuer-menueknopf {
   top: calc(var(--sicher-oben) + var(--raster));
   left: var(--kopfreihe-links);

@@ -9958,3 +9958,9 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
 - **Fassungswechsel nur außerhalb (Befund des Autors 8.12.2026 abends):** Was eine Karte durch ein
   Ereignis verändert, zeigt sie erst beim nächsten Betreten; der Schnitt läuft dann als Eingang
   (Beispiel Pavillon Riverton: eingang_pavillon nach clubkampfRivertonBesprochen).
+- **Im Gespräch keine Knöpfe (Wunsch des Autors, 9.12.2026):** Solange ein Dialogfenster offen ist
+  (keine Sprechblase), sind Menüknopf, die Reihe oben links mit Tagebuch, Übungspartie, Reisen,
+  Rad und Sonnenstand sowie die Münzen unsichtbar und nicht antippbar (bedienung.css), hoch und
+  quer; Steuerkreuz und Aktionsknopf erscheinen im Dialog ohnehin nicht. Löst die Regel vom
+  30.11.2026 ab, nach der Menü und Tagebuch im Gespräch oben links blieben. Dauertest
+  abenteuer-leistenknoepfe (kein antippbarer Knopf außerhalb des Dialogs).

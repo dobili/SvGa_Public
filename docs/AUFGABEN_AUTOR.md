@@ -1323,3 +1323,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       ein Kartenbild; das zeichnet Claude.
       Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
       **Antwort:** „N3423 geliefert“ (mit Dateinamen) oder „N3423: ohne Nr. X“.
+- [ ] N3430. **Im Gespräch keine Knöpfe über dem Fenster (Schach-Abenteuer, hoch und quer):**
+      Sprich eine Figur an. Solange das Gesprächsfenster offen ist, sind Menü ☰, die Reihe oben
+      links (Tagebuch, Übungspartie, Reisen, Rad, Sonnenstand) und die Münzen weg und lassen sich
+      nicht antippen; Steuerkreuz und Aktionsknopf ebenso. Zu bedienen sind nur „Weiter“ und die
+      Antworten. Nach dem Gespräch ist alles wieder da. Einmal hoch, einmal quer.
+      **Antwort:** „N3430 ok“ oder „N3430: Notiz“.

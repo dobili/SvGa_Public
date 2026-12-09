@@ -2,10 +2,11 @@
  * Tagebuch und Menü stehen ordentlich nebeneinander (Befund des Autors, 25.11.2026: hoch oben
  * rechts saß ☰ ganz oben, 📖 tiefer und weiter links, über Möbeln, Wänden und bei Juno über einem
  * Gebäude). Seit 30.11.2026 (Wunsch des Autors: „alles immer links oben“) stehen beide mit dem
- * Sonnenstand oben links, in freier Welt und im Dialog, hoch und quer. Gemessen: beide gleich hoch
+ * Sonnenstand oben links, hoch und quer. Gemessen: beide gleich hoch
  * (±1 px), gleich groß, nebeneinander mit der Fuge der Reihe (höchstens zwei Raster), ganz im
- * Bild, oben links; in freier Welt der Sonnenstand gleich hoch rechts daneben; im Dialog die
- * Münzen in derselben Zeile.
+ * Bild, oben links; in freier Welt der Sonnenstand gleich hoch rechts daneben. Im Dialog liegt
+ * seit 9.12.2026 (Wunsch des Autors) kein Knopf mehr über dem Fenster: Menü, Reihe, Münzen und
+ * Joystick sind weg und nicht antippbar, nur Weiter und Antworten des Gesprächs.
  * Ursache am iPhone: Was in der Welt steht, zählte den sicheren Rand oben doppelt (bedienung.css);
  * Chromium hat keinen sicheren Rand, hier prüft der Test die Reihe selbst.
  */
@@ -34,6 +35,32 @@ const DIALOG = {
     richtung: "oben",
   },
 };
+
+/** Im Gespräch weg (Wunsch des Autors, 9.12.2026): Menü, Reihe oben links, Münzen, Joystick. */
+const IM_GESPRAECH_WEG = [
+  "abenteuer-menueknopf",
+  "abenteuer-tagebuchknopf",
+  "abenteuer-sonnenstand",
+  "abenteuer-muenzen",
+  "abenteuer-aktion",
+];
+
+/**
+ * Läuft im Browser: alle Knöpfe außerhalb des Dialogs, die man an ihrer Mitte antippen würde
+ * (das oberste Element dort gehört zum Knopf). Ausgeblendete und verdeckte zählen nicht.
+ */
+function tippbareKnoepfeAusserhalb(): string[] {
+  const knoepfe = [...document.querySelectorAll<HTMLElement>("button, [role='button'], a[href]")];
+  return knoepfe
+    .filter((k) => !k.closest(".abenteuer-dialog"))
+    .filter((k) => {
+      const r = k.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return false;
+      const oben = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return oben !== null && k.contains(oben);
+    })
+    .map((k) => k.getAttribute("aria-label") ?? k.textContent ?? k.className);
+}
 
 async function pruefeReihe(s: Page): Promise<void> {
   const tagebuch = await s.getByTestId("abenteuer-tagebuchknopf").boundingBox();
@@ -84,7 +111,7 @@ for (const format of [
       expect(fuge).toBeLessThanOrEqual(FUGE_HOECHSTENS);
     });
 
-    test("im Dialog: nebeneinander, gleich hoch", async ({ page }) => {
+    test("im Dialog: kein Knopf außer denen des Gesprächs", async ({ page }, info) => {
       test.slow();
       await page.addInitScript(() => window.localStorage.setItem("svga.safariHinweis", "aus"));
       await starteMitStand(page, DIALOG);
@@ -93,14 +120,14 @@ for (const format of [
         if (!(await dialog.isVisible())) await page.getByTestId("abenteuer-aktion").click();
         await expect(dialog).toBeVisible({ timeout: 3000 });
       }).toPass({ timeout: 30000 });
-      await pruefeReihe(page);
-      // Die Münzen stehen im Dialog links daneben, in derselben Zeile (Mitte ±2 px).
-      const muenzen = await page.getByTestId("abenteuer-muenzen").boundingBox();
-      const menue = await page.getByTestId("abenteuer-menueknopf").boundingBox();
-      if (!muenzen || !menue) throw new Error("ohne Lage");
-      expect(
-        Math.abs(muenzen.y + muenzen.height / 2 - (menue.y + menue.height / 2)),
-      ).toBeLessThanOrEqual(2);
+      await page.screenshot({ path: info.outputPath(`dialog-${format.name}.png`) });
+      for (const kennung of IM_GESPRAECH_WEG) {
+        await expect(page.getByTestId(kennung), kennung).not.toBeVisible();
+      }
+      expect(await page.evaluate(tippbareKnoepfeAusserhalb)).toEqual([]);
+      await expect(
+        page.locator(".abenteuer-dialog-weiter, .abenteuer-dialog-wahlen button").first(),
+      ).toBeVisible();
     });
   });
 }

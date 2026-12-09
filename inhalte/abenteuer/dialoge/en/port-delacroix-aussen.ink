@@ -351,7 +351,7 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 === bauzaun ===
 {
 - musikhausOffen:
-    The construction fence is gone. A new sign hangs on the music house, and someone is playing inside. #sprecher:erzaehler
+    The construction fence is gone. A new sign hangs on the music house, and someone is playing inside. #sprecher:erzaehler #schwenk:44,35
 - angesehenBauzaun:
     {tageszeit == "nacht":Behind the construction fence it's quiet. The hammering starts again tomorrow.|Behind the construction fence someone is hammering. The music house is coming back.} #sprecher:erzaehler
 - else:

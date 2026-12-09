@@ -14,11 +14,11 @@
  * Auslöser prüft die Szene weiter je Bild auf der eigenen und der nächsten Kachel; bei 1,8-fachem
  * Tempo sind das unter 2 Pixel je Bild, nichts wird übersprungen.
  * Kartenwechsel: Die neue Gangartsteuerung übernimmt Joystick und Umschalttaste, die schon gehalten
- * sind (gehalteneeingabe.ts).
+ * sind (gehalteneeingabe.ts); sie liest den Joystick dort je Bild, statt ihn sich zu merken.
  * Abhängigkeiten: Phaser (nur Typen), gehalteneeingabe.ts.
  */
 import type Phaser from "phaser";
-import { gehaltenerJoystick, umschaltGehalten } from "./gehalteneeingabe";
+import { gehaltenerJoystick, merkeJoystickRennen, umschaltGehalten } from "./gehalteneeingabe";
 
 /** Ab diesem Anteil des Daumenradius rennt der Held (Joystick, joystick.ts). */
 export const RENNEN_AB = 0.8;
@@ -47,7 +47,6 @@ export function gangartZu(ausschlag: number, alt: Gangart): Gangart {
  * `erlaubt` ist false innen und auf dem Fahrrad; dann bleibt es immer beim Gehen.
  */
 export class Gangartsteuerung {
-  private kreuz = gehaltenerJoystick().rennen;
   private readonly umschalt: Phaser.Input.Keyboard.Key | null;
 
   /**
@@ -61,14 +60,21 @@ export class Gangartsteuerung {
     this.umschalt = tastatur ? tastatur.addKey(UMSCHALTTASTE, false) : null;
   }
 
-  /** Der Joystick meldet: großer Ausschlag (true) oder nicht. */
+  /** Der Joystick meldet: großer Ausschlag (true) oder nicht (gehalteneeingabe.ts). */
   setzeKreuz(rennen: boolean): void {
-    this.kreuz = rennen;
+    merkeJoystickRennen(rennen);
   }
 
-  /** Rennt der Held gerade? */
+  /**
+   * Rennt der Held gerade? Der Joystick zählt nach dem gemeinsamen Zustand (gehalteneeingabe.ts),
+   * nicht nach einer eigenen Kopie: Öffnet sich beim Rennen ein Dialog, verschwindet der Joystick
+   * ohne Loslassen und setzt nur den gemeinsamen Zustand zurück. Die Kopie blieb auf „rennen“, der
+   * neue Joystick meldete danach beim kleinen Ausschlag keinen Wechsel, und der Held rannte mit
+   * Rennbildern weiter (Befund des Autors 9.12.2026, Weg nach Ironwood mit Juno).
+   */
   rennt(): boolean {
-    return this.erlaubt && (this.kreuz || this.umschalt?.isDown === true || umschaltGehalten());
+    const kreuz = gehaltenerJoystick().rennen;
+    return this.erlaubt && (kreuz || this.umschalt?.isDown === true || umschaltGehalten());
   }
 
   /** Faktor auf das Tempo und auf die Bildrate der Laufbilder. */

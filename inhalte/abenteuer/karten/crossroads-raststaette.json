@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 69,
+ "nextobjectid": 70,
  "layers": [
   {
    "id": 1,
@@ -1905,6 +1905,29 @@
     },
     {
      "id": 49,
+     "name": "rq12AufstellerSchild",
+     "type": "moebel",
+     "x": 307,
+     "y": 95,
+     "width": 10,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 120.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 50,
      "name": "cr12Glasdrache",
      "type": "moebel",
      "x": 242,
@@ -1927,7 +1950,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 51,
      "name": "ccSchachbrettKlein",
      "type": "moebel",
      "x": 266,
@@ -1950,7 +1973,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 52,
      "name": "cr12KisteMaerchenfiguren",
      "type": "moebel",
      "x": 288,
@@ -1973,7 +1996,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 53,
      "name": "rv9Figurentruhe",
      "type": "moebel",
      "x": 320,
@@ -1996,7 +2019,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 54,
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 241,
@@ -2019,7 +2042,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 55,
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 241,
@@ -2038,29 +2061,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      }
-     ]
-    },
-    {
-     "id": 55,
-     "name": "cr7Hocker",
-     "type": "moebel",
-     "x": 264,
-     "y": 95,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 119
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
       }
      ]
     },
@@ -2069,6 +2069,29 @@
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 264,
+     "y": 95,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 119
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "name": "cr7Hocker",
+     "type": "moebel",
+     "x": 264,
      "y": 70,
      "width": 16,
      "height": 32,
@@ -2088,7 +2111,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 58,
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 287,
@@ -2111,7 +2134,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 59,
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 287,
@@ -2134,7 +2157,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 60,
      "name": "ld5Rundtisch",
      "type": "moebel",
      "x": 320,
@@ -2157,7 +2180,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 61,
      "name": "ld5StuhlDunkelR",
      "type": "moebel",
      "x": 304,
@@ -2180,7 +2203,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 62,
      "name": "rv8GlastuerSued",
      "type": "moebel",
      "x": 192,
@@ -2208,7 +2231,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 63,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 192,
@@ -2231,7 +2254,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 64,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 208,
@@ -2254,7 +2277,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 65,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 112,
@@ -2277,7 +2300,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 66,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 176,
@@ -2300,7 +2323,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 67,
      "name": "cr12Reisebrett",
      "type": "moebel",
      "x": 233,
@@ -2323,7 +2346,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 68,
      "name": "cr12Holzente",
      "type": "moebel",
      "x": 253,
@@ -2346,7 +2369,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 69,
      "name": "cr12Postkartenwand",
      "type": "moebel",
      "x": 144,

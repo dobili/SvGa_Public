@@ -19,6 +19,7 @@ import Phaser from "phaser";
 import { FIGURFAKTOR } from "./figurbilder";
 import { richteProtokollhakenEin } from "./protokollhaken";
 import { richteGehwegmessungEin } from "./gehwegmessung";
+import { richteRennmessungEin } from "./rennmessung";
 import { raeumePhaserNachlassAuf } from "./phaserNachlass";
 import { Oberweltszene, type Szenendaten } from "./szene";
 import { legeSpeicherAn } from "./texturanbindung";
@@ -231,6 +232,7 @@ function starteSzene(s: Sitzung, daten: Szenendaten): void {
       schreibeDiagnose(s);
       richteProtokollhakenEin(szene.fuehrungszugang()); // nur im Spieler-Durchlauf
       richteGehwegmessungEin(szene.fuehrungszugang()); // nur in der Gehwegprobe
+      richteRennmessungEin(szene.fuehrungszugang()); // nur in der Rennprobe
     });
     s.spiel.scene.start(SZENE);
   });

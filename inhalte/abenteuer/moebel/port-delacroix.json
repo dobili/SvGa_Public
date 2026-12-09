@@ -1,5 +1,17 @@
 {
   "moebel": {
+    "pd12SchildWhitlockDuval": {
+      "quelle": "spiel/eigene/schild_whitlock_duval.png",
+      "breite": 64,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand, nur Bild",
+      "beschreibung": "Holzschild der Klavierwerkstatt „WHITLOCK-DUVAL 1826“ in Goldschrift (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; port-delacroix-werkstatt.ink werkbank_flashback)"
+    },
     "pdFeldbett": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_158.png",
       "breite": 16,

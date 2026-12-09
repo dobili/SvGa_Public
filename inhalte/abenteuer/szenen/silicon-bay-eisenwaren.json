@@ -64,6 +64,7 @@
       "auf": "tresen",
       "versatz": [8, -7]
     },
+    { "moebel": "rq12AufstellerSchild", "feld": [5, 6], "versatz": [4, 4], "vorn": true, "ebene": 8 },
     {
       "moebel": "pdWerkzeugregal",
       "feld": [1, 5]

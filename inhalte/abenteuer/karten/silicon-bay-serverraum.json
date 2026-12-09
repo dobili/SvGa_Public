@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 24,
+ "nextobjectid": 25,
  "layers": [
   {
    "id": 1,
@@ -857,6 +857,29 @@
     },
     {
      "id": 18,
+     "name": "rq12Hinweisschild",
+     "type": "moebel",
+     "x": 226,
+     "y": 28,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 19,
      "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 16,
@@ -879,7 +902,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 48,
@@ -902,7 +925,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 80,
@@ -925,7 +948,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 112,
@@ -948,7 +971,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 144,
@@ -971,7 +994,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 144,

@@ -1247,7 +1247,23 @@
           "ziel": {
             "karte": "ironwood.aussen",
             "objekt": "grahamHale"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht studientageGesehen",
+              "ziel": {
+                "karte": "ironwood.aussen",
+                "objekt": "grahamHale"
+              }
+            },
+            {
+              "wenn": "studientageGesehen und nicht joeAngerufen",
+              "ziel": {
+                "karte": "mapleFalls.wohnzimmer",
+                "objekt": "mutter"
+              }
+            }
+          ]
         },
         {
           "text": "quest.clubkampf.schritt6",

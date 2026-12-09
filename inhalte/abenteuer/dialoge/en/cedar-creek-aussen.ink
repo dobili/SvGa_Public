@@ -252,10 +252,11 @@ You follow with Juno, across the quiet street to the library. Inside, two sleepi
 ~ endeAkt1Gesehen = true
 // Befund des Autors 30.11.2026: Es war Tag, der Schritt hieß „Am Abend“. Jetzt wartet {held} hier
 // bis zum Abend (Juno hat es nach dem Clubkampf vorgeschlagen), und die Uhr springt mit dieser Zeile.
-You stay by the creek until the afternoon is gone. Juno is counting clouds. #sprecher:erzaehler #uhr:abend #licht:abend
+Juno takes off her shoes and crouches barefoot in the creek. She counts stones that look like pawns and stops at twenty-one. #sprecher:erzaehler #szenenbild:brueckeBachSteine
+You stay by the creek until the afternoon is gone. The shoes lie in the grass, Juno is counting clouds. #sprecher:erzaehler #szenenbild:brueckeBachAbend #uhr:abend #licht:abend
 // Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 31): kein rotes Wasser, niemand
 // sitzt; der Text folgt dem Bild ({held} steht, Ambrose als Begleiter daneben; Geländer seit dem Bilder-Helfer).
-The sun hangs low over the creek. The water glitters. #sprecher:erzaehler #musik:cedarCreek.steg
+The sun hangs low over the creek. The water glitters. #sprecher:erzaehler #musik:cedarCreek.steg #szenenbild:aus
 You walk to the end of the planks, the board under your arm without its towel. Ambrose stops beside you. #sprecher:erzaehler #gehe:held>52,15
 -> fehler_am_steg ->
 * [“What is it you actually want?”]
@@ -578,7 +579,10 @@ The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
 // sieht dabei zum Bildschirm; Mama fragt weniger. Den Baumwitz sagt Ambrose nur hier (nicht mehr bei
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
-It has turned October. You took the bus as far as Cedar Creek and are standing on the jetty, where the creek runs into the forest. #sprecher:erzaehler #uhr:morgen
+Weeks have passed since the club match. School started in September; every morning Juno waved to you from the gate. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
+In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
+It has turned October. You took the bus as far as Cedar Creek and are standing on the jetty, where the creek runs into the forest. #sprecher:erzaehler #szenenbild:aus #uhr:morgen
 Juno holds out her phone. The same photo as on the bus: a meadow, a row of tables with screens. #sprecher:erzaehler
 She shows it to you every day. As if it might change if you look at it often enough. #sprecher:erzaehler
 We have to go there. Before it's gone. #sprecher:juno #stimmung:ueberrascht #schwenk:juno

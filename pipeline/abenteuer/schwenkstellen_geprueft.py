@@ -13,6 +13,14 @@ Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintrage
 # Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen fiel am 3.12.2026
 # heraus: Sie trägt seit dem 30.11.2026 ein Szenenbild und zählt nicht mehr.
 EINZELN: dict[str, str] = {
+    # Zeitbrücken (9.12.2026): Begleiterin Juno, Szenenbild der Brücke oder Reise direkt danach.
+    "maple-falls-aussen:„Kommt ihr mit an den Fluss?": "Sams Nachricht, von Juno vorgelesen; der Fluss "
+    "ist nicht auf dieser Karte, die Bildfolge zeigt ihn.",
+    "maple-falls-aussen:Juno hält dir ihr Telefon hin.": "Juno ist Begleiterin und steht neben dem Helden.",
+    "maple-falls-aussen:Am Samstag früh klingelt es": "Zeitsprung direkt vor reise() an die Haustür, "
+    "wo Juno als Begleiterin mit dem Helden ankommt.",
+    "maple-falls-wohnzimmer:Ein paar Tage nach Neujahr": "Steht unter dem Szenenbild brueckeSilvesterWerk "
+    "bis zur Reise an die Haltestelle; die Karte ist nicht zu sehen.",
     "summit-city-bergstation:Hinter dir in der Halle summt das Seil": "Nur zu hören: Seil und Gondel "
     "sind in der Halle hinter dem Helden, die Kamera bleibt bei {rivale} am Geländer (Spieltest "
     "9.12.2026, streng-0175-akt4 Nr. 10).",
@@ -141,7 +149,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:Dot sieht dich an.",
         "desert-springs-garage:Dot zieht ein kleines", "desert-springs-garage:Dot nimmt die Lesebrille ab.",
         "ghost-town-saloon:Am Morgen hat Mr. Pruitt den", "ghost-town-saloon:In der Tür nimmt Mr. Pruitt",
-        "ironwood-aussen:Jetzt ist Januar. An der", "ironwood-aussen:Graham Hale telefoniert am",
+        "ironwood-aussen:Jetzt stehst du an der", "ironwood-aussen:Graham Hale telefoniert am",
         "ironwood-aussen:Graham Hale dreht sich zu", "ironwood-kantine:{~Der Ofen in der Ecke",
         "ironwood-kantine:Er stellt sich als Big Joe", "ironwood-kantine:Big Joe hat Ringe unter den",
         "ironwood-kantine:Big Joe steckt dir die", "ironwood-kantine:Big Joe sitzt auf einem Stuhl",

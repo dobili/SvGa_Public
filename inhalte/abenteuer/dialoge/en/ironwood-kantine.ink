@@ -304,7 +304,11 @@ Are you staying? It'll get late. #sprecher:bigJoe #stimmung:laechelt
 === feier ===
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
-{kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Big Joe fetches a ham from the cold room.} Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
+{not kaufGesehen:
+    In the morning Big Joe sends you shopping with Priya: bread, juice, streamers. At the register Priya adds faster than the register. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
+    In the afternoon Hank stands on the ladder hanging garlands and grumbles at every single one. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+}
+{kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Big Joe fetches a ham from the cold room.} Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
 Hank, who usually says three words a day, tells Mama what became of everyone. In order, with years. #sprecher:erzaehler #schwenk:hank
 Laurie first came here at nine, holding her father's hand. Touched the steel board and said: It's cold. #sprecher:bigJoe #stimmung:froh #schwenk:held
 I'd already bought the trophy for 2001. Beforehand. #sprecher:bigJoe #stimmung:nachdenklich
@@ -349,7 +353,7 @@ In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morge
 {mamaInKantine: -> mama}
 ~ mamaInKantine = true
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
-You drive on Saturday, in the car, Juno in the back seat. Mama talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+6
+You drive on Saturday, in the car, Juno in the back seat. Mama talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+2
 At the iron bridge she goes quiet. #sprecher:erzaehler
 In front of the house with the window boxes she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
 What she and Grandma Ruth say at the door, you don't know. You stay in the car. #sprecher:erzaehler

@@ -70,6 +70,8 @@ VAR angesprochen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR tageszeit = "tag"
+VAR angelnOffen = false
+VAR angelnGesehen = false
 
 === juno ===
 // Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
@@ -84,6 +86,7 @@ VAR tageszeit = "tag"
 - not junoGetroffen and ausgangMapleFallsErsteLektion != "" and ausgangMapleFallsErsteLektion != "abgebrochen": -> juno_trifft
 - not junoGetroffen: -> juno_frueh
 - not clubBeigetreten: -> juno_zum_club
+- angelnOffen and not angelnGesehen: -> angeln_einladung
 - verbotGesehen and not ankunftIronwoodGesehen: -> juno_fahrrad
 - else: -> juno_alltag
 }
@@ -136,6 +139,19 @@ You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 ~ junoAnDerSchultuer = true
 ~ angesprochen = true
 -> juno_trifft
+
+=== angeln_einladung ===
+Juno holds out her phone. A message from Sam. #sprecher:erzaehler
+“You two coming to the river? My grandpa has two spare rods. I need someone who can keep quiet.” #sprecher:erzaehler
+I can keep quiet. If I want to. #sprecher:juno #stimmung:lacht
+* [“We're coming.”]
+- ~ angelnGesehen = true
+In the morning mist you sit with Sam on the dock, a thermos between you. For four hours nobody catches anything. Sam says that's exactly how it should be. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
+On Thursday Coach Delgado writes the lineup for Ironwood on the board. Behind board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
+Early on Saturday the bell rings outside. Juno is waiting at the front door, her backpack already on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+~ reise("mapleFalls.aussen", "start")
+-> END
+
 
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
 // vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.

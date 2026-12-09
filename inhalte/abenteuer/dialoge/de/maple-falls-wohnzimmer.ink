@@ -97,6 +97,11 @@ VAR rv_ihm = "ihm"
 VAR rv_Ihm = "Ihm"
 VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
+VAR studientageGesehen = false
+VAR joeAngerufen = false
+VAR angelnOffen = false
+VAR angelnGesehen = false
+VAR weihnachtenGesehen = false
 
 === mutter ===
 {
@@ -111,6 +116,8 @@ VAR rv_Sein = "Sein"
     -> END
 - ersteLektionBesprochen and not ersterAbendGesehen: -> erster_abend
 - kenntHale and nadelMapleFalls > 0 and not aufbruchGesehen: -> aufbruch
+- studientageGesehen and not joeAngerufen: -> joe_ruft_an_zuhause
+- einladungGesehen and not weihnachtenGesehen: -> weihnachten_zuhause
 - fotoGefunden and not mamaFotoGesehen: -> mama_foto
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
@@ -306,15 +313,44 @@ Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmu
 -> mama_fahrt
 
 === mama_fahrt ===
-// Bewusst ohne Satz und Szenenbild (30.11.2026): Die Fahrt erzählt der Eingangsdialog der Kantine
-// (ironwood-kantine.mama_ankunft, #szenenbild:autofahrtIronwood), der genau dann kommt
-// (mamaFotoGesehen und nicht mamaInKantine, wie dieser Knoten); hier stünde sie doppelt.
+// Die Fahrt selbst erzählt der Eingangsdialog der Kantine (ironwood-kantine.mama_ankunft,
+// #szenenbild:autofahrtIronwood, 30.11.2026); hier steht nur die Woche davor (Zeitbrücke B4).
 * [Am Samstag mit Mama nach Ironwood fahren]
+    // Zeitbrücke B4 (docs/spiel/auftraege/zeitbruecken_09-12.md): Die Woche bis Samstag als
+    // Bildfolge, ohne freies Spiel, denn die Wahl ist schon die Brücke. Die Kantine stellt danach
+    // den Samstag (ironwood-kantine.mama_ankunft, #uhr:10+2).
+    Jede Nacht diese Woche brennt in der Küche noch Licht. Mama sitzt im Bademantel am Tisch, das blaue Heft offen, daneben ein Taschenschach. #sprecher:erzaehler #szenenbild:brueckeMamaKuechentisch #uhr:nacht #licht:nacht
+    Auf Station spielt sie in der Pause gegen sich selbst, den Kaffee neben sich auf der Bank. #sprecher:erzaehler #szenenbild:brueckeMamaStation #uhr:tag+3 #licht:tag
     ~ reise("ironwood.kantine", "kantineAusgang")
     -> END
 * [„Nicht jetzt.“]
     Samstag. Ich hab frei. #sprecher:mutter #stimmung:laechelt
     -> END
+
+// Zeitbrücke B1 (9.12.2026): Joes Anruf, wenn {held} vor der Minute freiem Spiel mit Mama spricht
+// (sonst ironwood-aussen.joe_ruft_an über zeitbruecken.json). Danach der Kauf in Ironwood.
+=== joe_ruft_an_zuhause ===
+~ joeAngerufen = true
+Mamas Telefon klingelt. Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehler #musik:aus
+Joe. Sie verkaufen das Werk. #sprecher:mutter #stimmung:verschlossen
+Ich fahr hin. Jetzt. #sprecher:mutter #stimmung:verschlossen
+* [„Ich komm mit.“]
+- Die ganze Fahrt sagt sie nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+~ reise("ironwood.aussen", "pfoertnerTuer")
+-> END
+
+// Zeitbrücke B2 (9.12.2026): Mama fragt zu Hause, wenn {held} vor der Minute freiem Spiel mit ihr
+// spricht (sonst ironwood-aussen.weihnachten_anruf über zeitbruecken.json).
+=== weihnachten_zuhause ===
+Oma Ruth fragt, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
+* [„Wir kommen.“]
+- ~ weihnachtenGesehen = true
+Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
+Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt dich zum Bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("ironwood.aussen", "bushaltestelle")
+-> END
 
 === mutter_alltag ===
 // Je Akt eine Stufe (Querschnitt 17.11.2026), damit Mama nie hinter der Geschichte zurückbleibt:
@@ -495,8 +531,10 @@ Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprech
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
 // Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
-Am Samstag klingelt es draußen. Vor der Haustür wartet Juno, den Rucksack schon auf dem Rücken. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
-~ reise("mapleFalls.aussen", "start")
+// Zeitbrücke B3 (9.12.2026): Bis Samstag vergehen Tage. Statt „Am Samstag klingelt es“ lädt Juno
+// nach etwa einer Minute freiem Spiel (oder beim nächsten Ansprechen) zum Angeln mit Sam ein
+// (maple-falls-aussen.angeln_einladung, zeitbruecken.json samAngeln); die Woche ist eine Bildfolge.
+~ angelnOffen = true
 -> END
 
 // ---------------------------------------------------------------- Nach dem Abspann: ein Jahr Post

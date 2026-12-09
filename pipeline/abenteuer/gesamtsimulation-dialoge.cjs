@@ -282,3 +282,5 @@ nachBetreten.push(eingangsdialog);
 module.exports = { dialog, wendeFolgenAn };
 // Nach dem Export (Kreis): Die Blickpunkte tragen sich wie der Eingangsdialog in nachBetreten ein.
 require("./gesamtsimulation-blickpunkte.cjs");
+// Ebenso die Zeitbrücken (zeitbruecken.json, Ereignis nach freiem Spiel, 9.12.2026).
+require("./gesamtsimulation-zeitbruecken.cjs");

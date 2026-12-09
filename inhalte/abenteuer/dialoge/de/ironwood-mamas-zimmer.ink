@@ -96,6 +96,9 @@ Was sonst. #sprecher:ambrose #stimmung:laechelt
 // Szenenbild (30.11.2026): der Abendbus vor dem Glühen des Werks, dann die Küche zu Hause.
 = heimfahrt
 * [Mit dem Abendbus nach Hause fahren]
+    // Zeitbrücke (9.12.2026): Bis zum Abendbus vergeht der Tag im Werksmuseum (Bildfolge).
+    Bis der Bus fährt, nimmt euch der alte Museumsführer mit in die Halle. In einer neuen Vitrine steht eine Grubenlampe, das Kärtchen davor ist noch leer. #sprecher:erzaehler #szenenbild:brueckeMuseumVitrine
+    Juno steht lange vor der Dampfmaschine und schreibt nichts ins Tagebuch. Das ist bei ihr selten. #sprecher:erzaehler #szenenbild:brueckeMuseumHalle
     Der Abendbus rumpelt über die Landstraße. Über dem Werk glüht der Himmel noch lange orange. #sprecher:erzaehler #szenenbild:abendbusIronwood #uhr:abend
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END

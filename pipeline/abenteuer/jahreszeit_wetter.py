@@ -46,7 +46,10 @@ GEPRUEFT = {
     ("riverton-pavillon.ink", "{~Regen trommelt"): "vor dem Clubkampf (Akt 2, vor dem Schnee)",
     ("riverton-pavillon.ink", "Am Sonntag regnet es"): "Clubkampf am Sonntag (Akt 2, vor dem Schnee)",
     ("riverton-pavillon.ink", "Sie klatschen. Es klingt wie"): "nach dem Clubkampf (Akt 2, vor dem Schnee)",
-    ("ironwood-aussen.ink", "Jetzt ist Januar."): "Abfahrt nach Silicon Bay (Akt 3, Ironwood im Schnee)",
+    (
+        "ironwood-aussen.ink",
+        "Jetzt stehst du an der Haltestelle",
+    ): "Abfahrt nach Silicon Bay (Akt 3, Ironwood im Schnee)",
     ("ironwood-aussen.ink", "An der Bushaltestelle liegen"): "nach der Einladung (nach dem Kauf, Schnee)",
     (
         "ironwood-aussen.ink",

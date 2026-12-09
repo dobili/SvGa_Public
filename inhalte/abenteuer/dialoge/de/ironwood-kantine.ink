@@ -304,7 +304,13 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 === feier ===
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
-{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Big Joe holt einen Schinken aus dem Kühlraum.} Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
+// Zeitbrücke (9.12.2026): Der Tag bis zur Feier (Einkauf, Girlanden) als Bildfolge; nach dem Kauf
+// feiert ihr in Big Joes Garage, dann ohne die Kantinenbilder.
+{not kaufGesehen:
+    Am Vormittag schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
+    Am Nachmittag hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+}
+{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Big Joe holt einen Schinken aus dem Kühlraum.} Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
 Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler #schwenk:hank
 Laurie kam mit neun zum ersten Mal her, an der Hand ihres Vaters. Hat das Stahlbrett angefasst und gesagt: Das ist kalt. #sprecher:bigJoe #stimmung:froh #schwenk:held
 Den Pokal von 2001 hatte ich schon gekauft. Vorher. #sprecher:bigJoe #stimmung:nachdenklich
@@ -349,7 +355,7 @@ Am Morgen riecht die Kantine nach kaltem Kaffee. #sprecher:erzaehler #uhr:morgen
 {mamaInKantine: -> mama}
 ~ mamaInKantine = true
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
-Ihr fahrt am Samstag, mit dem Wagen, Juno auf der Rückbank. Mama redet die ganze Fahrt über das Wetter. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+6
+Ihr fahrt am Samstag, mit dem Wagen, Juno auf der Rückbank. Mama redet die ganze Fahrt über das Wetter. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+2
 An der Eisenbrücke wird sie still. #sprecher:erzaehler
 Vor dem Haus mit den Blumenkästen bleibt sie eine Minute sitzen, die Hände am Lenkrad. #sprecher:erzaehler #pause:2
 Was sie und Oma Ruth an der Tür sagen, weißt du nicht. Du bleibst im Wagen. #sprecher:erzaehler

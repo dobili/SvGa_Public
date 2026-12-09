@@ -94,6 +94,11 @@ VAR rv_ihm = "ihm"
 VAR rv_Ihm = "Ihm"
 VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
+VAR studientageGesehen = false
+VAR joeAngerufen = false
+VAR angelnOffen = false
+VAR angelnGesehen = false
+VAR weihnachtenGesehen = false
 
 === mutter ===
 {
@@ -108,6 +113,8 @@ VAR rv_Sein = "Sein"
     -> END
 - ersteLektionBesprochen and not ersterAbendGesehen: -> erster_abend
 - kenntHale and nadelMapleFalls > 0 and not aufbruchGesehen: -> aufbruch
+- studientageGesehen and not joeAngerufen: -> joe_ruft_an_zuhause
+- einladungGesehen and not weihnachtenGesehen: -> weihnachten_zuhause
 - fotoGefunden and not mamaFotoGesehen: -> mama_foto
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
@@ -304,11 +311,34 @@ And if I win, you empty the dishwasher. #sprecher:mutter #stimmung:laechelt
 // (ironwood-kantine.mama_ankunft, #szenenbild:autofahrtIronwood), der genau dann kommt
 // (mamaFotoGesehen und nicht mamaInKantine, wie dieser Knoten); hier stünde sie doppelt.
 * [Drive to Ironwood with Mom on Saturday]
+    Every night this week the kitchen light is still on. Mom sits at the table in her bathrobe, the blue notebook open, a pocket chess set beside it. #sprecher:erzaehler #szenenbild:brueckeMamaKuechentisch #uhr:nacht #licht:nacht
+    On the ward she plays against herself on her break, her coffee beside her on the bench. #sprecher:erzaehler #szenenbild:brueckeMamaStation #uhr:tag+3 #licht:tag
     ~ reise("ironwood.kantine", "kantineAusgang")
     -> END
 * [“Not now.”]
     Saturday. I'm off. #sprecher:mutter #stimmung:laechelt
     -> END
+
+=== joe_ruft_an_zuhause ===
+~ joeAngerufen = true
+Mom's phone rings. She just listens and picks up her coat. #sprecher:erzaehler #musik:aus
+Joe. They're selling the works. #sprecher:mutter #stimmung:verschlossen
+I'm driving over. Now. #sprecher:mutter #stimmung:verschlossen
+* [“I'm coming.”]
+- She says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+~ reise("ironwood.aussen", "pfoertnerTuer")
+-> END
+
+=== weihnachten_zuhause ===
+Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
+* [“We're coming.”]
+- ~ weihnachtenGesehen = true
+On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
+On the second day of Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("ironwood.aussen", "bushaltestelle")
+-> END
 
 === mutter_alltag ===
 // Je Akt eine Stufe (Querschnitt 17.11.2026), damit Mama nie hinter der Geschichte zurückbleibt:
@@ -486,8 +516,7 @@ For the first time since Riverton, something interests him more than the tables.
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
 // Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
-On Saturday the bell rings outside. Juno is waiting at the front door, her backpack already on. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
-~ reise("mapleFalls.aussen", "start")
+~ angelnOffen = true
 -> END
 
 // ---------------------------------------------------------------- Nach dem Abspann: ein Jahr Post

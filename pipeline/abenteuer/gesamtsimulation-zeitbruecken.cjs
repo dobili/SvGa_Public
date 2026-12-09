@@ -1,0 +1,40 @@
+// Zeitbrücken in der Gesamtsimulation (Auftrag 9.12.2026, docs/spiel/auftraege/zeitbruecken_09-12.md).
+//
+// Warum: Die App startet die Ereignisse aus inhalte/abenteuer/zeitbruecken.json (Joes Anruf, Mamas
+// Weihnachtsfrage, Sams Einladung) erst nach etwa einer Minute freiem Spiel. Die Simulation kennt
+// keine Spielzeit; ohne diesen Haken liefe sie nach den Studientagen in Ironwood im Kreis, bis sie
+// zufällig zu Mama nach Hause käme (erster Lauf 9.12.2026: Akt 3 nie erreicht).
+// Näherung: Beim Betreten einer Karte gilt die Minute als vergangen; gilt dann die Bedingung eines
+// Eintrags, läuft sein Dialog an Ort und Stelle, mit seinen Folgen (Reise, Variablen).
+//
+// Abhängigkeiten: gesamtsimulation-regeln.cjs (gilt, nachBetreten), gesamtsimulation-dialoge.cjs
+// (dialog, wendeFolgenAn; Kreis, deshalb wie die Blickpunkte am Ende von -dialoge.cjs geladen).
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const { gilt, nachBetreten } = require("./gesamtsimulation-regeln.cjs");
+const { dialog, wendeFolgenAn } = require("./gesamtsimulation-dialoge.cjs");
+
+const DATEI = path.join(__dirname, "..", "..", "inhalte", "abenteuer", "zeitbruecken.json");
+
+/** Die Einträge der Zeitbrücken (leer, wenn die Datei fehlt). */
+function eintraege() {
+  if (!fs.existsSync(DATEI)) return [];
+  return JSON.parse(fs.readFileSync(DATEI, "utf8")).eintraege || [];
+}
+const EINTRAEGE = eintraege();
+
+/**
+ * Nach dem Betreten einer Karte: der erste fällige Eintrag läuft (höchstens einer je Betreten, wie
+ * die App, die nach dem Dialog neu zählt). Beispiel: studientageGesehen, nicht joeAngerufen →
+ * ironwood-aussen.joe_ruft_an, danach reist {held} mit Mama nach Ironwood.
+ */
+function zeitbruecke(welt, st) {
+  const faellig = EINTRAEGE.find((e) => gilt(st, e.wenn));
+  if (!faellig) return;
+  const folgen = dialog(welt, st, faellig.dialog);
+  wendeFolgenAn(welt, st, folgen, null, () => true);
+}
+nachBetreten.push(zeitbruecke);
+
+module.exports = { zeitbruecke, EINTRAEGE };

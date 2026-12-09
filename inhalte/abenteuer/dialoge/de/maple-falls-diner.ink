@@ -214,7 +214,10 @@ Komm wieder zu mir an die Theke, wenn du so weit bist. #sprecher:hector #stimmun
 -> END
 
 === pacht_abend_angebot ===
-Am Abend ist das Diner voll. An fünf Tischen stehen Bretter, neben der Kasse eine leere Kaffeedose mit Schlitz im Deckel. #sprecher:erzaehler #uhr:abend
+// Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Hector hat Plakate gemacht, ein großes Schachbrett und eine Kaffeetasse darauf. Den Nachmittag bringst du sie durch ganz Maple Falls und klebst sie an die Laternen. #sprecher:erzaehler #szenenbild:brueckePlakateMaple
+Als du zurückkommst, stellt Hector schon Bretter auf die Tische. #sprecher:erzaehler #szenenbild:brueckeDinerAufbau
+Am Abend ist das Diner voll. An fünf Tischen stehen Bretter, neben der Kasse eine leere Kaffeedose mit Schlitz im Deckel. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 Fünf Bretter, fünf Gegner. Du gehst von Tisch zu Tisch, und an jedem steht schon eine Stellung, in der du besser stehst. #sprecher:hector #stimmung:froh
 Drei Siege, und die Leute bleiben bis zum Schluss. Wer bleibt, bestellt. Hab ich ausgerechnet. Ungefähr. #sprecher:hector #stimmung:lacht
 + [Den Schachabend beginnen]

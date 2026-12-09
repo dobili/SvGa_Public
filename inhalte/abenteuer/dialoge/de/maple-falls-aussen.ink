@@ -70,6 +70,8 @@ VAR angesprochen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR tageszeit = "tag"
+VAR angelnOffen = false
+VAR angelnGesehen = false
 
 === juno ===
 // Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
@@ -84,6 +86,7 @@ VAR tageszeit = "tag"
 - not junoGetroffen and ausgangMapleFallsErsteLektion != "" and ausgangMapleFallsErsteLektion != "abgebrochen": -> juno_trifft
 - not junoGetroffen: -> juno_frueh
 - not clubBeigetreten: -> juno_zum_club
+- angelnOffen and not angelnGesehen: -> angeln_einladung
 - verbotGesehen and not ankunftIronwoodGesehen: -> juno_fahrrad
 - else: -> juno_alltag
 }
@@ -136,6 +139,24 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 ~ junoAnDerSchultuer = true
 ~ angesprochen = true
 -> juno_trifft
+
+// ---------------------------------------------------------------- Zeitbrücke B3: Angeln mit Sam
+// Auftrag Zeitbrücken (9.12.2026): Nach Mamas Nein (maple-falls-wohnzimmer.nicht_ironwood) vergehen
+// Tage bis Samstag. Juno bringt Sams Einladung (zeitbruecken.json samAngeln nach etwa einer Minute,
+// sonst beim Ansprechen); Angeln und die Aufstellung an der Tafel sind eine Bildfolge. Danach steht
+// Juno am Samstag mit dem Rad da (juno_fahrrad, der Spieler bricht auf).
+=== angeln_einladung ===
+Juno hält dir ihr Telefon hin. Eine Nachricht von Sam. #sprecher:erzaehler
+„Kommt ihr mit an den Fluss? Mein Opa hat zwei Angeln übrig. Ich brauch jemanden, der still sein kann.“ #sprecher:erzaehler
+Still sein kann ich. Wenn ich will. #sprecher:juno #stimmung:lacht
+* [„Wir kommen.“]
+- ~ angelnGesehen = true
+Im Morgennebel sitzt ihr mit Sam am Steg, eine Thermoskanne zwischen euch. Vier Stunden fängt keiner etwas. Sam sagt, genau so ist es richtig. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
+Am Donnerstag schreibt Coach Delgado die Aufstellung für Ironwood an die Tafel. Hinter Brett drei steht dein Name, mit Fragezeichen. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
+Am Samstag früh klingelt es draußen. Vor der Haustür wartet Juno, den Rucksack schon auf dem Rücken. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+~ reise("mapleFalls.aussen", "start")
+-> END
+
 
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
 // vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.

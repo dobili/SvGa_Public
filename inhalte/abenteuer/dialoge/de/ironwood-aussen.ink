@@ -59,6 +59,9 @@ VAR abschiedGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR studientageGesehen = false
+VAR joeAngerufen = false
+VAR weihnachtenGesehen = false
 
 // ---------------------------------------------------------------- Ankunft und Verbot
 
@@ -139,6 +142,8 @@ Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 - not einladungGesehen:
     An der Schnellstraße hält ein Fernbus: „Silicon Bay“. Was solltest du dort wollen? #sprecher:erzaehler
     -> END
+// Zeitbrücke B2 (9.12.2026): Das Turnier ist im Januar; vorher kommt Weihnachten (weihnachten_anruf).
+- not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
     Der Fernbus nach Silicon Bay hält an der Schnellstraße. Er fährt bis zur Raststätte vor der Stadt. #sprecher:erzaehler
     -> bus_silicon_bay_einsteigen
@@ -162,7 +167,7 @@ Ist er nett? Kann er mich sehen? #sprecher:juno #stimmung:froh
 Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
 Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
 Sie strahlt eine Woche lang. #sprecher:erzaehler
-Jetzt ist Januar. An der Haltestelle an der Schnellstraße liegt der Schnee fest. #sprecher:erzaehler #geraeusch:schnee_schritte #uhr:9+40
+Jetzt stehst du an der Haltestelle an der Schnellstraße. Der Schnee liegt fest. #sprecher:erzaehler #geraeusch:schnee_schritte
 Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held
 Ich hab Nachtschicht. Die ganze Woche. #sprecher:mutter #stimmung:nachdenklich
 Sonst käme ich mit. Juno, du passt auf. #sprecher:mutter #stimmung:nachdenklich
@@ -285,7 +290,13 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 
 === victor ===
 {
-- nadelIronwood > 0 and not kaufGesehen: -> kauf
+// Zeitbrücke B1 (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Zwischen Nadel und Kauf
+// liegen neun Tage. Erst die Studientage in Cedar Creek, dann Joes Anruf (joe_ruft_an), dann der
+// Kauf als Eingang der Karte (orte.json, joeAngerufen).
+- nadelIronwood > 0 and not studientageGesehen: -> studientage_einladung
+- not kaufGesehen:
+    {rivale} steht am Werkstor und sieht auf das Tablet. {rv_Er} sieht nicht auf. #sprecher:erzaehler
+    -> END
 - kaufGesehen and not einladungGesehen: -> einladung
 - einladungGesehen:
     An der Bushaltestelle liegen ein paar Schneeflocken auf der Bank, wo {rivale} saß. #sprecher:erzaehler
@@ -298,7 +309,11 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 === graham_hale ===
 {not amplatz: -> graham_hale_unterwegs}
 {
-- nadelIronwood > 0 and not kaufGesehen: -> kauf
+// Zeitbrücke B1 (9.12.2026): wie bei {rivale} erst die Studientage, der Kauf kommt nach Joes Anruf.
+- nadelIronwood > 0 and not studientageGesehen: -> studientage_einladung
+- not kaufGesehen:
+    Graham Hale telefoniert am Werkstor, den Rücken zum Platz. #sprecher:erzaehler
+    -> END
 - kaufGesehen:
     Graham Hale telefoniert am Werkstor. #sprecher:erzaehler
     „Ja, unterschrieben. Ja, ab Montag.“ #sprecher:erzaehler
@@ -314,9 +329,11 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 ~ kaufGesehen = true
 // Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
-Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler #musik:aus #stelle:held>65,22 #uhr:15+9
-Nicht dich. Mama. #sprecher:erzaehler #stelle:victor>66,23
-Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehler #stelle:grahamHale>66,21
+// Zeitbrücke B1: Die neun Tage sind schon vergangen (Studientage, Joes Anruf); Mama hat {held}
+// hergefahren. Ohne mamaSpielt bleibt sie im Wagen (ironwood.mamaKauf erscheint nicht).
+Mama hält den Wagen vor dem Werkstor an. Der Motor läuft noch, als du schon aussteigst. #sprecher:erzaehler #musik:aus #stelle:held>65,22 #klang:wagen
+Hinter dem Tor stehen mehr Leute als an einem Schichtwechsel. #sprecher:erzaehler #stelle:victor>66,23
+Niemand redet laut. #sprecher:erzaehler #stelle:grahamHale>66,21
 Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:schild_werkstor
 Darunter, kleiner: „In den Räumen der ehemaligen Werkskantine.“ #sprecher:erzaehler #bild:aus
 Der Club bleibt selbstverständlich. An den neuen Tischen, zu denselben Zeiten, kostenlos. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
@@ -334,6 +351,73 @@ Nichts. #sprecher:victor #stimmung:bitter
 }
 Es beginnt zu schneien. Die ersten Flocken des Jahres bleiben auf dem Schild liegen und auf dem Dach des schwarzen Wagens. #sprecher:erzaehler #musik:mama.schnee #teilchen:schnee
 -> END
+
+// ---------------------------------------------------------------- Zeitbrücke B1: Studientage
+// Auftrag Zeitbrücken (9.12.2026): Nach der Nadel lädt Mrs. Okafor zu Studientagen in die
+// Bibliothek von Cedar Creek ein. Die neun Tage vergehen als Bildfolge; danach ist {held} zu Hause,
+// und nach etwa einer Minute freiem Spiel ruft Mama an (zeitbruecken.json joeRuftAn, sonst beim
+// nächsten Gespräch mit Mama: maple-falls-wohnzimmer.joe_ruft_an_zuhause).
+=== studientage_einladung ===
+Bevor jemand etwas sagt, summt Junos Telefon. #sprecher:erzaehler
+Mrs. Okafor! Studientage in der Bibliothek, die ganzen Herbstferien. Ivy und Jonah kommen auch. #sprecher:juno #stimmung:froh
+Wer will, darf im Lesesaal schlafen. Zwischen den Endspielbüchern. #sprecher:juno #stimmung:froh
+* [„Wir fahren hin.“]
+    -> studientage
+* [„Später.“]
+    Die Bibliothek läuft nicht weg. Mrs. Okafor auch nicht. #sprecher:juno #stimmung:laechelt
+    -> END
+
+= studientage
+~ studientageGesehen = true
+Am Abend nehmt ihr den Bus nach Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
+Drei Tage lang liest du Endspiele, bis du sie im Schlaf aufstellen kannst. Mrs. Okafor reicht von der Leiter immer noch ein Buch herunter. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
+Auf der Bibliothekstreppe spielt ihr Blitz gegen Ivy und Jonah. Ivy gewinnt zweimal, Jonah sagt, sie hat geschummelt. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
+Neun Tage nach Ironwood fahrt ihr nach Hause. Juno schläft am Fenster, das Tagebuch auf dem Schoß. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:15+5 #licht:tag
+~ reise("mapleFalls.aussen", "start")
+-> END
+
+// Joes Anruf (Zeitbrücke B1, Ereignis): kommt nach etwa einer Minute freiem Spiel, wo {held}
+// gerade ist (zeitbruecken.json). Danach fährt Mama {held} nach Ironwood, der Kauf ist der Eingang.
+=== joe_ruft_an ===
+~ joeAngerufen = true
+Dein Telefon summt. Mama. #sprecher:erzaehler
+Joe hat angerufen. Sie verkaufen das Werk. #sprecher:mutter #stimmung:verschlossen
+Ich fahr hin. Jetzt. Wenn du mitwillst, ich hol dich ab. #sprecher:mutter #stimmung:verschlossen
+* [„Ich komm mit.“]
+- Die ganze Fahrt sagt sie nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+~ reise("ironwood.aussen", "pfoertnerTuer")
+-> END
+
+
+// ---------------------------------------------------------------- Zeitbrücke B2: Weihnachten
+// Auftrag Zeitbrücken (9.12.2026): Zwischen Victors Einladung und der Abfahrt im Januar liegen
+// Wochen. Nach etwa einer Minute freiem Spiel ruft Mama an (zeitbruecken.json weihnachtenAnruf,
+// sonst beim nächsten Gespräch mit Mama: maple-falls-wohnzimmer.weihnachten_zuhause); die Feiertage
+// in Ironwood sind eine Bildfolge, danach steht {held} an der Haltestelle (Mama, ironwood.mamaBus).
+=== weihnachten_anruf ===
+Dein Telefon summt. Mama. #sprecher:erzaehler
+Oma Ruth fragt, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
+* [„Wir kommen.“]
+- -> weihnachten_folge
+
+=== weihnachten_folge ===
+~ weihnachtenGesehen = true
+Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
+Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt dich zum Bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("ironwood.aussen", "bushaltestelle")
+-> END
+
+
+// Zeitbrücke B2, dritter Weg (9.12.2026): Mama wartet nach Victors Einladung an der Haltestelle
+// (ironwood.mamaBus); wer sie dort vor der Minute freiem Spiel anspricht, bekommt die Frage hier.
+=== weihnachten_bushalt ===
+Das Turnier ist erst im Januar. Komm, wir fahren heim. #sprecher:mutter #stimmung:laechelt
+Oma Ruth fragt übrigens, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
+* [„Wir kommen.“]
+- -> weihnachten_folge
+
 
 // Big Joe, Hank, Priya und Mama tragen beim Verkauf die Kisten hinaus (orte.json, ironwood.bigJoeKauf
 // usw.). Sie stehen nur während dieses Gesprächs auf dem Platz; der Knoten ist ihr Pflichtdialog.

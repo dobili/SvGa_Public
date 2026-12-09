@@ -212,3 +212,30 @@ Stundenbrücken: H1 bis H12 und B8 zusammen etwa 20 Bilder (S1), die Vorschläge
 - S2: B5 bis B7.
 - Prüfwerkzeuge je Brücke: uhrfolge (sprung, zeitwort), ereignisfolge, anwesenheit, sichtbarkeit,
   gehweg, textgegenstand, inkuebersetzung; Lesefassung zum Nachlesen.
+
+## f) Stand der Umsetzung (S1, 9.12.2026 abends)
+
+Umgesetzt (DE und EN, Bilder im privaten main):
+
+- **B1** Studientage: `ironwood-aussen.studientage_einladung` (über {rivale} oder Graham Hale am
+  Werkstor), Bildfolge, Reise nach Hause; Ereignis `joe_ruft_an` (zeitbruecken.json `joeRuftAn`),
+  dritter Weg `maple-falls-wohnzimmer.joe_ruft_an_zuhause`; der Kauf ist Eingang von
+  ironwood.aussen (`joeAngerufen und nicht kaufGesehen`), Questschritt 5 mit Umwegen.
+- **B2** Weihnachten: `weihnachten_anruf` (zeitbruecken.json `weihnachtenAnruf`), dritter Weg an
+  der Haltestelle (`weihnachten_bushalt`, Mama wartet dort seit der Einladung) und zu Hause
+  (`weihnachten_zuhause`); gemeinsame Bildfolge `weihnachten_folge`; „Jetzt ist Januar“ ohne Sprung.
+- **B3** Angeln: `maple-falls-aussen.angeln_einladung` (zeitbruecken.json `samAngeln`, sonst beim
+  Ansprechen von Juno), nur nach dem Nein zu Hause (`angelnOffen`); „Am Samstag“ danach.
+- **B4** Mamas Woche: zwei Bilder in `mama_fahrt`, die Kantine stellt `#uhr:10+2`.
+- **Lange Stundenbrücken als Bildfolge im Dialog:** H3 Bach (`ende_akt1`), B8 Herbst (`zedernwald`),
+  H5 Pops' Blitzecke (`riverton-bahnhofshalle.uhr`), H8 Werksmuseum (`oma_ruth_heft`), H9 Einkauf
+  und Girlanden (`ironwood-kantine.feier`, nur vor dem Kauf), H11 Plakate (`pacht_abend_angebot`).
+- **Gesamtsimulation:** `gesamtsimulation-zeitbruecken.cjs` spielt die Einträge von
+  zeitbruecken.json beim Betreten einer Karte (Näherung für „nach einer Minute“); Lauf mit
+  Startwert 1 bis zum Abspann.
+
+Offen:
+
+- Mechanik in der App (S4); bis dahin tragen die dritten Wege die Geschichte.
+- Kurze und mittlere Stundenbrücken ohne Bild (H1, H2, H6, H7, H10, H12): Anruf, Weg und Szene auf
+  der Karte; brauchen je eine kleine Szene mit Figur und Ort, folgen als nächstes.

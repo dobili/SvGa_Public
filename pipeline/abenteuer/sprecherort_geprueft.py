@@ -12,7 +12,14 @@ Grund eintragen. Stand 20.11.2026 (mittel-4). Die elf Kartenbefunde vom 20.11. s
 sitzen in den Szenen (Stuhl, Sessel, Klapphocker oder am Boden); zwei Sätze passen jetzt zur Karte.
 """
 
+# Zeitbrücken (docs/spiel/auftraege/zeitbruecken_09-12.md): Bildfolge statt Karte.
+BRUECKE = (
+    "Zeitbrücke (9.12.2026): Die Zeile steht unter einem Szenenbild der Bildfolge, die Karte ist "
+    "nicht zu sehen."
+)
+
 GEPRUEFT: dict[str, str] = {
+    "sitzt:mutterDiner:maple-falls-wohnzimmer.mama_fahrt": BRUECKE,
     "kommt:turnierleiterin:capital-arena-halle.vorrunde_geschafft": (
         "Fassung {angesprochen}: Die Figur ist schon von selbst auf den Helden zugegangen "
         "(regeln/ansprechen.ts); ein #gehe wäre doppelt."

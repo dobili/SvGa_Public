@@ -59,6 +59,9 @@ VAR abschiedGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR studientageGesehen = false
+VAR joeAngerufen = false
+VAR weihnachtenGesehen = false
 
 // ---------------------------------------------------------------- Ankunft und Verbot
 
@@ -139,6 +142,7 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
 - not einladungGesehen:
     A long-distance bus stops at the highway: “Silicon Bay”. What would you want there? #sprecher:erzaehler
     -> END
+- not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
     The long-distance bus to Silicon Bay stops at the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler
     -> bus_silicon_bay_einsteigen
@@ -162,7 +166,7 @@ Is he nice? Can he see me? #sprecher:juno #stimmung:froh
 Does he think my moves are terrible? #sprecher:juno #stimmung:froh
 Tell her that her rook died an honorable death in Cedar Creek. #sprecher:ambrose #stimmung:lachtOhneSpott
 She beams for a week. #sprecher:erzaehler
-Now it's January. At the stop by the highway the snow is packed hard. #sprecher:erzaehler #geraeusch:schnee_schritte #uhr:9+40
+Now you're standing at the stop by the highway. The snow is packed hard. #sprecher:erzaehler #geraeusch:schnee_schritte
 You can already hear the bus to Silicon Bay coming along the highway. #sprecher:erzaehler #gehe:mamaBus>held
 I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
 Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
@@ -285,7 +289,10 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
 
 === victor ===
 {
-- nadelIronwood > 0 and not kaufGesehen: -> kauf
+- nadelIronwood > 0 and not studientageGesehen: -> studientage_einladung
+- not kaufGesehen:
+    {rivale} stands at the works gate looking at the tablet. {rv_Er} doesn't look up. #sprecher:erzaehler
+    -> END
 - kaufGesehen and not einladungGesehen: -> einladung
 - einladungGesehen:
     At the bus stop, a few snowflakes lie on the bench where {rivale} sat. #sprecher:erzaehler
@@ -298,7 +305,10 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
 === graham_hale ===
 {not amplatz: -> graham_hale_unterwegs}
 {
-- nadelIronwood > 0 and not kaufGesehen: -> kauf
+- nadelIronwood > 0 and not studientageGesehen: -> studientage_einladung
+- not kaufGesehen:
+    Graham Hale is on the phone at the works gate, his back to the yard. #sprecher:erzaehler
+    -> END
 - kaufGesehen:
     Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
     “Yes, signed. Yes, from Monday.” #sprecher:erzaehler
@@ -314,9 +324,9 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
 ~ kaufGesehen = true
 // Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
-It takes nine days. Then Big Joe calls. #sprecher:erzaehler #musik:aus #stelle:held>65,22 #uhr:15+9
-Not you. Mom. #sprecher:erzaehler #stelle:victor>66,23
-She just listens and picks up her coat. #sprecher:erzaehler #stelle:grahamHale>66,21
+Mom pulls the car up in front of the works gate. The engine is still running as you get out. #sprecher:erzaehler #musik:aus #stelle:held>65,22 #klang:wagen
+There are more people behind the gate than at a shift change. #sprecher:erzaehler #stelle:victor>66,23
+Nobody talks loudly. #sprecher:erzaehler #stelle:grahamHale>66,21
 A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
 Underneath, smaller: “In the premises of the former works canteen.” #sprecher:erzaehler #bild:aus
 The club stays, of course. At the new tables, at the same times, free of charge. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
@@ -334,6 +344,59 @@ Nothing. #sprecher:victor #stimmung:bitter
 }
 It starts to snow. The first flakes of the year settle on the sign and on the roof of the black car. #sprecher:erzaehler #musik:mama.schnee #teilchen:schnee
 -> END
+
+=== studientage_einladung ===
+Before anyone says anything, Juno's phone buzzes. #sprecher:erzaehler
+Mrs. Okafor! Study days at the library, the whole autumn break. Ivy and Jonah are coming too. #sprecher:juno #stimmung:froh
+Anyone who wants can sleep in the reading room. Between the endgame books. #sprecher:juno #stimmung:froh
+* [“Let's go.”]
+    -> studientage
+* [“Later.”]
+    The library isn't going anywhere. Neither is Mrs. Okafor. #sprecher:juno #stimmung:laechelt
+    -> END
+
+= studientage
+~ studientageGesehen = true
+In the evening you take the bus to Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
+For three days you read endgames until you could set them up in your sleep. Mrs. Okafor keeps handing down one more book from the ladder. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
+On the library steps you play blitz against Ivy and Jonah. Ivy wins twice; Jonah says she cheated. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
+Nine days after Ironwood you ride home. Juno sleeps against the window, the diary on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:15+5 #licht:tag
+~ reise("mapleFalls.aussen", "start")
+-> END
+
+=== joe_ruft_an ===
+~ joeAngerufen = true
+Your phone buzzes. Mom. #sprecher:erzaehler
+Joe called. They're selling the works. #sprecher:mutter #stimmung:verschlossen
+I'm driving over. Now. If you want to come, I'll pick you up. #sprecher:mutter #stimmung:verschlossen
+* [“I'm coming.”]
+- She says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+~ reise("ironwood.aussen", "pfoertnerTuer")
+-> END
+
+
+=== weihnachten_anruf ===
+Your phone buzzes. Mom. #sprecher:erzaehler
+Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
+* [“We're coming.”]
+- -> weihnachten_folge
+
+=== weihnachten_folge ===
+~ weihnachtenGesehen = true
+On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
+On the second day of Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("ironwood.aussen", "bushaltestelle")
+-> END
+
+
+=== weihnachten_bushalt ===
+The tournament isn't until January. Come on, let's go home. #sprecher:mutter #stimmung:laechelt
+Grandma Ruth is asking, by the way, if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
+* [“We're coming.”]
+- -> weihnachten_folge
+
 
 // Big Joe, Hank, Priya und Mama tragen beim Verkauf die Kisten hinaus (orte.json, ironwood.bigJoeKauf
 // usw.). Sie stehen nur während dieses Gesprächs auf dem Platz; der Knoten ist ihr Pflichtdialog.

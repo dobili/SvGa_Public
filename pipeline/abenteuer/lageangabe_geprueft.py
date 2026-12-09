@@ -16,7 +16,16 @@ Außerhalb von Akt 1 sind fünf Sätze an die Karte angepasst (Pepe, Edna, Old P
 
 KLEIN = "Kleiner Gegenstand in der Hand, im Figurenbild nicht darstellbar und nicht nötig."
 
+# Zeitbrücken (docs/spiel/auftraege/zeitbruecken_09-12.md): Bildfolge statt Karte.
+BRUECKE = (
+    "Zeitbrücke (9.12.2026): Die Zeile steht unter einem Szenenbild der Bildfolge, die Karte ist "
+    "nicht zu sehen."
+)
+
 GEPRUEFT: dict[str, str] = {
+    "tresen:priya:ironwood-kantine.feier": BRUECKE,
+    "sitzt:juno:maple-falls-aussen.angeln_einladung": BRUECKE,
+    "bank:mutter:maple-falls-wohnzimmer.mama_fahrt": BRUECKE,
     "bild:mamaZug:desert-springs-aussen.bahnhof_ende": KLEIN + " (das blaue Heft unter dem Arm)",
     "bild:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "Kleiner Gegenstand in der Hand (Prüfgerät), im Figurenbild nicht darstellbar und nicht nötig "

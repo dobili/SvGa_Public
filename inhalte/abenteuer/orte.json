@@ -2446,6 +2446,10 @@
             "kaufGesehen und nadelDesertSprings < 1": "winter"
           },
           "innen": false,
+          "eingang": {
+            "dialog": "ironwood-aussen.kauf",
+            "wenn": "joeAngerufen und nicht kaufGesehen"
+          },
           "musik": "musik/ironwood.m4a",
           "musik_nacht": "musik/ironwood.nacht.m4a",
           "zustaende": {

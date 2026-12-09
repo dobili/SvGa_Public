@@ -214,7 +214,9 @@ Come back to me at the counter when you're ready. #sprecher:hector #stimmung:fro
 -> END
 
 === pacht_abend_angebot ===
-In the evening the diner is full. There are boards on five tables, and next to the register an empty coffee can with a slot in the lid. #sprecher:erzaehler #uhr:abend
+Hector has made posters, a big chessboard and a coffee cup on them. You spend the afternoon taking them all over Maple Falls and sticking them on the lampposts. #sprecher:erzaehler #szenenbild:brueckePlakateMaple
+When you get back, Hector is already setting boards out on the tables. #sprecher:erzaehler #szenenbild:brueckeDinerAufbau
+In the evening the diner is full. There are boards on five tables, and next to the register an empty coffee can with a slot in the lid. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 Five boards, five opponents. You go from table to table, and at each one there's already a position where you're better. #sprecher:hector #stimmung:froh
 Three wins, and people stay till the end. Whoever stays, orders. I did the math. Roughly. #sprecher:hector #stimmung:lacht
 + [Start the chess night]

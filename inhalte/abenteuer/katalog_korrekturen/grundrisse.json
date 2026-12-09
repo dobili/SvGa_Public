@@ -6953,6 +6953,31 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/flut/ca8Laden8.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 4,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 3,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Laden, klein: Tür links, Schaufenster mit Markise rechts",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_3.png": {
     "grundriss": {
       "form": "rechteck",
@@ -7393,6 +7418,35 @@
     "nur_pfad": true
   },
   "spiel/eigene/haus_farm2_grau.png": {
+    "grundriss": {
+      "form": "L",
+      "breite": 10,
+      "tiefe": 5,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 8,
+          "bis": 8
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 2,
+            "bis": 5
+          },
+          {
+            "von": 9,
+            "bis": 9
+          }
+        ]
+      },
+      "hinweis": "Bauernhaus: Giebelhaus links (Spalten 1-6) mit Erkerfenster, niedriger Anbau rechts (Spalten 7-10), zurückgesetzt, mit der Tür Spalte 8",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd10WerkGrau.png": {
     "grundriss": {
       "form": "L",
       "breite": 10,
@@ -7967,6 +8021,35 @@
     "nur_pfad": true
   },
   "spiel/serene/serene_59.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 2,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 4,
+            "bis": 5
+          }
+        ]
+      },
+      "hinweis": "Dorfhaus mit grünem Dach, Tür mittig mit Stufe, je ein Fenster links und rechts",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd6HausGruen.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 5,
@@ -10492,6 +10575,31 @@
     "nur_pfad": true
   },
   "spiel/eigene/huette_bretter_b.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 3,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 4,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "verfallene Bretterhütte, Tür mittig, Fenster rechts, links vernagelt, Loch im Dach",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/by9HuetteKrebs.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 5,

@@ -57,6 +57,7 @@ VAR novaHilfeZugesagt = false
 VAR vorrundeGeschafft = false
 VAR aussageGesehen = false
 VAR bildschirmeAus = false
+VAR publikumSteht = false
 VAR vorDemFinaleGesehen = false
 VAR finaleBesprochen = false
 VAR angesehenBanner = false
@@ -365,7 +366,7 @@ Das ist mein Fehler, und er ist nicht klein. Die Kinder haben getan, was Erwachs
 - Das Halbfinale wird unter Funkaufsicht gespielt. Perfect Move ist von der weiteren Leitung entbunden. #sprecher:turnierleiterin #stimmung:nachdenklich
 Ich nenne einen Namen, weil er auf den Verträgen steht: Mr. Dorrance, Vertrieb. Er ist nicht mehr im Haus. #sprecher:turnierleiterin #stimmung:nachdenklich
 * [Zu den Wänden sehen]
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38): Die Bildschirme hängen nur an der Nordwand über den Tribünen, ohne Fassung „aus“ (Bildwunsch); Kamera dorthin.
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38): Die Bildschirme hängen nur an der Nordwand über den Tribünen; Kamera dorthin. Fassung „aus“ (ca12WandbildschirmAus) mit bildschirmeAus.
 - ~ bildschirmeAus = true
 Über den Tribünen gehen die Bildschirme aus. Einer nach dem anderen. #sprecher:erzaehler #klang:abschaltton #pause:2 #schwenk:ca7Banner
 -> aussage_victor
@@ -386,7 +387,9 @@ In Summit City hatte ich selbst eines in der Tasche. Ich hab es getragen. #sprec
 Niemand klatscht. Aber hinten an der Wand richtet sich Ward auf, ganz gerade. #sprecher:erzaehler #schwenk:wardHalle
 Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehler #schwenk:bigJoeHalle
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Auf der Tribüne sitzen alle (Bild ohne Stehende, Bildwunsch); die Clubs stehen in der Halle.
-In der Halle stehen acht Clubs. Nova sucht auf der Tribüne, und sie findet ihre Eltern. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikum
+// Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026.
+~ publikumSteht = true
+In der Halle stehen acht Clubs. Nova sucht auf der Tribüne, und sie findet ihre Eltern. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,13>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
 Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral

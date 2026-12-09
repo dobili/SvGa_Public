@@ -106,6 +106,10 @@
     "rahmen": [109, 113, 134, 142],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/flut/pd10WerkGrau.png": {
+    "rahmen": [109, 113, 134, 142],
+    "herkunft": "von Hand"
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Victorian_House_1_Side_Entrance_16x16.png": {
     "rahmen": [20, 76, 47, 103],
     "herkunft": "von Hand"
@@ -275,6 +279,10 @@
     "herkunft": "von Hand"
   },
   "spiel/eigene/huette_bretter_b.png": {
+    "rahmen": [32, 46, 48, 72],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/flut/by9HuetteKrebs.png": {
     "rahmen": [32, 46, 48, 72],
     "herkunft": "von Hand"
   },
@@ -559,6 +567,10 @@
     "herkunft": "gemessen"
   },
   "spiel/eigene/laden_schuhe.png": {
+    "rahmen": [10, 86, 41, 121],
+    "herkunft": "gemessen"
+  },
+  "spiel/eigene/flut/ca8Laden8.png": {
     "rahmen": [10, 86, 41, 121],
     "herkunft": "gemessen"
   },
@@ -867,6 +879,10 @@
     "herkunft": "von Hand"
   },
   "spiel/serene/serene_59.png": {
+    "rahmen": [31, 31, 49, 47],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/flut/pd6HausGruen.png": {
     "rahmen": [31, 31, 49, 47],
     "herkunft": "von Hand"
   },

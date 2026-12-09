@@ -70,7 +70,7 @@ VAR ablauf = "szene"
 
 === ankunft_zu_fuss ===
 {ankunftRivertonGesehen:
-    Der Feldweg endet am Bahnhof von Riverton. #sprecher:erzaehler #schwenk:bahnhof
+    Der Feldweg endet am Bahnhof von Riverton. {wetter == "schnee":Es schneit.|Es nieselt, wie fast immer hier.} #sprecher:erzaehler #schwenk:bahnhof
     -> END
 }
 Der Feldweg neben den Gleisen endet an einem Bahnhof aus rotem Backstein. Es beginnt zu regnen. #sprecher:erzaehler #schwenk:bahnhof

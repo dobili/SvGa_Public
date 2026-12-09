@@ -415,7 +415,8 @@ Ten moves. No fidgeting. #sprecher:rosa #stimmung:laechelt
 
 === rosa_duell ===
 ~ beginnePartie("cedarCreek.rosaDuell")
-Rosa flips open the magnetic board and sets up the pieces. #sprecher:erzaehler
+// textgegenstand (9.12.2026, handlung_ort): kein Tisch auf der Karte; die Partie zeigt das Brett.
+Rosa flips open the magnetic board on her knees. The pieces click into their squares. #sprecher:erzaehler
 -> END
 
 === rosa_nach_sieg ===

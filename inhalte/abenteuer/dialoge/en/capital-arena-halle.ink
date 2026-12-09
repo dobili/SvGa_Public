@@ -281,8 +281,10 @@ Down by the stands Slick waves with both arms. Tamsin covers his mouth from behi
 Drink. My father says water between two rounds is worth twelve Elo. #sprecher:victor #stimmung:laechelt
 He measured it. Unfortunately it's true. #sprecher:victor #stimmung:lacht
 * [Drink]
-- {rivale} looks over at table one. A sign is already standing there: Sinclair. #sprecher:erzaehler
-Play well against her. Really well. #sprecher:victor #stimmung:nachdenklich
+// S3 (9.12.2026): Die Tischkarte steht 10 Felder entfernt (9,9); erst bei {rivale}, dann Schwenk dorthin.
+- {rivale} looks over at table one. #sprecher:erzaehler
+A sign is already standing there: Sinclair. #sprecher:erzaehler #schwenk:9,9
+Play well against her. Really well. #sprecher:victor #stimmung:nachdenklich #schwenk:held
 She deserves to have someone play well against her today. #sprecher:victor #stimmung:nachdenklich
 {rivale} leaves before you can ask what that meant. #sprecher:erzaehler
 Ambrose stands at the barrier, watching the arbiters set the clocks. #sprecher:erzaehler #geist:ambrose #gehe:victor>16,4>nebenbei

@@ -435,7 +435,7 @@ Vor dem Fenster des Clubraums steht Carla und sieht hinein. Drinnen spielen zwei
 === carla_d ===
 // Nachspiel S5 (8.12.2026, Bündel B): Um 22 Uhr baute sie noch für Kinder auf, „die gleich kommen“.
 {tageszeit == "nacht": -> carla_d_spaet}
-Carla sitzt am Brett mit dem Radiergummi und baut eine Stellung für die Kinder aus der Sechsten auf, die gleich kommen. #sprecher:erzaehler
+Carla wartet auf die Kinder aus der Sechsten, das Brett mit dem Radiergummi unter dem Arm. #sprecher:erzaehler
 Wer greift an? Wer verteidigt? #sprecher:carla #stimmung:laechelt
 Erst zählen, dann schlagen. #sprecher:carla #stimmung:laechelt
 Sie sieht dich und zuckt die Schultern. #sprecher:erzaehler

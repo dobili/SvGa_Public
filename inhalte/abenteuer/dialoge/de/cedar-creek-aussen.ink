@@ -416,7 +416,8 @@ Zehn Züge. Nicht zappeln. #sprecher:rosa #stimmung:laechelt
 
 === rosa_duell ===
 ~ beginnePartie("cedarCreek.rosaDuell")
-Rosa klappt das Magnetbrett auf und stellt die Figuren auf. #sprecher:erzaehler
+// textgegenstand (9.12.2026, handlung_ort): kein Tisch auf der Karte; die Partie zeigt das Brett.
+Rosa klappt das Magnetbrett auf ihren Knien auf. Die Figuren klicken auf ihre Felder. #sprecher:erzaehler
 -> END
 
 === rosa_nach_sieg ===

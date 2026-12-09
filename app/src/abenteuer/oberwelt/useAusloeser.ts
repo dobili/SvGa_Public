@@ -27,7 +27,7 @@ import type { Ausloesertreffer } from "./szene";
 import type { Dialoge } from "./useDialogende";
 import { ausloeserFuer, figurZu, sprechblaseFuer } from "./weltdaten";
 import { wendeZu } from "./zuwendungsschicht";
-import { trittVonBesetztemFeld } from "./heldplatz";
+import { stelleVorsGesicht, trittVonBesetztemFeld } from "./heldplatz";
 
 /** Was die Oberwelt vom Hook sieht. */
 export interface Ausloeser {
@@ -163,10 +163,16 @@ export function useAusloeser(
     if (treffer.typ === "figur") {
       // Die Angesprochene dreht sich zum Helden (Wunsch des Autors, 22.11.2026).
       const zugang = szeneAus(k.spiel)?.fuehrungszugang();
-      // Nie auf ihrem Feld (heldplatz.ts, Spieltest Akt 2: Held auf Tamsin und Big Joe).
-      if (zugang) trittVonBesetztemFeld(zugang);
-      if (zugang) wendeZu(zugang, treffer.name);
-      sprichFigurAn(treffer.name, false);
+      // Vor ihr Gesicht, wenn es nah ist (heldplatz.ts, Herr Wolff 9.12.2026); sonst nie auf ihrem
+      // Feld (Spieltest Akt 2: Held auf Tamsin und Big Joe). Dann dreht sie sich zum Helden.
+      const name = treffer.name;
+      if (zugang) {
+        void stelleVorsGesicht(zugang, name).then((gegangen) => {
+          if (!gegangen) trittVonBesetztemFeld(zugang);
+          wendeZu(zugang, name);
+        });
+      }
+      sprichFigurAn(name, false);
       return;
     }
     oeffneAusloeser(treffer.name, false);

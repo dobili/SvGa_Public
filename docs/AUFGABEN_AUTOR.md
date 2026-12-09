@@ -1260,3 +1260,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Bank, trittst du vorher auf das freie Feld daneben; du überdeckst die beiden nicht mehr. Herr
       Wolff dreht sich beim Ansprechen zu dir; stehst du über ihm, siehst du seinen Rücken, weil er
       nach oben zu dir schaut. **Antwort:** „N3109 ok“ oder wo du noch auf einer Bank stehst.
+- [ ] N3110. **Du stellst dich vor das Gesicht der Figur:** Schon umgesetzt in 0.3.176, Widerspruch
+      genügt. Drückst du den Aktionsknopf neben oder über einer Figur, gehst du vorher kurz vor ihr
+      Gesicht (bei Stehenden unter sie, bei Sitzenden oder hinter einem Tresen in ihre
+      Blickrichtung), höchstens vier Schritte. Dann siehst du sie im Gespräch von vorn, nicht ihren
+      Hinterkopf (Herr Wolff). Ist das Feld besetzt oder zu weit, bleibst du stehen. **Antwort:**
+      „N3110 ok“ oder wo es stört.

@@ -1,6 +1,7 @@
 /**
  * Zuwendung (Wunsch des Autors, 22.11.2026; oberwelt/zuwendung.ts): Spricht der Held Mama im
- * Wohnzimmer von links an, dreht sie sich nach links zu ihm. Nach dem Gespräch dreht sie sich mit
+ * Wohnzimmer von links an, geht er erst vor ihr Gesicht (gesichtsfeld.ts, 9.12.2026) und sie dreht
+ * sich nach unten zu ihm. Nach dem Gespräch dreht sie sich mit
  * etwa einer Sekunde Verzug in ihre alte Richtung zurück. Die Szene meldet beides für die Tests
  * am Attribut `data-zuwendung` der Spielfläche.
  */
@@ -16,13 +17,13 @@ const STAND = {
 /** Höchstens so viele Klicks bis zum Ende des Gesprächs (Mamas Gespräch ist lang und wächst mit dem Spiel). */
 const HOECHSTENS = 120;
 
-test("Mama dreht sich zum Helden und danach zurück", async ({ page }) => {
+test("Der Held tritt vor Mama, sie dreht sich zu ihm und danach zurück", async ({ page }) => {
   await starteMitStand(page, STAND);
   const flaeche = page.locator(".abenteuer-welt canvas");
   const aktion = page.getByTestId("abenteuer-aktion");
   await expect(aktion).toBeVisible({ timeout: 30000 });
   await aktion.click();
-  await expect(flaeche).toHaveAttribute("data-zuwendung", "mutter=links");
+  await expect(flaeche).toHaveAttribute("data-zuwendung", "mutter=unten", { timeout: 5000 });
   const dialog = page.getByTestId("abenteuer-dialog");
   // Erst warten, bis das Gespräch offen ist: Sonst endet die Schleife sofort, und der Dialog geht
   // danach auf (Wettlauf, der Test wackelte so unter Last).

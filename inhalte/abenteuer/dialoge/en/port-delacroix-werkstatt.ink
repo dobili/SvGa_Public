@@ -240,7 +240,7 @@ At the rock arch I told you what is more beautiful. Here I see that it's true. #
 }
 
 === werkbank_flashback ===
-Above the door hangs a sign, newer than the others, the lettering old: “Whitlock-Duval. Facteurs de pianos depuis 1826.” #sprecher:erzaehler
+On the wall hangs a sign, newer than the others, the lettering old: “Whitlock-Duval. Facteurs de pianos depuis 1826.” #sprecher:erzaehler
 Freshly planed wood. Glue, warm. #sprecher:erzaehler
 Something resinous. A smell you know without knowing it. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) spricht Ambrose nicht mehr; die Werkstatt erinnert sich allein.

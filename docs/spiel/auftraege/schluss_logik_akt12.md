@@ -204,6 +204,12 @@ Erledigt:
   Rücken. Das Spielprotokoll las nur die Blickrichtung beim Aufstellen; jetzt schreibt es die
   Zuwendung (zuwendungsschicht.ts ZUGEWANDT, protokollhaken.ts). Die Ansprechprobe meldet die
   Zuwendung je Figur.
+- **Vor das Gesicht der Figur (Empfehlung, gleich umgesetzt 9.12.2026):** Vor dem Ansprechen stellt
+  sich der Held auf das Feld vor dem Gesicht der Figur (Stehende: unten; Sitzende und hinter einem
+  Tresen: ihre Blickrichtung), wenn es frei, nicht belegt, keine Sitzfläche und höchstens vier
+  Schritte entfernt ist (gesichtsfeld.ts mit Test, heldplatz.ts stelleVorsGesicht). Vier statt der
+  genannten „etwa 2“: Sonst käme er von über einer Figur nicht herum (Fall Wolff). Ansprechprobe:
+  Wolff dreht sich jetzt nach unten zum Helden.
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 

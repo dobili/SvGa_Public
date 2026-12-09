@@ -281,8 +281,10 @@ Vorn an der Tribüne winkt Slick mit beiden Armen. Tamsin hält ihm von hinten d
 Trink. Mein Vater sagt, Wasser zwischen zwei Runden bringt zwölf Elo. #sprecher:victor #stimmung:laechelt
 Er hat es nachgemessen. Leider stimmt es. #sprecher:victor #stimmung:lacht
 * [Trinken]
-- {rivale} sieht zu Tisch eins. Dort steht schon ein Schild: Sinclair. #sprecher:erzaehler
-Spiel gut gegen sie. Richtig gut. #sprecher:victor #stimmung:nachdenklich
+// S3 (9.12.2026): Die Tischkarte steht 10 Felder entfernt (9,9); erst bei {rivale}, dann Schwenk dorthin.
+- {rivale} sieht zu Tisch eins. #sprecher:erzaehler
+Dort steht schon ein Schild: Sinclair. #sprecher:erzaehler #schwenk:9,9
+Spiel gut gegen sie. Richtig gut. #sprecher:victor #stimmung:nachdenklich #schwenk:held
 Sie hat es verdient, dass heute jemand gut gegen sie spielt. #sprecher:victor #stimmung:nachdenklich
 {rv_Er} geht, bevor du fragen kannst, was {rv_er} meint. #sprecher:erzaehler
 Ambrose steht an der Bande und sieht zu, wie die Schiedsrichter die Uhren stellen. #sprecher:erzaehler #geist:ambrose #gehe:victor>16,4>nebenbei

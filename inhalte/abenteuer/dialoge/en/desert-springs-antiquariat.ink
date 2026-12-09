@@ -186,7 +186,7 @@ Play a game. The two of you. Then I'll see who you are. #sprecher:okoro #stimmun
 A rematch. I've owed you one since the final. #sprecher:victor #stimmung:laechelt
 * [“Set them up.”]
     ~ beginnePartie("desertSprings.revanche")
-    {rivale} sets up the pieces, as straight as the handwriting on the card. #sprecher:erzaehler
+    {rivale} sits down opposite you, as straight as the handwriting on the card. #sprecher:erzaehler
     -> END
 * [“In a moment.”]
     I'll wait. I've had plenty of practice at that by now. #sprecher:victor #stimmung:laechelt

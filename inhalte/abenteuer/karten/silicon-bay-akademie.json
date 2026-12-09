@@ -1561,7 +1561,7 @@
      "id": 8,
      "name": "lin",
      "type": "figur",
-     "x": 320,
+     "x": 336,
      "y": 256,
      "width": 16,
      "height": 16,
@@ -1569,7 +1569,7 @@
      "visible": true,
      "properties": [
       {
-       "name": "sitzt",
+       "name": "blick",
        "type": "string",
        "value": "oben"
       }

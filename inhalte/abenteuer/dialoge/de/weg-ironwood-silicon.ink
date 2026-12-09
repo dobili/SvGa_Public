@@ -212,13 +212,16 @@ Du steckst ihn ein. Du hast dir angewöhnt, Dinge einzustecken. #sprecher:erzaeh
 // Übergang ins Gespräch mit ihr (orte.json, `wenn` am Übergang mit derselben Bedingung).
 {einladungGesehen and not testteamBrueckeDurch and not ankunftSiliconBayGesehen: -> testteam_bruecke}
 {glasbrueckeGesehen:
-    Glas unter den Schuhen. Zwölf Meter tiefer die Autobahn, ein Fluss aus weißen und roten Lichtern. #sprecher:erzaehler #stelle:held>92,19
+    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1 und 2): 92,19 lag im Baum neben der Rampe (ntKahlCity1 auf 91,18), der Held blieb am Ostrand; 72,11 ist mitten auf dem Glasdeck über der Autobahn.
+    Glas unter den Schuhen. Zwölf Meter tiefer die Autobahn, ein Fluss aus weißen und roten Lichtern. #sprecher:erzaehler #stelle:held>72,11
     -> END
 }
 ~ glasbrueckeGesehen = true
-Die Brücke ist aus Glas. Der Boden, das Geländer, alles. #sprecher:erzaehler #stelle:held>92,19
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1 und 2): Feld 72,11 auf dem Glasdeck (vorher 92,19 im Baum, der Held blieb am Ostrand).
+Die Brücke ist aus Glas. Der Boden, das Geländer, alles. #sprecher:erzaehler #stelle:held>72,11
 Zwölf Meter tiefer fließen die Lichter der Autobahn. #sprecher:erzaehler
-Juno geht auf Zehenspitzen und hält sich an dir fest. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 3): Juno folgt als Begleiterin ein Feld neben dem Helden, sie hält sich nicht fest.
+Juno geht dicht neben dir, auf Zehenspitzen. #sprecher:erzaehler
 Woher weißt du, dass das trägt? #sprecher:juno #stimmung:ueberrascht
 * [„Das trägt.“]
 * [„Ich weiß es nicht.“]

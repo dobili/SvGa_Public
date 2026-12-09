@@ -54,7 +54,8 @@ VAR coachCrossroadsGetroffen = false
 ~ ankunftCrossroadsGesehen = true
 Four roads come from four directions and meet in the middle of nowhere. #sprecher:erzaehler #musik:crossroads #geraeusch:crossroads_stimmen #licht:abend #uhr:abend #schwenk:cr7WegweiserStaedte
 On the corner, a rest stop: a silver diner car, long and low. “Darlene's. All Roads. All Games.” #sprecher:erzaehler #bild:schild_darlene #schwenk:wds6Speisewagen
-The parking lot is full. A gray company bus with rust spots: “Ironwood Steelworks. Shift B.” #sprecher:erzaehler #bild:aus #schwenk:cr12WerksbusRost
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 24): im Bild der Werksbus, aber kein voller Parkplatz.
+In the parking lot stands a gray company bus with rust spots: “Ironwood Steelworks. Shift B.” #sprecher:erzaehler #bild:aus #schwenk:cr12WerksbusRost
 All roads lead to the Capital Arena. And they all stop here for a break. #sprecher:mutter #stimmung:laechelt #schwenk:held
 // Nachtauftrag 19.11.2026 (Spieler-Durchlauf): Kein Dialog nannte das Camp; Darlene schickt später
 // über die Minenstraße direkt nach Ghost Town. Juno nennt Pinewood Camp und den Weg dorthin.

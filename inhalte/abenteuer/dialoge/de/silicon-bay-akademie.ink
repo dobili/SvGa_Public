@@ -73,7 +73,8 @@ VAR amplatz = true
 
 === lin ===
 {not amplatz: -> lin_unterwegs}
-{linGetroffen:{~Auf den Bildschirmbrettern laufen stumme Partien.|Dr. Lin räumt ein einziges Holzbrett auf ihrem Schreibtisch gerade.|Irgendwo summt ein Lüfter, sonst ist es still.}|Die Glastür der Akademie gleitet zur Seite.} #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 12): beim Ansprechen von Dr. Lin steht der Held längst im Foyer, keine Tür im Bild.
+{linGetroffen:{~Auf den Bildschirmbrettern laufen stumme Partien.|Dr. Lin räumt ein einziges Holzbrett auf ihrem Schreibtisch gerade.|Irgendwo summt ein Lüfter, sonst ist es still.}|In der Akademie ist es hell und kühl, irgendwo summt ein Lüfter.} #sprecher:erzaehler
 {
 - not linGetroffen: -> lin_erstes_treffen
 - nadelSiliconBay > clubkampfSiliconBayNadel: -> lin_nach_sieg
@@ -87,9 +88,12 @@ VAR amplatz = true
 
 === lin_erstes_treffen ===
 ~ linGetroffen = true
-Ein heller Saal. Dreißig Plätze in langen Tischreihen, in jeden Tisch ist ein leuchtendes Brett eingelassen. #sprecher:erzaehler
-Es riecht nach nichts. #sprecher:erzaehler
-Die Frau, die auf dich zukommt, sieht dir als Erste in dieser Stadt in die Augen. Auf ihrem Kittel: „Dr. E. Lin“. #sprecher:erzaehler #gehe:lin>held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 13): der Saal hinter der Glaswand hat vier Tische mit je zwei Bildschirmen; Schwenk auf den Bildschirm an der Nordwand, damit der Saal im Bild ist.
+Hinter der Glaswand ein heller Saal. Weiße Tische in zwei Reihen, auf jedem leuchten Bildschirme mit Schachbrettern. #sprecher:erzaehler #schwenk:sb5BildschirmC
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 13): nach dem Blick in den Saal zurück zum Helden.
+Es riecht nach nichts. #sprecher:erzaehler #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Dr. Lin steht jetzt an ihrem Schreibtisch (Szene und Tagesablauf) und wendet sich dem Helden zu, statt auf ihn zuzukommen.
+Die Frau am Schreibtisch dreht sich zu dir um. Sie sieht dir als Erste in dieser Stadt in die Augen. Auf ihrem Kittel: „Dr. E. Lin“. #sprecher:erzaehler #gehe:lin>held
 Du bist das Kind mit den vier Nadeln. {rivale} hat von dir erzählt. #sprecher:lin #stimmung:froh
 {rv_Er} erzählt sonst von niemandem. #sprecher:lin #stimmung:froh
 * [„Vier. Fünf bald.“]
@@ -173,7 +177,8 @@ Gut gespielt bis zum Mittelspiel. Danach kannte ich die Stellung aus der Theorie
     Die Nadel gehört dir. #sprecher:lin #stimmung:laechelt
     -> lin_tisch_aus
 }
-Dr. Lin sitzt lange still. Dann nimmt sie die Nadel aus der Kitteltasche: klares Glas in einem {nadelSiliconBay >= 3:goldenen|{nadelSiliconBay == 2:silbernen|bronzenen}} Rand, darin ein einzelner Bauer. Sie steckt sie dir an. #sprecher:erzaehler #klang:fanfare.gedaempft
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 19): Dr. Lin steht und kommt zum Anstecken neben den Helden.
+Dr. Lin steht lange still. Dann nimmt sie die Nadel aus der Kitteltasche: klares Glas in einem {nadelSiliconBay >= 3:goldenen|{nadelSiliconBay == 2:silbernen|bronzenen}} Rand, darin ein einzelner Bauer. Sie steckt sie dir an. #sprecher:erzaehler #klang:fanfare.gedaempft #gehe:lin>held
 Ich habe Sie nichts gelehrt. Sie mich. #sprecher:lin #stimmung:laechelt
 Sie sagt „Sie“. Zu dir. #sprecher:erzaehler
 Einmal. #sprecher:erzaehler
@@ -181,9 +186,11 @@ Einmal. #sprecher:erzaehler
 
 // Kapitel 33: Die Tische zeigen den Fehler, nicht die Angst. Danach wirkliche Stille (S48).
 === lin_tisch_aus ===
-Weißt du, was die Tische nicht zeigen? Wo der Fehler war, ja. #sprecher:lin #stimmung:nachdenklich
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): Lins Schreibtisch hat ein Holzbrett, die Bildschirmtische stehen im Saal.
+Weißt du, was die Bildschirme nicht zeigen? Wo der Fehler war, ja. #sprecher:lin #stimmung:nachdenklich
 Nicht, warum man Angst hatte. #sprecher:lin #stimmung:nachdenklich
-Sie schaltet den Tisch aus. Darunter nur schwarzes Glas, in dem ihr euch beide spiegelt. #sprecher:erzaehler #klang:abschaltton #musik:aus #geraeusch:aus #pause:4
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): an Lins Schreibtisch gibt es keinen Bildschirmtisch; sie schaltet den Saal ab, das hört man.
+Sie greift unter den Schreibtisch und drückt einen Schalter. Das Summen im ganzen Haus hört auf. #sprecher:erzaehler #klang:abschaltton #musik:aus #geraeusch:aus #pause:4
 Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #stimmung:ernst
 * [Schweigen]
 - {ohrempfaengerGefunden:Du hast es versprochen. Aber sie hat deinen Blick gesehen. Und sie ist eine Lehrerin.|Sie sieht dich an, als warte sie auf etwas. Du weißt nicht, worauf.} #sprecher:erzaehler
@@ -204,7 +211,8 @@ Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #
 
 === theo ===
 {not amplatz: -> theo_unterwegs}
-{theoGetroffen:{~Theo tippt auf einer Tabelle mit Zahlen.|Auf Theos Bildschirm wandern Kurven nach oben.|Theo murmelt Prozente vor sich hin.}|Ein Junge in deinem Alter sitzt vor zwei Bildschirmen.} #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15 und 16): an Theos Platz steht ein Bildschirm; Theo sitzt mit dem Rücken zum Helden.
+{theoGetroffen:{~Theo tippt auf einer Tabelle mit Zahlen.|Auf Theos Bildschirm wandern Kurven nach oben.|Theo murmelt Prozente vor sich hin.}|Ein Junge in deinem Alter sitzt vor einem Bildschirm.} #sprecher:erzaehler
 {
 - not theoGetroffen: -> theo_erstes_treffen
 - siliconBayAuswertungBestanden and not serverraumOffen: -> theo_serverraum
@@ -229,12 +237,14 @@ Das hat nicht jeder. #sprecher:theo #stimmung:nachdenklich
 
 === theo_erstes_treffen ===
 ~ theoGetroffen = true
-Über den zweiten Bildschirm laufen Zahlen. Jetzt dreht er sich um. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15 und 16): ein Bildschirm; Theo sitzt und dreht sich nicht um (Sitzende wenden sich nicht zu).
+Über den Bildschirm laufen Zahlen. Er spricht, ohne sich umzudrehen. #sprecher:erzaehler
 Spiel eine. Gegen Stufe sechs. #sprecher:theo #stimmung:nachdenklich
 Ich will deine Kurve sehen. #sprecher:theo #stimmung:nachdenklich
 Er heißt Theo. Er meint es nicht unhöflich. #sprecher:erzaehler
 // Spieltest Akt 3 (8.12.2026, Bündel D): Ohne diese Zeile nannte Theo ein Ergebnis ohne Partie.
-Du spielst eine schnelle Partie auf seinem zweiten Bildschirm. Bei jedem deiner Züge zuckt auf dem ersten eine Linie. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15): Theo hat einen Bildschirm.
+Du spielst eine schnelle Partie auf seinem Bildschirm. Bei jedem deiner Züge zuckt am Rand eine Linie. #sprecher:erzaehler
 Einundsiebzig Prozent. Genauigkeit. #sprecher:theo #stimmung:nachdenklich
 Das ist … menschlich. #sprecher:theo #stimmung:nachdenklich
 * [„Ist das gut?“]
@@ -252,11 +262,13 @@ Er hält dir ein Tablet hin. Weiß, dünn, mit dem Zeichen des Konzerns. #sprech
 Geschenkt. Da ist ZERO drauf, die volle Fassung. #sprecher:theo #stimmung:laechelt
 Damit trainierst du in einer Woche mehr als in einem Jahr. #sprecher:theo #stimmung:laechelt
 * [„Was ist ZERO?“]
-- Theo sieht dich an, als hättest du gefragt, was Wasser ist. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 16): Theo sitzt mit dem Rücken zum Helden und sieht ihn nicht an.
+- Theo hört kurz auf zu tippen, als hättest du gefragt, was Wasser ist. #sprecher:erzaehler
 Die Maschine. Die, die nie verliert. #sprecher:theo #stimmung:nachdenklich
 Weiß und Schwarz bauen sich auf, und es spielt gegen sich selbst. Die Züge fallen wie Regen. #sprecher:erzaehler #musik:zero
 Zwölf Sekunden, vielleicht dreizehn, und der schwarze König liegt um. #sprecher:erzaehler
-Ambrose steht über das Tablet gebeugt. So hast du ihn noch nie stehen sehen. #sprecher:erzaehler #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 17): der Geist hat kein Bild zum Beugen; er steht hinter dem Helden.
+Ambrose steht dicht hinter dir und starrt auf das Tablet. So hast du ihn noch nie stehen sehen. #sprecher:erzaehler #geist:ambrose
 Noch einmal. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 * [Noch einmal tippen]
 - Eine andere Partie. Ein Opfer in der Mitte, ein Turm, der stehen bleibt, und alles fällt ineinander wie ein Uhrwerk. #sprecher:erzaehler
@@ -306,7 +318,8 @@ Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja al
 
 === nova_erstes_treffen ===
 ~ novaGetroffen = true
-{angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Ein paar Schritte vom Ringlicht entfernt sitzt Nova Sinclair, mit dem Rücken zu dir. An der Wand das Ringlicht und eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): wer Nova anspricht, steht neben ihr in der Stuhlreihe, nicht hinter ihr.
+{angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Ein paar Schritte vom Ringlicht entfernt sitzt Nova Sinclair, über ihren Bildschirm gebeugt. An der Wand das Ringlicht und eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
 {angesprochen:Sie bleibt vor dir stehen und lächelt.|Als sie merkt, dass du sie ansiehst, lächelt sie.} Das Lächeln vom Podium in Riverton. #sprecher:erzaehler
 Es geht an und wieder aus. #sprecher:erzaehler #pause
 -> END

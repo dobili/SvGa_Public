@@ -29,14 +29,15 @@ GEPRUEFT: dict[str, str] = {
         "Handschlag über Tisch eins: Held 7,10, Nova sitzt 10,10; der Abstand ist die Tischbreite."
     ),
     "naehe:kade:capital-arena-halle.halbfinale_vorher@capitalArena.halle": (
-        "Handschlag über Tisch fünf: Held 15,16, Kade sitzt 12,16; der Abstand ist die Tischbreite."
+        "Handschlag über Tisch zwei: Held 15,16, Kade sitzt 12,16; der Abstand ist die Tischbreite."
     ),
-    "ausser_sicht_quer:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
-        "Wie ausser_sicht: Nova sieht über die ganze Halle, die Kamera bleibt beim Helden"
+    "ausser_sicht:lily:maple-falls-dachboden.epilog_lily@mapleFalls.dachboden": (
+        "epilog_lily läuft nur nach epilog_oben, das {held} an den Tisch stellt (#gehe:held>8,7); Lily "
+        "steht dann bei 10,6, zwei Felder weiter. Die Prüfung setzt den Helden an den Eingang (Spieltest "
+        "9.12.2026, streng-0175-akt4 Nr. 64 und 65)."
     ),
-    "ausser_sicht:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
-        "Nova sieht „über die ganze Halle hinweg“; der Blick geht von ihr zum Helden, die Kamera bleibt "
-        "bewusst bei ihm (schwenkstellen_geprueft, EINZELN)"
+    "ausser_sicht_quer:lily:maple-falls-dachboden.epilog_lily@mapleFalls.dachboden": (
+        "Wie ausser_sicht: {held} steht nach epilog_oben am Tisch (8,7), Lily bei 10,6."
     ),
     "naehe:slick:riverton-pavillon.slick_nach_sieg@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht_quer:slick:riverton-pavillon.slick_erstes_treffen@riverton.pavillon": NACH_PARTIE_MONTAG,

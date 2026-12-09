@@ -111,7 +111,8 @@ VAR amplatz = true
 ~ abeGetroffen = true
 ~ varianteKoenigDerHuegelGelernt = true
 // Roman Kapitel 60: König der Hügel; Ambrose: „Wie wir alle.“ Es klingt nicht traurig.
-In front of the lighthouse, white with a red band, {abeVorgestellt:Abe|a man} is mending a net. #sprecher:erzaehler #musik:leuchtturm
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): Abe hält im Bild ein Fernrohr, das Netz hängt am Gestell, der Turm ist rot mit weißem Band.
+In front of the lighthouse, red with a white band, {abeVorgestellt:Abe|a man} stands beside a net hung out to dry and looks through a spyglass at the water. #sprecher:erzaehler #musik:leuchtturm
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren. I look after the tower, and the tower looks after the ships. #sprecher:abe #stimmung:laechelt
@@ -128,7 +129,8 @@ The captains played it here while they waited for better weather. The king has t
 // König der Hügel wirklich spielen (Auftrag des Hauptchats, 26.11.2026; vorher nur erzählt).
 === abe_angebot ===
 + [Play a game]
-    Abe puts the net aside and sets a board on the crate. #sprecher:erzaehler
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): Das Brett liegt im Bild schon auf der Kiste.
+    Abe folds up the spyglass and straightens the board on the crate. #sprecher:erzaehler
     ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
     -> END
 + [“Another time.”]

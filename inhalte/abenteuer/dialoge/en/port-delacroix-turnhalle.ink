@@ -87,15 +87,18 @@ VAR amplatz = true
 === vorwurf ===
 ~ tiefpunktGesehen = true
 The tournament is in the school gym. Folding tables stand under the basketball hoop; the boards don't match. #sprecher:erzaehler
-When a stranger comes in, it gets quieter for a moment. You're a stranger here, with five pins, one of them glass. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 36): der Held ist schon durch die Tür herein und steht beim Schiedsrichtertisch.
+When you came in, it got quieter for a moment. You're a stranger here, with five pins, one of them glass. #sprecher:erzaehler
 The glass one, where did you get that? #sprecher:remy #stimmung:bitter #gehe:remy>held
 From Silicon Bay, right? They were here, after the storm. #sprecher:remy #stimmung:bitter
 With a truck. We thought they were bringing blankets. #sprecher:remy #stimmung:bitter
 They brought screens, forty of them. So the kids would have something to do. #sprecher:remy #stimmung:bitter
-He nudges his trumpet case with his foot. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 41): kein Trompetenkasten im Bild, Remy hält die Trompete.
+He lifts his trumpet a little, as if to prove something. #sprecher:erzaehler
 Here, people help with their hands. #sprecher:remy #stimmung:bitter
 * [Go to the first board]
-- You win the first round, the second ends in a draw. In the third, Remy sits across from you. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 38): die Runden sind erzählt; Sitzen am Brett gibt es im Bild nicht.
+- You win the first round, the second ends in a draw. In the third, you play Remy. #sprecher:erzaehler
 He builds a wall of pawns. After thirty-five moves you stand much worse. #sprecher:erzaehler #musik:remy.mauer
 You count. It doesn't help. #sprecher:erzaehler
 Nothing is hanging, there's only this wall, and it's coming closer. #sprecher:erzaehler
@@ -114,7 +117,8 @@ Your king seems to be safe. Moving it makes no sense to you. #sprecher:erzaehler
 Since the attic you haven't played a single move you didn't understand. You play it. #sprecher:erzaehler
 Six moves later your king is no longer on the line everything is aiming at. Your rook breaks through Remy's wall. #sprecher:erzaehler
 He loses in twelve moves. He understands it in three. #sprecher:erzaehler
-He stands up. The chair falls over. #sprecher:erzaehler #klang:stuhl_faellt #musik:aus #geraeusch:aus #pause:3
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 39): Remy steht schon, kein Stuhl fällt.
+Remy turns red. His voice is too loud for the gym. #sprecher:erzaehler #musik:aus #geraeusch:aus #pause:3
 That's impossible. Nobody finds that move. #sprecher:remy #stimmung:wuetend
 King to the corner, for no reason. #sprecher:remy #stimmung:wuetend
 You bent down. You whispered into your backpack. #sprecher:remy #stimmung:bitter
@@ -124,7 +128,8 @@ What's in there? #sprecher:remy #stimmung:bitter
 
 === vorwurf_brett ===
 // Spieltest Akt 3 (Bündel C): Mama ist im Notzelt (Anwesenheit 28.11.2026), nicht am Rand der Halle.
-The whole gym is looking at you. Nobody says a word. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 40): nur wenige Leute in der Halle.
+Everyone in the gym is looking at you. Nobody says a word. #sprecher:erzaehler
 You pull out the board. Old wood, dark corners. #sprecher:erzaehler
 * [“It's just a board.”]
 - Then I'll talk to mine too. #sprecher:remy #stimmung:bitter
@@ -148,7 +153,8 @@ You take the board in both hands. It's as heavy as on the first day. #sprecher:e
 He doesn't answer. He nods, just once, like someone accepting a verdict. #sprecher:erzaehler #musik:ambrose.ende
 At the arbiter's table stands a woman with white hair. You lay the board down in front of her. #sprecher:erzaehler #gehe:held>odile
 * [“I resign the game. The one against him.”]
-- The woman looks at the board, not at you. She waits. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 42): Miss Odile sieht zum Helden.
+- The woman glances at the board, then back at you. She waits. #sprecher:erzaehler
 * [“Write down zero. The board stays here as long as I'm playing.”]
 - She looks at you for a long time. She has very calm hands. #sprecher:erzaehler
 The water took the house, not the music. Sit down, child. #sprecher:odile #stimmung:laechelt
@@ -163,11 +169,13 @@ You go out into the rain. #sprecher:erzaehler
 ~ vorwurfStufenGesehen = true
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
-Evening has come. Mom comes over from the relief tent in her smock and stops close beside you. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Mama kommt jetzt wirklich vom Zelt (mamaStufen startet neben pd6Zelt); kein Kittel im Bild.
+Evening has come. Mom comes over from the relief tent and stops close beside you. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
 She smells of disinfectant and the sea. #sprecher:erzaehler
 They already told us in the tent. I know how that feels. When a whole hall is looking at you. #sprecher:mutter #stimmung:nachdenklich
 Almost. #sprecher:mutter #stimmung:laechelt #pause
-From the tent next to the ruin comes the trumpet. It only plays the slow part. #sprecher:erzaehler #schwenk:pd6Zelt
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt steht vor der Turnhalle, die Ruine ist 14 Felder entfernt.
+From the tent in front of the gym comes the trumpet. It only plays the slow part. #sprecher:erzaehler #schwenk:pd6Zelt
 -> END
 
 // ---------------------------------------------------------------- Miss Odile
@@ -203,7 +211,8 @@ The woman with the white hair is called Miss Odile. She's a music teacher and ha
 She lays your board in an empty violin case and closes the lid. #sprecher:erzaehler
 It's dry in there. Fetch it when you need it, not before. #sprecher:odile #stimmung:nachdenklich
 * [Nod]
-- She gives you a handcart. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 44): kein Handkarren im Bild; er steht draußen.
+- For the boards she lends you a handcart; it's standing outside the door. #sprecher:erzaehler
 We have eleven boards for forty children. Before the storm every family here had one; go and ask. #sprecher:odile #stimmung:nachdenklich
 {reiheRemyBestanden and reiheLouBestanden:You've got Remy and Lou behind you. If you want to play for the pin: I'm here.|And if you want to play for the pin: first Remy, then Lou, then me.} #sprecher:odile #stimmung:laechelt
 -> END
@@ -243,9 +252,11 @@ She sends the violin case along with you. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
-It's evening. One by one people drift into {musikhausOffen:the music house|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 47): abends sind wenige Leute in der Halle, niemand kommt herein.
+It's evening. A few people have come into {musikhausOffen:the music house|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
 You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler
-Miss Odile sits down across from you, in a dress with little treble clefs. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 48): Sitzen am Brett gibt es im Bild nicht; Miss Odile steht am Schiedsrichtertisch.
+Miss Odile steps up to the table across from you, in a dress with little treble clefs. #sprecher:erzaehler
 A plan is not a sprint. I mean to play slowly. #sprecher:odile #stimmung:laechelt
 You'll think nothing is happening. #sprecher:odile #stimmung:laechelt
 Something is happening the whole time. Listen to the pawns. #sprecher:odile #stimmung:laechelt
@@ -336,8 +347,9 @@ The train west leaves without a pin too. And the board here stays set up until y
 // Kapitel 39: Sie steht auf, und die ganze Halle steht mit ihr. Remy nickt einmal.
 === odile_hand ===
 ~ odileHandGegeben = true
-She stands up. She isn't tall. #sprecher:erzaehler
-But when she stands, the whole gym stands with her. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 49): Miss Odile stand die ganze Partie, niemand sitzt.
+She straightens up. She isn't tall. #sprecher:erzaehler
+But when she straightens up, the whole gym goes quiet. #sprecher:erzaehler
 That was your game. Everyone here saw it. #sprecher:odile #stimmung:laechelt
 Nobody claps. But faces that wouldn't look at you after the tournament are looking at you. #sprecher:erzaehler
 Remy stands between the tables, the trumpet under his arm. He says nothing. #sprecher:erzaehler #schwenk:remy
@@ -518,7 +530,8 @@ A hand-painted poster on the wall: “We keep playing. Every evening, as long as
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Remy, sonst wie bisher.
 === remy_reihe_danach ===
 {not reiheRemyBestanden: -> remy}
-Remy puts the trumpet down. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): Remy hält die Trompete danach weiter.
+Remy tucks the trumpet under his arm. #sprecher:erzaehler
 You understand pawns. Without whispering – good. #sprecher:remy #stimmung:nachdenklich
 Lou has puzzles too. With plans. #sprecher:remy #stimmung:neutral
 Listen to her, she talks fast. #sprecher:remy #stimmung:neutral

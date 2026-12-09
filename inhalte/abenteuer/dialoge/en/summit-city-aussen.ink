@@ -7,7 +7,7 @@
 // Variante Drache: spiel/varianten/maerchenfiguren.ts, ein Drache je Seite, eingesetzt wie im
 // S-Chess; Partie gegen die Bergführerin Sol, Begegnung summitCity.drachenfest).
 // Einstiege wie in orte.json: ankunft_zu_fuss, sol, sol_fest, weg_desert, weg_hochebene, seilbahn,
-// drachenfest, weg_crossroads.
+// drachenfest, weg_crossroads, victor_ankunft.
 // Ab dem Festabend (ward_bleib) sitzt Sol als solFest am Drachentisch neben dem Brunnen statt auf
 // dem Gipfelfelsen, bis du beim Fest warst und danach mit Ward sprichst (drachenfestVorbei setzt
 // summit-city-huette.ink; Sichtprüfung 28.11.2026: „Am Nachbartisch sitzt Sol“ stand 26 Felder vom
@@ -72,23 +72,34 @@ VAR spruchkarteErklaert = false
 
 === ankunft_summit ===
 ~ ankunftSummitGesehen = true
-Summit City lies so high you see the clouds from above. Wooden houses, a cable car humming quietly. #sprecher:erzaehler #schwenk:sc7Talstation
-It's July, and there's snow on the peaks. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Keine Wolken, keine Gipfel, kein Schnee im Bild der Talstation.
+Summit City lies high up in the mountains. Wooden houses, a cable car humming quietly. #sprecher:erzaehler #schwenk:sc7Talstation
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Kein Schnee im Bild.
+It's July, and still the air is cool. #sprecher:erzaehler
 Something whistles between the houses, shrill and short. #sprecher:erzaehler #klang:murmeltier
 Marmots. They're warning each other. #sprecher:mutter #stimmung:laechelt
 * [“About what?”]
 - About us. #sprecher:mutter #stimmung:lacht
-At the cable car station a poster gleams: “State Youth Championship. Presented by Perfect Move.” Eight faces. #sprecher:erzaehler #schwenk:sc12PlakatGesichter
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 44): Das Plakat steht an der Ortseinfahrt, nicht an der Seilbahn.
+At the edge of town a poster gleams: “State Youth Championship. Presented by Perfect Move.” Eight faces. #sprecher:erzaehler #schwenk:sc12PlakatGesichter
 The second is Nova. The fourth is {rivale}. #sprecher:erzaehler
 The eighth is you. #sprecher:erzaehler
 That's from my photo! You've got ketchup on your chin! #sprecher:juno #stimmung:froh
-* [Look over at the hotel]
-- In front of the hotel stands {rivale}, all in white. A man in a gray suit leans down and says something into {rivale}'s ear. #sprecher:erzaehler
-{rivale} nods. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): Kein Hotel und kein Bote auf der Karte; Victor (victorAnkunft) steht jetzt an der Talstation und fährt hinauf.
+* [Look over at the cable car]
+- At the valley station stands {rivale}, all in white, phone to the ear. {rivale} listens and says nothing. #sprecher:erzaehler #schwenk:victorAnkunft
+{rivale} nods, puts the phone away and walks to the gondola. #sprecher:erzaehler #gehe:victorAnkunft>seilbahnTal
 * [“The coach who isn't a person.”]
-- That one is a person. But I think he's only the messenger. #sprecher:ambrose #stimmung:nachdenklich
-The grandmaster's hut is an hour above the town. Mom stays down here. #sprecher:erzaehler #schwenk:held
+- The one on the other end was a person. But I think he's only the messenger. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
+The grandmaster's hut is an hour above the town. Mom stays down here. #sprecher:erzaehler
 She beat me in nineteen moves. I don't want to run into her on the very first day. #sprecher:mutter #stimmung:nachdenklich
+-> END
+
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): {rivale} steht bei der Ankunft an der Talstation
+// (Figur victorAnkunft, orte.json) und fährt im Gespräch mit der Seilbahn hinauf. Ansprechen kann man
+// {rv_ihn} nur, wenn man vorher dort ist; dann telefoniert {rv_er}.
+=== victor_ankunft ===
+{rivale} is on the phone and has turned away from you. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Sol auf dem Gipfelfelsen (Szene 89)
@@ -319,7 +330,8 @@ Red rock towers, and falcons circling above them. #sprecher:erzaehler
     -> END
 }
 ~ abschiedSummitGesehen = true
-At the edge of town Mom shoulders her backpack. Juno is already a few steps ahead. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Juno steht direkt neben dem Helden (Begleiter gehen keine #gehe).
+At the edge of town Mom shoulders her backpack. Juno is already hopping from one foot to the other. #sprecher:erzaehler
 The page for the eighth pin is full. Now all that's left is the championship. #sprecher:juno #stimmung:froh
 It's still a few days to the Capital Arena. Past the geysers, then on to Crossroads. #sprecher:mutter #stimmung:nachdenklich
 Past Summit City the road levels out. Far ahead, the ground is steaming. #sprecher:erzaehler

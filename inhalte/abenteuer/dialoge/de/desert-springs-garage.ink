@@ -146,7 +146,8 @@ Karten? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Nur, wenn du willst. Dann kommentiere ich. #sprecher:ambrose #stimmung:nachdenklich
 Aber du entscheidest. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe gelernt, was geschieht, wenn es andersherum läuft. #sprecher:ambrose #stimmung:still
-Mira lehnt sich an den Tisch. Sie reicht gerade so über die Kante. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 33): Mira hockt am Reifenstapel, sechs Felder vom Clubtisch; auf dem Stapel liegt ein Brett.
+Mira zieht das Brett vom Reifenstapel auf die Knie und stellt schon auf. #sprecher:erzaehler
 - (wahl)
 Ich opfere früh. Meistens kannst du es nicht verhindern. #sprecher:mira #stimmung:laechelt
 + [„Ich will sehen, ob es stimmt.“]
@@ -267,12 +268,14 @@ Ambrose sagt nichts. Aber er sieht dich an, wie er dich noch nie angesehen hat. 
     -> mira_erinnerung_wahl
 }
 Abend in der Garage. Grillen, ein Radio aus dem Motel. #sprecher:erzaehler #geraeusch:garage #uhr:abend
-Mira hockt auf einem Reifenstapel, isst Kekse und tut, als höre sie nicht zu. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Mira hockt vor dem Reifenstapel, nicht darauf.
+Mira hockt vor einem Reifenstapel, isst Kekse und tut, als höre sie nicht zu. #sprecher:erzaehler
 Die Partie von 1858 habe ich niemandem gezeigt. Man hat nur das Ergebnis gedruckt. #sprecher:ambrose #stimmung:alt
 * [„Er hat geschrieben, es war Mut.“]
 - Er war höflich. #sprecher:ambrose #stimmung:nachdenklich
 * [„Er war nie höflich. Er war unerträglich.“]
-- Das sitzt. Auf dem Clubtisch, zwischen einer Zündkerze und einer Keksdose, liegt die Stellung. #sprecher:erzaehler #musik:ambrose.stolpert #erinnerung #bild:stellung1858
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Der Held stand am Reifenstapel, vier Felder vom Clubtisch; er geht an den Tisch.
+- Das sitzt. Auf dem Clubtisch, zwischen einer Zündkerze und einer Keksdose, liegt die Stellung. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858
 Weiß steht gut. Der Bauer, den man nehmen und nach Hause gehen konnte. #sprecher:erzaehler
 Und daneben die offene Linie. #sprecher:erzaehler
 Da. Dorthin der Turm. #sprecher:ambrose #stimmung:nachdenklich
@@ -307,7 +310,8 @@ Du siehst auf die Stellung nach dem Läuferzug. Bevor er fahrig wurde – du zä
     Gegen einen Läufer und einen fernen Turm. #sprecher:erzaehler
 }
 Das Opfer war richtig! #sprecher:mira #stimmung:ueberrascht #musik:mira
-Mira ist vom Reifenstapel gesprungen, den Mund voll Keks. Das Brett aus Licht sieht sie nicht, aber du hast die Stellung daneben mitgebaut. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): Mira hockt unverändert am selben Platz.
+Mira hat aufgehört zu kauen, den Mund voll Keks. Das Brett aus Licht sieht sie nicht, aber du hast die Stellung daneben mitgebaut. #sprecher:erzaehler
 Der Turm ist richtig da! Der Läufer geht zurück, na und? #sprecher:mira #stimmung:laechelt
 Dann kommt die Dame rüber, und der Bauer läuft, und er kann nicht mehr alles decken. #sprecher:mira #stimmung:laechelt
 Das gewinnt. Nicht gleich, aber das gewinnt. #sprecher:mira #stimmung:laechelt
@@ -316,7 +320,8 @@ Wer hat das gespielt? #sprecher:mira #stimmung:ueberrascht
 - Der hat aber danach gezögert. Das hier ist Quatsch. #sprecher:mira #stimmung:nachdenklich
 Das ist Angst. #sprecher:mira #stimmung:nachdenklich
 Er hat richtig geopfert und dann Angst gekriegt. Sag ihm das. #sprecher:mira #stimmung:nachdenklich
-Ambrose sitzt auf einem Ölkanister. Zum dritten Mal in seinem Tod. #sprecher:erzaehler #musik:aus #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): Ambrose steht mitten im Raum, kein Kanister in der Nähe; Sitzen per #stelle gibt es nicht.
+Ambrose steht ganz still, mitten in der Garage. #sprecher:erzaehler #musik:aus #geist:ambrose
 Es hat gestimmt. Es hat die ganze Zeit gestimmt. #sprecher:ambrose #stimmung:still
 Ich hätte das Match gewonnen. Wenn ich nach seinem Läuferzug einmal durchgeatmet und gezählt hätte. #sprecher:ambrose #stimmung:bitter
 Ich habe geglaubt, mein Fehler sei der Mut gewesen. Mein Fehler kam danach. #sprecher:ambrose #stimmung:nachdenklich
@@ -371,11 +376,14 @@ Wenn du nicht weißt, wie ein Matt nach einem Opfer aussieht, bist du in zwölf 
 
 === tomas_erstes_treffen ===
 ~ tomasGetroffen = true
-Ein aufgebocktes Auto, Werkzeug an der Wand, zwischen Ölfässern ein runder Clubtisch mit vier Stühlen. Unter dem Auto ragen Stiefel hervor. #sprecher:erzaehler #geraeusch:garage
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18, 19): Das Auto ist nicht aufgebockt, Tomás steht neben dem Auto, die Fässer stehen nicht um den Tisch.
+Ein altes Auto, eine Werkbank, Ölfässer und ein runder Clubtisch mit vier Stühlen. Neben dem Auto wischt sich jemand die Hände an einem Lappen ab. #sprecher:erzaehler #geraeusch:garage
 Mira redet erst, wenn es dunkel wird. Vorher nur mit dem Brett. #sprecher:tomas #stimmung:neutral
-Er rollt heraus, einen Schraubenschlüssel in der Hand. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): Tomás liegt nicht unter dem Auto.
+Er steckt den Lappen in die Tasche. #sprecher:erzaehler
 Ich bin Tomás. Der Bruder, der Club und die Aufsicht. #sprecher:tomas #stimmung:laechelt
-Auf dem Regal über der Werkbank glänzt ein Pokal. Aus einer Limonadendose, aufgeschnitten, gebogen, mit Draht. #sprecher:erzaehler #bild:dosenpokal
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): Der Pokal steht auf dem Werkzeugschrank an der Wand.
+Auf dem Werkzeugschrank an der Wand glänzt ein Pokal. Aus einer Limonadendose, aufgeschnitten, gebogen, mit Draht. #sprecher:erzaehler #bild:dosenpokal
 Den hat sie selbst gemacht. Mit sechs. #sprecher:tomas #stimmung:laechelt
 In der Zeitung war ein Typ aus Riverton mit einem ganzen Regal davon. #sprecher:tomas #stimmung:laechelt
 Sie hat gesagt: Wenn der das darf, darf sie das auch. #sprecher:tomas #stimmung:lacht
@@ -402,7 +410,8 @@ Du weißt, wem du es schickst. #sprecher:erzaehler
 
 === dot_vorher ===
 {angesprochen:Eine alte Dame mit Lockenwicklern legt einen halb geschriebenen Brief weg und kommt zu dir.|Eine alte Dame mit Lockenwicklern schreibt an einem Brief und sieht kurz auf.} #sprecher:erzaehler
-Schach gibt's in der Garage, Liebes. Aber erst, wenn Mira aus dem Canyon zurück ist. #sprecher:dot #stimmung:laechelt
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 21): Dot steht jetzt den ganzen Tag an ihrer Theke in der Garage (Tagesablauf).
+Schach gibt's hier in der Garage, Liebes. Aber erst, wenn Mira aus dem Canyon zurück ist. #sprecher:dot #stimmung:laechelt
 -> END
 === dot_warten ===
 {not dotGetroffen: -> dot_margaret ->}
@@ -414,12 +423,14 @@ Erst Tomás, Liebes. Ich bin danach dran. #sprecher:dot #stimmung:laechelt
 === dot_margaret ===
 ~ dotGetroffen = true
 ~ margaretErzaehlt = true
-Dot ist siebzig und trägt Lockenwickler, zu jeder Tageszeit. Im Motel, hinter ihrer Theke, hängt eine Weltkarte voller Nadeln, erzählt sie. #sprecher:erzaehler #geraeusch:motel
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): Die Weltkarte hängt in der Garage über Dots Theke.
+Dot ist siebzig und trägt Lockenwickler, zu jeder Tageszeit. Hinter ihrer Theke hängt eine Weltkarte voller Nadeln. #sprecher:erzaehler #geraeusch:motel
 Von jeder Nadel läuft ein Faden zu einer Postkarte. #sprecher:erzaehler #bild:weltkarte_nadeln
 Fernschach. Fünfzig Jahre. #sprecher:dot #stimmung:laechelt
 Einer in Reykjavík braucht vier Monate für einen Zug, der fährt zur See. #sprecher:dot #stimmung:laechelt
 Eine in Kapstadt schummelt, glaube ich. Aber charmant. #sprecher:dot #stimmung:lacht
-Sie tippt auf eine Nadel im Nordosten. Daran hängt kein Faden mehr. #sprecher:erzaehler #bild:aus
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): Die Karte hängt hoch an der Wand, Dot steht drei Felder davor.
+Sie zeigt auf eine Nadel im Nordosten. Daran hängt kein Faden mehr. #sprecher:erzaehler #bild:aus
 Hier hatte ich eine, vierzig Jahre lang. Margaret. #sprecher:dot #stimmung:nachdenklich #musik:mapleFalls
 Aus einem Kaff mit einem Wasserfall. Ich hab sie nie gesehen. #sprecher:dot #stimmung:nachdenklich
 Im letzten Brief schrieb sie, sie räumt jetzt auf. Dann kam nichts mehr. #sprecher:dot #stimmung:bitter
@@ -429,7 +440,8 @@ Ich stand besser. Ich sag das nicht gern, wenn jemand nicht mehr widersprechen k
 - Dot sieht dich an. #sprecher:erzaehler
 Du kommst aus dem Kaff. #sprecher:dot #stimmung:ueberrascht
 * [„Ich wohne in ihrem Haus.“]
-- Sie nimmt die Lesebrille ab und setzt sie wieder auf. Dann legt sie einen Stapel Postkarten hin. #sprecher:erzaehler #bild:postkarten_wasserfall
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 23): Die Postkarten kommen auf ihre Theke.
+- Sie nimmt die Lesebrille ab und setzt sie wieder auf. Dann legt sie einen Stapel Postkarten auf die Theke. #sprecher:erzaehler #bild:postkarten_wasserfall
 Oben ein Wasserfall. #sprecher:erzaehler
 Dann weißt du vielleicht, was sie gezogen hätte. #sprecher:dot #stimmung:nachdenklich #bild:aus
 ~ gibFund("postkartenMargaret")

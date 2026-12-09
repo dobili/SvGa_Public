@@ -73,7 +73,8 @@ VAR amplatz = true
 
 === lin ===
 {not amplatz: -> lin_unterwegs}
-{linGetroffen:{~Silent games run across the screen boards.|Dr. Lin straightens a single wooden board on her desk.|Somewhere a fan hums; otherwise it's quiet.}|The academy's glass door slides aside.} #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 12): beim Ansprechen von Dr. Lin steht der Held längst im Foyer, keine Tür im Bild.
+{linGetroffen:{~Silent games run across the screen boards.|Dr. Lin straightens a single wooden board on her desk.|Somewhere a fan hums; otherwise it's quiet.}|Inside the academy it's bright and cool; somewhere a fan hums.} #sprecher:erzaehler
 {
 - not linGetroffen: -> lin_erstes_treffen
 - nadelSiliconBay > clubkampfSiliconBayNadel: -> lin_nach_sieg
@@ -87,9 +88,12 @@ VAR amplatz = true
 
 === lin_erstes_treffen ===
 ~ linGetroffen = true
-A bright hall. Thirty seats in long rows of tables, a glowing board set into every table. #sprecher:erzaehler
-It smells of nothing. #sprecher:erzaehler
-The woman coming toward you is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin”. #sprecher:erzaehler #gehe:lin>held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 13): der Saal hinter der Glaswand hat vier Tische mit je zwei Bildschirmen; Schwenk auf den Bildschirm an der Nordwand, damit der Saal im Bild ist.
+Behind the glass wall, a bright hall. White tables in two rows, screens with chessboards glowing on each one. #sprecher:erzaehler #schwenk:sb5BildschirmC
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 13): nach dem Blick in den Saal zurück zum Helden.
+It smells of nothing. #sprecher:erzaehler #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Dr. Lin steht jetzt an ihrem Schreibtisch (Szene und Tagesablauf) und wendet sich dem Helden zu, statt auf ihn zuzukommen.
+The woman at the desk turns to you. She is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin”. #sprecher:erzaehler #gehe:lin>held
 You're the kid with the four pins. {rivale} told me about you. #sprecher:lin #stimmung:froh
 Usually {rivale} never talks about anyone. #sprecher:lin #stimmung:froh
 * [“Four. Five soon.”]
@@ -173,7 +177,8 @@ Well played up to the middlegame. After that I knew the position from theory, an
     The pin is yours. #sprecher:lin #stimmung:laechelt
     -> lin_tisch_aus
 }
-Dr. Lin sits still for a long time. Then she takes the pin from her coat pocket: clear glass in a {nadelSiliconBay >= 3:gold|{nadelSiliconBay == 2:silver|bronze}} rim, a single pawn inside. She pins it on you. #sprecher:erzaehler #klang:fanfare.gedaempft
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 19): Dr. Lin steht und kommt zum Anstecken neben den Helden.
+Dr. Lin stands still for a long time. Then she takes the pin from her coat pocket: clear glass in a {nadelSiliconBay >= 3:gold|{nadelSiliconBay == 2:silver|bronze}} rim, a single pawn inside. She pins it on you. #sprecher:erzaehler #klang:fanfare.gedaempft #gehe:lin>held
 I didn't teach you anything. You taught me. #sprecher:lin #stimmung:laechelt
 She says it the way she'd say it to a grown-up. To you. #sprecher:erzaehler
 Just this once. #sprecher:erzaehler
@@ -181,9 +186,11 @@ Just this once. #sprecher:erzaehler
 
 // Kapitel 33: Die Tische zeigen den Fehler, nicht die Angst. Danach wirkliche Stille (S48).
 === lin_tisch_aus ===
-Do you know what the tables don't show? Where the mistake was, yes. #sprecher:lin #stimmung:nachdenklich
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): Lins Schreibtisch hat ein Holzbrett, die Bildschirmtische stehen im Saal.
+Do you know what the screens don't show? Where the mistake was, yes. #sprecher:lin #stimmung:nachdenklich
 Not why someone was afraid. #sprecher:lin #stimmung:nachdenklich
-She switches off the table. Underneath there's only black glass, with both of you reflected in it. #sprecher:erzaehler #klang:abschaltton #musik:aus #geraeusch:aus #pause:4
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): an Lins Schreibtisch gibt es keinen Bildschirmtisch; sie schaltet den Saal ab, das hört man.
+She reaches under the desk and presses a switch. The hum in the whole building stops. #sprecher:erzaehler #klang:abschaltton #musik:aus #geraeusch:aus #pause:4
 I've never looked at my class's game reports that closely. #sprecher:lin #stimmung:ernst
 * [Stay silent]
 - {ohrempfaengerGefunden:You promised. But she saw your look. And she's a teacher.|She looks at you as if waiting for something. You don't know what.} #sprecher:erzaehler
@@ -204,7 +211,8 @@ I've never looked at my class's game reports that closely. #sprecher:lin #stimmu
 
 === theo ===
 {not amplatz: -> theo_unterwegs}
-{theoGetroffen:{~Theo is typing into a spreadsheet full of numbers.|Curves climb upward on Theo's screen.|Theo mutters percentages to himself.}|A boy your age sits in front of two screens.} #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15 und 16): an Theos Platz steht ein Bildschirm; Theo sitzt mit dem Rücken zum Helden.
+{theoGetroffen:{~Theo is typing into a spreadsheet full of numbers.|Curves climb upward on Theo's screen.|Theo mutters percentages to himself.}|A boy your age sits in front of a screen.} #sprecher:erzaehler
 {
 - not theoGetroffen: -> theo_erstes_treffen
 - siliconBayAuswertungBestanden and not serverraumOffen: -> theo_serverraum
@@ -229,12 +237,14 @@ Not everyone has that. #sprecher:theo #stimmung:nachdenklich
 
 === theo_erstes_treffen ===
 ~ theoGetroffen = true
-Numbers run across the second screen. Now he turns around. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15 und 16): ein Bildschirm; Theo sitzt und dreht sich nicht um (Sitzende wenden sich nicht zu).
+Numbers run across the screen. He talks without turning around. #sprecher:erzaehler
 Play one. Against level six. #sprecher:theo #stimmung:nachdenklich
 I want to see your curve. #sprecher:theo #stimmung:nachdenklich
 His name is Theo. He doesn't mean it rudely. #sprecher:erzaehler
 // Spieltest Akt 3 (8.12.2026, Bündel D): Ohne diese Zeile nannte Theo ein Ergebnis ohne Partie.
-You play a quick game on his second screen. With each of your moves a line twitches on the first. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15): Theo hat einen Bildschirm.
+You play a quick game on his screen. With each of your moves a line twitches at the edge. #sprecher:erzaehler
 Seventy-one percent. Accuracy. #sprecher:theo #stimmung:nachdenklich
 That's … human. #sprecher:theo #stimmung:nachdenklich
 * [“Is that good?”]
@@ -252,11 +262,13 @@ He holds out a tablet to you. White, thin, with the corporation's logo. #spreche
 It's yours. ZERO is on it, the full version. #sprecher:theo #stimmung:laechelt
 With it you'll train more in a week than in a year. #sprecher:theo #stimmung:laechelt
 * [“What's ZERO?”]
-- Theo looks at you as if you'd asked what water is. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 16): Theo sitzt mit dem Rücken zum Helden und sieht ihn nicht an.
+- Theo stops typing for a moment, as if you'd asked what water is. #sprecher:erzaehler
 The machine. The one that never loses. #sprecher:theo #stimmung:nachdenklich
 White and Black set themselves up, and it plays against itself. The moves fall like rain. #sprecher:erzaehler #musik:zero
 Twelve seconds, maybe thirteen, and the black king is tipped over. #sprecher:erzaehler
-Ambrose stands bent over the tablet. You've never seen him stand like that. #sprecher:erzaehler #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 17): der Geist hat kein Bild zum Beugen; er steht hinter dem Helden.
+Ambrose stands close behind you, staring at the tablet. You've never seen him stand like that. #sprecher:erzaehler #geist:ambrose
 Again. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 * [Tap again]
 - A different game. A sacrifice in the center, a rook left standing, and everything meshes like clockwork. #sprecher:erzaehler
@@ -306,7 +318,8 @@ The raw data is downstairs in the server room. Nobody locks it, everything here 
 
 === nova_erstes_treffen ===
 ~ novaGetroffen = true
-{angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|A few steps from the ring light sits Nova Sinclair, her back to you. By the wall, the ring light and a camera on a tripod, its red light off.} #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): wer Nova anspricht, steht neben ihr in der Stuhlreihe, nicht hinter ihr.
+{angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|A few steps from the ring light sits Nova Sinclair, bent over her screen. By the wall, the ring light and a camera on a tripod, its red light off.} #sprecher:erzaehler
 {angesprochen:She stops in front of you and smiles.|When she notices you looking at her, she smiles.} The smile from the podium in Riverton. #sprecher:erzaehler
 It switches on and off again. #sprecher:erzaehler #pause
 -> END

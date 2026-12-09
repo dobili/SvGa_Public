@@ -23,6 +23,10 @@ import type { Ereignis, Protokollfigur, Weltzustand } from "./protokolltypen";
 export const PROTOKOLL_FENSTER = { width: 390, height: 844 } as const;
 /** Das Bild braucht so lange, bis ein Dialogtext ganz steht (ms, wie gespraechsprobe.spec.ts). */
 const EINBLENDEN_MS = 450;
+/** So oft wird die Kamera abgefragt (ms); etwas mehr als ein Takt des Hakens (200 ms). */
+const KAMERA_TAKT_MS = 250;
+/** So lange wartet das Foto höchstens auf das Ende eines Schwenks (ms). */
+const KAMERA_HOECHSTENS_MS = 4000;
 /** Qualität der Fotos (JPEG spart gegenüber PNG etwa zwei Drittel). */
 const FOTO_QUALITAET = 80;
 /** Stellen der laufenden Nummer im Dateinamen. */
@@ -97,11 +101,32 @@ export class Protokollant {
     };
   }
 
+  /**
+   * Wartet, bis die Kamera stillsteht (Schwenk zu einer Figur, Begleitkamera), höchstens
+   * KAMERA_HOECHSTENS_MS. Warum: Ein Schwenk dauert mindestens 800 ms (schwenk.ts); ein Foto nach
+   * 450 ms zeigte noch die Figuren der vorigen Zeile (Befund strenge Prüfung Akt 4, 9.12.2026).
+   * Sonderfall: ohne Haken (Attribut fehlt) wird nicht gewartet.
+   */
+  private async warteAufRuhigeKamera(seite: Page): Promise<void> {
+    const leinwand = seite.locator(".abenteuer-welt canvas").first();
+    const lies = (): Promise<string | null> =>
+      leinwand.getAttribute("data-protokoll-kamera").catch(() => null);
+    let vorher = await lies();
+    for (let gewartet = 0; vorher !== null && gewartet < KAMERA_HOECHSTENS_MS;) {
+      await seite.waitForTimeout(KAMERA_TAKT_MS);
+      gewartet += KAMERA_TAKT_MS;
+      const jetzt = await lies();
+      if (jetzt === vorher) return;
+      vorher = jetzt;
+    }
+  }
+
   /** Eine neue Dialogzeile: Foto und Eintrag. Ausgabe: Nummer der Zeile (0 ohne Spielstand). */
   async zeile(seite: Page, lage: Lage): Promise<number> {
     const d = lage.dialog;
     if (!d) return 0;
     await seite.waitForTimeout(EINBLENDEN_MS);
+    await this.warteAufRuhigeKamera(seite);
     const zustand = await this.zustand(seite, lage);
     if (!zustand) return 0;
     this.nr += 1;

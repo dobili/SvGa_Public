@@ -520,7 +520,8 @@ Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambros
 Im Herbst werden die Ahornbäume an der Birch Lane wieder rot. Erst an den Rändern. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst #uhr:15+1
 Du hörst den Wasserfall noch immer. #sprecher:erzaehler
 Auf Mrs. Calloways Veranda verliert sie jeden Nachmittag gegen einen Achtjährigen. In Raum zwölf bringt Carla den Neuen das Zählen bei. #sprecher:erzaehler #szenenbild:epilogVeranda
-In einem Keller in Silicon Bay unterrichtet eine Frau acht Kinder bei einem Heizlüfter. #sprecher:erzaehler #szenenbild:epilogKeller
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 66): Im Szenenbild sind vier Kinder zu sehen, nicht acht.
+In einem Keller in Silicon Bay unterrichtet eine Frau ein paar Kinder bei einem Heizlüfter. #sprecher:erzaehler #szenenbild:epilogKeller
 Eines davon hatte früher zwei Titel und kommt jetzt jeden Tag. #sprecher:erzaehler
 * [Auf den Dachboden gehen]
 -
@@ -532,7 +533,8 @@ Eines davon hatte früher zwei Titel und kommt jetzt jeden Tag. #sprecher:erzaeh
 -> END
 
 === epilog_oben ===
-Du trägst das Brett hinauf und stellst es auf den niedrigen Tisch unter dem runden Fenster. Keine Decke darüber. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 64): {held} blieb an der Treppenluke stehen, während er das Brett aufstellt und später abräumt; jetzt geht er an den Tisch.
+Du trägst das Brett hinauf und stellst es auf den niedrigen Tisch unter dem runden Fenster. Keine Decke darüber. #sprecher:erzaehler #gehe:held>8,7
 {not (mentorzugFreiGespielt or ambroseImHalbfinaleGerufen): -> epilog_zettel}
 -> epilog_lily
 
@@ -543,20 +545,22 @@ Eine Figur steht anders als am Abend. Daneben liegt ein Zettel in alter, schräg
 * [Den Zettel einstecken]
 - -> epilog_lily
 
-// Anwesenheit (25.11.2026): Lily sprach hier, stand aber nicht im Bild. Jetzt steht sie oben an der
-// Treppe des Dachbodens (mapleFalls.lilyDachboden), bis der Epilog gesehen ist, und geht zum
-// Schaukelstuhl, wenn sie sich setzt. Gehweg (gehweg.karten.test.ts, 7.12.2026): Der Stuhl steht in
-// einer Nische zwischen Truhe und Karton, die keine Figur betreten kann; sie geht bis 10,7 neben ihn.
+// Anwesenheit (25.11.2026): Lily sprach hier, stand aber nicht im Bild. Jetzt kommt sie die Treppe
+// des Dachbodens herauf (mapleFalls.lilyDachboden, wartet unsichtbar an der Treppe bis zur ersten Zeile)
+// und geht an den Stuhl am Tisch gegenüber von {held} (10,6). Der Schaukelstuhl steht in einer Nische
+// zwischen Truhe und Karton, die keine Figur betreten kann (gehweg.karten.test.ts, 7.12.2026).
 === epilog_lily ===
-An einem Nachmittag im Oktober steht jemand auf der Treppe. Du hörst die neunte Stufe. #sprecher:erzaehler #klang:stufe
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 63): Lily stand schon beim Hinauftragen auf dem Dachboden; jetzt wartet sie unsichtbar an der Treppe (orte.json auftritt.wartet) und kommt erst hier herauf.
+An einem Nachmittag im Oktober steht jemand auf der Treppe. Du hörst die neunte Stufe. #sprecher:erzaehler #klang:stufe #gehe:lilyDachboden>4,8
 {ausgangCapitalArenaFinale == "sieg":Mama sagt, du hast gewonnen.|Mama sagt, du warst bei der Meisterschaft.} Mein Cousin sagt, Mädchen können nicht richtig spielen. Nur den Springer. #sprecher:lily #stimmung:laechelt
 * [„Dein Cousin redet viel.“]
 - Bringst du es mir bei? Richtig? #sprecher:lily #stimmung:laechelt
 Du räumst die Schlussstellung ab, Figur für Figur, vorsichtig, und legst sie in den Geigenkasten. Dann stellst du alle zweiunddreißig auf. #sprecher:erzaehler
 Der weiße König ist schwer, unten mit Blei ausgegossen, und das Kreuz auf seiner Krone ist ein bisschen schief. #sprecher:erzaehler
 * [„Setz dich. Du hast Weiß.“]
-- Lily klettert auf den Schaukelstuhl. Er knarrt. #sprecher:erzaehler #gehe:lilyDachboden>10,7
-Sie sieht auf zweiunddreißig Dinge, von denen ihr keines etwas sagt. #sprecher:erzaehler #gehe:held>lilyDachboden
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 65): Der Schaukelstuhl steht in einer Nische, Lily stand dahinter verdeckt hinter der Truhe; sie stellt sich jetzt an den Stuhl am Tisch (sitzen per Tag gibt es nicht).
+- Lily geht um den Tisch herum und stellt sich an den Stuhl dir gegenüber. Zum Sitzen ist sie zu aufgeregt. #sprecher:erzaehler #gehe:lilyDachboden>10,6
+Sie sieht auf zweiunddreißig Dinge, von denen ihr keines etwas sagt. #sprecher:erzaehler
 Und jetzt? #sprecher:lily #stimmung:nachdenklich
 Durch das runde Fenster fällt das Licht. Der Staub hängt in der Luft wie etwas, das sich entschieden hat, nicht zu fallen. #sprecher:erzaehler
 * [„Schau nicht auf alles. Stell eine Frage.“]

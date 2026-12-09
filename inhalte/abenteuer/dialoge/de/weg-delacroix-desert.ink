@@ -56,7 +56,8 @@ Gilt auch fürs Wandern. Mehr Wasser als Weg. #sprecher:holloway #stimmung:lacht
 = holloway_gefaellt
 * [„Gefällt sie dir?“]
 - Ich weiß es noch nicht. Ich bin es nicht mehr gewohnt, etwas nicht sofort zu wissen. #sprecher:ambrose #stimmung:nachdenklich
-Er sieht zu dem Vogel hinauf. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1, 5): Ambrose ist im Canyon noch unsichtbar, und der einzige Vogel ist ein Geier im Sand.
+Seine Stimme klingt, als sähe er zu dem Geier hinüber. #sprecher:erzaehler
 Es ist angenehm. #sprecher:ambrose #stimmung:still
 ->->
 
@@ -95,13 +96,16 @@ Hinter dir liegt der einsame Bahnsteig, an dem der Wüstenzug hält. Wer will, f
 // Gutachten M1.7: Ambrose spricht hier wieder (Bibel, Szene 71), ohne Bedingung.
 ~ ambroseSprichtWieder = true
 Die Wände sind rot und gestreift, Schicht über Schicht, als hätte jemand die Zeit aufgeschnitten. #sprecher:erzaehler #musik:aus #geraeusch:canyon
-Eine Eidechse rührt sich nicht. Hoch oben kreist ein Vogel, ohne die Flügel zu bewegen. #sprecher:erzaehler
-Ambrose ist noch blass, aber er ist da. #sprecher:erzaehler #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 5): Kein kreisender Vogel auf der Karte, aber ein Geier am Boden.
+Eine Eidechse rührt sich nicht. Ein Stück weiter steht ein Geier im Sand, als hätte er alle Zeit der Welt. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1): Vor der Versöhnung zeigt die App Ambrose nicht (Tiefpunkt); der Text sagt jetzt, dass man ihn kaum sieht.
+Ambrose ist noch so blass, dass du ihn kaum siehst. Aber er ist da. #sprecher:erzaehler #geist:ambrose
 Ich war nie in einer Wüste. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.gitarre
 Sie ist so still wie ein Club. Wie ein guter. #sprecher:ambrose #stimmung:laechelt
 Einer, in dem man hört, wenn jemand nachdenkt. #sprecher:ambrose #stimmung:laechelt
 -> holloway.holloway_gefaellt ->
-Hinter der nächsten Biegung, mitten im trockenen Bachbett, liegt ein Stein, flach wie ein Tisch. Darauf ein Mädchen, zwei Zöpfe, Schrammen an beiden Knien. #sprecher:erzaehler #musik:aus
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 2, 4): Der Held steht schon bei Mira, und sie steht vor dem Stein, nicht darauf.
+Am Rand des trockenen Bachbetts liegt ein Stein, flach wie ein Tisch. Davor steht ein Mädchen, zwei Zöpfe, Schrammen an beiden Knien. #sprecher:erzaehler #musik:aus
 Sie spielt gegen niemanden. Sie zieht für Weiß, dreht das Brett um, zieht für Schwarz. #sprecher:erzaehler
 Ernst wie ein Chirurg. #sprecher:erzaehler
 Sie hält die weiße Dame einen Atemzug lang in der Luft. Dann stellt sie sie mitten zwischen die schwarzen Figuren. #sprecher:erzaehler #bild:mira_damenopfer
@@ -135,7 +139,8 @@ Im Canyon antwortet das Echo. Am Brett nicht. #sprecher:mira #stimmung:nachdenkl
 Deshalb mag ich das Brett. #sprecher:mira #stimmung:nachdenklich
 Ich bin Mira. Komm morgen in die Garage, am Motel. #sprecher:mira #stimmung:laechelt
 Wenn du gut bist, spielen wir. Wenn nicht, auch, aber kürzer. #sprecher:mira #stimmung:laechelt
-Sie springt vom Stein und läuft barfuß über den heißen Sand davon, das Brett unter dem Arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>nebenbei
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6): Mira saß nie auf dem Stein.
+Sie klemmt das Brett unter den Arm und läuft barfuß über den heißen Sand davon. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Versöhnung
@@ -143,7 +148,8 @@ Sie springt vom Stein und läuft barfuß über den heißen Sand davon, das Brett
 === versoehnung ===
 {
 - versoehnungGesehen:
-    Unter dem Felsbogen pfeift der Wind durch die alte Eisenbahnbrücke. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 12): Die Brücke liegt 41 Felder westlich vom Bogen, nicht darunter.
+    Durch den Felsbogen pfeift der Wind. Weiter unten im Canyon steht die alte Eisenbahnbrücke. #sprecher:erzaehler
     -> END
 - not miraSteinGesehen:
     Der Felsbogen wirft einen kurzen Schatten. Es ist noch früh am Tag. #sprecher:erzaehler
@@ -158,12 +164,14 @@ Sie springt vom Stein und läuft barfuß über den heißen Sand davon, das Brett
 // „Ich bin nicht angekommen“ Stille. Ambroses Erzählung von 1866 im Sepia-Rahmen (#erinnerung).
 ~ versoehnungGesehen = true
 ~ ambroseSprichtWieder = true
-Wo der Canyon sich öffnet, steht ein Bogen aus Fels. Ein Tor ohne Mauer, so hoch wie ein Haus. #sprecher:erzaehler #licht:abend #musik:aus #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 7): Der Bogen lag über dem Ausschnitt; Schwenk hin und zurück.
+Wo der Canyon sich öffnet, steht ein Bogen aus Fels. Ein Tor ohne Mauer, so hoch wie ein Haus. #sprecher:erzaehler #licht:abend #musik:aus #uhr:abend #schwenk:dd6Felsbogen
 Das Licht kommt flach und färbt alles: den Fels, den Sand, deine Hände. Kupfer, dann Gold. #sprecher:erzaehler
-Wenn nicht hier, dann nirgends. Du stellst den Geigenkasten auf einen Stein und nimmst das Brett heraus. #sprecher:erzaehler
-* [„Setz dich.“]
-- Er sieht dich an. Dann setzt er sich, dir gegenüber, auf den Fels. #sprecher:erzaehler
-Zum zweiten Mal in seinem Tod. Der Wind geht durch den Bogen. #sprecher:erzaehler #pause:4
+Wenn nicht hier, dann nirgends. Du stellst den Geigenkasten auf einen Stein und nimmst das Brett heraus. #sprecher:erzaehler #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): Ambrose kann nicht sitzen (kein Sitzen per #stelle); er steht am flachen Stein, jetzt auch sichtbar.
+* [„Komm her.“]
+- Er sieht dich an. Dann stellt er sich dir gegenüber an den flachen Stein und legt die Hände darauf. #sprecher:erzaehler #geist:ambrose
+Der Wind geht durch den Bogen. #sprecher:erzaehler #pause:4
 Ich habe einer Maschine zugesehen. Tausendachthundert Partien in einer Nacht. #sprecher:ambrose #stimmung:still
 Ich habe zugesehen, weil sie nie zweifelt. Weil sie die Gewissheit hat, bevor man die Hand hebt. #sprecher:ambrose #stimmung:nachdenklich
 Du sagst nichts. #sprecher:erzaehler #pause
@@ -223,7 +231,8 @@ Ich bin nicht angekommen. Darum warte ich noch. #sprecher:ambrose #stimmung:trau
 === versoehnung_lektion ===
 // Lektion: das Thema hell, fast heiter (ambrose.heiter). Ambrose ist ab hier wieder voll sichtbar.
 Komm. #sprecher:ambrose #stimmung:laechelt #musik:ambrose.heiter
-Er steht auf. Er ist nicht mehr blass. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 10): Ambrose stand schon; er tritt vom Stein zurück.
+Er tritt vom Stein zurück. Er ist nicht mehr blass. #sprecher:erzaehler
 Ich habe dir das Zählen beigebracht, weil du es brauchtest. Was ich wirklich kann, habe ich dir nie gezeigt. #sprecher:ambrose #stimmung:nachdenklich
 Ich hatte Angst, du würdest es so schlecht machen wie ich. Jetzt kannst du zählen. #sprecher:ambrose #stimmung:nachdenklich
 Jetzt zeige ich es dir. #sprecher:ambrose #stimmung:nachdenklich
@@ -240,11 +249,13 @@ Ihr übt, bis das Licht fort ist. #sprecher:erzaehler
 Morgen in die Garage am Motel, hat Mira gesagt. Wenn du gut bist, spielt ihr. #sprecher:erzaehler
 Im Geigenkasten liegt eine Karte, die du seit Port Delacroix nicht angefasst hast. #sprecher:erzaehler
 {nietenCanyonGefunden:
-    Als ihr absteigt, im letzten Grau, bleibt ihr an der Brücke unter dem Felsbogen stehen. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11, 12): Der Held steigt nicht ab, und die Brücke liegt nicht unter dem Bogen.
+    Als ihr aufbrecht, im letzten Grau, seht ihr weiter unten die Brücke. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
     H. auf jeder Niete, am Pfeiler die Platte: 1879. #sprecher:erzaehler
     -> fund_nieten.nieten_ambrose
 }
-Als ihr absteigt, im letzten Grau, siehst du etwas, das du vorher nicht bemerkt hast. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11): Der Held steigt nicht ab.
+Als ihr aufbrecht, im letzten Grau, siehst du etwas, das du vorher nicht bemerkt hast. #sprecher:erzaehler
 -> fund_nieten
 
 // ---------------------------------------------------------------- Funde
@@ -265,7 +276,7 @@ Zwischen zwei Steinen liegt eine Eidechsenhaut, dünn wie Papier und ganz heil. 
 -> END
 
 === fund_nieten ===
-// Kapitel 42, Schluss: die Brücke von 1879 unter dem Felsbogen, Hales Motiv auf dem Horn. Läuft am
+// Kapitel 42, Schluss: die Brücke von 1879 unterhalb des Felsbogens, Hales Motiv auf dem Horn. Läuft am
 // Ende der Lektion von selbst (Gutachten M1.8); wer sie früher antippt, bekommt nur das Bild.
 {nietenCanyonGefunden and not versoehnungGesehen:
     Die Nieten der Brücke glänzen, Reihe um Reihe. Am Pfeiler die Platte: 1879. #sprecher:erzaehler
@@ -282,7 +293,8 @@ Zwischen zwei Steinen liegt eine Eidechsenhaut, dünn wie Papier und ganz heil. 
 }
 {nietenCanyonGefunden: -> nieten_ambrose}
 ~ nietenCanyonGefunden = true
-Unter dem Felsbogen überspannt eine Brücke die Schlucht, wo sie am engsten ist. Schwarzes Eisen, lauter Dreiecke. #sprecher:erzaehler #schwenk:dd6Bruecke1879
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 12): Die Brücke liegt nicht unter dem Bogen und überspannt einen Einschnitt, keine Schlucht.
+Eine Brücke führt über einen Einschnitt im Fels. Schwarzes Eisen, lauter Dreiecke. #sprecher:erzaehler #schwenk:dd6Bruecke1879
 Auf jeder Niete, klein und sauber: J. H. #sprecher:erzaehler #bild:platte_1879
 Am Pfeiler, eingegossen in eine Platte: 1879. #sprecher:erzaehler
 ~ gibFund("nietenCanyonbruecke")
@@ -299,10 +311,11 @@ Ambrose sagt nichts. Aber du spürst, dass er hinsieht. #sprecher:erzaehler #bil
 = nieten_ambrose
 ~ nietenAmbroseGesehen = true
 * [„Dreizehn Jahre danach.“]
-- Er hat gelebt. Lange. #sprecher:ambrose #stimmung:laechelt #musik:hale.horn #bild:aus
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 13): Nach dem Schwenk zur Brücke kam die Kamera nicht zurück; Ambrose sprach außer Bild.
+- Er hat gelebt. Lange. #sprecher:ambrose #stimmung:laechelt #musik:hale.horn #bild:aus #schwenk:held
 Er hat weitergebaut, bis hierher, ans Ende von allem. #sprecher:ambrose #stimmung:laechelt
 Er sieht hinüber zur Brücke, als läge seine Hand schon auf dem Eisen. #sprecher:erzaehler
-Gut so. #sprecher:ambrose #stimmung:still #schwenk:held
+Gut so. #sprecher:ambrose #stimmung:still
 -> END
 
 // >>> Runde 6 (mittel-4)

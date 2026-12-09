@@ -9,6 +9,22 @@ Abhängigkeiten: keine.
 """
 
 GEPRUEFT: dict[str, str] = {
+    "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe@wegGhostCapital.leuchtturm": (
+        "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
+        "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+    ),
+    "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe@wegGhostCapital.waerterhaus": (
+        "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
+        "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+    ),
+    "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe_angebot@wegGhostCapital.leuchtturm": (
+        "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
+        "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+    ),
+    "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe_angebot@wegGhostCapital.waerterhaus": (
+        "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
+        "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+    ),
     "fehlt_im_bild:bus:cedar-creek-aussen.zedernwald@cedarCreek.aussen": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Rat („nimm lieber den Bus“), seit dem Umbau kein "
         "wartender Bus mehr behauptet"

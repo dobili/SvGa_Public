@@ -71,21 +71,26 @@ VAR amplatz = true
 VAR tageszeit = ""
 === ankunft_zu_fuss ===
 {ankunftSiliconBayGesehen:
-    The glass bridge ends at the Silicon Bay campus. No tree, no bird, only glass. #sprecher:erzaehler #schwenk:sb5AkademieBau
+    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6 und 10): der Akademiebau ist grauer Beton mit Fenstern, am Platz steht ein Baum.
+    The path from the glass bridge ends at the Silicon Bay campus. Hardly a tree, no bird, everything smooth and bright. #sprecher:erzaehler #schwenk:sb5AkademieBau
     -> END
 }
 ~ ankunftSiliconBayGesehen = true
 It isn't cold in Silicon Bay. There's no snow. #sprecher:erzaehler
-The buildings are made of glass. The other buildings are reflected in them; you can't tell where one ends. #sprecher:erzaehler #schwenk:sb5AkademieBau
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6): der Akademiebau ist grauer Beton mit Fenstern in Reihen, keine Glasfassade (Bildwunsch).
+The buildings are grey and smooth, window after window in long rows. You can't tell where one ends. #sprecher:erzaehler #schwenk:sb5AkademieBau
 It's quiet. Quiet like a room where a machine is running that you only notice when it switches off. #sprecher:erzaehler
 On the benches everyone sits alone, little chessboards on many screens. Nobody is playing against anybody. #sprecher:erzaehler #schwenk:mf9BankRechts
 * [Keep walking]
-- Something white and knee-high hums toward you and rolls past without slowing down. #sprecher:erzaehler #klang:lieferroboter #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 8): der Lieferroboter ist klein und türkis und fährt über den Platz, nicht auf den Helden zu.
+- Something small and turquoise hums across the square without slowing down. #sprecher:erzaehler #klang:lieferroboter #schwenk:held
 A delivery robot. It brings food. #sprecher:juno #stimmung:ueberrascht
 * [“To whom?”]
 - To someone who doesn't want to go outside. #sprecher:juno #stimmung:nachdenklich
-Ambrose turns around once on the spot. In twenty panes of glass, he is nowhere to be seen. #sprecher:erzaehler
-No tree. No pigeon. #sprecher:ambrose #stimmung:ueberrascht
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): am Ankunftsfeld keine Glasscheiben im Bild, aber die Infosäule mit glattem Bildschirm.
+Ambrose turns around once on the spot. The smooth screen of the info pillar reflects the square, but not him. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 10): unten rechts im Bild steht ein Rasenstück mit Baum.
+Hardly a tree. No pigeon. #sprecher:ambrose #stimmung:ueberrascht
 Not even a rat. #sprecher:ambrose #stimmung:ueberrascht
 I've lived in port cities. I know what a city without rats looks like: it doesn't exist. #sprecher:ambrose #stimmung:laechelt
 Where do the animals live here? #sprecher:ambrose #stimmung:laechelt
@@ -101,7 +106,8 @@ I wasn't sure that was the same thing. #sprecher:victor #stimmung:nachdenklich
 
 // Victor zählt auf, weil Zahlen das Einzige sind, worüber er ohne Mühe redet (Kapitel 31).
 === ankunft_rundgang ===
-{rivale} shows you around the campus. Forty floors, the academy on the second, the server hall underground. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11): niemand geht, Victor zeigt nur (die englische Fassung sagte schon „shows you around“).
+{rivale} points across the campus. Forty floors, the academy on the second, the server hall underground. #sprecher:erzaehler
 Cooled with seawater. #sprecher:victor #stimmung:stolz
 {rivale} isn't showing off. Numbers are the only thing {rv_er} can talk about without effort. #sprecher:erzaehler
 Do you live here? #sprecher:juno #stimmung:ueberrascht
@@ -263,7 +269,8 @@ You wake up because it's bright. Ten past three. #sprecher:erzaehler #musik:zero
 A white, flickering light runs across the ceiling. #sprecher:erzaehler
 The tablet stands open in its keyboard case on the desk. On it ZERO is playing against itself, twelve seconds, then the next game. #sprecher:erzaehler
 In the corner: “Game 1847”. #sprecher:erzaehler
-You didn't switch it on. Ambrose sits in front of it, on the edge of the chair. #sprecher:erzaehler #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): im Szenenbild Hotelzimmer ist der Stuhl leer (Bildwunsch: Ambrose durchscheinend auf dem Stuhl).
+You didn't switch it on. Ambrose sits on the chair in front of it, so pale in the flicker that you can see the chair through him. #sprecher:erzaehler #geist:ambrose
 The light passes right through him. #sprecher:erzaehler
 * [“How did you turn it on?”]
 - I don't know. I wished for it. #sprecher:ambrose #stimmung:gebannt
@@ -312,7 +319,8 @@ You close your eyes and see it anyway. #sprecher:erzaehler
 // Kapitel 34, Schluss: Juno fährt zurück und merkt, dass der Held nichts mehr erzählt.
 === hotel_morgen ===
 ~ junoHeimGesehen = true
-In the morning Juno goes home. You stand at the glass bridge; she has her cap on. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 23): die Glasbrücke liegt auf ihrer eigenen Karte; am Ostrand des Campus (70,31) beginnt nur der Weg dorthin. Mütze zu klein für das Bild.
+In the morning Juno goes home. You stand at the edge of the campus, where the path to the glass bridge begins. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
 Look after him. #sprecher:juno #stimmung:nachdenklich
 * [“You can't even hear him.”]
 - No. But I can hear you. #sprecher:juno #stimmung:nachdenklich
@@ -321,7 +329,8 @@ Since yesterday you haven't told me anything. #sprecher:juno #stimmung:bitter
 She opens the journal, holds the pen above it, and closes it again. #sprecher:erzaehler
 You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 * [Watch her go]
-- She walks across the glass, small and red in all that white, turns around in the middle and waves with both arms. #sprecher:erzaehler #figur:juno:aus
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Juno ist Begleiterin und kann nicht geführt gehen; sie blendet am Platz aus, die Brücke ist auf der Nachbarkarte.
+- She sets off, small and red in all that white, over toward the bridge. You watch her until she is gone. #sprecher:erzaehler #figur:juno:aus #schwenk:held
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 -> END

@@ -13,10 +13,6 @@ sitzen in den Szenen (Stuhl, Sessel, Klapphocker oder am Boden); zwei Sätze pas
 """
 
 GEPRUEFT: dict[str, str] = {
-    "kommt:linKeller:silicon-bay-akademie.lin_erstes_treffen": (
-        "linKeller ist Dr. Lin im Kellerclub (Nachspiel, Abenteuer 7); in der Akademie spricht die "
-        "Figur lin, die dort auf den Helden zugeht. Das Werkzeug ordnet den Namen beiden zu."
-    ),
     "kommt:turnierleiterin:capital-arena-halle.vorrunde_geschafft": (
         "Fassung {angesprochen}: Die Figur ist schon von selbst auf den Helden zugegangen "
         "(regeln/ansprechen.ts); ein #gehe wäre doppelt."
@@ -43,10 +39,6 @@ GEPRUEFT: dict[str, str] = {
     "liegen:held:ghost-town-saloon.fund_abzeichen": (
         "{held} kann nicht schlafen, steht auf und leuchtet hinter den Tresen: Er steht zu Recht am "
         "Tresen, wo er das Abzeichen findet."
-    ),
-    "kommt:odile:port-delacroix-turnhalle.odile_clubkampf": (
-        "Beginn des Clubkampfs: Odile setzt sich ans Brett, die Partie öffnet gleich; sie steht schon "
-        "neben {held}, ein Weg wäre nur ein Schritt."
     ),
 }
 

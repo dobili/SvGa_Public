@@ -91,11 +91,14 @@ My trainer says I'm not allowed to play anyone who isn't in the plan. #sprecher:
 
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
-Below the platform the clouds lie in the valley like milk in a bowl. The peaks rise out of them like islands. #sprecher:erzaehler #musik:aus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 8): im Bild nur Wolkenmeer, keine Gipfel.
+Below the platform the clouds lie in the valley like milk in a bowl, as far as you can see. #sprecher:erzaehler #musik:aus
 {rivale} is leaning on the railing, the white jacket open, as if {rv_er} weren't cold. #sprecher:erzaehler
 * [Lean on the railing a few feet away]
-- You say nothing. Mrs. Okafor taught you how to do that. #sprecher:erzaehler
-Behind the glass gate the wheel turns; a gondola glides down. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): der Held stellt sich wirklich ein Stück weiter ans Geländer.
+- You say nothing. Mrs. Okafor taught you how to do that. #sprecher:erzaehler #gehe:held>9,5
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 10): Seilrad und Gondel sind von der Plattform aus nicht zu sehen.
+Behind you in the hall the cable hums; a gondola glides down. #sprecher:erzaehler
 I was five when he put the first board in front of me. The one thing where you always know who's better. #sprecher:victor #stimmung:nachdenklich
 At seven I beat him. He was so happy. #sprecher:victor #stimmung:bitter
 After that he stopped playing with me. #sprecher:victor #stimmung:bitter
@@ -127,7 +130,8 @@ You take the pieces off, one by one, and remember where each one belongs. #sprec
 + [“No clock. No device. It counts for nothing.”]
 - That's a kid's board. #sprecher:victor #stimmung:nachdenklich
 + [“Juno has been losing on it for years, and she's doing fine.”]
-- {rivale} looks at you. Then {rv_er} comes over. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {rivale} kommt sichtbar herüber.
+- {rivale} looks at you. Then {rv_er} comes over. #sprecher:erzaehler #gehe:victor>held
 ~ victorReisebrettBereit = true
 ~ beginnePartie("summitCity.victorFrei")
 -> END
@@ -142,7 +146,8 @@ The travel board is still lying between you, the pieces in the starting position
 {victorGelacht:{rivale} laughed, right in the middle of the game. For the first time.|Who won doesn't matter. {rivale} looks lighter than before.} #sprecher:erzaehler #musik:victor.warm
 A Hale who smiles. I waited too long to see that. #sprecher:ambrose #stimmung:still
 * [Watch {rivale}]
-- The sun slips below the clouds, and everything turns red. #sprecher:erzaehler #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): kein Abendrot im Bild (Licht kann noch nicht rot).
+- The sun sinks onto the clouds, and it turns cool. #sprecher:erzaehler #uhr:abend
 {rivale} reaches into the jacket's inside pocket. A book, small and old, bound in linen. #sprecher:erzaehler
 This belonged to my grandfather. He gave it to me when I was seven. #sprecher:victor #stimmung:nachdenklich
 My father doesn't know I have it. #sprecher:victor #stimmung:nachdenklich

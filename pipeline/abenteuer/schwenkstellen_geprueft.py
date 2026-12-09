@@ -13,17 +13,19 @@ Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintrage
 # Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen fiel am 3.12.2026
 # heraus: Sie trägt seit dem 30.11.2026 ein Szenenbild und zählt nicht mehr.
 EINZELN: dict[str, str] = {
+    "summit-city-bergstation:Hinter dir in der Halle summt das Seil": "Nur zu hören: Seil und Gondel "
+    "sind in der Halle hinter dem Helden, die Kamera bleibt bei {rivale} am Geländer (Spieltest "
+    "9.12.2026, streng-0175-akt4 Nr. 10).",
     "silicon-bay-aussen:Im Laden riecht es nach Öl und Holz": "Spielt im Eisenwarenladen (Karte "
     "siliconBay.eisenwaren, 10 × 10, der alte Mann ganz im Bild); der Vorschlag gilt der Außenkarte.",
     "silicon-bay-lobby:Am nächsten Morgen wartet {rivale} draußen am Brunnen": "Der Brunnen steht "
     "draußen (siliconBay.aussen), dort wartet {rivale}; Spieltest Akt 3, 098.",
-    "capital-arena-aussen:Am Pressetisch sitzt Dr. Lin mit einer Mappe": "Spielt in der Halle (halleTuer "
-    "mit nachher); Lin und Nova stehen dort, der Vorschlag halleTuer gilt der Außenkarte.",
-    "port-delacroix-aussen:Sie geht hinüber zum Zelt.": "Mama verabschiedet sich als Begleiterin zum "
-    "Notzelt; die Kamera bleibt beim Helden, der zum Turnier geht (Spieltest Akt 3, 188).",
-    "capital-arena-aussen:Nova dreht sich um. Sie sieht dich über die ganze Halle": "Spielt seit dem "
-    "28.11.2026 in der Halle (halleTuer mit nachher); der Blick geht von Nova zu dir, die Kamera "
-    "bleibt beim Helden.",
+    "ghost-town-saloon:Gegenüber, auf der anderen Seite der Straße": "Der Laden steht draußen "
+    "gegenüber (ghostTown.aussen), nicht auf der Saloonkarte; die Kamera bleibt beim Helden am Tresen "
+    "(Spieltest 9.12.2026, streng-0175-akt4 006-023 Nr. 49).",
+    "capital-arena-halle:{rivale} sieht zu Tisch eins. Dort sitzt": "Nova sitzt an Tisch eins am "
+    "anderen Ende der Halle; die Kamera bleibt bei {rivale}, der gleich weiterspricht (Spieltest "
+    "9.12.2026, streng-0175-akt4 Nr. 28).",
     "capital-arena-aussen:Du gehst durch die Glastür in die Halle": "Kurzer Satz nach dem Betreten "
     "(halleTuer mit nachher); der Held steht an der Glastür, die Kamera ist schon dort.",
     "port-delacroix-aussen:„Dach haben wir, Wände nicht": "Text der Postkarte aus Riverton; der "
@@ -42,7 +44,7 @@ EINZELN: dict[str, str] = {
     "maple-falls-wohnzimmer:Hector hält das Set ins Licht": "Die Kamera steht bei Hector.",
     "maple-falls-wohnzimmer:Die Pommes kommen. Hector bleibt bei euch stehen": "Hector steht am "
     "Tisch des Helden; die Kamera ist dort.",
-    "desert-springs-aussen:Die Straße flimmert. Nach einer Stunde": "Steht unter dem Szenenbild "
+    "desert-springs-aussen:Die Straße flimmert, Stunde um Stunde": "Steht unter dem Szenenbild "
     "wuestenhighway (ab „Ambrose ist leichter seit dem Canyon“ bis zum Knotenende); die Karte ist nicht "
     "zu sehen, das Werkzeug wertet nur die Zeile mit der Marke als Bild.",
 }
@@ -114,7 +116,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "im Bild": (
         "capital-arena-halle:Nova gibt dir die Hand. Ihre",
         "capital-arena-halle:Die Turnierleiterin ruft eine",
-        "capital-arena-halle:Am Pressetisch sitzt Dr. Lin", "capital-arena-halle:Dr. Lin legt die Mappe auf",
+        "capital-arena-halle:Am Pressetisch steht Dr. Lin", "capital-arena-halle:Dr. Lin hält die Mappe hoch",
         "capital-arena-halle:Nova sieht auf die Stellung,", "capital-arena-halle:Kade sitzt bei Nova. Sie",
         "capital-arena-halle:Kade Sterling sieht auf einen", "capital-arena-halle:Kade Sterling gibt dir die",
         "ironwood-kantine:Big Joe lacht so laut, dass", "ironwood-kantine:Du hast Mama noch nie so",
@@ -132,19 +134,19 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "crossroads-aussen:Neben dem Speisewagen dampft", "crossroads-aussen:An der Haltestelle hängt ein",
         "crossroads-raststaette:Die Frau hinter der Theke", "crossroads-raststaette:Hinter der Theke steht",
         "crossroads-raststaette:Darlene stellt eine Kiste auf",
-        "crossroads-raststaette:In der hintersten Ecke, an", "crossroads-raststaette:Am Fenster steht Theo,",
+        "crossroads-raststaette:In der Ecke, an einem klein", "crossroads-raststaette:Am Fenster steht Theo,",
         "desert-springs-antiquariat:Du legst den Umschlag aus",
         "desert-springs-antiquariat:Mr. Okoro sieht dein Gesicht",
         "desert-springs-aussen:Buck starrt auf das Brett,",
         "desert-springs-aussen:{~Am Motel „Zur Quelle“ summt",
         "desert-springs-garage:Als es dunkel wird, kommt", "desert-springs-garage:Draußen reden sie noch.",
-        "desert-springs-garage:Durch das offene Tor hört", "desert-springs-garage:Mira lehnt sich an den T",
-        "desert-springs-garage:Mira wirft dir die bessere", "desert-springs-garage:Mira hockt auf einem",
-        "desert-springs-garage:Mira ist vom Reifenstapel", "desert-springs-garage:Mira sieht herüber, ob ihr",
+        "desert-springs-garage:Durch das offene Tor hört", "desert-springs-garage:Mira zieht das Brett vom R",
+        "desert-springs-garage:Mira wirft dir die bessere", "desert-springs-garage:Mira hockt vor einem",
+        "desert-springs-garage:Mira hat aufgehört zu kau", "desert-springs-garage:Mira sieht herüber, ob ihr",
         "desert-springs-garage:Dot ist siebzig und trägt Lockenwickler",
         "desert-springs-garage:Dot sieht dich an.",
         "desert-springs-garage:Dot zieht ein kleines", "desert-springs-garage:Dot nimmt die Lesebrille ab.",
-        "ghost-town-saloon:Am Morgen fegt Mr. Pruitt den", "ghost-town-saloon:In der Tür nimmt Mr. Pruitt",
+        "ghost-town-saloon:Am Morgen hat Mr. Pruitt den", "ghost-town-saloon:In der Tür nimmt Mr. Pruitt",
         "ironwood-aussen:Jetzt ist Januar. An der", "ironwood-aussen:Graham Hale telefoniert am",
         "ironwood-aussen:Graham Hale dreht sich zu", "ironwood-kantine:{~Der Ofen in der Ecke",
         "ironwood-kantine:Er stellt sich als Big Joe", "ironwood-kantine:Big Joe hat Ringe unter den",
@@ -166,7 +168,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-wohnzimmer:Du legst das blaue Heft neben",
         "maple-falls-wohnzimmer:Mama liest ihn im Stehen, den",
         "pinewood-camp-aussen:Ezra hat eine Gitarre, auf",
-        "pinewood-camp-aussen:Am Abend brennt das Feuer. Du",
+        "pinewood-camp-aussen:Am Abend lodert das Feuer hoch",
         "pinewood-camp-aussen:Sam stellt eine Dame mitten",
         "pinewood-camp-aussen:Dann Räuberschach gegen Lou.",
         "pinewood-camp-aussen:Lou gewinnt. Sie hatte einen",
@@ -175,17 +177,17 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "pinewood-camp-aussen:Ezra pfeift. Was du schlägst,",
         "pinewood-camp-aussen:Am Kiosk des Camps hängen",
         "pinewood-camp-aussen:Der Steg ragt in den See. Das",
-        "port-delacroix-turnhalle:Die erste Runde gewinnst du,",
-        "port-delacroix-turnhalle:Die ganze Halle sieht dich",
+        "port-delacroix-turnhalle:Die erste Runde gewinnst du,", "port-delacroix-turnhalle:Remy wird rot.",
+        "port-delacroix-turnhalle:Wer in der Halle ist, sieht",
         "port-delacroix-turnhalle:Er sieht nicht Remy an und",
         "port-delacroix-turnhalle:Die Halle hört es. Sie",
         "port-delacroix-turnhalle:Die Frau mit dem weißen Haar",
         "port-delacroix-turnhalle:Miss Odile stellt die Figuren",
-        "port-delacroix-turnhalle:Miss Odile setzt sich dir",
+        "port-delacroix-turnhalle:Miss Odile tritt dir gegenüber",
         "port-delacroix-turnhalle:Miss Odile sieht es an. Sie",
         "port-delacroix-turnhalle:Miss Odile legt ihren König",
         "port-delacroix-turnhalle:Miss Odile hat gewonnen. Sie",
-        "port-delacroix-turnhalle:Aber als sie steht, steht die",
+        "port-delacroix-turnhalle:Aber als sie sich aufrichtet,",
         "port-delacroix-turnhalle:Remy sieht dich lange an.",
         "port-delacroix-turnhalle:Die ganze Halle klatscht im",
         "port-delacroix-turnhalle:Remy poliert seine Trompete",
@@ -213,9 +215,10 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-pavillon:Slick legt seinen König nicht", "riverton-pavillon:Slick spielt unten auf der",
         "riverton-pavillon:Slick nickt dir zu.",
         "riverton-pavillon:{angesprochen:Ein Mädchen mit", "riverton-wohnwagen:Draußen läuft der Fluss",
-        "silicon-bay-akademie:{linGetroffen:{~Auf den", "silicon-bay-akademie:Dr. Lin sitzt lange still.",
+        "silicon-bay-akademie:{linGetroffen:{~Auf den",
         "silicon-bay-akademie:{theoGetroffen:{~Theo tippt", "silicon-bay-akademie:Er heißt Theo. Er meint es",
-        "silicon-bay-akademie:Theo sieht dich an, als", "silicon-bay-akademie:{angesprochen:Vom Ringlicht",
+        "silicon-bay-akademie:Theo hört kurz auf zu tippen,",
+        "silicon-bay-akademie:{angesprochen:Vom Ringlicht",
         "silicon-bay-akademie:Nova sieht dich an und dann", "silicon-bay-aussen:Dash kauft dir den Burrito",
         "silicon-bay-aussen:{rivale} sieht zurück zur", "summit-city-aussen:Ein Brunnen mit einem",
         "summit-city-aussen:Das Mädchen vom Brunnen", "summit-city-aussen:{~Am Drachenbrunnen liegt",
@@ -250,7 +253,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Lily schiebt das Plastikpferd", "maple-falls-clubraum:Coach Delgado hat die",
         "pinewood-camp-aussen:Er drückt dir einen", "pinewood-camp-aussen:Sam springt auf und reißt die",
         "pinewood-camp-aussen:Dex und Mae klatschen sich", "pinewood-camp-aussen:Ezra reißt ein Blatt von",
-        "port-delacroix-aussen:Am Kai liegt ein Boot", "port-delacroix-turnhalle:Remy legt die Trompete weg.",
+        "port-delacroix-aussen:Am Kai liegt ein Boot",
+        "port-delacroix-turnhalle:Remy klemmt die Trompete unter",
         "port-delacroix-werkstatt:Céleste sieht auf den Hocker.", "riverton-aussen:{rivale} steht unter dem",
         "riverton-aussen:Eli spielt heute unter der", "riverton-aussen:Eli sitzt am Rand unter der",
         "riverton-bahnhofshalle:Pops bündelt Zeitungen. Er", "summit-city-aussen:Sol lacht und schiebt dir",
@@ -330,11 +334,11 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:Es ist wie ein Sturm. Aber du",
         "desert-springs-garage:Er beginnt zu lachen. Das",
         "desert-springs-garage:Du denkst an einen Wohnwagen", "desert-springs-garage:Oben ein Wasserfall.",
-        "ghost-town-saloon:Durch die Schwingtür siehst", "ironwood-aussen:Der Fernbus nach Silicon Bay",
+        "ironwood-aussen:Der Fernbus nach Silicon Bay",
         "maple-falls-wohnzimmer:Du sagst alles in einem",
         "port-delacroix-werkstatt:Claire hat aufgepasst. Das",
         "riverton-bahnhofshalle:Mit jedem Schlag wird die", "riverton-pavillon:Am Montag, nach der Schule,",
-        "summit-city-bergladen:Auf der Theke steht ein",
+        "summit-city-bergladen:Auf der Theke steht ein", "summit-city-aussen:Die Hütte der Großmeisterin",
     ),
     "raum": (
         "port-delacroix-turnhalle:Am nächsten Morgen ist die Halle",

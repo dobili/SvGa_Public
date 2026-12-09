@@ -212,13 +212,16 @@ You pocket it. You've gotten into the habit of pocketing things. #sprecher:erzae
 // Übergang ins Gespräch mit ihr (orte.json, `wenn` am Übergang mit derselben Bedingung).
 {einladungGesehen and not testteamBrueckeDurch and not ankunftSiliconBayGesehen: -> testteam_bruecke}
 {glasbrueckeGesehen:
-    Glass under your shoes. Twelve meters below, the highway, a river of white and red lights. #sprecher:erzaehler #stelle:held>92,19
+    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1 und 2): 92,19 lag im Baum neben der Rampe (ntKahlCity1 auf 91,18), der Held blieb am Ostrand; 72,11 ist mitten auf dem Glasdeck über der Autobahn.
+    Glass under your shoes. Twelve meters below, the highway, a river of white and red lights. #sprecher:erzaehler #stelle:held>72,11
     -> END
 }
 ~ glasbrueckeGesehen = true
-The bridge is made of glass. The floor, the railing, everything. #sprecher:erzaehler #stelle:held>92,19
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1 und 2): Feld 72,11 auf dem Glasdeck (vorher 92,19 im Baum, der Held blieb am Ostrand).
+The bridge is made of glass. The floor, the railing, everything. #sprecher:erzaehler #stelle:held>72,11
 Twelve meters below, the lights of the highway flow by. #sprecher:erzaehler
-Juno walks on tiptoe, holding on to you. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 3): Juno folgt als Begleiterin ein Feld neben dem Helden, sie hält sich nicht fest.
+Juno walks close beside you, on tiptoe. #sprecher:erzaehler
 How do you know this will hold? #sprecher:juno #stimmung:ueberrascht
 * [“It'll hold.”]
 * [“I don't know.”]

@@ -79,15 +79,17 @@ Am Morgen steht ihr davor. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 * [Hinsehen]
 - Die Arena ist rund und weiß, mit einem Dach wie eine Muschel. Über dem Eingang hängt das Band mit acht Gesichtern. #sprecher:erzaehler #musik:arena #schwenk:ca7Arena
 Deines hat noch immer Ketchup am Kinn. #sprecher:erzaehler
-Auf dem Platz stehen Busse. Der graue mit den Rostflecken. #sprecher:erzaehler
-Ein Kleinbus mit „RIVERTON“ aus Klebeband. #sprecher:erzaehler
-Ein türkisfarbener Lastwagen, aus dem es dampft. Ein Pick-up mit einem Zahnstocher am Rückspiegel. #sprecher:erzaehler #schwenk:58,40
-Sie sind alle gekommen. #sprecher:mutter #stimmung:ueberrascht #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 15): Busse, Kleinbus, Lastwagen und Pick-up stehen auf der Karte, die Kamera blieb am Eingang; jetzt schwenkt sie zu jedem.
+Auf dem Platz stehen Busse. Der graue mit den Rostflecken, daneben ein Pick-up mit einem Zahnstocher am Rückspiegel. #sprecher:erzaehler #schwenk:cr12WerksbusRost
+Ein Kleinbus mit „RIVERTON“ aus Klebeband. #sprecher:erzaehler #schwenk:ca12KleinbusRiverton
+Ein türkisfarbener Lastwagen, aus dem es dampft. #sprecher:erzaehler #schwenk:sbFoodtruck
+Sie sind alle gekommen. #sprecher:mutter #stimmung:ueberrascht
 * [Zur Treppe sehen]
 - Coach Delgado zählt Köpfe. Mrs. Okafor sehr aufrecht neben Mr. Boateng mit seinem besten Hut. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
-Slick, mit drei Kindern im Schlepptau. #sprecher:erzaehler #schwenk:slickTreppe
-Big Joe, so breit wie zwei. Dr. Lin ohne Kittel. #sprecher:erzaehler #schwenk:bigJoeTreppe
-Miss Odile, Remy, Lou. Mira neben Tomás, auf Zehenspitzen – Dot mit Lockenwicklern. #sprecher:erzaehler #schwenk:odileTreppe
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 17 bis 19): Slick ohne Kinder, Dot steht im Bild neben Slick, Lin trägt im Bild den Kittel; Mira und Tomás stehen neben Lou (Schwenk auf Lou zeigt alle fünf).
+Slick, und neben ihm Dot mit Lockenwicklern. #sprecher:erzaehler #schwenk:slickTreppe
+Big Joe, so breit wie zwei, und Dr. Lin. #sprecher:erzaehler #schwenk:bigJoeTreppe
+Miss Odile, Remy, Lou. Mira neben Tomás, auf Zehenspitzen. #sprecher:erzaehler #schwenk:louTreppe
 Ward steht ein wenig abseits und betrachtet alles, als wäre es eine Stellung. #sprecher:erzaehler #schwenk:wardTreppe
 Acht Clubs. Acht Nadeln an deiner Jacke, und zu jeder gehört ein Gesicht. #sprecher:erzaehler #pause #schwenk:held
 Das kommt ins Tagebuch. Ich hab zwei dabei. #sprecher:juno #stimmung:froh
@@ -109,9 +111,10 @@ Der Weg führt zurück zum Leuchtturm und weiter nach Ghost Town. #sprecher:erza
 
 === arena_ankunft ===
 ~ arenaGesehen = true
-Drinnen ist es kühl und hallt. Tribünen im Kreis, Scheinwerfer, Tische in langen Reihen. #sprecher:erzaehler #musik:aus
-An den Wänden laufen Partien, die niemand spielt. #sprecher:erzaehler
-Sechzehn Punkte für Silber, zweiundzwanzig für Gold. Du hast … {ligapunkte()}. #sprecher:juno #stimmung:neutral
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Keine Tribünen im Kreis und keine Wandbildschirme am Eingang; Kamera zur Bühne mit Tribünen, Scheinwerfern und Bildschirmen, dann zurück.
+Drinnen ist es kühl und hallt. Vorn die Bühne, Tribünen an beiden Seiten, Scheinwerfer, Tische in langen Reihen. #sprecher:erzaehler #musik:aus #schwenk:ca7Buehne
+Über den Tribünen laufen auf Bildschirmen Partien, die niemand spielt. #sprecher:erzaehler
+Sechzehn Punkte für Silber, zweiundzwanzig für Gold. Du hast … {ligapunkte()}. #sprecher:juno #stimmung:neutral #schwenk:held
 {
 - ligapunkte() >= 22:
     Gold-Liga. Und es ist mir vollkommen egal. #sprecher:juno #stimmung:froh
@@ -120,12 +123,13 @@ Sechzehn Punkte für Silber, zweiundzwanzig für Gold. Du hast … {ligapunkte()
 - else:
     Bronze-Liga. Du bist dabei, und alles andere ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 }
-Am Pressetisch sitzt Dr. Lin mit einer Mappe. Mitten in der Halle steht ein Mädchen in einem zu großen Pullover. #sprecher:erzaehler
-Nova dreht sich um. Sie sieht dich über die ganze Halle hinweg und nickt – einmal. #sprecher:erzaehler #pause
-Die Turnierleiterin hebt eine Liste über den Kopf. Wer spielt, meldet sich bei ihr, die erste Runde beginnt gleich. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 und 23): Lin steht am Pressetisch (Szene), Nova sitzt an Tisch eins; Schwenk auf beide.
+Am Pressetisch steht Dr. Lin mit einer Mappe. #sprecher:erzaehler #schwenk:lin
+An Tisch eins sitzt ein Mädchen in einem zu großen Pullover. Nova dreht sich um. Sie sieht dich über die ganze Halle hinweg und nickt – einmal. #sprecher:erzaehler #pause #schwenk:nova
+Die Turnierleiterin hebt eine Liste über den Kopf. Wer spielt, meldet sich bei ihr, die erste Runde beginnt gleich. #sprecher:erzaehler #schwenk:turnierleiterin
 ~ gibFund("teilnehmerausweis")
 * [Den Teilnehmerausweis anstecken]
-- Heute ist Ruhe am Brett. Und heute spielt man ehrlich. #sprecher:ambrose #stimmung:froh
+- Heute ist Ruhe am Brett. Und heute spielt man ehrlich. #sprecher:ambrose #stimmung:froh #schwenk:held
 Es ist lange her, dass ich das von einem Turnier sagen konnte. #sprecher:ambrose #stimmung:froh
 * [„Warst du je auf so einem?“]
 - Dreihundert Leute in einem Saal in New York. Ich fand es gewaltig. #sprecher:ambrose #stimmung:laechelt

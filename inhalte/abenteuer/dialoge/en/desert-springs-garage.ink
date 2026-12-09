@@ -146,7 +146,8 @@ Cards? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Only if you want. Then I'll comment. #sprecher:ambrose #stimmung:nachdenklich
 But you decide. #sprecher:ambrose #stimmung:nachdenklich
 I've learned what happens when it goes the other way round. #sprecher:ambrose #stimmung:still
-Mira leans against the table. She barely reaches over the edge. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 33): Mira hockt am Reifenstapel, sechs Felder vom Clubtisch; auf dem Stapel liegt ein Brett.
+Mira pulls the board off the stack of tires onto her knees and is already setting up. #sprecher:erzaehler
 - (wahl)
 I sacrifice early. Most of the time you can't stop it. #sprecher:mira #stimmung:laechelt
 + [“I want to see if it works.”]
@@ -267,12 +268,14 @@ Ambrose says nothing. But he looks at you the way he has never looked at you bef
     -> mira_erinnerung_wahl
 }
 Evening in the garage. Crickets, a radio from the motel. #sprecher:erzaehler #geraeusch:garage #uhr:abend
-Mira squats on a stack of tires, eating cookies and pretending not to listen. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Mira hockt vor dem Reifenstapel, nicht darauf.
+Mira squats in front of a stack of tires, eating cookies and pretending not to listen. #sprecher:erzaehler
 I never showed anyone the 1858 game. They only printed the result. #sprecher:ambrose #stimmung:alt
 * [“He wrote that it was courage.”]
 - He was being polite. #sprecher:ambrose #stimmung:nachdenklich
 * [“He was never polite. He was insufferable.”]
-- That hits home. On the club table, between a spark plug and a cookie tin, lies the position. #sprecher:erzaehler #musik:ambrose.stolpert #erinnerung #bild:stellung1858
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Der Held stand am Reifenstapel, vier Felder vom Clubtisch; er geht an den Tisch.
+- That hits home. On the club table, between a spark plug and a cookie tin, lies the position. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858
 White stands well. The pawn you could have taken and gone home. #sprecher:erzaehler
 And next to it, the open file. #sprecher:erzaehler
 There. The rook goes there. #sprecher:ambrose #stimmung:nachdenklich
@@ -307,7 +310,8 @@ You look at the position after the bishop move. Before he got flustered – you 
     Against one bishop and a distant rook. #sprecher:erzaehler
 }
 The sacrifice was right! #sprecher:mira #stimmung:ueberrascht #musik:mira
-Mira has jumped down from the stack of tires, her mouth full of cookie. She can't see the board of light, but you've set up the position next to it. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): Mira hockt unverändert am selben Platz.
+Mira has stopped chewing, her mouth full of cookie. She can't see the board of light, but you've set up the position next to it. #sprecher:erzaehler
 The rook is right there! The bishop goes back, so what? #sprecher:mira #stimmung:laechelt
 Then the queen comes over, and the pawn runs, and he can't cover everything anymore. #sprecher:mira #stimmung:laechelt
 That wins. Not right away, but that wins. #sprecher:mira #stimmung:laechelt
@@ -316,7 +320,8 @@ Who played this? #sprecher:mira #stimmung:ueberrascht
 - But he hesitated afterwards. This here is nonsense. #sprecher:mira #stimmung:nachdenklich
 That's fear. #sprecher:mira #stimmung:nachdenklich
 He sacrificed correctly and then got scared. Tell him that. #sprecher:mira #stimmung:nachdenklich
-Ambrose is sitting on an oil drum. For the third time since his death. #sprecher:erzaehler #musik:aus #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): Ambrose steht mitten im Raum, kein Kanister in der Nähe; Sitzen per #stelle gibt es nicht.
+Ambrose stands very still, in the middle of the garage. #sprecher:erzaehler #musik:aus #geist:ambrose
 It was right. It was right the whole time. #sprecher:ambrose #stimmung:still
 I would have won the match. If after his bishop move I had taken one breath and counted. #sprecher:ambrose #stimmung:bitter
 I believed my mistake was the courage. My mistake came afterwards. #sprecher:ambrose #stimmung:nachdenklich
@@ -371,11 +376,14 @@ If you don't know what a mate after a sacrifice looks like, you're done in twelv
 
 === tomas_erstes_treffen ===
 ~ tomasGetroffen = true
-A car up on jacks, tools on the wall, and between oil drums a round club table with four chairs. Boots stick out from under the car. #sprecher:erzaehler #geraeusch:garage
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18, 19): Das Auto ist nicht aufgebockt, Tomás steht neben dem Auto, die Fässer stehen nicht um den Tisch.
+An old car, a workbench, oil drums and a round club table with four chairs. Next to the car someone is wiping their hands on a rag. #sprecher:erzaehler #geraeusch:garage
 Mira only talks once it's dark. Before that, only to the board. #sprecher:tomas #stimmung:neutral
-He rolls out, a wrench in his hand. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): Tomás liegt nicht unter dem Auto.
+He stuffs the rag into his pocket. #sprecher:erzaehler
 I'm Tomás. The brother, the club and the supervision. #sprecher:tomas #stimmung:laechelt
-On the shelf above the workbench gleams a trophy. Made from a soda can, cut open, bent, held together with wire. #sprecher:erzaehler #bild:dosenpokal
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): Der Pokal steht auf dem Werkzeugschrank an der Wand.
+On the tool cabinet by the wall gleams a trophy. Made from a soda can, cut open, bent, held together with wire. #sprecher:erzaehler #bild:dosenpokal
 She made it herself. At six. #sprecher:tomas #stimmung:laechelt
 There was a guy from Riverton in the paper with a whole shelf of them. #sprecher:tomas #stimmung:laechelt
 She said: if he's allowed, so is she. #sprecher:tomas #stimmung:lacht
@@ -402,7 +410,8 @@ You know who you'll send it to. #sprecher:erzaehler
 
 === dot_vorher ===
 {angesprochen:An old lady in hair curlers puts aside a half-written letter and comes over to you.|An old lady in hair curlers is writing a letter and glances up briefly.} #sprecher:erzaehler
-Chess is in the garage, honey. But not until Mira's back from the canyon. #sprecher:dot #stimmung:laechelt
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 21): Dot steht jetzt den ganzen Tag an ihrer Theke in der Garage (Tagesablauf).
+Chess is right here in the garage, honey. But not until Mira's back from the canyon. #sprecher:dot #stimmung:laechelt
 -> END
 === dot_warten ===
 {not dotGetroffen: -> dot_margaret ->}
@@ -414,12 +423,14 @@ Tomás first, honey. I'm after him. #sprecher:dot #stimmung:laechelt
 === dot_margaret ===
 ~ dotGetroffen = true
 ~ margaretErzaehlt = true
-Dot is seventy and wears hair curlers at any time of day. In the motel, behind her counter, hangs a world map full of pins, she says. #sprecher:erzaehler #geraeusch:motel
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): Die Weltkarte hängt in der Garage über Dots Theke.
+Dot is seventy and wears hair curlers at any time of day. Behind her counter hangs a world map full of pins. #sprecher:erzaehler #geraeusch:motel
 From every pin a thread runs to a postcard. #sprecher:erzaehler #bild:weltkarte_nadeln
 Correspondence chess. Fifty years. #sprecher:dot #stimmung:laechelt
 One fellow in Reykjavík takes four months per move; he goes to sea. #sprecher:dot #stimmung:laechelt
 A lady in Cape Town cheats, I think. But charmingly. #sprecher:dot #stimmung:lacht
-She taps a pin in the northeast. No thread hangs from it anymore. #sprecher:erzaehler #bild:aus
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): Die Karte hängt hoch an der Wand, Dot steht drei Felder davor.
+She points at a pin in the northeast. No thread hangs from it anymore. #sprecher:erzaehler #bild:aus
 I had one here, for forty years. Margaret. #sprecher:dot #stimmung:nachdenklich #musik:mapleFalls
 From some little town with a waterfall. I never saw her. #sprecher:dot #stimmung:nachdenklich
 In her last letter she wrote that she was tidying up now. Then nothing more came. #sprecher:dot #stimmung:bitter
@@ -429,7 +440,8 @@ I was better. I don't like saying that when someone can't argue back anymore. #s
 - Dot looks at you. #sprecher:erzaehler
 You're from that little town. #sprecher:dot #stimmung:ueberrascht
 * [“I live in her house.”]
-- She takes off her reading glasses and puts them back on. Then she sets down a stack of postcards. #sprecher:erzaehler #bild:postkarten_wasserfall
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 23): Die Postkarten kommen auf ihre Theke.
+- She takes off her reading glasses and puts them back on. Then she sets a stack of postcards on the counter. #sprecher:erzaehler #bild:postkarten_wasserfall
 A waterfall on top. #sprecher:erzaehler
 Then maybe you know what she would have played. #sprecher:dot #stimmung:nachdenklich #bild:aus
 ~ gibFund("postkartenMargaret")

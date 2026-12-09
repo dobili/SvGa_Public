@@ -50,9 +50,6 @@ GEPRUEFT: dict[str, str] = {
     "liegt:slickWohnwagen:riverton-wohnwagen.dosentrophaeen": (
         "Die Steinplatte liegt auf dem Bett, nicht Slick."
     ),
-    "bild:miraStein:weg-delacroix-desert.mira_stein": (
-        KLEIN + " (Reisebrett): Mira läuft damit davon; im Abgang nicht nötig"
-    ),
     # Akt 1
     "sitzt:coachDelgado:maple-falls-clubraum.coach_erstes_treffen": (
         "„Am Fenster sitzt ein Junge … das ist Sam“: gemeint ist Sam, und Sam sitzt (Szene sitzt rechts)."
@@ -64,14 +61,9 @@ GEPRUEFT: dict[str, str] = {
     ),
     # Akt 2 bis 4: andere Person, Rückblick, kleiner Gegenstand, Bild zeigt es
     "bild:pepe:bayou.pepe_erstes": KLEIN + " (Streichholz)",
-    "bild:victor:capital-arena-halle.aussage_victor": (
-        "Der Satz handelt von Graham Hale (Telefon), nicht von {rivale}."
-    ),
-    "bild:victor:capital-arena-halle.vor_dem_finale": "Verneinung: „Graham hält kein Telefon in der Hand.“",
     "bild:wanderer:capital-arena-aussen.wanderer_buch": (
         "Übergabe im Gespräch: Er zeigt das gebundene Bündel, das er gleich weitergibt; kein Dauerzustand."
     ),
-    "bild:tomas:desert-springs-garage.tomas_erstes_treffen": KLEIN + " (Schraubenschlüssel)",
     "bild:dash:silicon-bay-aussen.dash_erstes_treffen": KLEIN + " (Burrito)",
     "bild:earl:weg-desert-summit.earl_k": KLEIN + " (Glasrohr, das er gerade dreht)",
     "bild:remy:port-delacroix-turnhalle.odile_hand": "Das Bild zeigt Remy mit dem Instrument in der Hand.",
@@ -86,6 +78,10 @@ GEPRUEFT: dict[str, str] = {
     ),
     "sitzt:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "„Sie sitzt schon da“ meint Nova (eigener Eintrag), nicht die Turnierleiterin."
+    ),
+    "sitzt:turnierleiterin:capital-arena-halle.pause_nach_runde2": (
+        "„Dort sitzt schon Nova Sinclair“ meint Nova an Tisch eins (Szene: sitzt), nicht die "
+        "Turnierleiterin (Spieltest 9.12.2026, streng-0175-akt4 Nr. 28)."
     ),
 }
 

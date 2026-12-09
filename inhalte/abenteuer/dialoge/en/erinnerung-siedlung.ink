@@ -47,14 +47,16 @@ The moonlight turns yellow. It's a candle, burned far down. #sprecher:erzaehler 
 The roses on the wall dance in the flicker. #sprecher:erzaehler
 My hands lie on a blanket. They are very thin. #sprecher:ambrose #stimmung:jung
 Nothing hurts. The fever has just gone, the way the tide goes out. #sprecher:ambrose #stimmung:jung
-On the chair beside the bed stands the board. Someone has undone the threads. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 1): Das Brett steht im Bild auf dem Tischchen hinter dem Stuhl, nicht auf dem Stuhl.
+Beside the bed a chair, and behind it a little table with the board. Someone has undone the threads. #sprecher:erzaehler
 The pieces stand free. #sprecher:erzaehler
 Beside the board, a letter torn open. One line, upright as a fence: “39. … Queen takes g3, check.” #sprecher:erzaehler #bild:zettel_39
 So he has moved. His move traveled after me, eleven days through the snow, all the way to a room with roses. #sprecher:ambrose #stimmung:jung #bild:aus
 Mister? #sprecher:gideon #stimmung:ueberrascht
 In the doorway stands a big man in a leather apron with arms like beams. He carries a bowl as if it were made of glass. #sprecher:erzaehler #gehe:gideon>6,8
 Gideon. Set it down. #sprecher:ambrose #stimmung:jung
-Sit. Look here. #sprecher:ambrose #stimmung:jung
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): Gideon blieb die ganze Erinnerung in der Tür; jetzt kommt er ans Bett (Stuhl und Tischchen daneben).
+Sit. Look here. #sprecher:ambrose #stimmung:jung #gehe:gideon>3,5
 I'll show you how the game got here. Only the last moves – guess along. #sprecher:ambrose #stimmung:jung
 -> zug37
 
@@ -134,7 +136,8 @@ My sister. Claire. #sprecher:ambrose #stimmung:jung
 The address is inside the lid. And nobody touches the position. #sprecher:ambrose #stimmung:jung
 It's his move. #sprecher:ambrose #stimmung:jung
 ~ kerzeGesehen = true
-Boots on the stairs, heavy, step by step. Below, a horse. #sprecher:erzaehler #klang:stiefel_pferd #geraeusch:aus #gehe:gideon>rueckkehr
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 3): Im Bild nur eine Tür, keine Treppe: die Treppe liegt hinter der Tür.
+Beyond the door, boots on the stairs, heavy, step by step. Down outside the house, a horse. #sprecher:erzaehler #klang:stiefel_pferd #geraeusch:aus #gehe:gideon>rueckkehr
 Hooves moving away. #sprecher:erzaehler
 It's quiet. Beautifully quiet. #sprecher:erzaehler #musik:aus
 The flame grows small. It turns blue. #sprecher:erzaehler
@@ -148,7 +151,8 @@ It goes out. #sprecher:erzaehler #pause:2
     -> END
 }
 Moonlight. The colors come back, and your hands are your own – they're wet. #sprecher:erzaehler #erinnerung:aus
-Ambrose stands at the window, looking down the street, to the north. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 4): Auf der Erinnerungskarte erscheint Ambrose nicht (begleiter.ts: keine Begleiter in Erinnerungen); Bildwunsch notiert.
+Ambrose can't be seen. His voice comes from the window, as if he were looking down the street, to the north. #sprecher:erzaehler
 * [“It got there. Hale wrote it down.”]
 - Yes. Gideon did everything I asked of him. #sprecher:ambrose #stimmung:still
 He sent the board to Maple Falls. He carved a stone. #sprecher:ambrose #stimmung:laechelt

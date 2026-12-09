@@ -1376,6 +1376,19 @@
       }
     },
     {
+      "name": "tabletleserin",
+      "typ": "statist",
+      "feld": [30, 58],
+      "eigenschaften": {
+        "tun": "sitzt auf der Bank und spielt auf dem Tablet Schach gegen die Maschine",
+        "wann": "tag",
+        "von": "30,58",
+        "bis": "30,58",
+        "sitzt": "rechts",
+        "sagt": "statist.siliconBay.aussen.tabletleserin"
+      }
+    },
+    {
       "name": "hausmeister",
       "typ": "statist",
       "feld": [26, 31],

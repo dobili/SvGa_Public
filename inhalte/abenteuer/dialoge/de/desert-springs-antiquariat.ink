@@ -66,7 +66,8 @@ Was hier liegt, hat schon einmal jemandem gehört. #sprecher:okoro #stimmung:lae
 // Kapitel 44 (Roman): sieben Kisten im Keller, Ambroses eigene Briefe nach Jahren gebündelt,
 // das Siegel mit einer Fesselung wie in Ironwood.
 ~ okoroGetroffen = true
-Dot hat dich geschickt? Der Kram von dem Brückenbauer liegt im Keller. #sprecher:okoro #stimmung:nachdenklich #geraeusch:antiquariat
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Der Held stand hinter dem Schalter neben Mr. Okoro; er geht davor.
+Dot hat dich geschickt? Der Kram von dem Brückenbauer liegt im Keller. #sprecher:okoro #stimmung:nachdenklich #geraeusch:antiquariat #gehe:held>16,8
 Mein Vorgänger hat ihn mit dem Gebäude von der Bahn übernommen. #sprecher:okoro #stimmung:nachdenklich
 Pläne, Rechnungen, ein Sextant. Ich wollte es immer durchsehen. #sprecher:okoro #stimmung:laechelt
 Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
@@ -74,8 +75,9 @@ Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
     Du legst den Umschlag aus Ironwood auf den Schalter. Mr. Okoro sieht ihn lange an. #sprecher:erzaehler
 }
 Warte. Ich hole sie dir herauf. #sprecher:okoro #stimmung:neutral
-Er verschwindet die Kellertreppe hinunter und kommt mit einer staubigen Kiste wieder. Darin sieben Bündel. #sprecher:erzaehler
-In der Kiste Briefe, In der vierten Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr. 1863. 1864. 1865. #sprecher:erzaehler #bild:briefbuendel
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe, aber eine Bodenluke hinten im Laden; der Satz mit der Kiste war kaputt.
+Er geht nach hinten zur Bodenluke und holt eine staubige Kiste herauf. #sprecher:erzaehler #gehe:okoro>3,8
+Er trägt sie zum Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel #gehe:okoro>16,5
 Die Schrift darauf ist schräg und ungeduldig. Meine. #sprecher:ambrose #stimmung:still #bild:aus
 Er hat sie aufgehoben. Jeden. #sprecher:ambrose #stimmung:still
 Unter dem Bündel 1866 liegt ein einzelnes Blatt, zweimal gefaltet, mit Wachs verschlossen. Ins Wachs ist eine Stellung gedrückt. #sprecher:erzaehler
@@ -104,7 +106,8 @@ Hale. Der Mann, der jede Niete signiert. #sprecher:ambrose #stimmung:ueberrascht
 ~ briefGelesen = true
 Du brichst das Wachs. #sprecher:erzaehler #klang:siegel #musik:aus
 Zwölf Zeilen. Senkrecht, gerade, jede gleich lang. #sprecher:erzaehler #bild:hales_brief
-Du liest laut, bei einer Glühbirne, für jemanden, der sehr lange gewartet hat. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 27): Ambrose verschwand für das ganze Vorlesen.
+Du liest laut, bei einer Glühbirne, für jemanden, der sehr lange gewartet hat. #sprecher:erzaehler #geist:ambrose
 „Whitlock, mein neununddreißigster Zug ist seit Dienstag unterwegs zu Ihnen. Sie werden zurückschlagen müssen.“ #sprecher:erzaehler
 „Danach stehen wir in einem Endspiel, und ich weiß nicht, wie es ausgeht. Ich weiß es zum ersten Mal nicht, und es gefällt mir.“ #sprecher:erzaehler
 „Ich habe Ihnen 1859 ein Wort geschrieben, für das ich mich seither schäme. Ich hielt Ihr Spiel für Leichtsinn.“ #sprecher:erzaehler

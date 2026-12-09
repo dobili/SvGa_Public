@@ -56,10 +56,16 @@ VAR spruchkarteErklaert = false
 }
 // Kapitel 43 (Roman): Desert Springs ist eine Straße. Musik sparsam, Windspiel.
 ~ ankunftDesertSpringsGesehen = true
-Desert Springs ist eine Straße. Eine Tankstelle, ein Diner, an dessen Leuchtreklame drei Buchstaben fehlen. #sprecher:erzaehler #musik:desertSprings #geraeusch:wueste #schwenk:ds6TankstelleGross
-Ein Motel mit zwölf Türen in zwölf Farben. Im Schwimmbecken ohne Wasser hat jemand Kakteen gepflanzt. #sprecher:erzaehler #schwenk:wds6Motelzeile
-Am Ortseingang ein Schild: „Desert Springs. Einwohner: 211. Schachspieler: 211.“ #sprecher:erzaehler #bild:ortsschild_211 #schwenk:ds13Ortsschild
-Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #bild:aus #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 16): Der Schwenk zeigte nur die Tankstelle; das Diner (ohne fehlende Buchstaben) bekommt einen eigenen Schwenk.
+Desert Springs ist eine Straße. Eine Tankstelle. #sprecher:erzaehler #musik:desertSprings #geraeusch:wueste #schwenk:ds6TankstelleGross
+Ein Diner mit rot-weißer Markise, darüber in roten Buchstaben: DINER. #sprecher:erzaehler #schwenk:mf4Diner
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15): Das Motel hat vier bunte Türen; das Becken liegt nicht im Ausschnitt der Motelzeile.
+Ein Motel mit bunten Türen, jede in einer anderen Farbe. #sprecher:erzaehler #schwenk:wds6Motelzeile
+Im Schwimmbecken ohne Wasser hat jemand Kakteen gepflanzt. #sprecher:erzaehler #schwenk:wdsPoolKakteen
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Das Zwischenbild ortsschild_211 zeigt ein leeres Schild im Mittagslicht; das Kartenschild trägt die Aufschrift.
+Am Ortseingang ein Schild: „Desert Springs. Einwohner: 211. Schachspieler: 211.“ #sprecher:erzaehler #schwenk:ds13Ortsschild
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 17): Ambrose war in der ganzen Ankunft nicht im Bild.
+Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #schwenk:held #geist:ambrose
 // Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
 // Mira hat „morgen“ gesagt, also erst schlafen, dann ist der nächste Tag.
 {versoehnungGesehen:
@@ -181,7 +187,8 @@ Unentschieden! Volltanken reicht nicht, du musst auch losfahren – noch mal? #s
 // Kapitel 46 (Roman): Nacht am Beckenrand, Sternschnuppen (#teilchen), eigenes Stück motel.nacht;
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
-In der Nacht sitzt du am Rand des Schwimmbeckens, die Füße zwischen den Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,34
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): Der Held stand mitten im Becken und kann nicht sitzen; jetzt steht er am Rand.
+In der Nacht stehst du am Rand des Schwimmbeckens, unter dir die Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32
 Das Telefon summt. Juno. #sprecher:erzaehler #klang:handy
 Sieben! Ich hab's nachgezählt. #sprecher:juno #stimmung:froh
 Blatt, Buch, Achteck, Zahnrad, Glas, Lyra, Kaktus. Der Kaktus kriegt Glitzer. #sprecher:juno #stimmung:froh
@@ -221,7 +228,8 @@ Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhne
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
-Zwei Tage später steigt Mama morgens aus dem Zug aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #gehe:mamaZug>held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
+Zwei Tage später kommt Mama mit dem Morgenzug aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #licht:tag #gehe:mamaZug>held
 Es ist dicker geworden. #sprecher:erzaehler
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt
@@ -283,6 +291,6 @@ Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm 
 ~ highwayAufbruchGesehen = true
 Hässlich. Und vollkommen richtig. #sprecher:ambrose #stimmung:lacht
 Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprecher:ambrose #stimmung:lacht
-Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, über der Tür ein Neonschild: „ING'S DINER“. #sprecher:erzaehler #uhr:10
-Das K fehlt. Mama hält zum Tanken. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
+Die Straße flimmert, Stunde um Stunde nichts als Sand. Am nächsten Diner, sagt Mama, wird getankt. #sprecher:erzaehler #uhr:10
 -> END

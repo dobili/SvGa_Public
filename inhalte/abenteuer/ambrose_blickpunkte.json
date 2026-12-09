@@ -205,7 +205,7 @@
   },
   {
     "karte": "wegIronwoodSilicon.glasbruecke",
-    "feld": [50, 15],
+    "feld": [76, 11],
     "radius": 3,
     "knoten": "blick_wegIronwoodSilicon_glasbruecke_glas"
   },

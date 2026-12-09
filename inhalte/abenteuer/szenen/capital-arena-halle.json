@@ -393,7 +393,8 @@
     },
     {
       "name": "lin",
-      "feld": [5, 14]
+      "feld": [1, 13],
+      "blick": "oben"
     },
     {
       "name": "grahamHale",

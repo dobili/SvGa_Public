@@ -66,7 +66,8 @@ Everything here once belonged to somebody. #sprecher:okoro #stimmung:laechelt
 // Kapitel 44 (Roman): sieben Kisten im Keller, Ambroses eigene Briefe nach Jahren gebündelt,
 // das Siegel mit einer Fesselung wie in Ironwood.
 ~ okoroGetroffen = true
-Dot sent you? The bridge builder's stuff is in the cellar. #sprecher:okoro #stimmung:nachdenklich #geraeusch:antiquariat
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Der Held stand hinter dem Schalter neben Mr. Okoro; er geht davor.
+Dot sent you? The bridge builder's stuff is in the cellar. #sprecher:okoro #stimmung:nachdenklich #geraeusch:antiquariat #gehe:held>16,8
 My predecessor took it over from the railroad along with the building. #sprecher:okoro #stimmung:nachdenklich
 Plans, invoices, a sextant. I always meant to go through it. #sprecher:okoro #stimmung:laechelt
 Then a book always got in the way. #sprecher:okoro #stimmung:laechelt
@@ -74,8 +75,9 @@ Then a book always got in the way. #sprecher:okoro #stimmung:laechelt
     You lay the envelope from Ironwood on the counter. Mr. Okoro looks at it for a long time. #sprecher:erzaehler
 }
 Wait. I'll bring it up for you. #sprecher:okoro #stimmung:neutral
-He disappears down the cellar stairs and comes back with a dusty crate. #sprecher:erzaehler
-In the crate, letters, In the fourth, letters, bundled with string, one bundle per year. 1863. 1864. 1865. #sprecher:erzaehler #bild:briefbuendel
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe, aber eine Bodenluke hinten im Laden; der Satz mit der Kiste war kaputt.
+He goes to the floor hatch at the back of the shop and brings up a dusty crate. #sprecher:erzaehler #gehe:okoro>3,8
+He carries it to the counter. In the crate, letters, bundled with string, one bundle per year: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel #gehe:okoro>16,5
 The handwriting on them is slanted and impatient. Mine. #sprecher:ambrose #stimmung:still #bild:aus
 He kept them. Every one. #sprecher:ambrose #stimmung:still
 Under the 1866 bundle lies a single sheet, folded twice, sealed with wax. A position is pressed into the wax. #sprecher:erzaehler
@@ -104,7 +106,8 @@ Hale. The man who signs every rivet. #sprecher:ambrose #stimmung:ueberrascht
 ~ briefGelesen = true
 You break the wax. #sprecher:erzaehler #klang:siegel #musik:aus
 Twelve lines. Upright, straight, each the same length. #sprecher:erzaehler #bild:hales_brief
-You read aloud, by a single light bulb, for someone who has waited a very long time. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 27): Ambrose verschwand für das ganze Vorlesen.
+You read aloud, by a single light bulb, for someone who has waited a very long time. #sprecher:erzaehler #geist:ambrose
 “Whitlock, my thirty-ninth move has been on its way to you since Tuesday. You will have to recapture.” #sprecher:erzaehler
 “After that we stand in an endgame, and I do not know how it ends. For the first time I do not know, and I like it.” #sprecher:erzaehler
 “In 1859 I wrote you a word I have been ashamed of ever since. I took your play for recklessness.” #sprecher:erzaehler

@@ -1323,3 +1323,5 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       ein Kartenbild; das zeichnet Claude.
       Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
       **Antwort:** „N3423 geliefert“ (mit Dateinamen) oder „N3423: ohne Nr. X“.
+      Nachtrag 9.12.2026: 7. Gideon: „Sitting on an invisible chair, eyes open, hands on lap“
+         (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.

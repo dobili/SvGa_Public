@@ -1,5 +1,66 @@
 {
   "moebel": {
+    "mf12Kioskwagen": {
+      "quelle": "spiel/eigene/kioskwagen.png",
+      "breite": 64,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "strassenmoebel",
+      "zustand": "neu",
+      "stil": "modern",
+      "blick": "unten",
+      "maske_fein": ["................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", ".##############.", ".##############.", ".##############.", ".##############.", "................"],
+      "sortierlinie": 60,
+      "beschreibung": "Patels Verkaufswagen: Zeitungen, Comics, Limo, die hochgeklappte Klappe als bunte Markise auf zwei Stangen; zwischen Markise und Theke offen, damit Patel dahinter zu sehen ist (Gemini S36, werkzeuge/gemini_schluss_0812.py, 8.12.2026; maple-falls-park.ink kiosk: „Hinter der Klappe sortiert ein Mann Zeitschriften“)"
+    },
+    "mf12FundSpringer": {
+      "quelle": "spiel/eigene/fensterbank_springer.png",
+      "breite": 5,
+      "hoehe": 7,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "steht auf der Fensterbank",
+      "beschreibung": "Holzspringer aus dem Pavillon von Riverton, winzig (Fund pavillonspringer; flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; T15 Fensterbank)"
+    },
+    "mf12FundZahnrad": {
+      "quelle": "spiel/eigene/fensterbank_zahnrad.png",
+      "breite": 5,
+      "hoehe": 5,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "steht auf der Fensterbank",
+      "beschreibung": "Zahnrad vom Weg nach Ironwood, winzig (Fund zahnrad; flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; T15 Fensterbank)"
+    },
+    "mf12FundMuschel": {
+      "quelle": "spiel/eigene/fensterbank_muschel.png",
+      "breite": 5,
+      "hoehe": 4,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "steht auf der Fensterbank",
+      "beschreibung": "Muschel mit Loch vom Weg nach Port Delacroix, winzig (Fund muschelMitLoch; flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; T15 Fensterbank)"
+    },
+    "mf12FundLinse": {
+      "quelle": "spiel/eigene/fensterbank_linse.png",
+      "breite": 4,
+      "hoehe": 4,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "steht auf der Fensterbank",
+      "beschreibung": "Leuchtturmlinse vom Weg nach Capital, winzig (Fund leuchtturmlinse; flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; T15 Fensterbank)"
+    },
     "wzKuehlschrank": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/12_Kitchen_Black_Shadow_Singles_16x16/Kitchen_Shadow_Singles_159.png",
       "breite": 16,

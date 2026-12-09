@@ -34,6 +34,7 @@
     {
       "moebel": "mf12Fensterbank",
       "feld": [9, 2],
+      "id": "fensterbank",
       "an_wand": true,
       "versatz": [0, 4]
     },
@@ -182,6 +183,30 @@
     {
       "moebel": "mf7Tischlampe",
       "auf": "nachttisch"
+    },
+    {
+      "moebel": "mf12FundSpringer",
+      "auf": "fensterbank",
+      "versatz": [-3, 0],
+      "wenn": "gefundenPavillonspringer"
+    },
+    {
+      "moebel": "mf12FundZahnrad",
+      "auf": "fensterbank",
+      "versatz": [3, 0],
+      "wenn": "gefundenZahnrad"
+    },
+    {
+      "moebel": "mf12FundMuschel",
+      "auf": "fensterbank",
+      "versatz": [9, 0],
+      "wenn": "gefundenMuschelMitLoch"
+    },
+    {
+      "moebel": "mf12FundLinse",
+      "auf": "fensterbank",
+      "versatz": [14, 0],
+      "wenn": "gefundenLeuchtturmlinse"
     }
   ],
   "ausloeser": [

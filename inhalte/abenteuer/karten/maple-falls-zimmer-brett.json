@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 40,
+ "nextobjectid": 44,
  "layers": [
   {
    "id": 1,
@@ -1569,6 +1569,118 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "name": "mf12FundSpringer",
+     "type": "moebel",
+     "x": 154,
+     "y": 38,
+     "width": 5,
+     "height": 7,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 0.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "gefundenPavillonspringer"
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "name": "mf12FundZahnrad",
+     "type": "moebel",
+     "x": 160,
+     "y": 40,
+     "width": 5,
+     "height": 5,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 0.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "gefundenZahnrad"
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "name": "mf12FundMuschel",
+     "type": "moebel",
+     "x": 166,
+     "y": 41,
+     "width": 5,
+     "height": 4,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 0.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "gefundenMuschelMitLoch"
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "name": "mf12FundLinse",
+     "type": "moebel",
+     "x": 172,
+     "y": 41,
+     "width": 4,
+     "height": 4,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 0.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "gefundenLeuchtturmlinse"
       }
      ]
     }

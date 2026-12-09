@@ -97,6 +97,9 @@ test("Ansprechprobe einer Karte", async () => {
     let neu = false;
     if (ergebnis === "aktion") {
       await tippe(lauf, seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
+      // Zuwendung der Figur (zuwendungsschicht.ts, data-zuwendung), etwa „botHerrWolff=oben“.
+      const zuwendung = await seite.locator("canvas").first().getAttribute("data-zuwendung");
+      console.log(`  Zuwendung nach dem Aktionsknopf: ${zuwendung ?? "keine"}`);
       const nach = await nachAktion(lauf, ding);
       text = nach.text;
       neu = nach.neu;

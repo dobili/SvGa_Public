@@ -9981,3 +9981,14 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   den Dialog an der Stelle des Helden; nach dem Neuladen zählt sie neu (kein Speicherformat). Der
   Dialog setzt seine Variable selbst; Dauertest pipeline/abenteuer/zeitbruecken.py. Die Einträge
   liefern S1 und S2 mit ihren Dialogen.
+- **Gleise liegen am Boden (Befund des Autors, 9.12.2026, Bahnsteig Ironwood):** Alle Gleise und
+  Gleisbögen (Art „gleis“, ohne Prellböcke) haben `ebene: "boden"`, Karten neu gebaut; Gleise mit
+  `vorn` auf Brücken (Felsbogen) bleiben darüber. Neue Befundart „flach“ in der Z-Prüfung
+  (pipeline/abenteuer/flachtiefe.py). Offen: Das Gleisbild (16 × 32) reicht ein Feld höher als
+  seine Sperre; man kann auf die obere Schiene laufen.
+- **„Was droht?“ zeigt immer den Zug (Befund des Autors, 9.12.2026, Partie gegen Marco):** roter
+  Pfeil bei Schlag, Schach oder Matt, blauer Pfeil und ruhiger Satz sonst (kartenwirkungen.ts).
+- **Schutzzeit jeder Gesprächszeile (Durchläufe Akt 4 und eilig, 9.12.2026):** 250 ms, mit Brett
+  oder Bild 600 ms, die erste Zeile eines Gesprächs 300 ms (dialog/schrittschutz.ts). Jede
+  Dialogzeile wartet mit allen Anweisungen auf die Szene der neuen Karte, höchstens 8 Sekunden
+  (useBuehne.ts, szenebereit.ts).

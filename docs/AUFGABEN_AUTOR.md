@@ -1336,3 +1336,10 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Rücken zu dir sitzt, hat die Lehne vor dem Rücken; im Schlitz zwischen den Streben sieht
       man den Rücken. Schau abends in die Kantine in Ironwood.
       **Antwort:** „N3431 ok“ oder „N3431: Notiz“.
+- [ ] N3432. **Bahnsteig, „Was droht?“, Doppeltipp (Schach-Abenteuer):** (1) Geh in Ironwood
+      auf dem Bahnsteig bis an die Schienen: Du stehst über dem Gleis, nicht mehr darunter (auch
+      Juno). (2) „Was droht?“ in einer Partie: Es gibt immer einen Pfeil, rot mit „Der Gegner will …
+      spielen“ bei Schlag oder Schach, blau mit „Wäre der Gegner am Zug, spielte er …“ bei einem
+      ruhigen Zug. (3) Tippe in einem Gespräch zweimal schnell auf „Weiter“ oder den Aktionsknopf:
+      Keine Zeile wird übersprungen, Zeilen mit Brett oder Bild bleiben etwas länger stehen.
+      **Antwort:** „N3432 ok“ oder „N3432: Notiz“.

@@ -52,7 +52,7 @@ describe("wennSzeneBereit", () => {
     vi.useFakeTimers();
     const tu = vi.fn();
     wennSzeneBereit(spielMit(false), tu);
-    vi.advanceTimersByTime(3000);
+    vi.advanceTimersByTime(8000);
     expect(tu).toHaveBeenCalledTimes(1);
   });
 });

@@ -1438,6 +1438,7 @@
       "hoehe": 32,
       "kollision": false,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "neu",
       "stil": "modern"
     },
@@ -1452,6 +1453,7 @@
       "hoehe": 32,
       "kollision": false,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "neu",
       "stil": "modern"
     },

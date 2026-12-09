@@ -4,6 +4,9 @@
  * (dialog/wahlschutz.ts) und tut nichts. Vorher traf er die Antwort, die an derselben Stelle lag;
  * bei Jo im Park begann so ungelesen „Erst noch eine Partie.“.
  * Szene: Mamas erster Abend im Wohnzimmer; nach „Hab ich irgendwo gelesen …“ folgen Wahlen.
+ * Seit 9.12.2026 (Durchläufe Akt 4 und „eilig“: etwa 80 von 410 Zeilen übersprungen) auch für
+ * Zeilen und den Aktionsknopf (dialog/schrittschutz.ts): Ein Doppeltipp zeigt genau eine neue Zeile,
+ * und ein Doppeltipp auf den Aktionsknopf überspringt die erste Zeile des Gesprächs nicht.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
@@ -68,4 +71,59 @@ test("Doppeltipp auf „Weiter“ wählt keine Antwort, die gerade erst erschien
     geprueft += 1;
   }
   expect(geprueft).toBe(2);
+});
+
+/** Merkt im Browser jeden Text, der im Dialogfenster erscheint (in der Reihenfolge). */
+async function merkeZeilen(seite: Page): Promise<void> {
+  await seite.evaluate(() => {
+    const zeilen: string[] = [];
+    (window as unknown as { __zeilen: string[] }).__zeilen = zeilen;
+    const merke = () => {
+      const text = document.querySelector(".abenteuer-dialog-text")?.textContent ?? "";
+      if (text && zeilen[zeilen.length - 1] !== text) zeilen.push(text);
+    };
+    new MutationObserver(merke).observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+    merke();
+  });
+}
+
+/** Die bisher erschienenen Zeilen. */
+async function zeilen(seite: Page): Promise<string[]> {
+  return seite.evaluate(() => [...(window as unknown as { __zeilen: string[] }).__zeilen]);
+}
+
+test("Doppeltipp auf den Aktionsknopf und auf „Weiter“ überspringt keine Zeile", async ({
+  page,
+}) => {
+  test.slow();
+  await starteMitStand(page, STAND);
+  const aktion = page.getByTestId("abenteuer-aktion");
+  await expect(aktion).toBeVisible({ timeout: 15000 });
+  await merkeZeilen(page);
+  const box = await aktion.boundingBox();
+  if (!box) throw new Error("Aktionsknopf ohne Lage");
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  const dialog = page.getByTestId("abenteuer-dialog");
+  await expect(dialog).toBeVisible({ timeout: 10000 });
+  await page.waitForTimeout(NACH_DOPPELTIPP_MS);
+  // Die erste Zeile steht noch: Der zweite Tipp fiel in die Schutzzeit des neuen Gesprächs.
+  expect(await zeilen(page)).toHaveLength(1);
+  const weiter = page.locator(".abenteuer-dialog-weiter");
+  let geprueft = 0;
+  for (let i = 0; i < 10 && geprueft < 3; i++) {
+    await expect(weiter).toBeEnabled({ timeout: 5000 });
+    const vorher = (await zeilen(page)).length;
+    if (!(await doppeltippeWeiter(page))) break;
+    await page.waitForTimeout(NACH_DOPPELTIPP_MS);
+    if (await page.locator(".abenteuer-dialog-wahlen button").first().isVisible()) break;
+    // Genau eine neue Zeile, keine übersprungen.
+    expect((await zeilen(page)).length).toBe(vorher + 1);
+    geprueft += 1;
+  }
+  expect(geprueft).toBeGreaterThan(0);
 });

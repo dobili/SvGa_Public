@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { stellungAusFen } from "../../schach/stellung";
 import type { Partie } from "../../spiel/partie";
 import {
+  drohungsanzeige,
   mitGegnerAmZug,
   stellungNochGleich,
   waehleZaehlfeld,
@@ -61,5 +62,27 @@ describe("Rechnende Karten: steht die Partie noch?", () => {
       false,
     );
     expect(stellungNochGleich(partie(2), null)).toBe(false);
+  });
+});
+
+describe("Was droht? (Befund des Autors 9.12.2026: immer den Zug zeigen und einordnen)", () => {
+  /** Schwarz mit Nullzug am Zug, ohne Schlag und ohne Schach: Der König geht nach d7. */
+  const NULLZUG = "4k3/8/8/1b6/8/8/1P6/4K3 b - - 0 1";
+
+  it("ein Schlag ist eine echte Drohung: roter Pfeil", () => {
+    const anzeige = drohungsanzeige("4k3/8/8/8/1b6/8/3P4/4K3 b - - 0 1", "b4d2");
+    expect(anzeige.markierungen).toEqual([{ typ: "pfeil", farbe: "rot", von: "b4", nach: "d2" }]);
+    expect(anzeige.text).toContain("Bxd2");
+  });
+
+  it("ein ruhiger Zug wird trotzdem gezeigt, blau und als keine echte Drohung", () => {
+    const anzeige = drohungsanzeige(NULLZUG, "e8d7");
+    expect(anzeige.markierungen).toEqual([{ typ: "pfeil", farbe: "blau", von: "e8", nach: "d7" }]);
+    expect(anzeige.text).toContain("Kd7");
+    expect(anzeige.text).toContain("keine echte Drohung");
+  });
+
+  it("ohne Zug der Engine: kein Pfeil, ehrlicher Satz", () => {
+    expect(drohungsanzeige(NULLZUG, null).markierungen).toEqual([]);
   });
 });

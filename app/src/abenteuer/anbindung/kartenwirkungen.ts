@@ -94,27 +94,43 @@ export function mitGegnerAmZug(fen: string): string | null {
 }
 
 /**
- * „Was droht?“: der beste Zug des Gegners, wenn er jetzt am Zug wäre, als roter Pfeil.
+ * „Was droht?“: der beste Zug des Gegners, wenn er jetzt am Zug wäre, immer als Pfeil und eingeordnet
+ * (Befund des Autors 9.12.2026, Partie gegen Marco: Die Karte sagte nur „keine Drohung“, sollte aber
+ * den Zug zeigen, den der Gegner spielen würde).
  * Regel: Kapitel 4 und 12, Frage „Was will der Gegner?“.
  */
 export async function drohung(fen: string): Promise<Kartenanzeige> {
   const nullzug = mitGegnerAmZug(fen);
   if (!nullzug) return { markierungen: [], text: tSpiel("karte.drohung.schach") };
   const bewertung = await engine.bewerte(nullzug, RECHENZEIT_MS, 1);
-  const uci = bewertung.besterZug;
+  return drohungsanzeige(nullzug, bewertung.besterZug ?? null);
+}
+
+/**
+ * Anzeige zum besten Zug des Gegners in der Stellung mit ihm am Zug (`nullzug`, mitGegnerAmZug):
+ * Schlag, Schach oder Matt ist eine echte Drohung (roter Pfeil, „Der Gegner will … spielen“); ein
+ * ruhiger Zug ist sein Plan, aber keine unmittelbare Gefahr (blauer Pfeil, ruhiger Satz).
+ * Beispiel: Weiß am Zug, Schwarz könnte Lxb2 schlagen → rot „Der Gegner will Lxb2 spielen.“;
+ * Schwarz würde nur f6 ziehen → blau mit „f6“ und „keine echte Drohung“.
+ * Sonderfall: ohne Zug der Engine (kein Zug, Fehler) der Satz „keine Drohung“ ohne Pfeil.
+ */
+export function drohungsanzeige(nullzug: string, uci: string | null): Kartenanzeige {
   const san = uci ? uciZuSan(nullzug, uci) : null;
-  if (!uci || !san || !istDrohung(san)) {
-    return { markierungen: [], text: tSpiel("karte.drohung.keine") };
-  }
-  return {
-    markierungen: [{ typ: "pfeil", farbe: "rot", von: uci.slice(0, 2), nach: uci.slice(2, 4) }],
-    text: tSpiel("karte.drohung.zug", { zug: san }),
+  if (!uci || !san) return { markierungen: [], text: tSpiel("karte.drohung.keine") };
+  const echt = istDrohung(san);
+  const pfeil: Markierung = {
+    typ: "pfeil",
+    farbe: echt ? "rot" : "blau",
+    von: uci.slice(0, 2),
+    nach: uci.slice(2, 4),
   };
+  const text = tSpiel(echt ? "karte.drohung.zug" : "karte.drohung.ruhig", { zug: san });
+  return { markierungen: [pfeil], text };
 }
 
 /**
  * Droht der Zug etwas? Ein Schlag, ein Schach oder ein Matt ist eine Drohung; ein ruhiger Zug
- * nicht (dann sagt die Karte ehrlich, dass gerade nichts droht).
+ * nicht (dann zeigt die Karte ihn trotzdem, als Plan des Gegners).
  */
 function istDrohung(san: string): boolean {
   return /[x+#]/.test(san);

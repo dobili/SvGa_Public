@@ -1,8 +1,8 @@
 /**
  * Wartet auf die Szene der neuen Karte (ausgelagert aus oberweltspiel.ts, damit es ohne Phaser
  * prüfbar ist): oberweltspiel.ts setzt SZENE_BEREIT in der Registry beim Zeigen einer Karte auf
- * false und bei create der Szene auf true; useBuehne.ts lässt eine Dialogzeile mit `#stelle` oder
- * `#gehe` so lange warten.
+ * false und bei create der Szene auf true; useBuehne.ts lässt jede Dialogzeile so lange
+ * warten (seit 9.12.2026 alle Anweisungen, vorher nur `#stelle` und `#gehe`).
  * Abhängigkeiten: keine (nur die Form der Phaser-Registry).
  */
 
@@ -19,8 +19,11 @@ export interface Spielregistry {
 
 /** Schlüssel in der Registry: Steht die Szene der zuletzt gezeigten Karte schon (create gelaufen)? */
 export const SZENE_BEREIT = "szeneBereit";
-/** So lange wartet eine Dialogzeile höchstens auf die neue Szene (ms). */
-const BEREIT_FRIST_MS = 3000;
+/**
+ * So lange wartet eine Dialogzeile höchstens auf die neue Szene (ms). 8 statt 3 Sekunden seit dem
+ * Durchlauf vom 9.12.2026: Auf langsamen Geräten lädt eine Karte mit vielen Bildern länger.
+ */
+const BEREIT_FRIST_MS = 8000;
 
 /**
  * Führt `tu` aus, sobald die Szene der zuletzt gezeigten Karte steht; steht sie schon, sofort.

@@ -68,10 +68,24 @@
     "##################################################~~~~~#####"
   ],
   "objekte": [
-    { "moebel": "rq12SchluesselRostig", "feld": [49, 16], "versatz": [4, 6], "wenn": "nicht gefundenSchluessel" },
+    {
+      "moebel": "rq12SchluesselRostig",
+      "feld": [49, 16],
+      "versatz": [4, 6],
+      "wenn": "nicht gefundenSchluessel"
+    },
     { "moebel": "ri8Klapphocker", "feld": [53, 14] },
-    { "moebel": "rq12AngelHalter", "feld": [53, 15], "versatz": [-2, 6], "vorn": true },
-    { "moebel": "gelaenderHolzWaagrecht", "feld": [50, 14], "versatz": [0, -12] },
+    {
+      "moebel": "rq12AngelHalter",
+      "feld": [53, 15],
+      "versatz": [-2, 6],
+      "vorn": true
+    },
+    {
+      "moebel": "gelaenderHolzWaagrecht",
+      "feld": [50, 14],
+      "versatz": [0, -12]
+    },
     {
       "moebel": "cc4Drechslerei",
       "feld": [1, 9]
@@ -515,6 +529,12 @@
       "feld": [16, 5],
       "massstab": 0.7,
       "versatz": [7, 0]
+    },
+    {
+      "moebel": "cc4Waeschekorb",
+      "feld": [18, 5],
+      "massstab": 0.75,
+      "versatz": [10, 4]
     },
     {
       "moebel": "cc4Fahrplan",
@@ -1215,7 +1235,8 @@
     },
     {
       "name": "rosa",
-      "feld": [53, 14], "sitzt": "unten"
+      "feld": [53, 14],
+      "sitzt": "unten"
     },
     {
       "name": "victor",

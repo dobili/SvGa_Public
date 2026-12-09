@@ -1255,3 +1255,8 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Empfehlung: 80 %, die Prüfung entsprechend anpassen. Noch nicht umgesetzt, weil es deine
       ausdrückliche Vorgabe ändert.
       **Antwort:** „N3422 80 %“ oder „N3422 so lassen“.
+- [ ] N3109. **Ansprechen an Sitzbänken (Akt 1, Cedar Creek):** Schon umgesetzt, Widerspruch
+      genügt. Sprichst du Okafor oder Dunmore auf der Stammbank an und stehst dabei selbst auf der
+      Bank, trittst du vorher auf das freie Feld daneben; du überdeckst die beiden nicht mehr. Herr
+      Wolff dreht sich beim Ansprechen zu dir; stehst du über ihm, siehst du seinen Rücken, weil er
+      nach oben zu dir schaut. **Antwort:** „N3109 ok“ oder wo du noch auf einer Bank stehst.

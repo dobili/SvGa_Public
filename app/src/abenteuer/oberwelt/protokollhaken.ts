@@ -12,7 +12,7 @@
  */
 import Phaser from "phaser";
 import { fusskachel } from "./heldkoerper";
-import { BLICK } from "./zuwendungsschicht";
+import { BLICK, ZUGEWANDT } from "./zuwendungsschicht";
 
 /** So selten schreibt der Haken (ms): genug für ein Foto je Dialogzeile. */
 const TAKT_MS = 200;
@@ -50,7 +50,10 @@ export function figurenImAusschnitt(h: Haken): Protokollfigur[] {
     if (!(kind instanceof Phaser.GameObjects.Sprite) || kind === h.held) continue;
     if (!kind.name || !kind.visible || kind.alpha <= 0) continue;
     if (!Phaser.Geom.Rectangle.Contains(ansicht, kind.x, kind.y)) continue;
-    const blick = kind.getData(BLICK);
+    // Zum Helden gedreht (Spieltest 8.12.2026: Wolff stand als „blickt unten“ im Protokoll, obwohl
+    // er sich zum Helden darüber gedreht hatte): die aktuelle Richtung vor der beim Aufstellen.
+    const zugewandt: unknown = kind.getData(ZUGEWANDT);
+    const blick: unknown = zugewandt ?? kind.getData(BLICK);
     liste.push({
       name: kind.name,
       ...fusskachel(kind, h.kachel),

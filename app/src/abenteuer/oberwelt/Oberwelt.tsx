@@ -10,7 +10,7 @@
  * - useAufgabenrunde.ts: Aufgabenrunden (R30 bis R32), Gedächtnisstellung und Simultan;
  * - useDialogende.ts: Dialoge öffnen und ausführen, was sie angestoßen haben;
  * - useAusloeser.ts: Auslöser und Aktionsknopf (Übergang, Figur, Gegenstand, Statist in der Blase);
- * - useBlickpunkte.ts: Ambroses Satz zu einer Stelle, an der der Held vorbeikommt (regeln/blickpunkte.ts).
+ * - useRuheereignisse.ts: Blickpunkte (Ambrose an einer Stelle) und Zeitbrücken (Ereignis nach freiem Spiel).
  * - useAnsprechen.ts: Die Hauptfigur des laufenden Schritts geht auf den Helden zu und spricht ihn an.
  * Erfolge meldet Erfolgsmelder.tsx; die Wege des Tagebuchs (auch die Revanche) stehen in tagebuchwege.ts.
  * Abhängigkeiten: Hooks oben, Joystick.tsx, Tagebuch.tsx, weltdaten.ts, dialog/Dialog.tsx.
@@ -46,7 +46,7 @@ import { Tagebuch } from "./Tagebuch";
 import { useAufgabenrunde } from "./useAufgabenrunde";
 import { useAusloeser } from "./useAusloeser";
 import { useAnsprechen } from "./useAnsprechen";
-import { useBlickpunkte } from "./useBlickpunkte";
+import { useRuheereignisse } from "./useRuheereignisse";
 import { useBuehne } from "./useBuehne";
 import { andereHoerenIn } from "./hoerweite";
 import { useDialogende } from "./useDialogende";
@@ -148,7 +148,7 @@ export function Oberwelt() {
     draussen: welt !== null && !welt.innen,
   });
   const ungestoert = weltFrei && !warten.offen && hinweis.aktiv === null;
-  useBlickpunkte(k, ungestoert, treffer !== null, oeffneDialog);
+  useRuheereignisse(k, ungestoert, treffer !== null, oeffneDialog);
   useAnsprechen(k, ungestoert, ausl); // Hauptfiguren sprechen an (useAnsprechen.ts)
   const { bleibt, ...kreuz } = useJoysticksteuerung(spiel, hinweis, welt !== null);
 

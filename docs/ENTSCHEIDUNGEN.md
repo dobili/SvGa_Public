@@ -9973,3 +9973,11 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   Sitzfläche), damit niemand hinter ihm bis in die Sitzfläche läuft, brach sechs Dauertests
   (Feinmaske innerhalb der alten, Erreichbarkeit von Odile und Tomás, Gehwege, Tagesabläufe)
   und bleibt offen.
+- **Zeitbrücken (Auftrag Hauptchat und S1, 9.12.2026):** Ereignisse nach einer erzählten Zeitspanne
+  kommen erst nach freier Spielzeit. Daten in `inhalte/abenteuer/zeitbruecken.json` (kennung, wenn,
+  dialog, sekunden, klang optional, karte optional). Die App (regeln/zeitbruecken.ts,
+  oberwelt/useZeitbruecken.ts) zählt nur freie Spielzeit wie bei den Blickpunkten (kein Fenster,
+  keine Meldung, kein Warten, kein Eingangsdialog), spielt den Klang und öffnet 1,5 Sekunden später
+  den Dialog an der Stelle des Helden; nach dem Neuladen zählt sie neu (kein Speicherformat). Der
+  Dialog setzt seine Variable selbst; Dauertest pipeline/abenteuer/zeitbruecken.py. Die Einträge
+  liefern S1 und S2 mit ihren Dialogen.

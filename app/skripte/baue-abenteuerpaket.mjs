@@ -269,6 +269,8 @@ async function main() {
     "portraetblatt.json",
     // Blickpunkte: Stellen, zu denen Ambrose etwas sagt (regeln/blickpunkte.ts).
     "ambrose_blickpunkte.json",
+    // Zeitbrücken: Ereignisse nach einer Minute freiem Spiel (regeln/zeitbruecken.ts).
+    "zeitbruecken.json",
   ]) {
     await kopiereJson("daten", name, "daten");
   }

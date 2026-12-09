@@ -2898,7 +2898,7 @@
           "von": 6,
           "bis": 10,
           "karte": "siliconBay.akademie",
-          "feld": [20, 13],
+          "feld": [19, 13],
           "tut": "sitzt"
         },
         {
@@ -2906,7 +2906,7 @@
           "von": 10,
           "bis": 18,
           "karte": "siliconBay.akademie",
-          "feld": [20, 13],
+          "feld": [19, 13],
           "tut": "sitzt"
         },
         {

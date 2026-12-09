@@ -56,6 +56,7 @@ VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR vorrundeGeschafft = false
 VAR aussageGesehen = false
+VAR bildschirmeAus = false
 VAR vorDemFinaleGesehen = false
 VAR finaleBesprochen = false
 VAR angesehenBanner = false
@@ -354,7 +355,8 @@ Das ist mein Fehler, und er ist nicht klein. Die Kinder haben getan, was Erwachs
 - Das Halbfinale wird unter Funkaufsicht gespielt. Perfect Move ist von der weiteren Leitung entbunden. #sprecher:turnierleiterin #stimmung:nachdenklich
 Ich nenne einen Namen, weil er auf den Verträgen steht: Mr. Dorrance, Vertrieb. Er ist nicht mehr im Haus. #sprecher:turnierleiterin #stimmung:nachdenklich
 * [Zu den Wänden sehen]
-- An den Wänden gehen die Bildschirme aus. Einer nach dem anderen, im Kreis. #sprecher:erzaehler #klang:abschaltton #pause:2
+- ~ bildschirmeAus = true
+An den Wänden gehen die Bildschirme aus. Einer nach dem anderen, im Kreis. #sprecher:erzaehler #klang:abschaltton #pause:2
 -> aussage_victor
 
 === aussage_victor ===

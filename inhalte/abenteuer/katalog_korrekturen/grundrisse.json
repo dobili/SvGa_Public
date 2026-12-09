@@ -3766,6 +3766,35 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/flut/pd7Stadthaus.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 6,
+      "tiefe": 5,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 1
+          },
+          {
+            "von": 4,
+            "bis": 5
+          }
+        ]
+      },
+      "hinweis": "Stadthaus, eingeschossig, Tür links der Mitte, Blumenkästen an den Fenstern",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_45.png": {
     "grundriss": {
       "form": "rechteck",
@@ -4325,6 +4354,63 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/flut/pd17Turnhalle.png": {
+    "grundriss": {
+      "form": "L",
+      "breite": 13,
+      "tiefe": 8,
+      "geschosse": 3,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 5
+        },
+        {
+          "von": 9,
+          "bis": 12
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 2,
+            "bis": 2
+          },
+          {
+            "von": 6,
+            "bis": 6
+          }
+        ],
+        "OG1": [
+          {
+            "von": 2,
+            "bis": 3
+          },
+          {
+            "von": 5,
+            "bis": 6
+          }
+        ],
+        "OG2": [
+          {
+            "von": 2,
+            "bis": 3
+          },
+          {
+            "von": 5,
+            "bis": 6
+          }
+        ]
+      },
+      "hinweis": "zweiteilig: hoher Bau links (Spalten 1-7) mit Glastür Spalten 3-5 und Bogenfenstern; niedriger Anbau rechts (Spalten 8-13, Dach 5 Reihen tief) mit Rolltor Spalten 9-12; Dachterrasse mit Tür",
+      "aufgang": {
+        "art": "treppenhaus",
+        "lage": "im hohen Teil hinten rechts (Spalten 6-7)",
+        "hinweis": "die Tür auf der Dachterrasse zeigt die Lage; der Anbau rechts ist nur Garage"
+      }
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_6_Example.png": {
     "grundriss": {
       "form": "L",
@@ -4412,6 +4498,41 @@
     "nur_pfad": true
   },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_7_Example_2.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 3,
+      "tiefe": 3,
+      "geschosse": 3,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "OG1": [
+          {
+            "von": 2,
+            "bis": 2
+          }
+        ],
+        "OG2": [
+          {
+            "von": 2,
+            "bis": 2
+          }
+        ]
+      },
+      "hinweis": "schmales Stadthaus, drei Geschosse, Tür mit Stufen",
+      "aufgang": {
+        "art": "treppe",
+        "lage": "an der Rückwand, über die ganze Breite",
+        "hinweis": "sehr schmales Haus: steile Treppe quer an der Rückwand"
+      }
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd7Reihenhaus2.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 3,
@@ -5109,6 +5230,49 @@
     "nur_pfad": true
   },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Villa_2.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 9,
+      "tiefe": 6,
+      "geschosse": 2,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 5,
+            "bis": 6
+          }
+        ],
+        "OG1": [
+          {
+            "von": 2,
+            "bis": 3
+          },
+          {
+            "von": 4,
+            "bis": 5
+          },
+          {
+            "von": 7,
+            "bis": 7
+          }
+        ]
+      },
+      "hinweis": "Villa aus Holz: Veranda über die Front (Geländer rechts, Zugang links Spalten 2-4), Tür Spalte 3, Balkon oben rechts",
+      "aufgang": {
+        "art": "treppe",
+        "lage": "hinten links, hinter der Tür",
+        "hinweis": "Holztreppe; oben Zugang zum Balkon rechts"
+      }
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd7Villa2.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 9,
@@ -6103,6 +6267,35 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/flut/pd7Markt5.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 7,
+      "tiefe": 5,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 4,
+          "bis": 4
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 6,
+            "bis": 7
+          }
+        ]
+      },
+      "hinweis": "Markt, mittel: Tür mittig, Schaufenster mit Markisen links und rechts",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Medium_11.png": {
     "grundriss": {
       "form": "rechteck",
@@ -6860,6 +7053,31 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/flut/pd7Laden4.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 4,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 3,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Laden, klein: Tür links, Schaufenster mit Markise rechts",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Barn_Small_16x16.png": {
     "grundriss": {
       "form": "rechteck",
@@ -7088,6 +7306,35 @@
     "nur_pfad": true
   },
   "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_2_16x16.png": {
+    "grundriss": {
+      "form": "L",
+      "breite": 10,
+      "tiefe": 5,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 8,
+          "bis": 8
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 2,
+            "bis": 5
+          },
+          {
+            "von": 9,
+            "bis": 9
+          }
+        ]
+      },
+      "hinweis": "Bauernhaus: Giebelhaus links (Spalten 1-6) mit Erkerfenster, niedriger Anbau rechts (Spalten 7-10), zurückgesetzt, mit der Tür Spalte 8",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd6Werkstatt.png": {
     "grundriss": {
       "form": "L",
       "breite": 10,
@@ -11696,6 +11943,61 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/saloon_fassade_abgesackt.png": {
+    "grundriss": {
+      "form": "fassade",
+      "breite": 10,
+      "tiefe": 0,
+      "geschosse": 2,
+      "tueren": [
+        {
+          "von": 5,
+          "bis": 6
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 3
+          },
+          {
+            "von": 8,
+            "bis": 9
+          }
+        ],
+        "OG1": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 3,
+            "bis": 3
+          },
+          {
+            "von": 5,
+            "bis": 6
+          },
+          {
+            "von": 7,
+            "bis": 8
+          },
+          {
+            "von": 9,
+            "bis": 9
+          }
+        ]
+      },
+      "hinweis": "Saloon: Schwingtür mittig, vernagelte und kaputte Fenster, Balkon über die Front; Tiefe frei",
+      "aufgang": {
+        "art": "treppe",
+        "lage": "an der rechten Seitenwand",
+        "hinweis": "offene Holztreppe vom Schankraum zur Galerie und zum Balkon"
+      }
+    },
+    "nur_pfad": true
+  },
   "spiel/eigene/schuppen_blau.png": {
     "grundriss": {
       "form": "rechteck",
@@ -12908,6 +13210,80 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/musikhaus_ruine_schrauben.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 10,
+      "tiefe": 6,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 7,
+          "bis": 8
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 3,
+            "bis": 3
+          },
+          {
+            "von": 4,
+            "bis": 5
+          },
+          {
+            "von": 9,
+            "bis": 10
+          },
+          {
+            "von": 11,
+            "bis": 11
+          }
+        ]
+      },
+      "hinweis": "Musikhaus Port Delacroix als Ruine (Gemini K6): Schindeldach über sechs Reihen, Front mit vernagelten Fenstern, schiefe Tür mittig; Haus etwa 10 Kacheln breit, mittig auf dem 13 Kacheln breiten Bild",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd18MusikhausRuine.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 10,
+      "tiefe": 6,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 7,
+          "bis": 8
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 3,
+            "bis": 3
+          },
+          {
+            "von": 4,
+            "bis": 5
+          },
+          {
+            "von": 9,
+            "bis": 10
+          },
+          {
+            "von": 11,
+            "bis": 11
+          }
+        ]
+      },
+      "hinweis": "Musikhaus Port Delacroix als Ruine (Gemini K6): Schindeldach über sechs Reihen, Front mit vernagelten Fenstern, schiefe Tür mittig; Haus etwa 10 Kacheln breit, mittig auf dem 13 Kacheln breiten Bild",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "spiel/eigene/musikhaus_neu.png": {
     "grundriss": {
       "form": "rechteck",
@@ -13061,6 +13437,35 @@
     "nur_pfad": true
   },
   "spiel/eigene/kreolladen_minze.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 7,
+      "tiefe": 5,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 4,
+          "bis": 4
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 6,
+            "bis": 7
+          }
+        ]
+      },
+      "hinweis": "Holzladen mit Veranda und Blechdach, Schild COFFEE: Tür Spalte 4, Fenster links und rechts (Bot-Welle 5, 2.12.2026)",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd01KreolladenMinze.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 7,

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 52,
+ "nextobjectid": 54,
  "layers": [
   {
    "id": 1,
@@ -1999,6 +1999,57 @@
     },
     {
      "id": 43,
+     "name": "sc16GipfelWolken",
+     "type": "moebel",
+     "x": 32,
+     "y": 10,
+     "width": 48,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "name": "sc16GipfelWolken",
+     "type": "moebel",
+     "x": 176,
+     "y": 4,
+     "width": 48,
+     "height": 36,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 45,
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 64,
@@ -2021,7 +2072,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 80,
@@ -2044,7 +2095,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 47,
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 112,
@@ -2067,7 +2118,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 48,
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 128,
@@ -2090,7 +2141,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 49,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 144,
@@ -2113,7 +2164,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 50,
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 176,
@@ -2136,7 +2187,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 51,
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 128,
@@ -2159,7 +2210,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 52,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 144,
@@ -2182,7 +2233,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 53,
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 176,

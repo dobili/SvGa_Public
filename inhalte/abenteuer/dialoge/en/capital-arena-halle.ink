@@ -56,6 +56,7 @@ VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR vorrundeGeschafft = false
 VAR aussageGesehen = false
+VAR bildschirmeAus = false
 VAR vorDemFinaleGesehen = false
 VAR finaleBesprochen = false
 VAR angesehenBanner = false
@@ -354,7 +355,8 @@ That is my mistake, and it isn't a small one. The children did what adults asked
 - The semifinal will be played under radio monitoring. Perfect Move is relieved of any further role in running the event. #sprecher:turnierleiterin #stimmung:nachdenklich
 I'll name one name, because it's on the contracts: Mr. Dorrance, Sales. He no longer works for the company. #sprecher:turnierleiterin #stimmung:nachdenklich
 * [Look at the walls]
-- On the walls the screens go dark. One after another, all the way around. #sprecher:erzaehler #klang:abschaltton #pause:2
+- ~ bildschirmeAus = true
+On the walls the screens go dark. One after another, all the way around. #sprecher:erzaehler #klang:abschaltton #pause:2
 -> aussage_victor
 
 === aussage_victor ===

@@ -1,6 +1,7 @@
 /**
  * Teilchen über der Karte (Atmosphäre T8): Staub im Licht, Sternschnuppen, Nebelschwaden, Regen
- * (Port Delacroix, RO21) und der Schnee der Winterkarten. Je Szene höchstens eine Art.
+ * (Port Delacroix, RO21), der Schnee der Winterkarten und ein kreisender Vogel (Canyonpfad: „Hoch
+ * oben kreist ein Vogel, ohne die Flügel zu bewegen“, S5, 9.12.2026). Je Szene höchstens eine Art.
  *
  * Rolle im Gesamtbild: Die Szene (szene.ts) zeigt beim Aufbau die Teilchen der Karte (orte.json
  * `teilchen`, Winter: Schnee); ein Dialog wechselt sie mit `#teilchen:staub` bis zum Dialogende
@@ -23,8 +24,15 @@ import {
   type Teilchen,
 } from "./teilchenbahn";
 
-export type Teilchenart = "schnee" | "staub" | "sternschnuppen" | "nebel" | "regen";
-const ARTEN: readonly Teilchenart[] = ["schnee", "staub", "sternschnuppen", "nebel", "regen"];
+export type Teilchenart = "schnee" | "staub" | "sternschnuppen" | "nebel" | "regen" | "vogel";
+const ARTEN: readonly Teilchenart[] = [
+  "schnee",
+  "staub",
+  "sternschnuppen",
+  "nebel",
+  "regen",
+  "vogel",
+];
 
 /** Über der Tönung (200000), unter dem Schnee nicht nötig: je Szene nur eine Art. */
 const TIEFE = 300000;
@@ -42,6 +50,17 @@ const REGEN_SCHRAEGE = 20;
 const SCHNUPPE_SCHWEIF = 0.06;
 const SCHNUPPE_WEG = 0.25;
 const MS_JE_S = 1000;
+/** Kreisender Vogel: dunkle Silhouette, Mitte und Halbmesser des Kreises als Anteil des Ausschnitts. */
+const VOGEL_FARBE = 0x2a2420;
+const VOGEL_MITTE_X = 0.55;
+const VOGEL_MITTE_Y = 0.2;
+const VOGEL_KREIS = 0.14;
+/** Eine Runde in so vielen Sekunden: Ein Greifvogel im Aufwind kreist langsam. */
+const VOGEL_RUNDE_S = 24;
+/** Halbe Spannweite in Bildpixeln; die Flügel stehen still und leicht angewinkelt. */
+const VOGEL_FLUEGEL = 4;
+const VOGEL_WINKEL = 1.5;
+const VOLLKREIS = Math.PI * 2;
 
 /** Ist der Wert eine bekannte Teilchenart? */
 export function istTeilchenart(wert: unknown): wert is Teilchenart {
@@ -141,11 +160,36 @@ class Regenschicht implements Schicht {
   }
 }
 
+/** Vogel: eine Silhouette wie ein flaches V, die mit starren Flügeln langsam im Kreis zieht. */
+class Vogelschicht implements Schicht {
+  private readonly grafik: Phaser.GameObjects.Graphics;
+  private sekunden = 0;
+  constructor(private readonly szene: Phaser.Scene) {
+    this.grafik = szene.add.graphics().setDepth(TIEFE);
+  }
+  aktualisiere(deltaMs: number): void {
+    this.sekunden += deltaMs / MS_JE_S;
+    const sicht = this.szene.cameras.main.worldView;
+    const winkel = (this.sekunden / VOGEL_RUNDE_S) * VOLLKREIS;
+    const x = sicht.x + (VOGEL_MITTE_X + VOGEL_KREIS * Math.cos(winkel)) * sicht.width;
+    // Der Kreis erscheint von oben flach: halber Halbmesser in der Höhe
+    const y = sicht.y + (VOGEL_MITTE_Y + (VOGEL_KREIS / 2) * Math.sin(winkel)) * sicht.height;
+    this.grafik.clear();
+    this.grafik.lineStyle(1, VOGEL_FARBE, 1);
+    this.grafik.lineBetween(x - VOGEL_FLUEGEL, y - VOGEL_WINKEL, x, y);
+    this.grafik.lineBetween(x, y, x + VOGEL_FLUEGEL, y - VOGEL_WINKEL);
+  }
+  zerstoere(): void {
+    this.grafik.destroy();
+  }
+}
+
 /** Die Schicht einer Art. */
 function baue(szene: Phaser.Scene, art: Teilchenart): Schicht {
   if (art === "schnee") return new Schneeschicht(szene);
   if (art === "sternschnuppen") return new Schnuppenschicht(szene);
   if (art === "regen") return new Regenschicht(szene, neuerRegen(Math.random));
+  if (art === "vogel") return new Vogelschicht(szene);
   if (art === "staub")
     return new Treibschicht(szene, art, neuerStaub(HOECHSTENS_TEILCHEN, Math.random));
   return new Treibschicht(szene, art, neuerNebel(Math.random));
@@ -166,7 +210,7 @@ function entferne(szene: Phaser.Scene): void {
 
 /**
  * Wünscht das Gerät weniger Bewegung (prefers-reduced-motion)? Dann bleiben Schnee, Staub, Nebel,
- * Regen und Sternschnuppen weg (WCAG 2.3.3, wie die Bewegungen der App in ui/stil/basis.css): Sie
+ * Regen, Sternschnuppen und der kreisende Vogel weg (WCAG 2.3.3, wie die Bewegungen der App in ui/stil/basis.css): Sie
  * tragen nur Stimmung, und ständiges Treiben über dem Bild stört Kinder mit Schwindel oder
  * Konzentrationsproblemen (Prüfung „zugang“, 15.11.2026).
  */

@@ -304,19 +304,43 @@
       "moebel": "ca12Wandbildschirm",
       "feld": [5, 0],
       "an_wand": true,
-      "versatz": [0, 8]
+      "versatz": [0, 8],
+      "wenn": "nicht bildschirmeAus"
+    },
+    {
+      "moebel": "ca12WandbildschirmAus",
+      "feld": [5, 0],
+      "an_wand": true,
+      "versatz": [0, 8],
+      "wenn": "bildschirmeAus"
     },
     {
       "moebel": "ca12Wandbildschirm",
       "feld": [8, 0],
       "an_wand": true,
-      "versatz": [0, 8]
+      "versatz": [0, 8],
+      "wenn": "nicht bildschirmeAus"
+    },
+    {
+      "moebel": "ca12WandbildschirmAus",
+      "feld": [8, 0],
+      "an_wand": true,
+      "versatz": [0, 8],
+      "wenn": "bildschirmeAus"
     },
     {
       "moebel": "ca12Wandbildschirm",
       "feld": [23, 0],
       "an_wand": true,
-      "versatz": [0, 8]
+      "versatz": [0, 8],
+      "wenn": "nicht bildschirmeAus"
+    },
+    {
+      "moebel": "ca12WandbildschirmAus",
+      "feld": [23, 0],
+      "an_wand": true,
+      "versatz": [0, 8],
+      "wenn": "bildschirmeAus"
     }
   ],
   "ausloeser": [

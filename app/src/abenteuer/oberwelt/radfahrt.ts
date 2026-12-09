@@ -9,8 +9,10 @@
  * - Auf dem Rad gibt es kein Gehen und Rennen: Der kleine Ausschlag des Joysticks fährt langsam
  *   (RAD_LANGSAM), der große schnell (Fahrradtempo der Szenendaten, sonst RAD_SCHNELL). Die
  *   Tretbilder laufen im Verhältnis zum Tempo schneller (radbildzeit).
- * Zustand: Laufzeit, nicht im Spielstand (wie gehalteneeingabe.ts). Nach dem Neuladen sitzt der
- * Held wieder auf dem Rad; das ist die Grundeinstellung und braucht kein neues Speicherformat.
+ * Zustand: zur Laufzeit hier, dazu im Spielstand als Dialogvariable RAD_VARIABLE (kein neues
+ * Speicherformat): Wer abgestiegen ist, bleibt es auch nach dem Neuladen (Auftrag 9.12.2026).
+ * useWeltladen.ts liest sie beim Aufbau jeder Karte (setzeRadWunsch) und hinterlegt, wie der
+ * Knopf sie schreibt (merkeRadSpeicher).
  * Die Szene meldet, ob das Rad auf der Karte gilt (setzeRadVerfuegbar), der Knopf (Radknopf.tsx)
  * liest das über useSyncExternalStore und schaltet den Wunsch um.
  * Abhängigkeiten: keine (reine Regeln, getestet in radfahrt.test.ts).
@@ -52,9 +54,30 @@ export function setzeRadVerfuegbar(verfuegbar: boolean): void {
   setze({ ...lage, verfuegbar });
 }
 
-/** Der Knopf: absteigen, wenn er fährt, sonst aufsteigen. Ohne Rad auf der Karte nichts. */
+/** Dialogvariable im Spielstand: true, solange der Held abgestiegen ist. */
+export const RAD_VARIABLE = "radAbgestiegen";
+
+/** Wie der Wunsch in den Spielstand kommt (useWeltladen.ts), null außerhalb der Oberwelt. */
+let speicher: ((abgestiegen: boolean) => void) | null = null;
+
+/** Hinterlegt, wie der Knopf den Wunsch in den Spielstand schreibt. */
+export function merkeRadSpeicher(schreibe: ((abgestiegen: boolean) => void) | null): void {
+  speicher = schreibe;
+}
+
+/**
+ * Der Wunsch aus dem Spielstand beim Aufbau einer Karte. Beispiel: { radAbgestiegen: true } →
+ * der Held geht zu Fuß, bis er wieder aufsteigt.
+ */
+export function setzeRadWunsch(variablen: Readonly<Record<string, unknown>>): void {
+  setze({ ...lage, faehrt: variablen[RAD_VARIABLE] !== true });
+}
+
+/** Der Knopf: absteigen, wenn er fährt, sonst aufsteigen, und im Spielstand merken. */
 export function wechsleRad(): void {
-  if (lage.verfuegbar) setze({ ...lage, faehrt: !lage.faehrt });
+  if (!lage.verfuegbar) return;
+  setze({ ...lage, faehrt: !lage.faehrt });
+  speicher?.(!lage.faehrt);
 }
 
 /** Soll der Held jetzt auf dem Rad sitzen? (verfügbar und nicht abgestiegen) */
@@ -66,6 +89,7 @@ export function sollFahren(): boolean {
 export function vergissRad(): void {
   lage = { verfuegbar: false, faehrt: true };
   hoerer.clear();
+  speicher = null;
 }
 
 /**

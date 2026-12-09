@@ -421,3 +421,18 @@ Ursache: Mit Fahrrad (ab Riverton) setzte useWeltladen.ts draußen `rennenErlaub
 Ausschlag. Die Rennprobe davor lief mit einem Stand ohne Fahrrad. Jetzt: Rennen draußen auch mit
 Fahrrad; `tempofaktor` ist der Faktor beim Rennen (Fahrrad 2, sonst RENNFAKTOR 1,8), Gehen bleibt 1.
 Rennprobe mit Fahrrad: klein lauf@24 60 px/s, groß renn@120/132 112 bis 119 px/s, Juno ebenso.
+
+## Rad: abgestiegen merken, Kollision, Paketbau (9.12.2026)
+
+- Abgestiegen bleibt abgestiegen, auch nach dem Neuladen: Dialogvariable `radAbgestiegen`
+  (radfahrt.ts, RAD_VARIABLE; useWeltladen.ts liest sie beim Aufbau und hinterlegt das Schreiben
+  für den Radknopf). Kein neues Speicherformat. Test radfahrt.test.ts, Radprobe im Spiel.
+- Kollision auf dem Rad: nicht nötig. Gemessen am Radbogen der Heldin: seitlich etwa 21 Pixel
+  breit (Körper 12), also rund 4 Pixel Überstand je Seite; von vorn 11, schräg 17. Durch schmale
+  Lücken passt das Rad wie der Fuß; fährt man waagrecht gegen eine Wand, ragt höchstens das
+  Vorderrad 4 Pixel hinein (Schönheitsfrage).
+- skripte/baue-abenteuerpaket.mjs 411 → 371 Zeilen: Ton in abenteuerpaket-ton.mjs; Paket gebaut,
+  musik/ und klang/ unverändert (660 Dateien).
+- Radprobe (tests/durchlauf/radprobe.spec.ts, Stand aktstand.cjs --akt 3, ironwood.aussen):
+  langsam und schnell Fahrbilder für Heldin und Juno, zu Fuß Rennbilder, nach dem Neuladen
+  abgestiegen, wieder aufgestiegen.

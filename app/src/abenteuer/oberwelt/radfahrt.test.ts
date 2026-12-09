@@ -10,6 +10,9 @@ import {
   radlage,
   setzeRadVerfuegbar,
   sollFahren,
+  merkeRadSpeicher,
+  RAD_VARIABLE,
+  setzeRadWunsch,
   vergissRad,
   wechsleRad,
 } from "./radfahrt";
@@ -79,5 +82,24 @@ describe("Tempo auf dem Rad", () => {
   it("Rad schnell ist schneller als Rennen, Rad langsam schneller als Gehen (Autor 9.12.2026)", () => {
     expect(radfaktor(true)).toBeGreaterThan(RENNFAKTOR * 1.4);
     expect(radfaktor(false)).toBeGreaterThan(1);
+  });
+});
+
+describe("Abgestiegen im Spielstand (9.12.2026)", () => {
+  afterEach(vergissRad);
+
+  it("schreibt den Wunsch beim Umschalten und liest ihn beim Aufbau", () => {
+    const geschrieben: boolean[] = [];
+    merkeRadSpeicher((abgestiegen) => geschrieben.push(abgestiegen));
+    setzeRadVerfuegbar(true);
+    wechsleRad();
+    expect(sollFahren()).toBe(false);
+    wechsleRad();
+    expect(geschrieben).toEqual([true, false]);
+    // Nach dem Neuladen: Der Spielstand sagt „abgestiegen“, der Held bleibt zu Fuß.
+    setzeRadWunsch({ [RAD_VARIABLE]: true });
+    expect(sollFahren()).toBe(false);
+    setzeRadWunsch({});
+    expect(sollFahren()).toBe(true);
   });
 });

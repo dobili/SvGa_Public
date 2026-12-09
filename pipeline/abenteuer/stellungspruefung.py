@@ -48,7 +48,7 @@ SEITE_IM_TEXT = re.compile(r"\b(Weiß|Schwarz)\s+(?:ist\s+)?(?:zieht|am\s+Zug)\b
 KNOTEN = re.compile(r"^===\s*(\w+)\s*===")
 # Ausnahmen mit Grund: (art, stelle) → Warum. Stelle ist Datei:Zeile oder Kennung.
 GEPRUEFT: dict[tuple[str, str], str] = {
-    ("text", "ghost-town-saloon:103"): (
+    ("text", "ghost-town-saloon:104"): (
         "Der Text beschreibt die Stellung vor Schwarz' 40. Zug (… b5); die Fernpartie beginnt "
         "nach diesem Zug, mit Weiß am Zug (Zug 41)."
     ),

@@ -330,8 +330,8 @@ Rote Felstürme, und darüber kreisen Falken. #sprecher:erzaehler
     -> END
 }
 ~ abschiedSummitGesehen = true
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Juno steht direkt neben dem Helden (Begleiter gehen keine #gehe).
-Am Ortsausgang schultert Mama den Rucksack. Juno tritt schon von einem Bein aufs andere. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Juno geht vor zum Ortsausgang (Begleiter gehen seit 0.3.178 geführt, begleiterweg.ts).
+Am Ortsausgang schultert Mama den Rucksack. Juno tritt schon von einem Bein aufs andere. #sprecher:erzaehler #gehe:juno>7,58
 Die Seite für die achte Nadel ist voll. Jetzt fehlt nur noch die Meisterschaft. #sprecher:juno #stimmung:froh
 Bis zur Capital Arena sind es noch ein paar Tage. Über die Geysire, dann nach Crossroads. #sprecher:mutter #stimmung:nachdenklich
 Hinter Summit City wird die Straße flacher. Weit vorn dampft der Boden. #sprecher:erzaehler

@@ -330,7 +330,7 @@ She opens the journal, holds the pen above it, and closes it again. #sprecher:er
 You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 * [Watch her go]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Juno ist Begleiterin und kann nicht geführt gehen; sie blendet am Platz aus, die Brücke ist auf der Nachbarkarte.
-- She sets off, small and red in all that white, over toward the bridge. You watch her until she is gone. #sprecher:erzaehler #figur:juno:aus #schwenk:held
+- She sets off, small and red in all that white, over toward the bridge. You watch her until she is gone. #sprecher:erzaehler #gehe:juno>glasbruecke #schwenk:held
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 -> END

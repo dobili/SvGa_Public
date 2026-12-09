@@ -331,7 +331,7 @@ Red rock towers, and falcons circling above them. #sprecher:erzaehler
 }
 ~ abschiedSummitGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Juno steht direkt neben dem Helden (Begleiter gehen keine #gehe).
-At the edge of town Mom shoulders her backpack. Juno is already hopping from one foot to the other. #sprecher:erzaehler
+At the edge of town Mom shoulders her backpack. Juno is already hopping from one foot to the other. #sprecher:erzaehler #gehe:juno>7,58
 The page for the eighth pin is full. Now all that's left is the championship. #sprecher:juno #stimmung:froh
 It's still a few days to the Capital Arena. Past the geysers, then on to Crossroads. #sprecher:mutter #stimmung:nachdenklich
 Past Summit City the road levels out. Far ahead, the ground is steaming. #sprecher:erzaehler

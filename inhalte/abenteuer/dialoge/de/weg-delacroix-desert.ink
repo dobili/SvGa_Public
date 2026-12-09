@@ -56,8 +56,8 @@ Gilt auch fürs Wandern. Mehr Wasser als Weg. #sprecher:holloway #stimmung:lacht
 = holloway_gefaellt
 * [„Gefällt sie dir?“]
 - Ich weiß es noch nicht. Ich bin es nicht mehr gewohnt, etwas nicht sofort zu wissen. #sprecher:ambrose #stimmung:nachdenklich
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1, 5): Ambrose ist im Canyon noch unsichtbar, und der einzige Vogel ist ein Geier im Sand.
-Seine Stimme klingt, als sähe er zu dem Geier hinüber. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1, 5): Ambrose ist im Canyon noch unsichtbar; der Vogel kreist als Teilchen (#teilchen:vogel).
+Seine Stimme klingt, als sähe er zu dem Vogel hinauf. #sprecher:erzaehler
 Es ist angenehm. #sprecher:ambrose #stimmung:still
 ->->
 
@@ -96,8 +96,8 @@ Hinter dir liegt der einsame Bahnsteig, an dem der Wüstenzug hält. Wer will, f
 // Gutachten M1.7: Ambrose spricht hier wieder (Bibel, Szene 71), ohne Bedingung.
 ~ ambroseSprichtWieder = true
 Die Wände sind rot und gestreift, Schicht über Schicht, als hätte jemand die Zeit aufgeschnitten. #sprecher:erzaehler #musik:aus #geraeusch:canyon
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 5): Kein kreisender Vogel auf der Karte, aber ein Geier am Boden.
-Eine Eidechse rührt sich nicht. Ein Stück weiter steht ein Geier im Sand, als hätte er alle Zeit der Welt. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 5): Der kreisende Vogel ist jetzt ein Teilchen (#teilchen:vogel, oberwelt/teilchen.ts).
+Eine Eidechse rührt sich nicht. Hoch oben kreist ein Vogel, ohne die Flügel zu bewegen. #sprecher:erzaehler #teilchen:vogel
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1): Vor der Versöhnung zeigt die App Ambrose nicht (Tiefpunkt); der Text sagt jetzt, dass man ihn kaum sieht.
 Ambrose ist noch so blass, dass du ihn kaum siehst. Aber er ist da. #sprecher:erzaehler #geist:ambrose
 Ich war nie in einer Wüste. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.gitarre

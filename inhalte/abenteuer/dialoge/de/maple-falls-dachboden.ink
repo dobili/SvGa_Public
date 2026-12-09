@@ -521,7 +521,7 @@ Im Herbst werden die Ahornbäume an der Birch Lane wieder rot. Erst an den Ränd
 Du hörst den Wasserfall noch immer. #sprecher:erzaehler
 Auf Mrs. Calloways Veranda verliert sie jeden Nachmittag gegen einen Achtjährigen. In Raum zwölf bringt Carla den Neuen das Zählen bei. #sprecher:erzaehler #szenenbild:epilogVeranda
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 66): Im Szenenbild sind vier Kinder zu sehen, nicht acht.
-In einem Keller in Silicon Bay unterrichtet eine Frau ein paar Kinder bei einem Heizlüfter. #sprecher:erzaehler #szenenbild:epilogKeller
+In einem Keller in Silicon Bay unterrichtet eine Frau acht Kinder bei einem Heizlüfter. #sprecher:erzaehler #szenenbild:epilogKellerLehrerin
 Eines davon hatte früher zwei Titel und kommt jetzt jeden Tag. #sprecher:erzaehler
 * [Auf den Dachboden gehen]
 -

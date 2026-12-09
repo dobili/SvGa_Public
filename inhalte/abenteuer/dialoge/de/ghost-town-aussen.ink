@@ -186,7 +186,7 @@ Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst
 ~ ambroseSagtEsGesehen = true
 // Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
 // und Mr. Pruitt sind im Saloon.
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (Begleiter lassen sich per #gehe nicht schicken; Logikfall notiert).
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (seit 0.3.178 gehen Begleiter mit #gehe, siehe die Zeile „Draußen liegt Mondlicht“).
 Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 Glitzer ist für alles, was man nicht vergessen will. Das ist die Regel. #sprecher:juno #stimmung:froh
 Ich hab sie gemacht. #sprecher:juno #stimmung:froh

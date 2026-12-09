@@ -518,7 +518,7 @@ In autumn the maples on Birch Lane turn red again. At the edges first. #sprecher
 You can still hear the waterfall. #sprecher:erzaehler
 On her porch, Mrs. Calloway loses to an eight-year-old every afternoon. In Room Twelve, Carla teaches the new kids to count. #sprecher:erzaehler #szenenbild:epilogVeranda
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 66): Im Szenenbild sind vier Kinder zu sehen, nicht acht.
-In a basement in Silicon Bay, a woman teaches a few children beside a space heater. #sprecher:erzaehler #szenenbild:epilogKeller
+In a basement in Silicon Bay, a woman teaches eight children beside a space heater. #sprecher:erzaehler #szenenbild:epilogKellerLehrerin
 One of them used to hold two titles and now comes every day. #sprecher:erzaehler
 * [Go up to the attic]
 -

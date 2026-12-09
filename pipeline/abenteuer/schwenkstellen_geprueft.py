@@ -41,9 +41,6 @@ EINZELN: dict[str, str] = {
     "maple-falls-wohnzimmer:Hector hält das Set ins Licht": "Die Kamera steht bei Hector.",
     "maple-falls-wohnzimmer:Die Pommes kommen. Hector bleibt bei euch stehen": "Hector steht am "
     "Tisch des Helden; die Kamera ist dort.",
-    "desert-springs-aussen:Die Straße flimmert, Stunde um Stunde": "Steht unter dem Szenenbild "
-    "wuestenhighway (ab „Ambrose ist leichter seit dem Canyon“ bis zum Knotenende); die Karte ist nicht "
-    "zu sehen, das Werkzeug wertet nur die Zeile mit der Marke als Bild.",
 }
 
 # Gründe der Gruppen der Inventur vom 3.12.2026.

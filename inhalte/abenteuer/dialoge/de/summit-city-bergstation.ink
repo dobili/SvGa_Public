@@ -91,9 +91,9 @@ Mein Trainer sagt, ich darf mit niemandem spielen, der nicht im Plan steht. #spr
 
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 8): im Bild nur Wolkenmeer, keine Gipfel.
-Unter der Plattform liegen die Wolken im Tal wie Milch in einer Schüssel, so weit du sehen kannst. #sprecher:erzaehler #musik:aus
-{rivale} lehnt am Geländer, die weiße Jacke offen, als wäre {rv_ihm} nicht kalt. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 8): Die Karte zeigt nur Wolken; das Szenenbild wolkenmeer zeigt die Gipfel, deshalb steht der Satz wieder.
+Unter der Plattform liegen die Wolken im Tal wie Milch in einer Schüssel. Die Gipfel ragen daraus hervor wie Inseln. #sprecher:erzaehler #musik:aus #szenenbild:wolkenmeer
+{rivale} lehnt am Geländer, die weiße Jacke offen, als wäre {rv_ihm} nicht kalt. #sprecher:erzaehler #szenenbild:aus
 * [Dich zwei Meter weiter ans Geländer stellen]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): der Held stellt sich wirklich ein Stück weiter ans Geländer.
 - Du sagst nichts. Von Mrs. Okafor hast du gelernt, wie man das macht. #sprecher:erzaehler #gehe:held>9,5

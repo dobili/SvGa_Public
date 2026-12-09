@@ -644,11 +644,11 @@ Wie soll ich das denn aufschreiben? #sprecher:juno #stimmung:froh
 - Ganz hinten an der Wand steht Ward und hat den Kopf zur Seite gedreht, als stünde jemand neben ihr. #sprecher:erzaehler #schwenk:wardHalle
 Neben ihr ist ein hellerer Fleck vor der Wand, schmal, hochgeschlossen. Er sieht {rivale} nach. #sprecher:erzaehler
 Du kannst ihn nicht hören. Aber du weißt, dass er lächelt. #sprecher:erzaehler #pause:2
-{ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,5
+{ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} Die Tribünen stehen. #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,5 #szenenbild:siegerehrung
 {ausgangCapitalArenaFinale == "sieg":Die Landesmeisterschaft geht nach Maple Falls. Ehrlich gespielt, von der ersten Runde bis zum Finale.|Zweiter Platz der Landesmeisterschaft. Ehrlich gespielt, von der ersten Runde bis zum Finale.} #sprecher:turnierleiterin #stimmung:laechelt
 Gespielt in der {ligapunkte() >= 22:Gold-Liga|{ligapunkte() >= 16:Silberliga|Bronze-Liga}}, mit {ligapunkte()} Punkten aus den Clubs. #sprecher:turnierleiterin #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
-Mama kommt herüber und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held
+Mama kommt herüber und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 Ich hab jeden Zug gesehen. Die Grundreihe auch. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
 Als die Halle leer wird, gehst du hinaus auf die Treppe vor der Arena. #sprecher:erzaehler

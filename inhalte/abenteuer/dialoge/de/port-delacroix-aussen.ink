@@ -91,7 +91,7 @@ Ich habe unter der Empore gesessen und gewartet, bis er fertig war. #sprecher:am
 - Er steht ganz still und sieht hinüber. Lange. #sprecher:erzaehler #schwenk:held #geist:ambrose
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt (pd6Zelt) steht vor der Turnhalle, nicht neben der Ruine.
 Aus einem Zelt vor der Turnhalle kommt eine Trompete, erst langsam, dann plötzlich schnell, als könne sie sich nicht entscheiden. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30 und 35): Mama spricht im Bild; sie ist Begleiterin und kann nicht geführt gehen, deshalb verabschiedet sie sich zuerst und blendet dann aus.
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30 und 35): Mama spricht im Bild und geht danach geführt zum Zelt (begleiterweg.ts).
 Ich geh zum Notzelt, da brauchen sie Hände. Das Turnier ist in der Turnhalle. #sprecher:mutter #stimmung:ernst #schwenk:held
 Wir sehen uns heute Abend. #sprecher:mutter #stimmung:ernst
 // Seit 0.3.178 gehen Begleiter geführt (begleiterweg.ts): Mama geht sichtbar hinüber zum Zelt.

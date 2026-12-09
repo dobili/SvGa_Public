@@ -62,8 +62,8 @@ Ein Diner mit rot-weißer Markise, darüber in roten Buchstaben: DINER. #spreche
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15): Das Motel hat vier bunte Türen; das Becken liegt nicht im Ausschnitt der Motelzeile.
 Ein Motel mit bunten Türen, jede in einer anderen Farbe. #sprecher:erzaehler #schwenk:wds6Motelzeile
 Im Schwimmbecken ohne Wasser hat jemand Kakteen gepflanzt. #sprecher:erzaehler #schwenk:wdsPoolKakteen
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Das Zwischenbild ortsschild_211 zeigt ein leeres Schild im Mittagslicht; das Kartenschild trägt die Aufschrift.
-Am Ortseingang ein Schild: „Desert Springs. Einwohner: 211. Schachspieler: 211.“ #sprecher:erzaehler #schwenk:ds13Ortsschild
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Das Zwischenbild ortsschild_211_abend zeigt das beschriftete Schild im Abendlicht.
+Am Ortseingang ein Schild: „Desert Springs. Einwohner: 211. Schachspieler: 211.“ #sprecher:erzaehler #bild:ortsschild_211_abend #schwenk:ds13Ortsschild
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 17): Ambrose war in der ganzen Ankunft nicht im Bild.
 Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #schwenk:held #geist:ambrose
 // Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
@@ -291,6 +291,6 @@ Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm 
 ~ highwayAufbruchGesehen = true
 Hässlich. Und vollkommen richtig. #sprecher:ambrose #stimmung:lacht
 Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprecher:ambrose #stimmung:lacht
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
-Die Straße flimmert, Stunde um Stunde nichts als Sand. Am nächsten Diner, sagt Mama, wird getankt. #sprecher:erzaehler #uhr:10
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild wuestenhighwayDiner zeigt den silbernen Diner am Highway (das Neonschild ist darauf nicht zu lesen).
+Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, ein silberner Wagen am Straßenrand. Dort wird getankt, sagt Mama. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
 -> END

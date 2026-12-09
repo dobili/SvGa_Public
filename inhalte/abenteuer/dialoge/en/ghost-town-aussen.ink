@@ -206,7 +206,7 @@ He studies his hand. It's more transparent than usual. #sprecher:erzaehler
 I think I could walk a few steps farther from the board than before. I haven't tried. #sprecher:ambrose #stimmung:nachdenklich
 * [“Why not?”]
 - Because I don't know whether I would come back. And there's one more thing I want to see. #sprecher:ambrose #stimmung:nachdenklich
-He sits down beside you, his feet in the dust. The fourth time. #sprecher:erzaehler #stelle:ambrose>46,20>sitzt:unten
+He comes to stand beside you, his feet in the dust. The fourth time he stays. #sprecher:erzaehler #gehe:ambrose>46,20
 You've been counting. #sprecher:erzaehler
 One more game. Yours. #sprecher:ambrose #stimmung:friedlich
 Against Hale's heir. In the great hall, in front of everyone. #sprecher:ambrose #stimmung:friedlich

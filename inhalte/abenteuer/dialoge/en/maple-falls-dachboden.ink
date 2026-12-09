@@ -555,9 +555,8 @@ One afternoon in October, someone is standing on the stairs. You hear the ninth 
 You clear away the final position, piece by piece, carefully, and lay them in the violin case. Then you set up all thirty-two. #sprecher:erzaehler
 The white king is heavy, weighted with lead underneath, and the cross on its crown is a little crooked. #sprecher:erzaehler
 * [“Sit down. You have White.”]
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 65): Der Schaukelstuhl steht in einer Nische, Lily stand dahinter verdeckt hinter der Truhe; sie stellt sich jetzt an den Stuhl am Tisch (sitzen per Tag gibt es nicht).
-- Lily walks around the table and stands by the chair across from you. She's too excited to sit. #sprecher:erzaehler #gehe:lilyDachboden>10,6
-She looks at thirty-two things, none of which mean anything to her. #sprecher:erzaehler
+- Lily walks around the table to the chair across from you. #sprecher:erzaehler #gehe:lilyDachboden>10,6
+She sits right on the edge of it and looks at thirty-two things, none of which mean anything to her. #sprecher:erzaehler #stelle:lilyDachboden>9,7>sitzt:links
 And now? #sprecher:lily #stimmung:nachdenklich
 Light falls through the round window. The dust hangs in the air like something that has decided not to fall. #sprecher:erzaehler
 * [“Don't look at everything. Ask a question.”]

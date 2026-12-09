@@ -424,6 +424,7 @@
       "quelle": "spiel/eigene/holzfaellerhuette.png",
       "breite": 80,
       "hoehe": 80,
+      "dach": [[6, 10, 74, 42]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

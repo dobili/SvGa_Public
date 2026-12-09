@@ -76,7 +76,7 @@
     "#.~~~~~~~~pppppppppppppppppppp.....#",
     "#.~~~~~~~~pppppppppppppppppppp.....#",
     "#.~~~~~~~~pppppppppppppppppppp.....#",
-    "#.~~~~~~~~pqqqqqqeeqqqqqqqqqqq.....#",
+    "#.~~~~~~~~pppppppeeppppppppppp.....#",
     "#.~~~~~~~~ppp....ee................#",
     "#.~~~~~~~~ppp....ee................#",
     "#.~~~~~~~~ppp....ee................#",
@@ -174,7 +174,7 @@
   ],
   "objekte": [
     {
-      "moebel": "wr9EisenbrueckeHoch",
+      "moebel": "wr18EisenbrueckeFlach",
       "feld": [18, 48],
       "versatz": [0, 12]
     },
@@ -1582,31 +1582,36 @@
     {
       "moebel": "wrSchleusentorZu",
       "feld": [1, 92],
-      "versatz": [8, 0],
+      "versatz": [20, 0],
+      "zuschnitt": [12, 0, 0, 0],
       "vorn": true
     },
     {
       "moebel": "wrSchleusentorZu",
       "feld": [1, 110],
-      "versatz": [8, 0],
+      "versatz": [20, 0],
+      "zuschnitt": [12, 0, 0, 0],
       "vorn": true
     },
     {
       "moebel": "wrSchleusentorZu",
       "feld": [1, 128],
-      "versatz": [8, 0],
+      "versatz": [20, 0],
+      "zuschnitt": [12, 0, 0, 0],
       "vorn": true
     },
     {
       "moebel": "wrSchleusentorZu",
       "feld": [1, 141],
-      "versatz": [8, 0],
+      "versatz": [20, 0],
+      "zuschnitt": [12, 0, 0, 0],
       "vorn": true
     },
     {
       "moebel": "wrSchleusentorOffen",
       "feld": [1, 149],
-      "versatz": [8, 0],
+      "versatz": [20, 0],
+      "zuschnitt": [12, 0, 0, 0],
       "vorn": true
     },
     {

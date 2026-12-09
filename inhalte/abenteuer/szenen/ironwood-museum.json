@@ -24,22 +24,25 @@
   ],
   "objekte": [
     {
-      "moebel": "iw8Schalter",
+      "moebel": "iw18SchalterWand",
       "feld": [1, 1]
     },
     {
       "moebel": "iw9FotoBahnhofA",
       "feld": [7, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [8, 0]
     },
     {
       "moebel": "rv5Bahnhofsuhr",
       "feld": [9, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [8, 0]
     },
     {
       "moebel": "cc4Fahrplan",
-      "feld": [11, 2]
+      "feld": [11, 2],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pd9Lehrertisch",

@@ -25951,5 +25951,45 @@
       }
     ],
     "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
+  },
+  "wr18EisenbrueckeFlach": {
+    "bauteile": [
+      {
+        "typ": "gelaender",
+        "rahmen": [24, 0, 168, 22],
+        "hinweis": "Fachwerkträger hinten"
+      },
+      {
+        "typ": "bruecke",
+        "rahmen": [24, 20, 168, 48],
+        "hinweis": "Fahrbahn (Bohlen, bündig mit dem Ufer)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [24, 44, 168, 64],
+        "hinweis": "Fachwerkträger vorn"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [0, 14, 26, 88],
+        "hinweis": "Widerlager links"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [166, 14, 192, 88],
+        "hinweis": "Widerlager rechts"
+      },
+      {
+        "typ": "saeule",
+        "rahmen": [52, 62, 70, 88],
+        "hinweis": "Stütze unter der Brücke"
+      },
+      {
+        "typ": "saeule",
+        "rahmen": [124, 62, 140, 88],
+        "hinweis": "Stütze unter der Brücke"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 28.11.2026"
   }
 }

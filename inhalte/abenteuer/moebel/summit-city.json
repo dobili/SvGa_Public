@@ -226,6 +226,7 @@
       "quelle": "spiel/eigene/huette_a.png",
       "breite": 80,
       "hoehe": 80,
+      "dach": [[0, 18, 80, 46], [0, 2, 14, 18], [26, 2, 80, 18]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

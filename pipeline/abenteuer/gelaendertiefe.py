@@ -44,6 +44,7 @@ GEPRUEFT: dict[str, str] = {
     "sc27Festbuehne": "Vorderkante der Bühne ist die Sperre selbst (52 bis 56), sie ragt nicht über die Füße",
     "treppeZumBetrachter": "Handläufe laufen neben dem Lauf in die Tiefe, keine Querkante vor dem Helden",
     "wr9EisenbrueckeHoch": "Brückenköpfe: Pfeilerkante unter dem begehbaren Kopf, kein Geländer",
+    "wr18EisenbrueckeFlach": "Brückenköpfe wie wr9EisenbrueckeHoch (flache Fassung)",
     "gt27SaloonTreppe": (
         "OFFEN: Fuß in boden_bereiche hebt den Helden über alle Teile des Bildes (heldtiefe.ts), auch über "
         "den vorderen Handlauf; ein Teilbereich hilft erst, wenn Bodenbereiche Geländerteile auslassen"

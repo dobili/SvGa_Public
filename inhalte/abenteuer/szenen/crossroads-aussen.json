@@ -62,6 +62,8 @@
     "################################################################"
   ],
   "objekte": [
+    { "moebel": "wg4Schild", "feld": [2, 11] },
+    { "moebel": "rq12Hinweisschild", "feld": [58, 24], "versatz": [10, -12], "vorn": true, "ebene": 36 },
     {
       "moebel": "wds6Speisewagen",
       "feld": [10, 14],

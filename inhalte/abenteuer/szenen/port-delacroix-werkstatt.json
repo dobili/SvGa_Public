@@ -32,6 +32,12 @@
       "an_wand": true
     },
     {
+      "moebel": "pd12SchildWhitlockDuval",
+      "feld": [7, 1],
+      "an_wand": true,
+      "versatz": [8, 4]
+    },
+    {
       "moebel": "pd12FotoOval",
       "feld": [14, 1],
       "an_wand": true,

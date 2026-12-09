@@ -76,6 +76,7 @@
       "an_wand": true,
       "versatz": [-3, 0]
     },
+    { "moebel": "rq12Hinweisschild", "feld": [14, 1], "an_wand": true, "versatz": [2, 12] },
     {
       "moebel": "sb12ServerschrankGruen",
       "feld": [1, 1]

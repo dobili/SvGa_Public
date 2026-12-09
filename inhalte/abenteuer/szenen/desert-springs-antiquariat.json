@@ -22,6 +22,7 @@
     "####################"
   ],
   "objekte": [
+    { "moebel": "rq12ThekeSeiteKlappe", "feld": [13, 4] },
     {
       "moebel": "cc6TuerSued",
       "feld": [10, 13],
@@ -193,7 +194,7 @@
     },
     {
       "name": "okoro",
-      "feld": [16, 5]
+      "feld": [16, 6]
     },
     {
       "name": "victor",

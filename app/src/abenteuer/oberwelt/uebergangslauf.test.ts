@@ -6,7 +6,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { liesAusloeser, mitDurchgang, type Ausloeser } from "./ausloeserebene";
+import { ansprechfelder, liesAusloeser, mitDurchgang, type Ausloeser } from "./ausloeserebene";
 import { ankunftsfehler, ankunftsort } from "./ankunft";
 import { begehbar, laufwege, sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
 import { freiMitMitte, mitDurchgaengen } from "./mittenkacheln";
@@ -149,7 +149,8 @@ function pruefeKarte(
 /**
  * Figuren und Gegenstände, an die der Held nicht herankommt: Von irgendeiner Ankunft aus muss er
  * auf ihrer Kachel oder auf einer Nachbarkachel stehen können (ansprechen und ansehen geht von
- * davor). Warum: Neue Kollisionen an Möbeln dürfen niemanden einsperren (Auftrag 10.11.2026).
+ * davor, eine Figur auch über die Theke, ausloeserebene.ts). Warum: Neue Kollisionen an Möbeln
+ * dürfen niemanden einsperren (Auftrag 10.11.2026).
  */
 function unerreichbare(
   datei: string,
@@ -165,7 +166,7 @@ function unerreichbare(
   const befunde: string[] = [];
   for (const ziel of alle) {
     if (uebergaenge.includes(ziel.name) || ziel.name === "start") continue;
-    const um = [ziel, ...NACHBARN.map((n) => ({ x: ziel.x + n.x, y: ziel.y + n.y }))];
+    const um = [ziel, ...ansprechfelder(ziel, frei)];
     const erreicht = starts.some(
       (s) => um.some((u) => u.x === s.x && u.y === s.y) || wegMitStegen(frei, s, um, stege),
     );

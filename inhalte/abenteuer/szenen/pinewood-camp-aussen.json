@@ -62,6 +62,7 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#####"
   ],
   "objekte": [
+    { "moebel": "rq12MarshmallowMaschine", "feld": [30, 17], "versatz": [0, 2] },
     { "moebel": "gt7Schild", "feld": [58, 21] },
     {
       "moebel": "pw7Bootssteg3",

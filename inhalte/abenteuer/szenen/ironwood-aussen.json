@@ -80,6 +80,8 @@
     "##~~~~~~~~######################################################################"
   ],
   "objekte": [
+    { "moebel": "wrLastkahnBug", "feld": [4, 15], "versatz": [11, 0], "wenn": "lastkahnFrei" },
+    { "moebel": "wrLastkahnHeck", "feld": [4, 21], "versatz": [11, 0], "wenn": "lastkahnFrei" },
     { "moebel": "iw12AbhangTreppe", "feld": [24, 0], "ebene": -2 },
     {
       "moebel": "iw12StahlbrueckeQuer10",
@@ -1803,12 +1805,12 @@
     },
     {
       "moebel": "dz12Lieferwagen",
-      "feld": [54, 18],
+      "feld": [56, 16],
       "wenn": "nadelIronwood > 0 und nicht kaufGesehen"
     },
     {
       "moebel": "iw12AutoSchwarz",
-      "feld": [57, 18],
+      "feld": [59, 16],
       "wenn": "nadelIronwood > 0 und nicht kaufGesehen"
     }
   ],
@@ -1898,7 +1900,7 @@
     },
     {
       "name": "anleger",
-      "feld": [12, 22]
+      "feld": [11, 22]
     }
   ],
   "figuren": [

@@ -76,8 +76,8 @@ VAR ablauf = "szene"
     -> END
 }
 ~ kowalczykGetroffen = true
-Eine Fernfahrerin mit Armen wie Big Joe steht am Kaffeeautomaten und nickt zur Blechtafel mit den Fallen hinüber. #sprecher:erzaehler
-Erst die Figuren raus. Dann die Dame. #sprecher:kowalczyk #stimmung:neutral
+Eine Fernfahrerin mit Armen wie Big Joe steht am Kaffeeautomaten und nickt zur Blechtafel mit den Fallen hinüber. #sprecher:erzaehler #schwenk:wsrTafel
+Erst die Figuren raus. Dann die Dame. #sprecher:kowalczyk #stimmung:neutral #schwenk:held
 Ich fahr seit dreißig Jahren. Erst laden, dann fahren – ist dasselbe. #sprecher:kowalczyk #stimmung:laechelt
 Sie heißt Kowalczyk. Du fragst nicht, ob sie mit jemandem verwandt ist. #sprecher:erzaehler
 -> END

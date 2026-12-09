@@ -47,4 +47,11 @@ GEPRUEFT: dict[str, str] = {
     "mapleFalls.diner mf2SchachbrettFiguren 7,8": (
         "Brett am Schachabend (Nachspiel 044): gespielt wird das Simultan über Hector an der Theke"
     ),
+    "cedarCreek.aussen ccSchachbrettKlein 44,5": (
+        "Maries Brett auf der Kiste (herausforderer-1 bot_marie): gespielt wird über die Figur daneben"
+    ),
+    "wegCedarRiverton.bahndamm ccSchachbrettKlein 54,10": (
+        "Quinns Brett auf der Kiste neben seinem Stuhl (weg-cedar-riverton quinn): gespielt wird über "
+        "die Figur"
+    ),
 }

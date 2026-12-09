@@ -2535,7 +2535,7 @@
           "von": 6,
           "bis": 9,
           "karte": "hochebene.schule",
-          "feld": [8, 30],
+          "feld": [9, 30],
           "tut": "steht"
         },
         {
@@ -2543,7 +2543,7 @@
           "von": 9,
           "bis": 17,
           "karte": "hochebene.schule",
-          "feld": [8, 30],
+          "feld": [9, 30],
           "tut": "steht"
         },
         {
@@ -2551,7 +2551,7 @@
           "von": 17,
           "bis": 21,
           "karte": "hochebene.schule",
-          "feld": [8, 30],
+          "feld": [9, 30],
           "tut": "steht"
         },
         {
@@ -2559,7 +2559,7 @@
           "von": 21,
           "bis": 2,
           "karte": "hochebene.schule",
-          "feld": [8, 30],
+          "feld": [9, 30],
           "tut": "steht"
         },
         {
@@ -2572,7 +2572,7 @@
           "von": 5,
           "bis": 6,
           "karte": "hochebene.schule",
-          "feld": [8, 30],
+          "feld": [9, 30],
           "tut": "steht"
         }
       ]

@@ -13,7 +13,7 @@ GEPRUEFT: dict[str, str] = {
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Rat („nimm lieber den Bus“), seit dem Umbau kein "
         "wartender Bus mehr behauptet"
     ),
-    "fehlt_im_bild:bus:maple-falls-aussen.juno_frueh@mapleFalls.aussen": (
+    "fehlt_auf_karte:bus:maple-falls-aussen.juno_frueh@mapleFalls.aussen": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Juno läuft zum Bus („sie muss los, zum Bus“), der Bus "
         "selbst steht nicht im Text"
     ),
@@ -63,9 +63,6 @@ GEPRUEFT: dict[str, str] = {
     ),
     "fehlt_auf_karte:laterne:weg-delacroix-desert.sternwarte_abzweig@wegDelacroixDesert.canyonpfad": (
         "Die Laterne des Helden (hatLaterne, Fund aus Ironwood): Er trägt sie, sie ist kein Kartenobjekt."
-    ),
-    "fehlt_im_bild:bus:riverton-aussen.ankunft@riverton.aussen": (
-        "Der Bus ist nur zu hören („Ein Bus hupt“), er fährt durch die Straße."
     ),
     "fehlt_auf_karte:auto:weg-cedar-riverton.gueterzug@wegCedarRiverton.bahndamm": (
         "Der Güterzug rattert vorbei (Ereignis mit Klang), er hält nicht; kein Kartenobjekt."
@@ -135,5 +132,60 @@ GEPRUEFT: dict[str, str] = {
     ),
     "fehlt_im_bild:tafel:weg-cedar-riverton.zugpartie_geloest@wegCedarRiverton.bahndamm": (
         "Die Tafel hält eine Hand aus dem Führerhaus des vorbeifahrenden Güterzugs, kein Kartenobjekt"
+    ),
+    "fehlt_im_bild:schild:pinewood-camp-aussen.ankunft_camp@pinewoodCamp.aussen": (
+        "#bild:schild_camp zeigt das Schild aus dem halben Baumstamm in dieser Zeile"
+    ),
+    "fehlt_im_bild:schild:weg-maple-cedar.finch_bauer_a@wegMapleCedar.flussweg": (
+        "Das Blechschild mit dem Finken steht am Pfosten neben der Bank (mf8Finkenzeichen, 55,20); "
+        "der Name enthält kein „Schild“"
+    ),
+    "fehlt_im_bild:schild:ghost-town-aussen.grab@ghostTown.aussen": (
+        "Der Zweig steinSchildGesehen setzt grabGesehen voraus und läuft darum nie über "
+        "ghostTown.victorBus (nur vor grabGesehen); vom Auslöser grab (50,34) ist gtSteinSchild "
+        "(50,31) im Bild"
+    ),
+    "fehlt_im_bild:tafel:weg-desert-summit.testteam_gitter_fehlversuch@wegDesertSummit.diner": (
+        "Rat nach der Niederlage: weist auf die Tafel im Diner hin, die Szene spielt draußen beim Testteam"
+    ),
+    "fehlt_auf_karte:tafel:weg-silicon-delacroix.tafel@wegSiliconDelacroix.faehre": (
+        "Die Tafel ist ins Bild des Salons gemalt (grünes Diagramm an der Wand neben der Tür) und "
+        "steht direkt am Auslöser tafel"
+    ),
+    "fehlt_auf_karte:schild:weg-riverton-ironwood.waerterhaus_zettel@wegRivertonIronwood.bruecke": (
+        "Das alte Schild ist ins Bild des Wärterhauses gemalt (wie waerterhaus); der Zettel darunter "
+        "ist für ein eigenes Kartenobjekt zu klein"
+    ),
+    "fehlt_auf_karte:buehne:silicon-bay-akademie.nova_erstes_treffen@siliconBay.akademie": (
+        "„Das Lächeln vom Podium in Riverton“: Erinnerung, kein Podium in der Akademie"
+    ),
+    "fehlt_im_bild:buehne:herausforderer-spass.bot_bodo_erst@jahrmarkt.festplatz": (
+        "Bodo pfeift die Musik mit, die von der Bühne kommt; er steht nicht dort, die Bühne steht "
+        "am Festplatz (n9BuehneBegehbar)"
+    ),
+    "fehlt_auf_karte:zelt:port-delacroix-aussen.bretter_turnhalle@portDelacroix.turnhalle": (
+        "Zeitsprung zum Abend am Schlafplatz im Zelt (Wahl „Zum Zelt gehen“); die Zelte stehen auf "
+        "port-delacroix-aussen (pd6Zelt), nicht in der Turnhalle"
+    ),
+    "fehlt_auf_karte:uhr:ironwood-aussen.graham_hale_unterwegs@ironwood.aussen": (
+        "Erzählt, wo Graham Hale gerade ist (in der Kantine, Fassung abseits); die Uhr hängt dort, "
+        "nicht auf der Außenkarte"
+    ),
+    "fehlt_im_bild:auto:ironwood-kantine.pokalregal@ironwood.kantine": (
+        "„Die Pokale sind in Big Joes Lieferwagen“: der Wagen steht draußen, die Zeile erklärt das "
+        "leere Regal"
+    ),
+    "fehlt_im_bild:bus:weg-ironwood-silicon.zurueck_ironwood@wegIronwoodSilicon.raststaette": (
+        "Aufbruchzeile vor dem Kartenwechsel (schwenkstellen_geprueft: aufbruch); der Bus steht an "
+        "der Einfahrt der Raststätte (fz11BusAuf)"
+    ),
+    "fehlt_im_bild:auto:ironwood-aussen.kauf_danach@ironwood.aussen": (
+        "Big Joe, Hank und Priya tragen die Kisten (sie handeln in der Zeile und bleiben im Bild); der "
+        "Lieferwagen steht links am Platz (56,16) zwei Felder außerhalb, ein Schwenk nähme die Träger "
+        "heraus"
+    ),
+    "fehlt_im_bild:fass:desert-springs-garage.mira_nach_erinnerung@desertSprings.garage": (
+        "Die Ölfässer stehen in der kleinen Garage (ds27Oelfaesser, 4,7), ein Feld neben dem Rand des "
+        "Ausschnitts; Ambrose setzt sich als Geist dazu"
     ),
 }

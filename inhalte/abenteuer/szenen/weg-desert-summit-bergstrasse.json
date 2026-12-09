@@ -148,6 +148,7 @@
     "########################################"
   ],
   "objekte": [
+    { "moebel": "wg6Kisten", "feld": [21, 92] },
     {
       "moebel": "wds6Warnschild",
       "feld": [32, 117],

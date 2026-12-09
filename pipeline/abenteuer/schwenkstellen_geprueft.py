@@ -113,7 +113,7 @@ GRUENDE: dict[str, str] = {
 STELLEN: dict[str, tuple[str, ...]] = {
     "im Bild": (
         "capital-arena-halle:Nova gibt dir die Hand. Ihre",
-        "capital-arena-halle:Die Turnierleiterin ruft eine", "capital-arena-halle:{angesprochen:Die",
+        "capital-arena-halle:Die Turnierleiterin ruft eine",
         "capital-arena-halle:Am Pressetisch sitzt Dr. Lin", "capital-arena-halle:Dr. Lin legt die Mappe auf",
         "capital-arena-halle:Nova sieht auf die Stellung,", "capital-arena-halle:Kade sitzt bei Nova. Sie",
         "capital-arena-halle:Kade Sterling sieht auf einen", "capital-arena-halle:Kade Sterling gibt dir die",

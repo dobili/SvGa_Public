@@ -70,6 +70,14 @@ export function diagonalbeginnDerAdresse(adresse: string): number | null {
   return diagonalJeAdresse.get(adresse) ?? null;
 }
 
+/** Name des Bogens je Adresse eines PixelLab-Bogens (für den Radbogen, radbogen.ts). */
+const nameJeAdresse = new Map<string, string>();
+
+/** Name des PixelLab-Bogens hinter einer Adresse, oder null. Beispiel: Adresse von held-0 → „held-0“. */
+export function bogennameDerAdresse(adresse: string): string | null {
+  return nameJeAdresse.get(adresse) ?? null;
+}
+
 /** Name eines Bogens aus seinem Pfad. Beispiel: figuren/juno.png → juno. */
 function bogenname(pfad: string): string {
   return pfad.replace(/^.*\//, "").replace(/\.png$/, "");
@@ -114,6 +122,7 @@ export async function figurenbildAdresse(
     if (neu) {
       grossbogen.add(neu);
       const name = bogenname(pfad);
+      nameJeAdresse.set(neu, name);
       const faktor = hoehenfaktor(name);
       if (faktor !== 1) faktorJeAdresse.set(neu, faktor);
       const hoehe = (await hoehen())[name];

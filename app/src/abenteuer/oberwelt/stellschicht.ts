@@ -73,6 +73,8 @@ function setzeHin(
 export function stelle(z: Fuehrungszugang, auftrag: Stellauftrag): void {
   const figur = figurNamens(z, auftrag.wer);
   if (!figur) return void stelleBegleiter(z, auftrag);
+  // Sitz- und Liegebilder liegen im Gehbogen: erst vom Rad (heldbild.ts).
+  if (figur === z.held && (auftrag.sitzt || auftrag.liegt)) z.zuFuss?.();
   if (auftrag.sitzt) return setzeHin(z, figur, auftrag.feld, auftrag.sitzt);
   if (figur === z.held && heldRuht(figur)) aufstehen(z);
   const stand = { feld: auftrag.feld, frei: z.weg ?? z.frei };

@@ -40,10 +40,11 @@ import { begleiterStart } from "./gefolgedaten";
 import { INNEN_FIGURFAKTOR } from "./weltmassstab";
 import { meldeStandquelle } from "./sicherungswunsch";
 import { anfangsausloeser, meldeKartenanfang } from "./kartenanfang";
+import { radbilderFuer, type Radbilder } from "./radbogen";
 
 /** Gegenstand für den Lichtkreis auf dunklen Karten (Sperren S4, S9, S11, S14). */
 const LATERNE = "laterne";
-/** Gegenstand Fahrrad und sein Tempofaktor draußen (docs/spiel/08, W3). */
+/** Gegenstand Fahrrad und sein Tempofaktor draußen beim großen Ausschlag (docs/spiel/08, W3). */
 const FAHRRAD = "fahrrad";
 const FAHRRAD_TEMPO = 2;
 const MS_JE_SEKUNDE = 1000;
@@ -126,6 +127,7 @@ function starteSpiel(
   stand: Abenteuerstand,
   moebel: Readonly<Record<string, Sperrangabe>>,
   vorher: Aufstellung | null,
+  rad: Radbilder | undefined,
 ): () => void {
   const rahmen = a.rahmen.current;
   if (!rahmen) return () => undefined;
@@ -193,8 +195,10 @@ function starteSpiel(
       start,
       // Übergänge dieser Karte: Sie wechseln erst beim Gehen in den Durchgang (R060).
       uebergaenge,
-      // Fahrrad (docs/spiel/08, W3): Rennen draußen doppelt so schnell wie Gehen (gangart.ts).
+      // Fahrrad (docs/spiel/08, W3): draußen auf dem Rad, großer Ausschlag doppelt so schnell wie
+      // Gehen (radfahrt.ts); Radbilder von Held und Begleitern (radbogen.ts, 9.12.2026).
       tempofaktor: stand.gegenstaende.includes(FAHRRAD) ? FAHRRAD_TEMPO : undefined,
+      rad,
       // Rennen draußen, zu Fuß und mit Fahrrad (21.11.2026; Befund des Autors 9.12.2026).
       rennenErlaubt: !w.innen,
       // Figuren innen größer (Wunsch des Autors, 20.11.2026; weltmassstab.ts).
@@ -214,6 +218,15 @@ function starteSpiel(
   );
   k.spiel.current = spiel;
   return () => spiel.events.off(BELEBUNG_EREIGNIS, statisten);
+}
+
+/**
+ * Radbilder nur draußen mit Fahrrad (drinnen geht der Held immer zu Fuß, radfahrt.ts); sonst
+ * undefined. Beispiel: Landstraße mit Fahrrad und Juno → Radbögen von Held und Juno.
+ */
+function radFuer(w: Weltdaten, stand: Abenteuerstand): Promise<Radbilder> | undefined {
+  if (w.innen || !stand.gegenstaende.includes(FAHRRAD)) return undefined;
+  return radbilderFuer(w.heldfigur, w.begleiter, w.figurenbilder);
 }
 
 /**
@@ -310,7 +323,8 @@ export function useWeltladen(k: Oberweltkern, a: Weltanschluss): string | null {
     // Nur vom selben Spielstand (Platz = Beginn, anbindung/speicherplaetze.ts).
     const vorher = gemerkteAufstellung(stand.begonnen);
     Promise.all([ladeWelt(karte, stand.held.figur, variablen, stand, vorher), moebelliste])
-      .then(([w, moebel]) => {
+      .then(async ([w, moebel]) => [w, moebel, await radFuer(w, stand)] as const)
+      .then(([w, moebel, rad]) => {
         if (!aktiv || !a.rahmen.current) return;
         geladen = w;
         k.setzeWelt(w);
@@ -318,7 +332,7 @@ export function useWeltladen(k: Oberweltkern, a: Weltanschluss): string | null {
         // Karte betreten (Quests), dann Ergebnisse, die auf die Welt gewartet haben.
         k.melde({ art: "ort", karte: w.kennung }, w);
         a.beiWelt(w);
-        abmelden = starteSpiel(k, a, w, stand, moebel, vorher);
+        abmelden = starteSpiel(k, a, w, stand, moebel, vorher, rad);
         meldeRettung(k, w);
       })
       .catch((f: unknown) => setzeFehler(fehlertext(f)));

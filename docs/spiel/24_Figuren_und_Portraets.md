@@ -95,6 +95,19 @@ Für Ambrose: Figur farbig erzeugen (natürliche, blasse Haut), das Geisterhafte
    bisherige Ersatz: Standbild sechs Pixel höher auf dem Stuhl, Standbild am Boden, im Bett das
    gekippte Standbild. Ein alter Export mit `animations/Sitting/` füllt Reihe 3 weiterhin.
 
+   Fahrrad (9.12.2026, Held, Heldin, Juno): drei Zustände auf der Leinwand 48 × 48 (Figur im
+   selben Maßstab wie auf 32 × 32): „sitting on a small … bicycle“ mit Tretanimation in acht
+   Richtungen (Ordner `radfahren`), „standing still on the bicycle“ nur Standbilder (`radstehen`)
+   und „pushing a small … bicycle“ mit Aufsteigeanimation in vier Richtungen (`radaufsteigen`).
+   Die Exporte liegen als `ki-roh/<figur>_rad_09-12.zip`; `python -m pipeline.abenteuer.pixellabrad
+   PRIVAT` legt sie unter `zustaende/<ordner>/rotations/` und `…/animations/<richtung>/` ab (auch
+   nach jedem vollen Import). Der Paketbau (`app/skripte/figurrad.mjs`) baut daraus einen eigenen
+   Radbogen `figurenrad/<figur>.png` mit Rahmen 48 × 48 (je Richtung Standbild und Fahrbilder,
+   danach je Richtung Aufsteigen; fehlende Aufsteigerichtungen nimmt er von der nächstliegenden)
+   und den Index `figurenrad/index.json`; die Reifen stehen je Richtung auf Zeile 46 wie die Füße
+   der Gehbögen. Die App zeigt ihn draußen mit Fahrrad (`oberwelt/heldbild.ts`, `radbild.ts`;
+   Knopf „Absteigen“/„Aufsteigen“ neben dem Joystick, drinnen immer zu Fuß; Juno fährt mit).
+
 7. Rennen (Nachtrag 21.11.2026): Animation „Running“ für die vier Richtungen, wie das Gehen. Im
    Export `animations/Running/<richtung>/`; der Paketbau legt sie als Reihe 6 in den Bogen (ab
    Rahmen 120, sechs Bilder je Richtung). Ohne sie rennt die Figur mit den Gehbildern bei höherer

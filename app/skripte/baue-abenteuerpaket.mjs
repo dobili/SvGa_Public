@@ -22,6 +22,7 @@ import {
   platzhalterRechteck,
 } from "./platzhaltergrafik.mjs";
 import { baueFigurenbogenMitStandbildern, RAHMEN } from "./figurenbogen.mjs";
+import { schreibeRadboegen } from "./figurrad.mjs";
 import { brettbilderDateien } from "./brettbilder-paket.mjs";
 import { alsWebp, webpPfad, wirdWebp } from "./paketbilder.mjs";
 import { ersatzportraets } from "./ersatzportraets.mjs";
@@ -116,6 +117,7 @@ async function baueFigurenboegen() {
   await schreibe("figuren32/standbilder.json", Buffer.from(JSON.stringify(standbilder)), "daten");
   await schreibe("figuren32/rahmenhoehen.json", Buffer.from(JSON.stringify(rahmenhoehen)), "daten");
   await schreibe("figuren32/diagonalen.json", Buffer.from(JSON.stringify(diagonalen)), "daten");
+  await schreibeRadboegen(ordner, schreibe); // Fahrrad: Held, Heldin, Juno (figurrad.mjs)
 }
 
 /** Letzter Akt des Abenteuers (Ton je Akt in akt2 … akt4). */

@@ -49,6 +49,8 @@ import { punktAuf, type Begehbar } from "./standlage";
 import { vorlaufziel } from "./vorlauf";
 import { GEHALTEN } from "./begleiterweg";
 import { gehtGerade, reservierteFelder, vorlaufVon } from "./wegregister";
+import { erzeugeRadanimationen, zeigeBegleiterRad } from "./radbild";
+import type { Radbilder } from "./radbogen";
 
 /** Ein Punkt in Kartenpixeln. */
 type Punkt = { readonly x: number; readonly y: number };
@@ -258,12 +260,17 @@ function bildrichtung(g: Glied): Achtrichtung {
  * Bild eines Glieds: Laufanimation in Bewegung, sonst Standbild seines Blicks. Hat es im Gespräch
  * gesprochen (ZUM_HELDEN, zuwendungsschicht.ts), schaut es stehend den Helden an (Bündel 8).
  */
-function zeige(g: Glied, geht: boolean, z: Gefolgezugang, ruhig = false): void {
+function zeige(g: Glied, geht: boolean, z: Gefolgezugang, ruhig = false, rad?: Radlage): void {
   const schluessel = `figur:${g.name}`;
   if (!geht && g.sprite.getData(ZUM_HELDEN) === true)
     g.blick = blickAuf(g.sprite, z.held) ?? g.blick;
+  // Fährt der Held, fährt der Begleiter mit (radbild.ts); geht er, geht er.
+  const lage = { faehrt: rad?.faehrt ?? false, blick: g.blick, tempo: g.gang.mittel };
+  const fahrend = { ...lage, richtung: geht ? (g.richtung ?? g.blick) : null };
   if (!g.eigen) g.sprite.setFrame(PLATZHALTER_BILD[g.blick]);
-  else if (geht) {
+  else if (zeigeBegleiterRad(g.sprite, g.name, rad?.index, fahrend, z.kachel)) {
+    if (!geht) g.richtung = null;
+  } else if (geht) {
     // Mit Renntempo hinter dem rennenden Helden: Rennbilder (gefolgegang.ts, 9.12.2026).
     const bild = g.gang.rennt ? rennname : laufname;
     g.sprite.anims.play(bild(schluessel, bildrichtung(g)), true);
@@ -278,6 +285,12 @@ function zeige(g: Glied, geht: boolean, z: Gefolgezugang, ruhig = false): void {
   if (ruhig && verdecktHelden(feld, fusskachel(z.held, z.kachel)))
     g.sprite.setDepth(Math.min(g.sprite.depth, z.held.depth - HINTER_DEM_HELDEN));
 }
+
+/** Lage für einen Begleiter, der zu Fuß stehen soll (radbild.ts). */
+const STILL = { faehrt: false, richtung: null, tempo: 0 } as const;
+
+/** Rad eines Glieds in diesem Bild: fährt der Held, und der Radbogen des Glieds (oder keiner). */
+type Radlage = { readonly faehrt: boolean; readonly index?: Radbilder["begleiter"][string] };
 
 /**
  * Die Felder der Glieder in diesem Bild: ihr Platz auf der Spur, auf einem Steg mit zwei Bahnen
@@ -328,6 +341,9 @@ export function richteGefolgeEin(
   daten: {
     readonly begleiter?: readonly string[];
     readonly begleiterStart?: Readonly<Record<string, Kachelfeld>>;
+    /** Radbögen der Begleiter und ob der Held gerade fährt (heldbild.ts, radbild.ts). */
+    readonly rad?: Radbilder;
+    readonly faehrt?: () => boolean;
   },
 ): void {
   const namen = daten.begleiter ?? [];
@@ -336,6 +352,11 @@ export function richteGefolgeEin(
   const besetzt = besetzteFelder(z);
   const glieder = namen.flatMap((n) => stelleNeben(z, blick(), n, besetzt, start[n]) ?? []);
   if (!glieder.length) return;
+  const raeder = daten.rad?.begleiter ?? {};
+  for (const g of glieder) {
+    const index = raeder[g.name];
+    if (g.eigen && index) erzeugeRadanimationen(z.szene, `figur:${g.name}`, index);
+  }
   const spur = new Spur(
     fusskachel(z.held, z.kachel),
     glieder.map((g) => fusskachel(g.sprite, z.kachel)),
@@ -349,12 +370,17 @@ export function richteGefolgeEin(
     const felder = folgefelder(z, spur, glieder, blick(), ruhig);
     const vorlauf = vorlaufVon(z.szene); // geführter Weg des Helden (vorlauf.ts)
     glieder.forEach((g, i) => {
-      if (g.sprite.getData(GEHALTEN) === true) return; // vom Dialog hingestellt (begleiterweg.ts)
+      if (g.sprite.getData(GEHALTEN) === true) {
+        // Vom Dialog hingestellt (begleiterweg.ts): zu Fuß, dessen Gehbilder brauchen den Gehbogen.
+        if (g.eigen)
+          zeigeBegleiterRad(g.sprite, g.name, undefined, { ...STILL, blick: g.blick }, z.kachel);
+        return;
+      }
       const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;
       const ziel = voraus ? { punkt: voraus } : (felder[i] ?? spur.ziel(FOLGEABSTAND + i));
       const tempo = gehe(g, ziel, z, delta);
       g.gang = naechstesGangbild(g.gang, tempo, delta);
-      zeige(g, tempo > 0, z, ruhig);
+      zeige(g, tempo > 0, z, ruhig, { faehrt: daten.faehrt?.() ?? false, index: raeder[g.name] });
     });
     const lage = glieder.map((g) => {
       const f = fusskachel(g.sprite, z.kachel);

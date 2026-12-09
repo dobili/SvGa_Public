@@ -69,6 +69,8 @@
   "paket.laden": "Download the game (about {mb} MB)",
   "paket.fehlt": "The game isn't loaded. Your progress is safe.",
   "oberwelt.steuerkreuz": "Joystick",
+  "oberwelt.rad.absteigen": "Get off",
+  "oberwelt.rad.aufsteigen": "Get on",
   "oberwelt.leiste": "Journal and travel",
   "oberwelt.richtung.oben": "Up",
   "oberwelt.richtung.unten": "Down",

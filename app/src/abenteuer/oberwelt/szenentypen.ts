@@ -16,6 +16,7 @@ import type { Jahreszeit } from "./jahreszeitfarben";
 import type { Teilchenart } from "./teilchen";
 import type { Szenenauftritt } from "./auftrittsschicht";
 import type { Licht } from "./toenung";
+import type { Radbilder } from "./radbogen";
 
 /** Ein Auslöser, auf dem der Held steht oder den er ansieht: Name und Art aus der Tiled-Datei. */
 export interface Ausloesertreffer {
@@ -76,7 +77,9 @@ export interface Szenendaten {
   readonly melder: Melder;
   /** Rennen erlaubt (draußen, auch mit Fahrrad; gangart.ts). */
   readonly rennenErlaubt?: boolean;
-  readonly tempofaktor?: number; // Faktor beim Rennen (Fahrrad draußen: 2; fehlt: RENNFAKTOR)
+  readonly tempofaktor?: number; // Faktor auf dem Rad beim großen Ausschlag (radfahrt.ts)
+  /** Radbögen von Held und Begleitern: nur draußen mit Fahrrad (radbogen.ts, heldbild.ts). */
+  readonly rad?: Radbilder;
   /** Faktor auf die Größe der Figuren (Innenräume: INNEN_FIGURFAKTOR, weltmassstab.ts; sonst 1). */
   readonly figurfaktor?: number;
   /** Innenraum: Der Lampenschein endet an den Wänden (scheinmaske.ts, toenungsschicht.ts). */

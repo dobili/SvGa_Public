@@ -1,0 +1,77 @@
+/** Tests der Radregeln (radfahrt.ts): Knopf, Kartenwechsel, Tempo und Tretbilder. */
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  RAD_LANGSAM,
+  RAD_SCHNELL,
+  beobachteRad,
+  radbildzeit,
+  radfaktor,
+  radlage,
+  setzeRadVerfuegbar,
+  sollFahren,
+  vergissRad,
+  wechsleRad,
+} from "./radfahrt";
+
+describe("Rad oder zu Fuß", () => {
+  afterEach(vergissRad);
+
+  it("ohne Rad auf der Karte fährt niemand, und der Knopf tut nichts", () => {
+    expect(sollFahren()).toBe(false);
+    wechsleRad();
+    expect(radlage().faehrt).toBe(true);
+  });
+
+  it("draußen mit Rad fährt der Held, bis er absteigt", () => {
+    setzeRadVerfuegbar(true);
+    expect(sollFahren()).toBe(true);
+    wechsleRad();
+    expect(sollFahren()).toBe(false);
+    wechsleRad();
+    expect(sollFahren()).toBe(true);
+  });
+
+  it("drinnen zu Fuß, draußen wieder auf dem Rad, wenn er vorher fuhr", () => {
+    setzeRadVerfuegbar(true);
+    setzeRadVerfuegbar(false); // Kartenwechsel nach drinnen
+    expect(sollFahren()).toBe(false);
+    setzeRadVerfuegbar(true); // wieder hinaus
+    expect(sollFahren()).toBe(true);
+  });
+
+  it("wer abgestiegen hinein ging, kommt zu Fuß wieder heraus", () => {
+    setzeRadVerfuegbar(true);
+    wechsleRad();
+    setzeRadVerfuegbar(false);
+    setzeRadVerfuegbar(true);
+    expect(sollFahren()).toBe(false);
+  });
+
+  it("meldet Änderungen, aber keine gleiche Lage", () => {
+    let zahl = 0;
+    const ab = beobachteRad(() => (zahl += 1));
+    const vorher = radlage();
+    setzeRadVerfuegbar(false);
+    expect(radlage()).toBe(vorher);
+    setzeRadVerfuegbar(true);
+    wechsleRad();
+    ab();
+    setzeRadVerfuegbar(false);
+    expect(zahl).toBe(2);
+  });
+});
+
+describe("Tempo auf dem Rad", () => {
+  it("kleiner Ausschlag langsam, großer im Fahrradtempo", () => {
+    expect(radfaktor(false, 2)).toBe(RAD_LANGSAM);
+    expect(radfaktor(true, 2)).toBe(2);
+    expect(radfaktor(true)).toBe(RAD_SCHNELL);
+    expect(radfaktor(true, 2)).toBeGreaterThan(RAD_LANGSAM);
+  });
+
+  it("Tretbilder laufen im Verhältnis zum Tempo, nie still", () => {
+    expect(radbildzeit(RAD_LANGSAM)).toBeCloseTo(1);
+    expect(radbildzeit(2)).toBeCloseTo(2 / RAD_LANGSAM);
+    expect(radbildzeit(0)).toBeGreaterThan(0);
+  });
+});

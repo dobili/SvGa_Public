@@ -6,8 +6,8 @@
  * wieder (Hysterese, damit es an der Grenze nicht flackert). Die Schwelle liegt im Ring; der
  * Daumen muss nicht mehr über den Rand des Kreuzes hinaus, darum gibt es keine eigene Schwelle
  * zum Bildschirmrand mehr (früher rennschwelle.ts). Auf der Tastatur rennt er mit gehaltener
- * Umschalttaste. Gerannt wird nur auf Außenkarten (orte.json, `innen`); mit Fahrrad ist Rennen
- * schneller (faktor, 9.12.2026).
+ * Umschalttaste. Gerannt wird nur auf Außenkarten (orte.json, `innen`). Auf dem Rad gibt es kein
+ * Gehen und Rennen: Dort fährt der Ausschlag langsam oder schnell (radfahrt.ts, 9.12.2026).
  * Warum eine eigene Datei: szene.ts ist an der Größengrenze; hier liegen die reine Regel
  * (gangartZu) und der kleine Zustand (Gangart), den die Szene je Bild fragt.
  * Bild: Figuren ohne Rennreihe rennen mit schnelleren Laufbildern (figurbilder.ts, rennname).

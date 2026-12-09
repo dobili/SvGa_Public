@@ -12,6 +12,8 @@ Entscheidungen:
 - Nur die vier Richtungen, die das Spiel braucht (Süd, Nord, Ost, West); Schrägen bleiben weg,
   außer bei Held, Heldin, Juno und Mama: Sie laufen diagonal und bekommen danach Standbilder,
   Gehen und Rennen in acht Richtungen aus ihren Einzelexporten (pixellabdiagonal.py, 26.11.2026).
+- Held, Heldin und Juno bekommen danach ihre Radzustände (Fahren, Stehen, Aufsteigen auf 48 × 48)
+  aus ki-roh/<figur>_rad_09-12.zip (pixellabrad.py, 9.12.2026).
 - Das Standbild kommt aus dem Zustand nach pixellabtabelle.STANDBILD, sonst aus dem Zustand, an
   dem die Laufanimation hängt. Gehen und Rennen kommen je aus dem Zustand, an dem sie hängen.
 - Zustände Sitzen auf dem Stuhl, Sitzen am Boden und Schlafen nach pixellabtabelle.ZUSTANDSORDNER.
@@ -43,6 +45,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pipeline.abenteuer import pixellabdiagonal as D
+from pipeline.abenteuer import pixellabrad as R
 from pipeline.abenteuer import pixellabtabelle as T
 
 ZUORDNUNG = Path("ki-roh") / "zuordnung_23-11.json"
@@ -257,6 +260,7 @@ def schreibe_figur(privat: Path, gruppe: Gruppe) -> dict:
                 zustaende[ordner] = _rotationen(archiv, z, ziel / "zustaende" / ordner)
     _metadaten(gruppe, stand, ziel, masse)
     D.uebernimm_figur(privat, gruppe.name)  # Schrägen nur für Held, Heldin und Begleiter
+    R.uebernimm_figur(privat, gruppe.name)  # Radzustände von Held, Heldin und Juno (pixellabrad.py)
     return {
         "stand": stand.name,
         "grund": grund,

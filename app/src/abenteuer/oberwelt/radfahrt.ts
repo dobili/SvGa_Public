@@ -1,0 +1,87 @@
+/**
+ * Auf dem Rad oder zu Fuß (Aufgabe des Autors, 9.12.2026: echte Fahrradbilder, Knopf
+ * „Absteigen“/„Aufsteigen“ neben dem Joystick).
+ *
+ * Regeln:
+ * - Wer das Fahrrad hat (Gegenstand `fahrrad`, Quest riverton.schuppen), fährt draußen, solange er
+ *   nicht abgestiegen ist; drinnen geht er immer zu Fuß. Der Wunsch „abgestiegen“ gilt über
+ *   Kartenwechsel hinweg: Beim Hinausgehen sitzt er wieder auf dem Rad, wenn er vorher fuhr.
+ * - Auf dem Rad gibt es kein Gehen und Rennen: Der kleine Ausschlag des Joysticks fährt langsam
+ *   (RAD_LANGSAM), der große schnell (Fahrradtempo der Szenendaten, sonst RAD_SCHNELL). Die
+ *   Tretbilder laufen im Verhältnis zum Tempo schneller (radbildzeit).
+ * Zustand: Laufzeit, nicht im Spielstand (wie gehalteneeingabe.ts). Nach dem Neuladen sitzt der
+ * Held wieder auf dem Rad; das ist die Grundeinstellung und braucht kein neues Speicherformat.
+ * Die Szene meldet, ob das Rad auf der Karte gilt (setzeRadVerfuegbar), der Knopf (Radknopf.tsx)
+ * liest das über useSyncExternalStore und schaltet den Wunsch um.
+ * Abhängigkeiten: keine (reine Regeln, getestet in radfahrt.test.ts).
+ */
+
+/** Tempofaktor auf dem Rad beim kleinen Ausschlag (Gehen = 1). */
+export const RAD_LANGSAM = 1.3;
+/** Tempofaktor auf dem Rad beim großen Ausschlag, wenn die Szene keinen nennt. */
+export const RAD_SCHNELL = 2;
+
+/** Was der Knopf zeigt: ob es hier ein Rad gibt und ob der Held gerade auf ihm sitzen will. */
+export interface Radlage {
+  readonly verfuegbar: boolean;
+  readonly faehrt: boolean;
+}
+
+let lage: Radlage = { verfuegbar: false, faehrt: true };
+const hoerer = new Set<() => void>();
+
+function setze(neu: Radlage): void {
+  if (neu.verfuegbar === lage.verfuegbar && neu.faehrt === lage.faehrt) return;
+  lage = neu;
+  hoerer.forEach((h) => h());
+}
+
+/** Die aktuelle Lage (für useSyncExternalStore; gleiche Lage, gleiches Objekt). */
+export function radlage(): Radlage {
+  return lage;
+}
+
+/** Meldet Änderungen der Lage; Ausgabe: Abmelden. */
+export function beobachteRad(hoer: () => void): () => void {
+  hoerer.add(hoer);
+  return () => hoerer.delete(hoer);
+}
+
+/** Die Szene meldet beim Aufbau: Gibt es auf dieser Karte ein Rad (draußen, Fahrrad, Radbilder)? */
+export function setzeRadVerfuegbar(verfuegbar: boolean): void {
+  setze({ ...lage, verfuegbar });
+}
+
+/** Der Knopf: absteigen, wenn er fährt, sonst aufsteigen. Ohne Rad auf der Karte nichts. */
+export function wechsleRad(): void {
+  if (lage.verfuegbar) setze({ ...lage, faehrt: !lage.faehrt });
+}
+
+/** Soll der Held jetzt auf dem Rad sitzen? (verfügbar und nicht abgestiegen) */
+export function sollFahren(): boolean {
+  return lage.verfuegbar && lage.faehrt;
+}
+
+/** Für Tests: Grundzustand (kein Rad, aufgestiegen). */
+export function vergissRad(): void {
+  lage = { verfuegbar: false, faehrt: true };
+  hoerer.clear();
+}
+
+/**
+ * Tempofaktor auf dem Rad. Beispiel: kleiner Ausschlag → 1,3; großer mit Fahrradtempo 2 → 2.
+ * Sonderfall: ohne Fahrradtempo der Szene gilt RAD_SCHNELL.
+ */
+export function radfaktor(schnell: boolean, fahrradtempo?: number): number {
+  return schnell ? (fahrradtempo ?? RAD_SCHNELL) : RAD_LANGSAM;
+}
+
+/**
+ * Zeitmaß der Tretbilder zum Tempo: 1 beim langsamen Fahren, darüber im Verhältnis schneller,
+ * nie unter einem Viertel (ein Begleiter, der gerade aufholt oder anhält, tritt nicht still).
+ * Beispiel: Faktor 1,3 → 1; Faktor 2 → etwa 1,54.
+ */
+export function radbildzeit(faktor: number): number {
+  const MINDESTENS = 0.25;
+  return Math.max(MINDESTENS, faktor / RAD_LANGSAM);
+}

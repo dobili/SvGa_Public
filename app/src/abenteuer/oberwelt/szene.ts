@@ -20,16 +20,13 @@ import { OHNE_RAENDER, type Raender } from "./kamera";
 import { Kamerafuehrung } from "./kamerafuehrung";
 import { ZOOM } from "./weltmassstab";
 import { bewegeHeld, tippRichtung } from "./heldlauf";
-import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { Heldsteuerung, type Steuereingabe } from "./heldsteuerung";
 import { Zielmarker, type Zielfeld } from "./zielmarker";
 import type { Weltposition } from "../schnittstelle/spielstand";
 import {
   erzeugeLaufanimationen,
   ladeFigurbogen,
-  laufname,
   legePlatzhalterkoerper,
-  rennname,
   standbild,
   stelleAufKachel,
   BILD_JE_RICHTUNG,
@@ -48,6 +45,9 @@ import { moebelbildMerker, sichtbarImSprite, sichtbarMesser } from "./sitzumriss
 import { erscheineAlsGeist } from "./geisterscheinung";
 import type { Fuehrungszugang, Heldfuehrung } from "./fuehrungsschicht";
 import { Gangartsteuerung } from "./gangart";
+import { Heldbild } from "./heldbild";
+import { ladeRadboegen } from "./radbild";
+import { radfaktor } from "./radfahrt";
 import { EINGABEPAUSE_MS, gegenrichtung, pausenschritt } from "./eingabepause";
 import { baueSperrkarte, LEERE_SPERRKARTE, type Sperrkarte } from "./sperrkarte";
 import { stelleAuf } from "./standlage";
@@ -105,6 +105,7 @@ export class Oberweltszene extends Phaser.Scene {
   private fuehrung: Heldfuehrung | null = null; // geführter Weg aus dem Dialog (fuehrungsschicht.ts)
   private auftritte: Auftrittsschicht | null = null; // Figuren kommen und gehen (auftrittsschicht.ts)
   private auftrittFrei = false; // die Oberwelt hat die Auftritte freigegeben (auch vor create())
+  private heldbild: Heldbild | null = null; // Bild des Helden, zu Fuß und auf dem Rad (heldbild.ts)
 
   constructor(private readonly daten: Szenendaten) {
     super("oberwelt");
@@ -120,6 +121,7 @@ export class Oberweltszene extends Phaser.Scene {
     for (const [name, adresse] of Object.entries(this.daten.figurenbilder ?? {})) {
       ladeFigurbogen(this, `figur:${name}`, adresse);
     }
+    ladeRadboegen(this, this.daten.heldfigur ? HELDFIGUR : null, this.daten.rad); // nach den Gehbögen
     ladeMoebelbilder(this, this.daten.moebel ?? []);
     this.belebung = liesBelebung(this.daten.karte);
     ladeBelebungsbilder(this, this.belebung, this.daten.belebungsbilder ?? {});
@@ -160,6 +162,8 @@ export class Oberweltszene extends Phaser.Scene {
     if (echt) erzeugeLaufanimationen(this, HELDFIGUR);
     if (echt) stelleAufKachel(held, KACHEL);
     else legePlatzhalterkoerper(held, KACHEL); // Fußstreifen wie stelleAufKachel
+    const rad = this.daten.rad?.held ?? null; // draußen mit Fahrrad auf dem Rad (radfahrt.ts)
+    this.heldbild = new Heldbild(this, held, echt ? HELDFIGUR : null, rad, KACHEL);
     for (const ebene of feste) this.physics.add.collider(held, ebene);
     this.physics.world.setBounds(0, 0, karte.widthInPixels, karte.heightInPixels);
     const kamera = this.cameras.main;
@@ -199,7 +203,8 @@ export class Oberweltszene extends Phaser.Scene {
     zeigeTeilchen(this, mitSchnee(this.daten.jahreszeit, this.daten.teilchen), true);
     this.steuerung = new Heldsteuerung(this.input.keyboard);
     this.gangart = new Gangartsteuerung(this.daten.rennenErlaubt === true, this.input.keyboard);
-    richteGefolgeEin(this.fuehrungszugang(), () => this.blick, this.daten);
+    const faehrt = () => this.heldbild?.faehrt() === true; // Begleiter fahren mit (gefolgeschicht.ts)
+    richteGefolgeEin(this.fuehrungszugang(), () => this.blick, { ...this.daten, faehrt });
     this.auftritte = richteAuftritteEin(this.fuehrungszugang(), this.daten, this.auftrittFrei);
   }
 
@@ -298,6 +303,7 @@ export class Oberweltszene extends Phaser.Scene {
       sitze: sitzmoebelAus(this.daten.moebel ?? [], KACHEL, sichtbarMesser(this)), // `>sitzt`
       setzeFuehrung: (f: Heldfuehrung | null) => (this.fuehrung = f),
       blicke: (b: Richtung) => ((this.blick = b), this.zeigeHeld(null)),
+      zuFuss: () => this.heldbild?.zuFuss(this.blick), // vor `#stelle … >sitzt` (stellschicht.ts)
     };
   }
 
@@ -310,9 +316,11 @@ export class Oberweltszene extends Phaser.Scene {
     // Der Held kommt mit Blick vom Durchgang weg an; die Gegenrichtung führte zurück hinein.
     const zurueck = gewuenscht?.blick === gegenrichtung(this.daten.start.richtung);
     this.pause = pausenschritt(this.pause, delta, gewuenscht !== null, zurueck);
-    const tempo = TEMPO * this.gangart.faktor(this.daten.tempofaktor); // Fahrrad: schneller rennen
+    this.heldbild?.schritt(delta, this.blick); // Auf- oder Absteigen (Radknopf)
+    const tempo = TEMPO * this.tempofaktor();
     const gefuehrt = this.fuehrung?.schritt(this.held, tempo, delta); // ohne Laufhilfe
-    const zug = gefuehrt ?? (gefuehrt === null || !this.laufen || this.pause ? null : gewuenscht);
+    const steht = !this.laufen || this.pause || this.heldbild?.sperrt() === true;
+    const zug = gefuehrt ?? (gefuehrt === null || steht ? null : gewuenscht);
     this.geht = zug !== null;
     const koerper = this.held.body as Phaser.Physics.Arcade.Body;
     koerper.setVelocity(0, 0);
@@ -341,28 +349,16 @@ export class Oberweltszene extends Phaser.Scene {
     return richtung && { richtung, blick: richtung };
   }
 
-  /**
-   * Bild des Helden: Laufanimation in Bewegung (schräg, wenn der Bogen Schrägen hat, sonst die
-   * Hauptrichtung des Blicks), sonst Standbild der Blickrichtung.
-   */
-  private zeigeHeld(zug: Steuereingabe | null): void {
-    const held = this.held;
-    if (!held || heldRuht(held)) return; // liegend oder sitzend: eigenes Bild (stellschicht.ts)
-    if (!this.daten.heldfigur) {
-      if (zug) held.setFrame(BILD_JE_RICHTUNG[zug.blick]);
-      return;
-    }
-    const bildname = this.gangart.rennt() ? rennname : laufname; // ohne Rennreihe: Gehbilder schneller
-    if (zug) held.anims.play(bildname(HELDFIGUR, this.bildrichtung(zug, bildname)), true);
-    else if (held.anims.isPlaying) held.anims.stop();
-    if (!zug) held.setFrame(standbild(this.blick));
+  /** Tempofaktor: auf dem Rad nach dem Ausschlag (radfahrt.ts), zu Fuß gehen/rennen (gangart.ts). */
+  private tempofaktor(): number {
+    if (this.heldbild?.faehrt()) return radfaktor(this.gangart.rennt(), this.daten.tempofaktor);
+    return this.gangart.faktor();
   }
 
-  /** Richtung der Laufbilder: die Schräge, wenn es ihre Animation gibt, sonst eine Hauptrichtung. */
-  private bildrichtung(zug: Steuereingabe, name: typeof laufname): Achtrichtung {
-    const { richtung, blick } = zug;
-    if (!istSchraege(richtung) || this.anims.exists(name(HELDFIGUR, richtung))) return richtung;
-    return blickZu(richtung, blick);
+  /** Bild des Helden zu Zug und Blick (heldbild.ts); auf dem Rad keine Rennbilder. */
+  private zeigeHeld(zug: Steuereingabe | null): void {
+    const rennt = this.heldbild?.faehrt() !== true && this.gangart.rennt();
+    this.heldbild?.zeige(zug, this.blick, { rennt, faktor: this.tempofaktor() });
   }
 
   /** Meldet die Kachel des Helden nach oben, wenn sie sich geändert hat. */

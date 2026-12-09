@@ -1,0 +1,22 @@
+/** Tests des Knopfs „Absteigen“/„Aufsteigen“ (Radknopf.tsx): nur mit Rad, Text nach dem Zustand. */
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it } from "vitest";
+import { Radknopf } from "./Radknopf";
+import { setzeRadVerfuegbar, vergissRad, wechsleRad } from "./radfahrt";
+
+describe("Radknopf", () => {
+  afterEach(vergissRad);
+
+  it("fehlt ohne Rad auf der Karte (drinnen, ohne Fahrrad)", () => {
+    expect(renderToStaticMarkup(<Radknopf />)).toBe("");
+  });
+
+  it("zeigt „Absteigen“ auf dem Rad und „Aufsteigen“ zu Fuß", () => {
+    setzeRadVerfuegbar(true);
+    expect(renderToStaticMarkup(<Radknopf />)).toContain("Absteigen");
+    wechsleRad();
+    const html = renderToStaticMarkup(<Radknopf />);
+    expect(html).toContain("Aufsteigen");
+    expect(html).toContain('data-faehrt="nein"');
+  });
+});

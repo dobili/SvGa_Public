@@ -109,6 +109,8 @@ export interface Fuehrungszugang {
   readonly sitze?: readonly Sitzmoebel[];
   readonly setzeFuehrung: (f: Heldfuehrung | null) => void;
   readonly blicke: (b: Blick) => void;
+  /** Der Held steigt sofort vom Rad (vor dem Hinsetzen und Hinlegen, heldbild.ts); ohne Rad nichts. */
+  readonly zuFuss?: () => void;
 }
 
 const kachelVon = fusskachel; // Kachel unter dem Fußkörper (heldkoerper.ts, dicht unter einer Bank)

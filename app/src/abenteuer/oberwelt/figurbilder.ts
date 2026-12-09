@@ -66,6 +66,16 @@ const hoehenfaktoren = new Map<string, number>();
 /** Erster Rahmen der Schrägen je Texturschlüssel (figurbogen.ts), nur Bögen mit Schrägen. */
 const diagonalbeginn = new Map<string, number>();
 
+/**
+ * Gibt einem weiteren Bogen derselben Figur ihren Höhenfaktor (Radbogen, radbild.ts), damit sie auf
+ * dem Rad so groß ist wie zu Fuß. Beispiel: „heldfigur“ → „heldfigur:rad“ mit 0,887.
+ */
+export function uebernimmHoehenfaktor(von: string, nach: string): void {
+  const faktor = hoehenfaktoren.get(von);
+  if (faktor === undefined) hoehenfaktoren.delete(nach);
+  else hoehenfaktoren.set(nach, faktor);
+}
+
 /** Lädt einen Bogen im Format von LimeZu oder PixelLab (Rahmengröße nach figurbogen.ts). */
 export function ladeFigurbogen(szene: Phaser.Scene, schluessel: string, adresse: string): void {
   const gross = istGrossbogen(adresse);

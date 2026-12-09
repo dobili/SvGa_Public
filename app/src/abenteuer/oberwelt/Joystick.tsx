@@ -14,8 +14,9 @@
  * Ring. Ein Daumen darauf ist gewöhnliche Joystick-Eingabe; mit der Tastatur ausgelöst (Enter,
  * Leertaste) machen sie einen Schritt. Die Oberflächentests tippen sie an wie früher die Pfeile.
  * Für Tests steht die Lage an `data-richtung`, `data-blick` und `data-gangart` des Joysticks.
+ * Mit Fahrrad draußen dazu der Knopf „Absteigen“/„Aufsteigen“ (Radknopf.tsx, 9.12.2026).
  * Abhängigkeiten: joystick.ts, joystick.css, achtrichtung.ts, heldsteuerung.ts (Typ),
- * gehalteneeingabe.ts.
+ * gehalteneeingabe.ts, Radknopf.tsx.
  */
 import {
   useEffect,
@@ -31,6 +32,7 @@ import type { Hauptrichtung } from "./achtrichtung";
 import { merkeJoystick } from "./gehalteneeingabe";
 import type { Steuereingabe } from "./heldsteuerung";
 import { joystickLage, RUHE, type Joysticklage } from "./joystick";
+import { Radknopf } from "./Radknopf";
 import "./joystick.css";
 
 const MARKEN: readonly Hauptrichtung[] = ["oben", "links", "rechts", "unten"];
@@ -187,6 +189,7 @@ export function Joystick({
           {zweiteAktion.text}
         </button>
       )}
+      <Radknopf />
     </>
   );
 }

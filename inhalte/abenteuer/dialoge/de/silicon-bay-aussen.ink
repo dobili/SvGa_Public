@@ -329,8 +329,8 @@ Seit gestern erzählst du nichts. #sprecher:juno #stimmung:bitter
 Sie schlägt das Tagebuch auf, hält den Stift darüber und klappt es wieder zu. #sprecher:erzaehler
 Du klingst komisch, wenn du nichts erzählst. #sprecher:juno #stimmung:bitter
 * [Ihr nachsehen]
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Juno ist Begleiterin und kann nicht geführt gehen; sie blendet am Platz aus, die Brücke ist auf der Nachbarkarte.
-- Sie geht los, klein und rot in dem ganzen Weiß, hinüber zur Brücke. Du siehst ihr nach, bis sie weg ist. #sprecher:erzaehler #figur:juno:aus #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Seit 0.3.178 gehen Begleiter geführt (begleiterweg.ts): Juno geht in den Übergang zur Glasbrücke und blendet dort aus.
+- Sie geht los, klein und rot in dem ganzen Weiß, hinüber zur Brücke. Du siehst ihr nach, bis sie weg ist. #sprecher:erzaehler #gehe:juno>glasbruecke #schwenk:held
 Du stehst da mit einem Brett im Rucksack, einem Reisebrett in der Jackentasche und einem Tablet unter dem Arm. #sprecher:erzaehler
 Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 -> END

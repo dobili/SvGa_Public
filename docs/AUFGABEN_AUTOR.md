@@ -1234,3 +1234,16 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       stehen drei Dosenpokale. Am Brückenwärterhaus hängt das Schild. Die Busfahrt nach Silicon Bay
       zeigt erst Schnee, dann die Küste mit Palmen. Imani hat ein Tablet auf dem Tisch. Die Busse in
       Cedar Creek und im Park sind gelb, der Steg in Cedar Creek hat ein Geländer. Passt alles?
+- [ ] N3421. **Sechs Figurenbilder für PixelLab (Schach-Abenteuer, Akt 1, Spieltest 8.12.2026):**
+      Bis die Bilder da sind, erzählen die Texte die Szenen ohne sie (Tom ohne Klappbrett, Silas
+      steht, Mae setzt sich nicht, Juno schläft als Szenenbild). In PixelLab je Figur „Create
+      State“ mit diesem Wortlaut, ein Export je Zustand:
+      1. Victor und Victoria (beide Fassungen des Rivalen, auch die Pullover-Fassungen): „Standing,
+         holding a tablet computer with both hands in front of the chest, looking down at it“
+         (die Tablet-Szene in Cedar Creek).
+      2. Silas: „Sitting on an invisible chair, eyes open, hands on lap“ (Klappstuhl am Steg).
+      3. Mae: „sitting down cross-legged on the floor“ (auf der Decke am Fernrohr).
+      4. Heldin: „sitting down cross-legged on the floor“ (der Held hat das Bild schon).
+      5. Juno: „Sleeping, lying on the side in an invisible bed“ (Schlafsack im Lesesaal).
+      Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
+      **Antwort:** „N3421 geliefert“ (mit Dateinamen) oder „N3421: ohne Nr. X“.

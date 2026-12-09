@@ -97,9 +97,9 @@ Bildschirme haben sie gebracht, vierzig Stück. Damit die Kinder etwas zu tun ha
 Er hebt die Trompete ein Stück, als wolle er etwas beweisen. #sprecher:erzaehler
 Hier hilft man mit den Händen. #sprecher:remy #stimmung:bitter
 * [Zum ersten Brett gehen]
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 38): die Runden sind erzählt; Sitzen am Brett gibt es im Bild nicht.
-- Die erste Runde gewinnst du, die zweite endet remis. In der dritten spielst du gegen Remy. #sprecher:erzaehler
-Er baut eine Mauer aus Bauern. Nach fünfunddreißig Zügen stehst du sehr viel schlechter. #sprecher:erzaehler #musik:remy.mauer
+// Spieltest 9.12.2026 (Nr. 38): Zeitsprung über zwei Runden, dann sitzen Held und Remy am Brett (#stelle … >sitzt).
+- Die erste Runde gewinnst du, die zweite endet remis. In der dritten sitzt du Remy gegenüber. #sprecher:erzaehler #stelle:held>7,8>sitzt:oben
+Er baut eine Mauer aus Bauern. Nach fünfunddreißig Zügen stehst du sehr viel schlechter. #sprecher:erzaehler #musik:remy.mauer #stelle:remy>7,6>sitzt:unten
 Du zählst. Es hilft nicht. #sprecher:erzaehler
 Es hängt nichts, es gibt nur diese Mauer, und sie kommt näher. #sprecher:erzaehler
 * [„Ambrose. Bitte.“]
@@ -117,8 +117,8 @@ Dein König scheint sicher zu stehen. Ihn zu bewegen ergibt für dich keinen Sin
 Seit dem Dachboden hast du keinen Zug gespielt, den du nicht verstehst. Du spielst ihn. #sprecher:erzaehler
 Sechs Züge später steht dein König nicht mehr auf der Linie, auf die alles zielt. Dein Turm geht durch Remys Mauer. #sprecher:erzaehler
 Er verliert in zwölf Zügen. Er begreift es in dreien. #sprecher:erzaehler
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 39): Remy steht schon, kein Stuhl fällt.
-Remy wird rot. Seine Stimme ist zu laut für die Halle. #sprecher:erzaehler #musik:aus #geraeusch:aus #pause:3
+// Spieltest 9.12.2026 (Nr. 39): Remy springt auf (#gehe hebt das Sitzen auf); ein Geräusch für den Stuhl fehlt noch.
+Remy springt auf und wird rot. Seine Stimme ist zu laut für die Halle. #sprecher:erzaehler #gehe:remy>8,6 #musik:aus #geraeusch:aus #pause:3
 Das ist unmöglich. Den Zug findet keiner. #sprecher:remy #stimmung:wuetend
 König in die Ecke, ohne Grund. #sprecher:remy #stimmung:wuetend
 Du hast dich runtergebeugt. Du hast in deinen Rucksack geflüstert. #sprecher:remy #stimmung:bitter
@@ -254,10 +254,10 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
 ~ odileClubkampfEingeleitet = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 47): abends sind wenige Leute in der Halle, niemand kommt herein.
 Es ist Abend. Ein paar Leute sind {musikhausOffen:ins Musikhaus|in die Turnhalle} gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
-Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 48): Sitzen am Brett gibt es im Bild nicht; Miss Odile steht am Schiedsrichtertisch.
-Miss Odile tritt dir gegenüber an den Tisch, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler
-Ein Plan ist kein Sprint. Ich will langsam spielen. #sprecher:odile #stimmung:laechelt
+Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler #gehe:odile>15,6
+// Spieltest 9.12.2026 (Nr. 48): Miss Odile und der Held sitzen am Tisch bei der Spendenkasse (#stelle … >sitzt).
+Miss Odile setzt sich dir gegenüber an den Tisch, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten
+Ein Plan ist kein Sprint. Ich will langsam spielen. #sprecher:odile #stimmung:laechelt #stelle:held>14,8>sitzt:oben
 Du wirst denken, es passiert nichts. #sprecher:odile #stimmung:laechelt
 Es passiert die ganze Zeit etwas. Hör auf die Bauern. #sprecher:odile #stimmung:laechelt
 * [Die Hände auf den Tisch legen]
@@ -347,9 +347,9 @@ Der Zug nach Westen fährt auch ohne Nadel. Und das Brett hier bleibt aufgebaut,
 // Kapitel 39: Sie steht auf, und die ganze Halle steht mit ihr. Remy nickt einmal.
 === odile_hand ===
 ~ odileHandGegeben = true
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 49): Miss Odile stand die ganze Partie, niemand sitzt.
-Sie richtet sich auf. Sie ist nicht groß. #sprecher:erzaehler
-Aber als sie sich aufrichtet, wird es in der ganzen Halle still. #sprecher:erzaehler
+// Spieltest 9.12.2026 (Nr. 49): Miss Odile steht vom Brett auf (Kapitel 39).
+Sie steht auf. Sie ist nicht groß. #sprecher:erzaehler #gehe:odile>15,6
+Aber als sie aufsteht, steht die ganze Halle mit ihr auf, und es wird still. #sprecher:erzaehler
 Das war deine Partie. Jeder hier hat es gesehen. #sprecher:odile #stimmung:laechelt
 Niemand klatscht. Aber Gesichter, die dich nach dem Turnier nicht angesehen haben, sehen dich an. #sprecher:erzaehler
 Remy steht zwischen den Tischen, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy

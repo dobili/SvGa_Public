@@ -104,8 +104,7 @@ I was never in a desert. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose
 It's as quiet as a club. As a good one. #sprecher:ambrose #stimmung:laechelt
 One where you can hear someone thinking. #sprecher:ambrose #stimmung:laechelt
 -> holloway.holloway_gefaellt ->
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 2, 4): Der Held steht schon bei Mira, und sie steht vor dem Stein, nicht darauf.
-At the edge of the dry creek bed lies a stone, flat as a table. In front of it stands a girl, two braids, scrapes on both knees. #sprecher:erzaehler #musik:aus
+At the edge of the dry creek bed lies a stone, flat as a table. Behind it a girl sits cross-legged, two braids, scrapes on both knees. #sprecher:erzaehler #musik:aus #stelle:miraStein>63,15>sitzt:unten
 She's playing against nobody. She moves for White, turns the board around, moves for Black. #sprecher:erzaehler
 Serious as a surgeon. #sprecher:erzaehler
 She holds the white queen in the air for one breath. Then she sets it down right among the black pieces. #sprecher:erzaehler #bild:mira_damenopfer

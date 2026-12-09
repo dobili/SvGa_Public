@@ -104,8 +104,8 @@ Ich war nie in einer Wüste. #sprecher:ambrose #stimmung:nachdenklich #musik:amb
 Sie ist so still wie ein Club. Wie ein guter. #sprecher:ambrose #stimmung:laechelt
 Einer, in dem man hört, wenn jemand nachdenkt. #sprecher:ambrose #stimmung:laechelt
 -> holloway.holloway_gefaellt ->
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 2, 4): Der Held steht schon bei Mira, und sie steht vor dem Stein, nicht darauf.
-Am Rand des trockenen Bachbetts liegt ein Stein, flach wie ein Tisch. Davor steht ein Mädchen, zwei Zöpfe, Schrammen an beiden Knien. #sprecher:erzaehler #musik:aus
+// Spieltest 9.12.2026 (Nr. 2, 4): Der Held steht schon bei Mira; sie sitzt im Schneidersitz hinter dem Stein (#stelle … >sitzt, am Boden).
+Am Rand des trockenen Bachbetts liegt ein Stein, flach wie ein Tisch. Dahinter sitzt ein Mädchen im Schneidersitz, zwei Zöpfe, Schrammen an beiden Knien. #sprecher:erzaehler #musik:aus #stelle:miraStein>63,15>sitzt:unten
 Sie spielt gegen niemanden. Sie zieht für Weiß, dreht das Brett um, zieht für Schwarz. #sprecher:erzaehler
 Ernst wie ein Chirurg. #sprecher:erzaehler
 Sie hält die weiße Dame einen Atemzug lang in der Luft. Dann stellt sie sie mitten zwischen die schwarzen Figuren. #sprecher:erzaehler #bild:mira_damenopfer

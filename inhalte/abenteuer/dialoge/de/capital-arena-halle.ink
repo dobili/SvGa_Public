@@ -176,7 +176,7 @@ VAR nadelSummitCity = 0
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
     Runde eins gegen Bea Lindqvist, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
     Bea ist Maes große Schwester. Sie hat bei Mrs. Okafor gelernt. #sprecher:erzaehler #gehe:held>12,13;bea>15,13
-    Sie wartet und will ein Remis von jedem, der ungeduldig wird. #sprecher:erzaehler
+    Sie wartet und will ein Remis von jedem, der ungeduldig wird. #sprecher:erzaehler #stelle:held>12,13>sitzt:rechts
     -> runde1_spielen
 - not gespielt(ausgangCapitalArenaRunde2) or (alleGespielt() and ausgangCapitalArenaRunde2 != "sieg"):
     Runde zwei gegen Marcus Oyelaran, Tisch vier. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
@@ -188,7 +188,7 @@ VAR nadelSummitCity = 0
 - else:
     Runde vier gegen Tobias Wren, Tisch sechs, mit fester Uhr: fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
     Er spielt, als würde das Haus brennen. Du behandelst die Uhr wie eine Figur, die du nicht vergisst. #sprecher:erzaehler #gehe:held>17,16;tobias>20,16
-    Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler
+    Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler #stelle:held>17,16>sitzt:rechts
     -> runde4_spielen
 }
 
@@ -215,7 +215,7 @@ VAR nadelSummitCity = 0
 // Nachspiel der Runde 3: Nova hat ihre erste Partie ohne Gerät schon hinter sich.
 {gespielt(ausgangCapitalArenaRunde3):
     Nova gibt dir noch einmal die Hand. Diesmal zittert sie kaum. #sprecher:erzaehler #gehe:held>7,10
-    Noch mal. Jetzt weiß ich, wie ich anfange. #sprecher:nova #stimmung:laechelt
+    Noch mal. Jetzt weiß ich, wie ich anfange. #sprecher:nova #stimmung:laechelt #stelle:held>7,10>sitzt:rechts
     -> runde3_spielen
 }
 // Lektorat 20.11.2026: Nach „Noch einen Moment.“ zittert ihre Hand nicht noch einmal zum ersten Mal.
@@ -225,7 +225,7 @@ VAR nadelSummitCity = 0
 }
 ~ novaHandGesehen = true
 Sie sitzt schon da, die Haare zurückgebunden, sodass man beide Ohren sieht. Das soll man bemerken. #sprecher:erzaehler #gehe:held>7,10;turnierleiterin>8,11
-Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Die Turnierleiterin hält ein Prüfgerät in der Hand. #sprecher:erzaehler
+Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Die Turnierleiterin hält ein Prüfgerät in der Hand. #sprecher:erzaehler #stelle:held>7,10>sitzt:rechts
 Nova gibt dir die Hand. Ihre zittert so, dass du es bis in den Ellbogen spürst. #sprecher:erzaehler
 Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, wie ich anfange. #sprecher:nova #stimmung:nachdenklich
 + [„Mit einem Bauern in der Mitte. Das machen alle.“]
@@ -415,7 +415,7 @@ Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleite
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 44): Kade spielt an Tisch zwei (wie Zeile 306 und 375), nicht an Tisch fünf.
 Am Nachmittag ruft die Turnierleiterin das Halbfinale aus: Tisch zwei. #sprecher:erzaehler #uhr:15 #gehe:held>15,16
 Kade Sterling gibt dir die Hand, ohne dich anzusehen. Er ist nicht unfreundlich. #sprecher:erzaehler
-Er ist nicht da. #sprecher:erzaehler
+Er ist nicht da. #sprecher:erzaehler #stelle:held>15,16>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 Am Rand schwenkt die Turnierleiterin ihr Prüfgerät, sieht auf die Anzeige und schüttelt den Kopf. #sprecher:erzaehler #gehe:turnierleiterin>16,17
 Er sucht an den Ohren. Seit das Mädchen ausgesagt hat, wissen die anderen, dass dort gesucht wird. #sprecher:ambrose #stimmung:nachdenklich
@@ -603,7 +603,7 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.
     {rivale} kommt in der weißen Jacke. {rv_Er} dreht vor der Schiedsrichterin die Taschen nach außen, obwohl niemand es verlangt. #sprecher:erzaehler #gehe:victor>16,4;turnierleiterin>held
 }
-Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
+Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,4>sitzt:links
 + [„Ich bin bereit.“]
     {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")

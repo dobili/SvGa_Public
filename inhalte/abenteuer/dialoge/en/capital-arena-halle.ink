@@ -176,7 +176,7 @@ VAR nadelSummitCity = 0
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
     Round one against Bea Lindqvist, table two. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
     Bea is Mae's big sister. She learned from Mrs. Okafor. #sprecher:erzaehler #gehe:held>12,13;bea>15,13
-    She waits, and wants a draw from anyone who gets impatient. #sprecher:erzaehler
+    She waits, and wants a draw from anyone who gets impatient. #sprecher:erzaehler #stelle:held>12,13>sitzt:rechts
     -> runde1_spielen
 - not gespielt(ausgangCapitalArenaRunde2) or (alleGespielt() and ausgangCapitalArenaRunde2 != "sieg"):
     Round two against Marcus Oyelaran, table four. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
@@ -188,7 +188,7 @@ VAR nadelSummitCity = 0
 - else:
     Round four against Tobias Wren, table six, with a fixed clock: five minutes for the whole game, plus three seconds for every move. #sprecher:turnierleiterin #stimmung:neutral
     He plays as if the house were on fire. You treat the clock like a piece you mustn't forget. #sprecher:erzaehler #gehe:held>17,16;tobias>20,16
-    But it isn't the king. You don't have to save it at any cost. #sprecher:erzaehler
+    But it isn't the king. You don't have to save it at any cost. #sprecher:erzaehler #stelle:held>17,16>sitzt:rechts
     -> runde4_spielen
 }
 
@@ -215,7 +215,7 @@ VAR nadelSummitCity = 0
 // Nachspiel der Runde 3: Nova hat ihre erste Partie ohne Gerät schon hinter sich.
 {gespielt(ausgangCapitalArenaRunde3):
     Nova shakes your hand once more. This time it hardly trembles. #sprecher:erzaehler #gehe:held>7,10
-    Again. Now I know how to start. #sprecher:nova #stimmung:laechelt
+    Again. Now I know how to start. #sprecher:nova #stimmung:laechelt #stelle:held>7,10>sitzt:rechts
     -> runde3_spielen
 }
 // Lektorat 20.11.2026: Nach „Noch einen Moment.“ zittert ihre Hand nicht noch einmal zum ersten Mal.
@@ -225,7 +225,7 @@ VAR nadelSummitCity = 0
 }
 ~ novaHandGesehen = true
 She's already sitting there, her hair tied back so you can see both ears. You're meant to notice. #sprecher:erzaehler #gehe:held>7,10;turnierleiterin>8,11
-Next to the clock lies something small and skin-colored, out in the open where everyone can see it. The tournament director is holding a detector. #sprecher:erzaehler
+Next to the clock lies something small and skin-colored, out in the open where everyone can see it. The tournament director is holding a detector. #sprecher:erzaehler #stelle:held>7,10>sitzt:rechts
 Nova shakes your hand. Hers is trembling so hard you feel it up to your elbow. #sprecher:erzaehler
 I haven't played a tournament game on my own in two years. I don't know how to start. #sprecher:nova #stimmung:nachdenklich
 + [“With a pawn in the center. Everybody does that.”]
@@ -415,7 +415,7 @@ The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 44): Kade spielt an Tisch zwei (wie Zeile 306 und 375), nicht an Tisch fünf.
 In the afternoon the tournament director calls the semifinal: table two. #sprecher:erzaehler #uhr:15 #gehe:held>15,16
 Kade Sterling shakes your hand without looking at you. He isn't unfriendly. #sprecher:erzaehler
-He just isn't there. #sprecher:erzaehler
+He just isn't there. #sprecher:erzaehler #stelle:held>15,16>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 At the edge the tournament director sweeps her detector, looks at the display and shakes her head. #sprecher:erzaehler #gehe:turnierleiterin>16,17
 He's searching at the ears. Since the girl testified, the others know that's where people look. #sprecher:ambrose #stimmung:nachdenklich
@@ -603,7 +603,7 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.
     {rivale} comes in, in the white jacket, and turns out both pockets in front of the arbiter, though nobody asked. #sprecher:erzaehler #gehe:victor>16,4;turnierleiterin>held
 }
-No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
+No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,4>sitzt:links
 + [“I'm ready.”]
     The hand you shake is dry and warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")

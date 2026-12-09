@@ -97,9 +97,9 @@ They brought screens, forty of them. So the kids would have something to do. #sp
 He lifts his trumpet a little, as if to prove something. #sprecher:erzaehler
 Here, people help with their hands. #sprecher:remy #stimmung:bitter
 * [Go to the first board]
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 38): die Runden sind erzählt; Sitzen am Brett gibt es im Bild nicht.
-- You win the first round, the second ends in a draw. In the third, you play Remy. #sprecher:erzaehler
-He builds a wall of pawns. After thirty-five moves you stand much worse. #sprecher:erzaehler #musik:remy.mauer
+// Spieltest 9.12.2026 (Nr. 38): Zeitsprung über zwei Runden, dann sitzen Held und Remy am Brett (#stelle … >sitzt).
+- You win the first round, the second ends in a draw. In the third, you sit across from Remy. #sprecher:erzaehler #stelle:held>7,8>sitzt:oben
+He builds a wall of pawns. After thirty-five moves you stand much worse. #sprecher:erzaehler #musik:remy.mauer #stelle:remy>7,6>sitzt:unten
 You count. It doesn't help. #sprecher:erzaehler
 Nothing is hanging, there's only this wall, and it's coming closer. #sprecher:erzaehler
 * [“Ambrose. Please.”]
@@ -117,8 +117,8 @@ Your king seems to be safe. Moving it makes no sense to you. #sprecher:erzaehler
 Since the attic you haven't played a single move you didn't understand. You play it. #sprecher:erzaehler
 Six moves later your king is no longer on the line everything is aiming at. Your rook breaks through Remy's wall. #sprecher:erzaehler
 He loses in twelve moves. He understands it in three. #sprecher:erzaehler
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 39): Remy steht schon, kein Stuhl fällt.
-Remy turns red. His voice is too loud for the gym. #sprecher:erzaehler #musik:aus #geraeusch:aus #pause:3
+// Spieltest 9.12.2026 (Nr. 39): Remy springt auf (#gehe hebt das Sitzen auf); ein Geräusch für den Stuhl fehlt noch.
+Remy jumps up and turns red. His voice is too loud for the gym. #sprecher:erzaehler #gehe:remy>8,6 #musik:aus #geraeusch:aus #pause:3
 That's impossible. Nobody finds that move. #sprecher:remy #stimmung:wuetend
 King to the corner, for no reason. #sprecher:remy #stimmung:wuetend
 You bent down. You whispered into your backpack. #sprecher:remy #stimmung:bitter
@@ -254,10 +254,10 @@ She sends the violin case along with you. #sprecher:erzaehler
 ~ odileClubkampfEingeleitet = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 47): abends sind wenige Leute in der Halle, niemand kommt herein.
 It's evening. A few people have come into {musikhausOffen:the music house|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
-You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 48): Sitzen am Brett gibt es im Bild nicht; Miss Odile steht am Schiedsrichtertisch.
-Miss Odile steps up to the table across from you, in a dress with little treble clefs. #sprecher:erzaehler
-A plan is not a sprint. I mean to play slowly. #sprecher:odile #stimmung:laechelt
+You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler #gehe:odile>15,6
+// Spieltest 9.12.2026 (Nr. 48): Miss Odile und der Held sitzen am Tisch bei der Spendenkasse (#stelle … >sitzt).
+Miss Odile sits down across the table from you, in a dress with little treble clefs. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten
+A plan is not a sprint. I mean to play slowly. #sprecher:odile #stimmung:laechelt #stelle:held>14,8>sitzt:oben
 You'll think nothing is happening. #sprecher:odile #stimmung:laechelt
 Something is happening the whole time. Listen to the pawns. #sprecher:odile #stimmung:laechelt
 * [Lay your hands on the table]
@@ -347,9 +347,9 @@ The train west leaves without a pin too. And the board here stays set up until y
 // Kapitel 39: Sie steht auf, und die ganze Halle steht mit ihr. Remy nickt einmal.
 === odile_hand ===
 ~ odileHandGegeben = true
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 49): Miss Odile stand die ganze Partie, niemand sitzt.
-She straightens up. She isn't tall. #sprecher:erzaehler
-But when she straightens up, the whole gym goes quiet. #sprecher:erzaehler
+// Spieltest 9.12.2026 (Nr. 49): Miss Odile steht vom Brett auf (Kapitel 39).
+She stands up. She isn't tall. #sprecher:erzaehler #gehe:odile>15,6
+But when she stands, the whole gym stands with her, and it goes quiet. #sprecher:erzaehler
 That was your game. Everyone here saw it. #sprecher:odile #stimmung:laechelt
 Nobody claps. But faces that wouldn't look at you after the tournament are looking at you. #sprecher:erzaehler
 Remy stands between the tables, the trumpet under his arm. He says nothing. #sprecher:erzaehler #schwenk:remy

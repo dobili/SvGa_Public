@@ -1,5 +1,18 @@
 {
   "moebel": {
+    "pd18Wuestenzug": {
+      "quelle": "spiel/eigene/wuestenzug_oben.png",
+      "breite": 32,
+      "hoehe": 176,
+      "kollision": false,
+      "art": "fahrzeug",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "blick": "unten",
+      "beschreibung": "Der Wüstenzug am Bahnsteig von oben: zwei silberne Wagen mit rotem Streifen, unten die Lok mit Front (Gemini S45, 9.12.2026, port-delacroix-aussen.ink: „Am Morgen steht am Bahnhof der Wüstenzug nach Westen“)",
+      "begehbar": true,
+      "begehbar_grund": "steht auf dem Gleis, das ohnehin sperrt"
+    },
     "pd12SchildWhitlockDuval": {
       "quelle": "spiel/eigene/schild_whitlock_duval.png",
       "breite": 64,

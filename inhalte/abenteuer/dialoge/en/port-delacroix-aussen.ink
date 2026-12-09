@@ -117,8 +117,7 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 50): am Gleis steht kein Zug (Bildwunsch); man wartet auf ihn.
-In the morning you wait at the station for the desert train heading west. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
+In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
 Go, {held}. In six months you've come further than I did in twenty-five years. #sprecher:mutter #stimmung:laechelt
 I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 * [Hug Mom]

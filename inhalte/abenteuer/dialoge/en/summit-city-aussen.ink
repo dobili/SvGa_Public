@@ -74,8 +74,8 @@ VAR spruchkarteErklaert = false
 ~ ankunftSummitGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Keine Wolken, keine Gipfel, kein Schnee im Bild der Talstation.
 Summit City lies high up in the mountains. Wooden houses, a cable car humming quietly. #sprecher:erzaehler #schwenk:sc7Talstation
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Kein Schnee im Bild.
-It's July, and still the air is cool. #sprecher:erzaehler
+// Schnee auf den Gipfeln am Nordrand seit 9.12.2026 im Bild (sc16Schneekuppe).
+It's July, and there's snow on the peaks. #sprecher:erzaehler
 Something whistles between the houses, shrill and short. #sprecher:erzaehler #klang:murmeltier
 Marmots. They're warning each other. #sprecher:mutter #stimmung:laechelt
 * [“About what?”]

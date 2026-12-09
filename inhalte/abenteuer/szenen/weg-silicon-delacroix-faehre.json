@@ -1313,6 +1313,12 @@
       "versatz": [4, 2],
       "vorn": true,
       "ebene": 12
+    },
+    {
+      "moebel": "wf18KuesteFaehre",
+      "feld": [0, 79],
+      "versatz": [0, 2],
+      "wenn": "kuesteInSicht"
     }
   ],
   "ausloeser": [

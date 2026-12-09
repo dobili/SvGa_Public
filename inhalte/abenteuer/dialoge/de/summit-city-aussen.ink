@@ -74,8 +74,8 @@ VAR spruchkarteErklaert = false
 ~ ankunftSummitGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Keine Wolken, keine Gipfel, kein Schnee im Bild der Talstation.
 Summit City liegt hoch oben in den Bergen. Holzhäuser, eine Seilbahn, die leise surrt. #sprecher:erzaehler #schwenk:sc7Talstation
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Kein Schnee im Bild.
-Es ist Juli, und trotzdem ist die Luft kühl. #sprecher:erzaehler
+// Schnee auf den Gipfeln am Nordrand seit 9.12.2026 im Bild (sc16Schneekuppe).
+Es ist Juli, und auf den Gipfeln liegt Schnee. #sprecher:erzaehler
 Zwischen den Häusern pfeift etwas, schrill und kurz. #sprecher:erzaehler #klang:murmeltier
 Murmeltiere. Die warnen sich. #sprecher:mutter #stimmung:laechelt
 * [„Wovor?“]

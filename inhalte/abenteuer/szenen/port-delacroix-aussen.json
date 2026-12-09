@@ -1103,6 +1103,11 @@
     {
       "moebel": "ccSchachbrettKlein",
       "auf": "eimer"
+    },
+    {
+      "moebel": "pd18Wuestenzug",
+      "feld": [1, 12],
+      "vorn": true
     }
   ],
   "ausloeser": [

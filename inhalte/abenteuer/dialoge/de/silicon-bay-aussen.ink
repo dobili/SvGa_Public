@@ -72,7 +72,7 @@ VAR tageszeit = ""
 === ankunft_zu_fuss ===
 {ankunftSiliconBayGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6 und 10): der Akademiebau ist grauer Beton mit Fenstern, am Platz steht ein Baum.
-    Der Weg von der Glasbrücke endet am Campus von Silicon Bay. Kaum ein Baum, kein Vogel, alles glatt und hell. #sprecher:erzaehler #schwenk:sb5AkademieBau
+    Die Glasbrücke endet am Campus von Silicon Bay. Kaum ein Baum, kein Vogel, alles glatt und hell. #sprecher:erzaehler #schwenk:sb5AkademieBau
     -> END
 }
 ~ ankunftSiliconBayGesehen = true
@@ -319,8 +319,8 @@ Du machst die Augen zu und siehst es trotzdem. #sprecher:erzaehler
 // Kapitel 34, Schluss: Juno fährt zurück und merkt, dass der Held nichts mehr erzählt.
 === hotel_morgen ===
 ~ junoHeimGesehen = true
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 23): die Glasbrücke liegt auf ihrer eigenen Karte; am Ostrand des Campus (70,31) beginnt nur der Weg dorthin. Mütze zu klein für das Bild.
-Am Morgen fährt Juno zurück. Ihr steht am Rand des Campus, wo der Weg zur Glasbrücke beginnt. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 23): Mütze zu klein für das Bild. Brückenkopf am Ostrand seit 9.12.2026 im Bild.
+Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
 Pass auf ihn auf. #sprecher:juno #stimmung:nachdenklich
 * [„Du hörst ihn doch gar nicht.“]
 - Nein. Aber ich höre dich. #sprecher:juno #stimmung:nachdenklich

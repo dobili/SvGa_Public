@@ -1149,6 +1149,19 @@
       "moebel": "sb12Lieferrad",
       "feld": [8, 65],
       "versatz": [6, 0]
+    },
+    {
+      "moebel": "sb18GlasbrueckeDeck",
+      "feld": [69, 31]
+    },
+    {
+      "moebel": "sb18Glasgelaender",
+      "feld": [69, 30],
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "sb18Glasgelaender",
+      "feld": [69, 33]
     }
   ],
   "ausloeser": [

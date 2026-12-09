@@ -1,5 +1,18 @@
 {
   "moebel": {
+    "sc16Schneekuppe": {
+      "quelle": "spiel/eigene/schneekuppe_summit.png",
+      "breite": 1280,
+      "hoehe": 44,
+      "kollision": false,
+      "art": "boden",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Schnee auf dem Gipfelband über der Felswand; dort sperrt die Wand ohnehin",
+      "ebene": "boden",
+      "beschreibung": "Schnee auf den Gipfeln am Nordrand von Summit City, genau über der Oberkante der Gipfelwand gemessen (9.12.2026, summit-city-aussen.ink: „Es ist Juli, und auf den Gipfeln liegt Schnee“; werkzeuge/kartenbilder_0912.py)"
+    },
     "sc16GipfelWolken": {
       "quelle": "spiel/eigene/gipfel_wolken.png",
       "breite": 48,

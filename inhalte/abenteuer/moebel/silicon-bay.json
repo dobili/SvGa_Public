@@ -1,5 +1,34 @@
 {
   "moebel": {
+    "sb18Glasgelaender": {
+      "quelle": "spiel/eigene/glasgelaender.png",
+      "breite": 48,
+      "hoehe": 12,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "neu",
+      "stil": "modern",
+      "blick": "unten",
+      "beschreibung": "Glasgeländer der Glasbrücke: Scheiben mit Stahlhandlauf und Pfosten je Kachel (9.12.2026; werkzeuge/kartenbilder_0912.py)",
+      "maske": [
+        "###"
+      ],
+      "maske_fein": ["############", "############", "############", "............"],
+      "sortierlinie": 11
+    },
+    "sb18GlasbrueckeDeck": {
+      "quelle": "spiel/eigene/glasbruecke_deck.png",
+      "breite": 48,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "boden",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "Deck der Glasbrücke, Weg zum Übergang",
+      "ebene": "boden",
+      "beschreibung": "Brückenkopf der Glasbrücke am Ostrand des Campus: helles Deck mit Plattenfugen (9.12.2026, silicon-bay-aussen.ink: „Die Glasbrücke endet am Campus“; werkzeuge/kartenbilder_0912.py)"
+    },
     "sbGangway": {
       "quelle": "spiel/eigene/gangway_faehre.png",
       "breite": 16,

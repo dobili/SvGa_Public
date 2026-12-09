@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 284,
+ "nextobjectid": 285,
  "layers": [
   {
    "id": 1,
@@ -13914,6 +13914,34 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 284,
+     "name": "wf18KuesteFaehre",
+     "type": "moebel",
+     "x": 0,
+     "y": 1266,
+     "width": 480,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "kuesteInSicht"
       }
      ]
     }

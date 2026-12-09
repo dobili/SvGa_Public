@@ -206,6 +206,7 @@ From the tent in front of the gym comes the trumpet. It only plays the slow part
 // Kapitel 37: Das Brett liegt im Geigenkasten; der Held sammelt Bretter mit dem Handkarren.
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
+You spend the night on a camp bed in the relief tent, next to Mom. Outside, the water is draining away. #sprecher:erzaehler #licht:nacht #uhr:nacht
 The next morning the gym is empty except for the folding tables. #sprecher:erzaehler #uhr:morgen
 The woman with the white hair is called Miss Odile. She's a music teacher and has run the club for thirty years. #sprecher:erzaehler
 She lays your board in an empty violin case and closes the lid. #sprecher:erzaehler

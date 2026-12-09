@@ -206,6 +206,8 @@ Aus dem Zelt vor der Turnhalle kommt die Trompete. Sie spielt nur das Langsame. 
 // Kapitel 37: Das Brett liegt im Geigenkasten; der Held sammelt Bretter mit dem Handkarren.
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
+// Zeitbrücken (9.12.2026): Die Nacht wird erzählt, bevor der Morgen kommt.
+Die Nacht schläfst du im Notzelt auf einem Feldbett neben Mama. Draußen läuft das Wasser ab. #sprecher:erzaehler #licht:nacht #uhr:nacht
 Am nächsten Morgen ist die Halle leer bis auf die Klapptische. #sprecher:erzaehler #uhr:morgen
 Die Frau mit dem weißen Haar heißt Miss Odile. Sie ist Musiklehrerin und leitet den Club seit dreißig Jahren. #sprecher:erzaehler
 Sie legt dein Brett in einen leeren Geigenkasten und schließt den Deckel. #sprecher:erzaehler

@@ -27,13 +27,19 @@ export const RAD_SCHNELL = 2.8;
 export interface Radlage {
   readonly verfuegbar: boolean;
   readonly faehrt: boolean;
+  /** Läuft ein Gespräch? Dann geht der Held zu Fuß, und der Knopf ist weg (Radknopf.tsx). */
+  readonly gespraech: boolean;
 }
 
-let lage: Radlage = { verfuegbar: false, faehrt: true };
+let lage: Radlage = { verfuegbar: false, faehrt: true, gespraech: false };
 const hoerer = new Set<() => void>();
 
 function setze(neu: Radlage): void {
-  if (neu.verfuegbar === lage.verfuegbar && neu.faehrt === lage.faehrt) return;
+  const gleich =
+    neu.verfuegbar === lage.verfuegbar &&
+    neu.faehrt === lage.faehrt &&
+    neu.gespraech === lage.gespraech;
+  if (gleich) return;
   lage = neu;
   hoerer.forEach((h) => h());
 }
@@ -80,9 +86,6 @@ export function wechsleRad(): void {
   speicher?.(!lage.faehrt);
 }
 
-/** Läuft gerade ein Gespräch? Dann steigt der Held ab (Spieltest 0.3.181, Auftrag 9.12.2026). */
-let imGespraech = false;
-
 /**
  * Der Kern meldet Anfang und Ende eines Gesprächs (kern.ts, dialogOffen). Der Wunsch im Spielstand
  * bleibt: Nach dem Gespräch sitzt der Held wieder auf, wenn er vorher fuhr.
@@ -90,25 +93,24 @@ let imGespraech = false;
  * Zehenspitzen“ auf der Glasbrücke, mit Rad auf einem Baumstamm am Lagerfeuer.
  */
 export function setzeRadImGespraech(offen: boolean): void {
-  imGespraech = offen;
+  setze({ ...lage, gespraech: offen });
 }
 
 /** Ist der Held nur wegen eines Gesprächs abgestiegen? (heldbild.ts: sofort, ohne Animation) */
 export function radImGespraech(): boolean {
-  return imGespraech && lage.verfuegbar && lage.faehrt;
+  return lage.gespraech && lage.verfuegbar && lage.faehrt;
 }
 
 /** Soll der Held jetzt auf dem Rad sitzen? (verfügbar, nicht abgestiegen, kein Gespräch) */
 export function sollFahren(): boolean {
-  return lage.verfuegbar && lage.faehrt && !imGespraech;
+  return lage.verfuegbar && lage.faehrt && !lage.gespraech;
 }
 
 /** Für Tests: Grundzustand (kein Rad, aufgestiegen). */
 export function vergissRad(): void {
-  lage = { verfuegbar: false, faehrt: true };
+  lage = { verfuegbar: false, faehrt: true, gespraech: false };
   hoerer.clear();
   speicher = null;
-  imGespraech = false;
 }
 
 /**

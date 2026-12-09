@@ -802,6 +802,34 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
       Abhängigkeiten) im Dashboard grün oder verständliche Befunde?
       Vorgeprüft: Wiki-Seiten bauen (app 389, spiel 94); Lauf selbst nur mit Zugang sichtbar.
 
+- [ ] N3424. PixelLab-Mappe Fahrrad (Befund 9.12.2026: Die Heldin fuhr draußen unsichtbar Rad,
+  darum immer schnell und mit Gehbildern). Bitte in PixelLab erzeugen, je Figur als neue Animation
+  am bestehenden Charakter (gleiches Aussehen, gleiche Größe):
+  Figuren: Held (held-0), Heldin (heldin-0) und Juno (einzige Begleiterin, die mitfährt, ab der
+  Reise Riverton–Ironwood). Mama, Ambrose und alle anderen fahren nie Rad.
+  Leinwand: 48 × 48 statt 32 × 32. Grund: Ein Rad von der Seite ist etwa 1,5-mal so lang wie die
+  Figur breit, schräg etwa 1,3-mal. 48 × 48 lässt die Figur im gleichen Maß (Kopf gleich groß,
+  nicht neu skalieren), die Füße bzw. Reifen stehen auf derselben Unterkante wie beim Gehen; die
+  App setzt die Bilder mittig unten an dieselbe Stelle. Breiter allein (64 × 32) reicht nicht,
+  weil Lenker und Kopf von vorn höher liegen.
+  Richtungen: 8 (S, SW, W, NW, N, NO, O, SO).
+  Animationen je Figur:
+  1. „Radfahren“: 8 Richtungen, 6 Bilder je Richtung (Pedale eine volle Umdrehung, Räder drehen).
+     Wortlaut: „riding a bicycle, pedaling, side view consistent with character, small red city
+     bike, same proportions as the character, feet on pedals, smooth loop“.
+  2. „Auf dem Rad stehen“: 8 Richtungen, 1 Bild (steht still, ein Fuß am Boden).
+     Wortlaut: „sitting on a bicycle, standing still, one foot on the ground, same bicycle“.
+  3. Freiwillig „Aufsteigen“: nur 4 Richtungen, 4 Bilder (die App kann ohne auskommen und blendet
+     sonst einfach um).
+  Fahrrad für alle drei gleich (rotes Stadtrad, wie im Schuppen von Mrs. Albescu); Juno darf ein
+  anderes Rad haben (Vorschlag: grün), damit man sie auseinanderhält.
+  Export: Sammelexport wie bisher nach ki-roh (selected_characters*.zip). Claude zieht ihn ein.
+  Schon so geplant in der App (Widerspruch genügt): Knopf „Absteigen/Aufsteigen“ neben dem
+  Joystick, nur draußen und nur mit Rad. Drinnen und an Türen steigt man von selbst ab, beim
+  Hinausgehen wieder auf, wenn man vorher gefahren ist. Zu Fuß gilt: wenig Ausschlag gehen, viel
+  rennen; auf dem Rad: wenig Ausschlag langsam fahren, viel schnell. Bis die Bilder da sind,
+  bleibt es bei Rennbildern im Radtempo (Stand 0.3.180).
+
 ## Teil 2: Entscheiden
 
 Bei den Wünschen der Arbeitsliste nimmt Claude zunächst die eigene Empfehlung und setzt sie um

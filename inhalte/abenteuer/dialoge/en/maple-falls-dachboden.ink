@@ -71,6 +71,11 @@ VAR abendSamGesehen = false
 VAR abendJunoGesehen = false
 VAR abendDameGesehen = false
 VAR ersterTagSpaeter = false
+// Funde auf der Fensterbank (gibFund setzt gefunden<Kennung>, regeln/dialogvariablen.ts).
+VAR gefundenPavillonspringer = false
+VAR gefundenZahnrad = false
+VAR gefundenMuschelMitLoch = false
+VAR gefundenLeuchtturmlinse = false
 
 === dachboden_brett ===
 {abschiedGesehen and not epilogGesehen: -> epilog}
@@ -486,12 +491,16 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 // ---------------------------------------------------------------- Fensterbank (T15)
 
 // Roman, Kapitel 23 („Neu gegenüber“): Auf der Fensterbank im Zimmer des Helden stehen die Funde,
-// der Springer aus Riverton zuerst. zeigeFensterbank öffnet die Ansicht aller Funde. Noch ohne
-// Auslöser auf einer Karte: Ein Zimmer des Helden gibt es bisher nicht; der Hauptchat legt den
-// Kartenpunkt fest (Einstieg maple-falls-dachboden.fensterbank).
+// der Springer aus Riverton zuerst. zeigeFensterbank öffnet die Ansicht aller Funde. Auslöser
+// fensterbank im Zimmer (9,3)/(10,3); die vier Funde stehen dort im Bild, jeder nur, wenn gefunden
+// (Szene maple-falls-zimmer-brett, Bedingungen wie hier; S3, 9.12.2026).
 === fensterbank ===
 // Lektorat 19.11.2026: Am Einzugstag ist noch nichts gefunden.
-{ersteNachtGesehen:You look at everything you've found along the way. The room tells the story of the journey.|The windowsill is still empty. There's room here for everything you'll find.} #sprecher:erzaehler
+{not (gefundenPavillonspringer or gefundenZahnrad or gefundenMuschelMitLoch or gefundenLeuchtturmlinse): The windowsill is still empty. There's room here for everything you'll find.|You look at everything you've found along the way. The room tells the story of the journey.} #sprecher:erzaehler
+{gefundenPavillonspringer: In front stands the knight from the pavilion, its mane chipped. #sprecher:erzaehler}
+{gefundenZahnrad: Next to it the little cog, dark with old oil. #sprecher:erzaehler}
+{gefundenMuschelMitLoch: The shell with the hole. If you look through it, the garden turns round. #sprecher:erzaehler}
+{gefundenLeuchtturmlinse: On the far right, the lens from the lighthouse. It throws a small rainbow onto the wall. #sprecher:erzaehler}
 ~ zeigeFensterbank()
 -> END
 

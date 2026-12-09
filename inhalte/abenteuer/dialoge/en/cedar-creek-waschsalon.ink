@@ -41,7 +41,7 @@ VAR ablauf = "szene"
 ~ boatengGetroffen = true
 // Auftragslogik (1.12.2026): Vorher „Mrs. Okafor hat dich mit einem Sack Tischdecken herübergeschickt“,
 // ohne dass sie je darum gebeten hätte und ohne Übergabe. Der Waschsalon liegt einfach gegenüber.
-Machines hum, warm air, the smell of soap. At the counter next to the vending machine stands an old man with very large, calm hands, a basket of colorful laundry in his arms. #sprecher:erzaehler #klang:waschmaschine
+Machines hum, warm air, the smell of soap. At the counter next to the vending machine stands an old man with very large, calm hands, a basket of colorful laundry beside him. #sprecher:erzaehler #klang:waschmaschine
 That position there has been up since Monday. #sprecher:boateng #stimmung:nachdenklich
 The machine spins, you think. Both take twelve minutes. #sprecher:boateng #stimmung:laechelt
 Every week there's a new position taped to that dryer. Whoever solves it gets one free wash. #sprecher:boateng #stimmung:laechelt
@@ -143,7 +143,7 @@ Line by line he writes the moves out in modern notation on a slip of paper and h
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === boateng_unterwegs ===
-// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 6): Wäschekorb und Handtücher sind nicht im Bild.
-{ablauf == "nacht": Mr. Boateng is still sitting on the green bench on the platform. The laundromat windows are dark.|Mr. Boateng sits on the green bench on the platform, watching the tracks.} #sprecher:erzaehler
+// S3 (9.12.2026): Der Wäschekorb (cc4Waeschekorb) steht rechts neben der grünen Bank.
+{ablauf == "nacht": Mr. Boateng is still sitting on the green bench on the platform. The laundromat windows are dark.|Mr. Boateng sits on the green bench on the platform, the laundry basket beside him, watching the tracks.} #sprecher:erzaehler
 The machines are done for the day. So am I, for a bit. #sprecher:boateng #stimmung:laechelt
 -> END

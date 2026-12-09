@@ -304,7 +304,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     {~Na, wieder da? Frische Karten sind da, und Limo, falls Jo wieder Durst hat.|Willkommen zurück. Für Münzen gibt es hier fast alles, nur keine Siege.} #sprecher:patel #stimmung:laechelt
 - else:
     ~ patelGetroffen = true
-    Ein kleiner Verkaufswagen mit bunter Markise. Neben dem Wagen sortiert ein Mann Zeitschriften. #sprecher:erzaehler
+    Ein kleiner Verkaufswagen mit bunter Markise. Hinter der Klappe sortiert ein Mann Zeitschriften, auf der Theke liegen Comics und stehen Flaschen mit Limo. #sprecher:erzaehler
     Willkommen bei Patel! Zeitungen, Limo und Schachkarten für unterwegs. #sprecher:patel #stimmung:froh
     // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
     Die Schachbilder sind eine uralte Serie. Gedruckt wird sie immer noch, und gesammelt auch. #sprecher:patel #stimmung:laechelt

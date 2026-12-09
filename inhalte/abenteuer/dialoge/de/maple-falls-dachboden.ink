@@ -72,6 +72,11 @@ VAR abendSamGesehen = false
 VAR abendJunoGesehen = false
 VAR abendDameGesehen = false
 VAR ersterTagSpaeter = false
+// Funde auf der Fensterbank (gibFund setzt gefunden<Kennung>, regeln/dialogvariablen.ts).
+VAR gefundenPavillonspringer = false
+VAR gefundenZahnrad = false
+VAR gefundenMuschelMitLoch = false
+VAR gefundenLeuchtturmlinse = false
 
 === dachboden_brett ===
 {abschiedGesehen and not epilogGesehen: -> epilog}
@@ -489,12 +494,16 @@ Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambros
 // ---------------------------------------------------------------- Fensterbank (T15)
 
 // Roman, Kapitel 23 („Neu gegenüber“): Auf der Fensterbank im Zimmer des Helden stehen die Funde,
-// der Springer aus Riverton zuerst. zeigeFensterbank öffnet die Ansicht aller Funde. Noch ohne
-// Auslöser auf einer Karte: Ein Zimmer des Helden gibt es bisher nicht; der Hauptchat legt den
-// Kartenpunkt fest (Einstieg maple-falls-dachboden.fensterbank).
+// der Springer aus Riverton zuerst. zeigeFensterbank öffnet die Ansicht aller Funde. Auslöser
+// fensterbank im Zimmer (9,3)/(10,3); die vier Funde stehen dort im Bild, jeder nur, wenn gefunden
+// (Szene maple-falls-zimmer-brett, Bedingungen wie hier; S3, 9.12.2026).
 === fensterbank ===
 // Lektorat 19.11.2026: Am Einzugstag ist noch nichts gefunden.
-{ersteNachtGesehen:Du siehst dir an, was du unterwegs gefunden hast. Das Zimmer erzählt die Reise.|Die Fensterbank ist noch leer. Hier ist Platz für alles, was du noch findest.} #sprecher:erzaehler
+{not (gefundenPavillonspringer or gefundenZahnrad or gefundenMuschelMitLoch or gefundenLeuchtturmlinse): Die Fensterbank ist noch leer. Hier ist Platz für alles, was du noch findest.|Du siehst dir an, was du unterwegs gefunden hast. Das Zimmer erzählt die Reise.} #sprecher:erzaehler
+{gefundenPavillonspringer: Vorn steht der Springer aus dem Pavillon, die Mähne abgestoßen. #sprecher:erzaehler}
+{gefundenZahnrad: Daneben das kleine Zahnrad, dunkel vom alten Öl. #sprecher:erzaehler}
+{gefundenMuschelMitLoch: Die Muschel mit dem Loch. Wenn man hindurchsieht, wird der Garten rund. #sprecher:erzaehler}
+{gefundenLeuchtturmlinse: Ganz rechts die Linse aus dem Leuchtturm. Sie wirft einen kleinen Regenbogen an die Wand. #sprecher:erzaehler}
 ~ zeigeFensterbank()
 -> END
 

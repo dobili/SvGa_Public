@@ -41,7 +41,7 @@ VAR ablauf = "szene"
 ~ boatengGetroffen = true
 // Auftragslogik (1.12.2026): Vorher „Mrs. Okafor hat dich mit einem Sack Tischdecken herübergeschickt“,
 // ohne dass sie je darum gebeten hätte und ohne Übergabe. Der Waschsalon liegt einfach gegenüber.
-Maschinen brummen, warme Luft, es riecht nach Seife. Am Ladentisch neben dem Automaten steht ein alter Mann mit sehr großen, ruhigen Händen, einen Korb voll bunter Wäsche im Arm. #sprecher:erzaehler #klang:waschmaschine
+Maschinen brummen, warme Luft, es riecht nach Seife. Am Ladentisch neben dem Automaten steht ein alter Mann mit sehr großen, ruhigen Händen, neben sich einen Korb voll bunter Wäsche. #sprecher:erzaehler #klang:waschmaschine
 Die Stellung da steht seit Montag. #sprecher:boateng #stimmung:nachdenklich
 Die Maschine schleudert, du denkst. Beides braucht zwölf Minuten. #sprecher:boateng #stimmung:laechelt
 Auf dem Trockner dort klebt jede Woche eine neue Stellung. Wer sie löst, wäscht einmal umsonst. #sprecher:boateng #stimmung:laechelt
@@ -143,7 +143,7 @@ Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === boateng_unterwegs ===
-// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 6): Wäschekorb und Handtücher sind nicht im Bild.
-{ablauf == "nacht": Mr. Boateng sitzt noch auf der grünen Bank am Bahnsteig. Die Fenster des Waschsalons sind dunkel.|Mr. Boateng sitzt auf der grünen Bank am Bahnsteig und sieht den Gleisen nach.} #sprecher:erzaehler
+// S3 (9.12.2026): Der Wäschekorb (cc4Waeschekorb) steht rechts neben der grünen Bank.
+{ablauf == "nacht": Mr. Boateng sitzt noch auf der grünen Bank am Bahnsteig. Die Fenster des Waschsalons sind dunkel.|Mr. Boateng sitzt auf der grünen Bank am Bahnsteig, den Wäschekorb neben sich, und sieht den Gleisen nach.} #sprecher:erzaehler
 Die Maschinen haben Feierabend. Ich auch, ein bisschen. #sprecher:boateng #stimmung:laechelt
 -> END

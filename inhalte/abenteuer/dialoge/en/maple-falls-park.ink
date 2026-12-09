@@ -301,7 +301,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {~Well, back again? Fresh cards just came in, and lemonade, in case Jo's thirsty again.|Welcome back. For coins you can get almost anything here, except victories.} #sprecher:patel #stimmung:laechelt
 - else:
     ~ patelGetroffen = true
-    A little sales cart with a colorful awning. Next to the cart a man is sorting magazines. #sprecher:erzaehler
+    A little sales cart with a colorful awning. Behind the hatch a man is sorting magazines; comics and bottles of lemonade sit on the counter. #sprecher:erzaehler
     Welcome to Patel's! Newspapers, lemonade and chess cards for the road. #sprecher:patel #stimmung:froh
     // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
     The chess cards are an ancient series. They still print it, and people still collect it. #sprecher:patel #stimmung:laechelt

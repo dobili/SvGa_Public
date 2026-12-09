@@ -6,8 +6,8 @@
  * wieder (Hysterese, damit es an der Grenze nicht flackert). Die Schwelle liegt im Ring; der
  * Daumen muss nicht mehr über den Rand des Kreuzes hinaus, darum gibt es keine eigene Schwelle
  * zum Bildschirmrand mehr (früher rennschwelle.ts). Auf der Tastatur rennt er mit gehaltener
- * Umschalttaste. Gerannt wird nur auf Außenkarten (orte.json, `innen`); auf dem Fahrrad gilt das
- * Fahrradtempo, Rennen ändert dort nichts.
+ * Umschalttaste. Gerannt wird nur auf Außenkarten (orte.json, `innen`); mit Fahrrad bringt der
+ * große Ausschlag das Fahrradtempo (useWeltladen.ts tempofaktor), der kleine bleibt Gehen (9.12.2026).
  * Warum eine eigene Datei: szene.ts ist an der Größengrenze; hier liegen die reine Regel
  * (gangartZu) und der kleine Zustand (Gangart), den die Szene je Bild fragt.
  * Bild: Figuren ohne Rennreihe rennen mit schnelleren Laufbildern (figurbilder.ts, rennname).
@@ -77,8 +77,11 @@ export class Gangartsteuerung {
     return this.erlaubt && (kreuz || this.umschalt?.isDown === true || umschaltGehalten());
   }
 
-  /** Faktor auf das Tempo und auf die Bildrate der Laufbilder. */
-  faktor(): number {
-    return this.rennt() ? RENNFAKTOR : 1;
+  /**
+   * Faktor auf das Tempo und auf die Bildrate der Laufbilder. `rad` ist der Fahrradfaktor
+   * (useWeltladen.ts); er gilt nur beim Rennen, der kleine Ausschlag bleibt Gehen (9.12.2026).
+   */
+  faktor(rad = 1): number {
+    return this.rennt() ? RENNFAKTOR * rad : 1;
   }
 }

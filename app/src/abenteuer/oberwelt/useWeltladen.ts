@@ -12,6 +12,7 @@
  * (Stand von jetzt für „Speichern“ im Spielmenü).
  */
 import { liesPaketJson } from "../paket/paketlader";
+import { RENNFAKTOR } from "./gangart";
 import { geraeuschquellenAus } from "../ton/geraeuschraum";
 import { klangorte } from "../ton/klangquelle";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
@@ -194,9 +195,12 @@ function starteSpiel(
       // Übergänge dieser Karte: Sie wechseln erst beim Gehen in den Durchgang (R060).
       uebergaenge,
       // Fahrrad (docs/spiel/08, W3): doppeltes Tempo draußen.
-      tempofaktor: !w.innen && stand.gegenstaende.includes(FAHRRAD) ? FAHRRAD_TEMPO : 1,
+      // Mit Fahrrad gilt das Fahrradtempo nur bei großem Ausschlag (Befund des Autors 9.12.2026:
+      // immer schnell, kein Gehen mehr); szene.ts nimmt den Faktor nur beim Rennen.
+      tempofaktor:
+        !w.innen && stand.gegenstaende.includes(FAHRRAD) ? FAHRRAD_TEMPO / RENNFAKTOR : 1,
       // Rennen draußen zu Fuß (Wunsch des Autors, 21.11.2026; gangart.ts).
-      rennenErlaubt: !w.innen && !stand.gegenstaende.includes(FAHRRAD),
+      rennenErlaubt: !w.innen,
       // Figuren innen größer (Wunsch des Autors, 20.11.2026; weltmassstab.ts).
       figurfaktor: w.innen ? INNEN_FIGURFAKTOR : 1,
       innen: w.innen, // Lampenschein endet an Wänden (scheinmaske.ts)

@@ -265,7 +265,7 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
 ~ tabletNachtGesehen = true
 ~ setzeToenung("nacht")
 // Szenenbild (29.11.2026): Die Nacht spielt im Hotelzimmer; die Außenkarte vor dem Hotel bleibt verdeckt.
-Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNacht #uhr:3
+Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNachtAmbrose #uhr:3
 Ein weißes, flackerndes Licht läuft über die Decke. #sprecher:erzaehler
 Das Tablet steht aufgeklappt in seiner Tastaturhülle auf dem Schreibtisch. ZERO spielt darauf gegen sich selbst, zwölf Sekunden, dann die nächste. #sprecher:erzaehler
 In der Ecke: „Partie 1847“. #sprecher:erzaehler
@@ -286,7 +286,7 @@ Und es weiß nicht einmal, dass es schön ist. Es rechnet, und die Schönheit f�
 // Die Frage ohne Antwort (Kapitel 34). Die Musik läuft weiter; es gibt keine Stille.
 === hotel_nacht_frage ===
 // Szenenbild am Kopf wiederholt: Wer hier einsteigt, sieht dasselbe Zimmer (dialog/szenenbild.ts).
-#szenenbild:hotelzimmerNacht
+#szenenbild:hotelzimmerNachtAmbrose
 {ausgangIronwoodClubkampf == "remis":
     Ja. Und ich habe es so gemeint. #sprecher:ambrose #stimmung:laechelt
     Ein Opfer, eines Tages, das ganz dir gehört. #sprecher:ambrose #stimmung:laechelt

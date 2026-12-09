@@ -172,7 +172,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 === lagerfeuer ===
 {
 - not ankunftCampGesehen:
-    A ring of stones with cold ashes inside. #sprecher:erzaehler
+    A ring of stones with last night's embers inside. #sprecher:erzaehler
     -> END
 - not lagerfeuerGesehen: -> lagerfeuer_abend
 - else: -> lagerfeuer_alltag

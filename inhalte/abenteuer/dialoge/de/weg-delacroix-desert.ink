@@ -165,7 +165,7 @@ Sie klemmt das Brett unter den Arm und läuft barfuß über den heißen Sand dav
 ~ versoehnungGesehen = true
 ~ ambroseSprichtWieder = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 7): Der Bogen lag über dem Ausschnitt; Schwenk hin und zurück.
-Wo der Canyon sich öffnet, steht ein Bogen aus Fels. Ein Tor ohne Mauer, so hoch wie ein Haus. #sprecher:erzaehler #licht:abend #musik:aus #uhr:abend #schwenk:dd6Felsbogen
+Wo der Canyon sich öffnet, steht ein Bogen aus Fels. Ein Tor ohne Mauer, so hoch wie ein Haus. #sprecher:erzaehler #licht:abendrot #musik:aus #uhr:abend #schwenk:dd6Felsbogen
 Das Licht kommt flach und färbt alles: den Fels, den Sand, deine Hände. Kupfer, dann Gold. #sprecher:erzaehler
 Wenn nicht hier, dann nirgends. Du stellst den Geigenkasten auf einen Stein und nimmst das Brett heraus. #sprecher:erzaehler #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): Ambrose kann nicht sitzen (kein Sitzen per #stelle); er steht am flachen Stein, jetzt auch sichtbar.

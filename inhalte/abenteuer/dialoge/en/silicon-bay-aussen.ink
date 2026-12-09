@@ -265,7 +265,7 @@ I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
 ~ tabletNachtGesehen = true
 ~ setzeToenung("nacht")
 // Szenenbild (29.11.2026): Die Nacht spielt im Hotelzimmer; die Außenkarte vor dem Hotel bleibt verdeckt.
-You wake up because it's bright. Ten past three. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNacht #uhr:3
+You wake up because it's bright. Ten past three. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNachtAmbrose #uhr:3
 A white, flickering light runs across the ceiling. #sprecher:erzaehler
 The tablet stands open in its keyboard case on the desk. On it ZERO is playing against itself, twelve seconds, then the next game. #sprecher:erzaehler
 In the corner: “Game 1847”. #sprecher:erzaehler
@@ -286,7 +286,7 @@ And it doesn't even know it's beautiful. It calculates, and the beauty falls out
 // Die Frage ohne Antwort (Kapitel 34). Die Musik läuft weiter; es gibt keine Stille.
 === hotel_nacht_frage ===
 // Szenenbild am Kopf wiederholt: Wer hier einsteigt, sieht dasselbe Zimmer (dialog/szenenbild.ts).
-#szenenbild:hotelzimmerNacht
+#szenenbild:hotelzimmerNachtAmbrose
 {ausgangIronwoodClubkampf == "remis":
     Yes. And I meant it. #sprecher:ambrose #stimmung:laechelt
     A sacrifice, one day, that's entirely yours. #sprecher:ambrose #stimmung:laechelt

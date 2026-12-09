@@ -165,7 +165,7 @@ She tucks the board under her arm and runs off barefoot across the hot sand. #sp
 ~ versoehnungGesehen = true
 ~ ambroseSprichtWieder = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 7): Der Bogen lag über dem Ausschnitt; Schwenk hin und zurück.
-Where the canyon opens up stands an arch of rock. A gate without a wall, as tall as a house. #sprecher:erzaehler #licht:abend #musik:aus #uhr:abend #schwenk:dd6Felsbogen
+Where the canyon opens up stands an arch of rock. A gate without a wall, as tall as a house. #sprecher:erzaehler #licht:abendrot #musik:aus #uhr:abend #schwenk:dd6Felsbogen
 The light comes in low and colors everything: the rock, the sand, your hands. Copper, then gold. #sprecher:erzaehler
 If not here, then nowhere. You set the violin case on a stone and take out the board. #sprecher:erzaehler #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): Ambrose kann nicht sitzen (kein Sitzen per #stelle); er steht am flachen Stein, jetzt auch sichtbar.

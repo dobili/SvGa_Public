@@ -1,4 +1,4 @@
-Stand: 9.12.2026 morgens (Haupt-Chat): **0.3.178** (Rennbilder, Ansprechen vor dem Gesicht, strenge
+Stand: 9.12.2026 morgens (Haupt-Chat): **0.3.179** (dazu: Abendrot am Felsbogen, Glut in Pinewood, Hotelzimmer mit Ambrose); **0.3.178** (Rennbilder, Ansprechen vor dem Gesicht, strenge
 Prüfung Akt 3/4/Nachspiel, Begleiter gehen und Figuren sitzen im Gespräch, Bilder von S3). Kontingent
 fast leer; die nächste Sitzung macht genau hier weiter.
 

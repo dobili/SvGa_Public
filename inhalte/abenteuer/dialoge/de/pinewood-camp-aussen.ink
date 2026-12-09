@@ -174,7 +174,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 === lagerfeuer ===
 {
 - not ankunftCampGesehen:
-    Ein Kreis aus Steinen, darin kalte Asche. #sprecher:erzaehler
+    Ein Kreis aus Steinen, darin Glut vom Vorabend. #sprecher:erzaehler
     -> END
 - not lagerfeuerGesehen: -> lagerfeuer_abend
 - else: -> lagerfeuer_alltag

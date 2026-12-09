@@ -314,7 +314,7 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
 ~ kaufGesehen = true
 // Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
-It takes nine days. Then Big Joe calls. #sprecher:erzaehler #musik:aus #stelle:held>64,22 #uhr:15+9
+It takes nine days. Then Big Joe calls. #sprecher:erzaehler #musik:aus #stelle:held>65,22 #uhr:15+9
 Not you. Mom. #sprecher:erzaehler #stelle:victor>66,23
 She just listens and picks up her coat. #sprecher:erzaehler #stelle:grahamHale>66,21
 A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor

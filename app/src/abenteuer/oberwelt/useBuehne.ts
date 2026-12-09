@@ -145,7 +145,10 @@ export function useBuehne(k: Oberweltkern): Buehne {
       sprecher: wer,
       geister: geistsprecher(welt.daten.orte),
       erinnerung: welt.erinnerung || erinnerung.current,
-      nichtDa: ambroseNichtDa(k.standRef.current?.dialogvariablen ?? {}),
+      // `#geist` geht vor (Spieltest S5 Akt 3, 9.12.2026): Im Canyon spricht Ambrose vor der
+      // Versöhnung 14 Zeilen und war trotz `#geist:ambrose` unsichtbar (Tiefpunkt).
+      nichtDa:
+        tags.geist === undefined && ambroseNichtDa(k.standRef.current?.dialogvariablen ?? {}),
       aufKarte: szene.children.getByName(wer) !== null,
     };
     if (begleiterErscheint(lage)) zeigeBegleiter(zugang, wer, szene.position().richtung);

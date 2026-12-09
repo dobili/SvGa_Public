@@ -150,9 +150,8 @@ It goes out. #sprecher:erzaehler #pause:2
     The candle is still burning. You go back into the Ghost Town night. #sprecher:erzaehler #erinnerung:aus
     -> END
 }
-Moonlight. The colors come back, and your hands are your own – they're wet. #sprecher:erzaehler #erinnerung:aus
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 4): Auf der Erinnerungskarte erscheint Ambrose nicht (begleiter.ts: keine Begleiter in Erinnerungen); Bildwunsch notiert.
-Ambrose can't be seen. His voice comes from the window, as if he were looking down the street, to the north. #sprecher:erzaehler
+Moonlight. The colors come back, and your hands are your own – they're wet. #sprecher:erzaehler #erinnerung:aus #geist:ambrose
+Ambrose goes to the window and looks through the gaps between the boards down the street, to the north. #sprecher:erzaehler #gehe:ambrose>6,3
 * [“It got there. Hale wrote it down.”]
 - Yes. Gideon did everything I asked of him. #sprecher:ambrose #stimmung:still
 He sent the board to Maple Falls. He carved a stone. #sprecher:ambrose #stimmung:laechelt

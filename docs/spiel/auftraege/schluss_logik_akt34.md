@@ -164,6 +164,14 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Bergstation: neue Tönung `abendrot` bei „alles wird rot“; Dr. Falk ist fort, solange {rivale} oben allein sein will (`wenn` am Herausforderer erlaubt).
 - Prüfwerkzeuge: stationslage (Ink-Sitzen ohne Möbel = Boden), auftritt (Hinsetzen ist kein Beamen), textgegenstand (Zeile setzt die Figur selbst), feldbelegung (Sessel nie zugleich, mit Grund).
 
+## Nachträge 9.12.2026 (Fälle 7, 8, Akt-3-Liste)
+
+- Capital Arena, Abschied: {rivale} und Graham gehen erst ein kurzes Stück im Bild (bis 30,40), außer Sicht mit `>nebenbei` weiter zum Ausgang; der Text erzählt den Aufbruch.
+- Rückkehr aus der Erinnerung: Übergang `rueckkehr` mit `nachher`, der Dialog spielt im Laden; Ambrose erscheint und geht ans vernagelte Fenster.
+- `#stelle`-Ziel begehbar: stationslage prüft jetzt auch den Helden (Dauertest 0); Ironwood 64,22 lag in einer Sperre, jetzt 65,22.
+- `#geist` geht vor dem Tiefpunkt (useBuehne.ts): Ambrose erscheint im Canyon, wenn der Dialog ihn ruft.
+- Schwimmbecken wdsPoolKakteen sperrt ganz, Sortierlinie oben (flaches Becken).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

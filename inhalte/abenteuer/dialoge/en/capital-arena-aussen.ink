@@ -200,11 +200,11 @@ I wished you would see the quiet move in the semifinal. That you would play like
 * [“Was it right?”]
 - I don't know. I didn't calculate it. #sprecher:ambrose #stimmung:lacht
 I didn't want to. #sprecher:ambrose #stimmung:lacht
-Down below, {rivale} and Graham Hale walk side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler #gehe:victorAbschied>wegGhost>nebenbei;grahamAbschied>wegGhost>nebenbei #schwenk:victorAbschied
+Down below, {rivale} and Graham Hale set off side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler #gehe:victorAbschied>30,40;grahamAbschied>30,41 #schwenk:victorAbschied
 -> abschied_rede
 
 === abschied_rede ===
-I have to tell you something. Listen, I'll only say it once. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
+I have to tell you something. Listen, I'll only say it once. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held #gehe:victorAbschied>wegGhost>nebenbei;grahamAbschied>wegGhost>nebenbei
 I wanted a flawless game. I didn't get one. #sprecher:ambrose #stimmung:nachdenklich
 {
 - ausgangGhostTownFernpartie == "sieg":

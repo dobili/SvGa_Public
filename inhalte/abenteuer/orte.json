@@ -7292,7 +7292,8 @@
           "ziel": {
             "karte": "ghostTown.laden",
             "ausloeser": "treppe"
-          }
+          },
+          "nachher": true
         }
       ]
     },

@@ -126,7 +126,7 @@ def szenenstationen(fassungen: dict[str, list[dict]]) -> list[Station]:
 
 
 def inkstationen(grund: dict[str, dict]) -> list[Station]:
-    """Endpunkte aus Ink: ``#stelle:wer>x,y[>sitzt|liegt]`` und ``#gehe:wer>x,y`` (ohne den Helden).
+    """Endpunkte aus Ink: ``#stelle:wer>x,y[>sitzt|liegt]`` und ``#gehe:wer>x,y`` (Held nur bei ``#stelle``).
     Die Karte ist die gleichnamige des Dialogs (maple-falls-park.ink → mapleFalls.park). Ein
     ``#gehe`` auf einen Auslöser (Treppe, Tür) ist ein Abgang: Die App blendet die Figur dort aus
     (Okafor auf der Wendeltreppe im Archiv)."""
@@ -139,7 +139,10 @@ def inkstationen(grund: dict[str, dict]) -> list[Station]:
         tueren = {tuple(a["feld"]) for a in szene.get("ausloeser", [])}
         for befehl, wer, x, y, haltung in STELLE.findall(datei.read_text(encoding="utf-8")):
             abgang = befehl == "gehe" and (int(x), int(y)) in tueren
-            if wer != "held" and not abgang:
+            # Der Held zählt bei `#stelle` mit (Spieltest S5 Akt 3, 9.12.2026: `#stelle:held>92,19`
+            # zeigte auf der Glasbrücke in einen Baum, der Held blieb stehen); `#gehe` sucht selbst.
+            mit_held = befehl == "stelle"
+            if (wer != "held" or mit_held) and not abgang:
                 feld = (int(x), int(y))
                 gefunden.append(Station(f"ink {datei.stem} {befehl} {wer}", karte, feld, haltung or "steht"))
     return gefunden

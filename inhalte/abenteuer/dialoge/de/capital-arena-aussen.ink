@@ -200,11 +200,12 @@ Ich habe mir gewünscht, dass du im Halbfinale den stillen Zug siehst. Dass du d
 * [„War es richtig?“]
 - Ich weiß es nicht. Ich habe es nicht nachgerechnet. #sprecher:ambrose #stimmung:lacht
 Ich wollte nicht. #sprecher:ambrose #stimmung:lacht
-Unten gehen {rivale} und {rv_sein} Vater, das Formular zwischen sich, jeder hält eine Ecke. Graham Hale hat keinen Stift in der Hand. #sprecher:erzaehler #gehe:victorAbschied>wegGhost>nebenbei;grahamAbschied>wegGhost>nebenbei #schwenk:victorAbschied
+// Fall 7 der strengen Prüfung Akt 4 (9.12.2026): erst ein kurzes Stück im Bild, außer Sicht weiter zum Ausgang.
+Unten machen sich {rivale} und {rv_sein} Vater auf den Weg, das Formular zwischen sich, jeder hält eine Ecke. Graham Hale hat keinen Stift in der Hand. #sprecher:erzaehler #gehe:victorAbschied>30,40;grahamAbschied>30,41 #schwenk:victorAbschied
 -> abschied_rede
 
 === abschied_rede ===
-Ich muss dir etwas sagen. Hör zu, ich sage es nur einmal. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
+Ich muss dir etwas sagen. Hör zu, ich sage es nur einmal. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held #gehe:victorAbschied>wegGhost>nebenbei;grahamAbschied>wegGhost>nebenbei
 Ich wollte eine Partie ohne Makel. Ich habe sie nicht bekommen. #sprecher:ambrose #stimmung:nachdenklich
 {
 - ausgangGhostTownFernpartie == "sieg":

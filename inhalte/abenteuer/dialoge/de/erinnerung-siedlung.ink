@@ -150,9 +150,11 @@ Sie geht aus. #sprecher:erzaehler #pause:2
     Die Kerze brennt noch. Du gehst zurück in die Nacht von Ghost Town. #sprecher:erzaehler #erinnerung:aus
     -> END
 }
-Mondlicht. Die Farben kehren zurück, und deine Hände sind deine – sie sind nass. #sprecher:erzaehler #erinnerung:aus
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 4): Auf der Erinnerungskarte erscheint Ambrose nicht (begleiter.ts: keine Begleiter in Erinnerungen); Bildwunsch notiert.
-Ambrose ist nicht zu sehen. Seine Stimme kommt vom Fenster her, als sähe er die Straße hinunter, nach Norden. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 4 und Fall 8): Auf der Erinnerungskarte gibt es keine
+// Begleiter. Der Übergang spielt diesen Dialog deshalb nach dem Wechsel im Laden (orte.json
+// rueckkehr, nachher); dort erscheint Ambrose und geht ans vernagelte Fenster (6,1).
+Mondlicht. Die Farben kehren zurück, und deine Hände sind deine – sie sind nass. #sprecher:erzaehler #erinnerung:aus #geist:ambrose
+Ambrose geht ans Fenster und sieht durch die Ritzen zwischen den Brettern die Straße hinunter, nach Norden. #sprecher:erzaehler #gehe:ambrose>6,3
 * [„Er ist angekommen. Hale hat es aufgeschrieben.“]
 - Ja. Gideon hat alles getan, worum ich ihn gebeten habe. #sprecher:ambrose #stimmung:still
 Er hat das Brett nach Maple Falls geschickt. Er hat einen Stein behauen. #sprecher:ambrose #stimmung:laechelt

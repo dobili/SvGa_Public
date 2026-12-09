@@ -81,7 +81,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
     The bus doesn't leave until morning. You walk once more to the end of the boardwalk. #sprecher:erzaehler #gehe:held>46,20
     -> nacht_ambrose
 - fernpartieGespielt:
-    You sleep in the empty room above the store. Cool air comes through the cracks in the boarded window. #sprecher:erzaehler
+    The night is short and cool. You hardly sleep, and you don't mind. #sprecher:erzaehler
     The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena”. {rivale} gets on with you. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
     {not seeErreichtGesehen:
         ~ seeErreichtGesehen = true

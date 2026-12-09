@@ -81,7 +81,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
     Der Bus fährt erst am Morgen. Du gehst noch einmal bis ans Ende des Gehsteigs. #sprecher:erzaehler #gehe:held>46,20
     -> nacht_ambrose
 - fernpartieGespielt:
-    Du schläfst im leeren Zimmer über dem Laden. Durch die Ritzen im Fensterbrett zieht kühle Luft. #sprecher:erzaehler
+    Die Nacht ist kurz und kühl. Du schläfst kaum, und es macht dir nichts. #sprecher:erzaehler
     Am nächsten Morgen hält ein Bus am Ortsrand: „Große Seen, Capital Arena“. {rivale} steigt mit dir ein. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
     {not seeErreichtGesehen:
         ~ seeErreichtGesehen = true

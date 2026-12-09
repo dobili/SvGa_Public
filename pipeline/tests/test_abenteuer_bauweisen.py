@@ -130,3 +130,13 @@ def test_uhr_hinter_dem_brett_darf_ueber_die_hintere_kante_ragen():
     assert pruefe_szene(szene, katalog) == []
     objekte[2]["versatz"] = [0, -12]
     assert "liegt nicht ganz auf der Tischplatte" in [b.text for b in pruefe_szene(szene, katalog)]
+
+
+def test_bedingte_moebel_mit_gegenteiliger_bedingung_duerfen_sich_ueberlappen():
+    # Fassung am selben Platz (Tribüne sitzend oder stehend, Capital-Halle): nie beide zugleich sichtbar.
+    from pipeline.abenteuer.bauweisen import schliessen_sich_aus
+
+    assert schliessen_sich_aus({"wenn": "publikumSteht"}, {"wenn": "nicht publikumSteht"})
+    assert schliessen_sich_aus({"wenn": "nicht publikumSteht"}, {"wenn": "publikumSteht"})
+    assert not schliessen_sich_aus({"wenn": "publikumSteht"}, {})
+    assert not schliessen_sich_aus({"wenn": "a"}, {"wenn": "nicht b"})

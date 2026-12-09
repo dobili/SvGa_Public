@@ -190,7 +190,11 @@ Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst
 // Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
 // und Mr. Pruitt sind im Saloon.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (Begleiter lassen sich per #gehe nicht schicken; Logikfall notiert).
-Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Der Tag in Ghost Town beginnt am Friedhof. Juno zeichnet die Holzkreuze ab, eins nach dem anderen. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9
+In der alten Schmiede hält Mr. Pruitt ein glühendes Hufeisen, und du schlägst mit dem Hammer zu. #sprecher:erzaehler #szenenbild:brueckeGhostSchmiede #uhr:12
+Am Nachmittag flimmert die Hitze über dem Gehsteig. Juno klebt Zettel ins Tagebuch. #sprecher:erzaehler #szenenbild:brueckeGhostGehsteig #uhr:15
+Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Glitzer ist für alles, was man nicht vergessen will. Das ist die Regel. #sprecher:juno #stimmung:froh
 Ich hab sie gemacht. #sprecher:juno #stimmung:froh
 Draußen liegt Mondlicht auf den Brettern. Die Stadt kommt dir nicht mehr leer vor. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei

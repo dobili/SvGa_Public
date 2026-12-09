@@ -170,7 +170,10 @@ Du gehst hinaus in den Regen. #sprecher:erzaehler
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Mama kommt jetzt wirklich vom Zelt (mamaStufen startet neben pd6Zelt); kein Kittel im Bild.
-Es ist Abend geworden. Mama kommt vom Notzelt herüber und bleibt dicht neben dir stehen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Miss Odile drückt dir eine Liste in die Hand: Im Notzelt fehlen Decken für die Älteren. Du verteilst sie, Feldbett für Feldbett. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
+Am Nachmittag misst Mama einem Kind Fieber, und du hältst die Wasserflasche. #sprecher:erzaehler #szenenbild:brueckeNotzeltMama #uhr:15
+Es ist Abend geworden. Mama kommt vom Notzelt herüber und bleibt dicht neben dir stehen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend #szenenbild:aus
 Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
 Im Zelt haben sie es schon erzählt. Ich weiß, wie sich das anfühlt. Wenn eine ganze Halle dich ansieht. #sprecher:mutter #stimmung:nachdenklich
 Fast. #sprecher:mutter #stimmung:laechelt #pause

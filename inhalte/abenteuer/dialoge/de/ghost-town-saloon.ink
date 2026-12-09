@@ -232,7 +232,10 @@ Bleibt über Nacht. Wenn es dunkel ist, stehen über Ghost Town mehr Sterne als 
     -> END
 }
 ~ abzeichenGefunden = true
-Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Mr. Pruitt zeigt euch die alte Mine. Mit dem Metalldetektor deutet er auf den vernagelten Eingang: Da drin liegt noch Silber, aber hinein geht keiner. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+Den Sonnenuntergang seht ihr von einer alten Lore aus, hinter euch das Fördergerüst. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
+Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Du kannst nicht schlafen. #sprecher:erzaehler
 {hatLaterne:
     Du leuchtest mit deiner Laterne hinter den Tresen. Zwischen Flaschen liegt ein Abzeichen aus Messing: ein Pferd und die Zahl 1866. #sprecher:erzaehler

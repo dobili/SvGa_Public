@@ -192,9 +192,9 @@ The fire's still a while off. Come out on the water, we've got a free canoe. Dow
 === kanu_fahrt ===
 ~ brueckeKanuGesehen = true
 Dex and Mae push the canoe with the chalk board into the water. You climb into the middle. #sprecher:erzaehler #uhr:14 #gehe:dex>held;mae>held
-Mae counts the fish under the canoe and gets a different number every time. Dex says that's like calculating variations. #sprecher:erzaehler #schwenk:dex
+Fish glide past under the canoe. You count them and get a different number every time. #sprecher:erzaehler
 On the island you eat sandwiches and play a game on the floor of the canoe until the waves knock the pieces over. #sprecher:erzaehler #uhr:16
-As you paddle back, the light turns golden. From the shore comes the smell of wood smoke. #sprecher:erzaehler #uhr:abend #schwenk:held
+As you paddle back, the light turns golden. From the shore comes the smell of wood smoke. #sprecher:erzaehler #uhr:abend
 -> END
 
 === lagerfeuer_abend ===

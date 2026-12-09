@@ -210,8 +210,11 @@ Sie singt dabei leise, etwas auf Französisch, das klingt, als wäre es sehr alt
 Remy stimmt am anderen Ende seine Trompete. Er sieht auf den Karren. #sprecher:erzaehler #schwenk:remy
 Dann sieht er weg. #sprecher:erzaehler
 * [Zum Zelt gehen]
-- Remy packt die Trompete ein. Lou und er gehen hinaus, zum Hafen. #sprecher:erzaehler #uhr:abend #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
-Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend
+- Remy packt die Trompete ein. Lou und er gehen hinaus, zum Hafen. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
+Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
+Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus
 „Maple Falls! Wir spielen jetzt unter der alten Steinbrücke.“ #sprecher:erzaehler
 „Dach haben wir, Wände nicht. Tamsin sagt, das zählt als Pavillon.“ #sprecher:erzaehler
 „Elf Kinder letzten Samstag. Der Stein liegt in der Mitte.“ #sprecher:erzaehler

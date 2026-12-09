@@ -197,9 +197,9 @@ Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei
 === kanu_fahrt ===
 ~ brueckeKanuGesehen = true
 Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #uhr:14 #gehe:dex>held;mae>held
-Mae zählt die Fische unter dem Kanu und kommt jedes Mal auf eine andere Zahl. Dex sagt, das sei wie Varianten rechnen. #sprecher:erzaehler #schwenk:dex
+Unter dem Kanu ziehen Fische vorbei. Ihr zählt sie und kommt jedes Mal auf eine andere Zahl. #sprecher:erzaehler
 Auf der Insel esst ihr Brote und spielt auf dem Kanuboden eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16
-Als ihr zurückpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzfeuer. #sprecher:erzaehler #uhr:abend #schwenk:held
+Als ihr zurückpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzfeuer. #sprecher:erzaehler #uhr:abend
 -> END
 
 === lagerfeuer_abend ===

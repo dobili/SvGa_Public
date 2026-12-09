@@ -232,7 +232,9 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
     -> END
 }
 ~ abzeichenGefunden = true
-You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+Mr. Pruitt shows you the old mine. With his metal detector he points at the boarded-up entrance: there's still silver in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+You watch the sunset from an old mine cart, the headframe behind you. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
+You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 You can't sleep. #sprecher:erzaehler
 {hatLaterne:
     You shine your lantern behind the bar. Between the bottles lies a brass badge: a horse and the number 1866. #sprecher:erzaehler

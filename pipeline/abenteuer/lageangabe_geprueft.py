@@ -17,6 +17,10 @@ Außerhalb von Akt 1 sind fünf Sätze an die Karte angepasst (Pepe, Edna, Old P
 KLEIN = "Kleiner Gegenstand in der Hand, im Figurenbild nicht darstellbar und nicht nötig."
 
 GEPRUEFT: dict[str, str] = {
+    "bild:lin:silicon-bay-akademie.lin_schweigen": (
+        "Bildzeile einer Stundenbrücke unter einem Szenenbild (zeitbruecken_09-12.md a2, 9.12.2026): "
+        "erzählt einen anderen Ort, die Karte ist verdeckt"
+    ),
     "bild:mamaZug:desert-springs-aussen.bahnhof_ende": KLEIN + " (das blaue Heft unter dem Arm)",
     "bild:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "Kleiner Gegenstand in der Hand (Prüfgerät), im Figurenbild nicht darstellbar und nicht nötig "

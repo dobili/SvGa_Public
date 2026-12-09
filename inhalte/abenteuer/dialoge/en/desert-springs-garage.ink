@@ -120,7 +120,9 @@ VAR amplatz = true
 === mira_weil_ich_kann ===
 ~ miraGarageGesehen = true
 // Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
-When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira #uhr:abend
+Tomás waves you into the garage: a tire is flat, and he can't lift the wheel alone. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
+Then the oil change. Tomás lies on the creeper under the pickup, only his legs sticking out, and you hand him the wrenches. #sprecher:erzaehler #szenenbild:brueckeGarageOel #uhr:16
+When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira #uhr:abend #szenenbild:aus
 She leans on a table and looks at you. #sprecher:erzaehler
 I'm going to sacrifice the bishop. #sprecher:mira #stimmung:ernst
 * [“We haven't even started.”]

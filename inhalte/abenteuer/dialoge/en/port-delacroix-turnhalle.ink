@@ -170,7 +170,9 @@ You go out into the rain. #sprecher:erzaehler
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Mama kommt jetzt wirklich vom Zelt (mamaStufen startet neben pd6Zelt); kein Kittel im Bild.
-Evening has come. Mom comes over from the relief tent and stops close beside you. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
+Miss Odile presses a list into your hand: the older people in the relief tent need blankets. You hand them out, camp bed by camp bed. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
+In the afternoon Mom takes a child's temperature, and you hold the water bottle. #sprecher:erzaehler #szenenbild:brueckeNotzeltMama #uhr:15
+Evening has come. Mom comes over from the relief tent and stops close beside you. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend #szenenbild:aus
 She smells of disinfectant and the sea. #sprecher:erzaehler
 They already told us in the tent. I know how that feels. When a whole hall is looking at you. #sprecher:mutter #stimmung:nachdenklich
 Almost. #sprecher:mutter #stimmung:laechelt #pause

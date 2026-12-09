@@ -48,6 +48,7 @@ export default defineConfig({
     "gehwegprobe.spec.ts",
     "rennprobe.spec.ts",
     "radprobe.spec.ts",
+    "ortsereignisprobe.spec.ts",
     "hardware.spec.ts",
   ],
   timeout: (minuten + ZUSCHLAG_MINUTEN) * MS_JE_MINUTE,

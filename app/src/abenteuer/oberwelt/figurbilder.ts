@@ -92,7 +92,18 @@ export function hatRennbilder(rahmen: number): boolean {
   return rahmen >= RENN_BEGINN + REIHENFOLGE.length * LAUFBILDER;
 }
 
-/** Eine Animation über sechs Rahmen ab `beginn`, endlos, falls es sie noch nicht gibt. */
+/**
+ * Passt eine vorhandene Animation noch zum Bogen? Animationen gelten im ganzen Spiel; wurde sie
+ * angelegt, als der Bogen noch keine Rennreihe hatte (anderer Bogen unter demselben Schlüssel,
+ * Textur noch nicht fertig), zeigte sie für immer die Gehbilder (Befund des Autors, 9.12.2026:
+ * „Rennen im Renntempo, aber mit der Gehanimation“). Ausgabe: true, wenn sie ab `beginn` läuft.
+ */
+function passtZumBogen(szene: Phaser.Scene, name: string, beginn: number): boolean {
+  const erster = szene.anims.get(name)?.frames[0]?.frame;
+  return erster !== undefined && String(erster.name) === String(beginn);
+}
+
+/** Eine Animation über sechs Rahmen ab `beginn`, endlos; eine veraltete wird ersetzt. */
 function animation(
   szene: Phaser.Scene,
   schluessel: string,
@@ -100,7 +111,10 @@ function animation(
   beginn: number,
   rate: number,
 ): void {
-  if (szene.anims.exists(name)) return;
+  if (szene.anims.exists(name)) {
+    if (passtZumBogen(szene, name, beginn)) return;
+    szene.anims.remove(name);
+  }
   szene.anims.create({
     key: name,
     frames: szene.anims.generateFrameNumbers(schluessel, {

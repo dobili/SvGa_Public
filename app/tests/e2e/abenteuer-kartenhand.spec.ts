@@ -28,8 +28,14 @@ const TESTFRIST_MS = 240_000;
 
 test.describe.configure({ timeout: TESTFRIST_MS });
 
-/** Ersetzt das Deck der laufenden Partie im Speicher; läuft im Browser. */
-function setzeDeckImBrowser(deck: readonly string[]): Promise<boolean> {
+/** Eine Datei derselben Herkunft, auf der keine App läuft (kein Sichern dazwischen). */
+const STILLE_SEITE = "/robots.txt";
+
+/**
+ * Ersetzt das Deck der laufenden Partie im Speicher; läuft im Browser. Mit `null` nur nachsehen,
+ * ob die Partie mit Karten schon gesichert ist. Ausgabe: ob es sie gibt (und geschrieben wurde).
+ */
+function setzeDeckImBrowser(deck: readonly string[] | null): Promise<boolean> {
   return new Promise<boolean>((fertig, fehler) => {
     const anfrage = indexedDB.open("schach-von-grund-auf");
     anfrage.onerror = () => fehler(anfrage.error);
@@ -41,9 +47,9 @@ function setzeDeckImBrowser(deck: readonly string[]): Promise<boolean> {
         type Daten = { abenteuer?: { partiekarten?: Record<string, unknown> | null } };
         const alt = lesen.result as Daten | undefined;
         const karten = alt?.abenteuer?.partiekarten;
-        if (!alt?.abenteuer || !karten) {
+        if (!alt?.abenteuer || !karten || deck === null) {
           db.close();
-          fertig(false);
+          fertig(Boolean(alt?.abenteuer && karten));
           return;
         }
         const neu = { ...alt, abenteuer: { ...alt.abenteuer, partiekarten: { ...karten, deck } } };
@@ -76,9 +82,13 @@ async function partieMitHand(seite: Page, anzahl: number): Promise<void> {
   }
   await seite.getByTestId("abenteuer-deck-los").click();
   await expect(seite.getByTestId("abenteuer-kartenleiste")).toBeVisible({ timeout: 30000 });
+  // Erst warten, bis die App die Partie gesichert hat, dann die App verlassen und auf einer
+  // statischen Seite derselben Herkunft schreiben: Lief die App beim Schreiben noch, sicherte sie
+  // danach ihren Stand mit drei Karten darüber (flaky in CI, 3 statt 5 Karten, 9.12.2026).
+  await expect.poll(() => seite.evaluate(setzeDeckImBrowser, null)).toBe(true);
+  await seite.goto(STILLE_SEITE);
   await expect.poll(() => seite.evaluate(setzeDeckImBrowser, BESITZ.slice(0, anzahl))).toBe(true);
   await seite.goto("/app/#abenteuer");
-  await seite.reload();
   const weiter = seite.getByRole("button", { name: "Weiterspielen" });
   const leiste = seite.getByTestId("abenteuer-kartenleiste");
   await expect(weiter.or(leiste)).toBeVisible({ timeout: 30000 });

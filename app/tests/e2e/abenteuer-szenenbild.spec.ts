@@ -11,6 +11,9 @@ import { expect, test } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { rechteck } from "./abenteuer-quer";
 
+/** Das Zimmer mit Ambrose am Fenster (seit 0.3.179, `#szenenbild:hotelzimmerNachtAmbrose`). */
+const NACHTBILD = "bilder/hotelzimmer-nacht-ambrose.webp";
+
 /** Vor dem Hotel (Auslöser „hotel“ auf 50 bis 52, 31), nach der Partie gegen Dr. Lin. */
 const HOTEL = {
   ...GRUNDSTAND,
@@ -28,7 +31,7 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
   await expect(zeile).toContainText("Zehn nach drei", { timeout: 15000 });
   const bild = page.getByTestId("abenteuer-szenenbild");
   await expect(bild).toBeVisible();
-  await expect(bild).toHaveAttribute("data-szenenbild", "bilder/hotelzimmer-nacht.webp");
+  await expect(bild).toHaveAttribute("data-szenenbild", NACHTBILD);
 
   // Das Bild deckt die ganze Welt; der Text liegt darüber und nimmt den Tipp an.
   const welt = await rechteck(page, "[data-testid='abenteuer-welt']");
@@ -52,7 +55,7 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
   for (const naechste of ["flackerndes Licht", "gegen sich selbst"]) {
     await page.locator(".abenteuer-dialog-weiter").click({ timeout: 8000 });
     await expect(zeile).toContainText(naechste);
-    await expect(bild).toHaveAttribute("data-szenenbild", "bilder/hotelzimmer-nacht.webp");
+    await expect(bild).toHaveAttribute("data-szenenbild", NACHTBILD);
   }
 
   // Neuladen mitten im Gespräch: Die Welt kommt ohne Bild zurück.

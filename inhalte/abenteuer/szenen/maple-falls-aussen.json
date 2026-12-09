@@ -1447,7 +1447,8 @@
       "moebel": "mf27DachLueftungsrohr",
       "auf": "diner",
       "versatz": [46, -30]
-    }
+    },
+    { "moebel": "mf12FahrradJuno", "feld": [7, 24], "versatz": [2, 0], "wenn": "verbotGesehen und nicht ankunftIronwoodGesehen" }
   ],
   "ausloeser": [
     {

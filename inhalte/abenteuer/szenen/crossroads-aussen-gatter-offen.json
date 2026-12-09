@@ -1128,7 +1128,8 @@
       "moebel": "wr14ZaunSenkrecht",
       "feld": [26, 9],
       "bauteil_ok": true
-    }
+    },
+    { "moebel": "wg4Schild", "feld": [2, 11] }
   ],
   "ausloeser": [
     {

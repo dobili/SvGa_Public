@@ -6797,6 +6797,23 @@
       "maske_fein_von_hand": "Fahrrad von der Seite: Räder und Rahmen sperren ab der Nabenhöhe bis zum Boden",
       "sortierlinie": 15
     },
+    "mf12FahrradJuno": {
+      "quelle": "spiel/eigene/fahrrad_juno_klein.png",
+      "quelle_fein": "spiel/eigene/fahrrad_juno_fein.png",
+      "fein": 2,
+      "breite": 32,
+      "hoehe": 16,
+      "sichtbar_breite": 23,
+      "kollision": true,
+      "art": "fahrrad",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "hinweis": "Junos geliehenes grünes Rad vor dem Haus des Helden (Spieltest 9.12.2026: der Text erzählt es, im Spiel stand keins): mf12FahrradSteht im Grün von Junos Radbildern, gefärbt mit werkzeuge/fahrrad_juno_gruen_0912.py im privaten Repository",
+      "blick": "rechts",
+      "maske_fein": ["........", "........", "######..", "######.."],
+      "maske_fein_von_hand": "wie mf12FahrradSteht: Räder und Rahmen sperren ab der Nabenhöhe bis zum Boden",
+      "sortierlinie": 15
+    },
     "mf12FahrradKopfueber": {
       "quelle": "spiel/eigene/fahrrad_kopfueber_klein.png",
       "quelle_fein": "spiel/eigene/fahrrad_kopfueber_fein.png",

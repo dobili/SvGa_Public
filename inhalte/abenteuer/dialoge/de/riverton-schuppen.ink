@@ -19,7 +19,7 @@ VAR abschiedGesehen = false
     -> END
 }
 ~ fahrradErhalten = true
-Drinnen riecht es nach Gummi und Staub. Unter einer Plane steht ein Fahrrad, grün, die Klingel mit einem Schmetterling. #sprecher:erzaehler #musik:riverton.gitarre
+Drinnen riecht es nach Gummi und Staub. Unter einer Plane steht ein Fahrrad, rot, die Klingel mit einem Schmetterling. #sprecher:erzaehler #musik:riverton.gitarre
 Meins. Er hat es mir zur Hochzeit gebaut. #sprecher:albescu #stimmung:nachdenklich
 Dreißig Jahre bin ich damit jeden Tag zur Werkstatt gefahren. #sprecher:albescu #stimmung:nachdenklich
 Sie legt die Hand auf den Lenker. Staub bleibt an ihren Fingern. #sprecher:erzaehler
@@ -37,7 +37,7 @@ Du schiebst es hinaus {wetter == "schnee":in den Schnee|in den Regen}. Die Kling
     Ein Gefährt mit Klingel und Schmetterling. Dafür brauchte man einst einen Kutscher. #sprecher:ambrose #stimmung:lacht
     Und ein zweites Pferd für den Kutscher. #sprecher:ambrose #stimmung:lacht
 }
-Juno schreibt ins Tagebuch: „Fahrrad. Grün. Mit Schmetterling.“ #sprecher:erzaehler
+Juno schreibt ins Tagebuch: „Fahrrad. Rot. Mit Schmetterling.“ #sprecher:erzaehler
 Darunter, kleiner: „Mrs. A. hat geweint, aber gut.“ #sprecher:erzaehler
 -> END
 

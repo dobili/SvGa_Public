@@ -1160,7 +1160,7 @@ Minuten.
 Ort `riverton.aussen`, `riverton.schuppen` · Mrs. Albescu. Voraussetzung: Fund „verrosteter
 Schlüssel“ vom Steg in Cedar Creek (E4, Abschnitt 12). Ereignis: Dialog, dann Ort. Mrs. Albescu
 erkennt den Schlüssel: „Den hat mein Mann beim Angeln verloren. Vor zwei Jahren!“ Im Schuppen steht
-ihr altes grünes Fahrrad. Sie schenkt es {held}: „Es soll fahren, nicht stehen.“ Belohnung:
+ihr altes rotes Fahrrad (rot wie die Radbilder des Helden; Junos geliehenes Rad ist grün, Spieltest 9.12.2026). Sie schenkt es {held}: „Es soll fahren, nicht stehen.“ Belohnung:
 Gegenstand **Fahrrad** (W3). Ohne Schlüssel kann man das Fahrrad bei Edna in Ironwood kaufen
 (Abschnitt 13). Etwa 5 Minuten.
 

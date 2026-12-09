@@ -485,7 +485,7 @@ For the first time since Riverton, something interests him more than the tables.
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
-// Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
+// Lektorat 1.12.2026: Das rote Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
 On Saturday the bell rings outside. Juno is waiting at the front door, her backpack already on. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
 ~ reise("mapleFalls.aussen", "start")
 -> END

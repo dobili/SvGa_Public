@@ -27,7 +27,8 @@
     {
       "moebel": "ld10TafelKegelkoenig",
       "feld": [2, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 3]
     },
     {
       "moebel": "wzFenster",
@@ -47,11 +48,12 @@
       "moebel": "ldBild",
       "feld": [17, 4],
       "an_wand": true,
-      "versatz": [0, -8]
+      "versatz": [0, -3]
     },
     {
       "moebel": "ld5Flaschenregal",
-      "feld": [19, 4]
+      "feld": [19, 4],
+      "versatz": [0, 5]
     },
     {
       "moebel": "mf2Haustuer",

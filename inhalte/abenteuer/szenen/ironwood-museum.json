@@ -31,13 +31,13 @@
       "moebel": "iw9FotoBahnhofA",
       "feld": [7, 1],
       "an_wand": true,
-      "versatz": [8, 0]
+      "versatz": [8, 5]
     },
     {
       "moebel": "rv5Bahnhofsuhr",
       "feld": [9, 1],
       "an_wand": true,
-      "versatz": [8, 0]
+      "versatz": [8, 5]
     },
     {
       "moebel": "cc4Fahrplan",
@@ -90,17 +90,20 @@
     {
       "moebel": "iw9FotoBrueckeA",
       "feld": [15, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "iw9FotoWerkA",
       "feld": [17, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "iw9FotoArbeiterA",
       "feld": [19, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "iw8Infotafel",
@@ -199,7 +202,10 @@
     }
   ],
   "figuren": [
-    { "name": "botMarco", "feld": [21, 8] },
+    {
+      "name": "botMarco",
+      "feld": [21, 8]
+    },
     {
       "name": "teague",
       "feld": [12, 6]

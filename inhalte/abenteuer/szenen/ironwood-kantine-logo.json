@@ -44,7 +44,8 @@
     {
       "moebel": "mf5Dunstabzug",
       "feld": [3, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf8HerdTopf",
@@ -158,7 +159,8 @@
     {
       "moebel": "rv5Bahnhofsuhr",
       "feld": [21, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "cc4Fenster",
@@ -281,11 +283,13 @@
     },
     {
       "moebel": "ldOfen",
-      "feld": [31, 1]
+      "feld": [31, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "iw12PokalregalLeer",
-      "feld": [33, 1]
+      "feld": [33, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "cc4PflanzeK",

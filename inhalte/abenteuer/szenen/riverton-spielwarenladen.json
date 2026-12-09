@@ -34,7 +34,8 @@
     },
     {
       "moebel": "cc4RegalB",
-      "feld": [8, 1]
+      "feld": [8, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "mf7Teddy",

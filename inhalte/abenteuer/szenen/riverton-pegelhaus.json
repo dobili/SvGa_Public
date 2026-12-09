@@ -37,12 +37,14 @@
     {
       "moebel": "mf4Pinnwand",
       "feld": [1, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "mfc9Wanduhr",
       "feld": [3, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "wzFenster",
@@ -57,7 +59,8 @@
     },
     {
       "moebel": "mf4RegalSchmal",
-      "feld": [8, 1]
+      "feld": [8, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "pd6Kommode",

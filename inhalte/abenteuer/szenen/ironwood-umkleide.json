@@ -55,7 +55,8 @@
     },
     {
       "moebel": "iw30DuschkabinenVorhang",
-      "feld": [9, 1]
+      "feld": [10, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "iw9UmkleidebankWaagrecht",
@@ -67,7 +68,9 @@
     },
     {
       "moebel": "iw9GarderobeHelm",
-      "feld": [1, 7]
+      "feld": [8, 1],
+      "an_wand": true,
+      "versatz": [0, 2]
     },
     {
       "moebel": "iw30MuelleimerDeckel",

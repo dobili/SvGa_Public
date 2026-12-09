@@ -26,7 +26,8 @@
     {
       "moebel": "rv5Fahrplantafel",
       "feld": [4, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 3]
     },
     {
       "moebel": "es7Fenster",
@@ -107,6 +108,11 @@
       "feld": [2, 10]
     }
   ],
-  "figuren": [{ "name": "botAmaya", "feld": [8, 4] }],
+  "figuren": [
+    {
+      "name": "botAmaya",
+      "feld": [8, 4]
+    }
+  ],
   "zustand": ["neu", "gebraucht", "alt"]
 }

@@ -1595,7 +1595,7 @@
      "name": "rv5Bahnhofsuhr",
      "type": "moebel",
      "x": 192,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -1618,7 +1618,7 @@
      "name": "rv9Abfahrtsmonitor",
      "type": "moebel",
      "x": 224,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -1687,7 +1687,7 @@
      "name": "rv8GetraenkeVorn",
      "type": "moebel",
      "x": 336,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1696,7 +1696,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -2336,7 +2336,7 @@
      "name": "rv14Fahrkartenschalter",
      "type": "moebel",
      "x": 32,
-     "y": 16,
+     "y": 21,
      "width": 96,
      "height": 72,
      "rotation": 0,
@@ -2345,7 +2345,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 80
+       "value": 85
       },
       {
        "name": "kollision",
@@ -2359,7 +2359,7 @@
      "name": "rv9Bogenfenster",
      "type": "moebel",
      "x": 144,
-     "y": 16,
+     "y": 20,
      "width": 32,
      "height": 32,
      "rotation": 0,

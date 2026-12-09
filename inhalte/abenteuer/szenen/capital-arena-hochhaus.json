@@ -40,7 +40,8 @@
     },
     {
       "moebel": "rv5Buecherregal",
-      "feld": [3, 1]
+      "feld": [3, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "mf7Buecherregal",

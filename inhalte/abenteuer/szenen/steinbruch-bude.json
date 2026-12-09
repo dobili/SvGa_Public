@@ -29,7 +29,8 @@
     {
       "moebel": "mf4Pinnwand",
       "feld": [3, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "pd6Kommode",

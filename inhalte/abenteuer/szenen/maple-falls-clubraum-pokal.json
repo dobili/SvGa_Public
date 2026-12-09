@@ -590,7 +590,7 @@
       "moebel": "mf13PlakatZaehlen",
       "feld": [17, 1],
       "an_wand": true,
-      "versatz": [0, 2]
+      "versatz": [0, 5]
     },
     {
       "moebel": "mf13Urkunde",

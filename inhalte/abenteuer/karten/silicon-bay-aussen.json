@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 266,
+ "nextobjectid": 269,
  "layers": [
   {
    "id": 1,
@@ -21225,6 +21225,75 @@
        "name": "tiefe",
        "type": "int",
        "value": 1048
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 266,
+     "name": "sb18GlasbrueckeDeck",
+     "type": "moebel",
+     "x": 1104,
+     "y": 496,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 267,
+     "name": "sb18Glasgelaender",
+     "type": "moebel",
+     "x": 1104,
+     "y": 484,
+     "width": 48,
+     "height": 12,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 488
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 268,
+     "name": "sb18Glasgelaender",
+     "type": "moebel",
+     "x": 1104,
+     "y": 528,
+     "width": 48,
+     "height": 12,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 532
       },
       {
        "name": "kollision",

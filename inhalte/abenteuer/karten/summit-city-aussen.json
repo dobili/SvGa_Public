@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 271,
+ "nextobjectid": 272,
  "layers": [
   {
    "id": 1,
@@ -21422,6 +21422,29 @@
      "y": 166,
      "width": 8,
      "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 271,
+     "name": "sc16Schneekuppe",
+     "type": "moebel",
+     "x": 0,
+     "y": 0,
+     "width": 1280,
+     "height": 44,
      "rotation": 0,
      "visible": true,
      "properties": [

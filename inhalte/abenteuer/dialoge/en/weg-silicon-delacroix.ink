@@ -27,6 +27,7 @@ VAR ankunftPortDelacroixGesehen = false
 // Eingang der Fähre (Spieltest Akt 3, Bündel C): Mama begrüßt dich einmal an Bord.
 VAR anBordGesehen = false
 VAR bugGesehen = false
+VAR kuesteInSicht = false
 VAR tiefpunktGesehen = false
 VAR ausgangWegSiliconDelacroixSchiffskoch = ""
 VAR wegSiliconDelacroixTafelBestanden = false
@@ -271,8 +272,9 @@ Move fourteen. #sprecher:ambrose #stimmung:nachdenklich
 - The one the machine would have played. #sprecher:ambrose #stimmung:fern
 He talks about ZERO as if it sat at the board with you. #sprecher:erzaehler #pause
 // Spieltest Akt 3 (Bündel A): Die Fahrt dauert zwei Tage (Ruiz); die Uhr springt auf den dritten Morgen.
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 27): vor dem Bug nur Wasser, keine Küste im Bild (Bildwunsch).
-On the third morning the wind smells of mud and grass. The coast can't be far now. #sprecher:erzaehler #uhr:morgen+2
+// Die Küste erscheint am Südrand der Karte (wf18KuesteFaehre, wenn kuesteInSicht), 9.12.2026.
+~ kuesteInSicht = true
+On the third morning, the coast emerges up ahead from the haze as a brown line. #sprecher:erzaehler #uhr:morgen+2
 -> END
 
 === pumpenhaus ===

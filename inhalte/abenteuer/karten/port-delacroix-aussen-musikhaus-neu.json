@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 248,
+ "nextobjectid": 249,
  "layers": [
   {
    "id": 1,
@@ -19634,6 +19634,29 @@
        "name": "tiefe",
        "type": "float",
        "value": 488.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 248,
+     "name": "pd18Wuestenzug",
+     "type": "moebel",
+     "x": 16,
+     "y": 192,
+     "width": 32,
+     "height": 176,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
       },
       {
        "name": "kollision",

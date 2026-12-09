@@ -118,8 +118,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 50): am Gleis steht kein Zug (Bildwunsch); man wartet auf ihn.
-Am Morgen wartest du am Bahnhof auf den Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
+Am Morgen steht am Bahnhof der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]

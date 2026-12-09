@@ -1,5 +1,18 @@
 {
   "moebel": {
+    "wf18KuesteFaehre": {
+      "quelle": "spiel/eigene/kueste_faehre.png",
+      "breite": 480,
+      "hoehe": 14,
+      "kollision": false,
+      "art": "boden",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Küste in der Ferne am Kartenrand über dem Wasser",
+      "ebene": "boden",
+      "beschreibung": "Die Küste vor dem Bug der Fähre: brauner Strich unter Dunst, nur über dem Wasser (9.12.2026, weg-silicon-delacroix.ink: „Am dritten Morgen kommt vorn die Küste“; werkzeuge/kartenbilder_0912.py)"
+    },
     "sd6RelingObenLinks": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_2_Top_Left_16x16.png",
       "breite": 16,

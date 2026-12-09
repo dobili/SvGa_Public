@@ -1219,6 +1219,10 @@
       "moebel": "sc12Schachuhr",
       "feld": [10, 10],
       "versatz": [10, 6]
+    },
+    {
+      "moebel": "sc16Schneekuppe",
+      "feld": [0, 0]
     }
   ],
   "ausloeser": [

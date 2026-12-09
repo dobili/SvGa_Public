@@ -487,7 +487,8 @@ Dort unten fließt ein Strom aus Wagen. Acht Reihen, und keiner grüßt den ande
 === blick_siliconBay_aussen_lieferroboter ===
 {ambroseFehlt(): -> END}
 Eine Stadt aus Glas. Man kann überall hineinsehen, und trotzdem weiß ich nicht, was die Leute tun. #sprecher:ambrose #stimmung:ueberrascht
-Und dort rollt ein Kasten allein über den Platz. Er weicht jedem aus, nur mir nicht. #sprecher:ambrose #stimmung:nachdenklich
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 21): nachts ist kein Lieferroboter im Ausschnitt; er erzählt davon, statt hinzuzeigen.
+Hier rollen Kästen allein über den Platz, ich habe sie gesehen. Sie weichen jedem aus, nur mir nicht. #sprecher:ambrose #stimmung:nachdenklich
 * [Das ist ein Lieferroboter. #gedanke]
     Ein Laufbursche ohne Beine und ohne Trinkgeld. Der arme Kerl. #sprecher:ambrose #stimmung:laechelt
 * [Das alte Hotel gefällt dir, oder? #gedanke]
@@ -767,7 +768,8 @@ Die besten Partien wurden immer hinten gespielt, wo keiner zusah. #sprecher:ambr
 === blick_wegDesertSummit_bergstrasse_kehren ===
 {ambroseFehlt(): -> END}
 Die Straße windet sich hinauf wie ein Springer, der es nicht eilig hat. #sprecher:ambrose #stimmung:laechelt
-Unten Kakteen, oben Kiefern. Wir wechseln die Jahreszeit zu Fuß. #sprecher:ambrose #stimmung:friedlich
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 42): Am Blickpunkt weder Kakteen noch Kiefern: Felsstufe und Erde.
+Unten Sand, hier schon Erde. Wir wechseln die Jahreszeit zu Fuß. #sprecher:ambrose #stimmung:friedlich
 * [Mir geht die Puste aus. #gedanke]
     Atme für mich mit. Dann hat es wenigstens einer von uns verdient. #sprecher:ambrose #stimmung:lacht
 * [Es wird kühler. #gedanke]
@@ -912,9 +914,11 @@ Aber dieses Rad dort, so hoch wie ein Kirchturm, mit Leuten daran? Das ist neu, 
 
 === blick_wegCrossroadsPinewood_huetten_huette ===
 {ambroseFehlt(): -> END}
-Tannen, Farn, ein Bach, eine Hütte mit Kamin. So hat das Land ausgesehen, bevor wir alle so fleißig wurden. #sprecher:ambrose #stimmung:friedlich
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 28): die Hütte am Blickpunkt hat keinen Kamin, kein Bach im Ausschnitt.
+Tannen, Farn, eine Hütte mit Brennholz an der Wand. So hat das Land ausgesehen, bevor wir alle so fleißig wurden. #sprecher:ambrose #stimmung:friedlich
 * [Hier könnte man sich verlaufen. #gedanke]
-    Halt dich an den Bach. Wasser weiß immer, wo es hinwill. Das hat es uns voraus. #sprecher:ambrose #stimmung:laechelt
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 28): kein Bach im Ausschnitt.
+    Halt dich an den Weg. Ein Weg weiß immer, wo er hinwill. Das hat er uns voraus. #sprecher:ambrose #stimmung:laechelt
 * [Im Wald denke ich besser. #gedanke]
     Ich auch. Ein Baum redet einem nicht in die Variante hinein. #sprecher:ambrose #stimmung:lacht
 * [Wer wohnt in so einer Hütte? #gedanke]

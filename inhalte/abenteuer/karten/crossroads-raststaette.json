@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 69,
+ "nextobjectid": 70,
  "layers": [
   {
    "id": 1,
@@ -2181,6 +2181,29 @@
     },
     {
      "id": 61,
+     "name": "mf14Kaffeetasse",
+     "type": "moebel",
+     "x": 324,
+     "y": 129,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 144.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 62,
      "name": "rv8GlastuerSued",
      "type": "moebel",
      "x": 192,
@@ -2208,7 +2231,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 63,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 192,
@@ -2231,7 +2254,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 64,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 208,
@@ -2254,7 +2277,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 65,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 112,
@@ -2277,7 +2300,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 66,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 176,
@@ -2300,7 +2323,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 67,
      "name": "cr12Reisebrett",
      "type": "moebel",
      "x": 233,
@@ -2323,7 +2346,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 68,
      "name": "cr12Holzente",
      "type": "moebel",
      "x": 253,
@@ -2346,7 +2369,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 69,
      "name": "cr12Postkartenwand",
      "type": "moebel",
      "x": 144,

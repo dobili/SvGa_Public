@@ -447,7 +447,8 @@ Go on through. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen
 
 === testteam_gitter_durch ===
-Zoe shakes your hand over the board. #sprecher:erzaehler #gehe:testteamZoe>held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 39): Kein Brett, kein Tisch zwischen Zoe und dem Helden.
+Zoe shakes your hand. #sprecher:erzaehler #gehe:testteamZoe>held
 Played honestly. I'm writing that down. #sprecher:zoe #stimmung:laechelt
 By hand. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen
@@ -455,7 +456,8 @@ By hand. #sprecher:zoe #stimmung:laechelt
 === testteam_gitter_offen ===
 ~ testteamGitterDurch = true
 ~ testteamStand = 3
-The blue truck up there. Our games are in it. #sprecher:benji #stimmung:nachdenklich
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 41): Der Auflieger oben ist grau-silbern.
+The truck up there. Our games are in it. #sprecher:benji #stimmung:nachdenklich
 // Lesefassung 18.11.2026: Die Kündigung erfährt {held} erst von Nova an der Raststätte
 // (crossroads-raststaette.ink); hier nur, wohin die Protokolle gehen.
 In Silicon Bay there's someone who listens. Dr. Lin. #sprecher:imani #stimmung:nachdenklich

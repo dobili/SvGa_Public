@@ -90,7 +90,8 @@ VAR amplatz = true
 // Beim ersten Betreten (orte.json, Feld „eingang“), nicht erst beim Gespräch mit Ward.
 === eingang ===
 ~ huetteBetreten = true
-Die Hütte ist aus dunklem Holz. Die Wände sind kahl, im Kamin knistert Feuer. #sprecher:erzaehler #schwenk:sc7Kamin
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 1): Wände hell und nicht kahl (Regale, Thermometer, Fenster).
+Die Hütte ist aus hellem Holz, im Kamin knistert Feuer. #sprecher:erzaehler #schwenk:sc7Kamin
 Im Sessel am Feuer sitzt eine Frau und liest. Sie sieht nicht auf. #sprecher:erzaehler
 -> END
 
@@ -134,7 +135,8 @@ Sieben. #sprecher:ward #stimmung:neutral
 * [„Ein Läufer, der nicht ging. Dann vierzig Züge Endspiel.“]
 - Vierzig Züge. Dann hast du schon einmal gesehen, wie es aussieht. #sprecher:ward #stimmung:nachdenklich
 Komm ans Brett. #sprecher:ward #stimmung:nachdenklich
-Auf dem Brett stehen drei Figuren. Ein weißer König, ein weißer Bauer, ein schwarzer König, sonst nichts. #sprecher:erzaehler #musik:aus #geraeusch:aus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): das Brett auf dem Tisch ist voll aufgebaut; Ward räumt es erst ab.
+Sie räumt das Brett ab, bis drei Figuren übrig sind. Ein weißer König, ein weißer Bauer, ein schwarzer König, sonst nichts. #sprecher:erzaehler #musik:aus #geraeusch:aus
 * [„Das ist alles?“]
 - Das ist alles, was übrig bleibt, wenn man lange genug spielt. #sprecher:ward #stimmung:nachdenklich
 Die Könige stehen sich gegenüber, ein Feld dazwischen. Wer am Zug ist, hat das Nachsehen – warum? #sprecher:ward #stimmung:nachdenklich
@@ -206,15 +208,18 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 // mit Victors Seite in die Hütte (orte.json, summitCity, wenn_karte); vorher „Mama bleibt unten“.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
-{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 17): {rivale} geht zum Kamin, statt am Teppich zu stehen.
+{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #gehe:victorHuette>9,4
 Mama ist mit dir hier oben, zum ersten Mal. #sprecher:erzaehler
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 Du warst die Beste in dem Jahr. Ich hätte es dir sagen sollen. #sprecher:ward #stimmung:nachdenklich #pause:2
-Mama sagt nichts. Sie setzt sich und steckt die Hände in die Ärmel, und ihre Augen glänzen. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 18): Mama bleibt stehen, es gibt keinen freien Platz für sie.
+Mama sagt nichts. Sie steckt die Hände in die Ärmel, und ihre Augen glänzen. #sprecher:erzaehler
 * [Zum Brett gehen]
-- Die Nadel liegt auf dem Kaminsims. Ein kleiner Berggipfel aus Metall, schlicht, ohne alles. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward sitzt im Sessel, der Kamin ist weit weg: die Nadel liegt auf dem Tisch.
+- Die Nadel liegt neben dem Brett. Ein kleiner Berggipfel aus Metall, schlicht, ohne alles. #sprecher:erzaehler
 -> ward_clubkampf
 
 // Geführter Moment beim Damentausch (begegnungen.json, summitCity.clubkampf).
@@ -258,12 +263,14 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
 ~ clubkampfSummitCityNadel = nadelSummitCity
 {ausgangSummitCityClubkampf == "remis":
     Remis. Bis zum letzten Bauern. #sprecher:ward #stimmung:neutral
-    Sie nimmt den kleinen Gipfel vom Kaminsims. Ein Remis genügt. #sprecher:erzaehler
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward bleibt im Sessel.
+    Sie nimmt den kleinen Gipfel vom Tisch. Ein Remis genügt. #sprecher:erzaehler
     -> ward_nadel
 }
 {endeSummitCityClubkampf == "matt":Sie spielt es zu Ende, jeden Zug, bis ihr König kein Feld mehr hat.|Sie spielt es zu Ende, jeden Zug, bis zum letzten Bauern.} Dann lehnt sie sich zurück und sieht dich lange an. #sprecher:erzaehler
 Du hast mich besiegt. Gut. #sprecher:ward #stimmung:neutral #pause
-Sie nimmt den kleinen Gipfel vom Kaminsims. Sie gibt ihn dir nicht. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward bleibt im Sessel.
+Sie nimmt den kleinen Gipfel vom Tisch. Sie gibt ihn dir nicht. #sprecher:erzaehler
 Jetzt zeig mir, wie. #sprecher:ward #stimmung:nachdenklich
 * [„Was?“]
 - Wo habe ich verloren? Nicht der Zug. #sprecher:ward #stimmung:nachdenklich
@@ -282,7 +289,8 @@ Da siehst du, wie alt man werden kann, ohne fertig zu sein. #sprecher:ward #stim
 
 === ward_nadel ===
 Sie steckt dir die Nadel an. Die achte. #sprecher:erzaehler #klang:fanfare
-{rivale} klatscht, allein, dreimal, ungeschickt. Dann Mama, Kit und Mr. Haraldsen. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 20): Kit und Haraldsen sitzen an den Clubtischen außerhalb des Ausschnitts: hörbar statt sichtbar.
+{rivale} klatscht, allein, dreimal, ungeschickt. Dann Mama. Von den Clubtischen klatschen Kit und Mr. Haraldsen mit. #sprecher:erzaehler
 Juno hüpft neben dir auf und ab, das Tagebuch schon offen. #sprecher:erzaehler
 Acht! Acht! #sprecher:juno #stimmung:froh
 Ich hab eine Seite frei gelassen! #sprecher:juno #stimmung:froh
@@ -336,7 +344,8 @@ Es ist sechsundzwanzig Jahre zu spät. Aber man macht manche Züge trotzdem noch
 -> ward_heft
 
 === ward_heft ===
-Sie holt ein dünnes Heft aus dem Regal, mit einem Umschlag aus Packpapier. #sprecher:erzaehler #musik:hastings
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 4): Ward bleibt im Sessel, die Regale stehen weit weg.
+Sie zieht ein dünnes Heft hervor, mit einem Umschlag aus Packpapier. #sprecher:erzaehler #musik:hastings
 Hastings, 1895. Ein alter Mann namens Steinitz. Er war Weltmeister gewesen, und alle sagten, er sei fertig. #sprecher:ward #stimmung:neutral
 Rate. Du hast Weiß. #sprecher:ward #stimmung:neutral
 + [Die Partie spielen]
@@ -388,7 +397,8 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
     Das ist meine Partie gegen Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
 * [Hinaussehen]
-- {victorKriseGesehen or drachenfestVorbei:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Hinaussehen: der Held geht ans neue Fenster in der Nordwand.
+- {victorKriseGesehen or drachenfestVorbei:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler #gehe:held>4,2
 {not abschiedGesehen and not victorKriseGesehen:
     Ein Drache auf dem Brett. Dame und Springer in einer Figur. #sprecher:ambrose #stimmung:lacht
     Zu meiner Zeit hätte man mich dafür aus dem Kaffeehaus geworfen. Herrlich. #sprecher:ambrose #stimmung:lacht
@@ -418,7 +428,8 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
-Du stehst am Clubtisch. {rivale} steht neben dir und legt nichts auf den Tisch. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6): kein Clubtisch, kein Stuhl: Ward spielt aus dem Sessel, {rivale} im Stehen.
+Du stehst am Brett beim Kamin. Ward spielt aus dem Sessel. {rivale} steht neben dir und legt nichts auf den Tisch. #sprecher:erzaehler
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
 * [Zusehen]
@@ -434,8 +445,9 @@ Nach siebzig Zügen hat {rv_er} verloren. Ein gewonnenes Endspiel, mit einem Bau
 - {rv_Er} wirft etwas Graues, Flaches auf den Tisch. Es schlittert über das Brett und stößt die Könige um. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 Es hat gesagt, plus zwei Komma eins. Die ganze Zeit. #sprecher:victor #stimmung:muede
 Ich hab doch gemacht, was es gesagt hat. #sprecher:victor #stimmung:muede
-{rv_Er} steht auf. Der Stuhl bleibt stehen. #sprecher:erzaehler
-{rv_Er} ist zu gut erzogen, um einen Stuhl umzuwerfen. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6): kein Stuhl, {rivale} stand die ganze Partie.
+{rv_Er} tritt vom Brett zurück. Der Tisch bleibt stehen. #sprecher:erzaehler
+{rv_Er} ist zu gut erzogen, um einen Tisch umzuwerfen. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Draußen ruft der Mann im grauen Anzug, dann rennende Schritte auf dem Pfad. Aufwärts, nicht hinunter. #sprecher:erzaehler #pause:2
 Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #pause
 {rv_Er} spielt, als wäre {rv_er} nicht da. #sprecher:ward #stimmung:nachdenklich
@@ -557,15 +569,17 @@ Sie weiß es sowieso. #sprecher:haraldsen #stimmung:lacht
 === ward_studie ===
 ~ wardStudieGesehen = true
 ~ studieDabei = false
-Nach dem Abendessen legst du Ward den Zettel neben die Teekanne. #sprecher:erzaehler #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 13): die Teekanne steht auf der Kommode, Ward am Brett.
+Nach dem Abendessen legst du Ward den Zettel neben das Brett. #sprecher:erzaehler #uhr:abend
 Sie faltet ihn auseinander und liest. Ihr Gesicht wird ganz glatt. #sprecher:erzaehler
 Haraldsen. Seit ich hier oben wohne, trägt er das mit sich herum. #sprecher:ward #stimmung:laechelt
 Und jetzt schickt er ein Kind. #sprecher:ward #stimmung:laechelt
 Das hält nicht. Das kann gar nicht halten. #sprecher:ward #stimmung:nachdenklich
 * [„Gute Nacht.“]
 - Sie hört dich nicht mehr. Sie stellt die Figuren auf, ohne hinzusehen. #sprecher:erzaehler
-Am Morgen sitzt sie noch genauso da. Das Feuer ist heruntergebrannt. #sprecher:erzaehler #uhr:morgen
-Auf dem Tisch stehen drei Tassen Tee, alle kalt. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 14): das Feuer brennt im Bild weiter; kalter Tee ohne Tassen im Bild.
+Am Morgen sitzt sie noch genauso da. Das Feuer hat sie die ganze Nacht nicht ausgehen lassen. #sprecher:erzaehler #uhr:morgen
+Ihren Tee hat sie nicht angerührt, er ist längst kalt. #sprecher:erzaehler
 Es hält. Mit einem stillen Königszug – dieser alte Seilbahnschaffner. #sprecher:ward #stimmung:lacht
 ~ setzeZustand("summitCity.ward", 1.4, "zustand.studieNacht")
 ~ wardMuede = true
@@ -574,7 +588,8 @@ Es hält. Mit einem stillen Königszug – dieser alte Seilbahnschaffner. #sprec
 === haraldsen_reihe ===
 {not haraldsenGetroffen:
     ~ haraldsenGetroffen = true
-    {angesprochen:Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, kommt vom Brett herüber, eine halb polierte Turmfigur in der Hand.|Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, steht am Brett und poliert eine Turmfigur.} #sprecher:erzaehler
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 3): Haraldsen sitzt am Clubtisch.
+    {angesprochen:Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, kommt vom Brett herüber, eine halb polierte Turmfigur in der Hand.|Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, sitzt am Brett und poliert eine Turmfigur.} #sprecher:erzaehler
     Haraldsen. Ich fahre die Seilbahn, seit sie gebaut wurde. #sprecher:haraldsen #stimmung:laechelt
     Und ich spiele Turmendspiele, seit ich denken kann. #sprecher:haraldsen #stimmung:laechelt
 }

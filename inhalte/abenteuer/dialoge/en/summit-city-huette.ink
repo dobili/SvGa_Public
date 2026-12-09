@@ -90,7 +90,8 @@ VAR amplatz = true
 // Beim ersten Betreten (orte.json, Feld „eingang“), nicht erst beim Gespräch mit Ward.
 === eingang ===
 ~ huetteBetreten = true
-The hut is built of dark wood. The walls are bare; a fire crackles in the fireplace. #sprecher:erzaehler #schwenk:sc7Kamin
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 1): Wände hell und nicht kahl (Regale, Thermometer, Fenster).
+The hut is built of light wood; a fire crackles in the fireplace. #sprecher:erzaehler #schwenk:sc7Kamin
 In the armchair by the fire a woman sits reading. She doesn't look up. #sprecher:erzaehler
 -> END
 
@@ -134,7 +135,8 @@ Seven. #sprecher:ward #stimmung:neutral
 * [“A bishop that couldn't move. Then forty moves of endgame.”]
 - Forty moves. Then you've already seen what it looks like. #sprecher:ward #stimmung:nachdenklich
 Come to the board. #sprecher:ward #stimmung:nachdenklich
-Three pieces stand on the board. A white king, a white pawn, a black king, nothing else. #sprecher:erzaehler #musik:aus #geraeusch:aus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): das Brett auf dem Tisch ist voll aufgebaut; Ward räumt es erst ab.
+She clears the board until three pieces are left. A white king, a white pawn, a black king, nothing else. #sprecher:erzaehler #musik:aus #geraeusch:aus
 * [“That's all?”]
 - That's all that's left if you play long enough. #sprecher:ward #stimmung:nachdenklich
 The kings face each other, one square between them. Whoever is to move comes off worse – why? #sprecher:ward #stimmung:nachdenklich
@@ -205,15 +207,18 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 // Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
-{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 17): {rivale} geht zum Kamin, statt am Teppich zu stehen.
+{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #gehe:victorHuette>9,4
 Mom is up here with you, for the first time. #sprecher:erzaehler
 She and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 You were the best that year. I should have told you. #sprecher:ward #stimmung:nachdenklich #pause:2
-Mom says nothing. She sits down and tucks her hands into her sleeves, and her eyes are shining. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 18): Mama bleibt stehen, es gibt keinen freien Platz für sie.
+Mom says nothing. She tucks her hands into her sleeves, and her eyes are shining. #sprecher:erzaehler
 * [Go to the board]
-- The pin lies on the mantelpiece. A small mountain peak in metal, plain, nothing more. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward sitzt im Sessel, der Kamin ist weit weg: die Nadel liegt auf dem Tisch.
+- The pin lies next to the board. A small mountain peak in metal, plain, nothing more. #sprecher:erzaehler
 -> ward_clubkampf
 
 // Geführter Moment beim Damentausch (begegnungen.json, summitCity.clubkampf).
@@ -257,12 +262,14 @@ Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
 ~ clubkampfSummitCityNadel = nadelSummitCity
 {ausgangSummitCityClubkampf == "remis":
     A draw. Down to the last pawn. #sprecher:ward #stimmung:neutral
-    She takes the little peak from the mantelpiece. A draw is enough. #sprecher:erzaehler
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward bleibt im Sessel.
+    She takes the little peak from the table. A draw is enough. #sprecher:erzaehler
     -> ward_nadel
 }
 {endeSummitCityClubkampf == "matt":She plays it out to the end, every move, until her king has no square left.|She plays it out to the end, every move, down to the last pawn.} Then she leans back and looks at you for a long time. #sprecher:erzaehler
 You beat me. Good. #sprecher:ward #stimmung:neutral #pause
-She takes the little peak from the mantelpiece. She doesn't hand it to you. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward bleibt im Sessel.
+She takes the little peak from the table. She doesn't hand it to you. #sprecher:erzaehler
 Now show me how. #sprecher:ward #stimmung:nachdenklich
 * [“What?”]
 - Where did I lose? Not the move. #sprecher:ward #stimmung:nachdenklich
@@ -281,7 +288,8 @@ There you see how old one can get without being finished. #sprecher:ward #stimmu
 
 === ward_nadel ===
 She pins it on you. The eighth. #sprecher:erzaehler #klang:fanfare
-{rivale} claps, alone, three times, awkwardly. Then Mom, Kit and Mr. Haraldsen. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 20): Kit und Haraldsen sitzen an den Clubtischen außerhalb des Ausschnitts: hörbar statt sichtbar.
+{rivale} claps, alone, three times, awkwardly. Then Mom. From the club tables Kit and Mr. Haraldsen join in. #sprecher:erzaehler
 Juno bounces up and down next to you, her diary already open. #sprecher:erzaehler
 Eight! Eight! #sprecher:juno #stimmung:froh
 I left a page free! #sprecher:juno #stimmung:froh
@@ -333,7 +341,8 @@ It's twenty-six years too late. But some moves you still make anyway. #sprecher:
 -> ward_heft
 
 === ward_heft ===
-She takes a thin notebook from the shelf, with a brown-paper cover. #sprecher:erzaehler #musik:hastings
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 4): Ward bleibt im Sessel, die Regale stehen weit weg.
+She pulls out a thin notebook with a brown-paper cover. #sprecher:erzaehler #musik:hastings
 Hastings, 1895. An old man named Steinitz. He had been world champion, and everyone said he was finished. #sprecher:ward #stimmung:neutral
 Guess. You have White. #sprecher:ward #stimmung:neutral
 + [Play the game]
@@ -385,7 +394,8 @@ Ward doesn't know where it came from. #sprecher:erzaehler
     That's my game against Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
 * [Look outside]
-- {victorKriseGesehen or drachenfestVorbei:Down in the valley the lanterns from the festival are still hanging.|Down in the valley fireworks rise, green, in the shape of something with wings.} #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Hinaussehen: der Held geht ans neue Fenster in der Nordwand.
+- {victorKriseGesehen or drachenfestVorbei:Down in the valley the lanterns from the festival are still hanging.|Down in the valley fireworks rise, green, in the shape of something with wings.} #sprecher:erzaehler #gehe:held>4,2
 {not abschiedGesehen and not victorKriseGesehen:
     A dragon on the board. Queen and knight in one piece. #sprecher:ambrose #stimmung:lacht
     In my day they would have thrown me out of the coffeehouse for that. Marvelous. #sprecher:ambrose #stimmung:lacht
@@ -415,7 +425,8 @@ Ward doesn't know where it came from. #sprecher:erzaehler
 On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 Ward won't let him into the hut. #sprecher:erzaehler
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
-You stand at the club table. {rivale} stands beside you and puts nothing on the table. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6): kein Clubtisch, kein Stuhl: Ward spielt aus dem Sessel, {rivale} im Stehen.
+You stand at the board by the fire. Ward plays from her armchair. {rivale} stands beside you and puts nothing on the table. #sprecher:erzaehler
 {rivale}'s right hand stays in the jacket pocket. #sprecher:erzaehler
 After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen showed it to you: the bridge. #sprecher:erzaehler
 * [Watch]
@@ -431,8 +442,9 @@ A phone rings. The screen says “Dad”. #sprecher:erzaehler #klang:telefon
 - {rivale} throws something gray and flat onto the table. It skids across the board and knocks over the kings. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 It said plus two point one. The whole time. #sprecher:victor #stimmung:muede
 I did what it told me. #sprecher:victor #stimmung:muede
-{rivale} stands up. The chair stays upright. #sprecher:erzaehler
-{rivale} is too well brought up to knock over a chair. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6): kein Stuhl, {rivale} stand die ganze Partie.
+{rivale} steps back from the board. The table stays upright. #sprecher:erzaehler
+{rivale} is too well brought up to knock over a table. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Outside, the man in the gray suit calls out, then running footsteps on the path. Uphill, not down. #sprecher:erzaehler #pause:2
 Ward picks up the black king and sets it back in place. #sprecher:erzaehler #pause
 {rivale} plays as if not even there. #sprecher:ward #stimmung:nachdenklich
@@ -554,15 +566,17 @@ She'll know anyway. #sprecher:haraldsen #stimmung:lacht
 === ward_studie ===
 ~ wardStudieGesehen = true
 ~ studieDabei = false
-After dinner you lay the slip of paper next to Ward's teapot. #sprecher:erzaehler #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 13): die Teekanne steht auf der Kommode, Ward am Brett.
+After dinner you lay the slip of paper next to Ward's board. #sprecher:erzaehler #uhr:abend
 She unfolds it and reads. Her face goes completely smooth. #sprecher:erzaehler
 Haraldsen. He's been carrying this around since I moved up here. #sprecher:ward #stimmung:laechelt
 And now he sends a child. #sprecher:ward #stimmung:laechelt
 That doesn't hold. That can't possibly hold. #sprecher:ward #stimmung:nachdenklich
 * [“Good night.”]
 - She no longer hears you. She sets up the pieces without looking. #sprecher:erzaehler
-In the morning she's still sitting exactly the same way. The fire has burned down. #sprecher:erzaehler #uhr:morgen
-On the table stand three cups of tea, all cold. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 14): das Feuer brennt im Bild weiter; kalter Tee ohne Tassen im Bild.
+In the morning she's still sitting exactly the same way. She has kept the fire going all night. #sprecher:erzaehler #uhr:morgen
+She hasn't touched her tea; it went cold long ago. #sprecher:erzaehler
 It holds. With a quiet king move – that old cable car conductor. #sprecher:ward #stimmung:lacht
 ~ setzeZustand("summitCity.ward", 1.4, "zustand.studieNacht")
 ~ wardMuede = true
@@ -571,7 +585,8 @@ It holds. With a quiet king move – that old cable car conductor. #sprecher:war
 === haraldsen_reihe ===
 {not haraldsenGetroffen:
     ~ haraldsenGetroffen = true
-    {angesprochen:An old man with a white beard, in a thick Norwegian sweater and wool cap, comes over from the board, a half-polished rook in his hand.|An old man with a white beard, in a thick Norwegian sweater and wool cap, stands at the board, polishing a rook.} #sprecher:erzaehler
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 3): Haraldsen sitzt am Clubtisch.
+    {angesprochen:An old man with a white beard, in a thick Norwegian sweater and wool cap, comes over from the board, a half-polished rook in his hand.|An old man with a white beard, in a thick Norwegian sweater and wool cap, sits at the board, polishing a rook.} #sprecher:erzaehler
     Haraldsen. I've run the cable car since it was built. #sprecher:haraldsen #stimmung:laechelt
     And I've played rook endgames as long as I can remember. #sprecher:haraldsen #stimmung:laechelt
 }

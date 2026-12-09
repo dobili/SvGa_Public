@@ -67,9 +67,11 @@ Hinter dem Tresen. Der Postreiter hat hier unten gewartet. #sprecher:ambrose #st
 // Zweiter Besuch (nach „Gleich.“ oder abgebrochener Partie): die Stellung steht schon.
 {fernpartieAufgebaut: -> fernpartie_bereit}
 ~ victorSaloonGetroffen = true
-Am Morgen fegt Mr. Pruitt den Saloon, bis in die Ecken, als käme Besuch. Er rückt einen Tisch unter das Loch im Dach, wo die Sonne in einer schrägen Säule fällt. #sprecher:erzaehler #klang:besen #uhr:morgen
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Kein Besen, kein Rücken: Der Tisch steht im Bild schon unter dem Lichtschein; Pruitt hat schon gefegt.
+Am Morgen hat Mr. Pruitt den Saloon gefegt, bis in die Ecken, als käme Besuch. Auf den Spieltisch fällt die Sonne in einer schrägen Säule durch das Loch im Dach. #sprecher:erzaehler #uhr:morgen
 Ich hab hier dreißig Jahre nach Gold gesucht. Ich glaub, ich hab die ganze Zeit auf was anderes gewartet. #sprecher:pruitt #stimmung:nachdenklich
-Du legst das Brett auf den Tisch. Altes Holz, dunkle Ecken. #sprecher:erzaehler #bild:tagebuch_zettel
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6 und 7): Auf dem Tisch liegt schon das alte Saloonbrett; {held} und {rivale} gehen an den Tisch (vorher standen sie drei Felder daneben).
+Du schiebst das alte Brett des Saloons beiseite und legst deins auf den Tisch. Altes Holz, dunkle Ecken. #sprecher:erzaehler #bild:tagebuch_zettel #gehe:held>6,8;victor>11,8 #schwenk:gt10TischDunkel
 A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln aus acht Städten. #sprecher:erzaehler
 {briefGelesen:
     Und Hales Brief mit dem gebrochenen Siegel, auf der Rückseite vier Züge in senkrechter Schrift. #sprecher:erzaehler
@@ -227,10 +229,12 @@ Du kannst nicht schlafen. #sprecher:erzaehler
 }
 ~ gibFund("postreiterabzeichen")
 Er hat meinen Brief getragen. #sprecher:ambrose #stimmung:fern #pause
-Durch die Schwingtür siehst du gegenüber den Laden. Hinten darin führt eine Treppe hinauf zu dem Zimmer. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 49 (006-023)): Die Schwingtür ist vom Tresen aus nicht im Bild.
+Gegenüber, auf der anderen Seite der Straße, liegt der Laden. Hinten darin führt eine Treppe hinauf zu dem Zimmer. #sprecher:erzaehler
 Dreihundertzwölf Rosen. Auf einer Wand. #sprecher:ambrose #stimmung:still #bild:aus
 Ich bin nie über die andere hinausgekommen. #sprecher:ambrose #stimmung:still
-Der Mond scheint durch ihn hindurch. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 51 (006-023)): Im Saloon kein Fenster mit Mondlicht, aber die Laterne auf der Theke.
+Das Laternenlicht scheint durch ihn hindurch. #sprecher:erzaehler
 Am Felsbogen habe ich gesagt: ein andermal. Es ist ein andermal. #sprecher:ambrose #stimmung:friedlich
 -> END
 

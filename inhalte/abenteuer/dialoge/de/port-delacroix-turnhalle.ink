@@ -87,15 +87,18 @@ VAR amplatz = true
 === vorwurf ===
 ~ tiefpunktGesehen = true
 Das Turnier ist in der Turnhalle der Schule. Unter dem Basketballkorb stehen Klapptische, die Bretter passen nicht zusammen. #sprecher:erzaehler
-Wenn jemand Fremdes hereinkommt, wird es einen Moment leiser. Du bist fremd hier, mit fünf Nadeln, eine aus Glas. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 36): der Held ist schon durch die Tür herein und steht beim Schiedsrichtertisch.
+Als du hereingekommen bist, ist es einen Moment leiser geworden. Du bist fremd hier, mit fünf Nadeln, eine aus Glas. #sprecher:erzaehler
 Die aus Glas, woher hast du die? #sprecher:remy #stimmung:bitter #gehe:remy>held
 Aus Silicon Bay, oder? Die waren hier, nach dem Sturm. #sprecher:remy #stimmung:bitter
 Mit einem Lastwagen. Wir dachten, die bringen Decken. #sprecher:remy #stimmung:bitter
 Bildschirme haben sie gebracht, vierzig Stück. Damit die Kinder etwas zu tun haben. #sprecher:remy #stimmung:bitter
-Er stößt seinen Trompetenkasten mit dem Fuß an. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 41): kein Trompetenkasten im Bild, Remy hält die Trompete.
+Er hebt die Trompete ein Stück, als wolle er etwas beweisen. #sprecher:erzaehler
 Hier hilft man mit den Händen. #sprecher:remy #stimmung:bitter
 * [Zum ersten Brett gehen]
-- Die erste Runde gewinnst du, die zweite endet remis. In der dritten sitzt dir Remy gegenüber. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 38): die Runden sind erzählt; Sitzen am Brett gibt es im Bild nicht.
+- Die erste Runde gewinnst du, die zweite endet remis. In der dritten spielst du gegen Remy. #sprecher:erzaehler
 Er baut eine Mauer aus Bauern. Nach fünfunddreißig Zügen stehst du sehr viel schlechter. #sprecher:erzaehler #musik:remy.mauer
 Du zählst. Es hilft nicht. #sprecher:erzaehler
 Es hängt nichts, es gibt nur diese Mauer, und sie kommt näher. #sprecher:erzaehler
@@ -114,7 +117,8 @@ Dein König scheint sicher zu stehen. Ihn zu bewegen ergibt für dich keinen Sin
 Seit dem Dachboden hast du keinen Zug gespielt, den du nicht verstehst. Du spielst ihn. #sprecher:erzaehler
 Sechs Züge später steht dein König nicht mehr auf der Linie, auf die alles zielt. Dein Turm geht durch Remys Mauer. #sprecher:erzaehler
 Er verliert in zwölf Zügen. Er begreift es in dreien. #sprecher:erzaehler
-Er steht auf. Der Stuhl fällt um. #sprecher:erzaehler #klang:stuhl_faellt #musik:aus #geraeusch:aus #pause:3
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 39): Remy steht schon, kein Stuhl fällt.
+Remy wird rot. Seine Stimme ist zu laut für die Halle. #sprecher:erzaehler #musik:aus #geraeusch:aus #pause:3
 Das ist unmöglich. Den Zug findet keiner. #sprecher:remy #stimmung:wuetend
 König in die Ecke, ohne Grund. #sprecher:remy #stimmung:wuetend
 Du hast dich runtergebeugt. Du hast in deinen Rucksack geflüstert. #sprecher:remy #stimmung:bitter
@@ -124,7 +128,8 @@ Was ist da drin? #sprecher:remy #stimmung:bitter
 
 === vorwurf_brett ===
 // Spieltest Akt 3 (Bündel C): Mama ist im Notzelt (Anwesenheit 28.11.2026), nicht am Rand der Halle.
-Die ganze Halle sieht dich an. Niemand sagt etwas. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 40): nur wenige Leute in der Halle.
+Wer in der Halle ist, sieht dich an. Niemand sagt etwas. #sprecher:erzaehler
 Du ziehst das Brett heraus. Altes Holz, dunkle Ecken. #sprecher:erzaehler
 * [„Es ist nur ein Brett.“]
 - Dann rede ich auch mit meinem. #sprecher:remy #stimmung:bitter
@@ -148,7 +153,8 @@ Du nimmst das Brett in beide Hände. Es ist so schwer wie am ersten Tag. #sprech
 Er antwortet nicht. Er nickt, ein einziges Mal, wie jemand, der ein Urteil annimmt. #sprecher:erzaehler #musik:ambrose.ende
 Am Schiedsrichtertisch steht eine Frau mit weißem Haar. Du legst das Brett vor sie hin. #sprecher:erzaehler #gehe:held>odile
 * [„Ich gebe die Partie auf. Die gegen ihn.“]
-- Die Frau sieht auf das Brett, nicht auf dich. Sie wartet. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 42): Miss Odile sieht zum Helden.
+- Die Frau sieht kurz auf das Brett, dann wieder zu dir. Sie wartet. #sprecher:erzaehler
 * [„Schreiben Sie null. Das Brett bleibt, solange ich spiele.“]
 - Sie sieht dich lange an. Sie hat sehr ruhige Hände. #sprecher:erzaehler
 Das Wasser hat das Haus genommen, nicht die Musik. Setz dich, Kind. #sprecher:odile #stimmung:laechelt
@@ -163,11 +169,13 @@ Du gehst hinaus in den Regen. #sprecher:erzaehler
 ~ vorwurfStufenGesehen = true
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
-Es ist Abend geworden. Mama kommt im Kittel aus dem Notzelt herüber und bleibt dicht neben dir stehen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Mama kommt jetzt wirklich vom Zelt (mamaStufen startet neben pd6Zelt); kein Kittel im Bild.
+Es ist Abend geworden. Mama kommt vom Notzelt herüber und bleibt dicht neben dir stehen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
 Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
 Im Zelt haben sie es schon erzählt. Ich weiß, wie sich das anfühlt. Wenn eine ganze Halle dich ansieht. #sprecher:mutter #stimmung:nachdenklich
 Fast. #sprecher:mutter #stimmung:laechelt #pause
-Aus dem Zelt neben der Ruine kommt die Trompete. Sie spielt nur das Langsame. #sprecher:erzaehler #schwenk:pd6Zelt
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt steht vor der Turnhalle, die Ruine ist 14 Felder entfernt.
+Aus dem Zelt vor der Turnhalle kommt die Trompete. Sie spielt nur das Langsame. #sprecher:erzaehler #schwenk:pd6Zelt
 -> END
 
 // ---------------------------------------------------------------- Miss Odile
@@ -203,7 +211,8 @@ Die Frau mit dem weißen Haar heißt Miss Odile. Sie ist Musiklehrerin und leite
 Sie legt dein Brett in einen leeren Geigenkasten und schließt den Deckel. #sprecher:erzaehler
 Da liegt es trocken. Hol es, wenn du es brauchst, nicht vorher. #sprecher:odile #stimmung:nachdenklich
 * [Nicken]
-- Sie gibt dir einen Handkarren. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 44): kein Handkarren im Bild; er steht draußen.
+- Für die Bretter leiht sie dir einen Handkarren; er steht draußen vor der Tür. #sprecher:erzaehler
 Wir haben elf Bretter für vierzig Kinder. Vor dem Sturm hatte jede Familie hier eines, geh fragen. #sprecher:odile #stimmung:nachdenklich
 {reiheRemyBestanden and reiheLouBestanden:Remy und Lou hast du hinter dir. Wenn du um die Nadel spielen willst: Ich bin hier.|Und wenn du um die Nadel spielen willst: erst Remy, dann Lou, dann ich.} #sprecher:odile #stimmung:laechelt
 -> END
@@ -243,9 +252,11 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
-Es ist Abend. Nach und nach kommen Leute {musikhausOffen:ins Musikhaus|in die Turnhalle}, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 47): abends sind wenige Leute in der Halle, niemand kommt herein.
+Es ist Abend. Ein paar Leute sind {musikhausOffen:ins Musikhaus|in die Turnhalle} gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
 Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler
-Miss Odile setzt sich dir gegenüber, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 48): Sitzen am Brett gibt es im Bild nicht; Miss Odile steht am Schiedsrichtertisch.
+Miss Odile tritt dir gegenüber an den Tisch, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler
 Ein Plan ist kein Sprint. Ich will langsam spielen. #sprecher:odile #stimmung:laechelt
 Du wirst denken, es passiert nichts. #sprecher:odile #stimmung:laechelt
 Es passiert die ganze Zeit etwas. Hör auf die Bauern. #sprecher:odile #stimmung:laechelt
@@ -336,8 +347,9 @@ Der Zug nach Westen fährt auch ohne Nadel. Und das Brett hier bleibt aufgebaut,
 // Kapitel 39: Sie steht auf, und die ganze Halle steht mit ihr. Remy nickt einmal.
 === odile_hand ===
 ~ odileHandGegeben = true
-Sie steht auf. Sie ist nicht groß. #sprecher:erzaehler
-Aber als sie steht, steht die ganze Halle mit ihr. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 49): Miss Odile stand die ganze Partie, niemand sitzt.
+Sie richtet sich auf. Sie ist nicht groß. #sprecher:erzaehler
+Aber als sie sich aufrichtet, wird es in der ganzen Halle still. #sprecher:erzaehler
 Das war deine Partie. Jeder hier hat es gesehen. #sprecher:odile #stimmung:laechelt
 Niemand klatscht. Aber Gesichter, die dich nach dem Turnier nicht angesehen haben, sehen dich an. #sprecher:erzaehler
 Remy steht zwischen den Tischen, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
@@ -518,7 +530,8 @@ Ein handgemaltes Plakat an der Wand: „Wir spielen weiter. Jeden Abend, solange
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Remy, sonst wie bisher.
 === remy_reihe_danach ===
 {not reiheRemyBestanden: -> remy}
-Remy legt die Trompete weg. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): Remy hält die Trompete danach weiter.
+Remy klemmt die Trompete unter den Arm. #sprecher:erzaehler
 Bauern verstehst du. Ohne Flüstern – gut. #sprecher:remy #stimmung:nachdenklich
 Lou hat auch Aufgaben. Mit Plänen. #sprecher:remy #stimmung:neutral
 Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral

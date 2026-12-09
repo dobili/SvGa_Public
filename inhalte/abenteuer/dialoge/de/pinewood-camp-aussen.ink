@@ -69,10 +69,14 @@ VAR arenaGesehen = false
 // Kapitel 55 (Roman): vierzig Kinder aus dem ganzen Staat, ein Drittel kennt {held}.
 {not esIstStillGesagt: -> es_ist_still ->}
 ~ ankunftCampGesehen = true
-Das Camp liegt an einem See zwischen den Bäumen. Zelte im Halbkreis, ein Steg, Kanus kieloben. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 31): Zelte stehen in einer Reihe; See, Steg und Boot im zweiten Satz mit eigenem Schwenk, keine Kanus kieloben.
+Das Camp liegt zwischen den Bäumen. Zelte in einer Reihe, Blockhütten, in der Mitte der Feuerplatz. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag
+Unten liegt der See, mit Stegen und einem Boot. #sprecher:erzaehler #schwenk:pw7Bootssteg3
 Ein Schild aus einem halben Baumstamm: „Pinewood Camp. Schach, Schwimmen, Schlafen. In dieser Reihenfolge.“ #sprecher:erzaehler #bild:schild_camp
-Vierzig Kinder aus dem ganzen Staat. Ein Drittel davon kennst du. #sprecher:erzaehler #bild:aus
-Dex hat etwas gebaut, das Marshmallows von selbst dreht. Es funktioniert fast. #sprecher:erzaehler #schwenk:dex
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.
+Kinder aus dem ganzen Staat sind hier. Ein paar davon kennst du. #sprecher:erzaehler #bild:aus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): die Marshmallow-Maschine gibt es nicht im Bild.
+Dex erzählt von einer Maschine, die Marshmallows von selbst dreht. Sie funktioniert fast, sagt er. #sprecher:erzaehler #schwenk:dex
 Mae hat ihr Teleskop dabei. Lou hat Muscheln im Haar und einen Plan. #sprecher:erzaehler #schwenk:mae
 Die kennen sich alle seit einer Woche. Mae hat allen die Sterne erklärt. #sprecher:juno #stimmung:froh
 Ich brauch ein zweites Tagebuch. #sprecher:juno #stimmung:froh
@@ -82,7 +86,8 @@ Ich brauch ein zweites Tagebuch. #sprecher:juno #stimmung:froh
 === es_ist_still ===
 ~ esIstStillGesagt = true
 Nebel hängt zwischen den Stämmen. Im weichen Boden sind Spuren, breit, mit fünf Zehen. #sprecher:erzaehler #bild:baerenspuren
-Mama geht ein wenig schneller. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 30): Mama geht nicht (Begleiter gehen keine #gehe), sie bleibt dicht beim Helden.
+Mama bleibt dicht neben dir. #sprecher:erzaehler
 // Wer das Camp erst nach dem Abschied besucht, sieht nur die Spuren; Ambroses Satz entfällt.
 {abschiedGesehen: ->->}
 {held}, die Stellung auf dem kleinen Brett in deiner Tasche. Ich sehe sie nicht mehr im Dunkeln. #sprecher:ambrose #stimmung:nachdenklich #bild:aus
@@ -185,7 +190,8 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 }
 // Kapitel 55 wird erzählt (Lou gewinnt das Räuberschach). Selbst spielen geht bei Ezra
 // (ezra_angebot, seit 26.11.2026). VARIANTE-FEHLT: Tandem (mittel-4).
-Am Abend brennt das Feuer. Du stehst neben Sam, gegenüber Dex und Mae, und Figuren fliegen über den Tisch. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 35): das Feuer brennt schon am Tag; Tandem am neuen Klapptisch neben dem Feuer.
+Am Abend lodert das Feuer hoch. Am Klapptisch daneben spielst du mit Sam gegen Dex und Mae, und Figuren fliegen über den Tisch. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend
 {not ezraGetroffen:
     ~ ezraGetroffen = true
     // Lektorat 19.11.2026: Vom Lebendschach auf der Lichtung kennt man ihn schon.
@@ -221,7 +227,8 @@ Lou gewinnt. Sie hatte einen Plan. #sprecher:erzaehler
 
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
-Als die Kleinen in den Zelten sind, geht ihr hinaus auf den Steg. Mae zeigt nach oben. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): niemand geht zum Steg (weit weg); der Sternenhimmel über dem Feuerplatz.
+Als die Kleinen in den Zelten sind, bleibt ihr am Feuer. Mae zeigt nach oben. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22
 Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. #sprecher:mae #stimmung:laechelt
@@ -237,12 +244,14 @@ Dieselbe Stelle am Himmel. Monate später, fünfhundert Meilen weiter. #sprecher
     Ja. Eben. #sprecher:sam #stimmung:laechelt
 }
 {abschiedGesehen:
-    {sternennachtGesehen: Sie stehen noch wie früher. Das hat er einmal gesagt, an einem anderen Steg. #sprecher:erzaehler}
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): man ist nicht mehr am Steg.
+    {sternennachtGesehen: Sie stehen noch wie früher. Das hat er einmal gesagt, an einem Steg in Cedar Creek. #sprecher:erzaehler}
     -> stern
 }
 {sternennachtGesehen:
     Sie stehen noch wie früher. Das habe ich schon einmal bemerkt. #sprecher:ambrose #stimmung:nachdenklich
-    An einem anderen Steg. #sprecher:ambrose #stimmung:nachdenklich
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): man ist nicht mehr am Steg.
+    An einem Steg in Cedar Creek. #sprecher:ambrose #stimmung:nachdenklich
     Ich war damals beleidigt, weil kein Stern meinen Namen trägt. Erinnerst du dich? #sprecher:ambrose #stimmung:laechelt
 - else:
     Sie stehen noch wie früher. Als Junge wollte ich so bekannt werden wie einer von denen. #sprecher:ambrose #stimmung:nachdenklich

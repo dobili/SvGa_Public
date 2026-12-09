@@ -67,9 +67,11 @@ Behind the bar. The mail rider waited down here. #sprecher:ambrose #stimmung:fer
 // Zweiter Besuch (nach „Gleich.“ oder abgebrochener Partie): die Stellung steht schon.
 {fernpartieAufgebaut: -> fernpartie_bereit}
 ~ victorSaloonGetroffen = true
-In the morning Mr. Pruitt sweeps the saloon, right into the corners, as if company were coming. He moves a table under the hole in the roof, where the sun falls in a slanting column. #sprecher:erzaehler #klang:besen #uhr:morgen
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Kein Besen, kein Rücken: Der Tisch steht im Bild schon unter dem Lichtschein; Pruitt hat schon gefegt.
+In the morning Mr. Pruitt has swept the saloon, right into the corners, as if company were coming. The sun falls through the hole in the roof in a slanting column onto the game table. #sprecher:erzaehler #uhr:morgen
 I spent thirty years here looking for gold. I think the whole time I was waiting for something else. #sprecher:pruitt #stimmung:nachdenklich
-You lay the board on the table. Old wood, dark corners. #sprecher:erzaehler #bild:tagebuch_zettel
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6 und 7): Auf dem Tisch liegt schon das alte Saloonbrett; {held} und {rivale} gehen an den Tisch (vorher standen sie drei Felder daneben).
+You push the saloon's old board aside and lay yours on the table. Old wood, dark corners. #sprecher:erzaehler #bild:tagebuch_zettel #gehe:held>6,8;victor>11,8 #schwenk:gt10TischDunkel
 A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from eight towns. #sprecher:erzaehler
 {briefGelesen:
     And Hale's letter with the broken seal, four moves on the back in upright handwriting. #sprecher:erzaehler
@@ -227,10 +229,12 @@ You can't sleep. #sprecher:erzaehler
 }
 ~ gibFund("postreiterabzeichen")
 He carried my letter. #sprecher:ambrose #stimmung:fern #pause
-Through the swinging doors you see the store across the street. At the back of it a staircase leads up to the room. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 49 (006-023)): Die Schwingtür ist vom Tresen aus nicht im Bild.
+Across the street, on the other side, is the store. At the back of it a staircase leads up to the room. #sprecher:erzaehler
 Three hundred and twelve roses. On one wall. #sprecher:ambrose #stimmung:still #bild:aus
 I never got past the other one. #sprecher:ambrose #stimmung:still
-The moon shines right through him. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 51 (006-023)): Im Saloon kein Fenster mit Mondlicht, aber die Laterne auf der Theke.
+The lantern light shines right through him. #sprecher:erzaehler
 At the rock arch I said: another time. This is another time. #sprecher:ambrose #stimmung:friedlich
 -> END
 

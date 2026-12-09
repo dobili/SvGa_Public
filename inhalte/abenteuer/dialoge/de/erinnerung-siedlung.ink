@@ -47,14 +47,16 @@ Das Mondlicht wird gelb. Es ist eine Kerze, weit heruntergebrannt. #sprecher:erz
 Die Rosen an der Wand tanzen im Flackern. #sprecher:erzaehler
 Meine Hände liegen auf einer Decke. Sie sind sehr dünn. #sprecher:ambrose #stimmung:jung
 Es tut nichts weh. Das Fieber ist gerade fort, wie die Flut fortgeht. #sprecher:ambrose #stimmung:jung
-Auf dem Stuhl neben dem Bett steht das Brett. Jemand hat die Fäden gelöst. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 1): Das Brett steht im Bild auf dem Tischchen hinter dem Stuhl, nicht auf dem Stuhl.
+Neben dem Bett ein Stuhl, dahinter ein Tischchen mit dem Brett. Jemand hat die Fäden gelöst. #sprecher:erzaehler
 Die Figuren stehen frei. #sprecher:erzaehler
 Neben dem Brett ein aufgerissener Brief. Eine Zeile, senkrecht wie ein Zaun: „39. … Dame schlägt g3, Schach.“ #sprecher:erzaehler #bild:zettel_39
 Er hat also gezogen. Sein Zug ist mir nachgereist, elf Tage durch den Schnee, bis in ein Zimmer mit Rosen. #sprecher:ambrose #stimmung:jung #bild:aus
 Mister? #sprecher:gideon #stimmung:ueberrascht
 In der Tür steht ein großer Mann mit Lederschurz und Armen wie Balken. Er trägt eine Schüssel, als wäre sie aus Glas. #sprecher:erzaehler #gehe:gideon>6,8
 Gideon. Stell es hin. #sprecher:ambrose #stimmung:jung
-Setz dich. Sieh her. #sprecher:ambrose #stimmung:jung
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): Gideon blieb die ganze Erinnerung in der Tür; jetzt kommt er ans Bett (Stuhl und Tischchen daneben).
+Setz dich. Sieh her. #sprecher:ambrose #stimmung:jung #gehe:gideon>3,5
 Ich zeige dir, wie die Partie hierhergekommen ist. Nur die letzten Züge – rate mit. #sprecher:ambrose #stimmung:jung
 -> zug37
 
@@ -134,7 +136,8 @@ Meiner Schwester. Claire. #sprecher:ambrose #stimmung:jung
 Die Adresse steht innen im Deckel. Und die Stellung rührt niemand an. #sprecher:ambrose #stimmung:jung
 Er ist dran. #sprecher:ambrose #stimmung:jung
 ~ kerzeGesehen = true
-Stiefel auf der Treppe, schwer, Stufe um Stufe. Unten ein Pferd. #sprecher:erzaehler #klang:stiefel_pferd #geraeusch:aus #gehe:gideon>rueckkehr
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 3): Im Bild nur eine Tür, keine Treppe: die Treppe liegt hinter der Tür.
+Hinter der Tür Stiefel auf der Treppe, schwer, Stufe um Stufe. Unten vor dem Haus ein Pferd. #sprecher:erzaehler #klang:stiefel_pferd #geraeusch:aus #gehe:gideon>rueckkehr
 Hufe, die sich entfernen. #sprecher:erzaehler
 Es ist still. Sehr schön still. #sprecher:erzaehler #musik:aus
 Die Flamme wird klein. Sie wird blau. #sprecher:erzaehler
@@ -148,7 +151,8 @@ Sie geht aus. #sprecher:erzaehler #pause:2
     -> END
 }
 Mondlicht. Die Farben kehren zurück, und deine Hände sind deine – sie sind nass. #sprecher:erzaehler #erinnerung:aus
-Ambrose steht am Fenster und sieht die Straße hinunter, nach Norden. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 4): Auf der Erinnerungskarte erscheint Ambrose nicht (begleiter.ts: keine Begleiter in Erinnerungen); Bildwunsch notiert.
+Ambrose ist nicht zu sehen. Seine Stimme kommt vom Fenster her, als sähe er die Straße hinunter, nach Norden. #sprecher:erzaehler
 * [„Er ist angekommen. Hale hat es aufgeschrieben.“]
 - Ja. Gideon hat alles getan, worum ich ihn gebeten habe. #sprecher:ambrose #stimmung:still
 Er hat das Brett nach Maple Falls geschickt. Er hat einen Stein behauen. #sprecher:ambrose #stimmung:laechelt

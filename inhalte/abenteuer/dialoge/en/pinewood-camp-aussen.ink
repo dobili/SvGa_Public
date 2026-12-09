@@ -67,10 +67,14 @@ VAR arenaGesehen = false
 // Kapitel 55 (Roman): vierzig Kinder aus dem ganzen Staat, ein Drittel kennt {held}.
 {not esIstStillGesagt: -> es_ist_still ->}
 ~ ankunftCampGesehen = true
-The camp lies on a lake among the trees. Tents in a semicircle, a dock, canoes turned keel-up. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 31): Zelte stehen in einer Reihe; See, Steg und Boot im zweiten Satz mit eigenem Schwenk, keine Kanus kieloben.
+The camp lies among the trees. Tents in a row, log cabins, the fire pit in the middle. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag
+Down below lies the lake, with docks and a boat. #sprecher:erzaehler #schwenk:pw7Bootssteg3
 A sign made from half a tree trunk: “Pinewood Camp. Chess, Swimming, Sleeping. In that order.” #sprecher:erzaehler #bild:schild_camp
-Forty kids from all over the state. You know a third of them. #sprecher:erzaehler #bild:aus
-Dex has built something that turns marshmallows by itself. It almost works. #sprecher:erzaehler #schwenk:dex
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.
+Kids from all over the state are here. You know a few of them. #sprecher:erzaehler #bild:aus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): die Marshmallow-Maschine gibt es nicht im Bild.
+Dex tells you about a machine that turns marshmallows by itself. It almost works, he says. #sprecher:erzaehler #schwenk:dex
 Mae has brought her telescope. Lou has shells in her hair and a plan. #sprecher:erzaehler #schwenk:mae
 They've all known each other for a week. Mae explained the stars to everyone. #sprecher:juno #stimmung:froh
 I need a second journal. #sprecher:juno #stimmung:froh
@@ -80,7 +84,8 @@ I need a second journal. #sprecher:juno #stimmung:froh
 === es_ist_still ===
 ~ esIstStillGesagt = true
 Fog hangs between the trunks. In the soft ground there are tracks, broad, with five toes. #sprecher:erzaehler #bild:baerenspuren
-Mama walks a little faster. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 30): Mama geht nicht (Begleiter gehen keine #gehe), sie bleibt dicht beim Helden.
+Mama stays close beside you. #sprecher:erzaehler
 // Wer das Camp erst nach dem Abschied besucht, sieht nur die Spuren; Ambroses Satz entfällt.
 {abschiedGesehen: ->->}
 {held}, the position on the little board in your pocket. I can't see it in the dark anymore. #sprecher:ambrose #stimmung:nachdenklich #bild:aus
@@ -183,7 +188,8 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 }
 // Kapitel 55 wird erzählt (Lou gewinnt das Räuberschach). Selbst spielen geht bei Ezra
 // (ezra_angebot, seit 26.11.2026). VARIANTE-FEHLT: Tandem (mittel-4).
-In the evening the fire is burning. You stand next to Sam, across from Dex and Mae, and pieces fly across the table. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 35): das Feuer brennt schon am Tag; Tandem am neuen Klapptisch neben dem Feuer.
+In the evening the fire blazes high. At the folding table beside it you play with Sam against Dex and Mae, and pieces fly across the table. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend
 {not ezraGetroffen:
     ~ ezraGetroffen = true
     // Lektorat 19.11.2026: Vom Lebendschach auf der Lichtung kennt man ihn schon.
@@ -219,7 +225,8 @@ Lou wins. She had a plan. #sprecher:erzaehler
 
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
-When the little ones are in their tents, you all go out onto the dock. Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): niemand geht zum Steg (weit weg); der Sternenhimmel über dem Feuerplatz.
+When the little ones are in their tents, you all stay by the fire. Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22
 Cassiopeia. Looks like a W. #sprecher:mae #stimmung:laechelt
 You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. #sprecher:mae #stimmung:laechelt
@@ -235,12 +242,14 @@ The same patch of sky. Months later, five hundred miles further on. #sprecher:er
     Yeah. Exactly. #sprecher:sam #stimmung:laechelt
 }
 {abschiedGesehen:
-    {sternennachtGesehen: They're still where they always were. He said that once, on another dock. #sprecher:erzaehler}
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): man ist nicht mehr am Steg.
+    {sternennachtGesehen: They're still where they always were. He said that once, on a dock in Cedar Creek. #sprecher:erzaehler}
     -> stern
 }
 {sternennachtGesehen:
     They're still where they always were. I've noticed that once before. #sprecher:ambrose #stimmung:nachdenklich
-    On another dock. #sprecher:ambrose #stimmung:nachdenklich
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): man ist nicht mehr am Steg.
+    On a dock in Cedar Creek. #sprecher:ambrose #stimmung:nachdenklich
     I was offended back then because no star bears my name. Do you remember? #sprecher:ambrose #stimmung:laechelt
 - else:
     They're still where they always were. As a boy I wanted to become as famous as one of them. #sprecher:ambrose #stimmung:nachdenklich

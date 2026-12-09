@@ -517,7 +517,8 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 In autumn the maples on Birch Lane turn red again. At the edges first. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst #uhr:15+1
 You can still hear the waterfall. #sprecher:erzaehler
 On her porch, Mrs. Calloway loses to an eight-year-old every afternoon. In Room Twelve, Carla teaches the new kids to count. #sprecher:erzaehler #szenenbild:epilogVeranda
-In a basement in Silicon Bay, a woman teaches eight children beside a space heater. #sprecher:erzaehler #szenenbild:epilogKeller
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 66): Im Szenenbild sind vier Kinder zu sehen, nicht acht.
+In a basement in Silicon Bay, a woman teaches a few children beside a space heater. #sprecher:erzaehler #szenenbild:epilogKeller
 One of them used to hold two titles and now comes every day. #sprecher:erzaehler
 * [Go up to the attic]
 -
@@ -529,7 +530,8 @@ One of them used to hold two titles and now comes every day. #sprecher:erzaehler
 -> END
 
 === epilog_oben ===
-You carry the board upstairs and set it on the low table under the round window. No blanket over it. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 64): {held} blieb an der Treppenluke stehen, während er das Brett aufstellt und später abräumt; jetzt geht er an den Tisch.
+You carry the board upstairs and set it on the low table under the round window. No blanket over it. #sprecher:erzaehler #gehe:held>8,7
 {not (mentorzugFreiGespielt or ambroseImHalbfinaleGerufen): -> epilog_zettel}
 -> epilog_lily
 
@@ -540,20 +542,22 @@ One piece is standing differently than it was last night. Next to it lies a note
 * [Pocket the note]
 - -> epilog_lily
 
-// Anwesenheit (25.11.2026): Lily sprach hier, stand aber nicht im Bild. Jetzt steht sie oben an der
-// Treppe des Dachbodens (mapleFalls.lilyDachboden), bis der Epilog gesehen ist, und geht zum
-// Schaukelstuhl, wenn sie sich setzt. Gehweg (gehweg.karten.test.ts, 7.12.2026): Der Stuhl steht in
-// einer Nische zwischen Truhe und Karton, die keine Figur betreten kann; sie geht bis 10,7 neben ihn.
+// Anwesenheit (25.11.2026): Lily sprach hier, stand aber nicht im Bild. Jetzt kommt sie die Treppe
+// des Dachbodens herauf (mapleFalls.lilyDachboden, wartet unsichtbar an der Treppe bis zur ersten Zeile)
+// und geht an den Stuhl am Tisch gegenüber von {held} (10,6). Der Schaukelstuhl steht in einer Nische
+// zwischen Truhe und Karton, die keine Figur betreten kann (gehweg.karten.test.ts, 7.12.2026).
 === epilog_lily ===
-One afternoon in October, someone is standing on the stairs. You hear the ninth step. #sprecher:erzaehler #klang:stufe
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 63): Lily stand schon beim Hinauftragen auf dem Dachboden; jetzt wartet sie unsichtbar an der Treppe (orte.json auftritt.wartet) und kommt erst hier herauf.
+One afternoon in October, someone is standing on the stairs. You hear the ninth step. #sprecher:erzaehler #klang:stufe #gehe:lilyDachboden>4,8
 {ausgangCapitalArenaFinale == "sieg":Mom says you won.|Mom says you were at the championship.} My cousin says girls can't really play. Only the knight. #sprecher:lily #stimmung:laechelt
 * [“Your cousin talks a lot.”]
 - Will you teach me? For real? #sprecher:lily #stimmung:laechelt
 You clear away the final position, piece by piece, carefully, and lay them in the violin case. Then you set up all thirty-two. #sprecher:erzaehler
 The white king is heavy, weighted with lead underneath, and the cross on its crown is a little crooked. #sprecher:erzaehler
 * [“Sit down. You have White.”]
-- Lily climbs into the rocking chair. It creaks. #sprecher:erzaehler #gehe:lilyDachboden>10,7
-She looks at thirty-two things, none of which mean anything to her. #sprecher:erzaehler #gehe:held>lilyDachboden
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 65): Der Schaukelstuhl steht in einer Nische, Lily stand dahinter verdeckt hinter der Truhe; sie stellt sich jetzt an den Stuhl am Tisch (sitzen per Tag gibt es nicht).
+- Lily walks around the table and stands by the chair across from you. She's too excited to sit. #sprecher:erzaehler #gehe:lilyDachboden>10,6
+She looks at thirty-two things, none of which mean anything to her. #sprecher:erzaehler
 And now? #sprecher:lily #stimmung:nachdenklich
 Light falls through the round window. The dust hangs in the air like something that has decided not to fall. #sprecher:erzaehler
 * [“Don't look at everything. Ask a question.”]

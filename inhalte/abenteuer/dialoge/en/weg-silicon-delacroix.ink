@@ -64,7 +64,8 @@ VAR amplatz = true
 // plötzlich neben dir, ohne dass jemand sie erwähnt. Eingang der Karte, wenn noch nicht gesehen.
 === an_bord ===
 ~ anBordGesehen = true
-The ferry casts off. Mama stands at the railing and waves you over. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25): Mama ist Begleiterin und steht schon neben dem Helden.
+The ferry casts off. Mama stands beside you at the railing. #sprecher:erzaehler
 Two days on the water. I haven't had a holiday in years, and now I'm sailing to work. #sprecher:mutter #stimmung:laechelt
 -> END
 
@@ -260,7 +261,8 @@ Beside the ship a dolphin leaps, gray and gleaming, and is gone again. #sprecher
 {bugGesehen: -> END}
 ~ bugGesehen = true
 Mama spends a lot of time at the railing. The two of you play on Juno's travel board, which slides around with every wave – she wins more often. #sprecher:erzaehler
-Ambrose stands at the bow. He used to greet your mistakes with a sigh. #sprecher:erzaehler #musik:ambrose.verzerrt #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 26): der Held steht am Bugauslöser, Ambrose erscheint als Geist neben ihm.
+Ambrose stands beside you at the bow. He used to greet your mistakes with a sigh. #sprecher:erzaehler #musik:ambrose.verzerrt #geist:ambrose
 Now he says the move number. #sprecher:erzaehler
 Move fourteen. #sprecher:ambrose #stimmung:nachdenklich
 * [“What happened there?”]
@@ -269,7 +271,8 @@ Move fourteen. #sprecher:ambrose #stimmung:nachdenklich
 - The one the machine would have played. #sprecher:ambrose #stimmung:fern
 He talks about ZERO as if it sat at the board with you. #sprecher:erzaehler #pause
 // Spieltest Akt 3 (Bündel A): Die Fahrt dauert zwei Tage (Ruiz); die Uhr springt auf den dritten Morgen.
-On the third morning, the coast emerges up ahead from the haze as a brown line. #sprecher:erzaehler #uhr:morgen+2
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 27): vor dem Bug nur Wasser, keine Küste im Bild (Bildwunsch).
+On the third morning the wind smells of mud and grass. The coast can't be far now. #sprecher:erzaehler #uhr:morgen+2
 -> END
 
 === pumpenhaus ===

@@ -63,7 +63,8 @@ VAR tageszeit = "tag"
 
 === ankunft_zu_fuss ===
 {ankunftPortDelacroixGesehen:
-    Der Deichweg endet am Kai von Port Delacroix. An allen Häusern läuft der braune Strich entlang. #sprecher:erzaehler #schwenk:pd9StrichQ16
+    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): an den Fassaden ist kein Flutstrich gezeichnet (Bildwunsch); pd9StrichQ16 ist die Fahrbahnmarkierung. Die Türen am Kai sind fleckig.
+    Der Deichweg endet am Kai von Port Delacroix. Die Türen am Kai sind unten fleckig, wo das Wasser stand. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
@@ -72,20 +73,28 @@ Und Teer. Und etwas Süßes, das fault: die Magnolien. #sprecher:ambrose #stimmu
 Ich kenne diese Luft. #sprecher:ambrose #stimmung:fern
 * [„Du bist hier geboren.“]
 - Ich bin hier weggegangen. Das ist nicht dasselbe. #sprecher:ambrose #stimmung:bitter
-Schmale Häuser mit Balkonen aus geschmiedetem Eisen, Fensterläden in Grün und Blau, Palmen. Auf vielen Dächern liegen Planen. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
-An den Hauswänden läuft in Hüfthöhe ein brauner Strich entlang, von Haus zu Haus, schnurgerade. #sprecher:erzaehler #schwenk:pd9StrichQ16
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 28): keine Palme im Ausschnitt, Planen nur auf der Ruine.
+Schmale Häuser mit Balkonen aus geschmiedetem Eisen, Fensterläden in Grün und Blau. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): kein Flutstrich im Bild (Bildwunsch); die Haustür des rosa Hauses ist unten fleckig. Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
+Die Haustüren sind unten dunkel und fleckig, bei allen Häusern gleich hoch. #sprecher:erzaehler
 * [„Was ist das?“]
-- Da stand das Wasser. #sprecher:mutter #stimmung:nachdenklich #pause
-Am Kai ist eine Lücke. Mauern ohne Dach, durch die leeren Fenster sieht man den Himmel. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
-Über dem Eingang stecken nur noch zwei krumme Schrauben. Das Schild ist abgefallen; drinnen lehnt es an der Wand. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Mama spricht, die Kamera kommt zu ihr zurück.
+- Da stand das Wasser. #sprecher:mutter #stimmung:nachdenklich #pause #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): die Ruine hat ein eingebrochenes Dach mit Planen und vernagelte Fenster.
+Weiter vorn am Kai steht ein Haus mit eingebrochenem Dach, Planen darüber, die Fenster vernagelt. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): das Schild „MAISON DE MUSIQUE“ hängt im Bild über der Tür (Bildwunsch: Ruine ohne Schild, dann der alte Satz).
+Über dem Eingang hängt noch das alte Schild, verblasst und voller Salzflecken. #sprecher:erzaehler
 Das Musikhaus. Mein Vater hat die Orgel darin gestimmt. #sprecher:ambrose #stimmung:fern
 Ich habe unter der Empore gesessen und gewartet, bis er fertig war. #sprecher:ambrose #stimmung:fern
 * [Warten]
-- Er macht einen Schritt darauf zu. Dann noch einen. #sprecher:erzaehler
-Aus einem Zelt neben der Ruine kommt eine Trompete, erst langsam, dann plötzlich schnell, als könne sie sich nicht entscheiden. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
-Ich geh zum Notzelt, da brauchen sie Hände. Das Turnier ist in der Turnhalle. #sprecher:mutter #stimmung:ernst
-Sie geht hinüber zum Zelt. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 33): Ambrose ist Geist neben dem Helden und kann nicht gehen; Kamera zurück zu ihm.
+- Er steht ganz still und sieht hinüber. Lange. #sprecher:erzaehler #schwenk:held #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt (pd6Zelt) steht vor der Turnhalle, nicht neben der Ruine.
+Aus einem Zelt vor der Turnhalle kommt eine Trompete, erst langsam, dann plötzlich schnell, als könne sie sich nicht entscheiden. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30 und 35): Mama spricht im Bild; sie ist Begleiterin und kann nicht geführt gehen, deshalb verabschiedet sie sich zuerst und blendet dann aus.
+Ich geh zum Notzelt, da brauchen sie Hände. Das Turnier ist in der Turnhalle. #sprecher:mutter #stimmung:ernst #schwenk:held
 Wir sehen uns heute Abend. #sprecher:mutter #stimmung:ernst
+Sie geht los, hinüber zum Zelt. #sprecher:erzaehler #figur:mutter:aus #schwenk:held
 -> END
 
 === deich ===
@@ -108,7 +117,8 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-Am Morgen steht am Bahnhof der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 50): am Gleis steht kein Zug (Bildwunsch); man wartet auf ihn.
+Am Morgen wartest du am Bahnhof auf den Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]

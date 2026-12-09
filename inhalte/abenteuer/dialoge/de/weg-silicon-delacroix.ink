@@ -64,7 +64,8 @@ VAR amplatz = true
 // plötzlich neben dir, ohne dass jemand sie erwähnt. Eingang der Karte, wenn noch nicht gesehen.
 === an_bord ===
 ~ anBordGesehen = true
-Die Fähre legt ab. Mama steht an der Reling und winkt dich zu sich. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25): Mama ist Begleiterin und steht schon neben dem Helden.
+Die Fähre legt ab. Mama steht neben dir an der Reling. #sprecher:erzaehler
 Zwei Tage auf dem Wasser. Ich hab seit Jahren keinen Urlaub gehabt, und jetzt fahr ich zur Arbeit. #sprecher:mutter #stimmung:laechelt
 -> END
 
@@ -260,7 +261,8 @@ Neben dem Schiff springt ein Delfin, grau und glänzend, und ist wieder weg. #sp
 {bugGesehen: -> END}
 ~ bugGesehen = true
 Mama steht viel an der Reling. Ihr beide spielt auf Junos Reisebrett, das bei jedem Wellenschlag verrutscht – sie gewinnt öfter. #sprecher:erzaehler
-Ambrose steht am Bug. Früher bedachte er deine Fehler mit einem Seufzen. #sprecher:erzaehler #musik:ambrose.verzerrt #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 26): der Held steht am Bugauslöser, Ambrose erscheint als Geist neben ihm.
+Ambrose steht neben dir am Bug. Früher bedachte er deine Fehler mit einem Seufzen. #sprecher:erzaehler #musik:ambrose.verzerrt #geist:ambrose
 Jetzt sagt er die Zugnummer. #sprecher:erzaehler
 Zug vierzehn. #sprecher:ambrose #stimmung:nachdenklich
 * [„Was war da?“]
@@ -269,7 +271,8 @@ Zug vierzehn. #sprecher:ambrose #stimmung:nachdenklich
 - Den, den die Maschine gespielt hätte. #sprecher:ambrose #stimmung:fern
 Er spricht von ZERO, als säße es mit am Brett. #sprecher:erzaehler #pause
 // Spieltest Akt 3 (Bündel A): Die Fahrt dauert zwei Tage (Ruiz); die Uhr springt auf den dritten Morgen.
-Am dritten Morgen kommt vorn die Küste als brauner Strich aus dem Dunst. #sprecher:erzaehler #uhr:morgen+2
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 27): vor dem Bug nur Wasser, keine Küste im Bild (Bildwunsch).
+Am dritten Morgen riecht der Wind nach Schlamm und Gras. Die Küste kann nicht mehr weit sein. #sprecher:erzaehler #uhr:morgen+2
 -> END
 
 === pumpenhaus ===

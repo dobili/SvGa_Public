@@ -1,7 +1,7 @@
 {
   "karte": "crossroads.raststaette",
   "art": "innen",
-  "beschreibung": "Darlenes Raststätte in Crossroads, ein einziger flacher Gastraum wie das Haus außen (23 × 11, R065): helle Blechwände mit Fenstern zum Parkplatz, weiße Fliesen wie im Diner-Wagen außen. Hinter dem langen Holztresen an der Nordwand die offene Küche: Kühlschränke, drei Herde unter Hauben, Grill, Fritteuse und Spültisch. Auf dem Tresen Kaffeemaschine, Gläser und Flaschen, davor vier Hocker; Darlene dahinter, die Kasse am rechten Tresenende zum Gast hin. Rechts Darlenes Laden mit Postkartenständer und Regalen an der Wand, Pinnwand, Spielautomat und die Tür zum WC; davor der lange Varianten-Tisch mit drei kleinen Brettern in gleichen Abständen, je ein Hocker davor und dahinter. Rechts unten Novas Ecktisch. Unten die Glastür mit Fußmatte.",
+  "beschreibung": "Darlenes Raststätte in Crossroads, ein einziger flacher Gastraum wie das Haus außen (23 × 11, R065): helle Blechwände mit Fenstern zum Parkplatz, weiße Fliesen wie im Diner-Wagen außen. Hinter dem langen Holztresen an der Nordwand die offene Küche: Kühlschränke, drei Herde unter Hauben, Grill, Fritteuse und Spültisch. Auf dem Tresen Kaffeemaschine, Gläser und Flaschen, davor vier Hocker; Darlene dahinter, die Kasse am rechten Tresenende zum Gast hin. Rechts Darlenes Laden mit Postkartenständer und Regalen an der Wand, Pinnwand, Spielautomat und die Tür zum WC; davor der lange Varianten-Tisch mit drei kleinen Brettern in gleichen Abständen, je ein Hocker davor und dahinter. Rechts unten Novas Ecktisch mit ihrem Kakaobecher (Spieltest 9.12.2026). Unten die Glastür mit Fußmatte.",
   "wand": "hellgrau",
   "boden": "fliesenWeiss",
   "raster": [
@@ -261,6 +261,11 @@
       "moebel": "ld5StuhlDunkelR",
       "feld": [19, 8],
       "zu": "nova"
+    },
+    {
+      "moebel": "mf14Kaffeetasse",
+      "auf": "nova",
+      "versatz": [-4, -2]
     },
     {
       "moebel": "rv8GlastuerSued",

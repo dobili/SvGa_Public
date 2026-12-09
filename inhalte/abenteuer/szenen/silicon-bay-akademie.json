@@ -458,8 +458,8 @@
     },
     {
       "name": "lin",
-      "feld": [20, 16],
-      "sitzt": "oben"
+      "feld": [21, 16],
+      "blick": "oben"
     },
     {
       "name": "nova",

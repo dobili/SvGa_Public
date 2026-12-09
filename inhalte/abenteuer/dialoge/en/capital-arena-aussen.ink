@@ -79,15 +79,17 @@ In the morning you're standing in front of it. #sprecher:erzaehler #uhr:morgen #
 * [Look]
 - The arena is round and white, with a roof like a seashell. Above the entrance hangs the banner with eight faces. #sprecher:erzaehler #musik:arena #schwenk:ca7Arena
 Yours still has ketchup on the chin. #sprecher:erzaehler
-Buses are parked on the square. The gray one with the rust spots. #sprecher:erzaehler
-A minibus with “RIVERTON” spelled out in tape. #sprecher:erzaehler
-A turquoise truck with steam rising from it. A pickup with a toothpick hanging from the rearview mirror. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 15): Busse, Kleinbus, Lastwagen und Pick-up stehen auf der Karte, die Kamera blieb am Eingang; jetzt schwenkt sie zu jedem.
+Buses are parked on the square. The gray one with the rust spots, and next to it a pickup with a toothpick hanging from the rearview mirror. #sprecher:erzaehler #schwenk:cr12WerksbusRost
+A minibus with “RIVERTON” spelled out in tape. #sprecher:erzaehler #schwenk:ca12KleinbusRiverton
+A turquoise truck with steam rising from it. #sprecher:erzaehler #schwenk:sbFoodtruck
 They all came. #sprecher:mutter #stimmung:ueberrascht
 * [Look at the steps]
 - Coach Delgado is counting heads. Mrs. Okafor, very upright, next to Mr. Boateng in his best hat. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
-Slick, with three kids in tow. #sprecher:erzaehler #schwenk:slickTreppe
-Big Joe, as wide as two. Dr. Lin without her lab coat. #sprecher:erzaehler #schwenk:bigJoeTreppe
-Miss Odile, Remy, Lou. Mira next to Tomás, on tiptoe – Dot in hair curlers. #sprecher:erzaehler #schwenk:odileTreppe
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 17 bis 19): Slick ohne Kinder, Dot steht im Bild neben Slick, Lin trägt im Bild den Kittel; Mira und Tomás stehen neben Lou (Schwenk auf Lou zeigt alle fünf).
+Slick, and next to him Dot in hair curlers. #sprecher:erzaehler #schwenk:slickTreppe
+Big Joe, as wide as two, and Dr. Lin. #sprecher:erzaehler #schwenk:bigJoeTreppe
+Miss Odile, Remy, Lou. Mira next to Tomás, on tiptoe. #sprecher:erzaehler #schwenk:louTreppe
 Ward stands a little apart and studies everything as if it were a position. #sprecher:erzaehler #schwenk:wardTreppe
 Eight clubs. Eight pins on your jacket, and each one has a face. #sprecher:erzaehler #pause #schwenk:held
 This is going in the journal. I brought two. #sprecher:juno #stimmung:froh
@@ -109,9 +111,10 @@ The path leads back to the lighthouse and on to Ghost Town. #sprecher:erzaehler
 
 === arena_ankunft ===
 ~ arenaGesehen = true
-Inside it is cool and echoing. Stands in a circle, spotlights, tables in long rows. #sprecher:erzaehler #musik:aus
-Games nobody is playing run across the walls. #sprecher:erzaehler
-Sixteen points for Silver, twenty-two for Gold. You have … {ligapunkte()}. #sprecher:juno #stimmung:neutral
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Keine Tribünen im Kreis und keine Wandbildschirme am Eingang; Kamera zur Bühne mit Tribünen, Scheinwerfern und Bildschirmen, dann zurück.
+Inside it is cool and echoing. The stage up front, stands on both sides, spotlights, tables in long rows. #sprecher:erzaehler #musik:aus #schwenk:ca7Buehne
+Above the stands, screens show games nobody is playing. #sprecher:erzaehler
+Sixteen points for Silver, twenty-two for Gold. You have … {ligapunkte()}. #sprecher:juno #stimmung:neutral #schwenk:held
 {
 - ligapunkte() >= 22:
     Gold League. And I couldn't care less. #sprecher:juno #stimmung:froh
@@ -120,12 +123,13 @@ Sixteen points for Silver, twenty-two for Gold. You have … {ligapunkte()}. #sp
 - else:
     Bronze League. You're in, and I couldn't care less about anything else. #sprecher:juno #stimmung:froh
 }
-At the press table sits Dr. Lin with a folder. In the middle of the hall stands a girl in a sweater that's too big for her. #sprecher:erzaehler
-Nova turns around. She sees you from across the whole hall and nods – once. #sprecher:erzaehler #pause
-The tournament director holds a list above her head. Anyone playing checks in with her; the first round starts soon. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 und 23): Lin steht am Pressetisch (Szene), Nova sitzt an Tisch eins; Schwenk auf beide.
+At the press table stands Dr. Lin with a folder. #sprecher:erzaehler #schwenk:lin
+At table one sits a girl in a sweater that's too big for her. Nova turns around. She sees you from across the whole hall and nods – once. #sprecher:erzaehler #pause #schwenk:nova
+The tournament director holds a list above her head. Anyone playing checks in with her; the first round starts soon. #sprecher:erzaehler #schwenk:turnierleiterin
 ~ gibFund("teilnehmerausweis")
 * [Pin on your player badge]
-- Today there's calm at the board. And today people play honestly. #sprecher:ambrose #stimmung:froh
+- Today there's calm at the board. And today people play honestly. #sprecher:ambrose #stimmung:froh #schwenk:held
 It's been a long time since I could say that about a tournament. #sprecher:ambrose #stimmung:froh
 * [“Were you ever at one like this?”]
 - Three hundred people in a hall in New York. I thought it was enormous. #sprecher:ambrose #stimmung:laechelt

@@ -75,7 +75,8 @@ VAR raststaetteBetreten = false
 // Beim ersten Betreten (orte.json, Feld „eingang“), nicht erst beim Gespräch mit Darlene.
 === eingang ===
 ~ raststaetteBetreten = true
-Drinnen ist es laut und warm. An der Wand ein großes Brett aus Kork, darauf an Nägeln kleine Tafeln: Königsrennen, Atomschach, Falke und Bison, Der Drache. #sprecher:erzaehler #bild:korkwand
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 25): am Abend kaum Gäste im Bild.
+Drinnen ist es warm und riecht nach Kaffee. An der Wand ein großes Brett aus Kork, darauf an Nägeln kleine Tafeln: Königsrennen, Atomschach, Falke und Bison, Der Drache. #sprecher:erzaehler #bild:korkwand
 Hinter der Theke schenkt eine Frau Kaffee ein, ohne hinzusehen. #sprecher:erzaehler #bild:aus #schwenk:darlene
 -> END
 
@@ -129,7 +130,8 @@ Das Mädchen mit dem Tagebuch will erst ins Pinewood Camp. Danach nach Ghost Tow
 // Kapitel 53 (Roman): Nova ohne weiße Jacke, Ärmel über den Händen; alles tritt zurück, nur ihre
 // Stimme. Der Ohrstöpsel von der Glasbrücke wird zum Beweis.
 ~ novaBitteGehoert = true
-In der hintersten Ecke, an einem Tisch für zwei, sitzt Nova allein. Pullover, zu groß, die Ärmel über den Händen. #sprecher:erzaehler #musik:aus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 27): runder Tisch mit nur einem Stuhl; Kakao als Becher auf dem Tisch.
+In der Ecke, an einem kleinen runden Tisch, sitzt Nova allein. Pullover, zu groß, die Ärmel über den Händen. #sprecher:erzaehler #musik:aus
 Ein Kakao, den sie nicht angerührt hat. #sprecher:erzaehler
 Dr. Lin hat angerufen. Sie hat die Berichte gefunden. #sprecher:nova #stimmung:nachdenklich
 Alle. Sie hat gekündigt. #sprecher:nova #stimmung:nachdenklich

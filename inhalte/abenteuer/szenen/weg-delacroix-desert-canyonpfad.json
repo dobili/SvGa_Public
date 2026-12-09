@@ -268,6 +268,12 @@
       "id": "miraStein"
     },
     {
+      "moebel": "cc4Brett",
+      "auf": "miraStein",
+      "versatz": [0, -4],
+      "wenn": "nicht miraSteinGesehen"
+    },
+    {
       "moebel": "wdsGeroell",
       "feld": [29, 3],
       "massstab": 0.75,

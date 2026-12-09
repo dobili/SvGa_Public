@@ -306,10 +306,13 @@ def _gewaehlte_knoten(
             gewaehlt[name] = platz
         elif not platz and eigene and (alle or ankunft):
             gewaehlt[name] = (eigene, "datei", eigene)
-    # Direkte Umleitungen gehören dazu (ankunft_zu_fuss → ankunft), auf derselben Karte.
+    # Direkte Umleitungen gehören dazu (ankunft_zu_fuss → ankunft), auf derselben Karte. Ein Knoten,
+    # der nur nach dem Dateinamen eingeordnet war, folgt dem Eingang, der ihn aufruft (Spieltest
+    # 9.12.2026: capital-arena-aussen.halle_betreten → arena_ankunft spielt in der Halle).
     for name, platz in list(gewaehlt.items()):
         for ziel in knoten[name].ziele:
-            if ziel in knoten and ziel not in gewaehlt:
+            nur_datei = ziel in gewaehlt and gewaehlt[ziel][1] == "datei" and platz[1] != "datei"
+            if ziel in knoten and (ziel not in gewaehlt or nur_datei):
                 gewaehlt[ziel] = platz
     return gewaehlt
 

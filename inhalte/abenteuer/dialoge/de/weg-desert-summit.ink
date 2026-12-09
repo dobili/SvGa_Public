@@ -447,7 +447,8 @@ Geh durch. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen
 
 === testteam_gitter_durch ===
-Zoe gibt dir über dem Brett die Hand. #sprecher:erzaehler #gehe:testteamZoe>held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 39): Kein Brett, kein Tisch zwischen Zoe und dem Helden.
+Zoe gibt dir die Hand. #sprecher:erzaehler #gehe:testteamZoe>held
 Ehrlich gespielt. Das schreibe ich auf. #sprecher:zoe #stimmung:laechelt
 Mit der Hand. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen
@@ -455,7 +456,8 @@ Mit der Hand. #sprecher:zoe #stimmung:laechelt
 === testteam_gitter_offen ===
 ~ testteamGitterDurch = true
 ~ testteamStand = 3
-Der blaue Laster da oben. Da drin sind unsere Partien. #sprecher:benji #stimmung:nachdenklich
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 41): Der Auflieger oben ist grau-silbern.
+Der Laster da oben. Da drin sind unsere Partien. #sprecher:benji #stimmung:nachdenklich
 // Lesefassung 18.11.2026: Die Kündigung erfährt {held} erst von Nova an der Raststätte
 // (crossroads-raststaette.ink); hier nur, wohin die Protokolle gehen.
 In Silicon Bay gibt es eine, die zuhört. Dr. Lin. #sprecher:imani #stimmung:nachdenklich

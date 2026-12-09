@@ -58,6 +58,7 @@
       "feld": [14, 1],
       "an_wand": true
     },
+    { "moebel": "rq12PlakatHandgemalt", "feld": [12, 1], "an_wand": true, "versatz": [0, 4] },
     {
       "moebel": "pd6Fenster",
       "feld": [19, 1],

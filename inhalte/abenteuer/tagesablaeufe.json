@@ -5291,7 +5291,7 @@
           "von": 3,
           "bis": 6,
           "karte": "ironwood.aussen",
-          "feld": [66, 22],
+          "feld": [50, 25],
           "tut": "steht"
         },
         {
@@ -5299,7 +5299,7 @@
           "von": 6,
           "bis": 21,
           "karte": "ironwood.aussen",
-          "feld": [66, 22],
+          "feld": [50, 25],
           "tut": "steht"
         },
         {
@@ -5307,7 +5307,7 @@
           "von": 21,
           "bis": 0,
           "karte": "ironwood.aussen",
-          "feld": [66, 22],
+          "feld": [50, 25],
           "tut": "steht"
         },
         {

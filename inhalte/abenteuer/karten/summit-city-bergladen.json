@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 23,
+ "nextobjectid": 24,
  "layers": [
   {
    "id": 1,
@@ -702,6 +702,29 @@
     },
     {
      "id": 10,
+     "name": "rq12AufstellerSchild",
+     "type": "moebel",
+     "x": 53,
+     "y": 68,
+     "width": 10,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 88.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 11,
      "name": "sc27RegalSeile",
      "type": "moebel",
      "x": 64,
@@ -724,7 +747,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "sc27RegalSchuhe",
      "type": "moebel",
      "x": 112,
@@ -747,7 +770,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "ccWeltkarte",
      "type": "moebel",
      "x": 144,
@@ -770,7 +793,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "sc27RegalSchuhe",
      "type": "moebel",
      "x": 176,
@@ -808,7 +831,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "sc27Kartenstaender",
      "type": "moebel",
      "x": 192,
@@ -831,7 +854,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 96,
@@ -854,7 +877,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "sc9Wanderkarte",
      "type": "moebel",
      "x": 103,
@@ -882,7 +905,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "scRucksack",
      "type": "moebel",
      "x": 192,
@@ -905,7 +928,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 16,
@@ -928,7 +951,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "scRucksackRot",
      "type": "moebel",
      "x": 64,
@@ -951,7 +974,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "cc27Rucksack",
      "type": "moebel",
      "x": 64,
@@ -974,7 +997,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "ld5Seil",
      "type": "moebel",
      "x": 144,
@@ -997,7 +1020,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "sc12Gipfelkarten",
      "type": "moebel",
      "x": 16,

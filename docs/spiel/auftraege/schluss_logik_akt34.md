@@ -148,6 +148,13 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Bildwünsche für S3: Blechschild am Anleger, Dosenpokale über dem Bett, Statisten an den Pavillontischen, Kantine mit Menge und langen Tischen, Schild am Brückenwärterhaus, Ankünfte Abhang und Treidelpfad nicht vor Schwarz, Bus in Schnee und an der Küste, Tablet für Imani.
 - Offen: Juno verdeckt den Helden (Gefolge), Kantinenausgang hinter dem Gebäude, Elias in der Hale-Szene, Regen am Samstag, Mama setzt sich im Wohnzimmer (S1).
 
+## Runde 9.12.2026 (Basis beta 0.3.175)
+
+- Kantinenausgang Ironwood: feste Ankunft vor der Tür (Auslöser kantineTuer `ankunft` 66,18, Blick nach unten) in allen drei Fassungen.
+- Elias: steht nicht mehr mitten in der Kaufszene vor der Kantine, sondern auf dem Werkhof (50,25; herausforderer.json, Szenen, Tagesablauf).
+- Regen am Samstag: Die zweite Ankunft in Riverton erzählt den Regen („Es nieselt, wie fast immer hier“, bei Schnee „Es schneit“).
+- Bühne in der Capital-Arena-Halle: nicht gelöst. Tisch und Stühle füllen das ganze Deck (Spalten 13 bis 16), die Treppe liegt unter dem Tisch; im Kachelraster bleibt kein freies Feld zwischen Treppe und Stühlen. Versuche (Treppe auf eine volle Kachel verbreitert, Versatz der Bühne) ließen 10 Wege hängen. Vorschlag für S3: Tisch und Stühle so stellen, dass über der Treppe ein freies Deckfeld bleibt (etwa Tisch eine Kachel nach links, Stühle an die Enden), oder eine breitere Bühne. Bis dahin bleibt der Szenen-Override `kollision: false`.
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

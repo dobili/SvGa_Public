@@ -14616,6 +14616,16 @@
        "name": "durchgang",
        "type": "string",
        "value": "oben"
+      },
+      {
+       "name": "ankunft",
+       "type": "string",
+       "value": "66,18"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "unten"
       }
      ]
     },
@@ -14634,6 +14644,16 @@
        "name": "durchgang",
        "type": "string",
        "value": "oben"
+      },
+      {
+       "name": "ankunft",
+       "type": "string",
+       "value": "66,18"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "unten"
       }
      ]
     },
@@ -14740,8 +14760,8 @@
      "id": 24,
      "name": "botElias",
      "type": "figur",
-     "x": 1056,
-     "y": 352,
+     "x": 800,
+     "y": 400,
      "width": 16,
      "height": 16,
      "rotation": 0,

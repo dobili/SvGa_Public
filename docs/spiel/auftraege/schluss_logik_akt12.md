@@ -194,6 +194,16 @@ Erledigt:
   auf einem Klappstuhl zu sitzen; Tom ohne Klappbrett; {rivale} in Ironwood ohne Tablet. Kettering mit
   Zeitung, Victoria mit Tablet in Cedar Creek und im Clubraum sowie Mae und die Decke bleiben bis zur
   Meldung von S5 liegen (Dateien bei S5).
+- **Ansprechfeld vor Sitzbänken (Runde 9.12.2026):** Steht der Held beim Ansprechen auf einer
+  Sitzfläche, tritt er wie vom Feld einer Figur auf das nächste freie Feld daneben (heldplatz.ts,
+  sitzflaeche.ts mit Test). Neue Prüfung ansprechfeld.py: jede sitzende Figur hat ein begehbares
+  Nachbarfeld, das keine Sitzfläche und nicht belegt ist (Statisten ausgenommen, sie antworten mit
+  einer Sprechblase); 0 Befunde, Obergrenze 0.
+- **Wolff dreht sich doch (Ansprechprobe, 9.12.2026):** Die Probe auf mapleFalls.aussen zeigt die
+  Zuwendung `botHerrWolff=oben`: Er dreht sich zum Helden, der über ihm stand, also sieht man seinen
+  Rücken. Das Spielprotokoll las nur die Blickrichtung beim Aufstellen; jetzt schreibt es die
+  Zuwendung (zuwendungsschicht.ts ZUGEWANDT, protokollhaken.ts). Die Ansprechprobe meldet die
+  Zuwendung je Figur.
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 
@@ -208,8 +218,6 @@ Offen, mit Grund:
 | Held Gesicht an Gesicht mit Hector (041 bis 049) | Hector steht auf 6,3 hinter der Theke; das Feld davor ist Theke, also kommt man nur seitlich auf 7,3 an ihn heran. Empfehlung: Ansprechen über einen Tresen (Treffer zwei Felder weit, wenn das Feld davor Tresen ist), eigene Regel in ausloeserebene.ts mit Kollisionswissen; nicht in dieser Runde |
 | Held auf der Tischplatte im Diner (051) | Kein Ankunftsfeld (die Ankunft liegt in beiden Fassungen auf 5,11, freier Boden); er stand zum Ansprechen von Delgado in der Nische auf 13,4, also eine Kollisionslücke am Nischentisch, an S3 (Bauteile) |
 | Wasserfall vom Steg nicht zu sehen (029) | Das Schwenkziel `mf12WasserfallBand` liegt am oberen Kartenrand (30,1), das Bild ragt fast ganz hinaus; Kartenbild, an S3 |
-| Wolff spricht mit dem Rücken zum Helden (052) | Die Zuwendung (zuwendungsschicht.ts) dreht ihn eigentlich; das Protokoll zeigt „blickt unten“ bei Held darüber, also hat sie nicht gegriffen. Ursache ohne Nachstellen nicht sicher (Kandidaten: Tagesablauf-Standbildrahmen, Ansprechen durch die Figur); Ansprechprobe auf mapleFalls.aussen empfohlen |
-| Okafor und Juno auf einem Feld (085), Held überdeckt die Stammbank (128) | Begleiterin auf einem Spurfeld, auf das Okafor geht; Ansprechfeld vor Sitzbänken wie die Theken-Regel von S4; nicht in dieser Runde |
 | Offene Treppe neben der verschlossenen Treppenhaustür (Bibliothek) | Karte oder Bauteile (S3) |
 | Flussweg-Gegnerin ohne Aktion | Kein Auslöser in der Nähe, also nicht der Ansprechvorrang; Ursache noch nicht gefunden |
 

@@ -1850,14 +1850,18 @@
       "name": "kantineTuer",
       "feld": [66, 17],
       "eigenschaften": {
-        "durchgang": "oben"
+        "durchgang": "oben",
+        "ankunft": "66,18",
+        "blick": "unten"
       }
     },
     {
       "name": "kantineTuer",
       "feld": [67, 17],
       "eigenschaften": {
-        "durchgang": "oben"
+        "durchgang": "oben",
+        "ankunft": "66,18",
+        "blick": "unten"
       }
     },
     {
@@ -1898,7 +1902,7 @@
     }
   ],
   "figuren": [
-    { "name": "botElias", "feld": [66, 22] },
+    { "name": "botElias", "feld": [50, 25] },
     {
       "name": "gus",
       "feld": [58, 55]

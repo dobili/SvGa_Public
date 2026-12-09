@@ -56,6 +56,9 @@ GEPRUEFT: dict[str, str] = {
     "fehlt_auf_karte:fernrohr:cedar-creek-bibliothek.mae_erstes_treffen@cedarCreek.bibliothek": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): „Teleskop-Anstecker“ ist ein Anstecker am Pullover, kein Fernrohr"
     ),
+    "fehlt_auf_karte:schild:ansehen-tueren.tankstelle_lagertuer@desertSprings.tankstelle": (
+        "Das Schild „LAGER“ ist Teil des Türbilds (ds12TuerLager), direkt über der Tür am Auslöser"
+    ),
     "fehlt_im_bild:tafel:weg-maple-cedar.gatter_s1@wegMapleCedar.landstrasse": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Die Tafel steht am Ortsausgang von Maple Falls "
         "(anderer Ort); der Zettel verweist nur darauf"
@@ -124,5 +127,29 @@ GEPRUEFT: dict[str, str] = {
     ),
     "fehlt_auf_karte:leiter:weg-desert-summit.earl_k@wegDesertSummit.diner": (
         "Earl holt die Leiter in diesem Satz aus dem Lastwagen"
+    ),
+    # ---- Bilder-Helfer (9.12.2026; jeder Fall am Ink und an der Karte gelesen)
+    "fehlt_im_bild:schild:ironwood-aussen.kauf@ironwood.aussen": (
+        "#bild:schild_werkstor zeigt das neue Schild in dieser Zeile; auf der Karte hängt es "
+        "(sb5SchildPerfectMove) in der Fassung „vermietet“ an der Kantine"
+    ),
+    "fehlt_im_bild:schild:ironwood-museum.teague@ironwood.museum": (
+        "Das Schild hängt außen über dem Eingang (iw18BahnhofMuseum mit „MUSEUM“ über der Tür); "
+        "die Zeile läuft beim Eintreten, innen zeigt die Ansicht die Südwand nur als Streifen"
+    ),
+    "fehlt_auf_karte:schild:weg-riverton-ironwood.waerterhaus@wegRivertonIronwood.bruecke": (
+        "Das Schild ist ins Bild des Wärterhauses gemalt (waerterhaus_vernagelt.png, "
+        "werkzeuge/riverton_schilder_0812.py), rechts neben der vernagelten Tür"
+    ),
+    "fehlt_im_bild:schild:desert-springs-aussen.ankunft_zu_fuss@desertSprings.aussen": (
+        "„Das Schild sagt alles“ greift die vorige Zeile auf, die das Ortsschild mit #bild und "
+        "#schwenk:ds13Ortsschild zeigt"
+    ),
+    "fehlt_im_bild:schild:ironwood-aussen.eisenwarenfenster@ironwood.aussen": (
+        "Ein handgeschriebenes Schild im Schaufenster zwischen Schrauben und Laternen, Teil der "
+        "Ladenfassade und für ein eigenes Kartenobjekt zu klein"
+    ),
+    "fehlt_im_bild:tafel:weg-cedar-riverton.zugpartie_geloest@wegCedarRiverton.bahndamm": (
+        "Die Tafel hält eine Hand aus dem Führerhaus des vorbeifahrenden Güterzugs, kein Kartenobjekt"
     ),
 }

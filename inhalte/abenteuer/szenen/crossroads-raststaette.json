@@ -196,6 +196,7 @@
       "id": "vtR",
       "bauteil_ok": true
     },
+    { "moebel": "rq12AufstellerSchild", "auf": "vtR", "versatz": [0, -4] },
     {
       "moebel": "cr12Glasdrache",
       "feld": [0, 0],

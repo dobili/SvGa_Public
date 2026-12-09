@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 18,
+ "nextobjectid": 19,
  "layers": [
   {
    "id": 1,
@@ -665,6 +665,29 @@
     },
     {
      "id": 15,
+     "name": "rq12AufstellerSchild",
+     "type": "moebel",
+     "x": 84,
+     "y": 100,
+     "width": 10,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 109
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 16,
      "name": "pdWerkzeugregal",
      "type": "moebel",
      "x": 16,
@@ -687,7 +710,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "rv5Leiter",
      "type": "moebel",
      "x": 128,
@@ -710,7 +733,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "pdEimer",
      "type": "moebel",
      "x": 128,

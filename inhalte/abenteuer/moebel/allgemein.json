@@ -1,5 +1,41 @@
 {
   "moebel": {
+    "rq12Hinweisschild": {
+      "quelle": "spiel/eigene/hinweisschild.png",
+      "breite": 12,
+      "hoehe": 9,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "hängt an Zaun, Gatter oder Tür, nur Bild",
+      "beschreibung": "Weißes Blechschild mit rotem Rand und angedeuteten Zeilen (Hinweise wie „Betreten verboten“, „Privatweg“, „Lager“) (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; textgegenstand)"
+    },
+    "rq12AufstellerSchild": {
+      "quelle": "spiel/eigene/aufsteller.png",
+      "breite": 10,
+      "hoehe": 9,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "steht auf Theke oder Tisch",
+      "beschreibung": "Kleiner Kartonaufsteller mit Schrift für Theke, Kasse oder Tisch (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; textgegenstand)"
+    },
+    "rq12PlakatHandgemalt": {
+      "quelle": "spiel/eigene/plakat_handgemalt.png",
+      "breite": 16,
+      "hoehe": 20,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand, nur Bild",
+      "beschreibung": "Handgemaltes Plakat mit Pinselzeilen und Springer (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; textgegenstand)"
+    },
     "rq12BlechdoseBlatt": {
       "quelle": "spiel/eigene/blechdose_blatt.png",
       "breite": 10,

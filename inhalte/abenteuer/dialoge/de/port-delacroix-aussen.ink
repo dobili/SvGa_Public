@@ -361,7 +361,7 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 === bauzaun ===
 {
 - musikhausOffen:
-    Der Bauzaun ist weg. Am Musikhaus hängt ein neues Schild, und drinnen spielt jemand. #sprecher:erzaehler
+    Der Bauzaun ist weg. Am Musikhaus hängt ein neues Schild, und drinnen spielt jemand. #sprecher:erzaehler #schwenk:44,35
 - angesehenBauzaun:
     {tageszeit == "nacht":Hinter dem Bauzaun ist es still. Morgen wird weitergehämmert.|Hinter dem Bauzaun hämmert jemand. Das Musikhaus wird wieder.} #sprecher:erzaehler
 - else:

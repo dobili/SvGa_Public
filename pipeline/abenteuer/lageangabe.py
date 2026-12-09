@@ -257,6 +257,10 @@ def _pruefe_zeile(zeile, stelle: str, eigene: set[str], ort: dict, umgebung: Umg
     for pruefung, (muster, _) in PRUEFUNGEN.items():
         for treffer in muster.finditer(text):
             for figur in subjekt(_satzteil(text, treffer.start()), _namen(ort, umgebung.texte), eigene):
+                # Die Zeile setzt die Figur selbst hin (`#stelle:wer>x,y>sitzt`, stellschicht.ts).
+                setzt = rf"#stelle:{re.escape(figur)}>[^\s#]*>sitzt"
+                if pruefung == "sitzt" and re.search(setzt, zeile.text):
+                    continue
                 lagen = []
                 for platz in plaetze(figur, karten, umgebung.szenen, umgebung.ablauf):
                     szene = next(s for s in umgebung.szenen[platz.karte] if s["_datei"] == platz.szene)

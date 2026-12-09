@@ -1561,17 +1561,17 @@
      "id": 8,
      "name": "lin",
      "type": "figur",
-     "x": 336,
-     "y": 256,
+     "x": 320,
+     "y": 208,
      "width": 16,
      "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
-       "name": "blick",
+       "name": "sitzt",
        "type": "string",
-       "value": "oben"
+       "value": "unten"
       }
      ]
     },

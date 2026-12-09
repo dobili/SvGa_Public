@@ -2898,16 +2898,16 @@
           "von": 6,
           "bis": 10,
           "karte": "siliconBay.akademie",
-          "feld": [21, 16],
-          "tut": "steht"
+          "feld": [20, 13],
+          "tut": "sitzt"
         },
         {
           "art": "arbeit",
           "von": 10,
           "bis": 18,
           "karte": "siliconBay.akademie",
-          "feld": [21, 16],
-          "tut": "steht"
+          "feld": [20, 13],
+          "tut": "sitzt"
         },
         {
           "art": "freizeit",

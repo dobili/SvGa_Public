@@ -40,9 +40,6 @@ ANKOMMEN = re.compile(
 
 # Angesehen und passend: „datei:knoten:Anfang der Zeile“ → Grund.
 GEPRUEFT: dict[str, str] = {
-    "desert-springs-antiquariat:okoro_kiste:Er verschwindet die Kellertreppe hinunter": (
-        "Mr. Okoro holt die Kiste im Gespräch herauf; der Held bleibt am Schalter (Spieltest Akt 3)."
-    ),
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
     "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Holztreppe": "Sie geht im Gespräch (#gehe).",
@@ -60,7 +57,6 @@ GEPRUEFT: dict[str, str] = {
         "Theos Postkarte (Nachspiel, Abenteuer 7) beschreibt den Weg zum Kellerclub, kein Weg im Gespräch."
     ),
     "maple-falls-dachboden:epilog_lily:An einem Nachmittag im Oktober": "Epilog, eigene Szene.",
-    "maple-falls-dachboden:epilog_lily:- Lily klettert auf den Schaukelstuhl": "Lily im Raum.",
     # Anwesenheit (28.11.2026): Mama auf den Stufen spielt beim Betreten der Außenkarte (Eingang).
     "port-delacroix-turnhalle:vorwurf_ende:Du gehst hinaus in den Regen": "Der Weg hinaus; danach "
     "wechselt die Karte (reise, Eingang der Außenkarte mit vorwurf_stufen).",

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 42,
+ "nextobjectid": 43,
  "layers": [
   {
    "id": 1,
@@ -1422,7 +1422,7 @@
      "id": 38,
      "name": "scThermometer",
      "type": "moebel",
-     "x": 64,
+     "x": 48,
      "y": 22,
      "width": 16,
      "height": 16,
@@ -1443,6 +1443,29 @@
     },
     {
      "id": 39,
+     "name": "cc4Fenster",
+     "type": "moebel",
+     "x": 64,
+     "y": 16,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 40,
      "name": "mf2StuhlR",
      "type": "moebel",
      "x": 64,
@@ -1465,7 +1488,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "sc12HakenLeer",
      "type": "moebel",
      "x": 224,
@@ -1488,7 +1511,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "sc12Teekanne",
      "type": "moebel",
      "x": 224,

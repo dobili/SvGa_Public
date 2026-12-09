@@ -7,6 +7,16 @@ Figur nach Regel 1 am Platz). Neue Funde erst beheben (Fassung mit ``amplatz``, 
 """
 
 GEPRUEFT: dict[str, str] = {
+    "schwenk:turnierleiterin:capital-arena-aussen.arena_ankunft": (
+        "Die Ankunft in der Halle liegt am Morgen nach der Hotelnacht (#uhr:morgen in ankunft_zu_fuss); "
+        "die Turnierleiterin ist laut Tagesablauf von 6 bis 18 Uhr in der Halle (Spieltest 9.12.2026, "
+        "streng-0175-akt4 Nr. 23)."
+    ),
+    "schwenk:kade:capital-arena-halle.vorrunde_geschafft": (
+        "Die Vorrunde endet nach der Mittagspause (#uhr:mittag) und vor dem Halbfinale (#uhr:15); "
+        "Kade sitzt laut Tagesablauf von 6 bis 18 Uhr an seinem Tisch in der Halle (Spieltest "
+        "9.12.2026, streng-0175-akt4 Nr. 33)."
+    ),
     "schwenk:harlan:riverton-pavillon.slick_clubkampf": (
         "Der Schwenk gilt harlanPavillon, dem Zuschauer am Geländer (eigene Figur mit Bedingung, ohne "
         "Tagesablauf), nicht Harlan in der Bahnhofshalle."

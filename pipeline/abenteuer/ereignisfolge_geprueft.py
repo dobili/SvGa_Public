@@ -13,6 +13,11 @@ _AUFTRITT = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    # Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): {rivale} an der Talstation.
+    "unter_den_fuessen_figur:ankunftSummitGesehen:summit-city-aussen.ankunft_summit@summitCity.aussen": (
+        "victorAnkunft geht im Gespräch mit #gehe in den Übergang seilbahnTal und blendet dort aus, bevor "
+        "die Bedingung nach dem Gespräch umschlägt"
+    ),
     "unter_den_fuessen_figur:teamAngekommen:cedar-creek-aussen.team_kommt@cedarCreek.aussen": (
         "Figur kommt oder geht sichtbar: Die App lässt Figuren, deren Bedingung nach dem "
         "Gespräch umschlägt, durch den nächsten Übergang herein- oder hinausgehen "

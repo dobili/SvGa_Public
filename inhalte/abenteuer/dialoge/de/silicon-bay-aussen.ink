@@ -71,21 +71,26 @@ VAR amplatz = true
 VAR tageszeit = ""
 === ankunft_zu_fuss ===
 {ankunftSiliconBayGesehen:
-    Die Glasbrücke endet am Campus von Silicon Bay. Kein Baum, kein Vogel, nur Glas. #sprecher:erzaehler #schwenk:sb5AkademieBau
+    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6 und 10): der Akademiebau ist grauer Beton mit Fenstern, am Platz steht ein Baum.
+    Der Weg von der Glasbrücke endet am Campus von Silicon Bay. Kaum ein Baum, kein Vogel, alles glatt und hell. #sprecher:erzaehler #schwenk:sb5AkademieBau
     -> END
 }
 ~ ankunftSiliconBayGesehen = true
 In Silicon Bay ist es nicht kalt. Es liegt kein Schnee. #sprecher:erzaehler
-Die Häuser sind aus Glas. In ihnen spiegeln sich die anderen Häuser, man sieht nicht, wo eines aufhört. #sprecher:erzaehler #schwenk:sb5AkademieBau
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6): der Akademiebau ist grauer Beton mit Fenstern in Reihen, keine Glasfassade (Bildwunsch).
+Die Häuser sind grau und glatt, Fenster an Fenster in langen Reihen. Man sieht nicht, wo eines aufhört. #sprecher:erzaehler #schwenk:sb5AkademieBau
 Es ist still. Still wie ein Raum, in dem ein Gerät läuft, das man erst bemerkt, wenn es ausgeht. #sprecher:erzaehler
 Auf den Bänken sitzt jeder für sich, auf vielen Bildschirmen kleine Schachbretter. Niemand spielt gegen jemanden. #sprecher:erzaehler #schwenk:mf9BankRechts
 * [Weitergehen]
-- Etwas Weißes, Kniehohes summt auf dich zu und fährt vorbei, ohne langsamer zu werden. #sprecher:erzaehler #klang:lieferroboter #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 8): der Lieferroboter ist klein und türkis und fährt über den Platz, nicht auf den Helden zu.
+- Etwas Kleines, Türkisfarbenes summt über den Platz, ohne langsamer zu werden. #sprecher:erzaehler #klang:lieferroboter #schwenk:held
 Ein Lieferroboter. Der bringt Essen. #sprecher:juno #stimmung:ueberrascht
 * [„Wem?“]
 - Jemandem, der nicht rausgehen will. #sprecher:juno #stimmung:nachdenklich
-Ambrose dreht sich einmal um sich selbst. In zwanzig Scheiben Glas ist er nicht zu sehen. #sprecher:erzaehler
-Kein Baum. Keine Taube. #sprecher:ambrose #stimmung:ueberrascht
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): am Ankunftsfeld keine Glasscheiben im Bild, aber die Infosäule mit glattem Bildschirm.
+Ambrose dreht sich einmal um sich selbst. Im glatten Bildschirm der Infosäule spiegelt sich der Platz, nur er nicht. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 10): unten rechts im Bild steht ein Rasenstück mit Baum.
+Kaum ein Baum. Keine Taube. #sprecher:ambrose #stimmung:ueberrascht
 Nicht einmal eine Ratte. #sprecher:ambrose #stimmung:ueberrascht
 Ich habe in Hafenstädten gelebt. Ich weiß, wie eine Stadt ohne Ratten aussieht: gar nicht. #sprecher:ambrose #stimmung:laechelt
 Wo wohnen hier die Tiere? #sprecher:ambrose #stimmung:laechelt
@@ -101,7 +106,8 @@ Ich war nicht sicher, ob das dasselbe ist. #sprecher:victor #stimmung:nachdenkli
 
 // Victor zählt auf, weil Zahlen das Einzige sind, worüber er ohne Mühe redet (Kapitel 31).
 === ankunft_rundgang ===
-{rv_Er} führt euch über den Campus. Vierzig Stockwerke, die Akademie im zweiten, die Serverhalle unter der Erde. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11): niemand geht, Victor zeigt nur (die englische Fassung sagte schon „shows you around“).
+{rv_Er} zeigt über den Campus. Vierzig Stockwerke, die Akademie im zweiten, die Serverhalle unter der Erde. #sprecher:erzaehler
 Gekühlt mit Meerwasser. #sprecher:victor #stimmung:stolz
 {rv_Er} gibt nicht an. Zahlen sind das Einzige, worüber {rv_er} ohne Mühe reden kann. #sprecher:erzaehler
 Wohnst du hier? #sprecher:juno #stimmung:ueberrascht
@@ -263,7 +269,8 @@ Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero
 Ein weißes, flackerndes Licht läuft über die Decke. #sprecher:erzaehler
 Das Tablet steht aufgeklappt in seiner Tastaturhülle auf dem Schreibtisch. ZERO spielt darauf gegen sich selbst, zwölf Sekunden, dann die nächste. #sprecher:erzaehler
 In der Ecke: „Partie 1847“. #sprecher:erzaehler
-Du hast es nicht eingeschaltet. Ambrose sitzt davor, auf der Kante des Stuhls. #sprecher:erzaehler #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): im Szenenbild Hotelzimmer ist der Stuhl leer (Bildwunsch: Ambrose durchscheinend auf dem Stuhl).
+Du hast es nicht eingeschaltet. Auf dem Stuhl davor sitzt Ambrose, so blass im Flackern, dass du den Stuhl durch ihn hindurch siehst. #sprecher:erzaehler #geist:ambrose
 Das Licht geht durch ihn hindurch. #sprecher:erzaehler
 * [„Wie hast du das angemacht?“]
 - Ich weiß es nicht. Ich habe es mir gewünscht. #sprecher:ambrose #stimmung:gebannt
@@ -312,7 +319,8 @@ Du machst die Augen zu und siehst es trotzdem. #sprecher:erzaehler
 // Kapitel 34, Schluss: Juno fährt zurück und merkt, dass der Held nichts mehr erzählt.
 === hotel_morgen ===
 ~ junoHeimGesehen = true
-Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke, sie hat die Mütze auf. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 23): die Glasbrücke liegt auf ihrer eigenen Karte; am Ostrand des Campus (70,31) beginnt nur der Weg dorthin. Mütze zu klein für das Bild.
+Am Morgen fährt Juno zurück. Ihr steht am Rand des Campus, wo der Weg zur Glasbrücke beginnt. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
 Pass auf ihn auf. #sprecher:juno #stimmung:nachdenklich
 * [„Du hörst ihn doch gar nicht.“]
 - Nein. Aber ich höre dich. #sprecher:juno #stimmung:nachdenklich
@@ -321,7 +329,8 @@ Seit gestern erzählst du nichts. #sprecher:juno #stimmung:bitter
 Sie schlägt das Tagebuch auf, hält den Stift darüber und klappt es wieder zu. #sprecher:erzaehler
 Du klingst komisch, wenn du nichts erzählst. #sprecher:juno #stimmung:bitter
 * [Ihr nachsehen]
-- Sie geht über das Glas, klein und rot in dem ganzen Weiß, dreht sich in der Mitte um und winkt mit beiden Armen. #sprecher:erzaehler #figur:juno:aus
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Juno ist Begleiterin und kann nicht geführt gehen; sie blendet am Platz aus, die Brücke ist auf der Nachbarkarte.
+- Sie geht los, klein und rot in dem ganzen Weiß, hinüber zur Brücke. Du siehst ihr nach, bis sie weg ist. #sprecher:erzaehler #figur:juno:aus #schwenk:held
 Du stehst da mit einem Brett im Rucksack, einem Reisebrett in der Jackentasche und einem Tablet unter dem Arm. #sprecher:erzaehler
 Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 -> END

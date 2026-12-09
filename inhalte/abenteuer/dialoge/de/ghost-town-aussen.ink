@@ -53,15 +53,18 @@ VAR steinZeile = ""
 // Kapitel 56 (Roman): Die Farben gehen fort (T22); Ghost Town ohne Musik (S71). Ambrose erkennt
 // den Laden und das Zimmer darüber.
 ~ ankunftGhostTownGesehen = true
-Mit jedem Kilometer wird alles blasser. Das Rot der Erde, das Grün der Büsche, das Blau am Himmel. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38 (006-023)): Ankunft war um 22 Uhr bei Nacht, der Text und das Zwischenbild am Grab erzählen den Tag; die Uhr springt auf den Tag.
+Mit jedem Kilometer wird alles blasser. Das Rot der Erde, das Grün der Büsche, das Blau am Himmel. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
 Guck mal. Es sieht aus wie ein altes Foto. #sprecher:juno #stimmung:ueberrascht
 Die Stadt kommt ohne Schild. Häuser aus Brettern, die das Wetter silbern gemacht hat. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
-Ein Saloon mit einem Balkon, der an einer Seite herunterhängt. #sprecher:erzaehler #schwenk:gt7SaloonFassade
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Der Balkon im Bild ist gerade (Bildwunsch abgesacktes Balkonende notiert).
+Ein Saloon mit einem morschen Balkon. #sprecher:erzaehler #schwenk:gt7SaloonFassade
 Es ist niemand da. Seit hundert Jahren. #sprecher:erzaehler
 Der Wind schiebt einen Busch über die Straße. #sprecher:erzaehler
 {abschiedGesehen: -> END}
 Hier. #sprecher:ambrose #stimmung:fern
-Er steht mitten auf der Straße und dreht sich langsam um sich selbst. #sprecher:erzaehler #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 41 (006-023)): Ambrose war in dieser Zeile nicht im Bild.
+Er steht mitten auf der Straße und dreht sich langsam um sich selbst. #sprecher:erzaehler #schwenk:held #geist:ambrose
 Der Laden. Das war der Laden. #sprecher:ambrose #stimmung:nachdenklich
 Darüber war ein Zimmer. Es hatte eine Tapete mit Rosen. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe die Rosen gezählt, als ich nicht schlafen konnte. #sprecher:ambrose #stimmung:still
@@ -74,7 +77,8 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
 === weg_capital ===
 {
 - fernpartieGespielt and not ambroseSagtEsGesehen:
-    Der Bus fährt erst am Morgen. Du wartest auf den Stufen des Saloons. #sprecher:erzaehler
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {held} stand am Ortsausgang, nicht auf den Stufen; er geht ans Ende des Gehsteigs, wo Ambrose wartet.
+    Der Bus fährt erst am Morgen. Du gehst noch einmal bis ans Ende des Gehsteigs. #sprecher:erzaehler #gehe:held>46,20
     -> nacht_ambrose
 - fernpartieGespielt:
     Am nächsten Morgen hält ein Bus am Ortsrand: „Große Seen, Capital Arena“. {rivale} steigt mit dir ein. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
@@ -136,7 +140,8 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
     // die 37 Felder vom Saloon zum Grab geschafft hatte; jetzt eilt er auch hier.
     Mr. Pruitt eilt mit seinem Metalldetektor zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
 }
-Ganz hinten, wo der Zaun aufhört und die Wüste anfängt, liegt ein niedriger Stein ohne Namen. Eingeritzt: acht mal acht Vierecke. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 43 (006-023)): Der Stein liegt im Bild im Friedhof am hinteren Zaun, der Zaun läuft weiter.
+Ganz hinten am Zaun, dahinter fängt die Wüste an, liegt ein niedriger Stein ohne Namen. Eingeritzt: acht mal acht Vierecke. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held
 Mr. Pruitt nimmt den Hut ab. #sprecher:erzaehler #bild:aus
 Im Kirchenbuch steht eine Zeile dazu. Ich kann sie auswendig. #sprecher:pruitt #stimmung:nachdenklich
 „Ein Reisender aus dem Süden, Februar 1866. Fieber. Führte ein Schachbrett mit sich und bat, es seiner Schwester zu senden.“ #sprecher:pruitt #stimmung:nachdenklich
@@ -154,8 +159,9 @@ Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 - Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>grab
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
-Ein Überlandbus hält am Ende der Hauptstraße, wo seit hundert Jahren nichts gehalten hat. #sprecher:erzaehler #klang:bus
-{rivalin:Ein Mädchen|Ein Junge} steigt aus, im zu großen Pullover, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
+Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst nie einer hält. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle
+{rivalin:Ein Mädchen|Ein Junge} steigt aus, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
 {rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. {rv_Er} geht in den Saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei
@@ -180,7 +186,8 @@ Ein Überlandbus hält am Ende der Hauptstraße, wo seit hundert Jahren nichts g
 ~ ambroseSagtEsGesehen = true
 // Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
 // und Mr. Pruitt sind im Saloon.
-Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt auf den Stufen eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (Begleiter lassen sich per #gehe nicht schicken; Logikfall notiert).
+Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 Glitzer ist für alles, was man nicht vergessen will. Das ist die Regel. #sprecher:juno #stimmung:froh
 Ich hab sie gemacht. #sprecher:juno #stimmung:froh
 Draußen liegt Mondlicht auf den Brettern. Die Stadt kommt dir nicht mehr leer vor. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei

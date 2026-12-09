@@ -56,7 +56,8 @@ Same goes for hiking. More water than trail. #sprecher:holloway #stimmung:lacht
 = holloway_gefaellt
 * [“Do you like it?”]
 - I don't know yet. I'm no longer used to not knowing something right away. #sprecher:ambrose #stimmung:nachdenklich
-He looks up at the bird. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1, 5): Ambrose ist im Canyon noch unsichtbar, und der einzige Vogel ist ein Geier im Sand.
+His voice sounds as if he were looking over at the vulture. #sprecher:erzaehler
 It's pleasant. #sprecher:ambrose #stimmung:still
 ->->
 
@@ -95,13 +96,16 @@ Behind you lies the lonely platform where the desert train stops. If you want, y
 // Gutachten M1.7: Ambrose spricht hier wieder (Bibel, Szene 71), ohne Bedingung.
 ~ ambroseSprichtWieder = true
 The walls are red and striped, layer upon layer, as if someone had sliced time open. #sprecher:erzaehler #musik:aus #geraeusch:canyon
-A lizard doesn't move. High above, a bird circles without moving its wings. #sprecher:erzaehler
-Ambrose is still pale, but he's there. #sprecher:erzaehler #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 5): Kein kreisender Vogel auf der Karte, aber ein Geier am Boden.
+A lizard doesn't move. A little farther on, a vulture stands in the sand as if it had all the time in the world. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1): Vor der Versöhnung zeigt die App Ambrose nicht (Tiefpunkt); der Text sagt jetzt, dass man ihn kaum sieht.
+Ambrose is still so pale you can hardly see him. But he's there. #sprecher:erzaehler #geist:ambrose
 I was never in a desert. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.gitarre
 It's as quiet as a club. As a good one. #sprecher:ambrose #stimmung:laechelt
 One where you can hear someone thinking. #sprecher:ambrose #stimmung:laechelt
 -> holloway.holloway_gefaellt ->
-Around the next bend, in the middle of the dry creek bed, lies a stone, flat as a table. On it sits a girl, two braids, scrapes on both knees. #sprecher:erzaehler #musik:aus
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 2, 4): Der Held steht schon bei Mira, und sie steht vor dem Stein, nicht darauf.
+At the edge of the dry creek bed lies a stone, flat as a table. In front of it stands a girl, two braids, scrapes on both knees. #sprecher:erzaehler #musik:aus
 She's playing against nobody. She moves for White, turns the board around, moves for Black. #sprecher:erzaehler
 Serious as a surgeon. #sprecher:erzaehler
 She holds the white queen in the air for one breath. Then she sets it down right among the black pieces. #sprecher:erzaehler #bild:mira_damenopfer
@@ -135,7 +139,8 @@ In the canyon, the echo answers. At the board, it doesn't. #sprecher:mira #stimm
 That's why I like the board. #sprecher:mira #stimmung:nachdenklich
 I'm Mira. Come to the garage by the motel tomorrow. #sprecher:mira #stimmung:laechelt
 If you're good, we'll play. If not, we'll play anyway, but shorter. #sprecher:mira #stimmung:laechelt
-She jumps off the stone and runs off barefoot across the hot sand, the board under her arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>nebenbei
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6): Mira saß nie auf dem Stein.
+She tucks the board under her arm and runs off barefoot across the hot sand. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Versöhnung
@@ -143,7 +148,8 @@ She jumps off the stone and runs off barefoot across the hot sand, the board und
 === versoehnung ===
 {
 - versoehnungGesehen:
-    Beneath the rock arch, the wind whistles through the old railroad bridge. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 12): Die Brücke liegt 41 Felder westlich vom Bogen, nicht darunter.
+    The wind whistles through the rock arch. Farther down the canyon stands the old railroad bridge. #sprecher:erzaehler
     -> END
 - not miraSteinGesehen:
     The rock arch casts a short shadow. It's still early in the day. #sprecher:erzaehler
@@ -158,12 +164,14 @@ She jumps off the stone and runs off barefoot across the hot sand, the board und
 // „Ich bin nicht angekommen“ Stille. Ambroses Erzählung von 1866 im Sepia-Rahmen (#erinnerung).
 ~ versoehnungGesehen = true
 ~ ambroseSprichtWieder = true
-Where the canyon opens up stands an arch of rock. A gate without a wall, as tall as a house. #sprecher:erzaehler #licht:abend #musik:aus #uhr:abend
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 7): Der Bogen lag über dem Ausschnitt; Schwenk hin und zurück.
+Where the canyon opens up stands an arch of rock. A gate without a wall, as tall as a house. #sprecher:erzaehler #licht:abend #musik:aus #uhr:abend #schwenk:dd6Felsbogen
 The light comes in low and colors everything: the rock, the sand, your hands. Copper, then gold. #sprecher:erzaehler
-If not here, then nowhere. You set the violin case on a stone and take out the board. #sprecher:erzaehler
-* [“Sit down.”]
-- He looks at you. Then he sits down across from you, on the rock. #sprecher:erzaehler
-For the second time since his death. The wind blows through the arch. #sprecher:erzaehler #pause:4
+If not here, then nowhere. You set the violin case on a stone and take out the board. #sprecher:erzaehler #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): Ambrose kann nicht sitzen (kein Sitzen per #stelle); er steht am flachen Stein, jetzt auch sichtbar.
+* [“Come here.”]
+- He looks at you. Then he steps up to the flat stone across from you and rests his hands on it. #sprecher:erzaehler #geist:ambrose
+The wind blows through the arch. #sprecher:erzaehler #pause:4
 I watched a machine. Eighteen hundred games in one night. #sprecher:ambrose #stimmung:still
 I watched because it never doubts. Because it has certainty before you even lift your hand. #sprecher:ambrose #stimmung:nachdenklich
 You say nothing. #sprecher:erzaehler #pause
@@ -223,7 +231,8 @@ I never arrived. That's why I'm still waiting. #sprecher:ambrose #stimmung:traur
 === versoehnung_lektion ===
 // Lektion: das Thema hell, fast heiter (ambrose.heiter). Ambrose ist ab hier wieder voll sichtbar.
 Come. #sprecher:ambrose #stimmung:laechelt #musik:ambrose.heiter
-He stands up. He is no longer pale. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 10): Ambrose stand schon; er tritt vom Stein zurück.
+He steps back from the stone. He is no longer pale. #sprecher:erzaehler
 I taught you to count because you needed it. What I can really do, I never showed you. #sprecher:ambrose #stimmung:nachdenklich
 I was afraid you would do it as badly as I did. Now you can count. #sprecher:ambrose #stimmung:nachdenklich
 Now I'll show you. #sprecher:ambrose #stimmung:nachdenklich
@@ -240,11 +249,13 @@ You practice until the light is gone. #sprecher:erzaehler
 Tomorrow to the garage by the motel, Mira said. If you're good, you'll play. #sprecher:erzaehler
 In the violin case lies a card you haven't touched since Port Delacroix. #sprecher:erzaehler
 {nietenCanyonGefunden:
-    As you climb down, in the last gray light, you both stop at the bridge beneath the rock arch. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11, 12): Der Held steigt nicht ab, und die Brücke liegt nicht unter dem Bogen.
+    As you set off, in the last gray light, you both see the bridge farther down. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
     H. on every rivet, and on the pier the plate: 1879. #sprecher:erzaehler
     -> fund_nieten.nieten_ambrose
 }
-As you climb down, in the last gray light, you see something you hadn't noticed before. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11): Der Held steigt nicht ab.
+As you set off, in the last gray light, you see something you hadn't noticed before. #sprecher:erzaehler
 -> fund_nieten
 
 // ---------------------------------------------------------------- Funde
@@ -265,7 +276,7 @@ Between two stones lies a lizard skin, thin as paper and completely whole. #spre
 -> END
 
 === fund_nieten ===
-// Kapitel 42, Schluss: die Brücke von 1879 unter dem Felsbogen, Hales Motiv auf dem Horn. Läuft am
+// Kapitel 42, Schluss: die Brücke von 1879 unterhalb des Felsbogens, Hales Motiv auf dem Horn. Läuft am
 // Ende der Lektion von selbst (Gutachten M1.8); wer sie früher antippt, bekommt nur das Bild.
 {nietenCanyonGefunden and not versoehnungGesehen:
     The bridge's rivets gleam, row upon row. On the pier, the plate: 1879. #sprecher:erzaehler
@@ -282,7 +293,8 @@ Between two stones lies a lizard skin, thin as paper and completely whole. #spre
 }
 {nietenCanyonGefunden: -> nieten_ambrose}
 ~ nietenCanyonGefunden = true
-Beneath the rock arch a bridge spans the gorge where it is narrowest. Black iron, nothing but triangles. #sprecher:erzaehler #schwenk:dd6Bruecke1879
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 12): Die Brücke liegt nicht unter dem Bogen und überspannt einen Einschnitt, keine Schlucht.
+A bridge crosses a cut in the rock. Black iron, nothing but triangles. #sprecher:erzaehler #schwenk:dd6Bruecke1879
 On every rivet, small and neat: J. H. #sprecher:erzaehler #bild:platte_1879
 On the pier, cast into a plate: 1879. #sprecher:erzaehler
 ~ gibFund("nietenCanyonbruecke")
@@ -299,10 +311,11 @@ Ambrose says nothing. But you can feel him looking. #sprecher:erzaehler #bild:au
 = nieten_ambrose
 ~ nietenAmbroseGesehen = true
 * [“Thirteen years later.”]
-- He lived. For a long time. #sprecher:ambrose #stimmung:laechelt #musik:hale.horn #bild:aus
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 13): Nach dem Schwenk zur Brücke kam die Kamera nicht zurück; Ambrose sprach außer Bild.
+- He lived. For a long time. #sprecher:ambrose #stimmung:laechelt #musik:hale.horn #bild:aus #schwenk:held
 He kept on building, all the way out here, to the end of everything. #sprecher:ambrose #stimmung:laechelt
 He looks across at the bridge, as if his hand already lay on the iron. #sprecher:erzaehler
-Good. #sprecher:ambrose #stimmung:still #schwenk:held
+Good. #sprecher:ambrose #stimmung:still
 -> END
 
 // >>> Runde 6 (mittel-4)

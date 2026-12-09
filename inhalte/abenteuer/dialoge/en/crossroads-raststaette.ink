@@ -75,7 +75,8 @@ VAR raststaetteBetreten = false
 // Beim ersten Betreten (orte.json, Feld „eingang“), nicht erst beim Gespräch mit Darlene.
 === eingang ===
 ~ raststaetteBetreten = true
-Inside it's loud and warm. On the wall hangs a big corkboard with little signs on nails: Racing Kings, Atomic Chess, Hawk and Bison, The Dragon. #sprecher:erzaehler #bild:korkwand
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 25): am Abend kaum Gäste im Bild.
+Inside it's warm and smells of coffee. On the wall hangs a big corkboard with little signs on nails: Racing Kings, Atomic Chess, Hawk and Bison, The Dragon. #sprecher:erzaehler #bild:korkwand
 Behind the counter a woman pours coffee without looking. #sprecher:erzaehler #bild:aus #schwenk:darlene
 -> END
 
@@ -129,7 +130,8 @@ The girl with the journal wants to see Pinewood Camp first. After that, Ghost To
 // Kapitel 53 (Roman): Nova ohne weiße Jacke, Ärmel über den Händen; alles tritt zurück, nur ihre
 // Stimme. Der Ohrstöpsel von der Glasbrücke wird zum Beweis.
 ~ novaBitteGehoert = true
-In the farthest corner, at a table for two, Nova sits alone. Sweater, too big, sleeves over her hands. #sprecher:erzaehler #musik:aus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 27): runder Tisch mit nur einem Stuhl; Kakao als Becher auf dem Tisch.
+In the corner, at a small round table, Nova sits alone. Sweater, too big, sleeves over her hands. #sprecher:erzaehler #musik:aus
 A hot chocolate she hasn't touched. #sprecher:erzaehler
 Dr. Lin called. She found the reports. #sprecher:nova #stimmung:nachdenklich
 All of them. She quit. #sprecher:nova #stimmung:nachdenklich

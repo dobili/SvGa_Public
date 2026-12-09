@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 167,
+ "nextobjectid": 168,
  "layers": [
   {
    "id": 1,
@@ -10610,6 +10610,34 @@
     },
     {
      "id": 143,
+     "name": "wsrAutoLinks1",
+     "type": "moebel",
+     "x": 16,
+     "y": 320,
+     "width": 64,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "endeAkt3Gesehen"
+      }
+     ]
+    },
+    {
+     "id": 144,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 116,
@@ -10647,7 +10675,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 145,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 156,
@@ -10670,7 +10698,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 146,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 216,
@@ -10693,7 +10721,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 147,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 164,
@@ -10716,7 +10744,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 148,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 260,
@@ -10739,7 +10767,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 149,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 606,
@@ -10762,7 +10790,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 150,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 612,
@@ -10785,7 +10813,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 151,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 658,
@@ -10808,7 +10836,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 152,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 792,
@@ -10831,7 +10859,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 153,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 751,
@@ -10854,7 +10882,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 154,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 811,
@@ -10877,7 +10905,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 155,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 761,
@@ -10900,7 +10928,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 156,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 845,
@@ -10923,7 +10951,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 157,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 88,
@@ -10946,7 +10974,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 158,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 152,
@@ -10969,7 +10997,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 159,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 216,
@@ -10992,7 +11020,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 160,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 124,
@@ -11015,7 +11043,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 161,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 254,
@@ -11038,7 +11066,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 162,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 788,
@@ -11061,7 +11089,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 163,
      "name": "wdsPoolKakteen",
      "type": "moebel",
      "x": 112,
@@ -11084,7 +11112,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 164,
      "name": "sd6Liegestuhl",
      "type": "moebel",
      "x": 144,
@@ -11107,7 +11135,7 @@
      ]
     },
     {
-     "id": 164,
+     "id": 165,
      "name": "sb8Beistelltisch",
      "type": "moebel",
      "x": 176,
@@ -11130,7 +11158,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 166,
      "name": "ds12Fernschachbrief",
      "type": "moebel",
      "x": 187,
@@ -11153,7 +11181,7 @@
      ]
     },
     {
-     "id": 166,
+     "id": 167,
      "name": "ccSchachbrettKlein",
      "type": "moebel",
      "x": 551,

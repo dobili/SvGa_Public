@@ -56,10 +56,16 @@ VAR spruchkarteErklaert = false
 }
 // Kapitel 43 (Roman): Desert Springs ist eine Straße. Musik sparsam, Windspiel.
 ~ ankunftDesertSpringsGesehen = true
-Desert Springs is one street. A gas station, a diner whose neon sign is missing three letters. #sprecher:erzaehler #musik:desertSprings #geraeusch:wueste #schwenk:ds6TankstelleGross
-A motel with twelve doors in twelve colors. Someone has planted cacti in the empty swimming pool. #sprecher:erzaehler #schwenk:wds6Motelzeile
-A sign at the town limits: “Desert Springs. Population: 211. Chess players: 211.” #sprecher:erzaehler #bild:ortsschild_211 #schwenk:ds13Ortsschild
-Ambrose says nothing. The sign says it all. #sprecher:erzaehler #bild:aus #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 16): Der Schwenk zeigte nur die Tankstelle; das Diner (ohne fehlende Buchstaben) bekommt einen eigenen Schwenk.
+Desert Springs is one street. A gas station. #sprecher:erzaehler #musik:desertSprings #geraeusch:wueste #schwenk:ds6TankstelleGross
+A diner with a red-and-white awning, above it in red letters: DINER. #sprecher:erzaehler #schwenk:mf4Diner
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 15): Das Motel hat vier bunte Türen; das Becken liegt nicht im Ausschnitt der Motelzeile.
+A motel with colorful doors, each one a different color. #sprecher:erzaehler #schwenk:wds6Motelzeile
+Someone has planted cacti in the empty swimming pool. #sprecher:erzaehler #schwenk:wdsPoolKakteen
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Das Zwischenbild ortsschild_211 zeigt ein leeres Schild im Mittagslicht; das Kartenschild trägt die Aufschrift.
+A sign at the town limits: “Desert Springs. Population: 211. Chess players: 211.” #sprecher:erzaehler #schwenk:ds13Ortsschild
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 17): Ambrose war in der ganzen Ankunft nicht im Bild.
+Ambrose says nothing. The sign says it all. #sprecher:erzaehler #schwenk:held #geist:ambrose
 // Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
 // Mira hat „morgen“ gesagt, also erst schlafen, dann ist der nächste Tag.
 {versoehnungGesehen:
@@ -181,7 +187,8 @@ A draw! Filling up isn't enough, you've got to drive off too – again? #spreche
 // Kapitel 46 (Roman): Nacht am Beckenrand, Sternschnuppen (#teilchen), eigenes Stück motel.nacht;
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
-At night you sit at the edge of the pool, feet among the cacti. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,34
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): Der Held stand mitten im Becken und kann nicht sitzen; jetzt steht er am Rand.
+At night you stand at the edge of the pool, the cacti below you. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32
 Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
 Seven! I counted again. #sprecher:juno #stimmung:froh
 Leaf, book, octagon, gear, glass, lyre, cactus. The cactus gets glitter. #sprecher:juno #stimmung:froh
@@ -221,7 +228,8 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
-Two days later, in the morning, Mom steps off the train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #gehe:mamaZug>held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
+Two days later, Mom arrives on the morning train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #licht:tag #gehe:mamaZug>held
 It's gotten thicker. #sprecher:erzaehler
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
@@ -283,6 +291,6 @@ A carriage without horses. In my day you took the stagecoach, and it didn't alwa
 ~ highwayAufbruchGesehen = true
 Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
-The road shimmers. After an hour a diner appears, a neon sign over the door: “ING'S DINER”. #sprecher:erzaehler #uhr:10
-The K is missing. Mom stops for gas. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
+The road shimmers, hour after hour of nothing but sand. At the next diner, Mom says, we'll stop for gas. #sprecher:erzaehler #uhr:10
 -> END

@@ -1729,9 +1729,10 @@
           "art": "arbeit",
           "von": 0,
           "bis": 0,
-          "karte": "desertSprings.aussen",
-          "feld": [17, 30],
-          "tut": "steht"
+          "karte": "desertSprings.garage",
+          "feld": [10, 4],
+          "tut": "steht",
+          "blick": "rechts"
         }
       ],
       "questorte": ["desertSprings.garage"],
@@ -2897,16 +2898,16 @@
           "von": 6,
           "bis": 10,
           "karte": "siliconBay.akademie",
-          "feld": [20, 16],
-          "tut": "sitzt"
+          "feld": [21, 16],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 10,
           "bis": 18,
           "karte": "siliconBay.akademie",
-          "feld": [20, 16],
-          "tut": "sitzt"
+          "feld": [21, 16],
+          "tut": "steht"
         },
         {
           "art": "freizeit",
@@ -3351,7 +3352,7 @@
           "von": 17,
           "bis": 21,
           "karte": "portDelacroix.turnhalle",
-          "feld": [14, 7],
+          "feld": [18, 5],
           "tut": "sitzt"
         },
         {
@@ -3359,7 +3360,7 @@
           "von": 21,
           "bis": 0,
           "karte": "portDelacroix.turnhalle",
-          "feld": [14, 7],
+          "feld": [18, 5],
           "tut": "sitzt"
         },
         {
@@ -3372,7 +3373,7 @@
           "von": 3,
           "bis": 6,
           "karte": "portDelacroix.turnhalle",
-          "feld": [14, 7],
+          "feld": [18, 5],
           "tut": "sitzt"
         }
       ],

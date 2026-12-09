@@ -229,7 +229,11 @@
           "name": "figur.lily.name",
           "sprite": "figuren/lily.png",
           "dialog": "maple-falls-dachboden.epilog_lily",
-          "wenn": "epilogHinauf und nicht epilogGesehen"
+          "wenn": "epilogHinauf und nicht epilogGesehen",
+          "auftritt": {
+            "wartet": "nicht epilogGesehen",
+            "von": "treppe"
+          }
         },
         {
           "kennung": "mapleFalls.hector",
@@ -5712,6 +5716,13 @@
           "dialog": "summit-city-bergstation.victor",
           "wenn": "endeAkt3Gesehen und nicht grabGesehen",
           "gegner": "summitCity.victor"
+        },
+        {
+          "kennung": "summitCity.victorAnkunft",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "summit-city-aussen.victor_ankunft",
+          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
         },
         {
           "kennung": "summitCity.botDoktorFalk",

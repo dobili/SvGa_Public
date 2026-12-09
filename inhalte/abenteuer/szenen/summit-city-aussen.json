@@ -1333,6 +1333,11 @@
       "name": "solFest",
       "feld": [39, 32],
       "sitzt": "rechts"
+    },
+    {
+      "name": "victorAnkunft",
+      "feld": [52, 23],
+      "blick": "oben"
     }
   ],
   "belebung": [

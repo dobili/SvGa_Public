@@ -665,6 +665,13 @@
       "feld": [5, 19]
     },
     {
+      "moebel": "wsrAutoLinks1",
+      "feld": [1, 20],
+      "bauteil_ok": true,
+      "id": "dotsAuto",
+      "wenn": "endeAkt3Gesehen"
+    },
+    {
       "moebel": "bqParkbank",
       "feld": [7, 30],
       "versatz": [4, 0],

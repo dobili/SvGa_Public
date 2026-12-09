@@ -7,7 +7,7 @@
 // Variante Drache: spiel/varianten/maerchenfiguren.ts, ein Drache je Seite, eingesetzt wie im
 // S-Chess; Partie gegen die Bergführerin Sol, Begegnung summitCity.drachenfest).
 // Einstiege wie in orte.json: ankunft_zu_fuss, sol, sol_fest, weg_desert, weg_hochebene, seilbahn,
-// drachenfest, weg_crossroads.
+// drachenfest, weg_crossroads, victor_ankunft.
 // Ab dem Festabend (ward_bleib) sitzt Sol als solFest am Drachentisch neben dem Brunnen statt auf
 // dem Gipfelfelsen, bis du beim Fest warst und danach mit Ward sprichst (drachenfestVorbei setzt
 // summit-city-huette.ink; Sichtprüfung 28.11.2026: „Am Nachbartisch sitzt Sol“ stand 26 Felder vom
@@ -72,23 +72,34 @@ VAR spruchkarteErklaert = false
 
 === ankunft_summit ===
 ~ ankunftSummitGesehen = true
-Summit City liegt so hoch, dass man die Wolken von oben sieht. Holzhäuser, eine Seilbahn, die leise surrt. #sprecher:erzaehler #schwenk:sc7Talstation
-Es ist Juli, und auf den Gipfeln liegt Schnee. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Keine Wolken, keine Gipfel, kein Schnee im Bild der Talstation.
+Summit City liegt hoch oben in den Bergen. Holzhäuser, eine Seilbahn, die leise surrt. #sprecher:erzaehler #schwenk:sc7Talstation
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Kein Schnee im Bild.
+Es ist Juli, und trotzdem ist die Luft kühl. #sprecher:erzaehler
 Zwischen den Häusern pfeift etwas, schrill und kurz. #sprecher:erzaehler #klang:murmeltier
 Murmeltiere. Die warnen sich. #sprecher:mutter #stimmung:laechelt
 * [„Wovor?“]
 - Vor uns. #sprecher:mutter #stimmung:lacht
-An der Seilbahnstation glänzt ein Plakat: „Landesmeisterschaft der Jugend. Präsentiert von Perfect Move.“ Acht Gesichter. #sprecher:erzaehler #schwenk:sc12PlakatGesichter
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 44): Das Plakat steht an der Ortseinfahrt, nicht an der Seilbahn.
+An der Ortseinfahrt glänzt ein Plakat: „Landesmeisterschaft der Jugend. Präsentiert von Perfect Move.“ Acht Gesichter. #sprecher:erzaehler #schwenk:sc12PlakatGesichter
 Das zweite ist Nova. Das vierte {rivale}. #sprecher:erzaehler
 Das achte bist du. #sprecher:erzaehler
 Das ist von meinem Foto! Da hast du Ketchup am Kinn! #sprecher:juno #stimmung:froh
-* [Zum Hotel sehen]
-- Vor dem Hotel steht {rivale}, in Weiß. Ein Mann im grauen Anzug beugt sich zu {rv_ihm} und sagt {rv_ihm} etwas ins Ohr. #sprecher:erzaehler
-{rivale} nickt. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): Kein Hotel und kein Bote auf der Karte; Victor (victorAnkunft) steht jetzt an der Talstation und fährt hinauf.
+* [Zur Seilbahn sehen]
+- An der Talstation steht {rivale}, in Weiß, das Telefon am Ohr. {rv_Er} hört zu und sagt kein Wort. #sprecher:erzaehler #schwenk:victorAnkunft
+{rivale} nickt, steckt das Telefon weg und geht zur Gondel. #sprecher:erzaehler #gehe:victorAnkunft>seilbahnTal
 * [„Der Trainer, der kein Mensch ist.“]
-- Der dort ist ein Mensch. Aber ich glaube, er ist nur der Bote. #sprecher:ambrose #stimmung:nachdenklich
-Die Hütte der Großmeisterin liegt eine Stunde über der Stadt. Mama bleibt unten. #sprecher:erzaehler #schwenk:held
+- Am anderen Ende war ein Mensch. Aber ich glaube, er ist nur der Bote. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
+Die Hütte der Großmeisterin liegt eine Stunde über der Stadt. Mama bleibt unten. #sprecher:erzaehler
 Sie hat mich in neunzehn Zügen geschlagen. Ich will ihr nicht gleich am ersten Tag begegnen. #sprecher:mutter #stimmung:nachdenklich
+-> END
+
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): {rivale} steht bei der Ankunft an der Talstation
+// (Figur victorAnkunft, orte.json) und fährt im Gespräch mit der Seilbahn hinauf. Ansprechen kann man
+// {rv_ihn} nur, wenn man vorher dort ist; dann telefoniert {rv_er}.
+=== victor_ankunft ===
+{rivale} telefoniert und dreht dir den Rücken zu. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Sol auf dem Gipfelfelsen (Szene 89)
@@ -319,7 +330,8 @@ Rote Felstürme, und darüber kreisen Falken. #sprecher:erzaehler
     -> END
 }
 ~ abschiedSummitGesehen = true
-Am Ortsausgang schultert Mama den Rucksack. Juno ist schon ein Stück voraus. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Juno steht direkt neben dem Helden (Begleiter gehen keine #gehe).
+Am Ortsausgang schultert Mama den Rucksack. Juno tritt schon von einem Bein aufs andere. #sprecher:erzaehler
 Die Seite für die achte Nadel ist voll. Jetzt fehlt nur noch die Meisterschaft. #sprecher:juno #stimmung:froh
 Bis zur Capital Arena sind es noch ein paar Tage. Über die Geysire, dann nach Crossroads. #sprecher:mutter #stimmung:nachdenklich
 Hinter Summit City wird die Straße flacher. Weit vorn dampft der Boden. #sprecher:erzaehler

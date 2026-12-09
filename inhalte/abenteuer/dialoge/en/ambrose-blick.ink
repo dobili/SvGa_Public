@@ -487,7 +487,8 @@ Down there a river of wagons flows. Eight rows, and nobody greets anybody. #spre
 === blick_siliconBay_aussen_lieferroboter ===
 {ambroseFehlt(): -> END}
 A town of glass. You can see in everywhere, and still I don't know what the people are doing. #sprecher:ambrose #stimmung:ueberrascht
-And over there a box rolls across the square by itself. It gets out of everyone's way except mine. #sprecher:ambrose #stimmung:nachdenklich
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 21): nachts ist kein Lieferroboter im Ausschnitt; er erzählt davon, statt hinzuzeigen.
+Boxes roll across this square by themselves; I've seen them. They get out of everyone's way except mine. #sprecher:ambrose #stimmung:nachdenklich
 * [That's a delivery robot. #gedanke]
     An errand boy without legs and without tips. The poor fellow. #sprecher:ambrose #stimmung:laechelt
 * [You like the old hotel, don't you? #gedanke]
@@ -767,7 +768,8 @@ The best games were always played in the back, where nobody was watching. #sprec
 === blick_wegDesertSummit_bergstrasse_kehren ===
 {ambroseFehlt(): -> END}
 The road winds upward like a knight in no hurry. #sprecher:ambrose #stimmung:laechelt
-Cacti below, pines above. We're changing seasons on foot. #sprecher:ambrose #stimmung:friedlich
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 42): Am Blickpunkt weder Kakteen noch Kiefern: Felsstufe und Erde.
+Sand below, earth already up here. We're changing seasons on foot. #sprecher:ambrose #stimmung:friedlich
 * [I'm running out of breath. #gedanke]
     Breathe for me too. Then at least one of us has earned it. #sprecher:ambrose #stimmung:lacht
 * [It's getting cooler. #gedanke]
@@ -912,9 +914,11 @@ But that wheel there, as tall as a church steeple, with people on it? That's new
 
 === blick_wegCrossroadsPinewood_huetten_huette ===
 {ambroseFehlt(): -> END}
-Firs, ferns, a creek, a cabin with a chimney. That's how the land looked before we all got so industrious. #sprecher:ambrose #stimmung:friedlich
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 28): die Hütte am Blickpunkt hat keinen Kamin, kein Bach im Ausschnitt.
+Firs, ferns, a cabin with firewood against the wall. That's how the land looked before we all got so industrious. #sprecher:ambrose #stimmung:friedlich
 * [You could get lost here. #gedanke]
-    Stick to the creek. Water always knows where it wants to go. It has that over us. #sprecher:ambrose #stimmung:laechelt
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 28): kein Bach im Ausschnitt.
+    Stick to the trail. A trail always knows where it wants to go. It has that over us. #sprecher:ambrose #stimmung:laechelt
 * [I think better in the woods. #gedanke]
     So do I. A tree doesn't interrupt your variation. #sprecher:ambrose #stimmung:lacht
 * [Who lives in a cabin like that? #gedanke]

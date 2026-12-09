@@ -63,7 +63,8 @@ VAR tageszeit = "tag"
 
 === ankunft_zu_fuss ===
 {ankunftPortDelacroixGesehen:
-    The levee path ends at the quay of Port Delacroix. The brown line runs along every house. #sprecher:erzaehler #schwenk:pd9StrichQ16
+    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): an den Fassaden ist kein Flutstrich gezeichnet (Bildwunsch); pd9StrichQ16 ist die Fahrbahnmarkierung. Die Türen am Kai sind fleckig.
+    The levee path ends at the quay of Port Delacroix. The doors on the quay are stained at the bottom, where the water stood. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
@@ -72,20 +73,28 @@ And tar. And something sweet that's rotting: the magnolias. #sprecher:ambrose #s
 I know this air. #sprecher:ambrose #stimmung:fern
 * [“You were born here.”]
 - I left here. That's not the same thing. #sprecher:ambrose #stimmung:bitter
-Narrow houses with wrought-iron balconies, shutters in green and blue, palm trees. Tarps cover many of the roofs. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
-Along the walls of the houses, at hip height, runs a brown line, from house to house, dead straight. #sprecher:erzaehler #schwenk:pd9StrichQ16
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 28): keine Palme im Ausschnitt, Planen nur auf der Ruine.
+Narrow houses with wrought-iron balconies, shutters in green and blue. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): kein Flutstrich im Bild (Bildwunsch); die Haustür des rosa Hauses ist unten fleckig. Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
+The front doors are dark and stained at the bottom, at the same height on every house. #sprecher:erzaehler
 * [“What's that?”]
-- That's where the water stood. #sprecher:mutter #stimmung:nachdenklich #pause
-There's a gap on the quay. Walls without a roof; through the empty windows you can see the sky. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
-Above the entrance only two bent screws are left. The sign has fallen off; inside, it leans against the wall. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Mama spricht, die Kamera kommt zu ihr zurück.
+- That's where the water stood. #sprecher:mutter #stimmung:nachdenklich #pause #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): die Ruine hat ein eingebrochenes Dach mit Planen und vernagelte Fenster.
+Further along the quay stands a house with a caved-in roof, tarps over it, the windows boarded up. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): das Schild „MAISON DE MUSIQUE“ hängt im Bild über der Tür (Bildwunsch: Ruine ohne Schild, dann der alte Satz).
+Above the entrance the old sign still hangs, faded and covered in salt stains. #sprecher:erzaehler
 The music house. My father tuned the organ in there. #sprecher:ambrose #stimmung:fern
 I used to sit under the gallery and wait until he was finished. #sprecher:ambrose #stimmung:fern
 * [Wait]
-- He takes a step toward it. Then another. #sprecher:erzaehler
-From a tent next to the ruin comes a trumpet, slow at first, then suddenly fast, as if it can't make up its mind. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
-I'm going to the relief tent, they need hands there. The tournament is in the gym. #sprecher:mutter #stimmung:ernst
-She walks over to the tent. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 33): Ambrose ist Geist neben dem Helden und kann nicht gehen; Kamera zurück zu ihm.
+- He stands quite still and looks across. For a long time. #sprecher:erzaehler #schwenk:held #geist:ambrose
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt (pd6Zelt) steht vor der Turnhalle, nicht neben der Ruine.
+From a tent in front of the gym comes a trumpet, slow at first, then suddenly fast, as if it can't make up its mind. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30 und 35): Mama spricht im Bild; sie ist Begleiterin und kann nicht geführt gehen, deshalb verabschiedet sie sich zuerst und blendet dann aus.
+I'm going to the relief tent, they need hands there. The tournament is in the gym. #sprecher:mutter #stimmung:ernst #schwenk:held
 See you tonight. #sprecher:mutter #stimmung:ernst
+She sets off, over toward the tent. #sprecher:erzaehler #figur:mutter:aus #schwenk:held
 -> END
 
 === deich ===
@@ -108,7 +117,8 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 50): am Gleis steht kein Zug (Bildwunsch); man wartet auf ihn.
+In the morning you wait at the station for the desert train heading west. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
 Go, {held}. In six months you've come further than I did in twenty-five years. #sprecher:mutter #stimmung:laechelt
 I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 * [Hug Mom]

@@ -53,15 +53,18 @@ VAR steinZeile = ""
 // Kapitel 56 (Roman): Die Farben gehen fort (T22); Ghost Town ohne Musik (S71). Ambrose erkennt
 // den Laden und das Zimmer darüber.
 ~ ankunftGhostTownGesehen = true
-With every mile everything grows paler. The red of the earth, the green of the bushes, the blue of the sky. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38 (006-023)): Ankunft war um 22 Uhr bei Nacht, der Text und das Zwischenbild am Grab erzählen den Tag; die Uhr springt auf den Tag.
+With every mile everything grows paler. The red of the earth, the green of the bushes, the blue of the sky. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
 Look. It looks like an old photo. #sprecher:juno #stimmung:ueberrascht
 The town arrives without a sign. Houses of planks the weather has turned silver. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
-A saloon with a balcony sagging down on one side. #sprecher:erzaehler #schwenk:gt7SaloonFassade
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Der Balkon im Bild ist gerade (Bildwunsch abgesacktes Balkonende notiert).
+A saloon with a rotting balcony. #sprecher:erzaehler #schwenk:gt7SaloonFassade
 Nobody is here. Not for a hundred years. #sprecher:erzaehler
 The wind pushes a tumbleweed across the street. #sprecher:erzaehler
 {abschiedGesehen: -> END}
 Here. #sprecher:ambrose #stimmung:fern
-He stands in the middle of the street and slowly turns in a circle. #sprecher:erzaehler #schwenk:held
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 41 (006-023)): Ambrose war in dieser Zeile nicht im Bild.
+He stands in the middle of the street and slowly turns in a circle. #sprecher:erzaehler #schwenk:held #geist:ambrose
 The store. That was the store. #sprecher:ambrose #stimmung:nachdenklich
 Above it there was a room. It had wallpaper with roses. #sprecher:ambrose #stimmung:nachdenklich
 I counted the roses when I couldn't sleep. #sprecher:ambrose #stimmung:still
@@ -74,7 +77,8 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 === weg_capital ===
 {
 - fernpartieGespielt and not ambroseSagtEsGesehen:
-    The bus doesn't leave until morning. You wait on the steps of the saloon. #sprecher:erzaehler
+    // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {held} stand am Ortsausgang, nicht auf den Stufen; er geht ans Ende des Gehsteigs, wo Ambrose wartet.
+    The bus doesn't leave until morning. You walk once more to the end of the boardwalk. #sprecher:erzaehler #gehe:held>46,20
     -> nacht_ambrose
 - fernpartieGespielt:
     The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena”. {rivale} gets on with you. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
@@ -136,7 +140,8 @@ Most folks ask about the gold. #sprecher:pruitt #stimmung:laechelt
     // die 37 Felder vom Saloon zum Grab geschafft hatte; jetzt eilt er auch hier.
     Mr. Pruitt hurries over between the crosses with his metal detector, as fast as his knees allow. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
 }
-Right at the back, where the fence ends and the desert begins, lies a low stone without a name. Carved into it: eight by eight squares. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 43 (006-023)): Der Stein liegt im Bild im Friedhof am hinteren Zaun, der Zaun läuft weiter.
+Right at the back by the fence, with the desert beyond it, lies a low stone without a name. Carved into it: eight by eight squares. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held
 Mr. Pruitt takes off his hat. #sprecher:erzaehler #bild:aus
 There's a line about it in the parish register. I know it by heart. #sprecher:pruitt #stimmung:nachdenklich
 “A traveler from the South, February 1866. Fever. Carried a chessboard with him and asked that it be sent to his sister.” #sprecher:pruitt #stimmung:nachdenklich
@@ -154,8 +159,9 @@ Is he here? Is that his? #sprecher:juno #stimmung:ueberrascht
 - Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>grab
 Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
-A long-distance bus stops at the end of main street, where nothing has stopped for a hundred years. #sprecher:erzaehler #klang:bus
-{rivalin:A girl|A boy} gets off, in a sweater that's too big, with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
+A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle
+{rivalin:A girl|A boy} gets off with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
 {rivale} raises a hand, a little stiffly, like someone still practicing how to wave, and heads into the saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei
@@ -180,7 +186,8 @@ A long-distance bus stops at the end of main street, where nothing has stopped f
 ~ ambroseSagtEsGesehen = true
 // Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
 // und Mr. Pruitt sind im Saloon.
-It smells of beans from the saloon; Mr. Pruitt is cooking. On the steps, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (Begleiter lassen sich per #gehe nicht schicken; Logikfall notiert).
+It smells of beans from the saloon; Mr. Pruitt is cooking. Next to you, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 Glitter is for everything you don't want to forget. That's the rule. #sprecher:juno #stimmung:froh
 I made it. #sprecher:juno #stimmung:froh
 Outside, moonlight lies on the boards. The town doesn't seem empty to you anymore. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei

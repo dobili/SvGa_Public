@@ -91,11 +91,14 @@ Mein Trainer sagt, ich darf mit niemandem spielen, der nicht im Plan steht. #spr
 
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
-Unter der Plattform liegen die Wolken im Tal wie Milch in einer Schüssel. Die Gipfel ragen daraus hervor wie Inseln. #sprecher:erzaehler #musik:aus
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 8): im Bild nur Wolkenmeer, keine Gipfel.
+Unter der Plattform liegen die Wolken im Tal wie Milch in einer Schüssel, so weit du sehen kannst. #sprecher:erzaehler #musik:aus
 {rivale} lehnt am Geländer, die weiße Jacke offen, als wäre {rv_ihm} nicht kalt. #sprecher:erzaehler
 * [Dich zwei Meter weiter ans Geländer stellen]
-- Du sagst nichts. Von Mrs. Okafor hast du gelernt, wie man das macht. #sprecher:erzaehler
-Hinter dem Glastor dreht sich das Rad, eine Gondel fährt hinunter. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): der Held stellt sich wirklich ein Stück weiter ans Geländer.
+- Du sagst nichts. Von Mrs. Okafor hast du gelernt, wie man das macht. #sprecher:erzaehler #gehe:held>9,5
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 10): Seilrad und Gondel sind von der Plattform aus nicht zu sehen.
+Hinter dir in der Halle summt das Seil, eine Gondel fährt hinunter. #sprecher:erzaehler
 Ich war fünf, da hat er mir das erste Brett hingestellt. Das Einzige, bei dem man immer weiß, wer besser ist. #sprecher:victor #stimmung:nachdenklich
 Mit sieben hab ich ihn geschlagen. Er hat sich so gefreut. #sprecher:victor #stimmung:bitter
 Danach hat er aufgehört, mit mir zu spielen. #sprecher:victor #stimmung:bitter
@@ -127,7 +130,8 @@ Du nimmst die Figuren herunter, eine nach der anderen, und merkst dir, wo sie hi
 + [„Ohne Uhr. Ohne Gerät. Es zählt für nichts.“]
 - Das ist ein Kinderbrett. #sprecher:victor #stimmung:nachdenklich
 + [„Juno verliert darauf seit Jahren, und es geht ihr gut.“]
-- {rv_Er} sieht dich an. Dann kommt {rv_er} herüber. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {rivale} kommt sichtbar herüber.
+- {rv_Er} sieht dich an. Dann kommt {rv_er} herüber. #sprecher:erzaehler #gehe:victor>held
 ~ victorReisebrettBereit = true
 ~ beginnePartie("summitCity.victorFrei")
 -> END

@@ -168,7 +168,8 @@
     {
       "moebel": "pd6Klapptisch",
       "feld": [14, 6],
-      "id": "t17_6"
+      "id": "t17_6",
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pd6Brett",
@@ -178,14 +179,12 @@
     {
       "moebel": "pd6StuhlVorn",
       "feld": [14, 5],
-      "zu": "t17_6",
-      "versatz": [8, 0]
+      "zu": "t17_6"
     },
     {
       "moebel": "pd6StuhlRuecken",
       "feld": [14, 7],
-      "zu": "t17_6",
-      "versatz": [8, 0]
+      "zu": "t17_6"
     },
     {
       "moebel": "pd6Klapptisch",

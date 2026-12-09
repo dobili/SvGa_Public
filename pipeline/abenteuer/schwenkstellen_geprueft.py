@@ -246,7 +246,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:Mira zieht die Hand zurück", "ironwood-kantine:Am Tisch am Fenster ist ein",
         "ironwood-kantine:Big Joe hat die Augen", "ironwood-kantine:{feierGesehen:Big Joe reibt",
         "ironwood-kantine:Mama schlägt das blaue Heft", "maple-falls-aussen:Auf dem zweiten Stuhl liegt",
-        "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Carla sitzt am Brett mit dem",
+        "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Carla wartet auf die Kinder",
         "maple-falls-aussen:Lily schiebt das Plastikpferd", "maple-falls-clubraum:Coach Delgado hat die",
         "pinewood-camp-aussen:Er drückt dir einen", "pinewood-camp-aussen:Sam springt auf und reißt die",
         "pinewood-camp-aussen:Dex und Mae klatschen sich", "pinewood-camp-aussen:Ezra reißt ein Blatt von",

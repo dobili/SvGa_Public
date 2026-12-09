@@ -253,12 +253,17 @@ test("Dunkler Stollen: mit Laterne leuchtet ein Lichtkreis um den Helden", async
   await expect(welt).toHaveAttribute("data-toenung", "dunkel");
 });
 
-test("Musikhaus: nach musikhausOffen lädt die zweite Fassung der Karte", async ({ page }) => {
+test("Musikhaus: nach dem Simultan in Desert Springs lädt die zweite Fassung der Karte", async ({
+  page,
+}) => {
   // Runde 6 und 8: orte.json `zustaende` wählt die Datei nach der Bedingung; der Name ist der
-  // Teil des Dateinamens hinter der Grundkarte (port-delacroix-musikhaus-neu → „neu“).
+  // Teil des Dateinamens hinter der Grundkarte (port-delacroix-musikhaus-neu → „neu“). Die
+  // Bedingung ist inzwischen „simultanGedankt und nadelDesertSprings > 0“ (nicht mehr
+  // musikhausOffen, das öffnet nur die Tür außen); `fassung_beim_betreten` gilt beim Laden wie
+  // beim Betreten.
   const stand = {
     ...STAND,
-    dialogvariablen: { ...EINLEITUNG_GESEHEN, musikhausOffen: true },
+    dialogvariablen: { ...EINLEITUNG_GESEHEN, simultanGedankt: true, nadelDesertSprings: 1 },
     position: {
       karte: "portDelacroix.musikhaus",
       ...feldVon("port-delacroix-musikhaus-neu", "start"),

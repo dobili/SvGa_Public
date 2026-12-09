@@ -77,8 +77,8 @@ VAR tageszeit = ""
 }
 ~ ankunftSiliconBayGesehen = true
 In Silicon Bay ist es nicht kalt. Es liegt kein Schnee. #sprecher:erzaehler
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6): der Akademiebau ist grauer Beton mit Fenstern in Reihen, keine Glasfassade (Bildwunsch).
-Die Häuser sind grau und glatt, Fenster an Fenster in langen Reihen. Man sieht nicht, wo eines aufhört. #sprecher:erzaehler #schwenk:sb5AkademieBau
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6): Akademie und Konzernturm haben seit S3 (e6a3ea88) Glasfassaden mit Spiegelung.
+Die Häuser sind aus Glas. In ihnen spiegeln sich die anderen Häuser, man sieht nicht, wo eines aufhört. #sprecher:erzaehler #schwenk:sb5AkademieBau
 Es ist still. Still wie ein Raum, in dem ein Gerät läuft, das man erst bemerkt, wenn es ausgeht. #sprecher:erzaehler
 Auf den Bänken sitzt jeder für sich, auf vielen Bildschirmen kleine Schachbretter. Niemand spielt gegen jemanden. #sprecher:erzaehler #schwenk:mf9BankRechts
 * [Weitergehen]
@@ -87,7 +87,7 @@ Auf den Bänken sitzt jeder für sich, auf vielen Bildschirmen kleine Schachbret
 Ein Lieferroboter. Der bringt Essen. #sprecher:juno #stimmung:ueberrascht
 * [„Wem?“]
 - Jemandem, der nicht rausgehen will. #sprecher:juno #stimmung:nachdenklich
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): am Ankunftsfeld keine Glasscheiben im Bild, aber die Infosäule mit glattem Bildschirm.
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): Am Ankunftsfeld (Infosäule 66,29) sind die Glasfassaden nicht im Bild (Akademie 22,13, Turm 3,2), deshalb bleibt die Infosäule.
 Ambrose dreht sich einmal um sich selbst. Im glatten Bildschirm der Infosäule spiegelt sich der Platz, nur er nicht. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 10): unten rechts im Bild steht ein Rasenstück mit Baum.
 Kaum ein Baum. Keine Taube. #sprecher:ambrose #stimmung:ueberrascht

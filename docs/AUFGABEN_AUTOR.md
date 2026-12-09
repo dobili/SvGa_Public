@@ -1247,3 +1247,11 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       5. Juno: „Sleeping, lying on the side in an invisible bed“ (Schlafsack im Lesesaal).
       Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
       **Antwort:** „N3421 geliefert“ (mit Dateinamen) oder „N3421: ohne Nr. X“.
+
+- [ ] N3422. **Treppe im Dachboden sichtbarer? (Schach-Abenteuer, Maple Falls):** Wenn du auf
+      dem Dachboden ankommst, sieht das Treppenloch schwarz aus. Die Treppe ist da, wird aber nach
+      deiner Vorgabe RO32 nur mit 25 % Deckkraft gezeichnet (die Prüfung treppenloch hält das
+      fest). Mit 80 % sähe man die Stufen deutlich, und die Ankunft wirkte nicht wie ein Loch.
+      Empfehlung: 80 %, die Prüfung entsprechend anpassen. Noch nicht umgesetzt, weil es deine
+      ausdrückliche Vorgabe ändert.
+      **Antwort:** „N3422 80 %“ oder „N3422 so lassen“.

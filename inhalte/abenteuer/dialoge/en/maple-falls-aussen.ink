@@ -435,7 +435,7 @@ Carla is standing at the clubroom window, looking in. Inside, two sixth-graders 
 === carla_d ===
 // Nachspiel S5 (8.12.2026, Bündel B): Um 22 Uhr baute sie noch für Kinder auf, „die gleich kommen“.
 {tageszeit == "nacht": -> carla_d_spaet}
-Carla sits at the board with the eraser, setting up a position for the sixth-graders who are coming soon. #sprecher:erzaehler
+Carla is waiting for the sixth-graders, the board with the eraser under her arm. #sprecher:erzaehler
 Who's attacking? Who's defending? #sprecher:carla #stimmung:laechelt
 Count first, then capture. #sprecher:carla #stimmung:laechelt
 She sees you and shrugs. #sprecher:erzaehler

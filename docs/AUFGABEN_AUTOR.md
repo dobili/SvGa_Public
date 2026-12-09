@@ -1105,6 +1105,10 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       abgedunkelt. In „Die Partie in Momenten“ gibt es dazu eine Karte mit Schloss: „Ab hier stand
       Weiß bis zum Schluss auf Gewinn (96 %) …“ mit dem Hinweis, dass die Züge danach nicht mehr für
       die Spielstärke zählen. Bleibt die Partie bis zum Ende offen, fehlen Linie und Karte.
+      Schon umgesetzt, Widerspruch genügt (9.12.2026): Der Kartentext ist gekürzt, weil die
+      Karte auf kleinen Handys (320 px) die Reihe zu hoch machte. Er lautet jetzt „Ab hier stand
+      Weiß bis zum Ende auf Gewinn (96 %): entschieden.“ und darunter „Die Züge danach zählen
+      nicht mehr für die Spielstärke.“
 - [ ] N3414. **Spielkarten in der Werbung:** Schon umgesetzt, Widerspruch genügt. Auf
       chessfare.com steht als zweiter Punkt unter „Was dich erwartet“ ein neuer Absatz „Deine
       Karten, dein Vorteil“ (Deck aus bis zu fünf Karten, Zweite Chance, Ambroses Flüstern,
@@ -1260,3 +1264,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Bank, trittst du vorher auf das freie Feld daneben; du überdeckst die beiden nicht mehr. Herr
       Wolff dreht sich beim Ansprechen zu dir; stehst du über ihm, siehst du seinen Rücken, weil er
       nach oben zu dir schaut. **Antwort:** „N3109 ok“ oder wo du noch auf einer Bank stehst.
+- [ ] N3110. **Du stellst dich vor das Gesicht der Figur:** Schon umgesetzt in 0.3.176, Widerspruch
+      genügt. Drückst du den Aktionsknopf neben oder über einer Figur, gehst du vorher kurz vor ihr
+      Gesicht (bei Stehenden unter sie, bei Sitzenden oder hinter einem Tresen in ihre
+      Blickrichtung), höchstens vier Schritte. Dann siehst du sie im Gespräch von vorn, nicht ihren
+      Hinterkopf (Herr Wolff). Ist das Feld besetzt oder zu weit, bleibst du stehen. **Antwort:**
+      „N3110 ok“ oder wo es stört.

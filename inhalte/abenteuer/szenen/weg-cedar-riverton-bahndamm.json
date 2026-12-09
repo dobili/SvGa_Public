@@ -61,6 +61,7 @@
     "##################################################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#########################"
   ],
   "objekte": [
+    { "moebel": "wc5Kiste", "feld": [54, 10], "id": "quinnKiste" },
     {
       "moebel": "wc30BoeschungNordEndeLinks",
       "feld": [16, 5]
@@ -2655,7 +2656,8 @@
       "moebel": "wc5Busch",
       "feld": [136, 0],
       "versatz": [-3, 0]
-    }
+    },
+    { "moebel": "ccSchachbrettKlein", "auf": "quinnKiste", "versatz": [-1, 0] }
   ],
   "ausloeser": [
     {

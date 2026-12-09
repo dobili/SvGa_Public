@@ -23,9 +23,6 @@ EINZELN: dict[str, str] = {
     "ghost-town-saloon:Gegenüber, auf der anderen Seite der Straße": "Der Laden steht draußen "
     "gegenüber (ghostTown.aussen), nicht auf der Saloonkarte; die Kamera bleibt beim Helden am Tresen "
     "(Spieltest 9.12.2026, streng-0175-akt4 006-023 Nr. 49).",
-    "capital-arena-halle:{rivale} sieht zu Tisch eins. Dort sitzt": "Nova sitzt an Tisch eins am "
-    "anderen Ende der Halle; die Kamera bleibt bei {rivale}, der gleich weiterspricht (Spieltest "
-    "9.12.2026, streng-0175-akt4 Nr. 28).",
     "capital-arena-aussen:Du gehst durch die Glastür in die Halle": "Kurzer Satz nach dem Betreten "
     "(halleTuer mit nachher); der Held steht an der Glastür, die Kamera ist schon dort.",
     "port-delacroix-aussen:„Dach haben wir, Wände nicht": "Text der Postkarte aus Riverton; der "
@@ -115,7 +112,7 @@ GRUENDE: dict[str, str] = {
 STELLEN: dict[str, tuple[str, ...]] = {
     "im Bild": (
         "capital-arena-halle:Nova gibt dir die Hand. Ihre",
-        "capital-arena-halle:Die Turnierleiterin ruft eine", "capital-arena-halle:{angesprochen:Die",
+        "capital-arena-halle:Die Turnierleiterin ruft eine",
         "capital-arena-halle:Am Pressetisch steht Dr. Lin", "capital-arena-halle:Dr. Lin hält die Mappe hoch",
         "capital-arena-halle:Nova sieht auf die Stellung,", "capital-arena-halle:Kade sitzt bei Nova. Sie",
         "capital-arena-halle:Kade Sterling sieht auf einen", "capital-arena-halle:Kade Sterling gibt dir die",
@@ -249,7 +246,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:Mira zieht die Hand zurück", "ironwood-kantine:Am Tisch am Fenster ist ein",
         "ironwood-kantine:Big Joe hat die Augen", "ironwood-kantine:{feierGesehen:Big Joe reibt",
         "ironwood-kantine:Mama schlägt das blaue Heft", "maple-falls-aussen:Auf dem zweiten Stuhl liegt",
-        "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Carla sitzt am Brett mit dem",
+        "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Carla wartet auf die Kinder",
         "maple-falls-aussen:Lily schiebt das Plastikpferd", "maple-falls-clubraum:Coach Delgado hat die",
         "pinewood-camp-aussen:Er drückt dir einen", "pinewood-camp-aussen:Sam springt auf und reißt die",
         "pinewood-camp-aussen:Dex und Mae klatschen sich", "pinewood-camp-aussen:Ezra reißt ein Blatt von",

@@ -43,12 +43,7 @@
       "feld": [12, 1],
       "an_wand": true
     },
-    {
-      "moebel": "ca7Buehne",
-      "feld": [12, 3],
-      "kollision": false,
-      "begehbar_grund": "Mit Sperre kommen Victor und der Held nicht von der Bühne (gehweg, 10 Wege, Spieltest 8.12.2026 abends); Treppe frei räumen, dann Kollision wieder an"
-    },
+    { "moebel": "ca12BuehneTief", "feld": [12, 3] },
     {
       "moebel": "ca7Tisch",
       "feld": [14, 3],
@@ -92,6 +87,7 @@
       "feld": [8, 9],
       "id": "r8_9"
     },
+    { "moebel": "rq12NamensschildTisch", "auf": "r8_9", "versatz": [10, 2] },
     {
       "moebel": "ca7StuhlRechts",
       "feld": [7, 9],
@@ -352,7 +348,7 @@
     },
     {
       "name": "banner",
-      "feld": [12, 3]
+      "feld": [16, 5]
     },
     {
       "name": "halleAusgang",

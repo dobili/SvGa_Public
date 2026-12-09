@@ -523,7 +523,7 @@ Frag mich jetzt nichts. #sprecher:ambrose #stimmung:still
 // Regelwerk R33: Weiß Victor, Schwarz der Leser in einer Trainingsstellung um Zug 12 mit einem
 // Springer weniger, Karten gesperrt; die Begegnung steht in begegnungen.json.
 ~ beginnePartie("mapleFalls.victor")
-{rivale} stellt die Figuren auf. Schnell, ohne hinzusehen. #sprecher:erzaehler
+{rivale} ist schneller als du: Die Stellung steht schon, als du hinsiehst. #sprecher:erzaehler
 -> END
 
 === victor_nachher ===

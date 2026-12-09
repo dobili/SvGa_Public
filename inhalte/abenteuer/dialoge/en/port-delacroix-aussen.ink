@@ -94,7 +94,7 @@ From a tent in front of the gym comes a trumpet, slow at first, then suddenly fa
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30 und 35): Mama spricht im Bild; sie ist Begleiterin und kann nicht geführt gehen, deshalb verabschiedet sie sich zuerst und blendet dann aus.
 I'm going to the relief tent, they need hands there. The tournament is in the gym. #sprecher:mutter #stimmung:ernst #schwenk:held
 See you tonight. #sprecher:mutter #stimmung:ernst
-She sets off, over toward the tent. #sprecher:erzaehler #figur:mutter:aus #schwenk:held
+She sets off. #sprecher:erzaehler #figur:mutter:aus #schwenk:held
 -> END
 
 === deich ===

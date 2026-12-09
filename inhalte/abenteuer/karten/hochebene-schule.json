@@ -7364,8 +7364,8 @@
      "id": 8,
      "name": "bus",
      "type": "ausloeser",
-     "x": 528,
-     "y": 576,
+     "x": 144,
+     "y": 512,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7426,7 +7426,7 @@
      "id": 13,
      "name": "joss",
      "type": "figur",
-     "x": 128,
+     "x": 144,
      "y": 480,
      "width": 16,
      "height": 16,
@@ -8231,19 +8231,19 @@
     },
     {
      "id": 41,
-     "name": "fz11SchulbusAb",
+     "name": "fz11SchulbusRechts",
      "type": "moebel",
-     "x": 736,
-     "y": 400,
-     "width": 48,
-     "height": 112,
+     "x": 32,
+     "y": 480,
+     "width": 112,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 504
+       "value": 536
       },
       {
        "name": "kollision",

@@ -95,6 +95,7 @@
       "feld": [13, 6],
       "id": "t3"
     },
+    { "moebel": "gt7Laterne", "auf": "t3", "versatz": [0, -2] },
     {
       "moebel": "gt7StuhlR",
       "feld": [12, 6]

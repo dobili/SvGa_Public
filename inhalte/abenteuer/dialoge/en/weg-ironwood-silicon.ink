@@ -76,8 +76,8 @@ VAR ablauf = "szene"
     -> END
 }
 ~ kowalczykGetroffen = true
-A trucker with arms like Big Joe's stands at the coffee machine and nods over at the tin board with the traps. #sprecher:erzaehler
-Pieces out first. Then the queen. #sprecher:kowalczyk #stimmung:neutral
+A trucker with arms like Big Joe's stands at the coffee machine and nods over at the tin board with the traps. #sprecher:erzaehler #schwenk:wsrTafel
+Pieces out first. Then the queen. #sprecher:kowalczyk #stimmung:neutral #schwenk:held
 I've been driving for thirty years. Load first, then drive – same thing. #sprecher:kowalczyk #stimmung:laechelt
 Her name is Kowalczyk. You don't ask whether she's related to anyone. #sprecher:erzaehler
 -> END

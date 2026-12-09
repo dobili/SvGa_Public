@@ -21,7 +21,7 @@
  * Rolle im Gesamtbild: szene.ts fragt in jedem Bild `schritt`; fuehrungsschicht.ts legt die Führung
  * an. Abhängigkeiten: gefuehrterweg.ts (Typen), wegpunkte.ts (Typ).
  */
-import type { Blick, Feld } from "./gefuehrterweg";
+import type { Blick, Feld, Wegauftrag } from "./gefuehrterweg";
 import type { Wegpunkt } from "./wegpunkte";
 
 /** So nah (Pixel) an einem Wegpunkt gilt er als erreicht. */
@@ -60,6 +60,24 @@ export interface Gefuehrter {
   setPosition(x: number, y: number): unknown;
 }
 
+/** Ziel eines geführten Wegs: Feld und, wenn bekannt, der Blick dort. */
+export type Zielfeld = Feld & { readonly blick?: Blick | null };
+
+/**
+ * Das Ziel eines Wegs: letztes Feld mit dem Blick dort, null ohne Feld. Der Blick kommt aus der
+ * Figur am Ziel (`blick`) oder aus dem Auftrag (Feldziel mit Blick, heldplatz.ts).
+ * Beispiel: Weg [(16,7), (17,8)], Auftrag { feld: (17,8), blick: "oben" } → Blick „oben“ (zu Mama).
+ */
+export function zielfeldMit(
+  weg: readonly Feld[],
+  blick: Blick | null,
+  auftrag?: Wegauftrag,
+): Zielfeld | null {
+  const letztes = weg.at(-1);
+  const amZiel = auftrag && "feld" in auftrag.ziel ? (auftrag.ziel.blick ?? null) : null;
+  return letztes ? { x: letztes.x, y: letztes.y, blick: blick ?? amZiel } : null;
+}
+
 /** Der laufende Weg des Helden; die Szene fragt ihn in jedem Bild nach dem Schritt. */
 export class Heldfuehrung {
   private index = 0;
@@ -70,12 +88,13 @@ export class Heldfuehrung {
   private von: { x: number; y: number } | null = null;
 
   /**
-   * Eingaben: Wegpunkte, Zielfeld (für die Position beim Neuladen), Rückmeldung am Ende, optional
-   * eine Neuplanung vom jetzigen Punkt aus (null: kein Weg) und die Punkte der anderen Figuren.
+   * Eingaben: Wegpunkte, Zielfeld (für die Position beim Neuladen) mit dem Blick am Ziel (`blick`,
+   * null: der letzte Schritt), Rückmeldung am Ende, optional eine Neuplanung vom jetzigen Punkt aus
+   * (null: kein Weg) und die Punkte der anderen Figuren.
    */
   constructor(
     private punkte: readonly Wegpunkt[],
-    private readonly zielfeld: Feld | null,
+    private readonly zielfeld: Zielfeld | null,
     private readonly fertig: () => void,
     private readonly neuPlanen: ((held: Gefuehrter) => readonly Wegpunkt[] | null) | null = null,
     private readonly andere: (() => readonly { x: number; y: number }[]) | null = null,
@@ -83,7 +102,17 @@ export class Heldfuehrung {
 
   /** Das Zielfeld (für die gesicherte Position beim Neuladen). */
   get ziel(): Feld | null {
-    return this.zielfeld;
+    return this.zielfeld && { x: this.zielfeld.x, y: this.zielfeld.y };
+  }
+
+  /**
+   * Der Blick am Ziel (zur Figur, zu der der Weg führt), null ohne. Warum: Baut sich die Welt
+   * mitten im Weg neu auf (Sprung „#abenteuer“ nach einer Partie), sichert die Szene das Ziel; mit
+   * dem Blick des laufenden Schritts stand der Held danach mit dem Rücken zu Mama, und der
+   * Aktionsknopf fehlte (Oberflächentest abenteuer-portraet, 9.12.2026).
+   */
+  get zielblick(): Blick | null {
+    return this.zielfeld?.blick ?? null;
   }
 
   /**

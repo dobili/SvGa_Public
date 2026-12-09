@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 41,
+ "nextobjectid": 42,
  "layers": [
   {
    "id": 1,
@@ -1399,6 +1399,29 @@
     },
     {
      "id": 26,
+     "name": "gt7Laterne",
+     "type": "moebel",
+     "x": 216,
+     "y": 97,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 112.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 27,
      "name": "gt7StuhlR",
      "type": "moebel",
      "x": 192,
@@ -1421,7 +1444,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "gt7StuhlL",
      "type": "moebel",
      "x": 240,
@@ -1444,7 +1467,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "gt7Bild",
      "type": "moebel",
      "x": 144,
@@ -1467,7 +1490,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "gt7Fussmatte",
      "type": "moebel",
      "x": 160,
@@ -1490,7 +1513,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "gt7Fussmatte",
      "type": "moebel",
      "x": 176,
@@ -1513,7 +1536,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "gt13SchwingtuerDoppel",
      "type": "moebel",
      "x": 160,
@@ -1541,7 +1564,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 33,
      "name": "gt7Barhocker",
      "type": "moebel",
      "x": 48,
@@ -1564,7 +1587,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "gt7Barhocker",
      "type": "moebel",
      "x": 64,
@@ -1587,7 +1610,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "gt7Barhocker",
      "type": "moebel",
      "x": 80,
@@ -1610,7 +1633,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "gt7Barhocker",
      "type": "moebel",
      "x": 96,
@@ -1633,7 +1656,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "gt7FassKlein",
      "type": "moebel",
      "x": 144,
@@ -1656,7 +1679,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "gt7FassKlein",
      "type": "moebel",
      "x": 144,
@@ -1679,7 +1702,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "gt10Abzeichen",
      "type": "moebel",
      "x": 112,
@@ -1707,7 +1730,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "gt7Laterne",
      "type": "moebel",
      "x": 116,
@@ -1730,7 +1753,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "mf12Lichtkegel",
      "type": "moebel",
      "x": 114,

@@ -34,7 +34,11 @@ GEGENSTAENDE: dict[str, tuple[re.Pattern, re.Pattern]] = {
     ),
     "kiste": (re.compile(r"\b(?:Holz)?[Kk]iste\b"), re.compile(r"kiste|crate|box|karton|truhe", re.I)),
     "laterne": (re.compile(r"\bLaterne\b"), re.compile(r"laterne|lamp|leuchte", re.I)),
-    "bus": (re.compile(r"\b(?:Überland|Schul|Werks)?[Bb]us\b(?!se)"), re.compile(r"bus(?!halt|stop)", re.I)),
+    # Auf der Karte kein „Busch“ (wg4Busch, cc3Busch …), sonst zählen Hecken als Bus (9.12.2026).
+    "bus": (
+        re.compile(r"\b(?:Überland|Schul|Werks)?[Bb]us\b(?!se)"),
+        re.compile(r"bus(?!halt|stop|ch)", re.I),
+    ),
     "auto": (
         re.compile(r"\b(?:Auto|Lastwagen|Laster|Lieferwagen|Pick-up|Pickup|Wagen)\b"),
         re.compile(r"auto|wagen|car\b|truck|pickup|laster|van|transporter|foodtruck", re.I),
@@ -42,7 +46,11 @@ GEGENSTAENDE: dict[str, tuple[re.Pattern, re.Pattern]] = {
     "boot": (re.compile(r"\b(?:Boot|Ruderboot|Kahn|Lastkahn)\b"), re.compile(r"boot|kahn|boat|schiff", re.I)),
     "buehne": (re.compile(r"\b(?:Bühne|Podium|Podest)\b"), re.compile(r"buehne|podium|podest|stage", re.I)),
     "zelt": (re.compile(r"\bZelt\b"), re.compile(r"zelt|tent|pavillon", re.I)),
-    "fass": (re.compile(r"\b(?:Fass|Ölfass|Ölkanister)\b"), re.compile(r"fass|tonne|barrel|kanister", re.I)),
+    # „faess“: Ölfässer (ds27Oelfaesser in der Garage von Desert Springs; 9.12.2026).
+    "fass": (
+        re.compile(r"\b(?:Fass|Ölfass|Ölkanister)\b"),
+        re.compile(r"fass|faess|tonne|barrel|kanister", re.I),
+    ),
     "leiter": (re.compile(r"\bLeiter\b(?!in)"), re.compile(r"leiter|ladder", re.I)),
     "brunnen": (re.compile(r"\bBrunnen\b"), re.compile(r"brunnen|fountain", re.I)),
     "fernrohr": (re.compile(r"\b(?:Teleskop|Fernrohr)\b"), re.compile(r"teleskop|fernrohr|telescope", re.I)),

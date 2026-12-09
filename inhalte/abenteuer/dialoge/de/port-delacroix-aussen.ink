@@ -94,7 +94,7 @@ Aus einem Zelt vor der Turnhalle kommt eine Trompete, erst langsam, dann plötzl
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30 und 35): Mama spricht im Bild; sie ist Begleiterin und kann nicht geführt gehen, deshalb verabschiedet sie sich zuerst und blendet dann aus.
 Ich geh zum Notzelt, da brauchen sie Hände. Das Turnier ist in der Turnhalle. #sprecher:mutter #stimmung:ernst #schwenk:held
 Wir sehen uns heute Abend. #sprecher:mutter #stimmung:ernst
-Sie geht los, hinüber zum Zelt. #sprecher:erzaehler #figur:mutter:aus #schwenk:held
+Sie geht los. #sprecher:erzaehler #figur:mutter:aus #schwenk:held
 -> END
 
 === deich ===

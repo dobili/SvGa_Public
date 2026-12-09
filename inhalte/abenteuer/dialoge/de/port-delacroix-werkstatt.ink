@@ -240,7 +240,7 @@ Am Felsbogen habe ich dir gesagt, was schöner ist. Hier sehe ich, dass es stimm
 }
 
 === werkbank_flashback ===
-Über der Tür hängt ein Schild, neuer als die anderen, die Buchstaben alt: „Whitlock-Duval. Facteurs de pianos depuis 1826.“ #sprecher:erzaehler
+An der Wand hängt ein Schild, neuer als die anderen, die Buchstaben alt: „Whitlock-Duval. Facteurs de pianos depuis 1826.“ #sprecher:erzaehler
 Frisch gehobeltes Holz. Leim, warm. #sprecher:erzaehler
 Etwas Harziges. Ein Geruch, den du kennst, ohne ihn zu kennen. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) spricht Ambrose nicht mehr; die Werkstatt erinnert sich allein.

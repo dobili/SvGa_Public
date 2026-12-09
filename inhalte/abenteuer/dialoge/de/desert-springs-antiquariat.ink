@@ -189,7 +189,7 @@ Spielt eine Partie. Ihr zwei. Dann sehe ich, wer ihr seid. #sprecher:okoro #stim
 Revanche. Seit dem Finale schulde ich dir eine. #sprecher:victor #stimmung:laechelt
 * [„Stell auf.“]
     ~ beginnePartie("desertSprings.revanche")
-    {rivale} stellt die Figuren auf, so gerade wie die Schrift auf der Karte. #sprecher:erzaehler
+    {rivale} setzt sich dir gegenüber, so gerade wie die Schrift auf der Karte. #sprecher:erzaehler
     -> END
 * [„Gleich.“]
     Ich warte. Darin bin ich inzwischen geübt. #sprecher:victor #stimmung:laechelt

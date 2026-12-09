@@ -283,9 +283,10 @@ Down at the rope Slick waves with both arms. Tamsin covers his mouth. #sprecher:
 Drink. My father says water between two rounds is worth twelve Elo. #sprecher:victor #stimmung:laechelt
 He measured it. Unfortunately it's true. #sprecher:victor #stimmung:lacht
 * [Drink]
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 28): Kein Schild auf Tisch eins; dort sitzt Nova.
-- {rivale} looks over at table one. Nova Sinclair is already sitting there. #sprecher:erzaehler
-Play well against her. Really well. #sprecher:victor #stimmung:nachdenklich
+// S3 (9.12.2026): Die Tischkarte steht 10 Felder entfernt (9,9); erst bei {rivale}, dann Schwenk dorthin.
+- {rivale} looks over at table one. #sprecher:erzaehler
+A sign is already standing there: Sinclair. #sprecher:erzaehler #schwenk:9,9
+Play well against her. Really well. #sprecher:victor #stimmung:nachdenklich #schwenk:held
 She deserves to have someone play well against her today. #sprecher:victor #stimmung:nachdenklich
 {rivale} leaves before you can ask what that meant. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 29): Ambrose erscheint neben {held}, keine Bande, keine Schiedsrichter an den Tischen.
@@ -302,9 +303,8 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 
 === vorrunde_geschafft ===
 ~ vorrundeGeschafft = true
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): Die Tafel hängt fünfzehn Felder entfernt an der Nordwand; die Turnierleiterin trägt den Namen in ihre Liste ein.
-{angesprochen:The tournament director comes over to you. Your name is right at the top of her list.|The tournament director writes your name into her list, right at the top.} #sprecher:erzaehler
-{punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt
+{angesprochen:The tournament director comes over to you. Behind her, your name is on the board, right at the top.|The tournament director writes your name on the board, right at the top.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
+{punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Your legs are made of cotton wool. #sprecher:erzaehler
 Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
@@ -337,7 +337,7 @@ His hair falls over his ears. #sprecher:erzaehler
 The spotlights come on. The tournament director taps her pen on her clipboard. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 It doesn't go quiet right away. Then it goes quiet. #sprecher:erzaehler
 The tournament committee has received a statement. The person concerned would like to speak for herself. #sprecher:turnierleiterin #stimmung:nachdenklich
-Nova walks to the front. Alone. #sprecher:erzaehler #gehe:nova>12,6;held>13,8>nebenbei
+Nova walks to the front. Alone. #sprecher:erzaehler #gehe:nova>12,7;held>13,8>nebenbei
 Dr. Lin stays two steps behind her. Nova's knees are shaking, and she locks them straight. #sprecher:erzaehler #gehe:lin>nova #schwenk:nova
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 36): Keine Zuschauerreihe um {held}.
 {novaHilfeZugesagt: You're standing right at the front, as promised. She looks for you and finds you. #sprecher:erzaehler}
@@ -642,7 +642,7 @@ How am I supposed to write this down? #sprecher:juno #stimmung:froh
 - At the very back, by the wall, stands Ward, her head turned to the side as if someone were standing next to her. #sprecher:erzaehler #schwenk:wardHalle
 Next to her is a paler patch against the wall, slender, buttoned up high. He is watching {rivale} go. #sprecher:erzaehler
 You can't hear him. But you know he's smiling. #sprecher:erzaehler #pause:2
-{ausgangCapitalArenaFinale == "sieg":At the award ceremony the tournament director presses a trophy into your hands that is too big.|At the award ceremony you stand next to {rivale}, with a medal heavier than it looks.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>held
+{ausgangCapitalArenaFinale == "sieg":At the award ceremony the tournament director presses a trophy into your hands that is too big.|At the award ceremony you stand next to {rivale}, with a medal heavier than it looks.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,5
 {ausgangCapitalArenaFinale == "sieg":The state championship goes to Maple Falls. Played honestly, from the first round to the final.|Second place in the state championship. Played honestly, from the first round to the final.} #sprecher:turnierleiterin #stimmung:laechelt
 Played in the {ligapunkte() >= 22:gold league|{ligapunkte() >= 16:silver league|bronze league}}, with {ligapunkte()} points from the clubs. #sprecher:turnierleiterin #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
@@ -811,7 +811,7 @@ At the fan shop there are championship scarves and pins. #sprecher:erzaehler
     -> END
 }
 ~ angesehenBanner = true
-A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the seam has come loose and flutters. #sprecher:erzaehler #schwenk:ca7Buehne
+A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the seam has come loose and flutters. #sprecher:erzaehler #schwenk:ca12BuehneTief
 -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).

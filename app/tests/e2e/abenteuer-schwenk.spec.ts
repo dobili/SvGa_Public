@@ -2,7 +2,7 @@
  * Kameraschwenk bei der Ankunft in Cedar Creek (Wunsch des Autors, 26.11.2026; oberwelt/schwenk.ts):
  * Zu Fuß vom Flussweg kommend läuft die Ankunft auf der Karte von Cedar Creek (Eingang der Karte
  * nach dem Aufbruch, orte.json). „In der Mitte … steht die Bibliothek“ fährt die Kamera nach rechts oben zur
- * Bibliothek, „Auf ihrer Treppe sitzen zwei Kinder“ zu den Zwillingen, Junos Satz zurück zum
+ * Bibliothek, „Gegenüber, auf dem Gehweg, stehen zwei Kinder“ zu den Zwillingen, Junos Satz zurück zum
  * Helden; der Held bleibt die ganze Zeit auf seinem Feld. Gemessen wird der Kamerastand
  * (`__kameraprotokoll`, kamerafuehrung.ts). Mit SCHWENK_FOTOS=ORDNER legt der Test eine
  * Fotoreihe ab (nur lokal).
@@ -58,13 +58,26 @@ async function foto(s: Page, name: string): Promise<void> {
   if (FOTOS) await s.screenshot({ path: `${FOTOS}/${breite}-${name}.png` });
 }
 
-/** „Weiter“ im Dialog, bis die Zeile mit `text` steht. */
+/** Text des Dialogs, leer, solange keiner offen ist (wartet nicht auf ihn). */
+async function dialogtext(s: Page): Promise<string> {
+  const dialog = s.getByTestId("abenteuer-dialog");
+  if (!(await dialog.isVisible().catch(() => false))) return "";
+  return (await dialog.textContent()) ?? "";
+}
+
+/**
+ * „Weiter“ im Dialog, bis die Zeile mit `text` steht. Zwischen zwei Dialogen kann eine Meldung
+ * stehen („Neu im Tagebuch“ beim Questbeginn); sie wird weggetippt, danach läuft der Eingang.
+ */
 async function weiterBis(s: Page, text: string): Promise<void> {
   const dialog = s.getByTestId("abenteuer-dialog");
-  for (let i = 0; i < 12 && !((await dialog.textContent()) ?? "").includes(text); i++) {
+  const meldung = s.getByTestId("abenteuer-meldung").getByRole("button");
+  for (let i = 0; i < 16 && !(await dialogtext(s)).includes(text); i++) {
     const wahl = s.locator(".abenteuer-dialog-wahlen button").first();
+    const weiter = s.locator(".abenteuer-dialog-weiter");
     if (await wahl.isVisible().catch(() => false)) await wahl.click();
-    else await s.locator(".abenteuer-dialog-weiter").click();
+    else if (await weiter.isVisible().catch(() => false)) await weiter.click();
+    else if (await meldung.isVisible().catch(() => false)) await meldung.click();
     await s.waitForTimeout(250);
   }
   await expect(dialog).toContainText(text);
@@ -100,7 +113,7 @@ for (const format of [
       const bibliothek = await kamera(page);
       await foto(page, "1-bibliothek");
       expect(Math.hypot(bibliothek.x - vorher.x, bibliothek.y - vorher.y)).toBeGreaterThan(0);
-      await weiterBis(page, "Auf ihrer Treppe sitzen zwei Kinder");
+      await weiterBis(page, "Gegenüber, auf dem Gehweg, stehen zwei Kinder");
       // Tippen während der Fahrt: Sie springt ans Ziel, die Zeile steht gleich da.
       await expect(page.locator(".abenteuer-dialog-text")).toHaveAttribute("data-schwenk", "ja");
       await page.locator(".abenteuer-dialog-weiter").click();

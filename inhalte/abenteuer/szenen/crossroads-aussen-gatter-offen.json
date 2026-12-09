@@ -945,8 +945,9 @@
     },
     {
       "moebel": "cr12WerksbusRost",
-      "feld": [4, 28],
-      "bauteil_ok": true
+      "feld": [12, 28],
+      "bauteil_ok": true,
+      "versatz": [8, 0]
     },
     {
       "moebel": "ws5AutoBlau",
@@ -1003,9 +1004,8 @@
     },
     {
       "moebel": "cr10SattelzugHinten",
-      "feld": [12, 28],
-      "bauteil_ok": true,
-      "versatz": [8, 0]
+      "feld": [4, 28],
+      "bauteil_ok": true
     },
     {
       "moebel": "cr10HotdogwagenVorn",

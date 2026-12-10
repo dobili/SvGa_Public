@@ -197,6 +197,8 @@
     },
     "iw30MuelleimerDeckel": {
       "quelle": "spiel/eigene/muelleimer_deckel.png",
+      "quelle_fein": "spiel/eigene/f15/muelleimer_deckel.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -209,6 +211,8 @@
     },
     "iw30Kuechenschrank": {
       "quelle": "spiel/eigene/kuechenschrank.png",
+      "quelle_fein": "spiel/eigene/f15/kuechenschrank.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -231,6 +235,8 @@
     },
     "iw30DuschkabinenVorhang": {
       "quelle": "spiel/eigene/duschkabinen_vorhang.png",
+      "quelle_fein": "spiel/eigene/f15/duschkabinen_vorhang.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -1821,6 +1827,8 @@
     },
     "iw5WerkHalle": {
       "quelle": "spiel/eigene/werk_halle.png",
+      "quelle_fein": "spiel/eigene/f15/werk_halle.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 96,
       "kollision": true,
@@ -1906,6 +1914,8 @@
     },
     "iw5Kesselhaus": {
       "quelle": "spiel/eigene/kesselhaus_ironwood.png",
+      "quelle_fein": "spiel/eigene/f15/kesselhaus_ironwood.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 160,
       "dach": [
@@ -2777,6 +2787,8 @@
     },
     "iw27Postsaecke": {
       "quelle": "spiel/eigene/postsaecke.png",
+      "quelle_fein": "spiel/eigene/f15/postsaecke.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -2798,6 +2810,8 @@
     },
     "iw27Duschkabinen": {
       "quelle": "spiel/eigene/duschkabinen.png",
+      "quelle_fein": "spiel/eigene/f15/duschkabinen.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -2850,6 +2864,8 @@
     },
     "iw12PokalregalLuecke": {
       "quelle": "spiel/eigene/pokalregal_luecke.png",
+      "quelle_fein": "spiel/eigene/f15/pokalregal_luecke.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -2877,6 +2893,8 @@
     },
     "iw12PokalregalLeer": {
       "quelle": "spiel/eigene/pokalregal_leer.png",
+      "quelle_fein": "spiel/eigene/f15/pokalregal_leer.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

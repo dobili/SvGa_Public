@@ -695,6 +695,8 @@
     },
     "ds20RolltorInnen": {
       "quelle": "spiel/eigene/rolltor_innen.png",
+      "quelle_fein": "spiel/eigene/f15/rolltor_innen.png",
+      "fein": 1.5,
       "kollision": false,
       "art": "tuer",
       "zustand": "gebraucht",
@@ -762,6 +764,8 @@
     },
     "ds12Steckbrett": {
       "quelle": "spiel/eigene/steckbrett.png",
+      "quelle_fein": "spiel/eigene/f15/steckbrett.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "sichtbar_breite": 16,

@@ -1388,3 +1388,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Fairness: Zeitvorgabe auf Wunsch (du doppelte Zeit); nach zwei Niederlagen schlägt Ambrose
       3+2 vor. Premoves in jeder Partie unter 5 Minuten.
       **Antwort:** „N3435 ok“ oder „N3435: Notiz“.
+- [ ] N3437. **„Ansehen“ im Umkreis (Schach-Abenteuer, Befund 37):** Geh an einem Ding mit
+      „Ansehen“ vorbei (Kai in Lockport, Anleger in Ironwood, ein Plakat): Der Knopf erscheint
+      jetzt auch, wenn das Ding schräg vor dir oder direkt neben dir liegt, nicht nur genau vor dir.
+      Was direkt vor dir steht, geht immer vor; hinter dir zählt nichts. Türen und Übergänge
+      bleiben genau, Menschen sprichst du weiter von vorn an.
+      **Antwort:** „N3437 ok“ oder „N3437: Notiz“.

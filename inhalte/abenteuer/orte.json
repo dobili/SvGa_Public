@@ -2256,6 +2256,18 @@
           "name": "figur.botSamira.name",
           "sprite": "figuren/bot-samira.png",
           "dialog": "herausforderer-6.bot_samira"
+        },
+        {
+          "kennung": "lockport.ruben",
+          "name": "figur.ruben.name",
+          "sprite": "figuren/kapitaen.png",
+          "dialog": "lockport-aussen.kai"
+        },
+        {
+          "kennung": "lockport.imogen",
+          "name": "figur.imogen.name",
+          "sprite": "figuren/statist-18.png",
+          "dialog": "lockport-aussen.tafel_schleuse"
         }
       ],
       "ausloeser": [

@@ -773,26 +773,6 @@
           "rolle": null,
           "sitzt": false,
           "erwartet": "statist.anzug"
-        },
-        {
-          "name": "imogen",
-          "x": 53,
-          "y": 9,
-          "tun": "steht mit dem Schlüsselbund an der Tafel",
-          "bild": null,
-          "rolle": null,
-          "sitzt": false,
-          "erwartet": "statist.mann"
-        },
-        {
-          "name": "ruben",
-          "x": 11,
-          "y": 20,
-          "tun": "sitzt auf dem Poller und sieht auf den Kahn",
-          "bild": null,
-          "rolle": "hafen",
-          "sitzt": true,
-          "erwartet": "kapitaen"
         }
       ]
     },

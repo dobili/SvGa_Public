@@ -6930,6 +6930,60 @@
           "bis": 9
         }
       ]
+    },
+    "ruben": {
+      "ort": "lockport",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "arbeit",
+          "von": 7,
+          "bis": 19,
+          "karte": "lockport.aussen",
+          "feld": [11, 20],
+          "tut": "sitzt am Boden"
+        },
+        {
+          "art": "zuhause",
+          "von": 19,
+          "bis": 4
+        },
+        {
+          "art": "schlaf",
+          "von": 4,
+          "bis": 7
+        }
+      ]
+    },
+    "imogen": {
+      "ort": "lockport",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "arbeit",
+          "von": 7,
+          "bis": 19,
+          "karte": "lockport.aussen",
+          "feld": [53, 9],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "zuhause",
+          "von": 19,
+          "bis": 21
+        },
+        {
+          "art": "schlaf",
+          "von": 21,
+          "bis": 0
+        },
+        {
+          "art": "zuhause",
+          "von": 0,
+          "bis": 7
+        }
+      ]
     }
   }
 }

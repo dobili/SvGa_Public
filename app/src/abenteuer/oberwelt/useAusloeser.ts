@@ -18,6 +18,7 @@ import { herausfordererVariablen } from "../regeln/herausforderer";
 import { ansprechenAmTag, tagDesGeraets } from "../regeln/tagesgegner";
 import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import { buchraetselVariablen } from "../regeln/buchraetsel";
+import { meldetBeimBeruehren } from "../regeln/ortsereignis";
 import { stundeJetzt } from "../regeln/spieluhr";
 import { ankunftNachher } from "./eingang";
 import { tSpiel } from "../texte/texte";
@@ -99,6 +100,9 @@ export function useAusloeser(
       else k.setzeMeldung(tSpiel("oberwelt.karteFehlt", { karte: a.name }));
       return;
     }
+    // Mit Dialog meldet erst das Öffnen (oeffneAusloeser), damit der Tagebucheintrag nach dem
+    // Gesagten entsteht (regeln/ortsereignis.ts, Lockport 9.12.2026).
+    if (!meldetBeimBeruehren(a)) return;
     k.melde({ art: "ort", karte: aktuell.position.karte, ausloeser: t.name }, w);
   };
 
@@ -143,6 +147,7 @@ export function useAusloeser(
     const figur = ausloeserfigur(welt.ort.figuren, welt.ort.kennung, welt.karte, a.dialog);
     const eigenschaften = figur ? figureigenschaften(welt.karte, figur) : undefined;
     setzeVariablen({ [ANGESPROCHEN]: vonSelbst, ...ortsvariablen(eigenschaften, stunde) });
+    k.melde({ art: "ort", karte: welt.kennung, ausloeser: name }, welt);
     dialoge.oeffneDialog(a.dialog);
   };
 

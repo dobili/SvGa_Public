@@ -18,6 +18,7 @@ import { aendere, speicherzustand, useSpeicher } from "../../speicher/speicher";
 import { kannWeichen, stelleZurueck } from "../../speicher/zurueckstellen";
 import { neuePartie, type Partie } from "../../spiel/partie";
 import { varianteVon } from "../varianten/alle";
+import { mitVorgabe } from "../regeln/zeitkarten";
 import { variantenengine } from "../../spiel/varianten/variantenengine";
 import { aktuelleWertung, verlaufDerZeitklasse } from "../../spiel/wertung";
 import { useMaiaBereit } from "../../ui/komponenten/einstellungen/maiastand";
@@ -42,6 +43,8 @@ import { partieeinstellungAus } from "./partiestart";
 import { partieergebnisAus } from "./partieergebnis";
 import { mitGeschriebenemStand, platzkennung } from "./speicherplaetze";
 import { mitFremderEroeffnung, mitVorratsstellung } from "./vorratsstellung";
+import { mitSpiegelung } from "./spiegelung";
+import { bilanzNach } from "../regeln/farbausgleich";
 
 /** Der letzte bekannte Paketzustand, damit `paket()` sofort antworten kann (Vertrag ist synchron). */
 let bekannterPaketzustand: Paketzustand = { art: "fehlt" };
@@ -96,8 +99,11 @@ async function legePartieAn(auftrag: Partieauftrag, mitMaia: boolean): Promise<s
   // Regeln, die erst laden (Märchenfiguren über ffish), vor der ersten Prüfung der Stellung.
   await varianteVon(auftrag.variante)?.vorbereiten?.();
   const ausVorrat = await mitVorratsstellung(mitFremderEroeffnung(auftrag));
-  const aufgeloest = ausVorrat ? await mitAufgeloesterStellung(ausVorrat) : null;
-  if (!aufgeloest) return null;
+  const buchstellung = ausVorrat ? await mitAufgeloesterStellung(ausVorrat) : null;
+  if (!buchstellung) return null;
+  // Wiederholte Stellungsduelle jedes zweite Mal gespiegelt (anbindung/spiegelung.ts, 10.12.2026).
+  const aufgeloest = await mitSpiegelung(buchstellung, standJetzt());
+  const gedreht = aufgeloest.farbe !== buchstellung.farbe;
   // Der Name im Profil ist ein Textschlüssel; die Partie zeigt den Namen in der Sprache des Lesers.
   // Die Partie trägt ihren Speicherplatz (speicherplaetze.ts), damit Tagebuch und Rückweg die
   // Partien mehrerer Spielstände trennen.
@@ -111,7 +117,10 @@ async function legePartieAn(auftrag: Partieauftrag, mitMaia: boolean): Promise<s
         ? { ...grund.abenteuer, spielstand: platzkennung(platz) }
         : grund.abenteuer,
   };
-  const partie = neuePartie(einstellung, neueKennung(), new Date().toISOString());
+  const partie = mitVorgabe(
+    neuePartie(einstellung, neueKennung(), new Date().toISOString()),
+    auftrag.vorgabe,
+  );
   if (!partie) return null;
   // Eine offene Partie der App wird zurückgestellt, nie überschrieben (zurueckstellen.ts). Ist
   // der Platz dafür belegt, beginnt die Begegnung nicht.
@@ -122,7 +131,19 @@ async function legePartieAn(auftrag: Partieauftrag, mitMaia: boolean): Promise<s
           ...d,
           spiel: mitLaufender(stelleZurueck(d.spiel, Date.now()), partie),
           abenteuer: d.abenteuer
-            ? { ...d.abenteuer, laufendePartie: auftrag.kennung }
+            ? {
+                ...d.abenteuer,
+                laufendePartie: auftrag.kennung,
+                // Gespiegelt: Die Farbbilanz (regeln/farbausgleich.ts) zählte die andere Farbe.
+                ...(gedreht
+                  ? {
+                      farbbilanz: bilanzNach(
+                        bilanzNach(d.abenteuer.farbbilanz, aufgeloest.farbe),
+                        aufgeloest.farbe,
+                      ),
+                    }
+                  : {}),
+              }
             : d.abenteuer,
         }
       : d,

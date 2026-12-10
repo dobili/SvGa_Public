@@ -62,6 +62,12 @@ def seitenbefunde(karte: str, lehre: dict, beispiele: dict, texte: dict) -> list
             befunde.append(f"{ort}: Werkzeugmarkierungen ohne Werkzeug an der Lehre")
     if not any("brett" in s for s in lehre["seiten"]):
         befunde.append(f"{karte}: kein Beispielbrett")
+    # Zeichenerklärung (Befund des Autors 10.12.2026): Stichwörter in beiden Sprachen; ob jede
+    # Markierung erklärt ist, prüft die App (anbindung/kartenzeichen.test.ts).
+    for zeichen in lehre.get("zeichen", []):
+        for sprache, vorrat in texte["spiel"].items():
+            if zeichen["text"] not in vorrat:
+                befunde.append(f"{karte}: Zeichentext {zeichen['text']} fehlt (spiel, {sprache})")
     return befunde
 
 

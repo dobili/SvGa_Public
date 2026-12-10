@@ -8,7 +8,7 @@
  * Preis nach regeln/tagesgegner.ts gehen.
  * Abhängigkeiten: regeln/tagesgegner.ts, anbindung/partiestart.ts, daten/laden.ts.
  */
-import { farbeAus } from "../anbindung/partiestart";
+import { ausgleichsfarbe } from "../regeln/farbausgleich";
 import type { Spieldaten } from "../daten/laden";
 import {
   TAGESVARIABLEN,
@@ -58,7 +58,7 @@ export function auftragDesTages(
     profil,
     zustand: { haeufigkeitsfaktor: 1, grund: null, analysiert: false, ueberheblich: 1 },
     staerke: staerkeDesTages(profil, { aktuell: stand.wertung, eingang: stand.eingangswertung }),
-    farbe: farbeAus("zufall", zufall),
+    farbe: ausgleichsfarbe(stand.farbbilanz ?? 0, zufall), // regeln/farbausgleich.ts
     format: { art: "partie" },
     startstellung: { art: "grundstellung" },
     deck: { karten: [] },

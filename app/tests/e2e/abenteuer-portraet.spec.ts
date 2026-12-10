@@ -27,9 +27,13 @@ const NACH_ERSTEM_ABEND = {
   treppeAbendGesehen: true,
   ersterAbendGesehen: true,
 };
+/** Spieluhr am ersten Tag um 19 Uhr (Minuten, regeln/spieluhr.ts). */
+const ABENDS = 19 * 60;
 /** Höchstens so viele Schritte durch ein Gespräch. */
 const SCHRITTE = 60;
 const FRIST_MS = 15000;
+/** So lange darf ein Klick auf eine Meldung warten, bevor die Abfrage es neu versucht. */
+const KLICK_MS = 1000;
 
 /**
  * Zustand des Porträts im Dialogkopf: „ohne Kopf“ (Erzähler), „fehlt“, „kaputt“ oder „geladen“.
@@ -90,6 +94,24 @@ async function gespraechMitPortraets(seite: Page): Promise<string[]> {
   return zeilen;
 }
 
+/** Tippt Meldungen weg, bis wieder ein Dialog offen ist (höchstens FRIST_MS). */
+async function bisZumDialog(seite: Page): Promise<void> {
+  const dialog = seite.getByTestId("abenteuer-dialog");
+  const meldung = seite.getByTestId("abenteuer-meldung").getByRole("button", { name: "Weiter" });
+  await expect
+    .poll(
+      async () => {
+        // Während der Reise ins Diner liegt die Meldung unter der Blende: Klick kurz versuchen,
+        // die Abfrage wiederholt ihn.
+        if (await meldung.isVisible())
+          await meldung.click({ timeout: KLICK_MS }).catch(() => undefined);
+        return dialog.isVisible();
+      },
+      { timeout: FRIST_MS },
+    )
+    .toBe(true);
+}
+
 test("Diner-Abend: jede Zeile mit Sprecher zeigt ein Porträt, auch Ambrose geflüstert", async ({
   page,
 }) => {
@@ -97,13 +119,17 @@ test("Diner-Abend: jede Zeile mit Sprecher zeigt ein Porträt, auch Ambrose gefl
   await starteMitStand(page, {
     ...GRUNDSTAND,
     position: NEBEN_MAMA,
+    // Abends geht Mama gleich los (maple-falls-wohnzimmer.ink, diner_los); tagsüber schickt sie
+    // den Helden bis sieben zu Lily (Stundenbrücke H12, 9.12.2026).
+    spieluhr: ABENDS,
     dialogvariablen: { ...NACH_ERSTEM_ABEND, joGetroffen: true },
   });
   await page.getByTestId("abenteuer-aktion").click({ timeout: FRIST_MS });
   // Die Einladung im Wohnzimmer, dann geht ihr ins Diner (Kartenwechsel); dort spielt der
   // Eingang des Diners den Abend (Anwesenheit, 25.11.2026).
   const zeilen = await gespraechMitPortraets(page);
-  await expect(page.getByTestId("abenteuer-dialog")).toBeVisible({ timeout: FRIST_MS });
+  // Meldungen nach dem Gespräch (etwa „Deine ersten Münzen“) erst wegtippen, dann geht es weiter.
+  await bisZumDialog(page);
   zeilen.push(...(await gespraechMitPortraets(page)));
   expect(zeilen.some((z) => z.includes("Ketchup"))).toBe(true);
   expect(zeilen.some((z) => z.startsWith("Ambrose"))).toBe(true);

@@ -15,6 +15,7 @@
 import { phasenJeStellung } from "../../spiel/phasen";
 import { alsPgn } from "../../spiel/pgn";
 import { stellungen, type Partie } from "../../spiel/partie";
+import { GRENZE_PATZER } from "../../spiel/zuggrenzen";
 import { ausgangDerKurzform } from "../regeln/kurzform";
 import type { Kartenspiel } from "../schnittstelle/karten";
 import type { Ausgang, Partieergebnis, Schluesselmoment } from "../schnittstelle/partie";
@@ -51,16 +52,13 @@ export function momenteAus(partie: Partie): Schluesselmoment[] {
     fen: fens[halbzug] ?? partie.einstellung.startFen,
     gespielt: zug.san,
     besser: null,
-    klasse: zug.verlust >= PATZER_AB ? "patzer" : "fehler",
+    klasse: zug.verlust >= GRENZE_PATZER ? "patzer" : "fehler",
     verlust: zug.verlust,
     buchbezug: null,
     wessen: "gegner",
     phase: phasen[halbzug] ?? "mittelspiel",
   }));
 }
-
-/** Ab diesem Verlust in Bauern heißt ein Zug Patzer (wie die Zugklassen der Auswertung, grob). */
-const PATZER_AB = 3;
 
 /** Dauer der Partie in Sekunden aus der Uhr (null ohne Uhr: dann aus Beginn und Ende). */
 function sekundenAus(partie: Partie, beendet: Date): number {
@@ -111,7 +109,8 @@ export function partieergebnisAus(
 
 /**
  * Der Uhrstand am Ende aus Sicht des Lesers (nur mit Uhr, die lief): eigene Züge, ob er anfing,
- * Restzeit. Beispiel: Weiß, 39 Halbzüge, 6:10 übrig → { eigeneZuege: 20, begann: true, 370 000 }.
+ * Restzeit ohne geschenkte Zeit (Kühler Kopf, Vorgabe). Beispiel: Weiß, 39 Halbzüge, 6:10 übrig
+ * → { eigeneZuege: 20, begann: true, 370 000 }.
  */
 export function uhrbilanzAus(partie: Partie): {
   uhrbilanz?: NonNullable<Partieergebnis["uhrbilanz"]>;
@@ -121,5 +120,6 @@ export function uhrbilanzAus(partie: Partie): {
   const farbe = partie.einstellung.eigeneFarbe;
   const eigeneZuege = partie.zuege.filter((z) => z.von === "leser").length;
   const begann = partie.zuege[0]?.von === "leser";
-  return { uhrbilanz: { eigeneZuege, begann, restMs: uhr.restMs[farbe] } };
+  const geschenk = partie.einstellung.abenteuer?.zeitgeschenkMs ?? 0;
+  return { uhrbilanz: { eigeneZuege, begann, restMs: uhr.restMs[farbe] - geschenk } };
 }

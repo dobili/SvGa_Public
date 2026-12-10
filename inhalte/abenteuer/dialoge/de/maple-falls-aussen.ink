@@ -659,7 +659,7 @@ Lily sagt es vor sich hin wie einen Abzählreim. #sprecher:erzaehler
     Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler #uhr:10+1
 }
 Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler
-Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du hast Weiß. Acht Züge. #sprecher:erzaehler
+Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du bist am Zug. Acht Züge. #sprecher:erzaehler
 * [„Abgemacht.“]
     ~ beginnePartie("mapleFalls.caleb")
     -> END
@@ -679,7 +679,7 @@ Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du hast W
 - else:
     Caleb grinst. „Siehst du. Und jetzt du, Lily.“ #sprecher:erzaehler
 }
-Lily rutscht am Kreidebrett nach vorn. Sie hat Weiß. Du stellst dich daneben, die Hände in den Taschen. #sprecher:erzaehler
+Lily rutscht am Kreidebrett nach vorn und darf anfangen. Du stellst dich daneben, die Hände in den Taschen. #sprecher:erzaehler
 Du sagst nichts. Das ist das Schwerste an diesem Samstag. #sprecher:erzaehler
 Im zwölften Zug zieht Caleb seinen Turm in die Mitte. Lily zählt mit dem Finger, ganz leise. #sprecher:erzaehler #brett:haengenderturm
 Dann nimmt sie den Turm mit dem Springer und schaut kurz zu dir herüber. #sprecher:erzaehler

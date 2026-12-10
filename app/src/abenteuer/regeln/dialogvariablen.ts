@@ -9,6 +9,7 @@
  * Nadel `nadel<Ort>` („mapleFalls“ → `nadelMapleFalls`, 0 keine, 1 Bronze, 2 Silber, 3 Gold).
  * Reine Funktionen; die Oberwelt mischt das Ergebnis in `Abenteuerstand.dialogvariablen`.
  */
+import { bullyvariablen } from "./bullies";
 import type { Ausgang, Nadelstufe } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { saisonvariablen } from "./saison";
@@ -111,13 +112,15 @@ export function variablenNachRunde(runde: string, bestanden: boolean): Variablen
  * spricht dieselbe Figur an mehreren Orten (Ward tagsüber in der Hütte, abends auf der Parkbank),
  * und die erste Erzählzeile soll zum Ort passen (schwacher Durchlauf Akt 4, 24.11.2026).
  * Dazu `saison` und `saisonJahr` aus dem Gerätekalender (regeln/saison.ts, Saisonturniere
- * 6.12.2026): Die Turnierleiterin steht nur in der Saison auf der Karte. `jetzt` nur für Tests.
+ * 6.12.2026): Die Turnierleiterin steht nur in der Saison auf der Karte. Dazu die Variablen der
+ * Bullies aus dem Protokoll (regeln/bullies.ts). `jetzt` nur für Tests.
  */
 export function variablenAusBesitz(stand: Abenteuerstand, jetzt: Date = new Date()): Variablen {
   const variablen: Record<string, number | boolean | string> = {
     muenzen: stand.muenzen,
     hierKarte: stand.position.karte,
     ...saisonvariablen(jetzt),
+    ...bullyvariablen(stand.protokoll),
   };
   for (const g of stand.gegenstaende) variablen[`hat${grossAnfang(g)}`] = true;
   for (const k of stand.karten) variablen[`hatKarte${grossAnfang(k.kennung)}`] = k.anzahl > 0;

@@ -8,8 +8,9 @@
  * markiert.“ Die Daten baut pipeline/praxisbuch/baender.py aus demselben Lichess-Monat wie das
  * Praxisbuch (CC0) nach public/daten/eroeffnungsbaender.json. Diese Datei liest sie und wählt
  * aus; die Oberfläche steht in ui/komponenten/spielstart/Staerkewahl.tsx.
- * Abhängigkeiten: keine (reine Daten und Rechnung).
+ * Abhängigkeiten: engine/praxisbuch.ts (nur der Typ).
  */
+import type { Praxisbuch } from "../engine/praxisbuch";
 
 /** Weiß („w“) oder Schwarz („s“): wer die Eröffnung wählt. */
 export type Eroeffnungsseite = "w" | "s";
@@ -214,4 +215,21 @@ export function alsPraxiseintraege(
     ...daten.familien.flatMap((f) => f.varianten.map((v) => [v.name, v.folge, 0] as const)),
     ...daten.gambits.map((g) => [g.name, g.folge, 0] as const),
   ];
+}
+
+/**
+ * Das Praxisbuch mit den Eröffnungen nach Spielstärke dahinter (daten/laden.ts und Messläufe):
+ * Vorhandene Namen bleiben, angehängte tragen das Gewicht 0, doppelte Namen nur einmal.
+ * Warum eigene Funktion: Der Messlauf der Ansagen las nur praxisbuch.json und kannte deshalb
+ * „Bird Opening“ oder „Halloween Gambit“ nicht, die die App kennt (Befund S1, 10.12.2026).
+ * Beispiel: Buch mit „King's Gambit“ + Bänder mit „Bird Opening“ → beide Namen.
+ */
+export function praxisbuchMitBaendern(buch: Praxisbuch, baender: Eroeffnungsbaender): Praxisbuch {
+  const bekannt = new Set((buch.eroeffnungen ?? []).map(([name]) => name));
+  const neu = alsPraxiseintraege(baender).filter(([name]) => {
+    if (bekannt.has(name)) return false;
+    bekannt.add(name);
+    return true;
+  });
+  return { ...buch, eroeffnungen: [...(buch.eroeffnungen ?? []), ...neu] };
 }

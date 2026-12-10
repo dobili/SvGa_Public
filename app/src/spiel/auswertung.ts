@@ -15,6 +15,7 @@ import { lageVon, type Fehlerart } from "../engine/fehlerart";
 import { opferwert } from "../engine/opfer";
 import { stellungen, type Partie } from "./partie";
 import { sanZuUci } from "./zuege";
+import { GRENZE_FEHLER, GRENZE_PATZER, GRENZE_UNGENAU } from "./zuggrenzen";
 
 export { endwert } from "./mattwert"; // Endwert ohne Engine, seit RV2 in spiel/mattwert.ts
 
@@ -58,11 +59,8 @@ export const ZEICHEN_JE_KLASSE: Readonly<Record<Zugklasse, Zugzeichen | null>> =
   patzer: "??",
 };
 
-/** Grenzen aus Konzept 8.3: Verlust ab 3 „??“, ab 1,2 „?“, ab 0,5 „?!“ (Bauerneinheiten). */
-const GRENZE_PATZER = 3;
-/** Verlust in Bauern, ab dem ein Zug „?“ (Fehler) heißt; auch für andere Dateien. */
-export const GRENZE_FEHLER = 1.2;
-const GRENZE_UNGENAU = 0.5;
+/** Grenzen aus Konzept 8.3 stehen in spiel/zuggrenzen.ts; GRENZE_FEHLER auch für andere Dateien. */
+export { GRENZE_FEHLER };
 /** Pflichtenheft 5.3: Grobe Patzer (mehr als zwei Bauern) werden hervorgehoben. */
 export const GROBER_PATZER = 2;
 /** Bis zu diesem Verlust hinter dem besten Zug ist ein Zug „sehr gut“. */

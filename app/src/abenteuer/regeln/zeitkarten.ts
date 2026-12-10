@@ -82,7 +82,32 @@ export function mitZeitwirkung(partie: Partie, wirkung: Kartenwirkung, jetztMs: 
   const jetzt = restzeit(partie.uhr, farbe, jetztMs);
   const aenderung = Math.max(wirkung.sekunden * MS_JE_SEKUNDE, MINDESTREST_MS - jetzt);
   const restMs = { ...partie.uhr.restMs, [farbe]: partie.uhr.restMs[farbe] + aenderung };
-  return { ...partie, uhr: { ...partie.uhr, restMs } };
+  const mitUhr = { ...partie, uhr: { ...partie.uhr, restMs } };
+  return wirkung.wer === "leser" ? mitGeschenk(mitUhr, aenderung) : mitUhr;
+}
+
+/**
+ * Merkt die dem Leser geschenkte Zeit in der Partie, damit die Zeitwertung sie nicht als nicht
+ * genutzt zählt (sonst wirkte eine Blitzpartie mit Vorgabe wie Bullet). Ohne Abenteuerteil: unverändert.
+ */
+function mitGeschenk(partie: Partie, aenderungMs: number): Partie {
+  const abenteuer = partie.einstellung.abenteuer;
+  if (!abenteuer) return partie;
+  const zeitgeschenkMs = (abenteuer.zeitgeschenkMs ?? 0) + aenderungMs;
+  return {
+    ...partie,
+    einstellung: { ...partie.einstellung, abenteuer: { ...abenteuer, zeitgeschenkMs } },
+  };
+}
+
+/**
+ * Zeitvorgabe vor dem ersten Zug (Bullies, „Gib mir Zeit vor“): Sekunden zusätzlich auf die Uhr
+ * des Lesers, wie „Kühler Kopf“ (mitZeitwirkung). Ohne Partie, Uhr oder Vorgabe unverändert.
+ * Beispiel: Blitz 3 + 0 mit Vorgabe 180 → Leser 6:00, Bully 3:00.
+ */
+export function mitVorgabe(partie: Partie | null, sekunden: number | undefined): Partie | null {
+  if (!partie || !sekunden) return partie;
+  return mitZeitwirkung(partie, { art: "zeit", wer: "leser", sekunden }, Date.now());
 }
 
 /** Nimmt dieser Gegner ein Remisangebot überhaupt in Betracht? Straße und Clubmitglieder ja. */

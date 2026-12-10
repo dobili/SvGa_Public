@@ -14,6 +14,7 @@ class Regler {
     ziel: 1,
     setValueAtTime: () => undefined,
     exponentialRampToValueAtTime: () => undefined,
+    cancelScheduledValues: () => undefined,
     setTargetAtTime(wert: number) {
       this.ziel = wert;
     },

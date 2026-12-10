@@ -14,6 +14,7 @@ import type { Board } from "chessops/board";
 import { parsePgn, startingPosition } from "chessops/pgn";
 import { parseSan } from "chessops/san";
 import type { Color, Role } from "chessops/types";
+import { steinwert } from "../../schach/stellung";
 import { inEnglischerNotation } from "../../spiel/pgnimport";
 import type { Ausgang, Partieergebnis } from "../schnittstelle/partie";
 import type { Abenteuerstand, Staerkevergleich } from "../schnittstelle/spielstand";
@@ -50,14 +51,8 @@ export function allePartien(stand: Abenteuerstand): readonly Gespielte[] {
   return [...protokoll, ...revanchen];
 }
 
-/** Wert der Figuren ohne König (Kapitel 0). */
-const WERT: Readonly<Record<Exclude<Role, "king">, number>> = {
-  pawn: 1,
-  knight: 3,
-  bishop: 3,
-  rook: 5,
-  queen: 9,
-};
+/** Die Figuren, die als Material zählen (ohne König; Werte: schach/stellung.steinwert). */
+const MATERIAL: readonly Exclude<Role, "king">[] = ["pawn", "knight", "bishop", "rook", "queen"];
 
 /** Was die Schlussstellung über eine Partie sagt. */
 interface Schluss {
@@ -72,8 +67,8 @@ const merkliste = new Map<string, Schluss | null>();
 
 /** Material einer Farbe ohne König auf einem chessops-Brett. */
 function material(brett: Board, farbe: Color): number {
-  return (Object.keys(WERT) as (keyof typeof WERT)[]).reduce(
-    (summe, rolle) => summe + WERT[rolle] * brett.pieces(farbe, rolle).size(),
+  return MATERIAL.reduce(
+    (summe, rolle) => summe + steinwert(rolle) * brett.pieces(farbe, rolle).size(),
     0,
   );
 }

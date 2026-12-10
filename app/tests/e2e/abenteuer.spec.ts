@@ -48,6 +48,11 @@ async function kachel(seite: Page): Promise<string> {
 
 /** Höchstens so viele Schritte je Weg (die Räume sind kleiner). */
 const MAX_SCHRITTE = 20;
+/**
+ * So lange darf ein einzelner Schritt dauern. 3 s reichten auf einem überlasteten Läufer nicht
+ * (CI 10.12.2026: Lauf mit 52 statt 30 Minuten, der Held stand einen Schritt lang still).
+ */
+const SCHRITT_FRIST_MS = 6000;
 
 /**
  * Läuft Kachel für Kachel zum Ziel: Taste drücken, bis der Held die Kachel wechselt, loslassen,
@@ -59,7 +64,9 @@ async function laufeBis(seite: Page, taste: string, ziel: string): Promise<void>
     const vorher = await kachel(seite);
     await seite.keyboard.down(taste);
     try {
-      await expect.poll(() => kachel(seite), { timeout: 3000, intervals: [20] }).not.toBe(vorher);
+      await expect
+        .poll(() => kachel(seite), { timeout: SCHRITT_FRIST_MS, intervals: [20] })
+        .not.toBe(vorher);
     } finally {
       await seite.keyboard.up(taste);
     }

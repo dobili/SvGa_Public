@@ -2920,7 +2920,16 @@
           "ziel": {
             "karte": "pinewoodCamp.aussen",
             "objekt": "lagerfeuer"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht brueckeKanuGesehen",
+              "ziel": {
+                "karte": "pinewoodCamp.aussen",
+                "objekt": "kanus"
+              }
+            }
+          ]
         }
       ]
     },
@@ -4912,6 +4921,125 @@
             "karte": "siliconBay.kellerclub",
             "objekt": "linKeller"
           }
+        }
+      ]
+    },
+    {
+      "kennung": "riverton.bullyClique",
+      "titel": "quest.bullyClique.titel",
+      "typ": "begegnung",
+      "ort": "riverton",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "bullies.clique"
+      },
+      "schritte": [
+        {
+          "text": "quest.bullyClique.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "bullies.clique_erster",
+            "variable": "bullyErsterBesiegt"
+          },
+          "ziel": {
+            "karte": "riverton.bahnhofshalle",
+            "objekt": "zane"
+          },
+          "umwege": [
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "rae"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und bullyRaeBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "kip"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyZaneBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "zane"
+              }
+            }
+          ]
+        },
+        {
+          "text": "quest.bullyClique.schritt2",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "bullies.clique_zweiter",
+            "variable": "bullyZweiterBesiegt"
+          },
+          "ziel": {
+            "karte": "riverton.bahnhofshalle",
+            "objekt": "zane"
+          },
+          "umwege": [
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "rae"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und bullyRaeBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "kip"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyZaneBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "zane"
+              }
+            }
+          ]
+        },
+        {
+          "text": "quest.bullyClique.schritt3",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "bullies.clique_dritter",
+            "variable": "bullyCliqueBesiegt"
+          },
+          "ziel": {
+            "karte": "riverton.bahnhofshalle",
+            "objekt": "zane"
+          },
+          "umwege": [
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "rae"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und bullyRaeBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "kip"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyZaneBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "zane"
+              }
+            }
+          ]
         }
       ]
     }

@@ -82,6 +82,8 @@ export interface Spielwerk {
 /** Was der Tonmesser meldet (Oberflächentests, Pegelprotokoll): Musik, Spuren, Dialog, Raum. */
 export interface Tonmessung {
   readonly musik: string | null;
+  /** Was die Lage spielen will, auch stumm (Oberflächentests: Kampfmusik ohne Ton im Testbrowser). */
+  readonly soll: string | null;
   readonly spuren: Musikmessung | null;
   readonly dialog: boolean;
   readonly raum: number | null;
@@ -131,6 +133,7 @@ export class Tonregie {
     const werk = this.werk();
     return {
       musik: this.laut ? soll(this.lage).musik : null,
+      soll: soll(this.lage).musik,
       spuren: werk?.musikmessung?.() ?? null,
       dialog: this.dialogAktiv,
       raum: this.raum.pegel,

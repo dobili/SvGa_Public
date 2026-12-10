@@ -360,6 +360,12 @@
             }
           ]
         },
+        "vorgabe": {
+          "description": "Zeitvorgabe (Bullies, 10.12.2026: „Gib mir Zeit vor“): so viele Sekunden zusätzlich nur auf der Uhr des Lesers, wie mit der Karte „Kühler Kopf“; nur mit fester Zeit. Fehlend: keine",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
         "zaehltFuerApp": {
           "description": "Fehlend: ja für Partien aus der Grundstellung (Entscheidung A2)",
           "type": "boolean"

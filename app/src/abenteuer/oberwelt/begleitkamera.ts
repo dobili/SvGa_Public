@@ -8,7 +8,10 @@
  * Diese Datei entscheidet nur, wen die Kamera begleitet. Regeln:
  * - Ein `#schwenk` der Zeile hat Vorrang: keine Begleitung.
  * - Geht der Held selbst auf einem wartenden Weg, folgt die Kamera ihm wie bisher: keine Begleitung.
- * - Wege mit `>nebenbei` lassen den Dialog nicht warten und zählen nicht.
+ * - Wege mit `>nebenbei` lassen den Dialog nicht warten und zählen nur, wenn keine Figur wartend
+ *   geht und die Zeile erzählt oder der Gehende selbst spricht (Spieltest Akt 4, 10.12.2026: „Er
+ *   geht in den Saloon“ mit `>nebenbei`, die Kamera sprang zum Helden, man sah ihn nicht gehen).
+ *   Dann bleibt die Kamera bei ihm, bis die nächste Zeile kommt (useBuehne.ts).
  * - Von mehreren wartenden Figuren die, die am weitesten vom Helden entfernt steht (ihr Weg ist
  *   vermutlich der längste, auf sie wartet die Zeile).
  * Rolle im Gesamtbild: useBuehne.ts fragt hier, schwenkschicht.ts fährt (kamerafuehrung.ts).
@@ -20,24 +23,44 @@ import type { Versatz } from "./kameravoraus";
 
 /** Der Held heißt in `#gehe` so. */
 const HELD = "held";
+/** Sprecher der Erzählzeilen. */
+const ERZAEHLER = "erzaehler";
 
 /**
  * Wen die Kamera begleitet, oder null. Eingaben: Wege der Zeile, ob die Zeile ein `#schwenk` hat,
  * Lage einer Figur in Kartenpixeln (null: nicht auf der Karte), Lage des Helden.
  * Beispiel aus dem Spiel: Silicon Bay, `#gehe:victor>held` über gut 30 Felder → „victor“.
- * Sonderfälle: `#gehe:held>bigJoe` (wartend) → null; nur `>nebenbei` → null.
+ * Sonderfälle: `#gehe:held>bigJoe` (wartend) → null; nur `>nebenbei` → die gehende Figur, wenn
+ * der Erzähler oder sie selbst spricht, sonst null (die Kamera bleibt beim Sprecher).
  */
 export function begleitfigur(
   wege: readonly Wegauftrag[],
   mitSchwenk: boolean,
   lage: (name: string) => Versatz | null,
   held: Versatz,
+  sprecher?: string,
 ): string | null {
   if (mitSchwenk) return null;
   const wartend = wege.filter((w) => !w.nebenbei);
   if (wartend.some((w) => w.wer === HELD)) return null;
+  if (wartend.length === 0) {
+    const nebenbei = wege.filter(
+      (w) =>
+        w.wer !== HELD && (sprecher === undefined || sprecher === ERZAEHLER || sprecher === w.wer),
+    );
+    return entferntesteFigur(nebenbei, lage, held);
+  }
+  return entferntesteFigur(wartend, lage, held);
+}
+
+/** Von den Gehenden mit Lage auf der Karte die vom Helden entfernteste, sonst null. */
+function entferntesteFigur(
+  wege: readonly Wegauftrag[],
+  lage: (name: string) => Versatz | null,
+  held: Versatz,
+): string | null {
   let beste: { name: string; abstand: number } | null = null;
-  for (const weg of wartend) {
+  for (const weg of wege) {
     const punkt = lage(weg.wer);
     if (!punkt) continue;
     const abstand = Math.abs(punkt.x - held.x) + Math.abs(punkt.y - held.y);

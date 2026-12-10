@@ -570,34 +570,6 @@
       "feld": [55, 10]
     },
     {
-      "name": "steg",
-      "feld": [30, 12],
-      "eigenschaften": {
-        "durchgang": "unten"
-      }
-    },
-    {
-      "name": "steg",
-      "feld": [31, 12],
-      "eigenschaften": {
-        "durchgang": "unten"
-      }
-    },
-    {
-      "name": "stegSued",
-      "feld": [30, 19],
-      "eigenschaften": {
-        "durchgang": "oben"
-      }
-    },
-    {
-      "name": "stegSued",
-      "feld": [31, 19],
-      "eigenschaften": {
-        "durchgang": "oben"
-      }
-    },
-    {
       "name": "kai",
       "feld": [13, 20]
     },
@@ -623,7 +595,10 @@
     }
   ],
   "figuren": [
-    { "name": "botSamira", "feld": [48, 8] },
+    {
+      "name": "botSamira",
+      "feld": [48, 8]
+    },
     {
       "name": "botPhilipp",
       "feld": [37, 11]
@@ -631,6 +606,17 @@
     {
       "name": "botSvenja",
       "feld": [22, 11]
+    },
+    {
+      "name": "imogen",
+      "feld": [53, 9],
+      "blick": "rechts"
+    },
+    {
+      "name": "ruben",
+      "feld": [11, 20],
+      "sitzt": "oben",
+      "zustand": "sitzboden"
     }
   ],
   "belebung": [
@@ -815,30 +801,6 @@
         "verhalten": "ausweichen",
         "von": "60,47",
         "bis": "68,47"
-      }
-    },
-    {
-      "name": "imogen",
-      "typ": "statist",
-      "feld": [53, 9],
-      "eigenschaften": {
-        "bild": "statist.frau",
-        "tun": "steht mit dem Schlüsselbund an der Tafel",
-        "blick": "rechts",
-        "wann": "tag"
-      }
-    },
-    {
-      "name": "ruben",
-      "typ": "statist",
-      "feld": [11, 20],
-      "eigenschaften": {
-        "rolle": "hafen",
-        "tun": "sitzt auf dem Poller und sieht auf den Kahn",
-        "wann": "tag",
-        "blick": "rechts",
-        "zustand": "sitzboden",
-        "sitzt": "oben"
       }
     }
   ],

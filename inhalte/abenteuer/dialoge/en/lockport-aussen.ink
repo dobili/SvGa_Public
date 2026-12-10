@@ -59,7 +59,7 @@ Here's the board. #sprecher:imogen #stimmung:nachdenklich
 
 === tafel_geloest ===
 ~ lockportSteg = true
-Two targets with one move. You may cross the footbridge, I'll hold your arm. #sprecher:imogen #stimmung:nachdenklich
+Two targets with one move. I'll screw the railing back on, then the footbridge is open. #sprecher:imogen #stimmung:nachdenklich
 -> END
 
 === auszeit ===
@@ -74,7 +74,9 @@ First the water, then the boat. Sometimes you have to wait until the chamber is 
 === steg_s3 ===
 {lockportTafelSchleuseBestanden:
     ~ lockportSteg = true
-    Imogen takes your arm. Under the planks, the water rushes through the gate. #sprecher:erzaehler
+    // Befund 41 des Autors (10.12.2026): Seit S2 den Steg begehbar machte, läuft dieser Zweig nur noch
+    // in der gesperrten Fassung; ohne Imogen und ohne Sprung.
+    The footbridge is open again. Under the planks, the water rushes through the gate. #sprecher:erzaehler
     -> END
 }
 The footbridge railing lies unscrewed on the wall. A sign: “Autumn maintenance. Crossing only with the lockkeeper.” #sprecher:erzaehler
@@ -95,7 +97,9 @@ A barge without cargo is a house without people. #sprecher:ruben #stimmung:laech
 {lockportKahnrennenBestanden && not kahnrennenErledigt: -> kahnrennen_geloest}
 {not kahnrennenErledigt: -> kahnrennen_angebot}
 {lastkahnFrei:
+    // Befund 37 des Autors (10.12.2026): Wer Ruben anspricht, bekommt die Fahrt von ihm selbst.
     The Belle has work again. Riverton, Lockport, Ironwood, like the old days. #sprecher:ruben #stimmung:laechelt
+    -> lastkahn_fahrt
   - else:
     Two targets, one shot. That's how you take aim. #sprecher:ruben #stimmung:laechelt
     That's also how you fork. #sprecher:ruben #stimmung:laechelt
@@ -179,7 +183,10 @@ A brass bell hangs from a post on the bank. Imogen rings it for every barge that
     The Ashford Belle lies moored under her tarp. Without cargo she's going nowhere. #sprecher:erzaehler
     -> END
 }
-Ruben stands at the gangway. #sprecher:erzaehler
+Ruben calls over from the quay. #sprecher:erzaehler
+-> lastkahn_fahrt
+
+=== lastkahn_fahrt ===
 The Belle's about to cast off. 5 coins a trip. Where to? #sprecher:ruben #stimmung:laechelt
 * {muenzen < 5} [Come aboard (5 coins)]
     You don't have enough coins. Ruben shrugs. #sprecher:erzaehler

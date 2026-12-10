@@ -8,6 +8,7 @@
  * 2/3 (weltmassstab.ts). Kollision: Kacheleigenschaft `kollision`; Auslöser: Objektebene `ausloeser`.
  * Abhängigkeiten: phaser (MIT, docs/spiel/LIZENZEN.md), schnittstelle/spielstand.ts (Weltposition).
  */
+import { imGespraech } from "./gespraechsruhe";
 import Phaser from "phaser";
 import {
   liesAusloeser,
@@ -203,7 +204,8 @@ export class Oberweltszene extends Phaser.Scene {
     zeigeTeilchen(this, mitSchnee(this.daten.jahreszeit, this.daten.teilchen), true);
     this.steuerung = new Heldsteuerung(this.input.keyboard);
     this.gangart = new Gangartsteuerung(this.daten.rennenErlaubt === true, this.input.keyboard);
-    const faehrt = () => this.heldbild?.faehrt() === true; // Begleiter fahren mit (gefolgeschicht.ts)
+    // Begleiter fahren mit (gefolgeschicht.ts), im Gespräch steigen sie ab (gespraechsruhe.ts).
+    const faehrt = () => this.heldbild?.faehrt() === true && !imGespraech(this);
     richteGefolgeEin(this.fuehrungszugang(), () => this.blick, { ...this.daten, faehrt });
     this.auftritte = richteAuftritteEin(this.fuehrungszugang(), this.daten, this.auftrittFrei);
   }

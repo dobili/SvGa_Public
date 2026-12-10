@@ -38,14 +38,6 @@ GEPRUEFT: dict[str, str] = {
         "Das Schild der Stadt steht nur im Zweig nadelMapleFalls < 1; "
         "die Fassung gilt ab nadelMapleFalls >= 1."
     ),
-    "lockport.aussen|lockport-aussen-steg-offen.json|steg|schild": (
-        "In der Fassung (lockportSteg) ist die Tafel bestanden; "
-        "steg_s3 liest dann nur den ersten Zweig ohne Schild."
-    ),
-    "lockport.aussen|lockport-aussen-boot-an-land.json|steg|schild": (
-        "Die Taue kommen nach der Tafel (Szenenbeschreibung: „der Steg ist dann schon offen“); "
-        "Zweig ohne Schild."
-    ),
     "ironwood.aussen|ironwood-aussen-meisterschaft.json|busRiverton|bus": (
         "Der Text nennt die Buslinie und ihre Abfahrt, keinen stehenden Bus; die Fahrt zeigt ein Szenenbild."
     ),

@@ -58,12 +58,17 @@ test("Vorauszug im Blitz: Pfeil, dann nach dem Gegenzug von selbst gespielt", as
   await tippeZug(page, vorauszug);
   // Kam der Gegenzug schon vor dem Tipp, war es ein gewöhnlicher Zug; sonst steht der Pfeil.
   const nachTipp = (await page.evaluate(liesPartieImBrowser))?.zuege.length ?? 0;
+  // Der Gegenzug kann gleich danach kommen; dann ist der Vorzug schon gespielt und der Pfeil weg.
+  const zielzug = weiss ? "Nf3" : "Nf6";
   if (nachTipp === vorher) {
-    await expect(page.locator(`[data-pfeil="${vorauszug}"][data-farbe="blau"]`)).toBeVisible();
+    const pfeil = page.locator(`[data-pfeil="${vorauszug}"][data-farbe="blau"]`);
+    const gespielt = async () =>
+      (await page.evaluate(liesPartieImBrowser))?.zuege.includes(zielzug) ?? false;
+    await expect.poll(async () => (await pfeil.isVisible()) || (await gespielt())).toBe(true);
   }
   await expect
     .poll(async () => (await page.evaluate(liesPartieImBrowser))?.zuege, {
       timeout: ENGINE_FRIST,
     })
-    .toContain(weiss ? "Nf3" : "Nf6");
+    .toContain(zielzug);
 });

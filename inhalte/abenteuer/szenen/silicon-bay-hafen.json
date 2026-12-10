@@ -1065,7 +1065,7 @@
       "feld": [26, 16]
     }
   ],
-  "figuren": [],
+  "figuren": [{ "name": "rae", "feld": [30, 6], "blick": "rechts" }],
   "belebung": [
     {
       "name": "ames",

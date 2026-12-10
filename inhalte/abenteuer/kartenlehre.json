@@ -366,6 +366,28 @@
           "brett": "karteFingerzeig",
           "bild": 1
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "feld",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.fingerzeig.feldGold"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.fingerzeig.pfeilGold"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.fingerzeig.pfeilRot"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.fingerzeig.feldRot"
+        }
       ]
     },
     {
@@ -380,6 +402,18 @@
           "text": "kartenlehre.gefahrenradar.2",
           "brett": "karteGefahrenradar",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "feld",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.gefahrenradar.feldRot"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.gefahrenradar.pfeilRot"
         }
       ]
     },
@@ -396,6 +430,18 @@
           "brett": "karteZweiteChance",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.zweiteChance.pfeilRot"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.zweiteChance.pfeilGrau"
+        }
       ]
     },
     {
@@ -410,6 +456,13 @@
           "text": "kartenlehre.schutzengel.2",
           "brett": "karteSchutzengel",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.schutzengel.pfeilRot"
         }
       ]
     },
@@ -426,6 +479,13 @@
           "brett": "karteFluestern",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.fluestern.pfeilGold"
+        }
       ]
     },
     {
@@ -440,6 +500,13 @@
           "text": "kartenlehre.klaresFluestern.2",
           "brett": "karteKlaresFluestern",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.klaresFluestern.pfeilGold"
         }
       ]
     },
@@ -456,6 +523,28 @@
           "brett": "karteMentorzug",
           "bild": 1
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.mentorzug.pfeilGrau"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.mentorzug.pfeilGold"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.mentorzug.feldRot"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.mentorzug.pfeilRot"
+        }
       ]
     },
     {
@@ -470,6 +559,13 @@
           "text": "kartenlehre.vorgabe.2",
           "brett": "karteBauernvorgabe",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "feld",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.bauernvorgabe.feldRot"
         }
       ]
     },
@@ -486,6 +582,13 @@
           "brett": "karteSpringervorgabe",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "feld",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.springervorgabe.feldRot"
+        }
       ]
     },
     {
@@ -500,6 +603,13 @@
           "text": "kartenlehre.vorgabe.2",
           "brett": "karteLaeufervorgabe",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "feld",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.laeufervorgabe.feldRot"
         }
       ]
     },
@@ -516,6 +626,18 @@
           "brett": "karteSanduhr",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.sanduhr.pfeilRot"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.sanduhr.feldGrau"
+        }
       ]
     },
     {
@@ -530,6 +652,23 @@
           "text": "kartenlehre.zeit.2",
           "brett": "karteKuehlerKopf",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.kuehlerKopf.pfeilGrau"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.kuehlerKopf.pfeilRot"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.kuehlerKopf.feldGrau"
         }
       ]
     },
@@ -546,6 +685,18 @@
           "brett": "karteAuszeit",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.auszeit.pfeilRot"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.auszeit.feldGrau"
+        }
       ]
     },
     {
@@ -560,6 +711,13 @@
           "text": "kartenlehre.zeit.2",
           "brett": "karteLangeAuszeit",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "feld",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.langeAuszeit.feldGrau"
         }
       ]
     },
@@ -576,6 +734,18 @@
           "brett": "karteGruebelfalle",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.gruebelfalle.pfeilRot"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.gruebelfalle.feldGrau"
+        }
       ]
     },
     {
@@ -590,6 +760,13 @@
           "text": "kartenlehre.eile.2",
           "brett": "karteGrossesMaul",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "feld",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.grossesMaul.feldRot"
         }
       ]
     },
@@ -606,6 +783,13 @@
           "brett": "karteAblenkung",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "feld",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.ablenkung.feldRot"
+        }
       ]
     },
     {
@@ -620,6 +804,18 @@
           "text": "kartenlehre.wasDroht.2",
           "brett": "karteWasDroht",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.wasDroht.pfeilRot"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.wasDroht.pfeilGold"
         }
       ]
     },
@@ -636,6 +832,18 @@
           "brett": "karteWaage",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.waage.pfeilRot"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.waage.pfeilGrau"
+        }
       ]
     },
     {
@@ -650,6 +858,18 @@
           "text": "kartenlehre.remisangebot.2",
           "brett": "karteRemisangebot",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.remisangebot.pfeilGrau"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.remisangebot.feldGrau"
         }
       ]
     },
@@ -666,6 +886,18 @@
           "brett": "karteSchmeichelei",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.schmeichelei.pfeilGrau"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.schmeichelei.feldGrau"
+        }
       ]
     },
     {
@@ -681,6 +913,23 @@
           "brett": "karteFarbwahl",
           "bild": 0
         }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.farbwahl.pfeilGold"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.farbwahl.feldGold"
+        },
+        {
+          "zeichen": "feld",
+          "farbe": "grau",
+          "text": "kartenlehre.zeichen.farbwahl.feldGrau"
+        }
       ]
     },
     {
@@ -695,6 +944,18 @@
           "text": "kartenlehre.refresh.2",
           "brett": "karteRefresh",
           "bild": 0
+        }
+      ],
+      "zeichen": [
+        {
+          "zeichen": "pfeil",
+          "farbe": "gold",
+          "text": "kartenlehre.zeichen.refresh.pfeilGold"
+        },
+        {
+          "zeichen": "pfeil",
+          "farbe": "rot",
+          "text": "kartenlehre.zeichen.refresh.pfeilRot"
         }
       ]
     }

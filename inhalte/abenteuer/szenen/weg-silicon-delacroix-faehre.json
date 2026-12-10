@@ -1,7 +1,7 @@
 {
   "karte": "wegSiliconDelacroix.faehre",
   "art": "aussen",
-  "beschreibung": "Die Küstenfähre „Gulf Star“ auf offener See (Variante A, nach dem Ortsdokument): Deck aus dunklem Holz mit heller Metallreling, Bug nach Süden. Deckplan wie auf einer kleinen Passagierfähre (Durchsicht 7.12.2026): Am Heck das Fallreep in der Mitte, links und rechts davon je ein Poller mit aufgeschossener Leine. Dahinter das Achterdeck mit der Ladung, gelascht in zwei Blöcken an Back- und Steuerbord (zwei Container, Kisten und Fässer), dazwischen ein freier Mittelgang. Die Bordbar steht an der Rückwand des Salons; dort wartet der Schiffskoch Mr. Ruiz am runden Tisch mit Schachbrett. Mittschiffs der Salon als weißes Deckhaus mit der Rätseltafel an der Wand; auf seinem Dach die Brücke mit Fensterband nach vorn und der rote Schornstein; an beiden Seiten des Deckhauses je ein Rettungsboot längs zur Bordwand. Vor dem Salon ein Tisch unter einem Sonnenschirm und ein Liegestuhl unter dem zweiten Schirm, dann das Passagierdeck: Holzbänke in Reihen mit Blick zum Bug zu beiden Seiten eines Mittelgangs, Koffer an den Bänken, Münzferngläser an der Reling, eine Reihe Liegestühle vor dem Vorschiff, Rettungsringe in gleichen Abständen an beiden Seiten. Das Vorschiff ist Arbeitsdeck: Poller mit Leinen und die beiden Ankerwinden zu beiden Seiten, am spitzen Bug zwei Poller und in der Mitte frei die Rampe zum Anleger; dort der Tisch des Kapitäns. Ringsum die weiße Bordwand mit Bullaugen.",
+  "beschreibung": "Die Küstenfähre „Gulf Star“ auf offener See (Variante A, nach dem Ortsdokument): Deck aus dunklem Holz mit heller Metallreling, Bug nach Süden. Deckplan wie auf einer kleinen Passagierfähre (Durchsicht 7.12.2026): Am Heck das Fallreep in der Mitte, links und rechts davon je ein Poller mit aufgeschossener Leine. Dahinter das Achterdeck mit der Ladung, gelascht in zwei Blöcken an Back- und Steuerbord (zwei Container, Kisten und Fässer), dazwischen ein freier Mittelgang. Dahinter paarweise die Rettungsinseln im Gestell an der Reling, ein fester Decktisch mit angebauten Bänken und Längsbänke an beiden Relingen; am Fallreep Klampen und ein Rauchverbotsschild. Vor dem Salon die Ausgabe der Kombüse, an der Schiffskoch Mr. Ruiz steht, gegenüber ein festgeschraubter Mülleimer. Mittschiffs der Salon als weißes Deckhaus mit der Rätseltafel an der Wand; an beiden Seiten je ein Rettungsboot längs zur Bordwand, an den hinteren Ecken Pilzlüfter, an der Wand ein Feuerlöscherkasten, davor die Kiste „LIFE JACKETS“. Davor das Passagierdeck nach dem Vorbild der Golf-Fähren (Recherche 10.12.2026, Wunsch des Autors): feste Deckbänke aus Stahl und Holz mit Blick zum Bug zu beiden Seiten eines Mittelgangs, Rettungsringe in Halterungen paarweise an beiden Relingen; keine Liegestühle, Sonnenschirme, Gartenbänke oder herumstehenden Koffer mehr (nur die Passagierin sitzt auf ihrem). Vorn die Kajüte des Kapitäns mit offenem Steuerstand und gegenüber der Signalmast. Das Vorschiff ist Arbeitsdeck: Poller mit Leinen und die beiden Ankerwinden zu beiden Seiten, am spitzen Bug zwei Poller und zwei Klampen und in der Mitte frei die Rampe zum Anleger; dort der Tisch des Kapitäns. Ringsum die weiße Bordwand mit Bullaugen.",
   "boden": "gras",
   "wandart": "gras",
   "ufer": "rumpf",
@@ -885,22 +885,8 @@
       "runde7": true
     },
     {
-      "moebel": "fz9Bank",
-      "feld": [17, 42],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "fz10Koffer",
-      "feld": [12, 42]
-    },
-    {
-      "moebel": "fz10Koffer",
-      "feld": [20, 42]
-    },
-    {
-      "moebel": "sd6Liegestuhl",
-      "feld": [16, 38]
+      "moebel": "fzDeckbank",
+      "feld": [17, 42]
     },
     {
       "moebel": "fz12BullaugeLinks",
@@ -1149,10 +1135,6 @@
       "feld": [21, 17]
     },
     {
-      "moebel": "fzKioskGemini",
-      "feld": [11, 24]
-    },
-    {
       "moebel": "fzRettungsboot",
       "feld": [8, 29],
       "drehung": 90
@@ -1163,20 +1145,6 @@
       "drehung": 90
     },
     {
-      "moebel": "gc7Schirm",
-      "feld": [8, 36]
-    },
-    {
-      "moebel": "mf9Rundtisch",
-      "feld": [11, 38],
-      "versatz": [6, 11],
-      "massstab": 0.7
-    },
-    {
-      "moebel": "gc7Schirm",
-      "feld": [18, 36]
-    },
-    {
       "moebel": "ld5Rettungsring",
       "feld": [8, 40]
     },
@@ -1185,70 +1153,32 @@
       "feld": [21, 40]
     },
     {
-      "moebel": "fz9Bank",
-      "feld": [9, 42],
-      "versatz": [6, 8],
-      "massstab": 0.75
+      "moebel": "fzDeckbank",
+      "feld": [9, 42]
     },
     {
-      "moebel": "fz9Bank",
-      "feld": [9, 47],
-      "versatz": [6, 8],
-      "massstab": 0.75
+      "moebel": "fzDeckbank",
+      "feld": [9, 47]
     },
     {
-      "moebel": "fz9Bank",
-      "feld": [17, 47],
-      "versatz": [6, 8],
-      "massstab": 0.75
+      "moebel": "fzDeckbank",
+      "feld": [17, 47]
     },
     {
-      "moebel": "fz9Bank",
-      "feld": [9, 52],
-      "versatz": [6, 8],
-      "massstab": 0.75
+      "moebel": "fzDeckbank",
+      "feld": [9, 52]
     },
     {
-      "moebel": "fz9Bank",
-      "feld": [17, 52],
-      "versatz": [6, 8],
-      "massstab": 0.75
+      "moebel": "fzDeckbank",
+      "feld": [17, 52]
     },
     {
-      "moebel": "fz9Bank",
-      "feld": [9, 57],
-      "versatz": [6, 8],
-      "massstab": 0.75
+      "moebel": "fzDeckbank",
+      "feld": [9, 57]
     },
     {
-      "moebel": "fz9Bank",
-      "feld": [17, 57],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "fz10Koffer",
-      "feld": [12, 47]
-    },
-    {
-      "moebel": "fz10Fernglas",
-      "feld": [8, 44]
-    },
-    {
-      "moebel": "fz10Fernglas",
-      "feld": [21, 46]
-    },
-    {
-      "moebel": "fz10Fernglas",
-      "feld": [8, 55]
-    },
-    {
-      "moebel": "fz10Fernglas",
-      "feld": [21, 58]
-    },
-    {
-      "moebel": "sd6LiegestuhlGrau",
-      "feld": [9, 61]
+      "moebel": "fzDeckbank",
+      "feld": [17, 57]
     },
     {
       "moebel": "sd12Kajuete",
@@ -1258,18 +1188,6 @@
     {
       "moebel": "sd12Steuerstand",
       "feld": [13, 66]
-    },
-    {
-      "moebel": "sd6Liegestuhl",
-      "feld": [11, 61]
-    },
-    {
-      "moebel": "sd6Liegestuhl",
-      "feld": [17, 61]
-    },
-    {
-      "moebel": "sd6LiegestuhlGrau",
-      "feld": [19, 61]
     },
     {
       "moebel": "ld5Rettungsring",
@@ -1319,6 +1237,96 @@
       "feld": [0, 79],
       "versatz": [0, 2],
       "wenn": "kuesteInSicht"
+    },
+    {
+      "moebel": "fzDeckbank",
+      "feld": [9, 38]
+    },
+    {
+      "moebel": "fzDeckbank",
+      "feld": [17, 38]
+    },
+    {
+      "moebel": "rv5Muelleimer",
+      "feld": [12, 25]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [8, 49]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [21, 49]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [8, 55]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [21, 55]
+    },
+    {
+      "moebel": "sb27Signalmast",
+      "feld": [18, 61]
+    },
+    {
+      "moebel": "fzRettungsinsel",
+      "feld": [8, 15]
+    },
+    {
+      "moebel": "fzRettungsinselR",
+      "feld": [20, 15]
+    },
+    {
+      "moebel": "fzPilzluefter",
+      "feld": [11, 26]
+    },
+    {
+      "moebel": "fzPilzluefter",
+      "feld": [18, 26]
+    },
+    {
+      "moebel": "fzWestenkiste",
+      "feld": [9, 36]
+    },
+    {
+      "moebel": "fzFeuerloescher",
+      "feld": [11, 34],
+      "vorn": true,
+      "versatz": [2, 0]
+    },
+    {
+      "moebel": "fzKlampe",
+      "feld": [12, 5]
+    },
+    {
+      "moebel": "fzKlampe",
+      "feld": [17, 5]
+    },
+    {
+      "moebel": "fzKlampe",
+      "feld": [13, 72]
+    },
+    {
+      "moebel": "fzKlampe",
+      "feld": [16, 72]
+    },
+    {
+      "moebel": "fzRauchverbot",
+      "feld": [12, 6]
+    },
+    {
+      "moebel": "fzDecktisch",
+      "feld": [13, 19]
+    },
+    {
+      "moebel": "fzDeckbankLaengs",
+      "feld": [8, 20]
+    },
+    {
+      "moebel": "fzDeckbankLaengsR",
+      "feld": [20, 20]
     }
   ],
   "ausloeser": [
@@ -1498,7 +1506,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["einfach", "modern", "rustikal", "klassisch", "natur", "laendlich"],
+  "stil": [
+    "einfach",
+    "modern",
+    "rustikal",
+    "klassisch",
+    "natur",
+    "laendlich",
+    "maritim"
+  ],
   "datei": "karten/weg-silicon-delacroix-faehre.json",
   "wasserton": "meer",
   "sperren": [

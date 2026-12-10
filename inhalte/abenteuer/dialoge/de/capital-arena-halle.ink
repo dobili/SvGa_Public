@@ -176,21 +176,24 @@ VAR nadelSummitCity = 0
 {
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
     Runde eins gegen Bea Lindqvist, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
-    Bea ist Maes große Schwester. Sie hat bei Mrs. Okafor gelernt. #sprecher:erzaehler #gehe:held>12,13;bea>15,13
-    Sie wartet und will ein Remis von jedem, der ungeduldig wird. #sprecher:erzaehler #stelle:held>12,13>sitzt:rechts #stelle:bea>15,13>sitzt:links
+    // Spieltest 0.3.181 (S5, Punkt 7): Bea, Marcus und Tobias haben noch kein Stuhlbild (PixelLab-Mappe);
+    // bis dahin stehen sie vor ihrem Stuhl statt darauf (wie ohnesitzbild.json im Tagesablauf; daneben
+    // wären sie 4 Felder vom Helden am Rand des Bildausschnitts, sichtbarkeit.py).
+    Bea ist Maes große Schwester. Sie hat bei Mrs. Okafor gelernt. #sprecher:erzaehler #gehe:held>12,13;bea>15,14
+    Sie wartet und will ein Remis von jedem, der ungeduldig wird. #sprecher:erzaehler #stelle:held>12,13>sitzt:rechts
     -> runde1_spielen
 - not gespielt(ausgangCapitalArenaRunde2) or (alleGespielt() and ausgangCapitalArenaRunde2 != "sieg"):
     Runde zwei gegen Marcus Oyelaran, Tisch vier. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
-    Er sieht jede Gabel, bevor sie da ist. Er ist schnell und laut in seinen Zügen. #sprecher:erzaehler #gehe:held>10,13;marcus>7,13
-    Du setzt dich ihm gegenüber. #sprecher:erzaehler #stelle:held>10,13>sitzt:links #stelle:marcus>7,13>sitzt:rechts
+    Er sieht jede Gabel, bevor sie da ist. Er ist schnell und laut in seinen Zügen. #sprecher:erzaehler #gehe:held>10,13;marcus>7,14
+    Du setzt dich ihm gegenüber. #sprecher:erzaehler #stelle:held>10,13>sitzt:links
     -> runde2_spielen
 - not gespielt(ausgangCapitalArenaRunde3) or (alleGespielt() and ausgangCapitalArenaRunde3 != "sieg"):
     Tisch eins. Sinclair gegen … #sprecher:turnierleiterin #stimmung:ernst #musik:aus
     -> runde3_vorher
 - else:
     Runde vier gegen Tobias Wren, Tisch sechs, mit fester Uhr: fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
-    Er spielt, als würde das Haus brennen. Du behandelst die Uhr wie eine Figur, die du nicht vergisst. #sprecher:erzaehler #gehe:held>17,16;tobias>20,16
-    Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler #stelle:held>17,16>sitzt:rechts #stelle:tobias>20,16>sitzt:links
+    Er spielt, als würde das Haus brennen. Du behandelst die Uhr wie eine Figur, die du nicht vergisst. #sprecher:erzaehler #gehe:held>17,16;tobias>20,17
+    Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler #stelle:held>17,16>sitzt:rechts
     -> runde4_spielen
 }
 

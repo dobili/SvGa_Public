@@ -13,12 +13,16 @@ const {
 } = require("./gesamtsimulation-regeln.cjs");
 
 const MUENZEN_STRASSENSIEG = 10;
+const MUENZEN_BULLYSIEG = 40;
+const MUENZEN_CLIQUE = 100;
 const MUENZEN_RUNDE = 10;
 const AUSGAENGE = ["abgebrochen", "niederlage", "remis", "sieg"];
 
 function spielePartie(welt, st, b) {
   if (!welt.begegnungen.has(b)) st.meldungen.add(`Begegnung fehlt: ${b}`);
   const n = (st.partien[b] = (st.partien[b] || 0) + 1);
+  // Folge der Partien mit Karte (farbzaehlung.cjs: Anteil Weiß je Akt, 10.12.2026).
+  (st.partienfolge = st.partienfolge || []).push({ begegnung: b, karte: st.karte });
   const a = st.chaos
     ? st.chaos.ausgang(b)
     : AUSGAENGE[Math.min(n, AUSGAENGE.length) - 1];
@@ -26,7 +30,9 @@ function spielePartie(welt, st, b) {
   st.vars["ausgang" + name] = a;
   // Wirtschaft: nur der erste Sieg gegen einen Straßengegner (MUENZEN.strassensieg, regeln/muenzen.ts
   // strassensiegMuenzen; Entscheidung des Autors 8.12.2026: Revanchen bringen keine Münzen).
-  if (a === "sieg" && welt.rolle[b] === "strasse") {
+  const bully = welt.bully[b];
+  if (bully) bullyErgebnis(welt, st, bully, a);
+  else if (a === "sieg" && welt.rolle[b] === "strasse") {
     if (!st.vars["siege" + name]) verdiene(st, MUENZEN_STRASSENSIEG, "strasse");
   }
   if (welt.rolle[b] === "clubchef" && n === 1)
@@ -43,6 +49,30 @@ function spielePartie(welt, st, b) {
   if (a !== "abgebrochen")
     melde(welt, st, { art: "partie", begegnung: b, ausgang: [a] });
   return a;
+}
+
+/**
+ * Bullies wie die App (regeln/bullies.ts, regeln/muenzen.ts): Münzen nur für den ersten Sieg je
+ * Bully, gleich über welche Fassung der Begegnung (Vorgabe, 3 + 2); Sieg, Niederlagen und Clique.
+ */
+function bullyErgebnis(welt, st, name, a) {
+  if (a === "sieg" && !st.vars["bully" + name + "Besiegt"]) {
+    verdiene(st, MUENZEN_BULLYSIEG, "strasse");
+    st.vars["bully" + name + "Besiegt"] = true;
+  }
+  if (a === "niederlage") {
+    const n = "bully" + name + "Niederlagen";
+    st.vars[n] = (st.vars[n] || 0) + 1;
+  }
+  const alle = [...new Set(Object.values(welt.bully))];
+  if (
+    st.vars.bullyCliqueBesiegt ||
+    !alle.every((x) => st.vars["bully" + x + "Besiegt"])
+  )
+    return;
+  st.vars.bullyCliqueBesiegt = true;
+  // Mit „Kühler Kopf“ im Besitz Münzen statt der Karte (cliqueMuenzen in regeln/bullies.ts).
+  if ((st.karten.kuehlerKopf || 0) > 0) verdiene(st, MUENZEN_CLIQUE, "strasse");
 }
 
 /** Wie die App (regeln/dialogvariablen.ts): Nach jeder gespielten Runde gilt sie als versucht. */
@@ -114,12 +144,22 @@ function kaufeEin(st, laden) {
 
 /** Runde, Partieform oder Partie aus den Folgen; Rückgabe { art, kennung, ausgang } oder null. */
 function spieleFolge(welt, st, f) {
-  if (f.runde) return { art: "runde", kennung: f.runde, ausgang: spieleRunde(welt, st, f.runde) };
+  if (f.runde)
+    return {
+      art: "runde",
+      kennung: f.runde,
+      ausgang: spieleRunde(welt, st, f.runde),
+    };
   if (f.partieform) {
     const ausgang = spielePartieform(welt, st, f.partieform);
     return { art: "partieform", kennung: f.partieform, ausgang };
   }
-  if (f.partie) return { art: "partie", kennung: f.partie, ausgang: spielePartie(welt, st, f.partie) };
+  if (f.partie)
+    return {
+      art: "partie",
+      kennung: f.partie,
+      ausgang: spielePartie(welt, st, f.partie),
+    };
   return null;
 }
 
@@ -135,4 +175,4 @@ function rueckmeldeknoten(welt, f, ergebnis) {
   return danach || f.knoten || null;
 }
 
-module.exports = { kaufeEin, spieleFolge, rueckmeldeknoten };
+module.exports = { kaufeEin, spieleFolge, rueckmeldeknoten, bullyErgebnis };

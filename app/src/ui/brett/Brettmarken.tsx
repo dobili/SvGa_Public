@@ -238,7 +238,8 @@ export function Pfeil({
     y2: form.schaftBis.y,
   };
   return (
-    <g>
+    // Für die Oberflächentests (Vorauszug, 10.12.2026): welcher Pfeil in welcher Farbe.
+    <g data-pfeil={`${von}${nach}`} data-farbe={farbe}>
       <line
         {...linie}
         stroke={kontur}

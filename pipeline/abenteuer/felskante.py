@@ -26,8 +26,16 @@ import sys
 from dataclasses import dataclass
 
 from pipeline.abenteuer.kartenbau import INHALTE
-from pipeline.abenteuer.klippe import hochseite
+from pipeline.abenteuer.klippe import (
+    HOEHE_STANDARD,
+    REIHE_OBEN,
+    REIHE_RAND,
+    grasboden,
+    hochseite,
+    klippenfeld,
+)
 from pipeline.abenteuer.klippenrolle import WAND, rolle
+from pipeline.abenteuer.seitenkante import schraege_seitenkanten
 
 Feld = tuple[int, int]
 WEICH_REIHEN = 2  # wie felsbahn.WEICH_REIHEN: so hoch darf eine weiche Stufe sein
@@ -35,8 +43,21 @@ LUECKE = 2  # so viele Reihen Abstand zwischen zwei Streifen gelten als Unterbre
 MINDESTLAENGE = 2  # so hoch muss jedes der beiden Stücke sein (sonst Stufe einer Schräge)
 WANDROLLEN = frozenset({"kante", "wand", "fuss"})
 
+# Probe 10.12.2026: Der Zeichner ließ den Streifen an diesen Stellen testweise weg; alle 68 Felskarten
+# blieben pixelgleich (Felsplastik und Fuß decken ihn). Sichtbar ist dort der Umriss am Bandende.
+PIXELGLEICH = "unsichtbar: Streifen weggelassen, Bild pixelgleich (Probe 10.12.2026)"
+
 # „szene:x,y:art“ → Grund.
-GEPRUEFT: dict[str, str] = {}
+GEPRUEFT: dict[str, str] = {
+    "weg-cedar-riverton-bahndamm:12,0:vor_suedwand": PIXELGLEICH,
+    "weg-delacroix-desert-canyonpfad:28,10:vor_suedwand": PIXELGLEICH,
+    "weg-delacroix-desert-canyonpfad:28,11:vor_suedwand": PIXELGLEICH,
+    "weg-delacroix-desert-canyonpfad:28,12:vor_suedwand": PIXELGLEICH,
+    "weg-pinewood-ghost-canyonrand:142,19:vor_suedwand": PIXELGLEICH,
+    "weg-pinewood-ghost-canyonrand:142,20:vor_suedwand": PIXELGLEICH,
+    "weg-pinewood-ghost-canyonrand:142,21:vor_suedwand": PIXELGLEICH,
+    "weg-pinewood-ghost-canyonrand:142,22:vor_suedwand": PIXELGLEICH,
+}
 
 
 @dataclass(frozen=True)
@@ -69,14 +90,24 @@ def weiche_stufe(zeilen: list[str], x: int, y: int) -> bool:
     return False
 
 
-def streifen(zeilen: list[str]) -> dict[Feld, str]:
-    """Felder mit Seitenstreifen und die Seite der Hochfläche („links“ oder „rechts“)."""
+def streifen(zeilen: list[str], szene: dict | None = None) -> dict[Feld, str]:
+    """Felder mit Seitenstreifen und die Seite der Hochfläche („links“ oder „rechts“).
+
+    Genau wie ``klippenbild._seitenwaende``: dazu die Kachel der Kante (nur obere Fläche oder Rand
+    tragen den Streifen) und die Seitenkanten mit schrägem Fuß (``seitenkante``).
+    """
+    szene = szene or {}
+    gras, hoehe = grasboden(szene), int(szene.get("klippenhoehe", HOEHE_STANDARD))
+    schraeg = schraege_seitenkanten(zeilen)
     ergebnis = {}
     for y, zeile in enumerate(zeilen):
         for x, zeichen in enumerate(zeile):
             if zeichen != WAND or not 0 < x < len(zeile) - 1 or weiche_stufe(zeilen, x, y):
                 continue
-            if seite := hochseite(zeilen, x, y):
+            seite = hochseite(zeilen, x, y) or schraeg.get((x, y))
+            feld = klippenfeld(zeilen, x, y, gras, hoehe) if seite else None
+            feld = (feld[0], REIHE_OBEN) if feld and (x, y) in schraeg else feld
+            if feld is not None and feld[1] in (REIHE_OBEN, REIHE_RAND):
                 ergebnis[(x, y)] = seite
     return ergebnis
 
@@ -107,12 +138,12 @@ def unterbrochen(felder: dict[Feld, str]) -> list[Feld]:
     return funde
 
 
-def vor_suedwand(zeilen: list[str], felder: dict[Feld, str]) -> list[Feld]:
-    """Streifenfelder, deren Nachbar auf der Hochseite eine Felswand von Süden ist."""
+def vor_suedwand(zeilen: list[str], felder: dict[Feld, str], hoehe: int = HOEHE_STANDARD) -> list[Feld]:
+    """Streifenfelder, deren Nachbar auf der Hochseite eine Felswand von Süden ist (Kantenhöhe der Szene)."""
     funde = []
     for (x, y), seite in felder.items():
         nachbar = x - 1 if seite == "links" else x + 1
-        if rolle(zeilen, nachbar, y) in WANDROLLEN and rolle(zeilen, x, y) is None:
+        if rolle(zeilen, nachbar, y, hoehe) in WANDROLLEN and rolle(zeilen, x, y, hoehe) is None:
             funde.append((x, y))
     return funde
 
@@ -120,16 +151,16 @@ def vor_suedwand(zeilen: list[str], felder: dict[Feld, str]) -> list[Feld]:
 def pruefe_szene(name: str, szene: dict) -> list[Befund]:
     """Befunde einer Außenkarte mit Felsen."""
     zeilen = szene.get("raster", [])
-    if szene.get("art") != "aussen" or not zeilen:
+    if szene.get("art") != "aussen" or szene.get("kante") != "klippe" or not zeilen:
         return []
-    felder = streifen(zeilen)
+    felder = streifen(zeilen, szene)
     befunde = [
         Befund(name, f, "unterbrochen", "Seitenwand bricht ab und setzt versetzt wieder an (durchziehen)")
         for f in unterbrochen(felder)
     ]
     befunde += [
         Befund(name, f, "vor_suedwand", "Seitenwand neben einer Felswand, die man von oben sieht")
-        for f in vor_suedwand(zeilen, felder)
+        for f in vor_suedwand(zeilen, felder, int(szene.get("klippenhoehe", HOEHE_STANDARD)))
     ]
     return befunde
 

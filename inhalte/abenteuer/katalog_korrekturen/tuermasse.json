@@ -878,6 +878,10 @@
     "herkunft": "nicht messbar",
     "grund": "Eingang oben über die Außentreppe, im Bild kaum zu sehen; im Bild geprüft"
   },
+  "spiel/eigene/stellwerk_ziegel_neu.png": {
+    "herkunft": "nicht messbar",
+    "grund": "Tür seitlich auf dem Treppenabsatz (Bauteil tuer 40,26 bis 46,40, perspektivisch nur 6 px breit), Eingang oben über die Außentreppe wie beim alten Stellwerk; im Bild geprüft 10.12.2026"
+  },
   "spiel/eigene/tunnelportal_west_4.png": {
     "herkunft": "nicht messbar",
     "grund": "keine Tür im Bild (Tunnelportal, breiter als jede Figur), im Bild geprüft 24.11.2026"

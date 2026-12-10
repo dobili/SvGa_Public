@@ -77,7 +77,7 @@ _STREIFEN = "gerader Randstreifen (sandRotRand) neben dunklem Felsboden"
 OFFEN: dict[str, str] = {
     "maple-falls-park-steg-neu|15,3|_": _UFERECKE,
     "weg-cedar-riverton-bahndamm|12,9|_": _ECKE,
-    **{f"weg-cedar-riverton-bahndamm|{x},9|_": _DAMMENDE for x in range(116, 120)},
+    "weg-cedar-riverton-bahndamm|117,9|_": _DAMMENDE,
     **{f"weg-delacroix-desert-canyonpfad|158,{y}||": _GLEISBETT for y in range(4, 8)},
     "weg-delacroix-desert-canyonpfad|0,16||": "Randspalte am linken Kartenrand anders gezeichnet",
     **{f"weg-pinewood-ghost-canyonrand|141,{y}||": _STREIFEN for y in range(23, 34)},

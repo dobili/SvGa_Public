@@ -390,6 +390,11 @@
     {
       "name": "lou",
       "feld": [12, 9]
+    },
+    {
+      "name": "notzeltjunge",
+      "feld": [6, 9],
+      "blick": "rechts"
     }
   ],
   "belebung": [

@@ -937,6 +937,33 @@
       ]
     },
     {
+      "kennung": "portDelacroix.notzeltjunge",
+      "name": "figur.notzeltjunge.name",
+      "portraet": "portraets/zeitungsjunge.svg",
+      "rolle": "story",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -350
+      },
+      "gewichte": {
+        "figurHaengen": 1.5
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        },
+        {
+          "art": "fehlerart",
+          "wert": "figurHaengen"
+        }
+      ]
+    },
+    {
       "kennung": "portDelacroix.celeste",
       "name": "figur.celeste.name",
       "rolle": "story",

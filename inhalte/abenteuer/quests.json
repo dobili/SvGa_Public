@@ -1886,6 +1886,10 @@
           "ereignis": {
             "art": "aufgaben",
             "runde": "portDelacroix.simultan"
+          },
+          "ziel": {
+            "karte": "portDelacroix.turnhalle",
+            "objekt": "odile"
           }
         },
         {

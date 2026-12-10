@@ -151,4 +151,7 @@ GEMELDET: dict[str, str] = {
     ),
     "ort:Garage:ironwood-kantine.big_joe_nach_kauf@ironwood.kantine": GARAGE,
     "ort:Garage:ironwood-kantine.big_joe_nach_sieg@ironwood.kantine": GARAGE,
+    "handelt:notzeltjunge:port-delacroix-turnhalle.vorwurf_stufen@portDelacroix.aussen": (
+        "Die Zeile nennt das Notzelt, aus dem Mama kommt, nicht den Jungen aus dem Notzelt (Name der Figur seit Befund 15, 10.12.2026)"
+    ),
 }

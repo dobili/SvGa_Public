@@ -26,6 +26,11 @@ Figur neu ist.
   hoch; der Paketbau füllt die Bilder auf 32×32 auf, Füße unten.
 - Erwachsene: ohne diesen Zusatz; geprüft wird nach dem Erzeugen, dass sie höchstens 32 Pixel hoch
   sind.
+- Kopfanteil (Kopfhöhe durch Figurhöhe, Entscheidung des Autors 10.12.2026): Neue Erwachsene und
+  Alte höchstens 0,52, Ziel 0,45 bis 0,50 wie Coach Delgado; Kopf Höhe zu Breite etwa wie Delgado
+  (Süd/Nord 0,93, Ost/West 0,72). Nach dem Erzeugen messen (`pipeline.abenteuer.figurstil`, Lineal-Bild)
+  und bei zu großem Kopf in PixelLab neu erzeugen, nicht nachträglich beschneiden. Die bestehenden
+  Figuren bleiben im Original (Befund 44/45).
 
 ## Prompt-Vorlage (englisch, für PixelLab)
 

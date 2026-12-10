@@ -10020,3 +10020,13 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   (ton/musikblende.ts). Ein Wechsel mitten in der Blende verwirft die geplanten Rampen des
   einblendenden Stücks, damit es nicht später doch laut wird. Geräusche überblenden weiter wie
   bisher (1,5 s zugleich).
+- Scheue Tierarten (Befund des Autors 10.12.2026, Pelikane am Kai): `tierarten.json` hat eine
+  Liste `scheu` (derzeit nur „pelikan“). Tiere dieser Arten fliehen auch im Sitzen, Stehen und
+  Grasen wie „ausweichen“ (näher als 3 Felder → 2 Felder weg) und ruhen danach am neuen Platz
+  (oberwelt/scheutiere.ts). Die Regel gilt für die Art überall, unabhängig vom Verhalten der Szene.
+- Fensterhöhe im Abenteuer (Befund des Autors 10.12.2026, Partievorbereitung): Alle Fenster über der
+  Welt rechnen mit `--welt-hoehe` (100dvh ohne die sicheren Ränder oben und unten, abenteuer.css)
+  statt mit 100dvh. Der untere Rand ist als `--sicher-unten` in basis.css benannt, damit der Test
+  die Ränder eines iPhone nachstellen kann (abenteuer-knopffenster.spec.ts).
+- Vorführung: ◀ ▶ und „Weiter“ stehen in einer Knopfreihe, die zusammen unten klebt (Befund des
+  Autors 10.12.2026, Goldmünzen-Partie: der klebende „Weiter“ allein deckte ◀ ▶ halb zu).

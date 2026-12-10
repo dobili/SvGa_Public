@@ -7091,6 +7091,8 @@
     },
     "mfDoppeltuerSuedHolz": {
       "quelle": "spiel/eigene/doppeltuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f15/doppeltuer_sued_holz.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -7233,6 +7235,8 @@
     },
     "mf21Wartehaeuschen": {
       "quelle": "spiel/eigene/wartehaeuschen_glas.png",
+      "quelle_fein": "spiel/eigene/f15/wartehaeuschen_glas.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "kollision": true,
@@ -7338,6 +7342,8 @@
     },
     "mf27Parkbank": {
       "quelle": "spiel/eigene/parkbank_holz.png",
+      "quelle_fein": "spiel/eigene/f15/parkbank_holz.png",
+      "fein": 1.5,
       "sitzkante": 0.75,
       "breite": 32,
       "hoehe": 32,
@@ -7362,6 +7368,8 @@
     },
     "mf27DachKlimageraet": {
       "quelle": "spiel/eigene/dach_klimageraet.png",
+      "quelle_fein": "spiel/eigene/f15/dach_klimageraet.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -7374,6 +7382,8 @@
     },
     "mf27DachLuke": {
       "quelle": "spiel/eigene/dach_luke.png",
+      "quelle_fein": "spiel/eigene/f15/dach_luke.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -7386,6 +7396,8 @@
     },
     "mf27DachLueftungsrohr": {
       "quelle": "spiel/eigene/dach_lueftungsrohr.png",
+      "quelle_fein": "spiel/eigene/f15/dach_lueftungsrohr.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

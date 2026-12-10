@@ -1152,6 +1152,8 @@
     },
     "scThermometer": {
       "quelle": "spiel/eigene/thermometer_brett.png",
+      "quelle_fein": "spiel/eigene/f15/thermometer_brett.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -1164,6 +1166,8 @@
     },
     "sc16Seilrad": {
       "quelle": "spiel/eigene/seilrad.png",
+      "quelle_fein": "spiel/eigene/f15/seilrad.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 96,
       "kollision": true,
@@ -1215,6 +1219,8 @@
     },
     "sc16GelaenderEcke": {
       "quelle": "spiel/eigene/bergstation_gelaender_ecke.png",
+      "quelle_fein": "spiel/eigene/f15/bergstation_gelaender_ecke.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -1326,6 +1332,8 @@
     },
     "sc27RegalSeile": {
       "quelle": "spiel/eigene/bergregal_seile.png",
+      "quelle_fein": "spiel/eigene/f15/bergregal_seile.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -1391,6 +1399,8 @@
     },
     "sc27BankHolz": {
       "quelle": "spiel/eigene/holzbank_hell.png",
+      "quelle_fein": "spiel/eigene/f15/holzbank_hell.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
@@ -1440,6 +1450,8 @@
     },
     "sc27Bierbank": {
       "quelle": "spiel/eigene/bierbank_garnitur.png",
+      "quelle_fein": "spiel/eigene/f15/bierbank_garnitur.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "platte": [2, 4, 46, 16],

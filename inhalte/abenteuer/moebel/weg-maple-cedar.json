@@ -1526,6 +1526,8 @@
     },
     "wgSteinBrett": {
       "quelle": "spiel/eigene/stein_brett_trocken.png",
+      "quelle_fein": "spiel/eigene/f15/stein_brett_trocken.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1548,6 +1550,8 @@
     },
     "wgSteinBrettNass": {
       "quelle": "spiel/eigene/stein_brett_nass.png",
+      "quelle_fein": "spiel/eigene/f15/stein_brett_nass.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1570,6 +1574,8 @@
     },
     "wgEhrlichkeitskasse": {
       "quelle": "spiel/eigene/kasse_apfelstand_zettel.png",
+      "quelle_fein": "spiel/eigene/f15/kasse_apfelstand_zettel.png",
+      "fein": 1.5,
       "breite": 12,
       "hoehe": 14,
       "kollision": true,
@@ -1640,6 +1646,8 @@
     },
     "wg6BootLaengsAnLand": {
       "quelle": "spiel/eigene/ruderboot_kieloben.png",
+      "quelle_fein": "spiel/eigene/f15/ruderboot_kieloben.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 32,

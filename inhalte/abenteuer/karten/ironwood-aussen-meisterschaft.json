@@ -23921,7 +23921,7 @@
      "name": "wr5Kohl",
      "type": "moebel",
      "x": 904,
-     "y": 918,
+     "y": 912,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23930,7 +23930,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 922
+       "value": 916
       },
       {
        "name": "kollision",

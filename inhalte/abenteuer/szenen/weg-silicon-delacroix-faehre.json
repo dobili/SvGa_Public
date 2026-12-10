@@ -857,7 +857,8 @@
     },
     {
       "moebel": "sd12Kombuese",
-      "feld": [18, 24]
+      "feld": [18, 24],
+      "versatz": [-7, 0]
     },
     {
       "moebel": "fzDeckhausGemini",

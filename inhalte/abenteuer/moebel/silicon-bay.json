@@ -6071,6 +6071,8 @@
     },
     "sb27Signalmast": {
       "quelle": "spiel/eigene/signalmast.png",
+      "quelle_fein": "spiel/eigene/signalmast_fein.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

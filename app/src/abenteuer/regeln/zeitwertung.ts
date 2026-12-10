@@ -18,14 +18,14 @@
  * Abhängigkeiten: keine.
  */
 
-/** Die Zeitklassen von der schnellsten zur langsamsten (Namen wie spiel/zeitklasse.ts). */
+/** Die Zeitklassen von der schnellsten zur langsamsten (spiel/zeitklasse.ts übernimmt sie). */
 export const ZEITWERTUNG_KLASSEN = ["bullet", "blitz", "schnell", "klassisch"] as const;
 export type Zeitwertungsklasse = (typeof ZEITWERTUNG_KLASSEN)[number];
 
 /** Erst ab so vielen eigenen Zügen zählt die genutzte Zeit. */
 export const MINDESTZUEGE_ZEITWERTUNG = 20;
-/** Lichess rechnet mit 40 Zügen je Partie. */
-const ZUEGE_JE_PARTIE = 40;
+/** Lichess rechnet mit 40 Zügen je Partie (auch spiel/genutztezeit.ts). */
+export const ZUEGE_JE_PARTIE = 40;
 const SEKUNDE_MS = 1000;
 /** Obergrenzen der geschätzten Dauer je Seite in Sekunden (Lichess). */
 const GRENZE_BULLET_S = 180;
@@ -84,14 +84,25 @@ export function klasseDerBedenkzeit(grundzeitMs: number, zuschlagMs: number): Ze
  * Eine Zeitüberschreitung nutzt die ganze Zeit; die Klasse bleibt dann die eingestellte.
  */
 export function zeitwertung(bilanz: Uhrbilanz): Zeitwertung | null {
-  const { grundzeitMs, zuschlagMs, eigeneZuege, begann, restMs } = bilanz;
+  const { grundzeitMs, zuschlagMs, eigeneZuege } = bilanz;
   if (eigeneZuege < MINDESTZUEGE_ZEITWERTUNG) return null;
-  const zuschlaege = begann ? eigeneZuege - 1 : eigeneZuege;
-  const genutztMs = Math.max(0, grundzeitMs + zuschlaege * zuschlagMs - restMs);
+  const genutztMs = genutzteZeitMs(bilanz);
   const schnittMs = genutztMs / eigeneZuege;
   const eingestellt = klasseDerBedenkzeit(grundzeitMs, zuschlagMs);
   const effektiv = klasseDerDauer(schnittMs * ZUEGE_JE_PARTIE);
   return { genutztMs, schnittMs, eingestellt, gewertet: schnellere(eingestellt, effektiv) };
+}
+
+/**
+ * Genutzte Bedenkzeit des Lesers: Grundzeit + Zuschläge − Restzeit, mindestens 0. Der erste Zug
+ * der Partie bekommt keinen Zuschlag (spiel/uhr.ts). Auch die App rechnet so (spiel/genutztezeit.ts,
+ * seit der Durchsicht der Doppelstrukturen 10.12.2026 über diese Funktion).
+ * Beispiel: 15 + 10, Weiß, 20 Züge, 16:50 übrig → 15:00 + 19 × 10 s − 16:50 = 80 s.
+ */
+export function genutzteZeitMs(bilanz: Uhrbilanz): number {
+  const { grundzeitMs, zuschlagMs, eigeneZuege, begann, restMs } = bilanz;
+  const zuschlaege = begann ? Math.max(0, eigeneZuege - 1) : eigeneZuege;
+  return Math.max(0, grundzeitMs + zuschlaege * zuschlagMs - restMs);
 }
 
 /** Die schnellere zweier Klassen. Beispiel: „schnell“ und „blitz“ → „blitz“. */

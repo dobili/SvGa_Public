@@ -13,16 +13,20 @@
  * in eine langsamere Klasse heben (wer in Zeitnot gerät, hat trotzdem schnell gespielt), und erst
  * ab 20 eigenen Zügen: Ein frühes Matt oder eine frühe Aufgabe sagt nichts über das Tempo.
  * Die Zeit des Bots zählt nicht: Sie ist simuliert (spiel/botzeit.ts).
- * Abhängigkeiten: spiel/elomodell.ts, spiel/partie.ts (Typ).
+ * Abhängigkeiten: spiel/elomodell.ts, spiel/partie.ts (Typ), abenteuer/regeln/zeitwertung.ts
+ * (Formel der genutzten Zeit, seit der Durchsicht der Doppelstrukturen 10.12.2026 nur dort).
  */
 import type { Color } from "chessops/types";
+import {
+  genutzteZeitMs,
+  MINDESTZUEGE_ZEITWERTUNG,
+  ZUEGE_JE_PARTIE,
+} from "../abenteuer/regeln/zeitwertung";
 import { WERTUNGSTEMPI, wertungstempo, type Wertungstempo } from "./elomodell";
 import type { Partie } from "./partie";
 
-/** Erst ab so vielen eigenen Zügen zählt die genutzte Zeit (wie im Abenteuer). */
-export const MINDESTZUEGE_GENUTZTE_ZEIT = 20;
-/** Lichess schätzt die Dauer einer Partie mit 40 Zügen. */
-const ZUEGE_JE_PARTIE = 40;
+/** Erst ab so vielen eigenen Zügen zählt die genutzte Zeit (dieselbe Zahl wie im Abenteuer). */
+export const MINDESTZUEGE_GENUTZTE_ZEIT = MINDESTZUEGE_ZEITWERTUNG;
 
 /** Was die Uhr am Ende über den Leser weiß. */
 export interface Zeitbilanz {
@@ -51,9 +55,9 @@ export function zeitbilanz(partie: Partie): Zeitbilanz | null {
   const begann = startfarbe(partie.einstellung.startFen) === eigene;
   const zuege = partie.zuege.length;
   const eigeneZuege = begann ? Math.ceil(zuege / 2) : Math.floor(zuege / 2);
-  const zuschlaege = begann ? Math.max(0, eigeneZuege - 1) : eigeneZuege;
-  const voll = einstellung.grundzeitMs + zuschlaege * einstellung.zuschlagMs;
-  return { eigeneZuege, genutztMs: Math.max(0, voll - partie.uhr.restMs[eigene]) };
+  const restMs = partie.uhr.restMs[eigene];
+  const genutztMs = genutzteZeitMs({ ...einstellung, eigeneZuege, begann, restMs });
+  return { eigeneZuege, genutztMs };
 }
 
 /**

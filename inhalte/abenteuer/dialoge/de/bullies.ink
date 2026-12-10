@@ -95,7 +95,7 @@ VAR endeBullyKipLangsam = ""
 
 // Questbeginn (bullies.clique): wer zuerst anspricht.
 === clique ===
-Drei von ihnen, und alle spielen, als hätten sie einen Bus zu kriegen. #sprecher:erzaehler
+Drei von ihnen, und alle spielen, als liefe ihnen die Zeit davon. #sprecher:erzaehler
 ->->
 
 // Nach jedem ersten Sieg über einen von ihnen: Schritte der Nebenquest (Variablen für die App).
@@ -113,10 +113,18 @@ Drei von ihnen, und alle spielen, als hätten sie einen Bus zu kriegen. #spreche
 
 === clique_erster ===
 Einer von dreien hat zum ersten Mal nichts gesagt. #sprecher:erzaehler
+// Wo die übrigen stehen (naechsterschritt: der nächste Schritt nennt Person und Ort).
+{not bullyZaneBesiegt: Zane hängt in der Bahnhofshalle von Riverton herum. #sprecher:erzaehler}
+{not bullyRaeBesiegt: Rae spielt am Hafen von Silicon Bay. #sprecher:erzaehler}
+{not bullyKipBesiegt: Kip steht auf dem Vorplatz der Capital Arena. #sprecher:erzaehler}
 ->->
 
 === clique_zweiter ===
 Zwei von dreien. Die Clique wird leiser. #sprecher:erzaehler
+// Wo die übrigen stehen (naechsterschritt: der nächste Schritt nennt Person und Ort).
+{not bullyZaneBesiegt: Zane hängt in der Bahnhofshalle von Riverton herum. #sprecher:erzaehler}
+{not bullyRaeBesiegt: Rae spielt am Hafen von Silicon Bay. #sprecher:erzaehler}
+{not bullyKipBesiegt: Kip steht auf dem Vorplatz der Capital Arena. #sprecher:erzaehler}
 ->->
 
 === clique_dritter ===

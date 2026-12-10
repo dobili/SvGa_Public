@@ -97,7 +97,9 @@ Ein Kahn ohne Fracht ist ein Haus ohne Leute. #sprecher:ruben #stimmung:laechelt
 {lockportKahnrennenBestanden && not kahnrennenErledigt: -> kahnrennen_geloest}
 {not kahnrennenErledigt: -> kahnrennen_angebot}
 {lastkahnFrei:
+    // Befund 37 des Autors (10.12.2026): Wer Ruben anspricht, bekommt die Fahrt von ihm selbst.
     Die Belle hat wieder zu tun. Riverton, Lockport, Ironwood, wie früher. #sprecher:ruben #stimmung:laechelt
+    -> lastkahn_fahrt
   - else:
     Zwei Ziele, ein Schuss. So legt man an. #sprecher:ruben #stimmung:laechelt
     So gabelt man auch. #sprecher:ruben #stimmung:laechelt
@@ -181,7 +183,10 @@ An einem Pfosten am Ufer hängt eine Messingglocke. Imogen läutet sie für jede
     Die Ashford Belle liegt vertäut unter ihrer Plane. Ohne Fracht fährt sie nirgendwohin. #sprecher:erzaehler
     -> END
 }
-Ruben steht an der Gangway. #sprecher:erzaehler
+Vom Kai ruft Ruben herüber. #sprecher:erzaehler
+-> lastkahn_fahrt
+
+=== lastkahn_fahrt ===
 Die Belle legt gleich ab. 5 Münzen die Fahrt. Wohin? #sprecher:ruben #stimmung:laechelt
 * {muenzen < 5} [Mitfahren (5 Münzen)]
     Du hast nicht genug Münzen. Ruben zuckt die Schultern. #sprecher:erzaehler

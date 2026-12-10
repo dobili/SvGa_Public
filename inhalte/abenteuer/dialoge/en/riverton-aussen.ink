@@ -367,7 +367,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Come aboard (5 coins)]
-        You don't have enough coins. Ruben shrugs. #sprecher:erzaehler
+        You don't have enough coins. A grumble comes from the cabin. #sprecher:erzaehler
         Come back when your purse is right. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Stay here]

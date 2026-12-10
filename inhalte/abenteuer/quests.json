@@ -4914,6 +4914,44 @@
           }
         }
       ]
+    },
+    {
+      "kennung": "riverton.bullyClique",
+      "titel": "quest.bullyClique.titel",
+      "typ": "begegnung",
+      "ort": "riverton",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "bullies.clique"
+      },
+      "schritte": [
+        {
+          "text": "quest.bullyClique.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "bullies.clique_erster",
+            "variable": "bullyErsterBesiegt"
+          }
+        },
+        {
+          "text": "quest.bullyClique.schritt2",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "bullies.clique_zweiter",
+            "variable": "bullyZweiterBesiegt"
+          }
+        },
+        {
+          "text": "quest.bullyClique.schritt3",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "bullies.clique_dritter",
+            "variable": "bullyCliqueBesiegt"
+          }
+        }
+      ]
     }
   ]
 }

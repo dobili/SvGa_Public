@@ -68,10 +68,6 @@ GEPRUEFT: dict[tuple[str, str, str], str] = {
     ("wegSummitCrossroads.geysirbecken", "spurPM5", "bell"): (
         "Spur am Infobrett; Bell bleibt nur stehen, ihr eigener Dialog bleibt."
     ),
-    ("lockport.aussen", "lastkahn", "ruben"): (
-        "Der Kahn ist ein Ding; Ruben sitzt als Figur am Kai (11,20) mit dem Dialog "
-        "lockport-aussen.kai, die Fahrt bietet der Kahn."
-    ),
     ("ironwood.aussen", "anleger", "ruben"): (
         "Ruben fährt mit der Belle; der Anleger ist die Haltestelle des Kahns (wie in "
         "Riverton), eine zweite Ruben-Figur stünde zugleich in Lockport."

@@ -16,7 +16,7 @@ import { opposite, parseUci } from "chessops/util";
 import { gefaehrlicheLinien, type GefaehrlicheLinie } from "../analyse/k4-warnsignale";
 import { profil } from "../analyse/stellungsprofil";
 import { gabelfelder, type Gabelfeld } from "../schach/gabeln";
-import type { Stellung } from "../schach/stellung";
+import { steinwert, type Stellung } from "../schach/stellung";
 import { erkenneMotive, type Motiv } from "../schach/taktikmotive";
 import type { Lage } from "./fehlerart-typen";
 import type { Zugprobe } from "./zugprobe";
@@ -42,20 +42,12 @@ const ANTWORT_HALBZUEGE = 3;
 const GEWINN_HALBZUEGE = 5;
 /** So viel muss es mindestens gewinnen (ein Bauer). */
 const GEWINN_AB = 1;
-const WERTE: Readonly<Record<Piece["role"], number>> = {
-  pawn: 1,
-  knight: 3,
-  bishop: 3,
-  rook: 5,
-  queen: 9,
-  king: 0,
-};
 
 /** Materialbilanz aus Sicht einer Farbe (eigene minus fremde Figuren, Bauerneinheiten). */
 function bilanz(regeln: Chess, farbe: Piece["color"]): number {
   let summe = 0;
   for (const [, figur] of regeln.board) {
-    summe += (figur.color === farbe ? 1 : -1) * WERTE[figur.role];
+    summe += (figur.color === farbe ? 1 : -1) * steinwert(figur.role);
   }
   return summe;
 }
@@ -77,7 +69,7 @@ export function widerlegungsgewinn(
   const gegner = danach.turn;
   const regeln = danach.clone();
   // Gezählt ab der Stellung vor dem Zug: Schlägt der Zug selbst, ist das Zurückschlagen kein Gewinn
-  const vorher = bilanz(regeln, gegner) + (geschlagen ? WERTE[geschlagen] : 0);
+  const vorher = bilanz(regeln, gegner) + (geschlagen ? steinwert(geschlagen) : 0);
   let besterStand = Number.NEGATIVE_INFINITY;
   for (const uci of antwort.slice(0, halbzuege)) {
     const roh = parseUci(uci);

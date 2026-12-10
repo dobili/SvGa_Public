@@ -16,6 +16,7 @@ import { material, materialbilanz, stellungspaar, type Partieverlauf } from "./p
 
 /** Ereignisse der Partie, nach Wichtigkeit geordnet (das erste zutreffende zählt je Halbzug). */
 export const PARTIEEREIGNISSE = [
+  "falle",
   "hinten",
   "vorne",
   "umwandlung",
@@ -46,6 +47,11 @@ const VORSPRUNG = 3;
 /** Ein rochierender König geht zwei Linien weit. */
 const ROCHADEWEITE = 2;
 const LINIEN = 8;
+/**
+ * Bis zu diesem Halbzug gilt ein Rückstand gegen einen Fallensteller als Eröffnungsfalle: zehn Züge
+ * je Seite, so lang wie die üblichen Fallen (Stafford, Englund, Wayward Queen, Halloween).
+ */
+const FALLE_BIS_HALBZUG = 20;
 
 /** Wie viel Material verlor `farbe` mit dem Halbzug (Bauerneinheiten)? */
 function verlust(vor: Stellung, nach: Stellung, farbe: Color): number {
@@ -101,6 +107,13 @@ export function trifftZu(ereignis: Partieereignis, verlauf: Partieverlauf, h: nu
   const ziehend = heldZog ? verlauf.held : gegner(verlauf.held);
   const schach = s.nach.regeln?.isCheck() === true;
   switch (ereignis) {
+    case "falle":
+      return (
+        !heldZog &&
+        verlauf.fallensteller === true &&
+        h <= FALLE_BIS_HALBZUG &&
+        erstmals(verlauf, h, -1)
+      );
     case "hinten":
       return erstmals(verlauf, h, -1);
     case "vorne":
@@ -132,7 +145,8 @@ export function trifftZu(ereignis: Partieereignis, verlauf: Partieverlauf, h: nu
  * Warum nur eines: Je Halbzug spricht höchstens eine Figur; die Ordnung in PARTIEEREIGNISSE sagt,
  * was zählt (ein Rückstand ist wichtiger als das Schach, mit dem er entstand).
  * Beispiel: Der Gegner schlägt mit Sxe5 einen Springer → „schlaegtFigur“; der Held rochiert kurz →
- * „rochade“. Sonderfall: Gegner der Bilanz ist immer der Held (`vorne`: der Held liegt vorn).
+ * „rochade“. Sonderfall: Gegner der Bilanz ist immer der Held (`vorne`: der Held liegt vorn). Gegen
+ * einen Fallensteller wird ein Rückstand in den ersten zehn Zügen, den sein Zug bringt, zu „falle“.
  */
 export function tischereignis(verlauf: Partieverlauf, h: number): Partieereignis | null {
   return PARTIEEREIGNISSE.find((e) => trifftZu(e, verlauf, h)) ?? null;

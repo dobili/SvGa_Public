@@ -142,6 +142,8 @@ export interface Partieeinstellung {
      */
     readonly zaehltFuerApp?: boolean;
     readonly zeitnotBis?: number;
+    /** Zeit, die Karten oder die Vorgabe dem Leser schenkten (ms); zählt nicht als genutzt (partieergebnis.uhrbilanzAus). */
+    readonly zeitgeschenkMs?: number;
     /** Bully-Modus: Mit mehr Zeit und schlechterer Stellung spielt der Bot auf Zeit (spiel/flaggen.ts). */
     readonly flaggen?: boolean;
     /** Stärkewechsel (Halbfinale, Konzern-Junior ohne Gerät): ab Halbzug `faktor`-mal häufiger Fehler (spiel/botzeit.ts). */

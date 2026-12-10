@@ -1234,14 +1234,9 @@
      "visible": true,
      "properties": [
       {
-       "name": "rolle",
-       "type": "string",
-       "value": "kellner"
-      },
-      {
        "name": "bild",
        "type": "string",
-       "value": "bot-onkel-otto"
+       "value": "statist.rentner"
       },
       {
        "name": "tun",

@@ -14,7 +14,7 @@
  *   npx playwright test --config playwright.durchlauf.config.ts rennprobe
  * Ergebnis: Tabelle im Testbericht, ORDNER/rennprobe-<figur>.json und Fotos je Fall (nur lokal).
  * Der Test scheitert, wenn beim Rennen Gehbilder oder beim Gehen Rennbilder laufen. Mit Fahrrad
- * steigt die Probe vorher ab (Radknopf); das Fahren prüft radprobe.spec.ts.
+ * steigt die Probe vorher ab (Radknopf); das Fahren misst radmessung.spec.ts.
  * Abhängigkeiten: probe.ts, oberwelt/rennmessung.ts.
  */
 import { writeFileSync } from "node:fs";

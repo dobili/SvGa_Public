@@ -28,14 +28,12 @@ export function bildpunkte(spielpixel: number, fein: number): number {
 export function dachfein(dach: Dachangabe, fein: number): Dachangabe {
   if (typeof dach === "number") return bildpunkte(dach, fein);
   if (istFlaechenliste(dach)) {
-    return dach.map(
-      ([x0, y0, x1, y1]): Schneeflaeche => [
-        bildpunkte(x0, fein),
-        bildpunkte(y0, fein),
-        bildpunkte(x1, fein),
-        bildpunkte(y1, fein),
-      ],
-    );
+    return dach.map(([x0, y0, x1, y1]): Schneeflaeche => [
+      bildpunkte(x0, fein),
+      bildpunkte(y0, fein),
+      bildpunkte(x1, fein),
+      bildpunkte(y1, fein),
+    ]);
   }
   return (dach as readonly number[]).map((d) => bildpunkte(d, fein));
 }

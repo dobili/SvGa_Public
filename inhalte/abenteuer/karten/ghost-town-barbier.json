@@ -561,7 +561,7 @@
      "name": "gt12Waschtisch",
      "type": "moebel",
      "x": 16,
-     "y": 8,
+     "y": 11,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -570,7 +570,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 48
+       "value": 51
       },
       {
        "name": "kollision",
@@ -607,7 +607,7 @@
      "name": "ld5Flaschenregal",
      "type": "moebel",
      "x": 64,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -616,7 +616,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",
@@ -658,7 +658,7 @@
      "name": "ld5Ofen",
      "type": "moebel",
      "x": 144,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -667,7 +667,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",

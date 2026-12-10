@@ -23,11 +23,13 @@
   "objekte": [
     {
       "moebel": "cc4RegalB",
-      "feld": [5, 1]
+      "feld": [5, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc4RegalD",
-      "feld": [7, 1]
+      "feld": [7, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc4Fenster",
@@ -43,7 +45,8 @@
     },
     {
       "moebel": "cc4RegalB",
-      "feld": [11, 1]
+      "feld": [11, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc13Bibliotheksleiter",
@@ -130,7 +133,11 @@
       "feld": [12, 8],
       "zu": "schach1"
     },
-    { "moebel": "cc12RoboterHalb", "feld": [7, 7], "versatz": [0, -2] },
+    {
+      "moebel": "cc12RoboterHalb",
+      "feld": [7, 7],
+      "versatz": [0, -2]
+    },
     {
       "moebel": "cc4Tresen",
       "feld": [6, 8]
@@ -271,7 +278,8 @@
     {
       "moebel": "cc6RegalSeiteDunkel",
       "feld": [24, 1],
-      "spiegeln": true
+      "spiegeln": true,
+      "versatz": [0, 3]
     }
   ],
   "ausloeser": [
@@ -303,7 +311,11 @@
       "feld": [6, 10],
       "auf_moebel": true
     },
-    { "name": "schildFluestern", "feld": [7, 10], "auf_moebel": true },
+    {
+      "name": "schildFluestern",
+      "feld": [7, 10],
+      "auf_moebel": true
+    },
     {
       "name": "zeitungsregal",
       "feld": [16, 4]

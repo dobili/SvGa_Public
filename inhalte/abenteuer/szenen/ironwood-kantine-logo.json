@@ -44,7 +44,8 @@
     {
       "moebel": "mf5Dunstabzug",
       "feld": [3, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf8HerdTopf",
@@ -168,7 +169,8 @@
     {
       "moebel": "rv5Bahnhofsuhr",
       "feld": [21, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "cc4Fenster",
@@ -291,11 +293,13 @@
     },
     {
       "moebel": "ldOfen",
-      "feld": [31, 1]
+      "feld": [31, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "iw12PokalregalLeer",
-      "feld": [33, 1]
+      "feld": [33, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "cc4PflanzeK",
@@ -350,7 +354,7 @@
       "ebene": -2
     },
     {
-      "moebel": "wzKartonstapelHoch",
+      "moebel": "cc4KartonHoch",
       "feld": [20, 5]
     },
     {
@@ -358,7 +362,7 @@
       "feld": [22, 5]
     },
     {
-      "moebel": "wzKartonstapel",
+      "moebel": "caKisten",
       "feld": [22, 12]
     },
     {
@@ -370,26 +374,11 @@
       "feld": [20, 15]
     },
     {
-      "moebel": "wzKarton",
-      "feld": [0, 0],
-      "auf": "lang15_6"
-    },
-    {
-      "moebel": "wzKarton",
-      "feld": [0, 0],
-      "auf": "lang15_12"
-    },
-    {
-      "moebel": "wzKarton",
-      "feld": [0, 0],
-      "auf": "lang11_14"
-    },
-    {
       "moebel": "cc4KisteLeer",
       "feld": [30, 6]
     },
     {
-      "moebel": "wzKartonstapel",
+      "moebel": "caKisten",
       "feld": [28, 5]
     },
     {
@@ -397,7 +386,7 @@
       "feld": [26, 2]
     },
     {
-      "moebel": "wzKartonstapelHoch",
+      "moebel": "cc4KartonHoch",
       "feld": [27, 11]
     },
     {
@@ -415,6 +404,51 @@
     {
       "moebel": "cc4StuhlVorn",
       "feld": [33, 5]
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang11_6"
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang11_10"
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang11_12"
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang11_14"
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang15_4"
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang15_6"
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang15_8"
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang15_12"
+    },
+    {
+      "moebel": "iw18StuehleHochgestellt",
+      "feld": [0, 0],
+      "auf": "lang15_14"
     }
   ],
   "ausloeser": [
@@ -443,7 +477,10 @@
     }
   ],
   "figuren": [
-    { "name": "botFrauRomero", "feld": [3, 6] },
+    {
+      "name": "botFrauRomero",
+      "feld": [3, 6]
+    },
     {
       "name": "bigJoe",
       "feld": [33, 6],
@@ -506,7 +543,5 @@
   "boeden": {
     "d": "dielen"
   },
-  "sperren": [
-    [30, 7]
-  ]
+  "sperren": [[30, 7]]
 }

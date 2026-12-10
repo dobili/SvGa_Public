@@ -1153,7 +1153,7 @@
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 48,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1162,7 +1162,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -1199,7 +1199,7 @@
      "name": "cc4RegalD",
      "type": "moebel",
      "x": 144,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1208,7 +1208,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -1245,7 +1245,7 @@
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 240,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1254,7 +1254,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -1536,7 +1536,7 @@
      "name": "rv5Bahnhofsuhr",
      "type": "moebel",
      "x": 176,
-     "y": 18,
+     "y": 21,
      "width": 32,
      "height": 32,
      "rotation": 0,

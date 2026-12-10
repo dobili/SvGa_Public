@@ -18,7 +18,15 @@ import type Phaser from "phaser";
 import { kahl, kronenmaske } from "./kahlbaum";
 import type { Teilchenart } from "./teilchen";
 import { toeneWasserDaten, wassertonDer } from "./wasserpalette";
-import { type Dachangabe, dachschnee, faerbeMoebelDaten, hls, laub, winterlaub } from "./winter";
+import {
+  type Dachangabe,
+  dachschnee,
+  faerbeMoebelDaten,
+  HECKE_STRECKUNG,
+  hls,
+  laub,
+  winterlaub,
+} from "./winter";
 
 /** Die Jahreszeiten einer Karte (ohne Eigenschaft: wie die Bilder der Pakete). */
 export type Jahreszeit = "winter" | "winter_mild" | "herbst";
@@ -167,7 +175,13 @@ export function faerbeDaten(
 ): void {
   if (zeit === "winter") {
     if (sorte_ === "haus") dachschnee(d, breite, hoehe, dach);
-    else faerbeMoebelDaten(d, breite, hoehe);
+    else
+      faerbeMoebelDaten(
+        d,
+        breite,
+        hoehe,
+        sorte_ === "busch" && Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite),
+      );
     return;
   }
   if (zeit === "herbst") {

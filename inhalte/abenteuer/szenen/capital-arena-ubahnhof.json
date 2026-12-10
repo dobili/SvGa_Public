@@ -277,7 +277,7 @@
       "moebel": "ci8GraffitiSchrift",
       "feld": [2, 0],
       "an_wand": true,
-      "versatz": [0, 9]
+      "versatz": [0, 14]
     },
     {
       "moebel": "ci8GraffitiWolf",
@@ -287,18 +287,20 @@
     {
       "moebel": "ci8Plakate3",
       "feld": [19, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "ci8GraffitiBlume",
       "feld": [28, 0],
       "an_wand": true,
-      "versatz": [0, 6]
+      "versatz": [0, 11]
     },
     {
       "moebel": "ci8Leuchte",
       "feld": [24, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "ci8Drehkreuz",

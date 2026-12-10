@@ -1034,7 +1034,7 @@
      "name": "gt7FlaschenregalBreit",
      "type": "moebel",
      "x": 32,
-     "y": 16,
+     "y": 21,
      "width": 64,
      "height": 48,
      "rotation": 0,
@@ -1043,7 +1043,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",
@@ -1057,7 +1057,7 @@
      "name": "gt7Flaschenregal",
      "type": "moebel",
      "x": 96,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1066,7 +1066,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",

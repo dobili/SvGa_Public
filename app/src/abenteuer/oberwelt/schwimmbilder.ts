@@ -11,7 +11,9 @@ import { SCHWIMM_BEGINN } from "./tiere";
 
 /** Bilder der Schwimmbewegung je Richtung und Bildrate (wie das Laufen, figurbilder.ts). */
 const SCHWIMMBILDER = 6;
-const SCHWIMM_BILDRATE = 8;
+// Langsam: Die PixelLab-Schwimmbilder nicken mit dem Kopf; mit 8 Bildern je Sekunde sah das aus wie
+// hastiges Picken im Wasser (Befund des Autors 9.12.2026, Ente). 3 Bilder je Sekunde: ruhiges Paddeln.
+const SCHWIMM_BILDRATE = 3;
 const RICHTUNGEN: readonly Richtung[] = ["rechts", "oben", "links", "unten"];
 
 export function schwimmname(bogen: string, richtung: Richtung): string {

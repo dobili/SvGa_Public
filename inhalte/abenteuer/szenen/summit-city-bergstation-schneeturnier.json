@@ -35,23 +35,27 @@
     {
       "moebel": "sc7FensterWolken",
       "feld": [1, 8],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "sc7FensterWolken",
       "feld": [4, 8],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "sc7FensterWolken",
       "feld": [10, 8],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "sc7FensterWolken",
       "feld": [14, 8],
       "an_wand": true,
-      "id": "gondeltor"
+      "id": "gondeltor",
+      "versatz": [0, 5]
     },
     {
       "moebel": "sc27BankHolz",
@@ -64,7 +68,8 @@
     {
       "moebel": "sc7Seil",
       "feld": [14, 8],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "sc7Gondel",

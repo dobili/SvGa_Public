@@ -57,11 +57,13 @@
     },
     {
       "moebel": "cc4Archivregal",
-      "feld": [9, 1]
+      "feld": [9, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc3Ordnerregal",
-      "feld": [11, 1]
+      "feld": [11, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "wzFenster",

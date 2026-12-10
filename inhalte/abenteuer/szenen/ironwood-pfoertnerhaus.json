@@ -32,7 +32,8 @@
     {
       "moebel": "mf4Pinnwand",
       "feld": [1, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "wzFenster",
@@ -42,7 +43,8 @@
     {
       "moebel": "mfc9Wanduhr",
       "feld": [7, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf13SpindeGrau",

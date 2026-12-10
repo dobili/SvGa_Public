@@ -688,7 +688,7 @@
      "name": "cc4Archivregal",
      "type": "moebel",
      "x": 16,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -697,7 +697,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -711,7 +711,7 @@
      "name": "cc4ArchivregalB",
      "type": "moebel",
      "x": 48,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -720,7 +720,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -1112,7 +1112,7 @@
      "name": "cc4ArchivregalB",
      "type": "moebel",
      "x": 128,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1121,7 +1121,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",

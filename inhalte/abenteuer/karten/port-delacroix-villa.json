@@ -919,7 +919,7 @@
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 160,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -928,7 +928,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",

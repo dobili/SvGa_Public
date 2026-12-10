@@ -18261,7 +18261,7 @@
     },
     {
      "id": 41,
-     "name": "wr9EisenbrueckeHoch",
+     "name": "wr18EisenbrueckeFlach",
      "type": "moebel",
      "x": 288,
      "y": 780,
@@ -25411,9 +25411,9 @@
      "id": 327,
      "name": "wrSchleusentorZu",
      "type": "moebel",
-     "x": 24,
+     "x": 36,
      "y": 1472,
-     "width": 144,
+     "width": 132,
      "height": 96,
      "rotation": 0,
      "visible": true,
@@ -25427,6 +25427,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "12,0,0,0"
       }
      ]
     },
@@ -25434,9 +25439,9 @@
      "id": 328,
      "name": "wrSchleusentorZu",
      "type": "moebel",
-     "x": 24,
+     "x": 36,
      "y": 1760,
-     "width": 144,
+     "width": 132,
      "height": 96,
      "rotation": 0,
      "visible": true,
@@ -25450,6 +25455,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "12,0,0,0"
       }
      ]
     },
@@ -25457,9 +25467,9 @@
      "id": 329,
      "name": "wrSchleusentorZu",
      "type": "moebel",
-     "x": 24,
+     "x": 36,
      "y": 2048,
-     "width": 144,
+     "width": 132,
      "height": 96,
      "rotation": 0,
      "visible": true,
@@ -25473,6 +25483,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "12,0,0,0"
       }
      ]
     },
@@ -25480,9 +25495,9 @@
      "id": 330,
      "name": "wrSchleusentorZu",
      "type": "moebel",
-     "x": 24,
+     "x": 36,
      "y": 2256,
-     "width": 144,
+     "width": 132,
      "height": 96,
      "rotation": 0,
      "visible": true,
@@ -25496,6 +25511,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "12,0,0,0"
       }
      ]
     },
@@ -25503,9 +25523,9 @@
      "id": 331,
      "name": "wrSchleusentorOffen",
      "type": "moebel",
-     "x": 24,
+     "x": 36,
      "y": 2384,
-     "width": 144,
+     "width": 132,
      "height": 112,
      "rotation": 0,
      "visible": true,
@@ -25519,6 +25539,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "12,0,0,0"
       }
      ]
     },

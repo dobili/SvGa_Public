@@ -34,11 +34,13 @@
     },
     {
       "moebel": "gt12Postfaecher",
-      "feld": [1, 1]
+      "feld": [1, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "gt12Postfaecher",
-      "feld": [3, 1]
+      "feld": [3, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "rv5Bahnhofsuhr",
@@ -103,6 +105,12 @@
       "feld": [6, 10]
     }
   ],
-  "figuren": [{ "name": "botArjun", "feld": [7, 5], "blick": "rechts" }],
+  "figuren": [
+    {
+      "name": "botArjun",
+      "feld": [7, 5],
+      "blick": "rechts"
+    }
+  ],
   "belebung": []
 }

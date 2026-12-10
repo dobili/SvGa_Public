@@ -22,7 +22,8 @@
   "objekte": [
     {
       "moebel": "rv5Getraenkeautomat",
-      "feld": [1, 1]
+      "feld": [1, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "rv5Kaffeeautomat",

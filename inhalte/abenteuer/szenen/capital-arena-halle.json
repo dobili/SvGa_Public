@@ -41,9 +41,13 @@
     {
       "moebel": "ca7Banner",
       "feld": [12, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
-    { "moebel": "ca12BuehneTief", "feld": [12, 3] },
+    {
+      "moebel": "ca12BuehneTief",
+      "feld": [12, 3]
+    },
     {
       "moebel": "ca7Tisch",
       "feld": [14, 3],
@@ -113,7 +117,11 @@
       "feld": [8, 9],
       "id": "r8_9"
     },
-    { "moebel": "rq12NamensschildTisch", "auf": "r8_9", "versatz": [10, 2] },
+    {
+      "moebel": "rq12NamensschildTisch",
+      "auf": "r8_9",
+      "versatz": [10, 2]
+    },
     {
       "moebel": "ca7StuhlRechts",
       "feld": [7, 9],
@@ -276,7 +284,7 @@
       "moebel": "ca27TurniertafelGross",
       "feld": [19, 0],
       "an_wand": true,
-      "versatz": [0, 6]
+      "versatz": [0, 11]
     },
     {
       "moebel": "ca7Pflanzekl",
@@ -330,42 +338,42 @@
       "moebel": "ca12Wandbildschirm",
       "feld": [5, 0],
       "an_wand": true,
-      "versatz": [0, 8],
+      "versatz": [0, 11],
       "wenn": "nicht bildschirmeAus"
     },
     {
       "moebel": "ca12WandbildschirmAus",
       "feld": [5, 0],
       "an_wand": true,
-      "versatz": [0, 8],
+      "versatz": [0, 11],
       "wenn": "bildschirmeAus"
     },
     {
       "moebel": "ca12Wandbildschirm",
       "feld": [8, 0],
       "an_wand": true,
-      "versatz": [0, 8],
+      "versatz": [0, 11],
       "wenn": "nicht bildschirmeAus"
     },
     {
       "moebel": "ca12WandbildschirmAus",
       "feld": [8, 0],
       "an_wand": true,
-      "versatz": [0, 8],
+      "versatz": [0, 11],
       "wenn": "bildschirmeAus"
     },
     {
       "moebel": "ca12Wandbildschirm",
       "feld": [23, 0],
       "an_wand": true,
-      "versatz": [0, 8],
+      "versatz": [0, 11],
       "wenn": "nicht bildschirmeAus"
     },
     {
       "moebel": "ca12WandbildschirmAus",
       "feld": [23, 0],
       "an_wand": true,
-      "versatz": [0, 8],
+      "versatz": [0, 11],
       "wenn": "bildschirmeAus"
     }
   ],

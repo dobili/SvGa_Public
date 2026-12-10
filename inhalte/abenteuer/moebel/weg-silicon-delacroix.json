@@ -140,6 +140,7 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/15_Police_Station_Singles_16x16/ME_Singles_Police_Station_16x16_Police_Station_Roof_Cabin_1.png",
       "breite": 64,
       "hoehe": 80,
+      "dach": [[0, 0, 48, 42]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

@@ -1485,6 +1485,7 @@
       "quelle": "spiel/eigene/huette_bretter_b.png",
       "breite": 80,
       "hoehe": 80,
+      "dach": [[0, 0, 80, 40]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

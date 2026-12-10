@@ -56,3 +56,17 @@ def test_seerosen_sind_durchschwimmbar():
 
 def test_alle_szenen_ohne_befund():
     assert alle_befunde() == {}
+
+
+def test_landverhalten_im_wasser_wird_gefunden():
+    # Befund des Autors 9.12.2026 (Ente pickte im Wasser): grasen gehört an Land.
+    from pipeline.abenteuer.schwimmweg import landtiere_im_wasser
+
+    szene = {
+        "raster": ["~~.", "~~."],
+        "belebung": [
+            {"name": "ente", "typ": "tier", "feld": [0, 0], "eigenschaften": {"verhalten": "grasen"}},
+            {"name": "gans", "typ": "tier", "feld": [2, 0], "eigenschaften": {"verhalten": "grasen"}},
+        ],
+    }
+    assert landtiere_im_wasser(szene) == ["ente: grasen auf Wasser (0, 0) (1 Felder)"]

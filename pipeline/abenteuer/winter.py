@@ -77,6 +77,12 @@ def winterfarbe(r: int, g: int, b: int, wasser: bool = True) -> tuple[int, int, 
 # dunkle Kronenrand bleibt. Sonst wurden Laubbäume zu weißen Kugeln ohne Stamm („Schneebälle“).
 KAPPE_ANTEIL = 0.35
 KAPPE_MINDESTENS = 2
+# Lange Hecke in Nord-Süd-Richtung (Bild mindestens doppelt so hoch wie breit): von oben sieht man
+# fast nur die Oberseite; bis auf diesen Fuß (Vorderkante unten) liegt Schnee (Autor 9.12.2026).
+HECKE_FUSS = 4
+# Waagrechte Hecke (doppelt so breit wie hoch): die Vorderseite nimmt diesen Anteil der Höhe ein
+HECKE_FRONT_WAAGRECHT = 0.45
+HECKE_STRECKUNG = 2
 RAND_HELLIGKEIT = 0.22
 LAUB_GRAU, LAUB_DUNKEL = 0.45, 0.85
 
@@ -104,7 +110,8 @@ def schneekappen(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]]
     alles andere wie ``winterfarbe`` ohne Wasser (Stamm graubraun). ``pixel`` zeilenweise RGBA,
     Ergebnis ebenso.
     Herbstbäume (mehr Rot, Orange, Gelb als Grün) bekommen die Kappe auf ihr warmes Laub.
-    Beispiel: eine Spalte aus 10 hellgrünen Pixeln → 4 Schnee, 6 Wintergrün."""
+    Beispiel: eine Spalte aus 10 hellgrünen Pixeln → 4 Schnee, 6 Wintergrün.
+    """
     herbst = ist_herbstbaum(pixel)
     neu = list(pixel)
     for x in range(breite):
@@ -168,7 +175,8 @@ def _hausfarbe(r: int, g: int, b: int) -> tuple[int, int, int]:
     return winterlaub(r, g, b) if _laub(r, g, b)[0] else winterfarbe(r, g, b, wasser=False)
 
 
-Dach = int | list[int] | None  # Katalogfeld ``dach``: eine Zeile oder Stützstellen über die Breite
+# Katalogfeld ``dach``: eine Zeile, Stützstellen über die Breite oder Schneeflächen [x0, y0, x1, y1]
+Dach = int | list[int] | list[list[int]] | None
 
 
 def dachschnee(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]], dach: Dach = None) -> list:
@@ -182,6 +190,10 @@ def dachschnee(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]], 
     Die Haube endet in keiner Spalte tiefer als in den Spalten bis ``DACH_GLAETTUNG`` daneben (sonst
     liefen in Spalten ohne dunkle Linie weiße Streifen übers Dach, Pavillon Riverton 30.11.2026).
     Beispiel: Spalte aus Umriss, 5 roten Ziegeln, dunkler Traufe, Wand → Umriss, 5 Schnee, Traufe, Wand."""
+    from pipeline.abenteuer.schneeflaechen import flaechenschnee, ist_flaechenliste  # nutzt diese Datei
+
+    if ist_flaechenliste(dach):
+        return flaechenschnee(breite, hoehe, pixel, dach)
     neu = [(*_hausfarbe(*p[:3]), p[3]) if p[3] else p for p in pixel]
     hauben = [_haube(pixel, breite, hoehe, x) for x in range(breite)]
     for x, (anfang, ende) in enumerate(hauben):
@@ -258,7 +270,13 @@ def faerbe(
         if wie == "pflanze":  # Schilf, Strandgras: fahl wie das Gras
             return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in pixel]
         return gedaempft(breite, hoehe, pixel) if wie == "busch" else list(pixel)
-    return dachschnee(breite, hoehe, pixel, dach) if wie == "haus" else schneekappen(breite, hoehe, pixel)
+    if wie == "haus":
+        return dachschnee(breite, hoehe, pixel, dach)
+    if wie == "busch" and max(hoehe, breite) >= HECKE_STRECKUNG * min(hoehe, breite):
+        from pipeline.abenteuer.schneeflaechen import heckenschnee  # nutzt diese Datei
+
+        return heckenschnee(breite, hoehe, pixel)
+    return schneekappen(breite, hoehe, pixel)
 
 
 def winterliche_moebel(
@@ -310,9 +328,11 @@ def jahreszeit(szene: dict) -> str | None:
     return wert if wert in JAHRESZEITEN else None
 
 
-def _umgerechnet(dach: int | list[int], faktor: float) -> int | list[int]:
-    """Katalogfeld ``dach`` von Spielpixeln auf Bildzeilen (Zahl oder jede Stützstelle)."""
-    return round(dach * faktor) if isinstance(dach, int) else [round(d * faktor) for d in dach]
+def _umgerechnet(dach: Dach, faktor: float) -> Dach:
+    """Katalogfeld ``dach`` von Spielpixeln auf Bildpixel (Zahl, jede Stützstelle, jede Flächenkante)."""
+    if isinstance(dach, int):
+        return round(dach * faktor)
+    return [_umgerechnet(d, faktor) for d in dach]
 
 
 def ist_winter(szene: dict) -> bool:

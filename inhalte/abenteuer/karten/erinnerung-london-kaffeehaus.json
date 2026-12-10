@@ -985,7 +985,7 @@
      "name": "ldOfen",
      "type": "moebel",
      "x": 64,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -994,7 +994,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",
@@ -1008,7 +1008,7 @@
      "name": "rv5Bahnhofsuhr",
      "type": "moebel",
      "x": 112,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -1031,7 +1031,7 @@
      "name": "ld5Flaschenregal",
      "type": "moebel",
      "x": 144,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1040,7 +1040,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",

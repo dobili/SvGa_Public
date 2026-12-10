@@ -42,7 +42,8 @@
     },
     {
       "moebel": "cc4RegalB",
-      "feld": [10, 1]
+      "feld": [10, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "wzFenster",
@@ -159,6 +160,12 @@
       "auf_moebel": true
     }
   ],
-  "figuren": [{ "name": "botHerrKuehn", "feld": [14, 5], "blick": "links" }],
+  "figuren": [
+    {
+      "name": "botHerrKuehn",
+      "feld": [14, 5],
+      "blick": "links"
+    }
+  ],
   "zustand": ["neu", "gebraucht", "alt"]
 }

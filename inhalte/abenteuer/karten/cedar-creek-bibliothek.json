@@ -1401,7 +1401,7 @@
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 80,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1410,7 +1410,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -1424,7 +1424,7 @@
      "name": "cc4RegalD",
      "type": "moebel",
      "x": 112,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1433,7 +1433,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -1493,7 +1493,7 @@
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 176,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1502,7 +1502,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -2555,7 +2555,7 @@
      "name": "cc6RegalSeiteDunkel",
      "type": "moebel",
      "x": 384,
-     "y": 16,
+     "y": 19,
      "width": 16,
      "height": 48,
      "rotation": 0,
@@ -2564,7 +2564,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",

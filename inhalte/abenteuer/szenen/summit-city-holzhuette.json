@@ -43,11 +43,13 @@
     },
     {
       "moebel": "cc4RegalB",
-      "feld": [6, 1]
+      "feld": [6, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "ld5Ofen",
-      "feld": [8, 1]
+      "feld": [8, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "es9TischDunkel",
@@ -92,6 +94,12 @@
       "feld": [5, 9]
     }
   ],
-  "figuren": [{ "name": "botGmOkoro", "feld": [7, 5], "blick": "links" }],
+  "figuren": [
+    {
+      "name": "botGmOkoro",
+      "feld": [7, 5],
+      "blick": "links"
+    }
+  ],
   "belebung": []
 }

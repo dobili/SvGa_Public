@@ -12,6 +12,7 @@
  */
 import type { Richtung } from "./szene";
 import type { Belebung, Feld, Tierverhalten } from "./belebung";
+import { RUHENDE_SCHEU, fliehtInRuhe, type Tierangabe } from "./scheutiere";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
@@ -92,23 +93,21 @@ const FOLGEN_ABSTAND = 1.2;
 /** Unter diesem Abstand gilt ein Ziel als erreicht. */
 const ANGEKOMMEN = 0.02;
 
-/** Die Gangart eines Statisten oder Tiers. */
-export function gangartVon(b: Pick<Belebung, "typ" | "verhalten">): Gangart {
+/** Die Gangart eines Statisten oder Tiers; ruhende Tiere scheuer Arten fliehen (scheutiere.ts). */
+export function gangartVon(b: Tierangabe): Gangart {
   // Statisten gehen, außer sie rennen (Kinder zwischen den Fahnenmasten, 21.11.2026).
   if (b.typ === "statist") return b.verhalten === "rennen" ? GANGARTEN.rennen : GANGARTEN.statist;
-  return GANGARTEN[b.verhalten];
+  const g = GANGARTEN[b.verhalten];
+  return fliehtInRuhe(b) ? { ...g, ...RUHENDE_SCHEU } : g;
 }
 
-/**
- * Anfangszustand auf dem eigenen Feld (verschoben um den Versatz in einer Schar). `blick` ist die
- * Blickrichtung, solange er steht (Eigenschaft `blick`, R008); Vorgabe unten.
- */
 /** Tempo gerade jetzt in Kacheln je Sekunde (auf der Flucht das Fluchttempo); 0 im Stehen. */
-export function tempoJetzt(b: Bewegung, v: Pick<Belebung, "typ" | "verhalten">): number {
+export function tempoJetzt(b: Bewegung, v: Tierangabe): number {
   const g = gangartVon(v);
   return b.flieht ? g.fluchttempo : g.tempo;
 }
 
+/** Anfangszustand auf dem Feld (Schar: mit Versatz); `blick` gilt im Stehen (R008), sonst unten. */
 export function neueBewegung(feld: Feld, blick: Richtung = "unten"): Bewegung {
   return {
     ...feld,

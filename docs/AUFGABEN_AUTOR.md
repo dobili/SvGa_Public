@@ -1423,3 +1423,34 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Duelle, deren Texte keine Farbe und kein Feld nennen (derzeit 10); Buck, Sol, Caleb und
       andere bleiben, wie sie sind, bis ihre Texte farbneutral sind.
       **Antwort:** „N3440 ok“ oder „N3440: Notiz“.
+- [ ] N3444. **Pelikane sind scheu (Schach-Abenteuer):** Geh auf dem Kai von Port Delacroix (oder
+      am Deich, an der Fähre, auf der Pelikaninsel) auf die sitzenden Pelikane zu. Etwa drei Felder
+      vor dir stehen sie auf, weichen zwei Felder aus und setzen sich dort wieder. Ganz nah kommst
+      du nicht mehr heran. Andere sitzende Tiere (Katzen) bleiben sitzen wie bisher.
+      **Antwort:** „N3444 ok“ oder „N3444: Notiz“.
+- [ ] N3445. **Vorführung: Weiter deckt die Pfeile nicht mehr zu (Schach-Abenteuer):** Öffne eine
+      Partievorführung (etwa die Goldmünzen-Partie). ◀, ▶ und „Weiter“ stehen jetzt in einer Reihe
+      unten, „Weiter“ rechts. Die Reihe bleibt am unteren Fensterrand stehen, auch wenn du rollst,
+      und nichts deckt die runden Knöpfe zu.
+      **Antwort:** „N3445 ok“ oder „N3445: Notiz“.
+- [ ] N3446. **Partievorbereitung passt auf den Bildschirm (Schach-Abenteuer):** Fordere jemanden
+      mit Steckbrief heraus, wenn du schon mehrere Karten hast (Bedenkzeit und Kartenreihe im
+      Fenster). Das Fenster endet über der Home-Leiste, der Inhalt rollt, und „Mit Karten spielen“
+      und „Ohne Karten spielen“ sind immer ganz zu sehen. Ursache war, dass das Fenster mit der
+      ganzen Bildschirmhöhe rechnete statt mit der Höhe der Welt (ohne Notch und Home-Leiste).
+      Dasselbe galt für den Laden, das Dialogfenster und die Fenster des Hauptmenüs; sie rechnen
+      jetzt ebenso.
+      **Antwort:** „N3446 ok“ oder „N3446: Notiz“.
+- [ ] N3447. **Pfeil zu Erinnerungen (Schach-Abenteuer):** Wähle im Tagebuch „Erinnerung: London,
+      1851“ als Ziel (▼). Der Pfeil zeigt jetzt auf die große Uhr in der Bahnhofshalle von
+      Riverton, die in die Erinnerung führt. In der Erinnerung selbst zeigt er auf den Schachtisch
+      im Kaffeehaus. Allgemein gilt: Liegt das Ziel eines Schritts auf einer Karte, die man nicht zu
+      Fuß erreicht, zeigt der Pfeil auf den Einstieg der Quest.
+      **Antwort:** „N3447 ok“ oder „N3447: Notiz“.
+- [ ] N3448. **Ortsvorstellung nur einmal (Schach-Abenteuer):** Geh zu Fuß nach Riverton (oder
+      Silicon Bay, Port Delacroix, Summit City, Crossroads …), dann wieder hinaus und noch einmal
+      hinein. Beim ersten Ankommen kommt die Vorstellung mit Kameraschwenks wie bisher. Beim zweiten
+      Mal kommt nichts mehr: kein Satz, kein Schwenk. Gibt es etwas Neues (die Karte sieht anders
+      aus, oder die Geschichte geht dort weiter), läuft der Dialog wieder. Spielstände von vorher
+      zeigen jede Vorstellung noch einmal, danach nicht mehr.
+      **Antwort:** „N3448 ok“ oder „N3448: Notiz“.

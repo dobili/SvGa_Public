@@ -13,10 +13,12 @@
 import { useRef, useState } from "react";
 import type { Dialogvariablen, Wirkungen } from "../dialog/geschichte";
 import { stillesEnde } from "../dialog/stillesende";
+import { nurVorstellung } from "../dialog/vorstellung";
 import { erfuellt } from "../regeln/bedingung";
 import { bedingteFigurUmgeschlagen, moebelbedingungen } from "../regeln/figurbedingung";
 import { begleiterFuer, begleiterGeaendert } from "../regeln/gefolge";
 import { variablenAusBesitz, variablenNachDialog } from "../regeln/dialogvariablen";
+import { wartendeKnoten } from "../regeln/vorstellungen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { dialogwirkungen, type Nachdialogmerker } from "./dialogwirkungen";
@@ -192,7 +194,7 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
    * Sagt der Knoten nichts (offene Wegsperre), folgt gleich das Dialogende mit dem Kartenwechsel,
    * ohne Fenster.
    */
-  const oeffneDialog = (verweis: string, amUebergang = false) => {
+  const oeffneDialog = (verweis: string, amUebergang = false, schonBetreten = false) => {
     const [datei, knoten] = verweis.split(".", 2);
     if (!datei || !knoten) return;
     geoeffnet.current = verweis;
@@ -202,16 +204,15 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
       .then((geladen) => {
         const json = JSON.stringify(geladen);
         const stand = k.standRef.current;
+        const vars = stand ? { ...stand.dialogvariablen, ...variablenAusBesitz(stand) } : {};
         const still =
-          amUebergang && stand
-            ? stillesEnde(
-                json,
-                knoten,
-                { ...stand.dialogvariablen, ...variablenAusBesitz(stand) },
-                stand.held.name,
-              )
-            : null;
+          amUebergang && stand ? stillesEnde(json, knoten, vars, stand.held.name) : null;
         if (still) return beiDialogende(still);
+        // Karte schon betreten und der Dialog stellt nur vor: nicht noch einmal (vorstellung.ts).
+        const daten = k.weltRef.current?.daten;
+        const wartend = daten && stand ? wartendeKnoten(stand, daten) : new Set<string>();
+        const name = stand?.held.name ?? "";
+        if (schonBetreten && nurVorstellung(json, { datei, knoten }, vars, name, wartend)) return;
         // Meldungen aus dem Dialog (Quest, Fund) warten bis zu seinem Ende (meldungsstau.ts).
         k.dialogOffen(true);
         setzeDialog({ json, datei, knoten });

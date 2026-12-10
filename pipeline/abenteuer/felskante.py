@@ -32,6 +32,7 @@ from pipeline.abenteuer.klippenrolle import WAND, rolle
 Feld = tuple[int, int]
 WEICH_REIHEN = 2  # wie felsbahn.WEICH_REIHEN: so hoch darf eine weiche Stufe sein
 LUECKE = 2  # so viele Reihen Abstand zwischen zwei Streifen gelten als Unterbrechung
+MINDESTLAENGE = 2  # so hoch muss jedes der beiden Stücke sein (sonst Stufe einer Schräge)
 WANDROLLEN = frozenset({"kante", "wand", "fuss"})
 
 # „szene:x,y:art“ → Grund.
@@ -95,9 +96,12 @@ def unterbrochen(felder: dict[Feld, str]) -> list[Feld]:
     """Anfänge von Läufen, die einen Lauf darüber mit kleiner Lücke fortsetzen."""
     funde = []
     alle = laeufe(felder)
-    for x, oben, _ in alle:
-        for x2, _, unten2 in alle:
-            if abs(x2 - x) <= 1 and (x2, unten2) != (x, oben - 1) and 1 <= oben - unten2 - 1 <= LUECKE:
+    for x, oben, unten in alle:
+        for x2, oben2, unten2 in alle:
+            # Stufen einer schrägen Seitenkante (je ein Feld) sind gewollt; unterbrochen ist eine
+            # Wand erst, wenn beide Stücke mindestens MINDESTLAENGE Reihen hoch sind (Foto 13).
+            lang = min(unten - oben, unten2 - oben2) + 1 >= MINDESTLAENGE
+            if lang and abs(x2 - x) <= 1 and 1 <= oben - unten2 - 1 <= LUECKE:
                 funde.append((x, oben))
                 break
     return funde

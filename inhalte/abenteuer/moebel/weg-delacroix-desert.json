@@ -328,6 +328,29 @@
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden"
     },
+    "dd12StationsschildDelacroix": {
+      "quelle": "spiel/eigene/schild_port_delacroix.png",
+      "breite": 64,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "hinweis": "Stationsschild „PORT DELACROIX“ am Haltepunkt des Wüstenzugs (Bildwunsch S2, Befund 14 des Autors 10.12.2026: Übergang erkennbar), gezeichnet wie das Schild von Riverton (werkzeuge/stationsschild_delacroix_1012.py)",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".##.........##..",
+        ".##.........##.."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 10.12.2026: nur die Füße der beiden Pfosten sperren, unter der Tafel geht man nicht durch, aber daneben",
+      "sortierlinie": 29
+    },
     "dd01WuestenbahnhofAdobe": {
       "quelle": "spiel/eigene/wuestenbahnhof_adobe.png",
       "breite": 96,

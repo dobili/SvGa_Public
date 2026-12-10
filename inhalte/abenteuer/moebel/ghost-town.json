@@ -865,6 +865,8 @@
     },
     "gt7FassadeLaden": {
       "quelle": "spiel/eigene/fassade_laden.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_laden.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 112,
       "kollision": true,
@@ -909,6 +911,8 @@
     },
     "gt7FassadeSheriff": {
       "quelle": "spiel/eigene/fassade_sheriff.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_sheriff.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 112,
       "kollision": true,
@@ -952,6 +956,8 @@
     },
     "gt7FassadePruefamt": {
       "quelle": "spiel/eigene/fassade_pruefamt.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_pruefamt.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 112,
       "kollision": true,
@@ -1258,6 +1264,8 @@
     },
     "gt8Barbier": {
       "quelle": "spiel/eigene/fassade_barbier.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_barbier.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 112,
       "kollision": true,
@@ -1301,6 +1309,8 @@
     },
     "gt8Bestatter": {
       "quelle": "spiel/eigene/fassade_bestatter.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_bestatter.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 112,
       "kollision": true,
@@ -1344,6 +1354,8 @@
     },
     "gt8Post": {
       "quelle": "spiel/eigene/fassade_post.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_post.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 112,
       "kollision": true,
@@ -1387,6 +1399,8 @@
     },
     "gt8Hotel": {
       "quelle": "spiel/eigene/fassade_hotel.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_hotel.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 144,
       "kollision": true,

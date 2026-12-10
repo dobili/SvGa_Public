@@ -19,6 +19,8 @@ const AUSGAENGE = ["abgebrochen", "niederlage", "remis", "sieg"];
 function spielePartie(welt, st, b) {
   if (!welt.begegnungen.has(b)) st.meldungen.add(`Begegnung fehlt: ${b}`);
   const n = (st.partien[b] = (st.partien[b] || 0) + 1);
+  // Folge der Partien mit Karte (farbzaehlung.cjs: Anteil Weiß je Akt, 10.12.2026).
+  (st.partienfolge = st.partienfolge || []).push({ begegnung: b, karte: st.karte });
   const a = st.chaos
     ? st.chaos.ausgang(b)
     : AUSGAENGE[Math.min(n, AUSGAENGE.length) - 1];

@@ -115,10 +115,7 @@ export interface Protokolleintrag {
   readonly gegner: string;
   /** War diese Partie ein Wiedereinstieg (R14: einmal je Begegnung)? Fehlend: nein. */
   readonly wiedereinstieg?: boolean;
-  /**
-   * Zielstärke des Gegners und Abenteuerwertung des Helden beim Start (seit 6.12.2026, für den
-   * Erfolg „gegen einen stärkeren Gegner gewonnen“, regeln/erfolge.ts). Fehlt in älteren Einträgen.
-   */
+  /** Stärke von Gegner und Held beim Start (6.12.2026, Erfolg „stärker“, regeln/erfolge.ts). */
   readonly staerkevergleich?: Staerkevergleich;
 }
 
@@ -285,6 +282,8 @@ export interface Abenteuerstand {
   readonly aufgabenzwischenstand?: Aufgabenergebnis | null;
   /** Wann jede Aufgabe zuletzt kam (ms), damit sich Rätsel nicht wiederholen (aufgabengedaechtnis.ts). */
   readonly aufgabenGesehen?: Readonly<Record<string, number>>;
+  /** Farben aller begonnenen Partien, Weiß minus Schwarz (regeln/farbausgleich.ts). */
+  readonly farbbilanz?: number;
   /** Stand je gespielter Runde (bestanden, Versuche), Grundlage für Clubstand.aufgabenreihe. */
   readonly runden: readonly Rundenstand[];
   /** Globale Ink-Variablen (über alle Szenen), etwa „ambroseVertrauen“: 3. */

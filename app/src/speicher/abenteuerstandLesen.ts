@@ -247,7 +247,11 @@ function aufgabenAus(
   roh: Roh,
 ): Pick<
   Abenteuerstand,
-  "laufendeAufgaben" | "aufgabenergebnis" | "aufgabenzwischenstand" | "aufgabenGesehen"
+  | "laufendeAufgaben"
+  | "aufgabenergebnis"
+  | "aufgabenzwischenstand"
+  | "aufgabenGesehen"
+  | "farbbilanz"
 > {
   return {
     laufendeAufgaben: istObjekt(roh.laufendeAufgaben)
@@ -263,6 +267,9 @@ function aufgabenAus(
         ? (roh.aufgabenzwischenstand as unknown as Aufgabenergebnis)
         : null,
     ...gesehenAus(roh.aufgabenGesehen),
+    ...(typeof roh.farbbilanz === "number" && Number.isInteger(roh.farbbilanz)
+      ? { farbbilanz: roh.farbbilanz }
+      : {}),
   };
 }
 

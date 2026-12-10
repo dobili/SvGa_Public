@@ -2516,7 +2516,7 @@
           "von": 16,
           "bis": 21,
           "karte": "cedarCreek.aussen",
-          "feld": [50, 24],
+          "feld": [50, 25],
           "tut": "sitzt"
         },
         {
@@ -4847,34 +4847,6 @@
       ],
       "questorte": ["summitCity.huette"]
     },
-    "zwillinge": {
-      "ort": "cedarCreek",
-      "kind": true,
-      "bloecke": [
-        {
-          "art": "arbeit",
-          "von": 7,
-          "bis": 16,
-          "karte": "cedarCreek.aussen",
-          "feld": [22, 23],
-          "tut": "steht"
-        },
-        {
-          "art": "freizeit",
-          "von": 16,
-          "bis": 21,
-          "karte": "cedarCreek.aussen",
-          "feld": [50, 25],
-          "tut": "sitzt"
-        },
-        {
-          "art": "zuhause",
-          "von": 21,
-          "bis": 7
-        }
-      ],
-      "fest_wenn": "nicht ankunftCedarCreekGesehen"
-    },
     "botGuenter": {
       "ort": "siliconBay",
       "bloecke": [
@@ -6866,6 +6838,96 @@
           "art": "schlaf",
           "von": 17,
           "bis": 20
+        }
+      ]
+    },
+    "zane": {
+      "ort": "riverton",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [22, 5],
+          "tut": "steht",
+          "blick": "links"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 9
+        }
+      ]
+    },
+    "rae": {
+      "ort": "siliconBay",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "siliconBay.hafen",
+          "feld": [30, 6],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 0
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 9
+        }
+      ]
+    },
+    "kip": {
+      "ort": "capitalArena",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "capitalArena.aussen",
+          "feld": [33, 35],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 9
         }
       ]
     }

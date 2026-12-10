@@ -856,7 +856,8 @@
       "name": "grahamAbschied",
       "feld": [44, 38],
       "blick": "links"
-    }
+    },
+    { "name": "kip", "feld": [33, 35], "blick": "rechts" }
   ],
   "belebung": [
     {

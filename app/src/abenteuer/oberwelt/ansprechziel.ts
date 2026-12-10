@@ -5,6 +5,8 @@
  * Ansprechen gilt immer. Zwischen zwei Hauptquests gilt das Ziel aus „Was jetzt?“ (wasjetzt.ts,
  * etwa Juno an der Bushaltestelle). Nebenquests und Statisten sprechen nie von selbst an.
  *
+ * Dazu kommen Figuren mit `anspricht` in orte.json (Bullies, Auftrag des Autors 10.12.2026): Sie
+ * sprechen an, solange ihre Bedingung gilt, ohne Hauptquest und ohne Pfeil (anspricht unten).
  * Ein Schritt mit `ansprechen: false` (quests.json, mit `ansprechenGrund`) schaltet es ab. Ist das
  * Ziel ein Ding (Brett, Tür), gibt es keinen Eintrag mit Figur auf der Karte, und es geschieht
  * nichts (die Szene findet keine Figur dieses Namens).
@@ -13,6 +15,7 @@
  */
 import type { Spieldaten } from "../daten/laden";
 import { ansprechschluessel } from "../regeln/ansprechen";
+import { erfuellt } from "../regeln/bedingung";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { lueckenziel, zielangabe, type Zielangabe } from "./zielsuche";
 
@@ -38,6 +41,42 @@ function hier(angabe: Zielangabe | null, karte: string, ort: string): angabe is 
  * mit `ansprechen: false` zählt nicht.
  */
 export function ansprechziele(
+  stand: Abenteuerstand,
+  daten: Spieldaten,
+  karte: string,
+  ort: string,
+): Ansprechziel[] {
+  return [...questziele(stand, daten, karte, ort), ...anspricht(stand, daten, ort)];
+}
+
+/** Wörter einer Bedingung, die keine Variablen sind (regeln/bedingung.ts). */
+const KEINE_VARIABLE = new Set(["und", "oder", "nicht", "true", "false"]);
+
+/**
+ * Figuren des Orts mit `anspricht` (orte.json), deren Bedingung jetzt gilt. Der Schlüssel im Merker
+ * hängt an den Werten der Variablen der Bedingung: Zählt der Dialog `bullyZaneAngesprochen` hoch
+ * („Nicht jetzt“), ist es ein neuer Schlüssel, und die Figur spricht beim nächsten Vorbeigehen
+ * wieder an, bis die Bedingung nicht mehr gilt.
+ * Beispiel: Zane mit „bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt“, noch nicht angesprochen →
+ * [{ figur: "zane", schluessel: "anspricht:riverton.zane#0,false" }].
+ */
+function anspricht(stand: Abenteuerstand, daten: Spieldaten, ort: string): Ansprechziel[] {
+  const variablen = stand.dialogvariablen;
+  const figuren = daten.orte.find((o) => o.kennung === ort)?.figuren ?? [];
+  return figuren.flatMap((f) => {
+    const bedingung = f.anspricht;
+    if (!bedingung || !erfuellt(bedingung, variablen) || (f.wenn && !erfuellt(f.wenn, variablen))) {
+      return [];
+    }
+    const namen = (bedingung.match(/[A-Za-z_]\w*/g) ?? []).filter((n) => !KEINE_VARIABLE.has(n));
+    const werte = namen.map((n) => String(variablen[n] ?? "")).join(",");
+    const figur = f.kennung.split(".").slice(1).join(".");
+    return [{ figur, schluessel: `anspricht:${f.kennung}#${werte}` }];
+  });
+}
+
+/** Die Zielfiguren der Hauptquests (oder der Lücke zwischen ihnen) auf dieser Karte. */
+function questziele(
   stand: Abenteuerstand,
   daten: Spieldaten,
   karte: string,

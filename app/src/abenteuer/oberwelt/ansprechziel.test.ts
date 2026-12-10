@@ -24,7 +24,10 @@ function quest(kennung: string, schritt = 0, erledigt = false): Queststand {
   return { kennung, schritt, erledigt, angenommen: "2026-11-25T05:00:00Z", erledigtAm: null };
 }
 
-function stand(quests: Queststand[], variablen: Record<string, boolean> = {}): Abenteuerstand {
+function stand(
+  quests: Queststand[],
+  variablen: Record<string, boolean | number> = {},
+): Abenteuerstand {
   const leer = leererAbenteuerstand(new Date("2026-11-25T05:00:00Z"), "Kim", 600, false);
   return { ...leer, quests, dialogvariablen: variablen };
 }
@@ -81,5 +84,27 @@ describe("ansprechziele", () => {
     } as Spieldaten;
     const s = stand([quest("mapleFalls.ersterAbend")]);
     expect(ansprechziele(s, aus, "mapleFalls.wohnzimmer", "mapleFalls")).toEqual([]);
+  });
+
+  it("Bullies sprechen mit `anspricht` ohne Hauptquest an, nach „Nicht jetzt“ noch einmal", () => {
+    const riverton = (v: Record<string, boolean | number>) =>
+      ansprechziele(
+        stand([quest("riverton.slick", 0, true)], v),
+        daten,
+        "riverton.bahnhofshalle",
+        "riverton",
+      );
+    const zane = (v: Record<string, boolean | number>) =>
+      riverton(v).filter((z) => z.figur === "zane");
+    const da = { ankunftRivertonGesehen: true, bullyZaneAngesprochen: 0, bullyZaneGespielt: false };
+    expect(zane(da)).toEqual([{ figur: "zane", schluessel: "anspricht:riverton.zane#0,false" }]);
+    // Nach „Nicht jetzt“ ein neuer Schlüssel, also noch einmal.
+    expect(zane({ ...da, bullyZaneAngesprochen: 1 })[0]?.schluessel).toBe(
+      "anspricht:riverton.zane#1,false",
+    );
+    expect(zane({ ...da, bullyZaneAngesprochen: 2 })).toEqual([]);
+    expect(zane({ ...da, bullyZaneGespielt: true })).toEqual([]);
+    // Vor der Ankunft steht er nicht da (wenn der Figur).
+    expect(zane({ ...da, ankunftRivertonGesehen: false })).toEqual([]);
   });
 });

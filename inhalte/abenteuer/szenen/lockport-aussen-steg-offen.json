@@ -569,34 +569,6 @@
       "feld": [55, 10]
     },
     {
-      "name": "steg",
-      "feld": [30, 12],
-      "eigenschaften": {
-        "durchgang": "unten"
-      }
-    },
-    {
-      "name": "steg",
-      "feld": [31, 12],
-      "eigenschaften": {
-        "durchgang": "unten"
-      }
-    },
-    {
-      "name": "stegSued",
-      "feld": [30, 19],
-      "eigenschaften": {
-        "durchgang": "oben"
-      }
-    },
-    {
-      "name": "stegSued",
-      "feld": [31, 19],
-      "eigenschaften": {
-        "durchgang": "oben"
-      }
-    },
-    {
       "name": "kai",
       "feld": [13, 20]
     },

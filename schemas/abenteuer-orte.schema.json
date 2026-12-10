@@ -101,7 +101,9 @@
         "jahreszeit_zustaende": {
           "description": "Jahreszeit je Stand der Geschichte (pipeline/abenteuer/jahreszeit.py, oberwelt/kartenjahreszeit.ts): Bedingung (Sprache wie bei wenn) → winter (Schnee), winter_mild oder herbst (Epilog in Maple Falls, epilogHerbst); der letzte Eintrag, dessen Bedingung gilt, ersetzt die Jahreszeit der Szene, für jede Fassung der Karte. Den Hintergrund dazu zeichnet kartenbild.py als <kennung>-<zustand>.<jahreszeit>.png. Beispiel: {\"kaufGesehen und nadelDesertSprings < 1\": \"winter\"} (erster Schnee mit dem Kauf des Werks)",
           "type": "object",
-          "additionalProperties": { "enum": ["winter", "winter_mild", "herbst"] }
+          "additionalProperties": {
+            "enum": ["winter", "winter_mild", "herbst"]
+          }
         },
         "licht_zustaende": {
           "description": "Licht je Zustand (Atmosphäre T6): Bedingung (Sprache wie bei wenn) → Licht; der letzte Eintrag, dessen Bedingung gilt, ersetzt licht. Beispiel: {\"ausgangGhostGus == \\\"sieg\\\"\": \"abend\"}",
@@ -163,6 +165,11 @@
         },
         "wenn": {
           "description": "Die Figur steht nur auf der Karte, wenn diese Bedingung beim Betreten gilt (Stufen A bis D der kleinen Geschichten, Haupt-Chat 13.11.2026). Sprache wie bei Auslösern (app/src/abenteuer/regeln/bedingung.ts). Beispiel: Tessa am Flussweg erst mit „tessaStufe >= 2“.",
+          "type": "string",
+          "minLength": 1
+        },
+        "anspricht": {
+          "description": "Die Figur spricht den Helden von selbst an, wenn er in ihren Blickkegel kommt (regeln/ansprechen.ts), solange diese Bedingung gilt, auch ohne Hauptquest (Bullies, Auftrag des Autors 10.12.2026). Sprache wie `wenn`. Der Merker hängt am Wert der Bedingung, nach „Nicht jetzt“ spricht sie also wieder an, wenn der Dialog einen Zähler hochsetzt. Beispiel: „bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt“.",
           "type": "string",
           "minLength": 1
         },

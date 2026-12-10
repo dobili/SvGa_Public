@@ -19,6 +19,9 @@ Vorgehen:
 4. Jedes Beispiel wird gezeigt: im Dialog (Marke) oder in Ambroses Kartenlehre
    (``kartenlehre.json``, seit 6.12.2026). Nennt ein Beispiel eine Abbildung des Buches (``buch``),
    steht dort dieselbe Stellung (``app/public/daten/de/a1``).
+5. Erzählt eine Figur eine eigene Partie („Ich ziehe den Turm vor“, „meine Dame“), muss das Brett
+   Teil dieser Partie sein oder fehlen (Befund des Autors 9, 9.12.2026: Mamas Finale zeigte einen
+   allgemeinen Spieß). Ein solches Beispiel trägt ``partie`` (welche Partie, welcher Zug).
 
 Aufruf (Hauptordner): ``python -m pipeline.abenteuer.brettbeispiel [--liste] [--bericht DATEI]``.
 Rückgabe 1 bei Befunden; Dauertest ``pipeline/tests/test_abenteuer_brettbeispiel.py``.
@@ -54,6 +57,12 @@ ALLGEMEIN = {
 # Leuchtfeuer, Flügel des Vogels, der Brückenbauer der Geschichte).
 MEHRDEUTIG = {"Loch (Bauernloch)", "Loch", "Flügel", "Batterie", "Brückenbau"}
 # Erklärungen ohne Glossarwort (Regeln und Werkzeuge in Alltagssprache).
+# Regel 5: Zeilen, in denen eine Figur von ihrer eigenen Partie erzählt (Ich-Form mit Zug oder Figur).
+EIGENE_PARTIE = re.compile(
+    r"\b[Ii]ch (ziehe|zog|spiele|spielte|schlage|schlug|opfere|opferte)\b"
+    r"|\b[Mm]ein(e|en|em)? (Dame|Turm|Läufer|Springer|König|Bauern?)\b"
+)
+
 ERKLAERMUSTER = re.compile(
     r"Angreifer|Verteidiger|Quadrat\b|springt immer|zieht wie|Schach960|en passant|rochier",
     re.I,
@@ -136,7 +145,28 @@ def befunde(funde: list[Fund], daten: dict) -> list[str]:
         liste += pruefe_beispiel(b)
     benutzt = {k for _, _, k, _ in marken()} | benutzte_bretter()
     liste += buchbefunde(daten["beispiele"])
+    liste += partiebefunde(beispiele)
     liste += [f"Beispiel {k} wird nirgends gezeigt" for k in beispiele if k not in benutzt]
+    return liste
+
+
+def partiebefunde(beispiele: dict[str, dict]) -> list[str]:
+    """Regel 5: Marke an einer Zeile, in der eine Figur ihre eigene Partie erzählt, ohne ``partie``.
+
+    Beispiel: maple-falls-wohnzimmer.ink, Mama „Ich ziehe den Turm vor, hinter meine Dame“ mit
+    ``#brett:mamaspiess``; das Beispiel ist ihr Finale 2001, Zug 33, und trägt ``partie``.
+    """
+    liste = []
+    for pfad in sorted(DIALOGE.glob("*.ink")):
+        for nr, zeile in enumerate(pfad.read_text(encoding="utf-8").splitlines(), 1):
+            m = MARKE.search(zeile)
+            if not m or "#sprecher:erzaehler" in zeile or not EIGENE_PARTIE.search(zeile.split("#")[0]):
+                continue
+            b = beispiele.get(m.group(1))
+            if b and not b.get("partie"):
+                liste.append(
+                    f"{pfad.name}:{nr}: eigene Partie, #brett:{m.group(1)} nicht aus ihr (partie fehlt)"
+                )
     return liste
 
 

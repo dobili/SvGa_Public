@@ -182,11 +182,11 @@ Kumpel, ich hab drei Stunden geschlafen. Wenn ich heute verliere, liegt es an de
 // Lektorat 20.11.2026: Nach „Noch nicht.“ sieht Mama nicht noch einmal „zum ersten Mal“ zu.
 {
 - clubkampfIronwoodAngesagt:
-    Mama sitzt noch in der ersten Reihe. Die Nadel liegt auf dem Stahlbrett. #sprecher:erzaehler
+    Mama sitzt noch am Clubtisch, direkt am Stahlbrett. Die Nadel liegt auf dem Brett. #sprecher:erzaehler
 - else:
     ~ clubkampfIronwoodAngesagt = true
     Die Nadel liegt auf dem Stahlbrett. Ein kleines Zahnrad aus dunklem Metall, mit einem Turm in der Mitte. #sprecher:erzaehler
-    Mama sitzt in der ersten Reihe. Zum ersten Mal sieht sie dir zu. #sprecher:erzaehler
+    Mama sitzt am Clubtisch, direkt am Stahlbrett. Zum ersten Mal sieht sie dir zu. #sprecher:erzaehler
     Sie beugt sich vor und sagt zwei Wörter, so leise, dass nur du sie hörst. #sprecher:erzaehler
     Grundreihe. Immer. #sprecher:mutter #stimmung:nachdenklich
 }
@@ -269,9 +269,14 @@ Big Joe sitzt auf einem Stuhl zwischen den Kartons und reißt Klebeband ab. Das 
     -> END
 
 === big_joe_brief ===
-Big Joe zieht einen zerknitterten Umschlag aus der Brusttasche. #sprecher:erzaehler
-Kumpel, fährst du am Kanal entlang? Bring das Ruben in Lockport. #sprecher:bigJoe #stimmung:nachdenklich
+// Auftragsherkunft (S5, 9.12.2026): Geste, Ort und Empfänger gesagt, damit der Eintrag „Brief zum
+// Kapitän“ eine Herkunft hat.
+Big Joe zieht einen zerknitterten Umschlag aus der Brusttasche und drückt ihn dir in die Hand. #sprecher:erzaehler
+Kumpel, du kommst doch am Kanal entlang. Lockport, das Schleusendorf. Gib das Kapitän Ruben, am Kai. #sprecher:bigJoe #stimmung:nachdenklich
 Der Mann hat seit dem Sommer keine Fracht. #sprecher:bigJoe #stimmung:nachdenklich
+{not abschiedGesehen:
+    Lockport. Am Kanal entlang, {held}. Schiffer warten nicht gern. #sprecher:ambrose #stimmung:laechelt
+}
 ~ briefFuerRuben = true
 -> END
 
@@ -484,7 +489,7 @@ Und sieh ihm dabei ins Gesicht. Das ist die Hälfte. #sprecher:ambrose #stimmung
 
 // Kapitel 27: Mamas Satz unter dem Finale (Tunnel, nur mit dem blauen Heft).
 === heft_satz ===
-Mama schlägt das blaue Heft auf und nimmt Big Joe den Kugelschreiber aus der Brusttasche, ohne zu fragen. #sprecher:erzaehler
+Mama schlägt das blaue Heft auf, steht auf und nimmt Big Joe den Kugelschreiber aus der Brusttasche, ohne zu fragen. #sprecher:erzaehler #gehe:mama>bigJoe
 Unter „Finale. 12. Mai 2001“ schreibt sie einen einzigen Satz: „Es passiert jedem. Auch mir.“ #sprecher:erzaehler #bild:heft_neuer_satz
 Sie blättert um. Auf der nächsten Seite stehen drei Sätze in deiner Schrift. #sprecher:erzaehler #bild:aus
 Du schreibst ja in mein Heft. #sprecher:mutter #stimmung:ueberrascht

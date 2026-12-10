@@ -229,7 +229,7 @@ Wer hätte das gedacht. #sprecher:slick #stimmung:laechelt
 // einer verlorenen Revanche spielte er den Montag noch einmal).
 {rivertonMontagGesehen:
     Slick nickt dir zu. Die Steinplatte mit der Mulde steckt schon in seiner Kuriertasche. #sprecher:erzaehler
-    Der Wohnwagen ist offen. Komm rein, wenn du magst. #sprecher:slick #stimmung:laechelt
+    Mein Wohnwagen steht unten am Fluss. Die Tür ist offen, komm rein, wenn du magst. #sprecher:slick #stimmung:laechelt
     -> slick_alltag_wahl
 }
 -> slick_alltag_wahl

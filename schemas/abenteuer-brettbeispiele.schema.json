@@ -16,9 +16,21 @@
     "beispiel": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kennung", "konzept", "konzeptEn", "fen", "zuege", "bilder", "pruefung"],
+      "required": [
+        "kennung",
+        "konzept",
+        "konzeptEn",
+        "fen",
+        "zuege",
+        "bilder",
+        "pruefung"
+      ],
       "properties": {
         "kennung": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
+        "partie": {
+          "type": "string",
+          "description": "Aus welcher erzählten Partie das Brett stammt (Regel 5 in brettbeispiel.py)"
+        },
         "konzept": {
           "description": "Begriff wie im Glossar des Buches",
           "type": "string"

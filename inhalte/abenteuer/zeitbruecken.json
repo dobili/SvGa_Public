@@ -6,7 +6,7 @@
       "wenn": "studientageGesehen und nicht joeAngerufen",
       "dialog": "ironwood-aussen.joe_ruft_an",
       "sekunden": 60,
-      "klang": "telefon"
+      "klang": "handy"
     },
     {
       "kennung": "samAngeln",
@@ -20,7 +20,7 @@
       "wenn": "einladungGesehen und nicht weihnachtenGesehen",
       "dialog": "ironwood-aussen.weihnachten_anruf",
       "sekunden": 60,
-      "klang": "telefon"
+      "klang": "handy"
     }
   ]
 }

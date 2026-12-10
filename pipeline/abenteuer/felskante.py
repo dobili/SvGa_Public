@@ -1,0 +1,159 @@
+"""Seitenwände der Felsen: unterbrochen oder vor einer Südwand (Befund 13 des Autors, 10.12.2026).
+
+Warum: Der Autor sah in den Wüstenkarten den schmalen, dunklen Felsstreifen der Seitenwand
+(``klippenbild._seitenwaende``, Regel 10.74) an zwei falschen Stellen: einmal zufällig neben einer
+Felswand, die man von Süden sieht und auf die man von oben schaut (Foto 12), einmal unterbrochen
+statt durchgezogen, zwei Stücke versetzt mit einer Lücke dazwischen (Foto 13). Beides entsteht aus
+dem Raster: Eine einzelne Spalte „#“ mit Boden links und rechts zeichnet der Kartenbauer als
+Seitenkante. Ohne Prüfung fällt das erst auf dem Handy auf.
+
+Regel (wie der Zeichner, ohne Pillow): Ein Feld trägt einen Seitenstreifen, wenn es Wand ist, nicht
+in der Randspalte liegt, keine weiche Stufe ist (Boden darüber und daneben eine Wand, deren
+Hinterkante höchstens ``WEICH_REIHEN`` Reihen höher liegt) und ``klippe.hochseite`` eine Seite nennt.
+- ``unterbrochen``: Zwei Streifen in derselben oder der Nachbarspalte, mit höchstens ``LUECKE``
+  Reihen Abstand übereinander. Ein durchgezogener Streifen wäre richtig (Foto 13).
+- ``vor_suedwand``: Der Streifen liegt direkt neben einem Feld einer Felswand von Süden (Rolle
+  „kante“, „wand“ oder „fuss“ in ``klippenrolle``). Dort sieht man auf die Wand, nicht auf eine
+  Seitenkante (Foto 12).
+Ausnahmen stehen mit Grund in ``GEPRUEFT`` (Schlüssel „szene:x,y:art“).
+
+Aufruf: ``python -m pipeline.abenteuer.felskante [--alle] [SZENE …]`` (Rückgabe 1 bei Befunden).
+Dauertest: pipeline/tests/test_abenteuer_felskante.py (Obergrenze, die nur sinkt).
+"""
+
+import json
+import sys
+from dataclasses import dataclass
+
+from pipeline.abenteuer.kartenbau import INHALTE
+from pipeline.abenteuer.klippe import hochseite
+from pipeline.abenteuer.klippenrolle import WAND, rolle
+
+Feld = tuple[int, int]
+WEICH_REIHEN = 2  # wie felsbahn.WEICH_REIHEN: so hoch darf eine weiche Stufe sein
+LUECKE = 2  # so viele Reihen Abstand zwischen zwei Streifen gelten als Unterbrechung
+WANDROLLEN = frozenset({"kante", "wand", "fuss"})
+
+# „szene:x,y:art“ → Grund.
+GEPRUEFT: dict[str, str] = {}
+
+
+@dataclass(frozen=True)
+class Befund:
+    """Ein Seitenstreifen an falscher Stelle."""
+
+    szene: str
+    feld: Feld
+    art: str
+    grund: str
+
+    @property
+    def schluessel(self) -> str:
+        return f"{self.szene}:{self.feld[0]},{self.feld[1]}:{self.art}"
+
+    def __str__(self) -> str:
+        return f"{self.art:<13}{self.szene}: {self.feld[0]},{self.feld[1]}: {self.grund}"
+
+
+def weiche_stufe(zeilen: list[str], x: int, y: int) -> bool:
+    """Wie ``klippenbild._weiche_stufe``: Boden darüber, daneben eine niedrige Hinterkante."""
+    if y == 0 or zeilen[y - 1][x] == WAND:
+        return False
+    for n in (x - 1, x + 1):
+        hoehe = 0
+        while y - hoehe >= 0 and zeilen[y - hoehe][n] == WAND:
+            hoehe += 1
+        if 0 < hoehe <= WEICH_REIHEN and y - hoehe >= 0:
+            return True
+    return False
+
+
+def streifen(zeilen: list[str]) -> dict[Feld, str]:
+    """Felder mit Seitenstreifen und die Seite der Hochfläche („links“ oder „rechts“)."""
+    ergebnis = {}
+    for y, zeile in enumerate(zeilen):
+        for x, zeichen in enumerate(zeile):
+            if zeichen != WAND or not 0 < x < len(zeile) - 1 or weiche_stufe(zeilen, x, y):
+                continue
+            if seite := hochseite(zeilen, x, y):
+                ergebnis[(x, y)] = seite
+    return ergebnis
+
+
+def laeufe(felder: dict[Feld, str]) -> list[tuple[int, int, int]]:
+    """Senkrechte Läufe der Streifen: (Spalte, oberste Reihe, unterste Reihe)."""
+    liste = []
+    for x, y in sorted(felder, key=lambda f: (f[0], f[1])):
+        if liste and liste[-1][0] == x and liste[-1][2] == y - 1:
+            liste[-1] = (x, liste[-1][1], y)
+        else:
+            liste.append((x, y, y))
+    return liste
+
+
+def unterbrochen(felder: dict[Feld, str]) -> list[Feld]:
+    """Anfänge von Läufen, die einen Lauf darüber mit kleiner Lücke fortsetzen."""
+    funde = []
+    alle = laeufe(felder)
+    for x, oben, _ in alle:
+        for x2, _, unten2 in alle:
+            if abs(x2 - x) <= 1 and (x2, unten2) != (x, oben - 1) and 1 <= oben - unten2 - 1 <= LUECKE:
+                funde.append((x, oben))
+                break
+    return funde
+
+
+def vor_suedwand(zeilen: list[str], felder: dict[Feld, str]) -> list[Feld]:
+    """Streifenfelder, deren Nachbar auf der Hochseite eine Felswand von Süden ist."""
+    funde = []
+    for (x, y), seite in felder.items():
+        nachbar = x - 1 if seite == "links" else x + 1
+        if rolle(zeilen, nachbar, y) in WANDROLLEN and rolle(zeilen, x, y) is None:
+            funde.append((x, y))
+    return funde
+
+
+def pruefe_szene(name: str, szene: dict) -> list[Befund]:
+    """Befunde einer Außenkarte mit Felsen."""
+    zeilen = szene.get("raster", [])
+    if szene.get("art") != "aussen" or not zeilen:
+        return []
+    felder = streifen(zeilen)
+    befunde = [
+        Befund(name, f, "unterbrochen", "Seitenwand bricht ab und setzt versetzt wieder an (durchziehen)")
+        for f in unterbrochen(felder)
+    ]
+    befunde += [
+        Befund(name, f, "vor_suedwand", "Seitenwand neben einer Felswand, die man von oben sieht")
+        for f in vor_suedwand(zeilen, felder)
+    ]
+    return befunde
+
+
+def alle_befunde(nur: list[str] | None = None) -> list[Befund]:
+    """Alle Szenen (oder die genannten), ohne Filter nach GEPRUEFT."""
+    befunde = []
+    for pfad in sorted((INHALTE / "szenen").glob("*.json")):
+        if not nur or pfad.stem in nur:
+            befunde += pruefe_szene(pfad.stem, json.loads(pfad.read_text(encoding="utf-8")))
+    return befunde
+
+
+def befunde(nur: list[str] | None = None) -> list[Befund]:
+    """Offene Befunde (ohne die geprüften)."""
+    return [b for b in alle_befunde(nur) if b.schluessel not in GEPRUEFT]
+
+
+def main(argv: list[str]) -> int:
+    """Befunde ausgeben; mit ``--alle`` auch die geprüften."""
+    nur = [a for a in argv if not a.startswith("--")] or None
+    liste = alle_befunde(nur)
+    offen = [b for b in liste if b.schluessel not in GEPRUEFT]
+    for b in liste if "--alle" in argv else offen:
+        print(b)
+    print(f"{len(offen)} offen, {len(liste) - len(offen)} geprüft")
+    return 1 if offen else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

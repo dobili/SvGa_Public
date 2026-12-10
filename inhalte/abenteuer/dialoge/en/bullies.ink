@@ -11,10 +11,12 @@
 // immer eine Gegenstimme (Ambrose, sonst ein Gedanke), damit Einsteiger nicht entmutigt gehen.
 // Nach der Partie öffnet die App denselben Einstieg wieder; `spieltBully…` heißt: Ergebnis offen.
 // Die Hülle setzt `ausgangBully…`, `partienBully…`, `endeBully…` (regeln/dialogvariablen.ts).
-// `bullyZeitvorgabe` (doppelte Grundzeit für {held}) und `bullyMitZuschlag` (3+2 nach zwei
-// Niederlagen) liest die App beim Start.
+// Zeitvorgabe und 3+2 sind eigene Begegnungen (bully.zaneVorgabe, bully.zaneLangsam);
+// `bully…Fassung` merkt, welche lief. `bully…Besiegt`, `bully…Niederlagen` und `bullyCliqueBesiegt`
+// rechnet die App beim Öffnen aus dem Partieprotokoll (regeln/bullies.ts); Ink liest sie nur.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL gibKarte(kennung)
 
 VAR held = "Du"
 VAR angesprochen = false
@@ -23,42 +25,64 @@ VAR ersteLektionBesprochen = false
 VAR tiefpunktGesehen = false
 VAR versoehnungGesehen = false
 VAR abschiedGesehen = false
-// Vor dem Start, von der App gelesen.
-VAR bullyZeitvorgabe = false
-VAR bullyMitZuschlag = false
-// Nebenquest: wie viele geschlagen (bullyCliqueBesiegt setzt auch die App aus den dreien).
+VAR begleiter = ""
+VAR hatKarteKuehlerKopf = false
+// Nebenquest: wie viele geschlagen (bullyCliqueBesiegt rechnet die App).
 VAR bullyErsterBesiegt = false
 VAR bullyZweiterBesiegt = false
 VAR bullyCliqueBesiegt = false
-// Je Bully: Datenvertrag (Getroffen, Besiegt, Niederlagen), dazu wie oft er angesprochen hat (S2:
-// spricht an, solange `bully…Angesprochen < 2 and partienBully… == 0`) und Ergebnis der Hülle.
+// Je Bully: Datenvertrag (Getroffen, Besiegt, Niederlagen), wie oft er angesprochen hat (S2: spricht
+// an, solange `bully…Angesprochen < 2 and not bully…Gespielt`), welche Fassung lief, ob der erste
+// Sieg schon besprochen ist, und das Ergebnis der Hülle je Begegnung.
 VAR bullyZaneGetroffen = false
 VAR bullyZaneBesiegt = false
 VAR bullyZaneNiederlagen = 0
 VAR bullyZaneAngesprochen = 0
 VAR spieltBullyZane = false
+VAR bullyZaneGespielt = false
+VAR bullyZaneFassung = ""
+VAR bullyZaneSiegBesprochen = false
 VAR ausgangBullyZane = ""
+VAR ausgangBullyZaneVorgabe = ""
+VAR ausgangBullyZaneLangsam = ""
 VAR endeBullyZane = ""
-VAR partienBullyZane = 0
+VAR endeBullyZaneVorgabe = ""
+VAR endeBullyZaneLangsam = ""
 VAR bullyRaeGetroffen = false
 VAR bullyRaeBesiegt = false
 VAR bullyRaeNiederlagen = 0
 VAR bullyRaeAngesprochen = 0
 VAR spieltBullyRae = false
+VAR bullyRaeGespielt = false
+VAR bullyRaeFassung = ""
+VAR bullyRaeSiegBesprochen = false
 VAR ausgangBullyRae = ""
+VAR ausgangBullyRaeVorgabe = ""
+VAR ausgangBullyRaeLangsam = ""
 VAR endeBullyRae = ""
-VAR partienBullyRae = 0
+VAR endeBullyRaeVorgabe = ""
+VAR endeBullyRaeLangsam = ""
 VAR bullyKipGetroffen = false
 VAR bullyKipBesiegt = false
 VAR bullyKipNiederlagen = 0
 VAR bullyKipAngesprochen = 0
 VAR spieltBullyKip = false
+VAR bullyKipGespielt = false
+VAR bullyKipFassung = ""
+VAR bullyKipSiegBesprochen = false
 VAR ausgangBullyKip = ""
+VAR ausgangBullyKipVorgabe = ""
+VAR ausgangBullyKipLangsam = ""
 VAR endeBullyKip = ""
-VAR partienBullyKip = 0
+VAR endeBullyKipVorgabe = ""
+VAR endeBullyKipLangsam = ""
 
 === function ambroseFehlt() ===
 ~ return not ersteLektionBesprochen or abschiedGesehen or (tiefpunktGesehen and not versoehnungGesehen)
+
+// Juno als Begleiterin bei {held} (regeln/gefolge.ts, mehrere Namen mit Komma)?
+=== function junoDabei() ===
+~ return begleiter ? "juno"
 
 === function besiegtZahl() ===
 ~ temp zahl = 0
@@ -78,7 +102,6 @@ Three of them, and they all play like they've got a bus to catch. #sprecher:erza
 === clique_sieg ===
 {
 - besiegtZahl() >= 3:
-    ~ bullyCliqueBesiegt = true
     -> clique_dritter
 - besiegtZahl() == 2:
     ~ bullyZweiterBesiegt = true
@@ -102,6 +125,21 @@ Two of the three. The crew is getting quieter. #sprecher:erzaehler
 - else:
     Three quick hands, and not one of them rattled you. A cool head beats a fast hand. #sprecher:ambrose #stimmung:stolz
 }
+// Kühler Kopf (Vertrag 10.12.2026): Ink gibt die Karte; hat {held} sie schon, schreibt die App
+// 100 Münzen gut. Juno gratuliert (Hauptchat, Regel 9): als Begleiterin direkt, sonst am Telefon.
+{bullyCliqueBesiegt and not hatKarteKuehlerKopf:
+    ~ gibKarte("kuehlerKopf")
+    The card "Cool Head" is yours now. #sprecher:erzaehler
+- else:
+    The crew is worth a hundred coins. You already have "Cool Head". #sprecher:erzaehler
+}
+{junoDabei():
+    Juno has been watching the whole time and can't hold it in any longer. #sprecher:erzaehler
+- else:
+    Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
+    Zane uploaded a video. You're in it. You won! All three! #sprecher:juno #stimmung:froh
+}
+Nice chess won. I'm gluing this in, with extra glitter. #sprecher:juno #stimmung:froh
 ->->
 
 // ---------------------------------------------------------------- Zane (Akt 2, Fallen)
@@ -127,7 +165,7 @@ Rae and Kip play like me. Beat me and maybe they'll listen. You won't, though. #
 
 === zane_wieder ===
 {
-- bullyZaneBesiegt and ausgangBullyZane == "sieg": Oh, you again. Last time was luck, you know that, right? #sprecher:zane #stimmung:bitter
+- bullyZaneBesiegt and ausgangBullyZane == "sieg" or ausgangBullyZaneVorgabe == "sieg" or ausgangBullyZaneLangsam == "sieg": Oh, you again. Last time was luck, you know that, right? #sprecher:zane #stimmung:bitter
 - bullyZaneNiederlagen > 0: Rematch? Sure. I need another clip anyway. #sprecher:zane #stimmung:lacht
 - else: So? Up for a bit of speed after all? #sprecher:zane #stimmung:lacht
 }
@@ -135,15 +173,16 @@ Rae and Kip play like me. Beat me and maybe they'll listen. You won't, though. #
 
 === zane_angebot ===
 + ["Let's play."]
+    ~ bullyZaneFassung = ""
     -> zane_vor_partie
 + ["Give me time odds."]
     Time odds? Don't need it anyway. Take double, I'm still faster. #sprecher:zane #stimmung:lacht
-    ~ bullyZeitvorgabe = true
+    ~ bullyZaneFassung = "Vorgabe"
     -> zane_vor_partie
 + {bullyZaneNiederlagen >= 2} ["Three minutes and two seconds a move?"]
     {not ambroseFehlt(): Ask him for two seconds a move. Two seconds are enough for one thought. #sprecher:ambrose #stimmung:nachdenklich}
     Three plus two? Okay, grandma mode. Changes nothing. #sprecher:zane #stimmung:lacht
-    ~ bullyMitZuschlag = true
+    ~ bullyZaneFassung = "Langsam"
     -> zane_vor_partie
 + ["Not now."]
     Sure. Run off. I'll be here a while. #sprecher:zane #stimmung:lacht
@@ -154,37 +193,47 @@ Rae and Kip play like me. Beat me and maybe they'll listen. You won't, though. #
 // als Schwarz, alles Fallenlinien. Kein „f-Bauer“: Halloween und Englund zielen nicht auf f7.
 I've got traps that aren't in any book. Watch where you step. #sprecher:zane #stimmung:lacht
 ~ spieltBullyZane = true
+~ bullyZaneGespielt = true
 ~ ausgangBullyZane = ""
-~ beginnePartie("bully.zane")
+~ ausgangBullyZaneVorgabe = ""
+~ ausgangBullyZaneLangsam = ""
+~ endeBullyZane = ""
+~ endeBullyZaneVorgabe = ""
+~ endeBullyZaneLangsam = ""
+{
+- bullyZaneFassung == "Vorgabe":
+    ~ beginnePartie("bully.zaneVorgabe")
+- bullyZaneFassung == "Langsam":
+    ~ beginnePartie("bully.zaneLangsam")
+- else:
+    ~ beginnePartie("bully.zane")
+}
 -> END
 
 === zane_nachher ===
 ~ spieltBullyZane = false
-~ bullyZeitvorgabe = false
-~ bullyMitZuschlag = false
 {
-- ausgangBullyZane == "sieg": -> zane_nach_sieg_held
-- ausgangBullyZane == "niederlage": -> zane_nach_sieg_bully
-- ausgangBullyZane == "remis": -> zane_remis
+- ausgangBullyZane == "sieg" or ausgangBullyZaneVorgabe == "sieg" or ausgangBullyZaneLangsam == "sieg": -> zane_nach_sieg_held
+- ausgangBullyZane == "niederlage" or ausgangBullyZaneVorgabe == "niederlage" or ausgangBullyZaneLangsam == "niederlage": -> zane_nach_sieg_bully
+- ausgangBullyZane == "remis" or ausgangBullyZaneVorgabe == "remis" or ausgangBullyZaneLangsam == "remis": -> zane_remis
 - else:
     Quit? Typical. If you don't have time, don't play me. #sprecher:zane #stimmung:lacht
     -> END
 }
 
 === zane_nach_sieg_bully ===
-~ bullyZaneNiederlagen = bullyZaneNiederlagen + 1
-{endeBullyZane == "zeit":Clock's out. Should've moved faster.|As expected. That one goes in my highlights.} #sprecher:zane #stimmung:lacht
+{endeBullyZane == "zeit" or endeBullyZaneVorgabe == "zeit" or endeBullyZaneLangsam == "zeit":Clock's out. Should've moved faster.|As expected. That one goes in my highlights.} #sprecher:zane #stimmung:lacht
 Nice chess, boring result. Next! #sprecher:zane #stimmung:lacht
 -> zane_gegen ->
 -> END
 
 === zane_nach_sieg_held ===
-{bullyZaneBesiegt:
+{bullyZaneSiegBesprochen:
     Zane puts his phone away and takes it right back out. #sprecher:erzaehler
     It was the battery. It was at three percent. #sprecher:zane #stimmung:bitter
     -> END
 }
-~ bullyZaneBesiegt = true
+~ bullyZaneSiegBesprochen = true
 Zane looks at the board. Then at his phone. Then at the board again. He says nothing. #sprecher:erzaehler
 That was just the phone. It buzzed. #sprecher:zane #stimmung:bitter
 {bullyRaeBesiegt and bullyKipBesiegt: Okay. Okay. Maybe thinking time isn't just for grandpas. #sprecher:zane #stimmung:bitter}
@@ -192,7 +241,7 @@ That was just the phone. It buzzed. #sprecher:zane #stimmung:bitter
 -> END
 
 === zane_remis ===
-{endeBullyZane == "zeitRemis":
+{endeBullyZane == "zeitRemis" or endeBullyZaneVorgabe == "zeitRemis" or endeBullyZaneLangsam == "zeitRemis":
     I flagged you! Your clock was at zero! #sprecher:zane #stimmung:bitter
     -> zeitremis_lehre ->
 - else:
@@ -241,7 +290,7 @@ Your club builds little houses around the king. Nice. I tear them down. #spreche
 
 === rae_wieder ===
 {
-- bullyRaeBesiegt and ausgangBullyRae == "sieg": That was yesterday. Today I run faster. #sprecher:rae #stimmung:bitter
+- bullyRaeBesiegt and ausgangBullyRae == "sieg" or ausgangBullyRaeVorgabe == "sieg" or ausgangBullyRaeLangsam == "sieg": That was yesterday. Today I run faster. #sprecher:rae #stimmung:bitter
 - bullyRaeNiederlagen > 0: Again? Sure. My pawns are hungry. #sprecher:rae #stimmung:lacht
 - else: So, brave enough now? #sprecher:rae #stimmung:lacht
 }
@@ -249,15 +298,16 @@ Your club builds little houses around the king. Nice. I tear them down. #spreche
 
 === rae_angebot ===
 + ["Let's play."]
+    ~ bullyRaeFassung = ""
     -> rae_vor_partie
 + ["Give me time odds."]
     More time? Take it. The pawns run anyway. #sprecher:rae #stimmung:lacht
-    ~ bullyZeitvorgabe = true
+    ~ bullyRaeFassung = "Vorgabe"
     -> rae_vor_partie
 + {bullyRaeNiederlagen >= 2} ["Three minutes and two seconds a move?"]
     {not ambroseFehlt(): Ask for two seconds a move. Against a storm, it helps to take one breath. #sprecher:ambrose #stimmung:nachdenklich}
     Three plus two. Since it's you. Boring, but okay. #sprecher:rae #stimmung:lacht
-    ~ bullyMitZuschlag = true
+    ~ bullyRaeFassung = "Langsam"
     -> rae_vor_partie
 + ["Not now."]
     Chickening out? Okay. I'll stay here, I've got time. You don't. #sprecher:rae #stimmung:lacht
@@ -268,19 +318,30 @@ Your club builds little houses around the king. Nice. I tear them down. #spreche
 // jede Linie schiebt im ersten oder zweiten Zug den f-Bauern (dazu gewichte.bauernzugOhneNot).
 I'll run my pawns right in your face. Right from the start. #sprecher:rae #stimmung:lacht
 ~ spieltBullyRae = true
+~ bullyRaeGespielt = true
 ~ ausgangBullyRae = ""
-~ beginnePartie("bully.rae")
+~ ausgangBullyRaeVorgabe = ""
+~ ausgangBullyRaeLangsam = ""
+~ endeBullyRae = ""
+~ endeBullyRaeVorgabe = ""
+~ endeBullyRaeLangsam = ""
+{
+- bullyRaeFassung == "Vorgabe":
+    ~ beginnePartie("bully.raeVorgabe")
+- bullyRaeFassung == "Langsam":
+    ~ beginnePartie("bully.raeLangsam")
+- else:
+    ~ beginnePartie("bully.rae")
+}
 -> END
 
 === rae_nachher ===
 ~ spieltBullyRae = false
-~ bullyZeitvorgabe = false
-~ bullyMitZuschlag = false
 {
-- ausgangBullyRae == "sieg": -> rae_nach_sieg_held
-- ausgangBullyRae == "niederlage": -> rae_nach_sieg_bully
-- ausgangBullyRae == "remis":
-    {endeBullyRae == "zeitRemis":
+- ausgangBullyRae == "sieg" or ausgangBullyRaeVorgabe == "sieg" or ausgangBullyRaeLangsam == "sieg": -> rae_nach_sieg_held
+- ausgangBullyRae == "niederlage" or ausgangBullyRaeVorgabe == "niederlage" or ausgangBullyRaeLangsam == "niederlage": -> rae_nach_sieg_bully
+- ausgangBullyRae == "remis" or ausgangBullyRaeVorgabe == "remis" or ausgangBullyRaeLangsam == "remis":
+    {endeBullyRae == "zeitRemis" or endeBullyRaeVorgabe == "zeitRemis" or endeBullyRaeLangsam == "zeitRemis":
         Time's up! That one's mine! #sprecher:rae #stimmung:bitter
         -> zeitremis_lehre ->
     - else:
@@ -293,18 +354,17 @@ I'll run my pawns right in your face. Right from the start. #sprecher:rae #stimm
 }
 
 === rae_nach_sieg_bully ===
-~ bullyRaeNiederlagen = bullyRaeNiederlagen + 1
-{endeBullyRae == "zeit":Clock's empty. And so are your little houses.|See? Building little houses gets you nowhere.} #sprecher:rae #stimmung:lacht
+{endeBullyRae == "zeit" or endeBullyRaeVorgabe == "zeit" or endeBullyRaeLangsam == "zeit":Clock's empty. And so are your little houses.|See? Building little houses gets you nowhere.} #sprecher:rae #stimmung:lacht
 She pops a bubble, right on the last move. #sprecher:erzaehler
 -> rae_gegen ->
 -> END
 
 === rae_nach_sieg_held ===
-{bullyRaeBesiegt:
+{bullyRaeSiegBesprochen:
     Luck. The pawns had a bad day. #sprecher:rae #stimmung:bitter
     -> END
 }
-~ bullyRaeBesiegt = true
+~ bullyRaeSiegBesprochen = true
 Rae forgets her bubble. It quietly collapses. #sprecher:erzaehler
 The board was crooked. For real. #sprecher:rae #stimmung:bitter
 {bullyZaneBesiegt and bullyKipBesiegt: Okay. Little houses hold up sometimes. Don't tell anyone. #sprecher:rae #stimmung:bitter}
@@ -344,7 +404,7 @@ You lot in there play one game an afternoon. I play sixty before you've set up t
 
 === kip_wieder ===
 {
-- bullyKipBesiegt and ausgangBullyKip == "sieg": Once doesn't count. Sit down. #sprecher:kip #stimmung:bitter
+- bullyKipBesiegt and ausgangBullyKip == "sieg" or ausgangBullyKipVorgabe == "sieg" or ausgangBullyKipLangsam == "sieg": Once doesn't count. Sit down. #sprecher:kip #stimmung:bitter
 - bullyKipNiederlagen > 0: Rematch? Sure. I need the points anyway. #sprecher:kip #stimmung:lacht
 - else: Still here? You've surely got a minute to spare. #sprecher:kip #stimmung:lacht
 }
@@ -352,15 +412,16 @@ You lot in there play one game an afternoon. I play sixty before you've set up t
 
 === kip_angebot ===
 + ["Let's play."]
+    ~ bullyKipFassung = ""
     -> kip_vor_partie
 + ["Give me time odds."]
     Two minutes for you? Don't need it anyway. I'll flag you regardless. #sprecher:kip #stimmung:lacht
-    ~ bullyZeitvorgabe = true
+    ~ bullyKipFassung = "Vorgabe"
     -> kip_vor_partie
 + {bullyKipNiederlagen >= 2} ["Three minutes and two seconds a move?"]
     {not ambroseFehlt(): Ask him for three minutes and two seconds a move. Then the board counts, not the hand. #sprecher:ambrose #stimmung:nachdenklich}
     Three plus two? That's practically correspondence chess. Fine. #sprecher:kip #stimmung:lacht
-    ~ bullyMitZuschlag = true
+    ~ bullyKipFassung = "Langsam"
     -> kip_vor_partie
 + ["Not now."]
     Sure. I'm here. So is the clock. #sprecher:kip #stimmung:lacht
@@ -370,19 +431,30 @@ You lot in there play one game an afternoon. I play sixty before you've set up t
 // Ansage (ansagen.json, Merkmal abtausch): Stil „vereinfacher“, er tauscht, bis nur die Uhr zählt.
 One minute. You need longer just to think. I'll trade everything off, then only the clock counts. #sprecher:kip #stimmung:lacht
 ~ spieltBullyKip = true
+~ bullyKipGespielt = true
 ~ ausgangBullyKip = ""
-~ beginnePartie("bully.kip")
+~ ausgangBullyKipVorgabe = ""
+~ ausgangBullyKipLangsam = ""
+~ endeBullyKip = ""
+~ endeBullyKipVorgabe = ""
+~ endeBullyKipLangsam = ""
+{
+- bullyKipFassung == "Vorgabe":
+    ~ beginnePartie("bully.kipVorgabe")
+- bullyKipFassung == "Langsam":
+    ~ beginnePartie("bully.kipLangsam")
+- else:
+    ~ beginnePartie("bully.kip")
+}
 -> END
 
 === kip_nachher ===
 ~ spieltBullyKip = false
-~ bullyZeitvorgabe = false
-~ bullyMitZuschlag = false
 {
-- ausgangBullyKip == "sieg": -> kip_nach_sieg_held
-- ausgangBullyKip == "niederlage": -> kip_nach_sieg_bully
-- ausgangBullyKip == "remis":
-    {endeBullyKip == "zeitRemis":
+- ausgangBullyKip == "sieg" or ausgangBullyKipVorgabe == "sieg" or ausgangBullyKipLangsam == "sieg": -> kip_nach_sieg_held
+- ausgangBullyKip == "niederlage" or ausgangBullyKipVorgabe == "niederlage" or ausgangBullyKipLangsam == "niederlage": -> kip_nach_sieg_bully
+- ausgangBullyKip == "remis" or ausgangBullyKipVorgabe == "remis" or ausgangBullyKipLangsam == "remis":
+    {endeBullyKip == "zeitRemis" or endeBullyKipVorgabe == "zeitRemis" or endeBullyKipLangsam == "zeitRemis":
         Zero! Your clock says zero! That's a win! #sprecher:kip #stimmung:bitter
         -> zeitremis_lehre ->
     - else:
@@ -395,18 +467,17 @@ One minute. You need longer just to think. I'll trade everything off, then only 
 }
 
 === kip_nach_sieg_bully ===
-~ bullyKipNiederlagen = bullyKipNiederlagen + 1
-{endeBullyKip == "zeit":Flagged. That's a skill too.|Sixty seconds. That's all I need.} #sprecher:kip #stimmung:lacht
+{endeBullyKip == "zeit" or endeBullyKipVorgabe == "zeit" or endeBullyKipLangsam == "zeit":Flagged. That's a skill too.|Sixty seconds. That's all I need.} #sprecher:kip #stimmung:lacht
 He takes a sip from his can and is already looking for the next one. #sprecher:erzaehler
 -> kip_gegen ->
 -> END
 
 === kip_nach_sieg_held ===
-{bullyKipBesiegt:
+{bullyKipSiegBesprochen:
     It was the sun. It was in my eyes. #sprecher:kip #stimmung:bitter
     -> END
 }
-~ bullyKipBesiegt = true
+~ bullyKipSiegBesprochen = true
 Kip pushes his sunglasses back down. For a while he says nothing. #sprecher:erzaehler
 That was just the phone. Got a message. #sprecher:kip #stimmung:bitter
 {bullyZaneBesiegt and bullyRaeBesiegt: All three. Okay. Maybe we'll play with more time sometime. Just to try it. #sprecher:kip #stimmung:bitter}

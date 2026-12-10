@@ -259,6 +259,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "am ausloeser": (
         "riverton-aussen:Die Tür des Wohnwagens steht",
+        # Befund 41 des Autors (10.12.2026): Der Held steht am Steg-Auslöser.
+        "lockport-aussen:Der Steg ist wieder offen.",
         # Abenteuer 7 (6.12.2026): Ladentür am Hafen, der Held steht davor (Satz vor dem Wechsel).
         "silicon-bay-kellerclub:Die Tür des leeren Ladens", "silicon-bay-kellerclub:Die Ladentür ist offen",
         "capital-arena-aussen:Die breite Treppe vor der", "capital-arena-aussen:Auf der Treppe vor der Arena",

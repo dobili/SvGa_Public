@@ -59,7 +59,7 @@ Hier ist die Tafel. #sprecher:imogen #stimmung:nachdenklich
 
 === tafel_geloest ===
 ~ lockportSteg = true
-Zwei Ziele mit einem Zug. Du darfst über den Steg, ich halte dich am Arm. #sprecher:imogen #stimmung:nachdenklich
+Zwei Ziele mit einem Zug. Das Geländer schraube ich gleich wieder an, dann ist der Steg offen. #sprecher:imogen #stimmung:nachdenklich
 -> END
 
 === auszeit ===
@@ -74,7 +74,9 @@ Erst das Wasser, dann das Boot. Manchmal muss man warten, bis die Kammer voll is
 === steg_s3 ===
 {lockportTafelSchleuseBestanden:
     ~ lockportSteg = true
-    Imogen nimmt dich am Arm. Unter den Bohlen rauscht das Wasser durch das Tor. #sprecher:erzaehler
+    // Befund 41 des Autors (10.12.2026): Seit S2 den Steg begehbar machte, läuft dieser Zweig nur noch
+    // in der gesperrten Fassung; ohne Imogen und ohne Sprung.
+    Der Steg ist wieder offen. Unter den Bohlen rauscht das Wasser durch das Tor. #sprecher:erzaehler
     -> END
 }
 Das Geländer des Stegs liegt abgeschraubt auf der Mauer. Ein Schild: „Herbstwartung. Übergang nur mit der Schleusenwärterin.“ #sprecher:erzaehler

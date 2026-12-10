@@ -1349,3 +1349,10 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       setzt sich Mama vor dem Clubkampf in den Sessel; nach der Partie sitzt sie noch dort. Nach
       der Fernpartie im Saloon ist Victor noch zu sehen.
       **Antwort:** „N3433 ok“ oder „N3433: Notiz“.
+- [ ] N3434. **Begleiter am Kartenrand, beim Versetzen, Ambrose am Brett (Schach-Abenteuer):**
+      (1) Komm mit Juno und Mama über die Staubstraße nach Ghost Town: Beide stehen auf eigenen
+      Feldern, Mama nicht unsichtbar unter Juno. (2) Auf der Glasbrücke (erster Besuch, du wirst
+      versetzt) kommt Juno gleich mit. (3) In einer Partie: Ambrose' Zeilen stehen kursiv mit
+      „nur du hörst ihn“. (4) Ein Fund mit Bild: Das Fenster ist gleich groß da, „Weiter“
+      springt nicht.
+      **Antwort:** „N3434 ok“ oder „N3434: Notiz“.

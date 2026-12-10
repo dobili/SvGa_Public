@@ -9998,3 +9998,9 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   Erinnerungskarten. Figuren, die ein Gespräch mit `#stelle`/`#gehe` versetzt, behalten Feld und
   Haltung über einen Neuaufbau der Karte (Partie), bis der Held die Karte verlässt; nur im
   Speicher, nach dem Neuladen gilt die Szene (oberwelt/figurlagen.ts, figurlagenschicht.ts).
+- **Begleiter weichen aus, Spur nach dem Versetzen, Flüstern am Brett (Durchläufe 9.12.2026, S5
+  Punkte 6 bis 9):** Liegt das Ziel eines Begleiters hinter dem stehenden Helden, geht er seitlich
+  herum statt zu warten (oberwelt/gefolgeschritt.ts, Randprobe tests/durchlauf/randprobe.spec.ts).
+  Springt der Held mehr als zwei Felder (`#stelle`), beginnt die Spur neu (regeln/gefolge.ts).
+  Ambrose flüstert in Partiezeilen (Tischblase, Momentdialog). Ein Fundbild hält beim Laden den
+  Platz. Offen: Juno zeigt nach dem Absteigen beim Rennen teils Gehbilder (ohne Nachstellung).

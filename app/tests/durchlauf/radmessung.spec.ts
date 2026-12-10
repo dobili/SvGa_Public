@@ -1,5 +1,5 @@
 /**
- * Radprobe (Spieltest 0.3.181, 9.12.2026): prüft im gebauten Spiel das Fahrrad. Draußen erscheint
+ * Radmessung (Spieltest 0.3.181, 9.12.2026): prüft im gebauten Spiel das Fahrrad. Draußen erscheint
  * der Radknopf oben in der Leiste; nach dem Aufsteigen fahren Held und Begleiter mit Radbildern
  * und schneller als beim Rennen; nach dem Loslassen des Joysticks bleibt der Held stehen (Befund
  * des Autors: „etwa einmal am Tag lief der Held allein weiter“); nach dem Absteigen rennt er
@@ -8,8 +8,8 @@
  * Aufruf (nach npm run build):
  *   PROBE_STAND=stand.json PROBE_KARTE=wegRivertonIronwood.kanalweg \
  *   PROBE_VARIABLEN='{"hatFahrrad":true}' RENN_MESSUNG=1 RAD_ORDNER=ORDNER CHROMIUM_PFAD=… \
- *   npx playwright test --config playwright.durchlauf.config.ts radprobe
- * Ergebnis: ORDNER/radprobe.json und Fotos je Schritt (nur lokal); der Test scheitert mit der Liste
+ *   npx playwright test --config playwright.durchlauf.config.ts radmessung
+ * Ergebnis: ORDNER/radprobe.json (Name bleibt) und Fotos je Schritt (nur lokal); der Test scheitert mit der Liste
  * der Befunde.
  * Abhängigkeiten: probe.ts, oberwelt/rennmessung.ts (Spur), oberwelt/Radknopf.tsx (data-faehrt).
  */
@@ -162,7 +162,7 @@ function pruefe(m: Record<string, Record<string, Figurmessung>>, still: number[]
   return befunde;
 }
 
-test("Radprobe: Knopf, Fahren mit Begleitern, Stillstand, drinnen zu Fuß", async () => {
+test("Radmessung: Knopf, Fahren mit Begleitern, Stillstand, drinnen zu Fuß", async () => {
   test.skip(!STAND || !KARTE, "nur mit PROBE_STAND und PROBE_KARTE");
   test.setTimeout(PROBE_MS);
   const { lauf, ordner, browser } = await starteProbe("radprobe");

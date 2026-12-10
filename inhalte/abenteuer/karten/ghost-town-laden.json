@@ -785,7 +785,7 @@
      "name": "gt20RegalVerstaubt",
      "type": "moebel",
      "x": 32,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -794,7 +794,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -808,7 +808,7 @@
      "name": "gt20RegalVerstaubt",
      "type": "moebel",
      "x": 64,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -817,7 +817,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",
@@ -859,7 +859,7 @@
      "name": "ld5Ofen",
      "type": "moebel",
      "x": 128,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -868,7 +868,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",
@@ -1214,7 +1214,7 @@
      "name": "gt14Spinnennetz",
      "type": "moebel",
      "x": 88,
-     "y": 18,
+     "y": 21,
      "width": 16,
      "height": 16,
      "rotation": 0,

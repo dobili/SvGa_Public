@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 299,
+ "nextobjectid": 300,
  "layers": [
   {
    "id": 1,
@@ -15395,6 +15395,34 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 299,
+     "name": "mf12FahrradJuno",
+     "type": "moebel",
+     "x": 114,
+     "y": 384,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 392
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "verbotGesehen und nicht ankunftIronwoodGesehen"
       }
      ]
     }

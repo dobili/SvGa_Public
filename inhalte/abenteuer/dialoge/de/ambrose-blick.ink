@@ -363,6 +363,14 @@ Ich habe als Junge stundenlang an einer gestanden. Es ist das geduldigste Bauwer
     Ja. Hier hat es niemand eilig, nicht einmal das Wasser. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
+// Auftragsherkunft (S5, 9.12.2026): Am Kai erinnert Ambrose an Big Joes Brief, solange er nicht
+// abgegeben ist (ambrose_blickpunkte.json, wann).
+=== blick_lockport_aussen_kai_brief ===
+{ambroseFehlt(): -> END}
+Der Brief in deiner Tasche. Ruben, sagte Big Joe. Ein Mann, der seit dem Sommer keine Fracht hat. #sprecher:ambrose #stimmung:nachdenklich
+-> END
+
+
 === blick_lockport_gasthaus_kegelbahn ===
 {ambroseFehlt(): -> END}
 Ein Gasthaus mit Kegelbahn. Das Poltern kenne ich, das hat sich in hundertsechzig Jahren nicht geändert. #sprecher:ambrose #stimmung:laechelt

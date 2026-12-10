@@ -55,6 +55,8 @@ VAR revancheRiverton = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+// tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Slick
 
@@ -113,7 +115,7 @@ Sie haben uns den Pavillon gelassen. Bis Sonntag. #sprecher:slick #stimmung:bitt
 Sonntag ist das letzte Spiel. Wer spielt es? #sprecher:tamsin #stimmung:nachdenklich #schwenk:tamsin
 Na, wer wohl. Wenn schon Schluss, dann mit Gästen. #sprecher:slick #stimmung:laechelt #schwenk:held
 Vorher fragen dich Tamsin und Ray ab. #sprecher:slick #stimmung:laechelt
-Ambrose steht nicht neben dir. Er steht am Rand des Pavillons, wo das Dach aufhört, und sieht hinaus auf die Tische. #sprecher:erzaehler
+Ambrose steht nicht neben dir. Er steht am Rand des Pavillons, wo das Dach aufhört, und sieht hinaus auf die Tische. #sprecher:erzaehler #geist:ambrose #gehe:ambrose>24,10
 -> END
 
 === slick_reihe_offen ===
@@ -151,7 +153,7 @@ Wie es sich gehört. #sprecher:slick #stimmung:laechelt
 Eile ist sein Pferd. Steig nicht mit auf. #sprecher:ambrose #stimmung:nachdenklich
 * [„Fünfundvierzig Minuten.“]
     Am Geländer murmeln Pops und Mr. Harlan. Tamsin verdreht die Augen. #sprecher:erzaehler #schwenk:harlanPavillon
-    Slick grinst, schief, mit einem Mundwinkel. #sprecher:erzaehler
+    Slick grinst, schief, mit einem Mundwinkel. #sprecher:erzaehler #schwenk:slick
     Die Okafor hat dich verdorben. #sprecher:slick #stimmung:lacht
     Gut. Dann eben lang. #sprecher:slick #stimmung:laechelt
     Soll ja was davon bleiben. #sprecher:slick #stimmung:laechelt
@@ -227,7 +229,7 @@ Wer hätte das gedacht. #sprecher:slick #stimmung:laechelt
 // einer verlorenen Revanche spielte er den Montag noch einmal).
 {rivertonMontagGesehen:
     Slick nickt dir zu. Die Steinplatte mit der Mulde steckt schon in seiner Kuriertasche. #sprecher:erzaehler
-    Der Wohnwagen ist offen. Komm rein, wenn du magst. #sprecher:slick #stimmung:laechelt
+    Mein Wohnwagen steht unten am Fluss. Die Tür ist offen, komm rein, wenn du magst. #sprecher:slick #stimmung:laechelt
     -> slick_alltag_wahl
 }
 -> slick_alltag_wahl
@@ -355,6 +357,12 @@ Hast du nicht von mir. #sprecher:tamsin #stimmung:laechelt
 === tamsin_eli ===
 // Kapitel 19, Schluss: Eli am Bildschirmtisch in der Dämmerung.
 ~ tamsinEliErzaehlt = true
+{tageszeit == "morgen" or tageszeit == "tag":
+    // Stundenbrücke H6 (Zeitbrücken, 9.12.2026): Bis zur Dämmerung sind es Stunden. Tamsin bittet
+    // {held}, mit ihr die Partien des Tages aus Slicks Heft abzuschreiben, hier im Pavillon.
+    Schreibst du mit mir die Partien von heute ab? Slick wirft das Heft sonst weg, wenn es voll ist. #sprecher:tamsin #stimmung:nachdenklich
+    Ihr lehnt am Geländer und schreibt Zug um Zug ab. Tamsin zählt die Sekunden mit, die Slick für jeden Zug gebraucht hat, aus dem Gedächtnis. #sprecher:erzaehler #uhr:abend
+}
 {londonNachgespraechGesehen:Draußen ist es längst dunkel.|Draußen wird es dunkel.} Die sechs Tische leuchten weiter, weiß und geduldig. An einem sitzt ein Junge, allein. #sprecher:erzaehler #musik:konzern.flaeche #uhr:abend
 Das ist Eli. Der war früher hier. #sprecher:tamsin #stimmung:nachdenklich
 Der redet nicht gern. #sprecher:tamsin #stimmung:nachdenklich

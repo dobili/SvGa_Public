@@ -1482,7 +1482,8 @@
       "moebel": "rv12Skateboard",
       "feld": [53, 33],
       "versatz": [2, 8]
-    }
+    },
+    { "moebel": "rv12BlechschildAnleger", "feld": [58, 45] }
   ],
   "ausloeser": [
     {

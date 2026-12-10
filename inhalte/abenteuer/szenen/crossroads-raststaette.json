@@ -29,17 +29,20 @@
     {
       "moebel": "mf5Dunstabzug",
       "feld": [3, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf5Dunstabzug",
       "feld": [4, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf5Dunstabzug",
       "feld": [5, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf5Gastroherd",
@@ -150,7 +153,7 @@
       "moebel": "mf4Pinnwand",
       "feld": [17, 1],
       "an_wand": true,
-      "versatz": [0, 3]
+      "versatz": [0, 5]
     },
     {
       "moebel": "mf8Spielautomat",
@@ -195,7 +198,11 @@
       "id": "vtR",
       "bauteil_ok": true
     },
-    { "moebel": "rq12AufstellerSchild", "auf": "vtR", "versatz": [0, -4] },
+    {
+      "moebel": "rq12AufstellerSchild",
+      "auf": "vtR",
+      "versatz": [0, -4]
+    },
     {
       "moebel": "cr12Glasdrache",
       "feld": [0, 0],
@@ -309,7 +316,7 @@
       "moebel": "cr12Postkartenwand",
       "feld": [9, 0],
       "an_wand": true,
-      "versatz": [0, 7]
+      "versatz": [0, 12]
     }
   ],
   "ausloeser": [

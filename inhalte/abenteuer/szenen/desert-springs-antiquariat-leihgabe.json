@@ -40,7 +40,8 @@
     },
     {
       "moebel": "cc4RegalB",
-      "feld": [3, 1]
+      "feld": [3, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc4RegalC",
@@ -48,7 +49,8 @@
     },
     {
       "moebel": "cc4RegalD",
-      "feld": [9, 1]
+      "feld": [9, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc4RegalA",
@@ -56,7 +58,8 @@
     },
     {
       "moebel": "cc4RegalB",
-      "feld": [15, 1]
+      "feld": [15, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc4Fenster",
@@ -113,7 +116,7 @@
       "moebel": "rv5Bahnhofsuhr",
       "feld": [11, 1],
       "an_wand": true,
-      "versatz": [0, 2]
+      "versatz": [0, 5]
     },
     {
       "moebel": "iw8Theke4",

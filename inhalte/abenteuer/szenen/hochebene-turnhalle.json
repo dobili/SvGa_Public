@@ -59,7 +59,8 @@
     {
       "moebel": "pd6Basketballkorb",
       "feld": [9, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "pd6Fenster",

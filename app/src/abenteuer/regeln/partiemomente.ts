@@ -28,6 +28,9 @@ import { inOpposition, istGabel, zielfelder } from "./stellungsmerkmale";
 export type Partiemoment = NonNullable<Begegnungsdaten["momente"]>[number];
 
 /** Der Verlauf einer Partie: Stellungen ab dem Start (FEN) und wer jeden Halbzug zog. */
+/** Besonderes eines Halbzugs: der Bully spielt auf Zeit, der Held hat vorausgezogen. */
+export type Zugmerkmal = "flaggt" | "premove";
+
 export interface Partieverlauf {
   /** FEN vor dem ersten Halbzug und nach jedem Halbzug (Länge: Halbzüge + 1). */
   readonly fens: readonly string[];
@@ -35,6 +38,11 @@ export interface Partieverlauf {
   readonly vomHelden: readonly boolean[];
   /** Farbe des Helden. */
   readonly held: Color;
+  /**
+   * Was am Halbzug besonders war, was die Stellung nicht zeigt (Tischereignisse „flaggt“ und
+   * „premove“, regeln/tischereignisse.ts); fehlt, wenn nichts.
+   */
+  readonly merkmale?: readonly (Zugmerkmal | undefined)[];
   /** Restzeit des Helden jetzt (ms); fehlt ohne Uhr. Gilt nur für den letzten Halbzug. */
   readonly uhrHeldMs?: number;
 }

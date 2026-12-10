@@ -94,8 +94,8 @@ My trainer says I'm not allowed to play anyone who isn't in the plan. #sprecher:
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 8): im Bild nur Wolkenmeer, keine Gipfel.
-Below the platform the clouds lie in the valley like milk in a bowl, as far as you can see. #sprecher:erzaehler #musik:aus
-{rivale} is leaning on the railing, the white jacket open, as if {rv_er} weren't cold. #sprecher:erzaehler
+Below the platform the clouds lie in the valley like milk in a bowl. The peaks rise out of them like islands. #sprecher:erzaehler #musik:aus #szenenbild:wolkenmeer
+{rivale} is leaning on the railing, the white jacket open, as if {rv_er} weren't cold. #sprecher:erzaehler #szenenbild:aus
 * [Lean on the railing a few feet away]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): der Held stellt sich wirklich ein Stück weiter ans Geländer.
 - You say nothing. Mrs. Okafor taught you how to do that. #sprecher:erzaehler #gehe:held>9,5

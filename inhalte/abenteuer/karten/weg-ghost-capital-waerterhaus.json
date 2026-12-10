@@ -752,7 +752,7 @@
      "name": "es7Ofen",
      "type": "moebel",
      "x": 176,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -761,7 +761,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",

@@ -26,11 +26,13 @@
   "objekte": [
     {
       "moebel": "gt7FlaschenregalBreit",
-      "feld": [2, 1]
+      "feld": [2, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "gt7Flaschenregal",
-      "feld": [6, 1]
+      "feld": [6, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "gt7Theke",
@@ -95,7 +97,11 @@
       "feld": [13, 6],
       "id": "t3"
     },
-    { "moebel": "gt7Laterne", "auf": "t3", "versatz": [0, -2] },
+    {
+      "moebel": "gt7Laterne",
+      "auf": "t3",
+      "versatz": [0, -2]
+    },
     {
       "moebel": "gt7StuhlR",
       "feld": [12, 6]

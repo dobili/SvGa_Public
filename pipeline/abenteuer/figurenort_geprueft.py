@@ -41,6 +41,14 @@ GEPRUEFT: dict[str, str] = {
     "abschied:cedarCreek.coachCedar:cedar-creek-aussen.zedernwald": (
         "Steht nur bis zur Ankunft des Teams (wenn: nicht teamAngekommen), lange vor dem Aufbruch."
     ),
+    "abschied:cedarCreek.samCedar:cedar-creek-aussen.zedernwald": (
+        "Sam kommt nur in der Herbst-Bildfolge vor (Zeitbrücke B8, Clubraum in Maple Falls); er "
+        "verabschiedet sich hier nicht."
+    ),
+    "abschied:cedarCreek.samBibliothek:cedar-creek-aussen.zedernwald": (
+        "Sam kommt nur in der Herbst-Bildfolge vor (Zeitbrücke B8, Clubraum in Maple Falls); er "
+        "verabschiedet sich hier nicht."
+    ),
     "abschied:cedarCreek.coachBibliothek:cedar-creek-aussen.zedernwald": (
         "Steht nur bis zur Nadel von Cedar Creek (wenn: nadelCedarCreek == 0), vor dem Aufbruch."
     ),

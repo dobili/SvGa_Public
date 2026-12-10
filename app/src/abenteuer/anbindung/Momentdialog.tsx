@@ -98,6 +98,8 @@ export function Momentdialog({
         heldname={stand.held.name}
         beiKnoten={() => undefined}
         beiEnde={ende}
+        // Am Brett sitzt immer der Gegner: Ambrose flüstert (S5 Punkt 8, 9.12.2026).
+        andereHoeren={() => true}
       />
     </div>
   );

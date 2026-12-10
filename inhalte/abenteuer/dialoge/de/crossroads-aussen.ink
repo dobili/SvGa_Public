@@ -53,7 +53,7 @@ VAR coachCrossroadsGetroffen = false
 // Ortsthemen nacheinander über einem fröhlichen Rhythmus (crossroads), Stimmengewirr.
 ~ ankunftCrossroadsGesehen = true
 Vier Straßen kommen aus vier Richtungen und treffen sich in der Mitte von nichts. #sprecher:erzaehler #musik:crossroads #geraeusch:crossroads_stimmen #licht:abend #uhr:abend #schwenk:cr7WegweiserStaedte
-An der Ecke eine Raststätte, ein silberner Speisewagen, lang und niedrig: „Darlene's. Alle Wege. Alle Spiele.“ #sprecher:erzaehler #bild:schild_darlene #schwenk:wds6Speisewagen
+An der Ecke eine Raststätte, ein silberner Speisewagen, lang und niedrig: „Darlene's. Alle Wege. Alle Spiele.“ #sprecher:erzaehler #bild:schild_darlene_speisewagen #schwenk:wds6Speisewagen
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 24): im Bild der Werksbus, aber kein voller Parkplatz.
 Auf dem Parkplatz steht ein grauer Werksbus mit Rostflecken: „Stahlwerk Ironwood. Schicht B.“ #sprecher:erzaehler #bild:aus #schwenk:cr12WerksbusRost
 Alle Wege führen zur Capital Arena. Und alle machen hier Pause. #sprecher:mutter #stimmung:laechelt #schwenk:held

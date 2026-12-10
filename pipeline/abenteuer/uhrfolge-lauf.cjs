@@ -41,6 +41,12 @@ const MILLISEKUNDEN = 1000;
 const MINUTEN_JE_STUNDE = 60;
 const STUNDEN_JE_TAG = 24;
 const MINUTEN_JE_TAG = MINUTEN_JE_STUNDE * STUNDEN_JE_TAG;
+/**
+ * Zeitbrücken (Auftrag 9.12.2026): Mit UHRFOLGE_SPRUENGE=DATEI schreibt der Lauf jede Uhrstellung
+ * (Stelle, Zeile, Minute vorher und nachher) als JSON nach DATEI, für die Bestandsaufnahme der
+ * Stunden- und Tagessprünge (docs/spiel/auftraege/zeitbruecken_09-12.md).
+ */
+const SPRUENGE = process.env.UHRFOLGE_SPRUENGE ? [] : null;
 /** Ein neuer Spielstand beginnt um 8 Uhr (START_SPIELMINUTE in regeln/spieluhr.ts). */
 const START_STUNDE = 8;
 /** Ziele von `#uhr:<name>` und Phasen wie ZIELE und PHASEN in regeln/spieluhr.ts. */
@@ -179,6 +185,8 @@ function neuerMitleser(st, lauf, funde, erste, zaehler, mitUhr) {
           melde("sprung", stelle, sauber, { uhr });
         }
         if (tagwechsel) offen.tagGewechselt = true;
+        // Zeitbrücken (Auftrag 9.12.2026): jede Uhrstellung mit Abstand zur vorigen mitschreiben.
+        if (SPRUENGE) SPRUENGE.push({ stelle, zeile: sauber, von: minute, nach: neu, angabe, vorige: letzteUhr });
         minute = neu;
         letzteUhr = `${stelle} #uhr:${angabe}`;
       }
@@ -268,6 +276,7 @@ function hauptprogramm(liste) {
     console.log(`${f.art} ${f.stelle}: ${f.uhr ? f.uhr + " – " : ""}„${f.text.slice(0, 100)}“ (${f.laeufe.join(", ")})`);
   for (const l of laeufe) console.log(`Lauf ${l.name}: ${l.ende} Akte zu Ende`);
   console.log(`${liste_.length} Funde`);
+  if (SPRUENGE) fs.writeFileSync(process.env.UHRFOLGE_SPRUENGE, JSON.stringify(SPRUENGE, null, 1));
   if (arg.json) fs.writeFileSync(arg.json, JSON.stringify({ funde: liste_, akte: laeufe.map((l) => l.ende) }, null, 1));
   return liste_.length > 0 ? 1 : 0;
 }

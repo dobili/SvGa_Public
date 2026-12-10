@@ -110,11 +110,19 @@
     },
     {
       "moebel": "iw9GarderobeHelm",
-      "feld": [12, 2]
+      "feld": [12, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "iw9GarderobeHelm",
-      "feld": [14, 2]
+      "feld": [14, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "iw9UmkleidebankWaagrecht",
+      "feld": [13, 3]
     },
     {
       "moebel": "pd9Werkzeugschrank2",
@@ -123,6 +131,10 @@
     {
       "moebel": "rv5Kanister",
       "feld": [16, 8]
+    },
+    {
+      "moebel": "rv5Kanister",
+      "feld": [16, 7]
     },
     {
       "moebel": "rv5ReifenLiegend",

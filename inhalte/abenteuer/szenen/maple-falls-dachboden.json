@@ -24,7 +24,8 @@
     {
       "moebel": "mf12FensterRund",
       "feld": [7, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf2BildWald",
@@ -166,6 +167,14 @@
       "kollision": false
     },
     {
+      "moebel": "treppeZumBetrachter",
+      "feld": [1, 7],
+      "zuschnitt": [7, 50, 11, 14],
+      "deckkraft": 50,
+      "ebene": -3,
+      "kollision": false
+    },
+    {
       "moebel": "rv8Koffer",
       "feld": [10, 5]
     },
@@ -173,7 +182,7 @@
       "moebel": "gt14Spinnennetz",
       "feld": [1, 1],
       "an_wand": true,
-      "versatz": [0, 3]
+      "versatz": [0, 5]
     },
     {
       "moebel": "rv8Truhe",

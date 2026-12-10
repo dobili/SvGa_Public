@@ -16,6 +16,8 @@ und die App zeichnet den Schwimmer darüber. Gezählt wird das Bildrechteck des 
 Karte (``inhalte/abenteuer/karten/``, Lage und Größe in Pixeln). Seerosen und Schilf
 (Art ``pflanze``) sind durchschwimmbar.
 
+Seit dem 9.12.2026 (Ente pickte im Wasser) auch umgekehrt: Ein Tier mit Landverhalten (grasen, sitzen,
+schlafen, stehen, rennen, flitzen) hat kein Wegfeld im Wasser (``landtiere_im_wasser``).
 Aufruf: ``python -m pipeline.abenteuer.schwimmweg [--alle]`` (ohne ``--alle`` nur Befunde).
 Ausgabe: je Befund Szene, Tier und erstes Feld an Land oder unter einem Möbel; Dauertest
 „0 Befunde“ (pipeline/tests/test_abenteuer_schwimmweg.py).
@@ -124,11 +126,39 @@ def befunde(szene: dict, moebel: dict[tuple[int, int], str] | None = None) -> li
     return gefunden
 
 
+# Verhalten, die ein Tier an Land zeigt; ihre Bilder (grasen, picken, liegen) gehören nicht ins Wasser
+LANDVERHALTEN = ("grasen", "sitzen", "schlafen", "stehen", "rennen", "flitzen")
+
+
+def landtiere_im_wasser(szene: dict) -> list[str]:
+    """Tierzustand passt zum Untergrund (Befund des Autors 9.12.2026: Ente pickte im Wasser): ein Tier mit
+    Landverhalten hat kein Feld seines Weges im Wasser. Beispiel: „enten: grasen auf Wasser (25, 27)“."""
+    zeilen = gezeichnetes_raster(szene)
+    gefunden = []
+    for b in szene.get("belebung", []):
+        e = b.get("eigenschaften", {})
+        if b.get("typ") != "tier" or e.get("verhalten") not in LANDVERHALTEN:
+            continue
+        feld = tuple(b.get("feld", (0, 0)))
+        von = _feld(e["von"]) if e.get("von") else (feld[0], feld[1])
+        bis = _feld(e["bis"]) if e.get("bis") else von
+        felder = {f for gang in (laufweg(feld, bis), laufweg(von, bis), laufweg(bis, von)) for f in gang}
+        nass = sorted(
+            f
+            for f in felder
+            if 0 <= f[1] < len(zeilen) and 0 <= f[0] < len(zeilen[f[1]]) and zeilen[f[1]][f[0]] == WASSER
+        )
+        if nass:
+            gefunden.append(f"{b.get('name')}: {e['verhalten']} auf Wasser {nass[0]} ({len(nass)} Felder)")
+    return gefunden
+
+
 def alle_befunde() -> dict[str, list[str]]:
     """Befunde je Szenendatei (nur Szenen mit Befund)."""
     ergebnis = {}
     for pfad in sorted(SZENEN.glob("*.json")):
-        gefunden = befunde(json.loads(pfad.read_text(encoding="utf-8")))
+        szene = json.loads(pfad.read_text(encoding="utf-8"))
+        gefunden = befunde(szene) + landtiere_im_wasser(szene)
         if gefunden:
             ergebnis[pfad.name] = gefunden
     return ergebnis

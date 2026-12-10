@@ -13,7 +13,8 @@
  *   RENN_MESSUNG=1 RENN_ORDNER=ORDNER CHROMIUM_PFAD=… \
  *   npx playwright test --config playwright.durchlauf.config.ts rennprobe
  * Ergebnis: Tabelle im Testbericht, ORDNER/rennprobe-<figur>.json und Fotos je Fall (nur lokal).
- * Der Test scheitert, wenn beim Rennen Gehbilder oder beim Gehen Rennbilder laufen.
+ * Der Test scheitert, wenn beim Rennen Gehbilder oder beim Gehen Rennbilder laufen. Mit Fahrrad
+ * steigt die Probe vorher ab (Radknopf); das Fahren misst radmessung.spec.ts.
  * Abhängigkeiten: probe.ts, oberwelt/rennmessung.ts.
  */
 import { writeFileSync } from "node:fs";
@@ -220,6 +221,18 @@ async function rennenInDenDialog(lauf: Lauf, wissen: Kartenwissen): Promise<stri
   return imDialog ? `${ding.name}: ${text.slice(0, 60)}` : `${ding.name}: kein Dialog`;
 }
 
+/**
+ * Steigt vom Rad ab, falls der Held fährt (Radknopf, data-faehrt). Warum: Mit Fahrrad im Besitz
+ * fährt der Held draußen von selbst (0.3.181); die Probe misst Gehen und Rennen zu Fuß
+ * (Spieltest 9.12.2026: sonst zählten Radbilder als „falsche Bilder“).
+ */
+async function steigeAb(seite: Page): Promise<void> {
+  const knopf = seite.getByTestId("abenteuer-radknopf");
+  if ((await knopf.count()) === 0 || (await knopf.getAttribute("data-faehrt")) !== "ja") return;
+  await knopf.click();
+  await seite.waitForTimeout(800);
+}
+
 /** Ist ein Fall falsch? Beim Rennen Gehbilder, beim Gehen Rennbilder (Anteil über 30 %). */
 function befunde(e: Fallergebnis): string[] {
   return Object.entries(e.figuren).flatMap(([name, f]) => {
@@ -242,6 +255,7 @@ test("Rennprobe: Geh- und Rennbilder von Held und Begleitern", async () => {
   const ziel = process.env.RENN_ORDNER ?? ordner;
   const figur = process.env.PROBE_HELDFIGUR ?? "held";
   await lauf.seite.waitForTimeout(1500);
+  await steigeAb(lauf.seite);
   const dialog = process.env.RENN_DIALOG;
   const ergebnisse: Fallergebnis[] = [];
   if (dialog) {

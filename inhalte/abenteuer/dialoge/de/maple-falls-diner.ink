@@ -20,6 +20,7 @@
 
 VAR held = "Du"
 VAR dinerAbendGesehen = false
+VAR dinerAbendErlebt = false
 VAR nadelMapleFalls = 0
 VAR endeAkt1Gesehen = false
 VAR nadelIronwood = 0
@@ -50,13 +51,13 @@ EXTERNAL gibFund(kennung)
 - pachtFertig: -> hector_e
 - nadelIronwood > 0: -> hector_d
 - endeAkt1Gesehen: -> hector_c
-- nadelMapleFalls > 0 and dinerAbendGesehen: -> hector_b
+- nadelMapleFalls > 0 and dinerAbendErlebt: -> hector_b
 - else: -> hector_a
 }
 
 === hector_a ===
 {hectorGetroffen:
-    {dinerAbendGesehen:
+    {dinerAbendErlebt:
         Neue Woche, neues Rätsel. Ich krieg's nicht raus. #sprecher:hector #stimmung:nachdenklich
         Aber seit deinem Pfeil weiß ich, dass es geht. #sprecher:hector #stimmung:nachdenklich
     - else:
@@ -67,9 +68,9 @@ EXTERNAL gibFund(kennung)
 }
 ~ hectorGetroffen = true
 Bestellung läuft! #sprecher:hector #stimmung:froh
-{dinerAbendGesehen:Hector steht hinter der Theke.|Hinter der Theke steht ein Mann mit Schürze.} Neben der Kasse liegt ein Stapel Papiersets, auf jedem ein Schachrätsel. #sprecher:erzaehler
+{dinerAbendErlebt:Hector steht hinter der Theke.|Hinter der Theke steht ein Mann mit Schürze.} Neben der Kasse liegt ein Stapel Papiersets, auf jedem ein Schachrätsel. #sprecher:erzaehler
 Die liegen da, weil ich keins löse. Ich kauf sie trotzdem jede Woche. #sprecher:hector #stimmung:laechelt
-{dinerAbendGesehen:Seit deinem Pfeil neulich weiß ich: Es geht. Wenn ich selbst eins rauskriege, gibt's Pommes aufs Haus.|Irgendwann kommt einer rein und kann das. Dann gibt's Pommes aufs Haus.} #sprecher:hector #stimmung:laechelt
+{dinerAbendErlebt:Seit deinem Pfeil neulich weiß ich: Es geht. Wenn ich selbst eins rauskriege, gibt's Pommes aufs Haus.|Irgendwann kommt einer rein und kann das. Dann gibt's Pommes aufs Haus.} #sprecher:hector #stimmung:laechelt
 * [„Darf ich mal sehen?“]
     Nimm eins mit. Aber erst essen. #sprecher:hector #stimmung:laechelt
     Auf leeren Magen sieht man nichts. #sprecher:hector #stimmung:laechelt
@@ -111,14 +112,14 @@ Beim Bezahlen hörst du es ein drittes Mal. #sprecher:erzaehler
 
 === hector_d ===
 Hector wischt die Theke. Er wischt sie schon lange, an derselben Stelle. #sprecher:erzaehler
-{dinerAbendGesehen:Der Mann im Anzug war wieder da. Diesmal hat er nicht nach der Schule gefragt.|Neulich saß hier einer. Anzug, zwei Telefone, kein Lächeln.} #sprecher:hector #stimmung:nachdenklich
+{dinerAbendErlebt:Der Mann im Anzug war wieder da. Diesmal hat er nicht nach der Schule gefragt.|Neulich saß hier einer. Anzug, zwei Telefone, kein Lächeln.} #sprecher:hector #stimmung:nachdenklich
 Er wollte wissen, was ich an Pacht zahle. Und wie lange der Vertrag noch läuft. #sprecher:hector #stimmung:nachdenklich
 * [„Was haben Sie gesagt?“]
     Die Wahrheit. Dass ich's nicht weiß. #sprecher:hector #stimmung:nachdenklich
     Den Vertrag hat mein Vater gemacht. #sprecher:hector #stimmung:nachdenklich
 * [„Er kann Ihnen nichts tun.“]
     Vielleicht nicht. Aber er hat sich alles aufgeschrieben. #sprecher:hector #stimmung:bitter
-- Er hängt das Geschirrtuch über die Schulter. {dinerAbendGesehen and nadelMapleFalls > 0:Das gerahmte Set an der Wand hängt ein bisschen schief.|Der Stapel Sets neben der Kasse liegt ein bisschen schief.} #sprecher:erzaehler
+- Er hängt das Geschirrtuch über die Schulter. {dinerAbendErlebt and nadelMapleFalls > 0:Das gerahmte Set an der Wand hängt ein bisschen schief.|Der Stapel Sets neben der Kasse liegt ein bisschen schief.} #sprecher:erzaehler
 Bestellung läuft. #sprecher:hector #stimmung:nachdenklich
 -> hector_sets
 
@@ -214,7 +215,10 @@ Komm wieder zu mir an die Theke, wenn du so weit bist. #sprecher:hector #stimmun
 -> END
 
 === pacht_abend_angebot ===
-Am Abend ist das Diner voll. An fünf Tischen stehen Bretter, neben der Kasse eine leere Kaffeedose mit Schlitz im Deckel. #sprecher:erzaehler #uhr:abend
+// Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Hector hat Plakate gemacht, ein großes Schachbrett und eine Kaffeetasse darauf. Den Nachmittag bringst du sie durch ganz Maple Falls und klebst sie an die Laternen. #sprecher:erzaehler #szenenbild:brueckePlakateMaple
+Als du zurückkommst, stellt Hector schon Bretter auf die Tische. #sprecher:erzaehler #szenenbild:brueckeDinerAufbau
+Am Abend ist das Diner voll. An fünf Tischen stehen Bretter, neben der Kasse eine leere Kaffeedose mit Schlitz im Deckel. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 Fünf Bretter, fünf Gegner. Du gehst von Tisch zu Tisch, und an jedem steht schon eine Stellung, in der du besser stehst. #sprecher:hector #stimmung:froh
 Drei Siege, und die Leute bleiben bis zum Schluss. Wer bleibt, bestellt. Hab ich ausgerechnet. Ungefähr. #sprecher:hector #stimmung:lacht
 + [Den Schachabend beginnen]

@@ -65,7 +65,7 @@ A diner with a red-and-white awning, above it in red letters: DINER. #sprecher:e
 A motel with colorful doors, each one a different color. #sprecher:erzaehler #schwenk:wds6Motelzeile
 Someone has planted cacti in the empty swimming pool. #sprecher:erzaehler #schwenk:wdsPoolKakteen
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Das Zwischenbild ortsschild_211 zeigt ein leeres Schild im Mittagslicht; das Kartenschild trägt die Aufschrift.
-A sign at the town limits: “Desert Springs. Population: 211. Chess players: 211.” #sprecher:erzaehler #schwenk:ds13Ortsschild
+A sign at the town limits: “Desert Springs. Population: 211. Chess players: 211.” #sprecher:erzaehler #bild:ortsschild_211_abend #schwenk:ds13Ortsschild
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 17): Ambrose war in der ganzen Ankunft nicht im Bild.
 Ambrose says nothing. The sign says it all. #sprecher:erzaehler #schwenk:held #geist:ambrose
 // Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
@@ -313,5 +313,5 @@ A carriage without horses. In my day you took the stagecoach, and it didn't alwa
 Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
-The road shimmers, hour after hour of nothing but sand. At the next diner, Mom says, we'll stop for gas. #sprecher:erzaehler #uhr:10
+The road shimmers. After an hour a diner appears, a silver car by the roadside. We'll stop for gas there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
 -> END

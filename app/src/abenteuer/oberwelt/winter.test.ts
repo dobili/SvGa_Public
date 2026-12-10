@@ -3,7 +3,7 @@
  * erzeugt) und Umfärben von Bilddaten (Jahreszeit der Karte: jahreszeitfarben.test.ts).
  */
 import { describe, expect, it } from "vitest";
-import { faerbeMoebelDaten, winterfarbe } from "./winter";
+import { dachschnee, faerbeMoebelDaten, heckenschnee, winterfarbe } from "./winter";
 
 /** r, g, b → Winterfarbe mit Wasser, dann ohne Wasser (Werte aus winter.py). */
 const AUS_PYTHON: readonly (readonly number[])[] = [
@@ -147,5 +147,145 @@ describe("faerbeMoebelDaten", () => {
     const daten = new Uint8ClampedArray(KAPPEN.ein.flat());
     faerbeMoebelDaten(daten, KAPPEN.breite, KAPPEN.hoehe);
     expect([...daten]).toEqual(KAPPEN.aus.flat());
+  });
+});
+
+// Lange Hecke Nord-Süd (Fotos des Autors 9.12.2026): Oberseite weiß bis auf Umriss und Fuß; die Werte
+// rechnet heckenschnee in winter.py (pipeline/tests/test_abenteuer_winter.py prüft dieselben).
+const HECKE = {
+  breite: 3,
+  hoehe: 12,
+  ein: [
+    [0, 0, 0, 0],
+    [30, 90, 40, 255],
+    [0, 0, 0, 0],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [30, 90, 40, 255],
+    [30, 90, 40, 255],
+    [30, 90, 40, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [30, 90, 40, 255],
+    [30, 90, 40, 255],
+    [30, 90, 40, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [30, 90, 40, 255],
+    [30, 90, 40, 255],
+    [30, 90, 40, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+    [70, 150, 60, 255],
+  ],
+  aus: [
+    [0, 0, 0, 0],
+    [34, 62, 39, 255],
+    [0, 0, 0, 0],
+    [68, 106, 64, 255],
+    [218, 217, 215, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [218, 217, 215, 255],
+    [68, 106, 64, 255],
+    [34, 62, 39, 255],
+    [207, 205, 203, 255],
+    [34, 62, 39, 255],
+    [68, 106, 64, 255],
+    [218, 217, 215, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [218, 217, 215, 255],
+    [68, 106, 64, 255],
+    [34, 62, 39, 255],
+    [207, 205, 203, 255],
+    [34, 62, 39, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [34, 62, 39, 255],
+    [34, 62, 39, 255],
+    [34, 62, 39, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+    [68, 106, 64, 255],
+  ],
+} as const;
+
+describe("heckenschnee", () => {
+  it("Lange Hecke wie die Pipeline: innen Schnee, Umriss und Fuß Wintergrün", () => {
+    const daten = new Uint8ClampedArray(HECKE.ein.flat());
+    heckenschnee(daten, HECKE.breite, HECKE.hoehe);
+    expect([...daten]).toEqual(HECKE.aus.flat());
+  });
+});
+
+// Schneeflächen (Fotos des Autors 9.12.2026): Schnee nur im Dachrechteck, dunkle Fuge bleibt, helle
+// Wand darunter bleibt Wand. Werte aus dachschnee in winter.py (test_abenteuer_winter.py).
+const FLAECHEN = {
+  ein: [
+    [180, 60, 50, 255],
+    [8, 8, 8, 255],
+    [180, 60, 50, 255],
+    [180, 60, 50, 255],
+    [180, 60, 50, 255],
+    [180, 60, 50, 255],
+    [180, 60, 50, 255],
+    [180, 60, 50, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+  ],
+  aus: [
+    [220, 219, 217, 255],
+    [8, 8, 8, 255],
+    [220, 219, 217, 255],
+    [220, 219, 217, 255],
+    [220, 219, 217, 255],
+    [220, 219, 217, 255],
+    [220, 219, 217, 255],
+    [220, 219, 217, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+    [200, 200, 190, 255],
+  ],
+} as const;
+
+describe("dachschnee mit Schneeflächen", () => {
+  it("Schnee nur in den Flächen wie die Pipeline", () => {
+    const daten = new Uint8ClampedArray(FLAECHEN.ein.flat());
+    dachschnee(daten, 4, 4, [[0, 0, 4, 2]]);
+    expect([...daten]).toEqual(FLAECHEN.aus.flat());
   });
 });

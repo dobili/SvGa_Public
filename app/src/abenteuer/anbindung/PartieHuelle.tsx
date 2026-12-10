@@ -38,6 +38,7 @@ import { EigeneVariantenpartie } from "./EigeneVariantenpartie";
 import { eigenerAblauf } from "./eigenepartie";
 import { Gegnerbild } from "./Gegnerbild";
 import { Huellenuhr as Uhr } from "./Huellenuhr";
+import { useVorauszug } from "./useVorauszug";
 import { Huelle } from "./Huelle";
 import { Erzaehlvorhang, Kurzformzeile, Nachwort } from "./Kurzformzeile";
 import { endgrund, gegnerName, sprecherAusPfad, statustext } from "./huellentexte";
@@ -219,6 +220,21 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
       zugbedienung.beiFeld(feld);
     },
   };
+  // Vorauszug (Premove) in Blitz und Bullet unter 5 Minuten (useVorauszug.ts, Bullies 10.12.2026).
+  const vorauszug = useVorauszug(
+    {
+      grundzeitMs: partie.einstellung.uhr?.grundzeitMs ?? null,
+      variante: partie.einstellung.abenteuer?.variante,
+      eigene,
+      fen: s.fen,
+      amZug: leserAmZug(partie) && !partie.ende && !(kurz?.gesperrt ?? false),
+      ende: partie.ende !== null,
+      partieId: partie.id,
+      halbzuege: partie.zuege.length,
+      spiele: raten.steuerung.spieleLeser,
+    },
+    bedienung,
+  );
   // Nachspielen der beendeten Partie: Zahl der gezeigten Halbzüge; null = Schlussstellung.
   const [stelle, setzeStelle] = useState<number | null>(null);
   const anzahl = partie.zuege.length;
@@ -243,7 +259,6 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   if (eigen) return <EigenesSpielfeld s={s} partie={partie} gegner={gegner} da={eigen} />;
   // Steht die Wertung einer kurzen Form an, ist das Brett zu: kein Zug über die Abmachung hinaus.
   const wertet = kurz?.gesperrt ?? false;
-  const amZug = leserAmZug(partie) && !partie.ende && !wertet;
   return (
     <>
       {/* Partiemomente der Begegnung (T5) und das Tischgespräch sprechen in den Kopf der Partie
@@ -289,11 +304,13 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
         )}
         <Brettbereich
           stellung={stellung.wert}
-          markierungen={[...variantenMarken, ...(hinweis.fen === s.fen ? hinweis.marken : [])]}
+          markierungen={[
+            ...variantenMarken,
+            ...(hinweis.fen === s.fen ? hinweis.marken : []),
+            ...vorauszug.markierungen,
+          ]}
           letzterZug={letzter}
-          bedienung={
-            amZug ? bedienung : { ...bedienung, ziele: [], beiFeld: () => undefined, ziehen: null }
-          }
+          bedienung={vorauszug.bedienung}
           beschriftung={tSpiel("huelle.brett", { gegner: nameNachGegen(gegner) })}
           anfangsGedreht={eigene === "black"}
           ueberlagerung={

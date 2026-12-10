@@ -26,6 +26,7 @@ from pipeline.abenteuer.bodenraster import (
     uferfelder,
 )
 from pipeline.abenteuer.bodenvariation import lade_kachel, variiere
+from pipeline.abenteuer.dammschraege import schraege_stufen
 from pipeline.abenteuer.heldtiefe import app_tiefe
 from pipeline.abenteuer.kartenbau import GESPERRT, INHALTE, LEER, WAND, WASSER, K, lade, platziere, raster
 from pipeline.abenteuer.klippe import (
@@ -348,6 +349,7 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     grund = variiere(szene, grund, gezeichnet, mat, lade_kachel(privat, mat["boegen"]))
     grund = naturkanten(grund, szene, gezeichnet, mat["boeden"])  # Gras an Nadelstreu, Sand, Fels
     grund = veredle(szene, grund, privat)  # Felskanten als Gelände (nach der Bodenvariation)
+    schraege_stufen(grund, szene)  # Dammfuß schräg statt in Kachelstufen (dammschraege.py, Befund 31)
     ergaenzt = randergaenzt(raster(szene), "wandart" in szene)
     markiere(grund, ergaenzt, szene, gezeichnet, mat["boeden"])
     # Zuletzt die weichen Ränder von Wegen und Wasser (weichrand.py): über Variation und Säumen.

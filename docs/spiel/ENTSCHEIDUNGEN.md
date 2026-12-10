@@ -2878,3 +2878,49 @@ Club entsprechend anpassen.“ Umgesetzt mit diesen Auslegungen (Widerspruch gen
     (Auflagen unter ihrem Tisch, behoben durch die Tiefe der App in kartenbild.vorschau), drei leichte
     Befunde und zwei Hinweise.
   - Schätzung für alle 34 Orte: etwa 2280 Kacheln, etwa 50 Stunden Durchsicht.
+
+## Fotos des Autors vom 9.12.2026: Felder, Schild, Fahrrad, Kartenfächer
+
+Fünf Funde auf Fotos des Autors. Vier sind behoben, aus zwei sind Prüfregeln geworden, damit
+dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
+
+- **Gartenhaus im Beet (Kanalweg Riverton–Ironwood):** wc5Gartenhaus (2,68) stand mit der unteren
+  Ecke im Acker wr8Acker4x4 (4,71). Der Garten ist innen nur 6 Felder breit, Haus und Beet brauchen
+  7. Das Beet und sein Kohl rücken eine Spalte nach rechts, der gemeinsame Zaun zum Nachbargarten
+  (wr14ZaunSenkrecht, Enden) eine Spalte mit; dort ist Platz. Beide Fassungen (auch `-graffiti`).
+- **Leiste im Feld (ebenda):** Für KARTENREGELN 6.3 (Felder bis an den Rand) lag unter jedem der
+  beiden linken Äcker ein zweiter wr8Acker6x5 eine Spalte weiter links, mit eigenem Rahmen; dessen
+  Holzleiste lief mitten durchs Feld, die erste Gemüsereihe stand darauf. Jetzt liegt nur noch ein
+  Acker, und zwar an Spalte 0, das Gemüse rückt mit. Regel 6.3 bleibt erfüllt.
+- **Neue Prüfung ackerlage.py** (Dauertest „0 offen“): Äcker überlappen sich nicht, die unterste
+  Reihe eines Gebäudes liegt in keinem Acker (ein Dach, das von Süden über ein Beet dahinter ragt,
+  ist Perspektive), eine Feldpflanze, die einen Acker berührt, steht sichtbar in seinem Inneren
+  (Rechtecke aus deckrahmen.json; Acker und Pflanze nach Größe, weil die Namen täuschen:
+  n12AckerKuerbis ist das ganze Feld, kh12KuerbisFeld eine Pflanze). Sie fand zusätzlich die
+  Hochbeete in Ironwood (unterster Kohl auf dem Rahmen); dort jetzt zwei Kohlköpfe je Beet.
+- **Blechschild am Anleger fehlte im Nachspiel:** Seit dem 8.12. steht rv12BlechschildAnleger in
+  Riverton, aber nicht in riverton-aussen-nachspiel.json, wo der Auslöser „Am Anleger hängt ein
+  Blechschild“ weiter steht. textgegenstand.py sah das nicht, weil lade_moebel die Möbel aller
+  Fassungen zusammenlegt.
+- **Neue Prüfung fassungsding.py** (Dauertest „0 offen“): Erzählt ein Auslöser ein Ding (Muster
+  aus textgegenstand_muster.py), das in der Grundkarte bis 3 Felder neben ihm steht, muss es in
+  jeder Fassung mit diesem Auslöser auch dort stehen. Behoben: Schild am Anleger (Nachspiel),
+  Wanderwegschild Crossroads (Gatter offen), Sportkiste Hochebene (vor dem Diplom). Sechs Fälle
+  mit Grund in GEPRUEFT (der Zweig mit dem Ding wird in der Fassung nicht gelesen, oder das Ding
+  ist Teil eines Gebäudebilds wie das neue Schild am Musikhaus).
+- **Fahrrad:** Die Radbilder (PixelLab) zeigen Held und Heldin auf einem roten, Juno auf einem
+  grünen Rad; das Szenenbild im Zug zeigt Junos grünes. Mrs. Albescus Geschenk war im Text grün.
+  Kleinste Änderung: Ihr Rad ist jetzt rot (Schuppen, Tagebuch, Story-Bibel, Bild unter der Plane
+  per werkzeuge/fahrrad_plane_rot_0912.py im privaten Repository). Juno „sitzt auf dem
+  Gepäckträger“ klang nach Mitfahren; jetzt „wartet sie neben einem grünen Fahrrad“, und dieses
+  steht vor dem Haus (mf12FahrradJuno, Carlas Rad grün gefärbt mit
+  werkzeuge/fahrrad_juno_gruen_0912.py, `wenn` verbotGesehen und nicht ankunftIronwoodGesehen). Mit
+  eigenem Rad nennt der Text beide Räder, im Zug ohne Szenenbild (es zeigt nur eines).
+- **Kartenfächer ohne Pergament:** Der helle Kasten mit Pixelrahmen kam aus G2 (9.11.2026), als
+  die Leiste nur Text und Knöpfe trug. Seit den Bildkarten (6.12.2026) verschwammen deren helle
+  Ränder darauf, und der Rahmen kostete Breite. Mit Fächer ist die Leiste jetzt durchsichtig, Texte
+  in Creme (huelle.css, `:has(.abenteuer-faecher)`); ohne Karten bleibt der Kasten. Der Test
+  abenteuer-kartenhand prüft den durchsichtigen Hintergrund.
+- **Prüfregel oder nicht:** Juno auf dem Gepäckträger und das Kartenfeld sind Einzelfälle ohne
+  Regel. Für Text gegen Bild gibt es schon textgegenstand.py; ein Muster „Fahrrad“ dort lohnt
+  nicht, solange nur zwei Stellen Räder erzählen.

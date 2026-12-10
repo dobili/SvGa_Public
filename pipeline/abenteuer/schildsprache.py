@@ -85,6 +85,11 @@ KEIN_TEXT = {
     "IMAGE": "Antwortart der Gemini-Schnittstelle (responseModalities)",
     "TEXT": "Antwortart der Gemini-Schnittstelle (responseModalities)",
     "ROPPRWWBBLLLLLLR": "Farbmuster einer Bildzeile",
+    "URRRRU": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "PPPPP": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "UUU": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "UUU.": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "UUUUU": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
 }
 # Werkzeuge, die nicht mehr gelten: Ihre Bilder stehen nicht mehr im Katalog.
 ABGELOEST = {

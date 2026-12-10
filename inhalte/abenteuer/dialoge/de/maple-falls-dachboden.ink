@@ -367,6 +367,7 @@ Er sagt es leichthin. Aber er sieht dich nicht an dabei. #sprecher:erzaehler
 Nimm das Brett mit, Kind. Wo es ist, bin ich. #sprecher:ambrose #stimmung:nachdenklich
 Weiter komme ich nicht. #sprecher:ambrose #stimmung:nachdenklich #pause
 Ich habe es versucht. #sprecher:ambrose #stimmung:still
+Von unten ruft Mama: „{held}? Die Pizza ist warm! Bring dein Brett mit.“ #sprecher:erzaehler
 -> END
 
 === ambrose_rat ===
@@ -521,7 +522,7 @@ Im Herbst werden die Ahornbäume an der Birch Lane wieder rot. Erst an den Ränd
 Du hörst den Wasserfall noch immer. #sprecher:erzaehler
 Auf Mrs. Calloways Veranda verliert sie jeden Nachmittag gegen einen Achtjährigen. In Raum zwölf bringt Carla den Neuen das Zählen bei. #sprecher:erzaehler #szenenbild:epilogVeranda
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 66): Im Szenenbild sind vier Kinder zu sehen, nicht acht.
-In einem Keller in Silicon Bay unterrichtet eine Frau ein paar Kinder bei einem Heizlüfter. #sprecher:erzaehler #szenenbild:epilogKeller
+In einem Keller in Silicon Bay unterrichtet eine Frau acht Kinder bei einem Heizlüfter. #sprecher:erzaehler #szenenbild:epilogKellerLehrerin
 Eines davon hatte früher zwei Titel und kommt jetzt jeden Tag. #sprecher:erzaehler
 * [Auf den Dachboden gehen]
 -

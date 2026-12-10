@@ -370,7 +370,8 @@ Ironwood liegt hinter dem Dunst. Von dort kommt ab und zu ein tiefes Fauchen. #s
 {gefundenKreide1:
     -> kreidespringer_geloest
 }
-Am Brückenfuß ist ein Springer aus Kreide gezeichnet. Darunter, kleiner: #sprecher:erzaehler
+// Befund des Autors 15 (9.12.2026): Der Springer liegt auf der anderen Kanalseite, gegenüber der Brücke.
+Auf der anderen Kanalseite, gegenüber der Brücke, ist ein Springer aus Kreide aufs Pflaster gezeichnet. Darunter, kleiner: #sprecher:erzaehler
 „Weiß: König g1, Turm d1. Schwarz: König g8, Bauern f7, g7 und h7.“ #sprecher:erzaehler
 „Weiß am Zug. Ein Zug, und es ist vorbei.“ #sprecher:erzaehler
 „Der Zug ist das Wort.“ #sprecher:erzaehler
@@ -390,11 +391,12 @@ Am Brückenfuß ist ein Springer aus Kreide gezeichnet. Darunter, kleiner: #spre
 
 === kreidespringer_geloest ===
 {gefundenKreide1:
-    Der Springer aus Kreide am Brückenfuß. Das Wort kennst du schon: Td8. #sprecher:erzaehler
+    Der Springer aus Kreide gegenüber der Brücke. Das Wort kennst du schon: Td8. #sprecher:erzaehler
     -> END
 }
 Td8. Der König steckt hinter seinen eigenen Bauern fest: Matt auf der Grundreihe. #sprecher:erzaehler
 Das Wort ist „Td8“. #sprecher:erzaehler
+Ganz unten ein kleiner Pfeil, daneben: „Raststätte“. #sprecher:erzaehler
 ~ gibFund("kreide1")
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
 -> END
@@ -473,6 +475,9 @@ Noch eine? #sprecher:dime #stimmung:laechelt
 }
 Über dem Kanal steht eine Drohne. Auf der Unterseite leuchtet ein Logo: Perfect Move. #sprecher:erzaehler
 Sie dreht sich langsam zu Dime, als würde sie zuschauen. #sprecher:erzaehler
+{not abschiedGesehen:
+    Wer so etwas baut, sitzt in einer großen Stadt. Dort, wo die Meisterschaft ist. #sprecher:ambrose #stimmung:nachdenklich
+}
 ~ gibFund("spurPM1")
 ~ spurenPM = spurenPM + 1
 -> END

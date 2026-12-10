@@ -19,7 +19,7 @@ VAR abschiedGesehen = false
     -> END
 }
 ~ fahrradErhalten = true
-Inside it smells of rubber and dust. Under a tarp stands a bicycle, green, with a butterfly on the bell. #sprecher:erzaehler #musik:riverton.gitarre
+Inside it smells of rubber and dust. Under a tarp stands a bicycle, red, with a butterfly on the bell. #sprecher:erzaehler #musik:riverton.gitarre
 Mine. He built it for me when we got married. #sprecher:albescu #stimmung:nachdenklich
 Thirty years I rode it to the workshop every single day. #sprecher:albescu #stimmung:nachdenklich
 She lays her hand on the handlebars. Dust clings to her fingers. #sprecher:erzaehler
@@ -37,6 +37,6 @@ You wheel it out {wetter == "schnee":into the snow|into the rain}. The bell stil
     A carriage with a bell and a butterfly. In my day that would have needed a coachman. #sprecher:ambrose #stimmung:lacht
     And a second horse for the coachman. #sprecher:ambrose #stimmung:lacht
 }
-Juno writes in the journal: “Bicycle. Green. With a butterfly.” #sprecher:erzaehler
+Juno writes in the journal: “Bicycle. Red. With a butterfly.” #sprecher:erzaehler
 Below, smaller: “Mrs. A. cried, but the good kind.” #sprecher:erzaehler
 -> END

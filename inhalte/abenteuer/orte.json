@@ -103,7 +103,7 @@
           "innen": true,
           "eingang": {
             "dialog": "maple-falls-wohnzimmer.diner_abend",
-            "wenn": "dinerAbendGesehen und nicht dinerAbendErlebt"
+            "wenn": "dinerLos und nicht dinerAbendErlebt"
           },
           "geraeusch": "klang/diner_kueche.m4a",
           "klangquellen": [
@@ -133,7 +133,7 @@
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter",
-          "wenn": "nicht dinerAbendGesehen oder dinerAbendErlebt"
+          "wenn": "nicht dinerLos oder dinerAbendErlebt"
         },
         {
           "kennung": "mapleFalls.mutterAussen",
@@ -174,7 +174,7 @@
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter_diner",
-          "wenn": "dinerAbendGesehen und nicht dinerAbendErlebt"
+          "wenn": "dinerLos und nicht dinerAbendErlebt"
         },
         {
           "kennung": "mapleFalls.coachDelgado",
@@ -2446,6 +2446,10 @@
             "kaufGesehen und nadelDesertSprings < 1": "winter"
           },
           "innen": false,
+          "eingang": {
+            "dialog": "ironwood-aussen.kauf",
+            "wenn": "joeAngerufen und nicht kaufGesehen"
+          },
           "musik": "musik/ironwood.m4a",
           "musik_nacht": "musik/ironwood.nacht.m4a",
           "zustaende": {

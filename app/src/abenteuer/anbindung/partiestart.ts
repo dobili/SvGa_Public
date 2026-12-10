@@ -185,6 +185,7 @@ export function partieeinstellungAus(
       ...(auftrag.kulisse ? { kulisse: auftrag.kulisse } : {}),
       ...(auftrag.buchbruch ? { buchbruch: auftrag.buchbruch } : {}),
       ...(profil.portraet ? { portraet: profil.portraet } : {}),
+      ...(profil.flaggen ? { flaggen: true } : {}),
       ...(kurzform ? { kurzform } : {}),
       ...(auftrag.vorgeschichte ? { vorgeschichte: auftrag.vorgeschichte } : {}),
     },

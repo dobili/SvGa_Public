@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 92,
+ "nextobjectid": 98,
  "layers": [
   {
    "id": 1,
@@ -2541,7 +2541,7 @@
      "name": "mf5Dunstabzug",
      "type": "moebel",
      "x": 48,
-     "y": 16,
+     "y": 20,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2786,6 +2786,16 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "########/########"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "................................/................................/################################/################################/################################/################################/################################/################################"
       }
      ]
     },
@@ -3070,7 +3080,7 @@
      "name": "rv5Bahnhofsuhr",
      "type": "moebel",
      "x": 336,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3632,7 +3642,7 @@
      "name": "ldOfen",
      "type": "moebel",
      "x": 496,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -3641,7 +3651,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",
@@ -3655,7 +3665,7 @@
      "name": "iw12PokalregalLeer",
      "type": "moebel",
      "x": 528,
-     "y": 16,
+     "y": 21,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -3664,7 +3674,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",
@@ -3915,19 +3925,19 @@
     },
     {
      "id": 76,
-     "name": "wzKartonstapelHoch",
+     "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 320,
      "y": 80,
      "width": 32,
-     "height": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 104
       },
       {
        "name": "kollision",
@@ -3961,7 +3971,7 @@
     },
     {
      "id": 78,
-     "name": "wzKartonstapel",
+     "name": "caKisten",
      "type": "moebel",
      "x": 352,
      "y": 192,
@@ -4030,75 +4040,6 @@
     },
     {
      "id": 81,
-     "name": "wzKarton",
-     "type": "moebel",
-     "x": 104,
-     "y": 227,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 256.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 82,
-     "name": "wzKarton",
-     "type": "moebel",
-     "x": 200,
-     "y": 227,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 256.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 83,
-     "name": "wzKarton",
-     "type": "moebel",
-     "x": 232,
-     "y": 163,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 192.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 84,
      "name": "cc4KisteLeer",
      "type": "moebel",
      "x": 480,
@@ -4121,8 +4062,8 @@
      ]
     },
     {
-     "id": 85,
-     "name": "wzKartonstapel",
+     "id": 82,
+     "name": "caKisten",
      "type": "moebel",
      "x": 448,
      "y": 80,
@@ -4144,7 +4085,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 83,
      "name": "cc4KartonOffen",
      "type": "moebel",
      "x": 416,
@@ -4167,20 +4108,20 @@
      ]
     },
     {
-     "id": 87,
-     "name": "wzKartonstapelHoch",
+     "id": 84,
+     "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 432,
      "y": 176,
      "width": 32,
-     "height": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 200
       },
       {
        "name": "kollision",
@@ -4190,7 +4131,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 85,
      "name": "caKisten",
      "type": "moebel",
      "x": 480,
@@ -4213,7 +4154,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 86,
      "name": "cc4Karton",
      "type": "moebel",
      "x": 464,
@@ -4236,7 +4177,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 87,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 496,
@@ -4259,7 +4200,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 88,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 528,
@@ -4278,6 +4219,213 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 89,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 98,
+     "y": 173,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 192.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 90,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 162,
+     "y": 173,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 192.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 91,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 194,
+     "y": 173,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 192.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 92,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 226,
+     "y": 173,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 192.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 93,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 66,
+     "y": 237,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 256.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 94,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 98,
+     "y": 237,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 256.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 95,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 130,
+     "y": 237,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 256.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 96,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 194,
+     "y": 237,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 256.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 97,
+     "name": "iw18StuehleHochgestellt",
+     "type": "moebel",
+     "x": 226,
+     "y": 237,
+     "width": 28,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 256.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

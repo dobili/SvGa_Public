@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 260,
+ "nextobjectid": 261,
  "layers": [
   {
    "id": 1,
@@ -15290,6 +15290,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 152
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 260,
+     "name": "wg4Schild",
+     "type": "moebel",
+     "x": 32,
+     "y": 176,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 200
       },
       {
        "name": "kollision",

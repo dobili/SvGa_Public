@@ -390,7 +390,7 @@ Then Big Joe, down by the stands, with hands like shovels. #sprecher:erzaehler #
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Auf der Tribüne sitzen alle (Bild ohne Stehende, Bildwunsch); die Clubs stehen in der Halle.
 // Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026.
 ~ publikumSteht = true
-Eight clubs are standing in the hall. Nova searches the stands, and she finds her parents. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
+In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 The tournament director clears her throat. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,13>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
 The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral
@@ -655,11 +655,11 @@ How am I supposed to write this down? #sprecher:juno #stimmung:froh
 - At the very back, by the wall, stands Ward, her head turned to the side as if someone were standing next to her. #sprecher:erzaehler #schwenk:wardHalle
 Next to her is a paler patch against the wall, slender, buttoned up high. He is watching {rivale} go. #sprecher:erzaehler
 You can't hear him. But you know he's smiling. #sprecher:erzaehler #pause:2
-{ausgangCapitalArenaFinale == "sieg":At the award ceremony the tournament director presses a trophy into your hands that is too big.|At the award ceremony you stand next to {rivale}, with a medal heavier than it looks.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,5
+{ausgangCapitalArenaFinale == "sieg":At the award ceremony the tournament director presses a trophy into your hands that is too big.|At the award ceremony you stand next to {rivale}, with a medal heavier than it looks.} The stands are on their feet. #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,5 #szenenbild:siegerehrung
 {ausgangCapitalArenaFinale == "sieg":The state championship goes to Maple Falls. Played honestly, from the first round to the final.|Second place in the state championship. Played honestly, from the first round to the final.} #sprecher:turnierleiterin #stimmung:laechelt
 Played in the {ligapunkte() >= 22:gold league|{ligapunkte() >= 16:silver league|bronze league}}, with {ligapunkte()} points from the clubs. #sprecher:turnierleiterin #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
-Mom comes over and holds you tight, for a long time. #sprecher:erzaehler #gehe:mama>held
+Mom comes over and holds you tight, for a long time. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 I saw every move. The back rank too. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
 When the hall empties, you go out onto the steps in front of the arena. #sprecher:erzaehler

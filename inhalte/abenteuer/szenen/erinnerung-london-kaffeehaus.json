@@ -36,16 +36,19 @@
     },
     {
       "moebel": "ldOfen",
-      "feld": [4, 1]
+      "feld": [4, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "rv5Bahnhofsuhr",
       "feld": [7, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "ld5Flaschenregal",
-      "feld": [9, 1]
+      "feld": [9, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "el7Lederbank3",

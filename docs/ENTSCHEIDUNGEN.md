@@ -10020,6 +10020,16 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   oder Bild 600 ms, die erste Zeile eines Gesprächs 300 ms (dialog/schrittschutz.ts). Jede
   Dialogzeile wartet mit allen Anweisungen auf die Szene der neuen Karte, höchstens 8 Sekunden
   (useBuehne.ts, szenebereit.ts).
+## Spülen und Stuhlblick (9.12.2026, Spieltest-Sammlung Nr. 1 und 7)
+
+- **Spüle (Nr. 1):** Spülen und Auflagen über Tresen, Theke und Küchenzeile stehen mit `auf`; ein
+  eingelassenes Becken steht mit dem Fuß an der Vorderkante der Platte (vorher 2 px dahinter, das
+  Becken ragte an die Wand). objektgruppen.py mit den Befunden `ohne_auf` und `zu_hoch`; 7 Spülen
+  behoben (Kantine und Kantine mit Logo, Mamas Zimmer, Bauernhaus Lockport, beide Wohnungen
+  Ironwood und Wohnwagen Riverton verschoben, Raststätte Crossroads jetzt `auf` dem Stahltisch).
+- **Stuhlblick (Nr. 7):** Neues Werkzeug stuhlblick.py misst die Lehne am Bild
+  (katalog_korrekturen/lehnen.json) und vergleicht mit dem Katalogblick. Einziger Fehler:
+  `wzStuhlRechts` zeigte im Bild (generic_125) nach links; jetzt Kitchen 282, nach rechts.
 - **Geist in Erzählzeilen, Lagen über eine Partie (Durchläufe 9.12.2026, S5 Punkte 4 und 5):**
   `#gehe:ambrose>…` lässt Ambrose auch in einer Erzählzeile erscheinen (regeln/begleiter.ts,
   geistDerZeile), der Geist erscheint vor den Wegen, `#erinnerung:aus` gilt auch auf
@@ -10043,3 +10053,14 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   in den Spalten der Tür), außer wenn unter der Tür alles gesperrt ist. Fünf Türen hatten die
   Ankunft daneben und bekommen eine feste `ankunft`: Bibliothek Cedar Creek (Treppe 23,17),
   Schuppen Riverton, Hafenmeisterei Silicon Bay, Wartesaal am Canyonpfad, Café Capital Arena.
+- **Begleiter weichen aus, Spur nach dem Versetzen, Flüstern am Brett (Durchläufe 9.12.2026, S5
+  Punkte 6 bis 9):** Liegt das Ziel eines Begleiters hinter dem stehenden Helden, geht er seitlich
+  herum statt zu warten (oberwelt/gefolgeschritt.ts, Randprobe tests/durchlauf/randprobe.spec.ts).
+  Springt der Held mehr als zwei Felder (`#stelle`), beginnt die Spur neu (regeln/gefolge.ts).
+  Ambrose flüstert in Partiezeilen (Tischblase, Momentdialog). Ein Fundbild hält beim Laden den
+  Platz. Offen: Juno zeigt nach dem Absteigen beim Rennen teils Gehbilder (ohne Nachstellung).
+- **Bullies (Entscheidung des Autors 10.12.2026, Vollausbau mit Premoves, vorerst nur im
+  Abenteuer):** Studie docs/spiel/auftraege/bullies_10-12.md, Aufträge an S1/S2/S3 in
+  bullies_auftraege_10-12.md; offene Fragen nach Regel 9 entschieden (N3435): Spott nur über das
+  Spiel mit Gegenstimme, Dex/Rae/Kip in Riverton, Silicon Bay, Capital Arena, Jugendliche,
+  40 Münzen je Sieg und „Kühler Kopf“ für alle drei, Zeitvorgabe und 3+2 nach zwei Niederlagen.

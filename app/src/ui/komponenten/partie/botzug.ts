@@ -53,6 +53,7 @@ import { findePartie, mitPartie } from "../../../speicher/partien";
 import { nachPartieende } from "../../../speicher/partieprotokoll";
 import { aendere, speicherzustand } from "../../../speicher/speicher";
 import { animationsverzugMs } from "../../brett/useZuganimation";
+import { flaggErgebnis } from "./botflaggen";
 import { beendeNotmodus, planeNotmodus } from "./botNotmodus";
 
 /** Die Partie in ihrem neuesten Stand (nicht aus einem älteren Render). */
@@ -382,7 +383,11 @@ export async function normalerBotzug(
   const ausBuch = jetzige
     ? (vorgabeErgebnis(jetzige, fen) ?? praxisErgebnis(jetzige, fen, st.wertung, buchzuege))
     : null;
+  // Bully-Modus (spiel/flaggen.ts): mehr Zeit, schlechtere Stellung → schnell und sicher.
+  const flagg =
+    jetzige && !ausBuch ? await flaggErgebnis(jetzige, fen, start, engine, Math.random) : null;
   const ergebnis =
+    flagg ??
     ausBuch ??
     (jetzige && gruppenstufe(jetzige.einstellung.bot) !== null
       ? await gruppenZugMitLage(jetzige, fen, start)
@@ -398,13 +403,15 @@ export async function normalerBotzug(
   const vorher = neueste(id);
   if (!laeuft() || !vorher || aktuelleFen(vorher) !== fen) return;
   if (!ergebnis) throw new Error(`Kein Zug der Engine in ${fen}`);
-  const bedenk = botBedenkzeit(
-    vorher,
-    { uci: ergebnis.uci, quelle: ergebnis.zug.quelle, breite: ergebnis.breite },
-    st.wertung,
-    Date.now(),
-    Math.random,
-  );
+  const bedenk =
+    flagg?.bedenkMs ??
+    botBedenkzeit(
+      vorher,
+      { uci: ergebnis.uci, quelle: ergebnis.zug.quelle, breite: ergebnis.breite },
+      st.wertung,
+      Date.now(),
+      Math.random,
+    );
   const rest = eigeneRestzeit(vorher, start);
   const jetzt = neueste(id);
   if (!laeuft() || !jetzt || aktuelleFen(jetzt) !== fen) return;

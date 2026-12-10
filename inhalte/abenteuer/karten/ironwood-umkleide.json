@@ -799,8 +799,8 @@
      "id": 12,
      "name": "iw30DuschkabinenVorhang",
      "type": "moebel",
-     "x": 144,
-     "y": 16,
+     "x": 160,
+     "y": 21,
      "width": 48,
      "height": 48,
      "rotation": 0,
@@ -809,7 +809,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 61
       },
       {
        "name": "kollision",
@@ -868,8 +868,8 @@
      "id": 15,
      "name": "iw9GarderobeHelm",
      "type": "moebel",
-     "x": 16,
-     "y": 112,
+     "x": 128,
+     "y": 18,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -878,12 +878,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 0
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": true
+       "value": false
       }
      ]
     },

@@ -1,5 +1,77 @@
 {
   "moebel": {
+    "wr18EisenbrueckeFlach": {
+      "quelle": "spiel/eigene/eisenbruecke_flach.png",
+      "lauf": "waagrecht",
+      "breite": 192,
+      "hoehe": 92,
+      "kollision": true,
+      "art": "bruecke",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "maske_fein": [
+        "................................................",
+        "................................................",
+        "................................................",
+        "................................................",
+        "################################################",
+        "................................................",
+        "................................................",
+        "................................................",
+        "................................................",
+        "................................................",
+        "................................................",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "######...................................#######",
+        "######...................................#######",
+        "######...................................#######",
+        "######...................................#######"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Fahrbahn (Zellreihen 5 bis 10) über beide Widerlager offen, sonst kein Weg über die Brücke (Geländer auf Stegen, 2.12.2026); der Fachwerkträger vorn (Reihen 11 bis 14) sperrt ganz, sonst deckte er den Helden bis zum Kopf (bauteilregeln.gelaender_vorn, N2890, 3.12.2026); flache Fassung 9.12.2026: Kappen der Widerlager (Zellreihe 3) weg, dort frei",
+      "maske": [
+        "............",
+        "##........##",
+        "##........##",
+        "############",
+        "##........##"
+      ],
+      "ebene": "boden",
+      "teilbereiche": [
+        {
+          "rechteck": [52, 62, 70, 88],
+          "sortierlinie": 80
+        },
+        {
+          "rechteck": [124, 62, 140, 88],
+          "sortierlinie": 80
+        },
+        {
+          "rechteck": [24, 44, 168, 62],
+          "sortierlinie": 56
+        },
+        {
+          "rechteck": [24, 62, 52, 64],
+          "sortierlinie": 56
+        },
+        {
+          "rechteck": [70, 62, 124, 64],
+          "sortierlinie": 56
+        },
+        {
+          "rechteck": [140, 62, 168, 64],
+          "sortierlinie": 56
+        },
+        {
+          "rechteck": [24, 0, 168, 22],
+          "sortierlinie": 14
+        }
+      ],
+      "beschreibung": "Fachwerkbrücke über den Kanal ohne Gleise, Deck bündig auf beiden Ufern (Befund des Autors 9.12.2026, Nr. 17: ragte hoch über den Kanal, Schienen führten nirgends hin; werkzeuge/kartenbilder_0912.py aus eisenbruecke_hoch.png)"
+    },
     "wr8Lastkahn": {
       "quelle": "spiel/eigene/lastkahn_laengs.png",
       "lauf": "senkrecht",
@@ -16,6 +88,12 @@
       "quelle": "spiel/eigene/silo_kurz.png",
       "breite": 80,
       "hoehe": 144,
+      "dach": [
+        [8, 0, 72, 40],
+        [8, 40, 70, 46],
+        [8, 46, 28, 52],
+        [48, 46, 70, 52]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "gebaeude": false,
@@ -60,7 +138,17 @@
         "........####........"
       ],
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####", ".####"],
+      "maske": [
+        ".....",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        ".####"
+      ],
       "sortierlinie": 132
     },
     "wr8GraffitiSpringer": {
@@ -133,7 +221,17 @@
         "####........####"
       ],
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["#..#", "#..#", "#..#", "#..#", "#..#", "#..#", "#..#", "#..#", "#..#"],
+      "maske": [
+        "#..#",
+        "#..#",
+        "#..#",
+        "#..#",
+        "#..#",
+        "#..#",
+        "#..#",
+        "#..#",
+        "#..#"
+      ],
       "ebene": "boden"
     },
     "wr5Fabrikhalle": {
@@ -263,10 +361,34 @@
       "sortierlinie": 214
     },
     "wr5Scheune": {
-      "tuer": [[1, 10], [2, 10]],
+      "tuer": [
+        [1, 10],
+        [2, 10]
+      ],
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Barn_Small_16x16.png",
       "breite": 128,
       "hoehe": 160,
+      "dach": [
+        [4, 0, 124, 92],
+        [4, 108, 6, 110],
+        [122, 108, 124, 110],
+        [4, 106, 13, 108],
+        [115, 106, 124, 108],
+        [4, 104, 19, 106],
+        [109, 104, 124, 106],
+        [4, 102, 26, 104],
+        [102, 102, 124, 104],
+        [4, 100, 32, 102],
+        [96, 100, 124, 102],
+        [4, 98, 38, 100],
+        [90, 98, 124, 100],
+        [4, 96, 45, 98],
+        [83, 96, 124, 98],
+        [4, 94, 51, 96],
+        [77, 94, 124, 96],
+        [4, 92, 58, 94],
+        [70, 92, 124, 94]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -333,6 +455,7 @@
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Chicken_Coop_16x16.png",
       "breite": 64,
       "hoehe": 80,
+      "dach": [[0, 0, 64, 34]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -770,7 +893,16 @@
       "art": "feldfrucht",
       "zustand": "gebraucht",
       "stil": "laendlich",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".###", "###.", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".###",
+        "###.",
+        ".##."
+      ]
     },
     "wr8StegPfaehleKanal": {
       "quelle": "spiel/eigene/steg_pfaehle_kanal.png",
@@ -848,16 +980,22 @@
         "######...................................#######"
       ],
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Fahrbahn (Zellreihen 5 bis 10) über beide Widerlager offen, sonst kein Weg über die Brücke (Geländer auf Stegen, 2.12.2026); der Fachwerkträger vorn (Reihen 11 bis 14) sperrt ganz, sonst deckte er den Helden bis zum Kopf (bauteilregeln.gelaender_vorn, N2890, 3.12.2026)",
-      "maske": ["............", "##........##", "##........##", "############", "##........##"],
+      "maske": [
+        "............",
+        "##........##",
+        "##........##",
+        "############",
+        "##........##"
+      ],
       "ebene": "boden",
       "teilbereiche": [
-        {"rechteck": [52, 62, 70, 88], "sortierlinie": 80},
-        {"rechteck": [124, 62, 140, 88], "sortierlinie": 80},
-        {"rechteck": [24, 44, 168, 62], "sortierlinie": 56},
-        {"rechteck": [24, 62, 52, 64], "sortierlinie": 56},
-        {"rechteck": [70, 62, 124, 64], "sortierlinie": 56},
-        {"rechteck": [140, 62, 168, 64], "sortierlinie": 56},
-        {"rechteck": [24, 0, 168, 22], "sortierlinie": 14}
+        { "rechteck": [52, 62, 70, 88], "sortierlinie": 80 },
+        { "rechteck": [124, 62, 140, 88], "sortierlinie": 80 },
+        { "rechteck": [24, 44, 168, 62], "sortierlinie": 56 },
+        { "rechteck": [24, 62, 52, 64], "sortierlinie": 56 },
+        { "rechteck": [70, 62, 124, 64], "sortierlinie": 56 },
+        { "rechteck": [140, 62, 168, 64], "sortierlinie": 56 },
+        { "rechteck": [24, 0, 168, 22], "sortierlinie": 14 }
       ]
     },
     "wr8BrueckeEisen8": {
@@ -1013,11 +1151,18 @@
         "##................................##"
       ],
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["#.......#", "#.......#", "#.......#", "#.......#", "#.......#", "#########"],
+      "maske": [
+        "#.......#",
+        "#.......#",
+        "#.......#",
+        "#.......#",
+        "#.......#",
+        "#########"
+      ],
       "ebene": "boden",
       "teilbereiche": [
-        {"rechteck": [0, 36, 144, 90], "sortierlinie": 82},
-        {"rechteck": [4, 4, 140, 16], "sortierlinie": 8}
+        { "rechteck": [0, 36, 144, 90], "sortierlinie": 82 },
+        { "rechteck": [4, 4, 140, 16], "sortierlinie": 8 }
       ]
     },
     "wrSchleusentorOffen": {
@@ -1074,9 +1219,9 @@
       "sortierlinie": 112,
       "boden_bereiche": [[4, 4, 132, 24]],
       "teilbereiche": [
-        {"rechteck": [10, 30, 48, 72], "sortierlinie": 64},
-        {"rechteck": [92, 30, 132, 72], "sortierlinie": 64},
-        {"rechteck": [4, 2, 132, 14], "sortierlinie": 6}
+        { "rechteck": [10, 30, 48, 72], "sortierlinie": 64 },
+        { "rechteck": [92, 30, 132, 72], "sortierlinie": 64 },
+        { "rechteck": [4, 2, 132, 14], "sortierlinie": 6 }
       ]
     },
     "wrLastkahnBug": {
@@ -1132,7 +1277,10 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "industrie",
-      "tuer": [[3, 7], [4, 7]],
+      "tuer": [
+        [3, 7],
+        [4, 7]
+      ],
       "beschreibung": "Werkhalle aus Backstein am Kanal mit Sheddach (vier Oberlichter), zwei Schornsteinen, Sprossenfenstern und eisernem Doppeltor (Gemini K5, 26.11.2026); ersetzt die vergrößerte Blechhütte wr5Fabrikhalle, nicht begehbar",
       "maske_fein": [
         "................................",
@@ -1165,7 +1313,15 @@
         "###########.........############"
       ],
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["........", "........", "########", "########", "########", "########", "########"],
+      "maske": [
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
       "sortierlinie": 104
     },
     "wr20LattentorZu": {
@@ -1220,6 +1376,11 @@
       "kleinbau": "Häuschen des Brückenwärters mit einem Raum („Ein Häuschen mit vernagelter Tür“), bewusst kleiner als ein Wohnhaus (10.85)",
       "breite": 48,
       "hoehe": 64,
+      "dach": [
+        [16, 1, 32, 14],
+        [6, 8, 16, 22],
+        [32, 8, 42, 22]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "alt",
@@ -1251,6 +1412,7 @@
       "quelle": "spiel/eigene/fabrikruine.png",
       "breite": 128,
       "hoehe": 112,
+      "dach": [],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "alt",

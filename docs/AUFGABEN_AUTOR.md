@@ -634,6 +634,37 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Ironwood, die Duschkabinen in der Umkleide, das gerahmte Partieformular in Mamas Zimmer, die
       Birken am Rastplatz und der Treidelpfad an der Brücke.
       **Antwort:** „N2801 ok“ oder Ort und was stört.
+- [ ] N3440. **Kanalweg: Gartenhaus und Felder (deine Fotos vom 9.12.):** Schon umgesetzt,
+      Widerspruch genügt. Im eingezäunten Garten am Kanalweg (zwischen Riverton und Ironwood,
+      zwei Gartenhäuser, braun und rot) stand das Gartenhaus mit einer Ecke im Kohlbeet. Jetzt liegt das Beet
+      eine Spalte weiter rechts, der Zaun zum Nachbargarten (mit dem roten Gartenhaus) ist dafür
+      eine Spalte mitgerückt. Weiter südlich am Kanalweg, links vom Sandweg: Kohl- und
+      Kürbisfeld hatten links eine senkrechte Holzleiste mitten im Feld, und die erste
+      Gemüsereihe stand darauf. Ursache: Unter jedem Feld lag ein zweites, eine Spalte versetzt,
+      damit das Feld bis an den Kartenrand reicht. Jetzt liegt nur ein Feld direkt am Rand, ohne
+      Leiste. Dabei auch in Ironwood (zwei schmale Hochbeete an einem Sandweg): Der unterste Kohl stand auf dem Beetrahmen; jetzt zwei Kohlköpfe je Beet, beide
+      in der Erde. Eine neue Prüfung findet solche Fälle auf allen Karten.
+      **Antwort:** „N3440 ok“ oder was stört.
+- [ ] N3441. **Schilder in allen Fassungen einer Karte (deine Fotos vom 9.12.):** Das Blechschild
+      am Anleger in Riverton gab es seit dem 8.12. abends, aber nur in den Fassungen vor dem
+      Finale: Nach dem Finale (Nachspiel) fehlte es, obwohl der Text es nennt. Eine neue Prüfung
+      vergleicht jetzt jede Fassung mit der Grundkarte; sie fand zwei weitere Fälle, beide
+      behoben: das Wanderwegschild „Fernwanderweg – Pinewood Camp“ in Crossroads (fehlte, sobald
+      das Viehgatter offen ist) und die Kiste mit den Sportgeräten auf dem Schulhof der Hochebene
+      (fehlte vor dem Diplomtag, dort liegt der weiße Turm für Finch). Prüfe am Anleger, am
+      Wanderweg und an der Kiste, dass alles da ist.
+      **Antwort:** „N3441 ok“.
+- [ ] N3442. **Fahrräder: Juno grün, du rot (Spieltest 9.12.):** Schon umgesetzt, Widerspruch
+      genügt. Im Spiel fährst du (Held wie Heldin) ein rotes Rad, Juno ein grünes; so zeichnen es
+      die Radbilder. Der Text sagte aber: Mrs. Albescus Geschenk ist grün, und Juno „sitzt auf dem
+      Gepäckträger“ (klang nach Mitfahren). Jetzt: Mrs. Albescus Rad ist rot (Text im Schuppen,
+      Tagebuch „Fahrrad. Rot. Mit Schmetterling.“, das Bild unter der Plane ist rot gefärbt). Vor
+      dem Aufbruch nach Riverton „wartet Juno schon neben einem grünen Fahrrad, das sie sich beim
+      Nachbarn geliehen hat, eine Hand an der Klingel“, und dieses grüne Rad steht jetzt auch auf
+      dem Gehweg vor deinem Haus (bis du in Ironwood ankommst). Hast du dein Rad schon, steht im
+      Text „Dein rotes Rad lehnt daneben“, und im Zug lehnen beide Räder an der Tür (ohne
+      Zugbild, weil das Bild nur Junos Rad zeigt). Prüfe vor der Haustür und im Schuppen.
+      **Antwort:** „N3442 ok“ oder „N3442: Rad lieber grün“ (dann färbt Claude die Radbilder um).
 
 ### Spiel, Akt 3: Silicon Bay, Port Delacroix, Desert Springs
 
@@ -664,6 +695,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       **Antwort:** „N2715 ok“ oder was nicht klappt.
 
 ### Spiel: iPhone, Querformat, Dunkelmodus und Bedienung
+
+- [ ] N3443. **Kartenfächer ohne weißes Feld (deine Frage vom 9.12.):** Schon umgesetzt,
+      Widerspruch genügt. Der helle Kasten mit Goldrahmen unter dem Brett stammte aus der Zeit,
+      als dort nur Text und Knöpfe standen (Pixelrahmen-Entscheidung vom 9.11.). Seit die Karten
+      eigene Bilder mit hellen Rändern haben, verschwammen sie darauf, und der Rahmen kostete
+      Breite. Jetzt liegt der Fächer direkt auf dem Navy; Sätze wie „Coach Delgado ist
+      überheblich geworden“ stehen dort in Creme. Ohne Karten (nur dieser Satz) bleibt der Kasten.
+      Starte eine Partie mit Karten, hoch und quer, hell und dunkel.
+      **Antwort:** „N3443 ok“ oder „N3443: Kasten zurück“.
 
 - [ ] N2740. **Brett in Safari (26.11.2026, iPhone):** Auf dem iPhone in Safari (nicht als
       installierte App) eine Partie beginnen und den ersten Zug machen: Das Brett soll vom ersten
@@ -1320,9 +1360,31 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       ruhigen Zug. (3) Tippe in einem Gespräch zweimal schnell auf „Weiter“ oder den Aktionsknopf:
       Keine Zeile wird übersprungen, Zeilen mit Brett oder Bild bleiben etwas länger stehen.
       **Antwort:** „N3432 ok“ oder „N3432: Notiz“.
+      Nachtrag 9.12.2026: 7. Gideon: „Sitting on an invisible chair, eyes open, hands on lap“
+         (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
+      Nachtrag 9.12.2026: 8. Victoria (Rivalin, nicht die Pullover-Fassung): „Sitting on an invisible
+         chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.
 - [ ] N3433. **Ambrose geht, Sitzende bleiben sitzen (Schach-Abenteuer):** (1) Auf dem Dachboden
       in der Lektion („Ambrose geht am Fenster auf und ab“) und in Ghost Town („Er stellt sich
       neben dich“) geht Ambrose wirklich, auch in Erzählzeilen. (2) In der Hütte in Summit City
       setzt sich Mama vor dem Clubkampf in den Sessel; nach der Partie sitzt sie noch dort. Nach
       der Fernpartie im Saloon ist Victor noch zu sehen.
       **Antwort:** „N3433 ok“ oder „N3433: Notiz“.
+- [ ] N3434. **Begleiter am Kartenrand, beim Versetzen, Ambrose am Brett (Schach-Abenteuer):**
+      (1) Komm mit Juno und Mama über die Staubstraße nach Ghost Town: Beide stehen auf eigenen
+      Feldern, Mama nicht unsichtbar unter Juno. (2) Auf der Glasbrücke (erster Besuch, du wirst
+      versetzt) kommt Juno gleich mit. (3) In einer Partie: Ambrose' Zeilen stehen kursiv mit
+      „nur du hörst ihn“. (4) Ein Fund mit Bild: Das Fenster ist gleich groß da, „Weiter“
+      springt nicht.
+      **Antwort:** „N3434 ok“ oder „N3434: Notiz“.
+- [ ] N3435. **Bullies: Entscheidungen zu deinen offenen Fragen (Schach-Abenteuer, Schon
+      umgesetzt beim Bau, Widerspruch genügt):** (1) Spott nach deiner Niederlage: ja, nur bei den
+      Bullies, nur über das Spiel und „nettes, langweiliges“ Schach, nie über Person oder Familie;
+      danach immer eine Gegenstimme von Juno oder Ambrose. (2) Orte: Dex, der Fallenspieler, in
+      der Bahnhofshalle Riverton (Akt 2, Blitz 3+0); Rae, die Bauernstürmerin, am Hafen von Silicon
+      Bay (Akt 3, Blitz 3+0); Kip, der Flagger, auf dem Vorplatz der Capital Arena (Akt 4, Bullet
+      1+0). (3) Alter: Jugendliche von 16 bis 19. (4) Belohnung: je Sieg 40 Münzen und ein
+      Tagebucheintrag; alle drei besiegt: die Spruchkarte „Kühler Kopf“ (sonst 100 Münzen). (5)
+      Fairness: Zeitvorgabe auf Wunsch (du doppelte Zeit); nach zwei Niederlagen schlägt Ambrose
+      3+2 vor. Premoves in jeder Partie unter 5 Minuten.
+      **Antwort:** „N3435 ok“ oder „N3435: Notiz“.

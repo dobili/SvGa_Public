@@ -70,6 +70,10 @@ VAR angesprochen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR tageszeit = "tag"
+VAR angelnOffen = false
+VAR angelnGesehen = false
+VAR dinerLilyOffen = false
+VAR lilyKreideGesehen = false
 
 === juno ===
 // Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
@@ -84,6 +88,7 @@ VAR tageszeit = "tag"
 - not junoGetroffen and ausgangMapleFallsErsteLektion != "" and ausgangMapleFallsErsteLektion != "abgebrochen": -> juno_trifft
 - not junoGetroffen: -> juno_frueh
 - not clubBeigetreten: -> juno_zum_club
+- angelnOffen and not angelnGesehen: -> angeln_einladung
 - verbotGesehen and not ankunftIronwoodGesehen: -> juno_fahrrad
 - else: -> juno_alltag
 }
@@ -137,6 +142,19 @@ You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 ~ angesprochen = true
 -> juno_trifft
 
+=== angeln_einladung ===
+Juno holds out her phone. A message from Sam. #sprecher:erzaehler
+“You two coming to the river? My grandpa has two spare rods. I need someone who can keep quiet.” #sprecher:erzaehler
+I can keep quiet. If I want to. #sprecher:juno #stimmung:lacht
+* [“We're coming.”]
+- ~ angelnGesehen = true
+In the morning mist you sit with Sam on the dock, a thermos between you. For four hours nobody catches anything. Sam says that's exactly how it should be. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
+On Thursday Coach Delgado writes the lineup for Ironwood on the board. Behind board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
+Early on Saturday the bell rings outside. Juno is waiting at the front door, her backpack already on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+~ reise("mapleFalls.aussen", "start")
+-> END
+
+
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
 // vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.
 === juno_fahrrad ===
@@ -146,12 +164,18 @@ You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 - else:
     ~ junoFahrradGesehen = true
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
-    Juno is already sitting on the rack of {fahrradErhalten:your green bike, one hand on the butterfly bell|a green bike she borrowed from the neighbor}. #sprecher:erzaehler #klang:fahrradklingel
+    // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes.
+    Juno is already waiting next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike leans beside it}. #sprecher:erzaehler #klang:fahrradklingel
     I'm not even asking. I'm just coming along. #sprecher:juno #stimmung:froh
     The train takes us as far as Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
 }
 * [Ride to Riverton with Juno]
-    On the train the green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
+    {fahrradErhalten:
+        On the train your bikes lean against the door, your red one next to Juno's green one. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    - else:
+        On the train Juno's green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    }
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Not yet]
@@ -193,10 +217,22 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 {epilogGesehen and lilyGeholfen: -> lily_nachspiel}
 {
 - not lilyGetroffen: -> lily_fragt
+- dinerLilyOffen and not lilyKreideGesehen: -> lily_kreide_neu
 - springerLilyBestanden and not lilyGeholfen: -> lily_danke
 - lilyGeholfen: -> lily_alltag
 - else: -> lily_wartet
 }
+
+=== lily_kreide_neu ===
+~ lilyKreideGesehen = true
+Lily has drawn a new chalk board on the sidewalk, bigger than the old one, with eight squares in every row. #sprecher:erzaehler
+Your mom said you have until seven. That's enough for three games. #sprecher:lily #stimmung:froh
+* [“Let's go.”]
+- You play with the plastic horse and pebbles instead of pawns. Lily loses the first, wins the second and doesn't want the third, because then it would be a tie. #sprecher:erzaehler
+When the streetlights come on, she wipes the chalk off her hands. #sprecher:erzaehler #uhr:abend
+Go home. Your mom's probably got her jacket on already. #sprecher:lily #stimmung:laechelt
+-> END
+
 
 === lily_fragt ===
 // Szene 8 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM43 bis VM47).

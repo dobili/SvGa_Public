@@ -30,11 +30,13 @@
     },
     {
       "moebel": "gt20RegalVerstaubt",
-      "feld": [2, 1]
+      "feld": [2, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "gt20RegalVerstaubt",
-      "feld": [4, 1]
+      "feld": [4, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "gt21FensterVernagelt",
@@ -46,7 +48,7 @@
     {
       "moebel": "ld5Ofen",
       "feld": [8, 1],
-      "versatz": [0, 0]
+      "versatz": [0, 5]
     },
     {
       "moebel": "gt7Treppe",
@@ -121,7 +123,7 @@
       "moebel": "gt14Spinnennetz",
       "feld": [5, 1],
       "an_wand": true,
-      "versatz": [8, 2]
+      "versatz": [8, 5]
     }
   ],
   "ausloeser": [

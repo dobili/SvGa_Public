@@ -23,12 +23,14 @@
   "objekte": [
     {
       "moebel": "cc4Archivregal",
-      "feld": [1, 1]
+      "feld": [1, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "mfc9Garderobe",
       "feld": [3, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 2]
     },
     {
       "moebel": "mfc8Kreidetafel",

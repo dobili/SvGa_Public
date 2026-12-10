@@ -17,11 +17,6 @@ GEPRUEFT: dict[str, str] = {
         "Zeitsprung: „Es dauert neun Tage.“ Die Zeile davor stellt auch den Helden um (#stelle:held), "
         "die Szene beginnt neu vor der Kantine; ein Schnitt, kein Wegspringen vor den Augen des Spielers"
     ),
-    "spricht_vor_auftritt:mama:ironwood-kantine.mama_nach_partie@ironwood.kantine": (
-        "Mama hat gerade gespielt und steht da (mamaInKantine; die Partie mit ihr kommt vor dem Kauf, "
-        "der Clubkampf erzählt sie in der ersten Reihe); die Prüfung probiert kaufGesehen wahr und "
-        "mamaSpielt falsch, das kommt hier nicht vor"
-    ),
     "spricht_vor_auftritt:junoClub:maple-falls-aussen.juno_trifft@mapleFalls.clubraum": (
         "Kein Gespräch im Clubraum: Der Dialog der Schultür (maple-falls-aussen.schultuer) gilt für "
         "den Übergang „schule“ auf der Außenkarte; die Einstiege aus anwesenheit.py zählen ihn auch "

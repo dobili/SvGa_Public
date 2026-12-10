@@ -77,7 +77,7 @@ A sign made from half a tree trunk: “Pinewood Camp. Chess, Swimming, Sleeping.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.
 Kids from all over the state are here. You know a few of them. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): die Marshmallow-Maschine gibt es nicht im Bild.
-Dex tells you about a machine that turns marshmallows by itself. It almost works, he says. #sprecher:erzaehler #schwenk:dex
+Dex points at his machine, which turns marshmallows by itself. It almost works. #sprecher:erzaehler #schwenk:rq12MarshmallowMaschine
 Mae has brought her telescope. Lou has shells in her hair and a plan. #sprecher:erzaehler #schwenk:mae
 They've all known each other for a week. Mae explained the stars to everyone. #sprecher:juno #stimmung:froh
 I need a second journal. #sprecher:juno #stimmung:froh

@@ -79,8 +79,8 @@ Unten liegt der See, mit Stegen und einem Boot. #sprecher:erzaehler #schwenk:pw7
 Ein Schild aus einem halben Baumstamm: „Pinewood Camp. Schach, Schwimmen, Schlafen. In dieser Reihenfolge.“ #sprecher:erzaehler #bild:schild_camp
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.
 Kinder aus dem ganzen Staat sind hier. Ein paar davon kennst du. #sprecher:erzaehler #bild:aus
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): die Marshmallow-Maschine gibt es nicht im Bild.
-Dex erzählt von einer Maschine, die Marshmallows von selbst dreht. Sie funktioniert fast, sagt er. #sprecher:erzaehler #schwenk:dex
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Die Marshmallow-Maschine steht jetzt auf der Karte (rq12MarshmallowMaschine, 30,17).
+Dex zeigt auf seine Maschine, die Marshmallows von selbst dreht. Sie funktioniert fast. #sprecher:erzaehler #schwenk:rq12MarshmallowMaschine
 Mae hat ihr Teleskop dabei. Lou hat Muscheln im Haar und einen Plan. #sprecher:erzaehler #schwenk:mae
 Die kennen sich alle seit einer Woche. Mae hat allen die Sterne erklärt. #sprecher:juno #stimmung:froh
 Ich brauch ein zweites Tagebuch. #sprecher:juno #stimmung:froh

@@ -30,7 +30,7 @@
     },
     {
       "moebel": "mf12InnentuerHolz",
-      "feld": [6, 1],
+      "feld": [6, 0],
       "an_wand": true
     },
     {
@@ -39,7 +39,8 @@
     },
     {
       "moebel": "cc4RegalD",
-      "feld": [10, 1]
+      "feld": [10, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "mf7TeppichRund",

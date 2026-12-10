@@ -42,7 +42,8 @@
       "moebel": "n5Sternkarte",
       "feld": [6, 1],
       "an_wand": true,
-      "id": "sternkarte"
+      "id": "sternkarte",
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf2Buecherregal",
@@ -120,7 +121,8 @@
       "moebel": "n9Kuppelspalt",
       "feld": [4, 1],
       "an_wand": true,
-      "id": "kuppelspalt"
+      "id": "kuppelspalt",
+      "versatz": [0, 4]
     }
   ],
   "ausloeser": [
@@ -149,7 +151,10 @@
     }
   ],
   "figuren": [
-    { "name": "botFrauProfReich", "feld": [3, 3] },
+    {
+      "name": "botFrauProfReich",
+      "feld": [3, 3]
+    },
     {
       "name": "ngata",
       "feld": [10, 5]

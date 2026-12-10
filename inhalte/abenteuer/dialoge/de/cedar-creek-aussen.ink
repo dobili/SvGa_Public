@@ -195,6 +195,10 @@ Da bist du ja! Gleich geht es los! #sprecher:mae #stimmung:froh
 // dann das Nachtstück.
 // sternennachtGesehen erst am Ende (sterne_ende): Wer mitten in der Nacht abbricht, bekommt die
 // Sternennacht am Steg wieder angeboten, sonst bliebe die Quest offen (19.11.2026).
+// Stundenbrücke H2 (Zeitbrücken, 9.12.2026): Von der Dämmerung bis zur Nacht vergehen Stunden. Mae
+// bittet {held}, ihr beim Einstellen des Fernrohrs zu helfen, hier am Steg.
+Hilfst du mir beim Einstellen? Erst den Mond, dann warten wir, bis es richtig dunkel ist. #sprecher:mae #stimmung:froh
+Ihr sucht den Mond, dann den Abendstern, dann Saturn, der in diesem Fernrohr aussieht wie ein Knopf mit Hut. Mrs. Okafor schenkt zweimal Kakao aus der Thermoskanne nach. #sprecher:erzaehler
 Mae hat das Fernrohr ausgerichtet, das größer ist als sie selbst. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
 Dex hat eine rote Lampe gebastelt, „damit die Augen sich nicht erschrecken“. Alle paar Minuten geht sie aus. #sprecher:erzaehler
 Die da ist Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
@@ -253,10 +257,12 @@ Du gehst mit Juno hinterher, über die stille Straße zur Bibliothek. Drinnen wa
 ~ endeAkt1Gesehen = true
 // Befund des Autors 30.11.2026: Es war Tag, der Schritt hieß „Am Abend“. Jetzt wartet {held} hier
 // bis zum Abend (Juno hat es nach dem Clubkampf vorgeschlagen), und die Uhr springt mit dieser Zeile.
-Ihr bleibt am Bach, bis der Nachmittag vergeht. Juno zählt die Wolken. #sprecher:erzaehler #uhr:abend #licht:abend
+// Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Juno zieht die Schuhe aus und hockt sich barfuß in den Bach. Sie zählt Steine, die wie Bauern aussehen, und hört bei einundzwanzig auf. #sprecher:erzaehler #szenenbild:brueckeBachSteine
+Ihr bleibt am Bach, bis der Nachmittag vergeht. Die Schuhe liegen im Gras, Juno zählt die Wolken. #sprecher:erzaehler #szenenbild:brueckeBachAbend #uhr:abend #licht:abend
 // Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 31): kein rotes Wasser, niemand
 // sitzt; der Text folgt dem Bild ({held} steht, Ambrose als Begleiter daneben; Geländer seit dem Bilder-Helfer).
-Die Sonne steht tief über dem Bach. Das Wasser glitzert. #sprecher:erzaehler #musik:cedarCreek.steg
+Die Sonne steht tief über dem Bach. Das Wasser glitzert. #sprecher:erzaehler #musik:cedarCreek.steg #szenenbild:aus
 Du gehst bis ans Ende der Bretter, das Brett ohne Handtuch unter dem Arm. Ambrose bleibt neben dir stehen. #sprecher:erzaehler #gehe:held>52,15
 -> fehler_am_steg ->
 * [„Was willst du eigentlich?“]
@@ -579,7 +585,11 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 // sieht dabei zum Bildschirm; Mama fragt weniger. Den Baumwitz sagt Ambrose nur hier (nicht mehr bei
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
-Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler #uhr:morgen
+// Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Seit dem Clubkampf sind Wochen vergangen. Im September hat die Schule angefangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
+Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
+Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler #szenenbild:aus #uhr:morgen
 Juno hält dir ihr Handy hin. Dasselbe Foto wie im Bus: eine Wiese, eine Reihe Tische mit Bildschirmen. #sprecher:erzaehler
 Sie zeigt es dir jeden Tag. Als könnte es sich ändern, wenn man es oft genug ansieht. #sprecher:erzaehler
 Wir müssen hin. Bevor es weg ist. #sprecher:juno #stimmung:ueberrascht #schwenk:juno

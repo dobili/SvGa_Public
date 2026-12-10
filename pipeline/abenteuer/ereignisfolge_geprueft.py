@@ -46,6 +46,11 @@ GEPRUEFT: dict[str, str] = {
     "unter_den_fuessen_figur:finaleBesprochen:capital-arena-halle.nach_dem_finale@capitalArena.halle": (
         _AUFTRITT
     ),
+    # Seit dem Szenenbild siegerehrung (9.12.2026) zählt das Werkzeug die Siegerehrung als Sprung;
+    # die Figuren gehen weiter sichtbar über den allgemeinen Auftritt.
+    "vor_dem_sprung_figur:finaleBesprochen:capital-arena-halle.nach_dem_finale@capitalArena.halle": (
+        _AUFTRITT
+    ),
     "unter_den_fuessen_figur:slickCrossroadsGetroffen:crossroads-aussen.slick@crossroads.aussen": (_AUFTRITT),
     "unter_den_fuessen:briefGelesen:desert-springs-antiquariat.okoro_brief@desertSprings.antiquariat": (
         "Die Leihgabe-Fassung braucht zusätzlich abschiedGesehen (Ende Akt 4); der Brief gehört zur "
@@ -60,6 +65,10 @@ GEPRUEFT: dict[str, str] = {
     "unter_den_fuessen_figur:endeAkt3Gesehen:desert-springs-aussen.bahnhof_ende@desertSprings.aussen": (
         "Mama wechselt die Rolle: aus der Figur am Bahnsteig wird die Begleiterin neben dem Helden, zu "
         "dem sie schon gegangen ist (#gehe:mamaZug>held)."
+    ),
+    "vor_dem_sprung:highwayAufbruchGesehen:desert-springs-aussen.highway@desertSprings.aussen": (
+        "Die Variable schaltet unter dem Szenenbild wuestenhighway um; es bleibt stehen, bis das "
+        "Szenenbild wuestenhighwayDiner es ablöst (9.12.2026), die Karte ist die ganze Zeit verdeckt"
     ),
     "unter_den_fuessen:highwayAufbruchGesehen:desert-springs-aussen.highway@desertSprings.aussen": (
         "Gesetzt unter dem Szenenbild der Fahrt; der Dialog ist ein Übergang zum Diner, die Karte "

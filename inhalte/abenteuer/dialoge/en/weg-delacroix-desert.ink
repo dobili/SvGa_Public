@@ -68,7 +68,7 @@ Same goes for hiking. More water than trail. #sprecher:holloway #stimmung:lacht
 * [“Do you like it?”]
 - I don't know yet. I'm no longer used to not knowing something right away. #sprecher:ambrose #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1, 5): Ambrose ist im Canyon noch unsichtbar, und der einzige Vogel ist ein Geier im Sand.
-His voice sounds as if he were looking over at the vulture. #sprecher:erzaehler
+His voice sounds as if he were looking up at the bird. #sprecher:erzaehler
 It's pleasant. #sprecher:ambrose #stimmung:still
 ->->
 
@@ -108,7 +108,7 @@ Behind you lies the lonely platform where the desert train stops. If you want, y
 ~ ambroseSprichtWieder = true
 The walls are red and striped, layer upon layer, as if someone had sliced time open. #sprecher:erzaehler #musik:aus #geraeusch:canyon
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 5): Kein kreisender Vogel auf der Karte, aber ein Geier am Boden.
-A lizard doesn't move. A little farther on, a vulture stands in the sand as if it had all the time in the world. #sprecher:erzaehler
+A lizard doesn't move. High above, a bird circles without moving its wings. #sprecher:erzaehler #teilchen:vogel
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1): Vor der Versöhnung zeigt die App Ambrose nicht (Tiefpunkt); der Text sagt jetzt, dass man ihn kaum sieht.
 Ambrose is still so pale you can hardly see him. But he's there. #sprecher:erzaehler #geist:ambrose
 I was never in a desert. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.gitarre

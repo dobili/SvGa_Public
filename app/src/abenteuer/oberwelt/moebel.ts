@@ -24,7 +24,7 @@ import { liesPaketJson, paketdateiAlsAdresse } from "../paket/paketlader";
 import { feinsperrenAus, feinsperrRechtecke, moebelRechtecke, type Rechteck } from "./feinsperren";
 import { moebellage } from "./moebellage";
 import type { Moebelform } from "./moebelform";
-import type { Dachangabe } from "./winter";
+import { type Dachangabe, dachSkaliert } from "./winter";
 
 /** Eine Angabe aus daten/moebel.json im Paket. */
 export interface Moebelangabe {
@@ -124,7 +124,7 @@ export interface Moebel {
 /** Bildpunkte je Spielpixel eines Möbels (moebel.json `fein`), sonst 1. */
 /** Katalogfeld `dach` von Spielpixeln in Zeilen der feinen Textur (Zahl oder jede Stützstelle). */
 function dachfein(dach: Dachangabe, fein: number): Dachangabe {
-  return typeof dach === "number" ? dach * fein : dach.map((d) => d * fein);
+  return dachSkaliert(dach, fein);
 }
 
 export function feinheit(angabe: { readonly fein?: number }): number {

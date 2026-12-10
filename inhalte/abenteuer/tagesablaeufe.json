@@ -4623,16 +4623,18 @@
           "von": 6,
           "bis": 10,
           "karte": "desertSprings.garage",
-          "feld": [9, 4],
-          "tut": "steht"
+          "feld": [9, 3],
+          "tut": "steht",
+          "blick": "unten"
         },
         {
           "art": "arbeit",
           "von": 10,
           "bis": 18,
           "karte": "desertSprings.garage",
-          "feld": [9, 4],
-          "tut": "steht"
+          "feld": [9, 3],
+          "tut": "steht",
+          "blick": "unten"
         },
         {
           "art": "freizeit",

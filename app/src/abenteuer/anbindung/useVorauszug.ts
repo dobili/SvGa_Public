@@ -77,6 +77,17 @@ export function useVorauszug(
     // Nur beim Wechsel an den Zug; `spiele` ist je Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [amZug, fen, vorgemerkt]);
+  // Kam der Gegenzug zwischen den beiden Tipps (Figur gewählt, Ziel noch nicht), bleibt die Figur
+  // für den gewöhnlichen Zug gewählt; sonst täte der zweite Tipp nichts (Befund der CI, 10.12.2026).
+  const uebergeben = useRef<object | null>(null);
+  useEffect(() => {
+    if (!amZug || !gewaehlt || gewaehlt.fen === fen || vorgemerkt) return;
+    if (uebergeben.current === gewaehlt) return;
+    uebergeben.current = gewaehlt;
+    basis.beiFeld(gewaehlt.feld);
+    // Nur beim Wechsel an den Zug; `basis` ist je Zeichnen neu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [amZug, fen, gewaehlt, vorgemerkt]);
   if (amZug) return { bedienung: basis, markierungen: [] };
   if (!erlaubt) return { bedienung: gesperrt(basis), markierungen: [] };
   const figur = gewaehlt?.fen === fen ? gewaehlt.feld : null;

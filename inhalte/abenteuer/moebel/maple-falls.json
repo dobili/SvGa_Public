@@ -6692,6 +6692,8 @@
     },
     "mf12HalfpipeHolz": {
       "quelle": "spiel/eigene/halfpipe_holz.png",
+      "quelle_fein": "spiel/eigene/f15/halfpipe_holz.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,
@@ -6775,6 +6777,8 @@
     },
     "mf12SchaukelstuhlSchraeg": {
       "quelle": "spiel/eigene/schaukelstuhl_schraeg.png",
+      "quelle_fein": "spiel/eigene/f15/schaukelstuhl_schraeg.png",
+      "fein": 1.5,
       "breite": 19,
       "hoehe": 26,
       "kollision": true,
@@ -6836,6 +6840,8 @@
     },
     "mf12JukeboxAn": {
       "quelle": "spiel/eigene/jukebox_an.png",
+      "quelle_fein": "spiel/eigene/f15/jukebox_an.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 26,
       "kollision": true,

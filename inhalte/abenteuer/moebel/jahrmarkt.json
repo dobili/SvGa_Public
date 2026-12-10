@@ -538,6 +538,8 @@
     },
     "n6Zuckerwattewagen": {
       "quelle": "spiel/eigene/zuckerwattewagen.png",
+      "quelle_fein": "spiel/eigene/f15/zuckerwattewagen.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 40,
       "kollision": true,

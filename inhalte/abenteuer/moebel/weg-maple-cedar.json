@@ -1437,6 +1437,8 @@
     },
     "wg13HolztorZu": {
       "quelle": "spiel/eigene/holztor_zu.png",
+      "quelle_fein": "spiel/eigene/f15/holztor_zu.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 26,
       "kollision": true,

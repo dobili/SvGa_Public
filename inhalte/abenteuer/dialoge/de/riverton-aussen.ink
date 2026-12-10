@@ -367,7 +367,7 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Mitfahren (5 Münzen)]
-        Du hast nicht genug Münzen. Ruben zuckt die Schultern. #sprecher:erzaehler
+        Du hast nicht genug Münzen. Aus der Kajüte kommt ein Brummen. #sprecher:erzaehler
         Komm wieder, wenn die Kasse stimmt. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Hierbleiben]

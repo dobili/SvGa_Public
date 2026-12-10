@@ -490,7 +490,7 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
 
 === anleger ===
 {lastkahnFrei:
-    The Ashford Belle, the barge from Lockport, is tied up at the landing. Captain Ruben is coiling a rope. #sprecher:erzaehler
+    The Ashford Belle, the barge from Lockport, is tied up at the landing. Captain Ruben calls over from the cabin without showing himself. #sprecher:erzaehler
     The trip costs 5 coins. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Take the Ashford Belle to Lockport (5 coins)]
         ~ zahle(5)
@@ -499,7 +499,7 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Ride along (5 coins)]
-        You don't have enough coins. Ruben shrugs. #sprecher:erzaehler
+        You don't have enough coins. A grumble comes from the cabin. #sprecher:erzaehler
         Come back when the cash box adds up. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Stay here]

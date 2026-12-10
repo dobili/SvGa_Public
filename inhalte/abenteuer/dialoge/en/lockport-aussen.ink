@@ -97,7 +97,9 @@ A barge without cargo is a house without people. #sprecher:ruben #stimmung:laech
 {lockportKahnrennenBestanden && not kahnrennenErledigt: -> kahnrennen_geloest}
 {not kahnrennenErledigt: -> kahnrennen_angebot}
 {lastkahnFrei:
+    // Befund 37 des Autors (10.12.2026): Wer Ruben anspricht, bekommt die Fahrt von ihm selbst.
     The Belle has work again. Riverton, Lockport, Ironwood, like the old days. #sprecher:ruben #stimmung:laechelt
+    -> lastkahn_fahrt
   - else:
     Two targets, one shot. That's how you take aim. #sprecher:ruben #stimmung:laechelt
     That's also how you fork. #sprecher:ruben #stimmung:laechelt
@@ -182,6 +184,9 @@ A brass bell hangs from a post on the bank. Imogen rings it for every barge that
     -> END
 }
 Ruben stands at the gangway. #sprecher:erzaehler
+-> lastkahn_fahrt
+
+=== lastkahn_fahrt ===
 The Belle's about to cast off. 5 coins a trip. Where to? #sprecher:ruben #stimmung:laechelt
 * {muenzen < 5} [Come aboard (5 coins)]
     You don't have enough coins. Ruben shrugs. #sprecher:erzaehler

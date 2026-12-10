@@ -68,13 +68,13 @@ const FENSTER: readonly Fenster[] = [
     // ◀ ▶ und „Weiter“ in einer Reihe, die unten klebt (Vorfuehrung.tsx): Vorher klebte „Weiter“
     // allein und deckte ◀ ▶ halb zu (Befund des Autors, 10.12.2026, Goldmünzen-Partie).
     name: "vorfuehrung",
-    html: `<section class="abenteuer-ergebnis abenteuer-vorfuehrung" role="dialog"><p>${LANG.slice(0, 200)}</p><div style="width:min(90vw,90vh);aspect-ratio:1;background:#b89a5e"></div><p>${LANG.slice(0, 120)}</p><div class="knopfreihe knopfzeile abenteuer-vorfuehrung-steuer"><button type="button" class="chip" id="zurueck">◀</button><button type="button" class="chip" id="vor">▶</button><button type="button" class="knopf-zweit" id="pflicht">Weiter</button></div></section>`,
+    html: `<section class="abenteuer-ergebnis abenteuer-vorfuehrung" role="dialog"><p>${LANG.slice(0, 200)}</p><div style="width:min(100%,90vh);aspect-ratio:1;background:#b89a5e"></div><p>${LANG.slice(0, 120)}</p><div class="knopfreihe knopfzeile abenteuer-vorfuehrung-steuer"><button type="button" class="chip" id="zurueck">◀</button><button type="button" class="chip" id="vor">▶</button><button type="button" class="knopf-zweit" id="pflicht">Weiter</button></div></section>`,
     knopf: "#pflicht",
     auch: "#zurueck, #vor",
   },
   {
     name: "gedaechtnis",
-    html: `<section class="abenteuer-ergebnis abenteuer-vorfuehrung" role="dialog"><p>Stell die Stellung wieder auf.</p><div style="width:min(90vw,90vh);aspect-ratio:1;background:#b89a5e"></div><p>Du hast 14 von 16 Figuren richtig.</p><button type="button" class="knopf-zweit" id="pflicht">Weiter</button></section>`,
+    html: `<section class="abenteuer-ergebnis abenteuer-vorfuehrung" role="dialog"><p>Stell die Stellung wieder auf.</p><div style="width:min(100%,90vh);aspect-ratio:1;background:#b89a5e"></div><p>Du hast 14 von 16 Figuren richtig.</p><button type="button" class="knopf-zweit" id="pflicht">Weiter</button></section>`,
     knopf: "#pflicht",
   },
   {
@@ -109,6 +109,8 @@ interface Messung {
   readonly seiteRollt: boolean;
   /** Liegen Tagebuch- oder Menüknopf auf dem Fenster? */
   readonly knopfleisteDrauf: boolean;
+  /** Rollt das Fenster seitlich (Inhalt breiter als das Fenster, Befund des Autors 10.12.2026)? */
+  readonly rolltSeitlich: boolean;
 }
 
 async function miss(s: Page, f: Fenster, unten: number): Promise<Messung> {
@@ -127,6 +129,7 @@ async function miss(s: Page, f: Fenster, unten: number): Promise<Messung> {
         kreuzSichtbar: boolean;
         seiteRollt: boolean;
         knopfleisteDrauf: boolean;
+        rolltSeitlich: boolean;
       }>((fertig) =>
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
@@ -151,7 +154,8 @@ async function miss(s: Page, f: Fenster, unten: number): Promise<Messung> {
             const b = bild ? document.querySelector(bild)?.getBoundingClientRect() : null;
             const kreuz = document.querySelector(".abenteuer-steuerkreuz");
             const kreuzSichtbar = kreuz ? getComputedStyle(kreuz).visibility !== "hidden" : false;
-            const fenster = huelle.firstElementChild?.getBoundingClientRect();
+            const probe = huelle.firstElementChild;
+            const fenster = probe?.getBoundingClientRect();
             const drauf = [
               ...document.querySelectorAll(".abenteuer-menueknopf, .abenteuer-tagebuchknopf"),
             ].some((e) => {
@@ -174,6 +178,7 @@ async function miss(s: Page, f: Fenster, unten: number): Promise<Messung> {
                 ? document.scrollingElement.scrollHeight > innerHeight + 1
                 : false,
               knopfleisteDrauf: drauf,
+              rolltSeitlich: probe ? probe.scrollWidth > probe.clientWidth + 1 : false,
             });
           }),
         ),
@@ -216,6 +221,7 @@ async function pruefeAlle(s: Page, rand = { oben: 0, unten: 0 }): Promise<void> 
       // darüber oder fehlt (quer beginnt das Menüfenster oben, abenteuer.css; eigene Regeln).
       knopfleisteDrauf:
         ["laden", "deckwahl"].includes(f.name) || f.mitKreuz === true ? m.knopfleisteDrauf : false,
+      rolltSeitlich: false,
     };
     if (JSON.stringify(m) !== JSON.stringify(erwartet)) {
       befunde.push(`${f.name}: ${JSON.stringify(m)}`);

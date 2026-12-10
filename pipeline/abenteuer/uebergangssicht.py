@@ -62,7 +62,7 @@ ZIELARTEN = frozenset(
     {"tuer", "treppe", "gebaeude", "haus", "gebaeude_teil", "fahrzeug", "boot", "steg", "bruecke"}
 )
 ZIELNAME = re.compile(
-    r"tuer|tür|tor[A-Z]|tor$|treppe|leiter|gangway|luke|tunnel|eingang|portal|gatter|matte|haltestelle|bahnsteig",
+    r"tuer|tür|tor[A-Z]|tor$|treppe|leiter|gangway|luke|tunnel|eingang|portal|gatter|matte|haltestelle|bahnsteig|stationsschild",
     re.I,
 )
 SCHIFFSZIEL = frozenset({"boot", "steg", "bruecke", "fahrzeug"})
@@ -73,10 +73,6 @@ GEPRUEFT: dict[str, str] = {
         "Sandweg (Boden „sand“ als Weg im Gras) führt von der Absperrung bis an den linken Rand; im "
         "Bild deutlich als Weg zu sehen. Als Erde neu gelegt, zeichnete die Strandkante eine gerade "
         "Naht (randkacheln, 10.12.2026)"
-    ),
-    "weg-delacroix-desert-canyonpfad:zurueckDelacroix": (
-        "Haltepunkt des Wüstenzugs: Bahnsteig aus Pflaster längs der beiden Gleise am Ostrand; ein "
-        "Stationsschild „Port Delacroix“ fehlt als Bild (Wunsch an S3 über den Hauptchat, 10.12.2026)"
     ),
 }
 

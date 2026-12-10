@@ -1743,6 +1743,8 @@
     },
     "cr12Glasdrache": {
       "quelle": "spiel/eigene/glasdrache.png",
+      "quelle_fein": "spiel/eigene/f15/glasdrache.png",
+      "fein": 1.5,
       "breite": 16,
       "sichtbar_breite": 15,
       "hoehe": 24,
@@ -1756,6 +1758,8 @@
     },
     "cr12Postkartenwand": {
       "quelle": "spiel/eigene/postkartenwand.png",
+      "quelle_fein": "spiel/eigene/f15/postkartenwand.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

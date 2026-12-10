@@ -280,6 +280,8 @@
     },
     "ntFarn": {
       "quelle": "spiel/eigene/natur_farn.png",
+      "quelle_fein": "spiel/eigene/f15/natur_farn.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -308,6 +310,8 @@
     },
     "ntWildblumenGelb": {
       "quelle": "spiel/eigene/natur_wildblumen_gelb.png",
+      "quelle_fein": "spiel/eigene/f15/natur_wildblumen_gelb.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -620,6 +624,8 @@
     },
     "ntKahlCity11": {
       "quelle": "spiel/eigene/natur_kahl_city11.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_city11.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,

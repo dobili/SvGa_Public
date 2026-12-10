@@ -3804,6 +3804,8 @@
     },
     "cc27Taschenlampe": {
       "quelle": "spiel/eigene/taschenlampe.png",
+      "quelle_fein": "spiel/eigene/f15/taschenlampe.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -3830,6 +3832,8 @@
     },
     "cc27SpaeneMittel": {
       "quelle": "spiel/eigene/spaene_mittel.png",
+      "quelle_fein": "spiel/eigene/f15/spaene_mittel.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -3843,6 +3847,8 @@
     },
     "cc27SpaeneKlein": {
       "quelle": "spiel/eigene/spaene_klein.png",
+      "quelle_fein": "spiel/eigene/f15/spaene_klein.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

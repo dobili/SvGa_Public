@@ -3193,6 +3193,8 @@
     },
     "sb9Plattenregal": {
       "quelle": "spiel/eigene/plattenregal.png",
+      "quelle_fein": "spiel/eigene/f15/plattenregal.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -6594,6 +6596,8 @@
     },
     "sb12Plattenspieler": {
       "quelle": "spiel/eigene/plattenspieler.png",
+      "quelle_fein": "spiel/eigene/f15/plattenspieler.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,

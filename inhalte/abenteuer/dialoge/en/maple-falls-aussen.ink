@@ -651,7 +651,7 @@ Lily says it to herself like a counting rhyme. #sprecher:erzaehler
     On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler #uhr:10+1
 }
 He looks at you. “You're the person from the newspaper. If you're so good, play me first.” #sprecher:erzaehler
-Caleb sets up a position he copied out of a book. You have White. Eight moves. #sprecher:erzaehler
+Caleb sets up a position he copied out of a book. Your move. Eight moves. #sprecher:erzaehler
 * [“Deal.”]
     ~ beginnePartie("mapleFalls.caleb")
     -> END
@@ -671,7 +671,7 @@ Caleb sets up a position he copied out of a book. You have White. Eight moves. #
 - else:
     Caleb grins. “See? Now you, Lily.” #sprecher:erzaehler
 }
-Lily scoots forward at the chalk board. She has White. You stand beside her, hands in your pockets. #sprecher:erzaehler
+Lily scoots forward at the chalk board and gets to go first. You stand beside her, hands in your pockets. #sprecher:erzaehler
 You say nothing. That's the hardest part of this Saturday. #sprecher:erzaehler
 On move twelve Caleb puts his rook in the middle. Lily counts with her finger, very quietly. #sprecher:erzaehler #brett:haengenderturm
 Then she takes the rook with her knight and glances over at you. #sprecher:erzaehler

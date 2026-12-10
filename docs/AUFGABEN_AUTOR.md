@@ -1381,3 +1381,10 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Was direkt vor dir steht, geht immer vor; hinter dir zählt nichts. Türen und Übergänge
       bleiben genau, Menschen sprichst du weiter von vorn an.
       **Antwort:** „N3437 ok“ oder „N3437: Notiz“.
+- [ ] N3438. **Rätsel ohne Wiederholung (Schach-Abenteuer):** Spiel mehrere Rätselrunden
+      hintereinander (Parkbank in Maple Falls, später Rätsel in Silicon Bay): Eine Aufgabe kommt
+      erst wieder, wenn alle passenden (gleiches Thema, ähnliche Stärke) schon dran waren, dann die
+      am längsten nicht gesehene zuerst. Feste Aufgaben einer Figur, die du schon kennst, ersetzt
+      das Spiel durch eine gleichwertige. In der Simulation über alle Runden der Geschichte gab es
+      vorher 58 Wiederholungen, jetzt keine.
+      **Antwort:** „N3438 ok“ oder „N3438: Notiz“.

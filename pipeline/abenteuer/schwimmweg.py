@@ -177,12 +177,42 @@ def schwimmer_ohne_schwimmbild(szene: dict) -> list[str]:
     return gefunden
 
 
+# Flieger, die nie rasten, sondern schweben (Insekten, Drohne): ihr Weg darf über dem Wasser enden.
+SCHWEBER = frozenset({"libelle", "schmetterling", "drohne", "fledermaus"})
+RASTVERHALTEN = ("fliegen", "ausweichen")
+
+
+def rast_auf_wasser(szene: dict) -> list[str]:
+    """Befund des Autors 10.12.2026, Nr. 35: Fliegende und scheue Vögel rasten an ``feld``, ``von`` und
+    ``bis`` (belebungsbewegung.ts: Pause am Wegziel, Standbild). Liegt ein Rastpunkt auf Wasser und hat
+    die Art kein Schwimmbild, stand die Möwe auf dem Wasser. Die App kennt das Wasser zur Laufzeit nicht,
+    darum gilt die Regel für die Daten. Beispiel: „moewen: Rast auf Wasser (57, 8)“."""
+    from pipeline.abenteuer.belebungsvorschau import tierart
+
+    arten = json.loads(TIERARTEN.read_text(encoding="utf-8"))["arten"]
+    zeilen, gefunden = None, []
+    for b in szene.get("belebung", []):
+        e = b.get("eigenschaften", {})
+        art = tierart(b.get("name", ""))
+        if b.get("typ") != "tier" or e.get("verhalten") not in RASTVERHALTEN or not art:
+            continue
+        if art in SCHWEBER or "schwimmen" in arten.get(art, {}):
+            continue
+        zeilen = zeilen or gezeichnetes_raster(szene)
+        punkte = [tuple(b.get("feld", (0, 0)))] + [_feld(e[k]) for k in ("von", "bis") if e.get(k)]
+        for x, y in punkte:
+            if 0 <= y < len(zeilen) and 0 <= x < len(zeilen[y]) and zeilen[y][x] == WASSER:
+                gefunden.append(f"{b.get('name')}: Rast auf Wasser {(x, y)}")
+    return gefunden
+
+
 def alle_befunde() -> dict[str, list[str]]:
     """Befunde je Szenendatei (nur Szenen mit Befund)."""
     ergebnis = {}
     for pfad in sorted(SZENEN.glob("*.json")):
         szene = json.loads(pfad.read_text(encoding="utf-8"))
         gefunden = befunde(szene) + landtiere_im_wasser(szene) + schwimmer_ohne_schwimmbild(szene)
+        gefunden += rast_auf_wasser(szene)
         if gefunden:
             ergebnis[pfad.name] = gefunden
     return ergebnis

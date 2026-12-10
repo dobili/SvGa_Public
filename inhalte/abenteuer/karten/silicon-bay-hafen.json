@@ -7969,7 +7969,7 @@
      "name": "moewe",
      "type": "tier",
      "x": 480,
-     "y": 576,
+     "y": 480,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7978,12 +7978,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "26,36"
+       "value": "26,30"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "36,36"
+       "value": "36,30"
       },
       {
        "name": "verhalten",

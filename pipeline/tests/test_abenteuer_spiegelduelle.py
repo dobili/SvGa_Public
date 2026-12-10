@@ -15,7 +15,10 @@ def test_datei_passt_zur_rechnung():
 
 def test_farbwort_und_feld():
     assert spiegelduelle.FARBWORT.search("Du hast Weiß.")
-    assert spiegelduelle.FARBWORT.search("the black king")
+    assert spiegelduelle.ENGLISCH.search("the black king")
     assert not spiegelduelle.FARBWORT.search("Weißt du was?")
+    assert not spiegelduelle.FARBWORT.search("Dann weiß keiner, was darunter ist.")
+    assert spiegelduelle.FARBWORT.search("Hier ist der weiße König.")
+    assert spiegelduelle.FARBWORT.search("Du spielst Schwarz.")
     assert spiegelduelle.FELD.search("Spiel Sf3!")
     assert not spiegelduelle.FELD.search("Basa1d")

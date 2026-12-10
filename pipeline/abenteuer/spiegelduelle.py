@@ -29,7 +29,10 @@ INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 ZIEL = INHALTE / "spiegelduelle.json"
 KURZE_FORMEN = {"stellungsduell", "vorteil", "endspiel"}
 SPRACHEN = ("de", "en")
-FARBWORT = re.compile(r"\b(wei(ß|ss)|schwarz)(e|en|er|es|em)?\b|\b(white|black)\b", re.I)
+# Farbwort: die Farbe als Nomen groß („Weiß“, „Schwarz“), gebeugt als Adjektiv („weiße Dame“,
+# „schwarzen“) oder englisch. Das bloße kleine „weiß“ ist das Verb („dann weiß keiner“, Batiste).
+FARBWORT = re.compile(r"\b(Wei(ß|ss)|Schwarz)\b|\b(wei(ß|ss)|schwarz)(e|en|er|es|em)\b|\bschwarz\b")
+ENGLISCH = re.compile(r"\b(white|black)\b", re.I)
 # Feldnamen und Züge wie e4, Sf3, Txd8; nicht in Wörtern wie „a1“ in „ba1d“.
 FELD = re.compile(r"(?<![A-Za-z0-9äöüÄÖÜß])[KDTLSBQRNP]?x?[a-h][1-8](?![0-9])")
 
@@ -82,7 +85,7 @@ def pruefe(b: dict) -> str | None:
         if not knoten:
             return "kein beginnePartie im Ink"
         text = _ohne_kommentare("\n".join(knoten) + "\n" + _danach(b, sprache))
-        farbe = FARBWORT.search(text)
+        farbe = FARBWORT.search(text) or ENGLISCH.search(text)
         if farbe:
             zeile = text[text.rfind("\n", 0, farbe.start()) + 1 : text.find("\n", farbe.end())]
             return f"Farbwort „{farbe.group(0)}“ ({sprache}): {zeile.strip()[:90]}"

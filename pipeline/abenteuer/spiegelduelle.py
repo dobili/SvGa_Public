@@ -42,7 +42,7 @@ def _knoten(text: str, name: str) -> str:
     treffer = re.search(rf"^===\s*{re.escape(name)}\s*===\s*$", text, re.M)
     if not treffer:
         return ""
-    rest = text[treffer.end():]
+    rest = text[treffer.end() :]
     ende = re.search(r"^===", rest, re.M)
     return rest[: ende.start()] if ende else rest
 

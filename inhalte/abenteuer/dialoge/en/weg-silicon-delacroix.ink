@@ -335,19 +335,19 @@ Have another look at the three slips. The board's nailed down; it'll wait. #spre
 ~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt guidry zu manchen Stunden
-// woanders hin (Liegestuhl an der Fähre);
+// woanders hin (Sitzreihe an Deck der Fähre);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === guidry_unterwegs ===
-Mr. Guidry sits in a deck chair, his rubber boots beside him, rubbing his back. #sprecher:erzaehler
+Mr. Guidry sits on a row of deck seats, his rubber boots beside him, rubbing his back. #sprecher:erzaehler
 The sandbags are lying down. Now I'm lying down a bit too. #sprecher:guidry #stimmung:nachdenklich
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt schiffskoch zu manchen Stunden
-// woanders hin (runder Tisch draußen an der Fähre);
+// woanders hin (Sitzreihe vor dem Salon der Fähre);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schiffskoch_unterwegs ===
-Mr. Ruiz sits outside at a round table, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
+Mr. Ruiz sits outside on a row of seats in front of the saloon, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
 The galley's closed. The soup simmers overnight. #sprecher:schiffskoch #stimmung:laechelt
 -> END

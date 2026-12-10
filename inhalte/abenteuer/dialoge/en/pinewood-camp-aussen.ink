@@ -190,6 +190,11 @@ The fire's still a while off. Come out on the water, we've got a free canoe. Dow
 -> END
 
 === kanu_fahrt ===
+{not brueckeKanuGebeten:
+    ~ brueckeKanuGebeten = true
+    Dex comes along with a paddle over his shoulder. #sprecher:erzaehler #gehe:dex>held
+    The fire's still a while off. Come out on the water, we've got a free canoe. #sprecher:dex #stimmung:froh
+}
 ~ brueckeKanuGesehen = true
 Dex and Mae push the canoe with the chalk board into the water. You climb into the middle. #sprecher:erzaehler #uhr:14 #gehe:dex>held;mae>held
 Fish glide past under the canoe. You count them and get a different number every time. #sprecher:erzaehler
@@ -461,7 +466,8 @@ The dock juts out into the lake. The water is so clear you could count the fish.
 -> END
 
 === kanus ===
-{brueckeKanuGebeten and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
+// Pfeilziel (10.12.2026): Die Kanus nehmen {held} auch ohne Bitte am Feuerplatz mit; Dex lädt dann hier ein.
+{ankunftCampGesehen and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
 Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in chalk. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)

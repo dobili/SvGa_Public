@@ -46,6 +46,9 @@ KNOTEN = {
     ("weg-riverton-ironwood.ink", "brueckenbauern"): "wegRivertonIronwood.dime",
     ("weg-ironwood-silicon.ink", "testteam_bruecke"): "wegIronwoodSilicon.testteam",
     ("riverton-pavillon.ink", "slick_erstes_treffen"): "riverton.slick",
+    ("bullies.ink", "zane_vor_partie"): "riverton.bullyZane",
+    ("bullies.ink", "rae_vor_partie"): "siliconBay.bullyRae",
+    ("bullies.ink", "kip_vor_partie"): "capitalArena.bullyKip",
 }
 
 

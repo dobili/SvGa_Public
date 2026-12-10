@@ -59,7 +59,7 @@ Here's the board. #sprecher:imogen #stimmung:nachdenklich
 
 === tafel_geloest ===
 ~ lockportSteg = true
-Two targets with one move. You may cross the footbridge, I'll hold your arm. #sprecher:imogen #stimmung:nachdenklich
+Two targets with one move. I'll screw the railing back on, then the footbridge is open. #sprecher:imogen #stimmung:nachdenklich
 -> END
 
 === auszeit ===
@@ -74,7 +74,9 @@ First the water, then the boat. Sometimes you have to wait until the chamber is 
 === steg_s3 ===
 {lockportTafelSchleuseBestanden:
     ~ lockportSteg = true
-    Imogen takes your arm. Under the planks, the water rushes through the gate. #sprecher:erzaehler
+    // Befund 41 des Autors (10.12.2026): Seit S2 den Steg begehbar machte, läuft dieser Zweig nur noch
+    // in der gesperrten Fassung; ohne Imogen und ohne Sprung.
+    The footbridge is open again. Under the planks, the water rushes through the gate. #sprecher:erzaehler
     -> END
 }
 The footbridge railing lies unscrewed on the wall. A sign: “Autumn maintenance. Crossing only with the lockkeeper.” #sprecher:erzaehler

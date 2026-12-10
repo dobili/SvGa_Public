@@ -3894,7 +3894,7 @@
           "wenn": "nadelSiliconBay",
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
-            "ausloeser": "zurueckSilicon"
+            "ausloeser": "relingHeck"
           }
         },
         {
@@ -4233,11 +4233,6 @@
       "ausloeser": [
         {
           "name": "start",
-          "art": "start"
-        },
-        {
-          "name": "zurueckSilicon",
-          "karte": "wegSiliconDelacroix.faehre",
           "art": "start"
         },
         {

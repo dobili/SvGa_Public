@@ -9,7 +9,10 @@
  *     Figur sitzt auf der Sitzfläche, die Lehne steht hinter ihr; Rumpf und Oberschenkel bleiben
  *     frei. Die Grenze kommt aus den Pixeln (sitzunterkante), sonst VORGABE_SEITE.
  *   - „oben“ (Rücken zum Betrachter): die Lehne vor dem Rücken, ab dem Anteil `ab` (VORGABE_AB) der
- *     sichtbaren Höhe; der obere Teil der Lehne bleibt frei, damit der Kopf darüber ragt.
+ *     sichtbaren Höhe; der obere Teil der Lehne bleibt frei, damit der Kopf darüber ragt. Zwischen
+ *     den Streben scheint der Rücken durch (Wunsch des Autors, 9.12.2026, Kantine Ironwood: der
+ *     Schichtarbeiter verdeckte die Lehne ganz): Katalog `vordergrund.luecken`, Rechtecke im Rahmen,
+ *     an denen das Bild die Sitzfläche hinter der Lehne zeigt; dort bleibt der Ausschnitt offen.
  * - Liegen im Bett: die Decke über die ganze Länge bis auf die Kopfseite; Kopf und Kissen bleiben
  *   frei.
  *
@@ -38,7 +41,12 @@ export interface Vordergrundangabe {
   /** Grenze bei seitlichem Blick als Anteil der sichtbaren Höhe (statt der gemessenen Unterkante). */
   readonly seite?: number;
   readonly kopf?: number;
+  /** Lücken zwischen den Streben einer Lehne: [x, y, Breite, Höhe] in Pixeln des Rahmens. */
+  readonly luecken?: readonly Luecke[];
 }
+
+/** Ein Rechteck im Rahmen des Möbelbilds: x, y, Breite, Höhe (Pixel). */
+export type Luecke = readonly [number, number, number, number];
 
 /** Ab diesem Anteil der sichtbaren Höhe (von oben) verdeckt ein Sitzmöbel die Figur. */
 export const VORGABE_AB: Readonly<Record<string, number>> = {
@@ -195,10 +203,64 @@ export function moebelbilderDerArt(szene: Phaser.Scene, art: string): Phaser.Gam
   return bilder.filter((e) => e.art === art && e.bild.active).map((e) => e.bild);
 }
 
+/** Waagerechte Stücke von [von, bis) ohne die Spannen in `weg` (sortiert, ohne Überlappung). */
+function ohneSpannen(von: number, bis: number, weg: readonly (readonly [number, number])[]) {
+  const stuecke: [number, number][] = [];
+  let x = von;
+  for (const [a, b] of [...weg].sort((p, q) => p[0] - q[0])) {
+    if (a > x) stuecke.push([x, Math.min(a, bis)]);
+    x = Math.max(x, b);
+  }
+  if (x < bis) stuecke.push([x, bis]);
+  return stuecke.filter(([a, b]) => b > a);
+}
+
+/**
+ * Teilt einen Ausschnitt in Rechtecke ohne die Lücken (Streifen je Zeilenband zwischen den Kanten
+ * der Lücken). Warum: Phaser beschneidet ein Bild nur auf ein Rechteck; eine Lehne mit Lücke wird so
+ * zu mehreren Bildern.
+ * Eingaben: Ausschnitt im Rahmen, Lücken (Katalog). Ausgabe: Rechtecke, zusammen der Ausschnitt ohne
+ * die Lücken; ohne Lücken der Ausschnitt selbst.
+ * Beispiel: Schulstuhl von hinten, Ausschnitt 1, 14, 14 × 11, Lücke [4, 17, 8, 1] → Zeilen 14 bis 16
+ * ganz, Zeile 17 links 1–3 und rechts 12–14, Zeilen 18 bis 24 ganz.
+ */
+export function ohneLuecken(a: Umriss, luecken: readonly Luecke[] = []): Umriss[] {
+  const unten = a.y + a.hoehe;
+  const kanten = new Set([a.y, unten]);
+  for (const [, y, , h] of luecken) {
+    for (const k of [y, y + h]) if (k > a.y && k < unten) kanten.add(k);
+  }
+  const zeilen = [...kanten].sort((p, q) => p - q);
+  const teile: Umriss[] = [];
+  for (let i = 0; i + 1 < zeilen.length; i += 1) {
+    const [y0, y1] = [zeilen[i] ?? 0, zeilen[i + 1] ?? 0];
+    const weg = luecken
+      .filter(([, y, , h]) => y <= y0 && y + h >= y1)
+      .map(([x, , b]) => [x, x + b] as const);
+    for (const [x0, x1] of ohneSpannen(a.x, a.x + a.breite, weg)) {
+      teile.push({ x: x0, y: y0, breite: x1 - x0, hoehe: y1 - y0 });
+    }
+  }
+  return teile;
+}
+
+/** Ein beschnittenes Doppel des Möbelbilds (gleiche Lage, Drehung, Spiegelung, Deckkraft). */
+function doppel(bild: Phaser.GameObjects.Image, teil: Umriss, tiefe: number) {
+  return bild.scene.add
+    .image(bild.x, bild.y, bild.texture.key, bild.frame.name)
+    .setOrigin(bild.originX, bild.originY)
+    .setScale(bild.scaleX, bild.scaleY)
+    .setFlipX(bild.flipX)
+    .setAngle(bild.angle)
+    .setAlpha(bild.alpha)
+    .setCrop(teil.x, teil.y, teil.breite, teil.hoehe)
+    .setDepth(tiefe);
+}
+
 /**
  * Legt den Ausschnitt eines Möbelbilds als zweites Bild in der Tiefe `tiefe` darüber: gleiche Lage,
- * Drehung, Spiegelung und Deckkraft, nur beschnitten. Ausgabe: das neue Bild (oder null ohne
- * Ausschnitt).
+ * Drehung, Spiegelung und Deckkraft, nur beschnitten; mit Lücken (Katalog) als mehrere Stücke.
+ * Ausgabe: das erste Stück (die übrigen verschwinden mit ihm), oder null ohne Ausschnitt.
  */
 export function legeAusschnitt(
   eintrag: Moebelbild,
@@ -206,17 +268,13 @@ export function legeAusschnitt(
   tiefe: number,
 ): Phaser.GameObjects.Image | null {
   if (!ausschnitt || ausschnitt.breite <= 0 || ausschnitt.hoehe <= 0) return null;
-  const { bild } = eintrag;
-  const kopie = bild.scene.add.image(bild.x, bild.y, bild.texture.key, bild.frame.name);
-  kopie
-    .setOrigin(bild.originX, bild.originY)
-    .setScale(bild.scaleX, bild.scaleY)
-    .setFlipX(bild.flipX)
-    .setAngle(bild.angle)
-    .setAlpha(bild.alpha)
-    .setCrop(ausschnitt.x, ausschnitt.y, ausschnitt.breite, ausschnitt.hoehe)
-    .setDepth(tiefe);
-  return kopie;
+  const [erstes, ...weitere] = ohneLuecken(ausschnitt, eintrag.angabe?.luecken);
+  if (!erstes) return null;
+  const haupt = doppel(eintrag.bild, erstes, tiefe);
+  // Die Stücke neben einer Lücke gehen mit dem ersten (zerstoere, Aufstehen, Kartenwechsel).
+  const neben = weitere.map((teil) => doppel(eintrag.bild, teil, tiefe));
+  if (neben.length > 0) haupt.once("destroy", () => neben.forEach((b) => b.destroy()));
+  return haupt;
 }
 
 /** Datenschlüssel an der Figur: die Decke über der Liegenden. */

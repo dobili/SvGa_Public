@@ -69,8 +69,16 @@ export function begleiterfeld(
   frei: (x: number, y: number) => boolean,
   andere: Besetztfrage = () => false,
 ): Kachelfeld | null {
-  // Nicht direkt über oder unter einer anderen Figur (Ambrose deckte Juno zu, feldbelegung.ts).
-  return seitlichZuerst(begleiterfelder(held, blick), andere).find((f) => frei(f.x, f.y)) ?? null;
+  // Nicht direkt über oder unter einer anderen Figur (Ambrose deckte Juno zu, feldbelegung.ts),
+  // und nie direkt vor (südlich von) dem Helden: Dort wird er über ihm gezeichnet und deckt ihn zu
+  // (Spieltest 0.3.181, Brücke, 9.12.2026).
+  const felder = begleiterfelder(held, blick).filter((f) => !vorDemHelden(f, held));
+  return seitlichZuerst(felder, andere).find((f) => frei(f.x, f.y)) ?? null;
+}
+
+/** Liegt das Feld direkt südlich des Helden (dort deckt eine Figur ihn zu)? */
+function vorDemHelden(feld: Kachelfeld, held: Kachelfeld): boolean {
+  return feld.x === held.x && feld.y === held.y + 1;
 }
 
 /**
@@ -103,6 +111,23 @@ export interface Begleiterlage {
   readonly nichtDa: boolean;
   /** Die Figur steht schon auf der Karte (Dachboden) oder ist dort erschienen (`#erscheint`). */
   readonly aufKarte: boolean;
+}
+
+/**
+ * Der Geist, um den es in einer Zeile geht: `#geist`, sonst ein Geist, der mit `#gehe` geht, sonst
+ * der Sprecher. Warum (Durchlauf Akt 4, 9.12.2026): `#gehe:ambrose>9,3` in einer Erzählzeile wirkte
+ * nicht, weil Ambrose nur als Sprecher oder mit `#geist` erschien und so nicht da war, um zu gehen.
+ * Beispiel: { sprecher: "erzaehler", gehe: "ambrose>9,3" } → "ambrose"; { sprecher: "juno" } → "juno".
+ */
+export function geistDerZeile(
+  tags: Readonly<Record<string, string>>,
+  geister: ReadonlySet<string>,
+): string | undefined {
+  const gehend = (tags.gehe ?? "")
+    .split(";")
+    .map((teil) => teil.split(">")[0]?.trim() ?? "")
+    .find((name) => geister.has(name));
+  return tags.geist ?? gehend ?? tags.sprecher;
 }
 
 /**

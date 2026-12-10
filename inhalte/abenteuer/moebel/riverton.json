@@ -866,7 +866,7 @@
     },
     "rv5StuhlVorn": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
-      "sitzkante": 0.82,
+      "sitzkante": 0.7,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -886,7 +886,8 @@
       "blick": "oben",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "....", "...."]
+      "maske_fein": ["....", "....", "....", "....", "####", "####", "....", "...."],
+      "vordergrund": { "ab": 0.31, "luecken": [[4, 17, 8, 1]] }
     },
     "rv5Brett": {
       "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
@@ -2251,6 +2252,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie"
     },

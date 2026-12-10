@@ -257,6 +257,12 @@ export class Tonregie {
       );
   }
 
+  /** Ein Klang außerhalb eines Dialogs (Zeitbrücken: das Telefon vor dem Anruf), mit Untertitel. */
+  klangEinmal(kennung: string): void {
+    if (this.untertitelAn) this.melde("klang", kennung);
+    if (this.laut) this.spieleKlang(kennung, {});
+  }
+
   /** Der Dialog ist zu Ende: zurück zum Ton der Karte (außer `#musik:bleibt`). */
   dialogBeendet(): void {
     this.lage = dialogEnde(this.lage);

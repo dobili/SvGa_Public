@@ -80,9 +80,36 @@ async function beginne(seite: Page, name: string): Promise<void> {
   await expect(seite.getByTestId("abenteuer-welt")).toBeVisible({ timeout: 40000 });
 }
 
+/** Höchstens so viele Schritte durch die Gespräche am Anfang (Einleitung eines neuen Spiels). */
+const GESPRAECH_SCHRITTE = 200;
+/** Pause zwischen zwei Schritten (Zeile oder Übergang). */
+const SCHRITT_MS = 300;
+
+/**
+ * Öffnet das Spielmenü. Im Gespräch ist der Menüknopf weg (Wunsch des Autors, 9.12.2026), ein
+ * neues Spiel beginnt aber mit der Einleitung, die erst kurz nach der Welt aufgeht: Solange ein
+ * Gespräch offen ist, geht es weiter (erste Wahl, sonst „Weiter“); sonst ein Klick auf ☰, bis das
+ * Menü offen ist.
+ */
+async function oeffneSpielmenue(seite: Page): Promise<void> {
+  const dialog = seite.locator(".abenteuer-dialog:not(.abenteuer-sprechblase)");
+  const wahlen = seite.locator(".abenteuer-dialog-wahlen button");
+  const weiter = seite.locator(".abenteuer-dialog-weiter");
+  const menueknopf = seite.getByTestId("abenteuer-menueknopf");
+  for (let i = 0; i < GESPRAECH_SCHRITTE; i += 1) {
+    if (await seite.getByTestId("abenteuer-zum-hauptmenue").isVisible()) return;
+    if (await wahlen.first().isVisible()) await wahlen.first().click();
+    else if ((await weiter.isVisible()) && (await weiter.isEnabled())) await weiter.click();
+    // Sichtbar heißt: kein Gespräch; der Klick ohne Warten, falls gerade eines aufgeht.
+    else if (!(await dialog.isVisible()) && (await menueknopf.isVisible()))
+      await menueknopf.dispatchEvent("click");
+    await seite.waitForTimeout(SCHRITT_MS);
+  }
+}
+
 /** Über das Spielmenü ins Hauptmenü. */
 async function insHauptmenue(seite: Page): Promise<void> {
-  await seite.getByTestId("abenteuer-menueknopf").click();
+  await oeffneSpielmenue(seite);
   await seite.getByTestId("abenteuer-zum-hauptmenue").click();
   await expect(seite.getByTestId("abenteuer-hauptmenue")).toBeVisible();
 }

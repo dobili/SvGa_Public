@@ -1,5 +1,5 @@
 /** Tests für tonangaben.ts: Tabellen einmaliger Stücke und Anhebung leiser Geräusche. */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   anhebungAus,
   einmaligAus,
@@ -59,5 +59,16 @@ describe("Tonangaben", () => {
     } finally {
       console.warn = warnung;
     }
+  });
+});
+
+describe("ladeTonangaben bei abgebrochenem Laden (Affentest Deckwahl, 9.12.2026)", () => {
+  it("bleibt leer statt eine Ausnahme zu werfen", async () => {
+    const warnung = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const abbruch: Bytesladen = () => Promise.reject(new TypeError("Load failed"));
+    const angaben = await ladeTonangaben(abbruch);
+    expect(angaben.einmalig.size).toBe(0);
+    expect(warnung).toHaveBeenCalled();
+    warnung.mockRestore();
   });
 });

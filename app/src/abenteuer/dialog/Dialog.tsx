@@ -35,6 +35,7 @@ import { erscheinungDesPortraets } from "../regeln/geist";
 import { gefluestert, istGedanke, istGegenueber } from "../regeln/begleiter";
 import { useDialogfokus } from "./useDialogfokus";
 import { useGeistsprecher } from "./useGeistsprecher";
+import { schutzdauer, useSchrittschutz } from "./schrittschutz";
 import { useWahlschutz } from "./wahlschutz";
 import { Geschichte, type Dialogschritt, type Dialogvariablen, type Wirkungen } from "./geschichte";
 
@@ -111,6 +112,7 @@ export function Dialog({
   const [schritt, setzeSchritt] = useState<Dialogschritt>(() =>
     letzteZeile ? mitWahlen(geschichte, letzteZeile) : geschichte.weiter(),
   );
+  const [erster] = useState(schritt);
   // Pause (#pause, #pause:3): „Weiter“ ist so lange gesperrt. Gesetzt wird sie mit der Zeile (in
   // weiter), aufgehoben von der Uhr; jede neue Zeile startet sie neu.
   const dauerVon = (s: Dialogschritt) => (s.art === "zeile" ? pausendauer(s.zeile.tags) : 0);
@@ -191,6 +193,12 @@ export function Dialog({
   }, [schritt]);
   // Neue Wahlen kurz gesperrt: Ein Doppeltipp auf „Weiter“ wählt sonst ungelesen (wahlschutz.ts).
   const geschuetzt = useWahlschutz(schritt, schritt.art === "wahl", wartet);
+  // Jede neue Zeile ebenso, die erste eines Gesprächs etwas länger (schrittschutz.ts).
+  const zeileGeschuetzt = useSchrittschutz(
+    schritt,
+    schutzdauer(schritt, schritt === erster),
+    wartet,
+  );
   // Fokus auf „Weiter“ oder die erste Wahl, je Schritt und nach einer Pause (Tastatur, Bildschirmleser).
   useDialogfokus(fenster, schritt, letzteZeile, wartet || geschuetzt);
 
@@ -207,7 +215,7 @@ export function Dialog({
   const szene = zeile ? szenenbildpfad(zeile.tags) : null;
   // Ein Brettbeispiel zur Zeile (#brett:kennung), wenn die Figur ein Konzept zeigt.
   const brett = zeile ? brettmarke(zeile.tags) : null;
-  const textWeiter = schritt.art !== "wahl" && !wartet;
+  const textWeiter = schritt.art !== "wahl" && !wartet && !zeileGeschuetzt;
   return (
     <>
       <Szenenbild pfad={szene} />
@@ -284,7 +292,8 @@ export function Dialog({
             className="abenteuer-dialog-weiter"
             disabled={wartet && !fahrt.laeuft}
             data-pause={wartet ? "ja" : undefined}
-            onClick={fahrt.laeuft ? undefined : weiter}
+            aria-disabled={zeileGeschuetzt ? true : undefined}
+            onClick={fahrt.laeuft || zeileGeschuetzt ? undefined : weiter}
           >
             {tSpiel("dialog.weiter")}
           </button>

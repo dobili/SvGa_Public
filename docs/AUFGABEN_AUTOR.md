@@ -1299,3 +1299,30 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
          (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
       Nachtrag 9.12.2026: 8. Victoria (Rivalin, nicht die Pullover-Fassung): „Sitting on an invisible
          chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.
+
+- [ ] N3430. **Im Gespräch keine Knöpfe über dem Fenster (Schach-Abenteuer, hoch und quer):**
+      Sprich eine Figur an. Solange das Gesprächsfenster offen ist, sind Menü ☰, die Reihe oben
+      links (Tagebuch, Übungspartie, Reisen, Rad, Sonnenstand) und die Münzen weg und lassen sich
+      nicht antippen; Steuerkreuz und Aktionsknopf ebenso. Zu bedienen sind nur „Weiter“ und die
+      Antworten. Nach dem Gespräch ist alles wieder da. Einmal hoch, einmal quer.
+      **Antwort:** „N3430 ok“ oder „N3430: Notiz“.
+- [ ] N3431. **Sitzen am Schulstuhl: höher auf der Fläche, Lehne über dem Rücken (Schach-Abenteuer,
+      Kantine Ironwood, Turnhalle Port Delacroix, Pavillon Riverton, Bibliothek Cedar Creek):**
+      Wer zum Betrachter auf einem grünen Schulstuhl sitzt, sitzt jetzt mit dem Gesäß auf der
+      Sitzfläche (Knie an der Vorderkante der Fläche, nicht mehr an den Stuhlbeinen). Wer mit dem
+      Rücken zu dir sitzt, hat die Lehne vor dem Rücken; im Schlitz zwischen den Streben sieht
+      man den Rücken. Schau abends in die Kantine in Ironwood.
+      **Antwort:** „N3431 ok“ oder „N3431: Notiz“.
+- [ ] N3432. **Bahnsteig, „Was droht?“, Doppeltipp (Schach-Abenteuer):** (1) Geh in Ironwood
+      auf dem Bahnsteig bis an die Schienen: Du stehst über dem Gleis, nicht mehr darunter (auch
+      Juno). (2) „Was droht?“ in einer Partie: Es gibt immer einen Pfeil, rot mit „Der Gegner will …
+      spielen“ bei Schlag oder Schach, blau mit „Wäre der Gegner am Zug, spielte er …“ bei einem
+      ruhigen Zug. (3) Tippe in einem Gespräch zweimal schnell auf „Weiter“ oder den Aktionsknopf:
+      Keine Zeile wird übersprungen, Zeilen mit Brett oder Bild bleiben etwas länger stehen.
+      **Antwort:** „N3432 ok“ oder „N3432: Notiz“.
+- [ ] N3433. **Ambrose geht, Sitzende bleiben sitzen (Schach-Abenteuer):** (1) Auf dem Dachboden
+      in der Lektion („Ambrose geht am Fenster auf und ab“) und in Ghost Town („Er stellt sich
+      neben dich“) geht Ambrose wirklich, auch in Erzählzeilen. (2) In der Hütte in Summit City
+      setzt sich Mama vor dem Clubkampf in den Sessel; nach der Partie sitzt sie noch dort. Nach
+      der Fernpartie im Saloon ist Victor noch zu sehen.
+      **Antwort:** „N3433 ok“ oder „N3433: Notiz“.

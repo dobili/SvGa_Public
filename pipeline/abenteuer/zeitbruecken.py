@@ -1,0 +1,131 @@
+"""Prüfung der Zeitbrücken: Ereignisse nach etwa einer Minute freiem Spiel.
+
+Warum: Auftrag des Hauptchats und von S1 (9.12.2026, docs/spiel/auftraege/zeitbruecken_09-12.md).
+Wo die Geschichte Tage braucht, erzählt eine Bildfolge die Zeit; das Ereignis (Big Joes Anruf, Mama
+am Bahnhof) startet die App erst nach freier Spielzeit (app/src/abenteuer/regeln/zeitbruecken.ts).
+Die Einträge in ``inhalte/abenteuer/zeitbruecken.json`` und ihre Dialoge schreiben verschiedene
+Hände; diese Prüfung hält sie zusammen.
+
+Ein Eintrag: ``{"kennung": "joeRuftAn", "wenn": "studientageGesehen und nicht joeAngerufen",
+"dialog": "ironwood-aussen.joe_ruft_an", "sekunden": 60, "klang": "pfiff" | null,
+"karte": "<optional>"}``; die Datei ist ``{"beschreibung": …, "eintraege": [...]}``.
+
+Befunde:
+1. Form: Kennung (einmalig), ``wenn`` in der Sprache der Bedingungen (bedingung.py), Dialog
+   „datei.knoten“, Sekunden über 0, Klang Text oder null, Karte Text.
+2. Der Dialog existiert: ``dialoge/de/<datei>.ink`` hat den Knoten ``=== knoten ===``.
+3. Der Dialog beendet die Brücke: ``wenn`` nennt eine Variable mit „nicht X“, und die Ink-Datei
+   setzt X (``~ X = true`` oder eine Zahl). Sonst käme das Ereignis jede Minute wieder.
+4. Die Karte (falls angegeben) steht in orte.json.
+5. Der Klang (falls angegeben und das private Paket da ist, SVGA_PRIVAT) liegt in spiel/klang.
+
+Aufruf: ``python -m pipeline.abenteuer.zeitbruecken`` (druckt die Befunde, letzte Zeile „N
+Befunde“; Rückgabe 1 bei Befunden). Dauertest: pipeline/tests/test_abenteuer_zeitbruecken.py.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+from pipeline.abenteuer.bedingung import variablen
+
+WURZEL = Path(__file__).resolve().parents[2]
+INHALTE = WURZEL / "inhalte" / "abenteuer"
+DATEI = INHALTE / "zeitbruecken.json"
+DIALOGE = INHALTE / "dialoge" / "de"
+
+
+def lade(pfad: Path = DATEI) -> list[dict]:
+    """Die Einträge der Datei; ohne Datei eine leere Liste."""
+    if not pfad.exists():
+        return []
+    return list(json.loads(pfad.read_text(encoding="utf-8")).get("eintraege", []))
+
+
+def kartenkennungen() -> set[str]:
+    """Alle Karten aus orte.json (``orte[].karten[].kennung``)."""
+    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
+    return {k["kennung"] for o in orte for k in o.get("karten", [])}
+
+
+def beendende(wenn: str) -> list[str]:
+    """Variablen, die ``wenn`` mit „nicht X“ verneint. Beispiel: „a und nicht b“ → ["b"]."""
+    return re.findall(r"\bnicht\s+([A-Za-z_]\w*)", wenn)
+
+
+def _form(e: dict) -> list[str]:
+    """Befunde zur Form eines Eintrags (Punkt 1)."""
+    befunde = []
+    if not isinstance(e.get("wenn"), str) or not e["wenn"].strip():
+        befunde.append("ohne Bedingung „wenn“")
+    else:
+        try:
+            variablen(e["wenn"])
+        except ValueError as fehler:
+            befunde.append(f"Bedingung unlesbar: {fehler}")
+    if not isinstance(e.get("dialog"), str) or "." not in e["dialog"]:
+        befunde.append("Dialog nicht in der Form „datei.knoten“")
+    if not isinstance(e.get("sekunden"), (int, float)) or e["sekunden"] <= 0:
+        befunde.append("Sekunden fehlen oder sind nicht über 0")
+    if e.get("klang") is not None and not isinstance(e["klang"], str):
+        befunde.append("Klang ist weder Text noch null")
+    return befunde
+
+
+def _klang_da(klang: str, privat: str | None) -> bool:
+    """Liegt der Klang im privaten Paket (spiel/klang, auch in Unterordnern)? Ohne Paket: ja."""
+    if not privat:
+        return True
+    ordner = Path(privat) / "spiel" / "klang"
+    return any(ordner.rglob(f"{klang}.m4a"))
+
+
+def _dialog(e: dict) -> list[str]:
+    """Befunde zu Dialog und Ende (Punkte 2 und 3)."""
+    datei, _, knoten = e["dialog"].partition(".")
+    ink = DIALOGE / f"{datei}.ink"
+    if not ink.exists():
+        return [f"Dialogdatei {datei}.ink fehlt"]
+    text = ink.read_text(encoding="utf-8")
+    if not re.search(rf"^==+\s*{re.escape(knoten)}\s*(=+)?\s*$", text, re.M):
+        return [f"Knoten {knoten} fehlt in {datei}.ink"]
+    gesetzt = [v for v in beendende(e["wenn"]) if re.search(rf"~\s*{v}\s*=\s*(true|\d)", text)]
+    return [] if gesetzt else [f"{datei}.ink setzt keine Variable, die „{e['wenn']}“ beendet"]
+
+
+def pruefe(eintraege: list[dict] | None = None, privat: str | None = None) -> list[str]:
+    """Alle Befunde, je Zeile „kennung: Befund“. Ohne Eingaben die Datei des Repositorys."""
+    eintraege = lade() if eintraege is None else eintraege
+    privat = os.environ.get("SVGA_PRIVAT") if privat is None else privat
+    karten, befunde, gesehen = kartenkennungen(), [], set()
+    for e in eintraege:
+        kennung = e.get("kennung") or "?"
+        eigene = _form(e)
+        if kennung in gesehen:
+            eigene.append("Kennung doppelt")
+        gesehen.add(kennung)
+        if not eigene:
+            eigene += _dialog(e)
+        if e.get("karte") is not None and e["karte"] not in karten:
+            eigene.append(f"Karte {e['karte']} steht nicht in orte.json")
+        if isinstance(e.get("klang"), str) and not _klang_da(e["klang"], privat):
+            eigene.append(f"Klang {e['klang']} fehlt in spiel/klang")
+        befunde += [f"{kennung}: {b}" for b in eigene]
+    return befunde
+
+
+def main() -> int:
+    """Befehlszeile; Aufruf und Zweck im Dateikopf."""
+    befunde = pruefe()
+    for b in befunde:
+        print(f"Befund   {b}")
+    print(f"{len(befunde)} Befunde")
+    return 1 if befunde else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

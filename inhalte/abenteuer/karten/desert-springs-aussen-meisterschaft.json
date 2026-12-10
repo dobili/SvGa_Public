@@ -8501,7 +8501,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8524,7 +8524,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8547,7 +8547,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8570,7 +8570,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8593,7 +8593,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8616,7 +8616,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8639,7 +8639,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8662,7 +8662,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8685,7 +8685,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8708,7 +8708,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8731,7 +8731,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8754,7 +8754,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8777,7 +8777,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8800,7 +8800,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8823,7 +8823,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8846,7 +8846,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8869,7 +8869,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8892,7 +8892,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8915,7 +8915,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8938,7 +8938,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8961,7 +8961,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -8984,7 +8984,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9007,7 +9007,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9030,7 +9030,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9053,7 +9053,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9076,7 +9076,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9099,7 +9099,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9122,7 +9122,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9145,7 +9145,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9168,7 +9168,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9191,7 +9191,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9214,7 +9214,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9237,7 +9237,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9260,7 +9260,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9283,7 +9283,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9306,7 +9306,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9329,7 +9329,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9352,7 +9352,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9375,7 +9375,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9398,7 +9398,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9421,7 +9421,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9444,7 +9444,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9467,7 +9467,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9490,7 +9490,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9513,7 +9513,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9536,7 +9536,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9559,7 +9559,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9582,7 +9582,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9605,7 +9605,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9628,7 +9628,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9651,7 +9651,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9674,7 +9674,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9697,7 +9697,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9720,7 +9720,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9743,7 +9743,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9766,7 +9766,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9789,7 +9789,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9812,7 +9812,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9835,7 +9835,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9858,7 +9858,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9881,7 +9881,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9904,7 +9904,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 1
       },
       {
        "name": "kollision",
@@ -9927,7 +9927,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 1
       },
       {
        "name": "kollision",

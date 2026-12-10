@@ -9985,3 +9985,44 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
 - **Stuhlblick (Nr. 7):** Neues Werkzeug stuhlblick.py misst die Lehne am Bild
   (katalog_korrekturen/lehnen.json) und vergleicht mit dem Katalogblick. Einziger Fehler:
   `wzStuhlRechts` zeigte im Bild (generic_125) nach links; jetzt Kitchen 282, nach rechts.
+
+- **Im Gespräch keine Knöpfe (Wunsch des Autors, 9.12.2026):** Solange ein Dialogfenster offen ist
+  (keine Sprechblase), sind Menüknopf, die Reihe oben links mit Tagebuch, Übungspartie, Reisen,
+  Rad und Sonnenstand sowie die Münzen unsichtbar und nicht antippbar (bedienung.css), hoch und
+  quer; Steuerkreuz und Aktionsknopf erscheinen im Dialog ohnehin nicht. Löst die Regel vom
+  30.11.2026 ab, nach der Menü und Tagebuch im Gespräch oben links blieben. Dauertest
+  abenteuer-leistenknoepfe (kein antippbarer Knopf außerhalb des Dialogs).
+- **Schulstuhl: Sitzhöhe und Lehne (Befund des Autors mit Foto, 9.12.2026):** Sitzkante des
+  Schulstuhls von vorn (LimeZu Classroom 1: ca7/cc4/pd6/rv5StuhlVorn) 0,82 → 0,70; 0,82 lag am
+  Bild auf den Stuhlbeinen, 0,70 ist die Vorderkante der Sitzfläche (sitzkante.ts unverändert).
+  Neue Katalogangabe `vordergrund.luecken` (Rechtecke im Rahmen, vordergrund.ts): Die Lehne liegt
+  in Stücken über dem Rücken, Lücken zwischen den Streben bleiben offen; Schulstuhl von hinten
+  (Classroom 2) ab 0,31 mit Lücke [4, 17, 8, 1]. Eine breitere Sperre des Stuhls (ab der
+  Sitzfläche), damit niemand hinter ihm bis in die Sitzfläche läuft, brach sechs Dauertests
+  (Feinmaske innerhalb der alten, Erreichbarkeit von Odile und Tomás, Gehwege, Tagesabläufe)
+  und bleibt offen.
+- **Zeitbrücken (Auftrag Hauptchat und S1, 9.12.2026):** Ereignisse nach einer erzählten Zeitspanne
+  kommen erst nach freier Spielzeit. Daten in `inhalte/abenteuer/zeitbruecken.json` (kennung, wenn,
+  dialog, sekunden, klang optional, karte optional). Die App (regeln/zeitbruecken.ts,
+  oberwelt/useZeitbruecken.ts) zählt nur freie Spielzeit wie bei den Blickpunkten (kein Fenster,
+  keine Meldung, kein Warten, kein Eingangsdialog), spielt den Klang und öffnet 1,5 Sekunden später
+  den Dialog an der Stelle des Helden; nach dem Neuladen zählt sie neu (kein Speicherformat). Der
+  Dialog setzt seine Variable selbst; Dauertest pipeline/abenteuer/zeitbruecken.py. Die Einträge
+  liefern S1 und S2 mit ihren Dialogen.
+- **Gleise liegen am Boden (Befund des Autors, 9.12.2026, Bahnsteig Ironwood):** Alle Gleise und
+  Gleisbögen (Art „gleis“, ohne Prellböcke) haben `ebene: "boden"`, Karten neu gebaut; Gleise mit
+  `vorn` auf Brücken (Felsbogen) bleiben darüber. Neue Befundart „flach“ in der Z-Prüfung
+  (pipeline/abenteuer/flachtiefe.py). Offen: Das Gleisbild (16 × 32) reicht ein Feld höher als
+  seine Sperre; man kann auf die obere Schiene laufen.
+- **„Was droht?“ zeigt immer den Zug (Befund des Autors, 9.12.2026, Partie gegen Marco):** roter
+  Pfeil bei Schlag, Schach oder Matt, blauer Pfeil und ruhiger Satz sonst (kartenwirkungen.ts).
+- **Schutzzeit jeder Gesprächszeile (Durchläufe Akt 4 und eilig, 9.12.2026):** 250 ms, mit Brett
+  oder Bild 600 ms, die erste Zeile eines Gesprächs 300 ms (dialog/schrittschutz.ts). Jede
+  Dialogzeile wartet mit allen Anweisungen auf die Szene der neuen Karte, höchstens 8 Sekunden
+  (useBuehne.ts, szenebereit.ts).
+- **Geist in Erzählzeilen, Lagen über eine Partie (Durchläufe 9.12.2026, S5 Punkte 4 und 5):**
+  `#gehe:ambrose>…` lässt Ambrose auch in einer Erzählzeile erscheinen (regeln/begleiter.ts,
+  geistDerZeile), der Geist erscheint vor den Wegen, `#erinnerung:aus` gilt auch auf
+  Erinnerungskarten. Figuren, die ein Gespräch mit `#stelle`/`#gehe` versetzt, behalten Feld und
+  Haltung über einen Neuaufbau der Karte (Partie), bis der Held die Karte verlässt; nur im
+  Speicher, nach dem Neuladen gilt die Szene (oberwelt/figurlagen.ts, figurlagenschicht.ts).

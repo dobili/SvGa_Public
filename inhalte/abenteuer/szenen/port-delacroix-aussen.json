@@ -82,13 +82,13 @@
       "ebene": 16
     },
     {
-      "moebel": "rq12Hinweisschild",
+      "moebel": "pd6ZettelBauzaun",
       "feld": [44, 40],
-      "versatz": [4, 8],
+      "versatz": [2, 6],
       "vorn": true,
       "ebene": 16,
       "wenn": "simultanGedankt und nadelDesertSprings < 1",
-      "hinweis": "Zettel von Miss Odile (Befund 14, 10.12.2026); Bildwunsch an S3: handgeschriebener Zettel"
+      "hinweis": "Zettel von Miss Odile am Bauzaun (Befund 14, 10.12.2026), von S3 gezeichnet"
     },
     {
       "moebel": "pd9BordQ2",

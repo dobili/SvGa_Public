@@ -10,6 +10,7 @@
  * Stärke aus Profil, Zustand (abgelenkt, überheblich) und Abenteuerwertung A, Farbe nach der
  * Begegnung.
  */
+import { ausgleichsfarbe } from "../regeln/farbausgleich";
 import type { Stufennummer } from "../../engine/stufen";
 import { farbeAus } from "../anbindung/partiestart";
 import { startFen960, zufallsnummer960 } from "../../schach/chess960";
@@ -169,7 +170,11 @@ export function auftragFuer(
     profil,
     zustand,
     staerke,
-    farbe: farbeAus(b.farbe, Math.random),
+    // „zufall“ gleicht die Farben aus (regeln/farbausgleich.ts, Befund des Autors 10.12.2026).
+    farbe:
+      b.farbe === "zufall"
+        ? ausgleichsfarbe(stand.farbbilanz ?? 0, Math.random)
+        : farbeAus(b.farbe, Math.random),
     format: frei ? { art: "partie" as const } : b.format,
     startstellung,
     deck: { karten: [] },

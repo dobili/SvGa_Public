@@ -52,9 +52,12 @@ S4); Fragen an den Hauptchat (session_016FuzDrkBYXaBu8bDMDppH2).
   Wert der App. Entsprechend Rae und Kip.
 - Zeitvorgabe und 3 + 2 sind eigene Begegnungen, keine Variablen: `~ beginnePartie("bully.zaneVorgabe")`
   oder `~ beginnePartie("bully.zaneLangsam")`.
-- Belohnung: Der erste Sieg je Bully bringt 40 Münzen, als Wirkung im Schritt der Nebenquest
-  `bullies.clique` (quests.json, S1, 10.12.2026); die Partie selbst bringt keine. „Kühler Kopf“ für die Clique gibt Ink: `{bullyCliqueBesiegt and not hatKarteKuehlerKopf:
-~ gibKarte("kuehlerKopf")}`. Hat der Held die Karte schon, schreibt die App beim abschließenden
+- Belohnung (entschieden 10.12.2026, eine Stelle): Der erste Sieg je Bully bringt 40 Münzen, die
+  die App beim Ergebnis gutschreibt (regeln/muenzen.ts, aus dem Protokoll, gleich über welche
+  Fassung der Begegnung; Revanchen nichts). Die Nebenquest `bullies.clique` gibt keine Münzen.
+  Test: pipeline/tests/test_abenteuer_bullymuenzen.py (jeder Bully genau einmal 40).
+  „Kühler Kopf“ für die Clique gibt Ink: `{bullyCliqueBesiegt and not hatKarteKuehlerKopf:
+  ~ gibKarte("kuehlerKopf")}`. Hat der Held die Karte schon, schreibt die App beim abschließenden
   Sieg 100 Münzen gut (regeln/bullies.ts); Ink sagt dazu nur etwas.
 - Partie starten aus Ink wie üblich: `~ beginnePartie("bully.zane")`.
 - Ergebnis nach der Partie: wie bei anderen Begegnungen (Rückmeldung nach dem Ergebnis,

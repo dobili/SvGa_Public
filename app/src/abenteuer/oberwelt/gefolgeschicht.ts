@@ -50,6 +50,7 @@ import { punktAuf, type Begehbar } from "./standlage";
 import { vorlaufziel } from "./vorlauf";
 import { GEHALTEN } from "./begleiterweg";
 import { gehtGerade, reservierteFelder, vorlaufVon } from "./wegregister";
+import { ruhefelder } from "./ruhefelder";
 import { erzeugeRadanimationen, zeigeBegleiterRad } from "./radbild";
 import type { Radbilder } from "./radbogen";
 
@@ -282,8 +283,9 @@ function folgefelder(
   blick: Blick,
   ruhig: boolean,
   faehrt: boolean,
+  meiden: ReadonlySet<string> = new Set(),
 ): Kachelfeld[] {
-  const belegt = besetzteFelder(z);
+  const belegt = new Set([...besetzteFelder(z), ...meiden]);
   const stand = standVon(z);
   const held = fusskachel(z.held, z.kachel);
   const besetzt = (x: number, y: number) => belegt.has(`${x},${y}`);
@@ -322,8 +324,11 @@ export function richteGefolgeEin(
     /** Radbögen der Begleiter und ob der Held gerade fährt (heldbild.ts, radbild.ts). */
     readonly rad?: Radbilder;
     readonly faehrt?: () => boolean;
+    /** Möbel der Karte: Auf Sitzmöbeln und Feuerstellen bleibt kein Begleiter stehen (ruhefelder.ts). */
+    readonly moebel?: readonly Parameters<typeof ruhefelder>[0][number][];
   },
 ): void {
+  const meiden = ruhefelder(daten.moebel ?? [], z?.kachel ?? 1);
   const namen = daten.begleiter ?? [];
   const start = daten.begleiterStart ?? {};
   if (!z) return;
@@ -346,7 +351,7 @@ export function richteGefolgeEin(
     if (heldBewegtSich(z.held)) stillSeit = zeit;
     const ruhig = zeit - stillSeit > RUHE_MS;
     const faehrt = daten.faehrt?.() ?? false; // auf dem Rad mehr Abstand (gefolge.ts, spurplatz)
-    const felder = folgefelder(z, spur, glieder, blick(), ruhig, faehrt);
+    const felder = folgefelder(z, spur, glieder, blick(), ruhig, faehrt, meiden);
     const vorlauf = vorlaufVon(z.szene); // geführter Weg des Helden (vorlauf.ts)
     glieder.forEach((g, i) => {
       if (g.sprite.getData(GEHALTEN) === true) {

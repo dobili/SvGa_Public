@@ -4,13 +4,16 @@
  * regeln/partiemomente.ts): Der Moment kommt, wenn das Ereignis mit diesem Zug entsteht.
  *
  * Rolle im Gesamtbild: reine Regeln ohne React für regeln/partiemomente.ts.
- * Abhängigkeiten: chessops (Brett, Angriffe), schach/stellung.ts (Figurenwerte).
+ * Abhängigkeiten: chessops (Brett, Angriffe), schach/gabeln.ts (Gabelziel, Kapitel 7),
+ * schach/angriffskarte.ts, schach/stellung.ts.
  */
 import { attacks } from "chessops/attacks";
 import type { Board } from "chessops/board";
 import type { Color, Square } from "chessops/types";
 import { squareFile, squareRank } from "chessops/util";
-import { FIGURENWERT, gegner } from "../../schach/stellung";
+import { Angriffskarte } from "../../schach/angriffskarte";
+import { istGabelziel } from "../../schach/gabeln";
+import { gegner } from "../../schach/stellung";
 
 /** Abstand der Könige in Opposition: genau ein Feld dazwischen. */
 const OPPOSITIONSABSTAND = 2;
@@ -34,35 +37,23 @@ export function inOpposition(brett: Board): boolean {
   return gerade || schraeg;
 }
 
-/** Wird das Feld von einer Figur der Farbe angegriffen (gedeckt)? */
-function gedeckt(brett: Board, feld: Square, farbe: Color): boolean {
-  for (const von of brett[farbe]) {
-    const figur = brett.get(von);
-    if (figur && attacks(figur, von, brett.occupied).has(feld)) return true;
-  }
-  return false;
-}
-
 /**
  * Greift die Figur auf `feld` mindestens zwei gegnerische Figuren an, die sich lohnen? Regel:
- * Kapitel 1 und Glossar, Gabel: ein Doppelangriff einer einzelnen Figur auf zwei gegnerische
- * Figuren. Ziel zählt, wenn es der König ist, mehr wert ist als der Angreifer oder ungedeckt ist;
- * Bauern zählen nicht als Ziel (sonst wäre jeder Turm auf einer Bauernreihe eine Gabel).
+ * Kapitel 7, Gabelziel (schach/gabeln.ts istGabelziel, das Werkzeug des Buches): Ziel zählt, wenn
+ * es der König ist, mehr wert ist als der Angreifer oder ungedeckt ist. Seit der Durchsicht der
+ * Doppelstrukturen (10.12.2026, Absprache mit dem Spielchat) gilt diese eine Regel; vorher stand
+ * hier eine eigene Fassung. Abweichung des Spiels, ausdrücklich: Bauern zählen nicht als Ziel
+ * (sonst wäre jeder Turm auf einer Bauernreihe eine Gabel und der Tisch kommentierte sie).
  * Beispiel: Springer c7 gegen König e8 und Turm a8 → ja.
  */
 export function istGabel(brett: Board, feld: Square): boolean {
   const figur = brett.get(feld);
   if (!figur) return false;
-  const andere = gegner(figur.color);
+  const karte = new Angriffskarte(brett);
   let ziele = 0;
-  for (const ziel of attacks(figur, feld, brett.occupied).intersect(brett[andere])) {
-    const opfer = brett.get(ziel);
-    if (!opfer || opfer.role === "pawn") continue;
-    const lohnt =
-      opfer.role === "king" ||
-      FIGURENWERT[opfer.role] > FIGURENWERT[figur.role] ||
-      !gedeckt(brett, ziel, andere);
-    if (lohnt) ziele += 1;
+  for (const ziel of attacks(figur, feld, brett.occupied).intersect(brett[gegner(figur.color)])) {
+    if (brett.get(ziel)?.role === "pawn") continue;
+    if (istGabelziel(karte, ziel, figur)) ziele += 1;
   }
   return ziele >= GABELZIELE;
 }

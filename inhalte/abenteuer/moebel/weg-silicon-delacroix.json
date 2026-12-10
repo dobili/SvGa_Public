@@ -756,6 +756,8 @@
     },
     "fzDeckhausGemini": {
       "quelle": "spiel/eigene/faehre_deckhaus_gemini.png",
+      "quelle_fein": "spiel/eigene/faehre_deckhaus_gemini_fein.png",
+      "fein": 2,
       "breite": 112,
       "hoehe": 112,
       "kollision": true,
@@ -800,6 +802,8 @@
     },
     "fzRettungsboot": {
       "quelle": "spiel/eigene/rettungsboot.png",
+      "quelle_fein": "spiel/eigene/rettungsboot_fein.png",
+      "fein": 2,
       "lauf": "waagrecht",
       "breite": 48,
       "hoehe": 32,
@@ -923,6 +927,8 @@
     },
     "sd12Kombuese": {
       "quelle": "spiel/eigene/faehre_kombuese.png",
+      "quelle_fein": "spiel/eigene/faehre_kombuese_fein.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -946,6 +952,8 @@
     },
     "sd12Steuerstand": {
       "quelle": "spiel/eigene/faehre_steuerstand.png",
+      "quelle_fein": "spiel/eigene/faehre_steuerstand_fein.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 40,
       "kollision": true,
@@ -973,6 +981,8 @@
     },
     "sd12Kajuete": {
       "quelle": "spiel/eigene/faehre_kajuete.png",
+      "quelle_fein": "spiel/eigene/faehre_kajuete_fein.png",
+      "fein": 2,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -1066,6 +1076,8 @@
     },
     "fzDeckbank": {
       "quelle": "spiel/eigene/faehre_deckbank.png",
+      "quelle_fein": "spiel/eigene/faehre_deckbank_fein.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -1090,6 +1102,8 @@
     },
     "fzDeckbankLaengs": {
       "quelle": "spiel/eigene/faehre_deckbank_laengs.png",
+      "quelle_fein": "spiel/eigene/faehre_deckbank_laengs_fein.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1117,6 +1131,8 @@
     },
     "fzDeckbankLaengsR": {
       "quelle": "spiel/eigene/faehre_deckbank_laengs_r.png",
+      "quelle_fein": "spiel/eigene/faehre_deckbank_laengs_r_fein.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1144,6 +1160,8 @@
     },
     "fzRettungsinsel": {
       "quelle": "spiel/eigene/faehre_rettungsinsel.png",
+      "quelle_fein": "spiel/eigene/faehre_rettungsinsel_fein.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 24,
       "kollision": true,
@@ -1167,6 +1185,8 @@
     },
     "fzRettungsinselR": {
       "quelle": "spiel/eigene/faehre_rettungsinsel_r.png",
+      "quelle_fein": "spiel/eigene/faehre_rettungsinsel_r_fein.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 24,
       "kollision": true,
@@ -1190,6 +1210,8 @@
     },
     "fzPilzluefter": {
       "quelle": "spiel/eigene/faehre_pilzluefter.png",
+      "quelle_fein": "spiel/eigene/faehre_pilzluefter_fein.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 24,
       "kollision": true,
@@ -1213,6 +1235,8 @@
     },
     "fzWestenkiste": {
       "quelle": "spiel/eigene/faehre_westenkiste.png",
+      "quelle_fein": "spiel/eigene/faehre_westenkiste_fein.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 24,
       "kollision": true,
@@ -1220,7 +1244,7 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "blick": "unten",
-      "beschreibung": "Orange Decksbox für Rettungswesten mit Aufschrift LIFE JACKETS (Schrift 3 × 5 von Hand gesetzt, flach) (Gemini 10.12.2026, werkzeuge/gemini_faehre_1012.py, Bildwünsche S2 zum Deck der Gulf Star)",
+      "beschreibung": "Orange Decksbox für Rettungswesten, ohne Aufschrift (Wunsch des Autors 10.12.2026) (Gemini 10.12.2026, werkzeuge/gemini_faehre_1012.py, Bildwünsche S2 zum Deck der Gulf Star)",
       "maske_fein": [
         "............",
         "............",
@@ -1236,6 +1260,8 @@
     },
     "fzFeuerloescher": {
       "quelle": "spiel/eigene/faehre_feuerloescher.png",
+      "quelle_fein": "spiel/eigene/faehre_feuerloescher_fein.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -1248,6 +1274,8 @@
     },
     "fzKlampe": {
       "quelle": "spiel/eigene/faehre_klampe.png",
+      "quelle_fein": "spiel/eigene/faehre_klampe_fein.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -1267,6 +1295,8 @@
     },
     "fzRauchverbot": {
       "quelle": "spiel/eigene/faehre_rauchverbot.png",
+      "quelle_fein": "spiel/eigene/faehre_rauchverbot_fein.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -1290,6 +1320,8 @@
     },
     "fzDecktisch": {
       "quelle": "spiel/eigene/faehre_decktisch.png",
+      "quelle_fein": "spiel/eigene/faehre_decktisch_fein.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,

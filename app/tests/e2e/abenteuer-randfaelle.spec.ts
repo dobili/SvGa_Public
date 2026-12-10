@@ -26,6 +26,10 @@ test.describe.configure({ mode: "parallel" });
 
 /** So lange darf der Gegner für einen Zug rechnen (ms). */
 const ENGINE_FRIST = 30_000;
+/** Frist für den Weg durch die ganze Einleitung eines neuen Spiels bis in die freie Welt. */
+const EINLEITUNG_FRIST_MS = 180_000;
+/** Ganzer Test ohne IndexedDB: Laden, Paket, Einleitung (Frist oben) und Spielraum. */
+const OHNE_SPEICHER_TEST_MS = 300_000;
 
 /** Mit dem Reisebrett eine Übungspartie ohne Karten beginnen (Uhr nach Wahl). */
 async function starteUebungspartie(seite: Page, zeit?: "blitz"): Promise<void> {
@@ -418,6 +422,9 @@ test("Speicher voll: Meldung statt Absturz, das Spiel läuft weiter", async ({ p
 });
 
 test("Ohne IndexedDB: Meldung, das Spiel startet trotzdem", async ({ page }) => {
+  // Ein neues Spiel beginnt mit der ganzen Einleitung; auf einem überlasteten Läufer reichten
+  // 90 s zum Durchklicken nicht (CI 10.12.2026, der Affe war noch mitten im Gespräch).
+  test.setTimeout(OHNE_SPEICHER_TEST_MS);
   const funde = beobachte(page);
   await page.addInitScript(() => {
     Object.defineProperty(window, "indexedDB", {
@@ -433,7 +440,7 @@ test("Ohne IndexedDB: Meldung, das Spiel startet trotzdem", async ({ page }) => 
   await ladeAbenteuerpaket(page, start.getByTestId("abenteuer-laden"));
   await page.getByTestId("abenteuer-spielen").click({ timeout: 60000 });
   await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 40000 });
-  await findeAusweg(page);
+  await findeAusweg(page, EINLEITUNG_FRIST_MS);
   // Erwartet: Fehler beim Laden und Speichern; sonst nichts.
   expect(funde.filter((f) => !/Speicher|IndexedDB|indexedDB|gesperrt/.test(f))).toEqual([]);
 });

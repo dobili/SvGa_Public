@@ -48,6 +48,7 @@ import { BrettfreieZeile, TischblasenRahmen } from "./Tischblase";
 import { Tischgespraech } from "./Tischgespraech";
 import { Zeithinweis } from "./Zeithinweis";
 import { useBegegnung } from "./useBegegnung";
+import { usePartiemusik } from "../ton/usePartiemusik";
 import { useSchutzengel } from "./useSchutzengel";
 import { useStaerkewechsel } from "./useStaerkewechsel";
 import { useHintergrundauswertung } from "./useHintergrundauswertung";
@@ -200,6 +201,7 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   const eigene = partie.einstellung.eigeneFarbe;
   const gegner = gegnerName(partie);
   const begegnung = useBegegnung(partie.einstellung.abenteuer?.kennung ?? "");
+  usePartiemusik(partie, begegnung); // Kampfmusik (ton/usePartiemusik.ts, 10.12.2026)
   // Schutzengel (K4): Solange er wacht, prüft die Engine jeden Zug, bevor er gespielt wird.
   const engel = useSchutzengel(s, partie);
   // Spielstärke durch Dialog (staerkeNach in begegnungen.json), etwa „Atme“ gegen Mira.

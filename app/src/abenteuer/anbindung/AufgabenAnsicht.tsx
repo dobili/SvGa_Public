@@ -53,6 +53,7 @@ import { rundenBrettquelle, useAbenteuerBrettstil } from "../brett/useAbenteuerB
 import { useZurWelt } from "./zurWelt";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { tSpiel } from "../texte/texte";
+import { mitGesehen } from "../regeln/aufgabengedaechtnis";
 import { useAbenteuerstand } from "./dienste";
 import { buchraetselaufgaben, useBuchraetsel, werteBuchraetsel } from "./buchraetsel";
 import { ErinnerungsRunde } from "./ErinnerungsRunde";
@@ -67,6 +68,7 @@ import {
   rundenaufgaben,
   rundenstartAus,
   zufallDerRunde,
+  kennungDerAufgabe,
   type Rundenaufgabe,
 } from "./rundenaufgaben";
 import { testantworten } from "./testende";
@@ -250,6 +252,8 @@ export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
       ? stand.aufgabenzwischenstand
       : null,
   );
+  // Was schon dran war (regeln/aufgabengedaechtnis.ts), fest vom Öffnen der Runde an.
+  const [gesehen] = useState(() => stand?.aufgabenGesehen ?? {});
   const taktik = useDaten(ladeTaktik, "trainer-taktik");
   const zusaetze = useDaten(ladeZusatzaufgaben, "zusatzaufgaben");
   const fallen = useDaten(ladeFallen, "trainer-falle");
@@ -274,8 +278,9 @@ export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
         : {}),
     };
     const zufall = zufallDerRunde(auftrag.kennung);
-    return rundenaufgaben(auftrag, taktik.wert.aufgaben, zusaetze.wert, zufall, weitere);
-  }, [auftrag, taktik, zusaetze, fallen, strukturen, endspiele, buchraetsel]);
+    // Gedächtnis vom Beginn der Runde (gesehen): Erst am Ende kommt die Runde hinzu (R5).
+    return rundenaufgaben(auftrag, taktik.wert.aufgaben, zusaetze.wert, zufall, weitere, gesehen);
+  }, [auftrag, taktik, zusaetze, fallen, strukturen, endspiele, buchraetsel, gesehen]);
   const beiEnde = (ergebnisse: readonly Antwortergebnis[], sekunden: number) => {
     if (!auftrag) return;
     void aendere((d) => ({
@@ -284,6 +289,11 @@ export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
         ? {
             ...d.abenteuer,
             aufgabenzwischenstand: null,
+            aufgabenGesehen: mitGesehen(
+              d.abenteuer.aufgabenGesehen,
+              (aufgaben ?? []).map(kennungDerAufgabe),
+              Date.now(),
+            ),
             aufgabenergebnis: {
               kennung: auftrag.kennung,
               ergebnisse: Array.from(

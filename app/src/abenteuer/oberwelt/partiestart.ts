@@ -7,6 +7,7 @@
  * ausgelagert aus oberwelt/Oberwelt.tsx (Aufteilen, Schritt 3).
  * Abhängigkeiten: regeln/karten.ts, regeln/wertung.ts, regeln/zeitkarten.ts, oberwelt/auftraege.ts.
  */
+import { bilanzNach } from "../regeln/farbausgleich";
 import { GRUNDSTELLUNG } from "../anbindung/partiestart";
 import { vorgabeFen } from "../regeln/karten";
 import { deckNachKartenregel } from "../regeln/kartenregel";
@@ -89,6 +90,11 @@ export function partiestart(
     karten: v.karten,
     position,
     laufendePartie: auftrag.kennung,
+    // Farbausgleich (regeln/farbausgleich.ts): jede neue Partie zählt, der Wiedereinstieg nicht.
+    farbbilanz:
+      auftrag.format.art === "wiedereinstieg"
+        ? (aktuell.farbbilanz ?? 0)
+        : bilanzNach(aktuell.farbbilanz, auftrag.farbe),
     // Für die Abenteuerwertung (R2, R38): Zielstärke vor dem Zustandsfaktor und ob sie zählt.
     laufendeWertung: {
       zielElo: auftrag.staerke.zielElo,

@@ -10,7 +10,8 @@
  * engine/grundschicht.ts): Die Engine bewertet in begrenzter Tiefe alle legalen Züge, der Bot
  * wählt gewichtet mit dem Kern (1 + Verlust/tau)^(−1). Großes tau heißt fast beliebig, kleines
  * fast immer der beste. Die Stärke je Ziel-Elo ist in den Varianten gemessen; ganz unten mischt
- * der Bot zufällige Züge bei.
+ * der Bot zufällige Züge bei. Ente, Nebel und Tandem wählen eigens (abenteuer/varianten/botwahl.ts),
+ * absichtlich getrennt bis zur nächsten Eichung (Durchsicht der Doppelstrukturen 10.12.2026).
  * Abhängigkeiten: engine/menschlich.ts (gewichtete Wahl), spiel/varianten/variantenengine.ts (Typ).
  */
 import { gewichteteZugwahl } from "../../engine/menschlich";

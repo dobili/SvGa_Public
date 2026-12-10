@@ -20399,30 +20399,30 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 10, 46, 28],
-        "hinweis": "Schindeldach"
+        "rahmen": [1, 7, 47, 22],
+        "hinweis": "Schieferdach von oben"
       },
       {
         "typ": "wand",
-        "rahmen": [4, 26, 44, 46],
-        "hinweis": "Kassenhäuschen"
+        "rahmen": [2, 22, 46, 48],
+        "hinweis": "Kassenhäuschen, Front gerade zum Betrachter"
       },
       {
         "typ": "fenster",
-        "rahmen": [10, 30, 22, 38],
-        "hinweis": "Schalter"
+        "rahmen": [8, 27, 18, 39],
+        "hinweis": "Schalter mit Brett"
       },
       {
         "typ": "tuer",
-        "rahmen": [24, 30, 32, 46]
+        "rahmen": [25, 26, 35, 48]
       },
       {
         "typ": "schild",
-        "rahmen": [38, 30, 44, 40],
+        "rahmen": [37, 30, 44, 37],
         "hinweis": "Rettungsring"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 10.12.2026 (neues Bild B4)"
   },
   "sb27Fahrradstaender": {
     "bauteile": [

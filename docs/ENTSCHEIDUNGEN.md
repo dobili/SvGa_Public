@@ -10041,3 +10041,9 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   keine Variable, kein Knoten, auf den eine Quest gerade wartet (dialog/vorstellung.ts). Ursache war,
   dass die Ankünfte zu Fuß bei jedem Wechsel laufen und ihr Kurzzweig in Ink noch schwenkte.
   Dauertest vorstellungen.alle.test.ts; Ausnahme mit Grund: Glasbrücke (stellt den Helden).
+- Gemini-Teile mit fein 1,5 (Entscheidung des Autors 10.12.2026, vorher 2): Die App nimmt jede Zahl
+  über 0 als `fein` und zeichnet mit 1/fein; bei Zoom 3 wird ein Bildpunkt genau 2 Bildschirmpixel
+  breit (bei fein 2 waren es 1,5). Zuschnitt, Teilbereiche und Dachzeilen werden auf ganze Bildpunkte
+  gerundet, Teilbereiche an gemeinsamen Kanten gleich (oberwelt/feinbild.ts). Masken, Sortierlinie
+  und Platten bleiben in Spielpixeln; Paketbau übernimmt `fein` aus dem Katalog; Vorschauen und
+  Editor nutzen weiter die grobe `quelle`.

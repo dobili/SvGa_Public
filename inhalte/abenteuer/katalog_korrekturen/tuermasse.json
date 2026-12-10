@@ -790,6 +790,11 @@
     "herkunft": "nicht messbar",
     "grund": "keine Tür im Bild (Schornstein), im Bild geprüft 24.11.2026"
   },
+  "spiel/eigene/faehre_deckhaus_gemini_m.png": {
+    "rahmen": [48, 86, 65, 112],
+    "herkunft": "von Hand",
+    "grund": "Tür des alten Bilds im Maß der Figur umgerechnet (werkzeuge/faehre_massstab_1012.py, 10.12.2026)"
+  },
   "spiel/eigene/faehre_deckhaus_gemini.png": {
     "rahmen": [45, 76, 68, 112],
     "herkunft": "von Hand"
@@ -1069,6 +1074,11 @@
   "spiel/eigene/waerterhaus_vernagelt.png": {
     "rahmen": [16, 33, 31, 50],
     "herkunft": "von Hand"
+  },
+  "spiel/eigene/faehre_kajuete_m.png": {
+    "rahmen": [16, 72, 30, 96],
+    "herkunft": "von Hand",
+    "grund": "Tür des alten Bilds im Maß der Figur umgerechnet (werkzeuge/faehre_massstab_1012.py, 10.12.2026)"
   },
   "spiel/eigene/faehre_kajuete.png": {
     "rahmen": [8, 46, 18, 64],

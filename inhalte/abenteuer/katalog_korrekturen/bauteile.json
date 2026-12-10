@@ -6808,31 +6808,31 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 4, 110, 58],
+        "rahmen": [17, 34, 95, 73],
         "hinweis": "Oberdeck mit Bänken und Lüftern, Draufsicht"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 56, 110, 110],
+        "rahmen": [17, 72, 95, 111],
         "hinweis": "Wand des Deckhauses"
       },
       {
         "typ": "fenster",
-        "rahmen": [14, 70, 32, 86],
+        "rahmen": [26, 82, 39, 93],
         "hinweis": "Bullauge"
       },
       {
         "typ": "tuer",
-        "rahmen": [46, 74, 66, 110],
+        "rahmen": [49, 85, 63, 111],
         "hinweis": "Tür"
       },
       {
         "typ": "schild",
-        "rahmen": [74, 68, 104, 92],
+        "rahmen": [69, 80, 91, 98],
         "hinweis": "Schachbrett-Tafel"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 28.11.2026; im Maß der Figur skaliert 0,72 (10.12.2026)"
   },
   "fzKioskGemini": {
     "bauteile": [

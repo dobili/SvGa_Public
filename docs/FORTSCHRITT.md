@@ -1,3 +1,8 @@
+Stand: 10.12.2026 abends (Haupt-Chat): **0.3.186** auf beta. Fähre Gulf Star zweiter Schritt (S2
+0a106841b): feste Deckbänke, Rettungsinseln, Pilzlüfter, Westenkiste, Klampen, Rauchverbot, Decktisch
+aus S3s Gemini-Teilen. Davor 0.3.185: Zeitwertung nach spiel/ (Startpfad der Buch-Fassung ohne
+Spielcode), ruff format. Lauf-Skript prüft jetzt auch ruff format und pruefen:startpfad.
+
 Stand: 10.12.2026 abends (Haupt-Chat): **0.3.184** auf beta. Zusammengeführt: Bullies (Zane, Rae,
 Kip; Quest bullyClique S1, Orte S2), Kartenlegenden und Doppelstrukturen (App-Chat), Kampfmusik
 mit Überblendung, Rätselgedächtnis, Farbausgleich und Spiegeln wiederholter Duelle (S4), Befunde

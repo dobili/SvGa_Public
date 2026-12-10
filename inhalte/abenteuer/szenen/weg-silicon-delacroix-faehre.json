@@ -1182,8 +1182,8 @@
     },
     {
       "moebel": "sd12Kajuete",
-      "feld": [9, 62],
-      "massstab": 1.2
+      "feld": [8, 61],
+      "versatz": [6, -3]
     },
     {
       "moebel": "sd12Steuerstand",
@@ -1292,9 +1292,9 @@
     },
     {
       "moebel": "fzFeuerloescher",
-      "feld": [11, 34],
+      "feld": [12, 34],
       "vorn": true,
-      "versatz": [2, 0]
+      "versatz": [1, 2]
     },
     {
       "moebel": "fzKlampe",

@@ -86,9 +86,15 @@ VAR endeBullyKipLangsam = ""
 
 === function besiegtZahl() ===
 ~ temp zahl = 0
-{bullyZaneBesiegt: zahl++}
-{bullyRaeBesiegt: zahl++}
-{bullyKipBesiegt: zahl++}
+{bullyZaneBesiegt:
+    ~ zahl++
+}
+{bullyRaeBesiegt:
+    ~ zahl++
+}
+{bullyKipBesiegt:
+    ~ zahl++
+}
 ~ return zahl
 
 // ---------------------------------------------------------------- gemeinsam
@@ -226,27 +232,27 @@ Ich hab Fallen, die stehen in keinem Buch. Pass auf, wohin du trittst. #sprecher
 - ausgangBullyZane == "remis" or ausgangBullyZaneVorgabe == "remis" or ausgangBullyZaneLangsam == "remis": -> zane_remis
 - else:
     Abgebrochen? Typisch. Wer keine Zeit hat, soll nicht mit mir spielen. #sprecher:zane #stimmung:lacht
-    -> END
+    -> zane_ende
 }
 
 === zane_nach_sieg_bully ===
 {endeBullyZane == "zeit" or endeBullyZaneVorgabe == "zeit" or endeBullyZaneLangsam == "zeit":Uhr runter. Hättest halt schneller ziehen müssen.|Wie erwartet. Das kommt in meine Highlights.} #sprecher:zane #stimmung:lacht
 Nettes Schach, langweiliges Ergebnis. Nächster! #sprecher:zane #stimmung:lacht
 -> zane_gegen ->
--> END
+-> zane_ende
 
 === zane_nach_sieg_held ===
 {bullyZaneSiegBesprochen:
     Zane steckt das Handy weg und holt es gleich wieder heraus. #sprecher:erzaehler
     Lag am Akku. Der war bei drei Prozent. #sprecher:zane #stimmung:bitter
-    -> END
+    -> zane_ende
 }
 ~ bullyZaneSiegBesprochen = true
 Zane sieht aufs Brett. Dann aufs Handy. Dann wieder aufs Brett. Er sagt nichts. #sprecher:erzaehler
 Lag nur am Handy. Das hat vibriert. #sprecher:zane #stimmung:bitter
 {bullyRaeBesiegt and bullyKipBesiegt: Okay. Okay. Vielleicht ist Bedenkzeit doch nicht nur für Opas. #sprecher:zane #stimmung:bitter}
 -> clique_sieg ->
--> END
+-> zane_ende
 
 === zane_remis ===
 {endeBullyZane == "zeitRemis" or endeBullyZaneVorgabe == "zeitRemis" or endeBullyZaneLangsam == "zeitRemis":
@@ -255,9 +261,21 @@ Lag nur am Handy. Das hat vibriert. #sprecher:zane #stimmung:bitter
 - else:
     Remis? Das ist wie verlieren, nur langweiliger. #sprecher:zane #stimmung:bitter
 }
--> END
+-> zane_ende
 
 // Gegenstimme nach Zanes Spott (Entscheidung 1): Ambrose, sonst ein Gedanke von {held}.
+// Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.
+// Sonst wechselt der Stand mit jeder Revanche, und Spiel wie Simulation sehen jedes Mal Neues.
+=== zane_ende ===
+~ bullyZaneFassung = ""
+~ ausgangBullyZane = ""
+~ ausgangBullyZaneVorgabe = ""
+~ ausgangBullyZaneLangsam = ""
+~ endeBullyZane = ""
+~ endeBullyZaneVorgabe = ""
+~ endeBullyZaneLangsam = ""
+-> END
+
 === zane_gegen ===
 {ambroseFehlt():
     In Fallen tappt nur, wer nicht hinsieht. Du siehst hin. #sprecher:erzaehler
@@ -355,28 +373,40 @@ Ich renn dir die Bauern ins Gesicht. Gleich am Anfang. #sprecher:rae #stimmung:l
     - else:
         Remis. Gähn. Ich hätte gewonnen, wenn du nicht so vorsichtig wärst. #sprecher:rae #stimmung:bitter
     }
-    -> END
+    -> rae_ende
 - else:
     Aufgehört? Die Bauern wollten gerade los. #sprecher:rae #stimmung:lacht
-    -> END
+    -> rae_ende
 }
 
 === rae_nach_sieg_bully ===
 {endeBullyRae == "zeit" or endeBullyRaeVorgabe == "zeit" or endeBullyRaeLangsam == "zeit":Uhr leer. Und deine Häuschen auch.|Siehst du? Häuschen bauen bringt nix.} #sprecher:rae #stimmung:lacht
 Sie lässt eine Blase platzen, genau auf dem letzten Zug. #sprecher:erzaehler
 -> rae_gegen ->
--> END
+-> rae_ende
 
 === rae_nach_sieg_held ===
 {bullyRaeSiegBesprochen:
     Glück. Die Bauern hatten einen schlechten Tag. #sprecher:rae #stimmung:bitter
-    -> END
+    -> rae_ende
 }
 ~ bullyRaeSiegBesprochen = true
 Rae vergisst die Kaugummiblase. Sie fällt ihr leise in sich zusammen. #sprecher:erzaehler
 Das Brett war schief. Echt jetzt. #sprecher:rae #stimmung:bitter
 {bullyZaneBesiegt and bullyKipBesiegt: Okay. Häuschen halten manchmal. Sag's keinem. #sprecher:rae #stimmung:bitter}
 -> clique_sieg ->
+-> rae_ende
+
+// Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.
+// Sonst wechselt der Stand mit jeder Revanche, und Spiel wie Simulation sehen jedes Mal Neues.
+=== rae_ende ===
+~ bullyRaeFassung = ""
+~ ausgangBullyRae = ""
+~ ausgangBullyRaeVorgabe = ""
+~ ausgangBullyRaeLangsam = ""
+~ endeBullyRae = ""
+~ endeBullyRaeVorgabe = ""
+~ endeBullyRaeLangsam = ""
 -> END
 
 === rae_gegen ===
@@ -468,28 +498,40 @@ Eine Minute. Du brauchst länger zum Nachdenken. Ich tausch alles ab, dann zähl
     - else:
         Remis. Zählt nicht. #sprecher:kip #stimmung:bitter
     }
-    -> END
+    -> kip_ende
 - else:
     Abgebrochen. Ich schreib's als Sieg auf. #sprecher:kip #stimmung:lacht
-    -> END
+    -> kip_ende
 }
 
 === kip_nach_sieg_bully ===
 {endeBullyKip == "zeit" or endeBullyKipVorgabe == "zeit" or endeBullyKipLangsam == "zeit":Geflaggt. Das ist auch ein Skill.|Sechzig Sekunden. Mehr brauch ich nicht.} #sprecher:kip #stimmung:lacht
 Er trinkt einen Schluck aus der Dose und sieht schon zum Nächsten. #sprecher:erzaehler
 -> kip_gegen ->
--> END
+-> kip_ende
 
 === kip_nach_sieg_held ===
 {bullyKipSiegBesprochen:
     Lag an der Sonne. Die hat geblendet. #sprecher:kip #stimmung:bitter
-    -> END
+    -> kip_ende
 }
 ~ bullyKipSiegBesprochen = true
 Kip schiebt die Sonnenbrille wieder auf die Nase. Er sagt eine Weile nichts. #sprecher:erzaehler
 Lag nur am Handy. Hab eine Nachricht gekriegt. #sprecher:kip #stimmung:bitter
 {bullyZaneBesiegt and bullyRaeBesiegt: Alle drei. Okay. Vielleicht spielen wir mal mit mehr Zeit. Nur so. Zum Testen. #sprecher:kip #stimmung:bitter}
 -> clique_sieg ->
+-> kip_ende
+
+// Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.
+// Sonst wechselt der Stand mit jeder Revanche, und Spiel wie Simulation sehen jedes Mal Neues.
+=== kip_ende ===
+~ bullyKipFassung = ""
+~ ausgangBullyKip = ""
+~ ausgangBullyKipVorgabe = ""
+~ ausgangBullyKipLangsam = ""
+~ endeBullyKip = ""
+~ endeBullyKipVorgabe = ""
+~ endeBullyKipLangsam = ""
 -> END
 
 === kip_gegen ===

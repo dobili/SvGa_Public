@@ -86,9 +86,15 @@ VAR endeBullyKipLangsam = ""
 
 === function besiegtZahl() ===
 ~ temp zahl = 0
-{bullyZaneBesiegt: zahl++}
-{bullyRaeBesiegt: zahl++}
-{bullyKipBesiegt: zahl++}
+{bullyZaneBesiegt:
+    ~ zahl++
+}
+{bullyRaeBesiegt:
+    ~ zahl++
+}
+{bullyKipBesiegt:
+    ~ zahl++
+}
 ~ return zahl
 
 // ---------------------------------------------------------------- gemeinsam
@@ -226,27 +232,27 @@ I've got traps that aren't in any book. Watch where you step. #sprecher:zane #st
 - ausgangBullyZane == "remis" or ausgangBullyZaneVorgabe == "remis" or ausgangBullyZaneLangsam == "remis": -> zane_remis
 - else:
     Quit? Typical. If you don't have time, don't play me. #sprecher:zane #stimmung:lacht
-    -> END
+    -> zane_ende
 }
 
 === zane_nach_sieg_bully ===
 {endeBullyZane == "zeit" or endeBullyZaneVorgabe == "zeit" or endeBullyZaneLangsam == "zeit":Clock's out. Should've moved faster.|As expected. That one goes in my highlights.} #sprecher:zane #stimmung:lacht
 Nice chess, boring result. Next! #sprecher:zane #stimmung:lacht
 -> zane_gegen ->
--> END
+-> zane_ende
 
 === zane_nach_sieg_held ===
 {bullyZaneSiegBesprochen:
     Zane puts his phone away and takes it right back out. #sprecher:erzaehler
     It was the battery. It was at three percent. #sprecher:zane #stimmung:bitter
-    -> END
+    -> zane_ende
 }
 ~ bullyZaneSiegBesprochen = true
 Zane looks at the board. Then at his phone. Then at the board again. He says nothing. #sprecher:erzaehler
 That was just the phone. It buzzed. #sprecher:zane #stimmung:bitter
 {bullyRaeBesiegt and bullyKipBesiegt: Okay. Okay. Maybe thinking time isn't just for grandpas. #sprecher:zane #stimmung:bitter}
 -> clique_sieg ->
--> END
+-> zane_ende
 
 === zane_remis ===
 {endeBullyZane == "zeitRemis" or endeBullyZaneVorgabe == "zeitRemis" or endeBullyZaneLangsam == "zeitRemis":
@@ -255,9 +261,21 @@ That was just the phone. It buzzed. #sprecher:zane #stimmung:bitter
 - else:
     A draw? That's like losing, only more boring. #sprecher:zane #stimmung:bitter
 }
--> END
+-> zane_ende
 
 // Gegenstimme nach Zanes Spott (Entscheidung 1): Ambrose, sonst ein Gedanke von {held}.
+// Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.
+// Sonst wechselt der Stand mit jeder Revanche, und Spiel wie Simulation sehen jedes Mal Neues.
+=== zane_ende ===
+~ bullyZaneFassung = ""
+~ ausgangBullyZane = ""
+~ ausgangBullyZaneVorgabe = ""
+~ ausgangBullyZaneLangsam = ""
+~ endeBullyZane = ""
+~ endeBullyZaneVorgabe = ""
+~ endeBullyZaneLangsam = ""
+-> END
+
 === zane_gegen ===
 {ambroseFehlt():
     Only people who don't look walk into traps. You look. #sprecher:erzaehler
@@ -355,28 +373,40 @@ I'll run my pawns right in your face. Right from the start. #sprecher:rae #stimm
     - else:
         A draw. Yawn. I'd have won if you weren't so careful. #sprecher:rae #stimmung:bitter
     }
-    -> END
+    -> rae_ende
 - else:
     Stopped? The pawns were just getting going. #sprecher:rae #stimmung:lacht
-    -> END
+    -> rae_ende
 }
 
 === rae_nach_sieg_bully ===
 {endeBullyRae == "zeit" or endeBullyRaeVorgabe == "zeit" or endeBullyRaeLangsam == "zeit":Clock's empty. And so are your little houses.|See? Building little houses gets you nowhere.} #sprecher:rae #stimmung:lacht
 She pops a bubble, right on the last move. #sprecher:erzaehler
 -> rae_gegen ->
--> END
+-> rae_ende
 
 === rae_nach_sieg_held ===
 {bullyRaeSiegBesprochen:
     Luck. The pawns had a bad day. #sprecher:rae #stimmung:bitter
-    -> END
+    -> rae_ende
 }
 ~ bullyRaeSiegBesprochen = true
 Rae forgets her bubble. It quietly collapses. #sprecher:erzaehler
 The board was crooked. For real. #sprecher:rae #stimmung:bitter
 {bullyZaneBesiegt and bullyKipBesiegt: Okay. Little houses hold up sometimes. Don't tell anyone. #sprecher:rae #stimmung:bitter}
 -> clique_sieg ->
+-> rae_ende
+
+// Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.
+// Sonst wechselt der Stand mit jeder Revanche, und Spiel wie Simulation sehen jedes Mal Neues.
+=== rae_ende ===
+~ bullyRaeFassung = ""
+~ ausgangBullyRae = ""
+~ ausgangBullyRaeVorgabe = ""
+~ ausgangBullyRaeLangsam = ""
+~ endeBullyRae = ""
+~ endeBullyRaeVorgabe = ""
+~ endeBullyRaeLangsam = ""
 -> END
 
 === rae_gegen ===
@@ -468,28 +498,40 @@ One minute. You need longer just to think. I'll trade everything off, then only 
     - else:
         A draw. Doesn't count. #sprecher:kip #stimmung:bitter
     }
-    -> END
+    -> kip_ende
 - else:
     Quit. I'm writing it down as a win. #sprecher:kip #stimmung:lacht
-    -> END
+    -> kip_ende
 }
 
 === kip_nach_sieg_bully ===
 {endeBullyKip == "zeit" or endeBullyKipVorgabe == "zeit" or endeBullyKipLangsam == "zeit":Flagged. That's a skill too.|Sixty seconds. That's all I need.} #sprecher:kip #stimmung:lacht
 He takes a sip from his can and is already looking for the next one. #sprecher:erzaehler
 -> kip_gegen ->
--> END
+-> kip_ende
 
 === kip_nach_sieg_held ===
 {bullyKipSiegBesprochen:
     It was the sun. It was in my eyes. #sprecher:kip #stimmung:bitter
-    -> END
+    -> kip_ende
 }
 ~ bullyKipSiegBesprochen = true
 Kip pushes his sunglasses back down. For a while he says nothing. #sprecher:erzaehler
 That was just the phone. Got a message. #sprecher:kip #stimmung:bitter
 {bullyZaneBesiegt and bullyRaeBesiegt: All three. Okay. Maybe we'll play with more time sometime. Just to try it. #sprecher:kip #stimmung:bitter}
 -> clique_sieg ->
+-> kip_ende
+
+// Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.
+// Sonst wechselt der Stand mit jeder Revanche, und Spiel wie Simulation sehen jedes Mal Neues.
+=== kip_ende ===
+~ bullyKipFassung = ""
+~ ausgangBullyKip = ""
+~ ausgangBullyKipVorgabe = ""
+~ ausgangBullyKipLangsam = ""
+~ endeBullyKip = ""
+~ endeBullyKipVorgabe = ""
+~ endeBullyKipLangsam = ""
 -> END
 
 === kip_gegen ===

@@ -39,6 +39,7 @@ Feld = tuple[int, int]
 KACHEL = 16
 RANDABSTAND = 1  # so nah am Rand gilt ein Übergang als Randübergang (Felder)
 WEGLAENGE = 2  # so viele Felder vor dem Randübergang muss der Weg liegen
+SCHLUCHT = 6  # so breit darf ein Gang zwischen Felswänden höchstens sein, um als Weg zu gelten
 WAND, WASSER, LEER = "#", "~", " "
 # Böden ohne Wegcharakter: Die Fläche der Karte, auf der ein Weg zu sehen sein muss.
 NATURBOEDEN = frozenset(
@@ -127,11 +128,15 @@ def ist_weg(szene: dict, zeilen: list[str], feld: Feld, bilder: list) -> bool:
     if not (0 <= y < len(zeilen) and 0 <= x < len(zeilen[y])):
         return False
     zeichen = zeilen[y][x]
-    art = szene.get("boden", "") if zeichen == "." else szene.get("boeden", {}).get(zeichen, "")
+    grund = szene.get("boden", "")
+    art = grund if zeichen == "." else szene.get("boeden", {}).get(zeichen, "")
+    # Ein eigener Boden, der sich von der Fläche der Karte abhebt, ist ein Weg (in der Wüste auch
+    # Sand als Trampelpfad); die Fläche selbst nur, wenn sie kein Naturboden ist (Stadtpflaster).
+    abgehoben = zeichen != "." and art not in (grund, "hecke")
     if (
         zeichen not in (WAND, WASSER, LEER)
         and art
-        and art not in NATURBOEDEN
+        and (abgehoben or art not in NATURBOEDEN)
         and not art.startswith("wasser")
     ):
         return True
@@ -143,6 +148,26 @@ def einwaerts(feld: Feld, breite: int, hoehe: int) -> Feld:
     x, y = feld
     abstaende = {(1, 0): x, (-1, 0): breite - 1 - x, (0, 1): y, (0, -1): hoehe - 1 - y}
     return min(abstaende, key=lambda r: abstaende[r])
+
+
+def in_schlucht(zeilen: list[str], feld: Feld, richtung: Feld) -> bool:
+    """Ob der Randübergang in einem Gang zwischen Felswänden liegt (Canyon, Schlucht).
+
+    Warum: In den Wüstenkarten ist der Talboden Naturboden, aber zwischen den Felswänden als Weg
+    zu sehen. Quer zur Richtung zum Rand liegt auf beiden Seiten nach höchstens ``SCHLUCHT``
+    Feldern Wand. Beispiel: Felsbogen, Westrand Reihen 19 bis 22 zwischen Fels → True.
+    """
+    qx, qy = richtung[1], richtung[0]
+    for vorzeichen in (1, -1):
+        for i in range(1, SCHLUCHT + 1):
+            x, y = feld[0] + qx * i * vorzeichen, feld[1] + qy * i * vorzeichen
+            if not (0 <= y < len(zeilen) and 0 <= x < len(zeilen[y])):
+                return False
+            if zeilen[y][x] == WAND:
+                break
+        else:
+            return False
+    return True
 
 
 def ziele_bei(feld: Feld, bilder: list) -> list[tuple[str, dict]]:
@@ -184,7 +209,7 @@ def pruefe_feld(
             return None
         dx, dy = einwaerts(feld, breite, hoehe)
         weg = [(x + dx * i, y + dy * i) for i in range(WEGLAENGE + 1)]
-        if all(ist_weg(szene, zeilen, f, bilder) for f in weg):
+        if all(ist_weg(szene, zeilen, f, bilder) for f in weg) or in_schlucht(zeilen, feld, (dx, dy)):
             return None
         return "rand", "kein Weg zum Rand (Boden am Auslöser und davor ist Naturboden)"
     if ziele:

@@ -11641,6 +11641,47 @@
     },
     {
      "id": 21,
+     "name": "imogen",
+     "type": "figur",
+     "x": 848,
+     "y": 144,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "name": "ruben",
+     "type": "figur",
+     "x": 176,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "oben"
+      },
+      {
+       "name": "zustand",
+       "type": "string",
+       "value": "sitzboden"
+      }
+     ]
+    },
+    {
+     "id": 23,
      "name": "finn",
      "type": "statist",
      "x": 224,
@@ -11678,7 +11719,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 24,
      "name": "moewe",
      "type": "tier",
      "x": 384,
@@ -11706,7 +11747,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 25,
      "name": "waescherin",
      "type": "statist",
      "x": 416,
@@ -11734,7 +11775,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 26,
      "name": "bootsbauer",
      "type": "statist",
      "x": 64,
@@ -11772,7 +11813,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 27,
      "name": "anglerAmKai",
      "type": "statist",
      "x": 96,
@@ -11800,7 +11841,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 28,
      "name": "postbotin",
      "type": "statist",
      "x": 720,
@@ -11838,7 +11879,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "schulkind",
      "type": "statist",
      "x": 192,
@@ -11876,7 +11917,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "hafenmeisterRuhestand",
      "type": "statist",
      "x": 528,
@@ -11904,7 +11945,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "kahnmaler",
      "type": "statist",
      "x": 192,
@@ -11947,7 +11988,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "touristin",
      "type": "statist",
      "x": 544,
@@ -11975,7 +12016,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "fischer",
      "type": "statist",
      "x": 320,
@@ -11998,7 +12039,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "frauMitBesen",
      "type": "statist",
      "x": 480,
@@ -12031,7 +12072,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 35,
      "name": "spaziergaenger",
      "type": "statist",
      "x": 48,
@@ -12064,7 +12105,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "mannMitSchubkarre",
      "type": "statist",
      "x": 400,
@@ -12097,7 +12138,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 37,
      "name": "enten",
      "type": "tier",
      "x": 704,
@@ -12125,7 +12166,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 38,
      "name": "katze",
      "type": "tier",
      "x": 928,
@@ -12153,7 +12194,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 39,
      "name": "gans",
      "type": "tier",
      "x": 1024,
@@ -12177,77 +12218,6 @@
        "name": "bis",
        "type": "string",
        "value": "68,47"
-      }
-     ]
-    },
-    {
-     "id": 38,
-     "name": "imogen",
-     "type": "statist",
-     "x": 848,
-     "y": 144,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tun",
-       "type": "string",
-       "value": "steht mit dem Schlüsselbund an der Tafel"
-      },
-      {
-       "name": "blick",
-       "type": "string",
-       "value": "rechts"
-      },
-      {
-       "name": "wann",
-       "type": "string",
-       "value": "tag"
-      }
-     ]
-    },
-    {
-     "id": 39,
-     "name": "ruben",
-     "type": "statist",
-     "x": 176,
-     "y": 320,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "rolle",
-       "type": "string",
-       "value": "hafen"
-      },
-      {
-       "name": "tun",
-       "type": "string",
-       "value": "sitzt auf dem Poller und sieht auf den Kahn"
-      },
-      {
-       "name": "wann",
-       "type": "string",
-       "value": "tag"
-      },
-      {
-       "name": "blick",
-       "type": "string",
-       "value": "rechts"
-      },
-      {
-       "name": "zustand",
-       "type": "string",
-       "value": "sitzboden"
-      },
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "oben"
       }
      ]
     },

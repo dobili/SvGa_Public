@@ -37,6 +37,10 @@ WARTET_AUF_BILD: dict[tuple[str, str], str] = {
     # Pruitts Rennreihe kam am 8.12.2026 (PixelLab, privat ki-roh/pruitt-rennen-0812.zip).
     # Miras Rennreihe kam am 8.12.2026 (PixelLab, privat ki-roh/mira-rennen-0812.zip).
     ("ambrose", "stuhl"): "N3423 Nr. 1: Fels am Felsbogen und Ölkanister; bis dahin steht er (9.12.2026)",
+    ("kapitaen", "boden"): (
+        "Befund 37: Ruben (Bild kapitaen) sitzt am Kai in Lockport auf dem Poller, vorher als "
+        "Statist; seit 10.12.2026 Figur, bis zum Bodenbild steht er (S3)"
+    ),
     ("gideon", "stuhl"): "N3423: Gideon am Bett (Erinnerung Siedlung); bis dahin steht er (9.12.2026)",
     ("victoria", "stuhl"): "N3423: Rivalin in Hütte, Saloon und Finale; bis dahin steht sie (9.12.2026)",
 }

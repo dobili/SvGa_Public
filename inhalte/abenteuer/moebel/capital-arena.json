@@ -5789,6 +5789,8 @@
     },
     "ca27Kordel": {
       "quelle": "spiel/eigene/kordelabsperrung.png",
+      "quelle_fein": "spiel/eigene/f15/kordelabsperrung.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -5910,6 +5912,8 @@
     },
     "ca27Bierkastenhocker": {
       "quelle": "spiel/eigene/bierkasten_hocker.png",
+      "quelle_fein": "spiel/eigene/f15/bierkasten_hocker.png",
+      "fein": 1.5,
       "sitzkante": 0.45,
       "breite": 16,
       "hoehe": 16,

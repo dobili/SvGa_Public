@@ -1335,6 +1335,11 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       ein Kartenbild; das zeichnet Claude.
       Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
       **Antwort:** „N3423 geliefert“ (mit Dateinamen) oder „N3423: ohne Nr. X“.
+      Nachtrag 9.12.2026: 7. Gideon: „Sitting on an invisible chair, eyes open, hands on lap“
+         (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
+      Nachtrag 9.12.2026: 8. Victoria (Rivalin, nicht die Pullover-Fassung): „Sitting on an invisible
+         chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.
+
 - [ ] N3430. **Im Gespräch keine Knöpfe über dem Fenster (Schach-Abenteuer, hoch und quer):**
       Sprich eine Figur an. Solange das Gesprächsfenster offen ist, sind Menü ☰, die Reihe oben
       links (Tagebuch, Übungspartie, Reisen, Rad, Sonnenstand) und die Münzen weg und lassen sich
@@ -1359,3 +1364,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
          (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
       Nachtrag 9.12.2026: 8. Victoria (Rivalin, nicht die Pullover-Fassung): „Sitting on an invisible
          chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.
+- [ ] N3433. **Ambrose geht, Sitzende bleiben sitzen (Schach-Abenteuer):** (1) Auf dem Dachboden
+      in der Lektion („Ambrose geht am Fenster auf und ab“) und in Ghost Town („Er stellt sich
+      neben dich“) geht Ambrose wirklich, auch in Erzählzeilen. (2) In der Hütte in Summit City
+      setzt sich Mama vor dem Clubkampf in den Sessel; nach der Partie sitzt sie noch dort. Nach
+      der Fernpartie im Saloon ist Victor noch zu sehen.
+      **Antwort:** „N3433 ok“ oder „N3433: Notiz“.

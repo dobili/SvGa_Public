@@ -23,7 +23,8 @@ import { fuehre } from "./fuehrungsschicht";
 import { wennSzeneBereit } from "./szenebereit";
 import { stehAuf, stelle } from "./stellschicht";
 import { wendeSprecherZu, wendeZurueck } from "./zuwendungsschicht";
-import { stellauftrag, wegauftraege, WEGTRENNER } from "./gefuehrterweg";
+import { stellauftrag, wegauftraege, WEGTRENNER, type Stellauftrag } from "./gefuehrterweg";
+import { merkeBewegte } from "./figurlagenschicht";
 import { buehnenanweisung } from "./buehne";
 import { blendeFigur } from "./figurblende";
 import { szeneAus, type Oberweltkern } from "./kern";
@@ -32,7 +33,7 @@ import { spielminuteJetzt, uhrNachAngabe } from "../regeln/spieluhr";
 import { lichtJetzt } from "./uhrtoenung";
 import { lichtAus } from "./toenung";
 import { verabschiedeBegleiter, zeigeBegleiter } from "./begleiterschicht";
-import { begleiterErscheint } from "../regeln/begleiter";
+import { begleiterErscheint, geistDerZeile } from "../regeln/begleiter";
 import { geistsprecher } from "../regeln/geist";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { setzeFahrt } from "./schwenkfahrt";
@@ -128,8 +129,11 @@ export function useBuehne(k: Oberweltkern): Buehne {
     uhrGeaendert.current = true;
   };
   const [laeuft, setzeLaeuft] = useState(false);
-  // `#erinnerung` bis `#erinnerung:aus` im Dialog: Dort lebt Ambrose, kein Begleiter.
-  const erinnerung = useRef(false);
+  // Wen dieses Gespräch versetzt hat (#stelle: Auftrag, #gehe: null); am Ende gemerkt (figurlagen.ts).
+  const bewegt = useRef(new Map<string, Stellauftrag | null>());
+  // `#erinnerung` bis `#erinnerung:aus` im Dialog: Dort lebt Ambrose, kein Begleiter. Ohne Tag gilt
+  // die Karte; `#erinnerung:aus` beendet auch eine Erinnerungskarte (Siedlung, 9.12.2026).
+  const erinnerung = useRef<boolean | null>(null);
   /**
    * Der Geist spricht und steht nicht auf der Karte: Er erscheint neben dem Helden. `#geist:NAME`
    * zeigt ihn auch in einer Erzählzeile, die ihn als anwesend beschreibt („Am Bug steht Ambrose“;
@@ -140,12 +144,14 @@ export function useBuehne(k: Oberweltkern): Buehne {
     const szene = szeneAus(k.spiel);
     const zugang = szene?.fuehrungszugang();
     const welt = k.weltRef.current;
-    const wer = tags.geist ?? tags.sprecher;
-    if (!szene || !zugang || !welt || !wer) return;
+    if (!szene || !zugang || !welt) return;
+    const geister = geistsprecher(welt.daten.orte);
+    const wer = geistDerZeile(tags, geister);
+    if (!wer) return;
     const lage = {
       sprecher: wer,
-      geister: geistsprecher(welt.daten.orte),
-      erinnerung: welt.erinnerung || erinnerung.current,
+      geister,
+      erinnerung: erinnerung.current ?? welt.erinnerung,
       // `#geist` geht vor (Spieltest S5 Akt 3, 9.12.2026): Im Canyon spricht Ambrose vor der
       // Versöhnung 14 Zeilen und war trotz `#geist:ambrose` unsichtbar (Tiefpunkt).
       nichtDa:
@@ -161,12 +167,14 @@ export function useBuehne(k: Oberweltkern): Buehne {
   const gehe = (tags: Readonly<Record<string, string>>): void => {
     if (tags.stelle === undefined && tags.gehe === undefined) return;
     const zugang = szeneAus(k.spiel)?.fuehrungszugang();
-    // Mehrere `#stelle` einer Zeile kommen mit „;“ verbunden (geschichte.ts, tagsAus).
+    // Mehrere `#stelle` einer Zeile kommen mit „;“ verbunden (geschichte.ts, tagsAus; S2, 9.12.2026).
     for (const teil of (tags.stelle ?? "").split(WEGTRENNER)) {
       const versetzen = stellauftrag(teil);
+      if (versetzen) bewegt.current.set(versetzen.wer, versetzen);
       if (zugang && versetzen) stelle(zugang, versetzen);
     }
     const wege = wegauftraege(tags.gehe);
+    for (const w of wege) bewegt.current.set(w.wer, null);
     // Ohne Zugang (keine Szene) ging die Anweisung früher still verloren (Durchlauf eilig, 9.12.2026).
     if (!zugang) console.warn("Bühne ohne Szene, Anweisung entfällt:", tags.stelle ?? tags.gehe);
     if (!zugang || wege.length === 0) return;
@@ -231,8 +239,9 @@ export function useBuehne(k: Oberweltkern): Buehne {
     // Wer spricht, verschwindet nicht unter einer Krone (durchblickschicht.ts, Spieltest P6).
     if (tags.sprecher) durchblickDer(szene)?.beteilige(tags.sprecher);
     schwenkeZurZeile(() => szeneAus(k.spiel)?.fuehrungszugang() ?? null, tags);
-    gehe(tags);
+    // Erst der Geist neben dem Helden, dann die Wege: `#gehe:ambrose>…` braucht ihn schon.
     begleite(tags);
+    gehe(tags);
     stelleUhr(tags.uhr);
     // Licht folgt der neuen Uhr gleich, nicht erst am Ende des Gesprächs (Spieltest Akt 2,
     // 8.12.2026 abends, Bündel I: nach dem Sprung auf 9 Uhr war die Haltestelle noch dunkel).
@@ -253,13 +262,16 @@ export function useBuehne(k: Oberweltkern): Buehne {
     ende: () => {
       const szene = szeneAus(k.spiel);
       const zugang = szene?.fuehrungszugang();
+      const karte = k.weltRef.current?.kennung;
+      if (zugang && karte) merkeBewegte(zugang, karte, bewegt.current);
+      bewegt.current = new Map();
       if (zugang) stehAuf(zugang);
       if (zugang) wendeZurueck(zugang);
       if (zugang) schwenkeZurueck(zugang, ruhig());
       setzeFahrt(false);
       if (szene) verabschiedeBegleiter(szene);
       if (szene) durchblickDer(szene)?.entlasse();
-      erinnerung.current = false;
+      erinnerung.current = null;
       if (teilchenGeaendert.current && szene) zeigeKartenteilchen(szene);
       teilchenGeaendert.current = false;
       // Hat die Geschichte die Uhr gestellt, gilt danach das Licht der neuen Zeit (uhrtoenung.ts).

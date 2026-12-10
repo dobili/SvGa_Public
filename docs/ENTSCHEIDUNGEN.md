@@ -9975,6 +9975,17 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   einmal am Tag lief der Held allein weiter, nur ein Neustart half).
 - **Dialog:** mehr Abstand zwischen letztem Satz und „Weiter“.
 
+## Spülen und Stuhlblick (9.12.2026, Spieltest-Sammlung Nr. 1 und 7)
+
+- **Spüle (Nr. 1):** Spülen und Auflagen über Tresen, Theke und Küchenzeile stehen mit `auf`; ein
+  eingelassenes Becken steht mit dem Fuß an der Vorderkante der Platte (vorher 2 px dahinter, das
+  Becken ragte an die Wand). objektgruppen.py mit den Befunden `ohne_auf` und `zu_hoch`; 7 Spülen
+  behoben (Kantine und Kantine mit Logo, Mamas Zimmer, Bauernhaus Lockport, beide Wohnungen
+  Ironwood und Wohnwagen Riverton verschoben, Raststätte Crossroads jetzt `auf` dem Stahltisch).
+- **Stuhlblick (Nr. 7):** Neues Werkzeug stuhlblick.py misst die Lehne am Bild
+  (katalog_korrekturen/lehnen.json) und vergleicht mit dem Katalogblick. Einziger Fehler:
+  `wzStuhlRechts` zeigte im Bild (generic_125) nach links; jetzt Kitchen 282, nach rechts.
+
 - **Im Gespräch keine Knöpfe (Wunsch des Autors, 9.12.2026):** Solange ein Dialogfenster offen ist
   (keine Sprechblase), sind Menüknopf, die Reihe oben links mit Tagebuch, Übungspartie, Reisen,
   Rad und Sonnenstand sowie die Münzen unsichtbar und nicht antippbar (bedienung.css), hoch und
@@ -10019,3 +10030,26 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
 - **Stuhlblick (Nr. 7):** Neues Werkzeug stuhlblick.py misst die Lehne am Bild
   (katalog_korrekturen/lehnen.json) und vergleicht mit dem Katalogblick. Einziger Fehler:
   `wzStuhlRechts` zeigte im Bild (generic_125) nach links; jetzt Kitchen 282, nach rechts.
+- **Geist in Erzählzeilen, Lagen über eine Partie (Durchläufe 9.12.2026, S5 Punkte 4 und 5):**
+  `#gehe:ambrose>…` lässt Ambrose auch in einer Erzählzeile erscheinen (regeln/begleiter.ts,
+  geistDerZeile), der Geist erscheint vor den Wegen, `#erinnerung:aus` gilt auch auf
+  Erinnerungskarten. Figuren, die ein Gespräch mit `#stelle`/`#gehe` versetzt, behalten Feld und
+  Haltung über einen Neuaufbau der Karte (Partie), bis der Held die Karte verlässt; nur im
+  Speicher, nach dem Neuladen gilt die Szene (oberwelt/figurlagen.ts, figurlagenschicht.ts).
+
+## Gleise, Durchlass, Ticketschalter, Ankunft vor der Tür (10.12.2026, Sammlung Nr. 29, 30, 32)
+
+- **Gleissperre (Befund S4 und Hauptchat):** Die waagrechten Gleise (16 × 32) sperren ab der
+  oberen Schiene (feine Maske ab Zeile 4); vorher nur die untere Kachel, man lief auf die obere
+  Schiene. Ausnahme: Vor dem Museum in Ironwood ist der Bahnsteig nur eine Kachel tief; Bank,
+  Koffer und Wartende erreicht man nur über die Schwellenenden. Dort sperren die Gleise ab 12 px,
+  bis der Bahnsteig breiter wird (Kartenbefund an S3).
+- **Durchlass am Bahndamm (Nr. 29):** wc5Durchlass hat jetzt Kollision über der oberen Hälfte der
+  Öffnung; Held und Juno standen auf dem Tunnel. Er ist kein Weg (dahinter ist der Damm gesperrt).
+- **Ticketschalter Riverton (Nr. 32):** Die feine Maske hatte 16 statt 18 Zeilen; die untersten
+  8 px des Schalters waren begehbar.
+- **Ankunft vor der Tür (Nr. 30):** Neuer Dauertest ankunftvortuer.test.ts mit der Ankunftslogik
+  der App: An einer Tür in einer Fassade liegt die Ankunft direkt davor (1 bis 2 Felder darunter,
+  in den Spalten der Tür), außer wenn unter der Tür alles gesperrt ist. Fünf Türen hatten die
+  Ankunft daneben und bekommen eine feste `ankunft`: Bibliothek Cedar Creek (Treppe 23,17),
+  Schuppen Riverton, Hafenmeisterei Silicon Bay, Wartesaal am Canyonpfad, Café Capital Arena.

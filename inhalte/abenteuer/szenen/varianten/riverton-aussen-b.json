@@ -705,7 +705,8 @@
     },
     {
       "name": "schuppenTuer",
-      "feld": [19, 53]
+      "feld": [19, 53],
+      "eigenschaften": { "ankunft": "16,54", "blick": "unten" }
     },
     {
       "name": "pavillonEingang",
@@ -906,10 +907,10 @@
     {
       "name": "ratten",
       "typ": "tier",
-      "feld": [5, 1],
+      "feld": [5, 4],
       "eigenschaften": {
-        "von": "5,1",
-        "bis": "9,1",
+        "von": "3,4",
+        "bis": "9,4",
         "verhalten": "ausweichen"
       }
     },

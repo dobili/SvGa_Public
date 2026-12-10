@@ -553,7 +553,9 @@
     {
       "moebel": "cc4Gleis",
       "feld": [21, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
@@ -865,69 +867,95 @@
     {
       "moebel": "cc4Gleis",
       "feld": [8, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [9, 50],
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)",
       "kollision": false,
       "bauteil_ok": true
     },
     {
       "moebel": "cc4Gleis",
       "feld": [10, 50],
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)",
       "kollision": false,
       "bauteil_ok": true
     },
     {
       "moebel": "cc4Gleis",
       "feld": [11, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [12, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [13, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [14, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [15, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [16, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [17, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [18, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [19, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",
       "feld": [20, 50],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "####"],
+      "maske_fein_grund": "Bahnsteig vor dem Museum ist nur eine Kachel tief: Bank, Koffer und Wartende erreicht man nur über die Schwellenenden; obere 12 px frei, bis der Bahnsteig breiter wird (Kartenbefund an S3, 10.12.2026)"
     },
     {
       "moebel": "cc4Gleis",

@@ -618,7 +618,8 @@
     },
     {
       "name": "bibliothekTuer",
-      "feld": [22, 19]
+      "feld": [22, 19],
+      "eigenschaften": { "ankunft": "23,17", "blick": "unten" }
     },
     {
       "name": "plakat",

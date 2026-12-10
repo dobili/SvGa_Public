@@ -785,7 +785,8 @@
     },
     {
       "name": "wartesaalTuer",
-      "feld": [142, 16]
+      "feld": [142, 16],
+      "eigenschaften": { "ankunft": "142,17", "blick": "unten" }
     }
   ],
   "figuren": [

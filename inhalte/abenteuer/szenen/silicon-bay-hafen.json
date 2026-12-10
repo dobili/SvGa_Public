@@ -1057,7 +1057,8 @@
     },
     {
       "name": "hafenmeistereiTuer",
-      "feld": [39, 16]
+      "feld": [39, 16],
+      "eigenschaften": { "ankunft": "39,17", "blick": "unten" }
     },
     {
       "name": "kellerclubTuer",

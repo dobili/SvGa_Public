@@ -4618,6 +4618,13 @@
           "dialog": "port-delacroix-musikhaus.schild"
         },
         {
+          "name": "zettelMusikhaus",
+          "karte": "portDelacroix.aussen",
+          "art": "gegenstand",
+          "dialog": "port-delacroix-musikhaus.zettel_tuer",
+          "wenn": "simultanGedankt und nadelDesertSprings < 1"
+        },
+        {
           "name": "wuestenzug",
           "karte": "portDelacroix.aussen",
           "art": "uebergang",

@@ -13,15 +13,11 @@
  * in eine langsamere Klasse heben (wer in Zeitnot gerät, hat trotzdem schnell gespielt), und erst
  * ab 20 eigenen Zügen: Ein frühes Matt oder eine frühe Aufgabe sagt nichts über das Tempo.
  * Die Zeit des Bots zählt nicht: Sie ist simuliert (spiel/botzeit.ts).
- * Abhängigkeiten: spiel/elomodell.ts, spiel/partie.ts (Typ), abenteuer/regeln/zeitwertung.ts
+ * Abhängigkeiten: spiel/elomodell.ts, spiel/partie.ts (Typ), spiel/zeitwertung.ts
  * (Formel der genutzten Zeit, seit der Durchsicht der Doppelstrukturen 10.12.2026 nur dort).
  */
 import type { Color } from "chessops/types";
-import {
-  genutzteZeitMs,
-  MINDESTZUEGE_ZEITWERTUNG,
-  ZUEGE_JE_PARTIE,
-} from "../abenteuer/regeln/zeitwertung";
+import { genutzteZeitMs, MINDESTZUEGE_ZEITWERTUNG, ZUEGE_JE_PARTIE } from "./zeitwertung";
 import { WERTUNGSTEMPI, wertungstempo, type Wertungstempo } from "./elomodell";
 import type { Partie } from "./partie";
 

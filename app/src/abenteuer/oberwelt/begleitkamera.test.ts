@@ -30,8 +30,20 @@ describe("begleitfigur", () => {
     expect(begleitfigur(wegauftraege("held>dash;victor>held"), false, lage, HELD)).toBeNull();
   });
 
+  it("nur nebenbei: die Figur, wenn erzählt wird oder sie selbst spricht (Ghost Town, Saloon)", () => {
+    const weg = wegauftraege("victor>saloonTuer>nebenbei");
+    expect(begleitfigur(weg, false, lage, HELD, "erzaehler")).toBe("victor");
+    expect(begleitfigur(weg, false, lage, HELD, "victor")).toBe("victor");
+    expect(begleitfigur(weg, false, lage, HELD, "juno")).toBeNull();
+    expect(begleitfigur(wegauftraege("held>dash>nebenbei"), false, lage, HELD, "erzaehler")).toBe(
+      null,
+    );
+  });
+
   it("Wege nebenbei und Figuren, die nicht auf der Karte stehen, zählen nicht", () => {
-    expect(begleitfigur(wegauftraege("victor>held>nebenbei"), false, lage, HELD)).toBeNull();
+    expect(begleitfigur(wegauftraege("victor>held>nebenbei"), false, lage, HELD, "juno")).toBe(
+      null,
+    );
     expect(begleitfigur(wegauftraege("mama>bigJoe"), false, lage, HELD)).toBeNull();
     expect(begleitfigur(wegauftraege("held>dash>nebenbei;victor>held"), false, lage, HELD)).toBe(
       "victor",

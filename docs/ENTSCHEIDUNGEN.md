@@ -10064,3 +10064,14 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   bullies_auftraege_10-12.md; offene Fragen nach Regel 9 entschieden (N3435): Spott nur über das
   Spiel mit Gegenstimme, Dex/Rae/Kip in Riverton, Silicon Bay, Capital Arena, Jugendliche,
   40 Münzen je Sieg und „Kühler Kopf“ für alle drei, Zeitvorgabe und 3+2 nach zwei Niederlagen.
+
+## Kampfmusik in der Partie und Musikblende (10.12.2026, S4)
+
+- Ursache „keine Kampfmusik“: Die Partie läuft in einer eigenen Vollbildansicht; beim Wechsel
+  dorthin verließ die Welt das Abenteuer und blendete alles aus, auch das eben gesetzte
+  Kampfthema. Jetzt führt die Hülle den Ton der Partie selbst (ton/usePartiemusik.ts); das Stück
+  war im Paket vorhanden.
+- Musikwechsel: erst aus (1,2 s bis null), dann ein (1,5 s), Vorschlag des Hauptchats übernommen
+  (ton/musikblende.ts). Ein Wechsel mitten in der Blende verwirft die geplanten Rampen des
+  einblendenden Stücks, damit es nicht später doch laut wird. Geräusche überblenden weiter wie
+  bisher (1,5 s zugleich).

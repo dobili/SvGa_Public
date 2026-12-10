@@ -32,6 +32,12 @@ import {
   type Zusatzthema,
 } from "../../training/zusatzaufgaben";
 import { streuwert } from "../oberwelt/belebung";
+import {
+  frischeAufgaben,
+  STAERKEBAND,
+  type Aufgabengedaechtnis,
+  type Aufgabenleser,
+} from "../regeln/aufgabengedaechtnis";
 import type { Aufgabenauftrag, Aufgabenergebnis, Figurname } from "../schnittstelle/aufgaben";
 import type { Rundenstart } from "../../ui/trainer/useRunde";
 import { hatSpieltext, tSpiel } from "../texte/texte";
@@ -125,18 +131,76 @@ function abwechselnd<T>(listen: readonly (readonly T[])[], anzahl: number): T[] 
   return ergebnis;
 }
 
+/** Die Kennung einer Aufgabe der Runde, für das Gedächtnis (regeln/aufgabengedaechtnis.ts). */
+export function kennungDerAufgabe(r: Rundenaufgabe): string {
+  return r.art === "zusatz" ? r.aufgabe.aufgabe.id : r.aufgabe.id;
+}
+
+/** Kennung und Schwierigkeit der Taktik- und Trainingsaufgaben (regeln/aufgabengedaechtnis.ts). */
+const LESER: Aufgabenleser<{ readonly id: string; readonly schwierigkeit: number }> = {
+  kennung: (a) => a.id,
+  schwierigkeit: (a) => a.schwierigkeit,
+};
+/** Dasselbe für Zusatzaufgaben (die Aufgabe steckt darin). */
+const ZUSATZLESER: Aufgabenleser<Zusatzaufgabe> = {
+  kennung: (z) => z.aufgabe.id,
+  schwierigkeit: (z) => z.aufgabe.schwierigkeit,
+};
+
+/**
+ * Eine Auswahl des Trainers mit Gedächtnis: Der Trainer liefert alle passenden in seiner
+ * Reihenfolge, das Gedächtnis wählt daraus die frischesten (Befund des Autors 10.12.2026).
+ */
+function mitGedaechtnis<T>(
+  runde: (liste: readonly T[], zahl: number) => T[],
+  stufe: number | null,
+  leser: NoInfer<Aufgabenleser<T>>,
+  gesehen: Aufgabengedaechtnis,
+): (liste: readonly T[], zahl: number) => T[] {
+  return (liste, zahl) => frischeAufgaben(runde(liste, liste.length), zahl, stufe, leser, gesehen);
+}
+
 /**
  * Feste Aufgaben einer Runde (runden.json `aufgaben`) in ihrer Reihenfolge; Kennungen, die die
- * Taktikdaten nicht kennen, fallen weg. Beispiel: Ambroses Probe [„taktik-l-gBG5o“] → das
- * Grundreihenmatt Td8#.
+ * Taktikdaten nicht kennen, fallen weg. War eine schon dran, kommt eine gleichwertige aus dem
+ * Bestand (gleiches Motiv, Schwierigkeit höchstens eine Stufe daneben), die länger nicht kam.
+ * Beispiel: Ambroses Probe [„taktik-l-gBG5o“] → das Grundreihenmatt Td8#; schon gesehen → ein
+ * anderes Grundreihenmatt ähnlicher Schwierigkeit.
  */
-function festeAufgaben(kennungen: readonly string[], taktik: readonly Aufgabe[]): Rundenaufgabe[] {
-  return kennungen.flatMap((id) =>
-    taktik
-      .filter((a) => a.id === id)
-      .slice(0, 1)
-      .map((aufgabe) => ({ art: "taktik" as const, aufgabe, motivAbfragen: false })),
+function festeAufgaben(
+  kennungen: readonly string[],
+  taktik: readonly Aufgabe[],
+  gesehen: Aufgabengedaechtnis,
+): Rundenaufgabe[] {
+  const genommen = new Set<string>();
+  return kennungen.flatMap((id) => {
+    const fest = taktik.find((a) => a.id === id);
+    if (!fest) return [];
+    const aufgabe =
+      gesehen[id] === undefined ? fest : gleichwertige(fest, taktik, genommen, gesehen);
+    genommen.add(aufgabe.id);
+    return [{ art: "taktik" as const, aufgabe, motivAbfragen: false }];
+  });
+}
+
+/** Eine gleichwertige Aufgabe, die länger nicht kam als `fest`; sonst `fest` selbst. */
+function gleichwertige(
+  fest: Aufgabe,
+  taktik: readonly Aufgabe[],
+  genommen: ReadonlySet<string>,
+  gesehen: Aufgabengedaechtnis,
+): Aufgabe {
+  if (fest.motiv === null) return fest;
+  const gleich = taktik.filter(
+    (a) =>
+      a.id !== fest.id &&
+      !genommen.has(a.id) &&
+      a.motiv === fest.motiv &&
+      Math.abs(a.schwierigkeit - fest.schwierigkeit) <= STAERKEBAND,
   );
+  const [ersatz] = frischeAufgaben(gleich, 1, fest.schwierigkeit, LESER, gesehen);
+  const zuletzt = (a: Aufgabe) => gesehen[a.id] ?? Number.NEGATIVE_INFINITY;
+  return ersatz && zuletzt(ersatz) < zuletzt(fest) ? ersatz : fest;
 }
 
 /**
@@ -149,8 +213,9 @@ export function rundenaufgaben(
   zusaetze: readonly Zusatzaufgabe[],
   zufall: Zufall = ZUFALL,
   weitere: Weitere = { fallen: [], strukturen: [] },
+  gesehen: Aufgabengedaechtnis = {},
 ): Rundenaufgabe[] {
-  if (auftrag.aufgaben) return festeAufgaben(auftrag.aufgaben, taktik);
+  if (auftrag.aufgaben) return festeAufgaben(auftrag.aufgaben, taktik, gesehen);
   const buch: Rundenaufgabe[] = auftrag.buchuebungen.flatMap((id) =>
     taktik
       .filter((a) => a.herkunft.quelle === "buch" && a.herkunft.uebung === id)
@@ -166,7 +231,7 @@ export function rundenaufgaben(
         zusaetze,
         (z) => passtZurRunde(auftrag, z.aufgabe),
         auftrag.anzahl,
-        (liste, zahl) => zusatzrunde(liste, wahl, zahl, zufall),
+        mitGedaechtnis((l, z) => zusatzrunde(l, wahl, z, zufall), stufe, ZUSATZLESER, gesehen),
       )
         .filter((z) => !buchkennungen.has(z.aufgabe.id))
         .map((aufgabe) => ({ art: "zusatz" as const, aufgabe }));
@@ -177,28 +242,45 @@ export function rundenaufgaben(
         taktik,
         (a) => passtZurRunde(auftrag, a),
         auftrag.anzahl,
-        (liste, zahl) => taktikrunde(liste, wahl, zahl, zufall),
+        mitGedaechtnis((l, z) => taktikrunde(l, wahl, z, zufall), stufe, LESER, gesehen),
       )
         .filter((a) => !buchkennungen.has(a.id))
         .map((aufgabe) => ({ art: "taktik" as const, aufgabe, motivAbfragen: false }));
     }
     // Themen „falle“ (Falle oder Köder, Kapitel 4) und „struktur“ (Bauernstrukturen, Kapitel 5).
     if (thema === "falle") {
-      return fallenrunde(weitere.fallen, stufe, auftrag.anzahl, zufall).map((aufgabe) => ({
+      const runde = mitGedaechtnis(
+        (l: readonly Fallenaufgabe[], z: number) => fallenrunde(l, stufe, z, zufall),
+        stufe,
+        LESER,
+        gesehen,
+      );
+      return runde(weitere.fallen, auftrag.anzahl).map((aufgabe) => ({
         art: "falle" as const,
         aufgabe,
       }));
     }
     if (thema === "endspiel") {
-      return endspielrunde(
-        weitere.endspiele ?? [],
-        { gruppe: "alle", stufe },
-        auftrag.anzahl,
-        zufall,
-      ).map((aufgabe) => ({ art: "endspiel" as const, aufgabe }));
+      const runde = mitGedaechtnis(
+        (l: readonly Endspielaufgabe[], z: number) =>
+          endspielrunde(l, { gruppe: "alle", stufe }, z, zufall),
+        stufe,
+        LESER,
+        gesehen,
+      );
+      return runde(weitere.endspiele ?? [], auftrag.anzahl).map((aufgabe) => ({
+        art: "endspiel" as const,
+        aufgabe,
+      }));
     }
     if (thema === "struktur") {
-      return strukturrunde(weitere.strukturen, stufe, auftrag.anzahl, zufall).map((aufgabe) => ({
+      const runde = mitGedaechtnis(
+        (l: readonly Strukturaufgabe[], z: number) => strukturrunde(l, stufe, z, zufall),
+        stufe,
+        LESER,
+        gesehen,
+      );
+      return runde(weitere.strukturen, auftrag.anzahl).map((aufgabe) => ({
         art: "struktur" as const,
         aufgabe,
       }));

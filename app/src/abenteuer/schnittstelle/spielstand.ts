@@ -281,12 +281,10 @@ export interface Abenteuerstand {
   readonly rueckmeldungOffen?: string | null;
   /** Ergebnis der zuletzt beendeten Runde, bis die Oberwelt es ausgewertet hat. */
   readonly aufgabenergebnis: Aufgabenergebnis | null;
-  /**
-   * Antworten der laufenden Runde bis jetzt, nach jeder Aufgabe gesichert (Spieltest „einstieg“,
-   * R5): Wer die App schließt, macht bei der nächsten offenen Aufgabe weiter; dieselben Aufgaben
-   * kommen aus der festen Saat der Kennung (anbindung/rundenaufgaben.ts). Fehlend oder null: keine.
-   */
+  /** Antworten der laufenden Runde bis jetzt (R5, Weitermachen mit fester Saat); null: keine. */
   readonly aufgabenzwischenstand?: Aufgabenergebnis | null;
+  /** Wann jede Aufgabe zuletzt kam (ms), damit sich Rätsel nicht wiederholen (aufgabengedaechtnis.ts). */
+  readonly aufgabenGesehen?: Readonly<Record<string, number>>;
   /** Stand je gespielter Runde (bestanden, Versuche), Grundlage für Clubstand.aufgabenreihe. */
   readonly runden: readonly Rundenstand[];
   /** Globale Ink-Variablen (über alle Szenen), etwa „ambroseVertrauen“: 3. */

@@ -18,6 +18,7 @@
  */
 import { raumpegel } from "./geraeuschraum";
 import { motivFuer } from "./motive";
+import { halteJetzt, MUSIK_AUS_S, Musikblende } from "./musikblende";
 import { Musikspuren, type Musikmessung } from "./musikspuren";
 import type { Mischlage } from "./spurenmischung";
 import { Puffervorrat } from "./puffervorrat";
@@ -31,6 +32,8 @@ export const UEBERBLENDEN_S = 1.5;
 export const AUSBLENDEN_S = 2;
 /** Eine Spur gilt als still unter diesem Pegel (exponentielle Rampen dürfen nicht bis 0). */
 const STILLE = 0.0001;
+/** Kürzeste Blende (Sekunden), damit eine Rampe nie auf ihren eigenen Startpunkt fällt. */
+const KUERZESTE_BLENDE_S = 0.01;
 
 /** Liest eine Paketdatei als Bytes; null, wenn es sie nicht gibt. */
 export type Laden = (pfad: string) => Promise<ArrayBuffer | null>;
@@ -81,6 +84,8 @@ export class Tonspieler {
   private readonly dialog: GainNode;
   /** Ortsthemen in Spuren (ton/musikspuren.ts); sonst spielt die Musik als eine Datei. */
   private readonly spuren: Musikspuren;
+  /** Wann die alte Musik still ist, ab wann die neue einsetzt (ton/musikblende.ts). */
+  private readonly blende = new Musikblende();
 
   constructor(
     private readonly ctx: AudioContext,
@@ -103,6 +108,7 @@ export class Tonspieler {
       this.anteil.karte,
       async (schluessel, pfade) => (await this.holeDatei(schluessel, pfade))?.puffer ?? null,
       (schluessel) => this.puffer.vergiss(schluessel),
+      this.blende,
     );
   }
 
@@ -160,7 +166,9 @@ export class Tonspieler {
     if (this.laufend[spur]?.angabe === angabe) return;
     if (spur === "musik" && angabe !== null && this.spuren.spielt(angabe)) return;
     const nummer = ++this.wunsch[spur];
-    const blende = angabe === null ? ausblenden : UEBERBLENDEN_S;
+    // Musik: erst bis null aus, dann das neue Stück ein (ton/musikblende.ts, 10.12.2026).
+    const musikAus = angabe === null ? ausblenden : MUSIK_AUS_S;
+    const blende = spur === "musik" ? musikAus : angabe === null ? ausblenden : UEBERBLENDEN_S;
     this.blendeAus(spur, blende);
     if (spur === "musik") this.spuren.stoppe(blende);
     if (angabe === null) return;
@@ -172,14 +180,21 @@ export class Tonspieler {
     ]);
     if (!geladen || nummer !== this.wunsch[spur]) return;
     const regler = this.ctx.createGain();
-    regler.gain.setValueAtTime(STILLE, this.ctx.currentTime);
-    regler.gain.exponentialRampToValueAtTime(1, this.ctx.currentTime + UEBERBLENDEN_S);
+    const jetzt = this.ctx.currentTime;
+    // Geräusche überblenden wie bisher; Musik setzt erst ein, wenn das alte Stück still ist.
+    const ein =
+      spur === "musik"
+        ? this.blende.einblenden(jetzt)
+        : { ab: jetzt, voll: jetzt + UEBERBLENDEN_S };
+    regler.gain.setValueAtTime(STILLE, jetzt);
+    regler.gain.setValueAtTime(STILLE, ein.ab);
+    regler.gain.exponentialRampToValueAtTime(1, ein.voll);
     regler.connect(this.ziel(spur));
     const quelle = this.ctx.createBufferSource();
     quelle.buffer = geladen.puffer;
     quelle.loop = !(ordner === "musik" && angaben.einmalig.has(geladen.stamm));
     this.verbinde(quelle, regler, ordner, geladen.stamm, angaben);
-    quelle.start();
+    quelle.start(ein.ab);
     this.laufend[spur] = { angabe, quelle, regler };
   }
 
@@ -262,12 +277,17 @@ export class Tonspieler {
     return this.raum;
   }
 
-  private blendeAus(spur: Spur, dauer: number): void {
+  private blendeAus(spur: Spur, voll: number): void {
     const alt = this.laufend[spur];
     if (!alt) return;
     this.laufend[spur] = null;
     const jetzt = this.ctx.currentTime;
-    alt.regler.gain.setValueAtTime(Math.max(alt.regler.gain.value, STILLE), jetzt);
+    // Musik: vom jetzigen Pegel aus (ein Stück mitten im Einblenden ist schneller still).
+    const dauer =
+      spur === "musik"
+        ? Math.max(this.blende.ausblenden(jetzt, alt.regler.gain.value, voll), KUERZESTE_BLENDE_S)
+        : voll;
+    halteJetzt(alt.regler.gain, jetzt);
     alt.regler.gain.exponentialRampToValueAtTime(STILLE, jetzt + dauer);
     alt.quelle.stop(jetzt + dauer);
   }

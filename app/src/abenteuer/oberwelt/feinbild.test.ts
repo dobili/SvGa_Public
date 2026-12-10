@@ -14,6 +14,8 @@ describe("feine Bilder mit fein 1,5", () => {
     expect([1, 2, 3].map((p) => bildpunkte(p, 2))).toEqual([2, 4, 6]);
     expect(dachfein(7, 1.5)).toBe(11);
     expect(dachfein([4, 7], 1.5)).toEqual([6, 11]);
+    // Schneeflächen (winter.ts, beta 10.12.2026): jede Kante auf ganze Bildpixel.
+    expect(dachfein([[1, 3, 9, 5]], 1.5)).toEqual([[2, 5, 14, 8]]);
   });
 
   it("Zuschnitt im Rahmen: ganze Bildpunkte, mindestens 1 × 1", () => {

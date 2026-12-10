@@ -4285,6 +4285,8 @@
     },
     "pd01KreolhausGelb": {
       "quelle": "spiel/eigene/flut/pd01KreolhausGelb.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausGelb.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4353,6 +4355,8 @@
     },
     "pd01KreolhausBlau": {
       "quelle": "spiel/eigene/flut/pd01KreolhausBlau.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausBlau.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4421,6 +4425,8 @@
     },
     "pd01KreolhausGruen": {
       "quelle": "spiel/eigene/flut/pd01KreolhausGruen.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausGruen.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,

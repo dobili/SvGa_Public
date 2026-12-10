@@ -262,6 +262,7 @@
       "moebel": "dd6Wasserturm",
       "feld": [150, 10]
     },
+    { "moebel": "dd12StationsschildDelacroix", "feld": [155, 8] },
     {
       "moebel": "dd12Wanderschild",
       "feld": [117, 9]

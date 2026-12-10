@@ -105,6 +105,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_kiefer_hoch.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kiefer_hoch.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 96,
       "maske_fein": [
@@ -173,6 +175,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_fichte_gross.png",
+      "quelle_fein": "spiel/eigene/f15/natur_fichte_gross.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 96,
       "maske_fein": [

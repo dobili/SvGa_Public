@@ -5,7 +5,7 @@
 // Straßengegner mit Uhr (Begegnung wegSiliconDelacroix.schiffskoch, Schnellschach 10 + 5, Sprüche
 // erlaubt), Mr. Guidry am Deich mit einer Weisheit (Kapitel 5), Funde Flaschenpost und Muschel.
 // Mama fährt mit (Helferin im Notzelt). Ambrose wird unruhig, je näher die Küste kommt.
-// Einstiege wie in orte.json: schiffskoch, guidry, zurueck_silicon, tafel, fund_flaschenpost,
+// Einstiege wie in orte.json: schiffskoch, guidry, tafel, fund_flaschenpost,
 // fund_muschel; seit Runde 6 auch kapitaen, ereignis_kapitaen, ladung, delfin, pumpenhaus, seite02,
 // finch_turm_a und spur_pm3 (Dokument 15, 2.5: das Kapitänsproblem).
 //
@@ -148,10 +148,6 @@ In the ferry's lounge hangs a board with three diagrams: “Understand the pawns
     -> END
 + [Back on deck]
     -> END
-
-=== zurueck_silicon ===
-The ferry will cast off again soon, back to Silicon Bay. #sprecher:erzaehler
--> END
 
 // ---------------------------------------------------------------- Funde
 

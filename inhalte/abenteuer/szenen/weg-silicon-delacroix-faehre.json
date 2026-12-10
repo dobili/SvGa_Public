@@ -1339,14 +1339,6 @@
       }
     },
     {
-      "name": "zurueckSilicon",
-      "feld": [14, 4]
-    },
-    {
-      "name": "zurueckSilicon",
-      "feld": [15, 4]
-    },
-    {
       "name": "tafel",
       "feld": [17, 35]
     },
@@ -1384,11 +1376,13 @@
     },
     {
       "name": "relingHeck",
-      "feld": [13, 5]
+      "feld": [13, 5],
+      "eigenschaften": { "ankunft": "14,4", "blick": "unten" }
     },
     {
       "name": "relingHeck",
-      "feld": [16, 5]
+      "feld": [16, 5],
+      "eigenschaften": { "ankunft": "15,4", "blick": "unten" }
     }
   ],
   "figuren": [

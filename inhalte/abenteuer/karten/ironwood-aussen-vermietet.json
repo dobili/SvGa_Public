@@ -23923,8 +23923,8 @@
      "id": 397,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 907,
-     "y": 897,
+     "x": 904,
+     "y": 902,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23933,7 +23933,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 901
+       "value": 906
       },
       {
        "name": "kollision",
@@ -23961,8 +23961,8 @@
      "id": 398,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 907,
-     "y": 912,
+     "x": 904,
+     "y": 918,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23971,7 +23971,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 916
+       "value": 922
       },
       {
        "name": "kollision",

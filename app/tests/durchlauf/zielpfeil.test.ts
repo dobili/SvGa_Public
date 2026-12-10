@@ -28,6 +28,7 @@ import {
   type Zielangabe,
 } from "../../src/abenteuer/oberwelt/zielsuche";
 import { ausgangsziel, ortsstufen } from "../../src/abenteuer/oberwelt/zielwege";
+import { ansprechfelder } from "../../src/abenteuer/oberwelt/ausloeserebene";
 import { findeKarte, kartenwissen, ladeSpieldaten, lies, type Kartenwissen } from "./welt";
 
 /** Schritte ohne Ziel oder ohne Weg, mit Grund. Schlüssel „quest#schritt“. */
@@ -83,20 +84,20 @@ function erreichbar(w: Kartenwissen): Set<string> {
   return gesehen;
 }
 
-/** Ist ein Feld am Objekt (darauf oder daneben) erreichbar? null, wenn es im Stand fehlt. */
+/**
+ * Ist ein Feld am Objekt erreichbar? Darauf, daneben oder, bei Figuren, über eine Theke zwei Felder
+ * weiter (ansprechfelder, dieselbe Regel wie das Spiel; Okoro hinter geschlossener Theke). null,
+ * wenn es im Stand fehlt.
+ */
 function objektErreichbar(karte: string, objekt: string): boolean | null {
   const w = kartenwissen(daten, karte, stand);
   const ding = w.dinge.find((d) => d.name === objekt);
   if (!ding || w.uebergangsfelder.size === 0) return null;
   const felder = erreichbar(w);
-  return ding.felder.some(({ x, y }) =>
-    [
-      [0, 0],
-      [1, 0],
-      [-1, 0],
-      [0, 1],
-      [0, -1],
-    ].some(([dx = 0, dy = 0]) => felder.has(`${x + dx},${y + dy}`)),
+  return ding.felder.some((f) =>
+    [f, ...ansprechfelder({ ...f, typ: ding.typ }, w.frei)].some(({ x, y }) =>
+      felder.has(`${x},${y}`),
+    ),
   );
 }
 

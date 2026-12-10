@@ -2715,8 +2715,9 @@
     {
       "name": "rosalind",
       "typ": "statist",
-      "feld": [38, 5],
+      "feld": [38, 4],
       "eigenschaften": {
+        "bild": "statist.rentnerin",
         "tun": "Marian Shaw sitzt vor dem Stellwerk auf der Bank, die rechte Hand im Verband, und wartet auf den Güterzug",
         "sitzt": "unten"
       }

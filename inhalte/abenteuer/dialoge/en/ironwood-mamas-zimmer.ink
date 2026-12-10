@@ -44,9 +44,9 @@ That ought to be illegal. #sprecher:omaRuth #stimmung:laechelt
 She makes hot chocolate and asks Juno questions as if Juno were the guest of honor. Juno answers every one. #sprecher:erzaehler
 // Spieltest Akt 2 (8.12.2026, Bündel G): Das Zimmer liegt neben der Küche (Szene ironwood-mamas-zimmer);
 // Oma Ruth und {held} gehen hinüber, statt in der Küche vom Zimmer zu erzählen.
-Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,5>nebenbei #schwenk:omaRuth
-She'll be cross with me. Let her. #sprecher:omaRuth #stimmung:laechelt
-Mom's old room, right next to the kitchen. From back then you only remember the hot chocolate, not this door. #sprecher:erzaehler #gehe:held>10,5 #schwenk:held
+Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt
+She'll be cross with me. Let her. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,10>nebenbei #schwenk:omaRuth
+Mom's old room, right next to the kitchen. From back then you only remember the hot chocolate, not this door. #sprecher:erzaehler #gehe:held>10,10 #schwenk:held
 A narrow bed with a purple blanket, a desk, a wardrobe. All still there. #sprecher:erzaehler
 Grandma Ruth takes a photo out of the desk drawer: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
 “State Youth Championship 2001. Final. Laura M., Steelworkers' Club Ironwood.” #sprecher:erzaehler
@@ -96,6 +96,8 @@ What else. #sprecher:ambrose #stimmung:laechelt
 // Szenenbild (30.11.2026): der Abendbus vor dem Glühen des Werks, dann die Küche zu Hause.
 = heimfahrt
 * [Take the evening bus home]
+    Until the bus leaves, the old museum guide takes you into the hall. In a new display case stands a miner's lamp; the little card in front of it is still blank. #sprecher:erzaehler #szenenbild:brueckeMuseumVitrine
+    Juno stands in front of the steam engine for a long time and writes nothing in her diary. That is rare for her. #sprecher:erzaehler #szenenbild:brueckeMuseumHalle
     The evening bus rumbles along the country road. The sky over the steelworks glows orange for a long time. #sprecher:erzaehler #szenenbild:abendbusIronwood #uhr:abend
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END

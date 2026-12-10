@@ -243,7 +243,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     2,
@@ -557,12 +557,19 @@
      "id": 3,
      "name": "tomas",
      "type": "figur",
-     "x": 64,
-     "y": 80,
+     "x": 144,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "unten"
+      }
+     ]
     },
     {
      "id": 4,
@@ -579,6 +586,11 @@
        "name": "sitzt",
        "type": "string",
        "value": "unten"
+      },
+      {
+       "name": "zustand",
+       "type": "string",
+       "value": "sitzboden"
       }
      ]
     },
@@ -596,7 +608,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "rechts"
+       "value": "links"
       }
      ]
     },
@@ -1307,7 +1319,7 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "2,9;3,9"
+   "value": "10,3;2,9;3,9"
   }
  ]
 }

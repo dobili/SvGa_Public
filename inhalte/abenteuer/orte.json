@@ -103,7 +103,7 @@
           "innen": true,
           "eingang": {
             "dialog": "maple-falls-wohnzimmer.diner_abend",
-            "wenn": "dinerAbendGesehen und nicht dinerAbendErlebt"
+            "wenn": "dinerLos und nicht dinerAbendErlebt"
           },
           "geraeusch": "klang/diner_kueche.m4a",
           "klangquellen": [
@@ -133,7 +133,7 @@
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter",
-          "wenn": "nicht dinerAbendGesehen oder dinerAbendErlebt"
+          "wenn": "nicht dinerLos oder dinerAbendErlebt"
         },
         {
           "kennung": "mapleFalls.mutterAussen",
@@ -174,7 +174,7 @@
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter_diner",
-          "wenn": "dinerAbendGesehen und nicht dinerAbendErlebt"
+          "wenn": "dinerLos und nicht dinerAbendErlebt"
         },
         {
           "kennung": "mapleFalls.coachDelgado",
@@ -1748,6 +1748,15 @@
           "name": "figur.botJohanna.name",
           "sprite": "figuren/bot-johanna.png",
           "dialog": "herausforderer-5.bot_johanna"
+        },
+        {
+          "kennung": "riverton.zane",
+          "name": "figur.zane.name",
+          "sprite": "figuren/skater-jo.png",
+          "dialog": "bullies.zane",
+          "gegner": "riverton.bullyZane",
+          "wenn": "ankunftRivertonGesehen",
+          "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
         }
       ],
       "ausloeser": [
@@ -2247,6 +2256,18 @@
           "name": "figur.botSamira.name",
           "sprite": "figuren/bot-samira.png",
           "dialog": "herausforderer-6.bot_samira"
+        },
+        {
+          "kennung": "lockport.ruben",
+          "name": "figur.ruben.name",
+          "sprite": "figuren/kapitaen.png",
+          "dialog": "lockport-aussen.kai"
+        },
+        {
+          "kennung": "lockport.imogen",
+          "name": "figur.imogen.name",
+          "sprite": "figuren/statist-18.png",
+          "dialog": "lockport-aussen.tafel_schleuse"
         }
       ],
       "ausloeser": [
@@ -2446,6 +2467,10 @@
             "kaufGesehen und nadelDesertSprings < 1": "winter"
           },
           "innen": false,
+          "eingang": {
+            "dialog": "ironwood-aussen.kauf",
+            "wenn": "joeAngerufen und nicht kaufGesehen"
+          },
           "musik": "musik/ironwood.m4a",
           "musik_nacht": "musik/ironwood.nacht.m4a",
           "zustaende": {
@@ -3741,6 +3766,15 @@
           "name": "figur.botWgmTanaka.name",
           "sprite": "figuren/bot-wgm-tanaka.png",
           "dialog": "herausforderer-8.bot_wgm_tanaka"
+        },
+        {
+          "kennung": "siliconBay.rae",
+          "name": "figur.rae.name",
+          "sprite": "figuren/bot-nele.png",
+          "dialog": "bullies.rae",
+          "gegner": "siliconBay.bullyRae",
+          "wenn": "ankunftSiliconBayGesehen",
+          "anspricht": "bullyRaeAngesprochen < 2 und nicht bullyRaeGespielt"
         }
       ],
       "ausloeser": [
@@ -4378,7 +4412,9 @@
           "zustaende": {
             "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json"
           },
-          "fassung_beim_betreten": ["simultanGedankt und nadelDesertSprings > 0"]
+          "fassung_beim_betreten": [
+            "simultanGedankt und nadelDesertSprings > 0"
+          ]
         },
         {
           "kennung": "portDelacroix.villa",
@@ -5083,7 +5119,7 @@
           "karte": "desertSprings.aussen",
           "art": "uebergang",
           "dialog": "desert-springs-aussen.highway",
-          "wenn": "endeAkt3Gesehen",
+          "wenn": "endeAkt3Gesehen und highwayAufbruchGesehen",
           "ziel": {
             "karte": "wegDesertSummit.diner",
             "ausloeser": "zurueckDesert"
@@ -7914,6 +7950,15 @@
           "name": "figur.botOmaIlse.name",
           "sprite": "figuren/bot-oma-ilse.png",
           "dialog": "herausforderer-9.bot_oma_ilse"
+        },
+        {
+          "kennung": "capitalArena.kip",
+          "name": "figur.kip.name",
+          "sprite": "figuren/bot-luis.png",
+          "dialog": "bullies.kip",
+          "gegner": "capitalArena.bullyKip",
+          "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "anspricht": "bullyKipAngesprochen < 2 und nicht bullyKipGespielt"
         }
       ],
       "ausloeser": [

@@ -1,7 +1,7 @@
 {
   "karte": "lockport.aussen",
   "art": "aussen",
-  "beschreibung": "Lockport, das Schleusendorf am Seitenarm (Variante A, nach dem Ortsdokument). Der Uferweg kommt am Ostrand vom Kanalweg und läuft am Nordufer entlang; dort stehen Wohnhäuser mit Gärten, ganz im Osten das Haus der Schleusenwärterin mit der Rätseltafel und der Glocke, und am Westende des Wegs der Bootsschuppen mit dem Tor zum Wasser. In der Mitte die Schleusenkammer, 28 Kacheln lang und 7 Reihen Wasser breit (Regel 10.64), zwischen Untertor und Obertor (über jedem Tor ein Fußgängersteg mit Geländerpfosten, R133; während der Herbstwartung mit breiten GESPERRT-Böcken, Sperre S3). Westlich das Hafenbecken, offen zum Fluss; darin liegt längs der Frachtkahn „Ashford Belle“ (24 × 5 Kacheln) unter seinen Lukendeckeln, am Kai Poller, Seile, Kisten und Fässer. Im Oberwasser östlich der Kammer Henriks Ruderboot an seinen Tauen, gegenüber der Werftplatz mit Werkstattschuppen. Hinter dem Kai das Gasthaus „Zur Schleuse“, die Eisenwaren und eine Reihe Holzhäuser, dazwischen gepflasterte Gassen zum Dorfplatz mit Brunnen, Linde und Bank; im Süden eine zweite Häuserreihe mit Gärten und Wäscheleinen an einer Hintergasse, dahinter Bäume.",
+  "beschreibung": "Lockport, das Schleusendorf am Seitenarm (Variante A, nach dem Ortsdokument). Der Uferweg kommt am Ostrand vom Kanalweg und läuft am Nordufer entlang; dort stehen Wohnhäuser mit Gärten, ganz im Osten das Haus der Schleusenwärterin mit der Rätseltafel und der Glocke, und am Westende des Wegs der Bootsschuppen mit dem Tor zum Wasser. In der Mitte die Schleusenkammer, 28 Kacheln lang und 7 Reihen Wasser breit (Regel 10.64), zwischen Untertor und Obertor (über jedem Tor ein Fußgängersteg mit Geländerpfosten, R133; während der Herbstwartung mit schmalen Absperrböcken auf dem Steg, Sperre S3). Westlich das Hafenbecken, offen zum Fluss; darin liegt längs der Frachtkahn „Ashford Belle“ (24 × 5 Kacheln) unter seinen Lukendeckeln, am Kai Poller, Seile, Kisten und Fässer. Im Oberwasser östlich der Kammer Henriks Ruderboot an seinen Tauen, gegenüber der Werftplatz mit Werkstattschuppen. Hinter dem Kai das Gasthaus „Zur Schleuse“, die Eisenwaren und eine Reihe Holzhäuser, dazwischen gepflasterte Gassen zum Dorfplatz mit Brunnen, Linde und Bank; im Süden eine zweite Häuserreihe mit Gärten und Wäscheleinen an einer Hintergasse, dahinter Bäume.",
   "boden": "gras",
   "wandart": "gras",
   "boeden": {
@@ -78,7 +78,8 @@
     },
     {
       "moebel": "ld18Steigleiter",
-      "feld": [44, 12]
+      "feld": [44, 12],
+      "zuschnitt": [0, 0, 0, 14]
     },
     {
       "moebel": "mf4BauernhausBreit",
@@ -235,18 +236,19 @@
       "versatz": [0, -2]
     },
     {
-      "moebel": "mf9AbsperrbockBreit",
+      "moebel": "ld18AbsperrbockSchmal",
       "feld": [30, 13],
-      "id": "sperreUntertor",
-      "versatz": [-8, 0],
-      "maske": ["...", ".##"]
+      "id": "sperreUntertor"
     },
     {
-      "moebel": "mf9AbsperrbockBreit",
+      "moebel": "ld18GelaenderLiegend",
+      "feld": [34, 12],
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "ld18AbsperrbockSchmal",
       "feld": [60, 13],
-      "id": "sperreObertor",
-      "versatz": [-8, 0],
-      "maske": ["...", ".##"]
+      "id": "sperreObertor"
     },
     {
       "moebel": "ld5Rettungsring",
@@ -636,7 +638,10 @@
     }
   ],
   "figuren": [
-    { "name": "botSamira", "feld": [48, 8] },
+    {
+      "name": "botSamira",
+      "feld": [48, 8]
+    },
     {
       "name": "botPhilipp",
       "feld": [37, 11]
@@ -644,6 +649,17 @@
     {
       "name": "botSvenja",
       "feld": [22, 11]
+    },
+    {
+      "name": "imogen",
+      "feld": [53, 9],
+      "blick": "rechts"
+    },
+    {
+      "name": "ruben",
+      "feld": [11, 20],
+      "sitzt": "oben",
+      "zustand": "sitzboden"
     }
   ],
   "belebung": [
@@ -828,29 +844,6 @@
         "verhalten": "ausweichen",
         "von": "60,47",
         "bis": "68,47"
-      }
-    },
-    {
-      "name": "imogen",
-      "typ": "statist",
-      "feld": [53, 9],
-      "eigenschaften": {
-        "tun": "steht mit dem Schlüsselbund an der Tafel",
-        "blick": "rechts",
-        "wann": "tag"
-      }
-    },
-    {
-      "name": "ruben",
-      "typ": "statist",
-      "feld": [11, 20],
-      "eigenschaften": {
-        "rolle": "hafen",
-        "tun": "sitzt auf dem Poller und sieht auf den Kahn",
-        "wann": "tag",
-        "blick": "rechts",
-        "zustand": "sitzboden",
-        "sitzt": "oben"
       }
     }
   ],

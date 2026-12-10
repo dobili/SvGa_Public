@@ -755,5 +755,12 @@
     "feld": [70, 34],
     "radius": 3,
     "knoten": "blick_capitalArena_innenstadt_taxi"
+  },
+  {
+    "karte": "lockport.aussen",
+    "feld": [14, 18],
+    "radius": 3,
+    "knoten": "blick_lockport_aussen_kai_brief",
+    "wann": "briefFuerRuben und nicht postErledigt"
   }
 ]

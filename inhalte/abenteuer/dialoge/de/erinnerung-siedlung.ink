@@ -154,9 +154,9 @@ Sie geht aus. #sprecher:erzaehler #pause:2
 // Begleiter. Der Übergang spielt diesen Dialog deshalb nach dem Wechsel im Laden (orte.json
 // rueckkehr, nachher); dort erscheint Ambrose und geht ans vernagelte Fenster (6,1).
 Mondlicht. Die Farben kehren zurück, und deine Hände sind deine – sie sind nass. #sprecher:erzaehler #erinnerung:aus #geist:ambrose
-Ambrose geht ans Fenster und sieht durch die Ritzen zwischen den Brettern die Straße hinunter, nach Norden. #sprecher:erzaehler #gehe:ambrose>6,3
+Ambrose geht ans Fenster und sieht durch die Ritzen zwischen den Brettern die Straße hinunter, nach Norden. #sprecher:erzaehler #gehe:ambrose>6,3 #szenenbild:zimmerObenMondAmbrose
 * [„Er ist angekommen. Hale hat es aufgeschrieben.“]
-- Ja. Gideon hat alles getan, worum ich ihn gebeten habe. #sprecher:ambrose #stimmung:still
+- Ja. Gideon hat alles getan, worum ich ihn gebeten habe. #sprecher:ambrose #stimmung:still #szenenbild:aus
 Er hat das Brett nach Maple Falls geschickt. Er hat einen Stein behauen. #sprecher:ambrose #stimmung:laechelt
 Er hat einem Fremden drei Tage die Stirn gekühlt. #sprecher:ambrose #stimmung:laechelt
 Hundertsechzig Jahre habe ich an Hale gedacht. Jeden Tag. #sprecher:ambrose #stimmung:nachdenklich

@@ -104,7 +104,7 @@ Hale. Der Mann, der jede Niete signiert. #sprecher:ambrose #stimmung:ueberrascht
 // Klangplan S57: Der Brief wird ohne Musik gelesen (nur die Glühbirne); nach „Ich warte.“
 // mindestens fünf Sekunden Stille; dann ambrose.hale (Kanon, am Schluss einstimmig).
 ~ briefGelesen = true
-Du brichst das Wachs. #sprecher:erzaehler #klang:siegel #musik:aus
+Du brichst das Wachs. #sprecher:erzaehler #klang:siegel #musik:aus #geist:ambrose #gehe:ambrose>14,5
 Zwölf Zeilen. Senkrecht, gerade, jede gleich lang. #sprecher:erzaehler #bild:hales_brief
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 27): Ambrose verschwand für das ganze Vorlesen.
 Du liest laut, bei einer Glühbirne, für jemanden, der sehr lange gewartet hat. #sprecher:erzaehler #geist:ambrose

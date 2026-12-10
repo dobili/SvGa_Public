@@ -64,7 +64,7 @@ VAR tageszeit = "tag"
 === ankunft_zu_fuss ===
 {ankunftPortDelacroixGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): an den Fassaden ist kein Flutstrich gezeichnet (Bildwunsch); pd9StrichQ16 ist die Fahrbahnmarkierung. Die Türen am Kai sind fleckig.
-    The levee path ends at the quay of Port Delacroix. The doors on the quay are stained at the bottom, where the water stood. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+    The levee path ends at the quay of Port Delacroix. The brown line runs along every house. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
@@ -76,14 +76,14 @@ I know this air. #sprecher:ambrose #stimmung:fern
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 28): keine Palme im Ausschnitt, Planen nur auf der Ruine.
 Narrow houses with wrought-iron balconies, shutters in green and blue. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): kein Flutstrich im Bild (Bildwunsch); die Haustür des rosa Hauses ist unten fleckig. Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
-The front doors are dark and stained at the bottom, at the same height on every house. #sprecher:erzaehler
+Along the walls of the houses, at hip height, runs a brown line, from house to house, dead straight. #sprecher:erzaehler
 * [“What's that?”]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Mama spricht, die Kamera kommt zu ihr zurück.
 - That's where the water stood. #sprecher:mutter #stimmung:nachdenklich #pause #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): die Ruine hat ein eingebrochenes Dach mit Planen und vernagelte Fenster.
 Further along the quay stands a house with a caved-in roof, tarps over it, the windows boarded up. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): das Schild „MAISON DE MUSIQUE“ hängt im Bild über der Tür (Bildwunsch: Ruine ohne Schild, dann der alte Satz).
-Above the entrance the old sign still hangs, faded and covered in salt stains. #sprecher:erzaehler
+Above the entrance only two bent screws are left. The sign has fallen off; inside, it leans against the wall. #sprecher:erzaehler
 The music house. My father tuned the organ in there. #sprecher:ambrose #stimmung:fern
 I used to sit under the gallery and wait until he was finished. #sprecher:ambrose #stimmung:fern
 * [Wait]
@@ -105,7 +105,8 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     The desert train heading west is waiting at the station. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
-    The train rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag
+    The train travels through the night. #sprecher:erzaehler #uhr:nacht
+    Then it rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1
 - else:
     A westbound train stands at the station. First you want to finish something here. #sprecher:erzaehler
 }
@@ -208,8 +209,10 @@ She sings softly while she works, something in French that sounds very old. #spr
 At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erzaehler #schwenk:remy
 Then he looks away. #sprecher:erzaehler
 * [Go to the tent]
-- Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #uhr:abend #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
-In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend
+- Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+At the quay Remy rehearses with the brass band. You listen from a bollard. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
+Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
+In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus
 “Maple Falls! We play under the old stone bridge now.” #sprecher:erzaehler
 “We've got a roof, no walls. Tamsin says that counts as a pavilion.” #sprecher:erzaehler
 “Eleven kids last Saturday. The stone sits in the middle.” #sprecher:erzaehler

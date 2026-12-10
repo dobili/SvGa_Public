@@ -20,6 +20,7 @@ from pipeline.abenteuer.bauweisen import (
     darf_ueberlappen,
     doppelte_eintraege,
     gelaender_am_loch,
+    schliessen_sich_aus,
     vergroesserter_zaun,
 )
 from pipeline.abenteuer.belebung import lade_texte, pruefe_belebung, pruefe_standorte
@@ -259,6 +260,7 @@ def pruefe(
             erlaubt = anderer is not None and (
                 (not aussen and darf_ueberlappen(s["name"], anderer, moebel))
                 or vergroesserter_zaun(s, stuecke[feld], moebel)
+                or schliessen_sich_aus(s, stuecke[feld])
             )
             if feld in belegt and not erlaubt:
                 befunde.append(f"{s['name']} überlappt {belegt[feld]} bei {feld}")

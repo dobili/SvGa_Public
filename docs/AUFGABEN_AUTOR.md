@@ -634,6 +634,37 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Ironwood, die Duschkabinen in der Umkleide, das gerahmte Partieformular in Mamas Zimmer, die
       Birken am Rastplatz und der Treidelpfad an der Brücke.
       **Antwort:** „N2801 ok“ oder Ort und was stört.
+- [ ] N3440. **Kanalweg: Gartenhaus und Felder (deine Fotos vom 9.12.):** Schon umgesetzt,
+      Widerspruch genügt. Im eingezäunten Garten am Kanalweg (zwischen Riverton und Ironwood,
+      zwei Gartenhäuser, braun und rot) stand das Gartenhaus mit einer Ecke im Kohlbeet. Jetzt liegt das Beet
+      eine Spalte weiter rechts, der Zaun zum Nachbargarten (mit dem roten Gartenhaus) ist dafür
+      eine Spalte mitgerückt. Weiter südlich am Kanalweg, links vom Sandweg: Kohl- und
+      Kürbisfeld hatten links eine senkrechte Holzleiste mitten im Feld, und die erste
+      Gemüsereihe stand darauf. Ursache: Unter jedem Feld lag ein zweites, eine Spalte versetzt,
+      damit das Feld bis an den Kartenrand reicht. Jetzt liegt nur ein Feld direkt am Rand, ohne
+      Leiste. Dabei auch in Ironwood (zwei schmale Hochbeete an einem Sandweg): Der unterste Kohl stand auf dem Beetrahmen; jetzt zwei Kohlköpfe je Beet, beide
+      in der Erde. Eine neue Prüfung findet solche Fälle auf allen Karten.
+      **Antwort:** „N3440 ok“ oder was stört.
+- [ ] N3441. **Schilder in allen Fassungen einer Karte (deine Fotos vom 9.12.):** Das Blechschild
+      am Anleger in Riverton gab es seit dem 8.12. abends, aber nur in den Fassungen vor dem
+      Finale: Nach dem Finale (Nachspiel) fehlte es, obwohl der Text es nennt. Eine neue Prüfung
+      vergleicht jetzt jede Fassung mit der Grundkarte; sie fand zwei weitere Fälle, beide
+      behoben: das Wanderwegschild „Fernwanderweg – Pinewood Camp“ in Crossroads (fehlte, sobald
+      das Viehgatter offen ist) und die Kiste mit den Sportgeräten auf dem Schulhof der Hochebene
+      (fehlte vor dem Diplomtag, dort liegt der weiße Turm für Finch). Prüfe am Anleger, am
+      Wanderweg und an der Kiste, dass alles da ist.
+      **Antwort:** „N3441 ok“.
+- [ ] N3442. **Fahrräder: Juno grün, du rot (Spieltest 9.12.):** Schon umgesetzt, Widerspruch
+      genügt. Im Spiel fährst du (Held wie Heldin) ein rotes Rad, Juno ein grünes; so zeichnen es
+      die Radbilder. Der Text sagte aber: Mrs. Albescus Geschenk ist grün, und Juno „sitzt auf dem
+      Gepäckträger“ (klang nach Mitfahren). Jetzt: Mrs. Albescus Rad ist rot (Text im Schuppen,
+      Tagebuch „Fahrrad. Rot. Mit Schmetterling.“, das Bild unter der Plane ist rot gefärbt). Vor
+      dem Aufbruch nach Riverton „wartet Juno schon neben einem grünen Fahrrad, das sie sich beim
+      Nachbarn geliehen hat, eine Hand an der Klingel“, und dieses grüne Rad steht jetzt auch auf
+      dem Gehweg vor deinem Haus (bis du in Ironwood ankommst). Hast du dein Rad schon, steht im
+      Text „Dein rotes Rad lehnt daneben“, und im Zug lehnen beide Räder an der Tür (ohne
+      Zugbild, weil das Bild nur Junos Rad zeigt). Prüfe vor der Haustür und im Schuppen.
+      **Antwort:** „N3442 ok“ oder „N3442: Rad lieber grün“ (dann färbt Claude die Radbilder um).
 
 ### Spiel, Akt 3: Silicon Bay, Port Delacroix, Desert Springs
 
@@ -664,6 +695,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       **Antwort:** „N2715 ok“ oder was nicht klappt.
 
 ### Spiel: iPhone, Querformat, Dunkelmodus und Bedienung
+
+- [ ] N3443. **Kartenfächer ohne weißes Feld (deine Frage vom 9.12.):** Schon umgesetzt,
+      Widerspruch genügt. Der helle Kasten mit Goldrahmen unter dem Brett stammte aus der Zeit,
+      als dort nur Text und Knöpfe standen (Pixelrahmen-Entscheidung vom 9.11.). Seit die Karten
+      eigene Bilder mit hellen Rändern haben, verschwammen sie darauf, und der Rahmen kostete
+      Breite. Jetzt liegt der Fächer direkt auf dem Navy; Sätze wie „Coach Delgado ist
+      überheblich geworden“ stehen dort in Creme. Ohne Karten (nur dieser Satz) bleibt der Kasten.
+      Starte eine Partie mit Karten, hoch und quer, hell und dunkel.
+      **Antwort:** „N3443 ok“ oder „N3443: Kasten zurück“.
 
 - [ ] N2740. **Brett in Safari (26.11.2026, iPhone):** Auf dem iPhone in Safari (nicht als
       installierte App) eine Partie beginnen und den ersten Zug machen: Das Brett soll vom ersten
@@ -801,34 +841,6 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
 - [ ] N1052. **Wartung im Dashboard:** Zeigt der letzte Wartungslauf (Live-Seite, Links, CI,
       Abhängigkeiten) im Dashboard grün oder verständliche Befunde?
       Vorgeprüft: Wiki-Seiten bauen (app 389, spiel 94); Lauf selbst nur mit Zugang sichtbar.
-
-- [ ] N3424. PixelLab-Mappe Fahrrad (Befund 9.12.2026: Die Heldin fuhr draußen unsichtbar Rad,
-  darum immer schnell und mit Gehbildern). Bitte in PixelLab erzeugen, je Figur als neue Animation
-  am bestehenden Charakter (gleiches Aussehen, gleiche Größe):
-  Figuren: Held (held-0), Heldin (heldin-0) und Juno (einzige Begleiterin, die mitfährt, ab der
-  Reise Riverton–Ironwood). Mama, Ambrose und alle anderen fahren nie Rad.
-  Leinwand: 48 × 48 statt 32 × 32. Grund: Ein Rad von der Seite ist etwa 1,5-mal so lang wie die
-  Figur breit, schräg etwa 1,3-mal. 48 × 48 lässt die Figur im gleichen Maß (Kopf gleich groß,
-  nicht neu skalieren), die Füße bzw. Reifen stehen auf derselben Unterkante wie beim Gehen; die
-  App setzt die Bilder mittig unten an dieselbe Stelle. Breiter allein (64 × 32) reicht nicht,
-  weil Lenker und Kopf von vorn höher liegen.
-  Richtungen: 8 (S, SW, W, NW, N, NO, O, SO).
-  Animationen je Figur:
-  1. „Radfahren“: 8 Richtungen, 6 Bilder je Richtung (Pedale eine volle Umdrehung, Räder drehen).
-     Wortlaut: „riding a bicycle, pedaling, side view consistent with character, small red city
-     bike, same proportions as the character, feet on pedals, smooth loop“.
-  2. „Auf dem Rad stehen“: 8 Richtungen, 1 Bild (steht still, ein Fuß am Boden).
-     Wortlaut: „sitting on a bicycle, standing still, one foot on the ground, same bicycle“.
-  3. Freiwillig „Aufsteigen“: nur 4 Richtungen, 4 Bilder (die App kann ohne auskommen und blendet
-     sonst einfach um).
-  Fahrrad für alle drei gleich (rotes Stadtrad, wie im Schuppen von Mrs. Albescu); Juno darf ein
-  anderes Rad haben (Vorschlag: grün), damit man sie auseinanderhält.
-  Export: Sammelexport wie bisher nach ki-roh (selected_characters*.zip). Claude zieht ihn ein.
-  Schon so geplant in der App (Widerspruch genügt): Knopf „Absteigen/Aufsteigen“ neben dem
-  Joystick, nur draußen und nur mit Rad. Drinnen und an Türen steigt man von selbst ab, beim
-  Hinausgehen wieder auf, wenn man vorher gefahren ist. Zu Fuß gilt: wenig Ausschlag gehen, viel
-  rennen; auf dem Rad: wenig Ausschlag langsam fahren, viel schnell. Bis die Bilder da sind,
-  bleibt es bei Rennbildern im Radtempo (Stand 0.3.180).
 
 ## Teil 2: Entscheiden
 
@@ -1323,6 +1335,11 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       ein Kartenbild; das zeichnet Claude.
       Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
       **Antwort:** „N3423 geliefert“ (mit Dateinamen) oder „N3423: ohne Nr. X“.
+      Nachtrag 9.12.2026: 7. Gideon: „Sitting on an invisible chair, eyes open, hands on lap“
+         (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
+      Nachtrag 9.12.2026: 8. Victoria (Rivalin, nicht die Pullover-Fassung): „Sitting on an invisible
+         chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.
+
 - [ ] N3430. **Im Gespräch keine Knöpfe über dem Fenster (Schach-Abenteuer, hoch und quer):**
       Sprich eine Figur an. Solange das Gesprächsfenster offen ist, sind Menü ☰, die Reihe oben
       links (Tagebuch, Übungspartie, Reisen, Rad, Sonnenstand) und die Münzen weg und lassen sich
@@ -1343,6 +1360,10 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       ruhigen Zug. (3) Tippe in einem Gespräch zweimal schnell auf „Weiter“ oder den Aktionsknopf:
       Keine Zeile wird übersprungen, Zeilen mit Brett oder Bild bleiben etwas länger stehen.
       **Antwort:** „N3432 ok“ oder „N3432: Notiz“.
+      Nachtrag 9.12.2026: 7. Gideon: „Sitting on an invisible chair, eyes open, hands on lap“
+         (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
+      Nachtrag 9.12.2026: 8. Victoria (Rivalin, nicht die Pullover-Fassung): „Sitting on an invisible
+         chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.
 - [ ] N3433. **Ambrose geht, Sitzende bleiben sitzen (Schach-Abenteuer):** (1) Auf dem Dachboden
       in der Lektion („Ambrose geht am Fenster auf und ab“) und in Ghost Town („Er stellt sich
       neben dich“) geht Ambrose wirklich, auch in Erzählzeilen. (2) In der Hütte in Summit City

@@ -57,6 +57,7 @@ VAR novaHilfeZugesagt = false
 VAR vorrundeGeschafft = false
 VAR aussageGesehen = false
 VAR bildschirmeAus = false
+VAR publikumSteht = false
 VAR vorDemFinaleGesehen = false
 VAR finaleBesprochen = false
 VAR angesehenBanner = false
@@ -160,7 +161,7 @@ VAR nadelSummitCity = 0
     -> END
 - else:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 47): {rivale} sitzt auf der Bühne, nicht am Fanshop; er geht mit {held} hinüber (vor_dem_finale).
-    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} sitzt schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet oben auf der Bühne.} #sprecher:turnierleiterin #stimmung:neutral
+    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} {rivalin:steht|sitzt} schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet oben auf der Bühne.} #sprecher:turnierleiterin #stimmung:neutral
     -> END
 }
 
@@ -175,20 +176,24 @@ VAR nadelSummitCity = 0
 {
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
     Runde eins gegen Bea Lindqvist, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
-    Bea ist Maes große Schwester. Sie hat bei Mrs. Okafor gelernt. #sprecher:erzaehler #gehe:held>12,13;bea>15,13
-    Sie wartet und will ein Remis von jedem, der ungeduldig wird. #sprecher:erzaehler
+    // Spieltest 0.3.181 (S5, Punkt 7): Bea, Marcus und Tobias haben noch kein Stuhlbild (PixelLab-Mappe);
+    // bis dahin stehen sie vor ihrem Stuhl statt darauf (wie ohnesitzbild.json im Tagesablauf; daneben
+    // wären sie 4 Felder vom Helden am Rand des Bildausschnitts, sichtbarkeit.py).
+    Bea ist Maes große Schwester. Sie hat bei Mrs. Okafor gelernt. #sprecher:erzaehler #gehe:held>12,13;bea>15,14
+    Sie wartet und will ein Remis von jedem, der ungeduldig wird. #sprecher:erzaehler #stelle:held>12,13>sitzt:rechts
     -> runde1_spielen
 - not gespielt(ausgangCapitalArenaRunde2) or (alleGespielt() and ausgangCapitalArenaRunde2 != "sieg"):
     Runde zwei gegen Marcus Oyelaran, Tisch vier. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
-    Er sieht jede Gabel, bevor sie da ist. Er ist schnell und laut in seinen Zügen. #sprecher:erzaehler #gehe:held>10,13;marcus>7,13
+    Er sieht jede Gabel, bevor sie da ist. Er ist schnell und laut in seinen Zügen. #sprecher:erzaehler #gehe:held>10,13;marcus>7,14
+    Du setzt dich ihm gegenüber. #sprecher:erzaehler #stelle:held>10,13>sitzt:links
     -> runde2_spielen
 - not gespielt(ausgangCapitalArenaRunde3) or (alleGespielt() and ausgangCapitalArenaRunde3 != "sieg"):
     Tisch eins. Sinclair gegen … #sprecher:turnierleiterin #stimmung:ernst #musik:aus
     -> runde3_vorher
 - else:
     Runde vier gegen Tobias Wren, Tisch sechs, mit fester Uhr: fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
-    Er spielt, als würde das Haus brennen. Du behandelst die Uhr wie eine Figur, die du nicht vergisst. #sprecher:erzaehler #gehe:held>17,16;tobias>20,16
-    Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler
+    Er spielt, als würde das Haus brennen. Du behandelst die Uhr wie eine Figur, die du nicht vergisst. #sprecher:erzaehler #gehe:held>17,16;tobias>20,17
+    Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler #stelle:held>17,16>sitzt:rechts
     -> runde4_spielen
 }
 
@@ -215,7 +220,7 @@ VAR nadelSummitCity = 0
 // Nachspiel der Runde 3: Nova hat ihre erste Partie ohne Gerät schon hinter sich.
 {gespielt(ausgangCapitalArenaRunde3):
     Nova gibt dir noch einmal die Hand. Diesmal zittert sie kaum. #sprecher:erzaehler #gehe:held>7,10
-    Noch mal. Jetzt weiß ich, wie ich anfange. #sprecher:nova #stimmung:laechelt
+    Noch mal. Jetzt weiß ich, wie ich anfange. #sprecher:nova #stimmung:laechelt #stelle:held>7,10>sitzt:rechts
     -> runde3_spielen
 }
 // Lektorat 20.11.2026: Nach „Noch einen Moment.“ zittert ihre Hand nicht noch einmal zum ersten Mal.
@@ -225,7 +230,7 @@ VAR nadelSummitCity = 0
 }
 ~ novaHandGesehen = true
 Sie sitzt schon da, die Haare zurückgebunden, sodass man beide Ohren sieht. Das soll man bemerken. #sprecher:erzaehler #gehe:held>7,10;turnierleiterin>8,11
-Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Die Turnierleiterin hält ein Prüfgerät in der Hand. #sprecher:erzaehler
+Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Die Turnierleiterin hält ein Prüfgerät in der Hand. #sprecher:erzaehler #stelle:held>7,10>sitzt:rechts
 Nova gibt dir die Hand. Ihre zittert so, dass du es bis in den Ellbogen spürst. #sprecher:erzaehler
 Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, wie ich anfange. #sprecher:nova #stimmung:nachdenklich
 + [„Mit einem Bauern in der Mitte. Das machen alle.“]
@@ -365,7 +370,7 @@ Das ist mein Fehler, und er ist nicht klein. Die Kinder haben getan, was Erwachs
 - Das Halbfinale wird unter Funkaufsicht gespielt. Perfect Move ist von der weiteren Leitung entbunden. #sprecher:turnierleiterin #stimmung:nachdenklich
 Ich nenne einen Namen, weil er auf den Verträgen steht: Mr. Dorrance, Vertrieb. Er ist nicht mehr im Haus. #sprecher:turnierleiterin #stimmung:nachdenklich
 * [Zu den Wänden sehen]
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38): Die Bildschirme hängen nur an der Nordwand über den Tribünen, ohne Fassung „aus“ (Bildwunsch); Kamera dorthin.
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38): Die Bildschirme hängen nur an der Nordwand über den Tribünen; Kamera dorthin. Fassung „aus“ (ca12WandbildschirmAus) mit bildschirmeAus.
 - ~ bildschirmeAus = true
 Über den Tribünen gehen die Bildschirme aus. Einer nach dem anderen. #sprecher:erzaehler #klang:abschaltton #pause:2 #schwenk:ca7Banner
 -> aussage_victor
@@ -385,8 +390,10 @@ In Summit City hatte ich selbst eines in der Tasche. Ich hab es getragen. #sprec
 - {victorCedarCreekGesehen:Jemand hat mich gefragt, ob mir das Spaß macht. Vor einem Jahr, an einer Bushaltestelle. Ich hab ein Jahr für die Antwort gebraucht.|Ich hab mich jahrelang nicht gefragt, ob mir das Spaß macht. Ich hab ein Jahr für die Frage gebraucht.} #sprecher:victor #stimmung:nachdenklich
 Niemand klatscht. Aber hinten an der Wand richtet sich Ward auf, ganz gerade. #sprecher:erzaehler #schwenk:wardHalle
 Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehler #schwenk:bigJoeHalle
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Auf der Tribüne sitzen alle (Bild ohne Stehende, Bildwunsch); die Clubs stehen in der Halle.
-In der Halle stehen acht Clubs. Nova sucht auf der Tribüne, und sie findet ihre Eltern. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikum
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Seit dem Bild ca27TribuenePublikumSteht (S3) steht das Publikum auf der Tribüne.
+// Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026.
+~ publikumSteht = true
+Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,13>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
 Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral
@@ -415,7 +422,7 @@ Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleite
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 44): Kade spielt an Tisch zwei (wie Zeile 306 und 375), nicht an Tisch fünf.
 Am Nachmittag ruft die Turnierleiterin das Halbfinale aus: Tisch zwei. #sprecher:erzaehler #uhr:15 #gehe:held>15,16
 Kade Sterling gibt dir die Hand, ohne dich anzusehen. Er ist nicht unfreundlich. #sprecher:erzaehler
-Er ist nicht da. #sprecher:erzaehler
+Er ist nicht da. #sprecher:erzaehler #stelle:held>15,16>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 Am Rand schwenkt die Turnierleiterin ihr Prüfgerät, sieht auf die Anzeige und schüttelt den Kopf. #sprecher:erzaehler #gehe:turnierleiterin>16,17
 Er sucht an den Ohren. Seit das Mädchen ausgesagt hat, wissen die anderen, dass dort gesucht wird. #sprecher:ambrose #stimmung:nachdenklich
@@ -596,14 +603,22 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
 // Lektorat 20.11.2026: Nach „Gleich.“ dreht Victor die Taschen nicht ein zweites Mal um.
 {
 - finaleTischGesehen:
-    {rivale} sitzt im Lichtkreis und wartet. Die Taschen hängen noch nach außen. #sprecher:erzaehler #musik:aus #gehe:held>13,4;victor>16,4
+    {rivale} {rivalin:steht|sitzt} im Lichtkreis und wartet. Die Taschen hängen noch nach außen. #sprecher:erzaehler #musik:aus #gehe:held>13,4;victor>16,4
 - else:
     ~ finaleTischGesehen = true
-    Am Abend steht auf der Bühne ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,4
+    // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+    Bis zum Abend zeigt dir Nova die Stadt. In der Lobby des Spielerhotels hängen Kronleuchter und Schachbilder ohne Schrift. #sprecher:erzaehler #szenenbild:brueckeNovaHotel #uhr:11
+    Am Fluss lehnt ihr an der Brüstung einer Steinbrücke. Nova erzählt, wie ihr Vater das Gerät zum ersten Mal mitgebracht hat. #sprecher:erzaehler #szenenbild:brueckeNovaFluss #uhr:16
+    Am Abend steht auf der Bühne ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,4 #szenenbild:aus
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.
     {rivale} kommt in der weißen Jacke. {rv_Er} dreht vor der Schiedsrichterin die Taschen nach außen, obwohl niemand es verlangt. #sprecher:erzaehler #gehe:victor>16,4;turnierleiterin>held
 }
-Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:held>13,4>sitzt:rechts
+- else:
+    Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,4>sitzt:links #stelle:held>13,4>sitzt:rechts
+}
 + [„Ich bin bereit.“]
     {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")
@@ -644,11 +659,11 @@ Wie soll ich das denn aufschreiben? #sprecher:juno #stimmung:froh
 - Ganz hinten an der Wand steht Ward und hat den Kopf zur Seite gedreht, als stünde jemand neben ihr. #sprecher:erzaehler #schwenk:wardHalle
 Neben ihr ist ein hellerer Fleck vor der Wand, schmal, hochgeschlossen. Er sieht {rivale} nach. #sprecher:erzaehler
 Du kannst ihn nicht hören. Aber du weißt, dass er lächelt. #sprecher:erzaehler #pause:2
-{ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,5
+{ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} Die Tribünen stehen. #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,5 #szenenbild:siegerehrung
 {ausgangCapitalArenaFinale == "sieg":Die Landesmeisterschaft geht nach Maple Falls. Ehrlich gespielt, von der ersten Runde bis zum Finale.|Zweiter Platz der Landesmeisterschaft. Ehrlich gespielt, von der ersten Runde bis zum Finale.} #sprecher:turnierleiterin #stimmung:laechelt
 Gespielt in der {ligapunkte() >= 22:Gold-Liga|{ligapunkte() >= 16:Silberliga|Bronze-Liga}}, mit {ligapunkte()} Punkten aus den Clubs. #sprecher:turnierleiterin #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
-Mama kommt herüber und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held
+Mama kommt herüber und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 Ich hab jeden Zug gesehen. Die Grundreihe auch. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
 Als die Halle leer wird, gehst du hinaus auf die Treppe vor der Arena. #sprecher:erzaehler

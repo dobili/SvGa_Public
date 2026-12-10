@@ -5,6 +5,9 @@
  * Warum: Die Bots sollen nicht immer den besten Zug spielen, sondern menschlich streuen, und sie
  * sollen ohne die Engine testbar sein (Attrappe in den Tests). Die Engine (Stockfish oder
  * Fairy-Stockfish, Zusatzpaket von mittel-3) reicht die Partiehülle herein.
+ * Absichtlich getrennt von spiel/varianten/variantenstaerke.ts (Varianten mit Fairy-Stockfish,
+ * Wahl mit Kern tau): Beide sind eigens geeicht (4.12.2026); zusammenlegen erst bei der nächsten
+ * Eichung einer Sonderform (Durchsicht der Doppelstrukturen 10.12.2026).
  * Abhängigkeiten: keine.
  */
 

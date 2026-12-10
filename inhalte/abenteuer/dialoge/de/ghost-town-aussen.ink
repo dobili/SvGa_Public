@@ -54,17 +54,19 @@ VAR steinZeile = ""
 // den Laden und das Zimmer darüber.
 ~ ankunftGhostTownGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38 (006-023)): Ankunft war um 22 Uhr bei Nacht, der Text und das Zwischenbild am Grab erzählen den Tag; die Uhr springt auf den Tag.
+// Zeitbrücken (9.12.2026, uhrfolge „sprung“): Die Nacht wird erzählt.
+Ihr schlaft eine Nacht unter freiem Himmel und brecht früh auf. #sprecher:erzaehler
 Mit jedem Kilometer wird alles blasser. Das Rot der Erde, das Grün der Büsche, das Blau am Himmel. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
 Guck mal. Es sieht aus wie ein altes Foto. #sprecher:juno #stimmung:ueberrascht
 Die Stadt kommt ohne Schild. Häuser aus Brettern, die das Wetter silbern gemacht hat. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Der Balkon im Bild ist gerade (Bildwunsch abgesacktes Balkonende notiert).
-Ein Saloon mit einem morschen Balkon. #sprecher:erzaehler #schwenk:gt7SaloonFassade
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Das Bild saloon_fassade_abgesackt (S3) zeigt den abgesackten Balkon.
+Ein Saloon mit einem Balkon, der an einer Seite herunterhängt. #sprecher:erzaehler #schwenk:gt7SaloonFassade
 Es ist niemand da. Seit hundert Jahren. #sprecher:erzaehler
 Der Wind schiebt einen Busch über die Straße. #sprecher:erzaehler
 {abschiedGesehen: -> END}
-Hier. #sprecher:ambrose #stimmung:fern
+Hier. #sprecher:ambrose #stimmung:fern #schwenk:held #geist:ambrose
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 41 (006-023)): Ambrose war in dieser Zeile nicht im Bild.
-Er steht mitten auf der Straße und dreht sich langsam um sich selbst. #sprecher:erzaehler #schwenk:held #geist:ambrose
+Er steht mitten auf der Straße und dreht sich langsam um sich selbst. #sprecher:erzaehler
 Der Laden. Das war der Laden. #sprecher:ambrose #stimmung:nachdenklich
 Darüber war ein Zimmer. Es hatte eine Tapete mit Rosen. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe die Rosen gezählt, als ich nicht schlafen konnte. #sprecher:ambrose #stimmung:still
@@ -81,7 +83,9 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
     Der Bus fährt erst am Morgen. Du gehst noch einmal bis ans Ende des Gehsteigs. #sprecher:erzaehler #gehe:held>46,20
     -> nacht_ambrose
 - fernpartieGespielt:
-    Am nächsten Morgen hält ein Bus am Ortsrand: „Große Seen, Capital Arena“. {rivale} steigt mit dir ein. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
+    Die Nacht ist kurz und kühl. Du schläfst kaum, und es macht dir nichts. #sprecher:erzaehler
+    // Spieltest 0.3.181 (S5 Akt 4, Nr. 12): {rivale} fehlte am See, Held, Juno und Mama kamen auf Rädern an; der Bus fährt voraus.
+    Am nächsten Morgen hält ein Bus am Ortsrand: „Große Seen, Capital Arena“. {rivale} steigt ein. Ihr fahrt mit den Rädern am See entlang hinterher. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
     {not seeErreichtGesehen:
         ~ seeErreichtGesehen = true
         Hinter den Hügeln kommen die Farben zurück. Dann liegt ein See vor euch, so groß, dass man das andere Ufer nicht sieht. #sprecher:erzaehler
@@ -156,7 +160,7 @@ Er hat jeden Springerzug laut mitgezählt. Eins, zwei, und eins. #sprecher:ambro
 Ich habe ihn ganz vergessen. #sprecher:ambrose #stimmung:lachtOhneSpott
 Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 * [Nicken]
-- Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>grab
+- Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:held>51,35;juno>49,35
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
@@ -186,8 +190,12 @@ Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst
 ~ ambroseSagtEsGesehen = true
 // Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
 // und Mr. Pruitt sind im Saloon.
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (Begleiter lassen sich per #gehe nicht schicken; Logikfall notiert).
-Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (seit 0.3.178 gehen Begleiter mit #gehe, siehe die Zeile „Draußen liegt Mondlicht“).
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Der Tag in Ghost Town beginnt am Friedhof. Juno zeichnet die Holzkreuze ab, eins nach dem anderen. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9
+In der alten Schmiede hält Mr. Pruitt ein glühendes Hufeisen, und du schlägst mit dem Hammer zu. #sprecher:erzaehler #szenenbild:brueckeGhostSchmiede #uhr:12
+Am Nachmittag flimmert die Hitze über dem Gehsteig. Juno klebt Zettel ins Tagebuch. #sprecher:erzaehler #szenenbild:brueckeGhostGehsteig #uhr:15
+Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Glitzer ist für alles, was man nicht vergessen will. Das ist die Regel. #sprecher:juno #stimmung:froh
 Ich hab sie gemacht. #sprecher:juno #stimmung:froh
 Draußen liegt Mondlicht auf den Brettern. Die Stadt kommt dir nicht mehr leer vor. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei

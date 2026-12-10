@@ -18,6 +18,7 @@ import { aendere, speicherzustand, useSpeicher } from "../../speicher/speicher";
 import { kannWeichen, stelleZurueck } from "../../speicher/zurueckstellen";
 import { neuePartie, type Partie } from "../../spiel/partie";
 import { varianteVon } from "../varianten/alle";
+import { mitVorgabe } from "../regeln/zeitkarten";
 import { variantenengine } from "../../spiel/varianten/variantenengine";
 import { aktuelleWertung, verlaufDerZeitklasse } from "../../spiel/wertung";
 import { useMaiaBereit } from "../../ui/komponenten/einstellungen/maiastand";
@@ -116,7 +117,10 @@ async function legePartieAn(auftrag: Partieauftrag, mitMaia: boolean): Promise<s
         ? { ...grund.abenteuer, spielstand: platzkennung(platz) }
         : grund.abenteuer,
   };
-  const partie = neuePartie(einstellung, neueKennung(), new Date().toISOString());
+  const partie = mitVorgabe(
+    neuePartie(einstellung, neueKennung(), new Date().toISOString()),
+    auftrag.vorgabe,
+  );
   if (!partie) return null;
   // Eine offene Partie der App wird zurückgestellt, nie überschrieben (zurueckstellen.ts). Ist
   // der Platz dafür belegt, beginnt die Begegnung nicht.

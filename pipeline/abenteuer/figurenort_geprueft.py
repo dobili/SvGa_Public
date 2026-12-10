@@ -6,6 +6,10 @@ Stelle passt, obwohl das Werkzeug sie meldet. Neue Kandidaten erst ansehen, dann
 """
 
 GEPRUEFT: dict[str, str] = {
+    "ort:capitalArena.victor:capital-arena-halle.finale_angebot": (
+        "Bildzeile einer Stundenbrücke unter einem Szenenbild (zeitbruecken_09-12.md a2, 9.12.2026): "
+        "erzählt einen anderen Ort, die Karte ist verdeckt"
+    ),
     "ort:desertSprings.mamaZug:desert-springs-aussen.bahnhof": (
         "mamaZug wartet unsichtbar am Bahnhof (auftritt.wartet) und kommt nur in bahnhof_ende mit dem "
         "Morgenzug herein; danach geht sie als Begleiterin mit (Spieltest Akt 3)."
@@ -36,6 +40,14 @@ GEPRUEFT: dict[str, str] = {
     ),
     "abschied:cedarCreek.coachCedar:cedar-creek-aussen.zedernwald": (
         "Steht nur bis zur Ankunft des Teams (wenn: nicht teamAngekommen), lange vor dem Aufbruch."
+    ),
+    "abschied:cedarCreek.samCedar:cedar-creek-aussen.zedernwald": (
+        "Sam kommt nur in der Herbst-Bildfolge vor (Zeitbrücke B8, Clubraum in Maple Falls); er "
+        "verabschiedet sich hier nicht."
+    ),
+    "abschied:cedarCreek.samBibliothek:cedar-creek-aussen.zedernwald": (
+        "Sam kommt nur in der Herbst-Bildfolge vor (Zeitbrücke B8, Clubraum in Maple Falls); er "
+        "verabschiedet sich hier nicht."
     ),
     "abschied:cedarCreek.coachBibliothek:cedar-creek-aussen.zedernwald": (
         "Steht nur bis zur Nadel von Cedar Creek (wenn: nadelCedarCreek == 0), vor dem Aufbruch."

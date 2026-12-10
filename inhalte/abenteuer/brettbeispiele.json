@@ -249,10 +249,11 @@
     },
     {
       "kennung": "mamaspiess",
+      "partie": "Mamas Finale der Jugendmeisterschaft 2001, Zug 33 (Turm nach c3, Springer weg, Spieß)",
       "konzept": "Spieß",
       "konzeptEn": "Skewer",
-      "fen": "6kb/8/8/8/3Q4/8/8/2R3K1 w - - 0 1",
-      "zuege": ["Rc3"],
+      "fen": "4r1kb/1pq2p1p/p5p1/4n3/3Q4/3B4/PP3PPP/2R2RK1 w - - 0 33",
+      "zuege": ["Rc3", "Ng4"],
       "bilder": [
         {
           "nach": 0,
@@ -267,7 +268,13 @@
         },
         {
           "nach": 1,
-          "pfeile": [],
+          "pfeile": [
+            {
+              "von": "e5",
+              "nach": "g4",
+              "farbe": "gold"
+            }
+          ],
           "felder": [
             {
               "feld": "h8",
@@ -276,7 +283,7 @@
           ]
         },
         {
-          "nach": 1,
+          "nach": 2,
           "pfeile": [
             {
               "von": "h8",
@@ -1011,27 +1018,14 @@
       "kennung": "karteEndspielkompass",
       "konzept": "Endspielkompass",
       "konzeptEn": "Endgame Compass",
-      "buch": "8.19",
-      "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+      "buch": "11.56",
+      "fen": "6k1/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/6K1 w - - 0 1",
       "zuege": [],
       "bilder": [
         {
           "nach": 0,
           "pfeile": [],
-          "felder": [
-            {
-              "feld": "d5",
-              "farbe": "gold"
-            },
-            {
-              "feld": "e5",
-              "farbe": "gold"
-            },
-            {
-              "feld": "f5",
-              "farbe": "gold"
-            }
-          ]
+          "felder": []
         }
       ],
       "pruefung": [
@@ -1070,8 +1064,8 @@
       "kennung": "kartePhasenblick",
       "konzept": "Phasenblick",
       "konzeptEn": "Phase Sense",
-      "buch": "12.6",
-      "fen": "3r2k1/pp3pp1/2nb3p/3p4/8/2P1BN2/PP3PPP/3R2K1 w - - 0 1",
+      "buch": "11.63",
+      "fen": "2r3k1/3n1pp1/2p1b2p/8/4P3/2R3NP/5PP1/3B2K1 w - - 1 36",
       "zuege": [],
       "bilder": [
         {

@@ -97,6 +97,15 @@ VAR rv_ihm = "ihm"
 VAR rv_Ihm = "Ihm"
 VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
+VAR studientageGesehen = false
+VAR joeAngerufen = false
+VAR angelnOffen = false
+VAR angelnGesehen = false
+VAR weihnachtenGesehen = false
+VAR dinerLilyOffen = false
+VAR lilyKreideGesehen = false
+VAR dinerLos = false
+VAR lilyGetroffen = false
 
 === mutter ===
 {
@@ -111,10 +120,14 @@ VAR rv_Sein = "Sein"
     -> END
 - ersteLektionBesprochen and not ersterAbendGesehen: -> erster_abend
 - kenntHale and nadelMapleFalls > 0 and not aufbruchGesehen: -> aufbruch
+- studientageGesehen and not joeAngerufen: -> joe_ruft_an_zuhause
+- einladungGesehen and not weihnachtenGesehen: -> weihnachten_zuhause
 - fotoGefunden and not mamaFotoGesehen: -> mama_foto
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
 - joGetroffen and not dinerAbendGesehen: -> diner_einladung
+- dinerLilyOffen and not dinerLos and (lilyKreideGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> diner_los
+- dinerLilyOffen and not dinerLos: -> diner_warten
 - epilogGesehen and not postGesehen: -> post_nach_epilog
 - else: -> mutter_alltag
 }
@@ -263,9 +276,11 @@ Brett nicht verlieren. #sprecher:mutter #stimmung:froh
 // Kapitel 27, erster Teil (Roman). Mamas Erzählung ohne Musik; bei „jede Nacht“ Mamas Thema,
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
-Du legst das Foto auf den Küchentisch. Dorthin, wo der Zettel gelegen hat. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-Am nächsten Nachmittag kommt Mama von der Frühschicht. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15+1
-Dann sieht sie es. #sprecher:erzaehler
+// Spieltest 0.3.181 (S5): Mama stand schon am Abend im Zimmer, als sie „am nächsten Nachmittag“
+// kam. Jetzt sagt {held} noch nichts und geht nach oben; das Foto deckt den Zeitsprung (Großbild).
+Du sagst noch nichts. Du legst das Foto auf den Küchentisch, dorthin, wo der Zettel gelegen hat, und gehst nach oben. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank #bild:foto2001
+Am nächsten Nachmittag kommt Mama von der Frühschicht. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15+1 #bild:foto2001
+Dann sieht sie es. #sprecher:erzaehler #bild:aus
 * [„Das hat mir Oma Ruth gegeben.“]
 - Sie sucht mit einer Hand nach Halt. #sprecher:erzaehler
 Der nächste Stuhl ist zu weit weg. Sie bleibt stehen. #sprecher:erzaehler #pause:2
@@ -280,8 +295,10 @@ Ich sage das nicht, um anzugeben. #sprecher:mutter #stimmung:erzaehlt
 Im Finale stand ich auf Gewinn. Joe stand hinten an der Wand und hat sich nicht getraut zu atmen. #sprecher:mutter #stimmung:nachdenklich
 Zug dreiunddreißig. Ich sehe nur meinen Angriff. #sprecher:mutter #stimmung:nachdenklich
 Ich ziehe den Turm vor, hinter meine Dame, auf dieselbe Schräge. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess
-Und ganz hinten, am anderen Ende des Brettes, steht sein Läufer und sieht die Schräge entlang. Seit zwanzig Zügen. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess.1
-Die Dame muss weg, und der Turm dahinter fällt. Ein Spieß. #sprecher:mutter #stimmung:bitter #brett:mamaspiess.2
+// Befund des Autors 9 (9.12.2026): Das Diagramm ist jetzt Mamas Partie (Zug 33, mamaspiess): Der Läufer
+// steht seit Langem hinter seinem Springer; der Springer springt weg, und die Schräge ist offen.
+Und ganz hinten, am anderen Ende des Brettes, steht sein Läufer, hinter seinem eigenen Springer. Seit zwanzig Zügen. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess.1
+Der Springer springt weg, und der Läufer sieht die Schräge entlang. Die Dame muss weg, und der Turm dahinter fällt. Ein Spieß. #sprecher:mutter #stimmung:bitter #brett:mamaspiess.2
 Das Einfachste, was es gibt. #sprecher:mutter #stimmung:bitter
 Ich hab den Läufer nicht gesehen. Fünfundzwanzig Jahre, und ich sehe ihn jede Nacht. #sprecher:mutter #stimmung:bitter #musik:mama #pause:2
 „Wenn ich angreife, sehe ich nichts anderes. Aufpassen!!“ Sie hat es mit dreizehn ins blaue Heft geschrieben. #sprecher:erzaehler
@@ -304,15 +321,48 @@ Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmu
 -> mama_fahrt
 
 === mama_fahrt ===
-// Bewusst ohne Satz und Szenenbild (30.11.2026): Die Fahrt erzählt der Eingangsdialog der Kantine
-// (ironwood-kantine.mama_ankunft, #szenenbild:autofahrtIronwood), der genau dann kommt
-// (mamaFotoGesehen und nicht mamaInKantine, wie dieser Knoten); hier stünde sie doppelt.
+// Die Fahrt selbst erzählt der Eingangsdialog der Kantine (ironwood-kantine.mama_ankunft,
+// #szenenbild:autofahrtIronwood, 30.11.2026); hier steht nur die Woche davor (Zeitbrücke B4).
 * [Am Samstag mit Mama nach Ironwood fahren]
+    // Zeitbrücke B4 (docs/spiel/auftraege/zeitbruecken_09-12.md): Die Woche bis Samstag als
+    // Bildfolge, ohne freies Spiel, denn die Wahl ist schon die Brücke. Die Kantine stellt danach
+    // den Samstag (ironwood-kantine.mama_ankunft, #uhr:10+2).
+    Jede Nacht diese Woche brennt in der Küche noch Licht. Mama sitzt im Bademantel am Tisch, das blaue Heft offen, daneben ein Taschenschach. #sprecher:erzaehler #szenenbild:brueckeMamaKuechentisch #uhr:nacht #licht:nacht
+    Auf Station spielt sie in der Pause gegen sich selbst, den Kaffee neben sich auf der Bank. #sprecher:erzaehler #szenenbild:brueckeMamaStation #uhr:tag+3 #licht:tag
     ~ reise("ironwood.kantine", "kantineAusgang")
     -> END
 * [„Nicht jetzt.“]
     Samstag. Ich hab frei. #sprecher:mutter #stimmung:laechelt
     -> END
+
+// Zeitbrücke B1 (9.12.2026): Joes Anruf, wenn {held} vor der Minute freiem Spiel mit Mama spricht
+// (sonst ironwood-aussen.joe_ruft_an über zeitbruecken.json). Danach der Kauf in Ironwood.
+=== joe_ruft_an_zuhause ===
+~ joeAngerufen = true
+Mamas Telefon klingelt. Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehler #musik:aus
+Joe. Sie verkaufen das Werk. #sprecher:mutter #stimmung:verschlossen
+Ich fahr hin. Jetzt. #sprecher:mutter #stimmung:verschlossen
+* [„Ich komm mit.“]
+- Die ganze Fahrt sagt sie nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+~ reise("ironwood.aussen", "pfoertnerTuer")
+-> END
+
+// Zeitbrücke B2 (9.12.2026): Mama fragt zu Hause, wenn {held} vor der Minute freiem Spiel mit ihr
+// spricht (sonst ironwood-aussen.weihnachten_anruf über zeitbruecken.json).
+=== weihnachten_zuhause ===
+Oma Ruth fragt, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
+* [„Wir kommen.“]
+- ~ weihnachtenGesehen = true
+Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
+Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt dich zum Bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("ironwood.aussen", "bushaltestelle")
+-> END
+
+=== diner_warten ===
+Um sieben. Lily wartet draußen an ihrem Kreidebrett. #sprecher:mutter #stimmung:laechelt
+-> END
 
 === mutter_alltag ===
 // Je Akt eine Stufe (Querschnitt 17.11.2026), damit Mama nie hinter der Geschichte zurückbleibt:
@@ -398,7 +448,16 @@ Diner? Ich lade dich ein. #sprecher:mutter #stimmung:froh
 // spielt den Abend (diner_abend).
 // Spieltest Akt 1 (7.12.2026, Bündel 3): Der Abend im Diner lief um 8 Uhr morgens („Draußen ist es dunkel
 // geworden“); jetzt stellt der Weg dorthin die Uhr auf den Abend.
-- Am Abend nimmt Mama die Jacke vom Haken. Ihr geht die Hauptstraße hinunter, bis die Leuchtschrift vom Diner über euch summt. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
+- {tageszeit == "abend" or tageszeit == "nacht": -> diner_los}
+// Stundenbrücke H12 (Zeitbrücken, 9.12.2026): Bis zum Abend sind es Stunden. Mama bittet {held},
+// bis sieben zu Lily an ihr Kreidebrett vor dem Haus zu gehen (maple-falls-aussen.lily_kreide_neu).
+Um sieben gehen wir. Bis dahin: {lilyGetroffen:Lily|Das kleine Mädchen mit der Kreide} hat vorhin nach dir gefragt. Sie sitzt draußen vor dem Haus an ihrem Kreidebrett. #sprecher:mutter #stimmung:laechelt
+~ dinerLilyOffen = true
+-> END
+
+=== diner_los ===
+~ dinerLos = true
+Am Abend nimmt Mama die Jacke vom Haken. Ihr geht die Hauptstraße hinunter, bis die Leuchtschrift vom Diner über euch summt. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
 ~ reise("mapleFalls.diner", "dinerAusgang")
 -> END
 
@@ -476,8 +535,10 @@ Nicht Ironwood. #sprecher:mutter #stimmung:verschlossen
 * [„Warum?“]
 - Sie legt den Zettel hin, mit der Schrift nach unten. #sprecher:erzaehler
 Du fährst nach Riverton, du läufst durch Wälder, ich sage zu allem Ja. Dieses eine Mal sage ich Nein. #sprecher:mutter #stimmung:bitter
-Frag nicht. Bitte, nicht heute. #sprecher:mutter #stimmung:verschlossen
-Dann ist sie an der Tür, und die Tür ist zu. Der Wagen springt an und rollt die Einfahrt hinunter – Nachtschicht. #sprecher:erzaehler #klang:wagen #gehe:mutter>haustuer
+// Spieltest 0.3.181 (S5, Bericht Akt 2 Nr. 15): Mama stand noch in der Tür, als der Wagen schon fuhr;
+// jetzt geht sie mit ihrem letzten Satz, die nächste Zeile wartet, bis sie hinaus ist.
+Frag nicht. Bitte, nicht heute. #sprecher:mutter #stimmung:verschlossen #gehe:mutter>haustuer
+Dann ist sie an der Tür, und die Tür ist zu. Der Wagen springt an und rollt die Einfahrt hinunter – Nachtschicht. #sprecher:erzaehler #klang:wagen
 Deine Mutter hat Angst. Vor einer Stadt, das ist selten. #sprecher:ambrose #stimmung:nachdenklich #musik:mapleFalls.klavier
 Vor Menschen hat man Angst, vor Schulden, vor dem Zahnarzt. Aber vor einer Stadt. #sprecher:ambrose #stimmung:nachdenklich
 // Lektorat 27.11.2026: Mama sagt „Nicht Ironwood.“, nicht „nicht zum Turnier“. Die Unterscheidung
@@ -492,9 +553,11 @@ Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprech
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
-// Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
-Am Samstag klingelt es draußen. Vor der Haustür wartet Juno, den Rucksack schon auf dem Rücken. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
-~ reise("mapleFalls.aussen", "start")
+// Lektorat 1.12.2026: Das rote Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
+// Zeitbrücke B3 (9.12.2026): Bis Samstag vergehen Tage. Statt „Am Samstag klingelt es“ lädt Juno
+// nach etwa einer Minute freiem Spiel (oder beim nächsten Ansprechen) zum Angeln mit Sam ein
+// (maple-falls-aussen.angeln_einladung, zeitbruecken.json samAngeln); die Woche ist eine Bildfolge.
+~ angelnOffen = true
 -> END
 
 // ---------------------------------------------------------------- Nach dem Abspann: ein Jahr Post

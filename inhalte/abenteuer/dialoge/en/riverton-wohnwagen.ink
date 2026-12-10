@@ -49,7 +49,10 @@ Put it somewhere people play. #sprecher:slick #stimmung:nachdenklich
 It's cold and heavy. #sprecher:erzaehler #pause:2
 There's already a barrier in front of the pavilion. They're stacking crates beside it. #sprecher:slick #stimmung:bitter
 * [Go outside]
-- -> slick_fluss
+- Wait. Help me pack the cans. They're coming with me, wherever I go. #sprecher:slick #stimmung:nachdenklich
+You wrap every trophy in newspaper. For each one Slick tells you the game he won it for, every move of it. Juno writes it down until her pen runs dry. #sprecher:erzaehler
+By the time the last can is in the box, it's dark outside. Slick tapes the box shut and writes “Fragile” on it, twice. #sprecher:erzaehler
+-> slick_fluss
 
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===
@@ -77,7 +80,7 @@ And a man with soda-can trophies can't fully do either. What does that mean? #sp
 // Lektorat Akt 2 (17.11.2026): der Anlass für Ironwood. Juno liest die Nachricht des Coachs; den
 // Zettel zeigt {held} zu Hause Mama (maple-falls-wohnzimmer.nicht_ironwood, Quest ironwood.turnier).
 === turnier_nachricht ===
-Juno looks at her phone. The light from the screen turns her face blue. #sprecher:erzaehler #pause
+Juno steps up beside you and looks at her phone. The light from the screen turns her face blue. #sprecher:erzaehler #pause #gehe:juno>held
 Coach Delgado texted. Friendly tournament in Ironwood, at the Steelworkers' Club. #sprecher:juno #stimmung:ueberrascht
 Four boards. Three exclamation marks. #sprecher:juno #stimmung:ueberrascht
 The permission slip is at your place. Your mom has to sign it. #sprecher:juno #stimmung:laechelt

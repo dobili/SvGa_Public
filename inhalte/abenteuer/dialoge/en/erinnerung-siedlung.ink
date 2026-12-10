@@ -151,9 +151,9 @@ It goes out. #sprecher:erzaehler #pause:2
     -> END
 }
 Moonlight. The colors come back, and your hands are your own – they're wet. #sprecher:erzaehler #erinnerung:aus #geist:ambrose
-Ambrose goes to the window and looks through the gaps between the boards down the street, to the north. #sprecher:erzaehler #gehe:ambrose>6,3
+Ambrose goes to the window and looks through the gaps between the boards down the street, to the north. #sprecher:erzaehler #gehe:ambrose>6,3 #szenenbild:zimmerObenMondAmbrose
 * [“It got there. Hale wrote it down.”]
-- Yes. Gideon did everything I asked of him. #sprecher:ambrose #stimmung:still
+- Yes. Gideon did everything I asked of him. #sprecher:ambrose #stimmung:still #szenenbild:aus
 He sent the board to Maple Falls. He carved a stone. #sprecher:ambrose #stimmung:laechelt
 He cooled a stranger's forehead for three days. #sprecher:ambrose #stimmung:laechelt
 For a hundred and sixty years I thought of Hale. Every day. #sprecher:ambrose #stimmung:nachdenklich

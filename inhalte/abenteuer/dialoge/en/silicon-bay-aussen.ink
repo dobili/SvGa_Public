@@ -78,7 +78,7 @@ VAR tageszeit = ""
 ~ ankunftSiliconBayGesehen = true
 It isn't cold in Silicon Bay. There's no snow. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6): der Akademiebau ist grauer Beton mit Fenstern in Reihen, keine Glasfassade (Bildwunsch).
-The buildings are grey and smooth, window after window in long rows. You can't tell where one ends. #sprecher:erzaehler #schwenk:sb5AkademieBau
+The buildings are made of glass. The other buildings are mirrored in them; you can't tell where one ends. #sprecher:erzaehler #schwenk:sb5AkademieBau
 It's quiet. Quiet like a room where a machine is running that you only notice when it switches off. #sprecher:erzaehler
 On the benches everyone sits alone, little chessboards on many screens. Nobody is playing against anybody. #sprecher:erzaehler #schwenk:mf9BankRechts
 * [Keep walking]

@@ -29,6 +29,8 @@ import { reserviere } from "./wegregister";
 export const GEHALTEN = "gehalten";
 /** Vorsilbe der Begleiter, die dem Helden folgen (gefolgeschicht.ts). */
 const GEFOLGE = "gefolge:";
+/** Vorsilbe des Geists neben dem Helden (begleiterschicht.ts). */
+const GEIST = "begleiter:";
 /** Gehzeit je Kachel (ms), wie Figuren (fuehrungsschicht.ts). */
 const MS_JE_KACHEL = 260;
 /** Ausblenden in einem Übergang (ms). */
@@ -44,7 +46,9 @@ export function begleiterNamens(
 ): Phaser.GameObjects.Sprite | null {
   const gefolge = z.szene.children.getByName(`${GEFOLGE}${name}`);
   if (gefolge instanceof Phaser.GameObjects.Sprite) return gefolge;
-  const geist = z.szene.children.getByName(name);
+  // Der Geist neben dem Helden heißt „begleiter:NAME“ (begleiterschicht.ts; Spieltest 0.3.181:
+  // `#gehe:ambrose>…` fand ihn unter dem bloßen Namen nicht), ein erschienener Geist nur „NAME“.
+  const geist = z.szene.children.getByName(`${GEIST}${name}`) ?? z.szene.children.getByName(name);
   const ohneKoerper =
     geist instanceof Phaser.GameObjects.Sprite && !(geist instanceof Phaser.Physics.Arcade.Sprite);
   return ohneKoerper ? geist : null;

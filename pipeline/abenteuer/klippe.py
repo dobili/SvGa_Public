@@ -246,13 +246,16 @@ def hochseite(zeilen: list[str], x: int, y: int) -> str | None:
     einer Felswand fort; die Hochfläche liegt auf der Seite, auf der die Wand am Fuß der Spalte
     weiterläuft. Beispiel: Wand von Spalte 0 bis 17, darüber eine Spalte „#“ bei 17 bis zum
     Kartenrand → „links“ (links oben, rechts unten).
-    Sonderfall: Spalte ohne Wand am Fuß (frei stehender Pfosten aus „#“) → None.
+    Sonderfall: Spalte ohne Wand am Fuß (frei stehender Pfosten aus „#“) → None. In der obersten
+    Reihe zählt ein Randfeld mit Boden dahinter als Boden.
     """
     unten = y
+    # Ein Randfeld der obersten Reihe mit Boden dahinter zählt als Boden (_zeigt_boden), sonst brach
+    # die Suche dort sofort ab und die Kante lag auf der falschen Seite (Bahndamm, Befund 25 d).
     while (
         _ist_wand(zeilen, x, unten)
-        and not _ist_wand(zeilen, x - 1, unten)
-        and not _ist_wand(zeilen, x + 1, unten)
+        and _zeigt_boden(zeilen, x - 1, unten)
+        and _zeigt_boden(zeilen, x + 1, unten)
     ):
         unten += 1
     if not _ist_wand(zeilen, x, unten):

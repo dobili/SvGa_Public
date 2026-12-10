@@ -611,7 +611,7 @@
      "name": "mf12InnentuerHolz",
      "type": "moebel",
      "x": 96,
-     "y": 16,
+     "y": 0,
      "width": 16,
      "height": 48,
      "rotation": 0,
@@ -657,7 +657,7 @@
      "name": "cc4RegalD",
      "type": "moebel",
      "x": 160,
-     "y": 16,
+     "y": 19,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -666,7 +666,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 59
       },
       {
        "name": "kollision",

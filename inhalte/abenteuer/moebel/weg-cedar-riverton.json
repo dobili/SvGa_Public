@@ -661,7 +661,9 @@
       "art": "gleis",
       "ebene": "boden",
       "zustand": "gebraucht",
-      "stil": "industrie"
+      "stil": "industrie",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "wc5Bank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Bench_Horizontal.png",
@@ -937,6 +939,7 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Brown_Wood_Storage.png",
       "breite": 48,
       "hoehe": 64,
+      "dach": [[0, 0, 48, 26], [0, 32, 5, 34], [43, 32, 48, 34], [0, 30, 10, 32], [38, 30, 48, 32], [0, 28, 14, 30], [34, 28, 48, 30], [0, 26, 19, 28], [29, 26, 48, 28]],
       "kollision": true,
       "art": "haus",
       "blick": "unten",
@@ -968,6 +971,7 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Red_Brown_Wood_Storage.png",
       "breite": 48,
       "hoehe": 64,
+      "dach": [[0, 0, 48, 26], [0, 32, 5, 34], [43, 32, 48, 34], [0, 30, 10, 32], [38, 30, 48, 32], [0, 28, 14, 30], [34, 28, 48, 30], [0, 26, 19, 28], [29, 26, 48, 28]],
       "kollision": true,
       "art": "haus",
       "blick": "unten",
@@ -1127,11 +1131,12 @@
       "quelle": "spiel/eigene/bahn_durchlass.png",
       "breite": 48,
       "hoehe": 48,
-      "kollision": false,
+      "kollision": true,
+      "maske_fein": ["............", "............", "............", "............", "..########..", "..########..", "..########..", "..########..", "............", "............", "............", "............"],
+      "maske_fein_von_hand": "Der Durchlass ist kein Weg (dahinter ist der Damm gesperrt, der Dialog leuchtet nur hinein). Gesperrt ist die obere Hälfte der Öffnung und das Mauerwerk darüber, man steht höchstens unten im Eingang; vorher begehbar, Held und Juno standen auf dem Tunnel (Befund des Autors 9.12.2026, Sammlung Nr. 29).",
+      "sortierlinie": 47,
       "stil": "industrie",
-      "zustand": "alt",
-      "begehbar": true,
-      "begehbar_grund": "Durchgang, man geht hindurch"
+      "zustand": "alt"
     },
     "wc5Stufen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Stage_Stairs_Up.png",
@@ -1386,9 +1391,11 @@
       "stil": "industrie"
     },
     "wc14Stellwerk": {
-      "quelle": "spiel/eigene/stellwerk_ziegel.png",
+      "quelle": "spiel/eigene/stellwerk_ziegel_neu.png",
       "breite": 64,
       "hoehe": 63,
+      "dach": [[0, 0, 48, 26]],
+      "hinweis": "neu gezeichnet (Befund des Autors 9.12.2026, Nr. 28: altes Stellwerk sah schlecht aus), Gemini S28_2, werkzeuge/stellwerk_1012.py; Grundfläche wie vorher",
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

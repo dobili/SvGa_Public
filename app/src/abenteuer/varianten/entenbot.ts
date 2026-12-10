@@ -35,7 +35,10 @@ export interface Entenbotzug {
   readonly ente: Square;
 }
 
-/** Wert der Figuren für den Notplan (der König zählt am meisten: Schlagen gewinnt). */
+/**
+ * Wert der Figuren für den Notplan (der König zählt am meisten: Schlagen gewinnt). Absichtlich
+ * nicht schach/stellung.steinwert: Im Entenschach ist der König schlagbares Material.
+ */
 const WERT: Record<Role, number> = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 100 };
 
 /** Wert des Schlags eines Zuges (0 ohne Schlag). */

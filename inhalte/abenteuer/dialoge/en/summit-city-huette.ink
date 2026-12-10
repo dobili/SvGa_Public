@@ -47,6 +47,7 @@ VAR reiheHaraldsenBestanden = false
 VAR erinnerungHastingsBestanden = false
 VAR erinnerungHastingsBesprochen = false
 VAR victorKriseGesehen = false
+VAR brueckeWardGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
 VAR endeSummitCityClubkampf = ""
@@ -110,6 +111,7 @@ In the armchair by the fire a woman sits reading. She doesn't look up. #sprecher
 - not (reiheKitBestanden and reiheHaraldsenBestanden): -> ward_reihe_offen
 - not fernpartieEndspielGesagt: -> abend_fernpartie
 - not wardBleibGesehen: -> ward_bleib
+- not brueckeWardGesehen: -> ward_woche
 - not victorKriseGesehen: -> victor_krise
 - not victorSeiteGegeben: -> ward_victor_fort
 - studieDabei and nadelSummitCity == 0: -> ward_studie
@@ -415,6 +417,15 @@ Ward doesn't know where it came from. #sprecher:erzaehler
 }
 -> END
 
+=== ward_woche ===
+~ brueckeWardGesehen = true
+Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimmung:neutral
+On the first morning you chop wood in the snow. Ward stacks the logs without counting and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
+On the fourth day you climb on snowshoes up to the mountain station. At the top the cable car disappears into the white. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
+-> END
+
 === victor_krise ===
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 ~ victorKriseGesehen = true
@@ -423,7 +434,12 @@ Ward doesn't know where it came from. #sprecher:erzaehler
 On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
 Ward won't let him into the hut. #sprecher:erzaehler
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
-{rivale} sits down across from Ward in the wing chair and puts nothing on the table. You stand beside the board. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    {rivale} stands across from Ward by the wing chair and puts nothing on the table. You stand beside the board. #sprecher:erzaehler
+- else:
+    {rivale} sits down across from Ward in the wing chair and puts nothing on the table. You stand beside the board. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
+}
 {rivale}'s right hand stays in the jacket pocket. #sprecher:erzaehler
 After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen showed it to you: the bridge. #sprecher:erzaehler
 * [Watch]
@@ -439,7 +455,7 @@ A phone rings. The screen says “Dad”. #sprecher:erzaehler #klang:telefon
 - {rivale} throws something gray and flat onto the table. It skids across the board and knocks over the kings. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 It said plus two point one. The whole time. #sprecher:victor #stimmung:muede
 I did what it told me. #sprecher:victor #stimmung:muede
-{rivale} stands up. The wing chair stays where it is. #sprecher:erzaehler
+{rivalin:{rivale} steps back from the wing chair. It stays where it is.|{rivale} stands up. The wing chair stays where it is.} #sprecher:erzaehler #gehe:victorHuette>6,7
 {rivale} is too well brought up to knock a chair over. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Outside, the man in the gray suit calls out, then running footsteps on the path. Uphill, not down. #sprecher:erzaehler #pause:2
 Ward picks up the black king and sets it back in place. #sprecher:erzaehler #pause

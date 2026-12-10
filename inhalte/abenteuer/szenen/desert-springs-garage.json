@@ -147,7 +147,16 @@
       "moebel": "rv5Ladentisch",
       "feld": [11, 3],
       "id": "dotTheke",
-      "maske_fein": ["########", "########", "########", "########", "########", "##....##", "........", "........"]
+      "maske_fein": [
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "##....##",
+        "........",
+        "........"
+      ]
     },
     {
       "moebel": "ds12Steckbrett",
@@ -171,17 +180,19 @@
   "figuren": [
     {
       "name": "tomas",
-      "feld": [4, 5]
+      "feld": [9, 3],
+      "blick": "unten"
     },
     {
       "name": "mira",
       "feld": [10, 7],
-      "sitzt": "unten"
+      "sitzt": "unten",
+      "zustand": "sitzboden"
     },
     {
       "name": "dot",
       "feld": [10, 4],
-      "blick": "rechts"
+      "blick": "links"
     }
   ],
   "zustand": ["gebraucht", "alt", "neu"],
@@ -196,6 +207,7 @@
   ],
   "sperren": [
     [2, 9],
-    [3, 9]
+    [3, 9],
+    [10, 3]
   ]
 }

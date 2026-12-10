@@ -21,6 +21,9 @@ Grenzen: Geprüft wird die Stelle aus der Szene; der Tagesablauf kann eine Figur
 laufender Schritte hält er fest, Regel 1). Bedingungen der Umwege werden nicht ausgewertet: Jeder
 Umweg zählt als mögliches Ziel.
 
+Seit 10.12.2026 dazu die Figuren mit ``anspricht`` in orte.json (Bullies, ohne Quest, App:
+oberwelt/ansprechziel.ts): Sie stehen auf einer Karte ihres Orts, sind erreichbar, und vor ihnen
+liegt ein erreichbares Feld im Kegel (sonst Befund, denn anders sprechen sie nicht an).
 Aufruf: ``python -m pipeline.abenteuer.ansprechziel [--hinweise] [--liste]`` (``--liste`` druckt je
 Schritt das Ziel). Rückgabe 1 bei Befunden. Dauertest: pipeline/tests/test_abenteuer_ansprechziel.py.
 """
@@ -118,6 +121,13 @@ def alle_ziele(daten: dict) -> tuple[list[Ziel], list[str]]:
                 continue
             ziele += schrittziele(stelle, schritt, daten)
     ziele += [Ziel(luecke, z["objekt"], karte=z["karte"]) for luecke, z in LUECKENZIELE.items()]
+    # Figuren mit `anspricht` (orte.json, Bullies 10.12.2026; ansprechziel.ts): ohne Quest, je Ort.
+    ziele += [
+        Ziel(f"anspricht:{f['kennung']}", f["kennung"].partition(".")[2], ort=o["kennung"])
+        for o in daten["orte"]
+        for f in o["figuren"]
+        if f.get("anspricht")
+    ]
     return ziele, befunde
 
 
@@ -201,7 +211,9 @@ def pruefe(liste: bool = False) -> tuple[list[str], list[str]]:
                 f"{ziel.stelle}: Figur {ziel.objekt} auf {wo} ist vom Eingang aus nicht erreichbar"
             )
         elif not any(lage.im_kegel for lage in lagen):
-            hinweise.append(f"{ziel.stelle}: {ziel.objekt} auf {wo}: kein erreichbares Feld im Kegel")
+            # Wer nur über `anspricht` auftritt, hat keinen anderen Weg zum Helden: dann ein Befund.
+            zu = befunde if ziel.stelle.startswith("anspricht:") else hinweise
+            zu.append(f"{ziel.stelle}: {ziel.objekt} auf {wo}: kein erreichbares Feld im Kegel")
         elif liste:
             hinweise.append(f"{ziel.stelle}: {ziel.objekt} auf {wo} spricht an")
     return befunde, hinweise

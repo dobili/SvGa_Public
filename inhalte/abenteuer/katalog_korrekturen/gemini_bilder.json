@@ -289,6 +289,7 @@
   "spiel/eigene/fassade_mietstall.png": "werkzeuge/befunde_bilder_0712b_bau.py",
   "spiel/eigene/huette_bretter_a.png": "werkzeuge/befunde_bilder_0712.py",
   "spiel/eigene/huette_bretter_b.png": "werkzeuge/befunde_bilder_0712.py",
+  "spiel/eigene/flut/by9HuetteKrebs.png": "werkzeuge/befunde_bilder_0712.py",
   "spiel/eigene/rampe_bergstrasse.png": "werkzeuge/befunde_rampen_0712.py",
   "spiel/eigene/rampe_steinbruch.png": "werkzeuge/befunde_rampen_0712.py",
   "spiel/eigene/kesselhaus_ironwood.png": "werkzeuge/befunde_bilder_0712b_bau.py",
@@ -331,5 +332,17 @@
   "spiel/eigene/gipfelkarten.png": "werkzeuge/gemini_schluss_0812.py",
   "spiel/eigene/teekanne.png": "werkzeuge/gemini_schluss_0812.py",
   "spiel/eigene/arena_muschel.png": "werkzeuge/gemini_schluss_0812.py",
-  "spiel/eigene/ovales_foto.png": "werkzeuge/gemini_schluss_0812.py"
+  "spiel/eigene/ovales_foto.png": "werkzeuge/gemini_schluss_0812.py",
+  "spiel/eigene/stellwerk_ziegel_neu.png": "werkzeuge/stellwerk_1012.py",
+  "spiel/eigene/faehre_deckbank.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_deckbank_laengs.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_deckbank_laengs_r.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_rettungsinsel.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_rettungsinsel_r.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_pilzluefter.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_westenkiste.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_feuerloescher.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_klampe.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_rauchverbot.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehre_decktisch.png": "werkzeuge/gemini_faehre_1012.py"
 }

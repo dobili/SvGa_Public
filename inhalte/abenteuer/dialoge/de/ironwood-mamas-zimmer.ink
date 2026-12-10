@@ -44,9 +44,11 @@ Das gehört verboten. #sprecher:omaRuth #stimmung:laechelt
 Sie macht Kakao und stellt Juno Fragen, als wäre Juno die Hauptperson. Juno beantwortet sie alle. #sprecher:erzaehler
 // Spieltest Akt 2 (8.12.2026, Bündel G): Das Zimmer liegt neben der Küche (Szene ironwood-mamas-zimmer);
 // Oma Ruth und {held} gehen hinüber, statt in der Küche vom Zimmer zu erzählen.
-Komm. Ich zeig dir was. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,5>nebenbei #schwenk:omaRuth
-Sie wird mir böse sein. Soll sie. #sprecher:omaRuth #stimmung:laechelt
-Mamas altes Zimmer, gleich neben der Küche. Von damals weißt du nur noch den Kakao, nicht diese Tür. #sprecher:erzaehler #gehe:held>10,5 #schwenk:held
+// Spieltest 0.3.181 (S5, Bericht Akt 2 Nr. 10 und 24): Oma Ruth sprach außer Bild und holte das Foto
+// am Kleiderschrank aus der „Schreibtischschublade“; jetzt geht sie mit ihrer Zeile an den Schreibtisch.
+Komm. Ich zeig dir was. #sprecher:omaRuth #stimmung:laechelt
+Sie wird mir böse sein. Soll sie. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,10>nebenbei #schwenk:omaRuth
+Mamas altes Zimmer, gleich neben der Küche. Von damals weißt du nur noch den Kakao, nicht diese Tür. #sprecher:erzaehler #gehe:held>10,10 #schwenk:held
 Ein schmales Bett mit lila Decke, ein Schreibtisch, ein Kleiderschrank. Alles noch da. #sprecher:erzaehler
 Oma Ruth holt ein Foto aus der Schreibtischschublade: ein Mädchen, die Hände in den Ärmeln, über einem Brett. #sprecher:erzaehler #bild:foto2001
 „Jugendmeisterschaft des Bundesstaats 2001. Finale. Laura M., Stahlwerker-Club Ironwood.“ #sprecher:erzaehler
@@ -96,6 +98,9 @@ Was sonst. #sprecher:ambrose #stimmung:laechelt
 // Szenenbild (30.11.2026): der Abendbus vor dem Glühen des Werks, dann die Küche zu Hause.
 = heimfahrt
 * [Mit dem Abendbus nach Hause fahren]
+    // Zeitbrücke (9.12.2026): Bis zum Abendbus vergeht der Tag im Werksmuseum (Bildfolge).
+    Bis der Bus fährt, nimmt euch der alte Museumsführer mit in die Halle. In einer neuen Vitrine steht eine Grubenlampe, das Kärtchen davor ist noch leer. #sprecher:erzaehler #szenenbild:brueckeMuseumVitrine
+    Juno steht lange vor der Dampfmaschine und schreibt nichts ins Tagebuch. Das ist bei ihr selten. #sprecher:erzaehler #szenenbild:brueckeMuseumHalle
     Der Abendbus rumpelt über die Landstraße. Über dem Werk glüht der Himmel noch lange orange. #sprecher:erzaehler #szenenbild:abendbusIronwood #uhr:abend
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END

@@ -36,7 +36,7 @@
       "moebel": "mf5Spuele",
       "feld": [0, 0],
       "auf": "platte",
-      "versatz": [0, -8]
+      "versatz": [0, -6]
     },
     {
       "moebel": "wzFenster",
@@ -89,7 +89,7 @@
     },
     {
       "moebel": "mf12InnentuerHolz",
-      "feld": [13, 1],
+      "feld": [13, 0],
       "an_wand": true
     },
     {
@@ -99,7 +99,8 @@
     {
       "moebel": "mfc9Wanduhr",
       "feld": [7, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "sc27OhrensesselBlickRechts",

@@ -1200,7 +1200,8 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "....", "...."]
+      "maske_fein_von_hand": "Sperre ab der Sitzfläche (Zeile 12), so wie es aussieht: Held und Juno liefen bis in die Sitzfläche (Entscheidung des Hauptchats 9.12.2026, S4 schluss/release Punkt 3)",
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "....", "...."]
     },
     "cc4StuhlRuecken": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_2.png",
@@ -1677,7 +1678,9 @@
       "art": "gleis",
       "ebene": "boden",
       "zustand": "gebraucht",
-      "stil": "industrie"
+      "stil": "industrie",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "cc4GleisRand": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Horizontal.png",
@@ -1692,7 +1695,9 @@
       "art": "gleis",
       "ebene": "boden",
       "zustand": "gebraucht",
-      "stil": "industrie"
+      "stil": "industrie",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "cc4Bahnbank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png",

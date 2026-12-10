@@ -128,7 +128,9 @@ Before you play me, Theo and Nova will test you. That's the custom here. #sprech
 You've passed the series. Tonight we play. #sprecher:lin #stimmung:laechelt
 {dashKarteGegeben: -> lin_schweigen_hm}
 // Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
-In the evening the academy is almost empty. Dr. Lin is waiting at her desk. #sprecher:erzaehler #uhr:abend
+Rosie waves you over to her food truck: the awning is stuck, and the rush comes at noon. You carry crates until it opens. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAufbau #uhr:11
+At noon half the campus stands in line, laptops under their arms. Rosie hands out bags, you take the money. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAndrang #uhr:13
+In the evening the academy is almost empty. Dr. Lin is waiting at her desk. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 -> lin_clubkampf
 === lin_schweigen_hm ===
 In the evening you try something out in front of the mirror. A face, a “Hm”. #sprecher:erzaehler #uhr:abend

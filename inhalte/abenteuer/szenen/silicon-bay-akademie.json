@@ -31,7 +31,8 @@
     {
       "moebel": "sb8RanglisteTafel",
       "feld": [3, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 3]
     },
     {
       "moebel": "sb8Statistik",
@@ -47,7 +48,7 @@
       "moebel": "sb8Grossbildschirm",
       "feld": [14, 1],
       "an_wand": true,
-      "versatz": [8, 0]
+      "versatz": [8, 4]
     },
     {
       "moebel": "sb8Wasserspender",
@@ -302,6 +303,12 @@
       "zu": "lin"
     },
     {
+      "moebel": "sb8StuhlVorn",
+      "feld": [19, 12],
+      "versatz": [0, 10],
+      "id": "linStuhl"
+    },
+    {
       "moebel": "buecherregal",
       "feld": [23, 12]
     },
@@ -450,7 +457,10 @@
     }
   ],
   "figuren": [
-    { "name": "botHerrHartmann", "feld": [16, 3] },
+    {
+      "name": "botHerrHartmann",
+      "feld": [16, 3]
+    },
     {
       "name": "theo",
       "feld": [9, 6],
@@ -458,8 +468,8 @@
     },
     {
       "name": "lin",
-      "feld": [21, 16],
-      "blick": "oben"
+      "feld": [19, 13],
+      "sitzt": "unten"
     },
     {
       "name": "nova",

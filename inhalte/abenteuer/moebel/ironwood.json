@@ -1,5 +1,94 @@
 {
   "moebel": {
+    "iw18StuehleHochgestellt": {
+      "quelle": "spiel/eigene/stuehle_hochgestellt.png",
+      "breite": 28,
+      "hoehe": 22,
+      "kollision": true,
+      "maske": ["##", "##"],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 21,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "beschreibung": "zwei Schulstühle kopfüber, wie man sie nach dem Abend auf den Tisch stellt; nur mit „auf“ auf einem Tisch (Befund des Autors 9.12.2026, Nr. 8, ausgeräumter Clubraum Ironwood; werkzeuge/kartenbilder_0912.py)"
+    },
+    "iw18SchalterWand": {
+      "quelle": "spiel/eigene/schalter_ticket_wand.png",
+      "breite": 104,
+      "maske": [".......", "#######", "#######", "#######"],
+      "sortierlinie": 63,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "tresen",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "maske_fein": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "##########################..",
+        "##########################..",
+        "##########################..",
+        "##............########.###..",
+        "#.............###..###.###..",
+        "#.............###..###.###..",
+        "##########################..",
+        "##########################..",
+        "##########################..",
+        "##########################..",
+        "##########################..",
+        "################....######.."
+      ],
+      "beschreibung": "Ticketschalter im Museum mit Seitenwand rechts: endet nicht mehr offen im Raum, wirkt wie ein alter Ticketraum (Befund des Autors 9.12.2026, Nr. 5; werkzeuge/kartenbilder_0912.py)"
+    },
+    "iw18KabeltrommelTisch": {
+      "quelle": "spiel/eigene/kabeltrommel_tisch.png",
+      "breite": 24,
+      "hoehe": 20,
+      "kollision": true,
+      "art": "tisch",
+      "zustand": "alt",
+      "stil": "industrie",
+      "beschreibung": "große umgedrehte Kabeltrommel als Tisch, darauf Brett und Schachuhr (S5, 9.12.2026, ironwood-aussen.ink: „vor sich ein Brett und eine Uhr“; werkzeuge/kartenbilder_0912.py)",
+      "maske": ["##", ".."],
+      "sortierlinie": 19,
+      "maske_fein": [
+        ".####...",
+        ".####...",
+        ".####...",
+        ".####...",
+        "........",
+        "........",
+        "........",
+        "........"
+      ]
+    },
+    "iw18KabeltrommelHocker": {
+      "quelle": "spiel/eigene/kabeltrommel_hocker.png",
+      "sitzkante": 0.45,
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "bank",
+      "zustand": "alt",
+      "stil": "industrie",
+      "blick": "unten",
+      "beschreibung": "umgedrehte kleine Kabeltrommel als Hocker am Güterbahnhof, Gus' Sitz (S5, 9.12.2026, ironwood-aussen.ink: „sitzt ein Rangierer auf einer umgedrehten Kabeltrommel“; werkzeuge/kartenbilder_0912.py)",
+      "sortierlinie": 15,
+      "maske_fein": ["####", "####", "####", "####"]
+    },
     "iw12AbhangTreppe": {
       "quelle": "spiel/eigene/abhang_treppe.png",
       "breite": 32,
@@ -33,7 +122,7 @@
       "hinweis": "rot-weißer Schlagbaum am Werkstor, geschlossen, Pfosten mit Gegengewicht links, Gabelstütze rechts; sperrt nur Pfosten und Stütze, Fußgänger gehen darunter durch (Großkachel-Durchsicht p04: vorher ein Absperrgitter; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
     },
     "iw9VitrineMuetze": {
-      "quelle": "spiel/eigene/vitrine_muetze_tief.png",
+      "quelle": "spiel/eigene/vitrine_muetze_tief_voll.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -57,7 +146,7 @@
       ]
     },
     "iw9VitrineLokmodell": {
-      "quelle": "spiel/eigene/vitrine_lokmodell_tief.png",
+      "quelle": "spiel/eigene/vitrine_lokmodell_tief_voll.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -81,7 +170,7 @@
       ]
     },
     "iw9VitrineFahrkarten": {
-      "quelle": "spiel/eigene/vitrine_fahrkarten_samt.png",
+      "quelle": "spiel/eigene/vitrine_fahrkarten_samt_voll.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -273,7 +362,12 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "sortierlinie": 10,
-      "maske_fein": ["............", "############", "###########.", ".#........#."],
+      "maske_fein": [
+        "............",
+        "############",
+        "###########.",
+        ".#........#."
+      ],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "iw9UmkleidebankSenkrecht": {
@@ -367,7 +461,16 @@
       "art": "schild",
       "zustand": "gebraucht",
       "stil": "industrie",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", ".##.", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##."
+      ]
     },
     "iw8Duschkabine": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/3_Bathroom_Black_Shadow_Singles_16x16/Bathroom_Black_Shadow_Singles_152.png",
@@ -590,7 +693,16 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", "....", "####", "####", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        ".##."
+      ]
     },
     "iw8BildA": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_109.png",
@@ -697,11 +809,17 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["..........", "..........", "..........", "..........", ".........."],
+      "maske": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
       "ebene": "boden",
       "teilbereiche": [
-        {"rechteck": [0, 74, 160, 84], "sortierlinie": 76},
-        {"rechteck": [0, 0, 160, 6], "sortierlinie": -2}
+        { "rechteck": [0, 74, 160, 84], "sortierlinie": 76 },
+        { "rechteck": [0, 0, 160, 6], "sortierlinie": -2 }
       ],
       "maske_fein": [
         "########################################",
@@ -818,7 +936,16 @@
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", "...."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "####",
+        "...."
+      ]
     },
     "iwFass": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_1.png",
@@ -872,7 +999,16 @@
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
-      "maske_fein": ["....", "....", "....", "....", "....", "####", "####", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        ".##."
+      ]
     },
     "iwHantel": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/8_Gym_Black_Shadow_Singles_16x16/Gym_Shadow_Singles_108.png",
@@ -890,6 +1026,12 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_44.png",
       "breite": 96,
       "hoehe": 128,
+      "dach": [
+        [0, 0, 96, 30],
+        [0, 46, 96, 84],
+        [0, 30, 16, 46],
+        [36, 30, 96, 46]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -930,13 +1072,32 @@
         "########....############"
       ],
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "maske": [
+        "......",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######"
+      ],
       "sortierlinie": 120
     },
     "iw5ReihenhausHoch": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_45.png",
       "breite": 96,
       "hoehe": 160,
+      "dach": [
+        [0, 36, 96, 76],
+        [0, 76, 12, 84],
+        [84, 76, 96, 84],
+        [0, 0, 58, 20],
+        [0, 34, 58, 36],
+        [0, 20, 16, 34],
+        [34, 20, 58, 34],
+        [90, 0, 96, 36]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -999,7 +1160,7 @@
         "######"
       ],
       "sortierlinie": 152,
-      "teilbereiche": [{"rechteck": [58, 0, 90, 36], "sortierlinie": 28}]
+      "teilbereiche": [{ "rechteck": [58, 0, 90, 36], "sortierlinie": 28 }]
     },
     "iw5Eisenwaren": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Hardware_Store_Example.png",
@@ -1097,6 +1258,10 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Container_House_1.png",
       "breite": 80,
       "hoehe": 80,
+      "dach": [
+        [6, 42, 76, 48],
+        [6, 16, 30, 42]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -1128,13 +1293,14 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": [".....", "..##.", "#####", "#####", "#####"],
       "sortierlinie": 72,
-      "teilbereiche": [{"rechteck": [30, 10, 78, 42], "sortierlinie": 34}]
+      "teilbereiche": [{ "rechteck": [30, 10, 78, 42], "sortierlinie": 34 }]
     },
     "iw5Pfoertner": {
       "tuer": [[1, 5]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/15_Police_Station_Singles_16x16/ME_Singles_Police_Station_16x16_Parking_Booth_1.png",
       "breite": 64,
       "hoehe": 80,
+      "dach": [[0, 0, 64, 50]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -1170,6 +1336,24 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Grace_Chapel.png",
       "breite": 80,
       "hoehe": 144,
+      "dach": [
+        [8, 4, 36, 56],
+        [44, 4, 72, 56],
+        [8, 56, 34, 60],
+        [46, 56, 72, 60],
+        [8, 60, 31, 64],
+        [49, 60, 72, 64],
+        [8, 64, 27, 68],
+        [53, 64, 72, 68],
+        [8, 68, 24, 72],
+        [56, 68, 72, 72],
+        [8, 72, 21, 76],
+        [59, 72, 72, 76],
+        [8, 76, 17, 80],
+        [63, 76, 72, 80],
+        [8, 80, 14, 84],
+        [66, 80, 72, 84]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -1214,10 +1398,20 @@
         "####..........#.####"
       ],
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Pfeiler als Wand 28.11.2026 (Rollout Akt 2)",
-      "maske": [".....", ".###.", "#####", "#####", "#####", "#####", "#####", "#####", "#..##"],
+      "maske": [
+        ".....",
+        ".###.",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#..##"
+      ],
       "sortierlinie": 136,
       "boden_bereiche": [[18, 126, 62, 144]],
-      "teilbereiche": [{"rechteck": [18, 0, 62, 128], "sortierlinie": 120}]
+      "teilbereiche": [{ "rechteck": [18, 0, 62, 128], "sortierlinie": 120 }]
     },
     "iw5Bahnhof": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/22_Post_Office_Singles_16x16/22_Post_Office_16x16_Building_1.png",
@@ -1233,6 +1427,17 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Brown_Wood_Storage.png",
       "breite": 48,
       "hoehe": 64,
+      "dach": [
+        [0, 0, 48, 26],
+        [0, 32, 5, 34],
+        [43, 32, 48, 34],
+        [0, 30, 10, 32],
+        [38, 30, 48, 32],
+        [0, 28, 14, 30],
+        [34, 28, 48, 30],
+        [0, 26, 19, 28],
+        [29, 26, 48, 28]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -1433,7 +1638,16 @@
       "zustand": "gebraucht",
       "stil": "einfach",
       "blick": "unten",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "####",
+        ".##."
+      ]
     },
     "iw5Tonne": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Trashbin_11.png",
@@ -1444,7 +1658,16 @@
       "zustand": "gebraucht",
       "stil": "einfach",
       "blick": "unten",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "####",
+        ".##."
+      ]
     },
     "iw5Prellbock": {
       "quelle": "spiel/eigene/prellbock_stahl_oben.png",
@@ -1685,6 +1908,28 @@
       "quelle": "spiel/eigene/kesselhaus_ironwood.png",
       "breite": 80,
       "hoehe": 160,
+      "dach": [
+        [0, 92, 80, 104],
+        [0, 118, 5, 120],
+        [75, 118, 80, 120],
+        [0, 116, 9, 118],
+        [71, 116, 80, 118],
+        [0, 114, 14, 116],
+        [66, 114, 80, 116],
+        [0, 112, 18, 114],
+        [62, 112, 80, 114],
+        [0, 110, 22, 112],
+        [58, 110, 80, 112],
+        [0, 108, 27, 110],
+        [53, 108, 80, 110],
+        [0, 106, 31, 108],
+        [49, 106, 80, 108],
+        [0, 104, 36, 106],
+        [44, 104, 80, 106],
+        [0, 52, 17, 92],
+        [34, 52, 46, 92],
+        [63, 52, 80, 92]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -1771,6 +2016,7 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_2.png",
       "breite": 96,
       "hoehe": 176,
+      "dach": [[0, 8, 96, 58]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -1844,7 +2090,7 @@
       "boden_bereiche": [[32, 160, 64, 170]]
     },
     "iw9VitrineZeitung": {
-      "quelle": "spiel/eigene/vitrine_zeitung_tief.png",
+      "quelle": "spiel/eigene/vitrine_zeitung_tief_voll.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1868,7 +2114,7 @@
       ]
     },
     "iw9VitrineLaterne": {
-      "quelle": "spiel/eigene/vitrine_laterne_tief.png",
+      "quelle": "spiel/eigene/vitrine_laterne_tief_voll.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1892,7 +2138,7 @@
       ]
     },
     "iw9VitrineWerkzeug": {
-      "quelle": "spiel/eigene/vitrine_werkzeug_tief.png",
+      "quelle": "spiel/eigene/vitrine_werkzeug_tief_voll.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1916,7 +2162,7 @@
       ]
     },
     "iw9VitrineGlasfunke": {
-      "quelle": "spiel/eigene/vitrine_glasfunke_tief.png",
+      "quelle": "spiel/eigene/vitrine_glasfunke_tief_voll.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1940,7 +2186,7 @@
       ]
     },
     "iw9VitrineLeer": {
-      "quelle": "spiel/eigene/vitrine_leer_tief.png",
+      "quelle": "spiel/eigene/vitrine_leer_tief_voll.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1964,10 +2210,14 @@
       ]
     },
     "iw5StadthausBlau": {
-      "tuer": [[2, 11], [3, 11]],
+      "tuer": [
+        [2, 11],
+        [3, 11]
+      ],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_1.png",
       "breite": 96,
       "hoehe": 176,
+      "dach": [[0, 8, 96, 58]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -2040,6 +2290,7 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_3.png",
       "breite": 96,
       "hoehe": 176,
+      "dach": [[0, 8, 96, 58]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -2112,6 +2363,7 @@
       "quelle": "spiel/eigene/fassade_kramladen.png",
       "breite": 128,
       "hoehe": 144,
+      "dach": [[0, 2, 128, 76], [0, 92, 128, 98], [0, 76, 41, 92], [88, 76, 128, 92]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -2182,13 +2434,16 @@
       "art": "gleis",
       "ebene": "boden",
       "zustand": "gebraucht",
-      "stil": "industrie"
+      "stil": "industrie",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "iw8Werkstatt": {
       "tuer": [[1, 5]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Orange_Structure.png",
       "breite": 64,
       "hoehe": 80,
+      "dach": [[0, 4, 64, 52]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -2234,6 +2489,17 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Red_Brown_Wood_Storage.png",
       "breite": 48,
       "hoehe": 64,
+      "dach": [
+        [0, 0, 48, 26],
+        [0, 32, 5, 34],
+        [43, 32, 48, 34],
+        [0, 30, 10, 32],
+        [38, 30, 48, 32],
+        [0, 28, 14, 30],
+        [34, 28, 48, 30],
+        [0, 26, 19, 28],
+        [29, 26, 48, 28]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -2314,6 +2580,15 @@
       "quelle": "spiel/eigene/kantine_breit.png",
       "breite": 352,
       "hoehe": 272,
+      "dach": [
+        [0, 36, 352, 166],
+        [0, 28, 246, 36],
+        [288, 28, 352, 36],
+        [0, 4, 64, 28],
+        [80, 4, 88, 28],
+        [100, 4, 246, 28],
+        [288, 4, 352, 28]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -2417,16 +2692,27 @@
       "sortierlinie": 248,
       "boden_bereiche": [[144, 254, 208, 256]],
       "teilbereiche": [
-        {"rechteck": [140, 176, 212, 212], "sortierlinie": 261},
-        {"rechteck": [144, 212, 152, 268], "sortierlinie": 260},
-        {"rechteck": [200, 212, 208, 268], "sortierlinie": 260},
-        {"rechteck": [246, 2, 288, 36], "sortierlinie": 28}
+        { "rechteck": [140, 176, 212, 212], "sortierlinie": 261 },
+        { "rechteck": [144, 212, 152, 268], "sortierlinie": 260 },
+        { "rechteck": [200, 212, 208, 268], "sortierlinie": 260 },
+        { "rechteck": [246, 2, 288, 36], "sortierlinie": 28 }
       ]
     },
     "iw18BahnhofMuseum": {
       "quelle": "spiel/eigene/bahnhof_museum.png",
       "breite": 160,
       "hoehe": 144,
+      "dach": [
+        [0, 0, 160, 2],
+        [0, 42, 160, 94],
+        [0, 94, 62, 96],
+        [98, 94, 160, 96],
+        [0, 2, 64, 42],
+        [96, 2, 160, 10],
+        [96, 30, 160, 42],
+        [96, 10, 100, 30],
+        [114, 10, 160, 30]
+      ],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -2625,12 +2911,7 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "beschreibung": "Kleines Schachbrett aus Stahl mit Figuren, Felder hell geschliffen und dunkel angelassen (schachbrett_klein_figuren.png umgefärbt, werkzeuge/gemini_textbild_0812.py, Kantine Ironwood, Szene 118)",
-      "maske_fein": [
-        "###.",
-        "###.",
-        "###.",
-        "...."
-      ]
+      "maske_fein": ["###.", "###.", "###.", "...."]
     },
     "iw12StahlbrueckeQuer10": {
       "quelle": "spiel/eigene/bruecke_strasse_stahl_quer_10.png",
@@ -2652,21 +2933,11 @@
       "ebene": "boden",
       "teilbereiche": [
         {
-          "rechteck": [
-            0,
-            74,
-            160,
-            84
-          ],
+          "rechteck": [0, 74, 160, 84],
           "sortierlinie": 76
         },
         {
-          "rechteck": [
-            0,
-            0,
-            160,
-            6
-          ],
+          "rechteck": [0, 0, 160, 6],
           "sortierlinie": -2
         }
       ],

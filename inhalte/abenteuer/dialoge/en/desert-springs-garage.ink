@@ -120,7 +120,9 @@ VAR amplatz = true
 === mira_weil_ich_kann ===
 ~ miraGarageGesehen = true
 // Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
-When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira #uhr:abend
+Tomás waves you into the garage: a tire is flat, and he can't lift the wheel alone. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
+Then the oil change. Tomás lies on the creeper under the pickup, only his legs sticking out, and you hand him the wrenches. #sprecher:erzaehler #szenenbild:brueckeGarageOel #uhr:16
+When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira #uhr:abend #szenenbild:aus
 She leans on a table and looks at you. #sprecher:erzaehler
 I'm going to sacrifice the bishop. #sprecher:mira #stimmung:ernst
 * [“We haven't even started.”]
@@ -377,8 +379,8 @@ If you don't know what a mate after a sacrifice looks like, you're done in twelv
 === tomas_erstes_treffen ===
 ~ tomasGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18, 19): Das Auto ist nicht aufgebockt, Tomás steht neben dem Auto, die Fässer stehen nicht um den Tisch.
-An old car, a workbench, oil drums and a round club table with four chairs. Next to the car someone is wiping their hands on a rag. #sprecher:erzaehler #geraeusch:garage
-Mira only talks once it's dark. Before that, only to the board. #sprecher:tomas #stimmung:neutral
+An old car, a workbench, oil drums and a round club table with four chairs. Behind the club table someone is wiping their hands on a rag. #sprecher:erzaehler #geraeusch:garage #schwenk:iw5AutoA
+Mira only talks once it's dark. Before that, only to the board. #sprecher:tomas #stimmung:neutral #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): Tomás liegt nicht unter dem Auto.
 He stuffs the rag into his pocket. #sprecher:erzaehler
 I'm Tomás. The brother, the club and the supervision. #sprecher:tomas #stimmung:laechelt

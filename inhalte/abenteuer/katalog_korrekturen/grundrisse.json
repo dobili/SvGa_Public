@@ -1393,6 +1393,89 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/glas/sb5AkademieBau.png": {
+    "grundriss": {
+      "form": "L",
+      "breite": 19,
+      "tiefe": 7,
+      "geschosse": 4,
+      "tueren": [
+        {
+          "von": 6,
+          "bis": 7
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 3,
+            "bis": 5
+          },
+          {
+            "von": 8,
+            "bis": 10
+          },
+          {
+            "von": 12,
+            "bis": 14
+          }
+        ],
+        "OG1": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 4,
+            "bis": 5
+          },
+          {
+            "von": 7,
+            "bis": 8
+          },
+          {
+            "von": 10,
+            "bis": 11
+          },
+          {
+            "von": 13,
+            "bis": 14
+          }
+        ],
+        "OG2": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 13,
+            "bis": 14
+          }
+        ],
+        "OG3": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 13,
+            "bis": 14
+          }
+        ]
+      },
+      "hinweis": "Bürohaus: Front Spalten 1-14, rechts schräg zurückgesetzter Flügel Spalten 15-19 mit Fenstern in jedem Geschoss; Glastür Spalten 6-7; langer Balkon im 2. Obergeschoss",
+      "aufgang": {
+        "art": "fahrstuhl_und_treppenhaus",
+        "lage": "hinten in der Mitte hinter dem Eingang (Spalten 6-8)",
+        "hinweis": "zweites Nottreppenhaus im rechten Flügel"
+      }
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Blue_Brown_Wood_Storage.png": {
     "grundriss": {
       "form": "rechteck",
@@ -6953,6 +7036,31 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/flut/ca8Laden8.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 4,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 3,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Laden, klein: Tür links, Schaufenster mit Markise rechts",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_3.png": {
     "grundriss": {
       "form": "rechteck",
@@ -7393,6 +7501,35 @@
     "nur_pfad": true
   },
   "spiel/eigene/haus_farm2_grau.png": {
+    "grundriss": {
+      "form": "L",
+      "breite": 10,
+      "tiefe": 5,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 8,
+          "bis": 8
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 2,
+            "bis": 5
+          },
+          {
+            "von": 9,
+            "bis": 9
+          }
+        ]
+      },
+      "hinweis": "Bauernhaus: Giebelhaus links (Spalten 1-6) mit Erkerfenster, niedriger Anbau rechts (Spalten 7-10), zurückgesetzt, mit der Tür Spalte 8",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd10WerkGrau.png": {
     "grundriss": {
       "form": "L",
       "breite": 10,
@@ -7967,6 +8104,35 @@
     "nur_pfad": true
   },
   "spiel/serene/serene_59.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 2,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 4,
+            "bis": 5
+          }
+        ]
+      },
+      "hinweis": "Dorfhaus mit grünem Dach, Tür mittig mit Stufe, je ein Fenster links und rechts",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/flut/pd6HausGruen.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 5,
@@ -10516,6 +10682,31 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/flut/by9HuetteKrebs.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 3,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 4,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "verfallene Bretterhütte, Tür mittig, Fenster rechts, links vernagelt, Loch im Dach",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "spiel/eigene/kaffeehaus_fassade.png": {
     "grundriss": {
       "form": "rechteck",
@@ -10619,6 +10810,35 @@
     "nur_pfad": true
   },
   "spiel/eigene/konzernturm_hoch.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 11,
+      "tiefe": 8,
+      "geschosse": 10,
+      "tueren": [
+        {
+          "von": 6,
+          "bis": 8
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Konzernturm: wie das Bürohaus, aber neun Obergeschosse; Glastüren Spalten 6-8, Lamellentor Spalten 9-11, rechts Balkone",
+      "aufgang": {
+        "art": "fahrstuhl_und_treppenhaus",
+        "lage": "hinten rechts (Spalten 9-11)",
+        "hinweis": "mehrere Fahrstühle in der Lobby, Nottreppenhaus daneben; zehn Geschosse geht niemand zu Fuß"
+      }
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/glas/sb9KonzernturmHoch.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 11,

@@ -172,6 +172,28 @@ function istGabel(h: Halbzug): boolean {
   return h.angegriffen.filter((w) => w >= GABELWERT).length >= 2;
 }
 
+/** So viele eigene Züge einer Systemeröffnung müssen stehen, damit die Ansage als erfüllt gilt. */
+export const SYSTEMZUEGE = 2;
+
+/**
+ * Spielt der Gegner seine Systemeröffnung, gleich was der Leser zieht? Verglichen werden nur die
+ * eigenen Züge (erster Halbzug ab der Grundstellung: Weiß), bis SYSTEMZUEGE oder bis die Linie
+ * endet. Warum: Bei einer Systemeröffnung („Ich renn dir die Bauern ins Gesicht“) zählt, was der
+ * Gegner zieht; das volle Präfix (linienlaengeIn) verlangte, dass auch der Leser mitspielt
+ * (Messlauf der Bullies, 10.12.2026). Beispiel: Linie e4 e5 f4, gespielt e4 c5 f4 → ja.
+ */
+export function systemtreu(
+  zuege: readonly string[],
+  linie: readonly string[],
+  gegnerWeiss: boolean,
+): boolean {
+  const rest = gegnerWeiss ? 0 : 1;
+  const eigen = (folge: readonly string[]) => folge.filter((_, i) => i % 2 === rest);
+  const soll = eigen(linie).slice(0, SYSTEMZUEGE);
+  const ist = eigen(zuege);
+  return soll.length > 0 && soll.every((san, i) => ist[i] === san);
+}
+
 /** Wie viele Halbzüge die Partie der Linie folgt (Präfix). */
 export function linienlaengeIn(zuege: readonly string[], linie: readonly string[]): number {
   let n = 0;

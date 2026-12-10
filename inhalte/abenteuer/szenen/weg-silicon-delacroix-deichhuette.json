@@ -33,7 +33,8 @@
     },
     {
       "moebel": "ld5Ofen",
-      "feld": [9, 1]
+      "feld": [9, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "gt7Tisch",
@@ -96,6 +97,11 @@
       "feld": [5, 9]
     }
   ],
-  "figuren": [{ "name": "botHerrLorenz", "feld": [8, 7] }],
+  "figuren": [
+    {
+      "name": "botHerrLorenz",
+      "feld": [8, 7]
+    }
+  ],
   "zustand": ["neu", "gebraucht", "alt"]
 }

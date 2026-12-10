@@ -908,7 +908,7 @@
       ]
     },
     "sb5AkademieBau": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/16_Office_Singles_16x16/ME_Singles_Office_16x16_Example_2.png",
+      "quelle": "spiel/eigene/glas/sb5AkademieBau.png",
       "breite": 304,
       "hoehe": 288,
       "kollision": true,
@@ -1440,7 +1440,9 @@
       "art": "gleis",
       "ebene": "boden",
       "zustand": "neu",
-      "stil": "modern"
+      "stil": "modern",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "sb5GleisNeu": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Example_Grey_Rail_Modular_Horizontal.png",
@@ -1455,7 +1457,9 @@
       "art": "gleis",
       "ebene": "boden",
       "zustand": "neu",
-      "stil": "modern"
+      "stil": "modern",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "sb5Fass": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_1.png",
@@ -3071,6 +3075,7 @@
     },
     "sb8StuhlVorn": {
       "quelle": "spiel/eigene/akademie_stuhl_vorn.png",
+      "sitzkante": 0.8,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -4712,6 +4717,7 @@
       "quelle": "spiel/eigene/altstadt_laden_c.png",
       "breite": 112,
       "hoehe": 144,
+      "dach": [[0, 0, 112, 96]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -4773,6 +4779,7 @@
       "quelle": "spiel/eigene/altstadt_laden_d.png",
       "breite": 112,
       "hoehe": 144,
+      "dach": [[0, 0, 112, 96], [0, 96, 32, 98], [80, 96, 112, 98]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -5366,7 +5373,7 @@
       ]
     },
     "sb9KonzernturmHoch": {
-      "quelle": "spiel/eigene/konzernturm_hoch.png",
+      "quelle": "spiel/eigene/glas/sb9KonzernturmHoch.png",
       "breite": 192,
       "hoehe": 464,
       "kollision": true,

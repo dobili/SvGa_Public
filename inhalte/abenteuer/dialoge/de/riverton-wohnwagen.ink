@@ -49,7 +49,12 @@ Stell ihn irgendwo hin, wo gespielt wird. #sprecher:slick #stimmung:nachdenklich
 Er ist kalt und schwer. #sprecher:erzaehler #pause:2
 Vor dem Pavillon steht schon ein Absperrbock. Daneben stapeln sie Kisten. #sprecher:slick #stimmung:bitter
 * [Hinausgehen]
-- -> slick_fluss
+// Stundenbrücke H7 (Zeitbrücken, 9.12.2026): Zwischen dem Abschied im Wohnwagen (nachmittags) und
+// dem Fluss am Abend liegen Stunden. Slick bittet {held}, beim Einpacken der Dosenpokale zu helfen.
+- Warte. Hilf mir, die Dosen einzupacken. Die kommen mit, wohin ich auch geh. #sprecher:slick #stimmung:nachdenklich
+Ihr wickelt jeden Pokal in Zeitungspapier. Slick erzählt zu jedem die Partie, für die er ihn bekommen hat, mit allen Zügen. Juno schreibt mit, bis ihr der Stift ausgeht. #sprecher:erzaehler
+Als die letzte Dose im Karton liegt, ist es draußen dunkel. Slick klebt den Karton zu und schreibt „Zerbrechlich“ darauf, zweimal. #sprecher:erzaehler
+-> slick_fluss
 
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===
@@ -77,7 +82,8 @@ Und ein Mann mit Dosenpokalen kann keines von beiden ganz. Was heißt das? #spre
 // Lektorat Akt 2 (17.11.2026): der Anlass für Ironwood. Juno liest die Nachricht des Coachs; den
 // Zettel zeigt {held} zu Hause Mama (maple-falls-wohnzimmer.nicht_ironwood, Quest ironwood.turnier).
 === turnier_nachricht ===
-Juno sieht auf ihr Telefon. Das Licht vom Bildschirm macht ihr Gesicht blau. #sprecher:erzaehler #pause
+// Spieltest 0.3.181 (S5): Juno stand als Begleiterin hinter Slick und war verdeckt; sie tritt neben {held}.
+Juno tritt neben dich und sieht auf ihr Telefon. Das Licht vom Bildschirm macht ihr Gesicht blau. #sprecher:erzaehler #pause #gehe:juno>held
 Coach Delgado hat geschrieben. Freundschaftsturnier in Ironwood, beim Stahlwerker-Club. #sprecher:juno #stimmung:ueberrascht
 Vier Bretter. Drei Ausrufezeichen. #sprecher:juno #stimmung:ueberrascht
 Der Zettel liegt bei dir zu Hause. Deine Mama muss unterschreiben. #sprecher:juno #stimmung:laechelt

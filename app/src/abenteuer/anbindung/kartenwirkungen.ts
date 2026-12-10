@@ -82,7 +82,8 @@ export function waehleZaehlfeld(stellung: Stellung, eigene: Color): string | nul
 
 /**
  * Die Stellung mit dem Gegner am Zug (Nullzug), ohne en passant. Null, wenn die Seite am Zug im
- * Schach steht (dann gibt es keinen Nullzug).
+ * Schach steht (dann gibt es keinen Nullzug). Dasselbe wie schach/drohungen.nullzug, aber als FEN
+ * für die Engine; „Was droht?“ fragt absichtlich die Engine (Wunsch des Autors 9.12.2026).
  */
 export function mitGegnerAmZug(fen: string): string | null {
   const gelesen = stellungAusFen(fen);

@@ -94,6 +94,15 @@ VAR rv_ihm = "ihm"
 VAR rv_Ihm = "Ihm"
 VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
+VAR studientageGesehen = false
+VAR joeAngerufen = false
+VAR angelnOffen = false
+VAR angelnGesehen = false
+VAR weihnachtenGesehen = false
+VAR dinerLilyOffen = false
+VAR lilyKreideGesehen = false
+VAR dinerLos = false
+VAR lilyGetroffen = false
 
 === mutter ===
 {
@@ -108,10 +117,14 @@ VAR rv_Sein = "Sein"
     -> END
 - ersteLektionBesprochen and not ersterAbendGesehen: -> erster_abend
 - kenntHale and nadelMapleFalls > 0 and not aufbruchGesehen: -> aufbruch
+- studientageGesehen and not joeAngerufen: -> joe_ruft_an_zuhause
+- einladungGesehen and not weihnachtenGesehen: -> weihnachten_zuhause
 - fotoGefunden and not mamaFotoGesehen: -> mama_foto
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
 - joGetroffen and not dinerAbendGesehen: -> diner_einladung
+- dinerLilyOffen and not dinerLos and (lilyKreideGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> diner_los
+- dinerLilyOffen and not dinerLos: -> diner_warten
 - epilogGesehen and not postGesehen: -> post_nach_epilog
 - else: -> mutter_alltag
 }
@@ -259,9 +272,9 @@ Don't lose the board. #sprecher:mutter #stimmung:froh
 // Kapitel 27, erster Teil (Roman). Mamas Erzählung ohne Musik; bei „jede Nacht“ Mamas Thema,
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
-You put the photo on the kitchen table. Where the note used to lie. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-The next afternoon Mom comes home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15+1
-Then she sees it. #sprecher:erzaehler
+You don't say anything yet. You put the photo on the kitchen table, where the note used to lie, and go upstairs. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank #bild:foto2001
+The next afternoon Mom comes home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15+1 #bild:foto2001
+Then she sees it. #sprecher:erzaehler #bild:aus
 * [“Grandma Ruth gave me this.”]
 - She feels for something to hold on to. #sprecher:erzaehler
 The nearest chair is too far away. She stays standing. #sprecher:erzaehler #pause:2
@@ -276,8 +289,8 @@ I'm not saying that to show off. #sprecher:mutter #stimmung:erzaehlt
 In the final I was winning. Joe stood at the back by the wall and didn't dare breathe. #sprecher:mutter #stimmung:nachdenklich
 Move thirty-three. All I see is my attack. #sprecher:mutter #stimmung:nachdenklich
 I push my rook forward, behind my queen, onto the same diagonal. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess
-And way back, at the other end of the board, his bishop is looking down that diagonal. Has been for twenty moves. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess.1
-The queen has to move, and the rook behind her falls. A skewer. #sprecher:mutter #stimmung:bitter #brett:mamaspiess.2
+And way back, at the other end of the board, stands his bishop, behind his own knight. Has been for twenty moves. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess.1
+The knight jumps away, and the bishop looks down the diagonal. The queen has to move, and the rook behind her falls. A skewer. #sprecher:mutter #stimmung:bitter #brett:mamaspiess.2
 The simplest thing there is. #sprecher:mutter #stimmung:bitter
 I didn't see the bishop. Twenty-five years, and I see it every night. #sprecher:mutter #stimmung:bitter #musik:mama #pause:2
 “When I attack, I don't see anything else. Watch out!!” She wrote it in the blue notebook when she was thirteen. #sprecher:erzaehler
@@ -304,11 +317,38 @@ And if I win, you empty the dishwasher. #sprecher:mutter #stimmung:laechelt
 // (ironwood-kantine.mama_ankunft, #szenenbild:autofahrtIronwood), der genau dann kommt
 // (mamaFotoGesehen und nicht mamaInKantine, wie dieser Knoten); hier stünde sie doppelt.
 * [Drive to Ironwood with Mom on Saturday]
+    Every night this week the kitchen light is still on. Mom sits at the table in her bathrobe, the blue notebook open, a pocket chess set beside it. #sprecher:erzaehler #szenenbild:brueckeMamaKuechentisch #uhr:nacht #licht:nacht
+    On the ward she plays against herself on her break, her coffee beside her on the bench. #sprecher:erzaehler #szenenbild:brueckeMamaStation #uhr:tag+3 #licht:tag
     ~ reise("ironwood.kantine", "kantineAusgang")
     -> END
 * [“Not now.”]
     Saturday. I'm off. #sprecher:mutter #stimmung:laechelt
     -> END
+
+=== joe_ruft_an_zuhause ===
+~ joeAngerufen = true
+Mom's phone rings. She just listens and picks up her coat. #sprecher:erzaehler #musik:aus
+Joe. They're selling the works. #sprecher:mutter #stimmung:verschlossen
+I'm driving over. Now. #sprecher:mutter #stimmung:verschlossen
+* [“I'm coming.”]
+- She says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+~ reise("ironwood.aussen", "pfoertnerTuer")
+-> END
+
+=== weihnachten_zuhause ===
+Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
+* [“We're coming.”]
+- ~ weihnachtenGesehen = true
+On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
+On the second day of Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("ironwood.aussen", "bushaltestelle")
+-> END
+
+=== diner_warten ===
+At seven. Lily is waiting outside by her chalk board. #sprecher:mutter #stimmung:laechelt
+-> END
 
 === mutter_alltag ===
 // Je Akt eine Stufe (Querschnitt 17.11.2026), damit Mama nie hinter der Geschichte zurückbleibt:
@@ -392,7 +432,14 @@ Diner? My treat. #sprecher:mutter #stimmung:froh
 // dort, und Mama fragte „Gibt es hier Ketchup?“. Jetzt geht ihr ins Diner; dort sitzt Mama in der
 // Nische (mapleFalls.mutterDiner), Hector steht hinter der Theke, und der Eingang des Diners
 // spielt den Abend (diner_abend).
-- In the evening Mom takes her jacket off the hook. You walk down Main Street until the diner's neon sign is humming above you. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
+- {tageszeit == "abend" or tageszeit == "nacht": -> diner_los}
+We'll go at seven. Until then: {lilyGetroffen:Lily|The little girl with the chalk} was asking for you earlier. She's sitting outside the house by her chalk board. #sprecher:mutter #stimmung:laechelt
+~ dinerLilyOffen = true
+-> END
+
+=== diner_los ===
+~ dinerLos = true
+In the evening Mom takes her jacket off the hook. You walk down Main Street until the diner's neon sign is humming above you. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
 ~ reise("mapleFalls.diner", "dinerAusgang")
 -> END
 
@@ -469,8 +516,8 @@ Not Ironwood. #sprecher:mutter #stimmung:verschlossen
 * [“Why?”]
 - She puts the flyer down, writing side down. #sprecher:erzaehler
 You go to Riverton, you walk through forests, I say yes to everything. This one time I'm saying no. #sprecher:mutter #stimmung:bitter
-Don't ask. Please, not today. #sprecher:mutter #stimmung:verschlossen
-Then she's at the door, and the door is shut. The car starts and rolls down the driveway – night shift. #sprecher:erzaehler #klang:wagen #gehe:mutter>haustuer
+Don't ask. Please, not today. #sprecher:mutter #stimmung:verschlossen #gehe:mutter>haustuer
+Then she's at the door, and the door is shut. The car starts and rolls down the driveway – night shift. #sprecher:erzaehler #klang:wagen
 Your mother is afraid. Of a town, which is rare. #sprecher:ambrose #stimmung:nachdenklich #musik:mapleFalls.klavier
 People are afraid of other people, of debts, of the dentist. But of a town. #sprecher:ambrose #stimmung:nachdenklich
 // Lektorat 27.11.2026: Mama sagt „Nicht Ironwood.“, nicht „nicht zum Turnier“. Die Unterscheidung
@@ -485,9 +532,8 @@ For the first time since Riverton, something interests him more than the tables.
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
-// Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
-On Saturday the bell rings outside. Juno is waiting at the front door, her backpack already on. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
-~ reise("mapleFalls.aussen", "start")
+// Lektorat 1.12.2026: Das rote Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
+~ angelnOffen = true
 -> END
 
 // ---------------------------------------------------------------- Nach dem Abspann: ein Jahr Post

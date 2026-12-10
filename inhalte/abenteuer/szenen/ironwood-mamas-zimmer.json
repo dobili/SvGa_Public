@@ -50,7 +50,7 @@
       "moebel": "mf5Spuele",
       "feld": [0, 0],
       "auf": "platte",
-      "versatz": [0, -8]
+      "versatz": [0, -6]
     },
     {
       "moebel": "wzFenster",
@@ -113,7 +113,7 @@
       "feld": [10, 1],
       "an_wand": true,
       "id": "rahmen2001",
-      "versatz": [0, 6]
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf2Kleiderschrank",

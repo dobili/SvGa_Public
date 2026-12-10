@@ -48,6 +48,8 @@ export default defineConfig({
     "gehwegprobe.spec.ts",
     "rennprobe.spec.ts",
     "radprobe.spec.ts",
+    "radmessung.spec.ts",
+    "ortsereignisprobe.spec.ts",
     "randprobe.spec.ts",
     "hardware.spec.ts",
   ],

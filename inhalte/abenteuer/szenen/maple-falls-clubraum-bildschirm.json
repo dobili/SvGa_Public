@@ -590,7 +590,7 @@
       "moebel": "mf13PlakatZaehlen",
       "feld": [17, 1],
       "an_wand": true,
-      "versatz": [0, 2]
+      "versatz": [0, 5]
     },
     {
       "moebel": "mf13Urkunde",
@@ -967,13 +967,23 @@
       "name": "sechstklaesslerJunge",
       "typ": "statist",
       "feld": [20, 8],
-      "eigenschaften": {"von": "20,8", "bis": "20,8", "tun": "sitzt bei Carla am Brett und zählt Angreifer", "sitzt": "links"}
+      "eigenschaften": {
+        "von": "20,8",
+        "bis": "20,8",
+        "tun": "sitzt bei Carla am Brett und zählt Angreifer",
+        "sitzt": "links"
+      }
     },
     {
       "name": "sechstklaesslerMaedchen",
       "typ": "statist",
       "feld": [19, 9],
-      "eigenschaften": {"von": "19,9", "bis": "19,9", "tun": "steht am Tisch und zählt mit dem Finger mit", "blick": "oben"}
+      "eigenschaften": {
+        "von": "19,9",
+        "bis": "19,9",
+        "tun": "steht am Tisch und zählt mit dem Finger mit",
+        "blick": "oben"
+      }
     }
   ],
   "zustand": ["neu", "gebraucht"],
@@ -982,7 +992,5 @@
     "t": "teppichBlau"
   },
   "zustand_der_karte": "victorGesehen",
-  "sperren": [
-    [18, 4]
-  ]
+  "sperren": [[18, 4]]
 }

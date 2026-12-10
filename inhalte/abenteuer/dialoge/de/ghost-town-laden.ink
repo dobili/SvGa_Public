@@ -27,7 +27,7 @@ VAR kerzeGesehen = false
     -> END
 }
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 50 (006-023)): {held} stand am Fuß der Treppe; jetzt steigt er hinauf, bevor Tapete und Hand kommen.
-Du steigst hinauf. Die Stufen halten. Oben fällt Mondlicht durch ein Fenster ohne Glas auf ein Bettgestell aus Eisen. #sprecher:erzaehler #licht:nacht #uhr:nacht #gehe:held>11,3
+Du steigst hinauf. Die Stufen halten. Oben fällt Mondlicht durch ein Fenster ohne Glas auf ein Bettgestell aus Eisen. #sprecher:erzaehler #licht:nacht #uhr:nacht #gehe:held>11,3 #szenenbild:zimmerObenMond
 In einer Ecke hängt ein Fetzen Tapete, groß wie deine Hand. Rosen. #sprecher:erzaehler #bild:tapete_rosen
 Du legst die Hand darauf. #sprecher:erzaehler
 Hier war es. #sprecher:ambrose #stimmung:still #bild:aus

@@ -96,6 +96,9 @@ Schau sie dir an. #sprecher:victor #stimmung:nachdenklich
 // Kapitel 33: die Auswertung mit Juno; Ambrose sieht auf das dunkle Tablet. Victors „Das ist
 // falsch“ aus der Story-Bibel (Abschnitt 18.1) steht am Schluss.
 ~ victorFalschGesagt = true
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Am Morgen holt dich Dash ab: Die Glasbrücke bei Nebel muss man gesehen haben. Unter euch nur Weiß, die Pfeiler ragen heraus. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeNebel #uhr:10
+Am späten Nachmittag lichtet sich der Nebel. Dash zeigt auf die Akademie und erzählt, wer dort wie lange trainiert. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeAbend #uhr:17
 {tabletNachtGesehen:Am Abend, im Hotelzimmer. Du sitzt bis Mitternacht auf dem Teppich, Juno am Telefon.|Am Abend, im Hotelzimmer. Juno und du sitzt bis Mitternacht auf dem Teppich.} #sprecher:erzaehler #uhr:abend #szenenbild:hotelzimmerAbend
 Im Training spielt Nova vierundsiebzig Prozent, jede Woche, das ganze Jahr. Im Turnier achtundneunzig. #sprecher:erzaehler #musik:spannung
 Vielleicht ist sie im Turnier besser. Manche sind das. #sprecher:juno #stimmung:nachdenklich

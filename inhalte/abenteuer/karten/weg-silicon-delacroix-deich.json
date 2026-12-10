@@ -20141,7 +20141,7 @@
      "name": "moewen",
      "type": "tier",
      "x": 640,
-     "y": 32,
+     "y": 80,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20150,12 +20150,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "30,2"
+       "value": "30,5"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "60,2"
+       "value": "61,5"
       },
       {
        "name": "verhalten",

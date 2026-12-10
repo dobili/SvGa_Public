@@ -2615,9 +2615,9 @@
     {
       "name": "moewen",
       "typ": "tier",
-      "feld": [30, 6],
+      "feld": [30, 9],
       "eigenschaften": {
-        "von": "20,4",
+        "von": "20,9",
         "bis": "50,8",
         "verhalten": "fliegen"
       }

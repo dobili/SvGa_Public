@@ -42,6 +42,7 @@ SCHLAF = re.compile(
     re.IGNORECASE,
 )
 # Eine Figur bewegt sich zu {held} oder in den Raum.
+SETZT_HIN = re.compile(r"#stelle:([^>\s#]+)>[^\s#]*>sitzt")
 KOMMT = re.compile(
     r"\b(kommt (?:herüber|herein|dazu|angelaufen|auf dich zu|zu dir|den Gang herunter)|"
     r"auf dich zukommt|setzt sich (?:neben dich|zu dir|dir gegenüber)|"
@@ -141,7 +142,9 @@ def _zeilenfunde(datei: str, fluss, ort: dict, namen: dict[str, str], figuren) -
     for zeile in fluss.zeilen:
         text, _, marken = zeile.text.partition(" #")
         stelle = f"{datei}.{zeile.knoten}"
-        gefuehrt = set(GEHE.findall(zeile.text))
+        # `#stelle:wer>x,y>sitzt` setzt die Figur hin (stellschicht.ts, 9.12.2026); der Weg dorthin
+        # steht dann in der Zeile davor.
+        gefuehrt = set(GEHE.findall(zeile.text)) | set(SETZT_HIN.findall(zeile.text))
         genannt = _genannte(text, namen) & auf_karte
         if "sprecher:erzaehler" in marken and KOMMT.search(text):
             funde += [Kandidat("kommt", f, stelle, text.strip()) for f in genannt - gefuehrt]

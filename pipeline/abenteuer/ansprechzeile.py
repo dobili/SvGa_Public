@@ -65,6 +65,11 @@ FRAGE = re.compile(
 
 # Angesehen und passend: „datei:knoten:Anfang der Zeile“ → Grund.
 GEPRUEFT: dict[str, str] = {
+    "ironwood-aussen:gus_erstes_treffen:Am Güterbahnhof sitzt ein Rangierer": "Gus sitzt in jeder "
+    "Fassung auf seiner Kabeltrommel (S3, Hocker gusTrommel); Sitzende stehen zum Ansprechen nicht auf, "
+    "die Zeile stimmt also auch, wenn er den Helden anspricht.",
+    "ironwood-aussen:gus_abend:Am Güterbahnhof sitzt ein Rangierer": "Wie gus_erstes_treffen "
+    "(Stundenbrücke H10, 9.12.2026): Gus sitzt auf seiner Kabeltrommel.",
     "maple-falls-clubraum:sam_vor_dem_coach:Am Fenster sitzt ein Junge": "Sam sitzt in jeder Fassung des "
     "Clubraums (sitzt: rechts); Sitzende stehen zum Ansprechen nicht auf (ansprechschicht.ts), die "
     "Zeile stimmt also auch, wenn er den Helden anspricht.",

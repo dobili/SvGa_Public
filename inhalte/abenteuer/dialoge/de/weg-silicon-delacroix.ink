@@ -335,19 +335,19 @@ Schau dir die drei Zettel noch einmal an. Das Brett hängt fest, es wartet. #spr
 ~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt guidry zu manchen Stunden
-// woanders hin (Liegestuhl an der Fähre);
+// woanders hin (Sitzreihe an Deck der Fähre);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === guidry_unterwegs ===
-Mr. Guidry sitzt in einem Liegestuhl, die Gummistiefel neben sich, und reibt sich das Kreuz. #sprecher:erzaehler
+Mr. Guidry sitzt auf einer Sitzreihe an Deck, die Gummistiefel neben sich, und reibt sich das Kreuz. #sprecher:erzaehler
 Die Säcke liegen. Jetzt liege ich auch ein bisschen. #sprecher:guidry #stimmung:nachdenklich
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt schiffskoch zu manchen Stunden
-// woanders hin (runder Tisch draußen an der Fähre);
+// woanders hin (Sitzreihe vor dem Salon der Fähre);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schiffskoch_unterwegs ===
-Mr. Ruiz sitzt draußen an einem runden Tisch, die Kochmütze neben sich, und isst seine eigene Suppe. #sprecher:erzaehler
+Mr. Ruiz sitzt draußen auf einer Sitzreihe vor dem Salon, die Kochmütze neben sich, und isst seine eigene Suppe. #sprecher:erzaehler
 Die Kombüse ist zu. Die Suppe zieht über Nacht. #sprecher:schiffskoch #stimmung:laechelt
 -> END

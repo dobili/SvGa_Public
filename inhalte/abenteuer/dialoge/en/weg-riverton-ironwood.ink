@@ -370,7 +370,7 @@ Ironwood lies beyond the haze. Now and then a deep roar comes from there. #sprec
 {gefundenKreide1:
     -> kreidespringer_geloest
 }
-A knight is drawn in chalk at the foot of the bridge. Beneath it, smaller: #sprecher:erzaehler
+On the far side of the canal, opposite the bridge, a knight is drawn in chalk on the pavement. Beneath it, smaller: #sprecher:erzaehler
 “White: King g1, Rook d1. Black: King g8, pawns f7, g7 and h7.” #sprecher:erzaehler
 “White to move. One move, and it's over.” #sprecher:erzaehler
 “The move is the password.” #sprecher:erzaehler
@@ -390,11 +390,12 @@ A knight is drawn in chalk at the foot of the bridge. Beneath it, smaller: #spre
 
 === kreidespringer_geloest ===
 {gefundenKreide1:
-    The chalk knight at the foot of the bridge. You already know the password: Rd8. #sprecher:erzaehler
+    The chalk knight opposite the bridge. You already know the password: Rd8. #sprecher:erzaehler
     -> END
 }
 Rd8. The king is stuck behind his own pawns: back-rank mate. #sprecher:erzaehler
 The password is “Rd8”. #sprecher:erzaehler
+At the very bottom a small arrow, and next to it: “Rest stop”. #sprecher:erzaehler
 ~ gibFund("kreide1")
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
 -> END
@@ -473,6 +474,9 @@ Another one? #sprecher:dime #stimmung:laechelt
 }
 A drone hovers above the canal. A logo glows on its underside: Perfect Move. #sprecher:erzaehler
 It turns slowly toward Dime, as if it were watching. #sprecher:erzaehler
+{not abschiedGesehen:
+    Whoever builds such a thing sits in a big city. Where the championship is. #sprecher:ambrose #stimmung:nachdenklich
+}
 ~ gibFund("spurPM1")
 ~ spurenPM = spurenPM + 1
 -> END

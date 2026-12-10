@@ -15952,12 +15952,17 @@
      "name": "rosalind",
      "type": "statist",
      "x": 608,
-     "y": 80,
+     "y": 64,
      "width": 16,
      "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
+      {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.rentnerin"
+      },
       {
        "name": "tun",
        "type": "string",
@@ -21863,12 +21868,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 200
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },

@@ -7,21 +7,19 @@
  * und speicher/besiegt.ts.
  * Regel wie bei Lichess: geschätzte Dauer = Grundzeit + 40 × Zuschlag; unter 3 Minuten Bullet,
  * unter 8 Blitz, unter 25 Schnellschach, sonst klassisch.
- * Abhängigkeiten: spiel/uhr.ts (Uhreinstellung).
+ * Abhängigkeiten: spiel/uhr.ts (Uhreinstellung), abenteuer/regeln/zeitwertung.ts (Grenzen und
+ * Klassen; seit der Durchsicht der Doppelstrukturen 10.12.2026 nur dort, vorher hier kopiert).
  */
+import {
+  klasseDerBedenkzeit,
+  ZEITWERTUNG_KLASSEN,
+  type Zeitwertungsklasse,
+} from "../abenteuer/regeln/zeitwertung";
 import type { Uhreinstellung } from "./uhr";
 
 /** Die Zeitklassen nach Lichess, von der schnellsten zur langsamsten. */
-export const ZEITKLASSEN = ["bullet", "blitz", "schnell", "klassisch"] as const;
-export type Zeitklasse = (typeof ZEITKLASSEN)[number];
-
-const SEKUNDE_MS = 1000;
-/** Lichess rechnet mit 40 Zügen je Partie für den Zuschlag. */
-const ZUEGE_FUER_ZUSCHLAG = 40;
-/** Obergrenzen der geschätzten Dauer in Sekunden (Lichess). */
-const GRENZE_BULLET_S = 180;
-const GRENZE_BLITZ_S = 480;
-const GRENZE_SCHNELL_S = 1500;
+export const ZEITKLASSEN = ZEITWERTUNG_KLASSEN;
+export type Zeitklasse = Zeitwertungsklasse;
 
 /**
  * Die Zeitklasse einer Bedenkzeit; null ohne Uhr.
@@ -29,10 +27,5 @@ const GRENZE_SCHNELL_S = 1500;
  * 60 + 0 → klassisch.
  */
 export function zeitklasse(uhr: Uhreinstellung | null | undefined): Zeitklasse | null {
-  if (!uhr) return null;
-  const dauer = (uhr.grundzeitMs + ZUEGE_FUER_ZUSCHLAG * uhr.zuschlagMs) / SEKUNDE_MS;
-  if (dauer < GRENZE_BULLET_S) return "bullet";
-  if (dauer < GRENZE_BLITZ_S) return "blitz";
-  if (dauer < GRENZE_SCHNELL_S) return "schnell";
-  return "klassisch";
+  return uhr ? klasseDerBedenkzeit(uhr.grundzeitMs, uhr.zuschlagMs) : null;
 }

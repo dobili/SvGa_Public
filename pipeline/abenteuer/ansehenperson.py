@@ -32,7 +32,92 @@ HOECHSTENS_FELDER = 2
 OHNE_FIGUR_ERLAUBT = {"erzaehler", "held", "ambrose", "juno", "mutter", "victor", "rivale"}
 
 # Auslöser, die bleiben dürfen, mit Grund: (Karte, Auslöser, Figur) → Grund.
-GEPRUEFT: dict[tuple[str, str, str], str] = {}
+GEPRUEFT: dict[tuple[str, str, str], str] = {
+    ("capitalArena.halle", "pressetisch", "lin"): (
+        "Der Pressetisch ist ein Ding; der Text nennt nur, dass Dr. Lin dort wartet. Ihr "
+        "eigener Dialog führt durch ihre Szene."
+    ),
+    ("cedarCreek.waschsalon", "automat", "boateng"): (
+        "Der Automat ist ein Ding; Mr. Boateng wird nur zitiert („das Denkmal“)."
+    ),
+    ("mapleFalls.clubraum", "bildschirmPult", "coachDelgado"): (
+        "Der Bildschirm ist ein Ding; der Coach wird nur erwähnt."
+    ),
+    ("mapleFalls.zimmer", "fensterbank", "ambrose"): (
+        "Die Fensterbank zeigt die Funde; „Ambrose“ steht nur im Kommentar nach dem Knoten."
+    ),
+    ("pelikaninsel.dorf", "leuchtfeuer", "delphine"): (
+        "Das Leuchtfeuer ist ein Ding mit eigenem Auftrag; Delphine wird nur zitiert."
+    ),
+    ("pelikaninsel.dorf", "netze", "oldPete"): (
+        "Die Netze sind ein Ding; Old Pete wird nur erwähnt, er hat seinen eigenen Dialog."
+    ),
+    ("pinewoodCamp.aussen", "lagerfeuer", "dex"): (
+        "Das Lagerfeuer ist der Treffpunkt der Szene; Dex wird erwähnt und hat seinen eigenen Dialog."
+    ),
+    ("riverton.bahnhofshalle", "fundTaubenfeder", "harlan"): (
+        "Fund auf der Bank: Mr. Harlan schiebt ihn nur herüber, sein eigener Dialog bleibt."
+    ),
+    ("wegIronwoodSilicon.glasbruecke", "ereignisStream", "kiki"): (
+        "Kikis eigener Dialog (weg-ironwood-silicon.kiki) führt am Platz in denselben Knoten ereignis_stream."
+    ),
+    ("wegSummitCrossroads.geysirbecken", "ereignisGeysirblitz", "bell"): (
+        "Der Geysirblitz ist die Schulklasse auf der Plattform; Bell hat ihren eigenen "
+        "Dialog (Regel des Tages)."
+    ),
+    ("wegSummitCrossroads.geysirbecken", "spurPM5", "bell"): (
+        "Spur am Infobrett; Bell bleibt nur stehen, ihr eigener Dialog bleibt."
+    ),
+    ("ironwood.aussen", "anleger", "ruben"): (
+        "Ruben fährt mit der Belle; der Anleger ist die Haltestelle des Kahns (wie in "
+        "Riverton), eine zweite Ruben-Figur stünde zugleich in Lockport."
+    ),
+    ("riverton.aussen", "anlegerSchild", "ruben"): (
+        "Ruben ruft laut Text aus der Kajüte, ohne sich blicken zu lassen."
+    ),
+    ("erinnerungSiedlung.huette", "kerze", "gideon"): (
+        "Gideon kommt in der Erinnerung durch die Tür herein (#gehe:gideon>6,8)."
+    ),
+    ("ironwood.museum", "postsack", "teague"): ("Mr. Teague kommt zum Helden herüber (#gehe:teague>held)."),
+    ("kuerbishof.hof", "kuerbiswaage", "omaMiller"): (
+        "Ratespiel an der Waage; Oma Miller steht 3 Felder daneben am Hofladen und hat ihren eigenen Dialog."
+    ),
+    ("lockport.gasthaus", "fundKegel", "henrik"): (
+        "Henrik ruft vom Tresen herüber, die Kamera schwenkt zu ihm (#schwenk:henrik)."
+    ),
+    ("lockport.gasthaus", "henrik", "henrik"): (
+        "Tresen-Auslöser mit aktion „sprechen“: Henrik steht als Statist hinter dem "
+        "Tresen, man spricht ihn über den Tresen an."
+    ),
+    ("mapleFalls.park", "kiosk", "patel"): (
+        "Verkaufswagen: Patel steht als Statist hinter der Klappe, der Kiosk öffnet den Laden."
+    ),
+    ("riverton.bahnhofshalle", "fundZeitungsausschnitt", "pops"): (
+        "Pops beugt sich vom Zeitungsstand herüber (Figur 3 Felder weiter)."
+    ),
+    ("siliconBay.serverraum", "schummelgeraete", "nova"): (
+        "Nova tritt erst mit ihrem ersten Wort herein (auftritt.wartet, #gehe:novaServer>7,7)."
+    ),
+    ("wegCedarRiverton.bahndamm", "ereignisZugpartie", "rosalind"): (
+        "Marian sitzt jenseits des Gleises auf der Bank vor dem Stellwerk; man spricht "
+        "über das Gleis, der Auslöser liegt am Bahnsteig."
+    ),
+    ("wegDesertSummit.diner", "ereignisFunkschach", "mamaBear"): ("Mama Bear spricht aus dem Funkgerät."),
+    ("wegDesertSummit.diner", "fundNeonK", "earl"): ("Earl kommt um die Ecke des Diners (#gehe:earl>held)."),
+    ("wegGhostCapital.waerterhaus", "fundLinse", "abe"): (
+        "Abe kommt ins Wärterhaus herein (#gehe:abeWaerterhaus>held)."
+    ),
+    ("wegMapleCedar.flussweg", "faehrstein", "silas"): (
+        "Silas angelt am Ende des Stegs und spricht von dort; die Szene gehört zum Stein."
+    ),
+    ("wegMapleCedar.landstrasse", "ereignisFlohmarkt", "odette"): (
+        "Odette steht als Figur mit demselben Dialog vor dem Wohnmobil; der Auslöser an "
+        "den Tischen bleibt für die Fassung ohne sie."
+    ),
+    ("wegRivertonIronwood.bruecke", "ereignisBrueckenbauern", "dime"): (
+        "Dime steht als Figur mit demselben Dialog unter der Brücke; der Auslöser am Pfeiler bleibt."
+    ),
+}
 
 
 def _lade(name: str):
@@ -49,7 +134,7 @@ def knotentext(dialog: str) -> str:
     treffer = re.search(rf"^===\s*{re.escape(knoten)}\s*===\s*$", text, re.M)
     if not treffer:
         return ""
-    rest = text[treffer.end():]
+    rest = text[treffer.end() :]
     ende = re.search(r"^===", rest, re.M)
     return rest[: ende.start()] if ende else rest
 
@@ -89,7 +174,7 @@ def befunde() -> list[str]:
                 szene = szenen.get(karte)
                 if not szene:
                     continue
-                for (ax, ay) in _felder(szene.get("ausloeser", [])).get(a["name"], [])[:1]:
+                for ax, ay in _felder(szene.get("ausloeser", [])).get(a["name"], [])[:1]:
                     zeilen += _neben(karte, a, (ax, ay), text, szene, figuren, texte)
                     zeilen += _ohne_figur(karte, a, (ax, ay), text, szene, figuren)
     return sorted(set(zeilen))
@@ -129,8 +214,10 @@ def _ohne_figur(karte, a, feld, text, szene, figuren) -> list[str]:
     for name, orte in _felder(szene.get("figuren", [])).items():
         fx, fy = orte[0]
         if max(abs(fx - feld[0]), abs(fy - feld[1])) <= HOECHSTENS_FELDER:
+            # Sprecher heißen wie die Figur (ruben) oder wie ihr Bild (pops); Ruben trägt das
+            # Bild des Kapitäns (figuren/kapitaen.png), spricht aber als ruben.
             figur = figuren.get(name, {})
-            nah.add(Path(figur.get("sprite", "")).stem or name)
+            nah.update({name, Path(figur.get("sprite", "")).stem or name})
     sprecher = set(re.findall(r"#sprecher:([A-Za-z0-9_]+)", text))
     fehlen = sorted(sprecher - nah - OHNE_FIGUR_ERLAUBT)
     return [

@@ -262,6 +262,7 @@ Mein Laster steht oben in der Haltebucht an der Bergstraße. Schau ihn dir an, w
 }
 An der Seitenwand des Diners ist ein Springer aus Kreide gemalt, direkt neben einer schmalen Tür. #sprecher:erzaehler
 Darunter, ganz klein: „Dreimal klopfen.“ #sprecher:erzaehler
+Ganz unten ein kleiner Pfeil, daneben: „Holzfäller“. #sprecher:erzaehler
 ~ kreide3Gezaehlt = true
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
 ~ gibFund("kreide3")

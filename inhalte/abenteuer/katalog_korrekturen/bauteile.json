@@ -28,6 +28,35 @@
     ],
     "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
+  "by9HuetteKrebsFlut": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 0, 80, 40],
+        "hinweis": "Wellblechdach mit Flicken, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 38, 76, 72],
+        "hinweis": "Bretterwand"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [8, 46, 26, 60]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [32, 46, 48, 72],
+        "hinweis": "Brettertür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [58, 46, 70, 64],
+        "hinweis": "zerbrochen"
+      }
+    ],
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
+  },
   "by9HuetteTheron": {
     "bauteile": [
       {
@@ -1850,6 +1879,45 @@
     "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen)"
   },
   "ca8Laden8": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 4, 80, 78],
+        "hinweis": "Flachdach mit Rand, Draufsicht"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [8, 72, 40, 88]
+      },
+      {
+        "typ": "markise",
+        "rahmen": [42, 78, 74, 94],
+        "hinweis": "gestreift"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [0, 74, 80, 128],
+        "hinweis": "Ladenfront"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [16, 90, 34, 126],
+        "hinweis": "Ladentür"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [0, 118, 80, 128],
+        "hinweis": "Ziegelsockel"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [40, 90, 76, 128],
+        "hinweis": "Erker mit schrägem Sockel, ragt vor"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen)"
+  },
+  "ca8Laden8Flut": {
     "bauteile": [
       {
         "typ": "dach",
@@ -8796,7 +8864,7 @@
       },
       {
         "typ": "schild",
-        "rahmen": [50, 76, 96, 92],
+        "rahmen": [41, 76, 88, 92],
         "hinweis": "STORE"
       },
       {
@@ -13189,6 +13257,65 @@
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
   },
+  "pd10WerkGrauFlut": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 8, 104, 112],
+        "hinweis": "Satteldach Haupthaus, Giebel zum Betrachter"
+      },
+      {
+        "typ": "schornstein",
+        "rahmen": [44, 6, 62, 80]
+      },
+      {
+        "typ": "dach",
+        "rahmen": [96, 54, 158, 104],
+        "hinweis": "Pultdach des Anbaus rechts, Balken davor"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 78, 104, 140],
+        "hinweis": "Giebelwand Haupthaus"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [100, 104, 156, 140],
+        "hinweis": "Wand Anbau"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [48, 80, 62, 94],
+        "hinweis": "Rundfenster im Giebel"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [22, 100, 82, 116],
+        "hinweis": "Vordach über dem Fenster"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [26, 112, 80, 128],
+        "hinweis": "breites Fenster"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [112, 108, 128, 140],
+        "hinweis": "Haustür im Anbau"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [134, 106, 148, 134],
+        "hinweis": "schmales Fenster"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [4, 136, 156, 144],
+        "hinweis": "Steinsockel"
+      }
+    ],
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+  },
   "pd10WerkGruen": {
     "bauteile": [
       {
@@ -13510,6 +13637,43 @@
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
   },
   "pd6HausGruen": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [12, 0, 70, 32],
+        "hinweis": "Walmdach mit Gaube"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [12, 28, 72, 54]
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [16, 34, 30, 46]
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [54, 34, 68, 46]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [34, 30, 48, 50]
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [12, 48, 72, 56],
+        "hinweis": "Sockel mit Gras; Rahmen auf Wandbreite (Vorsprung 6–12 nur Zierkante, in Maple Falls steht der Zaun daneben, Berichtigung 28.11.2026)"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [32, 52, 48, 60],
+        "richtung": "unten",
+        "hinweis": "Stufe, führt zum Betrachter hinunter"
+      }
+    ],
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+  },
+  "pd6HausGruenFlut": {
     "bauteile": [
       {
         "typ": "dach",
@@ -17349,6 +17513,11 @@
   },
   "rv5Werkstatt": {
     "bauteile": [
+      {
+        "typ": "schild",
+        "rahmen": [6, 47, 58, 56],
+        "hinweis": "Schild ALBESCU BIKES (Befund des Autors 10.12.2026, Nr. 42: Schnee auf dem Schild)"
+      },
       {
         "typ": "dach",
         "rahmen": [0, 4, 64, 52],
@@ -23344,27 +23513,37 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 50, 26],
-        "hinweis": "Walmdach, Draufsicht"
+        "rahmen": [0, 0, 48, 26],
+        "hinweis": "Walmdach mit Schornstein, Draufsicht"
       },
       {
         "typ": "fenster",
-        "rahmen": [2, 22, 48, 38],
-        "hinweis": "Fensterband des Stellwerks oben"
+        "rahmen": [3, 26, 40, 44],
+        "hinweis": "Fensterband der Kanzel"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [40, 26, 46, 40],
+        "hinweis": "Tür der Kanzel zum Podest"
+      },
+      {
+        "typ": "absatz",
+        "rahmen": [40, 40, 46, 46],
+        "hinweis": "Podest vor der Tür, oberes Ende der Treppe"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 36, 48, 63],
-        "hinweis": "Ziegelwand"
+        "rahmen": [3, 44, 40, 63],
+        "hinweis": "Ziegelwand mit zwei Fenstern"
       },
       {
         "typ": "treppe",
-        "rahmen": [46, 28, 64, 63],
+        "rahmen": [46, 40, 64, 63],
         "richtung": "rechts",
-        "hinweis": "Außentreppe, führt nach rechts hinunter (zum Obergeschoss, Geländer)"
+        "hinweis": "Außentreppe mit Geländer vom Podest nach rechts hinunter"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 10.12.2026 (neues Bild stellwerk_ziegel_neu.png)"
   },
   "wc5Gartenhaus": {
     "bauteile": [
@@ -25787,5 +25966,45 @@
       }
     ],
     "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
+  },
+  "wr18EisenbrueckeFlach": {
+    "bauteile": [
+      {
+        "typ": "gelaender",
+        "rahmen": [24, 0, 168, 22],
+        "hinweis": "Fachwerkträger hinten"
+      },
+      {
+        "typ": "bruecke",
+        "rahmen": [24, 20, 168, 48],
+        "hinweis": "Fahrbahn (Bohlen, bündig mit dem Ufer)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [24, 44, 168, 64],
+        "hinweis": "Fachwerkträger vorn"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [0, 14, 26, 88],
+        "hinweis": "Widerlager links"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [166, 14, 192, 88],
+        "hinweis": "Widerlager rechts"
+      },
+      {
+        "typ": "saeule",
+        "rahmen": [52, 62, 70, 88],
+        "hinweis": "Stütze unter der Brücke"
+      },
+      {
+        "typ": "saeule",
+        "rahmen": [124, 62, 140, 88],
+        "hinweis": "Stütze unter der Brücke"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 28.11.2026"
   }
 }

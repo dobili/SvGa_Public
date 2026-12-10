@@ -363,6 +363,12 @@ As a boy I stood at one for hours. It's the most patient structure I know. #spre
     Yes. Nobody's in a hurry here, not even the water. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
+=== blick_lockport_aussen_kai_brief ===
+{ambroseFehlt(): -> END}
+The letter in your pocket. Ruben, Big Joe said. A man who hasn't had cargo since summer. #sprecher:ambrose #stimmung:nachdenklich
+-> END
+
+
 === blick_lockport_gasthaus_kegelbahn ===
 {ambroseFehlt(): -> END}
 An inn with a bowling alley. That rumble I know; it hasn't changed in a hundred and sixty years. #sprecher:ambrose #stimmung:laechelt

@@ -38,11 +38,12 @@
     {
       "moebel": "mf4Pinnwand",
       "feld": [1, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "mf12InnentuerHolz",
-      "feld": [6, 1],
+      "feld": [6, 0],
       "an_wand": true
     },
     {
@@ -61,7 +62,7 @@
     {
       "moebel": "mf5Spuele",
       "auf": "platte",
-      "versatz": [0, -9]
+      "versatz": [0, -7]
     },
     {
       "moebel": "cc6RegalSeiteDunkel",

@@ -182,11 +182,11 @@ Kumpel, ich hab drei Stunden geschlafen. Wenn ich heute verliere, liegt es an de
 // Lektorat 20.11.2026: Nach „Noch nicht.“ sieht Mama nicht noch einmal „zum ersten Mal“ zu.
 {
 - clubkampfIronwoodAngesagt:
-    Mama sitzt noch in der ersten Reihe. Die Nadel liegt auf dem Stahlbrett. #sprecher:erzaehler
+    Mama sitzt noch am Clubtisch, direkt am Stahlbrett. Die Nadel liegt auf dem Brett. #sprecher:erzaehler
 - else:
     ~ clubkampfIronwoodAngesagt = true
     Die Nadel liegt auf dem Stahlbrett. Ein kleines Zahnrad aus dunklem Metall, mit einem Turm in der Mitte. #sprecher:erzaehler
-    Mama sitzt in der ersten Reihe. Zum ersten Mal sieht sie dir zu. #sprecher:erzaehler
+    Mama sitzt am Clubtisch, direkt am Stahlbrett. Zum ersten Mal sieht sie dir zu. #sprecher:erzaehler
     Sie beugt sich vor und sagt zwei Wörter, so leise, dass nur du sie hörst. #sprecher:erzaehler
     Grundreihe. Immer. #sprecher:mutter #stimmung:nachdenklich
 }
@@ -269,9 +269,14 @@ Big Joe sitzt auf einem Stuhl zwischen den Kartons und reißt Klebeband ab. Das 
     -> END
 
 === big_joe_brief ===
-Big Joe zieht einen zerknitterten Umschlag aus der Brusttasche. #sprecher:erzaehler
-Kumpel, fährst du am Kanal entlang? Bring das Ruben in Lockport. #sprecher:bigJoe #stimmung:nachdenklich
+// Auftragsherkunft (S5, 9.12.2026): Geste, Ort und Empfänger gesagt, damit der Eintrag „Brief zum
+// Kapitän“ eine Herkunft hat.
+Big Joe zieht einen zerknitterten Umschlag aus der Brusttasche und drückt ihn dir in die Hand. #sprecher:erzaehler
+Kumpel, du kommst doch am Kanal entlang. Lockport, das Schleusendorf. Gib das Kapitän Ruben, am Kai. #sprecher:bigJoe #stimmung:nachdenklich
 Der Mann hat seit dem Sommer keine Fracht. #sprecher:bigJoe #stimmung:nachdenklich
+{not abschiedGesehen:
+    Lockport. Am Kanal entlang, {held}. Schiffer warten nicht gern. #sprecher:ambrose #stimmung:laechelt
+}
 ~ briefFuerRuben = true
 -> END
 
@@ -304,7 +309,13 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 === feier ===
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
-{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Big Joe holt einen Schinken aus dem Kühlraum.} Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
+// Zeitbrücke (9.12.2026): Der Tag bis zur Feier (Einkauf, Girlanden) als Bildfolge; nach dem Kauf
+// feiert ihr in Big Joes Garage, dann ohne die Kantinenbilder.
+{not kaufGesehen:
+    Am Vormittag schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
+    Am Nachmittag hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+}
+{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Big Joe holt einen Schinken aus dem Kühlraum.} Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
 Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler #schwenk:hank
 Laurie kam mit neun zum ersten Mal her, an der Hand ihres Vaters. Hat das Stahlbrett angefasst und gesagt: Das ist kalt. #sprecher:bigJoe #stimmung:froh #schwenk:held
 Den Pokal von 2001 hatte ich schon gekauft. Vorher. #sprecher:bigJoe #stimmung:nachdenklich
@@ -349,7 +360,7 @@ Am Morgen riecht die Kantine nach kaltem Kaffee. #sprecher:erzaehler #uhr:morgen
 {mamaInKantine: -> mama}
 ~ mamaInKantine = true
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
-Ihr fahrt am Samstag, mit dem Wagen, Juno auf der Rückbank. Mama redet die ganze Fahrt über das Wetter. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+6
+Ihr fahrt am Samstag, mit dem Wagen, Juno auf der Rückbank. Mama redet die ganze Fahrt über das Wetter. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+2
 An der Eisenbrücke wird sie still. #sprecher:erzaehler
 Vor dem Haus mit den Blumenkästen bleibt sie eine Minute sitzen, die Hände am Lenkrad. #sprecher:erzaehler #pause:2
 Was sie und Oma Ruth an der Tür sagen, weißt du nicht. Du bleibst im Wagen. #sprecher:erzaehler
@@ -357,12 +368,14 @@ Manche Dinge gehören einem nicht. #sprecher:erzaehler
 In der Kantine bullert der Ofen. Hank und Priya sind schon da, in ihren Arbeitsjacken. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
-Als Mama in der Tür steht, wird es still wie in einer Kirche. #sprecher:erzaehler #schwenk:held #gehe:mama>bigJoe>nebenbei
+Als Mama in der Tür steht, wird es still wie in einer Kirche. #sprecher:erzaehler #schwenk:held #gehe:mama>33,7>nebenbei
 // Mama geht nebenbei durch den Raum (gehdauer.py, 3.12.2026: 26 Felder, sonst 8 s gesperrt); sie
 // spricht erst vier Zeilen später, die Zeilen dazwischen erzählen ihren Weg.
+// Spieltest 0.3.181 (S5): Mit dem Ziel „bigJoe“ endete sie im Stuhl am Clubtisch (32,6); jetzt
+// feste Felder unter Big Joe (Mama 33,7) und daneben (Held 34,7), damit auch Juno frei steht.
 // Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
 // Stahlbrett war „Weiter“ bei „Am Stahlbrett“ über 8 Sekunden gesperrt).
-Big Joe richtet sich auf. Er sagt nichts, sie sagt nichts. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+Big Joe richtet sich auf. Er sagt nichts, sie sagt nichts. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>34,7>nebenbei
 // Spieltest P6 Akt 2 (8.12.2026): Die Umarmung kam, bevor Mama nach 26 Feldern da war.
 Ihre Schritte auf den Dielen sind das Einzige, was man hört. #sprecher:erzaehler #pause:2
 Sie geht durch den ganzen langen Raum. Er kommt ihr drei Schritte entgegen und hält sie fest, als könnte sie zerbrechen. #sprecher:erzaehler #pause:2
@@ -376,7 +389,7 @@ Ich weiß. Jetzt. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte
 // Gehdauer (gehdauer.py, 3.12.2026): Kommt {held} nach einer abgebrochenen Partie wieder herein,
 // beginnt der Weg an der Tür (26 Felder); der Held geht nebenbei, der Dialog wartet nicht.
 === mama_partie_angebot ===
-Am Stahlbrett. Mama hat Weiß. #sprecher:erzaehler #gehe:held>bigJoe>nebenbei #schwenk:held
+Am Stahlbrett. Mama hat Weiß. #sprecher:erzaehler #gehe:held>34,7>nebenbei #schwenk:held
 Sie sieht die Figuren an, eine nach der anderen, als müsste sie sich an ihre Namen erinnern. #sprecher:erzaehler
 + [„Ich bin bereit.“]
     Ihre Hand zittert, als sie den ersten Bauern anfasst. Damenbauer, zwei Felder. Du stellst deinen dagegen, und sie schiebt den daneben nach. #sprecher:erzaehler
@@ -476,7 +489,7 @@ Und sieh ihm dabei ins Gesicht. Das ist die Hälfte. #sprecher:ambrose #stimmung
 
 // Kapitel 27: Mamas Satz unter dem Finale (Tunnel, nur mit dem blauen Heft).
 === heft_satz ===
-Mama schlägt das blaue Heft auf und nimmt Big Joe den Kugelschreiber aus der Brusttasche, ohne zu fragen. #sprecher:erzaehler
+Mama schlägt das blaue Heft auf, steht auf und nimmt Big Joe den Kugelschreiber aus der Brusttasche, ohne zu fragen. #sprecher:erzaehler #gehe:mama>bigJoe
 Unter „Finale. 12. Mai 2001“ schreibt sie einen einzigen Satz: „Es passiert jedem. Auch mir.“ #sprecher:erzaehler #bild:heft_neuer_satz
 Sie blättert um. Auf der nächsten Seite stehen drei Sätze in deiner Schrift. #sprecher:erzaehler #bild:aus
 Du schreibst ja in mein Heft. #sprecher:mutter #stimmung:ueberrascht

@@ -55,6 +55,8 @@ VAR revancheRiverton = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+// tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Slick
 
@@ -113,7 +115,7 @@ They let us keep the pavilion. Until Sunday. #sprecher:slick #stimmung:bitter
 Sunday's the last game. Who's playing it? #sprecher:tamsin #stimmung:nachdenklich #schwenk:tamsin
 Who do you think. If it's ending, then with guests. #sprecher:slick #stimmung:laechelt #schwenk:held
 Before that, Tamsin and Ray will quiz you. #sprecher:slick #stimmung:laechelt
-Ambrose isn't standing next to you. He stands at the edge of the pavilion, where the roof ends, looking out at the tables. #sprecher:erzaehler
+Ambrose isn't standing next to you. He stands at the edge of the pavilion, where the roof ends, looking out at the tables. #sprecher:erzaehler #geist:ambrose #gehe:ambrose>24,10
 -> END
 
 === slick_reihe_offen ===
@@ -151,7 +153,7 @@ The way it should be. #sprecher:slick #stimmung:laechelt
 Haste is his horse. Don't climb on with him. #sprecher:ambrose #stimmung:nachdenklich
 * [“Forty-five minutes.”]
     At the railing, Pops and Mr. Harlan mutter. Tamsin rolls her eyes. #sprecher:erzaehler #schwenk:harlanPavillon
-    Slick grins, crooked, with one corner of his mouth. #sprecher:erzaehler
+    Slick grins, crooked, with one corner of his mouth. #sprecher:erzaehler #schwenk:slick
     Okafor's spoiled you. #sprecher:slick #stimmung:lacht
     Fine. Long, then. #sprecher:slick #stimmung:laechelt
     Something ought to stay with us, after all. #sprecher:slick #stimmung:laechelt
@@ -227,7 +229,7 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 // einer verlorenen Revanche spielte er den Montag noch einmal).
 {rivertonMontagGesehen:
     Slick nods at you. The stone slab with the hollow is already in his courier bag. #sprecher:erzaehler
-    The trailer's open. Come in if you like. #sprecher:slick #stimmung:laechelt
+    My trailer's down by the river. The door's open, come in if you like. #sprecher:slick #stimmung:laechelt
     -> slick_alltag_wahl
 }
 -> slick_alltag_wahl
@@ -355,6 +357,10 @@ You didn't get that from me. #sprecher:tamsin #stimmung:laechelt
 === tamsin_eli ===
 // Kapitel 19, Schluss: Eli am Bildschirmtisch in der Dämmerung.
 ~ tamsinEliErzaehlt = true
+{tageszeit == "morgen" or tageszeit == "tag":
+    Will you copy today's games with me? Otherwise Slick throws the notebook away when it's full. #sprecher:tamsin #stimmung:nachdenklich
+    You lean on the railing and copy move after move. Tamsin counts, from memory, the seconds Slick took for every move. #sprecher:erzaehler #uhr:abend
+}
 {londonNachgespraechGesehen:Outside it's long since dark.|Outside it's getting dark.} The six tables keep glowing, white and patient. A boy sits at one of them, alone. #sprecher:erzaehler #musik:konzern.flaeche #uhr:abend
 That's Eli. He used to come here. #sprecher:tamsin #stimmung:nachdenklich
 He doesn't like to talk. #sprecher:tamsin #stimmung:nachdenklich

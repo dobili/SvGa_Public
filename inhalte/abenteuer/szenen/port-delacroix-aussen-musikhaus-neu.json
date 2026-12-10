@@ -580,7 +580,7 @@
       "feld": [39, 8]
     },
     {
-      "moebel": "pd6HausGruen",
+      "moebel": "pd6HausGruenFlut",
       "feld": [67, 46],
       "massstab": 1.5,
       "maske_fein": [
@@ -628,7 +628,7 @@
       "feld": [31, 37]
     },
     {
-      "moebel": "pd10WerkGrau",
+      "moebel": "pd10WerkGrauFlut",
       "feld": [8, 44],
       "id": "ws"
     },
@@ -815,12 +815,12 @@
       "id": "buchladen"
     },
     {
-      "moebel": "ca8Laden8",
+      "moebel": "ca8Laden8Flut",
       "feld": [47, 45],
       "id": "musikladen"
     },
     {
-      "moebel": "by9HuetteKrebs",
+      "moebel": "by9HuetteKrebsFlut",
       "feld": [47, 14]
     },
     {
@@ -1337,10 +1337,10 @@
     {
       "name": "moewen",
       "typ": "tier",
-      "feld": [60, 10],
+      "feld": [64, 10],
       "eigenschaften": {
-        "von": "57,8",
-        "bis": "62,14",
+        "von": "53,8",
+        "bis": "64,14",
         "verhalten": "fliegen"
       }
     },

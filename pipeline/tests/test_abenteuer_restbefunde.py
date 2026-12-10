@@ -62,6 +62,20 @@ def test_gehweg_endet_im_bogen():
     assert bild.getpixel((K, K - 2)) != GRUEN  # Anfang des Bogens: Gehweg
 
 
+def test_platz_und_treppe_enden_ohne_bogen():
+    """Befund des Autors 10.12.2026, Nr. 36: Ein Platz aus Pflaster (hinter dem Ende weiter Pflaster) und
+    ein Gehweg, der schräg als Treppe weiterläuft, bekommen keinen Bogen (sonst grüner Keil im Pflaster)."""
+    gezeichnet = {(x, y): ("pflaster", None) for x in range(3) for y in (0, 1)}
+    gezeichnet |= {(3, 0): ("gras", None), (3, 1): ("gras", None)} | {
+        (x, 2): ("asphalt", None) for x in range(4)
+    }
+    assert gehwegende(gezeichnet, 2, 1) is None  # Platz: darüber Pflaster
+    treppe = {(0, 0): ("pflaster", None), (1, 1): ("pflaster", None), (2, 1): ("pflaster", None)}
+    treppe |= {(0, 1): ("gras", None), (1, 0): ("asphalt", None), (2, 0): ("asphalt", None)}
+    treppe |= {(1, 2): ("gras", None), (2, 2): ("gras", None)}
+    assert gehwegende(treppe, 1, 1) is None  # links unten Gras, schräg links oben geht der Gehweg weiter
+
+
 def test_kleiner_teich_wird_rund():
     """Regel: KARTENREGELN 6.12: Ein Teich in Stufen 3, 5, 7, 7, 5, 3 rückt zur Ellipse."""
     breiten = {0: (2, 4), 1: (1, 5), 2: (0, 6), 3: (0, 6), 4: (1, 5), 5: (2, 4)}

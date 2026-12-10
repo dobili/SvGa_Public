@@ -155,9 +155,10 @@ export function freiFuer(
   if (heldAuf && wer !== z.held) besetzt.add(`${heldAuf.x},${heldAuf.y}`);
   // Zielfelder laufender Wege (wegregister.ts): Zwei Figuren enden nie auf einem Feld.
   for (const f of reservierteFelder(z.szene, wer)) besetzt.add(`${f.x},${f.y}`);
-  // Andere Figuren, Begleiter („gefolge:…“) und, wenn eine Figur geht, auch der Held im Weg.
+  // Andere Figuren, Begleiter („gefolge:…“, der Geist „begleiter:…“) und, wenn eine Figur geht, auch der Held im Weg.
   for (const kind of z.szene.children.list) {
-    const begleiter = kind instanceof Phaser.GameObjects.Sprite && kind.name.startsWith("gefolge:");
+    const begleiter =
+      kind instanceof Phaser.GameObjects.Sprite && /^(gefolge|begleiter):/.test(kind.name);
     if (kind === wer || !(kind instanceof Phaser.Physics.Arcade.Sprite || begleiter)) continue;
     if (kind !== z.held && (!kind.name || !kind.visible || kind.alpha <= 0)) continue;
     if (kind === z.held && heldAuf !== undefined) continue;

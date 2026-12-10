@@ -5,6 +5,9 @@
  * Rolle im Gesamtbild: Das Spiel kennt Gegner nur als Ziel-Elo; die App kennt zehn Stufen zu je
  * 300 Elo (engine/stufen.ts) und eine Fehlerhäufigkeit als Faktor (1 = wie Menschen der Stufe).
  * Diese Datei übersetzt. Reine Funktionen, keine Abhängigkeit von Oberfläche oder Speicher.
+ * Absichtlich die einfache Leiter (300 je Stufe) statt der gemessenen Stärke (engine/botstaerke.ts):
+ * Das Spiel braucht eine vorhersagbare Leiter; die gemessene Stärke nutzt es dort, wo sie zählt
+ * (herausforderer.ts, zeitklassenwertung.ts). Durchsicht der Doppelstrukturen 10.12.2026.
  * Abhängigkeiten: engine/stufen.ts (Stufennummer, ELO_JE_STUFE), schnittstelle/gegnerprofil.ts.
  * Regeln: docs/spiel/06_Regelwerk.md, R6 bis R10 (Stufe gerundet, Eichpunkt in der Mitte).
  * Beispiel: Eingangswertung 800, Clubchef 1 (eingang + 220) → Ziel 1020 → Stufe 3 (Eichpunkt

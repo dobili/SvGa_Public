@@ -21,6 +21,16 @@ GLASBRUECKE = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    "handelt:mutter:maple-falls-dachboden.nach_erster_partie@mapleFalls.dachboden": (
+        "Mama ruft von unten (Auftragsherkunft, S5, 9.12.2026); sie ist im Wohnzimmer, nicht hier"
+    ),
+    "handelt:mutter:maple-falls-dachboden.nach_erster_partie@mapleFalls.zimmer": (
+        "Mama ruft von unten (Auftragsherkunft, S5, 9.12.2026); sie ist im Wohnzimmer, nicht hier"
+    ),
+    "ort:Bibliothek:ironwood-aussen.studientage_einladung@ironwood.aussen": (
+        "Juno spricht von der Bibliothek in Cedar Creek, zu der sie einlädt (Zeitbrücke B1); die "
+        "Studientage selbst erzählt die Bildfolge"
+    ),
     "ort:Dachboden:maple-falls-wohnzimmer.ankunft@mapleFalls.wohnzimmer": (
         "Mama erzählt vom Dachboden oben; die Szene spielt im Wohnzimmer, kein Schauplatzwechsel"
     ),
@@ -32,9 +42,6 @@ GEPRUEFT: dict[str, str] = {
         "tessa_b spielt nur bei Tessa am Flussweg (tessaFluss); siehe Landstraße"
     ),
     # Akt 2
-    "ort:Wohnwagen:riverton-pavillon.slick_alltag@riverton.pavillon": (
-        HINWEIS + ": Slick lädt in seinen Wohnwagen ein; dort steht er dann (riverton.slickWohnwagen)"
-    ),
     "genannt:slick:riverton-aussen.wohnwagen_zu@riverton.aussen": (
         "Der Satz sagt, dass Slick nicht hier ist, sondern im Pavillon"
     ),
@@ -92,9 +99,6 @@ GEPRUEFT: dict[str, str] = {
         "er zeigt seinen Satz auf der Anzeige"
     ),
     # Prüfung 5 „handelt“ (Spieltest Akt 4, 8.12.2026), angesehen am 8.12.2026.
-    "handelt:juno:maple-falls-wohnzimmer.nicht_ironwood@mapleFalls.wohnzimmer": (
-        "Juno wartet draußen vor der Haustür; die nächste Zeile reist nach mapleFalls.aussen, wo sie steht"
-    ),
     "handelt:pruitt:herausforderer-9.nora_gaestebuch_ende@ghostTown.hotel": (
         "Ankündigung: Mr. Pruitt kommt später zum Friedhof nach, er handelt nicht im Hotel"
     ),

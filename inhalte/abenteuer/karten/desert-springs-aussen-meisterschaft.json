@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 171,
+ "nextobjectid": 170,
  "layers": [
   {
    "id": 1,
@@ -7436,17 +7436,6 @@
     },
     {
      "id": 16,
-     "name": "dot",
-     "type": "figur",
-     "x": 272,
-     "y": 480,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
-     "id": 17,
      "name": "touristen",
      "type": "statist",
      "x": 320,
@@ -7484,7 +7473,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 17,
      "name": "busgast",
      "type": "statist",
      "x": 48,
@@ -7522,7 +7511,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 18,
      "name": "postbotin",
      "type": "statist",
      "x": 800,
@@ -7560,7 +7549,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 19,
      "name": "hilfssheriff",
      "type": "statist",
      "x": 640,
@@ -7598,7 +7587,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 20,
      "name": "tankwart",
      "type": "statist",
      "x": 704,
@@ -7636,7 +7625,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 21,
      "name": "rentnerin",
      "type": "statist",
      "x": 496,
@@ -7679,7 +7668,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 22,
      "name": "kind",
      "type": "statist",
      "x": 448,
@@ -7717,7 +7706,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 23,
      "name": "haendlerin",
      "type": "statist",
      "x": 400,
@@ -7760,7 +7749,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 24,
      "name": "mechaniker",
      "type": "statist",
      "x": 336,
@@ -7798,7 +7787,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 25,
      "name": "trucker",
      "type": "statist",
      "x": 192,
@@ -7831,7 +7820,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 26,
      "name": "motelgast",
      "type": "statist",
      "x": 112,
@@ -7869,7 +7858,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 27,
      "name": "wanderin",
      "type": "statist",
      "x": 880,
@@ -7902,7 +7891,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 28,
      "name": "hund",
      "type": "tier",
      "x": 160,
@@ -7930,7 +7919,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 29,
      "name": "eidechse",
      "type": "tier",
      "x": 832,
@@ -7958,7 +7947,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 30,
      "name": "geier",
      "type": "tier",
      "x": 448,
@@ -7986,7 +7975,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 31,
      "name": "roadrunner",
      "type": "tier",
      "x": 864,
@@ -8014,7 +8003,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 32,
      "name": "katze",
      "type": "tier",
      "x": 192,
@@ -8042,7 +8031,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 33,
      "name": "huehner",
      "type": "tier",
      "x": 480,
@@ -8070,7 +8059,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 34,
      "name": "ds6BahnhofAlt",
      "type": "moebel",
      "x": 320,
@@ -8093,7 +8082,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 35,
      "name": "ds6SchildAntiquariat",
      "type": "moebel",
      "x": 368,
@@ -8116,7 +8105,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 36,
      "name": "ds6Stationsschild",
      "type": "moebel",
      "x": 400,
@@ -8139,7 +8128,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 37,
      "name": "dd6Wasserturm",
      "type": "moebel",
      "x": 16,
@@ -8162,7 +8151,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 38,
      "name": "ds6TankstelleGross",
      "type": "moebel",
      "x": 592,
@@ -8185,7 +8174,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 39,
      "name": "ds30PickupAlt",
      "type": "moebel",
      "x": 544,
@@ -8208,7 +8197,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 40,
      "name": "wds6Motelzeile",
      "type": "moebel",
      "x": 64,
@@ -8231,7 +8220,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 41,
      "name": "ds6SchildMotel",
      "type": "moebel",
      "x": 16,
@@ -8254,7 +8243,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 42,
      "name": "ds6Garage",
      "type": "moebel",
      "x": 288,
@@ -8277,7 +8266,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 43,
      "name": "dsReifen",
      "type": "moebel",
      "x": 656,
@@ -8300,7 +8289,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 44,
      "name": "dsReifen",
      "type": "moebel",
      "x": 672,
@@ -8323,7 +8312,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 45,
      "name": "ds8Containerhaus",
      "type": "moebel",
      "x": 864,
@@ -8346,7 +8335,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 46,
      "name": "ds8Containerhaus",
      "type": "moebel",
      "x": 384,
@@ -8369,7 +8358,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 47,
      "name": "ds8WohnwagenKlein",
      "type": "moebel",
      "x": 464,
@@ -8392,7 +8381,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 48,
      "name": "ds8Huette",
      "type": "moebel",
      "x": 560,
@@ -8415,7 +8404,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 49,
      "name": "ds8Gemischtwaren",
      "type": "moebel",
      "x": 736,
@@ -8453,7 +8442,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 50,
      "name": "by9HuetteKrebs",
      "type": "moebel",
      "x": 864,
@@ -8476,7 +8465,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 51,
      "name": "cc8PrellbockQuer",
      "type": "moebel",
      "x": 896,
@@ -8499,7 +8488,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 52,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 0,
@@ -8522,7 +8511,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 53,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 16,
@@ -8545,7 +8534,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 54,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 32,
@@ -8568,7 +8557,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 55,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 48,
@@ -8591,7 +8580,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 56,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 64,
@@ -8614,7 +8603,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 57,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 80,
@@ -8637,7 +8626,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 58,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 96,
@@ -8660,7 +8649,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 59,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 112,
@@ -8683,7 +8672,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 60,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 128,
@@ -8706,7 +8695,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 61,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 144,
@@ -8729,7 +8718,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 62,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 160,
@@ -8752,7 +8741,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 63,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 176,
@@ -8775,7 +8764,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 64,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 192,
@@ -8798,7 +8787,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 65,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 208,
@@ -8821,7 +8810,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 66,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 224,
@@ -8844,7 +8833,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 67,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 240,
@@ -8867,7 +8856,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 68,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 256,
@@ -8890,7 +8879,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 69,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 272,
@@ -8913,7 +8902,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 70,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 288,
@@ -8936,10 +8925,33 @@
      ]
     },
     {
-     "id": 72,
+     "id": 71,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 304,
+     "y": 48,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 72,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 320,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -8962,7 +8974,7 @@
      "id": 73,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 320,
+     "x": 336,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -8985,7 +8997,7 @@
      "id": 74,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 336,
+     "x": 352,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9008,7 +9020,7 @@
      "id": 75,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 352,
+     "x": 368,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9031,7 +9043,7 @@
      "id": 76,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 368,
+     "x": 384,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9054,7 +9066,7 @@
      "id": 77,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 384,
+     "x": 400,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9077,7 +9089,7 @@
      "id": 78,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 400,
+     "x": 416,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9100,7 +9112,7 @@
      "id": 79,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 416,
+     "x": 432,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9123,7 +9135,7 @@
      "id": 80,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 432,
+     "x": 448,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9146,7 +9158,7 @@
      "id": 81,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 448,
+     "x": 464,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9169,7 +9181,7 @@
      "id": 82,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 464,
+     "x": 480,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9192,7 +9204,7 @@
      "id": 83,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 480,
+     "x": 496,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9215,7 +9227,7 @@
      "id": 84,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 496,
+     "x": 512,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9238,7 +9250,7 @@
      "id": 85,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 512,
+     "x": 528,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9261,7 +9273,7 @@
      "id": 86,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 528,
+     "x": 544,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9284,7 +9296,7 @@
      "id": 87,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 544,
+     "x": 560,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9307,7 +9319,7 @@
      "id": 88,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 560,
+     "x": 576,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9330,7 +9342,7 @@
      "id": 89,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 576,
+     "x": 592,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9353,7 +9365,7 @@
      "id": 90,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 592,
+     "x": 608,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9376,7 +9388,7 @@
      "id": 91,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 608,
+     "x": 624,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9399,7 +9411,7 @@
      "id": 92,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 624,
+     "x": 640,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9422,7 +9434,7 @@
      "id": 93,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 640,
+     "x": 656,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9445,7 +9457,7 @@
      "id": 94,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 656,
+     "x": 672,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9468,7 +9480,7 @@
      "id": 95,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 672,
+     "x": 688,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9491,7 +9503,7 @@
      "id": 96,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 688,
+     "x": 704,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9514,7 +9526,7 @@
      "id": 97,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 704,
+     "x": 720,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9537,7 +9549,7 @@
      "id": 98,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 720,
+     "x": 736,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9560,7 +9572,7 @@
      "id": 99,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 736,
+     "x": 752,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9583,7 +9595,7 @@
      "id": 100,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 752,
+     "x": 768,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9606,7 +9618,7 @@
      "id": 101,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 768,
+     "x": 784,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9629,7 +9641,7 @@
      "id": 102,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 784,
+     "x": 800,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9652,7 +9664,7 @@
      "id": 103,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 800,
+     "x": 816,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9675,7 +9687,7 @@
      "id": 104,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 816,
+     "x": 832,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9698,7 +9710,7 @@
      "id": 105,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 832,
+     "x": 848,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9721,7 +9733,7 @@
      "id": 106,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 848,
+     "x": 864,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9744,7 +9756,7 @@
      "id": 107,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 864,
+     "x": 880,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9767,7 +9779,7 @@
      "id": 108,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 880,
+     "x": 896,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9790,7 +9802,7 @@
      "id": 109,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 896,
+     "x": 912,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9813,7 +9825,7 @@
      "id": 110,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 912,
+     "x": 928,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9836,7 +9848,7 @@
      "id": 111,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 928,
+     "x": 944,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -9859,29 +9871,6 @@
      "id": 112,
      "name": "cc4Gleis",
      "type": "moebel",
-     "x": 944,
-     "y": 48,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 113,
-     "name": "cc4Gleis",
-     "type": "moebel",
      "x": 912,
      "y": 448,
      "width": 16,
@@ -9902,7 +9891,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 113,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 928,
@@ -9925,7 +9914,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 114,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 944,
@@ -9948,7 +9937,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 115,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 304,
@@ -9971,7 +9960,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 116,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 480,
@@ -9994,7 +9983,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 117,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 320,
@@ -10017,7 +10006,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 118,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 608,
@@ -10040,7 +10029,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 119,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 496,
@@ -10078,7 +10067,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 120,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 548,
@@ -10116,7 +10105,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 121,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 416,
@@ -10139,7 +10128,7 @@
      ]
     },
     {
-     "id": 123,
+     "id": 122,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 592,
@@ -10162,7 +10151,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 123,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 800,
@@ -10185,7 +10174,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 124,
      "name": "gt21WuestensteinRotGross",
      "type": "moebel",
      "x": 320,
@@ -10208,7 +10197,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 125,
      "name": "mf4Diner",
      "type": "moebel",
      "x": 139,
@@ -10246,7 +10235,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 126,
      "name": "rvBahnsteigbank",
      "type": "moebel",
      "x": 320,
@@ -10269,7 +10258,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 127,
      "name": "rvBahnsteigbank",
      "type": "moebel",
      "x": 528,
@@ -10292,7 +10281,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 128,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 96,
@@ -10315,7 +10304,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 129,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 96,
@@ -10338,7 +10327,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 130,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 80,
@@ -10361,7 +10350,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 131,
      "name": "gt21WuestensteinRotGross",
      "type": "moebel",
      "x": 640,
@@ -10384,7 +10373,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 132,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 352,
@@ -10407,7 +10396,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 133,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 208,
@@ -10430,7 +10419,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 134,
      "name": "ds30PickupAlt",
      "type": "moebel",
      "x": 272,
@@ -10453,7 +10442,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 135,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 512,
@@ -10476,7 +10465,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 136,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 672,
@@ -10499,7 +10488,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 137,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 16,
@@ -10522,7 +10511,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 138,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 912,
@@ -10545,7 +10534,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 139,
      "name": "ds13Ortsschild",
      "type": "moebel",
      "x": 16,
@@ -10568,7 +10557,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 140,
      "name": "gt7Haltestelle",
      "type": "moebel",
      "x": 80,
@@ -10591,7 +10580,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 141,
      "name": "ws5AutoGruen",
      "type": "moebel",
      "x": 48,
@@ -10614,7 +10603,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 142,
      "name": "ws5AutoGrau",
      "type": "moebel",
      "x": 224,
@@ -10637,7 +10626,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 143,
      "name": "sd6Liegestuhl",
      "type": "moebel",
      "x": 144,
@@ -10660,7 +10649,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 144,
      "name": "sb8Beistelltisch",
      "type": "moebel",
      "x": 176,
@@ -10683,7 +10672,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 145,
      "name": "ws5AutoBlau",
      "type": "moebel",
      "x": 416,
@@ -10706,7 +10695,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 146,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 464,
@@ -10729,7 +10718,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 147,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 576,
@@ -10752,7 +10741,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 148,
      "name": "ca7Banner",
      "type": "moebel",
      "x": 480,
@@ -10775,7 +10764,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 149,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 116,
@@ -10813,7 +10802,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 150,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 156,
@@ -10836,7 +10825,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 151,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 216,
@@ -10859,7 +10848,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 152,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 164,
@@ -10882,7 +10871,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 153,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 260,
@@ -10905,7 +10894,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 154,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 606,
@@ -10928,7 +10917,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 155,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 612,
@@ -10951,7 +10940,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 156,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 658,
@@ -10974,7 +10963,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 157,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 792,
@@ -10997,7 +10986,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 158,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 751,
@@ -11020,7 +11009,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 159,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 811,
@@ -11043,7 +11032,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 160,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 761,
@@ -11066,7 +11055,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 161,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 845,
@@ -11089,7 +11078,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 162,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 88,
@@ -11112,7 +11101,7 @@
      ]
     },
     {
-     "id": 164,
+     "id": 163,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 152,
@@ -11135,7 +11124,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 164,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 216,
@@ -11158,7 +11147,7 @@
      ]
     },
     {
-     "id": 166,
+     "id": 165,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 124,
@@ -11181,7 +11170,7 @@
      ]
     },
     {
-     "id": 167,
+     "id": 166,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 254,
@@ -11204,7 +11193,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 167,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 788,
@@ -11227,7 +11216,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 168,
      "name": "ccSchachbrettKlein",
      "type": "moebel",
      "x": 551,
@@ -11250,7 +11239,7 @@
      ]
     },
     {
-     "id": 170,
+     "id": 169,
      "name": "wsrAutoLinks1",
      "type": "moebel",
      "x": 48,

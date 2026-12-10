@@ -179,7 +179,8 @@
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "wzStuhlRechts": {
-      "quelle": "spiel/generic/generic_125.png",
+      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/12_Kitchen_Black_Shadow_Singles_16x16/Kitchen_Shadow_Singles_282.png",
+      "hinweis": "Bild nach rechts blickend (Kitchen 282); vorher generic_125, das denselben Stuhl nach links zeigt: Am Clubtisch der Kantine Ironwood standen beide Stühle mit der Lehne rechts (Befund des Autors 9.12.2026, Sammlung Nr. 7, stuhlblick.py)",
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -188,7 +189,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "sortierlinie": 18,
-      "maske_fein": ["....", "....", "....", "####", "####", "###.", "....", "...."],
+      "maske_fein": ["....", "....", "....", "####", "####", ".#..", "....", "...."],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "wzSofa": {
@@ -2322,6 +2323,7 @@
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_1_16x16.png",
       "breite": 128,
       "hoehe": 160,
+      "dach": [[52, 12, 126, 82], [52, 92, 57, 93], [119, 92, 126, 93], [52, 90, 63, 92], [113, 90, 126, 92], [52, 88, 68, 90], [108, 88, 126, 90], [52, 86, 73, 88], [103, 86, 126, 88], [52, 84, 78, 86], [98, 84, 126, 86], [52, 82, 83, 84], [93, 82, 126, 84], [2, 56, 4, 129], [4, 56, 6, 128], [6, 56, 8, 127], [8, 56, 10, 127], [10, 56, 12, 126], [12, 56, 14, 125], [14, 56, 16, 124], [16, 56, 18, 124], [18, 56, 20, 123], [20, 56, 22, 122], [22, 56, 24, 121], [24, 56, 26, 121], [26, 56, 28, 120], [28, 56, 30, 119], [30, 56, 32, 119], [32, 56, 34, 118], [34, 56, 36, 117], [36, 56, 38, 116], [38, 56, 40, 116], [40, 56, 42, 115], [42, 56, 44, 114], [44, 56, 46, 113], [46, 56, 48, 113], [48, 56, 50, 112], [50, 56, 52, 111], [52, 56, 54, 110], [54, 56, 56, 110], [56, 56, 58, 109]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -2388,6 +2390,7 @@
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_2_16x16.png",
       "breite": 160,
       "hoehe": 144,
+      "dach": [[0, 110, 10, 112], [96, 110, 104, 112], [0, 108, 12, 110], [94, 108, 104, 110], [0, 106, 14, 108], [91, 106, 104, 108], [0, 104, 17, 106], [89, 104, 104, 106], [0, 102, 19, 104], [87, 102, 104, 104], [0, 100, 21, 102], [84, 100, 104, 102], [0, 98, 23, 100], [82, 98, 104, 100], [0, 96, 25, 98], [80, 96, 104, 98], [0, 94, 28, 96], [77, 94, 104, 96], [0, 92, 30, 94], [0, 90, 32, 92], [0, 88, 34, 90], [0, 86, 37, 88], [0, 84, 39, 86], [0, 82, 41, 84], [0, 80, 43, 82], [62, 80, 104, 82], [75, 92, 104, 94], [73, 90, 104, 92], [71, 88, 104, 90], [68, 86, 104, 88], [66, 84, 104, 86], [64, 82, 104, 84], [0, 8, 44, 80], [62, 8, 104, 80], [96, 54, 158, 104]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -6796,6 +6799,23 @@
       "blick": "rechts",
       "maske_fein": ["........", "........", "######..", "######.."],
       "maske_fein_von_hand": "Fahrrad von der Seite: Räder und Rahmen sperren ab der Nabenhöhe bis zum Boden",
+      "sortierlinie": 15
+    },
+    "mf12FahrradJuno": {
+      "quelle": "spiel/eigene/fahrrad_juno_klein.png",
+      "quelle_fein": "spiel/eigene/fahrrad_juno_fein.png",
+      "fein": 2,
+      "breite": 32,
+      "hoehe": 16,
+      "sichtbar_breite": 23,
+      "kollision": true,
+      "art": "fahrrad",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "hinweis": "Junos geliehenes grünes Rad vor dem Haus des Helden (Spieltest 9.12.2026: der Text erzählt es, im Spiel stand keins): mf12FahrradSteht im Grün von Junos Radbildern, gefärbt mit werkzeuge/fahrrad_juno_gruen_0912.py im privaten Repository",
+      "blick": "rechts",
+      "maske_fein": ["........", "........", "######..", "######.."],
+      "maske_fein_von_hand": "wie mf12FahrradSteht: Räder und Rahmen sperren ab der Nabenhöhe bis zum Boden",
       "sortierlinie": 15
     },
     "mf12FahrradKopfueber": {

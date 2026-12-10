@@ -66,8 +66,8 @@
     "##~~~~~~~~pp......pp........pp..p.....ppppppppppppppppppppppp...........pp.....#",
     "##~~~~~~~~pp......pp........pp..p.....ppppppppppppppppppppppp...........pp.....#",
     "##~~~~~~~~ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
-    "##~~~~~~~~ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
-    "##~~~~~~~~ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "##~~~~~~~~kkkkkkkkkkppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "##~~~~~~~~kkkkkkkkkkppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "##~~~~~~~~kkkkkkkkkkccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
     "#hhhhhhhhhccccccccccccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
     "#hhhhhhhhhccccccccccccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
@@ -1585,7 +1585,7 @@
     },
     {
       "moebel": "iw18BahnhofMuseum",
-      "feld": [10, 40],
+      "feld": [10, 38],
       "id": "museum"
     },
     {
@@ -1769,26 +1769,14 @@
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [52, 55],
-      "versatz": [8, 6],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "wr5Kohl",
       "feld": [52, 56],
-      "versatz": [8, 6],
+      "versatz": [11, 1],
       "massstab": 0.75
     },
     {
       "moebel": "wr5Kohl",
       "feld": [52, 57],
-      "versatz": [8, 6],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [56, 55],
-      "versatz": [8, 6],
+      "versatz": [11, 0],
       "massstab": 0.75
     },
     {
@@ -1800,8 +1788,18 @@
     {
       "moebel": "wr5Kohl",
       "feld": [56, 57],
-      "versatz": [8, 6],
+      "versatz": [8, 0],
       "massstab": 0.75
+    },
+    {
+      "moebel": "iw18KabeltrommelHocker",
+      "feld": [58, 55],
+      "id": "gusTrommel"
+    },
+    {
+      "moebel": "iw18KabeltrommelTisch",
+      "feld": [57, 56],
+      "versatz": [12, 0]
     }
   ],
   "ausloeser": [
@@ -1866,11 +1864,11 @@
     },
     {
       "name": "museumTuer",
-      "feld": [14, 49]
+      "feld": [14, 47]
     },
     {
       "name": "museumTuer",
-      "feld": [15, 49]
+      "feld": [15, 47]
     },
     {
       "name": "eisenwarenfenster",
@@ -1897,7 +1895,8 @@
     { "name": "botElias", "feld": [50, 25] },
     {
       "name": "gus",
-      "feld": [58, 55]
+      "feld": [58, 55],
+      "sitzt": "unten"
     },
     {
       "name": "edna",

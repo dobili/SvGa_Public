@@ -40,6 +40,8 @@ VAR victorGelacht = false
 VAR victorKriseGesehen = false
 VAR victorBergstationGesprochen = false
 VAR victorSeiteGegeben = false
+VAR brueckeBergGebeten = false
+VAR brueckeBergGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -78,7 +80,7 @@ Du hast meine Spielberichte noch. Schau sie dir an, bevor alles andere kommt. #s
 === victor_weiter ===
 {
 - victorSeiteGegeben: -> victor_alltag
-- ausgangSummitCityVictorFrei == "sieg" or ausgangSummitCityVictorFrei == "remis" or ausgangSummitCityVictorFrei == "niederlage": -> victor_seite
+- ausgangSummitCityVictorFrei == "sieg" or ausgangSummitCityVictorFrei == "remis" or ausgangSummitCityVictorFrei == "niederlage": -> victor_vor_seite
 - victorBergstationGesprochen: -> victor_angebot
 - else: -> victor_bergstation
 }
@@ -91,9 +93,9 @@ Mein Trainer sagt, ich darf mit niemandem spielen, der nicht im Plan steht. #spr
 
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 8): im Bild nur Wolkenmeer, keine Gipfel.
-Unter der Plattform liegen die Wolken im Tal wie Milch in einer Schüssel, so weit du sehen kannst. #sprecher:erzaehler #musik:aus
-{rivale} lehnt am Geländer, die weiße Jacke offen, als wäre {rv_ihm} nicht kalt. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 8): Die Karte zeigt nur Wolken; das Szenenbild wolkenmeer zeigt die Gipfel, deshalb steht der Satz wieder.
+Unter der Plattform liegen die Wolken im Tal wie Milch in einer Schüssel. Die Gipfel ragen daraus hervor wie Inseln. #sprecher:erzaehler #musik:aus #szenenbild:wolkenmeer
+{rivale} lehnt am Geländer, die weiße Jacke offen, als wäre {rv_ihm} nicht kalt. #sprecher:erzaehler #szenenbild:aus
 * [Dich zwei Meter weiter ans Geländer stellen]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): der Held stellt sich wirklich ein Stück weiter ans Geländer.
 - Du sagst nichts. Von Mrs. Okafor hast du gelernt, wie man das macht. #sprecher:erzaehler #gehe:held>9,5
@@ -140,6 +142,26 @@ Du nimmst die Figuren herunter, eine nach der anderen, und merkst dir, wo sie hi
 Das Reisebrett liegt noch zwischen euch, die Figuren in der Grundstellung. {rivale} rückt wieder heran. #sprecher:erzaehler
 ~ beginnePartie("summitCity.victorFrei")
 -> END
+
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, mittel, 9.12.2026): Nach der Partie bis zum Sonnenuntergang
+// wartet {held} an der Aussicht ({rivale} bittet darum).
+=== victor_vor_seite ===
+{brueckeBergGesehen: -> victor_seite}
+{brueckeBergGebeten:
+    Noch nicht. Erst wenn die Sonne unten ist. #sprecher:victor #stimmung:nachdenklich
+    -> END
+}
+~ brueckeBergGebeten = true
+Bleib bis Sonnenuntergang. Ich will dir etwas zeigen. #sprecher:victor #stimmung:nachdenklich
+Bis dahin: Die Aussicht ist da drüben. Sie ist besser als jede Eröffnung. #sprecher:victor #stimmung:laechelt
+-> END
+
+=== aussicht_warten ===
+~ brueckeBergGesehen = true
+Du lehnst am Geländer und siehst zu, wie die Gondeln ins Weiß tauchen und wieder auftauchen. Unten am Fels pfeift ein Murmeltier. #sprecher:erzaehler #uhr:15
+Die Wolken wandern. Du zählst Gondeln, dann Gipfel, dann gar nichts mehr. #sprecher:erzaehler #uhr:17
+Hinter dir sagt {rivale}: „Jetzt.“ #sprecher:erzaehler #uhr:18 #gehe:victor>held
+-> victor_seite
 
 === victor_seite ===
 ~ victorSeiteGegeben = true
@@ -234,6 +256,7 @@ Der Fahrplan der Seilbahn: jede halbe Stunde eine Gondel, bei Sturm keine. Darun
 // Aussicht vom Geländer der Plattform (Umbau 15.11.2026: Plattform mit Wolkenmeer, Wunsch des Autors).
 === aussicht ===
 // Szenenbild Wolkenmeer (Spieltest P6 Akt 4, 8.12.2026): Abendlicht, nachts ohne Bild.
+{brueckeBergGebeten and not brueckeBergGesehen: -> aussicht_warten}
 {tageszeit != "nacht":
     Hinter dem Geländer fällt der Fels senkrecht ab. Darunter wogt das Wolkenmeer bis an den Horizont, weiß und lautlos; ein paar Gipfel stehen darin wie Figuren auf einem leeren Brett. #sprecher:erzaehler #szenenbild:wolkenmeer
     Am Seil gleitet eine Gondel hinunter und taucht ins Weiß, als ginge sie unter. #sprecher:erzaehler

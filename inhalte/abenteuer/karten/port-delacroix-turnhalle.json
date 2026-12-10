@@ -1322,7 +1322,7 @@
      "id": 13,
      "name": "zuschauerin",
      "type": "statist",
-     "x": 256,
+     "x": 272,
      "y": 128,
      "width": 16,
      "height": 16,
@@ -1332,12 +1332,17 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,8"
+       "value": "17,8"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "16,8"
+       "value": "17,8"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "oben"
       },
       {
        "name": "tun",
@@ -1611,7 +1616,7 @@
      "name": "pd6Basketballkorb",
      "type": "moebel",
      "x": 160,
-     "y": 16,
+     "y": 20,
      "width": 32,
      "height": 32,
      "rotation": 0,

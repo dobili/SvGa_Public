@@ -106,6 +106,10 @@
     "rahmen": [109, 113, 134, 142],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/flut/pd10WerkGrau.png": {
+    "rahmen": [109, 113, 134, 142],
+    "herkunft": "von Hand"
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Victorian_House_1_Side_Entrance_16x16.png": {
     "rahmen": [20, 76, 47, 103],
     "herkunft": "von Hand"
@@ -278,7 +282,15 @@
     "rahmen": [32, 46, 48, 72],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/flut/by9HuetteKrebs.png": {
+    "rahmen": [32, 46, 48, 72],
+    "herkunft": "von Hand"
+  },
   "spiel/eigene/konzernturm_hoch.png": {
+    "rahmen": [81, 434, 125, 459],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/glas/sb9KonzernturmHoch.png": {
     "rahmen": [81, 434, 125, 459],
     "herkunft": "von Hand"
   },
@@ -407,6 +419,10 @@
     "herkunft": "gemessen"
   },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/16_Office_Singles_16x16/ME_Singles_Office_16x16_Example_2.png": {
+    "rahmen": [92, 260, 117, 281],
+    "herkunft": "gemessen"
+  },
+  "spiel/eigene/glas/sb5AkademieBau.png": {
     "rahmen": [92, 260, 117, 281],
     "herkunft": "gemessen"
   },
@@ -559,6 +575,10 @@
     "herkunft": "gemessen"
   },
   "spiel/eigene/laden_schuhe.png": {
+    "rahmen": [10, 86, 41, 121],
+    "herkunft": "gemessen"
+  },
+  "spiel/eigene/flut/ca8Laden8.png": {
     "rahmen": [10, 86, 41, 121],
     "herkunft": "gemessen"
   },
@@ -858,6 +878,10 @@
     "herkunft": "nicht messbar",
     "grund": "Eingang oben über die Außentreppe, im Bild kaum zu sehen; im Bild geprüft"
   },
+  "spiel/eigene/stellwerk_ziegel_neu.png": {
+    "herkunft": "nicht messbar",
+    "grund": "Tür seitlich auf dem Treppenabsatz (Bauteil tuer 40,26 bis 46,40, perspektivisch nur 6 px breit), Eingang oben über die Außentreppe wie beim alten Stellwerk; im Bild geprüft 10.12.2026"
+  },
   "spiel/eigene/tunnelportal_west_4.png": {
     "herkunft": "nicht messbar",
     "grund": "keine Tür im Bild (Tunnelportal, breiter als jede Figur), im Bild geprüft 24.11.2026"
@@ -867,6 +891,10 @@
     "herkunft": "von Hand"
   },
   "spiel/serene/serene_59.png": {
+    "rahmen": [31, 31, 49, 47],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/flut/pd6HausGruen.png": {
     "rahmen": [31, 31, 49, 47],
     "herkunft": "von Hand"
   },

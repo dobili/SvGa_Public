@@ -488,7 +488,8 @@
     {
       "moebel": "cc8HeckeSenkrecht",
       "feld": [58, 29]
-    }
+    },
+    { "moebel": "wg6Kisten", "feld": [44, 28] }
   ],
   "ausloeser": [
     {

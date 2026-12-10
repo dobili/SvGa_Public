@@ -25,14 +25,20 @@
       "an_wand": true,
       "versatz": [0, 6]
     },
-    { "moebel": "cc12Haengelampe", "feld": [6, 3], "vorn": true },
+    {
+      "moebel": "cc12Haengelampe",
+      "feld": [6, 3],
+      "vorn": true
+    },
     {
       "moebel": "cc4Archivregal",
-      "feld": [1, 1]
+      "feld": [1, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc4ArchivregalB",
-      "feld": [3, 1]
+      "feld": [3, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "cc4Boxerfoto",
@@ -106,7 +112,8 @@
     {
       "moebel": "cc4ArchivregalB",
       "feld": [8, 1],
-      "spiegeln": true
+      "spiegeln": true,
+      "versatz": [0, 3]
     }
   ],
   "ausloeser": [

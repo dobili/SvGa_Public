@@ -252,7 +252,9 @@ The train to Cedar Creek stands ready to leave at the platform. Through the wind
 }
 // Lektorat 20.11.2026: Nach „Nicht jetzt“ nicht noch einmal Zug, Juno, Klavierbauer und neun Schläge.
 {uhrAngebotGesehen: -> uhr_wieder}
-In the evening your train is gone. The next one leaves in fifty minutes. #sprecher:erzaehler #uhr:abend
+You spent a long time at Pops'. He has set up a blitz corner in the snack bar, two clocks on the counter, and his regulars are lining up. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
+In the evening you walk back along the promenade to the station. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend
+Your train is gone. The next one leaves in fifty minutes. #sprecher:erzaehler #szenenbild:aus
 Juno falls asleep on the bench, her head on the journal. #sprecher:erzaehler
 Through the tall windows the six tables in the park glow, white and still. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) erzählt Ambrose nicht mehr; die Uhr führt allein nach London.

@@ -63,6 +63,18 @@ def gelaender_am_loch(name: str, moebel: dict | None, zeilen: list[str], feld: F
     return art_von(name, moebel) == GELAENDER and am_loch(zeilen, feld)
 
 
+def schliessen_sich_aus(stueck: dict, anderes: dict) -> bool:
+    """Zwei bedingte Möbel, von denen nie beide zu sehen sind: ``wenn`` X und ``wenn`` „nicht X“.
+
+    Warum: Eine Fassung tauscht ein Möbel am selben Platz aus (Tribüne sitzend oder stehend, Capital-Halle,
+    9.12.2026). Beide stehen in der Szene, die App zeigt je nach Variable nur eines; ihre Sperren
+    überlappen nie gleichzeitig. Beispiel: „publikumSteht“ und „nicht publikumSteht“ → True.
+    Sonderfall: Ohne Bedingung an einem der beiden oder mit anderen Bedingungen → False.
+    """
+    a, b = stueck.get("wenn", ""), anderes.get("wenn", "")
+    return bool(a and b) and (a == f"nicht {b}" or b == f"nicht {a}")
+
+
 def darf_ueberlappen(name: str, anderer: str, moebel: dict | None) -> bool:
     """Geländerteile liegen pixelgenau übereinander und über der Treppe im Loch (innen).
 

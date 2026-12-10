@@ -5,11 +5,14 @@ Obergrenzen, die nur sinken dürfen (Ziel 0). Ohne private Bilder (gespeicherte 
 
 from pipeline.abenteuer import aufrecht, objektgruppen
 from pipeline.abenteuer.objektgruppen import Paar, fussbefunde, setze_versatz
+from pipeline.abenteuer.objektgruppen_spuele import ohne_auf
 
 # Befundart → höchstens so viele (Stand 3.12.2026). Vorher: 64 „vorn“ (Auflage deckte den Kopf einer
 # Figur vor der Unterlage), 47 „haengt“, 3 „schwebt“, 2 „verdeckt“, 2 „platte“. Die Spülen im
-# Whitlock-Haus stehen seit 3.12.2026 als eigener Spülenschrank da; offen die Spüle der Raststätte Crossroads.
-OBERGRENZE = {"vorn": 0, "haengt": 0, "schwebt": 0, "verdeckt": 1, "platte": 0}
+# Whitlock-Haus stehen seit 3.12.2026 als eigener Spülenschrank da. Spieltest 9.12.2026 (Sammlung Nr. 1):
+# 6 Spülen „zu_hoch“ (Becken ragte an die Wand), die Spüle der Raststätte frei gesetzt („ohne_auf“,
+# „verdeckt“); alle behoben, Ziel 0.
+OBERGRENZE = {"vorn": 0, "haengt": 0, "schwebt": 0, "verdeckt": 0, "platte": 0, "zu_hoch": 0, "ohne_auf": 0}
 # Aufrecht und durchlaufbar: vorher 7 (Kartons im Whitlock-Haus frei gepinselt, rotes Fahrrad);
 # das Fahrrad mf12FahrradSteht sperrt seit 3.12.2026 seinen Fuß (neues Bild mit maske_fein).
 OBERGRENZE_AUFRECHT = 0
@@ -33,6 +36,25 @@ def test_kasse_ueber_der_front_haengt():
     katalog = {"theke": THEKE, "kasse": KASSE}
     befunde = fussbefunde(_paar(119), katalog, {}, {"theke": (2, 12)})
     assert [art for art, _ in befunde] == ["haengt"]
+
+
+SPUELE = {"breite": 32, "hoehe": 16, "art": "geraet", "kollision": True}
+
+
+def test_spuele_gehoert_an_die_vorderkante():
+    katalog = {"theke": THEKE, "mf5Spuele": SPUELE}
+    paar = _paar(110)
+    paar.auflage["name"] = "mf5Spuele"
+    assert [a for a, _ in fussbefunde(paar, katalog, {}, {"theke": (2, 12)})] == ["zu_hoch"]
+    paar.auflage["y"] = 112 - 16
+    assert fussbefunde(paar, katalog, {}, {"theke": (2, 12)}) == []
+
+
+def test_frei_auf_dem_tresen_braucht_auf():
+    tresen = {"art": "tresen"}
+    assert [a for a, _ in ohne_auf("mf5Kasse", {"art": "geraet"}, tresen)] == ["ohne_auf"]
+    assert [a for a, _ in ohne_auf("mf5Spuele", SPUELE, {"art": "tisch"})] == ["ohne_auf"]
+    assert ohne_auf("mf14Kaffeetasse", {"art": "behaelter"}, {"art": "tisch"}) == []
 
 
 def test_unbekannte_platte_ist_ein_befund():

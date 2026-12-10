@@ -6,7 +6,8 @@
  * Zug vor (blauer Pfeil). Ein Tipp daneben oder auf die gewählte Figur hebt alles auf; ein Tipp auf
  * eine andere eigene Figur wählt neu. Kommt der Gegenzug, wird der Vorauszug sofort gespielt, wenn er
  * legal ist; sonst verfällt er still. Genau ein Vorauszug, keine Kette (wie Lichess). Ziehen per
- * Wischen gibt es dabei nicht: Im Zeitdruck ist Tippen sicherer.
+ * Wischen gibt es dabei nicht: Im Zeitdruck ist Tippen sicherer. Kommt der Gegenzug zwischen den
+ * beiden Tipps, bleibt die Figur für den gewöhnlichen Zug gewählt.
  *
  * Rolle im Gesamtbild: Hook für anbindung/PartieHuelle.tsx. Ohne Vorauszüge (langsamere Partie,
  * Variante) gibt er die Bedienung zurück, die das Brett sperrt, wie bisher.
@@ -64,6 +65,7 @@ export function useVorauszug(
   const [gewaehlt, setzeGewaehlt] = useState<{ fen: string; feld: string } | null>(null);
   const [vorgemerkt, setzeVorgemerkt] = useState<(Vorauszug & { fen: string }) | null>(null);
   const verbraucht = useRef<Vorauszug | null>(null);
+  const uebernommen = useRef<{ fen: string; feld: string } | null>(null);
   // Der Gegenzug ist da (neue Stellung, Leser am Zug): spielen, wenn er geht; sonst verfällt er.
   useEffect(() => {
     if (!amZug || !vorgemerkt || vorgemerkt.fen === fen || verbraucht.current === vorgemerkt)
@@ -77,17 +79,15 @@ export function useVorauszug(
     // Nur beim Wechsel an den Zug; `spiele` ist je Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [amZug, fen, vorgemerkt]);
-  // Kam der Gegenzug zwischen den beiden Tipps (Figur gewählt, Ziel noch nicht), bleibt die Figur
-  // für den gewöhnlichen Zug gewählt; sonst täte der zweite Tipp nichts (Befund der CI, 10.12.2026).
-  const uebergeben = useRef<object | null>(null);
+  // Kommt der Gegenzug zwischen den beiden Tipps, bleibt die gewählte Figur gewählt, jetzt für
+  // den gewöhnlichen Zug; sonst verpuffte der zweite Tipp (im Bullet teuer, e2e 10.12.2026).
   useEffect(() => {
-    if (!amZug || !gewaehlt || gewaehlt.fen === fen || vorgemerkt) return;
-    if (uebergeben.current === gewaehlt) return;
-    uebergeben.current = gewaehlt;
-    basis.beiFeld(gewaehlt.feld);
+    if (!amZug || !gewaehlt || gewaehlt.fen === fen || uebernommen.current === gewaehlt) return;
+    uebernommen.current = gewaehlt;
+    if (vorauszugsziele(fen, gewaehlt.feld, eigene).length > 0) basis.beiFeld(gewaehlt.feld);
     // Nur beim Wechsel an den Zug; `basis` ist je Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [amZug, fen, gewaehlt, vorgemerkt]);
+  }, [amZug, fen, gewaehlt]);
   if (amZug) return { bedienung: basis, markierungen: [] };
   if (!erlaubt) return { bedienung: gesperrt(basis), markierungen: [] };
   const figur = gewaehlt?.fen === fen ? gewaehlt.feld : null;

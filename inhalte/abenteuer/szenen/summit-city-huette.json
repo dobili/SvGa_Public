@@ -69,7 +69,8 @@
     },
     {
       "moebel": "cc4RegalB",
-      "feld": [15, 1]
+      "feld": [15, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "wzTeppich",
@@ -175,7 +176,7 @@
       "moebel": "sc12HakenLeer",
       "feld": [14, 1],
       "an_wand": true,
-      "versatz": [0, 2]
+      "versatz": [0, 4]
     },
     {
       "moebel": "sc12Teekanne",

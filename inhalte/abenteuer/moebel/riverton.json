@@ -467,7 +467,9 @@
       },
       "breite": 16,
       "hoehe": 32,
-      "kollision": true
+      "kollision": true,
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "rvHeuhaufen": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Hay_Fresh_Pile_16x16.png",
@@ -874,7 +876,8 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "....", "...."]
+      "maske_fein_von_hand": "Sperre ab der Sitzfläche (Zeile 12), so wie es aussieht: Held und Juno liefen bis in die Sitzfläche (Entscheidung des Hauptchats 9.12.2026, S4 schluss/release Punkt 3)",
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "....", "...."]
     },
     "rv5StuhlRuecken": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_2.png",
@@ -1343,6 +1346,7 @@
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Barn_Small_16x16.png",
       "breite": 128,
       "hoehe": 160,
+      "dach": [[4, 0, 124, 92], [4, 108, 6, 110], [122, 108, 124, 110], [4, 106, 13, 108], [115, 106, 124, 108], [4, 104, 19, 106], [109, 104, 124, 106], [4, 102, 26, 104], [102, 102, 124, 104], [4, 100, 32, 102], [96, 100, 124, 102], [4, 98, 38, 100], [90, 98, 124, 100], [4, 96, 45, 98], [83, 96, 124, 98], [4, 94, 51, 96], [77, 94, 124, 96], [4, 92, 58, 94], [70, 92, 124, 94]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -1621,6 +1625,7 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Junk_Shack_1.png",
       "breite": 96,
       "hoehe": 96,
+      "dach": [[6, 0, 90, 66]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "alt",
@@ -1660,6 +1665,7 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Small_1.png",
       "breite": 96,
       "hoehe": 96,
+      "dach": [[0, 10, 80, 52]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -1702,6 +1708,7 @@
       "quelle": "spiel/eigene/werkstatt_albescu.png",
       "breite": 64,
       "hoehe": 80,
+      "dach": [[0, 4, 64, 47], [0, 47, 6, 52], [58, 47, 64, 52]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -2253,7 +2260,9 @@
       "art": "gleis",
       "ebene": "boden",
       "zustand": "gebraucht",
-      "stil": "industrie"
+      "stil": "industrie",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "rv5LaterneBogen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_1.png",
@@ -2646,6 +2655,7 @@
       "quelle": "spiel/eigene/baeckerei_haus.png",
       "breite": 112,
       "hoehe": 144,
+      "dach": [[0, 0, 112, 72], [0, 72, 18, 98], [96, 72, 112, 98]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -3231,6 +3241,7 @@
       "quelle": "spiel/eigene/riverton_bahnhof.png",
       "breite": 352,
       "hoehe": 240,
+      "dach": [[0, 80, 112, 178], [240, 80, 352, 178], [132, 2, 232, 82]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -3574,6 +3585,7 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Tree_House_House_1.png",
       "breite": 64,
       "hoehe": 64,
+      "dach": [[0, 0, 64, 36]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -3981,6 +3993,7 @@
       "blick": "unten",
       "zustand": "alt",
       "stil": "klassisch",
+      "maske_fein_von_hand": "Maske über die ganze Bildhöhe (72 px, aufgefüllt auf 20 Zeilen zu 4 px); vorher 16 Zeilen, die untersten 8 px des Schalters waren begehbar und die Heldin stand mit den Füßen im Bild (Befund des Autors 9.12.2026, Sammlung Nr. 32)",
       "hinweis": "Fahrkartenschalter mit drei Rundbogenfenstern, Sprechgitter aus Messing, Ablage und leerer Tafel statt einer Vitrine mit Lampen (Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G6, werkzeuge/gemini_gegenstaende_0112.py)",
       "maske_fein": [
         "........................",
@@ -3998,7 +4011,11 @@
         "########################",
         "########################",
         "########################",
-        "########################"
+        "########################",
+        "########################",
+        "########################",
+        "........................",
+        "........................"
       ],
       "sortierlinie": 64
     },
@@ -4639,6 +4656,7 @@
       "quelle": "spiel/eigene/reihenhaus_ziegel.png",
       "breite": 48,
       "hoehe": 128,
+      "dach": [[2, 7, 46, 44]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",

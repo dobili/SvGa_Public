@@ -70,6 +70,10 @@ VAR angesprochen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR tageszeit = "tag"
+VAR angelnOffen = false
+VAR angelnGesehen = false
+VAR dinerLilyOffen = false
+VAR lilyKreideGesehen = false
 
 === juno ===
 // Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
@@ -84,6 +88,7 @@ VAR tageszeit = "tag"
 - not junoGetroffen and ausgangMapleFallsErsteLektion != "" and ausgangMapleFallsErsteLektion != "abgebrochen": -> juno_trifft
 - not junoGetroffen: -> juno_frueh
 - not clubBeigetreten: -> juno_zum_club
+- angelnOffen and not angelnGesehen: -> angeln_einladung
 - verbotGesehen and not ankunftIronwoodGesehen: -> juno_fahrrad
 - else: -> juno_alltag
 }
@@ -137,6 +142,24 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 ~ angesprochen = true
 -> juno_trifft
 
+// ---------------------------------------------------------------- Zeitbrücke B3: Angeln mit Sam
+// Auftrag Zeitbrücken (9.12.2026): Nach Mamas Nein (maple-falls-wohnzimmer.nicht_ironwood) vergehen
+// Tage bis Samstag. Juno bringt Sams Einladung (zeitbruecken.json samAngeln nach etwa einer Minute,
+// sonst beim Ansprechen); Angeln und die Aufstellung an der Tafel sind eine Bildfolge. Danach steht
+// Juno am Samstag mit dem Rad da (juno_fahrrad, der Spieler bricht auf).
+=== angeln_einladung ===
+Juno hält dir ihr Telefon hin. Eine Nachricht von Sam. #sprecher:erzaehler
+„Kommt ihr mit an den Fluss? Mein Opa hat zwei Angeln übrig. Ich brauch jemanden, der still sein kann.“ #sprecher:erzaehler
+Still sein kann ich. Wenn ich will. #sprecher:juno #stimmung:lacht
+* [„Wir kommen.“]
+- ~ angelnGesehen = true
+Im Morgennebel sitzt ihr mit Sam am Steg, eine Thermoskanne zwischen euch. Vier Stunden fängt keiner etwas. Sam sagt, genau so ist es richtig. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
+Am Donnerstag schreibt Coach Delgado die Aufstellung für Ironwood an die Tafel. Hinter Brett drei steht dein Name, mit Fragezeichen. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
+Am Samstag früh klingelt es draußen. Vor der Haustür wartet Juno, den Rucksack schon auf dem Rücken. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+~ reise("mapleFalls.aussen", "start")
+-> END
+
+
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
 // vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.
 === juno_fahrrad ===
@@ -146,12 +169,19 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 - else:
     ~ junoFahrradGesehen = true
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
-    Juno sitzt schon auf dem Gepäckträger {fahrradErhalten:deines grünen Rads, eine Hand an der Schmetterlingsklingel|eines grünen Fahrrads, das sie sich beim Nachbarn geliehen hat}. #sprecher:erzaehler #klang:fahrradklingel
+    // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes;
+    // „auf dem Gepäckträger“ klang nach Mitfahren und passte nicht zum Bild.
+    Juno wartet schon neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad lehnt daneben}. #sprecher:erzaehler #klang:fahrradklingel
     Ich frag gar nicht. Ich komm einfach mit. #sprecher:juno #stimmung:froh
     Bis Riverton nimmt uns der Zug mit, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }
 * [Mit Juno nach Riverton fahren]
-    Im Zug lehnt das grüne Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
+    {fahrradErhalten:
+        Im Zug lehnen eure Räder an der Tür, dein rotes neben Junos grünem. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    - else:
+        Im Zug lehnt Junos grünes Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    }
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Noch nicht]
@@ -193,10 +223,24 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 {epilogGesehen and lilyGeholfen: -> lily_nachspiel}
 {
 - not lilyGetroffen: -> lily_fragt
+- dinerLilyOffen and not lilyKreideGesehen: -> lily_kreide_neu
 - springerLilyBestanden and not lilyGeholfen: -> lily_danke
 - lilyGeholfen: -> lily_alltag
 - else: -> lily_wartet
 }
+
+// Stundenbrücke H12 (9.12.2026): Mama hat {held} bis sieben zu Lily geschickt
+// (maple-falls-wohnzimmer.diner_einladung); danach geht es ins Diner (diner_los).
+=== lily_kreide_neu ===
+~ lilyKreideGesehen = true
+Lily hat ein neues Kreidebrett auf den Gehweg gemalt, größer als das alte, mit acht Feldern in jeder Reihe. #sprecher:erzaehler
+Deine Mama hat gesagt, du hast Zeit bis sieben. Das reicht für drei Partien. #sprecher:lily #stimmung:froh
+* [„Dann los.“]
+- Ihr spielt mit dem Plastikpferd und Kieseln statt Bauern. Lily verliert die erste, gewinnt die zweite und will die dritte nicht, weil es dann unentschieden steht. #sprecher:erzaehler
+Als die Laternen angehen, wischt sie sich die Kreide von den Händen. #sprecher:erzaehler #uhr:abend
+Geh heim. Deine Mama hat bestimmt schon die Jacke an. #sprecher:lily #stimmung:laechelt
+-> END
+
 
 === lily_fragt ===
 // Szene 8 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM43 bis VM47).
@@ -615,7 +659,7 @@ Lily sagt es vor sich hin wie einen Abzählreim. #sprecher:erzaehler
     Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler #uhr:10+1
 }
 Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler
-Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du hast Weiß. Acht Züge. #sprecher:erzaehler
+Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du bist am Zug. Acht Züge. #sprecher:erzaehler
 * [„Abgemacht.“]
     ~ beginnePartie("mapleFalls.caleb")
     -> END
@@ -635,7 +679,7 @@ Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du hast W
 - else:
     Caleb grinst. „Siehst du. Und jetzt du, Lily.“ #sprecher:erzaehler
 }
-Lily rutscht am Kreidebrett nach vorn. Sie hat Weiß. Du stellst dich daneben, die Hände in den Taschen. #sprecher:erzaehler
+Lily rutscht am Kreidebrett nach vorn und darf anfangen. Du stellst dich daneben, die Hände in den Taschen. #sprecher:erzaehler
 Du sagst nichts. Das ist das Schwerste an diesem Samstag. #sprecher:erzaehler
 Im zwölften Zug zieht Caleb seinen Turm in die Mitte. Lily zählt mit dem Finger, ganz leise. #sprecher:erzaehler #brett:haengenderturm
 Dann nimmt sie den Turm mit dem Springer und schaut kurz zu dir herüber. #sprecher:erzaehler

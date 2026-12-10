@@ -43,7 +43,8 @@
     {
       "moebel": "mf5Dunstabzug",
       "feld": [3, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf8HerdTopf",
@@ -66,7 +67,7 @@
       "moebel": "mf5Spuele",
       "feld": [0, 0],
       "auf": "spuelplatte",
-      "versatz": [0, -8]
+      "versatz": [0, -6]
     },
     {
       "moebel": "mf5Geschirr",
@@ -91,7 +92,17 @@
     {
       "moebel": "iw8Theke8",
       "feld": [1, 7],
-      "id": "ausgabe"
+      "id": "ausgabe",
+      "maske_fein": [
+        "................................",
+        "................................",
+        "################################",
+        "################################",
+        "################################",
+        "################################",
+        "################################",
+        "################################"
+      ]
     },
     {
       "moebel": "mf5Kaffeemaschine",
@@ -157,7 +168,8 @@
     {
       "moebel": "rv5Bahnhofsuhr",
       "feld": [21, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "cc4Fenster",
@@ -820,7 +832,8 @@
     },
     {
       "moebel": "ldOfen",
-      "feld": [31, 1]
+      "feld": [31, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "rv5Pokaltisch",
@@ -831,7 +844,7 @@
       "moebel": "rv5PokalSilber",
       "feld": [0, 0],
       "auf": "pokale",
-      "versatz": [0, 4]
+      "versatz": [0, 9]
     },
     {
       "moebel": "cc4FotoRahmen",
@@ -841,7 +854,8 @@
     },
     {
       "moebel": "iw12PokalregalLuecke",
-      "feld": [33, 1]
+      "feld": [33, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "cc4PflanzeK",
@@ -1016,7 +1030,10 @@
     }
   ],
   "figuren": [
-    { "name": "botFrauRomero", "feld": [3, 6] },
+    {
+      "name": "botFrauRomero",
+      "feld": [3, 6]
+    },
     {
       "name": "bigJoe",
       "feld": [33, 6]
@@ -1149,18 +1166,126 @@
         "sitzt": "unten"
       }
     },
-    {"name": "feiergast1", "typ": "statist", "feld": [20, 13], "eigenschaften": {"tun": "feiert mit der Schicht", "wann": "abend", "sitzt": "oben"}},
-    {"name": "feiergast2", "typ": "statist", "feld": [23, 13], "eigenschaften": {"tun": "stößt mit Limonade an", "wann": "abend", "sitzt": "oben"}},
-    {"name": "feiergast3", "typ": "statist", "feld": [8, 10], "eigenschaften": {"tun": "erzählt von der Frühschicht", "wann": "abend", "sitzt": "unten"}},
-    {"name": "feiergast4", "typ": "statist", "feld": [21, 13], "eigenschaften": {"tun": "lacht über einen Witz", "wann": "abend", "sitzt": "oben"}},
-    {"name": "feiergast5", "typ": "statist", "feld": [21, 14], "eigenschaften": {"tun": "isst Eintopf und hört zu", "wann": "abend", "sitzt": "unten"}},
-    {"name": "feiergast6", "typ": "statist", "feld": [15, 17], "eigenschaften": {"tun": "klopft auf den Tisch", "wann": "abend", "sitzt": "oben"}},
-    {"name": "feiergast7", "typ": "statist", "feld": [6, 17], "eigenschaften": {"tun": "feiert mit der Schicht", "wann": "abend", "sitzt": "oben"}},
-    {"name": "feiergast8", "typ": "statist", "feld": [21, 10], "eigenschaften": {"tun": "stößt mit Limonade an", "wann": "abend", "sitzt": "unten"}},
-    {"name": "feiergast9", "typ": "statist", "feld": [22, 13], "eigenschaften": {"tun": "erzählt von der Frühschicht", "wann": "abend", "sitzt": "oben"}},
-    {"name": "feiergast10", "typ": "statist", "feld": [22, 7], "eigenschaften": {"tun": "lacht über einen Witz", "wann": "abend", "sitzt": "oben"}},
-    {"name": "feiergast11", "typ": "statist", "feld": [23, 14], "eigenschaften": {"tun": "isst Eintopf und hört zu", "wann": "abend", "sitzt": "unten"}},
-    {"name": "feiergast12", "typ": "statist", "feld": [13, 17], "eigenschaften": {"tun": "klopft auf den Tisch", "wann": "abend", "sitzt": "oben"}}
+    {
+      "name": "feiergast1",
+      "typ": "statist",
+      "feld": [20, 13],
+      "eigenschaften": {
+        "tun": "feiert mit der Schicht",
+        "wann": "abend",
+        "sitzt": "oben"
+      }
+    },
+    {
+      "name": "feiergast2",
+      "typ": "statist",
+      "feld": [23, 13],
+      "eigenschaften": {
+        "tun": "stößt mit Limonade an",
+        "wann": "abend",
+        "sitzt": "oben"
+      }
+    },
+    {
+      "name": "feiergast3",
+      "typ": "statist",
+      "feld": [8, 10],
+      "eigenschaften": {
+        "tun": "erzählt von der Frühschicht",
+        "wann": "abend",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "feiergast4",
+      "typ": "statist",
+      "feld": [21, 13],
+      "eigenschaften": {
+        "tun": "lacht über einen Witz",
+        "wann": "abend",
+        "sitzt": "oben"
+      }
+    },
+    {
+      "name": "feiergast5",
+      "typ": "statist",
+      "feld": [21, 14],
+      "eigenschaften": {
+        "tun": "isst Eintopf und hört zu",
+        "wann": "abend",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "feiergast6",
+      "typ": "statist",
+      "feld": [15, 17],
+      "eigenschaften": {
+        "tun": "klopft auf den Tisch",
+        "wann": "abend",
+        "sitzt": "oben"
+      }
+    },
+    {
+      "name": "feiergast7",
+      "typ": "statist",
+      "feld": [6, 17],
+      "eigenschaften": {
+        "tun": "feiert mit der Schicht",
+        "wann": "abend",
+        "sitzt": "oben"
+      }
+    },
+    {
+      "name": "feiergast8",
+      "typ": "statist",
+      "feld": [21, 10],
+      "eigenschaften": {
+        "tun": "stößt mit Limonade an",
+        "wann": "abend",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "feiergast9",
+      "typ": "statist",
+      "feld": [22, 13],
+      "eigenschaften": {
+        "tun": "erzählt von der Frühschicht",
+        "wann": "abend",
+        "sitzt": "oben"
+      }
+    },
+    {
+      "name": "feiergast10",
+      "typ": "statist",
+      "feld": [22, 7],
+      "eigenschaften": {
+        "tun": "lacht über einen Witz",
+        "wann": "abend",
+        "sitzt": "oben"
+      }
+    },
+    {
+      "name": "feiergast11",
+      "typ": "statist",
+      "feld": [23, 14],
+      "eigenschaften": {
+        "tun": "isst Eintopf und hört zu",
+        "wann": "abend",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "feiergast12",
+      "typ": "statist",
+      "feld": [13, 17],
+      "eigenschaften": {
+        "tun": "klopft auf den Tisch",
+        "wann": "abend",
+        "sitzt": "oben"
+      }
+    }
   ],
   "zustand": ["gebraucht", "alt", "neu"],
   "stil": ["industrie", "klassisch", "einfach", "rustikal", "modern", "schule"],

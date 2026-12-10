@@ -174,6 +174,8 @@ function usePlan(partie: Partie, ambroseDa: boolean, temperament: Temperament) {
       vomHelden: partie.zuege.map((z) => z.von === "leser"),
       held: partie.einstellung.eigeneFarbe,
       merkmale: merkmaleDer(partie, temperament),
+      // Nur großspurige Gegner haben Zeilen zu „falle“ (Bullies); sonst bleibt es „hinten“.
+      fallensteller: temperament === "grossspurig",
     };
     return tischplan(verlauf, partie.id, ambroseDa);
   }, [partie, ambroseDa, temperament]);

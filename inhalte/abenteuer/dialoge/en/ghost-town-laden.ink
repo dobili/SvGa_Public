@@ -27,7 +27,7 @@ VAR kerzeGesehen = false
     -> END
 }
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 50 (006-023)): {held} stand am Fuß der Treppe; jetzt steigt er hinauf, bevor Tapete und Hand kommen.
-You climb up. The steps hold. Upstairs, moonlight falls through a glassless window onto an iron bedstead. #sprecher:erzaehler #licht:nacht #uhr:nacht #gehe:held>11,3
+You climb up. The steps hold. Upstairs, moonlight falls through a glassless window onto an iron bedstead. #sprecher:erzaehler #licht:nacht #uhr:nacht #gehe:held>11,3 #szenenbild:zimmerObenMond
 In one corner hangs a scrap of wallpaper the size of your hand. Roses. #sprecher:erzaehler #bild:tapete_rosen
 You lay your hand on it. #sprecher:erzaehler
 This is where it was. #sprecher:ambrose #stimmung:still #bild:aus

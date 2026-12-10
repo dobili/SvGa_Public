@@ -15,4 +15,8 @@ GEPRUEFT: dict[str, str] = {
     "wegSummitCrossroads.geysirbecken sx7RangerTor 13,10": (
         "Torbogen mit Schild am Parkeingang (proportionen.py: kein Weidetor), Weg führt hindurch. Kulisse."
     ),
+    "lockport.aussen ld8Stemmtor 28,12": (
+        "Stemmtor der Schleuse, keine Tür: Seit Befund 41 (10.12.2026) ist der Steg darüber ein Weg "
+        "ohne Auslöser; zu sehen gibt es die Tafel an der Schleuse. Kulisse."
+    ),
 }

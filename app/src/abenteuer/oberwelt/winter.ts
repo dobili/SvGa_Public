@@ -85,6 +85,14 @@ export function winterfarbe(r: number, g: number, b: number, wasser = true): Far
 // wurden Laubbäume zu weißen Kugeln ohne Stamm („Schneebälle“). Wie schneekappen in winter.py.
 const KAPPE_ANTEIL = 0.35;
 const KAPPE_MINDESTENS = 2;
+/**
+ * Lange Hecke Nord-Süd (Bild mindestens doppelt so hoch wie breit): fast nur Oberseite, Schnee bis auf
+ * diesen Fuß (Fotos des Autors 9.12.2026: nur eine Kappe oben wie bei einem Baum). Wie winter.py.
+ */
+const HECKE_FUSS = 4;
+/** Waagrechte Hecke (doppelt so breit wie hoch): Vorderseite als Anteil der Höhe. Wie winter.py. */
+const HECKE_FRONT_WAAGRECHT = 0.45;
+export const HECKE_STRECKUNG = 2;
 const RAND_HELLIGKEIT = 0.22;
 const LAUB_GRAU = 0.45;
 const LAUB_DUNKEL = 0.85;
@@ -139,9 +147,19 @@ function faerbeStrecke(
  * Möbel im Winter, an Ort und Stelle: je Spalte bekommt die oberste Laubstrecke oben eine
  * Schneekappe (35 %, mindestens 2 Pixel), darunter und tiefer Wintergrün; dunkle Ränder bleiben;
  * alles andere wie `winterfarbe` ohne Wasser. Herbstbäume tragen die Kappe auf ihrem warmen Laub.
- * Beispiel: 10 hellgrüne Pixel → 4 Schnee, 6 Wintergrün.
+ * Beispiel: 10 hellgrüne Pixel → 4 Schnee, 6 Wintergrün. `hecke` (lange Hecke Nord-Süd): stattdessen
+ * `heckenschnee`.
  */
-export function faerbeMoebelDaten(daten: Uint8ClampedArray, breite: number, hoehe: number): void {
+export function faerbeMoebelDaten(
+  daten: Uint8ClampedArray,
+  breite: number,
+  hoehe: number,
+  hecke = false,
+): void {
+  if (hecke) {
+    heckenschnee(daten, breite, hoehe);
+    return;
+  }
   const herbst = istHerbstbaum(daten);
   for (let x = 0; x < breite; x++) {
     const index = (y: number) => (y * breite + x) * KANAELE;
@@ -160,6 +178,38 @@ export function faerbeMoebelDaten(daten: Uint8ClampedArray, breite: number, hoeh
       faerbeStrecke(daten, index, y, ende, kappe, herbst);
       erste = false;
       y = ende;
+    }
+  }
+}
+
+/**
+ * Lange Hecke Nord-Süd im Schnee: die ganze Oberseite weiß, nur Umriss und Fuß nicht.
+ * Warum (Fotos des Autors 9.12.2026): Die Hecke trug oben eine Kappe wie ein Baum; von oben sieht man
+ * bei ihr aber fast nur die Oberseite. Schnee je Spalte bis HECKE_FUSS über dem untersten deckenden
+ * Pixel; Pixel am Rand der Form bleiben Umriss in Wintergrün. Wie heckenschnee in winter.py.
+ * Beispiel: Spalte mit 40 deckenden Pixeln → 35 Schnee, 1 Umriss oben, 4 Fuß.
+ */
+export function heckenschnee(daten: Uint8ClampedArray, breite: number, hoehe: number): void {
+  const alt = Uint8ClampedArray.from(daten);
+  const fuss =
+    hoehe >= breite ? HECKE_FUSS : Math.max(HECKE_FUSS, Math.round(hoehe * HECKE_FRONT_WAAGRECHT));
+  const deckend = (x: number, y: number): boolean =>
+    x >= 0 && x < breite && y >= 0 && y < hoehe && (alt[(y * breite + x) * KANAELE + 3] ?? 0) > 0;
+  for (let x = 0; x < breite; x++) {
+    let unten = -1;
+    for (let y = 0; y < hoehe; y++) if (deckend(x, y)) unten = y;
+    for (let y = 0; y < hoehe; y++) {
+      if (!deckend(x, y)) continue;
+      const i = (y * breite + x) * KANAELE;
+      const rand = !(
+        deckend(x + 1, y) &&
+        deckend(x - 1, y) &&
+        deckend(x, y + 1) &&
+        deckend(x, y - 1)
+      );
+      const [r, g, b] = [alt[i] ?? 0, alt[i + 1] ?? 0, alt[i + 2] ?? 0];
+      [daten[i], daten[i + 1], daten[i + 2]] =
+        y < unten - fuss && !rand ? schneeton(r, g, b) : winterlaub(r, g, b);
     }
   }
 }
@@ -204,15 +254,62 @@ function haube(alt: Uint8ClampedArray, breite: number, hoehe: number, x: number)
   return [anfang, y];
 }
 
-/** Katalogfeld `dach`: eine Zeile oder Stützstellen gleichmäßig über die Bildbreite. */
-export type Dachangabe = number | readonly number[];
+/** In Schneeflächen bleiben nur Umrisse; Schattenseiten tragen auch Schnee. Wie schneeflaechen.py. */
+const FLAECHE_DUNKEL = 0.05;
+
+/** Schneefläche [x0, y0, x1, y1] eines Gebäudes, die zum Himmel zeigt (Dach, Sims, Oberkante). */
+export type Schneeflaeche = readonly [number, number, number, number];
+
+/**
+ * Katalogfeld `dach`: eine Zeile, Stützstellen gleichmäßig über die Bildbreite oder Schneeflächen
+ * (Fotos des Autors 9.12.2026: Schnee nur auf Flächen, die nach oben zeigen).
+ */
+export type Dachangabe = number | readonly number[] | readonly Schneeflaeche[];
+
+/** Sind es Schneeflächen (leer: kein Schnee)? Beispiel: [[0, 4, 48, 20]] → true, [44, 28, 44] → false. */
+export function istFlaechenliste(dach: Dachangabe | undefined): dach is readonly Schneeflaeche[] {
+  return Array.isArray(dach) && (dach.length === 0 || Array.isArray(dach[0]));
+}
+
+/** `dach` von Spielpixeln auf Bildpixel (Zahl, jede Stützstelle, jede Flächenkante). */
+export function dachSkaliert(dach: Dachangabe, faktor: number): Dachangabe {
+  if (typeof dach === "number") return dach * faktor;
+  if (istFlaechenliste(dach))
+    return dach.map((f) => f.map((z) => z * faktor) as unknown as Schneeflaeche);
+  return (dach as readonly number[]).map((z) => z * faktor);
+}
+
+/**
+ * Schnee nur in den Flächen, die zum Himmel zeigen; dunkle Pixel darin (Umriss, Fugen) bleiben.
+ * Warum (Fotos des Autors 9.12.2026): Die Suche nach der dunklen Linie ließ den Schnee als Schleier über
+ * helle Fassaden, Türme und Portale laufen. Wie flaechenschnee in schneeflaechen.py.
+ */
+function flaechenschnee(
+  daten: Uint8ClampedArray,
+  alt: Uint8ClampedArray,
+  breite: number,
+  hoehe: number,
+  flaechen: readonly Schneeflaeche[],
+): void {
+  for (const [x0, y0, x1, y1] of flaechen)
+    for (let y = Math.max(0, y0); y < Math.min(hoehe, y1); y++)
+      for (let x = Math.max(0, x0); x < Math.min(breite, x1); x++) {
+        const i = (y * breite + x) * KANAELE;
+        if ((alt[i + 3] ?? 0) === 0 || helligkeit(alt, i) < FLAECHE_DUNKEL) continue;
+        [daten[i], daten[i + 1], daten[i + 2]] = schneeton(
+          alt[i] ?? 0,
+          alt[i + 1] ?? 0,
+          alt[i + 2] ?? 0,
+        );
+      }
+}
 
 /**
  * Ende der Schneehaube in Spalte `x` nach dem Katalogfeld `dach`; zwischen Stützstellen linear.
  * Warum: Giebel enden schräg (Schuppen Riverton). Wie dachende in winter.py, gleiche Rundung.
  * Beispiel: Breite 48, [44, 28, 44] → Spalte 0: 44, Spalte 23: 28, Spalte 47: 44.
  */
-export function dachende(dach: Dachangabe, breite: number, x: number): number {
+export function dachende(dach: number | readonly number[], breite: number, x: number): number {
   if (typeof dach === "number") return dach;
   const erste = dach[0] ?? 0;
   if (dach.length === 1 || breite <= 1) return erste;
@@ -247,6 +344,10 @@ export function dachschnee(
       alt[i + 1] ?? 0,
       alt[i + 2] ?? 0,
     );
+  }
+  if (istFlaechenliste(dach)) {
+    flaechenschnee(daten, alt, breite, hoehe, dach);
+    return;
   }
   const hauben = Array.from({ length: breite }, (_, x) => haube(alt, breite, hoehe, x));
   hauben.forEach(([anfang, eigenesEnde], x) => {

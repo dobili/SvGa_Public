@@ -13894,7 +13894,7 @@
      "name": "moewen",
      "type": "tier",
      "x": 480,
-     "y": 96,
+     "y": 144,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -13903,7 +13903,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "20,4"
+       "value": "20,9"
       },
       {
        "name": "bis",

@@ -34,7 +34,11 @@
       "auf": "bord",
       "versatz": [0, -3]
     },
-    { "moebel": "rv30PokalDoseGruen", "auf": "bord", "versatz": [15, -3] },
+    {
+      "moebel": "rv30PokalDoseGruen",
+      "auf": "bord",
+      "versatz": [15, 2]
+    },
     {
       "moebel": "rv8Querbett",
       "feld": [1, 3],
@@ -57,7 +61,7 @@
     {
       "moebel": "mf5Spuele",
       "auf": "platte",
-      "versatz": [0, -9]
+      "versatz": [0, -7]
     },
     {
       "moebel": "rv17Herd",

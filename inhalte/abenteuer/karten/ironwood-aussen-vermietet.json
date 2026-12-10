@@ -14684,7 +14684,7 @@
      "name": "museumTuer",
      "type": "ausloeser",
      "x": 224,
-     "y": 784,
+     "y": 752,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -14695,7 +14695,7 @@
      "name": "museumTuer",
      "type": "ausloeser",
      "x": 240,
-     "y": 784,
+     "y": 752,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -14794,7 +14794,14 @@
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "unten"
+      }
+     ]
     },
     {
      "id": 27,
@@ -22998,7 +23005,7 @@
      "name": "iw18BahnhofMuseum",
      "type": "moebel",
      "x": 160,
-     "y": 640,
+     "y": 608,
      "width": 160,
      "height": 144,
      "rotation": 0,
@@ -23007,7 +23014,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 776
+       "value": 744
       },
       {
        "name": "kollision",
@@ -23840,8 +23847,8 @@
      "id": 395,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 840,
-     "y": 886,
+     "x": 843,
+     "y": 897,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23850,7 +23857,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 890
+       "value": 901
       },
       {
        "name": "kollision",
@@ -23878,8 +23885,8 @@
      "id": 396,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 840,
-     "y": 902,
+     "x": 843,
+     "y": 912,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23888,7 +23895,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 906
+       "value": 916
       },
       {
        "name": "kollision",
@@ -23916,8 +23923,8 @@
      "id": 397,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 840,
-     "y": 918,
+     "x": 904,
+     "y": 902,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23926,7 +23933,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 922
+       "value": 906
       },
       {
        "name": "kollision",
@@ -23955,7 +23962,7 @@
      "name": "wr5Kohl",
      "type": "moebel",
      "x": 904,
-     "y": 886,
+     "y": 912,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23964,7 +23971,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 890
+       "value": 916
       },
       {
        "name": "kollision",
@@ -23990,82 +23997,6 @@
     },
     {
      "id": 399,
-     "name": "wr5Kohl",
-     "type": "moebel",
-     "x": 904,
-     "y": 902,
-     "width": 12,
-     "height": 12,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 906
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../###./..../...."
-      }
-     ]
-    },
-    {
-     "id": 400,
-     "name": "wr5Kohl",
-     "type": "moebel",
-     "x": 904,
-     "y": 918,
-     "width": 12,
-     "height": 12,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 922
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../###./..../...."
-      }
-     ]
-    },
-    {
-     "id": 401,
      "name": "iw12BusRechts",
      "type": "moebel",
      "x": 224,
@@ -24089,6 +24020,52 @@
        "name": "wenn",
        "type": "string",
        "value": "nadelIronwood > 0 und nicht abfahrtSiliconGesehen"
+      }
+     ]
+    },
+    {
+     "id": 400,
+     "name": "iw18KabeltrommelHocker",
+     "type": "moebel",
+     "x": 928,
+     "y": 880,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 888
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 401,
+     "name": "iw18KabeltrommelTisch",
+     "type": "moebel",
+     "x": 924,
+     "y": 896,
+     "width": 24,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 908
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     }

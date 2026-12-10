@@ -42,7 +42,8 @@
     },
     {
       "moebel": "sb12Klimageraet",
-      "feld": [11, 1]
+      "feld": [11, 1],
+      "versatz": [0, 5]
     },
     {
       "moebel": "sb12Schubladenschrank",
@@ -76,26 +77,36 @@
       "an_wand": true,
       "versatz": [-3, 0]
     },
-    { "moebel": "rq12Hinweisschild", "feld": [14, 1], "an_wand": true, "versatz": [2, 12] },
     {
-      "moebel": "sb12ServerschrankGruen",
-      "feld": [1, 1]
+      "moebel": "rq12Hinweisschild",
+      "feld": [14, 1],
+      "an_wand": true,
+      "versatz": [2, 12]
     },
     {
       "moebel": "sb12ServerschrankGruen",
-      "feld": [3, 1]
+      "feld": [1, 1],
+      "versatz": [0, 4]
     },
     {
       "moebel": "sb12ServerschrankGruen",
-      "feld": [5, 1]
+      "feld": [3, 1],
+      "versatz": [0, 4]
     },
     {
       "moebel": "sb12ServerschrankGruen",
-      "feld": [7, 1]
+      "feld": [5, 1],
+      "versatz": [0, 4]
     },
     {
       "moebel": "sb12ServerschrankGruen",
-      "feld": [9, 1]
+      "feld": [7, 1],
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "sb12ServerschrankGruen",
+      "feld": [9, 1],
+      "versatz": [0, 4]
     },
     {
       "moebel": "sb12ServerschrankGruen",

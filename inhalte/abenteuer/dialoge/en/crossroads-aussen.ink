@@ -53,7 +53,7 @@ VAR coachCrossroadsGetroffen = false
 // Ortsthemen nacheinander über einem fröhlichen Rhythmus (crossroads), Stimmengewirr.
 ~ ankunftCrossroadsGesehen = true
 Four roads come from four directions and meet in the middle of nowhere. #sprecher:erzaehler #musik:crossroads #geraeusch:crossroads_stimmen #licht:abend #uhr:abend #schwenk:cr7WegweiserStaedte
-On the corner, a rest stop: a silver diner car, long and low. “Darlene's. All Roads. All Games.” #sprecher:erzaehler #bild:schild_darlene #schwenk:wds6Speisewagen
+On the corner, a rest stop: a silver diner car, long and low. “Darlene's. All Roads. All Games.” #sprecher:erzaehler #bild:schild_darlene_speisewagen #schwenk:wds6Speisewagen
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 24): im Bild der Werksbus, aber kein voller Parkplatz.
 In the parking lot stands a gray company bus with rust spots: “Ironwood Steelworks. Shift B.” #sprecher:erzaehler #bild:aus #schwenk:cr12WerksbusRost
 All roads lead to the Capital Arena. And they all stop here for a break. #sprecher:mutter #stimmung:laechelt #schwenk:held
@@ -216,7 +216,8 @@ A sign hangs on the gate: “Private road. Key at Darlene's.” #sprecher:erzaeh
 Darlene's key fits. Beyond the gate, the Old Mine Road leads over the hills to Ghost Town. #sprecher:erzaehler
 The cattle reluctantly make way. #sprecher:erzaehler
 + [Take the mine road to Ghost Town]
-    You make camp at the gate for the night and set off in the morning. #sprecher:erzaehler #uhr:morgen
+    You make camp at the gate for the night. #sprecher:erzaehler #uhr:nacht
+    In the morning you set off. #sprecher:erzaehler #uhr:morgen+1
     The mine road winds over the hills all day. By the time you reach Ghost Town, it is evening. #sprecher:erzaehler #uhr:abend
     ~ reise("ghostTown.aussen", "wegPinewood")
     -> END

@@ -39,12 +39,14 @@
     {
       "moebel": "rv5Bahnhofsuhr",
       "feld": [12, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "rv9Abfahrtsmonitor",
       "feld": [14, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 5]
     },
     {
       "moebel": "rv5Netzplan",
@@ -58,7 +60,8 @@
     },
     {
       "moebel": "rv8GetraenkeVorn",
-      "feld": [21, 1]
+      "feld": [21, 1],
+      "versatz": [0, 3]
     },
     {
       "moebel": "rv8KaffeeVorn",
@@ -162,13 +165,14 @@
     {
       "moebel": "rv14Fahrkartenschalter",
       "feld": [2, 1],
-      "versatz": [0, 0],
+      "versatz": [0, 5],
       "bauteil_ok": true
     },
     {
       "moebel": "rv9Bogenfenster",
       "feld": [9, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "rv8Zweierbank",
@@ -236,7 +240,8 @@
     {
       "name": "pops",
       "feld": [23, 11]
-    }
+    },
+    { "name": "zane", "feld": [22, 5], "blick": "links" }
   ],
   "belebung": [
     {

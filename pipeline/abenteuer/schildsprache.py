@@ -44,8 +44,9 @@ NAMEN = frozenset(
         "COMING SOON", "CROSSROADS", "DELI", "DEPOT", "DEPT STORE", "DEPUIS 1889", "DESERT",
         "DESERT SPRINGS", "DINER", "ELECTRONICS", "FAIR", "FAN SHOP", "FASHION", "FERRY", "FISH",
         "FISH HALL", "FLOWERS", "FOR", "GALLERY", "GAS", "GELATO", "GOLD", "GYM", "HARBOR MASTER", "HARDWARE",
-        "HATS", "HITLOCK", "HOME", "HOTEL", "HOTEL BAYVIEW", "ICE", "IRONWOOD", "KING", "KING'S", "KIOSK",
-        "LANE", "LAUNDROMAT", "LIVERY", "LODGE", "LONG", "MAISON DE", "MAPLE FALLS", "MISTAKES", "MOTEL",
+        "HATS", "HITLOCK", "HOME", "HOTEL", "HOTEL BAYVIEW", "ICE", "IRONWOOD", "JACKETS", "KING", "KING'S",
+        "KIOSK", "LANE", "LIFE", "LAUNDROMAT", "LIVERY", "LODGE", "LONG", "MAISON DE", "MAPLE FALLS",
+        "MISTAKES", "MOTEL",
         "MOVE", "MUSEUM",
         "MUSIC", "MUSIQUE", "WHITLOCK-DUVAL", "1826", "ROSIES",
         "DARLENE'S", "ING'S",
@@ -85,6 +86,11 @@ KEIN_TEXT = {
     "IMAGE": "Antwortart der Gemini-Schnittstelle (responseModalities)",
     "TEXT": "Antwortart der Gemini-Schnittstelle (responseModalities)",
     "ROPPRWWBBLLLLLLR": "Farbmuster einer Bildzeile",
+    "URRRRU": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "PPPPP": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "UUU": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "UUU.": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "UUUUU": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
 }
 # Werkzeuge, die nicht mehr gelten: Ihre Bilder stehen nicht mehr im Katalog.
 ABGELOEST = {

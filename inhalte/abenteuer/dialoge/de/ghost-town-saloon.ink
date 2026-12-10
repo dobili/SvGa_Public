@@ -84,7 +84,12 @@ A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln aus acht Städt
 - else:
     {rivale} zieht eine vergilbte Seite aus {rv_sein}em Buch. Für den Tag, an dem jemand weiterspielt. #sprecher:erzaehler
 }
-Ihr setzt euch einander gegenüber. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    Du setzt dich, {rivale} bleibt dir gegenüber am Tisch stehen. #sprecher:erzaehler #gehe:victor>10,9
+- else:
+    Ihr setzt euch einander gegenüber. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+}
 Wer baut auf? #sprecher:victor #stimmung:nachdenklich #bild:aus #stelle:held>7,8>sitzt:rechts
 + [„Wir beide.“]
 - Von vorn, Zug um Zug, wie man eine Geschichte vorliest. Du ziehst für Weiß, {rivale} für Schwarz. #sprecher:erzaehler #musik:fernpartie
@@ -156,6 +161,12 @@ Du weißt es nicht. #sprecher:erzaehler #pause:2
 // Kapitel 58, Schluss: jeder Ausgang führt weiter, Ambroses Schlusssatz bleibt derselbe
 // (ambrose.schluss, zum ersten Mal mit Schlusston). Porträt „weint und lächelt“ nur hier.
 ~ fernpartieGespielt = true
+// Spieltest 0.3.181: Nach der Partie war {rivale} nicht im Bild; beide sitzen noch am Tisch.
+{rivalin:
+    Du sitzt noch am Tisch, {rivale} steht dir gegenüber. #sprecher:erzaehler #stelle:held>7,8>sitzt:rechts #gehe:victor>10,9
+- else:
+    Ihr sitzt noch einander gegenüber am Tisch. #sprecher:erzaehler #stelle:held>7,8>sitzt:rechts #stelle:victor>10,8>sitzt:links
+}
 // Gutachten M3.7: stellungsneutral; eine Niederlage erzählt das Spiel hier als Remis.
 {ausgangGhostTownFernpartie == "sieg":
     {rivale} sieht lange auf das Brett. Dann gibt {rv_er} dir die Hand. #sprecher:erzaehler
@@ -221,7 +232,10 @@ Bleibt über Nacht. Wenn es dunkel ist, stehen über Ghost Town mehr Sterne als 
     -> END
 }
 ~ abzeichenGefunden = true
-Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Mr. Pruitt zeigt euch die alte Mine. Mit dem Metalldetektor deutet er auf den vernagelten Eingang: Da drin liegt noch Silber, aber hinein geht keiner. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+Den Sonnenuntergang seht ihr von einer alten Lore aus, hinter euch das Fördergerüst. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
+Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Du kannst nicht schlafen. #sprecher:erzaehler
 {hatLaterne:
     Du leuchtest mit deiner Laterne hinter den Tresen. Zwischen Flaschen liegt ein Abzeichen aus Messing: ein Pferd und die Zahl 1866. #sprecher:erzaehler

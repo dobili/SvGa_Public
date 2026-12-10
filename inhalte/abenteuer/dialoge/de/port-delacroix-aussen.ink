@@ -63,8 +63,8 @@ VAR tageszeit = "tag"
 
 === ankunft_zu_fuss ===
 {ankunftPortDelacroixGesehen:
-    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): an den Fassaden ist kein Flutstrich gezeichnet (Bildwunsch); pd9StrichQ16 ist die Fahrbahnmarkierung. Die Türen am Kai sind fleckig.
-    Der Deichweg endet am Kai von Port Delacroix. Die Türen am Kai sind unten fleckig, wo das Wasser stand. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+    // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Flutstrich an den Fassaden (S3); pd9StrichQ16 ist die Fahrbahnmarkierung, deshalb Schwenk aufs rosa Haus.
+    Der Deichweg endet am Kai von Port Delacroix. An allen Häusern läuft der braune Strich entlang. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
@@ -75,15 +75,15 @@ Ich kenne diese Luft. #sprecher:ambrose #stimmung:fern
 - Ich bin hier weggegangen. Das ist nicht dasselbe. #sprecher:ambrose #stimmung:bitter
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 28): keine Palme im Ausschnitt, Planen nur auf der Ruine.
 Schmale Häuser mit Balkonen aus geschmiedetem Eisen, Fensterläden in Grün und Blau. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): kein Flutstrich im Bild (Bildwunsch); die Haustür des rosa Hauses ist unten fleckig. Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
-Die Haustüren sind unten dunkel und fleckig, bei allen Häusern gleich hoch. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Der Flutstrich ist jetzt an allen Häusern gezeichnet (S3, …Flut-Bilder). Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
+An den Hauswänden läuft in Hüfthöhe ein brauner Strich entlang, von Haus zu Haus, schnurgerade. #sprecher:erzaehler
 * [„Was ist das?“]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Mama spricht, die Kamera kommt zu ihr zurück.
 - Da stand das Wasser. #sprecher:mutter #stimmung:nachdenklich #pause #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): die Ruine hat ein eingebrochenes Dach mit Planen und vernagelte Fenster.
 Weiter vorn am Kai steht ein Haus mit eingebrochenem Dach, Planen darüber, die Fenster vernagelt. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): das Schild „MAISON DE MUSIQUE“ hängt im Bild über der Tür (Bildwunsch: Ruine ohne Schild, dann der alte Satz).
-Über dem Eingang hängt noch das alte Schild, verblasst und voller Salzflecken. #sprecher:erzaehler
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): Die Ruine (pd18MusikhausRuine, S3) hat kein Schild mehr, nur zwei Schrauben; das Schild lehnt drinnen (port-delacroix-musikhaus.ink).
+Über dem Eingang stecken nur noch zwei krumme Schrauben. Das Schild ist abgefallen; drinnen lehnt es an der Wand. #sprecher:erzaehler
 Das Musikhaus. Mein Vater hat die Orgel darin gestimmt. #sprecher:ambrose #stimmung:fern
 Ich habe unter der Empore gesessen und gewartet, bis er fertig war. #sprecher:ambrose #stimmung:fern
 * [Warten]
@@ -91,7 +91,7 @@ Ich habe unter der Empore gesessen und gewartet, bis er fertig war. #sprecher:am
 - Er steht ganz still und sieht hinüber. Lange. #sprecher:erzaehler #schwenk:held #geist:ambrose
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt (pd6Zelt) steht vor der Turnhalle, nicht neben der Ruine.
 Aus einem Zelt vor der Turnhalle kommt eine Trompete, erst langsam, dann plötzlich schnell, als könne sie sich nicht entscheiden. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30 und 35): Mama spricht im Bild; sie ist Begleiterin und kann nicht geführt gehen, deshalb verabschiedet sie sich zuerst und blendet dann aus.
+// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30 und 35): Mama spricht im Bild und geht danach geführt zum Zelt (begleiterweg.ts).
 Ich geh zum Notzelt, da brauchen sie Hände. Das Turnier ist in der Turnhalle. #sprecher:mutter #stimmung:ernst #schwenk:held
 Wir sehen uns heute Abend. #sprecher:mutter #stimmung:ernst
 // Seit 0.3.178 gehen Begleiter geführt (begleiterweg.ts): Mama geht sichtbar hinüber zum Zelt.
@@ -106,7 +106,8 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     Am Bahnhof wartet der Wüstenzug nach Westen. Hinter den Bergen liegt Desert Springs. #sprecher:erzaehler
-    Der Zug rattert stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag
+    Der Zug fährt durch die Nacht. #sprecher:erzaehler #uhr:nacht
+    Dann rattert er stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1
 - else:
     Am Bahnhof steht ein Zug nach Westen. Erst willst du hier noch etwas zu Ende bringen. #sprecher:erzaehler
 }
@@ -209,8 +210,11 @@ Sie singt dabei leise, etwas auf Französisch, das klingt, als wäre es sehr alt
 Remy stimmt am anderen Ende seine Trompete. Er sieht auf den Karren. #sprecher:erzaehler #schwenk:remy
 Dann sieht er weg. #sprecher:erzaehler
 * [Zum Zelt gehen]
-- Remy packt die Trompete ein. Lou und er gehen hinaus, zum Hafen. #sprecher:erzaehler #uhr:abend #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
-Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend
+- Remy packt die Trompete ein. Lou und er gehen hinaus, zum Hafen. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
+Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
+Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus
 „Maple Falls! Wir spielen jetzt unter der alten Steinbrücke.“ #sprecher:erzaehler
 „Dach haben wir, Wände nicht. Tamsin sagt, das zählt als Pavillon.“ #sprecher:erzaehler
 „Elf Kinder letzten Samstag. Der Stein liegt in der Mitte.“ #sprecher:erzaehler

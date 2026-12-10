@@ -58,7 +58,12 @@
       "feld": [14, 1],
       "an_wand": true
     },
-    { "moebel": "rq12PlakatHandgemalt", "feld": [12, 1], "an_wand": true, "versatz": [0, 4] },
+    {
+      "moebel": "rq12PlakatHandgemalt",
+      "feld": [12, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
     {
       "moebel": "pd6Fenster",
       "feld": [19, 1],
@@ -67,7 +72,8 @@
     {
       "moebel": "pd6Basketballkorb",
       "feld": [10, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "pd27Schachregal",
@@ -414,10 +420,11 @@
     {
       "name": "zuschauerin",
       "typ": "statist",
-      "feld": [16, 8],
+      "feld": [17, 8],
       "eigenschaften": {
-        "von": "16,8",
-        "bis": "16,8",
+        "von": "17,8",
+        "bis": "17,8",
+        "blick": "oben",
         "tun": "steht mit verschränkten Armen am Rand und schaut zu",
         "wann": "immer",
         "sagt": "statist.portDelacroix.turnhalle.zuschauerin"

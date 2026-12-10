@@ -63,9 +63,9 @@ A saloon with a rotting balcony. #sprecher:erzaehler #schwenk:gt7SaloonFassade
 Nobody is here. Not for a hundred years. #sprecher:erzaehler
 The wind pushes a tumbleweed across the street. #sprecher:erzaehler
 {abschiedGesehen: -> END}
-Here. #sprecher:ambrose #stimmung:fern
+Here. #sprecher:ambrose #stimmung:fern #schwenk:held #geist:ambrose
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 41 (006-023)): Ambrose war in dieser Zeile nicht im Bild.
-He stands in the middle of the street and slowly turns in a circle. #sprecher:erzaehler #schwenk:held #geist:ambrose
+He stands in the middle of the street and slowly turns in a circle. #sprecher:erzaehler
 The store. That was the store. #sprecher:ambrose #stimmung:nachdenklich
 Above it there was a room. It had wallpaper with roses. #sprecher:ambrose #stimmung:nachdenklich
 I counted the roses when I couldn't sleep. #sprecher:ambrose #stimmung:still
@@ -158,7 +158,7 @@ He counted every knight move out loud. One, two, and one. #sprecher:ambrose #sti
 I had forgotten him completely. #sprecher:ambrose #stimmung:lachtOhneSpott
 Is he here? Is that his? #sprecher:juno #stimmung:ueberrascht
 * [Nod]
-- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>held
+- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:held>51,35;juno>49,35
 Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.

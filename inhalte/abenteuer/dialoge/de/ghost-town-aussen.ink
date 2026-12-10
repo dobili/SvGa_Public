@@ -64,9 +64,9 @@ Ein Saloon mit einem morschen Balkon. #sprecher:erzaehler #schwenk:gt7SaloonFass
 Es ist niemand da. Seit hundert Jahren. #sprecher:erzaehler
 Der Wind schiebt einen Busch über die Straße. #sprecher:erzaehler
 {abschiedGesehen: -> END}
-Hier. #sprecher:ambrose #stimmung:fern
+Hier. #sprecher:ambrose #stimmung:fern #schwenk:held #geist:ambrose
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 41 (006-023)): Ambrose war in dieser Zeile nicht im Bild.
-Er steht mitten auf der Straße und dreht sich langsam um sich selbst. #sprecher:erzaehler #schwenk:held #geist:ambrose
+Er steht mitten auf der Straße und dreht sich langsam um sich selbst. #sprecher:erzaehler
 Der Laden. Das war der Laden. #sprecher:ambrose #stimmung:nachdenklich
 Darüber war ein Zimmer. Es hatte eine Tapete mit Rosen. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe die Rosen gezählt, als ich nicht schlafen konnte. #sprecher:ambrose #stimmung:still
@@ -159,7 +159,7 @@ Er hat jeden Springerzug laut mitgezählt. Eins, zwei, und eins. #sprecher:ambro
 Ich habe ihn ganz vergessen. #sprecher:ambrose #stimmung:lachtOhneSpott
 Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 * [Nicken]
-- Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>held
+- Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:held>51,35;juno>49,35
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.

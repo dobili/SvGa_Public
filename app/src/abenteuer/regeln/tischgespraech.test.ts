@@ -97,6 +97,21 @@ describe("Ereignisse der Bullies", () => {
     expect(trifftZu("flaggt", v, 4)).toBe(false);
   });
 
+  it("„falle“ statt „hinten“, wenn ein Fallensteller früh eine Figur gewinnt", () => {
+    // Weiß stellt den Springer ein (Sg5? Dxg5) im dritten Zug.
+    const v = verlaufAus(["e4", "e5", "Nf3", "Qf6", "Ng5", "Qxg5"]);
+    expect(tischereignis({ ...v, fallensteller: true }, 6)).toBe("falle");
+    expect(tischereignis(v, 6)).toBe("hinten");
+  });
+
+  it("„falle“ nicht mehr nach dem zehnten Zug", () => {
+    // Zehn ruhige Züge je Seite ohne Wiederholung, dann dieselbe Springerpanne.
+    const ruhig = "a3 a6 h3 h6 b3 b6 g3 g6 c3 c6 d3 d6 Bb2 Bb7 Bg2 Bg7 Nd2 Nd7 Rb1 Rb8".split(" ");
+    const v = verlaufAus([...ruhig, "e4", "e5", "Ngf3", "Qf6", "Ng5", "Qxg5"]);
+    expect(v.fens).toHaveLength(27);
+    expect(tischereignis({ ...v, fallensteller: true }, 26)).toBe("hinten");
+  });
+
   it("„premove“ beim Vorauszug des Helden", () => {
     const v = verlaufAus(["e4", "e5", "Nf3"]);
     const mit = { ...v, merkmale: [undefined, undefined, "premove"] as const };

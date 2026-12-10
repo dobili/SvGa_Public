@@ -40,9 +40,18 @@ S4); Fragen an den Hauptchat (session_016FuzDrkBYXaBu8bDMDppH2).
   `rae.svg`, `kip.svg` (DiceBear wie die übrigen) bis zu den Figuren von S3. Namen:
   `figur.zane.name`, `figur.rae.name`, `figur.kip.name`.
 - Begegnungen in `inhalte/abenteuer/begegnungen.json`: `bully.zane`, `bully.rae`, `bully.kip`
-  (Zeit 180+0, 180+0, 60+0; Farbe zufällig; Karten erlaubt).
-- Dialogvariablen (setzt Ink): `bullyZaneGetroffen`, `bullyZaneBesiegt`, `bullyZaneNiederlagen`
-  (Zahl), entsprechend Rae und Kip; `bullyCliqueBesiegt` setzt der Hauptchat aus den dreien.
+  (Zeit 180+0, 180+0, 60+0; Farbe zufällig; Karten erlaubt). Je Bully dazu zwei Fassungen, die Ink
+  statt der gewöhnlichen startet: `bully.zaneVorgabe` („Gib mir Zeit vor“: der Held hat die doppelte
+  Grundzeit, Feld `vorgabe`) und `bully.zaneLangsam` (3 + 2 statt Blitz oder Bullet, Vorschlag von
+  Ambrose nach zwei Niederlagen); entsprechend Rae und Kip.
+- Dialogvariablen: `bullyZaneGetroffen` setzt Ink. `bullyZaneBesiegt` (true nach dem ersten Sieg),
+  `bullyZaneNiederlagen` (Zahl) und `bullyCliqueBesiegt` (alle drei besiegt) rechnet die App beim
+  Öffnen jedes Dialogs aus dem Partieprotokoll (regeln/bullies.ts); Ink deklariert sie nur als VAR
+  (false, 0) und setzt sie nie selbst. Entsprechend Rae und Kip.
+- Belohnung: Der erste Sieg je Bully bringt 40 Münzen (die App schreibt sie gut, Revanchen
+  nichts). „Kühler Kopf“ für die Clique gibt Ink: `{bullyCliqueBesiegt and not hatKarteKuehlerKopf:
+~ gibKarte("kuehlerKopf")}`. Hat der Held die Karte schon, schreibt die App beim abschließenden
+  Sieg 100 Münzen gut (regeln/bullies.ts); Ink sagt dazu nur etwas.
 - Partie starten aus Ink wie üblich: `~ beginnePartie("bully.zane")`.
 - Ergebnis nach der Partie: wie bei anderen Begegnungen (Rückmeldung nach dem Ergebnis,
   `rueckmeldung.cjs` prüft, dass es eine gibt).
@@ -112,6 +121,6 @@ Fertig:
 
 Offen:
 
-- Ereignis „falle“ erkennen (der Held ist in die Falle der Eröffnung getappt).
-- Zeitvorgabe (doppelte Grundzeit für den Helden), Wechsel auf 3+2 nach zwei Niederlagen,
-  Belohnungen und `bullyCliqueBesiegt`.
+- Ereignis „falle“: Fällt der Held gegen einen großspurigen Gegner in den ersten zehn Zügen durch
+  dessen Zug drei Bauerneinheiten zurück, heißt es „falle“ statt „hinten“.
+- Zeitvorgabe und 3 + 2 als Fassungen der Begegnung, Münzen, Variablen der Bullies (oben).

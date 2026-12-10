@@ -116,6 +116,11 @@ export interface Partieauftrag {
    * Leser vor der Partie gewählt (Schritt 13, Deckwahl).
    */
   readonly uhr: { readonly sekunden: number; readonly zuschlag: number } | null;
+  /**
+   * Zeitvorgabe: Sekunden zusätzlich nur auf der Uhr des Lesers (Bullies, „Gib mir Zeit vor“;
+   * Begegnung „vorgabe“). Fehlt: keine.
+   */
+  readonly vorgabe?: number;
   /** Darf der Leser die Bedenkzeit vor der Partie wählen (Begegnung „zeit“: „wahl“)? */
   readonly zeitwahl?: boolean;
   /** Wird die Farbe ausgelost (Begegnung „farbe“: „zufall“)? Dann darf die Karte Farbwahl sie bestimmen. */

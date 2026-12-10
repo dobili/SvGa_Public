@@ -111,7 +111,8 @@ export function partieergebnisAus(
 
 /**
  * Der Uhrstand am Ende aus Sicht des Lesers (nur mit Uhr, die lief): eigene Züge, ob er anfing,
- * Restzeit. Beispiel: Weiß, 39 Halbzüge, 6:10 übrig → { eigeneZuege: 20, begann: true, 370 000 }.
+ * Restzeit ohne geschenkte Zeit (Kühler Kopf, Vorgabe). Beispiel: Weiß, 39 Halbzüge, 6:10 übrig
+ * → { eigeneZuege: 20, begann: true, 370 000 }.
  */
 export function uhrbilanzAus(partie: Partie): {
   uhrbilanz?: NonNullable<Partieergebnis["uhrbilanz"]>;
@@ -121,5 +122,6 @@ export function uhrbilanzAus(partie: Partie): {
   const farbe = partie.einstellung.eigeneFarbe;
   const eigeneZuege = partie.zuege.filter((z) => z.von === "leser").length;
   const begann = partie.zuege[0]?.von === "leser";
-  return { uhrbilanz: { eigeneZuege, begann, restMs: uhr.restMs[farbe] } };
+  const geschenk = partie.einstellung.abenteuer?.zeitgeschenkMs ?? 0;
+  return { uhrbilanz: { eigeneZuege, begann, restMs: uhr.restMs[farbe] - geschenk } };
 }

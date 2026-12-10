@@ -3237,6 +3237,105 @@
         "sekunden": 60,
         "zuschlag": 0
       }
+    },
+    {
+      "kennung": "bully.zaneVorgabe",
+      "gegner": "riverton.bullyZane",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      },
+      "vorgabe": 180
+    },
+    {
+      "kennung": "bully.zaneLangsam",
+      "gegner": "riverton.bullyZane",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 2
+      }
+    },
+    {
+      "kennung": "bully.raeVorgabe",
+      "gegner": "siliconBay.bullyRae",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      },
+      "vorgabe": 180
+    },
+    {
+      "kennung": "bully.raeLangsam",
+      "gegner": "siliconBay.bullyRae",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 2
+      }
+    },
+    {
+      "kennung": "bully.kipVorgabe",
+      "gegner": "capitalArena.bullyKip",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 60,
+        "zuschlag": 0
+      },
+      "vorgabe": 60
+    },
+    {
+      "kennung": "bully.kipLangsam",
+      "gegner": "capitalArena.bullyKip",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 2
+      }
     }
   ]
 }

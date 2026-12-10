@@ -27,6 +27,8 @@ function ladeWelt() {
       lade("begegnungen.json").begegnungen.map((b) => b.kennung),
     ),
     rolle: rollenJeBegegnung(),
+    // Bullies (Gegner mit Bully-Modus, app/src/abenteuer/regeln/bullies.ts): Begegnung → Name.
+    bully: bulliesJeBegegnung(),
     // Rückmeldung nach der Runde (runden.json `danach`, gesamtsimulation-dialoge.cjs).
     rundenDanach: Object.fromEntries(
       lade("runden.json")
@@ -137,6 +139,20 @@ function rollenJeBegegnung() {
       b.kennung,
       rollen[b.gegner],
     ]),
+  );
+}
+
+/** Begegnungen gegen Bullies (`flaggen`): Name wie in den Variablen (riverton.bullyZane → Zane). */
+function bulliesJeBegegnung() {
+  const namen = Object.fromEntries(
+    lade("gegner.json")
+      .gegner.filter((g) => g.flaggen)
+      .map((g) => [g.kennung, g.kennung.split(".")[1].replace(/^bully/, "")]),
+  );
+  return Object.fromEntries(
+    lade("begegnungen.json")
+      .begegnungen.filter((b) => namen[b.gegner])
+      .map((b) => [b.kennung, namen[b.gegner]]),
   );
 }
 

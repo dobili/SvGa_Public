@@ -1311,6 +1311,8 @@
     },
     "sc27Latschenkiefer": {
       "quelle": "spiel/eigene/latschenkiefer.png",
+      "quelle_fein": "spiel/eigene/f15/latschenkiefer.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

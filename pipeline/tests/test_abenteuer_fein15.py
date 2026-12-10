@@ -26,8 +26,8 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 WURZEL = Path(__file__).resolve().parents[2]
 GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bilder.json"
 FEIN = 1.5
-# Stand 10.12.2026 abends nach den Rohbild- und Grenzfällen den Westernfassaden und drei Flut-Kreolhäusern; darf nur sinken.
-OBERGRENZE = 221
+# Stand 10.12.2026 nachts (Rohbild- und Grenzfälle, Westernfassaden, Flut-Kreolhäuser, Natur); darf nur sinken.
+OBERGRENZE = 195
 
 
 def gemini_bilder() -> set[str]:

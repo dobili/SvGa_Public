@@ -32,6 +32,8 @@
     },
     "ntFichteGross": {
       "quelle": "spiel/eigene/natur_fichte_gross.png",
+      "quelle_fein": "spiel/eigene/f15/natur_fichte_gross.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 96,
       "kollision": true,
@@ -104,6 +106,8 @@
     },
     "ntTanneSchnee": {
       "quelle": "spiel/eigene/natur_tanne_schnee.png",
+      "quelle_fein": "spiel/eigene/f15/natur_tanne_schnee.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 64,
       "kollision": true,
@@ -164,6 +168,8 @@
     },
     "ntBirke": {
       "quelle": "spiel/eigene/natur_birke_ohne.png",
+      "quelle_fein": "spiel/eigene/f15/natur_birke_ohne.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 80,
       "kollision": true,
@@ -198,6 +204,8 @@
     },
     "ntSteinWald": {
       "quelle": "spiel/eigene/natur_stein_wald.png",
+      "quelle_fein": "spiel/eigene/f15/natur_stein_wald.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -210,6 +218,8 @@
     },
     "ntMoosstein": {
       "quelle": "spiel/eigene/natur_moosstein.png",
+      "quelle_fein": "spiel/eigene/f15/natur_moosstein.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -231,6 +241,8 @@
     },
     "ntBaumstamm": {
       "quelle": "spiel/eigene/natur_baumstamm.png",
+      "quelle_fein": "spiel/eigene/f15/natur_baumstamm.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 32,
       "kollision": true,
@@ -253,6 +265,8 @@
     },
     "ntHeidelbeere": {
       "quelle": "spiel/eigene/natur_heidelbeere.png",
+      "quelle_fein": "spiel/eigene/f15/natur_heidelbeere.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -279,6 +293,8 @@
     },
     "ntSaemling": {
       "quelle": "spiel/eigene/natur_saemling.png",
+      "quelle_fein": "spiel/eigene/f15/natur_saemling.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -382,6 +398,8 @@
     },
     "ntWuestenstrauch": {
       "quelle": "spiel/eigene/natur_wuestenstrauch.png",
+      "quelle_fein": "spiel/eigene/f15/natur_wuestenstrauch.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -394,6 +412,8 @@
     },
     "ntKahlCamp145": {
       "quelle": "spiel/eigene/natur_kahl_camp145.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_camp145.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -420,6 +440,8 @@
     },
     "ntKahlCamp1": {
       "quelle": "spiel/eigene/natur_kahl_camp1.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_camp1.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -450,6 +472,8 @@
     },
     "ntKahlCamp37": {
       "quelle": "spiel/eigene/natur_kahl_camp37.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_camp37.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -480,6 +504,8 @@
     },
     "ntKahlCamp170": {
       "quelle": "spiel/eigene/natur_kahl_camp170.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_camp170.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -506,6 +532,8 @@
     },
     "ntKahlCity14": {
       "quelle": "spiel/eigene/natur_kahl_city14.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_city14.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -564,6 +592,8 @@
     },
     "ntKahlCity2": {
       "quelle": "spiel/eigene/natur_kahl_city2.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_city2.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -620,6 +650,8 @@
     },
     "ntKahlCity12": {
       "quelle": "spiel/eigene/natur_kahl_city12.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_city12.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -650,6 +682,8 @@
     },
     "ntKahlCity9": {
       "quelle": "spiel/eigene/natur_kahl_city9.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_city9.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 64,
       "kollision": true,

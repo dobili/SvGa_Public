@@ -8,7 +8,7 @@ sinken darf.
 from pipeline.abenteuer import auftragsherkunft as ah
 from pipeline.abenteuer.naechsterschritt import Welt
 
-OBERGRENZE = 1
+OBERGRENZE = 0
 
 
 def test_questbeginne_mit_herkunft():

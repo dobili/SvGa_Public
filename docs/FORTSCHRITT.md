@@ -1,3 +1,16 @@
+Stand: 10.12.2026 abends (Haupt-Chat): **0.3.184** auf beta. Zusammengeführt: Bullies (Zane, Rae,
+Kip; Quest bullyClique S1, Orte S2), Kartenlegenden und Doppelstrukturen (App-Chat), Kampfmusik
+mit Überblendung, Rätselgedächtnis, Farbausgleich und Spiegeln wiederholter Duelle (S4), Befunde
+34 bis 43 (S1 bis S4, Ruben und Imogen eigene Figuren), Begleiter meiden Sitzmöbel und
+Feuerstellen, stabile e2e-Abenteuertests (S4), Garage Desert Springs (Tomás), Pinewood-Pfeil auf
+die Kanus (S2), Fähre Gulf Star erster Schritt (Landmöbel raus, Deckplan nach echten Golffähren)
+und 11 Gemini-Deckteile im Katalog (S3, als Patch übernommen), Kopfanteil-Regel für neue Figuren
+(Autor: Bestand bleibt im Original). Behoben beim Zusammenbau: endlose Bully-Revanche und
+besiegtZahl (S1, Gesamtsimulation hing in Akt 3). Volle Prüfung grün (pytest 2935, App), danach
+gezielt 293 Pipeline-Tests, App-Abenteuer 2323, Gesamtsimulation 34/34, pfeilziel 0.
+**Nächster Schritt:** Fähre zweiter Schritt (S2 stellt die Deckteile auf), S3-Pushrecht auf
+schluss/bilder klären (Autor), Köpfe-Archiv privat unter arbeit/koepfe/.
+
 Stand: 10.12.2026 mittags (Haupt-Chat): **0.3.183** auf beta. Alle schluss-Zweige zusammengeführt
 (S1 c904eb2d0, S2 823b9859e, S3 00b9f08c1 mit breiterem Bahnsteig Ironwood, S4 5dc53bc2d, S5
 radmessung neben S4s radprobe), OBERGRENZE auftragsherkunft 0, Silicon Bay heller (Wunsch des

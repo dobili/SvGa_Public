@@ -28,6 +28,7 @@ import {
 } from "./elomodell-daten";
 import { PHASEN, type Phase } from "./phasen";
 import type { Uhreinstellung } from "./uhr";
+import { GRENZE_FEHLER, GRENZE_PATZER, GRENZE_UNGENAU } from "./zuggrenzen";
 
 export type { Wertungstempo } from "./elomodell-daten";
 /** Die drei Zeitklassen mit eigener Wertung, in der Reihenfolge der Anzeige. */
@@ -53,10 +54,8 @@ export interface Wertungsschaetzung {
   readonly partien: number;
 }
 
-/** Grenzen der Zugklassen wie in der Eichung: Fehler ab einem halben Bauern, Patzer ab drei. */
-const FEHLER_AB = 0.5;
-const GRENZE_FEHLER = 1.2;
-const GRENZE_PATZER = 3;
+/** Grenzen der Zugklassen wie in der Eichung (spiel/zuggrenzen.ts): Fehler ab einem halben Bauern. */
+const FEHLER_AB = GRENZE_UNGENAU;
 /** Steht man danach noch so klar besser, zählt ein Patzer nur als Ungenauigkeit. */
 const KLAR_GEWONNEN = 5;
 /** Höchstens so viele Partien gehen in eine Schätzung ein (Eichung der Spanne bis zehn). */

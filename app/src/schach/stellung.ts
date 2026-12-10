@@ -71,6 +71,16 @@ export const FIGURENWERT: Readonly<Record<Role, number>> = {
   king: 1000,
 };
 
+/**
+ * Wert eines Steins für Materialbilanzen: FIGURENWERT, der König zählt 0 (er ist nie Material).
+ * Warum: Spiel und Engine hatten dafür eigene Tabellen (erfolgspartien, tandembot,
+ * fehlerart-taktik; Durchsicht der Doppelstrukturen 10.12.2026). Regel: Kapitel 1, Faustwerte.
+ * Beispiel: steinwert("rook") → 5, steinwert("king") → 0.
+ */
+export function steinwert(rolle: Role): number {
+  return rolle === "king" ? 0 : FIGURENWERT[rolle];
+}
+
 /** Kurzbuchstabe einer Figur wie in der FEN (p, n, b, r, q, k), für Sprachschlüssel. */
 export const ROLLENBUCHSTABE: Readonly<Record<Role, "p" | "n" | "b" | "r" | "q" | "k">> = {
   pawn: "p",

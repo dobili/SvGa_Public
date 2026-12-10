@@ -11,6 +11,7 @@ import {
   nurNochKoenig,
   uhrZumFlaggen,
 } from "./flaggen";
+import { partieendeDurchZeit } from "./ergebnis";
 
 const immer = () => 0;
 const nie = () => 0.99;
@@ -101,5 +102,20 @@ describe("flaggzug", () => {
 
   it("gibt null ohne gültige Kandidaten", () => {
     expect(flaggzug(fen, [{ uci: "e2e4", wert: 0 }], immer)).toBeNull();
+  });
+});
+
+describe("Zeit gegen einen Bully ohne Mattmaterial", () => {
+  // Regel: Wer die Zeit überschreitet, verliert, außer der Gegner kann nicht mehr mattsetzen.
+  // Ein Bully mit nacktem König (er sucht dann das Patt) gewinnt also nie auf Zeit.
+  it("ist remis, wenn der Leser die Zeit überschreitet und der Bully nur den König hat", () => {
+    const fen = "7k/8/8/8/8/8/5QPP/6K1 w - - 0 1";
+    expect(nurNochKoenig(fen.replace(" w ", " b "))).toBe(true);
+    expect(partieendeDurchZeit(fen, "white")).toEqual({ art: "zeitRemis" });
+  });
+
+  it("ist verloren, wenn der Bully noch einen Turm hat", () => {
+    const fen = "r6k/8/8/8/8/8/5QPP/6K1 w - - 0 1";
+    expect(partieendeDurchZeit(fen, "white")).toEqual({ art: "zeit", sieger: "black" });
   });
 });

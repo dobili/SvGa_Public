@@ -13,8 +13,8 @@ import type { Datenverzeichnis } from "./generiert/index";
 import type { Eroeffnungsliste } from "./generiert/eroeffnungsliste";
 import { praxisbuchAus, type Praxisbuch } from "../engine/praxisbuch";
 import {
-  alsPraxiseintraege,
   eroeffnungsbaenderAus,
+  praxisbuchMitBaendern,
   type Eroeffnungsbaender,
 } from "../spiel/eroeffnungsbaender";
 import { praxisfortsetzungenAus, type Praxisfortsetzungen } from "../training/praxisfortsetzung";
@@ -185,14 +185,7 @@ async function mitEroeffnungsbaendern(buch: Praxisbuch): Promise<Praxisbuch> {
     console.warn("Eröffnungen nach Spielstärke nicht geladen:", fehler);
     return null;
   });
-  if (!baender) return buch;
-  const bekannt = new Set((buch.eroeffnungen ?? []).map(([name]) => name));
-  const neu = alsPraxiseintraege(baender).filter(([name]) => {
-    if (bekannt.has(name)) return false;
-    bekannt.add(name);
-    return true;
-  });
-  return { ...buch, eroeffnungen: [...(buch.eroeffnungen ?? []), ...neu] };
+  return baender ? praxisbuchMitBaendern(buch, baender) : buch;
 }
 
 /**

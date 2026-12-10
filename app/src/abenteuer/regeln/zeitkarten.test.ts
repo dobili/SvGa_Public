@@ -1,10 +1,12 @@
 /** Tests der Zeitkarten und Sprüche (Schritt 13): Uhr, gefühlte Zeitnot, Erlaubnis, Texte. */
 import { describe, expect, it } from "vitest";
 import { leserzug, neuePartie, ziehe, type Partie } from "../../spiel/partie";
+import { uhrbilanzAus } from "../anbindung/partieergebnis";
 import type { Kartensorte } from "../schnittstelle/karten";
 import {
   immunGegen,
   MINDESTREST_MS,
+  mitVorgabe,
   mitZeitwirkung,
   passtZurPartie,
   spruecheErlaubt,
@@ -75,6 +77,40 @@ describe("Zeitkarten auf der Uhr", () => {
     const nachher = mitZeitwirkung(p, { art: "zeitnot", zuege: 5 }, 0);
     expect(nachher.einstellung.abenteuer?.zeitnotBis).toBe(p.zuege.length + 10);
     expect(nachher.uhr).toBeNull();
+  });
+});
+
+describe("Zeitvorgabe der Bullies", () => {
+  it("gibt nur dem Leser die Sekunden dazu", () => {
+    const p = partie(true);
+    const mit = mitVorgabe(p, 180);
+    expect(mit?.uhr?.restMs.white).toBe((p.uhr?.restMs.white ?? 0) + DREI_MINUTEN);
+    expect(mit?.uhr?.restMs.black).toBe(p.uhr?.restMs.black);
+  });
+
+  it("merkt die geschenkte Zeit, und die Uhrbilanz zieht sie ab (keine Bullet-Wertung durch die Vorgabe)", () => {
+    const p = partie(true);
+    const mit = mitVorgabe(p, 180);
+    expect(mit?.einstellung.abenteuer?.zeitgeschenkMs).toBe(DREI_MINUTEN);
+    const zweimal = mit && mitZeitwirkung(mit, { art: "zeit", wer: "leser", sekunden: 60 }, 0);
+    expect(zweimal?.einstellung.abenteuer?.zeitgeschenkMs).toBe(DREI_MINUTEN + 60_000);
+    const gelaufen = mit && { ...mit, uhr: mit.uhr && { ...mit.uhr, seitMs: 1 } };
+    const bilanz = gelaufen ? uhrbilanzAus(gelaufen).uhrbilanz : undefined;
+    expect(bilanz?.restMs).toBe(p.uhr?.restMs.white);
+  });
+
+  it("schenkt der Gegner-Wirkung nichts gut", () => {
+    const p = partie(true);
+    const mit = mitZeitwirkung(p, { art: "zeit", wer: "gegner", sekunden: 60 }, 0);
+    expect(mit.einstellung.abenteuer?.zeitgeschenkMs).toBeUndefined();
+  });
+
+  it("lässt Partien ohne Vorgabe, ohne Uhr oder ohne Partie unverändert", () => {
+    const p = partie(true);
+    expect(mitVorgabe(p, undefined)).toBe(p);
+    const ohne = partie(false);
+    expect(mitVorgabe(ohne, 180)).toBe(ohne);
+    expect(mitVorgabe(null, 180)).toBeNull();
   });
 });
 

@@ -178,6 +178,7 @@ export function auftragFuer(
     zaehltFuerApp: b.variante ? false : (b.zaehltFuerApp ?? startstellung.art === "grundstellung"),
     uhr: typeof b.zeit === "object" ? b.zeit : null,
     zeitwahl: b.zeit === "wahl",
+    ...(typeof b.zeit === "object" && b.vorgabe ? { vorgabe: b.vorgabe } : {}),
     farbeFrei: b.farbe === "zufall",
     ...(b.freieKarten ? { freieKarten: b.freieKarten } : {}),
     ...(b.abgelenktAb ? { abgelenktAb: b.abgelenktAb } : {}),

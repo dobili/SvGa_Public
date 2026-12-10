@@ -26,7 +26,7 @@ function partie(bully: number, leser: number, flaggen = true): Partie {
       bot: null,
       hilfen: { symbole: false, werkzeuge: false },
       gewertet: false,
-      abenteuer: { kennung: "bully.dex#t", ...(flaggen ? { flaggen: true } : {}) },
+      abenteuer: { kennung: "bully.zane#t", ...(flaggen ? { flaggen: true } : {}) },
     },
     "b",
     "2026-12-10T08:00:00.000Z",

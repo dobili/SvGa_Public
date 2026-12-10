@@ -43,6 +43,11 @@ export interface Partieverlauf {
    * „premove“, regeln/tischereignisse.ts); fehlt, wenn nichts.
    */
   readonly merkmale?: readonly (Zugmerkmal | undefined)[];
+  /**
+   * Stellt der Gegner Eröffnungsfallen (Bullies, Tischereignis „falle“)? Fehlt: nein. Nur dann wird
+   * ein früher Rückstand des Helden zur Falle, sonst bleibt er „hinten“.
+   */
+  readonly fallensteller?: boolean;
   /** Restzeit des Helden jetzt (ms); fehlt ohne Uhr. Gilt nur für den letzten Halbzug. */
   readonly uhrHeldMs?: number;
 }

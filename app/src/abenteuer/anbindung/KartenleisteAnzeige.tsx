@@ -22,7 +22,8 @@
  * Tipp aus- und einblendbar), Abzählen die ganze Partie auf der angetippten Figur; viele
  * Werkzeugkarten liegen nach dem Ausspielen aktiv und lassen sich noch zwei- oder dreimal einsetzen.
  * Die Anzeigen in jeder neuen Stellung rechnet anbindung/useKartendauer.ts; die Wirkung selbst
- * steht in anbindung/kartenablauf.ts.
+ * steht in anbindung/kartenablauf.ts. Was die Zeichen am Brett bedeuten, steht darunter
+ * (anbindung/Brettzeichen.tsx, Wunsch des Autors 10.12.2026: verständlich auch ohne Buch).
  * Abhängigkeiten: engine/engineDienst.ts, speicher (Spielstand), daten/laden.ts (Kartensorten),
  * regeln/karten.ts, regeln/kartendauer.ts, anbindung/kartenablauf.ts, anbindung/useKartendauer.ts, i18n.
  */
@@ -59,7 +60,8 @@ import { Kartenlehre } from "./Kartenlehre";
 import { Kulisse } from "./Kulisse";
 import { Partiefaecher } from "./Partiefaecher";
 import { usePixelrahmen } from "./pixelrahmen";
-import { useKartendauer } from "./useKartendauer";
+import { useKartendauer, type Kartenmarken } from "./useKartendauer";
+import { Brettzeichen } from "./Brettzeichen";
 
 /** Dialogvariable: Ambrose hat beim ersten Spruch erklärt, wo Sprüche hingehören. */
 const SPRUCH_ERKLAERT = "spruchErklaert";
@@ -123,10 +125,11 @@ export function KartenleisteAnzeige({
     vorWirkung: boolean;
     werkzeug?: string;
   } | null>(null);
-  // Die Anzeige der zuletzt gespielten oder eingesetzten Karte ohne Dauer, für eine Stellung.
-  const [einmal, setzeEinmal] = useState<{ fen: string; marken: readonly Markierung[] }>({
+  // Die Anzeige der zuletzt gespielten oder eingesetzten Karte ohne Dauer, für eine Stellung;
+  // mit Sorte und Werkzeug für die Zeichenerklärung am Brett (Brettzeichen.tsx).
+  const [einmal, setzeEinmal] = useState<{ fen: string; marken: Kartenmarken | null }>({
     fen: "",
-    marken: KEINE,
+    marken: null,
   });
 
   useEffect(() => {
@@ -156,8 +159,13 @@ export function KartenleisteAnzeige({
   };
   const eigene = partie?.einstellung.eigeneFarbe ?? "white";
   const dauer = useKartendauer(karten, decksorten, steuerung.fen, eigene, lage, angetippt);
-  const einmalig = einmal.fen === steuerung.fen ? einmal.marken : KEINE;
-  useBrettanzeige(steuerung.fen, [...dauer.markierungen, ...einmalig], beiMarkierungen);
+  const einmalig = einmal.fen === steuerung.fen ? einmal.marken : null;
+  useBrettanzeige(
+    steuerung.fen,
+    [...dauer.markierungen, ...(einmalig?.markierungen ?? KEINE)],
+    beiMarkierungen,
+  );
+  const amBrett = einmalig ? [...dauer.karten, einmalig] : dauer.karten;
 
   // Sichtbarer Zustand des Gegners (R8, R9): „Coach Delgado ist überheblich geworden.“
   const zustand = stand?.laufendeWertung?.zustand ?? null;
@@ -199,11 +207,16 @@ export function KartenleisteAnzeige({
   const kontext: Wirkkontext = { steuerung, partie, karten, gegner, spruecheBisher, angetippt };
 
   /** Legt die Anzeige ab: bei Karten mit Dauer im Speicher der Dauer, sonst für diese Stellung. */
-  const zeige = (sorte: Kartensorte, marken: readonly Markierung[] | null, text: string) => {
+  const zeige = (
+    sorte: Kartensorte,
+    marken: readonly Markierung[] | null,
+    text: string,
+    werkzeug?: string,
+  ) => {
     if (marken === null) return;
     const mitDauer = sorte.dauer?.art === "zuege" || sorte.dauer?.art === "partie";
     if (mitDauer) dauer.merke(sorte, { markierungen: marken, text });
-    else setzeEinmal({ fen: steuerung.fen, marken });
+    else setzeEinmal({ fen: steuerung.fen, marken: { sorte, markierungen: marken, werkzeug } });
   };
 
   /** Spielt eine Karte: Wirkung ausführen, im Spielstand verbuchen, die Karte sprechen lassen. */
@@ -212,7 +225,7 @@ export function KartenleisteAnzeige({
     setzeMeldung(null);
     try {
       const { ergebnis, spruch, markierungen } = await wirkeKarte(kontext, sorte, werkzeug);
-      zeige(sorte, markierungen, ergebnis.join(" "));
+      zeige(sorte, markierungen, ergebnis.join(" "), werkzeug);
       // Beim ersten Spruch erklärt Ambrose, wo Sprüche hingehören (docs/spiel/10, S2).
       const ersterSpruch =
         sorte.spruch_art === true && stand.dialogvariablen[SPRUCH_ERKLAERT] !== true;
@@ -261,7 +274,7 @@ export function KartenleisteAnzeige({
     setzeMeldung(null);
     try {
       const { ergebnis, markierungen } = await wirkeKarte(kontext, sorte, werkzeug);
-      zeige(sorte, markierungen, ergebnis.join(" "));
+      zeige(sorte, markierungen, ergebnis.join(" "), werkzeug);
       await aendere((d) => ({
         ...d,
         abenteuer: d.abenteuer
@@ -336,6 +349,7 @@ export function KartenleisteAnzeige({
         />
       )}
       {meldung && <span className="abenteuer-karte-meldung">{meldung}</span>}
+      <Brettzeichen karten={amBrett} eigene={eigene} />
       {dauer.zeile && dauer.zeile !== meldung && (
         <span className="abenteuer-karte-meldung" data-testid="abenteuer-abzaehlen-zeile">
           {dauer.zeile}

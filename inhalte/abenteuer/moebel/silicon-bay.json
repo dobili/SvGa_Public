@@ -6219,6 +6219,8 @@
     },
     "sa01Vinyl": {
       "quelle": "spiel/eigene/altstadt_vinyl.png",
+      "quelle_fein": "spiel/eigene/f15/altstadt_vinyl.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 208,
       "kollision": true,
@@ -6605,6 +6607,8 @@
     },
     "sb12Fischhalle": {
       "quelle": "spiel/eigene/fischhalle.png",
+      "quelle_fein": "spiel/eigene/f15/fischhalle.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 128,
       "kollision": true,

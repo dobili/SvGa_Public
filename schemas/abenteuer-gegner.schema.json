@@ -46,7 +46,8 @@
         "trocken",
         "ehrgeizig",
         "kuehl",
-        "verschmitzt"
+        "verschmitzt",
+        "grossspurig"
       ]
     },
     "stilname": {
@@ -213,6 +214,10 @@
         "eroeffnung": { "$ref": "#/$defs/eroeffnung" },
         "menschlich": {
           "description": "Spielt mit Maia, wenn geladen; fehlend: ja. Konzernspieler: nein",
+          "type": "boolean"
+        },
+        "flaggen": {
+          "description": "Bully-Modus (app/src/spiel/flaggen.ts): mit mehr Zeit und klar schlechterer Stellung spielt der Gegner auf Zeit; fehlend: nein",
           "type": "boolean"
         },
         "steckbrief": {

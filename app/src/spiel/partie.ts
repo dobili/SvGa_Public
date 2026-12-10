@@ -142,10 +142,9 @@ export interface Partieeinstellung {
      */
     readonly zaehltFuerApp?: boolean;
     readonly zeitnotBis?: number;
-    /**
-     * Stärkewechsel mitten in der Partie (Halbfinale des Abenteuers, Konzern-Junior ohne Gerät):
-     * ab diesem Halbzug macht der Bot um `faktor` häufiger Fehler (spiel/botzeit.ts, wahlHaeufigkeit).
-     */
+    /** Bully-Modus: Mit mehr Zeit und schlechterer Stellung spielt der Bot auf Zeit (spiel/flaggen.ts). */
+    readonly flaggen?: boolean;
+    /** Stärkewechsel (Halbfinale, Konzern-Junior ohne Gerät): ab Halbzug `faktor`-mal häufiger Fehler (spiel/botzeit.ts). */
     readonly abgelenktAb?: { readonly halbzug: number; readonly faktor: number };
     /**
      * Schon angewandte Stärkewechsel der Begegnung (Nummern in `staerkeNach`, begegnungen.json):
@@ -199,6 +198,8 @@ export interface Partiezug {
   readonly stufe?: Stufennummer;
   /** Restzeit des Ziehenden beim Ziehen, vor dem Zuschlag (spiel/zugzeiten.ts); ohne Uhr fehlt sie. */
   readonly uhrMs?: number;
+  /** Bully-Modus: So hat der Bot diesen Zug beim Spielen auf Zeit gewählt (spiel/flaggen.ts). */
+  readonly flagg?: "patt" | "schach" | "mauern" | "sicher";
 }
 
 export interface Partie {

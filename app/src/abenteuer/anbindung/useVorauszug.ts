@@ -22,6 +22,7 @@ import {
   vorauszugsziele,
   type Vorauszug,
 } from "../regeln/vorauszug";
+import { merkeVorauszug } from "./vorauszugsprotokoll";
 
 /** Was der Hook von der Partie braucht. */
 export interface Vorauszuglage {
@@ -35,6 +36,9 @@ export interface Vorauszuglage {
   readonly amZug: boolean;
   /** Ist die Partie zu Ende? */
   readonly ende: boolean;
+  /** Kennung der Partie und Zahl ihrer Halbzüge (für das Tischereignis „premove“). */
+  readonly partieId: string;
+  readonly halbzuege: number;
   /** Spielt einen Zug des Lesers (Kurznotation), wie ein getippter Zug. */
   readonly spiele: (san: string) => void;
 }
@@ -66,7 +70,10 @@ export function useVorauszug(
       return;
     verbraucht.current = vorgemerkt;
     const versuch = spieleVorauszug(fen, vorgemerkt);
-    if (versuch.art === "gespielt") spiele(versuch.san);
+    if (versuch.art === "gespielt") {
+      merkeVorauszug(lage.partieId, lage.halbzuege + 1);
+      spiele(versuch.san);
+    }
     // Nur beim Wechsel an den Zug; `spiele` ist je Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [amZug, fen, vorgemerkt]);

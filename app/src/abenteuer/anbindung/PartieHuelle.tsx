@@ -229,6 +229,8 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
       fen: s.fen,
       amZug: leserAmZug(partie) && !partie.ende && !(kurz?.gesperrt ?? false),
       ende: partie.ende !== null,
+      partieId: partie.id,
+      halbzuege: partie.zuege.length,
       spiele: raten.steuerung.spieleLeser,
     },
     bedienung,

@@ -19,18 +19,20 @@ export const PARTIEEREIGNISSE = [
   "hinten",
   "vorne",
   "umwandlung",
+  "flaggt",
   "schlaegtFigur",
   "verliertFigur",
   "gibtSchach",
   "schach",
   "rochade",
+  "premove",
   "beginn",
 ] as const;
 
 export type Partieereignis = (typeof PARTIEEREIGNISSE)[number];
 
 /** Ereignisse außerhalb der Halbzüge: Uhr und Ende der Partie. */
-export type Randereignis = "zeitnot" | "sieg" | "remis" | "niederlage";
+export type Randereignis = "zeitnot" | "sieg" | "remis" | "niederlage" | "zeitsieg";
 
 /** Ereignisse der Rätsel (Abschnitt 3). */
 export type Raetselereignis = "richtig" | "falsch" | "hinweis" | "serie" | "letzte";
@@ -77,6 +79,15 @@ function erstmals(verlauf: Partieverlauf, h: number, richtung: 1 | -1): boolean 
   return false;
 }
 
+/**
+ * Beginnt der Gegner mit Halbzug `h` auf Zeit zu spielen (Bully-Modus, spiel/flaggen.ts)? Nur der
+ * erste Flaggzug einer Folge zählt, damit er nicht nach jedem Zug dasselbe sagt.
+ */
+function beginntZuFlaggen(verlauf: Partieverlauf, h: number): boolean {
+  const merkmale = verlauf.merkmale ?? [];
+  return merkmale[h - 1] === "flaggt" && merkmale[h - 1 - 2] !== "flaggt";
+}
+
 /** Ist dies der erste Halbzug des Gegners in der Partie? */
 function ersterZugDesGegners(verlauf: Partieverlauf, h: number): boolean {
   return verlauf.vomHelden.findIndex((held) => !held) === h - 1;
@@ -106,6 +117,10 @@ export function trifftZu(ereignis: Partieereignis, verlauf: Partieverlauf, h: nu
       return heldZog && schach;
     case "rochade":
       return heldZog && rochiert(s.vor, s.nach, verlauf.held);
+    case "flaggt":
+      return !heldZog && beginntZuFlaggen(verlauf, h);
+    case "premove":
+      return heldZog && verlauf.merkmale?.[h - 1] === "premove";
     case "beginn":
       return ersterZugDesGegners(verlauf, h);
   }

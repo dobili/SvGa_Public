@@ -167,9 +167,11 @@ def test_querverweise_stimmen():
             if f"spruch.{kennung}.{n}" not in texte:
                 fehler.append(f"Spruch spruch.{kennung}.{n} fehlt in texte/de.json")
     # Tischgespräch (Abschnitt 4): Temperamente nur aus der Liste des Schemas.
+    # „grossspurig“ (Bullies, 10.12.2026): Texte schreibt S1; bis dahin ohne Textprüfung.
     temperamente = {"frech", "herzlich", "trocken", "ehrgeizig", "kuehl", "verschmitzt"}
+    noch_ohne_texte = {"grossspurig"}
     for profil in _lade("gegner.json")["gegner"]:
-        if profil.get("temperament", "frech") not in temperamente:
+        if profil.get("temperament", "frech") not in temperamente | noch_ohne_texte:
             fehler.append(f"{profil['kennung']}: unbekanntes Temperament")
     for temperament in temperamente:
         for ereignis in ("beginn", "hinten", "sieg", "remis", "niederlage", "richtig", "falsch"):

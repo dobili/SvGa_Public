@@ -191,7 +191,7 @@ Once, purely by accident, Céleste puts a knight on exactly the square where it 
 }
 // Befund 16 des Autors (10.12.2026): Sie sagt, sie geht skaten, und geht dann auch sichtbar hinaus
 // (Tagesablauf ab celesteNachPartieGesehen draußen auf der Bank an den Gleisen).
-She tucks the skateboard under her arm and is out the door. #sprecher:erzaehler #gehe:celeste>werkstattAusgang>rennt
+She tucks the skateboard under her arm and is out the door. #sprecher:erzaehler #gehe:celeste>werkstattAusgang
 // Nach dem Abschied (abschiedGesehen) endet die Szene mit Céleste; Ambroses Gespräch entfällt.
 {abschiedGesehen:
     Outside, the skateboard rattles over the cobblestones, growing fainter. #sprecher:erzaehler

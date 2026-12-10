@@ -4446,6 +4446,14 @@
           "gegner": "portDelacroix.lou"
         },
         {
+          "kennung": "portDelacroix.notzeltjunge",
+          "name": "figur.notzeltjunge.name",
+          "sprite": "figuren/zeitungsjunge.png",
+          "dialog": "port-delacroix-turnhalle.notzeltjunge",
+          "gegner": "portDelacroix.notzeltjunge",
+          "wenn": "bretterGesammelt >= 4 und nicht simultanGedankt"
+        },
+        {
           "kennung": "portDelacroix.batiste",
           "name": "figur.batiste.name",
           "sprite": "figuren/batiste.png",

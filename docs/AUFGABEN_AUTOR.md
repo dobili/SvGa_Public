@@ -1420,3 +1420,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Dasselbe galt für den Laden, das Dialogfenster und die Fenster des Hauptmenüs; sie rechnen
       jetzt ebenso.
       **Antwort:** „N3446 ok“ oder „N3446: Notiz“.
+- [ ] N3447. **Pfeil zu Erinnerungen (Schach-Abenteuer):** Wähle im Tagebuch „Erinnerung: London,
+      1851“ als Ziel (▼). Der Pfeil zeigt jetzt auf die große Uhr in der Bahnhofshalle von
+      Riverton, die in die Erinnerung führt. In der Erinnerung selbst zeigt er auf den Schachtisch
+      im Kaffeehaus. Allgemein gilt: Liegt das Ziel eines Schritts auf einer Karte, die man nicht zu
+      Fuß erreicht, zeigt der Pfeil auf den Einstieg der Quest.
+      **Antwort:** „N3447 ok“ oder „N3447: Notiz“.

@@ -10030,3 +10030,7 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   die Ränder eines iPhone nachstellen kann (abenteuer-knopffenster.spec.ts).
 - Vorführung: ◀ ▶ und „Weiter“ stehen in einer Knopfreihe, die zusammen unten klebt (Befund des
   Autors 10.12.2026, Goldmünzen-Partie: der klebende „Weiter“ allein deckte ◀ ▶ halb zu).
+- Pfeil bei unerreichbarem Schrittziel (Befund des Autors 10.12.2026, Erinnerung London): Die
+  Zielsuche versucht erst das Schrittziel, dann den Einstieg der Quest (Startauslöser oder Figur
+  des Startknotens, zielsuche.ts verfolgteZiele). Dauertest zielsuche.alle.test.ts: Jeder Schritt
+  jeder Quest und jeder Umweg ergibt ein Ziel auf einer erreichbaren Karte mit dem Objekt darauf.

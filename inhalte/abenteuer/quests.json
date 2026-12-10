@@ -2920,7 +2920,16 @@
           "ziel": {
             "karte": "pinewoodCamp.aussen",
             "objekt": "lagerfeuer"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht brueckeKanuGesehen",
+              "ziel": {
+                "karte": "pinewoodCamp.aussen",
+                "objekt": "kanus"
+              }
+            }
+          ]
         }
       ]
     },

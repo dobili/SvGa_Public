@@ -195,6 +195,11 @@ Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei
 -> END
 
 === kanu_fahrt ===
+{not brueckeKanuGebeten:
+    ~ brueckeKanuGebeten = true
+    Dex kommt mit einem Paddel über der Schulter. #sprecher:erzaehler #gehe:dex>held
+    Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. #sprecher:dex #stimmung:froh
+}
 ~ brueckeKanuGesehen = true
 Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #uhr:14 #gehe:dex>held;mae>held
 Unter dem Kanu ziehen Fische vorbei. Ihr zählt sie und kommt jedes Mal auf eine andere Zahl. #sprecher:erzaehler
@@ -466,7 +471,8 @@ Der Steg ragt in den See. Das Wasser ist so klar, dass man die Fische zählen k�
 -> END
 
 === kanus ===
-{brueckeKanuGebeten and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
+// Pfeilziel (10.12.2026): Die Kanus nehmen {held} auch ohne Bitte am Feuerplatz mit; Dex lädt dann hier ein.
+{ankunftCampGesehen and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
 Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbrett gemalt. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)

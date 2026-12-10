@@ -934,6 +934,10 @@
     "herkunft": "nicht messbar",
     "grund": "Kassenhäuschen mit Schalter, die schmale Tür ist der Personaleingang ohne Innenraum (wie ein Kiosk mit Theke), im Bild geprüft 27.11.2026"
   },
+  "spiel/eigene/faehrkasse_b4.png": {
+    "herkunft": "nicht messbar",
+    "grund": "Kassenhäuschen mit Schalter wie faehrkasse.png, neu gezeichnet (Befund des Autors 10.12.2026); die schmale Tür ist der Personaleingang ohne Innenraum, im Bild geprüft 10.12.2026"
+  },
   "spiel/eigene/fahrradstaender_glas.png": {
     "herkunft": "nicht messbar",
     "grund": "keine Tür im Bild (offener Unterstand mit Glasdach), im Bild geprüft 27.11.2026"

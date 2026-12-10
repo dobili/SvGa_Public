@@ -2124,7 +2124,7 @@
   "sb5BrunnenWasser": [0, 10, 64, 80],
   "sb5Datenwand": [1, 23, 31, 46],
   "sb5DatenwandB": [1, 23, 31, 46],
-  "sb5Empfang": [0, 7, 96, 56],
+  "sb5Empfang": [0, 7, 63, 56],
   "sb5Faehrterminal": [0, 8, 96, 128],
   "sb5Fass": [1, 1, 14, 16],
   "sb5FassB": [1, 0, 15, 16],

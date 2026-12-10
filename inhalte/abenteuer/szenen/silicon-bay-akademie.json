@@ -42,7 +42,8 @@
     {
       "moebel": "rv8Doppeltuer",
       "feld": [12, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, 3]
     },
     {
       "moebel": "sb8Grossbildschirm",

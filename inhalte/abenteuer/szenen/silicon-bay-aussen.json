@@ -1280,10 +1280,10 @@
     {
       "name": "lieferroboter",
       "typ": "tier",
-      "feld": [44, 32],
+      "feld": [44, 31],
       "eigenschaften": {
-        "von": "10,32",
-        "bis": "66,32",
+        "von": "10,31",
+        "bis": "66,31",
         "verhalten": "ausweichen"
       }
     },

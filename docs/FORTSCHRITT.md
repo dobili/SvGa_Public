@@ -1,3 +1,12 @@
+Stand: 10.12.2026 mittags (Haupt-Chat): **0.3.183** auf beta. Alle schluss-Zweige zusammengeführt
+(S1 c904eb2d0, S2 823b9859e, S3 00b9f08c1 mit breiterem Bahnsteig Ironwood, S4 5dc53bc2d, S5
+radmessung neben S4s radprobe), OBERGRENZE auftragsherkunft 0, Silicon Bay heller (Wunsch des
+Autors), Pipeline-CI mit Pillow und NumPy. Volle Prüfung grün (App 5286, pytest).
+**Nächster Schritt:** 0.3.184 mit bullies, doppelstrukturen, kartenlegenden (App-Chat, Konflikt
+useVorauszug.ts: Fassung aus bullies nehmen, Probe abenteuer-vorauszug), S4 cd388f676
+(Kampfmusik, Überblendung), S1 Lockport/Imogen, S2 Bully-Orte; CI-e2e Dachboden, ohne IndexedDB,
+Diner-Abend klären.
+
 Stand: 10.12.2026 morgens (Haupt-Chat): **0.3.182** auf beta. Alle schluss-Zweige und der
 Kartenfächer-Nebenchat zusammengeführt (Zeitbrücken S1/S4, Wandobjekte und Randkacheln S3,
 Schulstuhl, Spüle, Stuhlblick S2, Schrittschutz und „Was droht?“ S4, Auftragsherkunft S5, Felder,

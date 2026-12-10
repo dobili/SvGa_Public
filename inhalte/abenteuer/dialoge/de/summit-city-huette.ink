@@ -595,7 +595,9 @@ Das hält nicht. Das kann gar nicht halten. #sprecher:ward #stimmung:nachdenklic
 * [„Gute Nacht.“]
 - Sie hört dich nicht mehr. Sie stellt die Figuren auf, ohne hinzusehen. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 14): das Feuer brennt im Bild weiter; kalter Tee ohne Tassen im Bild.
-Am Morgen sitzt sie noch genauso da. Das Feuer hat sie die ganze Nacht nicht ausgehen lassen. #sprecher:erzaehler #uhr:morgen
+// Befund 9 des Autors (10.12.2026): Die Nacht vergeht sichtbar (Szenenbild), bevor der Morgen kommt.
+Die Nacht über knackt das Feuer im Kamin. Ward schiebt die Figuren hin und zurück, du schläfst darüber ein. #sprecher:erzaehler #szenenbild:brueckeWardKamin #licht:nacht #uhr:nacht
+Am Morgen sitzt sie noch genauso da. Das Feuer hat sie die ganze Nacht nicht ausgehen lassen. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 Ihren Tee hat sie nicht angerührt, er ist längst kalt. #sprecher:erzaehler
 Es hält. Mit einem stillen Königszug – dieser alte Seilbahnschaffner. #sprecher:ward #stimmung:lacht
 ~ setzeZustand("summitCity.ward", 1.4, "zustand.studieNacht")

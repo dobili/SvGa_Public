@@ -126,15 +126,16 @@ Bevor du gegen mich spielst, fragen dich Theo und Nova ab. So ist es hier üblic
 === lin_schweigen ===
 ~ schweigenErklaert = true
 Du hast die Reihe bestanden. Heute Abend spielen wir. #sprecher:lin #stimmung:laechelt
-{dashKarteGegeben: -> lin_schweigen_hm}
 // Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+// Befund 9 des Autors (10.12.2026): Auch der Zweig mit Dashs Karte springt sonst ohne Bild in den Abend.
 Rosie winkt dich zu ihrem Food-Truck: Die Markise klemmt, und um zwölf kommt der Ansturm. Du trägst Kisten, bis sie offen ist. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAufbau #uhr:11
 Mittags steht der halbe Campus in der Schlange, Laptops unter dem Arm. Rosie reicht Tüten heraus, du kassierst. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAndrang #uhr:13
+{dashKarteGegeben: -> lin_schweigen_hm}
 Am Abend ist die Akademie fast leer. Dr. Lin wartet an ihrem Schreibtisch. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 -> lin_clubkampf
 === lin_schweigen_hm ===
-Am Abend probierst du etwas vor dem Spiegel. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend
+Am Abend ist die Akademie fast leer. In der dunklen Fensterscheibe probierst du etwas aus. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 Nein. #sprecher:ambrose #stimmung:streng
 * [„Bei Dash hat es …“]
 // Lektorat 19.11.2026: Die Zeit-Hinweise laufen auch im Clubkampf; Ambrose flüstert nur über die Uhr.

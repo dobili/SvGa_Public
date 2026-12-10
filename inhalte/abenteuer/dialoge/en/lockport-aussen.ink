@@ -183,7 +183,7 @@ A brass bell hangs from a post on the bank. Imogen rings it for every barge that
     The Ashford Belle lies moored under her tarp. Without cargo she's going nowhere. #sprecher:erzaehler
     -> END
 }
-Ruben stands at the gangway. #sprecher:erzaehler
+Ruben calls over from the quay. #sprecher:erzaehler
 -> lastkahn_fahrt
 
 === lastkahn_fahrt ===

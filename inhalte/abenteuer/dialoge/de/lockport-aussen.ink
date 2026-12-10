@@ -183,7 +183,7 @@ An einem Pfosten am Ufer hängt eine Messingglocke. Imogen läutet sie für jede
     Die Ashford Belle liegt vertäut unter ihrer Plane. Ohne Fracht fährt sie nirgendwohin. #sprecher:erzaehler
     -> END
 }
-Ruben steht an der Gangway. #sprecher:erzaehler
+Vom Kai ruft Ruben herüber. #sprecher:erzaehler
 -> lastkahn_fahrt
 
 === lastkahn_fahrt ===

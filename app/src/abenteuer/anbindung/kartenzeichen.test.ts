@@ -56,6 +56,18 @@ describe("Zeichenerklärung der Kartenlehre", () => {
     expect(seite?.zeichen.kennungen.find((k) => k.kennung === "W6")?.text).toBe("Gabelgeometrie");
   });
 
+  it("jede Werkzeugseite mit Brett zeigt Markierungen des Werkzeugs (kein leeres Brett)", () => {
+    // Wunsch des Spiel-Chats (10.12.2026): Ein leeres Brett erklärt nichts. Der Endspielkompass
+    // zeigt deshalb Abb. 11.56, in der der König einen Weg nach vorn hat.
+    const leer = alleSeiten()
+      .filter(
+        ({ seite }) => seite.brett && seite.zeichenquelle && "werkzeug" in seite.zeichenquelle,
+      )
+      .filter(({ seite }) => seite.brett?.markierungen.length === 0)
+      .map(({ ort }) => ort);
+    expect(leer).toEqual([]);
+  });
+
   it("Lehren ohne Werkzeug tragen nur Stichwörter, die ihre Bretter brauchen", () => {
     const ueberzaehlig = LEHREN.filter((l) => !l.werkzeug && l.zeichen).flatMap((lehre) => {
       const amBrett = lehrseiten(lehre, BEISPIELE).flatMap((s) =>

@@ -1861,10 +1861,10 @@
     {
       "name": "moewen",
       "typ": "tier",
-      "feld": [80, 5],
+      "feld": [79, 6],
       "eigenschaften": {
         "von": "70,3",
-        "bis": "100,7",
+        "bis": "100,14",
         "verhalten": "fliegen"
       }
     },

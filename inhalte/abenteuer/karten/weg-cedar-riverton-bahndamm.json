@@ -15959,6 +15959,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.rentnerin"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "Marian Shaw sitzt vor dem Stellwerk auf der Bank, die rechte Hand im Verband, und wartet auf den Güterzug"

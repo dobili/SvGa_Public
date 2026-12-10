@@ -9,6 +9,8 @@ ein und endet, und der Asphalt wird über einige Meter heller und rissiger, bis 
 Was gezeichnet wird (zuletzt in ``strasse.markiere``, nach Säumen und Linien):
 - ``gehwegenden``: Das letzte Gehwegfeld vor dem Gras und das davor bekommen einen Viertelbogen;
   außerhalb wächst Gras (aus dem Grasfeld daneben), der Bordstein folgt dem Bogen bis zur Fahrbahn.
+  Nur an einem schmalen Gehwegstreifen (``_ortsrand``): Ein Platz aus Pflaster endet an einer
+  Grünfläche gerade (Befund des Autors 10.12.2026, Nr. 36).
 - ``ausblenden``: Die letzten zwei Asphaltfelder vor der Landstraße gehen mit unregelmäßigem
   Verlauf in deren Farbe über; die Markierung verblasst mit (deshalb nach den Linien gezeichnet).
 
@@ -28,6 +30,7 @@ BOGEN_FELDER = 2
 BORDSTEIN = (STEIN_DUNKEL, STEIN, STEIN_HELL)
 # Ausblenden: über so viele Felder, mit so viel Streuung (Anteil) im Verlauf.
 AUSBLEND_FELDER, STREUUNG = 2, 0.25
+
 VOLL = 255
 
 
@@ -68,9 +71,22 @@ def gehwegende(gezeichnet: dict, x: int, y: int) -> tuple[tuple[int, int], tuple
         if _art(gezeichnet, x - a[0], y - a[1]) not in GEHWEG:
             continue
         for s in ((a[1], a[0]), (-a[1], -a[0])):
-            if _art(gezeichnet, x + s[0], y + s[1]) in FAHRBAHN:
+            if _art(gezeichnet, x + s[0], y + s[1]) in FAHRBAHN and _ortsrand(gezeichnet, x, y, a, s):
                 return a, s
     return None
+
+
+def _ortsrand(gezeichnet: dict, x: int, y: int, a: tuple[int, int], s: tuple[int, int]) -> bool:
+    """Ist das ein Gehwegstreifen, der hier ausläuft? Auf der Seite fern der Fahrbahn liegt kein Gehweg.
+
+    Warum: Befund des Autors 10.12.2026, Nr. 36 (Raststätte, „häufig gesehen“): Ein breiter Platz aus
+    Pflaster, der an einer Rasenfläche mit Bordstein endet, bekam den Bogen des Ortsrands, und zwischen
+    Bogen und Bordstein blieb ein grüner Keil im Pflaster. Der Bogen gehört nur an den schmalen
+    Gehweg neben der Straße. Beispiel: Flussweg (113, 14), darüber Gras → Bogen; Raststätte (150, 16),
+    darüber Pflaster des Platzes → gerade Kante; Desert Springs (41, 22): schräg darüber geht der
+    Gehweg als Treppe weiter → kein Bogen."""
+    schraeg = _art(gezeichnet, x + a[0] + s[0], y + a[1] + s[1])  # Gehweg läuft schräg weiter (Treppe)
+    return _art(gezeichnet, x - s[0], y - s[1]) not in GEHWEG and schraeg not in GEHWEG
 
 
 def _bogen(px, ende: tuple[int, int], a: tuple[int, int], s: tuple[int, int]) -> None:

@@ -12,6 +12,8 @@ in der Randspalte liegt, keine weiche Stufe ist (Boden darüber und daneben eine
 Hinterkante höchstens ``WEICH_REIHEN`` Reihen höher liegt) und ``klippe.hochseite`` eine Seite nennt.
 - ``unterbrochen``: Zwei Streifen in derselben oder der Nachbarspalte, mit höchstens ``LUECKE``
   Reihen Abstand übereinander. Ein durchgezogener Streifen wäre richtig (Foto 13).
+- ``leiste``: Eine einzelne Spalte „#“, mindestens zwei Reihen hoch, mit Boden links, rechts und
+  darunter steht als dunkle Leiste mitten im Sand (das sichtbare Muster der Fotos 12 und 13).
 - ``vor_suedwand``: Der Streifen liegt direkt neben einem Feld einer Felswand von Süden (Rolle
   „kante“, „wand“ oder „fuss“ in ``klippenrolle``). Dort sieht man auf die Wand, nicht auf eine
   Seitenkante (Foto 12).
@@ -50,9 +52,6 @@ PIXELGLEICH = "unsichtbar: Streifen weggelassen, Bild pixelgleich (Probe 10.12.2
 # „szene:x,y:art“ → Grund.
 GEPRUEFT: dict[str, str] = {
     "weg-cedar-riverton-bahndamm:12,0:vor_suedwand": PIXELGLEICH,
-    "weg-delacroix-desert-canyonpfad:28,10:vor_suedwand": PIXELGLEICH,
-    "weg-delacroix-desert-canyonpfad:28,11:vor_suedwand": PIXELGLEICH,
-    "weg-delacroix-desert-canyonpfad:28,12:vor_suedwand": PIXELGLEICH,
     "weg-pinewood-ghost-canyonrand:142,19:vor_suedwand": PIXELGLEICH,
     "weg-pinewood-ghost-canyonrand:142,20:vor_suedwand": PIXELGLEICH,
     "weg-pinewood-ghost-canyonrand:142,21:vor_suedwand": PIXELGLEICH,
@@ -148,6 +147,33 @@ def vor_suedwand(zeilen: list[str], felder: dict[Feld, str], hoehe: int = HOEHE_
     return funde
 
 
+def leisten(zeilen: list[str]) -> list[Feld]:
+    """Frei stehende Felsleisten: eine Spalte „#“, mindestens ``MINDESTLAENGE`` Reihen hoch, mit
+    Boden links und rechts und unten Boden statt Wand (Fotos 12 und 13: dunkle Leiste mitten im
+    Sand). Ausgabe: oberstes Feld je Leiste. Beispiel: Canyonpfad bis 10.12.2026, Pfosten neben
+    der Treppe (28, 13) bis (28, 16).
+    """
+    funde = []
+    breite = len(zeilen[0]) if zeilen else 0
+    for x in range(1, breite - 1):
+        y = 0
+        while y < len(zeilen):
+            if zeilen[y][x] == WAND and zeilen[y][x - 1] != WAND and zeilen[y][x + 1] != WAND:
+                oben = y
+                while (
+                    y < len(zeilen)
+                    and zeilen[y][x] == WAND
+                    and WAND not in (zeilen[y][x - 1], zeilen[y][x + 1])
+                ):
+                    y += 1
+                frei_unten = y < len(zeilen) and zeilen[y][x] != WAND
+                if frei_unten and y - oben >= MINDESTLAENGE:
+                    funde.append((x, oben))
+            else:
+                y += 1
+    return funde
+
+
 def pruefe_szene(name: str, szene: dict) -> list[Befund]:
     """Befunde einer Außenkarte mit Felsen."""
     zeilen = szene.get("raster", [])
@@ -157,6 +183,15 @@ def pruefe_szene(name: str, szene: dict) -> list[Befund]:
     befunde = [
         Befund(name, f, "unterbrochen", "Seitenwand bricht ab und setzt versetzt wieder an (durchziehen)")
         for f in unterbrochen(felder)
+    ]
+    befunde += [
+        Befund(
+            name,
+            f,
+            "leiste",
+            "frei stehende Felsleiste mitten im Boden (entfernen oder an die Wand anschließen)",
+        )
+        for f in leisten(zeilen)
     ]
     befunde += [
         Befund(name, f, "vor_suedwand", "Seitenwand neben einer Felswand, die man von oben sieht")

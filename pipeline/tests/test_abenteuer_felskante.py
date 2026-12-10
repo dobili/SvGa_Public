@@ -7,7 +7,7 @@ Tests prüfen die Regeln an kleinen Rastern.
 
 import json
 
-from pipeline.abenteuer.felskante import GEPRUEFT, alle_befunde, befunde, streifen, unterbrochen
+from pipeline.abenteuer.felskante import GEPRUEFT, alle_befunde, befunde, leisten, streifen, unterbrochen
 from pipeline.abenteuer.kartenbau import INHALTE
 
 # Stand 10.12.2026 nachts: 0 offen (Diner behoben, 8 pixelgleiche Stellen in GEPRUEFT). Nur senken.
@@ -25,11 +25,17 @@ def test_gepruefte_gibt_es_noch():
 
 
 def test_streifen_wie_der_zeichner():
-    """Canyonpfad: Am Ostrand des Plateaus x 28 zeichnet klippenbild einen Seitenstreifen (Reihe 43)."""
+    """Canyonpfad: Am Ostrand des Plateaus (x 28) zeichnet klippenbild einen Seitenstreifen (Reihe 43)."""
     szene = json.loads(
         (INHALTE / "szenen" / "weg-delacroix-desert-canyonpfad.json").read_text(encoding="utf-8")
     )
-    assert {(28, 5), (28, 10)} <= set(streifen(szene["raster"], szene))
+    assert (28, 5) in streifen(szene["raster"], szene)
+
+
+def test_frei_stehende_leiste():
+    raster = [".....", "..#..", "..#..", "..#..", "....."]
+    assert leisten(raster) == [(2, 1)]
+    assert leisten([".....", "..#..", "....."]) == []
 
 
 def test_luecke_im_streifen_ist_unterbrochen():

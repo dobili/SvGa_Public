@@ -83,7 +83,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
     -> nacht_ambrose
 - fernpartieGespielt:
     The night is short and cool. You hardly sleep, and you don't mind. #sprecher:erzaehler
-    The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena”. {rivale} gets on with you. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
+    The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena”. {rivale} gets on. You follow it along the lake on your bikes. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
     {not seeErreichtGesehen:
         ~ seeErreichtGesehen = true
         Beyond the hills the colors come back. Then a lake lies before you, so big you can't see the far shore. #sprecher:erzaehler

@@ -84,7 +84,8 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
     -> nacht_ambrose
 - fernpartieGespielt:
     Die Nacht ist kurz und kühl. Du schläfst kaum, und es macht dir nichts. #sprecher:erzaehler
-    Am nächsten Morgen hält ein Bus am Ortsrand: „Große Seen, Capital Arena“. {rivale} steigt mit dir ein. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
+    // Spieltest 0.3.181 (S5 Akt 4, Nr. 12): {rivale} fehlte am See, Held, Juno und Mama kamen auf Rädern an; der Bus fährt voraus.
+    Am nächsten Morgen hält ein Bus am Ortsrand: „Große Seen, Capital Arena“. {rivale} steigt ein. Ihr fahrt mit den Rädern am See entlang hinterher. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
     {not seeErreichtGesehen:
         ~ seeErreichtGesehen = true
         Hinter den Hügeln kommen die Farben zurück. Dann liegt ein See vor euch, so groß, dass man das andere Ufer nicht sieht. #sprecher:erzaehler

@@ -13,7 +13,6 @@ const {
 } = require("./gesamtsimulation-regeln.cjs");
 
 const MUENZEN_STRASSENSIEG = 10;
-const MUENZEN_BULLYSIEG = 40;
 const MUENZEN_CLIQUE = 100;
 const MUENZEN_RUNDE = 10;
 const AUSGAENGE = ["abgebrochen", "niederlage", "remis", "sieg"];
@@ -54,10 +53,8 @@ function spielePartie(welt, st, b) {
  * Bully, gleich über welche Fassung der Begegnung (Vorgabe, 3 + 2); Sieg, Niederlagen und Clique.
  */
 function bullyErgebnis(welt, st, name, a) {
-  if (a === "sieg" && !st.vars["bully" + name + "Besiegt"]) {
-    verdiene(st, MUENZEN_BULLYSIEG, "strasse");
-    st.vars["bully" + name + "Besiegt"] = true;
-  }
+  // Die 40 Münzen je erstem Sieg gibt die Nebenquest bullies.clique (quests.json), nicht die Partie.
+  if (a === "sieg") st.vars["bully" + name + "Besiegt"] = true;
   if (a === "niederlage") {
     const n = "bully" + name + "Niederlagen";
     st.vars[n] = (st.vars[n] || 0) + 1;

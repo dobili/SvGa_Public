@@ -80,10 +80,10 @@ describe("Münzen für Straßensiege", () => {
     expect(strassensiegMuenzen(besiegt, "nia")).toBe(M.strassensieg);
   });
 
-  it("der erste Sieg gegen einen Bully bringt mehr, die Revanche auch nichts", async () => {
-    const { strassensiegMuenzen, MUENZEN: M } = await import("./muenzen");
+  it("ein Bully bringt als Partie keine Münzen (die gibt seine Nebenquest), die Revanche auch nicht", async () => {
+    const { strassensiegMuenzen } = await import("./muenzen");
     const sieg = [{ gegner: "zane", ergebnis: { ausgang: "sieg" } }];
-    expect(strassensiegMuenzen([], "zane", true)).toBe(M.bullysieg);
+    expect(strassensiegMuenzen([], "zane", true)).toBe(0);
     expect(strassensiegMuenzen(sieg, "zane", true)).toBe(0);
   });
 });

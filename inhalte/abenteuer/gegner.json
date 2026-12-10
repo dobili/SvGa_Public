@@ -4049,7 +4049,8 @@
           "praxis:Petrov's Defense: Stafford Gambit",
           "praxis:Englund Gambit"
         ],
-        "abweichung": 0
+        "abweichung": 0,
+        "system": true
       },
       "flaggen": true,
       "steckbrief": [
@@ -4081,7 +4082,8 @@
         "art": "fest",
         "eroeffnungen": ["praxis:King's Gambit", "praxis:Bird Opening"],
         "alsSchwarz": ["praxis:Dutch Defense"],
-        "abweichung": 10
+        "abweichung": 10,
+        "system": true
       },
       "flaggen": true,
       "steckbrief": [

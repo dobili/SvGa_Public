@@ -15,11 +15,6 @@ import { wendeWirkungenAn } from "./quests";
 export const MUENZEN = {
   /** Nur der erste Sieg gegen einen Straßengegner (Entscheidung des Autors, 8.12.2026). */
   strassensieg: 10,
-  /**
-   * Erster Sieg gegen einen Bully (Gegner mit Bully-Modus, Bullies 10.12.2026, Entscheidung 4 in
-   * docs/spiel/auftraege/bullies_auftraege_10-12.md): mehr, weil Blitz und Bullet unter Druck schwer sind.
-   */
-  bullysieg: 40,
   rundeBestanden: 10,
   ersteNadel: 50,
 } as const;
@@ -107,7 +102,8 @@ export function bezahle(stand: Abenteuerstand, preis: number): Abenteuerstand {
  * die Revanche zählt weiter für die Spielstärke, das sagt die Ergebniskarte
  * (regeln/wertungshinweis.ts). Die Wirtschaft reicht trotzdem für alle Käufe (Gesamtsimulation
  * 8.12.2026, ENTSCHEIDUNGEN).
- * Beispiel: Jo noch nie besiegt → 10; Jo gestern besiegt → 0; Zane (Bully) zum ersten Mal → 40.
+ * Beispiel: Jo noch nie besiegt → 10; Jo gestern besiegt → 0; Zane (Bully) → 0, seine 40 Münzen
+ * gibt die Nebenquest bullies.clique (quests.json, S1 10.12.2026), damit sie nicht doppelt kommen.
  */
 export function strassensiegMuenzen(
   protokoll: readonly {
@@ -119,5 +115,5 @@ export function strassensiegMuenzen(
 ): number {
   const schon = protokoll.some((e) => e.gegner === gegner && e.ergebnis.ausgang === "sieg");
   if (schon) return 0;
-  return bully ? MUENZEN.bullysieg : MUENZEN.strassensieg;
+  return bully ? 0 : MUENZEN.strassensieg;
 }

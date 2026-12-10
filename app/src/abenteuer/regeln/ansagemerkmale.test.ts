@@ -3,7 +3,7 @@
  * Abtausch, Damentausch, Damenverlust, früher Königszug, Gabel, Länge der gespielten Linie.
  */
 import { describe, expect, it } from "vitest";
-import { linienlaengeIn, partiemerkmale } from "./ansagemerkmale";
+import { linienlaengeIn, partiemerkmale, systemtreu } from "./ansagemerkmale";
 
 const GRUND = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
@@ -72,5 +72,18 @@ describe("linienlaengeIn", () => {
   it("zählt den gemeinsamen Anfang", () => {
     expect(linienlaengeIn(["d4", "d5", "c4"], ["d4", "d5", "c4", "e6"])).toBe(3);
     expect(linienlaengeIn(["d4", "b6"], ["d4", "d5", "c4"])).toBe(1);
+  });
+});
+
+describe("Systemtreue (Bullies, 10.12.2026)", () => {
+  it("zählt nur die eigenen Züge, gleich was der Leser zieht", () => {
+    expect(systemtreu(["e4", "c5", "f4"], ["e4", "e5", "f4"], true)).toBe(true);
+    expect(systemtreu(["e4", "c5", "Nf3"], ["e4", "e5", "f4"], true)).toBe(false);
+  });
+
+  it("prüft mit Schwarz die Antworten und genügt mit einem Zug, wenn die Linie nur einen hat", () => {
+    expect(systemtreu(["e4", "f5"], ["d4", "f5"], false)).toBe(true);
+    expect(systemtreu(["e3", "a6"], ["f4"], true)).toBe(false);
+    expect(systemtreu(["f4", "a6"], ["f4"], true)).toBe(true);
   });
 });

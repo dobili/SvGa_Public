@@ -41,6 +41,7 @@ import { spieler, type Spieler } from "../engine/messung/messspieler.testhilfe";
 import { nodeEngine } from "../engine/nodeEngine.testhilfe";
 import { wertungDerPersoenlichkeit } from "../engine/persoenlichkeitswertung";
 import { BUCHTIEFE, linienzug, praxisbuchAus, praxislinie, systemzug } from "../engine/praxisbuch";
+import { eroeffnungsbaenderAus, praxisbuchMitBaendern } from "../spiel/eroeffnungsbaender";
 import { naechsteStufe, stufe, type Stufennummer } from "../engine/stufen";
 import { BUCHTREUE, type Gegnerprofil as Zugprofil } from "../engine/zugwahl";
 import { wahltempo } from "../engine/wahlmodell";
@@ -62,6 +63,7 @@ import {
   MERKMAL_HALBZUEGE,
   DAME_FRUEH_BIS,
   partiemerkmale,
+  systemtreu,
   type Partiemerkmale,
 } from "./regeln/ansagemerkmale";
 
@@ -94,6 +96,8 @@ interface Ansagepartie {
   readonly eroeffnung: string | null;
   /** Die Begegnung gibt die Eröffnung als Startstellung vor (Mama: d4 d5 c4). */
   readonly vorgegeben: boolean;
+  /** Systemeröffnung (gegner.json `system`): gezählt werden nur die eigenen Züge der Linie. */
+  readonly system: boolean;
   readonly zuege: readonly string[];
   readonly merkmale: Partiemerkmale;
 }
@@ -103,9 +107,14 @@ const lesestaerke = Number(process.env.ANSAGE_E ?? 800);
 const partienZahl = Number(process.env.ANSAGE_PARTIEN ?? STANDARD_PARTIEN);
 const ordner = process.env.ANSAGE_ZIEL ?? join(WURZEL, "buch", "arbeit", "ansagen");
 const ANSAGEN = lies<{ ansagen: Ansage[] }>("inhalte/abenteuer/ansagen.json").ansagen;
-const PRAXISBUCH = praxisbuchAus(
-  JSON.parse(readFileSync(join(process.cwd(), "public", "daten", "praxisbuch.json"), "utf8")),
-);
+/** Das Praxisbuch wie in der App: mit den Eröffnungen nach Spielstärke (Bird, Halloween …). */
+const PRAXISBUCH = (() => {
+  const daten = (datei: string): unknown =>
+    JSON.parse(readFileSync(join(process.cwd(), "public", "daten", datei), "utf8"));
+  const buch = praxisbuchAus(daten("praxisbuch.json"));
+  const baender = eroeffnungsbaenderAus(daten("eroeffnungsbaender.json"));
+  return buch && baender ? praxisbuchMitBaendern(buch, baender) : buch;
+})();
 
 /** Die Begegnung, in der der Gegner spielt: gleiche Kennung zuerst, sonst die erste mit ihm. */
 function begegnungZu(gegner: string): string {
@@ -216,7 +225,17 @@ async function spieleAnfang(
   const linie = linieDer(e.eroeffnung);
   const merkmale = partiemerkmale(e.startFen, zuege, gegnerFarbe, linie);
   const vorgegeben = e.startFen !== GRUNDSTELLUNG;
-  return { saat, leser: name, gegnerFarbe, eroeffnung: e.eroeffnung, vorgegeben, zuege, merkmale };
+  const system = e.eroeffnungSystem === true;
+  return {
+    saat,
+    leser: name,
+    gegnerFarbe,
+    eroeffnung: e.eroeffnung,
+    vorgegeben,
+    system,
+    zuege,
+    merkmale,
+  };
 }
 
 /** Der gemessene Wert eines Merkmals über alle Partien (Anteil oder Mittel je Partie). */
@@ -246,7 +265,10 @@ export function wertVon(merkmal: Merkmalname, partien: readonly Ansagepartie[]):
       return anteil(
         (m, p) =>
           p.vorgegeben ||
-          (linieDer(p.eroeffnung).length > 0 && m.linienlaenge === linieDer(p.eroeffnung).length),
+          (p.system
+            ? systemtreu(p.zuege, linieDer(p.eroeffnung), p.gegnerFarbe === "white")
+            : linieDer(p.eroeffnung).length > 0 &&
+              m.linienlaenge === linieDer(p.eroeffnung).length),
       );
   }
 }

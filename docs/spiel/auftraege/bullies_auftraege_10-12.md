@@ -47,9 +47,13 @@ S4); Fragen an den Hauptchat (session_016FuzDrkBYXaBu8bDMDppH2).
 - Dialogvariablen: `bullyZaneGetroffen` setzt Ink. `bullyZaneBesiegt` (true nach dem ersten Sieg),
   `bullyZaneNiederlagen` (Zahl) und `bullyCliqueBesiegt` (alle drei besiegt) rechnet die App beim
   Öffnen jedes Dialogs aus dem Partieprotokoll (regeln/bullies.ts); Ink deklariert sie nur als VAR
-  (false, 0) und setzt sie nie selbst. Entsprechend Rae und Kip.
-- Belohnung: Der erste Sieg je Bully bringt 40 Münzen (die App schreibt sie gut, Revanchen
-  nichts). „Kühler Kopf“ für die Clique gibt Ink: `{bullyCliqueBesiegt and not hatKarteKuehlerKopf:
+  (false, 0). Setzt Ink sie trotzdem (etwa bullyCliqueBesiegt beim dritten Sieg, damit der
+  Questschritt im selben Dialog zählt), muss der Wert derselbe sein; beim nächsten Dialog gilt der
+  Wert der App. Entsprechend Rae und Kip.
+- Zeitvorgabe und 3 + 2 sind eigene Begegnungen, keine Variablen: `~ beginnePartie("bully.zaneVorgabe")`
+  oder `~ beginnePartie("bully.zaneLangsam")`.
+- Belohnung: Der erste Sieg je Bully bringt 40 Münzen, als Wirkung im Schritt der Nebenquest
+  `bullies.clique` (quests.json, S1, 10.12.2026); die Partie selbst bringt keine. „Kühler Kopf“ für die Clique gibt Ink: `{bullyCliqueBesiegt and not hatKarteKuehlerKopf:
 ~ gibKarte("kuehlerKopf")}`. Hat der Held die Karte schon, schreibt die App beim abschließenden
   Sieg 100 Münzen gut (regeln/bullies.ts); Ink sagt dazu nur etwas.
 - Partie starten aus Ink wie üblich: `~ beginnePartie("bully.zane")`.

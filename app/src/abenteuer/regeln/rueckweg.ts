@@ -287,8 +287,8 @@ export function standNachRunde(
  * Münzen für eine beendete Partie (G1): der erste Sieg gegen einen Straßengegner
  * (strassensiegMuenzen; Revanchen keine, 8.12.2026), der erste Sieg gegen einen Bot der App und
  * die erste Nadel eines Clubs. Beispiel: erster Sieg gegen Dash → Münzen des Straßensiegs; gegen
- * einen Bully (Gegner mit Bully-Modus) die höheren Münzen des Bullysiegs, beim Abschluss der
- * Blitz-Clique mit „Kühler Kopf“ im Besitz dazu CLIQUE_MUENZEN (regeln/bullies.ts).
+ * einen Bully (Gegner mit Bully-Modus) keine (die gibt seine Nebenquest), beim Abschluss der
+ * Blitz-Clique mit „Kühler Kopf“ im Besitz aber CLIQUE_MUENZEN (regeln/bullies.ts).
  */
 function verdienteMuenzen(
   stand: Abenteuerstand,

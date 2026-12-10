@@ -1,3 +1,14 @@
+Stand: 10.12.2026 nachts (Haupt-Chat): **0.3.187** auf beta. Gemini-Teile in fein 1,5 (Entscheidung
+des Autors): App zeichnet jede `fein` mit gerundetem Zuschnitt (S4 feinbild.ts), Winterfärbung in
+Spielpixeln (S4), rund 160 Katalogeinträge aus den Rohbildern umgerechnet (S3: Fähre, Hafen,
+Geisterstadtfassaden, Kreolhäuser mit Flutstrich, Natur mit Farbangleich, Schilder in doppelter
+Schrift), Mappe der Neubestell-Kandidaten wartet auf den Autor. Befunde 10.12.: Übergänge
+erkennbar (Fähre über Kapitän und Reling, Gangway, Wege bis zum Rand; Pfeilgraph kennt die
+Überfahrt), Glasbrücke, Vorstellungen nur einmal, Pelikane fliehen, Dialogfenster ohne seitliches
+Scrollen, Antiquariat-Vitrine, Hutschachtel, alter Mann an der Tür, Céleste geht hinaus (S2/S3/S4),
+Kartenerklärung (App-Chat). Offen für 0.3.188: Canyon (S1), Zettel am Bauzaun (Szene tauschen),
+Simultan in der Turnhalle (S2).
+
 Stand: 10.12.2026 abends (Haupt-Chat): **0.3.186** auf beta. Fähre Gulf Star zweiter Schritt (S2
 0a106841b): feste Deckbänke, Rettungsinseln, Pilzlüfter, Westenkiste, Klampen, Rauchverbot, Decktisch
 aus S3s Gemini-Teilen. Davor 0.3.185: Zeitwertung nach spiel/ (Startpfad der Buch-Fassung ohne

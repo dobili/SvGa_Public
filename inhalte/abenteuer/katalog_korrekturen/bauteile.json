@@ -23508,27 +23508,37 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 50, 26],
-        "hinweis": "Walmdach, Draufsicht"
+        "rahmen": [0, 0, 48, 26],
+        "hinweis": "Walmdach mit Schornstein, Draufsicht"
       },
       {
         "typ": "fenster",
-        "rahmen": [2, 22, 48, 38],
-        "hinweis": "Fensterband des Stellwerks oben"
+        "rahmen": [3, 26, 40, 44],
+        "hinweis": "Fensterband der Kanzel"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [40, 26, 46, 40],
+        "hinweis": "Tür der Kanzel zum Podest"
+      },
+      {
+        "typ": "absatz",
+        "rahmen": [40, 40, 46, 46],
+        "hinweis": "Podest vor der Tür, oberes Ende der Treppe"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 36, 48, 63],
-        "hinweis": "Ziegelwand"
+        "rahmen": [3, 44, 40, 63],
+        "hinweis": "Ziegelwand mit zwei Fenstern"
       },
       {
         "typ": "treppe",
-        "rahmen": [46, 28, 64, 63],
+        "rahmen": [46, 40, 64, 63],
         "richtung": "rechts",
-        "hinweis": "Außentreppe, führt nach rechts hinunter (zum Obergeschoss, Geländer)"
+        "hinweis": "Außentreppe mit Geländer vom Podest nach rechts hinunter"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 10.12.2026 (neues Bild stellwerk_ziegel_neu.png)"
   },
   "wc5Gartenhaus": {
     "bauteile": [

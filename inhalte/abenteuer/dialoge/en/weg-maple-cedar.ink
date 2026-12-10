@@ -348,6 +348,7 @@ A sheet of paper is stuck in the ditch next to the farm, damp with dew. #spreche
 // Runde 11: Kein Buchverweis (Entscheidung vom 10.11.2026, Befund in 22_Dialogpruefung.md); ein
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
 A loose page with a drawn position. Someone has written “White to move” underneath in pencil. #sprecher:erzaehler
+In the margin, smaller: “Finder, please bring to the lakeshore.” #sprecher:erzaehler
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")

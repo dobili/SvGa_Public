@@ -21,6 +21,12 @@ GLASBRUECKE = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    "handelt:mutter:maple-falls-dachboden.nach_erster_partie@mapleFalls.dachboden": (
+        "Mama ruft von unten (Auftragsherkunft, S5, 9.12.2026); sie ist im Wohnzimmer, nicht hier"
+    ),
+    "handelt:mutter:maple-falls-dachboden.nach_erster_partie@mapleFalls.zimmer": (
+        "Mama ruft von unten (Auftragsherkunft, S5, 9.12.2026); sie ist im Wohnzimmer, nicht hier"
+    ),
     "ort:Bibliothek:ironwood-aussen.studientage_einladung@ironwood.aussen": (
         "Juno spricht von der Bibliothek in Cedar Creek, zu der sie einlädt (Zeitbrücke B1); die "
         "Studientage selbst erzählt die Bildfolge"
@@ -36,9 +42,6 @@ GEPRUEFT: dict[str, str] = {
         "tessa_b spielt nur bei Tessa am Flussweg (tessaFluss); siehe Landstraße"
     ),
     # Akt 2
-    "ort:Wohnwagen:riverton-pavillon.slick_alltag@riverton.pavillon": (
-        HINWEIS + ": Slick lädt in seinen Wohnwagen ein; dort steht er dann (riverton.slickWohnwagen)"
-    ),
     "genannt:slick:riverton-aussen.wohnwagen_zu@riverton.aussen": (
         "Der Satz sagt, dass Slick nicht hier ist, sondern im Pavillon"
     ),

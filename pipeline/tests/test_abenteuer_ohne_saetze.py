@@ -32,6 +32,8 @@ NOTIZFELDER = {
     "zustand_der_karte",
     "wenn",
     "fest_wenn",
+    # Bedingung der Blickpunkte (ambrose_blickpunkte.json, regeln/blickpunkte.ts).
+    "wann",
     # Begründungen für Kollision im Karteneditor (Regel 10.69, kollisionspinsel.py): Notiz für Menschen.
     "begehbar_grund",
     "freigeben_grund",

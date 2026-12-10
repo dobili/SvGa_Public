@@ -229,7 +229,7 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 // einer verlorenen Revanche spielte er den Montag noch einmal).
 {rivertonMontagGesehen:
     Slick nods at you. The stone slab with the hollow is already in his courier bag. #sprecher:erzaehler
-    The trailer's open. Come in if you like. #sprecher:slick #stimmung:laechelt
+    My trailer's down by the river. The door's open, come in if you like. #sprecher:slick #stimmung:laechelt
     -> slick_alltag_wahl
 }
 -> slick_alltag_wahl

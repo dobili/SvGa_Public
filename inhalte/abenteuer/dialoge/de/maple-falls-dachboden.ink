@@ -367,6 +367,7 @@ Er sagt es leichthin. Aber er sieht dich nicht an dabei. #sprecher:erzaehler
 Nimm das Brett mit, Kind. Wo es ist, bin ich. #sprecher:ambrose #stimmung:nachdenklich
 Weiter komme ich nicht. #sprecher:ambrose #stimmung:nachdenklich #pause
 Ich habe es versucht. #sprecher:ambrose #stimmung:still
+Von unten ruft Mama: „{held}? Die Pizza ist warm! Bring dein Brett mit.“ #sprecher:erzaehler
 -> END
 
 === ambrose_rat ===

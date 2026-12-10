@@ -295,8 +295,10 @@ Ich sage das nicht, um anzugeben. #sprecher:mutter #stimmung:erzaehlt
 Im Finale stand ich auf Gewinn. Joe stand hinten an der Wand und hat sich nicht getraut zu atmen. #sprecher:mutter #stimmung:nachdenklich
 Zug dreiunddreißig. Ich sehe nur meinen Angriff. #sprecher:mutter #stimmung:nachdenklich
 Ich ziehe den Turm vor, hinter meine Dame, auf dieselbe Schräge. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess
-Und ganz hinten, am anderen Ende des Brettes, steht sein Läufer und sieht die Schräge entlang. Seit zwanzig Zügen. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess.1
-Die Dame muss weg, und der Turm dahinter fällt. Ein Spieß. #sprecher:mutter #stimmung:bitter #brett:mamaspiess.2
+// Befund des Autors 9 (9.12.2026): Das Diagramm ist jetzt Mamas Partie (Zug 33, mamaspiess): Der Läufer
+// steht seit Langem hinter seinem Springer; der Springer springt weg, und die Schräge ist offen.
+Und ganz hinten, am anderen Ende des Brettes, steht sein Läufer, hinter seinem eigenen Springer. Seit zwanzig Zügen. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess.1
+Der Springer springt weg, und der Läufer sieht die Schräge entlang. Die Dame muss weg, und der Turm dahinter fällt. Ein Spieß. #sprecher:mutter #stimmung:bitter #brett:mamaspiess.2
 Das Einfachste, was es gibt. #sprecher:mutter #stimmung:bitter
 Ich hab den Läufer nicht gesehen. Fünfundzwanzig Jahre, und ich sehe ihn jede Nacht. #sprecher:mutter #stimmung:bitter #musik:mama #pause:2
 „Wenn ich angreife, sehe ich nichts anderes. Aufpassen!!“ Sie hat es mit dreizehn ins blaue Heft geschrieben. #sprecher:erzaehler
@@ -533,8 +535,10 @@ Nicht Ironwood. #sprecher:mutter #stimmung:verschlossen
 * [„Warum?“]
 - Sie legt den Zettel hin, mit der Schrift nach unten. #sprecher:erzaehler
 Du fährst nach Riverton, du läufst durch Wälder, ich sage zu allem Ja. Dieses eine Mal sage ich Nein. #sprecher:mutter #stimmung:bitter
-Frag nicht. Bitte, nicht heute. #sprecher:mutter #stimmung:verschlossen
-Dann ist sie an der Tür, und die Tür ist zu. Der Wagen springt an und rollt die Einfahrt hinunter – Nachtschicht. #sprecher:erzaehler #klang:wagen #gehe:mutter>haustuer
+// Spieltest 0.3.181 (S5, Bericht Akt 2 Nr. 15): Mama stand noch in der Tür, als der Wagen schon fuhr;
+// jetzt geht sie mit ihrem letzten Satz, die nächste Zeile wartet, bis sie hinaus ist.
+Frag nicht. Bitte, nicht heute. #sprecher:mutter #stimmung:verschlossen #gehe:mutter>haustuer
+Dann ist sie an der Tür, und die Tür ist zu. Der Wagen springt an und rollt die Einfahrt hinunter – Nachtschicht. #sprecher:erzaehler #klang:wagen
 Deine Mutter hat Angst. Vor einer Stadt, das ist selten. #sprecher:ambrose #stimmung:nachdenklich #musik:mapleFalls.klavier
 Vor Menschen hat man Angst, vor Schulden, vor dem Zahnarzt. Aber vor einer Stadt. #sprecher:ambrose #stimmung:nachdenklich
 // Lektorat 27.11.2026: Mama sagt „Nicht Ironwood.“, nicht „nicht zum Turnier“. Die Unterscheidung

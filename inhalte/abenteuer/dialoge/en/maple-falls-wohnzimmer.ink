@@ -289,8 +289,8 @@ I'm not saying that to show off. #sprecher:mutter #stimmung:erzaehlt
 In the final I was winning. Joe stood at the back by the wall and didn't dare breathe. #sprecher:mutter #stimmung:nachdenklich
 Move thirty-three. All I see is my attack. #sprecher:mutter #stimmung:nachdenklich
 I push my rook forward, behind my queen, onto the same diagonal. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess
-And way back, at the other end of the board, his bishop is looking down that diagonal. Has been for twenty moves. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess.1
-The queen has to move, and the rook behind her falls. A skewer. #sprecher:mutter #stimmung:bitter #brett:mamaspiess.2
+And way back, at the other end of the board, stands his bishop, behind his own knight. Has been for twenty moves. #sprecher:mutter #stimmung:nachdenklich #brett:mamaspiess.1
+The knight jumps away, and the bishop looks down the diagonal. The queen has to move, and the rook behind her falls. A skewer. #sprecher:mutter #stimmung:bitter #brett:mamaspiess.2
 The simplest thing there is. #sprecher:mutter #stimmung:bitter
 I didn't see the bishop. Twenty-five years, and I see it every night. #sprecher:mutter #stimmung:bitter #musik:mama #pause:2
 “When I attack, I don't see anything else. Watch out!!” She wrote it in the blue notebook when she was thirteen. #sprecher:erzaehler
@@ -516,8 +516,8 @@ Not Ironwood. #sprecher:mutter #stimmung:verschlossen
 * [“Why?”]
 - She puts the flyer down, writing side down. #sprecher:erzaehler
 You go to Riverton, you walk through forests, I say yes to everything. This one time I'm saying no. #sprecher:mutter #stimmung:bitter
-Don't ask. Please, not today. #sprecher:mutter #stimmung:verschlossen
-Then she's at the door, and the door is shut. The car starts and rolls down the driveway – night shift. #sprecher:erzaehler #klang:wagen #gehe:mutter>haustuer
+Don't ask. Please, not today. #sprecher:mutter #stimmung:verschlossen #gehe:mutter>haustuer
+Then she's at the door, and the door is shut. The car starts and rolls down the driveway – night shift. #sprecher:erzaehler #klang:wagen
 Your mother is afraid. Of a town, which is rare. #sprecher:ambrose #stimmung:nachdenklich #musik:mapleFalls.klavier
 People are afraid of other people, of debts, of the dentist. But of a town. #sprecher:ambrose #stimmung:nachdenklich
 // Lektorat 27.11.2026: Mama sagt „Nicht Ironwood.“, nicht „nicht zum Turnier“. Die Unterscheidung

@@ -182,11 +182,11 @@ Pal, I slept three hours. If I lose today, blame your mother and the ham. #sprec
 // Lektorat 20.11.2026: Nach „Noch nicht.“ sieht Mama nicht noch einmal „zum ersten Mal“ zu.
 {
 - clubkampfIronwoodAngesagt:
-    Mama is still sitting in the front row. The pin lies on the steel board. #sprecher:erzaehler
+    Mama is still sitting at the club table, right by the steel board. The pin lies on the board. #sprecher:erzaehler
 - else:
     ~ clubkampfIronwoodAngesagt = true
     The pin lies on the steel board. A small gear of dark metal, with a rook in the middle. #sprecher:erzaehler
-    Mama is sitting in the front row. For the first time, she's watching you play. #sprecher:erzaehler
+    Mama is sitting at the club table, right by the steel board. For the first time, she's watching you play. #sprecher:erzaehler
     She leans forward and says two words, so quietly only you can hear them. #sprecher:erzaehler
     Back rank. Always. #sprecher:mutter #stimmung:nachdenklich
 }
@@ -269,9 +269,12 @@ Big Joe sits on a chair between the boxes, tearing off packing tape. The sound e
     -> END
 
 === big_joe_brief ===
-Big Joe pulls a crumpled envelope out of his breast pocket. #sprecher:erzaehler
-Pal, are you heading along the canal? Take this to Ruben in Lockport. #sprecher:bigJoe #stimmung:nachdenklich
+Big Joe pulls a crumpled envelope out of his breast pocket and presses it into your hand. #sprecher:erzaehler
+Pal, you'll be passing along the canal. Lockport, the lock village. Give this to Captain Ruben, on the pier. #sprecher:bigJoe #stimmung:nachdenklich
 The man hasn't had any cargo since summer. #sprecher:bigJoe #stimmung:nachdenklich
+{not abschiedGesehen:
+    Lockport. Along the canal, {held}. Boatmen don't like to wait. #sprecher:ambrose #stimmung:laechelt
+}
 ~ briefFuerRuben = true
 -> END
 
@@ -480,7 +483,7 @@ And look him in the face while you do. That's half of it. #sprecher:ambrose #sti
 
 // Kapitel 27: Mamas Satz unter dem Finale (Tunnel, nur mit dem blauen Heft).
 === heft_satz ===
-Mama opens the blue notebook and takes the ballpoint pen out of Big Joe's breast pocket without asking. #sprecher:erzaehler
+Mama opens the blue notebook, gets up and takes the ballpoint pen out of Big Joe's breast pocket without asking. #sprecher:erzaehler #gehe:mama>bigJoe
 Under “Final. May 12, 2001” she writes a single sentence: “It happens to everyone. Me too.” #sprecher:erzaehler #bild:heft_neuer_satz
 She turns the page. On the next page there are three sentences in your handwriting. #sprecher:erzaehler #bild:aus
 You've been writing in my notebook. #sprecher:mutter #stimmung:ueberrascht

@@ -1154,11 +1154,13 @@
     },
     {
       "name": "zurueckRaststaette",
-      "feld": [139, 18]
+      "feld": [139, 18],
+      "eigenschaften": { "ankunft": "72,11", "blick": "links" }
     },
     {
       "name": "zurueckRaststaette",
-      "feld": [139, 19]
+      "feld": [139, 19],
+      "eigenschaften": { "ankunft": "72,11", "blick": "links" }
     },
     {
       "name": "weiterSilicon",

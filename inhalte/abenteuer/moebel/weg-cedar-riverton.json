@@ -350,6 +350,8 @@
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_wurzelstock.png",
+      "quelle_fein": "spiel/eigene/f15/natur_wurzelstock.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "maske_fein": [
@@ -1392,6 +1394,8 @@
     },
     "wc14Stellwerk": {
       "quelle": "spiel/eigene/stellwerk_ziegel_neu.png",
+      "quelle_fein": "spiel/eigene/f15/stellwerk_ziegel_neu.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 63,
       "dach": [[0, 0, 48, 26]],

@@ -146,19 +146,24 @@ def begleitfigur(tags: list[tuple[str, str]], lage, held) -> str | None:
     """Wen die Kamera begleitet, wie app/src/abenteuer/oberwelt/begleitkamera.ts.
 
     Zeile ohne ``#schwenk``, wartender Weg (ohne ``nebenbei``), der Held geht nicht selbst wartend;
+    ohne wartenden Weg zählen Wege ``nebenbei``, wenn erzählt wird oder der Gehende spricht;
     von den Figuren mit Lage (``lage(name)`` → Felder, leer: fort) die vom Helden entfernteste.
     Beispiel: ``[("gehe", "victor>held")]`` → „victor“; mit ``("schwenk", "dash")`` → None.
     """
     if any(name == "schwenk" for name, _ in tags):
         return None
-    wartend = []
+    sprecher = next((wert for name, wert in tags if name == "sprecher"), None)
+    wartend, nebenbei = [], []
     for name, wert in tags:
         for teil in wert.split(";") if name == "gehe" else []:
             stuecke = [t.strip() for t in teil.split(">")]
-            if len(stuecke) >= 2 and "nebenbei" not in stuecke[2:]:
-                wartend.append(stuecke[0])
+            if len(stuecke) >= 2:
+                (nebenbei if "nebenbei" in stuecke[2:] else wartend).append(stuecke[0])
     if "held" in wartend:
         return None
+    if not wartend:
+        # Nur nebenbei (10.12.2026): die Figur, wenn erzählt wird oder sie selbst spricht.
+        wartend = [w for w in nebenbei if w != "held" and sprecher in (None, "erzaehler", w)]
     hx, hy = mitte(held)
     punkte = {w: mitte(lage(w)) for w in wartend if lage(w)}
     return max(punkte, key=lambda w: abs(punkte[w][0] - hx) + abs(punkte[w][1] - hy), default=None)

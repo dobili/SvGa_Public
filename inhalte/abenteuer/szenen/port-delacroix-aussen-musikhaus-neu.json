@@ -80,11 +80,6 @@
       "versatz": [0, -1]
     },
     {
-      "moebel": "pd9BordQ2",
-      "feld": [54, 10],
-      "versatz": [0, -1]
-    },
-    {
       "moebel": "pd9BordQ3",
       "feld": [3, 12],
       "versatz": [0, -1]
@@ -1116,7 +1111,7 @@
     },
     {
       "name": "wuestenzug",
-      "feld": [4, 19],
+      "feld": [3, 19],
       "eigenschaften": {
         "durchgang": "links"
       }
@@ -1155,7 +1150,10 @@
     }
   ],
   "figuren": [
-    { "name": "botOle", "feld": [55, 17] },
+    {
+      "name": "botOle",
+      "feld": [55, 17]
+    },
     {
       "name": "batiste",
       "feld": [54, 30],
@@ -1337,10 +1335,10 @@
     {
       "name": "moewen",
       "typ": "tier",
-      "feld": [60, 10],
+      "feld": [64, 10],
       "eigenschaften": {
-        "von": "57,8",
-        "bis": "62,14",
+        "von": "53,8",
+        "bis": "64,14",
         "verhalten": "fliegen"
       }
     },

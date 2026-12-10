@@ -62,7 +62,7 @@ import { useJoysticksteuerung } from "./joysticksteuerung";
 import { useVerscheuchen } from "./useVerscheuchen";
 import { useWarten } from "./useWarten";
 import { useSteuerhinweis } from "./useSteuerhinweis";
-import { dialogBeimBetreten } from "./eingang";
+import { betrittKarte } from "./eingang";
 import { Untertitelzeile } from "../ton/Untertitelzeile";
 import { aktionFuer, weltklasse } from "./weltdaten";
 import { Erfolgsmelder } from "./Erfolgsmelder";
@@ -102,9 +102,8 @@ export function Oberwelt() {
       ausl.setzeTreffer(null);
       partie.meldeErgebnis(w);
       runden.meldeRunde(w);
-      // Ankunft zu Fuß (eingang.ts) oder Eingangsdialog der Karte: läuft von selbst.
-      const eingang = dialogBeimBetreten(w.ort, w.kennung, standRef.current?.dialogvariablen ?? {});
-      if (eingang) oeffneDialog(eingang);
+      // Ankunft zu Fuß oder Eingang läuft von selbst, eine reine Vorstellung nur einmal (eingang.ts).
+      betrittKarte(w, k, oeffneDialog);
     },
   });
 

@@ -37,7 +37,18 @@
     "denktNach": "nachdenklich",
     "hatIhnGesehen": "ueberrascht",
     "jung": "neutral",
-    "alt": "neutral"
+    "alt": "neutral",
+    "gelangweilt": "neutral",
+    "spoettisch": "laechelt",
+    "frech": "laechelt",
+    "goennerhaft": "laechelt",
+    "grossspurig": "nachdenklich",
+    "ueberheblich": "nachdenklich",
+    "sprachlos": "ueberrascht",
+    "kleinlaut": "bitter",
+    "beleidigt": "bitter",
+    "genervt": "bitter",
+    "triumphierend": "lacht"
   },
   "abweichungen": {}
 }

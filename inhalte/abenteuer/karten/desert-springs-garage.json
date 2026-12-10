@@ -243,7 +243,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     2,
@@ -558,7 +558,7 @@
      "name": "tomas",
      "type": "figur",
      "x": 144,
-     "y": 64,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -567,7 +567,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "rechts"
+       "value": "unten"
       }
      ]
     },
@@ -1319,7 +1319,7 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "2,9;3,9"
+   "value": "10,3;2,9;3,9"
   }
  ]
 }

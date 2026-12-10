@@ -37,6 +37,7 @@ import { begleiterErscheint, geistDerZeile } from "../regeln/begleiter";
 import { geistsprecher } from "../regeln/geist";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { setzeFahrt } from "./schwenkfahrt";
+import { setzeImGespraech } from "./gespraechsruhe";
 import {
   begleiteFigur,
   figurlage,
@@ -184,7 +185,10 @@ export function useBuehne(k: Oberweltkern): Buehne {
     );
     // Wartet die Zeile auf eine gehende Figur, begleitet die Kamera sie (begleitkamera.ts).
     const held = { x: zugang.held.x, y: zugang.held.y };
-    const name = begleitfigur(wege, tags.schwenk !== undefined, (n) => figurlage(zugang, n), held);
+    const lage = (n: string) => figurlage(zugang, n);
+    const name = begleitfigur(wege, tags.schwenk !== undefined, lage, held, tags.sprecher);
+    // Nur Wege nebenbei: Die Kamera bleibt bei der Figur, bis die nächste Zeile oder das Ende kommt.
+    const zurueck = name !== null && wege.some((w) => !w.nebenbei);
     if (name) begleiteFigur(zugang, name, dialoglage(), ruhig());
     // Gleich sichern: Die Szene nennt mitten im Weg schon das Ziel als Position. Wer jetzt neu
     // lädt, steht danach dort (ein Neuladen sichert die Sitzung nicht zuverlässig, useWeltladen.ts).
@@ -192,7 +196,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
     if (aktuell) k.schreibe({ ...aktuell, position: k.position(aktuell) });
     void fertig.then(() => {
       setzeLaeuft(false);
-      if (name) schwenkeZurueck(zugang, ruhig());
+      if (zurueck) schwenkeZurueck(zugang, ruhig());
     });
   };
   /**
@@ -215,6 +219,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
   const spieleZeile = (tags: Readonly<Record<string, string>>): void => {
     const szene = szeneAus(k.spiel);
     if (!szene) return;
+    setzeImGespraech(szene, true); // Begleiter steigen vom Rad (gespraechsruhe.ts)
     const anweisung = buehnenanweisung(tags);
     if (anweisung.licht !== undefined) {
       // Sofort: Die Zeile erzählt das Licht, sie soll es auch zeigen (toenungsschicht.ts).
@@ -270,6 +275,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (zugang) schwenkeZurueck(zugang, ruhig());
       setzeFahrt(false);
       if (szene) verabschiedeBegleiter(szene);
+      if (szene) setzeImGespraech(szene, false);
       if (szene) durchblickDer(szene)?.entlasse();
       erinnerung.current = null;
       if (teilchenGeaendert.current && szene) zeigeKartenteilchen(szene);

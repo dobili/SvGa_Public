@@ -17,6 +17,7 @@
  * Beispiel: Villa 144 × 208 auf (0, 0), Sortierlinie 206, Teilbereich [16, 0, 104, 182] mit Linie
  * 170 → Teil (16, 0, 88 × 182) mit Tiefe 170 und drei Restteile mit Tiefe 206.
  */
+import { bildpunkte } from "./feinbild";
 import type { Moebel } from "./moebel";
 import { BODENTIEFE, moebeltiefe } from "./zeichentiefe";
 
@@ -158,11 +159,18 @@ export function bodenbereiche(m: Moebel): Bildausschnitt[] {
 /**
  * Ein Ausschnitt in Spielpixeln als Rechteck in Bildpixeln eines Bildes in `fein`-facher Auflösung
  * (Katalogfeld `quelle_fein`, moebel.ts feinheit): für Phasers Zuschnitt (setCrop).
- * Beispiel: (2, 4, 8 × 6), fein 2 → (4, 8, 16 × 12).
+ * Ganze Bildpixel: Bei fein 1,5 (Entscheidung des Autors, 10.12.2026) fielen Kanten sonst zwischen
+ * zwei Bildpixel, und der Zuschnitt zeigte eine halbe Spalte des Nachbarn. Gerundet werden die
+ * Kanten, nicht die Breite: Zwei Teile mit gemeinsamer Kante stoßen auch gerundet lückenlos an.
+ * Beispiel: (2, 4, 8 × 6), fein 2 → (4, 8, 16 × 12); (3, 1, 5 × 5), fein 1,5 → (5, 2, 7 × 7).
  */
-export const inBildpixeln = (a: Bildausschnitt, fein: number): Bildausschnitt => ({
-  x: a.x * fein,
-  y: a.y * fein,
-  breite: a.breite * fein,
-  hoehe: a.hoehe * fein,
-});
+export function inBildpixeln(a: Bildausschnitt, fein: number): Bildausschnitt {
+  const x = bildpunkte(a.x, fein);
+  const y = bildpunkte(a.y, fein);
+  return {
+    x,
+    y,
+    breite: bildpunkte(a.x + a.breite, fein) - x,
+    hoehe: bildpunkte(a.y + a.hoehe, fein) - y,
+  };
+}

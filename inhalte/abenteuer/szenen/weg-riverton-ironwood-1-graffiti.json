@@ -2490,7 +2490,7 @@
       }
     },
     {
-      "name": "gans1",
+      "name": "ente5",
       "typ": "tier",
       "feld": [25, 175],
       "eigenschaften": {
@@ -2500,7 +2500,7 @@
       }
     },
     {
-      "name": "gans2",
+      "name": "ente6",
       "typ": "tier",
       "feld": [23, 179],
       "eigenschaften": {
@@ -2510,7 +2510,7 @@
       }
     },
     {
-      "name": "gans3",
+      "name": "ente7",
       "typ": "tier",
       "feld": [26, 183],
       "eigenschaften": {

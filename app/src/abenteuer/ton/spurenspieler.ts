@@ -10,6 +10,7 @@
  * Speicher: Grund und Melodie Stereo, Zusatz Mono; 50 s bei 48 kHz sind 19 + 19 + 10 = 48 MB.
  * Abhängigkeiten: Browser-Schnittstelle AudioContext, ton/spurenmischung.ts.
  */
+import { halteJetzt, MUSIK_EIN_S, type Blendepunkte } from "./musikblende";
 import {
   formSekunden,
   GRUNDLAGE,
@@ -25,8 +26,6 @@ import {
 export const AAC_VORLAUF = 2112;
 /** Zeitkonstante, mit der eine Spur ihrem neuen Pegel folgt (Sekunden): weich, kein Sprung. */
 const SPURWECHSEL_S = 0.4;
-/** Ein- und Ausblenden des ganzen Stücks (Sekunden), wie Überblenden im Tonspieler. */
-export const STUECK_BLENDE_S = 1.5;
 /** Kleiner Abstand zum gemeinsamen Start (Sekunden): alle Quellen bekommen denselben Zeitpunkt. */
 const STARTVERSATZ_S = 0.05;
 /** Eine Spur gilt als still unter diesem Pegel (exponentielle Rampen dürfen nicht bis 0). */
@@ -67,12 +66,15 @@ export class Spurenstueck {
     readonly angabe: string,
     private readonly a: Spurangabe,
     puffer: ReadonlyMap<Spurname, AudioBuffer>,
+    /** Wann es einsetzt und voll ist (ton/musikblende.ts: erst nach der Stille des alten Stücks). */
+    ein: Blendepunkte = { ab: ctx.currentTime, voll: ctx.currentTime + MUSIK_EIN_S },
   ) {
     this.gesamt = ctx.createGain();
     this.gesamt.gain.setValueAtTime(STILLE, ctx.currentTime);
-    this.gesamt.gain.exponentialRampToValueAtTime(1, ctx.currentTime + STUECK_BLENDE_S);
+    this.gesamt.gain.setValueAtTime(STILLE, ein.ab);
+    this.gesamt.gain.exponentialRampToValueAtTime(1, ein.voll);
     this.gesamt.connect(ziel);
-    this.beginn = ctx.currentTime + STARTVERSATZ_S;
+    this.beginn = ein.ab + STARTVERSATZ_S;
     for (const spur of SPUREN) {
       const p = puffer.get(spur);
       if (p) this.spuren.set(spur, this.starte(p));
@@ -97,6 +99,11 @@ export class Spurenstueck {
     return Math.floor(Math.max(0, this.ctx.currentTime - this.beginn) / formSekunden(this.a));
   }
 
+  /** Pegel des ganzen Stücks jetzt (1 voll; darunter mitten in einer Blende). */
+  get gesamtpegel(): number {
+    return this.gesamt.gain.value;
+  }
+
   /** Die zuletzt gesetzten Pegel je Spur (Tonmesser, Tests). */
   get pegel(): Anteile {
     return this.gesetzt;
@@ -107,7 +114,7 @@ export class Spurenstueck {
     if (this.wecker) clearTimeout(this.wecker);
     this.wecker = null;
     const jetzt = this.ctx.currentTime;
-    this.gesamt.gain.setValueAtTime(Math.max(this.gesamt.gain.value, STILLE), jetzt);
+    halteJetzt(this.gesamt.gain, jetzt);
     this.gesamt.gain.exponentialRampToValueAtTime(STILLE, jetzt + dauer);
     for (const s of this.spuren.values()) s.quelle.stop(jetzt + dauer);
     setTimeout(fertig, dauer * MS_JE_SEKUNDE);

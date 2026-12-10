@@ -35,6 +35,25 @@
           "minItems": 1,
           "maxItems": 5,
           "items": { "$ref": "#/$defs/seite" }
+        },
+        "zeichen": {
+          "description": "Zeichenerklärung der Bretter ohne Werkzeug (Befund des Autors 10.12.2026: jede Markierung am Brett wird auf derselben Seite erklärt). Je Zeichen und Farbe ein Stichwort; jede Seite zeigt nur die Zeichen, die ihr Brett trägt. Werkzeugseiten nehmen die Legende des Werkzeugs (ui/werkzeuge/legenden.ts).",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/zeichen" }
+        }
+      }
+    },
+    "zeichen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zeichen", "farbe", "text"],
+      "properties": {
+        "zeichen": { "enum": ["pfeil", "feld"] },
+        "farbe": { "enum": ["gold", "rot", "grau"] },
+        "text": {
+          "description": "Schlüssel der Spieltexte (texte/<sprache>.json), ein Stichwort",
+          "type": "string"
         }
       }
     },

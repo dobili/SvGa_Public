@@ -10064,3 +10064,47 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   bullies_auftraege_10-12.md; offene Fragen nach Regel 9 entschieden (N3435): Spott nur über das
   Spiel mit Gegenstimme, Dex/Rae/Kip in Riverton, Silicon Bay, Capital Arena, Jugendliche,
   40 Münzen je Sieg und „Kühler Kopf“ für alle drei, Zeitvorgabe und 3+2 nach zwei Niederlagen.
+
+## Kampfmusik in der Partie und Musikblende (10.12.2026, S4)
+
+- Ursache „keine Kampfmusik“: Die Partie läuft in einer eigenen Vollbildansicht; beim Wechsel
+  dorthin verließ die Welt das Abenteuer und blendete alles aus, auch das eben gesetzte
+  Kampfthema. Jetzt führt die Hülle den Ton der Partie selbst (ton/usePartiemusik.ts); das Stück
+  war im Paket vorhanden.
+- Musikwechsel: erst aus (1,2 s bis null), dann ein (1,5 s), Vorschlag des Hauptchats übernommen
+  (ton/musikblende.ts). Ein Wechsel mitten in der Blende verwirft die geplanten Rampen des
+  einblendenden Stücks, damit es nicht später doch laut wird. Geräusche überblenden weiter wie
+  bisher (1,5 s zugleich).
+
+- Köpfe der Figuren (Befund 44/45, 10.12.2026 abends): Alle bestehenden Figuren bleiben im Original,
+  auch die 75 mit großem Kopf (Kopfanteil 0,55 und mehr). Nachbessern durch Wegschneiden von Haar-
+  und Hutzeilen war möglich, stieß aber an Grenzen (Hüte, Knoten, Bärte, Gesichter breiter als
+  Delgados Kopf). Mappe, Werkzeuge und Wahlen liegen im privaten Repository unter
+  arbeit/koepfe/. Neue Figuren: Kopfanteil höchstens 0,52 (docs/spiel/24_Figuren_und_Portraets.md).
+- Scheue Tierarten (Befund des Autors 10.12.2026, Pelikane am Kai): `tierarten.json` hat eine
+  Liste `scheu` (derzeit nur „pelikan“). Tiere dieser Arten fliehen auch im Sitzen, Stehen und
+  Grasen wie „ausweichen“ (näher als 3 Felder → 2 Felder weg) und ruhen danach am neuen Platz
+  (oberwelt/scheutiere.ts). Die Regel gilt für die Art überall, unabhängig vom Verhalten der Szene.
+- Fensterhöhe im Abenteuer (Befund des Autors 10.12.2026, Partievorbereitung): Alle Fenster über der
+  Welt rechnen mit `--welt-hoehe` (100dvh ohne die sicheren Ränder oben und unten, abenteuer.css)
+  statt mit 100dvh. Der untere Rand ist als `--sicher-unten` in basis.css benannt, damit der Test
+  die Ränder eines iPhone nachstellen kann (abenteuer-knopffenster.spec.ts).
+- Vorführung: ◀ ▶ und „Weiter“ stehen in einer Knopfreihe, die zusammen unten klebt (Befund des
+  Autors 10.12.2026, Goldmünzen-Partie: der klebende „Weiter“ allein deckte ◀ ▶ halb zu).
+- Pfeil bei unerreichbarem Schrittziel (Befund des Autors 10.12.2026, Erinnerung London): Die
+  Zielsuche versucht erst das Schrittziel, dann den Einstieg der Quest (Startauslöser oder Figur
+  des Startknotens, zielsuche.ts verfolgteZiele). Dauertest zielsuche.alle.test.ts: Jeder Schritt
+  jeder Quest und jeder Umweg ergibt ein Ziel auf einer erreichbaren Karte mit dem Objekt darauf.
+- Ortsvorstellung nur einmal (Wunsch des Autors 10.12.2026): Der Spielstand merkt jede betretene
+  Karte je Fassung (`vorstellungen`, regeln/vorstellungen.ts). Ein Dialog beim Betreten (Ankunft zu
+  Fuß, Eingang) läuft auf einer schon betretenen Karte nicht, wenn ein Probelauf zeigt, dass er nur
+  vorstellt: nur Zeilen mit Anzeige-Tags (Sprecher, Schwenk, Klang …), keine Wahl, keine Wirkung,
+  keine Variable, kein Knoten, auf den eine Quest gerade wartet (dialog/vorstellung.ts). Ursache war,
+  dass die Ankünfte zu Fuß bei jedem Wechsel laufen und ihr Kurzzweig in Ink noch schwenkte.
+  Dauertest vorstellungen.alle.test.ts; Ausnahme mit Grund: Glasbrücke (stellt den Helden).
+- Gemini-Teile mit fein 1,5 (Entscheidung des Autors 10.12.2026, vorher 2): Die App nimmt jede Zahl
+  über 0 als `fein` und zeichnet mit 1/fein; bei Zoom 3 wird ein Bildpunkt genau 2 Bildschirmpixel
+  breit (bei fein 2 waren es 1,5). Zuschnitt, Teilbereiche und Dachzeilen werden auf ganze Bildpunkte
+  gerundet, Teilbereiche an gemeinsamen Kanten gleich (oberwelt/feinbild.ts). Masken, Sortierlinie
+  und Platten bleiben in Spielpixeln; Paketbau übernimmt `fein` aus dem Katalog; Vorschauen und
+  Editor nutzen weiter die grobe `quelle`.

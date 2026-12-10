@@ -403,6 +403,10 @@ var KE_APP = (() => {
     return boden - decke >= KOERPERTIEFE;
   }
 
+  // src/abenteuer/oberwelt/kahlbaum.ts
+  var SCHLEIER_ALPHA = 70;
+  var SCHLEIER_ALPHA_HELL = Math.floor(SCHLEIER_ALPHA / 2);
+
   // src/abenteuer/oberwelt/teilbereiche.ts
   function abziehen(r, weg) {
     const [x0, y0, x1, y1] = r;

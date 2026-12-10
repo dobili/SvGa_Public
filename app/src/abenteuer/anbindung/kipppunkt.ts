@@ -14,6 +14,7 @@
  */
 import { phasenJeStellung } from "../../spiel/phasen";
 import { stellungen, type Partie } from "../../spiel/partie";
+import { GRENZE_PATZER } from "../../spiel/zuggrenzen";
 import type { Kipppunkt } from "../schnittstelle/partie";
 
 /** Bewertung einer Stellung aus Sicht einer Farbe in Bauern (positiv = gut für diese Farbe). */
@@ -62,7 +63,7 @@ export async function sucheKipppunkt(partie: Partie, bewerte: Bewerter): Promise
           fen,
           gespielt: zug.san,
           besser: null,
-          klasse: verlust >= PATZER_AB ? "patzer" : "fehler",
+          klasse: verlust >= GRENZE_PATZER ? "patzer" : "fehler",
           verlust: Math.round(verlust * 100) / 100,
           buchbezug: null,
           wessen: "leser",
@@ -74,6 +75,3 @@ export async function sucheKipppunkt(partie: Partie, bewerte: Bewerter): Promise
   }
   return null;
 }
-
-/** Ab diesem Verlust in Bauern heißt der Zug Patzer (wie in partieergebnis.ts). */
-const PATZER_AB = 3;

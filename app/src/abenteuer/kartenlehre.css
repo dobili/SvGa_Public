@@ -78,6 +78,30 @@
   line-height: 1.35;
 }
 
+/* Zeichenerklärung unter dem Brett (Befund des Autors, 10.12.2026): Zeichen wie auf der
+   Werkzeugkarte (.pfeillegende), Schrift in der Farbe der Lehre, Kennungen in einer Reihe darunter. */
+.abenteuer-kartenlehre-zeichen {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) / 2);
+  margin-top: calc(var(--raster) / 2);
+}
+
+.abenteuer-kartenlehre-zeichen .pfeillegende,
+.abenteuer-kartenlehre-kennungen {
+  color: var(--navy);
+  font-size: var(--groesse-fein);
+}
+
+.abenteuer-kartenlehre-kennungen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--raster) * 1.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .abenteuer-kartenlehre-befund,
 .abenteuer-kartenlehre-hinweis {
   padding: calc(var(--raster) / 2) var(--raster);

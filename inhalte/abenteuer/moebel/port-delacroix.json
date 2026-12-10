@@ -526,7 +526,8 @@
       "blick": "unten"
     },
     "pd6Kistenstapel": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_101.png",
+      "quelle": "spiel/eigene/kistenstapel_hafen.png",
+      "hinweis": "LimeZu Pier_Crates_4 auf 32 × 48, Fuß auf der alten Sperrfläche (werkzeuge/kistenstapel_1012.py); vorher Living_Room_Black_Shadow_Singles_101, Umzugskartons auf einer Kommode mit Kleidern am Boden, vom Autor als „kaputte Kommode mit Wäsche“ gelesen (Befund 10.12.2026, Fotos 06, 07)",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -540,10 +541,10 @@
         "........",
         "........",
         "........",
-        ".######.",
-        "######..",
-        "#####...",
-        "#####...",
+        "########",
+        "########",
+        "########",
+        "########",
         "........",
         "........",
         "........"
@@ -2094,9 +2095,11 @@
     },
     "pd6Werkhalle": {
       "quelle": "spiel/eigene/werk_halle.png",
+      "quelle_fein": "spiel/eigene/f15/werk_halle.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 96,
-      "dach": 44,
+      "dach": [54, 54, 54, 54, 54, 54, 54, 54, 54, 52, 51, 49, 49, 47, 45, 46, 46, 47, 47, 48, 49, 49, 50, 50, 50, 51, 52, 52, 52, 53, 53, 54, 55, 55, 55, 54, 53, 51, 50, 49, 48, 46, 46, 46, 47, 47, 48, 49, 49, 49, 49, 50, 51, 51, 52, 52, 52, 53, 53, 54, 54, 55, 55, 55, 53, 51, 50, 49, 48, 47, 46, 46, 47, 47, 48, 49, 49, 49, 50, 50, 51, 51, 52, 52, 53, 53, 54, 55, 55, 55, 55, 55, 55, 55, 55, 55],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -3778,7 +3781,7 @@
       "quelle": "spiel/eigene/haus_farm1_gruen.png",
       "breite": 128,
       "hoehe": 160,
-      "dach": [[52, 12, 126, 92], [2, 56, 58, 118]],
+      "dach": [[52, 12, 126, 82], [52, 92, 57, 93], [119, 92, 126, 93], [52, 90, 63, 92], [113, 90, 126, 92], [52, 88, 68, 90], [108, 88, 126, 90], [52, 86, 73, 88], [103, 86, 126, 88], [52, 84, 78, 86], [98, 84, 126, 86], [52, 82, 83, 84], [93, 82, 126, 84], [2, 56, 4, 129], [4, 56, 6, 128], [6, 56, 8, 127], [8, 56, 10, 127], [10, 56, 12, 126], [12, 56, 14, 125], [14, 56, 16, 124], [16, 56, 18, 124], [18, 56, 20, 123], [20, 56, 22, 122], [22, 56, 24, 121], [24, 56, 26, 121], [26, 56, 28, 120], [28, 56, 30, 119], [30, 56, 32, 119], [32, 56, 34, 118], [34, 56, 36, 117], [36, 56, 38, 116], [38, 56, 40, 116], [40, 56, 42, 115], [42, 56, 44, 114], [44, 56, 46, 113], [46, 56, 48, 113], [48, 56, 50, 112], [50, 56, 52, 111], [52, 56, 54, 110], [54, 56, 56, 110], [56, 56, 58, 109]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -4208,6 +4211,8 @@
     },
     "pd27HolzscheiteInnen": {
       "quelle": "spiel/eigene/holzscheite_innen.png",
+      "quelle_fein": "spiel/eigene/f15/holzscheite_innen.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -4241,6 +4246,8 @@
     },
     "pd27Schachregal": {
       "quelle": "spiel/eigene/schachregal.png",
+      "quelle_fein": "spiel/eigene/f15/schachregal.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -4278,6 +4285,8 @@
     },
     "pd01KreolhausGelb": {
       "quelle": "spiel/eigene/flut/pd01KreolhausGelb.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausGelb.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4346,6 +4355,8 @@
     },
     "pd01KreolhausBlau": {
       "quelle": "spiel/eigene/flut/pd01KreolhausBlau.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausBlau.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4414,6 +4425,8 @@
     },
     "pd01KreolhausGruen": {
       "quelle": "spiel/eigene/flut/pd01KreolhausGruen.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausGruen.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4711,6 +4724,8 @@
     },
     "pd12NotenpultVerbeult": {
       "quelle": "spiel/eigene/notenpult_verbeult.png",
+      "quelle_fein": "spiel/eigene/f15/notenpult_verbeult.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -4734,6 +4749,8 @@
     },
     "pd12BootKieloben": {
       "quelle": "spiel/eigene/boot_kieloben.png",
+      "quelle_fein": "spiel/eigene/f15/boot_kieloben.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -4757,6 +4774,8 @@
     },
     "pd12FotoOval": {
       "quelle": "spiel/eigene/ovales_foto.png",
+      "quelle_fein": "spiel/eigene/f15/ovales_foto.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 24,
       "kollision": false,

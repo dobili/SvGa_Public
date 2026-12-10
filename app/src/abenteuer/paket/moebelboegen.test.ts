@@ -201,5 +201,16 @@ describe("Möbel in doppelter Auflösung (Fahrrad, Wunsch des Autors 4.12.2026)"
     expect(feinheit({ fein: 2 })).toBe(2);
     expect(feinheit({})).toBe(1);
     expect(feinheit({ fein: 0 })).toBe(1);
+    expect(feinheit({ fein: 1.5 })).toBe(1.5);
+  });
+
+  it("fein 1,5 (Entscheidung des Autors, 10.12.2026) geht unverändert in die Daten", () => {
+    const anderthalb = { ...fahrrad, fein: 1.5 };
+    expect(mitFeinheit(anderthalb, true)).toEqual({
+      quelle: fahrrad.quelle,
+      fein: 1.5,
+      breite: 32,
+      hoehe: 16,
+    });
   });
 });

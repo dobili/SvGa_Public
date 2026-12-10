@@ -7,8 +7,8 @@ die übrigen Tests prüfen die Regeln an kleinen Beispielen.
 
 from pipeline.abenteuer.uebergangssicht import GEPRUEFT, alle_befunde, befunde, pruefe_feld
 
-# Stand 10.12.2026 abends: 6 offen (Fähre, Hafen, Wüstenzug, Canyonpfad-Ost; Liste an S2). Nur senken.
-OBERGRENZE = 6
+# Stand 10.12.2026: 12 offen, alle in Akt 3 und 4; S2 hat sie behoben (Zurückweg Delacroix in GEPRUEFT). Nur senken.
+OBERGRENZE = 0
 
 
 def test_offene_befunde_werden_nicht_mehr():

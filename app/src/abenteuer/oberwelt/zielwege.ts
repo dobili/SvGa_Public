@@ -23,18 +23,22 @@ function ausloeserAuf(ort: Ortdaten, karte: string, name: string) {
 }
 
 /**
- * Haltestellen: Dialogauslöser, an denen ein Übergang von einem Weg ankommt (der Bus von Ironwood
- * zur Raststätte). Schlüssel „karte|name“, Wert die Karte des Weges, zu der die Fahrt geht.
+ * Haltestellen: Dialogauslöser, an denen ein Übergang von einem Weg oder auf einen Weg ankommt
+ * (Bus von Ironwood zur Raststätte, Heckreling der Fähre). Schlüssel „karte|name“, Wert die Karte,
+ * zu der die Fahrt geht.
  */
 function haltestellen(daten: Spieldaten): Map<string, string> {
   const halte = new Map<string, string>();
   for (const fremd of daten.orte) {
-    if (!fremd.kennung.startsWith(WEG_VORSILBE)) continue;
     for (const r of fremd.ausloeser) {
       const an = r.art === "uebergang" ? r.ziel : undefined;
       const von = r.karte ?? fremd.karten[0]?.kennung;
       const ort = an ? findeKarte(daten, an.karte)?.ort : undefined;
       if (!an || !ort || !von || von === an.karte) continue;
+      // Auch eine Ankunft aus einem Ort auf einem Weg zählt (Fähre: Silicon Bay kommt an der
+      // Heckreling an, der Weg zurück ist das Gespräch dort; Befund 14, 10.12.2026).
+      if (!fremd.kennung.startsWith(WEG_VORSILBE) && !ort.kennung.startsWith(WEG_VORSILBE))
+        continue;
       const hier = ausloeserAuf(ort, an.karte, an.ausloeser);
       if (hier?.art === "dialog") halte.set(`${an.karte}|${an.ausloeser}`, von);
     }

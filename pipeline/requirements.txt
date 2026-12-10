@@ -6,3 +6,5 @@ brotli==1.2.1  # nur für pipeline/abenteuer/schriftglyphe.py (woff2 lesen und s
 pytest==9.0.0
 ruff==0.14.0
 zstandard==0.25.0  # nur für pipeline/menschenprofil/sammeln.py (Lichess-Datenbank, Datenstrom)
+pillow==13.0.0  # Bildprüfungen des Abenteuers (dammschraege, wandobjekte, deckrahmen); ohne sie bricht die Testsammlung in CI ab
+numpy==2.5.5  # Bildprüfungen des Abenteuers (randkacheln)

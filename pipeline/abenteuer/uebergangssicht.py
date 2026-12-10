@@ -63,7 +63,7 @@ ZIELARTEN = frozenset(
     {"tuer", "treppe", "gebaeude", "haus", "gebaeude_teil", "fahrzeug", "boot", "steg", "bruecke"}
 )
 ZIELNAME = re.compile(
-    r"tuer|tür|tor[A-Z]|tor$|treppe|leiter|gangway|luke|tunnel|eingang|portal|gatter|matte|haltestelle|bahnsteig",
+    r"tuer|tür|tor[A-Z]|tor$|treppe|leiter|gangway|luke|tunnel|eingang|portal|gatter|matte|haltestelle|bahnsteig|stationsschild",
     re.I,
 )
 SCHIFFSZIEL = frozenset({"boot", "steg", "bruecke", "fahrzeug"})

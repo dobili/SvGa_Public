@@ -2323,7 +2323,7 @@
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_1_16x16.png",
       "breite": 128,
       "hoehe": 160,
-      "dach": [[52, 12, 126, 92], [2, 56, 58, 118]],
+      "dach": [[52, 12, 126, 82], [52, 92, 57, 93], [119, 92, 126, 93], [52, 90, 63, 92], [113, 90, 126, 92], [52, 88, 68, 90], [108, 88, 126, 90], [52, 86, 73, 88], [103, 86, 126, 88], [52, 84, 78, 86], [98, 84, 126, 86], [52, 82, 83, 84], [93, 82, 126, 84], [2, 56, 4, 129], [4, 56, 6, 128], [6, 56, 8, 127], [8, 56, 10, 127], [10, 56, 12, 126], [12, 56, 14, 125], [14, 56, 16, 124], [16, 56, 18, 124], [18, 56, 20, 123], [20, 56, 22, 122], [22, 56, 24, 121], [24, 56, 26, 121], [26, 56, 28, 120], [28, 56, 30, 119], [30, 56, 32, 119], [32, 56, 34, 118], [34, 56, 36, 117], [36, 56, 38, 116], [38, 56, 40, 116], [40, 56, 42, 115], [42, 56, 44, 114], [44, 56, 46, 113], [46, 56, 48, 113], [48, 56, 50, 112], [50, 56, 52, 111], [52, 56, 54, 110], [54, 56, 56, 110], [56, 56, 58, 109]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",
@@ -7091,6 +7091,8 @@
     },
     "mfDoppeltuerSuedHolz": {
       "quelle": "spiel/eigene/doppeltuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f15/doppeltuer_sued_holz.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -7233,6 +7235,8 @@
     },
     "mf21Wartehaeuschen": {
       "quelle": "spiel/eigene/wartehaeuschen_glas.png",
+      "quelle_fein": "spiel/eigene/f15/wartehaeuschen_glas.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "kollision": true,
@@ -7338,6 +7342,8 @@
     },
     "mf27Parkbank": {
       "quelle": "spiel/eigene/parkbank_holz.png",
+      "quelle_fein": "spiel/eigene/f15/parkbank_holz.png",
+      "fein": 1.5,
       "sitzkante": 0.75,
       "breite": 32,
       "hoehe": 32,
@@ -7362,6 +7368,8 @@
     },
     "mf27DachKlimageraet": {
       "quelle": "spiel/eigene/dach_klimageraet.png",
+      "quelle_fein": "spiel/eigene/f15/dach_klimageraet.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -7374,6 +7382,8 @@
     },
     "mf27DachLuke": {
       "quelle": "spiel/eigene/dach_luke.png",
+      "quelle_fein": "spiel/eigene/f15/dach_luke.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -7386,6 +7396,8 @@
     },
     "mf27DachLueftungsrohr": {
       "quelle": "spiel/eigene/dach_lueftungsrohr.png",
+      "quelle_fein": "spiel/eigene/f15/dach_lueftungsrohr.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

@@ -5,7 +5,7 @@
 // Straßengegner mit Uhr (Begegnung wegSiliconDelacroix.schiffskoch, Schnellschach 10 + 5, Sprüche
 // erlaubt), Mr. Guidry am Deich mit einer Weisheit (Kapitel 5), Funde Flaschenpost und Muschel.
 // Mama fährt mit (Helferin im Notzelt). Ambrose wird unruhig, je näher die Küste kommt.
-// Einstiege wie in orte.json: schiffskoch, guidry, zurueck_silicon, tafel, fund_flaschenpost,
+// Einstiege wie in orte.json: schiffskoch, guidry, tafel, fund_flaschenpost,
 // fund_muschel; seit Runde 6 auch kapitaen, ereignis_kapitaen, ladung, delfin, pumpenhaus, seite02,
 // finch_turm_a und spur_pm3 (Dokument 15, 2.5: das Kapitänsproblem).
 //
@@ -22,6 +22,7 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
+EXTERNAL reise(karte, ausloeser)
 
 VAR ankunftPortDelacroixGesehen = false
 // Eingang der Fähre (Spieltest Akt 3, Bündel C): Mama begrüßt dich einmal an Bord.
@@ -148,10 +149,6 @@ In the ferry's lounge hangs a board with three diagrams: “Understand the pawns
 + [Back on deck]
     -> END
 
-=== zurueck_silicon ===
-The ferry will cast off again soon, back to Silicon Bay. #sprecher:erzaehler
--> END
-
 // ---------------------------------------------------------------- Funde
 
 === fund_flaschenpost ===
@@ -201,6 +198,10 @@ Whoever solves it gets to blow the horn once. #sprecher:kapitaen #stimmung:lacht
 + [Check the slips and solve the board]
     ~ beginneAufgaben("wegSiliconDelacroix.kapitaensproblem")
     -> END
++ [“When do we dock?”]
+    -> kapitaen_anlegen
++ [“Back to Silicon Bay, please.”]
+    -> zurueck_fahrt
 + [“Not now.”]
     The board isn't going anywhere. It's nailed down. #sprecher:kapitaen #stimmung:lacht
     -> END
@@ -218,6 +219,47 @@ That one's yours now. Mine stays where it is. #sprecher:kapitaen #stimmung:laech
 
 === kapitaen_danach ===
 {~You can hear that horn all the way to Port Delacroix. Now everyone knows someone solved the board.|My predecessor would have laughed. He always said the solution would come aboard one day.|No more slips. I just hang up the board, with your name beside it.} #sprecher:kapitaen #stimmung:laechelt
++ [“When do we dock?”]
+    -> kapitaen_anlegen
++ [“Back to Silicon Bay, please.”]
+    -> zurueck_fahrt
++ [“See you later.”]
+    -> END
+
+// Befund 14 des Autors (10.12.2026): Auf dem Schiff ist kein Bodenfleck mehr der Übergang. An Land geht
+// es über den Kapitän oder „Ansehen“ an der Reling am Bug, zurück über ihn oder die Reling am Heck.
+=== kapitaen_anlegen ===
+Whenever you're ready. I'll bring her in as soon as the coast is there. #sprecher:kapitaen #stimmung:laechelt
+{not bugGesehen: -> bug_fahrt ->}
+-> anlegen
+
+=== reling_bug ===
+{not bugGesehen: -> bug_fahrt ->}
+Up ahead lies the coast, flat and green. The dike comes closer. #sprecher:erzaehler
++ [Go ashore]
+    -> anlegen
++ [Stay on board a little longer]
+    -> END
+
+=== anlegen ===
+The Gulf Star docks at the dike. The ramp slams down on the concrete. #sprecher:erzaehler
+~ reise("wegSiliconDelacroix.deich", "zurueckFaehre")
+-> END
+
+=== reling_heck ===
+{kuesteInSicht:
+    Behind the stern there is only water up to the horizon. Silicon Bay is two days back. #sprecher:erzaehler
+- else:
+    Behind the stern lies Silicon Bay, its glass towers already small in the haze. #sprecher:erzaehler
+}
++ [Take the ferry back to Silicon Bay]
+    -> zurueck_fahrt
++ [Stay on board]
+    -> END
+
+=== zurueck_fahrt ===
+The Gulf Star comes about until the glass towers of Silicon Bay appear again. #sprecher:erzaehler
+~ reise("siliconBay.hafen", "faehre")
 -> END
 
 === ereignis_kapitaen ===
@@ -259,7 +301,9 @@ Beside the ship a dolphin leaps, gray and gleaming, and is gone again. #sprecher
 // Gutachten L3.5: Ambrose am Bug als Pflichtereignis beim Übergang auf den Deich (orte.json,
 // weiterDeich); einmal.
 === bug ===
-{bugGesehen: -> END}
+-> reling_bug
+
+=== bug_fahrt ===
 ~ bugGesehen = true
 Mama spends a lot of time at the railing. The two of you play on Juno's travel board, which slides around with every wave – she wins more often. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 26): der Held steht am Bugauslöser, Ambrose erscheint als Geist neben ihm.
@@ -275,7 +319,7 @@ He talks about ZERO as if it sat at the board with you. #sprecher:erzaehler #pau
 // Die Küste erscheint am Südrand der Karte (wf18KuesteFaehre, wenn kuesteInSicht), 9.12.2026.
 ~ kuesteInSicht = true
 On the third morning, the coast emerges up ahead from the haze as a brown line. #sprecher:erzaehler #uhr:morgen+2
--> END
+->->
 
 === pumpenhaus ===
 {angesehenPumpenhaus:
@@ -335,19 +379,19 @@ Have another look at the three slips. The board's nailed down; it'll wait. #spre
 ~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt guidry zu manchen Stunden
-// woanders hin (Liegestuhl an der Fähre);
+// woanders hin (Sitzreihe an Deck der Fähre);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === guidry_unterwegs ===
-Mr. Guidry sits in a deck chair, his rubber boots beside him, rubbing his back. #sprecher:erzaehler
+Mr. Guidry sits on a row of deck seats, his rubber boots beside him, rubbing his back. #sprecher:erzaehler
 The sandbags are lying down. Now I'm lying down a bit too. #sprecher:guidry #stimmung:nachdenklich
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt schiffskoch zu manchen Stunden
-// woanders hin (runder Tisch draußen an der Fähre);
+// woanders hin (Sitzreihe vor dem Salon der Fähre);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schiffskoch_unterwegs ===
-Mr. Ruiz sits outside at a round table, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
+Mr. Ruiz sits outside on a row of seats in front of the saloon, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
 The galley's closed. The soup simmers overnight. #sprecher:schiffskoch #stimmung:laechelt
 -> END

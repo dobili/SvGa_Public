@@ -82,7 +82,8 @@ async function moebelbild(privatWurzel, angabe, platzhalter) {
   // Umgefärbte Fassung zuerst: durchscheinender statt grauer Festschatten (werkzeuge/schatten.py
   // im privaten Repository; Rückmeldung des Autors zum grauen Schleier, 9.11.2026).
   // Feine Fassung zuerst (Katalogfeld `quelle_fein` mit `fein`, Wunsch des Autors 4.12.2026): das
-  // Bild in doppelter Auflösung, die App zeichnet es halb so groß (moebel.ts, feinheit).
+  // Bild in `fein`-facher Auflösung (Gemini-Teile seit 10.12.2026 mit 1,5, vorher 2), die App
+  // zeichnet es mit 1/fein (oberwelt/feinbild.ts).
   if (angabe.quelle_fein && existsSync(join(privatWurzel, angabe.quelle_fein))) {
     return readFile(join(privatWurzel, angabe.quelle_fein));
   }
@@ -100,7 +101,8 @@ async function moebelbild(privatWurzel, angabe, platzhalter) {
 
 /**
  * Die Angabe für daten/moebel.json: ohne `quelle_fein` (Pfad im privaten Paket) und mit `fein`
- * nur, wenn die feine Fassung im Bogen liegt; sonst zeichnete die App das grobe Bild halb so groß.
+ * nur, wenn die feine Fassung im Bogen liegt; sonst zeichnete die App das grobe Bild zu klein. Der
+ * Wert kommt unverändert aus dem Katalog (2 oder 1,5).
  * Beispiel: { quelle, quelle_fein, fein: 2 } mit vorhanden = false → { quelle }.
  */
 export function mitFeinheit(angabe, vorhanden) {

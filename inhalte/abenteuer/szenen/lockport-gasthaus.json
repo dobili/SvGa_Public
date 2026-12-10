@@ -359,7 +359,7 @@
       "typ": "statist",
       "feld": [20, 7],
       "eigenschaften": {
-        "rolle": "kellner",
+        "bild": "statist.rentner",
         "tun": "poliert Gläser hinter dem Tresen",
         "wann": "tag"
       }

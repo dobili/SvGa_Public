@@ -13,6 +13,7 @@ const {
 } = require("./gesamtsimulation-regeln.cjs");
 
 const MUENZEN_STRASSENSIEG = 10;
+const MUENZEN_BULLYSIEG = 40;
 const MUENZEN_CLIQUE = 100;
 const MUENZEN_RUNDE = 10;
 const AUSGAENGE = ["abgebrochen", "niederlage", "remis", "sieg"];
@@ -20,6 +21,8 @@ const AUSGAENGE = ["abgebrochen", "niederlage", "remis", "sieg"];
 function spielePartie(welt, st, b) {
   if (!welt.begegnungen.has(b)) st.meldungen.add(`Begegnung fehlt: ${b}`);
   const n = (st.partien[b] = (st.partien[b] || 0) + 1);
+  // Folge der Partien mit Karte (farbzaehlung.cjs: Anteil Weiß je Akt, 10.12.2026).
+  (st.partienfolge = st.partienfolge || []).push({ begegnung: b, karte: st.karte });
   const a = st.chaos
     ? st.chaos.ausgang(b)
     : AUSGAENGE[Math.min(n, AUSGAENGE.length) - 1];
@@ -53,8 +56,10 @@ function spielePartie(welt, st, b) {
  * Bully, gleich über welche Fassung der Begegnung (Vorgabe, 3 + 2); Sieg, Niederlagen und Clique.
  */
 function bullyErgebnis(welt, st, name, a) {
-  // Die 40 Münzen je erstem Sieg gibt die Nebenquest bullies.clique (quests.json), nicht die Partie.
-  if (a === "sieg") st.vars["bully" + name + "Besiegt"] = true;
+  if (a === "sieg" && !st.vars["bully" + name + "Besiegt"]) {
+    verdiene(st, MUENZEN_BULLYSIEG, "strasse");
+    st.vars["bully" + name + "Besiegt"] = true;
+  }
   if (a === "niederlage") {
     const n = "bully" + name + "Niederlagen";
     st.vars[n] = (st.vars[n] || 0) + 1;
@@ -170,4 +175,4 @@ function rueckmeldeknoten(welt, f, ergebnis) {
   return danach || f.knoten || null;
 }
 
-module.exports = { kaufeEin, spieleFolge, rueckmeldeknoten };
+module.exports = { kaufeEin, spieleFolge, rueckmeldeknoten, bullyErgebnis };

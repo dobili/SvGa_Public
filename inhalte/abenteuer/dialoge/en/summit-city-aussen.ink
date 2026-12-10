@@ -325,6 +325,11 @@ Red rock towers, and falcons circling above them. #sprecher:erzaehler
 -> END
 
 === weg_crossroads ===
+// S5, Spieltest 0.3.185 (10.12.2026): Vor der achten Nadel sperrt orte.json nur die Reise; der Abschied wartet.
+{nadelSummitCity < 1:
+    At the edge of town the road leads down to the geysers. First the Summit City pin, then onward. #sprecher:erzaehler
+    -> END
+}
 {abschiedSummitGesehen:
     Past Summit City the road levels out. Far ahead, the ground is steaming. #sprecher:erzaehler
     -> END

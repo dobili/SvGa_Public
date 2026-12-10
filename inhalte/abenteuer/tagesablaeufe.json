@@ -4172,7 +4172,7 @@
           "von": 18,
           "bis": 21,
           "karte": "wegSiliconDelacroix.faehre",
-          "feld": [16, 38],
+          "feld": [17, 38],
           "tut": "sitzt"
         },
         {
@@ -4180,7 +4180,7 @@
           "von": 21,
           "bis": 2,
           "karte": "wegSiliconDelacroix.faehre",
-          "feld": [16, 38],
+          "feld": [17, 38],
           "tut": "sitzt"
         },
         {
@@ -4193,7 +4193,7 @@
           "von": 5,
           "bis": 6,
           "karte": "wegSiliconDelacroix.faehre",
-          "feld": [16, 38],
+          "feld": [17, 38],
           "tut": "sitzt"
         }
       ]
@@ -4623,16 +4623,18 @@
           "von": 6,
           "bis": 10,
           "karte": "desertSprings.garage",
-          "feld": [9, 4],
-          "tut": "steht"
+          "feld": [9, 3],
+          "tut": "steht",
+          "blick": "unten"
         },
         {
           "art": "arbeit",
           "von": 10,
           "bis": 18,
           "karte": "desertSprings.garage",
-          "feld": [9, 4],
-          "tut": "steht"
+          "feld": [9, 3],
+          "tut": "steht",
+          "blick": "unten"
         },
         {
           "art": "freizeit",

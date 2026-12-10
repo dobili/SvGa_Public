@@ -6808,31 +6808,31 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 4, 110, 58],
+        "rahmen": [17, 34, 95, 73],
         "hinweis": "Oberdeck mit Bänken und Lüftern, Draufsicht"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 56, 110, 110],
+        "rahmen": [17, 72, 95, 111],
         "hinweis": "Wand des Deckhauses"
       },
       {
         "typ": "fenster",
-        "rahmen": [14, 70, 32, 86],
+        "rahmen": [26, 82, 39, 93],
         "hinweis": "Bullauge"
       },
       {
         "typ": "tuer",
-        "rahmen": [46, 74, 66, 110],
+        "rahmen": [49, 85, 63, 111],
         "hinweis": "Tür"
       },
       {
         "typ": "schild",
-        "rahmen": [74, 68, 104, 92],
+        "rahmen": [69, 80, 91, 98],
         "hinweis": "Schachbrett-Tafel"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 28.11.2026; im Maß der Figur skaliert 0,72 (10.12.2026)"
   },
   "fzKioskGemini": {
     "bauteile": [
@@ -8864,7 +8864,7 @@
       },
       {
         "typ": "schild",
-        "rahmen": [50, 76, 96, 92],
+        "rahmen": [41, 76, 88, 92],
         "hinweis": "STORE"
       },
       {
@@ -17514,6 +17514,11 @@
   "rv5Werkstatt": {
     "bauteile": [
       {
+        "typ": "schild",
+        "rahmen": [6, 47, 58, 56],
+        "hinweis": "Schild ALBESCU BIKES (Befund des Autors 10.12.2026, Nr. 42: Schnee auf dem Schild)"
+      },
+      {
         "typ": "dach",
         "rahmen": [0, 4, 64, 52],
         "hinweis": "Flachdach, Draufsicht"
@@ -20394,30 +20399,30 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 10, 46, 28],
-        "hinweis": "Schindeldach"
+        "rahmen": [1, 7, 47, 22],
+        "hinweis": "Schieferdach von oben"
       },
       {
         "typ": "wand",
-        "rahmen": [4, 26, 44, 46],
-        "hinweis": "Kassenhäuschen"
+        "rahmen": [2, 22, 46, 48],
+        "hinweis": "Kassenhäuschen, Front gerade zum Betrachter"
       },
       {
         "typ": "fenster",
-        "rahmen": [10, 30, 22, 38],
-        "hinweis": "Schalter"
+        "rahmen": [8, 27, 18, 39],
+        "hinweis": "Schalter mit Brett"
       },
       {
         "typ": "tuer",
-        "rahmen": [24, 30, 32, 46]
+        "rahmen": [25, 26, 35, 48]
       },
       {
         "typ": "schild",
-        "rahmen": [38, 30, 44, 40],
+        "rahmen": [37, 30, 44, 37],
         "hinweis": "Rettungsring"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 10.12.2026 (neues Bild B4)"
   },
   "sb27Fahrradstaender": {
     "bauteile": [

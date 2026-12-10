@@ -14684,7 +14684,7 @@
      "name": "museumTuer",
      "type": "ausloeser",
      "x": 224,
-     "y": 784,
+     "y": 752,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -14695,7 +14695,7 @@
      "name": "museumTuer",
      "type": "ausloeser",
      "x": 240,
-     "y": 784,
+     "y": 752,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17979,16 +17979,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19420,16 +19410,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19453,16 +19433,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19486,16 +19456,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19519,16 +19479,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19552,16 +19502,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19585,16 +19525,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19618,16 +19548,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19651,16 +19571,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19684,16 +19594,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19717,16 +19617,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19750,16 +19640,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19783,16 +19663,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -19816,16 +19686,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../####/####/####/####/####"
       }
      ]
     },
@@ -23104,7 +22964,7 @@
      "name": "iw18BahnhofMuseum",
      "type": "moebel",
      "x": 160,
-     "y": 640,
+     "y": 608,
      "width": 160,
      "height": 144,
      "rotation": 0,
@@ -23113,7 +22973,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 776
+       "value": 744
       },
       {
        "name": "kollision",

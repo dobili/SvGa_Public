@@ -325,6 +325,11 @@ Rote Felstürme, und darüber kreisen Falken. #sprecher:erzaehler
 -> END
 
 === weg_crossroads ===
+// S5, Spieltest 0.3.185 (10.12.2026): Vor der achten Nadel sperrt orte.json nur die Reise; der Abschied wartet.
+{nadelSummitCity < 1:
+    Am Ortsausgang führt die Straße hinunter zu den Geysiren. Erst die Nadel von Summit City, dann geht es weiter. #sprecher:erzaehler
+    -> END
+}
 {abschiedSummitGesehen:
     Hinter Summit City wird die Straße flacher. Weit vorn dampft der Boden. #sprecher:erzaehler
     -> END

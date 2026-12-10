@@ -841,6 +841,8 @@
     },
     "gc21FaehrhausUhr": {
       "quelle": "spiel/eigene/faehrhaus_uhr.png",
+      "quelle_fein": "spiel/eigene/f15/faehrhaus_uhr.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 96,
       "kollision": true,

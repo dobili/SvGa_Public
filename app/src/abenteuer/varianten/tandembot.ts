@@ -19,9 +19,9 @@ import {
   type Botstil,
   type Zugbewerter,
 } from "./botwahl";
+import { steinwert } from "../../schach/stellung";
 import { normalisiert, tandemFen, tandemzugAus, type Brettname, type Tandempartie } from "./tandem";
 
-const WERT: Record<Role, number> = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0 };
 const EINSETZBAR: readonly Role[] = ["queen", "rook", "bishop", "knight", "pawn"];
 
 /** Alle erlaubten Züge einer Crazyhouse-Stellung: Figurenzüge und Einsetzen aus der Tasche. */
@@ -51,7 +51,7 @@ function notwert(pos: Crazyhouse, zug: Move): number {
   nach.play(zug);
   if (nach.isCheckmate()) return Number.MAX_SAFE_INTEGER;
   const ziel = "from" in zug ? pos.board.get(zug.to) : undefined;
-  return ziel ? WERT[ziel.role] : 0;
+  return ziel ? steinwert(ziel.role) : 0;
 }
 
 /** Notplan ohne Engine: Matt, sonst bester Schlag, sonst zufällig. */

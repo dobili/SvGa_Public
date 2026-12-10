@@ -64,7 +64,7 @@ VAR tageszeit = "tag"
 === ankunft_zu_fuss ===
 {ankunftPortDelacroixGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Flutstrich an den Fassaden (S3); pd9StrichQ16 ist die Fahrbahnmarkierung, deshalb Schwenk aufs rosa Haus.
-    Der Deichweg endet am Kai von Port Delacroix. An allen Häusern läuft der braune Strich entlang. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+    Der Deichweg endet am Kai von Port Delacroix. An allen Häusern läuft der blasse braune Rand entlang. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
@@ -76,7 +76,8 @@ Ich kenne diese Luft. #sprecher:ambrose #stimmung:fern
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 28): keine Palme im Ausschnitt, Planen nur auf der Ruine.
 Schmale Häuser mit Balkonen aus geschmiedetem Eisen, Fensterläden in Grün und Blau. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Der Flutstrich ist jetzt an allen Häusern gezeichnet (S3, …Flut-Bilder). Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
-An den Hauswänden läuft in Hüfthöhe ein brauner Strich entlang, von Haus zu Haus, schnurgerade. #sprecher:erzaehler
+// Befund des Autors 10.12.2026 (S3 577da793f): Die Flutlinie ist blass und leicht unregelmäßig gezeichnet, der Text folgt dem Bild.
+An den Hauswänden läuft in Hüfthöhe ein blasser brauner Rand entlang, von Haus zu Haus, mal etwas höher, mal etwas tiefer. #sprecher:erzaehler
 * [„Was ist das?“]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Mama spricht, die Kamera kommt zu ihr zurück.
 - Da stand das Wasser. #sprecher:mutter #stimmung:nachdenklich #pause #schwenk:held
@@ -203,6 +204,10 @@ Vier Bretter auf dem Karren. Du schiebst ihn zur Turnhalle. #sprecher:erzaehler
 ~ reise("portDelacroix.turnhalle", "turnhalleAusgang")
 -> END
 
+=== bretter_nacht ===
+Für heute ist es zu spät. Die Nacht schläfst du im Notzelt neben Mama. #sprecher:erzaehler #licht:nacht #uhr:nacht
+->->
+
 === bretter_turnhalle ===
 ~ bretterTurnhalleGesehen = true
 In der Turnhalle sortiert Miss Odile, was du gebracht hast. Was nicht zusammenpasst, legt sie auch zusammen. #sprecher:erzaehler #musik:odile #schwenk:odile
@@ -212,6 +217,8 @@ Dann sieht er weg. #sprecher:erzaehler
 * [Zum Zelt gehen]
 - Remy packt die Trompete ein. Lou und er gehen hinaus, zum Hafen. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+// Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
+{tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
 Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
 Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
 Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus

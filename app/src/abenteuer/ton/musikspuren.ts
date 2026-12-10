@@ -20,7 +20,11 @@ import {
   type Spurangabe,
   type Spurname,
 } from "./spurenmischung";
-import { STUECK_BLENDE_S, Spurenstueck } from "./spurenspieler";
+import { MUSIK_AUS_S, Musikblende } from "./musikblende";
+import { Spurenstueck } from "./spurenspieler";
+
+/** Kürzeste Blende (Sekunden), damit eine Rampe nie auf ihren eigenen Startpunkt fällt. */
+const KUERZESTE_BLENDE_S = 0.01;
 
 /** Holt einen dekodierten Puffer über den Vorrat des Tonspielers (null, wenn die Datei fehlt). */
 export type Pufferholer = (
@@ -50,6 +54,8 @@ export class Musikspuren {
     private readonly ziel: AudioNode,
     private readonly hole: Pufferholer,
     private readonly vergiss: (schluessel: string) => void,
+    /** Gemeinsam mit dem Tonspieler: erst bis null aus, dann ein (ton/musikblende.ts). */
+    private readonly blende: Musikblende = new Musikblende(),
   ) {}
 
   /** Spielt das Stück schon (dann ändert ein neuer Wunsch nichts)? */
@@ -77,8 +83,9 @@ export class Musikspuren {
     if (!puffer.has("grund")) return false;
     if (!gilt()) return true;
     // Kam inzwischen ein anderes Stück in Spuren dazwischen, blendet es jetzt aus.
-    this.stoppe(STUECK_BLENDE_S);
-    const stueck = new Spurenstueck(this.ctx, this.ziel, angabe, a, puffer);
+    this.stoppe(MUSIK_AUS_S);
+    const ein = this.blende.einblenden(this.ctx.currentTime);
+    const stueck = new Spurenstueck(this.ctx, this.ziel, angabe, a, puffer, ein);
     stueck.setzeLage(this.lage);
     this.stueck = stueck;
     this.stamm = stamm;
@@ -91,7 +98,8 @@ export class Musikspuren {
     const stamm = this.stamm;
     if (!alt) return;
     this.stueck = null;
-    alt.stoppe(dauer, () => {
+    const bisStill = this.blende.ausblenden(this.ctx.currentTime, alt.gesamtpegel, dauer);
+    alt.stoppe(Math.max(bisStill, KUERZESTE_BLENDE_S), () => {
       if (this.stueck?.angabe === alt.angabe) return;
       for (const s of ["grund", "melodie", "zusatz"] as const)
         this.vergiss(spurschluessel(stamm, s));

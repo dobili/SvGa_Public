@@ -1708,7 +1708,7 @@
       "quelle": "spiel/eigene/werkstatt_albescu.png",
       "breite": 64,
       "hoehe": 80,
-      "dach": [[0, 4, 64, 52]],
+      "dach": [[0, 4, 64, 47], [0, 47, 6, 52], [58, 47, 64, 52]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",
@@ -4207,6 +4207,8 @@
     },
     "rvPavillonAchteck": {
       "quelle": "spiel/eigene/pavillon_achteck.png",
+      "quelle_fein": "spiel/eigene/f15/pavillon_achteck.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 144,
       "kollision": true,
@@ -4557,6 +4559,8 @@
     },
     "rv27Lochwand": {
       "quelle": "spiel/eigene/lochwand_werkzeug.png",
+      "quelle_fein": "spiel/eigene/f15/lochwand_werkzeug.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,
@@ -4571,6 +4575,8 @@
     },
     "rv27Laeufer": {
       "quelle": "spiel/eigene/laeufer_abgetreten.png",
+      "quelle_fein": "spiel/eigene/f15/laeufer_abgetreten.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": false,
@@ -4582,6 +4588,8 @@
     },
     "rv27Schliessfaecher": {
       "quelle": "spiel/eigene/schliessfaecher.png",
+      "quelle_fein": "spiel/eigene/f15/schliessfaecher.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -4608,6 +4616,8 @@
     },
     "rv27Kioskstand": {
       "quelle": "spiel/eigene/kioskstand.png",
+      "quelle_fein": "spiel/eigene/f15/kioskstand.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -4727,6 +4737,8 @@
     },
     "rv12Lastkahn": {
       "quelle": "spiel/eigene/lastkahn.png",
+      "quelle_fein": "spiel/eigene/f15/lastkahn.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 112,
       "hoehe": 48,
@@ -4741,6 +4753,8 @@
     },
     "rv12TvKamera": {
       "quelle": "spiel/eigene/tv_kamera.png",
+      "quelle_fein": "spiel/eigene/f15/tv_kamera.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

@@ -14,7 +14,7 @@
  * oberwelt/auftraege.ts, anbindung/partiestart.ts.
  */
 import { gegnerVon } from "../../engine/gegner";
-import { farbeAus } from "../anbindung/partiestart";
+import { ausgleichsfarbe } from "../regeln/farbausgleich";
 import type { Spieldaten } from "../daten/laden";
 import { gerechneteStaerke } from "../regeln/gegnerstaerke";
 import { staerkeDesHerausforderers } from "../regeln/herausforderer";
@@ -67,7 +67,7 @@ export function auftragDerRevanche(
     profil,
     zustand: NORMAL,
     staerke,
-    farbe: farbeAus("zufall", zufall),
+    farbe: ausgleichsfarbe(stand.farbbilanz ?? 0, zufall), // regeln/farbausgleich.ts
     format: { art: "partie" },
     startstellung: { art: "grundstellung" },
     deck: { karten: [] },

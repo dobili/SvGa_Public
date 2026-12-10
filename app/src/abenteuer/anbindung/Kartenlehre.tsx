@@ -22,7 +22,9 @@ import { Portraet } from "../dialog/Portraet";
 import { AMBROSE } from "../regeln/abwesenheit";
 import type { Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
+import { Legendensymbol } from "../../ui/werkzeuge/Pfeillegende";
 import { useLehrseiten, type Lehrseite } from "./kartenlehredaten";
+import type { Zeichenerklaerung } from "./zeichenerklaerung";
 import "../kartenlehre.css";
 
 /** Taste, die die Lehre schließt. */
@@ -31,7 +33,42 @@ const ESCAPE = "Escape";
 /** Was die Lehre zum Schluss sagt: „Weiter“ vor der Wirkung, „Verstanden“ beim Nachlesen. */
 export type Lehrabschluss = "weiter" | "fertig";
 
-/** Eine Seite: Brett (poppt auf), Text, Befund des Werkzeugs, Verweis ins Buch. */
+/**
+ * Die Zeichenerklärung unter dem Brett (Befund des Autors, 10.12.2026): jedes Zeichen am Brett
+ * mit Stichwort, darunter die Kennungen („W1 ungedeckte Figur“). Nichts, wenn das Brett leer ist.
+ */
+function Zeichenreihe({ erklaerung }: { readonly erklaerung: Zeichenerklaerung }) {
+  if (erklaerung.zeichen.length === 0 && erklaerung.kennungen.length === 0) return null;
+  return (
+    <figcaption
+      className="abenteuer-kartenlehre-zeichen"
+      data-testid="abenteuer-kartenlehre-zeichen"
+    >
+      <ul className="pfeillegende">
+        {erklaerung.zeichen.map((z) => (
+          <li key={`${z.zeichen}-${z.farbe}`}>
+            <Legendensymbol zeichen={z.zeichen} farbe={z.farbe} />
+            <span>{z.text}</span>
+          </li>
+        ))}
+      </ul>
+      {erklaerung.kennungen.length > 0 && (
+        <ul
+          className="abenteuer-kartenlehre-kennungen"
+          data-testid="abenteuer-kartenlehre-kennungen"
+        >
+          {erklaerung.kennungen.map((k) => (
+            <li key={k.kennung}>
+              <strong>{k.kennung}</strong> {k.text}
+            </li>
+          ))}
+        </ul>
+      )}
+    </figcaption>
+  );
+}
+
+/** Eine Seite: Brett (poppt auf), Zeichenerklärung, Text, Befund des Werkzeugs, Verweis ins Buch. */
 function Seite({
   seite,
   karte,
@@ -58,6 +95,7 @@ function Seite({
             beschriftung={tSpiel("kartenlehre.brett", { karte })}
             koordinaten={false}
           />
+          <Zeichenreihe erklaerung={seite.zeichen} />
         </figure>
       )}
       <p className="abenteuer-kartenlehre-text" aria-live="polite">

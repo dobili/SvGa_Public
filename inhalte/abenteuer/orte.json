@@ -3894,7 +3894,7 @@
           "wenn": "nadelSiliconBay",
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
-            "ausloeser": "zurueckSilicon"
+            "ausloeser": "relingHeck"
           }
         },
         {
@@ -4236,16 +4236,6 @@
           "art": "start"
         },
         {
-          "name": "zurueckSilicon",
-          "karte": "wegSiliconDelacroix.faehre",
-          "art": "uebergang",
-          "dialog": "weg-silicon-delacroix.zurueck_silicon",
-          "ziel": {
-            "karte": "siliconBay.hafen",
-            "ausloeser": "faehre"
-          }
-        },
-        {
           "name": "tafel",
           "karte": "wegSiliconDelacroix.faehre",
           "art": "gegenstand",
@@ -4258,14 +4248,16 @@
           "dialog": "weg-silicon-delacroix.fund_flaschenpost"
         },
         {
-          "name": "weiterDeich",
+          "name": "relingBug",
           "karte": "wegSiliconDelacroix.faehre",
-          "art": "uebergang",
-          "dialog": "weg-silicon-delacroix.bug",
-          "ziel": {
-            "karte": "wegSiliconDelacroix.deich",
-            "ausloeser": "zurueckFaehre"
-          }
+          "art": "dialog",
+          "dialog": "weg-silicon-delacroix.reling_bug"
+        },
+        {
+          "name": "relingHeck",
+          "karte": "wegSiliconDelacroix.faehre",
+          "art": "dialog",
+          "dialog": "weg-silicon-delacroix.reling_heck"
         },
         {
           "name": "zurueckFaehre",
@@ -4273,7 +4265,7 @@
           "art": "uebergang",
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
-            "ausloeser": "weiterDeich"
+            "ausloeser": "relingBug"
           }
         },
         {

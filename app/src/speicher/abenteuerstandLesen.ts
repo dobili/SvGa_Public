@@ -245,7 +245,15 @@ function listenAus(roh: Roh): Listenfelder {
 /** Laufende Aufgabenrunde, ihr Ergebnis und ihr Zwischenstand (R30 bis R32), grob geprüft. */
 function aufgabenAus(
   roh: Roh,
-): Pick<Abenteuerstand, "laufendeAufgaben" | "aufgabenergebnis" | "aufgabenzwischenstand"> {
+): Pick<
+  Abenteuerstand,
+  | "laufendeAufgaben"
+  | "aufgabenergebnis"
+  | "aufgabenzwischenstand"
+  | "aufgabenGesehen"
+  | "farbbilanz"
+  | "vorstellungen"
+> {
   return {
     laufendeAufgaben: istObjekt(roh.laufendeAufgaben)
       ? (roh.laufendeAufgaben as unknown as Aufgabenauftrag)
@@ -259,7 +267,28 @@ function aufgabenAus(
       Array.isArray(roh.aufgabenzwischenstand.ergebnisse)
         ? (roh.aufgabenzwischenstand as unknown as Aufgabenergebnis)
         : null,
+    ...gesehenAus(roh.aufgabenGesehen),
+    ...(typeof roh.farbbilanz === "number" && Number.isInteger(roh.farbbilanz)
+      ? { farbbilanz: roh.farbbilanz }
+      : {}),
+    // Betretene Karten (regeln/vorstellungen.ts); leer oder unlesbar: kein Feld.
+    ...vorstellungenAus(roh.vorstellungen),
   };
+}
+
+/** Betretene Karten (regeln/vorstellungen.ts): nur Texte; leer oder unlesbar: kein Feld. */
+function vorstellungenAus(roh: unknown): Pick<Abenteuerstand, "vorstellungen"> {
+  const texte = liste<unknown>(roh).filter((x): x is string => typeof x === "string");
+  return texte.length > 0 ? { vorstellungen: texte } : {};
+}
+
+/** Gedächtnis der Aufgaben (regeln/aufgabengedaechtnis.ts): nur Einträge mit Zahl; leer: keins. */
+function gesehenAus(roh: unknown): Pick<Abenteuerstand, "aufgabenGesehen"> {
+  if (!istObjekt(roh)) return {};
+  const eintraege = Object.entries(roh).filter(
+    (e): e is [string, number] => typeof e[1] === "number",
+  );
+  return eintraege.length > 0 ? { aufgabenGesehen: Object.fromEntries(eintraege) } : {};
 }
 
 /** Die offene Ergebniskarte (R6), grob geprüft; unlesbar → kein Feld. */

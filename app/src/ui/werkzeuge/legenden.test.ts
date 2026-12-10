@@ -21,7 +21,9 @@ describe("Legenden als Zeichenreihe", () => {
     for (const [id, reihe] of Object.entries(LEGENDEN)) {
       expect(mitSatz).toContain(id);
       expect(reihe.length).toBeGreaterThan(0);
-      expect(reihe.length).toBeLessThanOrEqual(4);
+      // Fünf seit dem Befund des Autors (10.12.2026): Jede Markierung am Brett wird erklärt,
+      // auch die Pfeile der sieben Warnsignale; Vollständigkeit geht vor Kürze.
+      expect(reihe.length).toBeLessThanOrEqual(5);
     }
   });
 });

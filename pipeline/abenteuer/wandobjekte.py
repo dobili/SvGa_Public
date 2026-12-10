@@ -11,6 +11,8 @@ zählt nicht). Liegt sie auf dem Boden, steht das Bild frei im Raum: Befund. Tü
 auch, dass Ober- oder Unterkante in der Wand oder in einer Wandöffnung liegt (links oder rechts Wand).
 Eine Tür in der Nordwand endet unten mit der Wand: Reicht ihre sichtbare Unterkante mehr als
 ``TUER_SPIEL`` Pixel auf den Boden, steht sie vor der Wand im Raum (Foto 01_tuer_b: eine Kachel tiefer).
+Dasselbe gilt für alles, was an der Nordwand hängt (Funde von S2, 9.12.2026: Garderobe in der Feuerwache
+eine Kachel zu tief, Rahmen 5 bis 6 px unter der Wand).
 Eingaben: Szenen inhalte/abenteuer/szenen/*.json, Katalog, deckende Bildränder.
 Ausgabe: Befunde mit Szene, Möbel, Feld; Ausnahmen mit Grund in ``AUSNAHMEN``.
 Aufruf: ``python -m pipeline.abenteuer.wandobjekte [--alle]``. Dauertest „0 Befunde“
@@ -36,9 +38,14 @@ WANDARTEN = {"tuer", "bild", "garderobe", "spiegel", "plakat", "wandschmuck", "w
 WANDNAME = re.compile(r"garderobe|wandregal|wandspiegel|wandhaken", re.I)
 RAND = 2  # so weit unter der sichtbaren Oberkante wird gemessen
 TUER_LUECKE = 2  # so viele Kacheln neben einer Tür darf die Wand der Öffnung entfernt sein
-TUER_SPIEL = 4  # so weit darf eine Nordtür unten auf den Boden reichen (Schwelle, Schatten)
+TUER_SPIEL = 4  # so weit darf eine Nordtür oder ein Wandbild unten auf den Boden reichen (Schwelle, Schatten)
 # (Szenenanfang, Möbel) → Grund.
-AUSNAHMEN: dict[tuple[str, str], str] = {}
+_ZU_HOCH = "höher als die Wandfläche (34 bis 36 px auf 32 px): ragt 4 bis 5 px auf die Lippe oder den Boden"
+AUSNAHMEN: dict[tuple[str, str], str] = {
+    ("capital-arena-halle", "ca27TurniertafelGross"): _ZU_HOCH,
+    ("capital-arena-ubahnhof", "ci8GraffitiSchrift"): _ZU_HOCH,
+    ("capital-arena-ubahnhof", "ci8GraffitiBlume"): _ZU_HOCH,
+}
 
 
 @dataclass
@@ -110,7 +117,7 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[Be
         tuer = angabe.get("art") == "tuer"
         spalten = range(int(stueck["x"] // K), int((stueck["x"] + stueck["breite"] - 1) // K) + 1)
         auf_wand = _wand(zeilen, oben) or (tuer and _tuerplatz(zeilen, spalten, (oben[1], unten[1])))
-        if tuer and _wand(zeilen, oben) and not _wand(zeilen, unten):
+        if _wand(zeilen, oben) and not _wand(zeilen, unten):
             unterkante = stueck["y"] + rand[3] * stueck["hoehe"] / angabe["hoehe"]
             auf_wand = ueber_boden(zeilen, oben, unterkante) <= TUER_SPIEL
         if not auf_wand and not ausgenommen(name, stueck["name"]):

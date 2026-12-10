@@ -29,6 +29,12 @@ def test_garderobe_mitten_im_raum_haengt_in_der_luft():
     assert _befunde({"moebel": "iw9GarderobeHelm", "feld": [1, 1], "an_wand": True}) == []
 
 
+def test_garderobe_eine_kachel_zu_tief_haengt_ueber_dem_boden():
+    """Funde von S2: Garderobe der Feuerwache mit der Oberkante in der Wand, unten eine Kachel tiefer."""
+    zu_tief = {"moebel": "iw9GarderobeHelm", "feld": [1, 2], "an_wand": True}
+    assert len(_befunde(zu_tief)) == 1
+
+
 def test_suedtuer_in_der_wandluecke_ist_richtig():
     assert _befunde({"moebel": "rv5TuerSuedHolz", "feld": [3, 5], "an_wand": True}) == []
 

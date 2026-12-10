@@ -496,8 +496,8 @@
      "id": 5,
      "name": "iw9GarderobeHelm",
      "type": "moebel",
-     "x": 48,
-     "y": 32,
+     "x": 64,
+     "y": 20,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -506,12 +506,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 0
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": true
+       "value": false
       }
      ]
     },

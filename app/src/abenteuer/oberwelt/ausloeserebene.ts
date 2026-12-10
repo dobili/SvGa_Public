@@ -155,14 +155,16 @@ export function triffAusloeser(
   const darauf = mitVorrang(alle.filter((a) => a.x === held.x && a.y === held.y));
   const davor =
     mitVorrang(alle.filter((a) => a.x === held.x + vorne.x && a.y === held.y + vorne.y)) ??
-    ueberTheke(alle, held, vorne, frei);
+    ueberTheke(alle, held, vorne, frei) ??
+    (darauf ? null : dingInDerNaehe(alle, held, vorne));
   // Ein Ding unter den Füßen (kein Durchgang) tritt hinter die Figur zurück, die man ansieht.
   const figurVorne = davor?.typ === "figur" && darauf?.typ === "ausloeser" && !darauf.durchgang;
   return { treffer: figurVorne ? davor : (darauf ?? davor), darauf };
 }
 
 /**
- * Die Felder, von denen aus der Held ein Ziel anspricht oder ansieht: die vier Nachbarn, bei einer
+ * Die Felder, von denen aus der Held ein Ziel anspricht oder ansieht: die vier Nachbarn (bei einem
+ * Ding alle acht, seit dem Umkreis vom 10.12.2026), bei einer
  * Figur oder einem Statisten dazu die Felder zwei weiter, wenn dazwischen gesperrt ist (über die
  * Theke, wie triffAusloeser). Warum: Prüfungen der Erreichbarkeit (uebergangslauf.test.ts) sollen
  * dieselbe Regel nutzen wie das Spiel. Beispiel: Okoro (16, 6), Theke (16, 7) → auch (16, 8).
@@ -173,9 +175,45 @@ export function ansprechfelder(
 ): { readonly x: number; readonly y: number }[] {
   const richtungen = Object.values(KACHEL_VOR);
   const nah = richtungen.map((r) => ({ x: ziel.x + r.x, y: ziel.y + r.y }));
-  if (ziel.typ === "ausloeser") return nah;
+  // Dinge auch schräg (Umkreis, dingInDerNaehe): von allen acht Nachbarfeldern.
+  const schraeg = [-1, 1].flatMap((dx) =>
+    [-1, 1].map((dy) => ({ x: ziel.x + dx, y: ziel.y + dy })),
+  );
+  if (ziel.typ === "ausloeser") return [...nah, ...schraeg];
   const zu = richtungen.filter((r) => !frei(ziel.x + r.x, ziel.y + r.y));
   return [...nah, ...zu.map((r) => ({ x: ziel.x + 2 * r.x, y: ziel.y + 2 * r.y }))];
+}
+
+/**
+ * Ein Ding im Umkreis (Befund 37 des Autors, 10.12.2026: „Ansehen“ am Kai war zu genau, man musste
+ * ein bestimmtes Feld treffen). Trifft der Held direkt nichts, zählt ein Ding (kein Übergang, keine
+ * Figur) schräg vor ihm, dann neben ihm, in dieser Reihenfolge. Direkte Treffer gehen immer vor;
+ * so stören sich benachbarte Auslöser nicht. Nicht dazu: Dinge hinter dem Helden (er sieht sie
+ * nicht an) und Dinge zwei Felder weit (über eine Theke greift er nur Menschen). Übergänge bleiben
+ * genau (sonst wechselte die Karte im Vorbeigehen), Figuren spricht man weiter von vorn an.
+ * Beispiel: Held (5, 5) nach oben, Schiff auf (6, 4) schräg rechts vorn → Treffer Schiff.
+ */
+function dingInDerNaehe(
+  alle: readonly Ausloeser[],
+  held: { readonly x: number; readonly y: number },
+  vorne: { readonly x: number; readonly y: number },
+): Ausloeser | null {
+  if (vorne.x === 0 && vorne.y === 0) return null;
+  const links = { x: vorne.y, y: -vorne.x };
+  const rechts = { x: -vorne.y, y: vorne.x };
+  const reihe = [
+    { x: vorne.x + links.x, y: vorne.y + links.y },
+    { x: vorne.x + rechts.x, y: vorne.y + rechts.y },
+    links,
+    rechts,
+  ];
+  for (const v of reihe) {
+    const ding = alle.find(
+      (a) => a.typ === "ausloeser" && !a.durchgang && a.x === held.x + v.x && a.y === held.y + v.y,
+    );
+    if (ding) return ding;
+  }
+  return null;
 }
 
 /** Figur oder Statist zwei Felder vor dem Helden, wenn das Feld dazwischen gesperrt ist. */

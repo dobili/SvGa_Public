@@ -205,3 +205,39 @@ describe("triffAusloeser über die Theke (Spieltest 8.12.2026, Hector)", () => {
     expect(triffAusloeser([kasse], { x: 6, y: 5, richtung: "oben" }, theke).treffer).toBeNull();
   });
 });
+
+describe("triffAusloeser im Umkreis (Befund 37, 10.12.2026: Ansehen am Kai)", () => {
+  const schiff: Ausloeser = { name: "anleger", x: 6, y: 4, typ: "ausloeser" };
+  const held = { x: 5, y: 5, richtung: "oben" };
+
+  it("trifft ein Ding schräg vorn und neben dem Helden", () => {
+    expect(triffAusloeser([schiff], held).treffer).toBe(schiff);
+    const seitlich = { ...schiff, x: 4, y: 5 };
+    expect(triffAusloeser([seitlich], held).treffer).toBe(seitlich);
+  });
+
+  it("nicht hinter dem Helden, nicht zwei Felder weit", () => {
+    expect(triffAusloeser([{ ...schiff, x: 5, y: 6 }], held).treffer).toBeNull();
+    expect(triffAusloeser([{ ...schiff, x: 6, y: 6 }], held).treffer).toBeNull();
+    expect(triffAusloeser([{ ...schiff, x: 5, y: 3 }], held).treffer).toBeNull();
+  });
+
+  it("direkt davor geht vor, schräg links vor schräg rechts", () => {
+    const vorn: Ausloeser = { name: "plakat", x: 5, y: 4, typ: "ausloeser" };
+    const links: Ausloeser = { name: "bank", x: 4, y: 4, typ: "ausloeser" };
+    expect(triffAusloeser([schiff, vorn], held).treffer).toBe(vorn);
+    expect(triffAusloeser([schiff, links], held).treffer).toBe(links);
+  });
+
+  it("Übergänge und Figuren bleiben genau", () => {
+    const tor: Ausloeser = { name: "tor", x: 6, y: 4, typ: "ausloeser", durchgang: ["oben"] };
+    const ruben: Ausloeser = { name: "ruben", x: 6, y: 4, typ: "figur" };
+    expect(triffAusloeser([tor], held).treffer).toBeNull();
+    expect(triffAusloeser([ruben], held).treffer).toBeNull();
+  });
+
+  it("wer auf einem Ding steht, trifft das, nicht eines daneben", () => {
+    const darunter: Ausloeser = { name: "matte", x: 5, y: 5, typ: "ausloeser" };
+    expect(triffAusloeser([schiff, darunter], held).treffer).toBe(darunter);
+  });
+});

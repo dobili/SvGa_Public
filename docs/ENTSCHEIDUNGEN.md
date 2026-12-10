@@ -9992,3 +9992,9 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   oder Bild 600 ms, die erste Zeile eines Gesprächs 300 ms (dialog/schrittschutz.ts). Jede
   Dialogzeile wartet mit allen Anweisungen auf die Szene der neuen Karte, höchstens 8 Sekunden
   (useBuehne.ts, szenebereit.ts).
+- **Geist in Erzählzeilen, Lagen über eine Partie (Durchläufe 9.12.2026, S5 Punkte 4 und 5):**
+  `#gehe:ambrose>…` lässt Ambrose auch in einer Erzählzeile erscheinen (regeln/begleiter.ts,
+  geistDerZeile), der Geist erscheint vor den Wegen, `#erinnerung:aus` gilt auch auf
+  Erinnerungskarten. Figuren, die ein Gespräch mit `#stelle`/`#gehe` versetzt, behalten Feld und
+  Haltung über einen Neuaufbau der Karte (Partie), bis der Held die Karte verlässt; nur im
+  Speicher, nach dem Neuladen gilt die Szene (oberwelt/figurlagen.ts, figurlagenschicht.ts).

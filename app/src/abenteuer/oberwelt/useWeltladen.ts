@@ -26,7 +26,9 @@ import { variablenAusBesitz, variablenNachBesuch } from "../regeln/dialogvariabl
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { fehlertext } from "../texte/texte";
 import { szeneAus, type Oberweltkern } from "./kern";
-import { legeSchlafen, raeumeKarteAb, zeigeKarte } from "./oberweltspiel";
+import { legeSchlafen, raeumeKarteAb, szeneVon, zeigeKarte } from "./oberweltspiel";
+import { stelleGemerkte } from "./figurlagenschicht";
+import { wennSzeneBereit } from "./szenebereit";
 import { KACHEL, type Ausloesertreffer } from "./szene";
 import { phase, stundeJetzt } from "../regeln/spieluhr";
 import { lichtJetzt } from "./uhrtoenung";
@@ -229,6 +231,11 @@ function starteSpiel(
     anmelden,
   );
   k.spiel.current = spiel;
+  // Wen ein Gespräch versetzt hatte, steht nach dem Neuaufbau (Partie) wieder dort (figurlagen.ts).
+  wennSzeneBereit(spiel, () => {
+    const z = szeneVon(spiel)?.fuehrungszugang();
+    if (z) stelleGemerkte(z, w.kennung);
+  });
   return () => spiel.events.off(BELEBUNG_EREIGNIS, statisten);
 }
 

@@ -1343,3 +1343,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       ruhigen Zug. (3) Tippe in einem Gespräch zweimal schnell auf „Weiter“ oder den Aktionsknopf:
       Keine Zeile wird übersprungen, Zeilen mit Brett oder Bild bleiben etwas länger stehen.
       **Antwort:** „N3432 ok“ oder „N3432: Notiz“.
+- [ ] N3433. **Ambrose geht, Sitzende bleiben sitzen (Schach-Abenteuer):** (1) Auf dem Dachboden
+      in der Lektion („Ambrose geht am Fenster auf und ab“) und in Ghost Town („Er stellt sich
+      neben dich“) geht Ambrose wirklich, auch in Erzählzeilen. (2) In der Hütte in Summit City
+      setzt sich Mama vor dem Clubkampf in den Sessel; nach der Partie sitzt sie noch dort. Nach
+      der Fernpartie im Saloon ist Victor noch zu sehen.
+      **Antwort:** „N3433 ok“ oder „N3433: Notiz“.

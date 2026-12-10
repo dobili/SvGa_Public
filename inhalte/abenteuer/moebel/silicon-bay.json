@@ -1623,6 +1623,8 @@
     },
     "sb5Lab": {
       "quelle": "spiel/eigene/werk_halle.png",
+      "quelle_fein": "spiel/eigene/f15/werk_halle.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 96,
       "kollision": true,
@@ -5915,6 +5917,8 @@
     },
     "sb27Serverschrank": {
       "quelle": "spiel/eigene/serverschrank.png",
+      "quelle_fein": "spiel/eigene/f15/serverschrank.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -5941,6 +5945,8 @@
     },
     "sb27Loungesofa": {
       "quelle": "spiel/eigene/loungesofa.png",
+      "quelle_fein": "spiel/eigene/f15/loungesofa.png",
+      "fein": 1.5,
       "sitzkante": 0.81,
       "breite": 48,
       "hoehe": 32,
@@ -5964,6 +5970,8 @@
     },
     "sb27Fahrradstaender": {
       "quelle": "spiel/eigene/fahrradstaender_glas.png",
+      "quelle_fein": "spiel/eigene/f15/fahrradstaender_glas.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,
@@ -5992,6 +6000,8 @@
     },
     "sb27Weihnachtsbaum": {
       "quelle": "spiel/eigene/weihnachtsbaum_gross.png",
+      "quelle_fein": "spiel/eigene/f15/weihnachtsbaum_gross.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 80,
       "kollision": true,
@@ -6055,6 +6065,8 @@
     },
     "sb27Sitzinsel": {
       "quelle": "spiel/eigene/sitzinsel.png",
+      "quelle_fein": "spiel/eigene/f15/sitzinsel.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -6083,6 +6095,8 @@
     },
     "sb27Infostele": {
       "quelle": "spiel/eigene/infostele.png",
+      "quelle_fein": "spiel/eigene/f15/infostele.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 48,
       "kollision": true,
@@ -6109,6 +6123,8 @@
     },
     "sb27DachLueftung": {
       "quelle": "spiel/eigene/dach_lueftung_gross.png",
+      "quelle_fein": "spiel/eigene/f15/dach_lueftung_gross.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,
@@ -6121,6 +6137,8 @@
     },
     "sb27DachPflanzkaesten": {
       "quelle": "spiel/eigene/dach_pflanzkaesten.png",
+      "quelle_fein": "spiel/eigene/f15/dach_pflanzkaesten.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": false,
@@ -6536,6 +6554,8 @@
     },
     "sb12TuerKartenleser": {
       "quelle": "spiel/eigene/tuer_kartenleser.png",
+      "quelle_fein": "spiel/eigene/f15/tuer_kartenleser.png",
+      "fein": 1.5,
       "breite": 24,
       "hoehe": 32,
       "kollision": false,
@@ -6547,6 +6567,8 @@
     },
     "sb12Plattenkiste": {
       "quelle": "spiel/eigene/plattenkiste.png",
+      "quelle_fein": "spiel/eigene/f15/plattenkiste.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

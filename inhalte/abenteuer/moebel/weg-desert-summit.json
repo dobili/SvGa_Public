@@ -1140,6 +1140,8 @@
     },
     "wds6Felsbogen": {
       "quelle": "spiel/eigene/felsbogen_rot.png",
+      "quelle_fein": "spiel/eigene/f15/felsbogen_rot.png",
+      "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
       "kollision": true,
@@ -1298,6 +1300,8 @@
     },
     "wdsPoolKakteen": {
       "quelle": "spiel/eigene/pool_kakteen.png",
+      "quelle_fein": "spiel/eigene/f15/pool_kakteen.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 64,
       "kollision": true,
@@ -1339,6 +1343,8 @@
     },
     "wds20WegweiserErde": {
       "quelle": "spiel/eigene/wegweiser_erde.png",
+      "quelle_fein": "spiel/eigene/f15/wegweiser_erde.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1352,6 +1358,8 @@
     },
     "wds30WegweiserBerg": {
       "quelle": "spiel/eigene/wegweiser_berg.png",
+      "quelle_fein": "spiel/eigene/f15/wegweiser_berg.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

@@ -1022,6 +1022,8 @@
     },
     "sd12ContainerHilfe": {
       "quelle": "spiel/eigene/container_hilfsgueter.png",
+      "quelle_fein": "spiel/eigene/f15/container_hilfsgueter.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 32,
       "kollision": true,

@@ -1448,6 +1448,8 @@
     },
     "gt8HuetteA": {
       "quelle": "spiel/eigene/huette_bretter_a.png",
+      "quelle_fein": "spiel/eigene/f15/huette_bretter_a.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "kollision": true,
@@ -1805,6 +1807,8 @@
     },
     "gt20RegalVerstaubt": {
       "quelle": "spiel/eigene/regal_verstaubt.png",
+      "quelle_fein": "spiel/eigene/f15/regal_verstaubt.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1831,6 +1835,8 @@
     },
     "gt21WuestensteinRot": {
       "quelle": "spiel/eigene/wuestenstein_rot.png",
+      "quelle_fein": "spiel/eigene/f15/wuestenstein_rot.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1852,6 +1858,8 @@
     },
     "gt21WuestensteinRotGross": {
       "quelle": "spiel/eigene/wuestenstein_rot_gross.png",
+      "quelle_fein": "spiel/eigene/f15/wuestenstein_rot_gross.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1873,6 +1881,8 @@
     },
     "gt21Kieshaufen": {
       "quelle": "spiel/eigene/kieshaufen.png",
+      "quelle_fein": "spiel/eigene/f15/kieshaufen.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1894,6 +1904,8 @@
     },
     "gt21FensterVernagelt": {
       "quelle": "spiel/eigene/fenster_vernagelt.png",
+      "quelle_fein": "spiel/eigene/f15/fenster_vernagelt.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -1907,6 +1919,8 @@
     },
     "gt27TraenkeTrocken": {
       "quelle": "spiel/eigene/traenke_trocken.png",
+      "quelle_fein": "spiel/eigene/f15/traenke_trocken.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -2102,6 +2116,8 @@
     },
     "gt12Frisierstuhl": {
       "quelle": "spiel/eigene/frisierstuhl.png",
+      "quelle_fein": "spiel/eigene/f15/frisierstuhl.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -2152,6 +2168,8 @@
     },
     "gt12Postfaecher": {
       "quelle": "spiel/eigene/postfaecher.png",
+      "quelle_fein": "spiel/eigene/f15/postfaecher.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -2219,6 +2237,8 @@
     },
     "gt12AmbossHufeisen": {
       "quelle": "spiel/eigene/amboss_hufeisen.png",
+      "quelle_fein": "spiel/eigene/f15/amboss_hufeisen.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,

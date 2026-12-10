@@ -250,7 +250,8 @@
     {
       "name": "pops",
       "feld": [23, 11]
-    }
+    },
+    { "name": "zane", "feld": [22, 5], "blick": "links" }
   ],
   "belebung": [
     {

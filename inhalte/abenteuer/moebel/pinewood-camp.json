@@ -526,20 +526,8 @@
       "art": "feuer",
       "zustand": "gebraucht",
       "stil": "natur",
-      "maske_fein": [
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "############",
-        "############",
-        "##..####..##",
-        "...######...",
-        "..########..",
-        "...######..."
-      ],
+      "maske_fein": ["############", "############", "############", "############", "############", "############", "############", "############", "############", "############", "############", "############"],
+      "maske_fein_von_hand": "Stämme und Feuer sperren ganz, auch die Ecken (sonst leere Nischen hinter den Figuren am Feuer, fussstreifen.py); vorher waren der obere Stamm und die Enden der Seitenstämme begehbar, Juno stand als Begleiterin auf dem Stamm (Spieltest 0.3.181, S5 Akt 4, über S4 und Hauptchat 10.12.2026)",
       "sortierlinie": 40
     },
     "cp8Waschhaus": {

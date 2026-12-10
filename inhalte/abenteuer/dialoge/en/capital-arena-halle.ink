@@ -176,21 +176,21 @@ VAR nadelSummitCity = 0
 {
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
     Round one against Bea Lindqvist, table two. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
-    Bea is Mae's big sister. She learned from Mrs. Okafor. #sprecher:erzaehler #gehe:held>12,13;bea>15,13
-    She waits, and wants a draw from anyone who gets impatient. #sprecher:erzaehler #stelle:held>12,13>sitzt:rechts #stelle:bea>15,13>sitzt:links
+    Bea is Mae's big sister. She learned from Mrs. Okafor. #sprecher:erzaehler #gehe:held>12,13;bea>15,14
+    She waits, and wants a draw from anyone who gets impatient. #sprecher:erzaehler #stelle:held>12,13>sitzt:rechts
     -> runde1_spielen
 - not gespielt(ausgangCapitalArenaRunde2) or (alleGespielt() and ausgangCapitalArenaRunde2 != "sieg"):
     Round two against Marcus Oyelaran, table four. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
-    He sees every fork before it's there. He's fast and loud with his moves. #sprecher:erzaehler #gehe:held>10,13;marcus>7,13
-    You sit down across from him. #sprecher:erzaehler #stelle:held>10,13>sitzt:links #stelle:marcus>7,13>sitzt:rechts
+    He sees every fork before it's there. He's fast and loud with his moves. #sprecher:erzaehler #gehe:held>10,13;marcus>7,14
+    You sit down across from him. #sprecher:erzaehler #stelle:held>10,13>sitzt:links
     -> runde2_spielen
 - not gespielt(ausgangCapitalArenaRunde3) or (alleGespielt() and ausgangCapitalArenaRunde3 != "sieg"):
     Table one. Sinclair against … #sprecher:turnierleiterin #stimmung:ernst #musik:aus
     -> runde3_vorher
 - else:
     Round four against Tobias Wren, table six, with a fixed clock: five minutes for the whole game, plus three seconds for every move. #sprecher:turnierleiterin #stimmung:neutral
-    He plays as if the house were on fire. You treat the clock like a piece you mustn't forget. #sprecher:erzaehler #gehe:held>17,16;tobias>20,16
-    But it isn't the king. You don't have to save it at any cost. #sprecher:erzaehler #stelle:held>17,16>sitzt:rechts #stelle:tobias>20,16>sitzt:links
+    He plays as if the house were on fire. You treat the clock like a piece you mustn't forget. #sprecher:erzaehler #gehe:held>17,16;tobias>20,17
+    But it isn't the king. You don't have to save it at any cost. #sprecher:erzaehler #stelle:held>17,16>sitzt:rechts
     -> runde4_spielen
 }
 

@@ -43,6 +43,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from pipeline.abenteuer.anwesenheit_einstiege import fremde_knoten, gehoert_fremd
 from pipeline.abenteuer.anwesenheit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.anwesenheit_handlung import handelnde
 from pipeline.abenteuer.begleitende import feste_begleitung
@@ -263,8 +264,11 @@ def _einstiegsfunde(welt: Welt, dialog: str, karte: str, ort: str, daten: Path) 
     if start is None or ort in welt.erinnerungsorte:
         return []
     funde = []
+    fremd = fremde_knoten(welt.einstiege, dialog, karte)
     for index in sorted(erreichbar(fluss, start)):
         zeile = fluss.zeilen[index]
+        if gehoert_fremd(zeile.knoten, fremd, knoten):  # Tunnel einer Datei mit mehreren Figuren (Bullies)
+            continue
         text, _, marken = zeile.text.partition(" #")
         marken = "#" + marken
         if "#erinnerung" in marken or not text.strip() or text.lstrip()[:1] in "~*+-={/":

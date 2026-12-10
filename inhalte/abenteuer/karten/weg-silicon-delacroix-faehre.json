@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 277,
+ "nextobjectid": 291,
  "layers": [
   {
    "id": 1,
@@ -11416,12 +11416,12 @@
     },
     {
      "id": 183,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 278,
-     "y": 680,
-     "width": 36,
-     "height": 24,
+     "x": 272,
+     "y": 672,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -11434,21 +11434,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
@@ -12979,12 +12964,12 @@
     },
     {
      "id": 249,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 150,
-     "y": 680,
-     "width": 36,
-     "height": 24,
+     "x": 144,
+     "y": 672,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -12997,32 +12982,17 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 250,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 150,
-     "y": 760,
-     "width": 36,
-     "height": 24,
+     "x": 144,
+     "y": 752,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13035,32 +13005,17 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 251,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 278,
-     "y": 760,
-     "width": 36,
-     "height": 24,
+     "x": 272,
+     "y": 752,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13073,32 +13028,17 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 252,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 150,
-     "y": 840,
-     "width": 36,
-     "height": 24,
+     "x": 144,
+     "y": 832,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13111,32 +13051,17 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 253,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 278,
-     "y": 840,
-     "width": 36,
-     "height": 24,
+     "x": 272,
+     "y": 832,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13149,32 +13074,17 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 254,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 150,
-     "y": 920,
-     "width": 36,
-     "height": 24,
+     "x": 144,
+     "y": 912,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13187,32 +13097,17 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 255,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 278,
-     "y": 920,
-     "width": 36,
-     "height": 24,
+     "x": 272,
+     "y": 912,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13225,21 +13120,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
@@ -13564,12 +13444,12 @@
     },
     {
      "id": 269,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 150,
-     "y": 616,
-     "width": 36,
-     "height": 24,
+     "x": 144,
+     "y": 608,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13582,32 +13462,17 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 270,
-     "name": "rv8Wartebank",
+     "name": "fzDeckbank",
      "type": "moebel",
-     "x": 278,
-     "y": 616,
-     "width": 36,
-     "height": 24,
+     "x": 272,
+     "y": 608,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13620,21 +13485,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../#########.../............/............"
       }
      ]
     },
@@ -13768,6 +13618,328 @@
        "name": "tiefe",
        "type": "int",
        "value": 1016
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 277,
+     "name": "fzRettungsinsel",
+     "type": "moebel",
+     "x": 128,
+     "y": 240,
+     "width": 32,
+     "height": 24,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 256
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 278,
+     "name": "fzRettungsinselR",
+     "type": "moebel",
+     "x": 320,
+     "y": 240,
+     "width": 32,
+     "height": 24,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 256
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 279,
+     "name": "fzPilzluefter",
+     "type": "moebel",
+     "x": 176,
+     "y": 416,
+     "width": 16,
+     "height": 24,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 432
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 280,
+     "name": "fzPilzluefter",
+     "type": "moebel",
+     "x": 288,
+     "y": 416,
+     "width": 16,
+     "height": 24,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 432
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 281,
+     "name": "fzWestenkiste",
+     "type": "moebel",
+     "x": 144,
+     "y": 576,
+     "width": 48,
+     "height": 24,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 592
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 282,
+     "name": "fzFeuerloescher",
+     "type": "moebel",
+     "x": 178,
+     "y": 544,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 552
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 283,
+     "name": "fzKlampe",
+     "type": "moebel",
+     "x": 192,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 284,
+     "name": "fzKlampe",
+     "type": "moebel",
+     "x": 272,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 285,
+     "name": "fzKlampe",
+     "type": "moebel",
+     "x": 208,
+     "y": 1152,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1160
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 286,
+     "name": "fzKlampe",
+     "type": "moebel",
+     "x": 256,
+     "y": 1152,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1160
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 287,
+     "name": "fzRauchverbot",
+     "type": "moebel",
+     "x": 192,
+     "y": 96,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 288,
+     "name": "fzDecktisch",
+     "type": "moebel",
+     "x": 208,
+     "y": 304,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 328
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 289,
+     "name": "fzDeckbankLaengs",
+     "type": "moebel",
+     "x": 128,
+     "y": 320,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 290,
+     "name": "fzDeckbankLaengsR",
+     "type": "moebel",
+     "x": 320,
+     "y": 320,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
       },
       {
        "name": "kollision",

@@ -171,7 +171,8 @@
   "figuren": [
     {
       "name": "tomas",
-      "feld": [9, 4]
+      "feld": [9, 4],
+      "blick": "rechts"
     },
     {
       "name": "mira",
@@ -182,7 +183,7 @@
     {
       "name": "dot",
       "feld": [10, 4],
-      "blick": "rechts"
+      "blick": "links"
     }
   ],
   "zustand": ["gebraucht", "alt", "neu"],

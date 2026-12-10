@@ -256,6 +256,7 @@ Unter ihrem Fuß ist ein Feld eingebrannt. #sprecher:erzaehler
     -> END
 }
 An der Wand der Holzfällerhütte ist ein Springer aus Kreide gemalt. Darunter, klein: „K4. Wer das Wort kennt, spielt mit.“ #sprecher:erzaehler
+Ganz unten ein kleiner Pfeil, daneben: „Capital“. #sprecher:erzaehler
 {not abschiedGesehen:
     Wieder dieser Springer. Er reist schneller als wir. #sprecher:ambrose #stimmung:laechelt
 }

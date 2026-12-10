@@ -307,6 +307,7 @@ Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #sti
 }
 On the wall of the container behind the rest stop, a knight is drawn in chalk. #sprecher:erzaehler
 Underneath, very small: “K2. If you know the word, you're in.” #sprecher:erzaehler
+At the very bottom a small arrow, and next to it: “Diner”. #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
     A club without a house. The best clubs I knew had nothing but a table and a stove. #sprecher:ambrose #stimmung:laechelt
 }

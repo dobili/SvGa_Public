@@ -179,7 +179,8 @@
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "wzStuhlRechts": {
-      "quelle": "spiel/generic/generic_125.png",
+      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/12_Kitchen_Black_Shadow_Singles_16x16/Kitchen_Shadow_Singles_282.png",
+      "hinweis": "Bild nach rechts blickend (Kitchen 282); vorher generic_125, das denselben Stuhl nach links zeigt: Am Clubtisch der Kantine Ironwood standen beide Stühle mit der Lehne rechts (Befund des Autors 9.12.2026, Sammlung Nr. 7, stuhlblick.py)",
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -188,7 +189,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "sortierlinie": 18,
-      "maske_fein": ["....", "....", "....", "####", "####", "###.", "....", "...."],
+      "maske_fein": ["....", "....", "....", "####", "####", ".#..", "....", "...."],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "wzSofa": {

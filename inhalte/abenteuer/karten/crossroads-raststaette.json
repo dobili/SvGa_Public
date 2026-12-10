@@ -1356,7 +1356,7 @@
      "name": "mf5Spuele",
      "type": "moebel",
      "x": 160,
-     "y": 34,
+     "y": 36,
      "width": 32,
      "height": 16,
      "rotation": 0,
@@ -1364,8 +1364,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 42
+       "type": "float",
+       "value": 48.001
       },
       {
        "name": "kollision",

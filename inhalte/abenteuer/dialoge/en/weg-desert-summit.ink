@@ -262,6 +262,7 @@ My rig's up at the pull-out on the mountain road. Have a look at it when you pas
 }
 A chalk knight is drawn on the side wall of the diner, right next to a narrow door. #sprecher:erzaehler
 Below it, very small: “Knock three times.” #sprecher:erzaehler
+At the very bottom a small arrow, and next to it: “Lumberjacks”. #sprecher:erzaehler
 ~ kreide3Gezaehlt = true
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
 ~ gibFund("kreide3")

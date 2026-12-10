@@ -9974,3 +9974,14 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   Hintergrund und Verschwinden; ein neuer Finger löst einen hängenden ab (Befund des Autors: etwa
   einmal am Tag lief der Held allein weiter, nur ein Neustart half).
 - **Dialog:** mehr Abstand zwischen letztem Satz und „Weiter“.
+
+## Spülen und Stuhlblick (9.12.2026, Spieltest-Sammlung Nr. 1 und 7)
+
+- **Spüle (Nr. 1):** Spülen und Auflagen über Tresen, Theke und Küchenzeile stehen mit `auf`; ein
+  eingelassenes Becken steht mit dem Fuß an der Vorderkante der Platte (vorher 2 px dahinter, das
+  Becken ragte an die Wand). objektgruppen.py mit den Befunden `ohne_auf` und `zu_hoch`; 7 Spülen
+  behoben (Kantine und Kantine mit Logo, Mamas Zimmer, Bauernhaus Lockport, beide Wohnungen
+  Ironwood und Wohnwagen Riverton verschoben, Raststätte Crossroads jetzt `auf` dem Stahltisch).
+- **Stuhlblick (Nr. 7):** Neues Werkzeug stuhlblick.py misst die Lehne am Bild
+  (katalog_korrekturen/lehnen.json) und vergleicht mit dem Katalogblick. Einziger Fehler:
+  `wzStuhlRechts` zeigte im Bild (generic_125) nach links; jetzt Kitchen 282, nach rechts.

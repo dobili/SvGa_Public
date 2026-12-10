@@ -256,6 +256,7 @@ A square is burned into her base. #sprecher:erzaehler
     -> END
 }
 A chalk knight is drawn on the wall of the lumberjack's cabin. Underneath, small: “K4. If you know the word, you're in.” #sprecher:erzaehler
+At the very bottom a small arrow, and next to it: “Capital”. #sprecher:erzaehler
 {not abschiedGesehen:
     That knight again. It travels faster than we do. #sprecher:ambrose #stimmung:laechelt
 }

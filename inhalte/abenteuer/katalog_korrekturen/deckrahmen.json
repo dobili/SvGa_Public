@@ -2806,7 +2806,7 @@
   "wzSpuelenschrank": [2, 2, 31, 20],
   "wzStehlampe": [0, 8, 15, 41],
   "wzStuhlLinks": [1, 1, 14, 22],
-  "wzStuhlRechts": [1, 1, 14, 22],
+  "wzStuhlRechts": [2, 1, 15, 22],
   "wzTeppich": [2, 4, 62, 44],
   "wzTuer": [1, 11, 15, 32],
   "wzVorhang": [6, 7, 41, 35],

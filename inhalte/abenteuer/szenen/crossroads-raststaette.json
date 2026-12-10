@@ -68,9 +68,8 @@
     },
     {
       "moebel": "mf5Spuele",
-      "feld": [10, 2],
-      "versatz": [0, 2],
-      "vorn": true
+      "auf": "spuel10",
+      "versatz": [0, 1]
     },
     {
       "moebel": "cr7Theke8",

@@ -1340,6 +1340,11 @@
        "value": "17,8"
       },
       {
+       "name": "blick",
+       "type": "string",
+       "value": "oben"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "steht mit verschränkten Armen am Rand und schaut zu"

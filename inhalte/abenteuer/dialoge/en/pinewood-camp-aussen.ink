@@ -26,6 +26,8 @@ VAR held = "Du"
 VAR ankunftCampGesehen = false
 VAR ezraGetroffen = false
 VAR lagerfeuerGesehen = false
+VAR brueckeKanuGebeten = false
+VAR brueckeKanuGesehen = false
 VAR stockGefunden = false
 VAR varianteRaeuberschachGelernt = false
 VAR varianteTandemGelernt = false
@@ -68,7 +70,8 @@ VAR arenaGesehen = false
 {not esIstStillGesagt: -> es_ist_still ->}
 ~ ankunftCampGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 31): Zelte stehen in einer Reihe; See, Steg und Boot im zweiten Satz mit eigenem Schwenk, keine Kanus kieloben.
-The camp lies among the trees. Tents in a row, log cabins, the fire pit in the middle. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag
+You sleep one night under the giant trees. #sprecher:erzaehler #uhr:nacht
+The camp lies among the trees. Tents in a row, log cabins, the fire pit in the middle. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag+1
 Down below lies the lake, with docks and a boat. #sprecher:erzaehler #schwenk:pw7Bootssteg3
 A sign made from half a tree trunk: “Pinewood Camp. Chess, Swimming, Sleeping. In that order.” #sprecher:erzaehler #bild:schild_camp
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.
@@ -174,9 +177,25 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 - not ankunftCampGesehen:
     A ring of stones with last night's embers inside. #sprecher:erzaehler
     -> END
+- not lagerfeuerGesehen and not brueckeKanuGesehen: -> kanu_bitte
 - not lagerfeuerGesehen: -> lagerfeuer_abend
 - else: -> lagerfeuer_alltag
 }
+
+=== kanu_bitte ===
+~ brueckeKanuGebeten = true
+A ring of stones with last night's embers inside. It's a long time until tonight. #sprecher:erzaehler
+Dex comes along with a paddle over his shoulder. #sprecher:erzaehler #gehe:dex>held
+The fire's still a while off. Come out on the water, we've got a free canoe. Down by the canoes on the shore. #sprecher:dex #stimmung:froh
+-> END
+
+=== kanu_fahrt ===
+~ brueckeKanuGesehen = true
+Dex and Mae push the canoe with the chalk board into the water. You climb into the middle. #sprecher:erzaehler #uhr:14 #gehe:dex>held;mae>held
+Fish glide past under the canoe. You count them and get a different number every time. #sprecher:erzaehler
+On the island you eat sandwiches and play a game on the floor of the canoe until the waves knock the pieces over. #sprecher:erzaehler #uhr:16
+As you paddle back, the light turns golden. From the shore comes the smell of wood smoke. #sprecher:erzaehler #uhr:abend
+-> END
 
 === lagerfeuer_abend ===
 // Kapitel 55 (Roman): die letzte unbeschwerte Nacht. Lagerfeuer mit Ezras Gitarre, Tandem als
@@ -442,6 +461,7 @@ The dock juts out into the lake. The water is so clear you could count the fish.
 -> END
 
 === kanus ===
+{brueckeKanuGebeten and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
 Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in chalk. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)

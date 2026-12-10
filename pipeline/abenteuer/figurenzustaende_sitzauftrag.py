@@ -120,4 +120,8 @@ def sitzauftrag(daten: Path, bilder: dict[str, str], katalog: dict, kachel: int)
     auftrag = Auftrag()
     _aus_ablaeufen(daten, auftrag, fehlend, bilder, katalog, kachel)
     _aus_szenen(daten, auftrag, fehlend, bilder, katalog, kachel)
+    # Stellen, die der Text nur mangels Bild stehend erzählt (A.TEXTWUENSCHE, 9.12.2026).
+    for wer, zustand, stelle in A.TEXTWUENSCHE:
+        if zustand == "stuhl" and wer in fehlend:
+            auftrag.merke(wer, wer, UNTEN, stelle, "ohne Möbel (Text)")
     return auftrag.als_daten(fehlend)

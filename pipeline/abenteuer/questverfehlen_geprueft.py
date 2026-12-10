@@ -37,9 +37,6 @@ AUSNAHMEN: dict[str, str] = {
     "ghost-town-saloon.victor_nach_fernpartie nach der Partie (Schritt 4).",
     "ghostTown.fernpartie:4": "Wie Schritt 3: Ohne victor_nach_fernpartie (fernpartieGespielt) bleibt "
     "der Weg nach Capital Arena zu, Victor ist also noch da.",
-    "summitCity.endspiel:6": "Victor steht an der Bergstation bis grabGesehen (Ghost Town). Summit City "
-    "verlässt man erst mit nadelSummitCity (Übergang wegCrossroads), also nach dem Clubkampf in "
-    "Schritt 7; Schritt 6 kommt davor.",
     "ironwood.mamasFinale:3": "Mama geht erst mit kaufGesehen (ohne mamaSpielt). Den Kauf gibt es "
     "erst nach dem Clubkampf (nadelIronwood > 0, ironwood-aussen.victor), und Big Joe bietet den "
     "Clubkampf erst an, wenn Mama gespielt hat (big_joe_wartet bis mamaSpielt), also nach Schritt 3.",
@@ -48,12 +45,6 @@ AUSNAHMEN: dict[str, str] = {
     "Hauptquest ansprechen (summitCity.endspiel, Schritt 6), bevor Summit City sich öffnet und es zum "
     "Grab geht. Verloren ist sie nur für den, der zweimal „Nicht jetzt“ sagt (Entscheidung des "
     "Hauptchats: Bergstation).",
-    "siliconBay.fehlendeSeite:2": (
-        "Die Quest beginnt nur in silicon-bay-lobby.vitrine_erstmals, und dorthin führt die Vitrine nur, "
-        "solange victorSeiteGegeben fehlt (sonst vitrine_spaet, 20.11.2026). Victors Seite "
-        "(summit-city-bergstation.victor_seite) folgt als Rückmeldung auf die Partie summitCity.victorFrei, "
-        "Schritt 6 der Hauptquest summitCity.endspiel; erst danach kommt das Grab (grabGesehen)."
-    ),
 }
 
 # Echte Befunde, die eine Entscheidung zu Karten oder Dialogen brauchen (an den Hauptchat gemeldet,

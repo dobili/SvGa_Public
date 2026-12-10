@@ -24,6 +24,7 @@ VAR wegDelacroixDesertTafelBestanden = false
 VAR hollowayGetroffen = false
 VAR miraSteinGesehen = false
 VAR versoehnungGesehen = false
+VAR brueckeHollowayGesehen = false
 VAR umschlagGeoeffnet = false
 VAR eidechsenhautGefunden = false
 VAR nietenCanyonGefunden = false
@@ -39,8 +40,20 @@ VAR finchLaeuferBGezaehlt = false
 
 // ---------------------------------------------------------------- Mrs. Holloway
 
+// Stundenbrücke (Plan zeitbruecken_09-12.md a2, mittel, 9.12.2026): Bis zum Abend am Felsbogen
+// hilft {held} Mrs. Holloway, den Pfad zu markieren (Bitte am Bogen, Szene am Wanderschild).
+=== holloway_hilfe ===
+~ brueckeHollowayGesehen = true
+~ hollowayGetroffen = true
+Mrs. Holloway drückt dir einen Eimer Farbe in die Hand. Weiße Striche an die Felsen, alle fünfzig Schritte, damit sich keiner verläuft. #sprecher:erzaehler #uhr:13
+Wer zurückfindet, kann wieder angreifen. #sprecher:holloway #stimmung:laechelt
+Ihr markiert den Pfad bis zur Biegung und zurück. Sie erzählt von einem Turnier in einem Bus, das sie einmal gewonnen hat. #sprecher:erzaehler #uhr:16
+Die Schatten werden lang. Jetzt zum Bogen. Wenn die Sonne flach kommt, ist er am schönsten. #sprecher:holloway #stimmung:laechelt #uhr:18
+-> END
+
 === holloway ===
 {not amplatz: -> holloway_unterwegs}
+{miraSteinGesehen and not versoehnungGesehen and not brueckeHollowayGesehen: -> holloway_hilfe}
 // Kapitel 41 (Roman): Mrs. Holloway füllt am Wanderschild ihre Flasche. Der stille Canyon und
 // Ambroses erste Sätze stehen am Anfang von mira_stein (Pflichtschritt, Gutachten M1.7).
 {hollowayGetroffen:
@@ -104,8 +117,8 @@ Ich war nie in einer Wüste. #sprecher:ambrose #stimmung:nachdenklich #musik:amb
 Sie ist so still wie ein Club. Wie ein guter. #sprecher:ambrose #stimmung:laechelt
 Einer, in dem man hört, wenn jemand nachdenkt. #sprecher:ambrose #stimmung:laechelt
 -> holloway.holloway_gefaellt ->
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 2, 4): Der Held steht schon bei Mira, und sie steht vor dem Stein, nicht darauf.
-Am Rand des trockenen Bachbetts liegt ein Stein, flach wie ein Tisch. Davor steht ein Mädchen, zwei Zöpfe, Schrammen an beiden Knien. #sprecher:erzaehler #musik:aus
+// Spieltest 9.12.2026 (Nr. 2, 4): Der Held steht schon bei Mira; sie sitzt im Schneidersitz hinter dem Stein (#stelle … >sitzt, am Boden).
+Am Rand des trockenen Bachbetts liegt ein Stein, flach wie ein Tisch. Dahinter sitzt ein Mädchen im Schneidersitz, zwei Zöpfe, Schrammen an beiden Knien. #sprecher:erzaehler #musik:aus #stelle:miraStein>63,15>sitzt:unten
 Sie spielt gegen niemanden. Sie zieht für Weiß, dreht das Brett um, zieht für Schwarz. #sprecher:erzaehler
 Ernst wie ein Chirurg. #sprecher:erzaehler
 Sie hält die weiße Dame einen Atemzug lang in der Luft. Dann stellt sie sie mitten zwischen die schwarzen Figuren. #sprecher:erzaehler #bild:mira_damenopfer
@@ -154,6 +167,10 @@ Sie klemmt das Brett unter den Arm und läuft barfuß über den heißen Sand dav
 - not miraSteinGesehen:
     Der Felsbogen wirft einen kurzen Schatten. Es ist noch früh am Tag. #sprecher:erzaehler
     Hinten im Canyon klappern Figuren. #sprecher:erzaehler
+    -> END
+- not brueckeHollowayGesehen:
+    Der Felsbogen wirft einen kurzen Schatten. Er leuchtet erst am Abend, hat Mrs. Holloway gesagt. #sprecher:erzaehler
+    Bis dahin braucht sie Hilfe, hinten am Canyonpfad. #sprecher:erzaehler
     -> END
 }
 -> versoehnung_abend

@@ -6,6 +6,10 @@ Stelle passt, obwohl das Werkzeug sie meldet. Neue Kandidaten erst ansehen, dann
 """
 
 GEPRUEFT: dict[str, str] = {
+    "ort:capitalArena.victor:capital-arena-halle.finale_angebot": (
+        "Bildzeile einer Stundenbrücke unter einem Szenenbild (zeitbruecken_09-12.md a2, 9.12.2026): "
+        "erzählt einen anderen Ort, die Karte ist verdeckt"
+    ),
     "ort:desertSprings.mamaZug:desert-springs-aussen.bahnhof": (
         "mamaZug wartet unsichtbar am Bahnhof (auftritt.wartet) und kommt nur in bahnhof_ende mit dem "
         "Morgenzug herein; danach geht sie als Begleiterin mit (Spieltest Akt 3)."

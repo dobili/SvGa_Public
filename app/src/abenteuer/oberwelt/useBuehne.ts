@@ -23,7 +23,7 @@ import { fuehre } from "./fuehrungsschicht";
 import { wennSzeneBereit } from "./szenebereit";
 import { stehAuf, stelle } from "./stellschicht";
 import { wendeSprecherZu, wendeZurueck } from "./zuwendungsschicht";
-import { stellauftrag, wegauftraege } from "./gefuehrterweg";
+import { stellauftrag, wegauftraege, WEGTRENNER } from "./gefuehrterweg";
 import { buehnenanweisung } from "./buehne";
 import { blendeFigur } from "./figurblende";
 import { szeneAus, type Oberweltkern } from "./kern";
@@ -161,8 +161,11 @@ export function useBuehne(k: Oberweltkern): Buehne {
   const gehe = (tags: Readonly<Record<string, string>>): void => {
     if (tags.stelle === undefined && tags.gehe === undefined) return;
     const zugang = szeneAus(k.spiel)?.fuehrungszugang();
-    const versetzen = stellauftrag(tags.stelle);
-    if (zugang && versetzen) stelle(zugang, versetzen);
+    // Mehrere `#stelle` einer Zeile kommen mit „;“ verbunden (geschichte.ts, tagsAus).
+    for (const teil of (tags.stelle ?? "").split(WEGTRENNER)) {
+      const versetzen = stellauftrag(teil);
+      if (zugang && versetzen) stelle(zugang, versetzen);
+    }
     const wege = wegauftraege(tags.gehe);
     // Ohne Zugang (keine Szene) ging die Anweisung früher still verloren (Durchlauf eilig, 9.12.2026).
     if (!zugang) console.warn("Bühne ohne Szene, Anweisung entfällt:", tags.stelle ?? tags.gehe);

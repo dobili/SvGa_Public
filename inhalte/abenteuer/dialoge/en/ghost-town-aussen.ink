@@ -54,6 +54,7 @@ VAR steinZeile = ""
 // den Laden und das Zimmer darüber.
 ~ ankunftGhostTownGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38 (006-023)): Ankunft war um 22 Uhr bei Nacht, der Text und das Zwischenbild am Grab erzählen den Tag; die Uhr springt auf den Tag.
+You sleep one night under the open sky and set off early. #sprecher:erzaehler
 With every mile everything grows paler. The red of the earth, the green of the bushes, the blue of the sky. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
 Look. It looks like an old photo. #sprecher:juno #stimmung:ueberrascht
 The town arrives without a sign. Houses of planks the weather has turned silver. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
@@ -81,6 +82,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
     The bus doesn't leave until morning. You walk once more to the end of the boardwalk. #sprecher:erzaehler #gehe:held>46,20
     -> nacht_ambrose
 - fernpartieGespielt:
+    The night is short and cool. You hardly sleep, and you don't mind. #sprecher:erzaehler
     The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena”. {rivale} gets on with you. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
     {not seeErreichtGesehen:
         ~ seeErreichtGesehen = true
@@ -156,7 +158,7 @@ He counted every knight move out loud. One, two, and one. #sprecher:ambrose #sti
 I had forgotten him completely. #sprecher:ambrose #stimmung:lachtOhneSpott
 Is he here? Is that his? #sprecher:juno #stimmung:ueberrascht
 * [Nod]
-- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>grab
+- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>held
 Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
@@ -187,7 +189,10 @@ A long-distance bus stops at the stop at the end of main street, where hardly an
 // Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
 // und Mr. Pruitt sind im Saloon.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (Begleiter lassen sich per #gehe nicht schicken; Logikfall notiert).
-It smells of beans from the saloon; Mr. Pruitt is cooking. Next to you, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+The day in Ghost Town starts at the cemetery. Juno draws the wooden crosses, one after the other. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9
+In the old smithy Mr. Pruitt holds a glowing horseshoe, and you strike it with the hammer. #sprecher:erzaehler #szenenbild:brueckeGhostSchmiede #uhr:12
+In the afternoon the heat shimmers over the boardwalk. Juno glues slips of paper into the journal. #sprecher:erzaehler #szenenbild:brueckeGhostGehsteig #uhr:15
+It smells of beans from the saloon; Mr. Pruitt is cooking. Next to you, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Glitter is for everything you don't want to forget. That's the rule. #sprecher:juno #stimmung:froh
 I made it. #sprecher:juno #stimmung:froh
 Outside, moonlight lies on the boards. The town doesn't seem empty to you anymore. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei

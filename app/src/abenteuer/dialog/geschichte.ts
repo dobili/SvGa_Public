@@ -68,7 +68,8 @@ export type Dialogschritt =
   | { readonly art: "ende" };
 
 /** Tags, die mehrmals in einer Zeile stehen dürfen; ihre Werte werden mit „;“ verbunden. */
-const MEHRFACHE_TAGS = new Set(["gehe"]);
+// `#stelle` mehrfach (9.12.2026): Held und Gegenüber setzen sich in derselben Zeile ans Brett.
+const MEHRFACHE_TAGS = new Set(["gehe", "stelle"]);
 
 /**
  * Tags „name:wert“ als Objekt; ein Tag ohne Doppelpunkt („pause“) bekommt den Wert „ja“. Sonst

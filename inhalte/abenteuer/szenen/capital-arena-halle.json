@@ -485,8 +485,8 @@
     },
     {
       "name": "wardHalle",
-      "feld": [28, 18],
-      "blick": "oben"
+      "feld": [28, 10],
+      "blick": "links"
     },
     {
       "name": "juno",

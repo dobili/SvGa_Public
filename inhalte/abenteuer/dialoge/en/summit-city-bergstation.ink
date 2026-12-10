@@ -40,6 +40,8 @@ VAR victorGelacht = false
 VAR victorKriseGesehen = false
 VAR victorBergstationGesprochen = false
 VAR victorSeiteGegeben = false
+VAR brueckeBergGebeten = false
+VAR brueckeBergGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -78,7 +80,7 @@ You still have my game reports. Look at them before everything else happens. #sp
 === victor_weiter ===
 {
 - victorSeiteGegeben: -> victor_alltag
-- ausgangSummitCityVictorFrei == "sieg" or ausgangSummitCityVictorFrei == "remis" or ausgangSummitCityVictorFrei == "niederlage": -> victor_seite
+- ausgangSummitCityVictorFrei == "sieg" or ausgangSummitCityVictorFrei == "remis" or ausgangSummitCityVictorFrei == "niederlage": -> victor_vor_seite
 - victorBergstationGesprochen: -> victor_angebot
 - else: -> victor_bergstation
 }
@@ -140,6 +142,24 @@ You take the pieces off, one by one, and remember where each one belongs. #sprec
 The travel board is still lying between you, the pieces in the starting position. {rivale} scoots closer again. #sprecher:erzaehler
 ~ beginnePartie("summitCity.victorFrei")
 -> END
+
+=== victor_vor_seite ===
+{brueckeBergGesehen: -> victor_seite}
+{brueckeBergGebeten:
+    Not yet. Not until the sun is down. #sprecher:victor #stimmung:nachdenklich
+    -> END
+}
+~ brueckeBergGebeten = true
+Stay until sunset. I want to show you something. #sprecher:victor #stimmung:nachdenklich
+Until then: the view is over there. It's better than any opening. #sprecher:victor #stimmung:laechelt
+-> END
+
+=== aussicht_warten ===
+~ brueckeBergGesehen = true
+You lean on the railing and watch the gondolas dip into the white and come up again. Down on the rock a marmot whistles. #sprecher:erzaehler #uhr:15
+The clouds drift. You count gondolas, then peaks, then nothing at all. #sprecher:erzaehler #uhr:17
+Behind you, {rivale} says: “Now.” #sprecher:erzaehler #uhr:18 #gehe:victor>held
+-> victor_seite
 
 === victor_seite ===
 ~ victorSeiteGegeben = true
@@ -234,6 +254,7 @@ The cable car timetable: a gondola every half hour, none in a storm. Below it, a
 // Aussicht vom Geländer der Plattform (Umbau 15.11.2026: Plattform mit Wolkenmeer, Wunsch des Autors).
 === aussicht ===
 // Szenenbild Wolkenmeer (Spieltest P6 Akt 4, 8.12.2026): Abendlicht, nachts ohne Bild.
+{brueckeBergGebeten and not brueckeBergGesehen: -> aussicht_warten}
 {tageszeit != "nacht":
     Beyond the railing the rock drops straight down. Below, the sea of clouds rolls to the horizon, white and silent; a few peaks stand in it like pieces on an empty board. #sprecher:erzaehler #szenenbild:wolkenmeer
     A gondola glides down the cable and dips into the white as if it were sinking. #sprecher:erzaehler

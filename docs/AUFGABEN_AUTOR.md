@@ -1315,3 +1315,7 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       ruhigen Zug. (3) Tippe in einem Gespräch zweimal schnell auf „Weiter“ oder den Aktionsknopf:
       Keine Zeile wird übersprungen, Zeilen mit Brett oder Bild bleiben etwas länger stehen.
       **Antwort:** „N3432 ok“ oder „N3432: Notiz“.
+      Nachtrag 9.12.2026: 7. Gideon: „Sitting on an invisible chair, eyes open, hands on lap“
+         (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
+      Nachtrag 9.12.2026: 8. Victoria (Rivalin, nicht die Pullover-Fassung): „Sitting on an invisible
+         chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.

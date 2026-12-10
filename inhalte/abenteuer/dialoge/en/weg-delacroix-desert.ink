@@ -24,6 +24,7 @@ VAR wegDelacroixDesertTafelBestanden = false
 VAR hollowayGetroffen = false
 VAR miraSteinGesehen = false
 VAR versoehnungGesehen = false
+VAR brueckeHollowayGesehen = false
 VAR umschlagGeoeffnet = false
 VAR eidechsenhautGefunden = false
 VAR nietenCanyonGefunden = false
@@ -39,8 +40,18 @@ VAR finchLaeuferBGezaehlt = false
 
 // ---------------------------------------------------------------- Mrs. Holloway
 
+=== holloway_hilfe ===
+~ brueckeHollowayGesehen = true
+~ hollowayGetroffen = true
+Mrs. Holloway presses a can of paint into your hand. White marks on the rocks, every fifty steps, so nobody gets lost. #sprecher:erzaehler #uhr:13
+If you can find your way back, you can attack again. #sprecher:holloway #stimmung:laechelt
+You mark the path to the bend and back. She tells you about a tournament on a bus that she once won. #sprecher:erzaehler #uhr:16
+The shadows are getting long. Off to the arch now. When the sun comes in low, it's at its most beautiful. #sprecher:holloway #stimmung:laechelt #uhr:18
+-> END
+
 === holloway ===
 {not amplatz: -> holloway_unterwegs}
+{miraSteinGesehen and not versoehnungGesehen and not brueckeHollowayGesehen: -> holloway_hilfe}
 // Kapitel 41 (Roman): Mrs. Holloway füllt am Wanderschild ihre Flasche. Der stille Canyon und
 // Ambroses erste Sätze stehen am Anfang von mira_stein (Pflichtschritt, Gutachten M1.7).
 {hollowayGetroffen:
@@ -104,8 +115,7 @@ I was never in a desert. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose
 It's as quiet as a club. As a good one. #sprecher:ambrose #stimmung:laechelt
 One where you can hear someone thinking. #sprecher:ambrose #stimmung:laechelt
 -> holloway.holloway_gefaellt ->
-// Spieltest 9.12.2026 (streng-0175-akt3, Nr. 2, 4): Der Held steht schon bei Mira, und sie steht vor dem Stein, nicht darauf.
-At the edge of the dry creek bed lies a stone, flat as a table. In front of it stands a girl, two braids, scrapes on both knees. #sprecher:erzaehler #musik:aus
+At the edge of the dry creek bed lies a stone, flat as a table. Behind it a girl sits cross-legged, two braids, scrapes on both knees. #sprecher:erzaehler #musik:aus #stelle:miraStein>63,15>sitzt:unten
 She's playing against nobody. She moves for White, turns the board around, moves for Black. #sprecher:erzaehler
 Serious as a surgeon. #sprecher:erzaehler
 She holds the white queen in the air for one breath. Then she sets it down right among the black pieces. #sprecher:erzaehler #bild:mira_damenopfer
@@ -154,6 +164,10 @@ She tucks the board under her arm and runs off barefoot across the hot sand. #sp
 - not miraSteinGesehen:
     The rock arch casts a short shadow. It's still early in the day. #sprecher:erzaehler
     Farther back in the canyon, chess pieces clatter. #sprecher:erzaehler
+    -> END
+- not brueckeHollowayGesehen:
+    The rock arch casts a short shadow. It only glows in the evening, Mrs. Holloway said. #sprecher:erzaehler
+    Until then she needs help, back on the canyon path. #sprecher:erzaehler
     -> END
 }
 -> versoehnung_abend

@@ -84,7 +84,12 @@ A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from e
 - else:
     {rivale} pulls a yellowed page out of {rv_sein} book. For the day someone plays on. #sprecher:erzaehler
 }
-You sit down across from each other. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    You sit down; {rivale} stays standing across the table from you. #sprecher:erzaehler #gehe:victor>10,9
+- else:
+    You sit down across from each other. #sprecher:erzaehler #stelle:victor>10,8>sitzt:links
+}
 Who sets up? #sprecher:victor #stimmung:nachdenklich #bild:aus #stelle:held>7,8>sitzt:rechts
 + [“Both of us.”]
 - From the beginning, move by move, the way you read a story aloud. You move for White, {rivale} for Black. #sprecher:erzaehler #musik:fernpartie
@@ -156,6 +161,12 @@ You don't know. #sprecher:erzaehler #pause:2
 // Kapitel 58, Schluss: jeder Ausgang führt weiter, Ambroses Schlusssatz bleibt derselbe
 // (ambrose.schluss, zum ersten Mal mit Schlusston). Porträt „weint und lächelt“ nur hier.
 ~ fernpartieGespielt = true
+// Spieltest 0.3.181: Nach der Partie war {rivale} nicht im Bild; beide sitzen noch am Tisch.
+{rivalin:
+    You are still sitting at the table; {rivale} stands across from you. #sprecher:erzaehler #stelle:held>7,8>sitzt:rechts #gehe:victor>10,9
+- else:
+    You are both still sitting across the table from each other. #sprecher:erzaehler #stelle:held>7,8>sitzt:rechts #stelle:victor>10,8>sitzt:links
+}
 // Gutachten M3.7: stellungsneutral; eine Niederlage erzählt das Spiel hier als Remis.
 {ausgangGhostTownFernpartie == "sieg":
     {rivale} looks at the board for a long time. Then {rv_er} shakes your hand. #sprecher:erzaehler
@@ -221,7 +232,9 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
     -> END
 }
 ~ abzeichenGefunden = true
-You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+Mr. Pruitt shows you the old mine. With his metal detector he points at the boarded-up entrance: there's still silver in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+You watch the sunset from an old mine cart, the headframe behind you. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
+You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 You can't sleep. #sprecher:erzaehler
 {hatLaterne:
     You shine your lantern behind the bar. Between the bottles lies a brass badge: a horse and the number 1866. #sprecher:erzaehler

@@ -104,7 +104,7 @@ Hale. The man who signs every rivet. #sprecher:ambrose #stimmung:ueberrascht
 // Klangplan S57: Der Brief wird ohne Musik gelesen (nur die Glühbirne); nach „Ich warte.“
 // mindestens fünf Sekunden Stille; dann ambrose.hale (Kanon, am Schluss einstimmig).
 ~ briefGelesen = true
-You break the wax. #sprecher:erzaehler #klang:siegel #musik:aus
+You break the wax. #sprecher:erzaehler #klang:siegel #musik:aus #geist:ambrose
 Twelve lines. Upright, straight, each the same length. #sprecher:erzaehler #bild:hales_brief
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 27): Ambrose verschwand für das ganze Vorlesen.
 You read aloud, by a single light bulb, for someone who has waited a very long time. #sprecher:erzaehler #geist:ambrose

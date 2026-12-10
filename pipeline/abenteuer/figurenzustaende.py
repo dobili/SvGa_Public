@@ -46,6 +46,8 @@ SITZARTEN = {"stuhl", "bank", "sessel", "sofa", "hocker", "couch"}
 ZUSTAENDE = ("stuhl", "boden", "liegen", "rennen")
 STELLE_LIEGT = re.compile(r"#stelle:(\w+)>[\d,]+>liegt")
 GEHE_RENNT = re.compile(r"#gehe:(\w+)>[^\s>#]+>rennt")
+# Sitzen aus dem Dialog (`#stelle:wer>x,y>sitzt[:blick]`, stellschicht.ts, 9.12.2026).
+STELLE_SITZT = re.compile(r"#stelle:(\w+)>[\d,]+>sitzt")
 HELD = "held"
 
 
@@ -125,12 +127,16 @@ def _aus_ink(daten: Path, bilder: dict[str, str], bedarf: dict[str, Bedarf]) -> 
     namen = {k.split(".", 1)[1]: b for k, b in bilder.items()}
     for pfad in sorted((daten / "dialoge" / "de").glob("*.ink")):
         text = pfad.read_text(encoding="utf-8")
-        for zustand, muster in (("liegen", STELLE_LIEGT), ("rennen", GEHE_RENNT)):
+        for zustand, muster in (("liegen", STELLE_LIEGT), ("rennen", GEHE_RENNT), ("stuhl", STELLE_SITZT)):
             for wer in muster.findall(text):
                 bild = HELD if wer == HELD else namen.get(wer)
                 if bild:
                     bedarf.setdefault(bild, Bedarf(bild)).merke(zustand, pfad.stem)
     bedarf.setdefault(HELD, Bedarf(HELD)).merke("rennen", "draußen (Joystick)")
+    for wer, zustand, stelle in A.TEXTWUENSCHE:
+        bild = namen.get(wer, wer)  # Ink-Name oder gleich der Bildname (victoria)
+        if bild:
+            bedarf.setdefault(bild, Bedarf(bild)).merke(zustand, stelle)
 
 
 def _aus_ablaeufen(daten: Path, bilder: dict[str, str], katalog: dict, bedarf: dict[str, Bedarf]) -> None:

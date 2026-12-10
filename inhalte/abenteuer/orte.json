@@ -5087,7 +5087,7 @@
           "karte": "desertSprings.aussen",
           "art": "uebergang",
           "dialog": "desert-springs-aussen.highway",
-          "wenn": "endeAkt3Gesehen",
+          "wenn": "endeAkt3Gesehen und highwayAufbruchGesehen",
           "ziel": {
             "karte": "wegDesertSummit.diner",
             "ausloeser": "zurueckDesert"

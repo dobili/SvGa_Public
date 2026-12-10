@@ -216,7 +216,8 @@ Am Gatter hängt ein Schild: „Privatweg. Schlüssel bei Darlene.“ #sprecher:
 Darlenes Schlüssel passt. Hinter dem Gatter führt die Alte Minenstraße über die Hügel nach Ghost Town. #sprecher:erzaehler
 Die Rinder machen widerwillig Platz. #sprecher:erzaehler
 + [Die Minenstraße nach Ghost Town nehmen]
-    Am Gatter schlagt ihr das Nachtlager auf, am Morgen geht es los. #sprecher:erzaehler #uhr:morgen
+    Am Gatter schlagt ihr für die Nacht das Lager auf. #sprecher:erzaehler #uhr:nacht
+    Am Morgen geht es los. #sprecher:erzaehler #uhr:morgen+1
     Die Minenstraße zieht sich den ganzen Tag über die Hügel. Als ihr in Ghost Town ankommt, ist es Abend. #sprecher:erzaehler #uhr:abend
     ~ reise("ghostTown.aussen", "wegPinewood")
     -> END

@@ -47,6 +47,7 @@ VAR reiheHaraldsenBestanden = false
 VAR erinnerungHastingsBestanden = false
 VAR erinnerungHastingsBesprochen = false
 VAR victorKriseGesehen = false
+VAR brueckeWardGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
 VAR endeSummitCityClubkampf = ""
@@ -110,6 +111,7 @@ Im Sessel am Feuer sitzt eine Frau und liest. Sie sieht nicht auf. #sprecher:erz
 - not (reiheKitBestanden and reiheHaraldsenBestanden): -> ward_reihe_offen
 - not fernpartieEndspielGesagt: -> abend_fernpartie
 - not wardBleibGesehen: -> ward_bleib
+- not brueckeWardGesehen: -> ward_woche
 - not victorKriseGesehen: -> victor_krise
 - not victorSeiteGegeben: -> ward_victor_fort
 - studieDabei and nadelSummitCity == 0: -> ward_studie
@@ -420,6 +422,18 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 }
 -> END
 
+// Zeitbrücke B7 (Plan zeitbruecken_09-12.md, 9.12.2026): Die Woche in der Hütte vergeht erzählt, bevor
+// {rivale} am fünften Tag kommt. Danach freies Spiel; nach 60 s kommt {rv_er} mit dem Mann im grauen
+// Anzug (zeitbruecken.json, Mechanik S4), sonst führt das nächste Gespräch mit Ward zu victor_krise.
+=== ward_woche ===
+~ brueckeWardGesehen = true
+Bevor du weiterspielst: eine Woche hier oben. Holz, Endspiele, Luft. #sprecher:ward #stimmung:neutral
+Am ersten Morgen hackst du Holz im Schnee. Ward stapelt die Scheite, ohne zu zählen, und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+Abends am Kamin: König und Bauer gegen König, immer wieder, bis du die Felder siehst, bevor du sie zählst. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
+Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Oben verschwindet die Seilbahn im Weiß. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend
+-> END
+
 === victor_krise ===
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 ~ victorKriseGesehen = true
@@ -428,7 +442,12 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
-{rivale} setzt sich Ward gegenüber in den Ohrensessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
+// Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
+{rivalin:
+    {rivale} stellt sich Ward gegenüber an den Sessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler
+- else:
+    {rivale} setzt sich Ward gegenüber in den Ohrensessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
+}
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
 * [Zusehen]
@@ -444,7 +463,7 @@ Nach siebzig Zügen hat {rv_er} verloren. Ein gewonnenes Endspiel, mit einem Bau
 - {rv_Er} wirft etwas Graues, Flaches auf den Tisch. Es schlittert über das Brett und stößt die Könige um. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 Es hat gesagt, plus zwei Komma eins. Die ganze Zeit. #sprecher:victor #stimmung:muede
 Ich hab doch gemacht, was es gesagt hat. #sprecher:victor #stimmung:muede
-{rv_Er} steht auf. Der Sessel bleibt stehen. #sprecher:erzaehler
+{rivalin:{rv_Er} tritt vom Sessel zurück. Er bleibt stehen.|{rv_Er} steht auf. Der Sessel bleibt stehen.} #sprecher:erzaehler #gehe:victorHuette>6,7
 {rv_Er} ist zu gut erzogen, um einen Sessel umzuwerfen. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Draußen ruft der Mann im grauen Anzug, dann rennende Schritte auf dem Pfad. Aufwärts, nicht hinunter. #sprecher:erzaehler #pause:2
 Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #pause

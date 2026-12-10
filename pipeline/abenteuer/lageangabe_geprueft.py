@@ -26,6 +26,10 @@ GEPRUEFT: dict[str, str] = {
     "tresen:priya:ironwood-kantine.feier": BRUECKE,
     "sitzt:juno:maple-falls-aussen.angeln_einladung": BRUECKE,
     "bank:mutter:maple-falls-wohnzimmer.mama_fahrt": BRUECKE,
+    "bild:lin:silicon-bay-akademie.lin_schweigen": (
+        "Bildzeile einer Stundenbrücke unter einem Szenenbild (zeitbruecken_09-12.md a2, 9.12.2026): "
+        "erzählt einen anderen Ort, die Karte ist verdeckt"
+    ),
     "bild:mamaZug:desert-springs-aussen.bahnhof_ende": KLEIN + " (das blaue Heft unter dem Arm)",
     "bild:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "Kleiner Gegenstand in der Hand (Prüfgerät), im Figurenbild nicht darstellbar und nicht nötig "

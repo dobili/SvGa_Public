@@ -171,12 +171,13 @@
   "figuren": [
     {
       "name": "tomas",
-      "feld": [4, 5]
+      "feld": [9, 4]
     },
     {
       "name": "mira",
       "feld": [10, 7],
-      "sitzt": "unten"
+      "sitzt": "unten",
+      "zustand": "sitzboden"
     },
     {
       "name": "dot",

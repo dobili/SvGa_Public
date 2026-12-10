@@ -9997,3 +9997,31 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   den Dialog an der Stelle des Helden; nach dem Neuladen zählt sie neu (kein Speicherformat). Der
   Dialog setzt seine Variable selbst; Dauertest pipeline/abenteuer/zeitbruecken.py. Die Einträge
   liefern S1 und S2 mit ihren Dialogen.
+- **Gleise liegen am Boden (Befund des Autors, 9.12.2026, Bahnsteig Ironwood):** Alle Gleise und
+  Gleisbögen (Art „gleis“, ohne Prellböcke) haben `ebene: "boden"`, Karten neu gebaut; Gleise mit
+  `vorn` auf Brücken (Felsbogen) bleiben darüber. Neue Befundart „flach“ in der Z-Prüfung
+  (pipeline/abenteuer/flachtiefe.py). Offen: Das Gleisbild (16 × 32) reicht ein Feld höher als
+  seine Sperre; man kann auf die obere Schiene laufen.
+- **„Was droht?“ zeigt immer den Zug (Befund des Autors, 9.12.2026, Partie gegen Marco):** roter
+  Pfeil bei Schlag, Schach oder Matt, blauer Pfeil und ruhiger Satz sonst (kartenwirkungen.ts).
+- **Schutzzeit jeder Gesprächszeile (Durchläufe Akt 4 und eilig, 9.12.2026):** 250 ms, mit Brett
+  oder Bild 600 ms, die erste Zeile eines Gesprächs 300 ms (dialog/schrittschutz.ts). Jede
+  Dialogzeile wartet mit allen Anweisungen auf die Szene der neuen Karte, höchstens 8 Sekunden
+  (useBuehne.ts, szenebereit.ts).
+- **Geist in Erzählzeilen, Lagen über eine Partie (Durchläufe 9.12.2026, S5 Punkte 4 und 5):**
+  `#gehe:ambrose>…` lässt Ambrose auch in einer Erzählzeile erscheinen (regeln/begleiter.ts,
+  geistDerZeile), der Geist erscheint vor den Wegen, `#erinnerung:aus` gilt auch auf
+  Erinnerungskarten. Figuren, die ein Gespräch mit `#stelle`/`#gehe` versetzt, behalten Feld und
+  Haltung über einen Neuaufbau der Karte (Partie), bis der Held die Karte verlässt; nur im
+  Speicher, nach dem Neuladen gilt die Szene (oberwelt/figurlagen.ts, figurlagenschicht.ts).
+- **Begleiter weichen aus, Spur nach dem Versetzen, Flüstern am Brett (Durchläufe 9.12.2026, S5
+  Punkte 6 bis 9):** Liegt das Ziel eines Begleiters hinter dem stehenden Helden, geht er seitlich
+  herum statt zu warten (oberwelt/gefolgeschritt.ts, Randprobe tests/durchlauf/randprobe.spec.ts).
+  Springt der Held mehr als zwei Felder (`#stelle`), beginnt die Spur neu (regeln/gefolge.ts).
+  Ambrose flüstert in Partiezeilen (Tischblase, Momentdialog). Ein Fundbild hält beim Laden den
+  Platz. Offen: Juno zeigt nach dem Absteigen beim Rennen teils Gehbilder (ohne Nachstellung).
+- **Bullies (Entscheidung des Autors 10.12.2026, Vollausbau mit Premoves, vorerst nur im
+  Abenteuer):** Studie docs/spiel/auftraege/bullies_10-12.md, Aufträge an S1/S2/S3 in
+  bullies_auftraege_10-12.md; offene Fragen nach Regel 9 entschieden (N3435): Spott nur über das
+  Spiel mit Gegenstimme, Dex/Rae/Kip in Riverton, Silicon Bay, Capital Arena, Jugendliche,
+  40 Münzen je Sieg und „Kühler Kopf“ für alle drei, Zeitvorgabe und 3+2 nach zwei Niederlagen.

@@ -1454,6 +1454,7 @@
       "hoehe": 16,
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie"
     },
@@ -1859,6 +1860,7 @@
       "hoehe": 16,
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie"
     },

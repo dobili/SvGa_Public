@@ -114,6 +114,23 @@ export interface Begleiterlage {
 }
 
 /**
+ * Der Geist, um den es in einer Zeile geht: `#geist`, sonst ein Geist, der mit `#gehe` geht, sonst
+ * der Sprecher. Warum (Durchlauf Akt 4, 9.12.2026): `#gehe:ambrose>9,3` in einer Erzählzeile wirkte
+ * nicht, weil Ambrose nur als Sprecher oder mit `#geist` erschien und so nicht da war, um zu gehen.
+ * Beispiel: { sprecher: "erzaehler", gehe: "ambrose>9,3" } → "ambrose"; { sprecher: "juno" } → "juno".
+ */
+export function geistDerZeile(
+  tags: Readonly<Record<string, string>>,
+  geister: ReadonlySet<string>,
+): string | undefined {
+  const gehend = (tags.gehe ?? "")
+    .split(";")
+    .map((teil) => teil.split(">")[0]?.trim() ?? "")
+    .find((name) => geister.has(name));
+  return tags.geist ?? gehend ?? tags.sprecher;
+}
+
+/**
  * Erscheint mit dieser Zeile der Begleiter neben dem Helden? Ja, wenn ein Geist spricht, der nicht
  * schon auf der Karte steht; nicht in Erinnerungen und nicht, solange er nicht da ist.
  * Beispiel: Ambrose mischt sich im Diner ein → ja; auf dem Dachboden steht er schon → nein;

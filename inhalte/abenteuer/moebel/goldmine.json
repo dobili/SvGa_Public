@@ -68,6 +68,7 @@
       "hoehe": 32,
       "kollision": false,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie"
     },

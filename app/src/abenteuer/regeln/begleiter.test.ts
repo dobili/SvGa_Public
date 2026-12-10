@@ -11,6 +11,7 @@ import {
   begleiterfeld,
   begleiterfelder,
   gefluestert,
+  geistDerZeile,
   istGedanke,
   istGegenueber,
   nebenDemHelden,
@@ -142,5 +143,22 @@ describe("nur der Held hört ihn", () => {
     expect(istGedanke({ gedanke: "ja" })).toBe(true);
     expect(istGedanke({ sprecher: "ambrose" })).toBe(false);
     expect(istGedanke(undefined)).toBe(false);
+  });
+});
+
+describe("Geist der Zeile (Durchlauf Akt 4, 9.12.2026: #gehe:ambrose wirkte nicht)", () => {
+  const GEISTER = new Set(["ambrose"]);
+
+  it("ein Geist, der mit #gehe geht, erscheint auch in einer Erzählzeile", () => {
+    expect(geistDerZeile({ sprecher: "erzaehler", gehe: "ambrose>9,3" }, GEISTER)).toBe("ambrose");
+    expect(
+      geistDerZeile({ sprecher: "erzaehler", gehe: "juno>held;ambrose>zurueck" }, GEISTER),
+    ).toBe("ambrose");
+  });
+
+  it("#geist geht vor, sonst der Sprecher", () => {
+    expect(geistDerZeile({ sprecher: "juno", geist: "ambrose" }, GEISTER)).toBe("ambrose");
+    expect(geistDerZeile({ sprecher: "juno", gehe: "juno>held" }, GEISTER)).toBe("juno");
+    expect(geistDerZeile({}, GEISTER)).toBeUndefined();
   });
 });

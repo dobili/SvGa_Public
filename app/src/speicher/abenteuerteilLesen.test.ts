@@ -17,6 +17,7 @@ describe("abenteuerteil", () => {
       kulisse: "wegCrossroadsPinewood.riesenbaeume",
       portraet: "portraets/kiki.svg",
       staerkeWechsel: [1],
+      flaggen: true,
     };
     expect(abenteuerteil(roh).abenteuer).toEqual(roh);
   });

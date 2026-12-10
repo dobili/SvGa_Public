@@ -136,6 +136,8 @@ export interface Gegnerprofil {
   readonly eroeffnung: Eroeffnungsverhalten;
   /** Spielt mit Maia, wenn das Paket geladen ist? Fehlend: ja. Konzernspieler: nein (sie spielen „perfekt“). */
   readonly menschlich?: boolean;
+  /** Bully-Modus: Mit mehr Zeit und klar schlechterer Stellung spielt er auf Zeit (spiel/flaggen.ts). */
+  readonly flaggen?: boolean;
   /** Steckbriefzeilen, die Vorbereitungs-Quests freischalten, in der Reihenfolge des Freischaltens. */
   readonly steckbrief: readonly Steckbriefzeile[];
 }

@@ -4027,6 +4027,95 @@
           "wert": "positionsspieler"
         }
       ]
+    },
+    {
+      "kennung": "riverton.bullyZane",
+      "name": "figur.zane.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/zane.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -50
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "fest",
+        "eroeffnungen": [
+          "praxis:King's Pawn Game: Wayward Queen Attack",
+          "praxis:Four Knights Game: Halloween Gambit"
+        ],
+        "alsSchwarz": [
+          "praxis:Petrov's Defense: Stafford Gambit",
+          "praxis:Englund Gambit"
+        ],
+        "abweichung": 0
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        },
+        {
+          "art": "eroeffnung",
+          "wert": "praxis:Petrov's Defense: Stafford Gambit"
+        }
+      ]
+    },
+    {
+      "kennung": "siliconBay.bullyRae",
+      "name": "figur.rae.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/rae.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -50
+      },
+      "gewichte": {
+        "bauernzugOhneNot": 1.6
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "fest",
+        "eroeffnungen": ["praxis:King's Gambit", "praxis:Bird Opening"],
+        "alsSchwarz": ["praxis:Dutch Defense"],
+        "abweichung": 10
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        },
+        {
+          "art": "fehlerart",
+          "wert": "bauernzugOhneNot"
+        }
+      ]
+    },
+    {
+      "kennung": "capitalArena.bullyKip",
+      "name": "figur.kip.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/kip.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -50
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
     }
   ]
 }

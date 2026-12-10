@@ -206,3 +206,23 @@ def test_gebaeude_akt_1_bis_2_ohne_offenen_befund():
     assert offen == {}
     villa = moebel["pd7Villa2"]  # aus den Bauteilen: Haus 162, Geländer vorn 198 (Fuß − ½ Kachel)
     assert villa["sortierlinie"] == 162 and {b["sortierlinie"] for b in villa["teilbereiche"]} >= {198}
+
+
+def test_gleis_ohne_bodenebene_liegt_ueber_dem_bahnsteig():
+    """Befund des Autors 9.12.2026 (Bahnsteig Ironwood im Winter): Ohne ``ebene: "boden"`` deckt das
+    Gleis die Figuren nördlich davon; die Z-Prüfung findet das, mit Bodenebene ist es weg."""
+    import json
+
+    from pipeline.abenteuer.deckrahmen import lade as lade_rahmen
+    from pipeline.abenteuer.flachtiefe import ist_flach
+    from pipeline.abenteuer.kartenbau import INHALTE
+    from pipeline.abenteuer.konturkollision_tiefe import pruefe_szene
+
+    moebel = lade_moebel()
+    assert ist_flach({"name": "cc4Gleis"}, moebel["cc4Gleis"])
+    assert not ist_flach({"name": "cc8PrellbockQuer"}, moebel["cc8PrellbockQuer"])
+    szene = json.loads((INHALTE / "szenen" / "ironwood-aussen.json").read_text(encoding="utf-8"))
+    alt = {**moebel, "cc4Gleis": {k: v for k, v in moebel["cc4Gleis"].items() if k != "ebene"}}
+    befunde = pruefe_szene("ironwood-aussen", szene, alt, lade_rahmen())
+    assert any(b.name == "cc4Gleis" and b.art == "flach" for b in befunde)
+    assert not any(b.art == "flach" for b in pruefe_szene("ironwood-aussen", szene, moebel, lade_rahmen()))

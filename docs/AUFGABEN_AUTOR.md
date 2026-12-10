@@ -1308,3 +1308,34 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Rücken zu dir sitzt, hat die Lehne vor dem Rücken; im Schlitz zwischen den Streben sieht
       man den Rücken. Schau abends in die Kantine in Ironwood.
       **Antwort:** „N3431 ok“ oder „N3431: Notiz“.
+- [ ] N3432. **Bahnsteig, „Was droht?“, Doppeltipp (Schach-Abenteuer):** (1) Geh in Ironwood
+      auf dem Bahnsteig bis an die Schienen: Du stehst über dem Gleis, nicht mehr darunter (auch
+      Juno). (2) „Was droht?“ in einer Partie: Es gibt immer einen Pfeil, rot mit „Der Gegner will …
+      spielen“ bei Schlag oder Schach, blau mit „Wäre der Gegner am Zug, spielte er …“ bei einem
+      ruhigen Zug. (3) Tippe in einem Gespräch zweimal schnell auf „Weiter“ oder den Aktionsknopf:
+      Keine Zeile wird übersprungen, Zeilen mit Brett oder Bild bleiben etwas länger stehen.
+      **Antwort:** „N3432 ok“ oder „N3432: Notiz“.
+- [ ] N3433. **Ambrose geht, Sitzende bleiben sitzen (Schach-Abenteuer):** (1) Auf dem Dachboden
+      in der Lektion („Ambrose geht am Fenster auf und ab“) und in Ghost Town („Er stellt sich
+      neben dich“) geht Ambrose wirklich, auch in Erzählzeilen. (2) In der Hütte in Summit City
+      setzt sich Mama vor dem Clubkampf in den Sessel; nach der Partie sitzt sie noch dort. Nach
+      der Fernpartie im Saloon ist Victor noch zu sehen.
+      **Antwort:** „N3433 ok“ oder „N3433: Notiz“.
+- [ ] N3434. **Begleiter am Kartenrand, beim Versetzen, Ambrose am Brett (Schach-Abenteuer):**
+      (1) Komm mit Juno und Mama über die Staubstraße nach Ghost Town: Beide stehen auf eigenen
+      Feldern, Mama nicht unsichtbar unter Juno. (2) Auf der Glasbrücke (erster Besuch, du wirst
+      versetzt) kommt Juno gleich mit. (3) In einer Partie: Ambrose' Zeilen stehen kursiv mit
+      „nur du hörst ihn“. (4) Ein Fund mit Bild: Das Fenster ist gleich groß da, „Weiter“
+      springt nicht.
+      **Antwort:** „N3434 ok“ oder „N3434: Notiz“.
+- [ ] N3435. **Bullies: Entscheidungen zu deinen offenen Fragen (Schach-Abenteuer, Schon
+      umgesetzt beim Bau, Widerspruch genügt):** (1) Spott nach deiner Niederlage: ja, nur bei den
+      Bullies, nur über das Spiel und „nettes, langweiliges“ Schach, nie über Person oder Familie;
+      danach immer eine Gegenstimme von Juno oder Ambrose. (2) Orte: Dex, der Fallenspieler, in
+      der Bahnhofshalle Riverton (Akt 2, Blitz 3+0); Rae, die Bauernstürmerin, am Hafen von Silicon
+      Bay (Akt 3, Blitz 3+0); Kip, der Flagger, auf dem Vorplatz der Capital Arena (Akt 4, Bullet
+      1+0). (3) Alter: Jugendliche von 16 bis 19. (4) Belohnung: je Sieg 40 Münzen und ein
+      Tagebucheintrag; alle drei besiegt: die Spruchkarte „Kühler Kopf“ (sonst 100 Münzen). (5)
+      Fairness: Zeitvorgabe auf Wunsch (du doppelte Zeit); nach zwei Niederlagen schlägt Ambrose
+      3+2 vor. Premoves in jeder Partie unter 5 Minuten.
+      **Antwort:** „N3435 ok“ oder „N3435: Notiz“.

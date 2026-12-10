@@ -75,6 +75,9 @@ export function begleiterGeaendert(
  * Beispiel: Held geht von (5, 5) nach (6, 5) und (7, 5) → Spur [(7,5), (6,5), (5,5)];
  * ziel(1) = (6, 5).
  */
+/** Weiter als so viele Felder (größere Achse) auf einmal ist kein Schritt, sondern ein Versetzen. */
+export const SPUR_SPRUNG = 2;
+
 export class Spur {
   private felder: Spurfeld[];
 
@@ -96,6 +99,15 @@ export class Spur {
   merke(feld: Spurfeld, laenge: number, frei?: (x: number, y: number) => boolean): void {
     const erstes = this.felder[0];
     if (erstes && erstes.x === feld.x && erstes.y === feld.y) return;
+    // Versetzt (`#stelle`, Spieltest S5 Punkt 7, 9.12.2026: Juno blieb am Eingang der Glasbrücke):
+    // Die alte Spur führt nicht zum Helden; sie beginnt neu, die Begleiter treten neben ihn.
+    if (
+      erstes &&
+      Math.max(Math.abs(erstes.x - feld.x), Math.abs(erstes.y - feld.y)) > SPUR_SPRUNG
+    ) {
+      this.felder = [feld];
+      return;
+    }
     const ecke = erstes && frei ? eckfeld(erstes, feld, frei) : null;
     if (ecke) this.schiebe(ecke, laenge);
     this.schiebe(feld, laenge);

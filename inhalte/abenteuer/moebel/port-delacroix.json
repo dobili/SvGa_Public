@@ -526,7 +526,8 @@
       "blick": "unten"
     },
     "pd6Kistenstapel": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_101.png",
+      "quelle": "spiel/eigene/kistenstapel_hafen.png",
+      "hinweis": "LimeZu Pier_Crates_4 auf 32 × 48, Fuß auf der alten Sperrfläche (werkzeuge/kistenstapel_1012.py); vorher Living_Room_Black_Shadow_Singles_101, Umzugskartons auf einer Kommode mit Kleidern am Boden, vom Autor als „kaputte Kommode mit Wäsche“ gelesen (Befund 10.12.2026, Fotos 06, 07)",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -540,10 +541,10 @@
         "........",
         "........",
         "........",
-        ".######.",
-        "######..",
-        "#####...",
-        "#####...",
+        "########",
+        "########",
+        "########",
+        "########",
         "........",
         "........",
         "........"

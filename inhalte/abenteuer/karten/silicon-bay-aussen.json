@@ -15498,7 +15498,7 @@
      "name": "lieferroboter",
      "type": "tier",
      "x": 704,
-     "y": 512,
+     "y": 496,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15507,12 +15507,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "10,32"
+       "value": "10,31"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "66,32"
+       "value": "66,31"
       },
       {
        "name": "verhalten",

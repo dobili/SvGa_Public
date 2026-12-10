@@ -344,5 +344,20 @@
   "spiel/eigene/faehre_feuerloescher.png": "werkzeuge/gemini_faehre_1012.py",
   "spiel/eigene/faehre_klampe.png": "werkzeuge/gemini_faehre_1012.py",
   "spiel/eigene/faehre_rauchverbot.png": "werkzeuge/gemini_faehre_1012.py",
-  "spiel/eigene/faehre_decktisch.png": "werkzeuge/gemini_faehre_1012.py"
+  "spiel/eigene/faehre_decktisch.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehrkasse_b4.png": "werkzeuge/befunde_1012_bilder.py",
+  "spiel/eigene/werk_kran_b6.png": "werkzeuge/befunde_1012_bilder.py",
+  "spiel/eigene/faehre_kombuese_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_deckbank_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_deckbank_laengs_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_deckbank_laengs_r_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_decktisch_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_steuerstand_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_rettungsinsel_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_rettungsinsel_r_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_westenkiste_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_pilzluefter_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_rauchverbot_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_deckhaus_gemini_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/faehre_kajuete_m.png": "werkzeuge/faehre_massstab_1012.py"
 }

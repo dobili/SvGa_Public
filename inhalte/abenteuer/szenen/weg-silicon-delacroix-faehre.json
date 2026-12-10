@@ -857,7 +857,8 @@
     },
     {
       "moebel": "sd12Kombuese",
-      "feld": [18, 24]
+      "feld": [18, 24],
+      "versatz": [-7, 0]
     },
     {
       "moebel": "fzDeckhausGemini",
@@ -1182,8 +1183,8 @@
     },
     {
       "moebel": "sd12Kajuete",
-      "feld": [9, 62],
-      "massstab": 1.2
+      "feld": [8, 61],
+      "versatz": [6, -3]
     },
     {
       "moebel": "sd12Steuerstand",
@@ -1292,9 +1293,9 @@
     },
     {
       "moebel": "fzFeuerloescher",
-      "feld": [11, 34],
+      "feld": [12, 34],
       "vorn": true,
-      "versatz": [2, 0]
+      "versatz": [1, 2]
     },
     {
       "moebel": "fzKlampe",
@@ -1380,6 +1381,22 @@
     {
       "name": "finchTurmA",
       "feld": [9, 40]
+    },
+    {
+      "name": "relingBug",
+      "feld": [14, 77]
+    },
+    {
+      "name": "relingBug",
+      "feld": [15, 77]
+    },
+    {
+      "name": "relingHeck",
+      "feld": [13, 5]
+    },
+    {
+      "name": "relingHeck",
+      "feld": [16, 5]
     }
   ],
   "figuren": [

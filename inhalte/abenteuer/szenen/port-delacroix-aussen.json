@@ -74,15 +74,16 @@
     "#tt#############################################################################"
   ],
   "objekte": [
-    { "moebel": "rq12Hinweisschild", "feld": [41, 40], "versatz": [4, 8], "vorn": true, "ebene": 16 },
     {
-      "moebel": "pd9BordQ2",
-      "feld": [64, 7],
-      "versatz": [0, -1]
+      "moebel": "rq12Hinweisschild",
+      "feld": [41, 40],
+      "versatz": [4, 8],
+      "vorn": true,
+      "ebene": 16
     },
     {
       "moebel": "pd9BordQ2",
-      "feld": [54, 10],
+      "feld": [64, 7],
       "versatz": [0, -1]
     },
     {
@@ -1156,7 +1157,7 @@
     },
     {
       "name": "wuestenzug",
-      "feld": [4, 19],
+      "feld": [3, 19],
       "eigenschaften": {
         "durchgang": "links"
       }
@@ -1195,7 +1196,10 @@
     }
   ],
   "figuren": [
-    { "name": "botOle", "feld": [55, 17] },
+    {
+      "name": "botOle",
+      "feld": [55, 17]
+    },
     {
       "name": "batiste",
       "feld": [54, 30],

@@ -1222,7 +1222,27 @@
       "kollision": true,
       "art": "fahrzeug",
       "zustand": "neu",
-      "stil": "modern"
+      "stil": "modern",
+      "maske_fein": [
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############",
+        "...#############"
+      ],
+      "maske_fein_von_hand": "ganzer sichtbarer Wagen sperrt, auch das Dach (Befund des Autors 10.12.2026, Foto 12: der Held fuhr oben auf dem Zug; ohne feine Maske war die oberste Kachelreihe frei und die Tiefenregel kannte keine Sperre)",
+      "sortierlinie": 63
     },
     "sb5BahnMitte": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Exterior_Train_Grey_Middle.png",
@@ -1233,7 +1253,27 @@
       "kollision": true,
       "art": "fahrzeug",
       "zustand": "neu",
-      "stil": "modern"
+      "stil": "modern",
+      "maske_fein": [
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################"
+      ],
+      "maske_fein_von_hand": "ganzer sichtbarer Wagen sperrt, auch das Dach (Befund des Autors 10.12.2026, Foto 12: der Held fuhr oben auf dem Zug; ohne feine Maske war die oberste Kachelreihe frei und die Tiefenregel kannte keine Sperre)",
+      "sortierlinie": 63
     },
     "sb5BahnRechts": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Exterior_Train_Grey_Right.png",
@@ -1244,7 +1284,27 @@
       "kollision": true,
       "art": "fahrzeug",
       "zustand": "neu",
-      "stil": "modern"
+      "stil": "modern",
+      "maske_fein": [
+        "##############..",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############.",
+        "##############.."
+      ],
+      "maske_fein_von_hand": "ganzer sichtbarer Wagen sperrt, auch das Dach (Befund des Autors 10.12.2026, Foto 12: der Held fuhr oben auf dem Zug; ohne feine Maske war die oberste Kachelreihe frei und die Tiefenregel kannte keine Sperre)",
+      "sortierlinie": 63
     },
     "sb5SchildPerfectMove": {
       "quelle": "spiel/eigene/schild_perfect_move.png",
@@ -1601,7 +1661,9 @@
       "sortierlinie": 88
     },
     "sb5Kran": {
-      "quelle": "spiel/eigene/werk_kran.png",
+      "quelle": "spiel/eigene/werk_kran_b6.png",
+      "quelle_fein": "spiel/eigene/werk_kran_b6_fein.png",
+      "fein": 2,
       "breite": 112,
       "hoehe": 80,
       "kollision": true,
@@ -1609,7 +1671,14 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "modern",
-      "maske": [".......", ".......", ".......", ".......", "#.....#"],
+      "hinweis": "gelber Portalkran am Kai mit Träger von oben und vorn, Beinen mit Seitenflächen, Fahrwerken auf kurzen Schienen und Laufkatze (Befund des Autors 10.12.2026, Foto 07: wirkte wie ein Aufkleber ohne Tiefe; Gemini B6, werkzeuge/befunde_1012_bilder.py); sperren nur die Fahrwerke, unter dem Träger geht man durch",
+      "maske": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "#.....#"
+      ],
       "maske_fein": [
         "............................",
         "............................",
@@ -1627,11 +1696,13 @@
         "............................",
         "............................",
         "............................",
-        ".###....................###.",
-        ".###....................###.",
-        ".###....................###.",
-        "............................"
-      ]
+        ".####...................####",
+        ".####...................####",
+        ".####...................####",
+        ".####...................####"
+      ],
+      "maske_fein_von_hand": "Fahrwerke an den Füßen der Beine (am Bild abgelesen, Claude 10.12.2026)",
+      "sortierlinie": 79
     },
     "sb5LabGlas": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Large_Greenhouse_Example.png",
@@ -1809,8 +1880,8 @@
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
     "sb5Empfang": {
-      "quelle": "spiel/eigene/empfang_tresen.png",
-      "breite": 96,
+      "quelle": "spiel/eigene/empfang_tresen_schmal.png",
+      "breite": 64,
       "hoehe": 64,
       "kollision": true,
       "art": "theke",
@@ -1818,23 +1889,24 @@
       "zustand": "neu",
       "blick": "unten",
       "maske_fein": [
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "################....####",
-        "........................",
-        "........................"
-      ]
+        "................",
+        "................",
+        "................",
+        "................",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "................",
+        "................"
+      ],
+      "hinweis": "rechts beschnitten, die Tür ist weg, Abschlussstrich an der Dachkante (Vorschlag des Autors, Befund 10.12.2026, Foto 11; werkzeuge/empfang_schmal_1012.py)"
     },
     "sb5Topfpflanze": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_197.png",
@@ -3074,7 +3146,7 @@
       "blick": "keine"
     },
     "sb8StuhlVorn": {
-      "quelle": "spiel/eigene/akademie_stuhl_vorn.png",
+      "quelle": "spiel/eigene/akademie_stuhl_ruecken.png",
       "sitzkante": 0.8,
       "breite": 16,
       "hoehe": 32,
@@ -3085,7 +3157,7 @@
       "blick": "unten"
     },
     "sb8StuhlRuecken": {
-      "quelle": "spiel/eigene/akademie_stuhl_ruecken.png",
+      "quelle": "spiel/eigene/akademie_stuhl_vorn.png",
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -5559,10 +5631,10 @@
       "zustand": "neu",
       "stil": "modern",
       "maske_fein": [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
+        "################....",
+        "################....",
+        "################....",
+        "################....",
         "################....",
         "################....",
         "################....",
@@ -5576,8 +5648,8 @@
         "###.................",
         "###................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [".....", "####.", "####.", "#...."],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; dazu die obersten vier Zellreihen von Hand gesperrt (Befund des Autors 10.12.2026, Foto 16: der Held stand oben auf dem Portal)",
+      "maske": ["####.", "####.", "####.", "#...."],
       "sortierlinie": 56,
       "teilbereiche": [{"rechteck": [0, 0, 80, 52], "sortierlinie": 44}]
     },
@@ -5952,7 +6024,9 @@
       "sortierlinie": 72
     },
     "sb27Faehrkasse": {
-      "quelle": "spiel/eigene/faehrkasse.png",
+      "quelle": "spiel/eigene/faehrkasse_b4.png",
+      "quelle_fein": "spiel/eigene/faehrkasse_b4_fein.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -5960,7 +6034,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
-      "hinweis": "Fährkasse: blaugraues Holzhäuschen mit Schieferdach, Schalter, Fahrplan und Rettungsring (Kartenblick F7) (Gemini E10, 27.11.2026, werkzeuge/gemini_akt3_2711.py)",
+      "hinweis": "Fährkasse: blaugraues Holzhäuschen mit Schieferdach, Schalter, Fahrplan und Rettungsring (Kartenblick F7); neu gezeichnet mit gerader Front und Dach von oben (Befund des Autors 10.12.2026, Foto 05: Seitenwand schräg, Dach von vorn; Gemini B4, werkzeuge/befunde_1012_bilder.py)",
       "maske_fein": [
         "............",
         "............",
@@ -5968,16 +6042,16 @@
         "............",
         "............",
         "............",
-        ".##########.",
-        ".##########.",
-        ".##########.",
-        ".##########.",
-        ".#####..###.",
-        "............"
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "######...##."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 10.12.2026 (neues Bild B4)",
       "maske": ["...", "###", "###"],
-      "sortierlinie": 38
+      "sortierlinie": 40
     },
     "sb27Sitzinsel": {
       "quelle": "spiel/eigene/sitzinsel.png",
@@ -6071,6 +6145,8 @@
     },
     "sb27Signalmast": {
       "quelle": "spiel/eigene/signalmast.png",
+      "quelle_fein": "spiel/eigene/signalmast_fein.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

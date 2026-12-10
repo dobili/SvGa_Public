@@ -79,6 +79,7 @@ INNENTUER = "Innentür von LimeZu, knapp gezeichnet; kleiner als die Figur innen
 
 # Katalogeinträge mit Grund, die vom Band abweichen dürfen.
 AUSNAHMEN: dict[str, str] = {
+    "fzDecktisch": "Decktisch der Fähre mit angebauten Bänken vorn und hinten: ein Picknicktisch (Band PICKNICK, 1,2)",
     "ca7Pressetisch": "eigene Zeichnung mit Mikrofonen und Namensschildern; die Höhe enthält die Aufbauten",
     "ca8KlapptischBrett": "Klapptisch mit aufgestelltem Brett und Figuren; die Höhe enthält das Brett",
     "n9Sternatlas": "Atlas aufgeschlagen auf dem Tisch; die Höhe enthält das aufgestellte Buch",

@@ -6,6 +6,7 @@ import pytest
 # (Sammelfehler am 25.11.2026). Ohne Pillow wird die Prüfung übersprungen wie die anderen Bildtests.
 pytest.importorskip("PIL.Image")
 
+from pipeline.abenteuer import schwimmweg as S  # noqa: E402
 from pipeline.abenteuer.schwimmweg import alle_befunde, befunde, laufweg, moebelfelder  # noqa: E402
 
 
@@ -70,3 +71,32 @@ def test_landverhalten_im_wasser_wird_gefunden():
         ],
     }
     assert landtiere_im_wasser(szene) == ["ente: grasen auf Wasser (0, 0) (1 Felder)"]
+
+
+def test_schwimmer_ohne_schwimmbild_wird_gefunden():
+    """Befund des Autors 10.12.2026, Nr. 35: Gans und Möwe haben kein Schwimmbild, die Ente schon."""
+    szene = {
+        "belebung": [
+            {"name": "gans1", "typ": "tier", "feld": [1, 1], "eigenschaften": {"verhalten": "schwimmen"}},
+            {"name": "moewe", "typ": "tier", "feld": [2, 1], "eigenschaften": {"verhalten": "schwimmen"}},
+            {"name": "enten", "typ": "tier", "feld": [3, 1], "eigenschaften": {"verhalten": "schwimmen"}},
+        ]
+    }
+    assert [b.split(":")[0] for b in S.schwimmer_ohne_schwimmbild(szene)] == ["gans1", "moewe"]
+
+
+def test_rast_auf_wasser_nur_fuer_vogel_ohne_schwimmbild():
+    """Befund des Autors 10.12.2026, Nr. 35: Möwen rasteten über dem Wasser und standen darauf."""
+    szene = {
+        "raster": ["~~..", "~~.."],
+        "belebung": [
+            {
+                "name": "moewen",
+                "typ": "tier",
+                "feld": [2, 0],
+                "eigenschaften": {"verhalten": "fliegen", "von": "0,0", "bis": "3,1"},
+            },
+            {"name": "libellen", "typ": "tier", "feld": [0, 1], "eigenschaften": {"verhalten": "fliegen"}},
+        ],
+    }
+    assert S.rast_auf_wasser(szene) == ["moewen: Rast auf Wasser (0, 0)"]

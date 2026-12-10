@@ -36,11 +36,6 @@ WINTERKARTEN = (
 HAND: dict[str, list[list[int]]] = {
     # Kirche Ironwood: braune Dachflächen links und rechts des Giebels bis zur Giebelkante (gestuft je
     # 4 Pixel), ohne Turmspitze mit Kreuz (x 36 bis 44) und ohne die senkrechte Giebelfront mit Rosette
-    # Farmhaus 1 (Bauernhaus, Lockport blau, Port Delacroix grün): Hauptdach bis zur Traufe, Seitenflügel
-    # bis über die Fenster; die Bauteile reichten bis an die Fensteroberkanten
-    "mf4Bauernhaus": [[52, 12, 126, 92], [2, 56, 58, 118]],
-    "ld14HausBlau": [[52, 12, 126, 92], [2, 56, 58, 118]],
-    "pd10HausGruen": [[52, 12, 126, 92], [2, 56, 58, 118]],
     # Wärterhaus am Kanal: Dachfirst, links und rechts die Dachschrägen, nicht die Giebelfront mit Fenster
     "wr12WaerterhausVernagelt": [[16, 1, 32, 14], [6, 8, 16, 22], [32, 8, 42, 22]],
     # Fabrikruine: kein Dach mehr, also kein Dachschnee (Leerliste: keine Fläche)
@@ -70,6 +65,9 @@ HAND: dict[str, list[list[int]]] = {
 SCHUPPENGIEBEL = (24, 26, 0, 48, 36)
 FARMHAUS2 = (52, 74, 10, 96, 112)
 SCHEUNE = (64, 92, 0, 128, 112)
+# Schuppen in Lockport (rot, blau, Bootsschuppen): gleiche Vorlage, Spitze der Giebelleiste bei y 28, unten
+# bei y 44 über die ganze Breite (Befund des Autors 10.12.2026, Nr. 42: Schnee auf der Giebelfront)
+LOCKPORTSCHUPPEN = (24, 28, 0, 48, 44)
 GIEBEL: dict[str, tuple[int, int, int, int, int]] = {
     "ld14BlockhuetteGruen": (40, 28, 4, 76, 56),
     "ld14BlockhuetteKamin": (34, 26, 4, 64, 54),
@@ -85,8 +83,22 @@ GIEBEL: dict[str, tuple[int, int, int, int, int]] = {
     "pd10WerkGruen": FARMHAUS2,
     "wr5Scheune": SCHEUNE,
     "rv5Gueterschuppen": SCHEUNE,
+    "ld14SchuppenRot": LOCKPORTSCHUPPEN,
+    "ld14SchuppenBlau": LOCKPORTSCHUPPEN,
+    "ld14Bootsschuppen": LOCKPORTSCHUPPEN,
 }
 GIEBEL_STUFE = 2  # Höhe der Stufen, mit denen das Dreieck aus den Rechtecken geschnitten wird
+
+# Farmhaus 1 (Bauernhaus, Lockport blau, Port Delacroix grün, gleiche Vorlage). Befund des Autors
+# 10.12.2026, Nr. 42: Der Seitenflügel bekam Schnee als Rechteck bis y 118, darunter lag aber schon seine
+# Vorderwand (die Traufe fällt schräg von x 56, y 110 nach x 4, y 129), links blieb ein Streifen Dach frei;
+# unter dem Hauptdach lag Schnee auf dem kleinen Holzgiebel über dem Fenster. Von Claude am vergrößerten
+# Bild bestimmt: Traufe des Flügels als Gerade, Giebel als Dreieck.
+FARMHAUS1 = ("mf4Bauernhaus", "ld14HausBlau", "pd10HausGruen")
+FARMHAUS1_HAUPTDACH = [52, 12, 126, 93]
+FARMHAUS1_GIEBEL = (88, 82, 60, 116, 93)
+FARMHAUS1_FLUEGEL = (2, 58, 56)  # links, rechts, oben
+FARMHAUS1_TRAUFE = (4, 129, 0.37)  # x, y an der linken Ecke, Anstieg nach rechts je Pixel
 
 Rechteck = list[int]
 
@@ -188,8 +200,20 @@ def flaechen_aus_bild(bild, teile: list[dict]) -> list[Rechteck]:
     return zu_rechtecken(maske)
 
 
+def farmhaus1() -> list[Rechteck]:
+    """Hauptdach ohne Holzgiebel, Seitenflügel in Streifen von 2 Pixeln bis zur schrägen Traufe."""
+    flaechen = ohne_giebel([list(FARMHAUS1_HAUPTDACH)], FARMHAUS1_GIEBEL)
+    links, rechts, oben = FARMHAUS1_FLUEGEL
+    tx, ty, anstieg = FARMHAUS1_TRAUFE
+    for x in range(links, rechts, GIEBEL_STUFE):
+        flaechen.append([x, oben, x + GIEBEL_STUFE, int(ty - (x + GIEBEL_STUFE / 2 - tx) * anstieg)])
+    return flaechen
+
+
 def schneeflaechen(name: str, bauteile: dict) -> list[Rechteck]:
-    """Von Hand (HAND) oder aus den Bauteilen, ohne Giebelfront (GIEBEL)."""
+    """Von Hand (HAND, FARMHAUS1) oder aus den Bauteilen, ohne Giebelfront (GIEBEL)."""
+    if name in FARMHAUS1:
+        return farmhaus1()
     if name in HAND:
         return HAND[name]
     flaechen = flaechen_aus_bauteilen(bauteile.get(name, {}).get("bauteile", []))
@@ -215,18 +239,36 @@ def gebaeude_ohne_dach() -> list[str]:
     return sorted(namen)
 
 
-def schreibe(name: str, flaechen: list[Rechteck]) -> None:
-    """``dach`` in den Katalogeintrag setzen (als Text direkt nach ``hoehe``, Formatierung bleibt)."""
+def _klammerende(text: str, anfang: int) -> int:
+    """Index hinter der Klammer, die die Liste ab ``anfang`` (``[``) schließt."""
+    tiefe = 0
+    for i in range(anfang, len(text)):
+        tiefe += {"[": 1, "]": -1}.get(text[i], 0)
+        if tiefe == 0:
+            return i + 1
+    raise ValueError("Liste ohne Ende")
+
+
+def schreibe(name: str, flaechen: list[Rechteck] | list[int]) -> None:
+    """``dach`` im Katalogeintrag setzen: ersetzen, wenn es schon steht, sonst direkt nach ``hoehe``
+    einfügen (als Text, Formatierung der übrigen Zeilen bleibt)."""
     for datei in sorted((INHALTE / "moebel").glob("*.json")):
         text = datei.read_text(encoding="utf-8")
         kopf = f'    "{name}": {{'
         if kopf not in text:
             continue
         anfang = text.index(kopf)
-        hoehe = text.index('"hoehe":', anfang)
-        zeilenende = text.index("\n", hoehe)
-        assert text[:zeilenende].endswith(","), f"{name}: Zeile mit hoehe endet nicht mit Komma"
-        text = text[:zeilenende] + f'\n      "dach": {json.dumps(flaechen)},' + text[zeilenende:]
+        ende = text.index("\n    }", anfang)
+        stelle = text.find('"dach": ', anfang, ende)
+        if stelle >= 0:
+            liste = stelle + len('"dach": ')
+            bis = _klammerende(text, liste) if text[liste] == "[" else min(text.index(",", liste), ende)
+            text = text[:liste] + json.dumps(flaechen) + text[bis:]
+        else:
+            hoehe = text.index('"hoehe":', anfang)
+            zeilenende = text.index("\n", hoehe)
+            assert text[:zeilenende].endswith(","), f"{name}: Zeile mit hoehe endet nicht mit Komma"
+            text = text[:zeilenende] + f'\n      "dach": {json.dumps(flaechen)},' + text[zeilenende:]
         json.loads(text)
         datei.write_text(text, encoding="utf-8")
         return

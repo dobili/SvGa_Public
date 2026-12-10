@@ -1093,10 +1093,10 @@
     {
       "name": "moewe",
       "typ": "tier",
-      "feld": [30, 36],
+      "feld": [30, 30],
       "eigenschaften": {
-        "von": "26,36",
-        "bis": "36,36",
+        "von": "26,30",
+        "bis": "36,30",
         "verhalten": "fliegen"
       }
     },

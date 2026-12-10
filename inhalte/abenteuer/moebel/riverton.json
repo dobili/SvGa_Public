@@ -1708,7 +1708,7 @@
       "quelle": "spiel/eigene/werkstatt_albescu.png",
       "breite": 64,
       "hoehe": 80,
-      "dach": [[0, 4, 64, 52]],
+      "dach": [[0, 4, 64, 47], [0, 47, 6, 52], [58, 47, 64, 52]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",

@@ -1447,10 +1447,10 @@
     {
       "name": "moewen",
       "typ": "tier",
-      "feld": [12, 1],
+      "feld": [12, 4],
       "eigenschaften": {
-        "von": "8,1",
-        "bis": "22,1",
+        "von": "8,4",
+        "bis": "22,4",
         "verhalten": "fliegen"
       }
     },

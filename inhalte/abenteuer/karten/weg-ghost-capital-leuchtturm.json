@@ -12924,8 +12924,8 @@
      "id": 14,
      "name": "moewen",
      "type": "tier",
-     "x": 1280,
-     "y": 80,
+     "x": 1264,
+     "y": 96,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -12939,7 +12939,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "100,7"
+       "value": "100,14"
       },
       {
        "name": "verhalten",

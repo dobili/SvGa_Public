@@ -1234,9 +1234,9 @@
      "visible": true,
      "properties": [
       {
-       "name": "rolle",
+       "name": "bild",
        "type": "string",
-       "value": "kellner"
+       "value": "statist.rentner"
       },
       {
        "name": "tun",

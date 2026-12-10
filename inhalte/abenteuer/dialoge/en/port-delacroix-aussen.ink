@@ -146,7 +146,9 @@ Around noon the train stops at a lonely platform by the canyon. You get off. #sp
 - brettHaus1Gesehen: -> haus_schon_besucht
 }
 ~ brettHaus1Gesehen = true
-An old man gives you a board with one half lighter than the other. #sprecher:erzaehler
+// Befund 17 des Autors (10.12.2026): Der Mann war nicht zu sehen; er öffnet erst auf das Klopfen.
+You knock. Shuffling steps inside, then the door opens a crack. #sprecher:erzaehler #klang:knarren
+An old man looks out, nods and hands you a board through the gap. One half is lighter than the other. #sprecher:erzaehler
 “The dark side stood in the water. Still plays.” #sprecher:erzaehler
 -> brett_gezaehlt
 

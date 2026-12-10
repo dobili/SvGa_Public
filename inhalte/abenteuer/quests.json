@@ -1909,6 +1909,15 @@
             "karte": "portDelacroix.musikhaus",
             "objekt": "schild"
           },
+          "umwege": [
+            {
+              "wenn": "nadelDesertSprings < 1",
+              "ziel": {
+                "karte": "portDelacroix.aussen",
+                "objekt": "zettelMusikhaus"
+              }
+            }
+          ],
           "wirkungen": [
             {
               "art": "karte",

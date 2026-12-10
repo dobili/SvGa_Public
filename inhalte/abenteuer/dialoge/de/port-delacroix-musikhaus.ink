@@ -2,7 +2,7 @@
 // Clubraum (Story-Bibel 19.4). Gegenstand: das Schild.
 //
 // Szene der Bibel (Abschnitt 20): 70 Das Schild (Quest portDelacroix.wiederaufbau, Besuch 3 von 3,
-// frühestens nach Desert Springs). Einstiege wie in orte.json: schild, blaeser (Akt 4, L1 Schach960:
+// frühestens nach Desert Springs). Einstiege wie in orte.json: schild, zettel_tuer, blaeser (Akt 4, L1 Schach960:
 // die Bläserin Mabel spielt drei Sets mit steigender Stärke, Begegnungen
 // portDelacroix.schach960Set1 bis Set3, Nebenquest portDelacroix.schach960, Fund setliste960).
 // Ein Set dauert ein Stück der Band: Set 1 und 2 mit Uhr 10 + 5, die Jam-Session 5 + 3 (Balance,
@@ -50,7 +50,14 @@ Durch das Loch im Dach tropft es. An der Wand lehnt das Schild vom Eingang, die 
 
 === schild_baustelle ===
 Handwerker decken das Dach. Das Schild lehnt noch an der Wand und wartet. #sprecher:erzaehler
-Daneben ein Zettel in Miss Odiles Handschrift: „Bis zum Frühjahr. Komm wieder, wenn du aus der Wüste zurück bist.“ #sprecher:erzaehler
+-> END
+
+// Befund 14 des Autors (10.12.2026): Der Zettel lag mitten im Raum; er hängt jetzt außen am Bauzaun
+// neben dem Eingang (Auslöser zettelMusikhaus auf portDelacroix.aussen, Umweg in Quest wiederaufbau).
+=== zettel_tuer ===
+Am Bauzaun neben dem Eingang klebt ein Zettel in Miss Odiles Handschrift. #sprecher:erzaehler
+„Bis zum Frühjahr. Komm wieder, wenn du aus der Wüste zurück bist.“ #sprecher:erzaehler
+Drinnen hämmern die Handwerker auf dem Dach. #sprecher:erzaehler
 -> END
 
 === schild_aufhaengen ===

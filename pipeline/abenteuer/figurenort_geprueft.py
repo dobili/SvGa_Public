@@ -72,6 +72,7 @@ GEPRUEFT: dict[str, str] = {
         "nach dem Kauf nur noch, bis sie die Lernkarte gegeben hat (wenn in orte.json)."
     ),
     "abschied:portDelacroix.notzeltjunge:port-delacroix-aussen.abschied_mama": (
-        "Der Junge wartet in der Turnhalle auf das Simultan (wenn: nicht simultanGedankt); wer vor dem Simultan abreist und wiederkommt, findet ihn am zweiten Brett (Befund 15, 10.12.2026)"
+        "Der Junge wartet in der Turnhalle auf das Simultan (wenn: nicht simultanGedankt); wer vor "
+        "dem Simultan abreist und wiederkommt, findet ihn am zweiten Brett (Befund 15, 10.12.2026)"
     ),
 }

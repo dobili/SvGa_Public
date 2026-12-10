@@ -36,6 +36,7 @@ function engineteil(roh: Record<string, unknown>): Partial<Abenteuerteil> {
   if (istObjekt(w) && typeof w.halbzug === "number" && typeof w.faktor === "number") {
     teil.abgelenktAb = { halbzug: w.halbzug, faktor: w.faktor };
   }
+  if (roh.flaggen === true) teil.flaggen = true;
   if (Array.isArray(roh.staerkeWechsel)) {
     teil.staerkeWechsel = roh.staerkeWechsel.filter((n): n is number => Number.isInteger(n));
   }

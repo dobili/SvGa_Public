@@ -8,6 +8,7 @@
  * spiel/wertung.ts, engine/fehlerart.ts, engine/stufen.ts.
  */
 import { gekuerzt } from "./partieeintrag";
+import { flaggteil } from "../spiel/flaggen";
 import { holeZurueck } from "./zurueckstellen";
 import { buchkuerzelAus } from "../spiel/buchkuerzel";
 import { mattendeNachgefuehrt } from "../spiel/mattwert";
@@ -123,7 +124,8 @@ function partiezugAus(roh: unknown): Partiezug | null {
   const verlust = istZahl(roh.verlust) ? roh.verlust : 0;
   const stufe = auswahl(STUFENNUMMERN, roh.stufe);
   const uhrMs = istZahl(roh.uhrMs) && roh.uhrMs >= 0 ? { uhrMs: Math.round(roh.uhrMs) } : {};
-  return { san: roh.san, von, quelle, fehler, verlust, ...(stufe ? { stufe } : {}), ...uhrMs };
+  const mehr = { ...(stufe ? { stufe } : {}), ...uhrMs, ...flaggteil(roh.flagg) };
+  return { san: roh.san, von, quelle, fehler, verlust, ...mehr };
 }
 
 /** Stufen je Phase; ältere Stände (vor 0.2.40) ohne diese Angabe bekommen überall die Stufe. */

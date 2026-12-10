@@ -23,6 +23,8 @@ export const TEMPERAMENTE = [
   "ehrgeizig",
   "kuehl",
   "verschmitzt",
+  // Bullies des Abenteuers (10.12.2026): prahlen, spotten über das Spiel, nie über die Person.
+  "grossspurig",
 ] as const;
 
 export type Temperament = (typeof TEMPERAMENTE)[number];

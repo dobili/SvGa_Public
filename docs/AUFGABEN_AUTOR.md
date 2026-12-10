@@ -1370,3 +1370,21 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       setzt sich Mama vor dem Clubkampf in den Sessel; nach der Partie sitzt sie noch dort. Nach
       der Fernpartie im Saloon ist Victor noch zu sehen.
       **Antwort:** „N3433 ok“ oder „N3433: Notiz“.
+- [ ] N3434. **Begleiter am Kartenrand, beim Versetzen, Ambrose am Brett (Schach-Abenteuer):**
+      (1) Komm mit Juno und Mama über die Staubstraße nach Ghost Town: Beide stehen auf eigenen
+      Feldern, Mama nicht unsichtbar unter Juno. (2) Auf der Glasbrücke (erster Besuch, du wirst
+      versetzt) kommt Juno gleich mit. (3) In einer Partie: Ambrose' Zeilen stehen kursiv mit
+      „nur du hörst ihn“. (4) Ein Fund mit Bild: Das Fenster ist gleich groß da, „Weiter“
+      springt nicht.
+      **Antwort:** „N3434 ok“ oder „N3434: Notiz“.
+- [ ] N3435. **Bullies: Entscheidungen zu deinen offenen Fragen (Schach-Abenteuer, Schon
+      umgesetzt beim Bau, Widerspruch genügt):** (1) Spott nach deiner Niederlage: ja, nur bei den
+      Bullies, nur über das Spiel und „nettes, langweiliges“ Schach, nie über Person oder Familie;
+      danach immer eine Gegenstimme von Juno oder Ambrose. (2) Orte: Dex, der Fallenspieler, in
+      der Bahnhofshalle Riverton (Akt 2, Blitz 3+0); Rae, die Bauernstürmerin, am Hafen von Silicon
+      Bay (Akt 3, Blitz 3+0); Kip, der Flagger, auf dem Vorplatz der Capital Arena (Akt 4, Bullet
+      1+0). (3) Alter: Jugendliche von 16 bis 19. (4) Belohnung: je Sieg 40 Münzen und ein
+      Tagebucheintrag; alle drei besiegt: die Spruchkarte „Kühler Kopf“ (sonst 100 Münzen). (5)
+      Fairness: Zeitvorgabe auf Wunsch (du doppelte Zeit); nach zwei Niederlagen schlägt Ambrose
+      3+2 vor. Premoves in jeder Partie unter 5 Minuten.
+      **Antwort:** „N3435 ok“ oder „N3435: Notiz“.

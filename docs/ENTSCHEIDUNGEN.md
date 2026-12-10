@@ -10053,3 +10053,14 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   in den Spalten der Tür), außer wenn unter der Tür alles gesperrt ist. Fünf Türen hatten die
   Ankunft daneben und bekommen eine feste `ankunft`: Bibliothek Cedar Creek (Treppe 23,17),
   Schuppen Riverton, Hafenmeisterei Silicon Bay, Wartesaal am Canyonpfad, Café Capital Arena.
+- **Begleiter weichen aus, Spur nach dem Versetzen, Flüstern am Brett (Durchläufe 9.12.2026, S5
+  Punkte 6 bis 9):** Liegt das Ziel eines Begleiters hinter dem stehenden Helden, geht er seitlich
+  herum statt zu warten (oberwelt/gefolgeschritt.ts, Randprobe tests/durchlauf/randprobe.spec.ts).
+  Springt der Held mehr als zwei Felder (`#stelle`), beginnt die Spur neu (regeln/gefolge.ts).
+  Ambrose flüstert in Partiezeilen (Tischblase, Momentdialog). Ein Fundbild hält beim Laden den
+  Platz. Offen: Juno zeigt nach dem Absteigen beim Rennen teils Gehbilder (ohne Nachstellung).
+- **Bullies (Entscheidung des Autors 10.12.2026, Vollausbau mit Premoves, vorerst nur im
+  Abenteuer):** Studie docs/spiel/auftraege/bullies_10-12.md, Aufträge an S1/S2/S3 in
+  bullies_auftraege_10-12.md; offene Fragen nach Regel 9 entschieden (N3435): Spott nur über das
+  Spiel mit Gegenstimme, Dex/Rae/Kip in Riverton, Silicon Bay, Capital Arena, Jugendliche,
+  40 Münzen je Sieg und „Kühler Kopf“ für alle drei, Zeitvorgabe und 3+2 nach zwei Niederlagen.

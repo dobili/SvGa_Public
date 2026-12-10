@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { leserzug, neuePartie, stellungen, ziehe, type Partie } from "../../spiel/partie";
 import type { Partieverlauf } from "./partiemomente";
-import { tischereignis } from "./tischereignisse";
+import { tischereignis, trifftZu } from "./tischereignisse";
 import {
   festerZufall,
   raetselsprecher,
@@ -84,6 +84,24 @@ describe("Ereignisse der Partie", () => {
     const v = verlaufAus(["e4", "e5", "Nf3", "Qf6", "Ng5", "Qxg5", "d3", "Qf6"]);
     expect(tischereignis(v, 6)).toBe("hinten");
     expect(tischereignis(v, 8)).toBeNull();
+  });
+});
+
+describe("Ereignisse der Bullies", () => {
+  it("„flaggt“ nur beim ersten Flaggzug einer Folge", () => {
+    const v = verlaufAus(["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5"]);
+    const merkmale = [undefined, undefined, undefined, "flaggt", undefined, "flaggt"] as const;
+    const mit = { ...v, merkmale };
+    expect(trifftZu("flaggt", mit, 4)).toBe(true);
+    expect(trifftZu("flaggt", mit, 6)).toBe(false);
+    expect(trifftZu("flaggt", v, 4)).toBe(false);
+  });
+
+  it("„premove“ beim Vorauszug des Helden", () => {
+    const v = verlaufAus(["e4", "e5", "Nf3"]);
+    const mit = { ...v, merkmale: [undefined, undefined, "premove"] as const };
+    expect(tischereignis(mit, 3)).toBe("premove");
+    expect(tischereignis(v, 3)).toBeNull();
   });
 });
 

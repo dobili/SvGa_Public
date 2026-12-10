@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { paketdateiAlsAdresseOderNull } from "../paket/paketlader";
 
-/** Das Bild zum Pfad (oder nichts, solange es lädt oder wenn es fehlt). */
+/** Das Bild zum Pfad; solange es lädt, ein Platzhalter gleicher Größe; nichts, wenn es fehlt. */
 export function Fundbild({ bild, klein = false }: { bild: string | null; klein?: boolean }) {
   const [geladen, setzeGeladen] = useState<{ bild: string; adresse: string | null } | null>(null);
   useEffect(() => {
@@ -22,13 +22,12 @@ export function Fundbild({ bild, klein = false }: { bild: string | null; klein?:
       aktiv = false;
     };
   }, [bild]);
-  if (!bild || geladen?.bild !== bild || !geladen.adresse) return null;
-  return (
-    <img
-      className={klein ? "abenteuer-fundbild abenteuer-fundbild-klein" : "abenteuer-fundbild"}
-      src={geladen.adresse}
-      alt=""
-      data-testid="abenteuer-fundbild"
-    />
-  );
+  if (!bild) return null;
+  const klasse = klein ? "abenteuer-fundbild abenteuer-fundbild-klein" : "abenteuer-fundbild";
+  // Solange es lädt, hält ein Platzhalter den Platz (Durchlauf 9.12.2026, S5 Punkt 9): Sonst war
+  // die Meldung erst eine schmale Leiste und wurde mit dem Bild zum großen Fenster; „Weiter“
+  // sprang unter dem Finger weg. Fehlt das Bild, bleibt es beim Text.
+  if (geladen?.bild !== bild) return <div className={klasse} data-laedt="ja" aria-hidden="true" />;
+  if (!geladen.adresse) return null;
+  return <img className={klasse} src={geladen.adresse} alt="" data-testid="abenteuer-fundbild" />;
 }

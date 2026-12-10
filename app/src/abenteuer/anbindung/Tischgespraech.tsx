@@ -21,6 +21,7 @@ import { schutzengelGesperrt } from "../regeln/schutzengel";
 import {
   temperamentVon,
   tischplan,
+  type Temperament,
   zufallSprichtBei,
   type Tischzeile,
 } from "../regeln/tischgespraech";
@@ -29,6 +30,8 @@ import { gegnerName, sprecherAusPfad } from "./huellentexte";
 import { ausgangAus } from "./partieergebnis";
 import { spruchzeilen } from "./spruchkarte";
 import { useTischblasen, type Blasensteuerung } from "./tischkontext";
+import { warVorauszug } from "./vorauszugsprotokoll";
+import type { Zugmerkmal } from "../regeln/partiemomente";
 import type { Vorrang } from "./tischblasen";
 import { ambrosezeile, gegnerzeile, heldenzeile } from "./tischsprecher";
 import { ambrosetext, tischtext, type Stimme } from "./tischtexte";
@@ -125,7 +128,11 @@ function sprichZurZeitnot(runde: Tischrunde, jetztMs: number): void {
 function sprichZumEnde(runde: Tischrunde, liefSchon: boolean): void {
   const ausgang = ausgangAus(runde.partie);
   if (!liefSchon || ausgang === "abgebrochen") return;
-  sage(runde, "gegner", ausgang, {
+  // Auf Zeit gewonnen (Bullies): eigene Zeilen „zeitsieg“, sonst die der Niederlage des Helden.
+  const aufZeit = runde.partie.ende?.art === "zeit" && ausgang === "niederlage";
+  const ereignis =
+    aufZeit && tischtext(runde.stimme, "zeitsieg", 0, runde.partie.id) ? "zeitsieg" : ausgang;
+  sage(runde, "gegner", ereignis, {
     schluessel: `${runde.partie.id}:ende`,
     nutzung: 0,
     vorrang: "geschrieben",
@@ -147,16 +154,29 @@ function sprichZurSchmeichelei(runde: Tischrunde, gespielt: readonly { kennung: 
   }
 }
 
+/**
+ * Besonderes je Halbzug: Flaggzüge des Bullys, Vorauszüge des Helden. Vorauszüge kommentieren
+ * nur großspurige Gegner (sonst nähme die Zeile anderen den Platz, ohne dass es Text dazu gibt).
+ */
+function merkmaleDer(partie: Partie, temperament: Temperament): (Zugmerkmal | undefined)[] {
+  return partie.zuege.map((z, i): Zugmerkmal | undefined => {
+    if (z.flagg) return "flaggt";
+    const premove = temperament === "grossspurig" && warVorauszug(partie.id, i + 1);
+    return premove ? "premove" : undefined;
+  });
+}
+
 /** Der Plan der Partie aus dem Verlauf (fester Zufall je Partie). */
-function usePlan(partie: Partie, ambroseDa: boolean): readonly Tischzeile[] {
-  return useMemo(() => {
+function usePlan(partie: Partie, ambroseDa: boolean, temperament: Temperament) {
+  return useMemo((): readonly Tischzeile[] => {
     const verlauf = {
       fens: stellungen(partie),
       vomHelden: partie.zuege.map((z) => z.von === "leser"),
       held: partie.einstellung.eigeneFarbe,
+      merkmale: merkmaleDer(partie, temperament),
     };
     return tischplan(verlauf, partie.id, ambroseDa);
-  }, [partie, ambroseDa]);
+  }, [partie, ambroseDa, temperament]);
 }
 
 /**
@@ -179,12 +199,15 @@ export function Tischgespraech({
   const gegner = gegnerliste.liste.find((g) => g.kennung === gegnerkennung);
   const begegnung = partie.einstellung.abenteuer?.kennung ?? "";
   const ambroseDa = !schutzengelGesperrt(stand?.dialogvariablen ?? {}, begegnung);
-  const plan = usePlan(partie, ambroseDa);
+  const stimme = gegner
+    ? { kennung: gegner.kennung, temperament: temperamentVon(gegner) }
+    : OHNE_PROFIL;
+  const plan = usePlan(partie, ambroseDa, stimme.temperament);
   // Was vor dem Öffnen schon gespielt war, wird nicht mehr besprochen.
   const anfang = useRef({ halbzug: partie.zuege.length, lief: partie.ende === null });
   const runde: Tischrunde | null = blasen && {
     partie,
-    stimme: gegner ? { kennung: gegner.kennung, temperament: temperamentVon(gegner) } : OHNE_PROFIL,
+    stimme,
     gegner,
     sprecher: sprecherAusPfad(partie.einstellung.abenteuer?.portraet),
     name: gegnerName(partie),

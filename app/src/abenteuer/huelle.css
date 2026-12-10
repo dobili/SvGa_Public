@@ -249,6 +249,12 @@
   border: 1px solid rgba(201, 162, 39, 0.5);
 }
 
+/* Geflüstert (Tischblase.tsx): kursiv und etwas leiser wie im Dialog (abenteuer-atmosphaere.css). */
+.abenteuer-tischblase [data-ton="fluestern"] {
+  font-style: italic;
+  opacity: 0.92;
+}
+
 /* Ambrose halb durchsichtig wie in der Welt (regeln/geist.ts). */
 .abenteuer-tischblase[data-erscheinung="geist"] .abenteuer-dialog-portraet {
   opacity: 0.5;

@@ -76,8 +76,14 @@ function Zeile({ zeile, beiEnde }: { readonly zeile: Blasenzeile; readonly beiEn
       {zeile.sprecher && (
         <Portraet sprecher={zeile.sprecher} stimmung={zeile.stimmung} zeile={zeile.text} />
       )}
-      <span role="status" aria-live="polite">
-        {zeile.name && <strong>{zeile.name}</strong>} {zeile.text}
+      {/* Ambrose flüstert am Brett: Der Gegner sitzt gegenüber, nur der Held hört ihn (Durchlauf
+          9.12.2026, S5 Punkt 8; wie dialog/Dialog.tsx). */}
+      <span role="status" aria-live="polite" data-ton={zeile.geist ? "fluestern" : undefined}>
+        {zeile.name && <strong>{zeile.name}</strong>}
+        {zeile.geist && (
+          <span className="abenteuer-dialog-fluestern">{tSpiel("dialog.nurDu")}</span>
+        )}{" "}
+        {zeile.text}
       </span>
     </button>
   );

@@ -126,3 +126,17 @@ describe("spurplatz (Abstand auf dem Rad, 9.12.2026)", () => {
     expect([0, 1].map((n) => spurplatz(n, true))).toEqual([2, 4]);
   });
 });
+
+describe("Spur nach dem Versetzen (S5 Punkt 7, 9.12.2026)", () => {
+  it("beginnt neu, wenn der Held mehr als zwei Felder springt", () => {
+    const spur = new Spur({ x: 138, y: 18 }, [{ x: 137, y: 18 }]);
+    spur.merke({ x: 72, y: 11 }, 3);
+    expect(spur.ziel(1)).toEqual({ x: 72, y: 11 });
+  });
+
+  it("ein gewöhnlicher Schritt bleibt auf der Spur", () => {
+    const spur = new Spur({ x: 5, y: 5 }, [{ x: 4, y: 5 }]);
+    spur.merke({ x: 6, y: 5 }, 3);
+    expect(spur.ziel(1)).toEqual({ x: 5, y: 5 });
+  });
+});

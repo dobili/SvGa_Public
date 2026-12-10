@@ -1,5 +1,13 @@
 /* Schach-Abenteuer: Oberwelt, Joystick, Dialogfenster, Startkarte (docs/spiel/04_Architektur.md 8). */
 
+/* Höhe der Welt und damit der Raum für jedes Fenster über ihr: der Bildschirm ohne die sicheren
+   Ränder oben (Notch, mit Zugabe, basis.css) und unten (Home-Leiste). Fenster rechneten vorher
+   mit 100dvh und waren auf dem iPhone um diese Ränder zu hoch: „Ohne Karten spielen“ lag unter
+   dem Bildrand, und nichts rollte (Befund des Autors, 10.12.2026, Partievorbereitung). */
+:root {
+  --welt-hoehe: calc(100dvh - var(--sicher-oben) - var(--sicher-unten));
+}
+
 /* Erinnerungen Ambroses (docs/spiel/08, F1): die Welt in Sepia, wie ein altes Foto. */
 .abenteuer-welt-erinnerung canvas {
   filter: sepia(0.85) contrast(0.95) brightness(1.05);
@@ -9,7 +17,7 @@
   position: relative;
   width: 100%;
   /* Vollbild (Entscheidung D1): die Oberwelt füllt den Bildschirm; die App zeigt keine Leiste. */
-  height: calc(100dvh - var(--sicher-oben) - env(safe-area-inset-bottom));
+  height: var(--welt-hoehe);
   min-height: 240px;
   border-radius: 0;
   overflow: hidden;
@@ -50,7 +58,7 @@
   right: calc(var(--raster) * 1.5);
   bottom: calc(var(--raster) * 1.5);
   /* Lange Sätze mit vielen Antworten passen quer gehalten nicht ganz hinein: dann rollen. */
-  max-height: calc(100dvh - var(--raster) * 3);
+  max-height: calc(var(--welt-hoehe) - var(--raster) * 3);
   overflow-y: auto;
   padding: calc(var(--raster) * 1.5) calc(var(--raster) * 2);
   border-radius: var(--radius);
@@ -226,7 +234,7 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   z-index: 4;
   /* Auf kleinen und quer gehaltenen Handys blieb der letzte Knopf (Weiterspielen, „Ohne Karten
      spielen“) unter dem Rand der Welt verborgen (Affentest 14.11.2026): Das Fenster rollt. */
-  max-height: calc(100dvh - var(--raster) * 10);
+  max-height: calc(var(--welt-hoehe) - var(--raster) * 10);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -365,7 +373,7 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   /* Quer fehlt Höhe: Das Fenster beginnt oben statt unter der Münzanzeige. */
   .abenteuer-menue:has(> .abenteuer-menue-inhalt) {
     inset-block-start: calc(var(--raster) * 2);
-    max-height: calc(100dvh - var(--raster) * 4);
+    max-height: calc(var(--welt-hoehe) - var(--raster) * 4);
   }
 }
 
@@ -393,7 +401,7 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   /* Über der Kopfleiste (Affentest 14.11.2026: „Übungspartie“ lag über „Weitermachen“), unter
      dem Menüknopf; rollt, wenn der Bildschirm zu klein ist. */
   z-index: 3;
-  max-height: calc(100dvh - var(--raster) * 6);
+  max-height: calc(var(--welt-hoehe) - var(--raster) * 6);
   overflow-y: auto;
   padding: calc(var(--raster) * 2);
   border-radius: var(--radius);
@@ -430,6 +438,12 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
     inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante, transparent),
     0 0 0 100vw rgb(245 240 230);
   clip-path: inset(calc(var(--spiel-pixel) * -1) -100vw calc(var(--raster) * -2) -100vw);
+}
+
+/* Vorführung: ◀ ▶ und „Weiter“ in einer Reihe, die zusammen unten klebt (Befund des Autors,
+   10.12.2026: der klebende „Weiter“ allein deckte ◀ ▶ halb zu); „Weiter“ steht rechts. */
+.abenteuer-vorfuehrung-steuer > .knopf-zweit {
+  margin-left: auto;
 }
 
 /* Die Kartenleiste in der Partie (Erweiterungspunkt, Entscheidung A4). */

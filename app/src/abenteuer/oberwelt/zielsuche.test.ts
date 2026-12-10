@@ -13,6 +13,7 @@ import {
   kartenbildAus,
   lueckenziel,
   verfolgtesZiel,
+  verfolgteZiele,
   wegweiser,
   zielangabe,
   zielangaben,
@@ -272,5 +273,14 @@ describe("verfolgtesZiel (Pfeil nur auf Wunsch, 19.11.2026)", () => {
     // Zur Mutter: der Ausgang über die Treppe (1, 8), nicht der Spiegel (1, 3).
     expect(wegweiser("mapleFalls.dachboden", zurMutter, MAPLE)).toEqual({ x: 1, y: 8 });
     expect(wegweiser("mapleFalls.dachboden", zurMutter, MAPLE)).not.toEqual(spiegel);
+  });
+
+  it("Erinnerung: nach dem Schrittziel kommt der Einstieg der Quest (Befund 10.12.2026)", () => {
+    const london = mitVerfolgung([quest("riverton.flashbackLondon")], "riverton.flashbackLondon");
+    expect(verfolgteZiele(london, daten)).toEqual([
+      { karte: "erinnerungLondon.kaffeehaus", objekt: "schachtisch" },
+      { karte: "riverton.bahnhofshalle", objekt: "grosseUhr" },
+    ]);
+    expect(verfolgtesZiel(london, daten)).toEqual(verfolgteZiele(london, daten)[0]);
   });
 });

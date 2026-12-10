@@ -112,7 +112,7 @@
 @media (orientation: landscape) and (max-height: 500px) {
   .bildschirm-abenteuer:has(> .abenteuer-hauptmenue) > .abenteuer-menue {
     inset-block-start: calc(var(--raster) * 2);
-    max-height: calc(100dvh - var(--raster) * 4);
+    max-height: calc(var(--welt-hoehe) - var(--raster) * 4);
   }
 }
 

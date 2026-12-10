@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 41,
+ "nextobjectid": 42,
  "layers": [
   {
    "id": 1,
@@ -1354,6 +1354,39 @@
     },
     {
      "id": 37,
+     "name": "treppeZumBetrachter",
+     "type": "moebel",
+     "x": 16,
+     "y": 112,
+     "width": 30,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": -2
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "7,50,11,14"
+      },
+      {
+       "name": "deckkraft",
+       "type": "int",
+       "value": 50
+      }
+     ]
+    },
+    {
+     "id": 38,
      "name": "rv8Koffer",
      "type": "moebel",
      "x": 160,
@@ -1376,7 +1409,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "gt14Spinnennetz",
      "type": "moebel",
      "x": 16,
@@ -1399,7 +1432,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "rv8Truhe",
      "type": "moebel",
      "x": 112,
@@ -1422,7 +1455,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "mf12KartonAltHoch",
      "type": "moebel",
      "x": 176,

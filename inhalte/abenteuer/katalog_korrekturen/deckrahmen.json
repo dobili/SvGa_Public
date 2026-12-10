@@ -1032,7 +1032,7 @@
   "mf12FahrradSteht": [0, 1, 23, 16],
   "mf12FensterAhorn": [3, 7, 28, 27],
   "mf12FensterRund": [1, 1, 31, 31],
-  "mf12Fensterbank": [0, 3, 32, 16],
+  "mf12Fensterbank": [0, 8, 32, 16],
   "mf12Geigenkasten": [0, 1, 23, 10],
   "mf12Hutschachtel": [1, 2, 15, 16],
   "mf12InnentuerGlas": [0, 19, 16, 47],

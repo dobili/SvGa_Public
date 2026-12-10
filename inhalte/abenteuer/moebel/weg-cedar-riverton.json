@@ -1391,10 +1391,11 @@
       "stil": "industrie"
     },
     "wc14Stellwerk": {
-      "quelle": "spiel/eigene/stellwerk_ziegel.png",
+      "quelle": "spiel/eigene/stellwerk_ziegel_neu.png",
       "breite": 64,
       "hoehe": 63,
-      "dach": [[0, 0, 50, 22], [0, 22, 2, 26], [48, 22, 50, 26]],
+      "dach": [[0, 0, 48, 26]],
+      "hinweis": "neu gezeichnet (Befund des Autors 9.12.2026, Nr. 28: altes Stellwerk sah schlecht aus), Gemini S28_2, werkzeuge/stellwerk_1012.py; Grundfläche wie vorher",
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

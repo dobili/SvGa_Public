@@ -24,6 +24,7 @@ from pipeline.abenteuer.bodenraster import HOLZ_BOEDEN
 from pipeline.abenteuer.kartenbau import WAND, WASSER, K, raster
 from pipeline.abenteuer.klippe import (
     HOEHE_STANDARD,
+    REIHE_FUSS,
     REIHE_KANTE,
     SPALTEN,
     grasboden,
@@ -100,7 +101,39 @@ def wasserauftrag(szene: dict, gezeichnet: dict, kachel_aus: Callable[[str], Ima
         hart={f for f in felder if not weich(szene, zeilen, *f) or roh[f[1]][f[0]] in bruecken},
     )
     _nachbarn(auftrag, gezeichnet, lambda art: art not in HOLZ_BOEDEN)
+    _ufer_am_fuss(auftrag, klippenfuesse(szene))
     return auftrag
+
+
+def klippenfuesse(szene: dict) -> dict[Feld, str]:
+    """Felder der untersten Wandreihe (Fuß) einer Klippe mit ihrem Boden: „gras“ oder „erde“.
+
+    Warum (Befund des Autors 9.12.2026, Nr. 25 a, Park Maple Falls): Der Fuß einer Klippe zeigt
+    unten Wiese oder Erde, das Grundbild setzt darunter die Uferkachel. Der weiche Rand nahm den Fuß
+    als offen und malte das Wasser am Ende der Klippe bis an die Kachelgrenze: eine eckige Kerbe
+    ohne Uferecke.
+    """
+    if szene.get("kante") != "klippe":
+        return {}
+    zeilen, gras = raster(szene), grasboden(szene)
+    hoehe = int(szene.get("klippenhoehe", HOEHE_STANDARD))
+    fuesse = {}
+    for y, zeile in enumerate(zeilen):
+        for x, zeichen in enumerate(zeile):
+            feld = klippenfeld(zeilen, x, y, gras, hoehe) if zeichen == WAND else None
+            if feld and feld[1] == REIHE_FUSS:
+                fuesse[(x, y)] = "gras" if feld[0] in SPALTEN["gras"] else "erde"
+    return fuesse
+
+
+def _ufer_am_fuss(auftrag: Auftrag, fuesse: dict[Feld, str]) -> None:
+    """Klippenfüße über dem Wasser zählen für den Umriss als Land (nicht bemalt): Das Ufer läuft unter
+    dem Fuß entlang und um sein Ende herum, wie die Uferkacheln des Grundbilds."""
+    for feld in [f for f in auftrag.offen if f in fuesse]:
+        if (feld[0], feld[1] + 1) in auftrag.felder:
+            auftrag.offen.discard(feld)
+            auftrag.land[feld] = fuesse[feld]
+            auftrag.nur_umriss.add(feld)
 
 
 def felstreppen(szene: dict) -> set[Feld]:

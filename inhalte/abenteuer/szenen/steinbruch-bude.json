@@ -24,7 +24,9 @@
     },
     {
       "moebel": "iw9GarderobeHelm",
-      "feld": [3, 2]
+      "feld": [4, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
     },
     {
       "moebel": "mf4Pinnwand",

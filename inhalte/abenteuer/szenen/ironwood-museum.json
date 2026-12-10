@@ -31,7 +31,7 @@
       "moebel": "iw9FotoBahnhofA",
       "feld": [7, 1],
       "an_wand": true,
-      "versatz": [8, 5]
+      "versatz": [8, 4]
     },
     {
       "moebel": "rv5Bahnhofsuhr",
@@ -91,19 +91,19 @@
       "moebel": "iw9FotoBrueckeA",
       "feld": [15, 1],
       "an_wand": true,
-      "versatz": [0, 5]
+      "versatz": [0, 4]
     },
     {
       "moebel": "iw9FotoWerkA",
       "feld": [17, 1],
       "an_wand": true,
-      "versatz": [0, 5]
+      "versatz": [0, 4]
     },
     {
       "moebel": "iw9FotoArbeiterA",
       "feld": [19, 1],
       "an_wand": true,
-      "versatz": [0, 5]
+      "versatz": [0, 4]
     },
     {
       "moebel": "iw8Infotafel",
@@ -116,7 +116,7 @@
       "feld": [21, 1],
       "an_wand": true,
       "id": "dankschreiben",
-      "versatz": [0, 6],
+      "versatz": [0, 5],
       "wenn": "saeckeFertig"
     },
     {

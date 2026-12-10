@@ -167,6 +167,14 @@
       "kollision": false
     },
     {
+      "moebel": "treppeZumBetrachter",
+      "feld": [1, 7],
+      "zuschnitt": [7, 50, 11, 14],
+      "deckkraft": 50,
+      "ebene": -3,
+      "kollision": false
+    },
+    {
       "moebel": "rv8Koffer",
       "feld": [10, 5]
     },

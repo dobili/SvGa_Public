@@ -45,6 +45,7 @@ from pipeline.abenteuer.kartenbau import platziere, raster
 from pipeline.abenteuer.kollisionfein import ZP, sperrzellen, stueckzellen, zellen_im_rechteck
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.objektform import hat_form
+from pipeline.abenteuer.objektgruppen_spuele import ist_eingelassen, ohne_auf, zu_hoch
 
 WURZEL = Path(__file__).resolve().parents[2]
 SZENEN = WURZEL / "inhalte" / "abenteuer" / "szenen"
@@ -76,9 +77,9 @@ GEPRUEFT: dict[tuple[str, str, str, str], str] = {
         "hinter der Vorderkante (Ausschnitt angesehen 3.12.2026)"
     ),
 }
-# Stellen, die ``--beheben`` nicht anfasst (Szenenanfang, Auflage): ein anderer Helfer behebt sie
-# zugleich als Einzelbefund (Auftrag 3.12.2026, „Spüle auf Unterschrank“).
-NICHT_BEHEBEN = {("crossroads-raststaette", "mf5Spuele")}
+# Stellen, die ``--beheben`` nicht anfasst (Szenenanfang, Auflage). Leer seit 9.12.2026: Die Spüle
+# der Raststätte Crossroads steht mit ``auf`` auf dem Stahltisch (objektgruppen_spuele, „ohne_auf“).
+NICHT_BEHEBEN: set[tuple[str, str]] = set()
 
 Rechteck = tuple[float, float, float, float]
 
@@ -204,8 +205,11 @@ def fussbefunde(paar: Paar, katalog: dict, rahmen: dict, platten: dict) -> list[
     if platte is None:
         return [("platte", "Platte der Unterlage unbekannt (platten.json ergänzen)")]
     fuss = deckend(paar.auflage, katalog, rahmen)[3]
+    name = paar.auflage["name"]
     if fuss > platte[1] + SPIEL:
         return [("haengt", f"Fuß {fuss - platte[1]:.0f} px unter der Vorderkante der Platte")]
+    if fuss >= platte[0] and zu_hoch(name, katalog[name], fuss, platte[1]):
+        return zu_hoch(name, katalog[name], fuss, platte[1])
     if fuss < platte[0]:
         return [("schwebt", f"Fuß {platte[0] - fuss:.0f} px über der Hinterkante der Platte")]
     return []
@@ -221,6 +225,8 @@ def verschiebung(paar: Paar, katalog: dict, rahmen: dict, platten: dict) -> int:
     if platte is None or paar.frei:
         return 0
     fuss = deckend(paar.auflage, katalog, rahmen)[3]
+    if ist_eingelassen(paar.auflage["name"], katalog[paar.auflage["name"]]):
+        return round(platte[1] - fuss)  # Becken bis an die Vorderkante (objektgruppen_spuele)
     if fuss > platte[1] + SPIEL:
         return round(platte[1] - LUFT - fuss)
     if fuss < platte[0]:
@@ -345,6 +351,9 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict, platten: d
     befunde = []
     for paar in paare:
         roh = fussbefunde(paar, katalog, rahmen, platten) + tiefenbefunde(paar, katalog, rahmen, gesperrt)
+        if paar.frei:
+            auflage = paar.auflage["name"]
+            roh += ohne_auf(auflage, katalog[auflage], katalog[paar.unterlage["name"]])
         for art, text in roh:
             b = Befund(name, art, paar.auflage["name"], paar.unterlage["name"], paar.feld, text)
             if not geprueft(b):

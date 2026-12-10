@@ -380,8 +380,8 @@ Wenn du nicht weißt, wie ein Matt nach einem Opfer aussieht, bist du in zwölf 
 === tomas_erstes_treffen ===
 ~ tomasGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18, 19): Das Auto ist nicht aufgebockt, Tomás steht neben dem Auto, die Fässer stehen nicht um den Tisch.
-Ein altes Auto, eine Werkbank, Ölfässer und ein runder Clubtisch mit vier Stühlen. Neben dem Auto wischt sich jemand die Hände an einem Lappen ab. #sprecher:erzaehler #geraeusch:garage
-Mira redet erst, wenn es dunkel wird. Vorher nur mit dem Brett. #sprecher:tomas #stimmung:neutral
+Ein altes Auto, eine Werkbank, Ölfässer und ein runder Clubtisch mit vier Stühlen. Hinter dem Clubtisch wischt sich jemand die Hände an einem Lappen ab. #sprecher:erzaehler #geraeusch:garage #schwenk:iw5AutoA
+Mira redet erst, wenn es dunkel wird. Vorher nur mit dem Brett. #sprecher:tomas #stimmung:neutral #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): Tomás liegt nicht unter dem Auto.
 Er steckt den Lappen in die Tasche. #sprecher:erzaehler
 Ich bin Tomás. Der Bruder, der Club und die Aufsicht. #sprecher:tomas #stimmung:laechelt

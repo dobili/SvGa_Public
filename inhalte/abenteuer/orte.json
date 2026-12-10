@@ -4253,11 +4253,6 @@
           "dialog": "weg-silicon-delacroix.fund_flaschenpost"
         },
         {
-          "name": "weiterDeich",
-          "karte": "wegSiliconDelacroix.faehre",
-          "art": "start"
-        },
-        {
           "name": "relingBug",
           "karte": "wegSiliconDelacroix.faehre",
           "art": "dialog",
@@ -4275,7 +4270,7 @@
           "art": "uebergang",
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
-            "ausloeser": "weiterDeich"
+            "ausloeser": "relingBug"
           }
         },
         {

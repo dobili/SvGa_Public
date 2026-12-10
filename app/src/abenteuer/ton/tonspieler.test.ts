@@ -26,6 +26,7 @@ class Regler extends Knoten {
     setValueAtTime: () => undefined,
     exponentialRampToValueAtTime: () => undefined,
     setTargetAtTime: () => undefined,
+    cancelScheduledValues: () => undefined,
   };
   constructor() {
     super("regler");

@@ -1367,3 +1367,11 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Fairness: Zeitvorgabe auf Wunsch (du doppelte Zeit); nach zwei Niederlagen schlägt Ambrose
       3+2 vor. Premoves in jeder Partie unter 5 Minuten.
       **Antwort:** „N3435 ok“ oder „N3435: Notiz“.
+- [ ] N3436. **Kampfmusik in Partien und sanfte Musikwechsel (Schach-Abenteuer, mit Ton):** (1)
+      Sprich Coach Delgado im Clubraum zum Clubkampf an und beginne die Partie: Am Brett läuft jetzt
+      die Kampfmusik (bisher war es dort still, weil die Musik beim Wechsel ans Brett mit ausging).
+      Nach der Partie kommt auf der Karte die Musik des Orts zurück. (2) Jeder Musikwechsel (Karte,
+      Partie, Dialog mit eigener Musik, Ende) blendet jetzt erst das alte Stück in 1,2 s ganz aus
+      und dann das neue in 1,5 s ein; nie klingen zwei Stücke laut übereinander, auch wenn du
+      schnell durch mehrere Türen gehst.
+      **Antwort:** „N3436 ok“ oder „N3436: Notiz“.

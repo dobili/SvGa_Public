@@ -19,6 +19,9 @@ from pathlib import Path
 from pipeline.abenteuer.kopfanteil_gemessen import GEMESSEN
 
 GRENZE = 0.55
+# Neue Erwachsene und Alte höchstens so (Entscheidung des Autors 10.12.2026: Bestand bleibt im Original,
+# Coach Delgado 0,45 ist das Maß; docs/spiel/24_Figuren_und_Portraets.md, Abschnitt Größe)
+ZIEL_HOECHSTENS = 0.52
 # Anfang der Proportionsangaben in den alten Prompts (alles danach wird ersetzt)
 CHIBI_ANFAENGE = ("chibi proportions", "slightly stylized proportions")
 GEPRUEFTE_GRUPPEN = ("erwachsen", "alt")
@@ -39,6 +42,15 @@ def auffaellig() -> list[tuple[str, float, str]]:
     """Erwachsene und Alte ab GRENZE, größter Kopf zuerst: (Name, Kopfanteil, Gruppe)."""
     funde = [(n, kopfanteil(n), g[3]) for n, g in GEMESSEN.items() if g[3] in GEPRUEFTE_GRUPPEN]
     return sorted([f for f in funde if f[1] >= GRENZE - 1e-9], key=lambda f: (-f[1], f[0]))
+
+
+def ueber_ziel() -> dict[str, float]:
+    """Erwachsene und Alte über ZIEL_HOECHSTENS mit Kopfanteil (3 Stellen). Beispiel: bot-miriam → 0,621."""
+    return {
+        n: round(kopfanteil(n), 3)
+        for n, g in GEMESSEN.items()
+        if g[3] in GEPRUEFTE_GRUPPEN and kopfanteil(n) > ZIEL_HOECHSTENS + 1e-9
+    }
 
 
 def wortlaut(prompt: str) -> str:

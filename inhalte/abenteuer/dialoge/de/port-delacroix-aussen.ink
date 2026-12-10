@@ -147,7 +147,9 @@ Gegen Mittag hält der Zug an einem einsamen Bahnsteig am Canyon. Du steigst aus
 - brettHaus1Gesehen: -> haus_schon_besucht
 }
 ~ brettHaus1Gesehen = true
-Ein alter Mann gibt dir ein Brett, dessen eine Hälfte heller ist als die andere. #sprecher:erzaehler
+// Befund 17 des Autors (10.12.2026): Der Mann war nicht zu sehen; er öffnet erst auf das Klopfen.
+Du klopfst. Drinnen schlurfen Schritte, dann geht die Tür einen Spalt auf. #sprecher:erzaehler #klang:knarren
+Ein alter Mann schaut heraus, nickt und reicht dir ein Brett durch den Spalt. Die eine Hälfte ist heller als die andere. #sprecher:erzaehler
 „Die dunkle Seite stand im Wasser. Spielt sich noch.“ #sprecher:erzaehler
 -> brett_gezaehlt
 

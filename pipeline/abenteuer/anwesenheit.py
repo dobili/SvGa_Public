@@ -46,6 +46,7 @@ from pathlib import Path
 from pipeline.abenteuer.anwesenheit_einstiege import fremde_knoten, gehoert_fremd
 from pipeline.abenteuer.anwesenheit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.anwesenheit_handlung import handelnde
+from pipeline.abenteuer.anwesenheit_vorschlag import vorschlag
 from pipeline.abenteuer.begleitende import feste_begleitung
 from pipeline.abenteuer.figurenort import DATEN, ORTSWOERTER, _fluss, lade_orte
 from pipeline.abenteuer.inkfluss import erreichbar
@@ -267,17 +268,17 @@ def _einstiegsfunde(welt: Welt, dialog: str, karte: str, ort: str, daten: Path) 
     fremd = fremde_knoten(welt.einstiege, dialog, karte)
     for index in sorted(erreichbar(fluss, start)):
         zeile = fluss.zeilen[index]
-        if gehoert_fremd(zeile.knoten, fremd, knoten):  # Tunnel einer Datei mit mehreren Figuren (Bullies)
-            continue
         text, _, marken = zeile.text.partition(" #")
         marken = "#" + marken
         if "#erinnerung" in marken or not text.strip() or text.lstrip()[:1] in "~*+-={/":
             continue
-        # Unter einem Szenenbild (Fahrt, anderer Ort; szenenbild.py) spielt die Zeile nicht auf der Karte.
-        if unter_szenenbild(daten / "dialoge" / "de" / f"{datei}.ink", zeile.nummer):
-            continue
-        # Abseits vom Szenenplatz (…_unterwegs) spielt der Dialog am Platz des Tagesablaufs: ortstreue.py.
-        if ist_abseits(zeile.knoten):
+        # Nicht auf der Karte: unter einem Szenenbild (szenenbild.py), abseits vom Szenenplatz
+        # (…_unterwegs, ortstreue.py), im Tunnel einer anderen Figur derselben Datei (Bullies).
+        if (
+            unter_szenenbild(daten / "dialoge" / "de" / f"{datei}.ink", zeile.nummer)
+            or ist_abseits(zeile.knoten)
+            or gehoert_fremd(zeile.knoten, fremd, knoten)
+        ):
             continue
         fest = feste_begleitung(BEGLEITUNG, ort, datei, zeile.nummer)
         for pruefung, wer in _zeilenfunde(welt, text.strip(), marken, karte, fest):
@@ -337,30 +338,6 @@ def funde(daten: Path = DATEN) -> list[Fund]:
     for fund in tagebuchfunde(welt, daten):
         einmal.setdefault(fund.schluessel, fund)
     return sorted(einmal.values(), key=lambda f: (f.akt, not f.haupt, -f.zahl, f.schluessel))
-
-
-# Wer mit {held} reist (Juno ab Akt 1, Mama auf der Reise in Akt 3 und 4).
-MITREISENDE = frozenset({"juno", "mutter"})
-
-
-def vorschlag(fund: Fund) -> str:
-    """Abhilfe je Fund für den Bericht (die Entscheidung bleibt beim Menschen).
-
-    Beispiel: Juno spricht auf einem Weg → Begleiter setzen; eine Ankunft am Übergang → Eingang der
-    Zielkarte (wie Cedar Creek am 25.11.2026); ein fremder Ort → die Szene dorthin verlegen.
-    """
-    knoten = fund.stelle.split(".")[-1]
-    if fund.wer in MITREISENDE and fund.pruefung != "ort":
-        return (
-            "Begleiter für diesen Ort in orte.json (Feld begleiter, mit Bedingung) oder die Figur hinführen"
-        )
-    if "ankunft" in knoten:
-        return "Ankunft beim Betreten der Zielkarte spielen (Eingang der Karte), nicht am Übergang"
-    if fund.pruefung == "ort":
-        return f"Szene ins {fund.wer} verlegen (reise und Eingang dort) oder die Ortsangabe anpassen"
-    if fund.pruefung == "genannt":
-        return "Figur mit Bedingung auf die Karte setzen oder den Satz so fassen, dass sie woanders ist"
-    return "Figur mit Bedingung auf die Karte setzen (Szene, orte.json) oder als gehörte Stimme erzählen"
 
 
 def offene(alle: list[Fund]) -> list[Fund]:

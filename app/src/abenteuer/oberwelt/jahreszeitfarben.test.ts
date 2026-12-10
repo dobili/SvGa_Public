@@ -95,7 +95,7 @@ describe("Winter ohne Schnee", () => {
     kahl(baum, BREITE, HOEHE, true);
     expect(pruefsumme(baum)).toBe(223189155);
     const ueberFaerben = probebaum();
-    faerbeDaten("laubbaum", "winter_mild", ueberFaerben, BREITE, HOEHE, undefined, true);
+    faerbeDaten("laubbaum", "winter_mild", ueberFaerben, BREITE, HOEHE, { hell: true });
     const ohne = probebaum();
     faerbeDaten("laubbaum", "winter_mild", ohne, BREITE, HOEHE);
     expect(pruefsumme(ueberFaerben)).not.toBe(pruefsumme(ohne));

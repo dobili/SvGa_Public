@@ -10112,3 +10112,8 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   und Hutzeilen war möglich, stieß aber an Grenzen (Hüte, Knoten, Bärte, Gesichter breiter als
   Delgados Kopf). Mappe, Werkzeuge und Wahlen liegen im privaten Repository unter
   arbeit/koepfe/. Neue Figuren: Kopfanteil höchstens 0,52 (docs/spiel/24_Figuren_und_Portraets.md).
+- Winterfärbung auf feinen Bildern (Auftrag 10.12.2026, Bäume und Natur mit fein 1,5): Längen der
+  Färbung zählen in Spielpixeln (winter.ts inTextur): Mindestkappe, Heckenfuß und Heckenumriss,
+  Dachumriss und Glättung, beim kahlen Baum Fußabstand, Randschatten, Strichbreite von Stamm und
+  Ästen und das Schleiermuster. Möbel tragen `fein` in ihr Texturteil (moebel.ts teileJeTextur).
+  Vergleichstest winterfein.test.ts (normal gegen 1,5 im Spielmaßstab gleich).

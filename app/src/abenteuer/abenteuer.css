@@ -60,6 +60,8 @@
   /* Lange Sätze mit vielen Antworten passen quer gehalten nicht ganz hinein: dann rollen. */
   max-height: calc(var(--welt-hoehe) - var(--raster) * 3);
   overflow-y: auto;
+  /* Nie seitlich rollen; was doch zu breit wird, meldet abenteuer-ueberlauf.spec.ts. */
+  overflow-x: hidden;
   padding: calc(var(--raster) * 1.5) calc(var(--raster) * 2);
   border-radius: var(--radius);
   background: rgba(22, 37, 61, 0.94);
@@ -67,8 +69,12 @@
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 
+/* Bricht um, wenn Porträt, Name und „Im Buch nachlesen“ nicht nebeneinander passen: Sonst lief
+   der Knopf rechts aus dem Fenster, und das Dialogfenster rollte seitlich (Befund des Autors,
+   10.12.2026, Ambrose mit großem Porträt bei 390 px). */
 .abenteuer-dialog-kopf {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--raster);
   margin: 0 0 var(--raster);
@@ -145,8 +151,11 @@
   margin-top: calc(var(--raster) * 1.5);
 }
 
+/* Knöpfe im Dialog: nie breiter als das Fenster, lange Antworten brechen um (auch lange Wörter). */
 .abenteuer-dialog-wahlen button,
 .abenteuer-dialog-weiter {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   min-height: 44px;
   padding: 0 calc(var(--raster) * 2);
   border: 1px solid var(--gold);

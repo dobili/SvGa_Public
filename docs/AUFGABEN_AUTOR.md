@@ -1454,3 +1454,8 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       aus, oder die Geschichte geht dort weiter), läuft der Dialog wieder. Spielstände von vorher
       zeigen jede Vorstellung noch einmal, danach nicht mehr.
       **Antwort:** „N3448 ok“ oder „N3448: Notiz“.
+- [ ] N3449. **„Im Buch nachlesen“ im Dialog (Schach-Abenteuer):** Sprich mit Ambrose an einer
+      Stelle mit Brettbeispiel (etwa „Wie viele Angreifer am König …“). Passt der Knopf „Im Buch
+      nachlesen“ nicht neben Porträt und Namen, steht er jetzt in der Zeile darunter rechts. Das
+      Fenster rollt nie mehr seitlich, Text und „Weiter“ sind ganz zu sehen.
+      **Antwort:** „N3449 ok“ oder „N3449: Notiz“.

@@ -5,8 +5,10 @@
  * .auswertungsblatt); hier nur Text, Brett und Fundstelle darin.
  */
 
-/* Rechts im Kopf neben dem Namen, klein genug, dass der Name daneben Platz hat. */
+/* Rechts im Kopf neben dem Namen; passt er nicht daneben, steht er in der nächsten Zeile rechts
+   (der Kopf bricht um, abenteuer.css), nie breiter als das Fenster. */
 .abenteuer-dialog-buch {
+  max-width: 100%;
   margin-left: auto;
   display: inline-flex;
   align-items: center;

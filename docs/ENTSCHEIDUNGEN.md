@@ -10108,3 +10108,7 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   gerundet, Teilbereiche an gemeinsamen Kanten gleich (oberwelt/feinbild.ts). Masken, Sortierlinie
   und Platten bleiben in Spielpixeln; Paketbau übernimmt `fein` aus dem Katalog; Vorschauen und
   Editor nutzen weiter die grobe `quelle`.
+- Kein waagerechter Überlauf in Dialogen (Befund des Autors 10.12.2026, Ambrose mit Buchknopf): Der
+  Dialogkopf bricht um, Dialogknöpfe sind höchstens so breit wie das Fenster und brechen lange
+  Wörter um, das Dialogfenster rollt nie seitlich (overflow-x: hidden). Oberflächentest
+  abenteuer-ueberlauf.spec.ts (320 bis 390 px) und im Fenstertest die Prüfung „rollt seitlich“.

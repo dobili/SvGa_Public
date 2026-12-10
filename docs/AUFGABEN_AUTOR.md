@@ -1409,3 +1409,17 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       das Spiel durch eine gleichwertige. In der Simulation über alle Runden der Geschichte gab es
       vorher 58 Wiederholungen, jetzt keine.
       **Antwort:** „N3438 ok“ oder „N3438: Notiz“.
+- [ ] N3439. **Weiß und Schwarz ausgeglichen (Schach-Abenteuer):** Partien aus der Grundstellung
+      mit freier Farbe würfeln nicht mehr einfach, sondern gleichen aus: Hast du öfter Weiß gehabt,
+      bekommst du eher Schwarz, nach zwei Partien Vorsprung sicher; feste Farben der Geschichte
+      zählen mit. Spiel ein paar Straßengegner hintereinander: Die Farben wechseln sich mit etwas
+      Zufall ab, ohne lange Serien. Stellungen aus dem Buch spielst du weiter mit der Seite am Zug
+      (meist Weiß); ob einige auf Schwarz umgestellt werden, klärt der Hauptchat mit den Szenen.
+      **Antwort:** „N3439 ok“ oder „N3439: Notiz“.
+- [ ] N3440. **Stellungsduelle gespiegelt wiederholen (Schach-Abenteuer):** Verlier ein
+      Stellungsduell aus dem Buch (etwa Skater Jo oder Rosa) und spiel es noch einmal: Beim zweiten
+      Versuch ist die Stellung gespiegelt, du spielst sie mit Schwarz (das Brett steht so, dass deine
+      Farbe unten ist). Beim dritten Versuch kommt sie wieder wie im Buch. Gespiegelt werden nur
+      Duelle, deren Texte keine Farbe und kein Feld nennen (derzeit 10); Buck, Sol, Caleb und
+      andere bleiben, wie sie sind, bis ihre Texte farbneutral sind.
+      **Antwort:** „N3440 ok“ oder „N3440: Notiz“.

@@ -549,7 +549,7 @@ Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprech
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
-// Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
+// Lektorat 1.12.2026: Das rote Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
 // Zeitbrücke B3 (9.12.2026): Bis Samstag vergehen Tage. Statt „Am Samstag klingelt es“ lädt Juno
 // nach etwa einer Minute freiem Spiel (oder beim nächsten Ansprechen) zum Angeln mit Sam ein
 // (maple-falls-aussen.angeln_einladung, zeitbruecken.json samAngeln); die Woche ist eine Bildfolge.

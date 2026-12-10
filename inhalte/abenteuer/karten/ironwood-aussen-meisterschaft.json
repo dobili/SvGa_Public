@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 401,
+ "nextobjectid": 399,
  "layers": [
   {
    "id": 1,
@@ -23806,8 +23806,8 @@
      "id": 393,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 840,
-     "y": 886,
+     "x": 843,
+     "y": 897,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23816,7 +23816,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 890
+       "value": 901
       },
       {
        "name": "kollision",
@@ -23844,8 +23844,8 @@
      "id": 394,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 840,
-     "y": 902,
+     "x": 843,
+     "y": 912,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23854,7 +23854,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 906
+       "value": 916
       },
       {
        "name": "kollision",
@@ -23882,8 +23882,8 @@
      "id": 395,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 840,
-     "y": 918,
+     "x": 907,
+     "y": 897,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23892,7 +23892,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 922
+       "value": 901
       },
       {
        "name": "kollision",
@@ -23920,8 +23920,8 @@
      "id": 396,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 904,
-     "y": 886,
+     "x": 907,
+     "y": 912,
      "width": 12,
      "height": 12,
      "rotation": 0,
@@ -23930,7 +23930,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 890
+       "value": 916
       },
       {
        "name": "kollision",
@@ -23956,82 +23956,6 @@
     },
     {
      "id": 397,
-     "name": "wr5Kohl",
-     "type": "moebel",
-     "x": 904,
-     "y": 902,
-     "width": 12,
-     "height": 12,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 906
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../###./..../...."
-      }
-     ]
-    },
-    {
-     "id": 398,
-     "name": "wr5Kohl",
-     "type": "moebel",
-     "x": 904,
-     "y": 918,
-     "width": 12,
-     "height": 12,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 922
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../###./..../...."
-      }
-     ]
-    },
-    {
-     "id": 399,
      "name": "iw18KabeltrommelHocker",
      "type": "moebel",
      "x": 928,
@@ -24054,7 +23978,7 @@
      ]
     },
     {
-     "id": 400,
+     "id": 398,
      "name": "iw18KabeltrommelTisch",
      "type": "moebel",
      "x": 924,

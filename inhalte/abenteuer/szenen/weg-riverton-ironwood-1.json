@@ -205,60 +205,6 @@
   ],
   "objekte": [
     {
-      "moebel": "wr8Acker6x5",
-      "feld": [0, 148],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [0, 148],
-      "versatz": [7, 14],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [0, 149],
-      "versatz": [7, 11],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [0, 150],
-      "versatz": [7, 9],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [0, 151],
-      "versatz": [7, 6],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "wr8Acker6x5",
-      "feld": [0, 155],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "wr5Kuerbis",
-      "feld": [0, 155],
-      "versatz": [6, 8],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "wr5Kuerbis",
-      "feld": [0, 157],
-      "versatz": [6, 1],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
       "moebel": "cc5Poller",
       "feld": [19, 6]
     },
@@ -723,12 +669,12 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "cc3ZaunEndeR",
+      "moebel": "ccZaun",
       "feld": [8, 67],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc3ZaunEndeR",
+      "moebel": "ccZaun",
       "feld": [8, 75],
       "bauteil_ok": true
     },
@@ -740,7 +686,7 @@
     },
     {
       "moebel": "wr14ZaunSenkrecht",
-      "feld": [8, 68],
+      "feld": [9, 68],
       "bauteil_ok": true
     },
     {
@@ -751,7 +697,7 @@
     },
     {
       "moebel": "wr14ZaunSenkrecht",
-      "feld": [8, 69],
+      "feld": [9, 69],
       "bauteil_ok": true
     },
     {
@@ -762,7 +708,7 @@
     },
     {
       "moebel": "wr14ZaunSenkrecht",
-      "feld": [8, 70],
+      "feld": [9, 70],
       "bauteil_ok": true
     },
     {
@@ -773,7 +719,7 @@
     },
     {
       "moebel": "wr14ZaunSenkrecht",
-      "feld": [8, 71],
+      "feld": [9, 71],
       "bauteil_ok": true
     },
     {
@@ -784,7 +730,7 @@
     },
     {
       "moebel": "wr14ZaunSenkrecht",
-      "feld": [8, 72],
+      "feld": [9, 72],
       "bauteil_ok": true
     },
     {
@@ -795,7 +741,7 @@
     },
     {
       "moebel": "wr14ZaunSenkrecht",
-      "feld": [8, 73],
+      "feld": [9, 73],
       "bauteil_ok": true
     },
     {
@@ -806,26 +752,26 @@
     },
     {
       "moebel": "wr14ZaunSenkrecht",
-      "feld": [8, 74],
+      "feld": [9, 74],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc3ZaunEnde",
+      "moebel": "cc3ZaunEndeR",
       "feld": [9, 67],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc3ZaunEnde",
+      "moebel": "cc3ZaunEndeR",
       "feld": [9, 75],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "cc3ZaunEnde",
       "feld": [10, 67],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "cc3ZaunEnde",
       "feld": [10, 75],
       "bauteil_ok": true
     },
@@ -1136,7 +1082,7 @@
     },
     {
       "moebel": "wr8Acker4x4",
-      "feld": [4, 71],
+      "feld": [5, 71],
       "id": "beet1"
     },
     {
@@ -1375,7 +1321,7 @@
     },
     {
       "moebel": "wr8Acker6x5",
-      "feld": [1, 148],
+      "feld": [0, 148],
       "id": "acker1_148"
     },
     {
@@ -1385,7 +1331,7 @@
     },
     {
       "moebel": "wr8Acker6x5",
-      "feld": [1, 155],
+      "feld": [0, 155],
       "id": "acker1_155"
     },
     {
@@ -2002,33 +1948,38 @@
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [4, 72],
-      "versatz": [7, 2]
-    },
-    {
-      "moebel": "wr5Kohl",
       "feld": [5, 72],
-      "versatz": [8, 2]
+      "versatz": [7, 2]
     },
     {
       "moebel": "wr5Kohl",
       "feld": [6, 72],
-      "versatz": [9, 2]
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [4, 73],
-      "versatz": [7, 2]
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [5, 73],
       "versatz": [8, 2]
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [6, 73],
+      "feld": [7, 72],
       "versatz": [9, 2]
+    },
+    {
+      "moebel": "wr5Kohl",
+      "feld": [5, 73],
+      "versatz": [7, 2]
+    },
+    {
+      "moebel": "wr5Kohl",
+      "feld": [6, 73],
+      "versatz": [8, 2]
+    },
+    {
+      "moebel": "wr5Kohl",
+      "feld": [7, 73],
+      "versatz": [9, 2]
+    },
+    {
+      "moebel": "wr5Kohl",
+      "feld": [0, 148],
+      "versatz": [7, 14]
     },
     {
       "moebel": "wr5Kohl",
@@ -2038,12 +1989,12 @@
     {
       "moebel": "wr5Kohl",
       "feld": [2, 148],
-      "versatz": [7, 14]
+      "versatz": [8, 14]
     },
     {
       "moebel": "wr5Kohl",
       "feld": [3, 148],
-      "versatz": [8, 14]
+      "versatz": [9, 14]
     },
     {
       "moebel": "wr5Kohl",
@@ -2052,8 +2003,8 @@
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [5, 148],
-      "versatz": [9, 14]
+      "feld": [0, 149],
+      "versatz": [7, 11]
     },
     {
       "moebel": "wr5Kohl",
@@ -2063,12 +2014,12 @@
     {
       "moebel": "wr5Kohl",
       "feld": [2, 149],
-      "versatz": [7, 11]
+      "versatz": [8, 11]
     },
     {
       "moebel": "wr5Kohl",
       "feld": [3, 149],
-      "versatz": [8, 11]
+      "versatz": [9, 11]
     },
     {
       "moebel": "wr5Kohl",
@@ -2077,8 +2028,8 @@
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [5, 149],
-      "versatz": [9, 11]
+      "feld": [0, 150],
+      "versatz": [7, 9]
     },
     {
       "moebel": "wr5Kohl",
@@ -2088,12 +2039,12 @@
     {
       "moebel": "wr5Kohl",
       "feld": [2, 150],
-      "versatz": [7, 9]
+      "versatz": [8, 9]
     },
     {
       "moebel": "wr5Kohl",
       "feld": [3, 150],
-      "versatz": [8, 9]
+      "versatz": [9, 9]
     },
     {
       "moebel": "wr5Kohl",
@@ -2102,8 +2053,8 @@
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [5, 150],
-      "versatz": [9, 9]
+      "feld": [0, 151],
+      "versatz": [7, 6]
     },
     {
       "moebel": "wr5Kohl",
@@ -2113,21 +2064,16 @@
     {
       "moebel": "wr5Kohl",
       "feld": [2, 151],
-      "versatz": [7, 6]
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [3, 151],
       "versatz": [8, 6]
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [4, 151],
+      "feld": [3, 151],
       "versatz": [9, 6]
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [5, 151],
+      "feld": [4, 151],
       "versatz": [9, 6]
     },
     {
@@ -2182,52 +2128,52 @@
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [1, 155],
+      "feld": [0, 155],
       "versatz": [6, 8]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [2, 155],
+      "feld": [1, 155],
       "versatz": [7, 8]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [3, 155],
+      "feld": [2, 155],
       "versatz": [8, 8]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [4, 155],
+      "feld": [3, 155],
       "versatz": [9, 8]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [5, 155],
+      "feld": [4, 155],
       "versatz": [10, 8]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [1, 157],
+      "feld": [0, 157],
       "versatz": [6, 1]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [2, 157],
+      "feld": [1, 157],
       "versatz": [7, 1]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [3, 157],
+      "feld": [2, 157],
       "versatz": [8, 1]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [4, 157],
+      "feld": [3, 157],
       "versatz": [9, 1]
     },
     {
       "moebel": "wr5Kuerbis",
-      "feld": [5, 157],
+      "feld": [4, 157],
       "versatz": [10, 1]
     },
     {

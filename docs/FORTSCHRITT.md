@@ -1,3 +1,12 @@
+Stand: 9.12.2026 abends (Nebenchat, Zweig `claude/card-fan-positioning-elements-gvmsei` auf
+`beta` 0.3.181, Version setzt der Hauptchat): Fotos des Autors vom 9.12. bearbeitet (N3440 bis
+N3443, docs/spiel/ENTSCHEIDUNGEN.md letzter Abschnitt): Gartenhaus und Felder am Kanalweg, Kohl in
+Ironwood, Schilder in allen Kartenfassungen (Nachspiel Riverton, Crossroads, Hochebene), Fahrrad
+rot/grün mit Junos Rad vor dem Haus, Kartenfächer ohne Pergament. Neue Dauertests
+`ackerlage.py` und `fassungsding.py`. Im privaten Repository auf demselben Zweig: zwei
+Färbewerkzeuge und die Bilder fahrrad_plane.png (rot) und fahrrad_juno_klein/fein.png (neu).
+**Nächster Schritt für den Hauptchat:** beide Zweige übernehmen, Version erhöhen.
+
 Stand: 9.12.2026 mittags (Haupt-Chat): **0.3.181** (Fahrradsymbol in der Leiste, Rad schneller als
 Rennen, Joystick ohne Hänger, Abstand vor „Weiter“); **0.3.180** (echte Radbilder für Held,
 Heldin, Juno; Logik S1/S2, Bilder S3, Gangart S4). Kontingent wieder voll; neue Runde verteilt:

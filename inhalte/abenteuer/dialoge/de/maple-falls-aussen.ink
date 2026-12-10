@@ -169,12 +169,19 @@ Am Samstag früh klingelt es draußen. Vor der Haustür wartet Juno, den Rucksac
 - else:
     ~ junoFahrradGesehen = true
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
-    Juno sitzt schon auf dem Gepäckträger {fahrradErhalten:deines grünen Rads, eine Hand an der Schmetterlingsklingel|eines grünen Fahrrads, das sie sich beim Nachbarn geliehen hat}. #sprecher:erzaehler #klang:fahrradklingel
+    // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes;
+    // „auf dem Gepäckträger“ klang nach Mitfahren und passte nicht zum Bild.
+    Juno wartet schon neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad lehnt daneben}. #sprecher:erzaehler #klang:fahrradklingel
     Ich frag gar nicht. Ich komm einfach mit. #sprecher:juno #stimmung:froh
     Bis Riverton nimmt uns der Zug mit, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }
 * [Mit Juno nach Riverton fahren]
-    Im Zug lehnt das grüne Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
+    {fahrradErhalten:
+        Im Zug lehnen eure Räder an der Tür, dein rotes neben Junos grünem. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    - else:
+        Im Zug lehnt Junos grünes Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    }
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Noch nicht]

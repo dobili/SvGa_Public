@@ -1773,38 +1773,26 @@
     },
     {
       "moebel": "wr5Kohl",
-      "feld": [52, 55],
-      "versatz": [8, 6],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "wr5Kohl",
       "feld": [52, 56],
-      "versatz": [8, 6],
+      "versatz": [11, 1],
       "massstab": 0.75
     },
     {
       "moebel": "wr5Kohl",
       "feld": [52, 57],
-      "versatz": [8, 6],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "wr5Kohl",
-      "feld": [56, 55],
-      "versatz": [8, 6],
+      "versatz": [11, 0],
       "massstab": 0.75
     },
     {
       "moebel": "wr5Kohl",
       "feld": [56, 56],
-      "versatz": [8, 6],
+      "versatz": [11, 1],
       "massstab": 0.75
     },
     {
       "moebel": "wr5Kohl",
       "feld": [56, 57],
-      "versatz": [8, 6],
+      "versatz": [11, 0],
       "massstab": 0.75
     },
     {

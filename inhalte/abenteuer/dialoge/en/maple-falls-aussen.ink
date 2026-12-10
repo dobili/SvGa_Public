@@ -164,12 +164,18 @@ Early on Saturday the bell rings outside. Juno is waiting at the front door, her
 - else:
     ~ junoFahrradGesehen = true
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
-    Juno is already sitting on the rack of {fahrradErhalten:your green bike, one hand on the butterfly bell|a green bike she borrowed from the neighbor}. #sprecher:erzaehler #klang:fahrradklingel
+    // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes.
+    Juno is already waiting next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike leans beside it}. #sprecher:erzaehler #klang:fahrradklingel
     I'm not even asking. I'm just coming along. #sprecher:juno #stimmung:froh
     The train takes us as far as Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
 }
 * [Ride to Riverton with Juno]
-    On the train the green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
+    {fahrradErhalten:
+        On the train your bikes lean against the door, your red one next to Juno's green one. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    - else:
+        On the train Juno's green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    }
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Not yet]

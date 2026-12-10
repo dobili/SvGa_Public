@@ -149,7 +149,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-museum:Über der Tür ein handgemaltes", "ironwood-museum:Mr. Teague ist da. Achtzig,",
         "ironwood-museum:Die Postsäcke liegen in der",
         "ironwood-museum:Mr. Teague sieht dich über", "lockport-aussen:Ein Tau nach dem anderen, und",
-        "lockport-aussen:Henriks Boot liegt kieloben", "maple-falls-aussen:Juno sitzt schon auf dem",
+        "lockport-aussen:Henriks Boot liegt kieloben", "maple-falls-aussen:Juno wartet schon neben",
         "maple-falls-aussen:Lily sieht dich an, als", "maple-falls-aussen:Auf dem zweiten Stuhl sitzt",
         "maple-falls-aussen:Owen dreht die Karten um.", "maple-falls-clubraum:Coach Delgado sieht von Sams",
         "maple-falls-clubraum:Sam liegt mit dem Kopf auf", "maple-falls-clubraum:Sam schiebt dir eine Karte",

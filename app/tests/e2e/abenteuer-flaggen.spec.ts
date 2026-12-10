@@ -29,14 +29,21 @@ const STAND = {
 };
 const ENGINE_FRIST = 45_000;
 const AM_ZUG = "Du bist am Zug.";
+/** Schlüssel der Notsicherung der Uhr im Gerätespeicher (app/merker.ts, uhrNotsicherung.ts). */
+const UHRSICHERUNG = "svga.uhrNotsicherung";
 /** Leser Weiß mit Dame, Gegner Schwarz mit Turm; Weiß am Zug. Gespiegelt für den Leser mit Schwarz. */
 const VERLOREN = {
   white: { fen: "r5k1/7p/8/8/3Q4/8/6PP/7K w - - 0 1", zug: "h2h3" },
   black: { fen: "7k/6pp/8/3q4/8/8/7P/R5K1 b - - 0 1", zug: "h7h6" },
 } as const;
 
-/** Schreibt die laufende Partie im Browser um: Stellung, Uhren, Bully-Modus. */
-function schreibeUm(arg: { fen: string; jetzt: number }): Promise<boolean> {
+/**
+ * Schreibt die laufende Partie im Browser um: Stellung, Uhren, Bully-Modus. Löscht dazu die
+ * Notsicherung der Uhr (uhrNotsicherung.ts): Sie passt sonst beim Leser mit Weiß (vorher wie
+ * nachher 0 Züge) und stellte die Uhren beim Neuladen auf 3:00 zurück.
+ */
+function schreibeUm(arg: { fen: string; jetzt: number; sicherung: string }): Promise<boolean> {
+  localStorage.removeItem(arg.sicherung);
   return new Promise((fertig, fehler) => {
     const anfrage = indexedDB.open("schach-von-grund-auf");
     anfrage.onerror = () => fehler(anfrage.error);
@@ -102,14 +109,13 @@ test("Bully-Modus: verloren und mehr Zeit, der Gegner flaggt sofort", async ({
   await expect(status).toHaveText(AM_ZUG, { timeout: ENGINE_FRIST });
   const anfang = await page.evaluate(liesPartieImBrowser);
   const farbe = (anfang?.zuege.length ?? 0) === 0 ? "white" : "black";
-  // Offen (10.12.2026, an den Hauptchat übergeben): Mit dem Leser als Weiß zeigt die Uhr nach dem
-  // Umschreiben nicht die geschriebenen Werte, und der Zug ist nicht markiert; Ursache ungeklärt.
-  test.fixme(farbe === "white", "Uhren nach dem Umschreiben mit dem Leser als Weiß, ungeklärt");
   const ziel = VERLOREN[farbe];
   // Erst die App verlassen (sie schriebe ihren Stand sonst zurück), dann umschreiben und neu öffnen.
   await page.goto("/impressum/");
   await expect
-    .poll(() => page.evaluate(schreibeUm, { fen: ziel.fen, jetzt: Date.now() }))
+    .poll(() =>
+      page.evaluate(schreibeUm, { fen: ziel.fen, jetzt: Date.now(), sicherung: UHRSICHERUNG }),
+    )
     .toBe(true);
   await page.goto("/app/#abenteuer");
   await page.getByRole("button", { name: "Weiterspielen", exact: true }).click();

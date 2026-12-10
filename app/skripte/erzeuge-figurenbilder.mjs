@@ -203,6 +203,11 @@ const FIGUREN = {
   zoe: ["long12", "braun", "h3", "variant12", "ececec", "", "", ""], // 16, Anführerin, redet in Zahlen
   benji: ["short11", "blond", "h2", "variant12", "ececec", "", "", ""], // 14, zieht zu schnell
   imani: ["long08", "schwarz", "h8", "variant12", "ececec", "", "", ""], // 15, still, die Stärkste
+  // Bullies (10.12.2026, docs/spiel/auftraege/bullies_auftraege_10-12.md): Blitz-Clique, Platzhalter
+  // bis zu den PixelLab-Figuren von S3
+  zane: ["short19", "schwarz", "h3", "variant04", "28150a", "", "", "variant02"], // 17, Fallen, Kapuze und Cap
+  rae: ["long19", "dunkelbraun", "h6", "variant13", "5f705c", "", "", ""], // 16, Bauernsturm, Bomberjacke
+  kip: ["short13", "blond", "h2", "variant12", "d11141", "dark01", "", ""], // 19, Flagger, Trainingsjacke
 };
 
 /** Alle Porträtnamen, die die Spieldaten nennen (gegner.json, orte.json). */

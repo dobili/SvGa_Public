@@ -23,9 +23,7 @@ from pipeline.abenteuer.kartenbau import INHALTE
 SZENEN = INHALTE / "szenen"
 PORTRAETORDNER = ("blatt", "gross")
 # Offen, bis PixelLab eine eigene Figur liefert (Wortlaut für die Mappe an den Hauptchat, 10.12.2026).
-OFFEN: dict[str, str] = {
-    "ruben": "alter Hafenmann mit Schiffermütze auf dem Poller; kein vorhandenes Bild mit Sitzbild passt",
-}
+OFFEN: dict[str, str] = {}
 
 
 def kennung(name: str) -> str:

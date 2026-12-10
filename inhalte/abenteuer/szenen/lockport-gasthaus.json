@@ -360,6 +360,7 @@
       "feld": [20, 7],
       "eigenschaften": {
         "rolle": "kellner",
+        "bild": "bot-onkel-otto",
         "tun": "poliert Gläser hinter dem Tresen",
         "wann": "tag"
       }

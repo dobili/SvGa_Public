@@ -1239,6 +1239,11 @@
        "value": "kellner"
       },
       {
+       "name": "bild",
+       "type": "string",
+       "value": "bot-onkel-otto"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "poliert Gläser hinter dem Tresen"

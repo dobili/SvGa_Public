@@ -8864,7 +8864,7 @@
       },
       {
         "typ": "schild",
-        "rahmen": [50, 76, 96, 92],
+        "rahmen": [41, 76, 88, 92],
         "hinweis": "STORE"
       },
       {
@@ -17513,6 +17513,11 @@
   },
   "rv5Werkstatt": {
     "bauteile": [
+      {
+        "typ": "schild",
+        "rahmen": [6, 47, 58, 56],
+        "hinweis": "Schild ALBESCU BIKES (Befund des Autors 10.12.2026, Nr. 42: Schnee auf dem Schild)"
+      },
       {
         "typ": "dach",
         "rahmen": [0, 4, 64, 52],

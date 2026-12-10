@@ -38,6 +38,8 @@ WARTET_AUF_BILD: dict[tuple[str, str], str] = {
     # Miras Rennreihe kam am 8.12.2026 (PixelLab, privat ki-roh/mira-rennen-0812.zip).
     ("ambrose", "stuhl"): "N3423 Nr. 1: Fels am Felsbogen und Ölkanister; bis dahin steht er (9.12.2026)",
     ("gideon", "stuhl"): "N3423: Gideon am Bett (Erinnerung Siedlung); bis dahin steht er (9.12.2026)",
+    ("statist.rentnerin", "boden"): "Rosalind (Bahndamm, Porträt seit 10.12.2026 mit eigenem Bild) sitzt "
+    "neben der Stellwerkbank statt darauf; Sitzplatz an S2 gemeldet, bis dahin steht sie (10.12.2026)",
     ("victoria", "stuhl"): "N3423: Rivalin in Hütte, Saloon und Finale; bis dahin steht sie (9.12.2026)",
 }
 # Wünsche, die der Text nur deshalb als Stehen erzählt, weil das Bild fehlt (strenge Prüfung Akt 3

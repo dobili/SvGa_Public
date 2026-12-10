@@ -10,6 +10,8 @@ Rolle im Gesamtbild: gelesen von konturkollision_tiefe.py (pruefe_szene).
 GLASBRUECKE = "liegt unter der Glasbrücke, der Held geht auf dem Glas darüber (begehbar_grund im Katalog)"
 GEPRUEFT: dict[str, str] = {
     "fz9Bug": "Bug der Fähre: das Deck, auf dem der Held steht, liegt richtig unter ihm",
+    "ld18Steigleiter": "Steigleiter in Lockport: oben flach auf der Kaikante (begehbar), der Held steht "
+    "darauf; seit dem Zuschnitt (Befund 40, 10.12.2026) endet sie knapp unter der Wasserlinie",
     **{
         f"weg-ironwood-silicon-glasbruecke:{n}": GLASBRUECKE
         for n in (

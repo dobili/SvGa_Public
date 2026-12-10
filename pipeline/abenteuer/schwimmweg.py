@@ -18,6 +18,9 @@ Karte (``inhalte/abenteuer/karten/``, Lage und Größe in Pixeln). Seerosen und 
 
 Seit dem 9.12.2026 (Ente pickte im Wasser) auch umgekehrt: Ein Tier mit Landverhalten (grasen, sitzen,
 schlafen, stehen, rennen, flitzen) hat kein Wegfeld im Wasser (``landtiere_im_wasser``).
+Seit dem 10.12.2026 (Möwen saßen nach dem Verscheuchen auf dem Wasser) braucht jeder Schwimmer ein
+Schwimmbild seiner Art (``schwimmer_ohne_schwimmbild``); die Landeregel der App (kein Landen auf Wasser
+ohne Schwimmbild) liegt in oberwelt/tierweg.ts.
 Aufruf: ``python -m pipeline.abenteuer.schwimmweg [--alle]`` (ohne ``--alle`` nur Befunde).
 Ausgabe: je Befund Szene, Tier und erstes Feld an Land oder unter einem Möbel; Dauertest
 „0 Befunde“ (pipeline/tests/test_abenteuer_schwimmweg.py).
@@ -153,12 +156,33 @@ def landtiere_im_wasser(szene: dict) -> list[str]:
     return gefunden
 
 
+TIERARTEN = Path(__file__).resolve().parents[2] / "app" / "src" / "abenteuer" / "oberwelt" / "tierarten.json"
+
+
+def schwimmer_ohne_schwimmbild(szene: dict) -> list[str]:
+    """Befund des Autors 10.12.2026, Nr. 35 (Möwen auf dem Wasser in Sitzhaltung): Wer auf dem Wasser ist,
+    braucht ein Schwimmbild (``schwimmen`` in tierarten.json: Bogenreihen Schwimmen still und in Bewegung),
+    sonst zeigt die App Gehen oder Sitzen auf dem Wasser. Tiere ohne Bild (Art unbekannt) zählen nicht.
+    Beispiel: „gans1: gans schwimmt ohne Schwimmbild“."""
+    from pipeline.abenteuer.belebungsvorschau import tierart
+
+    arten = json.loads(TIERARTEN.read_text(encoding="utf-8"))["arten"]
+    gefunden = []
+    for b in szene.get("belebung", []):
+        if b.get("typ") != "tier" or b.get("eigenschaften", {}).get("verhalten") != "schwimmen":
+            continue
+        art = tierart(b.get("name", ""))
+        if art and "schwimmen" not in arten.get(art, {}):
+            gefunden.append(f"{b.get('name')}: {art} schwimmt ohne Schwimmbild")
+    return gefunden
+
+
 def alle_befunde() -> dict[str, list[str]]:
     """Befunde je Szenendatei (nur Szenen mit Befund)."""
     ergebnis = {}
     for pfad in sorted(SZENEN.glob("*.json")):
         szene = json.loads(pfad.read_text(encoding="utf-8"))
-        gefunden = befunde(szene) + landtiere_im_wasser(szene)
+        gefunden = befunde(szene) + landtiere_im_wasser(szene) + schwimmer_ohne_schwimmbild(szene)
         if gefunden:
             ergebnis[pfad.name] = gefunden
     return ergebnis

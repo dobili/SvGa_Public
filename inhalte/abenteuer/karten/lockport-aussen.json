@@ -12192,6 +12192,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.frau"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "steht mit dem Schlüsselbund an der Tafel"
@@ -12327,7 +12332,7 @@
      "x": 704,
      "y": 192,
      "width": 16,
-     "height": 48,
+     "height": 34,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -12340,6 +12345,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "0,0,0,14"
       }
      ]
     },

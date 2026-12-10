@@ -779,10 +779,10 @@
           "x": 53,
           "y": 9,
           "tun": "steht mit dem Schlüsselbund an der Tafel",
-          "bild": null,
+          "bild": "statist.frau",
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.mann"
+          "erwartet": "statist.frau"
         },
         {
           "name": "ruben",

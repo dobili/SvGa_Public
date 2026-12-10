@@ -78,7 +78,8 @@
     },
     {
       "moebel": "ld18Steigleiter",
-      "feld": [44, 12]
+      "feld": [44, 12],
+      "zuschnitt": [0, 0, 0, 14]
     },
     {
       "moebel": "mf4BauernhausBreit",
@@ -821,6 +822,7 @@
       "typ": "statist",
       "feld": [53, 9],
       "eigenschaften": {
+        "bild": "statist.frau",
         "tun": "steht mit dem Schlüsselbund an der Tafel",
         "blick": "rechts",
         "wann": "tag"

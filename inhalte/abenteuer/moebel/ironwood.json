@@ -2363,12 +2363,7 @@
       "quelle": "spiel/eigene/fassade_kramladen.png",
       "breite": 128,
       "hoehe": 144,
-      "dach": [
-        [0, 2, 128, 76],
-        [0, 92, 128, 98],
-        [0, 76, 50, 92],
-        [96, 76, 128, 92]
-      ],
+      "dach": [[0, 2, 128, 76], [0, 92, 128, 98], [0, 76, 41, 92], [88, 76, 128, 92]],
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",

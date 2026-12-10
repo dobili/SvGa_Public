@@ -1,0 +1,15 @@
+{
+  "beschreibung": "Erzeugt von pipeline/abenteuer/spiegelduelle.py: Stellungsduelle, die die App bei einer Wiederholung gespiegelt anbietet (jeder zweite Versuch).",
+  "duelle": [
+    "capitalArena.kreidenacht1",
+    "cedarCreek.rosaDuell",
+    "mapleFalls.skaterJo",
+    "riverton.harlan",
+    "siliconBay.dash",
+    "wegCedarRiverton.schaffner",
+    "wegCedarRiverton.testteam",
+    "wegDesertSummit.kreideblitz",
+    "wegDesertSummit.testteam",
+    "wegMapleCedar.nia"
+  ]
+}

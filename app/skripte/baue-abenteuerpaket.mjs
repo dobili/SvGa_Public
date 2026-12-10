@@ -271,6 +271,8 @@ async function main() {
     "ambrose_blickpunkte.json",
     // Zeitbrücken: Ereignisse nach einer Minute freiem Spiel (regeln/zeitbruecken.ts).
     "zeitbruecken.json",
+    // Stellungsduelle, die jedes zweite Mal gespiegelt kommen (anbindung/spiegelung.ts).
+    "spiegelduelle.json",
   ]) {
     await kopiereJson("daten", name, "daten");
   }

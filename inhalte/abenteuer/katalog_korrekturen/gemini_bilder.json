@@ -344,5 +344,7 @@
   "spiel/eigene/faehre_feuerloescher.png": "werkzeuge/gemini_faehre_1012.py",
   "spiel/eigene/faehre_klampe.png": "werkzeuge/gemini_faehre_1012.py",
   "spiel/eigene/faehre_rauchverbot.png": "werkzeuge/gemini_faehre_1012.py",
-  "spiel/eigene/faehre_decktisch.png": "werkzeuge/gemini_faehre_1012.py"
+  "spiel/eigene/faehre_decktisch.png": "werkzeuge/gemini_faehre_1012.py",
+  "spiel/eigene/faehrkasse_b4.png": "werkzeuge/befunde_1012_bilder.py",
+  "spiel/eigene/werk_kran_b6.png": "werkzeuge/befunde_1012_bilder.py"
 }

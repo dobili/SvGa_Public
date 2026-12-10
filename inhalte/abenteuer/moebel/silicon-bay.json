@@ -1601,7 +1601,9 @@
       "sortierlinie": 88
     },
     "sb5Kran": {
-      "quelle": "spiel/eigene/werk_kran.png",
+      "quelle": "spiel/eigene/werk_kran_b6.png",
+      "quelle_fein": "spiel/eigene/werk_kran_b6_fein.png",
+      "fein": 2,
       "breite": 112,
       "hoehe": 80,
       "kollision": true,
@@ -1609,7 +1611,14 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "modern",
-      "maske": [".......", ".......", ".......", ".......", "#.....#"],
+      "hinweis": "gelber Portalkran am Kai mit Träger von oben und vorn, Beinen mit Seitenflächen, Fahrwerken auf kurzen Schienen und Laufkatze (Befund des Autors 10.12.2026, Foto 07: wirkte wie ein Aufkleber ohne Tiefe; Gemini B6, werkzeuge/befunde_1012_bilder.py); sperren nur die Fahrwerke, unter dem Träger geht man durch",
+      "maske": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "#.....#"
+      ],
       "maske_fein": [
         "............................",
         "............................",
@@ -1627,11 +1636,13 @@
         "............................",
         "............................",
         "............................",
-        ".###....................###.",
-        ".###....................###.",
-        ".###....................###.",
-        "............................"
-      ]
+        ".####.................######",
+        ".####.................######",
+        ".####.................######",
+        ".####.................######"
+      ],
+      "maske_fein_von_hand": "Fahrwerke an den Füßen der Beine (am Bild abgelesen, Claude 10.12.2026)",
+      "sortierlinie": 79
     },
     "sb5LabGlas": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Large_Greenhouse_Example.png",
@@ -5952,7 +5963,9 @@
       "sortierlinie": 72
     },
     "sb27Faehrkasse": {
-      "quelle": "spiel/eigene/faehrkasse.png",
+      "quelle": "spiel/eigene/faehrkasse_b4.png",
+      "quelle_fein": "spiel/eigene/faehrkasse_b4_fein.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -5960,7 +5973,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
-      "hinweis": "Fährkasse: blaugraues Holzhäuschen mit Schieferdach, Schalter, Fahrplan und Rettungsring (Kartenblick F7) (Gemini E10, 27.11.2026, werkzeuge/gemini_akt3_2711.py)",
+      "hinweis": "Fährkasse: blaugraues Holzhäuschen mit Schieferdach, Schalter, Fahrplan und Rettungsring (Kartenblick F7); neu gezeichnet mit gerader Front und Dach von oben (Befund des Autors 10.12.2026, Foto 05: Seitenwand schräg, Dach von vorn; Gemini B4, werkzeuge/befunde_1012_bilder.py)",
       "maske_fein": [
         "............",
         "............",
@@ -5968,16 +5981,16 @@
         "............",
         "............",
         "............",
-        ".##########.",
-        ".##########.",
-        ".##########.",
-        ".##########.",
-        ".#####..###.",
-        "............"
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "######...##."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 10.12.2026 (neues Bild B4)",
       "maske": ["...", "###", "###"],
-      "sortierlinie": 38
+      "sortierlinie": 40
     },
     "sb27Sitzinsel": {
       "quelle": "spiel/eigene/sitzinsel.png",

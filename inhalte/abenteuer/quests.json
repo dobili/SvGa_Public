@@ -4933,7 +4933,34 @@
             "art": "dialog",
             "knoten": "bullies.clique_erster",
             "variable": "bullyErsterBesiegt"
-          }
+          },
+          "ziel": {
+            "karte": "riverton.bahnhofshalle",
+            "objekt": "zane"
+          },
+          "umwege": [
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "rae"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und bullyRaeBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "kip"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyZaneBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "zane"
+              }
+            }
+          ]
         },
         {
           "text": "quest.bullyClique.schritt2",
@@ -4941,7 +4968,34 @@
             "art": "dialog",
             "knoten": "bullies.clique_zweiter",
             "variable": "bullyZweiterBesiegt"
-          }
+          },
+          "ziel": {
+            "karte": "riverton.bahnhofshalle",
+            "objekt": "zane"
+          },
+          "umwege": [
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "rae"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und bullyRaeBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "kip"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyZaneBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "zane"
+              }
+            }
+          ]
         },
         {
           "text": "quest.bullyClique.schritt3",
@@ -4949,7 +5003,34 @@
             "art": "dialog",
             "knoten": "bullies.clique_dritter",
             "variable": "bullyCliqueBesiegt"
-          }
+          },
+          "ziel": {
+            "karte": "riverton.bahnhofshalle",
+            "objekt": "zane"
+          },
+          "umwege": [
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "rae"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und bullyRaeBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "kip"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyZaneBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "zane"
+              }
+            }
+          ]
         }
       ]
     }

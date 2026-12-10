@@ -74,6 +74,11 @@ const AKTENDE = ["endeAkt1Gesehen", "einladungGesehen", "endeAkt3Gesehen", "absc
  * (Rückkehr an einen früheren Ort, Nebenquest), oder ein Sprung, den der Ort erzählt.
  */
 const GEPRUEFT = {
+  // Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, erzählt ein Tunnel die Nacht
+  // ({tageszeit == "abend" …: -> lin_nacht ->}). Dieser Lauf rechnet ohne Uhr (st.stunde null) und
+  // setzt tageszeit nicht; die App und gesamtsimulation-uhr.cjs setzen es beim Ansprechen.
+  "sprung|silicon-bay-akademie.lin_schweigen": "Nacht als Tunnel nach tageszeit",
+  "sprung|port-delacroix-aussen.bretter_turnhalle": "Nacht als Tunnel nach tageszeit",
   // GEMELDET (7.12.2026, offen für den Hauptchat): Das Sommercamp ist eine Hauptquest vor dem
   // Finale, der Abschied in Capital Arena verlangt sie aber nicht; der eilige Spieler holt das
   // Lagerfeuer („die letzte unbeschwerte Nacht“) erst nach dem Abschied nach. Abhilfe braucht eine

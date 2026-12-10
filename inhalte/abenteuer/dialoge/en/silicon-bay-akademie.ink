@@ -67,6 +67,7 @@ VAR abschiedGesehen = false
 VAR angesprochen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR tageszeit = "tag"
 VAR amplatz = true
 
 // ---------------------------------------------------------------- Dr. Lin
@@ -125,14 +126,20 @@ Before you play me, Theo and Nova will test you. That's the custom here. #sprech
 
 === lin_schweigen ===
 ~ schweigenErklaert = true
-You've passed the series. Tonight we play. #sprecher:lin #stimmung:laechelt
+You've passed the series. {tageszeit == "abend" or tageszeit == "nacht":Tomorrow evening|Tonight} we play. #sprecher:lin #stimmung:laechelt
 // Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
 // Befund 9 des Autors (10.12.2026): Auch der Zweig mit Dashs Karte springt sonst ohne Bild in den Abend.
+// Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
+{tageszeit == "abend" or tageszeit == "nacht": -> lin_nacht ->}
 Rosie waves you over to her food truck: the awning is stuck, and the rush comes at noon. You carry crates until it opens. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAufbau #uhr:11
 At noon half the campus stands in line, laptops under their arms. Rosie hands out bags, you take the money. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAndrang #uhr:13
 {dashKarteGegeben: -> lin_schweigen_hm}
 In the evening the academy is almost empty. Dr. Lin is waiting at her desk. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 -> lin_clubkampf
+=== lin_nacht ===
+It's too late for today. You spend the night at the hotel by the harbor. #sprecher:erzaehler #licht:nacht #uhr:nacht
+->->
+
 === lin_schweigen_hm ===
 In the evening the academy is almost empty. In the dark window pane you try something out. A face, a “Hm”. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 No. #sprecher:ambrose #stimmung:streng

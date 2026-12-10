@@ -2675,7 +2675,16 @@
           "ziel": {
             "karte": "summitCity.bergstation",
             "objekt": "victor"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "brueckeBergGebeten und nicht brueckeBergGesehen",
+              "ziel": {
+                "karte": "summitCity.bergstation",
+                "objekt": "aussicht"
+              }
+            }
+          ]
         },
         {
           "text": "quest.summitEndspiel.schritt7",

@@ -1,3 +1,15 @@
+Stand: 10.12.2026 morgens (Haupt-Chat): **0.3.182** auf beta. Alle schluss-Zweige und der
+Kartenfächer-Nebenchat zusammengeführt (Zeitbrücken S1/S4, Wandobjekte und Randkacheln S3,
+Schulstuhl, Spüle, Stuhlblick S2, Schrittschutz und „Was droht?“ S4, Auftragsherkunft S5, Felder,
+Schilder, Räder, Kartenfächer). Beim Zusammenbau behoben: Kohlbeet Ironwood gegen Gus' Kabeltrommel
+(Zeichentiefe, ackerlage), Zielpfeil-Test spricht über die Theke an (Okoro).
+**Nächster Schritt:** 0.3.183 aus den neuen Ständen (S1 46e9b5ea, S2 823b9859e, S3 872d67c1e und
+privat bilder-s3-0912, S4 83e9728ad, S5 radmessung); beim Zusammenbau Hintergründe von
+weg-riverton-ironwood-2 und Staubstraße neu zeichnen (S3), Ironwood-Kohl erneut prüfen (S2 ändert
+ironwood-aussen), OBERGRENZE auftragsherkunft auf 0. Danach S3: Bahnsteig vor dem Museum breiter.
+Bullies: Engine-Teil baut der Hauptchat der Schach-App (Zweig von ihm), Aufträge an S1/S2/S3
+erst, wenn sein Datenvertrag steht.
+
 Stand: 9.12.2026 abends (Nebenchat, Zweig `claude/card-fan-positioning-elements-gvmsei` auf
 `beta` 0.3.181, Version setzt der Hauptchat): Fotos des Autors vom 9.12. bearbeitet (N3440 bis
 N3443, docs/spiel/ENTSCHEIDUNGEN.md letzter Abschnitt): Gartenhaus und Felder am Kanalweg, Kohl in

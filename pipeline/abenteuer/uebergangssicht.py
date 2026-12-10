@@ -68,7 +68,17 @@ ZIELNAME = re.compile(
 SCHIFFSZIEL = frozenset({"boot", "steg", "bruecke", "fahrzeug"})
 
 # „szene:auslöser“ → Grund.
-GEPRUEFT: dict[str, str] = {}
+GEPRUEFT: dict[str, str] = {
+    "weg-ghost-capital-seeufer:zurueckGhost": (
+        "Sandweg (Boden „sand“ als Weg im Gras) führt von der Absperrung bis an den linken Rand; im "
+        "Bild deutlich als Weg zu sehen. Als Erde neu gelegt, zeichnete die Strandkante eine gerade "
+        "Naht (randkacheln, 10.12.2026)"
+    ),
+    "weg-delacroix-desert-canyonpfad:zurueckDelacroix": (
+        "Haltepunkt des Wüstenzugs: Bahnsteig aus Pflaster längs der beiden Gleise am Ostrand; ein "
+        "Stationsschild „Port Delacroix“ fehlt als Bild (Wunsch an S3 über den Hauptchat, 10.12.2026)"
+    ),
+}
 
 
 @dataclass(frozen=True)

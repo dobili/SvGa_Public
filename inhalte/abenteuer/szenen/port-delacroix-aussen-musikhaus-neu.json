@@ -1111,7 +1111,7 @@
     },
     {
       "name": "wuestenzug",
-      "feld": [4, 19],
+      "feld": [3, 19],
       "eigenschaften": {
         "durchgang": "links"
       }

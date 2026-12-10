@@ -1380,6 +1380,22 @@
     {
       "name": "finchTurmA",
       "feld": [9, 40]
+    },
+    {
+      "name": "relingBug",
+      "feld": [14, 77]
+    },
+    {
+      "name": "relingBug",
+      "feld": [15, 77]
+    },
+    {
+      "name": "relingHeck",
+      "feld": [13, 5]
+    },
+    {
+      "name": "relingHeck",
+      "feld": [16, 5]
     }
   ],
   "figuren": [

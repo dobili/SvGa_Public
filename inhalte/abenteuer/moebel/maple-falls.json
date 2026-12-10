@@ -4294,7 +4294,8 @@
       "blick": "oben",
       "zustand": "gebraucht",
       "stil": "schule",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "....", "...."]
+      "maske_fein": ["....", "....", "....", "....", "####", "####", "....", "...."],
+      "vordergrund": { "ab": 0.31, "luecken": [[4, 17, 8, 1]] }
     },
     "mf8Pinnwand": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_33.png",

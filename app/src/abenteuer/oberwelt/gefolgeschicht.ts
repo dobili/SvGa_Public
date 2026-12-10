@@ -26,8 +26,8 @@
  */
 import Phaser from "phaser";
 import type { Blick, Kachelfeld } from "../regeln/begleiter";
-import { FOLGEABSTAND, Spur } from "../regeln/gefolge";
-import { folgeziel, freiesFeldBeim, verdecktHelden } from "../regeln/gefolgeplatz";
+import { Spur, spurplatz } from "../regeln/gefolge";
+import { folgeziel, freiesFeldWeit, verdecktHelden } from "../regeln/gefolgeplatz";
 import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { sektorZu, winkelVon } from "./joystick";
 import {
@@ -159,8 +159,7 @@ function stelleNeben(
   const stand = standVon(z);
   const frei = (x: number, y: number) => stand(x, y) && !besetzt.has(`${x},${y}`);
   // Stand er bis eben an seinem Platz auf dieser Karte, geht er von dort los (nie zwei zugleich).
-  const neben =
-    start && frei(start.x, start.y) ? start : (freiesFeldBeim(held, blick, frei, stand) ?? held);
+  const neben = start && frei(start.x, start.y) ? start : freiesFeldWeit(held, blick, frei, stand);
   // Auf einem Steg gleich auf der anderen Bahn (gefolgebahn.ts), sonst ginge sie erst hinüber und
   // stünde danach mit dem Rücken zum Bild.
   const feld = folgefeld(neben, held, stand, z.frei, (x, y) => besetzt.has(`${x},${y}`));
@@ -256,6 +255,11 @@ function bildrichtung(g: Glied): Achtrichtung {
   return g.blick;
 }
 
+/** Zeigt der Held gerade Rennbilder (szene.ts, zeigeHeld: Schlüssel mit „:renn:“)? */
+function heldRennt(held: Phaser.GameObjects.Sprite): boolean {
+  return held.anims.isPlaying && (held.anims.currentAnim?.key.includes(":renn:") ?? false);
+}
+
 /**
  * Bild eines Glieds: Laufanimation in Bewegung, sonst Standbild seines Blicks. Hat es im Gespräch
  * gesprochen (ZUM_HELDEN, zuwendungsschicht.ts), schaut es stehend den Helden an (Bündel 8).
@@ -271,8 +275,8 @@ function zeige(g: Glied, geht: boolean, z: Gefolgezugang, ruhig = false, rad?: R
   else if (zeigeBegleiterRad(g.sprite, g.name, rad?.index, fahrend, z.kachel)) {
     if (!geht) g.richtung = null;
   } else if (geht) {
-    // Mit Renntempo hinter dem rennenden Helden: Rennbilder (gefolgegang.ts, 9.12.2026).
-    const bild = g.gang.rennt ? rennname : laufname;
+    // Rennbilder, wenn er schnell ist oder der Held rennt (gefolgegang.ts; Absteigen, 9.12.2026).
+    const bild = g.gang.rennt || heldRennt(z.held) ? rennname : laufname;
     g.sprite.anims.play(bild(schluessel, bildrichtung(g)), true);
   } else {
     g.richtung = null;
@@ -303,7 +307,8 @@ function folgefelder(
   spur: Spur,
   glieder: readonly Glied[],
   blick: Blick,
-  ruhig = false,
+  ruhig: boolean,
+  faehrt: boolean,
 ): Kachelfeld[] {
   const belegt = besetzteFelder(z);
   const stand = standVon(z);
@@ -311,8 +316,8 @@ function folgefelder(
   const besetzt = (x: number, y: number) => belegt.has(`${x},${y}`);
   const frei = (x: number, y: number) => stand(x, y) && !besetzt(x, y);
   return glieder.map((g, i) => {
-    const vorne = spur.ziel(FOLGEABSTAND + i - 1);
-    const ziel = folgefeld(spur.ziel(FOLGEABSTAND + i), vorne, stand, z.frei, besetzt);
+    const vorne = spur.ziel(spurplatz(i, faehrt) - 1);
+    const ziel = folgefeld(spur.ziel(spurplatz(i, faehrt)), vorne, stand, z.frei, besetzt);
     const aktuell = fusskachel(g.sprite, z.kachel);
     // Steht der Held, nicht direkt über oder unter jemandem (gefolgeplatz.ts, andere).
     const andere = ruhig ? besetzt : undefined;
@@ -320,7 +325,7 @@ function folgefelder(
     // Nie zwei Begleiter auf einem Feld (Spieltest S5, Akt 4: Juno und Mama auf 42,14): Ist das
     // Feld schon vergeben, das nächste freie beim Helden.
     const vergeben = besetzt(gewaehlt.x, gewaehlt.y);
-    const feld = (vergeben && freiesFeldBeim(held, blick, frei, stand)) || gewaehlt;
+    const feld = vergeben ? freiesFeldWeit(held, blick, frei, stand, gewaehlt) : gewaehlt;
     belegt.add(`${feld.x},${feld.y}`);
     return feld;
   });
@@ -331,7 +336,7 @@ function folgefelder(
  * Eingaben: Zugang der Szene (null vor create: nichts), Blick des Helden, aus den Szenendaten die
  * Kurznamen der Begleiter (ihr Bogen ist als „figur:<name>“ geladen) und ihre Startfelder.
  * Sonderfälle: Ohne Begleiter oder ohne geladenen Bogen geschieht nichts; der erste Begleiter geht
- * FOLGEABSTAND Felder hinter dem Helden, jeder weitere ein Feld mehr.
+ * FOLGEABSTAND Felder hinter dem Helden, jeder weitere ein Feld mehr (auf dem Rad zwei, spurplatz).
  * Beispiel: begleiter „juno“ auf der Landstraße → Juno erscheint neben dem Helden und folgt ihm.
  * `start` (gefolgedaten.ts, begleiterStart): Wer bis eben an seinem Platz stand, beginnt dort.
  */
@@ -361,13 +366,14 @@ export function richteGefolgeEin(
     fusskachel(z.held, z.kachel),
     glieder.map((g) => fusskachel(g.sprite, z.kachel)),
   );
-  const laenge = FOLGEABSTAND + glieder.length;
+  const laenge = spurplatz(glieder.length, true); // genug Spur für den Abstand auf dem Rad
   let stillSeit = 0;
   z.szene.events.on(Phaser.Scenes.Events.UPDATE, (zeit: number, delta: number) => {
     spur.merke(fusskachel(z.held, z.kachel), laenge, z.frei); // schräg, wo frei (regeln/gefolge.ts)
     if (heldBewegtSich(z.held)) stillSeit = zeit;
     const ruhig = zeit - stillSeit > RUHE_MS;
-    const felder = folgefelder(z, spur, glieder, blick(), ruhig);
+    const faehrt = daten.faehrt?.() ?? false; // auf dem Rad mehr Abstand (gefolge.ts, spurplatz)
+    const felder = folgefelder(z, spur, glieder, blick(), ruhig, faehrt);
     const vorlauf = vorlaufVon(z.szene); // geführter Weg des Helden (vorlauf.ts)
     glieder.forEach((g, i) => {
       if (g.sprite.getData(GEHALTEN) === true) {
@@ -377,10 +383,10 @@ export function richteGefolgeEin(
         return;
       }
       const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;
-      const ziel = voraus ? { punkt: voraus } : (felder[i] ?? spur.ziel(FOLGEABSTAND + i));
+      const ziel = voraus ? { punkt: voraus } : (felder[i] ?? spur.ziel(spurplatz(i, faehrt)));
       const tempo = gehe(g, ziel, z, delta);
       g.gang = naechstesGangbild(g.gang, tempo, delta);
-      zeige(g, tempo > 0, z, ruhig, { faehrt: daten.faehrt?.() ?? false, index: raeder[g.name] });
+      zeige(g, tempo > 0, z, ruhig, { faehrt, index: raeder[g.name] });
     });
     const lage = glieder.map((g) => {
       const f = fusskachel(g.sprite, z.kachel);

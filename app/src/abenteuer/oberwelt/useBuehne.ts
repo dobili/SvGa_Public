@@ -20,6 +20,7 @@
 import { useRef, useState } from "react";
 import { durchblickDer } from "./durchblickschicht";
 import { fuehre } from "./fuehrungsschicht";
+import { wennSzeneBereit } from "./szenebereit";
 import { stehAuf, stelle } from "./stellschicht";
 import { wendeSprecherZu, wendeZurueck } from "./zuwendungsschicht";
 import { stellauftrag, wegauftraege } from "./gefuehrterweg";
@@ -157,11 +158,14 @@ export function useBuehne(k: Oberweltkern): Buehne {
    * Versetzen sofort, dann alle Wege der Zeile zugleich; der Dialog wartet auf den letzten (nicht
    * auf Wege mit `>nebenbei`, gefuehrterweg.ts).
    */
-  const gehe = (tags: Readonly<Record<string, string>>) => {
+  const gehe = (tags: Readonly<Record<string, string>>): void => {
+    if (tags.stelle === undefined && tags.gehe === undefined) return;
     const zugang = szeneAus(k.spiel)?.fuehrungszugang();
     const versetzen = stellauftrag(tags.stelle);
     if (zugang && versetzen) stelle(zugang, versetzen);
     const wege = wegauftraege(tags.gehe);
+    // Ohne Zugang (keine Szene) ging die Anweisung früher still verloren (Durchlauf eilig, 9.12.2026).
+    if (!zugang) console.warn("Bühne ohne Szene, Anweisung entfällt:", tags.stelle ?? tags.gehe);
     if (!zugang || wege.length === 0) return;
     setzeLaeuft(true);
     const fertig = Promise.all(
@@ -180,51 +184,69 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (name) schwenkeZurueck(zugang, ruhig());
     });
   };
+  /**
+   * Eine Zeile erst, wenn die Szene der neuen Karte steht (Durchläufe Akt 4 und eilig, 9.12.2026:
+   * nach einer Reise gingen `#gehe`, `#stelle` und `#schwenk` der ersten Zeile verloren, der Text
+   * stand leer). So lange wartet die Zeile, „Weiter“ ist gesperrt (szenebereit.ts).
+   */
+  const zeile = (tags: Readonly<Record<string, string>>): void => {
+    let wartet = false;
+    const sofort = wennSzeneBereit(k.spiel.current, () => {
+      if (!wartet) return spieleZeile(tags);
+      setzeLaeuft(false);
+      spieleZeile(tags);
+    });
+    if (!sofort) {
+      wartet = true;
+      setzeLaeuft(true);
+    }
+  };
+  const spieleZeile = (tags: Readonly<Record<string, string>>): void => {
+    const szene = szeneAus(k.spiel);
+    if (!szene) return;
+    const anweisung = buehnenanweisung(tags);
+    if (anweisung.licht !== undefined) {
+      // Sofort: Die Zeile erzählt das Licht, sie soll es auch zeigen (toenungsschicht.ts).
+      szene.setzeToenung(lichtAus(anweisung.licht), true);
+      lichtGeaendert.current = true;
+    }
+    if (anweisung.teilchen !== undefined) {
+      zeigeTeilchen(szene, anweisung.teilchen);
+      teilchenGeaendert.current = true;
+    }
+    // Ausblenden trifft auch den Geist neben dem Helden (begleiterschicht.ts), der keine Figur
+    // der Karte ist: Ambrose geht beim Abschied mitten im Gespräch (`#figur:ambrose:aus`).
+    const figur = anweisung.figur;
+    const geblendet = figur ? blendeFigur(szene, figur.name, figur.deckkraft) : true;
+    if (figur && !geblendet && figur.deckkraft === 0) verabschiedeBegleiter(szene, figur.name);
+    // `#erscheint` mit Sprecher, der nicht auf der Karte steht: Er erscheint im Bild (R8,
+    // Spieltest einstieg: Ambrose blieb auf dem Dachboden unsichtbar, als der Text ihn zeigte).
+    if (tags.erscheint && tags.sprecher) szene.erscheine(tags.sprecher);
+    // Wer spricht und auf der Karte steht, schaut den Helden an (zuwendungsschicht.ts).
+    const zugang = szene.fuehrungszugang();
+    if (zugang && tags.sprecher) wendeSprecherZu(zugang, tags.sprecher, k.weltRef.current?.ort);
+    // Wer spricht, verschwindet nicht unter einer Krone (durchblickschicht.ts, Spieltest P6).
+    if (tags.sprecher) durchblickDer(szene)?.beteilige(tags.sprecher);
+    schwenkeZurZeile(() => szeneAus(k.spiel)?.fuehrungszugang() ?? null, tags);
+    gehe(tags);
+    begleite(tags);
+    stelleUhr(tags.uhr);
+    // Licht folgt der neuen Uhr gleich, nicht erst am Ende des Gesprächs (Spieltest Akt 2,
+    // 8.12.2026 abends, Bündel I: nach dem Sprung auf 9 Uhr war die Haltestelle noch dunkel).
+    const welt = k.weltRef.current;
+    const stand = k.standRef.current;
+    if (
+      tags.uhr !== undefined &&
+      anweisung.licht === undefined &&
+      uhrGeaendert.current &&
+      welt &&
+      stand
+    )
+      k.zeigeToenung(lichtJetzt(welt, stand));
+  };
   return {
     laeuft,
-    zeile: (tags) => {
-      const szene = szeneAus(k.spiel);
-      if (!szene) return;
-      const anweisung = buehnenanweisung(tags);
-      if (anweisung.licht !== undefined) {
-        // Sofort: Die Zeile erzählt das Licht, sie soll es auch zeigen (toenungsschicht.ts).
-        szene.setzeToenung(lichtAus(anweisung.licht), true);
-        lichtGeaendert.current = true;
-      }
-      if (anweisung.teilchen !== undefined) {
-        zeigeTeilchen(szene, anweisung.teilchen);
-        teilchenGeaendert.current = true;
-      }
-      // Ausblenden trifft auch den Geist neben dem Helden (begleiterschicht.ts), der keine Figur
-      // der Karte ist: Ambrose geht beim Abschied mitten im Gespräch (`#figur:ambrose:aus`).
-      const figur = anweisung.figur;
-      const geblendet = figur ? blendeFigur(szene, figur.name, figur.deckkraft) : true;
-      if (figur && !geblendet && figur.deckkraft === 0) verabschiedeBegleiter(szene, figur.name);
-      // `#erscheint` mit Sprecher, der nicht auf der Karte steht: Er erscheint im Bild (R8,
-      // Spieltest einstieg: Ambrose blieb auf dem Dachboden unsichtbar, als der Text ihn zeigte).
-      if (tags.erscheint && tags.sprecher) szene.erscheine(tags.sprecher);
-      // Wer spricht und auf der Karte steht, schaut den Helden an (zuwendungsschicht.ts).
-      const zugang = szene.fuehrungszugang();
-      if (zugang && tags.sprecher) wendeSprecherZu(zugang, tags.sprecher, k.weltRef.current?.ort);
-      // Wer spricht, verschwindet nicht unter einer Krone (durchblickschicht.ts, Spieltest P6).
-      if (tags.sprecher) durchblickDer(szene)?.beteilige(tags.sprecher);
-      schwenkeZurZeile(() => szeneAus(k.spiel)?.fuehrungszugang() ?? null, tags);
-      gehe(tags);
-      begleite(tags);
-      stelleUhr(tags.uhr);
-      // Licht folgt der neuen Uhr gleich, nicht erst am Ende des Gesprächs (Spieltest Akt 2,
-      // 8.12.2026 abends, Bündel I: nach dem Sprung auf 9 Uhr war die Haltestelle noch dunkel).
-      const welt = k.weltRef.current;
-      const stand = k.standRef.current;
-      if (
-        tags.uhr !== undefined &&
-        anweisung.licht === undefined &&
-        uhrGeaendert.current &&
-        welt &&
-        stand
-      )
-        k.zeigeToenung(lichtJetzt(welt, stand));
-    },
+    zeile,
     ende: () => {
       const szene = szeneAus(k.spiel);
       const zugang = szene?.fuehrungszugang();

@@ -36,8 +36,8 @@ export interface Moebelangabe {
    * Spielpixeln. Fehlt bei 1.
    */
   readonly fein?: number;
-  /** Vordergrund eines Sitz- oder Liegemöbels über der Figur (vordergrund.ts): ab, kopf. */
-  readonly vordergrund?: { readonly ab?: number; readonly kopf?: number };
+  /** Vordergrund eines Sitz- oder Liegemöbels über der Figur (vordergrund.ts): ab, kopf, luecken. */
+  readonly vordergrund?: import("./vordergrund").Vordergrundangabe;
   readonly breite: number;
   readonly hoehe: number;
   readonly kollision?: boolean;

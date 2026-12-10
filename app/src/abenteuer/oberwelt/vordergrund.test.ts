@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   bettausschnitt,
   moebelschluessel,
+  ohneLuecken,
   sitzausschnitt,
   sitzunterkante,
   VORGABE_AB,
@@ -84,6 +85,31 @@ describe("Vordergrund beim Sitzen", () => {
   it("von Hand eingestellt: ab 0,8, und ab 1 heißt ohne Vordergrund", () => {
     expect(sitzausschnitt(STUHL, "hocker", "oben", { ab: 0.8 })?.y).toBe(Math.round(1 + 21 * 0.8));
     expect(sitzausschnitt(STUHL, "hocker", "oben", { ab: 1 })).toBeNull();
+  });
+});
+
+describe("Lehne mit Lücken (Kantine Ironwood, 9.12.2026)", () => {
+  /** Schulstuhl von hinten (LimeZu): sichtbar 1, 9, 14 × 16; Lehne ab Zeile 14, Lücke in Zeile 17. */
+  const SCHULSTUHL = { x: 1, y: 9, breite: 14, hoehe: 16 };
+
+  it("ab 0,31 beginnt der Vordergrund an der Oberkante der Lehne", () => {
+    expect(sitzausschnitt(SCHULSTUHL, "stuhl", "oben", { ab: 0.31 })?.y).toBe(14);
+  });
+
+  it("teilt die Lehne um die Lücke, der Rücken scheint dort durch", () => {
+    const lehne = { x: 1, y: 14, breite: 14, hoehe: 11 };
+    expect(ohneLuecken(lehne, [[4, 17, 8, 1]])).toEqual([
+      { x: 1, y: 14, breite: 14, hoehe: 3 },
+      { x: 1, y: 17, breite: 3, hoehe: 1 },
+      { x: 12, y: 17, breite: 3, hoehe: 1 },
+      { x: 1, y: 18, breite: 14, hoehe: 7 },
+    ]);
+  });
+
+  it("ohne Lücken oder mit Lücken außerhalb bleibt der Ausschnitt ganz", () => {
+    const teil = { x: 1, y: 18, breite: 14, hoehe: 7 };
+    expect(ohneLuecken(teil)).toEqual([teil]);
+    expect(ohneLuecken(teil, [[4, 17, 8, 1]])).toEqual([teil]);
   });
 });
 

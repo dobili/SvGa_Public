@@ -29,6 +29,10 @@ Gerechnet wird wie die App (oberwelt/zeichentiefe.ts, heldtiefe.ts) auf Zellen v
   Bilder mit ``aufsaetze`` (Spielfeld: die Körbe liegen als eigene Bilder darüber, aufsaetze.py).
 - **Geländer darunter** (Befund, seit 2.12.2026, gelaendertiefe.py): Der Held steht auf einem Bild, das
   man betritt, und ein Geländer südlich seiner Füße liegt unter ihm (Brücke, Steg, Bühne).
+- **Flach, aber darüber** (Befund, seit 9.12.2026, Befund des Autors: Bahnsteig Ironwood im Winter,
+  die Figuren lagen unter den Schienen): Ein flaches Bild (Art in ``FLACHE_ARTEN``, etwa ein Gleis),
+  das man nicht betritt, liegt über dem Helden, der in seinem deckenden Rahmen steht. Flaches liegt
+  am Boden und gehört unter jede Figur (``ebene: "boden"`` im Katalog); flachtiefe.py.
 - **Aufsatz fehlt** (Befund, seit 2.12.2026): Ein flaches Bild nennt Aufsätze, die Szene setzt einen
   davon nicht genau auf seine Stelle (aufsaetze.py).
 
@@ -55,6 +59,7 @@ from pipeline.abenteuer.engstelle import (
     an_sperre_darueber,
     stellplaetze,
 )
+from pipeline.abenteuer.flachtiefe import flach_falsch, ist_flach
 from pipeline.abenteuer.gelaendertiefe import gelaender_befund
 from pipeline.abenteuer.heldtiefe import (
     BILD_HALB,
@@ -74,6 +79,7 @@ from pipeline.abenteuer.heldtiefe import (
 from pipeline.abenteuer.heldtiefe import steht_dahinter_zellen as steht_dahinter  # noqa: F401 (für die Tests)
 from pipeline.abenteuer.kartenbau import INHALTE, platziere
 from pipeline.abenteuer.kollisionfein import K, Z
+from pipeline.abenteuer.konturkollision_tiefe_geprueft import GEPRUEFT
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 Zelle = tuple[int, int]
@@ -133,28 +139,6 @@ AUFRECHTE_ARTEN = {
     "zelt",
     "strassenmoebel",
 }
-# Bilder, deren Lage geprüft ist (Name → Grund), für den Befund „dahinter, aber darunter“.
-# Schlüssel: Name des Bildes oder „Szene:Name“ für eine einzelne Szene.
-GLASBRUECKE = "liegt unter der Glasbrücke, der Held geht auf dem Glas darüber (begehbar_grund im Katalog)"
-GEPRUEFT: dict[str, str] = {
-    "fz9Bug": "Bug der Fähre: das Deck, auf dem der Held steht, liegt richtig unter ihm",
-    **{
-        f"weg-ironwood-silicon-glasbruecke:{n}": GLASBRUECKE
-        for n in (
-            "wsgPlanke8",
-            "wsgAutoAb1",
-            "wsgAutoAb10",
-            "wsgAutoAb14",
-            "wsgAutoAb17",
-            "wsgAutoAb21",
-            "wsgAutoAuf2",
-            "wsgAutoAuf11",
-            "wsgAutoAuf15",
-            "wsgAutoAuf19",
-            "wsgAutoAuf22",
-        )
-    },
-}
 
 
 @dataclass(frozen=True)
@@ -174,6 +158,7 @@ class Zbefund:
             "dahinter": "liegt unter dem Helden, der dahinter steht",
             "gelaender": "hat ein Geländer vor dem Helden auf dem Deck, das unter ihm liegt",
             "deckt": "hat ein Geländer vor dem Helden auf dem Deck, das mehr als seine Füße deckt",
+            "flach": "liegt flach am Boden und doch über dem Helden in seinem Rahmen",
         }.get(self.art, "ohne seinen Aufsatz an der Stelle (Katalog aufsaetze, aufsaetze.py)")
         return f"{self.szene}: {self.name} {was} ({self.stellen} Stellen, etwa bei {self.beispiel})"
 
@@ -297,6 +282,9 @@ def pruefe_stueck(
     if not innen:
         return None
     betreten = betretbar(stueck["name"], angabe)
+    if ist_flach(stueck, angabe) and not betreten and not geprueft and not vorn:
+        falsch = flach_falsch(stueck, angabe, innen, held.tiefe)
+        return ("flach", falsch) if falsch else None
     if not vorn:
         falsch = darauf_falsch(stueck, angabe, innen, held, betreten, deck[3])
         if falsch:

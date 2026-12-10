@@ -54,8 +54,13 @@ describe("Feld neben dem Helden", () => {
   it("weicht Wänden und Figuren aus", () => {
     const wandRechts = (x: number) => x <= 5;
     expect(begleiterfeld(HELD, "oben", wandRechts)).toEqual({ x: 4, y: 5 });
-    const nurDahinter = (x: number, y: number) => x === 5 && y === 6;
-    expect(begleiterfeld(HELD, "oben", nurDahinter)).toEqual({ x: 5, y: 6 });
+    const schraegDahinter = (x: number, y: number) => x === 4 && y === 6;
+    expect(begleiterfeld(HELD, "oben", schraegDahinter)).toEqual({ x: 4, y: 6 });
+  });
+
+  it("nie direkt vor (südlich von) dem Helden, dort deckt er ihn zu (Spieltest 0.3.181)", () => {
+    const nurDavor = (x: number, y: number) => x === 5 && y === 6;
+    expect(begleiterfeld(HELD, "oben", nurDavor)).toBeNull();
   });
 
   it("ohne freies Feld erscheint er nicht", () => {

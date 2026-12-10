@@ -421,3 +421,49 @@ Ursache: Mit Fahrrad (ab Riverton) setzte useWeltladen.ts draußen `rennenErlaub
 Ausschlag. Die Rennprobe davor lief mit einem Stand ohne Fahrrad. Jetzt: Rennen draußen auch mit
 Fahrrad; `tempofaktor` ist der Faktor beim Rennen (Fahrrad 2, sonst RENNFAKTOR 1,8), Gehen bleibt 1.
 Rennprobe mit Fahrrad: klein lauf@24 60 px/s, groß renn@120/132 112 bis 119 px/s, Juno ebenso.
+
+## Rad: abgestiegen merken, Kollision, Paketbau (9.12.2026)
+
+- Abgestiegen bleibt abgestiegen, auch nach dem Neuladen: Dialogvariable `radAbgestiegen`
+  (radfahrt.ts, RAD_VARIABLE; useWeltladen.ts liest sie beim Aufbau und hinterlegt das Schreiben
+  für den Radknopf). Kein neues Speicherformat. Test radfahrt.test.ts, Radprobe im Spiel.
+- Kollision auf dem Rad: nicht nötig. Gemessen am Radbogen der Heldin: seitlich etwa 21 Pixel
+  breit (Körper 12), also rund 4 Pixel Überstand je Seite; von vorn 11, schräg 17. Durch schmale
+  Lücken passt das Rad wie der Fuß; fährt man waagrecht gegen eine Wand, ragt höchstens das
+  Vorderrad 4 Pixel hinein (Schönheitsfrage).
+- skripte/baue-abenteuerpaket.mjs 411 → 371 Zeilen: Ton in abenteuerpaket-ton.mjs; Paket gebaut,
+  musik/ und klang/ unverändert (660 Dateien).
+- Radprobe (tests/durchlauf/radprobe.spec.ts, Stand aktstand.cjs --akt 3, ironwood.aussen):
+  langsam und schnell Fahrbilder für Heldin und Juno, zu Fuß Rennbilder, nach dem Neuladen
+  abgestiegen, wieder aufgestiegen.
+
+## Funde S5, Spieltest 0.3.181 (9.12.2026)
+
+- (1) Begleiter auf einem Feld bei Ankunft vom Kartenrand: Im Spiel nicht nachgestellt (direkter
+  Start auf ghostTown.aussen 0,21 und capitalArena.aussen 0,40 und 37,36 stellt Juno und Mama auf
+  eigene Felder; der Weg über wegGhostCapital endet an Ambroses Turmspiel). Im Code fielen
+  `stelleNeben` (Feld des Helden) und `folgeziel`/die Vergabe je Bild (das besetzte Feld) zurück,
+  wenn in drei Schritten nichts frei war. Jetzt sucht `freiesFeldWeit` (regeln/gefolgeplatz.ts)
+  bis acht Schritte weit, bevor es den Notbehelf nimmt. Tests gefolgeplatz.test.ts.
+- (8) Ambrose als Geist: zuerst nur Kacheln ganz ohne Möbel (`z.frei`), die Standkarte eines Stegs
+  nur noch als Notbehelf (begleiterschicht.ts); nie das Feld direkt südlich vor dem Helden
+  (regeln/begleiter.ts). Test begleiter.test.ts.
+- (9) Nach dem Absteigen zeigte Juno beim Rennen etwa 40 % Gehbilder, bis ihr gleitendes Tempo die
+  Rennschwelle erreichte. Jetzt Rennbilder auch, solange der Held rennt (gefolgeschicht.ts,
+  heldRennt). Radprobe: zu Fuß rennend Juno nur noch Rennbilder.
+
+## Rad im Gespräch, Abstand, Glasbrücke (9.12.2026, S5 Akt 3)
+
+- Abstand auf dem Rad: zwei Felder je Begleiter (regeln/gefolge.ts, spurplatz), damit sich die
+  Räder nicht berühren; zu Fuß wie bisher.
+- (A) Im Gespräch zu Fuß: kern.ts meldet das Gespräch an radfahrt.ts (setzeRadImGespraech);
+  sollFahren ist dann false, der Wunsch im Spielstand bleibt. heldbild.ts steigt sofort ab, ohne
+  Animation; danach steigt der Held wieder auf, wenn er vorher fuhr. Juno folgt dem Helden.
+- (B) Glasbrücke: Ursache gefunden. Der Ankunftsdialog öffnet, sobald die Kartendaten da sind; die
+  neue Szene startet erst danach (außerhalb des Takts, Bilder laden). `#stelle:held>72,11` der
+  ersten Zeile traf die alte Szene, der Held blieb an der Ankunft 138,18. Jetzt wartet eine Zeile
+  mit `#stelle` oder `#gehe`, bis die Szene steht (szenebereit.ts, höchstens 3 s; oberweltspiel.ts
+  setzt den Zustand). Probe im Spiel: vorher 138,18, nachher 72,11. „Spiel geladen“ war die Meldung
+  „Ton fertig geladen“ (paket/aktton.ts), kein Neuladen; sie erscheint nicht mehr im Gespräch.
+- Lagerfeuer Pinewood (Juno mit Rad auf dem Baumstamm): durch (A) zu Fuß; die Platzwahl dort nicht
+  eigens geprüft.

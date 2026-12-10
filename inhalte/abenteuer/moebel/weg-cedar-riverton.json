@@ -659,6 +659,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie"
     },
@@ -1349,6 +1350,7 @@
       "hoehe": 48,
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie"
     },
@@ -1359,6 +1361,7 @@
       "hoehe": 48,
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie"
     },
@@ -1371,6 +1374,7 @@
       "hoehe": 16,
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie"
     },
@@ -1500,6 +1504,7 @@
       "verbund": "gleis",
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie",
       "hinweis": "Weiter Gleisbogen (5 × 5) von oben nach rechts, aus dem geraden Gleisstück gebogen; senkrechtes Gleis mit Versatz (1, 0) setzt oben in Spalte 0–1 an; Maske aus der Deckung je Kachel, die dritte Reihe ist frei: dort überquert man das Gleis wie früher an der LimeZu-Ecke"
@@ -1518,6 +1523,7 @@
       "verbund": "gleis",
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie",
       "hinweis": "Weiter Gleisbogen (5 × 5) von links nach unten; unten setzt das senkrechte Gleis in Spalte 3–4 an"
@@ -1535,6 +1541,7 @@
       "verbund": "gleis",
       "kollision": true,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie",
       "hinweis": "Gleisbogen 4 × 4 von oben nach rechts, für die S-Kurve am Dammende (7 Reihen Höhenunterschied); Masken aus der Deckung je Kachel, damit der Schotter innen im Bogen begehbar bleibt; die zweite Reihe ist frei: dort überquert man das Gleis wie früher an der LimeZu-Ecke"

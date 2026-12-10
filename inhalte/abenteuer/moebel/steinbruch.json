@@ -64,6 +64,7 @@
       "hoehe": 16,
       "kollision": false,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "alt",
       "stil": "industrie"
     },
@@ -211,6 +212,7 @@
       "hoehe": 16,
       "kollision": false,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "alt",
       "stil": "industrie"
     },
@@ -225,6 +227,7 @@
       "hoehe": 32,
       "kollision": false,
       "art": "gleis",
+      "ebene": "boden",
       "zustand": "alt",
       "stil": "industrie"
     },

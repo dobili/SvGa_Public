@@ -9,8 +9,10 @@
  * - Auf dem Rad gibt es kein Gehen und Rennen: Der kleine Ausschlag des Joysticks fährt langsam
  *   (RAD_LANGSAM), der große schnell (Fahrradtempo der Szenendaten, sonst RAD_SCHNELL). Die
  *   Tretbilder laufen im Verhältnis zum Tempo schneller (radbildzeit).
- * Zustand: Laufzeit, nicht im Spielstand (wie gehalteneeingabe.ts). Nach dem Neuladen sitzt der
- * Held wieder auf dem Rad; das ist die Grundeinstellung und braucht kein neues Speicherformat.
+ * Zustand: zur Laufzeit hier, dazu im Spielstand als Dialogvariable RAD_VARIABLE (kein neues
+ * Speicherformat): Wer abgestiegen ist, bleibt es auch nach dem Neuladen (Auftrag 9.12.2026).
+ * useWeltladen.ts liest sie beim Aufbau jeder Karte (setzeRadWunsch) und hinterlegt, wie der
+ * Knopf sie schreibt (merkeRadSpeicher).
  * Die Szene meldet, ob das Rad auf der Karte gilt (setzeRadVerfuegbar), der Knopf (Radknopf.tsx)
  * liest das über useSyncExternalStore und schaltet den Wunsch um.
  * Abhängigkeiten: keine (reine Regeln, getestet in radfahrt.test.ts).
@@ -25,13 +27,19 @@ export const RAD_SCHNELL = 2.8;
 export interface Radlage {
   readonly verfuegbar: boolean;
   readonly faehrt: boolean;
+  /** Läuft ein Gespräch? Dann geht der Held zu Fuß, und der Knopf ist weg (Radknopf.tsx). */
+  readonly gespraech: boolean;
 }
 
-let lage: Radlage = { verfuegbar: false, faehrt: true };
+let lage: Radlage = { verfuegbar: false, faehrt: true, gespraech: false };
 const hoerer = new Set<() => void>();
 
 function setze(neu: Radlage): void {
-  if (neu.verfuegbar === lage.verfuegbar && neu.faehrt === lage.faehrt) return;
+  const gleich =
+    neu.verfuegbar === lage.verfuegbar &&
+    neu.faehrt === lage.faehrt &&
+    neu.gespraech === lage.gespraech;
+  if (gleich) return;
   lage = neu;
   hoerer.forEach((h) => h());
 }
@@ -52,20 +60,57 @@ export function setzeRadVerfuegbar(verfuegbar: boolean): void {
   setze({ ...lage, verfuegbar });
 }
 
-/** Der Knopf: absteigen, wenn er fährt, sonst aufsteigen. Ohne Rad auf der Karte nichts. */
-export function wechsleRad(): void {
-  if (lage.verfuegbar) setze({ ...lage, faehrt: !lage.faehrt });
+/** Dialogvariable im Spielstand: true, solange der Held abgestiegen ist. */
+export const RAD_VARIABLE = "radAbgestiegen";
+
+/** Wie der Wunsch in den Spielstand kommt (useWeltladen.ts), null außerhalb der Oberwelt. */
+let speicher: ((abgestiegen: boolean) => void) | null = null;
+
+/** Hinterlegt, wie der Knopf den Wunsch in den Spielstand schreibt. */
+export function merkeRadSpeicher(schreibe: ((abgestiegen: boolean) => void) | null): void {
+  speicher = schreibe;
 }
 
-/** Soll der Held jetzt auf dem Rad sitzen? (verfügbar und nicht abgestiegen) */
+/**
+ * Der Wunsch aus dem Spielstand beim Aufbau einer Karte. Beispiel: { radAbgestiegen: true } →
+ * der Held geht zu Fuß, bis er wieder aufsteigt.
+ */
+export function setzeRadWunsch(variablen: Readonly<Record<string, unknown>>): void {
+  setze({ ...lage, faehrt: variablen[RAD_VARIABLE] !== true });
+}
+
+/** Der Knopf: absteigen, wenn er fährt, sonst aufsteigen, und im Spielstand merken. */
+export function wechsleRad(): void {
+  if (!lage.verfuegbar) return;
+  setze({ ...lage, faehrt: !lage.faehrt });
+  speicher?.(!lage.faehrt);
+}
+
+/**
+ * Der Kern meldet Anfang und Ende eines Gesprächs (kern.ts, dialogOffen). Der Wunsch im Spielstand
+ * bleibt: Nach dem Gespräch sitzt der Held wieder auf, wenn er vorher fuhr.
+ * Warum: Auf dem Rad standen Held und Juno die ganze Abschiedsszene an der Arena-Treppe, Juno „auf
+ * Zehenspitzen“ auf der Glasbrücke, mit Rad auf einem Baumstamm am Lagerfeuer.
+ */
+export function setzeRadImGespraech(offen: boolean): void {
+  setze({ ...lage, gespraech: offen });
+}
+
+/** Ist der Held nur wegen eines Gesprächs abgestiegen? (heldbild.ts: sofort, ohne Animation) */
+export function radImGespraech(): boolean {
+  return lage.gespraech && lage.verfuegbar && lage.faehrt;
+}
+
+/** Soll der Held jetzt auf dem Rad sitzen? (verfügbar, nicht abgestiegen, kein Gespräch) */
 export function sollFahren(): boolean {
-  return lage.verfuegbar && lage.faehrt;
+  return lage.verfuegbar && lage.faehrt && !lage.gespraech;
 }
 
 /** Für Tests: Grundzustand (kein Rad, aufgestiegen). */
 export function vergissRad(): void {
-  lage = { verfuegbar: false, faehrt: true };
+  lage = { verfuegbar: false, faehrt: true, gespraech: false };
   hoerer.clear();
+  speicher = null;
 }
 
 /**

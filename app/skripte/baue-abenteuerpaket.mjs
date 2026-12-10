@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { kompakteKarte, ladbareKarten } from "./abenteuerpaket-auswahl.mjs";
 import { schreibeMoebel } from "./abenteuerpaket-moebel.mjs";
@@ -28,7 +28,8 @@ import { alsWebp, webpPfad, wirdWebp } from "./paketbilder.mjs";
 import { ersatzportraets } from "./ersatzportraets.mjs";
 import { botplatzhalter } from "./botfiguren.mjs";
 import { alsGrossbild, HOCHGELADEN } from "./grossbilder.mjs";
-import { liesOpusvermerk, opusname, passendeOpusfassung } from "./opusfassungen.mjs";
+import { liesOpusvermerk } from "./opusfassungen.mjs";
+import { kopiereTon } from "./abenteuerpaket-ton.mjs";
 
 const require = createRequire(import.meta.url);
 const { Compiler } = require("inkjs/compiler/Compiler");
@@ -118,48 +119,6 @@ async function baueFigurenboegen() {
   await schreibe("figuren32/rahmenhoehen.json", Buffer.from(JSON.stringify(rahmenhoehen)), "daten");
   await schreibe("figuren32/diagonalen.json", Buffer.from(JSON.stringify(diagonalen)), "daten");
   await schreibeRadboegen(ordner, schreibe); // Fahrrad: Held, Heldin, Juno (figurrad.mjs)
-}
-
-/** Letzter Akt des Abenteuers (Ton je Akt in akt2 … akt4). */
-const LETZTER_AKT = 4;
-
-/**
- * Musik und Geräusche aus dem privaten Repository (Ordner musik/ und klang/, Atmosphäre T1 und T2,
- * docs/spiel/23_Technik_Atmosphaere.md): m4a und ogg, je in ihrer Paketgruppe, dazu je m4a die
- * passende Opus-Fassung (webm, RO41, skripte/opusfassungen.mjs). Ohne Ordner nichts; das Spiel
- * bleibt dann still (abenteuer/ton/tonspieler.ts). Ausgabe: Zahl der m4a ohne passende Opus-Fassung.
- */
-async function kopiereTon(ordner, vermerk) {
-  const quelle = join(PRIVAT, ordner);
-  if (!existsSync(quelle)) return 0;
-  // Akt 1 liegt direkt im Ordner, Akt 2 bis 4 in Unterordnern akt2 … akt4. Ton gehört nicht zum
-  // Grundpaket: Das Spiel startet ohne ihn; Akt 1 lädt gleich danach im Hintergrund, spätere
-  // Akte beim Betreten (Entscheidung des Autors, 13.11.2026; Messung „zugang“, 15.11.2026: 25 MB
-  // Ton hielten den Spielstart auf). Fehlt ein Ton noch, bleibt es still (ton/tonspieler.ts).
-  // Im Paket liegen alle flach unter <ordner>/, damit die Kennung im Dialog gleich bleibt.
-  const quellen = [{ pfad: quelle, akt: 1 }];
-  for (let akt = 2; akt <= LETZTER_AKT; akt++) {
-    const unter = join(quelle, `akt${akt}`);
-    if (existsSync(unter)) quellen.push({ pfad: unter, akt });
-  }
-  // Kleine Tabellen zum Ton (musik/einmal.json: Stücke ohne Schleife; klang/pegel.json: Anhebung
-  // leiser Geräusche) gehören zum Grundpaket; der Tonspieler liest sie einmal (ton/tonangaben.ts).
-  for (const name of (await readdir(quelle)).filter((d) => d.endsWith(".json")).sort()) {
-    await schreibe(`${ordner}/${name}`, await readFile(join(quelle, name)), ordner);
-  }
-  let ohneOpus = 0;
-  for (const { pfad, akt } of quellen) {
-    const namen = (await readdir(pfad)).filter((d) => /\.(m4a|ogg)$/.test(d));
-    for (const name of namen.sort()) {
-      const bytes = await readFile(join(pfad, name));
-      await schreibe(`${ordner}/${name}`, bytes, ordner, 1, akt);
-      const schluessel = relative(PRIVAT, join(pfad, name)).split(sep).join("/");
-      const opus = await passendeOpusfassung(vermerk, pfad, schluessel, name, bytes);
-      if (opus) await schreibe(`${ordner}/${opusname(name)}`, opus, ordner, 1, akt);
-      else if (name.endsWith(".m4a")) ohneOpus++;
-    }
-  }
-  return ohneOpus;
 }
 
 /**
@@ -310,6 +269,8 @@ async function main() {
     "portraetblatt.json",
     // Blickpunkte: Stellen, zu denen Ambrose etwas sagt (regeln/blickpunkte.ts).
     "ambrose_blickpunkte.json",
+    // Zeitbrücken: Ereignisse nach einer Minute freiem Spiel (regeln/zeitbruecken.ts).
+    "zeitbruecken.json",
   ]) {
     await kopiereJson("daten", name, "daten");
   }
@@ -363,7 +324,8 @@ async function main() {
   }
   const opusvermerk = await liesOpusvermerk(PRIVAT);
   const ohneOpus =
-    (await kopiereTon("musik", opusvermerk)) + (await kopiereTon("klang", opusvermerk));
+    (await kopiereTon(PRIVAT, "musik", opusvermerk, schreibe)) +
+    (await kopiereTon(PRIVAT, "klang", opusvermerk, schreibe));
   if (ohneOpus > 0) {
     console.warn(
       `Abenteuerpaket: ${ohneOpus} Tondateien ohne passende Opus-Fassung (dort spielt AAC); ` +

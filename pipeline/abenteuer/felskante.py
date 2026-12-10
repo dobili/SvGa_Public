@@ -14,6 +14,9 @@ Hinterkante höchstens ``WEICH_REIHEN`` Reihen höher liegt) und ``klippe.hochse
   Reihen Abstand übereinander. Ein durchgezogener Streifen wäre richtig (Foto 13).
 - ``leiste``: Eine einzelne Spalte „#“, mindestens zwei Reihen hoch, mit Boden links, rechts und
   darunter steht als dunkle Leiste mitten im Sand (das sichtbare Muster der Fotos 12 und 13).
+- ``stummel``: Ein Streifen von nur einer Reihe, der unten in die Ecke einer tieferen Kante läuft
+  (Absatz von zwei Reihen vor einem tieferen Band). Man sieht oben die Rundung der Ecke, darunter
+  ein kurzes Stück Streifen: Die Felskante wirkt nicht bis ganz oben durchgezogen (Foto 11).
 - ``vor_suedwand``: Der Streifen liegt direkt neben einem Feld einer Felswand von Süden (Rolle
   „kante“, „wand“ oder „fuss“ in ``klippenrolle``). Dort sieht man auf die Wand, nicht auf eine
   Seitenkante (Foto 12).
@@ -174,6 +177,25 @@ def leisten(zeilen: list[str]) -> list[Feld]:
     return funde
 
 
+def stummel(zeilen: list[str], felder: dict[Feld, str]) -> list[Feld]:
+    """Streifen von einer Reihe, unter dem und schräg darunter auf der Bodenseite Wand liegt.
+
+    Foto 11 (Canyonpfad bis 10.12.2026, (26, 23)): Absatz x 24 bis 26 in Reihe 22 und 23 vor dem
+    Band ab Reihe 24; gezeichnet wird oben die Ecke, darunter ein Streifen von einer Reihe. Ein
+    Lauf von zwei Reihen und mehr ist eine Wand; Stummel an einer Wand von Süden (darunter Boden)
+    sind die obere Fläche einer Felsstufe und bleiben.
+    """
+    funde = []
+    for x, oben, unten in laeufe(felder):
+        boden = x + 1 if felder[(x, oben)] == "links" else x - 1
+        # In Reihe 0 läuft die Wand über den Kartenrand weiter; dort ist der Lauf nicht zu Ende.
+        if oben == 0 or unten - oben + 1 >= MINDESTLAENGE or unten + 1 >= len(zeilen):
+            continue
+        if zeilen[unten + 1][x] == WAND and zeilen[unten + 1][boden] == WAND:
+            funde.append((x, oben))
+    return funde
+
+
 def pruefe_szene(name: str, szene: dict) -> list[Befund]:
     """Befunde einer Außenkarte mit Felsen."""
     zeilen = szene.get("raster", [])
@@ -192,6 +214,10 @@ def pruefe_szene(name: str, szene: dict) -> list[Befund]:
             "frei stehende Felsleiste mitten im Boden (entfernen oder an die Wand anschließen)",
         )
         for f in leisten(zeilen)
+    ]
+    befunde += [
+        Befund(name, f, "stummel", "Seitenwand nur eine Reihe hoch über einer tieferen Kante (Absatz entfernen)")
+        for f in stummel(zeilen, felder)
     ]
     befunde += [
         Befund(name, f, "vor_suedwand", "Seitenwand neben einer Felswand, die man von oben sieht")

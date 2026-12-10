@@ -1662,8 +1662,8 @@
     },
     "sb5Kran": {
       "quelle": "spiel/eigene/werk_kran_b6.png",
-      "quelle_fein": "spiel/eigene/werk_kran_b6_fein.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/werk_kran_b6_f15.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 80,
       "kollision": true,
@@ -6025,8 +6025,8 @@
     },
     "sb27Faehrkasse": {
       "quelle": "spiel/eigene/faehrkasse_b4.png",
-      "quelle_fein": "spiel/eigene/faehrkasse_b4_fein.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/faehrkasse_b4_f15.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -6145,8 +6145,6 @@
     },
     "sb27Signalmast": {
       "quelle": "spiel/eigene/signalmast.png",
-      "quelle_fein": "spiel/eigene/signalmast_fein.png",
-      "fein": 2,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

@@ -10026,3 +10026,20 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   Erinnerungskarten. Figuren, die ein Gespräch mit `#stelle`/`#gehe` versetzt, behalten Feld und
   Haltung über einen Neuaufbau der Karte (Partie), bis der Held die Karte verlässt; nur im
   Speicher, nach dem Neuladen gilt die Szene (oberwelt/figurlagen.ts, figurlagenschicht.ts).
+
+## Gleise, Durchlass, Ticketschalter, Ankunft vor der Tür (10.12.2026, Sammlung Nr. 29, 30, 32)
+
+- **Gleissperre (Befund S4 und Hauptchat):** Die waagrechten Gleise (16 × 32) sperren ab der
+  oberen Schiene (feine Maske ab Zeile 4); vorher nur die untere Kachel, man lief auf die obere
+  Schiene. Ausnahme: Vor dem Museum in Ironwood ist der Bahnsteig nur eine Kachel tief; Bank,
+  Koffer und Wartende erreicht man nur über die Schwellenenden. Dort sperren die Gleise ab 12 px,
+  bis der Bahnsteig breiter wird (Kartenbefund an S3).
+- **Durchlass am Bahndamm (Nr. 29):** wc5Durchlass hat jetzt Kollision über der oberen Hälfte der
+  Öffnung; Held und Juno standen auf dem Tunnel. Er ist kein Weg (dahinter ist der Damm gesperrt).
+- **Ticketschalter Riverton (Nr. 32):** Die feine Maske hatte 16 statt 18 Zeilen; die untersten
+  8 px des Schalters waren begehbar.
+- **Ankunft vor der Tür (Nr. 30):** Neuer Dauertest ankunftvortuer.test.ts mit der Ankunftslogik
+  der App: An einer Tür in einer Fassade liegt die Ankunft direkt davor (1 bis 2 Felder darunter,
+  in den Spalten der Tür), außer wenn unter der Tür alles gesperrt ist. Fünf Türen hatten die
+  Ankunft daneben und bekommen eine feste `ankunft`: Bibliothek Cedar Creek (Treppe 23,17),
+  Schuppen Riverton, Hafenmeisterei Silicon Bay, Wartesaal am Canyonpfad, Café Capital Arena.

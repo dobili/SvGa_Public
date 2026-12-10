@@ -467,7 +467,9 @@
       },
       "breite": 16,
       "hoehe": 32,
-      "kollision": true
+      "kollision": true,
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "rvHeuhaufen": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Hay_Fresh_Pile_16x16.png",
@@ -2254,7 +2256,9 @@
       "art": "gleis",
       "ebene": "boden",
       "zustand": "gebraucht",
-      "stil": "industrie"
+      "stil": "industrie",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "rv5LaterneBogen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_1.png",
@@ -3982,6 +3986,7 @@
       "blick": "unten",
       "zustand": "alt",
       "stil": "klassisch",
+      "maske_fein_von_hand": "Maske über die ganze Bildhöhe (72 px, aufgefüllt auf 20 Zeilen zu 4 px); vorher 16 Zeilen, die untersten 8 px des Schalters waren begehbar und die Heldin stand mit den Füßen im Bild (Befund des Autors 9.12.2026, Sammlung Nr. 32)",
       "hinweis": "Fahrkartenschalter mit drei Rundbogenfenstern, Sprechgitter aus Messing, Ablage und leerer Tafel statt einer Vitrine mit Lampen (Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G6, werkzeuge/gemini_gegenstaende_0112.py)",
       "maske_fein": [
         "........................",
@@ -3999,7 +4004,11 @@
         "########################",
         "########################",
         "########################",
-        "########################"
+        "########################",
+        "########################",
+        "########################",
+        "........................",
+        "........................"
       ],
       "sortierlinie": 64
     },

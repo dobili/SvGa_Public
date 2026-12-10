@@ -1546,7 +1546,8 @@
     },
     {
       "name": "schuppenTuer",
-      "feld": [16, 53]
+      "feld": [16, 53],
+      "eigenschaften": { "ankunft": "16,54", "blick": "unten" }
     },
     {
       "name": "pavillonEingang",

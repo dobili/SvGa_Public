@@ -29,7 +29,6 @@
       "stichwort": "meistens was verloren",
       "grund": "„Nur geht mir vorher meistens was verloren“: Damenverlust in 0,5 der Partien"
     },
-
     {
       "gegner": "herausforderer.ronja",
       "merkmal": "dameVerloren",
@@ -233,6 +232,27 @@
       "mindestens": 0.4,
       "stichwort": "Taktik, Taktik, Taktik",
       "grund": "„Taktik, Taktik, Taktik. Sobald ich eine Kombination sehe, schlage ich zu“"
+    },
+    {
+      "gegner": "riverton.bullyZane",
+      "merkmal": "linie",
+      "mindestens": 0.7,
+      "stichwort": "Fallen",
+      "grund": "„Ich hab Fallen …“: feste Fallenlinien in gegner.json (Wayward Queen, Halloween; als Schwarz Stafford, Englund), abweichung 0; Messung 10.12.2026: 0,00, der Bot spielt die festen Linien noch nicht (an den App-Chat gemeldet)"
+    },
+    {
+      "gegner": "siliconBay.bullyRae",
+      "merkmal": "linie",
+      "mindestens": 0.7,
+      "stichwort": "Bauern ins Gesicht",
+      "grund": "„Ich renn dir die Bauern ins Gesicht. Gleich am Anfang.“: feste Linien mit frühem f-Bauern (Königsgambit, Bird; als Schwarz Holländisch); Messung 10.12.2026: 0,00, als Weiß 1.d4 oder 1.e3 statt 1.f4 (an den App-Chat gemeldet)"
+    },
+    {
+      "gegner": "capitalArena.bullyKip",
+      "merkmal": "abtausch",
+      "mindestens": 0.8,
+      "stichwort": "tausch alles ab",
+      "grund": "„Ich tausch alles ab“ ist Prahlerei: Stil vereinfacher, gemessen 1,1 Abtausche je Partie (10 Partien, Leser 800, 10.12.2026)"
     }
   ]
 }

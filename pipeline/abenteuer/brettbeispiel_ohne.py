@@ -148,6 +148,7 @@ OHNE: dict[tuple[str, str], str] = {
         "Spielvariante Nebelschach: Die Partie mit Nebel folgt gleich; "
         "ein Brett ohne Nebel zeigte die Regel nicht"
     ),
+    ("bullies.ink", "rae_ansprechen"): NEBENBEI + " (Rae spottet über die Rochade, keine Erklärung)",
     ("pinewood-camp-aussen.ink", "tandem_danach"): NEBENBEI + " (Patt auf einem der Tandembretter)",
     ("weg-summit-crossroads.ink", "bell_regel_erstmals"): VARIANTE
     + " (Atomschach; Zählen zeigt Ambrose in der Wüste)",

@@ -13,18 +13,15 @@ import type { Gegnerdaten } from "../daten/laden";
 const PARTIE = ["beginn", "schlaegtFigur", "verliertFigur", "schach", "gibtSchach", "rochade"];
 const WEITERE = ["umwandlung", "vorne", "hinten", "zeitnot", "sieg", "remis", "niederlage"];
 const RAETSEL = ["richtig", "falsch", "serie", "letzte"];
-/**
- * Temperamente, deren Texte noch fehlen (Bullies, 10.12.2026: Texte schreibt S1 nach
- * docs/spiel/auftraege/bullies_auftraege_10-12.md). Wer die Texte einträgt, löscht den Eintrag.
- */
-const NOCH_OHNE_TEXTE: ReadonlySet<string> = new Set(["grossspurig"]);
-const MIT_TEXTEN = TEMPERAMENTE.filter((t) => !NOCH_OHNE_TEXTE.has(t));
+/** Ereignisse nur der Bullies (Temperament „grossspurig“, Auftrag 10.12.2026). */
+const BULLY = ["falle", "flaggt", "zeitsieg", "premove"];
 const SPRUECHE = ["grossesMaul", "gruebelfalle", "kuehlerKopf", "schmeichelei", "ablenkung"];
 
 describe("Texte des Tischgesprächs", () => {
   it("hat je Temperament und Ereignis drei bis fünf Zeilen", () => {
-    for (const t of MIT_TEXTEN) {
-      for (const e of [...PARTIE, ...WEITERE, ...RAETSEL]) {
+    for (const t of TEMPERAMENTE) {
+      const bully = t === "grossspurig" ? BULLY : [];
+      for (const e of [...PARTIE, ...WEITERE, ...RAETSEL, ...bully]) {
         const n = varianten(`tisch.${t}.${e}`).length;
         expect(n, `tisch.${t}.${e}`).toBeGreaterThanOrEqual(3);
         expect(n, `tisch.${t}.${e}`).toBeLessThanOrEqual(5);
@@ -61,7 +58,7 @@ describe("Karten sprechen", () => {
   });
 
   it("Konter und Abwehr je Temperament", () => {
-    for (const t of MIT_TEXTEN) {
+    for (const t of TEMPERAMENTE) {
       expect(varianten(`spruch.konter.${t}`).length).toBeGreaterThanOrEqual(5);
       expect(varianten(`spruch.immun.${t}`).length).toBeGreaterThanOrEqual(3);
     }

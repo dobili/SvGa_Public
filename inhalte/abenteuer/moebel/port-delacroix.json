@@ -4495,6 +4495,8 @@
     },
     "pd01KreolhausRosa": {
       "quelle": "spiel/eigene/flut/pd01KreolhausRosa.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausRosa.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4660,6 +4662,8 @@
     },
     "pd01KreolladenMinze": {
       "quelle": "spiel/eigene/flut/pd01KreolladenMinze.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolladenMinze.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 144,
       "kollision": true,

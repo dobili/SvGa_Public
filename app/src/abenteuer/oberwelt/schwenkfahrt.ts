@@ -12,9 +12,25 @@ let faehrt = false;
 let springe: (() => void) | null = null;
 const zuhoerer = new Set<() => void>();
 
+/**
+ * Länger wartet keine Zeile auf ihre Fahrt (ms). Warum: Endet eine Fahrt nie (die Szene wurde mitten
+ * im Schwenk neu aufgebaut, Spieltest Akt 4, 10.12.2026: leerer Textkasten nach dem Kartenwechsel),
+ * stünde nur „Weiter“ im Fenster. Ein Schwenk dauert sonst höchstens gut eine Sekunde (schwenk.ts).
+ */
+export const FAHRT_HOECHSTENS_MS = 4000;
+let frist: ReturnType<typeof setTimeout> | null = null;
+
 /** Setzt, ob eine Fahrt läuft, und wie man sie ans Ziel springen lässt. */
 export function setzeFahrt(laeuft: boolean, sprung: (() => void) | null = null): void {
   springe = laeuft ? sprung : null;
+  if (frist !== null) clearTimeout(frist);
+  frist = null;
+  // Nach der Höchstzeit springt die Fahrt ans Ziel, und die Zeile erscheint auf jeden Fall.
+  if (laeuft)
+    frist = setTimeout(() => {
+      springe?.();
+      setzeFahrt(false);
+    }, FAHRT_HOECHSTENS_MS);
   if (faehrt === laeuft) return;
   faehrt = laeuft;
   for (const z of zuhoerer) z();

@@ -538,6 +538,28 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   font-style: italic;
 }
 
+/* Zeichen am Brett (Wunsch des Autors, 10.12.2026): je Karte die Zeichen, die gerade stehen, mit
+   Stichwort; Schrift in der Farbe der Leiste, damit es im hellen und dunklen Bild lesbar bleibt. */
+.abenteuer-brettzeichen {
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: calc(var(--raster) / 2);
+  font-size: var(--groesse-fein);
+}
+
+.abenteuer-brettzeichen-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--raster) / 2) var(--raster);
+}
+
+.abenteuer-brettzeichen .abenteuer-kartenlehre-kennungen {
+  color: inherit;
+  font-size: inherit;
+}
+
 .abenteuer-deck {
   display: flex;
   flex-wrap: wrap;

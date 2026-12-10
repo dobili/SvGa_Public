@@ -7,8 +7,8 @@ Tests prüfen die Regeln an kleinen Rastern.
 
 from pipeline.abenteuer.felskante import GEPRUEFT, alle_befunde, befunde, streifen, unterbrochen
 
-# Stand 10.12.2026 nachts: 20 offen (Canyonrand, Canyonpfad, Diner, Steinbruch, Ironwood …). Nur senken.
-OBERGRENZE = 20
+# Stand 10.12.2026 nachts: 16 offen (Diner behoben; Canyonrand, Canyonpfad, Steinbruch, Ironwood …). Nur senken.
+OBERGRENZE = 16
 
 
 def test_offene_befunde_werden_nicht_mehr():

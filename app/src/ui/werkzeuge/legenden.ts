@@ -76,6 +76,9 @@ export const LEGENDEN: Readonly<Record<string, readonly Legendeneintrag[]>> = {
   "k4-warnsignale": [
     e("kennung", "rot", "wenigertext.werkzeug.wort.beiEigen"),
     e("kennung", "gold", "wenigertext.werkzeug.wort.beiGegner"),
+    // W2-Linien in der Farbe der Seite, W5-Schläge gold (Befund des Autors 10.12.2026).
+    e("pfeil", "rot", "wenigertext.werkzeug.wort.gefaehrlicheLinie"),
+    e("pfeil", "gold", "wenigertext.werkzeug.wort.linieGeschenk"),
   ],
   "k5-vorher": [
     e("pfeil", "gold", "wenigertext.werkzeug.wort.bauernzug"),
@@ -101,8 +104,10 @@ export const LEGENDEN: Readonly<Record<string, readonly Legendeneintrag[]>> = {
     e("feld", "gold", "wenigertext.werkzeug.wort.gutesFeld"),
   ],
   "k6-wo": [
-    e("feld", "gold", "wenigertext.werkzeug.wort.eigen"),
-    e("feld", "rot", "wenigertext.werkzeug.wort.gegner"),
+    e("pfeil", "gold", "wenigertext.werkzeug.wort.sturmHebel"),
+    e("pfeil", "rot", "wenigertext.werkzeug.wort.sturmGegner"),
+    // Analyse k6-wo: gold die fixierten Schwächen, grau die Ziele im Bauernschild (kein Rot).
+    e("feld", "gold", "wenigertext.werkzeug.wort.fixierteSchwaeche"),
     e("feld", "grau", "wenigertext.werkzeug.wort.ziel"),
   ],
   "k6-gegner": [
@@ -123,10 +128,14 @@ export const LEGENDEN: Readonly<Record<string, readonly Legendeneintrag[]>> = {
     e("kennung", "rot", "wenigertext.werkzeug.wort.beiEigen"),
     e("kennung", "gold", "wenigertext.werkzeug.wort.beiGegner"),
     e("kennung", "grau", "wenigertext.werkzeug.wort.gabelfeld"),
+    e("pfeil", "rot", "wenigertext.werkzeug.wort.gefaehrlicheLinie"),
+    e("pfeil", "gold", "wenigertext.werkzeug.wort.linieGeschenk"),
   ],
   "k7-erzwingend": [
     e("pfeil", "gold", "wenigertext.werkzeug.wort.kandidaten"),
+    e("kennung", "gold", "wenigertext.werkzeug.wort.kandidatenfolge"),
     e("pfeil", "grau", "wenigertext.werkzeug.wort.ohneGewinn"),
+    e("kennung", "grau", "wenigertext.werkzeug.wort.ohneGewinn"),
   ],
   "k7-motiv": [
     e("pfeil", "gold", "wenigertext.werkzeug.wort.schluesselzug"),
@@ -156,6 +165,7 @@ export const LEGENDEN: Readonly<Record<string, readonly Legendeneintrag[]>> = {
     e("feld", "grau", "wenigertext.werkzeug.wort.kasten"),
     e("pfeil", "gold", "wenigertext.werkzeug.wort.matt"),
     e("pfeil", "rot", "wenigertext.werkzeug.wort.patt"),
+    e("pfeil", "grau", "wenigertext.werkzeug.wort.sperrzug"),
   ],
   "k9-turmbegriffe": [
     e("pfeil", "grau", "wenigertext.werkzeug.wort.sperrlinie"),

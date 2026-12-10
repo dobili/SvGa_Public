@@ -26,6 +26,12 @@ import { ladeBrettbeispiele } from "../dialog/brettbeispieldaten";
 import { brettbild, type Brettbild, type Brettmarke } from "../dialog/brettmarke";
 import { liesPaketJson } from "../paket/paketlader";
 import { tSpiel } from "../texte/texte";
+import {
+  KEINE_ERKLAERUNG,
+  zeichenerklaerung,
+  type Zeichenerklaerung,
+  type Zeichenquelle,
+} from "./zeichenerklaerung";
 
 const DATEI = "daten/kartenlehre.json";
 let geladen: Promise<KartenlehreDesSchachAbenteuers | null> | null = null;
@@ -42,6 +48,10 @@ export interface Lehrseite {
   readonly brett: Brettbild | null;
   /** Marke des Brettbeispiels (für „Im Buch nachlesen“); null ohne Brett. */
   readonly marke: Brettmarke | null;
+  /** Erklärung jedes Zeichens und jeder Kennung am Brett (Befund des Autors, 10.12.2026). */
+  readonly zeichen: Zeichenerklaerung;
+  /** Woher die Stichwörter kommen (Werkzeug oder Lehre); null ohne Brett. Für den Dauertest. */
+  readonly zeichenquelle: Zeichenquelle | null;
 }
 
 /** Die Lehren aus dem Paket, einmal geladen; null, wenn sie fehlen (Warnung in der Konsole). */
@@ -66,7 +76,12 @@ function amZug(fen: string): "white" | "black" {
 export function werkzeugAufBrett(
   lehre: Pick<Lehre, "werkzeug" | "feld">,
   fen: string,
-): { markierungen: readonly Markierung[]; fazit: string; legende: string | null } | null {
+): {
+  markierungen: readonly Markierung[];
+  fazit: string;
+  legende: string | null;
+  farben: { eigen: string; gegner: string };
+} | null {
   const gelesen = stellungAusFen(fen);
   if (!lehre.werkzeug || !gelesen.ok) return null;
   const seite = amZug(fen);
@@ -82,6 +97,7 @@ export function werkzeugAufBrett(
     markierungen: ergebnis.markierungen,
     fazit: ergebnis.fazit,
     legende: schluessel ? t(schluessel, farben) : null,
+    farben,
   };
 }
 
@@ -106,18 +122,39 @@ export function lehrseiten(lehre: Lehre, beispiele: readonly Beispiel[]): Lehrse
     const seitenwerkzeug =
       typeof seite.werkzeug === "string" ? { ...lehre, werkzeug: seite.werkzeug } : lehre;
     const werkzeug = bild && seite.werkzeug ? werkzeugAufBrett(seitenwerkzeug, bild.fen) : null;
-    const brett =
-      bild && werkzeug && werkzeug.markierungen.length > 0
-        ? { ...bild, markierungen: werkzeug.markierungen }
-        : bild;
+    // Eine Werkzeugseite zeigt nur, was das Werkzeug setzt, auch wenn das nichts ist: Die
+    // Markierungen des Brettbeispiels passten nicht zur Legende des Werkzeugs (Endspielkompass,
+    // goldenes Feld unter „Goldene Pfeile: der Weg des Königs“, Befund 10.12.2026).
+    const brett = bild && werkzeug ? { ...bild, markierungen: werkzeug.markierungen } : bild;
+    const zeichenquelle = quelleDerSeite(bild !== null, seitenwerkzeug, werkzeug?.farben, lehre);
     return {
       text: seitentext(seite, seite.apptext ? (werkzeug?.legende ?? null) : null),
       vorsatz: seite.apptext ? tSpiel("kartenlehre.legende") : null,
       befund: seite.fazit && werkzeug?.fazit ? werkzeug.fazit : null,
       brett,
       marke: beispiel ? { kennung: beispiel.kennung, bild: bildnummer } : null,
+      zeichen:
+        brett && zeichenquelle
+          ? zeichenerklaerung(brett.markierungen, zeichenquelle)
+          : KEINE_ERKLAERUNG,
+      zeichenquelle,
     };
   });
+}
+
+/**
+ * Woher die Stichwörter einer Seite kommen: vom Werkzeug, wenn es gewirkt hat, sonst aus der
+ * Lehre (Brettbeispiel); null ohne Brett.
+ */
+function quelleDerSeite(
+  mitBrett: boolean,
+  seitenwerkzeug: Pick<Lehre, "werkzeug">,
+  farben: { eigen: string; gegner: string } | undefined,
+  lehre: Lehre,
+): Zeichenquelle | null {
+  if (!mitBrett) return null;
+  if (farben && seitenwerkzeug.werkzeug) return { werkzeug: seitenwerkzeug.werkzeug, farben };
+  return { zeichen: lehre.zeichen };
 }
 
 /** Geladene Lehre und Beispiele. */

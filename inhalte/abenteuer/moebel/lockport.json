@@ -412,8 +412,6 @@
     },
     "ld5Rettungsring": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Life_Buoy_1.png",
-      "quelle_fein": "spiel/eigene/fein/ME_Singles_Camping_16x16_Life_Buoy_1_fein.png",
-      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

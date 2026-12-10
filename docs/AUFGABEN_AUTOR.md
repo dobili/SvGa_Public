@@ -1426,3 +1426,10 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       im Kaffeehaus. Allgemein gilt: Liegt das Ziel eines Schritts auf einer Karte, die man nicht zu
       Fuß erreicht, zeigt der Pfeil auf den Einstieg der Quest.
       **Antwort:** „N3447 ok“ oder „N3447: Notiz“.
+- [ ] N3448. **Ortsvorstellung nur einmal (Schach-Abenteuer):** Geh zu Fuß nach Riverton (oder
+      Silicon Bay, Port Delacroix, Summit City, Crossroads …), dann wieder hinaus und noch einmal
+      hinein. Beim ersten Ankommen kommt die Vorstellung mit Kameraschwenks wie bisher. Beim zweiten
+      Mal kommt nichts mehr: kein Satz, kein Schwenk. Gibt es etwas Neues (die Karte sieht anders
+      aus, oder die Geschichte geht dort weiter), läuft der Dialog wieder. Spielstände von vorher
+      zeigen jede Vorstellung noch einmal, danach nicht mehr.
+      **Antwort:** „N3448 ok“ oder „N3448: Notiz“.

@@ -12,8 +12,11 @@
  * man, was der Ankunftstext beschreibt, und die Kamera kann dorthin schwenken (schwenk.ts).
  * Abhängigkeiten: regeln/bedingung.ts (Sprache der Bedingungen), daten/laden.ts (Ortdaten).
  */
+import type { RefObject } from "react";
 import type { Ortdaten } from "../daten/laden";
 import { erfuellt } from "../regeln/bedingung";
+import { mitVorstellung, vorgestellt, vorstellungsschluessel } from "../regeln/vorstellungen";
+import type { Abenteuerstand } from "../schnittstelle/spielstand";
 
 /**
  * Der Dialog („datei.knoten“), der beim Betreten dieser Karte von selbst läuft, oder null.
@@ -62,4 +65,27 @@ export function dialogBeimBetreten(
   const vorgemerkt = ankunft;
   ankunft = null;
   return vorgemerkt ?? eingangsdialog(ort, karte, variablen);
+}
+
+/**
+ * Beim Betreten einer Karte: merkt sie (in ihrer Fassung) im Spielstand als betreten und öffnet
+ * den Dialog beim Betreten, mit der Angabe, ob die Karte vorher schon betreten war. Dann läuft eine
+ * reine Vorstellung nicht noch einmal (Wunsch des Autors, 10.12.2026; useDialogende.ts fragt
+ * dialog/vorstellung.ts).
+ * Eingaben: die geladene Welt, Ref auf den Stand und Schreiben (Oberweltkern), Öffnen des Dialogs.
+ */
+export function betrittKarte(
+  w: { readonly ort: Ortdaten; readonly kennung: string; readonly zustand: string | null },
+  k: {
+    readonly standRef: RefObject<Abenteuerstand | null>;
+    readonly schreibe: (neu: Abenteuerstand) => void;
+  },
+  oeffne: (verweis: string, amUebergang: boolean, schonBetreten: boolean) => void,
+): void {
+  const stand = k.standRef.current;
+  const schluessel = vorstellungsschluessel(w.kennung, w.zustand);
+  const schonBetreten = stand !== null && vorgestellt(stand, schluessel);
+  if (stand && !schonBetreten) k.schreibe(mitVorstellung(stand, schluessel));
+  const dialog = dialogBeimBetreten(w.ort, w.kennung, stand?.dialogvariablen ?? {});
+  if (dialog) oeffne(dialog, false, schonBetreten);
 }

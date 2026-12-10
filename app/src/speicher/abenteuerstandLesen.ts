@@ -252,6 +252,7 @@ function aufgabenAus(
   | "aufgabenzwischenstand"
   | "aufgabenGesehen"
   | "farbbilanz"
+  | "vorstellungen"
 > {
   return {
     laufendeAufgaben: istObjekt(roh.laufendeAufgaben)
@@ -270,7 +271,15 @@ function aufgabenAus(
     ...(typeof roh.farbbilanz === "number" && Number.isInteger(roh.farbbilanz)
       ? { farbbilanz: roh.farbbilanz }
       : {}),
+    // Betretene Karten (regeln/vorstellungen.ts); leer oder unlesbar: kein Feld.
+    ...vorstellungenAus(roh.vorstellungen),
   };
+}
+
+/** Betretene Karten (regeln/vorstellungen.ts): nur Texte; leer oder unlesbar: kein Feld. */
+function vorstellungenAus(roh: unknown): Pick<Abenteuerstand, "vorstellungen"> {
+  const texte = liste<unknown>(roh).filter((x): x is string => typeof x === "string");
+  return texte.length > 0 ? { vorstellungen: texte } : {};
 }
 
 /** Gedächtnis der Aufgaben (regeln/aufgabengedaechtnis.ts): nur Einträge mit Zahl; leer: keins. */

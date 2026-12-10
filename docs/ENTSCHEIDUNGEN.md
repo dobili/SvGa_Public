@@ -10034,3 +10034,10 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   Zielsuche versucht erst das Schrittziel, dann den Einstieg der Quest (Startauslöser oder Figur
   des Startknotens, zielsuche.ts verfolgteZiele). Dauertest zielsuche.alle.test.ts: Jeder Schritt
   jeder Quest und jeder Umweg ergibt ein Ziel auf einer erreichbaren Karte mit dem Objekt darauf.
+- Ortsvorstellung nur einmal (Wunsch des Autors 10.12.2026): Der Spielstand merkt jede betretene
+  Karte je Fassung (`vorstellungen`, regeln/vorstellungen.ts). Ein Dialog beim Betreten (Ankunft zu
+  Fuß, Eingang) läuft auf einer schon betretenen Karte nicht, wenn ein Probelauf zeigt, dass er nur
+  vorstellt: nur Zeilen mit Anzeige-Tags (Sprecher, Schwenk, Klang …), keine Wahl, keine Wirkung,
+  keine Variable, kein Knoten, auf den eine Quest gerade wartet (dialog/vorstellung.ts). Ursache war,
+  dass die Ankünfte zu Fuß bei jedem Wechsel laufen und ihr Kurzzweig in Ink noch schwenkte.
+  Dauertest vorstellungen.alle.test.ts; Ausnahme mit Grund: Glasbrücke (stellt den Helden).

@@ -16,7 +16,9 @@ südlich des Gleises geschaut:
   sehen, das Gleis wirkt erhöht.
 - ``einschnitt``: Fels bis zum Kartenrand oder dicker als ``KANTE_HOECHSTENS``: Das Gleis liegt im
   Einschnitt, ebenerdig.
-Befund ``sprung``: zwei benachbarte Spalten ``offen`` und ``kante``. Nur Außenkarten mit Felsen
+- ``tunnel``: ein Tunnelportal (Name mit „Tunnelportal“) deckt die Spalte; das Gleis verschwindet im Berg.
+Befund ``sprung``: zwei benachbarte Spalten ``offen`` und ``kante``, nicht in der Randspalte der Karte
+(dort steht oft eine Reihe Fels, die nur den Kartenrand schließt). Nur Außenkarten mit Felsen
 (``kante: "klippe"``): Sonst ist „#“ eine Mauer oder ein Rand (Ironwood, Riverton). Ausnahmen in
 ``GEPRUEFT`` (Schlüssel „szene:x,y“) mit Grund.
 
@@ -73,10 +75,25 @@ def bruecken_spalten(szene: dict, katalog: dict[str, dict]) -> set[int]:
     return spalten
 
 
-def art_der_spalte(zeilen: list[str], x: int, y: int, bruecken: set[int]) -> str:
-    """„bruecke“, „offen“, „kante“ oder „einschnitt“ für das Gleisfeld (x, y), siehe Dateikopf."""
+def tunnel_spalten(szene: dict, katalog: dict[str, dict]) -> set[int]:
+    """Spalten, die ein Tunnelportal deckt (Wüstenstrecke 11.12.2026: Felsbogen 85 bis 89)."""
+    spalten: set[int] = set()
+    for eintrag in szene.get("objekte", []):
+        name = eintrag.get("moebel", "")
+        if "Tunnelportal" in name and "feld" in eintrag:
+            breite = katalog.get(name, {}).get("breite", K) * eintrag.get("massstab", 1)
+            spalten |= set(range(eintrag["feld"][0], eintrag["feld"][0] + int(breite // K)))
+    return spalten
+
+
+def art_der_spalte(
+    zeilen: list[str], x: int, y: int, bruecken: set[int], tunnel: frozenset[int] = frozenset()
+) -> str:
+    """„bruecke“, „tunnel“, „offen“, „kante“ oder „einschnitt“ für das Gleisfeld (x, y), siehe Dateikopf."""
     if x in bruecken:
         return "bruecke"
+    if x in tunnel:
+        return "tunnel"
     sued = y + GLEIS_REIHEN
     dicke = 0
     while sued + dicke < len(zeilen) and zeilen[sued + dicke][x] == WAND:
@@ -98,12 +115,14 @@ def pruefe_szene(name: str, szene: dict, katalog: dict[str, dict]) -> list[Befun
     felder = gleisfelder(szene)
     if not zeilen or not felder or szene.get("kante") != "klippe":
         return []
-    bruecken = bruecken_spalten(szene, katalog)
+    bruecken, tunnel = bruecken_spalten(szene, katalog), frozenset(tunnel_spalten(szene, katalog))
+    rand = {0, len(zeilen[0]) - 1}
     befunde = []
     for x, y in sorted(felder):
-        if (x - 1, y) not in felder or y + GLEIS_REIHEN >= len(zeilen):
+        if (x - 1, y) not in felder or y + GLEIS_REIHEN >= len(zeilen) or {x - 1, x} & rand:
             continue
-        links, rechts = art_der_spalte(zeilen, x - 1, y, bruecken), art_der_spalte(zeilen, x, y, bruecken)
+        links = art_der_spalte(zeilen, x - 1, y, bruecken, tunnel)
+        rechts = art_der_spalte(zeilen, x, y, bruecken, tunnel)
         if {links, rechts} == {"offen", "kante"}:
             befunde.append(Befund(name, (x, y), links, rechts))
     return befunde

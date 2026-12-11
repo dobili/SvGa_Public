@@ -114,10 +114,6 @@
     },
     {
       "moebel": "ds8Containerhaus",
-      "feld": [54, 7]
-    },
-    {
-      "moebel": "ds8Containerhaus",
       "feld": [24, 24]
     },
     {
@@ -180,14 +176,6 @@
         ".#####......................#########...",
         "........................................"
       ]
-    },
-    {
-      "moebel": "by9HuetteKrebs",
-      "feld": [54, 13]
-    },
-    {
-      "moebel": "cc8PrellbockQuer",
-      "feld": [56, 27]
     },
     {
       "moebel": "cc4Gleis",
@@ -455,53 +443,121 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
+      "moebel": "wc15GleisbogenLinksUnten",
       "feld": [53, 3],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [54, 3],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 8],
+      "versatz": [1, 0],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [55, 3],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 9],
+      "versatz": [1, 0],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [56, 3],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 10],
+      "versatz": [1, 0],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [57, 3],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 11],
+      "versatz": [1, 0],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [58, 3],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 12],
+      "versatz": [1, 0],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [59, 3],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 13],
+      "versatz": [1, 0],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [57, 28],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 14],
+      "versatz": [1, 0],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [58, 28],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 15],
+      "versatz": [1, 0],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [59, 28],
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 16],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 17],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 18],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 19],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 20],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 21],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 22],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 23],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 24],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc14GleisSenkrecht",
+      "feld": [56, 25],
+      "versatz": [1, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc15GleisbogenKleinObenRechts",
+      "feld": [56, 26],
       "bauteil_ok": true
     },
     {
@@ -654,7 +710,7 @@
     },
     {
       "moebel": "dd6Saguaro",
-      "feld": [57, 23]
+      "feld": [58, 20]
     },
     {
       "moebel": "ds13Ortsschild",
@@ -672,8 +728,15 @@
       "feld": [14, 29],
       "moebel": "ws5AutoGrau"
     },
-    { "moebel": "sd6Liegestuhl", "feld": [9, 30] },
-    { "moebel": "sb8Beistelltisch", "feld": [11, 30], "id": "motelTisch" },
+    {
+      "moebel": "sd6Liegestuhl",
+      "feld": [9, 30]
+    },
+    {
+      "moebel": "sb8Beistelltisch",
+      "feld": [11, 30],
+      "id": "motelTisch"
+    },
     {
       "feld": [26, 29],
       "moebel": "ws5AutoBlau"
@@ -854,8 +917,14 @@
     }
   ],
   "figuren": [
-    { "name": "botMelek", "feld": [40, 21] },
-    { "name": "botFrauSommer", "feld": [41, 31] },
+    {
+      "name": "botMelek",
+      "feld": [40, 21]
+    },
+    {
+      "name": "botFrauSommer",
+      "feld": [41, 31]
+    },
     {
       "name": "buck",
       "feld": [34, 17]

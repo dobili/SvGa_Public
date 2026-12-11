@@ -7,6 +7,9 @@
  * Namen, die Karte oder der Ort mit ihrem Namen oder das Ding mit einem Wort seiner Kennung
  * („bahnhof“, „antiquariatTuer“ → „Antiquariat“). Tagebuchmeldungen zählen nicht, nur gesagte
  * Zeilen und angesehene Gegenstände. Sonst sieht er sich um wie ohne Ziel.
+ * Beginnt der Lauf mit einem Aktstand, folgt er dem Pfeil, bis die Hauptquest einmal weiterkommt:
+ * Ein Spieler kennt dann das Ende des vorigen Akts, der Stand der Simulation hat keine gelesenen
+ * Zeilen (Akt-2-Lauf 11.12.2026: ohne das sah er sich 30 Minuten nur um).
  * Kommt die Hauptquest so lange nicht weiter (VERLOREN_AB Schritte), meldet er „verloren“ mit
  * Questschritt und den letzten Zeilen und gibt für diesen Schritt den Pfeil frei, damit der Lauf
  * weitergeht.
@@ -19,7 +22,7 @@ import { hauptsignatur, Planer, type Ziel } from "./planer";
 import { findeKarte, type Spieldaten } from "./welt";
 
 /** So viele Planerschritte ohne Fortschritt der Hauptquest gelten als „verloren“. */
-export const VERLOREN_AB = 120;
+export const VERLOREN_AB = 60;
 /** Kürzere Wörter einer Kennung zählen nicht (zu viele Zufallstreffer: „tor“, „weg“). */
 const WORT_MINDESTENS = 4;
 /** So viele Zeilen stehen in der Meldung „verloren“. */
@@ -79,6 +82,8 @@ export class Pfeillosplaner extends Planer {
     nurHauptquest: boolean,
     private readonly zeilen: () => readonly string[],
     private readonly verloren: (text: string) => void,
+    /** Lauf beginnt mit einem Aktstand: Pfeil bis zum ersten Fortschritt der Hauptquest. */
+    private startfrei = false,
   ) {
     super(spieldaten, nurHauptquest);
   }
@@ -86,8 +91,10 @@ export class Pfeillosplaner extends Planer {
   /** Zählt Schritte ohne Fortschritt der Hauptquest, dann wie Planer.naechstes. */
   override naechstes(stand: Abenteuerstand): Ziel | null {
     const sig = hauptsignatur(this.spieldaten, stand);
-    if (sig !== this.stand) [this.stand, this.ohneFortschritt] = [sig, 0];
-    else this.ohneFortschritt += 1;
+    if (sig !== this.stand) {
+      if (this.stand) this.startfrei = false; // erster Fortschritt nach dem Aktstand
+      [this.stand, this.ohneFortschritt] = [sig, 0];
+    } else this.ohneFortschritt += 1;
     if (this.ohneFortschritt === VERLOREN_AB && !this.freigegeben.has(sig)) {
       this.verloren(this.verlorenText(stand));
       this.freigegeben.add(sig);
@@ -98,7 +105,7 @@ export class Pfeillosplaner extends Planer {
   /** Hinweise wie der Planer, Pfeilziele der Hauptquest nur genannt oder freigegeben. */
   protected override hinweise(stand: Abenteuerstand, art: "haupt" | "rest" | "stur"): Ziel[] {
     const alle = super.hinweise(stand, art);
-    if (this.freigegeben.has(hauptsignatur(this.spieldaten, stand))) return alle;
+    if (this.startfrei || this.freigegeben.has(hauptsignatur(this.spieldaten, stand))) return alle;
     const gesagt = this.zeilen().filter((z) => !z.startsWith("["));
     return alle.filter(
       (z) => !vomPfeil(z.grund) || genanntIn(gesagt, zielworte(this.spieldaten, z)),

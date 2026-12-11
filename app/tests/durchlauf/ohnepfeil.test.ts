@@ -90,4 +90,25 @@ describe("Pfeillosplaner", () => {
     expect(meldungen[0]).toContain("desertSprings.versoehnung Schritt 6");
     expect(hauptziele(planer, stand).some((z) => z.name === "bahnhof")).toBe(true);
   });
+
+  it("nach einem Aktstand folgt er dem Pfeil bis zum ersten Fortschritt", () => {
+    const planer = new Pfeillosplaner(
+      daten,
+      false,
+      () => [],
+      () => undefined,
+      true,
+    );
+    const stand = standAmBahnhofsschritt();
+    planer.naechstes(stand);
+    expect(hauptziele(planer, stand).some((z) => z.name === "bahnhof")).toBe(true);
+    const weiter = {
+      ...stand,
+      quests: stand.quests.map((q) =>
+        q.kennung === "desertSprings.versoehnung" ? { ...q, schritt: 5 } : q,
+      ),
+    };
+    planer.naechstes(weiter);
+    expect(hauptziele(planer, weiter).some((z) => z.name === "motel")).toBe(false);
+  });
 });

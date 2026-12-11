@@ -24,7 +24,8 @@ export function waehlePlaner(
   const nurOrt = process.env.DURCHLAUF_NUR_ORT ?? "";
   if (nurOrt) return new Ortsplaner(daten, nurHaupt, nurOrt);
   if (process.env.DURCHLAUF_OHNE_PFEIL === "1") {
-    return new Pfeillosplaner(daten, nurHaupt, gelesen, verloren);
+    const mitStand = Boolean(process.env.DURCHLAUF_STAND);
+    return new Pfeillosplaner(daten, nurHaupt, gelesen, verloren, mitStand);
   }
   return new Planer(daten, nurHaupt);
 }

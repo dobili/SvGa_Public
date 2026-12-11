@@ -162,6 +162,8 @@ Is he here? Is that his? #sprecher:juno #stimmung:ueberrascht
 Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
+// Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
+Since Crossroads, Juno has written to {rivale} every evening about where you’re going. Last night’s message said: Ghost Town. #sprecher:erzaehler
 A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle
 {rivalin:A girl|A boy} gets off with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).

@@ -248,8 +248,10 @@ Solved. The king goes first, not the pawn. In the margin old Hale has written: O
 Mr. Okoro hasn't taken his eyes off the notebook the whole time. #sprecher:erzaehler
 Take it with you. A legacy belongs to whoever plays on. #sprecher:okoro #stimmung:laechelt
 {rivale} hugs the notebook close. “Thank you.” Nothing more comes, but it's enough. #sprecher:erzaehler
-And there was something else in the crate for you. Under the notebook. #sprecher:okoro #stimmung:laechelt
+// Plausibilität (11.12.2026): Der Nachlass gehört {rivale}; {rv_er} gibt den Rechenschieber selbst weiter, mit Grund.
+There's something else under the notebook. {rivale} takes it out and holds it out to you. #sprecher:erzaehler
 A wooden slide rule, with a notch on the edge where a thumb held it for a hundred years. #sprecher:erzaehler
+You take it. You worked out the study with me, I only watched. #sprecher:victor #stimmung:laechelt
 ~ gibFund("rechenschieber")
 I'm taking the bus back to Silicon Bay. I'll write you another card. #sprecher:victor #stimmung:laechelt
 {rivale} walks out with the notebook. #sprecher:erzaehler #gehe:victor>antiquariatAusgang>nebenbei

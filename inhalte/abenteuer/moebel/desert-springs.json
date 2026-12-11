@@ -797,6 +797,34 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "beschreibung": "Lagertür der Tankstelle mit Schild LAGER und Ölfleck am Griff (flach, werkzeuge/schluss_flach_0812.py, Spieltest Akt 3, 392)"
+    },
+    "dsDotsAuto": {
+      "quelle": "spiel/eigene/dots_auto_links.png",
+      "lauf": "waagrecht",
+      "breite": 64,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "fahrzeug",
+      "blick": "links",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "beschreibung": "Dots Auto: der blaue LimeZu-Kompaktwagen (Car_Left_1) in verblichenem Türkis, damit Dots Wagen am Highway unverwechselbar ist (highway_aufbruch: Dot leiht ihn bis Summit City); fahrende Fassung spiel/fahrzeuge/pkw/dots_auto (werkzeuge/fahrzeuge_dot.py, 11.12.2026)",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "################",
+        "################",
+        "################",
+        "################",
+        ".##############.",
+        "..###.....###..."
+      ],
+      "maske_fein_von_hand": "wie wsrAutoLinks1 (gleiches Bild, nur umgefärbt)",
+      "sortierlinie": 44
     }
   }
 }

@@ -164,6 +164,8 @@ Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
+// Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
+Juno hat {rivale} seit Crossroads jeden Abend geschrieben, wohin ihr fahrt. Gestern Abend stand in der Nachricht: Ghost Town. #sprecher:erzaehler
 Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst nie einer hält. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle
 {rivalin:Ein Mädchen|Ein Junge} steigt aus, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).

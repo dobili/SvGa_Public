@@ -377,7 +377,8 @@ Unter dem Turm ist ein Feld eingebrannt. #sprecher:erzaehler
     Der Messwagen steht verschlossen in der Marsch. #sprecher:erzaehler
     -> END
 }
-Neben dem weißen Messwagen liegt eine Mappe im Gras. Auf dem Deckel: „Hochwasserhilfe: 40 Bildschirmtische, Nutzerdaten Port Delacroix“. #sprecher:erzaehler
+// Plausibilität (11.12.2026): Die Mappe lag ohne Grund im Gras; die Tür des Messwagens klemmt, der Wind hat sie herausgeweht.
+Die Hecktür des weißen Messwagens klemmt halb offen und klappert im Wind. Davor im Gras liegt eine Mappe, herausgeweht. Auf dem Deckel: „Hochwasserhilfe: 40 Bildschirmtische, Nutzerdaten Port Delacroix“. #sprecher:erzaehler
 ~ spurPM3Gefunden = true
 ~ spurenPM = spurenPM + 1
 ~ gibFund("spurPM3")

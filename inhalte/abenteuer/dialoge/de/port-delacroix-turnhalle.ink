@@ -56,6 +56,8 @@ VAR reiheRemyBestanden = false
 VAR reiheLouBestanden = false
 VAR portDelacroixSimultanBestanden = false
 VAR portDelacroixSimultanVersucht = false
+// Plausibilität (11.12.2026): Der Junge spricht vom Simultan erst, wenn Miss Odile es angeboten hat.
+VAR simultanAngeboten = false
 VAR portDelacroixSimultanPunkte = 0
 VAR simultanGedankt = false
 VAR ausgangPortDelacroixClubkampf = ""
@@ -183,6 +185,8 @@ Im Zelt haben sie es schon erzählt. Ich weiß, wie sich das anfühlt. Wenn eine
 Fast. #sprecher:mutter #stimmung:laechelt #pause
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt steht vor der Turnhalle, die Ruine ist 14 Felder entfernt.
 Aus dem Zelt vor der Turnhalle kommt die Trompete. Sie spielt nur das Langsame. #sprecher:erzaehler #schwenk:pd6Zelt
+// Eindeutigkeit (11.12.2026): Mama kennt Remy aus dem Notzelt und sagt, wo man ihn morgen findet (nächster Schritt: Reihe Remy).
+Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle an seinem Brett. Red morgen mit ihm. #sprecher:mutter #stimmung:nachdenklich #schwenk:held
 -> END
 
 // ---------------------------------------------------------------- Miss Odile
@@ -378,6 +382,7 @@ Noch nicht. #sprecher:erzaehler
 // ---------------------------------------------------------------- Benefiz-Simultan (Besuch 2)
 
 === odile_simultan ===
+~ simultanAngeboten = true
 Die Bretter sind da, jetzt brauchen wir Geld für das Dach. #sprecher:odile #stimmung:nachdenklich
 Spielst du ein Simultan gegen die Kinder der Stadt? Jedes Kind gibt einen Dollar in die Kasse. #sprecher:odile #stimmung:laechelt
 + [„Ich spiele.“]
@@ -421,6 +426,10 @@ Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 
 // Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
 === notzeltjunge ===
+{not simultanAngeboten:
+    „Ich hab den ganzen Morgen Springerzüge geübt“, sagt der Junge. „Falls mal einer gegen mich spielt.“ #sprecher:erzaehler
+    -> END
+}
 „Ich spiel am zweiten Brett“, sagt der Junge. „Ich hab den ganzen Morgen Springerzüge geübt.“ #sprecher:erzaehler
 {portDelacroixSimultanVersucht: „Diesmal pass ich besser auf.“|„Du fängst links an, dann komm ich dran. Ich warte hier.“} #sprecher:erzaehler
 -> END

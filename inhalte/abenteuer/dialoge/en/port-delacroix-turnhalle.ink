@@ -56,6 +56,8 @@ VAR reiheRemyBestanden = false
 VAR reiheLouBestanden = false
 VAR portDelacroixSimultanBestanden = false
 VAR portDelacroixSimultanVersucht = false
+// Plausibilität (11.12.2026): Der Junge spricht vom Simultan erst, wenn Miss Odile es angeboten hat.
+VAR simultanAngeboten = false
 VAR portDelacroixSimultanPunkte = 0
 VAR simultanGedankt = false
 VAR ausgangPortDelacroixClubkampf = ""
@@ -182,6 +184,8 @@ They already told us in the tent. I know how that feels. When a whole hall is lo
 Almost. #sprecher:mutter #stimmung:laechelt #pause
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt steht vor der Turnhalle, die Ruine ist 14 Felder entfernt.
 From the tent in front of the gym comes the trumpet. It only plays the slow part. #sprecher:erzaehler #schwenk:pd6Zelt
+// Eindeutigkeit (11.12.2026): Mama kennt Remy aus dem Notzelt und sagt, wo man ihn morgen findet (nächster Schritt: Reihe Remy).
+That's Remy. He helps in the tent every evening. During the day he stands at his board in the gym. Talk to him tomorrow. #sprecher:mutter #stimmung:nachdenklich #schwenk:held
 -> END
 
 // ---------------------------------------------------------------- Miss Odile
@@ -376,6 +380,7 @@ Not yet. #sprecher:erzaehler
 // ---------------------------------------------------------------- Benefiz-Simultan (Besuch 2)
 
 === odile_simultan ===
+~ simultanAngeboten = true
 The boards are here, now we need money for the roof. #sprecher:odile #stimmung:nachdenklich
 Will you play a simul against the town's children? Every child puts a dollar in the cash box. #sprecher:odile #stimmung:laechelt
 + [“I'll play.”]
@@ -419,6 +424,10 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 
 // Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
 === notzeltjunge ===
+{not simultanAngeboten:
+    “I practised knight moves all morning,” the boy says. “In case someone ever plays me.” #sprecher:erzaehler
+    -> END
+}
 “I'm on the second board,” the boy says. “I practised knight moves all morning.” #sprecher:erzaehler
 {portDelacroixSimultanVersucht: “This time I'll pay more attention.”|“You start on the left, then it's my turn. I'll wait here.”} #sprecher:erzaehler
 -> END

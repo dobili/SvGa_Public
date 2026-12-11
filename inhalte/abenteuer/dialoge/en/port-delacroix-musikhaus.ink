@@ -56,7 +56,8 @@ Workers are putting on a new roof. The sign still leans against the wall, waitin
 // neben dem Eingang (Auslöser zettelMusikhaus auf portDelacroix.aussen, Umweg in Quest wiederaufbau).
 === zettel_tuer ===
 On the construction fence next to the entrance, a note in Miss Odile's handwriting is taped up. #sprecher:erzaehler
-“Until spring. Come back when you're home from the desert.” #sprecher:erzaehler
+// Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
+“Building until spring. Come back when the roof is done.” #sprecher:erzaehler
 Inside, the workers are hammering on the roof. #sprecher:erzaehler
 -> END
 

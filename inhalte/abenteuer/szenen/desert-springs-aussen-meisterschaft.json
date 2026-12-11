@@ -860,7 +860,7 @@
       "versatz": [-19, -6]
     },
     {
-      "moebel": "wsrAutoLinks1",
+      "moebel": "dsDotsAuto",
       "feld": [3, 15],
       "bauteil_ok": true,
       "id": "dotsAuto",

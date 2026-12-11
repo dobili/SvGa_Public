@@ -725,7 +725,7 @@
       "feld": [5, 19]
     },
     {
-      "moebel": "wsrAutoLinks1",
+      "moebel": "dsDotsAuto",
       "feld": [1, 20],
       "bauteil_ok": true,
       "id": "dotsAuto",

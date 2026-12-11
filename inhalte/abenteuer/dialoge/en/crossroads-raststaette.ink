@@ -110,7 +110,9 @@ Darlene sets a crate on the counter. Light bulbs clink inside. #sprecher:erzaehl
 Do me a favor? The crate's for Dolores, over at the fair beyond the field. #sprecher:darlene #stimmung:laechelt
 Light bulbs for her string lights. #sprecher:darlene #stimmung:laechelt
 And take this. The key to the cattle gate on the mine road. #sprecher:darlene #stimmung:laechelt
-The girl with the journal wants to see Pinewood Camp first. After that, Ghost Town: the mine road is the shortest way. #sprecher:darlene #stimmung:laechelt
+// Plausibilität (11.12.2026): Ghost Town fiel vorher ohne Quelle. Ambrose nannte am Felsbogen nur „eine Bergbausiedlung“;
+// Juno fragt Darlene danach, Darlene kennt die Gegend und nennt den Namen.
+The girl with the journal asked me about a mining camp where a traveler died around 1866. That can only be Ghost Town. You want Pinewood Camp first; after that the mine road is the shortest way. #sprecher:darlene #stimmung:laechelt
 {not abschiedGesehen:
     A crate, a key and an errand. That's how my best journeys began. #sprecher:ambrose #stimmung:laechelt
 }

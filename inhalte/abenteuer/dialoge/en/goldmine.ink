@@ -36,7 +36,9 @@ VAR lorenVersucht = false
 === eingang_offen ===
 ~ goldmineOffen = true
 The boards in front of the mine entrance are only leaning there now. You push them aside. The lantern throws a circle of light onto the rock. #sprecher:erzaehler
-{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “The log of the last shift is still lying in the chamber at the back. Read it.” #sprecher:erzaehler}
+// Plausibilität (11.12.2026): Pruitt hat die Bretter für euch gelockert, weil ihr am Grab nach dem Fremden gefragt habt;
+// der Zettel sagt, warum im Grubenlogbuch etwas über ihn steht.
+{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “For the ones with the lantern. Gideon kept the shift log, and he wrote your stranger into it too. It’s in the chamber at the back. No farther than the chamber! Pruitt.” #sprecher:erzaehler}
 -> END
 
 === logbuch ===

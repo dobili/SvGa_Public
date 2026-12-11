@@ -25,6 +25,10 @@ export interface Einstieg {
 
 /** Je Ink-Datei: Knoten und die Knoten, auf die er verweist. */
 const verweise = new Map<string, Map<string, Set<string>>>();
+/** So viele Verweise weit sucht faehrtFort nach einer Reise (bahnhof → bahnhof_fahrten). */
+const FAHRT_TIEFE = 2;
+/** Je Ink-Datei: Knoten und die Karten, auf die er mit `reise("karte", …)` reist. */
+const reisen = new Map<string, Map<string, Set<string>>>();
 
 /** Liest die Verweise einer Ink-Datei (gemerkt); fehlt die Datei, eine leere Karte. */
 function verweiseVon(datei: string): Map<string, Set<string>> {
@@ -40,12 +44,18 @@ function verweiseVon(datei: string): Map<string, Set<string>> {
     return karte;
   }
   let knoten = "";
+  const ziele = new Map<string, Set<string>>();
+  reisen.set(datei, ziele);
   for (const zeile of quelle.split("\n")) {
     const kopf = /^===\s*(\w+)\s*===/.exec(zeile);
     if (kopf) {
       knoten = kopf[1] ?? "";
       karte.set(knoten, new Set());
       continue;
+    }
+    for (const treffer of zeile.matchAll(/reise\("([\w.]+)"/g)) {
+      if (knoten && treffer[1])
+        ziele.set(knoten, (ziele.get(knoten) ?? new Set<string>()).add(treffer[1]));
     }
     for (const treffer of zeile.matchAll(/->\s*(\w+)/g)) {
       if (knoten && treffer[1] && treffer[1] !== "END") karte.get(knoten)?.add(treffer[1]);
@@ -95,4 +105,28 @@ export function einstiegeZu(daten: Spieldaten, verweis: string): Einstieg[] {
     }
   }
   return liste;
+}
+
+/**
+ * Fährt dieses Ding (Bus, Zug, Fähre) in einen anderen Ort? Wahr, wenn der Knoten seines Dialogs
+ * oder ein Knoten bis FAHRT_TIEFE Verweise weiter `reise("karte", …)` außerhalb von `ort` ruft.
+ * Warum: Beim Umsehen stieg der Durchlauf in jeden Zug und landete wieder in der Stadt, aus der
+ * er kam (Desert Springs nach Port Delacroix, 11.12.2026). Beispiel: desertSprings.aussen.bahnhof.
+ */
+export function faehrtFort(ort: string, dialog: string | undefined): boolean {
+  const [datei, knoten] = (dialog ?? "").split(".", 2);
+  if (!datei || !knoten) return false;
+  const verweiskarte = verweiseVon(datei); // liest auch die Reisen der Datei
+  // Der Knoten und seine Verweise bis zur zweiten Stufe (bahnhof → bahnhof_fahrten).
+  let stufe = [knoten];
+  const gesehen = new Set(stufe);
+  for (let tiefe = 0; tiefe <= FAHRT_TIEFE; tiefe++) {
+    for (const k of stufe) {
+      const ziele = reisen.get(datei)?.get(k) ?? new Set<string>();
+      if ([...ziele].some((karte) => !karte.startsWith(`${ort}.`))) return true;
+    }
+    stufe = stufe.flatMap((k) => [...(verweiskarte.get(k) ?? [])]).filter((k) => !gesehen.has(k));
+    stufe.forEach((k) => gesehen.add(k));
+  }
+  return false;
 }

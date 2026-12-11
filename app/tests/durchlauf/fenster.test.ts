@@ -32,7 +32,8 @@ describe("Antwortwahl", () => {
       expect(wahl).toBe(0);
       merkeWahl(g, frage, wahlen[wahl ?? 0] ?? "");
     }
-    expect(eilig.antwort(frage, wahlen)).toBeNull();
+    // Seit dem 10.12.2026 nimmt er nach REVANCHEN_MAX selbst die andere Antwort (eilig.ts).
+    expect(eilig.antwort(frage, wahlen)).toBe(1);
     expect(waehleAntwort(g, frage, wahlen)).toBe(1);
   });
 

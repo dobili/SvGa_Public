@@ -14,6 +14,7 @@
  * Abhängigkeiten: eingabe.ts, lage.ts, laufen.ts, welt.ts.
  * Beispiel: Rosa fragt „Willst du spielen?“ → er tippt die erste Antwort, ohne zu lesen.
  */
+import { wiederholtePartie } from "./antworten";
 import { tippe, tippePunkt, type Lauf } from "./eingabe";
 import type { Knopf } from "./lage";
 import { geheDurch } from "./durchgang";
@@ -26,6 +27,12 @@ export const EILIG = process.env.DURCHLAUF_SPIELER === "eilig";
 
 /** So oft nimmt er dieselbe erste Antwort auf dieselbe Frage, dann wählt er wie gewöhnlich. */
 export const ERSTE_MAX = 2;
+/**
+ * So viele Revanchen („Noch eine.“) spielt er je Gegner im ganzen Lauf, dann nimmt er die andere
+ * Antwort. Warum: Die Fragen nach einer Revanche wechseln ihren Wortlaut mit dem Ergebnis; je Frage
+ * gezählt, spielte er im Lauf vom 10.12.2026 sechsmal gegen Derya und sechsmal gegen Ella.
+ */
+export const REVANCHEN_MAX = 2;
 /** Jedes so vielte „Weiter“ tippt er doppelt. */
 const DOPPELT_ALLE = 2;
 /** Abstand der beiden Tipper eines Doppeltipps (ms): schneller als ein Bild der App. */
@@ -40,6 +47,7 @@ export class Eiliger {
   private readonly erste = new Map<string, number>();
   private readonly abgebrochen = new Set<string>();
   private readonly umgedreht = new Set<string>();
+  private readonly revanchen = new Map<string, number>();
   private weiterZahl = 0;
   private schritte = 0;
   private neueKarten = 0;
@@ -50,10 +58,20 @@ export class Eiliger {
   /**
    * Die Antwort des eiligen Spielers: die erste, solange er sie auf diese Frage nicht schon
    * ERSTE_MAX-mal genommen hat; sonst null (dann wählt der gewöhnliche Durchlauf).
-   * Beispiel: „Noch eine Partie?“ → 0, 0, dann null (sonst spielte er ewig Revanche).
+   * Beispiel: „Noch eine Partie?“ → 0, 0, dann null (sonst spielte er ewig Revanche). Ist die
+   * erste Antwort eine Revanche und hat er gegen diesen `sprecher` schon REVANCHEN_MAX gespielt,
+   * nimmt er die erste andere Antwort („Gleich.“).
    */
-  antwort(frage: string, wahlen: readonly string[]): number | null {
+  antwort(frage: string, wahlen: readonly string[], sprecher = ""): number | null {
     if (!this.an || wahlen.length === 0) return null;
+    if (wiederholtePartie(wahlen[0] ?? "")) {
+      const gespielt = this.revanchen.get(sprecher) ?? 0;
+      if (gespielt >= REVANCHEN_MAX) {
+        const andere = wahlen.findIndex((w) => !wiederholtePartie(w));
+        return andere >= 0 ? andere : null;
+      }
+      this.revanchen.set(sprecher, gespielt + 1);
+    }
     const schluessel = `${frage}|${wahlen[0] ?? ""}`;
     const n = this.erste.get(schluessel) ?? 0;
     if (n >= ERSTE_MAX) return null;

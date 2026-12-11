@@ -59,6 +59,8 @@ const STELLEN: readonly Stelle[] = [
   { karte: "siliconBay.aussen", x: 30, y: 37, datei: "silicon-bay" },
   // Held auf der Fahrbahn: Das Auto hält vor ihm (Auftrag: halten, wenn jemand im Weg steht).
   { karte: "desertSprings.aussen", x: 24, y: 20, datei: "halt" },
+  // Schräges Stück der Einfahrt zur Tankstelle (Diagonalbilder der Pkw).
+  { karte: "desertSprings.aussen", x: 35, y: 21, datei: "schraeg" },
   // Wüstenzug auf dem geraden Gleis vor dem Bahnsteig, Lok ganz im Bild (Kette aus Lok und Wagen).
   { karte: "desertSprings.aussen", x: 44, y: 7, datei: "zug" },
 ];

@@ -1,3 +1,11 @@
+Stand: 11.12.2026 nachts (Haupt-Chat): **0.3.198** auf beta. Wüstenstrecke vom Autor freigegeben
+(S1): Tunnelportale in der Felswand, Kletterhaken an der Wand, Brücke 1879 mit hinteren Streben und
+hohen Pfeilern, Stellwerk am Gleis, Containerhaus (Desert Springs 12 Gebäude). Dots Auto (S3/S2).
+Plausibilität Akt 3/4 (21 Stellen) und eindeutige Hinweise Akt 3 (S2). Verkehr: Prüfung
+verkehrsweg und Routen in den Szenen (S1), App-Seite noch nicht dabei (wartet auf die Fahrzeugbögen
+von S3). PixelLab-Werkzeug pixellabapi (S3), Konto umbenannt. Affentest mit Frist nach Fortschritt
+(S4). pytest 3008, App 5413 grün.
+
 Stand: 11.12.2026 abends (Haupt-Chat): **0.3.197** auf beta. Hauptweg ohne Pfeil (Grundsatz des
 Autors, R43): Prüfung hauptweg (S1), Akt 1 bis 4 je 0 offen, jeder neue Hinweis mit Anlass aus der
 Geschichte (S1 Akt 1/2, S2 Akt 3/4); Zielflächen mindestens 3 Felder, Auslösefläche `bereich` (S4,

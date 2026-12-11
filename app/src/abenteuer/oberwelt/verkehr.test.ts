@@ -178,6 +178,22 @@ describe("Fahrzeuge", () => {
     expect(f?.strecke).toBeLessThan(10.5);
   });
 
+  it("kein Fahrzeug steht auf einer Figur: Front mindestens ein Feld vor ihr (Hauptchat 11.12.2026)", () => {
+    for (const laengeFelder of [2, 4, 11]) {
+      const v = neuerVerkehr(
+        [HAUPTSTRASSE],
+        () => 0.99,
+        () => laengeFelder,
+      );
+      const f = setzeEin(v, HAUPTSTRASSE, NIEMAND);
+      fahre(10, v, (x, y) => x === 25 && y === 21);
+      const front = (f?.strecke ?? 0) + laengeFelder / 2;
+      // Figur auf Feld 25 belegt 24,5 bis 25,5; dazwischen bleibt mindestens ein Feld frei.
+      expect(front).toBeLessThanOrEqual(24.5 - 1);
+      expect(f?.tempo).toBe(0);
+    }
+  });
+
   it("Takt: höchstens so viele Fahrzeuge je Route, wie die Dichte erlaubt", () => {
     const highway = { ...HAUPTSTRASSE, takt: [1, 1] as const, hoechstens: 2, tempo: 0.5 };
     const v = neuerVerkehr([highway], () => 0);

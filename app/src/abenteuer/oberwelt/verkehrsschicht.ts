@@ -60,17 +60,22 @@ const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
 
 /**
- * Waagrecht fahrende Autos sitzen so viele Pixel unter der Unterkante ihrer Spurreihe: Dann liegt
- * der Wagenkörper (Seitenansicht etwa 26 px hoch) mittig in der Spur statt über der Mittellinie
- * (Hauptchat 11.12.2026, Foto Desert Springs).
+ * Lage eines Wagens auf der Straße: Räder genau auf der Unterkante seiner Spurreihe, nie tiefer.
+ * Warum (Hauptchat 11.12.2026, Foto Diner): 4 px tiefer, damit der Körper mittig wirkt, ragten
+ * die Räder in die Reihe daneben, und das Auto stand auf Held und Begleitung. Die Seitenansicht
+ * (etwa 26 px) ist höher als eine Spur (16 px); dass das Dach über die Mittellinie reicht, ist
+ * die Draufsicht von schräg oben, wie bei Figuren.
  */
-const SPURMITTE_PX = 4;
-
-/** Lage eines Wagens auf der Straße: Räder an der Unterkante der Spur, Körper mittig in ihr. */
 function strassenlage(b: Fahrzeugbild, l: Lage, k: number): Gleislage {
   const unten = b.angabe.unten[himmelVon(l.richtung)] ?? b.angabe.zelle;
-  const fuss = (l.y + 1) * k + SPURMITTE_PX * Math.cos(l.winkel) ** 2;
+  const fuss = (l.y + 1) * k;
   return { x: (l.x + 0.5) * k, y: fuss - (unten - b.angabe.mitte[1]), tiefe: fuss };
+}
+
+/** Die nächste der vier Hauptrichtungen zu einem Winkel (Züge, Gleisstücke nur waagrecht/senkrecht). */
+function gleisrichtung(winkel: number): Lage["richtung"] {
+  const viertel = ((Math.round(winkel / (Math.PI / 2)) % 4) + 4) % 4;
+  return (["rechts", "unten", "links", "oben"] as const)[viertel] ?? "rechts";
 }
 
 /** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
@@ -281,7 +286,10 @@ export class Verkehrsschicht {
       if (!b || !bild) return;
       const lang = wagenlaenge(b.angabe) / k;
       const strecke = vorn - lang / 2;
-      const l = lageBei(f.route, strecke);
+      const echt = lageBei(f.route, strecke);
+      // Züge zeigen nur die vier Gleisrichtungen: Schräge Gleisstücke gibt es nicht, im Bogen
+      // wechselt der Wagen einmal von O auf N statt schräg über dem Sand zu schweben.
+      const l = zug ? { ...echt, richtung: gleisrichtung(echt.winkel) } : echt;
       vorn -= lang + KUPPLUNG_PX / k;
       const lage = (zug && gleislage(b.angabe, l, k)) || strassenlage(b, l, k);
       bild.setFrame(bildnummer(b.angabe, l.richtung, this.uhr));

@@ -7,9 +7,10 @@
  * Aufruf (nach npm run build mit ABENTEUER_PRIVAT; Stand aus aktstand.cjs, etwa --akt 4):
  *   PROBE_STAND=/tmp/akt4.json VERKEHR_ORDNER=/tmp/verkehr CHROMIUM_PFAD=… \
  *     npx playwright test --config playwright.durchlauf.config.ts verkehrsfoto
- * Die Probe wartet (bis 150 s), bis ein Fahrzeug höchstens 5 Felder vom Helden entfernt ist.
+ * Vor jedem Foto wartet die Probe (bis 60 s, dann angestoßen noch einmal), bis ein Fahrzeug
+ * höchstens 5 Felder vom Helden entfernt ist.
  * Weitere Angaben: VERKEHR_STELLE="karte,x,y,datei" für eine eigene Stelle, VERKEHR_SEKUNDEN
- * (Mindestwartezeit, Vorgabe 0), VERKEHR_SERIE (Fotos je Stelle im Abstand von 1 s).
+ * (Mindestwartezeit, Vorgabe 0), VERKEHR_SERIE (Fotos je Stelle), VERKEHR_ABSTAND_MS (Abstand, Vorgabe 1000).
  * Fotos nur lokal oder im privaten Repository (Paketbilder). Nicht in CI.
  * Abhängigkeiten: simstand.ts, welt.ts, e2e/abenteuer-affe.ts.
  */
@@ -26,12 +27,12 @@ const ADRESSE = `http://localhost:${process.env.PLAYWRIGHT_PORT ?? "4183"}`;
 const MS_JE_S = 1000;
 const WARTEN_S = Number(process.env.VERKEHR_SEKUNDEN ?? "0");
 const SERIE = Number(process.env.VERKEHR_SERIE ?? "3");
-const ABSTAND_MS = 1000;
+const ABSTAND_MS = Number(process.env.VERKEHR_ABSTAND_MS ?? "1000");
 const FOTO_MS = 20 * 60_000;
 const KACHEL = 16;
 /** Ein Fahrzeug gilt als nah, wenn seine Bildmitte so viele Felder vom Helden entfernt ist. */
 const NAH_FELDER = 5;
-const NAH_WARTEN_MS = 150_000;
+const NAH_WARTEN_MS = 60_000;
 const POLL_MS = 100;
 /** Dialogvariablen der Steuerhinweise (steuerhinweise.ts hinweisvariable), alle abgehakt. */
 const HINWEISE_GESEHEN = Object.fromEntries(
@@ -61,6 +62,8 @@ const STELLEN: readonly Stelle[] = [
   { karte: "desertSprings.aussen", x: 24, y: 20, datei: "halt" },
   // Schräges Stück der Einfahrt zur Tankstelle (Diagonalbilder der Pkw).
   { karte: "desertSprings.aussen", x: 35, y: 21, datei: "schraeg" },
+  // Wüstenzug im oberen Gleisbogen (Route mit Halbmesser, S1).
+  { karte: "desertSprings.aussen", x: 53, y: 7, datei: "zug-bogen" },
   // Wüstenzug auf dem geraden Gleis vor dem Bahnsteig, Lok ganz im Bild (Kette aus Lok und Wagen).
   { karte: "desertSprings.aussen", x: 44, y: 7, datei: "zug" },
 ];
@@ -70,6 +73,41 @@ function stellen(): readonly Stelle[] {
   if (!eigen) return STELLEN;
   const [karte = "", x = "0", y = "0", datei = "stelle"] = eigen.split(",");
   return [{ karte, x: Number(x), y: Number(y), datei }];
+}
+
+/** Ausschnitt um den Helden, in dem ein Fahrzeug als „im Bild“ gilt (Kartenpixel). */
+interface Nahbereich {
+  readonly x: number;
+  readonly y: number;
+  readonly weite: number;
+}
+
+/** Ist gerade ein Fahrzeug im Nahbereich? (Bildmitte des vordersten Wagens) */
+const fahrzeugNah = (n: Nahbereich): boolean => {
+  type Schicht = { bildlagen(): readonly { x: number; y: number }[] };
+  const v = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
+  return (
+    v?.bildlagen().some((b) => Math.abs(b.x - n.x) < n.weite && Math.abs(b.y - n.y) < n.weite) ===
+    true
+  );
+};
+
+/**
+ * Wartet, bis ein Fahrzeug nah beim Helden ist (Stadt: eins alle 1 bis 2 Minuten). Kommt in der
+ * Frist keins, stößt die Probe den Verkehr an (`sofort`) und wartet noch einmal; dann eben ohne.
+ */
+async function wartAufFahrzeug(seite: Page, nah: Nahbereich): Promise<void> {
+  const warte = () =>
+    seite.waitForFunction(fahrzeugNah, nah, { timeout: NAH_WARTEN_MS, polling: POLL_MS });
+  const gefunden = await warte().then(
+    () => true,
+    () => false,
+  );
+  if (gefunden) return;
+  await seite.evaluate(() =>
+    (globalThis as { __verkehrsschicht?: { sofort(): void } }).__verkehrsschicht?.sofort(),
+  );
+  await warte().catch(() => console.warn("Verkehrsfoto: kein Fahrzeug in der Nähe"));
 }
 
 /** Schließt „Weiter“-Meldungen und wartet, bis der Ladehinweis verschwunden ist. */
@@ -111,23 +149,10 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
     const v = (globalThis as { __verkehrsschicht?: { sofort(): void } }).__verkehrsschicht;
     v?.sofort();
   });
-  // Erst fotografieren, wenn ein Fahrzeug nah beim Helden ist (Stadt: eins alle 1 bis 2 Minuten).
   const nah = { x: (s.x + 0.5) * KACHEL, y: s.y * KACHEL, weite: NAH_FELDER * KACHEL };
-  await seite
-    .waitForFunction(
-      (n) => {
-        type Bild = { x: number; y: number };
-        type Schicht = { bildlagen(): readonly Bild[] };
-        const v = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
-        return v
-          ?.bildlagen()
-          .some((b) => Math.abs(b.x - n.x) < n.weite && Math.abs(b.y - n.y) < n.weite);
-      },
-      nah,
-      { timeout: NAH_WARTEN_MS, polling: POLL_MS },
-    )
-    .catch(() => undefined); // dann eben ohne Fahrzeug: das Foto zeigt es
   for (let i = 1; i <= SERIE; i++) {
+    // Jedes Foto mit einem Fahrzeug im Bild (Hauptchat 11.12.2026: maple-falls-2 war leer).
+    await wartAufFahrzeug(seite, nah);
     await seite.screenshot({ path: join(ORDNER, `${s.datei}-${i}.png`) });
     const lage = await seite.evaluate(() => {
       type Schicht = { fahrzeuge(): readonly object[]; bildlagen(): readonly object[] };

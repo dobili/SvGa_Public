@@ -108,7 +108,9 @@
       "name": "kerze",
       "feld": [5, 5],
       "auf_moebel": true
-    }
+    },
+    { "name": "kerze", "feld": [4, 6] },
+    { "name": "kerze", "feld": [5, 6] }
   ],
   "figuren": [
     {

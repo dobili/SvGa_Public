@@ -890,6 +890,8 @@
       "name": "motel",
       "feld": [12, 29]
     },
+    { "name": "motel", "feld": [11, 29] },
+    { "name": "motel", "feld": [13, 29] },
     {
       "name": "bahnhof",
       "feld": [32, 7]

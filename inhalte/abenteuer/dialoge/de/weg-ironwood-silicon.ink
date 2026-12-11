@@ -226,6 +226,8 @@ Woher weißt du, dass das trägt? #sprecher:juno #stimmung:ueberrascht
 * [„Das trägt.“]
 * [„Ich weiß es nicht.“]
 - Du denkst an eine andere Brücke, aus rostrotem Eisen, mit Tausenden von Nieten, jede signiert. An der hast du nicht gezweifelt. #sprecher:erzaehler
+// Hauptweg (S1, 11.12.2026): Am Ende der Brücke sieht man das Ziel; Juno kennt es aus der Einladung.
+Am anderen Ende stehen die Glastürme von Silicon Bay. Juno zeigt hinüber. „Die Akademie aus der Einladung. Irgendwo da drin.“ #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis: Live auf der Glasbrücke

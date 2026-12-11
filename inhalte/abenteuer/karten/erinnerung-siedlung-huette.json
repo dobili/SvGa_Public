@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 19,
+ "nextobjectid": 21,
  "layers": [
   {
    "id": 1,
@@ -475,6 +475,28 @@
     },
     {
      "id": 5,
+     "name": "kerze",
+     "type": "ausloeser",
+     "x": 64,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 6,
+     "name": "kerze",
+     "type": "ausloeser",
+     "x": 80,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
      "name": "gideon",
      "type": "figur",
      "x": 112,
@@ -492,7 +514,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 8,
      "name": "es15BettKopfWest",
      "type": "moebel",
      "x": 16,
@@ -515,7 +537,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "es9TischDunkel",
      "type": "moebel",
      "x": 80,
@@ -538,7 +560,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "es7StuhlR",
      "type": "moebel",
      "x": 64,
@@ -561,7 +583,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "es7Brett",
      "type": "moebel",
      "x": 90,
@@ -584,7 +606,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "es7Kerze",
      "type": "moebel",
      "x": 96,
@@ -607,7 +629,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "es7Ofen",
      "type": "moebel",
      "x": 144,
@@ -630,7 +652,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "es9FensterNacht",
      "type": "moebel",
      "x": 96,
@@ -653,7 +675,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "es7Fussmatte",
      "type": "moebel",
      "x": 96,
@@ -676,7 +698,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "es7Tuer",
      "type": "moebel",
      "x": 96,
@@ -704,7 +726,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "mf2Kleiderschrank",
      "type": "moebel",
      "x": 64,
@@ -727,7 +749,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "mf4Kommode",
      "type": "moebel",
      "x": 112,
@@ -750,7 +772,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "es7Fass",
      "type": "moebel",
      "x": 160,
@@ -773,7 +795,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "es7Kiste",
      "type": "moebel",
      "x": 16,

@@ -1,3 +1,10 @@
+Stand: 11.12.2026 früh (Haupt-Chat): **0.3.189** auf beta. Funde aus den Spieler-Durchläufen
+Akt 1–4 (S1, S4): Angel-Brücke ohne Umweg über Ironwood, Rückmeldungen nach Runden nur bei
+fehlerfreier Runde mit vollem Lob (neue Dialogvariable `<name>Fehlerfrei`, S4; Texte S1, S2),
+Zeitangaben in Akt 1–2, Steuerhinweis nur einmal, Schwenktest unter WebKit robust, Bully-Münzen-
+Test überspringt ohne inkjs (Actions). Alle Prüfungen grün (pytest 2955). Nächster Schritt:
+Planer-Verbesserungen und Ambrose-Sichtbarkeit nach Célestes Partie (S4) in 0.3.190, Durchlauf Akt 2.
+
 Stand: 11.12.2026 nachts (Haupt-Chat): **0.3.188** auf beta. Befunde 10.12. abends umgesetzt:
 Canyon (S1: Gleis, Brückenpfeiler, Brücke über die Schlucht, Felsbogen, Kletterhaken, Randkacheln,
 Felskanten, neue Prüfung felskante 0 offen), Dialoge (S2: Zettel von Miss Odile am Bauzaun statt im

@@ -1,3 +1,10 @@
+Stand: 11.12.2026 vormittags (Haupt-Chat): **0.3.192** auf beta. Wahl des Autors aus Mappe fein 1,5
+umgesetzt (S3: 57 fein, 18 bleiben 1×, 14 neu mit Gemini gezeichnet, Gartentor bewusst neues Motiv).
+Alle feinen Fassungen deckungsgleich mit der 1×-Fassung (exakte Größe, Umriss, Fuß; Kollision und
+Ebenen gelten unverändert), gleiches Motiv nach Sichtprobe aller 246 Paare (Freigaben im Dauertest),
+Farbtest für alle. Alle Prüfungen grün (pytest 2959). Nächster Schritt: Prüfseite der 14 Gemini-Teile
+beim Autor, Gleishöhen/Brückendeck/Felsbogen im Canyon (S1), Durchlauf Spielende (S4).
+
 Stand: 11.12.2026 vormittags (Haupt-Chat): **0.3.191** auf beta. Weitere feine Bilder (S3: 39 Teile
 umgestellt, darunter 10 mit berichtigtem Rohbild; Farbtest für alle feinen Fassungen), Pops im
 Pavillon Riverton am Geländer, Juno bleibt bei der Einladung an der Stahlbrücke zurück (S1),

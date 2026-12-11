@@ -155,6 +155,8 @@ Davor, was ich bin, wenn ich es nicht mehr im Ohr habe. Vielleicht bin ich schle
 - Du erklärst es ihr: Im Training, ohne Gerät, hat sie besser gespielt als du. Diese Züge waren ihre eigenen. #sprecher:erzaehler #pause
 Sie starrt dich an. Dann geht etwas über ihr Gesicht. #sprecher:erzaehler #bild:nova_laechelt
 Kein Lächeln vom Podium. Es dauert länger, und es geht nicht wieder aus. #sprecher:erzaehler
+// Hauptweg (11.12.2026): Mae wartet im Camp und schreibt, wie man hinfindet.
+Dein Telefon summt. Mae: „Den Fernwanderweg hoch bis zur Schutzhütte, von da seht ihr das Camp. Wir warten!“ #sprecher:erzaehler #klang:handy
 -> kaffeehaus_pruefen
 
 === kaffeehaus_pruefen ===

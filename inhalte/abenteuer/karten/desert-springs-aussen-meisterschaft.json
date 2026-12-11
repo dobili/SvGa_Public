@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 178,
+ "nextobjectid": 233,
  "layers": [
   {
    "id": 1,
@@ -7381,6 +7381,28 @@
     },
     {
      "id": 11,
+     "name": "motel",
+     "type": "ausloeser",
+     "x": 176,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 12,
+     "name": "motel",
+     "type": "ausloeser",
+     "x": 208,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 13,
      "name": "bahnhof",
      "type": "ausloeser",
      "x": 512,
@@ -7391,7 +7413,590 @@
      "visible": true
     },
     {
-     "id": 12,
+     "id": 14,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 304,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 15,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 320,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 16,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 336,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 17,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 352,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 18,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 368,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 19,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 384,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 20,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 400,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 21,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 416,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 22,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 432,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 23,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 448,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 24,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 464,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 25,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 480,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 26,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 496,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 27,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 512,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 28,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 528,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 29,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 544,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 30,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 560,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 31,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 576,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 32,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 304,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 33,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 320,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 34,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 336,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 35,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 352,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 36,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 368,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 37,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 384,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 38,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 400,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 39,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 416,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 40,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 432,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 41,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 448,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 42,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 464,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 43,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 480,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 44,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 496,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 45,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 528,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 46,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 544,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 47,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 560,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 48,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 576,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 49,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 304,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 50,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 320,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 51,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 336,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 52,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 352,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 53,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 368,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 54,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 384,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 55,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 400,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 56,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 416,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 57,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 432,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 58,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 448,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 59,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 464,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 60,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 480,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 61,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 496,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 62,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 512,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 63,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 528,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 64,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 544,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 65,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 560,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 66,
+     "name": "bahnhof",
+     "type": "ausloeser",
+     "x": 576,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 67,
      "name": "tankstelleTuer",
      "type": "ausloeser",
      "x": 640,
@@ -7402,7 +8007,7 @@
      "visible": true
     },
     {
-     "id": 13,
+     "id": 68,
      "name": "botMelek",
      "type": "figur",
      "x": 640,
@@ -7413,7 +8018,7 @@
      "visible": true
     },
     {
-     "id": 14,
+     "id": 69,
      "name": "botFrauSommer",
      "type": "figur",
      "x": 656,
@@ -7424,7 +8029,7 @@
      "visible": true
     },
     {
-     "id": 15,
+     "id": 70,
      "name": "buck",
      "type": "figur",
      "x": 544,
@@ -7435,7 +8040,7 @@
      "visible": true
     },
     {
-     "id": 16,
+     "id": 71,
      "name": "touristen",
      "type": "statist",
      "x": 320,
@@ -7473,7 +8078,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 72,
      "name": "busgast",
      "type": "statist",
      "x": 48,
@@ -7511,7 +8116,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 73,
      "name": "postbotin",
      "type": "statist",
      "x": 800,
@@ -7549,7 +8154,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 74,
      "name": "hilfssheriff",
      "type": "statist",
      "x": 640,
@@ -7587,7 +8192,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 75,
      "name": "tankwart",
      "type": "statist",
      "x": 704,
@@ -7625,7 +8230,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 76,
      "name": "rentnerin",
      "type": "statist",
      "x": 496,
@@ -7668,7 +8273,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 77,
      "name": "kind",
      "type": "statist",
      "x": 448,
@@ -7706,7 +8311,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 78,
      "name": "haendlerin",
      "type": "statist",
      "x": 400,
@@ -7749,7 +8354,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 79,
      "name": "mechaniker",
      "type": "statist",
      "x": 336,
@@ -7787,7 +8392,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 80,
      "name": "trucker",
      "type": "statist",
      "x": 192,
@@ -7820,7 +8425,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 81,
      "name": "motelgast",
      "type": "statist",
      "x": 112,
@@ -7858,7 +8463,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 82,
      "name": "wanderin",
      "type": "statist",
      "x": 928,
@@ -7891,7 +8496,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 83,
      "name": "hund",
      "type": "tier",
      "x": 160,
@@ -7919,7 +8524,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 84,
      "name": "eidechse",
      "type": "tier",
      "x": 880,
@@ -7947,7 +8552,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 85,
      "name": "geier",
      "type": "tier",
      "x": 448,
@@ -7975,7 +8580,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 86,
      "name": "roadrunner",
      "type": "tier",
      "x": 864,
@@ -8003,7 +8608,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 87,
      "name": "katze",
      "type": "tier",
      "x": 192,
@@ -8031,7 +8636,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 88,
      "name": "huehner",
      "type": "tier",
      "x": 480,
@@ -8059,7 +8664,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 89,
      "name": "ds6BahnhofAlt",
      "type": "moebel",
      "x": 320,
@@ -8082,7 +8687,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 90,
      "name": "ds6SchildAntiquariat",
      "type": "moebel",
      "x": 368,
@@ -8105,7 +8710,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 91,
      "name": "ds6Stationsschild",
      "type": "moebel",
      "x": 400,
@@ -8128,7 +8733,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 92,
      "name": "dd6Wasserturm",
      "type": "moebel",
      "x": 16,
@@ -8151,7 +8756,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 93,
      "name": "ds6TankstelleGross",
      "type": "moebel",
      "x": 592,
@@ -8174,7 +8779,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 94,
      "name": "ds30PickupAlt",
      "type": "moebel",
      "x": 544,
@@ -8197,7 +8802,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 95,
      "name": "wds6Motelzeile",
      "type": "moebel",
      "x": 64,
@@ -8220,7 +8825,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 96,
      "name": "ds6SchildMotel",
      "type": "moebel",
      "x": 16,
@@ -8243,7 +8848,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 97,
      "name": "ds6Garage",
      "type": "moebel",
      "x": 288,
@@ -8266,7 +8871,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 98,
      "name": "dsReifen",
      "type": "moebel",
      "x": 656,
@@ -8289,7 +8894,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 99,
      "name": "dsReifen",
      "type": "moebel",
      "x": 672,
@@ -8312,7 +8917,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 100,
      "name": "ds8Containerhaus",
      "type": "moebel",
      "x": 384,
@@ -8335,7 +8940,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 101,
      "name": "ds8WohnwagenKlein",
      "type": "moebel",
      "x": 464,
@@ -8358,7 +8963,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 102,
      "name": "ds8Huette",
      "type": "moebel",
      "x": 560,
@@ -8381,7 +8986,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 103,
      "name": "ds8Containerhaus",
      "type": "moebel",
      "x": 736,
@@ -8404,7 +9009,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 104,
      "name": "wc14Stellwerk",
      "type": "moebel",
      "x": 816,
@@ -8427,7 +9032,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 105,
      "name": "ds8Gemischtwaren",
      "type": "moebel",
      "x": 736,
@@ -8465,7 +9070,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 106,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 0,
@@ -8488,7 +9093,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 107,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 16,
@@ -8511,7 +9116,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 108,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 32,
@@ -8534,7 +9139,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 109,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 48,
@@ -8557,7 +9162,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 110,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 64,
@@ -8580,7 +9185,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 111,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 80,
@@ -8603,7 +9208,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 112,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 96,
@@ -8626,7 +9231,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 113,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 112,
@@ -8649,7 +9254,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 114,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 128,
@@ -8672,7 +9277,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 115,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 144,
@@ -8695,7 +9300,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 116,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 160,
@@ -8718,7 +9323,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 117,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 176,
@@ -8741,7 +9346,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 118,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 192,
@@ -8764,7 +9369,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 119,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 208,
@@ -8787,7 +9392,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 120,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 224,
@@ -8810,7 +9415,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 121,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 240,
@@ -8833,7 +9438,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 122,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 256,
@@ -8856,7 +9461,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 123,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 272,
@@ -8879,7 +9484,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 124,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 288,
@@ -8902,7 +9507,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 125,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 304,
@@ -8925,7 +9530,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 126,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 320,
@@ -8948,7 +9553,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 127,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 336,
@@ -8971,7 +9576,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 128,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 352,
@@ -8994,7 +9599,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 129,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 368,
@@ -9017,7 +9622,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 130,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 384,
@@ -9040,7 +9645,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 131,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 400,
@@ -9063,7 +9668,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 132,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 416,
@@ -9086,7 +9691,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 133,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 432,
@@ -9109,7 +9714,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 134,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 448,
@@ -9132,7 +9737,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 135,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 464,
@@ -9155,7 +9760,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 136,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 480,
@@ -9178,7 +9783,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 137,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 496,
@@ -9201,7 +9806,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 138,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 512,
@@ -9224,7 +9829,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 139,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 528,
@@ -9247,7 +9852,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 140,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 544,
@@ -9270,7 +9875,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 141,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 560,
@@ -9293,7 +9898,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 142,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 576,
@@ -9316,7 +9921,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 143,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 592,
@@ -9339,7 +9944,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 144,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 608,
@@ -9362,7 +9967,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 145,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 624,
@@ -9385,7 +9990,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 146,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 640,
@@ -9408,7 +10013,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 147,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 656,
@@ -9431,7 +10036,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 148,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 672,
@@ -9454,7 +10059,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 149,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 688,
@@ -9477,7 +10082,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 150,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 704,
@@ -9500,7 +10105,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 151,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 720,
@@ -9523,7 +10128,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 152,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 736,
@@ -9546,7 +10151,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 153,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 752,
@@ -9569,7 +10174,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 154,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 768,
@@ -9592,7 +10197,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 155,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 784,
@@ -9615,7 +10220,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 156,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 800,
@@ -9638,7 +10243,7 @@
      ]
     },
     {
-     "id": 102,
+     "id": 157,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 816,
@@ -9661,7 +10266,7 @@
      ]
     },
     {
-     "id": 103,
+     "id": 158,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 832,
@@ -9684,7 +10289,7 @@
      ]
     },
     {
-     "id": 104,
+     "id": 159,
      "name": "wc15GleisbogenLinksUnten",
      "type": "moebel",
      "x": 848,
@@ -9707,7 +10312,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 160,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9730,7 +10335,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 161,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9753,7 +10358,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 162,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9776,7 +10381,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 163,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9799,7 +10404,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 164,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9822,7 +10427,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 165,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9845,7 +10450,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 166,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9868,7 +10473,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 167,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9891,7 +10496,7 @@
      ]
     },
     {
-     "id": 113,
+     "id": 168,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9914,7 +10519,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 169,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9937,7 +10542,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 170,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9960,7 +10565,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 171,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -9983,7 +10588,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 172,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10006,7 +10611,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 173,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10029,7 +10634,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 174,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10052,7 +10657,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 175,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10075,7 +10680,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 176,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10098,7 +10703,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 177,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10121,7 +10726,7 @@
      ]
     },
     {
-     "id": 123,
+     "id": 178,
      "name": "wc15GleisbogenKleinObenRechts",
      "type": "moebel",
      "x": 896,
@@ -10144,7 +10749,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 179,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 304,
@@ -10167,7 +10772,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 180,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 480,
@@ -10190,7 +10795,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 181,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 320,
@@ -10213,7 +10818,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 182,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 608,
@@ -10236,7 +10841,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 183,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 496,
@@ -10274,7 +10879,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 184,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 548,
@@ -10312,7 +10917,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 185,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 416,
@@ -10335,7 +10940,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 186,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 592,
@@ -10358,7 +10963,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 187,
      "name": "gt21WuestensteinRotGross",
      "type": "moebel",
      "x": 320,
@@ -10381,7 +10986,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 188,
      "name": "mf4Diner",
      "type": "moebel",
      "x": 139,
@@ -10419,7 +11024,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 189,
      "name": "rvBahnsteigbank",
      "type": "moebel",
      "x": 320,
@@ -10442,7 +11047,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 190,
      "name": "rvBahnsteigbank",
      "type": "moebel",
      "x": 528,
@@ -10465,7 +11070,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 191,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 96,
@@ -10488,7 +11093,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 192,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 96,
@@ -10511,7 +11116,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 193,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 80,
@@ -10534,7 +11139,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 194,
      "name": "gt21WuestensteinRotGross",
      "type": "moebel",
      "x": 640,
@@ -10557,7 +11162,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 195,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 352,
@@ -10580,7 +11185,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 196,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 208,
@@ -10603,7 +11208,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 197,
      "name": "ds30PickupAlt",
      "type": "moebel",
      "x": 272,
@@ -10626,7 +11231,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 198,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 512,
@@ -10649,7 +11254,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 199,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 672,
@@ -10672,7 +11277,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 200,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 16,
@@ -10695,7 +11300,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 201,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 928,
@@ -10718,7 +11323,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 202,
      "name": "ds13Ortsschild",
      "type": "moebel",
      "x": 16,
@@ -10741,7 +11346,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 203,
      "name": "gt7Haltestelle",
      "type": "moebel",
      "x": 80,
@@ -10764,7 +11369,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 204,
      "name": "ws5AutoGruen",
      "type": "moebel",
      "x": 48,
@@ -10787,7 +11392,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 205,
      "name": "ws5AutoGrau",
      "type": "moebel",
      "x": 224,
@@ -10810,7 +11415,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 206,
      "name": "sd6Liegestuhl",
      "type": "moebel",
      "x": 144,
@@ -10833,7 +11438,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 207,
      "name": "sb8Beistelltisch",
      "type": "moebel",
      "x": 176,
@@ -10856,7 +11461,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 208,
      "name": "ws5AutoBlau",
      "type": "moebel",
      "x": 416,
@@ -10879,7 +11484,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 209,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 464,
@@ -10902,7 +11507,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 210,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 576,
@@ -10925,7 +11530,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 211,
      "name": "ca7Banner",
      "type": "moebel",
      "x": 480,
@@ -10948,7 +11553,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 212,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 116,
@@ -10986,7 +11591,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 213,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 156,
@@ -11009,7 +11614,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 214,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 216,
@@ -11032,7 +11637,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 215,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 164,
@@ -11055,7 +11660,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 216,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 260,
@@ -11078,7 +11683,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 217,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 606,
@@ -11101,7 +11706,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 218,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 612,
@@ -11124,7 +11729,7 @@
      ]
     },
     {
-     "id": 164,
+     "id": 219,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 658,
@@ -11147,7 +11752,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 220,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 792,
@@ -11170,7 +11775,7 @@
      ]
     },
     {
-     "id": 166,
+     "id": 221,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 751,
@@ -11193,7 +11798,7 @@
      ]
     },
     {
-     "id": 167,
+     "id": 222,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 811,
@@ -11216,7 +11821,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 223,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 761,
@@ -11239,7 +11844,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 224,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 845,
@@ -11262,7 +11867,7 @@
      ]
     },
     {
-     "id": 170,
+     "id": 225,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 88,
@@ -11285,7 +11890,7 @@
      ]
     },
     {
-     "id": 171,
+     "id": 226,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 152,
@@ -11308,7 +11913,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 227,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 216,
@@ -11331,7 +11936,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 228,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 124,
@@ -11354,7 +11959,7 @@
      ]
     },
     {
-     "id": 174,
+     "id": 229,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 254,
@@ -11377,7 +11982,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 230,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 788,
@@ -11400,7 +12005,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 231,
      "name": "ccSchachbrettKlein",
      "type": "moebel",
      "x": 551,
@@ -11423,7 +12028,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 232,
      "name": "wsrAutoLinks1",
      "type": "moebel",
      "x": 48,

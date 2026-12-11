@@ -159,6 +159,6 @@ He cooled a stranger's forehead for three days. #sprecher:ambrose #stimmung:laec
 For a hundred and sixty years I thought of Hale. Every day. #sprecher:ambrose #stimmung:nachdenklich
 And not once of the blacksmith. #sprecher:ambrose #stimmung:nachdenklich
 I wasn't waiting for the wrong man. Only ever for the one, and that's unfair. #sprecher:ambrose #stimmung:friedlich
-Tomorrow you'll finish it. You and {rivalin:young Miss Hale|young Master Hale}. #sprecher:ambrose #stimmung:friedlich
+Tomorrow you'll finish it, over in the saloon. You and {rivalin:young Miss Hale|young Master Hale}. #sprecher:ambrose #stimmung:friedlich
 I'll watch. That's lovelier than I expected. #sprecher:ambrose #stimmung:friedlich
 -> END

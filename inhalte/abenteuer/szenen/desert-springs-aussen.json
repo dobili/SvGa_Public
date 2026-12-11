@@ -895,9 +895,14 @@
       "feld": [12, 29]
     },
     {
-      "name": "bahnhof",
-      "feld": [32, 7]
+      "name": "motel",
+      "feld": [11, 29]
     },
+    {
+      "name": "motel",
+      "feld": [13, 29]
+    },
+    { "name": "bahnhof", "feld": [32, 7], "bereich": [19, 6, 36, 8] },
     {
       "name": "tankstelleTuer",
       "feld": [40, 12]

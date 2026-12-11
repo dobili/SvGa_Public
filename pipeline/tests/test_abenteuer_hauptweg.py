@@ -9,7 +9,7 @@ from pipeline.abenteuer.hauptweg import GEPRUEFT, alle_befunde, befunde, nennt
 from pipeline.abenteuer.hauptweg_flaeche import flaeche
 
 # Stand 11.12.2026: Akt 1 und 2 auf 0 (S1); Akt 3 und 4 übernimmt S2.
-OBERGRENZE = {1: 0, 2: 0, 3: 8, 4: 16}
+OBERGRENZE = {1: 0, 2: 0, 3: 0, 4: 0}
 
 
 def test_offene_befunde_je_akt_werden_nicht_mehr():

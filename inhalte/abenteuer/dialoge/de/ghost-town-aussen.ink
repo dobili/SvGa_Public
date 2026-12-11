@@ -239,7 +239,7 @@ Dann ist es noch besser, als ich dachte. #sprecher:ambrose #stimmung:lachtOhneSp
 {bleib:Ich war sehr gut im Gehen. Es ist ein seltsames Geschenk, am Ende gefragt zu werden.|Ich war sehr gut im Gehen. Du machst es mir leicht.} #sprecher:ambrose #stimmung:friedlich
 Über euch fällt ein Stern, lang und hell, bis hinter den Friedhof. #sprecher:erzaehler #teilchen:sternschnuppen #klang:sternschnuppe
 Ich habe mir auch etwas gewünscht. Ich bin tot, mir kann nichts mehr misslingen. #sprecher:ambrose #stimmung:lacht
-Dass du im Finale einen Fehler machst, einen kleinen, den du merkst. #sprecher:ambrose #stimmung:laechelt
+Dass du im Finale in der Capital Arena einen Fehler machst, einen kleinen, den du merkst. #sprecher:ambrose #stimmung:laechelt
 Und dass du danach den besten Zug deines Lebens spielst. #sprecher:ambrose #stimmung:laechelt
 * [„Das ist ein gemeiner Wunsch.“]
 - Es ist der schönste, den ich habe. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech

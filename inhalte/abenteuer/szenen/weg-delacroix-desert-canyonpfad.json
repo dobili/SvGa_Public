@@ -59,12 +59,6 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "wc14GleisSenkrecht",
-      "feld": [134, 3],
-      "versatz": [1, 0],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "dd13TunnelportalSandsteinFlach",
       "feld": [132, 0],
       "versatz": [9, 0],

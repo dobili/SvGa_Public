@@ -506,7 +506,10 @@ Was für ein unerträglicher, gewissenhafter Mensch. #sprecher:ambrose #stimmung
 Juno hat ein paar Schritte weiter gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler
 Was hat {rv_er} gewollt? #sprecher:juno #stimmung:nachdenklich
 * [Ihr die Karte zeigen]
-- Sie liest. Sie schlägt das Tagebuch auf und schreibt quer über die Seite: „Silicon Bay“. #sprecher:erzaehler
+- Sie liest. Sie dreht die Karte um und liest die Rückseite laut vor. #sprecher:erzaehler
+// Hauptweg (11.12.2026): Die Einladung nennt die Anreise wie jede Turniereinladung; Juno kennt den Fernbus von der Haltestelle.
+„Anreise: Fernbus bis zur Raststätte an der Schnellstraße, von dort zu Fuß über die Glasbrücke.“ Der Fernbus hält bei uns an der Schnellstraße. Ich hab das Schild jeden Tag gesehen. #sprecher:juno #stimmung:froh
+Sie schlägt das Tagebuch auf und schreibt quer über die Seite: „Silicon Bay“. #sprecher:erzaehler
 Nach kurzem Überlegen ein Fragezeichen dahinter. Mit Glitzer. #sprecher:erzaehler #bild:tagebuch_silicon_bay
 -> END
 

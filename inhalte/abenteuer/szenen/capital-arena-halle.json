@@ -400,6 +400,14 @@
       "auf_moebel": true
     },
     {
+      "name": "pressetisch",
+      "feld": [2, 13]
+    },
+    {
+      "name": "pressetisch",
+      "feld": [2, 14]
+    },
+    {
       "name": "fanshop",
       "feld": [25, 13],
       "auf_moebel": true

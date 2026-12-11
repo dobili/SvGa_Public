@@ -1,3 +1,11 @@
+Stand: 11.12.2026 abends (Haupt-Chat): **0.3.197** auf beta. Hauptweg ohne Pfeil (Grundsatz des
+Autors, R43): Prüfung hauptweg (S1), Akt 1 bis 4 je 0 offen, jeder neue Hinweis mit Anlass aus der
+Geschichte (S1 Akt 1/2, S2 Akt 3/4); Zielflächen mindestens 3 Felder, Auslösefläche `bereich` (S4,
+Bahnsteig Desert Springs ganz). Fähre und Fernbus nach Fahrplan (Hochwasserhilfe zuerst), Mama am
+Bahnhof mit Grund fürs Bleiben (S2). feldbelegung mit stabilem Schlüssel. Läufer DURCHLAUF_OHNE_PFEIL
+(S4). Wüstenstrecke mit Tunnelportalen und Gebäuden Desert Springs (S1 c13d616a1) wartet auf den
+Autor (Vorschau geschickt). pytest 2986, App 5413 grün.
+
 Stand: 11.12.2026 abends (Haupt-Chat): **0.3.196** auf beta. Übergang Akt 3 → 4 (S2): Zeitbrücken
 B5 bis B7, Questschritt 8 zum Highway, Mama nennt den Weg (Fernbus, Dots Auto), Prüfungen zeitbruecken
 Punkt 6 und test_abenteuer_aktende. Fahrten (S4): Held kommt nach Zug, Bus, Fähre und Schnellreise zu

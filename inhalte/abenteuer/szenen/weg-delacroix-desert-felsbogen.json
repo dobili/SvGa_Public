@@ -1001,6 +1001,8 @@
       "name": "aussichtspunkt",
       "feld": [81, 24]
     },
+    { "name": "aussichtspunkt", "feld": [80, 24] },
+    { "name": "aussichtspunkt", "feld": [82, 24] },
     {
       "name": "fundNieten",
       "feld": [52, 21]

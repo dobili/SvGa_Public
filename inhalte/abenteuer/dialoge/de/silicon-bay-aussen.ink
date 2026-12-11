@@ -333,6 +333,8 @@ Du klingst komisch, wenn du nichts erzählst. #sprecher:juno #stimmung:bitter
 - Sie geht los, klein und rot in dem ganzen Weiß, hinüber zur Brücke. Du siehst ihr nach, bis sie weg ist. #sprecher:erzaehler #gehe:juno>glasbruecke #schwenk:held
 Du stehst da mit einem Brett im Rucksack, einem Reisebrett in der Jackentasche und einem Tablet unter dem Arm. #sprecher:erzaehler
 Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #sprecher:erzaehler #musik:ambrose.fern #pause:4
+// Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
+Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt brauchen sie Hände. Ich nehme den Nachtbus. Treffen wir uns morgen früh an der Fähre? Das Turnier spielen sie trotzdem, in der Turnhalle.“ #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre

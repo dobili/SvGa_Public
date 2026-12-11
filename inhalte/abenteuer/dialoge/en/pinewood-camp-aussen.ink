@@ -290,6 +290,8 @@ That was always everything. #sprecher:ambrose #stimmung:friedlich #pause:2
 = stern
 A star falls above you. Mae cries out. #sprecher:erzaehler #klang:sternschnuppe
 You make a wish and know it won't come true. That's all right. #sprecher:erzaehler
+// Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
+Juno wrote that you’re heading to Ghost Town tomorrow. The dirt road behind the camp goes there, twenty miles. #sprecher:mae #stimmung:nachdenklich
 -> END
 
 === lagerfeuer_alltag ===

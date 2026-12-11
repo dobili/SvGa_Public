@@ -252,7 +252,7 @@ I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
 - The best in the state. She once beat me in nineteen moves, when I was sixteen. #sprecher:mutter #stimmung:lacht
 She plays endgames as if she had all the time in the world. Cold as a mountain. #sprecher:mutter #stimmung:nachdenklich
 // Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
-But first we go home. The coach leaves from the end of Main Street, where the highway begins. And in summer Dot's lending us her car, and we'll drive the highway up to Summit City. #sprecher:mutter #stimmung:laechelt
+But first we go home. The coach leaves from the end of Main Street, where the highway begins. And in summer Dot's lending us her car, and we'll drive the highway up to Summit City. Halfway there Dot always stops at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
 An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
 Black to move. #sprecher:erzaehler #pause:3
 -> END
@@ -264,11 +264,15 @@ Black to move. #sprecher:erzaehler #pause:3
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
 The train's about to leave. Where to? #sprecher:erzaehler
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
-{not highwayAufbruchGesehen:
+{endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Maple Falls.”} #sprecher:erzaehler
 }
 + [“To Port Delacroix.”]
-    {not highwayAufbruchGesehen: Mom stays at the motel. “Say hello to Miss Odile for me.” #sprecher:erzaehler}
+    // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
+    // oder Maple Falls). Vor dem Frühling wartet sie auf den gemeinsamen Fernbus, danach mit Dot auf die Highwayfahrt.
+    {endeAkt3Gesehen and not highwayAufbruchGesehen:
+        {brueckeFruehlingGesehen:Mama stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mama stays here; the room is paid until the coach leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
+    }
     The train rolls out of the little station, out into the desert. The mesas stay in the window for a long time. #sprecher:erzaehler #szenenbild:zugWueste
     // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
     {
@@ -280,7 +284,9 @@ The train's about to leave. Where to? #sprecher:erzaehler
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [“Home, to Maple Falls.”]
-    {not highwayAufbruchGesehen: Mom stays at the motel. “Call me when you get there.” #sprecher:erzaehler}
+    {endeAkt3Gesehen and not highwayAufbruchGesehen:
+        {brueckeFruehlingGesehen:Mama stays with Dot. “Call me when you get there. We’ll wait here for you.”|Mama stays here. “I’ll follow on the coach, the room is paid. Call me when you get there.”} #sprecher:erzaehler
+    }
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
     It isn't until the next morning that it stops in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")

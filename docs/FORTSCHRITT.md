@@ -1,3 +1,10 @@
+Stand: 11.12.2026 vormittags (Haupt-Chat): **0.3.191** auf beta. Weitere feine Bilder (S3: 39 Teile
+umgestellt, darunter 10 mit berichtigtem Rohbild; Farbtest für alle feinen Fassungen), Pops im
+Pavillon Riverton am Geländer, Juno bleibt bei der Einladung an der Stahlbrücke zurück (S1),
+Testspieler pendelt nicht mehr (S4). Alle Prüfungen grün (pytest 2956). Nächster Schritt: Wahl des
+Autors aus Mappe fein 1,5 (S3: 57 fein, 18 alt, 14 neu mit Gemini) in 0.3.192, Prüfseite der 14
+Gemini-Teile beim Autor, Gleishöhen und Brückendeck im Canyon (S1), Durchlauf Spielende (S4).
+
 Stand: 11.12.2026 morgens (Haupt-Chat): **0.3.190** auf beta. Farben der feinen Bilder an die
 Spielfassung angeglichen (Befund des Autors: 1,5-Fassungen blasser; S3, Dauertest Farbe), Ambrose
 nach Célestes Partie sichtbar (S4), Gus und Lob bei fehlerfreien Runden in Akt 1–2 (S1), Mama an der

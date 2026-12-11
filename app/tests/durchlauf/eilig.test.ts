@@ -4,7 +4,7 @@
  * umdrehen; ausgeschaltet tut er nichts davon.
  */
 import { describe, expect, it } from "vitest";
-import { Eiliger, ERSTE_MAX, ladenZu } from "./eilig";
+import { Eiliger, ERSTE_MAX, ladenZu, REVANCHEN_MAX } from "./eilig";
 import type { Knopf } from "./lage";
 
 const knopf = (text: string, fenster: string, klasse: string): Knopf =>
@@ -13,11 +13,22 @@ const knopf = (text: string, fenster: string, klasse: string): Knopf =>
 describe("eiliger Spieler", () => {
   it("nimmt die erste Antwort, auf dieselbe Frage aber nur ERSTE_MAX-mal", () => {
     const e = new Eiliger(true);
-    const wahlen = ["Noch eine.", "Nicht jetzt."];
+    const wahlen = ["Spielen wir.", "Nicht jetzt."];
     for (let i = 0; i < ERSTE_MAX; i++) expect(e.antwort("Noch eine Partie?", wahlen)).toBe(0);
     // Sonst spielte er ewig Revanche: danach wählt der gewöhnliche Durchlauf.
     expect(e.antwort("Noch eine Partie?", wahlen)).toBeNull();
     expect(e.antwort("Willst du spielen?", wahlen)).toBe(0);
+  });
+
+  it("spielt je Gegner höchstens REVANCHEN_MAX Revanchen, auch wenn die Frage wechselt", () => {
+    const e = new Eiliger(true);
+    const wahlen = ["Noch eine.", "Gleich."];
+    // Derya fragt nach jedem Sieg mit anderen Worten (Spieler-Durchlauf eilig, 10.12.2026).
+    const fragen = ["Ups. Gut gespielt.", "Schon wieder?", "Das ist unheimlich."];
+    const wahl = fragen.map((f) => e.antwort(f, wahlen, "Derya"));
+    expect(wahl).toEqual([...Array<number>(REVANCHEN_MAX).fill(0), 1]);
+    // Ein anderer Gegner bekommt seine eigenen Revanchen.
+    expect(e.antwort("Noch eine?", wahlen, "Ella")).toBe(0);
   });
 
   it("tippt jedes zweite „Weiter“ doppelt und blättert regelmäßig im Tagebuch", () => {

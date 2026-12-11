@@ -25,6 +25,7 @@ import { erfuellt } from "../../src/abenteuer/regeln/bedingung";
 import { variablenAusBesitz } from "../../src/abenteuer/regeln/dialogvariablen";
 import { ohneFigurenNachBedingung } from "../../src/abenteuer/regeln/figurbedingung";
 import { begleiterFuer, type Ortsbegleiter } from "../../src/abenteuer/regeln/gefolge";
+import { sitznachbarn } from "./sitznachbarn";
 import { karteNachUhr } from "./uhrwelt";
 import type { Abenteuerstand } from "../../src/abenteuer/schnittstelle/spielstand";
 
@@ -254,7 +255,9 @@ export function kartenwissen(
   const uebergaenge = namen.filter((n) => regelFuer(fund.ort, kennung, n)?.art === "uebergang");
   const ausloeser = mitDurchgaengen(karte, daten.moebel, KACHEL, roh, uebergaenge); // wie die Szene
   const gesperrt = sperrkacheln(karte, daten.moebel, KACHEL);
-  const frei = freiMitMitte(karte, daten.moebel, KACHEL, gesperrt);
+  const sitzend = sitznachbarn(karte, KACHEL); // Sitzende breiter als ihre Kachel (sitznachbarn.ts)
+  const mitte = freiMitMitte(karte, daten.moebel, KACHEL, gesperrt);
+  const frei = (x: number, y: number) => mitte(x, y) && !sitzend.has(`${x},${y}`);
   const belebt = new Set(
     laufwege(karte, KACHEL).flatMap((w) => w.felder.map((f) => `${f.x},${f.y}`)),
   );

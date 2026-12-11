@@ -37,6 +37,16 @@ const SCHNEE_FARBE = [
 ] as const;
 const KANAELE = 4;
 
+/**
+ * Eine Länge in Spielpixeln als ganze Texturpixel eines Bildes in `fein`-facher Auflösung
+ * (Katalogfeld `quelle_fein`, oberwelt/feinbild.ts), mindestens 1. Warum (Auftrag 10.12.2026):
+ * Kappen, Umrisse und Fußzeilen sollen auf feinen Bildern im Spiel gleich dick wirken wie auf
+ * normalen. Beispiel: 2 Spielpixel bei fein 1,5 → 3 Texturpixel.
+ */
+export function inTextur(spielpixel: number, fein: number): number {
+  return Math.max(1, Math.round(spielpixel * fein));
+}
+
 /** Farbton, Helligkeit, Sättigung (je 0 bis 1) wie colorsys.rgb_to_hls. */
 export function hls(r: number, g: number, b: number): readonly [number, number, number] {
   const [rr, gg, bb] = [r / VOLL, g / VOLL, b / VOLL];
@@ -148,18 +158,20 @@ function faerbeStrecke(
  * Schneekappe (35 %, mindestens 2 Pixel), darunter und tiefer Wintergrün; dunkle Ränder bleiben;
  * alles andere wie `winterfarbe` ohne Wasser. Herbstbäume tragen die Kappe auf ihrem warmen Laub.
  * Beispiel: 10 hellgrüne Pixel → 4 Schnee, 6 Wintergrün. `hecke` (lange Hecke Nord-Süd): stattdessen
- * `heckenschnee`.
+ * `heckenschnee`. `fein`: Bild in feiner Auflösung, die Mindestkappe zählt in Spielpixeln.
  */
 export function faerbeMoebelDaten(
   daten: Uint8ClampedArray,
   breite: number,
   hoehe: number,
   hecke = false,
+  fein = 1,
 ): void {
   if (hecke) {
-    heckenschnee(daten, breite, hoehe);
+    heckenschnee(daten, breite, hoehe, fein);
     return;
   }
+  const mindestens = inTextur(KAPPE_MINDESTENS, fein);
   const herbst = istHerbstbaum(daten);
   for (let x = 0; x < breite; x++) {
     const index = (y: number) => (y * breite + x) * KANAELE;
@@ -174,7 +186,7 @@ export function faerbeMoebelDaten(
       }
       let ende = y;
       while (ende < hoehe && istLaub(daten, index(ende), herbst)) ende++;
-      const kappe = erste ? Math.max(KAPPE_MINDESTENS, Math.ceil((ende - y) * KAPPE_ANTEIL)) : 0;
+      const kappe = erste ? Math.max(mindestens, Math.ceil((ende - y) * KAPPE_ANTEIL)) : 0;
       faerbeStrecke(daten, index, y, ende, kappe, herbst);
       erste = false;
       y = ende;
@@ -187,12 +199,20 @@ export function faerbeMoebelDaten(
  * Warum (Fotos des Autors 9.12.2026): Die Hecke trug oben eine Kappe wie ein Baum; von oben sieht man
  * bei ihr aber fast nur die Oberseite. Schnee je Spalte bis HECKE_FUSS über dem untersten deckenden
  * Pixel; Pixel am Rand der Form bleiben Umriss in Wintergrün. Wie heckenschnee in winter.py.
- * Beispiel: Spalte mit 40 deckenden Pixeln → 35 Schnee, 1 Umriss oben, 4 Fuß.
+ * Beispiel: Spalte mit 40 deckenden Pixeln → 35 Schnee, 1 Umriss oben, 4 Fuß. Bei `fein` 1,5 sind
+ * Umriss und Fuß in Spielpixeln gleich dick (2 und 6 Texturpixel).
  */
-export function heckenschnee(daten: Uint8ClampedArray, breite: number, hoehe: number): void {
+export function heckenschnee(
+  daten: Uint8ClampedArray,
+  breite: number,
+  hoehe: number,
+  fein = 1,
+): void {
   const alt = Uint8ClampedArray.from(daten);
+  const heckenfuss = inTextur(HECKE_FUSS, fein);
+  const umriss = inTextur(1, fein);
   const fuss =
-    hoehe >= breite ? HECKE_FUSS : Math.max(HECKE_FUSS, Math.round(hoehe * HECKE_FRONT_WAAGRECHT));
+    hoehe >= breite ? heckenfuss : Math.max(heckenfuss, Math.round(hoehe * HECKE_FRONT_WAAGRECHT));
   const deckend = (x: number, y: number): boolean =>
     x >= 0 && x < breite && y >= 0 && y < hoehe && (alt[(y * breite + x) * KANAELE + 3] ?? 0) > 0;
   for (let x = 0; x < breite; x++) {
@@ -202,10 +222,10 @@ export function heckenschnee(daten: Uint8ClampedArray, breite: number, hoehe: nu
       if (!deckend(x, y)) continue;
       const i = (y * breite + x) * KANAELE;
       const rand = !(
-        deckend(x + 1, y) &&
-        deckend(x - 1, y) &&
-        deckend(x, y + 1) &&
-        deckend(x, y - 1)
+        deckend(x + umriss, y) &&
+        deckend(x - umriss, y) &&
+        deckend(x, y + umriss) &&
+        deckend(x, y - umriss)
       );
       const [r, g, b] = [alt[i] ?? 0, alt[i + 1] ?? 0, alt[i + 2] ?? 0];
       [daten[i], daten[i + 1], daten[i + 2]] =
@@ -238,14 +258,20 @@ function hausfarbe(r: number, g: number, b: number): Farbe {
 }
 
 /** Zeilen [von, bis) der Schneehaube in Spalte x: nach dem Umriss bis zur dunklen Linie. */
-function haube(alt: Uint8ClampedArray, breite: number, hoehe: number, x: number): [number, number] {
+function haube(
+  alt: Uint8ClampedArray,
+  breite: number,
+  hoehe: number,
+  x: number,
+  umrissMax = DACH_UMRISS,
+): [number, number] {
   const index = (y: number) => (y * breite + x) * KANAELE;
   let y = 0;
   while (y < hoehe && (alt[index(y) + 3] ?? 0) === 0) y++;
-  const ende = Math.min(hoehe, y + Math.max(DACH_UMRISS, Math.floor(hoehe * DACH_ANTEIL)));
+  const ende = Math.min(hoehe, y + Math.max(umrissMax, Math.floor(hoehe * DACH_ANTEIL)));
   for (
     let umriss = 0;
-    y < ende && umriss < DACH_UMRISS && helligkeit(alt, index(y)) < DACH_DUNKEL;
+    y < ende && umriss < umrissMax && helligkeit(alt, index(y)) < DACH_DUNKEL;
     umriss++
   )
     y++;
@@ -329,12 +355,14 @@ export function dachende(dach: number | readonly number[], breite: number, x: nu
  * Dach lief der Schnee über die Fassade, auf dunklen Schindeln endete er in weißen Streifen.
  * Als Liste: Stützstellen über die Breite (`dachende`), für Giebel und Pavillondach (Durchsicht
  * Riverton 6.12.2026: eine einzige Zeile ließ an schrägen Traufen Streifen stehen).
+ * `fein`: Umriss und Glättung zählen in Spielpixeln (feines Bild, oberwelt/feinbild.ts).
  */
 export function dachschnee(
   daten: Uint8ClampedArray,
   breite: number,
   hoehe: number,
   dach?: Dachangabe,
+  fein = 1,
 ): void {
   const alt = Uint8ClampedArray.from(daten);
   for (let i = 0; i < daten.length; i += KANAELE) {
@@ -349,9 +377,11 @@ export function dachschnee(
     flaechenschnee(daten, alt, breite, hoehe, dach);
     return;
   }
-  const hauben = Array.from({ length: breite }, (_, x) => haube(alt, breite, hoehe, x));
+  const umriss = inTextur(DACH_UMRISS, fein);
+  const glaettung = inTextur(DACH_GLAETTUNG, fein);
+  const hauben = Array.from({ length: breite }, (_, x) => haube(alt, breite, hoehe, x, umriss));
   hauben.forEach(([anfang, eigenesEnde], x) => {
-    const nachbarn = hauben.slice(Math.max(0, x - DACH_GLAETTUNG), x + DACH_GLAETTUNG + 1);
+    const nachbarn = hauben.slice(Math.max(0, x - glaettung), x + glaettung + 1);
     const ende =
       dach === undefined
         ? Math.min(eigenesEnde, ...nachbarn.filter(([a, e]) => a < e).map(([, e]) => e))

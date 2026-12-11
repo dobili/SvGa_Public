@@ -1047,6 +1047,8 @@
     },
     "sd12Muschel": {
       "quelle": "spiel/eigene/muschel.png",
+      "quelle_fein": "spiel/eigene/f15/muschel.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

@@ -95,5 +95,19 @@ describe("Sturer Spieler (DURCHLAUF_NUR_HAUPTQUEST)", () => {
     const sonst = new Planer(daten).naechstes(stand);
     expect(stur?.grund).toBe("Beginn von summitCity.endspiel");
     expect(sonst?.grund).not.toBe("Beginn von summitCity.endspiel");
+    // Mit dem Hinweis „Was jetzt?“ im Tagebuch folgt auch der gewöhnliche Spieler dem Pfeil zum
+    // Diner, über den Highway statt mit dem Zug zurück (Akt-4-Lauf, 10.12.2026).
+    const mitHinweis = {
+      ...stand,
+      dialogvariablen: Object.fromEntries(
+        ["ersterAbendGesehen", "ersteNachtGesehen", "junoGetroffen", "clubBeigetreten"].map((v) => [
+          v,
+          true,
+        ]),
+      ),
+    };
+    const gefolgt = new Planer(daten).naechstes(mitHinweis);
+    expect(gefolgt?.grund).toBe("Was jetzt?");
+    expect(gefolgt?.karte).toBe("wegDesertSummit.diner");
   });
 });

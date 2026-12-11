@@ -13,10 +13,14 @@
  */
 import { t, type Textschluessel } from "../../i18n/sprache";
 
-/** Ein Eintrag des Glossars: die Kennung, wie sie am Brett steht, und ihre Bedeutung. */
+/**
+ * Ein Eintrag des Glossars: die Kennung, wie sie am Brett steht, ihre Bedeutung in ein bis drei
+ * Wörtern und, in der vollständigen Erklärung einer Karte, ein ganzer Satz für Leser ohne Buch.
+ */
 export interface Kennungseintrag {
   readonly kennung: string;
   readonly text: string;
+  readonly lang?: string;
 }
 
 /** Trennzeichen mehrerer Kennungen auf einem Feld („W1·W6“, analyse/k7-warnsignale.ts). */
@@ -33,14 +37,28 @@ const WARNSIGNALE: Readonly<Record<string, Textschluessel>> = {
   W7: "kennung.w7",
 };
 
-/** Regel: Kapitel 5, Bauernschwächen; Schlüssel des Kürzels und seine Bedeutung. */
-const BAUERNKUERZEL: readonly (readonly [Textschluessel, Textschluessel])[] = [
-  ["bauern.kuerzel.doppel", "kennung.bauer.doppel"],
-  ["bauern.kuerzel.rueck", "kennung.bauer.rueck"],
-  ["bauern.kuerzel.isolani", "kennung.bauer.isolani"],
-  ["bauern.kuerzel.haengend", "kennung.bauer.haengend"],
-  ["bauern.kuerzel.basis", "kennung.bauer.basis"],
-  ["bauern.kuerzel.ungesund", "kennung.bauer.ungesund"],
+/** Ganze Sätze zu den Warnsignalen (Kartenerklärung für Leser ohne Buch, 10.12.2026). */
+const WARNSIGNALE_LANG: Readonly<Record<string, Textschluessel>> = {
+  W1: "kennung.lang.w1",
+  W2: "kennung.lang.w2",
+  W3: "kennung.lang.w3",
+  W4: "kennung.lang.w4",
+  W5: "kennung.lang.w5",
+  W6: "kennung.lang.w6",
+  W7: "kennung.lang.w7",
+};
+
+/** Regel: Kapitel 4, die fünf Warnsignale; Kapitel 7 ergänzt W6 und W7. */
+const SIGNALE_KAPITEL_4 = ["W1", "W2", "W3", "W4", "W5"];
+
+/** Regel: Kapitel 5, Bauernschwächen; Kürzel, Bedeutung und ganzer Satz. */
+const BAUERNKUERZEL: readonly (readonly [Textschluessel, Textschluessel, Textschluessel])[] = [
+  ["bauern.kuerzel.doppel", "kennung.bauer.doppel", "kennung.lang.doppel"],
+  ["bauern.kuerzel.rueck", "kennung.bauer.rueck", "kennung.lang.rueck"],
+  ["bauern.kuerzel.isolani", "kennung.bauer.isolani", "kennung.lang.isolani"],
+  ["bauern.kuerzel.haengend", "kennung.bauer.haengend", "kennung.lang.haengend"],
+  ["bauern.kuerzel.basis", "kennung.bauer.basis", "kennung.lang.basis"],
+  ["bauern.kuerzel.ungesund", "kennung.bauer.ungesund", "kennung.lang.ungesund"],
 ];
 
 /** Werkzeuge, die Warnsignale auf Felder schreiben. */
@@ -74,8 +92,8 @@ function teilbedeutung(werkzeug: string, teil: string): Kennungseintrag[] {
   const signal = WARNSIGNALE[teil];
   if (MIT_WARNSIGNALEN.has(werkzeug) && signal) return [{ kennung: teil, text: t(signal) }];
   if (werkzeug === "k5-bauern") {
-    const paar = BAUERNKUERZEL.find(([kuerzel]) => t(kuerzel) === teil);
-    return paar ? [{ kennung: teil, text: t(paar[1]) }] : [];
+    const eintrag = BAUERNKUERZEL.find(([kuerzel]) => t(kuerzel) === teil);
+    return eintrag ? [{ kennung: teil, text: t(eintrag[1]) }] : [];
   }
   if (werkzeug === "k7-erzwingend") return kandidatenteile(teil);
   return [];
@@ -102,4 +120,50 @@ export function kennungsglossar(
       if (!eintraege.some((v) => v.kennung === e.kennung)) eintraege.push(e);
   }
   return { eintraege, unbekannt };
+}
+
+/** Alle Teile einer Kandidatenbeschriftung der Taktikspürnase mit ganzem Satz. */
+function alleKandidatenteile(): Kennungseintrag[] {
+  const teil = (kennung: string, kurz: Textschluessel, lang: Textschluessel) => ({
+    kennung,
+    text: t(kurz),
+    lang: t(lang),
+  });
+  return [
+    teil(t("kennung.kandidat.nummerZeichen"), "kennung.kandidat.nummer", "kennung.lang.nummer"),
+    teil("+", "kennung.kandidat.schach", "kennung.lang.schach"),
+    teil("x", "kennung.kandidat.schlag", "kennung.lang.schlag"),
+    teil(t("erzwingend.kuerzel.drohung"), "kennung.kandidat.drohung", "kennung.lang.drohung"),
+    teil("!", "kennung.kandidat.bester", "kennung.lang.bester"),
+  ];
+}
+
+/**
+ * Alle Kennungen, die ein Werkzeug schreiben kann, mit ganzem Satz: für die vollständige
+ * Zeichenerklärung einer Karte (Wunsch des Autors, 10.12.2026: „sind die ausreichend erläutert
+ * für jemanden, der das Buch nicht hat“). Die Kartenlehre zeigte bis dahin nur, was auf ihrem
+ * Beispielbrett stand, etwa W1, W2 und W6 von sieben Warnsignalen.
+ * Eingabe: Werkzeug. Ausgabe: Einträge in der Reihenfolge des Buches; [] ohne Kennungen.
+ * Beispiel: alleKennungen("k7-warnsignale") → W1 bis W7; alleKennungen("k4-warnsignale") → W1
+ * bis W5 (Kapitel 4 kennt nur fünf).
+ */
+export function alleKennungen(werkzeug: string): Kennungseintrag[] {
+  if (MIT_WARNSIGNALEN.has(werkzeug)) {
+    const signale = Object.keys(WARNSIGNALE).filter(
+      (w) => werkzeug !== "k4-warnsignale" || SIGNALE_KAPITEL_4.includes(w),
+    );
+    return signale.map((w) => ({
+      kennung: w,
+      text: t(WARNSIGNALE[w] ?? "kennung.w1"),
+      lang: t(WARNSIGNALE_LANG[w] ?? "kennung.lang.w1"),
+    }));
+  }
+  if (werkzeug === "k5-bauern")
+    return BAUERNKUERZEL.map(([kuerzel, kurz, lang]) => ({
+      kennung: t(kuerzel),
+      text: t(kurz),
+      lang: t(lang),
+    }));
+  if (werkzeug === "k7-erzwingend") return alleKandidatenteile();
+  return [];
 }

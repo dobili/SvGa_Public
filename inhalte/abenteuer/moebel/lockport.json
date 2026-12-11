@@ -1446,6 +1446,8 @@
     },
     "ld20Dorfbaeckerei": {
       "quelle": "spiel/eigene/baeckerei_lockport.png",
+      "quelle_fein": "spiel/eigene/f15/baeckerei_lockport.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 144,
       "dach": [

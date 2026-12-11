@@ -9,7 +9,7 @@
  * Bildpunkte (3 Spielpixel → 4,5); ungerundet zeigte ein Zuschnitt eine halbe Spalte des Nachbarn.
  * Rolle im Gesamtbild: moebel.ts (Rahmen, Zuschnitt, Dach), teilbereiche.ts (inBildpixeln).
  */
-import { type Dachangabe, istFlaechenliste, type Schneeflaeche } from "./winter";
+import { type Dachangabe, dachSkaliert, istFlaechenliste, type Schneeflaeche } from "./winter";
 
 /** Bildpunkte je Spielpixel eines Möbels (moebel.json `fein`, jede Zahl über 0), sonst 1. */
 export function feinheit(angabe: { readonly fein?: number }): number {
@@ -21,13 +21,17 @@ export function bildpunkte(spielpixel: number, fein: number): number {
   return Math.round(spielpixel * fein);
 }
 
-/** Katalogfeld `dach` in Zeilen der feinen Textur (Zahl oder jede Stützstelle). 7, fein 1,5 → 11. */
+/**
+ * Katalogfeld `dach` in Bildpixeln der feinen Textur (Zahl, jede Stützstelle, jede Kante einer
+ * Schneefläche, winter.ts dachSkaliert), auf ganze Bildpixel gerundet. 7, fein 1,5 → 11.
+ */
 export function dachfein(dach: Dachangabe, fein: number): Dachangabe {
-  if (typeof dach === "number") return bildpunkte(dach, fein);
-  // Schneeflächen (winter.ts, S3 9.12.2026): jede Flächenkante umrechnen.
-  if (istFlaechenliste(dach))
-    return dach.map((f) => f.map((z) => bildpunkte(z, fein)) as unknown as Schneeflaeche);
-  return (dach as readonly number[]).map((d) => bildpunkte(d, fein));
+  const skaliert = dachSkaliert(dach, fein);
+  if (typeof skaliert === "number") return Math.round(skaliert);
+  if (istFlaechenliste(skaliert)) {
+    return skaliert.map((f) => f.map((z) => Math.round(z)) as unknown as Schneeflaeche);
+  }
+  return (skaliert as readonly number[]).map((z) => Math.round(z));
 }
 
 /**

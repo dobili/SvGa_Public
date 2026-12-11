@@ -1,14 +1,22 @@
 """Dauertest „Seitenwände der Felsen“ (pipeline/abenteuer/felskante.py, Befund 13 des Autors).
 
 Warum: Seitenwände standen neben einer Südwand oder brachen ab und setzten versetzt wieder an
-(Fotos 12 und 13, 10.12.2026) oder
-standen als Stummel von einer Reihe über einer tieferen Kante (Foto 11). Die Zahl der offenen Befunde darf nur sinken (Ziel 0); die übrigen
-Tests prüfen die Regeln an kleinen Rastern.
+(Fotos 12 und 13, 10.12.2026) oder standen als Stummel von einer Reihe über einer tieferen Kante
+(Foto 11). Die Zahl der offenen Befunde darf nur sinken (Ziel 0); die übrigen Tests prüfen die
+Regeln an kleinen Rastern.
 """
 
 import json
 
-from pipeline.abenteuer.felskante import GEPRUEFT, alle_befunde, befunde, leisten, streifen, stummel, unterbrochen
+from pipeline.abenteuer.felskante import (
+    GEPRUEFT,
+    alle_befunde,
+    befunde,
+    leisten,
+    streifen,
+    stummel,
+    unterbrochen,
+)
 from pipeline.abenteuer.kartenbau import INHALTE
 
 # Stand 10.12.2026 nachts: 0 offen (Diner behoben, 8 pixelgleiche Stellen in GEPRUEFT). Nur senken.

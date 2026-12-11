@@ -69,6 +69,7 @@ VAR angesprochen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR tageszeit = "tag"
 VAR amplatz = true
+VAR reiheTheoFehlerfrei = false
 
 // ---------------------------------------------------------------- Dr. Lin
 
@@ -234,7 +235,8 @@ I've never looked at my class's game reports that closely. #sprecher:lin #stimmu
 
 === theo_karte ===
 ~ lernkarteZielkompass = true
-Center, development, king. All three, every time. #sprecher:theo #stimmung:nachdenklich #brett:zentrum
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+Center, development, king. {reiheTheoFehlerfrei:All three, every time.|You think of all three.} #sprecher:theo #stimmung:nachdenklich #brett:zentrum
 Not everyone has that. #sprecher:theo #stimmung:nachdenklich
 {hatKarteZielkompass:
     He holds out a card to you and then sees you already have it. He nods as if he'd expected that. #sprecher:erzaehler

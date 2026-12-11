@@ -10108,3 +10108,27 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   gerundet, Teilbereiche an gemeinsamen Kanten gleich (oberwelt/feinbild.ts). Masken, Sortierlinie
   und Platten bleiben in Spielpixeln; Paketbau übernimmt `fein` aus dem Katalog; Vorschauen und
   Editor nutzen weiter die grobe `quelle`.
+- Kein waagerechter Überlauf in Dialogen (Befund des Autors 10.12.2026, Ambrose mit Buchknopf): Der
+  Dialogkopf bricht um, Dialogknöpfe sind höchstens so breit wie das Fenster und brechen lange
+  Wörter um, das Dialogfenster rollt nie seitlich (overflow-x: hidden). Oberflächentest
+  abenteuer-ueberlauf.spec.ts (320 bis 390 px) und im Fenstertest die Prüfung „rollt seitlich“.
+
+- Köpfe der Figuren (Befund 44/45, 10.12.2026 abends): Alle bestehenden Figuren bleiben im Original,
+  auch die 75 mit großem Kopf (Kopfanteil 0,55 und mehr). Nachbessern durch Wegschneiden von Haar-
+  und Hutzeilen war möglich, stieß aber an Grenzen (Hüte, Knoten, Bärte, Gesichter breiter als
+  Delgados Kopf). Mappe, Werkzeuge und Wahlen liegen im privaten Repository unter
+  arbeit/koepfe/. Neue Figuren: Kopfanteil höchstens 0,52 (docs/spiel/24_Figuren_und_Portraets.md).
+- Winterfärbung auf feinen Bildern (Auftrag 10.12.2026, Bäume und Natur mit fein 1,5): Längen der
+  Färbung zählen in Spielpixeln (winter.ts inTextur): Mindestkappe, Heckenfuß und Heckenumriss,
+  Dachumriss und Glättung, beim kahlen Baum Fußabstand, Randschatten, Strichbreite von Stamm und
+  Ästen und das Schleiermuster. Möbel tragen `fein` in ihr Texturteil (moebel.ts teileJeTextur).
+  Vergleichstest winterfein.test.ts (normal gegen 1,5 im Spielmaßstab gleich).
+- Steuerhinweise nur einmal (S1, Durchlauf Akt 1 und 2, 11.12.2026: „Leg den Daumen auf den
+  Joystick“ vor dem Haus und noch einmal im Wohnzimmer): Ein Hinweis gilt auch dann als gelesen,
+  wenn ihn ein Fenster oder Kartenwechsel unterbricht, sofern er schon 3 s stand (steuerhinweise.ts
+  GELESEN_MS, useSteuerhinweis.ts). Kürzer Gezeigtes kommt weiter wieder.
+- Runden fehlerfrei (Vorschlag S1, 11.12.2026): Neben `<name>Bestanden` (ab 70 Prozent) setzt die
+  Hülle `<name>Fehlerfrei` (Kurz- und Langform, etwa `reiheSamFehlerfrei`,
+  `mapleFallsReiheSamFehlerfrei`), wenn jede Aufgabe ohne Hilfe richtig war; beim Simultan, wenn
+  jedes Brett gewonnen ist (regeln/dialogvariablen.ts variablenNachRunde). Texte wie „alles
+  richtig“ fragen danach; die Ink-Datei braucht dazu `VAR …Fehlerfrei = false`.

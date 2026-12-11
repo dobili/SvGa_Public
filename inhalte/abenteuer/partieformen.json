@@ -52,6 +52,15 @@
         "pinewoodCamp.strandturnier3"
       ],
       "mindestens": 2
+    },
+    {
+      "kennung": "portDelacroix.simultan",
+      "begegnungen": [
+        "portDelacroix.simultan1",
+        "portDelacroix.simultan2",
+        "portDelacroix.simultan3"
+      ],
+      "mindestens": 2
     }
   ]
 }

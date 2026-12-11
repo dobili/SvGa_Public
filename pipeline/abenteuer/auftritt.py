@@ -105,7 +105,7 @@ def gesetzte_variablen(zeile: str) -> set[str]:
     for kennung in RUNDE.findall(zeile):
         *ort, kurz = kennung.split(".")
         for vorne in (kurz, "".join(ort) + _gross(kurz)):
-            gesetzt |= {f"{vorne}Bestanden", f"{vorne}Versucht"}
+            gesetzt |= {f"{vorne}Bestanden", f"{vorne}Versucht", f"{vorne}Fehlerfrei"}
     gesetzt |= {f"gefunden{_gross(f)}" for f in FUND.findall(zeile)}
     return gesetzt
 

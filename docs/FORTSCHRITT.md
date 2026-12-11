@@ -1,3 +1,29 @@
+Stand: 11.12.2026 früh (Haupt-Chat): **0.3.189** auf beta. Funde aus den Spieler-Durchläufen
+Akt 1–4 (S1, S4): Angel-Brücke ohne Umweg über Ironwood, Rückmeldungen nach Runden nur bei
+fehlerfreier Runde mit vollem Lob (neue Dialogvariable `<name>Fehlerfrei`, S4; Texte S1, S2),
+Zeitangaben in Akt 1–2, Steuerhinweis nur einmal, Schwenktest unter WebKit robust, Bully-Münzen-
+Test überspringt ohne inkjs (Actions). Alle Prüfungen grün (pytest 2955). Nächster Schritt:
+Planer-Verbesserungen und Ambrose-Sichtbarkeit nach Célestes Partie (S4) in 0.3.190, Durchlauf Akt 2.
+
+Stand: 11.12.2026 nachts (Haupt-Chat): **0.3.188** auf beta. Befunde 10.12. abends umgesetzt:
+Canyon (S1: Gleis, Brückenpfeiler, Brücke über die Schlucht, Felsbogen, Kletterhaken, Randkacheln,
+Felskanten, neue Prüfung felskante 0 offen), Dialoge (S2: Zettel von Miss Odile am Bauzaun statt im
+Schuppen, echtes Simultan gegen drei Kinder in der Turnhalle, Skaterin fährt los, alter Mann öffnet
+und reicht das Brett heraus), Pfeil der Versöhnung in Desert Springs mit Umweg zu Holloway (Fund 1
+aus S4s Durchlauf Akt 3). Fein 1,5 für weitere Teile (S3, Obergrenze 162). Alle Prüfungen grün
+(pytest 2955). Nächster Schritt: Durchläufe Akt 1–2 (S1) und Akt 4/eilig (S4), Mappe beim Autor.
+
+Stand: 10.12.2026 nachts (Haupt-Chat): **0.3.187** auf beta. Gemini-Teile in fein 1,5 (Entscheidung
+des Autors): App zeichnet jede `fein` mit gerundetem Zuschnitt (S4 feinbild.ts), Winterfärbung in
+Spielpixeln (S4), rund 160 Katalogeinträge aus den Rohbildern umgerechnet (S3: Fähre, Hafen,
+Geisterstadtfassaden, Kreolhäuser mit Flutstrich, Natur mit Farbangleich, Schilder in doppelter
+Schrift), Mappe der Neubestell-Kandidaten wartet auf den Autor. Befunde 10.12.: Übergänge
+erkennbar (Fähre über Kapitän und Reling, Gangway, Wege bis zum Rand; Pfeilgraph kennt die
+Überfahrt), Glasbrücke, Vorstellungen nur einmal, Pelikane fliehen, Dialogfenster ohne seitliches
+Scrollen, Antiquariat-Vitrine, Hutschachtel, alter Mann an der Tür, Céleste geht hinaus (S2/S3/S4),
+Kartenerklärung (App-Chat). Offen für 0.3.188: Canyon (S1), Zettel am Bauzaun (Szene tauschen),
+Simultan in der Turnhalle (S2).
+
 Stand: 10.12.2026 abends (Haupt-Chat): **0.3.186** auf beta. Fähre Gulf Star zweiter Schritt (S2
 0a106841b): feste Deckbänke, Rettungsinseln, Pilzlüfter, Westenkiste, Klampen, Rauchverbot, Decktisch
 aus S3s Gemini-Teilen. Davor 0.3.185: Zeitwertung nach spiel/ (Startpfad der Buch-Fassung ohne

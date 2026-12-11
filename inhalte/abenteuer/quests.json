@@ -1886,6 +1886,10 @@
           "ereignis": {
             "art": "aufgaben",
             "runde": "portDelacroix.simultan"
+          },
+          "ziel": {
+            "karte": "portDelacroix.turnhalle",
+            "objekt": "odile"
           }
         },
         {
@@ -1909,6 +1913,15 @@
             "karte": "portDelacroix.musikhaus",
             "objekt": "schild"
           },
+          "umwege": [
+            {
+              "wenn": "nadelDesertSprings < 1",
+              "ziel": {
+                "karte": "portDelacroix.aussen",
+                "objekt": "zettelMusikhaus"
+              }
+            }
+          ],
           "wirkungen": [
             {
               "art": "karte",
@@ -2058,7 +2071,16 @@
           "ziel": {
             "karte": "wegDelacroixDesert.felsbogen",
             "objekt": "aussichtspunkt"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht brueckeHollowayGesehen",
+              "ziel": {
+                "karte": "wegDelacroixDesert.canyonpfad",
+                "objekt": "holloway"
+              }
+            }
+          ]
         },
         {
           "text": "quest.versoehnung.schritt3",

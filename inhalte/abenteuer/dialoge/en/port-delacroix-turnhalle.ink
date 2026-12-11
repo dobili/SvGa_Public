@@ -33,6 +33,7 @@
 
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
+EXTERNAL beginneSimultan(kennung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
@@ -54,6 +55,8 @@ VAR bretterGesammelt = 0
 VAR reiheRemyBestanden = false
 VAR reiheLouBestanden = false
 VAR portDelacroixSimultanBestanden = false
+VAR portDelacroixSimultanVersucht = false
+VAR portDelacroixSimultanPunkte = 0
 VAR simultanGedankt = false
 VAR ausgangPortDelacroixClubkampf = ""
 VAR nadelPortDelacroix = 0
@@ -81,6 +84,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR reiheLouFehlerfrei = false
 
 // ---------------------------------------------------------------- Der Vorwurf
 
@@ -194,6 +198,7 @@ From the tent in front of the gym comes the trumpet. It only plays the slow part
 {
 - not tiefpunktGesehen: -> vorwurf
 - portDelacroixSimultanBestanden and not simultanGedankt: -> odile_nach_simultan
+- portDelacroixSimultanVersucht and not portDelacroixSimultanBestanden: -> odile_simultan_nochmal
 - nadelPortDelacroix > clubkampfPortDelacroixNadel: -> odile_nach_partie
 - revanchePortDelacroix: -> odile_nach_revanche
 - ausgangPortDelacroixClubkampf == "niederlage" and not odileHandGegeben: -> odile_nach_partie
@@ -371,18 +376,55 @@ Not yet. #sprecher:erzaehler
 The boards are here, now we need money for the roof. #sprecher:odile #stimmung:nachdenklich
 Will you play a simul against the town's children? Every child puts a dollar in the cash box. #sprecher:odile #stimmung:laechelt
 + [“I'll play.”]
-    Three tables, three children. At the third, Remy sits down, arms crossed. #sprecher:erzaehler
-    ~ beginneAufgaben("portDelacroix.simultan")
-    -> END
+    -> simultan_aufbau
 + [“Not now.”]
     The children are waiting. They're practicing knight moves in the meantime. #sprecher:odile #stimmung:laechelt
     -> END
+
+// Befund 15 des Autors (10.12.2026, Foto 16): Erzählt wurde ein Simultan gegen drei Kinder, gespielt
+// wurden Rätsel. Jetzt sitzen die Kinder an ihren Tischen, der Held geht von Brett zu Brett, und an
+// jedem Brett steht eine Stellung, die er halten muss (partieformen.json, portDelacroix.simultan:
+// drei Stellungsduelle, mindestens 2 Punkte). Nach dem letzten Brett öffnet die App Miss Odile wieder.
+=== simultan_aufbau ===
+Three tables, three children. Lou sits down at the table on the left and sets up the pieces as if she's in a hurry. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
+At the second table stands a boy from the emergency tent. He doesn't want to sit; standing, he can see over the board better. #sprecher:erzaehler #schwenk:notzeltjunge
+At the third, Remy sits down, arms crossed. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
+Miss Odile has set up a position on every board where you stand a little better. You just have to hold it. #sprecher:odile #stimmung:laechelt #schwenk:held
+-> simultan_runde
+
+=== simultan_runde ===
+You go to Lou. She moves fast, pawns first, as always. #sprecher:erzaehler #gehe:held>lou
+Then to the boy. He waits until you arrive and only moves his knight when you look. #sprecher:erzaehler #gehe:held>notzeltjunge
+Then to Remy. He doesn't look at you, only at the board. #sprecher:erzaehler #gehe:held>remy
+One move at each board, then the next table. That's how a simul works: you walk, they wait. #sprecher:erzaehler
++ [Play the simul]
+    ~ beginneSimultan("portDelacroix.simultan")
+    -> END
++ [“In a moment.”]
+    The children stay seated. Lou is setting up the pieces for the second time. #sprecher:erzaehler #schwenk:3,10
+    -> END
+
+// Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
+=== odile_simultan_nochmal ===
+{portDelacroixSimultanPunkte >= 1: Close. A few dollars clink in the tin, but it's not enough for the roof yet.|The children won and they're thrilled. The tin is almost empty.} #sprecher:odile #stimmung:nachdenklich
+Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laechelt
++ [Another round]
+    -> simultan_runde
++ [“Later.”]
+    The boards stay set up. #sprecher:odile #stimmung:laechelt
+    -> END
+
+// Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
+=== notzeltjunge ===
+“I'm on the second board,” the boy says. “I practised knight moves all morning.” #sprecher:erzaehler
+{portDelacroixSimultanVersucht: “This time I'll pay more attention.”|“You start on the left, then it's my turn. I'll wait here.”} #sprecher:erzaehler
+-> END
 
 === odile_nach_simultan ===
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-Each child puts a dollar in the tin. At the third board Remy loses narrowly, drops his dollar in and stays seated. #sprecher:erzaehler #gehe:held>remy
+After the last move, each child puts a dollar in the tin. Remy lost narrowly at the third board, drops his dollar in and stays seated. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:I've been watching you, all these days. With the cart, at Batiste's.|I've been watching you, all these days. With the cart.} #sprecher:remy #stimmung:still
 You talk to the board. I don't know why. #sprecher:remy #stimmung:nachdenklich
 But you play alone. #sprecher:remy #stimmung:nachdenklich
@@ -456,7 +498,8 @@ Miss Odile first. She has your board. #sprecher:remy #stimmung:bitter
 // Planfinder.
 === lou_karte ===
 ~ lernkartePlanfinder = true
-You found one in every position. A plan, I mean. #sprecher:lou #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+{reiheLouFehlerfrei:You found one in every position. A plan, I mean.|You found some in my positions. Plans, I mean.} #sprecher:lou #stimmung:laechelt
 {hatKartePlanfinder:
     You've already got the card? Then I'll put it with the shells. #sprecher:lou #stimmung:laechelt
 - else:

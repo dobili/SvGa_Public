@@ -1265,17 +1265,17 @@
           "art": "freizeit",
           "von": 6,
           "bis": 10,
-          "karte": "portDelacroix.werkstatt",
-          "feld": [14, 9],
-          "tut": "steht"
+          "karte": "portDelacroix.aussen",
+          "feld": [5, 14],
+          "tut": "sitzt"
         },
         {
           "art": "arbeit",
           "von": 10,
           "bis": 18,
-          "karte": "portDelacroix.werkstatt",
-          "feld": [14, 9],
-          "tut": "steht"
+          "karte": "portDelacroix.aussen",
+          "feld": [5, 14],
+          "tut": "sitzt"
         },
         {
           "art": "freizeit",

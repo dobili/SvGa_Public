@@ -82,6 +82,15 @@
       "ebene": 16
     },
     {
+      "moebel": "pd6ZettelBauzaun",
+      "feld": [44, 40],
+      "versatz": [2, 6],
+      "vorn": true,
+      "ebene": 16,
+      "wenn": "simultanGedankt und nadelDesertSprings < 1",
+      "hinweis": "Zettel von Miss Odile am Bauzaun (Befund 14, 10.12.2026), von S3 gezeichnet"
+    },
+    {
       "moebel": "pd9BordQ2",
       "feld": [64, 7],
       "versatz": [0, -1]
@@ -1150,6 +1159,10 @@
     {
       "name": "musikhausTuer",
       "feld": [45, 41]
+    },
+    {
+      "name": "zettelMusikhaus",
+      "feld": [44, 42]
     },
     {
       "name": "musikhausTuer",

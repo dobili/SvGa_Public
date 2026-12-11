@@ -43,6 +43,10 @@ WARTET_AUF_BILD: dict[tuple[str, str], str] = {
     ),
     ("gideon", "stuhl"): "N3423: Gideon am Bett (Erinnerung Siedlung); bis dahin steht er (9.12.2026)",
     ("victoria", "stuhl"): "N3423: Rivalin in Hütte, Saloon und Finale; bis dahin steht sie (9.12.2026)",
+    ("zeitungsjunge", "stuhl"): (
+        "Junge aus dem Notzelt (Bild des Zeitungsjungen), Benefiz-Simultan Port Delacroix Brett 2; "
+        "Bogen ohne Zustände, Sitzbild nur mit PixelLab; bis dahin steht er (S2, 10.12.2026)"
+    ),
 }
 # Wünsche, die der Text nur deshalb als Stehen erzählt, weil das Bild fehlt (strenge Prüfung Akt 3
 # und 4, 9.12.2026; Liste N3423): Figur (Ink-Name), Zustand, Stelle.
@@ -50,6 +54,7 @@ TEXTWUENSCHE: tuple[tuple[str, str, str], ...] = (
     ("gideon", "stuhl", "erinnerung-siedlung (Gideon setzt sich ans Bett)"),
     ("ambrose", "stuhl", "weg-delacroix-desert (Fels am Felsbogen), desert-springs-garage (Ölkanister)"),
     ("victoria", "stuhl", "summit-city-huette (Sessel), ghost-town-saloon, capital-arena-halle (Finale)"),
+    ("zeitungsjunge", "stuhl", "port-delacroix (Benefiz-Simultan, Junge aus dem Notzelt an Brett 2)"),
 )
 APP_TABELLE = (
     Path(__file__).resolve().parents[2] / "app" / "src" / "abenteuer" / "regeln" / "ohnesitzbild.json"

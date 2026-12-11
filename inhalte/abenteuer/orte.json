@@ -4446,6 +4446,14 @@
           "gegner": "portDelacroix.lou"
         },
         {
+          "kennung": "portDelacroix.notzeltjunge",
+          "name": "figur.notzeltjunge.name",
+          "sprite": "figuren/zeitungsjunge.png",
+          "dialog": "port-delacroix-turnhalle.notzeltjunge",
+          "gegner": "portDelacroix.notzeltjunge",
+          "wenn": "bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
+        },
+        {
           "kennung": "portDelacroix.batiste",
           "name": "figur.batiste.name",
           "sprite": "figuren/batiste.png",
@@ -4616,6 +4624,13 @@
           "karte": "portDelacroix.musikhaus",
           "art": "gegenstand",
           "dialog": "port-delacroix-musikhaus.schild"
+        },
+        {
+          "name": "zettelMusikhaus",
+          "karte": "portDelacroix.aussen",
+          "art": "gegenstand",
+          "dialog": "port-delacroix-musikhaus.zettel_tuer",
+          "wenn": "simultanGedankt und nadelDesertSprings < 1"
         },
         {
           "name": "wuestenzug",

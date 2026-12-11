@@ -369,7 +369,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-aussen:Juno fragt nach dem Weg zu", "silicon-bay-aussen:Er zieht unter der Theke eine",
     ),
     "letzte zeile": (
-        "port-delacroix-turnhalle:Drei Tische, drei Kinder. Am",
         "port-delacroix-werkstatt:Das Gold verblasst. Henri",
     ),
     "auftritt": (

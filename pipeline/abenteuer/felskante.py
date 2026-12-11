@@ -216,7 +216,9 @@ def pruefe_szene(name: str, szene: dict) -> list[Befund]:
         for f in leisten(zeilen)
     ]
     befunde += [
-        Befund(name, f, "stummel", "Seitenwand nur eine Reihe hoch über einer tieferen Kante (Absatz entfernen)")
+        Befund(
+            name, f, "stummel", "Seitenwand nur eine Reihe hoch über einer tieferen Kante (Absatz entfernen)"
+        )
         for f in stummel(zeilen, felder)
     ]
     befunde += [

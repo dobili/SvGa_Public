@@ -10,7 +10,14 @@
  */
 import { useEffect } from "react";
 import type { Oberweltkern } from "./kern";
-import { faelligerHinweis, hakeAb, type Hinweislage, type Steuerhinweis } from "./steuerhinweise";
+import {
+  faelligerHinweis,
+  gelesen,
+  hakeAb,
+  hinweisvariable,
+  type Hinweislage,
+  type Steuerhinweis,
+} from "./steuerhinweise";
 
 /** So lange bleibt eine Zeile stehen, wenn niemand sie wegtippt. */
 const DAUER_MS = 9000;
@@ -40,7 +47,7 @@ export interface Hinweissteuerung {
  * Beispiel: Einleitung vorbei, Welt frei → „Mit dem Steuerkreuz gehst du …“; der erste Schritt
  * auf dem Kreuz blendet die Zeile aus und hakt sie ab.
  * Sonderfall: Geht ein Fenster auf oder der Aktionsknopf weg, bevor der Hinweis endet, kommt er
- * beim nächsten passenden Moment wieder; abgehakt ist er erst, wenn er wirklich zu Ende stand.
+ * beim nächsten passenden Moment wieder, außer er stand schon GELESEN_MS lang (steuerhinweise.ts).
  */
 export function useSteuerhinweis(k: Oberweltkern, lage: Hinweislage): Hinweissteuerung {
   const { stand } = k;
@@ -51,8 +58,15 @@ export function useSteuerhinweis(k: Oberweltkern, lage: Hinweislage): Hinweisste
   };
   useEffect(() => {
     if (aktiv === null) return;
+    const seit = Date.now();
     const uhr = window.setTimeout(() => beende(aktiv), dauerMs());
-    return () => window.clearTimeout(uhr);
+    return () => {
+      window.clearTimeout(uhr);
+      // Unterbrochen (Fenster, Kartenwechsel), aber lange genug gelesen: nicht noch einmal zeigen.
+      const aktuell = k.standRef.current;
+      const offen = aktuell?.dialogvariablen[hinweisvariable(aktiv)] !== true;
+      if (aktuell && offen && gelesen(seit, Date.now())) k.schreibe(hakeAb(aktuell, aktiv));
+    };
     // Die Uhr läuft je gezeigtem Hinweis neu; beende liest den Stand über die Ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aktiv]);

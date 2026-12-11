@@ -3336,6 +3336,55 @@
         "sekunden": 180,
         "zuschlag": 2
       }
+    },
+    {
+      "kennung": "portDelacroix.simultan1",
+      "gegner": "portDelacroix.lou",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 6,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "portDelacroix.simultan2",
+      "gegner": "portDelacroix.notzeltjunge",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 6,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "portDelacroix.simultan3",
+      "gegner": "portDelacroix.remy",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 6,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "danach": "port-delacroix-turnhalle.odile"
     }
   ]
 }

@@ -37,6 +37,8 @@
     },
     "sx30WildblumeGelb": {
       "quelle": "spiel/eigene/wildblume_gelb.png",
+      "quelle_fein": "spiel/eigene/f15/wildblume_gelb.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

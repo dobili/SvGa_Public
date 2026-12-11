@@ -318,15 +318,6 @@
       "themen": ["struktur"]
     },
     {
-      "kennung": "portDelacroix.simultan",
-      "ort": "portDelacroix",
-      "steller": "portDelacroix.odile",
-      "reihe": false,
-      "buchuebungen": [],
-      "themen": ["doppelangriff", "fesselung"],
-      "anzahl": 3
-    },
-    {
       "kennung": "portDelacroix.flashbackWerkstatt",
       "ort": "portDelacroix",
       "steller": "portDelacroix.ambrose",

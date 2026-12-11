@@ -64,10 +64,29 @@ DECKUNG_ALPHA = 128
 DECKUNG_OBERGRENZE = 0
 # Bewusst anderes Motiv; Kollision passt trotzdem (ohne Kollision oder Fuß deckungsgleich), 11.12.2026
 DECKUNG_AUSNAHMEN = {
-    "spiel/eigene/f15/gartentor_eisen_zu.png": "Wahl des Autors (anderes Tor), Kollision nur am Fuß",
+    "spiel/eigene/f15/gartentor_eisen_zu.png": "Freigabe des Autors (anderes Tor), Kollision nur am Fuß",
     "spiel/eigene/f15/lattentor_offen.png": "neu gezeichnet (Wahl Gemini), ohne Kollision",
     "spiel/eigene/f15/kreidezeichnung_platz.png": "neu gezeichnet (Wahl Gemini), Bodenbild ohne Kollision",
     "spiel/eigene/f15/instrumentenwand.png": "neu gezeichnet (Wahl Gemini), Wandbild ohne Kollision",
+}
+# Nur gleiches Asset (Vorgabe des Autors 11.12.2026): feine Fassungen mit anderem Aussehen nur mit
+# ausdrücklicher Freigabe, hier mit Fundstelle. Sichtprobe aller Paare: privat arbeit/fein15/gleichheit.md.
+MOTIV_FREIGABEN = {
+    "spiel/eigene/f15/altstadt_tackle.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/dach_solarfeld.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/fassade_mietstall.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/garage_rolltor.png": "Befund 3 (10.12.) und Mappe 2",
+    "spiel/eigene/f15/gartentor_eisen_zu.png": "Autor 11.12.2026, Mappe 2 (anderes Tor gewollt)",
+    "spiel/eigene/f15/gipfelkarten.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/instrumentenwand.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/kaffeekiosk_holz.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/kreidezeichnung_platz.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/lattentor_offen.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/oelfaesser.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/saloon_fassade_abgesackt.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/seefaehre_gemini.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/tankstelle_waschanlage_tuer.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/turniertafel_gross.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
 }
 FARBE_TOLERANZ = 0.03
 FARBE_OBERGRENZE = 0
@@ -198,3 +217,13 @@ def test_farben_wie_spielfassung():
         if abs(s2 - s1) > FARBE_TOLERANZ or abs(v2 - v1) > FARBE_TOLERANZ:
             abweichend.append(f"{fein}: Sättigung {s2 - s1:+.3f}, Helligkeit {v2 - v1:+.3f}")
     assert len(abweichend) <= FARBE_OBERGRENZE, "\n".join(abweichend)
+
+
+def test_motiv_freigaben_im_katalog():
+    """Jede Freigabe gehört zu einer feinen Fassung im Katalog; Deckungsausnahmen nur mit Freigabe
+    oder ohne Kollision (Lattentor, Kreidezeichnung, Instrumentenwand sind Neuzeichnungen der Wahl)."""
+    feine = {e["quelle_fein"] for e in lade_moebel().values() if e.get("quelle_fein")}
+    assert set(MOTIV_FREIGABEN) <= feine, sorted(set(MOTIV_FREIGABEN) - feine)
+    assert set(DECKUNG_AUSNAHMEN) <= set(MOTIV_FREIGABEN), sorted(
+        set(DECKUNG_AUSNAHMEN) - set(MOTIV_FREIGABEN)
+    )

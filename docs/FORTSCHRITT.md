@@ -1,3 +1,11 @@
+Stand: 11.12.2026 nachts (Haupt-Chat): **0.3.188** auf beta. Befunde 10.12. abends umgesetzt:
+Canyon (S1: Gleis, Brückenpfeiler, Brücke über die Schlucht, Felsbogen, Kletterhaken, Randkacheln,
+Felskanten, neue Prüfung felskante 0 offen), Dialoge (S2: Zettel von Miss Odile am Bauzaun statt im
+Schuppen, echtes Simultan gegen drei Kinder in der Turnhalle, Skaterin fährt los, alter Mann öffnet
+und reicht das Brett heraus), Pfeil der Versöhnung in Desert Springs mit Umweg zu Holloway (Fund 1
+aus S4s Durchlauf Akt 3). Fein 1,5 für weitere Teile (S3, Obergrenze 162). Alle Prüfungen grün
+(pytest 2955). Nächster Schritt: Durchläufe Akt 1–2 (S1) und Akt 4/eilig (S4), Mappe beim Autor.
+
 Stand: 10.12.2026 nachts (Haupt-Chat): **0.3.187** auf beta. Gemini-Teile in fein 1,5 (Entscheidung
 des Autors): App zeichnet jede `fein` mit gerundetem Zuschnitt (S4 feinbild.ts), Winterfärbung in
 Spielpixeln (S4), rund 160 Katalogeinträge aus den Rohbildern umgerechnet (S3: Fähre, Hafen,

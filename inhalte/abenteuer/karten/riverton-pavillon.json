@@ -3919,8 +3919,8 @@
      "id": 94,
      "name": "wzPflanze",
      "type": "moebel",
-     "x": 304,
-     "y": 288,
+     "x": 352,
+     "y": 272,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3929,7 +3929,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 312
+       "value": 296
       },
       {
        "name": "kollision",

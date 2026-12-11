@@ -1501,7 +1501,8 @@
         [67, 36]
       ],
       "enden": ["station", "station"],
-      "dichte": "stadt"
+      "dichte": "stadt",
+      "bilder": ["pkw_green_2", "pkw_red", "pkw_blue"]
     }
   ]
 }

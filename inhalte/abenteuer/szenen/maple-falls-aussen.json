@@ -1767,7 +1767,8 @@
       ],
       "enden": ["rand", "station"],
       "dichte": "stadt",
-      "wenn": "ankunftGesehen"
+      "wenn": "ankunftGesehen",
+      "bilder": ["pkw_blue", "pkw_red", "pkw_green"]
     },
     {
       "name": "hauptstrasseRaus",
@@ -1779,7 +1780,8 @@
       ],
       "enden": ["station", "rand"],
       "dichte": "stadt",
-      "wenn": "ankunftGesehen"
+      "wenn": "ankunftGesehen",
+      "bilder": ["pkw_blue", "pkw_red", "pkw_green"]
     }
   ]
 }

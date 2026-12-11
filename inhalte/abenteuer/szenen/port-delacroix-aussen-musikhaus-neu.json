@@ -1399,7 +1399,8 @@
       ],
       "enden": ["rand", "station"],
       "dichte": "stadt",
-      "gegen": 2
+      "gegen": 2,
+      "bilder": ["pkw_grey", "pkw_blue", "pkw_green_2"]
     }
   ]
 }

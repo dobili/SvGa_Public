@@ -25,7 +25,7 @@ def test_sprung_knick_und_fahrbahn_werden_gemeldet():
     befunde = " | ".join(pruefe_route(route, STRASSE, set(), set(), GROESSE))
     assert "Sprung von (1, 2) nach (3, 2)" in befunde
     assert "(3, 4) liegt nicht auf der Fahrbahn" in befunde
-    assert "Ende (3, 4)" not in befunde  # Reihe 4 ist eine Reihe vom Südrand (RAND_NAH)
+    assert "Ende (3, 4) weder am Rand noch an Bahnhof oder Depot" in befunde  # Rand heißt Reihe 5
 
 
 def test_knick_ueber_45_grad_und_45_grad_erlaubt():

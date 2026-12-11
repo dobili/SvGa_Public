@@ -1225,5 +1225,46 @@
     [59, 3],
     [59, 4],
     [59, 29]
+  ],
+  "verkehr": [
+    {
+      "name": "zurTankstelle",
+      "art": "auto",
+      "route": [
+        [0, 20],
+        [36, 20],
+        [38, 18],
+        [38, 14]
+      ],
+      "enden": ["rand", "station"],
+      "dichte": "stadt"
+    },
+    {
+      "name": "vonDerTankstelle",
+      "art": "auto",
+      "route": [
+        [39, 14],
+        [39, 17],
+        [38, 18],
+        [0, 18]
+      ],
+      "enden": ["station", "rand"],
+      "dichte": "stadt"
+    },
+    {
+      "name": "wuestenzug",
+      "art": "zug",
+      "route": [
+        [59, 28],
+        [58, 28],
+        [56, 26],
+        [56, 6],
+        [54, 4],
+        [34, 4]
+      ],
+      "enden": ["rand", "station"],
+      "dichte": "land",
+      "takt": [240, 480]
+    }
   ]
 }

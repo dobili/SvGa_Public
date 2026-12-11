@@ -644,5 +644,18 @@
     [5, 13],
     [59, 27],
     [75, 9]
+  ],
+  "verkehr": [
+    {
+      "name": "highway",
+      "art": "auto",
+      "route": [
+        [0, 17],
+        [149, 17]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "gegen": 2
+    }
   ]
 }

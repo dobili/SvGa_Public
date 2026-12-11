@@ -1,0 +1,171 @@
+"""Verkehrsweg: Prüft die Routen im Szenenfeld ``verkehr`` (Autos auf der Straße, Züge auf dem Gleis).
+
+Warum: Wunsch des Autors (11.12.2026), vereinzelt Verkehr auf den Karten, mehr auf dem Highway.
+Format von S4 (App: verkehrsroute.ts, Kartenbau: kartenverkehr.py):
+``{"name", "art": "auto"|"zug", "route": [[x,y], …] Eckpunkte, "enden": ["rand"|"station", …],
+"dichte": "stadt"|"land"|"highway", "gegen": N, "halt": [x,y], "bilder": [...], "wenn": …}``.
+
+Je Route:
+- jeder Abschnitt waagrecht, senkrecht oder 45°; die Felder dazwischen schrittweise;
+- Auto auf Straßenboden, Zug auf Gleis; kein Feld in einer Sperre (verkehrsnetz.py);
+- Enden nach ``enden`` am Kartenrand oder an Bahnhof und Depot;
+- an einer Ecke dreht die Fahrt höchstens 45° (acht Fahrzeugbilder; eine Ecke um 90° bekommt ein
+  schräges Feld dazwischen);
+- Gegenspur (``gegen``): dieselbe Route rückwärts, N Felder nach rechts versetzt, an Ecken um die
+  Summe beider Normalen (Regel von S4), liegt ebenfalls auf der Fahrbahn und frei;
+- ``halt`` liegt auf der Route, die ``bilder`` stehen im Katalog, ``dichte`` ist bekannt.
+
+Aufruf: ``python -m pipeline.abenteuer.verkehrsweg`` (Rückgabe 1 bei Befunden).
+Dauertest: ``pipeline/tests/test_abenteuer_verkehrsweg.py`` („0 Befunde“).
+"""
+
+import json
+import sys
+from pathlib import Path
+
+from pipeline.abenteuer.moebelliste import lade_moebel
+from pipeline.abenteuer.verkehrsnetz import Feld, drehung, endziele, fahrbahn, gleis, pruefe_route, sperren
+from pipeline.abenteuer.weltpuzzle import groesse
+
+SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
+DICHTEN = {"stadt", "land", "highway"}
+ARTEN = {"auto", "zug"}
+SACKGASSE_NAH = 2  # Felder Fahrbahn, die hinter einem Sackgassenende noch liegen dürfen
+
+
+def _richtung(a: Feld, b: Feld) -> Feld | None:
+    """Einheitsschritt von a nach b oder None, wenn der Abschnitt nicht gerade oder 45° ist."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    if (dx, dy) == (0, 0) or (dx and dy and abs(dx) != abs(dy)):
+        return None
+    return ((dx > 0) - (dx < 0), (dy > 0) - (dy < 0))
+
+
+def routenfelder(ecken: list[Feld]) -> tuple[list[Feld], list[str]]:
+    """Alle Felder einer Route aus ihren Eckpunkten (Ecken einmal) und Befunde zu schiefen Abschnitten.
+
+    Beispiel: [(0, 20), (3, 20), (5, 18)] → (0,20) (1,20) (2,20) (3,20) (4,19) (5,18).
+    """
+    felder, befunde = [tuple(ecken[0])], []
+    for a, b in zip(ecken, ecken[1:], strict=False):
+        schritt = _richtung(tuple(a), tuple(b))
+        if schritt is None:
+            befunde.append(f"Abschnitt {tuple(a)} → {tuple(b)} weder gerade noch 45°")
+            continue
+        x, y = a
+        while (x, y) != tuple(b):
+            x, y = x + schritt[0], y + schritt[1]
+            felder.append((x, y))
+    return felder, befunde
+
+
+def gegenspur(ecken: list[Feld], versatz: int) -> list[Feld]:
+    """Eckpunkte der Gegenspur: rückwärts, je Ecke um die Summe der Normalen (dy, -dx) mal N versetzt.
+
+    Beispiel von S4: [[0,20],[39,20],[39,10]] mit gegen 2 → [[37,10],[37,18],[0,18]].
+    """
+    punkte = [tuple(e) for e in ecken]
+    normalen = []
+    for a, b in zip(punkte, punkte[1:], strict=False):
+        dx, dy = _richtung(a, b) or (0, 0)
+        normalen.append((dy, -dx))
+    versetzt = []
+    for i, (x, y) in enumerate(punkte):
+        anliegend = normalen[max(i - 1, 0) : i + 1]
+        nx = (sum(n[0] for n in set(anliegend)), sum(n[1] for n in set(anliegend)))
+        versetzt.append((x + nx[0] * versatz, y + nx[1] * versatz))
+    return versetzt[::-1]
+
+
+def _knicke(felder: list[Feld]) -> list[str]:
+    """Ecken, an denen die Fahrt mehr als 45° auf einmal dreht."""
+    schritte = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(felder, felder[1:], strict=False)]
+    return [
+        f"Ecke {felder[i + 1]} dreht über 45° (schräges Feld dazwischen setzen)"
+        for i, (a, b) in enumerate(zip(schritte, schritte[1:], strict=False))
+        if drehung(a, b) > 1
+    ]
+
+
+def sackgassenenden(felder: list[Feld], fahrbahn_felder: set[Feld], gesperrt: set[Feld]) -> set[Feld]:
+    """Enden, hinter denen die Fahrbahn in Fahrtrichtung aufhört (Wendehammer, Hafen, Vorplatz).
+
+    Warum: Ein Auto, das in eine Sackgasse fährt, blendet dort aus wie an einer Station (Format von
+    S4: „station“ blendet über ein Feld ein und aus). Beispiel: Maple Falls, Ende der Hauptstraße
+    bei x 3 (Schild „Sackgasse“); Port Delacroix, Sandsäcke auf der Fahrbahn am Hafen.
+    """
+    enden = set()
+    for ende, nachbar in ((felder[0], felder[1]), (felder[-1], felder[-2])):
+        dx, dy = ende[0] - nachbar[0], ende[1] - nachbar[1]
+        voraus = [(ende[0] + k * dx, ende[1] + k * dy) for k in range(1, SACKGASSE_NAH + 2)]
+        if any(f not in fahrbahn_felder or f in gesperrt for f in voraus):
+            enden.add(ende)
+    return enden
+
+
+def _spur(felder: list[Feld], eintrag: dict, netz: dict, enden: tuple[str, str]) -> list[str]:
+    """Befunde einer Spur (Hauptroute oder Gegenspur) ohne die Knickzählung von pruefe_route."""
+    auto = eintrag.get("art", "auto") == "auto"
+    erlaubt = netz["fahrbahn"] if auto else netz["gleis"]
+    gesperrt = sperren(netz["szene"], netz["katalog"], eintrag.get("wenn", ""))
+    sackgasse = sackgassenenden(felder, erlaubt, gesperrt) if auto and len(felder) > 1 else set()
+    ziele = netz["ziele"] | sackgasse
+    befunde = pruefe_route(felder, erlaubt, gesperrt, ziele, netz["groesse"], enden)
+    return [b for b in befunde if "Knick" not in b] + _knicke(felder)
+
+
+def pruefe_eintrag(eintrag: dict, netz: dict) -> list[str]:
+    """Befunde einer Route aus ``verkehr`` (netz: szene, katalog, fahrbahn, gleis, ziele, groesse).
+
+    Beispiel: Highway hinter dem Diner, Reihe 17 nach Osten mit ``gegen`` 2 (Reihe 15 nach Westen) → [].
+    """
+    befunde = []
+    if eintrag.get("art", "auto") not in ARTEN:
+        befunde.append(f"art {eintrag.get('art')} unbekannt")
+    if eintrag.get("dichte", "stadt") not in DICHTEN:
+        befunde.append(f"dichte {eintrag.get('dichte')} unbekannt")
+    felder, schief = routenfelder(eintrag["route"])
+    enden = tuple(eintrag.get("enden", ["rand", "rand"]))
+    befunde += schief + _spur(felder, eintrag, netz, enden)
+    if eintrag.get("gegen"):
+        gegen, _ = routenfelder(gegenspur(eintrag["route"], int(eintrag["gegen"])))
+        befunde += [f"Gegenspur: {b}" for b in _spur(gegen, eintrag, netz, enden[::-1])]
+    if "halt" in eintrag and tuple(eintrag["halt"]) not in felder:
+        befunde.append(f"halt {tuple(eintrag['halt'])} liegt nicht auf der Route")
+    befunde += [f"Bild {b} nicht im Katalog" for b in eintrag.get("bilder", []) if b not in netz["katalog"]]
+    return befunde
+
+
+def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
+    """Alle Befunde der Routen einer Szene, je Zeile „szene route: Befund“."""
+    szene = json.loads(datei.read_text(encoding="utf-8"))
+    if not szene.get("verkehr"):
+        return []
+    netz = {
+        "szene": szene,
+        "fahrbahn": fahrbahn(szene),
+        "gleis": gleis(szene, katalog),
+        "ziele": endziele(szene, katalog),
+        "groesse": groesse(szene),
+        "katalog": katalog,
+    }
+    return [
+        f"{datei.stem} {e.get('name', '?')}: {b}" for e in szene["verkehr"] for b in pruefe_eintrag(e, netz)
+    ]
+
+
+def alle_befunde(ordner: Path = SZENEN) -> list[str]:
+    """Befunde aller Szenen mit ``verkehr``."""
+    katalog = lade_moebel()
+    return [b for datei in sorted(ordner.glob("*.json")) for b in befunde_der_szene(datei, katalog)]
+
+
+def main(argumente: list[str]) -> int:
+    """Druckt die Befunde; Rückgabe 1, wenn es welche gibt."""
+    befunde = alle_befunde()
+    print("\n".join(befunde) or "0 Befunde")
+    return 1 if befunde else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -23,7 +23,7 @@ Feld = tuple[int, int]
 
 STRASSENBOEDEN = {"asphalt", "asphaltMitte", "asphaltMitteSenkrecht", "landstrasse"}
 # Ziele, an denen eine Route enden darf, ohne den Rand zu erreichen (Name des Möbels enthält es).
-ENDZIELE = ("Bahnhof", "Bahnsteig", "Depot", "Garage", "Prellbock")
+ENDZIELE = ("Bahnhof", "Bahnsteig", "Depot", "Garage", "Prellbock", "Tankstelle")
 ENDZIEL_NAH = 2  # Felder zwischen Routenende und Endziel
 RAND_NAH = 1  # Felder zwischen Routenende und Kartenrand (Randspalte zählt mit)
 FAHRWEG_ARTEN = {"gleis", "bruecke"}  # Möbel, die die Fahrbahn bilden und sie nicht sperren
@@ -45,16 +45,32 @@ def gleis(szene: dict, katalog: dict) -> set[Feld]:
     return gleisfelder(szene, katalog)[0]
 
 
-def sperren(szene: dict, katalog: dict) -> set[Feld]:
+def _nie_zugleich(objekt_wenn: str, route_wenn: str) -> bool:
+    """Steht das Objekt nie, während die Route fährt? Objekt „nicht X“ und Route setzt X voraus.
+
+    Beispiel: Umzugs-LKW in Maple Falls (``nicht ankunftGesehen``) gegen die Route der Hauptstraße
+    (``ankunftGesehen``): Wenn Autos fahren, ist der LKW weg.
+    """
+    worte = objekt_wenn.split()
+    if len(worte) != 2 or worte[0] != "nicht":
+        return False
+    teile = route_wenn.replace("(", " ").replace(")", " ").split()
+    return any(w == worte[1] and (i == 0 or teile[i - 1] != "nicht") for i, w in enumerate(teile))
+
+
+def sperren(szene: dict, katalog: dict, route_wenn: str = "") -> set[Feld]:
     """Gesperrte Felder: Wand, Wasser, Leere im Raster und Möbel mit Kollision, ohne Gleis und Brücke.
 
-    Sonderfall: Ein geparktes Auto auf der Fahrbahn sperrt; eine Route muss um es herum.
+    Sonderfall: Ein geparktes Auto auf der Fahrbahn sperrt; eine Route muss um es herum. Ein Möbel,
+    das nie zugleich mit der Route steht (``route_wenn``, siehe _nie_zugleich), sperrt nicht.
     """
     zeilen = raster(szene)
     gesperrt = {(x, y) for y, zeile in enumerate(zeilen) for x, z in enumerate(zeile) if z in GESPERRT}
     gesetzt, _ = platziere(szene, katalog)
     for stueck in gesetzt:
-        if katalog.get(stueck["name"], {}).get("art") not in FAHRWEG_ARTEN:
+        if katalog.get(stueck["name"], {}).get("art") in FAHRWEG_ARTEN:
+            continue
+        if not _nie_zugleich(stueck.get("wenn", ""), route_wenn):
             gesperrt |= sperrfelder(stueck)
     return gesperrt
 
@@ -78,7 +94,7 @@ def _nahe(feld: Feld, ziele: set[Feld]) -> bool:
     return any(max(abs(feld[0] - x), abs(feld[1] - y)) <= ENDZIEL_NAH for x, y in ziele)
 
 
-def _drehung(a: Feld, b: Feld) -> int:
+def drehung(a: Feld, b: Feld) -> int:
     """Drehung zwischen zwei Schritten in Achteln (0 geradeaus, 1 = 45°, 2 = 90°, 4 = Kehrt)."""
     richtungen = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
     unterschied = abs(richtungen.index(a) - richtungen.index(b)) % 8
@@ -86,11 +102,18 @@ def _drehung(a: Feld, b: Feld) -> int:
 
 
 def pruefe_route(
-    felder: list[Feld], erlaubt: set[Feld], gesperrt: set[Feld], ziele: set[Feld], groesse: tuple[int, int]
+    felder: list[Feld],
+    erlaubt: set[Feld],
+    gesperrt: set[Feld],
+    ziele: set[Feld],
+    groesse: tuple[int, int],
+    enden: tuple[str, str] | None = None,
 ) -> list[str]:
     """Befunde einer Route (leer = in Ordnung).
 
-    Eingaben: Feldfolge, Fahrbahn (Straße oder Gleis), Sperren, Endziele, (Breite, Höhe) der Karte.
+    Eingaben: Feldfolge, Fahrbahn (Straße oder Gleis), Sperren, Endziele, (Breite, Höhe) der Karte,
+    ``enden`` je Ende „rand“ oder „station“ (Format von S4, Szenenfeld ``verkehr``); ohne Angabe
+    genügt eines von beiden.
     Beispiel: Wüstenzug in Desert Springs vom Ostrand (59,28) über den Bogen zum Bahnhof → [].
     """
     befunde = []
@@ -107,9 +130,14 @@ def pruefe_route(
             befunde.append(f"Sprung von {a} nach {b}")
     gueltig = [s for s in schritte if s != (0, 0) and max(abs(s[0]), abs(s[1])) == 1]
     for nummer, (a, b) in enumerate(zip(gueltig, gueltig[1:], strict=False)):
-        if _drehung(a, b) > 1:
+        if drehung(a, b) > 1:
             befunde.append(f"Knick über 45° nach Schritt {nummer + 1}")
-    for ende in (felder[0], felder[-1]):
-        if not _am_rand(ende, *groesse) and not _nahe(ende, ziele):
+    for ende, art in zip((felder[0], felder[-1]), enden or (None, None), strict=True):
+        am_rand, an_station = _am_rand(ende, *groesse), _nahe(ende, ziele)
+        if art == "rand" and not am_rand:
+            befunde.append(f"Ende {ende} soll am Kartenrand liegen")
+        elif art == "station" and not an_station:
+            befunde.append(f"Ende {ende} soll an Bahnhof oder Depot liegen")
+        elif art is None and not (am_rand or an_station):
             befunde.append(f"Ende {ende} weder am Rand noch an Bahnhof oder Depot")
     return befunde

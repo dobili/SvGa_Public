@@ -1446,5 +1446,18 @@
     [2, 57]
   ],
   "wasserton": "meer",
-  "jahreszeit": "winter_mild"
+  "jahreszeit": "winter_mild",
+  "verkehr": [
+    {
+      "name": "zumHafen",
+      "art": "auto",
+      "route": [
+        [0, 28],
+        [52, 28]
+      ],
+      "enden": ["rand", "station"],
+      "dichte": "stadt",
+      "gegen": 2
+    }
+  ]
 }

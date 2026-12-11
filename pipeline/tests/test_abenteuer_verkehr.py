@@ -74,3 +74,15 @@ def test_gebaute_karten_mit_verkehr_haben_eindeutige_ids():
         assert all(o["type"] == "verkehr" for o in ebenen["verkehr"]["objects"]), datei.name
         ids = [o["id"] for e in karte["layers"] for o in e.get("objects", [])]
         assert len(ids) == len(set(ids)) and max(ids) < karte["nextobjectid"], datei.name
+
+
+def test_bogenhalbmesser_als_dritter_wert():
+    szene = {"verkehr": [{"name": "zug", "route": [[0, 2], [5, 2, 2.5], [5, 0]], "enden": ["rand", "rand"]}]}
+    assert verkehrsbefunde(szene, ZEILEN) == []
+    assert routenfelder(szene["verkehr"][0]["route"])[5] == (5, 2)
+    werte = {e["name"]: e["value"] for e in verkehrsebene(szene, 5, 1)["objects"][0]["properties"]}
+    assert werte["route"] == "0,2;5,2,2.5;5,0"
+    zu_gross = {
+        "verkehr": [{"name": "zug", "route": [[0, 2], [5, 2, 30], [5, 0]], "enden": ["rand", "rand"]}]
+    }
+    assert "Bogenhalbmesser" in "\n".join(verkehrsbefunde(zu_gross, ZEILEN))

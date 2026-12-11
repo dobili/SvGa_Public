@@ -1,11 +1,16 @@
 /**
  * Tests der Fahrzeugbögen (fahrzeugbogen.ts, Format mit S3 abgestimmt am 11.12.2026): Spalte je
- * Richtung, Fahrbild nach der Zeit, Länge eines Autos und eines Zugs mit Kupplung.
+ * Richtung, Fahrbild nach der Zeit, Länge eines Autos und eines Zugs mit Kupplung; Zugräder auf
+ * der vorderen Schiene (Wunsch des Autors 11.12.2026), mit dem privaten Paket an allen Zugbögen.
  */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   bildnummer,
   fahrzeuglaenge,
+  GLEIS,
+  gleislage,
   himmelVon,
   teileVon,
   type Fahrzeugangabe,
@@ -42,5 +47,60 @@ describe("Fahrzeugbögen", () => {
     expect(teileVon("lok+gueterwagen")).toEqual(["lok", "gueterwagen"]);
     expect(fahrzeuglaenge("lok+gueterwagen", BILDER, KACHEL)).toBeCloseTo((152 * 2 + 2) / 16);
     expect(fahrzeuglaenge("lok+tender", BILDER, KACHEL)).toBeNull();
+  });
+});
+
+/** Lok nach S3 (lok.json, 11.12.2026): gleismitte und rad_unten. */
+const LOK_GLEIS: Fahrzeugangabe = {
+  ...LOK,
+  gleismitte: { O: [80, 100], W: [80, 100], N: [79.5, 79.5], S: [79.5, 79.5] },
+  rad_unten: { O: 110, W: 110 },
+};
+/** Vordere Schiene des waagrechten Gleises über Routenreihe y (Oberkante eine Reihe darüber). */
+const vordereSchiene = (y: number) => (y - 1) * KACHEL + GLEIS.vorn;
+const HALBES_PIXEL = 0.5;
+
+describe("Zugräder auf der Schiene", () => {
+  it("waagrecht: sichtbare Radunterkante genau auf der vorderen Schiene", () => {
+    for (const r of ["rechts", "links"] as const) {
+      const lage = gleislage(
+        LOK_GLEIS,
+        { x: 40, y: 4, richtung: r, winkel: r === "rechts" ? 0 : Math.PI },
+        KACHEL,
+      );
+      const rad = (lage?.y ?? 0) + 110 - LOK_GLEIS.mitte[1];
+      expect(Math.abs(rad - vordereSchiene(4))).toBeLessThanOrEqual(HALBES_PIXEL);
+      expect(lage?.tiefe).toBe(vordereSchiene(4));
+    }
+  });
+  it("senkrecht: Wagenmitte auf der Gleismitte der beiden Spalten (Versatz 1 px)", () => {
+    const lage = gleislage(
+      LOK_GLEIS,
+      { x: 56, y: 16, richtung: "oben", winkel: -Math.PI / 2 },
+      KACHEL,
+    );
+    const mitte = 56 * KACHEL + GLEIS.versatzSenkrecht + GLEIS.mitte;
+    expect(Math.abs((lage?.x ?? 0) + 79.5 - LOK_GLEIS.mitte[0] - mitte)).toBeLessThan(0.01);
+  });
+  it("ohne gleismitte keine Gleislage (Autos)", () => {
+    expect(gleislage(PKW, { x: 1, y: 1, richtung: "rechts", winkel: 0 }, KACHEL)).toBeNull();
+  });
+
+  const privat = process.env.ABENTEUER_PRIVAT ?? "";
+  const ordner = join(privat, "fahrzeuge", "zug");
+  it.skipIf(!privat || !existsSync(ordner))("alle Zugbögen im Paket: Räder auf der Schiene", () => {
+    const abstand = GLEIS.vorn - GLEIS.mitte;
+    for (const datei of readdirSync(ordner).filter((d) => d.endsWith(".json"))) {
+      const a = JSON.parse(readFileSync(join(ordner, datei), "utf8")) as Fahrzeugangabe;
+      for (const h of ["O", "W"] as const) {
+        const punkt = a.gleismitte?.[h];
+        const rad = a.rad_unten?.[h];
+        expect(punkt && rad !== undefined, `${datei} ${h}`).toBeTruthy();
+        expect(
+          Math.abs((rad ?? 0) - (punkt?.[1] ?? 0) - abstand),
+          `${datei} ${h}`,
+        ).toBeLessThanOrEqual(1);
+      }
+    }
   });
 });

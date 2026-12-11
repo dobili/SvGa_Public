@@ -15,10 +15,12 @@
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
 import { fusskachel } from "./heldkoerper";
+import { geglaettet } from "./verkehrsbogen";
 import type { Moebel } from "./moebel";
 import {
   bildnummer,
   fahrzeuglaenge,
+  gleislage,
   himmelVon,
   KUPPLUNG_PX,
   ladeFahrzeugbilder,
@@ -26,6 +28,7 @@ import {
   VORGABEBILDER,
   wagenlaenge,
   type Fahrzeugbild,
+  type Gleislage,
 } from "./fahrzeugbogen";
 import {
   FAHRZEUGLAENGE,
@@ -55,14 +58,20 @@ const PLATZHALTER_FARBE = 0x8a3b2e;
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
 const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
+
 /**
- * Züge stehen mit den Rädern auf den Schienen: Die Route liegt auf der unteren Gleisreihe, die
- * Unterkante des Wagens gehört etwa auf y 21 des 32 hohen Gleisbilds (S3), also 11 px über die
- * Unterkante der Routenreihe (Foto 11.12.2026, Desert Springs). Senkrechte Gleise (32 × 16 auf
- * zwei Spalten) tragen die Route auf der linken Spalte; der Zug fährt eine halbe Kachel rechts
- * davon, mitten auf dem Gleis (mit S1 abgestimmt).
+ * Waagrecht fahrende Autos sitzen so viele Pixel unter der Unterkante ihrer Spurreihe: Dann liegt
+ * der Wagenkörper (Seitenansicht etwa 26 px hoch) mittig in der Spur statt über der Mittellinie
+ * (Hauptchat 11.12.2026, Foto Desert Springs).
  */
-const GLEISHOEHE_PX = 11;
+const SPURMITTE_PX = 4;
+
+/** Lage eines Wagens auf der Straße: Räder an der Unterkante der Spur, Körper mittig in ihr. */
+function strassenlage(b: Fahrzeugbild, l: Lage, k: number): Gleislage {
+  const unten = b.angabe.unten[himmelVon(l.richtung)] ?? b.angabe.zelle;
+  const fuss = (l.y + 1) * k + SPURMITTE_PX * Math.cos(l.winkel) ** 2;
+  return { x: (l.x + 0.5) * k, y: fuss - (unten - b.angabe.mitte[1]), tiefe: fuss };
+}
 
 /** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
 const randblende = (r: Route, strecke: number): number =>
@@ -79,12 +88,14 @@ interface Darstellung {
 
 /**
  * Alle Routen der Karte mit ihren Gegenspuren (Gegenverkehr, `gegen`); Routen ohne `bilder`
- * bekommen die Vorgabebilder ihrer Art (fahrzeugbogen.ts).
+ * bekommen die Vorgabebilder ihrer Art (fahrzeugbogen.ts); Ecken mit Halbmesser werden Bögen
+ * (verkehrsbogen.ts).
  */
 export function routenMitGegenverkehr(karte: object): Route[] {
   return liesRouten(karte)
     .map((r) => (r.bilder.length ? r : { ...r, bilder: VORGABEBILDER[r.art] ?? [] }))
-    .flatMap((r) => (r.gegen > 0 ? [r, gegenspur(r)] : [r]));
+    .flatMap((r) => (r.gegen > 0 ? [r, gegenspur(r)] : [r]))
+    .map(geglaettet);
 }
 
 /** Proben setzen `window.__verkehrSofort = true`: kein Warten auf den ersten Takt. */
@@ -257,7 +268,7 @@ export class Verkehrsschicht {
   /**
    * Wagen für Wagen von vorn nach hinten auf der Route (Züge biegen so sauber um die Ecke): Spalte
    * nach der eigenen Richtung, Fahrbild nach der Zeit, Unterkante des Wagens auf der Unterkante
-   * des Felds (Tiefe danach), Züge mit ihrer Lage auf dem Gleis. Jeder Wagen blendet für sich
+   * des Felds (Tiefe danach), Züge mit `gleismitte` auf der Gleismitte (fahrzeugbogen.ts). Jeder Wagen blendet für sich
    * am Routenende aus und am Anfang ein (ein Zug fährt Wagen für Wagen in den Bahnhof).
    */
   private zeigeBoegen(f: Fahrzeug, d: Darstellung): void {
@@ -272,11 +283,9 @@ export class Verkehrsschicht {
       const strecke = vorn - lang / 2;
       const l = lageBei(f.route, strecke);
       vorn -= lang + KUPPLUNG_PX / k;
-      const unten = b.angabe.unten[himmelVon(l.richtung)] ?? b.angabe.zelle;
-      const fuss = (l.y + 1) * k - (zug ? GLEISHOEHE_PX : 0);
+      const lage = (zug && gleislage(b.angabe, l, k)) || strassenlage(b, l, k);
       bild.setFrame(bildnummer(b.angabe, l.richtung, this.uhr));
-      const x = (l.x + 0.5) * k + (zug && senkrecht(l) ? k / 2 : 0);
-      bild.setPosition(x, fuss - (unten - b.angabe.mitte[1])).setDepth(fuss);
+      bild.setPosition(lage.x, lage.y).setDepth(lage.tiefe);
       bild.setAlpha(randblende(f.route, strecke));
     });
   }

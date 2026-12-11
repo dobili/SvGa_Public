@@ -9,6 +9,9 @@ Eine Szene nennt Routen unter ``verkehr``::
 Der Kartenbau schreibt sie als eigene Objektebene ``verkehr`` (nicht in ``ausloeser``, die viele
 Werkzeuge als Auslöser lesen); die App liest sie in oberwelt/verkehrsroute.ts. ``enden`` sagt je
 Ende, ob die Route am Kartenrand (Vorgabe) oder an einer Station (Bahnhof, Depot) beginnt oder endet.
+Ein Eckpunkt darf als dritten Wert einen Bogenhalbmesser in Feldern tragen (``[56, 4, 3.5]``): Die
+App fährt dort einen Kreisbogen (oberwelt/verkehrsbogen.ts), damit Züge dem gezeichneten Gleisbogen
+folgen (Wunsch des Autors 11.12.2026).
 ``verkehrsbefunde`` prüft: Punkte in der Karte, jeder Abschnitt waagrecht, senkrecht oder schräg
 (45°), kein Feld in einer Wand, Enden am Rand oder als Station markiert, Namen eindeutig, Dichte
 bekannt.
@@ -22,8 +25,19 @@ WAND = "#"
 TEXTFELDER = ("art", "dichte", "tempo", "wenn")
 
 
+def _ohne_halbmesser(route: list[list[float]]) -> list[list[int]]:
+    """Eckpunkte ohne den Bogenhalbmesser (dritter Wert „x, y, r“; App: verkehrsbogen.ts)."""
+    return [p[:2] for p in route]
+
+
+def _punkttext(p: list[float]) -> str:
+    """Ein Punkt als Text für die App: „x,y“ oder mit Halbmesser „x,y,r“."""
+    return ",".join(f"{v:g}" for v in p[:3])
+
+
 def routenfelder(route: list[list[int]]) -> list[tuple[int, int]]:
     """Alle Felder entlang der Route, Abschnitt für Abschnitt (Ecken einmal)."""
+    route = _ohne_halbmesser(route)
     felder = [tuple(route[0])]
     for (x1, y1), (x2, y2) in zip(route, route[1:], strict=False):
         schritte = max(abs(x2 - x1), abs(y2 - y1))
@@ -44,6 +58,10 @@ def _routenbefunde(r: dict, zeilen: list[str]) -> list[str]:
     if len(route) < 2:
         return [f"{name}: route braucht mindestens zwei Punkte"]
     befunde = []
+    halbmesser = [p[2] for p in route if len(p) > 2]
+    route = _ohne_halbmesser(route)
+    if any(not 0 <= r <= 20 for r in halbmesser):
+        befunde.append(f"{name}: Bogenhalbmesser außerhalb 0 bis 20 Felder")
     for (x1, y1), (x2, y2) in zip(route, route[1:], strict=False):
         dx, dy = abs(x2 - x1), abs(y2 - y1)
         if dx and dy and dx != dy:
@@ -77,7 +95,7 @@ def verkehrsbefunde(szene: dict, zeilen: list[str]) -> list[str]:
 
 def _eigenschaften(r: dict) -> list[dict]:
     """Die Eigenschaften eines Verkehrsobjekts (als Text, wie die App sie liest)."""
-    eig = [{"name": "route", "type": "string", "value": ";".join(f"{x},{y}" for x, y in r["route"])}]
+    eig = [{"name": "route", "type": "string", "value": ";".join(_punkttext(p) for p in r["route"])}]
     eig += [{"name": k, "type": "string", "value": str(r[k])} for k in TEXTFELDER if k in r]
     if r.get("bilder"):
         eig.append({"name": "bilder", "type": "string", "value": ",".join(r["bilder"])})

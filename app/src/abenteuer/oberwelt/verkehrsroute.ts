@@ -9,7 +9,7 @@
  * Abhängigkeiten: achtrichtung.ts, ausloeserebene.ts (Tiledobjekt), belebung.ts (Feld).
  * Beispiel: Route [[0,21],[30,21]] → Länge 30 Felder, Lage nach 10 Feldern (10, 21), Richtung rechts.
  */
-import { ausVorzeichen, type Achtrichtung } from "./achtrichtung";
+import type { Achtrichtung } from "./achtrichtung";
 import type { Tiledobjekt } from "./ausloeserebene";
 import type { Feld } from "./belebung";
 
@@ -33,6 +33,8 @@ export interface Route {
   readonly name: string;
   readonly art: string;
   readonly punkte: readonly Feld[];
+  /** Bogenhalbmesser je Punkt in Feldern (Eckpunkt „x,y,r“; 0: spitze Ecke), verkehrsbogen.ts. */
+  readonly radien: readonly number[];
   readonly dichte: Dichte;
   readonly takt: readonly [number, number];
   readonly hoechstens: number;
@@ -44,11 +46,32 @@ export interface Route {
   readonly gegen: number;
 }
 
-/** Lage auf der Route: Mitte in Feldern (nicht gerundet) und Fahrrichtung. */
+/** Lage auf der Route: Mitte in Feldern (nicht gerundet), Fahrrichtung und genauer Winkel. */
 export interface Lage {
   readonly x: number;
   readonly y: number;
   readonly richtung: Achtrichtung;
+  /** Winkel der Fahrtrichtung im Bogenmaß (0 nach rechts, y nach unten), für Gleise im Bogen. */
+  readonly winkel: number;
+}
+
+/** Acht Richtungen im Uhrzeigersinn ab rechts (Bildschirm, y nach unten). */
+const RICHTUNGEN_IM_KREIS: readonly Achtrichtung[] = [
+  "rechts",
+  "rechtsUnten",
+  "unten",
+  "linksUnten",
+  "links",
+  "linksOben",
+  "oben",
+  "rechtsOben",
+];
+const ACHTEL = Math.PI / 4;
+
+/** Die nächste der acht Richtungen zu einem Winkel (Bögen: Bild nach der Tangente). */
+export function richtungZuWinkel(winkel: number): Achtrichtung {
+  const index = Math.round(winkel / ACHTEL);
+  return RICHTUNGEN_IM_KREIS[((index % 8) + 8) % 8] ?? "rechts";
 }
 
 function eigenschaft(o: Tiledobjekt, name: string): string | null {
@@ -70,8 +93,10 @@ function versatzAus(text: string | null): number {
 
 /** Eine Route aus einem Tiled-Objekt `verkehr`; ohne gültige Punkte null. */
 export function routeAus(o: Tiledobjekt): Route | null {
-  const punkte = (eigenschaft(o, "route") ?? "").split(";").flatMap((t) => feldAus(t) ?? []);
+  const teile = (eigenschaft(o, "route") ?? "").split(";").filter((t) => feldAus(t));
+  const punkte = teile.flatMap((t) => feldAus(t) ?? []);
   if (punkte.length < 2) return null;
+  const radien = teile.map((t) => Math.max(0, Number(t.split(",")[2] ?? 0) || 0));
   const dichteText = eigenschaft(o, "dichte");
   const dichte: Dichte = dichteText === "highway" || dichteText === "land" ? dichteText : "stadt";
   const taktText = eigenschaft(o, "takt");
@@ -81,6 +106,7 @@ export function routeAus(o: Tiledobjekt): Route | null {
     name: o.name ?? "",
     art: eigenschaft(o, "art") ?? "auto",
     punkte,
+    radien,
     dichte,
     takt: takt && takt.every(Number.isFinite) ? takt : DICHTEN[dichte].takt,
     hoechstens: DICHTEN[dichte].hoechstens,
@@ -113,7 +139,7 @@ export function laenge(r: Pick<Route, "punkte">): number {
 }
 
 /**
- * Lage nach `strecke` Feldern ab dem Anfang; jenseits des Endes das Ende. Die Richtung ist die des
+ * Abschnitts, auf 8 Richtungen gerundet (nach dem Winkel; in Bögen nach der Tangente).
  * Abschnitts, auf 8 Richtungen gerundet (Vorzeichen, wie achtrichtung.ausVorzeichen).
  */
 export function lageBei(r: Pick<Route, "punkte">, strecke: number): Lage {
@@ -122,15 +148,16 @@ export function lageBei(r: Pick<Route, "punkte">, strecke: number): Lage {
     const a = r.punkte[i - 1] as Feld;
     const b = r.punkte[i] as Feld;
     const stueck = Math.hypot(b.x - a.x, b.y - a.y);
-    const richtung = ausVorzeichen(Math.sign(b.x - a.x), Math.sign(b.y - a.y)) ?? "rechts";
+    const winkel = Math.atan2(b.y - a.y, b.x - a.x);
     if (rest <= stueck || i === r.punkte.length - 1) {
       const t = stueck === 0 ? 0 : Math.min(1, rest / stueck);
-      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, richtung };
+      const richtung = richtungZuWinkel(winkel);
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, richtung, winkel };
     }
     rest -= stueck;
   }
   const p = r.punkte[0] as Feld;
-  return { x: p.x, y: p.y, richtung: "rechts" };
+  return { x: p.x, y: p.y, richtung: "rechts", winkel: 0 };
 }
 
 /** Strecke bis zum Punkt der Route, der `ziel` am nächsten liegt (für den Haltepunkt). */
@@ -168,5 +195,6 @@ export function gegenspur(r: Route): Route {
       : { x: rein.x + raus.x, y: rein.y + raus.y };
     return { x: p.x + n.x * weite, y: p.y + n.y * weite };
   });
-  return { ...r, name: `${r.name}:gegen`, punkte, halt: null, gegen: 0 };
+  const radien = [...r.radien].reverse();
+  return { ...r, name: `${r.name}:gegen`, punkte, radien, halt: null, gegen: 0 };
 }

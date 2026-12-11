@@ -24,6 +24,10 @@ export interface Fahrzeugangabe {
   readonly mitte: readonly [number, number];
   readonly unten: Readonly<Partial<Record<Himmel, number>>>;
   readonly laenge: Readonly<Partial<Record<Himmel, number>>>;
+  /** Züge (S3, 11.12.2026): Zellpunkt je Richtung, der auf die Gleismitte gehört. */
+  readonly gleismitte?: Readonly<Partial<Record<Himmel, readonly [number, number]>>>;
+  /** Züge: Zeile der sichtbaren Radunterkante je Richtung (steht auf der vorderen Schiene). */
+  readonly rad_unten?: Readonly<Partial<Record<Himmel, number>>>;
 }
 
 /** Ein geladener Bogen: Adresse des Bildes und Angabe. */
@@ -60,6 +64,14 @@ export const VORGABEBILDER: Readonly<Record<string, readonly string[]>> = {
   fernbus: ["fernbus"],
   zug: ["lok+personenwagen+personenwagen", "lok+gueterwagen+gueterwagen+gueterwagen"],
 };
+
+/**
+ * Gleiskachel (LimeZu Rail_Modular, S3): Schienenköpfe 4,5 und 24,5 px vom Rand des 32 px breiten
+ * Gleises, Mitte 14,5. Waagrecht liegt das Gleis (16 × 32) eine Reihe über der Routenreihe bis zu
+ * ihrer Unterkante; senkrecht (32 × 16) auf der Routenspalte und der rechts daneben, 1 px versetzt
+ * (Desert Springs, mit S1 abgestimmt).
+ */
+export const GLEIS = { mitte: 14.5, vorn: 24.5, versatzSenkrecht: 1 } as const;
 
 /** Die Himmelsrichtung zu einer Fahrrichtung. */
 export const himmelVon = (r: Achtrichtung): Himmel => HIMMEL[r];
@@ -123,4 +135,46 @@ async function ladeEines(name: string): Promise<Fahrzeugbild | null> {
     }
   }
   return null;
+}
+
+/** Lage eines Zugwagens: Bildmitte in Kartenpixeln und Zeichentiefe. */
+export interface Gleislage {
+  readonly x: number;
+  readonly y: number;
+  readonly tiefe: number;
+}
+
+/**
+ * Gleismitte an einer Stelle der Route in Kartenpixeln (Feld `x`, `y`, nicht gerundet; `winkel`
+ * der Fahrtrichtung): waagrecht 14,5 px unter der Oberkante des Gleises (eine Reihe über der
+ * Routenreihe), senkrecht 14,5 px rechts der Gleiskante; im Bogen gleitend dazwischen (cos², sin²).
+ */
+export function gleismitte(feld: { x: number; y: number; winkel: number }, kachel: number) {
+  const quer = Math.sin(feld.winkel) ** 2;
+  const laengs = Math.cos(feld.winkel) ** 2;
+  const rechts = GLEIS.versatzSenkrecht + GLEIS.mitte - kachel / 2;
+  const hoch = GLEIS.mitte - 1.5 * kachel;
+  return {
+    x: (feld.x + 0.5) * kachel + rechts * quer,
+    y: (feld.y + 0.5) * kachel + hoch * laengs,
+  };
+}
+
+/**
+ * Wo ein Zugwagen gezeichnet wird: Sein Punkt `gleismitte` (S3) liegt auf der Gleismitte, damit
+ * stehen die sichtbaren Räder (`rad_unten`, O/W) auf der vorderen Schiene (Wunsch des Autors,
+ * 11.12.2026: „Es reicht, wenn die Räder auf der einen Schiene richtig laufen.“). Tiefe: Höhe der
+ * vorderen Schiene. Ohne Angabe: null (dann zeichnet die Schicht nach der Unterkante).
+ * Beispiel: Lok nach O auf Reihe 4 → Gleismitte y 62,5, Bildmitte y 42,5, Räder (110) auf y 72,5.
+ */
+export function gleislage(
+  a: Fahrzeugangabe,
+  feld: { x: number; y: number; richtung: Achtrichtung; winkel: number },
+  kachel: number,
+): Gleislage | null {
+  const punkt = a.gleismitte?.[himmelVon(feld.richtung)];
+  if (!punkt) return null;
+  const g = gleismitte(feld, kachel);
+  const tiefe = g.y + GLEIS.vorn - GLEIS.mitte;
+  return { x: g.x - (punkt[0] - a.mitte[0]), y: g.y - (punkt[1] - a.mitte[1]), tiefe };
 }

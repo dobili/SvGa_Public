@@ -15,7 +15,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { chromium, devices, test, type Browser } from "@playwright/test";
+import { chromium, devices, test, type Browser, type Page } from "@playwright/test";
 import { starteMitStand } from "../e2e/abenteuer-affe";
 import { standAus } from "./simstand";
 import { ladeSpieldaten, type Spieldaten } from "./welt";
@@ -33,6 +33,14 @@ const KACHEL = 16;
 const NAH_FELDER = 5;
 const NAH_WARTEN_MS = 150_000;
 const POLL_MS = 100;
+/** Dialogvariablen der Steuerhinweise (steuerhinweise.ts hinweisvariable), alle abgehakt. */
+const HINWEISE_GESEHEN = Object.fromEntries(
+  ["Steuerkreuz", "Aktion", "Tagebuch", "Menue", "Rennen"].map((h) => [`hinweis${h}`, true]),
+);
+/** Meldungen nach dem Laden („Neu im Tagebuch“) schließen; der Ladehinweis vergeht von selbst. */
+const MELDUNGEN_HOECHSTENS = 5;
+const MELDUNG_MS = 400;
+const LADEHINWEIS = "Spiel geladen";
 
 /** Eine Fotostelle: Karte, Feld des Helden, Dateiname. */
 interface Stelle {
@@ -51,8 +59,8 @@ const STELLEN: readonly Stelle[] = [
   { karte: "siliconBay.aussen", x: 30, y: 37, datei: "silicon-bay" },
   // Held auf der Fahrbahn: Das Auto hält vor ihm (Auftrag: halten, wenn jemand im Weg steht).
   { karte: "desertSprings.aussen", x: 24, y: 20, datei: "halt" },
-  // Wüstenzug auf dem senkrechten Gleis (Kette aus Lok und Wagen).
-  { karte: "desertSprings.aussen", x: 53, y: 16, datei: "zug" },
+  // Wüstenzug auf dem geraden Gleis vor dem Bahnsteig, Lok ganz im Bild (Kette aus Lok und Wagen).
+  { karte: "desertSprings.aussen", x: 44, y: 7, datei: "zug" },
 ];
 
 function stellen(): readonly Stelle[] {
@@ -62,10 +70,27 @@ function stellen(): readonly Stelle[] {
   return [{ karte, x: Number(x), y: Number(y), datei }];
 }
 
+/** Schließt „Weiter“-Meldungen und wartet, bis der Ladehinweis verschwunden ist. */
+async function schliesseMeldungen(seite: Page): Promise<void> {
+  for (let i = 0; i < MELDUNGEN_HOECHSTENS; i++) {
+    const weiter = seite.getByRole("button", { name: "Weiter" }).first();
+    if (!(await weiter.isVisible().catch(() => false))) break;
+    await weiter.click().catch(() => undefined);
+    await seite.waitForTimeout(MELDUNG_MS);
+  }
+  await seite
+    .getByText(LADEHINWEIS)
+    .first()
+    .waitFor({ state: "hidden" })
+    .catch(() => undefined);
+}
+
 async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Promise<void> {
   const sim = JSON.parse(readFileSync(STAND, "utf8")) as Record<string, unknown>;
   const datei = join(ORDNER, `${s.datei}.stand.json`);
-  writeFileSync(datei, JSON.stringify({ ...sim, karte: s.karte }));
+  // Fotos für den Autor ohne Einführungshinweise (Hauptchat 11.12.2026): alle als gesehen.
+  const vars = { ...(sim.vars as Record<string, unknown>), ...HINWEISE_GESEHEN };
+  writeFileSync(datei, JSON.stringify({ ...sim, vars, karte: s.karte }));
   const stand = standAus(daten, datei);
   const kontext = await browser.newContext({ ...devices["Pixel 7"], baseURL: ADRESSE });
   const seite = await kontext.newPage();
@@ -77,6 +102,7 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
     position: { ...stand.position, x: s.x, y: s.y, richtung: "oben" },
   });
   await seite.waitForTimeout(WARTEN_S * MS_JE_S);
+  await schliesseMeldungen(seite);
   // Nach dem Laden noch einmal anstoßen: Kurze Strecken (Zug auf dem senkrechten Gleis) waren
   // sonst schon durch, bevor die Probe hinsah.
   await seite.evaluate(() => {

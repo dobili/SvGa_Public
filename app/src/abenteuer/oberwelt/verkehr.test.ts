@@ -31,6 +31,7 @@ const HAUPTSTRASSE: Route = {
     { x: 30, y: 21 },
     { x: 30, y: 10 },
   ],
+  radien: [0, 0, 0],
   dichte: "stadt",
   takt: [60, 120],
   hoechstens: 2,
@@ -56,8 +57,8 @@ function fahre(
 describe("Route", () => {
   it("Länge, Lage und Richtung je Abschnitt", () => {
     expect(laenge(HAUPTSTRASSE)).toBe(41);
-    expect(lageBei(HAUPTSTRASSE, 10)).toEqual({ x: 10, y: 21, richtung: "rechts" });
-    expect(lageBei(HAUPTSTRASSE, 35)).toEqual({ x: 30, y: 16, richtung: "oben" });
+    expect(lageBei(HAUPTSTRASSE, 10)).toMatchObject({ x: 10, y: 21, richtung: "rechts" });
+    expect(lageBei(HAUPTSTRASSE, 35)).toMatchObject({ x: 30, y: 16, richtung: "oben" });
   });
   it("schräge Abschnitte runden auf eine Schräge", () => {
     const schraeg = {

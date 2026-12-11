@@ -82,3 +82,34 @@ export async function reise(lauf: Lauf, daten: Spieldaten, ort: string): Promise
   );
   return false;
 }
+
+/**
+ * Reiseplan für Rundgänge (DURCHLAUF_REISEPLAN=portDelacroix,desertSprings mit
+ * DURCHLAUF_REISE_MINUTEN): Der Spieler reist der Reihe nach in jede Stadt und sieht sich dort
+ * eine Weile um. Warum: Nach dem Abspann führen die Nebenquests nicht in jede ferne Stadt.
+ * Beispiel: Plan [A, B], 8 Minuten → faellig() gibt A sofort, B nach 8 Minuten, danach null.
+ */
+export class Reiseplan {
+  private naechste = 0;
+  private faelligAb = 0;
+  constructor(
+    private readonly orte: readonly string[],
+    private readonly abstandMs: number,
+    private readonly uhr: () => number = Date.now,
+  ) {}
+
+  /** Die Stadt, in die der Spieler jetzt reisen soll, oder null. */
+  faellig(): string | null {
+    const ort = this.orte[this.naechste];
+    if (ort === undefined || this.uhr() < this.faelligAb) return null;
+    this.naechste += 1;
+    this.faelligAb = this.uhr() + this.abstandMs;
+    return ort;
+  }
+
+  /** Die Reise ging nicht (drinnen, Fenster zu): dieselbe Stadt nach `spaeterMs` noch einmal. */
+  nochmal(spaeterMs: number): void {
+    this.naechste = Math.max(0, this.naechste - 1);
+    this.faelligAb = this.uhr() + spaeterMs;
+  }
+}

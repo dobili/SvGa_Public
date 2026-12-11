@@ -302,6 +302,8 @@
     },
     "ds6Garage": {
       "quelle": "spiel/eigene/garage_rolltor.png",
+      "quelle_fein": "spiel/eigene/f15/garage_rolltor.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 96,
       "kollision": true,
@@ -712,6 +714,8 @@
     },
     "ds27Oelfaesser": {
       "quelle": "spiel/eigene/oelfaesser.png",
+      "quelle_fein": "spiel/eigene/f15/oelfaesser.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

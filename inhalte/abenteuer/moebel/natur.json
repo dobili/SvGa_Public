@@ -2,6 +2,8 @@
   "moebel": {
     "ntFichte": {
       "quelle": "spiel/eigene/natur_fichte.png",
+      "quelle_fein": "spiel/eigene/f15/natur_fichte.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 64,
       "kollision": true,

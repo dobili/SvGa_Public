@@ -4256,6 +4256,8 @@
     },
     "pd27Instrumentenwand": {
       "quelle": "spiel/eigene/instrumentenwand.png",
+      "quelle_fein": "spiel/eigene/f15/instrumentenwand.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,

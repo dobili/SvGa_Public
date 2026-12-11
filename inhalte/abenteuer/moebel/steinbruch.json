@@ -569,6 +569,8 @@
     },
     "st8RampePflaster": {
       "quelle": "spiel/eigene/rampe_steinbruch.png",
+      "quelle_fein": "spiel/eigene/f15/rampe_steinbruch.png",
+      "fein": 1.5,
       "breite": 144,
       "hoehe": 80,
       "kollision": true,

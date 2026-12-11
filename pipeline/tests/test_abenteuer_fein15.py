@@ -32,9 +32,31 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 WURZEL = Path(__file__).resolve().parents[2]
 GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bilder.json"
 FEIN = 1.5
-# Stand 11.12.2026 (Rohbild, Grenzfälle, Schilder, Flut-Kreolhäuser, Natur); sinkt nur. Ausnahme 11.12.:
-# Scheinwerfer und Serverschrank zurück auf 1×, weil sie auch angeglichen blasser blieben (162 → 164).
-OBERGRENZE = 123
+# Stand 11.12.2026 nach der Wahl des Autors in Mappe 2 (ohne WAHL_ALT); sinkt nur.
+# Scheinwerfer und Serverschrank sind 1×, weil sie auch angeglichen blasser blieben.
+OBERGRENZE = 81
+# Wahl des Autors 11.12.2026 (Mappe 2): diese Teile bleiben 1× (Bildname ohne Endung).
+WAHL_ALT = {
+    "acker_11x18",
+    "acker_gemini",
+    "altstadt_gelato",
+    "by9HuetteKrebs",
+    "faehrhaus_see",
+    "fahrkartenschalter_fenster",
+    "fassade_schmiede",
+    "felsbogen_rot",
+    "gluecksrad_bude",
+    "kantine_breit",
+    "kasse_apfelstand",
+    "luke_zu",
+    "motel_lodge",
+    "pd18MusikhausRuine",
+    "rampe_bergstrasse",
+    "schleusentor_offen_breit",
+    "schleusentor_zu_breit",
+    "wohnhaus_giebel_gruen",
+}
+WAHL_GRUND = "Wahl des Autors 11.12."
 FARBE_TOLERANZ = 0.03
 FARBE_OBERGRENZE = 0
 # Feine Fassungen, deren Mittelwerte aus Formgründen abweichen (Sichtprüfung 11.12.2026):
@@ -57,12 +79,22 @@ def gemini_bilder() -> set[str]:
 def ohne_feine_fassung() -> list[str]:
     """Katalogeinträge mit Gemini-Bild als `quelle` und ohne `fein`."""
     bilder = gemini_bilder()
-    return sorted(n for n, e in lade_moebel().items() if e.get("quelle") in bilder and "fein" not in e)
+    return sorted(
+        n
+        for n, e in lade_moebel().items()
+        if e.get("quelle") in bilder and "fein" not in e and Path(e["quelle"]).stem not in WAHL_ALT
+    )
 
 
 def test_gemini_teile_mit_feiner_fassung():
     offen = ohne_feine_fassung()
     assert len(offen) <= OBERGRENZE, f"{len(offen)} Gemini-Teile ohne feine Fassung (Obergrenze {OBERGRENZE})"
+
+
+def test_wahl_alt_bleibt_einfach():
+    # WAHL_GRUND: diese Teile behalten nur ihr 1×-Bild.
+    fein = sorted(n for n, e in lade_moebel().items() if "fein" in e and Path(e["quelle"]).stem in WAHL_ALT)
+    assert not fein, f"{WAHL_GRUND}: ohne feine Fassung, aber {fein}"
 
 
 def test_obergrenze_ist_knapp():

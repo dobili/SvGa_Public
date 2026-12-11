@@ -639,6 +639,8 @@
     },
     "pk18FaehreKlein": {
       "quelle": "spiel/eigene/faehre_gemini_klein.png",
+      "quelle_fein": "spiel/eigene/f15/faehre_gemini_klein.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 176,
       "hoehe": 112,

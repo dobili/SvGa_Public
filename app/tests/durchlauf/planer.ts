@@ -83,7 +83,7 @@ const KREIS_AB = 8;
 const KREIS_GROB_AB = 20;
 
 /** Der Stand der Hauptgeschichte: Schritte der Hauptquests, Akt und Szene. */
-function hauptsignatur(daten: Spieldaten, stand: Abenteuerstand): string {
+export function hauptsignatur(daten: Spieldaten, stand: Abenteuerstand): string {
   const haupt = new Set(daten.quests.filter((q) => q.haupt).map((q) => q.kennung));
   return JSON.stringify([
     stand.quests.filter((q) => haupt.has(q.kennung)).map((q) => [q.kennung, q.schritt, q.erledigt]),
@@ -190,7 +190,7 @@ export class Planer {
   }
 
   /** Ziele aus dem Zielhinweis des Spiels und dem Beginn der nächsten Hauptquest. */
-  private hinweise(stand: Abenteuerstand, art: "haupt" | "rest" | "stur"): Ziel[] {
+  protected hinweise(stand: Abenteuerstand, art: "haupt" | "rest" | "stur"): Ziel[] {
     // Versuche zählen je Queststand und je Ort, an dem der Held steht: Ein Fehlversuch in
     // Riverton soll den Weg von Ironwood aus nicht verbrauchen.
     const hier = findeKarte(this.daten, stand.position.karte)?.ort.kennung ?? "";

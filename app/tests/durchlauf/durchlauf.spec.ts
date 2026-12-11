@@ -33,8 +33,7 @@ import {
 import { liesLage, liesSpeicher, signatur, type Lage } from "./lage";
 import { Messung } from "./messung";
 import { spielePartie } from "./partie";
-import { Ortsplaner } from "./ortssperre";
-import { Planer } from "./planer";
+import { waehlePlaner } from "./planerwahl";
 import { Protokollant, PROTOKOLL_FENSTER } from "./protokoll";
 import { Randpruefung } from "./randpruefung";
 import { reise, Reiseplan } from "./reise";
@@ -245,17 +244,19 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
     ...(PROTOKOLL_ORDNER ? { protokoll: new Protokollant(join(PROTOKOLL_ORDNER, FORMAT)) } : {}),
   };
   const daten = ladeSpieldaten();
-  const nurHaupt = process.env.DURCHLAUF_NUR_HAUPTQUEST === "1";
-  // Ortssperre (ortssperre.ts): nur Ziele in diesem Ort, etwa Desert Springs in Akt 3.
-  const nurOrt = process.env.DURCHLAUF_NUR_ORT ?? "";
-  const planer = nurOrt ? new Ortsplaner(daten, nurHaupt, nurOrt) : new Planer(daten, nurHaupt);
+  const g = neuesFenstergedaechtnis();
+  // Stur, Ortssperre oder ohne Pfeil (planerwahl.ts); „verloren“ ist ein Fund (ohnepfeil.ts).
+  const planer = waehlePlaner(
+    daten,
+    () => g.gelesen,
+    (t) => void messung.fund("verloren", t),
+  );
   // Rundgang mit der Monatskarte (reise.ts), etwa durch die fernen Städte nach dem Abspann.
   const plan = (process.env.DURCHLAUF_REISEPLAN ?? "").split(",").filter(Boolean);
   const reiseplan = new Reiseplan(
     plan,
     Number(process.env.DURCHLAUF_REISE_MINUTEN ?? "8") * MS_JE_MINUTE,
   );
-  const g = neuesFenstergedaechtnis();
   const rueck = new Rueckmeldungsbeobachter();
   if (STAND_DATEI) await spieleStandEin(seite, daten, messung);
   await seite.goto("/app/#abenteuer");

@@ -226,6 +226,8 @@ How do you know this will hold? #sprecher:juno #stimmung:ueberrascht
 * [“It'll hold.”]
 * [“I don't know.”]
 - You think of another bridge, of rust-red iron, with thousands of rivets, each one signed. You never doubted that one. #sprecher:erzaehler
+// Hauptweg (S1, 11.12.2026): Am Ende der Brücke sieht man das Ziel; Juno kennt es aus der Einladung.
+At the far end stand the glass towers of Silicon Bay. Juno points across. “The academy from the invitation. Somewhere in there.” #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis: Live auf der Glasbrücke

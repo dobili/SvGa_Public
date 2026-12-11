@@ -638,10 +638,14 @@
       "name": "grab",
       "feld": [50, 34]
     },
+    { "name": "grab", "feld": [51, 34] },
+    { "name": "grab", "feld": [50, 35] },
     {
       "name": "sternenhimmel",
       "feld": [47, 20]
     },
+    { "name": "sternenhimmel", "feld": [46, 20] },
+    { "name": "sternenhimmel", "feld": [48, 20] },
     {
       "name": "goldmine",
       "feld": [29, 5]

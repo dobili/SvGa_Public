@@ -234,7 +234,8 @@ The cattle reluctantly make way. #sprecher:erzaehler
 // Szenenbild (Wunsch des Autors, 30.11.2026): Jede Fahrt bekommt einen Satz zu ihrem Ziel und das
 // Bild des Fernbusses im Sommer (Akt 4), statt dass die Karte ohne Übergang wechselt.
 At the bus stop hangs a timetable with every town. The long-distance bus waits with its engine running. #sprecher:erzaehler
-The driver leans out of the window: “Where to? I go anywhere there's a road.” #sprecher:erzaehler
+// Wunsch des Autors (11.12.2026): Kein Fahrzeug fährt auf Zuruf; der Fernbus fährt seine Runde nach Fahrplan.
+The driver leans out of the window: “I drive the big loop, once through every town on the timetable. Get off wherever you like.” #sprecher:erzaehler
 + [Maple Falls]
     The bus pulls away. Hours later, beyond the maple trees, the waterfall of Maple Falls roars. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("mapleFalls.park", "bushaltestelle")

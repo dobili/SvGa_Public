@@ -337,7 +337,8 @@ Said the kid was Laurie's. #sprecher:ward #stimmung:neutral
 I beat her in nineteen moves. She was the best I had seen that year. #sprecher:ward #stimmung:nachdenklich
 I never told her. #sprecher:ward #stimmung:nachdenklich
 * [“She's down there. In town.”]
-- I know. She still tucks her hands into her sleeves. #sprecher:ward #stimmung:neutral
+// Plausibilität (11.12.2026): Ward hat Mama gesehen, als sie die Post holte; vorher kam das ohne Anlass.
+- I know. I was down at noon for the mail. She stood at the dragon fountain with her hands tucked into her sleeves, like she used to. #sprecher:ward #stimmung:neutral
 I'll tell her before you leave. #sprecher:ward #stimmung:neutral
 It's twenty-six years too late. But some moves you still make anyway. #sprecher:ward #stimmung:nachdenklich
 -> ward_heft
@@ -384,7 +385,8 @@ That's unusual. I won't ask. #sprecher:ward #stimmung:nachdenklich
 
 = zettel
 Between the pages is a slip of paper in an unfamiliar hand. Moves from an old correspondence game, four pairs. #sprecher:erzaehler
-Ward doesn't know where it came from. #sprecher:erzaehler
+// Plausibilität (11.12.2026): Herkunft des Hefts; im Antiquariat in Desert Springs lag auch der Nachlass der Hales.
+Ward bought the notebook years ago at the antique bookshop in Desert Springs. The slip was already inside; she doesn't know who put it there. #sprecher:erzaehler
 {
 - abschiedGesehen:
     You know these moves. It's Ambrose's game against Hale. #sprecher:erzaehler #pause

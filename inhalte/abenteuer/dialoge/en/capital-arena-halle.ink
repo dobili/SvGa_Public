@@ -312,7 +312,8 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 {punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Your legs are made of cotton wool. #sprecher:erzaehler
 Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
-He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
+// Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
+White jacket, the logo on the sleeve. He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
 At table two a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler #schwenk:kade
 His hair falls over his ears. #sprecher:erzaehler

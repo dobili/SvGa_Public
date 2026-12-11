@@ -200,6 +200,8 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 * [Einsteigen]
     Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück. #sprecher:erzaehler #szenenbild:fernbusWinter
     An der Küste stehen nur noch Sand und Palmen am Straßenrand, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
+    // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
+    „Endstation“, ruft der Fahrer. „In die Stadt geht es zu Fuß, die Straße nach Westen entlang bis zur Glasbrücke.“ #sprecher:erzaehler
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Noch nicht]

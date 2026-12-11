@@ -193,8 +193,7 @@ Noch mal, bevor es regnet? #sprecher:sol #stimmung:laechelt
 - victorKriseGesehen and not victorSeiteGegeben and victorBergstationGesprochen:
     Oben an der Bergstation lehnt {rivale} noch am Geländer. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
-    Der Wärter an der Talstation zeigt nach oben: {rivalin:„Ein Mädchen ist eben den Pfad hinaufgerannt.“|„Ein Junge ist eben den Pfad hinaufgerannt.“} #sprecher:erzaehler
-    {rv_Er} hat gerufen, {rv_er} will allein sein. #sprecher:erzaehler
+    // Plausibilität (11.12.2026): Ward nennt den Pfad zur Bergstation; der Wärter an der Talstation konnte {rivale} nicht sehen.
     Juno und Mama bleiben an der Talstation. #sprecher:erzaehler
     Geh du. Dich will {rv_er} sehen. #sprecher:juno #stimmung:nachdenklich
 - else:

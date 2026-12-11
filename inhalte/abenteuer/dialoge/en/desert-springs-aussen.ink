@@ -252,7 +252,7 @@ I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
 - The best in the state. She once beat me in nineteen moves, when I was sixteen. #sprecher:mutter #stimmung:lacht
 She plays endgames as if she had all the time in the world. Cold as a mountain. #sprecher:mutter #stimmung:nachdenklich
 // Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
-But first we go home. The coach leaves from the end of Main Street, where the highway begins. And in summer Dot's lending us her car, and we'll drive the highway up to Summit City. Halfway there Dot always stops at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
+But first we go home. The coach leaves from the end of Main Street, where the highway begins. I called the motel from the train about a room. Dot said she'll lend us her car in summer, and we'll drive the highway up to Summit City. Halfway there we should stop at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
 An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
 Black to move. #sprecher:erzaehler #pause:3
 -> END
@@ -331,13 +331,15 @@ Dot's still filling up her car. She'll honk when it's time to go. #sprecher:mutt
 // Aufbruch im Sommer (über den Highway-Auslöser oder Dots Hupe): Quest versoehnung, Schritt 8.
 === highway_aufbruch ===
 From the end of Main Street a horn honks twice. It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9
+// Dots Auto (S3, 11.12.2026: dsDotsAuto, kleiner Wagen in verblichenem Türkis) wie im Bild beschrieben.
+Dot's car waits by the highway: a little turquoise hatchback, its paint bleached by the desert sun, the bumper polished bright. #sprecher:erzaehler #schwenk:dsDotsAuto
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
 // den Sommerferien mit dem Bus nach Desert Springs und folgt ab hier (orte.json `begleiter`:
 // highwayAufbruchGesehen).
 Juno came in on the morning bus from Maple Falls. Summer break. She's already sitting in the back of Dot's car, the journal on her knees. #sprecher:erzaehler
 She gave you a page in it, empty, with a glitter frame: For what's still to come. #sprecher:erzaehler
 At the end of the main street the highway begins. Mom jingles the car key. #sprecher:erzaehler
-Dot's lending us her car. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt
+Dot's lending us her car. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt #schwenk:held
 A carriage without horses. In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
 * [Drive on]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.

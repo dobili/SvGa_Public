@@ -58,7 +58,8 @@ VAR held = "Du"
 ~ victorSaloonGetroffen = true
 {rivale} sets up pieces, takes them away again, sets them up anew. #sprecher:erzaehler
 Something's still missing. Whitlock must have written his last move down somewhere. #sprecher:victor #stimmung:nachdenklich
-Behind the bar. The mail rider waited down here. #sprecher:ambrose #stimmung:fern
+// Plausibilität (11.12.2026): Ambrose weiß von Gideon, wo der Postreiter wartete (Erinnerung, letzter_brief).
+Behind the bar. Gideon told me the mail rider was waiting down here in the saloon. #sprecher:ambrose #stimmung:fern
 -> END
 
 === victor_aufstellen ===
@@ -237,9 +238,10 @@ You watch the sunset from an old mine cart, the headframe behind you. #sprecher:
 You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 You can't sleep. #sprecher:erzaehler
 {hatLaterne:
-    You shine your lantern behind the bar. Between the bottles lies a brass badge: a horse and the number 1866. #sprecher:erzaehler
+    // Plausibilität (11.12.2026): Pruitt sucht seit Jahren mit dem Detektor; das Abzeichen lag unter einer losen Diele.
+    You shine your lantern behind the bar. A floorboard wobbles. Underneath, in the dust, lies a brass badge: a horse and the number 1866. #sprecher:erzaehler
 - else:
-    Behind the bar, between the bottles, lies a brass badge: a horse and the number 1866. #sprecher:erzaehler
+    Behind the bar a floorboard wobbles. Underneath, in the dust, lies a brass badge: a horse and the number 1866. #sprecher:erzaehler
 }
 ~ gibFund("postreiterabzeichen")
 He carried my letter. #sprecher:ambrose #stimmung:fern #pause

@@ -116,6 +116,8 @@ Can you open the windows up there? #sprecher:juno #stimmung:nachdenklich
 * [Wait for {rivale}'s answer]
 - {rivale} thinks about it. Seriously. #sprecher:erzaehler
 I've never tried. #sprecher:victor #stimmung:nachdenklich
+// Eindeutigkeit (11.12.2026): {rivale} hat eingeladen und kennt die Anmeldung; nennt Dr. Lin und zeigt die Akademie.
+Anyone playing in the tournament signs in with Dr. Lin, at the academy. The building with the glass front, beyond the square. #sprecher:victor #stimmung:neutral
 -> END
 
 === glasbruecke ===
@@ -205,7 +207,7 @@ That wasn't nice. #sprecher:ambrose #stimmung:nachdenklich
 - I didn't say it was nice. #sprecher:ambrose #stimmung:laechelt
 Dash buys you the burrito himself. Rosie comes over from her truck and hands you a card, a face with a furrowed brow. #sprecher:erzaehler
 That's been in the cash box since I bought the truck. From an old man in Riverton. #sprecher:rosie #stimmung:laechelt
-He said it belongs to whoever gets Dash to shut up. #sprecher:rosie #stimmung:lacht
+He said give it to someone who's earned it. I decided: it goes to whoever gets Dash to shut up. #sprecher:rosie #stimmung:lacht
 * [Take the card]
 - ~ gibKarte("gruebelfalle")
 // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
@@ -334,7 +336,7 @@ You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands in the emergency tent. I'm taking the night bus. Meet me at the ferry tomorrow morning? They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
+Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands in the emergency tent. I'm taking the night bus. Meet me down at the harbor tomorrow morning, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre

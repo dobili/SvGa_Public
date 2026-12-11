@@ -110,7 +110,9 @@ Darlene stellt eine Kiste auf den Tresen. Darin klirren Glühbirnen. #sprecher:e
 Tust du mir einen Gefallen? Die Kiste ist für Dolores, drüben auf dem Jahrmarkt hinter dem Feld. #sprecher:darlene #stimmung:laechelt
 Glühbirnen für ihre Lichterketten. #sprecher:darlene #stimmung:laechelt
 Und nimm den hier. Der Schlüssel fürs Viehgatter an der Minenstraße. #sprecher:darlene #stimmung:laechelt
-Das Mädchen mit dem Tagebuch will erst ins Pinewood Camp. Danach nach Ghost Town: Über die Minenstraße ist das der kürzeste Weg. #sprecher:darlene #stimmung:laechelt
+// Plausibilität (11.12.2026): Ghost Town fiel vorher ohne Quelle. Ambrose nannte am Felsbogen nur „eine Bergbausiedlung“;
+// Juno fragt Darlene danach, Darlene kennt die Gegend und nennt den Namen.
+Das Mädchen mit dem Tagebuch hat mich nach einer Bergbausiedlung gefragt, in der um 1866 ein Reisender gestorben ist. Das kann nur Ghost Town sein. Erst wollt ihr ins Pinewood Camp, danach ist die Minenstraße der kürzeste Weg. #sprecher:darlene #stimmung:laechelt
 {not abschiedGesehen:
     Eine Kiste, ein Schlüssel und ein Auftrag. So fingen meine besten Reisen an. #sprecher:ambrose #stimmung:laechelt
 }

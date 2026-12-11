@@ -364,6 +364,14 @@ async function weltFrei(seite: Page): Promise<boolean> {
   return seite.locator(".abenteuer-steuerkreuz").isVisible();
 }
 
+/** So viel Zeit gibt jeder sichtbare Fortschritt dem Ausweg zusätzlich (ms). */
+const FORTSCHRITT_MS = 30_000;
+
+/** Was gerade zu lesen ist (Dialog, Meldung, Knöpfe): ändert es sich, geht es voran. */
+function bildzeichen(seite: Page): Promise<string> {
+  return seite.evaluate(() => document.body.innerText.slice(0, 4000)).catch(() => "");
+}
+
 /** Antworten, mit denen ein Spieler einen Dialog aufschiebt (zurück in die Welt). */
 const AUFSCHUB = /Später|Nicht jetzt|Gleich\.|Bis bald|Ein andermal|Noch nicht/;
 
@@ -373,10 +381,18 @@ const AUFSCHUB = /Später|Nicht jetzt|Gleich\.|Bis bald|Ein andermal|Noch nicht/
  * für einen Spieler festgefahren.
  */
 export async function findeAusweg(seite: Page, frist = 90_000): Promise<void> {
-  const ende = Date.now() + frist;
+  // Frist nach Fortschritt (CI 0.3.196: Der Affe startete ein neues Spiel, die Ankunft brauchte
+  // auf dem langsamen Rechner 50 s und endete Sekunden nach der festen Frist): Ändert sich das
+  // Bild, gibt es FORTSCHRITT_MS mehr, höchstens bis zur doppelten Frist.
+  const grenze = Date.now() + 2 * frist;
+  let ende = Date.now() + frist;
+  let zeichen = "";
   const versucht: string[] = [];
   while (Date.now() < ende) {
     if (await weltFrei(seite)) return;
+    const jetzt = await bildzeichen(seite);
+    if (jetzt !== zeichen)
+      [zeichen, ende] = [jetzt, Math.min(grenze, Math.max(ende, Date.now() + FORTSCHRITT_MS))];
     const wo = await ort(seite);
     if (wo === "app" || wo === "leer") await seite.goto("/app/#abenteuer");
     // Das Spielmenü liegt über allem: zuerst schließen.

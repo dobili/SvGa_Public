@@ -185,8 +185,9 @@ In the keeper's house an old lens of thick glass stands on a stand, as big as a 
     A man with a netting needle stands in the doorway and comes in. #sprecher:erzaehler #gehe:abeWaerterhaus>held
     Abe Lindgren, I look after the tower here. #sprecher:abe #stimmung:laechelt
 }
-That one brought a hundred ships home. Take it with you. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
-I've got a new one. #sprecher:abe #stimmung:laechelt
+// Plausibilität (11.12.2026): Abe hat einen Grund, die Linse herzugeben (die neue brennt, die alte soll nicht im Schuppen verstauben).
+That one brought a hundred ships home. Since the new one's been burning, it just sits here in the dust. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
+You're on your way home, sooner or later. Take it along, then it lights one more home. #sprecher:abe #stimmung:laechelt
 {not abeGetroffen:
     My board is out by the tower. Come by before you move on. #sprecher:abe #stimmung:laechelt
 }

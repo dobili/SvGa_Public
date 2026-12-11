@@ -44,6 +44,8 @@ VAR abschiedGesehen = false
 VAR erzaehlung1858Gesehen = false
 // Aus port-delacroix-aussen.ink: Das Musikhaus ist wieder aufgebaut. Hier nur gelesen.
 VAR musikhausOffen = false
+// Plausibilität (11.12.2026): Ambrose nennt Pruitt erst, wenn man ihn kennt (setzt ghost-town-aussen.ink).
+VAR pruittGetroffen = false
 
 // Ist Ambrose gerade nicht da? Vor der ersten Lektion, zwischen Tiefpunkt und Versöhnung, nach
 // dem Abschied. Beispiel: tiefpunktGesehen ohne versoehnungGesehen → ja.
@@ -998,7 +1000,7 @@ Das Warten kenne ich. Nur hat er keinen, der ihm zuhört. #sprecher:ambrose #sti
 === blick_ghostTown_aussen_fassaden ===
 {ambroseFehlt(): -> END}
 Die Fassaden sind höher als die Häuser dahinter. Das war schon damals so: Man baute erst den Stolz und dann das Dach. #sprecher:ambrose #stimmung:laechelt
-Damals standen hier Maultiere bis ans Ende der Straße. Heute steht nur noch Mr. Pruitts altes Pferd hier. #sprecher:ambrose #stimmung:still
+Damals standen hier Maultiere bis ans Ende der Straße. Heute steht nur noch {pruittGetroffen:Mr. Pruitts|ein} altes Pferd hier. #sprecher:ambrose #stimmung:still
 * [Möchtest du allein sein? #gedanke]
     Nein. Allein war ich hier schon. Bleib ruhig neben mir. #sprecher:ambrose #stimmung:friedlich
 * [Es ist nur eine leere Stadt. #gedanke]

@@ -195,6 +195,8 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 * [Get on]
     The bus pulls away, south along the highway. The snow falls behind you. #sprecher:erzaehler #szenenbild:fernbusWinter
     At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
+    // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
+    “Last stop,” the driver calls. “Into the city you go on foot, west along the road to the glass bridge.” #sprecher:erzaehler
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Not yet]

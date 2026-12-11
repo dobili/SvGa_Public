@@ -91,7 +91,9 @@ The fog's still down. One game before it lifts? #sprecher:theron #stimmung:laech
 = nebelhorn
 {nebelhornGeschenkt: -> END}
 ~ nebelhornGeschenkt = true
+// Plausibilität (11.12.2026): Theron hat ein neues Horn; das alte gibt er nach der Nebelpartie her.
 He hands you a dented horn from the airboat. #sprecher:erzaehler
+The old one. There's been a new one on the boat since summer, this one sounds off. Anyone who plays in the fog like you should have one. #sprecher:theron #stimmung:laechelt
 In the fog you call instead of looking. Then the others answer, and you know where they are. #sprecher:theron #stimmung:laechelt
 ~ gibFund("nebelhorn")
 -> END

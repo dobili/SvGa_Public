@@ -342,7 +342,8 @@ Das Kind sei von Laurie. #sprecher:ward #stimmung:neutral
 Ich habe sie in neunzehn Zügen geschlagen. Sie war die Beste, die ich in dem Jahr gesehen hatte. #sprecher:ward #stimmung:nachdenklich
 Ich habe es ihr nicht gesagt. #sprecher:ward #stimmung:nachdenklich
 * [„Sie ist unten. In der Stadt.“]
-- Ich weiß. Sie steckt die Hände noch immer in die Ärmel. #sprecher:ward #stimmung:neutral
+// Plausibilität (11.12.2026): Ward hat Mama gesehen, als sie die Post holte; vorher kam das ohne Anlass.
+- Ich weiß. Ich war heute Mittag unten, die Post holen. Sie stand am Drachenbrunnen und steckte die Hände in die Ärmel, wie früher. #sprecher:ward #stimmung:neutral
 Ich werde es ihr sagen, bevor ihr fahrt. #sprecher:ward #stimmung:neutral
 Es ist sechsundzwanzig Jahre zu spät. Aber man macht manche Züge trotzdem noch. #sprecher:ward #stimmung:nachdenklich
 -> ward_heft
@@ -389,7 +390,8 @@ Das ist ungewöhnlich. Ich frage nicht. #sprecher:ward #stimmung:nachdenklich
 
 = zettel
 Zwischen den Seiten steckt ein Zettel in fremder Schrift. Züge aus einer alten Fernpartie, vier Paare. #sprecher:erzaehler
-Ward weiß nicht, woher er kommt. #sprecher:erzaehler
+// Plausibilität (11.12.2026): Herkunft des Hefts; im Antiquariat in Desert Springs lag auch der Nachlass der Hales.
+Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zettel lag schon darin, wer ihn hineingelegt hat, weiß sie nicht. #sprecher:erzaehler
 {
 - abschiedGesehen:
     Du kennst die Züge. Es ist Ambroses Partie gegen Hale. #sprecher:erzaehler #pause

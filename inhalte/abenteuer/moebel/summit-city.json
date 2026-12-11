@@ -199,6 +199,8 @@
     },
     "sc30Muenzfernrohr": {
       "quelle": "spiel/eigene/muenzfernrohr.png",
+      "quelle_fein": "spiel/eigene/f15/muenzfernrohr.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -1152,6 +1154,8 @@
     },
     "scThermometer": {
       "quelle": "spiel/eigene/thermometer_brett.png",
+      "quelle_fein": "spiel/eigene/f15/thermometer_brett.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -1164,6 +1168,8 @@
     },
     "sc16Seilrad": {
       "quelle": "spiel/eigene/seilrad.png",
+      "quelle_fein": "spiel/eigene/f15/seilrad.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 96,
       "kollision": true,
@@ -1202,6 +1208,8 @@
     },
     "sc16Gelaender": {
       "quelle": "spiel/eigene/bergstation_gelaender.png",
+      "quelle_fein": "spiel/eigene/f15/bergstation_gelaender.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
@@ -1215,6 +1223,8 @@
     },
     "sc16GelaenderEcke": {
       "quelle": "spiel/eigene/bergstation_gelaender_ecke.png",
+      "quelle_fein": "spiel/eigene/f15/bergstation_gelaender_ecke.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -1282,6 +1292,8 @@
     },
     "sc17Drachenbrett": {
       "quelle": "spiel/eigene/drachenbrett.png",
+      "quelle_fein": "spiel/eigene/f15/drachenbrett.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1305,6 +1317,8 @@
     },
     "sc27Latschenkiefer": {
       "quelle": "spiel/eigene/latschenkiefer.png",
+      "quelle_fein": "spiel/eigene/f15/latschenkiefer.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1326,6 +1340,8 @@
     },
     "sc27RegalSeile": {
       "quelle": "spiel/eigene/bergregal_seile.png",
+      "quelle_fein": "spiel/eigene/f15/bergregal_seile.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -1352,6 +1368,8 @@
     },
     "sc27RegalSchuhe": {
       "quelle": "spiel/eigene/bergregal_schuhe.png",
+      "quelle_fein": "spiel/eigene/f15/bergregal_schuhe.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1378,6 +1396,8 @@
     },
     "sc27Kartenstaender": {
       "quelle": "spiel/eigene/kartenstaender_wander.png",
+      "quelle_fein": "spiel/eigene/f15/kartenstaender_wander.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -1391,6 +1411,8 @@
     },
     "sc27BankHolz": {
       "quelle": "spiel/eigene/holzbank_hell.png",
+      "quelle_fein": "spiel/eigene/f15/holzbank_hell.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
@@ -1440,6 +1462,8 @@
     },
     "sc27Bierbank": {
       "quelle": "spiel/eigene/bierbank_garnitur.png",
+      "quelle_fein": "spiel/eigene/f15/bierbank_garnitur.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "platte": [2, 4, 46, 16],
@@ -1516,6 +1540,8 @@
     },
     "sc01Stadel": {
       "quelle": "spiel/eigene/stadel.png",
+      "quelle_fein": "spiel/eigene/f15/stadel.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 96,
       "kollision": true,
@@ -1599,6 +1625,8 @@
     },
     "sc12Teekanne": {
       "quelle": "spiel/eigene/teekanne.png",
+      "quelle_fein": "spiel/eigene/f15/teekanne.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "sichtbar_breite": 12,
@@ -1624,6 +1652,8 @@
     },
     "sc12Gipfelkarten": {
       "quelle": "spiel/eigene/gipfelkarten.png",
+      "quelle_fein": "spiel/eigene/f15/gipfelkarten.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,

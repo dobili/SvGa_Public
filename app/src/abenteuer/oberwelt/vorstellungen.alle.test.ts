@@ -31,12 +31,7 @@ const HOECHSTENS = 400;
 /** So oft wird eine Karte betreten; danach darf nichts mehr laufen. */
 const BETRETEN = 3;
 /** Laufen bei jedem Betreten mit Grund: Der Dialog tut mehr als vorstellen. */
-const GEPRUEFT: Readonly<Record<string, string>> = {
-  // Stellt den Helden mit #stelle auf das Glasdeck (Spieltest 9.12.2026: das Ankunftsfeld lag im
-  // Baum); eine Erzählzeile ohne Schwenk. Ersetzbar durch ein festes Ankunftsfeld (Liste an S2).
-  "wegIronwoodSilicon.raststaette.weiterGlasbruecke":
-    "stellt den Helden aufs Glasdeck, kein Schwenk",
-};
+const GEPRUEFT: Readonly<Record<string, string>> = {};
 const KEINE_QUEST = new Set<string>();
 /** Wörter der Bedingungssprache (regeln/bedingung.ts), keine Variablen. */
 const WOERTER = new Set(["und", "oder", "nicht", "true", "false"]);

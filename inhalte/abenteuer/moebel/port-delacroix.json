@@ -526,7 +526,8 @@
       "blick": "unten"
     },
     "pd6Kistenstapel": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_101.png",
+      "quelle": "spiel/eigene/kistenstapel_hafen.png",
+      "hinweis": "LimeZu Pier_Crates_4 auf 32 × 48, Fuß auf der alten Sperrfläche (werkzeuge/kistenstapel_1012.py); vorher Living_Room_Black_Shadow_Singles_101, Umzugskartons auf einer Kommode mit Kleidern am Boden, vom Autor als „kaputte Kommode mit Wäsche“ gelesen (Befund 10.12.2026, Fotos 06, 07)",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -540,10 +541,10 @@
         "........",
         "........",
         "........",
-        ".######.",
-        "######..",
-        "#####...",
-        "#####...",
+        "########",
+        "########",
+        "########",
+        "########",
         "........",
         "........",
         "........"
@@ -1704,6 +1705,8 @@
     },
     "pd18MusikhausNeu": {
       "quelle": "spiel/eigene/musikhaus_neu.png",
+      "quelle_fein": "spiel/eigene/f15/musikhaus_neu.png",
+      "fein": 1.5,
       "breite": 208,
       "hoehe": 160,
       "kollision": true,
@@ -1992,6 +1995,18 @@
       "stil": "industrie",
       "maske_fein": ["....", "....", "....", "....", "....", ".#..", "####", "#.##"]
     },
+    "pd6ZettelBauzaun": {
+      "quelle": "spiel/eigene/zettel_bauzaun.png",
+      "breite": 10,
+      "hoehe": 12,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "hängt an Zaun, Gatter oder Tür, nur Bild",
+      "beschreibung": "Handgeschriebener Zettel mit Reißzwecke, gelbliches Papier, Kritzelzeilen ohne lesbare Schrift, eine Ecke umgeknickt; am Bauzaun des Musikhauses Port Delacroix (Befund 14, von Hand gezeichnet, werkzeuge/zettel_bauzaun_1012.py, 10.12.2026)"
+    },
     "pd6SchildMusikhaus": {
       "quelle": "spiel/eigene/schild_musikhaus.png",
       "breite": 96,
@@ -2094,6 +2109,8 @@
     },
     "pd6Werkhalle": {
       "quelle": "spiel/eigene/werk_halle.png",
+      "quelle_fein": "spiel/eigene/f15/werk_halle.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 96,
       "dach": [54, 54, 54, 54, 54, 54, 54, 54, 54, 52, 51, 49, 49, 47, 45, 46, 46, 47, 47, 48, 49, 49, 50, 50, 50, 51, 52, 52, 52, 53, 53, 54, 55, 55, 55, 54, 53, 51, 50, 49, 48, 46, 46, 46, 47, 47, 48, 49, 49, 49, 49, 50, 51, 51, 52, 52, 52, 53, 53, 54, 54, 55, 55, 55, 53, 51, 50, 49, 48, 47, 46, 46, 47, 47, 48, 49, 49, 49, 50, 50, 51, 51, 52, 52, 53, 53, 54, 55, 55, 55, 55, 55, 55, 55, 55, 55],
@@ -4055,6 +4072,8 @@
     },
     "pdPfuetze1": {
       "quelle": "spiel/eigene/pfuetze_1.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_1.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -4068,6 +4087,8 @@
     },
     "pdPfuetze2": {
       "quelle": "spiel/eigene/pfuetze_2.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_2.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -4081,6 +4102,8 @@
     },
     "pdPfuetze3": {
       "quelle": "spiel/eigene/pfuetze_3.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_3.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -4094,6 +4117,8 @@
     },
     "pdPfuetze4": {
       "quelle": "spiel/eigene/pfuetze_4.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_4.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -4208,6 +4233,8 @@
     },
     "pd27HolzscheiteInnen": {
       "quelle": "spiel/eigene/holzscheite_innen.png",
+      "quelle_fein": "spiel/eigene/f15/holzscheite_innen.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -4229,6 +4256,8 @@
     },
     "pd27Instrumentenwand": {
       "quelle": "spiel/eigene/instrumentenwand.png",
+      "quelle_fein": "spiel/eigene/f15/instrumentenwand.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,
@@ -4241,6 +4270,8 @@
     },
     "pd27Schachregal": {
       "quelle": "spiel/eigene/schachregal.png",
+      "quelle_fein": "spiel/eigene/f15/schachregal.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -4278,6 +4309,8 @@
     },
     "pd01KreolhausGelb": {
       "quelle": "spiel/eigene/flut/pd01KreolhausGelb.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausGelb.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4346,6 +4379,8 @@
     },
     "pd01KreolhausBlau": {
       "quelle": "spiel/eigene/flut/pd01KreolhausBlau.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausBlau.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4414,6 +4449,8 @@
     },
     "pd01KreolhausGruen": {
       "quelle": "spiel/eigene/flut/pd01KreolhausGruen.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausGruen.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4482,6 +4519,8 @@
     },
     "pd01KreolhausRosa": {
       "quelle": "spiel/eigene/flut/pd01KreolhausRosa.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolhausRosa.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,
@@ -4647,6 +4686,8 @@
     },
     "pd01KreolladenMinze": {
       "quelle": "spiel/eigene/flut/pd01KreolladenMinze.png",
+      "quelle_fein": "spiel/eigene/f15/flut/pd01KreolladenMinze.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 144,
       "kollision": true,
@@ -4711,6 +4752,8 @@
     },
     "pd12NotenpultVerbeult": {
       "quelle": "spiel/eigene/notenpult_verbeult.png",
+      "quelle_fein": "spiel/eigene/f15/notenpult_verbeult.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -4734,6 +4777,8 @@
     },
     "pd12BootKieloben": {
       "quelle": "spiel/eigene/boot_kieloben.png",
+      "quelle_fein": "spiel/eigene/f15/boot_kieloben.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -4757,6 +4802,8 @@
     },
     "pd12FotoOval": {
       "quelle": "spiel/eigene/ovales_foto.png",
+      "quelle_fein": "spiel/eigene/f15/ovales_foto.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 24,
       "kollision": false,

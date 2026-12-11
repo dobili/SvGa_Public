@@ -1036,14 +1036,6 @@
       "feld": [35, 0]
     },
     {
-      "name": "faehre",
-      "feld": [3, 28]
-    },
-    {
-      "name": "faehre",
-      "feld": [4, 28]
-    },
-    {
       "name": "inselfaehre",
       "feld": [47, 35]
     },
@@ -1058,14 +1050,30 @@
     {
       "name": "hafenmeistereiTuer",
       "feld": [39, 16],
-      "eigenschaften": { "ankunft": "39,17", "blick": "unten" }
+      "eigenschaften": {
+        "ankunft": "39,17",
+        "blick": "unten"
+      }
     },
     {
       "name": "kellerclubTuer",
       "feld": [26, 16]
+    },
+    {
+      "name": "faehre",
+      "feld": [3, 30],
+      "eigenschaften": {
+        "blick": "oben"
+      }
     }
   ],
-  "figuren": [{ "name": "rae", "feld": [30, 6], "blick": "rechts" }],
+  "figuren": [
+    {
+      "name": "rae",
+      "feld": [30, 6],
+      "blick": "rechts"
+    }
+  ],
   "belebung": [
     {
       "name": "ames",
@@ -1148,7 +1156,5 @@
   ],
   "wasserton": "meer",
   "jahreszeit": "winter_mild",
-  "sperren": [
-    [26, 15]
-  ]
+  "sperren": [[26, 15]]
 }

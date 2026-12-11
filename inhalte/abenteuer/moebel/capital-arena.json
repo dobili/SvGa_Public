@@ -628,6 +628,8 @@
     },
     "ca7Arena": {
       "quelle": "spiel/eigene/arena_muschel.png",
+      "quelle_fein": "spiel/eigene/f15/arena_muschel.png",
+      "fein": 1.5,
       "breite": 400,
       "hoehe": 544,
       "kollision": true,
@@ -5479,6 +5481,8 @@
     },
     "caFanshopStand": {
       "quelle": "spiel/eigene/fanshop_stand.png",
+      "quelle_fein": "spiel/eigene/f15/fanshop_stand.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -5509,6 +5513,8 @@
     },
     "caGlastuerDreifach": {
       "quelle": "spiel/eigene/glastuer_dreifach.png",
+      "quelle_fein": "spiel/eigene/f15/glastuer_dreifach.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": false,
@@ -5521,6 +5527,8 @@
     },
     "caGlastuerDreifachOffen": {
       "quelle": "spiel/eigene/glastuer_dreifach_offen.png",
+      "quelle_fein": "spiel/eigene/f15/glastuer_dreifach_offen.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": false,
@@ -5533,6 +5541,8 @@
     },
     "ca21StadthausFachwerk": {
       "quelle": "spiel/eigene/stadthaus_fachwerk.png",
+      "quelle_fein": "spiel/eigene/f15/stadthaus_fachwerk.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 128,
       "kollision": true,
@@ -5587,6 +5597,8 @@
     },
     "ca21StadthausBackstein": {
       "quelle": "spiel/eigene/stadthaus_backstein.png",
+      "quelle_fein": "spiel/eigene/f15/stadthaus_backstein.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 128,
       "kollision": true,
@@ -5637,6 +5649,8 @@
     },
     "ca21StadthausWeiss": {
       "quelle": "spiel/eigene/stadthaus_weiss.png",
+      "quelle_fein": "spiel/eigene/f15/stadthaus_weiss.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 128,
       "kollision": true,
@@ -5687,6 +5701,8 @@
     },
     "ca21StadthausOcker": {
       "quelle": "spiel/eigene/stadthaus_ocker.png",
+      "quelle_fein": "spiel/eigene/f15/stadthaus_ocker.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 128,
       "kollision": true,
@@ -5737,6 +5753,8 @@
     },
     "ca27TribuenePublikum": {
       "quelle": "spiel/eigene/tribuene_publikum.png",
+      "quelle_fein": "spiel/eigene/f15/tribuene_publikum.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 48,
@@ -5771,6 +5789,8 @@
     },
     "ca27Kordel": {
       "quelle": "spiel/eigene/kordelabsperrung.png",
+      "quelle_fein": "spiel/eigene/f15/kordelabsperrung.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -5794,6 +5814,8 @@
     },
     "ca27TurniertafelGross": {
       "quelle": "spiel/eigene/turniertafel_gross.png",
+      "quelle_fein": "spiel/eigene/f15/turniertafel_gross.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,
@@ -5821,6 +5843,8 @@
     },
     "ca27FanshopTresen": {
       "quelle": "spiel/eigene/fanshop_tresen.png",
+      "quelle_fein": "spiel/eigene/f15/fanshop_tresen.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -5851,6 +5875,8 @@
     },
     "ca27Hotdogkarren": {
       "quelle": "spiel/eigene/hotdogkarren.png",
+      "quelle_fein": "spiel/eigene/f15/hotdogkarren.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -5877,6 +5903,8 @@
     },
     "ca27Muell": {
       "quelle": "spiel/eigene/muell_zeitungen.png",
+      "quelle_fein": "spiel/eigene/f15/muell_zeitungen.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -5890,6 +5918,8 @@
     },
     "ca27Bierkastenhocker": {
       "quelle": "spiel/eigene/bierkasten_hocker.png",
+      "quelle_fein": "spiel/eigene/f15/bierkasten_hocker.png",
+      "fein": 1.5,
       "sitzkante": 0.45,
       "breite": 16,
       "hoehe": 16,
@@ -5905,6 +5935,8 @@
     },
     "ca27Cafetisch": {
       "quelle": "spiel/eigene/cafe_tisch.png",
+      "quelle_fein": "spiel/eigene/f15/cafe_tisch.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,

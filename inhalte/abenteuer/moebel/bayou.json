@@ -225,6 +225,8 @@
     },
     "by9HuetteTheron": {
       "quelle": "spiel/eigene/huette_bretter_a.png",
+      "quelle_fein": "spiel/eigene/f15/huette_bretter_a.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "kollision": true,
@@ -261,6 +263,8 @@
     "by9HuetteKrebs": {
       "tuer": [[2, 5]],
       "quelle": "spiel/eigene/huette_bretter_b.png",
+      "quelle_fein": "spiel/eigene/f15/huette_bretter_b.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "kollision": true,

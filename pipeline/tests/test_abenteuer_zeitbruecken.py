@@ -7,7 +7,7 @@ und Dialoge schreiben verschiedene Hände (S1, S2), die App liest sie in regeln/
 Aufruf: ``python -m pytest pipeline/tests/test_abenteuer_zeitbruecken.py``
 """
 
-from pipeline.abenteuer.zeitbruecken import beendende, pruefe
+from pipeline.abenteuer.zeitbruecken import beendende, fehlende_eintraege, lade, pruefe
 
 # Ein echter Knoten des Repositorys: ironwood-aussen.ankunft_zu_fuss setzt ankunftIronwoodGesehen.
 PROBE = {
@@ -52,3 +52,14 @@ def test_form_karte_und_doppelte_kennung():
     assert _pruefe(sekunden=0) == ["probe: Sekunden fehlen oder sind nicht über 0"]
     assert _pruefe(karte="nirgends.aussen") == ["probe: Karte nirgends.aussen steht nicht in orte.json"]
     assert pruefe([PROBE, PROBE], privat="") == ["probe: Kennung doppelt"]
+
+
+def test_jede_angekuendigte_bruecke_hat_einen_eintrag():
+    """Befund des Autors (Spieltest 0.3.195, 11.12.2026): B5 und B6 standen nur im Kommentar."""
+    assert fehlende_eintraege() == []
+
+
+def test_fehlende_bruecken_werden_gemeldet():
+    ohne = [e for e in lade() if e.get("bruecke") not in ("B5", "B6")]
+    befunde = fehlende_eintraege(ohne)
+    assert [b.split(":")[0] for b in befunde] == ["B5", "B6"]

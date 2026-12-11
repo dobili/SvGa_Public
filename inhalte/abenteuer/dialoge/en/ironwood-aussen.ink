@@ -64,6 +64,8 @@ VAR joeAngerufen = false
 VAR weihnachtenGesehen = false
 VAR einladungVerabredet = false
 VAR gusAbendGesehen = false
+VAR partienIronwoodGus = 0
+VAR gusErgebnisZuPartie = -1
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
 
@@ -222,7 +224,7 @@ Ten for you, five for my sandwich. #sprecher:gus #stimmung:laechelt
 -> gus_angebot
 
 === gus_angebot ===
-Ten minutes and five seconds per move, a position with an advantage for White. Seven moves. #sprecher:gus #stimmung:neutral
+Ten minutes, plus five seconds a move. A position with an advantage for White. Seven moves. #sprecher:gus #stimmung:neutral
 Ready? #sprecher:gus #stimmung:laechelt
 + [“Ready.”]
     {not abschiedGesehen:
@@ -235,7 +237,10 @@ Ready? #sprecher:gus #stimmung:laechelt
     -> END
 
 === gus_nach_sieg ===
-Break's over, game lost. Good day for you. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Break's over, game lost. Good day for you. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 Another one? I'll borrow five minutes from tomorrow. #sprecher:gus #stimmung:laechelt
 + [“Another one, now.”]
     ~ beginnePartie("ironwood.gus")
@@ -244,7 +249,10 @@ Another one? I'll borrow five minutes from tomorrow. #sprecher:gus #stimmung:lae
     -> END
 
 === gus_nach_niederlage ===
-Break's over, game won. By me. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Break's over, game won. By me. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
 + [“Rematch.”]
     ~ beginnePartie("ironwood.gus")
@@ -256,7 +264,10 @@ Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
 // vorteil. Vorher ging es in gus_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === gus_nach_remis ===
-A draw. The break wasn't long enough for either of us to win. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    A draw. The break wasn't long enough for either of us to win. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 + [“Rematch.”]
     ~ beginnePartie("ironwood.gus")
     -> END
@@ -398,7 +409,8 @@ A few days after New Year you pack your backpack for Silicon Bay. Mom takes you 
 
 
 === weihnachten_bushalt ===
-The tournament isn't until January. Come on, let's go home. #sprecher:mutter #stimmung:laechelt
+// Mama wartet an der Haltestelle (ironwood.mamaBus, 18,28) und kommt zum Helden (Befund S1, 11.12.2026).
+The tournament isn't until January. Come on, let's go home. #sprecher:mutter #stimmung:laechelt #gehe:mamaBus>held
 Grandma Ruth is asking, by the way, if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
 * [“We're coming.”]
 - -> weihnachten_folge
@@ -436,7 +448,7 @@ Go. Someone in white is waiting for you at the steel bridge. #sprecher:gus #stim
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
 ~ einladungVerabredet = true
-At the old steel bridge over the canal, at the edge of town. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
+At the old steel bridge over the canal, at the edge of town. Juno stays back at the end of the bridge. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>6,29;juno>10,28
 {rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 You've got four. #sprecher:victor #stimmung:nachdenklich

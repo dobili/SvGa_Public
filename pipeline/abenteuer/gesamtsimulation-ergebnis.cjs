@@ -17,6 +17,14 @@ const MUENZEN_BULLYSIEG = 40;
 const MUENZEN_CLIQUE = 100;
 const MUENZEN_RUNDE = 10;
 const AUSGAENGE = ["abgebrochen", "niederlage", "remis", "sieg"];
+// Wiederholpartien ohne Questbezug (Auftrag Hauptchat 11.12.2026): Die Simulation wählte bei Gus
+// „Noch eine“ bei jedem Besuch, im Akt-3-Stand standen 171 Partien. Nach so vielen Siegen gegen
+// einen Gegner, den keine Quest nennt und der kein Bully ist, wählt sie eine andere Antwort, wenn
+// es eine gibt (wie ein Spieler, der „Guten Appetit“ sagt; gesamtsimulation-dialoge.cjs,
+// erlaubteWahlen). Der erste Sieg kommt ohne Chaos erst in der vierten Partie (AUSGAENGE), deshalb
+// zählt die Grenze Siege und nicht Partien. Die Partie einfach auszulassen ging nicht: Ink setzt
+// beim Wählen schon Merker (buckSpielt), die erst Partie und Rückmeldung zurücksetzen.
+const SIEGE_OHNE_QUEST = 3;
 
 function spielePartie(welt, st, b) {
   if (!welt.begegnungen.has(b)) st.meldungen.add(`Begegnung fehlt: ${b}`);
@@ -39,6 +47,8 @@ function spielePartie(welt, st, b) {
     st.zeitachse.push({ art: "clubkampf", begegnung: b });
   if (a === "sieg")
     st.vars["siege" + name] = (st.vars["siege" + name] || 0) + 1;
+  // Begrenzte Gegner merken: Erst dann schaut die Simulation bei Wahlen voraus (erlaubteWahlen).
+  if (wiederholungBegrenzt(welt, st, b)) (st.gekappt = st.gekappt || new Set()).add(b);
   // Wie die App (regeln/dialogvariablen.ts, seit 8.12.2026): jede zu Ende gespielte Partie.
   if (a !== "abgebrochen")
     st.vars["partien" + name] = (st.vars["partien" + name] || 0) + 1;
@@ -143,6 +153,15 @@ function kaufeEin(st, laden) {
 }
 
 /** Runde, Partieform oder Partie aus den Folgen; Rückgabe { art, kennung, ausgang } oder null. */
+/**
+ * Wird diese Partie nicht mehr gespielt? Nur Begegnungen ohne Quest und ohne Bully, ab
+ * SIEGE_OHNE_QUEST Siegen. Beispiel: „ironwood.gus“ nach drei Siegen → true; „ironwood.clubkampf“ nie.
+ */
+function wiederholungBegrenzt(welt, st, b) {
+  if (welt.questBegegnungen.has(b) || welt.bully[b]) return false;
+  return (st.vars["siege" + variablenname(b)] || 0) >= SIEGE_OHNE_QUEST;
+}
+
 function spieleFolge(welt, st, f) {
   if (f.runde)
     return {
@@ -175,4 +194,4 @@ function rueckmeldeknoten(welt, f, ergebnis) {
   return danach || f.knoten || null;
 }
 
-module.exports = { kaufeEin, spieleFolge, rueckmeldeknoten, bullyErgebnis };
+module.exports = { kaufeEin, spieleFolge, rueckmeldeknoten, bullyErgebnis, wiederholungBegrenzt };

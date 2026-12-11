@@ -548,11 +548,11 @@
     },
     {
       "moebel": "rv5Limonade",
-      "feld": [12, 20]
+      "feld": [20, 20]
     },
     {
       "moebel": "wzPflanze",
-      "feld": [19, 18]
+      "feld": [22, 17]
     },
     {
       "moebel": "wzPflanze",
@@ -699,7 +699,7 @@
     },
     {
       "name": "limonadenglas",
-      "feld": [12, 20],
+      "feld": [20, 20],
       "auf_moebel": true
     }
   ],
@@ -718,7 +718,7 @@
     },
     {
       "name": "popsPavillon",
-      "feld": [12, 20],
+      "feld": [14, 20],
       "blick": "oben"
     },
     {

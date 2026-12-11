@@ -26,7 +26,7 @@ GEPRUEFT: dict[str, str] = {
         "Wie bei tessa: Der Steg am Flussweg ist ihr Laufziel, nicht der Ort des Gesprächs."
     ),
     # Prüfung „abschied“
-    "abschied:desertSprings.botFrauSommer:desert-springs-aussen.highway": (
+    "abschied:desertSprings.botFrauSommer:desert-springs-aussen.highway_aufbruch": (
         "Gefunden ist die Jahreszeit („Es ist Sommer“), nicht die Läuferin Frau Sommer (Bot-Welle 5); "
         "sie bleibt in Desert Springs, nur die Familie fährt ab."
     ),
@@ -64,11 +64,15 @@ GEPRUEFT: dict[str, str] = {
     "abschied:mapleFalls.coachDelgado:maple-falls-wohnzimmer.aufbruch": (
         "Der Coach ruft nur an; er fährt erst am Samstag mit dem Team im Bus (Story-Bibel, Szene 13)."
     ),
-    "abschied:desertSprings.dot:desert-springs-aussen.highway": (
+    "abschied:desertSprings.dot:desert-springs-aussen.highway_aufbruch": (
         "Dot leiht Mama ihr Auto und bleibt selbst in ihrer Garage."
     ),
     "abschied:ironwood.mama:ironwood-aussen.bus_silicon_bay_abfahrt": (
         "Mama verabschiedet {held} an der Haltestelle und bleibt (Nachtschicht). In der Kantine steht sie "
         "nach dem Kauf nur noch, bis sie die Lernkarte gegeben hat (wenn in orte.json)."
+    ),
+    "abschied:portDelacroix.notzeltjunge:port-delacroix-aussen.abschied_mama": (
+        "Der Junge wartet in der Turnhalle auf das Simultan (wenn: nicht simultanGedankt); wer vor "
+        "dem Simultan abreist und wiederkommt, findet ihn am zweiten Brett (Befund 15, 10.12.2026)"
     ),
 }

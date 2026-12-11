@@ -27,4 +27,14 @@ GEPRUEFT: dict[str, str] = {
         "#gehe:gideon>6,8 (Durchsicht 6.12.2026: Gideon in der Tür). Die Einstiege aus anwesenheit.py "
         "kennen Orte der Art „erinnerung“ nicht, deshalb sieht die Prüfung das #gehe nicht"
     ),
+    "kommt_wieder:celeste:port-delacroix-werkstatt.celeste_nach_partie@portDelacroix.werkstatt": (
+        "Der Tagesablauf schlägt um: fest_wenn „nicht celesteNachPartieGesehen“ (tagesablaeufe.json) "
+        "hält Céleste bis zur Partie in der Werkstatt, danach steht sie in keinem Block mehr dort "
+        "(tagsüber und abends auf der Bank an den Gleisen). Die Prüfung liest nur `wenn` aus orte.json "
+        "(Befund 16 des Autors, 10.12.2026)"
+    ),
+    "ohne_neuaufbau:notzeltjunge:port-delacroix-turnhalle.simultan_runde@portDelacroix.turnhalle": (
+        "Gewollt: Der Junge bleibt nach dem Simultan stehen, während Miss Odile dankt und jedes Kind "
+        "seinen Dollar in die Dose legt; beim nächsten Betreten ist er fort (Befund 15, 10.12.2026)"
+    ),
 }

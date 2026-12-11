@@ -422,5 +422,18 @@
   "wzStehlampe": 33,
   "wzStuhlLinks": 21,
   "wzStuhlRechts": 21,
-  "wzTuer": 21
+  "wzTuer": 21,
+  "sd12Kombuese": 22,
+  "fzDeckbank": 20,
+  "fzDeckbankLaengs": 24,
+  "fzDeckbankLaengsR": 24,
+  "fzDecktisch": 24,
+  "sd12Steuerstand": 24,
+  "fzRettungsinsel": 15,
+  "fzRettungsinselR": 15,
+  "fzWestenkiste": 15,
+  "fzPilzluefter": 15,
+  "fzRauchverbot": 24,
+  "fzDeckhausGemini": 77,
+  "sd12Kajuete": 85
 }

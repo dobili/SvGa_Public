@@ -48,6 +48,7 @@ VAR abschiedGesehen = false
 // er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
 VAR spruchkarteErklaert = false
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -207,7 +208,9 @@ After she hangs up, there's one more message. No greeting, from {rivale}. #sprec
 A minute later: “State championship in the summer. Nova's playing too.” #sprecher:erzaehler
 “My father got me a trainer. It's not a person.” #sprecher:erzaehler
 You don't like that last sentence. #sprecher:erzaehler #pause
-Theo's tablet, the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
+// Befund des Autors (11.12.2026): Danach war nicht klar, wohin es geht; Mamas Nachricht nennt den Bahnhof.
+The last message is from Mom: “I'm coming on the train from Port Delacroix. Pick me up at the station.” #sprecher:erzaehler #schwenk:bahnhof
+Theo's tablet, the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht #schwenk:held
 Give it back to him when you see him. #sprecher:ambrose #stimmung:nachdenklich
 I don't need it anymore. #sprecher:ambrose #stimmung:still
 * [“Are you sure?”]
@@ -248,6 +251,8 @@ I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
 * [“Who's that?”]
 - The best in the state. She once beat me in nineteen moves, when I was sixteen. #sprecher:mutter #stimmung:lacht
 She plays endgames as if she had all the time in the world. Cold as a mountain. #sprecher:mutter #stimmung:nachdenklich
+// Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
+But first we go home. The coach leaves from the end of Main Street, where the highway begins. And in summer Dot's lending us her car, and we'll drive the highway up to Summit City. #sprecher:mutter #stimmung:laechelt
 An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
 Black to move. #sprecher:erzaehler #pause:3
 -> END
@@ -258,10 +263,20 @@ Black to move. #sprecher:erzaehler #pause:3
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
 The train's about to leave. Where to? #sprecher:erzaehler
+// Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
+{not highwayAufbruchGesehen:
+    {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Maple Falls.”} #sprecher:erzaehler
+}
 + [“To Port Delacroix.”]
     {not highwayAufbruchGesehen: Mom stays at the motel. “Say hello to Miss Odile for me.” #sprecher:erzaehler}
     The train rolls out of the little station, out into the desert. The mesas stay in the window for a long time. #sprecher:erzaehler #szenenbild:zugWueste
-    In the evening the train pulls into Port Delacroix. #sprecher:erzaehler #uhr:abend
+    // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
+    {
+    - tageszeit == "abend" or tageszeit == "nacht":
+        All night the train rattles through the desert. In the morning it pulls into Port Delacroix. #sprecher:erzaehler #uhr:morgen
+    - else:
+        In the evening the train pulls into Port Delacroix. #sprecher:erzaehler #uhr:abend
+    }
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [“Home, to Maple Falls.”]
@@ -282,6 +297,7 @@ In March, you and Lily draw a chalk board on the park path. The lanterns come on
 At Easter, Big Joe hides eggs in Grandma Ruth's garden, one in an empty chess box. Grandma Ruth laughs until she has to sit down. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
 On the last day of school, Juno holds up her bus ticket: summer vacation, Desert Springs. You hold your report card next to it. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
 In June the long-distance bus brings you back to Desert Springs. Mom is already there. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
+Dot's still filling up her car. She'll honk when it's time to go. #sprecher:mutter #stimmung:laechelt
 -> END
 
 === highway ===
@@ -295,6 +311,19 @@ In June the long-distance bus brings you back to Desert Springs. Mom is already 
 }
 // Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
 {not brueckeFruehlingGesehen: -> fruehling}
+-> highway_aufbruch ->
+-> END
+
+// Zeitbrücke B6, Ereignis (zeitbruecken.json fruehlingHupe, 11.12.2026): Nach dem Frühling hupt Dots
+// Auto nach etwa einer Minute freiem Spiel, wo {held} gerade ist; danach geht die Fahrt los.
+=== highway_hupe ===
+{highwayAufbruchGesehen: -> END}
+-> highway_aufbruch ->
+~ reise("wegDesertSummit.diner", "zurueckDesert")
+-> END
+
+// Aufbruch im Sommer (über den Highway-Auslöser oder Dots Hupe): Quest versoehnung, Schritt 8.
+=== highway_aufbruch ===
 From the end of Main Street a horn honks twice. It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
 // den Sommerferien mit dem Bus nach Desert Springs und folgt ab hier (orte.json `begleiter`:
@@ -314,4 +343,4 @@ Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
 The road shimmers. After an hour a diner appears, a silver car by the roadside. We'll stop for gas there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
--> END
+->->

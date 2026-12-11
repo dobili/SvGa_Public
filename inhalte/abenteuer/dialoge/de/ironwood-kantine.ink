@@ -37,7 +37,10 @@ VAR feierGesehen = false
 VAR hankGetroffen = false
 VAR priyaGetroffen = false
 VAR reiheHankBestanden = false
+// App setzt …Fehlerfrei neben …Bestanden (S4, 11.12.2026): Lob „alles richtig“ nur ohne Fehler und Hilfe.
+VAR reiheHankFehlerfrei = false
 VAR reihePriyaBestanden = false
+VAR reihePriyaFehlerfrei = false
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
@@ -608,14 +611,14 @@ Ein Schachbrett aus Stahl. Die Felder hell geschliffen und dunkel angelassen, di
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Hank, sonst wie bisher.
 === hank_reihe_danach ===
 {not reiheHankBestanden: -> hank}
-Alle gefesselt. Keiner ist weggelaufen. #sprecher:hank #stimmung:laechelt
+{reiheHankFehlerfrei:Alle gefesselt. Keiner ist weggelaufen.|Gefesselt ist gefesselt. Da läuft keiner mehr weg.} #sprecher:hank #stimmung:laechelt
 Jetzt Priya. Die rechnet dir Spieße vor, bis dir der Kopf brummt. #sprecher:hank #stimmung:neutral
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Priya, sonst wie bisher.
 === priya_reihe_danach ===
 {not reihePriyaBestanden: -> priya}
-Statik hält! Jeder Spieß saß. #sprecher:priya #stimmung:froh
+{reihePriyaFehlerfrei:Statik hält! Jeder Spieß saß.|Statik hält! Die Spieße saßen.} #sprecher:priya #stimmung:froh
 Jetzt fehlt nur noch Big Joe. Um die Nadel spielt er selbst. #sprecher:priya #stimmung:laechelt
 -> END
 

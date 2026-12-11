@@ -36,7 +36,9 @@ VAR samGetroffen = false
 VAR samKlagt = false
 VAR samVersoehnt = false
 VAR reiheSamBestanden = false
+VAR reiheSamFehlerfrei = false
 VAR reiheJunoBestanden = false
+VAR reiheJunoFehlerfrei = false
 VAR todsuendenBestanden = false
 VAR ausgangMapleFallsSamRevanche = ""
 VAR pauseVorClubkampfGesehen = false
@@ -601,7 +603,7 @@ In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Juno, sonst wie bisher.
 === juno_reihe_danach ===
 {not reiheJunoBestanden: -> juno}
-All correct! Even my mate in one. #sprecher:juno #stimmung:froh
+{reiheJunoFehlerfrei:All correct! Even my mate in one.|Done! You can read my handwriting. Not even I can do that.} #sprecher:juno #stimmung:froh
 That gets a star with glitter. #sprecher:juno #stimmung:froh
 Now there's just the coach. You only get the club pin against her. #sprecher:juno #stimmung:laechelt
 -> END
@@ -609,7 +611,7 @@ Now there's just the coach. You only get the club pin against her. #sprecher:jun
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.
 === sam_reihe_danach ===
 {not reiheSamBestanden: -> sam}
-You counted every single time. And never once took what I put out for you. #sprecher:sam #stimmung:ueberrascht
+{reiheSamFehlerfrei:You counted every single time. And never once took what I put out for you.|You counted before you took. Nobody else here does that.} #sprecher:sam #stimmung:ueberrascht
 Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:laechelt
 -> END
 

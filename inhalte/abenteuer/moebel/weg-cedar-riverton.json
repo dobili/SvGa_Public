@@ -6,6 +6,8 @@
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_rotzeder.png",
+      "quelle_fein": "spiel/eigene/f15/natur_rotzeder.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 96,
       "maske_fein": [
@@ -44,6 +46,8 @@
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_zeder_schmal.png",
+      "quelle_fein": "spiel/eigene/f15/natur_zeder_schmal.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 80,
       "maske_fein": [
@@ -78,6 +82,8 @@
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_fichte_b.png",
+      "quelle_fein": "spiel/eigene/f15/natur_fichte_b.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 64,
       "maske_fein": [
@@ -350,6 +356,8 @@
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_wurzelstock.png",
+      "quelle_fein": "spiel/eigene/f15/natur_wurzelstock.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "maske_fein": [
@@ -1392,6 +1400,8 @@
     },
     "wc14Stellwerk": {
       "quelle": "spiel/eigene/stellwerk_ziegel_neu.png",
+      "quelle_fein": "spiel/eigene/f15/stellwerk_ziegel_neu.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 63,
       "dach": [[0, 0, 48, 26]],

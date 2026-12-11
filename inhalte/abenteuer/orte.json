@@ -3895,7 +3895,7 @@
           "wenn": "nadelSiliconBay",
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
-            "ausloeser": "zurueckSilicon"
+            "ausloeser": "relingHeck"
           },
           "fahrzeug": true
         },
@@ -4239,17 +4239,6 @@
           "art": "start"
         },
         {
-          "name": "zurueckSilicon",
-          "karte": "wegSiliconDelacroix.faehre",
-          "art": "uebergang",
-          "dialog": "weg-silicon-delacroix.zurueck_silicon",
-          "ziel": {
-            "karte": "siliconBay.hafen",
-            "ausloeser": "faehre"
-          },
-          "fahrzeug": true
-        },
-        {
           "name": "tafel",
           "karte": "wegSiliconDelacroix.faehre",
           "art": "gegenstand",
@@ -4262,14 +4251,16 @@
           "dialog": "weg-silicon-delacroix.fund_flaschenpost"
         },
         {
-          "name": "weiterDeich",
+          "name": "relingBug",
           "karte": "wegSiliconDelacroix.faehre",
-          "art": "uebergang",
-          "dialog": "weg-silicon-delacroix.bug",
-          "ziel": {
-            "karte": "wegSiliconDelacroix.deich",
-            "ausloeser": "zurueckFaehre"
-          }
+          "art": "dialog",
+          "dialog": "weg-silicon-delacroix.reling_bug"
+        },
+        {
+          "name": "relingHeck",
+          "karte": "wegSiliconDelacroix.faehre",
+          "art": "dialog",
+          "dialog": "weg-silicon-delacroix.reling_heck"
         },
         {
           "name": "zurueckFaehre",
@@ -4277,7 +4268,7 @@
           "art": "uebergang",
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
-            "ausloeser": "weiterDeich"
+            "ausloeser": "relingBug"
           }
         },
         {
@@ -4458,6 +4449,14 @@
           "gegner": "portDelacroix.lou"
         },
         {
+          "kennung": "portDelacroix.notzeltjunge",
+          "name": "figur.notzeltjunge.name",
+          "sprite": "figuren/zeitungsjunge.png",
+          "dialog": "port-delacroix-turnhalle.notzeltjunge",
+          "gegner": "portDelacroix.notzeltjunge",
+          "wenn": "bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
+        },
+        {
           "kennung": "portDelacroix.batiste",
           "name": "figur.batiste.name",
           "sprite": "figuren/batiste.png",
@@ -4628,6 +4627,13 @@
           "karte": "portDelacroix.musikhaus",
           "art": "gegenstand",
           "dialog": "port-delacroix-musikhaus.schild"
+        },
+        {
+          "name": "zettelMusikhaus",
+          "karte": "portDelacroix.aussen",
+          "art": "gegenstand",
+          "dialog": "port-delacroix-musikhaus.zettel_tuer",
+          "wenn": "simultanGedankt und nadelDesertSprings < 1"
         },
         {
           "name": "wuestenzug",

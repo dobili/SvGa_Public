@@ -587,7 +587,9 @@ That doesn't hold. That can't possibly hold. #sprecher:ward #stimmung:nachdenkli
 * [“Good night.”]
 - She no longer hears you. She sets up the pieces without looking. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 14): das Feuer brennt im Bild weiter; kalter Tee ohne Tassen im Bild.
-In the morning she's still sitting exactly the same way. She has kept the fire going all night. #sprecher:erzaehler #uhr:morgen
+// Befund 9 des Autors (10.12.2026): Die Nacht vergeht sichtbar (Szenenbild), bevor der Morgen kommt.
+All night the fire crackles in the hearth. Ward pushes the pieces back and forth, and you fall asleep over it. #sprecher:erzaehler #szenenbild:brueckeWardKamin #licht:nacht #uhr:nacht
+In the morning she's still sitting exactly the same way. She has kept the fire going all night. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 She hasn't touched her tea; it went cold long ago. #sprecher:erzaehler
 It holds. With a quiet king move – that old cable car conductor. #sprecher:ward #stimmung:lacht
 ~ setzeZustand("summitCity.ward", 1.4, "zustand.studieNacht")

@@ -64,6 +64,12 @@ VAR joeAngerufen = false
 VAR weihnachtenGesehen = false
 VAR einladungVerabredet = false
 VAR gusAbendGesehen = false
+// Probedurchlauf 11.12.2026: Gus sagte beim nächsten Ansprechen wieder „Pause vorbei, Partie verloren“,
+// ohne neue Partie. Der Satz zum Ergebnis kommt nur einmal je Partie: gusErgebnisZuPartie merkt sich
+// die Zahl der Partien (partienIronwoodGus setzt die App nach jeder zu Ende gespielten Partie). Kein
+// Schalter, den die Wahl zurücksetzt: Der Zustand bleibt gleich, wenn keine Partie folgt (Simulation).
+VAR partienIronwoodGus = 0
+VAR gusErgebnisZuPartie = -1
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
 
@@ -223,7 +229,7 @@ Zehn für dich, fünf für mein Sandwich. #sprecher:gus #stimmung:laechelt
 -> gus_angebot
 
 === gus_angebot ===
-Zehn Minuten und fünf Sekunden je Zug, eine Stellung mit Vorteil für Weiß. Sieben Züge. #sprecher:gus #stimmung:neutral
+Zehn Minuten, dazu fünf Sekunden je Zug. Eine Stellung mit Vorteil für Weiß. Sieben Züge. #sprecher:gus #stimmung:neutral
 Fertig? #sprecher:gus #stimmung:laechelt
 + [„Fertig.“]
     {not abschiedGesehen:
@@ -236,7 +242,10 @@ Fertig? #sprecher:gus #stimmung:laechelt
     -> END
 
 === gus_nach_sieg ===
-Pause vorbei, Partie verloren. Guter Tag für dich. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Pause vorbei, Partie verloren. Guter Tag für dich. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 Noch eine? Ich nehm mir fünf Minuten von morgen. #sprecher:gus #stimmung:laechelt
 + [„Noch eine, jetzt.“]
     ~ beginnePartie("ironwood.gus")
@@ -245,7 +254,10 @@ Noch eine? Ich nehm mir fünf Minuten von morgen. #sprecher:gus #stimmung:laeche
     -> END
 
 === gus_nach_niederlage ===
-Pause vorbei, Partie gewonnen. Für mich. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Pause vorbei, Partie gewonnen. Für mich. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 + [„Revanche.“]
     ~ beginnePartie("ironwood.gus")
@@ -257,7 +269,10 @@ Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 // vorteil. Vorher ging es in gus_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === gus_nach_remis ===
-Remis. Für einen Sieg hat die Pause keinem von uns gereicht. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Remis. Für einen Sieg hat die Pause keinem von uns gereicht. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 + [„Revanche.“]
     ~ beginnePartie("ironwood.gus")
     -> END
@@ -419,7 +434,8 @@ Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt 
 // Zeitbrücke B2, dritter Weg (9.12.2026): Mama wartet nach Victors Einladung an der Haltestelle
 // (ironwood.mamaBus); wer sie dort vor der Minute freiem Spiel anspricht, bekommt die Frage hier.
 === weihnachten_bushalt ===
-Das Turnier ist erst im Januar. Komm, wir fahren heim. #sprecher:mutter #stimmung:laechelt
+// Mama wartet an der Haltestelle (ironwood.mamaBus, 18,28) und kommt zum Helden (Befund S1, 11.12.2026).
+Das Turnier ist erst im Januar. Komm, wir fahren heim. #sprecher:mutter #stimmung:laechelt #gehe:mamaBus>held
 Oma Ruth fragt übrigens, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
 * [„Wir kommen.“]
 - -> weihnachten_folge
@@ -461,7 +477,9 @@ Geh. Da wartet einer in Weiß auf dich, an der Stahlbrücke. #sprecher:gus #stim
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
 ~ einladungVerabredet = true
-An der alten Stahlbrücke über den Kanal, am Ortsrand. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
+// Akt-2-Lauf S4 (11.12.2026): Juno folgte als Begleiterin und stand zwischen Held und {rivale}. Sie bleibt
+// jetzt am Brückenkopf zurück (passt zu „Juno hat ein paar Schritte weiter gewartet“), {rivale} steht direkt daneben.
+An der alten Stahlbrücke über den Kanal, am Ortsrand. Juno bleibt am Brückenkopf zurück. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>6,29;juno>10,28
 {rv_Er} weiß nicht, wohin mit den Händen. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 Du hast vier. #sprecher:victor #stimmung:nachdenklich

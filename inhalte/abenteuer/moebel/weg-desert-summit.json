@@ -6,6 +6,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_bergkiefer.png",
+      "quelle_fein": "spiel/eigene/f15/natur_bergkiefer.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "maske_fein": [
@@ -36,6 +38,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_jungtanne.png",
+      "quelle_fein": "spiel/eigene/f15/natur_jungtanne.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "maske_fein": [
@@ -62,6 +66,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_fichte.png",
+      "quelle_fein": "spiel/eigene/f15/natur_fichte.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 64,
       "maske_fein": [
@@ -1298,6 +1304,8 @@
     },
     "wdsPoolKakteen": {
       "quelle": "spiel/eigene/pool_kakteen.png",
+      "quelle_fein": "spiel/eigene/f15/pool_kakteen.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 64,
       "kollision": true,
@@ -1339,6 +1347,8 @@
     },
     "wds20WegweiserErde": {
       "quelle": "spiel/eigene/wegweiser_erde.png",
+      "quelle_fein": "spiel/eigene/f15/wegweiser_erde.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1352,6 +1362,8 @@
     },
     "wds30WegweiserBerg": {
       "quelle": "spiel/eigene/wegweiser_berg.png",
+      "quelle_fein": "spiel/eigene/f15/wegweiser_berg.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1388,6 +1400,8 @@
     },
     "wds01MotelStarlight": {
       "quelle": "spiel/eigene/motel_starlight.png",
+      "quelle_fein": "spiel/eigene/f15/motel_starlight.png",
+      "fein": 1.5,
       "breite": 224,
       "hoehe": 112,
       "kollision": true,

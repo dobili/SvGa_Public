@@ -355,20 +355,20 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:{rivale} klatscht, allein,",
     ),
     "erzaehlt": (
-        "maple-falls-aussen:Am Samstag früh klingelt es", "maple-falls-wohnzimmer:Ein paar Tage nach",
+        "maple-falls-aussen:Am Samstag früh klingelt eine", "maple-falls-wohnzimmer:Ein paar Tage nach",
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
         "cedar-creek-aussen:Es ist Oktober geworden. Ihr",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",
         "capital-arena-halle:Als die Halle leer wird,",
         "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:Die Nacht verbringt ihr im",
         "ironwood-aussen:Im Dezember, auf der Treppe", "maple-falls-park:Ihr geht ein Stück am Teich",
+        "silicon-bay-akademie:Für heute ist es zu spät.",
     ),
     "wort": (
         "ironwood-kantine:Kranführer, dreißig Jahre,", "ironwood-kantine:Eine junge Frau mit Bauhelm",
         "riverton-aussen:Juno fragt nach dem Weg zu", "silicon-bay-aussen:Er zieht unter der Theke eine",
     ),
     "letzte zeile": (
-        "port-delacroix-turnhalle:Drei Tische, drei Kinder. Am",
         "port-delacroix-werkstatt:Das Gold verblasst. Henri",
     ),
     "auftritt": (
@@ -384,7 +384,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "capital-arena-aussen:Der Weg führt zurück zum", "port-delacroix-aussen:Zurück auf den Deichweg",
         "port-delacroix-aussen:Am Bahnhof wartet der Wüstenzug", "silicon-bay-aussen:Die Glasbrücke führt",
         "weg-ironwood-silicon:An der Raststätte wartet",
-        "weg-silicon-delacroix:Die Fähre legt bald wieder", "weg-summit-crossroads:Der Steg führt zurück,",
+        "weg-summit-crossroads:Der Steg führt zurück,",
     ),
     "gesperrt": (
         "capital-arena-innenstadt:Das Rollgitter ist zu", "lockport-aussen:Das Geländer des Stegs liegt",

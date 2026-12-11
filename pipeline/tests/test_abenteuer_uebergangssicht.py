@@ -1,0 +1,50 @@
+"""Dauertest „Übergänge sichtbar“ (pipeline/abenteuer/uebergangssicht.py, Befund 14 des Autors).
+
+Warum: Übergänge auf einer Haustür statt der Gangway, unmarkierte Stellen auf dem Deck und Ränder
+ohne Weg ließen den Autor suchen (10.12.2026). Die Zahl der offenen Befunde darf nur sinken (Ziel 0);
+die übrigen Tests prüfen die Regeln an kleinen Beispielen.
+"""
+
+from pipeline.abenteuer.uebergangssicht import GEPRUEFT, alle_befunde, befunde, pruefe_feld
+
+# Stand 10.12.2026: 12 offen, alle in Akt 3 und 4; S2 hat sie behoben (Zurückweg Delacroix in
+# GEPRUEFT). Nur senken.
+OBERGRENZE = 0
+
+
+def test_offene_befunde_werden_nicht_mehr():
+    offen = befunde()
+    assert len(offen) <= OBERGRENZE, "\n".join(str(b) for b in offen)
+
+
+def test_gepruefte_gibt_es_noch():
+    schluessel = {b.schluessel for b in alle_befunde()}
+    assert [k for k in GEPRUEFT if k not in schluessel] == []
+
+
+def _szene(raster: list[str], boeden: dict | None = None, **mehr) -> dict:
+    return {"art": "aussen", "boden": "gras", "boeden": boeden or {}, "raster": raster, **mehr}
+
+
+def test_randuebergang_braucht_einen_weg():
+    gras = _szene(["....", "....", "...."])
+    weg = _szene(["....", "ppp.", "...."], {"p": "pflaster"})
+    assert pruefe_feld(gras, gras["raster"], (0, 1), [], {}, {})[0] == "rand"
+    assert pruefe_feld(weg, weg["raster"], (0, 1), [], {}, {}) is None
+
+
+def test_innenuebergang_braucht_ein_ziel():
+    szene = _szene(["......", "......", "......", "......", "......"])
+    tuer = [("haustuer", {"art": "tuer"}, {(2, 1)})]
+    assert pruefe_feld(szene, szene["raster"], (2, 2), [], {}, {})[0] == "ohne_ziel"
+    assert pruefe_feld(szene, szene["raster"], (2, 2), tuer, {}, {}) is None
+
+
+def test_auf_dem_schiff_kein_uebergang_und_zum_schiff_eine_gangway():
+    deck = _szene(["....", "....", "...."], ufer="rumpf")
+    assert pruefe_feld(deck, deck["raster"], (1, 1), [], {"dialog": "x.y"}, {})[0] == "fahrzeug"
+    hafen = _szene(["......", "......", "......", "......", "......"])
+    haus = [("haus", {"art": "gebaeude"}, {(2, 1)})]
+    eintrag = {"ziel": {"karte": "weg.faehre"}}
+    szenen = {"weg.faehre": deck}
+    assert pruefe_feld(hafen, hafen["raster"], (2, 2), haus, eintrag, szenen)[0] == "falsches_ziel"

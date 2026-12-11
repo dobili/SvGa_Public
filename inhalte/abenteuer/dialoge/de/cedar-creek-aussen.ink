@@ -586,7 +586,7 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
 // Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Seit dem Clubkampf sind Wochen vergangen. Im September hat die Schule angefangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Seit dem Clubkampf sind Wochen vergangen. Der September ist vergangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
 Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler #szenenbild:aus #uhr:morgen

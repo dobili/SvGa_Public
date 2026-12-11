@@ -1416,7 +1416,7 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Zufall ab, ohne lange Serien. Stellungen aus dem Buch spielst du weiter mit der Seite am Zug
       (meist Weiß); ob einige auf Schwarz umgestellt werden, klärt der Hauptchat mit den Szenen.
       **Antwort:** „N3439 ok“ oder „N3439: Notiz“.
-- [ ] N3440. **Stellungsduelle gespiegelt wiederholen (Schach-Abenteuer):** Verlier ein
+- [ ] N3449. **Stellungsduelle gespiegelt wiederholen (Schach-Abenteuer):** Verlier ein
       Stellungsduell aus dem Buch (etwa Skater Jo oder Rosa) und spiel es noch einmal: Beim zweiten
       Versuch ist die Stellung gespiegelt, du spielst sie mit Schwarz (das Brett steht so, dass deine
       Farbe unten ist). Beim dritten Versuch kommt sie wieder wie im Buch. Gespiegelt werden nur
@@ -1454,12 +1454,12 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       aus, oder die Geschichte geht dort weiter), läuft der Dialog wieder. Spielstände von vorher
       zeigen jede Vorstellung noch einmal, danach nicht mehr.
       **Antwort:** „N3448 ok“ oder „N3448: Notiz“.
-- [ ] N3449. **„Im Buch nachlesen“ im Dialog (Schach-Abenteuer):** Sprich mit Ambrose an einer
+- [ ] N3450. **„Im Buch nachlesen“ im Dialog (Schach-Abenteuer):** Sprich mit Ambrose an einer
       Stelle mit Brettbeispiel (etwa „Wie viele Angreifer am König …“). Passt der Knopf „Im Buch
       nachlesen“ nicht neben Porträt und Namen, steht er jetzt in der Zeile darunter rechts. Das
       Fenster rollt nie mehr seitlich, Text und „Weiter“ sind ganz zu sehen.
       **Antwort:** „N3449 ok“ oder „N3449: Notiz“.
-- [ ] N3450. **Steuerhinweis nur einmal (Schach-Abenteuer):** Beginne ein neues Spiel. Der Hinweis
+- [ ] N3451. **Steuerhinweis nur einmal (Schach-Abenteuer):** Beginne ein neues Spiel. Der Hinweis
       „Leg den Daumen auf den Joystick …“ erscheint vor dem Haus. Bleib kurz stehen und geh dann ins
       Haus: Im Wohnzimmer kommt er nicht noch einmal. Nur wenn du schon in den ersten 3 Sekunden
       weitergehst, zeigt das Spiel ihn später noch einmal.

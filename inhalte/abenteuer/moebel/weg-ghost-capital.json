@@ -828,6 +828,8 @@
     },
     "gcSeefaehreGemini": {
       "quelle": "spiel/eigene/seefaehre_gemini.png",
+      "quelle_fein": "spiel/eigene/f15/seefaehre_gemini.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 192,
       "hoehe": 112,
@@ -841,6 +843,8 @@
     },
     "gc21FaehrhausUhr": {
       "quelle": "spiel/eigene/faehrhaus_uhr.png",
+      "quelle_fein": "spiel/eigene/f15/faehrhaus_uhr.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 96,
       "kollision": true,

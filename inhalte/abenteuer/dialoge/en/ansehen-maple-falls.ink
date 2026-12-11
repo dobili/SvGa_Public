@@ -149,7 +149,7 @@ VAR abschiedGesehen = false
 // ihr auf dem Dachboden (Entscheidung des Hauptchats 13.11.2026).
 {angesehenKisteWhitlock:
     {ersteLektionBesprochen:
-        The same steep handwriting as on the hint card. You turn the card over in your pocket and compare. #sprecher:erzaehler
+        The same steep handwriting as on the back of the hint card, letter for letter. #sprecher:erzaehler
     - else:
         The crate stands with the others. “Bed linen”, “Letters 1970–1989”, “Christmas”. #sprecher:erzaehler
         All in the same steep handwriting. #sprecher:erzaehler

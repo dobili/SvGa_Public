@@ -35,7 +35,7 @@ describe("rivalform", () => {
     expect(tSpiel("quest.meisterschaft.schritt6")).toBe("Das Finale gegen Victor spielen.");
     verbindeTextformen(() => rivalformen(true));
     expect(tSpiel("quest.meisterschaft.schritt6")).toBe("Das Finale gegen Victoria spielen.");
-    expect(tSpiel("quest.summitEndspiel.schritt6")).toContain("mit ihr spielen");
+    expect(tSpiel("quest.summitEndspiel.schritt6")).toContain("mit ihr bis Sonnenuntergang");
     expect(tSpiel("figur.victor.name")).toBe("Victoria Hale");
   });
 });

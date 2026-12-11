@@ -1,0 +1,229 @@
+"""Dauertest fein 1,5: Gemini-Teile des Katalogs in 1,5-facher Auflösung.
+
+Warum: Entscheidung des Autors 10.12.2026 abends: Alle Gemini-Teile bekommen eine feine Fassung
+(`quelle_fein`, `fein: 1.5`), damit sie neben den Figuren nicht grob wirken. `quelle` bleibt das
+1×-Bild für Prüfungen, Editor und Vorschau; `breite` und `hoehe` bleiben Spielpixel.
+
+Die Umstellung läuft in Teilschritten (Rohbild-Fälle, Grenzfälle, Schilder, Flutfassungen,
+Neubestellungen nach der Entscheidung des Autors). Deshalb zählt der Test die Katalogeinträge mit
+Gemini-Bild ohne feine Fassung und hält sie unter OBERGRENZE, die nur sinken darf (Ziel 0).
+Handzeichnungen in der Gemini-Liste (Wert „von Hand gezeichnet“) zählen nicht.
+
+Mit SVGA_PRIVAT prüft der zweite Test die Bildmaße: Die feine Fassung misst 1,5 × die Spielmaße,
+bei ungeraden Maßen 1,5 × (Maß + 1), damit die Kanten Vielfache von 3 bleiben (Hinweis S4).
+
+Farbe (Befund des Autors 11.12.2026: „Häufig sind die Farben bei der 1,5-Fassung viel blasser, weniger
+knallig, passt nicht zu unserem Stil“): Mit SVGA_PRIVAT weichen mittlere HSV-Sättigung und -Helligkeit
+der deckenden Pixel jeder feinen Fassung (alle `quelle_fein`, auch fein 2) höchstens FARBE_TOLERANZ
+von der Spielfassung ab (privat werkzeuge/fein15_farben.py gleicht an). Ausreißer höchstens
+FARBE_OBERGRENZE, sinkt nur; Ausnahmen mit Grund in FARBE_AUSNAHMEN.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+from pathlib import Path
+
+import pytest
+
+from pipeline.abenteuer.moebelliste import lade_moebel
+
+WURZEL = Path(__file__).resolve().parents[2]
+GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bilder.json"
+FEIN = 1.5
+# Stand 11.12.2026 nach der Wahl des Autors in Mappe 2 (ohne WAHL_ALT); sinkt nur.
+# Scheinwerfer und Serverschrank sind 1×, weil sie auch angeglichen blasser blieben.
+OBERGRENZE = 81
+# Wahl des Autors 11.12.2026 (Mappe 2): diese Teile bleiben 1× (Bildname ohne Endung).
+# Kaffeekiosk, Lattentor offen und Waschanlage: Gemini-Neuzeichnung auf der Prüfseite „heute lassen“.
+WAHL_ALT = {
+    "acker_11x18",
+    "acker_gemini",
+    "altstadt_gelato",
+    "by9HuetteKrebs",
+    "faehrhaus_see",
+    "fahrkartenschalter_fenster",
+    "fassade_schmiede",
+    "felsbogen_rot",
+    "gluecksrad_bude",
+    "kaffeekiosk_holz",
+    "kantine_breit",
+    "kasse_apfelstand",
+    "lattentor_offen",
+    "luke_zu",
+    "motel_lodge",
+    "pd18MusikhausRuine",
+    "rampe_bergstrasse",
+    "schleusentor_offen_breit",
+    "schleusentor_zu_breit",
+    "tankstelle_waschanlage_tuer",
+    "wohnhaus_giebel_gruen",
+}
+WAHL_GRUND = "Wahl des Autors 11.12."
+DECKUNG_MIN = 0.9
+DECKUNG_FUSS = 4
+DECKUNG_ALPHA = 128
+DECKUNG_OBERGRENZE = 0
+# Bewusst anderes Motiv; Kollision passt trotzdem (ohne Kollision oder Fuß deckungsgleich), 11.12.2026
+DECKUNG_AUSNAHMEN = {
+    "spiel/eigene/f15/gartentor_eisen_zu.png": "Freigabe des Autors (anderes Tor), Kollision nur am Fuß",
+    "spiel/eigene/f15/kreidezeichnung_platz.png": "neu gezeichnet (Wahl Gemini), Bodenbild ohne Kollision",
+    "spiel/eigene/f15/instrumentenwand.png": "neu gezeichnet (Wahl Gemini), Wandbild ohne Kollision",
+}
+# Nur gleiches Asset (Vorgabe des Autors 11.12.2026): feine Fassungen mit anderem Aussehen nur mit
+# ausdrücklicher Freigabe, hier mit Fundstelle. Sichtprobe aller Paare: privat arbeit/fein15/gleichheit.md.
+MOTIV_FREIGABEN = {
+    "spiel/eigene/f15/altstadt_tackle.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/dach_solarfeld.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/fassade_mietstall.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/garage_rolltor.png": "Befund 3 (10.12.) und Mappe 2",
+    "spiel/eigene/f15/gartentor_eisen_zu.png": "Autor 11.12.2026, Mappe 2 (anderes Tor gewollt)",
+    "spiel/eigene/f15/gipfelkarten.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/instrumentenwand.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/kreidezeichnung_platz.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/oelfaesser.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/saloon_fassade_abgesackt.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/seefaehre_gemini.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+    "spiel/eigene/f15/turniertafel_gross.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
+}
+FARBE_TOLERANZ = 0.03
+FARBE_OBERGRENZE = 0
+# Feine Fassungen, deren Mittelwerte aus Formgründen abweichen (Sichtprüfung 11.12.2026):
+DUENN = "dünner Rahmen statt schwarzer 1×-Kontur: heller, nicht blasser"
+FARBE_AUSNAHMEN = {
+    "spiel/eigene/fahrrad_juno_fein.png": DUENN,
+    "spiel/eigene/fahrrad_kopfueber_fein.png": DUENN,
+    "spiel/eigene/fahrrad_steht_fein.png": DUENN,
+    "spiel/eigene/lieferrad_fein.png": DUENN,
+    "spiel/eigene/faehre_feuerloescher_f15.png": "Sättigung +0,031: kräftiger, nicht blasser; kleine Palette",
+    "spiel/eigene/heizluefter_keller_fein.png": "glühende Heizspirale; angeglichen würde sie grau",
+}
+
+
+def gemini_bilder() -> set[str]:
+    """Bildpfade der Gemini-Liste, die ein Werkzeug erzeugt (ohne Handzeichnungen)."""
+    liste = json.loads(GEMINI.read_text(encoding="utf-8"))
+    return {pfad for pfad, herkunft in liste.items() if herkunft != "von Hand gezeichnet"}
+
+
+def ohne_feine_fassung() -> list[str]:
+    """Katalogeinträge mit Gemini-Bild als `quelle` und ohne `fein`."""
+    bilder = gemini_bilder()
+    return sorted(
+        n
+        for n, e in lade_moebel().items()
+        if e.get("quelle") in bilder and "fein" not in e and Path(e["quelle"]).stem not in WAHL_ALT
+    )
+
+
+def test_gemini_teile_mit_feiner_fassung():
+    offen = ohne_feine_fassung()
+    assert len(offen) <= OBERGRENZE, f"{len(offen)} Gemini-Teile ohne feine Fassung (Obergrenze {OBERGRENZE})"
+
+
+def test_wahl_alt_bleibt_einfach():
+    # WAHL_GRUND: diese Teile behalten nur ihr 1×-Bild.
+    fein = sorted(n for n, e in lade_moebel().items() if "fein" in e and Path(e["quelle"]).stem in WAHL_ALT)
+    assert not fein, f"{WAHL_GRUND}: ohne feine Fassung, aber {fein}"
+
+
+def test_obergrenze_ist_knapp():
+    # Sinkt die Zahl, wird die Obergrenze nachgezogen, damit kein Rückschritt unbemerkt bleibt.
+    assert len(ohne_feine_fassung()) == OBERGRENZE
+
+
+@pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")
+def test_masse_der_feinen_fassung():
+    """Exakt aufgerundet fein × 1×-Bildmaß (die App zeichnet mit Maßstab 1/fein ab der linken oberen Ecke)."""
+    from PIL import Image
+
+    privat = Path(os.environ["SVGA_PRIVAT"])
+    falsch = []
+    for quelle, fein, faktor in sorted(_paare()):
+        with Image.open(privat / quelle) as heute, Image.open(privat / fein) as bild:
+            soll = (math.ceil(heute.width * faktor), math.ceil(heute.height * faktor))
+            if bild.size != soll:
+                falsch.append(f"{fein}: {bild.width}×{bild.height} statt {soll[0]}×{soll[1]}")
+    assert not falsch, "\n".join(falsch)
+
+
+def _paare() -> set[tuple[str, str, float]]:
+    return {
+        (e["quelle"], e["quelle_fein"], float(e["fein"]))
+        for e in lade_moebel().values()
+        if e.get("quelle_fein")
+    }
+
+
+def _deckung(heute, bild) -> tuple[float, float, int]:
+    """IoU der Deckung, IoU der Fußspalten (unterste DECKUNG_FUSS Spielpixelreihen) und Versatz der
+    Unterkante, in feiner Auflösung gegen den vergrößerten 1×-Umriss (nächster Nachbar)."""
+    import numpy as np
+    from PIL import Image
+
+    alt = np.array(heute.convert("RGBA").resize(bild.size, Image.Resampling.NEAREST))[..., 3] > 0
+    neu = np.array(bild.convert("RGBA"))[..., 3] > DECKUNG_ALPHA
+    iou = (neu & alt).sum() / max(1, (neu | alt).sum())
+    za, zn = np.nonzero(alt.any(1))[0], np.nonzero(neu.any(1))[0]
+    unten = int(za.max()) if len(za) else 0
+    versatz = abs(unten - int(zn.max())) if len(zn) else unten
+    band = slice(max(0, unten - math.ceil(DECKUNG_FUSS * bild.height / heute.height) + 1), unten + 1)
+    fa, fn = alt[band].any(0), neu[band].any(0)
+    return float(iou), float((fa & fn).sum() / max(1, (fa | fn).sum())), versatz
+
+
+@pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")
+def test_deckungsgleich():
+    """Vorgabe des Autors 11.12.2026: Kollision, Sortierlinie, Teilbereiche usw. passen unverändert,
+    also gleiche Form, gleicher Fuß, gleiche Lage wie die 1×-Fassung (privat: fein15_deckung.py)."""
+    from PIL import Image
+
+    privat = Path(os.environ["SVGA_PRIVAT"])
+    abweichend = []
+    for quelle, fein, _ in sorted(_paare()):
+        if fein in DECKUNG_AUSNAHMEN:
+            continue
+        with Image.open(privat / quelle) as heute, Image.open(privat / fein) as bild:
+            iou, fuss, versatz = _deckung(heute, bild)
+        if iou < DECKUNG_MIN or fuss < DECKUNG_MIN or versatz:
+            abweichend.append(f"{fein}: Deckung {iou:.2f}, Fuß {fuss:.2f}, Unterkante ±{versatz}")
+    assert len(abweichend) <= DECKUNG_OBERGRENZE, "\n".join(abweichend)
+
+
+def _sat_hell(bild) -> tuple[float, float]:
+    """Mittlere HSV-Sättigung und -Helligkeit der deckenden Pixel (0 bis 1)."""
+    import numpy as np
+
+    feld = np.array(bild.convert("RGBA"))
+    hsv = np.array(bild.convert("RGB").convert("HSV")).astype(float) / 255
+    deckt = feld[..., 3] > 0
+    return float(hsv[..., 1][deckt].mean()), float(hsv[..., 2][deckt].mean())
+
+
+@pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")
+def test_farben_wie_spielfassung():
+    from PIL import Image
+
+    privat = Path(os.environ["SVGA_PRIVAT"])
+    paare = {(e["quelle"], e["quelle_fein"]) for e in lade_moebel().values() if e.get("quelle_fein")}
+    abweichend = []
+    for quelle, fein in sorted(paare):
+        if fein in FARBE_AUSNAHMEN:
+            continue
+        with Image.open(privat / quelle) as heute, Image.open(privat / fein) as neu:
+            (s1, v1), (s2, v2) = _sat_hell(heute), _sat_hell(neu)
+        if abs(s2 - s1) > FARBE_TOLERANZ or abs(v2 - v1) > FARBE_TOLERANZ:
+            abweichend.append(f"{fein}: Sättigung {s2 - s1:+.3f}, Helligkeit {v2 - v1:+.3f}")
+    assert len(abweichend) <= FARBE_OBERGRENZE, "\n".join(abweichend)
+
+
+def test_motiv_freigaben_im_katalog():
+    """Jede Freigabe gehört zu einer feinen Fassung im Katalog; Deckungsausnahmen nur mit Freigabe
+    oder ohne Kollision (Lattentor, Kreidezeichnung, Instrumentenwand sind Neuzeichnungen der Wahl)."""
+    feine = {e["quelle_fein"] for e in lade_moebel().values() if e.get("quelle_fein")}
+    assert set(MOTIV_FREIGABEN) <= feine, sorted(set(MOTIV_FREIGABEN) - feine)
+    assert set(DECKUNG_AUSNAHMEN) <= set(MOTIV_FREIGABEN), sorted(
+        set(DECKUNG_AUSNAHMEN) - set(MOTIV_FREIGABEN)
+    )

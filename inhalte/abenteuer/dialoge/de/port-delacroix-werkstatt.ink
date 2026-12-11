@@ -189,6 +189,9 @@ Einmal, ganz zufällig, stellt Céleste einen Springer auf ein Feld, auf das er 
     Okay. Das war nicht so schlecht. #sprecher:celeste #stimmung:laechelt
     Aber ich geh jetzt skaten. #sprecher:celeste #stimmung:laechelt
 }
+// Befund 16 des Autors (10.12.2026): Sie sagt, sie geht skaten, und geht dann auch sichtbar hinaus
+// (Tagesablauf ab celesteNachPartieGesehen draußen auf der Bank an den Gleisen).
+Sie klemmt sich das Skateboard unter den Arm und ist zur Tür hinaus. #sprecher:erzaehler #gehe:celeste>werkstattAusgang
 // Nach dem Abschied (abschiedGesehen) endet die Szene mit Céleste; Ambroses Gespräch entfällt.
 {abschiedGesehen:
     Draußen rattert das Skateboard über das Pflaster, kleiner werdend. #sprecher:erzaehler

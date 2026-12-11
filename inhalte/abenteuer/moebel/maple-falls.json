@@ -6692,6 +6692,8 @@
     },
     "mf12HalfpipeHolz": {
       "quelle": "spiel/eigene/halfpipe_holz.png",
+      "quelle_fein": "spiel/eigene/f15/halfpipe_holz.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,
@@ -6775,6 +6777,8 @@
     },
     "mf12SchaukelstuhlSchraeg": {
       "quelle": "spiel/eigene/schaukelstuhl_schraeg.png",
+      "quelle_fein": "spiel/eigene/f15/schaukelstuhl_schraeg.png",
+      "fein": 1.5,
       "breite": 19,
       "hoehe": 26,
       "kollision": true,
@@ -6836,6 +6840,8 @@
     },
     "mf12JukeboxAn": {
       "quelle": "spiel/eigene/jukebox_an.png",
+      "quelle_fein": "spiel/eigene/f15/jukebox_an.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 26,
       "kollision": true,
@@ -6998,6 +7004,8 @@
     },
     "mf12TreppenlochDachboden": {
       "quelle": "spiel/eigene/treppenloch_dachboden.png",
+      "quelle_fein": "spiel/eigene/f15/treppenloch_dachboden.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -7012,6 +7020,8 @@
     },
     "mf12TreppenlochZimmer": {
       "quelle": "spiel/eigene/treppenloch_zimmer.png",
+      "quelle_fein": "spiel/eigene/f15/treppenloch_zimmer.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -7091,6 +7101,8 @@
     },
     "mfDoppeltuerSuedHolz": {
       "quelle": "spiel/eigene/doppeltuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f15/doppeltuer_sued_holz.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -7221,6 +7233,8 @@
     },
     "mf20GartentorEisenZu": {
       "quelle": "spiel/eigene/gartentor_eisen_zu.png",
+      "quelle_fein": "spiel/eigene/f15/gartentor_eisen_zu.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -7233,6 +7247,8 @@
     },
     "mf21Wartehaeuschen": {
       "quelle": "spiel/eigene/wartehaeuschen_glas.png",
+      "quelle_fein": "spiel/eigene/f15/wartehaeuschen_glas.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "kollision": true,
@@ -7338,6 +7354,8 @@
     },
     "mf27Parkbank": {
       "quelle": "spiel/eigene/parkbank_holz.png",
+      "quelle_fein": "spiel/eigene/f15/parkbank_holz.png",
+      "fein": 1.5,
       "sitzkante": 0.75,
       "breite": 32,
       "hoehe": 32,
@@ -7362,6 +7380,8 @@
     },
     "mf27DachKlimageraet": {
       "quelle": "spiel/eigene/dach_klimageraet.png",
+      "quelle_fein": "spiel/eigene/f15/dach_klimageraet.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -7374,6 +7394,8 @@
     },
     "mf27DachLuke": {
       "quelle": "spiel/eigene/dach_luke.png",
+      "quelle_fein": "spiel/eigene/f15/dach_luke.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -7386,6 +7408,8 @@
     },
     "mf27DachLueftungsrohr": {
       "quelle": "spiel/eigene/dach_lueftungsrohr.png",
+      "quelle_fein": "spiel/eigene/f15/dach_lueftungsrohr.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

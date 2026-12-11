@@ -17,6 +17,11 @@
   "rand_ausnahmen": [
     {
       "karte": "desertSprings.aussen",
+      "ausloeser": "canyon",
+      "hinweis": "Die Schotterstraße von Desert Springs endet am Ostrand der Stadt; im Felsbogen geht derselbe Weg als Pfad auf rotem Felsboden weiter (Wüstenstrecke 11.12.2026: Naht seitdem auf Reihe 32 gegen 20, damit das Gleis in Reihe 28 gegen 16 trifft)."
+    },
+    {
+      "karte": "desertSprings.aussen",
       "ausloeser": "highway",
       "hinweis": "Die Bahnlinie am Nordrand von Desert Springs läuft nach Westen aus dem Bild; die Wegkarte am Highway zeigt nur den Streifen an der Straße, ihr Nordrand ist die Felskante, hinter der die Strecke ungezeichnet weiterführt."
     },

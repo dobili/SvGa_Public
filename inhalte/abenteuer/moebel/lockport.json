@@ -1412,6 +1412,8 @@
     },
     "ld18Kurbelwinde": {
       "quelle": "spiel/eigene/schleuse_kurbel.png",
+      "quelle_fein": "spiel/eigene/f15/schleuse_kurbel.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1433,6 +1435,8 @@
     },
     "ld18Steigleiter": {
       "quelle": "spiel/eigene/schleuse_leiter.png",
+      "quelle_fein": "spiel/eigene/f15/schleuse_leiter.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 48,
       "kollision": false,
@@ -1446,6 +1450,8 @@
     },
     "ld20Dorfbaeckerei": {
       "quelle": "spiel/eigene/baeckerei_lockport.png",
+      "quelle_fein": "spiel/eigene/f15/baeckerei_lockport.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 144,
       "dach": [

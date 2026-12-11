@@ -36,7 +36,10 @@ VAR samGetroffen = false
 VAR samKlagt = false
 VAR samVersoehnt = false
 VAR reiheSamBestanden = false
+// App setzt …Fehlerfrei neben …Bestanden (S4, 11.12.2026): Lob „alles richtig“ nur ohne Fehler und Hilfe.
+VAR reiheSamFehlerfrei = false
 VAR reiheJunoBestanden = false
+VAR reiheJunoFehlerfrei = false
 VAR todsuendenBestanden = false
 VAR ausgangMapleFallsSamRevanche = ""
 VAR pauseVorClubkampfGesehen = false
@@ -604,7 +607,7 @@ In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Juno, sonst wie bisher.
 === juno_reihe_danach ===
 {not reiheJunoBestanden: -> juno}
-Alles richtig! Sogar mein Matt in eins. #sprecher:juno #stimmung:froh
+{reiheJunoFehlerfrei:Alles richtig! Sogar mein Matt in eins.|Geschafft! Du kannst meine Schrift lesen. Das kann nicht mal ich.} #sprecher:juno #stimmung:froh
 Das bekommt einen Stern mit Glitzer. #sprecher:juno #stimmung:froh
 Jetzt fehlt nur noch der Coach. Die Clubnadel gibt es nur gegen sie. #sprecher:juno #stimmung:laechelt
 -> END
@@ -612,7 +615,7 @@ Jetzt fehlt nur noch der Coach. Die Clubnadel gibt es nur gegen sie. #sprecher:j
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.
 === sam_reihe_danach ===
 {not reiheSamBestanden: -> sam}
-Du hast jedes Mal gezählt. Und nicht einmal genommen, was ich dir hingestellt hab. #sprecher:sam #stimmung:ueberrascht
+{reiheSamFehlerfrei:Du hast jedes Mal gezählt. Und nicht einmal genommen, was ich dir hingestellt hab.|Du hast gezählt, bevor du genommen hast. Das macht hier sonst keiner.} #sprecher:sam #stimmung:ueberrascht
 Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam #stimmung:laechelt
 -> END
 

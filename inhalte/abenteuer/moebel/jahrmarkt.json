@@ -496,6 +496,8 @@
     },
     "n6Gluecksrad": {
       "quelle": "spiel/eigene/gluecksrad.png",
+      "quelle_fein": "spiel/eigene/f15/gluecksrad.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -526,6 +528,8 @@
     },
     "n6Dosenpyramide": {
       "quelle": "spiel/eigene/dosenpyramide.png",
+      "quelle_fein": "spiel/eigene/f15/dosenpyramide.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -538,6 +542,8 @@
     },
     "n6Zuckerwattewagen": {
       "quelle": "spiel/eigene/zuckerwattewagen.png",
+      "quelle_fein": "spiel/eigene/f15/zuckerwattewagen.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 40,
       "kollision": true,

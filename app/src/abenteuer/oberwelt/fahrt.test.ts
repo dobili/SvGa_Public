@@ -53,7 +53,6 @@ describe("zu Fuß nach der Fahrt", () => {
         "siliconBay.inselfaehre",
         "wegDelacroixDesert.zurueckDelacroix",
         "wegIronwoodSilicon.zurueckIronwood",
-        "wegSiliconDelacroix.zurueckSilicon",
       ].sort(),
     );
   });

@@ -21,10 +21,12 @@ import { ImBuchKnopf } from "../dialog/ImBuchKnopf";
 import { Portraet } from "../dialog/Portraet";
 import { AMBROSE } from "../regeln/abwesenheit";
 import type { Kartensorte } from "../schnittstelle/karten";
-import { tSpiel } from "../texte/texte";
-import { Legendensymbol } from "../../ui/werkzeuge/Pfeillegende";
+import { hatSpieltext, tSpiel } from "../texte/texte";
+import type { Kartenwirkung } from "../schnittstelle/karten";
+import { kartenzeichen, type Zeichengruppe } from "./kartenzeichen";
 import { useLehrseiten, type Lehrseite } from "./kartenlehredaten";
 import type { Zeichenerklaerung } from "./zeichenerklaerung";
+import { Zeichenliste } from "./Zeichenliste";
 import "../kartenlehre.css";
 
 /** Taste, die die Lehre schließt. */
@@ -44,27 +46,28 @@ function Zeichenreihe({ erklaerung }: { readonly erklaerung: Zeichenerklaerung }
       className="abenteuer-kartenlehre-zeichen"
       data-testid="abenteuer-kartenlehre-zeichen"
     >
-      <ul className="pfeillegende">
-        {erklaerung.zeichen.map((z) => (
-          <li key={`${z.zeichen}-${z.farbe}`}>
-            <Legendensymbol zeichen={z.zeichen} farbe={z.farbe} />
-            <span>{z.text}</span>
-          </li>
-        ))}
-      </ul>
-      {erklaerung.kennungen.length > 0 && (
-        <ul
-          className="abenteuer-kartenlehre-kennungen"
-          data-testid="abenteuer-kartenlehre-kennungen"
-        >
-          {erklaerung.kennungen.map((k) => (
-            <li key={k.kennung}>
-              <strong>{k.kennung}</strong> {k.text}
-            </li>
-          ))}
-        </ul>
-      )}
+      <Zeichenliste erklaerung={erklaerung} kennungTestid="abenteuer-kartenlehre-kennungen" />
     </figcaption>
+  );
+}
+
+/**
+ * Alle Zeichen der Karte auf der letzten Seite (Wunsch des Autors, 10.12.2026): auch was das
+ * Beispielbrett nicht zeigt, jede Kennung mit ganzem Satz, damit die Karte ohne Buch verständlich
+ * ist. Karten mit Auswahl (Endspielfibel) zeigen je Werkzeug eine Gruppe mit Titel.
+ */
+function AlleZeichen({ gruppen }: { readonly gruppen: readonly Zeichengruppe[] }) {
+  if (gruppen.length === 0) return null;
+  return (
+    <section className="abenteuer-kartenlehre-allezeichen" data-testid="abenteuer-kartenzeichen">
+      <strong>{tSpiel("kartenzeichen.titel")}</strong>
+      {gruppen.map((g, i) => (
+        <div key={g.titel ?? i} className="abenteuer-kartenlehre-zeichen">
+          {g.titel && <em>{g.titel}</em>}
+          <Zeichenliste erklaerung={g.erklaerung} lang />
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -111,6 +114,34 @@ function Seite({
   );
 }
 
+/**
+ * Die Fachbegriffe, die die Sätze der Karte nennen („Regel 2“, „Planfragen“, „Skelett“), in ganzen
+ * Sätzen (Wunsch des Autors, 10.12.2026: verständlich auch ohne Buch); nichts ohne Text.
+ */
+function Begriffe({ karte }: { readonly karte: string }) {
+  // Ein langer Text steht in Teilen („…endspielfibel“, „…endspielfibel2“), je Teil ein Absatz.
+  const teile = ["", "2"]
+    .map((nr) => `kartenbegriffe.${karte}${nr}`)
+    .filter((schluessel) => hatSpieltext(schluessel));
+  if (teile.length === 0) return null;
+  return (
+    <div className="abenteuer-kartenlehre-allezeichen" data-testid="abenteuer-kartenbegriffe">
+      <strong>{tSpiel("kartenbegriffe.titel")}</strong>
+      {teile.map((schluessel) => (
+        <p key={schluessel}>{tSpiel(schluessel)}</p>
+      ))}
+    </div>
+  );
+}
+
+/** Die Zeichen einer Karte aus der Sicht „bei dir“ und „beim Gegner“ (keine feste Farbe). */
+function alleZeichenDer(wirkung: Kartenwirkung): Zeichengruppe[] {
+  return kartenzeichen(wirkung, {
+    eigen: tSpiel("kartenzeichen.eigen"),
+    gegner: tSpiel("kartenzeichen.gegner"),
+  });
+}
+
 /** Escape schließt; der neueste Rückruf gilt. */
 function useEscape(beiEscape: () => void): void {
   const rueckruf = useRef(beiEscape);
@@ -140,7 +171,9 @@ export function Kartenlehre({
   abschluss,
   beiEnde,
 }: {
-  readonly sorte: Pick<Kartensorte, "kennung" | "name" | "stufe">;
+  readonly sorte: Pick<Kartensorte, "kennung" | "name" | "stufe"> & {
+    readonly wirkung?: Kartenwirkung;
+  };
   readonly ambroseDa: boolean;
   readonly mitHinweis: boolean;
   readonly abschluss: Lehrabschluss;
@@ -194,6 +227,8 @@ export function Kartenlehre({
           </h2>
         </header>
         <Seite key={nummer} seite={seite} karte={karte} nummer={nummer} />
+        {letzte && sorte.wirkung && <AlleZeichen gruppen={alleZeichenDer(sorte.wirkung)} />}
+        {letzte && <Begriffe karte={sorte.kennung} />}
         {letzte && mitHinweis && (
           <p className="abenteuer-kartenlehre-hinweis" data-testid="abenteuer-kartenlehre-hinweis">
             {tSpiel("kartenlehre.hinweis")}

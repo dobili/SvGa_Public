@@ -10075,6 +10075,12 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   (ton/musikblende.ts). Ein Wechsel mitten in der Blende verwirft die geplanten Rampen des
   einblendenden Stücks, damit es nicht später doch laut wird. Geräusche überblenden weiter wie
   bisher (1,5 s zugleich).
+
+- Köpfe der Figuren (Befund 44/45, 10.12.2026 abends): Alle bestehenden Figuren bleiben im Original,
+  auch die 75 mit großem Kopf (Kopfanteil 0,55 und mehr). Nachbessern durch Wegschneiden von Haar-
+  und Hutzeilen war möglich, stieß aber an Grenzen (Hüte, Knoten, Bärte, Gesichter breiter als
+  Delgados Kopf). Mappe, Werkzeuge und Wahlen liegen im privaten Repository unter
+  arbeit/koepfe/. Neue Figuren: Kopfanteil höchstens 0,52 (docs/spiel/24_Figuren_und_Portraets.md).
 - Scheue Tierarten (Befund des Autors 10.12.2026, Pelikane am Kai): `tierarten.json` hat eine
   Liste `scheu` (derzeit nur „pelikan“). Tiere dieser Arten fliehen auch im Sitzen, Stehen und
   Grasen wie „ausweichen“ (näher als 3 Felder → 2 Felder weg) und ruhen danach am neuen Platz

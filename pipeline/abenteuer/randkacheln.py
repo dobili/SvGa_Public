@@ -79,7 +79,6 @@ OFFEN: dict[str, str] = {
     "weg-cedar-riverton-bahndamm|12,9|_": _ECKE,
     "weg-cedar-riverton-bahndamm|117,9|_": _DAMMENDE,
     **{f"weg-delacroix-desert-canyonpfad|158,{y}||": _GLEISBETT for y in range(4, 8)},
-    "weg-delacroix-desert-canyonpfad|0,16||": "Randspalte am linken Kartenrand anders gezeichnet",
     **{f"weg-pinewood-ghost-canyonrand|141,{y}||": _STREIFEN for y in range(23, 34)},
 }
 

@@ -26,7 +26,10 @@ VAR maeGetroffen = false
 VAR maeEingeladen = false
 VAR sternennachtGesehen = false
 VAR reiheDexBestanden = false
+// App setzt …Fehlerfrei neben …Bestanden (S4, 11.12.2026): Lob „alles richtig“ nur ohne Fehler und Hilfe.
+VAR reiheDexFehlerfrei = false
 VAR reiheMaeBestanden = false
+VAR reiheMaeFehlerfrei = false
 VAR ausgangCedarCreekClubkampf = ""
 VAR nadelCedarCreek = 0
 VAR clubkampfCedarCreekBesprochen = 0
@@ -466,14 +469,14 @@ Vergib mir. Zähl. #sprecher:ambrose #stimmung:bitter #klang:aha
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dex, sonst wie bisher.
 === dex_reihe_danach ===
 {not reiheDexBestanden: -> dex}
-Alle Kurzschlüsse gefunden. Der Roboter schafft das noch nicht. #sprecher:dex #stimmung:laechelt
+{reiheDexFehlerfrei:Alle Kurzschlüsse gefunden. Der Roboter schafft das noch nicht.|Kurzschlüsse gefunden. Der Roboter schafft das noch nicht.} #sprecher:dex #stimmung:laechelt
 Mae wartet mit ihren Mattbildern. Die mit den Namen. #sprecher:dex #stimmung:neutral
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Mae, dann weiter wie bisher (Einladung zum Steg).
 === mae_reihe_danach ===
 {not reiheMaeBestanden: -> mae}
-Du hast jedes Bild erkannt! Auch das Erstickte! #sprecher:mae #stimmung:froh
+{reiheMaeFehlerfrei:Du hast jedes Bild erkannt! Auch das Erstickte!|Jetzt kennst du sie beim Namen! Das Erstickte ist mein liebstes.} #sprecher:mae #stimmung:froh
 -> mae
 
 // Revanche um eine bessere Nadel, die keine bessere Nadel brachte (Spieler-Durchlauf mit schwachem

@@ -5,7 +5,8 @@ Warum: Am 10.12.2026 stand kurz an zwei Stellen, wer die 40 Münzen je erstem Bu
 Gesamtsimulation spiegelt sie (gesamtsimulation-ergebnis.cjs, bullyErgebnis). Dieser Test hält
 fest, dass jeder Bully über alle Fassungen seiner Begegnung (normal, Vorgabe, 3 + 2) genau einmal
 zahlt und die Clique ohne „Kühler Kopf“ nichts extra bringt, mit der Karte 100.
-Abhängigkeiten: Node (läuft ohne inkjs).
+Abhängigkeiten: Node und app/node_modules/inkjs (gesamtsimulation-welt.cjs lädt den
+Ink-Übersetzer; im Pipeline-Lauf von Actions fehlt er, dann wird übersprungen).
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import pytest
 
 HAUPTORDNER = Path(__file__).resolve().parents[2]
 ERGEBNIS = HAUPTORDNER / "pipeline" / "abenteuer" / "gesamtsimulation-ergebnis.cjs"
+INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 
 SKRIPT = """
 const { bullyErgebnis } = require(process.argv[1]);
@@ -40,8 +42,8 @@ console.log(JSON.stringify({ ohne: lauf(false), mit: lauf(true) }));
 
 @pytest.fixture(scope="module")
 def ergebnis() -> dict:
-    if shutil.which("node") is None:
-        pytest.skip("Node fehlt")
+    if shutil.which("node") is None or not INKJS.exists():
+        pytest.skip("Node oder app/node_modules/inkjs fehlt (vorher im Ordner app/ npm ci)")
     lauf = subprocess.run(
         ["node", "-e", SKRIPT, str(ERGEBNIS)],
         capture_output=True,

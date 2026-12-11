@@ -67,7 +67,9 @@ VAR abschiedGesehen = false
 VAR angesprochen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR tageszeit = "tag"
 VAR amplatz = true
+VAR reiheTheoFehlerfrei = false
 
 // ---------------------------------------------------------------- Dr. Lin
 
@@ -125,16 +127,23 @@ Bevor du gegen mich spielst, fragen dich Theo und Nova ab. So ist es hier üblic
 
 === lin_schweigen ===
 ~ schweigenErklaert = true
-Du hast die Reihe bestanden. Heute Abend spielen wir. #sprecher:lin #stimmung:laechelt
-{dashKarteGegeben: -> lin_schweigen_hm}
+Du hast die Reihe bestanden. {tageszeit == "abend" or tageszeit == "nacht":Morgen Abend|Heute Abend} spielen wir. #sprecher:lin #stimmung:laechelt
 // Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+// Befund 9 des Autors (10.12.2026): Auch der Zweig mit Dashs Karte springt sonst ohne Bild in den Abend.
+// Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
+{tageszeit == "abend" or tageszeit == "nacht": -> lin_nacht ->}
 Rosie winkt dich zu ihrem Food-Truck: Die Markise klemmt, und um zwölf kommt der Ansturm. Du trägst Kisten, bis sie offen ist. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAufbau #uhr:11
 Mittags steht der halbe Campus in der Schlange, Laptops unter dem Arm. Rosie reicht Tüten heraus, du kassierst. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAndrang #uhr:13
+{dashKarteGegeben: -> lin_schweigen_hm}
 Am Abend ist die Akademie fast leer. Dr. Lin wartet an ihrem Schreibtisch. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 -> lin_clubkampf
+=== lin_nacht ===
+Für heute ist es zu spät. Die Nacht schläfst du im Hotel am Hafen. #sprecher:erzaehler #licht:nacht #uhr:nacht
+->->
+
 === lin_schweigen_hm ===
-Am Abend probierst du etwas vor dem Spiegel. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend
+Am Abend ist die Akademie fast leer. In der dunklen Fensterscheibe probierst du etwas aus. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 Nein. #sprecher:ambrose #stimmung:streng
 * [„Bei Dash hat es …“]
 // Lektorat 19.11.2026: Die Zeit-Hinweise laufen auch im Clubkampf; Ambrose flüstert nur über die Uhr.
@@ -227,7 +236,8 @@ Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #
 
 === theo_karte ===
 ~ lernkarteZielkompass = true
-Zentrum, Entwicklung, König. Alle drei, jedes Mal. #sprecher:theo #stimmung:nachdenklich #brett:zentrum
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+Zentrum, Entwicklung, König. {reiheTheoFehlerfrei:Alle drei, jedes Mal.|Du denkst an alle drei.} #sprecher:theo #stimmung:nachdenklich #brett:zentrum
 Das hat nicht jeder. #sprecher:theo #stimmung:nachdenklich
 {hatKarteZielkompass:
     Er hält dir eine Karte hin und sieht dann, dass du sie schon hast. Er nickt, als hätte er das erwartet. #sprecher:erzaehler

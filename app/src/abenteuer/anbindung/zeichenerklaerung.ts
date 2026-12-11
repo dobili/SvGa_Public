@@ -15,7 +15,11 @@
 import type { Markierung } from "../../analyse/werkzeug";
 import type { Lehre } from "../../daten/generiert/abenteuer-kartenlehre";
 import { t, type Textwerte } from "../../i18n/sprache";
-import { kennungsglossar, type Kennungseintrag } from "../../ui/werkzeuge/kennungen";
+import {
+  KENNUNGSTRENNER,
+  kennungsglossar,
+  type Kennungseintrag,
+} from "../../ui/werkzeuge/kennungen";
 import {
   legendenreihe,
   type Legendenfarbe,
@@ -36,10 +40,14 @@ export interface Zeichenerklaerung {
   readonly kennungen: readonly Kennungseintrag[];
 }
 
-/** Woher die Stichwörter kommen: ein Werkzeug (mit den Farbnamen der Sicht) oder die Lehre. */
+/**
+ * Woher die Stichwörter kommen: ein Werkzeug (mit den Farbnamen der Sicht), die Lehre oder eine
+ * fertige Liste (Karten ohne Werkzeug im Spiel, anbindung/kartenzeichen.ts).
+ */
 export type Zeichenquelle =
   | { readonly werkzeug: string; readonly farben: Textwerte }
-  | { readonly zeichen: Lehre["zeichen"] };
+  | { readonly zeichen: Lehre["zeichen"] }
+  | { readonly fertig: readonly Zeichenzeile[]; readonly kennungen: readonly Kennungseintrag[] };
 
 /** Leere Erklärung (Seite ohne Brett oder ohne Markierungen). */
 export const KEINE_ERKLAERUNG: Zeichenerklaerung = { zeichen: [], kennungen: [] };
@@ -73,6 +81,7 @@ function angebot(quelle: Zeichenquelle): Zeichenzeile[] {
       farbe: e.farbe,
       text: t(e.wort, quelle.farben),
     }));
+  if ("fertig" in quelle) return [...quelle.fertig];
   return (quelle.zeichen ?? []).map((z) => ({
     zeichen: z.zeichen,
     farbe: z.farbe,
@@ -80,9 +89,23 @@ function angebot(quelle: Zeichenquelle): Zeichenzeile[] {
   }));
 }
 
+/** Die Kennungen der Beschriftungen: aus dem Werkzeug, aus der fertigen Liste, sonst keine. */
+function kennungenDer(
+  quelle: Zeichenquelle,
+  texte: readonly string[],
+): { eintraege: readonly Kennungseintrag[]; unbekannt: readonly string[] } {
+  if ("werkzeug" in quelle) return kennungsglossar(quelle.werkzeug, texte);
+  const liste = "fertig" in quelle ? quelle.kennungen : [];
+  const teile = [...new Set(texte.flatMap((b) => b.split(KENNUNGSTRENNER)))];
+  return {
+    eintraege: liste.filter((k) => teile.includes(k.kennung)),
+    unbekannt: teile.filter((teil) => !liste.some((k) => k.kennung === teil)),
+  };
+}
+
 /**
  * Die Erklärung der Markierungen einer Seite: nur Zeichen, die am Brett stehen, in der Ordnung
- * der Quelle; Kennungen nur aus Werkzeugen (Brettbeispiele tragen keine).
+ * der Quelle; Kennungen aus Werkzeug oder fertiger Liste (Brettbeispiele tragen keine).
  * Beispiel: Sieben Warnsignale auf ihrem Brett → „[rote Kennung] Signal Weiß … [roter Pfeil]
  * gefährliche Linie“, Kennungen W1 ungedeckte Figur, W2 gefährliche Linie, W6 Gabelgeometrie.
  * Sonderfall: Zeichen ohne Stichwort fehlen hier; `unerklaert` nennt sie.
@@ -94,11 +117,7 @@ export function zeichenerklaerung(
   if (markierungen.length === 0) return KEINE_ERKLAERUNG;
   const amBrett = new Set(artenAmBrett(markierungen));
   const zeichen = angebot(quelle).filter((z) => amBrett.has(art(z.zeichen, z.farbe)));
-  const kennungen =
-    "werkzeug" in quelle
-      ? kennungsglossar(quelle.werkzeug, beschriftungen(markierungen)).eintraege
-      : [];
-  return { zeichen, kennungen };
+  return { zeichen, kennungen: kennungenDer(quelle, beschriftungen(markierungen)).eintraege };
 }
 
 /**
@@ -111,6 +130,5 @@ export function unerklaert(markierungen: readonly Markierung[], quelle: Zeichenq
   const offen = artenAmBrett(markierungen).filter((a) => !erklaert.has(a));
   const texte = beschriftungen(markierungen);
   if (texte.length === 0) return offen;
-  const werkzeug = "werkzeug" in quelle ? quelle.werkzeug : "";
-  return [...offen, ...kennungsglossar(werkzeug, texte).unbekannt];
+  return [...offen, ...kennungenDer(quelle, texte).unbekannt];
 }

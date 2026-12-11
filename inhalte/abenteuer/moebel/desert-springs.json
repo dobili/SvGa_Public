@@ -8,6 +8,8 @@
     },
     "ds30PickupAlt": {
       "quelle": "spiel/eigene/pickup_alt.png",
+      "quelle_fein": "spiel/eigene/f15/pickup_alt.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 48,
@@ -35,6 +37,8 @@
     },
     "ds30VitrineBrief": {
       "quelle": "spiel/eigene/vitrine_brief.png",
+      "quelle_fein": "spiel/eigene/f15/vitrine_brief.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -298,6 +302,8 @@
     },
     "ds6Garage": {
       "quelle": "spiel/eigene/garage_rolltor.png",
+      "quelle_fein": "spiel/eigene/f15/garage_rolltor.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 96,
       "kollision": true,
@@ -695,6 +701,8 @@
     },
     "ds20RolltorInnen": {
       "quelle": "spiel/eigene/rolltor_innen.png",
+      "quelle_fein": "spiel/eigene/f15/rolltor_innen.png",
+      "fein": 1.5,
       "kollision": false,
       "art": "tuer",
       "zustand": "gebraucht",
@@ -706,6 +714,8 @@
     },
     "ds27Oelfaesser": {
       "quelle": "spiel/eigene/oelfaesser.png",
+      "quelle_fein": "spiel/eigene/f15/oelfaesser.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -750,6 +760,8 @@
     },
     "ds12WeltkarteNadeln": {
       "quelle": "spiel/eigene/weltkarte_nadeln.png",
+      "quelle_fein": "spiel/eigene/f15/weltkarte_nadeln.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -762,6 +774,8 @@
     },
     "ds12Steckbrett": {
       "quelle": "spiel/eigene/steckbrett.png",
+      "quelle_fein": "spiel/eigene/f15/steckbrett.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "sichtbar_breite": 16,

@@ -1443,6 +1443,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_jungtanne.png",
+      "quelle_fein": "spiel/eigene/f15/natur_jungtanne.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "maske_fein": [
@@ -1469,6 +1471,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_jungtanne_b.png",
+      "quelle_fein": "spiel/eigene/f15/natur_jungtanne_b.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "maske_fein": [
@@ -3491,6 +3495,8 @@
     },
     "ccDoppeltuerSuedHolz": {
       "quelle": "spiel/eigene/doppeltuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f15/doppeltuer_sued_holz.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -3503,6 +3509,8 @@
     },
     "ccBankerlampe": {
       "quelle": "spiel/eigene/bankerlampe_an.png",
+      "quelle_fein": "spiel/eigene/f15/bankerlampe_an.png",
+      "fein": 1.5,
       "breite": 14,
       "hoehe": 15,
       "kollision": true,
@@ -3516,6 +3524,8 @@
     },
     "ccBankerlampeAus": {
       "quelle": "spiel/eigene/bankerlampe_aus.png",
+      "quelle_fein": "spiel/eigene/f15/bankerlampe_aus.png",
+      "fein": 1.5,
       "breite": 14,
       "hoehe": 15,
       "kollision": true,
@@ -3530,6 +3540,8 @@
     },
     "ccBankerlampeSteh": {
       "quelle": "spiel/eigene/bankerlampe_steh.png",
+      "quelle_fein": "spiel/eigene/f15/bankerlampe_steh.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -3542,6 +3554,8 @@
     },
     "ccDrehbank": {
       "quelle": "spiel/eigene/drehbank_gemini.png",
+      "quelle_fein": "spiel/eigene/f15/drehbank_gemini.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,
@@ -3641,6 +3655,8 @@
     },
     "cc17PfuetzeKeller": {
       "quelle": "spiel/eigene/pfuetze_3.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_3.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3678,6 +3694,8 @@
     },
     "cc27SchuppenRot": {
       "quelle": "spiel/eigene/schuppen_rot_dach.png",
+      "quelle_fein": "spiel/eigene/f15/schuppen_rot_dach.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 72,
       "kollision": true,
@@ -3715,6 +3733,8 @@
     },
     "cc27SchuppenBraun": {
       "quelle": "spiel/eigene/schuppen_braun_dach.png",
+      "quelle_fein": "spiel/eigene/f15/schuppen_braun_dach.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 72,
       "kollision": true,
@@ -3751,6 +3771,8 @@
     },
     "cc27SchlafsackGruen": {
       "quelle": "spiel/eigene/schlafsack_gruen.png",
+      "quelle_fein": "spiel/eigene/f15/schlafsack_gruen.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": false,
@@ -3762,6 +3784,8 @@
     },
     "cc27SchlafsackGrau": {
       "quelle": "spiel/eigene/schlafsack_grau.png",
+      "quelle_fein": "spiel/eigene/f15/schlafsack_grau.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": false,
@@ -3773,6 +3797,8 @@
     },
     "cc27Rucksack": {
       "quelle": "spiel/eigene/rucksack_rot.png",
+      "quelle_fein": "spiel/eigene/f15/rucksack_rot.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -3786,6 +3812,8 @@
     },
     "cc27Taschenlampe": {
       "quelle": "spiel/eigene/taschenlampe.png",
+      "quelle_fein": "spiel/eigene/f15/taschenlampe.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -3799,6 +3827,8 @@
     },
     "cc27SpaeneGross": {
       "quelle": "spiel/eigene/spaene_gross.png",
+      "quelle_fein": "spiel/eigene/f15/spaene_gross.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -3812,6 +3842,8 @@
     },
     "cc27SpaeneMittel": {
       "quelle": "spiel/eigene/spaene_mittel.png",
+      "quelle_fein": "spiel/eigene/f15/spaene_mittel.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -3825,6 +3857,8 @@
     },
     "cc27SpaeneKlein": {
       "quelle": "spiel/eigene/spaene_klein.png",
+      "quelle_fein": "spiel/eigene/f15/spaene_klein.png",
+      "fein": 1.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -3838,6 +3872,8 @@
     },
     "cc27RegalFiguren": {
       "quelle": "spiel/eigene/regal_figuren.png",
+      "quelle_fein": "spiel/eigene/f15/regal_figuren.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

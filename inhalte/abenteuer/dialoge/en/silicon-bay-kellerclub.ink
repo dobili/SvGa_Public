@@ -28,6 +28,7 @@ VAR kellerclubBegonnen = false
 VAR kellerclubFertig = false
 VAR siliconBayKellerFallenBestanden = false
 VAR ausgangSiliconBayKellerNova = ""
+VAR kellerFallenFehlerfrei = false
 
 // ---------------------------------------------------------------- Tür am Hafen
 
@@ -138,7 +139,8 @@ At the next table someone giggles. Theo is already setting up the position again
 
 === fallen_geschafft ===
 Theo stares at his chart. #sprecher:erzaehler
-Didn't fall in. I'll have to measure that again. #sprecher:theo #stimmung:ueberrascht
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+{kellerFallenFehlerfrei:Didn't fall in.|Hardly fell in.} I'll have to measure that again. #sprecher:theo #stimmung:ueberrascht
 At the other tables the kids knock their knuckles on the tabletops. Down here, that's applause. #sprecher:erzaehler
 Now you get to stay. Nova's waiting, front right. #sprecher:theo #stimmung:laechelt
 -> END

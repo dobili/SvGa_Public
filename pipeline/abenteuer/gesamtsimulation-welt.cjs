@@ -16,12 +16,30 @@ const DATEN = path.join(HAUPT, "inhalte", "abenteuer");
 const lade = (name) =>
   JSON.parse(fs.readFileSync(path.join(DATEN, name), "utf8"));
 
+/**
+ * Kennungen aller Begegnungen, die irgendwo in den Quests als Wert stehen.
+ * Beispiel: ironwood.turnier nennt „ironwood.clubkampf“ → enthalten; „ironwood.gus“ steht in keiner Quest.
+ */
+function questBegegnungen(quests) {
+  const namen = new Set();
+  const sammle = (o) => {
+    if (typeof o === "string") namen.add(o);
+    else if (Array.isArray(o)) o.forEach(sammle);
+    else if (o && typeof o === "object") Object.values(o).forEach(sammle);
+  };
+  sammle(quests);
+  return namen;
+}
+
 /** Alle Spieldaten: Orte, Quests, Läden, Begegnungen, Ink (mit Besuchszählung), Objekte der Karten. */
 function ladeWelt() {
   const orte = lade("orte.json").orte;
   const welt = {
     orte,
     quests: lade("quests.json").quests,
+    // Begegnungen, die eine Quest nennt (Schritt, Umweg, Start): ohne Grenze für Wiederholpartien
+    // (gesamtsimulation-ergebnis.cjs, wiederholungBegrenzt).
+    questBegegnungen: questBegegnungen(lade("quests.json").quests),
     laeden: lade("laeden.json").laeden,
     begegnungen: new Set(
       lade("begegnungen.json").begegnungen.map((b) => b.kennung),

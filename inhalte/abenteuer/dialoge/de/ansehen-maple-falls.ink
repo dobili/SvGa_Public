@@ -149,7 +149,7 @@ VAR abschiedGesehen = false
 // ihr auf dem Dachboden (Entscheidung des Hauptchats 13.11.2026).
 {angesehenKisteWhitlock:
     {ersteLektionBesprochen:
-        Dieselbe steile Schrift wie auf dem Fingerzeig. Du drehst die Karte in der Tasche um und vergleichst. #sprecher:erzaehler
+        Dieselbe steile Schrift wie auf der Rückseite des Fingerzeigs, Buchstabe für Buchstabe. #sprecher:erzaehler
     - else:
         Die Kiste steht bei den anderen. „Bettwäsche“, „Briefe 1970–1989“, „Weihnachten“. #sprecher:erzaehler
         Alles in derselben steilen Schrift. #sprecher:erzaehler

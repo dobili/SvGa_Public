@@ -65,8 +65,11 @@ VAR weihnachtenGesehen = false
 VAR einladungVerabredet = false
 VAR gusAbendGesehen = false
 // Probedurchlauf 11.12.2026: Gus sagte beim nächsten Ansprechen wieder „Pause vorbei, Partie verloren“,
-// ohne neue Partie. Der Satz zum Ergebnis kommt nur einmal je Partie (zurückgesetzt bei beginnePartie).
-VAR gusErgebnisGesehen = false
+// ohne neue Partie. Der Satz zum Ergebnis kommt nur einmal je Partie: gusErgebnisZuPartie merkt sich
+// die Zahl der Partien (partienIronwoodGus setzt die App nach jeder zu Ende gespielten Partie). Kein
+// Schalter, den die Wahl zurücksetzt: Der Zustand bleibt gleich, wenn keine Partie folgt (Simulation).
+VAR partienIronwoodGus = 0
+VAR gusErgebnisZuPartie = -1
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
 
@@ -232,7 +235,6 @@ Fertig? #sprecher:gus #stimmung:laechelt
     {not abschiedGesehen:
         Er spielt wie ein Fahrplan mit Verspätung: zuverlässig, aber nicht immer pünktlich. #sprecher:ambrose #stimmung:lacht
     }
-    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [„Nach Ihrem Sandwich.“]
@@ -240,26 +242,24 @@ Fertig? #sprecher:gus #stimmung:laechelt
     -> END
 
 === gus_nach_sieg ===
-{not gusErgebnisGesehen:
+{gusErgebnisZuPartie != partienIronwoodGus:
     Pause vorbei, Partie verloren. Guter Tag für dich. #sprecher:gus #stimmung:laechelt
 }
-~ gusErgebnisGesehen = true
+~ gusErgebnisZuPartie = partienIronwoodGus
 Noch eine? Ich nehm mir fünf Minuten von morgen. #sprecher:gus #stimmung:laechelt
 + [„Noch eine, jetzt.“]
-    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [„Guten Appetit.“]
     -> END
 
 === gus_nach_niederlage ===
-{not gusErgebnisGesehen:
+{gusErgebnisZuPartie != partienIronwoodGus:
     Pause vorbei, Partie gewonnen. Für mich. #sprecher:gus #stimmung:laechelt
 }
-~ gusErgebnisGesehen = true
+~ gusErgebnisZuPartie = partienIronwoodGus
 Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 + [„Revanche.“]
-    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [„Morgen.“]
@@ -269,12 +269,11 @@ Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 // vorteil. Vorher ging es in gus_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === gus_nach_remis ===
-{not gusErgebnisGesehen:
+{gusErgebnisZuPartie != partienIronwoodGus:
     Remis. Für einen Sieg hat die Pause keinem von uns gereicht. #sprecher:gus #stimmung:laechelt
 }
-~ gusErgebnisGesehen = true
+~ gusErgebnisZuPartie = partienIronwoodGus
 + [„Revanche.“]
-    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [„Morgen.“]

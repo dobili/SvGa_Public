@@ -1782,6 +1782,34 @@
       "dichte": "stadt",
       "wenn": "ankunftGesehen",
       "bilder": ["pkw_blue", "pkw_red", "pkw_green"]
+    },
+    {
+      "name": "schulbusRein",
+      "art": "bus",
+      "route": [
+        [63, 25],
+        [6, 25],
+        [3, 28]
+      ],
+      "enden": ["rand", "station"],
+      "dichte": "stadt",
+      "bilder": ["bus_2"],
+      "takt": [240, 480],
+      "wenn": "ankunftGesehen"
+    },
+    {
+      "name": "schulbusRaus",
+      "art": "bus",
+      "route": [
+        [4, 28],
+        [5, 27],
+        [63, 27]
+      ],
+      "enden": ["station", "rand"],
+      "dichte": "stadt",
+      "bilder": ["bus_2"],
+      "takt": [240, 480],
+      "wenn": "ankunftGesehen"
     }
   ]
 }

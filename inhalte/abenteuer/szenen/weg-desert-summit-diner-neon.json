@@ -664,6 +664,19 @@
         "pkw_orange",
         "pkw_red"
       ]
+    },
+    {
+      "name": "highwayBusse",
+      "art": "bus",
+      "route": [
+        [0, 17],
+        [149, 17]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "gegen": 2,
+      "bilder": ["fernbus", "fernbus", "bus_1"],
+      "takt": [40, 90]
     }
   ]
 }

@@ -361,8 +361,6 @@
     },
     "hb7Felsbogen": {
       "quelle": "spiel/eigene/felsbogen_rot.png",
-      "quelle_fein": "spiel/eigene/f15/felsbogen_rot.png",
-      "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
       "kollision": true,
@@ -518,6 +516,8 @@
     },
     "hb7TurnhalleBogendach": {
       "quelle": "spiel/eigene/turnhalle_hochebene.png",
+      "quelle_fein": "spiel/eigene/f15/turnhalle_hochebene.png",
+      "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
       "kollision": true,

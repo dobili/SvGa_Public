@@ -99,8 +99,6 @@
     },
     "dd6Felsbogen": {
       "quelle": "spiel/eigene/felsbogen_rot.png",
-      "quelle_fein": "spiel/eigene/f15/felsbogen_rot.png",
-      "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
       "art": "fels",

@@ -4231,6 +4231,8 @@
     },
     "sb18FaehreGemini": {
       "quelle": "spiel/eigene/faehre_gemini.png",
+      "quelle_fein": "spiel/eigene/f15/faehre_gemini.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 224,
       "hoehe": 144,

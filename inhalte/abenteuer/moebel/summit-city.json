@@ -1208,6 +1208,8 @@
     },
     "sc16Gelaender": {
       "quelle": "spiel/eigene/bergstation_gelaender.png",
+      "quelle_fein": "spiel/eigene/f15/bergstation_gelaender.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,

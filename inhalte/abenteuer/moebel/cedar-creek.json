@@ -3827,6 +3827,8 @@
     },
     "cc27SpaeneGross": {
       "quelle": "spiel/eigene/spaene_gross.png",
+      "quelle_fein": "spiel/eigene/f15/spaene_gross.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -3924,8 +3926,6 @@
     },
     "cc01WohnhausGiebel": {
       "quelle": "spiel/eigene/wohnhaus_giebel_gruen.png",
-      "quelle_fein": "spiel/eigene/f15/wohnhaus_giebel_gruen.png",
-      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,

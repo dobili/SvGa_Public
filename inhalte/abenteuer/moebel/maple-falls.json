@@ -7004,6 +7004,8 @@
     },
     "mf12TreppenlochDachboden": {
       "quelle": "spiel/eigene/treppenloch_dachboden.png",
+      "quelle_fein": "spiel/eigene/f15/treppenloch_dachboden.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -7018,6 +7020,8 @@
     },
     "mf12TreppenlochZimmer": {
       "quelle": "spiel/eigene/treppenloch_zimmer.png",
+      "quelle_fein": "spiel/eigene/f15/treppenloch_zimmer.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -7229,6 +7233,8 @@
     },
     "mf20GartentorEisenZu": {
       "quelle": "spiel/eigene/gartentor_eisen_zu.png",
+      "quelle_fein": "spiel/eigene/f15/gartentor_eisen_zu.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,

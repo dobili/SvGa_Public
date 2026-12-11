@@ -478,7 +478,9 @@ Geh. Da wartet einer in Weiß auf dich, an der Stahlbrücke. #sprecher:gus #stim
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
 ~ einladungVerabredet = true
-An der alten Stahlbrücke über den Kanal, am Ortsrand. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
+// Akt-2-Lauf S4 (11.12.2026): Juno folgte als Begleiterin und stand zwischen Held und {rivale}. Sie bleibt
+// jetzt am Brückenkopf zurück (passt zu „Juno hat ein paar Schritte weiter gewartet“), {rivale} steht direkt daneben.
+An der alten Stahlbrücke über den Kanal, am Ortsrand. Juno bleibt am Brückenkopf zurück. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>6,29;juno>10,28
 {rv_Er} weiß nicht, wohin mit den Händen. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 Du hast vier. #sprecher:victor #stimmung:nachdenklich

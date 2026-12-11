@@ -451,7 +451,7 @@ Go. Someone in white is waiting for you at the steel bridge. #sprecher:gus #stim
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
 ~ einladungVerabredet = true
-At the old steel bridge over the canal, at the edge of town. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
+At the old steel bridge over the canal, at the edge of town. Juno stays back at the end of the bridge. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>6,29;juno>10,28
 {rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 You've got four. #sprecher:victor #stimmung:nachdenklich

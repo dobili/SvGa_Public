@@ -252,13 +252,30 @@ Die Gulf Star legt am Deich an. Die Rampe schlägt auf den Beton. #sprecher:erza
 - else:
     Hinter dem Heck liegt Silicon Bay, die Glastürme schon klein im Dunst. #sprecher:erzaehler
 }
-+ [Mit der Fähre zurück nach Silicon Bay]
-    -> zurueck_fahrt
-+ [An Bord bleiben]
+Zurück fährt die Gulf Star erst, wenn die Container mit der Hochwasserhilfe in Port Delacroix an Land sind. Das steht am Fahrplan an der Kajüte. #sprecher:erzaehler
++ [An Bord bleiben und mit zurückfahren]
+    -> rueckfahrt
++ [Weiter an Deck]
     -> END
 
+// Wunsch des Autors (11.12.2026): Ein Kapitän dreht nicht um, nur weil jemand an Bord zurück will.
+// Die Gulf Star bringt erst die Hochwasserhilfe (Container auf dem Achterdeck) nach Port Delacroix;
+// wer an Bord bleibt, fährt mit der nächsten Fahrt zurück (Zeitsprung, dann reise).
 === zurueck_fahrt ===
-Die Gulf Star dreht bei, bis die Glastürme von Silicon Bay wieder auftauchen. #sprecher:erzaehler
+Umdrehen? Ich habe Hochwasserhilfe an Bord. Die Container auf dem Achterdeck warten in Port Delacroix auf jeden Sandsack. #sprecher:kapitaen #stimmung:nachdenklich
+Erst legen wir am Deich an. Wer an Bord bleibt, fährt mit mir zurück, sobald entladen ist. #sprecher:kapitaen #stimmung:laechelt
++ [An Bord bleiben und mit zurückfahren]
+    -> rueckfahrt
++ [„Dann bis Port Delacroix.“]
+    -> END
+
+=== rueckfahrt ===
+{not bugGesehen: -> bug_fahrt ->}
+{
+- kuesteInSicht:
+    Am Deich werden die Container entladen. Helfer in Gummistiefeln tragen Sandsäcke den Damm hinauf; du bleibst an Bord. #sprecher:erzaehler #uhr:abend
+}
+In der Nacht legt die Gulf Star wieder ab. Zwei Tage später tauchen die Glastürme von Silicon Bay aus dem Dunst auf. #sprecher:erzaehler #uhr:morgen+2
 ~ reise("siliconBay.hafen", "faehre")
 -> END
 

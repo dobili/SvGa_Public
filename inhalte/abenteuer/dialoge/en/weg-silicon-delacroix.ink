@@ -252,13 +252,30 @@ The Gulf Star docks at the dike. The ramp slams down on the concrete. #sprecher:
 - else:
     Behind the stern lies Silicon Bay, its glass towers already small in the haze. #sprecher:erzaehler
 }
-+ [Take the ferry back to Silicon Bay]
-    -> zurueck_fahrt
-+ [Stay on board]
+The Gulf Star only sails back once the flood relief containers are ashore in Port Delacroix. It says so on the timetable by the cabin. #sprecher:erzaehler
++ [Stay aboard and ride back]
+    -> rueckfahrt
++ [Back on deck]
     -> END
 
+// Wunsch des Autors (11.12.2026): Ein Kapitän dreht nicht um, nur weil jemand an Bord zurück will.
+// Die Gulf Star bringt erst die Hochwasserhilfe (Container auf dem Achterdeck) nach Port Delacroix;
+// wer an Bord bleibt, fährt mit der nächsten Fahrt zurück (Zeitsprung, dann reise).
 === zurueck_fahrt ===
-The Gulf Star comes about until the glass towers of Silicon Bay appear again. #sprecher:erzaehler
+Turn around? I've got flood relief on board. The containers on the aft deck are waiting in Port Delacroix for every sandbag. #sprecher:kapitaen #stimmung:nachdenklich
+First we dock at the levee. Whoever stays aboard rides back with me as soon as we've unloaded. #sprecher:kapitaen #stimmung:laechelt
++ [Stay aboard and ride back]
+    -> rueckfahrt
++ [“Port Delacroix it is, then.”]
+    -> END
+
+=== rueckfahrt ===
+{not bugGesehen: -> bug_fahrt ->}
+{
+- kuesteInSicht:
+    At the levee the containers are unloaded. Helpers in rubber boots carry sandbags up the embankment; you stay on board. #sprecher:erzaehler #uhr:abend
+}
+At night the Gulf Star casts off again. Two days later the glass towers of Silicon Bay rise out of the haze. #sprecher:erzaehler #uhr:morgen+2
 ~ reise("siliconBay.hafen", "faehre")
 -> END
 

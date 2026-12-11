@@ -234,7 +234,8 @@ Die Rinder machen widerwillig Platz. #sprecher:erzaehler
 // Szenenbild (Wunsch des Autors, 30.11.2026): Jede Fahrt bekommt einen Satz zu ihrem Ziel und das
 // Bild des Fernbusses im Sommer (Akt 4), statt dass die Karte ohne Übergang wechselt.
 An der Haltestelle hängt ein Fahrplan mit allen Städten. Der Fernbus wartet mit laufendem Motor. #sprecher:erzaehler
-Die Fahrerin lehnt sich aus dem Fenster: „Wohin? Ich fahre überallhin, wo es eine Straße gibt.“ #sprecher:erzaehler
+// Wunsch des Autors (11.12.2026): Kein Fahrzeug fährt auf Zuruf; der Fernbus fährt seine Runde nach Fahrplan.
+Die Fahrerin lehnt sich aus dem Fenster: „Ich fahre die große Runde, einmal durch alle Städte auf dem Fahrplan. Steig aus, wo du willst.“ #sprecher:erzaehler
 + [Maple Falls]
     Der Fernbus fährt los. Stunden später rauscht hinter den Ahornbäumen der Wasserfall von Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("mapleFalls.park", "bushaltestelle")

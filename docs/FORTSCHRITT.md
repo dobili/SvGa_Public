@@ -1,3 +1,11 @@
+Stand: 11.12.2026 nachmittags (Haupt-Chat): **0.3.194** auf beta. Canyon: Gleis im Felsbogen auf
+einer Höhe, Bohlendeck unter der Brücke, Felsbogen mit Kollision, Prüfung gleishoehe (S1);
+Limonadenglas im Pavillon erreichbar; Märchenpartie nach dem Neuladen läuft weiter (S4, vorher
+Absturz „Märchenregeln nicht geladen“); Ankunft in Port Delacroix nach der Tageszeit der Abfahrt (S2);
+Kaffeekiosk, Lattentor offen, Waschanlage zurück auf 1× (Wahl des Autors, S3); Antwortzug gleitet in
+allen Trainern (App-Chat). Alle Prüfungen grün (pytest 2965, App 5398). Nächster Schritt:
+durchgehende Wüstenstrecke Canyonpfad–Felsbogen–Desert Springs (S1), Lauf Desert Springs (S4).
+
 Stand: 11.12.2026 mittags (Haupt-Chat): **0.3.193** auf beta. Finale Capital Arena: Die Ansage
 „Tisch eins“ schickt Held und Turnierleiterin schon los, gehdauer prüft den Rückweg nach Partien (S2).
 Spieler-Durchlauf spielt nach dem Abspann weiter und wartet die Tagebuchseite ab (S4). Alle Prüfungen

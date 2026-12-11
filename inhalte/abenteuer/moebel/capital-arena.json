@@ -5985,8 +5985,6 @@
     },
     "ca12Scheinwerfer": {
       "quelle": "spiel/eigene/scheinwerfer.png",
-      "quelle_fein": "spiel/eigene/f15/scheinwerfer.png",
-      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

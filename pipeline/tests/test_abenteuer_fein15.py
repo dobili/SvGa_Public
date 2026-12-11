@@ -11,6 +11,11 @@ Handzeichnungen in der Gemini-Liste (Wert „von Hand gezeichnet“) zählen nic
 
 Mit SVGA_PRIVAT prüft der zweite Test die Bildmaße: Die feine Fassung misst 1,5 × die Spielmaße,
 bei ungeraden Maßen 1,5 × (Maß + 1), damit die Kanten Vielfache von 3 bleiben (Hinweis S4).
+
+Farbe (Befund des Autors 11.12.2026: „Häufig sind die Farben bei der 1,5-Fassung viel blasser, weniger
+knallig, passt nicht zu unserem Stil“): Mit SVGA_PRIVAT weichen mittlere HSV-Sättigung und -Helligkeit
+der deckenden Pixel jeder feinen Fassung höchstens FARBE_TOLERANZ von der Spielfassung ab
+(privat werkzeuge/fein15_farben.py gleicht an). Ausreißer höchstens FARBE_OBERGRENZE, sinkt nur.
 """
 
 from __future__ import annotations
@@ -26,8 +31,11 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 WURZEL = Path(__file__).resolve().parents[2]
 GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bilder.json"
 FEIN = 1.5
-# Stand 10.12.2026 nachts (Rohbild, Grenzfälle, Schilder, Flut-Kreolhäuser, Natur); sinkt nur.
-OBERGRENZE = 162
+# Stand 11.12.2026 (Rohbild, Grenzfälle, Schilder, Flut-Kreolhäuser, Natur); sinkt nur. Ausnahme 11.12.:
+# Scheinwerfer und Serverschrank zurück auf 1×, weil sie auch angeglichen blasser blieben (162 → 164).
+OBERGRENZE = 164
+FARBE_TOLERANZ = 0.03
+FARBE_OBERGRENZE = 0
 
 
 def gemini_bilder() -> set[str]:
@@ -70,3 +78,28 @@ def test_masse_der_feinen_fassung():
             if (bild.width, bild.height) not in soll:
                 falsch.append(f"{name}: {bild.width}×{bild.height} statt 1,5 × {e['breite']}×{e['hoehe']}")
     assert not falsch, "\n".join(falsch)
+
+
+def _sat_hell(bild) -> tuple[float, float]:
+    """Mittlere HSV-Sättigung und -Helligkeit der deckenden Pixel (0 bis 1)."""
+    import numpy as np
+
+    feld = np.array(bild.convert("RGBA"))
+    hsv = np.array(bild.convert("RGB").convert("HSV")).astype(float) / 255
+    deckt = feld[..., 3] > 0
+    return float(hsv[..., 1][deckt].mean()), float(hsv[..., 2][deckt].mean())
+
+
+@pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")
+def test_farben_wie_spielfassung():
+    from PIL import Image
+
+    privat = Path(os.environ["SVGA_PRIVAT"])
+    paare = {(e["quelle"], e["quelle_fein"]) for e in lade_moebel().values() if e.get("fein") == FEIN}
+    abweichend = []
+    for quelle, fein in sorted(paare):
+        with Image.open(privat / quelle) as heute, Image.open(privat / fein) as neu:
+            (s1, v1), (s2, v2) = _sat_hell(heute), _sat_hell(neu)
+        if abs(s2 - s1) > FARBE_TOLERANZ or abs(v2 - v1) > FARBE_TOLERANZ:
+            abweichend.append(f"{fein}: Sättigung {s2 - s1:+.3f}, Helligkeit {v2 - v1:+.3f}")
+    assert len(abweichend) <= FARBE_OBERGRENZE, "\n".join(abweichend)

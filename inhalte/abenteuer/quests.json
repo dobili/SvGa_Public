@@ -2071,7 +2071,16 @@
           "ziel": {
             "karte": "wegDelacroixDesert.felsbogen",
             "objekt": "aussichtspunkt"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht brueckeHollowayGesehen",
+              "ziel": {
+                "karte": "wegDelacroixDesert.canyonpfad",
+                "objekt": "holloway"
+              }
+            }
+          ]
         },
         {
           "text": "quest.versoehnung.schritt3",

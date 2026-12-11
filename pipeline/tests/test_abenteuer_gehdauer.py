@@ -54,3 +54,31 @@ def test_weglaenge_um_die_sperre():
     assert weglaenge(karte, frozenset({(0, 0)}), frozenset({(4, 0)})) == 12
     zu = Karte("probe", "probe", groesse=(5, 1), gesperrt={(2, 0)})
     assert weglaenge(zu, frozenset({(0, 0)}), frozenset({(4, 0)})) == 4
+
+
+def test_danach_dialoge_kennt_partien_runden_und_simultan():
+    """Die App öffnet nach Runde 2 im Finale capital-arena-halle.runde2_danach, nach dem Simultan in
+    der Turnhalle den Dialog des letzten Bretts."""
+    danach = gehdauer.danach_dialoge()
+    assert danach["capitalArena.runde2"] == "capital-arena-halle.runde2_danach"
+    assert danach["portDelacroix.simultan"] == danach["portDelacroix.simultan3"]
+
+
+def test_rueckweg_nach_partie_zaehlt(monkeypatch):
+    """Befund aus S4s Lauf (11.12.2026): Ohne den Weg nebenbei bei der Ansage ginge der Held nach
+    Runde 4 von seinem Tisch (17,16) erst in runde3_vorher zu Tisch eins, 16 Felder. Diesen Weg
+    sieht nur der Rückweg nach der Partie, nicht der Einstieg bei der Turnierleiterin."""
+    from pipeline.abenteuer.inkfluss import lies
+
+    echt = gehdauer._fluss
+
+    def wie_vorher(daten, datei):
+        if datei != "capital-arena-halle":
+            return echt(daten, datei)
+        text = (INK / f"{datei}.ink").read_text(encoding="utf-8")
+        return lies(text.replace(" #gehe:held>7,10>nebenbei;turnierleiterin>8,11>nebenbei", ""))
+
+    monkeypatch.setattr(gehdauer, "_fluss", wie_vorher)
+    wege = [f for f in alle_wege() if f.knoten == "runde3_vorher" and f.wer == "held"]
+    assert wege and max(f.ms for f in wege) >= gehdauer.UEBERSICHT_MS
+    assert any("nach capitalArena.runde" in f.einstieg for f in wege)

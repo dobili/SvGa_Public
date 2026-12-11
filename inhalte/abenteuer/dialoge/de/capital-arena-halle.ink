@@ -188,7 +188,9 @@ VAR nadelSummitCity = 0
     Du setzt dich ihm gegenüber. #sprecher:erzaehler #stelle:held>10,13>sitzt:links
     -> runde2_spielen
 - not gespielt(ausgangCapitalArenaRunde3) or (alleGespielt() and ausgangCapitalArenaRunde3 != "sieg"):
-    Tisch eins. Sinclair gegen … #sprecher:turnierleiterin #stimmung:ernst #musik:aus
+    // Wunsch des Hauptchats (11.12.2026, Lauf S4 zum Spielende): Nach Runde 2 oder 4 sitzt der Held noch an seinem
+    // Tisch; der Weg zu Tisch eins beginnt schon bei der Ansage, sonst sperrte „Weiter“ in runde3_vorher 8 s.
+    Tisch eins. Sinclair gegen … #sprecher:turnierleiterin #stimmung:ernst #musik:aus #gehe:held>7,10>nebenbei;turnierleiterin>8,11>nebenbei
     -> runde3_vorher
 - else:
     Runde vier gegen Tobias Wren, Tisch sechs, mit fester Uhr: fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral

@@ -58,7 +58,9 @@ const MS_JE_S = 1000;
 /**
  * Züge stehen mit den Rädern auf den Schienen: Die Route liegt auf der unteren Gleisreihe, die
  * Unterkante des Wagens gehört etwa auf y 21 des 32 hohen Gleisbilds (S3), also 11 px über die
- * Unterkante der Routenreihe (Foto 11.12.2026, Desert Springs).
+ * Unterkante der Routenreihe (Foto 11.12.2026, Desert Springs). Senkrechte Gleise (32 × 16 auf
+ * zwei Spalten) tragen die Route auf der linken Spalte; der Zug fährt eine halbe Kachel rechts
+ * davon, mitten auf dem Gleis (mit S1 abgestimmt).
  */
 const GLEISHOEHE_PX = 11;
 
@@ -256,6 +258,7 @@ export class Verkehrsschicht {
   private zeigeBoegen(f: Fahrzeug, d: Darstellung): void {
     const k = this.kachel;
     let vorn = f.strecke + f.laenge / 2;
+    const zug = f.route.art === "zug";
     teileVon(f.bild).forEach((teil, i) => {
       const b = this.boegen[teil];
       const bild = d.bilder[i];
@@ -265,9 +268,10 @@ export class Verkehrsschicht {
       const l = lageBei(f.route, strecke);
       vorn -= lang + KUPPLUNG_PX / k;
       const unten = b.angabe.unten[himmelVon(l.richtung)] ?? b.angabe.zelle;
-      const fuss = (l.y + 1) * k - (f.route.art === "zug" ? GLEISHOEHE_PX : 0);
+      const fuss = (l.y + 1) * k - (zug ? GLEISHOEHE_PX : 0);
       bild.setFrame(bildnummer(b.angabe, l.richtung, this.uhr));
-      bild.setPosition((l.x + 0.5) * k, fuss - (unten - b.angabe.mitte[1])).setDepth(fuss);
+      const x = (l.x + 0.5) * k + (zug && senkrecht(l) ? k / 2 : 0);
+      bild.setPosition(x, fuss - (unten - b.angabe.mitte[1])).setDepth(fuss);
       bild.setAlpha(randblende(f.route, strecke));
     });
   }

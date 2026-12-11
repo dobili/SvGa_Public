@@ -3,9 +3,9 @@
 Warum eine eigene Datei: Die Tabelle ist lang, die Prüfung (kopfanteil.py) bleibt kurz (Regel 4).
 Messung (Regel 7a, Claude am vergrößerten Standbild south, 32 × 32, Bögen mit Zeilenlineal): Scheitel ohne
 Hut, Mütze und Dutt, Sohle ohne Bodenschatten. Kinn: Norm des Autors (11.12.2026, Kopfneubau) ist der Kopf
-ohne Kopfbedeckung und ohne Bart; bei Bärtigen zählt das Kinn unter dem Bart (aus der Mundlinie geschätzt), der
-Wert mit Bart steht nur zum Vergleich daneben (Günter neu: ohne Bart 0,48, mit Bart 0,66). Die Einträge unten
-stammen vom 10.12.2026 und maßen das Kinn mit Bart; dazu die Altersgruppe wie in
+ohne Kopfbedeckung und ohne Bart; bei Bärtigen zählt das Kinn unter dem Bart (aus der Mundlinie geschätzt),
+der Wert mit Bart steht nur zum Vergleich daneben (Günter neu: ohne Bart 0,48, mit Bart 0,66). Die Einträge
+unten stammen vom 10.12.2026 und maßen das Kinn mit Bart; dazu die Altersgruppe wie in
 pixellabhoehen.py (kind, jugend, erwachsen, alt). Neue Figuren hier eintragen; ``figurstil.py`` schreibt
 für sie ein Lineal-Bild. Rolle im Gesamtbild: gelesen von kopfanteil.py.
 """

@@ -209,9 +209,12 @@ export class Planer {
     // „stur“ (nurHauptquest): nur die Anfänge, die jetzt dran sind, keine Nebenquests.
     const anfaenge = art === "haupt" ? [] : this.naechsteHauptquests(stand);
     const angaben: { a: Zielangabe; grund: string }[] = anfaenge.filter((h) => !h.spaeter);
-    const ohne = art !== "haupt" && !laufend.some(({ d }) => d?.haupt === true);
+    // Lücke zwischen Hauptquests: „Was jetzt?“ vorn wie im Tagebuch (zielsuche.ts zielangaben),
+    // auch für „haupt“ und neben Nebenquests: Kam es erst nach dem Umsehen, nahm der Spieler in
+    // Desert Springs den Zug statt den Highway zu Zoe (Akt-4-Lauf, 10.12.2026).
+    const ohne = !laufend.some(({ d }) => d?.haupt === true);
     const luecke = ohne ? lueckenziel(stand.dialogvariablen, stand.quests) : null;
-    if (luecke) angaben.unshift({ a: luecke.angabe, grund: "Was jetzt?" }); // wie im Spiel (Abe)
+    if (luecke) angaben.unshift({ a: luecke.angabe, grund: "Was jetzt?" });
     for (const { q, d } of art === "stur" ? [] : laufend) {
       const schritt = d?.schritte[q.schritt] as Schritt | undefined;
       const a =
@@ -221,10 +224,6 @@ export class Planer {
       if (a) angaben.push({ a, grund: art === "haupt" ? "Zielhinweis" : "Zielhinweis Nebenquest" });
     }
     if (art === "rest") angaben.push(...anfaenge.filter((h) => h.spaeter));
-    if (art === "haupt" && laufend.length === 0) {
-      // Lücke zwischen zwei Quests: das Ziel aus „Was jetzt?“ (wie im Spiel).
-      angaben.push(...zielangaben(stand, daten).map((a) => ({ a, grund: "Zielhinweis" })));
-    }
     return angaben.flatMap(({ a, grund }) => {
       const karte = zielkarte(a, this.bilder);
       if (!karte) return [];

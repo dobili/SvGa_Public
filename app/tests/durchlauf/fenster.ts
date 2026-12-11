@@ -149,7 +149,7 @@ export async function bedieneDialog(lauf: Lauf, lage: Lage, g: Fenstergedaechtni
     return;
   }
   if (d.wahlen.length > 0) {
-    const eilig = lauf.eilig.antwort(d.text, d.wahlen);
+    const eilig = lauf.eilig.antwort(d.text, d.wahlen, d.sprecher);
     if (eilig !== null) merkeWahl(g, d.text, d.wahlen[eilig] ?? "");
     const i = eilig ?? waehleAntwort(g, d.text, d.wahlen);
     lauf.messung.jetzt.wahlen += 1;

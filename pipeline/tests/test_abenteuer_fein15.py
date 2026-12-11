@@ -37,6 +37,7 @@ FEIN = 1.5
 # Scheinwerfer und Serverschrank sind 1×, weil sie auch angeglichen blasser blieben.
 OBERGRENZE = 81
 # Wahl des Autors 11.12.2026 (Mappe 2): diese Teile bleiben 1× (Bildname ohne Endung).
+# Kaffeekiosk, Lattentor offen und Waschanlage: Gemini-Neuzeichnung auf der Prüfseite „heute lassen“.
 WAHL_ALT = {
     "acker_11x18",
     "acker_gemini",
@@ -47,14 +48,17 @@ WAHL_ALT = {
     "fassade_schmiede",
     "felsbogen_rot",
     "gluecksrad_bude",
+    "kaffeekiosk_holz",
     "kantine_breit",
     "kasse_apfelstand",
+    "lattentor_offen",
     "luke_zu",
     "motel_lodge",
     "pd18MusikhausRuine",
     "rampe_bergstrasse",
     "schleusentor_offen_breit",
     "schleusentor_zu_breit",
+    "tankstelle_waschanlage_tuer",
     "wohnhaus_giebel_gruen",
 }
 WAHL_GRUND = "Wahl des Autors 11.12."
@@ -65,7 +69,6 @@ DECKUNG_OBERGRENZE = 0
 # Bewusst anderes Motiv; Kollision passt trotzdem (ohne Kollision oder Fuß deckungsgleich), 11.12.2026
 DECKUNG_AUSNAHMEN = {
     "spiel/eigene/f15/gartentor_eisen_zu.png": "Freigabe des Autors (anderes Tor), Kollision nur am Fuß",
-    "spiel/eigene/f15/lattentor_offen.png": "neu gezeichnet (Wahl Gemini), ohne Kollision",
     "spiel/eigene/f15/kreidezeichnung_platz.png": "neu gezeichnet (Wahl Gemini), Bodenbild ohne Kollision",
     "spiel/eigene/f15/instrumentenwand.png": "neu gezeichnet (Wahl Gemini), Wandbild ohne Kollision",
 }
@@ -79,13 +82,10 @@ MOTIV_FREIGABEN = {
     "spiel/eigene/f15/gartentor_eisen_zu.png": "Autor 11.12.2026, Mappe 2 (anderes Tor gewollt)",
     "spiel/eigene/f15/gipfelkarten.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
     "spiel/eigene/f15/instrumentenwand.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
-    "spiel/eigene/f15/kaffeekiosk_holz.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
     "spiel/eigene/f15/kreidezeichnung_platz.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
-    "spiel/eigene/f15/lattentor_offen.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
     "spiel/eigene/f15/oelfaesser.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
     "spiel/eigene/f15/saloon_fassade_abgesackt.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
     "spiel/eigene/f15/seefaehre_gemini.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
-    "spiel/eigene/f15/tankstelle_waschanlage_tuer.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
     "spiel/eigene/f15/turniertafel_gross.png": "Mappe 2, Wahl „gemini“ (11.12.2026)",
 }
 FARBE_TOLERANZ = 0.03

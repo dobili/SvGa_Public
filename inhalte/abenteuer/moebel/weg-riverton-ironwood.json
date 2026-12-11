@@ -1348,8 +1348,6 @@
     },
     "wr20LattentorOffen": {
       "quelle": "spiel/eigene/lattentor_offen.png",
-      "quelle_fein": "spiel/eigene/f15/lattentor_offen.png",
-      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

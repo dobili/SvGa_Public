@@ -6438,8 +6438,6 @@
     },
     "sa01Kaffeekiosk": {
       "quelle": "spiel/eigene/kaffeekiosk_holz.png",
-      "quelle_fein": "spiel/eigene/f15/kaffeekiosk_holz.png",
-      "fein": 1.5,
       "breite": 80,
       "hoehe": 96,
       "kollision": true,

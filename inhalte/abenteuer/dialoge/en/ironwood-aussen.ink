@@ -64,6 +64,7 @@ VAR joeAngerufen = false
 VAR weihnachtenGesehen = false
 VAR einladungVerabredet = false
 VAR gusAbendGesehen = false
+VAR gusErgebnisGesehen = false
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
 
@@ -228,6 +229,7 @@ Ready? #sprecher:gus #stimmung:laechelt
     {not abschiedGesehen:
         He plays like a timetable running late: reliable, but not always on time. #sprecher:ambrose #stimmung:lacht
     }
+    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [“After your sandwich.”]
@@ -235,18 +237,26 @@ Ready? #sprecher:gus #stimmung:laechelt
     -> END
 
 === gus_nach_sieg ===
-Break's over, game lost. Good day for you. #sprecher:gus #stimmung:laechelt
+{not gusErgebnisGesehen:
+    Break's over, game lost. Good day for you. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisGesehen = true
 Another one? I'll borrow five minutes from tomorrow. #sprecher:gus #stimmung:laechelt
 + [“Another one, now.”]
+    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [“Enjoy your lunch.”]
     -> END
 
 === gus_nach_niederlage ===
-Break's over, game won. By me. #sprecher:gus #stimmung:laechelt
+{not gusErgebnisGesehen:
+    Break's over, game won. By me. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisGesehen = true
 Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
 + [“Rematch.”]
+    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [“Tomorrow.”]
@@ -256,8 +266,12 @@ Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
 // vorteil. Vorher ging es in gus_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === gus_nach_remis ===
-A draw. The break wasn't long enough for either of us to win. #sprecher:gus #stimmung:laechelt
+{not gusErgebnisGesehen:
+    A draw. The break wasn't long enough for either of us to win. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisGesehen = true
 + [“Rematch.”]
+    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [“Tomorrow.”]

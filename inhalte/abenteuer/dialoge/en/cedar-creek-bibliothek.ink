@@ -26,7 +26,9 @@ VAR maeGetroffen = false
 VAR maeEingeladen = false
 VAR sternennachtGesehen = false
 VAR reiheDexBestanden = false
+VAR reiheDexFehlerfrei = false
 VAR reiheMaeBestanden = false
+VAR reiheMaeFehlerfrei = false
 VAR ausgangCedarCreekClubkampf = ""
 VAR nadelCedarCreek = 0
 VAR clubkampfCedarCreekBesprochen = 0
@@ -456,14 +458,14 @@ Forgive me. Count. #sprecher:ambrose #stimmung:bitter #klang:aha
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dex, sonst wie bisher.
 === dex_reihe_danach ===
 {not reiheDexBestanden: -> dex}
-Short circuits found. The robot can't do that yet. #sprecher:dex #stimmung:laechelt
+{reiheDexFehlerfrei:Found every short circuit. The robot can't do that yet.|Short circuits found. The robot can't do that yet.} #sprecher:dex #stimmung:laechelt
 Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stimmung:neutral
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Mae, dann weiter wie bisher (Einladung zum Steg).
 === mae_reihe_danach ===
 {not reiheMaeBestanden: -> mae}
-Now you know them by name! The smothered one is my favorite. #sprecher:mae #stimmung:froh
+{reiheMaeFehlerfrei:You recognized every pattern! Even the smothered one!|Now you know them by name! The smothered one is my favorite.} #sprecher:mae #stimmung:froh
 -> mae
 
 // Revanche um eine bessere Nadel, die keine bessere Nadel brachte (Spieler-Durchlauf mit schwachem

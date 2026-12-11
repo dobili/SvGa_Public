@@ -64,6 +64,9 @@ VAR joeAngerufen = false
 VAR weihnachtenGesehen = false
 VAR einladungVerabredet = false
 VAR gusAbendGesehen = false
+// Probedurchlauf 11.12.2026: Gus sagte beim nächsten Ansprechen wieder „Pause vorbei, Partie verloren“,
+// ohne neue Partie. Der Satz zum Ergebnis kommt nur einmal je Partie (zurückgesetzt bei beginnePartie).
+VAR gusErgebnisGesehen = false
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
 
@@ -229,6 +232,7 @@ Fertig? #sprecher:gus #stimmung:laechelt
     {not abschiedGesehen:
         Er spielt wie ein Fahrplan mit Verspätung: zuverlässig, aber nicht immer pünktlich. #sprecher:ambrose #stimmung:lacht
     }
+    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [„Nach Ihrem Sandwich.“]
@@ -236,18 +240,26 @@ Fertig? #sprecher:gus #stimmung:laechelt
     -> END
 
 === gus_nach_sieg ===
-Pause vorbei, Partie verloren. Guter Tag für dich. #sprecher:gus #stimmung:laechelt
+{not gusErgebnisGesehen:
+    Pause vorbei, Partie verloren. Guter Tag für dich. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisGesehen = true
 Noch eine? Ich nehm mir fünf Minuten von morgen. #sprecher:gus #stimmung:laechelt
 + [„Noch eine, jetzt.“]
+    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [„Guten Appetit.“]
     -> END
 
 === gus_nach_niederlage ===
-Pause vorbei, Partie gewonnen. Für mich. #sprecher:gus #stimmung:laechelt
+{not gusErgebnisGesehen:
+    Pause vorbei, Partie gewonnen. Für mich. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisGesehen = true
 Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 + [„Revanche.“]
+    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [„Morgen.“]
@@ -257,8 +269,12 @@ Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 // vorteil. Vorher ging es in gus_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === gus_nach_remis ===
-Remis. Für einen Sieg hat die Pause keinem von uns gereicht. #sprecher:gus #stimmung:laechelt
+{not gusErgebnisGesehen:
+    Remis. Für einen Sieg hat die Pause keinem von uns gereicht. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisGesehen = true
 + [„Revanche.“]
+    ~ gusErgebnisGesehen = false
     ~ beginnePartie("ironwood.gus")
     -> END
 + [„Morgen.“]

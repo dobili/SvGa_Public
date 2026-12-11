@@ -1903,7 +1903,7 @@
   ],
   "figuren": [
     { "name": "botElias", "feld": [50, 25] },
-    { "name": "mamaBus", "feld": [17, 28], "blick": "links" },
+    { "name": "mamaBus", "feld": [18, 28], "blick": "links" },
     {
       "name": "gus",
       "feld": [58, 55],
@@ -1915,7 +1915,7 @@
     },
     {
       "name": "victor",
-      "feld": [8, 32],
+      "feld": [8, 31],
       "standbild": "tablet"
     },
     {

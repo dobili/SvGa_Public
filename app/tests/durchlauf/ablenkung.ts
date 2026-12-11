@@ -94,8 +94,13 @@ export async function abgelenkt(
   const von = seitlich ? gang.weg.find((k) => abstand(k, seitlich) === 1) : undefined;
   // Steuerkreuz weg oder neue Szene: Die Karte wechselt, der Gang soll neu planen lassen.
   if (!seitlich) return "karte";
-  // Weiter weg vom Weg (über das Ziel hinausgerollt): von dort neu planen.
-  if (!sperre || !von) return "weiter";
+  // Weiter weg vom Weg (über das Ziel hinausgerollt): von dort neu planen. Mit Protokollzeile:
+  // Ohne sie stand der Held in Ironwood 2,5 Minuten „aufgehalten“ vor der Kantine, und kein
+  // Eintrag zeigte, wohin er rollte (Spieler-Durchlauf S1, 11.12.2026).
+  if (!sperre || !von) {
+    lauf.messung.log(`vom Weg ab auf ${steht}, plane neu`);
+    return "weiter";
+  }
   // Seitlich auf ein Ziel geglitten (Treppe neben dem Weg): angekommen, der Gang prüft es.
   if (gang.ziele.some((z) => z.x === seitlich.x && z.y === seitlich.y)) return "weiter";
   // Das erste Mal je Wegfeld und Richtung steht als Merker mit in `gesperrt` (keine Kachel).

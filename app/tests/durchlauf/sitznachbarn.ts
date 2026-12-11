@@ -1,14 +1,17 @@
 /**
  * Sitzende als Hindernis für den Planer des Spieler-Durchlaufs: Eine Figur oder ein Statist mit
- * der Eigenschaft `sitzt` sperrt für die Wegplanung auch die Kacheln links und rechts daneben.
+ * der Eigenschaft `sitzt` macht die Kacheln links und rechts daneben zu Umwegkacheln: Die erste,
+ * strenge Stufe der Wegsuche (wegsuche.ts, freiStreng) meidet sie, die späteren Stufen und die
+ * Zielfelder nicht.
  *
  * Warum (Auftrag 11.12.2026, Durchlauf S1 Akt 1 und 2): Im Park von Maple Falls lief der Held am
  * Eingang Schritt für Schritt gegen Abernathy auf der Parkbank (3,12) und wurde auf mehreren
  * Kacheln „aufgehalten“. Die App sperrt eine Sitzende mit dem Rechteck ihres auf das Möbel
  * gerückten Bilds (sitzplatz.ts, sitzsperre: bis eine Kachel zur Seite und nach oben); der Planer
- * kannte nur ihre Kachel und die darüber (begehbar.ts, sitzkacheln). Lieber eine Kachel zu viel:
- * Angesprochen werden Sitzende weiter von vorn, und auf eine Bank zu laufen bringt nichts.
- * Rolle im Gesamtbild: welt.ts (kartenwissen) zieht diese Kacheln von `frei` ab.
+ * kannte nur ihre Kachel und die darüber (begehbar.ts, sitzkacheln). Ganz gesperrt waren sie
+ * zu viel (Kontrolllauf Akt 4, 11.12.2026): Kit sitzt am Brett und wird von der Kachel daneben
+ * angesprochen, Haraldsen war nur an seiner Seite vorbei erreichbar.
+ * Rolle im Gesamtbild: welt.ts (kartenwissen) zieht diese Kacheln von `freiStreng` ab.
  */
 import type { Tiledkarte } from "../../src/abenteuer/oberwelt/begehbar";
 

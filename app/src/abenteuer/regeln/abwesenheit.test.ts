@@ -13,6 +13,7 @@ import {
   ambroseSprichtJetzt,
   ambroseVerabschiedet,
   anwesendeMomente,
+  geistUnsichtbar,
   istAmbrosesKarte,
   ohneAbwesende,
   raetselstimmen,
@@ -153,5 +154,14 @@ describe("Kann Ambrose gerade sprechen (Kommentar zu Statisten)?", () => {
     expect(ambroseVerabschiedet({ ...nachFinale, abschiedGesehen: true })).toBe(true);
     expect(ambroseSprichtJetzt({ ...nachFinale, abschiedGesehen: true })).toBe(false);
     expect(ambroseSprichtJetzt({ ...LEKTION, abschiedGesehen: true })).toBe(false);
+  });
+});
+
+describe("Ist der Geist zu sehen, wenn Ambrose spricht?", () => {
+  it("im Tiefpunkt nicht, sobald er in Port Delacroix wieder spricht schon (Céleste)", () => {
+    expect(geistUnsichtbar(TIEFPUNKT)).toBe(true);
+    expect(geistUnsichtbar({ ...TIEFPUNKT, ambroseSprichtWieder: true })).toBe(false);
+    expect(geistUnsichtbar(VERSOEHNT)).toBe(false);
+    expect(geistUnsichtbar({ ...ABSCHIED, ambroseSprichtWieder: true })).toBe(true);
   });
 });

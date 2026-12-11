@@ -48,6 +48,7 @@ VAR abschiedGesehen = false
 // er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
 VAR spruchkarteErklaert = false
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -264,7 +265,13 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
 + [„Nach Port Delacroix.“]
     {not highwayAufbruchGesehen: Mama bleibt im Motel. „Grüß Miss Odile von mir.“ #sprecher:erzaehler}
     Der Zug rollt aus dem kleinen Bahnhof, hinaus in die Wüste. Die Tafelberge bleiben lange am Fenster. #sprecher:erzaehler #szenenbild:zugWueste
-    Am Abend fährt der Zug in Port Delacroix ein. #sprecher:erzaehler #uhr:abend
+    // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
+    {
+    - tageszeit == "abend" or tageszeit == "nacht":
+        Die Nacht über rattert der Zug durch die Wüste. Am Morgen fährt er in Port Delacroix ein. #sprecher:erzaehler #uhr:morgen
+    - else:
+        Am Abend fährt der Zug in Port Delacroix ein. #sprecher:erzaehler #uhr:abend
+    }
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [„Nach Hause, nach Maple Falls.“]

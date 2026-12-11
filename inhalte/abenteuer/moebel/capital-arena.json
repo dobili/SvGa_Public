@@ -5814,6 +5814,8 @@
     },
     "ca27TurniertafelGross": {
       "quelle": "spiel/eigene/turniertafel_gross.png",
+      "quelle_fein": "spiel/eigene/f15/turniertafel_gross.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,
@@ -5873,6 +5875,8 @@
     },
     "ca27Hotdogkarren": {
       "quelle": "spiel/eigene/hotdogkarren.png",
+      "quelle_fein": "spiel/eigene/f15/hotdogkarren.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -5899,6 +5903,8 @@
     },
     "ca27Muell": {
       "quelle": "spiel/eigene/muell_zeitungen.png",
+      "quelle_fein": "spiel/eigene/f15/muell_zeitungen.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -5985,8 +5991,6 @@
     },
     "ca12Scheinwerfer": {
       "quelle": "spiel/eigene/scheinwerfer.png",
-      "quelle_fein": "spiel/eigene/f15/scheinwerfer.png",
-      "fein": 1.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

@@ -827,6 +827,8 @@
     },
     "fzKioskGemini": {
       "quelle": "spiel/eigene/faehre_kiosk_gemini.png",
+      "quelle_fein": "spiel/eigene/f15/faehre_kiosk_gemini.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -859,6 +861,8 @@
     },
     "sd01Pumpenhaus": {
       "quelle": "spiel/eigene/pumpenhaus_deich.png",
+      "quelle_fein": "spiel/eigene/f15/pumpenhaus_deich.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,

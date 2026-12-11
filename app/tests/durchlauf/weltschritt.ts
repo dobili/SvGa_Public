@@ -13,6 +13,7 @@ import { hastigTippen } from "./eilig";
 import { tippe, type Lauf } from "./eingabe";
 import { geheDurch } from "./durchgang";
 import { geheAn } from "./laufen";
+import { reise, reiseort } from "./reise";
 import { feldAus, liesLage, liesSpeicher, liesStand } from "./lage";
 import type { Planer, Ziel } from "./planer";
 import { kartenwissen, type Ding, type Kartenwissen, type Spieldaten } from "./welt";
@@ -263,6 +264,9 @@ export async function weltschritt(lauf: Lauf, daten: Spieldaten, planer: Planer)
     return true;
   }
   const weg = planer.weg(stand, ziel.karte);
+  // Langer Fußweg in eine besuchte Stadt: mit der Monatskarte reisen (reise.ts).
+  const stadt = reiseort(daten, stand, ziel.karte, weg?.length ?? null);
+  if (stadt && (await reise(lauf, daten, stadt))) return true;
   const ausgang = weg?.[0];
   if (!ausgang) {
     lauf.messung.log(`Kein Weg nach ${ziel.karte} (${ziel.grund})`);

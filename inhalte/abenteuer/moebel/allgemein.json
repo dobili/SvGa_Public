@@ -1456,6 +1456,8 @@
     },
     "gelaenderHolzAntrittLinks": {
       "quelle": "spiel/eigene/gelaender_holz_antritt_links.png",
+      "quelle_fein": "spiel/eigene/f15/gelaender_holz_antritt_links.png",
+      "fein": 1.5,
       "breite": 33,
       "hoehe": 27,
       "kollision": true,
@@ -1579,6 +1581,8 @@
     },
     "bqParkbank": {
       "quelle": "spiel/eigene/parkbank_lesbar.png",
+      "quelle_fein": "spiel/eigene/f15/parkbank_lesbar.png",
+      "fein": 1.5,
       "sitzkante": 0.69,
       "breite": 32,
       "hoehe": 32,

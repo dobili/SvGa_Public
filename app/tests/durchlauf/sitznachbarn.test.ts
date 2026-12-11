@@ -1,7 +1,12 @@
-/** Tests für sitznachbarn.ts: Sitzende sperren für den Planer die Nachbarkacheln, Stehende nicht. */
+/**
+ * Tests für sitznachbarn.ts: Kacheln neben Sitzenden meidet nur die strenge Stufe der Wegsuche;
+ * Stehende und Möbel machen keine Umwegkacheln.
+ */
 import { describe, expect, it } from "vitest";
 import type { Tiledkarte } from "../../src/abenteuer/oberwelt/begehbar";
+import { leererAbenteuerstand } from "../../src/abenteuer/regeln/spielstand";
 import { sitznachbarn } from "./sitznachbarn";
+import { kartenwissen, ladeSpieldaten } from "./welt";
 
 const KACHEL = 16;
 
@@ -29,5 +34,14 @@ describe("sitznachbarn", () => {
       { type: "moebel", name: "bank", x: 0, y: 0, properties: [{ name: "sitzt", value: "unten" }] },
     ] as never);
     expect(sitznachbarn(k, KACHEL).size).toBe(0);
+  });
+
+  it("Kit am Brett in der Hütte (4,8): Kachel davor bleibt Ziel, nur die strenge Stufe meidet sie", () => {
+    // Ganz gesperrt fand der Durchlauf keinen Aktionsknopf an Kit und keinen Weg zu Haraldsen
+    // (Kontrolllauf Akt 4, 11.12.2026).
+    const stand = leererAbenteuerstand(new Date(0), "Kim", null, false);
+    const wissen = kartenwissen(ladeSpieldaten(), "summitCity.huette", stand);
+    expect(wissen.frei(3, 8)).toBe(true);
+    expect(wissen.freiStreng(3, 8)).toBe(false);
   });
 });

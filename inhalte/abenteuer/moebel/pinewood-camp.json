@@ -45,6 +45,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_jungtanne_b.png",
+      "quelle_fein": "spiel/eigene/f15/natur_jungtanne_b.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "maske_fein": [
@@ -71,6 +73,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_kiefer.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kiefer.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 80,
       "maske_fein": [
@@ -145,6 +149,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_fichte.png",
+      "quelle_fein": "spiel/eigene/f15/natur_fichte.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 64,
       "maske_fein": [

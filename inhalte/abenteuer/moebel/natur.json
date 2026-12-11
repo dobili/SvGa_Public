@@ -2,6 +2,8 @@
   "moebel": {
     "ntFichte": {
       "quelle": "spiel/eigene/natur_fichte.png",
+      "quelle_fein": "spiel/eigene/f15/natur_fichte.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 64,
       "kollision": true,
@@ -72,6 +74,8 @@
     },
     "ntKiefer": {
       "quelle": "spiel/eigene/natur_kiefer.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kiefer.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 80,
       "kollision": true,
@@ -138,6 +142,8 @@
     },
     "ntLaubbaum": {
       "quelle": "spiel/eigene/natur_laubbaum_ohne.png",
+      "quelle_fein": "spiel/eigene/f15/natur_laubbaum_ohne.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -326,6 +332,8 @@
     },
     "ntMammutbaumZweige": {
       "quelle": "spiel/eigene/natur_mammutbaum_zweige.png",
+      "quelle_fein": "spiel/eigene/f15/natur_mammutbaum_zweige.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 192,
       "kollision": true,
@@ -570,6 +578,8 @@
     },
     "ntKahlCity1": {
       "quelle": "spiel/eigene/natur_kahl_city1.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_city1.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

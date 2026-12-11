@@ -800,6 +800,8 @@
     },
     "gt7SaloonFassade": {
       "quelle": "spiel/eigene/saloon_fassade_abgesackt.png",
+      "quelle_fein": "spiel/eigene/f15/saloon_fassade_abgesackt.png",
+      "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
       "kollision": true,
@@ -1198,6 +1200,8 @@
     },
     "gt8Mietstall": {
       "quelle": "spiel/eigene/fassade_mietstall.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_mietstall.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 128,
       "kollision": true,
@@ -1499,6 +1503,8 @@
     },
     "gt8HuetteB": {
       "quelle": "spiel/eigene/huette_bretter_b.png",
+      "quelle_fein": "spiel/eigene/f15/huette_bretter_b.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "dach": [[0, 0, 80, 40]],
@@ -2155,6 +2161,8 @@
     },
     "gt12Waschtisch": {
       "quelle": "spiel/eigene/barbier_waschtisch.png",
+      "quelle_fein": "spiel/eigene/f15/barbier_waschtisch.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

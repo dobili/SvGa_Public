@@ -1,3 +1,45 @@
+Stand: 11.12.2026 nachmittags (Haupt-Chat): **0.3.195** auf beta. Durchgehende Wüstenstrecke (S1):
+Port Delacroix → Durchgangsbahnhof Canyonpfad → Tunnel → Felsbogen mit Brücke → Bahnhof Desert
+Springs (Prellbock); Containerhaus und Bretterhütte am Ostrand von Desert Springs weichen der Trasse;
+neue Prüfung gleisnaht (Gleis setzt sich an der Kartengrenze fort). Alle Prüfungen grün (pytest 2971,
+App 5398). Nächster Schritt: 15 Gleisnaht-Befunde anderer Orte (S1), Lauf Desert Springs (S4).
+
+Stand: 11.12.2026 nachmittags (Haupt-Chat): **0.3.194** auf beta. Canyon: Gleis im Felsbogen auf
+einer Höhe, Bohlendeck unter der Brücke, Felsbogen mit Kollision, Prüfung gleishoehe (S1);
+Limonadenglas im Pavillon erreichbar; Märchenpartie nach dem Neuladen läuft weiter (S4, vorher
+Absturz „Märchenregeln nicht geladen“); Ankunft in Port Delacroix nach der Tageszeit der Abfahrt (S2);
+Kaffeekiosk, Lattentor offen, Waschanlage zurück auf 1× (Wahl des Autors, S3); Antwortzug gleitet in
+allen Trainern (App-Chat). Alle Prüfungen grün (pytest 2965, App 5398). Nächster Schritt:
+durchgehende Wüstenstrecke Canyonpfad–Felsbogen–Desert Springs (S1), Lauf Desert Springs (S4).
+
+Stand: 11.12.2026 mittags (Haupt-Chat): **0.3.193** auf beta. Finale Capital Arena: Die Ansage
+„Tisch eins“ schickt Held und Turnierleiterin schon los, gehdauer prüft den Rückweg nach Partien (S2).
+Spieler-Durchlauf spielt nach dem Abspann weiter und wartet die Tagebuchseite ab (S4). Alle Prüfungen
+grün (pytest 2961). Nächster Schritt: Gleishöhen, Brückendeck und Felsbogen im Canyon (S1, kommt in
+0.3.194), Prüfseite der 14 Gemini-Teile beim Autor, Reisen im Durchlauf-Planer (S4).
+
+Stand: 11.12.2026 vormittags (Haupt-Chat): **0.3.192** auf beta. Wahl des Autors aus Mappe fein 1,5
+umgesetzt (S3: 57 fein, 18 bleiben 1×, 14 neu mit Gemini gezeichnet, Gartentor bewusst neues Motiv).
+Alle feinen Fassungen deckungsgleich mit der 1×-Fassung (exakte Größe, Umriss, Fuß; Kollision und
+Ebenen gelten unverändert), gleiches Motiv nach Sichtprobe aller 246 Paare (Freigaben im Dauertest),
+Farbtest für alle. Alle Prüfungen grün (pytest 2959). Nächster Schritt: Prüfseite der 14 Gemini-Teile
+beim Autor, Gleishöhen/Brückendeck/Felsbogen im Canyon (S1), Durchlauf Spielende (S4).
+
+Stand: 11.12.2026 vormittags (Haupt-Chat): **0.3.191** auf beta. Weitere feine Bilder (S3: 39 Teile
+umgestellt, darunter 10 mit berichtigtem Rohbild; Farbtest für alle feinen Fassungen), Pops im
+Pavillon Riverton am Geländer, Juno bleibt bei der Einladung an der Stahlbrücke zurück (S1),
+Testspieler pendelt nicht mehr (S4). Alle Prüfungen grün (pytest 2956). Nächster Schritt: Wahl des
+Autors aus Mappe fein 1,5 (S3: 57 fein, 18 alt, 14 neu mit Gemini) in 0.3.192, Prüfseite der 14
+Gemini-Teile beim Autor, Gleishöhen und Brückendeck im Canyon (S1), Durchlauf Spielende (S4).
+
+Stand: 11.12.2026 morgens (Haupt-Chat): **0.3.190** auf beta. Farben der feinen Bilder an die
+Spielfassung angeglichen (Befund des Autors: 1,5-Fassungen blasser; S3, Dauertest Farbe), Ambrose
+nach Célestes Partie sichtbar (S4), Gus und Lob bei fehlerfreien Runden in Akt 1–2 (S1), Mama an der
+Haltestelle und Victor am Brückengeländer Ironwood (S2), Testspieler (S4: Sitzende, Pendeln, Theke,
+Revanchen). Berichtigung zu 0.3.189: drei Planer-Verbesserungen waren schon dort. Mappe fein 1,5 mit
+Knöpfen je Teil beim Autor. Alle Prüfungen grün (pytest 2956). Nächster Schritt: Gleishöhen im Canyon,
+Brückendeck, Felsbogen-Kollision (S1), weitere feine Bilder (S3).
+
 Stand: 11.12.2026 früh (Haupt-Chat): **0.3.189** auf beta. Funde aus den Spieler-Durchläufen
 Akt 1–4 (S1, S4): Angel-Brücke ohne Umweg über Ironwood, Rückmeldungen nach Runden nur bei
 fehlerfreier Runde mit vollem Lob (neue Dialogvariable `<name>Fehlerfrei`, S4; Texte S1, S2),

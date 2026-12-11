@@ -48,6 +48,7 @@ VAR abschiedGesehen = false
 // er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
 VAR spruchkarteErklaert = false
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -261,7 +262,13 @@ The train's about to leave. Where to? #sprecher:erzaehler
 + [“To Port Delacroix.”]
     {not highwayAufbruchGesehen: Mom stays at the motel. “Say hello to Miss Odile for me.” #sprecher:erzaehler}
     The train rolls out of the little station, out into the desert. The mesas stay in the window for a long time. #sprecher:erzaehler #szenenbild:zugWueste
-    In the evening the train pulls into Port Delacroix. #sprecher:erzaehler #uhr:abend
+    // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
+    {
+    - tageszeit == "abend" or tageszeit == "nacht":
+        All night the train rattles through the desert. In the morning it pulls into Port Delacroix. #sprecher:erzaehler #uhr:morgen
+    - else:
+        In the evening the train pulls into Port Delacroix. #sprecher:erzaehler #uhr:abend
+    }
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [“Home, to Maple Falls.”]

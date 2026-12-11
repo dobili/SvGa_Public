@@ -755,6 +755,8 @@
       "leuchtet": true,
       "lichtpunkt": [48, 35],
       "quelle": "spiel/eigene/leuchtturm_silicon.png",
+      "quelle_fein": "spiel/eigene/f15/leuchtturm_silicon.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 192,
       "kollision": true,
@@ -4229,6 +4231,8 @@
     },
     "sb18FaehreGemini": {
       "quelle": "spiel/eigene/faehre_gemini.png",
+      "quelle_fein": "spiel/eigene/f15/faehre_gemini.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 224,
       "hoehe": 144,
@@ -5919,8 +5923,6 @@
     },
     "sb27Serverschrank": {
       "quelle": "spiel/eigene/serverschrank.png",
-      "quelle_fein": "spiel/eigene/f15/serverschrank.png",
-      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -6153,6 +6155,8 @@
     },
     "sb27DachSolar": {
       "quelle": "spiel/eigene/dach_solarfeld.png",
+      "quelle_fein": "spiel/eigene/f15/dach_solarfeld.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,
@@ -6369,6 +6373,8 @@
     },
     "sa01Tackle": {
       "quelle": "spiel/eigene/altstadt_tackle.png",
+      "quelle_fein": "spiel/eigene/f15/altstadt_tackle.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 144,
       "kollision": true,
@@ -6473,6 +6479,8 @@
     },
     "sbKreidezeichnung": {
       "quelle": "spiel/eigene/kreidezeichnung_platz.png",
+      "quelle_fein": "spiel/eigene/f15/kreidezeichnung_platz.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

@@ -8,7 +8,8 @@
  * (ein Tabstopp, Pfeiltasten wechseln das Feld). Auf derselben
  * Schicht lassen sich Figuren per Wischen ziehen; useZiehen.ts erkennt dort auch das Antippen,
  * mit großzügiger Trefferfläche um die Zielfelder (treffer.ts, R35). Ein neuer Zug gleitet über
- * das Brett (useZuganimation.ts, Zuganimation.tsx, R37).
+ * das Brett (useZuganimation.ts, Zuganimation.tsx, R37). Setzt ein Trainer den eigenen Zug und die
+ * Antwort auf einmal, zeigt das Brett beide nacheinander (useZugfolge.ts, 11.12.2026).
  * Abhängigkeiten: masse.ts, geometrie.ts, treffer.ts, Brettmarken.tsx, Figur.tsx (Figurensatz),
  * useZugton.ts (Ton), useZiehen.ts, useZuganimation.ts, Zuganimation.tsx, Knopfschicht.tsx; brettstil.ts
  * (Stil von außen, etwa je Ort im Schach-Abenteuer, statt der Wahl des Lesers).
@@ -28,6 +29,7 @@ import { querversaetze } from "./versatz";
 import { Zuganimation } from "./Zuganimation";
 import { Knopfschicht } from "./Knopfschicht";
 import { useZuganimation, zuganimationAn } from "./useZuganimation";
+import { useZugfolge } from "./useZugfolge";
 import { useEinstellungen, type Figurensatz } from "../../app/einstellungen";
 import { BRETT, BRETTFARBEN, FELD, holzmuster, KOORDINATEN_GROESSE, PFEIL } from "./masse";
 
@@ -65,6 +67,12 @@ interface BrettEigenschaften {
    * sonst bleiben kleine Bretter ohne Knöpfe schlicht.
    */
   readonly vollbild?: boolean;
+  /**
+   * Züge zwischen zwei Stellungen selbst erkennen und nacheinander gleiten lassen (Trainer und
+   * Übungen, 11.12.2026): Zug und Antwort auf einmal, oder ein Zug ohne genannten letzten Zug.
+   * Aus für Bretter, deren Stellung gesetzt statt gezogen wird (Stellungseditor).
+   */
+  readonly zuegeNachspielen?: boolean;
 }
 
 /** Stehen auf zwei Feldern Figuren derselben Farbe? (FEN: Großbuchstaben Weiß.) */
@@ -213,6 +221,7 @@ export function Brett({
   ziehen = null,
   ueberlagerung = null,
   vollbild = false,
+  zuegeNachspielen = false,
 }: BrettEigenschaften) {
   const { brettfarben, figurensatz, ton } = useEinstellungen();
   const stil = useBrettstil();
@@ -223,28 +232,32 @@ export function Brett({
   // Ebenso die Materialbretter (seit 0.2.84): ein ganzes Brettbild über den schlichten Feldern.
   const bild = bedienbar ? farben.bild : undefined;
   const kennung = useId().replace(/:/g, "");
-  const figuren = figurenAusFen(fen);
+  // Abgeschaltet in den Einstellungen (Merker auf dem Gerät); gelesen beim Öffnen des Bildschirms.
+  const [wischenErlaubt] = useState(wischenAn);
+  const [animationErlaubt] = useState(zuganimationAn);
+  const gleiten = animationErlaubt && beiFeld !== undefined;
+  const anzeige = useZugfolge(fen, letzterZug, gleiten && zuegeNachspielen);
+  const figuren = figurenAusFen(anzeige.fen);
+  // Schimmer nur, wenn der Aufrufer einen letzten Zug zeigt; erkannte Züge gleiten nur.
+  const marke = letzterZug ? anzeige.zug : null;
   // Töne nur auf bedienbaren Brettern; die kleinen Bretter der Übersichten bleiben still.
   useZugton(
-    letzterZug ? `${letzterZug.von}${letzterZug.nach}` : null,
+    anzeige.zug ? `${anzeige.zug.von}${anzeige.zug.nach}` : null,
     figuren.size,
     ton === "an" && beiFeld !== undefined,
-    fen,
+    anzeige.fen,
   );
   const felder = alleFelder(gedreht);
   const pfeile = markierungen.filter(
     (m): m is Extract<Markierung, { typ: "pfeil" }> => m.typ === "pfeil",
   );
   const versaetze = querversaetze(pfeile, PFEIL.versatz);
-  // Abgeschaltet in den Einstellungen (Merker auf dem Gerät); gelesen beim Öffnen des Bildschirms.
-  const [wischenErlaubt] = useState(wischenAn);
-  const [animationErlaubt] = useState(zuganimationAn);
-  const { laufend, merkeGewischt } = useZuganimation(
-    fen,
-    figuren,
-    letzterZug,
-    animationErlaubt && beiFeld !== undefined,
-  );
+  const { laufend, merkeGewischt } = useZuganimation(anzeige.fen, figuren, anzeige.zug, gleiten);
+  // Ein Tipp, solange die Antwort noch aussteht, zeigt sie sofort und gilt der neuen Stellung.
+  const tippe = (feld: string) => {
+    if (anzeige.wartet) anzeige.abkuerzen();
+    beiFeld?.(feld);
+  };
   // Ein per Wischen abgelegter Zug gleitet nicht (R37): Das Brett merkt sich sein Startfeld.
   const zieh =
     beiFeld && wischenErlaubt && ziehen
@@ -252,6 +265,7 @@ export function Brett({
           ...ziehen,
           lege: (von: string, nach: string) => {
             merkeGewischt(von);
+            if (anzeige.wartet) anzeige.abkuerzen();
             ziehen.lege(von, nach);
           },
         }
@@ -263,10 +277,7 @@ export function Brett({
       unter !== null && gleicheFarbe(figuren.get(unter), figuren.get(ausgewaehlt ?? ""));
     return trefferfeld(punkt, gedreht, ziele, eigene ? TOLERANZ_EIGENE_FIGUR : TOLERANZ_ZIELFELD);
   };
-  const { gezogen, ...wischen } = useZiehen(
-    { ziehen: zieh, treffe, tippe: (feld) => beiFeld?.(feld) },
-    gedreht,
-  );
+  const { gezogen, ...wischen } = useZiehen({ ziehen: zieh, treffe, tippe }, gedreht);
   const gezogenesZeichen = gezogen ? figuren.get(gezogen.von) : undefined;
   const Zugmarke = stil?.Zugmarke ?? Schimmer;
   return (
@@ -276,10 +287,8 @@ export function Brett({
         <Felder gedreht={gedreht} farben={farben} holzkennung={holz ? kennung : null} />
         {bild && <Brettbild pfad={bild} />}
         {stil?.Unterlage && <stil.Unterlage />}
-        {letzterZug && <Zugmarke feld={letzterZug.von} gedreht={gedreht} farbe={farben.schimmer} />}
-        {letzterZug && (
-          <Zugmarke feld={letzterZug.nach} gedreht={gedreht} farbe={farben.schimmer} />
-        )}
+        {marke && <Zugmarke feld={marke.von} gedreht={gedreht} farbe={farben.schimmer} />}
+        {marke && <Zugmarke feld={marke.nach} gedreht={gedreht} farbe={farben.schimmer} />}
         {ausgewaehlt && <Schimmer feld={ausgewaehlt} gedreht={gedreht} farbe={farben.schimmer} />}
         {gesperrt && <Schimmer feld={gesperrt} gedreht={gedreht} farbe={SPERRFARBE} />}
         {koordinaten && <Koordinaten gedreht={gedreht} farben={farben} />}
@@ -328,7 +337,7 @@ export function Brett({
           felder={felder}
           figuren={figuren}
           ausgewaehlt={ausgewaehlt}
-          beiFeld={beiFeld}
+          beiFeld={tippe}
           greifbar={zieh?.felder ?? []}
           wahl={ziele.length > 0}
           wischen={wischen}

@@ -25,6 +25,15 @@ def test_grosses_moebel_ist_gebaeude_baum_nicht() -> None:
     assert not ist_gebaeude("rv5Kiosk", {"breite": 48, "hoehe": 48})
 
 
+def test_gleisbogen_ist_kein_gebaeude() -> None:
+    """Ein Gleisbogen (80 × 80, art gleis) zählt nicht, auch wenn er groß genug ist.
+
+    Warum: In Desert Springs zählte der Bogen wc15GleisbogenLinksUnten (Wüstenstrecke, 11.12.2026)
+    als Gebäude und verdeckte, dass nur 10 Häuser stehen (Meldung S4).
+    """
+    assert not ist_gebaeude("wc15GleisbogenLinksUnten", {"breite": 80, "hoehe": 80, "art": "gleis"})
+
+
 def test_angabe_gebaeude_entscheidet() -> None:
     assert ist_gebaeude("rvBude", {"breite": 32, "hoehe": 32, "gebaeude": True})
     assert not ist_gebaeude("rvBuehne", {**HAUS, "gebaeude": False})

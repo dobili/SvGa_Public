@@ -355,7 +355,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:{rivale} klatscht, allein,",
     ),
     "erzaehlt": (
-        "maple-falls-aussen:Am Samstag früh klingelt es", "maple-falls-wohnzimmer:Ein paar Tage nach",
+        "maple-falls-aussen:Am Samstag früh klingelt eine", "maple-falls-wohnzimmer:Ein paar Tage nach",
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
         "cedar-creek-aussen:Es ist Oktober geworden. Ihr",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",

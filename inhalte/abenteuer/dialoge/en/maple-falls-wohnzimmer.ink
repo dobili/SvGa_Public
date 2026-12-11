@@ -263,7 +263,7 @@ With Juno. Good. #sprecher:mutter #stimmung:laechelt
 She presses a bag into your hand, sandwiches, as if she'd known all along. #sprecher:erzaehler
 Don't lose the board. #sprecher:mutter #stimmung:froh
 * [“How do you know I'm taking it?”]
-    You've been carrying it around for weeks. Like a pet. #sprecher:mutter #stimmung:lacht
+    You've been carrying it around for days. Like a pet. #sprecher:mutter #stimmung:lacht
 * [“Promise.”]
 - Juno is waiting at the park, where the country road begins. #sprecher:erzaehler
 -> END

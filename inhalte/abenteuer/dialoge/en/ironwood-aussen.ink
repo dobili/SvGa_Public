@@ -222,7 +222,7 @@ Ten for you, five for my sandwich. #sprecher:gus #stimmung:laechelt
 -> gus_angebot
 
 === gus_angebot ===
-Ten minutes and five seconds per move, a position with an advantage for White. Seven moves. #sprecher:gus #stimmung:neutral
+Ten minutes, plus five seconds a move. A position with an advantage for White. Seven moves. #sprecher:gus #stimmung:neutral
 Ready? #sprecher:gus #stimmung:laechelt
 + [“Ready.”]
     {not abschiedGesehen:

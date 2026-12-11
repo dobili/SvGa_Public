@@ -455,7 +455,7 @@ Auf dem Geländer stehen Limonadengläser in einer Reihe, jedes mit einem Zettel
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Ray, sonst wie bisher.
 === ray_reihe_danach ===
 {not reiheRayBestanden: -> ray}
-Jede Aufgabe gelöst. Mr. Odum hätte dir einen Dosenpokal gebaut. #sprecher:ray #stimmung:laechelt
+Gelöst. Mr. Odum hätte dir einen Dosenpokal gebaut. #sprecher:ray #stimmung:laechelt
 Slick spielt um die Nadel. Er wartet schon auf dich. #sprecher:ray #stimmung:nachdenklich
 -> END
 

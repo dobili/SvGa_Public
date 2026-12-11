@@ -453,7 +453,7 @@ Lemonade glasses stand in a row on the railing, each with a note: “Slick vs. R
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Ray, sonst wie bisher.
 === ray_reihe_danach ===
 {not reiheRayBestanden: -> ray}
-Every puzzle solved. Mr. Odum would have built you a can trophy. #sprecher:ray #stimmung:laechelt
+Solved. Mr. Odum would have built you a can trophy. #sprecher:ray #stimmung:laechelt
 Slick's playing for the pin. He's already waiting for you. #sprecher:ray #stimmung:nachdenklich
 -> END
 

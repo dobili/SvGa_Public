@@ -602,14 +602,14 @@ A chessboard of steel. The squares ground bright and tempered dark, the welds al
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Hank, sonst wie bisher.
 === hank_reihe_danach ===
 {not reiheHankBestanden: -> hank}
-All pinned. Nobody ran off. #sprecher:hank #stimmung:laechelt
+Pinned is pinned. Nobody's running off now. #sprecher:hank #stimmung:laechelt
 Now Priya. She'll calculate skewers at you till your head buzzes. #sprecher:hank #stimmung:neutral
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Priya, sonst wie bisher.
 === priya_reihe_danach ===
 {not reihePriyaBestanden: -> priya}
-The statics hold! Every skewer landed. #sprecher:priya #stimmung:froh
+The statics hold! The skewers landed. #sprecher:priya #stimmung:froh
 Now there's only Big Joe left. He plays for the pin himself. #sprecher:priya #stimmung:laechelt
 -> END
 

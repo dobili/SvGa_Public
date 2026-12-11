@@ -3426,7 +3426,8 @@
           "ziel": {
             "karte": "ironwood.aussen",
             "ausloeser": "busSiliconBay"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "tafel",
@@ -3895,7 +3896,8 @@
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
             "ausloeser": "zurueckSilicon"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "inselfaehre",
@@ -3906,7 +3908,8 @@
             "karte": "pelikaninsel.dorf",
             "ausloeser": "faehre"
           },
-          "dialog": "silicon-bay-aussen.inselfaehre"
+          "dialog": "silicon-bay-aussen.inselfaehre",
+          "fahrzeug": true
         },
         {
           "name": "altstadt",
@@ -4243,7 +4246,8 @@
           "ziel": {
             "karte": "siliconBay.hafen",
             "ausloeser": "faehre"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "tafel",
@@ -4634,7 +4638,8 @@
           "ziel": {
             "karte": "wegDelacroixDesert.canyonpfad",
             "ausloeser": "zurueckDelacroix"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "bayou",
@@ -4645,7 +4650,8 @@
           "ziel": {
             "karte": "bayou.steg",
             "ausloeser": "zurueckDelacroix"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "spendenkasse",
@@ -4811,7 +4817,8 @@
           "ziel": {
             "karte": "portDelacroix.aussen",
             "ausloeser": "wuestenzug"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "tafel",
@@ -8274,7 +8281,8 @@
           "ziel": {
             "karte": "portDelacroix.aussen",
             "ausloeser": "bayou"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "nebel",

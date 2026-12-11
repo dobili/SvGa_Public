@@ -130,3 +130,16 @@ export function radbildzeit(faktor: number): number {
   const MINDESTENS = 0.25;
   return Math.max(MINDESTENS, faktor / RAD_LANGSAM);
 }
+
+/**
+ * Nach einer Fahrt kommt der Held zu Fuß an (Wunsch des Autors, 11.12.2026): Er steigt nicht mit
+ * dem Rad aus dem Zug. Gilt für Übergänge mit `fahrzeug` (Zug, Bus, Fähre, Boot), reise() im
+ * Dialog und die Schnellreise. Das Rad steht danach wie gewohnt bereit (Knopf „Aufsteigen“).
+ * Ausgabe: die Dialogvariablen mit RAD_VARIABLE = true. Beispiel: Wüstenzug Port Delacroix →
+ * Canyonbahnhof, vorher auf dem Rad → am Bahnsteig zu Fuß.
+ */
+export function zuFussNachDerFahrt(
+  variablen: Readonly<Record<string, string | number | boolean>>,
+): Record<string, string | number | boolean> {
+  return { ...variablen, [RAD_VARIABLE]: true };
+}

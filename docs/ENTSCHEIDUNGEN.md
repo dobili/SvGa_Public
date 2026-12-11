@@ -10132,3 +10132,10 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   `mapleFallsReiheSamFehlerfrei`), wenn jede Aufgabe ohne Hilfe richtig war; beim Simultan, wenn
   jedes Brett gewonnen ist (regeln/dialogvariablen.ts variablenNachRunde). Texte wie „alles
   richtig“ fragen danach; die Ink-Datei braucht dazu `VAR …Fehlerfrei = false`.
+- Hauptweg ohne Pfeil (Grundsatz des Autors, 11.12.2026): Die Hauptgeschichte muss sich aus Dialogen
+  und angesehenen Gegenständen finden lassen, nicht nur über die Pfeile im Tagebuch; am Ziel löst der
+  ganze sichtbare Gegenstand aus (mindestens 3 Felder) oder eine Figur steht daneben. Nebenquests
+  dürfen rätseln. Regel R43 in docs/spiel/06_Regelwerk.md, Prüfung pipeline/abenteuer/hauptweg.py
+  (Wegweisung, Zielfläche, Aktende; Obergrenze je Akt, die nur sinkt). Akt 1 und 2 auf 0 (S1):
+  Wohnzimmer, Clubraum, Juno nennt den Waldweg nach Riverton am Steg, Auslöser Brett, Karton 1858,
+  Dosentrophäen auf den ganzen Gegenstand erweitert.

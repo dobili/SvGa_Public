@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 24,
+ "nextobjectid": 26,
  "layers": [
   {
    "id": 1,
@@ -482,6 +482,28 @@
     },
     {
      "id": 4,
+     "name": "dosentrophaeen",
+     "type": "ausloeser",
+     "x": 48,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 5,
+     "name": "dosentrophaeen",
+     "type": "ausloeser",
+     "x": 64,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 6,
      "name": "slickWohnwagen",
      "type": "figur",
      "x": 80,
@@ -499,7 +521,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 7,
      "name": "rv8Wandbord",
      "type": "moebel",
      "x": 4,
@@ -522,7 +544,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 8,
      "name": "rv30PokalDoseRot",
      "type": "moebel",
      "x": 13,
@@ -545,7 +567,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "rv30PokalDoseBlau",
      "type": "moebel",
      "x": 28,
@@ -568,7 +590,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "rv30PokalDoseGruen",
      "type": "moebel",
      "x": 43,
@@ -591,7 +613,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "rv8Querbett",
      "type": "moebel",
      "x": 16,
@@ -614,7 +636,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "mf3BrettKleinFiguren",
      "type": "moebel",
      "x": 20,
@@ -637,7 +659,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "mf8KuehlschrankWeiss",
      "type": "moebel",
      "x": 96,
@@ -660,7 +682,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "rv8Arbeitsplatte",
      "type": "moebel",
      "x": 112,
@@ -683,7 +705,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "mf5Spuele",
      "type": "moebel",
      "x": 112,
@@ -706,7 +728,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "rv17Herd",
      "type": "moebel",
      "x": 144,
@@ -729,7 +751,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "wzFenster",
      "type": "moebel",
      "x": 168,
@@ -752,7 +774,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "rv5TuerSuedHell",
      "type": "moebel",
      "x": 112,
@@ -780,7 +802,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "rv5Kuriertasche",
      "type": "moebel",
      "x": 192,
@@ -803,7 +825,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "mf12NischenbankRechts",
      "type": "moebel",
      "x": 160,
@@ -826,7 +848,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "mf5Nischentisch",
      "type": "moebel",
      "x": 176,
@@ -849,7 +871,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 22,
      "name": "mf12NischenbankLinks",
      "type": "moebel",
      "x": 192,
@@ -872,7 +894,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 23,
      "name": "mf12InnentuerHolz",
      "type": "moebel",
      "x": 64,
@@ -895,7 +917,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 24,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 112,
@@ -918,7 +940,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 25,
      "name": "rv27Laeufer",
      "type": "moebel",
      "x": 48,

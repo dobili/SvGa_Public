@@ -326,6 +326,8 @@ My cousin. From Riverton. #sprecher:juno #stimmung:laechelt
 They've got a club in the park there, always have. It's being reorganized. #sprecher:juno #stimmung:laechelt
 A photo: a row of tables with screens, and nobody sitting at them. #sprecher:erzaehler #bild:fotoRiverton #musik:aus #klang:konzern
 Underneath: “With Perfect Move. Isn't it great?” #sprecher:erzaehler #pause:2
+// Grundsatz des Autors (11.12.2026, hauptweg.py): Akt 2 beginnt am Steg (Übergang zedernwald); das sagt Juno hier.
+Riverton is past the cedar woods. The forest trail starts at the dock in Cedar Creek. That's where we're going. #sprecher:juno #stimmung:nachdenklich
 The board is in your backpack. Black to move. #sprecher:erzaehler
 Later, you think. But not for much longer. #sprecher:erzaehler
 // Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.

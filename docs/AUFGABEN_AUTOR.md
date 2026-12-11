@@ -1459,7 +1459,7 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       nachlesen“ nicht neben Porträt und Namen, steht er jetzt in der Zeile darunter rechts. Das
       Fenster rollt nie mehr seitlich, Text und „Weiter“ sind ganz zu sehen.
       **Antwort:** „N3449 ok“ oder „N3449: Notiz“.
-- [ ] N3450. **Steuerhinweis nur einmal (Schach-Abenteuer):** Beginne ein neues Spiel. Der Hinweis
+- [ ] N3451. **Steuerhinweis nur einmal (Schach-Abenteuer):** Beginne ein neues Spiel. Der Hinweis
       „Leg den Daumen auf den Joystick …“ erscheint vor dem Haus. Bleib kurz stehen und geh dann ins
       Haus: Im Wohnzimmer kommt er nicht noch einmal. Nur wenn du schon in den ersten 3 Sekunden
       weitergehst, zeigt das Spiel ihn später noch einmal.

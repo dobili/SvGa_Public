@@ -242,11 +242,7 @@ The girl points at the lanterns. On festival night the whole town plays, she say
 -> END
 
 === drachenfest_schuppe ===
-{not drachenschuppeGefunden:
-    ~ drachenschuppeGefunden = true
-    The girl from the fountain presses a scale of green glass into your hand. For everyone playing for the first time. #sprecher:erzaehler
-    ~ gibFund("drachenschuppe")
-}
+// Die Schuppe gibt Sol erst am Tisch (drachenfest_wahl), wenn der Held dort sitzt.
 -> drachenfest_angebot
 
 === drachenfest_angebot ===
@@ -264,6 +260,12 @@ The dragon comes onto the board when a piece moves off the back rank for the fir
 -> drachenfest_wahl
 
 === drachenfest_wahl ===
+{not drachenschuppeGefunden:
+    ~ drachenschuppeGefunden = true
+    // Plausibilität Nebenquests (11.12.2026): Die Schuppe gibt Sol am Festtisch; das Mädchen vom Brunnen ist abends nicht da.
+    Sol presses a scale of green glass into your hand. For everyone playing for the first time. #sprecher:erzaehler
+    ~ gibFund("drachenschuppe")
+}
 + [Sit down and play]
     ~ beginnePartie("summitCity.drachenfest")
     -> END

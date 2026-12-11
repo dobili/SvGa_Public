@@ -583,9 +583,10 @@ Ich wusste nicht, was davon wichtig ist. Bei dir weiß man das ja nie. #sprecher
 {steinAuftragGesehen: -> post_brief_pruitt_bekannt}
 ~ briefPruittGelesen = true
 Obenauf ein Umschlag mit Bleistiftschrift. Die Briefmarke klebt schief, als Absender steht nur: Ghost Town. #sprecher:erzaehler
-Aus Ghost Town? Da wohnt doch niemand. #sprecher:mutter #stimmung:ueberrascht
+Von Mr. Pruitt? Dem mit den Bohnen? Juno hat ihm unsere Adresse dagelassen. #sprecher:mutter #stimmung:ueberrascht
 Ein Bogen, eine Zeile: „Ich bin die Einwohnerzahl. Ich brauche einen Namen. Pruitt.“ #sprecher:erzaehler
-Dann wohnt da also doch einer. Und der braucht dich. #sprecher:mutter #stimmung:laechelt
+// Plausibilität Nebenquests (11.12.2026): Die Post kommt nach dem Epilog; Mama war mit in Ghost Town und kennt Pruitt. Die Adresse hat Juno ihm dagelassen.
+Für den Stein am Zaun, nehme ich an. Fahr hin, wenn du kannst. #sprecher:mutter #stimmung:laechelt
 -> post_brief_rivale
 
 === post_brief_pruitt_bekannt ===

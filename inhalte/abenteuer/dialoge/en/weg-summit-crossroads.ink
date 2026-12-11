@@ -18,6 +18,9 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
+VAR sturmErlebt = false
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR buchseiten = 0
 VAR finchFiguren = 0
@@ -160,7 +163,8 @@ We call it the Twister. It always stands exactly where you wanted to go. #sprech
 -> ray_angebot
 
 === ray_angebot ===
-The sky's turning green. Into the cellar! #sprecher:rayCastillo #stimmung:lacht
+{sturmErlebt:The wind still hasn't let up. Another one down in the cellar?|The sky's turning green. Into the cellar!} #sprecher:rayCastillo #stimmung:lacht
+~ sturmErlebt = true
 + [“Let's play with the Twister.”]
     Downstairs: a table, a board and a wooden duck. Above you the wind howls. #sprecher:erzaehler
     ~ beginnePartie("wegSummitCrossroads.entenschach")
@@ -266,6 +270,10 @@ A thick tuft of brown fur hangs on the fence. #sprecher:erzaehler
 === sturmkeller ===
 {varianteEntenschachGelernt:
     The storm cellar hatch is open. Downstairs: a table, a board and a wooden duck. #sprecher:erzaehler
+    {tageszeit == "abend" or tageszeit == "nacht":
+        It's dark downstairs, the cellar is empty. In the evenings people play over by the geyser. #sprecher:erzaehler
+        -> END
+    }
     + [Climb down and play with Ray]
         -> ray_angebot
     + [Walk on]
@@ -288,6 +296,10 @@ The boardwalk leads back, uphill to Summit City. #sprecher:erzaehler
 {geysirblitzBelohnt: -> geysirblitz_danach}
 {wegSummitCrossroadsGeysirblitzBestanden: -> geysirblitz_ende}
 {geysirblitzGesehen: -> geysirblitz_angebot}
+{tageszeit == "abend" or tageszeit == "nacht":
+    The benches on the platform are empty. The school class comes back tomorrow morning. #sprecher:erzaehler
+    -> END
+}
 ~ geysirblitzGesehen = true
 On the platform at the big geyser, a school class sits on the benches, boards on their knees. A ranger stands in front of them with a watch. #sprecher:erzaehler
 {not bellVorgestellt:

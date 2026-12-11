@@ -223,6 +223,8 @@ The path leads back south, to Ghost Town. #sprecher:erzaehler
 }
 ~ weltschachtagBegonnen = true
 On the shore stands a stage with two flags, black and white. In front of it a long table with five boards. The opponents wait in the shade of the stage and sit down as soon as you begin; you know every one of them. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Grund, warum die Gegner aus fünf Städten am See sitzen.
+They are all on their way to the championship at the Capital Arena. The special ferry for World Chess Day dropped them off here. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren, lighthouse keeper. Today I'm also the arbiter. #sprecher:abe #stimmung:laechelt
@@ -447,7 +449,8 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     ~ wandererSeite02Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        Salt on the edge. This one rode the ferry, further than I've ever been. #sprecher:wanderer #stimmung:laechelt
+        // Plausibilität Nebenquests (11.12.2026): Er verliert die Seiten selbst unterwegs (wanderer_erstes); diese riss ihm der Wind auf der Fähre weg.
+        Salt on the edge. The wind tore this one out of my hand on the ferry. I thought it was in the lake. #sprecher:wanderer #stimmung:laechelt
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1

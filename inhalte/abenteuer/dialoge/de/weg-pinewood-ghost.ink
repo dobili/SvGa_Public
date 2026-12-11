@@ -128,7 +128,8 @@ VAR amplatz = true
 ~ tankstelleGesehen = true
 Eine verlassene Tankstelle, die Zapfsäulen voller Staub. Auf dem Dach glänzt ein nagelneues Solarpaneel. #sprecher:erzaehler
 Von drinnen kommt ein Geräusch: klack. Pause – klack. #sprecher:erzaehler
-Die Kinder im Camp reden von einem Gespenst, das hier nachts Schach spielt. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Die Quelle steht an der Tür; die Kinder vom Camp haben es hingeschrieben.
+An der Tür der Tankstelle steht in Kreide: „Hier spielt nachts ein Gespenst Schach. Nicht stören! Die Kinder vom Pinewood Camp.“ #sprecher:erzaehler
 {ambroseSprichtWieder:
     {not abschiedGesehen:
         Gespenster spielen nicht in Tankstellen. Ich muss es wissen. #sprecher:ambrose #stimmung:lacht
@@ -165,7 +166,7 @@ Darunter springt eine Uhr an: fünf Minuten für jede Seite, drei Sekunden je Zu
 === greifarm_ende ===
 {z1Fertig: -> END}
 ~ z1Fertig = true
-Der Arm zittert, sobald die Eröffnung vorbei ist. Dann legt er einen Bauern aus Metall vor dich hin. #sprecher:erzaehler
+Der Arm zittert, sobald die Eröffnung vorbei ist. Dann fällt ein Ersatzbauer aus Metall aus seinem Magazin und rollt vor deine Füße. #sprecher:erzaehler
 „Danke für die Partie.“ #sprecher:greifarm #stimmung:neutral
 ~ gibFund("bauerZ1")
 {ambroseSprichtWieder:

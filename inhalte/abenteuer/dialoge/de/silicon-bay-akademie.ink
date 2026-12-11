@@ -42,6 +42,8 @@ VAR serverraumOffen = false
 VAR reiheTheoBestanden = false
 VAR reiheNovaBestanden = false
 VAR siliconBayAuswertungBestanden = false
+// Setzt silicon-bay-lobby.ink, wenn {rivale} sagt, dass Theo den Weg zu den Rohdaten kennt.
+VAR victorFalschGesagt = false
 VAR ohrempfaengerGefunden = false
 VAR zeroTabletGeschenkt = false
 VAR ausgangSiliconBayClubkampf = ""
@@ -227,7 +229,7 @@ Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #
 {theoGetroffen:{~Theo tippt auf einer Tabelle mit Zahlen.|Auf Theos Bildschirm wandern Kurven nach oben.|Theo murmelt Prozente vor sich hin.}|Ein Junge in deinem Alter sitzt vor einem Bildschirm.} #sprecher:erzaehler
 {
 - not theoGetroffen: -> theo_erstes_treffen
-- siliconBayAuswertungBestanden and not serverraumOffen: -> theo_serverraum
+- victorFalschGesagt and not serverraumOffen: -> theo_serverraum
 - not linGetroffen: -> theo_erst_lin
 - not reiheTheoBestanden: -> theo_reihe
 - not lernkarteZielkompass: -> theo_karte
@@ -310,7 +312,9 @@ Eröffnungsgrundsätze. Ich will sehen, ob du sie kennst oder nur benutzt. #spre
 
 === theo_serverraum ===
 ~ serverraumOffen = true
-Du hast dir die Berichte angesehen. #sprecher:theo #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): Theo weiß nur von den Berichten, wenn der Held sagt, dass {rivale} ihn schickt (victorFalschGesagt, silicon-bay-lobby).
+* [„{rivale} schickt mich. Wo liegen die Rohdaten?“]
+- Theo sieht sich kurz um. Dann senkt er die Stimme. #sprecher:erzaehler
 Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja alles gefilmt. #sprecher:theo #stimmung:nachdenklich
 -> END
 

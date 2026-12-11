@@ -10,6 +10,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Die „Nacht der Kreidespringer“ läuft nur abends und nachts; die App setzt tageszeit.
+VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -34,12 +36,17 @@ VAR testteamStand = 0
 === mo ===
 {
 - kreidenachtErledigt: -> mo_danach
+- tageszeit == "morgen" or tageszeit == "tag": -> mo_tags
 - not moGetroffen: -> mo_erstes
 - ausgangCapitalArenaKreidenacht1 == "" or ausgangCapitalArenaKreidenacht1 == "abgebrochen": -> mo_runde1
 - ausgangCapitalArenaKreidenacht2 == "" or ausgangCapitalArenaKreidenacht2 == "abgebrochen": -> mo_runde2
 - ausgangCapitalArenaKreidenacht3 == "" or ausgangCapitalArenaKreidenacht3 == "abgebrochen": -> mo_runde3
 - else: -> mo_victor
 }
+
+=== mo_tags ===
+Die Nacht der Kreidespringer fängt erst am Abend an. Komm wieder, wenn es dunkel ist. #sprecher:mo #stimmung:laechelt
+-> END
 
 === mo_erstes ===
 ~ moGetroffen = true

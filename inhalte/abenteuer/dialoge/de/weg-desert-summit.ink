@@ -224,7 +224,7 @@ VAR amplatz = true
 === ereignis_funkschach ===
 {funkschachFertig:
     Aus dem Funkgerät rauscht es. #sprecher:erzaehler
-    {held} Junior, bist du da? Wir spielen Dienstag wieder. #sprecher:mamaBear #stimmung:laechelt
+    {held} Junior, bist du da? Wir spielen morgen wieder. #sprecher:mamaBear #stimmung:laechelt
     -> END
 }
 {ausgangWegDesertSummitFunkschach != "" and ausgangWegDesertSummitFunkschach != "abgebrochen": -> funkschach_ende}
@@ -235,7 +235,8 @@ VAR amplatz = true
 ~ funkschachBegonnen = true
 Im Fenster des Diners steht ein altes CB-Funkgerät. Aus dem Lautsprecher kommen Buchstaben und Zahlen: „Echo vier, Echo zwei.“ #sprecher:erzaehler
 {not earlGetroffen:Ein Mann mit Kappe|Earl} kommt von der Ecke des Diners herüber und stellt seinen Kaffeebecher ab. #sprecher:erzaehler #gehe:earl>held
-Das ist das Dienstagsturnier der Fernfahrer, zwischen der Wüste und den Bergen. Heute fehlt einer – willst du einspringen? #sprecher:earl #stimmung:laechelt
+// Plausibilität Nebenquests (11.12.2026): Kein Wochentag im Spiel; das Turnier läuft zur Kaffeepause.
+Das ist das Funkturnier der Fernfahrer, jeden Tag zur Kaffeepause, zwischen der Wüste und den Bergen. Heute fehlt einer – willst du einspringen? #sprecher:earl #stimmung:laechelt
 -> funkschach_partie
 
 === funkschach_partie ===

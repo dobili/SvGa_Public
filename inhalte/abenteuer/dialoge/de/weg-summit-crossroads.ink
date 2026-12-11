@@ -18,6 +18,9 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
+VAR sturmErlebt = false
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR buchseiten = 0
 VAR finchFiguren = 0
@@ -160,7 +163,8 @@ Wir nennen sie den Twister. Sie steht immer genau da, wo du hinwolltest. #sprech
 -> ray_angebot
 
 === ray_angebot ===
-Der Himmel wird grün. Ab in den Keller! #sprecher:rayCastillo #stimmung:lacht
+{sturmErlebt:Der Wind lässt noch nicht nach. Noch eine unten im Keller?|Der Himmel wird grün. Ab in den Keller!} #sprecher:rayCastillo #stimmung:lacht
+~ sturmErlebt = true
 + [„Spielen wir mit dem Twister.“]
     Unten ein Tisch, ein Brett und eine Holzente. Über euch heult der Wind. #sprecher:erzaehler
     ~ beginnePartie("wegSummitCrossroads.entenschach")
@@ -266,6 +270,10 @@ Am Zaun hängt ein dickes Büschel braunes Fell. #sprecher:erzaehler
 === sturmkeller ===
 {varianteEntenschachGelernt:
     Die Klappe zum Sturmkeller steht offen. Unten ein Tisch, ein Brett und eine Holzente. #sprecher:erzaehler
+    {tageszeit == "abend" or tageszeit == "nacht":
+        Unten ist es dunkel, der Keller ist leer. Abends spielt man drüben am Geysir. #sprecher:erzaehler
+        -> END
+    }
     + [Hinuntersteigen und mit Ray spielen]
         -> ray_angebot
     + [Weitergehen]
@@ -288,6 +296,10 @@ Der Steg führt zurück, bergauf nach Summit City. #sprecher:erzaehler
 {geysirblitzBelohnt: -> geysirblitz_danach}
 {wegSummitCrossroadsGeysirblitzBestanden: -> geysirblitz_ende}
 {geysirblitzGesehen: -> geysirblitz_angebot}
+{tageszeit == "abend" or tageszeit == "nacht":
+    Die Bänke auf der Plattform sind leer. Die Schulklasse kommt morgen früh wieder. #sprecher:erzaehler
+    -> END
+}
 ~ geysirblitzGesehen = true
 Auf der Plattform am großen Geysir sitzt eine Schulklasse auf den Bänken, Bretter auf den Knien. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
 {not bellVorgestellt:

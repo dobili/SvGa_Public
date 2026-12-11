@@ -581,7 +581,7 @@ The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
 // sieht dabei zum Bildschirm; Mama fragt weniger. Den Baumwitz sagt Ambrose nur hier (nicht mehr bei
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
-Weeks have passed since the club match. School started in September; every morning Juno waved to you from the gate. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Weeks have passed since the club match. September has gone by; every morning Juno waved to you from the gate. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
 It has turned October. You took the bus as far as Cedar Creek and are standing on the jetty, where the creek runs into the forest. #sprecher:erzaehler #szenenbild:aus #uhr:morgen

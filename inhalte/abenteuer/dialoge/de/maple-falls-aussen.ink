@@ -147,6 +147,9 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 // Tage bis Samstag. Juno bringt Sams Einladung (zeitbruecken.json samAngeln nach etwa einer Minute,
 // sonst beim Ansprechen); Angeln und die Aufstellung an der Tafel sind eine Bildfolge. Danach steht
 // Juno am Samstag mit dem Rad da (juno_fahrrad, der Spieler bricht auf).
+// Probedurchlauf 11.12.2026: Der Zielpfeil zeigt nach Ironwood, die Brücke löst deshalb oft unterwegs
+// aus (Zedernpfad). Früher ging es danach nach Hause zurück und der Weg begann von vorn; jetzt
+// nennt der Samstag keinen Ort und geht gleich in juno_fahrrad über (Zug nach Riverton).
 === angeln_einladung ===
 Juno hält dir ihr Telefon hin. Eine Nachricht von Sam. #sprecher:erzaehler
 „Kommt ihr mit an den Fluss? Mein Opa hat zwei Angeln übrig. Ich brauch jemanden, der still sein kann.“ #sprecher:erzaehler
@@ -155,9 +158,8 @@ Still sein kann ich. Wenn ich will. #sprecher:juno #stimmung:lacht
 - ~ angelnGesehen = true
 Im Morgennebel sitzt ihr mit Sam am Steg, eine Thermoskanne zwischen euch. Vier Stunden fängt keiner etwas. Sam sagt, genau so ist es richtig. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
 Am Donnerstag schreibt Coach Delgado die Aufstellung für Ironwood an die Tafel. Hinter Brett drei steht dein Name, mit Fragezeichen. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
-Am Samstag früh klingelt es draußen. Vor der Haustür wartet Juno, den Rucksack schon auf dem Rücken. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
-~ reise("mapleFalls.aussen", "start")
--> END
+Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf dem Rücken. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+-> juno_fahrrad
 
 
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad

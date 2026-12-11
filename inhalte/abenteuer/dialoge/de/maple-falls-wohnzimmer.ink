@@ -267,7 +267,7 @@ Mit Juno. Gut. #sprecher:mutter #stimmung:laechelt
 Sie drückt dir eine Tüte in die Hand, belegte Brote, als hätte sie es die ganze Zeit gewusst. #sprecher:erzaehler
 Brett nicht verlieren. #sprecher:mutter #stimmung:froh
 * [„Woher weißt du, dass ich es mitnehme?“]
-    Du trägst es seit Wochen herum. Wie ein Haustier. #sprecher:mutter #stimmung:lacht
+    Du trägst es seit Tagen herum. Wie ein Haustier. #sprecher:mutter #stimmung:lacht
 * [„Versprochen.“]
 - Juno wartet am Park, wo die Landstraße beginnt. #sprecher:erzaehler
 -> END

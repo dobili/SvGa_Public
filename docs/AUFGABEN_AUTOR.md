@@ -1458,12 +1458,12 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Stelle mit Brettbeispiel (etwa „Wie viele Angreifer am König …“). Passt der Knopf „Im Buch
       nachlesen“ nicht neben Porträt und Namen, steht er jetzt in der Zeile darunter rechts. Das
       Fenster rollt nie mehr seitlich, Text und „Weiter“ sind ganz zu sehen.
-      **Antwort:** „N3449 ok“ oder „N3449: Notiz“.
+      **Antwort:** „N3450 ok“ oder „N3450: Notiz“.
 - [ ] N3451. **Steuerhinweis nur einmal (Schach-Abenteuer):** Beginne ein neues Spiel. Der Hinweis
       „Leg den Daumen auf den Joystick …“ erscheint vor dem Haus. Bleib kurz stehen und geh dann ins
       Haus: Im Wohnzimmer kommt er nicht noch einmal. Nur wenn du schon in den ersten 3 Sekunden
       weitergehst, zeigt das Spiel ihn später noch einmal.
-      **Antwort:** „N3450 ok“ oder „N3450: Notiz“.
+      **Antwort:** „N3451 ok“ oder „N3451: Notiz“.
 - [ ] N3452. **Dunmore weiß vom Pavillon (Schach-Abenteuer, Rückfrage):** In Cedar Creek erzählt
       Mr. Dunmore in der Drechslerei vom Pavillon in Riverton, der Slick genommen wurde. Bisher
       wusste er das ohne Quelle. Neu erfunden, damit es einen Grund gibt: Der alte Odum aus

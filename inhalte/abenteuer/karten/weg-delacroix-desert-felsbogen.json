@@ -13047,8 +13047,8 @@
      "id": 21,
      "name": "wuestenhase",
      "type": "tier",
-     "x": 1248,
-     "y": 336,
+     "x": 1216,
+     "y": 384,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -13057,12 +13057,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "78,21"
+       "value": "76,24"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "84,21"
+       "value": "84,24"
       },
       {
        "name": "verhalten",

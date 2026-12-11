@@ -1111,10 +1111,10 @@
     {
       "name": "wuestenhase",
       "typ": "tier",
-      "feld": [78, 21],
+      "feld": [76, 24],
       "eigenschaften": {
-        "von": "78,21",
-        "bis": "84,21",
+        "von": "76,24",
+        "bis": "84,24",
         "verhalten": "flitzen"
       }
     },

@@ -267,11 +267,15 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
 Der Zug fährt gleich. Wohin? #sprecher:erzaehler
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
-{not highwayAufbruchGesehen:
+{endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler
 }
 + [„Nach Port Delacroix.“]
-    {not highwayAufbruchGesehen: Mama bleibt im Motel. „Grüß Miss Odile von mir.“ #sprecher:erzaehler}
+    // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
+    // oder Maple Falls). Vor dem Frühling wartet sie auf den gemeinsamen Fernbus, danach mit Dot auf die Highwayfahrt.
+    {endeAkt3Gesehen and not highwayAufbruchGesehen:
+        {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Grüß Miss Odile. Wir warten hier auf dich, dann geht es den Highway hinauf.“|Mama bleibt hier, das Zimmer ist bis zum Fernbus bezahlt. „Grüß Miss Odile von mir. Und komm zurück, wir fahren zusammen nach Hause.“} #sprecher:erzaehler
+    }
     Der Zug rollt aus dem kleinen Bahnhof, hinaus in die Wüste. Die Tafelberge bleiben lange am Fenster. #sprecher:erzaehler #szenenbild:zugWueste
     // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
     {
@@ -283,7 +287,9 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [„Nach Hause, nach Maple Falls.“]
-    {not highwayAufbruchGesehen: Mama bleibt im Motel. „Ruf an, wenn du angekommen bist.“ #sprecher:erzaehler}
+    {endeAkt3Gesehen and not highwayAufbruchGesehen:
+        {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Ruf an, wenn du angekommen bist. Wir warten hier auf dich.“|Mama bleibt hier. „Ich komme mit dem Fernbus nach, das Zimmer ist bezahlt. Ruf an, wenn du angekommen bist.“} #sprecher:erzaehler
+    }
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
     Erst am nächsten Morgen hält er in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")

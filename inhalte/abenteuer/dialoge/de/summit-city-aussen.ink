@@ -242,11 +242,7 @@ Das Mädchen zeigt auf die Laternen. Am Festabend spielt die ganze Stadt, sagt s
 -> END
 
 === drachenfest_schuppe ===
-{not drachenschuppeGefunden:
-    ~ drachenschuppeGefunden = true
-    Das Mädchen vom Brunnen drückt dir eine Schuppe aus grünem Glas in die Hand. Für alle, die zum ersten Mal mitmachen. #sprecher:erzaehler
-    ~ gibFund("drachenschuppe")
-}
+// Die Schuppe gibt Sol erst am Tisch (drachenfest_wahl), wenn der Held dort sitzt.
 -> drachenfest_angebot
 
 === drachenfest_angebot ===
@@ -264,6 +260,12 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
 -> drachenfest_wahl
 
 === drachenfest_wahl ===
+{not drachenschuppeGefunden:
+    ~ drachenschuppeGefunden = true
+    // Plausibilität Nebenquests (11.12.2026): Die Schuppe gibt Sol am Festtisch; das Mädchen vom Brunnen ist abends nicht da.
+    Sol drückt dir eine Schuppe aus grünem Glas in die Hand. Für alle, die zum ersten Mal mitmachen. #sprecher:erzaehler
+    ~ gibFund("drachenschuppe")
+}
 + [Hinsetzen und spielen]
     ~ beginnePartie("summitCity.drachenfest")
     -> END

@@ -352,7 +352,8 @@ Im Graben neben dem Hof steckt ein Blatt Papier, feucht vom Tau. #sprecher:erzae
 // Runde 11: Kein Buchverweis (Entscheidung vom 10.11.2026, Befund in 22_Dialogpruefung.md); ein
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
 Eine lose Seite mit einer gezeichneten Stellung. Jemand hat mit Bleistift „Weiß zieht“ darunter geschrieben. #sprecher:erzaehler
-Am Rand, kleiner: „Finder bitte ans Seeufer.“ #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Der Sammler stempelt jede Seite mit einer festen Anschrift, bevor er sie verliert.
+Am Rand ein kleiner Stempel: „Sammlung W. Finder bitte zum Leuchtturm an den Großen Seen.“ #sprecher:erzaehler
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")

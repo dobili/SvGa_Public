@@ -103,6 +103,8 @@ Nets hang on the rack to dry. One has a hole in it the size of a fist. #sprecher
 ~ leuchtfeuerAuftrag = true
 The beacon on the rocky point is dark. The battery is missing from the box. #sprecher:erzaehler
 It's been out since the autumn storm. You can only get the battery over in Silicon Bay. #sprecher:delphine #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): Delphine bittet darum, die Fischerkasse zahlt (Münzen der Quest).
+In a winter wind the fishermen otherwise come home in the dark. Will you bring one? Whoever gets it going again gets the fishermen's kitty, it's in the box under the light. #sprecher:delphine #stimmung:nachdenklich
 -> END
 
 === leuchtfeuer_einsetzen ===
@@ -110,6 +112,7 @@ It's been out since the autumn storm. You can only get the battery over in Silic
 - hatBatterie:
     ~ leuchtfeuerAn = true
     You put the battery in. The beacon flickers, then blinks out over the bay. #sprecher:erzaehler
+    At the bottom of the box lies the pouch with the fishermen's kitty, just as Delphine said. #sprecher:erzaehler
 - else:
     Without a battery the beacon stays dark. #sprecher:erzaehler
 }

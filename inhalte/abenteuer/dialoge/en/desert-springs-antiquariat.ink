@@ -13,6 +13,8 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 EXTERNAL beginnePartie(begegnung)
 
+// Plausibilität Nebenquests (11.12.2026): Die Revanche hängt am Ausgang des Finales (setzt die Hülle, R42).
+VAR ausgangCapitalArenaFinale = ""
 VAR okoroGetroffen = false
 VAR dotOkoroErzaehlt = false
 VAR siegelBestanden = false
@@ -186,7 +188,7 @@ Play a game. The two of you. Then I'll see who you are. #sprecher:okoro #stimmun
 -> kiste_revanche_angebot
 
 === kiste_revanche_angebot ===
-A rematch. I've owed you one since the final. #sprecher:victor #stimmung:laechelt
+{ausgangCapitalArenaFinale == "sieg":A rematch. I've owed you one since the final.|Another one. Since the final I've wanted to know if it was luck.} #sprecher:victor #stimmung:laechelt
 * [“Set them up.”]
     ~ beginnePartie("desertSprings.revanche")
     {rivale} sits down opposite you, as straight as the handwriting on the card. #sprecher:erzaehler
@@ -200,7 +202,7 @@ A rematch. I've owed you one since the final. #sprecher:victor #stimmung:laechel
 === kiste_nach_revanche ===
 {
 - ausgangDesertSpringsRevanche == "sieg":
-    Again. You play as if you knew beforehand where I wanted to go. #sprecher:victor #stimmung:lacht
+    {ausgangCapitalArenaFinale == "sieg":Again.|Your turn this time.} You play as if you knew beforehand where I wanted to go. #sprecher:victor #stimmung:lacht
 - ausgangDesertSpringsRevanche == "remis":
     A draw. I'm writing that down. Against you, that's a result. #sprecher:victor #stimmung:laechelt
 - else:
@@ -237,7 +239,7 @@ Again. With a ruler, like him. #sprecher:victor #stimmung:ernst
     ~ beginneAufgaben("desertSprings.kisteSieben")
     -> END
 + [“Later.”]
-    I'll stay down here till then. It's cool, and nobody calls. #sprecher:victor #stimmung:laechelt
+    I'll stay at the reading table till then. It's cool in here, and nobody calls. #sprecher:victor #stimmung:laechelt
     -> END
 
 === kiste_ende ===

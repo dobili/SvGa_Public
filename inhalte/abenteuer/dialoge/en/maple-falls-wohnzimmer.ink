@@ -559,9 +559,10 @@ I didn't know what was important. With you, you never know. #sprecher:mutter #st
 {steinAuftragGesehen: -> post_brief_pruitt_bekannt}
 ~ briefPruittGelesen = true
 On top, an envelope addressed in pencil. The stamp is crooked, and the return address just says: Ghost Town. #sprecher:erzaehler
-From Ghost Town? Nobody lives there. #sprecher:mutter #stimmung:ueberrascht
+From Mr. Pruitt? The one with the beans? Juno left him our address. #sprecher:mutter #stimmung:ueberrascht
 One sheet, one line: “I am the population. I need a name. Pruitt.” #sprecher:erzaehler
-So somebody does live there after all. And he needs you. #sprecher:mutter #stimmung:laechelt
+// Plausibilität Nebenquests (11.12.2026): Die Post kommt nach dem Epilog; Mama war mit in Ghost Town und kennt Pruitt. Die Adresse hat Juno ihm dagelassen.
+For the stone by the fence, I suppose. Go back if you can. #sprecher:mutter #stimmung:laechelt
 -> post_brief_rivale
 
 === post_brief_pruitt_bekannt ===

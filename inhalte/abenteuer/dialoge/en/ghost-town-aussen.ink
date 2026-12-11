@@ -38,6 +38,8 @@ VAR seeErreichtGesehen = false
 VAR epilogGesehen = false
 VAR briefPruittGelesen = false
 VAR gefundenUmschlag = false
+// Plausibilität Nebenquests (11.12.2026): Pruitt malt Whitlocks Namen nur, wenn er den Umschlag gesehen hat (stein_auftrag).
+VAR umschlagGezeigt = false
 VAR steinAuftragGesehen = false
 VAR gaestebuchGesehen = false
 VAR steinSchildGesehen = false
@@ -120,7 +122,7 @@ Most folks ask about the gold. #sprecher:pruitt #stimmung:laechelt
 === grab ===
 {grabGesehen and gaestebuchGesehen and not steinSchildGesehen: -> stein_schild}
 {steinSchildGesehen:
-    {gefundenUmschlag:A wooden sign hangs on the stone: “A. Whitlock, New Orleans. {steinZeile == "Spieler.":Player.|{steinZeile == "Guter Zug.":Good move.|He arrived.}}”|A wooden sign hangs on the stone: “A. W., New Orleans. {steinZeile == "Spieler.":Player.|{steinZeile == "Guter Zug.":Good move.|He arrived.}}”} A yellow flower lies on e4. #sprecher:erzaehler
+    {umschlagGezeigt:A wooden sign hangs on the stone: “A. Whitlock, New Orleans. {steinZeile == "Spieler.":Player.|{steinZeile == "Guter Zug.":Good move.|He arrived.}}”|A wooden sign hangs on the stone: “A. W., New Orleans. {steinZeile == "Spieler.":Player.|{steinZeile == "Guter Zug.":Good move.|He arrived.}}”} A yellow flower lies on e4. #sprecher:erzaehler
     -> END
 }
 {grabGesehen:
@@ -285,6 +287,7 @@ A rusty anvil in the sand. A horseshoe still lies on it, as if the blacksmith ha
 I want to give the stone without a name a sign. A grave without a name is like a house without a door. #sprecher:pruitt #stimmung:nachdenklich
 But the parish register says “Name illegible”. And I don't write anything I can't prove. #sprecher:pruitt #stimmung:nachdenklich
 * {gefundenUmschlag} [Show the empty envelope from Ironwood]
+    ~ umschlagGezeigt = true
     You lay the envelope in front of him: “To Mr. A. Whitlock, Esq., New Orleans.” #sprecher:erzaehler
     Mr. Pruitt holds it up to the light for a long time. #sprecher:erzaehler
     New Orleans. A traveler from the South, the parish register says. That fits. #sprecher:pruitt #stimmung:nachdenklich
@@ -306,8 +309,8 @@ The guest book? Then I'll fetch my hammer and a board. We'll meet at the stone, 
 === stein_schild ===
 ~ steinSchildGesehen = true
 Mr. Pruitt hurries over between the crosses, as fast as his knees allow, hammer and board under his arm. #sprecher:erzaehler #musik:aus #gehe:pruittAussen>held>rennt
-{gefundenUmschlag:On the board, in fresh paint: “A. Whitlock, New Orleans.”|On the board, in fresh paint: “A. W., New Orleans.”} #sprecher:erzaehler
-{gefundenUmschlag:
+{umschlagGezeigt:On the board, in fresh paint: “A. Whitlock, New Orleans.”|On the board, in fresh paint: “A. W., New Orleans.”} #sprecher:erzaehler
+{umschlagGezeigt:
     The guest book says A. W. from New Orleans, with a board. Your envelope says Whitlock. That's enough for me. #sprecher:pruitt #stimmung:nachdenklich
 - else:
     The guest book says A. W. from New Orleans, with a board. That's all I know, so that's all I'll write. #sprecher:pruitt #stimmung:nachdenklich

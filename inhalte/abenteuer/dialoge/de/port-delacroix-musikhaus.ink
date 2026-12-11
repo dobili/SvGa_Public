@@ -57,7 +57,8 @@ Handwerker decken das Dach. Das Schild lehnt noch an der Wand und wartet. #sprec
 === zettel_tuer ===
 Am Bauzaun neben dem Eingang klebt ein Zettel in Miss Odiles Handschrift. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
-„Bis zum Frühjahr wird gebaut. Komm wieder, wenn das Dach dicht ist.“ #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Odile hat die Wüste beim Simultan genannt, der Zettel hängt erst danach (simultanGedankt).
+„Komm wieder, wenn du aus der Wüste zurück bist. Dann ist das Dach dicht.“ #sprecher:erzaehler
 Drinnen hämmern die Handwerker auf dem Dach. #sprecher:erzaehler
 -> END
 
@@ -69,6 +70,8 @@ Miss Odile, Remy, Lou und Henri warten unter der Tür. Jemand reicht dir eine Le
 Du hängst das Schild über die Tür: „Maison de Musique. Club d'Échecs, depuis 1889.“ #sprecher:erzaehler #pause
 Remy spielt drei Töne auf der Trompete. Alle klatschen. #sprecher:erzaehler
 Seit 1889. Und wieder. #sprecher:odile #stimmung:froh
+// Plausibilität Nebenquests (11.12.2026): Das erste Brett hat einen Geber und einen Grund (der Held hat die Bretter gesammelt).
+Miss Odile nimmt das Brett vom ersten Tisch und gibt es dir. Du hast die Bretter gesammelt. Das erste gehört dir. #sprecher:odile #stimmung:laechelt
 ~ gibFund("erstesBrettMusikhaus")
 {not abschiedGesehen:
     Mein Vater hat für dieses Haus Klaviere gestimmt. Jetzt spielt hier wieder jemand. #sprecher:ambrose #stimmung:froh
@@ -85,7 +88,8 @@ Seit 1889. Und wieder. #sprecher:odile #stimmung:froh
 {not amplatz: -> blaeser_unterwegs}
 {
 - not musikhausOffen:
-    In der Ruine liegt ein verbeultes Notenpult. Nur eine Bläserin übt zwischen Kisten und Planen; Schach gibt es erst, wenn das Musikhaus wieder offen ist. #sprecher:erzaehler
+    // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
+    Vor dem Bauzaun übt eine Bläserin, ihr Notenpult ist verbeult. Drinnen wird noch gebaut; Schach gibt es erst, wenn das Musikhaus wieder offen ist. #sprecher:erzaehler
     -> END
 - not blaeserGetroffen: -> blaeser_regel
 - not (ausgangPortDelacroixSchach960Set1 == "sieg" or ausgangPortDelacroixSchach960Set1 == "remis"): -> blaeser_set1
@@ -121,7 +125,7 @@ Dann spielt die Band das nächste. #sprecher:blaeser #stimmung:lacht
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [„Nicht jetzt.“]
-    Die Band spielt noch bis Mitternacht. Ich auch. #sprecher:blaeser #stimmung:lacht
+    Drinnen spielt die Band bis Mitternacht. Ich übe hier draußen, bis ich dran bin. #sprecher:blaeser #stimmung:lacht
     -> END
 
 === blaeser_set2 ===
@@ -208,7 +212,7 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [„Nicht jetzt.“]
-    Die Band spielt noch bis Mitternacht. Ich auch. #sprecher:blaeser #stimmung:lacht
+    Drinnen spielt die Band bis Mitternacht. Ich übe hier draußen, bis ich dran bin. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -233,7 +237,7 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
     ~ beginnePartie("portDelacroix.schach960Set2")
     -> END
 + [„Nicht jetzt.“]
-    Die Band spielt noch bis Mitternacht. Ich auch. #sprecher:blaeser #stimmung:lacht
+    Drinnen spielt die Band bis Mitternacht. Ich übe hier draußen, bis ich dran bin. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -256,7 +260,7 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
     ~ beginnePartie("portDelacroix.schach960Set3")
     -> END
 + [„Nicht jetzt.“]
-    Die Band spielt noch bis Mitternacht. Ich auch. #sprecher:blaeser #stimmung:lacht
+    Drinnen spielt die Band bis Mitternacht. Ich übe hier draußen, bis ich dran bin. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt blaeser zu manchen Stunden

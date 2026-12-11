@@ -4481,6 +4481,8 @@
     },
     "rv27Bildschirmtisch": {
       "quelle": "spiel/eigene/bildschirmtisch_park.png",
+      "quelle_fein": "spiel/eigene/f15/bildschirmtisch_park.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "platte": [3, 12, 58, 26],

@@ -1290,6 +1290,8 @@
     },
     "sc17Drachenbrett": {
       "quelle": "spiel/eigene/drachenbrett.png",
+      "quelle_fein": "spiel/eigene/f15/drachenbrett.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

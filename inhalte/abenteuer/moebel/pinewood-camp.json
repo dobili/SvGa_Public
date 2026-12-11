@@ -73,6 +73,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_kiefer.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kiefer.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 80,
       "maske_fein": [

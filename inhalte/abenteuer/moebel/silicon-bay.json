@@ -5919,8 +5919,6 @@
     },
     "sb27Serverschrank": {
       "quelle": "spiel/eigene/serverschrank.png",
-      "quelle_fein": "spiel/eigene/f15/serverschrank.png",
-      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

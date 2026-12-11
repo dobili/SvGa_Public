@@ -33,6 +33,7 @@ import {
 import { liesLage, liesSpeicher, signatur, type Lage } from "./lage";
 import { Messung } from "./messung";
 import { spielePartie } from "./partie";
+import { Ortsplaner } from "./ortssperre";
 import { Planer } from "./planer";
 import { Protokollant, PROTOKOLL_FENSTER } from "./protokoll";
 import { Randpruefung } from "./randpruefung";
@@ -244,7 +245,10 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
     ...(PROTOKOLL_ORDNER ? { protokoll: new Protokollant(join(PROTOKOLL_ORDNER, FORMAT)) } : {}),
   };
   const daten = ladeSpieldaten();
-  const planer = new Planer(daten, process.env.DURCHLAUF_NUR_HAUPTQUEST === "1");
+  const nurHaupt = process.env.DURCHLAUF_NUR_HAUPTQUEST === "1";
+  // Ortssperre (ortssperre.ts): nur Ziele in diesem Ort, etwa Desert Springs in Akt 3.
+  const nurOrt = process.env.DURCHLAUF_NUR_ORT ?? "";
+  const planer = nurOrt ? new Ortsplaner(daten, nurHaupt, nurOrt) : new Planer(daten, nurHaupt);
   // Rundgang mit der Monatskarte (reise.ts), etwa durch die fernen Städte nach dem Abspann.
   const plan = (process.env.DURCHLAUF_REISEPLAN ?? "").split(",").filter(Boolean);
   const reiseplan = new Reiseplan(

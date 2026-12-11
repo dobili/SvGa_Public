@@ -228,6 +228,21 @@
       "auf_moebel": true
     },
     {
+      "name": "brett",
+      "feld": [7, 5],
+      "auf_moebel": true
+    },
+    {
+      "name": "brett",
+      "feld": [8, 5],
+      "auf_moebel": true
+    },
+    {
+      "name": "brett",
+      "feld": [8, 6],
+      "auf_moebel": true
+    },
+    {
       "name": "treppe",
       "feld": [1, 8],
       "eigenschaften": {

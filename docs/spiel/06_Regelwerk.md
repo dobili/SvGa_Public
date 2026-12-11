@@ -669,6 +669,26 @@ Verzeichnis (Stand Akt 1, aus dem Bericht von mittel-1 vom 08.11.2026; MF = `map
 | `victorGesehen`                 | Wahrheitswert, `false` | MF-clubraum                                     | MF-clubraum                                                                            | Merker der Szene (gesehen, getroffen, erledigt)                                                                |
 | `victorUeberrascht`             | Zahl, `0`              | MF-clubraum                                     | MF-clubraum                                                                            | 1, wenn Victors Trainingsstellung nicht verloren ging (R33)                                                    |
 
+### R43 Hauptweg ohne Pfeil (Grundsatz des Autors, 11.12.2026)
+
+„Für die Hauptstory sollte immer klar sein, wo ich als Nächstes hinmuss, aus Dialogen oder aus
+Gegenständen, die man angeschaut oder gefunden hat. Man darf nicht auf die Pfeile im Tagebuch
+angewiesen sein. Bei Nebenaufgaben darf man rätseln. Und am Ort muss deutlich sein, wo ich stehen
+muss, oder es ist ein größerer Bereich, sodass es nicht vom Zufall abhängt.“
+
+- **Wegweisung:** Der Text, der einen Hauptschritt abschließt (Dialog, Rückmeldung nach Runde oder
+  Partie, angesehener oder gefundener Gegenstand, eine sichere Zeitbrücke, der Eingang der nächsten
+  Karte), nennt das nächste Ziel so, dass man es ohne Pfeil findet: einen Raum oder eine Karte („im
+  Clubraum“, „am Steg in Cedar Creek“), eine Person mit ihrem Ort, oder er startet den Schritt selbst.
+  Nur der Name einer Person, die woanders steht, reicht nicht. Der Tagebuchtext zählt nicht.
+- **Zielfläche:** Ist das Ziel ein Ding (keine Figur), löst der ganze sichtbare Gegenstand aus
+  (mehrere Auslöserfelder mit demselben Namen), mindestens 3 Felder, oder eine sichtbare Figur
+  daneben führt denselben Dialog. Türen und Übergänge und Auslöser im Vorbeigehen (`vorbei`) zählen
+  als deutlich. Negativbeispiel des Autors: der Bahnsteig in Desert Springs mit einem Feld.
+- **Aktende:** Nach jedem Aktende nennt der Dialog das erste Ziel des nächsten Akts.
+- Nebenquests dürfen rätseln. Prüfung: `python -m pipeline.abenteuer.hauptweg` mit Dauertest
+  (Obergrenze je Akt, die nur sinkt); Ausnahmen mit Grund in `hauptweg_geprueft.py`.
+
 ## 10. Offene Fragen an den Autor
 
 | Nr. | Frage                                                                                           | Empfehlung (schon so ins Regelwerk geschrieben, Widerspruch genügt)                                                                                                                  |

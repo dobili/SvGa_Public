@@ -147,7 +147,7 @@ VAR lilyGetroffen = false
 === morgen_mama ===
 ~ morgenMamaGesehen = true
 Am Morgen geht Mama schon zur Tür, den Autoschlüssel in der Hand. #sprecher:erzaehler #licht:tag #uhr:morgen #gehe:mutter>5,10
-Die Schule ist die Straße runter. Frag nach Coach Delgado und dem Schachteam, ja? #sprecher:mutter #stimmung:laechelt
+Die Schule ist die Straße runter. Frag im Clubraum nach Coach Delgado und dem Schachteam, ja? #sprecher:mutter #stimmung:laechelt
 -> END
 
 // Wunsch des Autors (19.11.2026): Das Bild hält an, wenn {held} am Abend herunterkommt; das Knarren

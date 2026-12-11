@@ -144,7 +144,7 @@ VAR lilyGetroffen = false
 === morgen_mama ===
 ~ morgenMamaGesehen = true
 In the morning Mom is already heading for the door, car keys in her hand. #sprecher:erzaehler #licht:tag #uhr:morgen #gehe:mutter>5,10
-The school's just down the street. Ask about Coach Delgado and the chess team, okay? #sprecher:mutter #stimmung:laechelt
+The school's just down the street. Ask for Coach Delgado and the chess team in the club room, okay? #sprecher:mutter #stimmung:laechelt
 -> END
 
 // Wunsch des Autors (19.11.2026): Das Bild hält an, wenn {held} am Abend herunterkommt; das Knarren

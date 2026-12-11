@@ -198,7 +198,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 - nadelRiverton > 0:
     ~ return "Riverton has seven pages in the journal. One of them is just rain."
 - endeAkt1Gesehen:
-    ~ return "Cedar Creek got four pages in the journal. And a grease stain from the cookies."
+    ~ return "Cedar Creek got four pages in the journal. Next up, Riverton: through the cedar woods, starting at the dock in Cedar Creek."
 - else:
     ~ return "Cedar Creek on Saturday! I'm packing cookies. For the nerves."
 }

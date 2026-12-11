@@ -33,4 +33,8 @@ GEPRUEFT: dict[str, str] = {
         "(tagsüber und abends auf der Bank an den Gleisen). Die Prüfung liest nur `wenn` aus orte.json "
         "(Befund 16 des Autors, 10.12.2026)"
     ),
+    "ohne_neuaufbau:notzeltjunge:port-delacroix-turnhalle.simultan_runde@portDelacroix.turnhalle": (
+        "Gewollt: Der Junge bleibt nach dem Simultan stehen, während Miss Odile dankt und jedes Kind "
+        "seinen Dollar in die Dose legt; beim nächsten Betreten ist er fort (Befund 15, 10.12.2026)"
+    ),
 }

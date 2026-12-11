@@ -193,9 +193,7 @@ Again, before it rains? #sprecher:sol #stimmung:laechelt
 - victorKriseGesehen and not victorSeiteGegeben and victorBergstationGesprochen:
     Up at the mountain station, {rivale} is still leaning on the railing. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
-    // Plausibilität (11.12.2026): Von der Talstation sieht man den Pfad an der Hütte nicht; der Kollege oben meldet es per Funk.
-    The attendant at the valley station holds up his radio. His colleague at the top station has called in: {rivalin:a girl|a boy} just came up the path and is standing at the railing. #sprecher:erzaehler
-    Wants to be alone, {rv_er} said. #sprecher:erzaehler
+    // Plausibilität (11.12.2026): Ward nennt den Pfad zur Bergstation; der Wärter an der Talstation konnte {rivale} nicht sehen.
     Juno and Mom stay at the valley station. #sprecher:erzaehler
     You go. It's you {rv_er} wants to see. #sprecher:juno #stimmung:nachdenklich
 - else:

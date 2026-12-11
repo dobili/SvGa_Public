@@ -116,6 +116,8 @@ Kann man da die Fenster aufmachen? #sprecher:juno #stimmung:nachdenklich
 * [Auf {rivale}s Antwort warten]
 - {rivale} überlegt. Ernsthaft. #sprecher:erzaehler
 Ich habe es nie versucht. #sprecher:victor #stimmung:nachdenklich
+// Eindeutigkeit (11.12.2026): {rivale} hat eingeladen und kennt die Anmeldung; nennt Dr. Lin und zeigt die Akademie.
+Wer beim Turnier mitspielt, meldet sich bei Dr. Lin, in der Akademie. Das Haus mit der Glasfassade, hinter dem Platz. #sprecher:victor #stimmung:neutral
 -> END
 
 === glasbruecke ===
@@ -334,7 +336,7 @@ Du klingst komisch, wenn du nichts erzählst. #sprecher:juno #stimmung:bitter
 Du stehst da mit einem Brett im Rucksack, einem Reisebrett in der Jackentasche und einem Tablet unter dem Arm. #sprecher:erzaehler
 Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt brauchen sie Hände. Ich nehme den Nachtbus. Treffen wir uns morgen früh an der Fähre? Das Turnier spielen sie trotzdem, in der Turnhalle.“ #sprecher:erzaehler #klang:handy
+Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt brauchen sie Hände. Ich nehme den Nachtbus. Treffen wir uns morgen früh unten im Hafen, an der Gulf Star? Das ist die große Fähre nach Port Delacroix. Das Turnier spielen sie trotzdem, in der Turnhalle.“ #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre

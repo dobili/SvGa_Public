@@ -185,6 +185,8 @@ Im Zelt haben sie es schon erzählt. Ich weiß, wie sich das anfühlt. Wenn eine
 Fast. #sprecher:mutter #stimmung:laechelt #pause
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt steht vor der Turnhalle, die Ruine ist 14 Felder entfernt.
 Aus dem Zelt vor der Turnhalle kommt die Trompete. Sie spielt nur das Langsame. #sprecher:erzaehler #schwenk:pd6Zelt
+// Eindeutigkeit (11.12.2026): Mama kennt Remy aus dem Notzelt und sagt, wo man ihn morgen findet (nächster Schritt: Reihe Remy).
+Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle an seinem Brett. Red morgen mit ihm. #sprecher:mutter #stimmung:nachdenklich #schwenk:held
 -> END
 
 // ---------------------------------------------------------------- Miss Odile

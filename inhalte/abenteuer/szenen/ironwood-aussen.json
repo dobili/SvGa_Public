@@ -1914,7 +1914,7 @@
     },
     {
       "name": "victor",
-      "feld": [8, 32],
+      "feld": [8, 31],
       "standbild": "tablet"
     },
     {
@@ -1943,7 +1943,7 @@
     },
     {
       "name": "mamaBus",
-      "feld": [17, 28],
+      "feld": [18, 28],
       "blick": "links"
     }
   ],

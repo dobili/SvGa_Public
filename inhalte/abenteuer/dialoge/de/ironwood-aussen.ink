@@ -419,7 +419,8 @@ Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt 
 // Zeitbrücke B2, dritter Weg (9.12.2026): Mama wartet nach Victors Einladung an der Haltestelle
 // (ironwood.mamaBus); wer sie dort vor der Minute freiem Spiel anspricht, bekommt die Frage hier.
 === weihnachten_bushalt ===
-Das Turnier ist erst im Januar. Komm, wir fahren heim. #sprecher:mutter #stimmung:laechelt
+// Mama wartet an der Haltestelle (ironwood.mamaBus, 18,28) und kommt zum Helden (Befund S1, 11.12.2026).
+Das Turnier ist erst im Januar. Komm, wir fahren heim. #sprecher:mutter #stimmung:laechelt #gehe:mamaBus>held
 Oma Ruth fragt übrigens, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
 * [„Wir kommen.“]
 - -> weihnachten_folge

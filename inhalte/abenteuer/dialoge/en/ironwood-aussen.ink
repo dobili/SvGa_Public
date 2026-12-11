@@ -398,7 +398,8 @@ A few days after New Year you pack your backpack for Silicon Bay. Mom takes you 
 
 
 === weihnachten_bushalt ===
-The tournament isn't until January. Come on, let's go home. #sprecher:mutter #stimmung:laechelt
+// Mama wartet an der Haltestelle (ironwood.mamaBus, 18,28) und kommt zum Helden (Befund S1, 11.12.2026).
+The tournament isn't until January. Come on, let's go home. #sprecher:mutter #stimmung:laechelt #gehe:mamaBus>held
 Grandma Ruth is asking, by the way, if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
 * [“We're coming.”]
 - -> weihnachten_folge

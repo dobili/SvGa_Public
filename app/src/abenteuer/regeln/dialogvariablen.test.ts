@@ -99,6 +99,20 @@ describe("Dialogvariablen aus Ergebnissen", () => {
     });
   });
 
+  it("fehlerfrei nur mit Bestehen und jeder Aufgabe richtig (Vorschlag S1, 11.12.2026)", () => {
+    expect(variablenNachRunde("mapleFalls.reiheSam", true, true)).toMatchObject({
+      reiheSamFehlerfrei: true,
+      mapleFallsReiheSamFehlerfrei: true,
+      reiheSamBestanden: true,
+    });
+    expect(variablenNachRunde("mapleFalls.reiheSam", true)).not.toHaveProperty(
+      "reiheSamFehlerfrei",
+    );
+    expect(variablenNachRunde("mapleFalls.reiheSam", false, true)).not.toHaveProperty(
+      "reiheSamFehlerfrei",
+    );
+  });
+
   it("merkt den ersten Besuch eines Ortes", () => {
     expect(variablenNachBesuch("cedarCreek")).toEqual({ besuchtCedarCreek: true });
   });

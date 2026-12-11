@@ -81,7 +81,8 @@ export function nachSimultanpartie(
       [BRETT]: 0,
       [PUNKTE]: 0,
       [`${name}Punkte`]: punkte,
-      ...variablenNachRunde(eintrag.kennung, bestanden),
+      // Fehlerfrei: jedes Brett gewonnen (Vorschlag S1, 11.12.2026).
+      ...variablenNachRunde(eintrag.kennung, bestanden, punkte >= eintrag.begegnungen.length),
     },
     naechste: null,
     ende: { punkte, bestanden },

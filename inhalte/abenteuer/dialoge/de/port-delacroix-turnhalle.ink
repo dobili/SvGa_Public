@@ -84,6 +84,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR reiheLouFehlerfrei = false
 
 // ---------------------------------------------------------------- Der Vorwurf
 
@@ -499,7 +500,8 @@ Erst zu Miss Odile. Sie hat dein Brett. #sprecher:remy #stimmung:bitter
 // Planfinder.
 === lou_karte ===
 ~ lernkartePlanfinder = true
-Du hast in jeder Stellung einen gefunden. Einen Plan, meine ich. #sprecher:lou #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+{reiheLouFehlerfrei:Du hast in jeder Stellung einen gefunden. Einen Plan, meine ich.|Du hast in meinen Stellungen welche gefunden. Pläne, meine ich.} #sprecher:lou #stimmung:laechelt
 {hatKartePlanfinder:
     Die Karte hast du schon? Dann leg ich sie zu den Muscheln. #sprecher:lou #stimmung:laechelt
 - else:

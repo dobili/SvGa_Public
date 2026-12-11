@@ -2,7 +2,14 @@
 import { describe, expect, it } from "vitest";
 import { leererAbenteuerstand } from "../regeln/spielstand";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { faelligerHinweis, hakeAb, hinweisvariable, type Hinweislage } from "./steuerhinweise";
+import {
+  faelligerHinweis,
+  GELESEN_MS,
+  gelesen,
+  hakeAb,
+  hinweisvariable,
+  type Hinweislage,
+} from "./steuerhinweise";
 
 const LEER = leererAbenteuerstand(new Date("2026-11-20T05:00:00Z"), "Mia", 600, false);
 const FREI: Hinweislage = { frei: true, erinnerung: false, aktionSichtbar: false };
@@ -56,5 +63,12 @@ describe("faelligerHinweis", () => {
   it("merkt sich jeden Hinweis in einer Dialogvariablen", () => {
     expect(hinweisvariable("tagebuch")).toBe("hinweisTagebuch");
     expect(hakeAb(LEER, "menue").dialogvariablen["hinweisMenue"]).toBe(true);
+  });
+});
+
+describe("gelesen (S1, 11.12.2026: Joystick-Hinweis zweimal)", () => {
+  it("ab GELESEN_MS gilt ein unterbrochener Hinweis als gelesen, kürzer nicht", () => {
+    expect(gelesen(1000, 1000 + GELESEN_MS)).toBe(true);
+    expect(gelesen(1000, 1000 + GELESEN_MS - 1)).toBe(false);
   });
 });

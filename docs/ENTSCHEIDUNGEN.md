@@ -10123,3 +10123,12 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   Dachumriss und Glättung, beim kahlen Baum Fußabstand, Randschatten, Strichbreite von Stamm und
   Ästen und das Schleiermuster. Möbel tragen `fein` in ihr Texturteil (moebel.ts teileJeTextur).
   Vergleichstest winterfein.test.ts (normal gegen 1,5 im Spielmaßstab gleich).
+- Steuerhinweise nur einmal (S1, Durchlauf Akt 1 und 2, 11.12.2026: „Leg den Daumen auf den
+  Joystick“ vor dem Haus und noch einmal im Wohnzimmer): Ein Hinweis gilt auch dann als gelesen,
+  wenn ihn ein Fenster oder Kartenwechsel unterbricht, sofern er schon 3 s stand (steuerhinweise.ts
+  GELESEN_MS, useSteuerhinweis.ts). Kürzer Gezeigtes kommt weiter wieder.
+- Runden fehlerfrei (Vorschlag S1, 11.12.2026): Neben `<name>Bestanden` (ab 70 Prozent) setzt die
+  Hülle `<name>Fehlerfrei` (Kurz- und Langform, etwa `reiheSamFehlerfrei`,
+  `mapleFallsReiheSamFehlerfrei`), wenn jede Aufgabe ohne Hilfe richtig war; beim Simultan, wenn
+  jedes Brett gewonnen ist (regeln/dialogvariablen.ts variablenNachRunde). Texte wie „alles
+  richtig“ fragen danach; die Ink-Datei braucht dazu `VAR …Fehlerfrei = false`.

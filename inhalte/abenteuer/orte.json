@@ -4451,7 +4451,7 @@
           "sprite": "figuren/zeitungsjunge.png",
           "dialog": "port-delacroix-turnhalle.notzeltjunge",
           "gegner": "portDelacroix.notzeltjunge",
-          "wenn": "bretterGesammelt >= 4 und nicht simultanGedankt"
+          "wenn": "bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
         },
         {
           "kennung": "portDelacroix.batiste",

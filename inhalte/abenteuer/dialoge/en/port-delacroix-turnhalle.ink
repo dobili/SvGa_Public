@@ -385,22 +385,22 @@ Will you play a simul against the town's children? Every child puts a dollar in 
 // jedem Brett steht eine Stellung, die er halten muss (partieformen.json, portDelacroix.simultan:
 // drei Stellungsduelle, mindestens 2 Punkte). Nach dem letzten Brett öffnet die App Miss Odile wieder.
 === simultan_aufbau ===
-Three tables, three children. Lou sits down at the table on the left and sets up the pieces as if she's in a hurry. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten
+Three tables, three children. Lou sits down at the table on the left and sets up the pieces as if she's in a hurry. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
 At the second table stands a boy from the emergency tent. He doesn't want to sit; standing, he can see over the board better. #sprecher:erzaehler #schwenk:notzeltjunge
-At the third, Remy sits down, arms crossed. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten
+At the third, Remy sits down, arms crossed. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
 Miss Odile has set up a position on every board where you stand a little better. You just have to hold it. #sprecher:odile #stimmung:laechelt #schwenk:held
 -> simultan_runde
 
 === simultan_runde ===
 You go to Lou. She moves fast, pawns first, as always. #sprecher:erzaehler #gehe:held>lou
-Then to the boy. He holds the knight in his hand until you arrive and only puts it down when you look. #sprecher:erzaehler #gehe:held>notzeltjunge
+Then to the boy. He waits until you arrive and only moves his knight when you look. #sprecher:erzaehler #gehe:held>notzeltjunge
 Then to Remy. He doesn't look at you, only at the board. #sprecher:erzaehler #gehe:held>remy
 One move at each board, then the next table. That's how a simul works: you walk, they wait. #sprecher:erzaehler
 + [Play the simul]
     ~ beginneSimultan("portDelacroix.simultan")
     -> END
 + [“In a moment.”]
-    The children stay seated. Lou is setting up the pieces for the second time. #sprecher:erzaehler
+    The children stay seated. Lou is setting up the pieces for the second time. #sprecher:erzaehler #schwenk:3,10
     -> END
 
 // Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
@@ -416,7 +416,7 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 // Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
 === notzeltjunge ===
 “I'm on the second board,” the boy says. “I practised knight moves all morning.” #sprecher:erzaehler
-{portDelacroixSimultanVersucht: “This time I'll pay more attention.”|“Miss Odile says you go from table to table. I'll wait here.”} #sprecher:erzaehler
+{portDelacroixSimultanVersucht: “This time I'll pay more attention.”|“You start on the left, then it's my turn. I'll wait here.”} #sprecher:erzaehler
 -> END
 
 === odile_nach_simultan ===

@@ -387,22 +387,22 @@ Spielst du ein Simultan gegen die Kinder der Stadt? Jedes Kind gibt einen Dollar
 // jedem Brett steht eine Stellung, die er halten muss (partieformen.json, portDelacroix.simultan:
 // drei Stellungsduelle, mindestens 2 Punkte). Nach dem letzten Brett öffnet die App Miss Odile wieder.
 === simultan_aufbau ===
-Drei Tische, drei Kinder. Lou setzt sich an den Tisch links und stellt die Figuren auf, als hätte sie es eilig. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten
+Drei Tische, drei Kinder. Lou setzt sich an den Tisch links und stellt die Figuren auf, als hätte sie es eilig. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
 Am zweiten Tisch steht ein Junge aus dem Notzelt. Er will nicht sitzen, im Stehen sieht er besser über das Brett. #sprecher:erzaehler #schwenk:notzeltjunge
-Am dritten setzt sich Remy hin, die Arme verschränkt. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten
+Am dritten setzt sich Remy hin, die Arme verschränkt. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
 Miss Odile hat auf jedem Brett eine Stellung aufgebaut, in der du etwas besser stehst. Du musst es nur halten. #sprecher:odile #stimmung:laechelt #schwenk:held
 -> simultan_runde
 
 === simultan_runde ===
 Du gehst zu Lou. Sie zieht schnell, die Bauern zuerst, wie immer. #sprecher:erzaehler #gehe:held>lou
-Dann zum Jungen. Er hält den Springer in der Hand, bis du kommst, und setzt ihn erst, wenn du hinsiehst. #sprecher:erzaehler #gehe:held>notzeltjunge
+Dann zum Jungen. Er wartet, bis du kommst, und setzt seinen Springer erst, wenn du hinsiehst. #sprecher:erzaehler #gehe:held>notzeltjunge
 Dann zu Remy. Er sieht dich nicht an, er sieht nur das Brett. #sprecher:erzaehler #gehe:held>remy
 Ein Zug an jedem Brett, dann der nächste Tisch. So geht ein Simultan: Du gehst, sie warten. #sprecher:erzaehler
 + [Das Simultan spielen]
     ~ beginneSimultan("portDelacroix.simultan")
     -> END
 + [„Gleich.“]
-    Die Kinder bleiben sitzen. Lou baut die Figuren schon zum zweiten Mal auf. #sprecher:erzaehler
+    Die Kinder bleiben sitzen. Lou baut die Figuren schon zum zweiten Mal auf. #sprecher:erzaehler #schwenk:3,10
     -> END
 
 // Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
@@ -418,7 +418,7 @@ Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 // Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
 === notzeltjunge ===
 „Ich spiel am zweiten Brett“, sagt der Junge. „Ich hab den ganzen Morgen Springerzüge geübt.“ #sprecher:erzaehler
-{portDelacroixSimultanVersucht: „Diesmal pass ich besser auf.“|„Miss Odile sagt, du gehst von Tisch zu Tisch. Ich warte hier.“} #sprecher:erzaehler
+{portDelacroixSimultanVersucht: „Diesmal pass ich besser auf.“|„Du fängst links an, dann komm ich dran. Ich warte hier.“} #sprecher:erzaehler
 -> END
 
 === odile_nach_simultan ===

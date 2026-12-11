@@ -255,7 +255,7 @@ Ich hab schon Urlaub eingereicht. #sprecher:mutter #stimmung:laechelt
 - Die Beste im Staat. Sie hat mich mal in neunzehn Zügen geschlagen, als ich sechzehn war. #sprecher:mutter #stimmung:lacht
 Sie spielt Endspiele, als hätte sie alle Zeit der Welt. Kalt wie ein Berg. #sprecher:mutter #stimmung:nachdenklich
 // Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
-Aber erst geht es nach Hause. Der Fernbus fährt am Ende der Hauptstraße, wo der Highway beginnt. Und im Sommer leiht uns Dot ihr Auto, dann fahren wir den Highway hinauf nach Summit City. #sprecher:mutter #stimmung:laechelt
+Aber erst geht es nach Hause. Der Fernbus fährt am Ende der Hauptstraße, wo der Highway beginnt. Und im Sommer leiht uns Dot ihr Auto, dann fahren wir den Highway hinauf nach Summit City. Auf halber Strecke hält Dot immer am Diner an der Wüstenstraße, wegen des Kirschkuchens. #sprecher:mutter #stimmung:laechelt
 Ein Endspiel. Auf Junos Reisebrett steht eine Stellung, die seit Generationen auf einen einzigen Zug wartet. #sprecher:erzaehler #musik:endspiel
 Schwarz am Zug. #sprecher:erzaehler #pause:3
 -> END

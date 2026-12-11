@@ -252,7 +252,7 @@ I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
 - The best in the state. She once beat me in nineteen moves, when I was sixteen. #sprecher:mutter #stimmung:lacht
 She plays endgames as if she had all the time in the world. Cold as a mountain. #sprecher:mutter #stimmung:nachdenklich
 // Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
-But first we go home. The coach leaves from the end of Main Street, where the highway begins. And in summer Dot's lending us her car, and we'll drive the highway up to Summit City. #sprecher:mutter #stimmung:laechelt
+But first we go home. The coach leaves from the end of Main Street, where the highway begins. And in summer Dot's lending us her car, and we'll drive the highway up to Summit City. Halfway there Dot always stops at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
 An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
 Black to move. #sprecher:erzaehler #pause:3
 -> END

@@ -155,6 +155,8 @@ Of what I am when it's not in my ear anymore. Maybe I'm bad. #sprecher:nova #sti
 - You explain it to her: in training, without the device, she played better than you. Those moves were her own. #sprecher:erzaehler #pause
 She stares at you. Then something crosses her face. #sprecher:erzaehler #bild:nova_laechelt
 Not a podium smile. It takes longer, and it doesn't switch off again. #sprecher:erzaehler
+// Hauptweg (11.12.2026): Mae wartet im Camp und schreibt, wie man hinfindet.
+Your phone buzzes. Mae: “Up the long-distance trail to the shelter hut, from there you can see the camp. We’re waiting!” #sprecher:erzaehler #klang:handy
 -> kaffeehaus_pruefen
 
 === kaffeehaus_pruefen ===

@@ -333,6 +333,8 @@ You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 - She sets off, small and red in all that white, over toward the bridge. You watch her until she is gone. #sprecher:erzaehler #gehe:juno>glasbruecke #schwenk:held
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
+// Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
+Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands in the emergency tent. I'm taking the night bus. Meet me at the ferry tomorrow morning? They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre

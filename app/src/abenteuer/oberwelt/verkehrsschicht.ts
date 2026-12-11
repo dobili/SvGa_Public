@@ -149,6 +149,11 @@ export class Verkehrsschicht {
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
   }
 
+  /** Proben (verkehrsfoto.spec.ts): Auf jeder Route kommt das nächste Fahrzeug sofort. */
+  sofort(): void {
+    for (const r of this.verkehr.routen) this.verkehr.bisNaechstes.set(r.name, 0);
+  }
+
   /** Bilder der Fahrzeuge (Probe verkehrsfoto.spec.ts): Lage, Tiefe, Sichtbarkeit, Textur. */
   bildlagen(): readonly object[] {
     return [...this.darstellungen.values()]

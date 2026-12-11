@@ -10,8 +10,8 @@
  "height": 40,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 233,
+ "nextlayerid": 6,
+ "nextobjectid": 236,
  "layers": [
   {
    "id": 1,
@@ -12052,6 +12052,107 @@
        "name": "wenn",
        "type": "string",
        "value": "nicht highwayAufbruchGesehen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 233,
+     "name": "zurTankstelle",
+     "type": "verkehr",
+     "x": 0,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "0,20;36,20;38,18;38,14"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      }
+     ]
+    },
+    {
+     "id": 234,
+     "name": "vonDerTankstelle",
+     "type": "verkehr",
+     "x": 624,
+     "y": 224,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "39,14;39,17;38,18;0,18"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      }
+     ]
+    },
+    {
+     "id": 235,
+     "name": "wuestenzug",
+     "type": "verkehr",
+     "x": 944,
+     "y": 448,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "59,28;58,28;56,26;56,6;54,4;34,4"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "zug"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "240,480"
       }
      ]
     }

@@ -10,8 +10,8 @@
  "height": 43,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 300,
+ "nextlayerid": 6,
+ "nextobjectid": 302,
  "layers": [
   {
    "id": 1,
@@ -15423,6 +15423,84 @@
        "name": "wenn",
        "type": "string",
        "value": "verbotGesehen und nicht ankunftIronwoodGesehen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 300,
+     "name": "hauptstrasseRein",
+     "type": "verkehr",
+     "x": 1008,
+     "y": 400,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "63,25;6,25;3,28"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "ankunftGesehen"
+      }
+     ]
+    },
+    {
+     "id": 301,
+     "name": "hauptstrasseRaus",
+     "type": "verkehr",
+     "x": 64,
+     "y": 448,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "4,28;5,27;63,27"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "ankunftGesehen"
       }
      ]
     }

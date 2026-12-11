@@ -10,8 +10,8 @@
  "height": 58,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 248,
+ "nextlayerid": 6,
+ "nextobjectid": 249,
  "layers": [
   {
    "id": 1,
@@ -19639,6 +19639,51 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 248,
+     "name": "zumHafen",
+     "type": "verkehr",
+     "x": 0,
+     "y": 448,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "0,28;52,28"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
       }
      ]
     }

@@ -1,7 +1,6 @@
 /**
  * Verkehrsfotos (Auftrag des Hauptchats 11.12.2026): das Spiel an Straßen mit Verkehr öffnen und
- * nach einer Wartezeit Bildschirmfotos machen, je Dichte eines (Stadt: Desert Springs,
- * Hauptstraße; Highway: Diner an der Strecke nach Summit City).
+ * nach einer Wartezeit Bildschirmfotos machen: je Karte mit Routen eines, dazu Halt und Zug.
  *
  * Warum: Ob Fahrzeuge im Bild passen (Größe, Richtung, Tiefe, Dichte) und vor dem Helden halten,
  * zeigt erst das Spiel. `window.__verkehrSofort` lässt das erste Fahrzeug je Route gleich losfahren.
@@ -43,14 +42,17 @@ interface Stelle {
   readonly datei: string;
 }
 
-/** Je Dichte eine Stelle neben der Fahrbahn (Held auf dem Gehweg, Blick zur Straße). */
+/** Je Karte mit Routen eine Stelle neben der Fahrbahn (Held auf dem Gehweg, Blick zur Straße). */
 const STELLEN: readonly Stelle[] = [
-  { karte: "desertSprings.aussen", x: 30, y: 21, datei: "stadt" },
-  { karte: "wegDesertSummit.diner", x: 70, y: 18, datei: "highway" },
+  { karte: "mapleFalls.aussen", x: 30, y: 29, datei: "maple-falls" },
+  { karte: "desertSprings.aussen", x: 30, y: 21, datei: "desert-springs" },
+  { karte: "wegDesertSummit.diner", x: 70, y: 18, datei: "diner-highway" },
+  { karte: "portDelacroix.aussen", x: 30, y: 30, datei: "port-delacroix" },
+  { karte: "siliconBay.aussen", x: 30, y: 37, datei: "silicon-bay" },
   // Held auf der Fahrbahn: Das Auto hält vor ihm (Auftrag: halten, wenn jemand im Weg steht).
   { karte: "desertSprings.aussen", x: 24, y: 20, datei: "halt" },
-  // Zug am Bahnsteig (Kette aus Lok und Wagen, S3-Bögen).
-  { karte: "desertSprings.aussen", x: 44, y: 7, datei: "zug" },
+  // Wüstenzug auf dem senkrechten Gleis (Kette aus Lok und Wagen).
+  { karte: "desertSprings.aussen", x: 53, y: 16, datei: "zug" },
 ];
 
 function stellen(): readonly Stelle[] {
@@ -75,6 +77,12 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
     position: { ...stand.position, x: s.x, y: s.y, richtung: "oben" },
   });
   await seite.waitForTimeout(WARTEN_S * MS_JE_S);
+  // Nach dem Laden noch einmal anstoßen: Kurze Strecken (Zug auf dem senkrechten Gleis) waren
+  // sonst schon durch, bevor die Probe hinsah.
+  await seite.evaluate(() => {
+    const v = (globalThis as { __verkehrsschicht?: { sofort(): void } }).__verkehrsschicht;
+    v?.sofort();
+  });
   // Erst fotografieren, wenn ein Fahrzeug nah beim Helden ist (Stadt: eins alle 1 bis 2 Minuten).
   const nah = { x: (s.x + 0.5) * KACHEL, y: s.y * KACHEL, weite: NAH_FELDER * KACHEL };
   await seite
@@ -105,7 +113,7 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
   await kontext.close();
 }
 
-test("Verkehrsfotos je Dichte", async () => {
+test("Verkehrsfotos je Karte", async () => {
   test.skip(!STAND, "nur mit PROBE_STAND");
   test.setTimeout(FOTO_MS);
   mkdirSync(ORDNER, { recursive: true });

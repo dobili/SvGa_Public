@@ -10,8 +10,8 @@
  "height": 33,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 114,
+ "nextlayerid": 6,
+ "nextobjectid": 115,
  "layers": [
   {
    "id": 1,
@@ -17444,6 +17444,51 @@
        "name": "wenn",
        "type": "string",
        "value": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 114,
+     "name": "highway",
+     "type": "verkehr",
+     "x": 0,
+     "y": 272,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "0,17;149,17"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
       }
      ]
     }

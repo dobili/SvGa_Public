@@ -1,0 +1,76 @@
+"""Verkehr der Szenen (Wunsch des Autors 11.12.2026: Fahrzeuge fahren über die Karten):
+kartenverkehr.verkehrsbefunde meldet schiefe Abschnitte, Wände, falsche Enden, doppelte Namen und
+unbekannte Dichten; verkehrsebene schreibt die Routen als eigene Objektebene, die die App in
+oberwelt/verkehrsroute.ts liest. Gebaute Karten mit Verkehr haben eindeutige Objekt-IDs."""
+
+import json
+from pathlib import Path
+
+from pipeline.abenteuer.kartenverkehr import routenfelder, verkehrsbefunde, verkehrsebene
+
+INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
+ZEILEN = ["..........", "....#.....", "..........", ".........."]
+
+
+def test_routenfelder_gerade_und_schraeg():
+    assert routenfelder([[0, 0], [2, 0], [4, 2]]) == [(0, 0), (1, 0), (2, 0), (3, 1), (4, 2)]
+
+
+def test_verkehrsbefunde_gute_route_ohne_befund():
+    szene = {"verkehr": [{"name": "strasse", "route": [[0, 2], [9, 2]], "dichte": "land"}]}
+    assert verkehrsbefunde(szene, ZEILEN) == []
+
+
+def test_verkehrsbefunde_fehler():
+    szene = {
+        "verkehr": [
+            {"name": "schief", "route": [[0, 0], [9, 3]]},
+            {"name": "wand", "route": [[0, 1], [9, 1]]},
+            {"name": "mitte", "route": [[0, 2], [5, 2]]},
+            {"name": "mitte", "route": [[0, 3], [5, 3]], "enden": ["rand", "station"]},
+            {"name": "dicht", "route": [[0, 3], [9, 3]], "dichte": "dorf"},
+        ]
+    }
+    text = "\n".join(verkehrsbefunde(szene, ZEILEN))
+    assert "schief" in text and "weder gerade noch 45°" in text
+    assert "Feld [4, 1] liegt in einer Wand" in text
+    assert "Ende [5, 2] liegt nicht am Kartenrand" in text
+    assert "Ende [5, 3]" not in text  # als Station markiert
+    assert "Name 'mitte' mehrfach" in text
+    assert "dichte 'dorf' unbekannt" in text
+
+
+def test_verkehrsebene_eigenschaften_und_ids():
+    szene = {
+        "verkehr": [
+            {
+                "name": "highway",
+                "art": "auto",
+                "route": [[0, 17], [149, 17]],
+                "dichte": "highway",
+                "bilder": ["a", "b"],
+                "takt": [6, 16],
+                "gegen": 2,
+            }
+        ]
+    }
+    ebene = verkehrsebene(szene, 5, 40)
+    assert ebene is not None and ebene["name"] == "verkehr"
+    objekt = ebene["objects"][0]
+    assert objekt["id"] == 40 and objekt["type"] == "verkehr"
+    werte = {e["name"]: e["value"] for e in objekt["properties"]}
+    assert werte["route"] == "0,17;149,17"
+    assert werte["bilder"] == "a,b" and werte["takt"] == "6,16" and werte["gegen"] == "2"
+    assert verkehrsebene({}, 5, 1) is None
+
+
+def test_gebaute_karten_mit_verkehr_haben_eindeutige_ids():
+    """Jede gebaute Karte mit Verkehrsebene: Objekt-IDs eindeutig und unter nextobjectid."""
+    for datei in sorted((INHALTE / "karten").glob("*.json")):
+        karte = json.loads(datei.read_text(encoding="utf-8"))
+        ebenen = {e.get("name"): e for e in karte.get("layers", [])}
+        if "verkehr" not in ebenen:
+            continue
+        assert all(o["type"] == "verkehr" for o in ebenen["verkehr"]["objects"]), datei.name
+        ids = [o["id"] for e in karte["layers"] for o in e.get("objects", [])]
+        assert len(ids) == len(set(ids)) and max(ids) < karte["nextobjectid"], datei.name

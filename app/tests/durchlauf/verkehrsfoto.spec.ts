@@ -1,0 +1,115 @@
+/**
+ * Verkehrsfotos (Auftrag des Hauptchats 11.12.2026): das Spiel an Straßen mit Verkehr öffnen und
+ * nach einer Wartezeit Bildschirmfotos machen, je Dichte eines (Stadt: Desert Springs,
+ * Hauptstraße; Highway: Diner an der Strecke nach Summit City).
+ *
+ * Warum: Ob Fahrzeuge im Bild passen (Größe, Richtung, Tiefe, Dichte) und vor dem Helden halten,
+ * zeigt erst das Spiel. `window.__verkehrSofort` lässt das erste Fahrzeug je Route gleich losfahren.
+ * Aufruf (nach npm run build mit ABENTEUER_PRIVAT; Stand aus aktstand.cjs, etwa --akt 4):
+ *   PROBE_STAND=/tmp/akt4.json VERKEHR_ORDNER=/tmp/verkehr CHROMIUM_PFAD=… \
+ *     npx playwright test --config playwright.durchlauf.config.ts verkehrsfoto
+ * Die Probe wartet (bis 150 s), bis ein Fahrzeug höchstens 3 Felder vom Helden entfernt ist.
+ * Weitere Angaben: VERKEHR_STELLE="karte,x,y,datei" für eine eigene Stelle, VERKEHR_SEKUNDEN
+ * (Mindestwartezeit, Vorgabe 0), VERKEHR_SERIE (Fotos je Stelle im Abstand von 1 s).
+ * Fotos nur lokal oder im privaten Repository (Paketbilder). Nicht in CI.
+ * Abhängigkeiten: simstand.ts, welt.ts, e2e/abenteuer-affe.ts.
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromium, devices, test, type Browser } from "@playwright/test";
+import { starteMitStand } from "../e2e/abenteuer-affe";
+import { standAus } from "./simstand";
+import { ladeSpieldaten, type Spieldaten } from "./welt";
+
+const STAND = process.env.PROBE_STAND ?? "";
+const ORDNER = process.env.VERKEHR_ORDNER ?? "/tmp/verkehr";
+const ADRESSE = `http://localhost:${process.env.PLAYWRIGHT_PORT ?? "4183"}`;
+const MS_JE_S = 1000;
+const WARTEN_S = Number(process.env.VERKEHR_SEKUNDEN ?? "0");
+const SERIE = Number(process.env.VERKEHR_SERIE ?? "3");
+const ABSTAND_MS = 1000;
+const FOTO_MS = 20 * 60_000;
+const KACHEL = 16;
+/** Ein Fahrzeug gilt als nah, wenn seine Bildmitte so viele Felder vom Helden entfernt ist. */
+const NAH_FELDER = 3;
+const NAH_WARTEN_MS = 150_000;
+const POLL_MS = 100;
+
+/** Eine Fotostelle: Karte, Feld des Helden, Dateiname. */
+interface Stelle {
+  readonly karte: string;
+  readonly x: number;
+  readonly y: number;
+  readonly datei: string;
+}
+
+/** Je Dichte eine Stelle neben der Fahrbahn (Held auf dem Gehweg, Blick zur Straße). */
+const STELLEN: readonly Stelle[] = [
+  { karte: "desertSprings.aussen", x: 30, y: 21, datei: "stadt" },
+  { karte: "wegDesertSummit.diner", x: 70, y: 18, datei: "highway" },
+  // Held auf der Fahrbahn: Das Auto hält vor ihm (Auftrag: halten, wenn jemand im Weg steht).
+  { karte: "desertSprings.aussen", x: 24, y: 20, datei: "halt" },
+];
+
+function stellen(): readonly Stelle[] {
+  const eigen = process.env.VERKEHR_STELLE;
+  if (!eigen) return STELLEN;
+  const [karte = "", x = "0", y = "0", datei = "stelle"] = eigen.split(",");
+  return [{ karte, x: Number(x), y: Number(y), datei }];
+}
+
+async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Promise<void> {
+  const sim = JSON.parse(readFileSync(STAND, "utf8")) as Record<string, unknown>;
+  const datei = join(ORDNER, `${s.datei}.stand.json`);
+  writeFileSync(datei, JSON.stringify({ ...sim, karte: s.karte }));
+  const stand = standAus(daten, datei);
+  const kontext = await browser.newContext({ ...devices["Pixel 7"], baseURL: ADRESSE });
+  const seite = await kontext.newPage();
+  await seite.addInitScript(() => {
+    (globalThis as { __verkehrSofort?: boolean }).__verkehrSofort = true;
+  });
+  await starteMitStand(seite, {
+    ...stand,
+    position: { ...stand.position, x: s.x, y: s.y, richtung: "oben" },
+  });
+  await seite.waitForTimeout(WARTEN_S * MS_JE_S);
+  // Erst fotografieren, wenn ein Fahrzeug nah beim Helden ist (Stadt: eins alle 1 bis 2 Minuten).
+  const nah = { x: (s.x + 0.5) * KACHEL, y: s.y * KACHEL, weite: NAH_FELDER * KACHEL };
+  await seite
+    .waitForFunction(
+      (n) => {
+        type Bild = { x: number; y: number };
+        type Schicht = { bildlagen(): readonly Bild[] };
+        const v = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
+        return v
+          ?.bildlagen()
+          .some((b) => Math.abs(b.x - n.x) < n.weite && Math.abs(b.y - n.y) < n.weite);
+      },
+      nah,
+      { timeout: NAH_WARTEN_MS, polling: POLL_MS },
+    )
+    .catch(() => undefined); // dann eben ohne Fahrzeug: das Foto zeigt es
+  for (let i = 1; i <= SERIE; i++) {
+    await seite.screenshot({ path: join(ORDNER, `${s.datei}-${i}.png`) });
+    const lage = await seite.evaluate(() => {
+      type Schicht = { fahrzeuge(): readonly object[]; bildlagen(): readonly object[] };
+      const v = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
+      const fahrzeuge = v?.fahrzeuge().map((f) => ({ ...f, route: undefined }));
+      return JSON.stringify({ fahrzeuge, bilder: v?.bildlagen() });
+    });
+    writeFileSync(join(ORDNER, `${s.datei}-${i}.json`), lage);
+    await seite.waitForTimeout(ABSTAND_MS);
+  }
+  await kontext.close();
+}
+
+test("Verkehrsfotos je Dichte", async () => {
+  test.skip(!STAND, "nur mit PROBE_STAND");
+  test.setTimeout(FOTO_MS);
+  mkdirSync(ORDNER, { recursive: true });
+  const daten = ladeSpieldaten();
+  const pfad = process.env.CHROMIUM_PFAD;
+  const browser = await chromium.launch(pfad ? { executablePath: pfad } : {});
+  for (const s of stellen()) await fotografiere(browser, daten, s);
+  await browser.close();
+});

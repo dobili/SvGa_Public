@@ -1,11 +1,9 @@
 /**
- * Die Phaser-Szene der Oberwelt: eine Tiled-Karte, der Held, Kollision, Auslöser.
- * Rolle im Gesamtbild: Phaser zeichnet nur Karte und Figuren (Entscheidung C4); alles andere ist
- * React (oberwelt/Oberwelt.tsx). Die Schnittstelle nach oben ist der `Melder` (Held steht auf
- * einem Auslöser, Held hat ihn verlassen, Position beim Verlassen); nach unten `setzeSteuerung`
- * (Joystick, acht Richtungen, heldsteuerung.ts) und `laufenErlaubt` (Dialog offen → stehen bleiben).
- * Kacheln 16 px (inhalte/abenteuer/README.md), Faktor ZOOM (Architektur 10), PixelLab-Figuren mit
- * 2/3 (weltmassstab.ts). Kollision: Kacheleigenschaft `kollision`; Auslöser: Objektebene `ausloeser`.
+ * Die Phaser-Szene der Oberwelt: Tiled-Karte, Held, Kollision, Auslöser, Belebung und Verkehr.
+ * Rolle im Gesamtbild: Phaser zeichnet nur Karte und Figuren (Entscheidung C4), der Rest ist React
+ * (Oberwelt.tsx). Nach oben der `Melder` (Auslöser betreten, verlassen, Position), nach unten
+ * `setzeSteuerung` (Joystick, acht Richtungen, heldsteuerung.ts) und `laufenErlaubt` (Dialog).
+ * Kacheln 16 px (inhalte/abenteuer/README.md), Faktor ZOOM, Figuren mit 2/3 (weltmassstab.ts).
  * Abhängigkeiten: phaser (MIT, docs/spiel/LIZENZEN.md), schnittstelle/spielstand.ts (Weltposition).
  */
 import { imGespraech } from "./gespraechsruhe";
@@ -59,6 +57,7 @@ import { lichtquellenAus } from "./lichtquellen";
 import { faerbeJahreszeitlich, mitSchnee } from "./jahreszeitfarben";
 import { liesBelebung, type Belebung, type Feld } from "./belebung";
 import { Belebungsschicht, ladeBelebungsbilder } from "./belebungsschicht";
+import { Verkehrsschicht } from "./verkehrsschicht";
 import { aufgestellteFiguren, richteAuftritteEin, type Auftrittsschicht } from "./auftrittsschicht";
 import type { Szenendaten } from "./szenentypen";
 import { bindeLader, mitAdresse } from "./texturanbindung";
@@ -94,6 +93,7 @@ export class Oberweltszene extends Phaser.Scene {
   gangart = new Gangartsteuerung(false); // Rennen draußen (gangart.ts), Oberwelt setzt das Kreuz
   private belebung: Belebung[] = []; // Statisten und Tiere der Karte (Objektebene), Schicht darunter
   belebungsschicht: Belebungsschicht | null = null; // öffentlich: Verscheuchen (useVerscheuchen.ts)
+  verkehr: Verkehrsschicht | null = null; // Fahrzeuge der Routen (verkehrsschicht.ts), Story-Fahrten
   private toenungsschicht: Toenungsschicht | null = null;
   private sperren: Sperrkarte = LEERE_SPERRKARTE; // Tiere, Laufhilfe, Held (sperrkarte.ts)
   private tiefen: Tiefenmoebel[] = []; // feste Möbel: Held daneben davor (heldtiefe.ts)
@@ -197,6 +197,7 @@ export class Oberweltszene extends Phaser.Scene {
     const schicht = new Belebungsschicht(this, ...angaben);
     this.physics.add.collider(held, schicht.sperren());
     this.belebungsschicht = schicht;
+    this.verkehr = new Verkehrsschicht(this, tiledkarte, liste, KACHEL, held);
     schicht.tierweg.setzeFeste(festeFelder(liste, this.ausloeser, KACHEL)); // Sitze, Betten, Figuren
     this.toenungsschicht = new Toenungsschicht(this, KACHEL, this.daten.innen === true);
     this.toenungsschicht.setzeLichtquellen(lichtquellenAus(liste, KACHEL), karte);
@@ -314,6 +315,7 @@ export class Oberweltszene extends Phaser.Scene {
     const heldfeld: Feld = { x: this.held.x / KACHEL - 0.5, y: this.held.y / KACHEL - 0.5 };
     const blick = { heldBlick: this.blick, heldGeht: this.geht }; // wen er ansieht, bleibt stehen
     this.belebungsschicht?.aktualisiere(delta, heldfeld, this.sperren.kachel, blick);
+    this.verkehr?.aktualisiere(delta, heldfeld, this.belebungsschicht?.tierweg.belegt(heldfeld));
     const gewuenscht = this.steuerung.wunsch(this.blick) ?? this.tippschritt();
     // Der Held kommt mit Blick vom Durchgang weg an; die Gegenrichtung führte zurück hinein.
     const zurueck = gewuenscht?.blick === gegenrichtung(this.daten.start.richtung);

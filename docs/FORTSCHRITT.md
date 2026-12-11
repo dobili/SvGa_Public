@@ -1,3 +1,11 @@
+Stand: 11.12.2026 morgens (Haupt-Chat): **0.3.190** auf beta. Farben der feinen Bilder an die
+Spielfassung angeglichen (Befund des Autors: 1,5-Fassungen blasser; S3, Dauertest Farbe), Ambrose
+nach Célestes Partie sichtbar (S4), Gus und Lob bei fehlerfreien Runden in Akt 1–2 (S1), Mama an der
+Haltestelle und Victor am Brückengeländer Ironwood (S2), Testspieler (S4: Sitzende, Pendeln, Theke,
+Revanchen). Berichtigung zu 0.3.189: drei Planer-Verbesserungen waren schon dort. Mappe fein 1,5 mit
+Knöpfen je Teil beim Autor. Alle Prüfungen grün (pytest 2956). Nächster Schritt: Gleishöhen im Canyon,
+Brückendeck, Felsbogen-Kollision (S1), weitere feine Bilder (S3).
+
 Stand: 11.12.2026 früh (Haupt-Chat): **0.3.189** auf beta. Funde aus den Spieler-Durchläufen
 Akt 1–4 (S1, S4): Angel-Brücke ohne Umweg über Ironwood, Rückmeldungen nach Runden nur bei
 fehlerfreier Runde mit vollem Lob (neue Dialogvariable `<name>Fehlerfrei`, S4; Texte S1, S2),

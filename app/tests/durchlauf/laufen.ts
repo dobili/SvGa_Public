@@ -34,6 +34,11 @@ const ZUSCHLAG_MS = 2500;
 const NOTFALL_MS = 5000;
 /** So oft plant der Durchlauf auf einer Strecke um, bevor er aufgibt. */
 const MAX_UMWEGE = 12;
+/**
+ * Beginnt ein Gang so oft auf derselben Kachel, pendelt der Held (etwa zwischen zwei Kacheln an
+ * einer Kante); dann sperrt der Gang die nächste Kachel seines Wegs und plant anders.
+ */
+const PENDEL_AB = 3;
 /** So lange drückt der Held zum Umdrehen (ms). */
 const DREHEN_MS = 90;
 /** So viele Plätze an einem Ding versucht der Held, so oft sieht er je Platz nach dem Aktionsknopf. */
@@ -189,6 +194,7 @@ export async function geheZu(
   ziele: readonly Kachelort[],
 ): Promise<Gang> {
   const gesperrt = new Set<string>();
+  const starts = new Map<string, number>();
   let szene: string | undefined;
   for (let umweg = 0; umweg <= MAX_UMWEGE; umweg++) {
     const lage = await bereiteLage(lauf.seite);
@@ -211,6 +217,14 @@ export async function geheZu(
     if (!weg) return gesperrt.size > 0 ? "aufgehalten" : "keinWeg";
     const { richtung, kacheln } = geradesStueck(weg);
     const ende = kacheln[kacheln.length - 1] as Kachelort;
+    const start = (starts.get(lage.kachel) ?? 0) + 1;
+    starts.set(lage.kachel, start);
+    const naechste = kacheln[1];
+    if (start > PENDEL_AB && naechste) {
+      gesperrt.add(`${naechste.x},${naechste.y}`);
+      lauf.messung.log(`pendelt auf ${lage.kachel}, sperre ${naechste.x},${naechste.y}, plane um`);
+      continue;
+    }
     // Ein einzelner Schritt mit gehaltenem Kreuz rollt über das Ziel hinaus (Pixellauf): tippen.
     const halt =
       kacheln.length === 2

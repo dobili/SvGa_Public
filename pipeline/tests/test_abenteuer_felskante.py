@@ -1,13 +1,14 @@
 """Dauertest „Seitenwände der Felsen“ (pipeline/abenteuer/felskante.py, Befund 13 des Autors).
 
 Warum: Seitenwände standen neben einer Südwand oder brachen ab und setzten versetzt wieder an
-(Fotos 12 und 13, 10.12.2026). Die Zahl der offenen Befunde darf nur sinken (Ziel 0); die übrigen
+(Fotos 12 und 13, 10.12.2026) oder
+standen als Stummel von einer Reihe über einer tieferen Kante (Foto 11). Die Zahl der offenen Befunde darf nur sinken (Ziel 0); die übrigen
 Tests prüfen die Regeln an kleinen Rastern.
 """
 
 import json
 
-from pipeline.abenteuer.felskante import GEPRUEFT, alle_befunde, befunde, leisten, streifen, unterbrochen
+from pipeline.abenteuer.felskante import GEPRUEFT, alle_befunde, befunde, leisten, streifen, stummel, unterbrochen
 from pipeline.abenteuer.kartenbau import INHALTE
 
 # Stand 10.12.2026 nachts: 0 offen (Diner behoben, 8 pixelgleiche Stellen in GEPRUEFT). Nur senken.
@@ -45,3 +46,13 @@ def test_luecke_im_streifen_ist_unterbrochen():
     assert unterbrochen(treppe) == []
     durchgezogen = {(2, 0): "links", (2, 1): "links", (2, 2): "links"}
     assert unterbrochen(durchgezogen) == []
+
+
+def test_stummel_ueber_tieferer_kante():
+    """Foto 11: Absatz von zwei Reihen vor einem tieferen Band, Streifen nur eine Reihe hoch."""
+    raster = ["#.....", "#.....", "###...", "###...", "######"]
+    assert stummel(raster, {(2, 3): "links"}) == [(2, 3)]
+    wand = {(2, 2): "links", (2, 3): "links"}
+    assert stummel(raster, wand) == []
+    stufe = ["###...", "###...", "......"]
+    assert stummel(stufe, {(2, 1): "links"}) == []

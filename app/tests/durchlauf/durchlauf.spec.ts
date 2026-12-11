@@ -56,6 +56,8 @@ const BIS_ORT = process.env.DURCHLAUF_BIS_ORT ?? "";
  * nach dem Abspann weiter, bis zum Epilog.
  */
 const BIS_QUEST = process.env.DURCHLAUF_BIS_QUEST ?? "";
+/** Mit DURCHLAUF_NACH_ABSPANN=1 spielt der Lauf nach dem Abspann in der Welt danach weiter (Auftrag Spielende, 11.12.2026). */
+const NACH_ABSPANN = process.env.DURCHLAUF_NACH_ABSPANN === "1";
 /** Mit DURCHLAUF_PROTOKOLL=ORDNER schreibt der Lauf das Spielprotokoll (protokoll.ts, Spieltest P1). */
 const PROTOKOLL_ORDNER = process.env.DURCHLAUF_PROTOKOLL ?? "";
 const ADRESSE = `http://localhost:${process.env.PLAYWRIGHT_PORT ?? "4183"}`;
@@ -331,7 +333,7 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
         grund = `${BIS_QUEST} erledigt`;
         break;
       }
-      if (messung.abspann && !BIS_QUEST) {
+      if (messung.abspann && !BIS_QUEST && !NACH_ABSPANN) {
         grund = "Abspann erreicht";
         break;
       }

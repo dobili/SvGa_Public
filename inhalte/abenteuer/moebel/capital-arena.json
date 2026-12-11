@@ -5873,6 +5873,8 @@
     },
     "ca27Hotdogkarren": {
       "quelle": "spiel/eigene/hotdogkarren.png",
+      "quelle_fein": "spiel/eigene/f15/hotdogkarren.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,

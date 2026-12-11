@@ -3690,6 +3690,8 @@
     },
     "cc27SchuppenRot": {
       "quelle": "spiel/eigene/schuppen_rot_dach.png",
+      "quelle_fein": "spiel/eigene/f15/schuppen_rot_dach.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 72,
       "kollision": true,
@@ -3727,6 +3729,8 @@
     },
     "cc27SchuppenBraun": {
       "quelle": "spiel/eigene/schuppen_braun_dach.png",
+      "quelle_fein": "spiel/eigene/f15/schuppen_braun_dach.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 72,
       "kollision": true,

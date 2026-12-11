@@ -1705,6 +1705,8 @@
     },
     "pd18MusikhausNeu": {
       "quelle": "spiel/eigene/musikhaus_neu.png",
+      "quelle_fein": "spiel/eigene/f15/musikhaus_neu.png",
+      "fein": 1.5,
       "breite": 208,
       "hoehe": 160,
       "kollision": true,

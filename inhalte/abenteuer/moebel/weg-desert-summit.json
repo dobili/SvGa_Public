@@ -1400,6 +1400,8 @@
     },
     "wds01MotelStarlight": {
       "quelle": "spiel/eigene/motel_starlight.png",
+      "quelle_fein": "spiel/eigene/f15/motel_starlight.png",
+      "fein": 1.5,
       "breite": 224,
       "hoehe": 112,
       "kollision": true,

@@ -4664,6 +4664,8 @@
     },
     "rv01ReihenhausZiegel": {
       "quelle": "spiel/eigene/reihenhaus_ziegel.png",
+      "quelle_fein": "spiel/eigene/f15/reihenhaus_ziegel.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 128,
       "dach": [[2, 7, 46, 44]],
@@ -4713,6 +4715,8 @@
     },
     "rv12Steintisch": {
       "quelle": "spiel/eigene/pavillon_steintisch.png",
+      "quelle_fein": "spiel/eigene/f15/pavillon_steintisch.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 32,
       "platte": [4, 6, 59, 22],

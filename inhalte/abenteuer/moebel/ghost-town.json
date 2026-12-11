@@ -1499,6 +1499,8 @@
     },
     "gt8HuetteB": {
       "quelle": "spiel/eigene/huette_bretter_b.png",
+      "quelle_fein": "spiel/eigene/f15/huette_bretter_b.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "dach": [[0, 0, 80, 40]],
@@ -2155,6 +2157,8 @@
     },
     "gt12Waschtisch": {
       "quelle": "spiel/eigene/barbier_waschtisch.png",
+      "quelle_fein": "spiel/eigene/f15/barbier_waschtisch.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

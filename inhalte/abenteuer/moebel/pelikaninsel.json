@@ -479,6 +479,8 @@
     },
     "n4PfahlhausVogel": {
       "quelle": "spiel/eigene/pfahlhaus_vogelwarte.png",
+      "quelle_fein": "spiel/eigene/f15/pfahlhaus_vogelwarte.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 80,
       "kollision": false,

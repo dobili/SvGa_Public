@@ -1364,6 +1364,8 @@
     },
     "sc27RegalSchuhe": {
       "quelle": "spiel/eigene/bergregal_schuhe.png",
+      "quelle_fein": "spiel/eigene/f15/bergregal_schuhe.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

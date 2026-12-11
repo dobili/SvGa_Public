@@ -138,6 +138,8 @@
     },
     "ntLaubbaum": {
       "quelle": "spiel/eigene/natur_laubbaum_ohne.png",
+      "quelle_fein": "spiel/eigene/f15/natur_laubbaum_ohne.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -326,6 +328,8 @@
     },
     "ntMammutbaumZweige": {
       "quelle": "spiel/eigene/natur_mammutbaum_zweige.png",
+      "quelle_fein": "spiel/eigene/f15/natur_mammutbaum_zweige.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 192,
       "kollision": true,

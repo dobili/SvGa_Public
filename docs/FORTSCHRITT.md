@@ -1,3 +1,5 @@
+Stand: 11.12.2026 spätnachts (Haupt-Chat): **0.3.199** auf beta. Plausibilität Akt 1/2 (S1, 30 Funde, de und en; Rückfrage N3452 Dunmore und Odum), Plausibilität Nebenquests Akt 3/4 (S2, 33 Punkte inklusive Ezra an einem Ort, Kapuzenspieler kommt aus der Arena, leere Bänke am Geysir), Schildsprache kennt HTTP-Methoden (S3), textgegenstand 0 offen. Prüfungen: pytest 3009, App 5413, ruff und ink grün. Noch nicht auf beta: Verkehr (S4, Fotos beim Autor), Kopfneubau der 15 Figuren (Vergleichsmappe beim Autor, privat arbeit/kopfneubau/vergleichsmappe.html), Bartregel kopfanteil_gemessen (S3, schluss/bilder).
+
 Stand: 11.12.2026 nachts (Haupt-Chat): **0.3.198** auf beta. Wüstenstrecke vom Autor freigegeben
 (S1): Tunnelportale in der Felswand, Kletterhaken an der Wand, Brücke 1879 mit hinteren Streben und
 hohen Pfeilern, Stellwerk am Gleis, Containerhaus (Desert Springs 12 Gebäude). Dots Auto (S3/S2).

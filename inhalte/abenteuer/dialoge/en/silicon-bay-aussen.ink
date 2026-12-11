@@ -205,7 +205,7 @@ That wasn't nice. #sprecher:ambrose #stimmung:nachdenklich
 - I didn't say it was nice. #sprecher:ambrose #stimmung:laechelt
 Dash buys you the burrito himself. Rosie comes over from her truck and hands you a card, a face with a furrowed brow. #sprecher:erzaehler
 That's been in the cash box since I bought the truck. From an old man in Riverton. #sprecher:rosie #stimmung:laechelt
-He said it belongs to whoever gets Dash to shut up. #sprecher:rosie #stimmung:lacht
+He said give it to someone who's earned it. I decided: it goes to whoever gets Dash to shut up. #sprecher:rosie #stimmung:lacht
 * [Take the card]
 - ~ gibKarte("gruebelfalle")
 // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch

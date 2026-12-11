@@ -205,7 +205,7 @@ Das war nicht fein. #sprecher:ambrose #stimmung:nachdenklich
 - Ich habe nicht gesagt, dass es fein ist. #sprecher:ambrose #stimmung:laechelt
 Dash kauft dir den Burrito selbst. Rosie kommt aus ihrem Wagen herüber und reicht dir eine Karte, ein Gesicht mit gerunzelter Stirn. #sprecher:erzaehler
 Die lag in der Kasse, seit ich den Wagen gekauft hab. Von einem alten Mann in Riverton. #sprecher:rosie #stimmung:laechelt
-Er hat gesagt, die gehört dem, der Dash zum Schweigen bringt. #sprecher:rosie #stimmung:lacht
+Er hat gesagt, gib sie einem, der sie verdient. Ich hab beschlossen: Die kriegt, wer Dash zum Schweigen bringt. #sprecher:rosie #stimmung:lacht
 * [Die Karte nehmen]
 - ~ gibKarte("gruebelfalle")
 // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch

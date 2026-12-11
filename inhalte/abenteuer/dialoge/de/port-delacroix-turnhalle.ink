@@ -56,6 +56,8 @@ VAR reiheRemyBestanden = false
 VAR reiheLouBestanden = false
 VAR portDelacroixSimultanBestanden = false
 VAR portDelacroixSimultanVersucht = false
+// Plausibilität (11.12.2026): Der Junge spricht vom Simultan erst, wenn Miss Odile es angeboten hat.
+VAR simultanAngeboten = false
 VAR portDelacroixSimultanPunkte = 0
 VAR simultanGedankt = false
 VAR ausgangPortDelacroixClubkampf = ""
@@ -378,6 +380,7 @@ Noch nicht. #sprecher:erzaehler
 // ---------------------------------------------------------------- Benefiz-Simultan (Besuch 2)
 
 === odile_simultan ===
+~ simultanAngeboten = true
 Die Bretter sind da, jetzt brauchen wir Geld für das Dach. #sprecher:odile #stimmung:nachdenklich
 Spielst du ein Simultan gegen die Kinder der Stadt? Jedes Kind gibt einen Dollar in die Kasse. #sprecher:odile #stimmung:laechelt
 + [„Ich spiele.“]
@@ -421,6 +424,10 @@ Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 
 // Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
 === notzeltjunge ===
+{not simultanAngeboten:
+    „Ich hab den ganzen Morgen Springerzüge geübt“, sagt der Junge. „Falls mal einer gegen mich spielt.“ #sprecher:erzaehler
+    -> END
+}
 „Ich spiel am zweiten Brett“, sagt der Junge. „Ich hab den ganzen Morgen Springerzüge geübt.“ #sprecher:erzaehler
 {portDelacroixSimultanVersucht: „Diesmal pass ich besser auf.“|„Du fängst links an, dann komm ich dran. Ich warte hier.“} #sprecher:erzaehler
 -> END

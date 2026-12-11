@@ -213,6 +213,8 @@ Is it good? #sprecher:victor #stimmung:laechelt
 Tell {rivale} it's exactly the one I would have played in his place. #sprecher:ambrose #stimmung:froh
 And that it's the greatest piece of impudence I have ever come across. #sprecher:ambrose #stimmung:lacht
 {rivale} carefully takes out the sheet and hands it to you. Then the book goes back into the pocket. #sprecher:erzaehler
+// Plausibilität (11.12.2026): {rivale} kommt später nach Ghost Town; hier bittet {rv_er} darum, Bescheid zu bekommen.
+If you find out where he died, write to me. I want to be there. #sprecher:victor #stimmung:nachdenklich
 Shall we go down to the hut? Ward is waiting with your game, and I want to watch. #sprecher:victor #stimmung:laechelt
 -> END
 

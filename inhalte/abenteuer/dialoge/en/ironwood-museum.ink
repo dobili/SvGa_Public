@@ -281,7 +281,8 @@ A whole crate of chessmen, lost along the way. The old postmaster would have bee
 This came yesterday. Mrs. Calloway wrote it, the other two signed. #sprecher:teague #stimmung:laechelt
 He points to the next room. Where the old information board used to hang, the frame is going up: a letter from today, three signatures, and at the bottom “Thank you for the mail.” #sprecher:erzaehler
 There was something else in the second sack, at the very bottom, under the waybills. A playing card with an hourglass, almost empty. #sprecher:erzaehler
-Who knows what that was doing in the mail. I think it belongs to you. #sprecher:teague #stimmung:laechelt
+// Plausibilität (11.12.2026): Teague hat die Karten des Helden beim Sortieren gesehen.
+Who knows what that was doing in the mail. You pulled cards like that out of your pocket while sorting, I saw it. It belongs to you. #sprecher:teague #stimmung:laechelt
 Along with it, he slides a crumb of red wax across the desk to you. #sprecher:erzaehler
 ~ gibFund("siegelwachs")
 He puts the last sack back in the corner, its seal untouched. #sprecher:erzaehler

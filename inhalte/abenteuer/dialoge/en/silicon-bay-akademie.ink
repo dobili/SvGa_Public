@@ -271,7 +271,8 @@ In the middlegame you make a mistake every eleven moves. You can train that away
 ~ zeroTabletGeschenkt = true
 ~ gibFund("zeroTablet")
 He holds out a tablet to you. White, thin, with the corporation's logo. #sprecher:erzaehler
-It's yours. ZERO is on it, the full version. #sprecher:theo #stimmung:laechelt
+// Plausibilität (11.12.2026): Grund für das Geschenk; jeder Gast bekommt eins, der Konzern will die Daten (Spur „Nutzerdaten“).
+It's yours. Every guest of the academy gets one, they want to see your curve too. ZERO is on it, the full version. #sprecher:theo #stimmung:laechelt
 With it you'll train more in a week than in a year. #sprecher:theo #stimmung:laechelt
 * [“What's ZERO?”]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 16): Theo sitzt mit dem Rücken zum Helden und sieht ihn nicht an.

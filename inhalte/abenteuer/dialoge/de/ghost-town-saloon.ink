@@ -58,7 +58,8 @@ VAR held = "Du"
 ~ victorSaloonGetroffen = true
 {rivale} stellt Figuren auf, nimmt sie wieder weg, stellt sie neu auf. #sprecher:erzaehler
 Mir fehlt noch etwas. Whitlock muss doch seinen letzten Zug irgendwo aufgeschrieben haben. #sprecher:victor #stimmung:nachdenklich
-Hinter dem Tresen. Der Postreiter hat hier unten gewartet. #sprecher:ambrose #stimmung:fern
+// Plausibilität (11.12.2026): Ambrose weiß von Gideon, wo der Postreiter wartete (Erinnerung, letzter_brief).
+Hinter dem Tresen. Gideon hat mir gesagt, der Postreiter wartet hier unten im Saloon. #sprecher:ambrose #stimmung:fern
 -> END
 
 === victor_aufstellen ===
@@ -238,9 +239,10 @@ Den Sonnenuntergang seht ihr von einer alten Lore aus, hinter euch das Förderge
 Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Du kannst nicht schlafen. #sprecher:erzaehler
 {hatLaterne:
-    Du leuchtest mit deiner Laterne hinter den Tresen. Zwischen Flaschen liegt ein Abzeichen aus Messing: ein Pferd und die Zahl 1866. #sprecher:erzaehler
+    // Plausibilität (11.12.2026): Pruitt sucht seit Jahren mit dem Detektor; das Abzeichen lag unter einer losen Diele.
+    Du leuchtest mit deiner Laterne hinter den Tresen. Eine Diele wackelt. Darunter, im Staub, liegt ein Abzeichen aus Messing: ein Pferd und die Zahl 1866. #sprecher:erzaehler
 - else:
-    Hinter dem Tresen, zwischen Flaschen, liegt ein Abzeichen aus Messing: ein Pferd und die Zahl 1866. #sprecher:erzaehler
+    Hinter dem Tresen wackelt eine Diele. Darunter, im Staub, liegt ein Abzeichen aus Messing: ein Pferd und die Zahl 1866. #sprecher:erzaehler
 }
 ~ gibFund("postreiterabzeichen")
 Er hat meinen Brief getragen. #sprecher:ambrose #stimmung:fern #pause

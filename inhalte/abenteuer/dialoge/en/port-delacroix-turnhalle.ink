@@ -56,6 +56,8 @@ VAR reiheRemyBestanden = false
 VAR reiheLouBestanden = false
 VAR portDelacroixSimultanBestanden = false
 VAR portDelacroixSimultanVersucht = false
+// Plausibilität (11.12.2026): Der Junge spricht vom Simultan erst, wenn Miss Odile es angeboten hat.
+VAR simultanAngeboten = false
 VAR portDelacroixSimultanPunkte = 0
 VAR simultanGedankt = false
 VAR ausgangPortDelacroixClubkampf = ""
@@ -376,6 +378,7 @@ Not yet. #sprecher:erzaehler
 // ---------------------------------------------------------------- Benefiz-Simultan (Besuch 2)
 
 === odile_simultan ===
+~ simultanAngeboten = true
 The boards are here, now we need money for the roof. #sprecher:odile #stimmung:nachdenklich
 Will you play a simul against the town's children? Every child puts a dollar in the cash box. #sprecher:odile #stimmung:laechelt
 + [“I'll play.”]
@@ -419,6 +422,10 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 
 // Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
 === notzeltjunge ===
+{not simultanAngeboten:
+    “I practised knight moves all morning,” the boy says. “In case someone ever plays me.” #sprecher:erzaehler
+    -> END
+}
 “I'm on the second board,” the boy says. “I practised knight moves all morning.” #sprecher:erzaehler
 {portDelacroixSimultanVersucht: “This time I'll pay more attention.”|“You start on the left, then it's my turn. I'll wait here.”} #sprecher:erzaehler
 -> END

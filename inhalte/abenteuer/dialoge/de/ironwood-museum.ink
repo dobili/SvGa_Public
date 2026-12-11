@@ -281,7 +281,8 @@ Eine ganze Kiste Schachfiguren, unterwegs verloren gegangen. Der alte Postmeiste
 Gestern kam das hier. Mrs. Calloway hat es aufgesetzt, die anderen beiden haben unterschrieben. #sprecher:teague #stimmung:laechelt
 Er zeigt in den Nebenraum. Wo die alte Infotafel hing, soll der Rahmen hin: ein Brief von heute, drei Unterschriften, und unten „Danke für die Post.“ #sprecher:erzaehler
 Im zweiten Sack lag noch etwas, ganz unten, unter den Frachtbriefen. Eine Spielkarte mit einer Sanduhr, fast leer. #sprecher:erzaehler
-Wer weiß, was die in der Post wollte. Ich glaube, sie gehört zu dir. #sprecher:teague #stimmung:laechelt
+// Plausibilität (11.12.2026): Teague hat die Karten des Helden beim Sortieren gesehen.
+Wer weiß, was die in der Post wollte. Du hast beim Sortieren solche Karten aus der Tasche gezogen, ich hab es gesehen. Die gehört zu dir. #sprecher:teague #stimmung:laechelt
 Er schiebt dir dazu einen Krümel rotes Wachs über das Pult. #sprecher:erzaehler
 ~ gibFund("siegelwachs")
 Den letzten Sack stellt er zurück in die Ecke, das Siegel unberührt. #sprecher:erzaehler

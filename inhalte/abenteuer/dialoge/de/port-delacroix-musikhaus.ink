@@ -56,7 +56,8 @@ Handwerker decken das Dach. Das Schild lehnt noch an der Wand und wartet. #sprec
 // neben dem Eingang (Auslöser zettelMusikhaus auf portDelacroix.aussen, Umweg in Quest wiederaufbau).
 === zettel_tuer ===
 Am Bauzaun neben dem Eingang klebt ein Zettel in Miss Odiles Handschrift. #sprecher:erzaehler
-„Bis zum Frühjahr. Komm wieder, wenn du aus der Wüste zurück bist.“ #sprecher:erzaehler
+// Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
+„Bis zum Frühjahr wird gebaut. Komm wieder, wenn das Dach dicht ist.“ #sprecher:erzaehler
 Drinnen hämmern die Handwerker auf dem Dach. #sprecher:erzaehler
 -> END
 

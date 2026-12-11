@@ -36,7 +36,9 @@ VAR lorenVersucht = false
 === eingang_offen ===
 ~ goldmineOffen = true
 Die Bretter vor dem Stolleneingang sind nur noch angelehnt. Du schiebst sie zur Seite. Die Laterne wirft einen Kreis auf den Fels. #sprecher:erzaehler
-{not logbuchGefunden: Am ersten Balken steckt ein Zettel in Pruitts Schrift: „Hinten in der Kammer liegt noch das Logbuch der letzten Schicht. Lies es.“ #sprecher:erzaehler}
+// Plausibilität (11.12.2026): Pruitt hat die Bretter für euch gelockert, weil ihr am Grab nach dem Fremden gefragt habt;
+// der Zettel sagt, warum im Grubenlogbuch etwas über ihn steht.
+{not logbuchGefunden: Am ersten Balken steckt ein Zettel in Pruitts Schrift: „Für die mit der Laterne. Gideon war Schichtschreiber, er hat auch euren Fremden ins Logbuch geschrieben. Es liegt hinten in der Kammer. Nur bis zur Kammer! Pruitt.“ #sprecher:erzaehler}
 -> END
 
 === logbuch ===

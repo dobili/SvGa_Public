@@ -39,3 +39,18 @@ def test_sprung_zwischen_kante_und_offen():
     assert [b.feld for b in pruefe_szene("probe", szene, {})] == [(2, 0)]
     szene["kante"] = None
     assert pruefe_szene("probe", szene, {}) == []
+
+
+def test_tunnel_und_randspalte_ohne_sprung():
+    """Wüstenstrecke 11.12.2026: Gleis unter einem Tunnelportal und die Randspalte zählen nicht."""
+    szene = {
+        "kante": "klippe",
+        "raster": ["....", "....", "##..", "....", "...."],
+        "objekte": [{"moebel": "cc4Gleis", "feld": [x, 0]} for x in range(4)],
+    }
+    szene["objekte"].append({"moebel": "sb9TunnelportalFlach", "feld": [1, 0]})
+    assert pruefe_szene("probe", szene, {"sb9TunnelportalFlach": {"breite": 16}}) == []
+    szene["raster"] = ["....", "....", "#...", "....", "...."]
+    szene["objekte"].pop()
+    assert pruefe_szene("probe", szene, {}) == []
+    assert art_der_spalte(szene["raster"], 0, 0, set(), frozenset({0})) == "tunnel"

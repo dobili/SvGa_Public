@@ -1464,3 +1464,10 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Haus: Im Wohnzimmer kommt er nicht noch einmal. Nur wenn du schon in den ersten 3 Sekunden
       weitergehst, zeigt das Spiel ihn später noch einmal.
       **Antwort:** „N3450 ok“ oder „N3450: Notiz“.
+- [ ] N3452. **Dunmore weiß vom Pavillon (Schach-Abenteuer, Rückfrage):** In Cedar Creek erzählt
+      Mr. Dunmore in der Drechslerei vom Pavillon in Riverton, der Slick genommen wurde. Bisher
+      wusste er das ohne Quelle. Neu erfunden, damit es einen Grund gibt: Der alte Odum aus
+      Riverton, Slicks Lehrer, hat seine Schachfiguren immer bei Dunmore drechseln lassen; Slick hat
+      Dunmore deshalb geschrieben („Jetzt hat mir sein Junge geschrieben, Slick … Dach hat er,
+      schreibt er“). Schon umgesetzt, Widerspruch genügt; dann suche ich einen anderen Anlass.
+      **Antwort:** „N3452 ok“ oder „N3452: Notiz“.

@@ -52,6 +52,8 @@ export function reiseort(
 export async function reise(lauf: Lauf, daten: Spieldaten, ort: string): Promise<boolean> {
   const seite = lauf.seite;
   const vorher = await liesStand(seite);
+  // Schon in der Stadt (Reiseplan beginnt dort): das Fenster bietet sie nicht an, nichts zu tun.
+  if (findeKarte(daten, vorher.position.karte)?.ort.kennung === ort) return true;
   if (!(await tippe(lauf, seite.getByTestId("abenteuer-reisenknopf"), "Reisen"))) return false;
   const fenster = seite.getByTestId("abenteuer-reisen");
   await fenster.waitFor({ timeout: 5000 }).catch(() => undefined);

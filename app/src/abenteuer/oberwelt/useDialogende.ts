@@ -10,6 +10,7 @@
  * Abhängigkeiten: regeln/dialogvariablen.ts, oberwelt/dialogwirkungen.ts, oberwelt/weltdaten.ts,
  * dialog/stillesende.ts (Übergang ohne Text: kein Fenster), oberwelt/fassungswechsel.ts.
  */
+import { fahreNach } from "./fahrt";
 import { useRef, useState } from "react";
 import type { Dialogvariablen, Wirkungen } from "../dialog/geschichte";
 import { stillesEnde } from "../dialog/stillesende";
@@ -53,7 +54,12 @@ export interface Dialoge {
   /** Öffnet den Dialog „datei.knoten“ aus dem Paket. */
   readonly oeffneDialog: (verweis: string) => void;
   /** Erst der Dialog (Abschied, Ankunft, Sperre), dann der Wechsel, wenn `wenn` erfüllt ist. */
-  readonly oeffneUebergang: (verweis: string, ziel: Ziel, wenn: string | null) => void;
+  readonly oeffneUebergang: (
+    verweis: string,
+    ziel: Ziel,
+    wenn: string | null,
+    fahrzeug?: boolean,
+  ) => void;
   readonly wirkungen: Wirkungen;
   readonly beiDialogende: (variablen: Dialogvariablen) => void;
   /**
@@ -185,7 +191,7 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
   // Zuletzt gesicherte Variablen aus Ink (Zwischenstand): keine Änderung der Hülle.
   const zuletztAusInk = useRef<Abenteuerstand["dialogvariablen"]>({});
   // Ein Übergang mit Dialog (orte.json `dialog`, `wenn`): der Wechsel folgt nach dem Dialog.
-  const uebergang = useRef<{ ziel: Ziel; wenn: string | null } | null>(null);
+  const uebergang = useRef<{ ziel: Ziel; wenn: string | null; fahrzeug: boolean } | null>(null);
   // Der zuletzt geöffnete Dialog („datei.knoten“), für die Rückmeldung nach dem Ergebnis.
   const geoeffnet = useRef<string | null>(null);
   const m = useMerker();
@@ -265,7 +271,10 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     // Juno am Ortsschild zum Ausgang, während sie schon als Begleiterin dastand, 28.11.2026).
     // Wie bisher gewinnt der Übergang, wenn beide da sind (er wechselte zuletzt).
     const wechsel = weiter ?? reise;
-    if (wechsel) k.wechsleKarte(wechsel.karte, wechsel.ausloeser);
+    // Nach Zug, Bus, Fähre, Boot oder reise() zu Fuß ankommen (fahrt.ts, 11.12.2026).
+    const fahrt = weiter ? u?.fahrzeug === true : reise !== null;
+    if (wechsel && fahrt) fahreNach(k, wechsel.karte, wechsel.ausloeser);
+    else if (wechsel) k.wechsleKarte(wechsel.karte, wechsel.ausloeser);
     // Neuer Begleiter (regeln/gefolge.ts), eine neue Fassung der Karte (fassungswechsel.ts) oder eine
     // Figur, deren Bedingung umschlug: Die Karte stellt sich neu auf (wer zur Tür ging, ist dann
     // fort und versperrt sie nicht mehr; das geordnete Archiv ist gleich zu sehen).
@@ -293,8 +302,8 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
   return {
     dialog,
     oeffneDialog: (verweis) => oeffneDialog(verweis),
-    oeffneUebergang: (verweis, ziel, wenn) => {
-      uebergang.current = { ziel, wenn };
+    oeffneUebergang: (verweis, ziel, wenn, fahrzeug = false) => {
+      uebergang.current = { ziel, wenn, fahrzeug };
       oeffneDialog(verweis, true);
     },
     // Die Refs (Spielstand, Merker) liest dialogwirkungen erst, wenn Ink eine Funktion aufruft.

@@ -274,7 +274,7 @@ export function standNachRunde(
       muenzen: stand.muenzen + rundenmuenzen(stand, auftrag, ergebnis, w.bestanden),
       dialogvariablen: {
         ...stand.dialogvariablen,
-        ...variablenNachRunde(auftrag.runde, w.bestanden),
+        ...variablenNachRunde(auftrag.runde, w.bestanden, w.punkte === w.moeglich),
         ...(auftrag.buchraetsel ? { [BUCHRAETSEL_GELOEST]: w.punkte } : {}),
       },
       laufendeAufgaben: null,

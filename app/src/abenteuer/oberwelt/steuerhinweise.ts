@@ -63,6 +63,19 @@ export function faelligerHinweis(stand: Abenteuerstand, lage: Hinweislage): Steu
   return null;
 }
 
+/**
+ * So lange muss ein Hinweis gestanden haben, damit er als gelesen gilt, auch wenn ihn danach ein
+ * Fenster oder ein Kartenwechsel unterbricht. Warum (S1, Durchlauf Akt 1 und 2, 11.12.2026): „Leg
+ * den Daumen auf den Joystick“ kam vor dem Haus und noch einmal im Wohnzimmer, weil der Gang ins
+ * Haus ihn vor dem Ende der Anzeige unterbrach. Kürzer Gezeigtes kommt weiter wieder.
+ */
+export const GELESEN_MS = 3000;
+
+/** Gilt ein Hinweis, der seit `seit` stand, zum Zeitpunkt `jetzt` als gelesen (Millisekunden)? */
+export function gelesen(seit: number, jetzt: number): boolean {
+  return jetzt - seit >= GELESEN_MS;
+}
+
 /** Der Stand mit abgehaktem Hinweis. */
 export function hakeAb(stand: Abenteuerstand, hinweis: Steuerhinweis): Abenteuerstand {
   const variablen = { ...stand.dialogvariablen, [hinweisvariable(hinweis)]: true };

@@ -5,6 +5,8 @@ auf Tamsin und Big Joe, Juno in Slick). Szenen, Tagesabläufe und ``#gehe``/``#s
 stellen nie zwei Figuren auf dasselbe Feld, „0 Befunde“.
 """
 
+import re
+
 from pipeline.abenteuer import feldbelegung
 from pipeline.abenteuer.feldbelegung import GEPRUEFT, alle, befunde, stationen, stehende
 
@@ -49,3 +51,16 @@ def test_main_meldet_null(capsys):
     """Die Befehlszeile endet mit der Zahl der Befunde."""
     assert feldbelegung.main([]) == 0
     assert "0 Befunde" in capsys.readouterr().out
+
+
+def test_schluessel_ohne_zeilennummer():
+    """Schlüssel der gehe-Funde nennen Datei und Knoten, keine Zeilennummer (Meldung S2, 11.12.2026).
+
+    Warum: Mit „summit-city-huette.ink:449“ veraltete der GEPRUEFT-Eintrag, sobald darüber zwei
+    Zeilen dazukamen (449 → 451). Knoten, Karte, Feld und Beteiligte bleiben beim Einfügen gleich.
+    """
+    zeilennummer = re.compile(r"\.ink:\d+")
+    gehe = [f.schluessel for f in alle() if f.art == "gehe"]
+    assert gehe, "Der Fund in der Hütte (victor_krise) sollte noch auftauchen"
+    assert [s for s in gehe + list(GEPRUEFT) if zeilennummer.search(s)] == []
+    assert all(f.angabe.startswith("Zeile ") for f in alle() if f.art == "gehe")

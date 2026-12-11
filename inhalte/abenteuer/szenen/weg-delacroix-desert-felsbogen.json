@@ -46,6 +46,14 @@
     {
       "moebel": "dd6Bruecke1879",
       "feld": [48, 15],
+      "versatz": [0, 34],
+      "zuschnitt": [0, 40, 0, 29],
+      "kollision": false,
+      "id": "brueckeHinten"
+    },
+    {
+      "moebel": "dd6Bruecke1879",
+      "feld": [48, 15],
       "versatz": [0, 44],
       "zuschnitt": [0, 32, 0, 0],
       "vorn": true,
@@ -162,10 +170,6 @@
       "feld": [131, 12]
     },
     {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [57, 19]
-    },
-    {
       "moebel": "dd6KaktusKlein",
       "feld": [66, 21]
     },
@@ -272,9 +276,10 @@
     },
     {
       "moebel": "ds8Kletterseil",
-      "feld": [99, 17],
+      "feld": [98, 18],
       "id": "ereignis32",
-      "vorn": true
+      "vorn": true,
+      "versatz": [0, 6]
     },
     {
       "moebel": "scRucksack",
@@ -1001,8 +1006,14 @@
       "name": "aussichtspunkt",
       "feld": [81, 24]
     },
-    { "name": "aussichtspunkt", "feld": [80, 24] },
-    { "name": "aussichtspunkt", "feld": [82, 24] },
+    {
+      "name": "aussichtspunkt",
+      "feld": [80, 24]
+    },
+    {
+      "name": "aussichtspunkt",
+      "feld": [82, 24]
+    },
     {
       "name": "fundNieten",
       "feld": [52, 21]

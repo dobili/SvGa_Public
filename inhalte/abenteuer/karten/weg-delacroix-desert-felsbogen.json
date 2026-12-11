@@ -13155,6 +13155,34 @@
      "name": "dd6Bruecke1879",
      "type": "moebel",
      "x": 768,
+     "y": 274,
+     "width": 192,
+     "height": 27,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "0,40,0,29"
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "name": "dd6Bruecke1879",
+     "type": "moebel",
+     "x": 768,
      "y": 284,
      "width": 192,
      "height": 64,
@@ -13179,7 +13207,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 768,
@@ -13202,7 +13230,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 784,
@@ -13225,7 +13253,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 800,
@@ -13248,7 +13276,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 816,
@@ -13271,7 +13299,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 832,
@@ -13294,7 +13322,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 848,
@@ -13317,7 +13345,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 33,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 864,
@@ -13340,7 +13368,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 880,
@@ -13363,7 +13391,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 896,
@@ -13386,7 +13414,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 912,
@@ -13409,7 +13437,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 928,
@@ -13432,7 +13460,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "cc4Gleis",
      "type": "moebel",
      "x": 944,
@@ -13455,7 +13483,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "wg5Wegweiser",
      "type": "moebel",
      "x": 96,
@@ -13483,7 +13511,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 1648,
@@ -13506,7 +13534,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 1760,
@@ -13529,7 +13557,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 1872,
@@ -13552,7 +13580,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 43,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 1984,
@@ -13575,7 +13603,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 44,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 2096,
@@ -13589,29 +13617,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 216
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 44,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 912,
-     "y": 304,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 328
       },
       {
        "name": "kollision",
@@ -14270,8 +14275,8 @@
      "id": 67,
      "name": "ds8Kletterseil",
      "type": "moebel",
-     "x": 1584,
-     "y": 272,
+     "x": 1568,
+     "y": 294,
      "width": 16,
      "height": 64,
      "rotation": 0,
@@ -14280,7 +14285,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 328
+       "value": 350
       },
       {
        "name": "kollision",

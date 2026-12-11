@@ -9030,8 +9030,8 @@
      "id": 105,
      "name": "wc14Stellwerk",
      "type": "moebel",
-     "x": 816,
-     "y": 512,
+     "x": 832,
+     "y": 256,
      "width": 64,
      "height": 63,
      "rotation": 0,
@@ -9040,7 +9040,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 567
+       "value": 311
       },
       {
        "name": "kollision",

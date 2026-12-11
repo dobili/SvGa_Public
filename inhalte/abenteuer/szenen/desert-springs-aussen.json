@@ -130,7 +130,7 @@
     },
     {
       "moebel": "wc14Stellwerk",
-      "feld": [51, 32]
+      "feld": [52, 16]
     },
     {
       "moebel": "ds8Gemischtwaren",
@@ -902,7 +902,11 @@
       "name": "motel",
       "feld": [13, 29]
     },
-    { "name": "bahnhof", "feld": [32, 7], "bereich": [19, 6, 36, 8] },
+    {
+      "name": "bahnhof",
+      "feld": [32, 7],
+      "bereich": [19, 6, 36, 8]
+    },
     {
       "name": "tankstelleTuer",
       "feld": [40, 12]

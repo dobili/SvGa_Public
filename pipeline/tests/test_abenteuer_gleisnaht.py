@@ -14,9 +14,11 @@ from pipeline.abenteuer.gleisnaht import (
 )
 from pipeline.abenteuer.weltpuzzle import Naht
 
-# Stand 11.12.2026: 15 offen in anderen Orten (Cedar Creek, Ironwood, Port Delacroix, Riverton,
-# Silicon Bay, Bahndamm), noch nicht durchgesehen; Wüstenstrecke 0.
-OBERGRENZE = 15
+# Stand 11.12.2026 abends: 5 offen, alle auf der Strecke Cedar Creek → Zedernwald → Bahndamm (Gleis
+# endet am Ostrand von Cedar Creek vor dem Wald, Bahndamm-Gleis kommt vom Nordrand ohne Karte).
+# Durchziehen braucht einen Umbau des Zedernwalds (Fenwicks Bank am Trittsteinpfad liegt auf der
+# Trasse) und des Bahndamms; Ironwood → Steinbruch durchgezogen, Weltränder und Tunnel in GEPRUEFT.
+OBERGRENZE = 5
 
 
 def test_offene_befunde_werden_nicht_mehr():
@@ -48,9 +50,21 @@ def test_fortsetzung_auf_der_nachbarkarte():
     nachbar = {"raster": ["....", "....", "....", "...."]}
     naht = Naht("a.west", "ost", "a.ost", "ost", (4, 1))
     aussen = {"a.ost": nachbar}
-    mit = {"a.ost": ({(0, 1), (1, 1)}, set())}
-    ohne = {"a.ost": (set(), set())}
+    mit = {"a.ost": ({(0, 1), (1, 1)}, set(), set())}
+    ohne = {"a.ost": (set(), set(), set())}
     assert _fortsetzung(2, [naht], aussen, mit) is None
     assert "kein Gleis" in _fortsetzung(2, [naht], aussen, ohne)
     assert "neben" in _fortsetzung(9, [naht], aussen, mit)
     assert "keine Nachbarkarte" in _fortsetzung(2, [], aussen, mit)
+
+
+def test_waagrechtes_gleis_am_nordrand_fuehrt_nicht_nach_norden():
+    """Steinbruch: Das Gleis in Reihe 0 und 1 läuft am Nordrand entlang, nicht hinaus."""
+    from pipeline.abenteuer.gleisnaht import gleisfelder
+
+    szene = {"raster": ["....", "....", "....", "...."], "objekte": []}
+    katalog = {"cc4Gleis": {"breite": 16, "hoehe": 32, "art": "gleis", "quelle": "gleis.png"}}
+    szene["objekte"] = [{"moebel": "cc4Gleis", "feld": [x, 0]} for x in range(4)]
+    alle, waagrecht, senkrecht = gleisfelder(szene, katalog)
+    assert randspuren(senkrecht, szene, "nord") == set()
+    assert randspuren(waagrecht, szene, "west") == {0, 1}

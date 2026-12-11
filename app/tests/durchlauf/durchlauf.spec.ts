@@ -36,6 +36,7 @@ import { spielePartie } from "./partie";
 import { Planer } from "./planer";
 import { Protokollant, PROTOKOLL_FENSTER } from "./protokoll";
 import { Randpruefung } from "./randpruefung";
+import { reise, Reiseplan } from "./reise";
 import { Rueckmeldungsbeobachter } from "./rueckmeldung";
 import { blaettereTagebuch, dreheUm, Eiliger } from "./eilig";
 import { Schwaechling } from "./schwach";
@@ -244,6 +245,12 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
   };
   const daten = ladeSpieldaten();
   const planer = new Planer(daten, process.env.DURCHLAUF_NUR_HAUPTQUEST === "1");
+  // Rundgang mit der Monatskarte (reise.ts), etwa durch die fernen Städte nach dem Abspann.
+  const plan = (process.env.DURCHLAUF_REISEPLAN ?? "").split(",").filter(Boolean);
+  const reiseplan = new Reiseplan(
+    plan,
+    Number(process.env.DURCHLAUF_REISE_MINUTEN ?? "8") * MS_JE_MINUTE,
+  );
   const g = neuesFenstergedaechtnis();
   const rueck = new Rueckmeldungsbeobachter();
   if (STAND_DATEI) await spieleStandEin(seite, daten, messung);
@@ -342,6 +349,9 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
         continue;
       }
       await rand.besichtige(lauf, lage);
+      const stadt = reiseplan.faellig();
+      if (stadt && (await reise(lauf, daten, stadt))) continue;
+      if (stadt) reiseplan.nochmal(MS_JE_MINUTE / 2);
       if (!(await mitFrist(weltschritt(lauf, daten, planer), "Welt"))) {
         messung.fund("festgefahren", `Kein Ziel mehr: Stand ${JSON.stringify(stand?.handlung)}`);
         await foto(seite, ordner, `festgefahren-${Date.now()}`);

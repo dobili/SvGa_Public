@@ -5,19 +5,15 @@
  * Rolle im Gesamtbild: Zusatzansicht „abenteuer-partie“ (Vollbild); der Wert ist die Id der Partie
  * in der App. Die Logik bleibt die der App: `usePartie` spielt die Züge des Gegners, führt die
  * Uhr und speichert jeden Zug; die beendete Partie steht wie jede andere in der Partienliste. Die
- * Auswertung rechnet schon während des Spiels und nach dem Ende im Nachlauf weiter
- * (useHintergrundauswertung.ts), damit die Besprechung sofort bereit ist. Hier fehlen mit Absicht Kopfzeile, Zugliste, Werkzeuge,
- * Auswertung, „Neue Partie“ und „Teilen“ (Wunsch des Autors, 10.11.2026). Nach dem Ende führt
- * „Weiter“ in die Oberwelt; dort liest das Spiel das Ergebnis und zeigt seine Ergebniskarte.
+ * Auswertung rechnet im Spiel und im Nachlauf (useHintergrundauswertung.ts). Hier fehlen mit
+ * Absicht Kopfzeile, Zugliste, Werkzeuge, „Neue Partie“ und „Teilen“ (10.11.2026). Nach dem
+ * Ende führt „Weiter“ in die Oberwelt; dort liest das Spiel das Ergebnis (Ergebniskarte).
  * Abhängigkeiten: ui/komponenten/partie/usePartie.ts (Logik), Brettbereich, useLeserzug,
  * Ergebnisblende, partieerweiterungen.ts (Kartenleiste), spiel/uhr.ts, anbindung/Huelle.tsx.
- * Eine beendete Partie lässt sich Zug für Zug nachspielen (◀ ▶ unter dem Brett); so öffnet auch
- * „Meine Partien“ im Tagebuch eine alte Partie (docs/spiel/18, Abschnitt 8).
- * Sonderfälle: Partie ohne Uhr zeigt keine Uhren; Blindschach blendet die Figuren aus; eine
- * unbekannte Id zeigt einen Hinweis und den Weg zurück. Partiemomente der Begegnung (T5,
- * anbindung/Momentzeile.tsx), Schutzengel, Karten und das Tischgespräch (Tischgespraech.tsx)
- * sprechen in den Kopf der Partie: der Satz neben dem Porträt, bei anderen Sprechern deren
- * Porträt (Sprechkopf.tsx, Wunsch des Autors 28.11.2026; vorher Blasen über und unter dem Brett).
+ * Beendete Partien lassen sich nachspielen (◀ ▶), auch aus „Meine Partien“ (docs/spiel/18, 8).
+ * Sonderfälle: ohne Uhr keine Uhren; Blindschach ohne Figuren; unbekannte Id: Hinweis und Weg
+ * zurück. Momente (Momentzeile.tsx), Schutzengel, Karten und Tischgespräch sprechen in den Kopf
+ * der Partie, neben dem Porträt des Sprechers (Sprechkopf.tsx, Wunsch des Autors 28.11.2026).
  * Bedienung mit dem Daumen (docs/spiel/30): Brett und rechte Spalte sind eigene Blöcke; hoch
  * stehen sie untereinander (kein Knopf über dem Brett), quer nebeneinander, das Brett links in
  * voller Höhe (huellenlage.css). Drehen baut nur die Ansicht neu, der Zustand bleibt.
@@ -31,6 +27,8 @@ import { Ergebnisblende } from "../../ui/komponenten/partie/Ergebnisblende";
 import { passendeErweiterungen } from "../../ui/komponenten/partie/partieerweiterungen";
 import { useLeserzug } from "../../ui/komponenten/partie/useLeserzug";
 import { usePartie, type Partiesteuerung } from "../../ui/komponenten/partie/usePartie";
+import { findePartie } from "../../speicher/partien";
+import { useSpeicher } from "../../speicher/speicher";
 import { partieBrettquelle, useAbenteuerBrettstil } from "../brett/useAbenteuerBrettstil";
 import { useZurWelt } from "./zurWelt";
 import { nameNachGegen, tSpiel } from "../texte/texte";
@@ -356,12 +354,19 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   );
 }
 
+/** Das Spielfeld, sobald die Regeln geladen sind: erst hier rechnet usePartie die Stellung. */
+function BereitesSpielfeld({ id }: { readonly id: string }) {
+  const s = usePartie(id);
+  return s.partie ? <Spielfeld s={s} partie={s.partie} /> : null;
+}
+
 /** Die Zusatzansicht; `wert` ist die Id der Partie in der App. */
 export function PartieHuelle({ wert }: { readonly wert: string | null }) {
-  const s = usePartie(wert ?? "");
-  const partie = s.partie;
+  // Erst nur der Speichereintrag: usePartie rechnet die Stellung, bei Märchenfiguren mit den Regeln
+  // (Neuladen mitten im Drachenfest: Absturz, 11.12.2026). Das Brett erst nach dem Laden.
+  const geladen = useSpeicher((z) => z.geladen);
+  const partie = useSpeicher((z) => findePartie(z.daten.spiel, wert ?? ""));
   const blind = partie?.einstellung.abenteuer?.variante === "blind";
-  // Regeln, die erst laden (Märchenfiguren über ffish): das Brett erst danach.
   const bereit = useVariantenbereit(partie?.einstellung.abenteuer?.variante);
   // Brett und Pixelfiguren je Ort und Gegner (docs/spiel/30, Abschnitt 5); Blindschach ohne Stil.
   useAbenteuerBrettstil(partieBrettquelle(partie));
@@ -374,8 +379,8 @@ export function PartieHuelle({ wert }: { readonly wert: string | null }) {
         sprechend={{ zugzahl: partie?.zuege.filter((z) => z.von === "leser").length ?? 0 }}
         klasse={`abenteuer-huelle-partie ${blind ? "abenteuer-huelle-blind" : ""}`}
       >
-        {!s.geladen && <p className="lade">{tSpiel("huelle.laedt")}</p>}
-        {s.geladen && !partie && (
+        {!geladen && <p className="lade">{tSpiel("huelle.laedt")}</p>}
+        {geladen && !partie && (
           <>
             <p className="fehlertext">{tSpiel("huelle.partieFehlt")}</p>
             <Weiterknopf />
@@ -388,7 +393,7 @@ export function PartieHuelle({ wert }: { readonly wert: string | null }) {
             <Weiterknopf />
           </>
         )}
-        {partie && bereit === "bereit" && <Spielfeld s={s} partie={partie} />}
+        {partie && bereit === "bereit" && <BereitesSpielfeld id={partie.id} />}
       </Huelle>
     </TischblasenRahmen>
   );

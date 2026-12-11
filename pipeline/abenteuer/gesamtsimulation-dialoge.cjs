@@ -17,6 +17,7 @@ const {
   kaufeEin,
   spieleFolge,
   rueckmeldeknoten,
+  wiederholungBegrenzt,
 } = require("./gesamtsimulation-ergebnis.cjs");
 const { Story } = require(require("./gesamtsimulation-regeln.cjs").APP);
 const {
@@ -44,7 +45,16 @@ function geschichte(welt, st, datei) {
   welt.geschichten = welt.geschichten || {};
   if (welt.geschichten[datei]) return welt.geschichten[datei];
   const s = new Story(welt.ink[datei]);
-  const binde = (name, f) => s.BindExternalFunction(name, f, false);
+  // In der Vorschau einer Wahl (partieDerWahl) wirkt keine Funktion; nur die Partie wird gemerkt.
+  const binde = (name, f) =>
+    s.BindExternalFunction(
+      name,
+      (...werte) => {
+        if (!st.vorschau) return f(...werte);
+        if (name === "beginnePartie") st.vorschau.partie = werte[0];
+      },
+      false,
+    );
   binde("beginnePartie", (b) => {
     st.folgen.partie = b;
   });
@@ -175,6 +185,43 @@ function waehle(st, wahlen) {
   return Math.floor(zufall(st) * wahlen.length);
 }
 
+/** Höchstens so viele Ink-Schritte schaut die Vorschau einer Wahl voraus. */
+const VORSCHAU_SCHRITTE = 200;
+
+/**
+ * Welche Begegnung startet Wahl `i`? Spielt bis zur nächsten Wahl voraus, ohne Wirkung (st.vorschau,
+ * geschichte), und stellt den Ink-Stand danach wieder her. Beispiel: Gus, „Noch eine, jetzt.“ →
+ * „ironwood.gus“; „Guten Appetit.“ → null.
+ */
+function partieDerWahl(st, s, i) {
+  const vorher = s.state.toJson();
+  st.vorschau = {};
+  try {
+    s.ChooseChoiceIndex(i);
+    for (let n = 0; s.canContinue && n < VORSCHAU_SCHRITTE; n++) s.Continue();
+  } catch {
+    // Ein Fehler in der Vorschau zählt wie keine Partie; der echte Lauf meldet ihn selbst.
+  }
+  const partie = st.vorschau.partie || null;
+  st.vorschau = null;
+  s.state.LoadJson(vorher);
+  return partie;
+}
+
+/**
+ * Die Wahlen, die die Simulation nehmen darf: ohne die, die eine begrenzte Wiederholpartie starten
+ * (wiederholungBegrenzt), solange eine andere bleibt. Ohne begrenzten Gegner alle, ohne Vorschau.
+ */
+function erlaubteWahlen(welt, st, s) {
+  const alle = s.currentChoices.map((_, i) => i);
+  if (st.leser || alle.length < 2 || !(st.gekappt && st.gekappt.size)) return alle;
+  const frei = alle.filter((i) => {
+    const b = partieDerWahl(st, s, i);
+    return !b || !wiederholungBegrenzt(welt, st, b);
+  });
+  return frei.length ? frei : alle;
+}
+
 /**
  * Spielt mit zufälligen Wahlen ab und meldet jeden neu besuchten Knoten (Besuchszahl wie
  * dialog/geschichte.ts, neueKnoten): Der Zeiger nach der letzten Zeile vor END steht auf nichts,
@@ -214,7 +261,8 @@ function spieleAb(welt, st, s, datei, knoten) {
       if (!s.currentChoices.length) return null;
       st.folgen.wahlen += 1;
       st.folgen.offeneFrage = "";
-      s.ChooseChoiceIndex(waehle(st, s.currentChoices));
+      const erlaubt = erlaubteWahlen(welt, st, s);
+      s.ChooseChoiceIndex(erlaubt[waehle(st, erlaubt.map((i) => s.currentChoices[i]))]);
     }
   } catch (e) {
     st.meldungen.add(`Laufzeitfehler ${knoten}: ${e.message}`);

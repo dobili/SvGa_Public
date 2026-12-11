@@ -6155,6 +6155,8 @@
     },
     "sb27DachSolar": {
       "quelle": "spiel/eigene/dach_solarfeld.png",
+      "quelle_fein": "spiel/eigene/f15/dach_solarfeld.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,
@@ -6371,6 +6373,8 @@
     },
     "sa01Tackle": {
       "quelle": "spiel/eigene/altstadt_tackle.png",
+      "quelle_fein": "spiel/eigene/f15/altstadt_tackle.png",
+      "fein": 1.5,
       "breite": 112,
       "hoehe": 144,
       "kollision": true,
@@ -6434,6 +6438,8 @@
     },
     "sa01Kaffeekiosk": {
       "quelle": "spiel/eigene/kaffeekiosk_holz.png",
+      "quelle_fein": "spiel/eigene/f15/kaffeekiosk_holz.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 96,
       "kollision": true,
@@ -6475,6 +6481,8 @@
     },
     "sbKreidezeichnung": {
       "quelle": "spiel/eigene/kreidezeichnung_platz.png",
+      "quelle_fein": "spiel/eigene/f15/kreidezeichnung_platz.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

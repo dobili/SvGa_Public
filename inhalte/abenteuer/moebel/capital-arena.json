@@ -5814,6 +5814,8 @@
     },
     "ca27TurniertafelGross": {
       "quelle": "spiel/eigene/turniertafel_gross.png",
+      "quelle_fein": "spiel/eigene/f15/turniertafel_gross.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,

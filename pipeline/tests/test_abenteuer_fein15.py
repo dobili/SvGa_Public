@@ -34,7 +34,7 @@ GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bild
 FEIN = 1.5
 # Stand 11.12.2026 nach der Wahl des Autors in Mappe 2 (ohne WAHL_ALT); sinkt nur.
 # Scheinwerfer und Serverschrank sind 1×, weil sie auch angeglichen blasser blieben.
-OBERGRENZE = 94
+OBERGRENZE = 81
 # Wahl des Autors 11.12.2026 (Mappe 2): diese Teile bleiben 1× (Bildname ohne Endung).
 WAHL_ALT = {
     "acker_11x18",

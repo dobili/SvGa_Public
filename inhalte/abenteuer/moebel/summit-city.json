@@ -1652,6 +1652,8 @@
     },
     "sc12Gipfelkarten": {
       "quelle": "spiel/eigene/gipfelkarten.png",
+      "quelle_fein": "spiel/eigene/f15/gipfelkarten.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,

@@ -828,6 +828,8 @@
     },
     "gcSeefaehreGemini": {
       "quelle": "spiel/eigene/seefaehre_gemini.png",
+      "quelle_fein": "spiel/eigene/f15/seefaehre_gemini.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 192,
       "hoehe": 112,

@@ -800,6 +800,8 @@
     },
     "gt7SaloonFassade": {
       "quelle": "spiel/eigene/saloon_fassade_abgesackt.png",
+      "quelle_fein": "spiel/eigene/f15/saloon_fassade_abgesackt.png",
+      "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
       "kollision": true,
@@ -1198,6 +1200,8 @@
     },
     "gt8Mietstall": {
       "quelle": "spiel/eigene/fassade_mietstall.png",
+      "quelle_fein": "spiel/eigene/f15/fassade_mietstall.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 128,
       "kollision": true,

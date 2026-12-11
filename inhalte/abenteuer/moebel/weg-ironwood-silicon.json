@@ -2422,6 +2422,8 @@
     },
     "ws01TankstelleWaschanlage": {
       "quelle": "spiel/eigene/tankstelle_waschanlage_tuer.png",
+      "quelle_fein": "spiel/eigene/f15/tankstelle_waschanlage_tuer.png",
+      "fein": 1.5,
       "breite": 192,
       "hoehe": 112,
       "kollision": true,

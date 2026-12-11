@@ -1251,7 +1251,8 @@
       ],
       "enden": ["rand", "station"],
       "dichte": "land",
-      "takt": [240, 480]
+      "takt": [240, 480],
+      "bilder": ["lok+personenwagen+personenwagen"]
     }
   ]
 }

@@ -41,3 +41,22 @@ def test_bedingtes_objekt_sperrt_nur_zugleich():
     assert not _nie_zugleich("nicht ankunftGesehen", "nicht ankunftGesehen")
     assert not _nie_zugleich("ankunftGesehen", "ankunftGesehen")
     assert not _nie_zugleich("nicht ankunftGesehen", "")
+
+
+def test_fahrzeugbilder_aus_dem_paket_und_zugkette(tmp_path, monkeypatch):
+    """Bögen in spiel/fahrzeuge/<pkw|bus|zug>/ zählen, Abbiegebilder nicht; Zugketten am „+“ getrennt."""
+    from pipeline.abenteuer.verkehrsweg import fahrzeugbilder, pruefe_eintrag
+
+    for teil in ("zug/lok", "zug/personenwagen", "pkw/pkw_red", "pkw/pkw_red_abbiegen"):
+        datei = tmp_path / "spiel" / "fahrzeuge" / f"{teil}.png"
+        datei.parent.mkdir(parents=True, exist_ok=True)
+        datei.write_bytes(b"")
+    monkeypatch.setenv("SVGA_PRIVAT", str(tmp_path))
+    bekannt = fahrzeugbilder()
+    assert bekannt == {"lok", "personenwagen", "pkw_red"}
+    netz = {"szene": {"raster": ["...."]}, "katalog": {}, "fahrbahn": set(), "gleis": set(), "ziele": set()}
+    netz |= {"groesse": (4, 1), "fahrzeuge": bekannt}
+    eintrag = {"name": "z", "art": "zug", "route": [[0, 0], [3, 0]], "bilder": ["lok+gueterwagen"]}
+    befunde = pruefe_eintrag(eintrag, netz)
+    assert "Fahrzeugbild gueterwagen fehlt in spiel/fahrzeuge" in befunde
+    assert not any("lok" in b for b in befunde)

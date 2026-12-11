@@ -22,6 +22,7 @@ FARBE_OBERGRENZE, sinkt nur; Ausnahmen mit Grund in FARBE_AUSNAHMEN.
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 
@@ -57,6 +58,17 @@ WAHL_ALT = {
     "wohnhaus_giebel_gruen",
 }
 WAHL_GRUND = "Wahl des Autors 11.12."
+DECKUNG_MIN = 0.9
+DECKUNG_FUSS = 4
+DECKUNG_ALPHA = 128
+DECKUNG_OBERGRENZE = 0
+# Bewusst anderes Motiv; Kollision passt trotzdem (ohne Kollision oder Fuß deckungsgleich), 11.12.2026
+DECKUNG_AUSNAHMEN = {
+    "spiel/eigene/f15/gartentor_eisen_zu.png": "Wahl des Autors (anderes Tor), Kollision nur am Fuß",
+    "spiel/eigene/f15/lattentor_offen.png": "neu gezeichnet (Wahl Gemini), ohne Kollision",
+    "spiel/eigene/f15/kreidezeichnung_platz.png": "neu gezeichnet (Wahl Gemini), Bodenbild ohne Kollision",
+    "spiel/eigene/f15/instrumentenwand.png": "neu gezeichnet (Wahl Gemini), Wandbild ohne Kollision",
+}
 FARBE_TOLERANZ = 0.03
 FARBE_OBERGRENZE = 0
 # Feine Fassungen, deren Mittelwerte aus Formgründen abweichen (Sichtprüfung 11.12.2026):
@@ -66,6 +78,7 @@ FARBE_AUSNAHMEN = {
     "spiel/eigene/fahrrad_kopfueber_fein.png": DUENN,
     "spiel/eigene/fahrrad_steht_fein.png": DUENN,
     "spiel/eigene/lieferrad_fein.png": DUENN,
+    "spiel/eigene/faehre_feuerloescher_f15.png": "Sättigung +0,031: kräftiger, nicht blasser; kleine Palette",
     "spiel/eigene/heizluefter_keller_fein.png": "glühende Heizspirale; angeglichen würde sie grau",
 }
 
@@ -104,22 +117,60 @@ def test_obergrenze_ist_knapp():
 
 @pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")
 def test_masse_der_feinen_fassung():
+    """Exakt aufgerundet fein × 1×-Bildmaß (die App zeichnet mit Maßstab 1/fein ab der linken oberen Ecke)."""
     from PIL import Image
 
     privat = Path(os.environ["SVGA_PRIVAT"])
     falsch = []
-    for name, e in lade_moebel().items():
-        if e.get("fein") != FEIN or "ausschnitt" in e:
-            continue
-        with Image.open(privat / e["quelle_fein"]) as bild:
-            soll = {
-                (round(b * FEIN), round(h * FEIN))
-                for b in (e["breite"], e["breite"] + 1)
-                for h in (e["hoehe"], e["hoehe"] + 1)
-            }
-            if (bild.width, bild.height) not in soll:
-                falsch.append(f"{name}: {bild.width}×{bild.height} statt 1,5 × {e['breite']}×{e['hoehe']}")
+    for quelle, fein, faktor in sorted(_paare()):
+        with Image.open(privat / quelle) as heute, Image.open(privat / fein) as bild:
+            soll = (math.ceil(heute.width * faktor), math.ceil(heute.height * faktor))
+            if bild.size != soll:
+                falsch.append(f"{fein}: {bild.width}×{bild.height} statt {soll[0]}×{soll[1]}")
     assert not falsch, "\n".join(falsch)
+
+
+def _paare() -> set[tuple[str, str, float]]:
+    return {
+        (e["quelle"], e["quelle_fein"], float(e["fein"]))
+        for e in lade_moebel().values()
+        if e.get("quelle_fein")
+    }
+
+
+def _deckung(heute, bild) -> tuple[float, float, int]:
+    """IoU der Deckung, IoU der Fußspalten (unterste DECKUNG_FUSS Spielpixelreihen) und Versatz der
+    Unterkante, in feiner Auflösung gegen den vergrößerten 1×-Umriss (nächster Nachbar)."""
+    import numpy as np
+    from PIL import Image
+
+    alt = np.array(heute.convert("RGBA").resize(bild.size, Image.Resampling.NEAREST))[..., 3] > 0
+    neu = np.array(bild.convert("RGBA"))[..., 3] > DECKUNG_ALPHA
+    iou = (neu & alt).sum() / max(1, (neu | alt).sum())
+    za, zn = np.nonzero(alt.any(1))[0], np.nonzero(neu.any(1))[0]
+    unten = int(za.max()) if len(za) else 0
+    versatz = abs(unten - int(zn.max())) if len(zn) else unten
+    band = slice(max(0, unten - math.ceil(DECKUNG_FUSS * bild.height / heute.height) + 1), unten + 1)
+    fa, fn = alt[band].any(0), neu[band].any(0)
+    return float(iou), float((fa & fn).sum() / max(1, (fa | fn).sum())), versatz
+
+
+@pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")
+def test_deckungsgleich():
+    """Vorgabe des Autors 11.12.2026: Kollision, Sortierlinie, Teilbereiche usw. passen unverändert,
+    also gleiche Form, gleicher Fuß, gleiche Lage wie die 1×-Fassung (privat: fein15_deckung.py)."""
+    from PIL import Image
+
+    privat = Path(os.environ["SVGA_PRIVAT"])
+    abweichend = []
+    for quelle, fein, _ in sorted(_paare()):
+        if fein in DECKUNG_AUSNAHMEN:
+            continue
+        with Image.open(privat / quelle) as heute, Image.open(privat / fein) as bild:
+            iou, fuss, versatz = _deckung(heute, bild)
+        if iou < DECKUNG_MIN or fuss < DECKUNG_MIN or versatz:
+            abweichend.append(f"{fein}: Deckung {iou:.2f}, Fuß {fuss:.2f}, Unterkante ±{versatz}")
+    assert len(abweichend) <= DECKUNG_OBERGRENZE, "\n".join(abweichend)
 
 
 def _sat_hell(bild) -> tuple[float, float]:

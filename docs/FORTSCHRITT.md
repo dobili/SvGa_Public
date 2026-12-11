@@ -1,3 +1,9 @@
+Stand: 11.12.2026 nachmittags (Haupt-Chat): **0.3.195** auf beta. Durchgehende Wüstenstrecke (S1):
+Port Delacroix → Durchgangsbahnhof Canyonpfad → Tunnel → Felsbogen mit Brücke → Bahnhof Desert
+Springs (Prellbock); Containerhaus und Bretterhütte am Ostrand von Desert Springs weichen der Trasse;
+neue Prüfung gleisnaht (Gleis setzt sich an der Kartengrenze fort). Alle Prüfungen grün (pytest 2971,
+App 5398). Nächster Schritt: 15 Gleisnaht-Befunde anderer Orte (S1), Lauf Desert Springs (S4).
+
 Stand: 11.12.2026 nachmittags (Haupt-Chat): **0.3.194** auf beta. Canyon: Gleis im Felsbogen auf
 einer Höhe, Bohlendeck unter der Brücke, Felsbogen mit Kollision, Prüfung gleishoehe (S1);
 Limonadenglas im Pavillon erreichbar; Märchenpartie nach dem Neuladen läuft weiter (S4, vorher

@@ -481,7 +481,7 @@
     },
     {
       "name": "limonadenglas",
-      "feld": [5, 20],
+      "feld": [20, 20],
       "auf_moebel": true
     }
   ],

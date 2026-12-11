@@ -301,8 +301,9 @@ export function aktionFuerZiel(
 }
 
 /**
- * Geht an ein Ding heran (auf sein Feld, wenn es frei ist, sonst daneben mit Blick darauf) und
- * wartet, bis der Aktionsknopf erscheint, der dieses Ding meint (`name`, aktionFuerZiel).
+ * Geht an ein Ding heran (auf sein Feld, wenn es frei ist, sonst daneben mit Blick darauf, eine
+ * Figur auch über die Theke) und wartet, bis der Aktionsknopf erscheint, der dieses Ding meint
+ * (`name`, aktionFuerZiel).
  * Ausgabe: "aktion" (Knopf da), "fenster", "keinWeg", "aufgehalten" oder "ohneAktion" (steht
  * davor, aber kein Knopf für dieses Ding).
  */
@@ -313,14 +314,22 @@ export async function geheAn(
   name?: string,
 ): Promise<Gang | "aktion" | "ohneAktion"> {
   const plaetze = new Map<string, { platz: Kachelort; blick: Richtung | null }>();
+  const merke = (platz: Kachelort, blick: Richtung | null) => {
+    const schluessel = `${platz.x},${platz.y}`;
+    if (wissen.frei(platz.x, platz.y) && !plaetze.has(schluessel))
+      plaetze.set(schluessel, { platz, blick });
+  };
+  // Figuren spricht man auch über die Theke an, zwei Felder weit (ausloeserebene.ts, ueberTheke):
+  // Okoro hinter seiner Theke war sonst nur durch eine Lücke erreichbar, die der Held nicht
+  // nimmt (Akt-2-Lauf 11.12.2026, je eine Minute „aufgehalten“).
+  const figur = wissen.dinge.some((d) => d.name === name && d.typ === "figur");
   for (const f of felder) {
-    if (wissen.frei(f.x, f.y)) plaetze.set(`${f.x},${f.y}`, { platz: f, blick: null });
+    if (wissen.frei(f.x, f.y)) merke(f, null);
     for (const r of RICHTUNGEN) {
       const n = { x: f.x - VERSATZ[r].x, y: f.y - VERSATZ[r].y };
-      const schluessel = `${n.x},${n.y}`;
-      if (wissen.frei(n.x, n.y) && !plaetze.has(schluessel)) {
-        plaetze.set(schluessel, { platz: n, blick: r });
-      }
+      merke(n, r);
+      if (figur && !wissen.frei(n.x, n.y))
+        merke({ x: n.x - VERSATZ[r].x, y: n.y - VERSATZ[r].y }, r);
     }
   }
   // Bis zu drei Plätze: Von manchen Seiten trifft der Blick das Ding nicht (hohe Möbel).

@@ -239,7 +239,7 @@ Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
 - nadelRiverton > 0:
     ~ return "Riverton done! I've already signed us up for Ironwood. Four boards."
 - endeAkt1Gesehen:
-    ~ return "Cedar Creek is behind you. There's still room in the trophy case for a cup. Just saying."
+    ~ return "Cedar Creek is behind you. To Riverton it's through the cedar woods; the trail starts at the dock in Cedar Creek."
 - else:
     ~ return "Saturday, Cedar Creek. Be on time, or I blow the whistle."
 }
@@ -594,6 +594,8 @@ While the others pack up, you take the board out of your bag and lay it on a des
 - Juno left the club journal out for you, open at your page. You turn to a new one. #sprecher:erzaehler #musik:aus
 In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch
 ~ schreibeTagebuch("besserWerden")
+// Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
+Your phone buzzes. Mom: “Coach Delgado called. Come home, I'm in the living room.” #sprecher:erzaehler #klang:handy
 -> END
 
 === victor_weg ===

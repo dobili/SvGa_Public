@@ -366,7 +366,7 @@ He says it lightly. But he doesn't look at you as he says it. #sprecher:erzaehle
 Take the board with you, child. Wherever it is, I am. #sprecher:ambrose #stimmung:nachdenklich
 I can't go any further. #sprecher:ambrose #stimmung:nachdenklich #pause
 I have tried. #sprecher:ambrose #stimmung:still
-From downstairs Mom calls: “{held}? The pizza's warm! Bring your board.” #sprecher:erzaehler
+From the living room downstairs Mom calls: “{held}? The pizza's warm! Bring your board.” #sprecher:erzaehler
 -> END
 
 === ambrose_rat ===

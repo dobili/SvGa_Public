@@ -243,7 +243,7 @@ Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 - nadelRiverton > 0:
     ~ return "Riverton geschafft! Für Ironwood hab ich uns schon angemeldet. Vier Bretter."
 - endeAkt1Gesehen:
-    ~ return "Cedar Creek hast du hinter dir. In der Vitrine ist noch Platz für einen Pokal. Ich sag's nur."
+    ~ return "Cedar Creek hast du hinter dir. Nach Riverton geht es durch den Zedernwald, der Weg fängt am Steg in Cedar Creek an."
 - else:
     ~ return "Samstag Cedar Creek. Pünktlich sein, sonst pfeife ich."
 }
@@ -598,6 +598,8 @@ Während die anderen einpacken, holst du das Brett aus der Tasche und legst es a
 - Juno hat das Clubtagebuch für dich liegen lassen, aufgeschlagen bei deiner Seite. Du schlägst eine neue auf. #sprecher:erzaehler #musik:aus
 In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch
 ~ schreibeTagebuch("besserWerden")
+// Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
+Dein Handy summt. Mama: „Coach Delgado hat angerufen. Komm heim, ich bin im Wohnzimmer.“ #sprecher:erzaehler #klang:handy
 -> END
 
 === victor_weg ===

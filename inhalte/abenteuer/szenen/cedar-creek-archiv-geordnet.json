@@ -147,6 +147,16 @@
       "auf_moebel": true
     },
     {
+      "name": "karton1858",
+      "feld": [4, 8],
+      "auf_moebel": true
+    },
+    {
+      "name": "karton1858",
+      "feld": [5, 8],
+      "auf_moebel": true
+    },
+    {
       "name": "wasserfleck",
       "feld": [7, 3]
     },

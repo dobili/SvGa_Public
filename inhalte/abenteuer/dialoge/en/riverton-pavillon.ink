@@ -36,6 +36,7 @@ VAR slickAbschiedGesehen = false
 VAR londonNachgespraechGesehen = false
 VAR reiheTamsinBestanden = false
 VAR reiheRayBestanden = false
+VAR reiheRayFehlerfrei = false
 VAR slickBeobachtenBestanden = false
 VAR ausgangRivertonClubkampf = ""
 VAR nadelRiverton = 0
@@ -453,7 +454,7 @@ Lemonade glasses stand in a row on the railing, each with a note: “Slick vs. R
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Ray, sonst wie bisher.
 === ray_reihe_danach ===
 {not reiheRayBestanden: -> ray}
-Solved. Mr. Odum would have built you a can trophy. #sprecher:ray #stimmung:laechelt
+{reiheRayFehlerfrei:Every puzzle solved. Mr. Odum would have built you a can trophy.|Solved. Mr. Odum would have built you a can trophy.} #sprecher:ray #stimmung:laechelt
 Slick's playing for the pin. He's already waiting for you. #sprecher:ray #stimmung:nachdenklich
 -> END
 

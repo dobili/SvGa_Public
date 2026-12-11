@@ -17,6 +17,17 @@ import type { Feld } from "./belebung";
 import { fusskachel } from "./heldkoerper";
 import type { Moebel } from "./moebel";
 import {
+  bildnummer,
+  fahrzeuglaenge,
+  himmelVon,
+  KUPPLUNG_PX,
+  ladeFahrzeugbilder,
+  teileVon,
+  VORGABEBILDER,
+  wagenlaenge,
+  type Fahrzeugbild,
+} from "./fahrzeugbogen";
+import {
   FAHRZEUGLAENGE,
   fahreAb,
   lageVon,
@@ -28,7 +39,15 @@ import {
   type Sicht,
   type Verkehr,
 } from "./verkehr";
-import { gegenspur, laenge, liesRouten, streckeZu, type Lage, type Route } from "./verkehrsroute";
+import {
+  gegenspur,
+  laenge,
+  lageBei,
+  liesRouten,
+  streckeZu,
+  type Lage,
+  type Route,
+} from "./verkehrsroute";
 
 /** Platzhalter: Textur und Farbe, bis ein Bild da ist. */
 const PLATZHALTER = "verkehr:platzhalter";
@@ -36,15 +55,34 @@ const PLATZHALTER_FARBE = 0x8a3b2e;
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
 const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
+/**
+ * Züge stehen mit den Rädern auf den Schienen: Die Route liegt auf der unteren Gleisreihe, die
+ * Unterkante des Wagens gehört etwa auf y 21 des 32 hohen Gleisbilds (S3), also 11 px über die
+ * Unterkante der Routenreihe (Foto 11.12.2026, Desert Springs).
+ */
+const GLEISHOEHE_PX = 11;
 
+/** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
+const randblende = (r: Route, strecke: number): number =>
+  Phaser.Math.Clamp(Math.min(strecke, laenge(r) - strecke), 0, 1);
+
+/** Texturschlüssel eines Fahrzeugbogens. */
+const bogenschluessel = (teil: string) => `fahrzeug:${teil}`;
+
+/** Ein Fahrzeug im Bild: ein Bild je Wagen (Auto: eins), dazu der Körper, der den Helden sperrt. */
 interface Darstellung {
-  readonly bild: Phaser.GameObjects.Image;
+  readonly bilder: Phaser.GameObjects.Image[];
   readonly sperre: Phaser.GameObjects.Rectangle;
 }
 
-/** Alle Routen der Karte mit ihren Gegenspuren (Gegenverkehr, `gegen`). */
+/**
+ * Alle Routen der Karte mit ihren Gegenspuren (Gegenverkehr, `gegen`); Routen ohne `bilder`
+ * bekommen die Vorgabebilder ihrer Art (fahrzeugbogen.ts).
+ */
 export function routenMitGegenverkehr(karte: object): Route[] {
-  return liesRouten(karte).flatMap((r) => (r.gegen > 0 ? [r, gegenspur(r)] : [r]));
+  return liesRouten(karte)
+    .map((r) => (r.bilder.length ? r : { ...r, bilder: VORGABEBILDER[r.art] ?? [] }))
+    .flatMap((r) => (r.gegen > 0 ? [r, gegenspur(r)] : [r]));
 }
 
 /** Proben setzen `window.__verkehrSofort = true`: kein Warten auf den ersten Takt. */
@@ -66,6 +104,10 @@ export class Verkehrsschicht {
   private readonly verkehr: Verkehr;
   private readonly darstellungen = new Map<number, Darstellung>();
   private readonly gruppe: Phaser.Physics.Arcade.StaticGroup;
+  /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
+  private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
+  private bereit = false;
+  private uhr = 0;
 
   constructor(
     private readonly szene: Phaser.Scene,
@@ -78,6 +120,7 @@ export class Verkehrsschicht {
     this.gruppe = szene.physics.add.staticGroup();
     szene.physics.add.collider(held, this.gruppe);
     if (!szene.textures.exists(PLATZHALTER)) this.erzeugePlatzhalter();
+    if (!this.leer) void this.ladeBoegen();
     // Fotos und Proben (verkehrsfoto.spec.ts): das erste Fahrzeug je Route kommt sofort.
     if (!verkehrSofort()) return;
     for (const r of this.verkehr.routen) this.verkehr.bisNaechstes.set(r.name, 0);
@@ -96,7 +139,8 @@ export class Verkehrsschicht {
 
   /** Ein Bild weiter; belegt sind Held, Figuren, Begleiter und was die Belebung meldet (tierweg.ts). */
   aktualisiere(deltaMs: number, held: Feld, belebung?: Belegt): void {
-    if (this.leer) return;
+    if (this.leer || !this.bereit) return;
+    this.uhr += deltaMs / MS_JE_S;
     const belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     for (const f of schrittVerkehr(this.verkehr, dt, this.sicht(), belegt)) this.entferne(f);
@@ -105,16 +149,24 @@ export class Verkehrsschicht {
 
   /** Bilder der Fahrzeuge (Probe verkehrsfoto.spec.ts): Lage, Tiefe, Sichtbarkeit, Textur. */
   bildlagen(): readonly object[] {
-    return [...this.darstellungen.values()].map(({ bild: b }) => ({
-      x: b.x,
-      y: b.y,
-      tiefe: b.depth,
-      sichtbar: b.visible,
-      alpha: b.alpha,
-      textur: b.texture.key,
-      rahmen: b.frame.name,
-      breite: b.displayWidth,
-    }));
+    return [...this.darstellungen.values()]
+      .map(({ bilder: [b = null] }) => b)
+      .flatMap((b) =>
+        b
+          ? [
+              {
+                x: b.x,
+                y: b.y,
+                tiefe: b.depth,
+                sichtbar: b.visible,
+                alpha: b.alpha,
+                textur: b.texture.key,
+                rahmen: b.frame.name,
+                breite: b.displayWidth,
+              },
+            ]
+          : [],
+      );
   }
 
   /** Story-Fahrt `ankunft`: ein Fahrzeug der Route fährt bis zu ihrem Halt und bleibt dort stehen. */
@@ -132,8 +184,36 @@ export class Verkehrsschicht {
     return f !== undefined;
   }
 
-  /** Länge eines Fahrzeugbildes in Feldern: Bildbreite bei Blick zur Seite, sonst Bildhöhe. */
+  /**
+   * Lädt die Bögen aller Bilder der Routen aus dem Paket und dann in Phaser; danach fährt der
+   * Verkehr. Ohne Bögen (ohne gekaufte Grafik) fahren Katalogbilder oder Platzhalter.
+   */
+  private async ladeBoegen(): Promise<void> {
+    try {
+      this.boegen = await ladeFahrzeugbilder(this.verkehr.routen.flatMap((r) => r.bilder));
+    } catch (fehler) {
+      console.warn("Fahrzeugbögen nicht geladen", fehler);
+    }
+    const lader = this.szene.load;
+    const neu = Object.entries(this.boegen).filter(
+      ([t]) => !this.szene.textures.exists(bogenschluessel(t)),
+    );
+    for (const [teil, b] of neu) {
+      const groesse = { frameWidth: b.angabe.zelle, frameHeight: b.angabe.zelle };
+      lader.spritesheet(bogenschluessel(teil), b.adresse, groesse);
+    }
+    if (neu.length === 0) {
+      this.bereit = true;
+      return;
+    }
+    lader.once(Phaser.Loader.Events.COMPLETE, () => (this.bereit = true));
+    lader.start();
+  }
+
+  /** Länge eines Fahrzeugs in Feldern: aus dem Bogen, sonst Katalogbild (Breite oder Höhe). */
   private laenge(bild: string): number {
+    const ausBogen = fahrzeuglaenge(bild, this.boegen, this.kachel);
+    if (ausBogen !== null) return ausBogen;
     const m = this.moebel.find((x) => x.name === bild);
     if (!m) return FAHRZEUGLAENGE;
     const seitlich = bildblick(m) !== "oben" && bildblick(m) !== "unten";
@@ -152,21 +232,63 @@ export class Verkehrsschicht {
     const l = lageVon(f);
     const k = this.kachel;
     const mitte = { x: (l.x + 0.5) * k, y: (l.y + 0.5) * k };
-    const fuss = mitte.y + k / 2;
-    d.bild.setPosition(mitte.x, fuss).setDepth(fuss);
-    // Am Anfang und Ende der Route (Bahnhof, Depot) blendet es über ein Feld ein und aus.
-    const rand = Math.min(f.strecke, laenge(f.route) - f.strecke);
-    d.bild.setAlpha(Phaser.Math.Clamp(rand, 0, 1));
-    const blick = bildblick(this.moebel.find((x) => x.name === f.bild));
-    const gespiegelt = blick === "links" ? nachRechts(l) : blick === "rechts" && !nachRechts(l);
-    d.bild.setFlipX(gespiegelt && !senkrecht(l));
-    if (d.bild.texture.key === PLATZHALTER) d.bild.setAngle(senkrecht(l) ? 90 : 0);
+    if (this.mitBoegen(f.bild)) this.zeigeBoegen(f, d);
+    else this.zeigeKatalogbild(f, d.bilder[0], l, randblende(f.route, f.strecke));
     const lang = f.laenge * k;
     const [breite, hoehe] = senkrecht(l) ? [k, lang] : [lang, k];
     d.sperre.setPosition(mitte.x, mitte.y).setSize(breite, hoehe);
     const koerper = d.sperre.body as Phaser.Physics.Arcade.StaticBody;
     koerper.setSize(breite, hoehe).position.set(mitte.x - breite / 2, mitte.y - hoehe / 2);
     koerper.enable = !this.ueberlapptHeld(koerper);
+  }
+
+  /** Haben alle Wagen des Fahrzeugs einen Bogen? */
+  private mitBoegen(bild: string): boolean {
+    return teileVon(bild).every((t) => this.boegen[t] !== undefined);
+  }
+
+  /**
+   * Wagen für Wagen von vorn nach hinten auf der Route (Züge biegen so sauber um die Ecke): Spalte
+   * nach der eigenen Richtung, Fahrbild nach der Zeit, Unterkante des Wagens auf der Unterkante
+   * des Felds (Tiefe danach), Züge mit ihrer Lage auf dem Gleis. Jeder Wagen blendet für sich
+   * am Routenende aus und am Anfang ein (ein Zug fährt Wagen für Wagen in den Bahnhof).
+   */
+  private zeigeBoegen(f: Fahrzeug, d: Darstellung): void {
+    const k = this.kachel;
+    let vorn = f.strecke + f.laenge / 2;
+    teileVon(f.bild).forEach((teil, i) => {
+      const b = this.boegen[teil];
+      const bild = d.bilder[i];
+      if (!b || !bild) return;
+      const lang = wagenlaenge(b.angabe) / k;
+      const strecke = vorn - lang / 2;
+      const l = lageBei(f.route, strecke);
+      vorn -= lang + KUPPLUNG_PX / k;
+      const unten = b.angabe.unten[himmelVon(l.richtung)] ?? b.angabe.zelle;
+      const fuss = (l.y + 1) * k - (f.route.art === "zug" ? GLEISHOEHE_PX : 0);
+      bild.setFrame(bildnummer(b.angabe, l.richtung, this.uhr));
+      bild.setPosition((l.x + 0.5) * k, fuss - (unten - b.angabe.mitte[1])).setDepth(fuss);
+      bild.setAlpha(randblende(f.route, strecke));
+    });
+  }
+
+  /** Bis zu den Bögen: Katalogbild (gespiegelt nach Blick) oder Platzhalter, auf der Fußlinie. */
+  private zeigeKatalogbild(
+    f: Fahrzeug,
+    bild: Phaser.GameObjects.Image | undefined,
+    l: Lage,
+    alpha: number,
+  ): void {
+    if (!bild) return;
+    const fuss = (l.y + 1) * this.kachel;
+    bild
+      .setPosition((l.x + 0.5) * this.kachel, fuss)
+      .setDepth(fuss)
+      .setAlpha(alpha);
+    const blick = bildblick(this.moebel.find((x) => x.name === f.bild));
+    const gespiegelt = blick === "links" ? nachRechts(l) : blick === "rechts" && !nachRechts(l);
+    bild.setFlipX(gespiegelt && !senkrecht(l));
+    if (bild.texture.key === PLATZHALTER) bild.setAngle(senkrecht(l) ? 90 : 0);
   }
 
   /** Liegt der Körper schon auf dem Helden? Dann sperrt er nicht (nie einklemmen). */
@@ -181,6 +303,17 @@ export class Verkehrsschicht {
   }
 
   private neueDarstellung(f: Fahrzeug): Darstellung {
+    const sperre = this.szene.add.rectangle(0, 0, this.kachel, this.kachel).setVisible(false);
+    this.gruppe.add(sperre);
+    const bilder = this.mitBoegen(f.bild)
+      ? teileVon(f.bild).map((t) => this.szene.add.image(0, 0, bogenschluessel(t), 0))
+      : [this.katalogbild(f)];
+    const d = { bilder, sperre };
+    this.darstellungen.set(f.id, d);
+    return d;
+  }
+
+  private katalogbild(f: Fahrzeug): Phaser.GameObjects.Image {
     const m = this.moebel.find((x) => x.name === f.bild);
     const mitBild = m !== undefined && this.szene.textures.exists(m.schluessel);
     const bild = mitBild
@@ -189,18 +322,14 @@ export class Verkehrsschicht {
     bild.setOrigin(0.5, 1);
     // Bögen sind feiner als das Spielraster (feinbild.ts): auf das Katalogmaß bringen.
     if (mitBild) bild.setDisplaySize(m.angabe.breite, m.angabe.hoehe);
-    const sperre = this.szene.add.rectangle(0, 0, this.kachel, this.kachel).setVisible(false);
-    this.gruppe.add(sperre);
-    const d = { bild, sperre };
-    this.darstellungen.set(f.id, d);
-    return d;
+    return bild;
   }
 
   private entferne(f: Fahrzeug): void {
     const d = this.darstellungen.get(f.id);
     if (!d) return;
     this.gruppe.remove(d.sperre, true, true);
-    d.bild.destroy();
+    for (const bild of d.bilder) bild.destroy();
     this.darstellungen.delete(f.id);
   }
 

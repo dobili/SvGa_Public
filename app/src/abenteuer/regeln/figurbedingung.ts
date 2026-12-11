@@ -27,7 +27,8 @@ function bedingungVon(
   objekt: Kartenobjekt,
   bedingungZu: (name: string) => string | undefined,
 ): string | undefined {
-  if (objekt.type === "moebel") {
+  // Verkehrsrouten (oberwelt/verkehrsroute.ts) tragen `wenn` wie Möbel: Umzugs-LKW, Story-Strecken.
+  if (objekt.type === "moebel" || objekt.type === "verkehr") {
     const wert = objekt.properties?.find((e) => e.name === "wenn")?.value;
     return typeof wert === "string" ? wert : undefined;
   }

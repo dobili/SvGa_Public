@@ -8,7 +8,7 @@
  * Aufruf (nach npm run build mit ABENTEUER_PRIVAT; Stand aus aktstand.cjs, etwa --akt 4):
  *   PROBE_STAND=/tmp/akt4.json VERKEHR_ORDNER=/tmp/verkehr CHROMIUM_PFAD=… \
  *     npx playwright test --config playwright.durchlauf.config.ts verkehrsfoto
- * Die Probe wartet (bis 150 s), bis ein Fahrzeug höchstens 3 Felder vom Helden entfernt ist.
+ * Die Probe wartet (bis 150 s), bis ein Fahrzeug höchstens 5 Felder vom Helden entfernt ist.
  * Weitere Angaben: VERKEHR_STELLE="karte,x,y,datei" für eine eigene Stelle, VERKEHR_SEKUNDEN
  * (Mindestwartezeit, Vorgabe 0), VERKEHR_SERIE (Fotos je Stelle im Abstand von 1 s).
  * Fotos nur lokal oder im privaten Repository (Paketbilder). Nicht in CI.
@@ -31,7 +31,7 @@ const ABSTAND_MS = 1000;
 const FOTO_MS = 20 * 60_000;
 const KACHEL = 16;
 /** Ein Fahrzeug gilt als nah, wenn seine Bildmitte so viele Felder vom Helden entfernt ist. */
-const NAH_FELDER = 3;
+const NAH_FELDER = 5;
 const NAH_WARTEN_MS = 150_000;
 const POLL_MS = 100;
 
@@ -49,6 +49,8 @@ const STELLEN: readonly Stelle[] = [
   { karte: "wegDesertSummit.diner", x: 70, y: 18, datei: "highway" },
   // Held auf der Fahrbahn: Das Auto hält vor ihm (Auftrag: halten, wenn jemand im Weg steht).
   { karte: "desertSprings.aussen", x: 24, y: 20, datei: "halt" },
+  // Zug am Bahnsteig (Kette aus Lok und Wagen, S3-Bögen).
+  { karte: "desertSprings.aussen", x: 44, y: 7, datei: "zug" },
 ];
 
 function stellen(): readonly Stelle[] {

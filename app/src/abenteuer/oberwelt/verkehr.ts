@@ -105,8 +105,8 @@ export function mittenabstand(a: Pick<Fahrzeug, "laenge">, b: Pick<Fahrzeug, "la
 export function wegFrei(f: Fahrzeug, v: Verkehr, belegt: Belegt): boolean {
   // Von der Mitte bis VORSCHAU Felder vor der Front: Wer seitlich an die Front tritt, zählt auch.
   const bis = f.laenge / 2 + VORSCHAU;
-  for (let voraus = 0; voraus <= bis; voraus++) {
-    const feld = feldVon(lageBei(f.route, f.strecke + voraus));
+  for (let voraus = 0; voraus < bis + 1; voraus++) {
+    const feld = feldVon(lageBei(f.route, f.strecke + Math.min(voraus, bis)));
     if (belegt(feld.x, feld.y)) return false;
   }
   const vorn = vordermann(f, v);
@@ -130,7 +130,7 @@ function neuesTempo(f: Fahrzeug, frei: boolean, dt: number): number {
   return Math.min(ziel, f.tempo + BESCHLEUNIGUNG * dt);
 }
 
-/** Bewegt ein Fahrzeug; hält an `haltBei` (Story-Fahrt). Ausgabe: true, wenn es am Ende ist. */
+/** Bewegt ein Fahrzeug; hält an `haltBei` (Story-Fahrt). Ausgabe: true, wenn es ganz am Ende ist. */
 function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
   const frei = wegFrei(f, v, belegt);
   f.tempo = neuesTempo(f, frei, dt);
@@ -146,7 +146,7 @@ function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
     f.tempo = 0;
   }
   f.strecke = neu;
-  return f.strecke >= laenge(f.route);
+  return f.strecke - f.laenge / 2 >= laenge(f.route); // erst, wenn auch das Heck am Ende ist
 }
 
 /** Setzt ein neues Fahrzeug an den Anfang der Route, wenn der Anfang frei ist. */

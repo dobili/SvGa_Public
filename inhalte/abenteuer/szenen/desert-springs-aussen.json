@@ -721,7 +721,7 @@
       "feld": [5, 19]
     },
     {
-      "moebel": "wsrAutoLinks1",
+      "moebel": "dsDotsAuto",
       "feld": [1, 20],
       "bauteil_ok": true,
       "id": "dotsAuto",
@@ -898,7 +898,11 @@
       "name": "motel",
       "feld": [13, 29]
     },
-    { "name": "bahnhof", "feld": [32, 7], "bereich": [19, 6, 36, 8] },
+    {
+      "name": "bahnhof",
+      "feld": [32, 7],
+      "bereich": [19, 6, 36, 8]
+    },
     {
       "name": "tankstelleTuer",
       "feld": [40, 12]

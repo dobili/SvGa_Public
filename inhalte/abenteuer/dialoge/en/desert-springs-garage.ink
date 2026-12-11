@@ -75,6 +75,7 @@ VAR revancheDesertSprings = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR reiheDotFehlerfrei = false
 
 // ---------------------------------------------------------------- Vor der Versöhnung
 
@@ -518,8 +519,8 @@ Now the game is finished. #sprecher:dot #stimmung:nachdenklich
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dot, dann weiter wie bisher.
 === dot_reihe_danach ===
 {not reiheDotBestanden: -> dot}
-// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %, deshalb kein „alles richtig“.
-Most of your moves landed. Like letters that arrive, honey. #sprecher:dot #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+{reiheDotFehlerfrei:Every move landed. Like a letter that arrives, honey.|Most of your moves landed. Like letters that arrive, honey.} #sprecher:dot #stimmung:laechelt
 Mira's waiting for her club match. But first something else. #sprecher:dot #stimmung:nachdenklich
 -> dot
 

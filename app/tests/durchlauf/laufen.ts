@@ -34,6 +34,11 @@ const ZUSCHLAG_MS = 2500;
 const NOTFALL_MS = 5000;
 /** So oft plant der Durchlauf auf einer Strecke um, bevor er aufgibt. */
 const MAX_UMWEGE = 12;
+/**
+ * Beginnt ein Gang so oft auf derselben Kachel, pendelt der Held (etwa zwischen zwei Kacheln an
+ * einer Kante); dann sperrt der Gang die nächste Kachel seines Wegs und plant anders.
+ */
+const PENDEL_AB = 3;
 /** So lange drückt der Held zum Umdrehen (ms). */
 const DREHEN_MS = 90;
 /** So viele Plätze an einem Ding versucht der Held, so oft sieht er je Platz nach dem Aktionsknopf. */
@@ -189,6 +194,7 @@ export async function geheZu(
   ziele: readonly Kachelort[],
 ): Promise<Gang> {
   const gesperrt = new Set<string>();
+  const starts = new Map<string, number>();
   let szene: string | undefined;
   for (let umweg = 0; umweg <= MAX_UMWEGE; umweg++) {
     const lage = await bereiteLage(lauf.seite);
@@ -211,6 +217,14 @@ export async function geheZu(
     if (!weg) return gesperrt.size > 0 ? "aufgehalten" : "keinWeg";
     const { richtung, kacheln } = geradesStueck(weg);
     const ende = kacheln[kacheln.length - 1] as Kachelort;
+    const start = (starts.get(lage.kachel) ?? 0) + 1;
+    starts.set(lage.kachel, start);
+    const naechste = kacheln[1];
+    if (start > PENDEL_AB && naechste) {
+      gesperrt.add(`${naechste.x},${naechste.y}`);
+      lauf.messung.log(`pendelt auf ${lage.kachel}, sperre ${naechste.x},${naechste.y}, plane um`);
+      continue;
+    }
     // Ein einzelner Schritt mit gehaltenem Kreuz rollt über das Ziel hinaus (Pixellauf): tippen.
     const halt =
       kacheln.length === 2
@@ -332,7 +346,30 @@ export async function geheAn(
         merke({ x: n.x - VERSATZ[r].x, y: n.y - VERSATZ[r].y }, r);
     }
   }
-  // Bis zu drei Plätze: Von manchen Seiten trifft der Blick das Ding nicht (hohe Möbel).
+  // Plätze direkt an einem Übergang zuletzt: Der Held rollt beim Anhalten ein Stück weiter und
+  // stand im Pavillon von Riverton statt vor dem Limonadenglas im Ausgang (Ansprechprobe S1,
+  // 11.12.2026). Sie bleiben als letzter Versuch, manchmal sieht man ein Ding nur von dort.
+  const amUebergang = ({ platz }: { platz: Kachelort }) =>
+    RICHTUNGEN.some((r) =>
+      wissen.uebergangsfelder.has(`${platz.x + VERSATZ[r].x},${platz.y + VERSATZ[r].y}`),
+    );
+  const sicher = new Map([...plaetze].filter(([, p]) => !amUebergang(p)));
+  const zuletzt = new Map([...plaetze].filter(([k]) => !sicher.has(k)));
+  const erst = await versuchePlaetze(lauf, wissen, sicher.size > 0 ? sicher : zuletzt, name);
+  if (erst !== "ohneAktion" || sicher.size === 0 || zuletzt.size === 0) return erst;
+  return versuchePlaetze(lauf, wissen, zuletzt, name);
+}
+
+/**
+ * Geht nacheinander zu bis zu PLAETZE_VERSUCHEN Plätzen (von manchen Seiten trifft der Blick das
+ * Ding nicht, hohe Möbel) und wartet dort auf den Aktionsknopf für `name`.
+ */
+async function versuchePlaetze(
+  lauf: Lauf,
+  wissen: Kartenwissen,
+  plaetze: ReadonlyMap<string, { platz: Kachelort; blick: Richtung | null }>,
+  name?: string,
+): Promise<Gang | "aktion" | "ohneAktion"> {
   const offen = new Map(plaetze);
   for (let versuch = 0; versuch < PLAETZE_VERSUCHEN && offen.size > 0; versuch++) {
     const gang = await geheZu(

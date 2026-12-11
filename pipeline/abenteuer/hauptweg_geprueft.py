@@ -28,4 +28,20 @@ GEPRUEFT: dict[str, str] = {
         "joe_ruft_an): Mama holt {held} ab und fährt zum Werk (reise ironwood.aussen); dort spielt der Kauf "
         "vor dem Werkstor, Graham Hale wartet am Platz."
     ),
+    "siliconBay.akademie:1:ohne_wegweisung": (
+        "Schritt 1 ist das Erreichen der Glasbrücke (Ort, kein Dialog). Ihr Eingang weg-ironwood-silicon."
+        "glasbruecke zeigt das Ziel: „Am anderen Ende stehen die Glastürme von Silicon Bay. Juno zeigt "
+        "hinüber. ‚Die Akademie aus der Einladung.‘“ Die Brücke hat nur diesen einen Ausgang in die Stadt."
+    ),
+    "ghostTown.fernpartie:1:ohne_wegweisung": (
+        "Nach dem Grab geht {rivale} in den Saloon (ghost-town-aussen.grab_erstes); dort verbringt man die "
+        "Nacht, und der Fund hinter dem Tresen (ghost-town-saloon.fund_abzeichen) zeigt den Weg: „Gegenüber, "
+        "auf der anderen Seite der Straße, liegt der Laden. Hinten darin führt eine Treppe hinauf zu dem "
+        "Zimmer.“ Die Treppe führt in die Erinnerung mit der Kerze."
+    ),
+    "ghostTown.fernpartie:2:ohne_wegweisung": (
+        "Die Erinnerung endet mit der Kerze; beim Wechsel zurück in den Laden spielt erinnerung-siedlung."
+        "rueckkehr (orte.json, nachher) und nennt den Ort der Partie: „Morgen spielt ihr sie zu Ende, drüben "
+        "im Saloon.“"
+    ),
 }

@@ -10,12 +10,12 @@ sichtbarkeit.py (Ausschnitt im Hochformat in jeder Lage); die übrigen Gruppen v
 Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintragen.
 """
 
-# Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen fiel am 3.12.2026
-# heraus: Sie trägt seit dem 30.11.2026 ein Szenenbild und zählt nicht mehr.
+# Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen (Szenenbild) fiel heraus.
 EINZELN: dict[str, str] = {
     "summit-city-bergstation:Hinter dir in der Halle summt das Seil": "Nur zu hören: Seil und Gondel "
     "sind in der Halle hinter dem Helden, die Kamera bleibt bei {rivale} am Geländer (Spieltest "
     "9.12.2026, streng-0175-akt4 Nr. 10).",
+    "silicon-bay-aussen:Dann summt das Telefon": "Mamas Nachricht; die Fähre ist nicht im Bild.",
     "silicon-bay-aussen:Im Laden riecht es nach Öl und Holz": "Spielt im Eisenwarenladen (Karte "
     "siliconBay.eisenwaren, 10 × 10, der alte Mann ganz im Bild); der Vorschlag gilt der Außenkarte.",
     "silicon-bay-lobby:Am nächsten Morgen wartet {rivale} draußen am Brunnen": "Der Brunnen steht "

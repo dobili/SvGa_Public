@@ -295,6 +295,8 @@ Das war immer alles. #sprecher:ambrose #stimmung:friedlich #pause:2
 = stern
 Über euch fällt ein Stern. Mae schreit auf. #sprecher:erzaehler #klang:sternschnuppe
 Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in Ordnung. #sprecher:erzaehler
+// Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
+Morgen wollt ihr nach Ghost Town, hat Juno geschrieben. Hinter dem Camp führt die Staubstraße hin, zwanzig Meilen. #sprecher:mae #stimmung:nachdenklich
 -> END
 
 === lagerfeuer_alltag ===

@@ -236,7 +236,7 @@ Then it's even better than I thought. #sprecher:ambrose #stimmung:lachtOhneSpott
 {bleib:I was very good at leaving. It's a strange gift, to be asked at the end.|I was very good at leaving. You make it easy for me.} #sprecher:ambrose #stimmung:friedlich
 Above you a star falls, long and bright, all the way down behind the cemetery. #sprecher:erzaehler #teilchen:sternschnuppen #klang:sternschnuppe
 I made a wish too. I'm dead, nothing can go wrong for me anymore. #sprecher:ambrose #stimmung:lacht
-That in the final you make a mistake, a small one, and notice it. #sprecher:ambrose #stimmung:laechelt
+That in the final at the Capital Arena you make a mistake, a small one, and notice it. #sprecher:ambrose #stimmung:laechelt
 And that afterwards you play the best move of your life. #sprecher:ambrose #stimmung:laechelt
 * [“That's a mean wish.”]
 - It's the loveliest one I have. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech

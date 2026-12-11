@@ -351,7 +351,8 @@ Ich schreibe ihn als gespielt ins Buch. Eine Nadel gibt es dafür nicht, die hol
 - else:
     Aus dem Geigenkasten kommt kein Wort. Aber du hast das Gefühl, dass er zugehört hat. #sprecher:erzaehler
 }
-Der Zug nach Westen fährt auch ohne Nadel. Und das Brett hier bleibt aufgebaut, bis du um sie spielen willst. #sprecher:odile #stimmung:laechelt
+// Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
+Der Zug nach Westen fährt auch ohne Nadel, morgens am Bahnhof. Er hält am Canyon, von dort führt der alte Canyonpfad nach Desert Springs. Und das Brett hier bleibt aufgebaut, bis du um sie spielen willst. #sprecher:odile #stimmung:laechelt
 -> END
 
 // Kapitel 39: Sie steht auf, und die ganze Halle steht mit ihr. Remy nickt einmal.
@@ -367,6 +368,8 @@ Er nickt. Einmal. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
     Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #schwenk:held
 }
+// Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
+Morgen früh fährt am Bahnhof der Wüstenzug nach Westen. Er hält am Canyon, von dort führt der alte Canyonpfad nach Desert Springs. Dort spielt Mira Castillo, in einer Garage am Motel. #sprecher:odile #stimmung:laechelt #schwenk:odile
 * [Zum Schiedsrichtertisch gehen]
 - Du legst die Hand auf den Geigenkasten. Du öffnest ihn nicht. #sprecher:erzaehler #schwenk:held
 Noch nicht. #sprecher:erzaehler

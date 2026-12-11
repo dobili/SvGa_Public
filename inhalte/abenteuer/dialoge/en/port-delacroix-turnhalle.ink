@@ -349,7 +349,8 @@ I'll write it in the score book as played. There's no pin for it; that you earn 
 - else:
     Not a word comes from the violin case. But you have the feeling he was listening. #sprecher:erzaehler
 }
-The train west leaves without a pin too. And the board here stays set up until you want to play for it. #sprecher:odile #stimmung:laechelt
+// Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
+The train west leaves without a pin too, mornings from the station. It stops at the canyon, and from there the old canyon trail leads to Desert Springs. And the board here stays set up until you want to play for it. #sprecher:odile #stimmung:laechelt
 -> END
 
 // Kapitel 39: Sie steht auf, und die ganze Halle steht mit ihr. Remy nickt einmal.
@@ -365,6 +366,8 @@ He nods. Once. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
     The pin is a little brass lyre, tarnished green where the salt water was. Miss Odile pins it on you, next to the glass one. #sprecher:erzaehler #schwenk:held
 }
+// Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
+Tomorrow morning the desert train leaves westward from the station. It stops at the canyon, and from there the old canyon trail leads to Desert Springs. Mira Castillo plays there, in a garage by the motel. #sprecher:odile #stimmung:laechelt #schwenk:odile
 * [Go to the arbiter's table]
 - You lay your hand on the violin case. You don't open it. #sprecher:erzaehler #schwenk:held
 Not yet. #sprecher:erzaehler

@@ -293,6 +293,8 @@ She pins it on you. The eighth. #sprecher:erzaehler #klang:fanfare
 Juno bounces up and down next to you, her diary already open. #sprecher:erzaehler
 Eight! Eight! #sprecher:juno #stimmung:froh
 I left a page free! #sprecher:juno #stimmung:froh
+// Hauptweg (11.12.2026): Juno plant die Reise zur Meisterschaft im Tagebuch, die Strecke hat Mama ihr gesagt.
+The next one is for the championship! Mama says tomorrow we go down to the geyser basin and then to Crossroads. #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
 {abschiedGesehen: -> END}
 * [“It wasn't a beautiful game.”]
@@ -463,7 +465,8 @@ Ward picks up the black king and sets it back in place. #sprecher:erzaehler #pau
 * [“{rivale} saw the bridge. {rivale} knew.”]
 - Of course {rivale} knew. {rivale} is {rivalin:the most gifted girl|the most gifted boy} I've had up here in thirty years. #sprecher:ward #stimmung:nachdenklich
 But didn't believe it. Someone taught {rivale} very thoroughly not to trust their own judgment. #sprecher:ward #stimmung:bitter
-What are you waiting for? I'm sixty-four. #sprecher:ward #stimmung:nachdenklich
+// Hauptweg (11.12.2026): Ward kennt den Berg seit dreißig Jahren; der Pfad aufwärts endet an der Bergstation.
+The path upward only goes to the cable car's top station. What are you waiting for? I'm sixty-four. #sprecher:ward #stimmung:nachdenklich
 I don't run after anyone anymore. #sprecher:ward #stimmung:nachdenklich
 -> END
 

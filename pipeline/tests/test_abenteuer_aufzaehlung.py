@@ -8,7 +8,7 @@ Abhängigkeiten: pipeline/abenteuer/aufzaehlung.py, pytest.
 from pipeline.abenteuer import aufzaehlung as az
 
 # Stand 8.12.2026 abends (Spieltest-Helfer): nur senken.
-OBERGRENZE = 7
+OBERGRENZE = 6
 
 
 def test_offene_funde_unter_obergrenze():

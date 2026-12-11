@@ -302,7 +302,7 @@ Here, the old signal paddle from the signal box. I haven't needed it since we go
 -> END
 
 === zugpartie_danach ===
-A note in Rosalind's handwriting is tucked into the signal: “Clyde answered. He says that wasn't my move.” #sprecher:erzaehler
+A note in Marian's handwriting is tucked into the signal: “Clyde answered. He says that wasn't my move.” #sprecher:erzaehler
 Underneath, smaller: “He knows me too well.” #sprecher:erzaehler
 -> END
 

@@ -106,14 +106,17 @@ Bis einer zu früh gekommen ist. #sprecher:boateng #stimmung:froh
 // Dialogvariable meldet.
 
 === boateng_formular ===
-Du zeigst Mr. Boateng das vergilbte Partieformular aus der Blechdose. Er setzt eine zweite Brille auf. #sprecher:erzaehler
+// Plausibilität Akt 1 (11.12.2026): Niemand hatte {held} zu Mr. Boateng geschickt. Jetzt fällt ihm das
+// Formular am Ladentisch auf, und warum er die alte Schrift lesen kann, sagt er gleich.
+Du stellst den Rucksack auf den Ladentisch. Obenauf liegt das vergilbte Partieformular aus der Blechdose. Mr. Boateng sieht es und setzt eine zweite Brille auf. #sprecher:erzaehler
 Oh. Das ist alt. #sprecher:boateng #stimmung:ueberrascht
 Sehr alt. Gib mir einen Moment und eine Waschladung Zeit. #sprecher:boateng #stimmung:nachdenklich
 -> boateng_formular_entziffert
 
 === boateng_formular_entziffert ===
 ~ formularEntziffert = true
-Das ist eine alte Schrift. Die Züge sind englisch notiert, K für König, Kt für Springer. #sprecher:boateng #stimmung:nachdenklich
+Das ist eine alte Schrift. Mein Großvater schrieb noch so, er war Lehrer in Accra. #sprecher:boateng #stimmung:nachdenklich
+Die Züge sind englisch notiert, K für König, Kt für Springer. #sprecher:boateng #stimmung:nachdenklich
 Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und reicht ihn dir. #sprecher:erzaehler
 // Gutachten K1.6: Welche Partie es ist, bleibt offen bis zum Steg.
 {abschiedGesehen:
@@ -124,8 +127,8 @@ Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und
 }
 * [„Danke, Mr. Boateng.“]
     Gern. Bring mehr davon, wenn du welche findest. #sprecher:boateng #stimmung:laechelt
-* [„Woher können Sie das lesen?“]
-    Mein Großvater schrieb so. Er war Lehrer in Accra und hat mir die alte Schrift beigebracht. #sprecher:boateng #stimmung:laechelt
+* [„Das hat Ihr Großvater Ihnen beigebracht?“]
+    Jeden Sonntag, mit Tinte und Lineal. Er war streng, und ich bin ihm heute noch dankbar. #sprecher:boateng #stimmung:laechelt
 - -> END
 
 // Gutachten K1.15: nach der Trocknerrunde von selbst (runden.json „danach“). Mae hat dem Helden

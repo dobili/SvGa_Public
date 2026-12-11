@@ -304,6 +304,8 @@ Next to him stands a tin robot. The hatch on its belly is open, colourful wires 
 Dex. Hold this. #sprecher:dex #stimmung:neutral
 He presses a pair of pliers into your hand. #sprecher:erzaehler
 My robot. Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
+// Plausibilität Akt 1 (11.12.2026): Dex sagt später „Oma sagt …“; hier hört {held}, wer das ist.
+Grandma lets it stay here as long as it doesn't smoke. Mrs. Okafor. My grandma. #sprecher:dex #stimmung:neutral
 Chess is like a circuit diagram. If the rook stands here, it's like a short circuit – everything's dead. #sprecher:dex #stimmung:nachdenklich
 -> dex_reihe
 

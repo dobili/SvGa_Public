@@ -315,6 +315,8 @@ Neben ihm steht ein Roboter aus Blech. Die Klappe am Bauch ist offen, bunte Drä
 Dex. Halt mal. #sprecher:dex #stimmung:neutral
 Er drückt dir eine Zange in die Hand. #sprecher:erzaehler
 Mein Roboter. Fast fertig. Es ist immer fast fertig. #sprecher:dex #stimmung:nachdenklich
+// Plausibilität Akt 1 (11.12.2026): Dex sagt später „Oma sagt …“; hier hört {held}, wer das ist.
+Oma lässt ihn hier stehen, solange er nicht qualmt. Mrs. Okafor. Meine Oma. #sprecher:dex #stimmung:neutral
 Schach ist wie ein Schaltplan. Wenn der Turm hier steht, ist das wie ein Kurzschluss – alles ist tot. #sprecher:dex #stimmung:nachdenklich
 -> dex_reihe
 

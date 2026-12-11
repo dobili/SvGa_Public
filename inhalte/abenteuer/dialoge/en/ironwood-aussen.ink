@@ -297,6 +297,8 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
 - else:
     In the window there's a bike for anyone who doesn't have one. And lanterns for dark corners. #sprecher:edna #stimmung:neutral
 }
+// Plausibility act 2 (11.12.2026): reason for the wooden rook in the locker (ironwood-umkleide.schliessfach).
+One of the early shift left something made of wood in his locker in the changing room. Wanted to come back with a lantern. Never did. #sprecher:edna #stimmung:nachdenklich
 -> edna_laden
 
 === edna_laden ===
@@ -428,7 +430,13 @@ They carry the boxes to the van. #sprecher:erzaehler
 {rivale} stands at the works gate, hands in {rv_sein} jacket pockets. #sprecher:erzaehler
 Tonight. At the old steel bridge over the canal, at the edge of town. Come alone. #sprecher:victor #stimmung:nachdenklich
 ~ einladungVerabredet = true
-{gusGetroffen:That's hours away. Gus at the freight yard keeps asking when you'll finally play him.|That's hours away. At the freight yard there's someone sitting on a cable drum playing against himself. We could go there.} #sprecher:juno #stimmung:laechelt
+// Plausibility act 2 (11.12.2026): whoever has already played Gus doesn't hear "when you'll finally play".
+{
+- partienIronwoodGus > 0:
+    That's hours away. Gus at the freight yard is bound to want another game, rematch or not. #sprecher:juno #stimmung:laechelt
+- else:
+    {gusGetroffen:That's hours away. Gus at the freight yard keeps asking when you'll finally play him.|That's hours away. At the freight yard there's someone sitting on a cable drum playing against himself. We could go there.} #sprecher:juno #stimmung:laechelt
+}
 -> END
 
 === gus_abend ===
@@ -441,7 +449,8 @@ Sit down. I've got time until the evening shift comes. #sprecher:gus #stimmung:l
 * [Play]
 - You play game after game. In between Gus shunts a wagon and comes back as if nothing happened. Juno counts the freight cars and loses track at forty-seven. #sprecher:erzaehler
 When the lamps along the track come on, Gus pushes the pieces together. #sprecher:erzaehler #uhr:abend
-Go. Someone in white is waiting for you at the steel bridge. #sprecher:gus #stimmung:nachdenklich
+// Plausibility act 2 (11.12.2026): Gus only knows about the meeting from what he saw.
+Go. A while ago someone all in white came by here, heading for the steel bridge, checking the time over and over. I think that's for you. #sprecher:gus #stimmung:nachdenklich
 -> END
 
 
@@ -479,7 +488,7 @@ What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
 * [Show her the card]
 - She reads. She turns the card over and reads the back out loud. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Die Einladung nennt die Anreise wie jede Turniereinladung; Juno kennt den Fernbus von der Haltestelle.
-“Getting here: long-distance bus to the rest stop on the highway, then on foot across the glass bridge.” The bus stops here on the highway. I’ve seen the sign every day. #sprecher:juno #stimmung:froh
+“Getting here: long-distance bus to the rest stop on the highway, then on foot across the glass bridge.” The bus stops here on the highway. The sign is at the bus stop. #sprecher:juno #stimmung:froh
 She opens the journal and writes across the page: “Silicon Bay”. #sprecher:erzaehler
 After a moment's thought, a question mark after it. In glitter. #sprecher:erzaehler #bild:tagebuch_silicon_bay
 -> END

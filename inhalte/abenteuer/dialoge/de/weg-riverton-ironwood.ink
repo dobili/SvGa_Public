@@ -409,7 +409,8 @@ Ganz unten ein kleiner Pfeil, daneben: „Raststätte“. #sprecher:erzaehler
     // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
     {nadelIronwood >= 1:Unter der Brücke steht ein Mann mit Schiebermütze. Die Klapptische hat er für den Winter weggeräumt, das Reden nicht.|Unter der Brücke stehen drei Klapptische. Ein Mann mit Schiebermütze redet, ohne Luft zu holen.} #sprecher:erzaehler
     Zehn Cent die Partie, drei Minuten, zwei Sekunden dazu, und die Eröffnung such ich aus. Aber erst das Wort. #sprecher:dime #stimmung:laechelt
-    Das Wort steht am Pfeiler, wenn man richtig hinschaut. Die meisten schauen nicht richtig. #sprecher:dime #stimmung:laechelt
+    // Plausibilität Akt 2 (11.12.2026): Der Kreidespringer (kreide1) ist auf dem Pflaster gegenüber, nicht am Pfeiler.
+    Das Wort steht drüben auf dem Pflaster, gegenüber der Brücke, wenn man richtig hinschaut. Die meisten schauen nicht richtig. #sprecher:dime #stimmung:laechelt
     -> END
 }
 {dimeSpielt and ausgangWegRivertonIronwoodDime != "":
@@ -476,7 +477,7 @@ Noch eine? #sprecher:dime #stimmung:laechelt
 Über dem Kanal steht eine Drohne. Auf der Unterseite leuchtet ein Logo: Perfect Move. #sprecher:erzaehler
 Sie dreht sich langsam zu Dime, als würde sie zuschauen. #sprecher:erzaehler
 {not abschiedGesehen:
-    Wer so etwas baut, sitzt in einer großen Stadt. Dort, wo die Meisterschaft ist. #sprecher:ambrose #stimmung:nachdenklich
+    Wer so etwas baut, sitzt in einer großen Stadt. Dort, wo die großen Turniere sind. #sprecher:ambrose #stimmung:nachdenklich
 }
 ~ gibFund("spurPM1")
 ~ spurenPM = spurenPM + 1

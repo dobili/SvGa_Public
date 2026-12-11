@@ -302,6 +302,8 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 - else:
     Im Fenster steht ein Rad für alle, die keins haben. Und Laternen für dunkle Ecken. #sprecher:edna #stimmung:neutral
 }
+// Plausibilität Akt 2 (11.12.2026): Anlass für den Holzturm im Spind (ironwood-umkleide.schliessfach).
+Einer von der Frühschicht hat was aus Holz in seinem Spind in der Umkleide liegen lassen. Wollte mit einer Laterne wiederkommen. Kam nie. #sprecher:edna #stimmung:nachdenklich
 -> edna_laden
 
 === edna_laden ===
@@ -457,7 +459,13 @@ Sie tragen die Kisten zum Lieferwagen. #sprecher:erzaehler
 {rivale} steht am Werkstor, die Hände in den Jackentaschen. #sprecher:erzaehler
 Heute Abend. An der alten Stahlbrücke über den Kanal, am Ortsrand. Komm allein. #sprecher:victor #stimmung:nachdenklich
 ~ einladungVerabredet = true
-{gusGetroffen:Bis dahin sind es Stunden. Gus am Güterbahnhof fragt dauernd, wann du endlich gegen ihn spielst.|Bis dahin sind es Stunden. Am Güterbahnhof sitzt einer auf einer Kabeltrommel und spielt gegen sich selbst. Da könnten wir hin.} #sprecher:juno #stimmung:laechelt
+// Plausibilität Akt 2 (11.12.2026): Wer schon gegen Gus gespielt hat, hört nicht „wann du endlich spielst“.
+{
+- partienIronwoodGus > 0:
+    Bis dahin sind es Stunden. Gus am Güterbahnhof will bestimmt noch eine Partie, Revanche hin oder her. #sprecher:juno #stimmung:laechelt
+- else:
+    {gusGetroffen:Bis dahin sind es Stunden. Gus am Güterbahnhof fragt dauernd, wann du endlich gegen ihn spielst.|Bis dahin sind es Stunden. Am Güterbahnhof sitzt einer auf einer Kabeltrommel und spielt gegen sich selbst. Da könnten wir hin.} #sprecher:juno #stimmung:laechelt
+}
 -> END
 
 === gus_abend ===
@@ -470,7 +478,8 @@ Setz dich. Bis die Abendschicht kommt, hab ich Zeit. #sprecher:gus #stimmung:lae
 * [Spielen]
 - Ihr spielt Partie um Partie. Zwischendurch rangiert Gus einen Waggon und kommt zurück, als wäre nichts. Juno zählt die Güterwagen und verliert bei siebenundvierzig den Faden. #sprecher:erzaehler
 Als die Lampen am Gleis angehen, schiebt Gus die Figuren zusammen. #sprecher:erzaehler #uhr:abend
-Geh. Da wartet einer in Weiß auf dich, an der Stahlbrücke. #sprecher:gus #stimmung:nachdenklich
+// Plausibilität Akt 2 (11.12.2026): Gus weiß vom Treffen nur, was er gesehen hat.
+Geh. Vorhin ist jemand ganz in Weiß hier vorbei, Richtung Stahlbrücke, und hat dauernd auf die Uhr gesehen. Ich glaube, das gilt dir. #sprecher:gus #stimmung:nachdenklich
 -> END
 
 
@@ -510,7 +519,7 @@ Was hat {rv_er} gewollt? #sprecher:juno #stimmung:nachdenklich
 * [Ihr die Karte zeigen]
 - Sie liest. Sie dreht die Karte um und liest die Rückseite laut vor. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Die Einladung nennt die Anreise wie jede Turniereinladung; Juno kennt den Fernbus von der Haltestelle.
-„Anreise: Fernbus bis zur Raststätte an der Schnellstraße, von dort zu Fuß über die Glasbrücke.“ Der Fernbus hält bei uns an der Schnellstraße. Ich hab das Schild jeden Tag gesehen. #sprecher:juno #stimmung:froh
+„Anreise: Fernbus bis zur Raststätte an der Schnellstraße, von dort zu Fuß über die Glasbrücke.“ Der Fernbus hält hier an der Schnellstraße. Das Schild steht an der Haltestelle. #sprecher:juno #stimmung:froh
 Sie schlägt das Tagebuch auf und schreibt quer über die Seite: „Silicon Bay“. #sprecher:erzaehler
 Nach kurzem Überlegen ein Fragezeichen dahinter. Mit Glitzer. #sprecher:erzaehler #bild:tagebuch_silicon_bay
 -> END

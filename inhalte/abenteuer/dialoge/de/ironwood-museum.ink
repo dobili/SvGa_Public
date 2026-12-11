@@ -178,12 +178,14 @@ Länger. #sprecher:ambrose #stimmung:still
 
 === fund_glasfunke ===
 {glasfunkeGefunden:
-    Im Schaukasten liegen nur noch alte Fahrkarten. #sprecher:erzaehler
+    Vor dem Schaukasten liegt nichts mehr. Drinnen nur alte Fahrkarten. #sprecher:erzaehler
     -> END
 }
 ~ glasfunkeGefunden = true
-In einem Schaukasten funkelt ein kleiner Glassplitter, geschliffen wie ein Edelstein. Ein Funke aus Glas. #sprecher:erzaehler
-Mr. Teague nickt: „Nimm ihn, er gehört niemandem.“ #sprecher:erzaehler #schwenk:teague
+// Plausibilität Akt 2 (11.12.2026): Ein Wärter verschenkt nichts aus der Sammlung; der Splitter
+// liegt vor dem Schaukasten auf dem Boden.
+Vor einem Schaukasten funkelt etwas auf dem Boden: ein kleiner Glassplitter, geschliffen wie ein Edelstein. Ein Funke aus Glas. #sprecher:erzaehler
+Mr. Teague nickt: „Nimm ihn. Der gehört nicht zur Sammlung, den hat wohl ein Besucher verloren.“ #sprecher:erzaehler #schwenk:teague
 ~ gibFund("glasfunke")
 {not abschiedGesehen:
     Hübsch. Aber in meinem Kaffeehaus hätte er nicht gebrannt. #sprecher:ambrose #stimmung:laechelt #schwenk:held

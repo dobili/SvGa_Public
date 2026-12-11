@@ -107,8 +107,9 @@ A barge without cargo is a house without people. #sprecher:ruben #stimmung:laech
 -> END
 
 === kahnrennen_angebot ===
-Three wooden toy barges float by the quay. A boy, Finn, and two other children kneel at the edge. #sprecher:erzaehler
-I'm the referee. Whoever hits two barges with one move at the board gets to fire the starting signal. #sprecher:ruben #stimmung:laechelt
+// Plausibility act 2 (11.12.2026): {held} doesn't know the boy's name yet; Ruben says it.
+Three wooden toy barges float by the quay. A boy and two other children kneel at the edge. #sprecher:erzaehler
+Finn built the big barge, the boy there. I'm the referee. Whoever hits two barges with one move at the board gets to fire the starting signal. #sprecher:ruben #stimmung:laechelt
 + [To the chalkboard]
     ~ beginneAufgaben("lockport.kahnrennen")
     -> END

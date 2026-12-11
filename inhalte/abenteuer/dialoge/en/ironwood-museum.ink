@@ -178,12 +178,14 @@ Longer. #sprecher:ambrose #stimmung:still
 
 === fund_glasfunke ===
 {glasfunkeGefunden:
-    Only old tickets are left in the display case. #sprecher:erzaehler
+    Nothing lies in front of the display case anymore. Inside, only old tickets. #sprecher:erzaehler
     -> END
 }
 ~ glasfunkeGefunden = true
-In a display case a small splinter of glass sparkles, cut like a gem. A spark of glass. #sprecher:erzaehler
-Mr. Teague nods: “Take it, it belongs to no one.” #sprecher:erzaehler #schwenk:teague
+// Plausibility act 2 (11.12.2026): a keeper gives nothing away from the collection; the splinter
+// lies on the floor in front of the display case.
+Something sparkles on the floor in front of a display case: a small splinter of glass, cut like a gem. A spark of glass. #sprecher:erzaehler
+Mr. Teague nods: “Take it. It's not part of the collection, a visitor must have dropped it.” #sprecher:erzaehler #schwenk:teague
 ~ gibFund("glasfunke")
 {not abschiedGesehen:
     Pretty. But in my coffeehouse it would not have burned. #sprecher:ambrose #stimmung:laechelt #schwenk:held

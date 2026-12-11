@@ -70,6 +70,8 @@ VAR tageszeit = "tag"
 // briefKetteringZugestellt diese Datei (kettering_brief).
 VAR saeckeBriefe = false
 VAR briefKetteringZugestellt = false
+// Aus maple-falls-park.ink (Abschrift des Briefs von A. W.); hier nur gelesen (ende_akt1, Wahl „Die Fernpartie“).
+VAR abernathyBrief = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -273,7 +275,9 @@ All my life I believed you had to choose. Hale played correctly, and I played be
 * [Listen]
 - He won. And I told myself it was worth it. #sprecher:ambrose #stimmung:bitter #pause
 I almost had it. The one game – on this board. #sprecher:ambrose #stimmung:nachdenklich
-* [“The correspondence game.”]
+// Plausibilität Akt 1 (11.12.2026): Von der Fernpartie weiß {held} nur durch Abernathys Abschrift.
+* {abernathyBrief} [“The correspondence game.”]
+* {not abernathyBrief} [“Which game?”]
 * [Look at the board]
 - Against him. By letter. #sprecher:ambrose #stimmung:nachdenklich
 Every move on the road for days, sometimes weeks. #sprecher:ambrose #stimmung:nachdenklich
@@ -373,10 +377,11 @@ You can't answer him out loud, not in front of the others. In your thoughts you 
 // gefundenSchluessel setzt die Hülle bei gibFund (regeln/dialogvariablen.ts). Runde 11 (VC84,
 // VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
 {nachtImLesesaal and tageszeit == "morgen": In the morning there is mist on the creek. Somewhere a fishing line whirs. #sprecher:erzaehler #klang:angelschnur}
-You crouch by the reeds next to the jetty. Between the stalks something rusty is stuck: a big key with a round bow. #sprecher:erzaehler
+// Plausibilität Akt 1 (11.12.2026): erst der Anlass (etwas blitzt), dann das Bücken; Rosa sagt, warum er niemandem fehlt.
+Something glints in the reeds by the jetty, where the water moves the stalks. You crouch down: a big key with a round bow, rusty except for one bright spot. #sprecher:erzaehler
 // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
 {not rosaGetroffen: At the end of the jetty stands a woman in a straw hat, her fishing rod in a holder beside her, looking at the water. She doesn't turn around. #sprecher:erzaehler}
-An angler lost that. Two years ago already. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
+An angler lost that. Two years ago already. He never came back. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
 Take it with you. Maybe you'll find the lock. #sprecher:rosa #stimmung:laechelt
 ~ gibFund("schluessel")
 -> END
@@ -518,13 +523,15 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
     The bus to Maple Falls. The engine idles. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
-    The bus leaves at seven. There is still time until then. #sprecher:erzaehler
+    // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
+    At seven the bus takes the team home. Before that Mr. Kettering has to go to Maple Falls for fuel anyway; anyone who wants can ride along. #sprecher:erzaehler
 - else:
     // Lektorat der Lesefassung, 17.11.2026: nicht mehr „fährt jede Stunde“; in Maple Falls hängt der
     // Zettel „Mr. Kettering fährt nach Cedar Creek nur samstags“, deshalb gehen die beiden zu Fuß.
     The Cedar Creek bus stop. {teamAngekommen:The away match is still on.|Tomorrow is the club match.} #sprecher:erzaehler
     // Lektorat Akt 1, 17.11.2026: Am Freitag steht Mr. Kettering schon hier, obwohl er „nur samstags“
     // nach Cedar Creek fährt. Er wohnt im Ort; die Fahrt hinüber am Freitag ist seine Leerfahrt.
+    {teamAngekommen: Mr. Kettering has to go to Maple Falls for fuel anyway. At seven he'll be back for the team. #sprecher:erzaehler}
     {not teamAngekommen: Mr. Kettering lives here. Today he drives the bus back to Maple Falls empty; tomorrow morning he brings the team. #sprecher:erzaehler}
 }
 // Lektorat 19.11.2026: Nach dem Gespräch mit Kettering zurück zu den Wahlen, ohne die Einleitung.

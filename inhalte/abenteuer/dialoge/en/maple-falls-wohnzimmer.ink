@@ -222,7 +222,7 @@ Where did you get that? #sprecher:mutter #stimmung:ertappt
     She laughs, a little too briefly. #sprecher:erzaehler
     I can't even do this table. #sprecher:mutter #stimmung:ueberrascht
 - Your mother, if I may say so, is a poor liar. #sprecher:ambrose #stimmung:laechelt
-By the way, there's a chess team at school. There was a flyer in the mailbox. #sprecher:mutter #stimmung:laechelt
+By the way, there's a chess team at school. There was a flyer in the mailbox, signed by a Coach Delgado. #sprecher:mutter #stimmung:laechelt
 In case you want to meet people. #sprecher:mutter #stimmung:laechelt
 * [“Maybe I'll check it out.”]
     Do that. #sprecher:mutter #stimmung:froh
@@ -475,7 +475,7 @@ Your mother was faster. I only mention it so you know. #sprecher:ambrose #stimmu
 * [“Shh.”]
     Mom looks up. “What?” You point at the jukebox. #sprecher:erzaehler
 - The fries arrive. Hector stays standing with you, the dish towel over his shoulder. #sprecher:erzaehler
-Yesterday a guy sat here. Suit, two phones, no smile. #sprecher:hector #stimmung:nachdenklich
+Yesterday a guy sat here. Suit, two phones, a smile that doesn't reach his eyes. #sprecher:hector #stimmung:nachdenklich
 Ordered coffee and just stared at numbers. Wanted to know who owns the school building. #sprecher:hector #stimmung:nachdenklich
 I said: the school. #sprecher:hector #stimmung:lacht
 Then he stops laughing. The jukebox skips a beat. #sprecher:erzaehler #pause #musik:aus

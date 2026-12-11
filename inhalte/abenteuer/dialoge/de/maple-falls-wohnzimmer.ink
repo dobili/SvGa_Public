@@ -225,7 +225,7 @@ Wo hast du das her? #sprecher:mutter #stimmung:ertappt
     Sie lacht, ein bisschen zu kurz. #sprecher:erzaehler
     Ich kann nicht mal diesen Tisch. #sprecher:mutter #stimmung:ueberrascht
 - Deine Mutter, wenn ich das sagen darf, lügt schlecht. #sprecher:ambrose #stimmung:laechelt
-In der Schule gibt es übrigens ein Schachteam. Lag ein Zettel im Briefkasten. #sprecher:mutter #stimmung:laechelt
+In der Schule gibt es übrigens ein Schachteam. Lag ein Zettel im Briefkasten, unterschrieben von einer Coach Delgado. #sprecher:mutter #stimmung:laechelt
 Falls du Leute kennenlernen willst. #sprecher:mutter #stimmung:laechelt
 * [„Vielleicht schau ich mal hin.“]
     Mach das. #sprecher:mutter #stimmung:froh
@@ -493,7 +493,7 @@ Deine Mutter war schneller. Ich sage es nur, damit du es weißt. #sprecher:ambro
 * [„Pst.“]
     Mama sieht auf. „Was?“ Du zeigst auf die Musikbox. #sprecher:erzaehler
 - Die Pommes kommen. Hector bleibt bei euch stehen, das Geschirrtuch über der Schulter. #sprecher:erzaehler
-Gestern saß hier einer. Anzug, zwei Telefone, kein Lächeln. #sprecher:hector #stimmung:nachdenklich
+Gestern saß hier einer. Anzug, zwei Telefone, ein Lächeln, das nicht bis zu den Augen geht. #sprecher:hector #stimmung:nachdenklich
 Hat Kaffee bestellt und nur auf Zahlen geguckt. Wollte wissen, wem das Schulgebäude gehört. #sprecher:hector #stimmung:nachdenklich
 Hab gesagt: der Schule. #sprecher:hector #stimmung:lacht
 Dann lacht er nicht mehr. Die Musikbox setzt für einen Takt aus. #sprecher:erzaehler #pause #musik:aus

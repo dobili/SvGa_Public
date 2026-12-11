@@ -136,7 +136,9 @@ Ambrose Whitlock, at your service. Chess master from New Orleans. #sprecher:ambr
 Forgive my tone, I haven't spoken to anyone in a long time. #sprecher:ambrose #stimmung:stolz
 Whitlock. Like on the crate. #sprecher:erzaehler
 * [“I'm {held}.”]
-- So I gathered. The name is written on every other box down there. #sprecher:ambrose #stimmung:laechelt
+// Plausibilität Akt 1 (11.12.2026): Ambrose sah die Kartons unten nicht; er hat den Namen gehört.
+- So I gathered. Your mother has been calling it up the stairs all day. #sprecher:ambrose #stimmung:laechelt
+One hears everything up here. Even half asleep. #sprecher:ambrose #stimmung:laechelt
 You're holding the king like a soup spoon. #sprecher:ambrose #stimmung:laechelt
 // Neues Spiel+ (Erweiterung L, 6.12.2026): Ambrose bemerkt den neuen Durchlauf einmal mit einem
 // Satz; `durchlauf` setzt regeln/durchlauf.ts beim Anlegen des Durchlaufs.
@@ -366,7 +368,7 @@ He says it lightly. But he doesn't look at you as he says it. #sprecher:erzaehle
 Take the board with you, child. Wherever it is, I am. #sprecher:ambrose #stimmung:nachdenklich
 I can't go any further. #sprecher:ambrose #stimmung:nachdenklich #pause
 I have tried. #sprecher:ambrose #stimmung:still
-From the living room downstairs Mom calls: “{held}? The pizza's warm! Bring your board.” #sprecher:erzaehler
+From the living room downstairs Mom calls: “{held}? The pizza's warm! And bring whatever's keeping you up there so long.” #sprecher:erzaehler
 -> END
 
 === ambrose_rat ===
@@ -417,7 +419,9 @@ What is that light over there? It burns without a flame. #sprecher:ambrose #stim
 - Ah. #sprecher:ambrose #stimmung:nachdenklich #pause
 He has no idea what a fridge is. And he's too proud to ask. #sprecher:erzaehler
 * [Laugh quietly]
-    Laugh away. I've been dead for a hundred and sixty years. #sprecher:ambrose #stimmung:lacht
+    // Plausibilität Akt 1 (11.12.2026): Nachmittags fragte er noch, wie lange er gelegen habe.
+    Laugh away. There's newspaper stuffed in your boxes, with a date on it. I did the arithmetic. #sprecher:ambrose #stimmung:lacht
+    I've been dead for a hundred and sixty years. #sprecher:ambrose #stimmung:lacht
     I may have missed a thing or two. #sprecher:ambrose #stimmung:lacht
 * [“A box that keeps the food cold.”]
     An icehouse in the kitchen. Good heavens – you're spoiled. #sprecher:ambrose #stimmung:lacht

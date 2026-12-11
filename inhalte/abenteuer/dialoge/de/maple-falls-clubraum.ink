@@ -500,6 +500,8 @@ Ein schwarzer Wagen hält vor der Schule. Ein Mann steigt aus, ein Telefon am Oh
 Dann steht er in der Tür und kommt herein, hinter ihm {rivalin:ein Mädchen|ein Junge}. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
 Coach Delgado hat die Trainingsjacke bis oben zugezogen. #sprecher:erzaehler
 Der Mann gibt jedem die Hand, auch dir. Er hat ein freundliches, müdes Gesicht. #sprecher:erzaehler #gehe:haleClub>held
+// Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
+Graham Hale. Freut mich. #sprecher:grahamHale #stimmung:laechelt
 Ein Programm, das nie krank wird und nie die Geduld verliert. Perfect Move. #sprecher:grahamHale #stimmung:laechelt
 Schach für die Zukunft. #sprecher:grahamHale #stimmung:laechelt
 Was kostet das? #sprecher:coachDelgado #stimmung:nachdenklich
@@ -595,8 +597,12 @@ Während die anderen einpacken, holst du das Brett aus der Tasche und legst es a
 // Roman, Kapitel 9 (neu): {held} schreibt das Ziel selbst ins Tagebuch, als Handlung statt als
 // Menüeintrag. schreibeTagebuch zeigt die Seite mit Schreibanimation (Text
 // tagebuch.eintrag.besserWerden, „Ich will besser werden.“).
-- Juno hat das Clubtagebuch für dich liegen lassen, aufgeschlagen bei deiner Seite. Du schlägst eine neue auf. #sprecher:erzaehler #musik:aus
-In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch
+// Plausibilität Akt 1 (11.12.2026): Den Plan „Freitag zu Fuß, Nacht in der Bibliothek“ nannte bisher
+// erst {held} zu Hause (maple-falls-wohnzimmer.aufbruch). Juno schlägt ihn hier vor, auf dem Hauptweg.
+- Samstag spielen wir in Cedar Creek. Die Vorhut geht immer schon Freitag, zu Fuß, und schläft in der Bibliothek. #sprecher:juno #stimmung:froh #schwenk:junoClub
+Kommst du mit? Ich kenn den Weg. #sprecher:juno #stimmung:laechelt
+Juno hat das Clubtagebuch für dich liegen lassen, aufgeschlagen bei deiner Seite. Du schlägst eine neue auf. #sprecher:erzaehler #musik:aus
+In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch #schwenk:held
 ~ schreibeTagebuch("besserWerden")
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
 Dein Handy summt. Mama: „Coach Delgado hat angerufen. Komm heim, ich bin im Wohnzimmer.“ #sprecher:erzaehler #klang:handy

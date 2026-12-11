@@ -54,7 +54,6 @@ PIXELGLEICH = "unsichtbar: Streifen weggelassen, Bild pixelgleich (Probe 10.12.2
 
 # „szene:x,y:art“ → Grund.
 GEPRUEFT: dict[str, str] = {
-    "weg-cedar-riverton-bahndamm:12,0:vor_suedwand": PIXELGLEICH,
     "weg-pinewood-ghost-canyonrand:142,19:vor_suedwand": PIXELGLEICH,
     "weg-pinewood-ghost-canyonrand:142,20:vor_suedwand": PIXELGLEICH,
     "weg-pinewood-ghost-canyonrand:142,21:vor_suedwand": PIXELGLEICH,

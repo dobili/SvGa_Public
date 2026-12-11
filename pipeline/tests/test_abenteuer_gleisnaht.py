@@ -14,11 +14,9 @@ from pipeline.abenteuer.gleisnaht import (
 )
 from pipeline.abenteuer.weltpuzzle import Naht
 
-# Stand 11.12.2026 abends: 5 offen, alle auf der Strecke Cedar Creek → Zedernwald → Bahndamm (Gleis
-# endet am Ostrand von Cedar Creek vor dem Wald, Bahndamm-Gleis kommt vom Nordrand ohne Karte).
-# Durchziehen braucht einen Umbau des Zedernwalds (Fenwicks Bank am Trittsteinpfad liegt auf der
-# Trasse) und des Bahndamms; Ironwood → Steinbruch durchgezogen, Weltränder und Tunnel in GEPRUEFT.
-OBERGRENZE = 5
+# Stand 11.12.2026 abends: 0 offen (Cedar Creek → Zedernwald → Bahndamm und Ironwood → Steinbruch
+# durchgezogen, Weltränder und Tunnel in GEPRUEFT).
+OBERGRENZE = 0
 
 
 def test_offene_befunde_werden_nicht_mehr():

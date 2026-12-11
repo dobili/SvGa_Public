@@ -1950,7 +1950,7 @@
           "von": 18,
           "bis": 21,
           "karte": "wegCedarRiverton.zedernwald",
-          "feld": [54, 2],
+          "feld": [54, 3],
           "tut": "sitzt"
         },
         {
@@ -1958,7 +1958,7 @@
           "von": 21,
           "bis": 0,
           "karte": "wegCedarRiverton.zedernwald",
-          "feld": [54, 2],
+          "feld": [54, 3],
           "tut": "sitzt"
         },
         {
@@ -1971,7 +1971,7 @@
           "von": 3,
           "bis": 6,
           "karte": "wegCedarRiverton.zedernwald",
-          "feld": [54, 2],
+          "feld": [54, 3],
           "tut": "sitzt"
         }
       ]

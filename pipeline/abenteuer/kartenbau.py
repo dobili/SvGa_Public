@@ -40,6 +40,7 @@ from pipeline.abenteuer.kartentiled import (  # noqa: F401
     WAND,
     WASSER,
     K,
+    bereichsbefunde,
     sitzrichtung,
     tiled,
 )
@@ -306,11 +307,11 @@ def baue(pfad: Path) -> list[str]:
     from pipeline.abenteuer.engstelle import pruefe_engstellen  # hier: braucht platziere
 
     befunde += pruefe_engstellen(szene, zeilen, gesetzt, moebel)[0]
-    # Hier eingebunden statt oben: zusammenhang.py nutzt die Konstanten dieses Moduls.
-    from pipeline.abenteuer.zusammenhang import pruefe_zusammenhang
+    from pipeline.abenteuer.zusammenhang import pruefe_zusammenhang  # hier: nutzt Konstanten von hier
 
     befunde += pruefe_zusammenhang(szene, zeilen, gesetzt, moebel)
     befunde += kehrenbefunde(szene, zeilen)
+    befunde += bereichsbefunde(szene, zeilen, (ortseintrag(szene["karte"]) or {}).get("ausloeser", []))
     befunde += saumbefunde(szene, zeilen, lade(INHALTE / "materialien.json")["boeden"])
     if not ist_archiv(pfad):
         befunde += pruefe_gebaeude(szene, gesetzt, moebel)

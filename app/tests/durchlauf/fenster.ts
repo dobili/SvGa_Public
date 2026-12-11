@@ -53,8 +53,8 @@ const NEULADEN_DIALOG_MS = 2000;
 const OHNE_AUSGANG_MS = 25_000;
 /** So oft wiederholt der Durchlauf eine nicht bestandene Runde gleich noch einmal. */
 const RUNDE_WIEDERHOLEN = 2;
-/** So viele gelesene Texte bleiben für Prüfungen im Gedächtnis. */
-const GELESEN_MAX = 60;
+/** So viele gelesene Texte bleiben im Gedächtnis (Prüfungen, Durchlauf ohne Pfeil). */
+const GELESEN_MAX = 200;
 const OHNE_KNOPF = ["gedaechtnis", "vorfuehrung", "deckwahl", "tagebuchseite"]; // zeitweise ohne Knopf
 /** So lange wartet der Spieler auf einen kurz gesperrten Knopf, bevor er wieder hinsieht (ms). */
 const KURZ_WARTEN_MS = 200;

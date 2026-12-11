@@ -7,6 +7,7 @@
  * (`__kameraprotokoll`, kamerafuehrung.ts). Mit SCHWENK_FOTOS=ORDNER legt der Test eine
  * Fotoreihe ab (nur lokal).
  */
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 
@@ -44,26 +45,51 @@ async function kamera(s: Page): Promise<{ x: number; y: number }> {
   });
 }
 
-/** Ab so vielen Kartenpixeln von einem Bild zum nächsten springt die Kamera (Kartenwechsel). */
-const SPRUNG_PX = 300;
+/** Rechteck in Kartenpixeln. */
+interface Rechteck {
+  readonly x: number;
+  readonly y: number;
+  readonly breite: number;
+  readonly hoehe: number;
+}
+
+/** Ein Objekt der Karte von Cedar Creek als Rechteck in Kartenpixeln (Tiled, oben links). */
+function kartenobjekt(name: string): Rechteck {
+  const datei = new URL(
+    "../../../inhalte/abenteuer/karten/cedar-creek-aussen.json",
+    import.meta.url,
+  );
+  const karte = JSON.parse(readFileSync(datei, "utf8")) as {
+    layers: {
+      objects?: { name?: string; x: number; y: number; width?: number; height?: number }[];
+    }[];
+  };
+  const o = karte.layers.flatMap((l) => l.objects ?? []).find((x) => x.name === name);
+  if (!o) throw new Error(`${name} fehlt auf der Karte`);
+  return { x: o.x, y: o.y, breite: o.width ?? 0, hoehe: o.height ?? 0 };
+}
 
 /**
- * Kamerastand beim Aufbau der neuen Karte: der erste Eintrag nach dem letzten Sprung im Protokoll.
- * Warum nicht der Stand beim Lesen (WebKit quer, 9.12.2026): Ist die Fahrt zur Bibliothek kurz und
- * der Browser langsam, ist sie schon am Ziel, bevor der Test hinsieht; dann war der Weg 0.
+ * Steht die Mitte des Objekts im sichtbaren Ausschnitt der Kamera (letzter Eintrag des Protokolls)?
+ * Phaser zoomt um die Bildmitte: sichtbar links = scrollX + Breite · (1 − 1/Zoom) / 2.
+ * Warum (CI 0.3.188, WebKit quer): Der Vergleich „Kamera vorher gegen nachher“ ergab dort 0, auch
+ * wenn die Kamera die Bibliothek zeigte; geprüft wird jetzt, was der Schwenk soll, nicht wie weit.
  */
-async function kameraBeiAnkunft(s: Page): Promise<{ x: number; y: number }> {
-  return s.evaluate((sprung) => {
-    const p = (window as unknown as { __kameraprotokoll: { x: number; y: number }[] })
+async function zeigt(s: Page, ziel: Rechteck): Promise<boolean> {
+  return s.evaluate((z) => {
+    const p = (window as unknown as { __kameraprotokoll: { x: number; y: number; zoom: number }[] })
       .__kameraprotokoll;
-    let ankunft = p[0];
-    for (let i = 1; i < p.length; i++) {
-      const a = p[i - 1];
-      const b = p[i];
-      if (a && b && Math.abs(b.x - a.x) + Math.abs(b.y - a.y) > sprung) ankunft = b;
-    }
-    return ankunft ? { x: ankunft.x, y: ankunft.y } : { x: Number.NaN, y: Number.NaN };
-  }, SPRUNG_PX);
+    const k = p.at(-1);
+    if (!k) return false;
+    const breite = innerWidth / k.zoom;
+    const hoehe = innerHeight / k.zoom;
+    const links = k.x + (innerWidth - breite) / 2;
+    const oben = k.y + (innerHeight - hoehe) / 2;
+    const mitteX = z.x + z.breite / 2;
+    const waagrecht = mitteX >= links && mitteX <= links + breite;
+    const senkrecht = z.y < oben + hoehe && z.y + z.hoehe > oben;
+    return waagrecht && senkrecht;
+  }, ziel);
 }
 
 async function kachel(s: Page): Promise<string> {
@@ -135,12 +161,11 @@ for (const format of [
       // Angekommen am Flussweg von Cedar Creek (x 0 bis 1), nicht mehr am Übergang (x 117 bis 119).
       await expect.poll(() => kachel(page), { timeout: 10000 }).toMatch(/^[01],/);
       const feld = await kachel(page);
-      const vorher = await kameraBeiAnkunft(page);
-      // Die Zeile wartet, bis die Kamera an der Bibliothek ist.
+      // Die Zeile wartet, bis die Kamera an der Bibliothek ist; dann steht sie im Bild.
       await amZiel(page);
       const bibliothek = await kamera(page);
       await foto(page, "1-bibliothek");
-      expect(Math.hypot(bibliothek.x - vorher.x, bibliothek.y - vorher.y)).toBeGreaterThan(0);
+      await expect.poll(() => zeigt(page, kartenobjekt("mf2Bibliothek"))).toBe(true);
       await weiterBis(page, "Gegenüber, auf dem Gehweg, stehen zwei Kinder");
       // Tippen während der Fahrt: Sie springt ans Ziel, die Zeile steht gleich da.
       await expect(page.locator(".abenteuer-dialog-text")).toHaveAttribute("data-schwenk", "ja");

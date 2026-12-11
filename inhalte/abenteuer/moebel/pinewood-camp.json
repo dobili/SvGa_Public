@@ -45,6 +45,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_jungtanne_b.png",
+      "quelle_fein": "spiel/eigene/f15/natur_jungtanne_b.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "maske_fein": [

@@ -1536,6 +1536,8 @@
     },
     "sc01Stadel": {
       "quelle": "spiel/eigene/stadel.png",
+      "quelle_fein": "spiel/eigene/f15/stadel.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 96,
       "kollision": true,

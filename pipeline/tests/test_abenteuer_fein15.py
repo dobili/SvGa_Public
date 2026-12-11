@@ -34,7 +34,7 @@ GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bild
 FEIN = 1.5
 # Stand 11.12.2026 (Rohbild, Grenzfälle, Schilder, Flut-Kreolhäuser, Natur); sinkt nur. Ausnahme 11.12.:
 # Scheinwerfer und Serverschrank zurück auf 1×, weil sie auch angeglichen blasser blieben (162 → 164).
-OBERGRENZE = 142
+OBERGRENZE = 133
 FARBE_TOLERANZ = 0.03
 FARBE_OBERGRENZE = 0
 # Feine Fassungen, deren Mittelwerte aus Formgründen abweichen (Sichtprüfung 11.12.2026):

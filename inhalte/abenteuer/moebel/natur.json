@@ -574,6 +574,8 @@
     },
     "ntKahlCity1": {
       "quelle": "spiel/eigene/natur_kahl_city1.png",
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_city1.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

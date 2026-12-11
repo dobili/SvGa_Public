@@ -1,3 +1,9 @@
+Stand: 11.12.2026 mittags (Haupt-Chat): **0.3.193** auf beta. Finale Capital Arena: Die Ansage
+„Tisch eins“ schickt Held und Turnierleiterin schon los, gehdauer prüft den Rückweg nach Partien (S2).
+Spieler-Durchlauf spielt nach dem Abspann weiter und wartet die Tagebuchseite ab (S4). Alle Prüfungen
+grün (pytest 2961). Nächster Schritt: Gleishöhen, Brückendeck und Felsbogen im Canyon (S1, kommt in
+0.3.194), Prüfseite der 14 Gemini-Teile beim Autor, Reisen im Durchlauf-Planer (S4).
+
 Stand: 11.12.2026 vormittags (Haupt-Chat): **0.3.192** auf beta. Wahl des Autors aus Mappe fein 1,5
 umgesetzt (S3: 57 fein, 18 bleiben 1×, 14 neu mit Gemini gezeichnet, Gartentor bewusst neues Motiv).
 Alle feinen Fassungen deckungsgleich mit der 1×-Fassung (exakte Größe, Umriss, Fuß; Kollision und

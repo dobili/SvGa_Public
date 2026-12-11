@@ -9,6 +9,7 @@
  * Abhängigkeiten: kern.ts, useDialogende.ts (Dialoge öffnen), weltdaten.ts, regeln/abwesenheit.ts,
  * regeln/ortstreue.ts, regeln/herausforderer.ts.
  */
+import { fahreNach } from "./fahrt";
 import { useRef, useState } from "react";
 import { ambroseSprichtJetzt } from "../regeln/abwesenheit";
 import { ANGESPROCHEN } from "../regeln/ansprechen";
@@ -91,12 +92,13 @@ export function useAusloeser(
     if (uebergang && a.dialog && a.ziel) {
       // Kein Gespräch mit einer Figur: Ortsvariablen wie in der Szene (regeln/ortstreue.ts).
       setzeVariablen({ ...ortsvariablen(undefined, w.stunde) });
-      dialoge.oeffneUebergang(a.dialog, a.ziel, a.wenn ?? null);
+      dialoge.oeffneUebergang(a.dialog, a.ziel, a.wenn ?? null, a.fahrzeug === true);
       return;
     }
     if (uebergang) {
       // Ein Übergang ohne Ziel (etwa die Landstraße nach Cedar Creek) ist noch nicht gebaut.
-      if (a.ziel) k.wechsleKarte(a.ziel.karte, a.ziel.ausloeser);
+      if (a.ziel && a.fahrzeug) fahreNach(k, a.ziel.karte, a.ziel.ausloeser);
+      else if (a.ziel) k.wechsleKarte(a.ziel.karte, a.ziel.ausloeser);
       else k.setzeMeldung(tSpiel("oberwelt.karteFehlt", { karte: a.name }));
       return;
     }

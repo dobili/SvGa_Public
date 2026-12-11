@@ -1,3 +1,10 @@
+Stand: 11.12.2026 abends (Haupt-Chat): **0.3.196** auf beta. Übergang Akt 3 → 4 (S2): Zeitbrücken
+B5 bis B7, Questschritt 8 zum Highway, Mama nennt den Weg (Fernbus, Dots Auto), Prüfungen zeitbruecken
+Punkt 6 und test_abenteuer_aktende. Fahrten (S4): Held kommt nach Zug, Bus, Fähre und Schnellreise zu
+Fuß an (`fahrzeug`, fahrt.ts), Läufer-Ortssperre DURCHLAUF_NUR_ORT. Katalog: Tunnelportal Sandstein
+(S3, noch ohne Einsatz). Nicht dabei: Tunnelportale der Wüste (wartet auf Freigabe der Vorschau),
+Fähre nach Fahrplan, bereich-Flächen, hauptweg (nächste Version). pytest 2976, App 5402 grün.
+
 Stand: 11.12.2026 nachmittags (Haupt-Chat): **0.3.195** auf beta. Durchgehende Wüstenstrecke (S1):
 Port Delacroix → Durchgangsbahnhof Canyonpfad → Tunnel → Felsbogen mit Brücke → Bahnhof Desert
 Springs (Prellbock); Containerhaus und Bretterhütte am Ostrand von Desert Springs weichen der Trasse;

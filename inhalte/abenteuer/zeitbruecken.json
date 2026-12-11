@@ -1,8 +1,9 @@
 {
-  "beschreibung": "Zeitbrücken (Auftrag 9.12.2026, docs/spiel/auftraege/zeitbruecken_09-12.md): Ereignisse, die nach einer erzählten Zeitspanne erst nach etwa einer Minute freiem Spiel kommen. Die App (regeln/zeitbruecken.ts) zählt nur Sekunden freien Spiels, solange `wenn` gilt (und, falls angegeben, nur auf `karte`), spielt `klang` (spiel/klang, optional) und startet 1,5 Sekunden danach `dialog` an der Stelle des Helden; der Dialog setzt selbst die Variable, die `wenn` beendet. Prüfung: python -m pipeline.abenteuer.zeitbruecken.",
+  "beschreibung": "Zeitbrücken (Auftrag 9.12.2026, docs/spiel/auftraege/zeitbruecken_09-12.md): Ereignisse, die nach einer erzählten Zeitspanne erst nach etwa einer Minute freiem Spiel kommen. Die App (regeln/zeitbruecken.ts) zählt nur Sekunden freien Spiels, solange `wenn` gilt (und, falls angegeben, nur auf `karte`), spielt `klang` (spiel/klang, optional) und startet 1,5 Sekunden danach `dialog` an der Stelle des Helden; der Dialog setzt selbst die Variable, die `wenn` beendet. `bruecke` ist das Kürzel aus dem Plan (B1 bis B7), wie es die Kommentare in Ink nennen. Prüfung: python -m pipeline.abenteuer.zeitbruecken.",
   "eintraege": [
     {
       "kennung": "joeRuftAn",
+      "bruecke": "B1",
       "wenn": "studientageGesehen und nicht joeAngerufen",
       "dialog": "ironwood-aussen.joe_ruft_an",
       "sekunden": 60,
@@ -10,6 +11,7 @@
     },
     {
       "kennung": "samAngeln",
+      "bruecke": "B3",
       "wenn": "angelnOffen und nicht angelnGesehen",
       "dialog": "maple-falls-aussen.angeln_einladung",
       "sekunden": 60,
@@ -17,10 +19,38 @@
     },
     {
       "kennung": "weihnachtenAnruf",
+      "bruecke": "B2",
       "wenn": "einladungGesehen und nicht weihnachtenGesehen",
       "dialog": "ironwood-aussen.weihnachten_anruf",
       "sekunden": 60,
       "klang": "handy"
+    },
+    {
+      "kennung": "canyonMorgenzug",
+      "bruecke": "B5",
+      "wenn": "brueckeCanyonGesehen und nicht endeAkt3Gesehen",
+      "dialog": "desert-springs-aussen.bahnhof_ende",
+      "sekunden": 60,
+      "klang": "pfiff",
+      "karte": "desertSprings.aussen"
+    },
+    {
+      "kennung": "fruehlingHupe",
+      "bruecke": "B6",
+      "wenn": "brueckeFruehlingGesehen und nicht highwayAufbruchGesehen",
+      "dialog": "desert-springs-aussen.highway_hupe",
+      "sekunden": 60,
+      "klang": "bus_hupe",
+      "karte": "desertSprings.aussen"
+    },
+    {
+      "kennung": "wardFuenfterTag",
+      "bruecke": "B7",
+      "wenn": "brueckeWardGesehen und nicht victorKriseGesehen",
+      "dialog": "summit-city-huette.victor_krise",
+      "sekunden": 60,
+      "klang": null,
+      "karte": "summitCity.huette"
     }
   ]
 }

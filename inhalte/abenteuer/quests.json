@@ -2165,6 +2165,17 @@
             "karte": "desertSprings.aussen",
             "objekt": "bahnhof"
           }
+        },
+        {
+          "text": "quest.versoehnung.schritt8",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "desert-springs-aussen.highway_aufbruch"
+          },
+          "ziel": {
+            "karte": "desertSprings.aussen",
+            "objekt": "highway"
+          }
         }
       ]
     },

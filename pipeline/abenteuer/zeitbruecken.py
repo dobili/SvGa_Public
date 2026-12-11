@@ -18,6 +18,10 @@ Befunde:
    setzt X (``~ X = true`` oder eine Zahl). Sonst käme das Ereignis jede Minute wieder.
 4. Die Karte (falls angegeben) steht in orte.json.
 5. Der Klang (falls angegeben und das private Paket da ist, SVGA_PRIVAT) liegt in spiel/klang.
+6. Jede angekündigte Brücke hat einen Eintrag (Befund des Autors, Spieltest 0.3.195, 11.12.2026: B5
+   und B6 standen nur im Kommentar, Morgenzug und Hupe kamen nie). Ein Kommentarblock in Ink, der
+   ``zeitbruecken.json`` nennt, kündigt die Brücken an, deren Kürzel er trägt (B5, B6 …); jedes
+   Kürzel braucht einen Eintrag mit diesem Feld ``bruecke``.
 
 Aufruf: ``python -m pipeline.abenteuer.zeitbruecken`` (druckt die Befunde, letzte Zeile „N
 Befunde“; Rückgabe 1 bei Befunden). Dauertest: pipeline/tests/test_abenteuer_zeitbruecken.py.
@@ -118,9 +122,41 @@ def pruefe(eintraege: list[dict] | None = None, privat: str | None = None) -> li
     return befunde
 
 
+def angekuendigte() -> dict[str, set[str]]:
+    """Ink-Datei → Kürzel der Brücken („B5“), die ein Kommentarblock mit „zeitbruecken.json“ nennt."""
+    ergebnis: dict[str, set[str]] = {}
+    for ink in sorted(DIALOGE.glob("*.ink")):
+        block: list[str] = []
+        for zeile in ink.read_text(encoding="utf-8").splitlines() + [""]:
+            if zeile.strip().startswith("//"):
+                block.append(zeile)
+                continue
+            text = " ".join(block)
+            if "zeitbruecken.json" in text:
+                kuerzel = set(re.findall(r"\bB(\d+)\b", text))
+                ergebnis.setdefault(ink.stem, set()).update(f"B{k}" for k in kuerzel)
+            block = []
+    return ergebnis
+
+
+def fehlende_eintraege(eintraege: list[dict] | None = None) -> list[str]:
+    """Befunde zu Punkt 6: angekündigte Brücken (Kürzel aus Ink) ohne Eintrag mit diesem ``bruecke``."""
+    eintraege = lade() if eintraege is None else eintraege
+    da = {e.get("bruecke") for e in eintraege}
+    angekuendigt: dict[str, list[str]] = {}
+    for datei, kuerzel in angekuendigte().items():
+        for k in kuerzel:
+            angekuendigt.setdefault(k, []).append(f"{datei}.ink")
+    return [
+        f"{k}: in {', '.join(sorted(dateien))} angekündigt, ohne Eintrag in zeitbruecken.json"
+        for k, dateien in sorted(angekuendigt.items())
+        if k not in da
+    ]
+
+
 def main() -> int:
     """Befehlszeile; Aufruf und Zweck im Dateikopf."""
-    befunde = pruefe()
+    befunde = pruefe() + fehlende_eintraege()
     for b in befunde:
         print(f"Befund   {b}")
     print(f"{len(befunde)} Befunde")

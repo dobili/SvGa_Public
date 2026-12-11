@@ -107,6 +107,38 @@ TOENUNGEN = ("nebel", "dunst", "nacht", "abend", "serverblau", "sepia", "dunkel"
 JAHRESZEITEN = ("winter", "winter_mild", "herbst")  # winter.py: Schnee, ohne Schnee (RO53.5), Herbst
 
 
+def bereichsfelder(ausloeser: dict) -> list[tuple[int, int]]:
+    """Die Felder eines Auslösers: das Ankerfeld `feld`, dazu alle Felder des Rechtecks `bereich`
+    [x1, y1, x2, y2] (Ränder eingeschlossen). Beispiel: Bahnsteig Desert Springs, feld [32, 7],
+    bereich [19, 6, 36, 8] → (32, 7) zuerst, dann 53 weitere Felder."""
+    anker = (ausloeser["feld"][0], ausloeser["feld"][1])
+    if "bereich" not in ausloeser:
+        return [anker]
+    x1, y1, x2, y2 = ausloeser["bereich"]
+    felder = [(x, y) for y in range(y1, y2 + 1) for x in range(x1, x2 + 1)]
+    return [anker, *[f for f in felder if f != anker]]
+
+
+def bereichsbefunde(szene: dict, zeilen: list[str], ortsausloeser: list[dict]) -> list[str]:
+    """Befunde zu `bereich`: Rechteck in der Karte, Ankerfeld darin, kein Übergang (sonst wechselte
+    die Karte im Vorbeigehen); `ortsausloeser` sind die Auslöser des Orts aus orte.json."""
+    uebergaenge = {a["name"] for a in ortsausloeser if a.get("art") == "uebergang"}
+    befunde = []
+    breite, hoehe = len(zeilen[0]), len(zeilen)
+    for a in szene.get("ausloeser", []):
+        if "bereich" not in a:
+            continue
+        x1, y1, x2, y2 = a["bereich"]
+        name = f"Auslöser {a['name']}: bereich {a['bereich']}"
+        if not (0 <= x1 <= x2 < breite and 0 <= y1 <= y2 < hoehe):
+            befunde.append(f"{name} liegt nicht in der Karte ({breite} × {hoehe})")
+        if not (x1 <= a["feld"][0] <= x2 and y1 <= a["feld"][1] <= y2):
+            befunde.append(f"{name} enthält das Ankerfeld {a['feld']} nicht")
+        if a["name"] in uebergaenge:
+            befunde.append(f"{name}: Übergänge bleiben genau (kein bereich)")
+    return befunde
+
+
 def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) -> dict:
     """Die Tiled-Karte (Format der übrigen Karten, Kachelsatz des Platzhalters)."""
     boden, waende = kachelebenen(zeilen, szene)
@@ -131,7 +163,10 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
 
     for a in szene.get("ausloeser", []):
         eig = [{"name": k, "type": "string", "value": v} for k, v in a.get("eigenschaften", {}).items()]
-        objekt(a["name"], "ausloeser", a["feld"][0] * K, a["feld"][1] * K, eig=eig)
+        # Auslösefläche (Grundsatz des Autors 11.12.2026): je Feld von `bereich` ein gleichnamiges
+        # Objekt, das Ankerfeld zuerst; die App kennt mehrere Felder eines Auslösers schon.
+        for fx, fy in bereichsfelder(a):
+            objekt(a["name"], "ausloeser", fx * K, fy * K, eig=eig)
     for f in szene.get("figuren", []):
         # Sitzende Figur (Wunsch des Autors R020): Blickrichtung als Eigenschaft „sitzt“; stehende
         # Figur mit „blick“ (R008), App: oberwelt/ausloeserebene.ts.

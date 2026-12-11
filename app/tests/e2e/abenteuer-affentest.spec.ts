@@ -149,7 +149,8 @@ test.describe.configure({ mode: "parallel" });
 
 for (const [nr, bereich] of BEREICHE.entries()) {
   test(`Affe: ${bereich.name}`, async ({ page }) => {
-    test.setTimeout(LANG ? 900_000 : 180_000);
+    // Platz für einen langen Ausweg (findeAusweg verlängert bei Fortschritt bis zur doppelten Frist).
+    test.setTimeout(LANG ? 900_000 : 300_000);
     const funde = beobachte(page);
     await starteMitStand(page, bereich.stand);
     await bereich.hinein(page);

@@ -8,6 +8,8 @@
     },
     "ds30PickupAlt": {
       "quelle": "spiel/eigene/pickup_alt.png",
+      "quelle_fein": "spiel/eigene/f15/pickup_alt.png",
+      "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 48,
@@ -35,6 +37,8 @@
     },
     "ds30VitrineBrief": {
       "quelle": "spiel/eigene/vitrine_brief.png",
+      "quelle_fein": "spiel/eigene/f15/vitrine_brief.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -752,6 +756,8 @@
     },
     "ds12WeltkarteNadeln": {
       "quelle": "spiel/eigene/weltkarte_nadeln.png",
+      "quelle_fein": "spiel/eigene/f15/weltkarte_nadeln.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

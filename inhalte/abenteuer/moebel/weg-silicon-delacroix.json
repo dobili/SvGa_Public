@@ -859,6 +859,8 @@
     },
     "sd01Pumpenhaus": {
       "quelle": "spiel/eigene/pumpenhaus_deich.png",
+      "quelle_fein": "spiel/eigene/f15/pumpenhaus_deich.png",
+      "fein": 1.5,
       "breite": 128,
       "hoehe": 160,
       "kollision": true,

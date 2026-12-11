@@ -755,6 +755,8 @@
       "leuchtet": true,
       "lichtpunkt": [48, 35],
       "quelle": "spiel/eigene/leuchtturm_silicon.png",
+      "quelle_fein": "spiel/eigene/f15/leuchtturm_silicon.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 192,
       "kollision": true,

@@ -229,6 +229,8 @@
     },
     "pg14Kreidefels": {
       "quelle": "spiel/eigene/kreidefels.png",
+      "quelle_fein": "spiel/eigene/f15/kreidefels.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

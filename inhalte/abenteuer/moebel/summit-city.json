@@ -1290,6 +1290,8 @@
     },
     "sc17Drachenbrett": {
       "quelle": "spiel/eigene/drachenbrett.png",
+      "quelle_fein": "spiel/eigene/f15/drachenbrett.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1364,6 +1366,8 @@
     },
     "sc27RegalSchuhe": {
       "quelle": "spiel/eigene/bergregal_schuhe.png",
+      "quelle_fein": "spiel/eigene/f15/bergregal_schuhe.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1534,6 +1538,8 @@
     },
     "sc01Stadel": {
       "quelle": "spiel/eigene/stadel.png",
+      "quelle_fein": "spiel/eigene/f15/stadel.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 96,
       "kollision": true,

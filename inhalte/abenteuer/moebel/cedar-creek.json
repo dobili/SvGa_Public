@@ -1471,6 +1471,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_jungtanne_b.png",
+      "quelle_fein": "spiel/eigene/f15/natur_jungtanne_b.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "maske_fein": [
@@ -3653,6 +3655,8 @@
     },
     "cc17PfuetzeKeller": {
       "quelle": "spiel/eigene/pfuetze_3.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_3.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3690,6 +3694,8 @@
     },
     "cc27SchuppenRot": {
       "quelle": "spiel/eigene/schuppen_rot_dach.png",
+      "quelle_fein": "spiel/eigene/f15/schuppen_rot_dach.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 72,
       "kollision": true,
@@ -3727,6 +3733,8 @@
     },
     "cc27SchuppenBraun": {
       "quelle": "spiel/eigene/schuppen_braun_dach.png",
+      "quelle_fein": "spiel/eigene/f15/schuppen_braun_dach.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 72,
       "kollision": true,

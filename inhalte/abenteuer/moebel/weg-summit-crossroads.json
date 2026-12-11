@@ -375,6 +375,8 @@
     },
     "sx10Entenfeld": {
       "quelle": "spiel/eigene/entenfeld.png",
+      "quelle_fein": "spiel/eigene/f15/entenfeld.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": false,

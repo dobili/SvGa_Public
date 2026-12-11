@@ -1705,6 +1705,8 @@
     },
     "pd18MusikhausNeu": {
       "quelle": "spiel/eigene/musikhaus_neu.png",
+      "quelle_fein": "spiel/eigene/f15/musikhaus_neu.png",
+      "fein": 1.5,
       "breite": 208,
       "hoehe": 160,
       "kollision": true,
@@ -4070,6 +4072,8 @@
     },
     "pdPfuetze1": {
       "quelle": "spiel/eigene/pfuetze_1.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_1.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -4083,6 +4087,8 @@
     },
     "pdPfuetze2": {
       "quelle": "spiel/eigene/pfuetze_2.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_2.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -4096,6 +4102,8 @@
     },
     "pdPfuetze3": {
       "quelle": "spiel/eigene/pfuetze_3.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_3.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -4109,6 +4117,8 @@
     },
     "pdPfuetze4": {
       "quelle": "spiel/eigene/pfuetze_4.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_4.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

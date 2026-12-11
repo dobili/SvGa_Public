@@ -215,6 +215,8 @@ Ist er gut? #sprecher:victor #stimmung:laechelt
 Sag {rv_ihm}, er ist genau der, den ich an seiner Stelle auch gespielt hätte. #sprecher:ambrose #stimmung:froh
 Und dass das die größte Unverschämtheit ist, die mir je begegnet ist. #sprecher:ambrose #stimmung:lacht
 {rivale} löst das Blatt heraus und gibt es dir. Dann steckt {rv_er} das Buch ein. #sprecher:erzaehler
+// Plausibilität (11.12.2026): {rivale} kommt später nach Ghost Town; hier bittet {rv_er} darum, Bescheid zu bekommen.
+Wenn ihr herausfindet, wo er gestorben ist, schreibt mir. Ich will dabei sein. #sprecher:victor #stimmung:nachdenklich
 Gehen wir runter zur Hütte? Ward wartet mit deiner Partie, und ich will zusehen. #sprecher:victor #stimmung:laechelt
 -> END
 

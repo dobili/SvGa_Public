@@ -25,24 +25,24 @@
   ],
   "raster": [
     "######################################################################################################################################################",
-    "#...........#kkkk....................................................................................................................................#",
-    "#...........#kkkk....................................................................................................................................#",
-    "#...........#kkkk....................................................................................................................................#",
-    "#...........#kkkk....................................................................................................................................#",
-    "#...........#kkkk....................................................................................................................................#",
-    "#...........#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.........................#",
-    "#...........#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk........................#",
-    "#...........#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.......................#",
-    "#...........#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkppppppppppppppkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.......................#",
-    "#...........###################################pppppppppppppp###########################################################kkkkkk.......................#",
-    "#...........##########################################kk########ee##################################################.....kkkkkk......................#",
-    "#...........##########################################kk########ee##############################################.........kkkkkk......................#",
-    "#...............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..................................................kkkkk......................#",
-    "#..............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.................................................kkkkkkkkkkkkkkkkkkkkkkkkkkk#",
-    "#.............................eee......................................eeee...............................................kkkkkkkkkkkkkkkkkkkkkkkkkkk#",
-    "#............................eee........................................eeee..............eeeeeeeeeeeeeeeeeeeeeeee.........kkkk......................#",
-    "#................eeeeeeeeeeeeee...........................................eee..........eeeeeeeeeeeeeeeeeeeeeeeeeeee..................................#",
-    "#.............eeeeeeeeeeeeeeee.............................................eeeeeeeeeeeeeeee.....ee.............eeeeee................................#",
+    "#....................................................................................................................................................#",
+    "#....................................................................................................................................................#",
+    "#....................................................................................................................................................#",
+    "#....................................................................................................................................................#",
+    "#....................................................................................................................................................#",
+    "....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.........................#",
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk........................#",
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.......................#",
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkppppppppppppppkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.......................#",
+    "###############################################pppppppppppppp###########################################################kkkkkk.......................#",
+    "######################################################kk########ee##################################################.....kkkkkk......................#",
+    "######################################################kk########ee##############################################.........kkkkkk......................#",
+    "................................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..................................................kkkkk......................#",
+    "...............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.................................................kkkkkkkkkkkkkkkkkkkkkkkkkkk#",
+    "..............................eee......................................eeee...............................................kkkkkkkkkkkkkkkkkkkkkkkkkkk#",
+    ".............................eee........................................eeee..............eeeeeeeeeeeeeeeeeeeeeeee.........kkkk......................#",
+    ".................eeeeeeeeeeeeee...........................................eee..........eeeeeeeeeeeeeeeeeeeeeeeeeeee..................................#",
+    "..............eeeeeeeeeeeeeeee.............................................eeeeeeeeeeeeeeee.....ee.............eeeeee................................#",
     "eeeeeeeeeeeeeeeeee..........................................................eeeeeeeeeeee........ee...............eeeeee..............................#",
     "eeeeeeeeeeeeeee.................................................................................ee.................eeeeee............................#",
     "#...............................................................................................ee...................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
@@ -61,9 +61,13 @@
     "##################################################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#########################"
   ],
   "objekte": [
-    { "moebel": "wc5Kiste", "feld": [54, 10], "id": "quinnKiste" },
     {
-      "moebel": "wc30BoeschungNordEndeLinks",
+      "moebel": "wc5Kiste",
+      "feld": [57, 9],
+      "id": "quinnKiste"
+    },
+    {
+      "moebel": "wc9BoeschungNord",
       "feld": [16, 5]
     },
     {
@@ -496,12 +500,102 @@
     },
     {
       "moebel": "wc5Gleis",
-      "feld": [19, 7],
+      "feld": [0, 7],
       "bauteil_ok": true
     },
     {
-      "moebel": "wc15GleisbogenObenRechts",
-      "feld": [14, 4],
+      "moebel": "wc5Gleis",
+      "feld": [1, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [2, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [3, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [4, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [5, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [6, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [7, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [8, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [9, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [10, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [11, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [12, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [13, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [14, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [15, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [16, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [17, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [18, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Gleis",
+      "feld": [19, 7],
       "bauteil_ok": true
     },
     {
@@ -2597,41 +2691,12 @@
       "feld": [131, 10]
     },
     {
-      "moebel": "wc14GleisSenkrecht",
-      "feld": [14, 0],
-      "versatz": [1, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wc14GleisSenkrecht",
-      "feld": [14, 1],
-      "versatz": [1, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wc14GleisSenkrecht",
-      "feld": [14, 2],
-      "versatz": [1, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wc14GleisSenkrecht",
-      "feld": [14, 3],
-      "versatz": [1, 0],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "wc5BuschB",
-      "feld": [9, 11]
+      "feld": [9, 13]
     },
     {
       "moebel": "wc5Busch",
       "feld": [11, 12]
-    },
-    {
-      "moebel": "wc5Birke",
-      "feld": [4, 3],
-      "versatz": [0, -3]
     },
     {
       "moebel": "wc5BirkeHerbst",
@@ -2640,7 +2705,7 @@
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [2, 7],
+      "feld": [2, 14],
       "versatz": [5, -1]
     },
     {
@@ -2657,7 +2722,75 @@
       "feld": [136, 0],
       "versatz": [-3, 0]
     },
-    { "moebel": "ccSchachbrettKlein", "auf": "quinnKiste", "versatz": [-1, 0] }
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "quinnKiste",
+      "versatz": [-1, 0]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [0, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [2, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [3, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [4, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [5, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [6, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [7, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [8, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [9, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [10, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [11, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [12, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [13, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [14, 5]
+    },
+    {
+      "moebel": "wc9BoeschungNord",
+      "feld": [15, 5]
+    }
   ],
   "ausloeser": [
     {
@@ -2839,6 +2972,16 @@
   "fels": "boeschung",
   "wasserton": "bach",
   "sperren": [
-    [57, 9]
+    [57, 9],
+    [0, 6],
+    [0, 7],
+    [0, 8],
+    [0, 9],
+    [0, 13],
+    [0, 14],
+    [0, 15],
+    [0, 16],
+    [0, 17],
+    [0, 18]
   ]
 }

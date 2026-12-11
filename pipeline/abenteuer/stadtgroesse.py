@@ -9,7 +9,8 @@ die meisten sind Kulissenhäuser ohne Innenraum.
 
 Was als Gebäude zählt: ein Möbel mit ``"gebaeude": true`` oder mit ``art`` haus/gebaeude, sonst
 jedes Möbel mit Kollision ab 5 × 5 Kacheln, das nach Art oder Namen kein Baum, Fels, Fahrzeug,
-Zaun, Steg oder keine Brücke ist. ``"gebaeude": false`` schließt ein großes Möbel aus.
+Zaun, Steg, keine Brücke und kein Gleis ist (Gleisbögen sind 80 × 80, Desert Springs 11.12.2026).
+``"gebaeude": false`` schließt ein großes Möbel aus.
 """
 
 import json
@@ -19,7 +20,18 @@ ORTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "orte.jso
 KACHEL = 16
 MINDESTMASS = 5 * KACHEL  # kleinere Dinge sind Kioske, Buden, Schuppen
 MINDESTZAHL = {"klein": 12, "mittel": 20, "gross": 20}  # je Außenkarte (bei „gross“ je Viertel)
-KEINE_GEBAEUDE_ARTEN = {"baum", "busch", "hecke", "zaun", "fahrzeug", "steg", "bruecke", "boden", "stein"}
+KEINE_GEBAEUDE_ARTEN = {
+    "baum",
+    "busch",
+    "hecke",
+    "zaun",
+    "fahrzeug",
+    "steg",
+    "bruecke",
+    "boden",
+    "stein",
+    "gleis",
+}
 KEINE_GEBAEUDE_NAMEN = (
     "baum",
     "tanne",

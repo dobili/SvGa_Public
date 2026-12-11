@@ -50,9 +50,9 @@
     "..........................................psns..........fff.",
     "...qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq..........fff.",
     "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkq..............",
-    "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkqpppppppppp....",
-    "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkqkkkkkkkkkkkkkk",
-    "...kkkk......kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkqkkkkkkkkkkkkkk",
+    "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkqppppppppppkkkk",
+    "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkq..........kkkk",
+    "...kkkk......kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkq..........kkkk",
     "............................................................",
     "............................................................",
     "............................................................",
@@ -123,6 +123,14 @@
     {
       "moebel": "ds8Huette",
       "feld": [35, 23]
+    },
+    {
+      "moebel": "ds8Containerhaus",
+      "feld": [46, 31]
+    },
+    {
+      "moebel": "wc14Stellwerk",
+      "feld": [52, 16]
     },
     {
       "moebel": "ds8Gemischtwaren",
@@ -598,10 +606,6 @@
       "feld": [37, 34]
     },
     {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [50, 35]
-    },
-    {
       "moebel": "gt21WuestensteinRotGross",
       "feld": [20, 35]
     },
@@ -721,7 +725,7 @@
       "feld": [5, 19]
     },
     {
-      "moebel": "wsrAutoLinks1",
+      "moebel": "dsDotsAuto",
       "feld": [1, 20],
       "bauteil_ok": true,
       "id": "dotsAuto",
@@ -898,7 +902,11 @@
       "name": "motel",
       "feld": [13, 29]
     },
-    { "name": "bahnhof", "feld": [32, 7], "bereich": [19, 6, 36, 8] },
+    {
+      "name": "bahnhof",
+      "feld": [32, 7],
+      "bereich": [19, 6, 36, 8]
+    },
     {
       "name": "tankstelleTuer",
       "feld": [40, 12]
@@ -1060,10 +1068,10 @@
     {
       "name": "wanderin",
       "typ": "statist",
-      "feld": [55, 33],
+      "feld": [58, 31],
       "eigenschaften": {
-        "von": "55,33",
-        "bis": "50,33",
+        "von": "58,31",
+        "bis": "52,31",
         "tun": "kommt staubig aus dem Canyon",
         "wann": "tag"
       }
@@ -1081,10 +1089,10 @@
     {
       "name": "eidechse",
       "typ": "tier",
-      "feld": [52, 35],
+      "feld": [55, 35],
       "eigenschaften": {
-        "von": "52,35",
-        "bis": "56,35",
+        "von": "55,35",
+        "bis": "58,35",
         "verhalten": "flitzen"
       }
     },
@@ -1101,10 +1109,10 @@
     {
       "name": "roadrunner",
       "typ": "tier",
-      "feld": [54, 35],
+      "feld": [54, 36],
       "eigenschaften": {
-        "von": "54,35",
-        "bis": "48,35",
+        "von": "54,36",
+        "bis": "47,36",
         "verhalten": "flitzen"
       }
     },
@@ -1204,5 +1212,46 @@
     [59, 3],
     [59, 4],
     [59, 29]
+  ],
+  "verkehr": [
+    {
+      "name": "zurTankstelle",
+      "art": "auto",
+      "route": [
+        [0, 20],
+        [36, 20],
+        [38, 18],
+        [38, 14]
+      ],
+      "enden": ["rand", "station"],
+      "dichte": "stadt"
+    },
+    {
+      "name": "vonDerTankstelle",
+      "art": "auto",
+      "route": [
+        [39, 14],
+        [39, 17],
+        [38, 18],
+        [0, 18]
+      ],
+      "enden": ["station", "rand"],
+      "dichte": "stadt"
+    },
+    {
+      "name": "wuestenzug",
+      "art": "zug",
+      "route": [
+        [59, 28],
+        [58, 28],
+        [56, 26],
+        [56, 6],
+        [54, 4],
+        [34, 4]
+      ],
+      "enden": ["rand", "station"],
+      "dichte": "land",
+      "takt": [240, 480]
+    }
   ]
 }

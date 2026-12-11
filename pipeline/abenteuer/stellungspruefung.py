@@ -46,9 +46,9 @@ FEN_SCHLUESSEL = {"fen", "fenVorher"}
 # Seite am Zug im Text: „Weiß zieht“, „Schwarz am Zug“, „Weiß ist am Zug“.
 SEITE_IM_TEXT = re.compile(r"\b(Weiß|Schwarz)\s+(?:ist\s+)?(?:zieht|am\s+Zug)\b")
 KNOTEN = re.compile(r"^===\s*(\w+)\s*===")
-# Ausnahmen mit Grund: (art, stelle) → Warum. Stelle ist Datei:Zeile oder Kennung.
+# Ausnahmen mit Grund: (art, stelle) → Warum. Stelle ist Datei.Knoten (Ink) oder Datei:Pfad (JSON).
 GEPRUEFT: dict[tuple[str, str], str] = {
-    ("text", "ghost-town-saloon:109"): (
+    ("text", "ghost-town-saloon.victor_aufstellen"): (
         "Der Text beschreibt die Stellung vor Schwarz' 40. Zug (… b5); die Fernpartie beginnt "
         "nach diesem Zug, mit Weiß am Zug (Zug 41)."
     ),
@@ -162,9 +162,10 @@ def texte_je_knoten() -> tuple[dict[str, list[tuple[str, int, str]]], dict[str, 
             if m := KNOTEN.match(zeile):
                 knoten = f"{datei.stem}.{m.group(1)}"
             for treffer in SEITE_IM_TEXT.finditer(zeile):
-                seiten_je_knoten.setdefault(knoten, []).append(
-                    (f"{datei.stem}:{nummer}", nummer, treffer.group(1))
-                )
+                # Stelle ist der Knoten, nicht die Zeile: Ein GEPRUEFT-Eintrag bleibt gültig, wenn
+                # darüber Zeilen dazukommen (Meldung S2, 11.12.2026: ghost-town-saloon:109 → 110).
+                stelle = knoten or datei.stem
+                seiten_je_knoten.setdefault(knoten, []).append((stelle, nummer, treffer.group(1)))
             for sprung in SPRUNG.finditer(zeile):
                 vorgaenger.setdefault(f"{datei.stem}.{sprung.group(1)}", set()).add(knoten)
             if m := AUFRUF.search(zeile):
@@ -221,22 +222,17 @@ def text_gegen_stellung() -> list[Befund]:
         if start.get("art") != "fen":
             continue
         am_zug = zug_der_fen(start["fen"])
-        for stelle, _, seite in je_kennung.get(b["kennung"], []):
+        for stelle, nummer, seite in je_kennung.get(b["kennung"], []):
             if seite != am_zug:
-                befunde.append(
-                    Befund("text", stelle, f"Text sagt {seite} am Zug, {b['kennung']} hat {am_zug}")
-                )
+                text = f"Zeile {nummer}: Text sagt {seite} am Zug, {b['kennung']} hat {am_zug}"
+                befunde.append(Befund("text", stelle, text))
     for r in _lies(ABENTEUER / "runden.json")["runden"]:  # type: ignore[index]
         seiten = seiten_der_runde(r, pool)
-        for stelle, _, seite in je_kennung.get(r["kennung"], []):
+        for stelle, nummer, seite in je_kennung.get(r["kennung"], []):
             if seiten - {seite}:
-                befunde.append(
-                    Befund(
-                        "pool",
-                        stelle,
-                        f"Text sagt {seite}, Pool von {r['kennung']} hat auch {sorted(seiten - {seite})}",
-                    )
-                )
+                andere = sorted(seiten - {seite})
+                text = f"Zeile {nummer}: Text sagt {seite}, Pool von {r['kennung']} hat auch {andere}"
+                befunde.append(Befund("pool", stelle, text))
     return befunde
 
 

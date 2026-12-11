@@ -377,7 +377,8 @@ A square is burned into the bottom of the rook. #sprecher:erzaehler
     The survey van stands locked in the marsh. #sprecher:erzaehler
     -> END
 }
-Next to the white survey van a folder lies in the grass. On the cover: “Flood relief: 40 screen tables, user data Port Delacroix”. #sprecher:erzaehler
+// Plausibilität (11.12.2026): Die Mappe lag ohne Grund im Gras; die Tür des Messwagens klemmt, der Wind hat sie herausgeweht.
+The back door of the white survey van is stuck half open, rattling in the wind. In the grass in front of it lies a folder, blown out. On the cover: “Flood relief: 40 screen tables, user data Port Delacroix”. #sprecher:erzaehler
 ~ spurPM3Gefunden = true
 ~ spurenPM = spurenPM + 1
 ~ gibFund("spurPM3")

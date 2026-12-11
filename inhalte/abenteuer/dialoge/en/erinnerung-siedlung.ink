@@ -128,7 +128,7 @@ Twice I have to stop. #sprecher:ambrose #stimmung:jung
 “40. King takes g3.” #sprecher:erzaehler #pause
 Below it I wanted to write that I had forgiven him. Somewhere around move twenty, without noticing. #sprecher:ambrose #stimmung:jung
 The hand won't do it anymore. #sprecher:ambrose #stimmung:jung
-Give the letter to the post rider. He's to take it north, someone is waiting there. #sprecher:ambrose #stimmung:jung
+Give the letter to the post rider, over in the saloon. He's to take it north, someone is waiting there. #sprecher:ambrose #stimmung:jung
 Who? #sprecher:gideon #stimmung:ueberrascht
 An unbearable man. The best opponent I ever had. #sprecher:ambrose #stimmung:jung
 And the board, Mister? Who should I give it to? #sprecher:gideon #stimmung:traurig

@@ -43,6 +43,9 @@ ANKOMMEN = re.compile(
 SIMULTAN = "Der Held geht im Gespräch von Brett zu Brett, das ist der Ablauf eines Simultans."
 
 GEPRUEFT: dict[str, str] = {
+    "ghost-town-aussen:grab_erstes:Juno hat {rivale} seit Crossroads jeden Abend geschrieben": (
+        "Erklärt, warum {rivale} gleich ankommt (Plausibilität 11.12.2026), kein Weg im Gespräch."
+    ),
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
     "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Holztreppe": "Sie geht im Gespräch (#gehe).",

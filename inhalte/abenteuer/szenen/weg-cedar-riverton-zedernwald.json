@@ -7,7 +7,9 @@
   "wandart": "nadelstreu",
   "boeden": {
     "e": "erde",
-    "n": "nadelstreu"
+    "n": "nadelstreu",
+    "k": "schotter",
+    "q": "holzDunkel"
   },
   "bruecken": ["h"],
   "zustand": ["neu", "gebraucht", "alt"],
@@ -22,9 +24,9 @@
   ],
   "raster": [
     "###########~~###############################################################################################################################",
-    "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn........................................#",
-    "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.........................................#",
-    "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~nnnnnnneennnnnnnnnnnnnnnnnnnnn~~~~~~~~nnnnnnnnnnn..........................................#",
+    "#kkkkkkkkkkqqkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#",
+    "#kkkkkkkkkkqqkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#",
+    "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~nnnnnnnnnnn.......................................kkk#",
     "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~nnnneennnnnnnnnnnnnnnnnn~~~~~~~~~~~nnnnnnnnnn...........................................#",
     "#nnnnnnnnnn~~~~nnnnnnnnnnn~~~~~~~~~~~~~~~~nnnn~~~~~~~~neennnnnnnnnnnnnnnn~~~~~~~nnnn~~~nnnnnnnn............................................#",
     "#nnnnnnnnnnn~~~~~~nn~~~~~~~~~~~~~~~~~~~nnnnnnnnnn~~~~~~hh~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~nnnnnnnn............................ee..............#",
@@ -34,9 +36,9 @@
     "#nnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnn~~nnnnnn.....eee.....ee.....eee.....ee..............#",
     "#nnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnn~~nnnnn.....eee......ee......eee....ee..............#",
     "#nnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnn~~nnnn.....eee.......ee.......eee...ee..............#",
-    "#nnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnn~~nnn.....eee........ee........eee..ee..............#",
+    "#nnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnn~~nnn.....eee........ee........eee..ee.......eeeeeeee",
     "#nnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeehheeeeeeeeee.........ee.........eeeeeeeeeeeeeeeeeeeee",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeehheeeeeeeee..........ee..........eeeeeeeeeeeeeeeeeeee",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeehheeeeeeeee..........ee..........eeeeeeeeeeeeeeee...#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnn...............................................#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnn..............................................#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnn.............................................#",
@@ -53,7 +55,10 @@
     "#######################################################################################~~###################################################"
   ],
   "objekte": [
-    { "moebel": "wc5Tafel", "feld": [132, 15] },
+    {
+      "moebel": "wc5Tafel",
+      "feld": [132, 15]
+    },
     {
       "moebel": "kt10KlapptischTablet",
       "feld": [137, 11],
@@ -1462,15 +1467,7 @@
     },
     {
       "moebel": "wc5Farn",
-      "feld": [47, 2]
-    },
-    {
-      "moebel": "wc5Farn",
       "feld": [7, 24]
-    },
-    {
-      "moebel": "wc5Gras",
-      "feld": [105, 1]
     },
     {
       "moebel": "wc5Farn",
@@ -1523,10 +1520,6 @@
     {
       "moebel": "wc5Farn",
       "feld": [125, 6]
-    },
-    {
-      "moebel": "wc5Farn",
-      "feld": [105, 2]
     },
     {
       "moebel": "wc5Farn",
@@ -1646,10 +1639,6 @@
     },
     {
       "moebel": "wc5Farn",
-      "feld": [44, 2]
-    },
-    {
-      "moebel": "wc5Farn",
       "feld": [30, 11]
     },
     {
@@ -1726,15 +1715,7 @@
     },
     {
       "moebel": "wc5Farn",
-      "feld": [124, 1]
-    },
-    {
-      "moebel": "wc5Farn",
       "feld": [12, 26]
-    },
-    {
-      "moebel": "wc5BuschKlein",
-      "feld": [102, 1]
     },
     {
       "moebel": "wc5BuschKlein",
@@ -1761,20 +1742,12 @@
       "feld": [91, 12]
     },
     {
-      "moebel": "wc5Farn",
-      "feld": [35, 2]
-    },
-    {
       "moebel": "wc5BuschKlein",
       "feld": [66, 18]
     },
     {
       "moebel": "wc5Gras",
       "feld": [29, 22]
-    },
-    {
-      "moebel": "wc5BuschKlein",
-      "feld": [50, 1]
     },
     {
       "moebel": "wc5Gras",
@@ -1829,24 +1802,12 @@
       "feld": [99, 24]
     },
     {
-      "moebel": "wc5Gras",
-      "feld": [73, 2]
-    },
-    {
       "moebel": "wc5BuschKlein",
       "feld": [32, 24]
     },
     {
-      "moebel": "wc5BuschKlein",
-      "feld": [36, 1]
-    },
-    {
       "moebel": "wc5Gras",
       "feld": [25, 11]
-    },
-    {
-      "moebel": "wc5Farn",
-      "feld": [97, 2]
     },
     {
       "moebel": "wc5Farn",
@@ -1863,14 +1824,6 @@
     {
       "moebel": "wc5BuschKlein",
       "feld": [63, 13]
-    },
-    {
-      "moebel": "wc5Gras",
-      "feld": [137, 1]
-    },
-    {
-      "moebel": "wc5Farn",
-      "feld": [100, 2]
     },
     {
       "moebel": "wc5Farn",
@@ -1946,15 +1899,7 @@
     },
     {
       "moebel": "wc5Farn",
-      "feld": [82, 2]
-    },
-    {
-      "moebel": "wc5Farn",
       "feld": [32, 26]
-    },
-    {
-      "moebel": "wc5Farn",
-      "feld": [43, 2]
     },
     {
       "moebel": "wc5Farn",
@@ -1999,10 +1944,6 @@
     {
       "moebel": "wc5BuschKlein",
       "feld": [117, 25]
-    },
-    {
-      "moebel": "wc5Farn",
-      "feld": [45, 2]
     },
     {
       "moebel": "wc5Farn",
@@ -2077,7 +2018,7 @@
     },
     {
       "moebel": "wg4Baumstammbank",
-      "feld": [54, 2]
+      "feld": [54, 3]
     },
     {
       "moebel": "wc5ZederSchmal",
@@ -2341,6 +2282,706 @@
     {
       "moebel": "wc5Wegweiser",
       "feld": [28, 15]
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [0, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [1, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [2, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [3, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [4, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [5, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [6, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [7, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [8, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [9, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [10, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [11, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [12, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [13, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [14, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [15, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [16, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [17, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [18, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [19, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [20, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [21, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [22, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [23, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [24, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [25, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [26, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [27, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [28, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [29, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [30, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [31, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [32, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [33, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [34, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [35, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [36, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [37, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [38, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [39, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [40, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [41, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [42, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [43, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [44, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [45, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [46, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [47, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [48, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [49, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [50, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [51, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [52, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [53, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [54, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [55, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [56, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [57, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [58, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [59, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [60, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [61, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [62, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [63, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [64, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [65, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [66, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [67, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [68, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [69, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [70, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [71, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [72, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [73, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [74, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [75, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [76, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [77, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [78, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [79, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [80, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [81, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [82, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [83, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [84, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [85, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [86, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [87, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [88, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [89, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [90, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [91, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [92, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [93, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [94, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [95, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [96, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [97, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [98, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [99, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [100, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [101, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [102, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [103, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [104, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [105, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [106, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [107, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [108, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [109, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [110, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [111, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [112, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [113, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [114, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [115, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [116, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [117, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [118, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [119, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [120, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [121, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [122, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [123, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [124, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [125, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [126, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [127, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [128, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [129, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [130, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [131, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [132, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [133, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [134, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [135, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [136, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [137, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [138, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [139, 1],
+      "bauteil_ok": true
     }
   ],
   "ausloeser": [
@@ -2361,11 +3002,11 @@
     },
     {
       "name": "weiterBahndamm",
-      "feld": [139, 14]
+      "feld": [139, 13]
     },
     {
       "name": "weiterBahndamm",
-      "feld": [139, 15]
+      "feld": [139, 14]
     },
     {
       "name": "tafel",

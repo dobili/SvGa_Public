@@ -20,10 +20,10 @@
     "##################....##...####..###..#####..###............###########################################........########.......########.#####",
     "##################....##########################............########################################............####............####....####",
     "##################....##########################............###################################.............................................",
-    "##################....##########################............##############ff################.............................................fff",
-    "##################....########ff########ff######............##########ff##ff####fff#########.............................................fff",
-    "#fffffffffffffffff....ffffffffffffffffffffffffffuuuuuuuuuuuuffffffffffffffffffffffffffff####................................................",
-    "#fffffffffffffffff....ffffffffffffffffffffffffffuuuuuuuuuuuuffffffffffffffffffffffffffff####...#############################################",
+    "##################....##########################............##############ff########ffffffff.............................................fff",
+    "##################....########ff########ff######............##########ff##ff####fff#ffffffff.............................................fff",
+    "#fffffffffffffffff....ffffffffffffffffffffffffffuuuuuuuuuuuuffffffffffffffffffffffffffffffff................................................",
+    "#fffffffffffffffff....ffffffffffffffffffffffffffuuuuuuuuuuuuffffffffffffffffffffffffffffffff...#############################################",
     "#.....................##########################............################################...#############################################",
     "#.....................##########################............##################........######...#############################################",
     "fff...................##########################............##################........######...#############################################",
@@ -42,6 +42,30 @@
       "moebel": "dd6Felsbogen",
       "feld": [89, 15],
       "id": "felsbogen"
+    },
+    {
+      "moebel": "dd6Bruecke1879",
+      "feld": [48, 15],
+      "versatz": [0, 34],
+      "zuschnitt": [0, 40, 0, 29],
+      "kollision": false,
+      "id": "brueckeHinten"
+    },
+    {
+      "moebel": "dd6Bruecke1879",
+      "feld": [48, 15],
+      "versatz": [33, 52],
+      "zuschnitt": [129, 67, 33, 4],
+      "kollision": false,
+      "id": "pfeilerObenLinks"
+    },
+    {
+      "moebel": "dd6Bruecke1879",
+      "feld": [48, 15],
+      "versatz": [129, 52],
+      "zuschnitt": [129, 67, 33, 4],
+      "kollision": false,
+      "id": "pfeilerObenRechts"
     },
     {
       "moebel": "dd6Bruecke1879",
@@ -162,10 +186,6 @@
       "feld": [131, 12]
     },
     {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [57, 19]
-    },
-    {
       "moebel": "dd6KaktusKlein",
       "feld": [66, 21]
     },
@@ -272,9 +292,10 @@
     },
     {
       "moebel": "ds8Kletterseil",
-      "feld": [99, 17],
+      "feld": [98, 18],
       "id": "ereignis32",
-      "vorn": true
+      "vorn": true,
+      "versatz": [0, 6]
     },
     {
       "moebel": "scRucksack",
@@ -662,29 +683,15 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "cc4Gleis",
-      "feld": [84, 16],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "cc4Gleis",
-      "feld": [85, 16],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "cc4Gleis",
-      "feld": [86, 16],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "cc4Gleis",
-      "feld": [87, 16],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sb9TunnelportalFlach",
-      "feld": [85, 14],
+      "moebel": "wc15GleisbogenKleinObenRechts",
+      "feld": [84, 14],
       "spiegeln": true,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "dd13TunnelportalSandstein",
+      "feld": [84, 9],
+      "versatz": [10, 0],
       "id": "tunnelFelsriegel"
     },
     {
@@ -1015,8 +1022,14 @@
       "name": "aussichtspunkt",
       "feld": [81, 24]
     },
-    { "name": "aussichtspunkt", "feld": [80, 24] },
-    { "name": "aussichtspunkt", "feld": [82, 24] },
+    {
+      "name": "aussichtspunkt",
+      "feld": [80, 24]
+    },
+    {
+      "name": "aussichtspunkt",
+      "feld": [82, 24]
+    },
     {
       "name": "fundNieten",
       "feld": [52, 21]

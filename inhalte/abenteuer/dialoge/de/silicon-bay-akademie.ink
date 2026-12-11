@@ -272,7 +272,8 @@ Du machst im Mittelspiel alle elf Züge einen Fehler. Den kann man wegtrainieren
 ~ zeroTabletGeschenkt = true
 ~ gibFund("zeroTablet")
 Er hält dir ein Tablet hin. Weiß, dünn, mit dem Zeichen des Konzerns. #sprecher:erzaehler
-Geschenkt. Da ist ZERO drauf, die volle Fassung. #sprecher:theo #stimmung:laechelt
+// Plausibilität (11.12.2026): Grund für das Geschenk; jeder Gast bekommt eins, der Konzern will die Daten (Spur „Nutzerdaten“).
+Geschenkt. Jeder Gast der Akademie kriegt eins, die wollen deine Kurve auch sehen. Da ist ZERO drauf, die volle Fassung. #sprecher:theo #stimmung:laechelt
 Damit trainierst du in einer Woche mehr als in einem Jahr. #sprecher:theo #stimmung:laechelt
 * [„Was ist ZERO?“]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 16): Theo sitzt mit dem Rücken zum Helden und sieht ihn nicht an.

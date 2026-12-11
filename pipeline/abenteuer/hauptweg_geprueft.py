@@ -39,9 +39,4 @@ GEPRUEFT: dict[str, str] = {
         "auf der anderen Seite der Straße, liegt der Laden. Hinten darin führt eine Treppe hinauf zu dem "
         "Zimmer.“ Die Treppe führt in die Erinnerung mit der Kerze."
     ),
-    "ghostTown.fernpartie:2:ohne_wegweisung": (
-        "Die Erinnerung endet mit der Kerze; beim Wechsel zurück in den Laden spielt erinnerung-siedlung."
-        "rueckkehr (orte.json, nachher) und nennt den Ort der Partie: „Morgen spielt ihr sie zu Ende, drüben "
-        "im Saloon.“"
-    ),
 }

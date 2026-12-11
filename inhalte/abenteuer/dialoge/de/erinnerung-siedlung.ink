@@ -128,7 +128,7 @@ Zweimal muss ich absetzen. #sprecher:ambrose #stimmung:jung
 „40. König schlägt g3.“ #sprecher:erzaehler #pause
 Darunter wollte ich schreiben, dass ich ihm verziehen habe. Irgendwann um den zwanzigsten Zug, ohne es zu merken. #sprecher:ambrose #stimmung:jung
 Die Hand tut es nicht mehr. #sprecher:ambrose #stimmung:jung
-Gib den Brief dem Postreiter. Er soll ihn nach Norden bringen, dort wartet jemand. #sprecher:ambrose #stimmung:jung
+Gib den Brief dem Postreiter, drüben im Saloon. Er soll ihn nach Norden bringen, dort wartet jemand. #sprecher:ambrose #stimmung:jung
 Wer? #sprecher:gideon #stimmung:ueberrascht
 Ein unerträglicher Mann. Der beste Gegner, den ich hatte. #sprecher:ambrose #stimmung:jung
 Und das Brett, Mister? Wem soll ich es geben? #sprecher:gideon #stimmung:traurig

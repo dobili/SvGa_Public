@@ -248,8 +248,10 @@ Gelöst. Der König geht vor, nicht der Bauer. Daneben hat der alte Hale an den 
 Mr. Okoro hat das Heft die ganze Zeit nicht aus den Augen gelassen. #sprecher:erzaehler
 Nimm es mit. Ein Nachlass gehört dem, der weiterspielt. #sprecher:okoro #stimmung:laechelt
 {rivale} drückt das Heft an sich. „Danke.“ Mehr kommt nicht, aber es reicht. #sprecher:erzaehler
-Und für dich lag noch was in der Kiste. Unter dem Heft. #sprecher:okoro #stimmung:laechelt
+// Plausibilität (11.12.2026): Der Nachlass gehört {rivale}; {rv_er} gibt den Rechenschieber selbst weiter, mit Grund.
+Unter dem Heft liegt noch etwas. {rivale} nimmt es heraus und hält es dir hin. #sprecher:erzaehler
 Ein Rechenschieber aus Holz, mit einer Kerbe am Rand, wo ein Daumen ihn hundert Jahre lang gehalten hat. #sprecher:erzaehler
+Nimm du ihn. Du hast die Studie mitgerechnet, ich hab nur zugesehen. #sprecher:victor #stimmung:laechelt
 ~ gibFund("rechenschieber")
 Ich nehme den Bus zurück nach Silicon Bay. Ich schreib dir wieder eine Karte. #sprecher:victor #stimmung:laechelt
 {rivale} geht mit dem Heft hinaus. #sprecher:erzaehler #gehe:victor>antiquariatAusgang>nebenbei

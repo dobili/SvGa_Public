@@ -51,7 +51,7 @@ OBERGRENZEN: dict[str, int] = {
     # Gipfelwand hinter den Häusern am Plateau (Häuser und Wege decken den Fuß).
     "summit-city-aussen": 10,
     # Gleisende mit Prellböcken am Fuß der Ostwand (Bahnhof im Canyon).
-    "weg-delacroix-desert-canyonpfad": 22,
+    "weg-delacroix-desert-canyonpfad": 14,
     # Bahneinschnitt: Die Wände tragen das Gleis (gerade wie gebaut), nur die Zähne sind geglättet.
     "weg-delacroix-desert-felsbogen": 26,
     # Wand an der Bergstraße: Die Straße läuft direkt an Fuß und Kante entlang.

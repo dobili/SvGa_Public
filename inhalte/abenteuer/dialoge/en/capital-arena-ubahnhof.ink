@@ -48,7 +48,7 @@ Mo. Welcome to the Night of the Chalk Knights. #sprecher:mo #stimmung:laechelt
 Three rounds of blitz, three minutes, two-second increment. Winning is nice, playing is mandatory. #sprecher:mo #stimmung:laechelt
 Everyone's here: the folks from the bridge, from the rest stop, from the diner, from the woods. #sprecher:mo #stimmung:laechelt
 {testteamStand >= 3:
-    Your test team is playing outside the arena. Benji lost three times and laughed three times. #sprecher:mo #stimmung:lacht
+    Three people who asked about you are playing outside the arena: Zoe, Imani and Benji. Benji lost three times and laughed three times. #sprecher:mo #stimmung:lacht
 }
 -> mo_runde1
 

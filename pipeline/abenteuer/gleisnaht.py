@@ -38,10 +38,30 @@ _NACH_DELACROIX = (
     "Canyonpfad führen nach Osten Richtung Port Delacroix. Port Delacroix liegt nicht als Randkarte "
     "an (Übergang „zurueckDelacroix“ über den Bahnsteig), die Strecke dazwischen ist ungezeichnet."
 )
+_WELTRAND = (
+    "Gleisnaht 11.12.2026: Jenseits dieses Randes liegt keine Karte (Rand der Spielwelt); die "
+    "Strecke führt ungezeichnet weiter wie eine Straße, die aus der Welt hinausläuft."
+)
+_TUNNEL_ALTSTADT = (
+    "Gleisnaht 11.12.2026: Das Gleis verschwindet am Westrand von Silicon Bay in einem "
+    "Tunnelportal; unter der Altstadt fährt die Bahn im Tunnel, dort ist kein Gleis zu sehen."
+)
 GEPRUEFT: dict[str, str] = {
     "desertSprings.aussen:west:3": _NACH_WESTEN,
     "desertSprings.aussen:west:4": _NACH_WESTEN,
     **{f"wegDelacroixDesert.canyonpfad:ost:{y}": _NACH_DELACROIX for y in (4, 5, 6, 7)},
+    # Ironwood nach Westen, Steinbruch nach Osten: die Hauptstrecke durch Ironwood und am Nordrand
+    # der Grube entlang.
+    "ironwood.aussen:west:50": _WELTRAND,
+    "ironwood.aussen:west:51": _WELTRAND,
+    "steinbruch.grube:ost:0": _WELTRAND,
+    "steinbruch.grube:ost:1": _WELTRAND,
+    "portDelacroix.aussen:sued:1": _WELTRAND,
+    "portDelacroix.aussen:sued:2": _WELTRAND,
+    "riverton.aussen:ost:1": _WELTRAND,
+    "riverton.aussen:ost:2": _WELTRAND,
+    "siliconBay.aussen:west:34": _TUNNEL_ALTSTADT,
+    "siliconBay.aussen:west:35": _TUNNEL_ALTSTADT,
 }
 
 
@@ -63,25 +83,32 @@ class Befund:
         return f"gleisnaht   {self.karte} ({self.seite}) {achse} {self.stelle}: {self.grund}"
 
 
-def gleisfelder(szene: dict, katalog: dict) -> tuple[set[Feld], set[Feld]]:
-    """Kacheln aller Gleisstücke (Katalog ``art: "gleis"``, ohne Prellböcke) und davon die der
-    geraden Stücke (Name ohne „bogen“).
+def gleisfelder(szene: dict, katalog: dict) -> tuple[set[Feld], set[Feld], set[Feld]]:
+    """Kacheln aller Gleisstücke (Katalog ``art: "gleis"``, ohne Prellböcke), davon die der geraden
+    waagrechten (höher als breit, wie ``cc4Gleis`` 16 × 32) und der geraden senkrechten Stücke
+    (breiter als hoch, wie ``wc14GleisSenkrecht`` 32 × 16); Bögen (Name mit „bogen“) in keiner.
 
-    Warum zwei Mengen: Ein Bogen deckt sein ganzes Rechteck, die Schienen verlassen es aber nur auf
-    zwei Reihen. Als Spur am Rand zählen deshalb nur gerade Stücke; aufnehmen darf ein Bogen eine
-    Spur der Nachbarkarte (Desert Springs: der kleine Bogen auf 56,26 reicht bis an den Ostrand).
+    Warum drei Mengen: Ein Bogen deckt sein ganzes Rechteck, die Schienen verlassen es aber nur auf
+    zwei Reihen. Als Spur am Rand zählen deshalb nur gerade Stücke in Richtung des Randes; aufnehmen
+    darf ein Bogen eine Spur der Nachbarkarte (Desert Springs: der kleine Bogen auf 56,26 reicht bis
+    an den Ostrand). Ein waagrechtes Gleis am Nordrand (Steinbruch, Reihe 0) führt nicht nach Norden.
     """
     gesetzt, _ = platziere(szene, katalog)
     alle: set[Feld] = set()
-    gerade: set[Feld] = set()
+    waagrecht: set[Feld] = set()
+    senkrecht: set[Feld] = set()
     for stueck in gesetzt:
         name = stueck["name"]
         if katalog[name].get("art") != "gleis" or "Prellbock" in name:
             continue
         alle |= felder_von(stueck)
-        if "bogen" not in name.lower():
-            gerade |= felder_von(stueck)
-    return alle, gerade
+        if "bogen" in name.lower():
+            continue
+        if stueck["hoehe"] > stueck["breite"]:
+            waagrecht |= felder_von(stueck)
+        elif stueck["breite"] > stueck["hoehe"]:
+            senkrecht |= felder_von(stueck)
+    return alle, waagrecht, senkrecht
 
 
 def randspuren(gleis: set[Feld], szene: dict, seite: str) -> set[int]:
@@ -102,7 +129,8 @@ def befunde_der_karte(karte: str, aussen: dict, gleise: dict, naht_liste: list[N
     """Befunde für alle Ränder einer Karte."""
     ergebnis = []
     for seite in ("ost", "west", "nord", "sued"):
-        spuren = randspuren(gleise[karte][1], aussen[karte], seite)
+        gerade = gleise[karte][1] if seite in ("ost", "west") else gleise[karte][2]
+        spuren = randspuren(gerade, aussen[karte], seite)
         if not spuren:
             continue
         nachbarn = [n for n in naht_liste if n.von == karte and n.seite == seite]

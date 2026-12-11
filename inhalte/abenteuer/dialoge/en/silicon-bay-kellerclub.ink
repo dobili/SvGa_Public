@@ -138,7 +138,8 @@ At the next table someone giggles. Theo is already setting up the position again
 
 === fallen_geschafft ===
 Theo stares at his chart. #sprecher:erzaehler
-Didn't fall in. I'll have to measure that again. #sprecher:theo #stimmung:ueberrascht
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %, deshalb kein „alles richtig“.
+Hardly fell in. I'll have to measure that again. #sprecher:theo #stimmung:ueberrascht
 At the other tables the kids knock their knuckles on the tabletops. Down here, that's applause. #sprecher:erzaehler
 Now you get to stay. Nova's waiting, front right. #sprecher:theo #stimmung:laechelt
 -> END

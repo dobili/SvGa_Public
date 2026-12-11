@@ -234,7 +234,8 @@ I've never looked at my class's game reports that closely. #sprecher:lin #stimmu
 
 === theo_karte ===
 ~ lernkarteZielkompass = true
-Center, development, king. All three, every time. #sprecher:theo #stimmung:nachdenklich #brett:zentrum
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %, deshalb kein „alles richtig“.
+Center, development, king. You think of all three. #sprecher:theo #stimmung:nachdenklich #brett:zentrum
 Not everyone has that. #sprecher:theo #stimmung:nachdenklich
 {hatKarteZielkompass:
     He holds out a card to you and then sees you already have it. He nods as if he'd expected that. #sprecher:erzaehler

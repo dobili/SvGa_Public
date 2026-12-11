@@ -499,7 +499,8 @@ Erst zu Miss Odile. Sie hat dein Brett. #sprecher:remy #stimmung:bitter
 // Planfinder.
 === lou_karte ===
 ~ lernkartePlanfinder = true
-Du hast in jeder Stellung einen gefunden. Einen Plan, meine ich. #sprecher:lou #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %, deshalb kein „alles richtig“.
+Du hast in meinen Stellungen welche gefunden. Pläne, meine ich. #sprecher:lou #stimmung:laechelt
 {hatKartePlanfinder:
     Die Karte hast du schon? Dann leg ich sie zu den Muscheln. #sprecher:lou #stimmung:laechelt
 - else:

@@ -138,7 +138,8 @@ Am Nebentisch kichert jemand. Theo baut die Stellung schon wieder auf. #sprecher
 
 === fallen_geschafft ===
 Theo starrt auf seine Tabelle. #sprecher:erzaehler
-Nicht reingegangen. Das muss ich neu messen. #sprecher:theo #stimmung:ueberrascht
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %, deshalb kein „alles richtig“.
+Kaum reingegangen. Das muss ich neu messen. #sprecher:theo #stimmung:ueberrascht
 An den anderen Tischen klopfen die Kinder mit den Knöcheln auf die Tischplatten. Hier ist das Applaus. #sprecher:erzaehler
 Jetzt darfst du bleiben. Nova wartet schon, vorn rechts. #sprecher:theo #stimmung:laechelt
 -> END

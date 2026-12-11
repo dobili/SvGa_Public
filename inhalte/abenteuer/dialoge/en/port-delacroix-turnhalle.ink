@@ -497,7 +497,8 @@ Miss Odile first. She has your board. #sprecher:remy #stimmung:bitter
 // Planfinder.
 === lou_karte ===
 ~ lernkartePlanfinder = true
-You found one in every position. A plan, I mean. #sprecher:lou #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %, deshalb kein „alles richtig“.
+You found some in my positions. Plans, I mean. #sprecher:lou #stimmung:laechelt
 {hatKartePlanfinder:
     You've already got the card? Then I'll put it with the shells. #sprecher:lou #stimmung:laechelt
 - else:

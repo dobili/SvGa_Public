@@ -518,7 +518,8 @@ Now the game is finished. #sprecher:dot #stimmung:nachdenklich
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dot, dann weiter wie bisher.
 === dot_reihe_danach ===
 {not reiheDotBestanden: -> dot}
-Every move landed. Like a letter that arrives, honey. #sprecher:dot #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %, deshalb kein „alles richtig“.
+Most of your moves landed. Like letters that arrive, honey. #sprecher:dot #stimmung:laechelt
 Mira's waiting for her club match. But first something else. #sprecher:dot #stimmung:nachdenklich
 -> dot
 

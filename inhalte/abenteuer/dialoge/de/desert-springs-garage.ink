@@ -519,7 +519,8 @@ Jetzt ist die Partie fertig. #sprecher:dot #stimmung:nachdenklich
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dot, dann weiter wie bisher.
 === dot_reihe_danach ===
 {not reiheDotBestanden: -> dot}
-Jeder Zug saß. Wie ein Brief, der ankommt, Liebes. #sprecher:dot #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %, deshalb kein „alles richtig“.
+Die meisten Züge saßen. Wie Briefe, die ankommen, Liebes. #sprecher:dot #stimmung:laechelt
 Mira wartet auf ihren Clubkampf. Aber vorher noch etwas anderes. #sprecher:dot #stimmung:nachdenklich
 -> dot
 

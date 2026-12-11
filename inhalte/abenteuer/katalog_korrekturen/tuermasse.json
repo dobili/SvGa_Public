@@ -1091,5 +1091,13 @@
   "spiel/eigene/fischhalle.png": {
     "herkunft": "nicht messbar",
     "grund": "Holztor der alten Fischhalle ist zu und kein Eingang (die Halle betritt man nicht; Netze und Schild sind Kulisse für den Dialog netze), im Bild geprüft 8.12.2026"
+  },
+  "spiel/eigene/tunnelportal_sandstein.png": {
+    "herkunft": "nicht messbar",
+    "grund": "keine Tür im Bild (Tunnelmund für die Bahn, Wüstenstrecke 11.12.2026), im Bild geprüft"
+  },
+  "spiel/eigene/tunnelportal_sandstein_flach.png": {
+    "herkunft": "nicht messbar",
+    "grund": "keine Tür im Bild (Tunnelmund für die Bahn, Wüstenstrecke 11.12.2026), im Bild geprüft"
   }
 }

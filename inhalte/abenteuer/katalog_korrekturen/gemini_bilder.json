@@ -359,5 +359,7 @@
   "spiel/eigene/faehre_pilzluefter_m.png": "werkzeuge/faehre_massstab_1012.py",
   "spiel/eigene/faehre_rauchverbot_m.png": "werkzeuge/faehre_massstab_1012.py",
   "spiel/eigene/faehre_deckhaus_gemini_m.png": "werkzeuge/faehre_massstab_1012.py",
-  "spiel/eigene/faehre_kajuete_m.png": "werkzeuge/faehre_massstab_1012.py"
+  "spiel/eigene/faehre_kajuete_m.png": "werkzeuge/faehre_massstab_1012.py",
+  "spiel/eigene/tunnelportal_sandstein.png": "werkzeuge/tunnelportal_sandstein.py",
+  "spiel/eigene/tunnelportal_sandstein_flach.png": "werkzeuge/tunnelportal_sandstein.py"
 }

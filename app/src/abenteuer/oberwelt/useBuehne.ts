@@ -35,7 +35,7 @@ import { lichtAus } from "./toenung";
 import { verabschiedeBegleiter, zeigeBegleiter } from "./begleiterschicht";
 import { begleiterErscheint, geistDerZeile } from "../regeln/begleiter";
 import { geistsprecher } from "../regeln/geist";
-import { ambroseNichtDa } from "../regeln/abwesenheit";
+import { geistUnsichtbar } from "../regeln/abwesenheit";
 import { setzeFahrt } from "./schwenkfahrt";
 import { setzeImGespraech } from "./gespraechsruhe";
 import {
@@ -156,7 +156,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
       // `#geist` geht vor (Spieltest S5 Akt 3, 9.12.2026): Im Canyon spricht Ambrose vor der
       // Versöhnung 14 Zeilen und war trotz `#geist:ambrose` unsichtbar (Tiefpunkt).
       nichtDa:
-        tags.geist === undefined && ambroseNichtDa(k.standRef.current?.dialogvariablen ?? {}),
+        tags.geist === undefined && geistUnsichtbar(k.standRef.current?.dialogvariablen ?? {}),
       aufKarte: szene.children.getByName(wer) !== null,
     };
     if (begleiterErscheint(lage)) zeigeBegleiter(zugang, wer, szene.position().richtung);

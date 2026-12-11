@@ -94,6 +94,15 @@ Für Ambrose: Figur farbig erzeugen (natürliche, blasse Haut), das Geisterhafte
    - Reihe 4 (ab Rahmen 72): Boden, ebenso.
    - Reihe 5 (Rahmen 96 und 97): Liegen, Kopf rechts (West) und Kopf links (Ost).
 
+   **Animationen aus einer anderen Grundhaltung** (Tipp des Autors, 11.12.2026): Beginnt eine
+   Animation nicht im Idle der Figur, erst die Grundhaltung als neuen State anlegen und die Animation
+   dann von diesem State aus erzeugen. Beispiel Vögel: erst den State „fliegend“ (Flügel offen, in der
+   Luft), dann den Flugzyklus von dort. Ebenso Sitzen (Lesen, Schreiben, Schachziehen im Sitzen erst
+   vom State `sitzstuhl`), Liegen, Schwimmen. Von der stehenden Figur aus erzeugt, springt die
+   Animation sonst aus dem Stand in die Haltung oder verliert die Form. Über die Schnittstelle:
+   `POST /create-character-state` (bzw. `/objects/{id}/states`), danach die Animation mit dem neuen
+   State (`python -m pipeline.abenteuer.pixellabapi`, Dateikopf).
+
    Welches Bild die App zeigt: Sitzt die Figur auf einem Sitzmöbel, das Stuhlbild; ohne Sitzmöbel
    das Bodenbild. Im Bett (`#stelle … >liegt`) das Liegebild mit dem Kopf zur Seite des Betts
    (`KopfRechts`/`KopfWest` im Katalognamen; ohne Angabe Kopf rechts). Fehlt ein Zustand, gilt der

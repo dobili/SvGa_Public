@@ -19,6 +19,12 @@ und gibt die eigenen unverändert zurück. Alle Bilder brauchen dieselbe Leinwan
 Kosten laut Anleitung: aufgerundet Breite × Höhe × 8 / 65536 Generierungen (160 × 160: 4).
 Ergebnis: ORDNER/<richtung>.png je Richtung (south, south-east, …).
 
+Animationen aus einer anderen Grundhaltung (Tipp des Autors, 11.12.2026): Beginnt eine Animation
+nicht im Idle der Figur (Fliegen, Sitzen, Liegen, Schwimmen), erst die Grundhaltung als neuen State
+anlegen (POST /create-character-state, bei Objekten /objects/{id}/states) und die Animation dann von
+diesem State aus erzeugen. Beispiel Vögel: State „fliegend“, dann der Flugzyklus. Sonst springt die
+Animation aus dem Stand in die Haltung. Mehr in docs/spiel/24_Figuren_und_Portraets.md, Punkt 6.
+
 Schlüssel: Der Netzproxy der Cloud-Umgebung setzt den Kopf Authorization selbst; das Werkzeug schickt
 nur einen Platzhalter. Lokal liest es PIXELLAB_API_KEY. Der Schlüssel steht nie im Code oder Chat.
 """

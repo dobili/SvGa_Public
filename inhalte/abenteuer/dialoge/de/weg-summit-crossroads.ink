@@ -301,7 +301,8 @@ Der Steg führt zurück, bergauf nach Summit City. #sprecher:erzaehler
     -> END
 }
 ~ geysirblitzGesehen = true
-Auf der Plattform am großen Geysir sitzt eine Schulklasse auf den Bänken, Bretter auf den Knien. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
+Auf der Plattform am großen Geysir liegen Bretter auf den leeren Bänken; die Schulklasse sammelt sich gerade bei ihrer Lehrerin. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     Ich bin Bell, die Rangerin hier. Du kommst genau richtig. #sprecher:bell #stimmung:froh
@@ -324,14 +325,14 @@ Sechs Endspiele. Wer fertig ist, bevor das Wasser kommt, bekommt mein Abzeichen 
 
 === geysirblitz_ende ===
 ~ geysirblitzBelohnt = true
-Hinter dir zischt es, dann steigt eine weiße Säule in den Himmel. Die Klasse jubelt. #sprecher:erzaehler
+Hinter dir zischt es, dann steigt eine weiße Säule in den Himmel. Bell jubelt wie ein Kind. #sprecher:erzaehler
 Fertig vor dem Wasser. Das schaffen nicht viele. #sprecher:bell #stimmung:froh
 Bell steckt dir ein Abzeichen aus Messing an die Jacke. #sprecher:erzaehler
 ~ gibFund("rangerabzeichen")
 -> END
 
 === geysirblitz_danach ===
-{~Die Klasse fragt, ob du nächstes Jahr wiederkommst.|Old Patience ist pünktlich. Pünktlicher als jeder Bus.|Am Infobrett hängt ein Antrag. Lies ihn, wenn du dich ärgern willst.} #sprecher:bell #stimmung:laechelt
+{~Die Klasse hat gefragt, ob du nächstes Jahr wiederkommst.|Old Patience ist pünktlich. Pünktlicher als jeder Bus.|Am Infobrett hängt ein Antrag. Lies ihn, wenn du dich ärgern willst.} #sprecher:bell #stimmung:laechelt
 -> END
 
 === geysir_ausbruch ===

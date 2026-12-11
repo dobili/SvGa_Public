@@ -97,7 +97,8 @@ I wouldn't ask why. #sprecher:mo #stimmung:lacht
     Mama Bear takes the point. She says it's the clock. #sprecher:mo #stimmung:lacht
 }
 Round three. Somebody in a hood is sitting right here at this table. #sprecher:mo #stimmung:nachdenklich
-Hasn't said a word, but their clock is already running. #sprecher:mo #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): {rivale} steht tagsüber in der Halle; nachts kommt {rv_er} herunter (der Kapuzenspieler ist {rv_er}, mo_victor).
+Just came down the stairs from the arena. Hasn't said a word, but their clock is already running. #sprecher:mo #stimmung:nachdenklich
 + [Play round three]
     ~ beginnePartie("capitalArena.kreidenacht3")
     -> END

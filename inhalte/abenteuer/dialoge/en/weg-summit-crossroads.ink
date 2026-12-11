@@ -301,7 +301,8 @@ The boardwalk leads back, uphill to Summit City. #sprecher:erzaehler
     -> END
 }
 ~ geysirblitzGesehen = true
-On the platform at the big geyser, a school class sits on the benches, boards on their knees. A ranger stands in front of them with a watch. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
+On the platform at the big geyser, boards lie on the empty benches; the school class is gathering around its teacher. A ranger stands in front of them with a watch. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     I'm Bell, the ranger here. You're just in time. #sprecher:bell #stimmung:froh
@@ -324,14 +325,14 @@ Six endgames. Whoever's done before the water comes gets my badge – are you in
 
 === geysirblitz_ende ===
 ~ geysirblitzBelohnt = true
-Behind you something hisses, then a white column rises into the sky. The class cheers. #sprecher:erzaehler
+Behind you something hisses, then a white column rises into the sky. Bell cheers like a kid. #sprecher:erzaehler
 Done before the water. Not many manage that. #sprecher:bell #stimmung:froh
 Bell pins a brass badge on your jacket. #sprecher:erzaehler
 ~ gibFund("rangerabzeichen")
 -> END
 
 === geysirblitz_danach ===
-{~The class wants to know if you're coming back next year.|Old Patience is punctual. More punctual than any bus.|There's a permit application on the info board. Read it if you want to get angry.} #sprecher:bell #stimmung:laechelt
+{~The class wanted to know if you're coming back next year.|Old Patience is punctual. More punctual than any bus.|There's a permit application on the info board. Read it if you want to get angry.} #sprecher:bell #stimmung:laechelt
 -> END
 
 === geysir_ausbruch ===

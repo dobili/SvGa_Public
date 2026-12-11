@@ -97,7 +97,8 @@ Ich würde nicht fragen, warum. #sprecher:mo #stimmung:lacht
     Mama Bear nimmt den Punkt mit. Sie sagt, das liegt an der Uhr. #sprecher:mo #stimmung:lacht
 }
 Runde drei. Hier am Tisch sitzt einer mit Kapuze. #sprecher:mo #stimmung:nachdenklich
-Hat kein Wort gesagt, aber seine Uhr läuft schon. #sprecher:mo #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): {rivale} steht tagsüber in der Halle; nachts kommt {rv_er} herunter (der Kapuzenspieler ist {rv_er}, mo_victor).
+Kam eben die Treppe von der Arena herunter. Hat kein Wort gesagt, aber seine Uhr läuft schon. #sprecher:mo #stimmung:nachdenklich
 + [Runde drei spielen]
     ~ beginnePartie("capitalArena.kreidenacht3")
     -> END

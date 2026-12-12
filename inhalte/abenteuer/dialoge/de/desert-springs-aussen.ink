@@ -338,7 +338,7 @@ Dot tankt noch ihr Auto voll. Sie hupt, wenn es losgeht. #sprecher:mutter #stimm
 
 // Aufbruch im Sommer (über den Highway-Auslöser oder Dots Hupe): Quest versoehnung, Schritt 8.
 === highway_aufbruch ===
-Vom Ende der Hauptstraße hupt es zweimal. Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9 #fahrzeug:highway>ankunft
+Vom Ende der Hauptstraße hupt es zweimal. Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9 #fahrzeug:highwayFahrt>ankunft
 // Dots Auto (S3, 11.12.2026: dsDotsAuto, kleiner Wagen in verblichenem Türkis) wie im Bild beschrieben.
 Dots Auto steht am Highway: ein kleiner türkisfarbener Wagen, die Farbe von der Wüstensonne ausgeblichen, die Stoßstange blank geputzt. #sprecher:erzaehler #schwenk:dsDotsAuto
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
@@ -349,7 +349,7 @@ Sie hat dir eine Seite darin geschenkt, leer, mit einem Rahmen aus Glitzer: Für
 Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit dem Autoschlüssel. #sprecher:erzaehler
 Dot leiht uns ihr Auto. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
 Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
-Mama setzt sich ans Steuer, Juno nach hinten, du daneben. #sprecher:erzaehler #fahrzeug:highway>abfahrt:held,mutter,juno
+Mama setzt sich ans Steuer, Juno nach hinten, du daneben. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Weiterfahren]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose ist leichter seit dem Canyon. Er lobt einen Bauern, der einfach ein Feld vorrückt. #sprecher:erzaehler #szenenbild:wuestenhighway

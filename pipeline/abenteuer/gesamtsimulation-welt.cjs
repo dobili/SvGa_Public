@@ -136,11 +136,7 @@ function sammleObjekte(welt, orte) {
               y: o.y,
             })),
           )
-          // Routen der Ebene „verkehr“ (Fahrzeuge, oberwelt/verkehrsschicht.ts) spricht niemand an.
-          .filter(
-            (o) =>
-              o.typ !== "statist" && o.typ !== "tier" && o.typ !== "verkehr",
-          );
+          .filter((o) => o.typ !== "statist" && o.typ !== "tier");
       const grund = objekteVon(k.datei);
       const namen = new Set(grund.map((o) => o.name));
       const dazu = Object.values(k.zustaende || {})

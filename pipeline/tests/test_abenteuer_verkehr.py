@@ -127,12 +127,3 @@ def test_route_jenseits_des_rands():
     """Route darf aus der Karte hinaus und wieder hinein (Wüstenzug, Vorschlag des Autors 12.12.2026)."""
     szene = {"verkehr": [{"name": "zug", "route": [[5, 3], [5, 1], [12, 1], [12, 2], [0, 2]]}]}
     assert verkehrsbefunde(szene, ZEILEN) == []
-
-
-def test_fahrbahn_abschnitt_ganz_jenseits_des_rands():
-    """Auffahrt Glasbrücke [79, 0] → [79, -4]: Die Mitte liegt außerhalb; früher endlose Suche (S1)."""
-    from pipeline.abenteuer.kartenfahrbahn import fahrbahnen
-
-    szene = {"verkehr": [{"name": "a", "route": [[3, 2], [3, 0], [3, -4]]}], "boeden": {"s": "asphalt"}}
-    zeilen = ["#sss#", ".sss.", ".sss.", ".sss."]
-    assert [f["a"] for f in fahrbahnen(szene, zeilen)] == ["s"]

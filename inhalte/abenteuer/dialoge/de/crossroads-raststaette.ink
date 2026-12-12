@@ -31,6 +31,7 @@ VAR varianteDreischachGelernt = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR varianteKoenigsrennenGelernt = false
 VAR earlGetroffen = false
+VAR dotKoenigsrennenErzaehlt = false
 VAR bellGetroffen = false
 VAR varianteDracheGelernt = false
 VAR varianteAtomschachGelernt = false
@@ -219,7 +220,7 @@ Was du schon kennst: #sprecher:erzaehler
     König der Hügel, von Abe am Leuchtturm. Ein König steht schon mitten auf dem Brett, wie im Hafen. #sprecher:erzaehler
 }
 {varianteKoenigsrennenGelernt:
-    Königsrennen, {earlGetroffen:von Earl am Diner|aus Dots Garage in Desert Springs}. Zwei Fernfahrer jagen ihre Könige gerade um die Wette nach oben. #sprecher:erzaehler
+    Königsrennen, {earlGetroffen:von Earl am Diner|{dotKoenigsrennenErzaehlt:aus Dots Garage in Desert Springs|aus dem Park in Maple Falls}}. Zwei Fernfahrer jagen ihre Könige gerade um die Wette nach oben. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
     Schach mit dem Drachen, vom Fest in Summit City. Der Glasdrache wartet neben dem Brett auf seinen Einsatz. #sprecher:erzaehler

@@ -27,6 +27,7 @@ VAR held = "Du"
 VAR wegDesertSummitTafelBestanden = false
 VAR earlGetroffen = false
 VAR varianteKoenigsrennenGelernt = false
+VAR dotKoenigsrennenErzaehlt = false
 VAR dinerRechnungGegeben = false
 VAR ausgangWegDesertSummitKoenigsrennen = ""
 VAR neonGefunden = false
@@ -72,7 +73,7 @@ First one there doesn't pay. And whoever only wants to capture along the way usu
 -> earl_angebot
 
 === earl_kennt ===
-You already know Racing Kings? Then you've been to Dot's in Desert Springs. She stops here every trip and wins my coffee. #sprecher:earl #stimmung:lacht
+{dotKoenigsrennenErzaehlt:You already know Racing Kings? Then you've been to Dot's in Desert Springs. She stops here every trip and wins my coffee.|You already know Racing Kings? My buddies have carried it all the way to Maple Falls.} #sprecher:earl #stimmung:lacht
 -> earl_angebot
 
 === earl_angebot ===
@@ -263,11 +264,11 @@ My rig's up at the pull-out on the mountain road. Have a look at it when you pas
 
 === kreide3 ===
 {kreide3Gezaehlt:
-    The chalk knight is still there. Next to it, the door to the back room. #sprecher:erzaehler
+    The chalk knight is still there, on the outside wall next to the entrance. #sprecher:erzaehler
     -> END
 }
-A chalk knight is drawn on the side wall of the diner, right next to a narrow door. #sprecher:erzaehler
-Below it, very small: “Knock three times.” #sprecher:erzaehler
+A chalk knight is drawn on the outside wall of the diner, next to the entrance. #sprecher:erzaehler
+Below it, very small: “Inside, at the narrow door: knock three times.” #sprecher:erzaehler
 At the very bottom a small arrow, and next to it: “Lumberjacks”. #sprecher:erzaehler
 ~ kreide3Gezaehlt = true
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
@@ -308,7 +309,7 @@ A loose page full of chess diagrams is stuck under one of the truck's tires. #sp
     ~ hinterzimmerOffen = true
     You knock three times. From inside someone calls: “Come on in, but quietly.” #sprecher:erzaehler
 - else:
-    A narrow door at the side of the diner. It's shut. #sprecher:erzaehler
+    A narrow door in the side wall of the dining room. It's shut. #sprecher:erzaehler
     There's a little chalk dust on the handle. #sprecher:erzaehler
 }
 -> END
@@ -391,7 +392,7 @@ If you put your ear to a crate, it hums. A waybill is tucked under the windshiel
 
 // ---------------------------------------------------------------- Wegsperre S17: das Testteam
 
-// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen und Tablets. Am Viehgitter
+// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen und Tablets. Am Weidetor
 // hinter der Tankstelle spielt Zoe ein Endspiel mit {held}. Anders als bei S15 und S16 öffnet nur
 // der Sieg (18.11.2026): Ein Remis ist ein Fehlversuch wie die Niederlage, je Ausgang mit eigenem
 // Satz. Der dritte Fehlversuch öffnet auch; testteamGitterNiederlagen zählt beide. Einstiege:
@@ -415,7 +416,7 @@ If you put your ear to a crate, it hums. A waybill is tucked under the windshiel
 }
 {not testteamGitterGesehen:
     ~ testteamGitterGesehen = true
-    Behind the gas station a cattle grid is set into the asphalt. Three people stand next to it, stopping everyone who wants to go up to the championship. {testteamStand >= 1:You know them. The white vests are gone, and so are the tablets.|They wear no vests and carry no tablets.} #sprecher:erzaehler
+    Behind the gas station an open cattle gate stands across the road. Three people stand next to it, stopping everyone who wants to go up to the championship. {testteamStand >= 1:You know them. The white vests are gone, and so are the tablets.|They wear no vests and carry no tablets.} #sprecher:erzaehler
     No more test team. We do the testing ourselves now: anyone who wants to go up to the championship plays one position without earpieces. #sprecher:zoe #stimmung:laechelt
 }
 An endgame, fifteen moves. You're a pawn up. #sprecher:zoe #stimmung:laechelt

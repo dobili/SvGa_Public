@@ -2246,7 +2246,7 @@ spielen „Königsrennen“: Wer zuerst die letzte Reihe erreicht, ohne Schach, 
 die Regel und spielt eine Partie (V, Belohnung Münzen). Ambrose: „Ein Rennen ohne Angriff. Wie
 seltsam. Und doch: Auch hier gewinnt, wer den Weg kennt.“ Buchbezug: Kapitel 8, Königsaktivität im
 Endspiel (der König muss laufen). Etwa 12 Minuten.
-Wegsperre S17 (`32_Wegsperren.md`): Am Viehgitter hinter der Tankstelle sitzen Zoe, Benji und Imani
+Wegsperre S17 (`32_Wegsperren.md`): Am Weidetor hinter der Tankstelle sitzen Zoe, Benji und Imani
 ohne Westen und Tablets; nach einem Endspiel gegen Zoe bringen sie ihre Protokolle zu Dr. Lin.
 
 **82. Die Hochebene** · Abzweig `hochebene` · L9 (O5), eigenes Spiel · N begegnung `hochebene.falkeUndBison`

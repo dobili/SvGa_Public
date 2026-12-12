@@ -307,7 +307,7 @@ For you. Thirteen sheets were missing, and you've held every one of them in your
 // ---------------------------------------------------------------- Das Testteam vor der Arena
 
 // Auflösung der Wegsperren S15 bis S17 (32_Wegsperren.md, Abschnitt 3): Die drei stehen nur hier,
-// wenn sie am Viehgitter die Seite gewechselt haben (orte.json, wenn: testteamStand >= 3).
+// wenn sie am Weidetor die Seite gewechselt haben (orte.json, wenn: testteamStand >= 3).
 // Szene 105 (Aussage von Dr. Lin) bleibt, wie sie ist.
 === testteam ===
 {testteamArenaGesehen:

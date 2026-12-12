@@ -19,6 +19,9 @@ Anführungszeichen; „idle“, „walking on“, „sitting“ …).
 - ``waten``: Schnittzeile (in der Leinwand) für ein Tier, das ganz gezeichnet ist und im Wasser
   steht (Reiher, Mappe 20): Schwimmreihen und Zustände werden dort abgeschnitten und bekommen einen
   Ring in der Palette (pixellab_wasser.waten) statt umgefärbten Wassers.
+- ``flug``: Zustand mit Flugbildern für eine eigene Reihe nach allen anderen (``flugreihe`` in
+  tierarten.json, die App spielt sie beim Auffliegen; Gans, Wunsch des Autors 12.12.2026: Gänse
+  laufen am Boden und fliegen auf), sonst None.
 - ``ost_aus_west``: Bewegung nach Osten ist die gespiegelte Westbewegung (fehlerhafte Ostbilder).
 - ``grund``: warum so (für die Tabelle der Übersichtsseite).
 
@@ -46,6 +49,8 @@ class Wahl:
     waten: int | None = None
     # Bewegung nach Osten aus der gespiegelten Westbewegung (Ostbilder fehlerhaft, Grund in ``grund``).
     ost_aus_west: bool = False
+    # Zustand der Flugreihe (siehe Dateikopf), sonst None.
+    flug: str | None = None
 
 
 SITZ = {"sitzen": "sitting"}
@@ -117,8 +122,10 @@ WAHL: dict[str, Wahl] = {
         "idle",
         "walking",
         "Gans steht (Idle), geht und pickt (Animation am Gehzustand); keine Schwimmfassung, "
-        "schwimmende Gänse behalten die Wasserlinie.",
+        "schwimmende Gänse behalten die Wasserlinie. Fliegt auf mit dem Flügelschlag am Flugzustand "
+        "(eigene Reihe, Wunsch des Autors 12.12.2026).",
         SITZ,
+        flug="flying",
     ),
     "kormoran": Wahl("idle", "flying", VOGEL_SITZT + " Schwimmt mit eigenem Zustand.", SITZ, "swimming"),
     "pelikan": Wahl(

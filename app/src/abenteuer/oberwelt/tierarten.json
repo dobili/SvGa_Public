@@ -75,7 +75,7 @@
       }
     },
     "gans": {
-      "quelle": "ki-roh/zuordnung_23-11.json#tier.gans",
+      "quelle": "ki-roh/zuordnung_12-12.json#tier.gans",
       "breite": 32,
       "hoehe": 32,
       "schnitt": "pixellab",
@@ -85,7 +85,8 @@
       "gemessen_laenge": 22,
       "fuss": 28,
       "schritt": 2.4,
-      "zustaende": ["sitzen"]
+      "zustaende": ["sitzen"],
+      "flugreihe": 3
     },
     "hase": {
       "quelle": "ki-roh/zuordnung_23-11.json#tier.hase",

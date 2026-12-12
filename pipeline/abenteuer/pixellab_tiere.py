@@ -90,15 +90,14 @@ class Export:
         return self._bild(f"{z['ordner']}/rotations/{richtung}.png")
 
     def animation(self, z: dict, richtung: str) -> list[Image.Image]:
-        """Alle Bilder der (bevorzugten) Animation eines Zustands in einer Richtung, sonst []."""
-        namen = sorted(z["animationen"], key=lambda n: not any(v in n.lower() for v in VORZUG))
-        if not namen or richtung not in z["animationen"][namen[0]]:
+        """Bilder der Animation eines Zustands in einer Richtung, sonst []; Vorzug Gehen, dann die mit
+        den meisten Richtungen (Gans 12.12.2026: alter Flügelschlag nur nach Süden, neuer in vier)."""
+        a = z["animationen"]
+        namen = sorted(a, key=lambda n: (not any(v in n.lower() for v in VORZUG), -len(a[n])))
+        if not namen or richtung not in a[namen[0]]:
             return []
-        anzahl = z["animationen"][namen[0]][richtung]
-        bilder = [
-            self._bild(f"{z['ordner']}/animations/{namen[0]}/{richtung}/frame_{i:03d}.png")
-            for i in range(anzahl)
-        ]
+        pfad = f"{z['ordner']}/animations/{namen[0]}/{richtung}"
+        bilder = [self._bild(f"{pfad}/frame_{i:03d}.png") for i in range(a[namen[0]][richtung])]
         return [b for b in bilder if b is not None]
 
 
@@ -175,6 +174,7 @@ class Teile:
     zustaende: list[dict[str, list[Image.Image]]]
     schwimmen: dict[str, list[Image.Image]] | None
     schwimmbewegung: dict[str, list[Image.Image]] | None
+    flug: dict[str, list[Image.Image]] | None = None
 
 
 # Ruhezustände der Exporte (Namensanfang) → Verhalten der Belebung, in Bogenreihenfolge.
@@ -211,7 +211,8 @@ def teile_von(e: Export, w: Wahl, leinwand: int = 32) -> Teile:
     gang = bewegung(e, w.bewegung)
     if w.ost_aus_west:
         gang["east"] = [b.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for b in gang["west"]]
-    t = Teile(standbilder(e, w.stand), gang, zustaende, schwimm, schwimmbew)
+    flug = bewegung(e, w.flug) if w.flug else None
+    t = Teile(standbilder(e, w.stand), gang, zustaende, schwimm, schwimmbew, flug)
     if w.waten is not None:
         _wate(w, t, leinwand)
     elif w.schwimmen:
@@ -252,7 +253,7 @@ def _faerbe(e: Export, w: Wahl, t: Teile) -> None:
 
 
 def _alle(t: Teile) -> list[Image.Image]:
-    reihen = [t.stand, t.bewegung, *t.zustaende, t.schwimmen or {}, t.schwimmbewegung or {}]
+    reihen = [t.stand, t.bewegung, *t.zustaende, t.schwimmen or {}, t.schwimmbewegung or {}, t.flug or {}]
     return [b for reihe in reihen for bilder in reihe.values() for b in bilder]
 
 
@@ -276,10 +277,15 @@ def setze(bogen: Image.Image, bild: Image.Image, spalte: int, reihe: int, f: int
     bogen.alpha_composite(bild, (x, y)) if x >= 0 and y >= 0 else bogen.paste(bild, (x, y), bild)
 
 
+def flugreihe(t: Teile) -> int:
+    """Reihe der Flugbilder nach allen anderen. Beispiel Gans (Stand, Gehen, Zustände) → 3."""
+    return REIHE_SCHWIMMEN + 2 if t.schwimmen else (REIHE_ZUSTAENDE + 1 if t.zustaende else 2)
+
+
 def bogen(t: Teile, leinwand: int) -> Image.Image:
     """Der fertige Bogen (siehe Dateikopf)."""
     f = rahmen(t, leinwand)
-    reihen = REIHE_SCHWIMMEN + 2 if t.schwimmen else (REIHE_ZUSTAENDE + 1 if t.zustaende else 2)
+    reihen = flugreihe(t) + (1 if t.flug else 0)
     ziel = Image.new("RGBA", (SPALTEN * f, reihen * f))
     for i, r in enumerate(RICHTUNGEN):
         setze(ziel, t.stand[r][0], i, 0, f)
@@ -291,6 +297,8 @@ def bogen(t: Teile, leinwand: int) -> Image.Image:
             setze(ziel, t.schwimmen[r][0], i, REIHE_SCHWIMMEN, f)
             for j, b in enumerate(t.schwimmbewegung[r]):
                 setze(ziel, b, i * BILDER + j, REIHE_SCHWIMMEN + 1, f)
+        for j, b in enumerate((t.flug or {}).get(r, [])[:BILDER]):
+            setze(ziel, b, i * BILDER + j, flugreihe(t), f)
     return ziel
 
 
@@ -330,6 +338,8 @@ def eintrag(art: str, e: Export, leinwand: int, w: Wahl, t: Teile) -> dict:
         daten["schritt"] = round(weg * faktor, 1)
     if ruhe := ruhezustaende(e, w):
         daten["zustaende"] = list(ruhe)
+    if t.flug:
+        daten["flugreihe"] = flugreihe(t)
     if t.schwimmen and w.waten is not None:  # Watende: die Wasserlinie liegt auf der Kachelmitte
         daten["schwimmen"] = {"mitte": rand + w.waten, "wasser": w.wasser}
     elif t.schwimmen:

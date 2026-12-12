@@ -1385,6 +1385,8 @@
     },
     "wr12WaerterhausVernagelt": {
       "quelle": "spiel/eigene/waerterhaus_vernagelt.png",
+      "quelle_fein": "spiel/eigene/f15/waerterhaus_vernagelt.png",
+      "fein": 1.5,
       "kleinbau": "Häuschen des Brückenwärters mit einem Raum („Ein Häuschen mit vernagelter Tür“), bewusst kleiner als ein Wohnhaus (10.85)",
       "breite": 48,
       "hoehe": 64,

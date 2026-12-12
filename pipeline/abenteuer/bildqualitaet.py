@@ -58,7 +58,20 @@ GEPRUEFT: dict[str, str] = {
     "spiel/eigene/kreidezeichnung_platz.png": "Kreidestriche flach auf dem Pflaster: kein Umriss, "
     "dünne Striche "
     "mit offenen Enden sind gewollt (Sichtprüfung 2.12.2026)",
+    "spiel/eigene/gelaender_holz_waagrecht_kurz.png": "drei Neuerzeugungen (4.12.2026) füllten die Lücken "
+    "dunkel oder machten den Holm schwer; das alte ist klarer (Sichtprüfung 12.12.2026)",
+    "spiel/eigene/treppe_zum_betrachter.png": "Palette 4,07 knapp über 4; die Stufen werden zum Betrachter "
+    "gewollt heller (licht_y), sauberer Umriss (Sichtprüfung 12.12.2026)",
 }
+
+
+def nur_fein_im_spiel(namen: list[str], moebel: dict[str, dict]) -> bool:
+    """Zeigt das Spiel das Bild nur als feine Fassung (jeder Eintrag mit ``quelle_fein``)?
+
+    Warum (12.12.2026): Die Grenzen sind für 1×-Bilder neben LimeZu geeicht. Hat jeder Katalogeintrag
+    eine feine Fassung, ist das 1×-Bild nur noch Vorlage für Editor und Prüfungen; Farbe und Umriss der
+    feinen Fassung gegen das 1×-Bild prüft test_abenteuer_fein15."""
+    return all(moebel.get(n, {}).get("quelle_fein") for n in namen)
 
 
 def privat_ordner(angabe: Path | None) -> Path | None:
@@ -153,7 +166,10 @@ def pruefe(privat: Path | None = None) -> list[str]:
     if ordner is None:
         return []
     befunde = []
+    moebel = lade_moebel()
     for quelle, eintrag in messung(ordner).items():
+        if nur_fein_im_spiel(eintrag["namen"], moebel):
+            continue
         if len(eintrag["ueber"]) >= FEHLER_AB and quelle not in GEPRUEFT:
             befunde.append(f"{quelle} ({', '.join(eintrag['namen'][:2])}): {'; '.join(eintrag['ueber'])}")
     return befunde

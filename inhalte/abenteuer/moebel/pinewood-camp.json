@@ -364,6 +364,8 @@
     },
     "pw7Campbude": {
       "quelle": "spiel/eigene/campbude.png",
+      "quelle_fein": "spiel/eigene/f15/campbude.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "kollision": true,

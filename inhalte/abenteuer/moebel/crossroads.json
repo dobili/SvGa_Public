@@ -422,6 +422,8 @@
     "cr8Holzfaellerhuette": {
       "tuer": [[2, 5]],
       "quelle": "spiel/eigene/holzfaellerhuette.png",
+      "quelle_fein": "spiel/eigene/f15/holzfaellerhuette.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "dach": [[6, 10, 74, 42]],

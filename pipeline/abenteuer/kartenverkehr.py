@@ -4,7 +4,8 @@ Eine Szene nennt Routen unter ``verkehr``::
 
     "verkehr": [{"name": "hauptstrasse", "art": "auto", "route": [[0, 21], [30, 21], [30, 10]],
                  "dichte": "stadt", "tempo": 4, "bilder": ["autoRot"], "halt": [30, 15],
-                 "gegen": 2, "wenn": "…", "takt": [40, 120], "enden": ["rand", "station"]}]
+                 "gegen": 2, "wenn": "…", "takt": [40, 120], "enden": ["rand", "station"],
+                 "story": false}]
 
 Der Kartenbau schreibt sie als eigene Objektebene ``verkehr`` (nicht in ``ausloeser``, die viele
 Werkzeuge als Auslöser lesen); die App liest sie in oberwelt/verkehrsroute.ts. ``enden`` sagt je
@@ -106,6 +107,9 @@ def _eigenschaften(r: dict) -> list[dict]:
         eig.append({"name": "takt", "type": "string", "value": f"{r['takt'][0]},{r['takt'][1]}"})
     if r.get("halt"):
         eig.append({"name": "halt", "type": "string", "value": f"{r['halt'][0]},{r['halt'][1]}"})
+    if r.get("story"):
+        # Nur Story-Fahrten (#fahrzeug:ROUTE>ankunft|abfahrt), kein Takt; App: verkehr.ts.
+        eig.append({"name": "story", "type": "string", "value": "true"})
     if r.get("gegen"):
         # Versatz der Gegenspur in Feldern (true = 1); App: verkehrsroute.ts gegenspur.
         eig.append(

@@ -224,7 +224,7 @@ export function schrittVerkehr(
   }
   v.fahrzeuge = v.fahrzeuge.filter((f) => !weg.includes(f));
   for (const r of v.routen) {
-    if (!sichtbar.has(r.name)) continue;
+    if (!sichtbar.has(r.name) || r.story) continue; // Story-Routen nur auf Ansage (fahrzeugregie.ts)
     const rest = (v.bisNaechstes.get(r.name) ?? 0) - dt;
     const anzahl = v.fahrzeuge.filter((f) => f.route.name === r.name).length;
     if (rest > 0 || anzahl >= r.hoechstens) {

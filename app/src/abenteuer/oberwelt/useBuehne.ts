@@ -14,6 +14,8 @@
  * `#stelle` und das Dialogende holen die Kamera zum Helden zurück, außer die Zeile hat selbst ein
  * `#schwenk` (Vorrang). Wartet die Zeile auf eine gehende Figur, begleitet die Kamera sie bis zur
  * Ankunft und kehrt dann zum Helden zurück (Vorschlag des Autors, 3.12.2026, begleitkamera.ts).
+ * `#fahrzeug:ROUTE>ankunft|abfahrt` (12.12.2026, fahrzeugregie.ts) lässt ein Fahrzeug ankommen
+ * oder abfahren, mit Figuren, die aus- oder einsteigen; der Dialog wartet auf die Fahrt.
  * Abhängigkeiten: kern.ts, buehne.ts, figurblende.ts, gefuehrterweg.ts, fuehrungsschicht.ts,
  * begleiterschicht.ts, schwenkschicht.ts, regeln/begleiter.ts.
  */
@@ -47,6 +49,8 @@ import {
   type Dialoglage,
 } from "./schwenkschicht";
 import { begleitfigur } from "./begleitkamera";
+import { fahrzeugauftrag } from "./fahrzeugauftrag";
+import { fahrzeugfahrt, zeigeHeldWieder } from "./fahrzeugregie";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 
 /** Bewegung reduziert (Systemeinstellung)? Dann springt die Kamera statt zu fahren. */
@@ -199,6 +203,16 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (zurueck) schwenkeZurueck(zugang, ruhig());
     });
   };
+  /** `#fahrzeug:ROUTE>ankunft|abfahrt` (fahrzeugregie.ts): Der Dialog wartet auf die Fahrt. */
+  const fahre = (wert: string | undefined): void => {
+    if (wert === undefined) return;
+    const szene = szeneAus(k.spiel);
+    const zugang = szene?.fuehrungszugang();
+    const auftrag = fahrzeugauftrag(wert);
+    if (!szene || !zugang || !auftrag) return void console.warn("Story-Fahrt entfällt:", wert);
+    setzeLaeuft(true);
+    void fahrzeugfahrt(szene, zugang, auftrag).then(() => setzeLaeuft(false));
+  };
   /**
    * Eine Zeile erst, wenn die Szene der neuen Karte steht (Durchläufe Akt 4 und eilig, 9.12.2026:
    * nach einer Reise gingen `#gehe`, `#stelle` und `#schwenk` der ersten Zeile verloren, der Text
@@ -247,6 +261,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
     // Erst der Geist neben dem Helden, dann die Wege: `#gehe:ambrose>…` braucht ihn schon.
     begleite(tags);
     gehe(tags);
+    fahre(tags.fahrzeug);
     stelleUhr(tags.uhr);
     // Licht folgt der neuen Uhr gleich, nicht erst am Ende des Gesprächs (Spieltest Akt 2,
     // 8.12.2026 abends, Bündel I: nach dem Sprung auf 9 Uhr war die Haltestelle noch dunkel).
@@ -271,6 +286,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (zugang && karte) merkeBewegte(zugang, karte, bewegt.current);
       bewegt.current = new Map();
       if (zugang) stehAuf(zugang);
+      if (zugang) zeigeHeldWieder(zugang); // eingestiegen, aber keine Reise (fahrzeugregie.ts)
       if (zugang) wendeZurueck(zugang);
       if (zugang) schwenkeZurueck(zugang, ruhig());
       setzeFahrt(false);

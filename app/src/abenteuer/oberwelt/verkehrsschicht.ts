@@ -105,7 +105,7 @@ export class Verkehrsschicht {
   private readonly gruppe: Phaser.Physics.Arcade.StaticGroup;
   /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
-  private bereit = false;
+  private geladen = false;
   /** Gemessene Straßenquerschnitte der Karte (fahrbahn.ts): Autos liegen in ihrer Spur. */
   private readonly fahrbahnen: readonly Fahrbahn[];
   private uhr = 0;
@@ -141,7 +141,7 @@ export class Verkehrsschicht {
 
   /** Ein Bild weiter; belegt sind Held, Figuren, Begleiter und was die Belebung meldet (tierweg.ts). */
   aktualisiere(deltaMs: number, held: Feld, belebung?: Belegt): void {
-    if (this.leer || !this.bereit) return;
+    if (this.leer || !this.geladen) return;
     this.uhr += deltaMs / MS_JE_S;
     const belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
@@ -176,19 +176,27 @@ export class Verkehrsschicht {
       );
   }
 
-  /** Story-Fahrt `ankunft`: ein Fahrzeug der Route fährt bis zu ihrem Halt und bleibt dort stehen. */
-  ankunft(routenname: string): boolean {
+  /** Sind die Bögen geladen (vorher setzt die Schicht keine Fahrzeuge ein)? */
+  get bereit(): boolean {
+    return this.leer || this.geladen;
+  }
+
+  /**
+   * Story-Fahrt `ankunft` (fahrzeugregie.ts): ein Fahrzeug der Route fährt bis zu ihrem Halt und
+   * bleibt dort stehen. Ausgabe: das Fahrzeug, oder null (keine Route, Anfang besetzt).
+   */
+  ankunft(routenname: string): Fahrzeug | null {
     const r = this.verkehr.routen.find((x) => x.name === routenname);
-    if (!r) return false;
+    if (!r) return null;
     const halt = r.halt ? streckeZu(r, r.halt) : null;
-    return setzeEin(this.verkehr, r, () => false, halt) !== null;
+    return setzeEin(this.verkehr, r, () => false, halt);
   }
 
   /** Story-Fahrt `abfahrt`: das gehaltene Fahrzeug der Route fährt weiter bis zum Ende. */
-  abfahrt(routenname: string): boolean {
+  abfahrt(routenname: string): Fahrzeug | null {
     const f = this.verkehr.fahrzeuge.find((x) => x.route.name === routenname && x.haltBei !== null);
     if (f) fahreAb(f);
-    return f !== undefined;
+    return f ?? null;
   }
 
   /**
@@ -210,10 +218,10 @@ export class Verkehrsschicht {
       lader.spritesheet(bogenschluessel(teil), b.adresse, groesse);
     }
     if (neu.length === 0) {
-      this.bereit = true;
+      this.geladen = true;
       return;
     }
-    lader.once(Phaser.Loader.Events.COMPLETE, () => (this.bereit = true));
+    lader.once(Phaser.Loader.Events.COMPLETE, () => (this.geladen = true));
     lader.start();
   }
 

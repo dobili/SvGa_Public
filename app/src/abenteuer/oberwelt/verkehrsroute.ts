@@ -44,6 +44,8 @@ export interface Route {
   readonly wenn: string | null;
   /** Gegenverkehr auf einer eigenen Spur, um so viele Felder versetzt (0: keiner). */
   readonly gegen: number;
+  /** Nur Story-Fahrten (`#fahrzeug:ROUTE>…`, fahrzeugregie.ts), kein Takt: Fernbus, Morgenzug. */
+  readonly story?: boolean;
 }
 
 /** Lage auf der Route: Mitte in Feldern (nicht gerundet), Fahrrichtung und genauer Winkel. */
@@ -115,6 +117,7 @@ export function routeAus(o: Tiledobjekt): Route | null {
     halt: halt ? feldAus(halt) : null,
     wenn: eigenschaft(o, "wenn"),
     gegen: versatzAus(eigenschaft(o, "gegen")),
+    ...(eigenschaft(o, "story") === "true" ? { story: true } : {}),
   };
 }
 

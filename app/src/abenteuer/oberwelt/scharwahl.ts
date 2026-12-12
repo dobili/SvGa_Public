@@ -22,7 +22,7 @@ import { laufwegfelder, scharplatz } from "./tiere";
 export type Freiabfrage = (x: number, y: number) => boolean;
 
 /** Verhalten, bei denen das Tier still steht: Es braucht nur sein Feld (belebungsbewegung.ts, STEHT). */
-const STILL = ["sitzen", "schlafen", "stehen", "grasen"];
+const STILL = ["sitzen", "schlafen", "stehen", "grasen", "liegen"];
 
 /**
  * Versatzfolge für Ausweichplätze in Kacheln (mal Weite): zuerst die gewohnten der Schar, dann die

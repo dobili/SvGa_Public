@@ -14,7 +14,7 @@ import { statistenpunkt, statistentiefe } from "./stehtiefe";
 import { haltungAus, standbildrahmen } from "./figurzustand";
 import { bogenname, geladenerStandbildindex } from "./standbildindex";
 import { setzeSitzend } from "./figurensitz";
-import { erzeugeSchwimmanimationen, schwimmname } from "./schwimmbilder";
+import { erzeugeTieranimationen, gangname } from "./schwimmbilder";
 import { sitzlageAuf, sitzsperre, type Sitzlage } from "./sitzplatz";
 import { legeSitzausschnitt } from "./vordergrund";
 import { sperreAus, Tierweg } from "./tierweg";
@@ -32,14 +32,7 @@ import {
   type Bewegung,
   type Umgebung,
 } from "./belebungsbewegung";
-import {
-  erzeugeLaufanimationen,
-  rennname,
-  fussUrsprungY,
-  ladeFigurbogen,
-  laufname,
-  standbild,
-} from "./figurbilder";
+import { erzeugeLaufanimationen, fussUrsprungY, ladeFigurbogen, standbild } from "./figurbilder";
 import {
   gangfaktor,
   mitSchwimmbildern,
@@ -208,9 +201,8 @@ export class Belebungsschicht {
     const bogen = tierbogen(art);
     const tier = TIERBILDER[art];
     if (!tier) return;
-    erzeugeLaufanimationen(this.szene, bogen);
     const eigenesWasser = mitSchwimmbildern(tier, v.verhalten);
-    if (eigenesWasser) erzeugeSchwimmanimationen(this.szene, bogen);
+    erzeugeTieranimationen(this.szene, bogen, tier, eigenesWasser); // Lauf, Wasser, Flug
     // Große Tiere (Ziege, Kuh) brauchen in der Schar mehr als eine Kachel Abstand; jedes Tier steht
     // auf einem freien Platz diesseits des Zauns (scharwahl.ts, Befund des Autors 29.11.2026).
     const weite = Math.ceil((tier.breite * massstabFuer(art, tier.massstab)) / this.kachel);
@@ -335,17 +327,18 @@ export class Belebungsschicht {
     d.sprite.setPosition(p.x, p.y);
     // Fliegende Tiere liegen auch im Sitzen über allem: Sie sitzen auf Turm, Dach oder Baum. Mit der
     // Tiefe ihrer Fußlinie verdeckten Wasserturm und Baum Eule und Eichelhäher ganz (Fotos 23.11.2026).
-    const fliegt = d.v.verhalten === "fliegen";
+    const fliegt = d.v.verhalten === "fliegen" || d.b.fliegt === true; // auch aufgeflogen
     d.sprite.setDepth(fliegt ? FLUGTIEFE : (d.tiefe ?? statistentiefe(d, this.lagen.tiefen, k)));
     if (!d.bogen) return;
     // Statisten mit Verhalten „rennen“ (Kinder zwischen den Fahnen) rennen auch im Bild; Tiere mit
     // eigenen Schwimmbildern schwimmen mit ihnen (tiere.ts).
     const schwimmt = d.tier !== undefined && mitSchwimmbildern(d.tier, d.v.verhalten);
-    const gang = schwimmt ? schwimmname : d.v.verhalten === "rennen" ? rennname : laufname;
+    const flug = fliegt && d.tier?.flugreihe != null; // eigene Flugreihe (Gans, S3)
+    const gang = gangname(schwimmt, flug, d.v.verhalten === "rennen");
     if (!steht(d.b)) {
       d.sprite.anims.play(gang(d.bogen, d.b.richtung), true);
       // Gehbilder im Takt der Füße (tiere.ts, gangfaktor); Flieger und Schwimmer wie bisher.
-      const amBoden = d.tier && !schwimmt && d.v.verhalten !== "fliegen";
+      const amBoden = d.tier && !schwimmt && !fliegt;
       d.sprite.anims.timeScale = amBoden ? gangfaktor(d.tier, tempoJetzt(d.b, d.v), k) : 1;
     } else {
       if (d.sprite.anims.isPlaying) d.sprite.anims.stop();

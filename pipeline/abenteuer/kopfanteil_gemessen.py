@@ -26,7 +26,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bea": (0, 16, 30, "jugend"),
     "bell": (6, 16, 30, "erwachsen"),
     "benji": (0, 16, 30, "jugend"),
-    "big-joe": (2, 17, 29, "erwachsen"),
+    "big-joe": (1, 13, 30, "erwachsen"),  # Kopfneubau 12.12.2026 abends (Probe, Kinn ohne Bart)
     "blaeser": (1, 17, 30, "erwachsen"),
     "boateng": (2, 14, 30, "alt"),
     "bot-amaya": (1, 17, 30, "erwachsen"),
@@ -56,7 +56,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-gm-berglund": (2, 15, 29, "alt"),  # Kopfneubau 12.12.2026
     "bot-gm-ivanova": (1, 18, 30, "erwachsen"),
     "bot-gm-novak": (2, 14, 29, "alt"),  # Kopfneubau 12.12.2026
-    "bot-gm-okoro": (1, 18, 30, "erwachsen"),
+    "bot-gm-okoro": (1, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026 abends (Probe, Kinn ohne Bart)
     # Bildwünsche 12.12.2026 (privat werkzeuge/figuren_1212.py), Scheitel ohne Helm, Kinn unter dem Bart
     "henrik": (1, 12, 31, "alt"),
     "wren": (2, 13, 31, "erwachsen"),

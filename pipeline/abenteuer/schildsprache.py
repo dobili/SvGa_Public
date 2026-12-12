@@ -94,6 +94,7 @@ KEIN_TEXT = {
     "GET": "HTTP-Methode der PixelLab-Schnittstelle (kopfneubau.py, pixellab_konto_*.py)",
     "POST": "HTTP-Methode der PixelLab-Schnittstelle (kopfneubau.py)",
     "PATCH": "HTTP-Methode der PixelLab-Schnittstelle (pixellab_konto_umbenennen.py)",
+    "HEAD": "git-Stand für das Vergleichsbild (fahrzeuge_zug_vergleich.py), keine Aufschrift",
 }
 # Werkzeuge, die nicht mehr gelten: Ihre Bilder stehen nicht mehr im Katalog.
 ABGELOEST = {

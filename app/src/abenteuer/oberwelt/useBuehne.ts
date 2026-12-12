@@ -19,7 +19,7 @@
  * Abhängigkeiten: kern.ts, buehne.ts, figurblende.ts, gefuehrterweg.ts, fuehrungsschicht.ts,
  * begleiterschicht.ts, schwenkschicht.ts, regeln/begleiter.ts.
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { durchblickDer } from "./durchblickschicht";
 import { fuehre } from "./fuehrungsschicht";
 import { wennSzeneBereit } from "./szenebereit";
@@ -213,6 +213,11 @@ export function useBuehne(k: Oberweltkern): Buehne {
     setzeLaeuft(true);
     void fahrzeugfahrt(szene, zugang, auftrag).then(() => setzeLaeuft(false));
   };
+  // Probe (tests/durchlauf/verkehrsfoto.spec.ts, VERKEHR_TAGS): dieselbe Fahrt wie aus dem Dialog.
+  useEffect(() => {
+    const probe = globalThis as { __verkehrSofort?: boolean; __fahre?: typeof fahre };
+    if (probe.__verkehrSofort) probe.__fahre = fahre;
+  });
   /**
    * Eine Zeile erst, wenn die Szene der neuen Karte steht (Durchläufe Akt 4 und eilig, 9.12.2026:
    * nach einer Reise gingen `#gehe`, `#stelle` und `#schwenk` der ersten Zeile verloren, der Text

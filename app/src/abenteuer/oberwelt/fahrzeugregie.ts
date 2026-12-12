@@ -11,7 +11,7 @@
  * Beispiel: `#fahrzeug:fernbus>abfahrt:held,juno` → Held und Juno gehen zur Bustür, blenden aus, der
  * Bus fährt aus dem Bild; am Dialogende ist der Held wieder sichtbar (meist folgt eine Reise).
  */
-import type Phaser from "phaser";
+import Phaser from "phaser";
 import { blendeFigur } from "./figurblende";
 import { tuerfelder, type Fahrzeugauftrag } from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
@@ -49,7 +49,10 @@ function warte(buehne: Fahrzeugbuehne, fertig: () => boolean): Promise<boolean> 
   });
 }
 
-/** Ankunft: Fahrzeug bis zum Halt, dann steigen die Genannten an der Tür aus (blenden ein). */
+/**
+ * Ankunft: Fahrzeug bis zum Halt, dann steigen die Genannten an der Tür aus (blenden ein) und gehen
+ * zum Helden; steigt der Held selbst aus (Ankunft auf der Karte), geht er von dort selbst weiter.
+ */
 async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag): Promise<void> {
   const verkehr = b.verkehr;
   if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
@@ -63,6 +66,10 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
     if (wer === "held") return void z.held.setAlpha(1).setData(EINGESTIEGEN, false);
     blendeFigur(z.szene, wer, 1);
   });
+  // Die Tür liegt oft hinter dem Wagenbild (Gehweg oben): Wer aussteigt, kommt zum Helden hervor
+  // (Probe Ironwood, 12.12.2026: Juno blieb hinter dem Fernbus unsichtbar).
+  if (a.personen.includes("held")) return;
+  await Promise.all(a.personen.map((wer) => fuehre(z, { wer, ziel: { name: "held" } })));
 }
 
 /** Abfahrt: Die Genannten gehen zur Tür und steigen ein (blenden aus), dann fährt es ab. */
@@ -82,6 +89,7 @@ async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   for (const wer of a.personen) {
     if (wer === "held") z.held.setAlpha(0).setData(EINGESTIEGEN, true);
     else blendeFigur(z.szene, wer, 0);
+    z.szene.children.getByName(`gefolge:${wer}`)?.setData(EINGESTIEGEN, true);
   }
   verkehr.abfahrt(a.route);
   await warte(b, () => !verkehr.fahrzeuge().includes(f));
@@ -123,8 +131,23 @@ export function starteFahrzeugankunft(
   if (!offen || offen.karte !== karte) return;
   ankunftImFahrzeug = null;
   z.held.setAlpha(0).setData(EINGESTIEGEN, true);
+  // Begleiter (Juno, Mama) sitzen mit im Bus; ihre Sprites entstehen evtl. erst nach der Szene.
+  const versteckeGefolge = () =>
+    gefolge(z).forEach((g) => g.setAlpha(0).setData(EINGESTIEGEN, true));
+  buehne.events.on("update", versteckeGefolge);
   const auftrag: Fahrzeugauftrag = { route: offen.route, art: "ankunft", personen: ["held"] };
-  void ankunft(buehne, z, auftrag).finally(() => zeigeHeldWieder(z));
+  void ankunft(buehne, z, auftrag).finally(() => {
+    buehne.events.off("update", versteckeGefolge);
+    zeigeHeldWieder(z);
+  });
+}
+
+/** Die Begleiter der Karte (gefolgeschicht.ts: Sprites „gefolge:NAME“). */
+function gefolge(z: Fuehrungszugang): Phaser.GameObjects.Sprite[] {
+  return z.szene.children.list.filter(
+    (k): k is Phaser.GameObjects.Sprite =>
+      k instanceof Phaser.GameObjects.Sprite && k.name.startsWith("gefolge:"),
+  );
 }
 
 /**
@@ -132,6 +155,8 @@ export function starteFahrzeugankunft(
  * wieder sichtbar da, statt unsichtbar weiterzulaufen.
  */
 export function zeigeHeldWieder(zugang: Fuehrungszugang): void {
+  for (const g of gefolge(zugang))
+    if (g.getData(EINGESTIEGEN) === true) g.setAlpha(1).setData(EINGESTIEGEN, false);
   if (zugang.held.getData(EINGESTIEGEN) !== true) return;
   zugang.held.setAlpha(1).setData(EINGESTIEGEN, false);
 }

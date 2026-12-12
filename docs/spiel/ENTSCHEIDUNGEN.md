@@ -2964,3 +2964,18 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
 - **Gleis:** Die sichtbaren Räder stehen auf der vorderen Schiene (`rad_unten`). Der Kasten
   verdeckt die hintere Schiene (40 Bogenpunkte höher) über seine ganze Länge, nachgemessen;
   frei bleiben nur Puffer und Kupplung an den Enden.
+
+## Landstraßenfahrzeuge: Pickup, Lastwagen, Wohnmobil (Wunsch des Autors 12.12.2026)
+
+- **Warum:** Auf der Bergstraße (weg-desert-summit-bergstrasse) und anderen Landstraßen fuhren nur
+  Pkw und Busse.
+- **Bögen** im Format der Pkw (8 Spalten N … NW, Zeilen Fahrbilder, JSON mit zelle, fahrbilder,
+  fps, mitte, unten, laenge), 1:1 im LimeZu-Maßstab, ohne Dichte-Angabe:
+  - `lastwagen` (Ordner bus/, Zelle 144, 6 Fahrbilder): animierter LimeZu-Lieferwagen.
+  - `wohnmobil` (pkw/, Zelle 128, 1 Fahrbild): die LimeZu-Camper ohne Markise.
+  - `pickup` (pkw/, Zelle 96, 1 Fahrbild): unser Gemini-Bild des alten roten Pickups.
+- **Diagonalen** zeichnete PixelLab, beim Pickup auch N und S. Die waren zu kurz und sind
+  gestreckt (57 zu 62, wie die LimeZu-Pkw 58 zu 63), sonst schrumpfte er beim Abbiegen. Nur voll
+  deckende Punkte: Der Schatten der Camper fällt weg, damit `unten` auf den Rädern liegt wie beim Pkw.
+- **Ordner:** Paketbau und App kennen nur pkw, bus und zug. Darum liegen die neuen Bögen dort; die
+  Routen nennen sie über `bilder`. Werkzeug: werkzeuge/fahrzeuge_land.py im privaten Repository.

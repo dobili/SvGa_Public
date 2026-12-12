@@ -57,6 +57,10 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-gm-ivanova": (1, 18, 30, "erwachsen"),
     "bot-gm-novak": (2, 14, 29, "alt"),  # Kopfneubau 12.12.2026
     "bot-gm-okoro": (1, 18, 30, "erwachsen"),
+    # Bildwünsche 12.12.2026 (privat werkzeuge/figuren_1212.py), Scheitel ohne Helm, Kinn unter dem Bart
+    "henrik": (1, 12, 31, "alt"),
+    "wren": (2, 13, 31, "erwachsen"),
+    "ferris": (2, 12, 31, "erwachsen"),
     "bot-guenter": (2, 14, 30, "alt"),  # Kopfneubau 12.12.2026
     "bot-henry": (5, 17, 26, "kind"),
     "bot-herr-hartmann": (1, 14, 30, "erwachsen"),  # Kopfneubau 12.12.2026

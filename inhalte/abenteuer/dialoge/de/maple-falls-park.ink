@@ -27,6 +27,9 @@ VAR ausgangMapleFallsSkaterJo = ""
 VAR siegeMapleFallsSkaterJo = 0
 // Wie viele Siege gegen Jo schon besprochen sind (jo_nach_sieg): „Du hast gewonnen“ nur nach einer neuen Partie.
 VAR joSiegeBesprochen = 0
+// Königsrennen mit Jo (Varianten in Akt 1, 12.12.2026); die Hülle setzt den Ausgang.
+VAR varianteKoenigsrennenGelernt = false
+VAR ausgangMapleFallsKoenigsrennen = ""
 VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
@@ -173,6 +176,7 @@ Auf der Bank liegt ein kleines grünes Brett mit Magnetfiguren. Daneben ein Zett
 ~ joGetroffen = true
 Auf der Kante der Halfpipe liegt ein Brett, so zerkratzt, dass man die dunklen Felder nur noch erraten kann. Die Figuren stehen schon, mitten in einer Stellung. #sprecher:erzaehler
 Jo. Ich spiele um Limo. #sprecher:skaterJo #stimmung:laechelt
+Und danach zeig ich dir Königsrennen. Hab ich von der Raststätte in Crossroads mitgebracht. #sprecher:skaterJo #stimmung:froh
 -> jo_angebot
 
 === jo_angebot ===
@@ -211,6 +215,10 @@ Fünf Minuten. Eine Partie. #sprecher:skaterJo #stimmung:laechelt
 Noch eine? Aber diesmal von vorn, mit allen Figuren. #sprecher:skaterJo #stimmung:laechelt
 + [„Noch eine.“]
     -> jo_duell
++ {not varianteKoenigsrennenGelernt} [„Zeig mir Königsrennen.“]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [„Ein Königsrennen?“]
+    -> jo_rennen
 + [„Gleich.“]
     -> END
 
@@ -225,6 +233,10 @@ Noch eine? Aber diesmal von vorn, mit allen Figuren. #sprecher:skaterJo #stimmun
 }
 + [„Revanche.“]
     -> jo_duell
++ {not varianteKoenigsrennenGelernt} [„Zeig mir Königsrennen.“]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [„Ein Königsrennen?“]
+    -> jo_rennen
 + [„Gleich.“]
     -> END
 
@@ -235,7 +247,60 @@ Noch eine? Aber diesmal von vorn, mit allen Figuren. #sprecher:skaterJo #stimmun
 Unentschieden! Das zählt nicht – noch eine? #sprecher:skaterJo #stimmung:laechelt
 + [„Revanche.“]
     -> jo_duell
++ {not varianteKoenigsrennenGelernt} [„Zeig mir Königsrennen.“]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [„Ein Königsrennen?“]
+    -> jo_rennen
 + [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Königsrennen mit Jo
+// Varianten schon in Akt 1 (Wunsch des Autors 12.12.2026): Jo hat Königsrennen auf einer Reise an
+// der Raststätte Crossroads gelernt (dort und bei Earl am Diner in Akt 4 gibt es es auch).
+// Begegnung mapleFalls.koenigsrennen; ausgangMapleFallsKoenigsrennen setzt die Hülle.
+
+=== jo_koenigsrennen_regel ===
+~ varianteKoenigsrennenGelernt = true
+Königsrennen. Alle Figuren stehen unten auf den ersten zwei Reihen, die Könige mittendrin. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
+Wer seinen König zuerst auf die letzte Reihe bringt, gewinnt. Schach geben ist verboten. #sprecher:skaterJo #stimmung:laechelt
+->->
+
+=== jo_koenigsrennen_erstmals ===
+-> jo_koenigsrennen_regel ->
+Die Fernfahrer an der Raststätte spielen das um Kaffee. Ich spiel's um Limo. #sprecher:skaterJo #stimmung:lacht
+{not abschiedGesehen:
+    Ein Rennen ohne Angriff. Merk dir, wie der König läuft. #sprecher:ambrose #stimmung:nachdenklich
+}
+Rennen wir? #sprecher:skaterJo #stimmung:laechelt
++ [„Rennen wir.“]
+    -> jo_rennen
++ [„Ein andermal.“]
+    Dann üb ich solange. #sprecher:skaterJo #stimmung:laechelt
+    -> END
+
+=== jo_rennen ===
+~ beginnePartie("mapleFalls.koenigsrennen")
+Jo stellt die Figuren in zwei Reihen auf, beide Könige ganz unten. #sprecher:erzaehler
+-> END
+
+=== jo_koenigsrennen_danach ===
+{ausgangMapleFallsKoenigsrennen:
+- "sieg":
+    Erster oben! Okay, du bist schneller als mein Skateboard. #sprecher:skaterJo #stimmung:lacht
+- "remis":
+    Beide gleichzeitig oben. Unentschieden, wie bei den Fernfahrern. #sprecher:skaterJo #stimmung:froh
+- "abgebrochen":
+    Das Rennen läuft nicht weg. #sprecher:skaterJo #stimmung:laechelt
+- else:
+    Mein König war zuerst oben. Du hast unterwegs zu viel geschlagen. #sprecher:skaterJo #stimmung:lacht
+}
+Noch ein Rennen? #sprecher:skaterJo #stimmung:laechelt
++ [„Noch eins.“]
+    -> jo_rennen
++ [„Erklär's mir noch einmal.“]
+    -> jo_koenigsrennen_regel ->
+    -> END
++ [„Später.“]
     -> END
 
 // ---------------------------------------------------------------- Limo für Jo (Bibel, Szene 10a)

@@ -20,8 +20,9 @@ const BEISPIELE = lies<BrettbeispieleDesSchachAbenteuers>(
 const GLOSSAR = lies<Glossar>("../../../public/daten/de/a1/glossar.json");
 const BEGRIFFE = new Set(GLOSSAR.eintraege.map((e) => e.begriff));
 /** Beispiele, zu denen das Buch nichts hat (kein Glossareintrag, keine Abbildung): kein Knopf. */
-// Ohne Buchstelle: Springerfarbe (Merkregel), Gästebuch (Gedächtnisstellung im Nachspiel).
-const OHNE_BUCH = ["springerfarbe", "gaestebuch"];
+// Ohne Buchstelle: Springerfarbe (Merkregel), Gästebuch (Gedächtnisstellung im Nachspiel),
+// Königsrennen (Schachvariante, die das Buch nicht behandelt; Jo in Akt 1, 12.12.2026).
+const OHNE_BUCH = ["springerfarbe", "gaestebuch", "koenigsrennen"];
 
 /**
  * Beispiele der Kartenlehre (anbindung/Kartenlehre.tsx, 6.12.2026) heißen wie ihre Karte, nicht wie

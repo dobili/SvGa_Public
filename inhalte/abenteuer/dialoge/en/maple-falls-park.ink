@@ -26,6 +26,9 @@ VAR joGetroffen = false
 VAR ausgangMapleFallsSkaterJo = ""
 VAR siegeMapleFallsSkaterJo = 0
 VAR joSiegeBesprochen = 0
+// Königsrennen mit Jo (Varianten in Akt 1, 12.12.2026); die Hülle setzt den Ausgang.
+VAR varianteKoenigsrennenGelernt = false
+VAR ausgangMapleFallsKoenigsrennen = ""
 VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
@@ -172,6 +175,7 @@ On the bench lies a small green board with magnetic pieces. Next to it, a slip o
 ~ joGetroffen = true
 On the edge of the half-pipe lies a board so scratched you can only guess where the dark squares are. The pieces are already set up, in the middle of a position. #sprecher:erzaehler
 Jo. I play for lemonade. #sprecher:skaterJo #stimmung:laechelt
+And afterwards I'll show you Racing Kings. I picked it up at the truck stop in Crossroads. #sprecher:skaterJo #stimmung:froh
 -> jo_angebot
 
 === jo_angebot ===
@@ -208,6 +212,10 @@ Five minutes. One game. #sprecher:skaterJo #stimmung:laechelt
 Another one? But this time from the start, with all the pieces. #sprecher:skaterJo #stimmung:laechelt
 + [“Another one.”]
     -> jo_duell
++ {not varianteKoenigsrennenGelernt} [“Show me Racing Kings.”]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [“A race?”]
+    -> jo_rennen
 + [“In a bit.”]
     -> END
 
@@ -222,6 +230,10 @@ Another one? But this time from the start, with all the pieces. #sprecher:skater
 }
 + [“Rematch.”]
     -> jo_duell
++ {not varianteKoenigsrennenGelernt} [“Show me Racing Kings.”]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [“A race?”]
+    -> jo_rennen
 + [“In a bit.”]
     -> END
 
@@ -232,7 +244,60 @@ Another one? But this time from the start, with all the pieces. #sprecher:skater
 A draw! That doesn't count – another one? #sprecher:skaterJo #stimmung:laechelt
 + [“Rematch.”]
     -> jo_duell
++ {not varianteKoenigsrennenGelernt} [“Show me Racing Kings.”]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [“A race?”]
+    -> jo_rennen
 + [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Königsrennen mit Jo
+// Varianten schon in Akt 1 (Wunsch des Autors 12.12.2026): Jo hat Königsrennen auf einer Reise an
+// der Raststätte Crossroads gelernt (dort und bei Earl am Diner in Akt 4 gibt es es auch).
+// Begegnung mapleFalls.koenigsrennen; ausgangMapleFallsKoenigsrennen setzt die Hülle.
+
+=== jo_koenigsrennen_regel ===
+~ varianteKoenigsrennenGelernt = true
+Racing Kings. All the pieces start at the bottom on the first two ranks, the kings right in the middle. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
+Whoever gets their king to the last rank first wins. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
+->->
+
+=== jo_koenigsrennen_erstmals ===
+-> jo_koenigsrennen_regel ->
+The truck drivers at the truck stop play it for coffee. I play it for lemonade. #sprecher:skaterJo #stimmung:lacht
+{not abschiedGesehen:
+    A race without an attack. Remember how the king walks. #sprecher:ambrose #stimmung:nachdenklich
+}
+Shall we race? #sprecher:skaterJo #stimmung:laechelt
++ [“Let's race.”]
+    -> jo_rennen
++ [“Another time.”]
+    Then I'll practice in the meantime. #sprecher:skaterJo #stimmung:laechelt
+    -> END
+
+=== jo_rennen ===
+~ beginnePartie("mapleFalls.koenigsrennen")
+Jo sets up the pieces in two rows, both kings at the very bottom. #sprecher:erzaehler
+-> END
+
+=== jo_koenigsrennen_danach ===
+{ausgangMapleFallsKoenigsrennen:
+- "sieg":
+    First to the top! Okay, you're faster than my skateboard. #sprecher:skaterJo #stimmung:lacht
+- "remis":
+    Both at the top at once. A draw, just like the truck drivers. #sprecher:skaterJo #stimmung:froh
+- "abgebrochen":
+    The race isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
+- else:
+    My king got to the top first. You took too much along the way. #sprecher:skaterJo #stimmung:lacht
+}
+Another race? #sprecher:skaterJo #stimmung:laechelt
++ [“One more.”]
+    -> jo_rennen
++ [“Explain it again.”]
+    -> jo_koenigsrennen_regel ->
+    -> END
++ [“Later.”]
     -> END
 
 // ---------------------------------------------------------------- Limo für Jo (Bibel, Szene 10a)

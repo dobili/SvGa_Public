@@ -310,6 +310,71 @@
       ]
     },
     {
+      "kennung": "koenigsrennen",
+      "konzept": "Königsrennen",
+      "konzeptEn": "Racing Kings",
+      "fen": "8/8/8/8/8/8/krbnNBRK/qrbnNBRQ w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "h2",
+              "nach": "h3",
+              "farbe": "gruen"
+            },
+            {
+              "von": "a2",
+              "nach": "a3",
+              "farbe": "gruen"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "a8",
+              "farbe": "gold"
+            },
+            {
+              "feld": "b8",
+              "farbe": "gold"
+            },
+            {
+              "feld": "c8",
+              "farbe": "gold"
+            },
+            {
+              "feld": "d8",
+              "farbe": "gold"
+            },
+            {
+              "feld": "e8",
+              "farbe": "gold"
+            },
+            {
+              "feld": "f8",
+              "farbe": "gold"
+            },
+            {
+              "feld": "g8",
+              "farbe": "gold"
+            },
+            {
+              "feld": "h8",
+              "farbe": "gold"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "material",
+          "bild": 0,
+          "differenz": 0
+        }
+      ]
+    },
+    {
       "kennung": "opposition",
       "konzept": "Opposition",
       "konzeptEn": "Opposition",

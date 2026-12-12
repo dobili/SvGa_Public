@@ -1764,6 +1764,21 @@
       "variante": "koenigsrennen"
     },
     {
+      "kennung": "mapleFalls.koenigsrennen",
+      "danach": "maple-falls-park.jo_koenigsrennen_danach",
+      "gegner": "mapleFalls.skaterJo",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "koenigsrennen"
+    },
+    {
       "kennung": "crossroads.koenigsrennen",
       "gegner": "mapleFalls.ambrose",
       "farbe": "zufall",

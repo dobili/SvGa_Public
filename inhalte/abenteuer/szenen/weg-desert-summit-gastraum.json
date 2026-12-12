@@ -228,7 +228,8 @@
         "tun": "geht hinter der Theke hin und her und schenkt Kaffee nach",
         "wann": "tag",
         "von": "3,4",
-        "bis": "7,4"
+        "bis": "7,4",
+        "sagt": "statist.wegDesertSummit.gastraum.kellnerin"
       }
     },
     {
@@ -238,7 +239,8 @@
       "eigenschaften": {
         "tun": "sitzt auf dem Hocker an der Theke und trinkt Kaffee",
         "wann": "tag",
-        "sitzt": "oben"
+        "sitzt": "oben",
+        "sagt": "statist.wegDesertSummit.gastraum.fernfahrer"
       }
     }
   ],

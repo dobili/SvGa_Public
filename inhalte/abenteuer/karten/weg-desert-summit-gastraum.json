@@ -528,6 +528,11 @@
        "name": "bis",
        "type": "string",
        "value": "7,4"
+      },
+      {
+       "name": "sagt",
+       "type": "string",
+       "value": "statist.wegDesertSummit.gastraum.kellnerin"
       }
      ]
     },
@@ -556,6 +561,11 @@
        "name": "sitzt",
        "type": "string",
        "value": "oben"
+      },
+      {
+       "name": "sagt",
+       "type": "string",
+       "value": "statist.wegDesertSummit.gastraum.fernfahrer"
       }
      ]
     },

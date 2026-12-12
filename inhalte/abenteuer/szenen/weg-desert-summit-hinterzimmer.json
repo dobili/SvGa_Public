@@ -2,7 +2,7 @@
   "karte": "wegDesertSummit.hinterzimmer",
   "datei": "karten/weg-desert-summit-hinterzimmer.json",
   "art": "innen",
-  "beschreibung": "Nebenzimmer des Diners rechts neben dem Gastraum, Treffpunkt der Schachspieler (Variante C; seitlich statt dahinter nach Präzisierung des Autors 12.12.2026, flach wie der Speisewagen): man kommt durch die schmale Seitentür in der linken Wand. An der Nordwand die Tafel mit einem Kreidespringer und ein Regal, drei Tische mit Brettern in einer Reihe. Mags und Ruth Keene stehen je an einem Brett, ihnen gegenüber sitzt je ein Spieler, am dritten Brett sitzen zwei. Hinten rechts Fass, Kisten und eine Pflanze.",
+  "beschreibung": "Nebenzimmer des Diners rechts neben dem Gastraum, Treffpunkt der Schachspieler (Variante C; seitlich statt dahinter nach Präzisierung des Autors 12.12.2026, flach wie der Speisewagen): man kommt durch die Öffnung in der linken Wand (Seitentür folgt, Bild von S3). An der Nordwand die Tafel mit einem Kreidespringer und ein Regal, drei Tische mit Brettern in einer Reihe. Mags und Ruth Keene stehen je an einem Brett, ihnen gegenüber sitzt je ein Spieler, am dritten Brett sitzen zwei. Hinten rechts Fass, Kisten und eine Pflanze.",
   "wand": "holz",
   "boden": "dielen",
   "raster": [
@@ -96,11 +96,6 @@
     {
       "moebel": "cc4PflanzeK",
       "feld": [10, 3]
-    },
-    {
-      "moebel": "wds21SeitentuerWest",
-      "feld": [0, 3],
-      "an_wand": true
     }
   ],
   "ausloeser": [

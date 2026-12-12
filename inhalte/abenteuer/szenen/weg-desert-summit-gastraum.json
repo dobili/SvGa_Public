@@ -2,45 +2,30 @@
   "karte": "wegDesertSummit.gastraum",
   "datei": "karten/weg-desert-summit-gastraum.json",
   "art": "innen",
-  "beschreibung": "Gastraum von King's Diner an der Wüstenstraße zwischen Desert Springs und Summit City (Befund des Autors 12.12.2026: der Diner war innen nur ein Hinterzimmer; Präzisierung am selben Tag: das Schachzimmer liegt seitlich rechts neben dem Gastraum). Außen ein silberner Speisewagen, lang und flach; innen nebeneinander der Gastraum (12 × 5 Bodenfelder) und rechts das Nebenzimmer (10 × 5), zusammen etwa doppelt so breit wie der Wagen und höchstens zweieinhalbmal so tief (raumgroesse). Die Glastür liegt in der Südwand. An der Nordwand Fenster, Kasse, die Durchreiche zur Küche und die Anrichte mit Kaffeemaschine, davor die Theke mit Barhockern; in der linken Ecke die Jukebox; rechts zwei Sitznischen, zwischen ihnen der Gang zur schmalen Seitentür in der rechten Wand: dahinter das Nebenzimmer der Kreidespringer (man klopft dreimal, Kreide 3).",
+  "beschreibung": "Gastraum von King's Diner an der Wüstenstraße zwischen Desert Springs und Summit City (Befund des Autors 12.12.2026: der Diner war innen nur ein Hinterzimmer). 18 × 9 mit 5 Bodenreihen, die Glastür in der Mitte der Südwand. An der Nordwand Fenster, die Durchreiche zur Küche, links die Kasse, eine lange Theke mit Barhockern, Kaffeemaschine, die Jukebox an der linken Wand; rechts zwei Sitznischen, zwischen ihnen der Gang zur Öffnung in der rechten Wand: dort das Nebenzimmer der Kreidespringer (man klopft dreimal, Kreide 3). Gastraum und Nebenzimmer nebeneinander sind breiter als der Speisewagen außen: Wunsch des Autors 12.12.2026 („Größe ist okay“).",
   "wand": "rot",
   "boden": "fliesenGrau",
   "raster": [
-    "##############",
-    "##############",
-    "##############",
-    "#............#",
-    "#............#",
-    "#.............",
-    "#............#",
-    "#............#",
-    "######..######"
+    "##################",
+    "##################",
+    "##################",
+    "#................#",
+    "#................#",
+    "#.................",
+    "#................#",
+    "#................#",
+    "########..########"
   ],
   "objekte": [
     {
-      "moebel": "mf2Fenster",
-      "feld": [1, 1],
-      "an_wand": true,
-      "versatz": [0, 4]
-    },
-    {
-      "moebel": "mf12JukeboxAn",
-      "feld": [1, 1],
-      "versatz": [0, 27]
-    },
-    {
-      "moebel": "mf5Kassentheke",
-      "feld": [3, 1]
-    },
-    {
       "moebel": "mf12Durchreiche",
-      "feld": [5, 1],
+      "feld": [8, 1],
       "an_wand": true,
       "versatz": [0, 4]
     },
     {
       "moebel": "mf5Buffet",
-      "feld": [7, 2],
+      "feld": [10, 2],
       "id": "anrichte",
       "versatz": [0, 3]
     },
@@ -50,10 +35,8 @@
       "versatz": [-7, -7]
     },
     {
-      "moebel": "mf2Fenster",
-      "feld": [10, 1],
-      "an_wand": true,
-      "versatz": [0, 4]
+      "moebel": "mf5Kassentheke",
+      "feld": [4, 1]
     },
     {
       "moebel": "mf5ThekeLinks",
@@ -79,12 +62,24 @@
       "moebel": "mf5ThekeMitte",
       "feld": [8, 4],
       "bauteil_ok": true,
+      "versatz": [-28, 0]
+    },
+    {
+      "moebel": "mf5ThekeMitte",
+      "feld": [9, 4],
+      "bauteil_ok": true,
       "id": "t7",
       "versatz": [-28, 0]
     },
     {
+      "moebel": "mf5ThekeMitte",
+      "feld": [10, 4],
+      "bauteil_ok": true,
+      "versatz": [-28, 0]
+    },
+    {
       "moebel": "mf5ThekeRechts",
-      "feld": [9, 4],
+      "feld": [11, 4],
       "bauteil_ok": true,
       "maske": [".", "#", "."],
       "versatz": [-28, 0]
@@ -96,9 +91,9 @@
       "massstab": 0.7
     },
     {
-      "moebel": "mf14TellerPfannkuchen",
-      "auf": "t7",
-      "versatz": [-4, -2]
+      "moebel": "mf12JukeboxAn",
+      "feld": [1, 1],
+      "versatz": [0, 27]
     },
     {
       "moebel": "mf5Hocker",
@@ -116,16 +111,67 @@
       "versatz": [-32, 3]
     },
     {
+      "moebel": "mf5Hocker",
+      "feld": [8, 5],
+      "versatz": [-32, 3]
+    },
+    {
+      "moebel": "mf5Hocker",
+      "feld": [9, 5],
+      "versatz": [-32, 3]
+    },
+    {
+      "moebel": "mf14TellerPfannkuchen",
+      "auf": "t7",
+      "versatz": [-4, -2]
+    },
+    {
+      "moebel": "mf2Fenster",
+      "feld": [12, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "mf2Fenster",
+      "feld": [1, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "wzBild",
+      "feld": [10, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [8, 7],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [9, 7],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "rv8GlastuerSued",
+      "feld": [8, 8],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
       "moebel": "mf4Palme",
       "feld": [1, 6]
     },
     {
       "moebel": "mf12NischenbankRechts",
-      "feld": [8, 3]
+      "feld": [11, 3]
     },
     {
       "moebel": "mf9Rundtisch",
-      "feld": [9, 3],
+      "feld": [12, 3],
       "maske_fein": [
         "........",
         "........",
@@ -139,21 +185,21 @@
       "id": "no1"
     },
     {
+      "moebel": "mf12NischenbankLinks",
+      "feld": [14, 3]
+    },
+    {
       "moebel": "mf16TellerBenutzt",
       "auf": "no1",
       "versatz": [-5, 4]
     },
     {
-      "moebel": "mf12NischenbankLinks",
-      "feld": [11, 3]
-    },
-    {
       "moebel": "mf12NischenbankRechts",
-      "feld": [8, 6]
+      "feld": [11, 6]
     },
     {
       "moebel": "mf9Rundtisch",
-      "feld": [9, 6],
+      "feld": [12, 6],
       "maske_fein": [
         "........",
         "........",
@@ -168,51 +214,28 @@
     },
     {
       "moebel": "mf12NischenbankLinks",
-      "feld": [11, 6]
-    },
-    {
-      "moebel": "mf4Fussmatte",
-      "feld": [6, 7],
-      "versatz": [0, 8],
-      "ebene": -2
-    },
-    {
-      "moebel": "mf4Fussmatte",
-      "feld": [7, 7],
-      "versatz": [0, 8],
-      "ebene": -2
-    },
-    {
-      "moebel": "rv8GlastuerSued",
-      "feld": [6, 8],
-      "an_wand": true,
-      "deckkraft": 75
-    },
-    {
-      "moebel": "wds21SeitentuerOst",
-      "feld": [13, 3],
-      "an_wand": true
+      "feld": [14, 6]
     }
   ],
   "ausloeser": [
     {
       "name": "start",
-      "feld": [6, 7],
+      "feld": [8, 7],
       "eigenschaften": {
         "richtung": "oben"
       }
     },
     {
       "name": "gastraumAusgang",
-      "feld": [6, 8]
+      "feld": [8, 8]
     },
     {
       "name": "gastraumAusgang",
-      "feld": [7, 8]
+      "feld": [9, 8]
     },
     {
       "name": "hinterzimmerTuer",
-      "feld": [13, 5],
+      "feld": [17, 5],
       "eigenschaften": {
         "durchgang": "rechts"
       }
@@ -223,19 +246,19 @@
     {
       "name": "kellnerin",
       "typ": "statist",
-      "feld": [5, 4],
+      "feld": [6, 4],
       "eigenschaften": {
         "tun": "geht hinter der Theke hin und her und schenkt Kaffee nach",
         "wann": "tag",
         "von": "3,4",
-        "bis": "7,4",
+        "bis": "10,4",
         "sagt": "statist.wegDesertSummit.gastraum.kellnerin"
       }
     },
     {
       "name": "fernfahrer",
       "typ": "statist",
-      "feld": [5, 6],
+      "feld": [7, 6],
       "eigenschaften": {
         "tun": "sitzt auf dem Hocker an der Theke und trinkt Kaffee",
         "wann": "tag",

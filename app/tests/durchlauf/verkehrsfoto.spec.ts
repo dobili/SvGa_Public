@@ -9,6 +9,7 @@
  *     npx playwright test --config playwright.durchlauf.config.ts verkehrsfoto
  * Vor jedem Foto wartet die Probe (bis 60 s, dann angestoßen noch einmal), bis ein Fahrzeug
  * höchstens 5 Felder vom Helden entfernt ist.
+ * VERKEHR_STORY=ROUTE prüft eine Story-Fahrt (ankunft, nach der halben Serie abfahrt).
  * Weitere Angaben: VERKEHR_STELLE="karte,x,y,datei" für eine eigene Stelle, VERKEHR_SEKUNDEN
  * (Mindestwartezeit, Vorgabe 0), VERKEHR_SERIE (Fotos je Stelle), VERKEHR_ABSTAND_MS (Abstand, Vorgabe 1000).
  * Fotos nur lokal oder im privaten Repository (Paketbilder). Nicht in CI.
@@ -73,6 +74,17 @@ function stellen(): readonly Stelle[] {
   if (!eigen) return STELLEN;
   const [karte = "", x = "0", y = "0", datei = "stelle"] = eigen.split(",");
   return [{ karte, x: Number(x), y: Number(y), datei }];
+}
+
+/** VERKEHR_STORY=ROUTE: statt Takt eine Story-Fahrt (ankunft bis zum halt, später abfahrt). */
+const STORY = process.env.VERKEHR_STORY ?? "";
+
+/** Lässt das gehaltene Fahrzeug der Story-Route abfahren (verkehrsschicht.ts abfahrt). */
+async function fahreAb(seite: Page): Promise<void> {
+  await seite.evaluate((story) => {
+    type Schicht = { abfahrt(r: string): unknown };
+    (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht?.abfahrt(story);
+  }, STORY);
 }
 
 /** Ausschnitt um den Helden, in dem ein Fahrzeug als „im Bild“ gilt (Kartenpixel). */
@@ -145,10 +157,12 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
   await schliesseMeldungen(seite);
   // Nach dem Laden noch einmal anstoßen: Kurze Strecken (Zug auf dem senkrechten Gleis) waren
   // sonst schon durch, bevor die Probe hinsah.
-  await seite.evaluate(() => {
-    const v = (globalThis as { __verkehrsschicht?: { sofort(): void } }).__verkehrsschicht;
-    v?.sofort();
-  });
+  await seite.evaluate((story) => {
+    type Schicht = { sofort(): void; ankunft(r: string): unknown; abfahrt(r: string): unknown };
+    const v = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
+    if (story) v?.ankunft(story);
+    else v?.sofort();
+  }, STORY);
   const nah = { x: (s.x + 0.5) * KACHEL, y: s.y * KACHEL, weite: NAH_FELDER * KACHEL };
   for (let i = 1; i <= SERIE; i++) {
     // Jedes Foto mit einem Fahrzeug im Bild (Hauptchat 11.12.2026: maple-falls-2 war leer).
@@ -162,6 +176,8 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
     });
     writeFileSync(join(ORDNER, `${s.datei}-${i}.json`), lage);
     await seite.waitForTimeout(ABSTAND_MS);
+    // Story-Fahrt: nach der Hälfte der Serie fährt das gehaltene Fahrzeug wieder ab.
+    if (STORY && i === Math.ceil(SERIE / 2)) await fahreAb(seite);
   }
   await kontext.close();
 }

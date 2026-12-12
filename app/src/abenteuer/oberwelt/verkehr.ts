@@ -1,0 +1,247 @@
+/**
+ * Fahrzeuge auf den Routen (Wunsch des Autors, 11.12.2026): entstehen im Takt am Anfang ihrer Route,
+ * fahren bis zum Ende und verschwinden dort; halten, wenn vor ihnen jemand steht oder ein anderes
+ * Fahrzeug zu nah ist, und fahren weiter, sobald frei ist.
+ *
+ * Rolle im Gesamtbild: reine Regeln ohne Phaser (getestet in verkehr.test.ts); verkehrsschicht.ts
+ * zeichnet und ruft `schrittVerkehr` je Bild. Sparsam (Auftrag): Eine Route rechnet nur, solange
+ * ein Teil von ihr in Sichtnähe des Helden liegt (`inSicht`); sonst verschwinden ihre Fahrzeuge,
+ * neue entstehen später wieder am Anfang. Andere Karten rechnen nichts.
+ * Abhängigkeiten: verkehrsroute.ts.
+ * Beispiel: Auto auf der Hauptstraße, Held 2 Felder davor auf der Fahrbahn → es bremst und steht;
+ * der Held geht weiter → es fährt an.
+ */
+import type { Feld } from "./belebung";
+import { laenge, lageBei, type Lage, type Route } from "./verkehrsroute";
+
+/** So viele Felder vor seiner Front prüft ein Fahrzeug auf Hindernisse (hält etwa 1 bis 2 davor). */
+export const VORSCHAU = 2;
+/** Lücke zum Fahrzeug davor (Felder zwischen Heck und Front). */
+export const ABSTAND = 1;
+/** Länge eines Fahrzeugs in Feldern, wenn sein Bild nichts anderes sagt (ein Auto). */
+export const FAHRZEUGLAENGE = 2;
+/** Sichtnähe: so viele Felder um den Kameraausschnitt zählt eine Route als sichtbar. */
+export const SICHTRAND = 6;
+/** Anfahren und Bremsen: Felder je Sekunde, um die sich das Tempo je Sekunde ändert. */
+const BESCHLEUNIGUNG = 6;
+
+/** Ein Fahrzeug auf seiner Route. */
+export interface Fahrzeug {
+  readonly id: number;
+  readonly route: Route;
+  readonly bild: string;
+  /** Länge in Feldern (aus dem Bild); die Strecke zählt seine Mitte. */
+  readonly laenge: number;
+  /** Gefahrene Felder ab dem Anfang der Route. */
+  strecke: number;
+  /** Tempo jetzt (Felder je Sekunde), zwischen 0 und route.tempo. */
+  tempo: number;
+  /** Story-Fahrt: hält an dieser Strecke und bleibt stehen, bis `fahreAb`. */
+  haltBei: number | null;
+}
+
+/** Was ein Fahrzeug von der Welt wissen muss: Wer steht auf diesem Feld? */
+export type Belegt = (x: number, y: number) => boolean;
+
+/** Ausschnitt der Kamera in Feldern. */
+export interface Sicht {
+  readonly links: number;
+  readonly oben: number;
+  readonly rechts: number;
+  readonly unten: number;
+}
+
+/** Zustand des Verkehrs einer Karte: Fahrzeuge und je Route die Zeit bis zum nächsten. */
+export interface Verkehr {
+  readonly routen: readonly Route[];
+  fahrzeuge: Fahrzeug[];
+  /** Sekunden bis zum nächsten Fahrzeug je Route (Name). */
+  readonly bisNaechstes: Map<string, number>;
+  naechsteId: number;
+  readonly zufall: () => number;
+  /** Länge eines Fahrzeugbildes in Feldern (verkehrsschicht.ts misst das Bild). */
+  readonly laengeVon: (bild: string) => number;
+}
+
+/** Neuer Verkehr für die Routen einer Karte; das erste Fahrzeug kommt nach einem Teil des Takts. */
+export function neuerVerkehr(
+  routen: readonly Route[],
+  zufall: () => number = Math.random,
+  laengeVon: (bild: string) => number = () => FAHRZEUGLAENGE,
+): Verkehr {
+  const bisNaechstes = new Map(routen.map((r) => [r.name, r.takt[0] * zufall()]));
+  return { routen, fahrzeuge: [], bisNaechstes, naechsteId: 1, zufall, laengeVon };
+}
+
+/** Liegt ein Teil der Route in der Sicht (mit SICHTRAND)? Geprüft je Feld der Route. */
+export function inSicht(r: Route, s: Sicht): boolean {
+  const gesamt = laenge(r);
+  for (let strecke = 0; strecke <= gesamt; strecke += 1) {
+    const l = lageBei(r, strecke);
+    const drin =
+      l.x >= s.links - SICHTRAND &&
+      l.x <= s.rechts + SICHTRAND &&
+      l.y >= s.oben - SICHTRAND &&
+      l.y <= s.unten + SICHTRAND;
+    if (drin) return true;
+  }
+  return false;
+}
+
+/** Felder, die ein Fahrzeug an dieser Lage bedeckt (seine Mitte gerundet). */
+export function feldVon(l: Pick<Lage, "x" | "y">): Feld {
+  return { x: Math.round(l.x), y: Math.round(l.y) };
+}
+
+/** Abstand der Mitten, den zwei Fahrzeuge hintereinander mindestens halten. */
+export function mittenabstand(a: Pick<Fahrzeug, "laenge">, b: Pick<Fahrzeug, "laenge">): number {
+  return (a.laenge + b.laenge) / 2 + ABSTAND;
+}
+
+/**
+ * Ist der Weg vor dem Fahrzeug frei? Prüft VORSCHAU Felder vor seiner Front auf Belegte (Held,
+ * Figuren, Tiere, Begleiter), ab der eigenen Mitte, und den Mittenabstand zum nächsten Fahrzeug derselben Route davor.
+ */
+export function wegFrei(f: Fahrzeug, v: Verkehr, belegt: Belegt): boolean {
+  // Von der Mitte bis VORSCHAU Felder vor der Front: Wer seitlich an die Front tritt, zählt auch.
+  const bis = f.laenge / 2 + VORSCHAU;
+  for (let voraus = 0; voraus < bis + 1; voraus++) {
+    const feld = feldVon(lageBei(f.route, f.strecke + Math.min(voraus, bis)));
+    if (belegt(feld.x, feld.y)) return false;
+  }
+  const vorn = vordermann(f, v);
+  return !vorn || vorn.strecke - f.strecke >= mittenabstand(f, vorn);
+}
+
+/** Das nächste Fahrzeug derselben Route vor diesem, oder null. */
+function vordermann(f: Fahrzeug, v: Verkehr): Fahrzeug | null {
+  let naechster: Fahrzeug | null = null;
+  for (const a of v.fahrzeuge) {
+    const davor = a !== f && a.route.name === f.route.name && a.strecke > f.strecke;
+    if (davor && (!naechster || a.strecke < naechster.strecke)) naechster = a;
+  }
+  return naechster;
+}
+
+/** Tempo nach Bremsen oder Anfahren (sanft, BESCHLEUNIGUNG je Sekunde). */
+function neuesTempo(f: Fahrzeug, frei: boolean, dt: number): number {
+  const ziel = frei ? f.route.tempo : 0;
+  if (!frei) return Math.max(0, f.tempo - BESCHLEUNIGUNG * 2 * dt);
+  return Math.min(ziel, f.tempo + BESCHLEUNIGUNG * dt);
+}
+
+/** Bewegt ein Fahrzeug; hält an `haltBei` (Story-Fahrt). Ausgabe: true, wenn es ganz am Ende ist. */
+/**
+ * Felder unter den Fahrzeugen anderer Routen (Kreuzungen, Einfahrten über die Gegenspur), die `f`
+ * beachten muss. Warum (Foto 12.12.2026, Tankstelle Desert Springs): Zwei Autos verschiedener
+ * Routen fuhren übereinander. Damit sich zwei an einer Kreuzung nicht gegenseitig festhalten, gibt
+ * das jüngere (höhere id) einem stehenden älteren nicht nach: Das ältere fährt zuerst.
+ */
+function fremdeFahrzeuge(f: Fahrzeug, v: Verkehr): Belegt {
+  const felder = new Set<string>();
+  for (const a of v.fahrzeuge) {
+    if (a === f || a.route.name === f.route.name) continue;
+    if (a.tempo === 0 && a.id > f.id) continue;
+    for (let d = -a.laenge / 2; d <= a.laenge / 2; d += 1) {
+      const feld = feldVon(lageBei(a.route, a.strecke + d));
+      felder.add(`${feld.x},${feld.y}`);
+    }
+  }
+  return (x, y) => felder.has(`${x},${y}`);
+}
+
+function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
+  const fremd = fremdeFahrzeuge(f, v);
+  const frei = wegFrei(f, v, (x, y) => belegt(x, y) || fremd(x, y));
+  f.tempo = neuesTempo(f, frei, dt);
+  let neu = f.strecke + f.tempo * dt;
+  // Nie näher als der Mittenabstand an das Fahrzeug davor, auch nicht mit dem Bremsweg.
+  const vorn = vordermann(f, v);
+  if (vorn && neu > vorn.strecke - mittenabstand(f, vorn)) {
+    neu = Math.max(f.strecke, vorn.strecke - mittenabstand(f, vorn));
+    f.tempo = 0;
+  }
+  if (f.haltBei !== null && f.strecke <= f.haltBei && neu >= f.haltBei) {
+    neu = f.haltBei;
+    f.tempo = 0;
+  }
+  f.strecke = neu;
+  return f.strecke - f.laenge / 2 >= laenge(f.route); // erst, wenn auch das Heck am Ende ist
+}
+
+/** Setzt ein neues Fahrzeug an den Anfang der Route, wenn der Anfang frei ist. */
+export function setzeEin(
+  v: Verkehr,
+  r: Route,
+  belegt: Belegt,
+  haltBei: number | null = null,
+): Fahrzeug | null {
+  const anfang = feldVon(lageBei(r, 0));
+  const bild = r.bilder[Math.floor(v.zufall() * r.bilder.length)] ?? r.art;
+  const neu = { laenge: v.laengeVon(bild) };
+  const zuNah = v.fahrzeuge.some(
+    (f) => f.route.name === r.name && f.strecke < mittenabstand(f, neu),
+  );
+  if (belegt(anfang.x, anfang.y) || zuNah) return null;
+  const f: Fahrzeug = {
+    id: v.naechsteId++,
+    route: r,
+    bild,
+    ...neu,
+    strecke: 0,
+    tempo: r.tempo,
+    haltBei,
+  };
+  v.fahrzeuge.push(f);
+  return f;
+}
+
+/** Nächster Takt der Route: zufällig zwischen takt[0] und takt[1] Sekunden. */
+function naechsterTakt(v: Verkehr, r: Route): number {
+  return r.takt[0] + (r.takt[1] - r.takt[0]) * v.zufall();
+}
+
+/**
+ * Ein Schritt des Verkehrs: Fahrzeuge bewegen und am Ende entfernen, auf Routen außer Sicht alles
+ * entfernen, im Takt neue einsetzen (höchstens `hoechstens` je Route). `aktiv` sagt, ob eine Route
+ * fahren darf (Bedingung `wenn`). Ausgabe: die entfernten Fahrzeuge (für die Schicht).
+ */
+export function schrittVerkehr(
+  v: Verkehr,
+  dt: number,
+  sicht: Sicht,
+  belegt: Belegt,
+  aktiv: (r: Route) => boolean = () => true,
+): Fahrzeug[] {
+  const sichtbar = new Set(
+    v.routen.filter((r) => aktiv(r) && inSicht(r, sicht)).map((r) => r.name),
+  );
+  const weg: Fahrzeug[] = [];
+  // Vorderste zuerst: Wer dahinter fährt, sieht schon die neue Lage des Vordermanns.
+  for (const f of [...v.fahrzeuge].sort((a, b) => b.strecke - a.strecke)) {
+    const ende = sichtbar.has(f.route.name) || f.haltBei !== null ? bewege(f, v, belegt, dt) : true;
+    if (ende) weg.push(f);
+  }
+  v.fahrzeuge = v.fahrzeuge.filter((f) => !weg.includes(f));
+  for (const r of v.routen) {
+    if (!sichtbar.has(r.name)) continue;
+    const rest = (v.bisNaechstes.get(r.name) ?? 0) - dt;
+    const anzahl = v.fahrzeuge.filter((f) => f.route.name === r.name).length;
+    if (rest > 0 || anzahl >= r.hoechstens) {
+      v.bisNaechstes.set(r.name, Math.max(0, rest));
+      continue;
+    }
+    if (setzeEin(v, r, belegt)) v.bisNaechstes.set(r.name, naechsterTakt(v, r));
+  }
+  return weg;
+}
+
+/** Lage eines Fahrzeugs jetzt (für die Schicht). */
+export function lageVon(f: Fahrzeug): Lage {
+  return lageBei(f.route, f.strecke);
+}
+
+/** Story-Fahrt: Das gehaltene Fahrzeug fährt weiter bis zum Ende der Route. */
+export function fahreAb(f: Fahrzeug): void {
+  f.haltBei = null;
+}

@@ -306,6 +306,9 @@ async function main() {
   await baueFigurenboegen();
   // Tierbögen der Belebung (pipeline/abenteuer/belebungsbilder.py, Runde 7).
   await kopierePrivatordner("tiere");
+  // Fahrzeugbögen mit Angabe (S3, 11.12.2026; oberwelt/fahrzeugbogen.ts).
+  for (const art of ["pkw", "bus", "zug"])
+    await kopierePrivatordner(`fahrzeuge/${art}`, () => true, [".png", ".json"]);
   await kopierePrivatordner("portraets");
   // Große Porträts (64 × 64 oder 96 × 96 je Fassung, dialog/Portraet.tsx); fehlen sie, SVG.
   await kopierePrivatordner("portraets/gross", () => true, [".png", ".webp"]);

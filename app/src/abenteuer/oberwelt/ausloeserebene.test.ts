@@ -13,13 +13,14 @@ import {
 const KACHEL = 16;
 
 describe("Auslöser der Karte", () => {
-  it("liest Auslöser und Figuren, lässt Belebung, Möbel und Namenlose weg", () => {
+  it("liest Auslöser und Figuren, lässt Belebung, Möbel, Verkehr und Namenlose weg", () => {
     const objekte = [
       { name: "brett", x: 48, y: 32 },
       { name: "jo", type: "figur", x: 16, y: 16 },
       { name: "taube", type: "tier", x: 0, y: 0 },
       { name: "bank", type: "moebel", x: 0, y: 0 },
       { name: "passant", type: "statist", x: 0, y: 0 },
+      { name: "zumHafen", type: "verkehr", x: 0, y: 448 },
       { name: "", x: 0, y: 0 },
     ];
     expect(liesAusloeser(objekte, KACHEL)).toEqual([

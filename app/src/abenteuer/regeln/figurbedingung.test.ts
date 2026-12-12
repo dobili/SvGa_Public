@@ -70,6 +70,19 @@ describe("bedingte Möbel", () => {
   });
 });
 
+describe("Verkehrsrouten mit Bedingung", () => {
+  it("nimmt eine Route weg, deren wenn nicht gilt (Umzugs-LKW steht noch)", () => {
+    const route = {
+      name: "hauptstrasse",
+      type: "verkehr",
+      properties: [{ name: "wenn", value: "lkwWeg" }],
+    };
+    const karte = { layers: [{ type: "objectgroup", objects: [route] }] };
+    expect(ohneFigurenNachBedingung(karte, () => undefined, {}).layers[0]?.objects).toEqual([]);
+    expect(ohneFigurenNachBedingung(karte, () => undefined, { lkwWeg: true })).toBe(karte);
+  });
+});
+
 describe("bedingteFigurUmgeschlagen", () => {
   const hale = "nadelMapleFalls > 0 und nicht kenntHale";
   it("meldet, wenn Hale nach dem Gespräch gehen muss", () => {

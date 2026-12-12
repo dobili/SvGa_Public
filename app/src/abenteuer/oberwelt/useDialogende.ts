@@ -19,6 +19,7 @@ import { erfuellt } from "../regeln/bedingung";
 import { bedingteFigurUmgeschlagen, moebelbedingungen } from "../regeln/figurbedingung";
 import { begleiterFuer, begleiterGeaendert } from "../regeln/gefolge";
 import { variablenAusBesitz, variablenNachDialog } from "../regeln/dialogvariablen";
+import { mitLernort, neuGelernt, type Lernort } from "../regeln/variantenbuch";
 import { wartendeKnoten } from "../regeln/vorstellungen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
@@ -167,6 +168,17 @@ function figurenNeu(
 }
 
 /**
+ * Wo eine Variante gelernt wird (regeln/variantenbuch.ts): Ort der Karte und die Figur des Gesprächs
+ * (Knoten „datei.knoten“, wenn es `figur.<knoten>.name` gibt). Beispiel: „weg-summit-crossroads.bell“
+ * → Lehrer „figur.bell.name“ (Rangerin Bell).
+ */
+function lernortJetzt(ort: string | undefined, verweis: string | null): Lernort {
+  const knoten = verweis?.split(".", 2)[1] ?? "";
+  const schluessel = `figur.${knoten}.name`;
+  return { ort: ort ?? "", lehrer: knoten && tSpiel(schluessel) !== schluessel ? schluessel : "" };
+}
+
+/**
  * Schaltet das Gespräch die Fassung oder Jahreszeit der Karte um, auf der der Held steht
  * (fassungswechsel.ts)? Beispiel: archivGeordnet im Archiv von Cedar Creek. In Erinnerungen nie.
  */
@@ -248,6 +260,10 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
   };
   const beiDialogende = (variablen: Dialogvariablen) => {
     setzeDialog(null);
+    // Neue Schachvariante: Meldung noch im Dialog, damit sie sich hinter Quest und Fund anstellt.
+    const gelernt = neuGelernt(variablenBeimOeffnen.current, variablen);
+    for (const v of gelernt)
+      k.setzeMeldung(tSpiel("variante.gelernt", { name: tSpiel(`variante.${v.kennung}.name`) }));
     // Endet das Gespräch mit dem Abspann, entfallen die Meldungen daraus („Erledigt: Die
     // Landesmeisterschaft“ erschien sonst erst im Epilog auf dem Dachboden, Durchlauf 1.12.2026).
     k.dialogOffen(false, m.abspann.current);
@@ -259,7 +275,9 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     );
     // Das Gespräch ist zu Ende: Eine offene Rückmeldung gilt als gelesen (nachergebnis.ts).
     const gelesen = { ...ohneDialog, rueckmeldungOffen: null };
-    const neu = mitGemerktemDialog(gelesen, geoeffnet.current, folgeStartet);
+    const gemerkt = mitGemerktemDialog(gelesen, geoeffnet.current, folgeStartet);
+    const wo = lernortJetzt(k.weltRef.current?.ort.name, geoeffnet.current);
+    const neu = { ...gemerkt, dialogvariablen: mitLernort(gemerkt.dialogvariablen, gelernt, wo) };
     k.schreibe(neu);
     const reise = nimm(m.reise, null);
     const u = nimm(uebergang, null);

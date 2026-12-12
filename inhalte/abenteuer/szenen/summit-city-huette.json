@@ -280,6 +280,7 @@
       "feld": [16, 8],
       "eigenschaften": {
         "tun": "sitzt am Clubtisch und spielt gegen Haraldsen",
+        "rolle": "unterwegs",
         "wann": "tag",
         "blick": "links",
         "sitzt": "links"

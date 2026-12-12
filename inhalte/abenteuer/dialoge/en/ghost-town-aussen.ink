@@ -134,7 +134,6 @@ Most folks ask about the gold. #sprecher:pruitt #stimmung:laechelt
 === grab_erstes ===
 // Kapitel 56 (Roman): der Stein ohne Namen mit dem eingeritzten Brett; „Hier bin ich angekommen“
 // mit ambrose.angekommen; Junos gelbe Blume auf e4, das einzige Farbige im Bild.
-~ grabGesehen = true
 {not pruittGetroffen:
     ~ pruittGetroffen = true
     An old man with a straw hat and a metal detector hurries over between the crosses, as fast as his knees allow. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
@@ -171,6 +170,7 @@ A long-distance bus stops at the stop at the end of main street, where hardly an
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
 {rivale} raises a hand, a little stiffly, like someone still practicing how to wave, and heads into the saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei
+~ grabGesehen = true
 -> END
 
 // ---------------------------------------------------------------- Die Nacht (Szene 101)

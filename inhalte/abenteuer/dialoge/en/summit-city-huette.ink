@@ -432,7 +432,6 @@ In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorro
 
 === victor_krise ===
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
-~ victorKriseGesehen = true
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
 On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
@@ -440,9 +439,9 @@ Ward won't let him into the hut. #sprecher:erzaehler
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
 {rivalin:
-    {rivale} stands across from Ward by the wing chair and puts nothing on the table. You stand beside the board. #sprecher:erzaehler
+    {rivale} stands across from Ward by the wing chair and puts nothing on the table. You stand beside the board. #sprecher:erzaehler #gehe:held>8,7
 - else:
-    {rivale} sits down across from Ward in the wing chair and puts nothing on the table. You stand beside the board. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
+    {rivale} sits down across from Ward in the wing chair and puts nothing on the table. You stand beside the board. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts #gehe:held>8,7
 }
 {rivale}'s right hand stays in the jacket pocket. #sprecher:erzaehler
 After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen showed it to you: the bridge. #sprecher:erzaehler
@@ -470,6 +469,7 @@ But didn't believe it. Someone taught {rivale} very thoroughly not to trust thei
 // Hauptweg (11.12.2026): Ward kennt den Berg seit dreißig Jahren; der Pfad aufwärts endet an der Bergstation.
 The path upward only goes to the cable car's top station. What are you waiting for? I'm sixty-four. #sprecher:ward #stimmung:nachdenklich
 I don't run after anyone anymore. #sprecher:ward #stimmung:nachdenklich
+~ victorKriseGesehen = true
 -> END
 
 // ---------------------------------------------------------------- Kit

@@ -424,7 +424,7 @@ Show that it's enough. #sprecher:zoe #stimmung:laechelt
 + [“One position.”]
     -> testteam_gitter_partie
 + [“Later.”]
-    The grid will still be here tomorrow. #sprecher:zoe #stimmung:laechelt
+    The gate will still be here tomorrow. #sprecher:zoe #stimmung:laechelt
     -> END
 
 === testteam_gitter_partie ===

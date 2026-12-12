@@ -24,6 +24,7 @@ import os
 import sys
 from pathlib import Path
 
+from pipeline.abenteuer.gleisnaht import gleisfelder
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.verkehrsnetz import Feld, drehung, endziele, fahrbahn, gleis, pruefe_route, sperren
 from pipeline.abenteuer.weltpuzzle import groesse
@@ -116,6 +117,21 @@ def _knicke(felder: list[Feld], boegen: frozenset[Feld] = frozenset()) -> list[s
     ]
 
 
+def bogenenden(felder: list[Feld], bogen: set[Feld]) -> set[Feld]:
+    """Zugenden, hinter denen das Gleis in einen Bogen übergeht (bis SACKGASSE_NAH + 1 Felder voraus).
+
+    Warum: Wunsch des Autors (12.12.2026), der Wüstenzug fährt im Bild nur gerade: Er blendet aus,
+    wo das senkrechte Gleis am Ostrand aus dem Bild biegt, und ein, wo es aus dem Bogen vom Ostrand
+    kommt. Beispiel: Desert Springs [[56, 25], [56, 12]], Bögen auf (56, 26) und (56, 8).
+    """
+    enden = set()
+    for ende, nachbar in ((felder[0], felder[1]), (felder[-1], felder[-2])):
+        dx, dy = ende[0] - nachbar[0], ende[1] - nachbar[1]
+        if any((ende[0] + k * dx, ende[1] + k * dy) in bogen for k in range(1, SACKGASSE_NAH + 2)):
+            enden.add(ende)
+    return enden
+
+
 def sackgassenenden(felder: list[Feld], fahrbahn_felder: set[Feld], gesperrt: set[Feld]) -> set[Feld]:
     """Enden, hinter denen die Fahrbahn in Fahrtrichtung aufhört (Wendehammer, Hafen, Vorplatz).
 
@@ -139,8 +155,13 @@ def _spur(
     auto = eintrag.get("art", "auto") != "zug"  # Pkw und Busse fahren auf der Straße
     erlaubt = netz["fahrbahn"] if auto else netz["gleis"]
     gesperrt = sperren(netz["szene"], netz["katalog"], eintrag.get("wenn", ""))
-    sackgasse = sackgassenenden(felder, erlaubt, gesperrt) if auto and len(felder) > 1 else set()
-    ziele = netz["ziele"] | sackgasse
+    if len(felder) < 2:
+        zusatz: set[Feld] = set()
+    elif auto:
+        zusatz = sackgassenenden(felder, erlaubt, gesperrt)
+    else:
+        zusatz = bogenenden(felder, netz["bogen"])
+    ziele = netz["ziele"] | zusatz
     befunde = pruefe_route(felder, erlaubt, gesperrt, ziele, netz["groesse"], enden)
     return [b for b in befunde if "Knick" not in b] + _knicke(felder, boegen)
 
@@ -186,6 +207,12 @@ def fahrzeugbilder() -> set[str] | None:
     return {p.stem for p in ordner.glob("*/*.png") if not p.stem.endswith("_abbiegen")}
 
 
+def _bogenfelder(szene: dict, katalog: dict) -> set[Feld]:
+    """Felder der Gleisbögen (gleisnaht.gleisfelder: alle Gleisfelder ohne gerade Stücke)."""
+    alle, waagrecht, senkrecht = gleisfelder(szene, katalog)
+    return alle - waagrecht - senkrecht
+
+
 def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
     """Alle Befunde der Routen einer Szene, je Zeile „szene route: Befund“."""
     szene = json.loads(datei.read_text(encoding="utf-8"))
@@ -195,6 +222,7 @@ def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
         "szene": szene,
         "fahrbahn": fahrbahn(szene),
         "gleis": gleis(szene, katalog),
+        "bogen": _bogenfelder(szene, katalog),
         "ziele": endziele(szene, katalog),
         "groesse": groesse(szene),
         "katalog": katalog,

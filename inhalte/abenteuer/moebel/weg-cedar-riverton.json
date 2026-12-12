@@ -347,7 +347,16 @@
       "blick": "unten",
       "zustand": "neu",
       "stil": "laendlich",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", "####", ".##."],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        ".##."
+      ],
       "untergrund": "gras"
     },
     "wc5Stumpf": {
@@ -604,8 +613,14 @@
       "maske": ["...", "###"],
       "ebene": "boden",
       "teilbereiche": [
-        {"rechteck": [0, 22, 48, 32], "sortierlinie": 24},
-        {"rechteck": [0, 0, 48, 8], "sortierlinie": 0}
+        {
+          "rechteck": [0, 22, 48, 32],
+          "sortierlinie": 24
+        },
+        {
+          "rechteck": [0, 0, 48, 8],
+          "sortierlinie": 0
+        }
       ]
     },
     "wc5Steg4": {
@@ -662,7 +677,9 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Horizontal.png",
       "lauf": "waagrecht",
       "verbund": "gleis",
-      "varianten": {"senkrecht": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Vertical.png"},
+      "varianten": {
+        "senkrecht": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Vertical.png"
+      },
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -670,7 +687,16 @@
       "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie",
-      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein": [
+        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####"
+      ],
       "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "wc5Bank": {
@@ -695,7 +721,12 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["............", "############", "############", ".#...#....#."]
+      "maske_fein": [
+        "............",
+        "############",
+        "############",
+        ".#...#....#."
+      ]
     },
     "wc5Schild": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Sign_4.png",
@@ -706,7 +737,16 @@
       "blick": "unten",
       "zustand": "neu",
       "stil": "laendlich",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", "####", ".##."],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        ".##."
+      ],
       "untergrund": "gras"
     },
     "wc5Laubbaum": {
@@ -947,7 +987,17 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Brown_Wood_Storage.png",
       "breite": 48,
       "hoehe": 64,
-      "dach": [[0, 0, 48, 26], [0, 32, 5, 34], [43, 32, 48, 34], [0, 30, 10, 32], [38, 30, 48, 32], [0, 28, 14, 30], [34, 28, 48, 30], [0, 26, 19, 28], [29, 26, 48, 28]],
+      "dach": [
+        [0, 0, 48, 26],
+        [0, 32, 5, 34],
+        [43, 32, 48, 34],
+        [0, 30, 10, 32],
+        [38, 30, 48, 32],
+        [0, 28, 14, 30],
+        [34, 28, 48, 30],
+        [0, 26, 19, 28],
+        [29, 26, 48, 28]
+      ],
       "kollision": true,
       "art": "haus",
       "blick": "unten",
@@ -979,7 +1029,17 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Red_Brown_Wood_Storage.png",
       "breite": 48,
       "hoehe": 64,
-      "dach": [[0, 0, 48, 26], [0, 32, 5, 34], [43, 32, 48, 34], [0, 30, 10, 32], [38, 30, 48, 32], [0, 28, 14, 30], [34, 28, 48, 30], [0, 26, 19, 28], [29, 26, 48, 28]],
+      "dach": [
+        [0, 0, 48, 26],
+        [0, 32, 5, 34],
+        [43, 32, 48, 34],
+        [0, 30, 10, 32],
+        [38, 30, 48, 32],
+        [0, 28, 14, 30],
+        [34, 28, 48, 30],
+        [0, 26, 19, 28],
+        [29, 26, 48, 28]
+      ],
       "kollision": true,
       "art": "haus",
       "blick": "unten",
@@ -1026,7 +1086,16 @@
       "art": "blume",
       "zustand": "neu",
       "stil": "landhaus",
-      "maske_fein": ["....", "....", "....", "....", "....", "####", "###.", ".#.."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "###.",
+        ".#.."
+      ]
     },
     "wc5Kuerbis": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Crop_Pumpkin_Ripe_16x16.png",
@@ -1036,7 +1105,16 @@
       "art": "pflanze",
       "zustand": "neu",
       "stil": "laendlich",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####"
+      ]
     },
     "wc5Kiste": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Crates_1.png",
@@ -1140,7 +1218,20 @@
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
-      "maske_fein": ["............", "............", "............", "............", "..########..", "..########..", "..########..", "..########..", "............", "............", "............", "............"],
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "............",
+        "............",
+        "............",
+        "............"
+      ],
       "maske_fein_von_hand": "Der Durchlass ist kein Weg (dahinter ist der Damm gesperrt, der Dialog leuchtet nur hinein). Gesperrt ist die obere Hälfte der Öffnung und das Mauerwerk darüber, man steht höchstens unten im Eingang; vorher begehbar, Held und Juno standen auf dem Tunnel (Befund des Autors 9.12.2026, Sammlung Nr. 29).",
       "sortierlinie": 47,
       "stil": "industrie",
@@ -1350,8 +1441,14 @@
       "maske": [".....", ".....", ".###."],
       "ebene": "boden",
       "teilbereiche": [
-        {"rechteck": [14, 36, 64, 46], "sortierlinie": 38},
-        {"rechteck": [14, 0, 64, 8], "sortierlinie": 0}
+        {
+          "rechteck": [14, 36, 64, 46],
+          "sortierlinie": 38
+        },
+        {
+          "rechteck": [14, 0, 64, 8],
+          "sortierlinie": 0
+        }
       ]
     },
     "wc14GleisbogenAb": {
@@ -1380,7 +1477,9 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Vertical.png",
       "lauf": "senkrecht",
       "verbund": "gleis",
-      "varianten": {"waagrecht": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Horizontal.png"},
+      "varianten": {
+        "waagrecht": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Horizontal.png"
+      },
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -1506,13 +1605,7 @@
     },
     "wc15GleisbogenObenRechts": {
       "quelle": "spiel/eigene/gleisbogen_oben_rechts.png",
-      "maske": [
-        "##...",
-        "###..",
-        ".....",
-        "..###",
-        "...##"
-      ],
+      "maske": ["##...", "###..", ".....", "..###", "...##"],
       "breite": 80,
       "hoehe": 80,
       "verbund": "gleis",
@@ -1525,13 +1618,7 @@
     },
     "wc15GleisbogenLinksUnten": {
       "quelle": "spiel/eigene/gleisbogen_links_unten.png",
-      "maske": [
-        "##...",
-        "####.",
-        ".###.",
-        "..###",
-        "...##"
-      ],
+      "maske": ["##...", "####.", ".###.", "..###", "...##"],
       "breite": 80,
       "hoehe": 80,
       "verbund": "gleis",
@@ -1544,12 +1631,7 @@
     },
     "wc15GleisbogenKleinObenRechts": {
       "quelle": "spiel/eigene/gleisbogen4_oben_rechts.png",
-      "maske": [
-        "##..",
-        "....",
-        ".###",
-        "..##"
-      ],
+      "maske": ["##..", "....", ".###", "..##"],
       "breite": 64,
       "hoehe": 64,
       "verbund": "gleis",
@@ -1559,6 +1641,18 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "hinweis": "Gleisbogen 4 × 4 von oben nach rechts, für die S-Kurve am Dammende (7 Reihen Höhenunterschied); Masken aus der Deckung je Kachel, damit der Schotter innen im Bogen begehbar bleibt; die zweite Reihe ist frei: dort überquert man das Gleis wie früher an der LimeZu-Ecke"
+    },
+    "wc15GleisbogenKleinRechtsUnten": {
+      "quelle": "spiel/eigene/gleisbogen4_rechts_unten.png",
+      "breite": 64,
+      "hoehe": 64,
+      "verbund": "gleis",
+      "kollision": false,
+      "art": "gleis",
+      "ebene": "boden",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "hinweis": "Gleisbogen 4 × 4 von unten nach rechts (Gegenstück zu wc15GleisbogenKleinObenRechts, aus vorschlag_gleisbogen.py). Desert Springs, Wunsch des Autors 12.12.2026: das senkrechte Gleis biegt am Ostrand aus dem Bild; liegt in der Ecke am Kartenrand, deshalb ohne Kollision als Boden"
     }
   }
 }

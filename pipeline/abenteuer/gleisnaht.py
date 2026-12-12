@@ -42,6 +42,11 @@ _WELTRAND = (
     "Gleisnaht 11.12.2026: Jenseits dieses Randes liegt keine Karte (Rand der Spielwelt); die "
     "Strecke führt ungezeichnet weiter wie eine Straße, die aus der Welt hinausläuft."
 )
+_WEICHE_OST = (
+    "Wunsch des Autors 12.12.2026: Das Bahnhofsgleis von Desert Springs läuft gerade an den Ostrand; "
+    "hinter dem Rand liegt gedacht eine Weiche, über die der Wüstenzug vom senkrechten Gleis "
+    "(Bogen aus dem Bild auf Reihe 8) kommt. Auf der Karte keine Kurve mehr, der Zug fährt nur gerade."
+)
 _TUNNEL_ALTSTADT = (
     "Gleisnaht 11.12.2026: Das Gleis verschwindet am Westrand von Silicon Bay in einem "
     "Tunnelportal; unter der Altstadt fährt die Bahn im Tunnel, dort ist kein Gleis zu sehen."
@@ -49,6 +54,8 @@ _TUNNEL_ALTSTADT = (
 GEPRUEFT: dict[str, str] = {
     "desertSprings.aussen:west:3": _NACH_WESTEN,
     "desertSprings.aussen:west:4": _NACH_WESTEN,
+    "desertSprings.aussen:ost:3": _WEICHE_OST,
+    "desertSprings.aussen:ost:4": _WEICHE_OST,
     **{f"wegDelacroixDesert.canyonpfad:ost:{y}": _NACH_DELACROIX for y in (4, 5, 6, 7)},
     # Ironwood nach Westen, Steinbruch nach Osten: die Hauptstrecke durch Ironwood und am Nordrand
     # der Grube entlang.

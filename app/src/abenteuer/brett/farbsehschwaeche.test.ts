@@ -10,6 +10,10 @@
  * Lab-Raum; unter ABSTAND_MINDEST gilt ein Paar als schwer unterscheidbar. Die Marken haben eine
  * dunkle Kontur (kontur); der Befund heißt deshalb „Farbe allein reicht nicht“, kein Fehler im
  * Bild. Die Zahl der Befunde darf nur sinken (OBERGRENZE, Ziel 0); Ausnahmen mit Grund in GEPRUEFT.
+ * Warum die Obergrenze bleibt (Durchsicht 12.12.2026): Die 108 Paare sind Farben, die bei voller
+ * Farbsehschwäche nah beieinander liegen. Jede Marke trägt ihre Bedeutung aber auch in Form, dunkler
+ * Kontur und der erklärenden Zeile (Regel P8); lesbar bleibt das Brett also. Die Zahl sinkt nur mit
+ * neuen Markenfarben je Brettstil, einer Gestaltungsfrage für den Autor, kein Fehler im Code.
  * Bericht: mit P4_BERICHT=DATEI schreibt der Test alle Paare als JSON (nur lokal).
  * Abhängigkeiten: brettstile.ts.
  */

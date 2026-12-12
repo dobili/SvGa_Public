@@ -7,6 +7,10 @@
  * dem einen und neben dem anderen (Ende einer Zaunreihe), oder hinter einem kleinen Möbel und
  * zugleich neben einem großen mit größerer Tiefe (hinter dem Kaktus neben dem Saloon). Ihre Zahl
  * je Karte steht in heldtiefe.obergrenzen.json und darf nur sinken (Ziel 0).
+ * Warum noch nicht 0 (Durchsicht 12.12.2026, 881 Stellen auf 38 Karten): Die Regel der App kann sie
+ * nicht lösen, weil eine Figur nur eine Tiefe hat; dort bleibt der Fußpunkt wie vor der Regel. Lösen
+ * lässt es sich nur im Katalog, indem das große Bild in Teilbereiche mit eigener Linie zerlegt wird
+ * (teilbereiche.ts, Bauteile von S1/S3); jede so zerlegte Karte senkt ihre Obergrenze.
  * Die Stellen kommen aus der Begehbarkeit in Zellen von 4 Pixeln (mittenkacheln.ts, sperrzellen),
  * wie der Held im Spiel mit seinem Fußkörper (12 × 4, heldkoerper.ts) an den Physik-Rechtecken
  * anstößt.

@@ -4,6 +4,8 @@
  * erlaubten Verhalten je Tiergruppe stehen in tierarten.json unter `natuerlich` (gleiche Namen für
  * App und Bilder, S3). Bekannte Fälle stehen in OFFEN; die Liste darf nur schrumpfen (Ziel leer):
  * Kuh, Reh, Hirsch und Ziege „sitzen“ → „liegen“ (S1 in den Szenen, sobald S3 die Liegebilder liefert).
+ * Stand 12.12.2026: S3 hat die Liegebilder geliefert (schluss/bilder bf69aeb8e); S1 stellt die zwölf
+ * Szenentiere um und setzt dann OBERGRENZE auf 0 (vorher zeigte „liegen“ ohne Liegebild das Standbild).
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

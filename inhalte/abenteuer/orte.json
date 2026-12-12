@@ -5222,6 +5222,13 @@
           "musik": "musik/weg.wueste.held.m4a"
         },
         {
+          "kennung": "wegDesertSummit.gastraum",
+          "datei": "karten/weg-desert-summit-gastraum.json",
+          "name": "ort.wegDesertSummit.gastraum",
+          "innen": true,
+          "musik": "musik/diner.m4a"
+        },
+        {
           "kennung": "wegDesertSummit.hinterzimmer",
           "datei": "karten/weg-desert-summit-hinterzimmer.json",
           "name": "ort.wegDesertSummit.hinterzimmer",
@@ -5373,8 +5380,26 @@
           "dialog": "weg-desert-summit.aussicht"
         },
         {
-          "name": "hinterzimmerTuer",
+          "name": "dinerTuer",
           "karte": "wegDesertSummit.diner",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegDesertSummit.gastraum",
+            "ausloeser": "gastraumAusgang"
+          }
+        },
+        {
+          "name": "gastraumAusgang",
+          "karte": "wegDesertSummit.gastraum",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegDesertSummit.diner",
+            "ausloeser": "dinerTuer"
+          }
+        },
+        {
+          "name": "hinterzimmerTuer",
+          "karte": "wegDesertSummit.gastraum",
           "art": "uebergang",
           "dialog": "weg-desert-summit.hinterzimmer_tuer",
           "wenn": "hinterzimmerOffen",
@@ -5388,7 +5413,7 @@
           "karte": "wegDesertSummit.hinterzimmer",
           "art": "uebergang",
           "ziel": {
-            "karte": "wegDesertSummit.diner",
+            "karte": "wegDesertSummit.gastraum",
             "ausloeser": "hinterzimmerTuer"
           }
         },

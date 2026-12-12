@@ -15097,7 +15097,7 @@
     },
     {
      "id": 17,
-     "name": "hinterzimmerTuer",
+     "name": "dinerTuer",
      "type": "ausloeser",
      "x": 1248,
      "y": 160,
@@ -15108,7 +15108,7 @@
     },
     {
      "id": 18,
-     "name": "hinterzimmerTuer",
+     "name": "dinerTuer",
      "type": "ausloeser",
      "x": 1264,
      "y": 160,

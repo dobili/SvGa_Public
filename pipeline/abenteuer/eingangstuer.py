@@ -76,11 +76,11 @@ GEPRUEFT: dict[str, str] = {
     "ohne_tuer:port-delacroix-aussen-musikhaus-neu:musikhausTuer": (
         "wie port-delacroix-aussen (neues Musikhaus, Tür an derselben Stelle)"
     ),
-    "ohne_tuer:weg-desert-summit-diner:hinterzimmerTuer": (
+    "ohne_tuer:weg-desert-summit-diner:dinerTuer": (
         "Diner-Tür mit Glasfeldern, zwei Stufen davor (tuerbild S3, 8.12.2026); Tür fehlt nur in den "
         "Bauteilen"
     ),
-    "ohne_tuer:weg-desert-summit-diner-neon:hinterzimmerTuer": ("wie weg-desert-summit-diner"),
+    "ohne_tuer:weg-desert-summit-diner-neon:dinerTuer": ("wie weg-desert-summit-diner"),
 }
 
 Rechteck = tuple[float, float, float, float]

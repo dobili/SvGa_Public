@@ -93,8 +93,8 @@ const S17: Sperre = {
   anlauf: 6,
   voraussetzung: { endeAkt3Gesehen: true },
   stamm: "testteamGitter",
-  // Seit dem 12.12.2026 ein offenes Weidetor statt des Viehgitters (Wunsch des Autors, S1).
-  erste: "Weidetor",
+  // Satzteil, der vor und nach dem Tausch Viehgitter → Weidetor (12.12.2026, S1) gleich bleibt.
+  erste: "hinauf zur Meisterschaft",
   // Seit dem Teilen der Zeilen (zwei Sätze je Zeile, 20.11.2026) steht die letzte Zeile bei der Wahl.
   angebot: "Zeig, dass er reicht",
   spaeter: "Das Gitter liegt morgen auch noch hier.",

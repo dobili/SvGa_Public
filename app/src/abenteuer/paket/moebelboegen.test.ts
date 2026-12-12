@@ -213,4 +213,16 @@ describe("Möbel in doppelter Auflösung (Fahrrad, Wunsch des Autors 4.12.2026)"
       hoehe: 16,
     });
   });
+
+  it("fein 2 und 2,5 (Wahl des Autors 12.12.2026, 45 Teile) gehen unverändert in die Daten", () => {
+    for (const fein of [2, 2.5]) {
+      expect(feinheit({ fein })).toBe(fein);
+      expect(mitFeinheit({ ...fahrrad, fein }, true)).toEqual({
+        quelle: fahrrad.quelle,
+        fein,
+        breite: 32,
+        hoehe: 16,
+      });
+    }
+  });
 });

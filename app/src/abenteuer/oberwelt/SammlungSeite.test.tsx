@@ -79,4 +79,23 @@ describe("Seite „Sammlung“", () => {
     expect(html).toContain("Vollständig: 2 von");
     expect(seite(beispielstand())).not.toContain("Vollständig!");
   });
+
+  it("Schachvarianten: gelernte mit Regel, Ort und Lehrer; sonst ein Hinweis (12.12.2026)", () => {
+    const ohne = seite(beispielstand());
+    expect(ohne).toContain(tSpiel("tagebuch.varianten.titel"));
+    expect(ohne).toContain(tSpiel("tagebuch.varianten.keine"));
+    const stand = beispielstand();
+    const mit = seite({
+      ...stand,
+      dialogvariablen: {
+        ...stand.dialogvariablen,
+        varianteAtomschachGelernt: true,
+        "variantenort.atomschach": "ort.wegSummitCrossroads.name",
+        "variantenlehrer.atomschach": "figur.bell.name",
+      },
+    });
+    expect(mit).toContain("abenteuer-variante-atomschach");
+    expect(mit).toContain(alsHtml(tSpiel("variante.atomschach.regel")));
+    expect(mit).toContain("Rangerin Bell");
+  });
 });

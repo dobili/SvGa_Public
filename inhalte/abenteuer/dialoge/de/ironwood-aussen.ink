@@ -353,7 +353,6 @@ Einer von der Frühschicht hat was aus Holz in seinem Spind in der Umkleide lieg
 === kauf ===
 // Kapitel 29 (Roman): kein Thema, nur Wind und fernes Werk; unter Graham Hales Rede der glatte
 // Konzernton. Big Joe kommt heraus: Stille, nur das Klirren der Pokale.
-~ kaufGesehen = true
 // Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
 // Zeitbrücke B1: Die neun Tage sind schon vergangen (Studientage, Joes Anruf); Mama hat {held}
@@ -377,6 +376,8 @@ Nichts. #sprecher:victor #stimmung:bitter
     Mama geht über den Platz und nimmt Big Joe den Karton ab. Zusammen heben sie ihn in den Lieferwagen. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
 }
 Es beginnt zu schneien. Die ersten Flocken des Jahres bleiben auf dem Schild liegen und auf dem Dach des schwarzen Wagens. #sprecher:erzaehler #musik:mama.schnee #teilchen:schnee
+// Erst am Ende (fruehabgang.py, 12.12.2026): Die Variable beendet das wenn einer wartenden Figur, die vorher hereinkommt.
+~ kaufGesehen = true
 -> END
 
 // ---------------------------------------------------------------- Zeitbrücke B1: Studientage

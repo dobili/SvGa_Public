@@ -14,7 +14,7 @@ from pipeline.abenteuer.spieltest_daten import Fund, lade_ink, lade_welt
 # (Riverton Programmheft und Plakat, Vitrine im Antiquariat: Akt 3/4, an S2 gemeldet).
 OBERGRENZE_TUEREN = 0
 OBERGRENZE_ANFASSBARES = 0
-OBERGRENZE_WECHSEL = 3
+OBERGRENZE_WECHSEL = 2
 OBERGRENZE_TIERE = 0
 OBERGRENZE_ANREDE = 0
 

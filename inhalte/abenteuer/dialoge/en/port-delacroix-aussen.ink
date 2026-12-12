@@ -181,7 +181,7 @@ On the Rue des Facteurs a board hangs on a living room wall like a picture. A bo
 }
 ~ brettHaus4Gesehen = true
 In the window of a house with a new door stands a marble board. The owner carries it out to you herself. #sprecher:erzaehler
-As you pass, someone hands you something hot in a napkin, dough with sugar, without asking who you are. #sprecher:erzaehler
+From a kitchen nearby comes the smell of sugared dough. #sprecher:erzaehler
 -> brett_gezaehlt
 
 === brett_gezaehlt ===
@@ -359,7 +359,7 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 ~ bayouOffen = musikhausOffen and (hatGummistiefel or nadelSummitCity > 0)
 {
 - not musikhausOffen:
-    An airboat lies under a tarp at the quay. A note says: “When the music house is open again.” #sprecher:erzaehler
+    An airboat lies under a tarp at the quay. A note says: “Bayou trips and Fog Chess in the morning mist, once the music house is open again.” Below it, a little painted propeller. #sprecher:erzaehler
 - not bayouOffen:
     The marsh path is under water. Without rubber boots you won't get any further. #sprecher:erzaehler
 - else:

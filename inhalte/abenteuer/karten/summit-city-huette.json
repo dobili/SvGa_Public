@@ -870,6 +870,11 @@
        "value": "sitzt am Clubtisch und spielt gegen Haraldsen"
       },
       {
+       "name": "rolle",
+       "type": "string",
+       "value": "unterwegs"
+      },
+      {
        "name": "wann",
        "type": "string",
        "value": "tag"

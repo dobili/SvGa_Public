@@ -12,7 +12,8 @@
  * ein geöffneter Ort lädt seine Bilder. Der Balken ist Schmuck (aria-hidden), die Zahl steht als Text
  * daneben. Farben fest hell wie das ganze Buch (tagebuch.css), also gleich in hellem und dunklem
  * Modus des Geräts.
- * Unten stehen die Erfolge über alle Spielstände (anbindung/Erfolgsuebersicht.tsx, 6.12.2026).
+ * Darunter die gelernten Schachvarianten mit Regel, Ort und Lehrer (regeln/variantenbuch.ts,
+ * 12.12.2026). Unten stehen die Erfolge über alle Spielstände (anbindung/Erfolgsuebersicht.tsx, 6.12.2026).
  * Rolle im Gesamtbild: Teil von oberwelt/Tagebuch.tsx.
  * Abhängigkeiten: regeln/sammlung.ts, regeln/sammlungfunde.ts, regeln/tageskalender.ts,
  * oberwelt/Fundbild.tsx, texte/texte.ts.
@@ -22,6 +23,7 @@ import type { Spieldaten } from "../daten/laden";
 import { sammelziele, type Sammelziel } from "../regeln/sammlung";
 import { fundgruppen, type Fundgruppe } from "../regeln/sammlungfunde";
 import { nachDemAbspann } from "../regeln/tageskalender";
+import { gelernteVarianten, type GelernteVariante } from "../regeln/variantenbuch";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { Fundbild } from "./Fundbild";
@@ -111,6 +113,38 @@ function Fundort({ gruppe }: { readonly gruppe: Fundgruppe }) {
   );
 }
 
+/** Wo und bei wem gelernt: „Gelernt bei Rangerin Bell, Geysirbecken.“; ohne Angabe nichts. */
+function lernort(v: GelernteVariante): string | null {
+  if (!v.ort) return null;
+  const ort = tSpiel(v.ort);
+  if (!v.lehrer) return tSpiel("tagebuch.varianten.in", { ort });
+  return tSpiel("tagebuch.varianten.beiIn", { lehrer: tSpiel(v.lehrer), ort });
+}
+
+/**
+ * Die gelernten Schachvarianten (regeln/variantenbuch.ts, Wunsch des Autors 12.12.2026): Name,
+ * Kurzregel, Ort und Lehrer; ohne gelernte Variante ein Satz, dass es sie unterwegs gibt.
+ */
+function Variantenliste({ variablen }: { readonly variablen: Abenteuerstand["dialogvariablen"] }) {
+  const liste = gelernteVarianten(variablen);
+  if (liste.length === 0) return <p className="hinweis">{tSpiel("tagebuch.varianten.keine")}</p>;
+  return (
+    <ul className="abenteuer-sammlung" data-testid="abenteuer-varianten">
+      {liste.map((v) => (
+        <li
+          key={v.kennung}
+          className="abenteuer-sammlung-ziel"
+          data-testid={`abenteuer-variante-${v.kennung}`}
+        >
+          <h4>{tSpiel(v.name)}</h4>
+          <p>{tSpiel(v.regel)}</p>
+          {lernort(v) && <p className="abenteuer-sammlung-namen">{lernort(v)}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * Die Seite. Beispiel: drei Funde in Maple Falls, eine Bronzenadel → „Fundstücke 3 von 118“,
  * „Clubnadeln 1 von 8“, darunter „Maple Falls 3 von 6“ zum Aufklappen.
@@ -142,6 +176,8 @@ export function SammlungSeite({
           <Zielzeile key={z.kennung} ziel={z} />
         ))}
       </ul>
+      <h3>{tSpiel("tagebuch.varianten.titel")}</h3>
+      <Variantenliste variablen={stand.dialogvariablen} />
       <h3>{tSpiel("tagebuch.sammlung.fundorte")}</h3>
       <p className="hinweis">{tSpiel("tagebuch.sammlung.fundorteHinweis")}</p>
       {fundgruppen(stand, daten).map((g) => (

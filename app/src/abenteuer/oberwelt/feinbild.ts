@@ -16,6 +16,32 @@ export function feinheit(angabe: { readonly fein?: number }): number {
   return typeof angabe.fein === "number" && angabe.fein > 0 ? angabe.fein : 1;
 }
 
+/**
+ * Ein Rechteck in Bildpunkten der feinen Textur (gemessener Umriss eines Rahmens) in Spielpixeln,
+ * dazu die Rahmengröße. Warum: Die App zeichnet feine Bilder mit 1/fein; ungeteilt lagen Sitzplatz
+ * und Tiefe des Helden fein-fach groß (Auftrag 12.12.2026, Gemini-Teile auf fein 2).
+ * Beispiel: Umriss (6, 2, 24 × 40) im Rahmen 32 × 48, fein 2 → (3, 1, 12 × 20), Rahmen 16 × 24.
+ */
+export function inSpielpixeln<
+  T extends {
+    readonly x: number;
+    readonly y: number;
+    readonly breite: number;
+    readonly hoehe: number;
+  },
+>(
+  umriss: T,
+  rahmen: { readonly breite: number; readonly hoehe: number },
+  fein: number,
+): { readonly umriss: T; readonly breite: number; readonly hoehe: number } {
+  const teile = { x: umriss.x / fein, y: umriss.y / fein, breite: umriss.breite / fein };
+  return {
+    umriss: { ...umriss, ...teile, hoehe: umriss.hoehe / fein },
+    breite: rahmen.breite / fein,
+    hoehe: rahmen.hoehe / fein,
+  };
+}
+
 /** Spielpixel in ganze Bildpunkte. Beispiel: 3 bei fein 1,5 → 5 (4,5 gerundet); bei fein 2 → 6. */
 export function bildpunkte(spielpixel: number, fein: number): number {
   return Math.round(spielpixel * fein);

@@ -182,7 +182,7 @@ In der Rue des Facteurs hängt ein Brett an der Wand eines Wohnzimmers wie ein B
 }
 ~ brettHaus4Gesehen = true
 Im Fenster eines Hauses mit neuer Tür steht ein Marmorbrett. Die Besitzerin trägt es dir selbst hinaus. #sprecher:erzaehler
-Jemand reicht dir im Vorbeigehen etwas Heißes in einer Serviette, Teig mit Zucker, ohne zu fragen, wer du bist. #sprecher:erzaehler
+Aus einer Küche in der Nachbarschaft duftet es nach Teig mit Zucker. #sprecher:erzaehler
 -> brett_gezaehlt
 
 === brett_gezaehlt ===
@@ -361,7 +361,7 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 ~ bayouOffen = musikhausOffen and (hatGummistiefel or nadelSummitCity > 0)
 {
 - not musikhausOffen:
-    Am Kai liegt ein Luftboot unter einer Plane. „Wenn das Musikhaus wieder offen ist“, steht auf einem Zettel. #sprecher:erzaehler
+    Am Kai liegt ein Luftboot unter einer Plane. Auf einem Zettel: „Bayoufahrten und Nebelschach im Morgennebel, wenn das Musikhaus wieder offen ist.“ Darunter ein gemalter Propeller. #sprecher:erzaehler
 - not bayouOffen:
     Der Marschpfad steht unter Wasser. Ohne Gummistiefel kommst du hier nicht weiter. #sprecher:erzaehler
 - else:

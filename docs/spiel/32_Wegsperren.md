@@ -123,7 +123,7 @@ CC0), wie bei allen Figuren ohne Porträtblatt.
    (`auftraege/wegsperren_staerke_18-11.md`). S15 und S16 öffnen im ersten Versuch in etwa der
    Hälfte bis drei Vierteln der Fälle; S17 mit „nur Sieg“ in gut vier von zehn (E = 800, 1200)
    bis sieben von zehn (E = 1600). Wenn es nervt, zuerst den Versatz senken, nicht den Notausgang.
-2. **„Wer rauf zur Meisterschaft will“** (Zoe am Viehgitter): Die Straße führt nach Summit City,
+2. **„Wer rauf zur Meisterschaft will“** (Zoe am Weidetor): Die Straße führt nach Summit City,
    die Meisterschaft ist erst in der Capital Arena. Der Satz steht so im Konzept und ist
    übernommen; Alternative „Wer hier rauf will“.
 3. **ZERO in Akt 2:** Auf dem Tablet steht schon im Zedernwald „ZERO lernt“ (wie im Konzept). Die
@@ -179,7 +179,7 @@ ersten Mal zu Fuß durch muss. Jede Karte hat schon eine Rätseltafel; sie ist d
 | --- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------- | ------------------------------- | ---------------------- |
 | S15 | `wegCedarRiverton.zedernwald`, `weiterBahndamm` (Felder 139,14 und 139,15)   | Ostrand, Birkenwald hinter den Zelten; Truppe bei Spalte 135 neben dem Weg | 3 Riverton (Slick +340)   | Benji, E + 260                  | Vorteil herausarbeiten |
 | S16 | `wegIronwoodSilicon.raststaette`, `weiterGlasbruecke` (Felder 0,18 und 0,19) | Westrand, Brückenkopf bei den drei Laternen am Ortsschild                  | 5 Silicon Bay (Lin +460)  | Imani, E + 380                  | Eröffnung fremd        |
-| S17 | `wegDesertSummit.diner`, `weiterBergstrasse` (Felder 0,15 bis 0,17)          | Westrand, Viehgitter im Asphalt hinter der Tankstelle                      | 8 Summit City (Ward +640) | Zoe, E + 560                    | Endspiel gewinnen      |
+| S17 | `wegDesertSummit.diner`, `weiterBergstrasse` (Felder 0,15 bis 0,17)          | Westrand, offenes Weidetor hinter der Tankstelle                      | 8 Summit City (Ward +640) | Zoe, E + 560                    | Endspiel gewinnen      |
 
 **Stärke.** Clubchef n hat E + 160 + 60 · n (R4). Die Sperre liegt 80 darunter und damit knapp
 unter dem zuletzt geschlagenen Chef (Okafor +280, Big Joe +400, Mira +580). Mit dem Startvorteil

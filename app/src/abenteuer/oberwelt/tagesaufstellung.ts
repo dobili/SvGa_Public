@@ -11,6 +11,7 @@ import type { Ortdaten, Spieldaten } from "../daten/laden";
 import { liesPaketJson } from "../paket/paketlader";
 import { stundeJetzt } from "../regeln/spieluhr";
 import {
+  festAuf,
   festgehaltene,
   fortgeschickte,
   nachTagesablauf,
@@ -61,11 +62,16 @@ export function nachUhr<T extends object>(
     ),
   );
   const fest = festgehaltene(ort.figuren, zuordnung, ziele, variablen, ablaeufe);
+  // Ortsgebunden festgehalten (fest_auf): hier fest, anderswo nicht da (12.12.2026, Musikhaus-Saal).
+  const gebunden = festAuf(ablaeufe, kennung, variablen);
+  for (const p of gebunden.hier) fest.add(p);
+  for (const p of gebunden.anderswo) fest.delete(p);
   return nachTagesablauf(karte, {
     karte: kennung,
     stunde,
     zuordnung,
     fest,
+    anderswo: gebunden.anderswo,
     fort: fortgeschickte(ort.figuren, zuordnung, variablen),
     ablaeufe,
     innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,

@@ -64,8 +64,7 @@ GEPRUEFT: dict[str, str] = {
     ),
     "capital-arena-halle:halbfinale_danach:Du gehst um den Tisch": "Bewegung im Gespräch.",
     "cedar-creek-bibliothek:zwillinge:Die Zwillinge sitzen draußen auf der Treppe": "Hinweis, wo sie sind.",
-    "crossroads-aussen:slick:Auf den Stufen vor dem Speisewagen sitzt jemand": "Er sitzt dort.",
-    "crossroads-aussen:slick:Er sieht dich und springt von den Stufen": "Bewegung im Gespräch.",
+    "crossroads-aussen:slick:Auf den Stufen vor dem Speisewagen sitzt jemand": "Er sitzt dort (sitzboden).",
     "erinnerung-siedlung:letzter_brief:Stiefel auf der Treppe": "Gideon geht in der Erinnerung.",
     "maple-falls-aussen:lily_lektion:Du setzt den Springer auf ihr Brett": "Bewegung im Gespräch.",
     "maple-falls-wohnzimmer:post_brief_theo:„Acht Kinder, ein Heizlüfter": (

@@ -169,6 +169,8 @@ export interface Moebelbild {
   readonly sichtbar: () => Umriss | null;
   /** Unterste Zeile der Sitzfläche im Rahmen (sitzunterkante), oder null; für den seitlichen Blick. */
   readonly unterkante?: () => number | null;
+  /** Bildpunkte je Spielpixel (feinbild.ts); die Lücken im Katalog gelten fürs einfache Bild. */
+  readonly fein?: number;
 }
 
 const bilderJeSzene = new WeakMap<Phaser.Scene, Map<string, Moebelbild>>();
@@ -268,7 +270,11 @@ export function legeAusschnitt(
   tiefe: number,
 ): Phaser.GameObjects.Image | null {
   if (!ausschnitt || ausschnitt.breite <= 0 || ausschnitt.hoehe <= 0) return null;
-  const [erstes, ...weitere] = ohneLuecken(ausschnitt, eintrag.angabe?.luecken);
+  const fein = eintrag.fein ?? 1;
+  const luecken = eintrag.angabe?.luecken?.map(
+    (l) => l.map((z) => Math.round(z * fein)) as unknown as Luecke,
+  );
+  const [erstes, ...weitere] = ohneLuecken(ausschnitt, luecken);
   if (!erstes) return null;
   const haupt = doppel(eintrag.bild, erstes, tiefe);
   // Die Stücke neben einer Lücke gehen mit dem ersten (zerstoere, Aufstehen, Kartenwechsel).

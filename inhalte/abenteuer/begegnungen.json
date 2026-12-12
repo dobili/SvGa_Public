@@ -1689,6 +1689,21 @@
       "danach": "crossroads-raststaette.tisch_nach_partie"
     },
     {
+      "kennung": "siliconBay.atomschach",
+      "danach": "silicon-bay-akademie.theo_atomschach_danach",
+      "gegner": "siliconBay.theo",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "atomschach"
+    },
+    {
       "kennung": "wegSummitCrossroads.atomschach",
       "danach": "weg-summit-crossroads.bell_atomschach_danach",
       "gegner": "wegSummitCrossroads.bell",
@@ -1747,6 +1762,21 @@
       "zaehltFuerApp": false,
       "variante": "koenigDerHuegel",
       "danach": "crossroads-raststaette.tisch_nach_partie"
+    },
+    {
+      "kennung": "desertSprings.koenigsrennen",
+      "danach": "desert-springs-garage.dot_koenigsrennen_danach",
+      "gegner": "desertSprings.dot",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "koenigsrennen"
     },
     {
       "kennung": "wegDesertSummit.koenigsrennen",

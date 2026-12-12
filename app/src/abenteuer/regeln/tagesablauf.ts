@@ -42,6 +42,12 @@ export interface Tagesablauf {
    * bei der Ankunft in Cedar Creek auf der Bibliothekstreppe („nicht ankunftCedarCreekGesehen“).
    */
   readonly fest_wenn?: string;
+  /**
+   * Festhalten an einem bestimmten Ort (Hauptchat 12.12.2026, Musikhaus-Saal): Solange `wenn` gilt,
+   * steht die Person nur auf `karte` an ihrem Szenenplatz und auf keiner anderen Karte. Ohne Karte
+   * (fest_wenn) galt jede Szene, die sie aufstellt; dann stand Odile im Saal und in der Turnhalle.
+   */
+  readonly fest_auf?: readonly { readonly wenn: string; readonly karte: string }[];
 }
 
 /** Die Datei tagesablaeufe.json. */
@@ -122,6 +128,26 @@ export function festgehaltene(
     if (ziele.has(name) || (f.wenn !== undefined && erfuellt(f.wenn, variablen))) fest.add(person);
   }
   return fest;
+}
+
+/**
+ * Ortsgebundenes Festhalten (`fest_auf`): wer auf dieser Karte festgehalten wird und wer, weil er
+ * gerade anderswo festgehalten wird, hier fehlt. Das erste Glied mit erfülltem `wenn` gilt.
+ * Beispiel: Odile mit { wenn: "saalFertig", karte: "portDelacroix.musikhaus" }, saalFertig → auf
+ * der Karte musikhaus in `hier`, auf portDelacroix.turnhalle in `anderswo`.
+ */
+export function festAuf(
+  ablaeufe: Tagesablaeufe,
+  karte: string,
+  variablen: Readonly<Record<string, unknown>>,
+): { readonly hier: Set<string>; readonly anderswo: Set<string> } {
+  const hier = new Set<string>();
+  const anderswo = new Set<string>();
+  for (const [person, ablauf] of Object.entries(ablaeufe.figuren)) {
+    const glied = ablauf.fest_auf?.find((g) => erfuellt(g.wenn, variablen));
+    if (glied) (glied.karte === karte ? hier : anderswo).add(person);
+  }
+  return { hier, anderswo };
 }
 
 /**
@@ -208,6 +234,8 @@ export interface Aufstellung {
   readonly fest: ReadonlySet<string>;
   /** Von der Geschichte fortgeschickt (fortgeschickte): Die Uhr stellt sie nicht hin. */
   readonly fort?: ReadonlySet<string>;
+  /** Anderswo festgehalten (festAuf): weder Szene noch Uhr stellt sie hier hin. */
+  readonly anderswo?: ReadonlySet<string>;
   readonly ablaeufe: Tagesablaeufe;
   /** Innenraum? Dann gilt der ganze Raum als Platz des Dialogs (regeln/ortstreue.ts, amPlatz). */
   readonly innen?: boolean;
@@ -238,12 +266,15 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
       !!a.ablaeufe.figuren[person]?.bloecke
     );
   };
+  // Anderswo festgehalten (festAuf): Ihr Objekt verschwindet hier, auch außerhalb des Heimatorts.
+  const anderswo = (o: Kartenobjekt): boolean =>
+    o.type === "figur" && a.anderswo?.has(a.zuordnung.get(String(o.name)) ?? "") === true;
   // Steht der Block auf dem Feld der Szene, gilt dort das Objekt der Szene mit Zustand,
   // Standbild und Versatz aus dem Editor (Karteneditor 1.9); sonst stellt der Ablauf die Figur hin.
   const szenenobjekte = ebenen.flatMap((e) => e.objects ?? []).filter(beweglich);
   const neu: Kartenobjekt[] = [];
   for (const [person, ablauf] of Object.entries(a.ablaeufe.figuren)) {
-    if (a.fest.has(person) || a.fort?.has(person)) continue;
+    if (a.fest.has(person) || a.fort?.has(person) || a.anderswo?.has(person)) continue;
     const block = blockZur(ablauf, a.stunde);
     if (block?.karte !== a.karte || !block.feld) continue;
     const ersatz = figurobjekt(person, block);
@@ -261,7 +292,7 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
   let eingefuegt = false;
   const gefiltert = ebenen.map((e) => {
     if (!e.objects) return e;
-    const objekte = e.objects.filter((o) => !beweglich(o));
+    const objekte = e.objects.filter((o) => !beweglich(o) && !anderswo(o));
     if (e.name !== "ausloeser" || eingefuegt) return { ...e, objects: objekte };
     eingefuegt = true;
     return { ...e, objects: [...objekte, ...neu] };

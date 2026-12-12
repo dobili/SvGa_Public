@@ -12,7 +12,7 @@ from pipeline.abenteuer.lageangabe_geprueft import GEMELDET, GEPRUEFT
 # 25.11.2026 abends: 13 Sitzplätze behoben (mittel-3, Figuren auf Stuhl, Hocker, Sessel gesetzt).
 # 26.11.2026: fünf Bildwünsche erfüllt (Standbilder mit Gegenstand aus PixelLab, Szene „standbild“).
 # 28.11.2026: Der Wanderer vor der Arena steht laut Text am Rand des Platzes (keine Stufen nah).
-OBERGRENZE_GEMELDET = 4
+OBERGRENZE_GEMELDET = 0
 
 
 def test_jeder_kandidat_ist_angesehen():

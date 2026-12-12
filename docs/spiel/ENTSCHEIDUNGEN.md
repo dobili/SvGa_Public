@@ -2945,11 +2945,41 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
 - **Konto:** Der Hilfszustand, aus dem Günter entstand, ist aus Hartmanns Gruppe gelöscht
   (freigegeben). Die alten Gruppen heißen „alt – …“ und bleiben als Rückweg.
 
+## Gemini bis 1,5-fach; 45 Ausnahmen nach Mappe 3 (31 × 2, 14 × 2,5), Farbe angeglichen (Wahl des Autors 12.12.2026)
+
+- **Regel:** Gemini-Bilder bleiben bis 1,5-fach (siehe unten). Ausnahmen mit 2- oder 2,5-facher
+  Pixeldichte nur nach der Wahl des Autors je Asset: Er folgt der Empfehlung, die Claude in Mappe 3
+  vorbelegt hatte (heute 209, 2× 31, 2,5× 14; privat arbeit/fein2/wahl_mappe3.json). Format wie
+  bisher: `quelle` 1×, `quelle_fein` im Faktor (Maß ceil(Spielmaß × Faktor)), `fein: 2` bzw.
+  `fein: 2.5`; Kollision, Sortierlinie und Platten bleiben Spielpixel. Die App zeichnet 2,5 (S4).
+  (Am selben Nachmittag hatte der Autor zuerst „bei allen Faktor 2“ gewählt und das ersetzt.)
+- **Farbe:** Jede Fassung wird an das 1×-Spielbild angeglichen (privat werkzeuge/fein2.py mit
+  fein15_farben.py), messbar: mittlere HSV-Sättigung und -Helligkeit höchstens 0,03 daneben.
+- **Umriss:** wie das Spielbild (Deckung) oder, bei dünnen Formen (kahle Zweige, Stative, Pfosten),
+  die Hülle: beide Umrisse um einen Spielpixel geweitet decken einander zu 0,9, Fußspalten zu 0,7,
+  Unterkante gleich (test_abenteuer_fein15).
+- **2-fach (30):** faehre_klampe, faehre_rettungsinsel_m, faehre_rettungsinsel_r_m,
+  faehre_steuerstand_m, fanshop_tresen, infostele, kartenstaender_wander, latschenkiefer,
+  muenzfernrohr, natur_bergkiefer, natur_birke_ohne, natur_fichte_b, natur_kahl_camp1,
+  natur_kahl_camp37, natur_kiefer, natur_moosstein, natur_rotzeder, notenpult_verbeult, ovales_foto,
+  postfaecher, postkartenwand, raetseltafel_blech, scheinwerfer, teekanne, turnierplakat_nova,
+  tv_kamera, wandbildschirm, weihnachtsbaum_gross; dazu natur_kahl_city1 und natur_kahl_city11, gewählt
+  2,5×, bei 2,5× knapp am Umriss gescheitert, bei 2× bestanden (Empfehlung, Widerspruch genügt).
+- **2,5-fach (10):** lattentor_zu, natur_jungtanne, natur_kahl_camp145, natur_kahl_city12,
+  natur_kahl_city14, natur_kahl_city2, natur_kahl_city9, natur_wildblumen_gelb, natur_wuestenstrauch,
+  partieformular_rahmen.
+- **Bleiben heute (5 der 45):** heizluefter_keller (glühende Spirale geht verloren), natur_farn
+  (Unterkante versetzt), natur_kahl_camp170 (2×-Fassung zeigt einen kahlen Baum statt dunklem Laub),
+  natur_tanne_schnee und serverschrank (auch angeglichen blasser).
+- **Wache:** test_abenteuer_fein15 zählt die Einträge mit fein 2 (40, davon 8 ältere wie Reling und
+  Ringe) und fein 2,5 (11); eine neue Ausnahme braucht die Wahl des Autors.
+
 ## Gemini-Bilder bis 1,5-fach Pixeldichte, Züge 2-fach (Entscheidung des Autors 12.12.2026)
 
-- **Regel:** Gemini-Bilder bekommen höchstens die 1,5-fache Pixeldichte (fein 1.5). Bewegte Züge
-  sind die Ausnahme mit 2-facher Dichte, weil man ihnen beim Fahren lange zusieht und ihre Kanten
-  bei 1-facher Dichte treppig wirkten (Vorschau 1-, 1,5-, 2- und 2,5-fach am Bahnsteig).
+- **Regel:** Gemini-Bilder bekommen höchstens die 1,5-fache Pixeldichte (fein 1.5), Ausnahmen nur
+  nach Mappe 3 (siehe oben). Bewegte Züge sind die Ausnahme mit 2-facher Dichte, weil man ihnen beim
+  Fahren lange zusieht und ihre Kanten bei 1-facher Dichte treppig wirkten (Vorschau 1-, 1,5-, 2-
+  und 2,5-fach am Bahnsteig).
 - **Zug dazu 10 % kleiner:** Spielmaß Lok 137, Personenwagen 140, Güterwagen 112; längs 34 breit
   (nie unter 32, der Gleisbreite). Im Bogen stehen alle Maße 2-fach (274/280/224, längs 68,
   Zelle 288). Die JSON sagt `"dichte": 2` und gibt `unten`, `laenge`, `breite`, `spur` (40),

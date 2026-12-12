@@ -178,7 +178,6 @@ A board with three diagrams hangs at the pier: “In the endgame the king is a p
     The stand in the keeper's house is empty. #sprecher:erzaehler
     -> END
 }
-~ linseGefunden = true
 In the keeper's house an old lens of thick glass stands on a stand, as big as a plate. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
@@ -192,6 +191,7 @@ You're on your way home, sooner or later. Take it along, then it lights one more
     My board is out by the tower. Come by before you move on. #sprecher:abe #stimmung:laechelt
 }
 ~ gibFund("leuchtturmlinse")
+~ linseGefunden = true
 -> END
 
 === zurueck_ghost ===

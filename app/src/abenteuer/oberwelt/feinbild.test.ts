@@ -4,7 +4,8 @@
  * aneinanderstoßende Teilbereiche bleiben lückenlos.
  */
 import { describe, expect, it } from "vitest";
-import { bildpunkte, dachfein, feinheit, zugeschnitten } from "./feinbild";
+import { bildpunkte, dachfein, feinheit, inSpielpixeln, zugeschnitten } from "./feinbild";
+import { umrissInWelt } from "./sitzplatz";
 import { inBildpixeln } from "./teilbereiche";
 
 describe("feine Bilder mit fein 1,5", () => {
@@ -39,5 +40,56 @@ describe("feine Bilder mit fein 1,5", () => {
     expect(links.x + links.breite).toBe(rechts.x);
     expect(rechts.x + rechts.breite).toBe(48);
     expect(links.hoehe).toBe(24);
+  });
+
+  it("Umriss der feinen Textur in Spielpixeln: Sitzplatz und Tiefe liegen in Bildgröße (12.12.2026)", () => {
+    const gemessen = inSpielpixeln(
+      { x: 6, y: 2, breite: 24, hoehe: 40 },
+      { breite: 32, hoehe: 48 },
+      2,
+    );
+    expect(gemessen).toEqual({
+      umriss: { x: 3, y: 1, breite: 12, hoehe: 20 },
+      breite: 16,
+      hoehe: 24,
+    });
+    // Auf der Karte: Ecke (100, 50) plus Umriss in Spielpixeln, nicht in Bildpunkten.
+    expect(
+      umrissInWelt(gemessen.umriss, gemessen.breite, gemessen.hoehe, { x: 100, y: 50 }),
+    ).toEqual({
+      x: 103,
+      y: 51,
+      breite: 12,
+      hoehe: 20,
+    });
+    // Mit Form (Maßstab 1, ohne Drehung) bleibt das Rechteck gleich.
+    const lage = { mitteX: 108, mitteY: 62, massstab: 1, spiegeln: false, drehung: 0 };
+    expect(
+      umrissInWelt(gemessen.umriss, gemessen.breite, gemessen.hoehe, { x: 100, y: 50 }, lage),
+    ).toEqual({
+      x: 103,
+      y: 51,
+      breite: 12,
+      hoehe: 20,
+    });
+    expect(
+      inSpielpixeln({ x: 4, y: 4, breite: 8, hoehe: 8 }, { breite: 16, hoehe: 16 }, 1).umriss.x,
+    ).toBe(4);
+  });
+
+  it("fein 2,5: ganze Bildpunkte, lückenlose Teilbereiche, Umriss zurück in Spielpixel", () => {
+    expect([1, 2, 3, 4].map((p) => bildpunkte(p, 2.5))).toEqual([3, 5, 8, 10]);
+    // Aneinanderstoßende Teilbereiche (0–3 und 3–7 Spielpixel) teilen sich die Kante bei 8 Bildpunkten.
+    const links = inBildpixeln({ x: 0, y: 0, breite: 3, hoehe: 4 }, 2.5);
+    const rechts = inBildpixeln({ x: 3, y: 0, breite: 4, hoehe: 4 }, 2.5);
+    expect(links.x + links.breite).toBe(rechts.x);
+    expect(zugeschnitten({ x: 0, y: 0, breite: 80, hoehe: 40 }, [2, 0, 2, 0], 2.5)).toEqual({
+      x: 5,
+      y: 0,
+      breite: 70,
+      hoehe: 40,
+    });
+    const u = inSpielpixeln({ x: 5, y: 10, breite: 30, hoehe: 50 }, { breite: 40, hoehe: 60 }, 2.5);
+    expect(u).toEqual({ umriss: { x: 2, y: 4, breite: 12, hoehe: 20 }, breite: 16, hoehe: 24 });
   });
 });

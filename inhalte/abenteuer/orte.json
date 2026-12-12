@@ -4700,10 +4700,12 @@
           "innen": true,
           "musik": "musik/port-delacroix.innen.m4a",
           "zustaende": {
-            "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json"
+            "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json",
+            "musikhausOffen": "karten/port-delacroix-musikhaus-offen.json"
           },
           "fassung_beim_betreten": [
-            "simultanGedankt und nadelDesertSprings > 0"
+            "simultanGedankt und nadelDesertSprings > 0",
+            "musikhausOffen"
           ]
         },
         {
@@ -5085,6 +5087,12 @@
           "karte": "portDelacroix.werkstatt",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier8",
+          "karte": "portDelacroix.musikhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
         }
       ],
       "club": {
@@ -5151,6 +5159,18 @@
           "name": "figur.botAmaya.name",
           "sprite": "figuren/bot-amaya.png",
           "dialog": "herausforderer-7.bot_amaya"
+        },
+        {
+          "kennung": "wegDelacroixDesert.wren",
+          "name": "figur.wren.name",
+          "sprite": "figuren/wren.png",
+          "dialog": "weg-delacroix-desert.ereignis_seilschaft"
+        },
+        {
+          "kennung": "wegDelacroixDesert.ferris",
+          "name": "figur.ferris.name",
+          "sprite": "figuren/ferris.png",
+          "dialog": "weg-delacroix-desert.ereignis_seilschaft"
         }
       ],
       "ausloeser": [

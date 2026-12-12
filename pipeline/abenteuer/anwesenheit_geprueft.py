@@ -117,9 +117,8 @@ GEPRUEFT: dict[str, str] = {
 
 # Abhilfe braucht ein Bild oder eine Karte, die es noch nicht gibt (28.11.2026).
 KLETTERINNEN = (
-    "Wren Okoro und Tess Ferris hängen in der Wand am Felsbogen, es gibt sie nur in Ink (kein Bild). "
-    "Vorschlag: zwei Figuren mit Kletterbild (Wren am Fuß der Wand, Tess oben auf dem Bogen) mit "
-    "wenn versoehnungGesehen und nicht seilschaftFertig; braucht PixelLab-Bilder"
+    "„Wren“ ist hier Wren Okoro (Figur wren am Fuß der Wand, seit 12.12.2026 mit Bild von S3), nicht "
+    "Tobias Wren; die Prüfung ordnet den Nachnamen Tobias zu"
 )
 GARAGE = (
     "Big Joes Garage (neuer Clubort nach dem Verkauf) hat keine Karte; Feier und Revanche nach dem "
@@ -128,11 +127,6 @@ GARAGE = (
 )
 
 GEMELDET: dict[str, str] = {
-    "sprecher:wren:weg-delacroix-desert.seilschaft_start@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:wren:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:ferris:weg-delacroix-desert.seilschaft_start@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:ferris:weg-delacroix-desert.seilschaft_runde@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:ferris:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     # „Wren“ ist hier Wren Okoro, nicht Tobias Wren (Nachname in den Spieltexten).
     "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,

@@ -5843,8 +5843,8 @@
     },
     "ca27FanshopTresen": {
       "quelle": "spiel/eigene/fanshop_tresen.png",
-      "quelle_fein": "spiel/eigene/f15/fanshop_tresen.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/fanshop_tresen.png",
+      "fein": 2,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -5991,6 +5991,8 @@
     },
     "ca12Scheinwerfer": {
       "quelle": "spiel/eigene/scheinwerfer.png",
+      "quelle_fein": "spiel/eigene/f2/scheinwerfer.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -6015,6 +6017,8 @@
     },
     "ca12Wandbildschirm": {
       "quelle": "spiel/eigene/wandbildschirm.png",
+      "quelle_fein": "spiel/eigene/f2/wandbildschirm.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

@@ -19,7 +19,12 @@ PRUEFUNGEN: dict[str, tuple[re.Pattern, re.Pattern | None]] = {
         None,
     ),
     "tuer": (
-        re.compile(r"\b(?:lehnt|steht|wartet|sitzt) (?:in|an|vor) der Tür\b|\bim Türrahmen\b"),
+        # Mehrzahl und „unter der Tür“ seit dem Befund des Autors 12.12.2026 (Musikhaus-Saal: „Miss Odile,
+        # Remy, Lou und Henri warten unter der Tür“, alle vier standen im Saal).
+        re.compile(
+            r"\b(?:lehnt|lehnen|steht|stehen|wartet|warten|sitzt|sitzen) (?:in|an|vor|unter) der Tür\b"
+            r"|\bim Türrahmen\b|\bunter der Tür\b"
+        ),
         re.compile(r"t(?:ue|ü)r|Door|Ausgang", re.I),
     ),
     "tresen": (

@@ -240,7 +240,6 @@ On the second morning you're back at the station. The morning train will be here
 
 === bahnhof_ende ===
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
-~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
 The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
@@ -255,6 +254,7 @@ She plays endgames as if she had all the time in the world. Cold as a mountain. 
 But first we go home. The coach leaves from the end of Main Street, where the highway begins. I called the motel from the train about a room. Dot said she'll lend us her car in summer, and we'll drive the highway up to Summit City. Halfway there we should stop at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
 An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
 Black to move. #sprecher:erzaehler #pause:3
+~ endeAkt3Gesehen = true
 -> END
 
 === bahnhof_fahrten ===

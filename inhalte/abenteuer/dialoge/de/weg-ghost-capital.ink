@@ -178,7 +178,6 @@ Am Steg hängt eine Tafel mit drei Diagrammen: „Im Endspiel ist der König ein
     Der Ständer im Wärterhaus ist leer. #sprecher:erzaehler
     -> END
 }
-~ linseGefunden = true
 Im Wärterhaus steht eine alte Linse aus dickem Glas auf einem Ständer, so groß wie ein Teller. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
@@ -192,6 +191,8 @@ Du bist unterwegs nach Hause, irgendwann. Nimm sie mit, dann leuchtet sie noch e
     Draußen am Turm steht mein Brett. Komm vorbei, bevor du weiterziehst. #sprecher:abe #stimmung:laechelt
 }
 ~ gibFund("leuchtturmlinse")
+// Erst am Ende (fruehabgang.py, 12.12.2026): Die Variable beendet Abes wenn, er kommt vorher herein.
+~ linseGefunden = true
 -> END
 
 === zurueck_ghost ===

@@ -39,9 +39,11 @@ def test_bereichsbefunde():
     assert any("tuer" in b and "Übergänge" in b for b in befunde)
 
 
-def test_bahnsteig_desert_springs_ganz_als_ausloeser():
+def test_bahnsteig_desert_springs_vor_dem_fahrplan():
+    """Seit dem Befund des Autors 12.12.2026 (Stelle auf dem Bahnsteig nicht zu finden) trägt nicht
+    mehr der ganze Bahnsteig den Auslöser, sondern die drei Felder vor der Fahrplantafel (29, 6)."""
     for datei in ("desert-springs-aussen.json", "desert-springs-aussen-meisterschaft.json"):
         karte = json.loads((INHALTE / "karten" / datei).read_text(encoding="utf-8"))
         objekte = next(e["objects"] for e in karte["layers"] if e["name"] == "ausloeser")
         felder = {(o["x"] // 16, o["y"] // 16) for o in objekte if o["name"] == "bahnhof"}
-        assert felder == {(x, y) for y in range(6, 9) for x in range(19, 37)}, datei
+        assert felder == {(x, 8) for x in range(29, 32)}, datei

@@ -1110,6 +1110,10 @@
       "moebel": "ccSchachbrettKlein",
       "auf": "marieKiste",
       "versatz": [-1, 0]
+    },
+    {
+      "moebel": "cc4Fahrplan",
+      "feld": [29, 26]
     }
   ],
   "ausloeser": [
@@ -1126,7 +1130,8 @@
     },
     {
       "name": "busZurueck",
-      "feld": [33, 27]
+      "feld": [31, 28],
+      "bereich": [30, 28, 31, 29]
     },
     {
       "name": "drechslereiTuer",

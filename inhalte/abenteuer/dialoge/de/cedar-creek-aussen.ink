@@ -525,7 +525,7 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
 - nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
 - endeAkt1Gesehen:
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
-Der Bus nach Maple Falls. Der Motor tuckert im Leerlauf. #sprecher:erzaehler #klang:bus
+Auf dem Fahrplan steht Maple Falls. Der Bus wartet, der Motor tuckert im Leerlauf. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
     // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
     Um sieben fährt der Bus das Team zurück. Vorher muss Mr. Kettering ohnehin nach Maple Falls zum Tanken; wer will, fährt mit. #sprecher:erzaehler

@@ -278,7 +278,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 // 13.11.2026). Der Bus nach Cedar Creek ist erst nach der ersten Ankunft dort frei.
 {
 - not aufbruchGesehen:
-    This is where the bus to Cedar Creek stops. Today it leaves without you. #sprecher:erzaehler
+    The timetable lists the bus to Cedar Creek. Today it leaves without you. #sprecher:erzaehler
     -> END
 - not ankunftCedarCreekGesehen:
     A note on the timetable: “Mr. Kettering only drives to Cedar Creek on Saturdays.” #sprecher:erzaehler

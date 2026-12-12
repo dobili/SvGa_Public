@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 250,
+ "nextobjectid": 251,
  "layers": [
   {
    "id": 1,
@@ -19641,6 +19641,29 @@
        "value": false
       }
      ]
+    },
+    {
+     "id": 248,
+     "name": "cc4Fahrplan",
+     "type": "moebel",
+     "x": 48,
+     "y": 320,
+     "width": 38,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 344
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
     }
    ]
   },
@@ -19655,7 +19678,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 248,
+     "id": 249,
      "name": "zumHafen",
      "type": "verkehr",
      "x": -64,
@@ -19693,7 +19716,7 @@
      ]
     },
     {
-     "id": 249,
+     "id": 250,
      "name": "wuestenzugFahrt",
      "type": "verkehr",
      "x": 16,

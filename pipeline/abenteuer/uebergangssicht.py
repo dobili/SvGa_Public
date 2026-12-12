@@ -60,16 +60,35 @@ NATURBOEDEN = frozenset(
 WEGARTEN = frozenset({"steg", "bruecke", "gleis", "boden_teil", "markierung", "boden", "treppe"})
 # Sichtbare Ziele eines Übergangs im Inneren der Karte.
 ZIELARTEN = frozenset(
-    {"tuer", "treppe", "gebaeude", "haus", "gebaeude_teil", "fahrzeug", "boot", "steg", "bruecke"}
+    {"tuer", "treppe", "gebaeude", "haus", "gebaeude_teil", "fahrzeug", "boot", "steg", "bruecke", "stollen"}
 )
 ZIELNAME = re.compile(
-    r"tuer|tür|tor[A-Z]|tor$|treppe|leiter|gangway|luke|tunnel|eingang|portal|gatter|matte|haltestelle|bahnsteig|stationsschild",
+    r"tuer|tür|tor[A-Z]|tor$|treppe|leiter|gangway|luke|tunnel|eingang|portal|gatter|matte|haltestelle|"
+    r"bahnsteig|stationsschild|fahrplan|wartehaus|stollen",
     re.I,
 )
 SCHIFFSZIEL = frozenset({"boot", "steg", "bruecke", "fahrzeug"})
+# Ziele, die nur ein Verkehrsmittel zeigen, keinen Durchgang (Wunsch des Autors 12.12.2026, Foto
+# Bahnsteig Desert Springs): Dort braucht es Fahrplan, Fahrkartenautomat oder Seemann zum Ansprechen.
+VERKEHRSARTEN = frozenset({"fahrzeug", "boot", "steg", "bruecke"})
+VERKEHRSNAME = re.compile(r"bahnsteig|stationsschild", re.I)
+# Was an einer Haltestelle, einem Bahnsteig oder Kai erkennbar sagt „hier fährt etwas ab“.
+REISEZEICHEN = re.compile(r"fahrplan|haltestell|wartehaus|gangway|fahrkart|abfahrt|anleger", re.I)
 
 # „szene:auslöser“ → Grund.
-GEPRUEFT: dict[str, str] = {}
+_SCHLEUSENSTEG = "Fußsteg über die Schleuse: man geht den sichtbaren Steg entlang, kein Verkehrsmittel"
+GEPRUEFT: dict[str, str] = {
+    "lockport-aussen:steg": _SCHLEUSENSTEG,
+    "lockport-aussen:stegSued": _SCHLEUSENSTEG,
+    "pelikaninsel-dorf:faehre": (
+        "Holzplanke von der Fähre auf den Steg dient als Gangway (das Gangway-Bild passt im Stil nicht zur "
+        "Insel, Kartenbau); die Fähre liegt sichtbar am Steg (12.12.2026)"
+    ),
+    "silicon-bay-hafen:inselfaehre": (
+        "Boot am Stegende, Fahrplantafel am Stegkopf (44,28) und Fährmann Pike am Steg; der Dialog nennt "
+        "Fahrplan und Fährmann (12.12.2026)"
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -180,6 +199,13 @@ def ziele_bei(feld: Feld, bilder: list) -> list[tuple[str, dict]]:
     ]
 
 
+def ist_verkehrsziel(name: str, angabe: dict) -> bool:
+    """Ob das Ziel nur ein Verkehrsmittel zeigt (Bus, Zug, Boot, Steg, Haltestelle, Bahnsteig)."""
+    if re.search(r"gangway|tuer|tür|treppe|tunnel|portal", name, re.I) or REISEZEICHEN.search(name):
+        return False
+    return angabe.get("art") in VERKEHRSARTEN or bool(VERKEHRSNAME.search(name))
+
+
 def ist_schiff(szene: dict | None) -> bool:
     """Ob die Szene auf einem Schiff spielt (Deck mit Bordwand, ``ufer: rumpf``)."""
     return bool(szene) and szene.get("ufer") == "rumpf"
@@ -203,17 +229,21 @@ def pruefe_feld(
     ziele = ziele_bei(feld, bilder)
     if ist_schiff(ziel) and not any(a.get("art") in SCHIFFSZIEL or "gangway" in n.lower() for n, a in ziele):
         return "falsches_ziel", "führt aufs Schiff, am Auslöser steht keine Gangway, kein Steg, kein Boot"
+    durchgaenge = [(n, a) for n, a in ziele if not ist_verkehrsziel(n, a)]
     am_rand = min(x, y, breite - 1 - x, hoehe - 1 - y) <= RANDABSTAND
     if am_rand:
-        if innen_tuer(szene, zeilen, feld) or ziele:
+        if innen_tuer(szene, zeilen, feld) or durchgaenge:
             return None
         dx, dy = einwaerts(feld, breite, hoehe)
         weg = [(x + dx * i, y + dy * i) for i in range(WEGLAENGE + 1)]
         if all(ist_weg(szene, zeilen, f, bilder) for f in weg) or in_schlucht(zeilen, feld, (dx, dy)):
             return None
         return "rand", "kein Weg zum Rand (Boden am Auslöser und davor ist Naturboden)"
-    if ziele:
+    if durchgaenge:
         return None
+    if ziele:
+        namen = ", ".join(sorted({n for n, _ in ziele}))
+        return "verkehrsmittel", f"nur Verkehrsmittel daneben ({namen}): Fahrplan oder Seemann ansprechen"
     return "ohne_ziel", "kein sichtbares Ziel (Tür, Tor, Treppe, Gangway …) auf dem Feld oder daneben"
 
 

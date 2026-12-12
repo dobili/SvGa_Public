@@ -1411,7 +1411,7 @@
       "begehbar": true,
       "begehbar_grund": "hängt in der Wand",
       "ebene": "boden",
-      "hinweis": "schmale Holztür in der rechten Wand, fast von der Kante gesehen (Diner: Gastraum und Nebenzimmer nebeneinander, Präzisierung des Autors 12.12.2026; werkzeuge/seitentuer_1212.py)"
+      "hinweis": "schmale Holztür in der rechten Wand, von der Kante gesehen wie die LimeZu-Seitentüren (Diner: Gastraum und Nebenzimmer nebeneinander, 12.12.2026; Bild von S3 aus animated_door_vertical, werkzeuge/seitentuer_limezu.py)"
     },
     "wds21SeitentuerWest": {
       "quelle": "spiel/eigene/seitentuer_west.png",
@@ -1424,7 +1424,7 @@
       "begehbar": true,
       "begehbar_grund": "hängt in der Wand",
       "ebene": "boden",
-      "hinweis": "schmale Holztür in der linken Wand, fast von der Kante gesehen (Diner: Gastraum und Nebenzimmer nebeneinander, Präzisierung des Autors 12.12.2026; werkzeuge/seitentuer_1212.py)"
+      "hinweis": "schmale Holztür in der linken Wand, von der Kante gesehen wie die LimeZu-Seitentüren (Diner: Gastraum und Nebenzimmer nebeneinander, 12.12.2026; Bild von S3 aus animated_door_vertical, werkzeuge/seitentuer_limezu.py)"
     },
     "wds21Weidezaun": {
       "quelle": "spiel/eigene/weidezaun_seite.png",

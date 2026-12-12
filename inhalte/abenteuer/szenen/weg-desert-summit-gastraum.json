@@ -2,7 +2,7 @@
   "karte": "wegDesertSummit.gastraum",
   "datei": "karten/weg-desert-summit-gastraum.json",
   "art": "innen",
-  "beschreibung": "Gastraum von King's Diner an der Wüstenstraße zwischen Desert Springs und Summit City (Befund des Autors 12.12.2026: der Diner war innen nur ein Hinterzimmer). 18 × 9 mit 5 Bodenreihen, die Glastür in der Mitte der Südwand. An der Nordwand Fenster, die Durchreiche zur Küche, links die Kasse, eine lange Theke mit Barhockern, Kaffeemaschine, die Jukebox an der linken Wand; rechts zwei Sitznischen, zwischen ihnen der Gang zur Öffnung in der rechten Wand: dort das Nebenzimmer der Kreidespringer (man klopft dreimal, Kreide 3). Gastraum und Nebenzimmer nebeneinander sind breiter als der Speisewagen außen: Wunsch des Autors 12.12.2026 („Größe ist okay“).",
+  "beschreibung": "Gastraum von King's Diner an der Wüstenstraße zwischen Desert Springs und Summit City (Befund des Autors 12.12.2026: der Diner war innen nur ein Hinterzimmer). 18 × 9 mit 5 Bodenreihen, die Glastür in der Mitte der Südwand. An der Nordwand Fenster, die Durchreiche zur Küche, links die Kasse, eine lange Theke mit Barhockern, Kaffeemaschine, die Jukebox an der linken Wand; rechts zwei Sitznischen, zwischen ihnen der Gang zur schmalen Seitentür in der rechten Wand (LimeZu-Seitentür, S3): dort das Nebenzimmer der Kreidespringer (man klopft dreimal, Kreide 3). Gastraum und Nebenzimmer nebeneinander sind breiter als der Speisewagen außen: Wunsch des Autors 12.12.2026 („Größe ist okay“).",
   "wand": "rot",
   "boden": "fliesenGrau",
   "raster": [
@@ -215,6 +215,11 @@
     {
       "moebel": "mf12NischenbankLinks",
       "feld": [14, 6]
+    },
+    {
+      "moebel": "wds21SeitentuerOst",
+      "feld": [17, 3],
+      "an_wand": true
     }
   ],
   "ausloeser": [

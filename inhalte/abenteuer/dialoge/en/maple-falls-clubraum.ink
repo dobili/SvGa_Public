@@ -492,7 +492,7 @@ And a mate in one, I found that one myself. #sprecher:juno #stimmung:laechelt
 // Jetzt warten sie unsichtbar in der Tür (orte.json, auftritt.wartet „nicht victorGesehen“), kommen
 // mit dem #gehe der Erzählzeile herein (Hale zum Coach, {rivale} ans Fenster) und gehen am Ende
 // durch die Tür hinaus (#gehe:…>schule, oberwelt/auftrittsbild.ts).
-A black car pulls up in front of the school. A man gets out, a phone at his ear, a second one in his hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen #fahrzeug:schwarzerWagen>ankunft>aus:haleClub
+A black car pulls up in front of the school. A man gets out, a phone at his ear, a second one in his hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen
 Then he's standing in the doorway and comes in, {rivalin:a girl|a boy} behind him. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
 Coach Delgado has zipped her tracksuit jacket all the way up. #sprecher:erzaehler
 The man shakes everyone's hand, yours too. He has a friendly, tired face. #sprecher:erzaehler #gehe:haleClub>held

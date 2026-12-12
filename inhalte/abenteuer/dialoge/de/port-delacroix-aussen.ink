@@ -120,7 +120,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-Am Morgen steht am Bahnhof der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzug>ankunft
+Am Morgen steht am Bahnhof der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzugFahrt>ankunft
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
@@ -128,7 +128,7 @@ Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 // Szenenbild (29.11.2026): Die Fahrt im Wüstenzug, bis der Übergang zum Canyonpfad wechselt.
 // Lektorat 1.12.2026: Wer Célestes Partie (Ambrose spricht wieder) noch nicht hatte, fährt mit
 // geschlossenem Deckel; sonst sprach Ambrose im Zug, bevor er bei Henri sein Schweigen bricht.
-Du steigst ein. #sprecher:erzaehler #fahrzeug:wuestenzug>abfahrt:held
+Du steigst ein. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
 {celesteNachPartieGesehen:
     Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist offen. #sprecher:erzaehler #szenenbild:wuestenzug
     Ambrose und du redet wenig. Es ist das Schweigen von zwei, die sich gestritten haben und wieder anfangen wollen. #sprecher:erzaehler

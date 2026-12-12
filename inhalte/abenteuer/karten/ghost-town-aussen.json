@@ -10,8 +10,8 @@
  "height": 40,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 149,
+ "nextlayerid": 6,
+ "nextobjectid": 151,
  "layers": [
   {
    "id": 1,
@@ -9954,6 +9954,94 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 149,
+     "name": "ueberlandbus",
+     "type": "verkehr",
+     "x": -64,
+     "y": 352,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,22;60,22"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "bus_6"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "51,22"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
+    },
+    {
+     "id": 150,
+     "name": "grosseSeen",
+     "type": "verkehr",
+     "x": -64,
+     "y": 352,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,22;60,22"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "bus_6"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "51,22"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -10033,6 +10121,11 @@
    "name": "sperren",
    "type": "string",
    "value": "0,5;55,5;0,6;55,6;0,7;55,7;0,8;55,8;0,9;55,9;0,10;55,10;0,11;55,11;0,12;55,12;0,13;55,13;0,14;55,14;0,15;55,15;0,16;55,16;0,17;55,17;0,18;55,18;0,19;55,19;0,20;55,20;0,23;55,23;0,24;55,24;0,25;55,25;0,26;55,26;0,27;55,27;0,28;55,28;0,29;55,29;0,30;55,30;0,31;55,31;0,32;55,32;0,33;55,33;0,34;55,34;0,35;55,35;0,36;55,36;0,37;55,37;0,38;55,38;0,39;55,39"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":60,\"oben\":336,\"unten\":416,\"linie\":376.0}]"
   }
  ]
 }

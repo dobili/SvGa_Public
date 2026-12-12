@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 261,
+ "nextobjectid": 262,
  "layers": [
   {
    "id": 1,
@@ -19944,6 +19944,44 @@
        "name": "gegen",
        "type": "string",
        "value": "2"
+      }
+     ]
+    },
+    {
+     "id": 261,
+     "name": "wuestenzug",
+     "type": "verkehr",
+     "x": 16,
+     "y": 208,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "1,13;1,62"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "zug"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "lok+personenwagen+personenwagen"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "1,14"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
       }
      ]
     }

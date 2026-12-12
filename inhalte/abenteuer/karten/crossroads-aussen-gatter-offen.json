@@ -10,8 +10,8 @@
  "height": 48,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 261,
+ "nextlayerid": 6,
+ "nextobjectid": 262,
  "layers": [
   {
    "id": 1,
@@ -15318,6 +15318,56 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 261,
+     "name": "fernbus",
+     "type": "verkehr",
+     "x": -64,
+     "y": 400,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,25;50,25,1.5;50,22,1.5;-4,22"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "fernbus"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "fernbus"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "4,22"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
       }
      ]
     }

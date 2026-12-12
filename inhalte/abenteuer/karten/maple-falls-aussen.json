@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 301,
+ "nextobjectid": 302,
  "layers": [
   {
    "id": 1,
@@ -15475,6 +15475,44 @@
        "value": "pkw_blue,pkw_red,pkw_green"
       }
      ]
+    },
+    {
+     "id": 301,
+     "name": "schwarzerWagen",
+     "type": "verkehr",
+     "x": 1088,
+     "y": 400,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "68,25;5,25,1;5,27,1;68,27"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_grey"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "38,25"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
     }
    ]
   }
@@ -15565,7 +15603,7 @@
   {
    "name": "fahrbahnen",
    "type": "string",
-   "value": "[{\"a\":\"w\",\"von\":5,\"bis\":66,\"oben\":400,\"unten\":448,\"linie\":424.0}]"
+   "value": "[{\"a\":\"w\",\"von\":5,\"bis\":66,\"oben\":400,\"unten\":448,\"linie\":424.0},{\"a\":\"w\",\"von\":5,\"bis\":68,\"oben\":400,\"unten\":448,\"linie\":424.0}]"
   }
  ]
 }

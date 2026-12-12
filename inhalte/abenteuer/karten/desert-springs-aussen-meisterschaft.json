@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 239,
+ "nextobjectid": 241,
  "layers": [
   {
    "id": 1,
@@ -12239,6 +12239,82 @@
        "value": "240,480"
       }
      ]
+    },
+    {
+     "id": 239,
+     "name": "morgenzug",
+     "type": "verkehr",
+     "x": 1008,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "63,4;-4,4"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "zug"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "lok+personenwagen+personenwagen"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "27,4"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
+    },
+    {
+     "id": 240,
+     "name": "highway",
+     "type": "verkehr",
+     "x": -64,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,20;36,20;38,18;38,13,1;41,13,1;41,18,1;-4,18"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "dots_auto"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "6,18"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
     }
    ]
   }
@@ -12329,7 +12405,7 @@
   {
    "name": "fahrbahnen",
    "type": "string",
-   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":36,\"oben\":288,\"unten\":336,\"linie\":312.0},{\"a\":\"s\",\"von\":14,\"bis\":18,\"links\":608,\"rechts\":672,\"linie\":640.0},{\"a\":\"w\",\"von\":-4,\"bis\":38,\"oben\":288,\"unten\":336,\"linie\":312.0}]"
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":36,\"oben\":288,\"unten\":336,\"linie\":312.0},{\"a\":\"s\",\"von\":14,\"bis\":18,\"links\":608,\"rechts\":672,\"linie\":640.0},{\"a\":\"w\",\"von\":-4,\"bis\":38,\"oben\":288,\"unten\":336,\"linie\":312.0},{\"a\":\"w\",\"von\":-4,\"bis\":41,\"oben\":288,\"unten\":336,\"linie\":312.0}]"
   }
  ]
 }

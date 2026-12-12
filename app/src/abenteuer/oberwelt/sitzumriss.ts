@@ -8,6 +8,7 @@
  * Abhängigkeiten: Phaser, moebel.ts (rahmenname), sitzplatz.ts.
  */
 import type Phaser from "phaser";
+import { feinheit, inSpielpixeln } from "./feinbild";
 import { rahmenname, type Moebel } from "./moebel";
 import { umrissInWelt, type Umriss } from "./sitzplatz";
 import { merkeMoebelbild, moebelschluessel, sitzunterkante } from "./vordergrund";
@@ -113,6 +114,7 @@ export function moebelbildMerker(
       angabe: m.angabe.vordergrund,
       sichtbar: () => sichtbarImRahmen(szene, m),
       unterkante: () => unterkanteImRahmen(szene, m),
+      fein: feinheit(m.angabe),
     });
 }
 
@@ -136,6 +138,9 @@ export function sichtbarMesser(szene: Phaser.Scene): (m: Moebel) => Umriss | nul
           drehung: m.form.drehung,
         }
       : undefined;
-    return umrissInWelt(innen, rahmen.cutWidth, rahmen.cutHeight, m, lage);
+    // Bildpunkte der feinen Textur in Spielpixel (feinbild.ts): Die App zeichnet sie mit 1/fein.
+    const rahmenmass = { breite: rahmen.cutWidth, hoehe: rahmen.cutHeight };
+    const spiel = inSpielpixeln(innen, rahmenmass, feinheit(m.angabe));
+    return umrissInWelt(spiel.umriss, spiel.breite, spiel.hoehe, m, lage);
   };
 }

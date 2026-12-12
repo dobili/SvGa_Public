@@ -335,7 +335,7 @@ export class Belebungsschicht {
     d.sprite.setPosition(p.x, p.y);
     // Fliegende Tiere liegen auch im Sitzen über allem: Sie sitzen auf Turm, Dach oder Baum. Mit der
     // Tiefe ihrer Fußlinie verdeckten Wasserturm und Baum Eule und Eichelhäher ganz (Fotos 23.11.2026).
-    const fliegt = d.v.verhalten === "fliegen";
+    const fliegt = d.v.verhalten === "fliegen" || d.b.fliegt === true; // auch aufgeflogen
     d.sprite.setDepth(fliegt ? FLUGTIEFE : (d.tiefe ?? statistentiefe(d, this.lagen.tiefen, k)));
     if (!d.bogen) return;
     // Statisten mit Verhalten „rennen“ (Kinder zwischen den Fahnen) rennen auch im Bild; Tiere mit
@@ -345,7 +345,7 @@ export class Belebungsschicht {
     if (!steht(d.b)) {
       d.sprite.anims.play(gang(d.bogen, d.b.richtung), true);
       // Gehbilder im Takt der Füße (tiere.ts, gangfaktor); Flieger und Schwimmer wie bisher.
-      const amBoden = d.tier && !schwimmt && d.v.verhalten !== "fliegen";
+      const amBoden = d.tier && !schwimmt && !fliegt;
       d.sprite.anims.timeScale = amBoden ? gangfaktor(d.tier, tempoJetzt(d.b, d.v), k) : 1;
     } else {
       if (d.sprite.anims.isPlaying) d.sprite.anims.stop();

@@ -85,6 +85,8 @@ const STORY = process.env.VERKEHR_STORY ?? "";
  * Dialog (useBuehne.ts fahre, mit Türfiguren und Ausblenden), der zweite nach der halben Serie.
  * VERKEHR_VARS='{"begleiter":"juno"}' ergänzt Dialogvariablen des Stands (Begleiter).
  */
+/** VERKEHR_OHNE_FAHRZEUG=1: Fotos sofort, ohne auf ein Fahrzeug zu warten (Tiere, 12.12.2026). */
+const OHNE_FAHRZEUG = process.env.VERKEHR_OHNE_FAHRZEUG === "1";
 const TAGS = (process.env.VERKEHR_TAGS ?? "").split(";").filter(Boolean);
 const VARS = JSON.parse(process.env.VERKEHR_VARS ?? "{}") as Record<string, unknown>;
 
@@ -184,7 +186,7 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
   const nah = { x: (s.x + 0.5) * KACHEL, y: s.y * KACHEL, weite: NAH_FELDER * KACHEL };
   for (let i = 1; i <= SERIE; i++) {
     // Jedes Foto mit einem Fahrzeug im Bild (Hauptchat 11.12.2026: maple-falls-2 war leer).
-    await wartAufFahrzeug(seite, nah);
+    if (!OHNE_FAHRZEUG) await wartAufFahrzeug(seite, nah);
     await seite.screenshot({ path: join(ORDNER, `${s.datei}-${i}.png`) });
     const lage = await seite.evaluate(() => {
       type Schicht = { fahrzeuge(): readonly object[]; bildlagen(): readonly object[] };

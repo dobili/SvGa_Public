@@ -13,11 +13,12 @@
 import type { Richtung } from "./szene";
 import type { Belebung, Feld, Tierverhalten } from "./belebung";
 import { RUHENDE_SCHEU, fliehtInRuhe, type Tierangabe } from "./scheutiere";
+import { auffliegen, fliegtAuf, type Flug } from "./auffliegen";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
 /** Zustand eines bewegten Statisten oder Tiers; Kachelkoordinaten, die Mitte ist ganzzahlig. */
-export interface Bewegung {
+export interface Bewegung extends Flug {
   x: number;
   y: number;
   richtung: Richtung;
@@ -279,6 +280,7 @@ function scheue(b: Bewegung, v: Belebung, g: Gangart, u: Umgebung): void {
 export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void {
   const g = gangartVon(v);
   if (b.durchlass) b.durchlass = Math.max(0, b.durchlass - dt);
+  if (fliegtAuf(v) && auffliegen(b, dt, u)) return; // Landvögel fliegen auf (auffliegen.ts)
   if (v.typ === "tier" && v.verhalten === "folgen") folge(b, u);
   else scheue(b, v, g, u);
   // Auch mitten im Gehen: Lief ein Statist beim Ansprechen schon, ging er weiter, und seine

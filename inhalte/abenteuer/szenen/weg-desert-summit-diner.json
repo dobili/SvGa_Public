@@ -653,8 +653,8 @@
       "name": "highway",
       "art": "auto",
       "route": [
-        [0, 17],
-        [149, 17]
+        [-4, 17],
+        [153, 17]
       ],
       "enden": ["rand", "rand"],
       "dichte": "highway",
@@ -672,8 +672,8 @@
       "name": "highwayBusse",
       "art": "bus",
       "route": [
-        [0, 17],
-        [149, 17]
+        [-4, 17],
+        [153, 17]
       ],
       "enden": ["rand", "rand"],
       "dichte": "land",

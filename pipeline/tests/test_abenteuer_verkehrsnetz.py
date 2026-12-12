@@ -53,3 +53,9 @@ def test_desert_springs_hat_strasse_bis_westrand_gleis_und_bahnhof():
     assert pruefe_route(route, strasse, sperren(szene, katalog), {(10, 19)}, (60, 40)) == []
     assert (40, 3) in gleis(szene, katalog)
     assert endziele(szene, katalog), "Bahnhof von Desert Springs als Endziel"
+
+
+def test_felder_jenseits_des_rands_sind_unsichtbar():
+    """S4 (12.12.2026): Routenpunkte jenseits des Rands sind erlaubt; dort fährt das Fahrzeug unsichtbar."""
+    route = [(x, 2) for x in range(12, -1, -1)]  # beginnt drei Felder hinter dem Ostrand
+    assert pruefe_route(route, STRASSE, set(), set(), GROESSE, ("rand", "rand")) == []

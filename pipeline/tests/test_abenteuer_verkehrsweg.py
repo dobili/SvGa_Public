@@ -17,7 +17,7 @@ def test_keine_befunde():
 
 def test_gegenspur_wie_in_der_app():
     """Beispiel von S4 (verkehrsroute.ts gegenspur): rückwärts, an der Ecke Summe beider Normalen."""
-    assert gegenspur([[0, 20], [39, 20], [39, 10]], 2) == [(37, 10), (37, 18), (0, 18)]
+    assert gegenspur([[0, 20], [39, 20], [39, 10]], 2) == [[37, 10], [37, 18], [0, 18]]
 
 
 def test_routenfelder_schraeg_und_schiefer_abschnitt():
@@ -54,9 +54,39 @@ def test_fahrzeugbilder_aus_dem_paket_und_zugkette(tmp_path, monkeypatch):
     monkeypatch.setenv("SVGA_PRIVAT", str(tmp_path))
     bekannt = fahrzeugbilder()
     assert bekannt == {"lok", "personenwagen", "pkw_red"}
-    netz = {"szene": {"raster": ["...."]}, "katalog": {}, "fahrbahn": set(), "gleis": set(), "ziele": set()}
+    netz = {
+        "szene": {"raster": ["...."]},
+        "katalog": {},
+        "fahrbahn": set(),
+        "gleis": set(),
+        "ziele": set(),
+        "bogen": set(),
+    }
     netz |= {"groesse": (4, 1), "fahrzeuge": bekannt}
     eintrag = {"name": "z", "art": "zug", "route": [[0, 0], [3, 0]], "bilder": ["lok+gueterwagen"]}
     befunde = pruefe_eintrag(eintrag, netz)
     assert "Fahrzeugbild gueterwagen fehlt in spiel/fahrzeuge" in befunde
     assert not any("lok" in b for b in befunde)
+
+
+def test_bogenecke_ist_kein_knick_und_halbmesser_begrenzt():
+    """Ecke [x, y, r] (Format von S4): Kreisbogen statt Knick; r von 0 bis 20 Felder."""
+    from pipeline.abenteuer.verkehrsweg import _knicke, bogenbefunde, bogenecken
+
+    ecken = [[0, 5], [5, 5, 3.5], [5, 0]]
+    felder, _ = routenfelder(ecken)
+    assert _knicke(felder) != []
+    assert _knicke(felder, frozenset(bogenecken(ecken))) == []
+    assert bogenbefunde(ecken) == []
+    assert bogenbefunde([[0, 5], [5, 5, 25], [5, 0]]) == ["Bogen an (5, 5): Halbmesser 25 nicht in 0 bis 20"]
+    assert gegenspur(ecken, 2)[1] == [3, 3, 3.5]
+
+
+def test_zug_blendet_vor_einem_bogen_aus():
+    """Wunsch des Autors (12.12.2026): Zugenden direkt vor einem Gleisbogen zählen als Station."""
+    from pipeline.abenteuer.verkehrsweg import bogenenden
+
+    felder = [(56, y) for y in range(25, 11, -1)]
+    assert bogenenden(felder, {(56, 26), (56, 8)}) == {(56, 25)}
+    assert bogenenden(felder, {(56, 26), (56, 10)}) == {(56, 25), (56, 12)}
+    assert bogenenden(felder, set()) == set()

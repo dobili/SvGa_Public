@@ -24,12 +24,14 @@ import os
 import sys
 from pathlib import Path
 
+from pipeline.abenteuer.gleisnaht import gleisfelder
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.verkehrsnetz import Feld, drehung, endziele, fahrbahn, gleis, pruefe_route, sperren
 from pipeline.abenteuer.weltpuzzle import groesse
 
 SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
 DICHTEN = {"stadt", "land", "highway"}
+BOGEN_HOECHSTENS = 20  # Felder; Grenze der Prüfung von S4 (kartenverkehr.py)
 ARTEN = {"auto", "bus", "fernbus", "zug"}  # Straßenfahrzeuge und Zug (Vorgaben der App je Art)
 SACKGASSE_NAH = 2  # Felder Fahrbahn, die hinter einem Sackgassenende noch liegen dürfen
 
@@ -42,11 +44,37 @@ def _richtung(a: Feld, b: Feld) -> Feld | None:
     return ((dx > 0) - (dx < 0), (dy > 0) - (dy < 0))
 
 
-def routenfelder(ecken: list[Feld]) -> tuple[list[Feld], list[str]]:
+def _punkte(ecken: list) -> list[Feld]:
+    """Eckpunkte ohne Bogenhalbmesser: [x, y] oder [x, y, r] → (x, y)."""
+    return [(int(e[0]), int(e[1])) for e in ecken]
+
+
+def bogenecken(ecken: list) -> set[Feld]:
+    """Ecken mit Bogenhalbmesser r > 0 (Format von S4, 11.12.2026: [x, y, r], oberwelt/verkehrsbogen.ts).
+
+    Warum: Dort fährt die App einen Kreisbogen, der beide Abschnitte berührt; die Ecke ist kein Knick.
+    Beispiel: Wüstenzug Desert Springs [56, 4, 3.5] am Gleisbogen wc15GleisbogenLinksUnten.
+    """
+    return {(int(e[0]), int(e[1])) for e in ecken if len(e) > 2 and e[2] > 0}
+
+
+def bogenbefunde(ecken: list) -> list[str]:
+    """Halbmesser außerhalb 0 bis BOGEN_HOECHSTENS Felder (Grenze der Prüfung von S4)."""
+    return [
+        f"Bogen an {tuple(e[:2])}: Halbmesser {e[2]} nicht in 0 bis {BOGEN_HOECHSTENS}"
+        for e in ecken
+        if len(e) > 2 and not 0 <= e[2] <= BOGEN_HOECHSTENS
+    ]
+
+
+def routenfelder(ecken: list) -> tuple[list[Feld], list[str]]:
     """Alle Felder einer Route aus ihren Eckpunkten (Ecken einmal) und Befunde zu schiefen Abschnitten.
 
     Beispiel: [(0, 20), (3, 20), (5, 18)] → (0,20) (1,20) (2,20) (3,20) (4,19) (5,18).
+    Sonderfall: Eckpunkte mit Bogenhalbmesser [x, y, r] zählen wie [x, y]; der Bogen schneidet die
+    Ecke, die Felder des Rechtecks dazwischen liegen auf Gleisbögen ohnehin im Gleis.
     """
+    ecken = _punkte(ecken)
     felder, befunde = [tuple(ecken[0])], []
     for a, b in zip(ecken, ecken[1:], strict=False):
         schritt = _richtung(tuple(a), tuple(b))
@@ -65,7 +93,7 @@ def gegenspur(ecken: list[Feld], versatz: int) -> list[Feld]:
 
     Beispiel von S4: [[0,20],[39,20],[39,10]] mit gegen 2 → [[37,10],[37,18],[0,18]].
     """
-    punkte = [tuple(e) for e in ecken]
+    punkte = _punkte(ecken)
     normalen = []
     for a, b in zip(punkte, punkte[1:], strict=False):
         dx, dy = _richtung(a, b) or (0, 0)
@@ -74,18 +102,34 @@ def gegenspur(ecken: list[Feld], versatz: int) -> list[Feld]:
     for i, (x, y) in enumerate(punkte):
         anliegend = normalen[max(i - 1, 0) : i + 1]
         nx = (sum(n[0] for n in set(anliegend)), sum(n[1] for n in set(anliegend)))
-        versetzt.append((x + nx[0] * versatz, y + nx[1] * versatz))
+        punkt = [x + nx[0] * versatz, y + nx[1] * versatz]
+        versetzt.append(punkt + list(ecken[i][2:3]))  # Bogenhalbmesser bleibt an der Ecke
     return versetzt[::-1]
 
 
-def _knicke(felder: list[Feld]) -> list[str]:
-    """Ecken, an denen die Fahrt mehr als 45° auf einmal dreht."""
+def _knicke(felder: list[Feld], boegen: frozenset[Feld] = frozenset()) -> list[str]:
+    """Ecken, an denen die Fahrt mehr als 45° auf einmal dreht (Ecken mit Bogen ausgenommen)."""
     schritte = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(felder, felder[1:], strict=False)]
     return [
         f"Ecke {felder[i + 1]} dreht über 45° (schräges Feld dazwischen setzen)"
         for i, (a, b) in enumerate(zip(schritte, schritte[1:], strict=False))
-        if drehung(a, b) > 1
+        if drehung(a, b) > 1 and felder[i + 1] not in boegen
     ]
+
+
+def bogenenden(felder: list[Feld], bogen: set[Feld]) -> set[Feld]:
+    """Zugenden, hinter denen das Gleis in einen Bogen übergeht (bis SACKGASSE_NAH + 1 Felder voraus).
+
+    Warum: Wunsch des Autors (12.12.2026), der Wüstenzug fährt im Bild nur gerade: Er blendet aus,
+    wo das senkrechte Gleis am Ostrand aus dem Bild biegt, und ein, wo es aus dem Bogen vom Ostrand
+    kommt. Beispiel: Desert Springs [[56, 25], [56, 12]], Bögen auf (56, 26) und (56, 8).
+    """
+    enden = set()
+    for ende, nachbar in ((felder[0], felder[1]), (felder[-1], felder[-2])):
+        dx, dy = ende[0] - nachbar[0], ende[1] - nachbar[1]
+        if any((ende[0] + k * dx, ende[1] + k * dy) in bogen for k in range(1, SACKGASSE_NAH + 2)):
+            enden.add(ende)
+    return enden
 
 
 def sackgassenenden(felder: list[Feld], fahrbahn_felder: set[Feld], gesperrt: set[Feld]) -> set[Feld]:
@@ -104,15 +148,22 @@ def sackgassenenden(felder: list[Feld], fahrbahn_felder: set[Feld], gesperrt: se
     return enden
 
 
-def _spur(felder: list[Feld], eintrag: dict, netz: dict, enden: tuple[str, str]) -> list[str]:
+def _spur(
+    felder: list[Feld], eintrag: dict, netz: dict, enden: tuple[str, str], boegen: frozenset[Feld]
+) -> list[str]:
     """Befunde einer Spur (Hauptroute oder Gegenspur) ohne die Knickzählung von pruefe_route."""
     auto = eintrag.get("art", "auto") != "zug"  # Pkw und Busse fahren auf der Straße
     erlaubt = netz["fahrbahn"] if auto else netz["gleis"]
     gesperrt = sperren(netz["szene"], netz["katalog"], eintrag.get("wenn", ""))
-    sackgasse = sackgassenenden(felder, erlaubt, gesperrt) if auto and len(felder) > 1 else set()
-    ziele = netz["ziele"] | sackgasse
+    if len(felder) < 2:
+        zusatz: set[Feld] = set()
+    elif auto:
+        zusatz = sackgassenenden(felder, erlaubt, gesperrt)
+    else:
+        zusatz = bogenenden(felder, netz["bogen"])
+    ziele = netz["ziele"] | zusatz
     befunde = pruefe_route(felder, erlaubt, gesperrt, ziele, netz["groesse"], enden)
-    return [b for b in befunde if "Knick" not in b] + _knicke(felder)
+    return [b for b in befunde if "Knick" not in b] + _knicke(felder, boegen)
 
 
 def pruefe_eintrag(eintrag: dict, netz: dict) -> list[str]:
@@ -127,10 +178,13 @@ def pruefe_eintrag(eintrag: dict, netz: dict) -> list[str]:
         befunde.append(f"dichte {eintrag.get('dichte')} unbekannt")
     felder, schief = routenfelder(eintrag["route"])
     enden = tuple(eintrag.get("enden", ["rand", "rand"]))
-    befunde += schief + _spur(felder, eintrag, netz, enden)
+    befunde += schief + bogenbefunde(eintrag["route"])
+    befunde += _spur(felder, eintrag, netz, enden, frozenset(bogenecken(eintrag["route"])))
     if eintrag.get("gegen"):
-        gegen, _ = routenfelder(gegenspur(eintrag["route"], int(eintrag["gegen"])))
-        befunde += [f"Gegenspur: {b}" for b in _spur(gegen, eintrag, netz, enden[::-1])]
+        gegen_ecken = gegenspur(eintrag["route"], int(eintrag["gegen"]))
+        gegen, _ = routenfelder(gegen_ecken)
+        boegen = frozenset(bogenecken(gegen_ecken))
+        befunde += [f"Gegenspur: {b}" for b in _spur(gegen, eintrag, netz, enden[::-1], boegen)]
     if "halt" in eintrag and tuple(eintrag["halt"]) not in felder:
         befunde.append(f"halt {tuple(eintrag['halt'])} liegt nicht auf der Route")
     bekannt = netz.get("fahrzeuge")
@@ -153,6 +207,12 @@ def fahrzeugbilder() -> set[str] | None:
     return {p.stem for p in ordner.glob("*/*.png") if not p.stem.endswith("_abbiegen")}
 
 
+def _bogenfelder(szene: dict, katalog: dict) -> set[Feld]:
+    """Felder der Gleisbögen (gleisnaht.gleisfelder: alle Gleisfelder ohne gerade Stücke)."""
+    alle, waagrecht, senkrecht = gleisfelder(szene, katalog)
+    return alle - waagrecht - senkrecht
+
+
 def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
     """Alle Befunde der Routen einer Szene, je Zeile „szene route: Befund“."""
     szene = json.loads(datei.read_text(encoding="utf-8"))
@@ -162,6 +222,7 @@ def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
         "szene": szene,
         "fahrbahn": fahrbahn(szene),
         "gleis": gleis(szene, katalog),
+        "bogen": _bogenfelder(szene, katalog),
         "ziele": endziele(szene, katalog),
         "groesse": groesse(szene),
         "katalog": katalog,

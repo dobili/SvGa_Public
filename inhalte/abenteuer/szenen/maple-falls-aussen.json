@@ -1758,57 +1758,17 @@
   "wasserton": "bach",
   "verkehr": [
     {
-      "name": "hauptstrasseRein",
+      "name": "wendeschleife",
       "art": "auto",
       "route": [
-        [63, 25],
-        [6, 25],
-        [3, 28]
+        [66, 25],
+        [5, 25, 1],
+        [5, 27, 1],
+        [66, 27]
       ],
-      "enden": ["rand", "station"],
+      "enden": ["rand", "rand"],
       "dichte": "stadt",
-      "wenn": "ankunftGesehen",
-      "bilder": ["pkw_blue", "pkw_red", "pkw_green"]
-    },
-    {
-      "name": "hauptstrasseRaus",
-      "art": "auto",
-      "route": [
-        [4, 28],
-        [5, 27],
-        [63, 27]
-      ],
-      "enden": ["station", "rand"],
-      "dichte": "stadt",
-      "wenn": "ankunftGesehen",
-      "bilder": ["pkw_blue", "pkw_red", "pkw_green"]
-    },
-    {
-      "name": "schulbusRein",
-      "art": "bus",
-      "route": [
-        [63, 25],
-        [6, 25],
-        [3, 28]
-      ],
-      "enden": ["rand", "station"],
-      "dichte": "stadt",
-      "bilder": ["bus_2"],
-      "takt": [240, 480],
-      "wenn": "ankunftGesehen"
-    },
-    {
-      "name": "schulbusRaus",
-      "art": "bus",
-      "route": [
-        [4, 28],
-        [5, 27],
-        [63, 27]
-      ],
-      "enden": ["station", "rand"],
-      "dichte": "stadt",
-      "bilder": ["bus_2"],
-      "takt": [240, 480],
+      "bilder": ["pkw_blue", "pkw_red", "pkw_green"],
       "wenn": "ankunftGesehen"
     }
   ]

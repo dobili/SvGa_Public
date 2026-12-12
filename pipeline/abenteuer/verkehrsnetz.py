@@ -86,6 +86,7 @@ def endziele(szene: dict, katalog: dict) -> set[Feld]:
 
 
 def _am_rand(feld: Feld, breite: int, hoehe: int) -> bool:
+    """Liegt das Feld auf dem Kartenrand oder jenseits davon (negativer Abstand zählt mit)?"""
     x, y = feld
     return min(x, y, breite - 1 - x, hoehe - 1 - y) <= RAND_NAH
 
@@ -120,6 +121,8 @@ def pruefe_route(
     if len(felder) < 2:
         return ["Route hat weniger als zwei Felder"]
     for feld in felder:
+        if not (0 <= feld[0] < groesse[0] and 0 <= feld[1] < groesse[1]):
+            continue  # jenseits des Kartenrands unsichtbar (S4, 12.12.2026: Gleis hinter dem Rand)
         if feld not in erlaubt:
             befunde.append(f"{feld} liegt nicht auf der Fahrbahn")
         if feld in gesperrt:

@@ -2924,3 +2924,23 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
 - **Prüfregel oder nicht:** Juno auf dem Gepäckträger und das Kartenfeld sind Einzelfälle ohne
   Regel. Für Text gegen Bild gibt es schon textgegenstand.py; ein Muster „Fahrrad“ dort lohnt
   nicht, solange nur zwei Stellen Räder erzählen.
+
+## Kopfneubau 15 Figuren, Freigabe des Autors 12.12.2026
+
+- **Was:** Abe und 14 Schachbots (Falk, Hoffmann, Prof. Reich, Sommer, Berglund, Novak, Günter,
+  Hartmann, Kühn, Lorenz, Lars, Miriam, Oma Ilse, Samira) hatten zu große Köpfe (Befund 44/45 vom
+  10.12.2026). PixelLab hat sie über die Schnittstelle neu gebaut, im Stil von Coach Delgado
+  („about 48 percent“ Kopfanteil, nicht chibi). Der Autor hat alle 15 freigegeben („so in Ordnung
+  und können eingebaut werden“).
+- **Einbau:** Die Exporte der Schnittstelle nennen die Animation `walking` und schreiben
+  Zustandsordner mit Unterstrichen. werkzeuge/kopfneubau_einbau.py im privaten Repository packt sie
+  deshalb nach ki-roh/kopfneubau_12-12/ um und schreibt ki-roh/zuordnung_12-12.json. Danach
+  laufen pixellabimport, pixellabhoehen und die Figurenbögen wie bei jedem Import. Abe steht mit
+  Fernrohr (Idle) und geht im Zustand „Without the telescope“. Die Bots stehen und gehen in Idle
+  und sitzen im Zustand „Sitting on an invisible chair“.
+- **Kopfanteil** (ohne Bart gemessen, Norm des Autors vom 11.12.2026): 0,41 bis 0,54, die meisten
+  0,43 bis 0,50. kopfanteil_gemessen.py trägt sie mit dem Vermerk „Kopfneubau“. 14 Figuren sind aus
+  dem Bestand über 0,52 gestrichen (Obergrenze 84 → 70). Oma Ilse bleibt mit 0,536 im Bestand:
+  Versuche mit 42 % und 38 % kamen auf 0,56 und 0,59, also nicht näher.
+- **Konto:** Der Hilfszustand, aus dem Günter entstand, ist aus Hartmanns Gruppe gelöscht
+  (freigegeben). Die alten Gruppen heißen „alt – …“ und bleiben als Rückweg.

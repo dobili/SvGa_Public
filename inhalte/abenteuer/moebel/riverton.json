@@ -4541,6 +4541,8 @@
     },
     "rv27Gedenktafel": {
       "quelle": "spiel/eigene/gedenktafel_odum.png",
+      "quelle_fein": "spiel/eigene/f2/gedenktafel_odum.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -4563,8 +4565,8 @@
     },
     "rv27Lochwand": {
       "quelle": "spiel/eigene/lochwand_werkzeug.png",
-      "quelle_fein": "spiel/eigene/f15/lochwand_werkzeug.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/lochwand_werkzeug.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,
@@ -4579,8 +4581,8 @@
     },
     "rv27Laeufer": {
       "quelle": "spiel/eigene/laeufer_abgetreten.png",
-      "quelle_fein": "spiel/eigene/f15/laeufer_abgetreten.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/laeufer_abgetreten.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 48,
       "kollision": false,
@@ -4620,8 +4622,8 @@
     },
     "rv27Kioskstand": {
       "quelle": "spiel/eigene/kioskstand.png",
-      "quelle_fein": "spiel/eigene/f15/kioskstand.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/kioskstand.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -4745,8 +4747,8 @@
     },
     "rv12Lastkahn": {
       "quelle": "spiel/eigene/lastkahn.png",
-      "quelle_fein": "spiel/eigene/f15/lastkahn.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/lastkahn.png",
+      "fein": 2,
       "lauf": "waagrecht",
       "breite": 112,
       "hoehe": 48,
@@ -4761,8 +4763,8 @@
     },
     "rv12TvKamera": {
       "quelle": "spiel/eigene/tv_kamera.png",
-      "quelle_fein": "spiel/eigene/f15/tv_kamera.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/tv_kamera.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

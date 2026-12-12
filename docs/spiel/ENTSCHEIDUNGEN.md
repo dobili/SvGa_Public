@@ -2945,11 +2945,32 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
 - **Konto:** Der Hilfszustand, aus dem Günter entstand, ist aus Hartmanns Gruppe gelöscht
   (freigegeben). Die alten Gruppen heißen „alt – …“ und bleiben als Rückweg.
 
-## Gemini-Bilder bis 1,5-fach Pixeldichte, Züge 2-fach (Entscheidung des Autors 12.12.2026)
+## Gemini-Bilder 2-fach, Farbe und Kontrast an unseren Stil angeglichen (Wahl des Autors 12.12.2026)
 
-- **Regel:** Gemini-Bilder bekommen höchstens die 1,5-fache Pixeldichte (fein 1.5). Bewegte Züge
-  sind die Ausnahme mit 2-facher Dichte, weil man ihnen beim Fahren lange zusieht und ihre Kanten
-  bei 1-facher Dichte treppig wirkten (Vorschau 1-, 1,5-, 2- und 2,5-fach am Bahnsteig).
+- **Regel:** Gemini-Bilder bekommen die 2-fache Pixeldichte (`quelle_fein`, `fein: 2`); `breite`,
+  `hoehe`, Kollision, Sortierlinie und Platten bleiben Spielpixel. Wortlaut des Autors zur Mappe 3
+  (nachmittags): „Mach bei allen Faktor 2, aber lass Farbe und Kontrast anpassen, falls die Assets
+  für unseren Stil sonst zu blass sind.“ Das ersetzt die Regel vom Morgen („bis 1,5-fach, Züge
+  2-fach“).
+- **Farbe:** Jede 2×-Fassung wird an das 1×-Spielbild angeglichen (privat werkzeuge/fein2.py mit
+  fein15_farben.py: Helligkeitsverteilung, Buntheit, Palette des Spielbilds). Messbar: mittlere
+  HSV-Sättigung und -Helligkeit höchstens 0,03 neben dem Spielbild (test_abenteuer_fein15).
+- **Umriss:** wie das Spielbild (Deckung) oder, bei dünnen Formen (kahle Zweige, Stative, Pfosten),
+  die Hülle: beide Umrisse um einen Spielpixel geweitet decken einander zu 0,9, Fußspalten zu 0,7,
+  Unterkante gleich.
+- **Stand:** 133 Bilder in 142 Katalogeinträgen auf 2×. „Heute“ bleiben: ohne Rohbild (44), zu grob
+  (unter 0,7 Gemini-Pixel je Bildpunkt; Neubestellung im Stapel, wo gut sichtbar), Fassung kippt
+  oder zeigt am Bild ein anderes Motiv, Kachelmuster; jedes mit Grund in privat
+  arbeit/fein2/bericht.json. Gebäude waren nicht Teil der Mappe und bleiben 1,5-fach.
+- **Wache:** test_abenteuer_fein15 zählt die Einträge mit `fein: 1.5` (Obergrenze sinkt nur), neue
+  Gemini-Einträge kommen mit `fein: 2`.
+
+## Gemini-Bilder bis 1,5-fach Pixeldichte, Züge 2-fach (Entscheidung des Autors 12.12.2026, morgens; für Gemini-Teile ersetzt am Nachmittag, siehe oben)
+
+- **Regel (überholt für Gemini-Teile):** Gemini-Bilder bekamen höchstens die 1,5-fache Pixeldichte
+  (fein 1.5). Bewegte Züge sind die Ausnahme mit 2-facher Dichte, weil man ihnen beim Fahren lange
+  zusieht und ihre Kanten bei 1-facher Dichte treppig wirkten (Vorschau 1-, 1,5-, 2- und 2,5-fach
+  am Bahnsteig).
 - **Zug dazu 10 % kleiner:** Spielmaß Lok 137, Personenwagen 140, Güterwagen 112; längs 34 breit
   (nie unter 32, der Gleisbreite). Im Bogen stehen alle Maße 2-fach (274/280/224, längs 68,
   Zelle 288). Die JSON sagt `"dichte": 2` und gibt `unten`, `laenge`, `breite`, `spur` (40),

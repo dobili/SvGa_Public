@@ -488,6 +488,8 @@
     },
     "ca7Buehne": {
       "quelle": "spiel/eigene/buehne_finale.png",
+      "quelle_fein": "spiel/eigene/f2/buehne_finale.png",
+      "fein": 2,
       "blickziel": true,
       "breite": 96,
       "hoehe": 48,
@@ -5481,8 +5483,8 @@
     },
     "caFanshopStand": {
       "quelle": "spiel/eigene/fanshop_stand.png",
-      "quelle_fein": "spiel/eigene/f15/fanshop_stand.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/fanshop_stand.png",
+      "fein": 2,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -5753,8 +5755,8 @@
     },
     "ca27TribuenePublikum": {
       "quelle": "spiel/eigene/tribuene_publikum.png",
-      "quelle_fein": "spiel/eigene/f15/tribuene_publikum.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/tribuene_publikum.png",
+      "fein": 2,
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 48,
@@ -5789,8 +5791,8 @@
     },
     "ca27Kordel": {
       "quelle": "spiel/eigene/kordelabsperrung.png",
-      "quelle_fein": "spiel/eigene/f15/kordelabsperrung.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/kordelabsperrung.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -5843,8 +5845,8 @@
     },
     "ca27FanshopTresen": {
       "quelle": "spiel/eigene/fanshop_tresen.png",
-      "quelle_fein": "spiel/eigene/f15/fanshop_tresen.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/fanshop_tresen.png",
+      "fein": 2,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -5935,8 +5937,8 @@
     },
     "ca27Cafetisch": {
       "quelle": "spiel/eigene/cafe_tisch.png",
-      "quelle_fein": "spiel/eigene/f15/cafe_tisch.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/cafe_tisch.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -5991,6 +5993,8 @@
     },
     "ca12Scheinwerfer": {
       "quelle": "spiel/eigene/scheinwerfer.png",
+      "quelle_fein": "spiel/eigene/f2/scheinwerfer.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -6015,6 +6019,8 @@
     },
     "ca12Wandbildschirm": {
       "quelle": "spiel/eigene/wandbildschirm.png",
+      "quelle_fein": "spiel/eigene/f2/wandbildschirm.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

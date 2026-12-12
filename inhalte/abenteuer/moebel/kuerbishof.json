@@ -621,8 +621,8 @@
     },
     "kh20Kuerbiswaage": {
       "quelle": "spiel/eigene/kuerbiswaage.png",
-      "quelle_fein": "spiel/eigene/f15/kuerbiswaage.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/kuerbiswaage.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

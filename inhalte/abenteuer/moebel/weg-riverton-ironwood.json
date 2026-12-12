@@ -1226,8 +1226,8 @@
     },
     "wrLastkahnBug": {
       "quelle": "spiel/eigene/lastkahn_bug.png",
-      "quelle_fein": "spiel/eigene/f15/lastkahn_bug.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/lastkahn_bug.png",
+      "fein": 2,
       "breite": 80,
       "hoehe": 96,
       "kollision": false,
@@ -1243,8 +1243,8 @@
     },
     "wrLastkahnMitte": {
       "quelle": "spiel/eigene/lastkahn_mitte.png",
-      "quelle_fein": "spiel/eigene/f15/lastkahn_mitte.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/lastkahn_mitte.png",
+      "fein": 2,
       "breite": 80,
       "hoehe": 80,
       "kollision": false,
@@ -1259,8 +1259,8 @@
     },
     "wrLastkahnHeck": {
       "quelle": "spiel/eigene/lastkahn_heck.png",
-      "quelle_fein": "spiel/eigene/f15/lastkahn_heck.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/lastkahn_heck.png",
+      "fein": 2,
       "breite": 80,
       "hoehe": 96,
       "kollision": false,
@@ -1334,8 +1334,8 @@
     },
     "wr20LattentorZu": {
       "quelle": "spiel/eigene/lattentor_zu.png",
-      "quelle_fein": "spiel/eigene/f15/lattentor_zu.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/lattentor_zu.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -1360,8 +1360,8 @@
     },
     "wr12Meilenstein": {
       "quelle": "spiel/eigene/meilenstein_rot.png",
-      "quelle_fein": "spiel/eigene/f15/meilenstein_rot.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/meilenstein_rot.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 24,
       "kollision": true,
@@ -1468,6 +1468,8 @@
     },
     "wr12RaetseltafelBlech": {
       "quelle": "spiel/eigene/raetseltafel_blech.png",
+      "quelle_fein": "spiel/eigene/f2/raetseltafel_blech.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

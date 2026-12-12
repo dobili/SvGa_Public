@@ -62,8 +62,8 @@
     },
     "n9Fernrohr": {
       "quelle": "spiel/eigene/fernrohr.png",
-      "quelle_fein": "spiel/eigene/f15/fernrohr.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/fernrohr.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,

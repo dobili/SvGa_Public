@@ -41,6 +41,7 @@ from pipeline.abenteuer.kartentiled import (  # noqa: F401
     WASSER,
     K,
     sitzrichtung,
+    szenenbefunde,
     tiled,
 )
 from pipeline.abenteuer.kehren import kehrenbefunde
@@ -250,7 +251,8 @@ def pruefe(
                 and zeilen[feld[1]][feld[0]] in GESPERRT
             )
             am_rand = feld[0] in (0, len(zeilen[0]) - 1) or feld[1] in (0, len(zeilen) - 1)
-            if auf_wand and aussen and am_rand and zeilen[feld[1]][feld[0]] == WAND:
+            frei = am_rand or "Tunnelportal" in s["name"]  # sitzt in der Felswand, Lage: tunnelportal.py
+            if auf_wand and aussen and frei and zeilen[feld[1]][feld[0]] == WAND:
                 auf_wand = False
             if auf_wand and not aussen and gelaender_am_loch(s["name"], moebel, zeilen, feld):
                 auf_wand = False  # Geländer am Rand eines Treppenlochs (bauweisen.py)
@@ -304,13 +306,12 @@ def baue(pfad: Path) -> list[str]:
     befunde += pinselbefunde(szene, zeilen)  # Kollisionspinsel (kollisionspinsel.py)
     befunde += feinbefunde(szene, zeilen, betretbar)  # Kollision fein (kollisionfein.py, feinbericht.py)
     from pipeline.abenteuer.engstelle import pruefe_engstellen  # hier: braucht platziere
+    from pipeline.abenteuer.zusammenhang import pruefe_zusammenhang  # hier: nutzt Konstanten von hier
 
     befunde += pruefe_engstellen(szene, zeilen, gesetzt, moebel)[0]
-    # Hier eingebunden statt oben: zusammenhang.py nutzt die Konstanten dieses Moduls.
-    from pipeline.abenteuer.zusammenhang import pruefe_zusammenhang
-
     befunde += pruefe_zusammenhang(szene, zeilen, gesetzt, moebel)
     befunde += kehrenbefunde(szene, zeilen)
+    befunde += szenenbefunde(szene, zeilen, (ortseintrag(szene["karte"]) or {}).get("ausloeser", []))
     befunde += saumbefunde(szene, zeilen, lade(INHALTE / "materialien.json")["boeden"])
     if not ist_archiv(pfad):
         befunde += pruefe_gebaeude(szene, gesetzt, moebel)

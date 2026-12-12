@@ -62,8 +62,15 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#####"
   ],
   "objekte": [
-    { "moebel": "rq12MarshmallowMaschine", "feld": [30, 17], "versatz": [0, 2] },
-    { "moebel": "gt7Schild", "feld": [58, 21] },
+    {
+      "moebel": "rq12MarshmallowMaschine",
+      "feld": [30, 17],
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "gt7Schild",
+      "feld": [58, 21]
+    },
     {
       "moebel": "pw7Bootssteg3",
       "feld": [44, 32]
@@ -575,6 +582,14 @@
       "feld": [28, 16]
     },
     {
+      "name": "lagerfeuer",
+      "feld": [28, 17]
+    },
+    {
+      "name": "lagerfeuer",
+      "feld": [29, 15]
+    },
+    {
       "name": "kiosk",
       "feld": [36, 21]
     },
@@ -620,7 +635,10 @@
       "feld": [28, 15],
       "blick": "unten"
     },
-    { "name": "turnierleiterin", "feld": [20, 30] }
+    {
+      "name": "turnierleiterin",
+      "feld": [20, 30]
+    }
   ],
   "belebung": [
     {

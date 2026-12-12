@@ -16,8 +16,8 @@ def _offen() -> tuple:
     return tuple(tg.offene(tg.funde()))
 
 
-# Stand 8.12.2026 abends (Spieltest-Helfer): nur senken.
-OBERGRENZE = 1
+# Stand 11.12.2026 (S1, Plakate Riverton geprüft): nur senken.
+OBERGRENZE = 0
 
 
 def test_offene_funde_unter_obergrenze():
@@ -37,7 +37,9 @@ def test_menge_an_jeder_laterne():
 
 
 def test_beispiele_des_autors_werden_gefunden():
+    # Gefunden wird das Beispiel weiter; seit 11.12.2026 steht es mit Grund in GEPRUEFT (Nachspiel).
+    alle = {f.schluessel for f in tg.funde()}
+    assert any(s.startswith("menge:Plakat an Laterne:riverton-aussen.") for s in alle)
     schluessel = {f.schluessel for f in _offen()}
-    assert any(s.startswith("menge:Plakat an Laterne:riverton-aussen.") for s in schluessel)
     # Die Bühne in Riverton sperrt seit 8.12.2026 abends (Katalog kollision true): kein Fund mehr.
     assert not any(s.startswith("buehne_kollision:ca7Buehne:karte.riverton.aussen") for s in schluessel)

@@ -43,6 +43,14 @@ OHNE = re.compile(
 )
 
 GEPRUEFT: dict[str, str] = {
+    # Hauptweg (11.12.2026): Nachrichten auf dem Telefon nennen die Absenderin, sie ist nicht da.
+    "aufzaehlung:mae:crossroads-raststaette.nova_bitte@crossroads.raststaette": (
+        "Nachricht von Mae aufs Telefon"
+    ),
+    "aufzaehlung:mutter:silicon-bay-aussen.hotel_morgen@siliconBay.aussen": "Nachricht von Mama aufs Telefon",
+    "aufzaehlung:notzeltjunge:silicon-bay-aussen.hotel_morgen@siliconBay.aussen": (
+        "„im Notzelt“ in Mamas Nachricht ist der Ort in Port Delacroix, keine Figur"
+    ),
     # Spieltest-Helfer 8.12.2026 abends, jede Zeile gelesen: der Name steht im Satz, die Figur ist nicht da.
     "aufzaehlung:ray:crossroads-raststaette.varianten_tisch@crossroads.raststaette": (
         "„von Ray“: Herkunft des Bretts"

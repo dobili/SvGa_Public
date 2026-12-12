@@ -37,7 +37,10 @@ VAR feierGesehen = false
 VAR hankGetroffen = false
 VAR priyaGetroffen = false
 VAR reiheHankBestanden = false
+// App setzt …Fehlerfrei neben …Bestanden (S4, 11.12.2026): Lob „alles richtig“ nur ohne Fehler und Hilfe.
+VAR reiheHankFehlerfrei = false
 VAR reihePriyaBestanden = false
+VAR reihePriyaFehlerfrei = false
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
@@ -139,6 +142,13 @@ Und wenn du deine Mutter siehst: Big Joe lässt grüßen. #sprecher:bigJoe #stim
 Und dass es ihm leidtut. #sprecher:bigJoe #stimmung:ernst #pause:2
 Was tut ihm leid? #sprecher:juno #stimmung:ueberrascht
 Du weißt es nicht. #sprecher:erzaehler
+// Plausibilität Akt 2 (11.12.2026): Was aus dem Freundschaftsturnier wurde, hörte nur, wer Big Joe
+// zweimal ansprach. Jetzt fragt Juno beim ersten Treffen, Big Joe ist froh um das andere Thema.
+~ turnierErklaert = true
+Er antwortet nicht. Er rückt das Stahlbrett zurecht, eine Handbreit. #sprecher:erzaehler
+Und das Freundschaftsturnier? Vier Bretter, hat der Coach geschrieben. #sprecher:juno #stimmung:nachdenklich
+Euer Coach hat heute früh abgesagt. Ohne Unterschrift kein Bus. #sprecher:bigJoe #stimmung:nachdenklich
+Aber wer schon mal hier ist, spielt. Das ist dann unser Turnier. #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 === big_joe_reihe_offen ===
@@ -255,7 +265,7 @@ Big Joe lacht so laut, dass die Fenster klirren. #sprecher:erzaehler
 // Das Stahlbrett steht seit dem Kauf in seiner Garage (ironwood-aussen.kauf).
 === big_joe_nach_kauf ===
 Big Joe sitzt auf einem Stuhl zwischen den Kartons und reißt Klebeband ab. Das Geräusch hallt durch den leeren Raum. #sprecher:erzaehler
-{~Die Garage ist eng, Kumpel, aber sie gehört uns. Hier hole ich nur noch, was uns gehört.|Dreißig Jahre, Kumpel. Und die Kisten sind in zwei Stunden gepackt.|Laurie hat gesagt, sie hilft beim Streichen. Die Garage kriegt Grün, wie das Geländer bei Ruth.} #sprecher:bigJoe #stimmung:nachdenklich
+{~Die Garage ist eng, Kumpel, aber sie gehört uns. Hier hole ich nur noch, was uns gehört.|Dreißig Jahre, Kumpel. Und die Kisten sind in zwei Stunden gepackt.|Laurie hat gesagt, sie hilft beim Streichen. Die Garage kriegt Grün, wie die Blumenkästen bei Ruth.} #sprecher:bigJoe #stimmung:nachdenklich
 + {mamaSpielt and not feierGesehen} [„Wird noch gefeiert?“]
     // Wer die Feier abgelehnt hat, kann sie nachholen (Nebenquest ironwood.feier), jetzt in der Garage.
     In der Garage, Kumpel. Schinken haben wir noch. #sprecher:bigJoe #stimmung:lacht
@@ -608,14 +618,14 @@ Ein Schachbrett aus Stahl. Die Felder hell geschliffen und dunkel angelassen, di
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Hank, sonst wie bisher.
 === hank_reihe_danach ===
 {not reiheHankBestanden: -> hank}
-Alle gefesselt. Keiner ist weggelaufen. #sprecher:hank #stimmung:laechelt
+{reiheHankFehlerfrei:Alle gefesselt. Keiner ist weggelaufen.|Gefesselt ist gefesselt. Da läuft keiner mehr weg.} #sprecher:hank #stimmung:laechelt
 Jetzt Priya. Die rechnet dir Spieße vor, bis dir der Kopf brummt. #sprecher:hank #stimmung:neutral
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Priya, sonst wie bisher.
 === priya_reihe_danach ===
 {not reihePriyaBestanden: -> priya}
-Statik hält! Jeder Spieß saß. #sprecher:priya #stimmung:froh
+{reihePriyaFehlerfrei:Statik hält! Jeder Spieß saß.|Statik hält! Die Spieße saßen.} #sprecher:priya #stimmung:froh
 Jetzt fehlt nur noch Big Joe. Um die Nadel spielt er selbst. #sprecher:priya #stimmung:laechelt
 -> END
 

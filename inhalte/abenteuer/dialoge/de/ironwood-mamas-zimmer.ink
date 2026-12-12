@@ -84,6 +84,8 @@ Die Schrift wird erwachsener. Die letzte beschriebene Seite: „Finale. 12. Mai 
 Und darunter nichts. Danach nur leere Seiten. #sprecher:erzaehler #musik:aus
 Mehr als die Hälfte des Hefts. #sprecher:erzaehler #pause:2
 Sie hat es mir dagelassen. Ich glaube, sie wollte, dass jemand weiterschreibt. #sprecher:omaRuth #stimmung:nachdenklich
+// Plausibilität Akt 2 (11.12.2026): Das Heft wurde nie übergeben, das Tagebuch führt es danach.
+Sie legt es dir in die Hände. Nimm es mit. Vielleicht schreibst du weiter. Oder sie. #sprecher:omaRuth #stimmung:laechelt
 Draußen leuchtet der Himmel über dem Werk orange auf. Das Fauchen kommt einen Atemzug später. #sprecher:erzaehler #licht:ironwood #klang:hochofen
 {abschiedGesehen: -> heimfahrt}
 Drei Sätze nach jeder Partie. Deine Mutter war eine ordentliche Spielerin, {held}. #sprecher:ambrose #stimmung:still

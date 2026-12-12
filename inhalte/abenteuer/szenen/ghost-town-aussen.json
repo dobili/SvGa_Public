@@ -586,22 +586,30 @@
     {
       "name": "hotelTuer",
       "feld": [15, 34],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "hotelTuer",
       "feld": [16, 34],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "postTuer",
       "feld": [13, 11],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "barbierTuer",
       "feld": [43, 11],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "start",
@@ -639,8 +647,24 @@
       "feld": [50, 34]
     },
     {
+      "name": "grab",
+      "feld": [51, 34]
+    },
+    {
+      "name": "grab",
+      "feld": [50, 35]
+    },
+    {
       "name": "sternenhimmel",
       "feld": [47, 20]
+    },
+    {
+      "name": "sternenhimmel",
+      "feld": [46, 20]
+    },
+    {
+      "name": "sternenhimmel",
+      "feld": [48, 20]
     },
     {
       "name": "goldmine",
@@ -795,5 +819,33 @@
     [55, 37],
     [55, 38],
     [55, 39]
+  ],
+  "verkehr": [
+    {
+      "name": "ueberlandbus",
+      "art": "bus",
+      "route": [
+        [-4, 22],
+        [60, 22]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [51, 22],
+      "bilder": ["bus_6"],
+      "piste": true
+    },
+    {
+      "name": "grosseSeen",
+      "art": "bus",
+      "route": [
+        [-4, 22],
+        [60, 22]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [51, 22],
+      "bilder": ["bus_6"],
+      "piste": true
+    }
   ]
 }

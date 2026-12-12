@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { leererAbenteuerstand } from "../../src/abenteuer/regeln/spielstand";
-import { Planer } from "./planer";
+import { Planer, type Ziel } from "./planer";
 import { ladeSpieldaten } from "./welt";
 
 const AUSGANG = "wegDelacroixDesert.felsbogen.weiterDesert";
@@ -95,5 +95,50 @@ describe("Sturer Spieler (DURCHLAUF_NUR_HAUPTQUEST)", () => {
     const sonst = new Planer(daten).naechstes(stand);
     expect(stur?.grund).toBe("Beginn von summitCity.endspiel");
     expect(sonst?.grund).not.toBe("Beginn von summitCity.endspiel");
+    // Mit dem Hinweis „Was jetzt?“ im Tagebuch folgt auch der gewöhnliche Spieler dem Pfeil zum
+    // Diner, über den Highway statt mit dem Zug zurück (Akt-4-Lauf, 10.12.2026).
+    const mitHinweis = {
+      ...stand,
+      dialogvariablen: Object.fromEntries(
+        ["ersterAbendGesehen", "ersteNachtGesehen", "junoGetroffen", "clubBeigetreten"].map((v) => [
+          v,
+          true,
+        ]),
+      ),
+    };
+    const gefolgt = new Planer(daten).naechstes(mitHinweis);
+    expect(gefolgt?.grund).toBe("Was jetzt?");
+    expect(gefolgt?.karte).toBe("wegDesertSummit.diner");
+  });
+});
+
+describe("Pendeln zwischen Nebenquests (Theo und Wärterhaus, 11.12.2026)", () => {
+  it("ein im eigenen Ort erschöpftes Ziel gilt auch unterwegs als erschöpft", () => {
+    const planer = new Planer(ladeSpieldaten());
+    const grund = leererAbenteuerstand(new Date(0), "Kim", null, false);
+    const auf = (karte: string) => ({
+      ...grund,
+      position: { karte, x: 10, y: 10, richtung: "unten" as const },
+      quests: [
+        {
+          kennung: "siliconBay.kellerclub",
+          schritt: 0,
+          erledigt: false,
+          angenommen: "2026-12-11T08:00:00.000Z",
+          erledigtAm: null,
+        },
+      ],
+    });
+    const innen = planer as unknown as {
+      hinweise: (s: unknown, a: string) => Ziel[];
+      frei: (k: string, h: number) => boolean;
+    };
+    const theo = (karte: string) =>
+      innen.hinweise(auf(karte), "rest").find((z) => z.name === "theoKeller") as Ziel;
+    // Fünf vergebliche Versuche in Silicon Bay (Theo nachts fort).
+    for (let i = 0; i < 5; i++) planer.merke(theo("siliconBay.aussen"));
+    const unterwegs = theo("wegIronwoodSilicon.glasbruecke");
+    expect(innen.frei(unterwegs.schluessel, 5)).toBe(true);
+    expect(innen.frei(unterwegs.heim ?? "", 5)).toBe(false);
   });
 });

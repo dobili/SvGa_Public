@@ -23,7 +23,7 @@ import {
   type Zielangabe,
 } from "../../src/abenteuer/oberwelt/zielsuche";
 import type { Abenteuerstand } from "../../src/abenteuer/schnittstelle/spielstand";
-import { einstiegeZu } from "./einstiege";
+import { einstiegeZu, faehrtFort } from "./einstiege";
 import { signatur } from "./lage";
 import {
   ausgaengeVon,
@@ -51,12 +51,13 @@ export interface Ziel {
   readonly grund: string;
   /** Schlüssel, unter dem der Versuch gezählt wird. */
   readonly schluessel: string;
+  /** Schlüssel im Ort des Ziels: dort erschöpft, überall (Pendeln Theo–Wärterhaus, 11.12.2026). */
+  readonly heim?: string;
 }
 
 /**
- * Dinge, die der Spieler nicht anfasst („karte.name“, durch Komma getrennt), etwa
- * crossroads.aussen.viehgatter, damit der Lauf nicht die Abkürzung über die Alte Minenstraße nimmt,
- * sondern durch Pinewood Camp geht (Nachtauftrag 19.11.2026).
+ * Dinge, die der Spieler nicht anfasst („karte.name“), etwa crossroads.aussen.viehgatter: keine
+ * Abkürzung über die Alte Minenstraße, sondern durch Pinewood Camp (Nachtauftrag 19.11.2026).
  */
 const OHNE = new Set(
   (process.env.DURCHLAUF_OHNE ?? "")
@@ -82,7 +83,7 @@ const KREIS_AB = 8;
 const KREIS_GROB_AB = 20;
 
 /** Der Stand der Hauptgeschichte: Schritte der Hauptquests, Akt und Szene. */
-function hauptsignatur(daten: Spieldaten, stand: Abenteuerstand): string {
+export function hauptsignatur(daten: Spieldaten, stand: Abenteuerstand): string {
   const haupt = new Set(daten.quests.filter((q) => q.haupt).map((q) => q.kennung));
   return JSON.stringify([
     stand.quests.filter((q) => haupt.has(q.kennung)).map((q) => [q.kennung, q.schritt, q.erledigt]),
@@ -189,7 +190,7 @@ export class Planer {
   }
 
   /** Ziele aus dem Zielhinweis des Spiels und dem Beginn der nächsten Hauptquest. */
-  private hinweise(stand: Abenteuerstand, art: "haupt" | "rest" | "stur"): Ziel[] {
+  protected hinweise(stand: Abenteuerstand, art: "haupt" | "rest" | "stur"): Ziel[] {
     // Versuche zählen je Queststand und je Ort, an dem der Held steht: Ein Fehlversuch in
     // Riverton soll den Weg von Ironwood aus nicht verbrauchen.
     const hier = findeKarte(this.daten, stand.position.karte)?.ort.kennung ?? "";
@@ -201,17 +202,17 @@ export class Planer {
       .filter((q) => !q.erledigt)
       .map((q) => ({ q, d: this.daten.quests.find((x) => x.kennung === q.kennung) }))
       .sort((x, y) => y.q.angenommen.localeCompare(x.q.angenommen));
-    // Beim Rest zuerst der Beginn der nächsten Hauptquest (die Geschichte geht weiter), dann die
-    // Nebenquests: Sonst lief der Spieler nach jedem Aktende für Nebenquests weit zurück.
-    // Anfänge, die in der Geschichte erst später dran sind (der Epilog in Maple Falls), kommen
-    // nach den laufenden Nebenquests: Sonst lief der Spieler zum Epilog, während die Hauptquest
-    // auf eine Nebenquest wartete (Mira auf den Brief von Mr. Okoro, 20.11.2026).
-    // „stur“ (nurHauptquest): nur die Anfänge, die jetzt dran sind, keine Nebenquests.
+    // Beim Rest zuerst der Beginn der nächsten Hauptquest, dann die Nebenquests (sonst lief der
+    // Spieler nach jedem Aktende weit zurück); spätere Anfänge (Epilog) nach den laufenden
+    // Nebenquests (Mira wartet auf den Brief von Mr. Okoro, 20.11.2026). „stur“: nur Anfänge.
     const anfaenge = art === "haupt" ? [] : this.naechsteHauptquests(stand);
     const angaben: { a: Zielangabe; grund: string }[] = anfaenge.filter((h) => !h.spaeter);
-    const ohne = art !== "haupt" && !laufend.some(({ d }) => d?.haupt === true);
+    // Lücke zwischen Hauptquests: „Was jetzt?“ vorn wie im Tagebuch (zielsuche.ts zielangaben),
+    // auch für „haupt“ und neben Nebenquests: Kam es erst nach dem Umsehen, nahm der Spieler in
+    // Desert Springs den Zug statt den Highway zu Zoe (Akt-4-Lauf, 10.12.2026).
+    const ohne = !laufend.some(({ d }) => d?.haupt === true);
     const luecke = ohne ? lueckenziel(stand.dialogvariablen, stand.quests) : null;
-    if (luecke) angaben.unshift({ a: luecke.angabe, grund: "Was jetzt?" }); // wie im Spiel (Abe)
+    if (luecke) angaben.unshift({ a: luecke.angabe, grund: "Was jetzt?" });
     for (const { q, d } of art === "stur" ? [] : laufend) {
       const schritt = d?.schritte[q.schritt] as Schritt | undefined;
       const a =
@@ -221,10 +222,6 @@ export class Planer {
       if (a) angaben.push({ a, grund: art === "haupt" ? "Zielhinweis" : "Zielhinweis Nebenquest" });
     }
     if (art === "rest") angaben.push(...anfaenge.filter((h) => h.spaeter));
-    if (art === "haupt" && laufend.length === 0) {
-      // Lücke zwischen zwei Quests: das Ziel aus „Was jetzt?“ (wie im Spiel).
-      angaben.push(...zielangaben(stand, daten).map((a) => ({ a, grund: "Zielhinweis" })));
-    }
     return angaben.flatMap(({ a, grund }) => {
       const karte = zielkarte(a, this.bilder);
       if (!karte) return [];
@@ -233,6 +230,7 @@ export class Planer {
         name,
         grund,
         schluessel: `hin|${sig}|${k}|${name ?? ""}`,
+        heim: `hin|${questsignatur(stand)}|${findeKarte(this.daten, k)?.ort.kennung}|${k}|${name ?? ""}`,
       });
       if (a.objekt) return [ziel(a.objekt)];
       // Nur die Karte bekannt: Wer führt dort zum Knoten des Questschritts (einstiege.ts)?
@@ -310,10 +308,12 @@ export class Planer {
       this.dingeMerker.clear();
     }
     let liste = this.dingeMerker.get(karte);
+    const ort = findeKarte(this.daten, karte)?.ort.kennung ?? "";
     if (!liste) {
       liste = kartenwissen(this.daten, karte, stand).dinge.filter(
         (d) =>
           !OHNE.has(`${karte}.${d.name}`) &&
+          !faehrtFort(ort, d.figur?.dialog ?? d.regel?.dialog) &&
           (d.figur !== null ||
             (d.regel !== null && ["gegenstand", "dialog"].includes(d.regel.art))),
       );
@@ -377,12 +377,12 @@ export class Planer {
     this.versuche.set(`um|${haupt}|${stand.position.karte}|`, 1);
     const erreichbar = (z: Ziel) =>
       this.frei(z.schluessel, VERSUCHE_HINWEIS) &&
+      this.frei(z.heim ?? "", VERSUCHE_HINWEIS) &&
       (z.karte === stand.position.karte || this.weg(stand, z.karte) !== null);
     const hauptziel = this.hinweise(stand, "haupt").find(erreichbar);
     if (hauptziel) return hauptziel;
-    // Sturer Spieler: gleich zum Beginn der nächsten Hauptquest, die dran ist (Ab Akt 4 zog der
-    // Lauf sonst Nebenquests vor, 1.12.2026); danach wie sonst, weil manche Hauptquest auf eine
-    // Nebenquest wartet (Mira auf den Brief von Mr. Okoro).
+    // Sturer Spieler: gleich zum Beginn der nächsten Hauptquest (1.12.2026); danach wie sonst,
+    // weil manche Hauptquest auf eine Nebenquest wartet.
     const stur = this.nurHauptquest ? this.hinweise(stand, "stur").find(erreichbar) : undefined;
     if (stur) return stur;
     // Der Hinweis der Hauptquest führt gerade nicht weiter (Tür zu, schon alles versucht): erst

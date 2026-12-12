@@ -107,8 +107,9 @@ Ein Kahn ohne Fracht ist ein Haus ohne Leute. #sprecher:ruben #stimmung:laechelt
 -> END
 
 === kahnrennen_angebot ===
-Am Kai schwimmen drei Spielzeugkähne aus Holz. Ein Junge, Finn, und zwei andere Kinder knien an der Kante. #sprecher:erzaehler
-Ich bin Schiedsrichter. Wer an der Tafel zwei Kähne mit einem Zug trifft, darf den Startschuss geben. #sprecher:ruben #stimmung:laechelt
+// Plausibilität Akt 2 (11.12.2026): Den Namen des Jungen kennt {held} noch nicht; Ruben nennt ihn.
+Am Kai schwimmen drei Spielzeugkähne aus Holz. Ein Junge und zwei andere Kinder knien an der Kante. #sprecher:erzaehler
+Den großen Kahn hat Finn gebaut, der Junge da. Ich bin Schiedsrichter. Wer an der Tafel zwei Kähne mit einem Zug trifft, darf den Startschuss geben. #sprecher:ruben #stimmung:laechelt
 + [An die Kreidetafel]
     ~ beginneAufgaben("lockport.kahnrennen")
     -> END

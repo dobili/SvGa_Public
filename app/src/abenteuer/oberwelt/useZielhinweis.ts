@@ -23,8 +23,8 @@ import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { szeneAus, type Oberweltkern } from "./kern";
 import type { Weltdaten } from "./weltdaten";
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
-import { kartenbildAus, verfolgtesZiel, wegweiser, zielkarte, type Feld } from "./zielsuche";
-import type { Kartenbild } from "./zielsuche";
+import { kartenbildAus, verfolgteZiele, wegweiser, zielkarte, type Feld } from "./zielsuche";
+import type { Kartenbild, Zielangabe } from "./zielsuche";
 import { ausgangsziel, ortsstufen } from "./zielwege";
 import { useTagesbrief } from "./useTagesbrief";
 
@@ -66,8 +66,16 @@ async function kartenbilderDesOrtes(ort: Ortdaten, w: Weltdaten): Promise<Karten
  * Beispiel: im Zimmer, verfolgt „Mama ist in der Küche“ → Feld des Auslösers „treppeUnten“.
  */
 export async function zielfeld(w: Weltdaten, stand: Abenteuerstand): Promise<Feld | null> {
-  const angabe = verfolgtesZiel(stand, w.daten);
-  if (!angabe) return null;
+  // Erst das Schrittziel, dann der Einstieg der Quest (Erinnerungen, zielsuche.ts verfolgteZiele).
+  for (const angabe of verfolgteZiele(stand, w.daten)) {
+    const feld = await feldZu(w, angabe);
+    if (feld) return feld;
+  }
+  return null;
+}
+
+/** Das Feld des Hinweises für eine Zielangabe, oder null, wenn kein Weg dorthin führt. */
+async function feldZu(w: Weltdaten, angabe: Zielangabe): Promise<Feld | null> {
   const ort =
     angabe.ort ?? (angabe.karte ? findeKarte(w.daten, angabe.karte)?.ort.kennung : undefined);
   const stufen = ort ? ortsstufen(w.daten, w.ort.kennung, ort) : [[w.ort.kennung]];

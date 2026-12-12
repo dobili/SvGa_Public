@@ -7282,50 +7282,6 @@
     },
     {
      "id": 2,
-     "name": "zurueckSilicon",
-     "type": "ausloeser",
-     "x": 224,
-     "y": 64,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
-     "id": 3,
-     "name": "zurueckSilicon",
-     "type": "ausloeser",
-     "x": 240,
-     "y": 64,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
-     "id": 4,
-     "name": "weiterDeich",
-     "type": "ausloeser",
-     "x": 224,
-     "y": 1168,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
-     "id": 5,
-     "name": "weiterDeich",
-     "type": "ausloeser",
-     "x": 240,
-     "y": 1168,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
-     "id": 6,
      "name": "tafel",
      "type": "ausloeser",
      "x": 272,
@@ -7336,7 +7292,7 @@
      "visible": true
     },
     {
-     "id": 7,
+     "id": 3,
      "name": "fundFlaschenpost",
      "type": "ausloeser",
      "x": 128,
@@ -7347,7 +7303,7 @@
      "visible": true
     },
     {
-     "id": 8,
+     "id": 4,
      "name": "ereignisKapitaen",
      "type": "ausloeser",
      "x": 272,
@@ -7358,7 +7314,7 @@
      "visible": true
     },
     {
-     "id": 9,
+     "id": 5,
      "name": "ladung",
      "type": "ausloeser",
      "x": 208,
@@ -7369,7 +7325,7 @@
      "visible": true
     },
     {
-     "id": 10,
+     "id": 6,
      "name": "delfin",
      "type": "ausloeser",
      "x": 336,
@@ -7380,7 +7336,7 @@
      "visible": true
     },
     {
-     "id": 11,
+     "id": 7,
      "name": "seite02",
      "type": "ausloeser",
      "x": 336,
@@ -7391,7 +7347,7 @@
      "visible": true
     },
     {
-     "id": 12,
+     "id": 8,
      "name": "finchTurmA",
      "type": "ausloeser",
      "x": 144,
@@ -7400,6 +7356,74 @@
      "height": 16,
      "rotation": 0,
      "visible": true
+    },
+    {
+     "id": 9,
+     "name": "relingBug",
+     "type": "ausloeser",
+     "x": 224,
+     "y": 1232,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 10,
+     "name": "relingBug",
+     "type": "ausloeser",
+     "x": 240,
+     "y": 1232,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 11,
+     "name": "relingHeck",
+     "type": "ausloeser",
+     "x": 208,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "ankunft",
+       "type": "string",
+       "value": "14,4"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "unten"
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "name": "relingHeck",
+     "type": "ausloeser",
+     "x": 256,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "ankunft",
+       "type": "string",
+       "value": "15,4"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "unten"
+      }
+     ]
     },
     {
      "id": 13,
@@ -11283,7 +11307,7 @@
      "id": 178,
      "name": "sd12Kombuese",
      "type": "moebel",
-     "x": 288,
+     "x": 281,
      "y": 384,
      "width": 48,
      "height": 32,

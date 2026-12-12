@@ -185,8 +185,9 @@ Im Wärterhaus steht eine alte Linse aus dickem Glas auf einem Ständer, so gro�
     Ein Mann mit Netznadel steht in der Tür und kommt herein. #sprecher:erzaehler #gehe:abeWaerterhaus>held
     Abe Lindgren, ich pass hier auf den Turm auf. #sprecher:abe #stimmung:laechelt
 }
-Die hat hundert Schiffe heimgebracht. Nimm sie mit. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
-Ich hab eine neue. #sprecher:abe #stimmung:laechelt
+// Plausibilität (11.12.2026): Abe hat einen Grund, die Linse herzugeben (die neue brennt, die alte soll nicht im Schuppen verstauben).
+Die hat hundert Schiffe heimgebracht. Seit die neue brennt, steht sie hier nur im Staub. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
+Du bist unterwegs nach Hause, irgendwann. Nimm sie mit, dann leuchtet sie noch einem heim. #sprecher:abe #stimmung:laechelt
 {not abeGetroffen:
     Draußen am Turm steht mein Brett. Komm vorbei, bevor du weiterziehst. #sprecher:abe #stimmung:laechelt
 }
@@ -222,6 +223,8 @@ Der Weg führt zurück nach Süden, nach Ghost Town. #sprecher:erzaehler
 }
 ~ weltschachtagBegonnen = true
 Am Ufer steht eine Bühne mit zwei Fahnen, schwarz und weiß. Davor eine lange Tafel mit fünf Brettern. Die Gegner warten im Schatten der Bühne und setzen sich, sobald du anfängst; du kennst jeden von ihnen. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Grund, warum die Gegner aus fünf Städten am See sitzen.
+Sie sind alle unterwegs zur Meisterschaft in der Capital Arena. Die Sonderfähre zum Weltschachtag hat sie hier abgesetzt. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren, Leuchtturmwärter. Heute bin ich auch Schiedsrichter. #sprecher:abe #stimmung:laechelt
@@ -446,7 +449,8 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     ~ wandererSeite02Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        Salz am Rand. Die ist mit der Fähre gefahren, weiter als ich je gekommen bin. #sprecher:wanderer #stimmung:laechelt
+        // Plausibilität Nebenquests (11.12.2026): Er verliert die Seiten selbst unterwegs (wanderer_erstes); diese riss ihm der Wind auf der Fähre weg.
+        Salz am Rand. Die hat mir der Wind auf der Fähre aus der Hand gerissen. Ich dachte, sie ist im See. #sprecher:wanderer #stimmung:laechelt
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1

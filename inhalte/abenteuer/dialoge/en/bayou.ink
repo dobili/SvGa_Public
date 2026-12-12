@@ -13,6 +13,8 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Nebel nur morgens (Theron: „Morgens, wenn der Nebel liegt“); die App setzt tageszeit.
+VAR tageszeit = "tag"
 VAR hatGummistiefel = false
 VAR theronGetroffen = false
 VAR varianteNebelschachGelernt = false
@@ -54,7 +56,7 @@ There's no check, because half the time you can't even see the attacker. Whoever
 ->->
 
 === theron_angebot ===
-The fog's still down. One game before it lifts? #sprecher:theron #stimmung:laechelt
+{tageszeit == "morgen":The fog's still down. One game before it lifts?|The fog's gone. Doesn't matter: I'll only tell you what your pieces can see. One game?} #sprecher:theron #stimmung:laechelt
 + [“Let's play in the fog.”]
     ~ beginnePartie("bayou.nebelschach")
     -> END
@@ -91,7 +93,9 @@ The fog's still down. One game before it lifts? #sprecher:theron #stimmung:laech
 = nebelhorn
 {nebelhornGeschenkt: -> END}
 ~ nebelhornGeschenkt = true
+// Plausibilität (11.12.2026): Theron hat ein neues Horn; das alte gibt er nach der Nebelpartie her.
 He hands you a dented horn from the airboat. #sprecher:erzaehler
+The old one. There's been a new one on the boat since summer, this one sounds off. Anyone who plays in the fog like you should have one. #sprecher:theron #stimmung:laechelt
 In the fog you call instead of looking. Then the others answer, and you know where they are. #sprecher:theron #stimmung:laechelt
 ~ gibFund("nebelhorn")
 -> END
@@ -102,8 +106,8 @@ In the fog you call instead of looking. Then the others answer, and you know whe
     -> END
 }
 ~ bayouNebelGesehen = true
-Thick fog lies over the water. Somewhere something splashes, somewhere a bird calls. #sprecher:erzaehler
-You can barely see three boat lengths. That's roughly what fog chess feels like. #sprecher:erzaehler
+{tageszeit == "morgen":Thick fog lies over the water. Somewhere something splashes, somewhere a bird calls.|Shreds of the morning fog still hang between the cypresses. Somewhere something splashes, somewhere a bird calls.} #sprecher:erzaehler
+{tageszeit == "morgen":You can barely see three boat lengths. That's roughly what fog chess feels like.|In the mornings, they say here, you can barely see three boat lengths. That's roughly what fog chess feels like.} #sprecher:erzaehler
 -> END
 
 === zurueck_delacroix ===

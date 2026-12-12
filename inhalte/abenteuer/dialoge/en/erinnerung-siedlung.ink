@@ -128,7 +128,7 @@ Twice I have to stop. #sprecher:ambrose #stimmung:jung
 “40. King takes g3.” #sprecher:erzaehler #pause
 Below it I wanted to write that I had forgiven him. Somewhere around move twenty, without noticing. #sprecher:ambrose #stimmung:jung
 The hand won't do it anymore. #sprecher:ambrose #stimmung:jung
-Give the letter to the post rider. He's to take it north, someone is waiting there. #sprecher:ambrose #stimmung:jung
+Give the letter to the post rider, over in the saloon. He's to take it north, someone is waiting there. #sprecher:ambrose #stimmung:jung
 Who? #sprecher:gideon #stimmung:ueberrascht
 An unbearable man. The best opponent I ever had. #sprecher:ambrose #stimmung:jung
 And the board, Mister? Who should I give it to? #sprecher:gideon #stimmung:traurig
@@ -159,6 +159,6 @@ He cooled a stranger's forehead for three days. #sprecher:ambrose #stimmung:laec
 For a hundred and sixty years I thought of Hale. Every day. #sprecher:ambrose #stimmung:nachdenklich
 And not once of the blacksmith. #sprecher:ambrose #stimmung:nachdenklich
 I wasn't waiting for the wrong man. Only ever for the one, and that's unfair. #sprecher:ambrose #stimmung:friedlich
-Tomorrow you'll finish it. You and {rivalin:young Miss Hale|young Master Hale}. #sprecher:ambrose #stimmung:friedlich
+Tomorrow you'll finish it, over in the saloon. You and {rivalin:young Miss Hale|young Master Hale}. #sprecher:ambrose #stimmung:friedlich
 I'll watch. That's lovelier than I expected. #sprecher:ambrose #stimmung:friedlich
 -> END

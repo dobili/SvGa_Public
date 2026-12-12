@@ -18,7 +18,8 @@ Drei Befunde:
   Zeile sicher schon jemand steht (der Held oder eine Figur mit nur einer möglichen Lage; Durchlauf
   wie sichtbarkeit.py).
 
-Ausnahmen mit Grund in GEPRUEFT (Schlüssel aus ``Fund.schluessel``). Dauertest:
+Ausnahmen mit Grund in GEPRUEFT (Schlüssel aus ``Fund.schluessel``; bei „gehe“ Datei und Ink-Knoten
+statt Zeilennummer, damit eingefügte Zeilen den Eintrag nicht veralten lassen). Dauertest:
 pipeline/tests/test_abenteuer_feldbelegung.py („0 Befunde“).
 
 Aufruf: ``python -m pipeline.abenteuer.feldbelegung``.
@@ -40,7 +41,7 @@ STUNDEN = range(24)
 
 # Schlüssel → Grund. Nur eintragen, wenn zwei Figuren auf einem Feld gewollt sind.
 GEPRUEFT: dict[str, str] = {
-    "gehe:summit-city-huette.ink:449@summitCity.huette@6,6:victorHuette+mutterHuette": (
+    "gehe:summit-city-huette.victor_krise@summitCity.huette@6,6:victorHuette+mutterHuette": (
         "Nie zugleich: {rivale} sitzt im Ohrensessel nur bei der Partie gegen Ward (victor_krise, vor "
         "Victors Seite); Mama ist erst ab victorSeiteGegeben in der Hütte (orte.json "
         "summitCity.mutterHuette) und setzt sich dann in denselben Sessel (Spieltest S5, 9.12.2026)"
@@ -186,8 +187,11 @@ def _durchlaufe(lauf: sicht.Lauf, einstieg: Einstieg, funde: dict[str, Fund]) ->
         if (gelesen := sicht._zeile_lesen(zeile)) is not None:
             tags = sicht._tags(gelesen[1])
             for wer, feld, dort in zeilenfunde(lauf, stand, tags):
-                ort = f"{datei}.ink:{zeile.nummer}@{lauf.karte.kennung}"
-                fund = Fund("gehe", ort, feld, (wer, dort), gelesen[0][:60])
+                # Knoten statt Zeilennummer: Der Schlüssel in GEPRUEFT bleibt stabil, wenn
+                # darüber Zeilen eingefügt werden (Meldung S2, 11.12.2026: :449 → :451).
+                ort = f"{datei}.{zeile.knoten}@{lauf.karte.kennung}"
+                angabe = f"Zeile {zeile.nummer}: {gelesen[0][:60]}"
+                fund = Fund("gehe", ort, feld, (wer, dort), angabe)
                 funde.setdefault(fund.schluessel, fund)
             stand = sicht._bewege(lauf, stand, tags)
         for weiter in sorted(fluss.nachfolger.get(index, ())):

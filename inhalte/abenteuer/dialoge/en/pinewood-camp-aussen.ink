@@ -41,6 +41,8 @@ VAR ausgangPinewoodCampHollis = ""
 VAR kioskGesehen = false
 // Aus weg-crossroads-pinewood.ink: Wer beim Lebendschach im Wald kommandiert hat, kennt Ezra schon.
 VAR lebendschachGesehen = false
+// Plausibilität Nebenquests (11.12.2026): „Feldherr“ nur, wenn der Held auf der Lichtung kommandiert hat (setzt weg-crossroads-pinewood.ink).
+VAR lebendschachBelohnt = false
 // Aus cedar-creek-aussen.ink: die Sternennacht am Steg ist freiwillig.
 VAR sternennachtGesehen = false
 // Gutachten M3.4: „Es ist still“ (Kapitel 54, Schluss) fällt beim Eintritt ins Camp, nicht am Rangerhaus.
@@ -107,7 +109,7 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
 A young man with a whistle around his neck and a clipboard under his arm comes running up. #sprecher:erzaehler
-{lebendschachGesehen:There you are! Our general from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
+{lebendschachBelohnt:There you are! Our general from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
 === ezra_regeln ===
@@ -290,6 +292,8 @@ That was always everything. #sprecher:ambrose #stimmung:friedlich #pause:2
 = stern
 A star falls above you. Mae cries out. #sprecher:erzaehler #klang:sternschnuppe
 You make a wish and know it won't come true. That's all right. #sprecher:erzaehler
+// Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
+Juno wrote that you’re heading to Ghost Town tomorrow. The dirt road behind the camp goes there, twenty miles. #sprecher:mae #stimmung:nachdenklich
 -> END
 
 === lagerfeuer_alltag ===
@@ -297,6 +301,11 @@ You make a wish and know it won't come true. That's all right. #sprecher:erzaehl
 -> tandem_angebot
 
 === tandem_angebot ===
+// Plausibilität Nebenquests (11.12.2026): Dex und Mae sind nachts zu Hause (Tagesablauf).
+{tageszeit == "nacht":
+    It's quiet by the fire. Dex and Mae are asleep; tandem will have to wait till tomorrow. #sprecher:erzaehler
+    -> END
+}
 Sam waves a knight. Dex and Mae are already sitting at the second board. #sprecher:erzaehler #gehe:sam>held
 Another round of Bughouse? I'll take the board next to you. #sprecher:sam #stimmung:froh
 {not abschiedGesehen:

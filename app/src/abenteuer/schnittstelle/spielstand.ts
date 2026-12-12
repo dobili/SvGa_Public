@@ -284,6 +284,8 @@ export interface Abenteuerstand {
   readonly aufgabenGesehen?: Readonly<Record<string, number>>;
   /** Farben aller begonnenen Partien, Weiß minus Schwarz (regeln/farbausgleich.ts). */
   readonly farbbilanz?: number;
+  /** Betretene Karten je Fassung; Vorstellungen laufen dort nicht wieder (regeln/vorstellungen.ts). */
+  readonly vorstellungen?: readonly string[];
   /** Stand je gespielter Runde (bestanden, Versuche), Grundlage für Clubstand.aufgabenreihe. */
   readonly runden: readonly Rundenstand[];
   /** Globale Ink-Variablen (über alle Szenen), etwa „ambroseVertrauen“: 3. */

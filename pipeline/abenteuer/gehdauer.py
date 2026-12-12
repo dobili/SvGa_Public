@@ -21,6 +21,11 @@ Weg die Manhattan-Strecke. Sie zählt mit dem Tempo der App:
 Eine Figur, die mit ``auftritt.wartet`` unsichtbar in einem Übergang wartet (orte.json,
 auftrittsbild.ts), beginnt ihren Weg dort (Mama in der Kantine Ironwood).
 
+Rückweg nach Partien (seit 11.12.2026, Lauf S4 zum Spielende): Die App öffnet nach einer Partie,
+Runde oder einem Simultan den Dialog ``danach`` (begegnungen.json, runden.json, letztes Brett eines
+Simultans) dort, wo der Held beim Start saß. Ein zweiter Durchgang geht diese Dialoge von jeder
+solchen Lage aus ab (Finale Capital Arena: von Tisch vier oder sechs zu Tisch eins).
+
 Seit dem Vorschlag des Autors (3.12.2026) begleitet die Kamera eine Figur, auf die „Weiter“ wartet
 (begleitkamera.ts); man sieht, dass noch etwas läuft. Deshalb ist Warten bis zwölf Sekunden
 erträglich: Die Zeile sperrt so lange wie ihr längster Weg, Befund ab GRENZE_MS (12 s), Hinweis ab
@@ -35,6 +40,8 @@ fünf Sekunden und Geprüftes).
 Abhängigkeiten: sichtbarkeit.py (Durchlauf und Lage), sichtbarkeit_karte.py, figurenort.py.
 """
 
+import json
+import re
 import sys
 from collections import deque
 from dataclasses import dataclass
@@ -60,6 +67,9 @@ GRENZE_MS = 12000
 HINWEIS_MS = 8000
 # Mit --alle zeigt die Liste auch Wege ab dieser Dauer (zur Übersicht).
 UEBERSICHT_MS = 5000
+
+# Start einer Partie, Runde oder eines Simultans in einer Ink-Zeile.
+START = re.compile(r'beginne(?:Partie|Aufgaben|Simultan)\("([^"]+)"\)')
 
 # Schlüssel „Datei.Knoten:wer>ziel@Karte“ → Grund.
 # Der frühere Eintrag zu Pruitt am Grab (ghost-town-aussen.grab_erstes) entfiel am 3.12.2026: Der
@@ -166,14 +176,25 @@ def _anfang(karte: Karte, einstieg: Einstieg, warten: dict[str, str]) -> sicht.S
     return sicht.Stand(frozenset(heldfelder(karte, einstieg)), lagen)
 
 
-def _durchlaufe(lauf: sicht.Lauf, einstieg: Einstieg, funde: list[Fund], warten: dict[str, str]) -> None:
-    """Geht die Zeilen eines Einstiegs ab (Breitensuche wie sichtbarkeit.py) und misst die Wege."""
+def _durchlaufe(
+    lauf: sicht.Lauf,
+    einstieg: Einstieg,
+    funde: list[Fund],
+    warten: dict[str, str],
+    anfang: sicht.Stand | None = None,
+    partien: dict[str, set[frozenset[Feld]]] | None = None,
+) -> None:
+    """Geht die Zeilen eines Einstiegs ab (Breitensuche wie sichtbarkeit.py) und misst die Wege.
+
+    ``anfang`` ersetzt die Lage zu Beginn (Rückweg nach einer Partie, siehe _nach_partien); in
+    ``partien`` landen je gestarteter Partie, Runde oder Simultan die Felder des Helden beim Start.
+    """
     datei, _, knoten = einstieg.dialog.partition(".")
     fluss = _fluss(DATEN, datei)
     start = fluss.namen.get((knoten,)) if fluss else None
     if start is None:
         return
-    schlange = deque([(start, _anfang(lauf.karte, einstieg, warten))])
+    schlange = deque([(start, anfang or _anfang(lauf.karte, einstieg, warten))])
     besucht = {start}
     while schlange:
         index, stand = schlange.popleft()
@@ -187,6 +208,9 @@ def _durchlaufe(lauf: sicht.Lauf, einstieg: Einstieg, funde: list[Fund], warten:
                     stelle = (datei, zeile.nummer, zeile.knoten, lauf.karte.kennung)
                     funde.append(Fund(*stelle, wer, ziel, laenge, ms, text))
             stand = sicht._bewege(lauf, stand, tags)
+        if partien is not None:
+            for kennung in START.findall(zeile.text):
+                partien.setdefault(kennung, set()).add(stand.held)
         for weiter in sorted(fluss.nachfolger.get(index, ())):
             if weiter not in besucht:
                 besucht.add(weiter)
@@ -200,19 +224,61 @@ def alle_wege(daten: Path = DATEN) -> list[Fund]:
     welt = lade_welt(daten)
     warten = wartende(daten)
     einmal: dict[tuple[str, int], Fund] = {}
-    for einstieg in sorted(set(einstiege), key=lambda e: (e.karte, e.dialog, e.art, e.name)):
-        karte = karten[einstieg.karte]
-        if karte.ort in welt.erinnerungsorte:
-            continue
-        lauf = sicht.Lauf(karte, [], set(), {})
+    reihe = [
+        e
+        for e in sorted(set(einstiege), key=lambda e: (e.karte, e.dialog, e.art, e.name))
+        if karten[e.karte].ort not in welt.erinnerungsorte
+    ]
+    gestartet: dict[str, dict[str, set[frozenset[Feld]]]] = {}
+    for einstieg in reihe:
+        lauf = sicht.Lauf(karten[einstieg.karte], [], set(), {})
         gefunden: list[Fund] = []
-        _durchlaufe(lauf, einstieg, gefunden, warten)
-        for fund in gefunden:
-            fund.einstieg = f"{einstieg.dialog} ({einstieg.art} {einstieg.name})".replace(" )", ")")
-            bekannt = einmal.get((fund.schluessel, fund.zeile))
-            if bekannt is None or fund.ms > bekannt.ms:
-                einmal[(fund.schluessel, fund.zeile)] = fund
+        _durchlaufe(lauf, einstieg, gefunden, warten, partien=gestartet.setdefault(einstieg.karte, {}))
+        _merke(einmal, gefunden, f"{einstieg.dialog} ({einstieg.art} {einstieg.name})".replace(" )", ")"))
+    _nach_partien(daten, karten, warten, gestartet, einmal)
     return sorted(einmal.values(), key=lambda f: (f.datei, f.zeile, f.wer))
+
+
+def _merke(einmal: dict[tuple[str, int], Fund], gefunden: list[Fund], herkunft: str) -> None:
+    """Je Zeile und Weg den längsten Fund behalten."""
+    for fund in gefunden:
+        fund.einstieg = herkunft
+        bekannt = einmal.get((fund.schluessel, fund.zeile))
+        if bekannt is None or fund.ms > bekannt.ms:
+            einmal[(fund.schluessel, fund.zeile)] = fund
+
+
+def danach_dialoge(daten: Path = DATEN) -> dict[str, str]:
+    """Kennung einer Begegnung, Runde oder eines Simultans → Dialog, den die App danach öffnet."""
+    begegnungen = json.loads((daten / "begegnungen.json").read_text(encoding="utf-8"))["begegnungen"]
+    runden = json.loads((daten / "runden.json").read_text(encoding="utf-8"))["runden"]
+    simultane = json.loads((daten / "partieformen.json").read_text(encoding="utf-8"))["simultan"]
+    danach = {e["kennung"]: e["danach"] for e in begegnungen + runden if e.get("danach")}
+    for s in simultane:
+        if s["begegnungen"] and s["begegnungen"][-1] in danach:
+            danach[s["kennung"]] = danach[s["begegnungen"][-1]]
+    return danach
+
+
+def _nach_partien(daten, karten, warten, gestartet, einmal) -> None:
+    """Zweiter Durchgang: Rückweg nach einer Partie (Wunsch des Hauptchats, 11.12.2026). Die App
+    öffnet den Dialog ``danach`` dort, wo der Held beim Start der Partie stand oder saß; im Finale
+    der Capital Arena saß er nach Runde 2 noch an Tisch vier, als die Turnierleiterin ihn an Tisch
+    eins schickte. Je Karte und Startlage wird dieser Dialog von dort aus abgegangen."""
+    danach = danach_dialoge(daten)
+    for kennung_karte, partien in sorted(gestartet.items()):
+        karte = karten[kennung_karte]
+        for kennung, lagen in sorted(partien.items()):
+            dialog = danach.get(kennung)
+            if not dialog:
+                continue
+            einstieg = Einstieg(dialog=dialog, karte=kennung_karte, art="danach", name=kennung)
+            for held in sorted(lagen, key=sorted):
+                lauf = sicht.Lauf(karte, [], set(), {})
+                anfang = sicht.Stand(held, _anfang(karte, einstieg, warten).lagen)
+                gefunden: list[Fund] = []
+                _durchlaufe(lauf, einstieg, gefunden, warten, anfang=anfang)
+                _merke(einmal, gefunden, f"{dialog} (nach {kennung})")
 
 
 def befunde(wege: list[Fund] | None = None) -> list[Fund]:

@@ -36,7 +36,9 @@ VAR samGetroffen = false
 VAR samKlagt = false
 VAR samVersoehnt = false
 VAR reiheSamBestanden = false
+VAR reiheSamFehlerfrei = false
 VAR reiheJunoBestanden = false
+VAR reiheJunoFehlerfrei = false
 VAR todsuendenBestanden = false
 VAR ausgangMapleFallsSamRevanche = ""
 VAR pauseVorClubkampfGesehen = false
@@ -237,7 +239,7 @@ Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
 - nadelRiverton > 0:
     ~ return "Riverton done! I've already signed us up for Ironwood. Four boards."
 - endeAkt1Gesehen:
-    ~ return "Cedar Creek is behind you. There's still room in the trophy case for a cup. Just saying."
+    ~ return "Cedar Creek is behind you. To Riverton it's through the cedar woods; the trail starts at the dock in Cedar Creek."
 - else:
     ~ return "Saturday, Cedar Creek. Be on time, or I blow the whistle."
 }
@@ -494,6 +496,8 @@ A black car pulls up in front of the school. A man gets out, a phone at his ear,
 Then he's standing in the doorway and comes in, {rivalin:a girl|a boy} behind him. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
 Coach Delgado has zipped her tracksuit jacket all the way up. #sprecher:erzaehler
 The man shakes everyone's hand, yours too. He has a friendly, tired face. #sprecher:erzaehler #gehe:haleClub>held
+// Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
+Graham Hale. Pleased to meet you. #sprecher:grahamHale #stimmung:laechelt
 A program that never gets sick and never loses patience. Perfect Move. #sprecher:grahamHale #stimmung:laechelt
 Chess for the future. #sprecher:grahamHale #stimmung:laechelt
 What does it cost? #sprecher:coachDelgado #stimmung:nachdenklich
@@ -589,9 +593,15 @@ While the others pack up, you take the board out of your bag and lay it on a des
 // Roman, Kapitel 9 (neu): {held} schreibt das Ziel selbst ins Tagebuch, als Handlung statt als
 // Menüeintrag. schreibeTagebuch zeigt die Seite mit Schreibanimation (Text
 // tagebuch.eintrag.besserWerden, „Ich will besser werden.“).
-- Juno left the club journal out for you, open at your page. You turn to a new one. #sprecher:erzaehler #musik:aus
-In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch
+// Plausibilität Akt 1 (11.12.2026): Den Plan „Freitag zu Fuß, Nacht in der Bibliothek“ nannte bisher
+// erst {held} zu Hause (maple-falls-wohnzimmer.aufbruch). Juno schlägt ihn hier vor, auf dem Hauptweg.
+- Saturday we play in Cedar Creek. The advance party always goes on Friday, on foot, and sleeps in the library. #sprecher:juno #stimmung:froh #schwenk:junoClub
+Are you coming? I know the way. #sprecher:juno #stimmung:laechelt
+Juno left the club journal out for you, open at your page. You turn to a new one. #sprecher:erzaehler #musik:aus
+In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch #schwenk:held
 ~ schreibeTagebuch("besserWerden")
+// Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
+Your phone buzzes. Mom: “Coach Delgado called. Come home, I'm in the living room.” #sprecher:erzaehler #klang:handy
 -> END
 
 === victor_weg ===
@@ -601,7 +611,7 @@ In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Juno, sonst wie bisher.
 === juno_reihe_danach ===
 {not reiheJunoBestanden: -> juno}
-All correct! Even my mate in one. #sprecher:juno #stimmung:froh
+{reiheJunoFehlerfrei:All correct! Even my mate in one.|Done! You can read my handwriting. Not even I can do that.} #sprecher:juno #stimmung:froh
 That gets a star with glitter. #sprecher:juno #stimmung:froh
 Now there's just the coach. You only get the club pin against her. #sprecher:juno #stimmung:laechelt
 -> END
@@ -609,7 +619,7 @@ Now there's just the coach. You only get the club pin against her. #sprecher:jun
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.
 === sam_reihe_danach ===
 {not reiheSamBestanden: -> sam}
-You counted every single time. And never once took what I put out for you. #sprecher:sam #stimmung:ueberrascht
+{reiheSamFehlerfrei:You counted every single time. And never once took what I put out for you.|You counted before you took. Nobody else here does that.} #sprecher:sam #stimmung:ueberrascht
 Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:laechelt
 -> END
 

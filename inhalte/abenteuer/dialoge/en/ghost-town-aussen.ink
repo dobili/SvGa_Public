@@ -38,6 +38,8 @@ VAR seeErreichtGesehen = false
 VAR epilogGesehen = false
 VAR briefPruittGelesen = false
 VAR gefundenUmschlag = false
+// Plausibilität Nebenquests (11.12.2026): Pruitt malt Whitlocks Namen nur, wenn er den Umschlag gesehen hat (stein_auftrag).
+VAR umschlagGezeigt = false
 VAR steinAuftragGesehen = false
 VAR gaestebuchGesehen = false
 VAR steinSchildGesehen = false
@@ -120,7 +122,7 @@ Most folks ask about the gold. #sprecher:pruitt #stimmung:laechelt
 === grab ===
 {grabGesehen and gaestebuchGesehen and not steinSchildGesehen: -> stein_schild}
 {steinSchildGesehen:
-    {gefundenUmschlag:A wooden sign hangs on the stone: “A. Whitlock, New Orleans. {steinZeile == "Spieler.":Player.|{steinZeile == "Guter Zug.":Good move.|He arrived.}}”|A wooden sign hangs on the stone: “A. W., New Orleans. {steinZeile == "Spieler.":Player.|{steinZeile == "Guter Zug.":Good move.|He arrived.}}”} A yellow flower lies on e4. #sprecher:erzaehler
+    {umschlagGezeigt:A wooden sign hangs on the stone: “A. Whitlock, New Orleans. {steinZeile == "Spieler.":Player.|{steinZeile == "Guter Zug.":Good move.|He arrived.}}”|A wooden sign hangs on the stone: “A. W., New Orleans. {steinZeile == "Spieler.":Player.|{steinZeile == "Guter Zug.":Good move.|He arrived.}}”} A yellow flower lies on e4. #sprecher:erzaehler
     -> END
 }
 {grabGesehen:
@@ -162,7 +164,9 @@ Is he here? Is that his? #sprecher:juno #stimmung:ueberrascht
 Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
-A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle
+// Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
+Since Crossroads, Juno has written to {rivale} every evening about where you’re going. Last night’s message said: Ghost Town. #sprecher:erzaehler
+A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus
 {rivalin:A girl|A boy} gets off with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
@@ -236,7 +240,7 @@ Then it's even better than I thought. #sprecher:ambrose #stimmung:lachtOhneSpott
 {bleib:I was very good at leaving. It's a strange gift, to be asked at the end.|I was very good at leaving. You make it easy for me.} #sprecher:ambrose #stimmung:friedlich
 Above you a star falls, long and bright, all the way down behind the cemetery. #sprecher:erzaehler #teilchen:sternschnuppen #klang:sternschnuppe
 I made a wish too. I'm dead, nothing can go wrong for me anymore. #sprecher:ambrose #stimmung:lacht
-That in the final you make a mistake, a small one, and notice it. #sprecher:ambrose #stimmung:laechelt
+That in the final at the Capital Arena you make a mistake, a small one, and notice it. #sprecher:ambrose #stimmung:laechelt
 And that afterwards you play the best move of your life. #sprecher:ambrose #stimmung:laechelt
 * [“That's a mean wish.”]
 - It's the loveliest one I have. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech
@@ -283,6 +287,7 @@ A rusty anvil in the sand. A horseshoe still lies on it, as if the blacksmith ha
 I want to give the stone without a name a sign. A grave without a name is like a house without a door. #sprecher:pruitt #stimmung:nachdenklich
 But the parish register says “Name illegible”. And I don't write anything I can't prove. #sprecher:pruitt #stimmung:nachdenklich
 * {gefundenUmschlag} [Show the empty envelope from Ironwood]
+    ~ umschlagGezeigt = true
     You lay the envelope in front of him: “To Mr. A. Whitlock, Esq., New Orleans.” #sprecher:erzaehler
     Mr. Pruitt holds it up to the light for a long time. #sprecher:erzaehler
     New Orleans. A traveler from the South, the parish register says. That fits. #sprecher:pruitt #stimmung:nachdenklich
@@ -304,8 +309,8 @@ The guest book? Then I'll fetch my hammer and a board. We'll meet at the stone, 
 === stein_schild ===
 ~ steinSchildGesehen = true
 Mr. Pruitt hurries over between the crosses, as fast as his knees allow, hammer and board under his arm. #sprecher:erzaehler #musik:aus #gehe:pruittAussen>held>rennt
-{gefundenUmschlag:On the board, in fresh paint: “A. Whitlock, New Orleans.”|On the board, in fresh paint: “A. W., New Orleans.”} #sprecher:erzaehler
-{gefundenUmschlag:
+{umschlagGezeigt:On the board, in fresh paint: “A. Whitlock, New Orleans.”|On the board, in fresh paint: “A. W., New Orleans.”} #sprecher:erzaehler
+{umschlagGezeigt:
     The guest book says A. W. from New Orleans, with a board. Your envelope says Whitlock. That's enough for me. #sprecher:pruitt #stimmung:nachdenklich
 - else:
     The guest book says A. W. from New Orleans, with a board. That's all I know, so that's all I'll write. #sprecher:pruitt #stimmung:nachdenklich

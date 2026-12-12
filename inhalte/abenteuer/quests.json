@@ -1886,6 +1886,10 @@
           "ereignis": {
             "art": "aufgaben",
             "runde": "portDelacroix.simultan"
+          },
+          "ziel": {
+            "karte": "portDelacroix.turnhalle",
+            "objekt": "odile"
           }
         },
         {
@@ -1909,6 +1913,15 @@
             "karte": "portDelacroix.musikhaus",
             "objekt": "schild"
           },
+          "umwege": [
+            {
+              "wenn": "nadelDesertSprings < 1",
+              "ziel": {
+                "karte": "portDelacroix.aussen",
+                "objekt": "zettelMusikhaus"
+              }
+            }
+          ],
           "wirkungen": [
             {
               "art": "karte",
@@ -2058,7 +2071,16 @@
           "ziel": {
             "karte": "wegDelacroixDesert.felsbogen",
             "objekt": "aussichtspunkt"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht brueckeHollowayGesehen",
+              "ziel": {
+                "karte": "wegDelacroixDesert.canyonpfad",
+                "objekt": "holloway"
+              }
+            }
+          ]
         },
         {
           "text": "quest.versoehnung.schritt3",
@@ -2142,6 +2164,17 @@
           "ziel": {
             "karte": "desertSprings.aussen",
             "objekt": "bahnhof"
+          }
+        },
+        {
+          "text": "quest.versoehnung.schritt8",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "desert-springs-aussen.highway_aufbruch"
+          },
+          "ziel": {
+            "karte": "desertSprings.aussen",
+            "objekt": "highway"
           }
         }
       ]
@@ -2675,7 +2708,16 @@
           "ziel": {
             "karte": "summitCity.bergstation",
             "objekt": "victor"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "brueckeBergGebeten und nicht brueckeBergGesehen",
+              "ziel": {
+                "karte": "summitCity.bergstation",
+                "objekt": "aussicht"
+              }
+            }
+          ]
         },
         {
           "text": "quest.summitEndspiel.schritt7",

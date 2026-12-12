@@ -9,6 +9,8 @@
 
 EXTERNAL gibFund(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Dolores sitzt abends auf der Tribüne (Tagesablauf); dort nimmt sie die Kiste an.
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR doloresGetroffen = false
 VAR tuerkeGeheimnisGeloest = false
@@ -28,6 +30,7 @@ VAR amplatz = true
 -> schachautomat
 
 === schachautomat ===
+{tageszeit == "abend" or tageszeit == "nacht": -> schachautomat_abends}
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
 {tuerkeGeheimnisGeloest: -> schachautomat_danach}
 {not doloresGetroffen: -> dolores_erstes_treffen}
@@ -88,7 +91,12 @@ Tell Darlene the cotton candy's on the house. And there's something in it for yo
 // woanders hin (oben auf der Tribüne);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== schachautomat_abends ===
+A blanket lies over the automaton. Dolores is sitting over in the stands. #sprecher:erzaehler
+-> END
+
 === dolores_unterwegs ===
+{lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
 Dolores sits up in the stands, her star-covered coat around her shoulders, watching the string lights. #sprecher:erzaehler
 The puppet is off duty. Tomorrow you can guess again. #sprecher:dolores #stimmung:laechelt
 -> END

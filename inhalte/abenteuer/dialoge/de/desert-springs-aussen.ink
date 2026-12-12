@@ -48,6 +48,7 @@ VAR abschiedGesehen = false
 // er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
 VAR spruchkarteErklaert = false
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -207,7 +208,9 @@ Als sie aufgelegt hat, ist da noch eine Nachricht. Ohne Gruß, von {rivale}. #sp
 Eine Minute später: „Landesmeisterschaft im Sommer. Nova spielt auch.“ #sprecher:erzaehler
 „Mein Vater hat mir einen Trainer besorgt. Er ist kein Mensch.“ #sprecher:erzaehler
 Der letzte Satz gefällt dir nicht. #sprecher:erzaehler #pause
-Das Tablet von Theo, dem Jungen mit den Zahlen. Es liegt in deinem Rucksack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
+// Befund des Autors (11.12.2026): Danach war nicht klar, wohin es geht; Mamas Nachricht nennt den Bahnhof.
+Die letzte Nachricht ist von Mama: „Ich komme mit dem Zug aus Port Delacroix. Hol mich am Bahnhof ab.“ #sprecher:erzaehler #schwenk:bahnhof
+Das Tablet von Theo, dem Jungen mit den Zahlen. Es liegt in deinem Rucksack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht #schwenk:held
 Gib es ihm zurück, wenn du ihn siehst. #sprecher:ambrose #stimmung:nachdenklich
 Ich brauche es nicht mehr. #sprecher:ambrose #stimmung:still
 * [„Sicher?“]
@@ -243,14 +246,16 @@ Am zweiten Morgen stehst du wieder am Bahnhof. Bald kommt der Morgenzug. #sprech
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held
-Es ist dicker geworden. #sprecher:erzaehler
+Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
+Es ist dicker geworden. #sprecher:erzaehler #gehe:mamaZug>held
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt
 Ich hab schon Urlaub eingereicht. #sprecher:mutter #stimmung:laechelt
 * [„Wer ist das?“]
 - Die Beste im Staat. Sie hat mich mal in neunzehn Zügen geschlagen, als ich sechzehn war. #sprecher:mutter #stimmung:lacht
 Sie spielt Endspiele, als hätte sie alle Zeit der Welt. Kalt wie ein Berg. #sprecher:mutter #stimmung:nachdenklich
+// Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
+Aber erst geht es nach Hause. Der Fernbus fährt am Ende der Hauptstraße, wo der Highway beginnt. Ich hab vom Zug aus im Motel angerufen, wegen eines Zimmers. Dot hat gesagt, im Sommer leiht sie uns ihr Auto, dann fahren wir den Highway hinauf nach Summit City. Auf halber Strecke sollen wir am Diner an der Wüstenstraße halten, wegen des Kirschkuchens. #sprecher:mutter #stimmung:laechelt
 Ein Endspiel. Auf Junos Reisebrett steht eine Stellung, die seit Generationen auf einen einzigen Zug wartet. #sprecher:erzaehler #musik:endspiel
 Schwarz am Zug. #sprecher:erzaehler #pause:3
 -> END
@@ -260,15 +265,33 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-Der Zug fährt gleich. Wohin? #sprecher:erzaehler
+Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
+// Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
+{endeAkt3Gesehen and not highwayAufbruchGesehen:
+    {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler
+}
 + [„Nach Port Delacroix.“]
-    {not highwayAufbruchGesehen: Mama bleibt im Motel. „Grüß Miss Odile von mir.“ #sprecher:erzaehler}
+    // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
+    // oder Maple Falls). Vor dem Frühling wartet sie auf den gemeinsamen Fernbus, danach mit Dot auf die Highwayfahrt.
+    {endeAkt3Gesehen and not highwayAufbruchGesehen:
+        {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Grüß Miss Odile. Wir warten hier auf dich, dann geht es den Highway hinauf.“|Mama bleibt hier, das Zimmer ist bis zum Fernbus bezahlt. „Grüß Miss Odile von mir. Und komm zurück, wir fahren zusammen nach Hause.“} #sprecher:erzaehler
+    }
+    Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     Der Zug rollt aus dem kleinen Bahnhof, hinaus in die Wüste. Die Tafelberge bleiben lange am Fenster. #sprecher:erzaehler #szenenbild:zugWueste
-    Am Abend fährt der Zug in Port Delacroix ein. #sprecher:erzaehler #uhr:abend
+    // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
+    {
+    - tageszeit == "abend" or tageszeit == "nacht":
+        Die Nacht über rattert der Zug durch die Wüste. Am Morgen fährt er in Port Delacroix ein. #sprecher:erzaehler #uhr:morgen
+    - else:
+        Am Abend fährt der Zug in Port Delacroix ein. #sprecher:erzaehler #uhr:abend
+    }
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [„Nach Hause, nach Maple Falls.“]
-    {not highwayAufbruchGesehen: Mama bleibt im Motel. „Ruf an, wenn du angekommen bist.“ #sprecher:erzaehler}
+    {endeAkt3Gesehen and not highwayAufbruchGesehen:
+        {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Ruf an, wenn du angekommen bist. Wir warten hier auf dich.“|Mama bleibt hier. „Ich komme mit dem Fernbus nach, das Zimmer ist bezahlt. Ruf an, wenn du angekommen bist.“} #sprecher:erzaehler
+    }
+    Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
     Erst am nächsten Morgen hält er in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")
@@ -288,6 +311,7 @@ Im März malt ihr ein Brett aus Kreide auf den Parkweg, Lily und du. Die Laterne
 Zu Ostern versteckt Big Joe Eier in Oma Ruths Garten, eins in einem leeren Schachkasten. Oma Ruth lacht, bis sie sich setzen muss. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
 Am letzten Schultag hält Juno ihre Busfahrkarte hoch: Sommerferien, Desert Springs. Du hältst dein Zeugnis daneben. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
 Im Juni bringt dich der Fernbus zurück nach Desert Springs. Mama ist schon da. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
+Dot tankt noch ihr Auto voll. Sie hupt, wenn es losgeht. #sprecher:mutter #stimmung:laechelt
 -> END
 
 === highway ===
@@ -301,15 +325,31 @@ Im Juni bringt dich der Fernbus zurück nach Desert Springs. Mama ist schon da. 
 }
 // Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
 {not brueckeFruehlingGesehen: -> fruehling}
-Vom Ende der Hauptstraße hupt es zweimal. Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9
+-> highway_aufbruch ->
+-> END
+
+// Zeitbrücke B6, Ereignis (zeitbruecken.json fruehlingHupe, 11.12.2026): Nach dem Frühling hupt Dots
+// Auto nach etwa einer Minute freiem Spiel, wo {held} gerade ist; danach geht die Fahrt los.
+=== highway_hupe ===
+{highwayAufbruchGesehen: -> END}
+-> highway_aufbruch ->
+~ reise("wegDesertSummit.diner", "zurueckDesert")
+-> END
+
+// Aufbruch im Sommer (über den Highway-Auslöser oder Dots Hupe): Quest versoehnung, Schritt 8.
+=== highway_aufbruch ===
+Vom Ende der Hauptstraße hupt es zweimal. Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9 #fahrzeug:highwayFahrt>ankunft
+// Dots Auto (S3, 11.12.2026: dsDotsAuto, kleiner Wagen in verblichenem Türkis) wie im Bild beschrieben.
+Dots Auto steht am Highway: ein kleiner türkisfarbener Wagen, die Farbe von der Wüstensonne ausgeblichen, die Stoßstange blank geputzt. #sprecher:erzaehler #schwenk:dsDotsAuto
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
 // den Sommerferien mit dem Bus nach Desert Springs und folgt ab hier (orte.json `begleiter`:
 // highwayAufbruchGesehen).
 Juno ist am Morgen mit dem Bus aus Maple Falls gekommen. Sommerferien. Sie sitzt schon hinten in Dots Auto, das Tagebuch auf den Knien. #sprecher:erzaehler
 Sie hat dir eine Seite darin geschenkt, leer, mit einem Rahmen aus Glitzer: Für das, was noch kommt. #sprecher:erzaehler
 Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit dem Autoschlüssel. #sprecher:erzaehler
-Dot leiht uns ihr Auto. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt
+Dot leiht uns ihr Auto. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
 Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
+Mama setzt sich ans Steuer, Juno nach hinten, du daneben. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Weiterfahren]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose ist leichter seit dem Canyon. Er lobt einen Bauern, der einfach ein Feld vorrückt. #sprecher:erzaehler #szenenbild:wuestenhighway
@@ -320,4 +360,4 @@ Hässlich. Und vollkommen richtig. #sprecher:ambrose #stimmung:lacht
 Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild wuestenhighwayDiner zeigt den silbernen Diner am Highway (das Neonschild ist darauf nicht zu lesen).
 Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, ein silberner Wagen am Straßenrand. Dort wird getankt, sagt Mama. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
--> END
+->->

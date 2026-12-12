@@ -1,3 +1,113 @@
+Stand: 12.12.2026 morgens (Haupt-Chat): **0.3.201** auf beta (0.3.200 wurde nicht ausgeliefert:
+der Cloudflare-Build brach sofort ab, vermutlich weil zugleich Builds anderer Zweige liefen).
+Gemalte Fahrzeuge am Halt blenden aus, solange das Story-Fahrzeug ihrer Route da ist (S4);
+Fernbus Crossroads hält vor dem Wartehäuschen (S1). App 5456, Verkehr und Karten 752 grün.
+
+Stand: 12.12.2026 früh (Haupt-Chat): **0.3.200** auf beta. Verkehr im Spiel (S4): fahrende
+Autos, Busse und Züge auf 21 Außenkarten, Spurlage gemessen (hintere Spur Räder knapp über dem
+Mittelstrich, vordere knapp über dem Bordstein), Halt vor Figuren und anderen Fahrzeugen, Routen
+4 Felder jenseits des Rands, Fahrzeuge unter Brücken unter dem Deck; Story-Fahrten mit
+`#fahrzeug:ROUTE>ankunft|abfahrt`, Aus- und Einsteigen von Held und Begleitern (S4, Tags S2).
+Highway Glasbrücke und Raststätte: stehende Autos durch Routen ersetzt, Randfelder für Fahrzeuge
+offen, für den Helden gesperrt (S1). Straßenecke Tankstelle Desert Springs rechtwinklig, Werkzeug
+strassenecke (S1). Wüstenzug nur auf dem oberen geraden Gleis, Schulbus Maple Falls vorerst ohne
+Route (Wendeplatz zu eng). Zugbögen in 2-facher Pixeldichte und 10 % kleiner, 15 Figuren mit neuem
+Kopfanteil (S3, Entscheidungen des Autors). Hauptchat: Simulation überspringt die Ebene verkehr,
+Tags auf umbenannte Routen. pytest 3027, App 5454 grün.
+
+Stand: 11.12.2026 spätnachts (Haupt-Chat): **0.3.199** auf beta. Plausibilität Akt 1/2 (S1, 30 Funde, de und en; Rückfrage N3452 Dunmore und Odum), Plausibilität Nebenquests Akt 3/4 (S2, 33 Punkte inklusive Ezra an einem Ort, Kapuzenspieler kommt aus der Arena, leere Bänke am Geysir), Schildsprache kennt HTTP-Methoden (S3), textgegenstand 0 offen. Prüfungen: pytest 3009, App 5413, ruff und ink grün. Noch nicht auf beta: Verkehr (S4, Fotos beim Autor), Kopfneubau der 15 Figuren (Vergleichsmappe beim Autor, privat arbeit/kopfneubau/vergleichsmappe.html), Bartregel kopfanteil_gemessen (S3, schluss/bilder).
+
+Stand: 11.12.2026 nachts (Haupt-Chat): **0.3.198** auf beta. Wüstenstrecke vom Autor freigegeben
+(S1): Tunnelportale in der Felswand, Kletterhaken an der Wand, Brücke 1879 mit hinteren Streben und
+hohen Pfeilern, Stellwerk am Gleis, Containerhaus (Desert Springs 12 Gebäude). Dots Auto (S3/S2).
+Plausibilität Akt 3/4 (21 Stellen) und eindeutige Hinweise Akt 3 (S2). Verkehr: Prüfung
+verkehrsweg und Routen in den Szenen (S1), App-Seite noch nicht dabei (wartet auf die Fahrzeugbögen
+von S3). PixelLab-Werkzeug pixellabapi (S3), Konto umbenannt. Affentest mit Frist nach Fortschritt
+(S4). pytest 3008, App 5413 grün.
+
+Stand: 11.12.2026 abends (Haupt-Chat): **0.3.197** auf beta. Hauptweg ohne Pfeil (Grundsatz des
+Autors, R43): Prüfung hauptweg (S1), Akt 1 bis 4 je 0 offen, jeder neue Hinweis mit Anlass aus der
+Geschichte (S1 Akt 1/2, S2 Akt 3/4); Zielflächen mindestens 3 Felder, Auslösefläche `bereich` (S4,
+Bahnsteig Desert Springs ganz). Fähre und Fernbus nach Fahrplan (Hochwasserhilfe zuerst), Mama am
+Bahnhof mit Grund fürs Bleiben (S2). feldbelegung mit stabilem Schlüssel. Läufer DURCHLAUF_OHNE_PFEIL
+(S4). Wüstenstrecke mit Tunnelportalen und Gebäuden Desert Springs (S1 c13d616a1) wartet auf den
+Autor (Vorschau geschickt). pytest 2986, App 5413 grün.
+
+Stand: 11.12.2026 abends (Haupt-Chat): **0.3.196** auf beta. Übergang Akt 3 → 4 (S2): Zeitbrücken
+B5 bis B7, Questschritt 8 zum Highway, Mama nennt den Weg (Fernbus, Dots Auto), Prüfungen zeitbruecken
+Punkt 6 und test_abenteuer_aktende. Fahrten (S4): Held kommt nach Zug, Bus, Fähre und Schnellreise zu
+Fuß an (`fahrzeug`, fahrt.ts), Läufer-Ortssperre DURCHLAUF_NUR_ORT. Katalog: Tunnelportal Sandstein
+(S3, noch ohne Einsatz). Nicht dabei: Tunnelportale der Wüste (wartet auf Freigabe der Vorschau),
+Fähre nach Fahrplan, bereich-Flächen, hauptweg (nächste Version). pytest 2976, App 5402 grün.
+
+Stand: 11.12.2026 nachmittags (Haupt-Chat): **0.3.195** auf beta. Durchgehende Wüstenstrecke (S1):
+Port Delacroix → Durchgangsbahnhof Canyonpfad → Tunnel → Felsbogen mit Brücke → Bahnhof Desert
+Springs (Prellbock); Containerhaus und Bretterhütte am Ostrand von Desert Springs weichen der Trasse;
+neue Prüfung gleisnaht (Gleis setzt sich an der Kartengrenze fort). Alle Prüfungen grün (pytest 2971,
+App 5398). Nächster Schritt: 15 Gleisnaht-Befunde anderer Orte (S1), Lauf Desert Springs (S4).
+
+Stand: 11.12.2026 nachmittags (Haupt-Chat): **0.3.194** auf beta. Canyon: Gleis im Felsbogen auf
+einer Höhe, Bohlendeck unter der Brücke, Felsbogen mit Kollision, Prüfung gleishoehe (S1);
+Limonadenglas im Pavillon erreichbar; Märchenpartie nach dem Neuladen läuft weiter (S4, vorher
+Absturz „Märchenregeln nicht geladen“); Ankunft in Port Delacroix nach der Tageszeit der Abfahrt (S2);
+Kaffeekiosk, Lattentor offen, Waschanlage zurück auf 1× (Wahl des Autors, S3); Antwortzug gleitet in
+allen Trainern (App-Chat). Alle Prüfungen grün (pytest 2965, App 5398). Nächster Schritt:
+durchgehende Wüstenstrecke Canyonpfad–Felsbogen–Desert Springs (S1), Lauf Desert Springs (S4).
+
+Stand: 11.12.2026 mittags (Haupt-Chat): **0.3.193** auf beta. Finale Capital Arena: Die Ansage
+„Tisch eins“ schickt Held und Turnierleiterin schon los, gehdauer prüft den Rückweg nach Partien (S2).
+Spieler-Durchlauf spielt nach dem Abspann weiter und wartet die Tagebuchseite ab (S4). Alle Prüfungen
+grün (pytest 2961). Nächster Schritt: Gleishöhen, Brückendeck und Felsbogen im Canyon (S1, kommt in
+0.3.194), Prüfseite der 14 Gemini-Teile beim Autor, Reisen im Durchlauf-Planer (S4).
+
+Stand: 11.12.2026 vormittags (Haupt-Chat): **0.3.192** auf beta. Wahl des Autors aus Mappe fein 1,5
+umgesetzt (S3: 57 fein, 18 bleiben 1×, 14 neu mit Gemini gezeichnet, Gartentor bewusst neues Motiv).
+Alle feinen Fassungen deckungsgleich mit der 1×-Fassung (exakte Größe, Umriss, Fuß; Kollision und
+Ebenen gelten unverändert), gleiches Motiv nach Sichtprobe aller 246 Paare (Freigaben im Dauertest),
+Farbtest für alle. Alle Prüfungen grün (pytest 2959). Nächster Schritt: Prüfseite der 14 Gemini-Teile
+beim Autor, Gleishöhen/Brückendeck/Felsbogen im Canyon (S1), Durchlauf Spielende (S4).
+
+Stand: 11.12.2026 vormittags (Haupt-Chat): **0.3.191** auf beta. Weitere feine Bilder (S3: 39 Teile
+umgestellt, darunter 10 mit berichtigtem Rohbild; Farbtest für alle feinen Fassungen), Pops im
+Pavillon Riverton am Geländer, Juno bleibt bei der Einladung an der Stahlbrücke zurück (S1),
+Testspieler pendelt nicht mehr (S4). Alle Prüfungen grün (pytest 2956). Nächster Schritt: Wahl des
+Autors aus Mappe fein 1,5 (S3: 57 fein, 18 alt, 14 neu mit Gemini) in 0.3.192, Prüfseite der 14
+Gemini-Teile beim Autor, Gleishöhen und Brückendeck im Canyon (S1), Durchlauf Spielende (S4).
+
+Stand: 11.12.2026 morgens (Haupt-Chat): **0.3.190** auf beta. Farben der feinen Bilder an die
+Spielfassung angeglichen (Befund des Autors: 1,5-Fassungen blasser; S3, Dauertest Farbe), Ambrose
+nach Célestes Partie sichtbar (S4), Gus und Lob bei fehlerfreien Runden in Akt 1–2 (S1), Mama an der
+Haltestelle und Victor am Brückengeländer Ironwood (S2), Testspieler (S4: Sitzende, Pendeln, Theke,
+Revanchen). Berichtigung zu 0.3.189: drei Planer-Verbesserungen waren schon dort. Mappe fein 1,5 mit
+Knöpfen je Teil beim Autor. Alle Prüfungen grün (pytest 2956). Nächster Schritt: Gleishöhen im Canyon,
+Brückendeck, Felsbogen-Kollision (S1), weitere feine Bilder (S3).
+
+Stand: 11.12.2026 früh (Haupt-Chat): **0.3.189** auf beta. Funde aus den Spieler-Durchläufen
+Akt 1–4 (S1, S4): Angel-Brücke ohne Umweg über Ironwood, Rückmeldungen nach Runden nur bei
+fehlerfreier Runde mit vollem Lob (neue Dialogvariable `<name>Fehlerfrei`, S4; Texte S1, S2),
+Zeitangaben in Akt 1–2, Steuerhinweis nur einmal, Schwenktest unter WebKit robust, Bully-Münzen-
+Test überspringt ohne inkjs (Actions). Alle Prüfungen grün (pytest 2955). Nächster Schritt:
+Planer-Verbesserungen und Ambrose-Sichtbarkeit nach Célestes Partie (S4) in 0.3.190, Durchlauf Akt 2.
+
+Stand: 11.12.2026 nachts (Haupt-Chat): **0.3.188** auf beta. Befunde 10.12. abends umgesetzt:
+Canyon (S1: Gleis, Brückenpfeiler, Brücke über die Schlucht, Felsbogen, Kletterhaken, Randkacheln,
+Felskanten, neue Prüfung felskante 0 offen), Dialoge (S2: Zettel von Miss Odile am Bauzaun statt im
+Schuppen, echtes Simultan gegen drei Kinder in der Turnhalle, Skaterin fährt los, alter Mann öffnet
+und reicht das Brett heraus), Pfeil der Versöhnung in Desert Springs mit Umweg zu Holloway (Fund 1
+aus S4s Durchlauf Akt 3). Fein 1,5 für weitere Teile (S3, Obergrenze 162). Alle Prüfungen grün
+(pytest 2955). Nächster Schritt: Durchläufe Akt 1–2 (S1) und Akt 4/eilig (S4), Mappe beim Autor.
+
+Stand: 10.12.2026 nachts (Haupt-Chat): **0.3.187** auf beta. Gemini-Teile in fein 1,5 (Entscheidung
+des Autors): App zeichnet jede `fein` mit gerundetem Zuschnitt (S4 feinbild.ts), Winterfärbung in
+Spielpixeln (S4), rund 160 Katalogeinträge aus den Rohbildern umgerechnet (S3: Fähre, Hafen,
+Geisterstadtfassaden, Kreolhäuser mit Flutstrich, Natur mit Farbangleich, Schilder in doppelter
+Schrift), Mappe der Neubestell-Kandidaten wartet auf den Autor. Befunde 10.12.: Übergänge
+erkennbar (Fähre über Kapitän und Reling, Gangway, Wege bis zum Rand; Pfeilgraph kennt die
+Überfahrt), Glasbrücke, Vorstellungen nur einmal, Pelikane fliehen, Dialogfenster ohne seitliches
+Scrollen, Antiquariat-Vitrine, Hutschachtel, alter Mann an der Tür, Céleste geht hinaus (S2/S3/S4),
+Kartenerklärung (App-Chat). Offen für 0.3.188: Canyon (S1), Zettel am Bauzaun (Szene tauschen),
+Simultan in der Turnhalle (S2).
+
 Stand: 10.12.2026 abends (Haupt-Chat): **0.3.186** auf beta. Fähre Gulf Star zweiter Schritt (S2
 0a106841b): feste Deckbänke, Rettungsinseln, Pilzlüfter, Westenkiste, Klampen, Rauchverbot, Decktisch
 aus S3s Gemini-Teilen. Davor 0.3.185: Zeitwertung nach spiel/ (Startpfad der Buch-Fassung ohne

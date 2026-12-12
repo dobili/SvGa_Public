@@ -64,7 +64,7 @@ VAR tageszeit = "tag"
 === ankunft_zu_fuss ===
 {ankunftPortDelacroixGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): an den Fassaden ist kein Flutstrich gezeichnet (Bildwunsch); pd9StrichQ16 ist die Fahrbahnmarkierung. Die Türen am Kai sind fleckig.
-    The levee path ends at the quay of Port Delacroix. The brown line runs along every house. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+    The levee path ends at the quay of Port Delacroix. The faded brown mark runs along every house. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
@@ -76,7 +76,8 @@ I know this air. #sprecher:ambrose #stimmung:fern
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 28): keine Palme im Ausschnitt, Planen nur auf der Ruine.
 Narrow houses with wrought-iron balconies, shutters in green and blue. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): kein Flutstrich im Bild (Bildwunsch); die Haustür des rosa Hauses ist unten fleckig. Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
-Along the walls of the houses, at hip height, runs a brown line, from house to house, dead straight. #sprecher:erzaehler
+// Befund des Autors 10.12.2026 (S3 577da793f): Die Flutlinie ist blass und leicht unregelmäßig gezeichnet, der Text folgt dem Bild.
+Along the walls of the houses, at hip height, runs a faded brown mark, from house to house, a little higher here, a little lower there. #sprecher:erzaehler
 * [“What's that?”]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Mama spricht, die Kamera kommt zu ihr zurück.
 - That's where the water stood. #sprecher:mutter #stimmung:nachdenklich #pause #schwenk:held
@@ -118,7 +119,7 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
+In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzugFahrt>ankunft
 Go, {held}. In six months you've come further than I did in twenty-five years. #sprecher:mutter #stimmung:laechelt
 I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 * [Hug Mom]
@@ -126,6 +127,7 @@ I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 // Szenenbild (29.11.2026): Die Fahrt im Wüstenzug, bis der Übergang zum Canyonpfad wechselt.
 // Lektorat 1.12.2026: Wer Célestes Partie (Ambrose spricht wieder) noch nicht hatte, fährt mit
 // geschlossenem Deckel; sonst sprach Ambrose im Zug, bevor er bei Henri sein Schweigen bricht.
+You get on. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
 {celesteNachPartieGesehen:
     On the train the violin case lies on the seat beside you. The lid is open. #sprecher:erzaehler #szenenbild:wuestenzug
     Ambrose and you talk little. It's the silence of two who have quarreled and want to start over. #sprecher:erzaehler
@@ -145,7 +147,9 @@ Around noon the train stops at a lonely platform by the canyon. You get off. #sp
 - brettHaus1Gesehen: -> haus_schon_besucht
 }
 ~ brettHaus1Gesehen = true
-An old man gives you a board with one half lighter than the other. #sprecher:erzaehler
+// Befund 17 des Autors (10.12.2026): Der Mann war nicht zu sehen; er öffnet erst auf das Klopfen.
+You knock. Shuffling steps inside, then the door opens a crack. #sprecher:erzaehler #klang:knarren
+An old man looks out, nods and hands you a board through the gap. One half is lighter than the other. #sprecher:erzaehler
 “The dark side stood in the water. Still plays.” #sprecher:erzaehler
 -> brett_gezaehlt
 
@@ -202,6 +206,10 @@ Four boards on the cart. You push it to the gym. #sprecher:erzaehler
 ~ reise("portDelacroix.turnhalle", "turnhalleAusgang")
 -> END
 
+=== bretter_nacht ===
+It's too late for today. You sleep in the emergency tent next to Mom. #sprecher:erzaehler #licht:nacht #uhr:nacht
+->->
+
 === bretter_turnhalle ===
 ~ bretterTurnhalleGesehen = true
 In the gym Miss Odile sorts what you've brought. What doesn't match, she puts together anyway. #sprecher:erzaehler #musik:odile #schwenk:odile
@@ -210,6 +218,8 @@ At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erz
 Then he looks away. #sprecher:erzaehler
 * [Go to the tent]
 - Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+// Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
+{tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
 At the quay Remy rehearses with the brass band. You listen from a bollard. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
 Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
 In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus

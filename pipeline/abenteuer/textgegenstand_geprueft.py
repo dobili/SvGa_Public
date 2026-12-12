@@ -9,6 +9,11 @@ Abhängigkeiten: keine.
 """
 
 GEPRUEFT: dict[str, str] = {
+    "menge:Plakat an Laterne:riverton-aussen.ankunft@riverton.aussen": (
+        "Akt 2 (S1, 11.12.2026): In allen Fassungen bis zum Ende tragen alle 12 Laternen ein Plakat "
+        "(rv12LaternePlakat). Nur die Nachspiel-Fassung (nach dem Finale) hat schlichte Laternen, weil "
+        "Perfect Move fort ist; die Ankunft läuft nur beim ersten Kommen (ankunftRivertonGesehen)"
+    ),
     "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe@wegGhostCapital.leuchtturm": (
         "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
         "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
@@ -24,6 +29,10 @@ GEPRUEFT: dict[str, str] = {
     "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe_angebot@wegGhostCapital.waerterhaus": (
         "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
         "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+    ),
+    "fehlt_im_bild:bus:cedar-creek-aussen.ende_akt1_bus@cedarCreek.aussen": (
+        "Story-Fahrt (12.12.2026): #fahrzeug:bus>ankunft in derselben Zeile fährt den Bus der Route "
+        "„bus“ bis an den Halt ins Bild; die Prüfung kennt nur feste Kartenbilder"
     ),
     "fehlt_im_bild:bus:cedar-creek-aussen.zedernwald@cedarCreek.aussen": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Rat („nimm lieber den Bus“), seit dem Umbau kein "

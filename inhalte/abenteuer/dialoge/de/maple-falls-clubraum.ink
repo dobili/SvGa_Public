@@ -36,7 +36,10 @@ VAR samGetroffen = false
 VAR samKlagt = false
 VAR samVersoehnt = false
 VAR reiheSamBestanden = false
+// App setzt …Fehlerfrei neben …Bestanden (S4, 11.12.2026): Lob „alles richtig“ nur ohne Fehler und Hilfe.
+VAR reiheSamFehlerfrei = false
 VAR reiheJunoBestanden = false
+VAR reiheJunoFehlerfrei = false
 VAR todsuendenBestanden = false
 VAR ausgangMapleFallsSamRevanche = ""
 VAR pauseVorClubkampfGesehen = false
@@ -240,7 +243,7 @@ Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 - nadelRiverton > 0:
     ~ return "Riverton geschafft! Für Ironwood hab ich uns schon angemeldet. Vier Bretter."
 - endeAkt1Gesehen:
-    ~ return "Cedar Creek hast du hinter dir. In der Vitrine ist noch Platz für einen Pokal. Ich sag's nur."
+    ~ return "Cedar Creek hast du hinter dir. Nach Riverton geht es durch den Zedernwald, der Weg fängt am Steg in Cedar Creek an."
 - else:
     ~ return "Samstag Cedar Creek. Pünktlich sein, sonst pfeife ich."
 }
@@ -497,6 +500,8 @@ Ein schwarzer Wagen hält vor der Schule. Ein Mann steigt aus, ein Telefon am Oh
 Dann steht er in der Tür und kommt herein, hinter ihm {rivalin:ein Mädchen|ein Junge}. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
 Coach Delgado hat die Trainingsjacke bis oben zugezogen. #sprecher:erzaehler
 Der Mann gibt jedem die Hand, auch dir. Er hat ein freundliches, müdes Gesicht. #sprecher:erzaehler #gehe:haleClub>held
+// Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
+Graham Hale. Freut mich. #sprecher:grahamHale #stimmung:laechelt
 Ein Programm, das nie krank wird und nie die Geduld verliert. Perfect Move. #sprecher:grahamHale #stimmung:laechelt
 Schach für die Zukunft. #sprecher:grahamHale #stimmung:laechelt
 Was kostet das? #sprecher:coachDelgado #stimmung:nachdenklich
@@ -592,9 +597,15 @@ Während die anderen einpacken, holst du das Brett aus der Tasche und legst es a
 // Roman, Kapitel 9 (neu): {held} schreibt das Ziel selbst ins Tagebuch, als Handlung statt als
 // Menüeintrag. schreibeTagebuch zeigt die Seite mit Schreibanimation (Text
 // tagebuch.eintrag.besserWerden, „Ich will besser werden.“).
-- Juno hat das Clubtagebuch für dich liegen lassen, aufgeschlagen bei deiner Seite. Du schlägst eine neue auf. #sprecher:erzaehler #musik:aus
-In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch
+// Plausibilität Akt 1 (11.12.2026): Den Plan „Freitag zu Fuß, Nacht in der Bibliothek“ nannte bisher
+// erst {held} zu Hause (maple-falls-wohnzimmer.aufbruch). Juno schlägt ihn hier vor, auf dem Hauptweg.
+- Samstag spielen wir in Cedar Creek. Die Vorhut geht immer schon Freitag, zu Fuß, und schläft in der Bibliothek. #sprecher:juno #stimmung:froh #schwenk:junoClub
+Kommst du mit? Ich kenn den Weg. #sprecher:juno #stimmung:laechelt
+Juno hat das Clubtagebuch für dich liegen lassen, aufgeschlagen bei deiner Seite. Du schlägst eine neue auf. #sprecher:erzaehler #musik:aus
+In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch #schwenk:held
 ~ schreibeTagebuch("besserWerden")
+// Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
+Dein Handy summt. Mama: „Coach Delgado hat angerufen. Komm heim, ich bin im Wohnzimmer.“ #sprecher:erzaehler #klang:handy
 -> END
 
 === victor_weg ===
@@ -604,7 +615,7 @@ In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Juno, sonst wie bisher.
 === juno_reihe_danach ===
 {not reiheJunoBestanden: -> juno}
-Alles richtig! Sogar mein Matt in eins. #sprecher:juno #stimmung:froh
+{reiheJunoFehlerfrei:Alles richtig! Sogar mein Matt in eins.|Geschafft! Du kannst meine Schrift lesen. Das kann nicht mal ich.} #sprecher:juno #stimmung:froh
 Das bekommt einen Stern mit Glitzer. #sprecher:juno #stimmung:froh
 Jetzt fehlt nur noch der Coach. Die Clubnadel gibt es nur gegen sie. #sprecher:juno #stimmung:laechelt
 -> END
@@ -612,7 +623,7 @@ Jetzt fehlt nur noch der Coach. Die Clubnadel gibt es nur gegen sie. #sprecher:j
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.
 === sam_reihe_danach ===
 {not reiheSamBestanden: -> sam}
-Du hast jedes Mal gezählt. Und nicht einmal genommen, was ich dir hingestellt hab. #sprecher:sam #stimmung:ueberrascht
+{reiheSamFehlerfrei:Du hast jedes Mal gezählt. Und nicht einmal genommen, was ich dir hingestellt hab.|Du hast gezählt, bevor du genommen hast. Das macht hier sonst keiner.} #sprecher:sam #stimmung:ueberrascht
 Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam #stimmung:laechelt
 -> END
 

@@ -38,6 +38,8 @@ VAR seeErreichtGesehen = false
 VAR epilogGesehen = false
 VAR briefPruittGelesen = false
 VAR gefundenUmschlag = false
+// Plausibilität Nebenquests (11.12.2026): Pruitt malt Whitlocks Namen nur, wenn er den Umschlag gesehen hat (stein_auftrag).
+VAR umschlagGezeigt = false
 VAR steinAuftragGesehen = false
 VAR gaestebuchGesehen = false
 VAR steinSchildGesehen = false
@@ -122,7 +124,7 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
 === grab ===
 {grabGesehen and gaestebuchGesehen and not steinSchildGesehen: -> stein_schild}
 {steinSchildGesehen:
-    {gefundenUmschlag:Am Stein hängt ein Holzschild: „A. Whitlock, New Orleans. {steinZeile}“|Am Stein hängt ein Holzschild: „A. W., New Orleans. {steinZeile}“} Auf e4 liegt eine gelbe Blume. #sprecher:erzaehler
+    {umschlagGezeigt:Am Stein hängt ein Holzschild: „A. Whitlock, New Orleans. {steinZeile}“|Am Stein hängt ein Holzschild: „A. W., New Orleans. {steinZeile}“} Auf e4 liegt eine gelbe Blume. #sprecher:erzaehler
     -> END
 }
 {grabGesehen:
@@ -164,7 +166,9 @@ Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
-Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst nie einer hält. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle
+// Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
+Juno hat {rivale} seit Crossroads jeden Abend geschrieben, wohin ihr fahrt. Gestern Abend stand in der Nachricht: Ghost Town. #sprecher:erzaehler
+Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst nie einer hält. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus
 {rivalin:Ein Mädchen|Ein Junge} steigt aus, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
@@ -239,7 +243,7 @@ Dann ist es noch besser, als ich dachte. #sprecher:ambrose #stimmung:lachtOhneSp
 {bleib:Ich war sehr gut im Gehen. Es ist ein seltsames Geschenk, am Ende gefragt zu werden.|Ich war sehr gut im Gehen. Du machst es mir leicht.} #sprecher:ambrose #stimmung:friedlich
 Über euch fällt ein Stern, lang und hell, bis hinter den Friedhof. #sprecher:erzaehler #teilchen:sternschnuppen #klang:sternschnuppe
 Ich habe mir auch etwas gewünscht. Ich bin tot, mir kann nichts mehr misslingen. #sprecher:ambrose #stimmung:lacht
-Dass du im Finale einen Fehler machst, einen kleinen, den du merkst. #sprecher:ambrose #stimmung:laechelt
+Dass du im Finale in der Capital Arena einen Fehler machst, einen kleinen, den du merkst. #sprecher:ambrose #stimmung:laechelt
 Und dass du danach den besten Zug deines Lebens spielst. #sprecher:ambrose #stimmung:laechelt
 * [„Das ist ein gemeiner Wunsch.“]
 - Es ist der schönste, den ich habe. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech
@@ -286,6 +290,7 @@ Ein rostiger Amboss im Sand. Ein Hufeisen liegt noch darauf, als wäre der Schmi
 Ich will dem Stein ohne Namen ein Schild geben. Ein Grab ohne Namen ist wie ein Haus ohne Tür. #sprecher:pruitt #stimmung:nachdenklich
 Aber im Kirchenbuch steht „Name unleserlich“. Und ich schreib nichts, was ich nicht belegen kann. #sprecher:pruitt #stimmung:nachdenklich
 * {gefundenUmschlag} [Den leeren Umschlag aus Ironwood zeigen]
+    ~ umschlagGezeigt = true
     Du legst den Umschlag vor ihn hin: „An Mr. A. Whitlock, Esq., New Orleans.“ #sprecher:erzaehler
     Mr. Pruitt hält ihn lange ins Licht. #sprecher:erzaehler
     New Orleans. Ein Reisender aus dem Süden, sagt das Kirchenbuch. Das passt. #sprecher:pruitt #stimmung:nachdenklich
@@ -307,8 +312,8 @@ Das Gästebuch? Dann hol ich Hammer und Brett. Wir treffen uns am Stein, ganz hi
 === stein_schild ===
 ~ steinSchildGesehen = true
 Mr. Pruitt eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben, Hammer und Brett unter dem Arm. #sprecher:erzaehler #musik:aus #gehe:pruittAussen>held>rennt
-{gefundenUmschlag:Auf dem Brett steht in frischer Farbe: „A. Whitlock, New Orleans.“|Auf dem Brett steht in frischer Farbe: „A. W., New Orleans.“} #sprecher:erzaehler
-{gefundenUmschlag:
+{umschlagGezeigt:Auf dem Brett steht in frischer Farbe: „A. Whitlock, New Orleans.“|Auf dem Brett steht in frischer Farbe: „A. W., New Orleans.“} #sprecher:erzaehler
+{umschlagGezeigt:
     Das Gästebuch sagt A. W. aus New Orleans, mit Brett. Dein Umschlag sagt Whitlock. Das reicht mir. #sprecher:pruitt #stimmung:nachdenklich
 - else:
     Das Gästebuch sagt A. W. aus New Orleans, mit Brett. Mehr weiß ich nicht, also schreib ich nicht mehr. #sprecher:pruitt #stimmung:nachdenklich

@@ -1416,10 +1416,58 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Zufall ab, ohne lange Serien. Stellungen aus dem Buch spielst du weiter mit der Seite am Zug
       (meist Weiß); ob einige auf Schwarz umgestellt werden, klärt der Hauptchat mit den Szenen.
       **Antwort:** „N3439 ok“ oder „N3439: Notiz“.
-- [ ] N3440. **Stellungsduelle gespiegelt wiederholen (Schach-Abenteuer):** Verlier ein
+- [ ] N3449. **Stellungsduelle gespiegelt wiederholen (Schach-Abenteuer):** Verlier ein
       Stellungsduell aus dem Buch (etwa Skater Jo oder Rosa) und spiel es noch einmal: Beim zweiten
       Versuch ist die Stellung gespiegelt, du spielst sie mit Schwarz (das Brett steht so, dass deine
       Farbe unten ist). Beim dritten Versuch kommt sie wieder wie im Buch. Gespiegelt werden nur
       Duelle, deren Texte keine Farbe und kein Feld nennen (derzeit 10); Buck, Sol, Caleb und
       andere bleiben, wie sie sind, bis ihre Texte farbneutral sind.
       **Antwort:** „N3440 ok“ oder „N3440: Notiz“.
+- [ ] N3444. **Pelikane sind scheu (Schach-Abenteuer):** Geh auf dem Kai von Port Delacroix (oder
+      am Deich, an der Fähre, auf der Pelikaninsel) auf die sitzenden Pelikane zu. Etwa drei Felder
+      vor dir stehen sie auf, weichen zwei Felder aus und setzen sich dort wieder. Ganz nah kommst
+      du nicht mehr heran. Andere sitzende Tiere (Katzen) bleiben sitzen wie bisher.
+      **Antwort:** „N3444 ok“ oder „N3444: Notiz“.
+- [ ] N3445. **Vorführung: Weiter deckt die Pfeile nicht mehr zu (Schach-Abenteuer):** Öffne eine
+      Partievorführung (etwa die Goldmünzen-Partie). ◀, ▶ und „Weiter“ stehen jetzt in einer Reihe
+      unten, „Weiter“ rechts. Die Reihe bleibt am unteren Fensterrand stehen, auch wenn du rollst,
+      und nichts deckt die runden Knöpfe zu.
+      **Antwort:** „N3445 ok“ oder „N3445: Notiz“.
+- [ ] N3446. **Partievorbereitung passt auf den Bildschirm (Schach-Abenteuer):** Fordere jemanden
+      mit Steckbrief heraus, wenn du schon mehrere Karten hast (Bedenkzeit und Kartenreihe im
+      Fenster). Das Fenster endet über der Home-Leiste, der Inhalt rollt, und „Mit Karten spielen“
+      und „Ohne Karten spielen“ sind immer ganz zu sehen. Ursache war, dass das Fenster mit der
+      ganzen Bildschirmhöhe rechnete statt mit der Höhe der Welt (ohne Notch und Home-Leiste).
+      Dasselbe galt für den Laden, das Dialogfenster und die Fenster des Hauptmenüs; sie rechnen
+      jetzt ebenso.
+      **Antwort:** „N3446 ok“ oder „N3446: Notiz“.
+- [ ] N3447. **Pfeil zu Erinnerungen (Schach-Abenteuer):** Wähle im Tagebuch „Erinnerung: London,
+      1851“ als Ziel (▼). Der Pfeil zeigt jetzt auf die große Uhr in der Bahnhofshalle von
+      Riverton, die in die Erinnerung führt. In der Erinnerung selbst zeigt er auf den Schachtisch
+      im Kaffeehaus. Allgemein gilt: Liegt das Ziel eines Schritts auf einer Karte, die man nicht zu
+      Fuß erreicht, zeigt der Pfeil auf den Einstieg der Quest.
+      **Antwort:** „N3447 ok“ oder „N3447: Notiz“.
+- [ ] N3448. **Ortsvorstellung nur einmal (Schach-Abenteuer):** Geh zu Fuß nach Riverton (oder
+      Silicon Bay, Port Delacroix, Summit City, Crossroads …), dann wieder hinaus und noch einmal
+      hinein. Beim ersten Ankommen kommt die Vorstellung mit Kameraschwenks wie bisher. Beim zweiten
+      Mal kommt nichts mehr: kein Satz, kein Schwenk. Gibt es etwas Neues (die Karte sieht anders
+      aus, oder die Geschichte geht dort weiter), läuft der Dialog wieder. Spielstände von vorher
+      zeigen jede Vorstellung noch einmal, danach nicht mehr.
+      **Antwort:** „N3448 ok“ oder „N3448: Notiz“.
+- [ ] N3450. **„Im Buch nachlesen“ im Dialog (Schach-Abenteuer):** Sprich mit Ambrose an einer
+      Stelle mit Brettbeispiel (etwa „Wie viele Angreifer am König …“). Passt der Knopf „Im Buch
+      nachlesen“ nicht neben Porträt und Namen, steht er jetzt in der Zeile darunter rechts. Das
+      Fenster rollt nie mehr seitlich, Text und „Weiter“ sind ganz zu sehen.
+      **Antwort:** „N3450 ok“ oder „N3450: Notiz“.
+- [ ] N3451. **Steuerhinweis nur einmal (Schach-Abenteuer):** Beginne ein neues Spiel. Der Hinweis
+      „Leg den Daumen auf den Joystick …“ erscheint vor dem Haus. Bleib kurz stehen und geh dann ins
+      Haus: Im Wohnzimmer kommt er nicht noch einmal. Nur wenn du schon in den ersten 3 Sekunden
+      weitergehst, zeigt das Spiel ihn später noch einmal.
+      **Antwort:** „N3451 ok“ oder „N3451: Notiz“.
+- [ ] N3452. **Dunmore weiß vom Pavillon (Schach-Abenteuer, Rückfrage):** In Cedar Creek erzählt
+      Mr. Dunmore in der Drechslerei vom Pavillon in Riverton, der Slick genommen wurde. Bisher
+      wusste er das ohne Quelle. Neu erfunden, damit es einen Grund gibt: Der alte Odum aus
+      Riverton, Slicks Lehrer, hat seine Schachfiguren immer bei Dunmore drechseln lassen; Slick hat
+      Dunmore deshalb geschrieben („Jetzt hat mir sein Junge geschrieben, Slick … Dach hat er,
+      schreibt er“). Schon umgesetzt, Widerspruch genügt; dann suche ich einen anderen Anlass.
+      **Antwort:** „N3452 ok“ oder „N3452: Notiz“.

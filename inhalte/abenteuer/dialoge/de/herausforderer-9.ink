@@ -842,7 +842,7 @@ Nora vergleicht deine Stellung mit der Seite und nickt. Springer neben Springer,
 Da stand einer, der Springerzüge geübt hat. Mit einem Schmied, nehme ich an. #sprecher:botNora #stimmung:laechelt
 Nora trennt die Seite vorsichtig aus der Bindung und gibt sie dir. #sprecher:erzaehler
 ~ gibFund("gaestebuchseite")
-Für Mr. Pruitt. Er wird sie neben das Kirchenbuch legen. Ich räume weiter. #sprecher:botNora #stimmung:laechelt
+Für Mr. Pruitt. Ich bring sie ihm gleich rüber, er legt sie neben das Kirchenbuch. Ich räume weiter. #sprecher:botNora #stimmung:laechelt
 {gefundenUmschlag:„A. W., New Orleans.“ Dazu der Umschlag aus Ironwood: „Mr. A. Whitlock, Esq.“|„A. W., New Orleans, mit Brett.“ Ein Name, ein Ort, eine Zeit.} Das reicht für ein Schild. #sprecher:erzaehler
 Jetzt zum Stein: die Hauptstraße hinunter, ganz hinten auf dem Friedhof. Mr. Pruitt kommt mit dem Hammer nach. #sprecher:erzaehler
 -> END

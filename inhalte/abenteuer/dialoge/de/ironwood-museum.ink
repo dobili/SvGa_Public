@@ -178,12 +178,14 @@ Länger. #sprecher:ambrose #stimmung:still
 
 === fund_glasfunke ===
 {glasfunkeGefunden:
-    Im Schaukasten liegen nur noch alte Fahrkarten. #sprecher:erzaehler
+    Vor dem Schaukasten liegt nichts mehr. Drinnen nur alte Fahrkarten. #sprecher:erzaehler
     -> END
 }
 ~ glasfunkeGefunden = true
-In einem Schaukasten funkelt ein kleiner Glassplitter, geschliffen wie ein Edelstein. Ein Funke aus Glas. #sprecher:erzaehler
-Mr. Teague nickt: „Nimm ihn, er gehört niemandem.“ #sprecher:erzaehler #schwenk:teague
+// Plausibilität Akt 2 (11.12.2026): Ein Wärter verschenkt nichts aus der Sammlung; der Splitter
+// liegt vor dem Schaukasten auf dem Boden.
+Vor einem Schaukasten funkelt etwas auf dem Boden: ein kleiner Glassplitter, geschliffen wie ein Edelstein. Ein Funke aus Glas. #sprecher:erzaehler
+Mr. Teague nickt: „Nimm ihn. Der gehört nicht zur Sammlung, den hat wohl ein Besucher verloren.“ #sprecher:erzaehler #schwenk:teague
 ~ gibFund("glasfunke")
 {not abschiedGesehen:
     Hübsch. Aber in meinem Kaffeehaus hätte er nicht gebrannt. #sprecher:ambrose #stimmung:laechelt #schwenk:held
@@ -281,7 +283,8 @@ Eine ganze Kiste Schachfiguren, unterwegs verloren gegangen. Der alte Postmeiste
 Gestern kam das hier. Mrs. Calloway hat es aufgesetzt, die anderen beiden haben unterschrieben. #sprecher:teague #stimmung:laechelt
 Er zeigt in den Nebenraum. Wo die alte Infotafel hing, soll der Rahmen hin: ein Brief von heute, drei Unterschriften, und unten „Danke für die Post.“ #sprecher:erzaehler
 Im zweiten Sack lag noch etwas, ganz unten, unter den Frachtbriefen. Eine Spielkarte mit einer Sanduhr, fast leer. #sprecher:erzaehler
-Wer weiß, was die in der Post wollte. Ich glaube, sie gehört zu dir. #sprecher:teague #stimmung:laechelt
+// Plausibilität (11.12.2026): Teague hat die Karten des Helden beim Sortieren gesehen.
+Wer weiß, was die in der Post wollte. Du hast beim Sortieren solche Karten aus der Tasche gezogen, ich hab es gesehen. Die gehört zu dir. #sprecher:teague #stimmung:laechelt
 Er schiebt dir dazu einen Krümel rotes Wachs über das Pult. #sprecher:erzaehler
 ~ gibFund("siegelwachs")
 Den letzten Sack stellt er zurück in die Ecke, das Siegel unberührt. #sprecher:erzaehler

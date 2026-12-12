@@ -10,8 +10,8 @@
  "height": 70,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 269,
+ "nextlayerid": 6,
+ "nextobjectid": 270,
  "layers": [
   {
    "id": 1,
@@ -21303,6 +21303,51 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 269,
+     "name": "uferstrasse",
+     "type": "verkehr",
+     "x": 16,
+     "y": 576,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "1,36;67,36"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_green_2,pkw_red,pkw_blue"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -21382,6 +21427,11 @@
    "name": "jahreszeit",
    "type": "string",
    "value": "winter_mild"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":1,\"bis\":67,\"oben\":528,\"unten\":592,\"linie\":560.0}]"
   }
  ]
 }

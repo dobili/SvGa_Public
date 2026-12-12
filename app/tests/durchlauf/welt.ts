@@ -25,6 +25,7 @@ import { erfuellt } from "../../src/abenteuer/regeln/bedingung";
 import { variablenAusBesitz } from "../../src/abenteuer/regeln/dialogvariablen";
 import { ohneFigurenNachBedingung } from "../../src/abenteuer/regeln/figurbedingung";
 import { begleiterFuer, type Ortsbegleiter } from "../../src/abenteuer/regeln/gefolge";
+import { sitznachbarn } from "./sitznachbarn";
 import { karteNachUhr } from "./uhrwelt";
 import type { Abenteuerstand } from "../../src/abenteuer/schnittstelle/spielstand";
 
@@ -183,7 +184,10 @@ export interface Kartenwissen {
   readonly hoehe: number;
   /** Frei für den Helden (mit Figuren und festen Statisten als Sperre). */
   readonly frei: (x: number, y: number) => boolean;
-  /** Ganz frei: ohne die Kacheln, auf denen nur die Mitte des Helden Platz hat (Kollision fein). */
+  /**
+   * Ganz frei: ohne die Kacheln, auf denen nur die Mitte des Helden Platz hat (Kollision fein), und
+   * ohne die Kacheln neben Sitzenden (sitznachbarn.ts).
+   */
   readonly freiStreng: (x: number, y: number) => boolean;
   /** Felder von Übergängen („x,y“): Wer dort in den Durchgang drückt, wechselt die Karte. */
   readonly uebergangsfelder: ReadonlySet<string>;
@@ -254,6 +258,7 @@ export function kartenwissen(
   const uebergaenge = namen.filter((n) => regelFuer(fund.ort, kennung, n)?.art === "uebergang");
   const ausloeser = mitDurchgaengen(karte, daten.moebel, KACHEL, roh, uebergaenge); // wie die Szene
   const gesperrt = sperrkacheln(karte, daten.moebel, KACHEL);
+  const sitzend = sitznachbarn(karte, KACHEL); // nur in der strengen Stufe (sitznachbarn.ts)
   const frei = freiMitMitte(karte, daten.moebel, KACHEL, gesperrt);
   const belebt = new Set(
     laufwege(karte, KACHEL).flatMap((w) => w.felder.map((f) => `${f.x},${f.y}`)),
@@ -277,7 +282,7 @@ export function kartenwissen(
     breite: karte.width,
     hoehe: karte.height,
     frei,
-    freiStreng: (x, y) => frei(x, y) && !gesperrt.has(`${x},${y}`),
+    freiStreng: (x, y) => frei(x, y) && !gesperrt.has(`${x},${y}`) && !sitzend.has(`${x},${y}`),
     uebergangsfelder: new Set(
       ausloeser.filter((a) => uebergaenge.includes(a.name)).map((a) => `${a.x},${a.y}`),
     ),

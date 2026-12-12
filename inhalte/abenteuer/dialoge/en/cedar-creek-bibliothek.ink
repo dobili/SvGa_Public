@@ -26,7 +26,9 @@ VAR maeGetroffen = false
 VAR maeEingeladen = false
 VAR sternennachtGesehen = false
 VAR reiheDexBestanden = false
+VAR reiheDexFehlerfrei = false
 VAR reiheMaeBestanden = false
+VAR reiheMaeFehlerfrei = false
 VAR ausgangCedarCreekClubkampf = ""
 VAR nadelCedarCreek = 0
 VAR clubkampfCedarCreekBesprochen = 0
@@ -302,6 +304,8 @@ Next to him stands a tin robot. The hatch on its belly is open, colourful wires 
 Dex. Hold this. #sprecher:dex #stimmung:neutral
 He presses a pair of pliers into your hand. #sprecher:erzaehler
 My robot. Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
+// Plausibilität Akt 1 (11.12.2026): Dex sagt später „Oma sagt …“; hier hört {held}, wer das ist.
+Grandma lets it stay here as long as it doesn't smoke. Mrs. Okafor. My grandma. #sprecher:dex #stimmung:neutral
 Chess is like a circuit diagram. If the rook stands here, it's like a short circuit – everything's dead. #sprecher:dex #stimmung:nachdenklich
 -> dex_reihe
 
@@ -456,14 +460,14 @@ Forgive me. Count. #sprecher:ambrose #stimmung:bitter #klang:aha
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dex, sonst wie bisher.
 === dex_reihe_danach ===
 {not reiheDexBestanden: -> dex}
-Found every short circuit. The robot can't do that yet. #sprecher:dex #stimmung:laechelt
+{reiheDexFehlerfrei:Found every short circuit. The robot can't do that yet.|Short circuits found. The robot can't do that yet.} #sprecher:dex #stimmung:laechelt
 Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stimmung:neutral
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Mae, dann weiter wie bisher (Einladung zum Steg).
 === mae_reihe_danach ===
 {not reiheMaeBestanden: -> mae}
-You recognized every pattern! Even the smothered one! #sprecher:mae #stimmung:froh
+{reiheMaeFehlerfrei:You recognized every pattern! Even the smothered one!|Now you know them by name! The smothered one is my favorite.} #sprecher:mae #stimmung:froh
 -> mae
 
 // Revanche um eine bessere Nadel, die keine bessere Nadel brachte (Spieler-Durchlauf mit schwachem

@@ -61,6 +61,11 @@ describe("bildpixel", () => {
     expect(bildpixel(fein, 3.5, 7.5)).toEqual({ x: 7, y: 15 });
   });
 
+  it("anderthalbfache Auflösung (quelle_fein 1,5): Maßstab 2/3", () => {
+    const fein = { ...lage(0, 0, 24, 24), massstabX: 2 / 3, massstabY: 2 / 3 };
+    expect(bildpixel(fein, 3.5, 7.5)).toEqual({ x: 5, y: 11 });
+  });
+
   it("um die Mitte gedreht (moebelform.ts): 90 Grad", () => {
     const gedreht = { ...lage(8, 8, 16, 16), ursprungX: 0.5, ursprungY: 0.5, drehung: Math.PI / 2 };
     // Ein Punkt rechts der Mitte liegt im Bild oben (Drehung im Uhrzeigersinn zurückgerechnet).

@@ -1265,17 +1265,17 @@
           "art": "freizeit",
           "von": 6,
           "bis": 10,
-          "karte": "portDelacroix.werkstatt",
-          "feld": [14, 9],
-          "tut": "steht"
+          "karte": "portDelacroix.aussen",
+          "feld": [5, 14],
+          "tut": "sitzt"
         },
         {
           "art": "arbeit",
           "von": 10,
           "bis": 18,
-          "karte": "portDelacroix.werkstatt",
-          "feld": [14, 9],
-          "tut": "steht"
+          "karte": "portDelacroix.aussen",
+          "feld": [5, 14],
+          "tut": "sitzt"
         },
         {
           "art": "freizeit",
@@ -1950,7 +1950,7 @@
           "von": 18,
           "bis": 21,
           "karte": "wegCedarRiverton.zedernwald",
-          "feld": [54, 2],
+          "feld": [54, 3],
           "tut": "sitzt"
         },
         {
@@ -1958,7 +1958,7 @@
           "von": 21,
           "bis": 0,
           "karte": "wegCedarRiverton.zedernwald",
-          "feld": [54, 2],
+          "feld": [54, 3],
           "tut": "sitzt"
         },
         {
@@ -1971,7 +1971,7 @@
           "von": 3,
           "bis": 6,
           "karte": "wegCedarRiverton.zedernwald",
-          "feld": [54, 2],
+          "feld": [54, 3],
           "tut": "sitzt"
         }
       ]

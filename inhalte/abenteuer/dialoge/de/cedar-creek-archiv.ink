@@ -133,6 +133,8 @@ Ihre Schritte auf der Holztreppe. Dann nichts mehr. #sprecher:erzaehler #pause:2
 // ---------------------------------------------------------------- 1858
 
 === karton_1858 ===
+// Plausibilität Akt 1 (11.12.2026): woher eine Zeitung aus New Orleans in einen Keller in Cedar Creek kommt.
+Unter der Jahreszahl auf dem Deckel steht, kleiner: „Nachlass eines Sammlers. Schachzeitungen aus dem Süden.“ #sprecher:erzaehler
 Im Karton liegt eine Zeitung. Vier Seiten, dünn, die Schrift so klein, dass sie vor den Augen schwimmt. #sprecher:erzaehler
 „Crescent City Herald“. Ein Datum im Oktober 1858. Ganz unten im Karton liegt ein Heft. #sprecher:erzaehler
 -> erzaehlung_1858

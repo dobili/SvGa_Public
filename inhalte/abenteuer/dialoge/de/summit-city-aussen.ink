@@ -193,8 +193,7 @@ Noch mal, bevor es regnet? #sprecher:sol #stimmung:laechelt
 - victorKriseGesehen and not victorSeiteGegeben and victorBergstationGesprochen:
     Oben an der Bergstation lehnt {rivale} noch am Geländer. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
-    Der Wärter an der Talstation zeigt nach oben: {rivalin:„Ein Mädchen ist eben den Pfad hinaufgerannt.“|„Ein Junge ist eben den Pfad hinaufgerannt.“} #sprecher:erzaehler
-    {rv_Er} hat gerufen, {rv_er} will allein sein. #sprecher:erzaehler
+    // Plausibilität (11.12.2026): Ward nennt den Pfad zur Bergstation; der Wärter an der Talstation konnte {rivale} nicht sehen.
     Juno und Mama bleiben an der Talstation. #sprecher:erzaehler
     Geh du. Dich will {rv_er} sehen. #sprecher:juno #stimmung:nachdenklich
 - else:
@@ -243,11 +242,7 @@ Das Mädchen zeigt auf die Laternen. Am Festabend spielt die ganze Stadt, sagt s
 -> END
 
 === drachenfest_schuppe ===
-{not drachenschuppeGefunden:
-    ~ drachenschuppeGefunden = true
-    Das Mädchen vom Brunnen drückt dir eine Schuppe aus grünem Glas in die Hand. Für alle, die zum ersten Mal mitmachen. #sprecher:erzaehler
-    ~ gibFund("drachenschuppe")
-}
+// Die Schuppe gibt Sol erst am Tisch (drachenfest_wahl), wenn der Held dort sitzt.
 -> drachenfest_angebot
 
 === drachenfest_angebot ===
@@ -265,6 +260,12 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
 -> drachenfest_wahl
 
 === drachenfest_wahl ===
+{not drachenschuppeGefunden:
+    ~ drachenschuppeGefunden = true
+    // Plausibilität Nebenquests (11.12.2026): Die Schuppe gibt Sol am Festtisch; das Mädchen vom Brunnen ist abends nicht da.
+    Sol drückt dir eine Schuppe aus grünem Glas in die Hand. Für alle, die zum ersten Mal mitmachen. #sprecher:erzaehler
+    ~ gibFund("drachenschuppe")
+}
 + [Hinsetzen und spielen]
     ~ beginnePartie("summitCity.drachenfest")
     -> END
@@ -325,6 +326,11 @@ Rote Felstürme, und darüber kreisen Falken. #sprecher:erzaehler
 -> END
 
 === weg_crossroads ===
+// S5, Spieltest 0.3.185 (10.12.2026): Vor der achten Nadel sperrt orte.json nur die Reise; der Abschied wartet.
+{nadelSummitCity < 1:
+    Am Ortsausgang führt die Straße hinunter zu den Geysiren. Erst die Nadel von Summit City, dann geht es weiter. #sprecher:erzaehler
+    -> END
+}
 {abschiedSummitGesehen:
     Hinter Summit City wird die Straße flacher. Weit vorn dampft der Boden. #sprecher:erzaehler
     -> END

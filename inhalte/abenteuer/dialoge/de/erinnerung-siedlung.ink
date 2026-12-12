@@ -128,7 +128,7 @@ Zweimal muss ich absetzen. #sprecher:ambrose #stimmung:jung
 „40. König schlägt g3.“ #sprecher:erzaehler #pause
 Darunter wollte ich schreiben, dass ich ihm verziehen habe. Irgendwann um den zwanzigsten Zug, ohne es zu merken. #sprecher:ambrose #stimmung:jung
 Die Hand tut es nicht mehr. #sprecher:ambrose #stimmung:jung
-Gib den Brief dem Postreiter. Er soll ihn nach Norden bringen, dort wartet jemand. #sprecher:ambrose #stimmung:jung
+Gib den Brief dem Postreiter, drüben im Saloon. Er soll ihn nach Norden bringen, dort wartet jemand. #sprecher:ambrose #stimmung:jung
 Wer? #sprecher:gideon #stimmung:ueberrascht
 Ein unerträglicher Mann. Der beste Gegner, den ich hatte. #sprecher:ambrose #stimmung:jung
 Und das Brett, Mister? Wem soll ich es geben? #sprecher:gideon #stimmung:traurig
@@ -162,6 +162,6 @@ Er hat einem Fremden drei Tage die Stirn gekühlt. #sprecher:ambrose #stimmung:l
 Hundertsechzig Jahre habe ich an Hale gedacht. Jeden Tag. #sprecher:ambrose #stimmung:nachdenklich
 Und nicht ein einziges Mal an den Schmied. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe nicht auf den Falschen gewartet. Nur immer auf den einen, das ist ungerecht. #sprecher:ambrose #stimmung:friedlich
-Morgen spielt ihr sie zu Ende. Du und {rivalin:die junge Hale|der junge Hale}. #sprecher:ambrose #stimmung:friedlich
+Morgen spielt ihr sie zu Ende, drüben im Saloon. Du und {rivalin:die junge Hale|der junge Hale}. #sprecher:ambrose #stimmung:friedlich
 Ich sehe zu. Das ist schöner, als ich dachte. #sprecher:ambrose #stimmung:friedlich
 -> END

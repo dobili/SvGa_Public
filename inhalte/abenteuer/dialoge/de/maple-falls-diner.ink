@@ -112,7 +112,7 @@ Beim Bezahlen hörst du es ein drittes Mal. #sprecher:erzaehler
 
 === hector_d ===
 Hector wischt die Theke. Er wischt sie schon lange, an derselben Stelle. #sprecher:erzaehler
-{dinerAbendErlebt:Der Mann im Anzug war wieder da. Diesmal hat er nicht nach der Schule gefragt.|Neulich saß hier einer. Anzug, zwei Telefone, kein Lächeln.} #sprecher:hector #stimmung:nachdenklich
+{dinerAbendErlebt:Der Mann im Anzug war wieder da. Diesmal hat er nicht nach der Schule gefragt.|Neulich saß hier einer. Anzug, zwei Telefone, ein Lächeln, das nicht bis zu den Augen geht.} #sprecher:hector #stimmung:nachdenklich
 Er wollte wissen, was ich an Pacht zahle. Und wie lange der Vertrag noch läuft. #sprecher:hector #stimmung:nachdenklich
 * [„Was haben Sie gesagt?“]
     Die Wahrheit. Dass ich's nicht weiß. #sprecher:hector #stimmung:nachdenklich

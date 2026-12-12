@@ -1,0 +1,43 @@
+/**
+ * Tests für feinbild.ts: Gemini-Teile in anderthalbfacher Auflösung (fein 1,5, Entscheidung des
+ * Autors, 10.12.2026). Zuschnitt, Teilbereiche und Dachzeilen landen auf ganzen Bildpunkten, und
+ * aneinanderstoßende Teilbereiche bleiben lückenlos.
+ */
+import { describe, expect, it } from "vitest";
+import { bildpunkte, dachfein, feinheit, zugeschnitten } from "./feinbild";
+import { inBildpixeln } from "./teilbereiche";
+
+describe("feine Bilder mit fein 1,5", () => {
+  it("rechnet Spielpixel in ganze Bildpunkte (fein 2 wie bisher)", () => {
+    expect(feinheit({ fein: 1.5 })).toBe(1.5);
+    expect([1, 2, 3, 15].map((p) => bildpunkte(p, 1.5))).toEqual([2, 3, 5, 23]);
+    expect([1, 2, 3].map((p) => bildpunkte(p, 2))).toEqual([2, 4, 6]);
+    expect(dachfein(7, 1.5)).toBe(11);
+    expect(dachfein([4, 7], 1.5)).toEqual([6, 11]);
+    // Schneeflächen (winter.ts, beta 10.12.2026): jede Kante auf ganze Bildpixel.
+    expect(dachfein([[1, 3, 9, 5]], 1.5)).toEqual([[2, 5, 14, 8]]);
+  });
+
+  it("Zuschnitt im Rahmen: ganze Bildpunkte, mindestens 1 × 1", () => {
+    const rahmen = { x: 600, y: 815, breite: 48, hoehe: 24 };
+    expect(zugeschnitten(rahmen, [1, 0, 3, 0], 1.5)).toEqual({
+      x: 602,
+      y: 815,
+      breite: 41,
+      hoehe: 24,
+    });
+    expect(zugeschnitten(rahmen, [40, 0, 40, 0], 1.5).breite).toBe(1);
+  });
+
+  it("Teilbereiche stoßen auch bei fein 1,5 lückenlos aneinander", () => {
+    // Ein 32 × 16 großes Teil, bei x = 13 senkrecht geteilt (13 × 1,5 = 19,5).
+    const links = inBildpixeln({ x: 0, y: 0, breite: 13, hoehe: 16 }, 1.5);
+    const rechts = inBildpixeln({ x: 13, y: 0, breite: 19, hoehe: 16 }, 1.5);
+    for (const a of [links, rechts]) {
+      expect(Object.values(a).every(Number.isInteger)).toBe(true);
+    }
+    expect(links.x + links.breite).toBe(rechts.x);
+    expect(rechts.x + rechts.breite).toBe(48);
+    expect(links.hoehe).toBe(24);
+  });
+});

@@ -180,12 +180,44 @@ export function lueckenziel(
  * objekt: „mutter“ }.
  */
 export function verfolgtesZiel(stand: Abenteuerstand, daten: Spieldaten): Zielangabe | null {
+  return verfolgteZiele(stand, daten)[0] ?? null;
+}
+
+/**
+ * Der Einstieg einer Quest als Zielangabe: der Startauslöser (`start.art` „ort“) oder die Figur
+ * bzw. der Auslöser mit dem Startknoten (`start.art` „dialog“). Beispiel: „riverton.flashbackLondon“
+ * → { karte: „riverton.bahnhofshalle“, objekt: „grosseUhr“ } (die große Uhr führt in die Erinnerung).
+ */
+export function questeinstieg(quest: Questdaten, daten: Spieldaten): Zielangabe | null {
+  const start = quest.start;
+  if (start.art === "ort") {
+    return { karte: start.karte, ...(start.ausloeser ? { objekt: start.ausloeser } : {}) };
+  }
+  return "knoten" in start ? dialogangabe(start.knoten, daten) : null;
+}
+
+/**
+ * Die Ziele der verfolgten Quest in der Reihenfolge, in der der Pfeil sie versucht: das Ziel des
+ * laufenden Schritts, danach der Einstieg der Quest. Warum (Befund des Autors, 10.12.2026,
+ * „Erinnerung: London, 1851“ gewählt, kein Pfeil): Liegt das Schrittziel auf einer Karte, die man
+ * nicht zu Fuß erreicht (Erinnerung, nur über eine Reise), oder fehlt es, zeigt der Pfeil auf den
+ * Auslöser, der dorthin führt. Steht der Held schon auf der Zielkarte, gilt das erste Ziel.
+ * Sonderfälle: Gegner des Tages → nur seine Figur; nichts verfolgt oder erledigt → [].
+ */
+export function verfolgteZiele(stand: Abenteuerstand, daten: Spieldaten): Zielangabe[] {
   const kennung = verfolgteLaufendeQuest(stand);
   // Gegner des Tages (regeln/tageskalender.ts): der Pfeil zeigt auf die Figur des heutigen Gegners.
-  if (kennung === TAGESGEGNER) return figurangabe(gegnerDesTages(tagDesGeraets(new Date())));
+  if (kennung === TAGESGEGNER) {
+    const figur = figurangabe(gegnerDesTages(tagDesGeraets(new Date())));
+    return figur ? [figur] : [];
+  }
   const q = stand.quests.find((x) => x.kennung === kennung && !x.erledigt);
-  const schritt = q ? daten.quests.find((d) => d.kennung === q.kennung)?.schritte[q.schritt] : null;
-  return schritt ? zielangabe(schritt, daten, stand.dialogvariablen) : null;
+  const d = q ? daten.quests.find((x) => x.kennung === q.kennung) : undefined;
+  const schritt = q && d ? d.schritte[q.schritt] : undefined;
+  if (!d || !schritt) return [];
+  const ziel = zielangabe(schritt, daten, stand.dialogvariablen);
+  const einstieg = questeinstieg(d, daten);
+  return [ziel, einstieg].filter((a): a is Zielangabe => a !== null);
 }
 
 /** Rohe Tiled-Objekte einer Karte (alle Objektebenen). */

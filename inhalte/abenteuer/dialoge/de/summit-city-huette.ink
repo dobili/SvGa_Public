@@ -296,6 +296,8 @@ Sie steckt dir die Nadel an. Die achte. #sprecher:erzaehler #klang:fanfare
 Juno hüpft neben dir auf und ab, das Tagebuch schon offen. #sprecher:erzaehler
 Acht! Acht! #sprecher:juno #stimmung:froh
 Ich hab eine Seite frei gelassen! #sprecher:juno #stimmung:froh
+// Hauptweg (11.12.2026): Juno plant die Reise zur Meisterschaft im Tagebuch, die Strecke hat Mama ihr gesagt.
+Die nächste ist für die Meisterschaft! Mama sagt, morgen geht es hinunter zum Geysirbecken und dann nach Crossroads. #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
 {abschiedGesehen: -> END}
 * [„Es war keine schöne Partie.“]
@@ -340,7 +342,8 @@ Das Kind sei von Laurie. #sprecher:ward #stimmung:neutral
 Ich habe sie in neunzehn Zügen geschlagen. Sie war die Beste, die ich in dem Jahr gesehen hatte. #sprecher:ward #stimmung:nachdenklich
 Ich habe es ihr nicht gesagt. #sprecher:ward #stimmung:nachdenklich
 * [„Sie ist unten. In der Stadt.“]
-- Ich weiß. Sie steckt die Hände noch immer in die Ärmel. #sprecher:ward #stimmung:neutral
+// Plausibilität (11.12.2026): Ward hat Mama gesehen, als sie die Post holte; vorher kam das ohne Anlass.
+- Ich weiß. Ich war heute Mittag unten, die Post holen. Sie stand am Drachenbrunnen und steckte die Hände in die Ärmel, wie früher. #sprecher:ward #stimmung:neutral
 Ich werde es ihr sagen, bevor ihr fahrt. #sprecher:ward #stimmung:neutral
 Es ist sechsundzwanzig Jahre zu spät. Aber man macht manche Züge trotzdem noch. #sprecher:ward #stimmung:nachdenklich
 -> ward_heft
@@ -387,7 +390,8 @@ Das ist ungewöhnlich. Ich frage nicht. #sprecher:ward #stimmung:nachdenklich
 
 = zettel
 Zwischen den Seiten steckt ein Zettel in fremder Schrift. Züge aus einer alten Fernpartie, vier Paare. #sprecher:erzaehler
-Ward weiß nicht, woher er kommt. #sprecher:erzaehler
+// Plausibilität (11.12.2026): Herkunft des Hefts; im Antiquariat in Desert Springs lag auch der Nachlass der Hales.
+Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zettel lag schon darin, wer ihn hineingelegt hat, weiß sie nicht. #sprecher:erzaehler
 {
 - abschiedGesehen:
     Du kennst die Züge. Es ist Ambroses Partie gegen Hale. #sprecher:erzaehler #pause
@@ -471,7 +475,8 @@ Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #
 * [„{rv_Er} hat die Brücke gesehen. {rv_Er} wusste es.“]
 - Natürlich wusste {rv_er} es. {rv_Er} ist {rivalin:die Begabteste, die|der Begabteste, den} ich in dreißig Jahren hier oben hatte. #sprecher:ward #stimmung:nachdenklich
 {rv_Er} hat sich selbst nicht geglaubt. Jemand hat {rv_ihm} sehr gründlich beigebracht, sich nicht zu glauben. #sprecher:ward #stimmung:bitter
-Worauf wartest du? Ich bin vierundsechzig. #sprecher:ward #stimmung:nachdenklich
+// Hauptweg (11.12.2026): Ward kennt den Berg seit dreißig Jahren; der Pfad aufwärts endet an der Bergstation.
+Der Pfad aufwärts führt nur zur Bergstation der Seilbahn. Worauf wartest du? Ich bin vierundsechzig. #sprecher:ward #stimmung:nachdenklich
 Ich renne keinem mehr nach. #sprecher:ward #stimmung:nachdenklich
 -> END
 
@@ -595,7 +600,9 @@ Das hält nicht. Das kann gar nicht halten. #sprecher:ward #stimmung:nachdenklic
 * [„Gute Nacht.“]
 - Sie hört dich nicht mehr. Sie stellt die Figuren auf, ohne hinzusehen. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 14): das Feuer brennt im Bild weiter; kalter Tee ohne Tassen im Bild.
-Am Morgen sitzt sie noch genauso da. Das Feuer hat sie die ganze Nacht nicht ausgehen lassen. #sprecher:erzaehler #uhr:morgen
+// Befund 9 des Autors (10.12.2026): Die Nacht vergeht sichtbar (Szenenbild), bevor der Morgen kommt.
+Die Nacht über knackt das Feuer im Kamin. Ward schiebt die Figuren hin und zurück, du schläfst darüber ein. #sprecher:erzaehler #szenenbild:brueckeWardKamin #licht:nacht #uhr:nacht
+Am Morgen sitzt sie noch genauso da. Das Feuer hat sie die ganze Nacht nicht ausgehen lassen. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 Ihren Tee hat sie nicht angerührt, er ist längst kalt. #sprecher:erzaehler
 Es hält. Mit einem stillen Königszug – dieser alte Seilbahnschaffner. #sprecher:ward #stimmung:lacht
 ~ setzeZustand("summitCity.ward", 1.4, "zustand.studieNacht")

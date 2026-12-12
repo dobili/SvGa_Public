@@ -178,12 +178,14 @@ Longer. #sprecher:ambrose #stimmung:still
 
 === fund_glasfunke ===
 {glasfunkeGefunden:
-    Only old tickets are left in the display case. #sprecher:erzaehler
+    Nothing lies in front of the display case anymore. Inside, only old tickets. #sprecher:erzaehler
     -> END
 }
 ~ glasfunkeGefunden = true
-In a display case a small splinter of glass sparkles, cut like a gem. A spark of glass. #sprecher:erzaehler
-Mr. Teague nods: “Take it, it belongs to no one.” #sprecher:erzaehler #schwenk:teague
+// Plausibility act 2 (11.12.2026): a keeper gives nothing away from the collection; the splinter
+// lies on the floor in front of the display case.
+Something sparkles on the floor in front of a display case: a small splinter of glass, cut like a gem. A spark of glass. #sprecher:erzaehler
+Mr. Teague nods: “Take it. It's not part of the collection, a visitor must have dropped it.” #sprecher:erzaehler #schwenk:teague
 ~ gibFund("glasfunke")
 {not abschiedGesehen:
     Pretty. But in my coffeehouse it would not have burned. #sprecher:ambrose #stimmung:laechelt #schwenk:held
@@ -281,7 +283,8 @@ A whole crate of chessmen, lost along the way. The old postmaster would have bee
 This came yesterday. Mrs. Calloway wrote it, the other two signed. #sprecher:teague #stimmung:laechelt
 He points to the next room. Where the old information board used to hang, the frame is going up: a letter from today, three signatures, and at the bottom “Thank you for the mail.” #sprecher:erzaehler
 There was something else in the second sack, at the very bottom, under the waybills. A playing card with an hourglass, almost empty. #sprecher:erzaehler
-Who knows what that was doing in the mail. I think it belongs to you. #sprecher:teague #stimmung:laechelt
+// Plausibilität (11.12.2026): Teague hat die Karten des Helden beim Sortieren gesehen.
+Who knows what that was doing in the mail. You pulled cards like that out of your pocket while sorting, I saw it. It belongs to you. #sprecher:teague #stimmung:laechelt
 Along with it, he slides a crumb of red wax across the desk to you. #sprecher:erzaehler
 ~ gibFund("siegelwachs")
 He puts the last sack back in the corner, its seal untouched. #sprecher:erzaehler

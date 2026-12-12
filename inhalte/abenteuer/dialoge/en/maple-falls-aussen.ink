@@ -150,9 +150,8 @@ I can keep quiet. If I want to. #sprecher:juno #stimmung:lacht
 - ~ angelnGesehen = true
 In the morning mist you sit with Sam on the dock, a thermos between you. For four hours nobody catches anything. Sam says that's exactly how it should be. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
 On Thursday Coach Delgado writes the lineup for Ironwood on the board. Behind board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
-Early on Saturday the bell rings outside. Juno is waiting at the front door, her backpack already on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
-~ reise("mapleFalls.aussen", "start")
--> END
+Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+-> juno_fahrrad
 
 
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
@@ -199,7 +198,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 - nadelRiverton > 0:
     ~ return "Riverton has seven pages in the journal. One of them is just rain."
 - endeAkt1Gesehen:
-    ~ return "Cedar Creek got four pages in the journal. And a grease stain from the cookies."
+    ~ return "Cedar Creek got four pages in the journal. Next up, Riverton: through the cedar woods, starting at the dock in Cedar Creek."
 - else:
     ~ return "Cedar Creek on Saturday! I'm packing cookies. For the nerves."
 }

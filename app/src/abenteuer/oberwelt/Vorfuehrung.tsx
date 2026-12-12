@@ -10,7 +10,7 @@
  * training/uebungsaufgabe.ts (stellungNach), paket/paketlader.ts, texte/texte.ts, i18n (Knöpfe).
  * Beispiel: Kennung „operPartie“ → Stellung nach 12…Rd8 der Opernpartie, dann 13.Rxd7 bis 17.Rd8#.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Markierung } from "../../analyse/werkzeug";
 import type {
   Vorfuehrung as Vorfuehrungsdaten,
@@ -50,8 +50,13 @@ function useVorfuehrung(kennung: string): Vorfuehrungsdaten | null | "fehlt" {
   return daten;
 }
 
-/** Brett mit Satz und Blätterknöpfen für eine geladene Vorführung. */
-function Vorfuehrbrett({ v }: { v: Vorfuehrungsdaten }) {
+/**
+ * Brett mit Satz und Blätterknöpfen für eine geladene Vorführung. `weiter` steht in derselben
+ * Knopfreihe wie ◀ ▶: Die Reihe klebt unten am Fenster (abenteuer.css). Vorher klebte „Weiter“
+ * allein dort und deckte ◀ ▶ halb zu, solange das Fenster nicht ganz unten stand (Befund des
+ * Autors, 10.12.2026, Goldmünzen-Partie).
+ */
+function Vorfuehrbrett({ v, weiter }: { v: Vorfuehrungsdaten; weiter: ReactNode }) {
   const [stelle, setzeStelle] = useState(0);
   const fen = useMemo(() => stellungNach(v.fen, v.zuege.slice(0, stelle)), [v, stelle]);
   const stellung = useMemo(() => stellungAusFen(fen), [fen]);
@@ -61,7 +66,8 @@ function Vorfuehrbrett({ v }: { v: Vorfuehrungsdaten }) {
       ? zugFelder(stellungNach(v.fen, v.zuege.slice(0, stelle - 1)), v.zuege[stelle - 1] ?? "")
       : null;
   const markierungen: Markierung[] = letzter ? [{ typ: "pfeil", farbe: "gold", ...letzter }] : [];
-  if (!stellung.ok) return null;
+  // Ohne gültige Stellung bleibt der Weg hinaus.
+  if (!stellung.ok) return <>{weiter}</>;
   const titel = tSpiel(`vorfuehrung.${v.kennung}.titel`);
   const zug = stelle > 0 ? sanInSprache(v.zuege[stelle - 1] ?? "", sprache()) : null;
   return (
@@ -81,7 +87,7 @@ function Vorfuehrbrett({ v }: { v: Vorfuehrungsdaten }) {
         {zug && <strong>{zug} </strong>}
         {stelle > 0 ? tSpiel(`vorfuehrung.${v.kennung}.${stelle}`) : null}
       </p>
-      <div className="knopfzeile">
+      <div className="knopfreihe knopfzeile abenteuer-vorfuehrung-steuer">
         <button
           type="button"
           className="chip"
@@ -101,6 +107,7 @@ function Vorfuehrbrett({ v }: { v: Vorfuehrungsdaten }) {
         >
           ▶
         </button>
+        {weiter}
       </div>
     </>
   );
@@ -118,6 +125,11 @@ export function Vorfuehrung(props: {
 }) {
   const v = useVorfuehrung(props.kennung);
   useAbenteuerBrettstil(ortBrettquelle(props.ort));
+  const weiter = (
+    <button type="button" className="knopf-zweit" onClick={props.beiSchliessen}>
+      {tSpiel("ergebnis.weiter")}
+    </button>
+  );
   return (
     <section
       className="abenteuer-ergebnis abenteuer-vorfuehrung"
@@ -127,10 +139,8 @@ export function Vorfuehrung(props: {
     >
       {v === null && <p className="lade">{tSpiel("oberwelt.laedt")}</p>}
       {v === "fehlt" && <p>{tSpiel("oberwelt.vorfuehrung.fehlt")}</p>}
-      {v !== null && v !== "fehlt" && <Vorfuehrbrett v={v} />}
-      <button type="button" className="knopf-zweit" onClick={props.beiSchliessen}>
-        {tSpiel("ergebnis.weiter")}
-      </button>
+      {v !== null && v !== "fehlt" && <Vorfuehrbrett v={v} weiter={weiter} />}
+      {(v === null || v === "fehlt") && weiter}
     </section>
   );
 }

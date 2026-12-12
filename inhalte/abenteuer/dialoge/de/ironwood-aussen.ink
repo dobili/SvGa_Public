@@ -64,6 +64,12 @@ VAR joeAngerufen = false
 VAR weihnachtenGesehen = false
 VAR einladungVerabredet = false
 VAR gusAbendGesehen = false
+// Probedurchlauf 11.12.2026: Gus sagte beim nächsten Ansprechen wieder „Pause vorbei, Partie verloren“,
+// ohne neue Partie. Der Satz zum Ergebnis kommt nur einmal je Partie: gusErgebnisZuPartie merkt sich
+// die Zahl der Partien (partienIronwoodGus setzt die App nach jeder zu Ende gespielten Partie). Kein
+// Schalter, den die Wahl zurücksetzt: Der Zustand bleibt gleich, wenn keine Partie folgt (Simulation).
+VAR partienIronwoodGus = 0
+VAR gusErgebnisZuPartie = -1
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
 
@@ -132,9 +138,10 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-Der Bus nach Riverton fährt an der Haltestelle an der Schnellstraße ab. Er braucht zwanzig Minuten. #sprecher:erzaehler
+Der Bus nach Riverton fährt an der Haltestelle an der Schnellstraße ab. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft
 Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 * [Einsteigen]
+    Du steigst ein. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
     Der Bus rumpelt über die Brücke. Unten glitzert der Kanal. #sprecher:erzaehler #szenenbild:busKanalbruecke
     ~ reise("riverton.aussen", "bahnhof")
     -> END
@@ -149,7 +156,7 @@ Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 // Zeitbrücke B2 (9.12.2026): Das Turnier ist im Januar; vorher kommt Weihnachten (weihnachten_anruf).
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
-    Der Fernbus nach Silicon Bay hält an der Schnellstraße. Er fährt bis zur Raststätte vor der Stadt. #sprecher:erzaehler
+    Der Fernbus nach Silicon Bay hält an der Schnellstraße. Er fährt bis zur Raststätte vor der Stadt. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
     -> bus_silicon_bay_einsteigen
 }
 -> bus_silicon_bay_abfahrt
@@ -172,7 +179,7 @@ Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
 Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
 Sie strahlt eine Woche lang. #sprecher:erzaehler
 Jetzt stehst du an der Haltestelle an der Schnellstraße. Der Schnee liegt fest. #sprecher:erzaehler #geraeusch:schnee_schritte
-Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held
+Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held #fahrzeug:fernbus>ankunft
 Ich hab Nachtschicht. Die ganze Woche. #sprecher:mutter #stimmung:nachdenklich
 Sonst käme ich mit. Juno, du passt auf. #sprecher:mutter #stimmung:nachdenklich
 Ich passe immer auf. #sprecher:juno #stimmung:laechelt
@@ -192,8 +199,11 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 
 === bus_silicon_bay_einsteigen ===
 * [Einsteigen]
+    Juno und du steigt ein, Mama winkt. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
     Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück. #sprecher:erzaehler #szenenbild:fernbusWinter
     An der Küste stehen nur noch Sand und Palmen am Straßenrand, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
+    // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
+    „Endstation“, ruft der Fahrer. „In die Stadt geht es zu Fuß, die Straße nach Westen entlang bis zur Glasbrücke.“ #sprecher:erzaehler
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Noch nicht]
@@ -223,7 +233,7 @@ Zehn für dich, fünf für mein Sandwich. #sprecher:gus #stimmung:laechelt
 -> gus_angebot
 
 === gus_angebot ===
-Zehn Minuten und fünf Sekunden je Zug, eine Stellung mit Vorteil für Weiß. Sieben Züge. #sprecher:gus #stimmung:neutral
+Zehn Minuten, dazu fünf Sekunden je Zug. Eine Stellung mit Vorteil für Weiß. Sieben Züge. #sprecher:gus #stimmung:neutral
 Fertig? #sprecher:gus #stimmung:laechelt
 + [„Fertig.“]
     {not abschiedGesehen:
@@ -236,7 +246,10 @@ Fertig? #sprecher:gus #stimmung:laechelt
     -> END
 
 === gus_nach_sieg ===
-Pause vorbei, Partie verloren. Guter Tag für dich. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Pause vorbei, Partie verloren. Guter Tag für dich. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 Noch eine? Ich nehm mir fünf Minuten von morgen. #sprecher:gus #stimmung:laechelt
 + [„Noch eine, jetzt.“]
     ~ beginnePartie("ironwood.gus")
@@ -245,7 +258,10 @@ Noch eine? Ich nehm mir fünf Minuten von morgen. #sprecher:gus #stimmung:laeche
     -> END
 
 === gus_nach_niederlage ===
-Pause vorbei, Partie gewonnen. Für mich. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Pause vorbei, Partie gewonnen. Für mich. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 + [„Revanche.“]
     ~ beginnePartie("ironwood.gus")
@@ -257,7 +273,10 @@ Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 // vorteil. Vorher ging es in gus_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === gus_nach_remis ===
-Remis. Für einen Sieg hat die Pause keinem von uns gereicht. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Remis. Für einen Sieg hat die Pause keinem von uns gereicht. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 + [„Revanche.“]
     ~ beginnePartie("ironwood.gus")
     -> END
@@ -285,6 +304,8 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 - else:
     Im Fenster steht ein Rad für alle, die keins haben. Und Laternen für dunkle Ecken. #sprecher:edna #stimmung:neutral
 }
+// Plausibilität Akt 2 (11.12.2026): Anlass für den Holzturm im Spind (ironwood-umkleide.schliessfach).
+Einer von der Frühschicht hat was aus Holz in seinem Spind in der Umkleide liegen lassen. Wollte mit einer Laterne wiederkommen. Kam nie. #sprecher:edna #stimmung:nachdenklich
 -> edna_laden
 
 === edna_laden ===
@@ -419,7 +440,8 @@ Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt 
 // Zeitbrücke B2, dritter Weg (9.12.2026): Mama wartet nach Victors Einladung an der Haltestelle
 // (ironwood.mamaBus); wer sie dort vor der Minute freiem Spiel anspricht, bekommt die Frage hier.
 === weihnachten_bushalt ===
-Das Turnier ist erst im Januar. Komm, wir fahren heim. #sprecher:mutter #stimmung:laechelt
+// Mama wartet an der Haltestelle (ironwood.mamaBus, 18,28) und kommt zum Helden (Befund S1, 11.12.2026).
+Das Turnier ist erst im Januar. Komm, wir fahren heim. #sprecher:mutter #stimmung:laechelt #gehe:mamaBus>held
 Oma Ruth fragt übrigens, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
 * [„Wir kommen.“]
 - -> weihnachten_folge
@@ -439,7 +461,13 @@ Sie tragen die Kisten zum Lieferwagen. #sprecher:erzaehler
 {rivale} steht am Werkstor, die Hände in den Jackentaschen. #sprecher:erzaehler
 Heute Abend. An der alten Stahlbrücke über den Kanal, am Ortsrand. Komm allein. #sprecher:victor #stimmung:nachdenklich
 ~ einladungVerabredet = true
-{gusGetroffen:Bis dahin sind es Stunden. Gus am Güterbahnhof fragt dauernd, wann du endlich gegen ihn spielst.|Bis dahin sind es Stunden. Am Güterbahnhof sitzt einer auf einer Kabeltrommel und spielt gegen sich selbst. Da könnten wir hin.} #sprecher:juno #stimmung:laechelt
+// Plausibilität Akt 2 (11.12.2026): Wer schon gegen Gus gespielt hat, hört nicht „wann du endlich spielst“.
+{
+- partienIronwoodGus > 0:
+    Bis dahin sind es Stunden. Gus am Güterbahnhof will bestimmt noch eine Partie, Revanche hin oder her. #sprecher:juno #stimmung:laechelt
+- else:
+    {gusGetroffen:Bis dahin sind es Stunden. Gus am Güterbahnhof fragt dauernd, wann du endlich gegen ihn spielst.|Bis dahin sind es Stunden. Am Güterbahnhof sitzt einer auf einer Kabeltrommel und spielt gegen sich selbst. Da könnten wir hin.} #sprecher:juno #stimmung:laechelt
+}
 -> END
 
 === gus_abend ===
@@ -452,7 +480,8 @@ Setz dich. Bis die Abendschicht kommt, hab ich Zeit. #sprecher:gus #stimmung:lae
 * [Spielen]
 - Ihr spielt Partie um Partie. Zwischendurch rangiert Gus einen Waggon und kommt zurück, als wäre nichts. Juno zählt die Güterwagen und verliert bei siebenundvierzig den Faden. #sprecher:erzaehler
 Als die Lampen am Gleis angehen, schiebt Gus die Figuren zusammen. #sprecher:erzaehler #uhr:abend
-Geh. Da wartet einer in Weiß auf dich, an der Stahlbrücke. #sprecher:gus #stimmung:nachdenklich
+// Plausibilität Akt 2 (11.12.2026): Gus weiß vom Treffen nur, was er gesehen hat.
+Geh. Vorhin ist jemand ganz in Weiß hier vorbei, Richtung Stahlbrücke, und hat dauernd auf die Uhr gesehen. Ich glaube, das gilt dir. #sprecher:gus #stimmung:nachdenklich
 -> END
 
 
@@ -461,7 +490,9 @@ Geh. Da wartet einer in Weiß auf dich, an der Stahlbrücke. #sprecher:gus #stim
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
 ~ einladungVerabredet = true
-An der alten Stahlbrücke über den Kanal, am Ortsrand. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
+// Akt-2-Lauf S4 (11.12.2026): Juno folgte als Begleiterin und stand zwischen Held und {rivale}. Sie bleibt
+// jetzt am Brückenkopf zurück (passt zu „Juno hat ein paar Schritte weiter gewartet“), {rivale} steht direkt daneben.
+An der alten Stahlbrücke über den Kanal, am Ortsrand. Juno bleibt am Brückenkopf zurück. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>6,29;juno>10,28
 {rv_Er} weiß nicht, wohin mit den Händen. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 Du hast vier. #sprecher:victor #stimmung:nachdenklich
@@ -488,7 +519,10 @@ Was für ein unerträglicher, gewissenhafter Mensch. #sprecher:ambrose #stimmung
 Juno hat ein paar Schritte weiter gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler
 Was hat {rv_er} gewollt? #sprecher:juno #stimmung:nachdenklich
 * [Ihr die Karte zeigen]
-- Sie liest. Sie schlägt das Tagebuch auf und schreibt quer über die Seite: „Silicon Bay“. #sprecher:erzaehler
+- Sie liest. Sie dreht die Karte um und liest die Rückseite laut vor. #sprecher:erzaehler
+// Hauptweg (11.12.2026): Die Einladung nennt die Anreise wie jede Turniereinladung; Juno kennt den Fernbus von der Haltestelle.
+„Anreise: Fernbus bis zur Raststätte an der Schnellstraße, von dort zu Fuß über die Glasbrücke.“ Der Fernbus hält hier an der Schnellstraße. Das Schild steht an der Haltestelle. #sprecher:juno #stimmung:froh
+Sie schlägt das Tagebuch auf und schreibt quer über die Seite: „Silicon Bay“. #sprecher:erzaehler
 Nach kurzem Überlegen ein Fragezeichen dahinter. Mit Glitzer. #sprecher:erzaehler #bild:tagebuch_silicon_bay
 -> END
 

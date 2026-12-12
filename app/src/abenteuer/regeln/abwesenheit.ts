@@ -67,6 +67,20 @@ export function ambroseNichtDa(variablen: Abenteuerstand["dialogvariablen"]): bo
 }
 
 /**
+ * Bleibt Ambrose unsichtbar, wenn er im Gespräch spricht (Geist neben dem Helden, useBuehne.ts)?
+ * Wie ambroseNichtDa, aber spricht er nach dem Tiefpunkt bei der Familie in Port Delacroix wieder
+ * (ambroseSprichtWieder), ist er auch zu sehen.
+ * Warum (Spieler-Durchlauf 11.12.2026, Werkstatt Port Delacroix): Nach der Partie mit Céleste
+ * „sieht Ambrose ihr nach“ und spricht 13 Zeilen, war aber nirgends auf der Karte, weil die Hülle
+ * ihn bis zur Versöhnung als abwesend führt.
+ * Beispiel: tiefpunktGesehen → ja; dazu ambroseSprichtWieder → nein; abschiedGesehen → ja.
+ */
+export function geistUnsichtbar(variablen: Abenteuerstand["dialogvariablen"]): boolean {
+  if (ambroseVerabschiedet(variablen)) return true;
+  return imTiefpunkt(variablen) && variablen.ambroseSprichtWieder !== true;
+}
+
+/**
  * Die Übungspartie des Reisebretts (docs/spiel/11, I3): gegen Ambrose, und wenn er nicht da ist,
  * gegen Juno. Warum Juno: Es ist ihr Brett („Spiel mit Ambrose. Oder mit mir, wenn ich anrufe.“,
  * ironwood-aussen.ink, Szene 51a); so bleibt die freie Übungspartie im Tiefpunkt und nach dem

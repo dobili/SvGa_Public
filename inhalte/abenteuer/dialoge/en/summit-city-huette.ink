@@ -293,6 +293,8 @@ She pins it on you. The eighth. #sprecher:erzaehler #klang:fanfare
 Juno bounces up and down next to you, her diary already open. #sprecher:erzaehler
 Eight! Eight! #sprecher:juno #stimmung:froh
 I left a page free! #sprecher:juno #stimmung:froh
+// Hauptweg (11.12.2026): Juno plant die Reise zur Meisterschaft im Tagebuch, die Strecke hat Mama ihr gesagt.
+The next one is for the championship! Mama says tomorrow we go down to the geyser basin and then to Crossroads. #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
 {abschiedGesehen: -> END}
 * [“It wasn't a beautiful game.”]
@@ -335,7 +337,8 @@ Said the kid was Laurie's. #sprecher:ward #stimmung:neutral
 I beat her in nineteen moves. She was the best I had seen that year. #sprecher:ward #stimmung:nachdenklich
 I never told her. #sprecher:ward #stimmung:nachdenklich
 * [“She's down there. In town.”]
-- I know. She still tucks her hands into her sleeves. #sprecher:ward #stimmung:neutral
+// Plausibilität (11.12.2026): Ward hat Mama gesehen, als sie die Post holte; vorher kam das ohne Anlass.
+- I know. I was down at noon for the mail. She stood at the dragon fountain with her hands tucked into her sleeves, like she used to. #sprecher:ward #stimmung:neutral
 I'll tell her before you leave. #sprecher:ward #stimmung:neutral
 It's twenty-six years too late. But some moves you still make anyway. #sprecher:ward #stimmung:nachdenklich
 -> ward_heft
@@ -382,7 +385,8 @@ That's unusual. I won't ask. #sprecher:ward #stimmung:nachdenklich
 
 = zettel
 Between the pages is a slip of paper in an unfamiliar hand. Moves from an old correspondence game, four pairs. #sprecher:erzaehler
-Ward doesn't know where it came from. #sprecher:erzaehler
+// Plausibilität (11.12.2026): Herkunft des Hefts; im Antiquariat in Desert Springs lag auch der Nachlass der Hales.
+Ward bought the notebook years ago at the antique bookshop in Desert Springs. The slip was already inside; she doesn't know who put it there. #sprecher:erzaehler
 {
 - abschiedGesehen:
     You know these moves. It's Ambrose's game against Hale. #sprecher:erzaehler #pause
@@ -463,7 +467,8 @@ Ward picks up the black king and sets it back in place. #sprecher:erzaehler #pau
 * [“{rivale} saw the bridge. {rivale} knew.”]
 - Of course {rivale} knew. {rivale} is {rivalin:the most gifted girl|the most gifted boy} I've had up here in thirty years. #sprecher:ward #stimmung:nachdenklich
 But didn't believe it. Someone taught {rivale} very thoroughly not to trust their own judgment. #sprecher:ward #stimmung:bitter
-What are you waiting for? I'm sixty-four. #sprecher:ward #stimmung:nachdenklich
+// Hauptweg (11.12.2026): Ward kennt den Berg seit dreißig Jahren; der Pfad aufwärts endet an der Bergstation.
+The path upward only goes to the cable car's top station. What are you waiting for? I'm sixty-four. #sprecher:ward #stimmung:nachdenklich
 I don't run after anyone anymore. #sprecher:ward #stimmung:nachdenklich
 -> END
 
@@ -587,7 +592,9 @@ That doesn't hold. That can't possibly hold. #sprecher:ward #stimmung:nachdenkli
 * [“Good night.”]
 - She no longer hears you. She sets up the pieces without looking. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 14): das Feuer brennt im Bild weiter; kalter Tee ohne Tassen im Bild.
-In the morning she's still sitting exactly the same way. She has kept the fire going all night. #sprecher:erzaehler #uhr:morgen
+// Befund 9 des Autors (10.12.2026): Die Nacht vergeht sichtbar (Szenenbild), bevor der Morgen kommt.
+All night the fire crackles in the hearth. Ward pushes the pieces back and forth, and you fall asleep over it. #sprecher:erzaehler #szenenbild:brueckeWardKamin #licht:nacht #uhr:nacht
+In the morning she's still sitting exactly the same way. She has kept the fire going all night. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 She hasn't touched her tea; it went cold long ago. #sprecher:erzaehler
 It holds. With a quiet king move – that old cable car conductor. #sprecher:ward #stimmung:lacht
 ~ setzeZustand("summitCity.ward", 1.4, "zustand.studieNacht")

@@ -66,11 +66,11 @@ GEPRUEFT: dict[str, str] = {
         "Mama wechselt die Rolle: aus der Figur am Bahnsteig wird die Begleiterin neben dem Helden, zu "
         "dem sie schon gegangen ist (#gehe:mamaZug>held)."
     ),
-    "vor_dem_sprung:highwayAufbruchGesehen:desert-springs-aussen.highway@desertSprings.aussen": (
+    "vor_dem_sprung:highwayAufbruchGesehen:desert-springs-aussen.highway_aufbruch@desertSprings.aussen": (
         "Die Variable schaltet unter dem Szenenbild wuestenhighway um; es bleibt stehen, bis das "
         "Szenenbild wuestenhighwayDiner es ablöst (9.12.2026), die Karte ist die ganze Zeit verdeckt"
     ),
-    "unter_den_fuessen:highwayAufbruchGesehen:desert-springs-aussen.highway@desertSprings.aussen": (
+    "unter_den_fuessen:highwayAufbruchGesehen:desert-springs-aussen.highway_aufbruch@desertSprings.aussen": (
         "Gesetzt unter dem Szenenbild der Fahrt; der Dialog ist ein Übergang zum Diner, die Karte "
         "wechselt gleich danach."
     ),

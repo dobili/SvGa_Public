@@ -74,15 +74,25 @@
     "#tt#############################################################################"
   ],
   "objekte": [
-    { "moebel": "rq12Hinweisschild", "feld": [41, 40], "versatz": [4, 8], "vorn": true, "ebene": 16 },
     {
-      "moebel": "pd9BordQ2",
-      "feld": [64, 7],
-      "versatz": [0, -1]
+      "moebel": "rq12Hinweisschild",
+      "feld": [41, 40],
+      "versatz": [4, 8],
+      "vorn": true,
+      "ebene": 16
+    },
+    {
+      "moebel": "pd6ZettelBauzaun",
+      "feld": [44, 40],
+      "versatz": [2, 6],
+      "vorn": true,
+      "ebene": 16,
+      "wenn": "simultanGedankt und nadelDesertSprings < 1",
+      "hinweis": "Zettel von Miss Odile am Bauzaun (Befund 14, 10.12.2026), von S3 gezeichnet"
     },
     {
       "moebel": "pd9BordQ2",
-      "feld": [54, 10],
+      "feld": [64, 7],
       "versatz": [0, -1]
     },
     {
@@ -1151,12 +1161,16 @@
       "feld": [45, 41]
     },
     {
+      "name": "zettelMusikhaus",
+      "feld": [44, 42]
+    },
+    {
       "name": "musikhausTuer",
       "feld": [46, 41]
     },
     {
       "name": "wuestenzug",
-      "feld": [4, 19],
+      "feld": [3, 19],
       "eigenschaften": {
         "durchgang": "links"
       }
@@ -1195,7 +1209,10 @@
     }
   ],
   "figuren": [
-    { "name": "botOle", "feld": [55, 17] },
+    {
+      "name": "botOle",
+      "feld": [55, 17]
+    },
     {
       "name": "batiste",
       "feld": [54, 30],
@@ -1429,5 +1446,31 @@
     [2, 57]
   ],
   "wasserton": "meer",
-  "jahreszeit": "winter_mild"
+  "jahreszeit": "winter_mild",
+  "verkehr": [
+    {
+      "name": "zumHafen",
+      "art": "auto",
+      "route": [
+        [-4, 28],
+        [52, 28]
+      ],
+      "enden": ["rand", "station"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": ["pkw_grey", "pkw_blue", "pkw_green_2"]
+    },
+    {
+      "name": "wuestenzugFahrt",
+      "art": "zug",
+      "route": [
+        [1, 13],
+        [1, 62]
+      ],
+      "enden": ["station", "rand"],
+      "story": true,
+      "halt": [1, 14],
+      "bilder": ["lok+personenwagen+personenwagen"]
+    }
+  ]
 }

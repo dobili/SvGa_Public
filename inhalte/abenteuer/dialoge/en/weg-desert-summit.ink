@@ -224,7 +224,7 @@ VAR amplatz = true
 === ereignis_funkschach ===
 {funkschachFertig:
     The radio crackles. #sprecher:erzaehler
-    {held} Junior, you there? We're playing again Tuesday. #sprecher:mamaBear #stimmung:laechelt
+    {held} Junior, you there? We're playing again tomorrow. #sprecher:mamaBear #stimmung:laechelt
     -> END
 }
 {ausgangWegDesertSummitFunkschach != "" and ausgangWegDesertSummitFunkschach != "abgebrochen": -> funkschach_ende}
@@ -235,7 +235,8 @@ VAR amplatz = true
 ~ funkschachBegonnen = true
 An old CB radio sits in the diner window. Letters and numbers come out of the speaker: “Echo four, echo two.” #sprecher:erzaehler
 {not earlGetroffen:A man in a cap|Earl} comes over from the corner of the diner and sets down his coffee mug. #sprecher:erzaehler #gehe:earl>held
-That's the truckers' Tuesday tournament, between the desert and the mountains. One's missing today – want to fill in? #sprecher:earl #stimmung:laechelt
+// Plausibilität Nebenquests (11.12.2026): Kein Wochentag im Spiel; das Turnier läuft zur Kaffeepause.
+That's the truckers' radio tournament, every day at coffee break, between the desert and the mountains. One's missing today – want to fill in? #sprecher:earl #stimmung:laechelt
 -> funkschach_partie
 
 === funkschach_partie ===
@@ -409,7 +410,7 @@ If you put your ear to a crate, it hums. A waybill is tucked under the windshiel
 }
 {not testteamGitterGesehen:
     ~ testteamGitterGesehen = true
-    Behind the gas station a cattle grid is set into the asphalt. Three people stand next to it, waiting for you. {testteamStand >= 1:You know them. The white vests are gone, and so are the tablets.|They wear no vests and carry no tablets.} #sprecher:erzaehler
+    Behind the gas station a cattle grid is set into the asphalt. Three people stand next to it, stopping everyone who wants to go up to the championship. {testteamStand >= 1:You know them. The white vests are gone, and so are the tablets.|They wear no vests and carry no tablets.} #sprecher:erzaehler
     No more test team. We do the testing ourselves now: anyone who wants to go up to the championship plays one position without earpieces. #sprecher:zoe #stimmung:laechelt
 }
 An endgame, fifteen moves. You're a pawn up. #sprecher:zoe #stimmung:laechelt

@@ -10,8 +10,8 @@
  "height": 50,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 275,
+ "nextlayerid": 6,
+ "nextobjectid": 276,
  "layers": [
   {
    "id": 1,
@@ -15292,6 +15292,56 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 275,
+     "name": "bus",
+     "type": "verkehr",
+     "x": -64,
+     "y": 352,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,22;29,22;33,26;42,26;44,24;44,22;42,20;-4,20"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "bus_2"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "35,26"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -15376,6 +15426,11 @@
    "name": "sperren",
    "type": "string",
    "value": "57,12;57,13;58,13;8,14;16,18"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":29,\"oben\":320,\"unten\":368,\"linie\":344.0},{\"a\":\"w\",\"von\":33,\"bis\":42,\"oben\":368,\"unten\":432,\"linie\":400.0},{\"a\":\"w\",\"von\":-4,\"bis\":42,\"oben\":320,\"unten\":368,\"linie\":344.0}]"
   },
   {
    "name": "geraeuschquellen",

@@ -58,7 +58,12 @@
     "################################################################"
   ],
   "objekte": [
-    { "moebel": "rq12Heckenschere", "feld": [38, 38], "versatz": [6, 4], "vorn": true },
+    {
+      "moebel": "rq12Heckenschere",
+      "feld": [38, 38],
+      "versatz": [6, 4],
+      "vorn": true
+    },
     {
       "moebel": "mfBaum",
       "feld": [12, 4]
@@ -1448,7 +1453,12 @@
       "auf": "diner",
       "versatz": [46, -30]
     },
-    { "moebel": "mf12FahrradJuno", "feld": [7, 24], "versatz": [2, 0], "wenn": "verbotGesehen und nicht ankunftIronwoodGesehen" }
+    {
+      "moebel": "mf12FahrradJuno",
+      "feld": [7, 24],
+      "versatz": [2, 0],
+      "wenn": "verbotGesehen und nicht ankunftIronwoodGesehen"
+    }
   ],
   "ausloeser": [
     {
@@ -1499,9 +1509,18 @@
     }
   ],
   "figuren": [
-    { "name": "botLuca", "feld": [34, 12] },
-    { "name": "botHerrWolff", "feld": [38, 37] },
-    { "name": "botTom", "feld": [50, 28] },
+    {
+      "name": "botLuca",
+      "feld": [34, 12]
+    },
+    {
+      "name": "botHerrWolff",
+      "feld": [38, 37]
+    },
+    {
+      "name": "botTom",
+      "feld": [50, 28]
+    },
     {
       "name": "juno",
       "feld": [55, 24],
@@ -1736,5 +1755,35 @@
     [60, 22],
     [61, 22]
   ],
-  "wasserton": "bach"
+  "wasserton": "bach",
+  "verkehr": [
+    {
+      "name": "wendeschleife",
+      "art": "auto",
+      "route": [
+        [66, 25],
+        [5, 25, 1],
+        [5, 27, 1],
+        [66, 27]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "bilder": ["pkw_blue", "pkw_red", "pkw_green"],
+      "wenn": "ankunftGesehen"
+    },
+    {
+      "name": "schwarzerWagen",
+      "art": "auto",
+      "route": [
+        [68, 25],
+        [5, 25, 1],
+        [5, 27, 1],
+        [68, 27]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [38, 25],
+      "bilder": ["pkw_grey"]
+    }
+  ]
 }

@@ -55,6 +55,7 @@ export function Trainerbrett({
         ziele={ziele}
         {...(beiFeld ? { beiFeld } : {})}
         beschriftung={beschriftung}
+        zuegeNachspielen
       />
       {zeigeAmZug && (
         <p className="am-zug">

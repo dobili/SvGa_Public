@@ -70,6 +70,8 @@ VAR tageszeit = "tag"
 // briefKetteringZugestellt diese Datei (kettering_brief).
 VAR saeckeBriefe = false
 VAR briefKetteringZugestellt = false
+// Aus maple-falls-park.ink (Abschrift des Briefs von A. W.); hier nur gelesen (ende_akt1, Wahl „Die Fernpartie“).
+VAR abernathyBrief = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -277,7 +279,9 @@ Ich habe mein ganzes Leben geglaubt, man müsse wählen. Hale hat richtig gespie
 * [Zuhören]
 - Er hat gewonnen. Und ich habe mir gesagt, dass es das wert war. #sprecher:ambrose #stimmung:bitter #pause
 Ich hatte sie fast. Die eine Partie – auf diesem Brett. #sprecher:ambrose #stimmung:nachdenklich
-* [„Die Fernpartie.“]
+// Plausibilität Akt 1 (11.12.2026): Von der Fernpartie weiß {held} nur durch Abernathys Abschrift.
+* {abernathyBrief} [„Die Fernpartie.“]
+* {not abernathyBrief} [„Welche Partie?“]
 * [Auf das Brett sehen]
 - Gegen ihn. Per Brief. #sprecher:ambrose #stimmung:nachdenklich
 Jeder Zug tagelang unterwegs, manchmal Wochen. #sprecher:ambrose #stimmung:nachdenklich
@@ -314,9 +318,10 @@ Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht
 // der Fahrt darüber, also wartet der Dialog nicht auf den Weg (`>nebenbei`).
 // Juno fährt mit im Bus; zu Hause steht sie wieder an ihren Plätzen (regeln/gefolge.ts).
 ~ begleiter = ""
-Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #gehe:held>kettering>nebenbei
+Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 // Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
 // der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
+Ihr steigt ein. Mr. Kettering schließt die Tür hinter euch. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
 Die Witwe. – Der Hühnerstall. – Achtung, der lange Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen #szenenbild:busfahrt
 Sam schläft nach der dritten Kurve ein, den Kopf auf dem Schachkoffer. #sprecher:erzaehler
 Vorn rechnet der Coach etwas auf einem Spielbericht. Keine Schachaufgabe: Zahlen mit Dollarzeichen. #sprecher:erzaehler
@@ -330,6 +335,8 @@ Meine Cousine. Aus Riverton. #sprecher:juno #stimmung:laechelt
 Die haben da einen Club im Park, schon immer. Der wird neu aufgestellt. #sprecher:juno #stimmung:laechelt
 Ein Foto: eine Reihe Tische mit Bildschirmen, an denen niemand sitzt. #sprecher:erzaehler #bild:fotoRiverton #musik:aus #klang:konzern
 Darunter: „Mit Perfect Move. Ist das nicht toll?“ #sprecher:erzaehler #pause:2
+// Grundsatz des Autors (11.12.2026, hauptweg.py): Akt 2 beginnt am Steg (Übergang zedernwald); das sagt Juno hier.
+Riverton liegt hinter dem Zedernwald. Am Steg in Cedar Creek fängt der Waldweg an. Da gehen wir hin. #sprecher:juno #stimmung:nachdenklich
 Im Rucksack liegt das Brett. Schwarz ist am Zug. #sprecher:erzaehler
 Später, denkst du. Aber nicht mehr lange. #sprecher:erzaehler
 // Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.
@@ -375,10 +382,11 @@ Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #s
 // gefundenSchluessel setzt die Hülle bei gibFund (regeln/dialogvariablen.ts). Runde 11 (VC84,
 // VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
 {nachtImLesesaal and tageszeit == "morgen": Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
-Du bückst dich am Schilf neben dem Steg. Zwischen den Halmen steckt etwas Rostiges: ein großer Schlüssel mit einem runden Griff. #sprecher:erzaehler
+// Plausibilität Akt 1 (11.12.2026): erst der Anlass (etwas blitzt), dann das Bücken; Rosa sagt, warum er niemandem fehlt.
+Im Schilf neben dem Steg blitzt etwas, wo das Wasser die Halme bewegt. Du bückst dich: ein großer Schlüssel mit einem runden Griff, rostig bis auf eine blanke Stelle. #sprecher:erzaehler
 // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
 {not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut, die Angel im Halter neben sich, und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
-Den hat ein Angler verloren. Vor zwei Jahren schon. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
+Den hat ein Angler verloren. Vor zwei Jahren schon. Er ist nie wiedergekommen. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
 Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
 ~ gibFund("schluessel")
 -> END
@@ -520,13 +528,15 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
 Der Bus nach Maple Falls. Der Motor tuckert im Leerlauf. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
-    Der Bus fährt um sieben. Bis dahin ist noch Zeit. #sprecher:erzaehler
+    // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
+    Um sieben fährt der Bus das Team zurück. Vorher muss Mr. Kettering ohnehin nach Maple Falls zum Tanken; wer will, fährt mit. #sprecher:erzaehler
 - else:
     // Lektorat der Lesefassung, 17.11.2026: nicht mehr „fährt jede Stunde“; in Maple Falls hängt der
     // Zettel „Mr. Kettering fährt nach Cedar Creek nur samstags“, deshalb gehen die beiden zu Fuß.
     Die Haltestelle von Cedar Creek. {teamAngekommen:Das Auswärtsspiel läuft noch.|Morgen ist der Clubkampf.} #sprecher:erzaehler
     // Lektorat Akt 1, 17.11.2026: Am Freitag steht Mr. Kettering schon hier, obwohl er „nur samstags“
     // nach Cedar Creek fährt. Er wohnt im Ort; die Fahrt hinüber am Freitag ist seine Leerfahrt.
+    {teamAngekommen: Mr. Kettering muss ohnehin nach Maple Falls zum Tanken. Um sieben holt er das Team wieder ab. #sprecher:erzaehler}
     {not teamAngekommen: Mr. Kettering wohnt hier. Heute fährt er den Bus leer nach Maple Falls, morgen früh bringt er das Team. #sprecher:erzaehler}
 }
 // Lektorat 19.11.2026: Nach dem Gespräch mit Kettering zurück zu den Wahlen, ohne die Einleitung.
@@ -535,6 +545,8 @@ Der Bus nach Maple Falls. Der Motor tuckert im Leerlauf. #sprecher:erzaehler #kl
 {not nachtImLesesaal and not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Nach Maple Falls fahren]
+    Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    Du steigst ein. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
     Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
@@ -586,7 +598,7 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
 // Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Seit dem Clubkampf sind Wochen vergangen. Im September hat die Schule angefangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Seit dem Clubkampf sind Wochen vergangen. Der September ist vergangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
 Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler #szenenbild:aus #uhr:morgen
@@ -626,7 +638,7 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // kam der Coach „Stunden zu spät“, nachdem {held} schon nach Hause gefahren war. Die Uhr steht nach
 // der Nacht im Lesesaal (cedar-creek-bibliothek.lesesaal_morgen) schon am Morgen; `#uhr:morgen` hier
 // nur für Stände, die vor dieser Szene gespeichert wurden.
-Von der Straße her hörst du den Bus aus Maple Falls, der Motor tickt noch. #sprecher:erzaehler #klang:bus #uhr:morgen
+Von der Straße her hörst du den Bus aus Maple Falls, der Motor tickt noch. #sprecher:erzaehler #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
 Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt

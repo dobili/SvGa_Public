@@ -233,37 +233,46 @@ The cattle reluctantly make way. #sprecher:erzaehler
 === fernbus ===
 // Szenenbild (Wunsch des Autors, 30.11.2026): Jede Fahrt bekommt einen Satz zu ihrem Ziel und das
 // Bild des Fernbusses im Sommer (Akt 4), statt dass die Karte ohne Übergang wechselt.
-At the bus stop hangs a timetable with every town. The long-distance bus waits with its engine running. #sprecher:erzaehler
-The driver leans out of the window: “Where to? I go anywhere there's a road.” #sprecher:erzaehler
+At the bus stop hangs a timetable with every town. The long-distance bus waits with its engine running. #sprecher:erzaehler #fahrzeug:fernbusFahrt>ankunft
+// Wunsch des Autors (11.12.2026): Kein Fahrzeug fährt auf Zuruf; der Fernbus fährt seine Runde nach Fahrplan.
+The driver leans out of the window: “I drive the big loop, once through every town on the timetable. Get off wherever you like.” #sprecher:erzaehler
 + [Maple Falls]
+    You all get on. #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away. Hours later, beyond the maple trees, the waterfall of Maple Falls roars. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Cedar Creek]
+    You all get on. #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away, along country roads, until the cedars of Cedar Creek slide past the window. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 + [Riverton]
+    You all get on. #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away and doesn't stop until Riverton station, right by the river. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 + [Ironwood]
+    You all get on. #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away. Eventually the smokestacks of Ironwood rise above the fields. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("ironwood.aussen", "bushaltestelle")
     -> END
 + [Silicon Bay, rest stop on the coast]
+    You all get on. #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away, along the highway, to a rest stop on the coast. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("wegIronwoodSilicon.raststaette", "zurueckIronwood")
     -> END
 + [Port Delacroix]
+    You all get on. #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away, until the boats of Port Delacroix appear behind the levee. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [Desert Springs]
+    You all get on. #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away, out into the desert, to the old station of Desert Springs. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("desertSprings.aussen", "bahnhof")
     -> END
 + [Summit City]
+    You all get on. #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away. The road climbs until the mountains around Summit City are close. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("summitCity.aussen", "wegCrossroads")
     -> END

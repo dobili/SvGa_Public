@@ -99,6 +99,8 @@ He thanks you three times, each time for something different. #sprecher:erzaehle
 The position on the board comes from a letter. It was lying open on Margaret's kitchen table when we cleared out the house. #sprecher:abernathy #stimmung:nachdenklich
 Nothing but chess moves, line after line. Signed: A. #sprecher:abernathy #stimmung:nachdenklich
 W. #sprecher:abernathy #stimmung:nachdenklich
+// Plausibilität Akt 1 (11.12.2026): warum er die Abschrift einem fremden Kind schenkt.
+You live in Margaret's house now, don't you? Then this belongs with you more than with me. #sprecher:abernathy #stimmung:nachdenklich
 You don't just throw something like that away. I copied it out – keep the copy. #sprecher:abernathy #stimmung:laechelt
 // Nach dem Abschied (abschiedGesehen) erkennt {held} die Züge selbst; Ambrose spricht nicht mehr.
 {abschiedGesehen:
@@ -283,9 +285,10 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {begleiter == "juno":Juno is already with you. On foot, along the river.|Juno is waiting on the country road. On foot, along the river.} #sprecher:erzaehler
     -> END
 - else:
-    The bus to Cedar Creek is at the stop, engine running. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle
+    The bus to Cedar Creek is at the stop, engine running. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 }
 * [Get on]
+    You get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
     The bus pulls away, along the country road to Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END

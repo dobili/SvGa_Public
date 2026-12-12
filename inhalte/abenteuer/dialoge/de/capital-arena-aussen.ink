@@ -112,7 +112,7 @@ Der Weg führt zurück zum Leuchtturm und weiter nach Ghost Town. #sprecher:erza
 === arena_ankunft ===
 ~ arenaGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Keine Tribünen im Kreis und keine Wandbildschirme am Eingang; Kamera zur Bühne mit Tribünen, Scheinwerfern und Bildschirmen, dann zurück.
-Drinnen ist es kühl und hallt. Vorn die Bühne, Tribünen an beiden Seiten, Scheinwerfer, Tische in langen Reihen. #sprecher:erzaehler #musik:aus #schwenk:ca12BuehneTief
+Drinnen in der Turnierhalle ist es kühl und hallt. Vorn die Bühne, Tribünen an beiden Seiten, Scheinwerfer, Tische in langen Reihen. #sprecher:erzaehler #musik:aus #schwenk:ca12BuehneTief
 Über den Tribünen laufen auf Bildschirmen Partien, die niemand spielt. #sprecher:erzaehler
 Sechzehn Punkte für Silber, zweiundzwanzig für Gold. Du hast … {ligapunkte()}. #sprecher:juno #stimmung:neutral #schwenk:held
 {
@@ -295,6 +295,8 @@ Zwei Fahnen vor der Freitreppe, darauf ein König und die Jahreszahl der ersten 
 === wanderer_buch ===
 ~ buchGeschenkt = true
 Der Mann mit dem gelben Rucksack hält einen Packen alter Blätter in den Händen, frisch gebunden, in einem Leinendeckel. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
+Ich hab sie zweimal binden lassen, beim Buchbinder hier in der Stadt. Eins für mich, eins für den, der sie gefunden hat. #sprecher:wanderer #stimmung:laechelt
 Für dich. Dreizehn Blätter haben gefehlt, und jedes hast du einmal in der Hand gehabt. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:

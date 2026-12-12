@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 562,
+ "nextobjectid": 686,
  "layers": [
   {
    "id": 1,
@@ -175,8 +175,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -263,48 +261,12 @@
     4,
     4,
     4,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    0,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     4,
     4,
     4,
@@ -315,6 +277,32 @@
     4,
     4,
     4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     0,
     4,
@@ -402,47 +390,59 @@
     4,
     4,
     4,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     0,
     4,
@@ -541,7 +541,6 @@
     4,
     4,
     4,
-    1,
     1,
     1,
     1,
@@ -581,8 +580,9 @@
     1,
     1,
     1,
-    1,
-    1,
+    4,
+    4,
+    4,
     0,
     0,
     4,
@@ -1969,11 +1969,6 @@
     1,
     4,
     4,
-    1,
-    1,
-    1,
-    1,
-    1,
     1,
     1,
     1,
@@ -1981,9 +1976,14 @@
     1,
     1,
     1,
-    1,
-    1,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     4,
     4,
@@ -2244,7 +2244,6 @@
     1,
     1,
     1,
-    4,
     4,
     4,
     4,
@@ -2261,9 +2260,10 @@
     4,
     4,
     4,
-    4,
-    4,
-    4,
+    1,
+    1,
+    1,
+    0,
     0,
     4,
     4,
@@ -4388,8 +4388,7 @@
     0,
     0,
     0,
-    2,
-    2,
+    0,
     0,
     0,
     0,
@@ -4428,6 +4427,7 @@
     0,
     0,
     0,
+    0,
     2,
     0,
     0,
@@ -4528,8 +4528,6 @@
     0,
     0,
     0,
-    2,
-    2,
     0,
     0,
     0,
@@ -4568,6 +4566,8 @@
     0,
     0,
     0,
+    0,
+    0,
     2,
     0,
     0,
@@ -6196,7 +6196,7 @@
     0,
     0,
     0,
-    2,
+    0,
     2,
     0,
     0,
@@ -6476,7 +6476,7 @@
     0,
     0,
     0,
-    0,
+    2,
     2,
     0,
     0,
@@ -12707,7 +12707,7 @@
      "name": "weiterBahndamm",
      "type": "ausloeser",
      "x": 2224,
-     "y": 224,
+     "y": 208,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -12718,7 +12718,7 @@
      "name": "weiterBahndamm",
      "type": "ausloeser",
      "x": 2224,
-     "y": 240,
+     "y": 224,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20857,29 +20857,6 @@
      "id": 354,
      "name": "wc5Farn",
      "type": "moebel",
-     "x": 752,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 355,
-     "name": "wc5Farn",
-     "type": "moebel",
      "x": 112,
      "y": 384,
      "width": 16,
@@ -20900,30 +20877,7 @@
      ]
     },
     {
-     "id": 356,
-     "name": "wc5Gras",
-     "type": "moebel",
-     "x": 1680,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 357,
+     "id": 355,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 64,
@@ -20946,7 +20900,7 @@
      ]
     },
     {
-     "id": 358,
+     "id": 356,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 768,
@@ -20969,7 +20923,7 @@
      ]
     },
     {
-     "id": 359,
+     "id": 357,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 512,
@@ -20992,7 +20946,7 @@
      ]
     },
     {
-     "id": 360,
+     "id": 358,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1920,
@@ -21015,7 +20969,7 @@
      ]
     },
     {
-     "id": 361,
+     "id": 359,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1472,
@@ -21038,7 +20992,7 @@
      ]
     },
     {
-     "id": 362,
+     "id": 360,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1536,
@@ -21061,7 +21015,7 @@
      ]
     },
     {
-     "id": 363,
+     "id": 361,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 880,
@@ -21084,7 +21038,7 @@
      ]
     },
     {
-     "id": 364,
+     "id": 362,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1504,
@@ -21107,7 +21061,7 @@
      ]
     },
     {
-     "id": 365,
+     "id": 363,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1152,
@@ -21130,7 +21084,7 @@
      ]
     },
     {
-     "id": 366,
+     "id": 364,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 400,
@@ -21153,7 +21107,7 @@
      ]
     },
     {
-     "id": 367,
+     "id": 365,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1280,
@@ -21176,7 +21130,7 @@
      ]
     },
     {
-     "id": 368,
+     "id": 366,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 640,
@@ -21199,7 +21153,7 @@
      ]
     },
     {
-     "id": 369,
+     "id": 367,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 2000,
@@ -21222,30 +21176,7 @@
      ]
     },
     {
-     "id": 370,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 1680,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 371,
+     "id": 368,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1440,
@@ -21268,7 +21199,7 @@
      ]
     },
     {
-     "id": 372,
+     "id": 369,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1888,
@@ -21291,7 +21222,7 @@
      ]
     },
     {
-     "id": 373,
+     "id": 370,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 2048,
@@ -21314,7 +21245,7 @@
      ]
     },
     {
-     "id": 374,
+     "id": 371,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 560,
@@ -21337,7 +21268,7 @@
      ]
     },
     {
-     "id": 375,
+     "id": 372,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 560,
@@ -21360,7 +21291,7 @@
      ]
     },
     {
-     "id": 376,
+     "id": 373,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1552,
@@ -21383,7 +21314,7 @@
      ]
     },
     {
-     "id": 377,
+     "id": 374,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1328,
@@ -21406,7 +21337,7 @@
      ]
     },
     {
-     "id": 378,
+     "id": 375,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1216,
@@ -21429,7 +21360,7 @@
      ]
     },
     {
-     "id": 379,
+     "id": 376,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 752,
@@ -21452,7 +21383,7 @@
      ]
     },
     {
-     "id": 380,
+     "id": 377,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1408,
@@ -21475,7 +21406,7 @@
      ]
     },
     {
-     "id": 381,
+     "id": 378,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 2032,
@@ -21498,7 +21429,7 @@
      ]
     },
     {
-     "id": 382,
+     "id": 379,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1488,
@@ -21521,7 +21452,7 @@
      ]
     },
     {
-     "id": 383,
+     "id": 380,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 160,
@@ -21544,7 +21475,7 @@
      ]
     },
     {
-     "id": 384,
+     "id": 381,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1520,
@@ -21567,7 +21498,7 @@
      ]
     },
     {
-     "id": 385,
+     "id": 382,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 2016,
@@ -21590,7 +21521,7 @@
      ]
     },
     {
-     "id": 386,
+     "id": 383,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 64,
@@ -21613,7 +21544,7 @@
      ]
     },
     {
-     "id": 387,
+     "id": 384,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1056,
@@ -21636,7 +21567,7 @@
      ]
     },
     {
-     "id": 388,
+     "id": 385,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1920,
@@ -21659,7 +21590,7 @@
      ]
     },
     {
-     "id": 389,
+     "id": 386,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1488,
@@ -21682,7 +21613,7 @@
      ]
     },
     {
-     "id": 390,
+     "id": 387,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1440,
@@ -21705,7 +21636,7 @@
      ]
     },
     {
-     "id": 391,
+     "id": 388,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1456,
@@ -21728,7 +21659,7 @@
      ]
     },
     {
-     "id": 392,
+     "id": 389,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 704,
@@ -21751,7 +21682,7 @@
      ]
     },
     {
-     "id": 393,
+     "id": 390,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1728,
@@ -21774,7 +21705,7 @@
      ]
     },
     {
-     "id": 394,
+     "id": 391,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 2144,
@@ -21797,7 +21728,7 @@
      ]
     },
     {
-     "id": 395,
+     "id": 392,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1264,
@@ -21820,7 +21751,7 @@
      ]
     },
     {
-     "id": 396,
+     "id": 393,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1136,
@@ -21843,7 +21774,7 @@
      ]
     },
     {
-     "id": 397,
+     "id": 394,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1824,
@@ -21866,7 +21797,7 @@
      ]
     },
     {
-     "id": 398,
+     "id": 395,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 928,
@@ -21889,7 +21820,7 @@
      ]
     },
     {
-     "id": 399,
+     "id": 396,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 192,
@@ -21912,30 +21843,7 @@
      ]
     },
     {
-     "id": 400,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 704,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 401,
+     "id": 397,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 480,
@@ -21958,7 +21866,7 @@
      ]
     },
     {
-     "id": 402,
+     "id": 398,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 2000,
@@ -21981,7 +21889,7 @@
      ]
     },
     {
-     "id": 403,
+     "id": 399,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 176,
@@ -22004,7 +21912,7 @@
      ]
     },
     {
-     "id": 404,
+     "id": 400,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1456,
@@ -22027,7 +21935,7 @@
      ]
     },
     {
-     "id": 405,
+     "id": 401,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 320,
@@ -22050,7 +21958,7 @@
      ]
     },
     {
-     "id": 406,
+     "id": 402,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 992,
@@ -22073,7 +21981,7 @@
      ]
     },
     {
-     "id": 407,
+     "id": 403,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 32,
@@ -22096,7 +22004,7 @@
      ]
     },
     {
-     "id": 408,
+     "id": 404,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1168,
@@ -22119,7 +22027,7 @@
      ]
     },
     {
-     "id": 409,
+     "id": 405,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 496,
@@ -22142,7 +22050,7 @@
      ]
     },
     {
-     "id": 410,
+     "id": 406,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1232,
@@ -22165,7 +22073,7 @@
      ]
     },
     {
-     "id": 411,
+     "id": 407,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 672,
@@ -22188,7 +22096,7 @@
      ]
     },
     {
-     "id": 412,
+     "id": 408,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 400,
@@ -22211,7 +22119,7 @@
      ]
     },
     {
-     "id": 413,
+     "id": 409,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1584,
@@ -22234,7 +22142,7 @@
      ]
     },
     {
-     "id": 414,
+     "id": 410,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 608,
@@ -22257,7 +22165,7 @@
      ]
     },
     {
-     "id": 415,
+     "id": 411,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 944,
@@ -22280,7 +22188,7 @@
      ]
     },
     {
-     "id": 416,
+     "id": 412,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1984,
@@ -22303,7 +22211,7 @@
      ]
     },
     {
-     "id": 417,
+     "id": 413,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1088,
@@ -22326,7 +22234,7 @@
      ]
     },
     {
-     "id": 418,
+     "id": 414,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 112,
@@ -22349,7 +22257,7 @@
      ]
     },
     {
-     "id": 419,
+     "id": 415,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 2032,
@@ -22372,30 +22280,7 @@
      ]
     },
     {
-     "id": 420,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 1984,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 421,
+     "id": 416,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 192,
@@ -22418,30 +22303,7 @@
      ]
     },
     {
-     "id": 422,
-     "name": "wc5BuschKlein",
-     "type": "moebel",
-     "x": 1632,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 24
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 423,
+     "id": 417,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1152,
@@ -22464,7 +22326,7 @@
      ]
     },
     {
-     "id": 424,
+     "id": 418,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1120,
@@ -22487,7 +22349,7 @@
      ]
     },
     {
-     "id": 425,
+     "id": 419,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1200,
@@ -22510,7 +22372,7 @@
      ]
     },
     {
-     "id": 426,
+     "id": 420,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1968,
@@ -22533,7 +22395,7 @@
      ]
     },
     {
-     "id": 427,
+     "id": 421,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1248,
@@ -22556,7 +22418,7 @@
      ]
     },
     {
-     "id": 428,
+     "id": 422,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1456,
@@ -22579,30 +22441,7 @@
      ]
     },
     {
-     "id": 429,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 560,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 430,
+     "id": 423,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1056,
@@ -22625,7 +22464,7 @@
      ]
     },
     {
-     "id": 431,
+     "id": 424,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 464,
@@ -22648,30 +22487,7 @@
      ]
     },
     {
-     "id": 432,
-     "name": "wc5BuschKlein",
-     "type": "moebel",
-     "x": 800,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 24
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 433,
+     "id": 425,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1776,
@@ -22694,7 +22510,7 @@
      ]
     },
     {
-     "id": 434,
+     "id": 426,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1264,
@@ -22717,7 +22533,7 @@
      ]
     },
     {
-     "id": 435,
+     "id": 427,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1792,
@@ -22740,7 +22556,7 @@
      ]
     },
     {
-     "id": 436,
+     "id": 428,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 704,
@@ -22763,7 +22579,7 @@
      ]
     },
     {
-     "id": 437,
+     "id": 429,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1120,
@@ -22786,7 +22602,7 @@
      ]
     },
     {
-     "id": 438,
+     "id": 430,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 288,
@@ -22809,7 +22625,7 @@
      ]
     },
     {
-     "id": 439,
+     "id": 431,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 928,
@@ -22832,7 +22648,7 @@
      ]
     },
     {
-     "id": 440,
+     "id": 432,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 576,
@@ -22855,7 +22671,7 @@
      ]
     },
     {
-     "id": 441,
+     "id": 433,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 640,
@@ -22878,7 +22694,7 @@
      ]
     },
     {
-     "id": 442,
+     "id": 434,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 784,
@@ -22901,7 +22717,7 @@
      ]
     },
     {
-     "id": 443,
+     "id": 435,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 304,
@@ -22924,7 +22740,7 @@
      ]
     },
     {
-     "id": 444,
+     "id": 436,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 208,
@@ -22947,7 +22763,7 @@
      ]
     },
     {
-     "id": 445,
+     "id": 437,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1584,
@@ -22970,30 +22786,7 @@
      ]
     },
     {
-     "id": 446,
-     "name": "wc5Gras",
-     "type": "moebel",
-     "x": 1168,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 447,
+     "id": 438,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 512,
@@ -23016,30 +22809,7 @@
      ]
     },
     {
-     "id": 448,
-     "name": "wc5BuschKlein",
-     "type": "moebel",
-     "x": 576,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 24
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 449,
+     "id": 439,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 400,
@@ -23062,30 +22832,7 @@
      ]
     },
     {
-     "id": 450,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 1552,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 451,
+     "id": 440,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 2144,
@@ -23108,7 +22855,7 @@
      ]
     },
     {
-     "id": 452,
+     "id": 441,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1424,
@@ -23131,7 +22878,7 @@
      ]
     },
     {
-     "id": 453,
+     "id": 442,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 2096,
@@ -23154,7 +22901,7 @@
      ]
     },
     {
-     "id": 454,
+     "id": 443,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1008,
@@ -23177,53 +22924,7 @@
      ]
     },
     {
-     "id": 455,
-     "name": "wc5Gras",
-     "type": "moebel",
-     "x": 2192,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 456,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 1600,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 457,
+     "id": 444,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1776,
@@ -23246,7 +22947,7 @@
      ]
     },
     {
-     "id": 458,
+     "id": 445,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 496,
@@ -23269,7 +22970,7 @@
      ]
     },
     {
-     "id": 459,
+     "id": 446,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 896,
@@ -23292,7 +22993,7 @@
      ]
     },
     {
-     "id": 460,
+     "id": 447,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 1216,
@@ -23315,7 +23016,7 @@
      ]
     },
     {
-     "id": 461,
+     "id": 448,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1456,
@@ -23338,7 +23039,7 @@
      ]
     },
     {
-     "id": 462,
+     "id": 449,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1568,
@@ -23361,7 +23062,7 @@
      ]
     },
     {
-     "id": 463,
+     "id": 450,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1232,
@@ -23384,7 +23085,7 @@
      ]
     },
     {
-     "id": 464,
+     "id": 451,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1504,
@@ -23407,7 +23108,7 @@
      ]
     },
     {
-     "id": 465,
+     "id": 452,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 912,
@@ -23430,7 +23131,7 @@
      ]
     },
     {
-     "id": 466,
+     "id": 453,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1648,
@@ -23453,7 +23154,7 @@
      ]
     },
     {
-     "id": 467,
+     "id": 454,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 32,
@@ -23476,7 +23177,7 @@
      ]
     },
     {
-     "id": 468,
+     "id": 455,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1248,
@@ -23499,7 +23200,7 @@
      ]
     },
     {
-     "id": 469,
+     "id": 456,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1600,
@@ -23522,7 +23223,7 @@
      ]
     },
     {
-     "id": 470,
+     "id": 457,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 640,
@@ -23545,7 +23246,7 @@
      ]
     },
     {
-     "id": 471,
+     "id": 458,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 480,
@@ -23568,7 +23269,7 @@
      ]
     },
     {
-     "id": 472,
+     "id": 459,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1200,
@@ -23591,7 +23292,7 @@
      ]
     },
     {
-     "id": 473,
+     "id": 460,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 160,
@@ -23614,7 +23315,7 @@
      ]
     },
     {
-     "id": 474,
+     "id": 461,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1440,
@@ -23637,30 +23338,7 @@
      ]
     },
     {
-     "id": 475,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 1312,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 476,
+     "id": 462,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 512,
@@ -23683,30 +23361,7 @@
      ]
     },
     {
-     "id": 477,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 688,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 478,
+     "id": 463,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 128,
@@ -23729,7 +23384,7 @@
      ]
     },
     {
-     "id": 479,
+     "id": 464,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 352,
@@ -23752,7 +23407,7 @@
      ]
     },
     {
-     "id": 480,
+     "id": 465,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1520,
@@ -23775,7 +23430,7 @@
      ]
     },
     {
-     "id": 481,
+     "id": 466,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 784,
@@ -23798,7 +23453,7 @@
      ]
     },
     {
-     "id": 482,
+     "id": 467,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1184,
@@ -23821,7 +23476,7 @@
      ]
     },
     {
-     "id": 483,
+     "id": 468,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 688,
@@ -23844,7 +23499,7 @@
      ]
     },
     {
-     "id": 484,
+     "id": 469,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 736,
@@ -23867,7 +23522,7 @@
      ]
     },
     {
-     "id": 485,
+     "id": 470,
      "name": "wc5Gras",
      "type": "moebel",
      "x": 208,
@@ -23890,7 +23545,7 @@
      ]
     },
     {
-     "id": 486,
+     "id": 471,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 1792,
@@ -23913,7 +23568,7 @@
      ]
     },
     {
-     "id": 487,
+     "id": 472,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 48,
@@ -23936,7 +23591,7 @@
      ]
     },
     {
-     "id": 488,
+     "id": 473,
      "name": "wc5BuschKlein",
      "type": "moebel",
      "x": 1872,
@@ -23959,30 +23614,7 @@
      ]
     },
     {
-     "id": 489,
-     "name": "wc5Farn",
-     "type": "moebel",
-     "x": 720,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 490,
+     "id": 474,
      "name": "wc5Farn",
      "type": "moebel",
      "x": 416,
@@ -24005,7 +23637,7 @@
      ]
     },
     {
-     "id": 491,
+     "id": 475,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -24028,7 +23660,7 @@
      ]
     },
     {
-     "id": 492,
+     "id": 476,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 400,
@@ -24051,7 +23683,7 @@
      ]
     },
     {
-     "id": 493,
+     "id": 477,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 448,
@@ -24074,7 +23706,7 @@
      ]
     },
     {
-     "id": 494,
+     "id": 478,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 976,
@@ -24112,7 +23744,7 @@
      ]
     },
     {
-     "id": 495,
+     "id": 479,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 512,
@@ -24135,7 +23767,7 @@
      ]
     },
     {
-     "id": 496,
+     "id": 480,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 272,
@@ -24158,7 +23790,7 @@
      ]
     },
     {
-     "id": 497,
+     "id": 481,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1032,
@@ -24181,7 +23813,7 @@
      ]
     },
     {
-     "id": 498,
+     "id": 482,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1088,
@@ -24204,7 +23836,7 @@
      ]
     },
     {
-     "id": 499,
+     "id": 483,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 208,
@@ -24227,7 +23859,7 @@
      ]
     },
     {
-     "id": 500,
+     "id": 484,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 928,
@@ -24250,7 +23882,7 @@
      ]
     },
     {
-     "id": 501,
+     "id": 485,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 312,
@@ -24273,7 +23905,7 @@
      ]
     },
     {
-     "id": 502,
+     "id": 486,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 816,
@@ -24296,7 +23928,7 @@
      ]
     },
     {
-     "id": 503,
+     "id": 487,
      "name": "wc5ZeltB",
      "type": "moebel",
      "x": 2064,
@@ -24319,7 +23951,7 @@
      ]
     },
     {
-     "id": 504,
+     "id": 488,
      "name": "ca8FahneWeiss",
      "type": "moebel",
      "x": 1920,
@@ -24342,7 +23974,7 @@
      ]
     },
     {
-     "id": 505,
+     "id": 489,
      "name": "pw7Feuerstelle",
      "type": "moebel",
      "x": 2000,
@@ -24365,11 +23997,11 @@
      ]
     },
     {
-     "id": 506,
+     "id": 490,
      "name": "wg4Baumstammbank",
      "type": "moebel",
      "x": 864,
-     "y": 32,
+     "y": 48,
      "width": 48,
      "height": 16,
      "rotation": 0,
@@ -24378,7 +24010,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 40
+       "value": 56
       },
       {
        "name": "kollision",
@@ -24388,7 +24020,7 @@
      ]
     },
     {
-     "id": 507,
+     "id": 491,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 512,
@@ -24411,7 +24043,7 @@
      ]
     },
     {
-     "id": 508,
+     "id": 492,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 620,
@@ -24434,7 +24066,7 @@
      ]
     },
     {
-     "id": 509,
+     "id": 493,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 120,
@@ -24457,7 +24089,7 @@
      ]
     },
     {
-     "id": 510,
+     "id": 494,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1200,
@@ -24480,7 +24112,7 @@
      ]
     },
     {
-     "id": 511,
+     "id": 495,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 80,
@@ -24503,7 +24135,7 @@
      ]
     },
     {
-     "id": 512,
+     "id": 496,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 780,
@@ -24526,7 +24158,7 @@
      ]
     },
     {
-     "id": 513,
+     "id": 497,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 932,
@@ -24549,7 +24181,7 @@
      ]
     },
     {
-     "id": 514,
+     "id": 498,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1524,
@@ -24572,7 +24204,7 @@
      ]
     },
     {
-     "id": 515,
+     "id": 499,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 700,
@@ -24595,7 +24227,7 @@
      ]
     },
     {
-     "id": 516,
+     "id": 500,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 96,
@@ -24618,7 +24250,7 @@
      ]
     },
     {
-     "id": 517,
+     "id": 501,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 372,
@@ -24641,7 +24273,7 @@
      ]
     },
     {
-     "id": 518,
+     "id": 502,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 736,
@@ -24664,7 +24296,7 @@
      ]
     },
     {
-     "id": 519,
+     "id": 503,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1440,
@@ -24687,7 +24319,7 @@
      ]
     },
     {
-     "id": 520,
+     "id": 504,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 456,
@@ -24710,7 +24342,7 @@
      ]
     },
     {
-     "id": 521,
+     "id": 505,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 280,
@@ -24733,7 +24365,7 @@
      ]
     },
     {
-     "id": 522,
+     "id": 506,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1552,
@@ -24756,7 +24388,7 @@
      ]
     },
     {
-     "id": 523,
+     "id": 507,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 356,
@@ -24779,7 +24411,7 @@
      ]
     },
     {
-     "id": 524,
+     "id": 508,
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1120,
@@ -24802,7 +24434,7 @@
      ]
     },
     {
-     "id": 525,
+     "id": 509,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1524,
@@ -24825,7 +24457,7 @@
      ]
     },
     {
-     "id": 526,
+     "id": 510,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 540,
@@ -24848,7 +24480,7 @@
      ]
     },
     {
-     "id": 527,
+     "id": 511,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1116,
@@ -24871,7 +24503,7 @@
      ]
     },
     {
-     "id": 528,
+     "id": 512,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1180,
@@ -24894,7 +24526,7 @@
      ]
     },
     {
-     "id": 529,
+     "id": 513,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1208,
@@ -24917,7 +24549,7 @@
      ]
     },
     {
-     "id": 530,
+     "id": 514,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1280,
@@ -24940,7 +24572,7 @@
      ]
     },
     {
-     "id": 531,
+     "id": 515,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 100,
@@ -24963,7 +24595,7 @@
      ]
     },
     {
-     "id": 532,
+     "id": 516,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 852,
@@ -24986,7 +24618,7 @@
      ]
     },
     {
-     "id": 533,
+     "id": 517,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1228,
@@ -25009,7 +24641,7 @@
      ]
     },
     {
-     "id": 534,
+     "id": 518,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 760,
@@ -25032,7 +24664,7 @@
      ]
     },
     {
-     "id": 535,
+     "id": 519,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 48,
@@ -25055,7 +24687,7 @@
      ]
     },
     {
-     "id": 536,
+     "id": 520,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 168,
@@ -25078,7 +24710,7 @@
      ]
     },
     {
-     "id": 537,
+     "id": 521,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1000,
@@ -25101,7 +24733,7 @@
      ]
     },
     {
-     "id": 538,
+     "id": 522,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1128,
@@ -25124,7 +24756,7 @@
      ]
     },
     {
-     "id": 539,
+     "id": 523,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1168,
@@ -25147,7 +24779,7 @@
      ]
     },
     {
-     "id": 540,
+     "id": 524,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1236,
@@ -25170,7 +24802,7 @@
      ]
     },
     {
-     "id": 541,
+     "id": 525,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1320,
@@ -25193,7 +24825,7 @@
      ]
     },
     {
-     "id": 542,
+     "id": 526,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1452,
@@ -25216,7 +24848,7 @@
      ]
     },
     {
-     "id": 543,
+     "id": 527,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 1488,
@@ -25239,7 +24871,7 @@
      ]
     },
     {
-     "id": 544,
+     "id": 528,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 20,
@@ -25262,7 +24894,7 @@
      ]
     },
     {
-     "id": 545,
+     "id": 529,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 572,
@@ -25285,7 +24917,7 @@
      ]
     },
     {
-     "id": 546,
+     "id": 530,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 604,
@@ -25308,7 +24940,7 @@
      ]
     },
     {
-     "id": 547,
+     "id": 531,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 632,
@@ -25331,7 +24963,7 @@
      ]
     },
     {
-     "id": 548,
+     "id": 532,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 916,
@@ -25354,7 +24986,7 @@
      ]
     },
     {
-     "id": 549,
+     "id": 533,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1176,
@@ -25377,7 +25009,7 @@
      ]
     },
     {
-     "id": 550,
+     "id": 534,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1208,
@@ -25400,7 +25032,7 @@
      ]
     },
     {
-     "id": 551,
+     "id": 535,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 324,
@@ -25423,7 +25055,7 @@
      ]
     },
     {
-     "id": 552,
+     "id": 536,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 516,
@@ -25446,7 +25078,7 @@
      ]
     },
     {
-     "id": 553,
+     "id": 537,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 616,
@@ -25469,7 +25101,7 @@
      ]
     },
     {
-     "id": 554,
+     "id": 538,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 876,
@@ -25492,7 +25124,7 @@
      ]
     },
     {
-     "id": 555,
+     "id": 539,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1228,
@@ -25515,7 +25147,7 @@
      ]
     },
     {
-     "id": 556,
+     "id": 540,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1476,
@@ -25538,7 +25170,7 @@
      ]
     },
     {
-     "id": 557,
+     "id": 541,
      "name": "wc5ZederSchmal",
      "type": "moebel",
      "x": 100,
@@ -25561,7 +25193,7 @@
      ]
     },
     {
-     "id": 558,
+     "id": 542,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 216,
@@ -25584,7 +25216,7 @@
      ]
     },
     {
-     "id": 559,
+     "id": 543,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1084,
@@ -25607,7 +25239,7 @@
      ]
     },
     {
-     "id": 560,
+     "id": 544,
      "name": "wc5Zeder",
      "type": "moebel",
      "x": 1112,
@@ -25630,7 +25262,7 @@
      ]
     },
     {
-     "id": 561,
+     "id": 545,
      "name": "wc5Wegweiser",
      "type": "moebel",
      "x": 448,
@@ -25644,6 +25276,3226 @@
        "name": "tiefe",
        "type": "int",
        "value": 264
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 546,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 0,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 547,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 16,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 548,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 32,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 549,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 48,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 550,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 64,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 551,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 80,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 552,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 96,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 553,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 112,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 554,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 128,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 555,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 144,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 556,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 160,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 557,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 176,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 558,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 192,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 559,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 208,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 560,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 224,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 561,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 240,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 562,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 256,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 563,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 272,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 564,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 288,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 565,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 304,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 566,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 320,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 567,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 336,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 568,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 352,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 569,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 368,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 570,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 384,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 571,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 400,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 572,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 416,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 573,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 432,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 574,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 448,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 575,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 464,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 576,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 480,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 577,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 496,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 578,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 512,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 579,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 528,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 580,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 544,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 581,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 560,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 582,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 576,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 583,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 592,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 584,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 608,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 585,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 624,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 586,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 640,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 587,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 656,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 588,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 672,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 589,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 688,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 590,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 704,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 591,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 720,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 592,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 736,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 593,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 752,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 594,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 768,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 595,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 784,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 596,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 800,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 597,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 816,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 598,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 832,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 599,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 848,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 600,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 864,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 601,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 880,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 602,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 896,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 603,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 912,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 604,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 928,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 605,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 944,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 606,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 960,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 607,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 976,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 608,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 992,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 609,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1008,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 610,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1024,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 611,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1040,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 612,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1056,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 613,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1072,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 614,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1088,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 615,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1104,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 616,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1120,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 617,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1136,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 618,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1152,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 619,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1168,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 620,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1184,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 621,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1200,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 622,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1216,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 623,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1232,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 624,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1248,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 625,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1264,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 626,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1280,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 627,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1296,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 628,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1312,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 629,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1328,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 630,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1344,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 631,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1360,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 632,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1376,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 633,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1392,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 634,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1408,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 635,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1424,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 636,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1440,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 637,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1456,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 638,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1472,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 639,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1488,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 640,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1504,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 641,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1520,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 642,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1536,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 643,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1552,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 644,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1568,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 645,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1584,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 646,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1600,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 647,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1616,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 648,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1632,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 649,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1648,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 650,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1664,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 651,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1680,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 652,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1696,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 653,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1712,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 654,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1728,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 655,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1744,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 656,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1760,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 657,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1776,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 658,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1792,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 659,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1808,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 660,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1824,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 661,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1840,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 662,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1856,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 663,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1872,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 664,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1888,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 665,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1904,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 666,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1920,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 667,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1936,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 668,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1952,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 669,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1968,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 670,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 1984,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 671,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2000,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 672,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2016,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 673,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2032,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 674,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2048,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 675,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2064,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 676,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2080,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 677,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2096,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 678,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2112,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 679,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2128,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 680,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2144,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 681,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2160,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 682,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2176,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 683,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2192,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 684,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2208,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 685,
+     "name": "cc4Gleis",
+     "type": "moebel",
+     "x": 2224,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
       },
       {
        "name": "kollision",

@@ -3416,7 +3416,8 @@
       "ausloeser": [
         {
           "name": "start",
-          "art": "start"
+          "art": "start",
+          "fahrzeug": "fernbus"
         },
         {
           "name": "zurueckIronwood",
@@ -3426,7 +3427,8 @@
           "ziel": {
             "karte": "ironwood.aussen",
             "ausloeser": "busSiliconBay"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "tafel",
@@ -3894,8 +3896,9 @@
           "wenn": "nadelSiliconBay",
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
-            "ausloeser": "zurueckSilicon"
-          }
+            "ausloeser": "relingHeck"
+          },
+          "fahrzeug": true
         },
         {
           "name": "inselfaehre",
@@ -3906,7 +3909,8 @@
             "karte": "pelikaninsel.dorf",
             "ausloeser": "faehre"
           },
-          "dialog": "silicon-bay-aussen.inselfaehre"
+          "dialog": "silicon-bay-aussen.inselfaehre",
+          "fahrzeug": true
         },
         {
           "name": "altstadt",
@@ -4236,16 +4240,6 @@
           "art": "start"
         },
         {
-          "name": "zurueckSilicon",
-          "karte": "wegSiliconDelacroix.faehre",
-          "art": "uebergang",
-          "dialog": "weg-silicon-delacroix.zurueck_silicon",
-          "ziel": {
-            "karte": "siliconBay.hafen",
-            "ausloeser": "faehre"
-          }
-        },
-        {
           "name": "tafel",
           "karte": "wegSiliconDelacroix.faehre",
           "art": "gegenstand",
@@ -4258,14 +4252,16 @@
           "dialog": "weg-silicon-delacroix.fund_flaschenpost"
         },
         {
-          "name": "weiterDeich",
+          "name": "relingBug",
           "karte": "wegSiliconDelacroix.faehre",
-          "art": "uebergang",
-          "dialog": "weg-silicon-delacroix.bug",
-          "ziel": {
-            "karte": "wegSiliconDelacroix.deich",
-            "ausloeser": "zurueckFaehre"
-          }
+          "art": "dialog",
+          "dialog": "weg-silicon-delacroix.reling_bug"
+        },
+        {
+          "name": "relingHeck",
+          "karte": "wegSiliconDelacroix.faehre",
+          "art": "dialog",
+          "dialog": "weg-silicon-delacroix.reling_heck"
         },
         {
           "name": "zurueckFaehre",
@@ -4273,7 +4269,7 @@
           "art": "uebergang",
           "ziel": {
             "karte": "wegSiliconDelacroix.faehre",
-            "ausloeser": "weiterDeich"
+            "ausloeser": "relingBug"
           }
         },
         {
@@ -4454,6 +4450,14 @@
           "gegner": "portDelacroix.lou"
         },
         {
+          "kennung": "portDelacroix.notzeltjunge",
+          "name": "figur.notzeltjunge.name",
+          "sprite": "figuren/zeitungsjunge.png",
+          "dialog": "port-delacroix-turnhalle.notzeltjunge",
+          "gegner": "portDelacroix.notzeltjunge",
+          "wenn": "bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
+        },
+        {
           "kennung": "portDelacroix.batiste",
           "name": "figur.batiste.name",
           "sprite": "figuren/batiste.png",
@@ -4626,6 +4630,13 @@
           "dialog": "port-delacroix-musikhaus.schild"
         },
         {
+          "name": "zettelMusikhaus",
+          "karte": "portDelacroix.aussen",
+          "art": "gegenstand",
+          "dialog": "port-delacroix-musikhaus.zettel_tuer",
+          "wenn": "simultanGedankt und nadelDesertSprings < 1"
+        },
+        {
           "name": "wuestenzug",
           "karte": "portDelacroix.aussen",
           "art": "uebergang",
@@ -4634,7 +4645,8 @@
           "ziel": {
             "karte": "wegDelacroixDesert.canyonpfad",
             "ausloeser": "zurueckDelacroix"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "bayou",
@@ -4645,7 +4657,8 @@
           "ziel": {
             "karte": "bayou.steg",
             "ausloeser": "zurueckDelacroix"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "spendenkasse",
@@ -4811,7 +4824,8 @@
           "ziel": {
             "karte": "portDelacroix.aussen",
             "ausloeser": "wuestenzug"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "tafel",
@@ -5458,7 +5472,8 @@
           "kennung": "hochebene.kira",
           "name": "figur.kira.name",
           "sprite": "figuren/kira.png",
-          "dialog": "hochebene.kira"
+          "dialog": "hochebene.kira",
+          "wenn": "nicht (diplomtagAufgebaut und nicht diplomFertig)"
         },
         {
           "kennung": "hochebene.annek",
@@ -6729,7 +6744,8 @@
           "kennung": "pinewoodCamp.ezra",
           "name": "figur.ezra.name",
           "sprite": "figuren/ezra.png",
-          "dialog": "pinewood-camp-aussen.ezra"
+          "dialog": "pinewood-camp-aussen.ezra",
+          "wenn": "lebendschachBelohnt oder nicht lebendschachGesehen"
         },
         {
           "kennung": "pinewoodCamp.hollis",
@@ -8274,7 +8290,8 @@
           "ziel": {
             "karte": "portDelacroix.aussen",
             "ausloeser": "bayou"
-          }
+          },
+          "fahrzeug": true
         },
         {
           "name": "nebel",

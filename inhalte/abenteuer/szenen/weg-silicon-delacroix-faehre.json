@@ -857,7 +857,8 @@
     },
     {
       "moebel": "sd12Kombuese",
-      "feld": [18, 24]
+      "feld": [18, 24],
+      "versatz": [-7, 0]
     },
     {
       "moebel": "fzDeckhausGemini",
@@ -1338,22 +1339,6 @@
       }
     },
     {
-      "name": "zurueckSilicon",
-      "feld": [14, 4]
-    },
-    {
-      "name": "zurueckSilicon",
-      "feld": [15, 4]
-    },
-    {
-      "name": "weiterDeich",
-      "feld": [14, 73]
-    },
-    {
-      "name": "weiterDeich",
-      "feld": [15, 73]
-    },
-    {
       "name": "tafel",
       "feld": [17, 35]
     },
@@ -1380,6 +1365,24 @@
     {
       "name": "finchTurmA",
       "feld": [9, 40]
+    },
+    {
+      "name": "relingBug",
+      "feld": [14, 77]
+    },
+    {
+      "name": "relingBug",
+      "feld": [15, 77]
+    },
+    {
+      "name": "relingHeck",
+      "feld": [13, 5],
+      "eigenschaften": { "ankunft": "14,4", "blick": "unten" }
+    },
+    {
+      "name": "relingHeck",
+      "feld": [16, 5],
+      "eigenschaften": { "ankunft": "15,4", "blick": "unten" }
     }
   ],
   "figuren": [

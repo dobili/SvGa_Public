@@ -94,14 +94,28 @@ export function variablenNachPartie(
  * Bestehen. Warum: Nach einem Fehlversuch konnte der Dialog ihn nicht von einem ersten Besuch
  * unterscheiden; die Rätseltafeln boten sich wortgleich neu an (Rückmeldung, 19.11.2026).
  * Beispiel: („wegMapleCedar.tafel“, false) → { tafelVersucht, wegMapleCedarTafelVersucht }.
+ * `fehlerfrei` (Vorschlag S1, 11.12.2026): Bestanden ist eine Runde schon ab 70 Prozent; Texte wie
+ * „alles richtig“ brauchen deshalb `…Fehlerfrei` (Kurz- und Langform, nur wenn bestanden und jede
+ * Aufgabe ohne Hilfe richtig). Beispiel: („mapleFalls.reiheSam“, true, true) → zusätzlich
+ * { reiheSamFehlerfrei, mapleFallsReiheSamFehlerfrei }.
  */
-export function variablenNachRunde(runde: string, bestanden: boolean): Variablen {
+export function variablenNachRunde(
+  runde: string,
+  bestanden: boolean,
+  fehlerfrei = false,
+): Variablen {
   const teile = runde.split(".");
   const name = teile.pop() ?? runde;
   const ort = teile.join("");
   const versucht = { [`${name}Versucht`]: true, [`${ort}${grossAnfang(name)}Versucht`]: true };
   if (!bestanden) return versucht;
-  return { ...versucht, [`${name}Bestanden`]: true, [`${ort}${grossAnfang(name)}Bestanden`]: true };
+  const bestehen = { [`${name}Bestanden`]: true, [`${ort}${grossAnfang(name)}Bestanden`]: true };
+  if (!fehlerfrei) return { ...versucht, ...bestehen };
+  const ohneFehler = {
+    [`${name}Fehlerfrei`]: true,
+    [`${ort}${grossAnfang(name)}Fehlerfrei`]: true,
+  };
+  return { ...versucht, ...bestehen, ...ohneFehler };
 }
 
 /**

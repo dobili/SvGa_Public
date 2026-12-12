@@ -119,18 +119,14 @@ Three of them, and they all play like time is running out on them. #sprecher:erz
 
 === clique_erster ===
 One of the three said nothing, for the first time. #sprecher:erzaehler
-// Wo die übrigen stehen (naechsterschritt: der nächste Schritt nennt Person und Ort).
-{not bullyZaneBesiegt: Zane hangs around the station hall in Riverton. #sprecher:erzaehler}
-{not bullyRaeBesiegt: Rae plays at the harbor in Silicon Bay. #sprecher:erzaehler}
-{not bullyKipBesiegt: Kip stands on the plaza outside the Capital Arena. #sprecher:erzaehler}
+// Wo die übrigen stehen, sagt seit 11.12.2026 (Plausibilität Akt 2) der Verlierer selbst nach der
+// Rückkehr aus clique_sieg (naechsterschritt: der nächste Schritt nennt Person und Ort).
 ->->
 
 === clique_zweiter ===
 Two of the three. The crew is getting quieter. #sprecher:erzaehler
-// Wo die übrigen stehen (naechsterschritt: der nächste Schritt nennt Person und Ort).
-{not bullyZaneBesiegt: Zane hangs around the station hall in Riverton. #sprecher:erzaehler}
-{not bullyRaeBesiegt: Rae plays at the harbor in Silicon Bay. #sprecher:erzaehler}
-{not bullyKipBesiegt: Kip stands on the plaza outside the Capital Arena. #sprecher:erzaehler}
+// Wo die übrigen stehen, sagt seit 11.12.2026 (Plausibilität Akt 2) der Verlierer selbst nach der
+// Rückkehr aus clique_sieg (naechsterschritt: der nächste Schritt nennt Person und Ort).
 ->->
 
 === clique_dritter ===
@@ -169,9 +165,11 @@ Nice chess won. I'm gluing this in, with extra glitter. #sprecher:juno #stimmung
 ~ bullyZaneGetroffen = true
 ~ bullyZaneAngesprochen = bullyZaneAngesprochen + 1
 {angesprochen:A boy in a black hoodie steps into your path, phone in hand.|The boy in the black hoodie doesn't even look up from his phone.} #sprecher:erzaehler
-You're from that club in Maple Falls. The ones with all the thinking time. #sprecher:zane #stimmung:lacht
+// Plausibility act 2 (11.12.2026): Zane knows club and glitter notebook because he looks: the pin
+// on the jacket, Juno next to {held} or seen with {held} at the station earlier.
+Maple Falls, says the pin on your jacket. You're from that club. The ones with all the thinking time. #sprecher:zane #stimmung:lacht
 I'm Zane. Three minutes, not a second more. You still play with thinking time like grandpa, right? #sprecher:zane #stimmung:lacht
-And your friend with the glitter notebook glues the games in. Cute. Nice, boring, waiting-room chess. #sprecher:zane #stimmung:lacht
+{junoDabei():And your friend there with the glitter notebook glues the games in, right? Cute. Nice, boring, waiting-room chess.|And your friend with the glitter notebook, saw her with you earlier, glues the games in, right? Cute. Nice, boring, waiting-room chess.} #sprecher:zane #stimmung:lacht
 -> zane_gegen ->
 -> clique ->
 Rae and Kip play like me. Beat me and maybe they'll listen. You won't, though. #sprecher:zane #stimmung:lacht
@@ -252,6 +250,10 @@ Zane looks at the board. Then at his phone. Then at the board again. He says not
 That was just the phone. It buzzed. #sprecher:zane #stimmung:bitter
 {bullyRaeBesiegt and bullyKipBesiegt: Okay. Okay. Maybe thinking time isn't just for grandpas. #sprecher:zane #stimmung:bitter}
 -> clique_sieg ->
+{besiegtZahl() < 3:
+    {not bullyRaeBesiegt: Rae plays at the harbor in Silicon Bay. She'll teach you some speed. #sprecher:zane #stimmung:bitter}
+    {not bullyKipBesiegt: And Kip hangs out on the plaza outside the Capital Arena. Thinking time won't save you there. #sprecher:zane #stimmung:bitter}
+}
 -> zane_ende
 
 === zane_remis ===
@@ -395,6 +397,10 @@ Rae forgets her bubble. It quietly collapses. #sprecher:erzaehler
 The board was crooked. For real. #sprecher:rae #stimmung:bitter
 {bullyZaneBesiegt and bullyKipBesiegt: Okay. Little houses hold up sometimes. Don't tell anyone. #sprecher:rae #stimmung:bitter}
 -> clique_sieg ->
+{besiegtZahl() < 3:
+    {not bullyZaneBesiegt: Zane hangs around the station hall in Riverton. At least he'll film you. #sprecher:rae #stimmung:bitter}
+    {not bullyKipBesiegt: And Kip hangs out on the plaza outside the Capital Arena. Your luck runs out there. #sprecher:rae #stimmung:bitter}
+}
 -> rae_ende
 
 // Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.
@@ -520,6 +526,10 @@ Kip pushes his sunglasses back down. For a while he says nothing. #sprecher:erza
 That was just the phone. Got a message. #sprecher:kip #stimmung:bitter
 {bullyZaneBesiegt and bullyRaeBesiegt: All three. Okay. Maybe we'll play with more time sometime. Just to try it. #sprecher:kip #stimmung:bitter}
 -> clique_sieg ->
+{besiegtZahl() < 3:
+    {not bullyZaneBesiegt: Zane hangs around the station hall in Riverton. Ask him how losing works. #sprecher:kip #stimmung:bitter}
+    {not bullyRaeBesiegt: Rae plays at the harbor in Silicon Bay. She's already waiting for you. #sprecher:kip #stimmung:bitter}
+}
 -> kip_ende
 
 // Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.

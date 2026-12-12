@@ -53,8 +53,9 @@ const NEULADEN_DIALOG_MS = 2000;
 const OHNE_AUSGANG_MS = 25_000;
 /** So oft wiederholt der Durchlauf eine nicht bestandene Runde gleich noch einmal. */
 const RUNDE_WIEDERHOLEN = 2;
-/** So viele gelesene Texte bleiben für Prüfungen im Gedächtnis. */
-const GELESEN_MAX = 60;
+/** So viele gelesene Texte bleiben im Gedächtnis (Prüfungen, Durchlauf ohne Pfeil). */
+const GELESEN_MAX = 200;
+const OHNE_KNOPF = ["gedaechtnis", "vorfuehrung", "deckwahl", "tagebuchseite"]; // zeitweise ohne Knopf
 /** So lange wartet der Spieler auf einen kurz gesperrten Knopf, bevor er wieder hinsieht (ms). */
 const KURZ_WARTEN_MS = 200;
 const MASS_FRIST_MS = 2000; // Messfrist eines Knopfs (ms)
@@ -149,7 +150,7 @@ export async function bedieneDialog(lauf: Lauf, lage: Lage, g: Fenstergedaechtni
     return;
   }
   if (d.wahlen.length > 0) {
-    const eilig = lauf.eilig.antwort(d.text, d.wahlen);
+    const eilig = lauf.eilig.antwort(d.text, d.wahlen, d.sprecher);
     if (eilig !== null) merkeWahl(g, d.text, d.wahlen[eilig] ?? "");
     const i = eilig ?? waehleAntwort(g, d.text, d.wahlen);
     lauf.messung.jetzt.wahlen += 1;
@@ -328,8 +329,8 @@ export async function bedieneFenster(
     return true;
   }
   if (knoepfe.length === 0) {
-    // Fenster ohne Knopf: Gedächtnisstellung beim Einprägen, ladende Welt.
-    const offen = ["abenteuer-gedaechtnis", "abenteuer-vorfuehrung", "abenteuer-deckwahl"].find(da);
+    // Ohne Knopf: Gedächtnis beim Einprägen, ladende Welt, Tagebuchseite beim Schreiben (11.12.2026).
+    const offen = OHNE_KNOPF.map((n) => `abenteuer-${n}`).find(da);
     if (!offen && lage.kreuz) {
       g.wartetAuf = "";
       return false;
@@ -351,8 +352,7 @@ export async function bedieneFenster(
   if (da("abenteuer-deckwahl") && !knoepfe.some((k) => k.kennung === "abenteuer-deck-los")) {
     // „Los“ liegt außerhalb des Bildes (Querformat): hinrollen wie ein Mensch und festhalten.
     const los = lauf.seite.getByTestId("abenteuer-deck-los");
-    // Kurz nach dem Öffnen ist „Los“ gesperrt (useKurzsperre.ts) und fehlt deshalb in der Lage:
-    // abwarten, kein Fund.
+    // Kurz nach dem Öffnen ist „Los“ gesperrt (useKurzsperre.ts), fehlt in der Lage: abwarten.
     if (await los.isDisabled().catch(() => false)) {
       await lauf.seite.waitForTimeout(KURZ_WARTEN_MS);
       return true;

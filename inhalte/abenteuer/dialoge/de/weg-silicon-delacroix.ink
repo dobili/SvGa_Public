@@ -5,7 +5,7 @@
 // Straßengegner mit Uhr (Begegnung wegSiliconDelacroix.schiffskoch, Schnellschach 10 + 5, Sprüche
 // erlaubt), Mr. Guidry am Deich mit einer Weisheit (Kapitel 5), Funde Flaschenpost und Muschel.
 // Mama fährt mit (Helferin im Notzelt). Ambrose wird unruhig, je näher die Küste kommt.
-// Einstiege wie in orte.json: schiffskoch, guidry, zurueck_silicon, tafel, fund_flaschenpost,
+// Einstiege wie in orte.json: schiffskoch, guidry, tafel, fund_flaschenpost,
 // fund_muschel; seit Runde 6 auch kapitaen, ereignis_kapitaen, ladung, delfin, pumpenhaus, seite02,
 // finch_turm_a und spur_pm3 (Dokument 15, 2.5: das Kapitänsproblem).
 //
@@ -22,6 +22,7 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
+EXTERNAL reise(karte, ausloeser)
 
 VAR ankunftPortDelacroixGesehen = false
 // Eingang der Fähre (Spieltest Akt 3, Bündel C): Mama begrüßt dich einmal an Bord.
@@ -148,10 +149,6 @@ Im Salon der Fähre hängt eine Tafel mit drei Diagrammen: „Wer die Bauern ver
 + [Weiter an Deck]
     -> END
 
-=== zurueck_silicon ===
-Die Fähre legt bald wieder ab, zurück nach Silicon Bay. #sprecher:erzaehler
--> END
-
 // ---------------------------------------------------------------- Funde
 
 === fund_flaschenpost ===
@@ -201,6 +198,10 @@ Wer es löst, darf einmal das Horn blasen. #sprecher:kapitaen #stimmung:lacht
 + [Die Zettel prüfen und das Brett lösen]
     ~ beginneAufgaben("wegSiliconDelacroix.kapitaensproblem")
     -> END
++ [„Wann legen wir an?“]
+    -> kapitaen_anlegen
++ [„Zurück nach Silicon Bay, bitte.“]
+    -> zurueck_fahrt
 + [„Nicht jetzt.“]
     Das Brett läuft nicht weg. Es hängt fest. #sprecher:kapitaen #stimmung:lacht
     -> END
@@ -218,6 +219,64 @@ Die gehört jetzt dir. Meine bleibt, wo sie ist. #sprecher:kapitaen #stimmung:la
 
 === kapitaen_danach ===
 {~Das Horn hört man bis Port Delacroix. Jetzt wissen alle, dass jemand das Brett gelöst hat.|Mein Vorgänger hätte gelacht. Er hat immer gesagt, die Lösung sitzt irgendwann an Bord.|Neue Zettel gibt es nicht. Ich hänge nur noch das Brett auf und deinen Namen daneben.} #sprecher:kapitaen #stimmung:laechelt
++ [„Wann legen wir an?“]
+    -> kapitaen_anlegen
++ [„Zurück nach Silicon Bay, bitte.“]
+    -> zurueck_fahrt
++ [„Bis später.“]
+    -> END
+
+// Befund 14 des Autors (10.12.2026): Auf dem Schiff ist kein Bodenfleck mehr der Übergang. An Land geht
+// es über den Kapitän oder „Ansehen“ an der Reling am Bug, zurück über ihn oder die Reling am Heck.
+=== kapitaen_anlegen ===
+Wenn du so weit bist. Ich fahre ein, sobald die Küste da ist. #sprecher:kapitaen #stimmung:laechelt
+{not bugGesehen: -> bug_fahrt ->}
+-> anlegen
+
+=== reling_bug ===
+{not bugGesehen: -> bug_fahrt ->}
+Vorn liegt die Küste, flach und grün. Der Deich kommt näher. #sprecher:erzaehler
++ [An Land gehen]
+    -> anlegen
++ [Noch an Bord bleiben]
+    -> END
+
+=== anlegen ===
+Die Gulf Star legt am Deich an. Die Rampe schlägt auf den Beton. #sprecher:erzaehler
+~ reise("wegSiliconDelacroix.deich", "zurueckFaehre")
+-> END
+
+=== reling_heck ===
+{kuesteInSicht:
+    Hinter dem Heck nur Wasser bis zum Horizont. Silicon Bay liegt zwei Tage zurück. #sprecher:erzaehler
+- else:
+    Hinter dem Heck liegt Silicon Bay, die Glastürme schon klein im Dunst. #sprecher:erzaehler
+}
+Zurück fährt die Gulf Star erst, wenn die Container mit der Hochwasserhilfe in Port Delacroix an Land sind. Das steht am Fahrplan an der Kajüte. #sprecher:erzaehler
++ [An Bord bleiben und mit zurückfahren]
+    -> rueckfahrt
++ [Weiter an Deck]
+    -> END
+
+// Wunsch des Autors (11.12.2026): Ein Kapitän dreht nicht um, nur weil jemand an Bord zurück will.
+// Die Gulf Star bringt erst die Hochwasserhilfe (Container auf dem Achterdeck) nach Port Delacroix;
+// wer an Bord bleibt, fährt mit der nächsten Fahrt zurück (Zeitsprung, dann reise).
+=== zurueck_fahrt ===
+Umdrehen? Ich habe Hochwasserhilfe an Bord. Die Container auf dem Achterdeck warten in Port Delacroix auf jeden Sandsack. #sprecher:kapitaen #stimmung:nachdenklich
+Erst legen wir am Deich an. Wer an Bord bleibt, fährt mit mir zurück, sobald entladen ist. #sprecher:kapitaen #stimmung:laechelt
++ [An Bord bleiben und mit zurückfahren]
+    -> rueckfahrt
++ [„Dann bis Port Delacroix.“]
+    -> END
+
+=== rueckfahrt ===
+{not bugGesehen: -> bug_fahrt ->}
+{
+- kuesteInSicht:
+    Am Deich werden die Container entladen. Helfer in Gummistiefeln tragen Sandsäcke den Damm hinauf; du bleibst an Bord. #sprecher:erzaehler #uhr:abend
+}
+In der Nacht legt die Gulf Star wieder ab. Zwei Tage später tauchen die Glastürme von Silicon Bay aus dem Dunst auf. #sprecher:erzaehler #uhr:morgen+2
+~ reise("siliconBay.hafen", "faehre")
 -> END
 
 === ereignis_kapitaen ===
@@ -259,7 +318,9 @@ Neben dem Schiff springt ein Delfin, grau und glänzend, und ist wieder weg. #sp
 // Gutachten L3.5: Ambrose am Bug als Pflichtereignis beim Übergang auf den Deich (orte.json,
 // weiterDeich); einmal.
 === bug ===
-{bugGesehen: -> END}
+-> reling_bug
+
+=== bug_fahrt ===
 ~ bugGesehen = true
 Mama steht viel an der Reling. Ihr beide spielt auf Junos Reisebrett, das bei jedem Wellenschlag verrutscht – sie gewinnt öfter. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 26): der Held steht am Bugauslöser, Ambrose erscheint als Geist neben ihm.
@@ -275,7 +336,7 @@ Er spricht von ZERO, als säße es mit am Brett. #sprecher:erzaehler #pause
 // Die Küste erscheint am Südrand der Karte (wf18KuesteFaehre, wenn kuesteInSicht), 9.12.2026.
 ~ kuesteInSicht = true
 Am dritten Morgen kommt vorn die Küste als brauner Strich aus dem Dunst. #sprecher:erzaehler #uhr:morgen+2
--> END
+->->
 
 === pumpenhaus ===
 {angesehenPumpenhaus:
@@ -316,7 +377,8 @@ Unter dem Turm ist ein Feld eingebrannt. #sprecher:erzaehler
     Der Messwagen steht verschlossen in der Marsch. #sprecher:erzaehler
     -> END
 }
-Neben dem weißen Messwagen liegt eine Mappe im Gras. Auf dem Deckel: „Hochwasserhilfe: 40 Bildschirmtische, Nutzerdaten Port Delacroix“. #sprecher:erzaehler
+// Plausibilität (11.12.2026): Die Mappe lag ohne Grund im Gras; die Tür des Messwagens klemmt, der Wind hat sie herausgeweht.
+Die Hecktür des weißen Messwagens klemmt halb offen und klappert im Wind. Davor im Gras liegt eine Mappe, herausgeweht. Auf dem Deckel: „Hochwasserhilfe: 40 Bildschirmtische, Nutzerdaten Port Delacroix“. #sprecher:erzaehler
 ~ spurPM3Gefunden = true
 ~ spurenPM = spurenPM + 1
 ~ gibFund("spurPM3")

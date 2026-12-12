@@ -42,6 +42,8 @@ VAR serverraumOffen = false
 VAR reiheTheoBestanden = false
 VAR reiheNovaBestanden = false
 VAR siliconBayAuswertungBestanden = false
+// Setzt silicon-bay-lobby.ink, wenn {rivale} sagt, dass Theo den Weg zu den Rohdaten kennt.
+VAR victorFalschGesagt = false
 VAR ohrempfaengerGefunden = false
 VAR zeroTabletGeschenkt = false
 VAR ausgangSiliconBayClubkampf = ""
@@ -67,7 +69,9 @@ VAR abschiedGesehen = false
 VAR angesprochen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR tageszeit = "tag"
 VAR amplatz = true
+VAR reiheTheoFehlerfrei = false
 
 // ---------------------------------------------------------------- Dr. Lin
 
@@ -125,16 +129,23 @@ Bevor du gegen mich spielst, fragen dich Theo und Nova ab. So ist es hier üblic
 
 === lin_schweigen ===
 ~ schweigenErklaert = true
-Du hast die Reihe bestanden. Heute Abend spielen wir. #sprecher:lin #stimmung:laechelt
-{dashKarteGegeben: -> lin_schweigen_hm}
+Du hast die Reihe bestanden. {tageszeit == "abend" or tageszeit == "nacht":Morgen Abend|Heute Abend} spielen wir. #sprecher:lin #stimmung:laechelt
 // Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+// Befund 9 des Autors (10.12.2026): Auch der Zweig mit Dashs Karte springt sonst ohne Bild in den Abend.
+// Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
+{tageszeit == "abend" or tageszeit == "nacht": -> lin_nacht ->}
 Rosie winkt dich zu ihrem Food-Truck: Die Markise klemmt, und um zwölf kommt der Ansturm. Du trägst Kisten, bis sie offen ist. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAufbau #uhr:11
 Mittags steht der halbe Campus in der Schlange, Laptops unter dem Arm. Rosie reicht Tüten heraus, du kassierst. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAndrang #uhr:13
+{dashKarteGegeben: -> lin_schweigen_hm}
 Am Abend ist die Akademie fast leer. Dr. Lin wartet an ihrem Schreibtisch. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 -> lin_clubkampf
+=== lin_nacht ===
+Für heute ist es zu spät. Die Nacht schläfst du im Hotel am Hafen. #sprecher:erzaehler #licht:nacht #uhr:nacht
+->->
+
 === lin_schweigen_hm ===
-Am Abend probierst du etwas vor dem Spiegel. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend
+Am Abend ist die Akademie fast leer. In der dunklen Fensterscheibe probierst du etwas aus. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 Nein. #sprecher:ambrose #stimmung:streng
 * [„Bei Dash hat es …“]
 // Lektorat 19.11.2026: Die Zeit-Hinweise laufen auch im Clubkampf; Ambrose flüstert nur über die Uhr.
@@ -218,7 +229,7 @@ Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #
 {theoGetroffen:{~Theo tippt auf einer Tabelle mit Zahlen.|Auf Theos Bildschirm wandern Kurven nach oben.|Theo murmelt Prozente vor sich hin.}|Ein Junge in deinem Alter sitzt vor einem Bildschirm.} #sprecher:erzaehler
 {
 - not theoGetroffen: -> theo_erstes_treffen
-- siliconBayAuswertungBestanden and not serverraumOffen: -> theo_serverraum
+- victorFalschGesagt and not serverraumOffen: -> theo_serverraum
 - not linGetroffen: -> theo_erst_lin
 - not reiheTheoBestanden: -> theo_reihe
 - not lernkarteZielkompass: -> theo_karte
@@ -227,7 +238,8 @@ Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #
 
 === theo_karte ===
 ~ lernkarteZielkompass = true
-Zentrum, Entwicklung, König. Alle drei, jedes Mal. #sprecher:theo #stimmung:nachdenklich #brett:zentrum
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+Zentrum, Entwicklung, König. {reiheTheoFehlerfrei:Alle drei, jedes Mal.|Du denkst an alle drei.} #sprecher:theo #stimmung:nachdenklich #brett:zentrum
 Das hat nicht jeder. #sprecher:theo #stimmung:nachdenklich
 {hatKarteZielkompass:
     Er hält dir eine Karte hin und sieht dann, dass du sie schon hast. Er nickt, als hätte er das erwartet. #sprecher:erzaehler
@@ -262,7 +274,8 @@ Du machst im Mittelspiel alle elf Züge einen Fehler. Den kann man wegtrainieren
 ~ zeroTabletGeschenkt = true
 ~ gibFund("zeroTablet")
 Er hält dir ein Tablet hin. Weiß, dünn, mit dem Zeichen des Konzerns. #sprecher:erzaehler
-Geschenkt. Da ist ZERO drauf, die volle Fassung. #sprecher:theo #stimmung:laechelt
+// Plausibilität (11.12.2026): Grund für das Geschenk; jeder Gast bekommt eins, der Konzern will die Daten (Spur „Nutzerdaten“).
+Geschenkt. Jeder Gast der Akademie kriegt eins, die wollen deine Kurve auch sehen. Da ist ZERO drauf, die volle Fassung. #sprecher:theo #stimmung:laechelt
 Damit trainierst du in einer Woche mehr als in einem Jahr. #sprecher:theo #stimmung:laechelt
 * [„Was ist ZERO?“]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 16): Theo sitzt mit dem Rücken zum Helden und sieht ihn nicht an.
@@ -299,7 +312,9 @@ Eröffnungsgrundsätze. Ich will sehen, ob du sie kennst oder nur benutzt. #spre
 
 === theo_serverraum ===
 ~ serverraumOffen = true
-Du hast dir die Berichte angesehen. #sprecher:theo #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): Theo weiß nur von den Berichten, wenn der Held sagt, dass {rivale} ihn schickt (victorFalschGesagt, silicon-bay-lobby).
+* [„{rivale} schickt mich. Wo liegen die Rohdaten?“]
+- Theo sieht sich kurz um. Dann senkt er die Stimme. #sprecher:erzaehler
 Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja alles gefilmt. #sprecher:theo #stimmung:nachdenklich
 -> END
 

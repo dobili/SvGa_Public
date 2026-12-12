@@ -144,7 +144,7 @@ VAR lilyGetroffen = false
 === morgen_mama ===
 ~ morgenMamaGesehen = true
 In the morning Mom is already heading for the door, car keys in her hand. #sprecher:erzaehler #licht:tag #uhr:morgen #gehe:mutter>5,10
-The school's just down the street. Ask about Coach Delgado and the chess team, okay? #sprecher:mutter #stimmung:laechelt
+The school's just down the street. Ask for Coach Delgado and the chess team in the club room, okay? #sprecher:mutter #stimmung:laechelt
 -> END
 
 // Wunsch des Autors (19.11.2026): Das Bild hält an, wenn {held} am Abend herunterkommt; das Knarren
@@ -222,7 +222,7 @@ Where did you get that? #sprecher:mutter #stimmung:ertappt
     She laughs, a little too briefly. #sprecher:erzaehler
     I can't even do this table. #sprecher:mutter #stimmung:ueberrascht
 - Your mother, if I may say so, is a poor liar. #sprecher:ambrose #stimmung:laechelt
-By the way, there's a chess team at school. There was a flyer in the mailbox. #sprecher:mutter #stimmung:laechelt
+By the way, there's a chess team at school. There was a flyer in the mailbox, signed by a Coach Delgado. #sprecher:mutter #stimmung:laechelt
 In case you want to meet people. #sprecher:mutter #stimmung:laechelt
 * [“Maybe I'll check it out.”]
     Do that. #sprecher:mutter #stimmung:froh
@@ -263,7 +263,7 @@ With Juno. Good. #sprecher:mutter #stimmung:laechelt
 She presses a bag into your hand, sandwiches, as if she'd known all along. #sprecher:erzaehler
 Don't lose the board. #sprecher:mutter #stimmung:froh
 * [“How do you know I'm taking it?”]
-    You've been carrying it around for weeks. Like a pet. #sprecher:mutter #stimmung:lacht
+    You've been carrying it around for days. Like a pet. #sprecher:mutter #stimmung:lacht
 * [“Promise.”]
 - Juno is waiting at the park, where the country road begins. #sprecher:erzaehler
 -> END
@@ -475,7 +475,7 @@ Your mother was faster. I only mention it so you know. #sprecher:ambrose #stimmu
 * [“Shh.”]
     Mom looks up. “What?” You point at the jukebox. #sprecher:erzaehler
 - The fries arrive. Hector stays standing with you, the dish towel over his shoulder. #sprecher:erzaehler
-Yesterday a guy sat here. Suit, two phones, no smile. #sprecher:hector #stimmung:nachdenklich
+Yesterday a guy sat here. Suit, two phones, a smile that doesn't reach his eyes. #sprecher:hector #stimmung:nachdenklich
 Ordered coffee and just stared at numbers. Wanted to know who owns the school building. #sprecher:hector #stimmung:nachdenklich
 I said: the school. #sprecher:hector #stimmung:lacht
 Then he stops laughing. The jukebox skips a beat. #sprecher:erzaehler #pause #musik:aus
@@ -559,9 +559,10 @@ I didn't know what was important. With you, you never know. #sprecher:mutter #st
 {steinAuftragGesehen: -> post_brief_pruitt_bekannt}
 ~ briefPruittGelesen = true
 On top, an envelope addressed in pencil. The stamp is crooked, and the return address just says: Ghost Town. #sprecher:erzaehler
-From Ghost Town? Nobody lives there. #sprecher:mutter #stimmung:ueberrascht
+From Mr. Pruitt? The one with the beans? Juno left him our address. #sprecher:mutter #stimmung:ueberrascht
 One sheet, one line: “I am the population. I need a name. Pruitt.” #sprecher:erzaehler
-So somebody does live there after all. And he needs you. #sprecher:mutter #stimmung:laechelt
+// Plausibilität Nebenquests (11.12.2026): Die Post kommt nach dem Epilog; Mama war mit in Ghost Town und kennt Pruitt. Die Adresse hat Juno ihm dagelassen.
+For the stone by the fence, I suppose. Go back if you can. #sprecher:mutter #stimmung:laechelt
 -> post_brief_rivale
 
 === post_brief_pruitt_bekannt ===

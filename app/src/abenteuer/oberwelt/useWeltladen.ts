@@ -28,6 +28,7 @@ import { fehlertext } from "../texte/texte";
 import { szeneAus, type Oberweltkern } from "./kern";
 import { legeSchlafen, raeumeKarteAb, szeneVon, zeigeKarte } from "./oberweltspiel";
 import { stelleGemerkte } from "./figurlagenschicht";
+import { starteFahrzeugankunft } from "./fahrzeugregie";
 import { wennSzeneBereit } from "./szenebereit";
 import { KACHEL, type Ausloesertreffer } from "./szene";
 import { phase, stundeJetzt } from "../regeln/spieluhr";
@@ -233,8 +234,10 @@ function starteSpiel(
   k.spiel.current = spiel;
   // Wen ein Gespräch versetzt hatte, steht nach dem Neuaufbau (Partie) wieder dort (figurlagen.ts).
   wennSzeneBereit(spiel, () => {
-    const z = szeneVon(spiel)?.fuehrungszugang();
+    const szene = szeneVon(spiel);
+    const z = szene?.fuehrungszugang();
     if (z) stelleGemerkte(z, w.kennung);
+    if (szene && z) starteFahrzeugankunft(szene, z, w.kennung); // fahrzeugregie.ts
   });
   return () => spiel.events.off(BELEBUNG_EREIGNIS, statisten);
 }

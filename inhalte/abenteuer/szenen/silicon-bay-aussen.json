@@ -85,7 +85,13 @@
     "################################pppp####################################"
   ],
   "objekte": [
-    { "moebel": "rq12BlechschildRosies", "feld": [9, 57], "versatz": [6, 22], "vorn": true, "ebene": 80 },
+    {
+      "moebel": "rq12BlechschildRosies",
+      "feld": [9, 57],
+      "versatz": [6, 22],
+      "vorn": true,
+      "ebene": 80
+    },
     {
       "moebel": "sb9KonzernturmHoch",
       "feld": [3, 2],
@@ -1250,7 +1256,10 @@
     }
   ],
   "figuren": [
-    { "name": "botGuenter", "feld": [60, 65] },
+    {
+      "name": "botGuenter",
+      "feld": [60, 65]
+    },
     {
       "name": "rosie",
       "feld": [12, 64]
@@ -1482,5 +1491,18 @@
       }
     }
   ],
-  "jahreszeit": "winter_mild"
+  "jahreszeit": "winter_mild",
+  "verkehr": [
+    {
+      "name": "uferstrasse",
+      "art": "auto",
+      "route": [
+        [1, 36],
+        [67, 36]
+      ],
+      "enden": ["station", "station"],
+      "dichte": "stadt",
+      "bilder": ["pkw_green_2", "pkw_red", "pkw_blue"]
+    }
+  ]
 }

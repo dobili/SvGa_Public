@@ -390,10 +390,7 @@
    Sonst lag ein Knopf auf der oberen Ecke des Fensters (vorher unten, 25.11.2026). */
 .bildschirm-abenteuer .abenteuer-welt .abenteuer-ergebnis:not(.abenteuer-meldung) {
   top: calc(var(--kopfreihe-unten) + var(--raster));
-  max-height: calc(
-    100dvh - var(--sicher-oben) - env(safe-area-inset-bottom) - var(--kopfreihe-unten) -
-      var(--raster) * 3
-  );
+  max-height: calc(var(--welt-hoehe) - var(--kopfreihe-unten) - var(--raster) * 3);
 }
 
 /* Hinter Fenstern mit Pflichtknopf ruhen Steuerkreuz und Aktionsknopf: Sie lagen neben dem

@@ -10,6 +10,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Die „Nacht der Kreidespringer“ läuft nur abends und nachts; die App setzt tageszeit.
+VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -34,12 +36,17 @@ VAR testteamStand = 0
 === mo ===
 {
 - kreidenachtErledigt: -> mo_danach
+- tageszeit == "morgen" or tageszeit == "tag": -> mo_tags
 - not moGetroffen: -> mo_erstes
 - ausgangCapitalArenaKreidenacht1 == "" or ausgangCapitalArenaKreidenacht1 == "abgebrochen": -> mo_runde1
 - ausgangCapitalArenaKreidenacht2 == "" or ausgangCapitalArenaKreidenacht2 == "abgebrochen": -> mo_runde2
 - ausgangCapitalArenaKreidenacht3 == "" or ausgangCapitalArenaKreidenacht3 == "abgebrochen": -> mo_runde3
 - else: -> mo_victor
 }
+
+=== mo_tags ===
+Die Nacht der Kreidespringer fängt erst am Abend an. Komm wieder, wenn es dunkel ist. #sprecher:mo #stimmung:laechelt
+-> END
 
 === mo_erstes ===
 ~ moGetroffen = true
@@ -48,7 +55,7 @@ Mo. Willkommen in der Nacht der Kreidespringer. #sprecher:mo #stimmung:laechelt
 Drei Runden Blitz, drei Minuten, zwei Sekunden Zuschlag. Gewinnen ist schön, mitspielen ist Pflicht. #sprecher:mo #stimmung:laechelt
 Alle sind hier: die von der Brücke, von der Raststätte, aus dem Diner, aus den Wäldern. #sprecher:mo #stimmung:laechelt
 {testteamStand >= 3:
-    Dein Testteam spielt draußen vor der Arena. Benji hat dreimal verloren und dreimal gelacht. #sprecher:mo #stimmung:lacht
+    Draußen vor der Arena spielen drei, die nach dir gefragt haben, Zoe, Imani und Benji. Benji hat dreimal verloren und dreimal gelacht. #sprecher:mo #stimmung:lacht
 }
 -> mo_runde1
 
@@ -90,7 +97,8 @@ Ich würde nicht fragen, warum. #sprecher:mo #stimmung:lacht
     Mama Bear nimmt den Punkt mit. Sie sagt, das liegt an der Uhr. #sprecher:mo #stimmung:lacht
 }
 Runde drei. Hier am Tisch sitzt einer mit Kapuze. #sprecher:mo #stimmung:nachdenklich
-Hat kein Wort gesagt, aber seine Uhr läuft schon. #sprecher:mo #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): {rivale} steht tagsüber in der Halle; nachts kommt {rv_er} herunter (der Kapuzenspieler ist {rv_er}, mo_victor).
+Kam eben die Treppe von der Arena herunter. Hat kein Wort gesagt, aber seine Uhr läuft schon. #sprecher:mo #stimmung:nachdenklich
 + [Runde drei spielen]
     ~ beginnePartie("capitalArena.kreidenacht3")
     -> END

@@ -64,6 +64,8 @@ VAR joeAngerufen = false
 VAR weihnachtenGesehen = false
 VAR einladungVerabredet = false
 VAR gusAbendGesehen = false
+VAR partienIronwoodGus = 0
+VAR gusErgebnisZuPartie = -1
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
 
@@ -132,9 +134,10 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-The bus to Riverton leaves from the stop on the highway. It takes twenty minutes. #sprecher:erzaehler
+The bus to Riverton leaves from the stop on the highway. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft
 On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]
+    You get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
     The bus rumbles over the bridge. Below, the canal glitters. #sprecher:erzaehler #szenenbild:busKanalbruecke
     ~ reise("riverton.aussen", "bahnhof")
     -> END
@@ -148,7 +151,7 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
     -> END
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
-    The long-distance bus to Silicon Bay stops at the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler
+    The long-distance bus to Silicon Bay stops at the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
     -> bus_silicon_bay_einsteigen
 }
 -> bus_silicon_bay_abfahrt
@@ -171,7 +174,7 @@ Does he think my moves are terrible? #sprecher:juno #stimmung:froh
 Tell her that her rook died an honorable death in Cedar Creek. #sprecher:ambrose #stimmung:lachtOhneSpott
 She beams for a week. #sprecher:erzaehler
 Now you're standing at the stop by the highway. The snow is packed hard. #sprecher:erzaehler #geraeusch:schnee_schritte
-You can already hear the bus to Silicon Bay coming along the highway. #sprecher:erzaehler #gehe:mamaBus>held
+You can already hear the bus to Silicon Bay coming along the highway. #sprecher:erzaehler #gehe:mamaBus>held #fahrzeug:fernbus>ankunft
 I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
 Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
 I always keep an eye out. #sprecher:juno #stimmung:laechelt
@@ -191,8 +194,11 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
+    Juno and you get on; Mama waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
     The bus pulls away, south along the highway. The snow falls behind you. #sprecher:erzaehler #szenenbild:fernbusWinter
     At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
+    // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
+    “Last stop,” the driver calls. “Into the city you go on foot, west along the road to the glass bridge.” #sprecher:erzaehler
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Not yet]
@@ -222,7 +228,7 @@ Ten for you, five for my sandwich. #sprecher:gus #stimmung:laechelt
 -> gus_angebot
 
 === gus_angebot ===
-Ten minutes and five seconds per move, a position with an advantage for White. Seven moves. #sprecher:gus #stimmung:neutral
+Ten minutes, plus five seconds a move. A position with an advantage for White. Seven moves. #sprecher:gus #stimmung:neutral
 Ready? #sprecher:gus #stimmung:laechelt
 + [“Ready.”]
     {not abschiedGesehen:
@@ -235,7 +241,10 @@ Ready? #sprecher:gus #stimmung:laechelt
     -> END
 
 === gus_nach_sieg ===
-Break's over, game lost. Good day for you. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Break's over, game lost. Good day for you. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 Another one? I'll borrow five minutes from tomorrow. #sprecher:gus #stimmung:laechelt
 + [“Another one, now.”]
     ~ beginnePartie("ironwood.gus")
@@ -244,7 +253,10 @@ Another one? I'll borrow five minutes from tomorrow. #sprecher:gus #stimmung:lae
     -> END
 
 === gus_nach_niederlage ===
-Break's over, game won. By me. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    Break's over, game won. By me. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
 + [“Rematch.”]
     ~ beginnePartie("ironwood.gus")
@@ -256,7 +268,10 @@ Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
 // vorteil. Vorher ging es in gus_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === gus_nach_remis ===
-A draw. The break wasn't long enough for either of us to win. #sprecher:gus #stimmung:laechelt
+{gusErgebnisZuPartie != partienIronwoodGus:
+    A draw. The break wasn't long enough for either of us to win. #sprecher:gus #stimmung:laechelt
+}
+~ gusErgebnisZuPartie = partienIronwoodGus
 + [“Rematch.”]
     ~ beginnePartie("ironwood.gus")
     -> END
@@ -284,6 +299,8 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
 - else:
     In the window there's a bike for anyone who doesn't have one. And lanterns for dark corners. #sprecher:edna #stimmung:neutral
 }
+// Plausibility act 2 (11.12.2026): reason for the wooden rook in the locker (ironwood-umkleide.schliessfach).
+One of the early shift left something made of wood in his locker in the changing room. Wanted to come back with a lantern. Never did. #sprecher:edna #stimmung:nachdenklich
 -> edna_laden
 
 === edna_laden ===
@@ -398,7 +415,8 @@ A few days after New Year you pack your backpack for Silicon Bay. Mom takes you 
 
 
 === weihnachten_bushalt ===
-The tournament isn't until January. Come on, let's go home. #sprecher:mutter #stimmung:laechelt
+// Mama wartet an der Haltestelle (ironwood.mamaBus, 18,28) und kommt zum Helden (Befund S1, 11.12.2026).
+The tournament isn't until January. Come on, let's go home. #sprecher:mutter #stimmung:laechelt #gehe:mamaBus>held
 Grandma Ruth is asking, by the way, if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
 * [“We're coming.”]
 - -> weihnachten_folge
@@ -414,7 +432,13 @@ They carry the boxes to the van. #sprecher:erzaehler
 {rivale} stands at the works gate, hands in {rv_sein} jacket pockets. #sprecher:erzaehler
 Tonight. At the old steel bridge over the canal, at the edge of town. Come alone. #sprecher:victor #stimmung:nachdenklich
 ~ einladungVerabredet = true
-{gusGetroffen:That's hours away. Gus at the freight yard keeps asking when you'll finally play him.|That's hours away. At the freight yard there's someone sitting on a cable drum playing against himself. We could go there.} #sprecher:juno #stimmung:laechelt
+// Plausibility act 2 (11.12.2026): whoever has already played Gus doesn't hear "when you'll finally play".
+{
+- partienIronwoodGus > 0:
+    That's hours away. Gus at the freight yard is bound to want another game, rematch or not. #sprecher:juno #stimmung:laechelt
+- else:
+    {gusGetroffen:That's hours away. Gus at the freight yard keeps asking when you'll finally play him.|That's hours away. At the freight yard there's someone sitting on a cable drum playing against himself. We could go there.} #sprecher:juno #stimmung:laechelt
+}
 -> END
 
 === gus_abend ===
@@ -427,7 +451,8 @@ Sit down. I've got time until the evening shift comes. #sprecher:gus #stimmung:l
 * [Play]
 - You play game after game. In between Gus shunts a wagon and comes back as if nothing happened. Juno counts the freight cars and loses track at forty-seven. #sprecher:erzaehler
 When the lamps along the track come on, Gus pushes the pieces together. #sprecher:erzaehler #uhr:abend
-Go. Someone in white is waiting for you at the steel bridge. #sprecher:gus #stimmung:nachdenklich
+// Plausibility act 2 (11.12.2026): Gus only knows about the meeting from what he saw.
+Go. A while ago someone all in white came by here, heading for the steel bridge, checking the time over and over. I think that's for you. #sprecher:gus #stimmung:nachdenklich
 -> END
 
 
@@ -436,7 +461,7 @@ Go. Someone in white is waiting for you at the steel bridge. #sprecher:gus #stim
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
 ~ einladungVerabredet = true
-At the old steel bridge over the canal, at the edge of town. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
+At the old steel bridge over the canal, at the edge of town. Juno stays back at the end of the bridge. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>6,29;juno>10,28
 {rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 You've got four. #sprecher:victor #stimmung:nachdenklich
@@ -463,7 +488,10 @@ What an unbearable, conscientious man. #sprecher:ambrose #stimmung:riss
 Juno has been waiting a few steps away, the journal under her jacket. #sprecher:erzaehler
 What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
 * [Show her the card]
-- She reads. She opens the journal and writes across the page: “Silicon Bay”. #sprecher:erzaehler
+- She reads. She turns the card over and reads the back out loud. #sprecher:erzaehler
+// Hauptweg (11.12.2026): Die Einladung nennt die Anreise wie jede Turniereinladung; Juno kennt den Fernbus von der Haltestelle.
+“Getting here: long-distance bus to the rest stop on the highway, then on foot across the glass bridge.” The bus stops here on the highway. The sign is at the bus stop. #sprecher:juno #stimmung:froh
+She opens the journal and writes across the page: “Silicon Bay”. #sprecher:erzaehler
 After a moment's thought, a question mark after it. In glitter. #sprecher:erzaehler #bild:tagebuch_silicon_bay
 -> END
 

@@ -34,10 +34,10 @@
     "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
     "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
     "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
-    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
-    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
-    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
-    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
     "#.........aaaaaa..................aa...........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......aa...........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
@@ -1129,23 +1129,32 @@
       "feld": [26, 9],
       "bauteil_ok": true
     },
-    { "moebel": "wg4Schild", "feld": [2, 11] }
+    {
+      "moebel": "wg4Schild",
+      "feld": [2, 11]
+    }
   ],
   "ausloeser": [
     {
       "name": "eisenwarenTuer",
       "feld": [39, 45],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "eisenwarenTuer",
       "feld": [40, 45],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "motelTuer",
       "feld": [49, 32],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "start",
@@ -1204,7 +1213,10 @@
     }
   ],
   "figuren": [
-    { "name": "coach", "feld": [24, 36] },
+    {
+      "name": "coach",
+      "feld": [24, 36]
+    },
     {
       "name": "rosie",
       "feld": [19, 34]
@@ -1460,6 +1472,26 @@
   "datei": "karten/crossroads-aussen-gatter-offen.json",
   "sperren": [
     [22, 32],
-    [22, 33]
+    [22, 33],
+    [0, 22],
+    [0, 23],
+    [0, 24],
+    [0, 25]
+  ],
+  "verkehr": [
+    {
+      "name": "fernbusFahrt",
+      "art": "fernbus",
+      "route": [
+        [-4, 25],
+        [50, 25, 1.5],
+        [50, 22, 1.5],
+        [-4, 22]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [2, 22],
+      "bilder": ["fernbus"]
+    }
   ]
 }

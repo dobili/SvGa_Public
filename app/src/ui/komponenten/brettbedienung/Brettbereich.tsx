@@ -140,6 +140,7 @@ export function Brettbereich({
             typeof ueberlagerung === "function" ? ueberlagerung(gedreht) : ueberlagerung
           }
           beschriftung={`${beschriftung}, ${t(`abbildung.amZug.${amZug}`)}`}
+          zuegeNachspielen
         />
       </div>
       <p className="nur-vorlesen" aria-live="polite" data-testid="zugansage">

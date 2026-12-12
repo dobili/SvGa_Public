@@ -24,7 +24,8 @@ import { liesPaketJson, paketdateiAlsAdresse } from "../paket/paketlader";
 import { feinsperrenAus, feinsperrRechtecke, moebelRechtecke, type Rechteck } from "./feinsperren";
 import { moebellage } from "./moebellage";
 import type { Moebelform } from "./moebelform";
-import { type Dachangabe, dachSkaliert } from "./winter";
+import type { Dachangabe } from "./winter";
+import { dachfein, feinheit, zugeschnitten } from "./feinbild";
 
 /** Eine Angabe aus daten/moebel.json im Paket. */
 export interface Moebelangabe {
@@ -121,15 +122,8 @@ export interface Moebel {
   readonly deckkraft?: number;
 }
 
-/** Bildpunkte je Spielpixel eines Möbels (moebel.json `fein`), sonst 1. */
-/** Katalogfeld `dach` von Spielpixeln in Zeilen der feinen Textur (Zahl oder jede Stützstelle). */
-function dachfein(dach: Dachangabe, fein: number): Dachangabe {
-  return dachSkaliert(dach, fein);
-}
-
-export function feinheit(angabe: { readonly fein?: number }): number {
-  return typeof angabe.fein === "number" && angabe.fein > 0 ? angabe.fein : 1;
-}
+/** Bildpunkte je Spielpixel (feinbild.ts); hier weitergereicht für bisherige Aufrufer. */
+export { feinheit } from "./feinbild";
 
 let angaben: Promise<Readonly<Record<string, Moebelangabe>>> | null = null;
 
@@ -229,18 +223,13 @@ export function richteMoebelrahmenEin(szene: Phaser.Scene, moebel: readonly Moeb
     const name = rahmenname(m);
     if (!z || !name || textur.has(name)) continue;
     const basis = textur.get(m.rahmen ? m.name : undefined);
-    // Zuschnitt in Spielpixeln, der Rahmen in Bildpunkten des Bogens (fein)
-    const f = feinheit(m.angabe);
-    const breite = Math.max(1, basis.cutWidth - f * (z[0] + z[2]));
-    const hoehe = Math.max(1, basis.cutHeight - f * (z[1] + z[3]));
-    textur.add(
-      name,
-      basis.sourceIndex,
-      basis.cutX + f * z[0],
-      basis.cutY + f * z[1],
-      breite,
-      hoehe,
+    // Zuschnitt in Spielpixeln, der Rahmen in ganzen Bildpunkten des Bogens (feinbild.ts).
+    const r = zugeschnitten(
+      { x: basis.cutX, y: basis.cutY, breite: basis.cutWidth, hoehe: basis.cutHeight },
+      z,
+      feinheit(m.angabe),
     );
+    textur.add(name, basis.sourceIndex, r.x, r.y, r.breite, r.hoehe);
   }
 }
 
@@ -267,8 +256,9 @@ export function teileJeTextur(
     const dach =
       m.angabe.dach === undefined ? {} : { dach: dachfein(m.angabe.dach, feinheit(m.angabe)) };
     const hell = m.angabe.boden_hell === true ? { hell: true } : {};
+    const fein = feinheit(m.angabe) === 1 ? {} : { fein: feinheit(m.angabe) };
     if (!liste.some((t) => t.rahmen === rahmen))
-      liste.push({ rahmen, sorte: sorteDes(m), ...dach, ...hell });
+      liste.push({ rahmen, sorte: sorteDes(m), ...dach, ...hell, ...fein });
     karte.set(m.schluessel, liste);
   }
   return karte;

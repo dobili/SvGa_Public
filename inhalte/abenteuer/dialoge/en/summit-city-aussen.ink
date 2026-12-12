@@ -193,8 +193,7 @@ Again, before it rains? #sprecher:sol #stimmung:laechelt
 - victorKriseGesehen and not victorSeiteGegeben and victorBergstationGesprochen:
     Up at the mountain station, {rivale} is still leaning on the railing. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
-    The attendant at the valley station points upward: {rivalin:“A girl just ran up the path.”|“A boy just ran up the path.”} #sprecher:erzaehler
-    {rv_Er} shouted that {rv_er} wants to be alone. #sprecher:erzaehler
+    // Plausibilität (11.12.2026): Ward nennt den Pfad zur Bergstation; der Wärter an der Talstation konnte {rivale} nicht sehen.
     Juno and Mom stay at the valley station. #sprecher:erzaehler
     You go. It's you {rv_er} wants to see. #sprecher:juno #stimmung:nachdenklich
 - else:
@@ -243,11 +242,7 @@ The girl points at the lanterns. On festival night the whole town plays, she say
 -> END
 
 === drachenfest_schuppe ===
-{not drachenschuppeGefunden:
-    ~ drachenschuppeGefunden = true
-    The girl from the fountain presses a scale of green glass into your hand. For everyone playing for the first time. #sprecher:erzaehler
-    ~ gibFund("drachenschuppe")
-}
+// Die Schuppe gibt Sol erst am Tisch (drachenfest_wahl), wenn der Held dort sitzt.
 -> drachenfest_angebot
 
 === drachenfest_angebot ===
@@ -265,6 +260,12 @@ The dragon comes onto the board when a piece moves off the back rank for the fir
 -> drachenfest_wahl
 
 === drachenfest_wahl ===
+{not drachenschuppeGefunden:
+    ~ drachenschuppeGefunden = true
+    // Plausibilität Nebenquests (11.12.2026): Die Schuppe gibt Sol am Festtisch; das Mädchen vom Brunnen ist abends nicht da.
+    Sol presses a scale of green glass into your hand. For everyone playing for the first time. #sprecher:erzaehler
+    ~ gibFund("drachenschuppe")
+}
 + [Sit down and play]
     ~ beginnePartie("summitCity.drachenfest")
     -> END
@@ -325,6 +326,11 @@ Red rock towers, and falcons circling above them. #sprecher:erzaehler
 -> END
 
 === weg_crossroads ===
+// S5, Spieltest 0.3.185 (10.12.2026): Vor der achten Nadel sperrt orte.json nur die Reise; der Abschied wartet.
+{nadelSummitCity < 1:
+    At the edge of town the road leads down to the geysers. First the Summit City pin, then onward. #sprecher:erzaehler
+    -> END
+}
 {abschiedSummitGesehen:
     Past Summit City the road levels out. Far ahead, the ground is steaming. #sprecher:erzaehler
     -> END

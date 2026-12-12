@@ -9,12 +9,11 @@
  * - usePartiestart.ts: Deckwahl, Partiestart, Rückweg, Kipppunkt und Wiedereinstieg (R14, R15);
  * - useAufgabenrunde.ts: Aufgabenrunden (R30 bis R32), Gedächtnisstellung und Simultan;
  * - useDialogende.ts: Dialoge öffnen und ausführen, was sie angestoßen haben;
- * - useAusloeser.ts: Auslöser und Aktionsknopf (Übergang, Figur, Gegenstand, Statist in der Blase);
- * - useRuheereignisse.ts: Blickpunkte (Ambrose an einer Stelle) und Zeitbrücken (Ereignis nach freiem Spiel).
- * - useAnsprechen.ts: Die Hauptfigur des laufenden Schritts geht auf den Helden zu und spricht ihn an.
- * Erfolge meldet Erfolgsmelder.tsx; die Wege des Tagebuchs (auch die Revanche) stehen in tagebuchwege.ts.
- * Abhängigkeiten: Hooks oben, Joystick.tsx, Tagebuch.tsx, weltdaten.ts, dialog/Dialog.tsx.
+ * - useAusloeser.ts: Auslöser und Aktionsknopf; useRuheereignisse.ts: Blickpunkte, Zeitbrücken;
+ * - useAnsprechen.ts: Die Hauptfigur des Schritts spricht den Helden an; fahrt.ts: Schnellreise.
+ * Erfolge: Erfolgsmelder.tsx; Tagebuchwege: tagebuchwege.ts. Dazu Joystick.tsx, Tagebuch.tsx.
  */
+import { fahreNach } from "./fahrt";
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "../dialog/Dialog";
 import { deckwahlregel, mentorzugGesperrt } from "../regeln/karten";
@@ -62,7 +61,7 @@ import { useJoysticksteuerung } from "./joysticksteuerung";
 import { useVerscheuchen } from "./useVerscheuchen";
 import { useWarten } from "./useWarten";
 import { useSteuerhinweis } from "./useSteuerhinweis";
-import { dialogBeimBetreten } from "./eingang";
+import { betrittKarte } from "./eingang";
 import { Untertitelzeile } from "../ton/Untertitelzeile";
 import { aktionFuer, weltklasse } from "./weltdaten";
 import { Erfolgsmelder } from "./Erfolgsmelder";
@@ -102,14 +101,12 @@ export function Oberwelt() {
       ausl.setzeTreffer(null);
       partie.meldeErgebnis(w);
       runden.meldeRunde(w);
-      // Ankunft zu Fuß (eingang.ts) oder Eingangsdialog der Karte: läuft von selbst.
-      const eingang = dialogBeimBetreten(w.ort, w.kennung, standRef.current?.dialogvariablen ?? {});
-      if (eingang) oeffneDialog(eingang);
+      // Ankunft zu Fuß oder Eingang läuft von selbst, eine reine Vorstellung nur einmal (eingang.ts).
+      betrittKarte(w, k, oeffneDialog);
     },
   });
 
-  // Solange ein Fenster offen ist, steht der Held, und die Kopfleiste öffnet kein zweites
-  // (Affentest 14.11.2026: Deckwahl neben der Fortsetzungskarte, Held lief bei offenen Reisen).
+  // Bei offenem Fenster steht der Held, die Kopfleiste öffnet kein zweites (Affentest 14.11.2026).
   const andereFenster =
     dialog !== null ||
     partie.ergebnis !== null ||
@@ -122,8 +119,7 @@ export function Oberwelt() {
     vorfuehrung !== null ||
     gedaechtnis !== null ||
     offenerLaden !== null ||
-    // Auch der Abspann: Eine Meldung lag sonst unter ihm (eiliger Spieler, Akt 4, 20.11.2026).
-    abspann;
+    abspann; // auch der Abspann: eine Meldung lag sonst unter ihm (Akt 4, 20.11.2026)
   // Neue Karte einblenden, sobald die Welt frei ist (useKartenvorstellung.tsx, 7.12.2026).
   const vorstellung = useKartenvorstellung(k, welt !== null && !andereFenster && meldung === null);
   const fensterOffen = andereFenster || vorstellung.offen;
@@ -298,7 +294,7 @@ export function Oberwelt() {
           ziele={reiseziele(welt.daten.orte, stand.besuchteOrte, welt.ort.kennung)}
           beiWahl={(karte) => {
             setzeReisen(false);
-            k.wechsleKarte(karte, "start");
+            fahreNach(k, karte, "start");
           }}
           beiSchliessen={() => setzeReisen(false)}
         />

@@ -102,6 +102,21 @@
   list-style: none;
 }
 
+/* Alle Zeichen der Karte auf der letzten Seite (Wunsch des Autors, 10.12.2026): je Kennung ein
+   ganzer Satz, deshalb untereinander statt in einer Reihe. */
+.abenteuer-kartenlehre-allezeichen {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) / 2);
+  color: var(--navy);
+  font-size: var(--groesse-fein);
+}
+
+.abenteuer-kartenlehre-allezeichen .abenteuer-kartenlehre-kennungen {
+  flex-direction: column;
+  gap: calc(var(--raster) / 4);
+}
+
 .abenteuer-kartenlehre-befund,
 .abenteuer-kartenlehre-hinweis {
   padding: calc(var(--raster) / 2) var(--raster);

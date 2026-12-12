@@ -36,7 +36,9 @@ VAR lorenVersucht = false
 === eingang_offen ===
 ~ goldmineOffen = true
 The boards in front of the mine entrance are only leaning there now. You push them aside. The lantern throws a circle of light onto the rock. #sprecher:erzaehler
-{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “The log of the last shift is still lying in the chamber at the back. Read it.” #sprecher:erzaehler}
+// Plausibilität (11.12.2026): Pruitt hat die Bretter für euch gelockert, weil ihr am Grab nach dem Fremden gefragt habt;
+// der Zettel sagt, warum im Grubenlogbuch etwas über ihn steht.
+{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “For the ones with the lantern. Gideon kept the shift log, and he wrote your stranger into it too. It’s in the chamber at the back. No farther than the chamber! You can keep the old miner’s lamp. Pruitt.” #sprecher:erzaehler}
 -> END
 
 === logbuch ===
@@ -62,13 +64,14 @@ Beside it stands an old miner's lamp. #sprecher:erzaehler
 
 === lore ===
 {lorenBestanden:
-    The mine cart stands back on its track. Rook behind the passed pawn, Pruitt always says. #sprecher:erzaehler
+    The mine cart stands back on its track. Under the chalk marks, in Pruitt's hand: rook behind the passed pawn. #sprecher:erzaehler
     -> END
 }
 {lorenVersucht:
     The mine cart still sits crooked on the track. You've smudged a few chalk marks, but the endgames aren't solved. #sprecher:erzaehler
 - else:
-    A mine cart on the track. Mr. Pruitt has chalked lines on the sleepers: lots of little endgames. #sprecher:erzaehler
+    // Plausibilität Nebenquests (11.12.2026): Die Kreidestriche stammen aus Pruitts Jahren als Goldsucher; den Satz liest man darunter.
+    A mine cart on the track. On the sleepers, chalk marks from Mr. Pruitt's years as a prospector: lots of little endgames. #sprecher:erzaehler
 }
 + [Solve the endgames.]
     ~ beginneAufgaben("goldmine.loren")
@@ -82,7 +85,8 @@ Beside it stands an old miner's lamp. #sprecher:erzaehler
     -> END
 }
 ~ goldaderGefunden = true
-A gold vein glitters in the rock face. Under a stone lies a single gold nugget. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Pruitt hat dreißig Jahre gesucht; das Korn hat er selbst für die Laternenträger hingelegt.
+A thin gold vein glitters in the rock face. Below it a gold nugget lies on a slip of paper: “My first and only, after thirty years. For you. P.” #sprecher:erzaehler
 ~ gibFund("goldkorn")
 -> END
 // <<< Runde 6 (mittel-4)

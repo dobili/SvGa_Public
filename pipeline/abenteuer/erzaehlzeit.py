@@ -39,7 +39,22 @@ ANKOMMEN = re.compile(
 )
 
 # Angesehen und passend: „datei:knoten:Anfang der Zeile“ → Grund.
+# Simultan in der Turnhalle (Befund 15 des Autors, 10.12.2026).
+SIMULTAN = "Der Held geht im Gespräch von Brett zu Brett, das ist der Ablauf eines Simultans."
+
+# Story-Fahrten (12.12.2026, Format S4): Das Fahrzeug steht am Halt (#fahrzeug:…>ankunft), die
+# Zeile lässt die Genannten im Gespräch einsteigen (#fahrzeug:…>abfahrt:held,…).
+EINSTIEG = "Einstieg im Gespräch: #fahrzeug:…>abfahrt lässt den Helden sichtbar ins Fahrzeug steigen."
+
 GEPRUEFT: dict[str, str] = {
+    "cedar-creek-aussen:ende_akt1_bus:Ihr steigt ein": EINSTIEG,
+    "cedar-creek-aussen:bus_zurueck:Du steigst ein": EINSTIEG,
+    "desert-springs-aussen:bahnhof_fahrten:Du steigst ein": EINSTIEG,
+    "ironwood-aussen:bus_silicon_bay_einsteigen:Juno und du steigt ein": EINSTIEG,
+    "port-delacroix-aussen:abschied_mama:Du steigst ein": EINSTIEG,
+    "ghost-town-aussen:grab_erstes:Juno hat {rivale} seit Crossroads jeden Abend geschrieben": (
+        "Erklärt, warum {rivale} gleich ankommt (Plausibilität 11.12.2026), kein Weg im Gespräch."
+    ),
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
     "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Holztreppe": "Sie geht im Gespräch (#gehe).",
@@ -69,6 +84,9 @@ GEPRUEFT: dict[str, str] = {
     "riverton-wohnwagen:slick_abschied:Drinnen ist es eng und warm": "Erster Satz im Wohnwagen bei "
     "Slick (slickWohnwagen); der Held ist schon drinnen.",
     "port-delacroix-turnhalle:odile_hand:- Du legst die Hand auf den Geigenkasten": "Im Gespräch.",
+    "port-delacroix-turnhalle:simultan_runde:Du gehst zu Lou": SIMULTAN,
+    "port-delacroix-turnhalle:simultan_runde:Dann zum Jungen": SIMULTAN,
+    "port-delacroix-turnhalle:simultan_runde:Ein Zug an jedem Brett": SIMULTAN,
     "riverton-pavillon:slick_alltag:Slick spielt unten auf der Treppe": "Hinweis, wo Slick ist.",
     "maple-falls-aussen:juno_trifft:An der Bushaltestelle steht ein Mädchen": "„geht auf“: ihr Gesicht.",
     "ironwood-kantine:big_joe:Es riecht nach Kaffee, Eisen und nassen Jacken": "Stimmung im Raum, in "

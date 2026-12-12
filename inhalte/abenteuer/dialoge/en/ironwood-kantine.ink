@@ -37,7 +37,9 @@ VAR feierGesehen = false
 VAR hankGetroffen = false
 VAR priyaGetroffen = false
 VAR reiheHankBestanden = false
+VAR reiheHankFehlerfrei = false
 VAR reihePriyaBestanden = false
+VAR reihePriyaFehlerfrei = false
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
@@ -139,6 +141,13 @@ And when you see your mother: Big Joe says hello. #sprecher:bigJoe #stimmung:lae
 And that he's sorry. #sprecher:bigJoe #stimmung:ernst #pause:2
 Sorry for what? #sprecher:juno #stimmung:ueberrascht
 You don't know. #sprecher:erzaehler
+// Plausibility act 2 (11.12.2026): what became of the friendly tournament was only heard by those
+// who spoke to Big Joe twice. Now Juno asks at the first meeting; Big Joe is glad of the change of subject.
+~ turnierErklaert = true
+He doesn't answer. He nudges the steel board straight, a hand's width. #sprecher:erzaehler
+And the friendly tournament? Four boards, the coach wrote. #sprecher:juno #stimmung:nachdenklich
+Your coach called it off this morning. No signature, no bus. #sprecher:bigJoe #stimmung:nachdenklich
+But whoever's already here gets to play. So that's our tournament. #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 === big_joe_reihe_offen ===
@@ -255,7 +264,7 @@ Big Joe laughs so loudly the windows rattle. #sprecher:erzaehler
 // Das Stahlbrett steht seit dem Kauf in seiner Garage (ironwood-aussen.kauf).
 === big_joe_nach_kauf ===
 Big Joe sits on a chair between the boxes, tearing off packing tape. The sound echoes through the empty room. #sprecher:erzaehler
-{~The garage is cramped, pal, but it's ours. I'm only here to fetch what belongs to us.|Thirty years, pal. And the boxes got packed in two hours.|Laurie said she'll help paint. The garage is getting green, like the railing at Ruth's.} #sprecher:bigJoe #stimmung:nachdenklich
+{~The garage is cramped, pal, but it's ours. I'm only here to fetch what belongs to us.|Thirty years, pal. And the boxes got packed in two hours.|Laurie said she'll help paint. The garage is getting green, like the flower boxes at Ruth's.} #sprecher:bigJoe #stimmung:nachdenklich
 + {mamaSpielt and not feierGesehen} [“Is there still going to be a party?”]
     // Wer die Feier abgelehnt hat, kann sie nachholen (Nebenquest ironwood.feier), jetzt in der Garage.
     In the garage, pal. We've still got ham. #sprecher:bigJoe #stimmung:lacht
@@ -602,14 +611,14 @@ A chessboard of steel. The squares ground bright and tempered dark, the welds al
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Hank, sonst wie bisher.
 === hank_reihe_danach ===
 {not reiheHankBestanden: -> hank}
-All pinned. Nobody ran off. #sprecher:hank #stimmung:laechelt
+{reiheHankFehlerfrei:All pinned. Nobody ran off.|Pinned is pinned. Nobody's running off now.} #sprecher:hank #stimmung:laechelt
 Now Priya. She'll calculate skewers at you till your head buzzes. #sprecher:hank #stimmung:neutral
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Priya, sonst wie bisher.
 === priya_reihe_danach ===
 {not reihePriyaBestanden: -> priya}
-The statics hold! Every skewer landed. #sprecher:priya #stimmung:froh
+{reihePriyaFehlerfrei:The statics hold! Every skewer landed.|The statics hold! The skewers landed.} #sprecher:priya #stimmung:froh
 Now there's only Big Joe left. He plays for the pin himself. #sprecher:priya #stimmung:laechelt
 -> END
 

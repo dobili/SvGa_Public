@@ -91,7 +91,9 @@ def test_ebenen_und_kachelsatz(ort: dict, eintrag: dict):
         assert schicht is not None and schicht["type"] == "tilelayer", name
         assert len(schicht["data"]) == flaeche, name
     assert (k.ebene(karte, k.OBJEKTEBENE) or {}).get("type") == "objectgroup"
-    assert [e["name"] for e in karte["layers"]] == [*k.KACHELEBENEN, k.OBJEKTEBENE]
+    # Danach höchstens die Ebene „verkehr“ (Routen, kartenverkehr.py), wenn die Szene welche hat.
+    namen = [e["name"] for e in karte["layers"]]
+    assert namen in ([*k.KACHELEBENEN, k.OBJEKTEBENE], [*k.KACHELEBENEN, k.OBJEKTEBENE, "verkehr"])
     for satz in karte["tilesets"]:
         assert "source" not in satz and satz["image"] == BILD
 

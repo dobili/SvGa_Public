@@ -12,7 +12,7 @@
  * Rolle im Gesamtbild: reine Logik auf RGBA-Bilddaten; jahreszeitfarben.ts ruft `kahl` für jedes
  * Möbel der Sorte „laubbaum“ auf einer Karte mit `jahreszeit: winter_mild`.
  */
-import { hls } from "./winter";
+import { hls, inTextur } from "./winter";
 
 const VOLL = 255;
 const KANAELE = 4;
@@ -98,7 +98,7 @@ interface Krone {
 }
 
 /** Kronenmaske, Holzpixel und oberste und unterste Kronenzeile; null ohne Laub. */
-function krone(d: Uint8ClampedArray, breite: number, hoehe: number): Krone | null {
+function krone(d: Uint8ClampedArray, breite: number, hoehe: number, fein = 1): Krone | null {
   const herbst = istHerbstbaum(d);
   const laub = (f: Farbe) => istGruen(f) || (herbst && istWarm(f));
   const anzahl = breite * hoehe;
@@ -107,7 +107,8 @@ function krone(d: Uint8ClampedArray, breite: number, hoehe: number): Krone | nul
   for (let i = 0; i < anzahl; i++) {
     if (deckend(d, i) && istBraun(farbeBei(d, i)) && zeile(i) > hoehe * HOLZ_AB) holz.push(i);
   }
-  const fuss = (holz.length > 0 ? Math.max(...holz.map(zeile)) : hoehe) - FUSS_ABSTAND;
+  const fuss =
+    (holz.length > 0 ? Math.max(...holz.map(zeile)) : hoehe) - inTextur(FUSS_ABSTAND, fein);
   const zeilen: number[] = [];
   for (let i = 0; i < anzahl; i++) {
     if (deckend(d, i) && zeile(i) < fuss && laub(farbeBei(d, i))) zeilen.push(zeile(i));
@@ -133,8 +134,9 @@ export function kronenmaske(
   d: Uint8ClampedArray,
   breite: number,
   hoehe: number,
+  fein = 1,
 ): readonly boolean[] | null {
-  return krone(d, breite, hoehe)?.maske ?? null;
+  return krone(d, breite, hoehe, fein)?.maske ?? null;
 }
 
 /** Mitte des sichtbaren Stamms und seine Astfarbe (ein dunkles Holzpixel). */
@@ -156,18 +158,26 @@ function setzePixel(d: Uint8ClampedArray, i: number, [r, g, b]: Farbe, a: number
   [d[k], d[k + 1], d[k + 2], d[k + 3]] = [r, g, b, a];
 }
 
-/** Stamm und Äste in die (leere) Krone zeichnen, nur innerhalb des alten Umrisses. */
+/**
+ * Stamm und Äste in die (leere) Krone zeichnen, nur innerhalb des alten Umrisses. Bei `fein` (feines
+ * Bild) ist jeder Strich so breit wie ein Spielpixel (1,5 → 2 Texturpixel), sonst wirkten die Äste
+ * auf feinen Bäumen dünner als auf normalen.
+ */
 function aeste(
   d: Uint8ClampedArray,
   breite: number,
   hoehe: number,
   k: Krone,
-  sx: number,
-  farbe: Farbe,
+  [sx, farbe]: [number, Farbe],
+  fein: number,
 ): void {
+  const strich = inTextur(1, fein);
   const setze = (x: number, y: number) => {
-    if (x >= 0 && x < breite && y >= 0 && y < hoehe && k.maske[y * breite + x]) {
-      setzePixel(d, y * breite + x, farbe, VOLL);
+    for (let dx = 0; dx < strich; dx++) {
+      const px = x + dx;
+      if (px >= 0 && px < breite && y >= 0 && y < hoehe && k.maske[y * breite + px]) {
+        setzePixel(d, y * breite + px, farbe, VOLL);
+      }
     }
   };
   const ast = (x: number, y: number, dx: number, laenge: number, stufe: number): void => {
@@ -184,14 +194,14 @@ function aeste(
               ? ZWEIG_DREHUNG
               : -ZWEIG_DREHUNG
             : dx * ZWEIG_SPREIZUNG + (dx >= 0 ? ZWEIG_ZUSATZ : -ZWEIG_ZUSATZ);
-        ast(Math.round(fx), y - t, neu, Math.max(2, Math.floor(laenge / 2)), stufe + 1);
+        ast(Math.round(fx), y - t, neu, Math.max(strich * 2, Math.floor(laenge / 2)), stufe + 1);
       }
     }
   };
   const hoch = k.unten - k.oben;
   for (let y = k.oben + Math.floor(hoch / 4); y <= k.unten; y++) {
     setze(sx, y);
-    if (hoch > DICK_AB && y > k.oben + Math.floor(hoch / 2)) setze(sx + 1, y);
+    if (hoch > DICK_AB * fein && y > k.oben + Math.floor(hoch / 2)) setze(sx + strich, y);
   }
   ASTRICHTUNGEN.forEach((dx, n) => {
     const y0 = k.unten - Math.floor(hoch * (AST_ABSTAND[0] + AST_ABSTAND[1] * n));
@@ -203,26 +213,35 @@ function aeste(
  * Ein Laubbaum ohne Laub, an Ort und Stelle (Ablauf in kahlbaum.py). Ohne Laub (Stumpf, Pfahl)
  * bleibt das Bild. Beispiel: runde grüne Krone über braunem Stamm → Stamm mit Astwerk.
  * `hell`: Der Baum steht auf hellem Belag (Katalogfeld `boden_hell`), der Schleier ist halb so
- * stark; dunkle Zweigpunkte lasen sich dort als grauer Staubfleck.
+ * stark; dunkle Zweigpunkte lasen sich dort als grauer Staubfleck. `fein` (feines Bild,
+ * oberwelt/feinbild.ts): Abstände, Strichbreite und das Muster des Schleiers zählen in Spielpixeln.
  */
-export function kahl(daten: Uint8ClampedArray, breite: number, hoehe: number, hell = false): void {
+export function kahl(
+  daten: Uint8ClampedArray,
+  breite: number,
+  hoehe: number,
+  hell = false,
+  fein = 1,
+): void {
   const alt = Uint8ClampedArray.from(daten);
-  const k = krone(alt, breite, hoehe);
+  const k = krone(alt, breite, hoehe, fein);
   if (!k) return;
   const [sx, farbe] = stamm(alt, breite, k);
   const alpha = hell ? SCHLEIER_ALPHA_HELL : SCHLEIER_ALPHA;
   k.maske.forEach((drin, i) => {
     if (!drin) return;
-    const [x, y] = [i % breite, Math.floor(i / breite)];
+    // Muster auf dem Raster der Spielpixel: ein Punkt ist so groß wie auf einem normalen Bild.
+    const [x, y] = [Math.floor((i % breite) / fein), Math.floor(Math.floor(i / breite) / fein)];
     const schleier = (x * 7 + y * 11 + ((x * y) % 5)) % SCHLEIER_TEILER === 0;
     setzePixel(daten, i, schleier ? farbe : [0, 0, 0], schleier ? alpha : 0);
   });
-  for (let y = k.unten + 1; y < Math.min(hoehe, k.unten + 1 + RANDSCHATTEN_ZEILEN); y++) {
+  const schattenzeilen = inTextur(RANDSCHATTEN_ZEILEN, fein);
+  for (let y = k.unten + 1; y < Math.min(hoehe, k.unten + 1 + schattenzeilen); y++) {
     for (let x = 0; x < breite; x++) {
       const i = y * breite + x;
       const [r, g, b] = farbeBei(alt, i);
       if (deckend(alt, i) && hls(r, g, b)[1] < RANDSCHATTEN) setzePixel(daten, i, farbe, VOLL);
     }
   }
-  aeste(daten, breite, hoehe, k, sx, farbe);
+  aeste(daten, breite, hoehe, k, [sx, farbe], fein);
 }

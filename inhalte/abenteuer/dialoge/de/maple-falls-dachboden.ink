@@ -137,7 +137,9 @@ Ambrose Whitlock, zu Diensten. Schachmeister aus New Orleans. #sprecher:ambrose 
 Verzeih den Ton, ich habe lange mit niemandem gesprochen. #sprecher:ambrose #stimmung:stolz
 Whitlock. Wie auf der Kiste. #sprecher:erzaehler
 * [„Ich bin {held}.“]
-- Das habe ich mir gedacht. Der Name steht dort unten auf jedem zweiten Karton. #sprecher:ambrose #stimmung:laechelt
+// Plausibilität Akt 1 (11.12.2026): Ambrose sah die Kartons unten nicht; er hat den Namen gehört.
+- Das habe ich mir gedacht. Deine Mutter ruft ihn schon den ganzen Tag die Treppe hinauf. #sprecher:ambrose #stimmung:laechelt
+Hier oben hört man alles. Sogar im Halbschlaf. #sprecher:ambrose #stimmung:laechelt
 Du hältst den König wie einen Suppenlöffel. #sprecher:ambrose #stimmung:laechelt
 // Neues Spiel+ (Erweiterung L, 6.12.2026): Ambrose bemerkt den neuen Durchlauf einmal mit einem
 // Satz; `durchlauf` setzt regeln/durchlauf.ts beim Anlegen des Durchlaufs.
@@ -367,7 +369,7 @@ Er sagt es leichthin. Aber er sieht dich nicht an dabei. #sprecher:erzaehler
 Nimm das Brett mit, Kind. Wo es ist, bin ich. #sprecher:ambrose #stimmung:nachdenklich
 Weiter komme ich nicht. #sprecher:ambrose #stimmung:nachdenklich #pause
 Ich habe es versucht. #sprecher:ambrose #stimmung:still
-Von unten ruft Mama: „{held}? Die Pizza ist warm! Bring dein Brett mit.“ #sprecher:erzaehler
+Von unten aus dem Wohnzimmer ruft Mama: „{held}? Die Pizza ist warm! Und bring mit, was dich da oben so lange festhält.“ #sprecher:erzaehler
 -> END
 
 === ambrose_rat ===
@@ -420,7 +422,9 @@ Was ist das für ein Licht dort drüben? Es brennt ohne Flamme. #sprecher:ambros
 - Aha. #sprecher:ambrose #stimmung:nachdenklich #pause
 Er hat keine Ahnung, was ein Kühlschrank ist. Und er ist zu stolz, um zu fragen. #sprecher:erzaehler
 * [Leise lachen]
-    Lach nur. Ich bin seit hundertsechzig Jahren tot. #sprecher:ambrose #stimmung:lacht
+    // Plausibilität Akt 1 (11.12.2026): Nachmittags fragte er noch, wie lange er gelegen habe.
+    Lach nur. In deinen Kartons steckt Zeitungspapier, mit Datum. Ich habe nachgerechnet. #sprecher:ambrose #stimmung:lacht
+    Ich bin seit hundertsechzig Jahren tot. #sprecher:ambrose #stimmung:lacht
     Mir darf einiges entgangen sein. #sprecher:ambrose #stimmung:lacht
 * [„Ein Kasten, der das Essen kalt hält.“]
     Ein Eiskeller in der Küche. Herrje – ihr seid verwöhnt. #sprecher:ambrose #stimmung:lacht

@@ -82,6 +82,8 @@ The handwriting grows up. The last page written on: “Final. May 12, 2001.” B
 And below that, nothing. After it only empty pages. #sprecher:erzaehler #musik:aus
 More than half the notebook. #sprecher:erzaehler #pause:2
 She left it here with me. I think she wanted someone to keep writing. #sprecher:omaRuth #stimmung:nachdenklich
+// Plausibility act 2 (11.12.2026): the notebook was never handed over, yet the journal carries it afterwards.
+She puts it in your hands. Take it with you. Maybe you'll keep writing. Or she will. #sprecher:omaRuth #stimmung:laechelt
 Outside, the sky over the steelworks flares orange. The roar arrives a breath later. #sprecher:erzaehler #licht:ironwood #klang:hochofen
 {abschiedGesehen: -> heimfahrt}
 Three sentences after every game. Your mother was a tidy player, {held}. #sprecher:ambrose #stimmung:still

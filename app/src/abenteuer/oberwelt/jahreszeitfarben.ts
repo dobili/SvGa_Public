@@ -127,8 +127,8 @@ export function herbstbusch(r: number, g: number, b: number): readonly [number, 
  * Laubbaum im Herbst: die Krone wird bunt, der Schatten am Boden gilbt nur wie das Gras; ohne
  * erkennbare Krone wird alles Grün bunt. Wie herbstbaum in herbst.py.
  */
-function herbstbaum(d: Uint8ClampedArray, breite: number, hoehe: number): void {
-  const maske = kronenmaske(d, breite, hoehe);
+function herbstbaum(d: Uint8ClampedArray, breite: number, hoehe: number, fein: number): void {
+  const maske = kronenmaske(d, breite, hoehe, fein);
   for (let i = 0; i < d.length; i += KANAELE) {
     if ((d[i + 3] ?? 0) === 0) continue;
     const [r, g, b] = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
@@ -162,7 +162,8 @@ function jedesPixel(
 /**
  * Ein Möbelbild (RGBA, an Ort und Stelle) für die Jahreszeit nach seiner Sorte; wie `faerbe` in
  * winter.py. Beispiel: Laubbaum im Winter ohne Schnee → kahl, sein Schatten am Boden fahl; `hell`
- * (Katalogfeld `boden_hell`) gibt ihm den halben Schleier.
+ * (Katalogfeld `boden_hell`) gibt ihm den halben Schleier. `fein`: Bild in feiner Auflösung
+ * (Katalogfeld `quelle_fein`); Kappen, Umrisse und Äste wirken im Spiel gleich dick wie bei 1.
  */
 export function faerbeDaten(
   sorte_: Sorte,
@@ -170,28 +171,25 @@ export function faerbeDaten(
   d: Uint8ClampedArray,
   breite: number,
   hoehe: number,
-  dach?: Dachangabe,
-  hell = false,
+  zusatz: { readonly dach?: Dachangabe; readonly hell?: boolean; readonly fein?: number } = {},
 ): void {
+  const { dach, hell = false, fein = 1 } = zusatz;
   if (zeit === "winter") {
-    if (sorte_ === "haus") dachschnee(d, breite, hoehe, dach);
-    else
-      faerbeMoebelDaten(
-        d,
-        breite,
-        hoehe,
-        sorte_ === "busch" && Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite),
-      );
+    if (sorte_ === "haus") dachschnee(d, breite, hoehe, dach, fein);
+    else {
+      const lang = Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite);
+      faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein);
+    }
     return;
   }
   if (zeit === "herbst") {
-    if (sorte_ === "laubbaum") herbstbaum(d, breite, hoehe);
+    if (sorte_ === "laubbaum") herbstbaum(d, breite, hoehe, fein);
     else if (sorte_ === "busch") jedesPixel(d, herbstbusch);
     else if (sorte_ === "pflanze") jedesPixel(d, herbstgras);
     return;
   }
   if (sorte_ === "laubbaum") {
-    kahl(d, breite, hoehe, hell);
+    kahl(d, breite, hoehe, hell, fein);
     jedesPixel(d, fahlfarbe);
   } else if (sorte_ === "pflanze") {
     jedesPixel(d, fahlfarbe);
@@ -216,6 +214,8 @@ export interface Texturteil {
   readonly dach?: Dachangabe;
   /** Katalogfeld `boden_hell`: kahler Baum auf hellem Belag, halber Schleier (kahlbaum.ts). */
   readonly hell?: boolean;
+  /** Feine Auflösung des Bildes (Katalogfeld `fein`, feinbild.ts); fehlt bei 1. */
+  readonly fein?: number;
 }
 
 /** Die Teilchen der Karte: Schnee im Winter mit Schnee, sonst die eigenen (T8) oder keine. */
@@ -256,7 +256,7 @@ export function faerbeJahreszeitlich(
     for (const teil of liste) {
       const [x, y, breite, hoehe] = teil.rahmen ?? [0, 0, leinwand.width, leinwand.height];
       const bild = malen.getImageData(x, y, breite, hoehe);
-      if (zeit) faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe, teil.dach, teil.hell);
+      if (zeit) faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe, teil);
       toeneWasserDaten(bild.data, wasserton, zeit === "winter");
       malen.putImageData(bild, x, y);
     }

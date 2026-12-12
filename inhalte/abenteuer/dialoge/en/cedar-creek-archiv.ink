@@ -133,6 +133,8 @@ Her steps on the wooden stairs. Then nothing. #sprecher:erzaehler #pause:2 #gehe
 // ---------------------------------------------------------------- 1858
 
 === karton_1858 ===
+// Plausibilität Akt 1 (11.12.2026): woher eine Zeitung aus New Orleans in einen Keller in Cedar Creek kommt.
+Below the years on the lid, smaller: “Estate of a collector. Chess papers from the South.” #sprecher:erzaehler
 In the box lies a newspaper. Four pages, thin, the print so small it swims before your eyes. #sprecher:erzaehler
 “Crescent City Herald”. A date in October 1858. At the very bottom of the box lies a booklet. #sprecher:erzaehler
 -> erzaehlung_1858

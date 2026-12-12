@@ -64,7 +64,7 @@ VAR tageszeit = "tag"
 === ankunft_zu_fuss ===
 {ankunftPortDelacroixGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Flutstrich an den Fassaden (S3); pd9StrichQ16 ist die Fahrbahnmarkierung, deshalb Schwenk aufs rosa Haus.
-    Der Deichweg endet am Kai von Port Delacroix. An allen Häusern läuft der braune Strich entlang. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+    Der Deichweg endet am Kai von Port Delacroix. An allen Häusern läuft der blasse braune Rand entlang. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
@@ -76,7 +76,8 @@ Ich kenne diese Luft. #sprecher:ambrose #stimmung:fern
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 28): keine Palme im Ausschnitt, Planen nur auf der Ruine.
 Schmale Häuser mit Balkonen aus geschmiedetem Eisen, Fensterläden in Grün und Blau. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 29): Der Flutstrich ist jetzt an allen Häusern gezeichnet (S3, …Flut-Bilder). Der Schwenk bleibt am Haus (pd9StrichQ16 ist die Fahrbahnmarkierung).
-An den Hauswänden läuft in Hüfthöhe ein brauner Strich entlang, von Haus zu Haus, schnurgerade. #sprecher:erzaehler
+// Befund des Autors 10.12.2026 (S3 577da793f): Die Flutlinie ist blass und leicht unregelmäßig gezeichnet, der Text folgt dem Bild.
+An den Hauswänden läuft in Hüfthöhe ein blasser brauner Rand entlang, von Haus zu Haus, mal etwas höher, mal etwas tiefer. #sprecher:erzaehler
 * [„Was ist das?“]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Mama spricht, die Kamera kommt zu ihr zurück.
 - Da stand das Wasser. #sprecher:mutter #stimmung:nachdenklich #pause #schwenk:held
@@ -119,7 +120,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-Am Morgen steht am Bahnhof der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
+Am Morgen steht am Bahnhof der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzugFahrt>ankunft
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
@@ -127,6 +128,7 @@ Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 // Szenenbild (29.11.2026): Die Fahrt im Wüstenzug, bis der Übergang zum Canyonpfad wechselt.
 // Lektorat 1.12.2026: Wer Célestes Partie (Ambrose spricht wieder) noch nicht hatte, fährt mit
 // geschlossenem Deckel; sonst sprach Ambrose im Zug, bevor er bei Henri sein Schweigen bricht.
+Du steigst ein. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
 {celesteNachPartieGesehen:
     Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist offen. #sprecher:erzaehler #szenenbild:wuestenzug
     Ambrose und du redet wenig. Es ist das Schweigen von zwei, die sich gestritten haben und wieder anfangen wollen. #sprecher:erzaehler
@@ -146,7 +148,9 @@ Gegen Mittag hält der Zug an einem einsamen Bahnsteig am Canyon. Du steigst aus
 - brettHaus1Gesehen: -> haus_schon_besucht
 }
 ~ brettHaus1Gesehen = true
-Ein alter Mann gibt dir ein Brett, dessen eine Hälfte heller ist als die andere. #sprecher:erzaehler
+// Befund 17 des Autors (10.12.2026): Der Mann war nicht zu sehen; er öffnet erst auf das Klopfen.
+Du klopfst. Drinnen schlurfen Schritte, dann geht die Tür einen Spalt auf. #sprecher:erzaehler #klang:knarren
+Ein alter Mann schaut heraus, nickt und reicht dir ein Brett durch den Spalt. Die eine Hälfte ist heller als die andere. #sprecher:erzaehler
 „Die dunkle Seite stand im Wasser. Spielt sich noch.“ #sprecher:erzaehler
 -> brett_gezaehlt
 
@@ -203,6 +207,10 @@ Vier Bretter auf dem Karren. Du schiebst ihn zur Turnhalle. #sprecher:erzaehler
 ~ reise("portDelacroix.turnhalle", "turnhalleAusgang")
 -> END
 
+=== bretter_nacht ===
+Für heute ist es zu spät. Die Nacht schläfst du im Notzelt neben Mama. #sprecher:erzaehler #licht:nacht #uhr:nacht
+->->
+
 === bretter_turnhalle ===
 ~ bretterTurnhalleGesehen = true
 In der Turnhalle sortiert Miss Odile, was du gebracht hast. Was nicht zusammenpasst, legt sie auch zusammen. #sprecher:erzaehler #musik:odile #schwenk:odile
@@ -212,6 +220,8 @@ Dann sieht er weg. #sprecher:erzaehler
 * [Zum Zelt gehen]
 - Remy packt die Trompete ein. Lou und er gehen hinaus, zum Hafen. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+// Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
+{tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
 Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
 Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
 Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus

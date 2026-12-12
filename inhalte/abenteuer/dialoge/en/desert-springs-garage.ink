@@ -75,6 +75,7 @@ VAR revancheDesertSprings = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR reiheDotFehlerfrei = false
 
 // ---------------------------------------------------------------- Vor der Versöhnung
 
@@ -130,7 +131,8 @@ I'm going to sacrifice the bishop. #sprecher:mira #stimmung:ernst
 ->->
 
 === mira_wartet_brief ===
-First the letter, then we play. Till then I'll be in the canyon. #sprecher:mira #stimmung:neutral
+// Plausibilität Nebenquests (11.12.2026): Mira kann vom Brief nichts wissen und steht in der Garage; der Grund ist Dots Bitte.
+First Okoro, then we play. #sprecher:mira #stimmung:neutral
 Dot says you should go see Mr. Okoro first. #sprecher:mira #stimmung:neutral
 -> END
 
@@ -469,7 +471,8 @@ My puzzles attack the king. Slowly, honey, like a letter. #sprecher:dot #stimmun
 ~ dotOkoroErzaehlt = true
 You like old things, don't you? Your board looks like it has stories. #sprecher:dot #stimmung:laechelt
 Mr. Okoro at the antiquarian bookshop has an old bridge builder's stuff in his basement. #sprecher:dot #stimmung:nachdenklich
-Boxes full of letters. Ask him. #sprecher:dot #stimmung:laechelt
+// Plausibilität Nebenquests (11.12.2026): Dot weiß nur, was Okoro erzählt hat; die Briefe sind erst bei ihm eine Überraschung.
+Crates from the railroad, he says, never opened. Ask him. #sprecher:dot #stimmung:laechelt
 {not abschiedGesehen:
     A bridge builder. Here, in the desert. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
@@ -518,7 +521,8 @@ Now the game is finished. #sprecher:dot #stimmung:nachdenklich
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dot, dann weiter wie bisher.
 === dot_reihe_danach ===
 {not reiheDotBestanden: -> dot}
-Every move landed. Like a letter that arrives, honey. #sprecher:dot #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+{reiheDotFehlerfrei:Every move landed. Like a letter that arrives, honey.|Most of your moves landed. Like letters that arrive, honey.} #sprecher:dot #stimmung:laechelt
 Mira's waiting for her club match. But first something else. #sprecher:dot #stimmung:nachdenklich
 -> dot
 

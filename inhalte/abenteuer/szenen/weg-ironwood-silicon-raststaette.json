@@ -28,10 +28,10 @@
   ],
   "raster": [
     "################################################################################################################################################################",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "#....................................................................................................ssss......................................................#",
     "#....................................................................................................ssss...............zzzzzzz................................#",
     "#....................................................................................................ssss...............zzzzzzz................................#",
@@ -44,9 +44,9 @@
     "#.ddddddddddddddddddd.......qqqqqq............dddd...................................................sssszzzzzzzzzzzzzzzzzzzzzzpppppp..........ppppppp.........#",
     "#.ddddddddddddddddddd...aaaaaaaaaaaaaa.......dddddd.................aaaaaaaaaaaaaaaaaa...............sssszzzzzzzzzzzzzzzzzzzzzppppppppppppppppppppppppp........#",
     "#...ddddddddddddddd..aaaaaaaaaaaaaaaaaaa....dd~~~~dd..............aaaaaaaaaaaaaaaaaaaaa..............sssszzzzzzzzzzzzzzzzzzzzzppppppppppppppppppppppppp........#",
-    "#........ddddd......aaaaa............aaaa...dd~~~~dd.............aaaa..........aa....aaa.............sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz#",
-    "aaaaaaaaaaaaaaaaaaaaaa.................aaaa.dd~~~~dd...........aaaa............aa.....aaaa...........sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz#",
-    "aaaaaaaaaaaaaaaaaaaaa...................aaaaaahhhhaaaaaaaaaaaaaaaa.............aa......aaaa..........sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz#",
+    "#........ddddd......aaaaa............aaaa...dd~~~~dd.............aaaa..........aa....aaa.............sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "aaaaaaaaaaaaaaaaaaaaaa.................aaaa.dd~~~~dd...........aaaa............aa.....aaaa...........sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "aaaaaaaaaaaaaaaaaaaaa...................aaaaaahhhhaaaaaaaaaaaaaaaa.............aa......aaaa..........sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
     "#.........................................aaaahhhhaaaaaaaaaaaaaa...............aa........aaaaaaaaaaaaaaaaaaaaazzzzzzzzzzzzzzzzzzz...zzzzzzzzzzzzzzzppppppppppp.#",
     "#........................ddddddddd..........dd~~~~dd.........dddddddd..........aa.........aaaaaaaaaaaaaaaaaaaazzzzzzzzzzzzzzzzzzz...zzzzzzzzzzzzzzzppppppppppp.#",
     "#d........dddddddddddddddddddddddddddd.....ddd~~~~dd.....ddddddddddddddddddaaaaaaddd........dddddddd....aaaaaazzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
@@ -352,42 +352,6 @@
       "moebel": "wsgLinieQ16",
       "feld": [144, 4],
       "versatz": [0, 12]
-    },
-    {
-      "moebel": "wsrAutoLinks1",
-      "feld": [22, 0],
-      "versatz": [0, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoLinks14",
-      "feld": [76, 0],
-      "versatz": [0, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoLinks21",
-      "feld": [131, 0],
-      "versatz": [0, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoRechts10",
-      "feld": [8, 2],
-      "versatz": [0, 4],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoRechts2",
-      "feld": [52, 2],
-      "versatz": [0, 4],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoRechts17",
-      "feld": [100, 2],
-      "versatz": [0, 4],
-      "bauteil_ok": true
     },
     {
       "moebel": "ws5Planke8",
@@ -1511,6 +1475,67 @@
     [104, 16],
     [104, 17],
     [104, 18],
-    [104, 19]
+    [104, 19],
+    [0, 1],
+    [0, 2],
+    [0, 3],
+    [0, 4],
+    [159, 1],
+    [159, 2],
+    [159, 3],
+    [159, 4],
+    [159, 17],
+    [159, 18],
+    [159, 19]
+  ],
+  "verkehr": [
+    {
+      "name": "schnellstrasse",
+      "art": "auto",
+      "route": [
+        [-4, 4],
+        [164, 4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "gegen": 2,
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "schnellstrasseBusse",
+      "art": "bus",
+      "route": [
+        [-4, 4],
+        [164, 4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "gegen": 2,
+      "bilder": ["fernbus", "bus_1", "bus_3"],
+      "takt": [40, 90]
+    },
+    {
+      "name": "fernbus",
+      "art": "fernbus",
+      "route": [
+        [-4, 4],
+        [100, 4],
+        [102, 6],
+        [102, 17],
+        [104, 19],
+        [164, 19]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [137, 19],
+      "bilder": ["fernbus"]
+    }
   ]
 }

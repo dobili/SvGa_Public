@@ -25,10 +25,19 @@ import type { Kartenanzeige } from "./kartenwirkungen";
 export interface Dauerbild {
   /** Markierungen aller aktiven, eingeblendeten Karten mit Dauer. */
   readonly markierungen: readonly Markierung[];
+  /** Dieselben Markierungen je Karte, für die Zeichenerklärung am Brett (Brettzeichen.tsx). */
+  readonly karten: readonly Kartenmarken[];
   /** Das Fazit von Abzählen zur angetippten Figur, sonst null. */
   readonly zeile: string | null;
   /** Merkt sich das Bild beim Ausspielen, damit es nicht noch einmal rechnet. */
   readonly merke: (sorte: Kartensorte, anzeige: Kartenanzeige) => void;
+}
+
+/** Die Markierungen einer Karte; bei Karten mit Auswahl mit dem gewählten Werkzeug. */
+export interface Kartenmarken {
+  readonly sorte: Kartensorte;
+  readonly markierungen: readonly Markierung[];
+  readonly werkzeug?: string;
 }
 
 /** Lage der Partie für die Dauerwirkungen. */
@@ -116,7 +125,7 @@ export function useKartendauer(
     [fen, angetippt],
   );
 
-  if (!bereit) return { markierungen: [], zeile: null, merke };
+  if (!bereit) return { markierungen: [], karten: [], zeile: null, merke };
   const bilder = sichtbar.flatMap((s) => {
     const bild = speicher.get(schluessel(s, fen, angetippt));
     return bild ? [{ sorte: s, bild }] : [];
@@ -124,6 +133,7 @@ export function useKartendauer(
   const zaehlen = bilder.find((b) => b.sorte.dauer?.art === "partie");
   return {
     markierungen: bilder.flatMap((b) => b.bild.markierungen),
+    karten: bilder.map((b) => ({ sorte: b.sorte, markierungen: b.bild.markierungen })),
     zeile: zaehlen?.bild.text || null,
     merke,
   };

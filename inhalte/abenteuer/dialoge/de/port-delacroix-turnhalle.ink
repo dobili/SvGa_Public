@@ -33,6 +33,7 @@
 
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
+EXTERNAL beginneSimultan(kennung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
@@ -54,6 +55,10 @@ VAR bretterGesammelt = 0
 VAR reiheRemyBestanden = false
 VAR reiheLouBestanden = false
 VAR portDelacroixSimultanBestanden = false
+VAR portDelacroixSimultanVersucht = false
+// Plausibilität (11.12.2026): Der Junge spricht vom Simultan erst, wenn Miss Odile es angeboten hat.
+VAR simultanAngeboten = false
+VAR portDelacroixSimultanPunkte = 0
 VAR simultanGedankt = false
 VAR ausgangPortDelacroixClubkampf = ""
 VAR nadelPortDelacroix = 0
@@ -81,6 +86,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR reiheLouFehlerfrei = false
 
 // ---------------------------------------------------------------- Der Vorwurf
 
@@ -179,6 +185,8 @@ Im Zelt haben sie es schon erzählt. Ich weiß, wie sich das anfühlt. Wenn eine
 Fast. #sprecher:mutter #stimmung:laechelt #pause
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): das Zelt steht vor der Turnhalle, die Ruine ist 14 Felder entfernt.
 Aus dem Zelt vor der Turnhalle kommt die Trompete. Sie spielt nur das Langsame. #sprecher:erzaehler #schwenk:pd6Zelt
+// Eindeutigkeit (11.12.2026): Mama kennt Remy aus dem Notzelt und sagt, wo man ihn morgen findet (nächster Schritt: Reihe Remy).
+Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle an seinem Brett. Red morgen mit ihm. #sprecher:mutter #stimmung:nachdenklich #schwenk:held
 -> END
 
 // ---------------------------------------------------------------- Miss Odile
@@ -195,6 +203,7 @@ Aus dem Zelt vor der Turnhalle kommt die Trompete. Sie spielt nur das Langsame. 
 {
 - not tiefpunktGesehen: -> vorwurf
 - portDelacroixSimultanBestanden and not simultanGedankt: -> odile_nach_simultan
+- portDelacroixSimultanVersucht and not portDelacroixSimultanBestanden: -> odile_simultan_nochmal
 - nadelPortDelacroix > clubkampfPortDelacroixNadel: -> odile_nach_partie
 - revanchePortDelacroix: -> odile_nach_revanche
 - ausgangPortDelacroixClubkampf == "niederlage" and not odileHandGegeben: -> odile_nach_partie
@@ -346,7 +355,8 @@ Ich schreibe ihn als gespielt ins Buch. Eine Nadel gibt es dafür nicht, die hol
 - else:
     Aus dem Geigenkasten kommt kein Wort. Aber du hast das Gefühl, dass er zugehört hat. #sprecher:erzaehler
 }
-Der Zug nach Westen fährt auch ohne Nadel. Und das Brett hier bleibt aufgebaut, bis du um sie spielen willst. #sprecher:odile #stimmung:laechelt
+// Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
+Der Zug nach Westen fährt auch ohne Nadel, morgens am Bahnhof. Er hält am Canyon, von dort führt der alte Canyonpfad nach Desert Springs. Und das Brett hier bleibt aufgebaut, bis du um sie spielen willst. #sprecher:odile #stimmung:laechelt
 -> END
 
 // Kapitel 39: Sie steht auf, und die ganze Halle steht mit ihr. Remy nickt einmal.
@@ -362,6 +372,8 @@ Er nickt. Einmal. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
     Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #schwenk:held
 }
+// Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
+Morgen früh fährt am Bahnhof der Wüstenzug nach Westen. Er hält am Canyon, von dort führt der alte Canyonpfad nach Desert Springs. Dort spielt Mira Castillo, in einer Garage am Motel. #sprecher:odile #stimmung:laechelt #schwenk:odile
 * [Zum Schiedsrichtertisch gehen]
 - Du legst die Hand auf den Geigenkasten. Du öffnest ihn nicht. #sprecher:erzaehler #schwenk:held
 Noch nicht. #sprecher:erzaehler
@@ -370,21 +382,63 @@ Noch nicht. #sprecher:erzaehler
 // ---------------------------------------------------------------- Benefiz-Simultan (Besuch 2)
 
 === odile_simultan ===
+~ simultanAngeboten = true
 Die Bretter sind da, jetzt brauchen wir Geld für das Dach. #sprecher:odile #stimmung:nachdenklich
 Spielst du ein Simultan gegen die Kinder der Stadt? Jedes Kind gibt einen Dollar in die Kasse. #sprecher:odile #stimmung:laechelt
 + [„Ich spiele.“]
-    Drei Tische, drei Kinder. Am dritten setzt sich Remy hin, die Arme verschränkt. #sprecher:erzaehler
-    ~ beginneAufgaben("portDelacroix.simultan")
-    -> END
+    -> simultan_aufbau
 + [„Nicht jetzt.“]
     Die Kinder warten. Sie üben solange Springerzüge. #sprecher:odile #stimmung:laechelt
     -> END
+
+// Befund 15 des Autors (10.12.2026, Foto 16): Erzählt wurde ein Simultan gegen drei Kinder, gespielt
+// wurden Rätsel. Jetzt sitzen die Kinder an ihren Tischen, der Held geht von Brett zu Brett, und an
+// jedem Brett steht eine Stellung, die er halten muss (partieformen.json, portDelacroix.simultan:
+// drei Stellungsduelle, mindestens 2 Punkte). Nach dem letzten Brett öffnet die App Miss Odile wieder.
+=== simultan_aufbau ===
+Drei Tische, drei Kinder. Lou setzt sich an den Tisch links und stellt die Figuren auf, als hätte sie es eilig. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
+Am zweiten Tisch steht ein Junge aus dem Notzelt. Er will nicht sitzen, im Stehen sieht er besser über das Brett. #sprecher:erzaehler #schwenk:notzeltjunge
+Am dritten setzt sich Remy hin, die Arme verschränkt. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
+Miss Odile hat auf jedem Brett eine Stellung aufgebaut, in der du etwas besser stehst. Du musst es nur halten. #sprecher:odile #stimmung:laechelt #schwenk:held
+-> simultan_runde
+
+=== simultan_runde ===
+Du gehst zu Lou. Sie zieht schnell, die Bauern zuerst, wie immer. #sprecher:erzaehler #gehe:held>lou
+Dann zum Jungen. Er wartet, bis du kommst, und setzt seinen Springer erst, wenn du hinsiehst. #sprecher:erzaehler #gehe:held>notzeltjunge
+Dann zu Remy. Er sieht dich nicht an, er sieht nur das Brett. #sprecher:erzaehler #gehe:held>remy
+Ein Zug an jedem Brett, dann der nächste Tisch. So geht ein Simultan: Du gehst, sie warten. #sprecher:erzaehler
++ [Das Simultan spielen]
+    ~ beginneSimultan("portDelacroix.simultan")
+    -> END
++ [„Gleich.“]
+    Die Kinder bleiben sitzen. Lou baut die Figuren schon zum zweiten Mal auf. #sprecher:erzaehler #schwenk:3,10
+    -> END
+
+// Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
+=== odile_simultan_nochmal ===
+{portDelacroixSimultanPunkte >= 1: Knapp. In der Dose klingeln ein paar Dollar, aber für das Dach reicht es noch nicht.|Die Kinder haben gewonnen und freuen sich. Die Dose ist fast leer.} #sprecher:odile #stimmung:nachdenklich
+Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
++ [Noch eine Runde]
+    -> simultan_runde
++ [„Später.“]
+    Die Bretter bleiben stehen. #sprecher:odile #stimmung:laechelt
+    -> END
+
+// Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
+=== notzeltjunge ===
+{not simultanAngeboten:
+    „Ich hab den ganzen Morgen Springerzüge geübt“, sagt der Junge. „Falls mal einer gegen mich spielt.“ #sprecher:erzaehler
+    -> END
+}
+„Ich spiel am zweiten Brett“, sagt der Junge. „Ich hab den ganzen Morgen Springerzüge geübt.“ #sprecher:erzaehler
+{portDelacroixSimultanVersucht: „Diesmal pass ich besser auf.“|„Du fängst links an, dann komm ich dran. Ich warte hier.“} #sprecher:erzaehler
+-> END
 
 === odile_nach_simultan ===
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-Jedes Kind legt einen Dollar in die Blechdose. Am dritten Brett verliert Remy knapp, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #gehe:held>remy
+Nach dem letzten Zug legt jedes Kind einen Dollar in die Blechdose. Remy hat am dritten Brett knapp verloren, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren.} #sprecher:remy #stimmung:still
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
@@ -458,7 +512,8 @@ Erst zu Miss Odile. Sie hat dein Brett. #sprecher:remy #stimmung:bitter
 // Planfinder.
 === lou_karte ===
 ~ lernkartePlanfinder = true
-Du hast in jeder Stellung einen gefunden. Einen Plan, meine ich. #sprecher:lou #stimmung:laechelt
+// Rückmeldung nach der Runde (Durchlauf S1, 11.12.2026): Bestanden gilt schon ab 75 %; volles Lob nur mit …Fehlerfrei (App, regeln/dialogvariablen.ts).
+{reiheLouFehlerfrei:Du hast in jeder Stellung einen gefunden. Einen Plan, meine ich.|Du hast in meinen Stellungen welche gefunden. Pläne, meine ich.} #sprecher:lou #stimmung:laechelt
 {hatKartePlanfinder:
     Die Karte hast du schon? Dann leg ich sie zu den Muscheln. #sprecher:lou #stimmung:laechelt
 - else:

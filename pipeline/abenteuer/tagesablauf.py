@@ -22,7 +22,8 @@ Geprüft je Figur und Stunde (die App stellt die Figuren beim Kartenwechsel nach
    (Block „zuhause“, unsichtbar): Sie zählen zum Ort, aber nicht als Schlafende (Entscheidung des
    Hauptchats, 22.11.2026). Wege zwischen den Städten sind ausgenommen (keine Geisterstadt möglich).
 6. Jede Questfigur hat einen Questort im Ablauf, folgt der Geschichte oder steht mit
-   ``festhalten: regel1`` in den Daten (die App hält sie dann für den offenen Schritt fest).
+   ``festhalten: regel1`` in den Daten (die App hält sie dann für den offenen Schritt fest) oder
+   wird mit ``fest_wenn`` festgehalten.
    Damit bleiben pfeilziel.cjs und questverfehlen.py ohne Funde, auch mit Uhr: Regel 1 lässt den
    Questschritt die Aufstellung bestimmen, nicht die Uhr.
 7. Jede Person mit Blöcken heißt in ihrem Ort wie eine ihrer Figuren; sonst stellt die App sie
@@ -315,7 +316,10 @@ def pruefe_quest(daten: dict) -> list[str]:
     befunde = []
     for n, e in sorted(daten.items()):
         orte = set(e.get("questorte", []))
-        if not orte or e.get("folgt_geschichte") or e.get("festhalten") == "regel1":
+        # ``fest_wenn`` hält die Figur wie die App (regeln/tagesablauf.ts, festgehaltene) an ihrem Platz,
+        # solange die Bedingung gilt; danach darf sie den Questort verlassen (Céleste nach der Partie,
+        # Befund 16 des Autors, 10.12.2026).
+        if not orte or e.get("folgt_geschichte") or e.get("festhalten") == "regel1" or e.get("fest_wenn"):
             continue
         if not any(b.get("karte") in orte for b in e["bloecke"]):
             befunde.append(f"{n}: Questorte {sorted(orte)} nicht im Ablauf und nicht festgehalten")

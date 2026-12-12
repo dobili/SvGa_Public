@@ -10081,3 +10081,61 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   und Hutzeilen war möglich, stieß aber an Grenzen (Hüte, Knoten, Bärte, Gesichter breiter als
   Delgados Kopf). Mappe, Werkzeuge und Wahlen liegen im privaten Repository unter
   arbeit/koepfe/. Neue Figuren: Kopfanteil höchstens 0,52 (docs/spiel/24_Figuren_und_Portraets.md).
+- Scheue Tierarten (Befund des Autors 10.12.2026, Pelikane am Kai): `tierarten.json` hat eine
+  Liste `scheu` (derzeit nur „pelikan“). Tiere dieser Arten fliehen auch im Sitzen, Stehen und
+  Grasen wie „ausweichen“ (näher als 3 Felder → 2 Felder weg) und ruhen danach am neuen Platz
+  (oberwelt/scheutiere.ts). Die Regel gilt für die Art überall, unabhängig vom Verhalten der Szene.
+- Fensterhöhe im Abenteuer (Befund des Autors 10.12.2026, Partievorbereitung): Alle Fenster über der
+  Welt rechnen mit `--welt-hoehe` (100dvh ohne die sicheren Ränder oben und unten, abenteuer.css)
+  statt mit 100dvh. Der untere Rand ist als `--sicher-unten` in basis.css benannt, damit der Test
+  die Ränder eines iPhone nachstellen kann (abenteuer-knopffenster.spec.ts).
+- Vorführung: ◀ ▶ und „Weiter“ stehen in einer Knopfreihe, die zusammen unten klebt (Befund des
+  Autors 10.12.2026, Goldmünzen-Partie: der klebende „Weiter“ allein deckte ◀ ▶ halb zu).
+- Pfeil bei unerreichbarem Schrittziel (Befund des Autors 10.12.2026, Erinnerung London): Die
+  Zielsuche versucht erst das Schrittziel, dann den Einstieg der Quest (Startauslöser oder Figur
+  des Startknotens, zielsuche.ts verfolgteZiele). Dauertest zielsuche.alle.test.ts: Jeder Schritt
+  jeder Quest und jeder Umweg ergibt ein Ziel auf einer erreichbaren Karte mit dem Objekt darauf.
+- Ortsvorstellung nur einmal (Wunsch des Autors 10.12.2026): Der Spielstand merkt jede betretene
+  Karte je Fassung (`vorstellungen`, regeln/vorstellungen.ts). Ein Dialog beim Betreten (Ankunft zu
+  Fuß, Eingang) läuft auf einer schon betretenen Karte nicht, wenn ein Probelauf zeigt, dass er nur
+  vorstellt: nur Zeilen mit Anzeige-Tags (Sprecher, Schwenk, Klang …), keine Wahl, keine Wirkung,
+  keine Variable, kein Knoten, auf den eine Quest gerade wartet (dialog/vorstellung.ts). Ursache war,
+  dass die Ankünfte zu Fuß bei jedem Wechsel laufen und ihr Kurzzweig in Ink noch schwenkte.
+  Dauertest vorstellungen.alle.test.ts; Ausnahme mit Grund: Glasbrücke (stellt den Helden).
+- Gemini-Teile mit fein 1,5 (Entscheidung des Autors 10.12.2026, vorher 2): Die App nimmt jede Zahl
+  über 0 als `fein` und zeichnet mit 1/fein; bei Zoom 3 wird ein Bildpunkt genau 2 Bildschirmpixel
+  breit (bei fein 2 waren es 1,5). Zuschnitt, Teilbereiche und Dachzeilen werden auf ganze Bildpunkte
+  gerundet, Teilbereiche an gemeinsamen Kanten gleich (oberwelt/feinbild.ts). Masken, Sortierlinie
+  und Platten bleiben in Spielpixeln; Paketbau übernimmt `fein` aus dem Katalog; Vorschauen und
+  Editor nutzen weiter die grobe `quelle`.
+- Kein waagerechter Überlauf in Dialogen (Befund des Autors 10.12.2026, Ambrose mit Buchknopf): Der
+  Dialogkopf bricht um, Dialogknöpfe sind höchstens so breit wie das Fenster und brechen lange
+  Wörter um, das Dialogfenster rollt nie seitlich (overflow-x: hidden). Oberflächentest
+  abenteuer-ueberlauf.spec.ts (320 bis 390 px) und im Fenstertest die Prüfung „rollt seitlich“.
+
+- Köpfe der Figuren (Befund 44/45, 10.12.2026 abends): Alle bestehenden Figuren bleiben im Original,
+  auch die 75 mit großem Kopf (Kopfanteil 0,55 und mehr). Nachbessern durch Wegschneiden von Haar-
+  und Hutzeilen war möglich, stieß aber an Grenzen (Hüte, Knoten, Bärte, Gesichter breiter als
+  Delgados Kopf). Mappe, Werkzeuge und Wahlen liegen im privaten Repository unter
+  arbeit/koepfe/. Neue Figuren: Kopfanteil höchstens 0,52 (docs/spiel/24_Figuren_und_Portraets.md).
+- Winterfärbung auf feinen Bildern (Auftrag 10.12.2026, Bäume und Natur mit fein 1,5): Längen der
+  Färbung zählen in Spielpixeln (winter.ts inTextur): Mindestkappe, Heckenfuß und Heckenumriss,
+  Dachumriss und Glättung, beim kahlen Baum Fußabstand, Randschatten, Strichbreite von Stamm und
+  Ästen und das Schleiermuster. Möbel tragen `fein` in ihr Texturteil (moebel.ts teileJeTextur).
+  Vergleichstest winterfein.test.ts (normal gegen 1,5 im Spielmaßstab gleich).
+- Steuerhinweise nur einmal (S1, Durchlauf Akt 1 und 2, 11.12.2026: „Leg den Daumen auf den
+  Joystick“ vor dem Haus und noch einmal im Wohnzimmer): Ein Hinweis gilt auch dann als gelesen,
+  wenn ihn ein Fenster oder Kartenwechsel unterbricht, sofern er schon 3 s stand (steuerhinweise.ts
+  GELESEN_MS, useSteuerhinweis.ts). Kürzer Gezeigtes kommt weiter wieder.
+- Runden fehlerfrei (Vorschlag S1, 11.12.2026): Neben `<name>Bestanden` (ab 70 Prozent) setzt die
+  Hülle `<name>Fehlerfrei` (Kurz- und Langform, etwa `reiheSamFehlerfrei`,
+  `mapleFallsReiheSamFehlerfrei`), wenn jede Aufgabe ohne Hilfe richtig war; beim Simultan, wenn
+  jedes Brett gewonnen ist (regeln/dialogvariablen.ts variablenNachRunde). Texte wie „alles
+  richtig“ fragen danach; die Ink-Datei braucht dazu `VAR …Fehlerfrei = false`.
+- Hauptweg ohne Pfeil (Grundsatz des Autors, 11.12.2026): Die Hauptgeschichte muss sich aus Dialogen
+  und angesehenen Gegenständen finden lassen, nicht nur über die Pfeile im Tagebuch; am Ziel löst der
+  ganze sichtbare Gegenstand aus (mindestens 3 Felder) oder eine Figur steht daneben. Nebenquests
+  dürfen rätseln. Regel R43 in docs/spiel/06_Regelwerk.md, Prüfung pipeline/abenteuer/hauptweg.py
+  (Wegweisung, Zielfläche, Aktende; Obergrenze je Akt, die nur sinkt). Akt 1 und 2 auf 0 (S1):
+  Wohnzimmer, Clubraum, Juno nennt den Waldweg nach Riverton am Steg, Auslöser Brett, Karton 1858,
+  Dosentrophäen auf den ganzen Gegenstand erweitert.

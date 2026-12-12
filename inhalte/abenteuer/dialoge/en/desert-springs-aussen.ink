@@ -48,6 +48,7 @@ VAR abschiedGesehen = false
 // er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
 VAR spruchkarteErklaert = false
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -207,7 +208,9 @@ After she hangs up, there's one more message. No greeting, from {rivale}. #sprec
 A minute later: “State championship in the summer. Nova's playing too.” #sprecher:erzaehler
 “My father got me a trainer. It's not a person.” #sprecher:erzaehler
 You don't like that last sentence. #sprecher:erzaehler #pause
-Theo's tablet, the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
+// Befund des Autors (11.12.2026): Danach war nicht klar, wohin es geht; Mamas Nachricht nennt den Bahnhof.
+The last message is from Mom: “I'm coming on the train from Port Delacroix. Pick me up at the station.” #sprecher:erzaehler #schwenk:bahnhof
+Theo's tablet, the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht #schwenk:held
 Give it back to him when you see him. #sprecher:ambrose #stimmung:nachdenklich
 I don't need it anymore. #sprecher:ambrose #stimmung:still
 * [“Are you sure?”]
@@ -240,14 +243,16 @@ On the second morning you're back at the station. The morning train will be here
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held
-It's gotten thicker. #sprecher:erzaehler
+The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
+It's gotten thicker. #sprecher:erzaehler #gehe:mamaZug>held
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
 I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
 * [“Who's that?”]
 - The best in the state. She once beat me in nineteen moves, when I was sixteen. #sprecher:mutter #stimmung:lacht
 She plays endgames as if she had all the time in the world. Cold as a mountain. #sprecher:mutter #stimmung:nachdenklich
+// Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
+But first we go home. The coach leaves from the end of Main Street, where the highway begins. I called the motel from the train about a room. Dot said she'll lend us her car in summer, and we'll drive the highway up to Summit City. Halfway there we should stop at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
 An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
 Black to move. #sprecher:erzaehler #pause:3
 -> END
@@ -257,15 +262,33 @@ Black to move. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-The train's about to leave. Where to? #sprecher:erzaehler
+The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
+// Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
+{endeAkt3Gesehen and not highwayAufbruchGesehen:
+    {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Maple Falls.”} #sprecher:erzaehler
+}
 + [“To Port Delacroix.”]
-    {not highwayAufbruchGesehen: Mom stays at the motel. “Say hello to Miss Odile for me.” #sprecher:erzaehler}
+    // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
+    // oder Maple Falls). Vor dem Frühling wartet sie auf den gemeinsamen Fernbus, danach mit Dot auf die Highwayfahrt.
+    {endeAkt3Gesehen and not highwayAufbruchGesehen:
+        {brueckeFruehlingGesehen:Mama stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mama stays here; the room is paid until the coach leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
+    }
+    You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     The train rolls out of the little station, out into the desert. The mesas stay in the window for a long time. #sprecher:erzaehler #szenenbild:zugWueste
-    In the evening the train pulls into Port Delacroix. #sprecher:erzaehler #uhr:abend
+    // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
+    {
+    - tageszeit == "abend" or tageszeit == "nacht":
+        All night the train rattles through the desert. In the morning it pulls into Port Delacroix. #sprecher:erzaehler #uhr:morgen
+    - else:
+        In the evening the train pulls into Port Delacroix. #sprecher:erzaehler #uhr:abend
+    }
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [“Home, to Maple Falls.”]
-    {not highwayAufbruchGesehen: Mom stays at the motel. “Call me when you get there.” #sprecher:erzaehler}
+    {endeAkt3Gesehen and not highwayAufbruchGesehen:
+        {brueckeFruehlingGesehen:Mama stays with Dot. “Call me when you get there. We’ll wait here for you.”|Mama stays here. “I’ll follow on the coach, the room is paid. Call me when you get there.”} #sprecher:erzaehler
+    }
+    You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
     It isn't until the next morning that it stops in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")
@@ -282,6 +305,7 @@ In March, you and Lily draw a chalk board on the park path. The lanterns come on
 At Easter, Big Joe hides eggs in Grandma Ruth's garden, one in an empty chess box. Grandma Ruth laughs until she has to sit down. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
 On the last day of school, Juno holds up her bus ticket: summer vacation, Desert Springs. You hold your report card next to it. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
 In June the long-distance bus brings you back to Desert Springs. Mom is already there. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
+Dot's still filling up her car. She'll honk when it's time to go. #sprecher:mutter #stimmung:laechelt
 -> END
 
 === highway ===
@@ -295,15 +319,31 @@ In June the long-distance bus brings you back to Desert Springs. Mom is already 
 }
 // Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
 {not brueckeFruehlingGesehen: -> fruehling}
-From the end of Main Street a horn honks twice. It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9
+-> highway_aufbruch ->
+-> END
+
+// Zeitbrücke B6, Ereignis (zeitbruecken.json fruehlingHupe, 11.12.2026): Nach dem Frühling hupt Dots
+// Auto nach etwa einer Minute freiem Spiel, wo {held} gerade ist; danach geht die Fahrt los.
+=== highway_hupe ===
+{highwayAufbruchGesehen: -> END}
+-> highway_aufbruch ->
+~ reise("wegDesertSummit.diner", "zurueckDesert")
+-> END
+
+// Aufbruch im Sommer (über den Highway-Auslöser oder Dots Hupe): Quest versoehnung, Schritt 8.
+=== highway_aufbruch ===
+From the end of Main Street a horn honks twice. It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9 #fahrzeug:highwayFahrt>ankunft
+// Dots Auto (S3, 11.12.2026: dsDotsAuto, kleiner Wagen in verblichenem Türkis) wie im Bild beschrieben.
+Dot's car waits by the highway: a little turquoise hatchback, its paint bleached by the desert sun, the bumper polished bright. #sprecher:erzaehler #schwenk:dsDotsAuto
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
 // den Sommerferien mit dem Bus nach Desert Springs und folgt ab hier (orte.json `begleiter`:
 // highwayAufbruchGesehen).
 Juno came in on the morning bus from Maple Falls. Summer break. She's already sitting in the back of Dot's car, the journal on her knees. #sprecher:erzaehler
 She gave you a page in it, empty, with a glitter frame: For what's still to come. #sprecher:erzaehler
 At the end of the main street the highway begins. Mom jingles the car key. #sprecher:erzaehler
-Dot's lending us her car. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt
+Dot's lending us her car. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt #schwenk:held
 A carriage without horses. In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
+Mama takes the wheel, Juno the back seat, you beside her. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Drive on]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose has been lighter since the canyon. He praises a pawn that simply moves forward one square. #sprecher:erzaehler #szenenbild:wuestenhighway
@@ -314,4 +354,4 @@ Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
 The road shimmers. After an hour a diner appears, a silver car by the roadside. We'll stop for gas there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
--> END
+->->

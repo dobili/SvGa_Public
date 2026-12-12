@@ -302,7 +302,7 @@ Hier, die alte Signalkelle aus dem Stellwerk. Die brauch ich nicht mehr, seit es
 -> END
 
 === zugpartie_danach ===
-Am Signal klemmt ein Zettel in Rosalinds Schrift: „Clyde hat geantwortet. Er sagt, das war nicht mein Zug.“ #sprecher:erzaehler
+Am Signal klemmt ein Zettel in Marians Schrift: „Clyde hat geantwortet. Er sagt, das war nicht mein Zug.“ #sprecher:erzaehler
 Darunter, kleiner: „Er kennt mich zu gut.“ #sprecher:erzaehler
 -> END
 

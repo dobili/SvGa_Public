@@ -18,8 +18,11 @@ import type { Textschluessel } from "../../i18n/sprache";
 /** Art des Zeichens: Pfeil, farbiges Feld oder Feld mit Kennung (Warnsignal, Bauernkürzel). */
 export type Legendenzeichen = "pfeil" | "feld" | "kennung";
 
-/** Die drei Farben der Markierungen am Brett. */
-export type Legendenfarbe = "gold" | "rot" | "grau";
+/**
+ * Die Farben der Markierungen am Brett: Gold, Rot, Grau aus dem Buch; Blau nur für den ruhigen
+ * Plan des Gegners der Karte „Was droht?“ (abenteuer/anbindung/kartenwirkungen.ts).
+ */
+export type Legendenfarbe = "gold" | "rot" | "grau" | "blau";
 
 /** Ein Eintrag der Reihe: Zeichen, Farbe und das Stichwort. */
 export interface Legendeneintrag {
@@ -63,6 +66,11 @@ export const LEGENDEN: Readonly<Record<string, readonly Legendeneintrag[]>> = {
     e("feld", "gold", "wenigertext.werkzeug.wort.imSpiel"),
     e("feld", "grau", "wenigertext.werkzeug.wort.zuHause"),
     e("feld", "rot", "wenigertext.werkzeug.wort.koenigsgefahr"),
+    // Pfeile der Faktorenbilanz (Kartenerklärung, 10.12.2026): Drohungen gold, übrige Angriffe
+    // grau, rot Turm oder Dame auf offener Linie zum König.
+    e("pfeil", "gold", "wenigertext.werkzeug.wort.drohungKurz"),
+    e("pfeil", "grau", "wenigertext.werkzeug.wort.uebrigerAngriff"),
+    e("pfeil", "rot", "wenigertext.werkzeug.wort.linieZumKoenig"),
   ],
   "k4-falle": [
     e("pfeil", "rot", "wenigertext.werkzeug.wort.falle"),
@@ -160,6 +168,7 @@ export const LEGENDEN: Readonly<Record<string, readonly Legendeneintrag[]>> = {
   "k8-schluesselfelder": [
     e("feld", "gold", "wenigertext.werkzeug.wort.eigen"),
     e("feld", "rot", "wenigertext.werkzeug.wort.gegner"),
+    e("pfeil", "gold", "wenigertext.werkzeug.wort.koenigsweg"),
   ],
   "k8-elementarmatt": [
     e("feld", "grau", "wenigertext.werkzeug.wort.kasten"),

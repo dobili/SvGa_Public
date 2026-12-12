@@ -10,12 +10,12 @@ sichtbarkeit.py (Ausschnitt im Hochformat in jeder Lage); die übrigen Gruppen v
 Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintragen.
 """
 
-# Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen fiel am 3.12.2026
-# heraus: Sie trägt seit dem 30.11.2026 ein Szenenbild und zählt nicht mehr.
+# Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen (Szenenbild) fiel heraus.
 EINZELN: dict[str, str] = {
     "summit-city-bergstation:Hinter dir in der Halle summt das Seil": "Nur zu hören: Seil und Gondel "
     "sind in der Halle hinter dem Helden, die Kamera bleibt bei {rivale} am Geländer (Spieltest "
     "9.12.2026, streng-0175-akt4 Nr. 10).",
+    "silicon-bay-aussen:Dann summt das Telefon": "Mamas Nachricht; die Fähre ist nicht im Bild.",
     "silicon-bay-aussen:Im Laden riecht es nach Öl und Holz": "Spielt im Eisenwarenladen (Karte "
     "siliconBay.eisenwaren, 10 × 10, der alte Mann ganz im Bild); der Vorschlag gilt der Außenkarte.",
     "silicon-bay-lobby:Am nächsten Morgen wartet {rivale} draußen am Brunnen": "Der Brunnen steht "
@@ -123,7 +123,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-bibliothek:Jonah sitzt im Club am Brett,",
         "cedar-creek-drechslerei:Mr. Dunmore sieht den kleinen",
         "cedar-creek-waschsalon:Mr. Boateng nickt, zieht das",
-        "cedar-creek-waschsalon:Du zeigst Mr. Boateng das", "crossroads-aussen:Slick dreht ihn in den",
+        "cedar-creek-waschsalon:Du stellst den Rucksack auf", "crossroads-aussen:Slick dreht ihn in den",
         "crossroads-aussen:Mira sitzt im Schneidersitz", "crossroads-aussen:Big Joe braucht eine Weile,",
         "crossroads-aussen:Neben dem Speisewagen dampft", "crossroads-aussen:An der Haltestelle hängt ein",
         "crossroads-raststaette:Die Frau hinter der Theke", "crossroads-raststaette:Hinter der Theke steht",
@@ -209,13 +209,13 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-pavillon:Slick legt seinen König nicht", "riverton-pavillon:Slick spielt unten auf der",
         "riverton-pavillon:Slick nickt dir zu.",
         "riverton-pavillon:{angesprochen:Ein Mädchen mit", "riverton-wohnwagen:Draußen läuft der Fluss",
-        "silicon-bay-akademie:{linGetroffen:{~Auf den",
+        "silicon-bay-akademie:{linGetroffen:{~Auf den", "silicon-bay-akademie:Theo sieht sich kurz um",
         "silicon-bay-akademie:{theoGetroffen:{~Theo tippt", "silicon-bay-akademie:Er heißt Theo. Er meint es",
-        "silicon-bay-akademie:Theo hört kurz auf zu tippen,",
+        "silicon-bay-akademie:Theo hört kurz auf zu tippen,", "pinewood-camp-aussen:Am Feuer ist es still",
         "silicon-bay-akademie:{angesprochen:Vom Ringlicht",
         "silicon-bay-akademie:Nova sieht dich an und dann", "silicon-bay-aussen:Dash kauft dir den Burrito",
         "silicon-bay-aussen:{rivale} sieht zurück zur", "summit-city-aussen:Ein Brunnen mit einem",
-        "summit-city-aussen:Das Mädchen vom Brunnen", "summit-city-aussen:{~Am Drachenbrunnen liegt",
+        "summit-city-aussen:Sol drückt dir eine Schuppe", "summit-city-aussen:{~Am Drachenbrunnen liegt",
         "summit-city-aussen:Ein Plakat am Platz:",        "summit-city-huette:Sie und Ward sehen einander",
         "summit-city-huette:In die Hütte lässt Ward ihn",
     ),
@@ -265,8 +265,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "silicon-bay-kellerclub:Die Tür des leeren Ladens", "silicon-bay-kellerclub:Die Ladentür ist offen",
         "capital-arena-aussen:Die breite Treppe vor der", "capital-arena-aussen:Auf der Treppe vor der Arena",
         "cedar-creek-aussen:Der Bücherbasar der", "cedar-creek-aussen:Auf einem Tisch neben der",
-        "cedar-creek-aussen:Du bückst dich am Schilf neben", "cedar-creek-aussen:Der Steg liegt still. Von",
-        "cedar-creek-aussen:Der Bach glitzert unter dem",
+        "cedar-creek-aussen:Im Schilf neben dem Steg blitzt", "cedar-creek-aussen:Der Steg liegt still. Von",
+        "cedar-creek-aussen:Der Bach glitzert unter dem", "cedar-creek-aussen:Um sieben fährt der Bus das",
         "crossroads-aussen:Ganz oben, neu angeschraubt:", "ironwood-aussen:Der Bus nach Riverton fährt",
         "ironwood-kantine:Wo das Stahlbrett stand, ist", "lockport-aussen:Ein Tau rutscht, das Boot",
         "maple-falls-park:Auf der Bank liegt nichts",
@@ -355,20 +355,21 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:{rivale} klatscht, allein,",
     ),
     "erzaehlt": (
-        "maple-falls-aussen:Am Samstag früh klingelt es", "maple-falls-wohnzimmer:Ein paar Tage nach",
+        "maple-falls-aussen:Am Samstag früh klingelt eine", "maple-falls-wohnzimmer:Ein paar Tage nach",
+        "maple-falls-clubraum:Dein Handy summt. Mama: „Coach",
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
         "cedar-creek-aussen:Es ist Oktober geworden. Ihr",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",
         "capital-arena-halle:Als die Halle leer wird,",
         "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:Die Nacht verbringt ihr im",
         "ironwood-aussen:Im Dezember, auf der Treppe", "maple-falls-park:Ihr geht ein Stück am Teich",
+        "silicon-bay-akademie:Für heute ist es zu spät.",
     ),
     "wort": (
         "ironwood-kantine:Kranführer, dreißig Jahre,", "ironwood-kantine:Eine junge Frau mit Bauhelm",
         "riverton-aussen:Juno fragt nach dem Weg zu", "silicon-bay-aussen:Er zieht unter der Theke eine",
     ),
     "letzte zeile": (
-        "port-delacroix-turnhalle:Drei Tische, drei Kinder. Am",
         "port-delacroix-werkstatt:Das Gold verblasst. Henri",
     ),
     "auftritt": (
@@ -384,7 +385,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "capital-arena-aussen:Der Weg führt zurück zum", "port-delacroix-aussen:Zurück auf den Deichweg",
         "port-delacroix-aussen:Am Bahnhof wartet der Wüstenzug", "silicon-bay-aussen:Die Glasbrücke führt",
         "weg-ironwood-silicon:An der Raststätte wartet",
-        "weg-silicon-delacroix:Die Fähre legt bald wieder", "weg-summit-crossroads:Der Steg führt zurück,",
+        "weg-summit-crossroads:Der Steg führt zurück,",
     ),
     "gesperrt": (
         "capital-arena-innenstadt:Das Rollgitter ist zu", "lockport-aussen:Das Geländer des Stegs liegt",

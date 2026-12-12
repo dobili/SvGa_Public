@@ -60,6 +60,8 @@ const PLATZHALTER_FARBE = 0x8a3b2e;
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
 const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
+/** Untergrenze des Routentempos für die Fahrbilder (Felder je Sekunde; Tempo 0 hieße teilen durch 0). */
+const KLEINSTES_TEMPO = 1;
 
 /** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
 const randblende = (r: Route, strecke: number): number =>
@@ -112,7 +114,6 @@ export class Verkehrsschicht {
   private readonly fahrbahnen: readonly Fahrbahn[];
   private readonly bruecken: readonly Brueckenflaeche[];
   private readonly standbilder: readonly Standbild[]; // gemalte Busse am Halt (standbild.ts)
-  private uhr = 0;
 
   constructor(
     private readonly szene: Phaser.Scene,
@@ -148,7 +149,6 @@ export class Verkehrsschicht {
   /** Ein Bild weiter; belegt sind Held, Figuren, Begleiter und was die Belebung meldet (tierweg.ts). */
   aktualisiere(deltaMs: number, held: Feld, belebung?: Belegt): void {
     if (this.leer || !this.geladen) return;
-    this.uhr += deltaMs / MS_JE_S;
     const belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     for (const f of schrittVerkehr(this.verkehr, dt, this.sicht(), belegt)) this.entferne(f);
@@ -287,7 +287,11 @@ export class Verkehrsschicht {
       const l = lageBei(f.route, strecke);
       vorn -= lang + KUPPLUNG_PX / k;
       const lage = (zug && gleislage(b.angabe, l, k)) || spurlage(b, l, k, this.fahrbahnen);
-      bild.setFrame(bildnummer(b.angabe, l.richtung, this.uhr));
+      // Fahrbilder nach der gefahrenen Strecke, nicht nach der Uhr: Wer steht, wackelt nicht
+      // (Befund des Autors auf 0.3.201, Highway Desert Springs: stehende Autos wippten).
+      bild.setFrame(
+        bildnummer(b.angabe, l.richtung, f.strecke / Math.max(f.route.tempo, KLEINSTES_TEMPO)),
+      );
       bild.setPosition(lage.x, lage.y).setDepth(lage.tiefe);
       bild.setAlpha(randblende(f.route, strecke));
     });
@@ -383,7 +387,9 @@ export function verkehrsbelegung(
 ): Belegt {
   const felder = new Set([`${Math.round(held.x)},${Math.round(held.y)}`]);
   for (const kind of szene.children.list) {
-    if (!(kind instanceof Phaser.Physics.Arcade.Sprite) || !kind.name || !kind.visible) continue;
+    // Begleiter (`gefolge:juno`) sind einfache Sprites, keine Arcade-Figuren; der Geist zählt nicht.
+    if (!(kind instanceof Phaser.GameObjects.Sprite) || !kind.name || !kind.visible) continue;
+    if (kind.alpha <= 0 || kind.name.startsWith("begleiter:")) continue;
     const f = fusskachel(kind, kachel);
     felder.add(`${f.x},${f.y}`);
   }

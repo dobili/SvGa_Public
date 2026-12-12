@@ -181,7 +181,7 @@ On the Rue des Facteurs a board hangs on a living room wall like a picture. A bo
 }
 ~ brettHaus4Gesehen = true
 In the window of a house with a new door stands a marble board. The owner carries it out to you herself. #sprecher:erzaehler
-As you pass, someone hands you something hot in a napkin, dough with sugar, without asking who you are. #sprecher:erzaehler
+From a kitchen nearby comes the smell of sugared dough. #sprecher:erzaehler
 -> brett_gezaehlt
 
 === brett_gezaehlt ===

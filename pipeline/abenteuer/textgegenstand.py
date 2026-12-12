@@ -56,10 +56,12 @@ from pipeline.abenteuer.textgegenstand_muster import (
     BUEHNE_BEGEHBAR,
     FERNE,
     GEGENSTAENDE,
+    GROSS,
     HANDLUNGEN,
     JEDE,
     SETZT_SICH,
     STEHT_AUF,
+    UEBERGABE,
 )
 
 KACHEL = 16
@@ -151,8 +153,10 @@ def _dinge(text: str) -> list[str]:
     for name, (wort, _) in GEGENSTAENDE.items():
         for treffer in wort.finditer(text):
             satz = _satz_um(text, treffer.start())
+            uebergeben = UEBERGABE.search(satz) and name not in GROSS
             if (
                 not ABWESEND.search(satz)
+                and not uebergeben
                 and not FERNE.search(satz)
                 and "?" not in text[treffer.start() :][:80]
             ):
@@ -216,7 +220,8 @@ def _pruefe_handlung(lauf: Lauf, stand: sv.Stand, zeile, datei: str, text: str, 
     lage = frozenset(f for o in objekte for f in sv._lage(karte, stand, o))
     for name, (muster, moebel, weite) in HANDLUNGEN.items():
         treffer = muster.search(text)
-        if not treffer or ABWESEND.search(_satz_um(text, treffer.start())):
+        satz_h = _satz_um(text, treffer.start()) if treffer else ""
+        if not treffer or ABWESEND.search(satz_h) or UEBERGABE.search(satz_h):
             continue
         # „Hinter ihr zieht Slick.“: Wer im Satz der Handlung mit Namen steht, ist gemeint.
         satz = _satz_um(text, treffer.start())

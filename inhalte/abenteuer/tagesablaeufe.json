@@ -2398,7 +2398,8 @@
           "feld": [4, 10],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "(simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen)"
     },
     "hollis": {
       "ort": "pinewoodCamp",
@@ -2967,7 +2968,8 @@
           "von": 21,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "(simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen)"
     },
     "lucia": {
       "ort": "sternwarte",
@@ -3378,7 +3380,7 @@
         }
       ],
       "questorte": ["portDelacroix.turnhalle"],
-      "fest_wenn": "nicht bretterTurnhalleGesehen"
+      "fest_wenn": "nicht bretterTurnhalleGesehen oder (simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen)"
     },
     "okafor": {
       "ort": "cedarCreek",
@@ -3922,7 +3924,7 @@
           "tut": "sitzt"
         }
       ],
-      "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben"
+      "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben oder (simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen)"
     },
     "rosa": {
       "ort": "cedarCreek",

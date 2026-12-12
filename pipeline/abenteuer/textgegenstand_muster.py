@@ -60,10 +60,15 @@ GEGENSTAENDE: dict[str, tuple[re.Pattern, re.Pattern]] = {
 ABWESEND = re.compile(
     r"\b(?:kein(?:e[nrms]?)?|nicht|nichts|ohne|weg|fehlt|fehlen|verschwunden|früher|einmal|damals|"
     r"stell dir|irgendwo|wie ein|wie eine|als ob|träum\w*|erinner\w*|gestern|morgen|bald|würde|wäre|"
-    r"nächste|wann|fährt ohne|trägt|um den Hals|in die Hand|in der Hand|reicht dir|gibt dir|drückt dir|"
+    r"nächste|wann|fährt ohne|trägt|um den Hals|in die Hand|in der Hand|"
     r"unter dem Arm|lange Tafel)\b",
     re.I,
 )
+# Übergabe („reicht dir“): Kleines bringt die Figur in der Hand mit, Großes muss auf der Karte stehen
+# (Befund des Autors 12.12.2026, Musikhaus-Saal: „Jemand reicht dir eine Leiter“, keine Leiter im Bild).
+UEBERGABE = re.compile(r"\b(?:reicht|gibt|drückt) dir\b", re.I)
+GROSS = frozenset({"leiter", "kiste", "fass"})
+
 # Was durch ein Fenster, von oben, in der Ferne oder im Telefon erzählt wird, muss nicht im Bild sein.
 FERNE = re.compile(
     r"\b(?:durchs? Fenster|draußen|in der Ferne|weit (?:hinten|weg)|am Horizont|auf dem Foto|"

@@ -182,7 +182,7 @@ In der Rue des Facteurs hängt ein Brett an der Wand eines Wohnzimmers wie ein B
 }
 ~ brettHaus4Gesehen = true
 Im Fenster eines Hauses mit neuer Tür steht ein Marmorbrett. Die Besitzerin trägt es dir selbst hinaus. #sprecher:erzaehler
-Jemand reicht dir im Vorbeigehen etwas Heißes in einer Serviette, Teig mit Zucker, ohne zu fragen, wer du bist. #sprecher:erzaehler
+Aus einer Küche in der Nachbarschaft duftet es nach Teig mit Zucker. #sprecher:erzaehler
 -> brett_gezaehlt
 
 === brett_gezaehlt ===

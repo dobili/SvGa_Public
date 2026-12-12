@@ -134,7 +134,7 @@
       "geschlecht": "m"
     },
     "zeitungsjunge": {
-      "sitzbild": false,
+      "sitzbild": true,
       "geschlecht": "m"
     },
     "zeitungsleser": {

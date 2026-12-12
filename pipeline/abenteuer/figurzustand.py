@@ -20,7 +20,7 @@ Szenen-Dauertest (test_abenteuer_figurzustand.py).
 import re
 
 MENSCHENZUSTAENDE = ("stehen", "sitzstuhl", "sitzboden", "liegt")
-TIERZUSTAENDE = ("stehen", "sitzen", "schlafen", "grasen", "schwimmen")
+TIERZUSTAENDE = ("stehen", "sitzen", "schlafen", "grasen", "liegen", "schwimmen")
 KENNUNG = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 
 

@@ -17,7 +17,7 @@
     "fasan"
   ],
   "natuerlich": {
-    "erklaerung": "Natürliche Verhalten je Tiergruppe (Befund des Autors 12.12.2026: Rehe und Kühe saßen). Prüfung: tierverhalten.test.ts. Die Namen sind die Verhalten der App; bei Reh, Hirsch und Ziege zeigt „sitzen“ das liegende Tier (Bild von S3, 12.12.2026), darum gehören sie zu „huftiere_liegend“.",
+    "erklaerung": "Natürliche Verhalten je Tiergruppe (Befund des Autors 12.12.2026: Rehe und Kühe saßen). Prüfung: tierverhalten.test.ts. Die Namen sind die Verhalten der App (belebung.ts) und die Zustände der Bögen (S3): Kuh, Reh, Hirsch und Ziege liegen (Liegebild), die übrigen Huftiere haben kein Liegebild; „sitzen“ nur für Vögel, Haustiere und Kleintiere.",
     "voegel": {
       "arten": [
         "taube",
@@ -56,12 +56,12 @@
       ]
     },
     "huftiere": {
-      "arten": ["kuh", "pferd", "pony", "esel", "schaf", "bison", "schimmel", "schwein"],
+      "arten": ["pferd", "pony", "esel", "schaf", "bison", "schimmel", "schwein"],
       "verhalten": ["stehen", "grasen", "schlafen", "ausweichen", "rennen", "folgen"]
     },
     "huftiere_liegend": {
-      "arten": ["reh", "hirsch", "ziege"],
-      "verhalten": ["stehen", "grasen", "sitzen", "schlafen", "ausweichen", "rennen", "folgen"]
+      "arten": ["kuh", "reh", "hirsch", "ziege"],
+      "verhalten": ["stehen", "grasen", "liegen", "schlafen", "ausweichen", "rennen", "folgen"]
     },
     "haustiere": {
       "arten": ["hund", "dackel", "katze"],

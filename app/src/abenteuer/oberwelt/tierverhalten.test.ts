@@ -3,7 +3,7 @@
  * 12.12.2026: „Viele sitzen, die in der Natur nicht sitzen, Rehe stehen, äsen oder liegen“). Die
  * erlaubten Verhalten je Tiergruppe stehen in tierarten.json unter `natuerlich` (gleiche Namen für
  * App und Bilder, S3). Bekannte Fälle stehen in OFFEN; die Liste darf nur schrumpfen (Ziel leer):
- * Kühe „sitzen“ → „grasen“ oder „stehen“ (Szenen bei S1), oder ein Liegebild unter „sitzen“ (S3).
+ * Kuh, Reh, Hirsch und Ziege „sitzen“ → „liegen“ (S1 in den Szenen, sobald S3 die Liegebilder liefert).
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -19,14 +19,19 @@ const VORGABE = "sitzen";
 const OFFEN: ReadonlySet<string> = new Set([
   "kuerbishof-hof:kuh1:sitzen",
   "kuerbishof-hof:kuh3:sitzen",
+  "pinewood-camp-aussen:reh:sitzen",
+  "summit-city-aussen:ziegen:sitzen",
   "summit-city-aussen:kuh:sitzen",
+  "weg-cedar-riverton-zedernwald:hirsch:sitzen",
+  "weg-desert-summit-bergstrasse:ziegen:sitzen",
   "weg-maple-cedar-landstrasse-flohmarkt-leer:kuehe:sitzen",
   "weg-maple-cedar-landstrasse-gatter-offen-leer:kuehe:sitzen",
   "weg-maple-cedar-landstrasse-gatter-offen:kuehe:sitzen",
   "weg-maple-cedar-landstrasse:kuehe:sitzen",
+  "weg-maple-cedar-zedernpfad:reh:sitzen",
 ]);
-/** Obergrenze der Befunde insgesamt; sinkt nur (12.12.2026: 12 Huftiere saßen, nach den Liegebildern von S3 für Reh, Hirsch und Ziege bleiben 7 Kühe). */
-const OBERGRENZE = 7;
+/** Obergrenze der Befunde insgesamt; sinkt nur (12.12.2026: 12 Huftiere sitzen, Ziel „liegen“). */
+const OBERGRENZE = 12;
 
 type Gruppe = { readonly arten: readonly string[]; readonly verhalten: readonly string[] };
 const GRUPPEN: readonly (readonly [string, Gruppe])[] = Object.entries(

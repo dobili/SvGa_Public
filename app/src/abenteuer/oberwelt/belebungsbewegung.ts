@@ -83,6 +83,7 @@ const GANGARTEN: Readonly<Record<Tierverhalten | "statist", Gangart>> = {
   schwimmen: { tempo: 0.6, pause: [1, 3], scheu: 0, flucht: 0, fluchttempo: 0 },
   stehen: STEHT,
   grasen: STEHT,
+  liegen: STEHT,
 };
 
 /** Folgen: ab dieser Nähe nachlaufen, höchstens so weit, und erst wieder nach so viel Abstand. */
@@ -295,9 +296,8 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
     if (!b.ziel) b.pause = zufallspause(g, u.zufall);
     return;
   }
-  // Statisten laufen nicht in den Helden hinein; sie warten kurz, ob er Platz macht, und kehren
-  // dann um. Sonst stünden sich beide in einem engen Gang für immer gegenüber (Wunsch des Autors,
-  // 10.11.2026: Eine Figur darf nie den Weg auf Dauer versperren).
+  // Statisten warten kurz, ob der Held Platz macht, und kehren dann um; sonst stünden beide im
+  // engen Gang für immer (Wunsch des Autors, 10.11.2026: niemand versperrt den Weg auf Dauer).
   // Tiere am Boden laufen nicht auf Menschen, Tiere oder Sitze (tierweg.ts, Befund 25.11.2026).
   if ((v.typ === "statist" && heldImWeg(b, u)) || versperrt(b, v, u)) {
     b.wartet += dt;

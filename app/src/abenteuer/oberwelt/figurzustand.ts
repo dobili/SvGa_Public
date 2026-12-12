@@ -7,7 +7,7 @@
  * Szenen-README); leer heißt Regel wie bisher (Sitzmöbel und `sitzt`, Verhalten, Tagesablauf).
  * - Menschen: stehen, sitzstuhl (Sitzbild, auch ohne Möbel mit Hub), sitzboden (Schneidersitz,
  *   auch auf einem Stuhl), liegt (Liegebild oder gekipptes Standbild).
- * - Tiere: stehen, sitzen, schlafen, grasen, schwimmen; wer ruht, bleibt auf seinem Feld.
+ * - Tiere: stehen, sitzen, schlafen, grasen, liegen (Huftiere), schwimmen; wer ruht, bleibt stehen.
  * - Standbild: weiteres Standbild aus PixelLab (skripte/figurstandbilder.mjs). Der Bogen hat sie ab
  *   Rahmen `beginn`, je vier (rechts, oben, links, unten), in der Ordnung von `kennungen`
  *   (Paket: figuren32/standbilder.json).
@@ -18,7 +18,7 @@
 import type { Richtung } from "./szene";
 
 export type Menschenzustand = "stehen" | "sitzstuhl" | "sitzboden" | "liegt";
-export type Tierzustand = "stehen" | "sitzen" | "schlafen" | "grasen" | "schwimmen";
+export type Tierzustand = "stehen" | "sitzen" | "schlafen" | "grasen" | "liegen" | "schwimmen";
 
 const MENSCHENZUSTAENDE: readonly Menschenzustand[] = ["stehen", "sitzstuhl", "sitzboden", "liegt"];
 const TIERZUSTAENDE: readonly Tierzustand[] = [
@@ -26,6 +26,7 @@ const TIERZUSTAENDE: readonly Tierzustand[] = [
   "sitzen",
   "schlafen",
   "grasen",
+  "liegen",
   "schwimmen",
 ];
 const KENNUNG = /^[a-z0-9][a-z0-9-]{0,39}$/;

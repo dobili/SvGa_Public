@@ -1,13 +1,15 @@
 /**
  * Tests für auffliegen.ts (Befund des Autors 12.12.2026): Landvögel fliegen auf, wenn der Held nah
  * kommt, landen weiter weg auf einem freien Feld, fliegen über Wände und Figuren, sind im Flug kein
- * Hindernis und kehren heim, wenn der Held fort ist. Andere Tiere bleiben, wie sie sind.
+ * Hindernis und kehren heim, wenn der Held fort ist. Andere Tiere bleiben, wie sie sind. Dazu die
+ * Bilder: das Liegebild der Huftiere.
  */
 import { describe, expect, it } from "vitest";
 import { AUFFLIEGEN_AB, FLUGWEITE, fliegtAuf } from "./auffliegen";
 import type { Belebung, Tierverhalten } from "./belebung";
 import { neueBewegung, schritt, steht, type Umgebung } from "./belebungsbewegung";
 import { amBodenJetzt, sperreAus } from "./tierweg";
+import { standbasis, TIERBILDER, type Tierbild } from "./tiere";
 
 const DT = 0.05;
 /** Lang genug für jeden Flug (6 Kacheln mit 5 Kacheln je Sekunde, dazu Umwege). */
@@ -87,5 +89,13 @@ describe("Landvögel fliegen auf", () => {
     schritt(b, v, DT, umgebung({ x: 9, y: 10 }));
     expect(b.fliegt ?? false).toBe(false);
     expect([b.x, b.y]).toEqual([10, 10]);
+  });
+});
+
+describe("Liegebild der Huftiere (S3, 12.12.2026)", () => {
+  it("„liegen“ ist ein Zustandsbild wie „grasen“ (Reihe 2 nach der Liste des Bogens)", () => {
+    const kuh = { ...TIERBILDER.kuh, zustaende: ["liegen", "grasen"] } as Tierbild;
+    expect(standbasis(kuh, "liegen")).toBe(48);
+    expect(standbasis(kuh, "grasen")).toBe(52);
   });
 });

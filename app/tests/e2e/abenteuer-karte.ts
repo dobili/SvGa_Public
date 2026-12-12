@@ -42,3 +42,16 @@ export function feldVon(karte: string, name: string): { x: number; y: number } {
   const darunter = feldDarunter(karte, name);
   return { x: darunter.x, y: darunter.y - 1 };
 }
+
+/**
+ * Alle Felder der Objekte mit diesem Namen (ein Übergang über mehrere Reihen besteht aus mehreren
+ * Auslösern gleichen Namens). Beispiel: felderVon("weg-cedar-riverton-zedernwald", "weiterBahndamm")
+ * → [{ x: 139, y: 13 }, { x: 139, y: 14 }].
+ */
+export function felderVon(karte: string, name: string): { x: number; y: number }[] {
+  const datei = new URL(`../../../inhalte/abenteuer/karten/${karte}.json`, import.meta.url);
+  const daten = JSON.parse(readFileSync(datei, "utf8")) as TiledKarte;
+  const objekte = daten.layers.flatMap((e) => e.objects ?? []).filter((o) => o.name === name);
+  if (objekte.length === 0) throw new Error(`${name} fehlt auf der Karte ${karte}`);
+  return objekte.map((o) => ({ x: Math.floor(o.x / KACHEL), y: Math.floor(o.y / KACHEL) }));
+}

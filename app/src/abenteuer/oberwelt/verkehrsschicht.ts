@@ -14,6 +14,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
+import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, spurlage, type Fahrbahn } from "./fahrbahn";
 import { fusskachel } from "./heldkoerper";
 import { geglaettet } from "./verkehrsbogen";
@@ -105,9 +106,10 @@ export class Verkehrsschicht {
   private readonly gruppe: Phaser.Physics.Arcade.StaticGroup;
   /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
-  private bereit = false;
+  private geladen = false;
   /** Gemessene Straßenquerschnitte der Karte (fahrbahn.ts): Autos liegen in ihrer Spur. */
   private readonly fahrbahnen: readonly Fahrbahn[];
+  private readonly bruecken: readonly Brueckenflaeche[];
   private uhr = 0;
 
   constructor(
@@ -119,6 +121,7 @@ export class Verkehrsschicht {
   ) {
     this.verkehr = neuerVerkehr(routenMitGegenverkehr(karte), Math.random, (b) => this.laenge(b));
     this.fahrbahnen = liesFahrbahnen(karte);
+    this.bruecken = brueckenflaechen(moebel, kachel);
     this.gruppe = szene.physics.add.staticGroup();
     szene.physics.add.collider(held, this.gruppe);
     if (!szene.textures.exists(PLATZHALTER)) this.erzeugePlatzhalter();
@@ -141,12 +144,13 @@ export class Verkehrsschicht {
 
   /** Ein Bild weiter; belegt sind Held, Figuren, Begleiter und was die Belebung meldet (tierweg.ts). */
   aktualisiere(deltaMs: number, held: Feld, belebung?: Belegt): void {
-    if (this.leer || !this.bereit) return;
+    if (this.leer || !this.geladen) return;
     this.uhr += deltaMs / MS_JE_S;
     const belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     for (const f of schrittVerkehr(this.verkehr, dt, this.sicht(), belegt)) this.entferne(f);
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
+    for (const d of this.darstellungen.values()) this.unterBruecken(d);
   }
 
   /** Proben (verkehrsfoto.spec.ts): Auf jeder Route kommt das nächste Fahrzeug sofort. */
@@ -176,19 +180,27 @@ export class Verkehrsschicht {
       );
   }
 
-  /** Story-Fahrt `ankunft`: ein Fahrzeug der Route fährt bis zu ihrem Halt und bleibt dort stehen. */
-  ankunft(routenname: string): boolean {
+  /** Sind die Bögen geladen (vorher setzt die Schicht keine Fahrzeuge ein)? */
+  get bereit(): boolean {
+    return this.leer || this.geladen;
+  }
+
+  /**
+   * Story-Fahrt `ankunft` (fahrzeugregie.ts): ein Fahrzeug der Route fährt bis zu ihrem Halt und
+   * bleibt dort stehen. Ausgabe: das Fahrzeug, oder null (keine Route, Anfang besetzt).
+   */
+  ankunft(routenname: string): Fahrzeug | null {
     const r = this.verkehr.routen.find((x) => x.name === routenname);
-    if (!r) return false;
+    if (!r) return null;
     const halt = r.halt ? streckeZu(r, r.halt) : null;
-    return setzeEin(this.verkehr, r, () => false, halt) !== null;
+    return setzeEin(this.verkehr, r, () => false, halt);
   }
 
   /** Story-Fahrt `abfahrt`: das gehaltene Fahrzeug der Route fährt weiter bis zum Ende. */
-  abfahrt(routenname: string): boolean {
+  abfahrt(routenname: string): Fahrzeug | null {
     const f = this.verkehr.fahrzeuge.find((x) => x.route.name === routenname && x.haltBei !== null);
     if (f) fahreAb(f);
-    return f !== undefined;
+    return f ?? null;
   }
 
   /**
@@ -210,10 +222,10 @@ export class Verkehrsschicht {
       lader.spritesheet(bogenschluessel(teil), b.adresse, groesse);
     }
     if (neu.length === 0) {
-      this.bereit = true;
+      this.geladen = true;
       return;
     }
-    lader.once(Phaser.Loader.Events.COMPLETE, () => (this.bereit = true));
+    lader.once(Phaser.Loader.Events.COMPLETE, () => (this.geladen = true));
     lader.start();
   }
 
@@ -247,6 +259,15 @@ export class Verkehrsschicht {
     const koerper = d.sperre.body as Phaser.Physics.Arcade.StaticBody;
     koerper.setSize(breite, hoehe).position.set(mitte.x - breite / 2, mitte.y - hoehe / 2);
     koerper.enable = !this.ueberlapptHeld(koerper);
+  }
+
+  /** Unter einer Brücke liegt jeder Wagen unter Deck und Aufbauten (bruecke.ts). */
+  private unterBruecken(d: Darstellung): void {
+    if (this.bruecken.length === 0) return;
+    for (const b of d.bilder) {
+      const tiefe = tiefeUnterBruecke(this.bruecken, b.x, b.depth);
+      if (tiefe !== null) b.setDepth(tiefe);
+    }
   }
 
   /** Haben alle Wagen des Fahrzeugs einen Bogen? */

@@ -1,0 +1,137 @@
+/**
+ * Story-Fahrten auf der Karte (fahrzeugauftrag.ts, Format mit S2): Fahrzeug kommt bis zum Halt seiner
+ * Route, Figuren steigen an der Tür aus; oder Figuren gehen zur Tür, steigen ein, und das Fahrzeug
+ * fährt ab. Der Dialog wartet, bis das erledigt ist (useBuehne.ts, `laeuft`).
+ *
+ * Rolle im Gesamtbild: Bühnenteil wie fuehrungsschicht.ts (Wege) und stellschicht.ts (Versetzen); das
+ * Fahren selbst macht verkehrsschicht.ts. Gewartet wird über das `update`-Ereignis der Szene, mit
+ * Frist: Ein zugestelltes Fahrzeug hält den Dialog nicht für immer fest.
+ * Abhängigkeiten: Phaser, fahrzeugauftrag.ts, verkehr.ts, verkehrsroute.ts, fuehrungsschicht.ts,
+ * stellschicht.ts, figurblende.ts.
+ * Beispiel: `#fahrzeug:fernbus>abfahrt:held,juno` → Held und Juno gehen zur Bustür, blenden aus, der
+ * Bus fährt aus dem Bild; am Dialogende ist der Held wieder sichtbar (meist folgt eine Reise).
+ */
+import type Phaser from "phaser";
+import { blendeFigur } from "./figurblende";
+import { tuerfelder, type Fahrzeugauftrag } from "./fahrzeugauftrag";
+import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import { stelle } from "./stellschicht";
+import type { Fahrzeug } from "./verkehr";
+
+/** Länger wartet kein Dialog auf ein Fahrzeug (ms): danach geht es ohne weiter. */
+const FRIST_MS = 20_000;
+/** Datenfeld am Helden: Er ist eingestiegen und unsichtbar (zeigeHeldWieder macht ihn sichtbar). */
+const EINGESTIEGEN = "eingestiegen";
+
+/** Was die Regie von der Szene braucht (szene.ts). */
+export interface Fahrzeugbuehne {
+  readonly verkehr: {
+    readonly bereit: boolean;
+    ankunft(route: string): Fahrzeug | null;
+    abfahrt(route: string): Fahrzeug | null;
+    fahrzeuge(): readonly Fahrzeug[];
+  } | null;
+  readonly events: Phaser.Events.EventEmitter;
+}
+
+/** Wartet Bild für Bild, bis `fertig` gilt; Ausgabe false nach der Frist. */
+function warte(buehne: Fahrzeugbuehne, fertig: () => boolean): Promise<boolean> {
+  if (fertig()) return Promise.resolve(true);
+  return new Promise((loese) => {
+    const beginn = Date.now();
+    const pruefe = () => {
+      const zeitUm = Date.now() - beginn > FRIST_MS;
+      if (!fertig() && !zeitUm) return;
+      buehne.events.off("update", pruefe);
+      loese(!zeitUm);
+    };
+    buehne.events.on("update", pruefe);
+  });
+}
+
+/** Ankunft: Fahrzeug bis zum Halt, dann steigen die Genannten an der Tür aus (blenden ein). */
+async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag): Promise<void> {
+  const verkehr = b.verkehr;
+  if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
+  const f = verkehr.ankunft(a.route);
+  if (!f) return console.warn(`Story-Fahrt: Route ${a.route} fehlt oder ist zugestellt`);
+  const steht = () => f.haltBei !== null && f.strecke >= f.haltBei && f.tempo === 0;
+  if (!(await warte(b, steht))) return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
+  tuerfelder(f, a.personen.length).forEach((feld, i) => {
+    const wer = a.personen[i] ?? "";
+    stelle(z, { wer, feld, liegt: false });
+    if (wer === "held") return void z.held.setAlpha(1).setData(EINGESTIEGEN, false);
+    blendeFigur(z.szene, wer, 1);
+  });
+}
+
+/** Abfahrt: Die Genannten gehen zur Tür und steigen ein (blenden aus), dann fährt es ab. */
+async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag): Promise<void> {
+  const verkehr = b.verkehr;
+  const f = verkehr?.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
+  if (!verkehr || !f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
+  const felder = tuerfelder(f, a.personen.length);
+  await Promise.all(
+    a.personen.map((wer, i) =>
+      fuehre(z, {
+        wer,
+        ziel: { feld: felder[i] ?? felder[0] ?? f.route.punkte[0] ?? { x: 0, y: 0 } },
+      }),
+    ),
+  );
+  for (const wer of a.personen) {
+    if (wer === "held") z.held.setAlpha(0).setData(EINGESTIEGEN, true);
+    else blendeFigur(z.szene, wer, 0);
+  }
+  verkehr.abfahrt(a.route);
+  await warte(b, () => !verkehr.fahrzeuge().includes(f));
+}
+
+/** Führt eine Story-Fahrt aus; der Dialog wartet auf das Versprechen. */
+export function fahrzeugfahrt(
+  buehne: Fahrzeugbuehne,
+  zugang: Fuehrungszugang,
+  auftrag: Fahrzeugauftrag,
+): Promise<void> {
+  return auftrag.art === "ankunft"
+    ? ankunft(buehne, zugang, auftrag)
+    : abfahrt(buehne, zugang, auftrag);
+}
+
+/** Eine anstehende Ankunft im Fahrzeug (Kartenwechsel an einen Auslöser mit `fahrzeug: ROUTE`). */
+let ankunftImFahrzeug: { readonly karte: string; readonly route: string } | null = null;
+
+/**
+ * Merkt beim Kartenwechsel (kern.ts), dass der Held mit dem Fahrzeug einer Story-Route ankommt
+ * (orte.json: Auslöser mit `fahrzeug: "fernbus"`); null löscht. Beispiel: Raststätte, Endstation.
+ */
+export function merkeFahrzeugankunft(karte: string, route: string | null): void {
+  ankunftImFahrzeug = route ? { karte, route } : null;
+}
+
+/**
+ * Sobald die Szene der Karte steht (useWeltladen.ts): Ist eine Ankunft im Fahrzeug gemerkt, ist der
+ * Held unsichtbar, bis das Fahrzeug am Halt steht, dann steigt er an der Tür aus. Kommt es nicht an,
+ * steht er nach der Frist sichtbar da, wo er angekommen ist.
+ */
+export function starteFahrzeugankunft(
+  buehne: Fahrzeugbuehne,
+  z: Fuehrungszugang,
+  karte: string,
+): void {
+  const offen = ankunftImFahrzeug;
+  if (!offen || offen.karte !== karte) return;
+  ankunftImFahrzeug = null;
+  z.held.setAlpha(0).setData(EINGESTIEGEN, true);
+  const auftrag: Fahrzeugauftrag = { route: offen.route, art: "ankunft", personen: ["held"] };
+  void ankunft(buehne, z, auftrag).finally(() => zeigeHeldWieder(z));
+}
+
+/**
+ * Am Dialogende: Ist der Held eingestiegen und die Karte dieselbe geblieben (keine Reise), steht er
+ * wieder sichtbar da, statt unsichtbar weiterzulaufen.
+ */
+export function zeigeHeldWieder(zugang: Fuehrungszugang): void {
+  if (zugang.held.getData(EINGESTIEGEN) !== true) return;
+  zugang.held.setAlpha(1).setData(EINGESTIEGEN, false);
+}

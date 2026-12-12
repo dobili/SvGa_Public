@@ -13,7 +13,8 @@
  */
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type Phaser from "phaser";
-import { findeKarte } from "../daten/laden";
+import { findeKarte, type Ortdaten } from "../daten/laden";
+import { merkeFahrzeugankunft } from "./fahrzeugregie";
 import { appdienste } from "../modul/abenteuer";
 import { liesPaketJson } from "../paket/paketlader";
 import { geschenkeImDurchlauf } from "../regeln/durchlauf";
@@ -132,6 +133,12 @@ function meldeEreignis(
 const KACHEL = 16;
 
 /** Kartenwechsel: Zielkarte lesen, Auslöser suchen, Position schreiben. */
+/** Die Story-Route, mit der man an diesem Auslöser ankommt (orte.json `fahrzeug` als Name), oder null. */
+function fahrzeugrouteAm(ort: Ortdaten, karte: string, ausloeser: string): string | null {
+  const a = ort.ausloeser.find((x) => x.name === ausloeser && (!x.karte || x.karte === karte));
+  return typeof a?.fahrzeug === "string" ? a.fahrzeug : null;
+}
+
 function wechsle(k: Oberweltkern, karte: string, ausloeser: string): void {
   const aktuell = k.standRef.current;
   const welt = k.weltRef.current;
@@ -156,6 +163,8 @@ function wechsle(k: Oberweltkern, karte: string, ausloeser: string): void {
       const position: Weltposition = an
         ? { karte, x: an.x, y: an.y, richtung: an.richtung }
         : { karte, x: start?.x ?? 0, y: start?.y ?? 0, richtung };
+      // Kommt der Held mit einem Fahrzeug an (Auslöser mit `fahrzeug: ROUTE`), fährt es vor (fahrzeugregie.ts).
+      merkeFahrzeugankunft(karte, fahrzeugrouteAm(ziel.ort, karte, ausloeser));
       // Dieselbe Karte (Steg über die Schleuse): nur versetzen, die Szene bleibt geladen.
       const gleich = karte === aktuell.position.karte;
       if (gleich) szene?.versetze(position.x, position.y);

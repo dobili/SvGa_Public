@@ -1,0 +1,70 @@
+/**
+ * Story-Fahrten im Dialog (Format mit S2 abgestimmt, 11.12.2026): Ein Ink-Tag `#fahrzeug` lässt ein
+ * Fahrzeug einer Route der Karte ankommen oder abfahren, mit Figuren, die aus- oder einsteigen.
+ *
+ * Formen:
+ * - `#fahrzeug:ROUTE>ankunft`: Ein Fahrzeug fährt bis zum Halt der Route und bleibt dort stehen.
+ * - `#fahrzeug:ROUTE>ankunft>aus:mutter,juno`: Danach steigen die Genannten an der Tür aus.
+ * - `#fahrzeug:ROUTE>abfahrt`: Das stehende Fahrzeug fährt weiter bis zum Ende der Route.
+ * - `#fahrzeug:ROUTE>abfahrt:held,mutter,juno`: Erst gehen die Genannten zur Tür und steigen ein.
+ *   Ohne `held` ist das zugleich „Mama fährt weg“.
+ * Rolle im Gesamtbild: reine Regel (Lesen des Tags) für fahrzeugregie.ts.
+ * Abhängigkeiten: verkehr.ts (Lage eines Fahrzeugs), belebung.ts (Feld).
+ * Beispiel: „fernbus>abfahrt:held,juno“ → { route: "fernbus", art: "abfahrt", personen: ["held", "juno"] }.
+ */
+
+import type { Feld } from "./belebung";
+import { lageVon, type Fahrzeug } from "./verkehr";
+
+/** Was eine Story-Fahrt tun soll. */
+export interface Fahrzeugauftrag {
+  readonly route: string;
+  readonly art: "ankunft" | "abfahrt";
+  /** Ankunft: wer aussteigt; Abfahrt: wer einsteigt (in dieser Reihenfolge). */
+  readonly personen: readonly string[];
+}
+
+const PFEIL = ">";
+const AUS = "aus:";
+
+/** Namen aus „a,b,c“ (Leerzeichen und leere Teile fallen weg). */
+const namen = (text: string): string[] =>
+  text
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+/**
+ * Liest den Wert eines `#fahrzeug`-Tags. Ausgabe: der Auftrag, oder null bei einem Tippfehler
+ * (Route fehlt, Art unbekannt); die Bühne meldet das dann in der Konsole.
+ */
+export function fahrzeugauftrag(wert: string | undefined): Fahrzeugauftrag | null {
+  if (!wert) return null;
+  const [route, art, ...rest] = wert.split(PFEIL).map((s) => s.trim());
+  if (!route || !art) return null;
+  if (art === "ankunft") {
+    const aus = rest.find((t) => t.startsWith(AUS));
+    return { route, art, personen: aus ? namen(aus.slice(AUS.length)) : [] };
+  }
+  const [name, liste] = art.split(":");
+  if (name !== "abfahrt") return null;
+  return { route, art: "abfahrt", personen: namen(liste ?? "") };
+}
+
+/**
+ * Felder an der Tür eines stehenden Fahrzeugs: rechts zur Fahrtrichtung (Gehweg bei Rechtsverkehr),
+ * ein Feld neben dem Wagen, für mehrere Personen nebeneinander entlang des Wagens.
+ * Beispiel: Bus fährt nach links auf Reihe 25 → Tür auf Reihe 24 (rechts von links ist oben).
+ */
+export function tuerfelder(f: Fahrzeug, anzahl: number): Feld[] {
+  const l = lageVon(f);
+  const vor = { x: Math.round(Math.cos(l.winkel)), y: Math.round(Math.sin(l.winkel)) };
+  const rechts = { x: -vor.y, y: vor.x };
+  return Array.from({ length: anzahl }, (_, i) => {
+    const entlang = i - Math.floor(anzahl / 2);
+    return {
+      x: Math.round(l.x + rechts.x + vor.x * entlang),
+      y: Math.round(l.y + rechts.y + vor.y * entlang),
+    };
+  });
+}

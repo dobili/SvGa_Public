@@ -2887,7 +2887,7 @@
       "typ": "tier",
       "feld": [116, 8],
       "eigenschaften": {
-        "verhalten": "sitzen"
+        "verhalten": "liegen"
       }
     },
     {

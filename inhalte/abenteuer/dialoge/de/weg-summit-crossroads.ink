@@ -71,12 +71,18 @@ Atomschach. Wer schlägt, löst eine Explosion aus: Die schlagende Figur und all
 Also zählst du vorher. Wer greift an, wer verteidigt, was fliegt mit in die Luft. #sprecher:bell #stimmung:nachdenklich
 ->->
 
+// Frühe Varianten (12.12.2026): Wer Atomschach schon bei Theo gelernt hat, hört die Regel nicht noch einmal.
 === bell_regel_erstmals ===
+{varianteAtomschachGelernt: -> bell_kennt}
 -> bell_regel ->
 {not abschiedGesehen:
     Wer schlägt, ohne zu zählen, fliegt in die Luft. Eine Lehre, die ich gern früher gehabt hätte, etwa achtzehnhundertachtundfünfzig. #sprecher:ambrose #stimmung:lachtOhneSpott
     Angreifer und Verteidiger zählen, {held}. Hier zählt man nur ein paar Felder weiter. #sprecher:ambrose #stimmung:laechelt
 }
+-> bell_angebot
+
+=== bell_kennt ===
+Atomschach kennst du schon? Dann hast du Theo getroffen, den Jungen aus Silicon Bay mit der Tabelle. Seine Klasse war im Frühjahr hier. #sprecher:bell #stimmung:lacht
 -> bell_angebot
 
 === bell_angebot ===

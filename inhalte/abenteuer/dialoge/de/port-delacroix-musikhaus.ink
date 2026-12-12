@@ -92,6 +92,8 @@ Miss Odile nimmt das Brett vom ersten Tisch und gibt es dir. Du hast die Bretter
 - not musikhausOffen:
     // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
     Vor dem Bauzaun übt eine Bläserin, ihr Notenpult ist verbeult. Drinnen wird noch gebaut; Schach gibt es erst, wenn das Musikhaus wieder offen ist. #sprecher:erzaehler
+    // Frühe Varianten (Wunsch des Autors, 12.12.2026): Die Variante hat schon vor der Eröffnung einen Namen.
+    Wir spielen dann Schach960. Die Figuren stehen jedes Mal anders, wie ein neues Stück. Komm wieder, wenn wir aufmachen. #sprecher:blaeser #stimmung:froh #brett:schach960
     -> END
 - not blaeserGetroffen: -> blaeser_regel
 - not (ausgangPortDelacroixSchach960Set1 == "sieg" or ausgangPortDelacroixSchach960Set1 == "remis"): -> blaeser_set1

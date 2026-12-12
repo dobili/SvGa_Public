@@ -361,7 +361,7 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 ~ bayouOffen = musikhausOffen and (hatGummistiefel or nadelSummitCity > 0)
 {
 - not musikhausOffen:
-    Am Kai liegt ein Luftboot unter einer Plane. „Wenn das Musikhaus wieder offen ist“, steht auf einem Zettel. #sprecher:erzaehler
+    Am Kai liegt ein Luftboot unter einer Plane. Auf einem Zettel: „Bayoufahrten und Nebelschach im Morgennebel, wenn das Musikhaus wieder offen ist.“ Darunter ein gemalter Propeller. #sprecher:erzaehler
 - not bayouOffen:
     Der Marschpfad steht unter Wasser. Ohne Gummistiefel kommst du hier nicht weiter. #sprecher:erzaehler
 - else:

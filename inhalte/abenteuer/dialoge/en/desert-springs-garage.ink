@@ -35,6 +35,8 @@ VAR nadelDesertSprings = 0
 VAR clubkampfDesertSpringsNadel = 0
 VAR tomasGetroffen = false
 VAR dotGetroffen = false
+VAR varianteKoenigsrennenGelernt = false
+VAR ausgangDesertSpringsKoenigsrennen = ""
 VAR dotOkoroErzaehlt = false
 // Kapitel 45: Stellungsduell ab Hales Läuferzug (Begegnung desertSprings.erinnerung1858, Gegner
 // desertSprings.hale1858); den Ausgang setzt die Hülle (R42).
@@ -515,8 +517,39 @@ Now the game is finished. #sprecher:dot #stimmung:nachdenklich
 -> END
 
 === dot_alltag ===
+{not varianteKoenigsrennenGelernt: -> dot_koenigsrennen}
 {~A letter came from Reykjavík today. My opponent finally moved, after four months.|Letters are like moves, honey. You send them off and wait.|Want a room? Half price for chess players.} #sprecher:dot #stimmung:laechelt
--> END
+-> dot_koenigsrennen_angebot
+
+=== dot_koenigsrennen ===
+~ varianteKoenigsrennenGelernt = true
+Dot puts the letter down and sets two kings on a little board on the counter. #sprecher:erzaehler #schwenk:dot
+Do you know Racing Kings, honey? The truckers play it at the diner on the road to Summit City. Earl taught me once while I was waiting for my tires. #sprecher:dot #stimmung:laechelt
+Both kings run to the last rank, and giving check is forbidden. Whoever gets there first wins. #sprecher:dot #stimmung:laechelt
+At Earl's the loser pays for the coffee. With me, only your pride. #sprecher:dot #stimmung:lacht
+{not abschiedGesehen:
+    A race of kings. In my day that would have been called nonsense. I like it. #sprecher:ambrose #stimmung:laechelt
+}
+-> dot_koenigsrennen_angebot
+
+=== dot_koenigsrennen_angebot ===
++ [“A game of Racing Kings.”]
+    Dot straightens her curlers and turns the board toward you. #sprecher:erzaehler #schwenk:dot
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
++ [“See you later.”]
+    -> END
+
+=== dot_koenigsrennen_danach ===
+{ausgangDesertSpringsKoenigsrennen:
+- "sieg":
+    First to the top. Earl would buy you a coffee for that, honey. #sprecher:dot #stimmung:froh
+- "remis":
+    Both at the top at once. I'll write that to Earl on a postcard. #sprecher:dot #stimmung:lacht
+- else:
+    My king was faster. In a race every step counts, honey. #sprecher:dot #stimmung:laechelt
+}
+-> dot_koenigsrennen_angebot
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dot, dann weiter wie bisher.
 === dot_reihe_danach ===

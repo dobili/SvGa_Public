@@ -90,6 +90,7 @@ Miss Odile takes the board from the first table and gives it to you. You gathere
 - not musikhausOffen:
     // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
     A brass player practises in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music house is open again. #sprecher:erzaehler
+    Then we play Chess960. The pieces stand differently every time, like a new piece of music. Come back when we open. #sprecher:blaeser #stimmung:froh #brett:schach960
     -> END
 - not blaeserGetroffen: -> blaeser_regel
 - not (ausgangPortDelacroixSchach960Set1 == "sieg" or ausgangPortDelacroixSchach960Set1 == "remis"): -> blaeser_set1

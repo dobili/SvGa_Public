@@ -36,6 +36,8 @@ VAR rv_Sein = "Sein"
 VAR held = "Du"
 VAR linGetroffen = false
 VAR theoGetroffen = false
+VAR varianteAtomschachGelernt = false
+VAR ausgangSiliconBayAtomschach = ""
 VAR novaGetroffen = false
 VAR schweigenErklaert = false
 VAR serverraumOffen = false
@@ -319,8 +321,41 @@ Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja al
 -> END
 
 === theo_alltag ===
+// Frühe Varianten (Wunsch des Autors, 12.12.2026): Theo hat Atomschach von einer Klassenfahrt zum Geysir
+// mitgebracht (Bell, Weg Summit–Crossroads, Akt 4); dort bleibt alles wie bisher.
+{not varianteAtomschachGelernt: -> theo_atomschach}
 {~Du hast deine Genauigkeit um zwei Prozent gesteigert. Nicht schlecht für einen Menschen.|Ich glaube Zahlen, aber ich glaube auch dir. Komisch, oder?|ZERO hat heute wieder gegen sich selbst gewonnen. Ist das ein Sieg?} #sprecher:theo #stimmung:laechelt
--> END
+-> theo_atomschach_angebot
+
+=== theo_atomschach ===
+~ varianteAtomschachGelernt = true
+Theo dreht sich auf seinem Stuhl zu dir um. Auf dem Bildschirm explodiert ein Schachbrett in kleinen Quadraten. #sprecher:erzaehler #schwenk:theo
+Das ist Atomschach. Hab ich auf der Klassenfahrt gelernt, oben am Geysir, von einer Rangerin namens Bell. #sprecher:theo #stimmung:froh
+Wer schlägt, löst eine Explosion aus: Die schlagende Figur und alle Figuren rund um das Feld fliegen vom Brett, eigene auch, nur Bauern nicht. #sprecher:theo #stimmung:laechelt
+Ich hab jede Explosion in einer Tabelle nachgerechnet. Trotzdem verliere ich gegen Bell. #sprecher:theo #stimmung:nachdenklich
+{not abschiedGesehen:
+    Eine Partie, in der Schlagen gefährlich ist. Wie ein Pulverfass mit Regeln. #sprecher:ambrose #stimmung:lacht
+}
+-> theo_atomschach_angebot
+
+=== theo_atomschach_angebot ===
++ [„Eine Partie Atomschach.“]
+    Er schiebt die Tastatur weg und holt ein Brett unter dem Tisch hervor. #sprecher:erzaehler
+    ~ beginnePartie("siliconBay.atomschach")
+    -> END
++ [„Bis später.“]
+    -> END
+
+=== theo_atomschach_danach ===
+{ausgangSiliconBayAtomschach:
+- "sieg":
+    Du hast vorher gezählt. Meine Tabelle sagt, das war der einzige Weg. #sprecher:theo #stimmung:froh
+- "remis":
+    Remis. Beide Könige noch da, das passiert im Atomschach fast nie. #sprecher:theo #stimmung:laechelt
+- else:
+    Ein Schlag zu früh, und alles fliegt. Das steht jetzt auch in meiner Tabelle. #sprecher:theo #stimmung:laechelt
+}
+-> theo_atomschach_angebot
 
 // ---------------------------------------------------------------- Nova
 

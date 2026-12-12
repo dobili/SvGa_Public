@@ -326,7 +326,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-wohnzimmer:„Acht Kinder, ein Heizlüfter",
         "capital-arena-aussen:Dann lacht er, laut, von ganz", "cedar-creek-aussen:Unten im Archiv der",
         "crossroads-raststaette:König der Hügel, von Abe am",
-        "crossroads-raststaette:Königsrennen, von Earl am",
+        "crossroads-raststaette:Königsrennen, {earlGetroffen",
         "crossroads-raststaette:Räuberschach, vom Lagerfeuer",
         "crossroads-raststaette:Tandem, vom Lagerfeuer im",
         "crossroads-raststaette:Blindschach, von Greta an der",

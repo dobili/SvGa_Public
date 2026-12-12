@@ -61,13 +61,19 @@ Das hier ist Königsrennen. Beide Könige laufen bis zur letzten Reihe, und Scha
 Wer zuerst ankommt, zahlt nicht. Und wer unterwegs nur schlagen will, zahlt meistens. #sprecher:earl #stimmung:laechelt
 ->->
 
+// Frühe Varianten (12.12.2026): Wer Königsrennen schon bei Dot gelernt hat, hört die Regel nicht noch einmal.
 === earl_regel_erstmals ===
+{varianteKoenigsrennenGelernt: -> earl_kennt}
 -> earl_regel ->
 {not abschiedGesehen:
     Ein Rennen ohne Angriff. Wie seltsam, und doch. #sprecher:ambrose #stimmung:nachdenklich
     Auch hier gewinnt, wer den Weg kennt. Merk dir, wie der König läuft. #sprecher:ambrose #stimmung:nachdenklich
     Ich habe das Gefühl, du wirst es brauchen. #sprecher:ambrose #stimmung:nachdenklich
 }
+-> earl_angebot
+
+=== earl_kennt ===
+Königsrennen kennst du schon? Dann warst du bei Dot in Desert Springs. Die hält hier bei jeder Fahrt und gewinnt meinen Kaffee. #sprecher:earl #stimmung:lacht
 -> earl_angebot
 
 === earl_angebot ===

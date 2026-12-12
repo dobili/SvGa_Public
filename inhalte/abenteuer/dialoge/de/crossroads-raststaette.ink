@@ -30,6 +30,8 @@ VAR gatterschluessel = false
 VAR varianteDreischachGelernt = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR varianteKoenigsrennenGelernt = false
+VAR earlGetroffen = false
+VAR bellGetroffen = false
 VAR varianteDracheGelernt = false
 VAR varianteAtomschachGelernt = false
 VAR varianteEntenschachGelernt = false
@@ -217,13 +219,13 @@ Was du schon kennst: #sprecher:erzaehler
     König der Hügel, von Abe am Leuchtturm. Ein König steht schon mitten auf dem Brett, wie im Hafen. #sprecher:erzaehler
 }
 {varianteKoenigsrennenGelernt:
-    Königsrennen, von Earl am Diner. Zwei Fernfahrer jagen ihre Könige gerade um die Wette nach oben. #sprecher:erzaehler
+    Königsrennen, {earlGetroffen:von Earl am Diner|aus Dots Garage in Desert Springs}. Zwei Fernfahrer jagen ihre Könige gerade um die Wette nach oben. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
     Schach mit dem Drachen, vom Fest in Summit City. Der Glasdrache wartet neben dem Brett auf seinen Einsatz. #sprecher:erzaehler
 }
 {varianteAtomschachGelernt:
-    Atomschach, von Bell am Geysir. Auf einem Brett fehlt schon die halbe Mitte. #sprecher:erzaehler
+    Atomschach, {bellGetroffen:von Bell am Geysir|aus der Akademie in Silicon Bay}. Auf einem Brett fehlt schon die halbe Mitte. #sprecher:erzaehler
 }
 {varianteEntenschachGelernt:
     Entenschach, von Ray in der Prärie. Die Holzente steht mitten auf e4 und rührt sich nicht. #sprecher:erzaehler

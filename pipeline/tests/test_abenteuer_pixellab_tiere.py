@@ -17,7 +17,7 @@ def test_wahltabelle_passt_zum_tierplan():
     assert {"saugroboter", "drohne", "waschbaer"} <= set(WAHL)
     for art, w in WAHL.items():
         assert w.grund, art
-        assert set(w.zustaende) <= {"sitzen", "schlafen", "grasen"}, art
+        assert set(w.zustaende) <= {"sitzen", "liegen", "schlafen", "grasen"}, art
         assert w.wasser in ("standard", "moor"), art
 
 

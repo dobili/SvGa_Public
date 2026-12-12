@@ -118,7 +118,7 @@ describe("PixelLab-Tierbögen (23.11.2026)", () => {
   it("zeigt das Zustandsbild zum Verhalten, sonst Reihe 0", () => {
     expect(kuh).toBeDefined();
     if (!kuh) return;
-    expect(kuh.zustaende).toEqual(["sitzen", "grasen"]);
+    expect(kuh.zustaende).toEqual(["liegen", "grasen"]);
     expect(standbasis(kuh, "grasen")).toBe(48 + 4);
     expect(standbasis(kuh, "ausweichen")).toBe(0);
   });

@@ -46,6 +46,7 @@
     },
     {
       "moebel": "dd6Bruecke1879",
+      "bodenebene": false,
       "feld": [50, 14],
       "vorn": true,
       "id": "bruecke1879"

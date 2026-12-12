@@ -18,7 +18,6 @@ from pipeline.abenteuer.kopfanteil_gemessen import GEMESSEN
 
 # Erwachsene und Alte über 0,52, Stand 10.12.2026 (Original bleibt); nur streichen, nichts hinzufügen
 BESTAND = {
-    "abe": 0.607,
     "big-joe": 0.556,
     "blaeser": 0.552,
     "bot-amaya": 0.552,
@@ -29,28 +28,18 @@ BESTAND = {
     "bot-david": 0.556,
     "bot-defne": 0.586,
     "bot-dennis": 0.586,
-    "bot-doktor-falk": 0.63,
     "bot-elias": 0.593,
     "bot-ella": 0.586,
     "bot-erik": 0.552,
     "bot-fm-duarte": 0.556,
     "bot-frau-albrecht": 0.593,
     "bot-frau-demir": 0.593,
-    "bot-frau-hoffmann": 0.621,
-    "bot-frau-prof-reich": 0.63,
     "bot-frau-romero": 0.586,
     "bot-frau-schulz": 0.552,
-    "bot-frau-sommer": 0.621,
     "bot-frau-wagner": 0.556,
-    "bot-gm-berglund": 0.621,
     "bot-gm-ivanova": 0.586,
-    "bot-gm-novak": 0.621,
     "bot-gm-okoro": 0.586,
-    "bot-guenter": 0.621,
-    "bot-herr-hartmann": 0.633,
     "bot-herr-krause": 0.586,
-    "bot-herr-kuehn": 0.607,
-    "bot-herr-lorenz": 0.6,
     "bot-herr-vogel": 0.552,
     "bot-herr-wolff": 0.593,
     "bot-herr-yilmaz": 0.571,
@@ -62,18 +51,16 @@ BESTAND = {
     "bot-jana": 0.586,
     "bot-johanna": 0.593,
     "bot-katrin": 0.552,
-    "bot-lars": 0.6,
     "bot-leyla": 0.552,
     "bot-luca": 0.552,
     "bot-mara": 0.586,
     "bot-marco": 0.536,
     "bot-melek": 0.586,
-    "bot-miriam": 0.621,
     "bot-nele": 0.593,
     "bot-nora": 0.586,
     "bot-ole": 0.552,
     "bot-oma-erna": 0.586,
-    "bot-oma-ilse": 0.643,
+    "bot-oma-ilse": 0.536,  # Kopfneubau 12.12.2026 (vorher 0,643)
     "bot-onkel-bernd": 0.586,
     "bot-onkel-otto": 0.552,
     "bot-opa-heinz": 0.533,
@@ -81,7 +68,6 @@ BESTAND = {
     "bot-pia": 0.552,
     "bot-rolf": 0.552,
     "bot-ronja": 0.586,
-    "bot-samira": 0.621,
     "bot-simon": 0.536,
     "bot-svenja": 0.586,
     "bot-tante-hilde": 0.552,
@@ -103,7 +89,7 @@ BESTAND = {
     "statist.musik": 0.538,
     "tobias": 0.552,
 }
-OBERGRENZE_BESTAND = 84
+OBERGRENZE_BESTAND = 70
 PRIVAT = Path(os.environ.get("SVGA_PRIVAT", ""))
 
 

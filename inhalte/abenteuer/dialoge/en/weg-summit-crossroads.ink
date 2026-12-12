@@ -72,11 +72,16 @@ So you count first. Who's attacking, who's defending, what goes up in the air wi
 ->->
 
 === bell_regel_erstmals ===
+{varianteAtomschachGelernt: -> bell_kennt}
 -> bell_regel ->
 {not abschiedGesehen:
     Whoever captures without counting goes up in the air. A lesson I'd have liked to learn sooner, around eighteen fifty-eight. #sprecher:ambrose #stimmung:lachtOhneSpott
     Count attackers and defenders, {held}. Here you just count a few squares further. #sprecher:ambrose #stimmung:laechelt
 }
+-> bell_angebot
+
+=== bell_kennt ===
+You already know Atomic Chess? Then you've met Theo, the boy from Silicon Bay with the spreadsheet. His class was here in the spring. #sprecher:bell #stimmung:lacht
 -> bell_angebot
 
 === bell_angebot ===

@@ -359,7 +359,7 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 ~ bayouOffen = musikhausOffen and (hatGummistiefel or nadelSummitCity > 0)
 {
 - not musikhausOffen:
-    An airboat lies under a tarp at the quay. A note says: “When the music house is open again.” #sprecher:erzaehler
+    An airboat lies under a tarp at the quay. A note says: “Bayou trips and Fog Chess in the morning mist, once the music house is open again.” Below it, a little painted propeller. #sprecher:erzaehler
 - not bayouOffen:
     The marsh path is under water. Without rubber boots you won't get any further. #sprecher:erzaehler
 - else:

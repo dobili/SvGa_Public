@@ -36,6 +36,8 @@ VAR rv_Sein = "Sein"
 VAR held = "Du"
 VAR linGetroffen = false
 VAR theoGetroffen = false
+VAR varianteAtomschachGelernt = false
+VAR ausgangSiliconBayAtomschach = ""
 VAR novaGetroffen = false
 VAR schweigenErklaert = false
 VAR serverraumOffen = false
@@ -318,8 +320,39 @@ The raw data is downstairs in the server room. Nobody locks it, everything here 
 -> END
 
 === theo_alltag ===
+{not varianteAtomschachGelernt: -> theo_atomschach}
 {~You've increased your accuracy by two percent. Not bad for a human.|I believe in numbers, but I believe you too. Weird, right?|ZERO beat itself again today. Is that a win?} #sprecher:theo #stimmung:laechelt
--> END
+-> theo_atomschach_angebot
+
+=== theo_atomschach ===
+~ varianteAtomschachGelernt = true
+Theo turns around on his chair. On the screen a chessboard explodes into little squares. #sprecher:erzaehler #schwenk:theo
+This is Atomic Chess. I learned it on the class trip, up at the geyser, from a ranger called Bell. #sprecher:theo #stimmung:froh
+Whoever captures sets off an explosion: the capturing piece and every piece around the square fly off the board, your own too, only pawns stay. #sprecher:theo #stimmung:laechelt
+I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:theo #stimmung:nachdenklich
+{not abschiedGesehen:
+    A game in which capturing is dangerous. Like a powder keg with rules. #sprecher:ambrose #stimmung:lacht
+}
+-> theo_atomschach_angebot
+
+=== theo_atomschach_angebot ===
++ [“A game of Atomic Chess.”]
+    He pushes the keyboard aside and pulls a board out from under the desk. #sprecher:erzaehler
+    ~ beginnePartie("siliconBay.atomschach")
+    -> END
++ [“See you later.”]
+    -> END
+
+=== theo_atomschach_danach ===
+{ausgangSiliconBayAtomschach:
+- "sieg":
+    You counted first. My spreadsheet says that was the only way. #sprecher:theo #stimmung:froh
+- "remis":
+    A draw. Both kings still there, that almost never happens in Atomic Chess. #sprecher:theo #stimmung:laechelt
+- else:
+    One capture too early, and everything flies. That's in my spreadsheet now too. #sprecher:theo #stimmung:laechelt
+}
+-> theo_atomschach_angebot
 
 // ---------------------------------------------------------------- Nova
 

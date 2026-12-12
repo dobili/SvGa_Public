@@ -30,6 +30,8 @@ VAR gatterschluessel = false
 VAR varianteDreischachGelernt = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR varianteKoenigsrennenGelernt = false
+VAR earlGetroffen = false
+VAR bellGetroffen = false
 VAR varianteDracheGelernt = false
 VAR varianteAtomschachGelernt = false
 VAR varianteEntenschachGelernt = false
@@ -217,13 +219,13 @@ What you already know: #sprecher:erzaehler
     King of the Hill, from Abe at the lighthouse. One king is already standing in the middle of the board, as if in harbor. #sprecher:erzaehler
 }
 {varianteKoenigsrennenGelernt:
-    Racing Kings, from Earl at the diner. Two truckers are racing their kings to the top right now. #sprecher:erzaehler
+    Racing Kings, {earlGetroffen:from Earl at the diner|from Dot's garage in Desert Springs}. Two truckers are racing their kings to the top right now. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
     Chess with the Dragon, from the festival in Summit City. The glass dragon waits beside the board for its moment. #sprecher:erzaehler
 }
 {varianteAtomschachGelernt:
-    Atomic Chess, from Bell at the geyser. One board is already missing half its center. #sprecher:erzaehler
+    Atomic Chess, {bellGetroffen:from Bell at the geyser|from the academy in Silicon Bay}. One board is already missing half its center. #sprecher:erzaehler
 }
 {varianteEntenschachGelernt:
     Duck Chess, from Ray on the prairie. The wooden duck sits right on e4 and won't budge. #sprecher:erzaehler

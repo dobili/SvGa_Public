@@ -35,6 +35,8 @@ VAR nadelDesertSprings = 0
 VAR clubkampfDesertSpringsNadel = 0
 VAR tomasGetroffen = false
 VAR dotGetroffen = false
+VAR varianteKoenigsrennenGelernt = false
+VAR ausgangDesertSpringsKoenigsrennen = ""
 VAR dotOkoroErzaehlt = false
 // Kapitel 45: Stellungsduell ab Hales Läuferzug (Begegnung desertSprings.erinnerung1858, Gegner
 // desertSprings.hale1858); den Ausgang setzt die Hülle (R42).
@@ -516,8 +518,41 @@ Jetzt ist die Partie fertig. #sprecher:dot #stimmung:nachdenklich
 -> END
 
 === dot_alltag ===
+// Frühe Varianten (Wunsch des Autors, 12.12.2026): Dot hat Königsrennen von Earl mitgebracht, dem
+// Fernfahrer am Diner an der Straße nach Summit City (Akt 4); dort bleibt alles wie bisher.
+{not varianteKoenigsrennenGelernt: -> dot_koenigsrennen}
 {~Heute kam ein Brief aus Reykjavík. Mein Gegner hat endlich gezogen, nach vier Monaten.|Briefe sind wie Züge, Liebes. Man schickt sie los und wartet.|Willst du ein Zimmer? Für Schachspieler die Hälfte.} #sprecher:dot #stimmung:laechelt
--> END
+-> dot_koenigsrennen_angebot
+
+=== dot_koenigsrennen ===
+~ varianteKoenigsrennenGelernt = true
+Dot legt den Brief weg und stellt zwei Könige auf ein kleines Brett auf der Theke. #sprecher:erzaehler #schwenk:dot
+Kennst du Königsrennen, Liebes? Das spielen die Fernfahrer im Diner an der Straße nach Summit City. Earl hat es mir beigebracht, als ich einmal auf meinen Reifen gewartet habe. #sprecher:dot #stimmung:laechelt
+Beide Könige laufen bis zur letzten Reihe, und Schach geben ist verboten. Wer zuerst ankommt, gewinnt. #sprecher:dot #stimmung:laechelt
+Bei Earl zahlt der Verlierer den Kaffee. Bei mir nur die Ehre. #sprecher:dot #stimmung:lacht
+{not abschiedGesehen:
+    Ein Wettlauf der Könige. Zu meiner Zeit hätte man das für Unfug gehalten. Es gefällt mir. #sprecher:ambrose #stimmung:laechelt
+}
+-> dot_koenigsrennen_angebot
+
+=== dot_koenigsrennen_angebot ===
++ [„Ein Königsrennen.“]
+    Dot schiebt die Lockenwickler zurecht und dreht das Brett zu dir. #sprecher:erzaehler #schwenk:dot
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
++ [„Bis später.“]
+    -> END
+
+=== dot_koenigsrennen_danach ===
+{ausgangDesertSpringsKoenigsrennen:
+- "sieg":
+    Erster oben. Earl würde dir dafür einen Kaffee ausgeben, Liebes. #sprecher:dot #stimmung:froh
+- "remis":
+    Beide zugleich oben. Das schreibe ich Earl auf eine Postkarte. #sprecher:dot #stimmung:lacht
+- else:
+    Mein König war schneller. Im Rennen zählt jeder Schritt, Liebes. #sprecher:dot #stimmung:laechelt
+}
+-> dot_koenigsrennen_angebot
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dot, dann weiter wie bisher.
 === dot_reihe_danach ===

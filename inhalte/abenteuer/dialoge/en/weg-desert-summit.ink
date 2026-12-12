@@ -62,12 +62,17 @@ First one there doesn't pay. And whoever only wants to capture along the way usu
 ->->
 
 === earl_regel_erstmals ===
+{varianteKoenigsrennenGelernt: -> earl_kennt}
 -> earl_regel ->
 {not abschiedGesehen:
     A race without an attack. How strange, and yet. #sprecher:ambrose #stimmung:nachdenklich
     Here too, the one who knows the way wins. Remember how the king walks. #sprecher:ambrose #stimmung:nachdenklich
     I have a feeling you'll need it. #sprecher:ambrose #stimmung:nachdenklich
 }
+-> earl_angebot
+
+=== earl_kennt ===
+You already know Racing Kings? Then you've been to Dot's in Desert Springs. She stops here every trip and wins my coffee. #sprecher:earl #stimmung:lacht
 -> earl_angebot
 
 === earl_angebot ===

@@ -52,6 +52,7 @@ import { GEHALTEN } from "./begleiterweg";
 import { gehtGerade, reservierteFelder, vorlaufVon } from "./wegregister";
 import { ruhefelder } from "./ruhefelder";
 import { erzeugeRadanimationen, zeigeBegleiterRad } from "./radbild";
+import { setzeBegleiterRaeder } from "./radfahrt";
 import type { Radbilder } from "./radbogen";
 
 /** Ein Punkt in Kartenpixeln. */
@@ -330,6 +331,7 @@ export function richteGefolgeEin(
 ): void {
   const meiden = ruhefelder(daten.moebel ?? [], z?.kachel ?? 1);
   const namen = daten.begleiter ?? [];
+  setzeBegleiterRaeder(namen, Object.keys(daten.rad?.begleiter ?? {})); // Mama hat kein Rad
   const start = daten.begleiterStart ?? {};
   if (!z) return;
   const besetzt = besetzteFelder(z);

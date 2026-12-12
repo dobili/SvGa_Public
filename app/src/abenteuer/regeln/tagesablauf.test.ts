@@ -7,6 +7,7 @@ import ohnesitzbild from "./ohnesitzbild.json";
 import {
   standStattSitz,
   blockZur,
+  festAuf,
   festgehaltene,
   fortgeschickte,
   imBlock,
@@ -93,6 +94,36 @@ describe("Tagesablauf", () => {
     expect(festgehaltene(FIGUREN, z, new Set(["carla"]), {}).has("carla")).toBe(true);
     expect(festgehaltene(FIGUREN, z, new Set(), { clubabend: true }).has("carla")).toBe(true);
     expect(festgehaltene(FIGUREN, z, new Set(), {}).size).toBe(0);
+  });
+
+  it("fest_auf: nur an dem Ort festgehalten, auf jeder anderen Karte fort (Musikhaus-Saal 12.12.2026)", () => {
+    const saal = { wenn: "saalFertig und nicht offen", karte: "mapleFalls.park" };
+    const ablaeufe: Tagesablaeufe = {
+      figuren: { ...ABLAEUFE.figuren, carla: { ...ABLAEUFE.figuren.carla, fest_auf: [saal] } },
+    };
+    const z = personenDerFiguren(FIGUREN, ablaeufe);
+    const jetzt = { saalFertig: true };
+    expect(festAuf(ablaeufe, "mapleFalls.park", jetzt).hier.has("carla")).toBe(true);
+    const aussen = festAuf(ablaeufe, "mapleFalls.aussen", jetzt);
+    expect(aussen.anderswo.has("carla")).toBe(true);
+    // Auf der Außenkarte stellt sie weder die Szene noch die Uhr hin (13 Uhr wäre ihr Arbeitsblock).
+    const karte = nachTagesablauf(karteMitCarla(), {
+      karte: "mapleFalls.aussen",
+      stunde: 13,
+      zuordnung: z,
+      fest: new Set(["carla"]),
+      anderswo: aussen.anderswo,
+      ablaeufe,
+    });
+    const namen = karte.layers.flatMap((e) =>
+      ("objects" in e ? (e.objects ?? []) : []).map((o) => o?.name),
+    );
+    expect(namen).not.toContain("carla");
+    expect(namen).toContain("victor");
+    // Gilt die Bedingung nicht mehr, ist sie wieder frei (Uhr oder Szene).
+    expect(
+      festAuf(ablaeufe, "mapleFalls.aussen", { saalFertig: true, offen: true }).anderswo.size,
+    ).toBe(0);
   });
 
   it("fortgeschickt: alle Figuren der Person tragen ein wenn, keines gilt (Big Joe nach Akt 3)", () => {

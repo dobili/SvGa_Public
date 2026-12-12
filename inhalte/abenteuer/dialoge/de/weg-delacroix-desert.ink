@@ -93,7 +93,7 @@ Am Wanderschild „Desert Springs, 4 Meilen“ hängt eine Rätseltafel, {tagesz
 
 === zurueck_delacroix ===
 // Spieltest Akt 3 (309, Bündel D): Bei der Ankunft klang das wie eine Aufforderung zur Rückfahrt.
-Hinter dir liegt der einsame Bahnsteig, an dem der Wüstenzug hält. Wer will, fährt von dort zurück an die Küste. #sprecher:erzaehler
+Am Fahrplan: Wüstenzug nach Port Delacroix. Der nächste Zug nimmt dich mit zurück an die Küste. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Mira auf dem Stein

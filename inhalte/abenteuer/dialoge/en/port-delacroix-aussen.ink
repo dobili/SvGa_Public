@@ -105,11 +105,11 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 === wuestenzug ===
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
-    The desert train heading west is waiting at the station. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
+    On the timetable: desert train west, stop at the canyon. The train is already waiting. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
     The train travels through the night. #sprecher:erzaehler #uhr:nacht
     Then it rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1
 - else:
-    A westbound train stands at the station. First you want to finish something here. #sprecher:erzaehler
+    The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
 }
 -> END
 

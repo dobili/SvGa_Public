@@ -226,13 +226,13 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 - abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
 - endeAkt3Gesehen: -> bahnhof_fahrten
 - else:
-    Once a day a train stops at the old station. There's a secondhand bookshop in the hall. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
+    The timetable on the platform lists a single train a day: the morning train to Port Delacroix. There's a secondhand bookshop in the hall. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
     -> END
 }
 
 === canyon_tage ===
 ~ brueckeCanyonGesehen = true
-A note hangs at the station: the train from Port Delacroix won't come until the day after tomorrow. #sprecher:erzaehler #schwenk:bahnhof
+A note hangs on the timetable: the train from Port Delacroix won't come until the day after tomorrow. #sprecher:erzaehler #schwenk:bahnhof
 Mira picks you up with a rope over her shoulder. At the rock arch she climbs ahead, you follow, and she calls out every hold. #sprecher:erzaehler #szenenbild:brueckeCanyonKlettern #uhr:10+1
 At night a small fire burns under the arch. Above you the Milky Way; Mira counts shooting stars, and you count along. #sprecher:erzaehler #szenenbild:brueckeCanyonSterne #uhr:nacht
 On the second morning you're back at the station. The morning train will be here soon. #sprecher:erzaehler #szenenbild:aus #uhr:morgen+1 #schwenk:bahnhof
@@ -262,7 +262,7 @@ Black to move. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
+On the timetable: morning train to Port Delacroix and Maple Falls. The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Maple Falls.”} #sprecher:erzaehler

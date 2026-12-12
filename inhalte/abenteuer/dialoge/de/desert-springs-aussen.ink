@@ -226,7 +226,7 @@ Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhne
 - abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
 - endeAkt3Gesehen: -> bahnhof_fahrten
 - else:
-    Am alten Bahnhof hält einmal am Tag ein Zug. In der Halle ist ein Antiquariat. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
+    Am Fahrplan auf dem Bahnsteig steht ein einziger Zug am Tag: der Morgenzug nach Port Delacroix. In der Halle ist ein Antiquariat. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
     -> END
 }
 
@@ -235,7 +235,7 @@ Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhne
 // Mechanik S4), sonst führt der Bahnhof weiter zu bahnhof_ende.
 === canyon_tage ===
 ~ brueckeCanyonGesehen = true
-Am Bahnhof hängt ein Zettel: Der Zug aus Port Delacroix kommt erst übermorgen. #sprecher:erzaehler #schwenk:bahnhof
+Am Fahrplan hängt ein Zettel: Der Zug aus Port Delacroix kommt erst übermorgen. #sprecher:erzaehler #schwenk:bahnhof
 Mira holt dich mit einem Seil über der Schulter ab. Am Felsbogen klettert sie vorn, du hinterher, und sie sagt dir jeden Griff an. #sprecher:erzaehler #szenenbild:brueckeCanyonKlettern #uhr:10+1
 In der Nacht brennt unter dem Bogen ein kleines Feuer. Über euch die Milchstraße; Mira zählt Sternschnuppen, du zählst mit. #sprecher:erzaehler #szenenbild:brueckeCanyonSterne #uhr:nacht
 Am zweiten Morgen stehst du wieder am Bahnhof. Bald kommt der Morgenzug. #sprecher:erzaehler #szenenbild:aus #uhr:morgen+1 #schwenk:bahnhof
@@ -265,7 +265,7 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
+Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler

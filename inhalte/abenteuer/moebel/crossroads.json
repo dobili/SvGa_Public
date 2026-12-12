@@ -1758,8 +1758,8 @@
     },
     "cr12Postkartenwand": {
       "quelle": "spiel/eigene/postkartenwand.png",
-      "quelle_fein": "spiel/eigene/f15/postkartenwand.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/postkartenwand.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

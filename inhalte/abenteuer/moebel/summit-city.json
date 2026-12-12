@@ -199,8 +199,8 @@
     },
     "sc30Muenzfernrohr": {
       "quelle": "spiel/eigene/muenzfernrohr.png",
-      "quelle_fein": "spiel/eigene/f15/muenzfernrohr.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/muenzfernrohr.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -1317,8 +1317,8 @@
     },
     "sc27Latschenkiefer": {
       "quelle": "spiel/eigene/latschenkiefer.png",
-      "quelle_fein": "spiel/eigene/f15/latschenkiefer.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/latschenkiefer.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1396,8 +1396,8 @@
     },
     "sc27Kartenstaender": {
       "quelle": "spiel/eigene/kartenstaender_wander.png",
-      "quelle_fein": "spiel/eigene/f15/kartenstaender_wander.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/kartenstaender_wander.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -1625,8 +1625,8 @@
     },
     "sc12Teekanne": {
       "quelle": "spiel/eigene/teekanne.png",
-      "quelle_fein": "spiel/eigene/f15/teekanne.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/teekanne.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 16,
       "sichtbar_breite": 12,

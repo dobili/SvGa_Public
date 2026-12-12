@@ -956,8 +956,8 @@
     },
     "sd12Steuerstand": {
       "quelle": "spiel/eigene/faehre_steuerstand_m.png",
-      "quelle_fein": "spiel/eigene/faehre_steuerstand_m_f15.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/faehre_steuerstand_m.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 40,
       "kollision": true,
@@ -1176,8 +1176,8 @@
     },
     "fzRettungsinsel": {
       "quelle": "spiel/eigene/faehre_rettungsinsel_m.png",
-      "quelle_fein": "spiel/eigene/faehre_rettungsinsel_m_f15.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/faehre_rettungsinsel_m.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 24,
       "kollision": true,
@@ -1201,8 +1201,8 @@
     },
     "fzRettungsinselR": {
       "quelle": "spiel/eigene/faehre_rettungsinsel_r_m.png",
-      "quelle_fein": "spiel/eigene/faehre_rettungsinsel_r_m_f15.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/faehre_rettungsinsel_r_m.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 24,
       "kollision": true,
@@ -1290,8 +1290,8 @@
     },
     "fzKlampe": {
       "quelle": "spiel/eigene/faehre_klampe.png",
-      "quelle_fein": "spiel/eigene/faehre_klampe_f15.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/faehre_klampe.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,

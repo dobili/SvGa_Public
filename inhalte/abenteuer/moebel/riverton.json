@@ -4761,8 +4761,8 @@
     },
     "rv12TvKamera": {
       "quelle": "spiel/eigene/tv_kamera.png",
-      "quelle_fein": "spiel/eigene/f15/tv_kamera.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/tv_kamera.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

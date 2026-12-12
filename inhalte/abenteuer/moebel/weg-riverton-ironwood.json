@@ -1334,8 +1334,8 @@
     },
     "wr20LattentorZu": {
       "quelle": "spiel/eigene/lattentor_zu.png",
-      "quelle_fein": "spiel/eigene/f15/lattentor_zu.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f25/lattentor_zu.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -1468,6 +1468,8 @@
     },
     "wr12RaetseltafelBlech": {
       "quelle": "spiel/eigene/raetseltafel_blech.png",
+      "quelle_fein": "spiel/eigene/f2/raetseltafel_blech.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

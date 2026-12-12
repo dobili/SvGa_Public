@@ -2190,8 +2190,8 @@
     },
     "gt12Postfaecher": {
       "quelle": "spiel/eigene/postfaecher.png",
-      "quelle_fein": "spiel/eigene/f15/postfaecher.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/postfaecher.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

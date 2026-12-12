@@ -4754,8 +4754,8 @@
     },
     "pd12NotenpultVerbeult": {
       "quelle": "spiel/eigene/notenpult_verbeult.png",
-      "quelle_fein": "spiel/eigene/f15/notenpult_verbeult.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/notenpult_verbeult.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -4804,8 +4804,8 @@
     },
     "pd12FotoOval": {
       "quelle": "spiel/eigene/ovales_foto.png",
-      "quelle_fein": "spiel/eigene/f15/ovales_foto.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/ovales_foto.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 24,
       "kollision": false,

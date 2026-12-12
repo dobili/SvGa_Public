@@ -7,8 +7,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_bergkiefer.png",
-      "quelle_fein": "spiel/eigene/f15/natur_bergkiefer.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f2/natur_bergkiefer.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 64,
       "maske_fein": [
@@ -39,8 +39,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_jungtanne.png",
-      "quelle_fein": "spiel/eigene/f15/natur_jungtanne.png",
-      "fein": 1.5,
+      "quelle_fein": "spiel/eigene/f25/natur_jungtanne.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 48,
       "maske_fein": [

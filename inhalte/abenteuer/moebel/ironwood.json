@@ -2838,6 +2838,8 @@
     },
     "iw27Partieformular": {
       "quelle": "spiel/eigene/partieformular_rahmen.png",
+      "quelle_fein": "spiel/eigene/f25/partieformular_rahmen.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": false,

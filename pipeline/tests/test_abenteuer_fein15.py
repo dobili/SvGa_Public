@@ -33,9 +33,9 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 WURZEL = Path(__file__).resolve().parents[2]
 GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bilder.json"
 FEIN = 1.5
-# Stand 11.12.2026 nach der Wahl des Autors in Mappe 2 (ohne WAHL_ALT); sinkt nur.
-# Scheinwerfer und Serverschrank sind 1×, weil sie auch angeglichen blasser blieben.
-OBERGRENZE = 81
+# Stand 12.12.2026 nach der Wahl des Autors zu Mappe 3 (45 Ausnahmen 2× und 2,5×, privat werkzeuge/fein2.py;
+# drei davon ersetzen ein 1×-Bild, Gründe in arbeit/fein2/bericht.json); sinkt nur.
+OBERGRENZE = 77
 # Wahl des Autors 11.12.2026 (Mappe 2): diese Teile bleiben 1× (Bildname ohne Endung).
 # Kaffeekiosk, Lattentor offen und Waschanlage: Gemini-Neuzeichnung auf der Prüfseite „heute lassen“.
 WAHL_ALT = {
@@ -118,6 +118,18 @@ def ohne_feine_fassung() -> list[str]:
     )
 
 
+# Wahl des Autors 12.12.2026 (Mappe 3): Gemini bis 1,5-fach; Ausnahmen 2× und 2,5× nur nach der Liste der
+# Mappe (privat arbeit/fein2/wahl_mappe3.json). Die Zahl der Einträge mit feinerer Fassung steht hier fest,
+# damit keine Ausnahme ohne Wahl hinzukommt.
+AUSNAHMEN_FEINER = {2.0: 40, 2.5: 11}
+
+
+def test_ausnahmen_feiner_nur_nach_mappe3():
+    """Einträge mit fein 2 oder 2,5: genau die gewählten (neue Ausnahmen brauchen die Wahl des Autors)."""
+    zahlen = {f: sum(1 for e in lade_moebel().values() if e.get("fein") == f) for f in AUSNAHMEN_FEINER}
+    assert zahlen == AUSNAHMEN_FEINER
+
+
 def test_gemini_teile_mit_feiner_fassung():
     offen = ohne_feine_fassung()
     assert len(offen) <= OBERGRENZE, f"{len(offen)} Gemini-Teile ohne feine Fassung (Obergrenze {OBERGRENZE})"
@@ -174,6 +186,46 @@ def _deckung(heute, bild) -> tuple[float, float, int]:
     return float(iou), float((fa & fn).sum() / max(1, (fa | fn).sum())), versatz
 
 
+# Hülle (Wahl des Autors 12.12.2026, alle Gemini-Teile 2-fach): Dünne Formen (kahle Zweige, Stative,
+# Pfosten) bedecken in feiner Fassung weniger Fläche als die groben 1×-Klötzchen, obwohl Umriss und Fuß
+# gleich sind; die Deckung fiel bis 0,45. Darum gilt auch: Beide Umrisse um einen Spielpixel geweitet
+# decken den jeweils anderen zu HUELLE_MIN, die Fußspalten (geweitet) überlappen zu HUELLE_FUSS, die
+# Unterkante liegt gleich. Kollision und Sortierlinie stehen in Spielpixeln und bleiben gültig.
+HUELLE_MIN = 0.9
+HUELLE_FUSS = 0.7
+
+
+def _huelle(heute, bild) -> tuple[float, float, int]:
+    """Kleinere Abdeckung der geweiteten Umrisse, Überlappung der geweiteten Fußspalten, Versatz unten."""
+    import numpy as np
+    from PIL import Image
+    from scipy.ndimage import binary_dilation
+
+    f = max(1, round(bild.width / heute.width))
+    alt = np.array(heute.convert("RGBA").resize(bild.size, Image.Resampling.NEAREST))[..., 3] > 0
+    neu = np.array(bild.convert("RGBA"))[..., 3] > 0
+    kern = np.ones((2 * f + 1, 2 * f + 1), bool)
+    weit_a, weit_n = binary_dilation(alt, kern), binary_dilation(neu, kern)
+    decken = min((alt & weit_n).sum() / max(1, alt.sum()), (neu & weit_a).sum() / max(1, neu.sum()))
+    za, zn = np.nonzero(alt.any(1))[0], np.nonzero(neu.any(1))[0]
+    unten = int(za.max()) if len(za) else 0
+    versatz = abs(unten - int(zn.max())) if len(zn) else unten
+    band = slice(max(0, unten - DECKUNG_FUSS * f + 1), unten + 1)
+    reihe = np.ones(2 * f + 1, bool)
+    fa, fn = binary_dilation(alt[band].any(0), reihe), binary_dilation(neu[band].any(0), reihe)
+    return float(decken), float((fa & fn).sum() / max(1, (fa | fn).sum())), versatz
+
+
+def deckung_bestanden(heute, bild) -> tuple[bool, str]:
+    """Deckung (streng) oder Hülle bestanden? Mit Text der Werte (auch für privat werkzeuge/fein2.py)."""
+    iou, fuss, versatz = _deckung(heute, bild)
+    if iou >= DECKUNG_MIN and fuss >= DECKUNG_MIN and not versatz:
+        return True, ""
+    decken, hfuss, versatz = _huelle(heute, bild)
+    gut = decken >= HUELLE_MIN and hfuss >= HUELLE_FUSS and not versatz
+    return gut, f"Deckung {iou:.2f}, Fuß {fuss:.2f}, Hülle {decken:.2f}, Fuß geweitet {hfuss:.2f}, ±{versatz}"
+
+
 @pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")
 def test_deckungsgleich():
     """Vorgabe des Autors 11.12.2026: Kollision, Sortierlinie, Teilbereiche usw. passen unverändert,
@@ -186,9 +238,9 @@ def test_deckungsgleich():
         if fein in DECKUNG_AUSNAHMEN:
             continue
         with Image.open(privat / quelle) as heute, Image.open(privat / fein) as bild:
-            iou, fuss, versatz = _deckung(heute, bild)
-        if iou < DECKUNG_MIN or fuss < DECKUNG_MIN or versatz:
-            abweichend.append(f"{fein}: Deckung {iou:.2f}, Fuß {fuss:.2f}, Unterkante ±{versatz}")
+            gut, text = deckung_bestanden(heute, bild)
+        if not gut:
+            abweichend.append(f"{fein}: {text}")
     assert len(abweichend) <= DECKUNG_OBERGRENZE, "\n".join(abweichend)
 
 

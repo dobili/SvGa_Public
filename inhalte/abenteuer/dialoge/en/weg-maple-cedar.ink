@@ -277,8 +277,10 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
         -> END
     }
     ~ gatterOffenGesehen = true
-    The gate stands ajar. Behind it a man in a straw hat waves. #sprecher:erzaehler
-    “You solved the board, didn't you? Come on in, gate shut.” #sprecher:erzaehler
+    // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
+    // Jetzt hängt sein Zettel auch hier, und er fragt.
+    The gate stands ajar. A note on the post: “Whoever solved the board at the edge of town may help.” #sprecher:erzaehler
+    Behind it a man in a straw hat waves. “About the note? Solved the board?” You nod. “Then come on in, gate shut.” #sprecher:erzaehler
     -> END
 - else:
     The gate is shut. A note on the post: “Cows got loose. Out looking. W. Miller.” #sprecher:erzaehler
@@ -348,7 +350,8 @@ A sheet of paper is stuck in the ditch next to the farm, damp with dew. #spreche
 // Runde 11: Kein Buchverweis (Entscheidung vom 10.11.2026, Befund in 22_Dialogpruefung.md); ein
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
 A loose page with a drawn position. Someone has written “White to move” underneath in pencil. #sprecher:erzaehler
-In the margin, smaller: “Finder, please bring to the lakeshore.” #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Der Sammler stempelt jede Seite mit einer festen Anschrift, bevor er sie verliert.
+In the margin, a small stamp: “Collection W. Finder, please bring to the lighthouse on the Great Lakes.” #sprecher:erzaehler
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")

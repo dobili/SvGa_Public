@@ -18,6 +18,9 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
+VAR sturmErlebt = false
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR buchseiten = 0
 VAR finchFiguren = 0
@@ -160,7 +163,8 @@ We call it the Twister. It always stands exactly where you wanted to go. #sprech
 -> ray_angebot
 
 === ray_angebot ===
-The sky's turning green. Into the cellar! #sprecher:rayCastillo #stimmung:lacht
+{sturmErlebt:The wind still hasn't let up. Another one down in the cellar?|The sky's turning green. Into the cellar!} #sprecher:rayCastillo #stimmung:lacht
+~ sturmErlebt = true
 + [“Let's play with the Twister.”]
     Downstairs: a table, a board and a wooden duck. Above you the wind howls. #sprecher:erzaehler
     ~ beginnePartie("wegSummitCrossroads.entenschach")
@@ -266,6 +270,10 @@ A thick tuft of brown fur hangs on the fence. #sprecher:erzaehler
 === sturmkeller ===
 {varianteEntenschachGelernt:
     The storm cellar hatch is open. Downstairs: a table, a board and a wooden duck. #sprecher:erzaehler
+    {tageszeit == "abend" or tageszeit == "nacht":
+        It's dark downstairs, the cellar is empty. In the evenings people play over by the geyser. #sprecher:erzaehler
+        -> END
+    }
     + [Climb down and play with Ray]
         -> ray_angebot
     + [Walk on]
@@ -288,8 +296,13 @@ The boardwalk leads back, uphill to Summit City. #sprecher:erzaehler
 {geysirblitzBelohnt: -> geysirblitz_danach}
 {wegSummitCrossroadsGeysirblitzBestanden: -> geysirblitz_ende}
 {geysirblitzGesehen: -> geysirblitz_angebot}
+{tageszeit == "abend" or tageszeit == "nacht":
+    The benches on the platform are empty. The school class comes back tomorrow morning. #sprecher:erzaehler
+    -> END
+}
 ~ geysirblitzGesehen = true
-On the platform at the big geyser, a school class sits on the benches, boards on their knees. A ranger stands in front of them with a watch. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
+On the platform at the big geyser, boards lie on the empty benches; the school class is gathering around its teacher. A ranger stands in front of them with a watch. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     I'm Bell, the ranger here. You're just in time. #sprecher:bell #stimmung:froh
@@ -312,14 +325,14 @@ Six endgames. Whoever's done before the water comes gets my badge – are you in
 
 === geysirblitz_ende ===
 ~ geysirblitzBelohnt = true
-Behind you something hisses, then a white column rises into the sky. The class cheers. #sprecher:erzaehler
+Behind you something hisses, then a white column rises into the sky. Bell cheers like a kid. #sprecher:erzaehler
 Done before the water. Not many manage that. #sprecher:bell #stimmung:froh
 Bell pins a brass badge on your jacket. #sprecher:erzaehler
 ~ gibFund("rangerabzeichen")
 -> END
 
 === geysirblitz_danach ===
-{~The class wants to know if you're coming back next year.|Old Patience is punctual. More punctual than any bus.|There's a permit application on the info board. Read it if you want to get angry.} #sprecher:bell #stimmung:laechelt
+{~The class wanted to know if you're coming back next year.|Old Patience is punctual. More punctual than any bus.|There's a permit application on the info board. Read it if you want to get angry.} #sprecher:bell #stimmung:laechelt
 -> END
 
 === geysir_ausbruch ===

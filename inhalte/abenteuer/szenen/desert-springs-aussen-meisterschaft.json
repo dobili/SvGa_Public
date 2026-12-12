@@ -1237,7 +1237,8 @@
         [38, 14]
       ],
       "enden": ["rand", "station"],
-      "dichte": "stadt"
+      "dichte": "stadt",
+      "bilder": ["pkw_grey", "pkw_orange", "pkw_red"]
     },
     {
       "name": "vonDerTankstelle",
@@ -1249,7 +1250,8 @@
         [0, 18]
       ],
       "enden": ["station", "rand"],
-      "dichte": "stadt"
+      "dichte": "stadt",
+      "bilder": ["pkw_grey", "pkw_orange", "pkw_red"]
     },
     {
       "name": "wuestenzug",
@@ -1264,7 +1266,8 @@
       ],
       "enden": ["rand", "station"],
       "dichte": "land",
-      "takt": [240, 480]
+      "takt": [240, 480],
+      "bilder": ["lok+personenwagen+personenwagen"]
     }
   ]
 }

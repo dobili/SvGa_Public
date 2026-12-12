@@ -103,6 +103,8 @@ Netze hängen zum Trocknen am Gestell. In einem ist ein Loch, groß wie eine Fau
 ~ leuchtfeuerAuftrag = true
 Das Leuchtfeuer auf der Felsspitze ist dunkel. Im Kasten fehlt die Batterie. #sprecher:erzaehler
 Seit dem Herbststurm ist es aus. Die Batterie gibt es nur drüben in Silicon Bay. #sprecher:delphine #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): Delphine bittet darum, die Fischerkasse zahlt (Münzen der Quest).
+Bei Winterwind fahren die Fischer sonst im Dunkeln heim. Bringst du eine mit? Wer es wieder anmacht, bekommt die Fischerkasse, sie liegt im Kasten unter dem Feuer. #sprecher:delphine #stimmung:nachdenklich
 -> END
 
 === leuchtfeuer_einsetzen ===
@@ -110,6 +112,7 @@ Seit dem Herbststurm ist es aus. Die Batterie gibt es nur drüben in Silicon Bay
 - hatBatterie:
     ~ leuchtfeuerAn = true
     Du setzt die Batterie ein. Das Leuchtfeuer flackert, dann blinkt es über die Bucht. #sprecher:erzaehler
+    Unten im Kasten liegt der Beutel mit der Fischerkasse, wie Delphine gesagt hat. #sprecher:erzaehler
 - else:
     Ohne Batterie bleibt das Leuchtfeuer dunkel. #sprecher:erzaehler
 }

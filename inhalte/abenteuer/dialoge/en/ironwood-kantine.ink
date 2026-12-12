@@ -141,6 +141,13 @@ And when you see your mother: Big Joe says hello. #sprecher:bigJoe #stimmung:lae
 And that he's sorry. #sprecher:bigJoe #stimmung:ernst #pause:2
 Sorry for what? #sprecher:juno #stimmung:ueberrascht
 You don't know. #sprecher:erzaehler
+// Plausibility act 2 (11.12.2026): what became of the friendly tournament was only heard by those
+// who spoke to Big Joe twice. Now Juno asks at the first meeting; Big Joe is glad of the change of subject.
+~ turnierErklaert = true
+He doesn't answer. He nudges the steel board straight, a hand's width. #sprecher:erzaehler
+And the friendly tournament? Four boards, the coach wrote. #sprecher:juno #stimmung:nachdenklich
+Your coach called it off this morning. No signature, no bus. #sprecher:bigJoe #stimmung:nachdenklich
+But whoever's already here gets to play. So that's our tournament. #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 === big_joe_reihe_offen ===
@@ -257,7 +264,7 @@ Big Joe laughs so loudly the windows rattle. #sprecher:erzaehler
 // Das Stahlbrett steht seit dem Kauf in seiner Garage (ironwood-aussen.kauf).
 === big_joe_nach_kauf ===
 Big Joe sits on a chair between the boxes, tearing off packing tape. The sound echoes through the empty room. #sprecher:erzaehler
-{~The garage is cramped, pal, but it's ours. I'm only here to fetch what belongs to us.|Thirty years, pal. And the boxes got packed in two hours.|Laurie said she'll help paint. The garage is getting green, like the railing at Ruth's.} #sprecher:bigJoe #stimmung:nachdenklich
+{~The garage is cramped, pal, but it's ours. I'm only here to fetch what belongs to us.|Thirty years, pal. And the boxes got packed in two hours.|Laurie said she'll help paint. The garage is getting green, like the flower boxes at Ruth's.} #sprecher:bigJoe #stimmung:nachdenklich
 + {mamaSpielt and not feierGesehen} [“Is there still going to be a party?”]
     // Wer die Feier abgelehnt hat, kann sie nachholen (Nebenquest ironwood.feier), jetzt in der Garage.
     In the garage, pal. We've still got ham. #sprecher:bigJoe #stimmung:lacht

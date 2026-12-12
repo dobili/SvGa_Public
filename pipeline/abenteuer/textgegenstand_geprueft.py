@@ -9,6 +9,11 @@ Abhängigkeiten: keine.
 """
 
 GEPRUEFT: dict[str, str] = {
+    "menge:Plakat an Laterne:riverton-aussen.ankunft@riverton.aussen": (
+        "Akt 2 (S1, 11.12.2026): In allen Fassungen bis zum Ende tragen alle 12 Laternen ein Plakat "
+        "(rv12LaternePlakat). Nur die Nachspiel-Fassung (nach dem Finale) hat schlichte Laternen, weil "
+        "Perfect Move fort ist; die Ankunft läuft nur beim ersten Kommen (ankunftRivertonGesehen)"
+    ),
     "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe@wegGhostCapital.leuchtturm": (
         "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
         "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"

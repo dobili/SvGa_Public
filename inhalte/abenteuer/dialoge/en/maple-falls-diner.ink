@@ -112,7 +112,7 @@ When you pay, you hear it a third time. #sprecher:erzaehler
 
 === hector_d ===
 Hector is wiping the counter. He's been wiping it for a long time, in the same spot. #sprecher:erzaehler
-{dinerAbendErlebt:The man in the suit was back. This time he didn't ask about the school.|The other day a guy sat here. Suit, two phones, no smile.} #sprecher:hector #stimmung:nachdenklich
+{dinerAbendErlebt:The man in the suit was back. This time he didn't ask about the school.|The other day a guy sat here. Suit, two phones, a smile that doesn't reach his eyes.} #sprecher:hector #stimmung:nachdenklich
 He wanted to know what I pay for the lease. And how long the contract still runs. #sprecher:hector #stimmung:nachdenklich
 * [“What did you tell him?”]
     The truth. That I don't know. #sprecher:hector #stimmung:nachdenklich

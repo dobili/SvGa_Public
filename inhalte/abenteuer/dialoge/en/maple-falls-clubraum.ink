@@ -496,6 +496,8 @@ A black car pulls up in front of the school. A man gets out, a phone at his ear,
 Then he's standing in the doorway and comes in, {rivalin:a girl|a boy} behind him. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
 Coach Delgado has zipped her tracksuit jacket all the way up. #sprecher:erzaehler
 The man shakes everyone's hand, yours too. He has a friendly, tired face. #sprecher:erzaehler #gehe:haleClub>held
+// Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
+Graham Hale. Pleased to meet you. #sprecher:grahamHale #stimmung:laechelt
 A program that never gets sick and never loses patience. Perfect Move. #sprecher:grahamHale #stimmung:laechelt
 Chess for the future. #sprecher:grahamHale #stimmung:laechelt
 What does it cost? #sprecher:coachDelgado #stimmung:nachdenklich
@@ -591,8 +593,12 @@ While the others pack up, you take the board out of your bag and lay it on a des
 // Roman, Kapitel 9 (neu): {held} schreibt das Ziel selbst ins Tagebuch, als Handlung statt als
 // Menüeintrag. schreibeTagebuch zeigt die Seite mit Schreibanimation (Text
 // tagebuch.eintrag.besserWerden, „Ich will besser werden.“).
-- Juno left the club journal out for you, open at your page. You turn to a new one. #sprecher:erzaehler #musik:aus
-In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch
+// Plausibilität Akt 1 (11.12.2026): Den Plan „Freitag zu Fuß, Nacht in der Bibliothek“ nannte bisher
+// erst {held} zu Hause (maple-falls-wohnzimmer.aufbruch). Juno schlägt ihn hier vor, auf dem Hauptweg.
+- Saturday we play in Cedar Creek. The advance party always goes on Friday, on foot, and sleeps in the library. #sprecher:juno #stimmung:froh #schwenk:junoClub
+Are you coming? I know the way. #sprecher:juno #stimmung:laechelt
+Juno left the club journal out for you, open at your page. You turn to a new one. #sprecher:erzaehler #musik:aus
+In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch #schwenk:held
 ~ schreibeTagebuch("besserWerden")
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
 Your phone buzzes. Mom: “Coach Delgado called. Come home, I'm in the living room.” #sprecher:erzaehler #klang:handy

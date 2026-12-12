@@ -279,8 +279,10 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
         -> END
     }
     ~ gatterOffenGesehen = true
-    Das Gatter steht einen Spalt offen. Dahinter winkt ein Mann mit Strohhut. #sprecher:erzaehler
-    „Du hast die Tafel gelöst, oder? Komm rein, Gatter zu.“ #sprecher:erzaehler
+    // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
+    // Jetzt hängt sein Zettel auch hier, und er fragt.
+    Das Gatter steht einen Spalt offen. Am Pfosten ein Zettel: „Wer die Tafel am Ortsausgang gelöst hat, darf helfen.“ #sprecher:erzaehler
+    Dahinter winkt ein Mann mit Strohhut. „Wegen dem Zettel? Die Tafel gelöst?“ Du nickst. „Dann komm rein, Gatter zu.“ #sprecher:erzaehler
     -> END
 - else:
     Das Gatter ist zu. Am Pfosten ein Zettel: „Kühe ausgebüxt. Bin suchen. W. Miller.“ #sprecher:erzaehler
@@ -350,7 +352,8 @@ Im Graben neben dem Hof steckt ein Blatt Papier, feucht vom Tau. #sprecher:erzae
 // Runde 11: Kein Buchverweis (Entscheidung vom 10.11.2026, Befund in 22_Dialogpruefung.md); ein
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
 Eine lose Seite mit einer gezeichneten Stellung. Jemand hat mit Bleistift „Weiß zieht“ darunter geschrieben. #sprecher:erzaehler
-Am Rand, kleiner: „Finder bitte ans Seeufer.“ #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Der Sammler stempelt jede Seite mit einer festen Anschrift, bevor er sie verliert.
+Am Rand ein kleiner Stempel: „Sammlung W. Finder bitte zum Leuchtturm an den Großen Seen.“ #sprecher:erzaehler
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")

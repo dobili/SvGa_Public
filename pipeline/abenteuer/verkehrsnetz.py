@@ -25,7 +25,7 @@ STRASSENBOEDEN = {"asphalt", "asphaltMitte", "asphaltMitteSenkrecht", "landstras
 # Ziele, an denen eine Route enden darf, ohne den Rand zu erreichen (Name des Möbels enthält es).
 ENDZIELE = ("Bahnhof", "Bahnsteig", "Depot", "Garage", "Prellbock", "Tankstelle")
 ENDZIEL_NAH = 2  # Felder zwischen Routenende und Endziel
-RAND_NAH = 1  # Felder zwischen Routenende und Kartenrand (Randspalte zählt mit)
+RAND_NAH = 0  # „rand“ heißt genau auf dem Kartenrand, wie kartenverkehr.py von S4 prüft
 FAHRWEG_ARTEN = {"gleis", "bruecke"}  # Möbel, die die Fahrbahn bilden und sie nicht sperren
 
 

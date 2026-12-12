@@ -842,7 +842,7 @@ Nora compares your position with the page and nods. Knight beside knight, the wa
 Someone stayed here who practiced knight moves. With a blacksmith, I'd guess. #sprecher:botNora #stimmung:laechelt
 Nora carefully separates the page from the binding and hands it to you. #sprecher:erzaehler
 ~ gibFund("gaestebuchseite")
-For Mr. Pruitt. He'll put it next to the parish register. I'll keep clearing out. #sprecher:botNora #stimmung:laechelt
+For Mr. Pruitt. I'll take it over to him right away, he'll put it next to the parish register. I'll keep clearing out. #sprecher:botNora #stimmung:laechelt
 {gefundenUmschlag:“A. W., New Orleans.” And the envelope from Ironwood: “Mr. A. Whitlock, Esq.”|“A. W., New Orleans, with board.” A name, a place, a time.} That's enough for a sign. #sprecher:erzaehler
 Now to the stone: down Main Street, all the way at the back of the cemetery. Mr. Pruitt will follow with the hammer. #sprecher:erzaehler
 -> END

@@ -70,6 +70,8 @@ VAR tageszeit = "tag"
 // briefKetteringZugestellt diese Datei (kettering_brief).
 VAR saeckeBriefe = false
 VAR briefKetteringZugestellt = false
+// Aus maple-falls-park.ink (Abschrift des Briefs von A. W.); hier nur gelesen (ende_akt1, Wahl „Die Fernpartie“).
+VAR abernathyBrief = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -277,7 +279,9 @@ Ich habe mein ganzes Leben geglaubt, man müsse wählen. Hale hat richtig gespie
 * [Zuhören]
 - Er hat gewonnen. Und ich habe mir gesagt, dass es das wert war. #sprecher:ambrose #stimmung:bitter #pause
 Ich hatte sie fast. Die eine Partie – auf diesem Brett. #sprecher:ambrose #stimmung:nachdenklich
-* [„Die Fernpartie.“]
+// Plausibilität Akt 1 (11.12.2026): Von der Fernpartie weiß {held} nur durch Abernathys Abschrift.
+* {abernathyBrief} [„Die Fernpartie.“]
+* {not abernathyBrief} [„Welche Partie?“]
 * [Auf das Brett sehen]
 - Gegen ihn. Per Brief. #sprecher:ambrose #stimmung:nachdenklich
 Jeder Zug tagelang unterwegs, manchmal Wochen. #sprecher:ambrose #stimmung:nachdenklich
@@ -377,10 +381,11 @@ Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #s
 // gefundenSchluessel setzt die Hülle bei gibFund (regeln/dialogvariablen.ts). Runde 11 (VC84,
 // VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
 {nachtImLesesaal and tageszeit == "morgen": Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
-Du bückst dich am Schilf neben dem Steg. Zwischen den Halmen steckt etwas Rostiges: ein großer Schlüssel mit einem runden Griff. #sprecher:erzaehler
+// Plausibilität Akt 1 (11.12.2026): erst der Anlass (etwas blitzt), dann das Bücken; Rosa sagt, warum er niemandem fehlt.
+Im Schilf neben dem Steg blitzt etwas, wo das Wasser die Halme bewegt. Du bückst dich: ein großer Schlüssel mit einem runden Griff, rostig bis auf eine blanke Stelle. #sprecher:erzaehler
 // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
 {not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut, die Angel im Halter neben sich, und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
-Den hat ein Angler verloren. Vor zwei Jahren schon. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
+Den hat ein Angler verloren. Vor zwei Jahren schon. Er ist nie wiedergekommen. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
 Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
 ~ gibFund("schluessel")
 -> END
@@ -522,13 +527,15 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
 Der Bus nach Maple Falls. Der Motor tuckert im Leerlauf. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
-    Der Bus fährt um sieben. Bis dahin ist noch Zeit. #sprecher:erzaehler
+    // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
+    Um sieben fährt der Bus das Team zurück. Vorher muss Mr. Kettering ohnehin nach Maple Falls zum Tanken; wer will, fährt mit. #sprecher:erzaehler
 - else:
     // Lektorat der Lesefassung, 17.11.2026: nicht mehr „fährt jede Stunde“; in Maple Falls hängt der
     // Zettel „Mr. Kettering fährt nach Cedar Creek nur samstags“, deshalb gehen die beiden zu Fuß.
     Die Haltestelle von Cedar Creek. {teamAngekommen:Das Auswärtsspiel läuft noch.|Morgen ist der Clubkampf.} #sprecher:erzaehler
     // Lektorat Akt 1, 17.11.2026: Am Freitag steht Mr. Kettering schon hier, obwohl er „nur samstags“
     // nach Cedar Creek fährt. Er wohnt im Ort; die Fahrt hinüber am Freitag ist seine Leerfahrt.
+    {teamAngekommen: Mr. Kettering muss ohnehin nach Maple Falls zum Tanken. Um sieben holt er das Team wieder ab. #sprecher:erzaehler}
     {not teamAngekommen: Mr. Kettering wohnt hier. Heute fährt er den Bus leer nach Maple Falls, morgen früh bringt er das Team. #sprecher:erzaehler}
 }
 // Lektorat 19.11.2026: Nach dem Gespräch mit Kettering zurück zu den Wahlen, ohne die Einleitung.

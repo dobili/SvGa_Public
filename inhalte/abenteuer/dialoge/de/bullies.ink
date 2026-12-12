@@ -119,18 +119,14 @@ Drei von ihnen, und alle spielen, als liefe ihnen die Zeit davon. #sprecher:erza
 
 === clique_erster ===
 Einer von dreien hat zum ersten Mal nichts gesagt. #sprecher:erzaehler
-// Wo die übrigen stehen (naechsterschritt: der nächste Schritt nennt Person und Ort).
-{not bullyZaneBesiegt: Zane hängt in der Bahnhofshalle von Riverton herum. #sprecher:erzaehler}
-{not bullyRaeBesiegt: Rae spielt am Hafen von Silicon Bay. #sprecher:erzaehler}
-{not bullyKipBesiegt: Kip steht auf dem Vorplatz der Capital Arena. #sprecher:erzaehler}
+// Wo die übrigen stehen, sagt seit 11.12.2026 (Plausibilität Akt 2) der Verlierer selbst nach der
+// Rückkehr aus clique_sieg (naechsterschritt: der nächste Schritt nennt Person und Ort).
 ->->
 
 === clique_zweiter ===
 Zwei von dreien. Die Clique wird leiser. #sprecher:erzaehler
-// Wo die übrigen stehen (naechsterschritt: der nächste Schritt nennt Person und Ort).
-{not bullyZaneBesiegt: Zane hängt in der Bahnhofshalle von Riverton herum. #sprecher:erzaehler}
-{not bullyRaeBesiegt: Rae spielt am Hafen von Silicon Bay. #sprecher:erzaehler}
-{not bullyKipBesiegt: Kip steht auf dem Vorplatz der Capital Arena. #sprecher:erzaehler}
+// Wo die übrigen stehen, sagt seit 11.12.2026 (Plausibilität Akt 2) der Verlierer selbst nach der
+// Rückkehr aus clique_sieg (naechsterschritt: der nächste Schritt nennt Person und Ort).
 ->->
 
 === clique_dritter ===
@@ -169,9 +165,11 @@ Nettes Schach hat gewonnen. Das kleb ich ein, mit extra viel Glitzer. #sprecher:
 ~ bullyZaneGetroffen = true
 ~ bullyZaneAngesprochen = bullyZaneAngesprochen + 1
 {angesprochen:Ein Junge im schwarzen Kapuzenpulli stellt sich dir in den Weg, das Handy in der Hand.|Der Junge im schwarzen Kapuzenpulli sieht nicht mal vom Handy auf.} #sprecher:erzaehler
-Du bist doch aus dem Club in Maple Falls. Die mit der Bedenkzeit. #sprecher:zane #stimmung:lacht
+// Plausibilität Akt 2 (11.12.2026): Zane weiß Club und Glitzerheft, weil er hinsieht: Nadel an der
+// Jacke, Juno daneben oder vorhin mit {held} am Bahnhof.
+Maple Falls, steht auf der Nadel an deiner Jacke. Du bist aus dem Club da. Die mit der Bedenkzeit. #sprecher:zane #stimmung:lacht
 Ich bin Zane. Drei Minuten, keine Sekunde mehr. Ihr spielt noch mit Bedenkzeit wie Opa, oder? #sprecher:zane #stimmung:lacht
-Und deine Freundin mit dem Glitzerheft klebt die Partien ein. Süß. Nett, langweilig, Schach für Wartezimmer. #sprecher:zane #stimmung:lacht
+{junoDabei():Und deine Freundin da mit dem Glitzerheft klebt die Partien ein, oder? Süß. Nett, langweilig, Schach für Wartezimmer.|Und deine Freundin mit dem Glitzerheft, hab ich vorhin mit dir gesehen, klebt die Partien ein, oder? Süß. Nett, langweilig, Schach für Wartezimmer.} #sprecher:zane #stimmung:lacht
 -> zane_gegen ->
 -> clique ->
 Rae und Kip spielen wie ich. Wenn du mich schlägst, hören sie vielleicht mal zu. Wirst du aber nicht. #sprecher:zane #stimmung:lacht
@@ -252,6 +250,10 @@ Zane sieht aufs Brett. Dann aufs Handy. Dann wieder aufs Brett. Er sagt nichts. 
 Lag nur am Handy. Das hat vibriert. #sprecher:zane #stimmung:bitter
 {bullyRaeBesiegt and bullyKipBesiegt: Okay. Okay. Vielleicht ist Bedenkzeit doch nicht nur für Opas. #sprecher:zane #stimmung:bitter}
 -> clique_sieg ->
+{besiegtZahl() < 3:
+    {not bullyRaeBesiegt: Rae spielt am Hafen von Silicon Bay. Die bringt dir Tempo bei. #sprecher:zane #stimmung:bitter}
+    {not bullyKipBesiegt: Und Kip steht auf dem Vorplatz der Capital Arena. Gegen den reicht keine Bedenkzeit. #sprecher:zane #stimmung:bitter}
+}
 -> zane_ende
 
 === zane_remis ===
@@ -395,6 +397,10 @@ Rae vergisst die Kaugummiblase. Sie fällt ihr leise in sich zusammen. #sprecher
 Das Brett war schief. Echt jetzt. #sprecher:rae #stimmung:bitter
 {bullyZaneBesiegt and bullyKipBesiegt: Okay. Häuschen halten manchmal. Sag's keinem. #sprecher:rae #stimmung:bitter}
 -> clique_sieg ->
+{besiegtZahl() < 3:
+    {not bullyZaneBesiegt: Zane hängt in der Bahnhofshalle von Riverton herum. Der filmt dich wenigstens. #sprecher:rae #stimmung:bitter}
+    {not bullyKipBesiegt: Und Kip steht auf dem Vorplatz der Capital Arena. Bei dem ist dein Glück vorbei. #sprecher:rae #stimmung:bitter}
+}
 -> rae_ende
 
 // Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.
@@ -520,6 +526,10 @@ Kip schiebt die Sonnenbrille wieder auf die Nase. Er sagt eine Weile nichts. #sp
 Lag nur am Handy. Hab eine Nachricht gekriegt. #sprecher:kip #stimmung:bitter
 {bullyZaneBesiegt and bullyRaeBesiegt: Alle drei. Okay. Vielleicht spielen wir mal mit mehr Zeit. Nur so. Zum Testen. #sprecher:kip #stimmung:bitter}
 -> clique_sieg ->
+{besiegtZahl() < 3:
+    {not bullyZaneBesiegt: Zane hängt in der Bahnhofshalle von Riverton herum. Frag den mal, wie man verliert. #sprecher:kip #stimmung:bitter}
+    {not bullyRaeBesiegt: Rae spielt am Hafen von Silicon Bay. Die wartet schon auf dich. #sprecher:kip #stimmung:bitter}
+}
 -> kip_ende
 
 // Nach jeder Rückmeldung (Spieltest der Simulation, 10.12.2026): Fassung und Ergebnisse leeren.

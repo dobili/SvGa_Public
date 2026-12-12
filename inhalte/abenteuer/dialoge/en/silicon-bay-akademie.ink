@@ -42,6 +42,8 @@ VAR serverraumOffen = false
 VAR reiheTheoBestanden = false
 VAR reiheNovaBestanden = false
 VAR siliconBayAuswertungBestanden = false
+// Setzt silicon-bay-lobby.ink, wenn {rivale} sagt, dass Theo den Weg zu den Rohdaten kennt.
+VAR victorFalschGesagt = false
 VAR ohrempfaengerGefunden = false
 VAR zeroTabletGeschenkt = false
 VAR ausgangSiliconBayClubkampf = ""
@@ -226,7 +228,7 @@ I've never looked at my class's game reports that closely. #sprecher:lin #stimmu
 {theoGetroffen:{~Theo is typing into a spreadsheet full of numbers.|Curves climb upward on Theo's screen.|Theo mutters percentages to himself.}|A boy your age sits in front of a screen.} #sprecher:erzaehler
 {
 - not theoGetroffen: -> theo_erstes_treffen
-- siliconBayAuswertungBestanden and not serverraumOffen: -> theo_serverraum
+- victorFalschGesagt and not serverraumOffen: -> theo_serverraum
 - not linGetroffen: -> theo_erst_lin
 - not reiheTheoBestanden: -> theo_reihe
 - not lernkarteZielkompass: -> theo_karte
@@ -309,7 +311,9 @@ Opening principles. I want to see whether you know them or just use them. #sprec
 
 === theo_serverraum ===
 ~ serverraumOffen = true
-You looked at the reports. #sprecher:theo #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): Theo weiß nur von den Berichten, wenn der Held sagt, dass {rivale} ihn schickt (victorFalschGesagt, silicon-bay-lobby).
+* [“{rivale} sent me. Where’s the raw data?”]
+- Theo glances around. Then he lowers his voice. #sprecher:erzaehler
 The raw data is downstairs in the server room. Nobody locks it, everything here is on camera anyway. #sprecher:theo #stimmung:nachdenklich
 -> END
 

@@ -38,6 +38,8 @@ VAR seeErreichtGesehen = false
 VAR epilogGesehen = false
 VAR briefPruittGelesen = false
 VAR gefundenUmschlag = false
+// Plausibilität Nebenquests (11.12.2026): Pruitt malt Whitlocks Namen nur, wenn er den Umschlag gesehen hat (stein_auftrag).
+VAR umschlagGezeigt = false
 VAR steinAuftragGesehen = false
 VAR gaestebuchGesehen = false
 VAR steinSchildGesehen = false
@@ -122,7 +124,7 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
 === grab ===
 {grabGesehen and gaestebuchGesehen and not steinSchildGesehen: -> stein_schild}
 {steinSchildGesehen:
-    {gefundenUmschlag:Am Stein hängt ein Holzschild: „A. Whitlock, New Orleans. {steinZeile}“|Am Stein hängt ein Holzschild: „A. W., New Orleans. {steinZeile}“} Auf e4 liegt eine gelbe Blume. #sprecher:erzaehler
+    {umschlagGezeigt:Am Stein hängt ein Holzschild: „A. Whitlock, New Orleans. {steinZeile}“|Am Stein hängt ein Holzschild: „A. W., New Orleans. {steinZeile}“} Auf e4 liegt eine gelbe Blume. #sprecher:erzaehler
     -> END
 }
 {grabGesehen:
@@ -288,6 +290,7 @@ Ein rostiger Amboss im Sand. Ein Hufeisen liegt noch darauf, als wäre der Schmi
 Ich will dem Stein ohne Namen ein Schild geben. Ein Grab ohne Namen ist wie ein Haus ohne Tür. #sprecher:pruitt #stimmung:nachdenklich
 Aber im Kirchenbuch steht „Name unleserlich“. Und ich schreib nichts, was ich nicht belegen kann. #sprecher:pruitt #stimmung:nachdenklich
 * {gefundenUmschlag} [Den leeren Umschlag aus Ironwood zeigen]
+    ~ umschlagGezeigt = true
     Du legst den Umschlag vor ihn hin: „An Mr. A. Whitlock, Esq., New Orleans.“ #sprecher:erzaehler
     Mr. Pruitt hält ihn lange ins Licht. #sprecher:erzaehler
     New Orleans. Ein Reisender aus dem Süden, sagt das Kirchenbuch. Das passt. #sprecher:pruitt #stimmung:nachdenklich
@@ -309,8 +312,8 @@ Das Gästebuch? Dann hol ich Hammer und Brett. Wir treffen uns am Stein, ganz hi
 === stein_schild ===
 ~ steinSchildGesehen = true
 Mr. Pruitt eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben, Hammer und Brett unter dem Arm. #sprecher:erzaehler #musik:aus #gehe:pruittAussen>held>rennt
-{gefundenUmschlag:Auf dem Brett steht in frischer Farbe: „A. Whitlock, New Orleans.“|Auf dem Brett steht in frischer Farbe: „A. W., New Orleans.“} #sprecher:erzaehler
-{gefundenUmschlag:
+{umschlagGezeigt:Auf dem Brett steht in frischer Farbe: „A. Whitlock, New Orleans.“|Auf dem Brett steht in frischer Farbe: „A. W., New Orleans.“} #sprecher:erzaehler
+{umschlagGezeigt:
     Das Gästebuch sagt A. W. aus New Orleans, mit Brett. Dein Umschlag sagt Whitlock. Das reicht mir. #sprecher:pruitt #stimmung:nachdenklich
 - else:
     Das Gästebuch sagt A. W. aus New Orleans, mit Brett. Mehr weiß ich nicht, also schreib ich nicht mehr. #sprecher:pruitt #stimmung:nachdenklich

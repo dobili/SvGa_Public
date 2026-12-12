@@ -100,6 +100,8 @@ Er bedankt sich dreimal, jedes Mal für etwas anderes. #sprecher:erzaehler
 Die Stellung auf dem Brett stammt aus einem Brief. Er lag offen auf Margarets Küchentisch, als wir ausgeräumt haben. #sprecher:abernathy #stimmung:nachdenklich
 Nichts als Schachzüge, Zeile um Zeile. Unterschrift: A. #sprecher:abernathy #stimmung:nachdenklich
 W. #sprecher:abernathy #stimmung:nachdenklich
+// Plausibilität Akt 1 (11.12.2026): warum er die Abschrift einem fremden Kind schenkt.
+Du wohnst doch jetzt in Margarets Haus? Dann gehört das eher zu dir als zu mir. #sprecher:abernathy #stimmung:nachdenklich
 So etwas wirft man doch nicht einfach weg. Ich habe es abgeschrieben – behalt die Abschrift. #sprecher:abernathy #stimmung:laechelt
 // Nach dem Abschied (abschiedGesehen) erkennt {held} die Züge selbst; Ambrose spricht nicht mehr.
 {abschiedGesehen:

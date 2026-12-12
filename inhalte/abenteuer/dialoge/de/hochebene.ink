@@ -77,7 +77,8 @@ Das passiert allen beim ersten Mal. Mein Cousin hat ein Jahr gebraucht. #spreche
     Ich habe gelernt, dass man Spiele nicht erklärt. Man lernt sie. #sprecher:ambrose #stimmung:froh
     Spiel noch eine. #sprecher:ambrose #stimmung:froh
 }
-Der Bus! Eine richtige Partie, wenn du wiederkommst. #sprecher:kira #stimmung:ueberrascht
+// Plausibilität Nebenquests (11.12.2026): Kira bleibt laut Tagesablauf am Steintisch; sie geht nicht zum Bus, sie schnitzt.
+Jetzt muss ich schnitzen, sonst wird der Falke nie fertig. Eine richtige Partie, wenn du wiederkommst. #sprecher:kira #stimmung:laechelt
 Und frag meine Tante in der Schule, die will Schach lernen. Sagt sie seit zehn Jahren. #sprecher:kira #stimmung:ueberrascht
 -> END
 
@@ -85,7 +86,8 @@ Und frag meine Tante in der Schule, die will Schach lernen. Sagt sie seit zehn J
 ~ falkeGeschenkt = true
 // Kira steht an ihrem Platz, wenn du sie ansprichst: nicht wegbeamen und herrennen (auftritt.py, beamt).
 Kira entdeckt dich und strahlt übers ganze Gesicht. #sprecher:erzaehler
-Tante Annek hat erzählt, dass du ihr Schach beigebracht hast. Sie hat beim Abendessen nur noch von Springern geredet. #sprecher:kira #stimmung:lacht
+// Plausibilität Nebenquests (11.12.2026): Das Abendessen gab es erst, wenn eine Nacht vergangen ist (diplomtagAufgebaut, #uhr:morgen).
+Tante Annek hat erzählt, dass du ihr Schach beigebracht hast. {diplomtagAufgebaut:Sie hat beim Abendessen nur noch von Springern geredet.|Sie hat mich eben angerufen und nur von Springern geredet.} #sprecher:kira #stimmung:lacht
 Sie drückt dir einen Falken in die Hand, aus hellem Holz, kleiner als die auf dem Tisch. Die Flügel sind noch nicht ganz fertig. #sprecher:erzaehler
 Werkstück. Den hab ich verschnitten. #sprecher:kira #stimmung:laechelt
 Aber er zieht trotzdem. #sprecher:kira #stimmung:laechelt
@@ -148,11 +150,16 @@ Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du s
 Vor der Schule wirft eine Frau in Trainingsjacke Körbe. Sie trifft dreimal hintereinander und tut so, als wäre das normal. #sprecher:erzaehler
 Annek Vell. Mathematik und Sport, und dienstags Busaufsicht – suchst du jemanden? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
-    -> annek_schach
+    // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
+    -> annek_kira_schickt
 - else:
     Wenn du ein Brett im Rucksack hast, geh zu den Felstürmen. Meine Nichte sitzt da jeden Nachmittag und gewinnt gegen alle. #sprecher:annek #stimmung:laechelt
     -> END
 }
+
+=== annek_kira_schickt ===
+* [„Kira schickt mich. Sie sagt, ihre Tante will Schach lernen.“]
+- -> annek_schach
 
 === annek_schach ===
 ~ annekSchachGelernt = true

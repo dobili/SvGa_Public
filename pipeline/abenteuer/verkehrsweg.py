@@ -20,6 +20,7 @@ Dauertest: ``pipeline/tests/test_abenteuer_verkehrsweg.py`` („0 Befunde“).
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -29,7 +30,7 @@ from pipeline.abenteuer.weltpuzzle import groesse
 
 SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
 DICHTEN = {"stadt", "land", "highway"}
-ARTEN = {"auto", "zug"}
+ARTEN = {"auto", "bus", "fernbus", "zug"}  # Straßenfahrzeuge und Zug (Vorgaben der App je Art)
 SACKGASSE_NAH = 2  # Felder Fahrbahn, die hinter einem Sackgassenende noch liegen dürfen
 
 
@@ -105,7 +106,7 @@ def sackgassenenden(felder: list[Feld], fahrbahn_felder: set[Feld], gesperrt: se
 
 def _spur(felder: list[Feld], eintrag: dict, netz: dict, enden: tuple[str, str]) -> list[str]:
     """Befunde einer Spur (Hauptroute oder Gegenspur) ohne die Knickzählung von pruefe_route."""
-    auto = eintrag.get("art", "auto") == "auto"
+    auto = eintrag.get("art", "auto") != "zug"  # Pkw und Busse fahren auf der Straße
     erlaubt = netz["fahrbahn"] if auto else netz["gleis"]
     gesperrt = sperren(netz["szene"], netz["katalog"], eintrag.get("wenn", ""))
     sackgasse = sackgassenenden(felder, erlaubt, gesperrt) if auto and len(felder) > 1 else set()
@@ -132,8 +133,24 @@ def pruefe_eintrag(eintrag: dict, netz: dict) -> list[str]:
         befunde += [f"Gegenspur: {b}" for b in _spur(gegen, eintrag, netz, enden[::-1])]
     if "halt" in eintrag and tuple(eintrag["halt"]) not in felder:
         befunde.append(f"halt {tuple(eintrag['halt'])} liegt nicht auf der Route")
-    befunde += [f"Bild {b} nicht im Katalog" for b in eintrag.get("bilder", []) if b not in netz["katalog"]]
+    bekannt = netz.get("fahrzeuge")
+    if bekannt is not None:
+        teile = [t for bild in eintrag.get("bilder", []) for t in bild.split("+")]
+        befunde += [f"Fahrzeugbild {t} fehlt in spiel/fahrzeuge" for t in teile if t not in bekannt]
     return befunde
+
+
+def fahrzeugbilder() -> set[str] | None:
+    """Namen der Fahrzeugbögen im privaten Paket (spiel/fahrzeuge/<pkw|bus|zug>/NAME.png).
+
+    Warum: ``bilder`` nennt Bögen, keine Katalogmöbel (S4, 11.12.2026); ein Zug ist eine Kette
+    „lok+personenwagen+…“. Ohne Paket (``SVGA_PRIVAT`` fehlt) entfällt die Prüfung (None).
+    """
+    wurzel = os.environ.get("SVGA_PRIVAT")
+    ordner = Path(wurzel) / "spiel" / "fahrzeuge" if wurzel else None
+    if ordner is None or not ordner.is_dir():
+        return None
+    return {p.stem for p in ordner.glob("*/*.png") if not p.stem.endswith("_abbiegen")}
 
 
 def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
@@ -148,6 +165,7 @@ def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
         "ziele": endziele(szene, katalog),
         "groesse": groesse(szene),
         "katalog": katalog,
+        "fahrzeuge": fahrzeugbilder(),
     }
     return [
         f"{datei.stem} {e.get('name', '?')}: {b}" for e in szene["verkehr"] for b in pruefe_eintrag(e, netz)

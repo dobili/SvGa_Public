@@ -5471,7 +5471,8 @@
           "kennung": "hochebene.kira",
           "name": "figur.kira.name",
           "sprite": "figuren/kira.png",
-          "dialog": "hochebene.kira"
+          "dialog": "hochebene.kira",
+          "wenn": "nicht (diplomtagAufgebaut und nicht diplomFertig)"
         },
         {
           "kennung": "hochebene.annek",
@@ -6742,7 +6743,8 @@
           "kennung": "pinewoodCamp.ezra",
           "name": "figur.ezra.name",
           "sprite": "figuren/ezra.png",
-          "dialog": "pinewood-camp-aussen.ezra"
+          "dialog": "pinewood-camp-aussen.ezra",
+          "wenn": "lebendschachBelohnt oder nicht lebendschachGesehen"
         },
         {
           "kennung": "pinewoodCamp.hollis",

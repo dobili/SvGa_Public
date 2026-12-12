@@ -408,7 +408,8 @@ At the very bottom a small arrow, and next to it: “Rest stop”. #sprecher:erz
     // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
     {nadelIronwood >= 1:Under the bridge stands a man in a flat cap. He has packed the folding tables away for the winter, but not the talking.|Under the bridge stand three folding tables. A man in a flat cap is talking without pausing for breath.} #sprecher:erzaehler
     Ten cents a game, three minutes, two seconds added, and I pick the opening. But first the password. #sprecher:dime #stimmung:laechelt
-    The password's on the pillar, if you look properly. Most people don't look properly. #sprecher:dime #stimmung:laechelt
+    // Plausibility act 2 (11.12.2026): the chalk knight (kreide1) is on the pavement opposite, not on the pillar.
+    The password's over there on the pavement, across from the bridge, if you look properly. Most people don't look properly. #sprecher:dime #stimmung:laechelt
     -> END
 }
 {dimeSpielt and ausgangWegRivertonIronwoodDime != "":
@@ -475,7 +476,7 @@ Another one? #sprecher:dime #stimmung:laechelt
 A drone hovers above the canal. A logo glows on its underside: Perfect Move. #sprecher:erzaehler
 It turns slowly toward Dime, as if it were watching. #sprecher:erzaehler
 {not abschiedGesehen:
-    Whoever builds such a thing sits in a big city. Where the championship is. #sprecher:ambrose #stimmung:nachdenklich
+    Whoever builds such a thing sits in a big city. Where the big tournaments are. #sprecher:ambrose #stimmung:nachdenklich
 }
 ~ gibFund("spurPM1")
 ~ spurenPM = spurenPM + 1

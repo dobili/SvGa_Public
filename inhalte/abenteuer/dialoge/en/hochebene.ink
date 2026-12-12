@@ -77,7 +77,8 @@ That happens to everyone the first time. Took my cousin a year. #sprecher:kira #
     I've learned that you don't explain games. You learn them. #sprecher:ambrose #stimmung:froh
     Play another. #sprecher:ambrose #stimmung:froh
 }
-The bus! A real game when you come back. #sprecher:kira #stimmung:ueberrascht
+// Plausibilität Nebenquests (11.12.2026): Kira bleibt laut Tagesablauf am Steintisch; sie geht nicht zum Bus, sie schnitzt.
+Now I have to carve, or the falcon will never get finished. A real game when you come back. #sprecher:kira #stimmung:laechelt
 And ask my aunt at the school, she wants to learn chess. She's been saying so for ten years. #sprecher:kira #stimmung:ueberrascht
 -> END
 
@@ -85,7 +86,8 @@ And ask my aunt at the school, she wants to learn chess. She's been saying so fo
 ~ falkeGeschenkt = true
 // Kira steht an ihrem Platz, wenn du sie ansprichst: nicht wegbeamen und herrennen (auftritt.py, beamt).
 Kira spots you and beams all over her face. #sprecher:erzaehler
-Aunt Annek said you taught her chess. At dinner she talked about nothing but knights. #sprecher:kira #stimmung:lacht
+// Plausibilität Nebenquests (11.12.2026): Das Abendessen gab es erst, wenn eine Nacht vergangen ist (diplomtagAufgebaut, #uhr:morgen).
+Aunt Annek said you taught her chess. {diplomtagAufgebaut:At dinner she talked about nothing but knights.|She just called me and talked about nothing but knights.} #sprecher:kira #stimmung:lacht
 She presses a hawk into your hand, made of light wood, smaller than the ones on the table. The wings aren't quite finished. #sprecher:erzaehler
 Shop class. I messed up the cut. #sprecher:kira #stimmung:laechelt
 But it still moves. #sprecher:kira #stimmung:laechelt
@@ -148,11 +150,16 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
 In front of the school, a woman in a track jacket is shooting hoops. She sinks three in a row and acts like that's normal. #sprecher:erzaehler
 Annek Vell. Math and P.E., and bus duty on Tuesdays – looking for someone? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
-    -> annek_schach
+    // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
+    -> annek_kira_schickt
 - else:
     If you've got a board in your backpack, go to the rock towers. My niece sits there every afternoon and beats everybody. #sprecher:annek #stimmung:laechelt
     -> END
 }
+
+=== annek_kira_schickt ===
+* [“Kira sent me. She says her aunt wants to learn chess.”]
+- -> annek_schach
 
 === annek_schach ===
 ~ annekSchachGelernt = true

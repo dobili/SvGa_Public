@@ -295,6 +295,8 @@ Zwei Fahnen vor der Freitreppe, darauf ein König und die Jahreszahl der ersten 
 === wanderer_buch ===
 ~ buchGeschenkt = true
 Der Mann mit dem gelben Rucksack hält einen Packen alter Blätter in den Händen, frisch gebunden, in einem Leinendeckel. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
+Ich hab sie zweimal binden lassen, beim Buchbinder hier in der Stadt. Eins für mich, eins für den, der sie gefunden hat. #sprecher:wanderer #stimmung:laechelt
 Für dich. Dreizehn Blätter haben gefehlt, und jedes hast du einmal in der Hand gehabt. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:

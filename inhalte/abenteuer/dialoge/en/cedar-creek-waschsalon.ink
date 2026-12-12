@@ -106,14 +106,17 @@ Until someone came too early. #sprecher:boateng #stimmung:froh
 // Dialogvariable meldet.
 
 === boateng_formular ===
-You show Mr. Boateng the yellowed score sheet from the tin box. He puts on a second pair of glasses. #sprecher:erzaehler
+// Plausibilität Akt 1 (11.12.2026): Niemand hatte {held} zu Mr. Boateng geschickt. Jetzt fällt ihm das
+// Formular am Ladentisch auf, und warum er die alte Schrift lesen kann, sagt er gleich.
+You set your backpack on the counter. On top lies the yellowed score sheet from the tin box. Mr. Boateng sees it and puts on a second pair of glasses. #sprecher:erzaehler
 Oh. That's old. #sprecher:boateng #stimmung:ueberrascht
 Very old. Give me a moment and one load of laundry's worth of time. #sprecher:boateng #stimmung:nachdenklich
 -> boateng_formular_entziffert
 
 === boateng_formular_entziffert ===
 ~ formularEntziffert = true
-That's an old hand. The moves are in the old English notation, K for King, Kt for Knight. #sprecher:boateng #stimmung:nachdenklich
+That's an old hand. My grandfather still wrote like that; he was a teacher in Accra. #sprecher:boateng #stimmung:nachdenklich
+The moves are in the old English notation, K for King, Kt for Knight. #sprecher:boateng #stimmung:nachdenklich
 Line by line he writes the moves out in modern notation on a slip of paper and hands it to you. #sprecher:erzaehler
 // Gutachten K1.6: Welche Partie es ist, bleibt offen bis zum Steg.
 {abschiedGesehen:
@@ -124,8 +127,8 @@ Line by line he writes the moves out in modern notation on a slip of paper and h
 }
 * [“Thank you, Mr. Boateng.”]
     My pleasure. Bring more if you find any. #sprecher:boateng #stimmung:laechelt
-* [“How can you read this?”]
-    My grandfather wrote like that. He was a teacher in Accra and taught me the old hand. #sprecher:boateng #stimmung:laechelt
+* [“Your grandfather taught you that?”]
+    Every Sunday, with ink and a ruler. He was strict, and I'm still grateful to him. #sprecher:boateng #stimmung:laechelt
 - -> END
 
 // Gutachten K1.15: nach der Trocknerrunde von selbst (runden.json „danach“). Mae hat dem Helden

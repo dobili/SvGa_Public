@@ -226,6 +226,8 @@
     },
     "sc7Ferienhuette": {
       "quelle": "spiel/eigene/huette_a.png",
+      "quelle_fein": "spiel/eigene/f15/huette_a.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "dach": [[0, 18, 80, 46], [0, 2, 14, 18], [26, 2, 80, 18]],
@@ -262,6 +264,8 @@
     },
     "sc7FerienhuetteB": {
       "quelle": "spiel/eigene/huette_b.png",
+      "quelle_fein": "spiel/eigene/f15/huette_b.png",
+      "fein": 1.5,
       "breite": 80,
       "hoehe": 80,
       "kollision": true,

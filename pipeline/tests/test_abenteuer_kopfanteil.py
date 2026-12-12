@@ -18,7 +18,6 @@ from pipeline.abenteuer.kopfanteil_gemessen import GEMESSEN
 
 # Erwachsene und Alte über 0,52, Stand 10.12.2026 (Original bleibt); nur streichen, nichts hinzufügen
 BESTAND = {
-    "big-joe": 0.556,
     "blaeser": 0.552,
     "bot-amaya": 0.552,
     "bot-arjun": 0.552,
@@ -38,7 +37,6 @@ BESTAND = {
     "bot-frau-schulz": 0.552,
     "bot-frau-wagner": 0.556,
     "bot-gm-ivanova": 0.586,
-    "bot-gm-okoro": 0.586,
     "bot-herr-krause": 0.586,
     "bot-herr-vogel": 0.552,
     "bot-herr-wolff": 0.593,
@@ -89,7 +87,7 @@ BESTAND = {
     "statist.musik": 0.538,
     "tobias": 0.552,
 }
-OBERGRENZE_BESTAND = 70
+OBERGRENZE_BESTAND = 68
 PRIVAT = Path(os.environ.get("SVGA_PRIVAT", ""))
 
 

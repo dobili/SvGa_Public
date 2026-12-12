@@ -319,7 +319,8 @@ def pruefe_quest(daten: dict) -> list[str]:
         # ``fest_wenn`` hält die Figur wie die App (regeln/tagesablauf.ts, festgehaltene) an ihrem Platz,
         # solange die Bedingung gilt; danach darf sie den Questort verlassen (Céleste nach der Partie,
         # Befund 16 des Autors, 10.12.2026).
-        if not orte or e.get("folgt_geschichte") or e.get("festhalten") == "regel1" or e.get("fest_wenn"):
+        festgehalten = e.get("fest_wenn") or e.get("fest_auf")  # fest_auf: an einem Ort (12.12.2026)
+        if not orte or e.get("folgt_geschichte") or e.get("festhalten") == "regel1" or festgehalten:
             continue
         if not any(b.get("karte") in orte for b in e["bloecke"]):
             befunde.append(f"{n}: Questorte {sorted(orte)} nicht im Ablauf und nicht festgehalten")

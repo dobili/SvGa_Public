@@ -246,8 +246,8 @@ Am zweiten Morgen stehst du wieder am Bahnhof. Bald kommt der Morgenzug. #sprech
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held #fahrzeug:morgenzug>ankunft>aus:mamaZug
-Es ist dicker geworden. #sprecher:erzaehler
+Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
+Es ist dicker geworden. #sprecher:erzaehler #gehe:mamaZug>held
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt
 Ich hab schon Urlaub eingereicht. #sprecher:mutter #stimmung:laechelt

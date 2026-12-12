@@ -243,8 +243,8 @@ On the second morning you're back at the station. The morning train will be here
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held #fahrzeug:morgenzug>ankunft>aus:mamaZug
-It's gotten thicker. #sprecher:erzaehler
+The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
+It's gotten thicker. #sprecher:erzaehler #gehe:mamaZug>held
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
 I've already put in for vacation. #sprecher:mutter #stimmung:laechelt

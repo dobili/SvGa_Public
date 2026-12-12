@@ -151,6 +151,7 @@
   "variante.dreischach.regel": "Wer dem Gegner dreimal Schach gibt, gewinnt.",
   "variante.koenigDerHuegel.regel": "Wer seinen König zuerst auf eines der vier Mittelfelder bringt, gewinnt.",
   "variante.koenigsrennen.regel": "Beide Könige laufen zur letzten Reihe, Schach geben ist verboten. Wer zuerst ankommt, gewinnt.",
+  "variante.schach960.regel": "Die Grundreihe wird gemischt: Läufer auf verschiedenen Farben, der König zwischen den Türmen. Beide Seiten stehen gleich, rochiert wird wie gewohnt.",
   "variante.atomschach.regel": "Wer schlägt, löst eine Explosion aus: Die schlagende Figur und alle Figuren rund um das Feld fliegen vom Brett, eigene auch, nur Bauern nicht.",
   "variante.raeuberschach.regel": "Schlagen ist Pflicht. Wer alle seine Figuren verliert, gewinnt.",
   "variante.ente.regel": "Nach jedem Zug setzt du die Ente auf ein leeres Feld. Sie gehört keinem; niemand darf durch sie hindurch oder sie schlagen.",

@@ -31,6 +31,7 @@ VAR varianteDreischachGelernt = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR varianteKoenigsrennenGelernt = false
 VAR earlGetroffen = false
+VAR dotKoenigsrennenErzaehlt = false
 VAR bellGetroffen = false
 VAR varianteDracheGelernt = false
 VAR varianteAtomschachGelernt = false
@@ -219,7 +220,7 @@ What you already know: #sprecher:erzaehler
     King of the Hill, from Abe at the lighthouse. One king is already standing in the middle of the board, as if in harbor. #sprecher:erzaehler
 }
 {varianteKoenigsrennenGelernt:
-    Racing Kings, {earlGetroffen:from Earl at the diner|from Dot's garage in Desert Springs}. Two truckers are racing their kings to the top right now. #sprecher:erzaehler
+    Racing Kings, {earlGetroffen:from Earl at the diner|{dotKoenigsrennenErzaehlt:from Dot's garage in Desert Springs|from the park in Maple Falls}}. Two truckers are racing their kings to the top right now. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
     Chess with the Dragon, from the festival in Summit City. The glass dragon waits beside the board for its moment. #sprecher:erzaehler

@@ -36,6 +36,7 @@ VAR clubkampfDesertSpringsNadel = 0
 VAR tomasGetroffen = false
 VAR dotGetroffen = false
 VAR varianteKoenigsrennenGelernt = false
+VAR dotKoenigsrennenErzaehlt = false
 VAR ausgangDesertSpringsKoenigsrennen = ""
 VAR dotOkoroErzaehlt = false
 // Kapitel 45: Stellungsduell ab Hales Läuferzug (Begegnung desertSprings.erinnerung1858, Gegner
@@ -520,15 +521,21 @@ Jetzt ist die Partie fertig. #sprecher:dot #stimmung:nachdenklich
 === dot_alltag ===
 // Frühe Varianten (Wunsch des Autors, 12.12.2026): Dot hat Königsrennen von Earl mitgebracht, dem
 // Fernfahrer am Diner an der Straße nach Summit City (Akt 4); dort bleibt alles wie bisher.
-{not varianteKoenigsrennenGelernt: -> dot_koenigsrennen}
+{not dotKoenigsrennenErzaehlt: -> dot_koenigsrennen}
 {~Heute kam ein Brief aus Reykjavík. Mein Gegner hat endlich gezogen, nach vier Monaten.|Briefe sind wie Züge, Liebes. Man schickt sie los und wartet.|Willst du ein Zimmer? Für Schachspieler die Hälfte.} #sprecher:dot #stimmung:laechelt
 -> dot_koenigsrennen_angebot
 
 === dot_koenigsrennen ===
-~ varianteKoenigsrennenGelernt = true
+// Königsrennen gibt es auch in Akt 1 (Jo im Park von Maple Falls, S1): Wer es kennt, hört die Regel nicht noch einmal.
+~ dotKoenigsrennenErzaehlt = true
 Dot legt den Brief weg und stellt zwei Könige auf ein kleines Brett auf der Theke. #sprecher:erzaehler #schwenk:dot
-Kennst du Königsrennen, Liebes? Das spielen die Fernfahrer im Diner an der Straße nach Summit City. Earl hat es mir beigebracht, als ich einmal auf meinen Reifen gewartet habe. #sprecher:dot #stimmung:laechelt
-Beide Könige laufen bis zur letzten Reihe, und Schach geben ist verboten. Wer zuerst ankommt, gewinnt. #sprecher:dot #stimmung:laechelt
+{varianteKoenigsrennenGelernt:
+    Königsrennen kennst du schon, sehe ich an deinem Gesicht. Ich hab es von Earl, dem Fernfahrer im Diner an der Straße nach Summit City. #sprecher:dot #stimmung:lacht
+- else:
+    Kennst du Königsrennen, Liebes? Das spielen die Fernfahrer im Diner an der Straße nach Summit City. Earl hat es mir beigebracht, als ich einmal auf meinen Reifen gewartet habe. #sprecher:dot #stimmung:laechelt
+    Beide Könige laufen bis zur letzten Reihe, und Schach geben ist verboten. Wer zuerst ankommt, gewinnt. #sprecher:dot #stimmung:laechelt
+}
+~ varianteKoenigsrennenGelernt = true
 Bei Earl zahlt der Verlierer den Kaffee. Bei mir nur die Ehre. #sprecher:dot #stimmung:lacht
 {not abschiedGesehen:
     Ein Wettlauf der Könige. Zu meiner Zeit hätte man das für Unfug gehalten. Es gefällt mir. #sprecher:ambrose #stimmung:laechelt

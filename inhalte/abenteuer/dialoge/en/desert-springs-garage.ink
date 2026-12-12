@@ -36,6 +36,7 @@ VAR clubkampfDesertSpringsNadel = 0
 VAR tomasGetroffen = false
 VAR dotGetroffen = false
 VAR varianteKoenigsrennenGelernt = false
+VAR dotKoenigsrennenErzaehlt = false
 VAR ausgangDesertSpringsKoenigsrennen = ""
 VAR dotOkoroErzaehlt = false
 // Kapitel 45: Stellungsduell ab Hales Läuferzug (Begegnung desertSprings.erinnerung1858, Gegner
@@ -517,15 +518,20 @@ Now the game is finished. #sprecher:dot #stimmung:nachdenklich
 -> END
 
 === dot_alltag ===
-{not varianteKoenigsrennenGelernt: -> dot_koenigsrennen}
+{not dotKoenigsrennenErzaehlt: -> dot_koenigsrennen}
 {~A letter came from Reykjavík today. My opponent finally moved, after four months.|Letters are like moves, honey. You send them off and wait.|Want a room? Half price for chess players.} #sprecher:dot #stimmung:laechelt
 -> dot_koenigsrennen_angebot
 
 === dot_koenigsrennen ===
-~ varianteKoenigsrennenGelernt = true
+~ dotKoenigsrennenErzaehlt = true
 Dot puts the letter down and sets two kings on a little board on the counter. #sprecher:erzaehler #schwenk:dot
-Do you know Racing Kings, honey? The truckers play it at the diner on the road to Summit City. Earl taught me once while I was waiting for my tires. #sprecher:dot #stimmung:laechelt
-Both kings run to the last rank, and giving check is forbidden. Whoever gets there first wins. #sprecher:dot #stimmung:laechelt
+{varianteKoenigsrennenGelernt:
+    You already know Racing Kings, I can see it on your face. I got it from Earl, the trucker at the diner on the road to Summit City. #sprecher:dot #stimmung:lacht
+- else:
+    Do you know Racing Kings, honey? The truckers play it at the diner on the road to Summit City. Earl taught me once while I was waiting for my tires. #sprecher:dot #stimmung:laechelt
+    Both kings run to the last rank, and giving check is forbidden. Whoever gets there first wins. #sprecher:dot #stimmung:laechelt
+}
+~ varianteKoenigsrennenGelernt = true
 At Earl's the loser pays for the coffee. With me, only your pride. #sprecher:dot #stimmung:lacht
 {not abschiedGesehen:
     A race of kings. In my day that would have been called nonsense. I like it. #sprecher:ambrose #stimmung:laechelt

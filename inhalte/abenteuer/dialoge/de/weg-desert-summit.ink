@@ -27,6 +27,7 @@ VAR held = "Du"
 VAR wegDesertSummitTafelBestanden = false
 VAR earlGetroffen = false
 VAR varianteKoenigsrennenGelernt = false
+VAR dotKoenigsrennenErzaehlt = false
 VAR dinerRechnungGegeben = false
 VAR ausgangWegDesertSummitKoenigsrennen = ""
 VAR neonGefunden = false
@@ -73,7 +74,7 @@ Wer zuerst ankommt, zahlt nicht. Und wer unterwegs nur schlagen will, zahlt meis
 -> earl_angebot
 
 === earl_kennt ===
-Königsrennen kennst du schon? Dann warst du bei Dot in Desert Springs. Die hält hier bei jeder Fahrt und gewinnt meinen Kaffee. #sprecher:earl #stimmung:lacht
+{dotKoenigsrennenErzaehlt:Königsrennen kennst du schon? Dann warst du bei Dot in Desert Springs. Die hält hier bei jeder Fahrt und gewinnt meinen Kaffee.|Königsrennen kennst du schon? Das haben meine Kollegen bis nach Maple Falls getragen.} #sprecher:earl #stimmung:lacht
 -> earl_angebot
 
 === earl_angebot ===
@@ -264,11 +265,12 @@ Mein Laster steht oben in der Haltebucht an der Bergstraße. Schau ihn dir an, w
 
 === kreide3 ===
 {kreide3Gezaehlt:
-    Der Springer aus Kreide ist noch da. Daneben die Tür zum Hinterzimmer. #sprecher:erzaehler
+    Der Springer aus Kreide ist noch da, an der Außenwand neben dem Eingang. #sprecher:erzaehler
     -> END
 }
-An der Seitenwand des Diners ist ein Springer aus Kreide gemalt, direkt neben einer schmalen Tür. #sprecher:erzaehler
-Darunter, ganz klein: „Dreimal klopfen.“ #sprecher:erzaehler
+// Diner mit Gastraum (S1, 12.12.2026): Die schmale Tür zum Schachzimmer liegt jetzt drinnen in der Seitenwand des Gastraums.
+An der Außenwand des Diners, neben dem Eingang, ist ein Springer aus Kreide gemalt. #sprecher:erzaehler
+Darunter, ganz klein: „Drinnen, an der schmalen Tür: dreimal klopfen.“ #sprecher:erzaehler
 Ganz unten ein kleiner Pfeil, daneben: „Holzfäller“. #sprecher:erzaehler
 ~ kreide3Gezaehlt = true
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
@@ -309,7 +311,7 @@ Unter einem Reifen des Lasters klemmt eine lose Seite voller Schachdiagramme. #s
     ~ hinterzimmerOffen = true
     Du klopfst dreimal. Von drinnen ruft jemand: „Rein mit dir, aber leise.“ #sprecher:erzaehler
 - else:
-    Eine schmale Tür an der Seite des Diners. Sie ist zu. #sprecher:erzaehler
+    Eine schmale Tür in der Seitenwand des Gastraums. Sie ist zu. #sprecher:erzaehler
     Auf der Klinke liegt etwas Kreidestaub. #sprecher:erzaehler
 }
 -> END
@@ -392,7 +394,7 @@ Wenn man das Ohr an eine Kiste hält, summt sie. Unter dem Scheibenwischer steck
 
 // ---------------------------------------------------------------- Wegsperre S17: das Testteam
 
-// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen und Tablets. Am Viehgitter
+// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen und Tablets. Am Weidetor
 // hinter der Tankstelle spielt Zoe ein Endspiel mit {held}. Anders als bei S15 und S16 öffnet nur
 // der Sieg (18.11.2026): Ein Remis ist ein Fehlversuch wie die Niederlage, je Ausgang mit eigenem
 // Satz. Der dritte Fehlversuch öffnet auch; testteamGitterNiederlagen zählt beide. Einstiege:
@@ -416,7 +418,7 @@ Wenn man das Ohr an eine Kiste hält, summt sie. Unter dem Scheibenwischer steck
 }
 {not testteamGitterGesehen:
     ~ testteamGitterGesehen = true
-    Hinter der Tankstelle liegt ein Viehgitter im Asphalt. Daneben stehen drei und halten jeden an, der hinauf zur Meisterschaft will. {testteamStand >= 1:Du kennst sie. Die weißen Westen sind weg, die Tablets auch.|Sie tragen keine Westen und keine Tablets.} #sprecher:erzaehler
+    Hinter der Tankstelle steht ein offenes Weidetor über der Straße. Daneben stehen drei und halten jeden an, der hinauf zur Meisterschaft will. {testteamStand >= 1:Du kennst sie. Die weißen Westen sind weg, die Tablets auch.|Sie tragen keine Westen und keine Tablets.} #sprecher:erzaehler
     Kein Testteam mehr. Wir prüfen jetzt selber: Wer rauf zur Meisterschaft will, spielt eine Stellung ohne Stöpsel. #sprecher:zoe #stimmung:laechelt
 }
 Ein Endspiel, fünfzehn Züge. Du hast einen Bauern mehr. #sprecher:zoe #stimmung:laechelt

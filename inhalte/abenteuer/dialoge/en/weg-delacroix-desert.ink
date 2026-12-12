@@ -91,7 +91,7 @@ On the trail sign “Desert Springs, 4 miles” hangs a puzzle board, {tageszeit
 
 === zurueck_delacroix ===
 // Spieltest Akt 3 (309, Bündel D): Bei der Ankunft klang das wie eine Aufforderung zur Rückfahrt.
-Behind you lies the lonely platform where the desert train stops. If you want, you can ride back to the coast from there. #sprecher:erzaehler
+On the timetable: desert train to Port Delacroix. The next train takes you back to the coast. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Mira auf dem Stein

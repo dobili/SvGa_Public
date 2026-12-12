@@ -426,7 +426,7 @@ Zeig, dass er reicht. #sprecher:zoe #stimmung:laechelt
 + [„Eine Stellung.“]
     -> testteam_gitter_partie
 + [„Später.“]
-    Das Gitter liegt morgen auch noch hier. #sprecher:zoe #stimmung:laechelt
+    Das Tor steht morgen auch noch hier. #sprecher:zoe #stimmung:laechelt
     -> END
 
 === testteam_gitter_partie ===

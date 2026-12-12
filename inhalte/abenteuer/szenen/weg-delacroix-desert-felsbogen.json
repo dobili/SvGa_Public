@@ -45,6 +45,7 @@
     },
     {
       "moebel": "dd6Bruecke1879",
+      "bodenebene": false,
       "feld": [48, 15],
       "versatz": [0, 34],
       "zuschnitt": [0, 40, 0, 29],
@@ -56,6 +57,7 @@
     },
     {
       "moebel": "dd6Bruecke1879",
+      "bodenebene": false,
       "feld": [48, 15],
       "versatz": [33, 52],
       "zuschnitt": [129, 67, 33, 4],
@@ -67,6 +69,7 @@
     },
     {
       "moebel": "dd6Bruecke1879",
+      "bodenebene": false,
       "feld": [48, 15],
       "versatz": [129, 52],
       "zuschnitt": [129, 67, 33, 4],
@@ -78,6 +81,7 @@
     },
     {
       "moebel": "dd6Bruecke1879",
+      "bodenebene": false,
       "feld": [48, 15],
       "versatz": [0, 44],
       "zuschnitt": [0, 32, 0, 0],
@@ -1184,7 +1188,11 @@
     [50, 19],
     [51, 19],
     [56, 19],
-    [57, 19]
+    [57, 19],
+    [50, 20],
+    [51, 20],
+    [56, 20],
+    [57, 20]
   ],
   "boeden": {
     "f": "felsbodenRot",

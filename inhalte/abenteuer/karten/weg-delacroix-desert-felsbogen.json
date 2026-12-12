@@ -7087,14 +7087,14 @@
     2,
     0,
     0,
+    2,
+    2,
     0,
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
+    2,
+    2,
     0,
     0,
     2,
@@ -13185,6 +13185,11 @@
        "name": "teilbereiche",
        "type": "string",
        "value": "[]"
+      },
+      {
+       "name": "bodenebene",
+       "type": "bool",
+       "value": false
       }
      ]
     },
@@ -13223,6 +13228,11 @@
        "name": "teilbereiche",
        "type": "string",
        "value": "[]"
+      },
+      {
+       "name": "bodenebene",
+       "type": "bool",
+       "value": false
       }
      ]
     },
@@ -13261,6 +13271,11 @@
        "name": "teilbereiche",
        "type": "string",
        "value": "[]"
+      },
+      {
+       "name": "bodenebene",
+       "type": "bool",
+       "value": false
       }
      ]
     },
@@ -13289,6 +13304,11 @@
        "name": "zuschnitt",
        "type": "string",
        "value": "0,32,0,0"
+      },
+      {
+       "name": "bodenebene",
+       "type": "bool",
+       "value": false
       }
      ]
     },
@@ -17478,7 +17498,7 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "139,13;139,16;50,19;51,19;56,19;57,19;50,21;51,21;56,21;57,21"
+   "value": "139,13;139,16;50,19;51,19;56,19;57,19;50,20;51,20;56,20;57,20;50,21;51,21;56,21;57,21"
   }
  ]
 }

@@ -13,7 +13,9 @@ Je Route:
   schräges Feld dazwischen);
 - Gegenspur (``gegen``): dieselbe Route rückwärts, N Felder nach rechts versetzt, an Ecken um die
   Summe beider Normalen (Regel von S4), liegt ebenfalls auf der Fahrbahn und frei;
-- ``halt`` liegt auf der Route, die ``bilder`` stehen im Katalog, ``dichte`` ist bekannt.
+- ``halt`` liegt auf der Route, die ``bilder`` stehen im Katalog, ``dichte`` ist bekannt;
+- ``"story": true`` (Story-Fahrt auf Ansage, S4 12.12.2026) prüft dasselbe; ``"piste": true``
+  erlaubt unbefestigte Böden (verkehrsnetz.PISTENBOEDEN), etwa die Lehmstraße in Ghost Town.
 
 Aufruf: ``python -m pipeline.abenteuer.verkehrsweg`` (Rückgabe 1 bei Befunden).
 Dauertest: ``pipeline/tests/test_abenteuer_verkehrsweg.py`` („0 Befunde“).
@@ -26,7 +28,16 @@ from pathlib import Path
 
 from pipeline.abenteuer.gleisnaht import gleisfelder
 from pipeline.abenteuer.moebelliste import lade_moebel
-from pipeline.abenteuer.verkehrsnetz import Feld, drehung, endziele, fahrbahn, gleis, pruefe_route, sperren
+from pipeline.abenteuer.verkehrsnetz import (
+    Feld,
+    drehung,
+    endziele,
+    fahrbahn,
+    gleis,
+    piste,
+    pruefe_route,
+    sperren,
+)
 from pipeline.abenteuer.weltpuzzle import groesse
 
 SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
@@ -154,7 +165,9 @@ def _spur(
     """Befunde einer Spur (Hauptroute oder Gegenspur) ohne die Knickzählung von pruefe_route."""
     auto = eintrag.get("art", "auto") != "zug"  # Pkw und Busse fahren auf der Straße
     erlaubt = netz["fahrbahn"] if auto else netz["gleis"]
-    gesperrt = sperren(netz["szene"], netz["katalog"], eintrag.get("wenn", ""))
+    if auto and eintrag.get("piste"):
+        erlaubt = erlaubt | piste(netz["szene"])
+    gesperrt = sperren(netz["szene"], netz["katalog"], eintrag.get("wenn", ""), eintrag.get("story", False))
     if len(felder) < 2:
         zusatz: set[Feld] = set()
     elif auto:

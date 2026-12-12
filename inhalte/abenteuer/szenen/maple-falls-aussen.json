@@ -1770,6 +1770,20 @@
       "dichte": "stadt",
       "bilder": ["pkw_blue", "pkw_red", "pkw_green"],
       "wenn": "ankunftGesehen"
+    },
+    {
+      "name": "schwarzerWagen",
+      "art": "auto",
+      "route": [
+        [68, 25],
+        [5, 25, 1],
+        [5, 27, 1],
+        [68, 27]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [38, 25],
+      "bilder": ["pkw_grey"]
     }
   ]
 }

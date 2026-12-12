@@ -62,8 +62,17 @@
     "################################################################"
   ],
   "objekte": [
-    { "moebel": "wg4Schild", "feld": [2, 11] },
-    { "moebel": "rq12Hinweisschild", "feld": [58, 24], "versatz": [10, -12], "vorn": true, "ebene": 36 },
+    {
+      "moebel": "wg4Schild",
+      "feld": [2, 11]
+    },
+    {
+      "moebel": "rq12Hinweisschild",
+      "feld": [58, 24],
+      "versatz": [10, -12],
+      "vorn": true,
+      "ebene": 36
+    },
     {
       "moebel": "wds6Speisewagen",
       "feld": [10, 14],
@@ -1132,17 +1141,23 @@
     {
       "name": "eisenwarenTuer",
       "feld": [39, 45],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "eisenwarenTuer",
       "feld": [40, 45],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "motelTuer",
       "feld": [49, 32],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "start",
@@ -1461,5 +1476,21 @@
   "sperren": [
     [22, 32],
     [22, 33]
+  ],
+  "verkehr": [
+    {
+      "name": "fernbus",
+      "art": "fernbus",
+      "route": [
+        [-4, 25],
+        [50, 25, 1.5],
+        [50, 22, 1.5],
+        [-4, 22]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [4, 22],
+      "bilder": ["fernbus"]
+    }
   ]
 }

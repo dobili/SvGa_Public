@@ -1459,6 +1459,18 @@
       "dichte": "stadt",
       "gegen": 2,
       "bilder": ["pkw_grey", "pkw_blue", "pkw_green_2"]
+    },
+    {
+      "name": "wuestenzug",
+      "art": "zug",
+      "route": [
+        [1, 13],
+        [1, 62]
+      ],
+      "enden": ["station", "rand"],
+      "story": true,
+      "halt": [1, 14],
+      "bilder": ["lok+personenwagen+personenwagen"]
     }
   ]
 }

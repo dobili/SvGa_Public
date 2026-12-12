@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from pipeline.abenteuer.moebelliste import lade_moebel
-from pipeline.abenteuer.verkehrsnetz import endziele, fahrbahn, gleis, pruefe_route, sperren
+from pipeline.abenteuer.verkehrsnetz import brueckenflaeche, endziele, fahrbahn, gleis, pruefe_route, sperren
 
 SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
 GROESSE = (10, 6)
@@ -59,3 +59,15 @@ def test_felder_jenseits_des_rands_sind_unsichtbar():
     """S4 (12.12.2026): Routenpunkte jenseits des Rands sind erlaubt; dort fährt das Fahrzeug unsichtbar."""
     route = [(x, 2) for x in range(12, -1, -1)]  # beginnt drei Felder hinter dem Ostrand
     assert pruefe_route(route, STRASSE, set(), set(), GROESSE, ("rand", "rand")) == []
+
+
+def test_moebel_auf_der_bruecke_sperren_die_fahrbahn_darunter_nicht():
+    """Glasbrücke über die Autobahn: Geländer und Streamtisch stehen auf Deck und Plattform."""
+    from pipeline.abenteuer.kartenbau import platziere
+
+    katalog = lade_moebel()
+    szene = json.loads((SZENEN / "weg-ironwood-silicon-glasbruecke.json").read_text(encoding="utf-8"))
+    flaeche = brueckenflaeche(platziere(szene, katalog)[0], katalog)
+    assert {(56, 9), (62, 5), (65, 7), (79, 14)} <= flaeche
+    assert not {(56, 9), (62, 5), (65, 7), (79, 14)} & sperren(szene, katalog)
+    assert (80, 5) in sperren(szene, katalog)  # Leitplanke neben der Ausfahrt, nicht auf der Brücke

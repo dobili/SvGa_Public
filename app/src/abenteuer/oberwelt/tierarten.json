@@ -75,7 +75,7 @@
       }
     },
     "gans": {
-      "quelle": "ki-roh/zuordnung_23-11.json#tier.gans",
+      "quelle": "ki-roh/zuordnung_12-12.json#tier.gans",
       "breite": 32,
       "hoehe": 32,
       "schnitt": "pixellab",
@@ -85,7 +85,8 @@
       "gemessen_laenge": 22,
       "fuss": 28,
       "schritt": 2.4,
-      "zustaende": ["sitzen"]
+      "zustaende": ["sitzen"],
+      "flugreihe": 3
     },
     "hase": {
       "quelle": "ki-roh/zuordnung_23-11.json#tier.hase",
@@ -113,7 +114,7 @@
       "zustaende": ["schlafen"]
     },
     "ziege": {
-      "quelle": "ki-roh/zuordnung_23-11.json#tier.ziege",
+      "quelle": "ki-roh/zuordnung_12-12.json#tier.ziege",
       "breite": 32,
       "hoehe": 32,
       "schnitt": "pixellab",
@@ -123,7 +124,7 @@
       "gemessen_laenge": 26,
       "fuss": 28,
       "schritt": 4.3,
-      "zustaende": ["sitzen"]
+      "zustaende": ["liegen"]
     },
     "schaf": {
       "quelle": "ki-roh/zuordnung_23-11.json#tier.schaf",
@@ -147,7 +148,7 @@
       "gemessen": 48,
       "gemessen_laenge": 51,
       "fuss": 58,
-      "schritt": 5.9
+      "schritt": 7.0
     },
     "kuh": {
       "quelle": "ki-roh/zuordnung_23-11.json#tier.kuh",
@@ -160,7 +161,7 @@
       "gemessen_laenge": 32,
       "fuss": 34,
       "schritt": 3.1,
-      "zustaende": ["sitzen", "grasen"]
+      "zustaende": ["liegen", "grasen"]
     },
     "esel": {
       "quelle": "modern-farm/Animals/Donkeys/Donkey_16x16.png",
@@ -211,7 +212,7 @@
       }
     },
     "reh": {
-      "quelle": "ki-roh/zuordnung_23-11.json#tier.reh",
+      "quelle": "ki-roh/zuordnung_12-12.json#tier.reh",
       "breite": 32,
       "hoehe": 32,
       "schnitt": "pixellab",
@@ -221,10 +222,10 @@
       "gemessen_laenge": 23,
       "fuss": 30,
       "schritt": 4.1,
-      "zustaende": ["sitzen"]
+      "zustaende": ["liegen", "grasen"]
     },
     "hirsch": {
-      "quelle": "ki-roh/zuordnung_23-11.json#tier.hirsch",
+      "quelle": "ki-roh/zuordnung_12-12.json#tier.hirsch",
       "breite": 40,
       "hoehe": 40,
       "schnitt": "pixellab",
@@ -234,7 +235,7 @@
       "gemessen_laenge": 25,
       "fuss": 36,
       "schritt": 9.8,
-      "zustaende": ["sitzen"]
+      "zustaende": ["liegen", "grasen"]
     },
     "lieferroboter": {
       "quelle": "ki-roh/zuordnung_23-11.json#tier.lieferroboter",
@@ -467,7 +468,7 @@
       }
     },
     "pelikan": {
-      "quelle": "ki-roh/zuordnung_23-11.json#tier.pelikan",
+      "quelle": "ki-roh/zuordnung_12-12.json#tier.pelikan",
       "breite": 52,
       "hoehe": 52,
       "schnitt": "pixellab",

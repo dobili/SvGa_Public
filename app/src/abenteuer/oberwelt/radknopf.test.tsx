@@ -2,7 +2,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { Radknopf } from "./Radknopf";
-import { setzeRadImGespraech, setzeRadVerfuegbar, vergissRad, wechsleRad } from "./radfahrt";
+import {
+  setzeBegleiterRaeder,
+  setzeRadImGespraech,
+  setzeRadVerfuegbar,
+  vergissRad,
+  wechsleRad,
+} from "./radfahrt";
 
 describe("Radknopf", () => {
   afterEach(vergissRad);
@@ -26,5 +32,14 @@ describe("Radknopf", () => {
     expect(renderToStaticMarkup(<Radknopf />)).toBe("");
     setzeRadImGespraech(false);
     expect(renderToStaticMarkup(<Radknopf />)).toContain("Absteigen");
+  });
+
+  it("mit Mama blass und gesperrt, der Grund steht am Knopf (12.12.2026)", () => {
+    setzeRadVerfuegbar(true);
+    setzeBegleiterRaeder(["mutter"], []);
+    const html = renderToStaticMarkup(<Radknopf />);
+    expect(html).toContain('data-gesperrt="ja"');
+    expect(html).toContain('data-faehrt="nein"');
+    expect(html).toContain("Mit Mama geht ihr zu Fuß.");
   });
 });

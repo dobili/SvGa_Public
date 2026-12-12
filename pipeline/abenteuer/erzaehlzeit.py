@@ -42,7 +42,16 @@ ANKOMMEN = re.compile(
 # Simultan in der Turnhalle (Befund 15 des Autors, 10.12.2026).
 SIMULTAN = "Der Held geht im Gespräch von Brett zu Brett, das ist der Ablauf eines Simultans."
 
+# Story-Fahrten (12.12.2026, Format S4): Das Fahrzeug steht am Halt (#fahrzeug:…>ankunft), die
+# Zeile lässt die Genannten im Gespräch einsteigen (#fahrzeug:…>abfahrt:held,…).
+EINSTIEG = "Einstieg im Gespräch: #fahrzeug:…>abfahrt lässt den Helden sichtbar ins Fahrzeug steigen."
+
 GEPRUEFT: dict[str, str] = {
+    "cedar-creek-aussen:ende_akt1_bus:Ihr steigt ein": EINSTIEG,
+    "cedar-creek-aussen:bus_zurueck:Du steigst ein": EINSTIEG,
+    "desert-springs-aussen:bahnhof_fahrten:Du steigst ein": EINSTIEG,
+    "ironwood-aussen:bus_silicon_bay_einsteigen:Juno und du steigt ein": EINSTIEG,
+    "port-delacroix-aussen:abschied_mama:Du steigst ein": EINSTIEG,
     "ghost-town-aussen:grab_erstes:Juno hat {rivale} seit Crossroads jeden Abend geschrieben": (
         "Erklärt, warum {rivale} gleich ankommt (Plausibilität 11.12.2026), kein Weg im Gespräch."
     ),

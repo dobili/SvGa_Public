@@ -2924,3 +2924,60 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
 - **Prüfregel oder nicht:** Juno auf dem Gepäckträger und das Kartenfeld sind Einzelfälle ohne
   Regel. Für Text gegen Bild gibt es schon textgegenstand.py; ein Muster „Fahrrad“ dort lohnt
   nicht, solange nur zwei Stellen Räder erzählen.
+
+## Kopfneubau 15 Figuren, Freigabe des Autors 12.12.2026
+
+- **Was:** Abe und 14 Schachbots (Falk, Hoffmann, Prof. Reich, Sommer, Berglund, Novak, Günter,
+  Hartmann, Kühn, Lorenz, Lars, Miriam, Oma Ilse, Samira) hatten zu große Köpfe (Befund 44/45 vom
+  10.12.2026). PixelLab hat sie über die Schnittstelle neu gebaut, im Stil von Coach Delgado
+  („about 48 percent“ Kopfanteil, nicht chibi). Der Autor hat alle 15 freigegeben („so in Ordnung
+  und können eingebaut werden“).
+- **Einbau:** Die Exporte der Schnittstelle nennen die Animation `walking` und schreiben
+  Zustandsordner mit Unterstrichen. werkzeuge/kopfneubau_einbau.py im privaten Repository packt sie
+  deshalb nach ki-roh/kopfneubau_12-12/ um und schreibt ki-roh/zuordnung_12-12.json. Danach
+  laufen pixellabimport, pixellabhoehen und die Figurenbögen wie bei jedem Import. Abe steht mit
+  Fernrohr (Idle) und geht im Zustand „Without the telescope“. Die Bots stehen und gehen in Idle
+  und sitzen im Zustand „Sitting on an invisible chair“.
+- **Kopfanteil** (ohne Bart gemessen, Norm des Autors vom 11.12.2026): 0,41 bis 0,54, die meisten
+  0,43 bis 0,50. kopfanteil_gemessen.py trägt sie mit dem Vermerk „Kopfneubau“. 14 Figuren sind aus
+  dem Bestand über 0,52 gestrichen (Obergrenze 84 → 70). Oma Ilse bleibt mit 0,536 im Bestand:
+  Versuche mit 42 % und 38 % kamen auf 0,56 und 0,59, also nicht näher.
+- **Konto:** Der Hilfszustand, aus dem Günter entstand, ist aus Hartmanns Gruppe gelöscht
+  (freigegeben). Die alten Gruppen heißen „alt – …“ und bleiben als Rückweg.
+
+## Gemini-Bilder bis 1,5-fach Pixeldichte, Züge 2-fach (Entscheidung des Autors 12.12.2026)
+
+- **Regel:** Gemini-Bilder bekommen höchstens die 1,5-fache Pixeldichte (fein 1.5). Bewegte Züge
+  sind die Ausnahme mit 2-facher Dichte, weil man ihnen beim Fahren lange zusieht und ihre Kanten
+  bei 1-facher Dichte treppig wirkten (Vorschau 1-, 1,5-, 2- und 2,5-fach am Bahnsteig).
+- **Zug dazu 10 % kleiner:** Spielmaß Lok 137, Personenwagen 140, Güterwagen 112; längs 34 breit
+  (nie unter 32, der Gleisbreite). Im Bogen stehen alle Maße 2-fach (274/280/224, längs 68,
+  Zelle 288). Die JSON sagt `"dichte": 2` und gibt `unten`, `laenge`, `breite`, `spur` (40),
+  `gleismitte` und `rad_unten` in Bildpunkten des Bogens an. Die App teilt sie durch die Dichte.
+- **Schärfe gesichert:** werkzeuge/fahrzeuge_zug.py (privat) bricht ab, wenn ein Rohbild für die
+  Zielgröße zu grob ist: weniger als 0,7 Gemini-Pixel je Bildpunkt des Bogens (Maß der
+  Messliste). Die sieben Rohbilder liegen zwischen 0,79 und 1,41. (Zuerst stand hier der
+  Kehrwert; korrigiert am selben Tag, die Bögen ändern sich dadurch nicht.) Bei der
+  Lok-Rückseite fand die Erkennung die halbe Rasterweite; der richtige Wert (12,16) steht dort von
+  Hand.
+- **Diagonalen:** PixelLab dreht höchstens auf 256 × 256. Die vier geraden Ansichten gehen deshalb
+  im Maßstab 256/288 hinein, die Diagonalen kommen mit 9/8 in die Zelle: jede achte Zeile doppelt,
+  im Spiel eine halbe Spielpixel. Das kostete 24 Generierungen.
+- **Gleis:** Die sichtbaren Räder stehen auf der vorderen Schiene (`rad_unten`). Der Kasten
+  verdeckt die hintere Schiene (40 Bogenpunkte höher) über seine ganze Länge, nachgemessen;
+  frei bleiben nur Puffer und Kupplung an den Enden.
+
+## Landstraßenfahrzeuge: Pickup, Lastwagen, Wohnmobil (Wunsch des Autors 12.12.2026)
+
+- **Warum:** Auf der Bergstraße (weg-desert-summit-bergstrasse) und anderen Landstraßen fuhren nur
+  Pkw und Busse.
+- **Bögen** im Format der Pkw (8 Spalten N … NW, Zeilen Fahrbilder, JSON mit zelle, fahrbilder,
+  fps, mitte, unten, laenge), 1:1 im LimeZu-Maßstab, ohne Dichte-Angabe:
+  - `lastwagen` (Ordner bus/, Zelle 144, 6 Fahrbilder): animierter LimeZu-Lieferwagen.
+  - `wohnmobil` (pkw/, Zelle 128, 1 Fahrbild): die LimeZu-Camper ohne Markise.
+  - `pickup` (pkw/, Zelle 96, 1 Fahrbild): unser Gemini-Bild des alten roten Pickups.
+- **Diagonalen** zeichnete PixelLab, beim Pickup auch N und S. Die waren zu kurz und sind
+  gestreckt (57 zu 62, wie die LimeZu-Pkw 58 zu 63), sonst schrumpfte er beim Abbiegen. Nur voll
+  deckende Punkte: Der Schatten der Camper fällt weg, damit `unten` auf den Rädern liegt wie beim Pkw.
+- **Ordner:** Paketbau und App kennen nur pkw, bus und zug. Darum liegen die neuen Bögen dort; die
+  Routen nennen sie über `bilder`. Werkzeug: werkzeuge/fahrzeuge_land.py im privaten Repository.

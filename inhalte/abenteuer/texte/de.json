@@ -71,6 +71,7 @@
   "oberwelt.steuerkreuz": "Joystick",
   "oberwelt.rad.absteigen": "Absteigen",
   "oberwelt.rad.aufsteigen": "Aufsteigen",
+  "oberwelt.rad.gesperrt": "Mit {name} geht ihr zu Fuß.",
   "oberwelt.leiste": "Tagebuch und Reisen",
   "oberwelt.richtung.oben": "Nach oben",
   "oberwelt.richtung.unten": "Nach unten",

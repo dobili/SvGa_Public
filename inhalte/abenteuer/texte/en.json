@@ -71,6 +71,7 @@
   "oberwelt.steuerkreuz": "Joystick",
   "oberwelt.rad.absteigen": "Get off",
   "oberwelt.rad.aufsteigen": "Get on",
+  "oberwelt.rad.gesperrt": "You walk while {name} is with you.",
   "oberwelt.leiste": "Journal and travel",
   "oberwelt.richtung.oben": "Up",
   "oberwelt.richtung.unten": "Down",

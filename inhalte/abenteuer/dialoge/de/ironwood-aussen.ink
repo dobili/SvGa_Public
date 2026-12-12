@@ -138,9 +138,10 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-Der Bus nach Riverton fährt an der Haltestelle an der Schnellstraße ab. Er braucht zwanzig Minuten. #sprecher:erzaehler
+Der Bus nach Riverton fährt an der Haltestelle an der Schnellstraße ab. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft
 Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 * [Einsteigen]
+    Du steigst ein. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
     Der Bus rumpelt über die Brücke. Unten glitzert der Kanal. #sprecher:erzaehler #szenenbild:busKanalbruecke
     ~ reise("riverton.aussen", "bahnhof")
     -> END
@@ -155,7 +156,7 @@ Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 // Zeitbrücke B2 (9.12.2026): Das Turnier ist im Januar; vorher kommt Weihnachten (weihnachten_anruf).
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
-    Der Fernbus nach Silicon Bay hält an der Schnellstraße. Er fährt bis zur Raststätte vor der Stadt. #sprecher:erzaehler
+    Der Fernbus nach Silicon Bay hält an der Schnellstraße. Er fährt bis zur Raststätte vor der Stadt. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
     -> bus_silicon_bay_einsteigen
 }
 -> bus_silicon_bay_abfahrt
@@ -178,7 +179,7 @@ Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
 Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
 Sie strahlt eine Woche lang. #sprecher:erzaehler
 Jetzt stehst du an der Haltestelle an der Schnellstraße. Der Schnee liegt fest. #sprecher:erzaehler #geraeusch:schnee_schritte
-Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held
+Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held #fahrzeug:fernbus>ankunft
 Ich hab Nachtschicht. Die ganze Woche. #sprecher:mutter #stimmung:nachdenklich
 Sonst käme ich mit. Juno, du passt auf. #sprecher:mutter #stimmung:nachdenklich
 Ich passe immer auf. #sprecher:juno #stimmung:laechelt
@@ -198,6 +199,7 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 
 === bus_silicon_bay_einsteigen ===
 * [Einsteigen]
+    Juno und du steigt ein, Mama winkt. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
     Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück. #sprecher:erzaehler #szenenbild:fernbusWinter
     An der Küste stehen nur noch Sand und Palmen am Straßenrand, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.

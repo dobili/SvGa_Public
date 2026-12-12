@@ -1,3 +1,31 @@
+Stand: 12.12.2026 vormittags (Haupt-Chat): **0.3.202** auf beta. Verkehr auf weiteren Karten
+(Bergstraße, Landstraße, Flussweg, Capital Arena, Silicon Bay Altstadt, Hochebene, Riverton; S1),
+stehende Autos ohne Wackeln und Notbremse vor Figuren, Statisten und Tieren (S4), neue
+Landfahrzeuge Pickup, Wohnmobil, Lastwagen (S3), Reisestellen sichtbar: Fahrplantafeln an Bahn
+und Bus, Boot und Fahrplan an der Inselfähre, Planke auf der Pelikaninsel, Prüfung reisestelle
+(S1), Fahrplan-Zeilen in Akt 3/4 (S2). Offen an die Helfer verteilt: 16 Befunde des Autors vom
+12.12. (Tunnelwände, Brücke J. H. 1879, Pfütze, Schachbrett auf Schirm, Diner-Innenraum,
+Windbäume, Sitzende verdecken Vorbeigehende, Rad mit Mama gesperrt, Tierhaltungen, Pelikane
+fliegen, Porträt Hale, Odile-Szene mit Leiter sichtbar). Vollprüfung vor dem Einmischen grün
+(pytest 3027, App, Ink, ruff).
+
+Stand: 12.12.2026 morgens (Haupt-Chat): **0.3.201** auf beta (0.3.200 wurde nicht ausgeliefert:
+der Cloudflare-Build brach sofort ab, vermutlich weil zugleich Builds anderer Zweige liefen).
+Gemalte Fahrzeuge am Halt blenden aus, solange das Story-Fahrzeug ihrer Route da ist (S4);
+Fernbus Crossroads hält vor dem Wartehäuschen (S1). App 5456, Verkehr und Karten 752 grün.
+
+Stand: 12.12.2026 früh (Haupt-Chat): **0.3.200** auf beta. Verkehr im Spiel (S4): fahrende
+Autos, Busse und Züge auf 21 Außenkarten, Spurlage gemessen (hintere Spur Räder knapp über dem
+Mittelstrich, vordere knapp über dem Bordstein), Halt vor Figuren und anderen Fahrzeugen, Routen
+4 Felder jenseits des Rands, Fahrzeuge unter Brücken unter dem Deck; Story-Fahrten mit
+`#fahrzeug:ROUTE>ankunft|abfahrt`, Aus- und Einsteigen von Held und Begleitern (S4, Tags S2).
+Highway Glasbrücke und Raststätte: stehende Autos durch Routen ersetzt, Randfelder für Fahrzeuge
+offen, für den Helden gesperrt (S1). Straßenecke Tankstelle Desert Springs rechtwinklig, Werkzeug
+strassenecke (S1). Wüstenzug nur auf dem oberen geraden Gleis, Schulbus Maple Falls vorerst ohne
+Route (Wendeplatz zu eng). Zugbögen in 2-facher Pixeldichte und 10 % kleiner, 15 Figuren mit neuem
+Kopfanteil (S3, Entscheidungen des Autors). Hauptchat: Simulation überspringt die Ebene verkehr,
+Tags auf umbenannte Routen. pytest 3027, App 5454 grün.
+
 Stand: 11.12.2026 spätnachts (Haupt-Chat): **0.3.199** auf beta. Plausibilität Akt 1/2 (S1, 30 Funde, de und en; Rückfrage N3452 Dunmore und Odum), Plausibilität Nebenquests Akt 3/4 (S2, 33 Punkte inklusive Ezra an einem Ort, Kapuzenspieler kommt aus der Arena, leere Bänke am Geysir), Schildsprache kennt HTTP-Methoden (S3), textgegenstand 0 offen. Prüfungen: pytest 3009, App 5413, ruff und ink grün. Noch nicht auf beta: Verkehr (S4, Fotos beim Autor), Kopfneubau der 15 Figuren (Vergleichsmappe beim Autor, privat arbeit/kopfneubau/vergleichsmappe.html), Bartregel kopfanteil_gemessen (S3, schluss/bilder).
 
 Stand: 11.12.2026 nachts (Haupt-Chat): **0.3.198** auf beta. Wüstenstrecke vom Autor freigegeben

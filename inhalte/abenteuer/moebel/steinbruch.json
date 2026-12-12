@@ -378,6 +378,7 @@
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
+      "ebene": "boden",
       "art": "wasser",
       "zustand": "alt",
       "stil": "natur"
@@ -387,6 +388,7 @@
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
+      "ebene": "boden",
       "art": "wasser",
       "zustand": "alt",
       "stil": "natur"

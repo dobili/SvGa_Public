@@ -314,9 +314,10 @@ A child with an eraser for a queen. #sprecher:ambrose #stimmung:lacht
 // der Fahrt darüber, also wartet der Dialog nicht auf den Weg (`>nebenbei`).
 // Juno fährt mit im Bus; zu Hause steht sie wieder an ihren Plätzen (regeln/gefolge.ts).
 ~ begleiter = ""
-Behind you, the bus honks. Mr. Kettering drives the way he has driven for thirty-one years. #sprecher:erzaehler #klang:bus_hupe #gehe:held>kettering>nebenbei
+Behind you, the bus honks. Mr. Kettering drives the way he has driven for thirty-one years. #sprecher:erzaehler #klang:bus_hupe #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 // Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
 // der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
+You all get on. Mr. Kettering shuts the door behind you. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
 The Widow. – The Henhouse. – Careful, Long Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen #szenenbild:busfahrt
 Sam falls asleep after the third bend, head on the chess case. #sprecher:erzaehler
 Up front, the coach is working something out on a score sheet. Not a chess problem: numbers with dollar signs. #sprecher:erzaehler
@@ -540,6 +541,8 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
 {not nachtImLesesaal and not endeAkt1Gesehen: You're not going back yet. You two are the advance party. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Ride to Maple Falls]
+    The bus pulls up to the stop. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    You get on. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
     The bus rolls along the country road. Behind you the cedars grow smaller. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
@@ -624,7 +627,7 @@ She didn't ask why. She asks less these days. #sprecher:erzaehler
 // angekommen ist (cedarCreek.coachCedar, samCedar); teamAngekommen erst am Ende, sonst verschwänden
 // sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
 === team_kommt ===
-From the street you hear the bus from Maple Falls, its engine still ticking. #sprecher:erzaehler #klang:bus #uhr:morgen
+From the street you hear the bus from Maple Falls, its engine still ticking. #sprecher:erzaehler #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
 Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morning, advance party! Is the library still standing? #sprecher:coachDelgado #stimmung:laechelt
 I slept on the bus. With my head on the chess case, and that thing is hard. #sprecher:sam #stimmung:laechelt

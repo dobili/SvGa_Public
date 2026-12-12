@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 100,
+ "nextobjectid": 99,
  "layers": [
   {
    "id": 1,
@@ -8817,35 +8817,12 @@
     },
     {
      "id": 98,
-     "name": "sb5StegPlanke",
+     "name": "n4GangwayHolz",
      "type": "moebel",
      "x": 376,
      "y": 80,
      "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 99,
-     "name": "sb5StegPlanke",
-     "type": "moebel",
-     "x": 376,
-     "y": 96,
-     "width": 16,
-     "height": 16,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [

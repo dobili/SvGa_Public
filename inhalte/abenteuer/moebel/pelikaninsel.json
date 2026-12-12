@@ -55,6 +55,17 @@
       "zustand": "gebraucht",
       "maske_fein": ["....", "....", "....", "....", "####", "####", ".##.", "...."]
     },
+    "n4GangwayHolz": {
+      "quelle": "spiel/eigene/gangway_holz_dunkel.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "ebene": "boden",
+      "art": "steg",
+      "stil": "maritim",
+      "zustand": "gebraucht",
+      "hinweis": "Gangway von der Fähre zum Steg aus dem dunklen Stegholz der Insel, mit Seitenholmen (werkzeuge/gangway_holz.py; Nachtrag 8 des Hauptchats 12.12.2026: die hellen LimeZu-Planken passten nicht zum Steg). Begehbar, liegt unter den Figuren"
+    },
     "n4Fass": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Barrel_2.png",
       "breite": 16,

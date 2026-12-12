@@ -30,6 +30,10 @@ GEPRUEFT: dict[str, str] = {
         "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
         "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
     ),
+    "fehlt_im_bild:bus:cedar-creek-aussen.ende_akt1_bus@cedarCreek.aussen": (
+        "Story-Fahrt (12.12.2026): #fahrzeug:bus>ankunft in derselben Zeile fährt den Bus der Route "
+        "„bus“ bis an den Halt ins Bild; die Prüfung kennt nur feste Kartenbilder"
+    ),
     "fehlt_im_bild:bus:cedar-creek-aussen.zedernwald@cedarCreek.aussen": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Rat („nimm lieber den Bus“), seit dem Umbau kein "
         "wartender Bus mehr behauptet"

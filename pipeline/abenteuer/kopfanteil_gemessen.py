@@ -2,14 +2,19 @@
 
 Warum eine eigene Datei: Die Tabelle ist lang, die Prüfung (kopfanteil.py) bleibt kurz (Regel 4).
 Messung (Regel 7a, Claude am vergrößerten Standbild south, 32 × 32, Bögen mit Zeilenlineal): Scheitel ohne
-Hut, Mütze und Dutt, Kinn mit Bart, Sohle ohne Bodenschatten; dazu die Altersgruppe wie in
+Hut, Mütze und Dutt, Sohle ohne Bodenschatten. Kinn: Norm des Autors (11.12.2026, Kopfneubau) ist der Kopf
+ohne Kopfbedeckung und ohne Bart; bei Bärtigen zählt das Kinn unter dem Bart (aus der Mundlinie geschätzt),
+der Wert mit Bart steht nur zum Vergleich in werkzeuge/kopfneubau_mappe.py (privat; Günter neu: ohne Bart
+0,43, mit Bart 0,46). Die Einträge unten stammen vom 10.12.2026 und maßen das Kinn mit Bart, außer den 15
+Figuren des Kopfneubaus (Freigabe des Autors 12.12.2026, Vermerk „Kopfneubau“, ohne Bart gemessen, neu
+gebaut mit „about 48 percent“); dazu die Altersgruppe wie in
 pixellabhoehen.py (kind, jugend, erwachsen, alt). Neue Figuren hier eintragen; ``figurstil.py`` schreibt
 für sie ein Lineal-Bild. Rolle im Gesamtbild: gelesen von kopfanteil.py.
 """
 
 # Name → (Scheitel, Kinn, Sohle, Altersgruppe), Zeilen im Standbild
 GEMESSEN: dict[str, tuple[int, int, int, str]] = {
-    "abe": (2, 19, 30, "alt"),
+    "abe": (3, 14, 30, "alt"),  # Kopfneubau 12.12.2026
     "abernathy": (2, 14, 29, "alt"),
     "ada": (2, 13, 30, "erwachsen"),
     "albescu": (0, 13, 30, "erwachsen"),
@@ -33,7 +38,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-defne": (1, 18, 30, "erwachsen"),
     "bot-dennis": (1, 18, 30, "erwachsen"),
     "bot-derya": (1, 17, 30, "jugend"),
-    "bot-doktor-falk": (2, 19, 29, "erwachsen"),
+    "bot-doktor-falk": (2, 16, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-elias": (2, 18, 29, "erwachsen"),
     "bot-ella": (1, 18, 30, "erwachsen"),
     "bot-erik": (1, 17, 30, "erwachsen"),
@@ -42,22 +47,22 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-fm-duarte": (2, 17, 29, "erwachsen"),
     "bot-frau-albrecht": (2, 18, 29, "alt"),
     "bot-frau-demir": (2, 18, 29, "erwachsen"),
-    "bot-frau-hoffmann": (1, 19, 30, "erwachsen"),
-    "bot-frau-prof-reich": (2, 19, 29, "erwachsen"),
+    "bot-frau-hoffmann": (2, 16, 30, "erwachsen"),  # Kopfneubau 12.12.2026
+    "bot-frau-prof-reich": (2, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-frau-romero": (1, 18, 30, "erwachsen"),
     "bot-frau-schulz": (1, 17, 30, "erwachsen"),
-    "bot-frau-sommer": (1, 19, 30, "erwachsen"),
+    "bot-frau-sommer": (2, 14, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-frau-wagner": (2, 17, 29, "erwachsen"),
-    "bot-gm-berglund": (1, 19, 30, "alt"),
+    "bot-gm-berglund": (2, 15, 29, "alt"),  # Kopfneubau 12.12.2026
     "bot-gm-ivanova": (1, 18, 30, "erwachsen"),
-    "bot-gm-novak": (1, 19, 30, "alt"),
+    "bot-gm-novak": (2, 14, 29, "alt"),  # Kopfneubau 12.12.2026
     "bot-gm-okoro": (1, 18, 30, "erwachsen"),
-    "bot-guenter": (1, 19, 30, "alt"),
+    "bot-guenter": (2, 14, 30, "alt"),  # Kopfneubau 12.12.2026
     "bot-henry": (5, 17, 26, "kind"),
-    "bot-herr-hartmann": (0, 19, 30, "erwachsen"),
+    "bot-herr-hartmann": (1, 14, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-herr-krause": (1, 18, 30, "erwachsen"),
-    "bot-herr-kuehn": (1, 18, 29, "erwachsen"),
-    "bot-herr-lorenz": (1, 19, 31, "alt"),
+    "bot-herr-kuehn": (2, 15, 29, "erwachsen"),  # Kopfneubau 12.12.2026
+    "bot-herr-lorenz": (2, 14, 30, "alt"),  # Kopfneubau 12.12.2026
     "bot-herr-vogel": (1, 17, 30, "alt"),
     "bot-herr-wolff": (2, 18, 29, "alt"),
     "bot-herr-yilmaz": (1, 17, 29, "erwachsen"),
@@ -72,7 +77,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-juna": (1, 17, 30, "jugend"),
     "bot-katrin": (1, 17, 30, "erwachsen"),
     "bot-kiki": (5, 17, 26, "kind"),
-    "bot-lars": (1, 19, 31, "erwachsen"),
+    "bot-lars": (2, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-leyla": (1, 17, 30, "erwachsen"),
     "bot-lina": (1, 17, 30, "jugend"),
     "bot-lotte": (4, 17, 27, "kind"),
@@ -83,13 +88,13 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-marie": (4, 18, 27, "kind"),
     "bot-mats": (1, 16, 30, "erwachsen"),
     "bot-melek": (1, 18, 30, "erwachsen"),
-    "bot-miriam": (1, 19, 30, "erwachsen"),
+    "bot-miriam": (2, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-moritz": (1, 16, 31, "jugend"),
     "bot-nele": (2, 18, 29, "erwachsen"),
     "bot-nora": (1, 18, 30, "erwachsen"),
     "bot-ole": (1, 17, 30, "erwachsen"),
     "bot-oma-erna": (1, 18, 30, "alt"),
-    "bot-oma-ilse": (2, 20, 30, "alt"),
+    "bot-oma-ilse": (2, 17, 30, "alt"),  # Kopfneubau 12.12.2026
     "bot-onkel-bernd": (1, 18, 30, "erwachsen"),
     "bot-onkel-otto": (1, 17, 30, "alt"),
     "bot-opa-heinz": (1, 17, 31, "alt"),
@@ -98,7 +103,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-pia": (1, 17, 30, "erwachsen"),
     "bot-rolf": (1, 17, 30, "erwachsen"),
     "bot-ronja": (1, 18, 30, "erwachsen"),
-    "bot-samira": (1, 19, 30, "erwachsen"),
+    "bot-samira": (2, 16, 29, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-simon": (1, 16, 29, "erwachsen"),
     "bot-svenja": (1, 18, 30, "erwachsen"),
     "bot-tante-hilde": (1, 17, 30, "alt"),

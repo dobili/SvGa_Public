@@ -364,8 +364,8 @@ Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands i
     The ferryman waves you aboard. Since you got the pin, he runs for you every day. #sprecher:erzaehler
     -> END
 }
-A timetable hangs on the ferry hut: “Pelican Island. Sundays.” The ferryman is mending a rope and doesn't look up. #sprecher:erzaehler #schwenk:49,32
-Today isn't Sunday. On weekdays I only take people folks know around here. #sprecher:faehrmann #stimmung:nachdenklich
+A timetable hangs on the ferry hut: “Pelican Island. Sundays.” The ferryman is mending a rope and doesn't look up. #sprecher:erzaehler #schwenk:44,28
+Today isn't Sunday. On weekdays I only take people folks know around here. #sprecher:faehrmann #schwenk:50,29 #stimmung:nachdenklich
 Go get the pin at the club, then folks will know you. #sprecher:faehrmann #stimmung:nachdenklich
 -> END
 

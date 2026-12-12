@@ -203,8 +203,7 @@
         "............"
       ],
       "sortierlinie": 88,
-      "boden_bereiche": [[0, 10, 192, 40]],
-      "teilbereiche": [{"rechteck": [0, 40, 192, 66], "sortierlinie": 58}]
+      "boden_bereiche": [[0, 10, 192, 40]]
     },
     "dd6Saguaro": {
       "quelle": "spiel/eigene/kaktus_saguaro.png",

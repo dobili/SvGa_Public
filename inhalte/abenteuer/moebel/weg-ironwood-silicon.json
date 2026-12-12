@@ -1730,14 +1730,39 @@
       ]
     },
     "wsrLkw": {
-      "quelle": "spiel/eigene/lkw_links_blau.png",
+      "quelle": "spiel/eigene/lkw_testteam.png",
+      "quelle_fein": "spiel/eigene/f15/lkw_testteam.png",
+      "fein": 1.5,
       "breite": 176,
-      "hoehe": 80,
+      "hoehe": 69,
       "kollision": true,
       "art": "fahrzeug",
       "zustand": "neu",
       "stil": "modern",
-      "blick": "links"
+      "blick": "links",
+      "hinweis": "Sattelzug des Testteams: blaue Langhaubenzugmaschine, weißer Kofferauflieger, Kabine links (Gemini, werkzeuge/diner_ersatz.py; Befund des Autors 12.12.2026: der Platzhalter wirkte wie ein Abziehbild)",
+      "maske_fein": [
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "............................................",
+        "###########################....############.",
+        ".##########################....############.",
+        ".....###...........###.###.........###.###..",
+        "......#.............##..##..........#...#..."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 12.12.2026: nur der Fußstreifen (untere 16 px, Räder und Unterboden) sperrt, Kabine und Auflieger verdecken den Helden dahinter",
+      "sortierlinie": 67
     },
     "wsrAutoLinks1": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Left_1.png",

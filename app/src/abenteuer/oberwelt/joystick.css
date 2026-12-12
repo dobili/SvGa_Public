@@ -102,3 +102,23 @@
 .abenteuer-radknopf[data-faehrt="nein"] .abenteuer-leiste-zeichen {
   opacity: 0.45;
 }
+
+/* Mit einer Begleitung ohne Rad (Mama) bleibt das Rad stehen; ein Tipp zeigt kurz, warum
+   (Radknopf.tsx, 12.12.2026). Die Meldung hängt unter dem Knopf. */
+.abenteuer-radknopf {
+  position: relative;
+}
+.abenteuer-radmeldung {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: 60vw;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgb(20 20 28 / 90%);
+  color: #fff;
+  font-size: 0.85rem;
+  white-space: normal;
+}

@@ -1,3 +1,14 @@
+Stand: 12.12.2026 vormittags (Haupt-Chat): **0.3.202** auf beta. Verkehr auf weiteren Karten
+(Bergstraße, Landstraße, Flussweg, Capital Arena, Silicon Bay Altstadt, Hochebene, Riverton; S1),
+stehende Autos ohne Wackeln und Notbremse vor Figuren, Statisten und Tieren (S4), neue
+Landfahrzeuge Pickup, Wohnmobil, Lastwagen (S3), Reisestellen sichtbar: Fahrplantafeln an Bahn
+und Bus, Boot und Fahrplan an der Inselfähre, Planke auf der Pelikaninsel, Prüfung reisestelle
+(S1), Fahrplan-Zeilen in Akt 3/4 (S2). Offen an die Helfer verteilt: 16 Befunde des Autors vom
+12.12. (Tunnelwände, Brücke J. H. 1879, Pfütze, Schachbrett auf Schirm, Diner-Innenraum,
+Windbäume, Sitzende verdecken Vorbeigehende, Rad mit Mama gesperrt, Tierhaltungen, Pelikane
+fliegen, Porträt Hale, Odile-Szene mit Leiter sichtbar). Vollprüfung vor dem Einmischen grün
+(pytest 3027, App, Ink, ruff).
+
 Stand: 12.12.2026 morgens (Haupt-Chat): **0.3.201** auf beta (0.3.200 wurde nicht ausgeliefert:
 der Cloudflare-Build brach sofort ab, vermutlich weil zugleich Builds anderer Zweige liefen).
 Gemalte Fahrzeuge am Halt blenden aus, solange das Story-Fahrzeug ihrer Route da ist (S4);

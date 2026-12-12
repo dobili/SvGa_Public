@@ -1384,6 +1384,19 @@
       "hinweis": "Holzwegweiser mit zwei breiten Pfeilbrettern (gemalte Pfeile, ohne Schrift) auf kleinem Steinfuß, deutlich als Wegweiser zu lesen (vorher wie ein Kringel, Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G11, werkzeuge/gemini_gegenstaende_0112.py)",
       "sortierlinie": 24
     },
+    "wds21Weidezaun": {
+      "quelle": "spiel/eigene/weidezaun_seite.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "sortierlinie": 30,
+      "maske": ["#", "#"],
+      "maske_fein": [".##.", ".##.", ".##.", ".##.", ".##.", ".##.", ".##.", ".##."],
+      "hinweis": "Weidezaun von Nord nach Süd mit einem Holzpfosten und drei Drähten, endet links und rechts der Straße an den Pfosten des offenen Weidetors (Befund des Autors 12.12.2026: das Viehgitter las sich als grauer Balken, der Autor wählte ein Tor; von Hand gezeichnet, werkzeuge/viehgitter_1212.py)"
+    },
     "wds21Viehgitter": {
       "quelle": "spiel/eigene/viehgitter_quer.png",
       "breite": 16,
@@ -1395,7 +1408,7 @@
       "blick": "keine",
       "begehbar": true,
       "begehbar_grund": "Stahlstäbe flach im Asphalt, Autos und Wanderer gehen darüber",
-      "hinweis": "Viehgitter quer über die Straße West–Ost: Stahlstäbe über der Grube, Betonkanten oben und unten, flach (Gemini K23, zweite Fassung, Schnittstelle 26.11.2026, um 90 Grad gedreht)",
+      "hinweis": "Viehgitter quer über die Straße West–Ost: vier helle Stahlstäbe über der dunklen Grube, Betonkanten oben und unten, flach; der Weidezaun wds21Weidezaun endet beidseits daran (von Hand neu gezeichnet nach Befund des Autors 12.12.2026, werkzeuge/viehgitter_1212.py; vorher Gemini K23)",
       "ebene": "boden"
     },
     "wds01MotelStarlight": {

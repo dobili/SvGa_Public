@@ -3,7 +3,7 @@
   "datei": "karten/weg-desert-summit-bergstrasse.json",
   "kante": "klippe",
   "art": "aussen",
-  "beschreibung": "Weg 7, die Bergstraße: Hinter dem Diner endet die Wüste an einem Viehgitter im Asphalt, und die Straße steigt in Kehren nach Norden in die Berge. Felsstufen aus rotem Stein trennen die Kehren, Rampen führen hindurch. Unten Sand, Kakteen und Wacholder, in der Mitte Erde und erste Pinien, oben Gras, dichter Pinienwald und kühler Wind. Auf halber Höhe zweigt ein Schotterweg nach Westen zur Hochebene ab, mit Wegweiser und offener Schranke. Am Nordrand geht es nach Summit City. Die Straße hat gelbe Mittellinie, weiße Randlinien und runde Kehren, durch die die Linien im Bogen laufen; die Zonen wechseln an den Felsstufen, der Rastplatz ist ein Stellplatz aus Asphalt mit zwei Buchten quer zur Straße, in einer steht ein Lastwagen von hinten. Variante C, die reichere: drei weite Kehren, Picknickplatz mit Bänken an der Quelle, dichter Pinienwald oben mit Holzstapeln, viele Felsbrocken an den Stufen. Wo die Straße eine Felsstufe schneidet, fassen Stützmauern aus Ziegeln den Einschnitt; die Mittellinie läuft durch die Kehren.",
+  "beschreibung": "Weg 7, die Bergstraße: Hinter dem Diner endet die Wüste an einem offenen Weidetor: Der Weidezaun kommt von Norden und Süden an die Straße, die beiden Torflügel stehen aufgeschwenkt am Straßenrand (Befund des Autors 12.12.2026, vorher ein Viehgitter im Asphalt), und die Straße steigt in Kehren nach Norden in die Berge. Felsstufen aus rotem Stein trennen die Kehren, Rampen führen hindurch. Unten Sand, Kakteen und Wacholder, in der Mitte Erde und erste Pinien, oben Gras, dichter Pinienwald und kühler Wind. Auf halber Höhe zweigt ein Schotterweg nach Westen zur Hochebene ab, mit Wegweiser und offener Schranke. Am Nordrand geht es nach Summit City. Die Straße hat gelbe Mittellinie, weiße Randlinien und runde Kehren, durch die die Linien im Bogen laufen; die Zonen wechseln an den Felsstufen, der Rastplatz ist ein Stellplatz aus Asphalt mit zwei Buchten quer zur Straße, in einer steht ein Lastwagen von hinten. Variante C, die reichere: drei weite Kehren, Picknickplatz mit Bänken an der Quelle, dichter Pinienwald oben mit Holzstapeln, viele Felsbrocken an den Stufen. Wo die Straße eine Felsstufe schneidet, fassen Stützmauern aus Ziegeln den Einschnitt; die Mittellinie läuft durch die Kehren.",
   "wand": "fels",
   "boden": "sand",
   "boeden": {
@@ -1672,7 +1672,7 @@
     },
     {
       "moebel": "wds6Saguaro",
-      "feld": [33, 111]
+      "feld": [31, 112]
     },
     {
       "moebel": "wds6KaktusKlein",
@@ -1700,7 +1700,7 @@
     },
     {
       "moebel": "wds6KaktusKlein",
-      "feld": [34, 125]
+      "feld": [32, 125]
     },
     {
       "moebel": "wds6KaktusKlein",
@@ -1712,8 +1712,32 @@
       "feld": [31, 74]
     },
     {
-      "moebel": "wds21Viehgitter",
-      "feld": [34, 120]
+      "moebel": "wds21Weidezaun",
+      "feld": [34, 113]
+    },
+    {
+      "moebel": "wds21Weidezaun",
+      "feld": [34, 115]
+    },
+    {
+      "moebel": "wds21Weidezaun",
+      "feld": [34, 117]
+    },
+    {
+      "moebel": "wds21Weidezaun",
+      "feld": [34, 124]
+    },
+    {
+      "moebel": "wds21Weidezaun",
+      "feld": [34, 126]
+    },
+    {
+      "moebel": "cr7GatterFluegelAuf",
+      "feld": [34, 119]
+    },
+    {
+      "moebel": "cr7GatterFluegelAuf",
+      "feld": [34, 123]
     },
     {
       "moebel": "mf12FahrradSteht",

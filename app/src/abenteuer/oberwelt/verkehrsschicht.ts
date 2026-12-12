@@ -19,6 +19,7 @@ import { liesFahrbahnen, spurlage, type Fahrbahn } from "./fahrbahn";
 import { fusskachel } from "./heldkoerper";
 import { geglaettet } from "./verkehrsbogen";
 import type { Moebel } from "./moebel";
+import { blendeStandbilder, standbilder, type Standbild } from "./standbild";
 import {
   bildnummer,
   dichteVon,
@@ -110,6 +111,7 @@ export class Verkehrsschicht {
   /** Gemessene Straßenquerschnitte der Karte (fahrbahn.ts): Autos liegen in ihrer Spur. */
   private readonly fahrbahnen: readonly Fahrbahn[];
   private readonly bruecken: readonly Brueckenflaeche[];
+  private readonly standbilder: readonly Standbild[]; // gemalte Busse am Halt (standbild.ts)
   private uhr = 0;
 
   constructor(
@@ -122,6 +124,7 @@ export class Verkehrsschicht {
     this.verkehr = neuerVerkehr(routenMitGegenverkehr(karte), Math.random, (b) => this.laenge(b));
     this.fahrbahnen = liesFahrbahnen(karte);
     this.bruecken = brueckenflaechen(moebel, kachel);
+    this.standbilder = standbilder(moebel, this.verkehr.routen, kachel);
     this.gruppe = szene.physics.add.staticGroup();
     szene.physics.add.collider(held, this.gruppe);
     if (!szene.textures.exists(PLATZHALTER)) this.erzeugePlatzhalter();
@@ -151,6 +154,7 @@ export class Verkehrsschicht {
     for (const f of schrittVerkehr(this.verkehr, dt, this.sicht(), belegt)) this.entferne(f);
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
     for (const d of this.darstellungen.values()) this.unterBruecken(d);
+    blendeStandbilder(this.szene, this.standbilder, this.verkehr.fahrzeuge);
   }
 
   /** Proben (verkehrsfoto.spec.ts): Auf jeder Route kommt das nächste Fahrzeug sofort. */
@@ -160,24 +164,11 @@ export class Verkehrsschicht {
 
   /** Bilder der Fahrzeuge (Probe verkehrsfoto.spec.ts): Lage, Tiefe, Sichtbarkeit, Textur. */
   bildlagen(): readonly object[] {
-    return [...this.darstellungen.values()]
-      .map(({ bilder: [b = null] }) => b)
-      .flatMap((b) =>
-        b
-          ? [
-              {
-                x: b.x,
-                y: b.y,
-                tiefe: b.depth,
-                sichtbar: b.visible,
-                alpha: b.alpha,
-                textur: b.texture.key,
-                rahmen: b.frame.name,
-                breite: b.displayWidth,
-              },
-            ]
-          : [],
-      );
+    const erste = [...this.darstellungen.values()].flatMap(({ bilder: [b] }) => (b ? [b] : []));
+    return erste.map((b) => ({
+      ...{ x: b.x, y: b.y, tiefe: b.depth, sichtbar: b.visible, alpha: b.alpha },
+      ...{ textur: b.texture.key, rahmen: b.frame.name, breite: b.displayWidth },
+    }));
   }
 
   /** Sind die Bögen geladen (vorher setzt die Schicht keine Fahrzeuge ein)? */

@@ -1062,7 +1062,7 @@
      "name": "ds6KisteBriefe",
      "type": "moebel",
      "x": 160,
-     "y": 144,
+     "y": 128,
      "width": 24,
      "height": 24,
      "rotation": 0,
@@ -1071,7 +1071,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 160
+       "value": 144
       },
       {
        "name": "kollision",

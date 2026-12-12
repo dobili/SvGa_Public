@@ -2,7 +2,7 @@
   "karte": "wegDesertSummit.hinterzimmer",
   "datei": "karten/weg-desert-summit-hinterzimmer.json",
   "art": "innen",
-  "beschreibung": "Hinterzimmer des Diners, Treffpunkt der Schachspieler (Variante C): an der Nordwand die Tafel mit einem Kreidespringer und ein Regal, drei Tische mit Brettern und Stühlen, Mags und Ruth Keene stehen je an einem Brett, ihnen gegenüber sitzt je ein Spieler, am dritten Brett sitzen zwei. In der Westecke gestapelte Kisten, Fass und Kiste, eine Pflanze im Südosten.",
+  "beschreibung": "Hinterzimmer des Diners, Treffpunkt der Schachspieler (Variante C): an der Nordwand die Tafel mit einem Kreidespringer und ein Regal, drei Tische mit Brettern und Stühlen, Mags und Ruth Keene stehen je an einem Brett, ihnen gegenüber sitzt je ein Spieler, am dritten Brett sitzen zwei. In der Westecke gestapelte Kisten, Fass und Kiste, eine Pflanze im Südosten. Seit dem Befund des Autors 12.12.2026 ein Nebenzimmer des Gastraums: Man kommt durch die Holztür in der Südwand aus dem Diner herein, nicht mehr von draußen.",
   "wand": "holz",
   "boden": "dielen",
   "raster": [
@@ -16,16 +16,10 @@
     "#............#",
     "#............#",
     "#............#",
-    "#######..#####",
+    "#######.######",
     "##############"
   ],
   "objekte": [
-    {
-      "moebel": "cc5Fussmatte",
-      "feld": [7, 9],
-      "versatz": [0, 24],
-      "ebene": -2
-    },
     {
       "moebel": "mf2Tafel",
       "feld": [5, 1],
@@ -119,16 +113,8 @@
       "vorn": true
     },
     {
-      "moebel": "rv8GlastuerSued",
-      "feld": [7, 11],
-      "an_wand": true,
-      "deckkraft": 75
-    },
-    {
-      "moebel": "cc5Fussmatte",
-      "feld": [8, 9],
-      "versatz": [0, 24],
-      "ebene": -2
+      "moebel": "cc6TuerSued",
+      "feld": [7, 11]
     }
   ],
   "ausloeser": [
@@ -142,10 +128,6 @@
     {
       "name": "hinterzimmerAusgang",
       "feld": [7, 10]
-    },
-    {
-      "name": "hinterzimmerAusgang",
-      "feld": [8, 10]
     }
   ],
   "figuren": [

@@ -60,6 +60,10 @@ GEPRUEFT: dict[str, str] = {
     "weg-cedar-riverton-bahndamm|64,9|_": "Tunnelportal deckt die Dammkante",
     "weg-cedar-riverton-bahndamm|65,9|_": "Tunnelportal deckt die Dammkante",
     "weg-ironwood-silicon-raststaette|70,14|_": "Schottersaum gezeichnet, nur ein Stück liegt gerade",
+    "weg-delacroix-desert-felsbogen|59,15||": (
+        "Ecke der Canyonwand: seit klippenhoehe 7 (Befund des Autors 12.12.2026, Wand bündig mit dem "
+        "Tunnelportal) endet der Fuß der Seitenwand gerade am Sand"
+    ),
     "weg-desert-summit-diner|16,26||": _DINER,
     "weg-desert-summit-diner|147,27||": _DINER,
     "weg-desert-summit-diner-neon|16,26||": _DINER,

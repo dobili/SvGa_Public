@@ -1,0 +1,275 @@
+{
+  "karte": "wegDesertSummit.gastraum",
+  "datei": "karten/weg-desert-summit-gastraum.json",
+  "art": "innen",
+  "beschreibung": "Gastraum von King's Diner an der Wüstenstraße zwischen Desert Springs und Summit City (Befund des Autors 12.12.2026: der Diner war innen nur ein Hinterzimmer, die Glastüren unten suggerierten einen Ausgang). Außen ein silberner Speisewagen, 10 Kacheln breit mit der Glastür in der Mitte; innen nach KARTENREGELN 10.75 höchstens doppelt so breit und zweieinhalbmal so tief (raumgroesse): 18 × 9 mit 5 Bodenreihen, die Glastür ebenfalls in der Mitte der Südwand. An der Nordwand Fenster, die Durchreiche zur Küche, links die Kasse, eine lange Theke mit Barhockern, Kaffeemaschine, die Jukebox an der linken Wand; rechts zwei Sitznischen mit dem Gang zur Hinterzimmertür. Hinten rechts die schmale Holztür zum Hinterzimmer der Kreidespringer (man klopft dreimal, Kreide 3).",
+  "wand": "rot",
+  "boden": "fliesenGrau",
+  "raster": [
+    "##################",
+    "##################",
+    "##################",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "########..########"
+  ],
+  "objekte": [
+    {
+      "moebel": "mf12Durchreiche",
+      "feld": [8, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "mf5Buffet",
+      "feld": [10, 2],
+      "id": "anrichte",
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "mf5Kaffeemaschine",
+      "auf": "anrichte",
+      "versatz": [-7, -7]
+    },
+    {
+      "moebel": "mf5Kassentheke",
+      "feld": [4, 1]
+    },
+    {
+      "moebel": "mf5ThekeLinks",
+      "feld": [4, 4],
+      "id": "t0",
+      "bauteil_ok": true,
+      "maske": ["..", ".#", ".."],
+      "versatz": [-28, 0]
+    },
+    {
+      "moebel": "mf5ThekeMitte",
+      "feld": [6, 4],
+      "bauteil_ok": true,
+      "versatz": [-28, 0]
+    },
+    {
+      "moebel": "mf5ThekeMitte",
+      "feld": [7, 4],
+      "bauteil_ok": true,
+      "versatz": [-28, 0]
+    },
+    {
+      "moebel": "mf5ThekeMitte",
+      "feld": [8, 4],
+      "bauteil_ok": true,
+      "versatz": [-28, 0]
+    },
+    {
+      "moebel": "mf5ThekeMitte",
+      "feld": [9, 4],
+      "bauteil_ok": true,
+      "id": "t7",
+      "versatz": [-28, 0]
+    },
+    {
+      "moebel": "mf5ThekeMitte",
+      "feld": [10, 4],
+      "bauteil_ok": true,
+      "versatz": [-28, 0]
+    },
+    {
+      "moebel": "mf5ThekeRechts",
+      "feld": [11, 4],
+      "bauteil_ok": true,
+      "maske": [".", "#", "."],
+      "versatz": [-28, 0]
+    },
+    {
+      "moebel": "mf12Tischsets",
+      "auf": "t0",
+      "versatz": [5, -6],
+      "massstab": 0.7
+    },
+    {
+      "moebel": "mf12JukeboxAn",
+      "feld": [1, 1],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "mf5Hocker",
+      "feld": [5, 5],
+      "versatz": [-32, 3]
+    },
+    {
+      "moebel": "mf5Hocker",
+      "feld": [6, 5],
+      "versatz": [-32, 3]
+    },
+    {
+      "moebel": "mf5Hocker",
+      "feld": [7, 5],
+      "versatz": [-32, 3]
+    },
+    {
+      "moebel": "mf5Hocker",
+      "feld": [8, 5],
+      "versatz": [-32, 3]
+    },
+    {
+      "moebel": "mf5Hocker",
+      "feld": [9, 5],
+      "versatz": [-32, 3]
+    },
+    {
+      "moebel": "mf14TellerPfannkuchen",
+      "auf": "t7",
+      "versatz": [-4, -2]
+    },
+    {
+      "moebel": "mf2Fenster",
+      "feld": [12, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "mf2Fenster",
+      "feld": [1, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "wzBild",
+      "feld": [10, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [8, 7],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [9, 7],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "rv8GlastuerSued",
+      "feld": [8, 8],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "mf12InnentuerHolz",
+      "feld": [16, 0],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf4Palme",
+      "feld": [1, 6]
+    },
+    {
+      "moebel": "mf12NischenbankRechts",
+      "feld": [11, 3]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [12, 3],
+      "maske_fein": [
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "no1"
+    },
+    {
+      "moebel": "mf12NischenbankLinks",
+      "feld": [14, 3]
+    },
+    {
+      "moebel": "mf16TellerBenutzt",
+      "auf": "no1",
+      "versatz": [-5, 4]
+    },
+    {
+      "moebel": "mf12NischenbankRechts",
+      "feld": [11, 6]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [12, 6],
+      "maske_fein": [
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "no2"
+    },
+    {
+      "moebel": "mf12NischenbankLinks",
+      "feld": [14, 6]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [8, 7],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "gastraumAusgang",
+      "feld": [8, 8]
+    },
+    {
+      "name": "gastraumAusgang",
+      "feld": [9, 8]
+    },
+    {
+      "name": "hinterzimmerTuer",
+      "feld": [16, 3],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    }
+  ],
+  "figuren": [],
+  "belebung": [
+    {
+      "name": "kellnerin",
+      "typ": "statist",
+      "feld": [6, 4],
+      "eigenschaften": {
+        "tun": "geht hinter der Theke hin und her und schenkt Kaffee nach",
+        "wann": "tag",
+        "von": "3,4",
+        "bis": "10,4"
+      }
+    },
+    {
+      "name": "fernfahrer",
+      "typ": "statist",
+      "feld": [7, 6],
+      "eigenschaften": {
+        "tun": "sitzt auf dem Hocker an der Theke und trinkt Kaffee",
+        "wann": "tag",
+        "sitzt": "oben"
+      }
+    }
+  ],
+  "zustand": ["neu", "gebraucht"],
+  "stil": ["klassisch", "industrie", "modern"]
+}

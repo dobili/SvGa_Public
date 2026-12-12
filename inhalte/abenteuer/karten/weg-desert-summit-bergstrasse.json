@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 359,
+ "nextobjectid": 365,
  "layers": [
   {
    "id": 1,
@@ -24408,8 +24408,8 @@
      "id": 345,
      "name": "wds6Saguaro",
      "type": "moebel",
-     "x": 528,
-     "y": 1776,
+     "x": 496,
+     "y": 1792,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -24418,7 +24418,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1832
+       "value": 1848
       },
       {
        "name": "kollision",
@@ -24546,7 +24546,7 @@
      "id": 351,
      "name": "wds6KaktusKlein",
      "type": "moebel",
-     "x": 544,
+     "x": 512,
      "y": 2000,
      "width": 16,
      "height": 32,
@@ -24613,29 +24613,167 @@
     },
     {
      "id": 354,
-     "name": "wds21Viehgitter",
+     "name": "wds21Weidezaun",
      "type": "moebel",
      "x": 544,
-     "y": 1920,
+     "y": 1808,
      "width": 16,
-     "height": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 1832
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },
     {
      "id": 355,
+     "name": "wds21Weidezaun",
+     "type": "moebel",
+     "x": 544,
+     "y": 1840,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1864
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 356,
+     "name": "wds21Weidezaun",
+     "type": "moebel",
+     "x": 544,
+     "y": 1872,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1896
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 357,
+     "name": "wds21Weidezaun",
+     "type": "moebel",
+     "x": 544,
+     "y": 1984,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2008
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 358,
+     "name": "wds21Weidezaun",
+     "type": "moebel",
+     "x": 544,
+     "y": 2016,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2040
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 359,
+     "name": "cr7GatterFluegelAuf",
+     "type": "moebel",
+     "x": 544,
+     "y": 1904,
+     "width": 48,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1912
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 360,
+     "name": "cr7GatterFluegelAuf",
+     "type": "moebel",
+     "x": 544,
+     "y": 1968,
+     "width": 48,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1976
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 361,
      "name": "mf12FahrradSteht",
      "type": "moebel",
      "x": 388,
@@ -24658,7 +24796,7 @@
      ]
     },
     {
-     "id": 356,
+     "id": 362,
      "name": "mf12FahrradSteht",
      "type": "moebel",
      "x": 356,
@@ -24693,7 +24831,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 357,
+     "id": 363,
      "name": "serpentine",
      "type": "verkehr",
      "x": 288,
@@ -24736,7 +24874,7 @@
      ]
     },
     {
-     "id": 358,
+     "id": 364,
      "name": "serpentineBus",
      "type": "verkehr",
      "x": 288,

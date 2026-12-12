@@ -4428,5 +4428,6 @@
   "faecher.rest.zuege": "{rest} moves",
   "faecher.rest.zug": "1 move",
   "faecher.rest.partie": "active",
-  "faecher.rest.aus": "off"
+  "faecher.rest.aus": "off",
+  "ort.wegDesertSummit.gastraum": "King's Diner"
 }

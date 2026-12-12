@@ -39,7 +39,9 @@ ORTSWOERTER: dict[str, frozenset[str]] = {
     wort: frozenset(karten.split())
     for wort, karten in {
         "Kantine": "ironwood.kantine",
-        "Diner": "mapleFalls.diner wegDesertSummit.diner wegDesertSummit.hinterzimmer",
+        "Diner": (
+            "mapleFalls.diner wegDesertSummit.diner wegDesertSummit.gastraum wegDesertSummit.hinterzimmer"
+        ),
         "Hinterzimmer": "wegDesertSummit.hinterzimmer",
         "Clubraum": "mapleFalls.clubraum",
         "Lesesaal": "cedarCreek.bibliothek",

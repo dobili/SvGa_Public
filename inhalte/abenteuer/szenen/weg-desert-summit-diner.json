@@ -460,11 +460,11 @@
       "feld": [6, 20]
     },
     {
-      "name": "hinterzimmerTuer",
+      "name": "dinerTuer",
       "feld": [78, 10]
     },
     {
-      "name": "hinterzimmerTuer",
+      "name": "dinerTuer",
       "feld": [79, 10]
     }
   ],

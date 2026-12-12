@@ -15,6 +15,7 @@ import {
   setzeRadImGespraech,
   RAD_VARIABLE,
   setzeRadWunsch,
+  setzeBegleiterRaeder,
   vergissRad,
   wechsleRad,
 } from "./radfahrt";
@@ -34,6 +35,18 @@ describe("Rad oder zu Fuß", () => {
     wechsleRad();
     expect(sollFahren()).toBe(false);
     wechsleRad();
+    expect(sollFahren()).toBe(true);
+  });
+
+  it("mit Mama (ohne Rad) zu Fuß, der Knopf schaltet nicht; ohne sie wieder auf dem Rad", () => {
+    setzeRadVerfuegbar(true);
+    setzeBegleiterRaeder(["juno", "mutter"], ["juno"]);
+    expect(radlage().ohneRad).toBe("mutter");
+    expect(sollFahren()).toBe(false);
+    wechsleRad();
+    expect(radlage().faehrt).toBe(true); // der Wunsch bleibt, nur gesperrt
+    setzeBegleiterRaeder(["juno"], ["juno"]);
+    expect(radlage().ohneRad).toBeNull();
     expect(sollFahren()).toBe(true);
   });
 

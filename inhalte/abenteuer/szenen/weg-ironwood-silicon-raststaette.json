@@ -354,42 +354,6 @@
       "versatz": [0, 12]
     },
     {
-      "moebel": "wsrAutoLinks1",
-      "feld": [22, 0],
-      "versatz": [0, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoLinks14",
-      "feld": [76, 0],
-      "versatz": [0, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoLinks21",
-      "feld": [131, 0],
-      "versatz": [0, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoRechts10",
-      "feld": [8, 2],
-      "versatz": [0, 4],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoRechts2",
-      "feld": [52, 2],
-      "versatz": [0, 4],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoRechts17",
-      "feld": [100, 2],
-      "versatz": [0, 4],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "ws5Planke8",
       "feld": [0, 5],
       "bauteil_ok": true
@@ -1512,5 +1476,55 @@
     [104, 17],
     [104, 18],
     [104, 19]
+  ],
+  "verkehr": [
+    {
+      "name": "schnellstrasse",
+      "art": "auto",
+      "route": [
+        [-4, 4],
+        [164, 4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "gegen": 2,
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "schnellstrasseBusse",
+      "art": "bus",
+      "route": [
+        [-4, 4],
+        [164, 4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "gegen": 2,
+      "bilder": ["fernbus", "bus_1", "bus_3"],
+      "takt": [40, 90]
+    },
+    {
+      "name": "fernbus",
+      "art": "fernbus",
+      "route": [
+        [-4, 4],
+        [100, 4],
+        [102, 6],
+        [102, 17],
+        [104, 19],
+        [164, 19]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [137, 19],
+      "bilder": ["fernbus"]
+    }
   ]
 }

@@ -68,15 +68,27 @@
     "##################################################~~~~~#####"
   ],
   "objekte": [
-    { "moebel": "wc5Kiste", "feld": [44, 5], "id": "marieKiste" },
-    { "moebel": "rq12Hinweisschild", "feld": [20, 9], "versatz": [17, 12], "an_wand": true },
+    {
+      "moebel": "wc5Kiste",
+      "feld": [44, 5],
+      "id": "marieKiste"
+    },
+    {
+      "moebel": "rq12Hinweisschild",
+      "feld": [20, 9],
+      "versatz": [17, 12],
+      "an_wand": true
+    },
     {
       "moebel": "rq12SchluesselRostig",
       "feld": [49, 16],
       "versatz": [4, 6],
       "wenn": "nicht gefundenSchluessel"
     },
-    { "moebel": "ri8Klapphocker", "feld": [53, 14] },
+    {
+      "moebel": "ri8Klapphocker",
+      "feld": [53, 14]
+    },
     {
       "moebel": "rq12AngelHalter",
       "feld": [53, 15],
@@ -1094,7 +1106,11 @@
       "moebel": "cc4Nadelbaum",
       "feld": [57, 34]
     },
-    { "moebel": "ccSchachbrettKlein", "auf": "marieKiste", "versatz": [-1, 0] }
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "marieKiste",
+      "versatz": [-1, 0]
+    }
   ],
   "ausloeser": [
     {
@@ -1127,12 +1143,18 @@
     {
       "name": "bibliothekTuer",
       "feld": [22, 16],
-      "eigenschaften": { "ankunft": "23,17", "blick": "unten" }
+      "eigenschaften": {
+        "ankunft": "23,17",
+        "blick": "unten"
+      }
     },
     {
       "name": "bibliothekTuer",
       "feld": [23, 16],
-      "eigenschaften": { "ankunft": "23,17", "blick": "unten" }
+      "eigenschaften": {
+        "ankunft": "23,17",
+        "blick": "unten"
+      }
     },
     {
       "name": "plakat",
@@ -1192,7 +1214,10 @@
     }
   ],
   "figuren": [
-    { "name": "botErik", "feld": [26, 25] },
+    {
+      "name": "botErik",
+      "feld": [26, 25]
+    },
     {
       "name": "botFelix",
       "feld": [42, 9]
@@ -1434,5 +1459,25 @@
     [57, 12],
     [57, 13],
     [58, 13]
+  ],
+  "verkehr": [
+    {
+      "name": "bus",
+      "art": "bus",
+      "route": [
+        [-4, 22],
+        [29, 22],
+        [33, 26],
+        [42, 26],
+        [44, 24],
+        [44, 22],
+        [42, 20],
+        [-4, 20]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [35, 26],
+      "bilder": ["bus_2"]
+    }
   ]
 }

@@ -1262,6 +1262,35 @@
       "dichte": "land",
       "takt": [240, 480],
       "bilder": ["lok+personenwagen+personenwagen"]
+    },
+    {
+      "name": "morgenzug",
+      "art": "zug",
+      "route": [
+        [63, 4],
+        [-4, 4]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [27, 4],
+      "bilder": ["lok+personenwagen+personenwagen"]
+    },
+    {
+      "name": "highway",
+      "art": "auto",
+      "route": [
+        [-4, 20],
+        [36, 20],
+        [38, 18],
+        [38, 13, 1],
+        [41, 13, 1],
+        [41, 18, 1],
+        [-4, 18]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "halt": [6, 18],
+      "bilder": ["dots_auto"]
     }
   ]
 }

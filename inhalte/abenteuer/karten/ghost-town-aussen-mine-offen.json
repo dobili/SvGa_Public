@@ -9826,8 +9826,8 @@
      "id": 143,
      "name": "gt7SteinRot",
      "type": "moebel",
-     "x": 752,
-     "y": 336,
+     "x": 832,
+     "y": 304,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -9836,7 +9836,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 360
+       "value": 328
       },
       {
        "name": "kollision",

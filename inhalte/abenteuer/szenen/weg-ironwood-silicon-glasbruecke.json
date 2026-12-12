@@ -369,56 +369,6 @@
       "versatz": [-1, 0]
     },
     {
-      "moebel": "wsgAutoAb1",
-      "feld": [55, 2],
-      "versatz": [8, 0]
-    },
-    {
-      "moebel": "wsgAutoAb10",
-      "feld": [58, 15],
-      "versatz": [0, 0]
-    },
-    {
-      "moebel": "wsgAutoAb14",
-      "feld": [61, 6],
-      "versatz": [0, 0]
-    },
-    {
-      "moebel": "wsgAutoAb21",
-      "feld": [64, 19],
-      "versatz": [0, 0]
-    },
-    {
-      "moebel": "wsgAutoAb17",
-      "feld": [58, 1],
-      "versatz": [0, 0]
-    },
-    {
-      "moebel": "wsgAutoAuf2",
-      "feld": [69, 17],
-      "versatz": [8, 0]
-    },
-    {
-      "moebel": "wsgAutoAuf11",
-      "feld": [72, 3],
-      "versatz": [0, 0]
-    },
-    {
-      "moebel": "wsgAutoAuf15",
-      "feld": [75, 13],
-      "versatz": [0, 0]
-    },
-    {
-      "moebel": "wsgAutoAuf22",
-      "feld": [78, 6],
-      "versatz": [0, 0]
-    },
-    {
-      "moebel": "wsgAutoAuf19",
-      "feld": [75, 21],
-      "versatz": [0, 0]
-    },
-    {
       "moebel": "wsgLinieQ16",
       "feld": [81, 0],
       "versatz": [0, 2]
@@ -544,18 +494,6 @@
     {
       "moebel": "wsgSaeule7",
       "feld": [138, 6]
-    },
-    {
-      "moebel": "wsrAutoLinks1",
-      "feld": [118, 0],
-      "versatz": [0, 0],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wsrAutoRechts10",
-      "feld": [98, 2],
-      "versatz": [0, 4],
-      "bauteil_ok": true
     },
     {
       "moebel": "wsgRampeWest",
@@ -1155,12 +1093,18 @@
     {
       "name": "zurueckRaststaette",
       "feld": [139, 18],
-      "eigenschaften": { "ankunft": "72,11", "blick": "links" }
+      "eigenschaften": {
+        "ankunft": "72,11",
+        "blick": "links"
+      }
     },
     {
       "name": "zurueckRaststaette",
       "feld": [139, 19],
-      "eigenschaften": { "ankunft": "72,11", "blick": "links" }
+      "eigenschaften": {
+        "ankunft": "72,11",
+        "blick": "links"
+      }
     },
     {
       "name": "weiterSilicon",
@@ -1308,5 +1252,167 @@
       }
     }
   ],
-  "jahreszeit": "winter_mild"
+  "jahreszeit": "winter_mild",
+  "verkehr": [
+    {
+      "name": "autobahnSued1",
+      "art": "auto",
+      "route": [
+        [56, -4],
+        [56, 29]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "autobahnSued2",
+      "art": "auto",
+      "route": [
+        [59, -4],
+        [59, 29]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "autobahnSued3",
+      "art": "auto",
+      "route": [
+        [62, -4],
+        [62, 29]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "autobahnSuedBusse",
+      "art": "bus",
+      "route": [
+        [65, -4],
+        [65, 29]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "bilder": ["fernbus", "bus_1", "bus_3"],
+      "takt": [40, 90]
+    },
+    {
+      "name": "autobahnNord1",
+      "art": "auto",
+      "route": [
+        [70, 29],
+        [70, -4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "autobahnNord2",
+      "art": "auto",
+      "route": [
+        [73, 29],
+        [73, -4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "autobahnNord3",
+      "art": "auto",
+      "route": [
+        [76, 29],
+        [76, -4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "ausfahrtOst",
+      "art": "auto",
+      "route": [
+        [79, 29],
+        [79, 5],
+        [80, 4],
+        [144, 4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    },
+    {
+      "name": "auffahrtNord",
+      "art": "auto",
+      "route": [
+        [144, 2],
+        [81, 2],
+        [79, 0],
+        [79, -4]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "highway",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ]
+    }
+  ]
 }

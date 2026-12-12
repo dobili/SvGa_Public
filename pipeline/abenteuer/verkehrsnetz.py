@@ -15,8 +15,10 @@ Eine Route ist in Ordnung, wenn
 Abhängigkeiten: kartenbau.py (platziere, raster, sperrfelder), gleisnaht.py (gleisfelder).
 """
 
+import re
+
 from pipeline.abenteuer.gleisnaht import gleisfelder
-from pipeline.abenteuer.kartenbau import platziere, raster, sperrfelder
+from pipeline.abenteuer.kartenbau import K, platziere, raster, sperrfelder
 from pipeline.abenteuer.kartentiled import GESPERRT
 
 Feld = tuple[int, int]
@@ -27,6 +29,10 @@ ENDZIELE = ("Bahnhof", "Bahnsteig", "Depot", "Garage", "Prellbock", "Tankstelle"
 ENDZIEL_NAH = 2  # Felder zwischen Routenende und Endziel
 RAND_NAH = 0  # „rand“ heißt genau auf dem Kartenrand, wie kartenverkehr.py von S4 prüft
 FAHRWEG_ARTEN = {"gleis", "bruecke"}  # Möbel, die die Fahrbahn bilden und sie nicht sperren
+# Unbefestigte Böden, auf denen eine Route mit ``"piste": true`` fahren darf (Lehmstraße Ghost Town).
+PISTENBOEDEN = {"erde", "erdeRot", "schotter"}
+# Stehende Fahrzeuge ohne Katalogart „fahrzeug“ (heSchulbus, caBus); „Busch“ ist keins.
+FAHRZEUGNAME = re.compile(r"[Bb]us(?!ch)|Lkw|Auto|Lastwagen|Pickup|Taxi")
 
 
 def fahrbahn(szene: dict) -> set[Feld]:
@@ -37,7 +43,44 @@ def fahrbahn(szene: dict) -> set[Feld]:
     zeichen = {z for z, boden in (szene.get("boeden") or {}).items() if boden in STRASSENBOEDEN}
     if szene.get("boden") in STRASSENBOEDEN:
         zeichen.add(".")
+    strasse = {(x, y) for y, zeile in enumerate(szene["raster"]) for x, z in enumerate(zeile) if z in zeichen}
+    return strasse | strassenbruecke(szene, strasse)
+
+
+def piste(szene: dict) -> set[Feld]:
+    """Felder mit unbefestigtem Boden (PISTENBOEDEN) für Routen mit ``"piste": true``.
+
+    Beispiel: Ghost Town, Hauptstraße aus rotem Lehm (Reihen 21 bis 23): Der Überlandbus fährt dort
+    (Story-Fahrt von S2, 12.12.2026), obwohl es keinen Asphalt gibt.
+    """
+    zeichen = {z for z, boden in (szene.get("boeden") or {}).items() if boden in PISTENBOEDEN}
+    if szene.get("boden") in PISTENBOEDEN:
+        zeichen.add(".")
     return {(x, y) for y, zeile in enumerate(szene["raster"]) for x, z in enumerate(zeile) if z in zeichen}
+
+
+def strassenbruecke(szene: dict, strasse: set[Feld]) -> set[Feld]:
+    """Brückenfelder (Szenenfeld ``bruecken``) in einer Reihe oder Spalte, die an Straße stößt.
+
+    Beispiel: Ironwood, Reihen 29 bis 31: Die Hauptstraße führt über die Kanalbrücke (x 2 bis 9) an
+    den Westrand; dort fährt der Fernbus hinaus (Story-Fahrt, 12.12.2026). Ein Fußsteg ohne
+    Anschluss an Asphalt zählt nicht.
+    """
+    zeichen = set(szene.get("bruecken") or [])
+    zeilen = szene["raster"]
+    felder = {(x, y) for y, zeile in enumerate(zeilen) for x, z in enumerate(zeile) if z in zeichen}
+    gefunden: set[Feld] = set()
+    for x, y in felder:
+        for dx, dy in ((1, 0), (0, 1)):
+            lauf = [(x, y)]
+            for richtung in (1, -1):
+                nx, ny = x + dx * richtung, y + dy * richtung
+                while (nx, ny) in felder:
+                    lauf.append((nx, ny))
+                    nx, ny = nx + dx * richtung, ny + dy * richtung
+                if (nx, ny) in strasse:
+                    gefunden |= set(lauf)
+    return gefunden
 
 
 def gleis(szene: dict, katalog: dict) -> set[Feld]:
@@ -58,20 +101,48 @@ def _nie_zugleich(objekt_wenn: str, route_wenn: str) -> bool:
     return any(w == worte[1] and (i == 0 or teile[i - 1] != "nicht") for i, w in enumerate(teile))
 
 
-def sperren(szene: dict, katalog: dict, route_wenn: str = "") -> set[Feld]:
+def brueckenflaeche(gesetzt: list[dict], katalog: dict) -> set[Feld]:
+    """Felder unter den Bildern der Brückenteile (Deck, Plattform, Pfeiler; Katalogart „bruecke“).
+
+    Ein Feld rundum zählt mit: Dort stehen die Geländer auf der Kante von Deck und Plattform.
+    """
+    flaeche: set[Feld] = set()
+    for stueck in gesetzt:
+        if katalog.get(stueck["name"], {}).get("art") == "bruecke":
+            x0, y0 = stueck["x"] // K, stueck["y"] // K
+            x1, y1 = (stueck["x"] + stueck["breite"] - 1) // K, (stueck["y"] + stueck["hoehe"] - 1) // K
+            flaeche |= {(x, y) for x in range(x0 - 1, x1 + 2) for y in range(y0 - 1, y1 + 2)}
+    return flaeche
+
+
+def stehendes_fahrzeug(name: str, katalog: dict) -> bool:
+    """Ist das Möbel ein stehendes Fahrzeug (Katalogart „fahrzeug“ oder Name mit Bus, Lkw, Auto)?"""
+    return katalog.get(name, {}).get("art") == "fahrzeug" or bool(FAHRZEUGNAME.search(name))
+
+
+def sperren(szene: dict, katalog: dict, route_wenn: str = "", story: bool = False) -> set[Feld]:
     """Gesperrte Felder: Wand, Wasser, Leere im Raster und Möbel mit Kollision, ohne Gleis und Brücke.
 
     Sonderfall: Ein geparktes Auto auf der Fahrbahn sperrt; eine Route muss um es herum. Ein Möbel,
     das nie zugleich mit der Route steht (``route_wenn``, siehe _nie_zugleich), sperrt nicht.
+    Möbel ganz auf einer Brücke (Geländer, Tisch auf der Plattform) sperren nicht: Die Fahrzeuge
+    fahren darunter durch (Glasbrücke über die Autobahn, Umbau 12.12.2026).
+    Für eine Story-Fahrt (``story``) sperren stehende Fahrzeuge nicht: Sie fährt nur auf Ansage, und
+    das stehende Bild ist oft dasselbe Fahrzeug (Schulbus in Cedar Creek, Umzugs-Lkw in Maple Falls);
+    die Szene blendet es dafür aus (S2).
     """
     zeilen = raster(szene)
     gesperrt = {(x, y) for y, zeile in enumerate(zeilen) for x, z in enumerate(zeile) if z in GESPERRT}
     gesetzt, _ = platziere(szene, katalog)
+    bruecke = brueckenflaeche(gesetzt, katalog)
     for stueck in gesetzt:
         if katalog.get(stueck["name"], {}).get("art") in FAHRWEG_ARTEN:
             continue
+        felder = sperrfelder(stueck)
+        if felder and felder <= bruecke or story and stehendes_fahrzeug(stueck["name"], katalog):
+            continue
         if not _nie_zugleich(stueck.get("wenn", ""), route_wenn):
-            gesperrt |= sperrfelder(stueck)
+            gesperrt |= felder
     return gesperrt
 
 
@@ -121,8 +192,9 @@ def pruefe_route(
     if len(felder) < 2:
         return ["Route hat weniger als zwei Felder"]
     for feld in felder:
-        if not (0 <= feld[0] < groesse[0] and 0 <= feld[1] < groesse[1]):
-            continue  # jenseits des Kartenrands unsichtbar (S4, 12.12.2026: Gleis hinter dem Rand)
+        if not (0 < feld[0] < groesse[0] - 1 and 0 < feld[1] < groesse[1] - 1):
+            continue  # auf oder jenseits des Kartenrands unsichtbar (S4, 12.12.2026); der Rand bleibt
+            # für den Helden geschlossen (Wand im Raster, Prüfung test_rand_geschlossen)
         if feld not in erlaubt:
             befunde.append(f"{feld} liegt nicht auf der Fahrbahn")
         if feld in gesperrt:

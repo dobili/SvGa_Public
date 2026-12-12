@@ -41,6 +41,9 @@ VAR reiheHankBestanden = false
 VAR reiheHankFehlerfrei = false
 VAR reihePriyaBestanden = false
 VAR reihePriyaFehlerfrei = false
+// Räuberschach mit Priya (Varianten in Akt 2, 12.12.2026); die Hülle setzt den Ausgang.
+VAR varianteRaeuberschachGelernt = false
+VAR ausgangIronwoodRaeuberschach = ""
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
@@ -575,7 +578,7 @@ Fesselungen. Willst du? #sprecher:hank #stimmung:laechelt
 - not reihePriyaBestanden: -> priya_reihe
 - else:
     {~Beim Spieß steht das Wertvollere vorn. Es muss weg, und das dahinter fällt. Statik!|Erst das Wertvolle angreifen, dann das dahinter nehmen. Ingenieurwesen.|Die Brücke über den Kanal ist alt, aber gut gerechnet. Wer die wohl gebaut hat?} #sprecher:priya #stimmung:laechelt
-    -> END
+    -> priya_wahl
 }
 
 === priya_reihe ===
@@ -584,6 +587,63 @@ Spieße und scheinbarer Schutz. Bereit für ein bisschen Statik? #sprecher:priya
     ~ beginneAufgaben("ironwood.reihePriya")
     -> END
 + [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Räuberschach mit Priya
+// Varianten schon in Akt 2 (Wunsch des Autors 12.12.2026): Priya hat Räuberschach als Kind im
+// Ferienlager Pinewood bei Ezra gelernt (dort gibt es es in Akt 4 auch). Begegnung
+// ironwood.raeuberschach; ausgangIronwoodRaeuberschach setzt die Hülle.
+
+=== priya_wahl ===
++ {not varianteRaeuberschachGelernt} [„Was ist Räuberschach?“]
+    -> priya_raeuberschach_erstmals
++ {varianteRaeuberschachGelernt} [„Eine Runde Räuberschach?“]
+    -> priya_raeuber
++ [„Bis später.“]
+    -> END
+
+=== priya_raeuberschach_regel ===
+~ varianteRaeuberschachGelernt = true
+Räuberschach. Wer zuerst alle seine Figuren los ist, gewinnt. Und Schlagen ist Pflicht: Kannst du schlagen, musst du. #sprecher:priya #stimmung:froh #brett:raeuberschach
+Der König ist eine ganz normale Figur. Schach gibt es nicht, und er darf auch geschlagen werden. #sprecher:priya #stimmung:laechelt
+->->
+
+=== priya_raeuberschach_erstmals ===
+-> priya_raeuberschach_regel ->
+Im Ferienlager in Pinewood hat Ezra, der Betreuer, damit jeden Abend gewonnen. Er hat seine Dame im ersten Zug verschenkt, mit Absicht. #sprecher:priya #stimmung:lacht
+{not abschiedGesehen:
+    Verlieren, um zu gewinnen. Eine seltsame Statik. #sprecher:ambrose #stimmung:nachdenklich
+}
+Eine Runde? #sprecher:priya #stimmung:laechelt
++ [„Eine Runde.“]
+    -> priya_raeuber
++ [„Ein andermal.“]
+    Ich bin hier. Zwischen zwei Schichten. #sprecher:priya #stimmung:laechelt
+    -> END
+
+=== priya_raeuber ===
+~ beginnePartie("ironwood.raeuberschach")
+Priya klappt ihr Notizbuch zu und schiebt ihre Figuren nach vorn, als könnte sie sie nicht schnell genug loswerden. #sprecher:erzaehler
+-> END
+
+=== priya_raeuberschach_danach ===
+{ausgangIronwoodRaeuberschach:
+- "sieg":
+    Alle weg! Du hast besser verschenkt als ich. #sprecher:priya #stimmung:lacht
+- "remis":
+    Unentschieden im Räuberschach. Das schreib ich mir auf. #sprecher:priya #stimmung:froh
+- "abgebrochen":
+    Wir spielen weiter, wenn du Zeit hast. #sprecher:priya #stimmung:laechelt
+- else:
+    Meine sind alle weg! Du hast zu gut aufgepasst, im Räuberschach ist das ein Fehler. #sprecher:priya #stimmung:lacht
+}
+Noch eine? #sprecher:priya #stimmung:laechelt
++ [„Noch eine.“]
+    -> priya_raeuber
++ [„Erklär's mir noch einmal.“]
+    -> priya_raeuberschach_regel ->
+    -> END
++ [„Später.“]
     -> END
 
 // ---------------------------------------------------------------- Gegenstände
@@ -627,6 +687,7 @@ Jetzt Priya. Die rechnet dir Spieße vor, bis dir der Kopf brummt. #sprecher:han
 {not reihePriyaBestanden: -> priya}
 {reihePriyaFehlerfrei:Statik hält! Jeder Spieß saß.|Statik hält! Die Spieße saßen.} #sprecher:priya #stimmung:froh
 Jetzt fehlt nur noch Big Joe. Um die Nadel spielt er selbst. #sprecher:priya #stimmung:laechelt
+Und danach zeig ich dir Räuberschach. Hab ich aus dem Ferienlager in Pinewood mitgebracht. #sprecher:priya #stimmung:froh
 -> END
 
 // Revanche um eine bessere Nadel, die keine bessere Nadel brachte (Spieler-Durchlauf mit schwachem

@@ -375,6 +375,37 @@
       ]
     },
     {
+      "kennung": "raeuberschach",
+      "konzept": "Räuberschach",
+      "konzeptEn": "Losing Chess",
+      "fen": "rnbqkbnr/p1pppppp/8/1p6/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "f1",
+              "nach": "b5",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "b5",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
       "kennung": "opposition",
       "konzept": "Opposition",
       "konzeptEn": "Opposition",

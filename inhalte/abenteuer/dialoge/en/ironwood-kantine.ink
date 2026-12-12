@@ -40,6 +40,9 @@ VAR reiheHankBestanden = false
 VAR reiheHankFehlerfrei = false
 VAR reihePriyaBestanden = false
 VAR reihePriyaFehlerfrei = false
+// Räuberschach mit Priya (Varianten in Akt 2, 12.12.2026); die Hülle setzt den Ausgang.
+VAR varianteRaeuberschachGelernt = false
+VAR ausgangIronwoodRaeuberschach = ""
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
@@ -568,7 +571,7 @@ Pins. Want some? #sprecher:hank #stimmung:laechelt
 - not reihePriyaBestanden: -> priya_reihe
 - else:
     {~In a skewer the more valuable piece stands in front. It has to move, and the one behind it falls. Statics!|Attack the valuable piece first, then take the one behind it. Engineering.|The bridge over the canal is old, but well calculated. I wonder who built it?} #sprecher:priya #stimmung:laechelt
-    -> END
+    -> priya_wahl
 }
 
 === priya_reihe ===
@@ -577,6 +580,63 @@ Skewers and false protection. Ready for a little statics? #sprecher:priya #stimm
     ~ beginneAufgaben("ironwood.reihePriya")
     -> END
 + [“In a minute.”]
+    -> END
+
+// ---------------------------------------------------------------- Räuberschach mit Priya
+// Varianten schon in Akt 2 (Wunsch des Autors 12.12.2026): Priya hat Räuberschach als Kind im
+// Ferienlager Pinewood bei Ezra gelernt (dort gibt es es in Akt 4 auch). Begegnung
+// ironwood.raeuberschach; ausgangIronwoodRaeuberschach setzt die Hülle.
+
+=== priya_wahl ===
++ {not varianteRaeuberschachGelernt} [“What's Losing Chess?”]
+    -> priya_raeuberschach_erstmals
++ {varianteRaeuberschachGelernt} [“A game of Losing Chess?”]
+    -> priya_raeuber
++ [“See you later.”]
+    -> END
+
+=== priya_raeuberschach_regel ===
+~ varianteRaeuberschachGelernt = true
+Losing Chess. Whoever gets rid of all their pieces first wins. And capturing is compulsory: if you can capture, you must. #sprecher:priya #stimmung:froh #brett:raeuberschach
+The king is just an ordinary piece. There's no check, and it can be captured too. #sprecher:priya #stimmung:laechelt
+->->
+
+=== priya_raeuberschach_erstmals ===
+-> priya_raeuberschach_regel ->
+At summer camp in Pinewood, Ezra, the counselor, won with it every evening. He gave away his queen on the first move, on purpose. #sprecher:priya #stimmung:lacht
+{not abschiedGesehen:
+    Losing in order to win. A strange kind of statics. #sprecher:ambrose #stimmung:nachdenklich
+}
+One game? #sprecher:priya #stimmung:laechelt
++ [“One game.”]
+    -> priya_raeuber
++ [“Another time.”]
+    I'm here. Between two shifts. #sprecher:priya #stimmung:laechelt
+    -> END
+
+=== priya_raeuber ===
+~ beginnePartie("ironwood.raeuberschach")
+Priya closes her notebook and pushes her pieces forward as if she can't get rid of them fast enough. #sprecher:erzaehler
+-> END
+
+=== priya_raeuberschach_danach ===
+{ausgangIronwoodRaeuberschach:
+- "sieg":
+    All gone! You gave yours away better than I did. #sprecher:priya #stimmung:lacht
+- "remis":
+    A draw in Losing Chess. I'm writing that down. #sprecher:priya #stimmung:froh
+- "abgebrochen":
+    We'll keep playing when you have time. #sprecher:priya #stimmung:laechelt
+- else:
+    Mine are all gone! You paid too much attention, and in Losing Chess that's a mistake. #sprecher:priya #stimmung:lacht
+}
+Another one? #sprecher:priya #stimmung:laechelt
++ [“Another one.”]
+    -> priya_raeuber
++ [“Explain it again.”]
+    -> priya_raeuberschach_regel ->
+    -> END
++ [“Later.”]
     -> END
 
 // ---------------------------------------------------------------- Gegenstände
@@ -620,6 +680,7 @@ Now Priya. She'll calculate skewers at you till your head buzzes. #sprecher:hank
 {not reihePriyaBestanden: -> priya}
 {reihePriyaFehlerfrei:The statics hold! Every skewer landed.|The statics hold! The skewers landed.} #sprecher:priya #stimmung:froh
 Now there's only Big Joe left. He plays for the pin himself. #sprecher:priya #stimmung:laechelt
+And after that I'll show you Losing Chess. I brought it back from summer camp in Pinewood. #sprecher:priya #stimmung:froh
 -> END
 
 // Revanche um eine bessere Nadel, die keine bessere Nadel brachte (Spieler-Durchlauf mit schwachem

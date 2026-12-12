@@ -119,8 +119,18 @@
     {
       "name": "angelladenAusgang",
       "feld": [7, 11]
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [4, 5],
+      "auf_moebel": true
     }
   ],
-  "figuren": [{ "name": "botMiriam", "feld": [2, 4] }],
+  "figuren": [
+    {
+      "name": "botMiriam",
+      "feld": [2, 4]
+    }
+  ],
   "zustand": ["neu", "gebraucht", "alt"]
 }

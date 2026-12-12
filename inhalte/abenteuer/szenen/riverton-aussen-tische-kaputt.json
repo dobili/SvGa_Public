@@ -1560,6 +1560,11 @@
     {
       "name": "anlegerSchild",
       "feld": [59, 46]
+    },
+    {
+      "name": "dingSchachuhr1",
+      "feld": [50, 47],
+      "auf_moebel": true
     }
   ],
   "figuren": [
@@ -1601,6 +1606,13 @@
       "name": "victor",
       "feld": [43, 20],
       "blick": "links"
+    },
+    {
+      "name": "ruben",
+      "feld": [57, 44],
+      "wenn": "lastkahnFrei",
+      "sitzt": "unten",
+      "zustand": "sitzboden"
     }
   ],
   "belebung": [

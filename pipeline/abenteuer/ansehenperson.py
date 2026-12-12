@@ -68,13 +68,6 @@ GEPRUEFT: dict[tuple[str, str, str], str] = {
     ("wegSummitCrossroads.geysirbecken", "spurPM5", "bell"): (
         "Spur am Infobrett; Bell bleibt nur stehen, ihr eigener Dialog bleibt."
     ),
-    ("ironwood.aussen", "anleger", "ruben"): (
-        "Ruben fährt mit der Belle; der Anleger ist die Haltestelle des Kahns (wie in "
-        "Riverton), eine zweite Ruben-Figur stünde zugleich in Lockport."
-    ),
-    ("riverton.aussen", "anlegerSchild", "ruben"): (
-        "Ruben ruft laut Text aus der Kajüte, ohne sich blicken zu lassen."
-    ),
     ("erinnerungSiedlung.huette", "kerze", "gideon"): (
         "Gideon kommt in der Erinnerung durch die Tür herein (#gehe:gideon>6,8)."
     ),

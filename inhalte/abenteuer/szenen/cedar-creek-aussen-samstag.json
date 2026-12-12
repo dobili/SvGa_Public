@@ -1216,6 +1216,16 @@
     {
       "name": "seiteneingang",
       "feld": [22, 10]
+    },
+    {
+      "name": "dingFernglas1",
+      "feld": [46, 14],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingBriefkasten1",
+      "feld": [2, 35],
+      "auf_moebel": true
     }
   ],
   "figuren": [

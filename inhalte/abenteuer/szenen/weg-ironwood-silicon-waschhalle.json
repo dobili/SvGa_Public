@@ -89,6 +89,16 @@
     {
       "name": "waschhalleAusgang",
       "feld": [9, 9]
+    },
+    {
+      "name": "dingAutomat3",
+      "feld": [7, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingKasse2",
+      "feld": [8, 5],
+      "auf_moebel": true
     }
   ],
   "figuren": [
@@ -99,5 +109,14 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["klassisch", "laendlich", "rustikal", "einfach", "modern", "industrie", "natur", "schule"]
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule"
+  ]
 }

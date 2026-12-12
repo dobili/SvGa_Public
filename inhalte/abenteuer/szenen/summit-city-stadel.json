@@ -108,6 +108,16 @@
     {
       "name": "stadelAusgang",
       "feld": [6, 9]
+    },
+    {
+      "name": "dingSchachbrett3",
+      "feld": [6, 5],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingTruhe1",
+      "feld": [2, 7],
+      "auf_moebel": true
     }
   ],
   "figuren": [

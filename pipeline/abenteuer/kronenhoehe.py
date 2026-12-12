@@ -59,7 +59,6 @@ AUSNAHMEN: dict[tuple[str, str], str] = {
     ("crossroads-raststaette", "mf9Vorrat99"): "wie mf9Vorrat100",
     ("ironwood-museum", "iw18SchalterWand"): "tiefer: Nische hinter dem Lehrer (fussstreifen)",
     ("summit-city-huette", "sc7Kamin"): "tiefer gesetzt versperren Figuren den Weg zum Kaminfeuer",
-    ("summit-city-huette", "sc12HolzstapelHoch"): "wie sc7Kamin (Holzstapel neben dem Kamin)",
     ("maple-falls-wohnzimmer", "mf4RegalSchmal"): (
         "ragt 4 px in die Lippe; schon 1 px tiefer läge sein Fuß in der Reihe des Teppichs "
         "(kartenregeln 8.4.1, Teppich nie unter Regalen), der Rand ist kaum zu sehen (9.12.2026)"

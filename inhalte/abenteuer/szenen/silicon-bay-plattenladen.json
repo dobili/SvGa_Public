@@ -118,8 +118,24 @@
     {
       "name": "plattenladenAusgang",
       "feld": [10, 11]
+    },
+    {
+      "name": "dingKasse3",
+      "feld": [8, 5],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingJukebox1",
+      "feld": [1, 5],
+      "auf_moebel": true
     }
   ],
-  "figuren": [{ "name": "botDavid", "feld": [11, 4], "blick": "links" }],
+  "figuren": [
+    {
+      "name": "botDavid",
+      "feld": [11, 4],
+      "blick": "links"
+    }
+  ],
   "zustand": ["neu", "gebraucht", "alt"]
 }

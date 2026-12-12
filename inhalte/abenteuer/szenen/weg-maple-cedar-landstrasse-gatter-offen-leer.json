@@ -4750,6 +4750,11 @@
     {
       "name": "weiterFluss",
       "feld": [119, 17]
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [47, 16],
+      "auf_moebel": true
     }
   ],
   "figuren": [

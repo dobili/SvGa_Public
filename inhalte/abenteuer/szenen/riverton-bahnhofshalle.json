@@ -230,6 +230,11 @@
     {
       "name": "fundTaubenfeder",
       "feld": [14, 7]
+    },
+    {
+      "name": "dingSchalter1",
+      "feld": [2, 3],
+      "auf_moebel": true
     }
   ],
   "figuren": [
@@ -241,7 +246,11 @@
       "name": "pops",
       "feld": [23, 11]
     },
-    { "name": "zane", "feld": [22, 5], "blick": "links" }
+    {
+      "name": "zane",
+      "feld": [22, 5],
+      "blick": "links"
+    }
   ],
   "belebung": [
     {

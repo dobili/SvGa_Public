@@ -138,8 +138,19 @@
     {
       "name": "kaffeeladenAusgang",
       "feld": [7, 11]
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [5, 5],
+      "auf_moebel": true
     }
   ],
-  "figuren": [{ "name": "botFiona", "feld": [7, 4], "blick": "links" }],
+  "figuren": [
+    {
+      "name": "botFiona",
+      "feld": [7, 4],
+      "blick": "links"
+    }
+  ],
   "zustand": ["neu", "gebraucht", "alt"]
 }

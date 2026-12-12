@@ -10,10 +10,11 @@ import pytest
 from pipeline.abenteuer import anfassbares, anrede, gegenstandswechsel, tierort, tueren
 from pipeline.abenteuer.spieltest_daten import Fund, lade_ink, lade_welt
 
-# Stand 7.12.2026. Nur senken.
+# Stand 7.12.2026. Nur senken. 12.12.2026: Anfassbares 0 (ansehdinge.py, ansehen-dinge.ink), Wechsel 3
+# (Riverton Programmheft und Plakat, Vitrine im Antiquariat: Akt 3/4, an S2 gemeldet).
 OBERGRENZE_TUEREN = 0
-OBERGRENZE_ANFASSBARES = 94
-OBERGRENZE_WECHSEL = 14
+OBERGRENZE_ANFASSBARES = 0
+OBERGRENZE_WECHSEL = 3
 OBERGRENZE_TIERE = 0
 OBERGRENZE_ANREDE = 0
 

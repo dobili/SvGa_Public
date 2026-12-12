@@ -4804,6 +4804,11 @@
     {
       "name": "holztor",
       "feld": [51, 12]
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [47, 16],
+      "auf_moebel": true
     }
   ],
   "figuren": [

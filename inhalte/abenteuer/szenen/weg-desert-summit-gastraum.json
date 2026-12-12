@@ -238,6 +238,16 @@
       "eigenschaften": {
         "durchgang": "rechts"
       }
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [5, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingJukebox1",
+      "feld": [1, 3],
+      "auf_moebel": true
     }
   ],
   "figuren": [],

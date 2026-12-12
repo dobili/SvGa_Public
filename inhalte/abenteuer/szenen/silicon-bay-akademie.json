@@ -455,6 +455,21 @@
     {
       "name": "serverraumTuer",
       "feld": [13, 3]
+    },
+    {
+      "name": "dingAutomat1",
+      "feld": [22, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingAutomat2",
+      "feld": [24, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingLaptop1",
+      "feld": [11, 15],
+      "auf_moebel": true
     }
   ],
   "figuren": [

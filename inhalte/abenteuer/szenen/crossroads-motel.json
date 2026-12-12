@@ -109,6 +109,16 @@
     {
       "name": "personaltuer",
       "feld": [9, 3]
+    },
+    {
+      "name": "dingKasse2",
+      "feld": [6, 4],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingRadio1",
+      "feld": [8, 4],
+      "auf_moebel": true
     }
   ],
   "figuren": [

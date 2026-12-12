@@ -1190,6 +1190,11 @@
     {
       "name": "schildSmartCity",
       "feld": [135, 17]
+    },
+    {
+      "name": "dingLaptop1",
+      "feld": [65, 7],
+      "auf_moebel": true
     }
   ],
   "figuren": [

@@ -208,7 +208,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-pavillon:Er beugt sich vor, und einen",
         "riverton-pavillon:Slick legt seinen König nicht", "riverton-pavillon:Slick spielt unten auf der",
         "riverton-pavillon:Slick nickt dir zu.",
-        "riverton-pavillon:{angesprochen:Ein Mädchen mit", "riverton-wohnwagen:Draußen läuft der Fluss",
+        "riverton-pavillon:{angesprochen:Ein Mädchen steht", "riverton-wohnwagen:Draußen läuft der Fluss",
         "silicon-bay-akademie:{linGetroffen:{~Auf den", "silicon-bay-akademie:Theo sieht sich kurz um",
         "silicon-bay-akademie:{theoGetroffen:{~Theo tippt", "silicon-bay-akademie:Er heißt Theo. Er meint es",
         "silicon-bay-akademie:Theo hört kurz auf zu tippen,", "pinewood-camp-aussen:Am Feuer ist es still",

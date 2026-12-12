@@ -21,6 +21,9 @@ VAR siegelBestanden = false
 VAR gefundenUmschlag = false
 VAR umschlagGeoeffnet = false
 VAR briefGelesen = false
+VAR abschiedGesehen = false
+VAR leihgabeErzaehlt = false
+VAR angesprochen = false
 VAR held = "Du"
 // Gutachten M1.10: Wer „Nicht jetzt“ wählt, hört die Kellerszene nicht noch einmal.
 VAR kisteGesehen = false
@@ -147,7 +150,16 @@ Das ist ein Antiquariat. #sprecher:okoro #stimmung:laechelt
 -> END
 
 === okoro_alltag ===
+{abschiedGesehen and briefGelesen and not leihgabeErzaehlt: -> okoro_leihgabe}
 {~Eine Fahrkarte von 1923, ein Kochbuch ohne Umschlag. Alles hat seinen Preis, nur nicht die Geschichten.|{briefGelesen:Der Sextant aus dem Keller steht jetzt im Schaufenster.|Unten im Keller stehen Kisten von der Bahn. Pläne, Rechnungen, ein Sextant.}|Lies langsam. Bücher laufen nicht weg.} #sprecher:okoro #stimmung:laechelt
+-> okoro_laden
+
+// Leihgabe (Befund X3 „Wechsel ohne Text“, 12.12.2026): Nach dem Finale steht Hales Brief in einer Vitrine
+// (Kartenfassung desert-springs-antiquariat-leihgabe); Okoro erzählt es einmal.
+=== okoro_leihgabe ===
+~ leihgabeErzaehlt = true
+{angesprochen:Okoro nickt zur neuen Vitrine neben dem Lesetisch hinüber.|Neben dem Lesetisch steht eine neue Vitrine.} Darin liegt Hales Brief von 1866, aufgeschlagen unter Glas. #sprecher:erzaehler #schwenk:11,3
+Den Brief habe ich ausgestellt, als Leihgabe. Die Leute sollen ihn lesen können, nicht nur ich. #sprecher:okoro #stimmung:laechelt #schwenk:held
 -> okoro_laden
 
 === okoro_laden ===

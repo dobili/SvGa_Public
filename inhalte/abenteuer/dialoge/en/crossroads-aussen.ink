@@ -71,9 +71,9 @@ Mae wrote: she and Dex are at Pinewood Camp, up the long-distance trail into the
 }
 // Kapitel 53 (Roman): Slick redet langsamer und lässt Platz zwischen den Sätzen.
 ~ slickCrossroadsGetroffen = true
-On the steps in front of the diner, someone is talking at three kids with a folding board. Thinner now, more tanned. #sprecher:erzaehler
+In front of the diner steps, someone is standing and talking at three kids with a folding board. Thinner now, more tanned. #sprecher:erzaehler
 … and I say, walls are for people who are scared of weather … #sprecher:slick #stimmung:lacht
-He sees you and jumps off the steps. #sprecher:erzaehler
+He sees you and throws both arms up. #sprecher:erzaehler
 Maple Falls! #sprecher:slick #stimmung:froh
 Have you got the knight? #sprecher:tamsin #stimmung:neutral
 * [Bring out the stone knight]

@@ -43,6 +43,27 @@ OHNE = re.compile(
 )
 
 GEPRUEFT: dict[str, str] = {
+    # Befund-Abbau 12.12.2026 (Auftrag „alles Offene beheben“): „Notzelt“ ist der Ort, nicht der Junge
+    # aus dem Notzelt (Figurname „Junge aus dem Notzelt“).
+    "aufzaehlung:notzeltjunge:port-delacroix-aussen.abschied_mama@portDelacroix.aussen": "„das Notzelt“: Ort",
+    "aufzaehlung:notzeltjunge:port-delacroix-turnhalle.vorwurf_stufen@portDelacroix.aussen": (
+        "„vom Notzelt herüber“: Ort, aus dem Mama kommt"
+    ),
+    "aufzaehlung:notzeltjunge:port-delacroix-turnhalle.odile_nach_simultan@portDelacroix.musikhaus": (
+        "„ein Mann aus dem Notzelt“: Ort; der Knoten spielt in der Turnhalle, das Musikhaus erreicht ihn nur "
+        "über Odiles Dialog, die dort erst nach dem Simultan steht"
+    ),
+    "aufzaehlung:notzeltjunge:port-delacroix-turnhalle.simultan_aufbau@portDelacroix.musikhaus": (
+        "Simultan in der Turnhalle, wo der Junge steht (Szene port-delacroix-turnhalle); das Musikhaus "
+        "erreicht den Knoten nur über Odiles Dialog, die dort erst nach dem Simultan steht"
+    ),
+    "aufzaehlung:benji:weg-ironwood-silicon.testteam_bruecke_offen@wegIronwoodSilicon.glasbruecke": (
+        "Solange die Truppe sperrt, gilt das `wenn` am Übergang weiterGlasbruecke nicht; der Dialog läuft "
+        "vor dem Wechsel auf der Raststätte, wo Benji steht (orte.json `nachher`)"
+    ),
+    "aufzaehlung:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": (
+        "„Wren“ ist das Kletterkind am Felsbogen, nicht Tobias Wren aus der Capital Arena"
+    ),
     # Hauptweg (11.12.2026): Nachrichten auf dem Telefon nennen die Absenderin, sie ist nicht da.
     "aufzaehlung:mae:crossroads-raststaette.nova_bitte@crossroads.raststaette": (
         "Nachricht von Mae aufs Telefon"

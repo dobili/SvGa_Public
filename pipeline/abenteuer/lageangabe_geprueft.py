@@ -23,6 +23,10 @@ BRUECKE = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    "bank:ward:summit-city-huette.ward_lektion": (
+        "Fassung nach hierKarte (12.12.2026): in der Hütte „im Sessel am Feuer“, sonst „auf der Parkbank“ "
+        "in Summit City (Tagesablauf); die Prüfung rechnet hierKarte nicht aus"
+    ),
     "tresen:priya:ironwood-kantine.feier": BRUECKE,
     "sitzt:juno:maple-falls-aussen.angeln_einladung": BRUECKE,
     "bank:mutter:maple-falls-wohnzimmer.mama_fahrt": BRUECKE,
@@ -84,11 +88,6 @@ GEPRUEFT: dict[str, str] = {
         "Rückblick: „wo {rivale} saß“; die Bank ist leer, {rivale} ist fort."
     ),
     "bild:haraldsen:summit-city-huette.haraldsen_reihe": KLEIN + " (Turmfigur, Fassung „angesprochen“)",
-    "bank:ward:summit-city-huette.ward_lektion": (
-        "Zweig mit „hierKarte“: In der Hütte sagt der Text „Sessel am Feuer“; „Parkbank“ steht nur im "
-        "anderen Zweig, wenn Ward laut Tagesablauf (17 bis 21 Uhr) auf der Parkbank (41,38) am "
-        "Marktplatz von Summit City sitzt (Bank parkbank bei 40,38; Schlussrunde 8.12.2026)."
-    ),
     "sitzt:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "„Sie sitzt schon da“ meint Nova (eigener Eintrag), nicht die Turnierleiterin."
     ),
@@ -96,18 +95,6 @@ GEPRUEFT: dict[str, str] = {
 
 GEMELDET: dict[str, str] = {
     # Bildwünsche: Seit der PixelLab-Lieferung vom 26.11.2026 tragen Nia, Kira, Theo, {rivale} und
-    # Ezra an der Stelle ihr Standbild mit Gegenstand (Szene „standbild“). Offen bleibt Tamsin:
-    "bild:tamsin:riverton-pavillon.tamsin_erstes_treffen": (
-        "Standbild „schachuhr“ gibt es (26.11.2026), aber Tamsin sitzt dort am Boden (tamsin_eli sagt "
-        "„sitzt“, Tagesablauf „sitzt am Boden“); das Sitzbild zeigt keine Uhr. Text („die Schachuhr "
-        "neben sich“) oder Sitzbild am Boden mit Schachuhr."
-    ),
-    # Sitzen mit Stuhl in der Nähe: Karte (Sitzplatz und Sitzrichtung, mit mittel-3 abstimmen).
-    "sitzt:slick:crossroads-aussen.slick": (
-        "Sitzt laut Text auf den Stufen vor dem Speisewagen: am Boden sitzen lassen (sitzboden) oder Text."
-    ),
-    "bank:ward:summit-city-huette.ward_lektion": (
-        "Text sagt „Parkbank“, Ward sitzt in der Hütte ohne Bank: Wort anpassen (Bank am Kamin) "
-        "oder eine Bank stellen."
-    ),
+    # Ezra an der Stelle ihr Standbild mit Gegenstand (Szene „standbild“). Tamsin, Slick und Ward sind
+    # seit dem 12.12.2026 im Text gelöst (Uhr neben ihr am Boden, Slick steht, Ward nach hierKarte).
 }

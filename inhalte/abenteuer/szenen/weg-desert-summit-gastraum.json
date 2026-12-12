@@ -2,7 +2,7 @@
   "karte": "wegDesertSummit.gastraum",
   "datei": "karten/weg-desert-summit-gastraum.json",
   "art": "innen",
-  "beschreibung": "Gastraum von King's Diner an der Wüstenstraße zwischen Desert Springs und Summit City (Befund des Autors 12.12.2026: der Diner war innen nur ein Hinterzimmer). 18 × 9 mit 5 Bodenreihen, die Glastür in der Mitte der Südwand. An der Nordwand Fenster, die Durchreiche zur Küche, links die Kasse, eine lange Theke mit Barhockern, Kaffeemaschine, die Jukebox an der linken Wand; rechts zwei Sitznischen, zwischen ihnen der Gang zur schmalen Seitentür in der rechten Wand (LimeZu-Seitentür, S3): dort das Nebenzimmer der Kreidespringer (man klopft dreimal, Kreide 3). Gastraum und Nebenzimmer nebeneinander sind breiter als der Speisewagen außen: Wunsch des Autors 12.12.2026 („Größe ist okay“).",
+  "beschreibung": "Gastraum von King's Diner an der Wüstenstraße zwischen Desert Springs und Summit City (Befund des Autors 12.12.2026: der Diner war innen nur ein Hinterzimmer). 18 × 9 mit 5 Bodenreihen, die Glastür in der Mitte der Südwand. An der Nordwand Fenster, die Durchreiche zur Küche, links die Kasse, eine lange Theke mit Barhockern, an ihrem rechten Ende der Durchgang hinter die Theke, Kaffeemaschine, die Jukebox an der linken Wand; rechts zwei Sitznischen, zwischen ihnen der Gang zur schmalen Seitentür in der rechten Wand (LimeZu-Seitentür, S3): dort das Nebenzimmer der Kreidespringer (man klopft dreimal, Kreide 3). Gastraum und Nebenzimmer nebeneinander sind breiter als der Speisewagen außen: Wunsch des Autors 12.12.2026 („Größe ist okay“).",
   "wand": "rot",
   "boden": "fliesenGrau",
   "raster": [
@@ -72,14 +72,8 @@
       "versatz": [-28, 0]
     },
     {
-      "moebel": "mf5ThekeMitte",
-      "feld": [10, 4],
-      "bauteil_ok": true,
-      "versatz": [-28, 0]
-    },
-    {
       "moebel": "mf5ThekeRechts",
-      "feld": [11, 4],
+      "feld": [10, 4],
       "bauteil_ok": true,
       "maske": [".", "#", "."],
       "versatz": [-28, 0]
@@ -256,7 +250,7 @@
         "tun": "geht hinter der Theke hin und her und schenkt Kaffee nach",
         "wann": "tag",
         "von": "3,4",
-        "bis": "10,4",
+        "bis": "8,4",
         "sagt": "statist.wegDesertSummit.gastraum.kellnerin"
       }
     },

@@ -137,11 +137,6 @@ GEMELDET: dict[str, str] = {
     "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "handelt:tobias:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:henrik:lockport-aussen.taue_geloest@lockport.aussen": (
-        "Henrik kommt aus dem Gasthaus gelaufen, ist aber nur Statist hinter dem Tresen (kein "
-        "Figurenbild). Vorschlag: Henrik als Figur am Kai mit wenn lockportTaueBestanden und nicht "
-        "taueErledigt, auftritt.wartet an der Gasthaustür und #gehe in dieser Zeile; braucht ein Bild"
-    ),
     "ort:Garage:ironwood-kantine.big_joe_nach_kauf@ironwood.kantine": GARAGE,
     "ort:Garage:ironwood-kantine.big_joe_nach_sieg@ironwood.kantine": GARAGE,
     "handelt:notzeltjunge:port-delacroix-turnhalle.vorwurf_stufen@portDelacroix.aussen": (

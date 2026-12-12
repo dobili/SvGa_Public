@@ -249,7 +249,9 @@ export class Verkehrsschicht {
     d.sperre.setPosition(mitte.x, mitte.y).setSize(breite, hoehe);
     const koerper = d.sperre.body as Phaser.Physics.Arcade.StaticBody;
     koerper.setSize(breite, hoehe).position.set(mitte.x - breite / 2, mitte.y - hoehe / 2);
-    koerper.enable = !this.ueberlapptHeld(koerper);
+    // Nur fahrende Wagen sperren: Wer steht, wartet auf den Helden, und der muss vorbeikommen
+    // (Oberflächentest S17 am Diner: Auto hielt vor dem Helden am Übergang, keiner kam weiter).
+    koerper.enable = f.tempo > 0 && !this.ueberlapptHeld(koerper);
   }
 
   /** Unter einer Brücke liegt jeder Wagen unter Deck und Aufbauten (bruecke.ts). */

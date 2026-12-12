@@ -40,8 +40,13 @@ import { BODENTIEFE, moebeltiefe } from "./zeichentiefe";
 /** Arten im Möbelkatalog, auf denen man sitzt (wie SITZMOEBEL in pipeline/abenteuer/kartenregeln.py). */
 export const SITZARTEN: readonly string[] = ["stuhl", "bank", "sessel", "sofa", "hocker", "couch"];
 
-/** So weit liegt eine Sitzende in der Tiefe über ihrem Möbel: weniger als ein Pixel. */
-export const SITZ_TIEFENABSTAND = 0.5;
+/**
+ * So weit liegt eine Sitzende in der Tiefe über ihrem Möbel. Kleiner als das Heben der Gehenden vor
+ * einem Möbel (heldtiefe.ts KNAPP 0,01) samt Vordergrund (vordergrund.ts VORDERGRUND_ABSTAND): Wer
+ * vor der Bank vorbeigeht, liegt über der Sitzenden (Befund des Autors 12.12.2026: Juno lief vor dem
+ * sitzenden Schaffner und wurde von ihm verdeckt; vorher 0,5).
+ */
+export const SITZ_TIEFENABSTAND = 0.004;
 
 /**
  * Sitzfläche ohne Lehne und Armlehnen (Befund des Autors, 25.11.2026 abends, Park Maple Falls):

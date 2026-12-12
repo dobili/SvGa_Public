@@ -25,7 +25,7 @@ SITZARTEN = ("stuhl", "bank", "sessel", "sofa", "hocker", "couch")
 # breiter als eine Kachel ist (Ohrensessel 32 px; wie EINZELSITZE in sitzplatz.ts).
 EINZELSITZE = ("stuhl", "sessel", "hocker")
 # So weit liegt eine Sitzende in der Tiefe über (oder hinter) ihrem Möbel.
-SITZ_TIEFENABSTAND = 0.5
+SITZ_TIEFENABSTAND = 0.004  # wie die App (sitzplatz.ts): unter dem Heben der Gehenden davor (0,01)
 # Ab dieser Deckkraft (0–255) zählt ein Pixel als sichtbar (wie SICHTBAR_AB in sitzumriss.ts).
 SICHTBAR_AB = 40
 

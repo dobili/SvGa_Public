@@ -50,13 +50,21 @@ export function amBoden(v: Pick<Belebung, "typ" | "verhalten">): boolean {
  * Spatzen), solange sie sitzen oder picken. Nur im Flug dürfen sie über Figuren hinweg (Befund des
  * Autors, 25.11.2026 abends: eine Taube stand genau auf Juno an der Bushaltestelle).
  */
-export function amBodenJetzt(v: Pick<Belebung, "typ" | "verhalten">, b: Pick<Bewegung, "ziel">) {
+export function amBodenJetzt(
+  v: Pick<Belebung, "typ" | "verhalten">,
+  b: Pick<Bewegung, "ziel" | "fliegt">,
+) {
+  if (b.fliegt === true) return false; // aufgeflogen (auffliegen.ts)
   return amBoden(v) || (v.typ === "tier" && v.verhalten === "fliegen" && b.ziel === null);
 }
 
 /** Ist die Sperre des Tiers gegen den Helden gerade aus (eingeklemmt oder im Flug)? */
-export function sperreAus(v: Pick<Belebung, "verhalten">, b: Pick<Bewegung, "ziel" | "durchlass">) {
-  return Boolean(b.durchlass) || (v.verhalten === "fliegen" && b.ziel !== null);
+export function sperreAus(
+  v: Pick<Belebung, "verhalten">,
+  b: Pick<Bewegung, "ziel" | "durchlass" | "fliegt">,
+) {
+  const fliegt = b.fliegt === true || (v.verhalten === "fliegen" && b.ziel !== null);
+  return Boolean(b.durchlass) || fliegt;
 }
 
 /** Bis so weit sucht ein Tier ein freies Feld, wenn sein Ziel auf einem Menschen oder Sitz liegt. */

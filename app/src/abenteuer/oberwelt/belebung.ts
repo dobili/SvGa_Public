@@ -44,7 +44,9 @@ export type Tierverhalten =
   | "schwimmen"
   // Ruhezustände aus dem Editor (Karteneditor 1.9, figurzustand.ts): Standbild oder Grasen, still.
   | "stehen"
-  | "grasen";
+  | "grasen"
+  // Huftiere liegen (Kuh, Reh, Hirsch, Ziege; Liegebild von S3, 12.12.2026), statt zu „sitzen“.
+  | "liegen";
 
 /** Ein Feld der Karte in Kachelkoordinaten. */
 export interface Feld {
@@ -91,6 +93,7 @@ const VERHALTEN: readonly Tierverhalten[] = [
   "schwimmen",
   "stehen",
   "grasen",
+  "liegen",
 ];
 const TAGESZEITEN: readonly Tageszeit[] = ["morgen", "tag", "arbeit", "abend", "nacht", "immer"];
 const KACHEL = 16;

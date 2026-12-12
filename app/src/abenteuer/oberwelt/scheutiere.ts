@@ -22,7 +22,7 @@ export type Tierangabe = Pick<Belebung, "typ" | "verhalten"> &
 const SCHEUE_ARTEN: ReadonlySet<string> = new Set(tierarten.scheu);
 
 /** Ruhende Verhalten, bei denen die Scheu der Art greift; die übrigen haben ihre eigene Gangart. */
-const RUHEND: readonly Tierverhalten[] = ["sitzen", "stehen", "grasen"];
+const RUHEND: readonly Tierverhalten[] = ["sitzen", "stehen", "grasen", "liegen"];
 
 /**
  * Flucht eines ruhenden scheuen Tiers, wie bei „ausweichen“ (belebungsbewegung.ts): näher als

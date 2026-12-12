@@ -167,6 +167,17 @@ function nachUhr(welt, st, karte, objekte, gilt) {
     if (p) sichtbar.set(p, sichtbar.get(p) || !f.wenn || gilt(st, f.wenn));
   }
   const fort = new Set([...sichtbar].filter(([, da]) => !da).map(([p]) => p));
+  // fest_auf (12.12.2026, wie festAuf in regeln/tagesablauf.ts): hier fest, anderswo nicht da.
+  const anderswo = new Set();
+  for (const [p, a] of Object.entries(u.ablaeufe)) {
+    const glied = (a.fest_auf || []).find((g) => gilt(st, g.wenn));
+    if (glied && glied.karte === karte) fest.add(p);
+    else if (glied) {
+      anderswo.add(p);
+      fest.delete(p);
+    }
+  }
+  const woanders = (o) => o.typ === "figur" && anderswo.has(u.person[`${ort.kennung}.${o.name}`]);
   const beweglich = (o) => {
     const p = o.typ === "figur" && u.person[`${ort.kennung}.${o.name}`];
     // Nur im Heimatort zählt die Uhr; anderswo stellt die Geschichte (Mama in Ironwood).
@@ -180,7 +191,7 @@ function nachUhr(welt, st, karte, objekte, gilt) {
   const innen = ort.karten.find((k) => k.kennung === karte)?.innen === true;
   const neu = [];
   for (const p of u.aufKarte[karte] || []) {
-    if (fest.has(p) || fort.has(p)) continue;
+    if (fest.has(p) || fort.has(p) || anderswo.has(p)) continue;
     const block = u.ablaeufe[p].bloecke.find((b) => imBlock(b, st.stunde));
     if (block?.karte !== karte) continue;
     // Ortstreue (regeln/tagesablauf.ts, nachTagesablauf): Steht der Block am Platz der Szene?
@@ -191,7 +202,7 @@ function nachUhr(welt, st, karte, objekte, gilt) {
     const amplatz = amPlatz(block.feld || [], felder, innen);
     neu.push({ name: p, typ: "figur", ablauf: block.art, amplatz });
   }
-  return [...objekte.filter((o) => !beweglich(o)), ...neu];
+  return [...objekte.filter((o) => !beweglich(o) && !woanders(o)), ...neu];
 }
 
 /**

@@ -17440,7 +17440,7 @@
      "id": 113,
      "name": "highway",
      "type": "verkehr",
-     "x": 0,
+     "x": -64,
      "y": 272,
      "width": 16,
      "height": 16,
@@ -17450,7 +17450,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "0,17;149,17"
+       "value": "-4,17;153,17"
       },
       {
        "name": "art",
@@ -17478,7 +17478,7 @@
      "id": 114,
      "name": "highwayBusse",
      "type": "verkehr",
-     "x": 0,
+     "x": -64,
      "y": 272,
      "width": 16,
      "height": 16,
@@ -17488,7 +17488,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "0,17;149,17"
+       "value": "-4,17;153,17"
       },
       {
        "name": "art",
@@ -17606,7 +17606,7 @@
   {
    "name": "fahrbahnen",
    "type": "string",
-   "value": "[{\"a\":\"w\",\"von\":0,\"bis\":149,\"oben\":240,\"unten\":288,\"linie\":264.0}]"
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":153,\"oben\":240,\"unten\":288,\"linie\":264.0}]"
   }
  ]
 }

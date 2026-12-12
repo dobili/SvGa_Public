@@ -19658,7 +19658,7 @@
      "id": 248,
      "name": "zumHafen",
      "type": "verkehr",
-     "x": 0,
+     "x": -64,
      "y": 448,
      "width": 16,
      "height": 16,
@@ -19668,7 +19668,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "0,28;52,28"
+       "value": "-4,28;52,28"
       },
       {
        "name": "art",
@@ -19791,7 +19791,7 @@
   {
    "name": "fahrbahnen",
    "type": "string",
-   "value": "[{\"a\":\"w\",\"von\":0,\"bis\":52,\"oben\":416,\"unten\":464,\"linie\":440.0}]"
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":52,\"oben\":416,\"unten\":464,\"linie\":440.0}]"
   }
  ]
 }

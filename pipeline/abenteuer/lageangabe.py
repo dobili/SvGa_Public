@@ -118,6 +118,8 @@ def plaetze(objekt: str, karten: list[str], szenen: dict[str, list[dict]], ablau
                 if figur["name"] == objekt:
                     haltung = "sitzt" if figur.get("sitzt") else "steht"
                     standbild = figur.get("standbild", "") if haltung == "steht" else ""
+                    # Sitzbild mit Gegenstand (Tamsin mit Schachuhr am Boden, S3 12.12.2026): nur Prüfangabe.
+                    standbild = standbild or figur.get("gegenstand_im_bild", "")
                     gefunden.append(Platz(karte, tuple(figur["feld"]), haltung, szene["_datei"], standbild))
             for block in (ablauf.get(objekt) or {}).get("bloecke", []):
                 if block.get("karte") == karte and block.get("feld"):

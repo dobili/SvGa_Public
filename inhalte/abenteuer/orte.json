@@ -2424,6 +2424,12 @@
           "name": "figur.imogen.name",
           "sprite": "figuren/statist-18.png",
           "dialog": "lockport-aussen.tafel_schleuse"
+        },
+        {
+          "kennung": "lockport.henrikKai",
+          "name": "figur.henrik.name",
+          "sprite": "figuren/henrik.png",
+          "dialog": "lockport-aussen.henriks_boot"
         }
       ],
       "ausloeser": [

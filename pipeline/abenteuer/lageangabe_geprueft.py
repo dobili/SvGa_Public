@@ -96,12 +96,7 @@ GEPRUEFT: dict[str, str] = {
 
 GEMELDET: dict[str, str] = {
     # Bildwünsche: Seit der PixelLab-Lieferung vom 26.11.2026 tragen Nia, Kira, Theo, {rivale} und
-    # Ezra an der Stelle ihr Standbild mit Gegenstand (Szene „standbild“). Offen bleibt Tamsin:
-    "bild:tamsin:riverton-pavillon.tamsin_erstes_treffen": (
-        "Standbild „schachuhr“ gibt es (26.11.2026), aber Tamsin sitzt dort am Boden (tamsin_eli sagt "
-        "„sitzt“, Tagesablauf „sitzt am Boden“); das Sitzbild zeigt keine Uhr. Text („die Schachuhr "
-        "neben sich“) oder Sitzbild am Boden mit Schachuhr."
-    ),
+    # Ezra ihr Standbild mit Gegenstand; Tamsin sitzt seit 12.12.2026 mit Schachuhr am Boden (S3).
     # Sitzen mit Stuhl in der Nähe: Karte (Sitzplatz und Sitzrichtung, mit mittel-3 abstimmen).
     "sitzt:slick:crossroads-aussen.slick": (
         "Sitzt laut Text auf den Stufen vor dem Speisewagen: am Boden sitzen lassen (sitzboden) oder Text."

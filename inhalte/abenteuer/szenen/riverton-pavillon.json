@@ -745,7 +745,8 @@
       "name": "tamsin",
       "feld": [9, 19],
       "sitzt": "rechts",
-      "zustand": "sitzboden"
+      "zustand": "sitzboden",
+      "gegenstand_im_bild": "schachuhr"
     }
   ],
   "belebung": [

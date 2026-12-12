@@ -105,14 +105,35 @@ export function mittenabstand(a: Pick<Fahrzeug, "laenge">, b: Pick<Fahrzeug, "la
  * Figuren, Tiere, Begleiter), ab der eigenen Mitte, und den Mittenabstand zum nächsten Fahrzeug derselben Route davor.
  */
 export function wegFrei(f: Fahrzeug, v: Verkehr, belegt: Belegt, zusatz = 0): boolean {
-  // Von der Mitte bis VORSCHAU Felder vor der Front: Wer seitlich an die Front tritt, zählt auch.
-  const bis = f.laenge / 2 + VORSCHAU + zusatz;
-  for (let voraus = 0; voraus < bis + 1; voraus++) {
-    const feld = feldVon(lageBei(f.route, f.strecke + Math.min(voraus, bis)));
-    if (belegt(feld.x, feld.y)) return false;
-  }
+  if (hindernis(f, belegt, f.laenge / 2 + VORSCHAU + zusatz) !== null) return false;
   const vorn = vordermann(f, v);
   return !vorn || vorn.strecke - f.strecke >= mittenabstand(f, vorn) + zusatz;
+}
+
+/**
+ * Abstand (Felder ab der Mitte) zum ersten belegten Feld bis `bis`, oder null. Von der Mitte an:
+ * Wer seitlich an die Front tritt, zählt auch. Beispiel: Figur 3 Felder vor der Mitte → 3.
+ */
+function hindernis(f: Fahrzeug, belegt: Belegt, bis: number): number | null {
+  for (let voraus = 0; voraus < bis + 1; voraus++) {
+    const weit = Math.min(voraus, bis);
+    const feld = feldVon(lageBei(f.route, f.strecke + weit));
+    if (belegt(feld.x, feld.y)) return weit;
+  }
+  return null;
+}
+
+/**
+ * Notbremse (Wunsch des Autors 12.12.2026, „niemand wird überfahren“): Wer kurz vor der Front auf die
+ * Fahrbahn tritt (Statist, Tier, Figur im Tagesablauf), wäre im Bremsweg. Die Front bleibt immer
+ * mindestens ein Feld vor dem belegten Feld (dessen Rand liegt ein halbes Feld vor seiner Mitte);
+ * rückwärts fährt niemand. Ausgabe: die erlaubte neue Strecke.
+ */
+function vorHindernis(f: Fahrzeug, belegt: Belegt, neu: number): number {
+  const weit = hindernis(f, belegt, f.laenge / 2 + VORSCHAU);
+  if (weit === null) return neu;
+  const grenze = f.strecke + weit - 1 / 2 - ABSTAND - f.laenge / 2;
+  return Math.min(neu, Math.max(f.strecke, grenze));
 }
 
 /** Das nächste Fahrzeug derselben Route vor diesem, oder null. */
@@ -156,9 +177,11 @@ function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
   const fremd = fremdeFahrzeuge(f, v);
   // Hysterese: Wer steht, fährt erst an, wenn ein Feld mehr frei ist (kein Zucken an der Grenze).
   const zusatz = f.tempo === 0 ? ANFAHRFREI : 0;
-  const frei = wegFrei(f, v, (x, y) => belegt(x, y) || fremd(x, y), zusatz);
-  f.tempo = neuesTempo(f, frei, dt);
-  let neu = f.strecke + f.tempo * dt;
+  const alle = (x: number, y: number) => belegt(x, y) || fremd(x, y);
+  f.tempo = neuesTempo(f, wegFrei(f, v, alle, zusatz), dt);
+  const gewollt = f.strecke + f.tempo * dt;
+  let neu = vorHindernis(f, alle, gewollt);
+  if (neu < gewollt) f.tempo = 0;
   // Nie näher als der Mittenabstand an das Fahrzeug davor, auch nicht mit dem Bremsweg.
   const vorn = vordermann(f, v);
   if (vorn && neu > vorn.strecke - mittenabstand(f, vorn)) {

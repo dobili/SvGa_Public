@@ -47,8 +47,13 @@ fertig ist.
 
 - Am 12.12.2026 waren die 3000 kostenlosen Build-Minuten des Monats aufgebraucht: Jeder Push auf
   einen Helferzweig baute den Worker schach-von-grund-auf (10 bis 20 Minuten). Seither Workers
-  Paid (5 $ im Monat, 6000 Minuten, danach 0,005 $ je Minute) und „Builds for Preview branches“
-  aus. Die Vorschau, die dem Zweig beta folgt, hat eigene Einstellungen und baut weiter.
+  Paid (5 $ im Monat, 6000 Minuten, danach 0,005 $ je Minute).
+- „Builds for Preview branches“ auszuschalten war falsch: beta ist für Cloudflare auch ein
+  Vorschauzweig, 0.3.202 wurde deshalb nicht gebaut. Seit 12.12.2026 mittags ist der Schalter
+  wieder an, und der Build-Befehl (Production und Preview) filtert die Zweige selbst:
+  `case "$WORKERS_CI_BRANCH" in main|beta) npm ci && npm run build ;; *) echo "Nebenzweig, kein Build"; exit 1 ;; esac`
+  Helferzweige scheitern damit nach Sekunden (rot im Dashboard, gewollt), main und beta bauen.
+  Einen verpassten Commit baut Cloudflare nicht nach; der nächste Push auf beta baut.
 - Bedienung im Dashboard (Hinweis des Autors): Unter Settings hat jede Kategorie einen eigenen
   Umschalter „Production“ / „Previews Base“, und jeder Zweig hat an derselben Stelle eigene
   Einstellungen; dafür vorher ganz oben auf der Seite den Zweig umstellen.

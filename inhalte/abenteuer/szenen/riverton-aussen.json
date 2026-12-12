@@ -1629,6 +1629,13 @@
       "name": "victor",
       "feld": [43, 20],
       "blick": "links"
+    },
+    {
+      "name": "ruben",
+      "feld": [57, 44],
+      "wenn": "lastkahnFrei",
+      "sitzt": "unten",
+      "zustand": "sitzboden"
     }
   ],
   "belebung": [

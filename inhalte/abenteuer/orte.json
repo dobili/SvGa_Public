@@ -1877,6 +1877,12 @@
           "gegner": "riverton.bullyZane",
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
+        },
+        {
+          "kennung": "riverton.ruben",
+          "name": "figur.ruben.name",
+          "sprite": "figuren/kapitaen.png",
+          "dialog": "riverton-aussen.ruben_anleger"
         }
       ],
       "ausloeser": [
@@ -2874,6 +2880,12 @@
           "name": "figur.botElias.name",
           "sprite": "figuren/bot-elias.png",
           "dialog": "herausforderer-7.bot_elias"
+        },
+        {
+          "kennung": "ironwood.ruben",
+          "name": "figur.ruben.name",
+          "sprite": "figuren/kapitaen.png",
+          "dialog": "ironwood-aussen.anleger"
         }
       ],
       "ausloeser": [

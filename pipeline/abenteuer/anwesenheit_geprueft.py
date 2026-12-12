@@ -121,11 +121,6 @@ KLETTERINNEN = (
     "Vorschlag: zwei Figuren mit Kletterbild (Wren am Fuß der Wand, Tess oben auf dem Bogen) mit "
     "wenn versoehnungGesehen und nicht seilschaftFertig; braucht PixelLab-Bilder"
 )
-RUBEN = (
-    "Kapitän Ruben ist am Anleger nicht im Bild (er ist nur in Lockport als Statist). Die Ashford Belle "
-    "liegt seit der Schlussrunde (8.12.2026) als Bild am Anleger, wenn lastkahnFrei gilt "
-    "(rv12Lastkahn); Ruben als Figur daneben braucht noch ein Figurenbild"
-)
 GARAGE = (
     "Big Joes Garage (neuer Clubort nach dem Verkauf) hat keine Karte; Feier und Revanche nach dem "
     "Kauf erzählen die Garage, spielen aber in der leeren Kantine (Hank und Priya sind dann fort). "
@@ -142,8 +137,6 @@ GEMELDET: dict[str, str] = {
     "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "handelt:tobias:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:ruben:riverton-aussen.anleger_schild@riverton.aussen": RUBEN,
-    "sprecher:ruben:ironwood-aussen.anleger@ironwood.aussen": RUBEN,
     "sprecher:henrik:lockport-aussen.taue_geloest@lockport.aussen": (
         "Henrik kommt aus dem Gasthaus gelaufen, ist aber nur Statist hinter dem Tresen (kein "
         "Figurenbild). Vorschlag: Henrik als Figur am Kai mit wenn lockportTaueBestanden und nicht "

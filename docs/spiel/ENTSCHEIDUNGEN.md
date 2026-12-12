@@ -2944,3 +2944,23 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   Versuche mit 42 % und 38 % kamen auf 0,56 und 0,59, also nicht näher.
 - **Konto:** Der Hilfszustand, aus dem Günter entstand, ist aus Hartmanns Gruppe gelöscht
   (freigegeben). Die alten Gruppen heißen „alt – …“ und bleiben als Rückweg.
+
+## Gemini-Bilder bis 1,5-fach Pixeldichte, Züge 2-fach (Entscheidung des Autors 12.12.2026)
+
+- **Regel:** Gemini-Bilder bekommen höchstens die 1,5-fache Pixeldichte (fein 1.5). Bewegte Züge
+  sind die Ausnahme mit 2-facher Dichte, weil man ihnen beim Fahren lange zusieht und ihre Kanten
+  bei 1-facher Dichte treppig wirkten (Vorschau 1-, 1,5-, 2- und 2,5-fach am Bahnsteig).
+- **Zug dazu 10 % kleiner:** Spielmaß Lok 137, Personenwagen 140, Güterwagen 112; längs 34 breit
+  (nie unter 32, der Gleisbreite). Im Bogen stehen alle Maße 2-fach (274/280/224, längs 68,
+  Zelle 288). Die JSON sagt `"dichte": 2` und gibt `unten`, `laenge`, `breite`, `spur` (40),
+  `gleismitte` und `rad_unten` in Bildpunkten des Bogens an. Die App teilt sie durch die Dichte.
+- **Schärfe gesichert:** werkzeuge/fahrzeuge_zug.py (privat) bricht ab, wenn ein Rohbild für die
+  Zielgröße zu grob ist (Maßstab Gemini-Raster → Bogen unter 0,7). Die sieben Rohbilder liegen
+  zwischen 0,71 und 1,27. Bei der Lok-Rückseite fand die Erkennung die halbe Rasterweite; der
+  richtige Wert (12,16) steht dort von Hand.
+- **Diagonalen:** PixelLab dreht höchstens auf 256 × 256. Die vier geraden Ansichten gehen deshalb
+  im Maßstab 256/288 hinein, die Diagonalen kommen mit 9/8 in die Zelle: jede achte Zeile doppelt,
+  im Spiel eine halbe Spielpixel. Das kostete 24 Generierungen.
+- **Gleis:** Die sichtbaren Räder stehen auf der vorderen Schiene (`rad_unten`). Der Kasten
+  verdeckt die hintere Schiene (40 Bogenpunkte höher) über seine ganze Länge, nachgemessen;
+  frei bleiben nur Puffer und Kupplung an den Enden.

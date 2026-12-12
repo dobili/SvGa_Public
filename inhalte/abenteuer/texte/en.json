@@ -151,6 +151,7 @@
   "variante.dreischach.regel": "Whoever gives check three times wins.",
   "variante.koenigDerHuegel.regel": "Whoever first brings their king to one of the four centre squares wins.",
   "variante.koenigsrennen.regel": "Both kings race to the last rank, and giving check is forbidden. Whoever arrives first wins.",
+  "variante.schach960.regel": "The back rank is shuffled: bishops on opposite colors, the king between the rooks. Both sides mirror each other, and castling works as usual.",
   "variante.atomschach.regel": "A capture causes an explosion: the capturing piece and every piece around the square leave the board, your own too, only pawns stay.",
   "variante.raeuberschach.regel": "Capturing is compulsory. Whoever loses all their pieces wins.",
   "variante.ente.regel": "After every move you place the duck on an empty square. It belongs to nobody; no one may pass through it or capture it.",

@@ -20,7 +20,7 @@ export interface Variante {
   readonly variable: string;
 }
 
-/** Alle Varianten mit Lehrer im Spiel, in der Reihenfolge des Buchs (Schach960 lehrt noch niemand). */
+/** Alle Varianten mit Lehrer im Spiel, in der Reihenfolge des Buchs (Schach960 lehrt Mabel am Musikhaus, blaeser_regel). */
 export const VARIANTEN: readonly Variante[] = [
   { kennung: "dreischach", variable: "varianteDreischachGelernt" },
   { kennung: "koenigDerHuegel", variable: "varianteKoenigDerHuegelGelernt" },
@@ -29,6 +29,7 @@ export const VARIANTEN: readonly Variante[] = [
   { kennung: "raeuberschach", variable: "varianteRaeuberschachGelernt" },
   { kennung: "ente", variable: "varianteEntenschachGelernt" },
   { kennung: "nebel", variable: "varianteNebelschachGelernt" },
+  { kennung: "schach960", variable: "varianteSchach960Gelernt" },
   { kennung: "blind", variable: "varianteBlindschachGelernt" },
   { kennung: "tandem", variable: "varianteTandemGelernt" },
   { kennung: "falkeUndBison", variable: "varianteFalkeUndBisonGelernt" },

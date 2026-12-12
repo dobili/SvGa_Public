@@ -623,7 +623,7 @@ Eine Runde? #sprecher:priya #stimmung:laechelt
 
 === priya_raeuber ===
 ~ beginnePartie("ironwood.raeuberschach")
-Priya klappt ihr Notizbuch zu und schiebt ihre Figuren nach vorn, als könnte sie sie nicht schnell genug loswerden. #sprecher:erzaehler
+Priya klappt ihr Notizbuch zu und schiebt ihre Figuren nach vorn, als könnte sie sie nicht schnell genug loswerden. #sprecher:erzaehler #schwenk:priya
 -> END
 
 === priya_raeuberschach_danach ===

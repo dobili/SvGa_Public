@@ -72,7 +72,8 @@
     {
       "moebel": "mf5Spuele",
       "auf": "spuel10",
-      "versatz": [0, 1]
+      "versatz": [0, 1],
+      "massstab": 0.85
     },
     {
       "moebel": "cr7Theke8",
@@ -89,7 +90,7 @@
       "moebel": "ld5Glaeser",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [-16, -8]
+      "versatz": [-30, -8]
     },
     {
       "moebel": "ld5Flaschen",

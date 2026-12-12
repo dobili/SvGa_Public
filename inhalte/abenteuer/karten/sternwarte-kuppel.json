@@ -264,7 +264,7 @@
     2,
     2,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -675,7 +675,7 @@
      "name": "botFrauProfReich",
      "type": "figur",
      "x": 48,
-     "y": 48,
+     "y": 64,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1202,7 +1202,7 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "10,4;11,4;12,4;11,5"
+   "value": "3,3;10,4;11,4;12,4;11,5"
   }
  ]
 }

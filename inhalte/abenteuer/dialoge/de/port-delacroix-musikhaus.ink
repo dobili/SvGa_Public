@@ -66,8 +66,10 @@ Drinnen hämmern die Handwerker auf dem Dach. #sprecher:erzaehler
 ~ musikhausOffen = true
 Das Dach ist neu. Im Saal stehen Tische, auf jedem eines der Bretter aus der Stadt. #sprecher:erzaehler
 In der Ecke glänzt Henris Klavier. An der Wand hängen wieder Instrumente, Gitarren und eine Geige, die Kisten sind ausgepackt. #sprecher:erzaehler
-Miss Odile, Remy, Lou und Henri warten unter der Tür. Jemand reicht dir eine Leiter. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
-Du hängst das Schild über die Tür: „Maison de Musique. Club d'Échecs, depuis 1889.“ #sprecher:erzaehler #pause
+// Befund des Autors (12.12.2026): Tür, Leiter und „Jemand“ waren auf der Karte nicht zu sehen. Schild und
+// Trittleiter stehen jetzt an der Nordwand (port-delacroix-musikhaus-neu.json), die vier kommen aus dem Saal.
+Das Schild lehnt an der Nordwand, daneben steht eine Trittleiter. Miss Odile, Remy, Lou und Henri stellen sich zu dir. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
+Remy hält die Leiter. Du steigst hinauf und hängst das Schild an die Wand: „Maison de Musique. Club d'Échecs, depuis 1889.“ #sprecher:erzaehler #pause
 Remy spielt drei Töne auf der Trompete. Alle klatschen. #sprecher:erzaehler
 Seit 1889. Und wieder. #sprecher:odile #stimmung:froh
 // Plausibilität Nebenquests (11.12.2026): Das erste Brett hat einen Geber und einen Grund (der Held hat die Bretter gesammelt).
@@ -79,7 +81,7 @@ Miss Odile nimmt das Brett vom ersten Tisch und gibt es dir. Du hast die Bretter
 -> END
 
 === schild_offen ===
-{~Über der Tür hängt das Schild. Drinnen klappern Figuren, Henris Klavier spielt dazu.|Lou hat ihr Muschelregal bekommen. Remy übt im Nebenraum.|Miss Odile singt beim Aufräumen. Im Takt der Figuren.} #sprecher:erzaehler
+{~An der Nordwand hängt das Schild. Im Saal klappern Figuren, Remy spielt leise Trompete dazu.|Lou räumt das Regal an der Wand ein. Remy übt zwischen den Tischen.|Miss Odile singt beim Aufräumen. Im Takt der Figuren.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Bläserin (Akt 4, L1)

@@ -31,9 +31,13 @@
     },
     {
       "moebel": "pd6SchildMusikhaus",
-      "feld": [8, 1],
-      "an_wand": true,
-      "versatz": [0, 4]
+      "feld": [8, 3],
+      "hinweis": "lehnt vor der Eröffnung an der Nordwand (Befund des Autors 12.12.2026: Leiter und Schild der Szene schild_aufhaengen sichtbar); nach musikhausOffen hängt es (port-delacroix-musikhaus-offen.json)"
+    },
+    {
+      "moebel": "pd6Leiter",
+      "feld": [7, 3],
+      "hinweis": "Trittleiter für das Schild (schild_aufhaengen), nur vor der Eröffnung"
     },
     {
       "moebel": "pd6KlavierNatur",
@@ -242,7 +246,7 @@
     },
     {
       "name": "schild",
-      "feld": [9, 12]
+      "feld": [10, 4]
     }
   ],
   "figuren": [

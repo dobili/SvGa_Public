@@ -66,8 +66,8 @@ Inside, the workers are hammering on the roof. #sprecher:erzaehler
 ~ musikhausOffen = true
 The roof is new. Tables stand in the hall, on each one a board from somewhere in town. #sprecher:erzaehler
 In the corner, Henri's piano gleams. Instruments hang on the wall again, guitars and a violin, and the crates are unpacked. #sprecher:erzaehler
-Miss Odile, Remy, Lou and Henri are waiting in the doorway. Someone hands you a ladder. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
-You hang the sign above the door: “Maison de Musique. Club d'Échecs, depuis 1889.” #sprecher:erzaehler #pause
+The sign leans against the north wall, a stepladder beside it. Miss Odile, Remy, Lou and Henri gather round you. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
+Remy holds the ladder. You climb up and hang the sign on the wall: “Maison de Musique. Club d'Échecs, depuis 1889.” #sprecher:erzaehler #pause
 Remy plays three notes on the trumpet. Everyone claps. #sprecher:erzaehler
 Since 1889. And once again. #sprecher:odile #stimmung:froh
 // Plausibilität Nebenquests (11.12.2026): Das erste Brett hat einen Geber und einen Grund (der Held hat die Bretter gesammelt).
@@ -79,7 +79,7 @@ Miss Odile takes the board from the first table and gives it to you. You gathere
 -> END
 
 === schild_offen ===
-{~The sign hangs above the door. Inside, pieces clatter, and Henri's piano plays along.|Lou has got her shelf for seashells. Remy is practicing in the back room.|Miss Odile sings while she tidies up. In time with the pieces.} #sprecher:erzaehler
+{~The sign hangs on the north wall. Pieces clatter in the hall, and Remy plays the trumpet softly along.|Lou is filling the shelf by the wall. Remy practices between the tables.|Miss Odile sings while she tidies up. In time with the pieces.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Bläserin (Akt 4, L1)

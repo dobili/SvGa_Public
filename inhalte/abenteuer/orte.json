@@ -4406,10 +4406,12 @@
           "innen": true,
           "musik": "musik/port-delacroix.innen.m4a",
           "zustaende": {
-            "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json"
+            "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json",
+            "musikhausOffen": "karten/port-delacroix-musikhaus-offen.json"
           },
           "fassung_beim_betreten": [
-            "simultanGedankt und nadelDesertSprings > 0"
+            "simultanGedankt und nadelDesertSprings > 0",
+            "musikhausOffen"
           ]
         },
         {

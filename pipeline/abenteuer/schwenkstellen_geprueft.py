@@ -222,7 +222,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "gespraech": (
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.
         "ironwood-aussen:Ihr spielt Partie um Partie.", "ironwood-aussen:Als die Lampen am Gleis",
-        "maple-falls-aussen:Juno hält dir ihr Telefon hin.",
+        "maple-falls-aussen:Juno hält dir ihr Telefon hin.", "ironwood-kantine:Priya klappt ihr Notizbuch zu",
         "maple-falls-aussen:Lily hat ein neues Kreidebrett", "maple-falls-aussen:Ihr spielt mit dem",
         "cedar-creek-bibliothek:Mrs. Okafor zeigt dir die Nadel", "maple-falls-park:Du reichst Jo die kalte",
         "silicon-bay-akademie:Am Abend ist die Akademie fast", "silicon-bay-lobby:{rivale} wartet draußen am",

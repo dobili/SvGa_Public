@@ -1,3 +1,15 @@
+Stand: 12.12.2026 mittags (Haupt-Chat): **0.3.203** auf beta (0.3.202 wurde nicht gebaut, weil
+„Builds for Preview branches“ aus war; jetzt an mit Zweigfilter im Build-Befehl, siehe
+docs/spiel/BETA_ANLEITUNG.md). Befunde des Autors vom 12.12.: Tunnelwände bündig, Brücke J. H. 1879
+(Tiefe, Kollision, offene Schlucht), Kiste aus der Wand, Fels unter der Brücke weg, Weidetor statt
+Viehgitter (Bergstraße), Diner mit breitem Gastraum und Nebenzimmer rechts, Seitentüren im
+LimeZu-Stil (S1, S3); Sitzende unter Vorbeigehenden, Rad gesperrt mit Begleitung ohne Rad, Vögel
+fliegen auf, Huftiere liegen, Tagebuch „Schachvarianten“ mit Hinweis beim Lernen, `fest_auf` (S4);
+frühe Varianten: Königsrennen (Jo, Akt 1), Räuberschach (Priya, Akt 2), Atomschach (Theo) und
+Königsrennen (Dot) in Akt 3, Nebelschach und Schach 960 früher genannt (S1, S2); Saal-Szene mit
+Leiter und Schild sichtbar, Prüfung unbestimmt (S2); Porträt Hale (S3). Offen: Mappe Pixeldichte
+(Wahl des Autors), Windbäume, Gemini-Truck und -Windrad, Schachbrett auf dem Schirm, Pfütze.
+
 Stand: 12.12.2026 vormittags (Haupt-Chat): **0.3.202** auf beta. Verkehr auf weiteren Karten
 (Bergstraße, Landstraße, Flussweg, Capital Arena, Silicon Bay Altstadt, Hochebene, Riverton; S1),
 stehende Autos ohne Wackeln und Notbremse vor Figuren, Statisten und Tieren (S4), neue

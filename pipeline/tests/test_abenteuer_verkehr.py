@@ -103,6 +103,13 @@ def test_fahrbahnen_aus_dem_raster():
     assert fahrbahnen(szene, ohne_strich)[0]["linie"] == 40.0
     zug = {"boeden": boeden, "verkehr": [{"name": "z", "art": "zug", "route": [[0, 3], [5, 3]]}]}
     assert fahrbahnen(zug, zeilen) == []
+    # Routen jenseits des Rands: gemessen im sichtbaren Teil, Abschnitte ganz draußen zählen nicht
+    # (früher Endlosschleife im Kartenbau der Glasbrücke, 12.12.2026)
+    szene["verkehr"][0]["route"] = [[6, 9], [6, 4], [-4, 4], [-4, 3], [12, 3]]
+    assert fahrbahnen(szene, zeilen) == [
+        {"a": "w", "von": -4, "bis": 6, "oben": 64, "unten": 80, "linie": 72.0},
+        {"a": "w", "von": -4, "bis": 12, "oben": 16, "unten": 64, "linie": 40.0},
+    ]
 
 
 def test_fahrbahnen_der_routen_szenen():

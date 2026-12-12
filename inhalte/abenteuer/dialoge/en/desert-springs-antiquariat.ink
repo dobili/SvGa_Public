@@ -21,6 +21,9 @@ VAR siegelBestanden = false
 VAR gefundenUmschlag = false
 VAR umschlagGeoeffnet = false
 VAR briefGelesen = false
+VAR abschiedGesehen = false
+VAR leihgabeErzaehlt = false
+VAR angesprochen = false
 VAR held = "Du"
 // Gutachten M1.10: Wer „Nicht jetzt“ wählt, hört die Kellerszene nicht noch einmal.
 VAR kisteGesehen = false
@@ -147,7 +150,14 @@ That's what a secondhand bookshop is. #sprecher:okoro #stimmung:laechelt
 -> END
 
 === okoro_alltag ===
+{abschiedGesehen and briefGelesen and not leihgabeErzaehlt: -> okoro_leihgabe}
 {~A train ticket from 1923, a cookbook without a cover. Everything has its price, except the stories.|{briefGelesen:The sextant from the cellar is in the shop window now.|Down in the cellar there are crates from the railroad. Plans, invoices, a sextant.}|Read slowly. Books don't run away.} #sprecher:okoro #stimmung:laechelt
+-> okoro_laden
+
+=== okoro_leihgabe ===
+~ leihgabeErzaehlt = true
+{angesprochen:Okoro nods over at the new display case next to the reading table.|Next to the reading table stands a new display case.} Inside lies Hale's letter from 1866, open under glass. #sprecher:erzaehler #schwenk:11,3
+I've put the letter on display, on loan. People should be able to read it, not just me. #sprecher:okoro #stimmung:laechelt #schwenk:held
 -> okoro_laden
 
 === okoro_laden ===

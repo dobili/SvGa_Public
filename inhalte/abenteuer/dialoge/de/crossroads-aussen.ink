@@ -71,9 +71,9 @@ Mae hat geschrieben: Sie und Dex sind im Pinewood Camp, den Fernwanderweg hoch i
 }
 // Kapitel 53 (Roman): Slick redet langsamer und lässt Platz zwischen den Sätzen.
 ~ slickCrossroadsGetroffen = true
-Auf den Stufen vor dem Speisewagen sitzt jemand und redet auf drei Kinder mit einem Klappbrett ein. Dünner geworden, brauner. #sprecher:erzaehler
+Vor den Stufen des Speisewagens steht jemand und redet auf drei Kinder mit einem Klappbrett ein. Dünner geworden, brauner. #sprecher:erzaehler
 … und ich sag, Wände sind was für Leute, die Angst vor Wetter haben … #sprecher:slick #stimmung:lacht
-Er sieht dich und springt von den Stufen. #sprecher:erzaehler
+Er sieht dich und reißt beide Arme hoch. #sprecher:erzaehler
 Maple Falls! #sprecher:slick #stimmung:froh
 Hast du den Springer? #sprecher:tamsin #stimmung:neutral
 * [Den Springer aus Stein hervorholen]

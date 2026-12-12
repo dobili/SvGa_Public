@@ -293,7 +293,7 @@ Mein Wohnwagen steht gleich daneben. #sprecher:slick #stimmung:laechelt
 
 === tamsin_erstes_treffen ===
 ~ tamsinGetroffen = true
-{angesprochen:Ein Mädchen mit Schachuhr unter dem Arm kommt zu dir und zählt dabei laut weiter rückwärts. Hinter ihr zieht Slick.|Ein Mädchen mit Schachuhr unter dem Arm zählt laut rückwärts, während Slick zieht.} #sprecher:erzaehler
+{angesprochen:Ein Mädchen steht vom Boden auf, nimmt seine Schachuhr mit und kommt zu dir, laut weiter rückwärts zählend. Hinter ihm zieht Slick.|Am Boden, eine Schachuhr neben sich, zählt ein Mädchen laut rückwärts, während Slick zieht.} #sprecher:erzaehler
 Fünf, vier, drei, zwei – Gabel! Siehst du? #sprecher:tamsin #stimmung:froh #brett:damengabel
 Nicht nachdenken. Gucken – ich bin Tamsin. #sprecher:tamsin #stimmung:laechelt
 -> tamsin_reihe

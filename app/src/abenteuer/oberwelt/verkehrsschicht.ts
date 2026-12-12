@@ -16,6 +16,7 @@ import Phaser from "phaser";
 import type { Feld } from "./belebung";
 import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, spurlage, type Fahrbahn } from "./fahrbahn";
+import { passeBoegenAn } from "./fahrzeugpassung";
 import { fusskachel } from "./heldkoerper";
 import { geglaettet } from "./verkehrsbogen";
 import type { Moebel } from "./moebel";
@@ -212,13 +213,16 @@ export class Verkehrsschicht {
       const groesse = { frameWidth: b.angabe.zelle, frameHeight: b.angabe.zelle };
       lader.spritesheet(bogenschluessel(teil), b.adresse, groesse);
     }
-    if (neu.length === 0) {
-      this.geladen = true;
-      return;
-    }
-    lader.once(Phaser.Loader.Events.COMPLETE, () => (this.geladen = true));
+    if (neu.length === 0) return this.alsGeladen();
+    lader.once(Phaser.Loader.Events.COMPLETE, this.alsGeladen);
     lader.start();
   }
+
+  /** Bögen geladen: jedes Fahrzeug in die schmalste Spur der Karte einpassen (fahrzeugpassung.ts). */
+  private readonly alsGeladen = (): void => {
+    this.boegen = passeBoegenAn(this.szene, this.boegen, this.fahrbahnen, bogenschluessel);
+    this.geladen = true;
+  };
 
   /** Länge eines Fahrzeugs in Feldern: aus dem Bogen, sonst Katalogbild (Breite oder Höhe). */
   private laenge(bild: string): number {
@@ -249,8 +253,7 @@ export class Verkehrsschicht {
     d.sperre.setPosition(mitte.x, mitte.y).setSize(breite, hoehe);
     const koerper = d.sperre.body as Phaser.Physics.Arcade.StaticBody;
     koerper.setSize(breite, hoehe).position.set(mitte.x - breite / 2, mitte.y - hoehe / 2);
-    // Nur fahrende Wagen sperren: Wer steht, wartet auf den Helden, und der muss vorbeikommen
-    // (Oberflächentest S17 am Diner: Auto hielt vor dem Helden am Übergang, keiner kam weiter).
+    // Nur fahrende Wagen sperren: Wer steht, wartet auf den Helden (S17 am Diner, Dezember 2026).
     koerper.enable = f.tempo > 0 && !this.ueberlapptHeld(koerper);
   }
 
@@ -284,13 +287,11 @@ export class Verkehrsschicht {
       if (!b || !bild) return;
       const lang = wagenlaenge(b.angabe) / k;
       const strecke = vorn - lang / 2;
-      // Im Bogen zeigt jeder Wagen das Bild nach der Tangente an seiner Mitte (N → NW → W), die
-      // Mitte liegt genau auf dem Kreisbogen (Hauptchat 12.12.2026, S3: 8 Richtungen je Wagen).
+      // Im Bogen zeigt jeder Wagen das Bild nach der Tangente an seiner Mitte (8 Richtungen, S3).
       const l = lageBei(f.route, strecke);
       vorn -= lang + KUPPLUNG_PX / k;
       const lage = (zug && gleislage(b.angabe, l, k)) || spurlage(b, l, k, this.fahrbahnen);
-      // Fahrbilder nach der gefahrenen Strecke, nicht nach der Uhr: Wer steht, wackelt nicht
-      // (Befund des Autors auf 0.3.201, Highway Desert Springs: stehende Autos wippten).
+      // Fahrbilder nach der Strecke, nicht der Uhr: Wer steht, wackelt nicht (Befund 0.3.201).
       bild.setFrame(
         bildnummer(b.angabe, l.richtung, f.strecke / Math.max(f.route.tempo, KLEINSTES_TEMPO)),
       );

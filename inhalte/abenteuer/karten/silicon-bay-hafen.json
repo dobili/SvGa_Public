@@ -8074,6 +8074,11 @@
        "name": "wann",
        "type": "string",
        "value": "arbeit"
+      },
+      {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.arbeiter"
       }
      ]
     },

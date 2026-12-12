@@ -34,10 +34,10 @@
     "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
     "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
     "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
-    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
-    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
-    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
-    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
     "#.........aaaaaa..................aa...........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......aa...........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
@@ -1475,11 +1475,15 @@
   "datei": "karten/crossroads-aussen.json",
   "sperren": [
     [22, 32],
-    [22, 33]
+    [22, 33],
+    [0, 22],
+    [0, 23],
+    [0, 24],
+    [0, 25]
   ],
   "verkehr": [
     {
-      "name": "fernbus",
+      "name": "fernbusFahrt",
       "art": "fernbus",
       "route": [
         [-4, 25],

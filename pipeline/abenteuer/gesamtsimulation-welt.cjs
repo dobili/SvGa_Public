@@ -123,7 +123,10 @@ function sammleObjekte(welt, orte) {
       // Schreibtisch an, bevor es ihn dort gibt (Chaos-Prüfung, 14.11.2026).
       const objekteVon = (datei) =>
         JSON.parse(fs.readFileSync(path.join(DATEN, datei), "utf8"))
-          .layers.filter((l) => l.type === "objectgroup")
+          // Die Ebene „verkehr“ (Routen der Fahrzeuge, kartenverkehr.py) ist nichts zum Ansprechen.
+          .layers.filter(
+            (l) => l.type === "objectgroup" && l.name !== "verkehr",
+          )
           .flatMap((l) =>
             // x und y (Pixel): Szenenplatz für die Ortstreue (gesamtsimulation-uhr.cjs, amPlatz).
             l.objects.map((o) => ({

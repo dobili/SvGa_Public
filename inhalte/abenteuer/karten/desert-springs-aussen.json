@@ -12206,7 +12206,7 @@
     },
     {
      "id": 237,
-     "name": "highway",
+     "name": "highwayFahrt",
      "type": "verkehr",
      "x": -64,
      "y": 320,

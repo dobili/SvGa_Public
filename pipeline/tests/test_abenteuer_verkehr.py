@@ -106,11 +106,11 @@ def test_fahrbahnen_aus_dem_raster():
 
 
 def test_fahrbahnen_der_routen_szenen():
-    """Jede Straßenroute der Szenen liegt auf einer gemessenen Fahrbahn (waagrecht), Beispiel Diner."""
+    """Jede Straßenroute der Szenen liegt auf einer gemessenen Fahrbahn (waagrecht), Beispiel Diner; die Routen enden 4 Felder jenseits des Rands."""
     from pipeline.abenteuer.kartenfahrbahn import fahrbahnen
 
     diner = json.loads((INHALTE / "szenen" / "weg-desert-summit-diner.json").read_text(encoding="utf-8"))
-    assert {"a": "w", "von": 0, "bis": 149, "oben": 240, "unten": 288, "linie": 264.0} in fahrbahnen(
+    assert {"a": "w", "von": -4, "bis": 153, "oben": 240, "unten": 288, "linie": 264.0} in fahrbahnen(
         diner, diner["raster"]
     )
 

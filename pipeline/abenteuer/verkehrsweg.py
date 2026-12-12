@@ -176,7 +176,10 @@ def _spur(
         zusatz = bogenenden(felder, netz["bogen"])
     ziele = netz["ziele"] | zusatz
     befunde = pruefe_route(felder, erlaubt, gesperrt, ziele, netz["groesse"], enden)
-    return [b for b in befunde if "Knick" not in b] + _knicke(felder, boegen)
+    # Die Ecke eines Bogens fährt das Fahrzeug nicht an (es schneidet sie); in der abgerundeten
+    # Außenkurve einer Straße liegt sie oft auf Gras (Serpentine der Bergstraße, 12.12.2026).
+    ecken = {f"{e} liegt nicht auf der Fahrbahn" for e in boegen}
+    return [b for b in befunde if "Knick" not in b and b not in ecken] + _knicke(felder, boegen)
 
 
 def pruefe_eintrag(eintrag: dict, netz: dict) -> list[str]:

@@ -50,9 +50,9 @@
     "#llllllllllllllllllllllllppll.....lllllllllll.....llpplllllllllllllllllllllllll#",
     "#llllllllllllllllllllllllpplllllllllllllllllllllllllpplllllllllllllllllllllllll#",
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
@@ -701,21 +701,51 @@
     {
       "name": "cafeTuer",
       "feld": [35, 57],
-      "eigenschaften": { "ankunft": "35,58", "blick": "unten" }
+      "eigenschaften": {
+        "ankunft": "35,58",
+        "blick": "unten"
+      }
     },
-    { "name": "feuerwacheTuer", "feld": [3, 32] },
-    { "name": "feuerwacheTuer", "feld": [4, 32] },
-    { "name": "polizeiTuer", "feld": [57, 31] },
-    { "name": "postTuer", "feld": [3, 14] },
-    { "name": "postTuer", "feld": [4, 14] },
-    { "name": "postTuer", "feld": [5, 14] },
-    { "name": "postTuer", "feld": [6, 14] },
+    {
+      "name": "feuerwacheTuer",
+      "feld": [3, 32]
+    },
+    {
+      "name": "feuerwacheTuer",
+      "feld": [4, 32]
+    },
+    {
+      "name": "polizeiTuer",
+      "feld": [57, 31]
+    },
+    {
+      "name": "postTuer",
+      "feld": [3, 14]
+    },
+    {
+      "name": "postTuer",
+      "feld": [4, 14]
+    },
+    {
+      "name": "postTuer",
+      "feld": [5, 14]
+    },
+    {
+      "name": "postTuer",
+      "feld": [6, 14]
+    },
     {
       "name": "cafeTuer",
       "feld": [36, 57],
-      "eigenschaften": { "ankunft": "35,58", "blick": "unten" }
+      "eigenschaften": {
+        "ankunft": "35,58",
+        "blick": "unten"
+      }
     },
-    { "name": "stadthausTuer", "feld": [30, 57] },
+    {
+      "name": "stadthausTuer",
+      "feld": [30, 57]
+    },
     {
       "name": "start",
       "feld": [1, 40],
@@ -755,8 +785,14 @@
       "name": "treppe",
       "feld": [39, 32]
     },
-    { "name": "treppe", "feld": [38, 32] },
-    { "name": "treppe", "feld": [40, 32] },
+    {
+      "name": "treppe",
+      "feld": [38, 32]
+    },
+    {
+      "name": "treppe",
+      "feld": [40, 32]
+    },
     {
       "name": "innenstadt",
       "feld": [79, 57]
@@ -867,7 +903,11 @@
       "feld": [44, 38],
       "blick": "links"
     },
-    { "name": "kip", "feld": [33, 35], "blick": "rechts" }
+    {
+      "name": "kip",
+      "feld": [33, 35],
+      "blick": "rechts"
+    }
   ],
   "belebung": [
     {
@@ -1127,5 +1167,48 @@
   ],
   "zustand": ["neu", "gebraucht", "alt"],
   "stil": ["klassisch", "modern", "natur", "rustikal"],
-  "markierung": ["s"]
+  "markierung": ["s"],
+  "sperren": [
+    [0, 36],
+    [0, 37],
+    [0, 38],
+    [79, 36],
+    [79, 37],
+    [79, 38]
+  ],
+  "verkehr": [
+    {
+      "name": "arenastrasse",
+      "art": "auto",
+      "route": [
+        [-4, 38],
+        [83, 38]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [20, 60]
+    },
+    {
+      "name": "arenastrasseBusse",
+      "art": "bus",
+      "route": [
+        [-4, 38],
+        [83, 38]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": ["bus_1", "bus_4", "bus_5"],
+      "takt": [90, 180]
+    }
+  ]
 }

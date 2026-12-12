@@ -10,6 +10,7 @@
  * Vor jedem Foto wartet die Probe (bis 60 s, dann angestoßen noch einmal), bis ein Fahrzeug
  * höchstens 5 Felder vom Helden entfernt ist.
  * VERKEHR_STORY=ROUTE prüft eine Story-Fahrt (ankunft, nach der halben Serie abfahrt).
+ * VERKEHR_TAGS prüft sie wie aus dem Dialog, mit Ein- und Aussteigen (siehe unten).
  * Weitere Angaben: VERKEHR_STELLE="karte,x,y,datei" für eine eigene Stelle, VERKEHR_SEKUNDEN
  * (Mindestwartezeit, Vorgabe 0), VERKEHR_SERIE (Fotos je Stelle), VERKEHR_ABSTAND_MS (Abstand, Vorgabe 1000).
  * Fotos nur lokal oder im privaten Repository (Paketbilder). Nicht in CI.
@@ -79,6 +80,22 @@ function stellen(): readonly Stelle[] {
 /** VERKEHR_STORY=ROUTE: statt Takt eine Story-Fahrt (ankunft bis zum halt, später abfahrt). */
 const STORY = process.env.VERKEHR_STORY ?? "";
 
+/**
+ * VERKEHR_TAGS="fernbus>ankunft>aus:juno;fernbus>abfahrt:held,juno": Werte von `#fahrzeug:` wie im
+ * Dialog (useBuehne.ts fahre, mit Türfiguren und Ausblenden), der zweite nach der halben Serie.
+ * VERKEHR_VARS='{"begleiter":"juno"}' ergänzt Dialogvariablen des Stands (Begleiter).
+ */
+const TAGS = (process.env.VERKEHR_TAGS ?? "").split(";").filter(Boolean);
+const VARS = JSON.parse(process.env.VERKEHR_VARS ?? "{}") as Record<string, unknown>;
+
+/** Ein `#fahrzeug:`-Wert über den Weg des Dialogs (useBuehne.ts, nur mit __verkehrSofort). */
+async function fahreTag(seite: Page, wert: string | undefined): Promise<void> {
+  if (!wert) return;
+  await seite.evaluate((w) => {
+    (globalThis as { __fahre?: (w: string) => void }).__fahre?.(w);
+  }, wert);
+}
+
 /** Lässt das gehaltene Fahrzeug der Story-Route abfahren (verkehrsschicht.ts abfahrt). */
 async function fahreAb(seite: Page): Promise<void> {
   await seite.evaluate((story) => {
@@ -141,7 +158,7 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
   const sim = JSON.parse(readFileSync(STAND, "utf8")) as Record<string, unknown>;
   const datei = join(ORDNER, `${s.datei}.stand.json`);
   // Fotos für den Autor ohne Einführungshinweise (Hauptchat 11.12.2026): alle als gesehen.
-  const vars = { ...(sim.vars as Record<string, unknown>), ...HINWEISE_GESEHEN };
+  const vars = { ...(sim.vars as Record<string, unknown>), ...HINWEISE_GESEHEN, ...VARS };
   writeFileSync(datei, JSON.stringify({ ...sim, vars, karte: s.karte }));
   const stand = standAus(daten, datei);
   const kontext = await browser.newContext({ ...devices["Pixel 7"], baseURL: ADRESSE });
@@ -163,6 +180,7 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
     if (story) v?.ankunft(story);
     else v?.sofort();
   }, STORY);
+  await fahreTag(seite, TAGS[0]);
   const nah = { x: (s.x + 0.5) * KACHEL, y: s.y * KACHEL, weite: NAH_FELDER * KACHEL };
   for (let i = 1; i <= SERIE; i++) {
     // Jedes Foto mit einem Fahrzeug im Bild (Hauptchat 11.12.2026: maple-falls-2 war leer).
@@ -178,6 +196,7 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
     await seite.waitForTimeout(ABSTAND_MS);
     // Story-Fahrt: nach der Hälfte der Serie fährt das gehaltene Fahrzeug wieder ab.
     if (STORY && i === Math.ceil(SERIE / 2)) await fahreAb(seite);
+    if (i === Math.ceil(SERIE / 2)) await fahreTag(seite, TAGS[1]);
   }
   await kontext.close();
 }

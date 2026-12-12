@@ -383,13 +383,8 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "sb5StegPlanke",
+      "moebel": "n4GangwayHolz",
       "feld": [23, 5],
-      "versatz": [8, 0]
-    },
-    {
-      "moebel": "sb5StegPlanke",
-      "feld": [23, 6],
       "versatz": [8, 0]
     }
   ],

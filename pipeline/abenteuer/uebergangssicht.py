@@ -80,10 +80,6 @@ _SCHLEUSENSTEG = "Fußsteg über die Schleuse: man geht den sichtbaren Steg entl
 GEPRUEFT: dict[str, str] = {
     "lockport-aussen:steg": _SCHLEUSENSTEG,
     "lockport-aussen:stegSued": _SCHLEUSENSTEG,
-    "pelikaninsel-dorf:faehre": (
-        "Holzplanke von der Fähre auf den Steg dient als Gangway (das Gangway-Bild passt im Stil nicht zur "
-        "Insel, Kartenbau); die Fähre liegt sichtbar am Steg (12.12.2026)"
-    ),
     "silicon-bay-hafen:inselfaehre": (
         "Boot am Stegende, Fahrplantafel am Stegkopf (44,28) und Fährmann Pike am Steg; der Dialog nennt "
         "Fahrplan und Fährmann (12.12.2026)"

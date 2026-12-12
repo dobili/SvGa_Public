@@ -4826,7 +4826,10 @@
         "pkw_green_2",
         "pkw_grey",
         "pkw_orange",
-        "pkw_red"
+        "pkw_red",
+        "pickup",
+        "wohnmobil",
+        "lastwagen"
       ],
       "takt": [30, 90]
     },
@@ -4865,7 +4868,10 @@
         "pkw_green_2",
         "pkw_grey",
         "pkw_orange",
-        "pkw_red"
+        "pkw_red",
+        "pickup",
+        "wohnmobil",
+        "lastwagen"
       ],
       "takt": [30, 90]
     }

@@ -281,7 +281,7 @@
     },
     {
       "moebel": "dd12StationsschildDelacroix",
-      "feld": [155, 8]
+      "feld": [140, 8]
     },
     {
       "moebel": "dd12Wanderschild",
@@ -762,6 +762,10 @@
       "moebel": "cc4Gleis",
       "feld": [159, 6],
       "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Fahrplan",
+      "feld": [155, 8]
     }
   ],
   "ausloeser": [
@@ -770,13 +774,6 @@
       "feld": [152, 9],
       "eigenschaften": {
         "richtung": "links"
-      }
-    },
-    {
-      "name": "zurueckDelacroix",
-      "feld": [157, 9],
-      "eigenschaften": {
-        "durchgang": "oben"
       }
     },
     {
@@ -813,6 +810,27 @@
       "eigenschaften": {
         "ankunft": "142,17",
         "blick": "unten"
+      }
+    },
+    {
+      "name": "zurueckDelacroix",
+      "feld": [155, 10],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "zurueckDelacroix",
+      "feld": [156, 10],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "zurueckDelacroix",
+      "feld": [157, 10],
+      "eigenschaften": {
+        "durchgang": "oben"
       }
     }
   ],

@@ -1118,6 +1118,10 @@
       "moebel": "pd18Wuestenzug",
       "feld": [1, 12],
       "vorn": true
+    },
+    {
+      "moebel": "cc4Fahrplan",
+      "feld": [3, 20]
     }
   ],
   "ausloeser": [

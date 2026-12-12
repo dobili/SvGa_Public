@@ -29717,7 +29717,7 @@
       {
        "name": "bilder",
        "type": "string",
-       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red,pickup,wohnmobil,lastwagen"
       },
       {
        "name": "takt",
@@ -29755,7 +29755,7 @@
       {
        "name": "bilder",
        "type": "string",
-       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red,pickup,wohnmobil,lastwagen"
       },
       {
        "name": "takt",

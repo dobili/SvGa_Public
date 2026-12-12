@@ -1976,7 +1976,9 @@
         "pkw_grey",
         "pkw_orange",
         "pkw_red",
-        "dots_auto"
+        "dots_auto",
+        "pickup",
+        "wohnmobil"
       ],
       "takt": [30, 90]
     },
@@ -1997,7 +1999,7 @@
       "enden": ["rand", "rand"],
       "dichte": "land",
       "gegen": 2,
-      "bilder": ["bus_6", "bus_1"],
+      "bilder": ["bus_6", "bus_1", "lastwagen"],
       "takt": [120, 240]
     }
   ]

@@ -24721,7 +24721,7 @@
       {
        "name": "bilder",
        "type": "string",
-       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red,dots_auto"
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red,dots_auto,pickup,wohnmobil"
       },
       {
        "name": "takt",
@@ -24764,7 +24764,7 @@
       {
        "name": "bilder",
        "type": "string",
-       "value": "bus_6,bus_1"
+       "value": "bus_6,bus_1,lastwagen"
       },
       {
        "name": "takt",

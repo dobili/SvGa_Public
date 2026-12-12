@@ -48,3 +48,13 @@ def test_auf_dem_schiff_kein_uebergang_und_zum_schiff_eine_gangway():
     eintrag = {"ziel": {"karte": "weg.faehre"}}
     szenen = {"weg.faehre": deck}
     assert pruefe_feld(hafen, hafen["raster"], (2, 2), haus, eintrag, szenen)[0] == "falsches_ziel"
+
+
+def test_bahnsteig_oder_boot_allein_reicht_nicht():
+    """Wunsch des Autors 12.12.2026 (Foto Bahnsteig Desert Springs): Fahrplan, Haltestelle oder
+    Gangway machen die Abfahrt erkennbar, ein Stationsschild oder Zug allein nicht."""
+    szene = _szene(["......", "......", "......", "......", "......"])
+    zug = [("pd18Wuestenzug", {"art": "fahrzeug"}, {(2, 1)})]
+    fahrplan = zug + [("cc4Fahrplan", {"art": "schild"}, {(3, 1)})]
+    assert pruefe_feld(szene, szene["raster"], (2, 2), zug, {}, {})[0] == "verkehrsmittel"
+    assert pruefe_feld(szene, szene["raster"], (2, 2), fahrplan, {}, {}) is None

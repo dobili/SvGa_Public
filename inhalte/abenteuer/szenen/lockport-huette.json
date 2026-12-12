@@ -93,6 +93,11 @@
     {
       "name": "huetteAusgang",
       "feld": [5, 9]
+    },
+    {
+      "name": "dingSchachbrett1",
+      "feld": [4, 6],
+      "auf_moebel": true
     }
   ],
   "figuren": [

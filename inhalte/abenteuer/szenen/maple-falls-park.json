@@ -361,6 +361,11 @@
     {
       "name": "steg",
       "feld": [5, 7]
+    },
+    {
+      "name": "dingWasser1",
+      "feld": [13, 19],
+      "auf_moebel": true
     }
   ],
   "figuren": [

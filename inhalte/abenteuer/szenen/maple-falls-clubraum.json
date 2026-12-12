@@ -874,6 +874,36 @@
       "name": "plakatZaehlen",
       "feld": [17, 4],
       "auf_moebel": true
+    },
+    {
+      "name": "dingGlobus1",
+      "feld": [7, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingSchachuhr1",
+      "feld": [7, 7],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingSchachuhr2",
+      "feld": [13, 7],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingSchachuhr3",
+      "feld": [7, 10],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingSchachuhr4",
+      "feld": [13, 10],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingSchachuhr5",
+      "feld": [19, 10],
+      "auf_moebel": true
     }
   ],
   "figuren": [

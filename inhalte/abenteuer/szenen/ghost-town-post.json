@@ -103,6 +103,11 @@
     {
       "name": "postAusgang",
       "feld": [6, 10]
+    },
+    {
+      "name": "dingRadio1",
+      "feld": [9, 6],
+      "auf_moebel": true
     }
   ],
   "figuren": [

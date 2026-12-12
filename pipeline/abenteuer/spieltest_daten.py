@@ -67,8 +67,9 @@ def wirksam(welt: Welt, karte: str, name: str) -> bool:
 
 
 def objektfeld(szene: dict, objekt: dict) -> tuple[int, int] | None:
-    """Feld eines Möbels; steht es ``auf`` einem anderen, das Feld von diesem (Auflagen stapeln)."""
-    if "feld" in objekt:
+    """Feld eines Möbels; steht es ``auf`` einem anderen, das Feld von diesem (Auflagen stapeln;
+    ein dabei stehendes ``feld`` [0, 0] ist nur Platzhalter)."""
+    if "feld" in objekt and not objekt.get("auf"):
         return objekt["feld"][0], objekt["feld"][1]
     ziel = objekt.get("auf")
     for anderes in szene["objekte"]:

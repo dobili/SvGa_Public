@@ -255,6 +255,21 @@
     {
       "name": "plattformtuerHinweis",
       "feld": [8, 10]
+    },
+    {
+      "name": "dingSchalter1",
+      "feld": [2, 15],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [2, 15],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingAutomat1",
+      "feld": [2, 12],
+      "auf_moebel": true
     }
   ],
   "figuren": [

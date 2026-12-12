@@ -466,6 +466,16 @@
     {
       "name": "dinerAusgang",
       "feld": [5, 12]
+    },
+    {
+      "name": "dingJukebox1",
+      "feld": [8, 6],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingJukebox2",
+      "feld": [8, 5],
+      "auf_moebel": true
     }
   ],
   "figuren": [

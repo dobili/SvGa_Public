@@ -578,6 +578,90 @@
           "karte": "mapleFalls.wohnzimmer",
           "art": "gegenstand",
           "dialog": "ansehen-tueren.wohnzimmer_flurtuer"
+        },
+        {
+          "name": "dingBriefkasten1",
+          "karte": "mapleFalls.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.briefkasten"
+        },
+        {
+          "name": "dingSchachbrett1",
+          "karte": "mapleFalls.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
+        },
+        {
+          "name": "dingGlobus1",
+          "karte": "mapleFalls.clubraum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.globus"
+        },
+        {
+          "name": "dingSchachuhr1",
+          "karte": "mapleFalls.clubraum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachuhr"
+        },
+        {
+          "name": "dingSchachuhr2",
+          "karte": "mapleFalls.clubraum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachuhr"
+        },
+        {
+          "name": "dingSchachuhr3",
+          "karte": "mapleFalls.clubraum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachuhr"
+        },
+        {
+          "name": "dingSchachuhr4",
+          "karte": "mapleFalls.clubraum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachuhr"
+        },
+        {
+          "name": "dingSchachuhr5",
+          "karte": "mapleFalls.clubraum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachuhr"
+        },
+        {
+          "name": "dingTruhe1",
+          "karte": "mapleFalls.dachboden",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.truhe"
+        },
+        {
+          "name": "dingTruhe2",
+          "karte": "mapleFalls.dachboden",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.truhe"
+        },
+        {
+          "name": "dingTruhe3",
+          "karte": "mapleFalls.dachboden",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.truhe"
+        },
+        {
+          "name": "dingJukebox1",
+          "karte": "mapleFalls.diner",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.jukebox"
+        },
+        {
+          "name": "dingJukebox2",
+          "karte": "mapleFalls.diner",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.jukebox"
+        },
+        {
+          "name": "dingWasser1",
+          "karte": "mapleFalls.park",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.wasser"
         }
       ],
       "club": {
@@ -1064,6 +1148,30 @@
           "karte": "cedarCreek.aussen",
           "art": "gegenstand",
           "dialog": "ansehen-tueren.bibliothek_seiteneingang"
+        },
+        {
+          "name": "dingFernglas1",
+          "karte": "cedarCreek.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.fernglas"
+        },
+        {
+          "name": "dingBriefkasten1",
+          "karte": "cedarCreek.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.briefkasten"
+        },
+        {
+          "name": "dingRadio1",
+          "karte": "cedarCreek.waschsalon",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.radio"
+        },
+        {
+          "name": "dingAutomat1",
+          "karte": "cedarCreek.waschsalon",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
         }
       ],
       "club": {
@@ -1341,6 +1449,12 @@
           "karte": "wegMapleCedar.landstrasse",
           "art": "gegenstand",
           "dialog": "ansehen-tueren.landstrasse_holztor"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "wegMapleCedar.landstrasse",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
         }
       ]
     },
@@ -1502,6 +1616,12 @@
           "karte": "wegCedarRiverton.bahndamm",
           "art": "gegenstand",
           "dialog": "weg-cedar-riverton.durchlass"
+        },
+        {
+          "name": "dingSchachbrett1",
+          "karte": "wegCedarRiverton.bahndamm",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
         }
       ]
     },
@@ -1951,6 +2071,36 @@
             "karte": "riverton.aussen",
             "ausloeser": "ladenTuer"
           }
+        },
+        {
+          "name": "dingSchachuhr1",
+          "karte": "riverton.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachuhr"
+        },
+        {
+          "name": "dingSchalter1",
+          "karte": "riverton.bahnhofshalle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schalter"
+        },
+        {
+          "name": "dingTruhe1",
+          "karte": "riverton.pavillon",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.truhe"
+        },
+        {
+          "name": "dingTruhe2",
+          "karte": "riverton.pavillon",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.truhe"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "riverton.spielwarenladen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
         }
       ],
       "club": {
@@ -2442,6 +2592,12 @@
           "karte": "lockport.aussen",
           "art": "gegenstand",
           "dialog": "ansehen-tueren.schleuse_stemmtor"
+        },
+        {
+          "name": "dingSchachbrett1",
+          "karte": "lockport.huette",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
         }
       ]
     },
@@ -2959,6 +3115,12 @@
           "karte": "ironwood.wohnungGrau",
           "art": "gegenstand",
           "dialog": "ansehen-tueren.wohnung_grau_tuer"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "ironwood.kantine",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
         }
       ],
       "club": {
@@ -3237,6 +3399,12 @@
           "karte": "goldmine.stollen",
           "art": "gegenstand",
           "dialog": "goldmine.goldader"
+        },
+        {
+          "name": "dingTruhe1",
+          "karte": "goldmine.stollen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.truhe"
         }
       ]
     },
@@ -3551,6 +3719,42 @@
             "karte": "wegIronwoodSilicon.raststaette",
             "ausloeser": "waschhalleTuer"
           }
+        },
+        {
+          "name": "dingLaptop1",
+          "karte": "wegIronwoodSilicon.glasbruecke",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.laptop"
+        },
+        {
+          "name": "dingAutomat1",
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "dingAutomat2",
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingAutomat3",
+          "karte": "wegIronwoodSilicon.waschhalle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "dingKasse2",
+          "karte": "wegIronwoodSilicon.waschhalle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
         }
       ]
     },
@@ -4045,6 +4249,54 @@
             "karte": "siliconBay.hafen",
             "ausloeser": "kellerclubTuer"
           }
+        },
+        {
+          "name": "dingAutomat1",
+          "karte": "siliconBay.akademie",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "dingAutomat2",
+          "karte": "siliconBay.akademie",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "dingLaptop1",
+          "karte": "siliconBay.akademie",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.laptop"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "siliconBay.angelladen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingKasse2",
+          "karte": "siliconBay.hafen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingFernglas1",
+          "karte": "siliconBay.hafenmeisterei",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.fernglas"
+        },
+        {
+          "name": "dingKasse3",
+          "karte": "siliconBay.plattenladen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingJukebox1",
+          "karte": "siliconBay.plattenladen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.jukebox"
         }
       ],
       "club": {
@@ -4166,6 +4418,12 @@
             "karte": "pelikaninsel.dorf",
             "ausloeser": "pfahlhausTuer"
           }
+        },
+        {
+          "name": "dingSchachbrett1",
+          "karte": "pelikaninsel.pfahlhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
         }
       ]
     },
@@ -4348,6 +4606,24 @@
             "karte": "wegSiliconDelacroix.deich",
             "ausloeser": "huetteTuer"
           }
+        },
+        {
+          "name": "dingWasser1",
+          "karte": "wegSiliconDelacroix.deich",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.wasser"
+        },
+        {
+          "name": "dingFernglas1",
+          "karte": "wegSiliconDelacroix.deichhuette",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.fernglas"
+        },
+        {
+          "name": "dingSchachbrett1",
+          "karte": "wegSiliconDelacroix.faehre",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
         }
       ]
     },
@@ -4743,6 +5019,54 @@
           "karte": "portDelacroix.villa",
           "art": "gegenstand",
           "dialog": "ansehen-raeume.villa_globus"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "portDelacroix.kaffeeladen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingKlavier1",
+          "karte": "portDelacroix.musikhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier2",
+          "karte": "portDelacroix.musikhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier3",
+          "karte": "portDelacroix.musikhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier4",
+          "karte": "portDelacroix.werkstatt",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier5",
+          "karte": "portDelacroix.werkstatt",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier6",
+          "karte": "portDelacroix.werkstatt",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier7",
+          "karte": "portDelacroix.werkstatt",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
         }
       ],
       "club": {
@@ -4932,6 +5256,18 @@
             "karte": "wegDelacroixDesert.canyonpfad",
             "ausloeser": "wartesaalTuer"
           }
+        },
+        {
+          "name": "dingSchalter1",
+          "karte": "wegDelacroixDesert.wartesaal",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schalter"
+        },
+        {
+          "name": "dingSchalter2",
+          "karte": "wegDelacroixDesert.wartesaal",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schalter"
         }
       ]
     },
@@ -5168,6 +5504,36 @@
           "karte": "desertSprings.tankstelle",
           "art": "gegenstand",
           "dialog": "ansehen-tueren.tankstelle_lagertuer"
+        },
+        {
+          "name": "dingSchachbrett1",
+          "karte": "desertSprings.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
+        },
+        {
+          "name": "dingAutomat1",
+          "karte": "desertSprings.tankstelle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "dingAutomat2",
+          "karte": "desertSprings.tankstelle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "dingKasse2",
+          "karte": "desertSprings.tankstelle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingAutomat3",
+          "karte": "desertSprings.tankstelle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
         }
       ],
       "club": {
@@ -5441,6 +5807,24 @@
           "karte": "wegDesertSummit.bergstrasse",
           "art": "dialog",
           "dialog": "weg-desert-summit.quelle"
+        },
+        {
+          "name": "dingBriefkasten1",
+          "karte": "wegDesertSummit.bergstrasse",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.briefkasten"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "wegDesertSummit.gastraum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingJukebox1",
+          "karte": "wegDesertSummit.gastraum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.jukebox"
         }
       ]
     },
@@ -5629,6 +6013,12 @@
           "karte": "hochebene.turnhalle",
           "art": "gegenstand",
           "dialog": "ansehen-raeume.turnhalle_truhe"
+        },
+        {
+          "name": "dingBriefkasten1",
+          "karte": "hochebene.schule",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.briefkasten"
         }
       ]
     },
@@ -6097,6 +6487,48 @@
           "karte": "summitCity.bergstation",
           "art": "gegenstand",
           "dialog": "ansehen-tueren.bergstation_plattformtuer"
+        },
+        {
+          "name": "dingSchalter1",
+          "karte": "summitCity.bergstation",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schalter"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "summitCity.bergstation",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingAutomat1",
+          "karte": "summitCity.bergstation",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "dingSchachbrett1",
+          "karte": "summitCity.huette",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
+        },
+        {
+          "name": "dingSchachbrett2",
+          "karte": "summitCity.huette",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
+        },
+        {
+          "name": "dingSchachbrett3",
+          "karte": "summitCity.stadel",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
+        },
+        {
+          "name": "dingTruhe1",
+          "karte": "summitCity.stadel",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.truhe"
         }
       ],
       "club": {
@@ -6524,6 +6956,36 @@
           "karte": "crossroads.raststaette",
           "art": "gegenstand",
           "dialog": "ansehen-tueren.raststaette_kuechentuer"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "crossroads.eisenwaren",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingKasse2",
+          "karte": "crossroads.motel",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingRadio1",
+          "karte": "crossroads.motel",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.radio"
+        },
+        {
+          "name": "dingKasse3",
+          "karte": "crossroads.raststaette",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingTruhe1",
+          "karte": "crossroads.raststaette",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.truhe"
         }
       ]
     },
@@ -6604,6 +7066,12 @@
           "karte": "jahrmarkt.festplatz",
           "art": "dialog",
           "dialog": "jahrmarkt.losbude"
+        },
+        {
+          "name": "dingAutomat1",
+          "karte": "jahrmarkt.festplatz",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.automat"
         }
       ]
     },
@@ -7022,6 +7490,12 @@
           "karte": "wegPinewoodGhost.canyonrand",
           "art": "dialog",
           "dialog": "weg-pinewood-ghost.kletterwand"
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "wegPinewoodGhost.tankstelle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
         }
       ]
     },
@@ -7320,6 +7794,24 @@
             "karte": "ghostTown.aussen",
             "ausloeser": "hotelTuer"
           }
+        },
+        {
+          "name": "dingKasse1",
+          "karte": "ghostTown.laden",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "dingRadio1",
+          "karte": "ghostTown.post",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.radio"
+        },
+        {
+          "name": "dingKlavier1",
+          "karte": "ghostTown.saloon",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
         }
       ]
     },
@@ -8257,6 +8749,12 @@
           "karte": "capitalArena.post",
           "art": "gegenstand",
           "dialog": "ansehen-raeume.post_briefkasten"
+        },
+        {
+          "name": "dingSchachbrett1",
+          "karte": "capitalArena.stadthaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.schachbrett"
         }
       ]
     },

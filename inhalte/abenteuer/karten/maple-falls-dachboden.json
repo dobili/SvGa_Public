@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 45,
+ "nextobjectid": 48,
  "layers": [
   {
    "id": 1,
@@ -678,6 +678,39 @@
     },
     {
      "id": 12,
+     "name": "dingTruhe1",
+     "type": "ausloeser",
+     "x": 192,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 13,
+     "name": "dingTruhe2",
+     "type": "ausloeser",
+     "x": 160,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 14,
+     "name": "dingTruhe3",
+     "type": "ausloeser",
+     "x": 128,
+     "y": 144,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 15,
      "name": "mf12FensterRund",
      "type": "moebel",
      "x": 112,
@@ -700,7 +733,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 16,
      "name": "mf2BildWald",
      "type": "moebel",
      "x": 64,
@@ -723,7 +756,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 17,
      "name": "mf2Kleiderschrank",
      "type": "moebel",
      "x": 144,
@@ -746,7 +779,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 18,
      "name": "mf2Buecherregal",
      "type": "moebel",
      "x": 176,
@@ -769,7 +802,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 19,
      "name": "mf12Lichtkegel",
      "type": "moebel",
      "x": 96,
@@ -792,7 +825,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 20,
      "name": "mf2TeppichAlt",
      "type": "moebel",
      "x": 96,
@@ -815,7 +848,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 21,
      "name": "mf7Rundtisch",
      "type": "moebel",
      "x": 112,
@@ -838,7 +871,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 22,
      "name": "mf3StuhlDunkelRechts",
      "type": "moebel",
      "x": 96,
@@ -861,7 +894,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 23,
      "name": "mf3StuhlDunkelLinks",
      "type": "moebel",
      "x": 144,
@@ -884,7 +917,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 24,
      "name": "mf7Truhe",
      "type": "moebel",
      "x": 176,
@@ -907,7 +940,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 25,
      "name": "mf7Truhe",
      "type": "moebel",
      "x": 144,
@@ -930,7 +963,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 26,
      "name": "mf7Teddy",
      "type": "moebel",
      "x": 152,
@@ -953,7 +986,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 27,
      "name": "mf12KartonAltHoch",
      "type": "moebel",
      "x": 16,
@@ -976,7 +1009,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 28,
      "name": "mf2Zeitungsstapel",
      "type": "moebel",
      "x": 48,
@@ -1004,7 +1037,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 29,
      "name": "mf12Hutschachtel",
      "type": "moebel",
      "x": 80,
@@ -1027,7 +1060,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 30,
      "name": "mf2Standspiegel",
      "type": "moebel",
      "x": 16,
@@ -1050,7 +1083,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 31,
      "name": "cc4KisteLeer",
      "type": "moebel",
      "x": 64,
@@ -1073,7 +1106,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 32,
      "name": "mf12BrettDecke",
      "type": "moebel",
      "x": 117,
@@ -1096,7 +1129,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 33,
      "name": "mf12SchaukelstuhlVorn",
      "type": "moebel",
      "x": 178,
@@ -1119,7 +1152,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 34,
      "name": "bkDielen",
      "type": "moebel",
      "x": 16,
@@ -1142,7 +1175,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 35,
      "name": "bkDielen",
      "type": "moebel",
      "x": 32,
@@ -1165,7 +1198,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 36,
      "name": "sd6RelingCObenRechts",
      "type": "moebel",
      "x": 32,
@@ -1188,7 +1221,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 37,
      "name": "sd6RelingCSeiteRechts",
      "type": "moebel",
      "x": 32,
@@ -1221,7 +1254,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 38,
      "name": "sd6RelingCSeiteRechts",
      "type": "moebel",
      "x": 32,
@@ -1254,7 +1287,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 39,
      "name": "mf15GelaenderEckeLinks",
      "type": "moebel",
      "x": 16,
@@ -1287,7 +1320,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 40,
      "name": "sd6RelingCOben",
      "type": "moebel",
      "x": 23,
@@ -1320,7 +1353,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 41,
      "name": "mf15GelaenderPfostenRechts",
      "type": "moebel",
      "x": 43,
@@ -1353,7 +1386,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 42,
      "name": "treppeZumBetrachter",
      "type": "moebel",
      "x": 16,
@@ -1386,7 +1419,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 43,
      "name": "treppeZumBetrachter",
      "type": "moebel",
      "x": 16,
@@ -1419,7 +1452,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 44,
      "name": "rv8Koffer",
      "type": "moebel",
      "x": 160,
@@ -1442,7 +1475,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 45,
      "name": "gt14Spinnennetz",
      "type": "moebel",
      "x": 16,
@@ -1465,7 +1498,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 46,
      "name": "rv8Truhe",
      "type": "moebel",
      "x": 112,
@@ -1488,7 +1521,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 47,
      "name": "mf12KartonAltHoch",
      "type": "moebel",
      "x": 176,

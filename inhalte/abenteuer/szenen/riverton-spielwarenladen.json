@@ -112,6 +112,11 @@
     {
       "name": "ladenAusgang",
       "feld": [9, 10]
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [2, 5],
+      "auf_moebel": true
     }
   ],
   "figuren": [

@@ -945,6 +945,11 @@
     {
       "name": "huetteTuer",
       "feld": [192, 26]
+    },
+    {
+      "name": "dingWasser1",
+      "feld": [156, 12],
+      "auf_moebel": true
     }
   ],
   "figuren": [

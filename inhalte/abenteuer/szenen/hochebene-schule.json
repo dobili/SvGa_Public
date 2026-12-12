@@ -574,6 +574,11 @@
     {
       "name": "finchTurmB",
       "feld": [43, 31]
+    },
+    {
+      "name": "dingBriefkasten1",
+      "feld": [49, 31],
+      "auf_moebel": true
     }
   ],
   "figuren": [

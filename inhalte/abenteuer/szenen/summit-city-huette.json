@@ -212,6 +212,16 @@
       "name": "teekanne",
       "feld": [8, 6],
       "auf_moebel": true
+    },
+    {
+      "name": "dingSchachbrett1",
+      "feld": [3, 8],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingSchachbrett2",
+      "feld": [15, 8],
+      "auf_moebel": true
     }
   ],
   "figuren": [

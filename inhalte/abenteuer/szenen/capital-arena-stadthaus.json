@@ -119,6 +119,11 @@
     {
       "name": "stadthausAusgang",
       "feld": [5, 10]
+    },
+    {
+      "name": "dingSchachbrett1",
+      "feld": [9, 6],
+      "auf_moebel": true
     }
   ],
   "figuren": [

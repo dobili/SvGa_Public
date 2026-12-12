@@ -1560,6 +1560,11 @@
     {
       "name": "anlegerSchild",
       "feld": [59, 46]
+    },
+    {
+      "name": "dingSchachuhr1",
+      "feld": [50, 47],
+      "auf_moebel": true
     }
   ],
   "figuren": [

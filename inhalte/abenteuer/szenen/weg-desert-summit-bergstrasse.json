@@ -1839,6 +1839,11 @@
     {
       "name": "quelle",
       "feld": [15, 88]
+    },
+    {
+      "name": "dingBriefkasten1",
+      "feld": [21, 7],
+      "auf_moebel": true
     }
   ],
   "figuren": [],

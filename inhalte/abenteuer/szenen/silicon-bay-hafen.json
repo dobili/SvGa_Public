@@ -1073,6 +1073,11 @@
       "eigenschaften": {
         "blick": "oben"
       }
+    },
+    {
+      "name": "dingKasse2",
+      "feld": [3, 27],
+      "auf_moebel": true
     }
   ],
   "figuren": [

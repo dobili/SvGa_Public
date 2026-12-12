@@ -1,3 +1,13 @@
+Stand: 12.12.2026 nachts (Haupt-Chat): **0.3.206** auf beta. Fahrzeuge passen in ihre Spur
+(S4 fahrzeugpassung.ts und Prüfung verkehrsbreite, S3 Bögen mit Dichte 1,5, Lastwagen-Bogen);
+vier Hütten in Summit City/Lockport im LimeZu-Stil neu (S3); Kopfprobe Okoro und Big Joe
+(Bestand 68, Neubau der übrigen wartet auf die Freigabe des Autors, etwa 1054 Generierungen);
+neue Figuren Henrik, Wren, Tess Ferris, Slick, Tamsin; Kartenbau ohne Befund, 83 Dinge zum
+Ansehen (ansehdinge.py), Tunnelportal Silicon Bay weg, Obergrenzen bildqualitaet, fein15,
+aufzaehlung, lageangabe GEMELDET auf 0 (S1, S2, S3); Musikhaus offen mit Klavier-Auslöser.
+Nächste Version: S2 faf7975b7 (Rivalin in der Hütte, fruehabgang.py, 6 weitere Fälle), S1
+ab725b64f (Pflaster nur grau, Stichweg, Holzstapel, Ruben/Henrik/Tamsin), danach Wiki.
+
 Stand: 12.12.2026 abends (Haupt-Chat): **0.3.205** auf beta. Diner-Gastraum: Durchgang hinter
 die Theke (durchlass war auf 0.3.204 rot, S1). Weiter offen: Playwright Abenteuer (Chromium 2/2,
 WebKit) in Actions rot, Kartenbau-Hinweise Port Delacroix/Maple-Falls-Park, Obergrenzen > 0.

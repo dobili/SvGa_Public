@@ -225,7 +225,7 @@
     {
       "moebel": "cc4Hocker",
       "feld": [5, 5],
-      "versatz": [8, 4]
+      "versatz": [-7, 4]
     }
   ],
   "ausloeser": [
@@ -243,6 +243,11 @@
     {
       "name": "schild",
       "feld": [10, 3]
+    },
+    {
+      "name": "dingKlavier1",
+      "feld": [6, 4],
+      "auf_moebel": true
     }
   ],
   "figuren": [

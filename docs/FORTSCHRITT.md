@@ -1,3 +1,7 @@
+Stand: 12.12.2026 abends (Haupt-Chat): **0.3.205** auf beta. Diner-Gastraum: Durchgang hinter
+die Theke (durchlass war auf 0.3.204 rot, S1). Weiter offen: Playwright Abenteuer (Chromium 2/2,
+WebKit) in Actions rot, Kartenbau-Hinweise Port Delacroix/Maple-Falls-Park, Obergrenzen > 0.
+
 Stand: 12.12.2026 abends (Haupt-Chat): **0.3.204** auf beta. Mappe 3 Pixeldichte nach Wahl des
 Autors (Empfehlung übernommen): 40 Gemini-Bilder feiner (30 × fein 2, 10 × fein 2,5) mit
 Farbangleich, 5 bleiben mit Grund (S3); App zeichnet fein 2 und 2,5, Umriss und Sitzplatz feiner

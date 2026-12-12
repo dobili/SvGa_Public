@@ -12,7 +12,10 @@ Ende, ob die Route am Kartenrand (Vorgabe) oder an einer Station (Bahnhof, Depot
 Ein Eckpunkt darf als dritten Wert einen Bogenhalbmesser in Feldern tragen (``[56, 4, 3.5]``): Die
 App fährt dort einen Kreisbogen (oberwelt/verkehrsbogen.ts), damit Züge dem gezeichneten Gleisbogen
 folgen (Wunsch des Autors 11.12.2026).
-``verkehrsbefunde`` prüft: Punkte in der Karte, jeder Abschnitt waagrecht, senkrecht oder schräg
+Punkte jenseits des Kartenrands sind erlaubt: Dort ist das Fahrzeug unsichtbar (Vorschlag des Autors
+12.12.2026, Wüstenzug Desert Springs: rechts aus dem Bild zu einem gedachten Stellwerk und oben von
+rechts gerade wieder herein, statt durch den engen Bogen).
+``verkehrsbefunde`` prüft: jeder Abschnitt waagrecht, senkrecht oder schräg
 (45°), kein Feld in einer Wand, Enden am Rand oder als Station markiert, Namen eindeutig, Dichte
 bekannt.
 """
@@ -47,7 +50,8 @@ def routenfelder(route: list[list[int]]) -> list[tuple[int, int]]:
 
 
 def _am_rand(feld: list[int], breite: int, hoehe: int) -> bool:
-    return feld[0] in (0, breite - 1) or feld[1] in (0, hoehe - 1)
+    """Auf dem Kartenrand oder jenseits davon."""
+    return feld[0] <= 0 or feld[0] >= breite - 1 or feld[1] <= 0 or feld[1] >= hoehe - 1
 
 
 def _routenbefunde(r: dict, zeilen: list[str]) -> list[str]:
@@ -68,8 +72,7 @@ def _routenbefunde(r: dict, zeilen: list[str]) -> list[str]:
             befunde.append(f"{name}: Abschnitt {[x1, y1]}→{[x2, y2]} weder gerade noch 45°")
     for x, y in routenfelder(route):
         if not (0 <= x < breite and 0 <= y < hoehe):
-            befunde.append(f"{name}: Feld {[x, y]} liegt nicht in der Karte")
-            break
+            continue  # jenseits des Rands: unsichtbar (Zug fährt zum „Stellwerk“ hinaus und kommt wieder)
         if zeilen[y][x] == WAND:
             befunde.append(f"{name}: Feld {[x, y]} liegt in einer Wand")
             break

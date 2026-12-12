@@ -113,3 +113,9 @@ def test_fahrbahnen_der_routen_szenen():
     assert {"a": "w", "von": 0, "bis": 149, "oben": 240, "unten": 288, "linie": 264.0} in fahrbahnen(
         diner, diner["raster"]
     )
+
+
+def test_route_jenseits_des_rands():
+    """Route darf aus der Karte hinaus und wieder hinein (Wüstenzug, Vorschlag des Autors 12.12.2026)."""
+    szene = {"verkehr": [{"name": "zug", "route": [[5, 3], [5, 1], [12, 1], [12, 2], [0, 2]]}]}
+    assert verkehrsbefunde(szene, ZEILEN) == []

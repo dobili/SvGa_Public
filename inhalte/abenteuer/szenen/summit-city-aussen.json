@@ -1227,22 +1227,30 @@
     {
       "name": "ferienhuetteBTuer",
       "feld": [8, 45],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "ferienhuetteTuer",
       "feld": [16, 45],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "holzhuetteTuer",
       "feld": [21, 38],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "stadelTuer",
       "feld": [62, 55],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "bergladenTuer",
@@ -1326,7 +1334,10 @@
     }
   ],
   "figuren": [
-    { "name": "botOpaWalter", "feld": [41, 42] },
+    {
+      "name": "botOpaWalter",
+      "feld": [41, 42]
+    },
     {
       "name": "sol",
       "feld": [12, 9]
@@ -1515,7 +1526,7 @@
       "eigenschaften": {
         "von": "8,51",
         "bis": "11,51",
-        "verhalten": "sitzen"
+        "verhalten": "liegen"
       }
     },
     {
@@ -1525,7 +1536,7 @@
       "eigenschaften": {
         "von": "66,37",
         "bis": "66,37",
-        "verhalten": "sitzen"
+        "verhalten": "liegen"
       }
     },
     {

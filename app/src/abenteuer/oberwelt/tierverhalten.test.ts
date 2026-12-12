@@ -3,7 +3,7 @@
  * 12.12.2026: „Viele sitzen, die in der Natur nicht sitzen, Rehe stehen, äsen oder liegen“). Die
  * erlaubten Verhalten je Tiergruppe stehen in tierarten.json unter `natuerlich` (gleiche Namen für
  * App und Bilder, S3). Bekannte Fälle stehen in OFFEN; die Liste darf nur schrumpfen (Ziel leer):
- * Kuh, Reh, Hirsch und Ziege „sitzen“ → „liegen“ (S1 in den Szenen, sobald S3 die Liegebilder liefert).
+ * Kuh, Reh, Hirsch und Ziege liegen seit dem 12.12.2026 (Liegebilder von S3, Szenen von S1).
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,22 +16,9 @@ const SZENEN = join(__dirname, "../../../../inhalte/abenteuer/szenen");
 const VORGABE = "sitzen";
 
 /** Bekannte unnatürliche Fälle „szene:name:verhalten“ (12.12.2026), nur noch zu beheben. */
-const OFFEN: ReadonlySet<string> = new Set([
-  "kuerbishof-hof:kuh1:sitzen",
-  "kuerbishof-hof:kuh3:sitzen",
-  "pinewood-camp-aussen:reh:sitzen",
-  "summit-city-aussen:ziegen:sitzen",
-  "summit-city-aussen:kuh:sitzen",
-  "weg-cedar-riverton-zedernwald:hirsch:sitzen",
-  "weg-desert-summit-bergstrasse:ziegen:sitzen",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer:kuehe:sitzen",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer:kuehe:sitzen",
-  "weg-maple-cedar-landstrasse-gatter-offen:kuehe:sitzen",
-  "weg-maple-cedar-landstrasse:kuehe:sitzen",
-  "weg-maple-cedar-zedernpfad:reh:sitzen",
-]);
-/** Obergrenze der Befunde insgesamt; sinkt nur (12.12.2026: 12 Huftiere sitzen, Ziel „liegen“). */
-const OBERGRENZE = 12;
+const OFFEN: ReadonlySet<string> = new Set([]);
+/** Obergrenze der Befunde insgesamt; sinkt nur (12.12.2026: die 12 sitzenden Huftiere liegen jetzt). */
+const OBERGRENZE = 0;
 
 type Gruppe = { readonly arten: readonly string[]; readonly verhalten: readonly string[] };
 const GRUPPEN: readonly (readonly [string, Gruppe])[] = Object.entries(

@@ -120,6 +120,10 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[Be
         if _wand(zeilen, oben) and not _wand(zeilen, unten):
             unterkante = stueck["y"] + rand[3] * stueck["hoehe"] / angabe["hoehe"]
             auf_wand = ueber_boden(zeilen, oben, unterkante) <= TUER_SPIEL
+        # Seitentür in der linken oder rechten Wand (Diner, 12.12.2026): steht in der Öffnung der
+        # Seitenwand und reicht deshalb bis auf die Bodenreihe der Öffnung.
+        seitenwand = spalten.start == 0 or spalten.stop - 1 == len(zeilen[0]) - 1
+        auf_wand = auf_wand or (tuer and seitenwand and _wand(zeilen, oben))
         if not auf_wand and not ausgenommen(name, stueck["name"]):
             befunde.append(Befund(name, stueck["name"], eintrag.get("feld")))
     return befunde

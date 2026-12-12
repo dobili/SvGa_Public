@@ -1517,8 +1517,14 @@
     }
   ],
   "figuren": [
-    { "name": "botHerrKrause", "feld": [42, 27] },
-    { "name": "botOnkelBernd", "feld": [21, 23] },
+    {
+      "name": "botHerrKrause",
+      "feld": [42, 27]
+    },
+    {
+      "name": "botOnkelBernd",
+      "feld": [21, 23]
+    },
     {
       "name": "walt",
       "feld": [41, 23]
@@ -1607,7 +1613,7 @@
       "eigenschaften": {
         "von": "4,29",
         "bis": "4,29",
-        "verhalten": "sitzen"
+        "verhalten": "liegen"
       }
     },
     {
@@ -1627,7 +1633,7 @@
       "eigenschaften": {
         "von": "10,29",
         "bis": "10,29",
-        "verhalten": "sitzen"
+        "verhalten": "liegen"
       }
     },
     {
@@ -1681,7 +1687,5 @@
       }
     }
   ],
-  "sperren": [
-    [5, 24]
-  ]
+  "sperren": [[5, 24]]
 }

@@ -1400,6 +1400,32 @@
       "hinweis": "Holzwegweiser mit zwei breiten Pfeilbrettern (gemalte Pfeile, ohne Schrift) auf kleinem Steinfuß, deutlich als Wegweiser zu lesen (vorher wie ein Kringel, Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G11, werkzeuge/gemini_gegenstaende_0112.py)",
       "sortierlinie": 24
     },
+    "wds21SeitentuerOst": {
+      "quelle": "spiel/eigene/seitentuer_ost.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt in der Wand",
+      "ebene": "boden",
+      "hinweis": "schmale Holztür in der rechten Wand, fast von der Kante gesehen (Diner: Gastraum und Nebenzimmer nebeneinander, Präzisierung des Autors 12.12.2026; werkzeuge/seitentuer_1212.py)"
+    },
+    "wds21SeitentuerWest": {
+      "quelle": "spiel/eigene/seitentuer_west.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt in der Wand",
+      "ebene": "boden",
+      "hinweis": "schmale Holztür in der linken Wand, fast von der Kante gesehen (Diner: Gastraum und Nebenzimmer nebeneinander, Präzisierung des Autors 12.12.2026; werkzeuge/seitentuer_1212.py)"
+    },
     "wds21Weidezaun": {
       "quelle": "spiel/eigene/weidezaun_seite.png",
       "breite": 16,

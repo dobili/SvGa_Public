@@ -2,35 +2,42 @@
   "karte": "wegDesertSummit.hinterzimmer",
   "datei": "karten/weg-desert-summit-hinterzimmer.json",
   "art": "innen",
-  "beschreibung": "Hinterzimmer des Diners, Treffpunkt der Schachspieler (Variante C): an der Nordwand die Tafel mit einem Kreidespringer und ein Regal, drei Tische mit Brettern und Stühlen, Mags und Ruth Keene stehen je an einem Brett, ihnen gegenüber sitzt je ein Spieler, am dritten Brett sitzen zwei. In der Westecke gestapelte Kisten, Fass und Kiste, eine Pflanze im Südosten. Seit dem Befund des Autors 12.12.2026 ein Nebenzimmer des Gastraums: Man kommt durch die Holztür in der Südwand aus dem Diner herein, nicht mehr von draußen.",
+  "beschreibung": "Nebenzimmer des Diners rechts neben dem Gastraum, Treffpunkt der Schachspieler (Variante C; seitlich statt dahinter nach Präzisierung des Autors 12.12.2026, flach wie der Speisewagen): man kommt durch die schmale Seitentür in der linken Wand. An der Nordwand die Tafel mit einem Kreidespringer und ein Regal, drei Tische mit Brettern in einer Reihe. Mags und Ruth Keene stehen je an einem Brett, ihnen gegenüber sitzt je ein Spieler, am dritten Brett sitzen zwei. Hinten rechts Fass, Kisten und eine Pflanze.",
   "wand": "holz",
   "boden": "dielen",
   "raster": [
-    "##############",
-    "##############",
-    "##############",
-    "#............#",
-    "#............#",
-    "#............#",
-    "#............#",
-    "#............#",
-    "#............#",
-    "#............#",
-    "#######.######",
-    "##############"
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "...........#",
+    "#..........#",
+    "#..........#",
+    "############"
   ],
   "objekte": [
     {
       "moebel": "mf2Tafel",
-      "feld": [5, 1],
+      "feld": [4, 1],
       "an_wand": true,
       "id": "tafel"
     },
     {
+      "moebel": "cr8Kreidespringer",
+      "feld": [0, 0],
+      "auf": "tafel",
+      "versatz": [8, 12]
+    },
+    {
+      "moebel": "cc4RegalA",
+      "feld": [1, 1]
+    },
+    {
       "moebel": "cc5Tisch",
-      "feld": [5, 4],
+      "feld": [3, 4],
       "id": "brett0",
-      "versatz": [8, 0]
+      "versatz": [-8, 0]
     },
     {
       "moebel": "cc4Brett",
@@ -40,7 +47,7 @@
     },
     {
       "moebel": "cc5Tisch",
-      "feld": [3, 6],
+      "feld": [6, 4],
       "id": "brett1",
       "versatz": [-8, 0]
     },
@@ -52,7 +59,7 @@
     },
     {
       "moebel": "cc5Tisch",
-      "feld": [10, 5],
+      "feld": [9, 4],
       "id": "brett2",
       "versatz": [-8, 0]
     },
@@ -63,82 +70,64 @@
       "versatz": [0, 2]
     },
     {
-      "moebel": "cc4RegalA",
-      "feld": [11, 1]
-    },
-    {
-      "moebel": "pd6Kistenstapel",
-      "feld": [1, 3]
-    },
-    {
-      "moebel": "iwFass",
-      "feld": [1, 8]
-    },
-    {
-      "moebel": "cc4PflanzeK",
-      "feld": [12, 8]
-    },
-    {
-      "moebel": "pd6Fass",
-      "feld": [2, 8]
-    },
-    {
-      "moebel": "pd6Kiste",
-      "feld": [1, 7]
-    },
-    {
-      "moebel": "cr8Kreidespringer",
-      "feld": [0, 0],
-      "auf": "tafel",
-      "versatz": [8, 12]
-    },
-    {
       "moebel": "cc4StuhlVorn",
-      "feld": [6, 3],
+      "feld": [3, 3],
       "zu": "brett0"
     },
     {
       "moebel": "cc4StuhlVorn",
-      "feld": [10, 4],
-      "zu": "brett2"
-    },
-    {
-      "moebel": "cc4StuhlVorn",
-      "feld": [3, 5],
+      "feld": [6, 3],
       "zu": "brett1"
     },
     {
+      "moebel": "cc4StuhlVorn",
+      "feld": [9, 3],
+      "zu": "brett2"
+    },
+    {
       "moebel": "cc4StuhlRuecken",
-      "feld": [3, 8],
+      "feld": [9, 6],
       "vorn": true
     },
     {
-      "moebel": "cc6TuerSued",
-      "feld": [7, 11]
+      "moebel": "iwFass",
+      "feld": [10, 7]
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [10, 3]
+    },
+    {
+      "moebel": "wds21SeitentuerWest",
+      "feld": [0, 3],
+      "an_wand": true
     }
   ],
   "ausloeser": [
     {
       "name": "start",
-      "feld": [7, 9],
+      "feld": [1, 5],
       "eigenschaften": {
-        "richtung": "oben"
+        "richtung": "rechts"
       }
     },
     {
       "name": "hinterzimmerAusgang",
-      "feld": [7, 10]
+      "feld": [0, 5],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
     }
   ],
   "figuren": [
     {
       "name": "mags",
-      "feld": [6, 6],
+      "feld": [3, 6],
       "blick": "oben"
     },
     {
       "name": "ruthKeene",
-      "feld": [10, 7],
+      "feld": [6, 6],
       "blick": "oben"
     }
   ],
@@ -146,7 +135,7 @@
     {
       "name": "gegnerMags",
       "typ": "statist",
-      "feld": [6, 3],
+      "feld": [3, 3],
       "eigenschaften": {
         "rolle": "fahrer",
         "tun": "sitzt am Brett gegenüber von Mags",
@@ -156,7 +145,7 @@
     {
       "name": "gegnerRuth",
       "typ": "statist",
-      "feld": [10, 4],
+      "feld": [6, 3],
       "eigenschaften": {
         "tun": "sitzt am Brett gegenüber von Ruth Keene",
         "sitzt": "unten"
@@ -165,7 +154,7 @@
     {
       "name": "spielerA",
       "typ": "statist",
-      "feld": [3, 5],
+      "feld": [9, 3],
       "eigenschaften": {
         "rolle": "fahrer",
         "tun": "sitzt am mittleren Brett und spielt",
@@ -175,7 +164,7 @@
     {
       "name": "spielerB",
       "typ": "statist",
-      "feld": [3, 8],
+      "feld": [9, 6],
       "eigenschaften": {
         "rolle": "jugend",
         "tun": "sitzt am mittleren Brett und spielt",

@@ -3063,7 +3063,7 @@
           "von": 0,
           "bis": 0,
           "karte": "wegDesertSummit.hinterzimmer",
-          "feld": [6, 6],
+          "feld": [3, 6],
           "tut": "steht",
           "blick": "oben"
         }
@@ -4002,7 +4002,7 @@
           "von": 6,
           "bis": 9,
           "karte": "wegDesertSummit.hinterzimmer",
-          "feld": [10, 7],
+          "feld": [6, 6],
           "tut": "steht",
           "blick": "oben"
         },
@@ -4011,7 +4011,7 @@
           "von": 9,
           "bis": 17,
           "karte": "wegDesertSummit.hinterzimmer",
-          "feld": [10, 7],
+          "feld": [6, 6],
           "tut": "steht",
           "blick": "oben"
         },

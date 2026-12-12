@@ -28,7 +28,16 @@ export interface Fahrzeugangabe {
   readonly gleismitte?: Readonly<Partial<Record<Himmel, readonly [number, number]>>>;
   /** Züge: Zeile der sichtbaren Radunterkante je Richtung (steht auf der vorderen Schiene). */
   readonly rad_unten?: Readonly<Partial<Record<Himmel, number>>>;
+  /**
+   * Bildpunkte je Spielpixel (Entscheidung des Autors 12.12.2026: Züge mit doppelter Dichte, Zelle
+   * 320); alle Maße der Angabe sind in Bildpunkten des Bogens. Fehlt: 1 (Pkw, Busse).
+   */
+  readonly dichte?: number;
 }
+
+/** Bildpunkte je Spielpixel eines Bogens (1, wenn die Angabe nichts sagt). */
+export const dichteVon = (a: Pick<Fahrzeugangabe, "dichte">): number =>
+  a.dichte && a.dichte > 0 ? a.dichte : 1;
 
 /** Ein geladener Bogen: Adresse des Bildes und Angabe. */
 export interface Fahrzeugbild {
@@ -88,9 +97,9 @@ export function bildnummer(a: Fahrzeugangabe, r: Achtrichtung, sekunden: number)
   return zeile * SPALTEN.length + SPALTEN.indexOf(himmelVon(r));
 }
 
-/** Länge eines Wagens in Pixeln, in Fahrtrichtung waagrecht gemessen (O, sonst N, sonst Zelle). */
+/** Länge eines Wagens in Spielpixeln, waagrecht gemessen (O, sonst N, sonst Zelle; durch die Dichte). */
 export function wagenlaenge(a: Fahrzeugangabe): number {
-  return a.laenge.O ?? a.laenge.N ?? a.zelle;
+  return (a.laenge.O ?? a.laenge.N ?? a.zelle) / dichteVon(a);
 }
 
 /**
@@ -176,5 +185,6 @@ export function gleislage(
   if (!punkt) return null;
   const g = gleismitte(feld, kachel);
   const tiefe = g.y + GLEIS.vorn - GLEIS.mitte;
-  return { x: g.x - (punkt[0] - a.mitte[0]), y: g.y - (punkt[1] - a.mitte[1]), tiefe };
+  const d = dichteVon(a);
+  return { x: g.x - (punkt[0] - a.mitte[0]) / d, y: g.y - (punkt[1] - a.mitte[1]) / d, tiefe };
 }

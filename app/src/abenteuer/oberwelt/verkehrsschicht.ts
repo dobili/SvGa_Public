@@ -20,6 +20,7 @@ import { geglaettet } from "./verkehrsbogen";
 import type { Moebel } from "./moebel";
 import {
   bildnummer,
+  dichteVon,
   fahrzeuglaenge,
   gleislage,
   KUPPLUNG_PX,
@@ -57,12 +58,6 @@ const PLATZHALTER_FARBE = 0x8a3b2e;
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
 const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
-
-/** Die nächste der vier Hauptrichtungen zu einem Winkel (Züge, Gleisstücke nur waagrecht/senkrecht). */
-function gleisrichtung(winkel: number): Lage["richtung"] {
-  const viertel = ((Math.round(winkel / (Math.PI / 2)) % 4) + 4) % 4;
-  return (["rechts", "unten", "links", "oben"] as const)[viertel] ?? "rechts";
-}
 
 /** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
 const randblende = (r: Route, strecke: number): number =>
@@ -275,10 +270,9 @@ export class Verkehrsschicht {
       if (!b || !bild) return;
       const lang = wagenlaenge(b.angabe) / k;
       const strecke = vorn - lang / 2;
-      const echt = lageBei(f.route, strecke);
-      // Züge zeigen nur die vier Gleisrichtungen: Schräge Gleisstücke gibt es nicht, im Bogen
-      // wechselt der Wagen einmal von O auf N statt schräg über dem Sand zu schweben.
-      const l = zug ? { ...echt, richtung: gleisrichtung(echt.winkel) } : echt;
+      // Im Bogen zeigt jeder Wagen das Bild nach der Tangente an seiner Mitte (N → NW → W), die
+      // Mitte liegt genau auf dem Kreisbogen (Hauptchat 12.12.2026, S3: 8 Richtungen je Wagen).
+      const l = lageBei(f.route, strecke);
       vorn -= lang + KUPPLUNG_PX / k;
       const lage = (zug && gleislage(b.angabe, l, k)) || spurlage(b, l, k, this.fahrbahnen);
       bild.setFrame(bildnummer(b.angabe, l.richtung, this.uhr));
@@ -321,11 +315,18 @@ export class Verkehrsschicht {
     const sperre = this.szene.add.rectangle(0, 0, this.kachel, this.kachel).setVisible(false);
     this.gruppe.add(sperre);
     const bilder = this.mitBoegen(f.bild)
-      ? teileVon(f.bild).map((t) => this.szene.add.image(0, 0, bogenschluessel(t), 0))
+      ? teileVon(f.bild).map((t) => this.bogenbild(t))
       : [this.katalogbild(f)];
     const d = { bilder, sperre };
     this.darstellungen.set(f.id, d);
     return d;
+  }
+
+  /** Bild eines Wagens aus seinem Bogen, bei doppelter Dichte halb so groß gezeichnet. */
+  private bogenbild(teil: string): Phaser.GameObjects.Image {
+    const b = this.boegen[teil];
+    const bild = this.szene.add.image(0, 0, bogenschluessel(teil), 0);
+    return b ? bild.setScale(1 / dichteVon(b.angabe)) : bild;
   }
 
   private katalogbild(f: Fahrzeug): Phaser.GameObjects.Image {

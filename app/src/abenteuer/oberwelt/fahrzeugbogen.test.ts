@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   bildnummer,
+  dichteVon,
   fahrzeuglaenge,
   GLEIS,
   gleislage,
@@ -82,25 +83,56 @@ describe("Zugräder auf der Schiene", () => {
     const mitte = 56 * KACHEL + GLEIS.versatzSenkrecht + GLEIS.mitte;
     expect(Math.abs((lage?.x ?? 0) + 79.5 - LOK_GLEIS.mitte[0] - mitte)).toBeLessThan(0.01);
   });
+  it("doppelte Dichte: Zug liegt genau dort wie bei einfacher, Länge gleich", () => {
+    const doppelt = (p?: readonly [number, number]) =>
+      p ? ([p[0] * 2, p[1] * 2] as const) : undefined;
+    const LOK2: Fahrzeugangabe = {
+      ...LOK_GLEIS,
+      zelle: 320,
+      dichte: 2,
+      mitte: [LOK_GLEIS.mitte[0] * 2, LOK_GLEIS.mitte[1] * 2],
+      laenge: { O: 304 },
+      gleismitte: { O: doppelt(LOK_GLEIS.gleismitte?.O), N: doppelt(LOK_GLEIS.gleismitte?.N) },
+      rad_unten: { O: 220 },
+    };
+    for (const feld of [
+      { x: 40, y: 4, richtung: "rechts" as const, winkel: 0 },
+      { x: 56, y: 16, richtung: "oben" as const, winkel: -Math.PI / 2 },
+    ]) {
+      expect(gleislage(LOK2, feld, KACHEL)).toEqual(gleislage(LOK_GLEIS, feld, KACHEL));
+    }
+    const bilder = { lok: bild(LOK2), lok1: bild(LOK) };
+    expect(fahrzeuglaenge("lok", bilder, KACHEL)).toBeCloseTo(
+      fahrzeuglaenge("lok1", bilder, KACHEL) ?? 0,
+    );
+  });
   it("ohne gleismitte keine Gleislage (Autos)", () => {
     expect(gleislage(PKW, { x: 1, y: 1, richtung: "rechts", winkel: 0 }, KACHEL)).toBeNull();
   });
 
   const privat = process.env.ABENTEUER_PRIVAT ?? "";
   const ordner = join(privat, "fahrzeuge", "zug");
-  it.skipIf(!privat || !existsSync(ordner))("alle Zugbögen im Paket: Räder auf der Schiene", () => {
-    const abstand = GLEIS.vorn - GLEIS.mitte;
-    for (const datei of readdirSync(ordner).filter((d) => d.endsWith(".json"))) {
-      const a = JSON.parse(readFileSync(join(ordner, datei), "utf8")) as Fahrzeugangabe;
-      for (const h of ["O", "W"] as const) {
-        const punkt = a.gleismitte?.[h];
-        const rad = a.rad_unten?.[h];
-        expect(punkt && rad !== undefined, `${datei} ${h}`).toBeTruthy();
-        expect(
-          Math.abs((rad ?? 0) - (punkt?.[1] ?? 0) - abstand),
-          `${datei} ${h}`,
-        ).toBeLessThanOrEqual(1);
+  it.skipIf(!privat || !existsSync(ordner))(
+    "alle Zugbögen im Paket: Räder auf der Schiene, längs gleisbreit",
+    () => {
+      for (const datei of readdirSync(ordner).filter((d) => d.endsWith(".json"))) {
+        const a = JSON.parse(readFileSync(join(ordner, datei), "utf8")) as Fahrzeugangabe;
+        const d = dichteVon(a);
+        const abstand = (GLEIS.vorn - GLEIS.mitte) * d;
+        // Längs (N/S) deckt der Wagen das 32 px breite Gleis ab (Nachtrag Hauptchat 12.12.2026).
+        const breite = (a as { breite?: Partial<Record<string, number>> }).breite;
+        for (const h of ["N", "S"])
+          expect((breite?.[h] ?? 0) / d, `${datei} ${h} Breite`).toBeGreaterThanOrEqual(32);
+        for (const h of ["O", "W"] as const) {
+          const punkt = a.gleismitte?.[h];
+          const rad = a.rad_unten?.[h];
+          expect(punkt && rad !== undefined, `${datei} ${h}`).toBeTruthy();
+          expect(
+            Math.abs((rad ?? 0) - (punkt?.[1] ?? 0) - abstand),
+            `${datei} ${h}`,
+          ).toBeLessThanOrEqual(1);
+        }
       }
-    }
-  });
+    },
+  );
 });

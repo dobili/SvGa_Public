@@ -11,7 +11,7 @@
  * Beispiel: Maple Falls, Straße 400 bis 448 px, Mittelstrich 424: Westwärts (Reihe 25) Räder auf
  * 422, ostwärts (Reihe 27) auf 445.
  */
-import { himmelVon, type Fahrzeugbild, type Gleislage } from "./fahrzeugbogen";
+import { dichteVon, himmelVon, type Fahrzeugbild, type Gleislage } from "./fahrzeugbogen";
 import type { Lage } from "./verkehrsroute";
 
 /** Ein gemessener Straßenquerschnitt (Pixel; von/bis in Feldern entlang der Straße). */
@@ -86,5 +86,6 @@ export function spurlage(
     const links = x < f.linie;
     x = links ? ((f.links ?? x) + f.linie) / 2 : (f.linie + (f.rechts ?? x)) / 2;
   }
-  return { x, y: fuss - (unten - b.angabe.mitte[1]), tiefe: fuss };
+  const versatz = (unten - b.angabe.mitte[1]) / dichteVon(b.angabe);
+  return { x, y: fuss - versatz, tiefe: fuss };
 }

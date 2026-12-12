@@ -31,6 +31,8 @@ export interface Tierbild {
   readonly schwimmMitte: number | null;
   /** Weg der Füße in einem Gehzyklus in Spielpixeln (pixellab_messung.py, fussweg); sonst null. */
   readonly schritt: number | null;
+  /** Reihe der Flugbilder, wenn Reihe 1 Gehen ist (S3, Gans: 3); sonst null (Flug in Reihe 1). */
+  readonly flugreihe: number | null;
 }
 
 /** Die Bögen, die belebungsbilder.py baut: Art → Rahmengröße (aus tierarten.json, wie dort). */
@@ -45,6 +47,7 @@ export const TIERBILDER: Readonly<Record<string, Tierbild>> = Object.fromEntries
       zustaende: "zustaende" in a ? a.zustaende : [],
       schwimmMitte: "schwimmen" in a ? a.schwimmen.mitte : null,
       schritt: "schritt" in a ? a.schritt : null,
+      flugreihe: "flugreihe" in a && typeof a.flugreihe === "number" ? a.flugreihe : null,
     },
   ]),
 );

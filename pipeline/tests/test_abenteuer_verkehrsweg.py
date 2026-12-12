@@ -90,3 +90,12 @@ def test_zug_blendet_vor_einem_bogen_aus():
     assert bogenenden(felder, {(56, 26), (56, 8)}) == {(56, 25)}
     assert bogenenden(felder, {(56, 26), (56, 10)}) == {(56, 25), (56, 12)}
     assert bogenenden(felder, set()) == set()
+
+
+def test_route_darf_nicht_wie_ein_ausloeser_heissen():
+    """Port Delacroix, 12.12.2026: Route „wuestenzug“ neben dem Auslöser „wuestenzug“."""
+    from pipeline.abenteuer.verkehrsweg import namensgleiche
+
+    szene = {"ausloeser": [{"name": "wuestenzug", "feld": [3, 19]}], "verkehr": [{"name": "wuestenzug"}]}
+    assert namensgleiche(szene) == ["Route wuestenzug heißt wie ein Objekt der Szene"]
+    assert namensgleiche({"ausloeser": [], "verkehr": [{"name": "wuestenzugFahrt"}]}) == []

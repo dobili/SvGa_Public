@@ -1276,7 +1276,7 @@
       "bilder": ["lok+personenwagen+personenwagen"]
     },
     {
-      "name": "highway",
+      "name": "highwayFahrt",
       "art": "auto",
       "route": [
         [-4, 20],

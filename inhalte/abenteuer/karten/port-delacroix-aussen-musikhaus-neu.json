@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 249,
+ "nextobjectid": 250,
  "layers": [
   {
    "id": 1,
@@ -19658,7 +19658,7 @@
      "id": 248,
      "name": "zumHafen",
      "type": "verkehr",
-     "x": 0,
+     "x": -64,
      "y": 448,
      "width": 16,
      "height": 16,
@@ -19668,7 +19668,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "0,28;52,28"
+       "value": "-4,28;52,28"
       },
       {
        "name": "art",
@@ -19689,6 +19689,44 @@
        "name": "gegen",
        "type": "string",
        "value": "2"
+      }
+     ]
+    },
+    {
+     "id": 249,
+     "name": "wuestenzugFahrt",
+     "type": "verkehr",
+     "x": 16,
+     "y": 208,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "1,13;1,62"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "zug"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "lok+personenwagen+personenwagen"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "1,14"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
       }
      ]
     }
@@ -19791,7 +19829,7 @@
   {
    "name": "fahrbahnen",
    "type": "string",
-   "value": "[{\"a\":\"w\",\"von\":0,\"bis\":52,\"oben\":416,\"unten\":464,\"linie\":440.0}]"
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":52,\"oben\":416,\"unten\":464,\"linie\":440.0}]"
   }
  ]
 }

@@ -30,6 +30,8 @@ def _zeichen(zeilen: list[str], x: int, y: int) -> str:
 def _querschnitt(zeilen: list[str], boeden: dict, x: int, y: int, quer: tuple[int, int]) -> dict | None:
     """Rand und Mittelstrich quer zur Fahrtrichtung ab Feld (x, y); quer = (0, 1) waagrecht."""
     eigen = _zeichen(zeilen, x, y)
+    if eigen in ("", "#"):
+        return None  # Mitte jenseits des Rands oder in der Wand: sonst liefe die Suche endlos ins Leere
     mitte = {z for z, b in boeden.items() if MITTE in str(b)}
     passt = {eigen} | mitte
     dx, dy = quer
@@ -38,7 +40,7 @@ def _querschnitt(zeilen: list[str], boeden: dict, x: int, y: int, quer: tuple[in
         vor += 1
     while _zeichen(zeilen, x + dx * (nach + 1), y + dy * (nach + 1)) in passt:
         nach += 1
-    if vor + nach + 1 > BREITESTE or eigen in ("", "#"):
+    if vor + nach + 1 > BREITESTE:
         return None
     for i in range(-vor, nach + 1):
         if _zeichen(zeilen, x + dx * i, y + dy * i) in mitte:

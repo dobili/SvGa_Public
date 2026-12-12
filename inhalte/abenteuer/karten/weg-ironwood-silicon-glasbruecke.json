@@ -10,8 +10,8 @@
  "height": 26,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 220,
+ "nextlayerid": 6,
+ "nextobjectid": 229,
  "layers": [
   {
    "id": 1,
@@ -78,34 +78,34 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     0,
     0,
@@ -303,7 +303,7 @@
     4,
     4,
     4,
-    0,
+    4,
     0,
     1,
     1,
@@ -443,7 +443,7 @@
     4,
     4,
     4,
-    0,
+    4,
     0,
     1,
     1,
@@ -583,7 +583,7 @@
     4,
     4,
     4,
-    0,
+    4,
     0,
     1,
     1,
@@ -723,7 +723,7 @@
     4,
     4,
     4,
-    0,
+    4,
     0,
     1,
     1,
@@ -3523,32 +3523,6 @@
     1,
     1,
     1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -3604,8 +3578,34 @@
     0,
     0,
     0,
-    0,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     0,
     0,
@@ -16009,6 +16009,320 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 220,
+     "name": "autobahnSued1",
+     "type": "verkehr",
+     "x": 896,
+     "y": -64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "56,-4;56,29"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 221,
+     "name": "autobahnSued2",
+     "type": "verkehr",
+     "x": 944,
+     "y": -64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "59,-4;59,29"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 222,
+     "name": "autobahnSued3",
+     "type": "verkehr",
+     "x": 992,
+     "y": -64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "62,-4;62,29"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 223,
+     "name": "autobahnSuedBusse",
+     "type": "verkehr",
+     "x": 1040,
+     "y": -64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "65,-4;65,29"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "fernbus,bus_1,bus_3"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "40,90"
+      }
+     ]
+    },
+    {
+     "id": 224,
+     "name": "autobahnNord1",
+     "type": "verkehr",
+     "x": 1120,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "70,29;70,-4"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 225,
+     "name": "autobahnNord2",
+     "type": "verkehr",
+     "x": 1168,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "73,29;73,-4"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 226,
+     "name": "autobahnNord3",
+     "type": "verkehr",
+     "x": 1216,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "76,29;76,-4"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 227,
+     "name": "ausfahrtOst",
+     "type": "verkehr",
+     "x": 1264,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "79,29;79,5;80,4;144,4"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 228,
+     "name": "auffahrtNord",
+     "type": "verkehr",
+     "x": 2304,
+     "y": 32,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "144,2;81,2;79,0;79,-4"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -16092,7 +16406,12 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "54,1;66,1;69,1;54,2;66,2;69,2;54,3;66,3;69,3;54,4;63,4;64,4;65,4;66,4;69,4;70,4;71,4;82,4;83,4;84,4;85,4;86,4;87,4;88,4;89,4;90,4;91,4;92,4;93,4;94,4;95,4;96,4;97,4;103,4;104,4;105,4;106,4;107,4;108,4;109,4;110,4;111,4;112,4;113,4;114,4;115,4;116,4;117,4;118,4;119,4;120,4;121,4;122,4;123,4;124,4;125,4;126,4;127,4;128,4;129,4;130,4;131,4;132,4;133,4;134,4;135,4;136,4;137,4;138,4;54,5;62,5;63,5;72,5;81,5;54,6;62,6;63,6;72,6;81,6;54,7;62,7;72,7;81,7;54,8;61,8;62,8;72,8;81,8;54,9;55,9;56,9;57,9;58,9;59,9;60,9;62,9;72,9;73,9;74,9;75,9;76,9;77,9;78,9;79,9;80,9;81,9;54,16;55,16;56,16;57,16;58,16;59,16;60,16;61,16;62,16;63,16;64,16;65,16;66,16;69,16;70,16;71,16;72,16;73,16;74,16;75,16;76,16;77,16;78,16;79,16;80,16;81,16;54,17;66,17;69,17;81,17;54,18;66,18;69,18;81,18;54,19;66,19;69,19;81,19;54,20;66,20;69,20;81,20;54,21;66,21;69,21;81,21;54,22;66,22;69,22;81,22;54,23;66,23;69,23;81,23;54,24;66,24;69,24;81,24"
+   "value": "54,0;55,0;56,0;57,0;58,0;59,0;60,0;61,0;62,0;63,0;64,0;65,0;66,0;67,0;68,0;69,0;70,0;71,0;72,0;73,0;74,0;75,0;76,0;77,0;78,0;79,0;80,0;81,0;54,1;66,1;69,1;139,1;54,2;66,2;69,2;139,2;54,3;66,3;69,3;139,3;54,4;63,4;64,4;65,4;66,4;69,4;70,4;71,4;82,4;83,4;84,4;85,4;86,4;87,4;88,4;89,4;90,4;91,4;92,4;93,4;94,4;95,4;96,4;97,4;103,4;104,4;105,4;106,4;107,4;108,4;109,4;110,4;111,4;112,4;113,4;114,4;115,4;116,4;117,4;118,4;119,4;120,4;121,4;122,4;123,4;124,4;125,4;126,4;127,4;128,4;129,4;130,4;131,4;132,4;133,4;134,4;135,4;136,4;137,4;138,4;139,4;54,5;62,5;63,5;72,5;81,5;54,6;62,6;63,6;72,6;81,6;54,7;62,7;72,7;81,7;54,8;61,8;62,8;72,8;81,8;54,9;55,9;56,9;57,9;58,9;59,9;60,9;62,9;72,9;73,9;74,9;75,9;76,9;77,9;78,9;79,9;80,9;81,9;54,16;55,16;56,16;57,16;58,16;59,16;60,16;61,16;62,16;63,16;64,16;65,16;66,16;69,16;70,16;71,16;72,16;73,16;74,16;75,16;76,16;77,16;78,16;79,16;80,16;81,16;54,17;66,17;69,17;81,17;54,18;66,18;69,18;81,18;54,19;66,19;69,19;81,19;54,20;66,20;69,20;81,20;54,21;66,21;69,21;81,21;54,22;66,22;69,22;81,22;54,23;66,23;69,23;81,23;54,24;66,24;69,24;81,24;54,25;55,25;56,25;57,25;58,25;59,25;60,25;61,25;62,25;63,25;64,25;65,25;66,25;67,25;68,25;69,25;70,25;71,25;72,25;73,25;74,25;75,25;76,25;77,25;78,25;79,25;80,25;81,25"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":80,\"bis\":144,\"oben\":16,\"unten\":80,\"linie\":48.0},{\"a\":\"w\",\"von\":81,\"bis\":144,\"oben\":16,\"unten\":80,\"linie\":48.0}]"
   }
  ]
 }

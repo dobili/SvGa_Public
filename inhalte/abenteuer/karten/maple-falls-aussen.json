@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 304,
+ "nextobjectid": 302,
  "layers": [
   {
    "id": 1,
@@ -15440,9 +15440,9 @@
    "objects": [
     {
      "id": 300,
-     "name": "hauptstrasseRein",
+     "name": "wendeschleife",
      "type": "verkehr",
-     "x": 1008,
+     "x": 1056,
      "y": 400,
      "width": 16,
      "height": 16,
@@ -15452,7 +15452,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "63,25;6,25;3,28"
+       "value": "66,25;5,25,1;5,27,1;66,27"
       },
       {
        "name": "art",
@@ -15478,47 +15478,9 @@
     },
     {
      "id": 301,
-     "name": "hauptstrasseRaus",
+     "name": "schwarzerWagen",
      "type": "verkehr",
-     "x": 64,
-     "y": 448,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "route",
-       "type": "string",
-       "value": "4,28;5,27;63,27"
-      },
-      {
-       "name": "art",
-       "type": "string",
-       "value": "auto"
-      },
-      {
-       "name": "dichte",
-       "type": "string",
-       "value": "stadt"
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "ankunftGesehen"
-      },
-      {
-       "name": "bilder",
-       "type": "string",
-       "value": "pkw_blue,pkw_red,pkw_green"
-      }
-     ]
-    },
-    {
-     "id": 302,
-     "name": "schulbusRein",
-     "type": "verkehr",
-     "x": 1008,
+     "x": 1088,
      "y": 400,
      "width": 16,
      "height": 16,
@@ -15528,75 +15490,27 @@
       {
        "name": "route",
        "type": "string",
-       "value": "63,25;6,25;3,28"
+       "value": "68,25;5,25,1;5,27,1;68,27"
       },
       {
        "name": "art",
        "type": "string",
-       "value": "bus"
-      },
-      {
-       "name": "dichte",
-       "type": "string",
-       "value": "stadt"
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "ankunftGesehen"
+       "value": "auto"
       },
       {
        "name": "bilder",
        "type": "string",
-       "value": "bus_2"
+       "value": "pkw_grey"
       },
       {
-       "name": "takt",
+       "name": "halt",
        "type": "string",
-       "value": "240,480"
-      }
-     ]
-    },
-    {
-     "id": 303,
-     "name": "schulbusRaus",
-     "type": "verkehr",
-     "x": 64,
-     "y": 448,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "route",
-       "type": "string",
-       "value": "4,28;5,27;63,27"
+       "value": "38,25"
       },
       {
-       "name": "art",
+       "name": "story",
        "type": "string",
-       "value": "bus"
-      },
-      {
-       "name": "dichte",
-       "type": "string",
-       "value": "stadt"
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "ankunftGesehen"
-      },
-      {
-       "name": "bilder",
-       "type": "string",
-       "value": "bus_2"
-      },
-      {
-       "name": "takt",
-       "type": "string",
-       "value": "240,480"
+       "value": "true"
       }
      ]
     }
@@ -15689,7 +15603,7 @@
   {
    "name": "fahrbahnen",
    "type": "string",
-   "value": "[{\"a\":\"w\",\"von\":6,\"bis\":63,\"oben\":400,\"unten\":448,\"linie\":424.0},{\"a\":\"w\",\"von\":5,\"bis\":63,\"oben\":400,\"unten\":448,\"linie\":424.0}]"
+   "value": "[{\"a\":\"w\",\"von\":5,\"bis\":66,\"oben\":400,\"unten\":448,\"linie\":424.0},{\"a\":\"w\",\"von\":5,\"bis\":68,\"oben\":400,\"unten\":448,\"linie\":424.0}]"
   }
  ]
 }

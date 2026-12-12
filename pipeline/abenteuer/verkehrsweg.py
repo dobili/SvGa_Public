@@ -226,6 +226,19 @@ def _bogenfelder(szene: dict, katalog: dict) -> set[Feld]:
     return alle - waagrecht - senkrecht
 
 
+def namensgleiche(szene: dict) -> list[str]:
+    """Routen, die wie ein Auslöser, eine Figur oder ein Möbel (``id``) der Szene heißen.
+
+    Warum: Viele Werkzeuge lesen die Objekte aller Kartenebenen nach Namen; eine Route „wuestenzug“
+    neben dem Auslöser „wuestenzug“ machte ihren Startpunkt zur Ankunft (Port Delacroix, 12.12.2026).
+    """
+    andere = {a["name"] for a in szene.get("ausloeser", [])}
+    andere |= {f.get("name") for f in szene.get("figuren", [])}
+    andere |= {o.get("id") for o in szene.get("objekte", [])}
+    routen = [r["name"] for r in szene.get("verkehr", [])]
+    return [f"Route {name} heißt wie ein Objekt der Szene" for name in routen if name in andere]
+
+
 def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
     """Alle Befunde der Routen einer Szene, je Zeile „szene route: Befund“."""
     szene = json.loads(datei.read_text(encoding="utf-8"))
@@ -241,7 +254,7 @@ def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
         "katalog": katalog,
         "fahrzeuge": fahrzeugbilder(),
     }
-    return [
+    return [f"{datei.stem}: {b}" for b in namensgleiche(szene)] + [
         f"{datei.stem} {e.get('name', '?')}: {b}" for e in szene["verkehr"] for b in pruefe_eintrag(e, netz)
     ]
 

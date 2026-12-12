@@ -47,9 +47,9 @@
     "##~~~~~~~~ppppp...........pp..............psssp.qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq#",
     "##~~~~~~~~pp..............pp..............psssp.........qqqqq..................#",
     "##hhhhhhhhpppppppppppppppppppppppppppppppppsssppppppppppppppppppppppppppppppppp#",
-    "#hhhhhhhhhsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#hhhhhhhhhsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#hhhhhhhhhsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "hhhhhhhhhhssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "hhhhhhhhhhssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "hhhhhhhhhhssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "##hhhhhhhhppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "##~~~~~~~~pp................pp........ppppppppppppppppppppppp..................#",
     "##~~~~~~~~pp................pp........ppppppppppppppppppppppp..................#",
@@ -2269,7 +2269,13 @@
     [46, 38],
     [46, 43],
     [52, 38],
-    [52, 43]
+    [52, 43],
+    [79, 29],
+    [79, 30],
+    [79, 31],
+    [0, 29],
+    [0, 30],
+    [0, 31]
   ],
   "verkehr": [
     {

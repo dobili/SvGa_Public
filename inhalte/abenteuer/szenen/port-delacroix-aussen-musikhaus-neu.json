@@ -1403,7 +1403,7 @@
       "bilder": ["pkw_grey", "pkw_blue", "pkw_green_2"]
     },
     {
-      "name": "wuestenzug",
+      "name": "wuestenzugFahrt",
       "art": "zug",
       "route": [
         [1, 13],

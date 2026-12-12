@@ -10,8 +10,8 @@
  "height": 60,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 402,
+ "nextlayerid": 6,
+ "nextobjectid": 405,
  "layers": [
   {
    "id": 1,
@@ -2344,7 +2344,6 @@
     4,
     4,
     0,
-    0,
     4,
     4,
     4,
@@ -2423,8 +2422,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -2503,8 +2500,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -2583,7 +2578,12 @@
     4,
     4,
     4,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     0,
     4,
@@ -24070,6 +24070,132 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 402,
+     "name": "fernbus",
+     "type": "verkehr",
+     "x": 1344,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "84,29;-4,29"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "fernbus"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "fernbus"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "13,29"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
+    },
+    {
+     "id": 403,
+     "name": "riverton",
+     "type": "verkehr",
+     "x": 1344,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "84,29;-4,29"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "bus_5"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "12,29"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
+    },
+    {
+     "id": 404,
+     "name": "werkstor",
+     "type": "verkehr",
+     "x": 1344,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "84,29;-4,29"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "58,29"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -24158,7 +24284,12 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "28,27;41,38;46,38;52,38;41,43;46,43;52,43"
+   "value": "28,27;0,29;79,29;0,30;79,30;0,31;79,31;41,38;46,38;52,38;41,43;46,43;52,43"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":84,\"oben\":464,\"unten\":512,\"linie\":488.0}]"
   }
  ]
 }

@@ -14,6 +14,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
+import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, spurlage, type Fahrbahn } from "./fahrbahn";
 import { fusskachel } from "./heldkoerper";
 import { geglaettet } from "./verkehrsbogen";
@@ -108,6 +109,7 @@ export class Verkehrsschicht {
   private geladen = false;
   /** Gemessene Straßenquerschnitte der Karte (fahrbahn.ts): Autos liegen in ihrer Spur. */
   private readonly fahrbahnen: readonly Fahrbahn[];
+  private readonly bruecken: readonly Brueckenflaeche[];
   private uhr = 0;
 
   constructor(
@@ -119,6 +121,7 @@ export class Verkehrsschicht {
   ) {
     this.verkehr = neuerVerkehr(routenMitGegenverkehr(karte), Math.random, (b) => this.laenge(b));
     this.fahrbahnen = liesFahrbahnen(karte);
+    this.bruecken = brueckenflaechen(moebel, kachel);
     this.gruppe = szene.physics.add.staticGroup();
     szene.physics.add.collider(held, this.gruppe);
     if (!szene.textures.exists(PLATZHALTER)) this.erzeugePlatzhalter();
@@ -147,6 +150,7 @@ export class Verkehrsschicht {
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     for (const f of schrittVerkehr(this.verkehr, dt, this.sicht(), belegt)) this.entferne(f);
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
+    for (const d of this.darstellungen.values()) this.unterBruecken(d);
   }
 
   /** Proben (verkehrsfoto.spec.ts): Auf jeder Route kommt das nächste Fahrzeug sofort. */
@@ -255,6 +259,15 @@ export class Verkehrsschicht {
     const koerper = d.sperre.body as Phaser.Physics.Arcade.StaticBody;
     koerper.setSize(breite, hoehe).position.set(mitte.x - breite / 2, mitte.y - hoehe / 2);
     koerper.enable = !this.ueberlapptHeld(koerper);
+  }
+
+  /** Unter einer Brücke liegt jeder Wagen unter Deck und Aufbauten (bruecke.ts). */
+  private unterBruecken(d: Darstellung): void {
+    if (this.bruecken.length === 0) return;
+    for (const b of d.bilder) {
+      const tiefe = tiefeUnterBruecke(this.bruecken, b.x, b.depth);
+      if (tiefe !== null) b.setDepth(tiefe);
+    }
   }
 
   /** Haben alle Wagen des Fahrzeugs einen Bogen? */

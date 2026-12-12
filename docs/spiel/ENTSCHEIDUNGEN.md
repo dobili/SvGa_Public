@@ -2955,9 +2955,11 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   Zelle 288). Die JSON sagt `"dichte": 2` und gibt `unten`, `laenge`, `breite`, `spur` (40),
   `gleismitte` und `rad_unten` in Bildpunkten des Bogens an. Die App teilt sie durch die Dichte.
 - **Schärfe gesichert:** werkzeuge/fahrzeuge_zug.py (privat) bricht ab, wenn ein Rohbild für die
-  Zielgröße zu grob ist (Maßstab Gemini-Raster → Bogen unter 0,7). Die sieben Rohbilder liegen
-  zwischen 0,71 und 1,27. Bei der Lok-Rückseite fand die Erkennung die halbe Rasterweite; der
-  richtige Wert (12,16) steht dort von Hand.
+  Zielgröße zu grob ist: weniger als 0,7 Gemini-Pixel je Bildpunkt des Bogens (Maß der
+  Messliste). Die sieben Rohbilder liegen zwischen 0,79 und 1,41. (Zuerst stand hier der
+  Kehrwert; korrigiert am selben Tag, die Bögen ändern sich dadurch nicht.) Bei der
+  Lok-Rückseite fand die Erkennung die halbe Rasterweite; der richtige Wert (12,16) steht dort von
+  Hand.
 - **Diagonalen:** PixelLab dreht höchstens auf 256 × 256. Die vier geraden Ansichten gehen deshalb
   im Maßstab 256/288 hinein, die Diagonalen kommen mit 9/8 in die Zelle: jede achte Zeile doppelt,
   im Spiel eine halbe Spielpixel. Das kostete 24 Generierungen.

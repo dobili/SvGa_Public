@@ -58,6 +58,13 @@ AUFRECHT = (
 )
 NUR_WASSER = "Lebt nur im Wasser: Standbild und Bewegung sind der Schwimmzustand (Wasser umgefärbt)."
 MASCHINE = "Maschine: Idle mit Fahranimation."
+# Befund des Autors 12.12.2026 (Tiere nach der Natur): Der PixelLab-Zustand „sitting still“ zeigte Reh,
+# Hirsch und Ziege von vorn und hinten wie einen Hund auf den Hinterbeinen. Neue Zustände „lying“ und
+# „grazing“ (werkzeuge/tiere_natur.py); die App behält ihre Verhaltensnamen (abgestimmt mit S4).
+LIEGT = "„liegen“: Beine untergeschlagen (vorher „sitzen“, hundeartig auf den Hinterbeinen)."
+AEST = "„grasen“: äst mit dem Kopf am Boden."
+ZIEGE_LIEGT = LIEGT
+HUFTIER_RUHE = {"liegen": "lying", "grasen": "grazing"}
 
 WAHL: dict[str, Wahl] = {
     # Vögel
@@ -116,8 +123,9 @@ WAHL: dict[str, Wahl] = {
     "kormoran": Wahl("idle", "flying", VOGEL_SITZT + " Schwimmt mit eigenem Zustand.", SITZ, "swimming"),
     "pelikan": Wahl(
         "idle",
-        "wippen:idle",
-        "Pelikan steht am Ufer (Idle); keine Geh- oder Fluganimation, Bewegung wippt. "
+        "flying",
+        "Pelikan steht am Ufer (Idle); Bewegung ist der Flügelschlag am Flugzustand (Befund des Autors "
+        "12.12.2026: er lief nur, Pelikane fliegen auf; Zustand und Animation werkzeuge/tiere_natur.py). "
         "Schwimmt mit eigenem Zustand.",
         SITZ,
         "swimming",
@@ -149,8 +157,9 @@ WAHL: dict[str, Wahl] = {
     "eidechse": Wahl(
         "standing on",
         "standing on",
-        AUFRECHT + " „schlafen“ zeigt die eingerollte Eidechse.",
-        {"schlafen": "sleeping"},
+        AUFRECHT + " „schlafen“ zeigt die flach ruhende Eidechse (Befund des Autors 12.12.2026: "
+        "eingerollt wie eine Katze schläft keine Eidechse).",
+        {"schlafen": "standing on"},
     ),
     "frosch": Wahl(
         "sitting",
@@ -218,14 +227,15 @@ WAHL: dict[str, Wahl] = {
         {"schlafen": "sleeping"},
     ),
     "schaf": Wahl("idle", "idle", VIERBEINER),
-    "ziege": Wahl("idle", "idle", VIERBEINER, SITZ),
-    "reh": Wahl("idle", "idle", VIERBEINER + " „sitzen“: das liegende Reh.", SITZ),
-    "hirsch": Wahl("idle", "idle", VIERBEINER + " „sitzen“: der liegende Hirsch.", SITZ),
+    "ziege": Wahl("idle", "idle", VIERBEINER + " " + ZIEGE_LIEGT, {"liegen": "lying"}),
+    "reh": Wahl("idle", "idle", VIERBEINER + " " + LIEGT + " " + AEST, HUFTIER_RUHE),
+    "hirsch": Wahl("idle", "idle", VIERBEINER + " " + LIEGT + " " + AEST, HUFTIER_RUHE),
     "kuh": Wahl(
         "idle",
         "idle",
-        VIERBEINER + " „sitzen“: die liegende Kuh, „grasen“ mit gesenktem Kopf.",
-        {"sitzen": "sitting", "grasen": "grazing"},
+        VIERBEINER + " „liegen“: die liegende Kuh (PixelLab-Zustand heißt „sitting“, das Bild liegt; bis "
+        "12.12.2026 als „sitzen“ geführt), „grasen“ mit gesenktem Kopf.",
+        {"liegen": "sitting", "grasen": "grazing"},
     ),
     "pferd": Wahl("idle", "idle", VIERBEINER + " „grasen“ mit gesenktem Kopf.", {"grasen": "grazing"}),
     "pony": Wahl("idle", "idle", VIERBEINER),

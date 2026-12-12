@@ -178,7 +178,8 @@ class Teile:
 
 
 # Ruhezustände der Exporte (Namensanfang) → Verhalten der Belebung, in Bogenreihenfolge.
-RUHEZUSTAENDE = {"sitzen": "sitting", "schlafen": "sleeping", "grasen": "grazing"}
+# „liegen“ (Huftiere, Befund des Autors 12.12.2026, Name mit S4 abgestimmt): Beine untergeschlagen.
+RUHEZUSTAENDE = {"sitzen": "sitting", "liegen": "lying", "schlafen": "sleeping", "grasen": "grazing"}
 
 
 def ruhezustaende(e: Export, w: Wahl) -> dict[str, str]:
@@ -190,6 +191,10 @@ def ruhezustaende(e: Export, w: Wahl) -> dict[str, str]:
     """
     namen = [_norm(z["name"]) for z in e.zustaende]
     gefunden = {v: k for v, k in RUHEZUSTAENDE.items() if any(n.startswith(k) for n in namen)}
+    # Ein Zustand, den die Tabelle schon unter einem anderen Verhalten führt, zählt nicht noch einmal
+    # (Kuh: das liegende Bild heißt „sitting“ und ist ``liegen``, nicht auch ``sitzen``).
+    gewaehlt = {k for v, k in w.zustaende.items()}
+    gefunden = {v: k for v, k in gefunden.items() if v in w.zustaende or k not in gewaehlt}
     return {
         v: w.zustaende.get(v, gefunden.get(v, "")) for v in RUHEZUSTAENDE if v in w.zustaende or v in gefunden
     }

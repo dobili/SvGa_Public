@@ -42,3 +42,16 @@ fertig ist.
 - Meldungen aus der Beta („Fehler melden“) landen im selben Dashboard wie die der App.
 - Seit 3.12.2026 baut derselbe Zweig auch die eigene Spielseite Chessfare (Worker `chessfare`,
   `npm run build:chessfare`, Einrichtung in `docs/spiel/CHESSFARE_WEB.md`).
+
+## Build-Minuten und Einstellungen (Stand 12.12.2026)
+
+- Am 12.12.2026 waren die 3000 kostenlosen Build-Minuten des Monats aufgebraucht: Jeder Push auf
+  einen Helferzweig baute den Worker schach-von-grund-auf (10 bis 20 Minuten). Seither Workers
+  Paid (5 $ im Monat, 6000 Minuten, danach 0,005 $ je Minute) und „Builds for Preview branches“
+  aus. Die Vorschau, die dem Zweig beta folgt, hat eigene Einstellungen und baut weiter.
+- Bedienung im Dashboard (Hinweis des Autors): Unter Settings hat jede Kategorie einen eigenen
+  Umschalter „Production“ / „Previews Base“, und jeder Zweig hat an derselben Stelle eigene
+  Einstellungen; dafür vorher ganz oben auf der Seite den Zweig umstellen.
+- Gescheiterte Builds sieht man ohne Dashboard an den Prüfungen des Commits auf GitHub
+  („Workers Builds: …“). Beginnt und endet ein Build in derselben Sekunde, liegt es am Konto
+  (Kontingent), nicht am Code.

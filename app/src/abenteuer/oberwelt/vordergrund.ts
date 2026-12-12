@@ -72,8 +72,8 @@ const KANAELE = 4;
 const DECKKRAFT = 3;
 /** Anteil der Bettbreite an der Kopfseite, der frei bleibt (Kopf und Kissen). */
 export const VORGABE_KOPF = 0.3;
-/** So weit liegt der Vordergrund in der Tiefe über der Figur (weniger als der Sitzabstand). */
-export const VORDERGRUND_ABSTAND = 0.25;
+/** So weit liegt der Vordergrund in der Tiefe über der Figur: Sitz plus Vordergrund bleibt unter dem Heben der Gehenden davor (sitzplatz.ts SITZ_TIEFENABSTAND). */
+export const VORDERGRUND_ABSTAND = 0.002;
 /** Ein Anteil von 1 oder mehr: kein Vordergrund. */
 const GANZ = 1;
 

@@ -298,6 +298,10 @@
       "moebel": "rv12Skateboard",
       "feld": [15, 24],
       "versatz": [6, 6]
+    },
+    {
+      "moebel": "cc4Fahrplan",
+      "feld": [28, 19]
     }
   ],
   "ausloeser": [
@@ -342,7 +346,8 @@
     },
     {
       "name": "bushaltestelle",
-      "feld": [27, 20]
+      "feld": [28, 21],
+      "bereich": [27, 21, 30, 21]
     },
     {
       "name": "parkbank",

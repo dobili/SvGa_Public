@@ -144,6 +144,66 @@ describe("Fahrzeuge", () => {
     expect(f?.strecke ?? 0).toBeGreaterThan(stand + 2);
   });
 
+  it("wer hält, steht still: Strecke über 600 Bilder gleich (Befund des Autors auf 0.3.201)", () => {
+    const v = neuerVerkehr([HAUPTSTRASSE], () => 0.99);
+    const f = setzeEin(v, HAUPTSTRASSE, NIEMAND);
+    const vorFigur = (x: number, y: number) => x === 12 && y === 21;
+    fahre(6, v, vorFigur);
+    const stand = f?.strecke;
+    const bild = 1 / 60;
+    for (let i = 0; i < 600; i++) {
+      schrittVerkehr(v, bild, GANZE_KARTE, vorFigur);
+      expect(f?.strecke).toBe(stand);
+      expect(f?.tempo).toBe(0);
+    }
+  });
+
+  it("Anfahren mit Hysterese: ein Feld Rückzug der Figur reicht nicht, zwei schon", () => {
+    const v = neuerVerkehr([HAUPTSTRASSE], () => 0.99);
+    const f = setzeEin(v, HAUPTSTRASSE, NIEMAND);
+    let figurX = 12;
+    const belegt = (x: number, y: number) => x === figurX && y === 21;
+    fahre(6, v, belegt);
+    const stand = f?.strecke;
+    figurX = 13; // knapp aus der Vorschau: noch stehen bleiben (sonst Zucken an der Grenze)
+    fahre(2, v, belegt);
+    expect(f?.strecke).toBe(stand);
+    figurX = 14;
+    fahre(2, v, belegt);
+    expect(f?.strecke ?? 0).toBeGreaterThan(stand ?? 0);
+  });
+
+  it("Notbremse: wer kurz vor die Front tritt, wird nicht überfahren (Wunsch des Autors 12.12.2026)", () => {
+    const v = neuerVerkehr([HAUPTSTRASSE], () => 0.99);
+    const f = setzeEin(v, HAUPTSTRASSE, NIEMAND);
+    if (f) [f.strecke, f.tempo] = [10, HAUPTSTRASSE.tempo];
+    // Statist tritt ein Feld vor die Front (Front bei 11, Feld 12 belegt 11,5 bis 12,5).
+    const belegt = (x: number, y: number) => x === 12 && y === 21;
+    for (let i = 0; i < 120; i++) {
+      schrittVerkehr(v, 1 / 60, GANZE_KARTE, belegt);
+      expect((f?.strecke ?? 0) + 1).toBeLessThanOrEqual(11.5);
+    }
+    expect(f?.tempo).toBe(0);
+  });
+
+  it("Laufweg quer über die Fahrbahn (Statist, Hund, Ente): nie unter dem Auto", () => {
+    const v = neuerVerkehr([HAUPTSTRASSE], () => 0.99);
+    const f = setzeEin(v, HAUPTSTRASSE, NIEMAND);
+    if (f) f.strecke = 4;
+    const bild = 1 / 60;
+    for (let i = 0; i < 600; i++) {
+      // Die Figur geht auf Spalte 14 von Reihe 19 nach Reihe 27, ein Feld je Sekunde: Sie ist auf
+      // Reihe 21, wenn das Auto die Spalte erreicht.
+      const reihe = 19 + Math.floor(i * bild);
+      const belegt = (x: number, y: number) => x === 14 && y === reihe;
+      schrittVerkehr(v, bild, GANZE_KARTE, belegt);
+      const [heck, front] = [(f?.strecke ?? 0) - 1, (f?.strecke ?? 0) + 1];
+      if (reihe === 21) expect(front <= 13.5 || heck >= 14.5).toBe(true);
+    }
+    // Danach fährt es weiter.
+    expect(f?.strecke ?? 0).toBeGreaterThan(14);
+  });
+
   it("halten Abstand zum Fahrzeug davor", () => {
     const v = neuerVerkehr([HAUPTSTRASSE], () => 0.99);
     const vorn = setzeEin(v, HAUPTSTRASSE, NIEMAND);

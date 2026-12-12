@@ -381,6 +381,16 @@
       "moebel": "rv8Poller",
       "feld": [30, 7],
       "bauteil_ok": true
+    },
+    {
+      "moebel": "sb5StegPlanke",
+      "feld": [23, 5],
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "sb5StegPlanke",
+      "feld": [23, 6],
+      "versatz": [8, 0]
     }
   ],
   "ausloeser": [

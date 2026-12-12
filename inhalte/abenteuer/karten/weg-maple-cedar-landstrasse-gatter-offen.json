@@ -10,8 +10,8 @@
  "height": 30,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 745,
+ "nextlayerid": 6,
+ "nextobjectid": 747,
  "layers": [
   {
    "id": 1,
@@ -29651,6 +29651,94 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 745,
+     "name": "landstrasseOst",
+     "type": "verkehr",
+     "x": -64,
+     "y": 272,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,17;11,17;12,16;14,16;15,15;29,15;30,16;32,16;33,17;40,17;41,18;43,18;44,19;46,19;47,20;54,20;55,19;57,19;58,18;60,18;61,17;123,17"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red,pickup,wohnmobil,lastwagen"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "30,90"
+      }
+     ]
+    },
+    {
+     "id": 746,
+     "name": "landstrasseWest",
+     "type": "verkehr",
+     "x": 1968,
+     "y": 240,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "123,15;66,15;65,16;63,16;62,17;60,17;59,18;42,18;41,17;39,17;38,16;36,16;35,15;28,15;27,14;25,14;24,13;20,13;19,14;17,14;16,15;-4,15"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red,pickup,wohnmobil,lastwagen"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "30,90"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -29740,6 +29828,11 @@
    "name": "sperren",
    "type": "string",
    "value": "93,7"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":11,\"oben\":240,\"unten\":288,\"linie\":264.0},{\"a\":\"w\",\"von\":12,\"bis\":14,\"oben\":240,\"unten\":272,\"linie\":256.0},{\"a\":\"w\",\"von\":15,\"bis\":29,\"oben\":208,\"unten\":256,\"linie\":232.0},{\"a\":\"w\",\"von\":30,\"bis\":32,\"oben\":240,\"unten\":272,\"linie\":256.0},{\"a\":\"w\",\"von\":33,\"bis\":40,\"oben\":240,\"unten\":288,\"linie\":264.0},{\"a\":\"w\",\"von\":41,\"bis\":43,\"oben\":272,\"unten\":304,\"linie\":288.0},{\"a\":\"w\",\"von\":44,\"bis\":46,\"oben\":288,\"unten\":320,\"linie\":304.0},{\"a\":\"w\",\"von\":47,\"bis\":54,\"oben\":288,\"unten\":336,\"linie\":312.0},{\"a\":\"w\",\"von\":55,\"bis\":57,\"oben\":288,\"unten\":320,\"linie\":304.0},{\"a\":\"w\",\"von\":58,\"bis\":60,\"oben\":272,\"unten\":304,\"linie\":288.0},{\"a\":\"w\",\"von\":61,\"bis\":123,\"oben\":240,\"unten\":288,\"linie\":264.0},{\"a\":\"w\",\"von\":66,\"bis\":123,\"oben\":240,\"unten\":288,\"linie\":264.0},{\"a\":\"w\",\"von\":63,\"bis\":65,\"oben\":256,\"unten\":288,\"linie\":272.0},{\"a\":\"w\",\"von\":60,\"bis\":62,\"oben\":272,\"unten\":304,\"linie\":288.0},{\"a\":\"w\",\"von\":42,\"bis\":59,\"oben\":288,\"unten\":336,\"linie\":312.0},{\"a\":\"w\",\"von\":39,\"bis\":41,\"oben\":272,\"unten\":304,\"linie\":288.0},{\"a\":\"w\",\"von\":36,\"bis\":38,\"oben\":256,\"unten\":288,\"linie\":272.0},{\"a\":\"w\",\"von\":28,\"bis\":35,\"oben\":240,\"unten\":272,\"linie\":256.0},{\"a\":\"w\",\"von\":25,\"bis\":27,\"oben\":224,\"unten\":256,\"linie\":240.0},{\"a\":\"w\",\"von\":20,\"bis\":24,\"oben\":208,\"unten\":256,\"linie\":232.0},{\"a\":\"w\",\"von\":17,\"bis\":19,\"oben\":224,\"unten\":256,\"linie\":240.0},{\"a\":\"w\",\"von\":-4,\"bis\":16,\"oben\":240,\"unten\":288,\"linie\":264.0}]"
   }
  ]
 }

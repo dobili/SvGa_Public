@@ -10,8 +10,8 @@
  "height": 30,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 330,
+ "nextlayerid": 6,
+ "nextobjectid": 332,
  "layers": [
   {
    "id": 1,
@@ -18342,6 +18342,94 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 330,
+     "name": "flussstrasseOst",
+     "type": "verkehr",
+     "x": -64,
+     "y": 272,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,17;8,17;9,16;11,16;12,15;14,15;15,14;37,14;38,15;40,15;41,16;43,16;44,17;46,17;47,18;49,18;50,19;53,19;54,18;56,18;57,19;63,19;64,18;66,18;67,17;69,17;70,16;99,16;100,17;123,17"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "30,90"
+      }
+     ]
+    },
+    {
+     "id": 331,
+     "name": "flussstrasseWest",
+     "type": "verkehr",
+     "x": 1968,
+     "y": 240,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "123,15;95,15;94,14;75,14;74,15;72,15;71,16;69,16;68,17;45,17;44,16;42,16;41,15;39,15;38,14;36,14;35,13;33,13;32,12;20,12;19,13;17,13;16,14;14,14;13,15;-4,15"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "30,90"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -18421,6 +18509,11 @@
    "name": "wasserton",
    "type": "string",
    "value": "bach"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":8,\"oben\":240,\"unten\":288,\"linie\":264.0},{\"a\":\"w\",\"von\":9,\"bis\":11,\"oben\":240,\"unten\":272,\"linie\":256.0},{\"a\":\"w\",\"von\":12,\"bis\":14,\"oben\":224,\"unten\":256,\"linie\":240.0},{\"a\":\"w\",\"von\":15,\"bis\":37,\"oben\":192,\"unten\":240,\"linie\":216.0},{\"a\":\"w\",\"von\":38,\"bis\":40,\"oben\":224,\"unten\":256,\"linie\":240.0},{\"a\":\"w\",\"von\":41,\"bis\":43,\"oben\":240,\"unten\":272,\"linie\":256.0},{\"a\":\"w\",\"von\":44,\"bis\":46,\"oben\":256,\"unten\":288,\"linie\":272.0},{\"a\":\"w\",\"von\":47,\"bis\":49,\"oben\":272,\"unten\":304,\"linie\":288.0},{\"a\":\"w\",\"von\":50,\"bis\":53,\"oben\":272,\"unten\":320,\"linie\":296.0},{\"a\":\"w\",\"von\":54,\"bis\":56,\"oben\":272,\"unten\":320,\"linie\":296.0},{\"a\":\"w\",\"von\":57,\"bis\":63,\"oben\":272,\"unten\":320,\"linie\":296.0},{\"a\":\"w\",\"von\":64,\"bis\":66,\"oben\":272,\"unten\":304,\"linie\":288.0},{\"a\":\"w\",\"von\":67,\"bis\":69,\"oben\":256,\"unten\":288,\"linie\":272.0},{\"a\":\"w\",\"von\":70,\"bis\":99,\"oben\":224,\"unten\":272,\"linie\":248.0},{\"a\":\"w\",\"von\":100,\"bis\":123,\"oben\":240,\"unten\":288,\"linie\":264.0},{\"a\":\"w\",\"von\":95,\"bis\":123,\"oben\":240,\"unten\":288,\"linie\":264.0},{\"a\":\"w\",\"von\":75,\"bis\":94,\"oben\":224,\"unten\":272,\"linie\":248.0},{\"a\":\"w\",\"von\":72,\"bis\":74,\"oben\":240,\"unten\":272,\"linie\":256.0},{\"a\":\"w\",\"von\":69,\"bis\":71,\"oben\":256,\"unten\":288,\"linie\":272.0},{\"a\":\"w\",\"von\":45,\"bis\":68,\"oben\":272,\"unten\":320,\"linie\":296.0},{\"a\":\"w\",\"von\":42,\"bis\":44,\"oben\":256,\"unten\":288,\"linie\":272.0},{\"a\":\"w\",\"von\":39,\"bis\":41,\"oben\":240,\"unten\":272,\"linie\":256.0},{\"a\":\"w\",\"von\":36,\"bis\":38,\"oben\":224,\"unten\":256,\"linie\":240.0},{\"a\":\"w\",\"von\":33,\"bis\":35,\"oben\":208,\"unten\":240,\"linie\":224.0},{\"a\":\"w\",\"von\":20,\"bis\":32,\"oben\":192,\"unten\":240,\"linie\":216.0},{\"a\":\"w\",\"von\":17,\"bis\":19,\"oben\":208,\"unten\":240,\"linie\":224.0},{\"a\":\"w\",\"von\":14,\"bis\":16,\"oben\":224,\"unten\":256,\"linie\":240.0},{\"a\":\"w\",\"von\":-4,\"bis\":13,\"oben\":240,\"unten\":288,\"linie\":264.0}]"
   },
   {
    "name": "geraeuschquellen",

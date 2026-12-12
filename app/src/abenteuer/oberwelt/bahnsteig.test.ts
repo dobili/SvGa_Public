@@ -1,7 +1,8 @@
 /**
  * Auslösefläche am Bahnsteig von Desert Springs (Grundsatz des Autors 11.12.2026: am Zielort muss
- * klar sein, wo man stehen muss). Vorher erschien „Ansehen“ nur an einer Stelle; jetzt trägt jedes
- * Pflasterfeld des Bahnsteigs den Auslöser `bahnhof` (Szene `bereich`, kartentiled.py).
+ * klar sein, wo man stehen muss). Seit dem Befund des Autors 12.12.2026 (Foto: man fand die Stelle
+ * auf dem Bahnsteig nicht) steht dort eine Fahrplantafel (29, 6); den Auslöser `bahnhof` tragen die
+ * drei Felder davor (Szene `bereich` 29–31 auf Reihe 8, kartentiled.py), nicht mehr der ganze Bahnsteig.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -24,16 +25,17 @@ function ausloeserDerKarte() {
 describe("Bahnsteig Desert Springs", () => {
   const alle = ausloeserDerKarte();
   it.each([
-    [19, 6],
-    [25, 8],
-    [36, 7],
-  ])("auf dem Bahnsteig (%i, %i) trifft der Held den Bahnhof", (x, y) => {
+    [29, 8],
+    [30, 8],
+    [31, 8],
+  ])("vor dem Fahrplan (%i, %i) trifft der Held den Bahnhof", (x, y) => {
     const { treffer } = triffAusloeser(alle, { x, y, richtung: "oben" });
     expect(treffer?.name).toBe("bahnhof");
   });
-  it("neben dem Bahnsteig nicht", () => {
-    expect(triffAusloeser(alle, { x: 10, y: 7, richtung: "oben" }).treffer?.name).not.toBe(
-      "bahnhof",
-    );
+  it.each([
+    [10, 7],
+    [20, 7],
+  ])("neben dem Bahnsteig und am anderen Ende (%i, %i) nicht", (x, y) => {
+    expect(triffAusloeser(alle, { x, y, richtung: "oben" }).treffer?.name).not.toBe("bahnhof");
   });
 });

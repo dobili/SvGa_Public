@@ -281,7 +281,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 // 13.11.2026). Der Bus nach Cedar Creek ist erst nach der ersten Ankunft dort frei.
 {
 - not aufbruchGesehen:
-    Hier hält der Bus nach Cedar Creek. Heute fährt er ohne dich. #sprecher:erzaehler
+    Auf dem Fahrplan steht der Bus nach Cedar Creek. Heute fährt er ohne dich. #sprecher:erzaehler
     -> END
 - not ankunftCedarCreekGesehen:
     Am Fahrplan ein Zettel: „Mr. Kettering fährt nach Cedar Creek nur samstags.“ #sprecher:erzaehler

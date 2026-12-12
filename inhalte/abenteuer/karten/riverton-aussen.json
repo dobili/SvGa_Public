@@ -10,8 +10,8 @@
  "height": 56,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 319,
+ "nextlayerid": 6,
+ "nextobjectid": 321,
  "layers": [
   {
    "id": 1,
@@ -1680,7 +1680,6 @@
     4,
     4,
     0,
-    0,
     4,
     4,
     4,
@@ -1751,8 +1750,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -1823,8 +1820,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -1895,7 +1890,12 @@
     4,
     4,
     4,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     4,
     4,
@@ -19677,6 +19677,104 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 319,
+     "name": "hauptstrasse",
+     "type": "verkehr",
+     "x": -64,
+     "y": 400,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,25;75,25"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "20,60"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "id": 320,
+     "name": "hauptstrasseBusse",
+     "type": "verkehr",
+     "x": -64,
+     "y": 400,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,25;75,25"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "bus_5"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "90,180"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -19760,7 +19858,12 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "33,17"
+   "value": "33,17;0,23;71,23;0,24;71,24;0,25;71,25"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":75,\"oben\":368,\"unten\":416,\"linie\":392.0}]"
   }
  ]
 }

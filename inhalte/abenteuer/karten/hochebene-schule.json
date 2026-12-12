@@ -10,8 +10,8 @@
  "height": 40,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 139,
+ "nextlayerid": 6,
+ "nextobjectid": 140,
  "layers": [
   {
    "id": 1,
@@ -2004,7 +2004,6 @@
     4,
     4,
     0,
-    0,
     4,
     4,
     4,
@@ -2063,8 +2062,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -2123,8 +2120,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -2183,7 +2178,12 @@
     4,
     4,
     4,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     1,
     1,
@@ -10529,6 +10529,61 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 139,
+     "name": "schulstrasse",
+     "type": "verkehr",
+     "x": -64,
+     "y": 560,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,35;63,35"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "20,60"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "1"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -10607,7 +10662,12 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "22,29;45,29"
+   "value": "22,29;45,29;0,33;59,33;0,34;59,34;0,35;59,35"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":63,\"oben\":528,\"unten\":576,\"linie\":552.0}]"
   }
  ]
 }

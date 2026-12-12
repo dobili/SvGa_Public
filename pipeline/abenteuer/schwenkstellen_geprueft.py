@@ -383,13 +383,13 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "aufbruch": (
         "capital-arena-aussen:Der Weg führt zurück zum", "port-delacroix-aussen:Zurück auf den Deichweg",
-        "port-delacroix-aussen:Am Bahnhof wartet der Wüstenzug", "silicon-bay-aussen:Die Glasbrücke führt",
+        "silicon-bay-aussen:Die Glasbrücke führt",
         "weg-ironwood-silicon:An der Raststätte wartet",
         "weg-summit-crossroads:Der Steg führt zurück,",
     ),
     "gesperrt": (
         "capital-arena-innenstadt:Das Rollgitter ist zu", "lockport-aussen:Das Geländer des Stegs liegt",
-        "maple-falls-park:Hinter der Brücke liegt eine", "port-delacroix-aussen:Am Bahnhof steht ein Zug",
+        "maple-falls-park:Hinter der Brücke liegt eine",
         "riverton-aussen:Ein Wohnwagen am Fluss, ein", "riverton-aussen:Slick ist noch drüben im",
         "riverton-aussen:Ein Holzschuppen hinter der", "silicon-bay-aussen:Am Kai liegt eine Fähre nach",
         "weg-desert-summit:Eine schmale Tür an der Seite", "weg-desert-summit:Hinter der Tankstelle liegt",

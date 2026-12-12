@@ -1009,6 +1009,14 @@
     {
       "moebel": "n4Fass",
       "feld": [11, 28]
+    },
+    {
+      "moebel": "cc5BootAmSteg",
+      "feld": [47, 36]
+    },
+    {
+      "moebel": "cc4Fahrplan",
+      "feld": [44, 28]
     }
   ],
   "ausloeser": [

@@ -47,9 +47,9 @@
     "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
     "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "#lllllllllllllllllllllllppttttttttttttttttttttttttttttpplllllllllllllllllllllll#",
     "#lllllllllllllllllllllllppttttttttttttttttttttttttttttpplllllllllllllllllllllll#",
@@ -427,11 +427,6 @@
       "feld": [54, 33]
     },
     {
-      "moebel": "ci15Taxi",
-      "feld": [68, 32],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "sb27DachSolar",
       "auf": "kaufhausVariety",
       "versatz": [-22, -69]
@@ -701,7 +696,10 @@
     }
   ],
   "ausloeser": [
-    { "name": "hochhausTuer", "feld": [4, 56] },
+    {
+      "name": "hochhausTuer",
+      "feld": [4, 56]
+    },
     {
       "name": "start",
       "feld": [1, 57],
@@ -941,6 +939,47 @@
   "zustand": ["neu", "gebraucht", "alt"],
   "stil": ["modern", "industrie", "klassisch", "natur"],
   "sperren": [
-    [10, 31]
+    [10, 31],
+    [0, 33],
+    [0, 34],
+    [0, 35],
+    [79, 33],
+    [79, 34],
+    [79, 35]
+  ],
+  "verkehr": [
+    {
+      "name": "innenstadtstrasse",
+      "art": "auto",
+      "route": [
+        [-4, 35],
+        [83, 35]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [20, 60]
+    },
+    {
+      "name": "innenstadtBusse",
+      "art": "bus",
+      "route": [
+        [-4, 35],
+        [83, 35]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": ["bus_1", "bus_4", "bus_5"],
+      "takt": [90, 180]
+    }
   ]
 }

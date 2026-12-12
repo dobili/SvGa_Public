@@ -364,8 +364,8 @@ Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt b
     Der Fährmann winkt dich an Bord. Seit du die Nadel hast, fährt er für dich jeden Tag. #sprecher:erzaehler
     -> END
 }
-Am Fährhäuschen hängt ein Fahrplan: „Pelikaninsel. Sonntags.“ Der Fährmann flickt ein Tau und schaut nicht auf. #sprecher:erzaehler #schwenk:49,32
-Heute ist nicht Sonntag. Unter der Woche fahr ich nur Leute, die man hier kennt. #sprecher:faehrmann #stimmung:nachdenklich
+Am Fährhäuschen hängt ein Fahrplan: „Pelikaninsel. Sonntags.“ Der Fährmann flickt ein Tau und schaut nicht auf. #sprecher:erzaehler #schwenk:44,28
+Heute ist nicht Sonntag. Unter der Woche fahr ich nur Leute, die man hier kennt. #sprecher:faehrmann #schwenk:50,29 #stimmung:nachdenklich
 Hol dir die Nadel im Club, dann kennt man dich. #sprecher:faehrmann #stimmung:nachdenklich
 -> END
 

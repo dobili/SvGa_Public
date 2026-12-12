@@ -29,16 +29,20 @@ export interface Radlage {
   readonly faehrt: boolean;
   /** Läuft ein Gespräch? Dann geht der Held zu Fuß, und der Knopf ist weg (Radknopf.tsx). */
   readonly gespraech: boolean;
+  /** Begleitung ohne Rad (Kurzname, etwa „mutter“): Der Held geht mit ihr zu Fuß; sonst null. */
+  readonly ohneRad: string | null;
 }
 
-let lage: Radlage = { verfuegbar: false, faehrt: true, gespraech: false };
+const GRUNDLAGE: Radlage = { verfuegbar: false, faehrt: true, gespraech: false, ohneRad: null };
+let lage: Radlage = GRUNDLAGE;
 const hoerer = new Set<() => void>();
 
 function setze(neu: Radlage): void {
   const gleich =
     neu.verfuegbar === lage.verfuegbar &&
     neu.faehrt === lage.faehrt &&
-    neu.gespraech === lage.gespraech;
+    neu.gespraech === lage.gespraech &&
+    neu.ohneRad === lage.ohneRad;
   if (gleich) return;
   lage = neu;
   hoerer.forEach((h) => h());
@@ -79,9 +83,21 @@ export function setzeRadWunsch(variablen: Readonly<Record<string, unknown>>): vo
   setze({ ...lage, faehrt: variablen[RAD_VARIABLE] !== true });
 }
 
+/**
+ * Die Begleiter der Karte (gefolgeschicht.ts): Ist jemand ohne Radbogen dabei, bleibt das Rad
+ * stehen (Befund des Autors 12.12.2026: Mama lief, Held und Juno fuhren). Eingaben: Kurznamen der
+ * Begleiter und die mit Rad. Beispiel: (["juno", "mutter"], ["juno"]) → zu Fuß wegen „mutter“.
+ */
+export function setzeBegleiterRaeder(
+  begleiter: readonly string[],
+  mitRad: readonly string[],
+): void {
+  setze({ ...lage, ohneRad: begleiter.find((n) => !mitRad.includes(n)) ?? null });
+}
+
 /** Der Knopf: absteigen, wenn er fährt, sonst aufsteigen, und im Spielstand merken. */
 export function wechsleRad(): void {
-  if (!lage.verfuegbar) return;
+  if (!lage.verfuegbar || lage.ohneRad) return;
   setze({ ...lage, faehrt: !lage.faehrt });
   speicher?.(!lage.faehrt);
 }
@@ -98,17 +114,17 @@ export function setzeRadImGespraech(offen: boolean): void {
 
 /** Ist der Held nur wegen eines Gesprächs abgestiegen? (heldbild.ts: sofort, ohne Animation) */
 export function radImGespraech(): boolean {
-  return lage.gespraech && lage.verfuegbar && lage.faehrt;
+  return lage.gespraech && lage.verfuegbar && lage.faehrt && !lage.ohneRad;
 }
 
 /** Soll der Held jetzt auf dem Rad sitzen? (verfügbar, nicht abgestiegen, kein Gespräch) */
 export function sollFahren(): boolean {
-  return lage.verfuegbar && lage.faehrt && !lage.gespraech;
+  return lage.verfuegbar && lage.faehrt && !lage.gespraech && !lage.ohneRad;
 }
 
 /** Für Tests: Grundzustand (kein Rad, aufgestiegen). */
 export function vergissRad(): void {
-  lage = { verfuegbar: false, faehrt: true, gespraech: false };
+  lage = GRUNDLAGE;
   hoerer.clear();
   speicher = null;
 }

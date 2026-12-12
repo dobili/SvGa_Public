@@ -148,7 +148,10 @@
     "########################################"
   ],
   "objekte": [
-    { "moebel": "wg6Kisten", "feld": [21, 92] },
+    {
+      "moebel": "wg6Kisten",
+      "feld": [21, 92]
+    },
     {
       "moebel": "wds6Warnschild",
       "feld": [32, 117],
@@ -1989,5 +1992,57 @@
     [38, 31],
     [38, 42],
     [38, 43]
+  ],
+  "verkehr": [
+    {
+      "name": "serpentine",
+      "art": "auto",
+      "route": [
+        [18, -4],
+        [18, 34, 1],
+        [4, 34, 1],
+        [4, 66, 1],
+        [33, 66, 1],
+        [33, 94, 1],
+        [4, 94, 1],
+        [4, 122, 1],
+        [44, 122]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "gegen": 2,
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red",
+        "dots_auto",
+        "pickup",
+        "wohnmobil"
+      ],
+      "takt": [30, 90]
+    },
+    {
+      "name": "serpentineBus",
+      "art": "bus",
+      "route": [
+        [18, -4],
+        [18, 34, 1],
+        [4, 34, 1],
+        [4, 66, 1],
+        [33, 66, 1],
+        [33, 94, 1],
+        [4, 94, 1],
+        [4, 122, 1],
+        [44, 122]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "gegen": 2,
+      "bilder": ["bus_6", "bus_1", "lastwagen"],
+      "takt": [120, 240]
+    }
   ]
 }

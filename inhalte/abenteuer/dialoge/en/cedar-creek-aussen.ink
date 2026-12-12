@@ -522,7 +522,7 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
 - nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
 - endeAkt1Gesehen:
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
-    The bus to Maple Falls. The engine idles. #sprecher:erzaehler #klang:bus
+    The timetable says Maple Falls. The bus is waiting, its engine idling. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
     // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
     At seven the bus takes the team home. Before that Mr. Kettering has to go to Maple Falls for fuel anyway; anyone who wants can ride along. #sprecher:erzaehler

@@ -88,9 +88,9 @@ def pruefe_regeln(szene: dict, zeilen: list[str], gesetzt: list[dict], moebel: d
                 if x0 <= f[0] <= x1
                 and y0 <= f[1] <= y1
                 and not (sitz and f in sitzend)
-                # Steht die Figur unter dem Möbel (Füße tiefer als seine unterste Reihe), wird sie
-                # davor gezeichnet; nur ihr Kopf ragt ins Bild (Carla vor dem Zaun, vor der Schule).
+                # Figur unter dem Möbel (Füße tiefer als seine unterste Reihe): nur der Kopf ragt ins Bild.
                 and not (f not in fuesse and (f[0], f[1] + 1) in fuesse and f[1] + 1 > y1)
+                and not (angabe.get("art") == "tresen" and f[1] <= y0)  # hinter dem Tresen (Okoro)
             ]
             if nah:
                 befunde.append(f"{name} überdeckt eine Figur bei {nah[0]}")
@@ -307,7 +307,6 @@ def pruefe_tueren(szene: dict, zeilen: list[str], gesetzt: list[dict], moebel: d
     Kartenbauer prüft ihn schon auf Erreichbarkeit.
 
     Beispiel: Haustür Whitlock in der Südwand (5, 12), frei sein muss (5, 10) über dem Türbild.
-    Seitentüren (linke oder rechte Wand, Diner 12.12.2026): frei die Kachel neben dem Fuß im Raum.
     """
     befunde, zu = [], _zu(szene, zeilen, gesetzt)
     for s, e in _mit_eintrag(szene, gesetzt):
@@ -315,8 +314,9 @@ def pruefe_tueren(szene: dict, zeilen: list[str], gesetzt: list[dict], moebel: d
             continue
         x0, x1 = s["x"] // K, (s["x"] + s["breite"] - 1) // K
         fuss = (s["y"] + s["hoehe"] - 1) // K
-        if seite := 1 if x0 == 0 else -1 if x1 == len(zeilen[0]) - 1 else 0:
-            befunde += [f"{s['name']}: kein Platz neben der Seitentür"] if zu(x0 + seite, fuss) else []
+        rand = 0 if x0 == 0 else x1 if x1 == len(zeilen[0]) - 1 else -1
+        if rand >= 0 and zeilen[min(fuss, len(zeilen) - 1)][rand] != "#":  # Seitentür (Diner, 12.12.2026)
+            befunde += [f"{s['name']}: kein Platz neben der Seitentür"] if zu(max(rand - 1, 1), fuss) else []
             continue
         suedwand = fuss >= len(zeilen) - 1
         vor = s["y"] // K - 1 if suedwand else fuss + 1

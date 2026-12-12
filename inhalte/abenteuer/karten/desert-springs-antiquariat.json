@@ -503,7 +503,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -958,7 +958,7 @@
      "name": "botJuna",
      "type": "figur",
      "x": 96,
-     "y": 144,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1887,6 +1887,11 @@
    "name": "kennung",
    "type": "string",
    "value": "desertSprings.antiquariat"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "6,9"
   }
  ]
 }

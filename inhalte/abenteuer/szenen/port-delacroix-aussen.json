@@ -1437,7 +1437,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt", "kaputt"],
-  "stil": ["klassisch", "rustikal", "industrie", "modern", "natur"],
+  "stil": ["klassisch", "rustikal", "industrie", "modern", "natur", "einfach"],
   "kante": "klippe",
   "fels": "gras",
   "bruecken": ["h"],

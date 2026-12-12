@@ -196,11 +196,11 @@
   "figuren": [
     {
       "name": "botJuna",
-      "feld": [6, 9]
+      "feld": [6, 10]
     },
     {
       "name": "okoro",
-      "feld": [16, 5]
+      "feld": [16, 6]
     },
     {
       "name": "victor",
@@ -237,5 +237,6 @@
       }
     }
   ],
-  "zustand_der_karte": "abschiedGesehen und briefGelesen"
+  "zustand_der_karte": "abschiedGesehen und briefGelesen",
+  "sperren": [[6, 9]]
 }

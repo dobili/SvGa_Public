@@ -233,38 +233,46 @@ Die Rinder machen widerwillig Platz. #sprecher:erzaehler
 === fernbus ===
 // Szenenbild (Wunsch des Autors, 30.11.2026): Jede Fahrt bekommt einen Satz zu ihrem Ziel und das
 // Bild des Fernbusses im Sommer (Akt 4), statt dass die Karte ohne Übergang wechselt.
-An der Haltestelle hängt ein Fahrplan mit allen Städten. Der Fernbus wartet mit laufendem Motor. #sprecher:erzaehler
+An der Haltestelle hängt ein Fahrplan mit allen Städten. Der Fernbus wartet mit laufendem Motor. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
 // Wunsch des Autors (11.12.2026): Kein Fahrzeug fährt auf Zuruf; der Fernbus fährt seine Runde nach Fahrplan.
 Die Fahrerin lehnt sich aus dem Fenster: „Ich fahre die große Runde, einmal durch alle Städte auf dem Fahrplan. Steig aus, wo du willst.“ #sprecher:erzaehler
 + [Maple Falls]
+    Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,mutter,juno
     Der Fernbus fährt los. Stunden später rauscht hinter den Ahornbäumen der Wasserfall von Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Cedar Creek]
+    Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,mutter,juno
     Der Fernbus fährt los, über Landstraßen, bis die Zedern von Cedar Creek am Fenster vorbeiziehen. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 + [Riverton]
+    Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,mutter,juno
     Der Fernbus fährt los und hält erst am Bahnhof von Riverton, gleich beim Fluss. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 + [Ironwood]
+    Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,mutter,juno
     Der Fernbus fährt los. Irgendwann tauchen die Schlote von Ironwood über den Feldern auf. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("ironwood.aussen", "bushaltestelle")
     -> END
 + [Silicon Bay, Raststätte an der Küste]
+    Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,mutter,juno
     Der Fernbus fährt los, die Schnellstraße entlang, bis zu einer Raststätte an der Küste. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("wegIronwoodSilicon.raststaette", "zurueckIronwood")
     -> END
 + [Port Delacroix]
+    Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,mutter,juno
     Der Fernbus fährt los, bis hinter dem Deich die Boote von Port Delacroix auftauchen. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [Desert Springs]
+    Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,mutter,juno
     Der Fernbus fährt los, hinein in die Wüste, bis zum alten Bahnhof von Desert Springs. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("desertSprings.aussen", "bahnhof")
     -> END
 + [Summit City]
+    Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,mutter,juno
     Der Fernbus fährt los. Die Straße steigt, bis die Berge um Summit City nah sind. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("summitCity.aussen", "wegCrossroads")
     -> END

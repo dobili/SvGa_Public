@@ -246,7 +246,7 @@ Am zweiten Morgen stehst du wieder am Bahnhof. Bald kommt der Morgenzug. #sprech
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held
+Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held #fahrzeug:morgenzug>ankunft>aus:mamaZug
 Es ist dicker geworden. #sprecher:erzaehler
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt
@@ -265,7 +265,7 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-Der Zug fährt gleich. Wohin? #sprecher:erzaehler
+Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler
@@ -276,6 +276,7 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Grüß Miss Odile. Wir warten hier auf dich, dann geht es den Highway hinauf.“|Mama bleibt hier, das Zimmer ist bis zum Fernbus bezahlt. „Grüß Miss Odile von mir. Und komm zurück, wir fahren zusammen nach Hause.“} #sprecher:erzaehler
     }
+    Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     Der Zug rollt aus dem kleinen Bahnhof, hinaus in die Wüste. Die Tafelberge bleiben lange am Fenster. #sprecher:erzaehler #szenenbild:zugWueste
     // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
     {
@@ -290,6 +291,7 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Ruf an, wenn du angekommen bist. Wir warten hier auf dich.“|Mama bleibt hier. „Ich komme mit dem Fernbus nach, das Zimmer ist bezahlt. Ruf an, wenn du angekommen bist.“} #sprecher:erzaehler
     }
+    Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
     Erst am nächsten Morgen hält er in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")
@@ -336,7 +338,7 @@ Dot tankt noch ihr Auto voll. Sie hupt, wenn es losgeht. #sprecher:mutter #stimm
 
 // Aufbruch im Sommer (über den Highway-Auslöser oder Dots Hupe): Quest versoehnung, Schritt 8.
 === highway_aufbruch ===
-Vom Ende der Hauptstraße hupt es zweimal. Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9
+Vom Ende der Hauptstraße hupt es zweimal. Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9 #fahrzeug:highway>ankunft
 // Dots Auto (S3, 11.12.2026: dsDotsAuto, kleiner Wagen in verblichenem Türkis) wie im Bild beschrieben.
 Dots Auto steht am Highway: ein kleiner türkisfarbener Wagen, die Farbe von der Wüstensonne ausgeblichen, die Stoßstange blank geputzt. #sprecher:erzaehler #schwenk:dsDotsAuto
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
@@ -347,6 +349,7 @@ Sie hat dir eine Seite darin geschenkt, leer, mit einem Rahmen aus Glitzer: Für
 Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit dem Autoschlüssel. #sprecher:erzaehler
 Dot leiht uns ihr Auto. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
 Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
+Mama setzt sich ans Steuer, Juno nach hinten, du daneben. #sprecher:erzaehler #fahrzeug:highway>abfahrt:held,mutter,juno
 * [Weiterfahren]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose ist leichter seit dem Canyon. Er lobt einen Bauern, der einfach ein Feld vorrückt. #sprecher:erzaehler #szenenbild:wuestenhighway

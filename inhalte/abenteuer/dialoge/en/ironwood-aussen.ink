@@ -134,9 +134,10 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-The bus to Riverton leaves from the stop on the highway. It takes twenty minutes. #sprecher:erzaehler
+The bus to Riverton leaves from the stop on the highway. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft
 On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]
+    You get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
     The bus rumbles over the bridge. Below, the canal glitters. #sprecher:erzaehler #szenenbild:busKanalbruecke
     ~ reise("riverton.aussen", "bahnhof")
     -> END
@@ -150,7 +151,7 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
     -> END
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
-    The long-distance bus to Silicon Bay stops at the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler
+    The long-distance bus to Silicon Bay stops at the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
     -> bus_silicon_bay_einsteigen
 }
 -> bus_silicon_bay_abfahrt
@@ -173,7 +174,7 @@ Does he think my moves are terrible? #sprecher:juno #stimmung:froh
 Tell her that her rook died an honorable death in Cedar Creek. #sprecher:ambrose #stimmung:lachtOhneSpott
 She beams for a week. #sprecher:erzaehler
 Now you're standing at the stop by the highway. The snow is packed hard. #sprecher:erzaehler #geraeusch:schnee_schritte
-You can already hear the bus to Silicon Bay coming along the highway. #sprecher:erzaehler #gehe:mamaBus>held
+You can already hear the bus to Silicon Bay coming along the highway. #sprecher:erzaehler #gehe:mamaBus>held #fahrzeug:fernbus>ankunft
 I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
 Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
 I always keep an eye out. #sprecher:juno #stimmung:laechelt
@@ -193,6 +194,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
+    Juno and you get on; Mama waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
     The bus pulls away, south along the highway. The snow falls behind you. #sprecher:erzaehler #szenenbild:fernbusWinter
     At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.

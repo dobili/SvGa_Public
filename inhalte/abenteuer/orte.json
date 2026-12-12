@@ -3416,7 +3416,8 @@
       "ausloeser": [
         {
           "name": "start",
-          "art": "start"
+          "art": "start",
+          "fahrzeug": "fernbus"
         },
         {
           "name": "zurueckIronwood",

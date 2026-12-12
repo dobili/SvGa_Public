@@ -243,7 +243,7 @@ On the second morning you're back at the station. The morning train will be here
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held
+The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #gehe:mamaZug>held #fahrzeug:morgenzug>ankunft>aus:mamaZug
 It's gotten thicker. #sprecher:erzaehler
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
@@ -262,7 +262,7 @@ Black to move. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-The train's about to leave. Where to? #sprecher:erzaehler
+The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Maple Falls.”} #sprecher:erzaehler
@@ -273,6 +273,7 @@ The train's about to leave. Where to? #sprecher:erzaehler
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mama stays here; the room is paid until the coach leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
     }
+    You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     The train rolls out of the little station, out into the desert. The mesas stay in the window for a long time. #sprecher:erzaehler #szenenbild:zugWueste
     // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
     {
@@ -287,6 +288,7 @@ The train's about to leave. Where to? #sprecher:erzaehler
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama stays with Dot. “Call me when you get there. We’ll wait here for you.”|Mama stays here. “I’ll follow on the coach, the room is paid. Call me when you get there.”} #sprecher:erzaehler
     }
+    You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
     It isn't until the next morning that it stops in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")
@@ -330,7 +332,7 @@ Dot's still filling up her car. She'll honk when it's time to go. #sprecher:mutt
 
 // Aufbruch im Sommer (über den Highway-Auslöser oder Dots Hupe): Quest versoehnung, Schritt 8.
 === highway_aufbruch ===
-From the end of Main Street a horn honks twice. It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9
+From the end of Main Street a horn honks twice. It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9 #fahrzeug:highway>ankunft
 // Dots Auto (S3, 11.12.2026: dsDotsAuto, kleiner Wagen in verblichenem Türkis) wie im Bild beschrieben.
 Dot's car waits by the highway: a little turquoise hatchback, its paint bleached by the desert sun, the bumper polished bright. #sprecher:erzaehler #schwenk:dsDotsAuto
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
@@ -341,6 +343,7 @@ She gave you a page in it, empty, with a glitter frame: For what's still to come
 At the end of the main street the highway begins. Mom jingles the car key. #sprecher:erzaehler
 Dot's lending us her car. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt #schwenk:held
 A carriage without horses. In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
+Mama takes the wheel, Juno the back seat, you beside her. #sprecher:erzaehler #fahrzeug:highway>abfahrt:held,mutter,juno
 * [Drive on]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose has been lighter since the canyon. He praises a pawn that simply moves forward one square. #sprecher:erzaehler #szenenbild:wuestenhighway

@@ -50,9 +50,9 @@
     "#..aaaa.......ppppppppppppppppppppppppppppppppbbb.kk..ggRRR#",
     "#..aaaa.......ppppppppppppppppppppppppppppppppbbb.kk...gggR#",
     "#..aaaa.....................pppppppppp........bbb.kk.....gR#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "#..........................................................#",
     "#..........................................................#",
     "#..........................................................#",
@@ -489,18 +489,25 @@
       "moebel": "cc8HeckeSenkrecht",
       "feld": [58, 29]
     },
-    { "moebel": "wg6Kisten", "feld": [44, 28] }
+    {
+      "moebel": "wg6Kisten",
+      "feld": [44, 28]
+    }
   ],
   "ausloeser": [
     {
       "name": "turnhalleTuer",
       "feld": [11, 15],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "turnhalleTuer",
       "feld": [12, 15],
-      "eigenschaften": { "durchgang": "oben" }
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
     },
     {
       "name": "start",
@@ -714,5 +721,35 @@
   ],
   "markierung": ["s"],
   "zustand_der_karte": "nicht annekSchachGelernt",
-  "randlinie": ["b"]
+  "randlinie": ["b"],
+  "sperren": [
+    [0, 33],
+    [0, 34],
+    [0, 35],
+    [59, 33],
+    [59, 34],
+    [59, 35]
+  ],
+  "verkehr": [
+    {
+      "name": "schulstrasse",
+      "art": "auto",
+      "route": [
+        [-4, 35],
+        [63, 35]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 1,
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [20, 60]
+    }
+  ]
 }

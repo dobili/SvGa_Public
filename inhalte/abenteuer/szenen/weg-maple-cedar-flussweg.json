@@ -56,12 +56,30 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~####"
   ],
   "objekte": [
-    { "moebel": "wg4Zeder", "feld": [104, 9] },
-    { "moebel": "wg4Zeder", "feld": [109, 8] },
-    { "moebel": "wg4Zeder", "feld": [113, 7] },
-    { "moebel": "wg4Zeder", "feld": [114, 20] },
-    { "moebel": "wg4Zeder", "feld": [116, 23] },
-    { "moebel": "wg4Zeder", "feld": [113, 22] },
+    {
+      "moebel": "wg4Zeder",
+      "feld": [104, 9]
+    },
+    {
+      "moebel": "wg4Zeder",
+      "feld": [109, 8]
+    },
+    {
+      "moebel": "wg4Zeder",
+      "feld": [113, 7]
+    },
+    {
+      "moebel": "wg4Zeder",
+      "feld": [114, 20]
+    },
+    {
+      "moebel": "wg4Zeder",
+      "feld": [116, 23]
+    },
+    {
+      "moebel": "wg4Zeder",
+      "feld": [113, 22]
+    },
     {
       "moebel": "wc5Kiste",
       "feld": [28, 9]
@@ -1459,5 +1477,97 @@
   ],
   "markierung": ["s"],
   "abkuerzung_ok": "offenesGelaende",
-  "wasserton": "bach"
+  "wasserton": "bach",
+  "verkehr": [
+    {
+      "name": "flussstrasseOst",
+      "art": "auto",
+      "route": [
+        [-4, 17],
+        [8, 17],
+        [9, 16],
+        [11, 16],
+        [12, 15],
+        [14, 15],
+        [15, 14],
+        [37, 14],
+        [38, 15],
+        [40, 15],
+        [41, 16],
+        [43, 16],
+        [44, 17],
+        [46, 17],
+        [47, 18],
+        [49, 18],
+        [50, 19],
+        [53, 19],
+        [54, 18],
+        [56, 18],
+        [57, 19],
+        [63, 19],
+        [64, 18],
+        [66, 18],
+        [67, 17],
+        [69, 17],
+        [70, 16],
+        [99, 16],
+        [100, 17],
+        [123, 17]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [30, 90]
+    },
+    {
+      "name": "flussstrasseWest",
+      "art": "auto",
+      "route": [
+        [123, 15],
+        [95, 15],
+        [94, 14],
+        [75, 14],
+        [74, 15],
+        [72, 15],
+        [71, 16],
+        [69, 16],
+        [68, 17],
+        [45, 17],
+        [44, 16],
+        [42, 16],
+        [41, 15],
+        [39, 15],
+        [38, 14],
+        [36, 14],
+        [35, 13],
+        [33, 13],
+        [32, 12],
+        [20, 12],
+        [19, 13],
+        [17, 13],
+        [16, 14],
+        [14, 14],
+        [13, 15],
+        [-4, 15]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [30, 90]
+    }
+  ]
 }

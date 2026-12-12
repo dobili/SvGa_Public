@@ -37,9 +37,9 @@
     "#prrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrp#",
     "#ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
     "#ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "#rrrrrrrrrrrrrrrrrrpprrrrrrrrrrrrrrrrrrrrpprrrrrrrrrrrrrrrrrrrrrrrrrrrr#",
     "#rrrrrrrrrrrrrrrrrrpprrrrrrrrrrrrrrrrrrrrpprrrrrrrrrrrrrrrrrrrrrrrrrrrr#",
@@ -1244,7 +1244,10 @@
     }
   ],
   "figuren": [
-    { "name": "botWgmTanaka", "feld": [54, 44] }
+    {
+      "name": "botWgmTanaka",
+      "feld": [54, 44]
+    }
   ],
   "belebung": [
     {
@@ -1485,5 +1488,35 @@
     "landhaus"
   ],
   "datei": "karten/silicon-bay-altstadt.json",
-  "jahreszeit": "winter_mild"
+  "jahreszeit": "winter_mild",
+  "sperren": [
+    [0, 23],
+    [0, 24],
+    [0, 25],
+    [71, 23],
+    [71, 24],
+    [71, 25]
+  ],
+  "verkehr": [
+    {
+      "name": "altstadtstrasse",
+      "art": "auto",
+      "route": [
+        [-4, 25],
+        [75, 25]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [20, 60]
+    }
+  ]
 }

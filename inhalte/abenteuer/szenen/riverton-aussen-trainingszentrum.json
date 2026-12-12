@@ -38,9 +38,9 @@
     "#.............ppppppppppppppppppppppppppppppppppppppppppppp.....ee.....#",
     "#.............ppppppppppppppppppppppppppppppppppppppppppppp.....ee.....#",
     "#gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "#gggggggggggggggggggggggggggggggggggggggggggggggggsssssgggggggggggggggg#",
     "#gggggggggggggpppppppppppppppppgggggggggggggggggggsssssssssssssssssssss#",
     "#gggggggggggggpppppppppppppppppgggggggggggggggggggsssssssssssssssssssss#",
@@ -73,7 +73,10 @@
     "#########################################################pp#~~~~~~~~####"
   ],
   "objekte": [
-    { "moebel": "wc5Wegweiser", "feld": [56, 51] },
+    {
+      "moebel": "wc5Wegweiser",
+      "feld": [56, 51]
+    },
     {
       "moebel": "cc4Gleis",
       "feld": [0, 1],
@@ -559,7 +562,10 @@
       "moebel": "rv12LaternePlakat",
       "feld": [56, 44]
     },
-    { "moebel": "rv12BlechschildAnleger", "feld": [58, 45] },
+    {
+      "moebel": "rv12BlechschildAnleger",
+      "feld": [58, 45]
+    },
     {
       "moebel": "pw7Kiefer",
       "feld": [18, 46],
@@ -1484,7 +1490,8 @@
     {
       "moebel": "rv12Besen",
       "feld": [13, 52],
-      "versatz": [-10, 2]    },
+      "versatz": [-10, 2]
+    },
     {
       "moebel": "rv12Skateboard",
       "feld": [53, 33],
@@ -1548,7 +1555,10 @@
     {
       "name": "schuppenTuer",
       "feld": [16, 53],
-      "eigenschaften": { "ankunft": "16,54", "blick": "unten" }
+      "eigenschaften": {
+        "ankunft": "16,54",
+        "blick": "unten"
+      }
     },
     {
       "name": "pavillonEingang",
@@ -1577,7 +1587,10 @@
     }
   ],
   "figuren": [
-    { "name": "botJohanna", "feld": [52, 33] },
+    {
+      "name": "botJohanna",
+      "feld": [52, 33]
+    },
     {
       "name": "botElla",
       "feld": [20, 11]
@@ -1815,13 +1828,25 @@
       "name": "schaufensterteenager",
       "typ": "statist",
       "feld": [11, 36],
-      "eigenschaften": {"von": "11,36", "bis": "11,36", "tun": "steht vor dem Schaufenster und starrt auf die Tablets", "wann": "tag", "blick": "oben"}
+      "eigenschaften": {
+        "von": "11,36",
+        "bis": "11,36",
+        "tun": "steht vor dem Schaufenster und starrt auf die Tablets",
+        "wann": "tag",
+        "blick": "oben"
+      }
     },
     {
       "name": "schaufensterrentnerin",
       "typ": "statist",
       "feld": [12, 36],
-      "eigenschaften": {"von": "12,36", "bis": "12,36", "tun": "steht vor dem Schaufenster und liest das Plakat", "wann": "tag", "blick": "oben"}
+      "eigenschaften": {
+        "von": "12,36",
+        "bis": "12,36",
+        "tun": "steht vor dem Schaufenster und liest das Plakat",
+        "wann": "tag",
+        "blick": "oben"
+      }
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
@@ -1840,6 +1865,47 @@
   "markierung": ["s"],
   "wasserton": "kanal",
   "sperren": [
-    [33, 17]
+    [33, 17],
+    [0, 23],
+    [0, 24],
+    [0, 25],
+    [71, 23],
+    [71, 24],
+    [71, 25]
+  ],
+  "verkehr": [
+    {
+      "name": "hauptstrasse",
+      "art": "auto",
+      "route": [
+        [-4, 25],
+        [75, 25]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [20, 60]
+    },
+    {
+      "name": "hauptstrasseBusse",
+      "art": "bus",
+      "route": [
+        [-4, 25],
+        [75, 25]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": ["bus_5"],
+      "takt": [90, 180]
+    }
   ]
 }

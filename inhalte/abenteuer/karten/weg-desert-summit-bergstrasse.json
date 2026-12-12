@@ -10,8 +10,8 @@
  "height": 130,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 357,
+ "nextlayerid": 6,
+ "nextobjectid": 359,
  "layers": [
   {
    "id": 1,
@@ -24681,6 +24681,104 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 357,
+     "name": "serpentine",
+     "type": "verkehr",
+     "x": 288,
+     "y": -64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "18,-4;18,34,1;4,34,1;4,66,1;33,66,1;33,94,1;4,94,1;4,122,1;44,122"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red,dots_auto"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "30,90"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "id": 358,
+     "name": "serpentineBus",
+     "type": "verkehr",
+     "x": 288,
+     "y": -64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "18,-4;18,34,1;4,34,1;4,66,1;33,66,1;33,94,1;4,94,1;4,122,1;44,122"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "bus_6,bus_1"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "120,240"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -24760,6 +24858,11 @@
    "name": "sperren",
    "type": "string",
    "value": "1,6;2,6;1,7;2,7;1,20;2,20;1,21;2,21;3,21;38,23;37,24;38,24;3,25;37,25;38,25;1,26;3,26;36,26;1,27;2,27;36,27;37,27;38,27;1,30;2,30;37,30;38,30;1,31;2,31;37,31;38,31;1,34;2,34;1,35;2,35;1,36;2,36;1,37;2,37;37,42;38,42;37,43;38,43;37,44;37,45"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"s\",\"von\":-4,\"bis\":34,\"links\":288,\"rechts\":336,\"linie\":312.0},{\"a\":\"w\",\"von\":4,\"bis\":18,\"oben\":544,\"unten\":592,\"linie\":568.0},{\"a\":\"s\",\"von\":34,\"bis\":66,\"links\":64,\"rechts\":112,\"linie\":88.0},{\"a\":\"w\",\"von\":4,\"bis\":33,\"oben\":1024,\"unten\":1072,\"linie\":1048.0},{\"a\":\"s\",\"von\":66,\"bis\":94,\"links\":528,\"rechts\":576,\"linie\":552.0},{\"a\":\"w\",\"von\":4,\"bis\":33,\"oben\":1504,\"unten\":1552,\"linie\":1528.0},{\"a\":\"s\",\"von\":94,\"bis\":122,\"links\":64,\"rechts\":112,\"linie\":88.0},{\"a\":\"w\",\"von\":4,\"bis\":44,\"oben\":1920,\"unten\":1968,\"linie\":1944.0}]"
   }
  ]
 }

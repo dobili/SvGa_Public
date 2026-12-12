@@ -55,10 +55,27 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "objekte": [
-    { "moebel": "rq12BlechdoseBlatt", "feld": [99, 13], "versatz": [4, 10], "wenn": "nicht gefundenFormular1857" },
-    { "moebel": "fz11TraktorRechts", "feld": [37, 12], "bauteil_ok": true },
-    { "moebel": "pdEimer", "feld": [50, 16], "versatz": [-2, 2] },
-    { "moebel": "pdEimer", "feld": [50, 17], "versatz": [3, -4] },
+    {
+      "moebel": "rq12BlechdoseBlatt",
+      "feld": [99, 13],
+      "versatz": [4, 10],
+      "wenn": "nicht gefundenFormular1857"
+    },
+    {
+      "moebel": "fz11TraktorRechts",
+      "feld": [37, 12],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "pdEimer",
+      "feld": [50, 16],
+      "versatz": [-2, 2]
+    },
+    {
+      "moebel": "pdEimer",
+      "feld": [50, 17],
+      "versatz": [3, -4]
+    },
     {
       "moebel": "ccKorn",
       "feld": [3, 1],
@@ -3341,7 +3358,10 @@
       "moebel": "wg4Zettelschild",
       "feld": [25, 16]
     },
-    { "moebel": "wg12OrtsschildTafel", "feld": [3, 10] },
+    {
+      "moebel": "wg12OrtsschildTafel",
+      "feld": [3, 10]
+    },
     {
       "moebel": "wg5Wegweiser",
       "feld": [51, 16]
@@ -3754,7 +3774,11 @@
       "auf": "flohmarktTischA",
       "versatz": [5, 3]
     },
-    { "moebel": "mf8FlohmarktTischB", "feld": [92, 23], "id": "flohmarktTischB" },
+    {
+      "moebel": "mf8FlohmarktTischB",
+      "feld": [92, 23],
+      "id": "flohmarktTischB"
+    },
     {
       "moebel": "mf8FlohmarktTischC",
       "feld": [96, 22]
@@ -4696,8 +4720,16 @@
       "moebel": "ccKorn",
       "feld": [38, 5]
     },
-    { "moebel": "ccBankerlampe", "auf": "flohmarktTischB", "versatz": [-18, -2] },
-    { "moebel": "ccBankerlampe", "auf": "flohmarktTischB", "versatz": [-2, -2] }
+    {
+      "moebel": "ccBankerlampe",
+      "auf": "flohmarktTischB",
+      "versatz": [-18, -2]
+    },
+    {
+      "moebel": "ccBankerlampe",
+      "auf": "flohmarktTischB",
+      "versatz": [-2, -2]
+    }
   ],
   "ausloeser": [
     {
@@ -4767,7 +4799,10 @@
       "feld": [87, 21],
       "sitzt": "unten"
     },
-    { "name": "botClara", "feld": [68, 18] },
+    {
+      "name": "botClara",
+      "feld": [68, 18]
+    },
     {
       "name": "pratt",
       "feld": [6, 14]
@@ -4910,5 +4945,85 @@
   ],
   "zustand_der_karte": "wegMapleCedarTafelBestanden",
   "wasserton": "bach",
-  "sperren": [[93, 7]]
+  "sperren": [[93, 7]],
+  "verkehr": [
+    {
+      "name": "landstrasseOst",
+      "art": "auto",
+      "route": [
+        [-4, 17],
+        [11, 17],
+        [12, 16],
+        [14, 16],
+        [15, 15],
+        [29, 15],
+        [30, 16],
+        [32, 16],
+        [33, 17],
+        [40, 17],
+        [41, 18],
+        [43, 18],
+        [44, 19],
+        [46, 19],
+        [47, 20],
+        [54, 20],
+        [55, 19],
+        [57, 19],
+        [58, 18],
+        [60, 18],
+        [61, 17],
+        [123, 17]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [30, 90]
+    },
+    {
+      "name": "landstrasseWest",
+      "art": "auto",
+      "route": [
+        [123, 15],
+        [66, 15],
+        [65, 16],
+        [63, 16],
+        [62, 17],
+        [60, 17],
+        [59, 18],
+        [42, 18],
+        [41, 17],
+        [39, 17],
+        [38, 16],
+        [36, 16],
+        [35, 15],
+        [28, 15],
+        [27, 14],
+        [25, 14],
+        [24, 13],
+        [20, 13],
+        [19, 14],
+        [17, 14],
+        [16, 15],
+        [-4, 15]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
+      "takt": [30, 90]
+    }
+  ]
 }

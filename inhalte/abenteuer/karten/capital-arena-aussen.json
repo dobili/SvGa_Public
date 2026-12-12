@@ -10,8 +10,8 @@
  "height": 60,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 179,
+ "nextlayerid": 6,
+ "nextobjectid": 181,
  "layers": [
   {
    "id": 1,
@@ -2904,7 +2904,6 @@
     4,
     4,
     0,
-    0,
     4,
     4,
     4,
@@ -2983,8 +2982,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -3063,8 +3060,6 @@
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
@@ -3143,7 +3138,12 @@
     4,
     4,
     4,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     4,
     4,
@@ -18522,6 +18522,104 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 179,
+     "name": "arenastrasse",
+     "type": "verkehr",
+     "x": -64,
+     "y": 608,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,38;83,38"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "20,60"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "id": 180,
+     "name": "arenastrasseBusse",
+     "type": "verkehr",
+     "x": -64,
+     "y": 608,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-4,38;83,38"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "bus_1,bus_4,bus_5"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "90,180"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -18596,6 +18694,16 @@
    "name": "kennung",
    "type": "string",
    "value": "capitalArena.aussen"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "0,36;79,36;0,37;79,37;0,38;79,38"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":-4,\"bis\":83,\"oben\":576,\"unten\":624,\"linie\":600.0}]"
   },
   {
    "name": "geraeuschquellen",

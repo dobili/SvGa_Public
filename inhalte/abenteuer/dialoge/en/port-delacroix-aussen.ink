@@ -119,7 +119,7 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
+In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzug>ankunft
 Go, {held}. In six months you've come further than I did in twenty-five years. #sprecher:mutter #stimmung:laechelt
 I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 * [Hug Mom]
@@ -127,6 +127,7 @@ I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 // Szenenbild (29.11.2026): Die Fahrt im Wüstenzug, bis der Übergang zum Canyonpfad wechselt.
 // Lektorat 1.12.2026: Wer Célestes Partie (Ambrose spricht wieder) noch nicht hatte, fährt mit
 // geschlossenem Deckel; sonst sprach Ambrose im Zug, bevor er bei Henri sein Schweigen bricht.
+You get on. #sprecher:erzaehler #fahrzeug:wuestenzug>abfahrt:held
 {celesteNachPartieGesehen:
     On the train the violin case lies on the seat beside you. The lid is open. #sprecher:erzaehler #szenenbild:wuestenzug
     Ambrose and you talk little. It's the silence of two who have quarreled and want to start over. #sprecher:erzaehler

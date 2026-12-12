@@ -232,7 +232,14 @@
         },
         "fahrzeug": {
           "description": "uebergang: Fahrt mit Zug, Bus, Fähre oder Boot. Danach kommt der Held zu Fuß an und steigt nicht mit dem Rad aus (Wunsch des Autors 11.12.2026, oberwelt/radfahrt.ts); das Rad steht danach wie gewohnt bereit. Reisen über reise() im Dialog und die Schnellreise gelten immer als Fahrt.",
-          "type": "boolean"
+          "oneOf": [
+            { "type": "boolean" },
+            {
+              "description": "Name einer Story-Route auf der Karte dieses Auslösers (Szenenfeld verkehr, story): Wer hier ankommt, kommt mit diesem Fahrzeug, das bis zum Halt fährt; der Held steigt an der Tür aus (Vorschlag S2 12.12.2026, app/src/abenteuer/oberwelt/fahrzeugregie.ts). Gilt beim Abfahren hier wie true.",
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9]*$"
+            }
+          ]
         },
         "nachher": {
           "description": "uebergang mit dialog: Der Dialog läuft nach dem Wechsel auf der Zielkarte (Ankunft zu Fuß, die beschreibt, was dort zu sehen ist; die Kamera kann dorthin schwenken). Gilt `wenn` nicht, läuft er wie sonst vor dem Wechsel, und der Held bleibt.",

@@ -288,9 +288,10 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     {begleiter == "juno":Juno ist schon bei dir. Zu Fuß, am Fluss entlang.|Juno wartet an der Landstraße. Zu Fuß, am Fluss entlang.} #sprecher:erzaehler
     -> END
 - else:
-    Der Bus nach Cedar Creek steht an der Haltestelle, der Motor läuft. Der Fahrer nickt dir zu. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle
+    Der Bus nach Cedar Creek steht an der Haltestelle, der Motor läuft. Der Fahrer nickt dir zu. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 }
 * [Einsteigen]
+    Du steigst ein. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
     Der Bus fährt los, die Landstraße entlang nach Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END

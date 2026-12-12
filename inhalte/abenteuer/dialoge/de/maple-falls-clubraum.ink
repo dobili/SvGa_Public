@@ -496,7 +496,7 @@ Und ein Matt in eins, das hab ich selbst gefunden. #sprecher:juno #stimmung:laec
 // Jetzt warten sie unsichtbar in der Tür (orte.json, auftritt.wartet „nicht victorGesehen“), kommen
 // mit dem #gehe der Erzählzeile herein (Hale zum Coach, {rivale} ans Fenster) und gehen am Ende
 // durch die Tür hinaus (#gehe:…>schule, oberwelt/auftrittsbild.ts).
-Ein schwarzer Wagen hält vor der Schule. Ein Mann steigt aus, ein Telefon am Ohr, ein zweites in der Hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen
+Ein schwarzer Wagen hält vor der Schule. Ein Mann steigt aus, ein Telefon am Ohr, ein zweites in der Hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen #fahrzeug:schwarzerWagen>ankunft>aus:haleClub
 Dann steht er in der Tür und kommt herein, hinter ihm {rivalin:ein Mädchen|ein Junge}. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
 Coach Delgado hat die Trainingsjacke bis oben zugezogen. #sprecher:erzaehler
 Der Mann gibt jedem die Hand, auch dir. Er hat ein freundliches, müdes Gesicht. #sprecher:erzaehler #gehe:haleClub>held

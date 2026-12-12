@@ -1728,8 +1728,8 @@
     },
     "cr12Holzente": {
       "quelle": "spiel/eigene/holzente.png",
-      "quelle_fein": "spiel/eigene/f2/holzente.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/holzente.png",
+      "fein": 1.5,
       "breite": 16,
       "sichtbar_breite": 10,
       "hoehe": 16,

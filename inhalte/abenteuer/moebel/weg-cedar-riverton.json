@@ -47,8 +47,8 @@
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_zeder_schmal.png",
-      "quelle_fein": "spiel/eigene/f2/natur_zeder_schmal.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/natur_zeder_schmal.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 80,
       "maske_fein": [
@@ -366,8 +366,8 @@
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_wurzelstock.png",
-      "quelle_fein": "spiel/eigene/f2/natur_wurzelstock.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/natur_wurzelstock.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "maske_fein": [

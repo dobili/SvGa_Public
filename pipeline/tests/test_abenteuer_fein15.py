@@ -33,9 +33,9 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 WURZEL = Path(__file__).resolve().parents[2]
 GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bilder.json"
 FEIN = 1.5
-# Stand 12.12.2026 nach der Wahl des Autors zu Mappe 3 („bei allen Faktor 2“, privat werkzeuge/fein2.py;
-# übrig: ohne Rohbild, zu grob, Fassung kippt, Gründe in arbeit/fein2/bericht.json); sinkt nur.
-OBERGRENZE = 74
+# Stand 12.12.2026 nach der Wahl des Autors zu Mappe 3 (45 Ausnahmen 2× und 2,5×, privat werkzeuge/fein2.py;
+# drei davon ersetzen ein 1×-Bild, Gründe in arbeit/fein2/bericht.json); sinkt nur.
+OBERGRENZE = 77
 # Wahl des Autors 11.12.2026 (Mappe 2): diese Teile bleiben 1× (Bildname ohne Endung).
 # Kaffeekiosk, Lattentor offen und Waschanlage: Gemini-Neuzeichnung auf der Prüfseite „heute lassen“.
 WAHL_ALT = {
@@ -118,15 +118,16 @@ def ohne_feine_fassung() -> list[str]:
     )
 
 
-# Wahl des Autors 12.12.2026: Gemini-Bilder 2-fach. Noch 1,5-fach sind Gebäude (nicht in Mappe 3) und die
-# Sonderfälle aus privat arbeit/fein2/bericht.json; neue Einträge kommen mit `fein: 2`. Sinkt nur.
-OBERGRENZE_15 = 125
+# Wahl des Autors 12.12.2026 (Mappe 3): Gemini bis 1,5-fach; Ausnahmen 2× und 2,5× nur nach der Liste der
+# Mappe (privat arbeit/fein2/wahl_mappe3.json). Die Zahl der Einträge mit feinerer Fassung steht hier fest,
+# damit keine Ausnahme ohne Wahl hinzukommt.
+AUSNAHMEN_FEINER = {2.0: 40, 2.5: 11}
 
 
-def test_neue_gemini_teile_zweifach():
-    """Kein neuer Katalogeintrag mit `fein: 1.5`: Die Zahl darf nur sinken (Ziel: nur noch Gebäude)."""
-    anderthalb = sorted(n for n, e in lade_moebel().items() if e.get("fein") == FEIN)
-    assert len(anderthalb) == OBERGRENZE_15, f"{len(anderthalb)} mit fein 1.5 (Obergrenze nachziehen)"
+def test_ausnahmen_feiner_nur_nach_mappe3():
+    """Einträge mit fein 2 oder 2,5: genau die gewählten (neue Ausnahmen brauchen die Wahl des Autors)."""
+    zahlen = {f: sum(1 for e in lade_moebel().values() if e.get("fein") == f) for f in AUSNAHMEN_FEINER}
+    assert zahlen == AUSNAHMEN_FEINER
 
 
 def test_gemini_teile_mit_feiner_fassung():

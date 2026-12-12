@@ -39,8 +39,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_jungtanne.png",
-      "quelle_fein": "spiel/eigene/f2/natur_jungtanne.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f25/natur_jungtanne.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 48,
       "maske_fein": [
@@ -1320,8 +1320,8 @@
     },
     "wdsPoolKakteen": {
       "quelle": "spiel/eigene/pool_kakteen.png",
-      "quelle_fein": "spiel/eigene/f2/pool_kakteen.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/pool_kakteen.png",
+      "fein": 1.5,
       "breite": 96,
       "hoehe": 64,
       "kollision": true,
@@ -1363,8 +1363,8 @@
     },
     "wds20WegweiserErde": {
       "quelle": "spiel/eigene/wegweiser_erde.png",
-      "quelle_fein": "spiel/eigene/f2/wegweiser_erde.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/wegweiser_erde.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

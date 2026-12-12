@@ -8,8 +8,8 @@
     },
     "pw30Campingstuhl": {
       "quelle": "spiel/eigene/campingstuhl.png",
-      "quelle_fein": "spiel/eigene/f2/campingstuhl.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/campingstuhl.png",
+      "fein": 1.5,
       "sitzkante": 0.45,
       "breite": 16,
       "hoehe": 32,
@@ -109,8 +109,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_kiefer_hoch.png",
-      "quelle_fein": "spiel/eigene/f2/natur_kiefer_hoch.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/natur_kiefer_hoch.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 96,
       "maske_fein": [
@@ -181,8 +181,8 @@
       "zustand": "neu",
       "stil": "natur",
       "quelle": "spiel/eigene/natur_fichte_gross.png",
-      "quelle_fein": "spiel/eigene/f2/natur_fichte_gross.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/natur_fichte_gross.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 96,
       "maske_fein": [

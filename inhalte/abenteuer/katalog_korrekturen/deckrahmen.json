@@ -2437,6 +2437,7 @@
   "wc14GleisbogenAb": [0, 1, 46, 48],
   "wc14GleisbogenAuf": [2, 0, 48, 46],
   "wc15GleisbogenKleinObenRechts": [2, 0, 64, 60],
+  "wc15GleisbogenKleinRechtsUnten": [2, 1, 64, 64],
   "wc15GleisbogenLinksUnten": [0, 1, 77, 80],
   "wc15GleisbogenObenRechts": [2, 0, 80, 76],
   "wc5Ast": [0, 6, 16, 13],

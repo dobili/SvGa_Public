@@ -1,3 +1,8 @@
+Stand: 12.12.2026 morgens (Haupt-Chat): **0.3.201** auf beta (0.3.200 wurde nicht ausgeliefert:
+der Cloudflare-Build brach sofort ab, vermutlich weil zugleich Builds anderer Zweige liefen).
+Gemalte Fahrzeuge am Halt blenden aus, solange das Story-Fahrzeug ihrer Route da ist (S4);
+Fernbus Crossroads hält vor dem Wartehäuschen (S1). App 5456, Verkehr und Karten 752 grün.
+
 Stand: 12.12.2026 früh (Haupt-Chat): **0.3.200** auf beta. Verkehr im Spiel (S4): fahrende
 Autos, Busse und Züge auf 21 Außenkarten, Spurlage gemessen (hintere Spur Räder knapp über dem
 Mittelstrich, vordere knapp über dem Bordstein), Halt vor Figuren und anderen Fahrzeugen, Routen

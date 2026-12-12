@@ -1490,7 +1490,7 @@
       ],
       "enden": ["rand", "rand"],
       "story": true,
-      "halt": [4, 22],
+      "halt": [2, 22],
       "bilder": ["fernbus"]
     }
   ]

@@ -19681,6 +19681,11 @@
        "value": "stadt"
       },
       {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_grey,pkw_blue,pkw_green_2"
+      },
+      {
        "name": "gegen",
        "type": "string",
        "value": "2"
@@ -19782,6 +19787,11 @@
    "name": "sperren",
    "type": "string",
    "value": "18,24;0,26;0,27;0,28;1,57;2,57"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":0,\"bis\":52,\"oben\":416,\"unten\":464,\"linie\":440.0}]"
   }
  ]
 }

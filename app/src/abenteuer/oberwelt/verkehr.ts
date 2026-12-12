@@ -131,8 +131,28 @@ function neuesTempo(f: Fahrzeug, frei: boolean, dt: number): number {
 }
 
 /** Bewegt ein Fahrzeug; hält an `haltBei` (Story-Fahrt). Ausgabe: true, wenn es ganz am Ende ist. */
+/**
+ * Felder unter den Fahrzeugen anderer Routen (Kreuzungen, Einfahrten über die Gegenspur), die `f`
+ * beachten muss. Warum (Foto 12.12.2026, Tankstelle Desert Springs): Zwei Autos verschiedener
+ * Routen fuhren übereinander. Damit sich zwei an einer Kreuzung nicht gegenseitig festhalten, gibt
+ * das jüngere (höhere id) einem stehenden älteren nicht nach: Das ältere fährt zuerst.
+ */
+function fremdeFahrzeuge(f: Fahrzeug, v: Verkehr): Belegt {
+  const felder = new Set<string>();
+  for (const a of v.fahrzeuge) {
+    if (a === f || a.route.name === f.route.name) continue;
+    if (a.tempo === 0 && a.id > f.id) continue;
+    for (let d = -a.laenge / 2; d <= a.laenge / 2; d += 1) {
+      const feld = feldVon(lageBei(a.route, a.strecke + d));
+      felder.add(`${feld.x},${feld.y}`);
+    }
+  }
+  return (x, y) => felder.has(`${x},${y}`);
+}
+
 function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
-  const frei = wegFrei(f, v, belegt);
+  const fremd = fremdeFahrzeuge(f, v);
+  const frei = wegFrei(f, v, (x, y) => belegt(x, y) || fremd(x, y));
   f.tempo = neuesTempo(f, frei, dt);
   let neu = f.strecke + f.tempo * dt;
   // Nie näher als der Mittenabstand an das Fahrzeug davor, auch nicht mit dem Bremsweg.

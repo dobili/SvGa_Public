@@ -86,3 +86,30 @@ def test_bogenhalbmesser_als_dritter_wert():
         "verkehr": [{"name": "zug", "route": [[0, 2], [5, 2, 30], [5, 0]], "enden": ["rand", "rand"]}]
     }
     assert "Bogenhalbmesser" in "\n".join(verkehrsbefunde(zu_gross, ZEILEN))
+
+
+def test_fahrbahnen_aus_dem_raster():
+    """Querschnitt einer Straße: Bordsteine aus dem Raster, Mittelstrich aus asphaltMitte oder Mitte."""
+    from pipeline.abenteuer.kartenfahrbahn import fahrbahnen
+
+    zeilen = ["pppppp", "ssssss", "mmmmmm", "ssssss", "pppppp", "......"]
+    boeden = {"p": "pflaster", "s": "asphalt", "m": "asphaltMitte"}
+    szene = {"boeden": boeden, "verkehr": [{"name": "a", "art": "auto", "route": [[0, 3], [5, 3]]}]}
+    assert fahrbahnen(szene, zeilen) == [
+        {"a": "w", "von": 0, "bis": 5, "oben": 16, "unten": 64, "linie": 40.0}
+    ]
+    ohne_strich = ["pppp", "ssss", "ssss", "ssss", "pppp"]
+    szene["verkehr"][0]["route"] = [[0, 1], [3, 1]]
+    assert fahrbahnen(szene, ohne_strich)[0]["linie"] == 40.0
+    zug = {"boeden": boeden, "verkehr": [{"name": "z", "art": "zug", "route": [[0, 3], [5, 3]]}]}
+    assert fahrbahnen(zug, zeilen) == []
+
+
+def test_fahrbahnen_der_routen_szenen():
+    """Jede Straßenroute der Szenen liegt auf einer gemessenen Fahrbahn (waagrecht), Beispiel Diner."""
+    from pipeline.abenteuer.kartenfahrbahn import fahrbahnen
+
+    diner = json.loads((INHALTE / "szenen" / "weg-desert-summit-diner.json").read_text(encoding="utf-8"))
+    assert {"a": "w", "von": 0, "bis": 149, "oben": 240, "unten": 288, "linie": 264.0} in fahrbahnen(
+        diner, diner["raster"]
+    )

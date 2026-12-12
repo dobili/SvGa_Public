@@ -7,6 +7,7 @@ Module sie ohne Kreisimport teilen; ``kartenbau`` gibt sie weiter.
 """
 
 from pipeline.abenteuer.figurzustand import figureigenschaften
+from pipeline.abenteuer.kartenfahrbahn import fahrbahneigenschaften
 from pipeline.abenteuer.kartenverkehr import verkehrsbefunde, verkehrsebene
 from pipeline.abenteuer.kollisionfein import REIHENTRENNER, frei_im_raster
 from pipeline.abenteuer.kollisionfein import eigenschaften as feineigenschaften
@@ -258,6 +259,7 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
     ]
     # Gemalte Sperren und Freigaben (kollisionspinsel.py); die App liest sie in oberwelt/begehbar.ts.
     eigenschaften += pinseleigenschaften(szene) + feineigenschaften(zeilen, szene)
+    eigenschaften += fahrbahneigenschaften(szene, zeilen)  # Spurlage im Verkehr (kartenfahrbahn.py)
     return {
         **{
             k: vorlage[k]

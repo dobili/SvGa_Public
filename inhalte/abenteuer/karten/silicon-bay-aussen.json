@@ -21339,6 +21339,11 @@
        "name": "dichte",
        "type": "string",
        "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_green_2,pkw_red,pkw_blue"
       }
      ]
     }
@@ -21422,6 +21427,11 @@
    "name": "jahreszeit",
    "type": "string",
    "value": "winter_mild"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":1,\"bis\":67,\"oben\":528,\"unten\":592,\"linie\":560.0}]"
   }
  ]
 }

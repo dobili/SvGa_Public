@@ -14,6 +14,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
+import { liesFahrbahnen, spurlage, type Fahrbahn } from "./fahrbahn";
 import { fusskachel } from "./heldkoerper";
 import { geglaettet } from "./verkehrsbogen";
 import type { Moebel } from "./moebel";
@@ -21,14 +22,12 @@ import {
   bildnummer,
   fahrzeuglaenge,
   gleislage,
-  himmelVon,
   KUPPLUNG_PX,
   ladeFahrzeugbilder,
   teileVon,
   VORGABEBILDER,
   wagenlaenge,
   type Fahrzeugbild,
-  type Gleislage,
 } from "./fahrzeugbogen";
 import {
   FAHRZEUGLAENGE,
@@ -58,19 +57,6 @@ const PLATZHALTER_FARBE = 0x8a3b2e;
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
 const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
-
-/**
- * Lage eines Wagens auf der Straße: Räder genau auf der Unterkante seiner Spurreihe, nie tiefer.
- * Warum (Hauptchat 11.12.2026, Foto Diner): 4 px tiefer, damit der Körper mittig wirkt, ragten
- * die Räder in die Reihe daneben, und das Auto stand auf Held und Begleitung. Die Seitenansicht
- * (etwa 26 px) ist höher als eine Spur (16 px); dass das Dach über die Mittellinie reicht, ist
- * die Draufsicht von schräg oben, wie bei Figuren.
- */
-function strassenlage(b: Fahrzeugbild, l: Lage, k: number): Gleislage {
-  const unten = b.angabe.unten[himmelVon(l.richtung)] ?? b.angabe.zelle;
-  const fuss = (l.y + 1) * k;
-  return { x: (l.x + 0.5) * k, y: fuss - (unten - b.angabe.mitte[1]), tiefe: fuss };
-}
 
 /** Die nächste der vier Hauptrichtungen zu einem Winkel (Züge, Gleisstücke nur waagrecht/senkrecht). */
 function gleisrichtung(winkel: number): Lage["richtung"] {
@@ -125,6 +111,8 @@ export class Verkehrsschicht {
   /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
   private bereit = false;
+  /** Gemessene Straßenquerschnitte der Karte (fahrbahn.ts): Autos liegen in ihrer Spur. */
+  private readonly fahrbahnen: readonly Fahrbahn[];
   private uhr = 0;
 
   constructor(
@@ -135,6 +123,7 @@ export class Verkehrsschicht {
     private readonly held: Phaser.Physics.Arcade.Sprite,
   ) {
     this.verkehr = neuerVerkehr(routenMitGegenverkehr(karte), Math.random, (b) => this.laenge(b));
+    this.fahrbahnen = liesFahrbahnen(karte);
     this.gruppe = szene.physics.add.staticGroup();
     szene.physics.add.collider(held, this.gruppe);
     if (!szene.textures.exists(PLATZHALTER)) this.erzeugePlatzhalter();
@@ -291,7 +280,7 @@ export class Verkehrsschicht {
       // wechselt der Wagen einmal von O auf N statt schräg über dem Sand zu schweben.
       const l = zug ? { ...echt, richtung: gleisrichtung(echt.winkel) } : echt;
       vorn -= lang + KUPPLUNG_PX / k;
-      const lage = (zug && gleislage(b.angabe, l, k)) || strassenlage(b, l, k);
+      const lage = (zug && gleislage(b.angabe, l, k)) || spurlage(b, l, k, this.fahrbahnen);
       bild.setFrame(bildnummer(b.angabe, l.richtung, this.uhr));
       bild.setPosition(lage.x, lage.y).setDepth(lage.tiefe);
       bild.setAlpha(randblende(f.route, strecke));

@@ -194,6 +194,35 @@ describe("Fahrzeuge", () => {
     }
   });
 
+  it("Kreuzung: Fahrzeuge verschiedener Routen fahren nicht übereinander, keins bleibt hängen", () => {
+    const quer: Route = {
+      ...HAUPTSTRASSE,
+      name: "quer",
+      punkte: [
+        { x: 12, y: 30 },
+        { x: 12, y: 10 },
+      ],
+      radien: [0, 0],
+    };
+    const v = neuerVerkehr([HAUPTSTRASSE, quer], () => 0.99);
+    const a = setzeEin(v, HAUPTSTRASSE, NIEMAND);
+    const b = setzeEin(v, quer, NIEMAND);
+    if (a) a.strecke = 8;
+    if (b) b.strecke = 5;
+    let naechster = Infinity;
+    for (let t = 0; t < 12; t += DT) {
+      schrittVerkehr(v, DT, GANZE_KARTE, NIEMAND);
+      if (a && b)
+        naechster = Math.min(
+          naechster,
+          Math.hypot(lageVon(a).x - lageVon(b).x, lageVon(a).y - lageVon(b).y),
+        );
+    }
+    expect(naechster).toBeGreaterThan(1);
+    expect(a?.strecke ?? 0).toBeGreaterThan(14);
+    expect(b?.strecke ?? 0).toBeGreaterThan(9);
+  });
+
   it("Takt: höchstens so viele Fahrzeuge je Route, wie die Dichte erlaubt", () => {
     const highway = { ...HAUPTSTRASSE, takt: [1, 1] as const, hoechstens: 2, tempo: 0.5 };
     const v = neuerVerkehr([highway], () => 0);

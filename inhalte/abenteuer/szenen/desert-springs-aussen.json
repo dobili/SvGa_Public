@@ -1252,18 +1252,6 @@
       "bilder": ["pkw_grey", "pkw_orange", "pkw_red"]
     },
     {
-      "name": "wuestenzugAusfahrt",
-      "art": "zug",
-      "route": [
-        [56, 25],
-        [56, 12]
-      ],
-      "enden": ["station", "station"],
-      "dichte": "land",
-      "takt": [240, 480],
-      "bilder": ["lok+personenwagen+personenwagen"]
-    },
-    {
       "name": "wuestenzugEinfahrt",
       "art": "zug",
       "route": [

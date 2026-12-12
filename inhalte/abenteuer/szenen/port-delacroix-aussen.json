@@ -1452,7 +1452,7 @@
       "name": "zumHafen",
       "art": "auto",
       "route": [
-        [0, 28],
+        [-4, 28],
         [52, 28]
       ],
       "enden": ["rand", "station"],

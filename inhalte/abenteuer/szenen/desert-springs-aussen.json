@@ -1229,7 +1229,7 @@
       "name": "zurTankstelle",
       "art": "auto",
       "route": [
-        [0, 20],
+        [-4, 20],
         [36, 20],
         [38, 18],
         [38, 14]
@@ -1245,7 +1245,7 @@
         [39, 14],
         [39, 17],
         [38, 18],
-        [0, 18]
+        [-4, 18]
       ],
       "enden": ["station", "rand"],
       "dichte": "stadt",
@@ -1255,7 +1255,7 @@
       "name": "wuestenzugEinfahrt",
       "art": "zug",
       "route": [
-        [59, 4],
+        [63, 4],
         [34, 4]
       ],
       "enden": ["rand", "station"],

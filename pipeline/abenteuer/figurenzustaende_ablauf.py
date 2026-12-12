@@ -36,20 +36,12 @@ WARTET_AUF_BILD: dict[tuple[str, str], str] = {
     # werkzeuge/pixellab_lieferung_2611.py).
     # Pruitts Rennreihe kam am 8.12.2026 (PixelLab, privat ki-roh/pruitt-rennen-0812.zip).
     # Miras Rennreihe kam am 8.12.2026 (PixelLab, privat ki-roh/mira-rennen-0812.zip).
-    ("ambrose", "stuhl"): "N3423 Nr. 1: Fels am Felsbogen und Ölkanister; bis dahin steht er (9.12.2026)",
-    ("kapitaen", "boden"): (
-        "Befund 37: Ruben (Bild kapitaen) sitzt am Kai in Lockport auf dem Poller, vorher als "
-        "Statist; seit 10.12.2026 Figur, bis zum Bodenbild steht er (S3)"
-    ),
-    ("gideon", "stuhl"): "N3423: Gideon am Bett (Erinnerung Siedlung); bis dahin steht er (9.12.2026)",
-    ("victoria", "stuhl"): "N3423: Rivalin in Hütte, Saloon und Finale; bis dahin steht sie (9.12.2026)",
-    ("zeitungsjunge", "stuhl"): (
-        "Junge aus dem Notzelt (Bild des Zeitungsjungen), Benefiz-Simultan Port Delacroix Brett 2; "
-        "Bogen ohne Zustände, Sitzbild nur mit PixelLab; bis dahin steht er (S2, 10.12.2026)"
-    ),
+    # Ambrose, Gideon, Victoria und der Zeitungsjunge auf dem Stuhl, der Kapitän am Boden kamen am
+    # 12.12.2026 (PixelLab, privat werkzeuge/zustaende_1212.py, 50 Generierungen).
 }
 # Wünsche, die der Text nur deshalb als Stehen erzählt, weil das Bild fehlt (strenge Prüfung Akt 3
-# und 4, 9.12.2026; Liste N3423): Figur (Ink-Name), Zustand, Stelle.
+# und 4, 9.12.2026; Liste N3423): Figur (Ink-Name), Zustand, Stelle. Seit 12.12.2026 sind alle vier
+# Bilder da; die Stellen dürfen sitzen (Text und Szene: S2), dann hier streichen.
 TEXTWUENSCHE: tuple[tuple[str, str, str], ...] = (
     ("gideon", "stuhl", "erinnerung-siedlung (Gideon setzt sich ans Bett)"),
     ("ambrose", "stuhl", "weg-delacroix-desert (Fels am Felsbogen), desert-springs-garage (Ölkanister)"),

@@ -90,7 +90,8 @@
     },
     {
       "moebel": "wds6Windrad",
-      "feld": [115, 4]
+      "feld": [114, 1],
+      "versatz": [9, 0]
     },
     {
       "moebel": "wds6Wohnwagen",
@@ -108,7 +109,7 @@
     {
       "moebel": "wds6Brett",
       "auf": "tisch",
-      "versatz": [-10, 8]
+      "versatz": [-2, 16]
     },
     {
       "moebel": "wds6Reifen",
@@ -382,6 +383,7 @@
     {
       "moebel": "wsrLkw",
       "feld": [1, 7],
+      "versatz": [0, 11],
       "spiegeln": true,
       "id": "testteamLaster",
       "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"

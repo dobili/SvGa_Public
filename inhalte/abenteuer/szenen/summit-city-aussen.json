@@ -742,8 +742,7 @@
     {
       "moebel": "wds6Pinie",
       "feld": [76, 14],
-      "versatz": [15, 2],
-      "spiegeln": true
+      "versatz": [15, 2]
     },
     {
       "moebel": "wds6PinieB",
@@ -867,8 +866,7 @@
     {
       "moebel": "wds6Pinie",
       "feld": [75, 35],
-      "versatz": [11, 5],
-      "spiegeln": true
+      "versatz": [11, 5]
     },
     {
       "moebel": "ntFichte",

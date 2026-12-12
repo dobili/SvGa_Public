@@ -148,7 +148,8 @@
     {
       "moebel": "wds6Pinie",
       "feld": [8, 18],
-      "versatz": [-8, 0]
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",

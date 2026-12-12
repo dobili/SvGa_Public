@@ -49,6 +49,9 @@
       "versatz": [0, 34],
       "zuschnitt": [0, 40, 0, 29],
       "kollision": false,
+      "vorn": true,
+      "sortierlinie": 83,
+      "teilbereiche": [],
       "id": "brueckeHinten"
     },
     {
@@ -57,6 +60,9 @@
       "versatz": [33, 52],
       "zuschnitt": [129, 67, 33, 4],
       "kollision": false,
+      "vorn": true,
+      "sortierlinie": 92,
+      "teilbereiche": [],
       "id": "pfeilerObenLinks"
     },
     {
@@ -65,6 +71,9 @@
       "versatz": [129, 52],
       "zuschnitt": [129, 67, 33, 4],
       "kollision": false,
+      "vorn": true,
+      "sortierlinie": 92,
+      "teilbereiche": [],
       "id": "pfeilerObenRechts"
     },
     {
@@ -1171,7 +1180,11 @@
     [50, 21],
     [51, 21],
     [56, 21],
-    [57, 21]
+    [57, 21],
+    [50, 19],
+    [51, 19],
+    [56, 19],
+    [57, 19]
   ],
   "boeden": {
     "f": "felsbodenRot",

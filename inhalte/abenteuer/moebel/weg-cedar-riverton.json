@@ -43,6 +43,7 @@
     "wc5ZederSchmal": {
       "kollision": true,
       "art": "baum",
+      "wind": "rechts",
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_zeder_schmal.png",

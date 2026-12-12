@@ -338,7 +338,7 @@
   },
   {
     "karte": "wegDesertSummit.hinterzimmer",
-    "feld": [6, 2],
+    "feld": [5, 3],
     "radius": 3,
     "knoten": "blick_wegDesertSummit_hinterzimmer_tafel"
   },

@@ -1,3 +1,9 @@
+Stand: 12.12.2026 abends (Haupt-Chat): **0.3.204** auf beta. Mappe 3 Pixeldichte nach Wahl des
+Autors (Empfehlung übernommen): 40 Gemini-Bilder feiner (30 × fein 2, 10 × fein 2,5) mit
+Farbangleich, 5 bleiben mit Grund (S3); App zeichnet fein 2 und 2,5, Umriss und Sitzplatz feiner
+Bilder in Spielpixeln (Fehler bei 11 Sitzmöbeln mit fein 1,5 behoben, S4). Ungleiche Spalten bei
+Zoom 3 sind laut Autor in Ordnung („passt so“). Build-Filter bei Cloudflare wirkt (0.3.203 gebaut).
+
 Stand: 12.12.2026 mittags (Haupt-Chat): **0.3.203** auf beta (0.3.202 wurde nicht gebaut, weil
 „Builds for Preview branches“ aus war; jetzt an mit Zweigfilter im Build-Befehl, siehe
 docs/spiel/BETA_ANLEITUNG.md). Befunde des Autors vom 12.12.: Tunnelwände bündig, Brücke J. H. 1879

@@ -18,6 +18,9 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
+VAR sturmErlebt = false
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR buchseiten = 0
 VAR finchFiguren = 0
@@ -160,7 +163,8 @@ Wir nennen sie den Twister. Sie steht immer genau da, wo du hinwolltest. #sprech
 -> ray_angebot
 
 === ray_angebot ===
-Der Himmel wird grün. Ab in den Keller! #sprecher:rayCastillo #stimmung:lacht
+{sturmErlebt:Der Wind lässt noch nicht nach. Noch eine unten im Keller?|Der Himmel wird grün. Ab in den Keller!} #sprecher:rayCastillo #stimmung:lacht
+~ sturmErlebt = true
 + [„Spielen wir mit dem Twister.“]
     Unten ein Tisch, ein Brett und eine Holzente. Über euch heult der Wind. #sprecher:erzaehler
     ~ beginnePartie("wegSummitCrossroads.entenschach")
@@ -266,6 +270,10 @@ Am Zaun hängt ein dickes Büschel braunes Fell. #sprecher:erzaehler
 === sturmkeller ===
 {varianteEntenschachGelernt:
     Die Klappe zum Sturmkeller steht offen. Unten ein Tisch, ein Brett und eine Holzente. #sprecher:erzaehler
+    {tageszeit == "abend" or tageszeit == "nacht":
+        Unten ist es dunkel, der Keller ist leer. Abends spielt man drüben am Geysir. #sprecher:erzaehler
+        -> END
+    }
     + [Hinuntersteigen und mit Ray spielen]
         -> ray_angebot
     + [Weitergehen]
@@ -288,8 +296,13 @@ Der Steg führt zurück, bergauf nach Summit City. #sprecher:erzaehler
 {geysirblitzBelohnt: -> geysirblitz_danach}
 {wegSummitCrossroadsGeysirblitzBestanden: -> geysirblitz_ende}
 {geysirblitzGesehen: -> geysirblitz_angebot}
+{tageszeit == "abend" or tageszeit == "nacht":
+    Die Bänke auf der Plattform sind leer. Die Schulklasse kommt morgen früh wieder. #sprecher:erzaehler
+    -> END
+}
 ~ geysirblitzGesehen = true
-Auf der Plattform am großen Geysir sitzt eine Schulklasse auf den Bänken, Bretter auf den Knien. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
+Auf der Plattform am großen Geysir liegen Bretter auf den leeren Bänken; die Schulklasse sammelt sich gerade bei ihrer Lehrerin. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     Ich bin Bell, die Rangerin hier. Du kommst genau richtig. #sprecher:bell #stimmung:froh
@@ -312,14 +325,14 @@ Sechs Endspiele. Wer fertig ist, bevor das Wasser kommt, bekommt mein Abzeichen 
 
 === geysirblitz_ende ===
 ~ geysirblitzBelohnt = true
-Hinter dir zischt es, dann steigt eine weiße Säule in den Himmel. Die Klasse jubelt. #sprecher:erzaehler
+Hinter dir zischt es, dann steigt eine weiße Säule in den Himmel. Bell jubelt wie ein Kind. #sprecher:erzaehler
 Fertig vor dem Wasser. Das schaffen nicht viele. #sprecher:bell #stimmung:froh
 Bell steckt dir ein Abzeichen aus Messing an die Jacke. #sprecher:erzaehler
 ~ gibFund("rangerabzeichen")
 -> END
 
 === geysirblitz_danach ===
-{~Die Klasse fragt, ob du nächstes Jahr wiederkommst.|Old Patience ist pünktlich. Pünktlicher als jeder Bus.|Am Infobrett hängt ein Antrag. Lies ihn, wenn du dich ärgern willst.} #sprecher:bell #stimmung:laechelt
+{~Die Klasse hat gefragt, ob du nächstes Jahr wiederkommst.|Old Patience ist pünktlich. Pünktlicher als jeder Bus.|Am Infobrett hängt ein Antrag. Lies ihn, wenn du dich ärgern willst.} #sprecher:bell #stimmung:laechelt
 -> END
 
 === geysir_ausbruch ===

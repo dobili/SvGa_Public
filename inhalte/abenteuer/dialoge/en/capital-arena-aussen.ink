@@ -294,6 +294,8 @@ Two flags in front of the grand staircase, each with a king and the year of the 
 === wanderer_buch ===
 ~ buchGeschenkt = true
 The man with the yellow backpack is holding a bundle of old sheets, freshly bound in a linen cover. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
+I had it bound twice, at the bookbinder's here in the city. One for me, one for whoever found them. #sprecher:wanderer #stimmung:laechelt
 For you. Thirteen sheets were missing, and you've held every one of them in your hands. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:

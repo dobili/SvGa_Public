@@ -52,8 +52,8 @@ export interface Tiledobjekt {
   readonly properties?: readonly { readonly name?: string; readonly value?: unknown }[];
 }
 
-/** Diese Typen der Objektebene sind keine Auslöser (Belebung und Möbel). */
-const KEINE_AUSLOESER: readonly string[] = ["statist", "tier", "moebel"];
+/** Diese Typen der Objektebene sind keine Auslöser (Belebung, Möbel, Verkehrsrouten). */
+const KEINE_AUSLOESER: readonly string[] = ["statist", "tier", "moebel", "verkehr"];
 
 /**
  * Die Auslöser aus den Objekten der Ebene „ausloeser“. Beispiel: { name: "brett", x: 48, y: 32 }

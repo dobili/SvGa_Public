@@ -10,8 +10,8 @@
  "height": 33,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 113,
+ "nextlayerid": 6,
+ "nextobjectid": 115,
  "layers": [
   {
    "id": 1,
@@ -17425,6 +17425,99 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 113,
+     "name": "highway",
+     "type": "verkehr",
+     "x": 0,
+     "y": 272,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "0,17;149,17"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "highway"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_blue,pkw_green,pkw_green_2,pkw_grey,pkw_orange,pkw_red"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "id": 114,
+     "name": "highwayBusse",
+     "type": "verkehr",
+     "x": 0,
+     "y": 272,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "0,17;149,17"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "bus"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "fernbus,fernbus,bus_1"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "40,90"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -17509,6 +17602,11 @@
    "name": "sperren",
    "type": "string",
    "value": "75,9;2,13;3,13;5,13;59,27"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":0,\"bis\":149,\"oben\":240,\"unten\":288,\"linie\":264.0}]"
   }
  ]
 }

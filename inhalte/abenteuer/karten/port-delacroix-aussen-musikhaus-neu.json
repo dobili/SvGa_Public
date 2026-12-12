@@ -10,8 +10,8 @@
  "height": 58,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 248,
+ "nextlayerid": 6,
+ "nextobjectid": 249,
  "layers": [
   {
    "id": 1,
@@ -19643,6 +19643,56 @@
      ]
     }
    ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 248,
+     "name": "zumHafen",
+     "type": "verkehr",
+     "x": 0,
+     "y": 448,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "0,28;52,28"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_grey,pkw_blue,pkw_green_2"
+      },
+      {
+       "name": "gegen",
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    }
+   ]
   }
  ],
  "tilesets": [
@@ -19737,6 +19787,11 @@
    "name": "sperren",
    "type": "string",
    "value": "18,24;0,26;0,27;0,28;1,57;2,57"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":0,\"bis\":52,\"oben\":416,\"unten\":464,\"linie\":440.0}]"
   }
  ]
 }

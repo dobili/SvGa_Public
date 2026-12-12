@@ -10,6 +10,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Die „Nacht der Kreidespringer“ läuft nur abends und nachts; die App setzt tageszeit.
+VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -34,12 +36,17 @@ VAR testteamStand = 0
 === mo ===
 {
 - kreidenachtErledigt: -> mo_danach
+- tageszeit == "morgen" or tageszeit == "tag": -> mo_tags
 - not moGetroffen: -> mo_erstes
 - ausgangCapitalArenaKreidenacht1 == "" or ausgangCapitalArenaKreidenacht1 == "abgebrochen": -> mo_runde1
 - ausgangCapitalArenaKreidenacht2 == "" or ausgangCapitalArenaKreidenacht2 == "abgebrochen": -> mo_runde2
 - ausgangCapitalArenaKreidenacht3 == "" or ausgangCapitalArenaKreidenacht3 == "abgebrochen": -> mo_runde3
 - else: -> mo_victor
 }
+
+=== mo_tags ===
+The Night of the Chalk Knights only starts in the evening. Come back when it's dark. #sprecher:mo #stimmung:laechelt
+-> END
 
 === mo_erstes ===
 ~ moGetroffen = true
@@ -90,7 +97,8 @@ I wouldn't ask why. #sprecher:mo #stimmung:lacht
     Mama Bear takes the point. She says it's the clock. #sprecher:mo #stimmung:lacht
 }
 Round three. Somebody in a hood is sitting right here at this table. #sprecher:mo #stimmung:nachdenklich
-Hasn't said a word, but their clock is already running. #sprecher:mo #stimmung:nachdenklich
+// Plausibilität Nebenquests (11.12.2026): {rivale} steht tagsüber in der Halle; nachts kommt {rv_er} herunter (der Kapuzenspieler ist {rv_er}, mo_victor).
+Just came down the stairs from the arena. Hasn't said a word, but their clock is already running. #sprecher:mo #stimmung:nachdenklich
 + [Play round three]
     ~ beginnePartie("capitalArena.kreidenacht3")
     -> END

@@ -128,7 +128,8 @@ VAR amplatz = true
 ~ tankstelleGesehen = true
 An abandoned gas station, the pumps covered in dust. A brand-new solar panel gleams on the roof. #sprecher:erzaehler
 A sound comes from inside: clack. Pause – clack. #sprecher:erzaehler
-The kids at camp talk about a ghost that plays chess here at night. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Die Quelle steht an der Tür; die Kinder vom Camp haben es hingeschrieben.
+Chalked on the gas station door: “A ghost plays chess here at night. Do not disturb! The kids from Pinewood Camp.” #sprecher:erzaehler
 {ambroseSprichtWieder:
     {not abschiedGesehen:
         Ghosts don't play in gas stations. I should know. #sprecher:ambrose #stimmung:lacht
@@ -165,7 +166,7 @@ Below it a clock starts up: five minutes per side, three seconds per move. A mac
 === greifarm_ende ===
 {z1Fertig: -> END}
 ~ z1Fertig = true
-The arm trembles as soon as the opening is over. Then it sets a metal pawn down in front of you. #sprecher:erzaehler
+The arm trembles as soon as the opening is over. Then a spare metal pawn drops out of its magazine and rolls to your feet. #sprecher:erzaehler
 “Thank you for the game.” #sprecher:greifarm #stimmung:neutral
 ~ gibFund("bauerZ1")
 {ambroseSprichtWieder:

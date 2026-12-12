@@ -92,7 +92,7 @@ export function useAusloeser(
     if (uebergang && a.dialog && a.ziel) {
       // Kein Gespräch mit einer Figur: Ortsvariablen wie in der Szene (regeln/ortstreue.ts).
       setzeVariablen({ ...ortsvariablen(undefined, w.stunde) });
-      dialoge.oeffneUebergang(a.dialog, a.ziel, a.wenn ?? null, a.fahrzeug === true);
+      dialoge.oeffneUebergang(a.dialog, a.ziel, a.wenn ?? null, Boolean(a.fahrzeug));
       return;
     }
     if (uebergang) {

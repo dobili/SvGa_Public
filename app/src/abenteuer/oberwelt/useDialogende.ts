@@ -272,7 +272,7 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     // Wie bisher gewinnt der Übergang, wenn beide da sind (er wechselte zuletzt).
     const wechsel = weiter ?? reise;
     // Nach Zug, Bus, Fähre, Boot oder reise() zu Fuß ankommen (fahrt.ts, 11.12.2026).
-    const fahrt = weiter ? u?.fahrzeug === true : reise !== null;
+    const fahrt = weiter ? Boolean(u?.fahrzeug) : reise !== null;
     if (wechsel && fahrt) fahreNach(k, wechsel.karte, wechsel.ausloeser);
     else if (wechsel) k.wechsleKarte(wechsel.karte, wechsel.ausloeser);
     // Neuer Begleiter (regeln/gefolge.ts), eine neue Fassung der Karte (fassungswechsel.ts) oder eine

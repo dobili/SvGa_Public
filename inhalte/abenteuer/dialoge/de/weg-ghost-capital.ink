@@ -223,6 +223,8 @@ Der Weg führt zurück nach Süden, nach Ghost Town. #sprecher:erzaehler
 }
 ~ weltschachtagBegonnen = true
 Am Ufer steht eine Bühne mit zwei Fahnen, schwarz und weiß. Davor eine lange Tafel mit fünf Brettern. Die Gegner warten im Schatten der Bühne und setzen sich, sobald du anfängst; du kennst jeden von ihnen. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Grund, warum die Gegner aus fünf Städten am See sitzen.
+Sie sind alle unterwegs zur Meisterschaft in der Capital Arena. Die Sonderfähre zum Weltschachtag hat sie hier abgesetzt. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren, Leuchtturmwärter. Heute bin ich auch Schiedsrichter. #sprecher:abe #stimmung:laechelt
@@ -447,7 +449,8 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     ~ wandererSeite02Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        Salz am Rand. Die ist mit der Fähre gefahren, weiter als ich je gekommen bin. #sprecher:wanderer #stimmung:laechelt
+        // Plausibilität Nebenquests (11.12.2026): Er verliert die Seiten selbst unterwegs (wanderer_erstes); diese riss ihm der Wind auf der Fähre weg.
+        Salz am Rand. Die hat mir der Wind auf der Fähre aus der Hand gerissen. Ich dachte, sie ist im See. #sprecher:wanderer #stimmung:laechelt
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1

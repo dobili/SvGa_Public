@@ -132,7 +132,8 @@ Ich opfere den Läufer. #sprecher:mira #stimmung:ernst
 ->->
 
 === mira_wartet_brief ===
-Erst der Brief, dann spielen wir. Bis dahin bin ich im Canyon. #sprecher:mira #stimmung:neutral
+// Plausibilität Nebenquests (11.12.2026): Mira kann vom Brief nichts wissen und steht in der Garage; der Grund ist Dots Bitte.
+Erst Okoro, dann spielen wir. #sprecher:mira #stimmung:neutral
 Dot sagt, du sollst erst zu Mr. Okoro. #sprecher:mira #stimmung:neutral
 -> END
 
@@ -471,7 +472,8 @@ Meine Aufgaben greifen den König an. Langsam, Liebes, wie ein Brief. #sprecher:
 ~ dotOkoroErzaehlt = true
 Du magst alte Sachen, oder? Dein Brett sieht aus, als hätte es Geschichten. #sprecher:dot #stimmung:laechelt
 Mr. Okoro im Antiquariat hat den Kram von einem alten Brückenbauer im Keller. #sprecher:dot #stimmung:nachdenklich
-Kisten voller Briefe. Frag ihn. #sprecher:dot #stimmung:laechelt
+// Plausibilität Nebenquests (11.12.2026): Dot weiß nur, was Okoro erzählt hat; die Briefe sind erst bei ihm eine Überraschung.
+Kisten von der Bahn, sagt er, nie aufgemacht. Frag ihn. #sprecher:dot #stimmung:laechelt
 {not abschiedGesehen:
     Ein Brückenbauer. Hier, in der Wüste. #sprecher:ambrose #stimmung:ueberrascht #pause
 }

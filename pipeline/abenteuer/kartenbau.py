@@ -40,8 +40,8 @@ from pipeline.abenteuer.kartentiled import (  # noqa: F401
     WAND,
     WASSER,
     K,
-    bereichsbefunde,
     sitzrichtung,
+    szenenbefunde,
     tiled,
 )
 from pipeline.abenteuer.kehren import kehrenbefunde
@@ -311,7 +311,7 @@ def baue(pfad: Path) -> list[str]:
     befunde += pruefe_engstellen(szene, zeilen, gesetzt, moebel)[0]
     befunde += pruefe_zusammenhang(szene, zeilen, gesetzt, moebel)
     befunde += kehrenbefunde(szene, zeilen)
-    befunde += bereichsbefunde(szene, zeilen, (ortseintrag(szene["karte"]) or {}).get("ausloeser", []))
+    befunde += szenenbefunde(szene, zeilen, (ortseintrag(szene["karte"]) or {}).get("ausloeser", []))
     befunde += saumbefunde(szene, zeilen, lade(INHALTE / "materialien.json")["boeden"])
     if not ist_archiv(pfad):
         befunde += pruefe_gebaeude(szene, gesetzt, moebel)

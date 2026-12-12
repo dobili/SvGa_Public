@@ -9,6 +9,8 @@
 
 EXTERNAL gibFund(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Dolores sitzt abends auf der Tribüne (Tagesablauf); dort nimmt sie die Kiste an.
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR doloresGetroffen = false
 VAR tuerkeGeheimnisGeloest = false
@@ -28,6 +30,7 @@ VAR amplatz = true
 -> schachautomat
 
 === schachautomat ===
+{tageszeit == "abend" or tageszeit == "nacht": -> schachautomat_abends}
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
 {tuerkeGeheimnisGeloest: -> schachautomat_danach}
 {not doloresGetroffen: -> dolores_erstes_treffen}
@@ -88,7 +91,12 @@ Sag Darlene, die Zuckerwatte geht aufs Haus. Und für dich ist auch was drin. #s
 // woanders hin (oben auf der Tribüne);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== schachautomat_abends ===
+Über dem Automaten liegt eine Decke. Dolores sitzt drüben auf der Tribüne. #sprecher:erzaehler
+-> END
+
 === dolores_unterwegs ===
+{lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
 Dolores sitzt oben auf der Tribüne, den Mantel voller Sterne um die Schultern, und sieht den Lichterketten zu. #sprecher:erzaehler
 Die Puppe hat Feierabend. Morgen darf man wieder raten. #sprecher:dolores #stimmung:laechelt
 -> END

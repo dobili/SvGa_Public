@@ -57,7 +57,8 @@ Workers are putting on a new roof. The sign still leans against the wall, waitin
 === zettel_tuer ===
 On the construction fence next to the entrance, a note in Miss Odile's handwriting is taped up. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
-“Building until spring. Come back when the roof is done.” #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Odile hat die Wüste beim Simultan genannt, der Zettel hängt erst danach (simultanGedankt).
+“Come back when you’re home from the desert. The roof will be done by then.” #sprecher:erzaehler
 Inside, the workers are hammering on the roof. #sprecher:erzaehler
 -> END
 
@@ -69,6 +70,8 @@ Miss Odile, Remy, Lou and Henri are waiting in the doorway. Someone hands you a 
 You hang the sign above the door: “Maison de Musique. Club d'Échecs, depuis 1889.” #sprecher:erzaehler #pause
 Remy plays three notes on the trumpet. Everyone claps. #sprecher:erzaehler
 Since 1889. And once again. #sprecher:odile #stimmung:froh
+// Plausibilität Nebenquests (11.12.2026): Das erste Brett hat einen Geber und einen Grund (der Held hat die Bretter gesammelt).
+Miss Odile takes the board from the first table and gives it to you. You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laechelt
 ~ gibFund("erstesBrettMusikhaus")
 {not abschiedGesehen:
     My father tuned pianos for this house. Now someone plays here again. #sprecher:ambrose #stimmung:froh
@@ -85,7 +88,8 @@ Since 1889. And once again. #sprecher:odile #stimmung:froh
 {not amplatz: -> blaeser_unterwegs}
 {
 - not musikhausOffen:
-    A battered music stand lies in the ruin. Only a brass player practises among crates and tarps; chess comes back once the music house is open again. #sprecher:erzaehler
+    // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
+    A brass player practises in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music house is open again. #sprecher:erzaehler
     -> END
 - not blaeserGetroffen: -> blaeser_regel
 - not (ausgangPortDelacroixSchach960Set1 == "sieg" or ausgangPortDelacroixSchach960Set1 == "remis"): -> blaeser_set1
@@ -121,7 +125,7 @@ Then the band plays the next one. #sprecher:blaeser #stimmung:lacht
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [“Not now.”]
-    The band plays till midnight. So do I. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 === blaeser_set2 ===
@@ -208,7 +212,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [“Not now.”]
-    The band plays till midnight. So do I. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -233,7 +237,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set2")
     -> END
 + [“Not now.”]
-    The band plays till midnight. So do I. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -256,7 +260,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set3")
     -> END
 + [“Not now.”]
-    The band plays till midnight. So do I. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt blaeser zu manchen Stunden

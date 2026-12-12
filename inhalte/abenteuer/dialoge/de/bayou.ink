@@ -13,6 +13,8 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Plausibilität Nebenquests (11.12.2026): Nebel nur morgens (Theron: „Morgens, wenn der Nebel liegt“); die App setzt tageszeit.
+VAR tageszeit = "tag"
 VAR hatGummistiefel = false
 VAR theronGetroffen = false
 VAR varianteNebelschachGelernt = false
@@ -54,7 +56,7 @@ Schach gibt es nicht, weil du den Angreifer oft gar nicht siehst. Wer den König
 ->->
 
 === theron_angebot ===
-Der Nebel liegt noch. Eine Partie, bevor er sich hebt? #sprecher:theron #stimmung:laechelt
+{tageszeit == "morgen":Der Nebel liegt noch. Eine Partie, bevor er sich hebt?|Der Nebel ist weg. Macht nichts: Ich sag dir nur, was deine Figuren sehen. Eine Partie?} #sprecher:theron #stimmung:laechelt
 + [„Spielen wir im Nebel.“]
     ~ beginnePartie("bayou.nebelschach")
     -> END
@@ -104,8 +106,8 @@ Im Nebel ruft man, statt zu sehen. Dann antworten die anderen, und du weißt, wo
     -> END
 }
 ~ bayouNebelGesehen = true
-Über dem Wasser liegt dichter Nebel. Irgendwo platscht etwas, irgendwo ruft ein Vogel. #sprecher:erzaehler
-Du kannst kaum drei Bootslängen weit sehen. So ungefähr fühlt sich Nebelschach an. #sprecher:erzaehler
+{tageszeit == "morgen":Über dem Wasser liegt dichter Nebel. Irgendwo platscht etwas, irgendwo ruft ein Vogel.|Zwischen den Zypressen hängen noch Fetzen vom Morgennebel. Irgendwo platscht etwas, irgendwo ruft ein Vogel.} #sprecher:erzaehler
+{tageszeit == "morgen":Du kannst kaum drei Bootslängen weit sehen. So ungefähr fühlt sich Nebelschach an.|Morgens, sagt man hier, sieht man kaum drei Bootslängen weit. So ungefähr fühlt sich Nebelschach an.} #sprecher:erzaehler
 -> END
 
 === zurueck_delacroix ===

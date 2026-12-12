@@ -38,7 +38,7 @@ VAR lorenVersucht = false
 Die Bretter vor dem Stolleneingang sind nur noch angelehnt. Du schiebst sie zur Seite. Die Laterne wirft einen Kreis auf den Fels. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Pruitt hat die Bretter für euch gelockert, weil ihr am Grab nach dem Fremden gefragt habt;
 // der Zettel sagt, warum im Grubenlogbuch etwas über ihn steht.
-{not logbuchGefunden: Am ersten Balken steckt ein Zettel in Pruitts Schrift: „Für die mit der Laterne. Gideon war Schichtschreiber, er hat auch euren Fremden ins Logbuch geschrieben. Es liegt hinten in der Kammer. Nur bis zur Kammer! Pruitt.“ #sprecher:erzaehler}
+{not logbuchGefunden: Am ersten Balken steckt ein Zettel in Pruitts Schrift: „Für die mit der Laterne. Gideon war Schichtschreiber, er hat auch euren Fremden ins Logbuch geschrieben. Es liegt hinten in der Kammer. Nur bis zur Kammer! Die alte Grubenlampe dürft ihr behalten. Pruitt.“ #sprecher:erzaehler}
 -> END
 
 === logbuch ===
@@ -64,13 +64,14 @@ Daneben steht eine alte Grubenlampe. #sprecher:erzaehler
 
 === lore ===
 {lorenBestanden:
-    Die Lore steht wieder auf ihrem Gleis. Turm hinter den Freibauern, sagt Mr. Pruitt immer. #sprecher:erzaehler
+    Die Lore steht wieder auf ihrem Gleis. Unter den Kreidestrichen steht in Pruitts Schrift: Turm hinter den Freibauern. #sprecher:erzaehler
     -> END
 }
 {lorenVersucht:
     Die Lore steht noch schief auf dem Gleis. Ein paar Kreidestriche hast du verwischt, gelöst sind die Endspiele nicht. #sprecher:erzaehler
 - else:
-    Eine Lore auf dem Gleis. Mr. Pruitt hat Kreidestriche auf die Schwellen gemalt: lauter kleine Endspiele. #sprecher:erzaehler
+    // Plausibilität Nebenquests (11.12.2026): Die Kreidestriche stammen aus Pruitts Jahren als Goldsucher; den Satz liest man darunter.
+    Eine Lore auf dem Gleis. Auf den Schwellen Kreidestriche aus Mr. Pruitts Jahren als Goldsucher: lauter kleine Endspiele. #sprecher:erzaehler
 }
 + [Die Endspiele lösen.]
     ~ beginneAufgaben("goldmine.loren")
@@ -84,7 +85,8 @@ Daneben steht eine alte Grubenlampe. #sprecher:erzaehler
     -> END
 }
 ~ goldaderGefunden = true
-In der Felswand glänzt eine Goldader. Unter einem Stein liegt ein einzelnes Goldkorn. #sprecher:erzaehler
+// Plausibilität Nebenquests (11.12.2026): Pruitt hat dreißig Jahre gesucht; das Korn hat er selbst für die Laternenträger hingelegt.
+In der Felswand glänzt eine dünne Goldader. Darunter liegt ein Goldkorn auf einem Zettel: „Mein erstes und einziges, nach dreißig Jahren. Für euch. P.“ #sprecher:erzaehler
 ~ gibFund("goldkorn")
 -> END
 // <<< Runde 6 (mittel-4)

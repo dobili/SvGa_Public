@@ -13,6 +13,8 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 EXTERNAL beginnePartie(begegnung)
 
+// Plausibilität Nebenquests (11.12.2026): Die Revanche hängt am Ausgang des Finales (setzt die Hülle, R42).
+VAR ausgangCapitalArenaFinale = ""
 VAR okoroGetroffen = false
 VAR dotOkoroErzaehlt = false
 VAR siegelBestanden = false
@@ -186,7 +188,7 @@ Spielt eine Partie. Ihr zwei. Dann sehe ich, wer ihr seid. #sprecher:okoro #stim
 -> kiste_revanche_angebot
 
 === kiste_revanche_angebot ===
-Revanche. Seit dem Finale schulde ich dir eine. #sprecher:victor #stimmung:laechelt
+{ausgangCapitalArenaFinale == "sieg":Revanche. Seit dem Finale schulde ich dir eine.|Noch eine. Seit dem Finale will ich wissen, ob es Glück war.} #sprecher:victor #stimmung:laechelt
 * [„Stell auf.“]
     ~ beginnePartie("desertSprings.revanche")
     {rivale} setzt sich dir gegenüber, so gerade wie die Schrift auf der Karte. #sprecher:erzaehler
@@ -200,7 +202,7 @@ Revanche. Seit dem Finale schulde ich dir eine. #sprecher:victor #stimmung:laech
 === kiste_nach_revanche ===
 {
 - ausgangDesertSpringsRevanche == "sieg":
-    Schon wieder. Du spielst, als wüsstest du vorher, wo ich hinwill. #sprecher:victor #stimmung:lacht
+    {ausgangCapitalArenaFinale == "sieg":Schon wieder.|Diesmal du.} Du spielst, als wüsstest du vorher, wo ich hinwill. #sprecher:victor #stimmung:lacht
 - ausgangDesertSpringsRevanche == "remis":
     Remis. Das trag ich mir ein. Gegen dich ist das ein Ergebnis. #sprecher:victor #stimmung:laechelt
 - else:
@@ -237,7 +239,7 @@ Noch mal. Mit Lineal, wie er. #sprecher:victor #stimmung:ernst
     ~ beginneAufgaben("desertSprings.kisteSieben")
     -> END
 + [„Später.“]
-    Ich bleib so lange hier unten. Es ist kühl, und keiner ruft an. #sprecher:victor #stimmung:laechelt
+    Ich bleib so lange am Lesetisch. Hier ist es kühl, und keiner ruft an. #sprecher:victor #stimmung:laechelt
     -> END
 
 === kiste_ende ===

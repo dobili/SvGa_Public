@@ -10,7 +10,7 @@
  "height": 40,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
+ "nextlayerid": 6,
  "nextobjectid": 233,
  "layers": [
   {
@@ -10308,12 +10308,12 @@
     },
     {
      "id": 160,
-     "name": "cc4Gleis",
+     "name": "wc15GleisbogenLinksUnten",
      "type": "moebel",
      "x": 848,
      "y": 48,
-     "width": 16,
-     "height": 32,
+     "width": 80,
+     "height": 80,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10331,12 +10331,12 @@
     },
     {
      "id": 161,
-     "name": "cc4Gleis",
+     "name": "wc14GleisSenkrecht",
      "type": "moebel",
-     "x": 864,
-     "y": 48,
-     "width": 16,
-     "height": 32,
+     "x": 897,
+     "y": 128,
+     "width": 32,
+     "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10354,12 +10354,12 @@
     },
     {
      "id": 162,
-     "name": "cc4Gleis",
+     "name": "wc14GleisSenkrecht",
      "type": "moebel",
-     "x": 880,
-     "y": 48,
-     "width": 16,
-     "height": 32,
+     "x": 897,
+     "y": 144,
+     "width": 32,
+     "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10377,12 +10377,12 @@
     },
     {
      "id": 163,
-     "name": "cc4Gleis",
+     "name": "wc14GleisSenkrecht",
      "type": "moebel",
-     "x": 896,
-     "y": 48,
-     "width": 16,
-     "height": 32,
+     "x": 897,
+     "y": 160,
+     "width": 32,
+     "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10400,12 +10400,12 @@
     },
     {
      "id": 164,
-     "name": "cc4Gleis",
+     "name": "wc14GleisSenkrecht",
      "type": "moebel",
-     "x": 912,
-     "y": 48,
-     "width": 16,
-     "height": 32,
+     "x": 897,
+     "y": 176,
+     "width": 32,
+     "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10423,75 +10423,6 @@
     },
     {
      "id": 165,
-     "name": "cc4Gleis",
-     "type": "moebel",
-     "x": 928,
-     "y": 48,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 166,
-     "name": "cc4Gleis",
-     "type": "moebel",
-     "x": 944,
-     "y": 48,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 167,
-     "name": "wc15GleisbogenKleinRechtsUnten",
-     "type": "moebel",
-     "x": 896,
-     "y": 128,
-     "width": 64,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 168,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10514,7 +10445,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 166,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10537,7 +10468,7 @@
      ]
     },
     {
-     "id": 170,
+     "id": 167,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10560,7 +10491,7 @@
      ]
     },
     {
-     "id": 171,
+     "id": 168,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10583,7 +10514,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 169,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10606,7 +10537,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 170,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10629,7 +10560,7 @@
      ]
     },
     {
-     "id": 174,
+     "id": 171,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10652,7 +10583,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 172,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10675,7 +10606,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 173,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10698,7 +10629,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 174,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10721,7 +10652,7 @@
      ]
     },
     {
-     "id": 178,
+     "id": 175,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10744,7 +10675,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 176,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10767,7 +10698,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 177,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10790,7 +10721,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 178,
      "name": "wc14GleisSenkrecht",
      "type": "moebel",
      "x": 897,
@@ -10813,7 +10744,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 179,
      "name": "wc15GleisbogenKleinObenRechts",
      "type": "moebel",
      "x": 896,
@@ -10836,7 +10767,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 180,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 304,
@@ -10859,7 +10790,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 181,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 480,
@@ -10882,7 +10813,7 @@
      ]
     },
     {
-     "id": 185,
+     "id": 182,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 320,
@@ -10905,7 +10836,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 183,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 608,
@@ -10928,7 +10859,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 184,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 496,
@@ -10966,7 +10897,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 185,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 548,
@@ -11004,7 +10935,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 186,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 416,
@@ -11027,7 +10958,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 187,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 592,
@@ -11050,7 +10981,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 188,
      "name": "gt21WuestensteinRotGross",
      "type": "moebel",
      "x": 320,
@@ -11073,7 +11004,7 @@
      ]
     },
     {
-     "id": 192,
+     "id": 189,
      "name": "mf4Diner",
      "type": "moebel",
      "x": 139,
@@ -11111,7 +11042,7 @@
      ]
     },
     {
-     "id": 193,
+     "id": 190,
      "name": "rvBahnsteigbank",
      "type": "moebel",
      "x": 320,
@@ -11134,7 +11065,7 @@
      ]
     },
     {
-     "id": 194,
+     "id": 191,
      "name": "rvBahnsteigbank",
      "type": "moebel",
      "x": 528,
@@ -11157,7 +11088,7 @@
      ]
     },
     {
-     "id": 195,
+     "id": 192,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 96,
@@ -11180,7 +11111,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 193,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 96,
@@ -11203,7 +11134,7 @@
      ]
     },
     {
-     "id": 197,
+     "id": 194,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 80,
@@ -11226,7 +11157,7 @@
      ]
     },
     {
-     "id": 198,
+     "id": 195,
      "name": "gt21WuestensteinRotGross",
      "type": "moebel",
      "x": 640,
@@ -11249,7 +11180,7 @@
      ]
     },
     {
-     "id": 199,
+     "id": 196,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 352,
@@ -11272,7 +11203,7 @@
      ]
     },
     {
-     "id": 200,
+     "id": 197,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 208,
@@ -11295,7 +11226,7 @@
      ]
     },
     {
-     "id": 201,
+     "id": 198,
      "name": "ds30PickupAlt",
      "type": "moebel",
      "x": 272,
@@ -11318,7 +11249,7 @@
      ]
     },
     {
-     "id": 202,
+     "id": 199,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 512,
@@ -11341,7 +11272,7 @@
      ]
     },
     {
-     "id": 203,
+     "id": 200,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 672,
@@ -11364,7 +11295,7 @@
      ]
     },
     {
-     "id": 204,
+     "id": 201,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 16,
@@ -11387,7 +11318,7 @@
      ]
     },
     {
-     "id": 205,
+     "id": 202,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 928,
@@ -11410,7 +11341,7 @@
      ]
     },
     {
-     "id": 206,
+     "id": 203,
      "name": "ds13Ortsschild",
      "type": "moebel",
      "x": 16,
@@ -11433,7 +11364,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 204,
      "name": "gt7Haltestelle",
      "type": "moebel",
      "x": 80,
@@ -11456,7 +11387,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 205,
      "name": "dsDotsAuto",
      "type": "moebel",
      "x": 16,
@@ -11484,7 +11415,7 @@
      ]
     },
     {
-     "id": 209,
+     "id": 206,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 116,
@@ -11522,7 +11453,7 @@
      ]
     },
     {
-     "id": 210,
+     "id": 207,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 156,
@@ -11545,7 +11476,7 @@
      ]
     },
     {
-     "id": 211,
+     "id": 208,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 216,
@@ -11568,7 +11499,7 @@
      ]
     },
     {
-     "id": 212,
+     "id": 209,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 164,
@@ -11591,7 +11522,7 @@
      ]
     },
     {
-     "id": 213,
+     "id": 210,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 260,
@@ -11614,7 +11545,7 @@
      ]
     },
     {
-     "id": 214,
+     "id": 211,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 606,
@@ -11637,7 +11568,7 @@
      ]
     },
     {
-     "id": 215,
+     "id": 212,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 612,
@@ -11660,7 +11591,7 @@
      ]
     },
     {
-     "id": 216,
+     "id": 213,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 658,
@@ -11683,7 +11614,7 @@
      ]
     },
     {
-     "id": 217,
+     "id": 214,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 792,
@@ -11706,7 +11637,7 @@
      ]
     },
     {
-     "id": 218,
+     "id": 215,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 751,
@@ -11729,7 +11660,7 @@
      ]
     },
     {
-     "id": 219,
+     "id": 216,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 811,
@@ -11752,7 +11683,7 @@
      ]
     },
     {
-     "id": 220,
+     "id": 217,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 761,
@@ -11775,7 +11706,7 @@
      ]
     },
     {
-     "id": 221,
+     "id": 218,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 845,
@@ -11798,7 +11729,7 @@
      ]
     },
     {
-     "id": 222,
+     "id": 219,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 88,
@@ -11821,7 +11752,7 @@
      ]
     },
     {
-     "id": 223,
+     "id": 220,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 152,
@@ -11844,7 +11775,7 @@
      ]
     },
     {
-     "id": 224,
+     "id": 221,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 216,
@@ -11867,7 +11798,7 @@
      ]
     },
     {
-     "id": 225,
+     "id": 222,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 124,
@@ -11890,7 +11821,7 @@
      ]
     },
     {
-     "id": 226,
+     "id": 223,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 254,
@@ -11913,7 +11844,7 @@
      ]
     },
     {
-     "id": 227,
+     "id": 224,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 788,
@@ -11936,7 +11867,7 @@
      ]
     },
     {
-     "id": 228,
+     "id": 225,
      "name": "wdsPoolKakteen",
      "type": "moebel",
      "x": 112,
@@ -11959,7 +11890,7 @@
      ]
     },
     {
-     "id": 229,
+     "id": 226,
      "name": "sd6Liegestuhl",
      "type": "moebel",
      "x": 144,
@@ -11982,7 +11913,7 @@
      ]
     },
     {
-     "id": 230,
+     "id": 227,
      "name": "sb8Beistelltisch",
      "type": "moebel",
      "x": 176,
@@ -12005,7 +11936,7 @@
      ]
     },
     {
-     "id": 231,
+     "id": 228,
      "name": "ds12Fernschachbrief",
      "type": "moebel",
      "x": 187,
@@ -12028,7 +11959,7 @@
      ]
     },
     {
-     "id": 232,
+     "id": 229,
      "name": "ccSchachbrettKlein",
      "type": "moebel",
      "x": 551,
@@ -12047,6 +11978,122 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 230,
+     "name": "zurTankstelle",
+     "type": "verkehr",
+     "x": 0,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "0,20;36,20;38,18;38,14"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 231,
+     "name": "vonDerTankstelle",
+     "type": "verkehr",
+     "x": 624,
+     "y": 224,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "39,14;39,17;38,18;0,18"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "auto"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "stadt"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "pkw_grey,pkw_orange,pkw_red"
+      }
+     ]
+    },
+    {
+     "id": 232,
+     "name": "wuestenzug",
+     "type": "verkehr",
+     "x": 944,
+     "y": 448,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "59,28;58,28;56,26;56,6;54,4;34,4"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "zug"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "lok+personenwagen+personenwagen"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "240,480"
       }
      ]
     }
@@ -12130,6 +12177,11 @@
    "name": "sperren",
    "type": "string",
    "value": "0,3;59,3;0,4;59,4;0,5;59,5;0,6;59,6;0,7;59,7;0,8;59,8;0,9;59,9;0,10;59,10;0,11;59,11;0,12;59,12;0,13;59,13;0,14;59,14;0,15;59,15;0,16;12,16;59,16;0,17;59,17;59,18;59,19;59,20;0,21;59,21;0,22;59,22;0,23;59,23;0,24;59,24;0,25;59,25;0,26;59,26;0,27;59,27;0,28;59,28;0,29;59,29;0,30;59,30;0,31;59,31;0,32;0,33;0,34;59,34;0,35;59,35;0,36;59,36"
+  },
+  {
+   "name": "fahrbahnen",
+   "type": "string",
+   "value": "[{\"a\":\"w\",\"von\":0,\"bis\":36,\"oben\":288,\"unten\":336,\"linie\":312.0},{\"a\":\"s\",\"von\":14,\"bis\":18,\"links\":608,\"rechts\":672,\"linie\":640.0},{\"a\":\"w\",\"von\":0,\"bis\":38,\"oben\":288,\"unten\":336,\"linie\":312.0}]"
   }
  ]
 }

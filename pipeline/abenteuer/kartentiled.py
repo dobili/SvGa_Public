@@ -7,6 +7,8 @@ Module sie ohne Kreisimport teilen; ``kartenbau`` gibt sie weiter.
 """
 
 from pipeline.abenteuer.figurzustand import figureigenschaften
+from pipeline.abenteuer.kartenfahrbahn import fahrbahneigenschaften
+from pipeline.abenteuer.kartenverkehr import verkehrsbefunde, verkehrsebene
 from pipeline.abenteuer.kollisionfein import REIHENTRENNER, frei_im_raster
 from pipeline.abenteuer.kollisionfein import eigenschaften as feineigenschaften
 from pipeline.abenteuer.kollisionspinsel import eigenschaften as pinseleigenschaften
@@ -117,6 +119,11 @@ def bereichsfelder(ausloeser: dict) -> list[tuple[int, int]]:
     x1, y1, x2, y2 = ausloeser["bereich"]
     felder = [(x, y) for y in range(y1, y2 + 1) for x in range(x1, x2 + 1)]
     return [anker, *[f for f in felder if f != anker]]
+
+
+def szenenbefunde(szene: dict, zeilen: list[str], ortsausloeser: list[dict]) -> list[str]:
+    """Befunde zu Auslöseflächen (bereich) und Verkehr (kartenverkehr.py) in einem Aufruf."""
+    return bereichsbefunde(szene, zeilen, ortsausloeser) + verkehrsbefunde(szene, zeilen)
 
 
 def bereichsbefunde(szene: dict, zeilen: list[str], ortsausloeser: list[dict]) -> list[str]:
@@ -236,6 +243,9 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
             "objects": objekte,
         }
     )
+    # Verkehr in eigener Ebene (kartenverkehr.py; App: oberwelt/verkehrsroute.ts).
+    if verkehr := verkehrsebene(szene, len(layers) + 1, len(objekte) + 1):
+        layers.append(verkehr)
     eigenschaften = [{"name": "kennung", "type": "string", "value": szene["karte"]}]
     eigenschaften += [
         {"name": k, "type": "string", "value": v} for k, v in szene.get("eigenschaften", {}).items()
@@ -249,6 +259,7 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
     ]
     # Gemalte Sperren und Freigaben (kollisionspinsel.py); die App liest sie in oberwelt/begehbar.ts.
     eigenschaften += pinseleigenschaften(szene) + feineigenschaften(zeilen, szene)
+    eigenschaften += fahrbahneigenschaften(szene, zeilen)  # Spurlage im Verkehr (kartenfahrbahn.py)
     return {
         **{
             k: vorlage[k]
@@ -267,8 +278,8 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
         "height": hoehe,
         "tilewidth": K,
         "tileheight": K,
-        "nextlayerid": 5,
-        "nextobjectid": len(objekte) + 1,
+        "nextlayerid": max(5, len(layers) + 1),
+        "nextobjectid": len(objekte) + len(szene.get("verkehr", [])) + 1,
         "layers": layers,
         "tilesets": vorlage["tilesets"],
         "properties": eigenschaften,

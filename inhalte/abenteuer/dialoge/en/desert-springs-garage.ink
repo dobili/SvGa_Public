@@ -131,7 +131,8 @@ I'm going to sacrifice the bishop. #sprecher:mira #stimmung:ernst
 ->->
 
 === mira_wartet_brief ===
-First the letter, then we play. Till then I'll be in the canyon. #sprecher:mira #stimmung:neutral
+// Plausibilität Nebenquests (11.12.2026): Mira kann vom Brief nichts wissen und steht in der Garage; der Grund ist Dots Bitte.
+First Okoro, then we play. #sprecher:mira #stimmung:neutral
 Dot says you should go see Mr. Okoro first. #sprecher:mira #stimmung:neutral
 -> END
 
@@ -470,7 +471,8 @@ My puzzles attack the king. Slowly, honey, like a letter. #sprecher:dot #stimmun
 ~ dotOkoroErzaehlt = true
 You like old things, don't you? Your board looks like it has stories. #sprecher:dot #stimmung:laechelt
 Mr. Okoro at the antiquarian bookshop has an old bridge builder's stuff in his basement. #sprecher:dot #stimmung:nachdenklich
-Boxes full of letters. Ask him. #sprecher:dot #stimmung:laechelt
+// Plausibilität Nebenquests (11.12.2026): Dot weiß nur, was Okoro erzählt hat; die Briefe sind erst bei ihm eine Überraschung.
+Crates from the railroad, he says, never opened. Ask him. #sprecher:dot #stimmung:laechelt
 {not abschiedGesehen:
     A bridge builder. Here, in the desert. #sprecher:ambrose #stimmung:ueberrascht #pause
 }

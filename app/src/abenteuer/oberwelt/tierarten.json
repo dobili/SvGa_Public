@@ -17,7 +17,7 @@
     "fasan"
   ],
   "natuerlich": {
-    "erklaerung": "Natürliche Verhalten je Tiergruppe (Befund des Autors 12.12.2026: Rehe und Kühe saßen). Prüfung: tierverhalten.test.ts; App und Bilder (S3) nutzen dieselben Namen, „liegen“ für Huftiere statt „sitzen“.",
+    "erklaerung": "Natürliche Verhalten je Tiergruppe (Befund des Autors 12.12.2026: Rehe und Kühe saßen). Prüfung: tierverhalten.test.ts. Die Namen sind die Verhalten der App; bei Reh, Hirsch und Ziege zeigt „sitzen“ das liegende Tier (Bild von S3, 12.12.2026), darum gehören sie zu „huftiere_liegend“.",
     "voegel": {
       "arten": [
         "taube",
@@ -56,33 +56,16 @@
       ]
     },
     "huftiere": {
-      "arten": [
-        "kuh",
-        "pferd",
-        "pony",
-        "esel",
-        "schaf",
-        "ziege",
-        "reh",
-        "hirsch",
-        "bison",
-        "schimmel",
-        "schwein"
-      ],
-      "verhalten": ["stehen", "grasen", "liegen", "schlafen", "ausweichen", "rennen", "folgen"]
+      "arten": ["kuh", "pferd", "pony", "esel", "schaf", "bison", "schimmel", "schwein"],
+      "verhalten": ["stehen", "grasen", "schlafen", "ausweichen", "rennen", "folgen"]
+    },
+    "huftiere_liegend": {
+      "arten": ["reh", "hirsch", "ziege"],
+      "verhalten": ["stehen", "grasen", "sitzen", "schlafen", "ausweichen", "rennen", "folgen"]
     },
     "haustiere": {
       "arten": ["hund", "dackel", "katze"],
-      "verhalten": [
-        "sitzen",
-        "liegen",
-        "schlafen",
-        "stehen",
-        "folgen",
-        "ausweichen",
-        "flitzen",
-        "rennen"
-      ]
+      "verhalten": ["sitzen", "schlafen", "stehen", "folgen", "ausweichen", "flitzen", "rennen"]
     },
     "kleintiere": {
       "arten": [
@@ -114,7 +97,7 @@
     },
     "wassertiere": {
       "arten": ["alligator", "robbe", "delfin", "qualle", "hecht"],
-      "verhalten": ["schwimmen", "liegen", "schlafen", "stehen"]
+      "verhalten": ["schwimmen", "schlafen", "stehen"]
     },
     "flieger": {
       "arten": ["schmetterling", "libelle", "fledermaus"],

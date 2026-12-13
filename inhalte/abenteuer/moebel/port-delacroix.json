@@ -721,18 +721,17 @@
       "maske_fein": [
         "........",
         "........",
-        "#######.",
-        "#######.",
-        "########",
-        "########",
-        "########",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         "########",
         "########",
         "########",
         "########",
         ".#######"
-      ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      ]
     },
     "pd6Holzscheite": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_3.png",
@@ -1898,11 +1897,11 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein": [
-        "..##........",
-        ".######.....",
-        ".######.....",
-        ".#####.#....",
-        ".########...",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
         ".#########..",
         ".##########.",
         ".##########.",
@@ -1910,8 +1909,7 @@
         ".#######.#..",
         ".#.#######..",
         "...#####...."
-      ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      ]
     },
     "pd6KlavierPlane": {
       "quelle": "spiel/eigene/klavier_plane.png",

@@ -2780,7 +2780,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -5367,7 +5367,7 @@
      "id": 11,
      "name": "botKiki",
      "type": "figur",
-     "x": 112,
+     "x": 80,
      "y": 352,
      "width": 16,
      "height": 16,
@@ -5428,7 +5428,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,24"
+       "value": "17,25"
       },
       {
        "name": "bis",
@@ -5442,7 +5442,7 @@
      "name": "buster",
      "type": "statist",
      "x": 128,
-     "y": 320,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -5466,12 +5466,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "8,20"
+       "value": "8,21"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "8,20"
+       "value": "8,21"
       },
       {
        "name": "blick",
@@ -5537,7 +5537,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "24,13"
+       "value": "23,12"
       },
       {
        "name": "bis",
@@ -6899,7 +6899,7 @@
      "id": 65,
      "name": "n6Lichtermast",
      "type": "moebel",
-     "x": 48,
+     "x": 32,
      "y": 240,
      "width": 16,
      "height": 48,
@@ -6991,22 +6991,27 @@
      "id": 69,
      "name": "n6Lichterkette",
      "type": "moebel",
-     "x": 64,
+     "x": 40,
      "y": 241,
-     "width": 64,
-     "height": 16,
+     "width": 96,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 249
+       "value": 257
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 1.5
       }
      ]
     },
@@ -11393,7 +11398,7 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "22,10;22,11;39,23"
+   "value": "22,10;22,11;7,21;39,23"
   },
   {
    "name": "geraeuschquellen",

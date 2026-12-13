@@ -1556,6 +1556,8 @@
       "stil": "rustikal",
       "blick": "unten",
       "hinweis": "Heustadel aus Lärchenbrettern mit Schindeldach (Gemini 1.12.2026, Sichtprüfung: statt des zweiten Fährhauses)",
+      "maske": [".....", "####.", "####.", "####.", "####.", "####."],
+      "sortierlinie": 88,
       "maske_fein": [
         "....................",
         "....................",
@@ -1580,11 +1582,10 @@
         "..###############...",
         "..###############...",
         "..###############...",
-        "..#####.....#####..."
+        "..###############..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
-      "maske": [".....", "####.", "####.", "####.", "####.", "####."],
-      "sortierlinie": 88
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[28, 92, 50, 96]]); Füße bleiben unter der Fassadenunterkante",
+      "tuer": [[2, 6]]
     },
     "sc12Schachuhr": {
       "quelle": "spiel/eigene/schachuhr_klein.png",

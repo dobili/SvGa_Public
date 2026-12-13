@@ -240,8 +240,8 @@
     },
     {
       "moebel": "mf12JukeboxAn",
-      "feld": [7, 4],
-      "versatz": [10, 11]
+      "feld": [8, 3],
+      "versatz": [0, 27]
     },
     {
       "moebel": "mf5Hocker",

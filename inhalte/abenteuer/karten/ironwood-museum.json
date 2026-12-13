@@ -1175,7 +1175,7 @@
      "name": "botMarco",
      "type": "figur",
      "x": 336,
-     "y": 128,
+     "y": 112,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1196,8 +1196,8 @@
      "id": 9,
      "name": "besucherin",
      "type": "statist",
-     "x": 256,
-     "y": 112,
+     "x": 240,
+     "y": 80,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1206,12 +1206,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,7"
+       "value": "15,5"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "21,7"
+       "value": "17,5"
       },
       {
        "name": "tun",
@@ -1681,7 +1681,7 @@
      "name": "iw27Postsaecke",
      "type": "moebel",
      "x": 192,
-     "y": 160,
+     "y": 176,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -1690,7 +1690,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 200
       },
       {
        "name": "kollision",

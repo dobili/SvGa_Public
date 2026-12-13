@@ -208,7 +208,7 @@ function nachUhr(welt, st, karte, objekte, gilt) {
       (o.y ?? 0) / KACHEL,
     ]);
     const amplatz = amPlatz(block.feld || [], felder, innen);
-    // Eigener Dialog am Platz (Block `figur`, 13.12.2026): Joss am Steintisch → jossAbend.
+    // Eigener Dialog am Platz (Block `figur`, 13.12.2026): Sol am Drachentisch → solFest.
     neu.push({
       name: block.figur || p,
       typ: "figur",

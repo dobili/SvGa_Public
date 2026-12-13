@@ -219,7 +219,7 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "mf12InnentuerHolz",
+      "moebel": "mf12InnentuerHolzDurchgang",
       "feld": [19, 8],
       "an_wand": true
     },
@@ -321,13 +321,13 @@
   "figuren": [
     {
       "name": "coachBibliothek",
-      "feld": [15, 4],
-      "blick": "links"
+      "feld": [14, 3],
+      "blick": "unten"
     },
     {
       "name": "samBibliothek",
-      "feld": [14, 4],
-      "blick": "links"
+      "feld": [13, 3],
+      "blick": "unten"
     },
     {
       "name": "okafor",

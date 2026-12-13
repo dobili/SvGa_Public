@@ -1221,8 +1221,8 @@
      "id": 11,
      "name": "coachBibliothek",
      "type": "figur",
-     "x": 240,
-     "y": 64,
+     "x": 224,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1231,7 +1231,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "links"
+       "value": "unten"
       }
      ]
     },
@@ -1239,8 +1239,8 @@
      "id": 12,
      "name": "samBibliothek",
      "type": "figur",
-     "x": 224,
-     "y": 64,
+     "x": 208,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1249,7 +1249,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "links"
+       "value": "unten"
       }
      ]
     },
@@ -2294,7 +2294,7 @@
     },
     {
      "id": 56,
-     "name": "mf12InnentuerHolz",
+     "name": "mf12InnentuerHolzDurchgang",
      "type": "moebel",
      "x": 304,
      "y": 128,

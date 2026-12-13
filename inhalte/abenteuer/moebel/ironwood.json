@@ -672,17 +672,18 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw8Absperrpfosten": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_71.png",
@@ -2165,18 +2166,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineGlasfunke": {
       "quelle": "spiel/eigene/vitrine_glasfunke_tief_voll.png",
@@ -2189,18 +2191,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineLeer": {
       "quelle": "spiel/eigene/vitrine_leer_tief_voll.png",
@@ -2805,18 +2808,19 @@
       "art": "kiste",
       "zustand": "alt",
       "stil": "klassisch",
+      "hinweis": "zwei Postsäcke von 1866 auf einem Holzsockel (Kartenblick Mu4) (Gemini D6, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
+      "sortierlinie": 24,
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        "...##...",
+        "..####..",
+        ".######.",
+        ".######.",
+        "########",
         "########",
         "########",
         "########"
       ],
-      "hinweis": "zwei Postsäcke von 1866 auf einem Holzsockel (Kartenblick Mu4) (Gemini D6, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
-      "sortierlinie": 24
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw27Duschkabinen": {
       "quelle": "spiel/eigene/duschkabinen.png",

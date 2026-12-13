@@ -26,6 +26,7 @@ import { moebellage } from "./moebellage";
 import type { Moebelform } from "./moebelform";
 import type { Dachangabe } from "./winter";
 import { dachfein, feinheit, zugeschnitten } from "./feinbild";
+import { starteDampfloop, type Dampfangabe } from "./dampfloop";
 
 /** Eine Angabe aus daten/moebel.json im Paket. */
 export interface Moebelangabe {
@@ -83,6 +84,8 @@ export interface Moebelangabe {
   readonly teilbereiche?: readonly Teilbereich[];
   /** Rechtecke im Bild: Fuß darin → Held über dem Bild (bauteilregeln.py, teilbereiche.ts). */
   readonly boden_bereiche?: readonly (readonly [number, number, number, number])[];
+  /** Dampfphase über einem Geysir: blendet reihum mit den anderen Phasen über (dampfloop.ts). */
+  readonly dampf?: Dampfangabe;
 }
 
 /** Wo ein Möbel auf einem Bogen liegt. */
@@ -318,6 +321,7 @@ export function stelleMoebelAuf(
     if (m.deckkraft !== undefined) bild.setAlpha(m.deckkraft); // nur das Bild, Kollision bleibt
     if (erstes?.ganz) bild.setDepth(erstes.tiefe);
     merke?.(m, bild);
+    if (m.angabe.dampf) starteDampfloop(szene, bild, m.angabe.dampf, m.deckkraft ?? 1);
     if (!(m.kollision ?? m.angabe.kollision)) continue;
     if (m.angabe.maske_fein) {
       // Feine Maske (Karteneditor 1.6): zusammengefasste Zellen, der Held stößt an der Kante an.

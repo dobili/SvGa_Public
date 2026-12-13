@@ -124,7 +124,7 @@ def ohne_feine_fassung() -> list[str]:
 AUSNAHMEN_FEINER = {2.0: 40, 2.5: 11}
 # Einträge mit fein 1.5 (Gebäude, Teile der Wahl „heute“ mit 1,5-Fassung; dazu die vier Hütten Summit
 # City, 12.12.2026 abends); steht fest wie oben.
-ANDERTHALB = 225
+ANDERTHALB = 233
 
 
 def test_ausnahmen_feiner_nur_nach_mappe3():

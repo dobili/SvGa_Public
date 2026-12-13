@@ -1049,13 +1049,14 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
+        "..####..",
+        "..####..",
         ".#####..",
         ".#####..",
         ".#####..",
         "..####.."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4RundholzMittel": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Trunk_Load_Medium_Vertical_16x16.png",
@@ -1097,19 +1098,20 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".#....#.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         ".#######",
         ".#######",
         ".#######",
         ".#######",
         "........",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4RegalC": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_69.png",
@@ -1146,19 +1148,20 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".#....#.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         ".#######",
         ".#######",
         ".#######",
         ".#######",
         "........",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4Zeitungsregal": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_72.png",
@@ -1508,14 +1511,15 @@
       "stil": "laendlich",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
+        "...##...",
+        "..####..",
+        ".######.",
         ".######.",
         ".######.",
         ".######.",
         ".######."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4Briefkasten": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Mailbox_1.png",
@@ -1957,7 +1961,17 @@
       "art": "tisch",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "ohne_maske_fein": "Gegenprobe: feine Maske öffnet eine abgeschlossene Fläche (feinmasken_pruefung)"
+      "maske_fein": [
+        "........",
+        "........",
+        "..####..",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        "........"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (Teil 6, Verifizierer Teil 1 ok): Held weder dahinter noch darauf; Szene von S1 vorbereitet (b64c4abe1)"
     },
     "cc5Tuer": {
       "quelle": "spiel/generic/generic_073.png",

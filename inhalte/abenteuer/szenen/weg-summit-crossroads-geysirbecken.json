@@ -712,108 +712,456 @@
       "feld": [10, 24]
     },
     {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [10, 24],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [10, 24],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [10, 24],
+      "vorn": true
+    },
+    {
       "moebel": "sx9GeysirKlein",
       "feld": [10, 31]
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf1",
+      "feld": [10, 31],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf2",
+      "feld": [10, 31],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf3",
+      "feld": [10, 31],
+      "vorn": true
     },
     {
       "moebel": "sx7Geysir",
       "feld": [16, 32]
     },
     {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [16, 32],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [16, 32],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [16, 32],
+      "vorn": true
+    },
+    {
       "moebel": "sx7Geysir",
       "feld": [4, 32]
+    },
+    {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [4, 32],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [4, 32],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [4, 32],
+      "vorn": true
     },
     {
       "moebel": "sx9GeysirKlein",
       "feld": [8, 38]
     },
     {
+      "moebel": "sx9GeysirKleinDampf1",
+      "feld": [8, 38],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf2",
+      "feld": [8, 38],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf3",
+      "feld": [8, 38],
+      "vorn": true
+    },
+    {
       "moebel": "sx7Geysir",
       "feld": [21, 49]
+    },
+    {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [21, 49],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [21, 49],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [21, 49],
+      "vorn": true
     },
     {
       "moebel": "sx7Geysir",
       "feld": [6, 60]
     },
     {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [6, 60],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [6, 60],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [6, 60],
+      "vorn": true
+    },
+    {
       "moebel": "sx9GeysirKlein",
       "feld": [2, 61]
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf1",
+      "feld": [2, 61],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf2",
+      "feld": [2, 61],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf3",
+      "feld": [2, 61],
+      "vorn": true
     },
     {
       "moebel": "sx7Geysir",
       "feld": [11, 61]
     },
     {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [11, 61],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [11, 61],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [11, 61],
+      "vorn": true
+    },
+    {
       "moebel": "sx7Geysir",
       "feld": [18, 65]
+    },
+    {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [18, 65],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [18, 65],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [18, 65],
+      "vorn": true
     },
     {
       "moebel": "sx9GeysirKlein",
       "feld": [14, 67]
     },
     {
+      "moebel": "sx9GeysirKleinDampf1",
+      "feld": [14, 67],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf2",
+      "feld": [14, 67],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf3",
+      "feld": [14, 67],
+      "vorn": true
+    },
+    {
       "moebel": "sx7Geysir",
       "feld": [9, 70]
+    },
+    {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [9, 70],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [9, 70],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [9, 70],
+      "vorn": true
     },
     {
       "moebel": "sx7Geysir",
       "feld": [4, 73]
     },
     {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [4, 73],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [4, 73],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [4, 73],
+      "vorn": true
+    },
+    {
       "moebel": "sx9GeysirKlein",
       "feld": [2, 81]
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf1",
+      "feld": [2, 81],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf2",
+      "feld": [2, 81],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf3",
+      "feld": [2, 81],
+      "vorn": true
     },
     {
       "moebel": "sx7Geysir",
       "feld": [6, 81]
     },
     {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [6, 81],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [6, 81],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [6, 81],
+      "vorn": true
+    },
+    {
       "moebel": "sx7Geysir",
       "feld": [2, 92]
+    },
+    {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [2, 92],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [2, 92],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [2, 92],
+      "vorn": true
     },
     {
       "moebel": "sx9GeysirKlein",
       "feld": [7, 100]
     },
     {
+      "moebel": "sx9GeysirKleinDampf1",
+      "feld": [7, 100],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf2",
+      "feld": [7, 100],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf3",
+      "feld": [7, 100],
+      "vorn": true
+    },
+    {
       "moebel": "sx7Geysir",
       "feld": [9, 104]
+    },
+    {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [9, 104],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [9, 104],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [9, 104],
+      "vorn": true
     },
     {
       "moebel": "sx7Geysir",
       "feld": [25, 108]
     },
     {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [25, 108],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [25, 108],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [25, 108],
+      "vorn": true
+    },
+    {
       "moebel": "sx9GeysirKlein",
       "feld": [21, 109]
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf1",
+      "feld": [21, 109],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf2",
+      "feld": [21, 109],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf3",
+      "feld": [21, 109],
+      "vorn": true
     },
     {
       "moebel": "sx7Geysir",
       "feld": [5, 110]
     },
     {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [5, 110],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [5, 110],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [5, 110],
+      "vorn": true
+    },
+    {
       "moebel": "sx7Geysir",
       "feld": [16, 119]
+    },
+    {
+      "moebel": "sx7GeysirDampf1",
+      "feld": [16, 119],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf2",
+      "feld": [16, 119],
+      "vorn": true
+    },
+    {
+      "moebel": "sx7GeysirDampf3",
+      "feld": [16, 119],
+      "vorn": true
     },
     {
       "moebel": "sx9GeysirKlein",
       "feld": [24, 121]
     },
     {
+      "moebel": "sx9GeysirKleinDampf1",
+      "feld": [24, 121],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf2",
+      "feld": [24, 121],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9GeysirKleinDampf3",
+      "feld": [24, 121],
+      "vorn": true
+    },
+    {
       "moebel": "sx7Geysir",
       "feld": [2, 120]
     },
     {
-      "moebel": "sx9Bison",
-      "feld": [15, 86]
+      "moebel": "sx7GeysirDampf1",
+      "feld": [2, 120],
+      "vorn": true
     },
     {
-      "moebel": "sx9BisonLiegend",
-      "feld": [19, 86]
+      "moebel": "sx7GeysirDampf2",
+      "feld": [2, 120],
+      "vorn": true
     },
     {
-      "moebel": "sx9Bison",
-      "feld": [23, 88]
+      "moebel": "sx7GeysirDampf3",
+      "feld": [2, 120],
+      "vorn": true
     },
     {
       "moebel": "wdsGeroell",
@@ -874,14 +1222,6 @@
       "feld": [21, 47],
       "massstab": 0.75,
       "spiegeln": true
-    },
-    {
-      "moebel": "sx9BisonLiegend",
-      "feld": [4, 140]
-    },
-    {
-      "moebel": "sx9Bison",
-      "feld": [6, 135]
     },
     {
       "moebel": "ntFarn",
@@ -1225,7 +1565,7 @@
         "tun": "fegt Laub vor dem Tor der Ranger-Station",
         "wann": "arbeit",
         "von": "14,19",
-        "bis": "20,20",
+        "bis": "19,19",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.praktikant"
       }
     },
@@ -1248,8 +1588,8 @@
       "eigenschaften": {
         "tun": "hüpft von Baumstumpf zu Baumstumpf",
         "wann": "tag",
-        "von": "15,157",
-        "bis": "20,160",
+        "von": "14,156",
+        "bis": "19,159",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.kind"
       }
     },
@@ -1261,7 +1601,7 @@
         "tun": "sammelt ihre Klasse für die Rückfahrt",
         "wann": "tag",
         "von": "14,154",
-        "bis": "20,158",
+        "bis": "19,157",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.schachlehrerin",
         "zeigt": "unzickerSarapu"
       }
@@ -1294,6 +1634,56 @@
         "von": "20,126",
         "bis": "27,130",
         "verhalten": "flitzen"
+      }
+    },
+    {
+      "name": "bison1",
+      "typ": "tier",
+      "feld": [17, 88],
+      "eigenschaften": {
+        "von": "17,88",
+        "bis": "17,88",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "bison2",
+      "typ": "tier",
+      "feld": [21, 87],
+      "eigenschaften": {
+        "von": "21,87",
+        "bis": "21,87",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "bison3",
+      "typ": "tier",
+      "feld": [25, 90],
+      "eigenschaften": {
+        "von": "25,90",
+        "bis": "25,90",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "bison4",
+      "typ": "tier",
+      "feld": [6, 141],
+      "eigenschaften": {
+        "von": "6,141",
+        "bis": "6,141",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "bison5",
+      "typ": "tier",
+      "feld": [8, 137],
+      "eigenschaften": {
+        "von": "8,137",
+        "bis": "8,137",
+        "verhalten": "grasen"
       }
     }
   ],

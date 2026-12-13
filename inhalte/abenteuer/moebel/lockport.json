@@ -867,6 +867,9 @@
       "zustand": "gebraucht",
       "stil": "rustikal",
       "tuer": [[1, 5]],
+      "maske": [".....", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 76,
+      "teilbereiche": [{ "rechteck": [42, 74, 72, 93], "sortierlinie": 85 }],
       "maske_fein": [
         "....................",
         "....................",
@@ -889,10 +892,7 @@
         ".##################.",
         ".##################."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen auf das Bild 80 × 93 gesetzt 28.11.2026 (Rollout Akt 2; Katalog sagt 80 × 80, die untersten 13 px liegen außerhalb der Maske)",
-      "maske": [".....", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 76,
-      "teilbereiche": [{ "rechteck": [42, 74, 72, 93], "sortierlinie": 85 }]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen auf das Bild 80 × 93 gesetzt 28.11.2026 (Rollout Akt 2; Katalog sagt 80 × 80, die untersten 13 px liegen außerhalb der Maske)"
     },
     "ld14BlockhuetteKamin": {
       "quelle": "spiel/eigene/blockhuette_kamin.png",
@@ -962,9 +962,9 @@
         ".###################",
         ".################...",
         ".################...",
-        ".###.....########..."
+        ".################..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen auf das Bild 80 × 88 gesetzt 28.11.2026 (Rollout Akt 2; Katalog sagt 80 × 80); Kaminfuß als massiv; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (4 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen auf das Bild 80 × 88 gesetzt 28.11.2026 (Rollout Akt 2; Katalog sagt 80 × 80); Kaminfuß als massiv; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (4 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar; Kollision Katalog 13.12.2026 (Teil 6): tuer streng: die Zellreihe mit der Unterkante der Tür sperrt ganz (5 Zellen), Füße ganz unter der Tür (tuerschwelle, Foto 1 des Autors)"
     },
     "ld14HausBlau": {
       "quelle": "spiel/eigene/haus_farm1_blau.png",

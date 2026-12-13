@@ -56,11 +56,11 @@
       ]
     },
     "huftiere": {
-      "arten": ["pferd", "pony", "esel", "schaf", "bison", "schimmel", "schwein"],
+      "arten": ["pferd", "pony", "esel", "schaf", "schimmel", "schwein"],
       "verhalten": ["stehen", "grasen", "schlafen", "ausweichen", "rennen", "folgen"]
     },
     "huftiere_liegend": {
-      "arten": ["kuh", "reh", "hirsch", "ziege"],
+      "arten": ["kuh", "reh", "hirsch", "ziege", "bison"],
       "verhalten": ["stehen", "grasen", "liegen", "schlafen", "ausweichen", "rennen", "folgen"]
     },
     "haustiere": {
@@ -256,7 +256,7 @@
       "schritt": 4.8
     },
     "bison": {
-      "quelle": "ki-roh/zuordnung_23-11.json#tier.bison",
+      "quelle": "ki-roh/zuordnung_13-12.json#tier.bison",
       "breite": 64,
       "hoehe": 64,
       "schnitt": "pixellab",
@@ -265,7 +265,8 @@
       "gemessen": 48,
       "gemessen_laenge": 51,
       "fuss": 58,
-      "schritt": 7.0
+      "schritt": 7.0,
+      "zustaende": ["liegen", "grasen"]
     },
     "kuh": {
       "quelle": "ki-roh/zuordnung_23-11.json#tier.kuh",

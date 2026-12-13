@@ -679,7 +679,7 @@
      "name": "cc4Holzstapel",
      "type": "moebel",
      "x": 128,
-     "y": 48,
+     "y": 64,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -688,7 +688,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 88
       },
       {
        "name": "kollision",

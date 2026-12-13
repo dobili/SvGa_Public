@@ -183,7 +183,10 @@
     "##############sss#############"
   ],
   "objekte": [
-    { "moebel": "rq12PickupAntennen", "feld": [24, 93] },
+    {
+      "moebel": "rq12PickupAntennen",
+      "feld": [24, 93]
+    },
     {
       "moebel": "sx7MaisGruen",
       "feld": [28, 36],
@@ -5425,7 +5428,8 @@
     },
     {
       "moebel": "sx7Windrad",
-      "feld": [25, 74]
+      "feld": [25, 74],
+      "versatz": [-8, -48]
     },
     {
       "moebel": "wr5Ziegelturm2",
@@ -8644,8 +8648,8 @@
       "eigenschaften": {
         "tun": "schiebt ihr Rad gegen den Wind",
         "wann": "tag",
-        "von": "9,40",
-        "bis": "14,70",
+        "von": "10,39",
+        "bis": "10,66",
         "sagt": "statist.wegSummitCrossroads.praerie.radfahrerin"
       }
     },

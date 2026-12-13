@@ -248,7 +248,7 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "mf12InnentuerHolz",
+      "moebel": "mf12InnentuerHolzDurchgang",
       "feld": [19, 8],
       "an_wand": true
     },
@@ -375,11 +375,12 @@
     {
       "name": "student",
       "typ": "statist",
-      "feld": [14, 4],
+      "feld": [14, 8],
       "eigenschaften": {
         "tun": "schreibt an einer Hausarbeit",
         "wann": "tag",
-        "sagt": "statist.cedarCreek.bibliothek.student"
+        "sagt": "statist.cedarCreek.bibliothek.student",
+        "sitzt": "unten"
       }
     },
     {

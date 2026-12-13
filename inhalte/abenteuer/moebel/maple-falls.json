@@ -1295,10 +1295,10 @@
         ".##############################.",
         ".##############################.",
         ".##############################.",
-        ".###...................########.",
+        ".###.#######...........########.",
         ".###...................########."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (7 Zellen, Zugänge [[20, 134, 48, 138]]); Füße bleiben unter der Fassadenunterkante"
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (7 Zellen, Zugänge [[20, 134, 48, 138]]); Füße bleiben unter der Fassadenunterkante; Kollision Katalog 13.12.2026 (Teil 6): tuer streng: die Zellreihe mit der Unterkante der Tür sperrt ganz (7 Zellen), Füße ganz unter der Tür (tuerschwelle, Foto 1 des Autors)"
     },
     "mf2Plakatwand": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Billboard_8.png",
@@ -6539,6 +6539,31 @@
       "begehbar_grund": "hängt in der Wand",
       "hinweis": "wandhohe Innentür (R005, R005a); Bild aus docs/spiel/auftraege/bildwuensche/innentuer.py"
     },
+    "mf12InnentuerHolzDurchgang": {
+      "quelle": "spiel/eigene/innentuer_holz.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt in der Wand",
+      "hinweis": "wandhohe Innentür (R005, R005a); Bild aus docs/spiel/auftraege/bildwuensche/innentuer.py; Durchgang, der sich öffnet (Bibliothek Cedar Creek, Hauptchat 13.12.2026), mf12InnentuerHolz bleibt Dekor an Nordwänden",
+      "tuer_bewegung": "schwingtuer",
+      "tuer_offen": "mf12InnentuerHolzOffen"
+    },
+    "mf12InnentuerHolzOffen": {
+      "quelle": "spiel/eigene/innentuer_holz_offen.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Bild der aufgeschwungenen Innentür mf12InnentuerHolzDurchgang, steht in keiner Szene (tuerschicht.ts)"
+    },
     "mf12InnentuerGlas": {
       "quelle": "spiel/eigene/innentuer_glas.png",
       "breite": 16,
@@ -6884,8 +6909,8 @@
       "stil": "klassisch",
       "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
       "blick": "unten",
-      "ohne_maske_fein": "Diner: Mit feiner Maske geht neben der Jukebox die Lücke hinter die Theke auf (Gegenprobe feinmasken_pruefung, RO32); vorher schloss sie eine unsichtbare Bodenkachel",
-      "sortierlinie": 18
+      "sortierlinie": 18,
+      "ohne_maske_fein": "Diner: Mit feiner Maske geht neben der Jukebox die Lücke hinter die Theke auf (Gegenprobe feinmasken_pruefung, RO32); vorher schloss sie eine unsichtbare Bodenkachel"
     },
     "mf12SchaukelstuhlVorn": {
       "quelle": "spiel/eigene/schaukelstuhl_vorn_klar.png",

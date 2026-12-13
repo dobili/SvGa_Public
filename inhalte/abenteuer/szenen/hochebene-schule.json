@@ -530,14 +530,14 @@
   "ausloeser": [
     {
       "name": "turnhalleTuer",
-      "feld": [11, 15],
+      "feld": [11, 16],
       "eigenschaften": {
         "durchgang": "oben"
       }
     },
     {
       "name": "turnhalleTuer",
-      "feld": [12, 15],
+      "feld": [12, 16],
       "eigenschaften": {
         "durchgang": "oben"
       }

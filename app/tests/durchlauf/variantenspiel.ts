@@ -41,6 +41,8 @@ const ZEICHNEN_MS = 700;
 /** Nach so vielen Halbzügen ohne Ende gibt die Probe auf. */
 const HOECHSTENS_HALBZUEGE = 120;
 const MITTE = ["d4", "e4", "d5", "e5"];
+/** So oft zählt die Probe die gezeichneten Figuren nach einem Extrazug höchstens. */
+const ZAEHLVERSUCHE = 3;
 
 /** Figur (FEN-Buchstabe) auf einem Feld der FEN, sonst "". */
 function figurAuf(fen: string, feld: string): string {
@@ -142,6 +144,35 @@ async function foto(lauf: Lauf, b: Variantenbefund, ordner: string, name: string
   b.fotos.push(datei);
 }
 
+/** Zahl der Figuren auf dem Brett einer FEN (Tasche und Umwandlungszeichen zählen nicht). */
+function figurenIn(fen: string): number {
+  const brett = (fen.split(" ")[0] ?? "").replace(/\[.*\]/, "");
+  return [...brett].filter((z) => /[a-z]/i.test(z)).length;
+}
+
+/**
+ * Stehen so viele Figuren auf dem Brett, wie die Stellung hat? Fängt unsichtbare Figuren (der
+ * Drache vor b9efaa95b) ohne Blick aufs Foto. Der Gegner kann dazwischen ziehen; deshalb wird
+ * gezählt, bis Speicher und Brett zweimal zusammenpassen, sonst zählt der letzte Versuch.
+ * Sonderfall: Blindschach zeigt absichtlich keine Figuren.
+ */
+async function pruefeZeichnung(lauf: Lauf, plan: Variantenplan, b: Variantenbefund, nr: string) {
+  if (plan.kennung === "blind") return;
+  let meldung = "";
+  for (let versuch = 0; versuch < ZAEHLVERSUCHE; versuch++) {
+    const p = (await liesSpeicher(lauf.seite)).partie;
+    const fen =
+      p && (await variantenstellung(plan.uci ?? "chess", p.startFen, p.zuege, plan.chess960));
+    const ist = await lauf.seite.locator(".abenteuer-partie-brett .brett-figur").count();
+    const nachher = (await liesSpeicher(lauf.seite)).partie;
+    if (!fen || nachher?.zuege.length !== p?.zuege.length) continue;
+    if (ist === figurenIn(fen)) return;
+    meldung = `Extrazug ${nr}: ${ist} Figuren gezeichnet, ${figurenIn(fen)} in der Stellung`;
+    await lauf.seite.waitForTimeout(ZEICHNEN_MS);
+  }
+  if (meldung) b.funde.push(meldung);
+}
+
 /** Tippt Erzählung, Gespräch in der Partie oder Nachfrage weg; true, wenn etwas zu tun war. */
 async function raeumeAuf(lauf: Lauf): Promise<boolean> {
   const seite = lauf.seite;
@@ -205,6 +236,7 @@ async function ffishZug(
   b.extrazuege++;
   await lauf.seite.waitForTimeout(ZEICHNEN_MS);
   await foto(lauf, b, ordner, `${nummer}_nachher`);
+  await pruefeZeichnung(lauf, plan, b, nummer);
   const gespielt = nach?.zuege[p.zuege.length] ?? "(kein Zug)";
   if (ohneZeichen(gespielt) !== ohneZeichen(soll))
     b.funde.push(`Extrazug ${uci}: erwartet ${soll}, gespeichert ${gespielt}`);

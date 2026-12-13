@@ -1,3 +1,12 @@
+Stand: 13.12.2026 abends (Haupt-Chat): **0.3.213** auf beta, alle Prüfungen lokal grün. 0.3.212 war
+aus veralteten Zweigständen gebaut (Mischskript holte die Zweige nicht neu; behoben), deshalb kommt
+erst hier alles vom 13.12.: Jahrmarkt neu gezeichnet, Windrad, Rays Übungsbrett, Bisons, Geysirdampf,
+Fahrkartenschalter (S3); Masken Teil 3 bis 7 (Prüfer, Verifizierer) mit den Szenen von S1 (Türen
+Turnhalle/Stadel, Zeitungsregal, Museum, Nischen, Holzstapel, Bühnenkante, Diner, Blockhütte,
+Zaun am Farmhaus, Statistenwege, Zauntor, Felskanten bis aufs Plateau); Vorführungsknöpfe und
+Türen, die sich öffnen (S4, Türbilder im Paket über mitTuerbildern); Werkstatt, Bergstation, Annek,
+Prüfung „taetigkeit“ (S2). Offen: e2e-Probe der Türen mit echten Bildern (S4).
+
 Stand: 13.12.2026 abends (Haupt-Chat): **0.3.212** auf beta, alle Prüfungen lokal grün.
 Jahrmarkt in unserer Perspektive neu gezeichnet, Windrad, Rays Übungsbrett (S3); Masken Teil 3 bis 6
 (Silo, Riesenrad, Torbogen, Glücksradbude, 12 zurückgestellte Masken, Türunterkanten, Stellwerk;

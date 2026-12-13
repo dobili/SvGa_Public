@@ -6,7 +6,12 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { BOGEN_RAND, baueMoebelboegen, packeRegal } from "../../../skripte/moebelboegen.mjs";
-import { mitFeinheit, moebelJeOrt, tuerbilder } from "../../../skripte/abenteuerpaket-moebel.mjs";
+import {
+  mitFeinheit,
+  mitTuerbildern,
+  moebelJeOrt,
+  tuerbilder,
+} from "../../../skripte/abenteuerpaket-moebel.mjs";
 import { bildquelle, feinheit, lageFuer, teileJeTextur, type Moebel } from "../oberwelt/moebel";
 
 /** Ein einfarbiges PNG. */
@@ -177,6 +182,16 @@ describe("Möbelbögen je Ort", () => {
     ]);
     expect(tuerbilder(moebel.glastuer)).toEqual(["halb", "offen"]);
     expect(tuerbilder({ tuer_offen: "offen" })).toEqual([]);
+  });
+
+  it("nimmt die Türbilder in die genutzten Möbel auf, auch wenn keine Karte sie nennt", () => {
+    const tuer = { tuer_bewegung: "schiebetuer", tuer_offen: "offen", tuer_zwischen: ["halb"] };
+    const alle = { glastuer: tuer, offen: { quelle: "o.png" }, halb: { quelle: "h.png" }, x: {} };
+    expect(Object.keys(mitTuerbildern({ glastuer: tuer }, alle)).sort()).toEqual([
+      "glastuer",
+      "halb",
+      "offen",
+    ]);
   });
 
   it("wählt den Bogen des Orts, sonst den ersten", () => {

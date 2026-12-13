@@ -55,6 +55,20 @@ export function tuerbilder(angabe) {
 }
 
 /** „karten/maple-falls-park.json“ → „maple-falls-park.json“ (Schlüssel der Kartentexte). */
+/**
+ * Ergänzt die genutzten Möbel um die Bilder ihrer Türen, die sich öffnen (tuer_zwischen,
+ * tuer_offen). Warum: Diese Namen stehen nur im Katalog, nie in einer Karte oder einem Dialog,
+ * deshalb fielen sie aus `genutzteMoebel` heraus, und der Paketbau fand ihre Angabe nicht.
+ * Beispiel: { rv8GlastuerNord } → { rv8GlastuerNord, rv8GlastuerNordZwischen1, …, rv8GlastuerNordOffen }.
+ * Sonderfall: Ein Türbild, das im Katalog fehlt, bleibt weg (der Katalogtest meldet es).
+ */
+export function mitTuerbildern(genutzt, alle) {
+  const ergebnis = { ...genutzt };
+  for (const angabe of Object.values(genutzt))
+    for (const bild of tuerbilder(angabe)) if (alle[bild]) ergebnis[bild] = alle[bild];
+  return ergebnis;
+}
+
 function dateiname(pfad) {
   return pfad.split("/").pop();
 }
@@ -140,7 +154,8 @@ export async function schreibeMoebel({
   schreibe,
   platzhalter,
 }) {
-  const moebel = genutzteMoebel(await ladeMoebelliste(quelle), texte);
+  const alle = await ladeMoebelliste(quelle);
+  const moebel = mitTuerbildern(genutzteMoebel(alle, texte), alle);
   const gruppen = moebelJeOrt(orte, kartentexte, moebel);
   const verortet = new Set([...gruppen.values()].flat());
   const uebrige = Object.keys(moebel).filter((n) => !verortet.has(n));

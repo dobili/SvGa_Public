@@ -62,7 +62,7 @@ from pipeline.abenteuer.klippe import (
     vorhandene_fassung,
 )
 from pipeline.abenteuer.klippenarten import Kachelsatz, kachelsatz, zeichne_treppen
-from pipeline.abenteuer.seitenkante import rueckwandluecken, schraege_seitenkanten
+from pipeline.abenteuer.seitenkante import bis_zum_plateau, rueckwandluecken, schraege_seitenkanten
 
 ROLLEN = {REIHE_KANTE: "kante", REIHE_WAND: "wand", REIHE_FUSS: "fuss"}
 # So viele Pixelzeilen am unteren Rand der Fußkachel können Grasfuß sein.
@@ -242,6 +242,9 @@ def _seitenwaende(grund: Image.Image, zeilen: list[str], szene: dict, satz: Kach
                 _seitenstreifen(grund, fels, (x, y - 1), hoch == "links", 0, satz.umriss)
             _hochboden(grund, (x, y), -1 if hoch == "links" else 1, oben)
             _seitenstreifen(grund, fels, (x, y), hoch == "links", oben, satz.umriss)
+            # Neben einer oberen Felswand läuft die Kante bis aufs Plateau (Foto 19, 13.12.2026).
+            for weiter in bis_zum_plateau(zeilen, x, y, hoch) if (x, y - 1) not in schraeg else []:
+                _seitenstreifen(grund, fels, weiter, hoch == "links", 0, satz.umriss)
 
 
 def _weiche_stufe(zeilen: list[str], x: int, y: int) -> bool:

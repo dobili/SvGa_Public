@@ -17,6 +17,8 @@ Hinterkante höchstens ``WEICH_REIHEN`` Reihen höher liegt) und ``klippe.hochse
 - ``stummel``: Ein Streifen von nur einer Reihe, der unten in die Ecke einer tieferen Kante läuft
   (Absatz von zwei Reihen vor einem tieferen Band). Man sieht oben die Rundung der Ecke, darunter
   ein kurzes Stück Streifen: Die Felskante wirkt nicht bis ganz oben durchgezogen (Foto 11).
+- ``endet_vor_plateau``: Der Streifen endet am Fuß einer oberen Felswand, statt neben ihr bis aufs
+  Plateau zu laufen (Regel des Autors 13.12.2026, Foto 19; ``seitenkante.bis_zum_plateau``).
 - ``vor_suedwand``: Der Streifen liegt direkt neben einem Feld einer Felswand von Süden (Rolle
   „kante“, „wand“ oder „fuss“ in ``klippenrolle``). Dort sieht man auf die Wand, nicht auf eine
   Seitenkante (Foto 12).
@@ -40,7 +42,7 @@ from pipeline.abenteuer.klippe import (
     klippenfeld,
 )
 from pipeline.abenteuer.klippenrolle import WAND, rolle
-from pipeline.abenteuer.seitenkante import schraege_seitenkanten
+from pipeline.abenteuer.seitenkante import bis_zum_plateau, schraege_seitenkanten
 
 Feld = tuple[int, int]
 WEICH_REIHEN = 2  # wie felsbahn.WEICH_REIHEN: so hoch darf eine weiche Stufe sein
@@ -110,7 +112,23 @@ def streifen(zeilen: list[str], szene: dict | None = None) -> dict[Feld, str]:
             feld = (feld[0], REIHE_OBEN) if feld and (x, y) in schraeg else feld
             if feld is not None and feld[1] in (REIHE_OBEN, REIHE_RAND):
                 ergebnis[(x, y)] = seite
+                # Neben einer oberen Felswand bis aufs Plateau (wie der Zeichner, Foto 19, 13.12.2026).
+                for weiter in bis_zum_plateau(zeilen, x, y, seite) if (x, y - 1) not in schraeg else []:
+                    ergebnis[weiter] = seite
     return ergebnis
+
+
+def endet_vor_plateau(zeilen: list[str], felder: dict[Feld, str]) -> list[Feld]:
+    """Oberste Streifenfelder, über denen neben einer oberen Felswand kein Streifen weiterläuft.
+
+    Regel des Autors (13.12.2026, Foto 19): Die Seitenkante reicht von der unteren Felswand bis aufs
+    Plateau über der oberen Felswand. Wächter für Zeichner und Raster: 0 im Dauertest.
+    """
+    return [
+        (x, oben)
+        for x, oben, _ in laeufe(felder)
+        if any(f not in felder for f in bis_zum_plateau(zeilen, x, oben, felder[(x, oben)]))
+    ]
 
 
 def laeufe(felder: dict[Feld, str]) -> list[tuple[int, int, int]]:
@@ -144,7 +162,14 @@ def vor_suedwand(zeilen: list[str], felder: dict[Feld, str], hoehe: int = HOEHE_
     funde = []
     for (x, y), seite in felder.items():
         nachbar = x - 1 if seite == "links" else x + 1
-        if rolle(zeilen, nachbar, y, hoehe) in WANDROLLEN and rolle(zeilen, x, y, hoehe) is None:
+        # Liegt auch auf der Bodenseite eine Felswand, läuft die Kante bis aufs Plateau (Foto 19).
+        tief = x + 1 if seite == "links" else x - 1
+        bis_plateau = rolle(zeilen, tief, y, hoehe) in WANDROLLEN
+        if (
+            rolle(zeilen, nachbar, y, hoehe) in WANDROLLEN
+            and rolle(zeilen, x, y, hoehe) is None
+            and not bis_plateau
+        ):
             funde.append((x, y))
     return funde
 
@@ -223,6 +248,15 @@ def pruefe_szene(name: str, szene: dict) -> list[Befund]:
     befunde += [
         Befund(name, f, "vor_suedwand", "Seitenwand neben einer Felswand, die man von oben sieht")
         for f in vor_suedwand(zeilen, felder, int(szene.get("klippenhoehe", HOEHE_STANDARD)))
+    ]
+    befunde += [
+        Befund(
+            name,
+            f,
+            "endet_vor_plateau",
+            "Seitenkante endet neben der oberen Felswand (bis aufs Plateau ziehen)",
+        )
+        for f in endet_vor_plateau(zeilen, felder)
     ]
     return befunde
 

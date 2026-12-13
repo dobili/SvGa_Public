@@ -1,3 +1,9 @@
+Stand: 13.12.2026 vormittags (Haupt-Chat): **0.3.209** auf beta. Märchenfiguren (Falke, Bison,
+Drache) standen nach dem Einsetzen unsichtbar auf dem Brett, weil Figur.tsx den Pfad im Buchsatz
+vor dem Brettstil prüfte (Befund des Autors, Drachenfest); jetzt zeichnet der Stil zuerst, Test
+src/ui/brett/Figur.test.tsx. S4 prüft alle Extravarianten mit Fotos (arbeit/variantenprobe/),
+S3 baut die 68 Figuren mit großem Kopf neu und liefert eine Vorschaumappe (Freigabe 13.12.2026).
+
 Stand: 13.12.2026 früh (Haupt-Chat): **0.3.208** auf beta, alle Prüfungen lokal grün (3054
 pytest). Gesamtsimulation läuft wieder bis zum Abspann: Kreidenacht startete nie, weil Mo nur
 abends da ist (`#uhr:abend` wartet jetzt, Belohnung 10 statt 30 Münzen, S2); Wren und Tess am

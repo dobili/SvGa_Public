@@ -57,20 +57,29 @@ PROJEKTDATEIEN = (
 #: Gruppe gilt, deshalb stehen engere Gruppen vor weiteren; was keine trifft, kommt zu „Kartenbau
 #: und Zeichnen“. Die Reihenfolge hier ist auch die Reihenfolge im Wiki. Seit 7.12.2026 eigene
 #: Gruppen für die vielen neuen Prüfungen (Dialog gegen Karte, Kollision und Tiefe, Bilder aus
-#: Gemini und PixelLab), statt alles unter einer Sammelgruppe.
+#: Gemini und PixelLab), statt alles unter einer Sammelgruppe. Seit 13.12.2026 dazu „Spieltest“
+#: (Prüfungen nach MENSCHLICHES_AUGE) und „Verkehr, Straßen und Gleise“.
 WERKZEUGGRUPPEN = (
     (
         "simulation",
         "Simulation und Spielverlauf",
         re.compile(
             r"^(gesamtsimulation|lesefassung|bedingung\.cjs|aktstand|ambrose-danach|blickstaende|"
-            r"pfeilziel|rueckmeldung)"
+            r"pfeilziel|rueckmeldung|farbzaehlung|uhrfolge|namenzeit)"
         ),
     ),
     (
         "daten",
         "Spieldaten, Bedingungen und Quests",
         re.compile(r"^(__init__|karten\.py|bedingung\.py|questsperren|questverfehlen)"),
+    ),
+    (
+        "spieltest",
+        "Spieltest (menschliches Auge)",
+        re.compile(
+            r"^(spielverlauf|spieltest_daten|anrede|tierort|tueren|gegenstandswechsel|anfassbares|ansehdinge|"
+            r"zweitloesung|stellungspruefung|schachbegriffe|fassungsfiguren|begleitende)"
+        ),
     ),
     ("editor", "Karteneditor", re.compile(r"^editor")),
     ("ton", "Ton und Musik", re.compile(r"^ton/")),
@@ -79,7 +88,9 @@ WERKZEUGGRUPPEN = (
         "Dialog gegen Karte",
         re.compile(
             r"^(ortstreue|anwesenheit|lageangabe|sichtbarkeit|auftritt|gehdauer|figurenort|sprecherort|"
-            r"ansprechz|auftragslogik|erzaehlzeit|naechsterschritt|schwenkstellen|blickpunkte|uhrstellen)"
+            r"ansprechz|auftragslogik|erzaehlzeit|naechsterschritt|schwenkstellen|blickpunkte|uhrstellen|"
+            r"ansehenperson|aufzaehlung|unbestimmt|fruehabgang|ereignisfolge|textgegenstand|fassungsding|"
+            r"auftragsherkunft|hauptweg|zeitbruecken|feldbelegung|ansprechfeld|gehweg)"
         ),
     ),
     (
@@ -95,7 +106,7 @@ WERKZEUGGRUPPEN = (
         "Schach im Spiel",
         re.compile(
             r"^(kurzformate|stellungsvorrat|vorratsvergleich|maerchenfaelle|herausforderer|brettbeispiel|"
-            r"kartenlehre)"
+            r"kartenlehre|ansage|spiegelduelle)"
         ),
     ),
     (
@@ -103,7 +114,7 @@ WERKZEUGGRUPPEN = (
         "Figuren an ihren Plätzen",
         re.compile(
             r"^(tagesablauf|stationslage|verdeckung|bankblick|tunplatz|schwimmweg|laufbahn|stehplatz|"
-            r"blickrichtung|belebung\.py|vorfuehrungen)"
+            r"blickrichtung|belebung\.py|vorfuehrungen|stuhlblick)"
         ),
     ),
     (
@@ -112,7 +123,7 @@ WERKZEUGGRUPPEN = (
         re.compile(
             r"^(gemini|pixellab|pixelraster|portraetblatt|brettbild|figurenblatt|figurstil|figurenzustaende|"
             r"figurzustand|bildqualitaet|kachelnaht|tierplan|proportion|statistenrolle|statistenwahl|"
-            r"belebungsbilder|schriftglyphe)"
+            r"belebungsbilder|schriftglyphe|kopfanteil|gegnerportraet|portraetfigur)"
         ),
     ),
     (
@@ -122,13 +133,20 @@ WERKZEUGGRUPPEN = (
             r"^(bauteil|konturkollision|katalogeinstellung|katalogfeld|objektgruppen|aufrecht|heldtiefe|"
             r"gelaendertiefe|tiefenordnung|bodenteile|objekttiefe|objektkollision|objektmassstab|kollision|"
             r"feinmasken|feinbericht|maske\.py|figurdeckung|figurensperre|fussstreifen|kopfkachel|"
-            r"durchlass|engstelle|deckrahmen|aufsaetze)"
+            r"durchlass|engstelle|deckrahmen|aufsaetze|flachtiefe)"
         ),
     ),
     (
         "uebergaenge",
         "Übergänge und Türen",
-        re.compile(r"^(uebergae|uebergang|durchgang|ankunftsfeld|tuer|fussmatte)"),
+        re.compile(r"^(uebergae|uebergang|durchgang|ankunftsfeld|tuer|fussmatte|eingangstuer)"),
+    ),
+    (
+        "verkehr",
+        "Verkehr, Straßen und Gleise",
+        re.compile(
+            r"^(kartenverkehr|kartenfahrbahn|verkehrs|fahrbahn|strassenecke|gleis|tunnelportal|reisestelle)"
+        ),
     ),
     (
         "pruefungen",
@@ -137,7 +155,7 @@ WERKZEUGGRUPPEN = (
             r"^(abkuerzung|anordnung|ausrichtung|katalogausrichtung|gedeck|hoehen|raumgroesse|stadtgroesse|"
             r"tischlage|varianten|weltpuzzle|zusammenhang|fahrzeuge|natur\.py|felsgerade|waldrand|uferart|"
             r"treppenrand|bodenflaeche|jahreszeit|wiederholung|klippenband|untergrund|kronenhoehe|zauntor|"
-            r"moebelbefunde|grosskacheln)"
+            r"moebelbefunde|grosskacheln|ackerlage|randkacheln|felskante|windbaeume|wandobjekte|dammschraege)"
         ),
     ),
 )

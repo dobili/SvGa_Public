@@ -45,7 +45,18 @@ Gegenstücke im App-Code (etwa `regeln/ortstreue.ts`, `oberwelt/kamera.ts`).
   Karte ist, kommt sichtbar durch einen Übergang. Gemeldet wird etwa ein erzählter Auftritt einer
   Figur, die schon dasteht.
 - **Gehdauer** (`gehdauer.py`): Ein `#gehe` ohne `>nebenbei` hält „Weiter“ an, bis die Figur da ist.
-  Mehr als zwölf Sekunden Warten gilt als Befund.
+  Mehr als zwölf Sekunden Warten gilt als Befund; seit 11.12.2026 auch der Rückweg nach Partien.
+- **Gehweg** (`gehweg.py`, 7.12.2026): jeder `#gehe`-Moment aller Dialoge (`gehmomente.json`) mit
+  der Wegfindung der App auf allen Kartenfassungen: hängt, Umweg, Blick flackert, durch Möbel,
+  Wege überlappen (App-Seite `oberwelt/gehwegpruefung.ts`, Test `gehweg.karten.test.ts`).
+- **Früher Abgang** (`fruehabgang.py`, 12.12.2026): Eine wartende Figur (`auftritt.wartet` in
+  orte.json) mit „nicht X“ in ihrer Bedingung kommt nie herein, wenn der Knoten X setzt, bevor ein
+  `#gehe` sie holt ({rivale} fehlte in der Hütte Summit City). Abhilfe: Zuweisung ans Ende.
+- **Aufzählung** (`aufzaehlung.py`, 8.12.2026): Namen in Erzählzeilen, die Anwesenheit behaupten
+  („Pops, Mr. Harlan, Mrs. Albescu sind gekommen“), stehen auf der Karte oder kommen mit.
+- **Unbestimmt** (`unbestimmt.py`, 12.12.2026): „Jemand reicht dir eine Leiter“ wird zu einer
+  Figur, die auf der Karte steht.
+- **Feldbelegung** (`feldbelegung.py`): nie zwei Figuren auf einem Feld.
 
 ## Was man sieht
 
@@ -57,6 +68,17 @@ Gegenstücke im App-Code (etwa `regeln/ortstreue.ts`, `oberwelt/kamera.ts`).
   Vorschlag für einen Kameraschwenk (`#schwenk:ZIEL`).
 - **Blickpunkte** (`blickpunkte.py`): Jeder Blickpunkt Ambroses hat seinen Knoten in
   `ambrose-blick.ink`, ein erreichbares Feld und liegt nicht im Eingang der Karte.
+- **Text gegen Bild** (`textgegenstand.py`, Muster in `textgegenstand_muster.py`, 8.12.2026):
+  Dinge der Erzählzeilen (Schild, Plakat, Mikrofon, Bus …) stehen auf der Karte und im Ausschnitt,
+  Handlungen („ins Mikrofon“, „spielt am Tisch“) geschehen am Möbel. `fassungsding.py`: Ein Ding,
+  von dem ein Auslöser erzählt, steht in jeder Kartenfassung mit diesem Auslöser.
+  `gegenstandswechsel.py`: Was zwischen zwei Fassungen erscheint oder verschwindet, erzählt der
+  Text.
+- **Ereignisfolge** (`ereignisfolge.py`, 8.12.2026): Setzt eine Zeile eine Variable, die auf der
+  Karte etwas umschaltet, folgen keine Zeilen mehr, bevor Szenenbild oder Reise die Karte decken.
+  Die App baut die Karte in diesem Fall gleich neu auf (`oberwelt/fassungswechsel.ts`).
+- **Ansehen oder Person** (`ansehenperson.py`, 10.12.2026): Ein Auslöser, dessen Dialog eine Figur
+  daneben meint oder in dem eine Person spricht, die nicht dasteht, gehört auf die Figur.
 
 ## Wohin als Nächstes
 
@@ -70,6 +92,15 @@ Gegenstücke im App-Code (etwa `regeln/ortstreue.ts`, `oberwelt/kamera.ts`).
 - **Auftragslogik** (`auftragslogik.py`): Ergibt jeder Auftrag Sinn? Etwa: Das Gesuchte liegt nicht
   sichtbar neben dem Auftraggeber, und ein Bote geht nicht zu jemandem, der drei Felder weiter
   steht.
+- **Auftragsherkunft** (`auftragsherkunft.py`, 9.12.2026): Je Questbeginn die Stelle, die ihn
+  erzeugt, und ob die ersten Zeilen Person, Ort oder Aufruf des ersten Schritts nennen. Dazu meldet
+  die App das Ereignis „Ort“ eines Auslösers mit Dialog erst beim Öffnen (`regeln/ortsereignis.ts`).
+- **Hauptweg ohne Pfeil** (`hauptweg.py` mit `hauptweg_flaeche.py`, Grundsatz des Autors
+  11.12.2026, Regel R43): Die Hauptgeschichte findet man ohne die Pfeile im Tagebuch. Jeder
+  Abschluss eines Schritts nennt Raum oder Karte des Ziels oder eine Person mit ihrem Ort; ein Ding
+  als Ziel hat mindestens 3 Felder Auslösefläche. Obergrenze je Akt, Ziel 0. Im Browser prüft das
+  der Spieler-Durchlauf mit `DURCHLAUF_OHNE_PFEIL=1`.
+- **Zeitbrücken** (`zeitbruecken.py`): Einträge in `zeitbruecken.json` passen zu ihren Dialogen.
 
 ## Was die App dazu tut
 

@@ -100,6 +100,11 @@
     {
       "name": "hafenmeistereiAusgang",
       "feld": [5, 10]
+    },
+    {
+      "name": "dingFernglas1",
+      "feld": [10, 5],
+      "auf_moebel": true
     }
   ],
   "figuren": [

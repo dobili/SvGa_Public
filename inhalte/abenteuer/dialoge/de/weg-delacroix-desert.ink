@@ -372,15 +372,15 @@ VAR amplatz = true
 === seilschaft_start ===
 ~ seilschaftBegonnen = true
 Zwei Kletterinnen hängen in der Wand am Felsbogen, eine unten, eine hoch oben. Zwischen ihnen pfeift der Wind. #sprecher:erzaehler
-Wir spielen eine Partie, ein Zug pro Seillänge. Aber ich höre Tess nicht mehr! #sprecher:wren #stimmung:ueberrascht
-Ich zeige dir oben die Stellung. Merk sie dir und ruf sie Wren zu! #sprecher:ferris #stimmung:froh
+Wir spielen eine Partie, ein Zug pro Seillänge. Aber ich höre Tess nicht mehr! #sprecher:wren #stimmung:ueberrascht #schwenk:wren
+Ich zeige dir oben die Stellung. Merk sie dir und ruf sie Wren zu! #sprecher:ferris #stimmung:froh #schwenk:ferris
 -> seilschaft_runde
 
 // Wiederkehr nach der Gedächtnisstellung (Rückmeldung, Wunsch des Autors, 19.11.2026): Vorher
 // begann sie ohne Wahl sofort neu, nach einem Fehlversuch also gleich noch einmal.
 === seilschaft_nochmal ===
 Wren greift ins Leere. Die Stellung ist unten nicht ganz angekommen. #sprecher:erzaehler
-Noch einmal? Schau oben genau hin, dann ruf sie ihr zu. #sprecher:ferris #stimmung:nachdenklich
+Noch einmal? Schau oben genau hin, dann ruf sie ihr zu. #sprecher:ferris #stimmung:nachdenklich #schwenk:ferris
 + [Noch einmal hinschauen]
     -> seilschaft_runde
 + [„Später.“]
@@ -396,7 +396,7 @@ Schau genau hin. Unten sieht Wren das Brett nicht. #sprecher:ferris #stimmung:na
 {seilschaftFertig: -> END}
 ~ seilschaftFertig = true
 Das Echo trägt deine Züge durch den Canyon. Unten nickt Wren, oben jubelt Tess. #sprecher:erzaehler
-Du hast die Stellung im Kopf behalten. Hier, der Karabiner gehört dir. #sprecher:wren #stimmung:laechelt
+Du hast die Stellung im Kopf behalten. Hier, der Karabiner gehört dir. #sprecher:wren #stimmung:laechelt #schwenk:wren
 Er hält mehr, als er wiegt. #sprecher:wren #stimmung:laechelt
 ~ gibFund("karabiner")
 {ambroseSprichtWieder:

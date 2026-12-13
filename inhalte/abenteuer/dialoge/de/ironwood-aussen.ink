@@ -550,7 +550,7 @@ Die h-Linie ist breiter als die a-Linie. Aber es sind acht. #sprecher:juno #stim
 
 === anleger ===
 {lastkahnFrei:
-    Am Anleger liegt die Ashford Belle, der Kahn aus Lockport. Kapitän Ruben ruft aus der Kajüte herüber, ohne sich blicken zu lassen. #sprecher:erzaehler
+    Am Anleger liegt die Ashford Belle, der Kahn aus Lockport. Kapitän Ruben sitzt auf der Kaimauer neben dem Kahn und hebt die Hand. #sprecher:erzaehler
     Die Fahrt kostet 5 Münzen. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Mit der Ashford Belle nach Lockport (5 Münzen)]
         ~ zahle(5)
@@ -559,7 +559,7 @@ Die h-Linie ist breiter als die a-Linie. Aber es sind acht. #sprecher:juno #stim
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Mitfahren (5 Münzen)]
-        Du hast nicht genug Münzen. Aus der Kajüte kommt ein Brummen. #sprecher:erzaehler
+        Du hast nicht genug Münzen. Ruben brummt. #sprecher:erzaehler
         Komm wieder, wenn die Kasse stimmt. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Hierbleiben]

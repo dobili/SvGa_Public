@@ -1064,7 +1064,18 @@
       "feld": [0, 22]
     }
   ],
-  "figuren": [],
+  "figuren": [
+    {
+      "name": "wren",
+      "feld": [100, 21],
+      "blick": "oben"
+    },
+    {
+      "name": "ferris",
+      "feld": [104, 16],
+      "blick": "unten"
+    }
+  ],
   "belebung": [
     {
       "name": "rangerin",

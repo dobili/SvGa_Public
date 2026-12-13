@@ -942,6 +942,11 @@
       "name": "bahnhof",
       "feld": [30, 8],
       "bereich": [29, 8, 31, 8]
+    },
+    {
+      "name": "dingSchachbrett1",
+      "feld": [34, 14],
+      "auf_moebel": true
     }
   ],
   "figuren": [

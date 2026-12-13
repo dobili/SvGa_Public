@@ -160,6 +160,26 @@
     {
       "name": "laptop",
       "feld": [15, 9]
+    },
+    {
+      "name": "dingKlavier4",
+      "feld": [2, 5],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingKlavier5",
+      "feld": [2, 8],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingKlavier6",
+      "feld": [4, 5],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingKlavier7",
+      "feld": [4, 9],
+      "auf_moebel": true
     }
   ],
   "figuren": [

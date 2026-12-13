@@ -113,6 +113,11 @@
     {
       "name": "greifarm",
       "feld": [7, 7]
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [8, 4],
+      "auf_moebel": true
     }
   ],
   "figuren": [],

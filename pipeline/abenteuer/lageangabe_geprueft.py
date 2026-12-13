@@ -96,5 +96,5 @@ GEPRUEFT: dict[str, str] = {
 GEMELDET: dict[str, str] = {
     # Bildwünsche: Seit der PixelLab-Lieferung vom 26.11.2026 tragen Nia, Kira, Theo, {rivale} und
     # Ezra an der Stelle ihr Standbild mit Gegenstand (Szene „standbild“). Tamsin, Slick und Ward sind
-    # seit dem 12.12.2026 im Text gelöst (Uhr neben ihr am Boden, Slick steht, Ward nach hierKarte).
+    # seit dem 12.12.2026 gelöst (Tamsin mit Uhr am Boden, Slick sitzt auf den Stufen, Ward nach hierKarte).
 }

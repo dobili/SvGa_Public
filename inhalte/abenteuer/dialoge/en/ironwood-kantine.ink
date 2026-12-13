@@ -616,7 +616,7 @@ One game? #sprecher:priya #stimmung:laechelt
 
 === priya_raeuber ===
 ~ beginnePartie("ironwood.raeuberschach")
-Priya closes her notebook and pushes her pieces forward as if she can't get rid of them fast enough. #sprecher:erzaehler
+Priya closes her notebook and pushes her pieces forward as if she can't get rid of them fast enough. #sprecher:erzaehler #schwenk:priya
 -> END
 
 === priya_raeuberschach_danach ===

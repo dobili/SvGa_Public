@@ -617,6 +617,11 @@
       "feld": [11, 20],
       "sitzt": "oben",
       "zustand": "sitzboden"
+    },
+    {
+      "name": "henrikKai",
+      "feld": [61, 22],
+      "blick": "oben"
     }
   ],
   "belebung": [

@@ -31,6 +31,9 @@ VAR annekGetroffen = false
 VAR annekSchachGelernt = false
 VAR diplomtagAufgebaut = false
 VAR jossGetroffen = false
+// Ortstreue (regeln/ortstreue.ts): abends sitzt Joss am Steintisch (Tagesablauf), nicht in der Werkstatt.
+VAR amplatz = true
+VAR jossAbendGetroffen = false
 // Setzt die Hülle nach der Partie gegen Kira (R42).
 VAR ausgangHochebeneFalkeUndBison = ""
 VAR falkeGeschenkt = false
@@ -199,7 +202,25 @@ Morgen ist Diplomtag. Komm wieder vorbei, dann erkennst du den Schulhof nicht wi
 
 // ---------------------------------------------------------------- Joss in der Werkstatt
 
+// Abends am Steintisch (Varianten-Gegner, 13.12.2026): Partie hochebene.falkeJoss, Rückmeldung in
+// hochebene-steintisch.joss_danach.
+=== joss_unterwegs ===
+{not jossAbendGetroffen:
+    ~ jossAbendGetroffen = true
+    Joss sitzt am Steintisch, die Hände frisch geschrubbt. Nur unter den Nägeln ist noch Öl. #sprecher:erzaehler
+    {jossGetroffen: Feierabend. Der Bus fährt, die Heizung heizt, jetzt spiele ich. #sprecher:joss #stimmung:laechelt|Joss Vell. Tagsüber halte ich den Bus am Leben, abends spiele ich. #sprecher:joss #stimmung:laechelt}
+    ~ jossGetroffen = true
+}
+{~Ich spiele wie ich schraube: langsam, und hinterher hält es.|Der Bison ist ein Traktor. Man muss ihn nur in den richtigen Gang bringen.|Eine Partie, dann muss ich noch nach dem Schulbus sehen.} #sprecher:joss #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("hochebene.falkeJoss")
+    -> END
++ [„Später.“]
+    -> END
+
+
 === joss ===
+{not amplatz: -> joss_unterwegs}
 {jossGetroffen: -> joss_alltag}
 ~ jossGetroffen = true
 Neben der Schule steht eine offene Werkstatt. Unter dem Schulbus schauen zwei Stiefel hervor. #sprecher:erzaehler

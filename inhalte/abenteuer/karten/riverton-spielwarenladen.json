@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 21,
+ "nextobjectid": 22,
  "layers": [
   {
    "id": 1,
@@ -522,6 +522,17 @@
     },
     {
      "id": 3,
+     "name": "dingKasse1",
+     "type": "ausloeser",
+     "x": 32,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
      "name": "botLeyla",
      "type": "figur",
      "x": 96,
@@ -539,7 +550,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "cc27RegalFiguren",
      "type": "moebel",
      "x": 16,
@@ -562,7 +573,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "pd27Schachregal",
      "type": "moebel",
      "x": 48,
@@ -585,7 +596,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "wzFenster",
      "type": "moebel",
      "x": 80,
@@ -608,7 +619,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 128,
@@ -631,7 +642,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "mf7Teddy",
      "type": "moebel",
      "x": 160,
@@ -654,7 +665,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "rv8Pflanze",
      "type": "moebel",
      "x": 176,
@@ -677,7 +688,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "sc7Theke",
      "type": "moebel",
      "x": 16,
@@ -700,7 +711,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 36,
@@ -723,7 +734,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 96,
@@ -746,7 +757,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "cc4Brett",
      "type": "moebel",
      "x": 106,
@@ -769,7 +780,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "cc4Hocker",
      "type": "moebel",
      "x": 96,
@@ -792,7 +803,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "cc4Hocker",
      "type": "moebel",
      "x": 112,
@@ -815,7 +826,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "rv5Figurenkiste",
      "type": "moebel",
      "x": 160,
@@ -838,7 +849,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "pd6Ball",
      "type": "moebel",
      "x": 160,
@@ -861,7 +872,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 16,
@@ -884,7 +895,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "rv5TuerSuedGlas",
      "type": "moebel",
      "x": 144,
@@ -912,7 +923,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 144,

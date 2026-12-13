@@ -12,7 +12,7 @@
 // der Werkstatt, hochebene.joss). Kira nennt den Abend nach ihrer ersten Partie (kira_danach).
 // Begegnungen: hochebene.falkeRafe, hochebene.falkeJoss, hochebene.falkeNita (Variante
 // falkeUndBison); die Hülle setzt ausgang…, siege… und partien… (regeln/dialogvariablen.ts).
-// Einstiege wie in orte.json: rafe, joss_abend, nita. Belohnung: keine Münzen (Wirtschaft),
+// Einstiege wie in orte.json: rafe, nita; Joss über hochebene.joss ({not amplatz: -> joss_unterwegs}). Belohnung: keine Münzen (Wirtschaft),
 // nur beim ersten Sieg eine eigene Zeile.
 
 EXTERNAL beginnePartie(begegnung)
@@ -20,7 +20,6 @@ EXTERNAL beginnePartie(begegnung)
 VAR held = "Du"
 VAR rafeGetroffen = false
 VAR nitaGetroffen = false
-VAR jossAbendGetroffen = false
 // Setzt die Hülle nach den Partien (R42).
 VAR ausgangHochebeneFalkeRafe = ""
 VAR siegeHochebeneFalkeRafe = 0
@@ -37,12 +36,12 @@ VAR abschiedGesehen = false
 {rafeGetroffen: -> rafe_angebot}
 ~ rafeGetroffen = true
 Ein Junge in Kapuzenpulli lehnt am Steintisch, die Kopfhörer um den Hals. #sprecher:erzaehler
-Du bist das also. Kira hat erzählt, dass du den Falken jetzt kennst. #sprecher:rafe #stimmung:neutral
-Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #sprecher:rafe #stimmung:lacht
+Du bist das also. Kira hat erzählt, dass du den Falken jetzt kennst. #sprecher:rafeVell #stimmung:neutral
+Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #sprecher:rafeVell #stimmung:lacht
 -> rafe_angebot
 
 === rafe_angebot ===
-{~Eine schnelle? Ich hab nur Zeit, bis meine Mutter anruft.|Ich setz den Bison diesmal später ein. Vielleicht.|Wer verliert, räumt die Figuren weg.} #sprecher:rafe #stimmung:laechelt
+{~Eine schnelle? Ich hab nur Zeit, bis meine Mutter anruft.|Ich setz den Bison diesmal später ein. Vielleicht.|Wer verliert, räumt die Figuren weg.} #sprecher:rafeVell #stimmung:laechelt
 + [Hinsetzen und spielen]
     ~ beginnePartie("hochebene.falkeRafe")
     -> END
@@ -53,14 +52,14 @@ Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #s
 {ausgangHochebeneFalkeRafe:
 - "sieg":
     {siegeHochebeneFalkeRafe == 1:
-        Rafe zieht die Kapuze über den Kopf. Sag es nicht Kira. #sprecher:rafe #stimmung:ueberrascht
+        Rafe zieht die Kapuze über den Kopf. Sag es nicht Kira. #sprecher:rafeVell #stimmung:ueberrascht
     - else:
-        Schon wieder. Ich räum weg, ich weiß. #sprecher:rafe #stimmung:neutral
+        Schon wieder. Ich räum weg, ich weiß. #sprecher:rafeVell #stimmung:neutral
     }
 - "remis":
-    Remis. Das zählt für mich als Sieg. #sprecher:rafe #stimmung:lacht
+    Remis. Das zählt für mich als Sieg. #sprecher:rafeVell #stimmung:lacht
 - else:
-    Rafe grinst. Siehst du? Ein Jahr, aber dann richtig. #sprecher:rafe #stimmung:lacht
+    Rafe grinst. Siehst du? Ein Jahr, aber dann richtig. #sprecher:rafeVell #stimmung:lacht
 }
 + [„Noch eine.“]
     ~ beginnePartie("hochebene.falkeRafe")
@@ -70,21 +69,7 @@ Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #s
 
 // ---------------------------------------------------------------- Joss am Abend
 
-=== joss_abend ===
-{jossAbendGetroffen: -> joss_angebot}
-~ jossAbendGetroffen = true
-Joss sitzt am Steintisch, die Hände frisch geschrubbt. Nur unter den Nägeln ist noch Öl. #sprecher:erzaehler
-Feierabend. Der Bus fährt, die Heizung heizt, jetzt spiele ich. #sprecher:joss #stimmung:laechelt
--> joss_angebot
-
-=== joss_angebot ===
-{~Ich spiele wie ich schraube: langsam, und hinterher hält es.|Der Bison ist ein Traktor. Man muss ihn nur in den richtigen Gang bringen.|Eine Partie, dann muss ich noch nach dem Schulbus sehen.} #sprecher:joss #stimmung:laechelt
-+ [Hinsetzen und spielen]
-    ~ beginnePartie("hochebene.falkeJoss")
-    -> END
-+ [„Später.“]
-    -> END
-
+// Einstieg am Tisch: hochebene.joss_unterwegs (die Uhr stellt Joss hin, sein Dialog bleibt hochebene.joss).
 === joss_danach ===
 {ausgangHochebeneFalkeJoss:
 - "sieg":
@@ -109,16 +94,16 @@ Feierabend. Der Bus fährt, die Heizung heizt, jetzt spiele ich. #sprecher:joss 
 === nita ===
 {nitaGetroffen: -> nita_angebot}
 ~ nitaGetroffen = true
-Eine ältere Frau in Fleecejacke sitzt kerzengerade am Kopfende. Ihre Lesebrille hängt an einer Kette. #sprecher:erzaehler
-Nita Vell. Kira sagt, du hast ihren Bison gefangen. Oder es versucht. #sprecher:nita #stimmung:neutral
-Bei mir fängt man ihn nicht. Bei mir verliert man ihn höchstens. #sprecher:nita #stimmung:laechelt
+Eine ältere Frau in Fleecejacke sitzt kerzengerade am Kopfende. Die Lesebrille sitzt ganz vorn auf ihrer Nase. #sprecher:erzaehler
+Nita Vell. Kira sagt, du hast ihren Bison gefangen. Oder es versucht. #sprecher:nitaVell #stimmung:neutral
+Bei mir fängt man ihn nicht. Bei mir verliert man ihn höchstens. #sprecher:nitaVell #stimmung:laechelt
 {not abschiedGesehen:
     Die Großmutter. Endlich jemand, vor dem ich Respekt haben darf. #sprecher:ambrose #stimmung:froh
 }
 -> nita_angebot
 
 === nita_angebot ===
-{~Setz dich. Ich habe Zeit. Die anderen haben es immer eilig.|Meine Mutter hat die Falken geschnitzt. Gespielt hat sie besser, als sie geschnitzt hat.|Eine Partie. Und nicht so laut wie Rafe.} #sprecher:nita #stimmung:neutral
+{~Setz dich. Ich habe Zeit. Die anderen haben es immer eilig.|Meine Mutter hat die Falken geschnitzt. Gespielt hat sie besser, als sie geschnitzt hat.|Eine Partie. Und nicht so laut wie Rafe.} #sprecher:nitaVell #stimmung:neutral
 + [Hinsetzen und spielen]
     ~ beginnePartie("hochebene.falkeNita")
     -> END
@@ -130,14 +115,14 @@ Bei mir fängt man ihn nicht. Bei mir verliert man ihn höchstens. #sprecher:nit
 - "sieg":
     {siegeHochebeneFalkeNita == 1:
         Nita nimmt die Brille ab und sieht dich lange an. Dann lacht sie, zum ersten Mal an diesem Abend. #sprecher:erzaehler
-        Kira! Komm her. Das musst du dir ansehen. #sprecher:nita #stimmung:lacht
+        Kira! Komm her. Das musst du dir ansehen. #sprecher:nitaVell #stimmung:lacht
     - else:
-        Noch einmal du. Ich werde alt, oder du wirst gut. Ich tippe auf das Zweite. #sprecher:nita #stimmung:laechelt
+        Noch einmal du. Ich werde alt, oder du wirst gut. Ich tippe auf das Zweite. #sprecher:nitaVell #stimmung:laechelt
     }
 - "remis":
-    Remis. Nita nickt knapp. Das ist mehr, als Joss in diesem Jahr geschafft hat. #sprecher:nita #stimmung:laechelt
+    Remis. Nita nickt knapp. Das ist mehr, als Joss in diesem Jahr geschafft hat. #sprecher:nitaVell #stimmung:laechelt
 - else:
-    Nita stellt die Figuren zurück, eine nach der anderen. Du denkst an deinen König. Denk an meinen. #sprecher:nita #stimmung:neutral
+    Nita stellt die Figuren zurück, eine nach der anderen. Du denkst an deinen König. Denk an meinen. #sprecher:nitaVell #stimmung:neutral
 }
 + [„Noch eine.“]
     ~ beginnePartie("hochebene.falkeNita")

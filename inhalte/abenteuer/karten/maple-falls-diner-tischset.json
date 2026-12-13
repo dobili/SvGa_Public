@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 72,
+ "nextobjectid": 74,
  "layers": [
   {
    "id": 1,
@@ -728,6 +728,28 @@
     },
     {
      "id": 4,
+     "name": "dingJukebox1",
+     "type": "ausloeser",
+     "x": 128,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 5,
+     "name": "dingJukebox2",
+     "type": "ausloeser",
+     "x": 128,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 6,
      "name": "hector",
      "type": "figur",
      "x": 96,
@@ -738,7 +760,7 @@
      "visible": true
     },
     {
-     "id": 5,
+     "id": 7,
      "name": "mutterDiner",
      "type": "figur",
      "x": 160,
@@ -756,7 +778,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 8,
      "name": "kellnerin",
      "type": "statist",
      "x": 48,
@@ -794,7 +816,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "lkwFahrer",
      "type": "statist",
      "x": 80,
@@ -827,7 +849,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "rentnerinnen",
      "type": "statist",
      "x": 224,
@@ -860,7 +882,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "mf12InnentuerHolz",
      "type": "moebel",
      "x": 16,
@@ -883,7 +905,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "mf4Pinnwand",
      "type": "moebel",
      "x": 58,
@@ -906,7 +928,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "mf12Durchreiche",
      "type": "moebel",
      "x": 96,
@@ -929,7 +951,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "wzBild",
      "type": "moebel",
      "x": 144,
@@ -952,7 +974,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "mf8BildTeller",
      "type": "moebel",
      "x": 182,
@@ -975,7 +997,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "mf8BildPflanze",
      "type": "moebel",
      "x": 208,
@@ -1003,7 +1025,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "mf12TischsetGerahmtZwei",
      "type": "moebel",
      "x": 208,
@@ -1031,7 +1053,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "mf5Buffet",
      "type": "moebel",
      "x": 128,
@@ -1054,7 +1076,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "mf5Kaffeemaschine",
      "type": "moebel",
      "x": 129,
@@ -1077,7 +1099,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "mf5Kassentheke",
      "type": "moebel",
      "x": 32,
@@ -1100,7 +1122,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "mf5ThekeLinks",
      "type": "moebel",
      "x": 4,
@@ -1128,7 +1150,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 22,
      "name": "mf5ThekeMitte",
      "type": "moebel",
      "x": 36,
@@ -1151,7 +1173,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 23,
      "name": "mf5ThekeMitte",
      "type": "moebel",
      "x": 52,
@@ -1174,7 +1196,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 24,
      "name": "mf5ThekeMitte",
      "type": "moebel",
      "x": 68,
@@ -1197,7 +1219,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 25,
      "name": "mf5ThekeMitte",
      "type": "moebel",
      "x": 84,
@@ -1220,7 +1242,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 26,
      "name": "mf5ThekeMitte",
      "type": "moebel",
      "x": 100,
@@ -1243,7 +1265,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 27,
      "name": "mf5ThekeRechts",
      "type": "moebel",
      "x": 116,
@@ -1271,7 +1293,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 28,
      "name": "mf12Tischsets",
      "type": "moebel",
      "x": 19,
@@ -1309,7 +1331,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "mf12NischenbankRechts",
      "type": "moebel",
      "x": 176,
@@ -1332,7 +1354,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 192,
@@ -1365,7 +1387,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "mf12NischenbankLinks",
      "type": "moebel",
      "x": 224,
@@ -1388,66 +1410,10 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "mf12NischenbankRechts",
      "type": "moebel",
      "x": 176,
-     "y": 96,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 31,
-     "name": "mf9Rundtisch",
-     "type": "moebel",
-     "x": 192,
-     "y": 96,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "##/##"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "......../......../.######./.######./.######./.######./.######./.##..##."
-      }
-     ]
-    },
-    {
-     "id": 32,
-     "name": "mf12NischenbankLinks",
-     "type": "moebel",
-     "x": 224,
      "y": 96,
      "width": 16,
      "height": 32,
@@ -1468,6 +1434,62 @@
     },
     {
      "id": 33,
+     "name": "mf9Rundtisch",
+     "type": "moebel",
+     "x": 192,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../.######./.######./.######./.######./.######./.##..##."
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "name": "mf12NischenbankLinks",
+     "type": "moebel",
+     "x": 224,
+     "y": 96,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 35,
      "name": "mf12NischenbankRechts",
      "type": "moebel",
      "x": 176,
@@ -1490,7 +1512,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 192,
@@ -1523,7 +1545,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 37,
      "name": "mf12NischenbankLinks",
      "type": "moebel",
      "x": 224,
@@ -1546,7 +1568,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 38,
      "name": "mf4Palme",
      "type": "moebel",
      "x": 39,
@@ -1569,7 +1591,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 39,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 64,
@@ -1592,7 +1614,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 40,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 80,
@@ -1615,7 +1637,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 41,
      "name": "rv8GlastuerSued",
      "type": "moebel",
      "x": 64,
@@ -1643,7 +1665,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 42,
      "name": "mf12TischsetGerahmt",
      "type": "moebel",
      "x": 160,
@@ -1666,7 +1688,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 43,
      "name": "mf12JukeboxAn",
      "type": "moebel",
      "x": 122,
@@ -1689,7 +1711,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 44,
      "name": "mf5Hocker",
      "type": "moebel",
      "x": 16,
@@ -1712,7 +1734,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 45,
      "name": "mf5Hocker",
      "type": "moebel",
      "x": 32,
@@ -1735,7 +1757,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "mf5Hocker",
      "type": "moebel",
      "x": 48,
@@ -1758,7 +1780,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 47,
      "name": "mf5Hocker",
      "type": "moebel",
      "x": 64,
@@ -1781,7 +1803,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 48,
      "name": "mf5Hocker",
      "type": "moebel",
      "x": 80,
@@ -1804,7 +1826,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 49,
      "name": "mf5Hocker",
      "type": "moebel",
      "x": 96,
@@ -1827,7 +1849,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 50,
      "name": "mf14TellerPfannkuchen",
      "type": "moebel",
      "x": 80,
@@ -1850,7 +1872,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 51,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 16,
@@ -1883,7 +1905,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 52,
      "name": "mf14TellerKuchen",
      "type": "moebel",
      "x": 195,
@@ -1906,7 +1928,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 53,
      "name": "mf14Kaffeetasse",
      "type": "moebel",
      "x": 207,
@@ -1929,7 +1951,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 54,
      "name": "mf16TellerBenutzt",
      "type": "moebel",
      "x": 195,
@@ -1957,7 +1979,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 55,
      "name": "mf16TellerBenutzt",
      "type": "moebel",
      "x": 28,
@@ -1980,7 +2002,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 56,
      "name": "ca7StuhlVorn",
      "type": "moebel",
      "x": 24,
@@ -2003,7 +2025,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 57,
      "name": "ca7StuhlRuecken",
      "type": "moebel",
      "x": 23,
@@ -2026,7 +2048,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 58,
      "name": "mf12NischenbankRechts",
      "type": "moebel",
      "x": 176,
@@ -2049,7 +2071,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 59,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 192,
@@ -2082,7 +2104,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 60,
      "name": "mf16TellerBenutzt",
      "type": "moebel",
      "x": 195,
@@ -2110,7 +2132,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 61,
      "name": "mf12NischenbankLinks",
      "type": "moebel",
      "x": 224,
@@ -2133,7 +2155,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 62,
      "name": "mf12NischenbankRechts",
      "type": "moebel",
      "x": 176,
@@ -2156,7 +2178,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 63,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 192,
@@ -2189,7 +2211,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 64,
      "name": "mf12NischenbankLinks",
      "type": "moebel",
      "x": 224,
@@ -2212,7 +2234,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 65,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 112,
@@ -2245,7 +2267,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 66,
      "name": "ca7StuhlVorn",
      "type": "moebel",
      "x": 120,
@@ -2268,7 +2290,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 67,
      "name": "ca7StuhlRuecken",
      "type": "moebel",
      "x": 119,
@@ -2291,7 +2313,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 68,
      "name": "mf16TellerBenutzt",
      "type": "moebel",
      "x": 115,
@@ -2319,7 +2341,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 69,
      "name": "mf2SchachbrettFiguren",
      "type": "moebel",
      "x": 201,
@@ -2352,7 +2374,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 70,
      "name": "mf2SchachbrettFiguren",
      "type": "moebel",
      "x": 201,
@@ -2385,7 +2407,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 71,
      "name": "mf2SchachbrettFiguren",
      "type": "moebel",
      "x": 201,
@@ -2418,7 +2440,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 72,
      "name": "mf2SchachbrettFiguren",
      "type": "moebel",
      "x": 201,
@@ -2451,7 +2473,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 73,
      "name": "mf2SchachbrettFiguren",
      "type": "moebel",
      "x": 121,
@@ -2572,7 +2594,7 @@
   {
    "name": "geraeuschquellen",
    "type": "string",
-   "value": "[{\"art\":\"musik\",\"felder\":[[7,4,1,2]]}]"
+   "value": "[{\"art\":\"musik\",\"felder\":[[8,6,1,1],[8,5,1,1],[7,4,1,2]]}]"
   }
  ]
 }

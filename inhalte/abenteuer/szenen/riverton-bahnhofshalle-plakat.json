@@ -246,6 +246,11 @@
       "feld": [14, 7]
     },
     {
+      "name": "dingSchalter1",
+      "feld": [2, 3],
+      "auf_moebel": true
+    },
+    {
       "name": "plakatMeisterschaft",
       "feld": [19, 8]
     }

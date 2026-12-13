@@ -1,4 +1,8 @@
 {
   "erklaerung": "Personen ohne Stuhlbild: stehen neben dem Stuhl (figurenzustaende_ablauf.py)",
-  "personen": {}
+  "personen": {
+    "joss": {
+      "hochebene.felsentuerme@41,12": [40, 12]
+    }
+  }
 }

@@ -156,11 +156,12 @@ Henriks Ruderboot hängt an vier Tauen. Löst du das falsche, kippt alles. #spre
     -> END
 
 === taue_geloest ===
-~ taueErledigt = true
 Ein Tau nach dem anderen, und das Boot gleitet die Slipanlage hinauf. #sprecher:erzaehler
-Henrik kommt aus dem Gasthaus gelaufen. #sprecher:erzaehler
+Henrik ist aus dem Gasthaus herübergelaufen und steht schon neben dem Boot. #sprecher:erzaehler #schwenk:henrikKai
 Damit du beim nächsten Boot keine nassen Füße kriegst. Ich hab zwei Paar. #sprecher:henrik #stimmung:laechelt
-Er drückt dir ein Paar Gummistiefel in die Hand. #sprecher:erzaehler
+Er drückt dir ein Paar Gummistiefel in die Hand. #sprecher:erzaehler #gehe:henrikKai>held
+// Erst jetzt erledigt: Henrik steht als Figur am Boot, solange die Taue offen sind (12.12.2026).
+~ taueErledigt = true
 -> END
 
 === boot_danach ===

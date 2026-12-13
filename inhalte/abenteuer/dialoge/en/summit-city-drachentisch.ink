@@ -14,6 +14,8 @@ VAR ausgangSummitCityDracheEmmett = ""
 VAR siegeSummitCityDracheEmmett = 0
 VAR ausgangSummitCityDracheInes = ""
 VAR siegeSummitCityDracheInes = 0
+VAR ausgangSummitCityDracheSol = ""
+VAR siegeSummitCityDracheSol = 0
 VAR abschiedGesehen = false
 
 // ---------------------------------------------------------------- Tilly
@@ -58,15 +60,15 @@ I'm Tilly. I explained the dragon to you, so now you have to play me. #sprecher:
 {emmettGetroffen: -> emmett_angebot}
 ~ emmettGetroffen = true
 A broad old man in a flat cap sits at the dragon table, polishing the dragon piece on his sleeve. #sprecher:erzaehler
-Emmett Bramwell. Forty years in the mine, and nobody down there ever saw a dragon. #sprecher:emmett #stimmung:lacht
-But we tell the story anyway. It led the people out of the mountain when the lights went out. #sprecher:emmett #stimmung:nachdenklich
+Emmett Bramwell. Forty years in the mine, and nobody down there ever saw a dragon. #sprecher:emmettBramwell #stimmung:lacht
+But we tell the story anyway. It led the people out of the mountain when the lights went out. #sprecher:emmettBramwell #stimmung:nachdenklich
 {not abschiedGesehen:
     A man who doesn't believe the legend and tells it anyway. I like him. #sprecher:ambrose #stimmung:laechelt
 }
 -> emmett_angebot
 
 === emmett_angebot ===
-{~A game? I play slowly. Rush in a mine and you never find the way out.|I bring the dragon in late. Then I know where it has to go.|Sit down. The bench holds us both.} #sprecher:emmett #stimmung:laechelt
+{~A game? I play slowly. Rush in a mine and you never find the way out.|I bring the dragon in late. Then I know where it has to go.|Sit down. The bench holds us both.} #sprecher:emmettBramwell #stimmung:laechelt
 + [Sit down and play]
     ~ beginnePartie("summitCity.dracheEmmett")
     -> END
@@ -77,14 +79,14 @@ But we tell the story anyway. It led the people out of the mountain when the lig
 {ausgangSummitCityDracheEmmett:
 - "sieg":
     {siegeSummitCityDracheEmmett == 1:
-        Emmett takes off his cap and lays it on the board. That's what we do here when someone played well. #sprecher:emmett #stimmung:froh
+        Emmett takes off his cap and lays it on the board. That's what we do here when someone played well. #sprecher:emmettBramwell #stimmung:froh
     - else:
-        You again. I'm staying put anyway. The bench is comfortable. #sprecher:emmett #stimmung:lacht
+        You again. I'm staying put anyway. The bench is comfortable. #sprecher:emmettBramwell #stimmung:lacht
     }
 - "remis":
-    A draw. Two miners who both made it out again. #sprecher:emmett #stimmung:laechelt
+    A draw. Two miners who both made it out again. #sprecher:emmettBramwell #stimmung:laechelt
 - else:
-    Emmett strokes his moustache. You brought the dragon in before you knew where to put it. #sprecher:emmett #stimmung:laechelt
+    Emmett strokes his moustache. You brought the dragon in before you knew where to put it. #sprecher:emmettBramwell #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.dracheEmmett")
@@ -97,12 +99,12 @@ But we tell the story anyway. It led the people out of the mountain when the lig
 === ines ===
 {inesGetroffen: -> ines_angebot}
 ~ inesGetroffen = true
-A woman in a cable car uniform jacket sits down at the dragon table and lets down her ponytail. #sprecher:erzaehler
-Ines. All day I take people up and down. In the evening I want someone else to do the moving. #sprecher:ines #stimmung:laechelt
+A woman in a cable car uniform jacket sits down at the dragon table and pushes her conductor's cap back. #sprecher:erzaehler
+Ines. All day I take people up and down. In the evening I want someone else to do the moving. #sprecher:inesHarrow #stimmung:laechelt
 -> ines_angebot
 
 === ines_angebot ===
-{~A game before the last gondola?|I play fast. The gondola doesn't wait either.|Sol said you're good. Sol rarely says that.} #sprecher:ines #stimmung:neutral
+{~A game before the last gondola?|I play fast. The gondola doesn't wait either.|Sol said you're good. Sol rarely says that.} #sprecher:inesHarrow #stimmung:neutral
 + [Sit down and play]
     ~ beginnePartie("summitCity.dracheInes")
     -> END
@@ -113,17 +115,38 @@ Ines. All day I take people up and down. In the evening I want someone else to d
 {ausgangSummitCityDracheInes:
 - "sieg":
     {siegeSummitCityDracheInes == 1:
-        Ines stares at the board, then gives a short laugh. Fine. I'm telling Sol, and she won't believe it. #sprecher:ines #stimmung:ueberrascht
+        Ines stares at the board, then gives a short laugh. Fine. I'm telling Sol, and she won't believe it. #sprecher:inesHarrow #stimmung:ueberrascht
     - else:
-        Again. I should play more and ride the gondola less. #sprecher:ines #stimmung:lacht
+        Again. I should play more and ride the gondola less. #sprecher:inesHarrow #stimmung:lacht
     }
 - "remis":
-    A draw. We reached the top at the same time. #sprecher:ines #stimmung:laechelt
+    A draw. We reached the top at the same time. #sprecher:inesHarrow #stimmung:laechelt
 - else:
-    Ines stands and buttons her jacket. You were one move late. In a gondola that's a whole ride. #sprecher:ines #stimmung:laechelt
+    Ines stands and buttons her jacket. You were one move late. In a gondola that's a whole ride. #sprecher:inesHarrow #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.dracheInes")
     -> END
 + [“Thanks, Ines.”]
+    -> END
+
+// ---------------------------------------------------------------- Sol nach dem Fest
+
+=== sol_danach ===
+{ausgangSummitCityDracheSol:
+- "sieg":
+    {siegeSummitCityDracheSol == 1:
+        Sol whistles through her teeth. At the festival they'd have given you the lantern for that. #sprecher:sol #stimmung:lacht
+    - else:
+        Again. The dragon just flies better for you. #sprecher:sol #stimmung:laechelt
+    }
+- "remis":
+    A draw with the dragon. That brings luck for the next climb. #sprecher:sol #stimmung:laechelt
+- else:
+    Sol pockets the dragon again. Brought in too early. Like at the festival. #sprecher:sol #stimmung:laechelt
+}
++ [“One more with the dragon.”]
+    ~ beginnePartie("summitCity.dracheSol")
+    -> END
++ [“Thanks, Sol.”]
     -> END

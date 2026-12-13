@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 20,
+ "nextobjectid": 22,
  "layers": [
   {
    "id": 1,
@@ -453,6 +453,28 @@
     },
     {
      "id": 3,
+     "name": "dingSchachbrett3",
+     "type": "ausloeser",
+     "x": 96,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
+     "name": "dingTruhe1",
+     "type": "ausloeser",
+     "x": 32,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 5,
      "name": "botGmNovak",
      "type": "figur",
      "x": 144,
@@ -463,7 +485,7 @@
      "visible": true
     },
     {
-     "id": 4,
+     "id": 6,
      "name": "cc8TuerSuedHolz",
      "type": "moebel",
      "x": 96,
@@ -491,7 +513,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 7,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 96,
@@ -514,7 +536,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 8,
      "name": "mf2Buecherregal",
      "type": "moebel",
      "x": 16,
@@ -537,7 +559,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "cc4RegalA",
      "type": "moebel",
      "x": 48,
@@ -560,7 +582,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "sc9EndspieldiagrammA",
      "type": "moebel",
      "x": 80,
@@ -583,7 +605,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "sc9EndspieldiagrammB",
      "type": "moebel",
      "x": 112,
@@ -606,7 +628,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "ld11Kanonenofen",
      "type": "moebel",
      "x": 160,
@@ -629,7 +651,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "hb7Heu",
      "type": "moebel",
      "x": 144,
@@ -652,7 +674,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "hb7Heu",
      "type": "moebel",
      "x": 144,
@@ -675,7 +697,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "wzTeppich",
      "type": "moebel",
      "x": 64,
@@ -698,7 +720,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "sc27OhrensesselBlickRechts",
      "type": "moebel",
      "x": 48,
@@ -721,7 +743,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "mf3Rundtisch",
      "type": "moebel",
      "x": 80,
@@ -744,7 +766,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "mf2SchachbrettFiguren",
      "type": "moebel",
      "x": 87,
@@ -767,7 +789,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "sc27OhrensesselBlickLinks",
      "type": "moebel",
      "x": 112,
@@ -790,7 +812,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "mf2Stehlampe",
      "type": "moebel",
      "x": 16,
@@ -813,7 +835,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "rv8Truhe",
      "type": "moebel",
      "x": 16,

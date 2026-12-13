@@ -357,8 +357,15 @@ Daneben ein Zettel in krakeliger Schrift: „Hier gefunden. Behalt ihn, ich spie
 
 === anleger_schild ===
 Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockport – Ironwood. Fahrten nach Ansage.“ #sprecher:erzaehler
+-> anleger_fahrt
+
+// Kapitän Ruben am Anleger (Figur mit wenn lastkahnFrei, 12.12.2026): direkt in den Fahrtteil.
+=== ruben_anleger ===
+-> anleger_fahrt
+
+=== anleger_fahrt ===
 {lastkahnFrei:
-    Die Belle liegt am Anleger. Kapitän Ruben ruft aus der Kajüte herüber, ohne sich blicken zu lassen. #sprecher:erzaehler
+    Die Belle liegt am Anleger. Kapitän Ruben sitzt auf der Kaimauer neben dem Kahn und hebt die Hand. #sprecher:erzaehler
     Die Fahrt kostet 5 Münzen. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Mit der Ashford Belle nach Lockport (5 Münzen)]
         ~ zahle(5)
@@ -367,7 +374,7 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Mitfahren (5 Münzen)]
-        Du hast nicht genug Münzen. Aus der Kajüte kommt ein Brummen. #sprecher:erzaehler
+        Du hast nicht genug Münzen. Ruben brummt. #sprecher:erzaehler
         Komm wieder, wenn die Kasse stimmt. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Hierbleiben]

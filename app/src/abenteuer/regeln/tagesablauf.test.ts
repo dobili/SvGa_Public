@@ -268,3 +268,27 @@ describe("Ohne Stuhlbild steht die Figur neben dem Stuhl (Wunsch des Autors, 23.
     expect(standStattSitz("niemand", block)).toBeNull();
   });
 });
+
+describe("Block mit Bedingung (Varianten-Gegner, 13.12.2026)", () => {
+  const joss = {
+    ort: "hochebene",
+    bloecke: [
+      {
+        art: "freizeit",
+        von: 18,
+        bis: 21,
+        karte: "hochebene.felsentuerme",
+        feld: [42, 15],
+        wenn: "falke",
+      },
+      { art: "freizeit", von: 17, bis: 21, karte: "hochebene.schule", feld: [9, 30] },
+    ],
+  };
+
+  it("gilt erst, wenn die Bedingung erfüllt ist, sonst der nächste passende Block", () => {
+    expect(blockZur(joss, 19)?.karte).toBe("hochebene.schule");
+    expect(blockZur(joss, 19, { falke: false })?.karte).toBe("hochebene.schule");
+    expect(blockZur(joss, 19, { falke: true })?.karte).toBe("hochebene.felsentuerme");
+    expect(blockZur(joss, 17, { falke: true })?.karte).toBe("hochebene.schule");
+  });
+});

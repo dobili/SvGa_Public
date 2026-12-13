@@ -2188,9 +2188,9 @@
     },
     {
       "kennung": "hochebene.rafe",
-      "name": "figur.rafe.name",
+      "name": "figur.rafeVell.name",
       "rolle": "story",
-      "portraet": "portraets/rafe.svg",
+      "portraet": "portraets/rafe-vell.svg",
       "staerke": {
         "art": "aktuell",
         "versatz": -300
@@ -2234,9 +2234,9 @@
     },
     {
       "kennung": "hochebene.nita",
-      "name": "figur.nita.name",
+      "name": "figur.nitaVell.name",
       "rolle": "story",
-      "portraet": "portraets/nita.svg",
+      "portraet": "portraets/nita-vell.svg",
       "staerke": {
         "art": "aktuell",
         "versatz": 100
@@ -2280,9 +2280,9 @@
     },
     {
       "kennung": "summitCity.emmett",
-      "name": "figur.emmett.name",
+      "name": "figur.emmettBramwell.name",
       "rolle": "story",
-      "portraet": "portraets/emmett.svg",
+      "portraet": "portraets/emmett-bramwell.svg",
       "staerke": {
         "art": "aktuell",
         "versatz": 0
@@ -2303,9 +2303,9 @@
     },
     {
       "kennung": "summitCity.ines",
-      "name": "figur.ines.name",
+      "name": "figur.inesHarrow.name",
       "rolle": "story",
-      "portraet": "portraets/ines.svg",
+      "portraet": "portraets/ines-harrow.svg",
       "staerke": {
         "art": "aktuell",
         "versatz": 100

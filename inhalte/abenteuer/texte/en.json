@@ -4449,9 +4449,9 @@
   "faecher.rest.partie": "active",
   "faecher.rest.aus": "off",
   "ort.wegDesertSummit.gastraum": "King's Diner",
-  "figur.rafe.name": "Rafe Vell",
-  "figur.nita.name": "Nita Vell",
+  "figur.rafeVell.name": "Rafe Vell",
+  "figur.nitaVell.name": "Nita Vell",
   "figur.tilly.name": "Tilly",
-  "figur.emmett.name": "Emmett Bramwell",
-  "figur.ines.name": "Ines Harrow"
+  "figur.emmettBramwell.name": "Emmett Bramwell",
+  "figur.inesHarrow.name": "Ines Harrow"
 }

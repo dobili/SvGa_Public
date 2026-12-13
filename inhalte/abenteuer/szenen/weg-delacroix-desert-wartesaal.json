@@ -106,6 +106,16 @@
     {
       "name": "wartesaalAusgang",
       "feld": [2, 10]
+    },
+    {
+      "name": "dingSchalter1",
+      "feld": [8, 6],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingSchalter2",
+      "feld": [9, 6],
+      "auf_moebel": true
     }
   ],
   "figuren": [

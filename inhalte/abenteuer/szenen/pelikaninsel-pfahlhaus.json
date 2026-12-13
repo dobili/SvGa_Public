@@ -88,6 +88,11 @@
     {
       "name": "pfahlhausAusgang",
       "feld": [6, 9]
+    },
+    {
+      "name": "dingSchachbrett1",
+      "feld": [5, 6],
+      "auf_moebel": true
     }
   ],
   "figuren": [
@@ -98,5 +103,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["klassisch", "laendlich", "rustikal", "einfach", "modern", "industrie", "natur", "schule", "maritim"]
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule",
+    "maritim"
+  ]
 }

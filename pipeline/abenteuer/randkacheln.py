@@ -77,14 +77,12 @@ GEPRUEFT: dict[str, str] = {
 }
 _DAMMENDE = "einreihige Dammfläche ohne obere Kante am Ende des Damms"
 _UFERECKE = "Klippenecke steht links im Wasser, ihr Grasfuß endet unten ohne Uferlinie (weichrand)"
-_GLEISBETT = "Gleisbett wechselt am Kartenstück von Stein zu rotem Schotter"
 _STREIFEN = "gerader Randstreifen (sandRotRand) neben dunklem Felsboden"
 # Echte Fehler, die noch offen sind: Schlüssel → Ursache. Die Liste darf nur kürzer werden; der Dauertest
 # schlägt bei jedem neuen Befund an und bei jedem Eintrag, der nicht mehr vorkommt.
 OFFEN: dict[str, str] = {
     "maple-falls-park-steg-neu|15,3|_": _UFERECKE,
     "weg-cedar-riverton-bahndamm|117,9|_": _DAMMENDE,
-    **{f"weg-delacroix-desert-canyonpfad|158,{y}||": _GLEISBETT for y in range(4, 8)},
     **{f"weg-pinewood-ghost-canyonrand|141,{y}||": _STREIFEN for y in range(23, 34)},
 }
 

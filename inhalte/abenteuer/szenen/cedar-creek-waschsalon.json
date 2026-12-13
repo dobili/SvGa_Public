@@ -161,6 +161,16 @@
     {
       "name": "automat",
       "feld": [11, 7]
+    },
+    {
+      "name": "dingRadio1",
+      "feld": [10, 2],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingAutomat1",
+      "feld": [12, 6],
+      "auf_moebel": true
     }
   ],
   "figuren": [

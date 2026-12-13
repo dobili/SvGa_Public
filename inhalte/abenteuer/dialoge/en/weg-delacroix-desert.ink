@@ -369,15 +369,15 @@ VAR amplatz = true
 === seilschaft_start ===
 ~ seilschaftBegonnen = true
 Two climbers hang on the wall by the rock arch, one low down, one high above. The wind whistles between them. #sprecher:erzaehler
-We're playing a game, one move per rope length. But I can't hear Tess anymore! #sprecher:wren #stimmung:ueberrascht
-I'll show you the position up top. Memorize it and shout it down to Wren! #sprecher:ferris #stimmung:froh
+We're playing a game, one move per rope length. But I can't hear Tess anymore! #sprecher:wren #stimmung:ueberrascht #schwenk:wren
+I'll show you the position up top. Memorize it and shout it down to Wren! #sprecher:ferris #stimmung:froh #schwenk:ferris
 -> seilschaft_runde
 
 // Wiederkehr nach der Gedächtnisstellung (Rückmeldung, Wunsch des Autors, 19.11.2026): Vorher
 // begann sie ohne Wahl sofort neu, nach einem Fehlversuch also gleich noch einmal.
 === seilschaft_nochmal ===
 Wren grabs at thin air. The position didn't quite make it down. #sprecher:erzaehler
-Again? Look closely up top, then shout it down to her. #sprecher:ferris #stimmung:nachdenklich
+Again? Look closely up top, then shout it down to her. #sprecher:ferris #stimmung:nachdenklich #schwenk:ferris
 + [Look again]
     -> seilschaft_runde
 + [“Later.”]
@@ -393,7 +393,7 @@ Look closely. Down below, Wren can't see the board. #sprecher:ferris #stimmung:n
 {seilschaftFertig: -> END}
 ~ seilschaftFertig = true
 The echo carries your moves through the canyon. Below, Wren nods; above, Tess cheers. #sprecher:erzaehler
-You kept the position in your head. Here, the carabiner is yours. #sprecher:wren #stimmung:laechelt
+You kept the position in your head. Here, the carabiner is yours. #sprecher:wren #stimmung:laechelt #schwenk:wren
 It holds more than it weighs. #sprecher:wren #stimmung:laechelt
 ~ gibFund("karabiner")
 {ambroseSprichtWieder:

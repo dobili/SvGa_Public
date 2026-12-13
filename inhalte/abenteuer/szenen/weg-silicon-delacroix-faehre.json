@@ -1377,12 +1377,23 @@
     {
       "name": "relingHeck",
       "feld": [13, 5],
-      "eigenschaften": { "ankunft": "14,4", "blick": "unten" }
+      "eigenschaften": {
+        "ankunft": "14,4",
+        "blick": "unten"
+      }
     },
     {
       "name": "relingHeck",
       "feld": [16, 5],
-      "eigenschaften": { "ankunft": "15,4", "blick": "unten" }
+      "eigenschaften": {
+        "ankunft": "15,4",
+        "blick": "unten"
+      }
+    },
+    {
+      "name": "dingSchachbrett1",
+      "feld": [18, 65],
+      "auf_moebel": true
     }
   ],
   "figuren": [

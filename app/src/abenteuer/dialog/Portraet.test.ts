@@ -29,11 +29,11 @@ const NOCH_OHNE_PORTRAET = new Set([
   // Paket (blatt/kellner-london.png); eine SVG für das öffentliche Paket hat er nicht.
   "kellnerLondon",
   // Varianten-Gegner (Wunsch des Autors 13.12.2026): Porträts bestellt bei S3, bis dahin ohne.
-  "rafe",
-  "nita",
+  "rafeVell",
+  "nitaVell",
   "tilly",
-  "emmett",
-  "ines",
+  "emmettBramwell",
+  "inesHarrow",
 ]);
 
 const APP = new URL("../../../", import.meta.url);

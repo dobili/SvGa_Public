@@ -511,6 +511,11 @@
     {
       "name": "goldader",
       "feld": [34, 7]
+    },
+    {
+      "name": "dingTruhe1",
+      "feld": [9, 5],
+      "auf_moebel": true
     }
   ],
   "figuren": [],

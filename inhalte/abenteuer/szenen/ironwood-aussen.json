@@ -1986,6 +1986,12 @@
       "name": "mamaBus",
       "feld": [18, 28],
       "blick": "links"
+    },
+    {
+      "name": "ruben",
+      "feld": [10, 21],
+      "sitzt": "unten",
+      "zustand": "sitzboden"
     }
   ],
   "belebung": [

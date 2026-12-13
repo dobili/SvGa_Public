@@ -308,7 +308,8 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 
 === vorrunde_geschafft ===
 ~ vorrundeGeschafft = true
-{angesprochen:The tournament director comes over to you. Behind her, your name is on the board, right at the top.|The tournament director writes your name on the board, right at the top.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
+// Ortstreue der Tätigkeit (13.12.2026): Die Turnierleiterin steht 8 Felder von der Tafel; sie zeigt hin.
+{angesprochen:The tournament director comes over to you and points to the big board. Your name is up there, right at the top.|The tournament director points to the big board. Your name is up there, right at the top.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
 {punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Your legs are made of cotton wool. #sprecher:erzaehler
 Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held

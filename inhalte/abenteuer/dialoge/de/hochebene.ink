@@ -157,7 +157,8 @@ Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du s
 
 === annek_erstes_treffen ===
 ~ annekGetroffen = true
-Vor der Schule wirft eine Frau in Trainingsjacke Körbe. Sie trifft dreimal hintereinander und tut so, als wäre das normal. #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 23): Annek steht zwischen den Steintischen, nicht am Basketballplatz.
+Zwischen den Steintischen vor der Schule steht eine Frau in Trainingsjacke und lässt einen Basketball auf dem Zeigefinger kreiseln. Er fällt nicht, und sie tut so, als wäre das normal. #sprecher:erzaehler
 Annek Vell. Mathematik und Sport, und dienstags Busaufsicht – suchst du jemanden? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
     // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
@@ -258,7 +259,9 @@ Hier oben ist alles Staub. #sprecher:joss #stimmung:lacht
 -> END
 
 === werkstatt ===
-{~In der Werkstatt hängen Schraubenschlüssel nach Größe sortiert. Ein Radio spielt leise.|Auf der Werkbank liegt ein halb geschnitzter Bison neben einem Vergaser.|An der Wand ein Kalender mit dem Spielplan der Schulmannschaft.} #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 21): Man steht draußen vor der Baracke ohne Fenster; nur, was
+// man von außen sieht, hört und riecht.
+{~Das Tor der Werkstatt ist zu. Durch die Bretterwand dringt leise ein Radio.|Vor dem Tor riecht es nach Öl und frischen Holzspänen.|Durch die Ritzen der Bretterwand fällt ein Streifen Licht. Drinnen klappert Werkzeug.} #sprecher:erzaehler
 -> END
 
 === aushang ===

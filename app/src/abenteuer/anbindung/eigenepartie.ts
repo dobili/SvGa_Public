@@ -9,7 +9,7 @@
  * Abhängigkeiten: variantenpartien.ts, spiel/partie.ts, ui/komponenten/partie/variantenbotzug.ts.
  */
 import type { Color } from "chessops/types";
-import { gibAuf, type Partie } from "../../spiel/partie";
+import { gibAuf, stellungen, type Partie } from "../../spiel/partie";
 import { hatEigenenAblauf } from "../../ui/komponenten/partie/variantenbotzug";
 import { variantenpartie, type Variantenergebnis } from "./variantenpartien";
 
@@ -21,16 +21,43 @@ export function endeAusErgebnis(partie: Partie, ergebnis: Variantenergebnis): Pa
   const kennung = partie.einstellung.abenteuer?.variante ?? "";
   const grund = `variante.${kennung}.ende`;
   const halbzuege = ergebnis.halbzuege;
+  const schluss = ergebnis.schluss ? { schluss: ergebnis.schluss } : {};
   switch (ergebnis.ausgang) {
     case "abgebrochen":
       return gibAuf(partie);
     case "remis":
-      return { ...partie, ende: { art: "varianteRemis", grund, halbzuege } };
+      return { ...partie, ende: { art: "varianteRemis", grund, halbzuege, ...schluss } };
     case "sieg":
-      return { ...partie, ende: { art: "variante", sieger: eigene, grund, halbzuege } };
+      return { ...partie, ende: { art: "variante", sieger: eigene, grund, halbzuege, ...schluss } };
     case "niederlage":
-      return { ...partie, ende: { art: "variante", sieger: gegner, grund, halbzuege } };
+      return { ...partie, ende: { art: "variante", sieger: gegner, grund, halbzuege, ...schluss } };
   }
+}
+
+/** Zuletzt gemeldete Stellung je laufender eigener Variantenpartie (nur im Speicher der Sitzung). */
+const GEMELDET = new Map<string, string>();
+
+/** Merkt die Stellung einer eigenen Variantenpartie (Variantenumgebung.beiStellung). */
+export function merkeSchluss(partieId: string, fen: string): void {
+  GEMELDET.set(partieId, fen);
+}
+
+/**
+ * Was das Brett der Hülle nach dem Ende einer Partie zeigt. Eigene Variantenpartien (Nebel, Ente,
+ * Tandem) schreiben keine Züge in die Partie; ohne diese Funktion stand nach ihrem Ende die
+ * Grundstellung auf dem Brett (Variantenprobe 13.12.2026). Reihenfolge: Schlussstellung im Ende,
+ * sonst die zuletzt gemeldete (nach „Aufgeben“ in dieser Sitzung), sonst `fen` (alle anderen).
+ * Beispiel: Nebelpartie, König geschlagen → ende.schluss mit dem ganzen Brett ohne Nebel.
+ */
+function schlussFen(partie: Partie, fen: string): string {
+  if (
+    !partie.ende ||
+    partie.zuege.length > 0 ||
+    !hatEigenenAblauf(partie.einstellung.abenteuer?.variante)
+  )
+    return fen;
+  const schluss = "schluss" in partie.ende ? partie.ende.schluss : undefined;
+  return schluss ?? GEMELDET.get(partie.id) ?? fen;
 }
 
 /**
@@ -41,4 +68,13 @@ export function eigenerAblauf(partie: Partie): "komponente" | "fehlt" | null {
   const kennung = partie.einstellung.abenteuer?.variante;
   if (!hatEigenenAblauf(kennung)) return null;
   return variantenpartie(kennung ?? "") ? "komponente" : "fehlt";
+}
+
+/**
+ * Die Stellung auf dem Brett der Hülle: nach `gezeigt` Halbzügen beim Nachspielen, sonst die
+ * aktuelle (`fen`), nach dem Ende einer eigenen Variantenpartie ihre Schlussstellung.
+ */
+export function gezeigteFen(partie: Partie, fen: string, gezeigt: number): string {
+  if (gezeigt === partie.zuege.length) return schlussFen(partie, fen);
+  return stellungen(partie)[gezeigt] ?? fen;
 }

@@ -621,8 +621,7 @@
     {
       "name": "henrikKai",
       "feld": [61, 22],
-      "blick": "oben",
-      "wenn": "lockportTaueBestanden und nicht taueErledigt"
+      "blick": "oben"
     }
   ],
   "belebung": [

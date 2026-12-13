@@ -1068,14 +1068,12 @@
     {
       "name": "wren",
       "feld": [100, 21],
-      "blick": "oben",
-      "wenn": "versoehnungGesehen"
+      "blick": "oben"
     },
     {
       "name": "ferris",
       "feld": [104, 16],
-      "blick": "unten",
-      "wenn": "versoehnungGesehen"
+      "blick": "unten"
     }
   ],
   "belebung": [

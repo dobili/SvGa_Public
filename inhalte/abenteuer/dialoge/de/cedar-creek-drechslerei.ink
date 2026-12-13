@@ -77,7 +77,7 @@ Auf der Werkbank steht ein zweiter Satz, halb fertig. Die Springer sind diesmal 
 Für jemanden weiter flussab. Einer, dem sie den Pavillon genommen haben. #sprecher:dunmore #stimmung:nachdenklich
 // Plausibilität Akt 2 (11.12.2026): Woher Dunmore vom Pavillon weiß: Slick hat ihm geschrieben, weil
 // der alte Odum seine Figuren hier drehen ließ (riverton-bahnhofshalle.pops_odum).
-Der alte Odum aus Riverton hat seine Figuren immer bei mir drehen lassen. Jetzt hat mir sein Junge geschrieben, Slick. #sprecher:dunmore #stimmung:nachdenklich
+Der alte Odum aus Riverton hat seine Figuren immer bei mir drehen lassen. Jetzt hat mir sein Junge geschrieben. #sprecher:dunmore #stimmung:nachdenklich
 Er spielt jetzt unter einer Brücke. #sprecher:dunmore #stimmung:nachdenklich
 Dach hat er, schreibt er. Wände nicht. #sprecher:dunmore #stimmung:nachdenklich
 Figuren braucht er trotzdem. #sprecher:dunmore #stimmung:nachdenklich

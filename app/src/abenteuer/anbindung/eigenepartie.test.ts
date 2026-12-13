@@ -4,7 +4,7 @@ import { neuePartie, type Partie, type Partieeinstellung } from "../../spiel/par
 import "../../spiel/varianten/alle";
 import { chessopsRegeln } from "../../spiel/varianten/regelschicht";
 import { registriereVariante } from "../../spiel/varianten/variante";
-import { endeAusErgebnis, eigenerAblauf } from "./eigenepartie";
+import { endeAusErgebnis, eigenerAblauf, gezeigteFen, merkeSchluss } from "./eigenepartie";
 import { GRUNDSTELLUNG } from "./partiestart";
 import { partieergebnisAus } from "./partieergebnis";
 import { registriereVariantenpartie } from "./variantenpartien";
@@ -74,5 +74,31 @@ describe("eigene Variantenpartie", () => {
     const ergebnis = partieergebnisAus(beendet, [], "Kim", new Date("2026-11-26T10:20:00Z"));
     expect(ergebnis?.ausgang).toBe("sieg");
     expect(ergebnis?.halbzuege).toBe(37);
+  });
+
+  // Variantenprobe 13.12.2026: Nach dem Ende von Nebel, Ente oder Tandem stand die Grundstellung
+  // auf dem Brett der Hülle, weil diese Partien keine Züge in die Partie der App schreiben.
+  it("zeigt nach dem Ende die Schlussstellung der Komponente, nicht die Grundstellung", () => {
+    const schluss = "4k3/8/8/8/8/8/8/4K2R w - - 0 1";
+    const beendet = endeAusErgebnis(partie(), { ausgang: "sieg", halbzuege: 12, schluss });
+    expect(beendet.ende).toMatchObject({ schluss });
+    expect(gezeigteFen(beendet, GRUNDSTELLUNG, 0)).toBe(schluss);
+  });
+
+  it("zeigt nach dem Aufgeben die zuletzt gemeldete Stellung, ohne Meldung die Grundstellung", () => {
+    const p = { ...partie(), id: "p-aufgabe" };
+    const aufgegeben = endeAusErgebnis(p, { ausgang: "abgebrochen", halbzuege: 0 });
+    expect(gezeigteFen(aufgegeben, GRUNDSTELLUNG, 0)).toBe(GRUNDSTELLUNG);
+    merkeSchluss("p-aufgabe", "4k3/8/8/8/8/8/8/R3K3 b - - 0 1");
+    expect(gezeigteFen(aufgegeben, GRUNDSTELLUNG, 0)).toBe("4k3/8/8/8/8/8/8/R3K3 b - - 0 1");
+  });
+
+  it("lässt gewöhnliche Partien und laufende eigene Partien unberührt", () => {
+    const laufend = partie();
+    merkeSchluss(laufend.id, "8/8/8/8/8/8/8/8 w - - 0 1");
+    expect(gezeigteFen(laufend, GRUNDSTELLUNG, 0)).toBe(GRUNDSTELLUNG);
+    const gewoehnlich = { ...partie(), einstellung: { ...EINSTELLUNG, abenteuer: undefined } };
+    const beendet = { ...gewoehnlich, ende: { art: "aufgabe" as const, sieger: "white" as const } };
+    expect(gezeigteFen(beendet, GRUNDSTELLUNG, 0)).toBe(GRUNDSTELLUNG);
   });
 });

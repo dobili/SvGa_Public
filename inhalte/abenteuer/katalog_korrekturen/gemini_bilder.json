@@ -37,7 +37,7 @@
   "spiel/eigene/drehbank_gemini.png": "werkzeuge/gemini_kartenbilder.py",
   "spiel/eigene/duschkabinen.png": "werkzeuge/gemini_riverton_2711.py",
   "spiel/eigene/duschkabinen_vorhang.png": "werkzeuge/gemini_gegenstaende_0112.py",
-  "spiel/eigene/entenfeld.png": "werkzeuge/gemini_kartenbilder_2511.py",
+  "spiel/eigene/entenfeld.png": "werkzeuge/jahrmarkt_ersatz.py",
   "spiel/eigene/faehre_deckhaus.png": "von Hand gezeichnet",
   "spiel/eigene/faehre_deckhaus_gemini.png": "werkzeuge/gemini_nacharbeit.py",
   "spiel/eigene/faehre_gemini.png": "werkzeuge/gemini_kartenbilder_2511.py",

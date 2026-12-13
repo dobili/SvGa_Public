@@ -18,6 +18,9 @@ export function moebelJeOrt(
   moebel: Readonly<Record<string, unknown>>,
 ): Map<string, string[]>;
 
+/** Bilder einer Tür, die sich öffnet (tuer_zwischen, dann tuer_offen); sonst leer. */
+export function tuerbilder(angabe: unknown): string[];
+
 /** Schreibt die Möbelbögen je Ort und daten/moebel.json; Ausgabe: Zahlen für die Konsole. */
 export function schreibeMoebel(eingaben: {
   readonly quelle: string;

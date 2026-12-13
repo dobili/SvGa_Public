@@ -357,8 +357,15 @@ Next to it, a note in scrawly handwriting: “Found it here. Keep it, I only pla
 
 === anleger_schild ===
 A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport – Ironwood. Trips on announcement.” #sprecher:erzaehler
+-> anleger_fahrt
+
+// Kapitän Ruben am Anleger (Figur mit wenn lastkahnFrei, 12.12.2026): direkt in den Fahrtteil.
+=== ruben_anleger ===
+-> anleger_fahrt
+
+=== anleger_fahrt ===
 {lastkahnFrei:
-    The Belle lies at the landing. Captain Ruben calls over from the cabin without showing himself. #sprecher:erzaehler
+    The Belle lies at the landing. Captain Ruben sits on the quay wall next to the barge and raises a hand. #sprecher:erzaehler
     The trip costs 5 coins. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Take the Ashford Belle to Lockport (5 coins)]
         ~ zahle(5)
@@ -367,7 +374,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Come aboard (5 coins)]
-        You don't have enough coins. A grumble comes from the cabin. #sprecher:erzaehler
+        You don't have enough coins. Ruben grumbles. #sprecher:erzaehler
         Come back when your purse is right. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Stay here]
@@ -384,4 +391,8 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
 === albescu_unterwegs ===
 {ablauf == "nacht": In the station hall Mrs. Albescu sits on a bench reading the timetable as if it were a novel. There's still chain grease on her fingers.|Mrs. Albescu sits on a bench by the quay wall, watching the boats. There's still chain grease on her fingers.} #sprecher:erzaehler
 The workshop is closed. A bike that doesn't get finished today gets finished tomorrow. #sprecher:albescu #stimmung:nachdenklich
+-> END
+
+=== unterschriftenliste ===
+Two old programs from the park tournament lie on the picnic table. On their backs Slick has written a list against the takeover. Lots of names, some in children's handwriting. #sprecher:erzaehler
 -> END

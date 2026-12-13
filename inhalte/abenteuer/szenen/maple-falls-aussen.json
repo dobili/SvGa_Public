@@ -1506,6 +1506,16 @@
     {
       "name": "kreidebrett",
       "feld": [16, 24]
+    },
+    {
+      "name": "dingBriefkasten1",
+      "feld": [5, 23],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingSchachbrett1",
+      "feld": [4, 32],
+      "auf_moebel": true
     }
   ],
   "figuren": [

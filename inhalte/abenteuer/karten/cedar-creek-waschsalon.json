@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 33,
+ "nextobjectid": 35,
  "layers": [
   {
    "id": 1,
@@ -610,6 +610,28 @@
     },
     {
      "id": 8,
+     "name": "dingRadio1",
+     "type": "ausloeser",
+     "x": 160,
+     "y": 32,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 9,
+     "name": "dingAutomat1",
+     "type": "ausloeser",
+     "x": 192,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 10,
      "name": "boateng",
      "type": "figur",
      "x": 160,
@@ -627,7 +649,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "kundin",
      "type": "statist",
      "x": 112,
@@ -655,7 +677,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "mannMitZeitung",
      "type": "statist",
      "x": 48,
@@ -688,7 +710,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "cc4Pflanze",
      "type": "moebel",
      "x": 16,
@@ -711,7 +733,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "cc4Waschmaschine",
      "type": "moebel",
      "x": 32,
@@ -734,7 +756,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "cc4Waschmaschine",
      "type": "moebel",
      "x": 48,
@@ -757,7 +779,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "cc4Waschmaschine",
      "type": "moebel",
      "x": 64,
@@ -780,7 +802,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "cc4Waschmaschine",
      "type": "moebel",
      "x": 80,
@@ -803,7 +825,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "cc12TrocknerBrett",
      "type": "moebel",
      "x": 96,
@@ -826,7 +848,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "cc12Trockner",
      "type": "moebel",
      "x": 112,
@@ -849,7 +871,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "cc4Pinnwand",
      "type": "moebel",
      "x": 96,
@@ -872,7 +894,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "sb8Fenster",
      "type": "moebel",
      "x": 147,
@@ -900,7 +922,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 22,
      "name": "cc4Waschmittelregal",
      "type": "moebel",
      "x": 176,
@@ -923,7 +945,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 23,
      "name": "cc13Radio",
      "type": "moebel",
      "x": 188,
@@ -951,7 +973,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 24,
      "name": "cc7AutomatFront",
      "type": "moebel",
      "x": 176,
@@ -974,7 +996,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 25,
      "name": "cc4Falttisch",
      "type": "moebel",
      "x": 64,
@@ -997,7 +1019,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 26,
      "name": "crTheke",
      "type": "moebel",
      "x": 144,
@@ -1020,7 +1042,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 27,
      "name": "cc4Waeschekorb",
      "type": "moebel",
      "x": 48,
@@ -1043,7 +1065,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 28,
      "name": "rv5Wartebank",
      "type": "moebel",
      "x": 16,
@@ -1066,7 +1088,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "cc12Comicheft",
      "type": "moebel",
      "x": 20,
@@ -1089,7 +1111,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "cc4WaeschekorbGruen",
      "type": "moebel",
      "x": 144,
@@ -1112,7 +1134,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "cc4Pflanze",
      "type": "moebel",
      "x": 192,
@@ -1135,7 +1157,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "cc13GlastuerSuedDoppel",
      "type": "moebel",
      "x": 64,
@@ -1163,7 +1185,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 64,
@@ -1186,7 +1208,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 80,

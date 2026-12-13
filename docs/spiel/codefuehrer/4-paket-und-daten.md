@@ -18,6 +18,26 @@ Das Spiel kommt nicht mit der App, sondern als Zusatzpaket, das der Leser auf Wu
 Die Tondateien bekommen beim Bau eine Opus-Fassung neben die AAC-Datei
 (`app/skripte/opusfassungen.mjs`); welche ein Gerät lädt, entscheidet `paket/tonfassung.ts`.
 
+Weitere Teile des Paketbaus seit Dezember:
+
+- `abenteuerpaket-ton.mjs`: Musik und Geräusche je Akt mit Opus-Fassungen.
+- `figurrad.mjs`: Radbögen `figurenrad/<figur>.png` mit Index für Held, Heldin und Juno.
+- Fahrzeugbögen unter `fahrzeuge/pkw|bus|zug/` (Codeführer „Verkehr und Fahrzeuge“).
+- Möbel mit feinem Bild bringen beide Fassungen mit: `quelle` (1×, für Prüfungen, Editor und
+  Vorschau) und `quelle_fein` (1,5-, 2- oder 2,5-fach), das die App zeichnet.
+- `hole-werbebilder.mjs`, `kopiere-werbebilder.mjs`: Die Bildschirmfotos der Webseiten zeigen
+  gekaufte Grafik und liegen deshalb im privaten Repository; `main` holt beim Bau nur diesen Ordner,
+  `beta` das ganze private Repository.
+
+## Auslieferung bei Cloudflare
+
+Die Beta ist die Vorschau-Adresse des Zweigs `beta`, die richtige App `main`. Seit dem 12.12.2026
+filtert der Build-Befehl bei Cloudflare die Zweige selbst: Nur `main` und `beta` bauen, jeder
+Helferzweig bricht nach Sekunden ab (rot im Dashboard, gewollt), damit die Build-Minuten reichen.
+Der genaue Befehl und die Einstellungen im Dashboard stehen auf der Projektseite „Beta-Fassung“
+(`docs/spiel/BETA_ANLEITUNG.md`, Abschnitt „Build-Minuten und Einstellungen“). Einen verpassten
+Commit baut Cloudflare nicht nach; der nächste Push auf `beta` baut.
+
 ## In der App
 
 - **`paket/paketlader.ts`**: lädt, hält vor, liest und löscht das Paket (`ladePaket`,
@@ -61,3 +81,15 @@ Wahlknöpfe im Spieldesign stehen seit 0.3.142 in `spielfenster.css` (dazu `spie
 Aufgabenrunden (`aufgaben.ts`), Gegnerprofil, Spielkarten, Spielstand, Erfolge, Fehler mit
 Textschlüssel und Tausch per QR-Code. `anbindung/` setzt sie mit den Teilen der App um (Partie in
 der Spielhülle, Aufgabenrunde, Spielkarten am Brett, Tischgespräch, Partiebesprechung).
+
+Neu seit 7.12.2026 in `anbindung/`:
+
+- Karten am Brett: `kartenablauf.ts` (Wirkung einer gespielten Karte), `kartenwirken.ts` und
+  `useKartendauer.ts` (Anzeige in jeder neuen Stellung, solange die Karte wirkt),
+  `kartenaktionen.ts` (Knöpfe der herausgehobenen Karte). Zeichenerklärung (10.12.2026: Wer das Buch
+  nicht hat, soll jede Markierung verstehen): `kartenzeichen.ts`, `zeichenerklaerung.ts`,
+  `Brettzeichen.tsx`, `Zeichenliste.tsx`.
+- Partie: `useVorauszug.ts` und `vorauszugsprotokoll.ts` (Vorauszüge), `appwertung.ts` (Partie
+  gegen einen Bot der App zählt in der App), `spiegelung.ts` (gespiegelte Wiederholung).
+- Besprechung: `Besprechungsblase.tsx` (feste Höhe, das Brett springt nicht),
+  `besprechungswarten.ts` (Ambrose sagt, wo er gerade ist, solange die Engine auswertet).

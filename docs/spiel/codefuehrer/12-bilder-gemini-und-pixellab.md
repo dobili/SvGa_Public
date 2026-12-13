@@ -36,18 +36,53 @@ ob es zum Rest passt), entscheiden Claude und seine Helfer selbst.
 6. **In den Katalog.** Jedes neue Bild bekommt Kollision und Zeichentiefe; das prüft
    `katalogeinstellung.py` (Codeführer „Kollision und Tiefe“).
 
+## Feine Bilder (Pixeldichte)
+
+Neben den Figuren wirkten Gemini-Teile in einfacher Pixeldichte grob. Seit dem 10.12.2026 bekommen
+sie deshalb eine feine Fassung (Entscheidungen des Autors 10. bis 12.12.2026,
+`docs/spiel/ENTSCHEIDUNGEN.md`):
+
+- **Format im Katalog:** `quelle` bleibt das 1×-Bild für Prüfungen, Editor und Vorschau;
+  `quelle_fein` ist die feine Fassung, `fein` ihr Faktor. `breite`, `hoehe`, Kollision,
+  Sortierlinie und Platten bleiben Spielpixel. Die App zeichnet mit 1/fein (`oberwelt/feinbild.ts`).
+- **Faktor:** Regel ist `fein: 1.5` (bei Zoom 3 wird ein Bildpunkt genau 2 Bildschirmpixel breit).
+  Ausnahmen mit 2 oder 2,5 nur nach Wahl des Autors je Bild (Mappe 3, 12.12.2026). Was ohne feine
+  Fassung bleibt, steht mit Grund in `katalog_korrekturen/ohne_feinfassung.json`.
+- **Wache:** `test_abenteuer_fein15.py` zählt die Einträge je Faktor, prüft mit `SVGA_PRIVAT`
+  Maße (1,5 × Spielmaß, bei ungeraden Maßen aufgerundet), Umriss und Fuß gegen das 1×-Bild und die
+  Farbe: Sättigung und Helligkeit der feinen Fassung höchstens 0,03 neben der Spielfassung (die
+  feinen Fassungen waren zuerst blasser).
+- **Fahrzeuge:** Züge haben im Bogen doppelte Dichte (Feld `dichte` der Angabe); Codeführer
+  „Verkehr und Fahrzeuge“.
+
 ## Figuren aus PixelLab
 
+- **Schnittstelle** (seit 11.12.2026): `python -m pipeline.abenteuer.pixellabapi` ruft PixelLab
+  ohne Browser auf: `guthaben`, `drehen` (8 Richtungen; gegebene Richtungen bleiben, nur fehlende
+  werden gezeichnet, Leinwand höchstens 256 × 256), `figur` und `objekt` (Export als ZIP wie im
+  Browser). Der Schlüssel kommt vom Netzproxy oder aus `PIXELLAB_API_KEY`, nie aus dem Code.
+  Tipp aus dem Werkzeugkopf: Animationen, die nicht im Stand beginnen (Fliegen, Sitzen, Liegen),
+  von einem eigenen Grundzustand aus erzeugen.
 - **Übernehmen.** Der Autor erzeugt Figuren in PixelLab und lädt Sammelexporte herunter.
   `python -m pipeline.abenteuer.pixellabimport PRIVAT` legt sie nach `spiel/figuren-neu/<name>/`:
   vier Richtungen, Gehen und Rennen, Standbild und Zustände (auf dem Stuhl, am Boden, liegend).
   Tabellen dazu in `pixellabtabelle.py`; schräge Geh- und Rennbilder für Held, Heldin und Begleiter
   mit `pixellabdiagonal.py`.
+- **Fahrrad.** `pixellabrad.py` (9.12.2026) übernimmt die Radzustände von Held, Heldin und Juno
+  (Leinwand 48 × 48: Fahren, Stehen, Aufsteigen); der Paketbau macht daraus Radbögen
+  (`app/skripte/figurrad.mjs`).
 - **Größe.** `pixellabhoehen.py` misst die sichtbare Höhe jeder Figur und setzt einen Faktor auf
   die Zielhöhe ihrer Altersgruppe (Kinder, Jugendliche, Erwachsene, Alte). Das Ergebnis steht in
   `app/src/abenteuer/oberwelt/figurhoehen.json` und gilt in der App.
 - **Stil.** `figurstil.py` mit `figurstil_bedarf.py`, `figurstil_plan.py`, `figurstil_seite.py`:
   Vergleich der Figurstile und ein Plan für den Neubau im Stil des Coachs.
+- **Kopfanteil.** `kopfanteil.py` mit den Handmessungen in `kopfanteil_gemessen.py`
+  (10.12.2026): Kopfanteil = (Kinn − Scheitel) / (Sohle − Scheitel); Erwachsene und Alte ab der
+  Grenze im Werkzeug sind auffällig (Ziel im Stil des Coachs 0,45 bis 0,50). Abhilfe ist ein Neubau
+  in PixelLab, danach das Porträt neu; Neubauten tragen den Vermerk „Kopfneubau“.
+- **Porträts.** `gegnerportraet.py`: Jeder Gegner hat ein eigenes Porträt statt des
+  Platzhaltergesichts; `portraetfigur.py`: Ein Statist mit eigenem Porträt hat auch eine eigene
+  Figur.
 - **Zustände.** `figurenzustaende.py` sagt, welche Figur welchen Zustand braucht (aus Szenen,
   Tagesabläufen und Dialogen) und was noch fehlt. Ohne Stuhlbild steht eine Figur neben dem Stuhl
   (`app/src/abenteuer/regeln/ohnesitzbild.json`).

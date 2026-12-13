@@ -134,6 +134,21 @@
     {
       "name": "rasthausAusgang",
       "feld": [3, 11]
+    },
+    {
+      "name": "dingAutomat1",
+      "feld": [8, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingAutomat2",
+      "feld": [10, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [11, 5],
+      "auf_moebel": true
     }
   ],
   "figuren": [],

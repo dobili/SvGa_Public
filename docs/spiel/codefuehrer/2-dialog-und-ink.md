@@ -17,7 +17,9 @@ der Paketbau übersetzt sie mit dem Compiler von inkjs nach JSON. Der Code liegt
    `oeffneLaden`, `reise`, `zahle`, `schreibeTagebuch`, `zeigeFensterbank`, `zeigeVorfuehrung`,
    `zeigeAbspann`.
 4. **`Dialog.tsx`** zeigt Zeile, Sprecher, Porträt und Auswahl; `dialogtakt.ts` hält `#pause`,
-   `useDialogfokus.ts` sorgt für Tastatur und Vorleser.
+   `useDialogfokus.ts` sorgt für Tastatur und Vorleser. `schrittschutz.ts` (9.12.2026): Jede neue
+   Zeile nimmt „Weiter“ einen Augenblick lang keinen Tipp an, länger bei Brett oder Bild; vorher
+   übersprang ein Doppeltipp ganze Zeilen.
 5. **`oberwelt/dialogwirkungen.ts`** setzt die Wirkungen um: Fund, Karte, Szene, Zustand,
    Steckbrief und Bezahlen sofort, Partie, Runde, Laden und Reise nach dem Dialog.
 6. **`stillesende.ts`** fragt an einem Übergang mit Dialog vorab, ob der Knoten überhaupt etwas
@@ -44,6 +46,16 @@ Seit dem 20.11.2026 sind dazugekommen:
 - **Geist:** `#erscheint` lässt eine Figur als Geist erscheinen, die nicht auf der Karte steht;
   `#fluestern` und `#gedanke` zeigen geflüsterte Zeilen und Gedanken des Helden.
 
+Seit dem 7.12.2026 dazu:
+
+- **Sitzen:** `#stelle:wer>x,y>sitzt[:blick]` setzt eine Figur auf einen Stuhl oder eine Bank
+  (`oberwelt/stellschicht.ts`).
+- **Fahrzeuge:** `#fahrzeug:ROUTE>ankunft[>aus:…]` und `#fahrzeug:ROUTE>abfahrt[:…]` lassen Bus, Zug
+  oder Auto sichtbar ankommen und abfahren, mit Aus- und Einsteigen (Codeführer „Verkehr und
+  Fahrzeuge“).
+- **Uhr:** `#uhr:ZIEL+N` stellt auf ZIEL am N-ten Tag danach. `#klang:turmuhr` ohne Zahl schlägt
+  so oft, wie die Spieluhr zeigt (`ton/glockenschlag.ts`).
+
 ## Platzhalter
 
 `{held}` steht für den Namen des Helden, `{rivale}` für Victor oder Victoria, dazu Platzhalter für
@@ -69,6 +81,20 @@ Beim Ansprechen setzt die App außerdem, wo die Figur gerade steht und wie spät
 von sich aus angesprochen hat, und `begleiter` für Figuren, die mitgehen. So wählt ein Dialog die
 Fassung, die zu Ort und Zeit passt (`{not amplatz: -> X_unterwegs}`).
 
+Seit Dezember kommen dazu: `wetter` draußen („schnee“, „regen“ oder leer,
+`oberwelt/kartenjahreszeit.ts`; Fassung mit `{wetter == "schnee": …|…}`, geprüft von
+`jahreszeit_wetter.py`), `<name>Fehlerfrei` nach einer bestandenen Runde ohne Fehler (nur dann
+volles Lob), `variante<Name>Gelernt` für gelernte Schachvarianten (`regeln/variantenbuch.ts`) und
+die Variablen der Bullies (`regeln/bullies.ts`).
+
+## Vorstellungen beim Betreten
+
+Ein Dialog beim Betreten einer Karte, der nur beschreibt, was man sieht (mit Kameraschwenks), läuft
+je Karte und Fassung nur einmal (`dialog/vorstellung.ts`, `regeln/vorstellungen.ts`). Ein Probelauf
+wie bei `stillesende.ts` stellt fest, ob der Knoten etwas ändert. Dinge, die bedienbar aussehen
+(Kasse, Radio, Klavier …), haben Ansehen-Sätze ohne Person in `ansehen-dinge.ink`
+(`ansehdinge.py` legt die Auslöser an).
+
 ## Prüfen
 
 - `python -m pipeline.abenteuer.sprache`: Zeichen, Anrede, Namen der Spieltexte.
@@ -78,5 +104,8 @@ Fassung, die zu Ort und Zeit passt (`{not amplatz: -> X_unterwegs}`).
   am Brett, und stimmt das Beispiel schachlich?
 - `node pipeline/abenteuer/gesamtsimulation.cjs --startwert 1`: jeder Knoten erreichbar, keine
   Sackgasse; `rueckmeldung.cjs`: Nach jeder Partie und Runde reagiert jemand auf das Ergebnis.
+- `python -m pipeline.abenteuer.ansage`: Ankündigungen der Gegner („Im zweiten Zug geht sie
+  los“) stehen in `inhalte/abenteuer/ansagen.json` mit einem messbaren Merkmal.
 - Ob ein Dialog zur Karte passt (Ort, Haltung, Anwesenheit, Sichtbarkeit), prüft die Gruppe
-  „Dialog gegen Karte“ (eigener Codeführer).
+  „Dialog gegen Karte“ (eigener Codeführer); Anrede, Schachbegriffe und Zeitwörter die Gruppe
+  „Spieltest“ (Codeführer „Proben und Spieler-Durchlauf“).

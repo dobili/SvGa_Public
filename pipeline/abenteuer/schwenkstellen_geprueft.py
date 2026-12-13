@@ -208,7 +208,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-pavillon:Er beugt sich vor, und einen",
         "riverton-pavillon:Slick legt seinen König nicht", "riverton-pavillon:Slick spielt unten auf der",
         "riverton-pavillon:Slick nickt dir zu.",
-        "riverton-pavillon:{angesprochen:Ein Mädchen mit", "riverton-wohnwagen:Draußen läuft der Fluss",
+        "riverton-pavillon:{angesprochen:Ein Mädchen steht", "riverton-wohnwagen:Draußen läuft der Fluss",
         "silicon-bay-akademie:{linGetroffen:{~Auf den", "silicon-bay-akademie:Theo sieht sich kurz um",
         "silicon-bay-akademie:{theoGetroffen:{~Theo tippt", "silicon-bay-akademie:Er heißt Theo. Er meint es",
         "silicon-bay-akademie:Theo hört kurz auf zu tippen,", "pinewood-camp-aussen:Am Feuer ist es still",
@@ -222,7 +222,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "gespraech": (
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.
         "ironwood-aussen:Ihr spielt Partie um Partie.", "ironwood-aussen:Als die Lampen am Gleis",
-        "maple-falls-aussen:Juno hält dir ihr Telefon hin.", "ironwood-kantine:Priya klappt ihr Notizbuch zu",
+        "maple-falls-aussen:Juno hält dir ihr Telefon hin.",
         "maple-falls-aussen:Lily hat ein neues Kreidebrett", "maple-falls-aussen:Ihr spielt mit dem",
         "cedar-creek-bibliothek:Mrs. Okafor zeigt dir die Nadel", "maple-falls-park:Du reichst Jo die kalte",
         "silicon-bay-akademie:Am Abend ist die Akademie fast", "silicon-bay-lobby:{rivale} wartet draußen am",

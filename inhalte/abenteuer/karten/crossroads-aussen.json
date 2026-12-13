@@ -9509,11 +9509,23 @@
      "name": "slick",
      "type": "figur",
      "x": 256,
-     "y": 656,
+     "y": 320,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "unten"
+      },
+      {
+       "name": "zustand",
+       "type": "string",
+       "value": "sitzboden"
+      }
+     ]
     },
     {
      "id": 20,
@@ -9548,8 +9560,8 @@
      "id": 22,
      "name": "tamsin",
      "type": "figur",
-     "x": 272,
-     "y": 672,
+     "x": 240,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,

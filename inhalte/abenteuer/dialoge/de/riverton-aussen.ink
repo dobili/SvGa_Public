@@ -357,8 +357,15 @@ Daneben ein Zettel in krakeliger Schrift: „Hier gefunden. Behalt ihn, ich spie
 
 === anleger_schild ===
 Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockport – Ironwood. Fahrten nach Ansage.“ #sprecher:erzaehler
+-> anleger_fahrt
+
+// Kapitän Ruben am Anleger (Figur mit wenn lastkahnFrei, 12.12.2026): direkt in den Fahrtteil.
+=== ruben_anleger ===
+-> anleger_fahrt
+
+=== anleger_fahrt ===
 {lastkahnFrei:
-    Die Belle liegt am Anleger. Kapitän Ruben ruft aus der Kajüte herüber, ohne sich blicken zu lassen. #sprecher:erzaehler
+    Die Belle liegt am Anleger. Kapitän Ruben sitzt auf der Kaimauer neben dem Kahn und hebt die Hand. #sprecher:erzaehler
     Die Fahrt kostet 5 Münzen. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Mit der Ashford Belle nach Lockport (5 Münzen)]
         ~ zahle(5)
@@ -367,7 +374,7 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Mitfahren (5 Münzen)]
-        Du hast nicht genug Münzen. Aus der Kajüte kommt ein Brummen. #sprecher:erzaehler
+        Du hast nicht genug Münzen. Ruben brummt. #sprecher:erzaehler
         Komm wieder, wenn die Kasse stimmt. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Hierbleiben]
@@ -384,4 +391,9 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
 === albescu_unterwegs ===
 {ablauf == "nacht": In der Bahnhofshalle sitzt Mrs. Albescu auf einer Bank und liest den Fahrplan, als wäre er ein Roman. An ihren Fingern klebt noch Kettenfett.|Mrs. Albescu sitzt auf einer Bank an der Kaimauer und sieht den Booten zu. An ihren Fingern klebt noch Kettenfett.} #sprecher:erzaehler
 Die Werkstatt ist zu. Ein Rad, das heute nicht fertig wird, wird morgen fertig. #sprecher:albescu #stimmung:nachdenklich
+-> END
+
+// Kartenwechsel erzählt (gegenstandswechsel X3, 12.12.2026): In Akt 4 liegt Slicks Liste auf dem Picknicktisch.
+=== unterschriftenliste ===
+Auf dem Picknicktisch liegen zwei alte Programmhefte vom Parkturnier. Auf ihre Rückseiten hat Slick eine Liste gegen die Übernahme geschrieben. Viele Namen, manche in Kinderschrift. #sprecher:erzaehler
 -> END

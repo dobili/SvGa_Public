@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 23,
+ "nextobjectid": 24,
  "layers": [
   {
    "id": 1,
@@ -597,6 +597,17 @@
     },
     {
      "id": 3,
+     "name": "dingKasse1",
+     "type": "ausloeser",
+     "x": 64,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
      "name": "botMiriam",
      "type": "figur",
      "x": 32,
@@ -607,7 +618,7 @@
      "visible": true
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 32,
@@ -630,7 +641,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 176,
@@ -653,7 +664,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "mf5Kuehlschrank",
      "type": "moebel",
      "x": 16,
@@ -676,7 +687,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "pd7Angel",
      "type": "moebel",
      "x": 64,
@@ -699,7 +710,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "pd7Angel",
      "type": "moebel",
      "x": 96,
@@ -722,7 +733,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "sc27RegalSeile",
      "type": "moebel",
      "x": 128,
@@ -745,7 +756,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "sc7Theke",
      "type": "moebel",
      "x": 32,
@@ -768,7 +779,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "rv5Kasse",
      "type": "moebel",
      "x": 66,
@@ -791,7 +802,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "pd6Klapptisch",
      "type": "moebel",
      "x": 112,
@@ -814,7 +825,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "sb5Kiste",
      "type": "moebel",
      "x": 112,
@@ -837,7 +848,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "pdEimer",
      "type": "moebel",
      "x": 128,
@@ -860,7 +871,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "sb5Fischkiste",
      "type": "moebel",
      "x": 176,
@@ -883,7 +894,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "sb5FischkisteB",
      "type": "moebel",
      "x": 192,
@@ -906,7 +917,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "sb5Fischeimer",
      "type": "moebel",
      "x": 176,
@@ -929,7 +940,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "pd6Kiste",
      "type": "moebel",
      "x": 192,
@@ -952,7 +963,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "n4Netzgestell",
      "type": "moebel",
      "x": 16,
@@ -975,7 +986,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 192,
@@ -998,7 +1009,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 112,
@@ -1021,7 +1032,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "cc8TuerSuedHolz",
      "type": "moebel",
      "x": 112,

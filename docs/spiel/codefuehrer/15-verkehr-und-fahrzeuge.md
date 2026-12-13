@@ -1,0 +1,90 @@
+# Codeführer: Verkehr und Fahrzeuge
+
+Seit dem 11.12.2026 (Wunsch des Autors) fahren Autos, Busse und Züge über die Außenkarten: in der
+Stadt und auf dem Land vereinzelt, auf dem Highway viel. Dazu kommen Story-Fahrten, bei denen ein
+Bus, Zug oder Auto im Dialog sichtbar ankommt oder abfährt. Die App-Seite liegt in
+`app/src/abenteuer/oberwelt/`, Kartenbau und Prüfungen in `pipeline/abenteuer/`. Die Werkzeuge
+stehen auf der Seite „Werkzeuge: Verkehr, Straßen und Gleise“.
+
+## Vom Szenenfeld zur Route
+
+1. **Szene.** Eine Szene nennt ihre Routen im Feld `verkehr`, je Route `name`, `art` (`auto`,
+   `bus`, `fernbus`, `zug`), Eckpunkte `route` in Feldern, `enden` (`rand` oder `station`),
+   `dichte` (`stadt`, `land`, `highway`), dazu nach Bedarf `tempo`, `bilder`, `takt`, `halt`,
+   `gegen` (Gegenspur N Felder versetzt), `wenn`, `story` und `piste` (unbefestigte Straße). Ein
+   Eckpunkt darf als dritten Wert einen Bogenhalbmesser tragen (`[56, 4, 3.5]`). Punkte jenseits
+   des Kartenrands sind erlaubt; dort ist das Fahrzeug unsichtbar.
+2. **Kartenbau.** `kartenverkehr.py` schreibt jede Route als Objekt `type: "verkehr"` in eine
+   eigene Objektebene `verkehr` der Tiled-Karte (nicht zu den Auslösern, die viele Werkzeuge
+   lesen). `kartenfahrbahn.py` misst je geradem Abschnitt Bordsteine und Mittelstrich und legt sie
+   als Karteneigenschaft `fahrbahnen` ab.
+3. **App.** `verkehrsroute.ts` liest die Routen (Strecke, Lage, Richtung, Dichte, Gegenspur);
+   `verkehrsbogen.ts` ersetzt Ecken mit Halbmesser durch Kreisbögen, damit Wagen dem gezeichneten
+   Gleisbogen folgen.
+
+## Fahren
+
+- **`verkehr.ts`** (reine Regeln, ohne Phaser): Fahrzeuge entstehen im Takt am Anfang ihrer Route,
+  4 Felder jenseits des Rands, fahren bis zum Ende und verschwinden dort. Sie halten, wenn vor
+  ihnen jemand steht oder ein anderes Fahrzeug zu nah ist, und fahren mit etwas Abstand wieder an
+  (Hysterese). Eine Notbremse hält vor Figuren, Statisten und Tieren, die kurz vor der Front auf
+  die Fahrbahn treten („niemand wird überfahren“). Gerechnet wird nur, solange ein Teil der Route
+  in Sichtnähe des Helden liegt (`inSicht`).
+- **`verkehrsschicht.ts`** zeichnet in Phaser, gibt jedem Fahrzeug einen Körper, der den Helden
+  aufhält, und sagt den Regeln, wer im Weg steht. Steht ein Fahrzeug schon auf dem Helden, schaltet
+  sein Körper ab, bis beide frei sind: Der Held wird nie eingeklemmt.
+- **`fahrbahn.ts`**: Spurlage auf der gemessenen Straße. Hintere Spur mit den Rädern knapp über
+  dem Mittelstrich, vordere mit der Unterkante knapp über dem Bordstein, nie darauf.
+- **`bruecke.ts`**: Fahrzeuge unter einer Brücke liegen unter Deck und Aufbauten (Autobahn unter
+  der Glasbrücke).
+- **`standbild.ts`**: Gemalte Fahrzeuge am Halt (Bus in Ironwood, Zug in Port Delacroix) blenden
+  aus, solange das Fahrzeug einer Story-Fahrt ihrer Route da ist.
+
+## Fahrzeugbögen
+
+- **`fahrzeugbogen.ts`**: je Fahrzeug ein PNG mit 8 Spalten (N, NO, O, SO, S, SW, W, NW) mal
+  Fahrbilder, dazu eine JSON-Angabe (Zelle, Fahrbilder, fps, Mitte, Unterkante, Länge je
+  Richtung). Ablage im Paket unter `fahrzeuge/pkw|bus|zug/` (`baue-abenteuerpaket.mjs`). Züge sind
+  Ketten: Der Bildname „lok+personenwagen+…“ nennt die Wagen von vorn nach hinten.
+- **Dichte:** Das Feld `dichte` der Angabe sagt, wie viele Bildpunkte auf einen Spielpixel kommen;
+  alle Maße der Angabe stehen in Bildpunkten, die App teilt durch die Dichte. Züge haben Dichte 2
+  (Entscheidung des Autors 12.12.2026, dazu 10 % kleiner); alle Straßenfahrzeuge (Pkw, Busse,
+  Fernbus, Pickup, Wohnmobil, Lastwagen) haben seit 12.12.2026 Dichte 1,5 und sind von vorn etwa
+  21 Spielpixel breit (S3, Befund „zu breit für die Spur“), damit ist jeder Bildpunkt bei Zoom 3
+  genau 2 Bildschirmpixel groß wie bei den Figuren.
+- **`fahrzeugpassung.ts`**: Nach dem Laden misst die App die Breite jedes Bogens von oben und
+  erhöht seine Dichte, bis er mit 2 Pixeln Luft in die schmalste Spur der Karte passt (Befund des
+  Autors 12.12.2026: Bus breiter als die Spur). Züge bleiben, ihre Lage gibt das Gleis vor.
+
+## Story-Fahrten
+
+Ein Ink-Tag lässt ein Fahrzeug einer Route im Gespräch ankommen oder abfahren
+(`fahrzeugauftrag.ts` liest den Tag, `fahrzeugregie.ts` führt ihn aus):
+
+- `#fahrzeug:ROUTE>ankunft` fährt bis zum `halt` der Route; `>ankunft>aus:mutter,juno` lässt danach
+  die Genannten an der Tür aussteigen.
+- `#fahrzeug:ROUTE>abfahrt` fährt das stehende Fahrzeug weiter; `>abfahrt:held,juno` lässt die
+  Genannten vorher zur Tür gehen und einsteigen. Ohne `held` heißt das etwa „Mama fährt weg“.
+- Der Dialog wartet, bis das erledigt ist, höchstens 20 Sekunden. Routen mit `"story": true` fahren
+  nur auf Ansage.
+- Nach einer Fahrt (Zug, Bus, Fähre, Boot, Schnellreise) steigt der Held vom Rad und kommt zu Fuß an
+  (`fahrt.ts`, Übergangsfeld `fahrzeug`).
+
+## Prüfen
+
+- `python -m pipeline.abenteuer.verkehrsweg`: je Route Abschnitte waagrecht, senkrecht oder 45°,
+  Auto auf Straßenboden, Zug auf Gleis, keine Sperre, Enden am Rand oder an einer Station,
+  Gegenspur frei, `halt` auf der Route, Bilder im Katalog. Netz der Fahrbahnen und Gleise:
+  `verkehrsnetz.py`. Dauertest „0 Befunde“.
+- `python -m pipeline.abenteuer.verkehrsbreite [--hinweise]`: dieselbe Rechnung wie
+  `fahrzeugpassung.ts`; Befund „zu_breit“, Hinweis „verkleinert“ (nur mit `SVGA_PRIVAT`).
+- `python -m pipeline.abenteuer.strassenecke`: Fahrbahnränder an Gehweg oder Pflaster springen an
+  Ecken nicht in Kachelstufen.
+- `fahrbahn.py`: Autobahn und Schnellstraße sind von keinem begehbaren Feld aus erreichbar.
+- Gleise: `gleisnaht.py` (ein Gleis am Kartenrand setzt sich auf der Nachbarkarte fort),
+  `gleishoehe.py` (ein waagrechtes Gleis wechselt nicht sprunghaft zwischen offen und Felskante),
+  `tunnelportal.py` (Portale sitzen im Fels, Frontportale nur mit Gleis von unten).
+- `reisestelle.py`: Wer im Dialog mit Bus, Zug, Fähre oder Boot reist, steht an einem sichtbaren
+  Reisezeichen (Fahrplan, Haltestelle, Gangway, Anleger).
+- Im Spiel: `verkehrsfoto.spec.ts` (Codeführer „Proben und Spieler-Durchlauf“); die Gesamtsimulation
+  überspringt die Ebene `verkehr`.

@@ -33,6 +33,12 @@ geordnet.
 - `durchgangsmitte.py`: Der Fuß des Helden passt mit etwas Luft auf jeden Durchgang.
 - `tuerschwelle.py`: Vor einer Haustür bleiben die Füße außerhalb der Tür, und vor der Tür liegt
   kein Wasser. `fussmatte.py`: Fußmatten liegen direkt hinter ihrer Tür.
+- Seit 8.12.2026: `eingangstuer.py` und `tuerbild.py` (der Eingang in einen Innenraum liegt an
+  einer gezeichneten Tür, nicht an einem Fenster), `tueroeffnung.py` (keine dunkle Öffnung in einem
+  Gebäude ohne Auslöser davor, braucht `SVGA_PRIVAT`).
+- `uebergangssicht.py` (10.12.2026): Jeder Übergang ist zu sehen. Am Rand führt ein Weg, Steg,
+  eine Brücke oder ein Gleis hin, innen steht eine Tür, Treppe, Gangway oder Haltestelle daneben;
+  auf einem Schiff gibt es keinen Übergang, sondern den Kapitän oder „Ansehen“.
 
 ## Räume und Anordnung
 
@@ -40,7 +46,13 @@ geordnet.
 - `python -m pipeline.abenteuer.ausrichtung`: Bilder stehen in ihrer Richtung (Regel 10.78).
 - `python -m pipeline.abenteuer.anordnung`, `tischlage`, `gedeck`: Möbelanordnung, Lage am Tisch,
   Essen nur bei Gästen.
-- `kronenhoehe.py`: Nichts ragt in die weiße Mauerkrone über einer Nordwand.
+- `kronenhoehe.py`: Nichts ragt in die weiße Mauerkrone über einer Nordwand, seit 9.12.2026 auch
+  nicht in ihre Lippe.
+- `wandobjekte.py` (9.12.2026): Türen, Bilder, Garderoben, Spiegel, Plakate und Tafeln hängen mit
+  der Oberkante in einer Wand. Dauertest Wandfuß (`test_abenteuer_wandfuss.py`, 12.12.2026): Kein
+  Möbel steht mit seinem Fuß auf Wand oder Wasser (Meldung des Kartenbaus für alle Szenen bei 0).
+- `stuhlblick.py`: Ein Stuhl am Tisch blickt zum Tisch, und der Katalogblick passt zur Lehne im
+  Bild (`katalog_korrekturen/lehnen.json`).
 - `proportionen.py`: Möbel und Außenteile im Maß der Figur (Regel 10.93).
 - `zusammenhang.py`, `stadtgroesse.py`, `abkuerzung.py`, `varianten.py`, `fahrzeuge.py`.
 
@@ -58,6 +70,15 @@ Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirk
 - `untergrund.py`: Bilder mit sichtbarem Fuß stehen auf dem passenden Boden.
 - `wiederholung.py`: dasselbe Gebäude oder Kleinteil nicht zu oft nebeneinander.
 - `zauntor.py`: Tore schließen bündig an den Zaun an.
+- Seit 9.12.2026: `jahreszeit_wetter.py` (Wetterwörter im Dialog haben eine Fassung je Wetter),
+  `ackerlage.py` (Äcker nicht übereinander, kein Gebäude im Acker, Pflanzen sichtbar im Feld),
+  `randkacheln.py` (keine harten geraden Nähte auf dem Kachelraster am gezeichneten Hintergrund),
+  `felskante.py` (Seitenwände der Felsen brechen nicht ab und stehen nicht als einzelne Spalte),
+  `windbaeume.py` (12.12.2026: vom Wind gekrümmte Bäume einer Karte neigen sich alle in dieselbe
+  Richtung, Katalogfeld `wind`).
+- Verkehr und Gleise (`verkehrsweg.py`, `verkehrsbreite.py`, `strassenecke.py`, `fahrbahn.py`,
+  `gleisnaht.py`, `gleishoehe.py`, `tunnelportal.py`, `reisestelle.py`): Codeführer „Verkehr und
+  Fahrzeuge“.
 
 ## Figuren, Wege und Kollision
 
@@ -70,7 +91,12 @@ Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirk
 - `stationslage.py`, `verdeckung.py`, `bankblick.py`, `tunplatz.py`, `blickrichtung.py`: Figuren
   sitzen, stehen und blicken an ihren Plätzen richtig.
 - `laufbahn.py`, `schwimmweg.py`: Statisten laufen nicht mitten auf einem schmalen Pfad, Enten und
-  andere Schwimmer bleiben im Wasser.
+  andere Schwimmer bleiben im Wasser. `tierort.py`: Tierart passt zu Ort, Raum und Untergrund;
+  Verhalten passt zur Art (`tierverhalten.test.ts` in der App, `natuerlich` in `tierarten.json`).
+- `feldbelegung.py` (8.12.2026): nie zwei Figuren auf einem Feld, auch nicht zur selben Stunde nach
+  Tagesablauf oder nach `#gehe`/`#stelle`. `ansprechfeld.py`: Jede sitzende Figur hat ein Feld, von
+  dem der Held sie anspricht.
+- `portraetfigur.py`: Ein Statist mit eigenem Porträt braucht eine eigene Figur.
 - Kollision und Zeichentiefe der Bilder: Codeführer „Kollision und Tiefe“.
 
 ## Texte und Dialoge
@@ -84,12 +110,18 @@ Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirk
 - `schildsprache.py`: Namen auf Schildern englisch, Hinweise des Spiels deutsch.
 - `brettbeispiel.py`, `kartenlehre.py`: Erklärungen zeigen ein Brett, und die Beispiele stimmen
   schachlich.
+- `ansage.py`: Ankündigungen der Gegner haben ein messbares Merkmal in `ansagen.json`;
+  `spiegelduelle.py`: welche Stellungsduelle gespiegelt wiederholt werden dürfen.
 - Ob ein Dialog zur Karte passt: Codeführer „Dialog gegen Karte“.
 
 ## Daten und Spielverlauf
 
 `pipeline/abenteuer/__init__.py` und `pipeline/tests/test_abenteuer*.py` prüfen die Spieldaten
 gegen die Schemas und untereinander (Kennungen, Verweise, Quests). `questverfehlen.py` sucht
-Quests, die ein Spieler für immer verpassen kann. Den ganzen Spielverlauf prüfen die Simulationen
+Quests, die ein Spieler für immer verpassen kann. `zeitbruecken.py` prüft die Einträge von
+`zeitbruecken.json` gegen die Dialoge. Die Prüfungen aus dem Spieltest vom 7.12.2026 (Prüfliste
+`docs/spiel/MENSCHLICHES_AUGE.md`: Türen ohne Ziel, Anfassbares, Anrede, Zweitlösungen, legale
+Stellungen, Schachbegriffe) stehen auf der Seite „Werkzeuge: Spieltest (menschliches Auge)“ und im
+Codeführer „Proben und Spieler-Durchlauf“. Den ganzen Spielverlauf prüfen die Simulationen
 (Codeführer „Simulation und Lesefassung“) und der Spieler-Durchlauf im Browser (Codeführer „Proben
 und Spieler-Durchlauf“).

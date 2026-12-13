@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 17,
+ "nextobjectid": 19,
  "layers": [
   {
    "id": 1,
@@ -453,6 +453,28 @@
     },
     {
      "id": 3,
+     "name": "dingAutomat3",
+     "type": "ausloeser",
+     "x": 112,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
+     "name": "dingKasse2",
+     "type": "ausloeser",
+     "x": 128,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 5,
      "name": "botFrauWagner",
      "type": "figur",
      "x": 128,
@@ -470,7 +492,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 6,
      "name": "cc4Waschmittelregal",
      "type": "moebel",
      "x": 64,
@@ -493,7 +515,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 7,
      "name": "sb5Automat",
      "type": "moebel",
      "x": 96,
@@ -516,7 +538,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 8,
      "name": "mf2Spind",
      "type": "moebel",
      "x": 160,
@@ -539,7 +561,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "ws5AutoBlau",
      "type": "moebel",
      "x": 16,
@@ -562,7 +584,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "pdEimer",
      "type": "moebel",
      "x": 48,
@@ -585,7 +607,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "rv5Kanister",
      "type": "moebel",
      "x": 64,
@@ -608,7 +630,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "iw8Theke4",
      "type": "moebel",
      "x": 96,
@@ -631,7 +653,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "rv5Kasse",
      "type": "moebel",
      "x": 144,
@@ -654,7 +676,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "dsReifen",
      "type": "moebel",
      "x": 80,
@@ -677,7 +699,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "dsReifen",
      "type": "moebel",
      "x": 96,
@@ -700,7 +722,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "ds20RolltorInnen",
      "type": "moebel",
      "x": 16,
@@ -723,7 +745,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "cc6TuerSued",
      "type": "moebel",
      "x": 144,
@@ -751,7 +773,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "gt7Fussmatte",
      "type": "moebel",
      "x": 144,

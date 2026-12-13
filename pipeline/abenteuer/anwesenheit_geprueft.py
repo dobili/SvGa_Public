@@ -117,14 +117,8 @@ GEPRUEFT: dict[str, str] = {
 
 # Abhilfe braucht ein Bild oder eine Karte, die es noch nicht gibt (28.11.2026).
 KLETTERINNEN = (
-    "Wren Okoro und Tess Ferris hängen in der Wand am Felsbogen, es gibt sie nur in Ink (kein Bild). "
-    "Vorschlag: zwei Figuren mit Kletterbild (Wren am Fuß der Wand, Tess oben auf dem Bogen) mit "
-    "wenn versoehnungGesehen und nicht seilschaftFertig; braucht PixelLab-Bilder"
-)
-RUBEN = (
-    "Kapitän Ruben ist am Anleger nicht im Bild (er ist nur in Lockport als Statist). Die Ashford Belle "
-    "liegt seit der Schlussrunde (8.12.2026) als Bild am Anleger, wenn lastkahnFrei gilt "
-    "(rv12Lastkahn); Ruben als Figur daneben braucht noch ein Figurenbild"
+    "„Wren“ ist hier Wren Okoro (Figur wren am Fuß der Wand, seit 12.12.2026 mit Bild von S3), nicht "
+    "Tobias Wren; die Prüfung ordnet den Nachnamen Tobias zu"
 )
 GARAGE = (
     "Big Joes Garage (neuer Clubort nach dem Verkauf) hat keine Karte; Feier und Revanche nach dem "
@@ -133,22 +127,10 @@ GARAGE = (
 )
 
 GEMELDET: dict[str, str] = {
-    "sprecher:wren:weg-delacroix-desert.seilschaft_start@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:wren:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:ferris:weg-delacroix-desert.seilschaft_start@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:ferris:weg-delacroix-desert.seilschaft_runde@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:ferris:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     # „Wren“ ist hier Wren Okoro, nicht Tobias Wren (Nachname in den Spieltexten).
     "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "handelt:tobias:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "sprecher:ruben:riverton-aussen.anleger_schild@riverton.aussen": RUBEN,
-    "sprecher:ruben:ironwood-aussen.anleger@ironwood.aussen": RUBEN,
-    "sprecher:henrik:lockport-aussen.taue_geloest@lockport.aussen": (
-        "Henrik kommt aus dem Gasthaus gelaufen, ist aber nur Statist hinter dem Tresen (kein "
-        "Figurenbild). Vorschlag: Henrik als Figur am Kai mit wenn lockportTaueBestanden und nicht "
-        "taueErledigt, auftritt.wartet an der Gasthaustür und #gehe in dieser Zeile; braucht ein Bild"
-    ),
     "ort:Garage:ironwood-kantine.big_joe_nach_kauf@ironwood.kantine": GARAGE,
     "ort:Garage:ironwood-kantine.big_joe_nach_sieg@ironwood.kantine": GARAGE,
     "handelt:notzeltjunge:port-delacroix-turnhalle.vorwurf_stufen@portDelacroix.aussen": (

@@ -483,15 +483,29 @@
       "name": "limonadenglas",
       "feld": [20, 20],
       "auf_moebel": true
+    },
+    {
+      "name": "dingTruhe1",
+      "feld": [8, 19],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingTruhe2",
+      "feld": [18, 19],
+      "auf_moebel": true
     }
   ],
   "figuren": [
-    { "name": "botSimon", "feld": [16, 14] },
+    {
+      "name": "botSimon",
+      "feld": [16, 14]
+    },
     {
       "name": "tamsin",
       "feld": [9, 19],
       "sitzt": "rechts",
-      "zustand": "sitzboden"
+      "zustand": "sitzboden",
+      "gegenstand_im_bild": "schachuhr"
     }
   ],
   "belebung": [

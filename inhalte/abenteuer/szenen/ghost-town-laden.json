@@ -200,6 +200,11 @@
       "eigenschaften": {
         "durchgang": "oben"
       }
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [2, 5],
+      "auf_moebel": true
     }
   ],
   "figuren": []

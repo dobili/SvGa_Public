@@ -44,7 +44,17 @@ Statisten und Tieren, eingebettet in einen React-Rahmen. Der Code liegt in
 - `neuaufbau.ts`: Wird dieselbe Karte neu aufgebaut (etwa weil ein Gespräch eine Bedingung
   umschlägt), bleibt der Held, wo er steht.
 - `zeitbasis.ts`: Phaser gibt der Welt ab dem ersten Bild die echte Zeit; vorher lief jede Karte
-  nach dem Wechsel zwei, drei Sekunden in Zeitlupe.
+  nach dem Wechsel zwei, drei Sekunden in Zeitlupe. `szenebereit.ts`: Jede Dialogzeile wartet, bis
+  die Szene der neuen Karte steht (seit 9.12.2026 alle Anweisungen, nicht nur `#gehe`).
+- **Ansprechen** (Spieltest 8./9.12.2026): `gesichtsfeld.ts` stellt den Helden vor das Gesicht der
+  Figur, damit man sie von vorn sieht; `heldplatz.ts` und `sitzflaeche.ts` lassen ihn von einem
+  besetzten Feld oder einer Sitzfläche auf das nächste freie Feld daneben treten. Dinge lösen im
+  Umkreis eines Feldes aus (`dingInDerNaehe` in `ausloeserebene.ts`).
+- **Fahrrad** (seit 9.12.2026): `radfahrt.ts` (draußen schneller, „abgestiegen“ bleibt im
+  Spielstand), `Radknopf.tsx` (Symbol in der Leiste), `heldbild.ts` (Geh-, Renn-, Rad- und
+  Aufsteigebilder), `radbild.ts` und `radbogen.ts` (Radbögen für Held, Heldin und Juno aus dem
+  Paket, gebaut von `app/skripte/figurrad.mjs`). Nach Zug, Bus, Fähre oder Schnellreise kommt der
+  Held zu Fuß an (`fahrt.ts`).
 
 ## Kamera und Bild
 
@@ -56,6 +66,8 @@ Statisten und Tieren, eingebettet in einen React-Rahmen. Der Code liegt in
   (`#schwenk:ZIEL`); `begleitkamera.ts` begleitet eine Figur, die im Gespräch läuft, damit das
   Warten auf sie nicht wie ein Hänger wirkt.
 - `weltmassstab.ts`: Maßstab auf dem Bildschirm (Karte dreifach, Figuren zweifach).
+- `durchblick.ts`, `durchblickschicht.ts`: Kronen und hohe Vordergrundbilder, die den Helden oder
+  eine sprechende Figur verdecken, werden weich halb durchsichtig; Tiefe und Kollision bleiben.
 - `toenung.ts` und `toenungsschicht.ts`, `teilchen.ts` und `teilchenbahn.ts`, `schneefall.ts`,
   `winter.ts`, `jahreszeitfarben.ts`, `kahlbaum.ts`: Licht, Teilchen und Winter ohne eigene
   Schneebilder. `uhrtoenung.ts`, `tageslicht.ts`, `lichtquellen.ts`, `lampenschein.ts`: Licht nach
@@ -71,7 +83,12 @@ dieselbe Regel prüfen können:
   und nur dahinter darunter. `stehtiefe.ts` gibt Figuren und Statisten dieselbe Regel.
 - `teilbereiche.ts`, `objekttiefe.ts`, `editortiefe.ts`: Teile eines Bildes mit eigener Tiefe und
   Tiefen, die der Autor im Karteneditor gesetzt hat.
-- `vordergrund.ts`: Wer sitzt oder liegt, wird vom vorderen Teil seines Möbels verdeckt.
+- `vordergrund.ts`: Wer sitzt oder liegt, wird vom vorderen Teil seines Möbels verdeckt;
+  `sitzkante.ts` setzt das Knie an die vordere Sitzkante.
+- `feinbild.ts`: Möbel mit feinem Bild (Katalogfeld `quelle_fein`, `fein` 1,5, 2 oder 2,5) zeichnet
+  die App mit 1/fein. Zuschnitt, Teilbereiche und Dachzeilen kommen in Spielpixeln und werden auf
+  ganze Bildpunkte gerundet; `inSpielpixeln` rechnet umgekehrt gemessene Umrisse (Sitzplatz, Tiefe)
+  in Spielpixel zurück. Mehr im Codeführer „Bilder aus Gemini und PixelLab“.
 
 Die Pipeline prüft das mit `konturkollision_tiefe.py` (siehe Codeführer „Kollision und Tiefe“).
 
@@ -80,14 +97,35 @@ Die Pipeline prüft das mit `konturkollision_tiefe.py` (siehe Codeführer „Kol
 - `useSpieluhr.ts` lässt die Spieluhr (`regeln/spieluhr.ts`) laufen, solange die Welt frei ist;
   `useWarten.tsx`, `Warteauswahl.tsx`, `Zeitraffer.tsx`, `Sonnenstand.tsx`: Warten und Schlafen
   mit sichtbar ablaufender Zeit.
-- `tagesaufstellung.ts` stellt beim Kartenaufbau die Figuren nach Uhr und Tagesablauf auf.
+- `tagesaufstellung.ts` stellt beim Kartenaufbau die Figuren nach Uhr und Tagesablauf auf, mit
+  `fest_wenn` und seit 12.12.2026 `fest_auf` (Festhalten nur auf einer bestimmten Karte,
+  `regeln/tagesablauf.ts`).
+- `useRuheereignisse.ts` bündelt Ereignisse in ruhiger, freier Welt: Blickpunkte und Zeitbrücken
+  (`useZeitbruecken.ts`, ein Ereignis nach etwa einer Minute freiem Spiel; Regeln in
+  `regeln/zeitbruecken.ts`, Daten in `inhalte/abenteuer/zeitbruecken.json`).
 - `auftrittsschicht.ts`, `auftrittsziele.ts`, `vorbeilauf.ts`: Figuren kommen und gehen sichtbar.
 - `ansprechschicht.ts`, `useAnsprechen.ts`, `ansprechziel.ts`: Hauptfiguren sprechen den Helden an.
 - `gefolgeschicht.ts`, `gefolgebahn.ts`, `gefolgedaten.ts`, `begleiterschicht.ts`: Begleiter
   gehen hinter dem Helden her; Ambrose erscheint neben ihm, wenn er spricht.
 - `useBlickpunkte.ts`: Ambrose sagt an Blickpunkten etwas, wenn der Held vorbeikommt.
 - `gefuehrterweg.ts`, `fuehrungsschicht.ts`: Wege, die eine Figur oder der Held im Gespräch
-  geht (`#gehe`, `#stelle`).
+  geht (`#gehe`, `#stelle`). Seit dem Spieltest P7 (7.12.2026): `ruhigerweg.ts` (kürzester Weg mit
+  den wenigsten Richtungswechseln), `wegpunkte.ts` (gerade Strecken für den Fußkörper),
+  `heldfuehrung.ts` (Tempo und Blick des Helden), `wegregister.ts` und `wegzeit.ts` (zwei Gehende
+  wählen nicht dasselbe Feld und kommen sich nicht zu nahe), `vorlauf.ts` (eine Begleiterin auf
+  dem Weg geht vor dem Helden her). `gehwegpruefung.ts` und `gehwegalt.ts` rechnen dieselben Wege
+  für die Prüfung `gehweg.py`, `gehwegmessung.ts` misst im Browser.
+- `stellschicht.ts`: `#stelle` setzt stehend, liegend (`liegen.ts`) oder seit 9.12.2026 sitzend
+  (`#stelle:lily>6,4>sitzt:links`). `figurlagen.ts`, `figurlagenschicht.ts`: Wohin ein Gespräch
+  Figuren gestellt hat, bleibt nach einer Partie erhalten.
+- `fassungswechsel.ts`: Schaltet ein Dialog die Fassung oder Jahreszeit der Karte um, auf der der
+  Held steht, baut die App sie gleich neu auf.
+- `feldfrei.ts` (mit `regeln/feldbelegung.ts`, `regeln/gefolgeplatz.ts`): Niemand stellt sich auf
+  ein besetztes Feld.
+- Begleiter: `begleiterweg.ts` (geführte Wege für Juno, Mama, Ambrose), `gefolgegang.ts` und
+  `gefolgeschritt.ts` (Gehen oder Rennen, seitlich am Helden vorbei), `ruhefelder.ts` (bleiben
+  nicht auf Sitzmöbeln oder Feuerstellen stehen), `gespraechsruhe.ts` (steigen im Gespräch vom
+  Rad), `hoerweite.ts` (hört jemand mit, flüstert Ambrose).
 
 ## Figuren, Möbel, Belebung
 
@@ -102,6 +140,10 @@ Die Pipeline prüft das mit `konturkollision_tiefe.py` (siehe Codeführer „Kol
   rückt, hängt von den Bildern ab).
 - `moebel.ts`, `moebelform.ts`, `moebelzuschnitt.ts`: Möbel aus dem Katalog mit Drehung,
   Spiegelung, Maßstab und Zuschnitt aus dem Karteneditor.
+- **Tiere** (`tierarten.json`): `scheu` (Arten, die auch im Sitzen weichen, `scheutiere.ts`),
+  `auffliegen` (Landvögel fliegen auf, landen weiter weg und kehren heim, `auffliegen.ts`),
+  `natuerlich` (erlaubte Verhalten je Tiergruppe: Kuh, Reh, Hirsch und Ziege liegen mit eigenem
+  Liegebild, „sitzen“ nur Vögel, Haus- und Kleintiere; geprüft in `tierverhalten.test.ts`).
 - `belebung.ts`, `belebungsbewegung.ts`, `belebungsschicht.ts`, `tiere.ts`: Statisten und Tiere,
   einfache Schritte ohne Physik, nur im Sichtbereich. Ihre Sperrfläche hält den Helden auf und
   geht nur aus, solange er in ihr steckt (`sperreAn`: Überlappung mit dem 12 Pixel breiten Körper
@@ -117,6 +159,18 @@ Die Pipeline prüft das mit `konturkollision_tiefe.py` (siehe Codeführer „Kol
 `kartenfassung.ts` wählt die Fassung einer Karte nach ihren Zuständen (`zustaende` in
 `orte.json`); die Bedingungen rechnet `regeln/bedingung.ts`.
 
+`kartenjahreszeit.ts` (seit 8.12.2026) wählt Jahreszeit und Wetter nach dem Stand der Geschichte:
+`jahreszeit_zustaende` in `orte.json` (Bedingung → `winter` oder `winter_mild`; der erste Schnee fällt
+mit dem Kauf des Werks in Ironwood und liegt im Norden bis zum Ende von Akt 3; im Epilog Herbst in
+Maple Falls). Die Pipeline zeichnet dazu eigene Hintergründe. Die Dialogvariable `wetter`
+(„schnee“, „regen“ oder leer) sagt Ink, was draußen zu sehen ist; Innenräume behalten das Wetter der
+Außenkarte.
+
+## Verkehr
+
+Fahrende Autos, Busse und Züge (`verkehr*.ts`, `fahrzeug*.ts`, `fahrbahn.ts`, `bruecke.ts`,
+`standbild.ts`) beschreibt der Codeführer „Verkehr und Fahrzeuge“.
+
 ## Fenster über der Welt
 
 `Tagebuch.tsx` mit `TagebuchSeiten.tsx` und `Tagebuchreiter.tsx` (Quests, Karten, Nadeln,
@@ -125,9 +179,14 @@ Die Pipeline prüft das mit `konturkollision_tiefe.py` (siehe Codeführer „Kol
 `Deckwahl.tsx`, `Ergebniskarten.tsx`, `Fensterbank.tsx`, `Vorfuehrung.tsx`,
 `Gedaechtnisstellung.tsx`, `Abspann.tsx`, `Erfolgsmelder.tsx`, `Orientierung.tsx` (Zielhinweis,
 Ortsschild, erste Erklärungen). `useTagesbrief.ts` meldet nach dem Abspann den Gegner des Tages.
+`useKartenvorstellung.tsx` blendet eine neue Kartensorte einmal groß ein, mit Ambroses Erklärung
+(`regeln/kartenvorstellung.ts`). Im Tagebuch zeigt `SammlungSeite.tsx` seit 12.12.2026 die gelernten
+Schachvarianten mit Ort und Lehrer (`regeln/variantenbuch.ts`); die Oberwelt meldet „Neue Variante
+gelernt“.
 
 ## Prüfen
 
 Reine Regeln haben Vitest-Tests neben sich (`*.test.ts`). Die Oberfläche prüfen die
 Playwright-Tests in `app/tests/e2e/` mit Namen `abenteuer-*`; das ganze Spiel spielt der
-Spieler-Durchlauf (Codeführer „Proben und Spieler-Durchlauf“).
+Spieler-Durchlauf (Codeführer „Proben und Spieler-Durchlauf“). Für dessen Spielprotokoll schreibt
+`protokollhaken.ts` an die Leinwand, wer im Kameraausschnitt steht und wo die Kamera ist.

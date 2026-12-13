@@ -37,6 +37,23 @@ Aufruf spielt `DURCHLAUF_MINUTEN` weiter. Einstellungen:
 - `DURCHLAUF_SPIELER=eilig` tippt doppelt, nimmt die erste Antwort, bricht Läden und Tagebuch ab
   und dreht nach Kartenwechseln um; eine Wache (`wache.ts`) meldet dabei Wettläufe im Code.
 - `DURCHLAUF_NUR_HAUPTQUEST=1` geht gleich zur nächsten Hauptquest.
+- Seit Dezember: `DURCHLAUF_NACH_ABSPANN=1` spielt nach dem Abspann weiter, `DURCHLAUF_NUR_ORT=…`
+  folgt nur Zielen in einem Ort (`ortssperre.ts`), `DURCHLAUF_OHNE_PFEIL=1` steuert Ziele der
+  Hauptquest nur an, wenn gelesene Zeilen sie nennen, sonst meldet er „verloren“ (`ohnepfeil.ts`,
+  Grundsatz R43), `DURCHLAUF_REISEPLAN=…` reist mit der Monatskarte der Reihe nach in Städte
+  (`reise.ts`).
+
+## Spielprotokoll und Szenenkarten
+
+Seit dem Spieltest P1 (7.12.2026) schreibt der Durchlauf mit `DURCHLAUF_PROTOKOLL=ORDNER` ein
+Protokoll (`protokoll.ts`, `protokolltypen.ts`): je Dialogzeile ein Foto 390 × 844, Sprecher,
+Karte, Figuren im Ausschnitt mit Feld und Blick (aus `oberwelt/protokollhaken.ts`), Uhr, Licht,
+Questschritt und Antwort; je Partie Stellung und Züge; je Kartenwechsel die Dauer.
+`node app/skripte/szenenkarten.mjs ORDNER ZIEL [--akt N]` macht daraus je Szene eine Markdown-Karte
+mit 2 bis 3 Fotos, den Zeilen, den Anwesenden und den letzten drei Szenen in einem Satz. Ein
+Modell sieht nur diese Karten an und prüft sie nach der Prüfliste `docs/spiel/MENSCHLICHES_AUGE.md`
+(Rechenzeit ist billig, Modellzeit nicht). Fotos und Karten enthalten Paketbilder und bleiben lokal
+oder im privaten Repository.
 
 ## Proben
 
@@ -53,6 +70,18 @@ Eine Probe prüft eine Stelle oder eine Sorte von Stellen, mit `PROBE_STAND` als
 - **Auftrittsprobe**, **Flohmarktprobe**, **Figurenwahlprobe**: einzelne Fälle aus Befunden des
   Autors (Figur doppelt, Aktionsknopf nach abgebrochener Runde, Heldin und Rivalin mit fehlenden
   Bildern).
+- **Ortsereignisprobe** (`ortsereignisprobe.spec.ts`, 9.12.2026): Der Held geht an einen Auslöser
+  mit Dialog heran, ohne den Knopf zu drücken; die Quest darf erst nach dem Dialog im Tagebuch
+  stehen (`regeln/ortsereignis.ts`).
+- **Gehwegprobe** (`gehwegprobe.spec.ts`, Spieltest P7): Der Held geht im Gespräch selbst
+  (`#gehe:held>…`); gemessen werden Flackern, Hängen und Nähe zur Begleiterin
+  (`oberwelt/gehwegmessung.ts`).
+- **Radprobe**, **Radmessung**, **Rennprobe** (9.12.2026): Fahrrad fahren, absteigen, neu laden;
+  welche Animation Held und Begleiter beim Gehen und Rennen zeigen (`oberwelt/rennmessung.ts`).
+- **Randprobe** (10.12.2026): Mit Begleitern an den Kartenrand und zurück; stehen zwei auf einem
+  Feld?
+- **Oberflächenprobe** (Spieltest P4): misst bei jeder Dialogzeile und am Brett Überlauf,
+  Überlappung, Tippflächen und Platzhalter.
 
 ## Fotos aus dem Spiel
 
@@ -66,6 +95,15 @@ Wie etwas aussieht, beurteilt Claude an Fotos aus dem echten Spiel:
   `python -m pipeline.abenteuer.pixellab_tierfotos`).
 - `verdeckungsfoto.spec.ts`: Sitzende und Liegende mit dem Möbel davor, zu den Stellen der Prüfung
   `verdeckung.py`.
+- `verkehrsfoto.spec.ts` (11.12.2026): je Karte mit Verkehr ein Foto nach einer Wartezeit, dazu Halt
+  und Zug (`window.__verkehrSofort` lässt das erste Fahrzeug gleich losfahren).
+
+## Hardwaremessung
+
+`hardware.spec.ts` (Spieltest P5) lässt das Spiel in einer Bremsstufe der CPU über Messstrecken
+laufen und sichert Bildzeiten, Tempo, Kartenwechsel, Engine-Zeit und Speicher (nur mit
+`HARDWARE_STUFE`, nie in CI). `app/skripte/hardware-auswertung.mjs` führt die Stufen zu einer
+Tabelle mit Klassen zusammen; Schwellen und Ergebnis in `docs/spiel/HARDWAREMESSUNG.md`.
 
 ## Messläufe mit der Engine
 
@@ -79,6 +117,22 @@ etwas ist:
 - `src/abenteuer/besprechung.messung.ts`: Partiebesprechungen echter Partien.
 - `src/abenteuer/vorratspartien.messung.ts`: Partien App-Bot gegen App-Bot für den Stellungsvorrat
   der kurzen Partieformen.
+- `src/abenteuer/ansagen.messung.ts` (8.12.2026): Spielt ein Gegner so, wie er es im Dialog
+  ankündigt? Je Gegner aus `inhalte/abenteuer/ansagen.json` Partien gegen einen Leser, Ergebnis je
+  Ankündigung „erfüllt“ oder „VERFEHLT“.
+- `src/abenteuer/regeln/aufholen.messung.ts`: wann die Abenteuerwertung mit und ohne Aufholmodus
+  die wahre Stärke trifft.
+
+## Spieltest-Prüfungen in der Pipeline
+
+Zum Spieltest vom 7.12.2026 gehören Prüfungen auf den Daten, je mit einem Punkt der Prüfliste
+`docs/spiel/MENSCHLICHES_AUGE.md` (Seite „Werkzeuge: Spieltest (menschliches Auge)“): `tueren.py`
+(B5 Tür ohne Ziel), `anfassbares.py` und `ansehdinge.py` (B6 bedienbar aussehende Dinge haben einen
+Ansehen-Satz), `gegenstandswechsel.py` (X3), `tierort.py` (X4), `fassungsfiguren.py` (X16),
+`anrede.py` (G12 du oder Sie je Figurenpaar), `zweitloesung.py` (Rätsel mit zweiter Lösung, mit
+Stockfish), `stellungspruefung.py` (Stellungen legal, Seite am Zug passt zum Text),
+`schachbegriffe.py` (S7). Gemeinsame Datenzugriffe in `spieltest_daten.py`; die Läufe auf der
+Simulation stehen im Codeführer „Simulation und Lesefassung“.
 
 Dazu misst `app/tests/e2e/abenteuer-zeitlupe.spec.ts` mit `ABENTEUER_ZEITLUPE=1` das Tempo nach
 einem Kartenwechsel bei gedrosselter CPU.

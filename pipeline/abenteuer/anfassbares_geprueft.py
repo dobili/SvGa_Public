@@ -54,4 +54,32 @@ GEPRUEFT: dict[str, str] = {
         "Quinns Brett auf der Kiste neben seinem Stuhl (weg-cedar-riverton quinn): gespielt wird über "
         "die Figur"
     ),
+    # Dinge ohne freies Feld davor (ansehdinge.py, 12.12.2026): man spricht die Person daneben an.
+    "desertSprings.antiquariat cc4Kasse 14,6": (
+        "Kasse auf Okoros Tresen, er steht dahinter; angesprochen wird Okoro über den Tresen "
+        "(ansehdinge.py fand kein freies Feld)"
+    ),
+    "mapleFalls.diner mf5Kassentheke 2,1": (
+        "Kasse hinter der Theke, an der Hector bedient; angesprochen wird Hector (ansehdinge.py "
+        "fand kein freies Feld)"
+    ),
+    "ironwood.kantine cc7AutomatFront 1,13": (
+        "Automat in der Ecke der Kantine: nachts stellen die Tische der Nachtschicht den Weg zu "
+        "(figurensperre um 23 bis 5 Uhr), deshalb ohne Auslöser"
+    ),
+    "ironwood.museum iw18SchalterWand 1,1": (
+        "Lichtschalter in der Ecke hinter den Vitrinen, kein freies Feld davor; Kulisse"
+    ),
+    "mapleFalls.aussen mf4Briefkasten 25,22": (
+        "Briefkasten am Laufweg der Briefträgerin und der Schülerin: das Feld davor ist ihr Weg, "
+        "ein Auslöser dort würde sie versperren"
+    ),
+    "portDelacroix.musikhaus pd6KlavierPlane 1,3": (
+        "Klavier unter der Plane an der Wand, davor stehen Regal und Tisch der Spieler; Kulisse des"
+        " Musikhauses"
+    ),
+    "portDelacroix.musikhaus pd9KlavierBeige 17,9": (
+        "Klavier an der Wand neben dem Eingang, das Feld davor ist der Weg der Statisten; Kulisse "
+        "des Musikhauses"
+    ),
 }

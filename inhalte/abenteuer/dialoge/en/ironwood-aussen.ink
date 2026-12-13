@@ -344,7 +344,6 @@ One of the early shift left something made of wood in his locker in the changing
 === kauf ===
 // Kapitel 29 (Roman): kein Thema, nur Wind und fernes Werk; unter Graham Hales Rede der glatte
 // Konzernton. Big Joe kommt heraus: Stille, nur das Klirren der Pokale.
-~ kaufGesehen = true
 // Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
 Mom pulls the car up in front of the works gate. The engine is still running as you get out. #sprecher:erzaehler #musik:aus #stelle:held>65,22 #klang:wagen
@@ -366,6 +365,7 @@ Nothing. #sprecher:victor #stimmung:bitter
     Mom crosses the square and takes the box from Big Joe. Together they lift it into the van. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
 }
 It starts to snow. The first flakes of the year settle on the sign and on the roof of the black car. #sprecher:erzaehler #musik:mama.schnee #teilchen:schnee
+~ kaufGesehen = true
 -> END
 
 === studientage_einladung ===
@@ -518,7 +518,7 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
 
 === anleger ===
 {lastkahnFrei:
-    The Ashford Belle, the barge from Lockport, is tied up at the landing. Captain Ruben calls over from the cabin without showing himself. #sprecher:erzaehler
+    The Ashford Belle, the barge from Lockport, is tied up at the landing. Captain Ruben sits on the quay wall next to the barge and raises a hand. #sprecher:erzaehler
     The trip costs 5 coins. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Take the Ashford Belle to Lockport (5 coins)]
         ~ zahle(5)
@@ -527,7 +527,7 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Ride along (5 coins)]
-        You don't have enough coins. A grumble comes from the cabin. #sprecher:erzaehler
+        You don't have enough coins. Ruben grumbles. #sprecher:erzaehler
         Come back when the cash box adds up. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Stay here]

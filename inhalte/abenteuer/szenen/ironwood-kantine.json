@@ -1027,6 +1027,11 @@
     {
       "name": "kantineAusgang",
       "feld": [17, 18]
+    },
+    {
+      "name": "dingKasse1",
+      "feld": [2, 7],
+      "auf_moebel": true
     }
   ],
   "figuren": [

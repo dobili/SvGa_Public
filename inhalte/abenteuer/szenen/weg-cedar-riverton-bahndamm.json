@@ -2831,6 +2831,11 @@
     {
       "name": "durchlass",
       "feld": [64, 12]
+    },
+    {
+      "name": "dingSchachbrett1",
+      "feld": [57, 9],
+      "auf_moebel": true
     }
   ],
   "figuren": [

@@ -292,7 +292,7 @@ My trailer's right next to it. #sprecher:slick #stimmung:laechelt
 
 === tamsin_erstes_treffen ===
 ~ tamsinGetroffen = true
-{angesprochen:A girl with a chess clock under her arm comes up to you, still counting backward out loud. Behind her, Slick makes a move.|A girl with a chess clock under her arm counts backward out loud while Slick makes a move.} #sprecher:erzaehler
+{angesprochen:A girl gets up from the floor, takes her chess clock along and comes over to you, still counting backward out loud. Behind her, Slick makes a move.|On the floor, a chess clock beside her, a girl counts backward out loud while Slick makes a move.} #sprecher:erzaehler
 Five, four, three, two – fork! See? #sprecher:tamsin #stimmung:froh #brett:damengabel
 Don't think. Look – I'm Tamsin. #sprecher:tamsin #stimmung:laechelt
 -> tamsin_reihe

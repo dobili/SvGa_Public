@@ -136,7 +136,6 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
 === grab_erstes ===
 // Kapitel 56 (Roman): der Stein ohne Namen mit dem eingeritzten Brett; „Hier bin ich angekommen“
 // mit ambrose.angekommen; Junos gelbe Blume auf e4, das einzige Farbige im Bild.
-~ grabGesehen = true
 {not pruittGetroffen:
     ~ pruittGetroffen = true
     Ein alter Mann mit Strohhut und einem Metalldetektor eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
@@ -173,6 +172,8 @@ Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
 {rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. {rv_Er} geht in den Saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei
+// Erst am Ende (fruehabgang.py, 12.12.2026): Die Variable beendet das wenn einer wartenden Figur, die vorher hereinkommt.
+~ grabGesehen = true
 -> END
 
 // ---------------------------------------------------------------- Die Nacht (Szene 101)

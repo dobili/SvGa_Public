@@ -204,6 +204,11 @@
     {
       "name": "saloonAusgang",
       "feld": [11, 13]
+    },
+    {
+      "name": "dingKlavier1",
+      "feld": [13, 3],
+      "auf_moebel": true
     }
   ],
   "figuren": [

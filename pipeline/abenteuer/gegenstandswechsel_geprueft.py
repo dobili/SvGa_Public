@@ -1,4 +1,51 @@
 """Geprüfte Ausnahmen der Prüfung X3 (gegenstandswechsel.py): Stelle → Grund. Regel: MENSCHLICHES_AUGE X3."""
 
 # Schlüssel: „Karte [Bedingung] Stichwort“ wie im Bericht.
-GEPRUEFT: dict[str, str] = {}
+GEPRUEFT: dict[str, str] = {
+    "wegMapleCedar.landstrasse [nadelMapleFalls < 1] fahrrad": (
+        "Flohmarkt an der Landstraße: Der Aufsteller sagt „Flohmarkt am Wochenende“; wenn {held} "
+        "mit der Nadel aus Maple Falls weiterzieht, ist der Markt abgebaut (Fassung flohmarkt-leer,"
+        " leere Stände)."
+    ),
+    "wegMapleCedar.landstrasse [nadelMapleFalls < 1] karton": (
+        "Flohmarkt an der Landstraße: Der Aufsteller sagt „Flohmarkt am Wochenende“; wenn {held} "
+        "mit der Nadel aus Maple Falls weiterzieht, ist der Markt abgebaut (Fassung flohmarkt-leer,"
+        " leere Stände)."
+    ),
+    "wegMapleCedar.landstrasse [nadelMapleFalls < 1] kiste": (
+        "Flohmarkt an der Landstraße: Der Aufsteller sagt „Flohmarkt am Wochenende“; wenn {held} "
+        "mit der Nadel aus Maple Falls weiterzieht, ist der Markt abgebaut (Fassung flohmarkt-leer,"
+        " leere Stände)."
+    ),
+    "wegMapleCedar.landstrasse [wegMapleCedarTafelBestanden und nadelMapleFalls < 1] fahrrad": (
+        "Flohmarkt an der Landstraße: Der Aufsteller sagt „Flohmarkt am Wochenende“; wenn {held} "
+        "mit der Nadel aus Maple Falls weiterzieht, ist der Markt abgebaut (Fassung flohmarkt-leer,"
+        " leere Stände)."
+    ),
+    "wegMapleCedar.landstrasse [wegMapleCedarTafelBestanden und nadelMapleFalls < 1] karton": (
+        "Flohmarkt an der Landstraße: Der Aufsteller sagt „Flohmarkt am Wochenende“; wenn {held} "
+        "mit der Nadel aus Maple Falls weiterzieht, ist der Markt abgebaut (Fassung flohmarkt-leer,"
+        " leere Stände)."
+    ),
+    "wegMapleCedar.landstrasse [wegMapleCedarTafelBestanden und nadelMapleFalls < 1] kiste": (
+        "Flohmarkt an der Landstraße: Der Aufsteller sagt „Flohmarkt am Wochenende“; wenn {held} "
+        "mit der Nadel aus Maple Falls weiterzieht, ist der Markt abgebaut (Fassung flohmarkt-leer,"
+        " leere Stände)."
+    ),
+    "wegMapleCedar.landstrasse [wegMapleCedarTafelBestanden] holztor": (
+        "Holztor am Kürbishof: Der Dialog am Gatter erzählt es („Das Gatter steht einen Spalt "
+        "offen“), sobald die Tafel am Ortsausgang gelöst ist."
+    ),
+    "wegMapleCedar.landstrasse [wegMapleCedarTafelBestanden und nadelMapleFalls < 1] holztor": (
+        "Holztor am Kürbishof: Der Dialog am Gatter erzählt es („Das Gatter steht einen Spalt "
+        "offen“), sobald die Tafel am Ortsausgang gelöst ist."
+    ),
+    "wegRivertonIronwood.kanalweg [nadelIronwood >= 1] graffiti": (
+        "Noors Wandbild am Kanalweg wächst mit der Nadel von Ironwood; weg-riverton-ironwood.ink "
+        "erzählt es (Kapitel 24, nadelIronwood > 0)."
+    ),
+    "wegRivertonIronwood.bruecke [nadelIronwood >= 1] klapptisch": (
+        "Dime unter der Brücke erzählt es: „Die Klapptische hat er für den Winter weggeräumt“ "
+        "(Spieltest P6 Akt 2, 8.12.2026)."
+    ),
+}

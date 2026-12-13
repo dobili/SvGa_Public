@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 32,
+ "nextobjectid": 33,
  "layers": [
   {
    "id": 1,
@@ -759,6 +759,17 @@
     },
     {
      "id": 12,
+     "name": "dingKasse1",
+     "type": "ausloeser",
+     "x": 32,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 13,
      "name": "gt14Spinnennetz",
      "type": "moebel",
      "x": 16,
@@ -781,7 +792,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "gt20RegalVerstaubt",
      "type": "moebel",
      "x": 32,
@@ -804,7 +815,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "gt20RegalVerstaubt",
      "type": "moebel",
      "x": 64,
@@ -827,7 +838,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "gt21FensterVernagelt",
      "type": "moebel",
      "x": 100,
@@ -855,7 +866,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "ld5Ofen",
      "type": "moebel",
      "x": 128,
@@ -878,7 +889,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "gt7Treppe",
      "type": "moebel",
      "x": 160,
@@ -901,7 +912,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "gt14Theke5",
      "type": "moebel",
      "x": 16,
@@ -924,7 +935,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 24,
@@ -947,7 +958,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "gt14Waage",
      "type": "moebel",
      "x": 52,
@@ -970,7 +981,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "es7Petroleumlampe",
      "type": "moebel",
      "x": 74,
@@ -993,7 +1004,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "gt14SaeckeA",
      "type": "moebel",
      "x": 16,
@@ -1016,7 +1027,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "gt14SaeckeB",
      "type": "moebel",
      "x": 16,
@@ -1039,7 +1050,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "gt14Kisten",
      "type": "moebel",
      "x": 64,
@@ -1062,7 +1073,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "gt7Fass",
      "type": "moebel",
      "x": 160,
@@ -1085,7 +1096,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "gt7FassKlein",
      "type": "moebel",
      "x": 192,
@@ -1108,7 +1119,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "gt14Kisten",
      "type": "moebel",
      "x": 176,
@@ -1131,7 +1142,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "gt7Fussmatte",
      "type": "moebel",
      "x": 112,
@@ -1154,7 +1165,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "gt7TuerHolz",
      "type": "moebel",
      "x": 112,
@@ -1182,7 +1193,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "gt14Spinnennetz",
      "type": "moebel",
      "x": 192,
@@ -1210,7 +1221,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "gt14Spinnennetz",
      "type": "moebel",
      "x": 88,

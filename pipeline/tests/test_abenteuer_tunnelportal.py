@@ -7,9 +7,9 @@ Befunde darf nur sinken (Ziel 0); die übrigen Tests prüfen die Regeln an klein
 
 from pipeline.abenteuer.tunnelportal import GEPRUEFT, alle_befunde, befunde, offene_felsfelder, pruefe_portal
 
-# Stand 11.12.2026: 3 offen, alle am Betontunnel am Westrand von Silicon Bay (Stadt, waagrechtes Gleis
-# seitlich in ein Frontportal, kein Fels); Wüstenstrecke 0.
-OBERGRENZE = 3
+# Stand 12.12.2026: 0 offen. Das Betonportal am Westrand von Silicon Bay stand mitten auf der Straße
+# (Straßenbahn im Asphalt); es ist weg, die Straßenbahn läuft am Rand aus der Karte.
+OBERGRENZE = 0
 
 
 def test_offene_befunde_werden_nicht_mehr():

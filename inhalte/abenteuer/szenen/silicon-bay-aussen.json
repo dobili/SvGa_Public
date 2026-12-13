@@ -2,7 +2,7 @@
   "karte": "siliconBay.aussen",
   "datei": "karten/silicon-bay-aussen.json",
   "art": "aussen",
-  "beschreibung": "Silicon Bay, der Campus am Morgen: Glas, Licht und Bildschirme auf hellen Platten. Oben die Gebäudezeile: links der Konzernturm von Perfect Move, acht Geschosse und mit Abstand das höchste Haus, daneben ein Gästehaus, in der Mitte die Akademie, rechts das Hotel Bayview, ein altes Grandhotel mit grünem Kupferdach und Leuchtschrift, und ein Wohnhaus, dahinter ein Park mit Rasen, Bäumen und Büschen, zwischen Hotel und Wohnhaus ein Rasenstück mit zwei Bäumen; am Ostrand eine Werbetafel, auf der ZERO wirbt. Davor der Gehweg, der Boulevard mit der Straßenbahn, die links aus dem Bogen des Tunnels kommt (ein Betonbau quer über der Fahrbahn am Westrand, der Gehweg daneben bleibt frei, Gleis und Asphalt verschwinden im Dunkel) und rechts am Prellbock der Endhaltestelle hält (die Gleise liegen offen im Asphalt, dahinter endet die Fahrbahn), und der Gehweg Süd. Am Ostrand geht der Gehweg in den Plattenplatz über, der auf der Karte der Glasbrücke zum Stadtrand-Platz vor der Rampe weiterführt. Südlich des Boulevards die Ladenzeile mit den Fronten zum Platz: Fitnessstudio, Plattenladen, Modeladen, Spielzeugladen, Sportladen, Café, Musikladen, Eisdiele und ein kleiner Supermarkt, in der Mitte ein Durchgang. Auf dem Platz der Wochenmarkt mit Obst und Gemüse (Tiere gibt es keine, „die stören die Sensoren“; ein Roboterhund geht an der Leine), Marktfrau und Gemüsehändler, links das Innovation Lab als Gewächshaus aus Glas und der Infokiosk, dahinter der einzige Farbfleck der Stadt: Rosies Food-Truck mit Verkaufsklappe nach Süden und davor die einzige Holzbank, auf der Dash sitzt; dahinter der Baumplatz mit eigenem Steinboden, in seiner Mitte der Brunnen mit zwei Bänken, die zu ihm schauen; rechts der Kaffeekiosk in Bechergestalt, kleiner als die Läden, und ein Fahrradschuppen. An der Südkante die Terrasse mit Hecke und gläserner Brüstung über dem Hafen; nur in der Mitte führt ein gepflasterter Durchgang zur Treppe hinunter, die auf der Hafenkarte beginnt. Erster Eindruck (27.11.2026): Auf den Flachdächern von Akademie, Gästehaus, Fitness, Coolies, Bim Bum, Music Store und dem kleinen Laden stehen Solarmodule, Lüftungsanlagen, Klimageräte, Dachluken und auf dem Music Store Pflanzkästen. Die Bäume im Park stehen bis auf zwei frei im Rasen, die Platzbäume haben eine Einfassung. Statt des Bretterschuppens steht im Südosten ein Fahrradständer mit Glasdach; die Osthälfte des Platzes gliedern zwei runde Sitzinseln, zwei Infostelen und Kübelpflanzen.",
+  "beschreibung": "Silicon Bay, der Campus am Morgen: Glas, Licht und Bildschirme auf hellen Platten. Oben die Gebäudezeile: links der Konzernturm von Perfect Move, acht Geschosse und mit Abstand das höchste Haus, daneben ein Gästehaus, in der Mitte die Akademie, rechts das Hotel Bayview, ein altes Grandhotel mit grünem Kupferdach und Leuchtschrift, und ein Wohnhaus, dahinter ein Park mit Rasen, Bäumen und Büschen, zwischen Hotel und Wohnhaus ein Rasenstück mit zwei Bäumen; am Ostrand eine Werbetafel, auf der ZERO wirbt. Davor der Gehweg, der Boulevard mit der Straßenbahn, die links aus dem Bogen des Tunnels kommt (ein Betonbau quer über der Fahrbahn am Westrand, der Gehweg daneben bleibt frei, Gleis und Asphalt verschwinden im Dunkel) und rechts am Prellbock der Endhaltestelle hält (die Gleise liegen offen im Asphalt, dahinter endet die Fahrbahn), und der Gehweg Süd. Am Ostrand geht der Gehweg in den Plattenplatz über, der auf der Karte der Glasbrücke zum Stadtrand-Platz vor der Rampe weiterführt. Südlich des Boulevards die Ladenzeile mit den Fronten zum Platz: Fitnessstudio, Plattenladen, Modeladen, Spielzeugladen, Sportladen, Café, Musikladen, Eisdiele und ein kleiner Supermarkt, in der Mitte ein Durchgang. Auf dem Platz der Wochenmarkt mit Obst und Gemüse (Tiere gibt es keine, „die stören die Sensoren“; ein Roboterhund geht an der Leine), Marktfrau und Gemüsehändler, links das Innovation Lab als Gewächshaus aus Glas und der Infokiosk, dahinter der einzige Farbfleck der Stadt: Rosies Food-Truck mit Verkaufsklappe nach Süden und davor die einzige Holzbank, auf der Dash sitzt; dahinter der Baumplatz mit eigenem Steinboden, in seiner Mitte der Brunnen mit zwei Bänken, die zu ihm schauen; rechts der Kaffeekiosk in Bechergestalt, kleiner als die Läden, und ein Fahrradschuppen. An der Südkante die Terrasse mit Hecke und gläserner Brüstung über dem Hafen; nur in der Mitte führt ein gepflasterter Durchgang zur Treppe hinunter, die auf der Hafenkarte beginnt. Erster Eindruck (27.11.2026): Auf den Flachdächern von Akademie, Gästehaus, Fitness, Coolies, Bim Bum, Music Store und dem kleinen Laden stehen Solarmodule, Lüftungsanlagen, Klimageräte, Dachluken und auf dem Music Store Pflanzkästen. Die Bäume im Park stehen bis auf zwei frei im Rasen, die Platzbäume haben eine Einfassung. Statt des Bretterschuppens steht im Südosten ein Fahrradständer mit Glasdach; die Osthälfte des Platzes gliedern zwei runde Sitzinseln, zwei Infostelen und Kübelpflanzen. Am Westrand läuft die Straßenbahn auf der Straße aus der Karte (vorher ein Tunnelportal mitten auf der Straße, Befund tunnelportal 12.12.2026); dafür ein kleiner Laden zwischen Hotel und Werbetafel.",
   "boden": "platten",
   "wandart": "stein",
   "boeden": {
@@ -863,11 +863,6 @@
       "versatz": [-8, 0]
     },
     {
-      "moebel": "sb9TunnelportalFlach",
-      "feld": [0, 33],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "ntKahlCity14",
       "feld": [16, 56]
     },
@@ -1168,6 +1163,10 @@
     {
       "moebel": "sb18Glasgelaender",
       "feld": [69, 33]
+    },
+    {
+      "moebel": "sb8Markt1",
+      "feld": [60, 23]
     }
   ],
   "ausloeser": [

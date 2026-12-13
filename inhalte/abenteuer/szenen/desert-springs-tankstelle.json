@@ -117,6 +117,26 @@
     {
       "name": "lagertuer",
       "feld": [8, 3]
+    },
+    {
+      "name": "dingAutomat1",
+      "feld": [2, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingAutomat2",
+      "feld": [4, 3],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingKasse2",
+      "feld": [10, 6],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingAutomat3",
+      "feld": [1, 8],
+      "auf_moebel": true
     }
   ],
   "figuren": [

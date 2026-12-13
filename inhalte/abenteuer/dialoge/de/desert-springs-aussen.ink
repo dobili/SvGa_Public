@@ -243,7 +243,6 @@ Am zweiten Morgen stehst du wieder am Bahnhof. Bald kommt der Morgenzug. #sprech
 
 === bahnhof_ende ===
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
-~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
 Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
@@ -258,6 +257,8 @@ Sie spielt Endspiele, als hätte sie alle Zeit der Welt. Kalt wie ein Berg. #spr
 Aber erst geht es nach Hause. Der Fernbus fährt am Ende der Hauptstraße, wo der Highway beginnt. Ich hab vom Zug aus im Motel angerufen, wegen eines Zimmers. Dot hat gesagt, im Sommer leiht sie uns ihr Auto, dann fahren wir den Highway hinauf nach Summit City. Auf halber Strecke sollen wir am Diner an der Wüstenstraße halten, wegen des Kirschkuchens. #sprecher:mutter #stimmung:laechelt
 Ein Endspiel. Auf Junos Reisebrett steht eine Stellung, die seit Generationen auf einen einzigen Zug wartet. #sprecher:erzaehler #musik:endspiel
 Schwarz am Zug. #sprecher:erzaehler #pause:3
+// Erst am Ende (fruehabgang.py, 12.12.2026): Die Variable beendet das wenn einer wartenden Figur, die vorher hereinkommt.
+~ endeAkt3Gesehen = true
 -> END
 
 === bahnhof_fahrten ===

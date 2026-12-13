@@ -440,7 +440,6 @@ Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie
 
 === victor_krise ===
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
-~ victorKriseGesehen = true
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
 Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
@@ -448,9 +447,9 @@ In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
 {rivalin:
-    {rivale} stellt sich Ward gegenüber an den Sessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler
+    {rivale} stellt sich Ward gegenüber an den Sessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler #gehe:held>8,7
 - else:
-    {rivale} setzt sich Ward gegenüber in den Ohrensessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts
+    {rivale} setzt sich Ward gegenüber in den Ohrensessel und legt nichts auf den Tisch. Du stehst daneben am Brett. #sprecher:erzaehler #stelle:victorHuette>6,6>sitzt:rechts #gehe:held>8,7
 }
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
@@ -478,6 +477,8 @@ Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #
 // Hauptweg (11.12.2026): Ward kennt den Berg seit dreißig Jahren; der Pfad aufwärts endet an der Bergstation.
 Der Pfad aufwärts führt nur zur Bergstation der Seilbahn. Worauf wartest du? Ich bin vierundsechzig. #sprecher:ward #stimmung:nachdenklich
 Ich renne keinem mehr nach. #sprecher:ward #stimmung:nachdenklich
+// Erst am Ende (fruehabgang.py, 12.12.2026): Die Variable beendet das wenn einer wartenden Figur, die vorher hereinkommt.
+~ victorKriseGesehen = true
 -> END
 
 // ---------------------------------------------------------------- Kit

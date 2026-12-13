@@ -1476,7 +1476,8 @@
     },
     {
       "moebel": "kh12Windrad",
-      "feld": [24, 0]
+      "feld": [24, 0],
+      "versatz": [-8, -48]
     },
     {
       "moebel": "n1Mais",

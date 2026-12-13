@@ -5425,7 +5425,8 @@
     },
     {
       "moebel": "sx7Windrad",
-      "feld": [25, 74]
+      "feld": [25, 74],
+      "versatz": [-8, -48]
     },
     {
       "moebel": "wr5Ziegelturm2",

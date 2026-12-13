@@ -39,4 +39,9 @@ GEPRUEFT: dict[str, str] = {
     "schwenk:hector:maple-falls-diner.pacht_sets_geloest": (
         "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ein Block Dienst."
     ),
+    # Ortstreue der Tätigkeit (13.12.2026): Akt 1 gehört S1; gemeldet an S1 und den Hauptchat. Carla
+    # „schraubt an einem Fahrrad vor dem gelben Haus“, aber kein Fahrrad steht neben ihrem Platz, und
+    # carlaClub im Clubraum nimmt denselben Einstieg. Eintrag streichen, sobald S1 es behebt.
+    "taetigkeit:carlaSchule:maple-falls-aussen.carla_a": "GEMELDET an S1 (13.12.2026): kein Fahrrad da.",
+    "taetigkeit:carlaClub:maple-falls-aussen.carla_a": "GEMELDET an S1 (13.12.2026): spielt draußen.",
 }

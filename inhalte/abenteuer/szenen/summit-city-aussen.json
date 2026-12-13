@@ -1221,6 +1221,19 @@
     {
       "moebel": "sc16Schneekuppe",
       "feld": [0, 0]
+    },
+    {
+      "moebel": "ri8Klapphocker",
+      "feld": [30, 32]
+    },
+    {
+      "moebel": "ri8Klapphocker",
+      "feld": [27, 32]
+    },
+    {
+      "moebel": "ri8Klapphocker",
+      "feld": [28, 30],
+      "versatz": [0, 3]
     }
   ],
   "ausloeser": [
@@ -1351,6 +1364,24 @@
       "name": "victorAnkunft",
       "feld": [52, 23],
       "blick": "oben"
+    },
+    {
+      "name": "tilly",
+      "feld": [30, 32],
+      "sitzt": "links",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "emmettBramwell",
+      "feld": [27, 32],
+      "sitzt": "rechts",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "inesHarrow",
+      "feld": [28, 30],
+      "sitzt": "unten",
+      "zustand": "sitzstuhl"
     }
   ],
   "belebung": [

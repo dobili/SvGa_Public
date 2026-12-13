@@ -8,6 +8,10 @@ _FEST = (
     "Drachentisch (Figur solFest), die übrigen Bretter sind Kulisse des Fests"
 )
 GEPRUEFT: dict[str, str] = {
+    "riverton.bahnhofshalle rv14Fahrkartenschalter 2,1": (
+        "Der Schalter ist fünf Reihen tief; sein Ansehen-Auslöser dingSchalter1 liegt an der Vorderkante "
+        "(4, 5), außerhalb des Suchfensters (Kollisionsprüfung 13.12.2026: Schließfächer eine Reihe tiefer)."
+    ),
     "summitCity.aussen ccSchachbrettKlein 30,26": _FEST,
     "summitCity.aussen ccSchachbrettKlein 42,26": _FEST,
     "summitCity.aussen ccSchachbrettKlein 23,31": _FEST,

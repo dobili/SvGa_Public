@@ -180,7 +180,7 @@
     },
     {
       "moebel": "rv27Schliessfaecher",
-      "feld": [1, 5]
+      "feld": [1, 6]
     },
     {
       "moebel": "mf4Fussmatte",
@@ -233,7 +233,7 @@
     },
     {
       "name": "dingSchalter1",
-      "feld": [2, 3],
+      "feld": [4, 5],
       "auf_moebel": true
     }
   ],

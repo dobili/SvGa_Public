@@ -99,6 +99,9 @@ describe("Pfeilziele aller Quests", () => {
   it("Erinnerung London: Schrittziel unerreichbar, der Pfeil zeigt auf die große Uhr", () => {
     const q = daten.quests.find((x) => x.kennung === "riverton.flashbackLondon");
     const ziele = q ? (varianten(q, 0)[0]?.ziele ?? []) : [];
-    expect(ziele.find(trifft)).toEqual({ karte: "riverton.bahnhofshalle", objekt: "grosseUhr" });
+    // Einstieg seit 13.12.2026 der Glockenschlag (uhr_schlag), sein Auslöser ist die große Uhr.
+    expect(ziele).toContainEqual(
+      expect.objectContaining({ karte: "riverton.bahnhofshalle", objekt: "grosseUhr" }),
+    );
   });
 });

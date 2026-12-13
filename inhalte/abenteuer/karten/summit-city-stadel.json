@@ -839,7 +839,7 @@
      "name": "rv8Truhe",
      "type": "moebel",
      "x": 16,
-     "y": 96,
+     "y": 112,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -848,7 +848,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 136
       },
       {
        "name": "kollision",

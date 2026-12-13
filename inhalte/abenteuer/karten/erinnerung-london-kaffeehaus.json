@@ -285,7 +285,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     2,
@@ -605,6 +605,24 @@
     },
     {
      "id": 7,
+     "name": "kieseritzky",
+     "type": "figur",
+     "x": 112,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "links"
+      }
+     ]
+    },
+    {
+     "id": 8,
      "name": "anderssen",
      "type": "statist",
      "x": 64,
@@ -648,59 +666,6 @@
        "name": "sitzt",
        "type": "string",
        "value": "rechts"
-      }
-     ]
-    },
-    {
-     "id": 8,
-     "name": "kieseritzky",
-     "type": "statist",
-     "x": 112,
-     "y": 128,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "von",
-       "type": "string",
-       "value": "7,8"
-      },
-      {
-       "name": "bis",
-       "type": "string",
-       "value": "7,8"
-      },
-      {
-       "name": "rolle",
-       "type": "string",
-       "value": "london"
-      },
-      {
-       "name": "bild",
-       "type": "string",
-       "value": "statist.london-herr"
-      },
-      {
-       "name": "tun",
-       "type": "string",
-       "value": "sitzt am mittleren Tisch und spielt Schach"
-      },
-      {
-       "name": "wann",
-       "type": "string",
-       "value": "tag"
-      },
-      {
-       "name": "blick",
-       "type": "string",
-       "value": "links"
-      },
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "links"
       }
      ]
     },
@@ -751,7 +716,7 @@
      "id": 10,
      "name": "zuschauer",
      "type": "statist",
-     "x": 96,
+     "x": 64,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -761,12 +726,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "6,7"
+       "value": "4,7"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "6,7"
+       "value": "4,7"
       },
       {
        "name": "rolle",
@@ -1478,7 +1443,7 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "1,7;2,7;1,8;2,8"
+   "value": "1,7;2,7;8,7;1,8;2,8"
   }
  ]
 }

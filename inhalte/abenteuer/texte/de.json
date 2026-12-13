@@ -4448,5 +4448,12 @@
   "faecher.rest.zug": "1 Zug",
   "faecher.rest.partie": "aktiv",
   "faecher.rest.aus": "aus",
-  "ort.wegDesertSummit.gastraum": "King's Diner"
+  "ort.wegDesertSummit.gastraum": "King's Diner",
+  "figur.tilly.name": "Tilly",
+  "figur.rafeVell.name": "Rafe Vell",
+  "figur.nitaVell.name": "Nita Vell",
+  "figur.emmettBramwell.name": "Emmett Bramwell",
+  "figur.inesHarrow.name": "Ines Harrow",
+  "figur.kieseritzky.name": "Kieseritzky",
+  "quest.flashbackLondon.schritt2": "Zur großen Uhr an der Wand des Kaffeehauses und zurück in die Gegenwart."
 }

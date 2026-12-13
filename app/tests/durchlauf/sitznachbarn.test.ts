@@ -36,12 +36,15 @@ describe("sitznachbarn", () => {
     expect(sitznachbarn(k, KACHEL).size).toBe(0);
   });
 
-  it("Kit am Brett in der Hütte (4,8): Kachel davor bleibt Ziel, nur die strenge Stufe meidet sie", () => {
+  it("Kit und Haraldsen in der Hütte: die Kachel neben ihnen bleibt Ziel, nur die strenge Stufe meidet sie", () => {
     // Ganz gesperrt fand der Durchlauf keinen Aktionsknopf an Kit und keinen Weg zu Haraldsen
-    // (Kontrolllauf Akt 4, 11.12.2026).
+    // (Kontrolllauf Akt 4, 11.12.2026). Seit dem Befund des Autors 13.12.2026 (Fotos 2 und 5) sperrt
+    // die Tischplatte zwischen den Spielern (3, 8); man tritt von der freien Seite heran.
     const stand = leererAbenteuerstand(new Date(0), "Kim", null, false);
     const wissen = kartenwissen(ladeSpieldaten(), "summitCity.huette", stand);
-    expect(wissen.frei(3, 8)).toBe(true);
-    expect(wissen.freiStreng(3, 8)).toBe(false);
+    expect(wissen.frei(3, 8)).toBe(false);
+    expect(wissen.frei(5, 8)).toBe(true);
+    expect(wissen.freiStreng(5, 8)).toBe(false);
+    expect(wissen.frei(12, 8)).toBe(true);
   });
 });

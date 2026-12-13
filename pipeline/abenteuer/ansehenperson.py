@@ -33,6 +33,10 @@ OHNE_FIGUR_ERLAUBT = {"erzaehler", "held", "ambrose", "juno", "mutter", "victor"
 
 # Auslöser, die bleiben dürfen, mit Grund: (Karte, Auslöser, Figur) → Grund.
 GEPRUEFT: dict[tuple[str, str, str], str] = {
+    ("erinnerungLondon.kaffeehaus", "schachtisch", "kieseritzky"): (
+        "Der Schachtisch ist die Partie selbst (Mitraten mit Ambrose); Kieseritzky sitzt daran und "
+        "steht seit 13.12.2026 als Figur dort, damit er sichtbar zur Tür hinauslaufen kann."
+    ),
     ("capitalArena.halle", "pressetisch", "lin"): (
         "Der Pressetisch ist ein Ding; der Text nennt nur, dass Dr. Lin dort wartet. Ihr "
         "eigener Dialog führt durch ihre Szene."

@@ -1409,8 +1409,8 @@
      "id": 9,
      "name": "dingSchalter1",
      "type": "ausloeser",
-     "x": 32,
-     "y": 48,
+     "x": 64,
+     "y": 80,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2365,7 +2365,7 @@
      "name": "rv27Schliessfaecher",
      "type": "moebel",
      "x": 16,
-     "y": 80,
+     "y": 96,
      "width": 48,
      "height": 48,
      "rotation": 0,
@@ -2374,7 +2374,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 136
       },
       {
        "name": "kollision",

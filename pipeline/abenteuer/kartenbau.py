@@ -47,7 +47,7 @@ from pipeline.abenteuer.kartentiled import (  # noqa: F401
 from pipeline.abenteuer.kehren import kehrenbefunde
 from pipeline.abenteuer.kollisionfein import feinlisten, gib_frei_fein
 from pipeline.abenteuer.kollisionspinsel import gib_frei, pinselbefunde, pinselfelder, pinselhinweise
-from pipeline.abenteuer.maske import maskenfelder
+from pipeline.abenteuer.maske import maskenfelder, standfelder
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.objektform import deckkraftangabe, formangaben, geformt, hat_form
 from pipeline.abenteuer.objektkollision import kollision_an, kollisionsbefunde
@@ -318,7 +318,7 @@ def baue(pfad: Path) -> list[str]:
         ort = ortseintrag(szene["karte"]) or {}
         stadt = zaehlt_als_stadtkarte(szene) and "groesse" in ort
         befunde += pruefe_belebung(szene, ort.get("art", "stadt"), stadt, lade_texte())
-        belegt = {f: s["name"] for s in gesetzt for f in sperrfelder(s) if f not in betretbar}  # Steg
+        belegt = {f: s["name"] for s in gesetzt for f in standfelder(s) if f not in betretbar}  # Steg
         belegt |= {feld: "gemalter Sperre" for feld in pinselfelder(szene)[0] | set(feinlisten(szene)[0])}
         befunde += pruefe_standorte(szene, zeilen, GESPERRT, belegt)
     if pfad.parent.name != "varianten":

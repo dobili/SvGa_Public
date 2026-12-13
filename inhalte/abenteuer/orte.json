@@ -3484,6 +3484,13 @@
           "name": "figur.zeitungsleser.name",
           "sprite": "figuren/zeitungsleser.png",
           "dialog": "erinnerung-london.zeitungsleser"
+        },
+        {
+          "kennung": "erinnerungLondon.kieseritzky",
+          "name": "figur.kieseritzky.name",
+          "sprite": "figuren/statist.london-herr.png",
+          "dialog": "erinnerung-london.kieseritzky",
+          "wenn": "nicht londonTelegrafGesehen"
         }
       ],
       "ausloeser": [
@@ -5960,6 +5967,18 @@
           "name": "figur.botTrainerMaier.name",
           "sprite": "figuren/bot-trainer-maier.png",
           "dialog": "herausforderer-8.bot_trainer_maier"
+        },
+        {
+          "kennung": "hochebene.rafeVell",
+          "name": "figur.rafeVell.name",
+          "sprite": "figuren/rafe-vell.png",
+          "dialog": "hochebene-steintisch.rafe"
+        },
+        {
+          "kennung": "hochebene.nitaVell",
+          "name": "figur.nitaVell.name",
+          "sprite": "figuren/nita-vell.png",
+          "dialog": "hochebene-steintisch.nita"
         }
       ],
       "ausloeser": [
@@ -6203,7 +6222,8 @@
           "sprite": "figuren/sol.png",
           "dialog": "summit-city-aussen.sol",
           "gegner": "summitCity.sol",
-          "wenn": "(nicht wardBleibGesehen oder drachenfestVorbei) und nicht (saison == \"winter\" und abschiedGesehen und solKarteGegeben)"
+          "wenn": "(nicht wardBleibGesehen oder drachenfestVorbei) und nicht (saison == \"winter\" und abschiedGesehen und solKarteGegeben)",
+          "uhr": true
         },
         {
           "kennung": "summitCity.solFest",
@@ -6313,6 +6333,24 @@
           "name": "figur.botOpaWalter.name",
           "sprite": "figuren/bot-opa-walter.png",
           "dialog": "herausforderer-10.bot_opa_walter"
+        },
+        {
+          "kennung": "summitCity.tilly",
+          "name": "figur.tilly.name",
+          "sprite": "figuren/tilly.png",
+          "dialog": "summit-city-drachentisch.tilly"
+        },
+        {
+          "kennung": "summitCity.emmettBramwell",
+          "name": "figur.emmettBramwell.name",
+          "sprite": "figuren/emmett-bramwell.png",
+          "dialog": "summit-city-drachentisch.emmett"
+        },
+        {
+          "kennung": "summitCity.inesHarrow",
+          "name": "figur.inesHarrow.name",
+          "sprite": "figuren/ines-harrow.png",
+          "dialog": "summit-city-drachentisch.ines"
         }
       ],
       "ausloeser": [

@@ -12,7 +12,7 @@
 // der Werkstatt, hochebene.joss). Kira nennt den Abend nach ihrer ersten Partie (kira_danach).
 // Begegnungen: hochebene.falkeRafe, hochebene.falkeJoss, hochebene.falkeNita (Variante
 // falkeUndBison); die Hülle setzt ausgang…, siege… und partien… (regeln/dialogvariablen.ts).
-// Einstiege wie in orte.json: rafe, nita; Joss über hochebene.joss ({not amplatz: -> joss_unterwegs}). Belohnung: keine Münzen (Wirtschaft),
+// Einstiege wie in orte.json: rafe, nita; Joss als Figur hochebene.jossAbend mit hochebene.joss_abend. Belohnung: keine Münzen (Wirtschaft),
 // nur beim ersten Sieg eine eigene Zeile.
 
 EXTERNAL beginnePartie(begegnung)
@@ -69,7 +69,7 @@ Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #s
 
 // ---------------------------------------------------------------- Joss am Abend
 
-// Einstieg am Tisch: hochebene.joss_unterwegs (die Uhr stellt Joss hin, sein Dialog bleibt hochebene.joss).
+// Einstieg am Tisch: hochebene.joss_abend (Figur hochebene.jossAbend).
 === joss_danach ===
 {ausgangHochebeneFalkeJoss:
 - "sieg":

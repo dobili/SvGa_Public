@@ -1,3 +1,12 @@
+Stand: 13.12.2026 abends (Haupt-Chat): **0.3.212** auf beta, alle Prüfungen lokal grün.
+Jahrmarkt in unserer Perspektive neu gezeichnet, Windrad, Rays Übungsbrett (S3); Masken Teil 3 bis 6
+(Silo, Riesenrad, Torbogen, Glücksradbude, 12 zurückgestellte Masken, Türunterkanten, Stellwerk;
+Prüfer und Verifizierer) mit Szenen von S1 (Türen Turnhalle/Stadel, Zeitungsregal, Museum, Nischen,
+Holzstapel, Bühnenkante, Diner-Jukebox, Blockhütte Summit City); Felskanten bis aufs Plateau (S1);
+Vorführungsknöpfe (S4); Werkstatt Hochebene, Bergstation, Annek, Prüfung „taetigkeit“ (S2); Türen,
+die sich öffnen (App, S4). Offen für 0.3.213: Bisons, Geysirdampf, Fahrkartenschalter und Türbilder
+(S3, Teil 7 vom Verifizierer bestätigt).
+
 Stand: 13.12.2026 nachmittags (Haupt-Chat): **0.3.211** auf beta, alle Prüfungen lokal grün.
 Varianten-Gegner mit Porträts (S1/S2/S3), Stärke der Märchenvarianten (App-Chat), Annek-Szene nach
 Seirawan-Regeln (S2), Uhr Riverton und Rückweg aus der Erinnerung London mit Kieseritzky (S1),

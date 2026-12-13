@@ -449,11 +449,7 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   clip-path: inset(calc(var(--spiel-pixel) * -1) -100vw calc(var(--raster) * -2) -100vw);
 }
 
-/* Vorführung: ◀ ▶ und „Weiter“ in einer Reihe, die zusammen unten klebt (Befund des Autors,
-   10.12.2026: der klebende „Weiter“ allein deckte ◀ ▶ halb zu); „Weiter“ steht rechts. */
-.abenteuer-vorfuehrung-steuer > .knopf-zweit {
-  margin-left: auto;
-}
+/* Vorführung: Lage in oberwelt/vorfuehrung.css (Befund des Autors 13.12.2026). */
 
 /* Die Kartenleiste in der Partie (Erweiterungspunkt, Entscheidung A4). */
 .abenteuer-kartenleiste {

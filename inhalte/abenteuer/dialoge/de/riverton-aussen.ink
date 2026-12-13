@@ -385,3 +385,8 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
 {ablauf == "nacht": In der Bahnhofshalle sitzt Mrs. Albescu auf einer Bank und liest den Fahrplan, als wäre er ein Roman. An ihren Fingern klebt noch Kettenfett.|Mrs. Albescu sitzt auf einer Bank an der Kaimauer und sieht den Booten zu. An ihren Fingern klebt noch Kettenfett.} #sprecher:erzaehler
 Die Werkstatt ist zu. Ein Rad, das heute nicht fertig wird, wird morgen fertig. #sprecher:albescu #stimmung:nachdenklich
 -> END
+
+// Kartenwechsel erzählt (gegenstandswechsel X3, 12.12.2026): In Akt 4 liegt Slicks Liste auf dem Picknicktisch.
+=== unterschriftenliste ===
+Auf dem Picknicktisch liegen zwei alte Programmhefte vom Parkturnier. Auf ihre Rückseiten hat Slick eine Liste gegen die Übernahme geschrieben. Viele Namen, manche in Kinderschrift. #sprecher:erzaehler
+-> END

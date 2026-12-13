@@ -46,7 +46,12 @@ VAR testteamStand = 0
 
 === mo_tags ===
 The Night of the Chalk Knights only starts in the evening. Come back when it's dark. #sprecher:mo #stimmung:laechelt
--> END
++ [“I'll wait here until it's dark.”]
+    You sit down on the bench by the platform. Trains come and go, upstairs it grows quiet. Then someone sets up folding tables. #sprecher:erzaehler #uhr:abend #licht:abend
+    ~ tageszeit = "abend"
+    -> mo
++ [“See you tonight, then.”]
+    -> END
 
 === mo_erstes ===
 ~ moGetroffen = true

@@ -1581,6 +1581,10 @@
     {
       "name": "anlegerSchild",
       "feld": [59, 46]
+    },
+    {
+      "name": "unterschriftenliste",
+      "feld": [53, 48]
     }
   ],
   "figuren": [

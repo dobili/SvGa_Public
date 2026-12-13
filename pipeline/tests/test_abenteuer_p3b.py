@@ -13,7 +13,7 @@ from pipeline.abenteuer.spieltest_daten import Fund, lade_ink, lade_welt
 # Stand 7.12.2026. Nur senken.
 OBERGRENZE_TUEREN = 0
 OBERGRENZE_ANFASSBARES = 94
-OBERGRENZE_WECHSEL = 12
+OBERGRENZE_WECHSEL = 10
 OBERGRENZE_TIERE = 0
 OBERGRENZE_ANREDE = 0
 

@@ -1,3 +1,12 @@
+Stand: 13.12.2026 mittags (Haupt-Chat): **0.3.210** auf beta, alle Prüfungen lokal grün.
+Kopfneubau: 48 Figuren nach Wahl des Autors neu (PixelLab, großer Kopf), 19 bleiben alt; Delphine
+und Frau Schulz gehen ohne Korb bzw. Tasche (S3). Nebel, Ente und Tandem zeigten nach dem Ende die
+Startstellung, jetzt die Endstellung (S4, Variantenprobe tests/durchlauf/variantenprobe.spec.ts).
+Texte Räuberschach und Siegsatz (S2), Dunmore und Ivy (S1). Offen für 0.3.211: Varianten-Gegner
+(S1/S2/S3), Stärke der Märchenvarianten (Zweig varianten-staerke, App-Chat), Annek-Szene nach
+Seirawan-Regeln (S2), Uhr Riverton und Rückweg aus der Erinnerung London (S1), Kollisionsprüfung
+des Katalogs (Prüfer und Verifizierer, Zweig kollision-katalog-1312).
+
 Stand: 13.12.2026 vormittags (Haupt-Chat): **0.3.209** auf beta. Märchenfiguren (Falke, Bison,
 Drache) standen nach dem Einsetzen unsichtbar auf dem Brett, weil Figur.tsx den Pfad im Buchsatz
 vor dem Brettstil prüfte (Befund des Autors, Drachenfest); jetzt zeichnet der Stil zuerst, Test

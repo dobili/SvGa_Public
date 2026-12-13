@@ -7,6 +7,7 @@
 import type { Color } from "chessops/types";
 import type { Variantenpartiewerte } from "../anbindung/variantenpartien";
 import { gegnerName } from "../anbindung/huellentexte";
+import { merkeSchluss } from "../anbindung/eigenepartie";
 import { botstilFuer, type Zugbewerter } from "./botwahl";
 import type { Variantenumgebung } from "./useBotzug";
 
@@ -19,6 +20,8 @@ export function umgebungAus(w: Variantenpartiewerte, bewerter: Zugbewerter): Var
     heldFarbe,
     startFen: w.partie.einstellung.startFen,
     gegner: gegnerName(w.partie),
-    beiEnde: (ausgang, zuege) => w.beiEnde({ ausgang, halbzuege: zuege.length, zuege }),
+    beiEnde: (ausgang, zuege, schluss) =>
+      w.beiEnde({ ausgang, halbzuege: zuege.length, zuege, schluss }),
+    beiStellung: (fen) => merkeSchluss(w.partie.id, fen),
   };
 }

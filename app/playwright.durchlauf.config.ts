@@ -53,6 +53,7 @@ export default defineConfig({
     "randprobe.spec.ts",
     "hardware.spec.ts",
     "verkehrsfoto.spec.ts",
+    "variantenprobe.spec.ts",
   ],
   timeout: (minuten + ZUSCHLAG_MINUTEN) * MS_JE_MINUTE,
   workers: 1,

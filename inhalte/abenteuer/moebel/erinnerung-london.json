@@ -331,19 +331,20 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": [
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
         "####",
         "####",
         "####",
         "####",
         "####"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "el7FassadeD": {
       "quelle": "spiel/eigene/fassade_london_d_tief.png",

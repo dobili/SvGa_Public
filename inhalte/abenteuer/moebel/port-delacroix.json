@@ -538,9 +538,9 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "........",
+        "..####..",
+        "..####..",
+        "..####..",
         "########",
         "########",
         "########",
@@ -548,7 +548,8 @@
         "........",
         "........",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6SpielfeldQuer": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_Basketball_Court_3.png",
@@ -614,15 +615,16 @@
       "stil": "rustikal",
       "blick": "unten",
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
+        "########",
+        "########",
+        "########",
+        "########",
         "########",
         "##....##",
         "........",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6Rundtisch": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_3.png",
@@ -695,16 +697,17 @@
         "........",
         "........",
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         ".#######",
         ".#######",
         ".#######",
         ".#######"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6Bretterstapel": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Stacked_Material_1.png",
@@ -718,17 +721,18 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        "#######.",
+        "#######.",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
         "########",
         ".#######"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6Holzscheite": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_3.png",
@@ -758,7 +762,8 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", ".##."]
+      "maske_fein": ["....", "....", "####", "####", "####", "####", "####", ".##."],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6Hobelbank": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Woodwork_Crafting_Table_16x16.png",
@@ -802,9 +807,9 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "........",
+        "#######.",
+        "#######.",
+        "#######.",
         "########",
         "########",
         "########",
@@ -812,7 +817,8 @@
         "#######.",
         "........",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6KlavierRot": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/6_Music_and_Sport_Black_Shadow_Singles_16x16/Music_and_Sport_Black_Shadow_Singles_10.png",
@@ -826,9 +832,9 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "........",
+        "#######.",
+        "#######.",
+        "#######.",
         "########",
         "########",
         "########",
@@ -836,7 +842,8 @@
         "#######.",
         "........",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6KlavierNatur": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/6_Music_and_Sport_Black_Shadow_Singles_16x16/Music_and_Sport_Black_Shadow_Singles_17.png",
@@ -1891,11 +1898,11 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein": [
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "..##........",
+        ".######.....",
+        ".######.....",
+        ".#####.#....",
+        ".########...",
         ".#########..",
         ".##########.",
         ".##########.",
@@ -1903,7 +1910,8 @@
         ".#######.#..",
         ".#.#######..",
         "...#####...."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6KlavierPlane": {
       "quelle": "spiel/eigene/klavier_plane.png",
@@ -1916,18 +1924,19 @@
       "blick": "unten",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        "########",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
         "########",
         "########",
         "##....##"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd6Sandsaecke": {
       "quelle": "spiel/eigene/sandsaecke.png",
@@ -4244,17 +4253,18 @@
       "zustand": "gebraucht",
       "stil": "rustikal",
       "hinweis": "Holzscheite auf einer Bohle, ohne Grasrand für Innenräume (Kartenblick H2, W2) (Gemini E3, 27.11.2026, werkzeuge/gemini_akt3_2711.py)",
+      "sortierlinie": 24,
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
+        "....#...",
+        "...###..",
+        "..####..",
         "########",
         "########",
         "########",
         "########"
       ],
-      "sortierlinie": 24
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd27Instrumentenwand": {
       "quelle": "spiel/eigene/instrumentenwand.png",
@@ -4282,21 +4292,22 @@
       "stil": "klassisch",
       "blick": "unten",
       "hinweis": "Holzregal mit Schachbrettern, Figurenkästen und zwei Schachuhren statt Büchern (Kartenblick H9, T7) (Gemini E6, 27.11.2026, werkzeuge/gemini_akt3_2711.py)",
+      "sortierlinie": 40,
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
         "########"
       ],
-      "sortierlinie": 40
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "pd27Feldlinien": {
       "quelle": "spiel/eigene/turnhalle_feldlinien.png",

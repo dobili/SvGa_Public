@@ -113,7 +113,7 @@
       "stil": "klassisch",
       "sortierlinie": 16,
       "maske_fein": [
-        "........",
+        ".#......",
         "#######.",
         "########",
         "########",
@@ -122,7 +122,7 @@
         "########",
         "#......#"
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "n5Sternwarte": {
       "quelle": "spiel/eigene/sternwarte_aussen.png",

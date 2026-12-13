@@ -650,17 +650,18 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
         "########",
         "........",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4Pflanze": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_16.png",
@@ -991,14 +992,15 @@
       "stil": "rustikal",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
+        "...##...",
+        "..####..",
+        ".######.",
         ".######.",
         ".######.",
         ".######.",
         ".######."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4RundholzKlein": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Trunk_Load_Vertical_16x16.png",
@@ -1008,7 +1010,8 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", "###."]
+      "maske_fein": ["....", ".#..", "###.", "###.", "####", "####", "####", "###."],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4Holzregal": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_71.png",
@@ -1121,16 +1124,17 @@
         "........",
         "........",
         "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
         "#######.",
         "#######.",
         "#######.",
         "#######.",
         "........",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4RegalD": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_72.png",
@@ -1188,7 +1192,8 @@
       "art": "globus",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".#..", "....", "...."]
+      "maske_fein": [".##.", "####", "####", ".##.", ".##.", ".#..", "....", "...."],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc4StuhlVorn": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
@@ -2296,14 +2301,14 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
+        "..####..",
         ".######.",
         ".######.",
         ".######.",
         ".######.",
         ".##..##."
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc6TischDunkel": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_3.png",
@@ -2470,19 +2475,20 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        "#######.",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
         "########",
         ".######.",
         "........"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc7Werkbank": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Wooden_Table_16x16.png",
@@ -2586,18 +2592,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "....",
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
         "####",
         "####",
         "####",
         "####",
         "....",
         "...."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc6RegalSeiteDunkel": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_73.png",
@@ -2610,18 +2617,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "....",
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
         "####",
         "####",
         "####",
         "####",
         "....",
         "...."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc6RegalSeiteGrau": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_66.png",
@@ -3565,13 +3573,14 @@
       "zustand": "alt",
       "stil": "rustikal",
       "hinweis": "alte Drechselbank auf schwerer Werkbank, Spindelstock links, Reitstock rechts, halb gedrechselte Figur (Gemini 15.11.2026); Arbeitsplatz davor (Süden)",
+      "sortierlinie": 40,
       "maske_fein": [
         "................",
-        "................",
-        "................",
-        "................",
-        "................",
-        "................",
+        ".####.#.........",
+        "###############.",
+        "################",
+        "################",
+        "################",
         "################",
         "################",
         ".##############.",
@@ -3579,7 +3588,7 @@
         ".##############.",
         ".##..........##."
       ],
-      "sortierlinie": 40
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "cc15GelaenderPfostenLinks": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Top_Left_16x16.png",

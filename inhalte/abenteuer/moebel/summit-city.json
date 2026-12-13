@@ -308,6 +308,8 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
+      "maske": ["....", "....", "####", "####", ".##."],
+      "sortierlinie": 72,
       "maske_fein": [
         "................",
         "................",
@@ -318,21 +320,19 @@
         "................",
         "................",
         "................",
-        "......####.#....",
-        "..############..",
+        ".#....####.##...",
+        ".#############..",
         ".##############.",
         "################",
         "################",
         "################",
+        "################",
         ".##############.",
         "..############..",
-        "....########....",
-        "................",
+        "......####......",
         "................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["....", "....", "####", "####", ".##."],
-      "sortierlinie": 72
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): unten: Füße im Körper, Bereich hinter dem Möbel bleibt frei"
     },
     "sc7Plakat": {
       "quelle": "spiel/eigene/plakat_meisterschaft.png",
@@ -568,28 +568,28 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",
+      "maske": ["...", "...", "###", "###"],
+      "sortierlinie": 64,
+      "teilbereiche": [{"rechteck": [0, 28, 48, 48], "sortierlinie": 40}],
       "maske_fein": [
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
         "############",
         "############",
-        "............",
-        "............",
+        ".##########.",
+        "############",
+        "############",
+        ".##########.",
+        ".##########.",
         "############",
         "############"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)",
-      "maske": ["...", "...", "###", "###"],
-      "sortierlinie": 64,
-      "teilbereiche": [{"rechteck": [0, 28, 48, 48], "sortierlinie": 40}]
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "sc7FensterWolken": {
       "quelle": "spiel/eigene/fenster_wolken.png",
@@ -1182,6 +1182,7 @@
       "stil": "klassisch",
       "blick": "unten",
       "hinweis": "großes Seilrad der Bergstation auf einem Stahlgestell; die Gondel hängt darunter (Bild des Autors, 15.11.2026)",
+      "sortierlinie": 88,
       "maske_fein": [
         "................",
         "................",
@@ -1208,7 +1209,7 @@
         "....###..###....",
         "....########...."
       ],
-      "sortierlinie": 88
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): unten: Füße im Gestell weg; das Rad steht hoch, dahinter bleibt frei"
     },
     "sc16Gelaender": {
       "quelle": "spiel/eigene/bergstation_gelaender.png",
@@ -1409,9 +1410,10 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", ".##."],
       "hinweis": "Drahtständer mit gefalteten Wanderkarten statt sechs Rechtecken (Kartenblick B1) (Gemini F11, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
-      "sortierlinie": 24
+      "sortierlinie": 24,
+      "maske_fein": ["####", "####", "####", "####", "####", "####", "####", ".##."],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "sc27BankHolz": {
       "quelle": "spiel/eigene/holzbank_hell.png",

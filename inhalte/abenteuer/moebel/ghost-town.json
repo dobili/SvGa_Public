@@ -387,7 +387,17 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "einfach",
-      "ohne_maske_fein": "Gegenprobe: feine Maske öffnet eine abgeschlossene Fläche in einer Variante (feinmasken_pruefung)"
+      "maske_fein": [
+        "..#.....",
+        ".######.",
+        ".######.",
+        ".######.",
+        "..####..",
+        "..###...",
+        "........",
+        "........"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "gt7Kiste": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Crates_1.png",
@@ -1794,14 +1804,15 @@
       "beschreibung": "Gestapelte Holzkisten mit Ware im Laden (Lager unter der Treppe).",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
+        "...####.",
+        "...####.",
+        "#######.",
         "########",
         "########",
         "########",
         "....####"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "gt14Spinnennetz": {
       "quelle": "spiel/eigene/spinnennetz_ecke.png",

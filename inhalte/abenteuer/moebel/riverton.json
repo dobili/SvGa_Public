@@ -660,7 +660,22 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "blick": "unten"
+      "blick": "unten",
+      "maske_fein": [
+        "........",
+        "........",
+        "#######.",
+        "#######.",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "....####"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv5Bett": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/4_Bedroom_Black_Shadow_SIngles_16x16/Bedroom_Black_Shadow_Singles_523.png",
@@ -1185,18 +1200,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "....",
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
         "####",
         "####",
         "####",
         "####",
         "....",
         "...."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv5Bahnsteigtuer": {
       "quelle": "spiel/generic/generic_073.png",
@@ -3217,15 +3233,16 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
+        "..####..",
+        "..#..#..",
+        "..####..",
+        "..####..",
         ".######.",
         ".######.",
         "..####..",
         "..####.."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv8Rollkoffer": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Blue_Trolley_1.png",
@@ -4186,7 +4203,18 @@
       "kollision": true,
       "art": "kiste",
       "zustand": "alt",
-      "stil": "rustikal"
+      "stil": "rustikal",
+      "maske_fein": [
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv14FigurentruheB": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Trunk_Closed_2_16x16.png",
@@ -4195,7 +4223,18 @@
       "kollision": true,
       "art": "kiste",
       "zustand": "alt",
-      "stil": "rustikal"
+      "stil": "rustikal",
+      "maske_fein": [
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv16Schachuhr": {
       "quelle": "spiel/eigene/schachuhr_klein.png",
@@ -4496,7 +4535,7 @@
       "hinweis": "Bildschirmtisch mit dunklem Metallgestell, Bänken mit Beinen und Schatten, Platte leuchtet bläulich (Kartenblick R2, R24, P11) (Gemini D1, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
       "sortierlinie": 16,
       "maske_fein": [
-        "............",
+        "...######...",
         "...######...",
         "##.######.##",
         "############",
@@ -4509,7 +4548,7 @@
         "..########..",
         "...######..."
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv14BildschirmtischAus": {
       "quelle": "spiel/eigene/bildschirmtisch_aus.png",
@@ -4730,18 +4769,18 @@
       "stil": "klassisch",
       "blick": "keine",
       "beschreibung": "Langer Steintisch aus hellem Granit auf zwei Steinblöcken, im Maß von rv8Holztisch; die Bretter liegen darauf wie eingelassen (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Pavillon Riverton, Szene 100)",
+      "sortierlinie": 16,
       "maske_fein": [
         "................",
-        "................",
-        "................",
-        "###############.",
-        "###############.",
-        "###############.",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
         "###############.",
         "###############."
       ],
-      "maske_fein_von_hand": "wie rv8Holztisch (Kontur, 28.11.2026)",
-      "sortierlinie": 16
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv12Lastkahn": {
       "quelle": "spiel/eigene/lastkahn.png",

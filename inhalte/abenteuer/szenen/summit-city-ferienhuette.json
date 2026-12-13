@@ -93,6 +93,13 @@
       "feld": [5, 9]
     }
   ],
-  "figuren": [{ "name": "botImLindgren", "feld": [4, 7], "blick": "oben" }],
-  "belebung": []
+  "figuren": [
+    {
+      "name": "botImLindgren",
+      "feld": [4, 7],
+      "blick": "oben"
+    }
+  ],
+  "belebung": [],
+  "sperren": [[4, 6]]
 }

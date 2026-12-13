@@ -208,10 +208,10 @@
     0,
     0,
     0,
+    2,
     0,
     0,
-    0,
-    0,
+    2,
     0,
     0,
     0,
@@ -1008,6 +1008,11 @@
    "name": "kennung",
    "type": "string",
    "value": "wegDesertSummit.hinterzimmer"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "3,5;6,5"
   }
  ]
 }

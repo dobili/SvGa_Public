@@ -392,3 +392,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
 {ablauf == "nacht": In the station hall Mrs. Albescu sits on a bench reading the timetable as if it were a novel. There's still chain grease on her fingers.|Mrs. Albescu sits on a bench by the quay wall, watching the boats. There's still chain grease on her fingers.} #sprecher:erzaehler
 The workshop is closed. A bike that doesn't get finished today gets finished tomorrow. #sprecher:albescu #stimmung:nachdenklich
 -> END
+
+=== unterschriftenliste ===
+Two old programs from the park tournament lie on the picnic table. On their backs Slick has written a list against the takeover. Lots of names, some in children's handwriting. #sprecher:erzaehler
+-> END

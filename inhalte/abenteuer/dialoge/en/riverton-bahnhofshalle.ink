@@ -381,3 +381,7 @@ On the bench next to {harlanGetroffen:Mr. Harlan|the man with the magnifying spe
 Mr. Harlan is sitting outside on the green bench under the station sign, winding his pocket watch. #sprecher:erzaehler
 {~The big clock runs without me. It has to learn that.|Out here it ticks louder. Or I hear better.} #sprecher:harlan #stimmung:laechelt
 -> END
+
+=== plakat_meisterschaft ===
+Next to the kiosk stands a sign with a poster: “State Championship. Capital Arena.” In one corner someone has stuck a small photo of the pavilion. #sprecher:erzaehler #schwenk:19,7
+-> END

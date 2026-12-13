@@ -275,7 +275,8 @@ Erst legen wir am Deich an. Wer an Bord bleibt, fährt mit mir zurück, sobald e
 - kuesteInSicht:
     Am Deich werden die Container entladen. Helfer in Gummistiefeln tragen Sandsäcke den Damm hinauf; du bleibst an Bord. #sprecher:erzaehler #uhr:abend
 }
-In der Nacht legt die Gulf Star wieder ab. Zwei Tage später tauchen die Glastürme von Silicon Bay aus dem Dunst auf. #sprecher:erzaehler #uhr:morgen+2
+In der Nacht legt die Gulf Star wieder ab. #sprecher:erzaehler #uhr:nacht
+Zwei Tage später tauchen die Glastürme von Silicon Bay aus dem Dunst auf. #sprecher:erzaehler #uhr:morgen+2
 ~ reise("siliconBay.hafen", "faehre")
 -> END
 

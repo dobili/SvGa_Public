@@ -1586,6 +1586,11 @@
       "name": "dingSchachuhr1",
       "feld": [50, 47],
       "auf_moebel": true
+    },
+    {
+      "name": "unterschriftenliste",
+      "feld": [53, 48],
+      "auf_moebel": true
     }
   ],
   "figuren": [
@@ -1631,7 +1636,6 @@
     {
       "name": "ruben",
       "feld": [57, 44],
-      "wenn": "lastkahnFrei",
       "sitzt": "unten",
       "zustand": "sitzboden"
     }

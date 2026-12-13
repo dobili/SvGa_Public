@@ -137,6 +137,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "edna": (1, 17, 30, "alt"),
     "ezra": (1, 16, 30, "erwachsen"),
     "fenwick": (1, 15, 30, "erwachsen"),
+    "ferris": (2, 11, 30, "erwachsen"),  # S3 12.12.2026, Mütze nicht mitgezählt
     "gideon": (1, 16, 30, "erwachsen"),
     "graham-hale": (0, 15, 30, "erwachsen"),
     "greta": (1, 14, 29, "erwachsen"),
@@ -149,6 +150,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "held-0": (2, 16, 30, "jugend"),
     "heldin-0": (1, 15, 30, "jugend"),
     "henri": (1, 15, 29, "erwachsen"),
+    "henrik": (1, 11, 30, "erwachsen"),  # S3 12.12.2026, Kinn unter dem Bart aus der Mundlinie
     "hollis": (5, 16, 29, "erwachsen"),
     "holloway": (2, 16, 29, "erwachsen"),
     "imani": (1, 16, 30, "jugend"),
@@ -260,6 +262,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "walt": (1, 13, 30, "erwachsen"),
     "wanderer": (6, 18, 30, "erwachsen"),
     "ward": (1, 15, 29, "alt"),
+    "wren": (3, 12, 30, "erwachsen"),  # S3 12.12.2026, Scheitel unter dem Kletterhelm
     "zeitungsjunge": (5, 16, 26, "kind"),
     "zeitungsleser": (4, 16, 30, "erwachsen"),
     "zoe": (2, 15, 31, "jugend"),

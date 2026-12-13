@@ -5087,6 +5087,12 @@
           "karte": "portDelacroix.werkstatt",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier8",
+          "karte": "portDelacroix.musikhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier"
         }
       ],
       "club": {
@@ -5153,6 +5159,18 @@
           "name": "figur.botAmaya.name",
           "sprite": "figuren/bot-amaya.png",
           "dialog": "herausforderer-7.bot_amaya"
+        },
+        {
+          "kennung": "wegDelacroixDesert.wren",
+          "name": "figur.wren.name",
+          "sprite": "figuren/wren.png",
+          "dialog": "weg-delacroix-desert.ereignis_seilschaft"
+        },
+        {
+          "kennung": "wegDelacroixDesert.ferris",
+          "name": "figur.ferris.name",
+          "sprite": "figuren/ferris.png",
+          "dialog": "weg-delacroix-desert.ereignis_seilschaft"
         }
       ],
       "ausloeser": [

@@ -1226,7 +1226,9 @@
     },
     {
       "name": "slick",
-      "feld": [16, 41]
+      "feld": [16, 20],
+      "sitzt": "unten",
+      "zustand": "sitzboden"
     },
     {
       "name": "coach",
@@ -1239,7 +1241,7 @@
     },
     {
       "name": "tamsin",
-      "feld": [17, 42],
+      "feld": [15, 21],
       "blick": "links"
     }
   ],

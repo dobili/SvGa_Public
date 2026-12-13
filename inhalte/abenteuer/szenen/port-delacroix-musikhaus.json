@@ -204,6 +204,11 @@
       "name": "dingKlavier3",
       "feld": [3, 10],
       "auf_moebel": true
+    },
+    {
+      "name": "dingKlavier8",
+      "feld": [6, 3],
+      "auf_moebel": true
     }
   ],
   "figuren": [],

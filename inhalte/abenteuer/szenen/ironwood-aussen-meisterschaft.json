@@ -1955,7 +1955,6 @@
     {
       "name": "ruben",
       "feld": [10, 21],
-      "wenn": "lastkahnFrei",
       "sitzt": "unten",
       "zustand": "sitzboden"
     }

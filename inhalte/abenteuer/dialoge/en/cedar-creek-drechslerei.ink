@@ -77,7 +77,7 @@ On the workbench stands a second set, half finished. This time the knights were 
 For someone further downriver. Someone who had the pavilion taken from him. #sprecher:dunmore #stimmung:nachdenklich
 // Plausibility act 2 (11.12.2026): how Dunmore knows about the pavilion: Slick wrote to him, because
 // old Odum had his pieces turned here (riverton-bahnhofshalle.pops_odum).
-Old Odum from Riverton always had his pieces turned by me. Now his boy has written to me, Slick. #sprecher:dunmore #stimmung:nachdenklich
+Old Odum from Riverton always had his pieces turned by me. Now his boy has written to me. #sprecher:dunmore #stimmung:nachdenklich
 He plays under a bridge now. #sprecher:dunmore #stimmung:nachdenklich
 He's got a roof, he writes. No walls. #sprecher:dunmore #stimmung:nachdenklich
 Still needs pieces, though. #sprecher:dunmore #stimmung:nachdenklich

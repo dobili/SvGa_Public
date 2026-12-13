@@ -818,13 +818,15 @@
           "kennung": "cedarCreek.zwillinge",
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
-          "dialog": "cedar-creek-aussen.zwillinge"
+          "dialog": "cedar-creek-aussen.zwillinge",
+          "wenn": "nadelRiverton == 0 und (nicht teamAngekommen oder nadelCedarCreek > 0)"
         },
         {
           "kennung": "cedarCreek.jonah",
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
-          "dialog": "cedar-creek-aussen.zwillinge"
+          "dialog": "cedar-creek-aussen.zwillinge",
+          "wenn": "nadelRiverton == 0 und (nicht teamAngekommen oder nadelCedarCreek > 0)"
         },
         {
           "kennung": "cedarCreek.kettering",
@@ -836,13 +838,15 @@
           "kennung": "cedarCreek.zwillingeDrinnen",
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
-          "dialog": "cedar-creek-bibliothek.zwillinge"
+          "dialog": "cedar-creek-bibliothek.zwillinge",
+          "wenn": "nadelRiverton > 0 oder (teamAngekommen und nadelCedarCreek == 0)"
         },
         {
           "kennung": "cedarCreek.jonahDrinnen",
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
-          "dialog": "cedar-creek-bibliothek.zwillinge"
+          "dialog": "cedar-creek-bibliothek.zwillinge",
+          "wenn": "nadelRiverton > 0 oder (teamAngekommen und nadelCedarCreek == 0)"
         },
         {
           "kennung": "cedarCreek.dunmore",
@@ -1882,7 +1886,8 @@
           "kennung": "riverton.ruben",
           "name": "figur.ruben.name",
           "sprite": "figuren/kapitaen.png",
-          "dialog": "riverton-aussen.ruben_anleger"
+          "dialog": "riverton-aussen.ruben_anleger",
+          "wenn": "lastkahnFrei"
         }
       ],
       "ausloeser": [
@@ -2441,7 +2446,8 @@
           "kennung": "lockport.henrikKai",
           "name": "figur.henrik.name",
           "sprite": "figuren/henrik.png",
-          "dialog": "lockport-aussen.henriks_boot"
+          "dialog": "lockport-aussen.henriks_boot",
+          "wenn": "lockportTaueBestanden und nicht taueErledigt"
         }
       ],
       "ausloeser": [
@@ -2903,7 +2909,8 @@
           "kennung": "ironwood.ruben",
           "name": "figur.ruben.name",
           "sprite": "figuren/kapitaen.png",
-          "dialog": "ironwood-aussen.anleger"
+          "dialog": "ironwood-aussen.anleger",
+          "wenn": "lastkahnFrei"
         }
       ],
       "ausloeser": [
@@ -5176,13 +5183,15 @@
           "kennung": "wegDelacroixDesert.wren",
           "name": "figur.wren.name",
           "sprite": "figuren/wren.png",
-          "dialog": "weg-delacroix-desert.ereignis_seilschaft"
+          "dialog": "weg-delacroix-desert.ereignis_seilschaft",
+          "wenn": "versoehnungGesehen"
         },
         {
           "kennung": "wegDelacroixDesert.ferris",
           "name": "figur.ferris.name",
           "sprite": "figuren/ferris.png",
-          "dialog": "weg-delacroix-desert.ereignis_seilschaft"
+          "dialog": "weg-delacroix-desert.ereignis_seilschaft",
+          "wenn": "versoehnungGesehen"
         }
       ],
       "ausloeser": [

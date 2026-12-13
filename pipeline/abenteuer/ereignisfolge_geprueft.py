@@ -84,6 +84,11 @@ GEPRUEFT: dict[str, str] = {
         "offenen Stollen."
     ),
     "unter_den_fuessen_figur:diplomFertig:hochebene.diplom_ende@hochebene.schule": (_AUFTRITT),
+    # 13.12.2026 (S1): Wren und Tess stehen erst nach der Versöhnung am Felsbogen (wenn in orte.json).
+    "unter_den_fuessen_figur:versoehnungGesehen:weg-delacroix-desert.versoehnung_abend@wegDelacroixDesert.felsbogen": (  # noqa: E501
+        "Die Seilschaft kommt nach dem Gespräch sichtbar durch den nächsten Übergang an den Bogen "
+        "(regeln/auftritt.ts); ihr Ereignis beginnt erst, wenn der Held sie anspricht"
+    ),
     "unter_den_fuessen_figur:diplomtagAufgebaut:hochebene.diplomtag_aufgebaut@hochebene.schule": (_AUFTRITT),
     "vor_dem_sprung_figur:abschiedPortDelacroixGesehen:port-delacroix-aussen.abschied_mama@portDelacroix.aussen": (  # noqa: E501 (Schlüssel)
         _AUFTRITT

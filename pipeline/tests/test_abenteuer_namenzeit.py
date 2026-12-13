@@ -22,7 +22,7 @@ HAUPTORDNER = Path(__file__).resolve().parents[2]
 SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "namenzeit-lauf.cjs"
 # Obergrenzen je Prüfung für den Lauf des Dauertests (gruendlich, Startwert 1, ohne Uhr: mit Uhr kommt
 # der Lauf in 15 Minuten nicht ans Ende; Stand 7.12.2026); dürfen nur sinken.
-OBERGRENZEN = {"g3": 44, "g4": 0, "g6": 0, "g8": 1}
+OBERGRENZEN = {"g3": 44, "g4": 0, "g6": 0, "g8": 0}
 ZEITBUDGET_SEKUNDEN = 900
 
 

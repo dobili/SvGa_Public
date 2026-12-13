@@ -28,6 +28,12 @@ const NOCH_OHNE_PORTRAET = new Set([
   // modernen Kellners mit Fliege passte nicht. Sein Porträtblatt liegt seit 26.11.2026 im privaten
   // Paket (blatt/kellner-london.png); eine SVG für das öffentliche Paket hat er nicht.
   "kellnerLondon",
+  // Varianten-Gegner (Wunsch des Autors 13.12.2026): Porträts bestellt bei S3, bis dahin ohne.
+  "rafe",
+  "nita",
+  "tilly",
+  "emmett",
+  "ines",
 ]);
 
 const APP = new URL("../../../", import.meta.url);

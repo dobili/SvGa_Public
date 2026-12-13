@@ -20,6 +20,10 @@ from pipeline.abenteuer.kartenbau import INHALTE
 
 ORDNER = ("", "blatt", "gross")
 
+# Bestellt, noch nicht geliefert (nur kürzer werden): Varianten-Gegner am Steintisch und am
+# Drachentisch (Wunsch des Autors 13.12.2026), Figuren und Porträts zeichnet S3 mit PixelLab.
+WARTET_AUF_BILD = {"rafe", "nita", "tilly", "emmett", "ines"}
+
 
 def kebab(name: str) -> str:
     """camelCase als kebab-case wie die App (``coachDelgado`` → ``coach-delgado``)."""
@@ -46,7 +50,7 @@ def befunde(privat: Path) -> list[str]:
     aus = []
     for gegner in daten.get("gegner", daten) if isinstance(daten, dict) else daten:
         name = kebab(gegner.get("portraet", "").removeprefix("portraets/").removesuffix(".svg"))
-        if name and name not in vorhanden:
+        if name and name not in vorhanden and name not in WARTET_AUF_BILD:
             aus.append(f"{gegner['kennung']}: {name} ohne Porträt und ohne Figur")
     return aus
 

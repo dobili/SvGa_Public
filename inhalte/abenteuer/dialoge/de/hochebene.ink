@@ -35,6 +35,8 @@ VAR jossGetroffen = false
 VAR ausgangHochebeneFalkeUndBison = ""
 VAR falkeGeschenkt = false
 VAR varianteFalkeUndBisonGelernt = false
+// Kira nennt den Abend am Steintisch einmal (hochebene-steintisch.ink, Wunsch des Autors 13.12.2026).
+VAR familieAbendErwaehnt = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -129,6 +131,11 @@ Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du s
 - else:
     Kira räumt die Figuren zusammen. Der Falke kam wieder von hinten, oder? Das macht er immer. #sprecher:kira #stimmung:laechelt
     Nächstes Mal setzt du ihn früher ein. Dann hast du ihn, wenn du ihn brauchst. #sprecher:kira #stimmung:neutral
+}
+{not familieAbendErwaehnt:
+    ~ familieAbendErwaehnt = true
+    Abends kommt die ganze Familie hierher an den Steintisch. Rafe, Onkel Joss, meine Oma. #sprecher:kira #stimmung:laechelt
+    Wenn du so lange wartest, kannst du gegen alle spielen. Gegen Oma verlierst du aber. #sprecher:kira #stimmung:lacht
 }
 + [„Noch eine.“]
     ~ beginnePartie("hochebene.falkeUndBison")

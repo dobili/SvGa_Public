@@ -1,0 +1,143 @@
+// Drachentisch am Brunnen von Summit City (Akt 4; Wunsch des Autors 13.12.2026): Nach der ersten
+// Festpartie gegen Sol (summit-city-aussen.ink, drachenfest_wahl) bleibt ein Brett mit dem Drachen
+// am Brunnen stehen, die Festwoche über. Über den Tag kommen andere und bieten Partien an, jede
+// wiederholbar und verschieden stark um die Stärke des Spielers (gegner.json, staerke „aktuell“
+// mit Versatz, nach unten geschoben, Empfehlung des App-Hauptchats 13.12.2026): Tilly −300
+// vormittags, Sol −50 abends (summit-city-aussen.ink, sol_fest), Emmett 0 nachmittags, Ines +100
+// abends (Tagesablauf in tagesablaeufe.json).
+//
+// Figuren: Tilly (9, das Mädchen, das vor dem Fest die Regel erklärt, drachenfest_regel), Emmett
+// Bramwell (Bergmann im Ruhestand, kennt die Sage vom Drachen), Ines Harrow (Schaffnerin der
+// Seilbahn, kommt nach der Schicht).
+// Begegnungen: summitCity.dracheTilly, summitCity.dracheEmmett, summitCity.dracheInes (Variante
+// drache); die Hülle setzt ausgang…, siege… und partien… (regeln/dialogvariablen.ts).
+// Einstiege wie in orte.json: tilly, emmett, ines. Belohnung: keine Münzen (Wirtschaft), nur beim
+// ersten Sieg eine eigene Zeile.
+
+EXTERNAL beginnePartie(begegnung)
+
+VAR held = "Du"
+VAR tillyGetroffen = false
+VAR emmettGetroffen = false
+VAR inesGetroffen = false
+// Setzt die Hülle nach den Partien (R42).
+VAR ausgangSummitCityDracheTilly = ""
+VAR siegeSummitCityDracheTilly = 0
+VAR ausgangSummitCityDracheEmmett = ""
+VAR siegeSummitCityDracheEmmett = 0
+VAR ausgangSummitCityDracheInes = ""
+VAR siegeSummitCityDracheInes = 0
+// Aus capital-arena-aussen.ink: Nach dem Abschied spricht Ambrose nicht mehr (Q21-5). Nur gelesen.
+VAR abschiedGesehen = false
+
+// ---------------------------------------------------------------- Tilly
+
+=== tilly ===
+{tillyGetroffen: -> tilly_angebot}
+~ tillyGetroffen = true
+Am Drachentisch kniet ein Mädchen in Gummistiefeln auf der Bank. Es ist das Mädchen, das dir die Regel erklärt hat. #sprecher:erzaehler
+Ich bin Tilly. Ich hab dir den Drachen erklärt, also musst du jetzt gegen mich spielen. #sprecher:tilly #stimmung:froh
+-> tilly_angebot
+
+=== tilly_angebot ===
+{~Ich hol den Drachen immer gleich. Wozu warten?|Mein Bruder sagt, ich spiele zu wild. Mein Bruder verliert immer.|Wenn ich gewinne, darf ich die Schuppe halten.} #sprecher:tilly #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("summitCity.dracheTilly")
+    -> END
++ [„Später.“]
+    -> END
+
+=== tilly_danach ===
+{ausgangSummitCityDracheTilly:
+- "sieg":
+    {siegeSummitCityDracheTilly == 1:
+        Tilly verschränkt die Arme. Das war nur die Probe. Jetzt die richtige. #sprecher:tilly #stimmung:ueberrascht
+    - else:
+        Tilly seufzt laut. Der Drache mag dich lieber als mich. #sprecher:tilly #stimmung:neutral
+    }
+- "remis":
+    Remis! Das bringt Glück für das ganze Jahr. Für uns beide. #sprecher:tilly #stimmung:froh
+- else:
+    Tilly hüpft von der Bank. Gewonnen! Ich sag es allen. #sprecher:tilly #stimmung:lacht
+}
++ [„Noch eine.“]
+    ~ beginnePartie("summitCity.dracheTilly")
+    -> END
++ [„Danke, Tilly.“]
+    -> END
+
+// ---------------------------------------------------------------- Emmett
+
+=== emmett ===
+{emmettGetroffen: -> emmett_angebot}
+~ emmettGetroffen = true
+Ein breiter alter Mann mit Schiebermütze sitzt am Drachentisch und poliert die Drachenfigur am Ärmel. #sprecher:erzaehler
+Emmett Bramwell. Vierzig Jahre im Stollen, und keiner da unten hat je einen Drachen gesehen. #sprecher:emmett #stimmung:lacht
+Aber die Geschichte erzählen wir trotzdem. Er hat die Leute aus dem Berg geführt, als das Licht ausging. #sprecher:emmett #stimmung:nachdenklich
+{not abschiedGesehen:
+    Einer, der die Sage nicht glaubt und sie trotzdem erzählt. Das mag ich. #sprecher:ambrose #stimmung:laechelt
+}
+-> emmett_angebot
+
+=== emmett_angebot ===
+{~Eine Partie? Ich spiele langsam. Wer im Stollen eilt, findet den Ausgang nicht.|Den Drachen hole ich spät. Dann weiß ich, wo er hin muss.|Setz dich. Die Bank hält uns beide.} #sprecher:emmett #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("summitCity.dracheEmmett")
+    -> END
++ [„Später.“]
+    -> END
+
+=== emmett_danach ===
+{ausgangSummitCityDracheEmmett:
+- "sieg":
+    {siegeSummitCityDracheEmmett == 1:
+        Emmett nimmt die Mütze ab und legt sie aufs Brett. So macht man das hier, wenn einer gut war. #sprecher:emmett #stimmung:froh
+    - else:
+        Wieder du. Ich bleibe trotzdem sitzen. Die Bank ist bequem. #sprecher:emmett #stimmung:lacht
+    }
+- "remis":
+    Remis. Zwei Bergleute, die beide wieder rausgekommen sind. #sprecher:emmett #stimmung:laechelt
+- else:
+    Emmett streicht über den Schnurrbart. Du hast den Drachen geholt, bevor du wusstest, wohin mit ihm. #sprecher:emmett #stimmung:laechelt
+}
++ [„Noch eine.“]
+    ~ beginnePartie("summitCity.dracheEmmett")
+    -> END
++ [„Danke, Emmett.“]
+    -> END
+
+// ---------------------------------------------------------------- Ines
+
+=== ines ===
+{inesGetroffen: -> ines_angebot}
+~ inesGetroffen = true
+Eine Frau in der Uniformjacke der Seilbahn setzt sich an den Drachentisch und löst ihren Pferdeschwanz. #sprecher:erzaehler
+Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich jemand anders bewegt. #sprecher:ines #stimmung:laechelt
+-> ines_angebot
+
+=== ines_angebot ===
+{~Eine Partie bis zur letzten Gondel?|Ich spiele schnell. Die Gondel wartet auch nicht.|Sol hat gesagt, du bist gut. Sol sagt das selten.} #sprecher:ines #stimmung:neutral
++ [Hinsetzen und spielen]
+    ~ beginnePartie("summitCity.dracheInes")
+    -> END
++ [„Später.“]
+    -> END
+
+=== ines_danach ===
+{ausgangSummitCityDracheInes:
+- "sieg":
+    {siegeSummitCityDracheInes == 1:
+        Ines starrt aufs Brett und lacht dann kurz. Gut. Das erzähle ich Sol, und sie wird es nicht glauben. #sprecher:ines #stimmung:ueberrascht
+    - else:
+        Schon wieder. Ich sollte mehr spielen und weniger Gondel fahren. #sprecher:ines #stimmung:lacht
+    }
+- "remis":
+    Remis. Wir sind gleichzeitig oben angekommen. #sprecher:ines #stimmung:laechelt
+- else:
+    Ines steht auf und knöpft die Jacke zu. Du warst einen Zug zu spät. In der Gondel ist das eine ganze Fahrt. #sprecher:ines #stimmung:laechelt
+}
++ [„Noch eine.“]
+    ~ beginnePartie("summitCity.dracheInes")
+    -> END
++ [„Danke, Ines.“]
+    -> END

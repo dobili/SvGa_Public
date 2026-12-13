@@ -6539,6 +6539,31 @@
       "begehbar_grund": "hängt in der Wand",
       "hinweis": "wandhohe Innentür (R005, R005a); Bild aus docs/spiel/auftraege/bildwuensche/innentuer.py"
     },
+    "mf12InnentuerHolzDurchgang": {
+      "quelle": "spiel/eigene/innentuer_holz.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt in der Wand",
+      "hinweis": "wandhohe Innentür (R005, R005a); Bild aus docs/spiel/auftraege/bildwuensche/innentuer.py; Durchgang, der sich öffnet (Bibliothek Cedar Creek, Hauptchat 13.12.2026), mf12InnentuerHolz bleibt Dekor an Nordwänden",
+      "tuer_bewegung": "schwingtuer",
+      "tuer_offen": "mf12InnentuerHolzOffen"
+    },
+    "mf12InnentuerHolzOffen": {
+      "quelle": "spiel/eigene/innentuer_holz_offen.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Bild der aufgeschwungenen Innentür mf12InnentuerHolzDurchgang, steht in keiner Szene (tuerschicht.ts)"
+    },
     "mf12InnentuerGlas": {
       "quelle": "spiel/eigene/innentuer_glas.png",
       "breite": 16,

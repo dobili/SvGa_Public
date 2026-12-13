@@ -103,7 +103,7 @@ Morning! I'll explain everything tomorrow! #sprecher:juno #stimmung:froh
 // dann überrumpelt. Juno redet schnell; das Brett steckt im Rucksack.
 ~ junoGetroffen = true
 {angesprochen:A girl with two braids comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl with two braids and a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler
-You're the kid from the Whitlock house! #sprecher:juno #stimmung:froh
+You're the kid from the Whitlock house! #sprecher:juno #stimmung:froh #schwenk:juno
 Juno Martínez. Two houses down, the yellow one. #sprecher:juno #stimmung:laechelt
 Everyone's talking about you. #sprecher:juno #stimmung:laechelt
 Mrs. Whitlock had seventeen cats, people say. It was three. #sprecher:juno #stimmung:lacht

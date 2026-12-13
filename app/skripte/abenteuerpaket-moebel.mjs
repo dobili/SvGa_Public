@@ -43,6 +43,17 @@ async function ladeMoebelliste(quelle) {
   return alle;
 }
 
+/**
+ * Bilder einer Tür, die sich öffnet (Katalogfelder tuer_offen, tuer_zwischen; app
+ * src/abenteuer/oberwelt/tuerschicht.ts): Sie stehen auf keiner Karte, müssen aber auf dem Bogen
+ * der Tür liegen, damit die App den Rahmen wechseln kann (Wunsch des Autors 13.12.2026).
+ * Beispiel: { tuer_offen: "rv8GlastuerNordOffen" } → ["rv8GlastuerNordOffen"].
+ */
+export function tuerbilder(angabe) {
+  if (!angabe?.tuer_bewegung || !angabe.tuer_offen) return [];
+  return [...(angabe.tuer_zwischen ?? []), angabe.tuer_offen];
+}
+
 /** „karten/maple-falls-park.json“ → „maple-falls-park.json“ (Schlüssel der Kartentexte). */
 function dateiname(pfad) {
   return pfad.split("/").pop();
@@ -69,6 +80,7 @@ export function moebelJeOrt(orte, kartentexte, moebel) {
         }
       }
     }
+    for (const name of [...namen]) for (const bild of tuerbilder(moebel[name])) namen.add(bild);
     if (namen.size > 0) jeOrt.set(ort.kennung, [...namen].sort());
   }
   return jeOrt;

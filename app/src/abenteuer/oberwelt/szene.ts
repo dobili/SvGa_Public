@@ -34,6 +34,7 @@ import { festeFelder } from "./tierweg";
 import { setzeHeldtiefe, tiefenmoebelAus, type Tiefenmoebel } from "./heldtiefe";
 import { fusskachel } from "./heldkoerper";
 import { richteRueckenEin } from "./figurkoerper";
+import { richteTuerenEin } from "./tuerschicht";
 import { ladeMoebelbilder, richteMoebelrahmenEin, stelleMoebelAuf, teileJeTextur } from "./moebel";
 import { stelleFigurenAuf } from "./figurenaufstellung";
 import { richteDurchblickEin } from "./durchblickschicht";
@@ -181,8 +182,8 @@ export class Oberweltszene extends Phaser.Scene {
     richteMoebelrahmenEin(this, liste);
     const sitze = sitzmoebelAus(liste, KACHEL, sichtbarMesser(this)); // sitzplatz.ts, sitzumriss.ts
     this.tiefen = tiefenmoebelAus(liste, KACHEL, sichtbarMesser(this)); // Held, Stehende (sichtbar)
-    // Feine Sperren der Karte (feinsperren.ts); Vordergrund (vordergrund.ts), Durchblick (Krone).
-    const merker = [moebelbildMerker(this), richteDurchblickEin(this, held)] as const;
+    const merke = richteTuerenEin(this, KACHEL, moebelbildMerker(this)); // Türen, Vordergrund
+    const merker = [merke, richteDurchblickEin(this, held)] as const; // Durchblick (Krone)
     const moebel = stelleMoebelAuf(this, liste, KACHEL, this.daten.karte, ...merker);
     const sperrkarte = baueSperrkarte(karte, feste, moebel, KACHEL);
     this.sperren = sperrkarte; // vor den Figuren: Standpunkt auf Stegen (standlage.ts)
@@ -205,8 +206,7 @@ export class Oberweltszene extends Phaser.Scene {
     zeigeTeilchen(this, mitSchnee(this.daten.jahreszeit, this.daten.teilchen), true);
     this.steuerung = new Heldsteuerung(this.input.keyboard);
     this.gangart = new Gangartsteuerung(this.daten.rennenErlaubt === true, this.input.keyboard);
-    // Begleiter fahren mit (gefolgeschicht.ts), im Gespräch steigen sie ab (gespraechsruhe.ts).
-    const faehrt = () => this.heldbild?.faehrt() === true && !imGespraech(this);
+    const faehrt = () => this.heldbild?.faehrt() === true && !imGespraech(this); // Gefolge fährt mit
     richteGefolgeEin(this.fuehrungszugang(), () => this.blick, { ...this.daten, faehrt });
     this.auftritte = richteAuftritteEin(this.fuehrungszugang(), this.daten, this.auftrittFrei);
   }

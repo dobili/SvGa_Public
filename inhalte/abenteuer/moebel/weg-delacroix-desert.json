@@ -360,6 +360,10 @@
       "stil": "laendlich",
       "blick": "unten",
       "hinweis": "Kleiner Bahnhof aus Lehmputz mit Balkenköpfen, Vordach, Bohlenveranda und Schild DEPOT (Gemini 1.12.2026, Sichtprüfung: gleiches Bahnhofsbild wie in Desert Springs)",
+      "maske": ["......", "######", "######", "######", "######", "......"],
+      "sortierlinie": 74,
+      "boden_bereiche": [[8, 80, 88, 82]],
+      "teilbereiche": [{"rechteck": [86, 76, 96, 94], "sortierlinie": 86}],
       "maske_fein": [
         "........................",
         "........................",
@@ -380,17 +384,13 @@
         ".#####################..",
         ".#####################..",
         ".#####################..",
-        ".####...##############..",
+        ".#####################..",
         "........................",
         "......................##",
         "......................#.",
         "........................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
-      "maske": ["......", "######", "######", "######", "######", "......"],
-      "sortierlinie": 74,
-      "boden_bereiche": [[8, 80, 88, 82]],
-      "teilbereiche": [{"rechteck": [86, 76, 96, 94], "sortierlinie": 86}]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (3 Zellen, Zugänge [[19, 76, 34, 82]]); Füße bleiben unter der Fassadenunterkante"
     },
     "dd12Wanderschild": {
       "quelle": "spiel/eigene/wanderschild_desert.png",

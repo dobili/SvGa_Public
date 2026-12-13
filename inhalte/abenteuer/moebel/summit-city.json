@@ -236,6 +236,8 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",
+      "maske": [".....", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 66,
       "maske_fein": [
         "....................",
         "....................",
@@ -255,12 +257,10 @@
         "###################.",
         "###################.",
         "###################.",
-        "....................",
+        "........####........",
         "...................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [".....", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 66
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 72, 48, 76]]); Füße bleiben unter der Fassadenunterkante"
     },
     "sc7FerienhuetteB": {
       "quelle": "spiel/eigene/huette_b.png",
@@ -273,6 +273,8 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",
+      "maske": [".....", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 66,
       "maske_fein": [
         "....................",
         "....................",
@@ -292,12 +294,10 @@
         "###################.",
         "###################.",
         "###################.",
-        ".......#............",
+        ".......#####........",
         "...................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [".....", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 66
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 72, 48, 76]]); Füße bleiben unter der Fassadenunterkante"
     },
     "sc7Brunnen": {
       "quelle": "spiel/eigene/drachenbrunnen.png",
@@ -390,6 +390,18 @@
         [3, 8],
         [4, 8]
       ],
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 116,
+      "boden_bereiche": [[44, 122, 84, 124]],
       "maske_fein": [
         "................................",
         "................................",
@@ -421,22 +433,10 @@
         "###############################.",
         "###############################.",
         "###############################.",
-        "############........###########.",
+        "###############################.",
         "................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 116,
-      "boden_bereiche": [[44, 122, 84, 124]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[48, 120, 80, 124]]); Füße bleiben unter der Fassadenunterkante"
     },
     "sc7Mast": {
       "quelle": "spiel/eigene/seilbahn_mast.png",
@@ -709,6 +709,29 @@
       "art": "haus",
       "zustand": "gebraucht",
       "stil": "rustikal",
+      "maske": [
+        ".........",
+        "########.",
+        "########.",
+        "########.",
+        "########.",
+        "########.",
+        "########.",
+        "########.",
+        "########.",
+        "########.",
+        "########.",
+        "#......#.",
+        "........."
+      ],
+      "sortierlinie": 164,
+      "boden_bereiche": [[0, 170, 128, 172]],
+      "teilbereiche": [
+        {"rechteck": [0, 180, 16, 208], "sortierlinie": 200},
+        {"rechteck": [64, 180, 128, 208], "sortierlinie": 200},
+        {"rechteck": [8, 150, 16, 180], "sortierlinie": 172},
+        {"rechteck": [112, 150, 120, 180], "sortierlinie": 172}
+      ],
       "maske_fein": [
         "....................................",
         "....................................",
@@ -752,7 +775,7 @@
         "################################....",
         "################################....",
         "################################....",
-        "#..............................#....",
+        "#.......####...................#....",
         "#..............................#....",
         "#.##........................##.#....",
         "####............################....",
@@ -763,7 +786,16 @@
         "####............################....",
         "####............################...."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen); 3.12.2026: Geländer sperren (Reihen 45 bis 51), Treppe dazwischen offen (Befund Spieler-Durchlauf)",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen); 3.12.2026: Geländer sperren (Reihen 45 bis 51), Treppe dazwischen offen (Befund Spieler-Durchlauf); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 168, 48, 172]]); Füße bleiben unter der Fassadenunterkante"
+    },
+    "sc8ChaletBlau": {
+      "quelle": "spiel/eigene/chalet_blau.png",
+      "breite": 144,
+      "hoehe": 208,
+      "kollision": true,
+      "art": "haus",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
       "maske": [
         ".........",
         "########.",
@@ -786,16 +818,7 @@
         {"rechteck": [64, 180, 128, 208], "sortierlinie": 200},
         {"rechteck": [8, 150, 16, 180], "sortierlinie": 172},
         {"rechteck": [112, 150, 120, 180], "sortierlinie": 172}
-      ]
-    },
-    "sc8ChaletBlau": {
-      "quelle": "spiel/eigene/chalet_blau.png",
-      "breite": 144,
-      "hoehe": 208,
-      "kollision": true,
-      "art": "haus",
-      "zustand": "gebraucht",
-      "stil": "rustikal",
+      ],
       "maske_fein": [
         "....................................",
         "....................................",
@@ -839,7 +862,7 @@
         "################################....",
         "################################....",
         "################################....",
-        "#..............................#....",
+        "#.......####...................#....",
         "#..............................#....",
         "#.##........................##.#....",
         "#..............................#....",
@@ -850,30 +873,7 @@
         "#..............................#....",
         "...##############..................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)",
-      "maske": [
-        ".........",
-        "########.",
-        "########.",
-        "########.",
-        "########.",
-        "########.",
-        "########.",
-        "########.",
-        "########.",
-        "########.",
-        "########.",
-        "#......#.",
-        "........."
-      ],
-      "sortierlinie": 164,
-      "boden_bereiche": [[0, 170, 128, 172]],
-      "teilbereiche": [
-        {"rechteck": [0, 180, 16, 208], "sortierlinie": 200},
-        {"rechteck": [64, 180, 128, 208], "sortierlinie": 200},
-        {"rechteck": [8, 150, 16, 180], "sortierlinie": 172},
-        {"rechteck": [112, 150, 120, 180], "sortierlinie": 172}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 168, 48, 172]]); Füße bleiben unter der Fassadenunterkante"
     },
     "sc8Lodge": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Country_House_16x16.png",
@@ -892,6 +892,19 @@
       "art": "haus",
       "zustand": "gebraucht",
       "stil": "laendlich",
+      "maske": [
+        "........",
+        "........",
+        "...#####",
+        "...#####",
+        ".#######",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 152,
       "maske_fein": [
         "................................",
         "................................",
@@ -931,23 +944,10 @@
         "..############################..",
         "..############################..",
         "..############################..",
-        "..#################.....######..",
-        "..#################.....######.."
+        "..############################..",
+        "..############################.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie cc8KulisseBauernhaus, von Hand geprüft)",
-      "maske": [
-        "........",
-        "........",
-        "...#####",
-        "...#####",
-        ".#######",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 152
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie cc8KulisseBauernhaus, von Hand geprüft); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (10 Zellen, Zugänge [[78, 152, 98, 160]]); Füße bleiben unter der Fassadenunterkante"
     },
     "sc8HofBreit": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_2_16x16.png",
@@ -957,6 +957,18 @@
       "art": "haus",
       "zustand": "gebraucht",
       "stil": "laendlich",
+      "maske": [
+        "..........",
+        "..###.....",
+        ".#####....",
+        "#######...",
+        "##########",
+        "##########",
+        "##########",
+        "##########",
+        "##########"
+      ],
+      "sortierlinie": 136,
       "maske_fein": [
         "........................................",
         "........................................",
@@ -992,22 +1004,10 @@
         ".######################################.",
         ".######################################.",
         ".######################################.",
-        ".###########################....#######.",
+        ".######################################.",
         ".########################............#.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie cc8KulisseBauernhausBreit, von Hand geprüft)",
-      "maske": [
-        "..........",
-        "..###.....",
-        ".#####....",
-        "#######...",
-        "##########",
-        "##########",
-        "##########",
-        "##########",
-        "##########"
-      ],
-      "sortierlinie": 136
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie cc8KulisseBauernhausBreit, von Hand geprüft); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[112, 136, 128, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "sc8Stadel": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Barn_Small_16x16.png",
@@ -1017,6 +1017,19 @@
       "art": "haus",
       "zustand": "gebraucht",
       "stil": "laendlich",
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 150,
       "maske_fein": [
         "................................",
         "................................",
@@ -1056,23 +1069,10 @@
         "..############################..",
         "..############################..",
         "..############################..",
-        "..####........################..",
+        "..############################..",
         "................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie rv5Gueterschuppen, von Hand geprüft)",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 150
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie rv5Gueterschuppen, von Hand geprüft); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[24, 154, 56, 158]]); Füße bleiben unter der Fassadenunterkante"
     },
     "sc8Post": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/22_Post_Office_Singles_16x16/22_Post_Office_16x16_Building_2.png",

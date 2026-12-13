@@ -373,6 +373,8 @@
       "zustand": "gebraucht",
       "stil": "natur",
       "blick": "unten",
+      "maske": [".....", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 69,
       "maske_fein": [
         "....................",
         "....................",
@@ -392,12 +394,10 @@
         "####################",
         "####################",
         "####################",
-        "########....########",
+        "####################",
         "...................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [".....", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 69
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[31, 73, 49, 77]]); Füße bleiben unter der Fassadenunterkante"
     },
     "pw7SchildWaschhaus": {
       "quelle": "spiel/eigene/schild_waschhaus.png",
@@ -561,6 +561,12 @@
       "art": "gebaeude",
       "zustand": "gebraucht",
       "stil": "einfach",
+      "maske": ["......", "#####.", "#####.", "#####.", "######", "##.##."],
+      "sortierlinie": 78,
+      "teilbereiche": [
+        {"rechteck": [2, 84, 80, 94], "sortierlinie": 86},
+        {"rechteck": [78, 62, 92, 80], "sortierlinie": 72}
+      ],
       "maske_fein": [
         "........................",
         "........................",
@@ -582,18 +588,12 @@
         "####################....",
         "#######################.",
         "######################..",
-        "#######.....########....",
+        "####################....",
         ".......#...#............",
         ".###...#...##..####.....",
         ".......#...#............"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "#####.", "#####.", "#####.", "######", "##.##."],
-      "sortierlinie": 78,
-      "teilbereiche": [
-        {"rechteck": [2, 84, 80, 94], "sortierlinie": 86},
-        {"rechteck": [78, 62, 92, 80], "sortierlinie": 72}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[30, 82, 50, 86]]); Füße bleiben unter der Fassadenunterkante"
     },
     "cp8WohnwagenMittel": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Medium_4.png",
@@ -618,6 +618,8 @@
           6
         ]
       ],
+      "maske": ["......", "#####.", "#####.", "#####.", "#####.", "#####."],
+      "sortierlinie": 88,
       "maske_fein": [
         "........................",
         "........................",
@@ -642,11 +644,9 @@
         "..###################...",
         "..###################...",
         "..###################...",
-        "...#..............###..."
+        "...##################..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie lp8Schuppen, Liste übernommen und am Bild verglichen)",
-      "maske": ["......", "#####.", "#####.", "#####.", "#####.", "#####."],
-      "sortierlinie": 88
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie lp8Schuppen, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (14 Zellen, Zugänge [[16, 92, 52, 96], [52, 92, 74, 96]]); Füße bleiben unter der Fassadenunterkante"
     },
     "pw9KanuSee": {
       "quelle": "spiel/eigene/kanu_quer.png",
@@ -675,6 +675,17 @@
       "stil": "rustikal",
       "tuer": [[1, 6]],
       "hinweis": "Blockhütte mit Veranda und Bank, braunes Holzdach, im Stil von ld14BlockhuetteGruen, eine Kachel höher als die alten Hütten (Gemini K14, zweite Fassung, Schnittstelle 26.11.2026)",
+      "maske": [".....", "#####", "#####", "#####", "#####", "....."],
+      "sortierlinie": 68,
+      "boden_bereiche": [[6, 74, 74, 76]],
+      "teilbereiche": [
+        {"rechteck": [10, 46, 70, 58], "sortierlinie": 81},
+        {"rechteck": [10, 58, 16, 88], "sortierlinie": 80},
+        {"rechteck": [64, 58, 70, 88], "sortierlinie": 80},
+        {"rechteck": [6, 74, 10, 88], "sortierlinie": 80},
+        {"rechteck": [44, 74, 64, 88], "sortierlinie": 80},
+        {"rechteck": [70, 74, 72, 88], "sortierlinie": 80}
+      ],
       "maske_fein": [
         "....................",
         "....................",
@@ -694,25 +705,14 @@
         ".##################.",
         ".##################.",
         ".##################.",
-        ".#...............##.",
+        ".#....###........##.",
         ".#...............#..",
         ".#...............#..",
         ".####.....########..",
         ".....#...#..........",
         ".....#...#.........."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [".....", "#####", "#####", "#####", "#####", "....."],
-      "sortierlinie": 68,
-      "boden_bereiche": [[6, 74, 74, 76]],
-      "teilbereiche": [
-        {"rechteck": [10, 46, 70, 58], "sortierlinie": 81},
-        {"rechteck": [10, 58, 16, 88], "sortierlinie": 80},
-        {"rechteck": [64, 58, 70, 88], "sortierlinie": 80},
-        {"rechteck": [6, 74, 10, 88], "sortierlinie": 80},
-        {"rechteck": [44, 74, 64, 88], "sortierlinie": 80},
-        {"rechteck": [70, 74, 72, 88], "sortierlinie": 80}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (3 Zellen, Zugänge [[24, 72, 38, 76]]); Füße bleiben unter der Fassadenunterkante"
     },
     "pw21BlockhuetteRot": {
       "quelle": "spiel/eigene/blockhuette_rot.png",
@@ -727,6 +727,8 @@
       "stil": "rustikal",
       "tuer": [[1, 6]],
       "hinweis": "Blockhütte mit roter Tür und Steinkamin rechts, braunes Holzdach (Gemini K14, zweite Fassung, Schnittstelle 26.11.2026)",
+      "maske": [".....", ".###.", "####.", "####.", "####.", "#####"],
+      "sortierlinie": 86,
       "maske_fein": [
         "....................",
         "....................",
@@ -750,12 +752,10 @@
         "#################...",
         "####################",
         "####################",
-        "####....#########...",
+        "#################...",
         "...................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [".....", ".###.", "####.", "####.", "####.", "#####"],
-      "sortierlinie": 86
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[18, 90, 34, 94]]); Füße bleiben unter der Fassadenunterkante"
     }
   }
 }

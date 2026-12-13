@@ -823,6 +823,18 @@
         [4, 9],
         [5, 9]
       ],
+      "maske": [
+        "..........",
+        "##########",
+        "##########",
+        "##########",
+        "##########",
+        "##########",
+        "##########",
+        "##########",
+        "####..####"
+      ],
+      "sortierlinie": 134,
       "maske_fein": [
         "........................................",
         "........................................",
@@ -857,23 +869,11 @@
         "#######################################.",
         "#######################################.",
         "#######################################.",
-        "################........################",
-        "################........################",
+        "########################################",
+        "########################################",
         "........................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [
-        "..........",
-        "##########",
-        "##########",
-        "##########",
-        "##########",
-        "##########",
-        "##########",
-        "##########",
-        "####..####"
-      ],
-      "sortierlinie": 134
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (16 Zellen, Zugänge [[64, 132, 96, 142]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt7FassadeLaden": {
       "quelle": "spiel/eigene/fassade_laden.png",
@@ -887,6 +887,8 @@
       "art": "haus",
       "blick": "unten",
       "tuer": [[3, 7]],
+      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
+      "sortierlinie": 102,
       "maske_fein": [
         "............................",
         "............................",
@@ -913,13 +915,11 @@
         "###########################.",
         "###########################.",
         "###########################.",
-        "############....###########.",
-        "############....###########.",
+        "###########################.",
+        "###########################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
-      "sortierlinie": 102
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[48, 100, 64, 110]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt7FassadeSheriff": {
       "quelle": "spiel/eigene/fassade_sheriff.png",
@@ -932,6 +932,8 @@
       "zustand": "verwittert",
       "art": "haus",
       "blick": "unten",
+      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
+      "sortierlinie": 102,
       "maske_fein": [
         "............................",
         "............................",
@@ -958,13 +960,11 @@
         "###########################.",
         "###########################.",
         "###########################.",
-        "############....###########.",
-        "############....###########.",
+        "###########################.",
+        "###########################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
-      "sortierlinie": 102
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[48, 100, 64, 110]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt7FassadePruefamt": {
       "quelle": "spiel/eigene/fassade_pruefamt.png",
@@ -977,6 +977,8 @@
       "zustand": "verwittert",
       "art": "haus",
       "blick": "unten",
+      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
+      "sortierlinie": 102,
       "maske_fein": [
         "............................",
         "............................",
@@ -1003,13 +1005,11 @@
         "###########################.",
         "###########################.",
         "###########################.",
-        "############....###########.",
-        "############....###########.",
+        "###########################.",
+        "###########################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
-      "sortierlinie": 102
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[48, 100, 64, 110]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt7FassadeSchmiede": {
       "quelle": "spiel/eigene/fassade_schmiede.png",
@@ -1020,6 +1020,8 @@
       "zustand": "verwittert",
       "art": "haus",
       "blick": "unten",
+      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "##...##"],
+      "sortierlinie": 102,
       "maske_fein": [
         "............................",
         "............................",
@@ -1046,13 +1048,11 @@
         "############################",
         "############################",
         "############################",
-        "########............#######.",
-        "########............#######.",
+        "###########################.",
+        "###########################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "##...##"],
-      "sortierlinie": 102
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (24 Zellen, Zugänge [[32, 100, 80, 110]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt7Stollen": {
       "quelle": "spiel/eigene/stollen_eingang.png",
@@ -1066,6 +1066,9 @@
         [1, 4],
         [2, 4]
       ],
+      "maske": ["....", "####", "####", "####"],
+      "sortierlinie": 48,
+      "teilbereiche": [{"rechteck": [12, 16, 52, 24], "sortierlinie": 49}],
       "maske_fein": [
         "................",
         "................",
@@ -1080,14 +1083,11 @@
         "###############.",
         "###############.",
         "###############.",
-        "#####.....#####.",
+        "###############.",
         "................",
         "................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["....", "####", "####", "####"],
-      "sortierlinie": 48,
-      "teilbereiche": [{"rechteck": [12, 16, 52, 24], "sortierlinie": 49}]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[22, 52, 42, 56]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt7Lore": {
       "quelle": "spiel/eigene/lore.png",
@@ -1219,6 +1219,17 @@
       "blick": "unten",
       "stil": "rustikal",
       "zustand": "verwittert",
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "........"
+      ],
+      "sortierlinie": 110,
       "maske_fein": [
         "................................",
         "................................",
@@ -1248,23 +1259,12 @@
         ".##############################.",
         ".##############################.",
         ".##############################.",
-        ".#######................#######.",
+        ".##############################.",
         "................................",
         "................................",
         "................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus (Dach von oben) 7.12.2026",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "........"
-      ],
-      "sortierlinie": 110
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus (Dach von oben) 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (16 Zellen, Zugänge [[32, 114, 96, 118]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt8Bank": {
       "quelle": "spiel/eigene/fassade_bank.png",
@@ -1287,6 +1287,8 @@
       "blick": "unten",
       "stil": "rustikal",
       "zustand": "verwittert",
+      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
+      "sortierlinie": 102,
       "maske_fein": [
         "............................",
         "............................",
@@ -1313,13 +1315,11 @@
         "###########################.",
         "###########################.",
         "###########################.",
-        "############....###########.",
-        "############....###########.",
+        "###########################.",
+        "###########################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
-      "sortierlinie": 102
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[48, 100, 64, 110]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt8Bestatter": {
       "quelle": "spiel/eigene/fassade_bestatter.png",
@@ -1332,6 +1332,8 @@
       "blick": "unten",
       "stil": "rustikal",
       "zustand": "verwittert",
+      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
+      "sortierlinie": 102,
       "maske_fein": [
         "............................",
         "............................",
@@ -1358,13 +1360,11 @@
         "###########################.",
         "###########################.",
         "###########################.",
-        "############....###########.",
-        "############....###########.",
+        "###########################.",
+        "###########################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
-      "sortierlinie": 102
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[48, 100, 64, 110]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt8Post": {
       "quelle": "spiel/eigene/fassade_post.png",
@@ -1377,6 +1377,8 @@
       "blick": "unten",
       "stil": "rustikal",
       "zustand": "verwittert",
+      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
+      "sortierlinie": 102,
       "maske_fein": [
         "............................",
         "............................",
@@ -1403,13 +1405,11 @@
         "###########################.",
         "###########################.",
         "###########################.",
-        "############....###########.",
-        "############....###########.",
+        "###########################.",
+        "###########################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".......", "#######", "#######", "#######", "#######", "#######", "###.###"],
-      "sortierlinie": 102
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[48, 100, 64, 110]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt8Hotel": {
       "quelle": "spiel/eigene/fassade_hotel.png",
@@ -1422,6 +1422,18 @@
       "blick": "unten",
       "stil": "rustikal",
       "zustand": "verwittert",
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "###..###"
+      ],
+      "sortierlinie": 134,
       "maske_fein": [
         "................................",
         "................................",
@@ -1456,23 +1468,11 @@
         "###############################.",
         "###############################.",
         "###############################.",
-        "############........############",
-        "############........############",
+        "################################",
+        "################################",
         "................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "###..###"
-      ],
-      "sortierlinie": 134
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (16 Zellen, Zugänge [[48, 132, 80, 142]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt8HuetteA": {
       "quelle": "spiel/eigene/huette_bretter_a.png",
@@ -1485,6 +1485,8 @@
       "blick": "unten",
       "stil": "rustikal",
       "zustand": "verwittert",
+      "maske": [".....", "#####", "#####", "#####", "##.##"],
+      "sortierlinie": 64,
       "maske_fein": [
         "....................",
         "....................",
@@ -1503,13 +1505,11 @@
         ".##################.",
         ".##################.",
         ".##################.",
-        ".#######....#######.",
+        ".##################.",
         "....................",
         "...................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".....", "#####", "#####", "#####", "##.##"],
-      "sortierlinie": 64
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 68, 48, 72]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt8HuetteB": {
       "quelle": "spiel/eigene/huette_bretter_b.png",
@@ -1523,6 +1523,8 @@
       "blick": "unten",
       "stil": "rustikal",
       "zustand": "verwittert",
+      "maske": [".....", "#####", "#####", "#####", "##.##"],
+      "sortierlinie": 64,
       "maske_fein": [
         "....................",
         "....................",
@@ -1541,13 +1543,11 @@
         ".##################.",
         ".##################.",
         ".##################.",
-        ".#######....#######.",
+        ".##################.",
         "....................",
         "...................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [".....", "#####", "#####", "#####", "##.##"],
-      "sortierlinie": 64
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 68, 48, 72]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gt9StollenOffen": {
       "quelle": "spiel/eigene/stollen_eingang_offen.png",

@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { leserzug, neuePartie, stellungen, ziehe, type Partie } from "../../spiel/partie";
 import type { Partieverlauf } from "./partiemomente";
-import { tischereignis, trifftZu } from "./tischereignisse";
+import { kenntSchach, tischereignis, trifftZu } from "./tischereignisse";
 import {
   festerZufall,
   raetselsprecher,
@@ -62,6 +62,14 @@ describe("Ereignisse der Partie", () => {
     expect(tischereignis(v, 8)).toBe("schlaegtFigur");
     const schach = verlaufAus(["e4", "f5", "Qh5+"]);
     expect(tischereignis(schach, 3)).toBe("schach");
+  });
+
+  it("schweigt zum Schach in Varianten ohne Schach (Räuberschach)", () => {
+    const schach = verlaufAus(["e4", "f5", "Qh5+"]);
+    expect(tischereignis({ ...schach, ohneSchach: true }, 3)).toBeNull();
+    expect(kenntSchach("raeuberschach")).toBe(false);
+    expect(kenntSchach("atomschach")).toBe(true);
+    expect(kenntSchach(undefined)).toBe(true);
   });
 
   it("erkennt den Schlag einer Figur durch den Helden", () => {

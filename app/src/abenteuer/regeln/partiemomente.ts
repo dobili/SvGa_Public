@@ -48,6 +48,11 @@ export interface Partieverlauf {
    * ein früher Rückstand des Helden zur Falle, sonst bleibt er „hinten“.
    */
   readonly fallensteller?: boolean;
+  /**
+   * Kennt die Variante kein Schach (Räuberschach: Der König ist eine Figur wie jede andere)? Fehlt:
+   * nein. Dann sagt der Tisch nichts zu „schach“ und „gibtSchach“ (Spielprobe S4, 13.12.2026).
+   */
+  readonly ohneSchach?: boolean;
   /** Restzeit des Helden jetzt (ms); fehlt ohne Uhr. Gilt nur für den letzten Halbzug. */
   readonly uhrHeldMs?: number;
 }

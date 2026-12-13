@@ -22,6 +22,12 @@ export interface Variantenergebnis {
   readonly halbzuege: number;
   /** Zugfolge als Text, wenn die Variante eine hat (nur zum Nachlesen). */
   readonly zuege?: readonly string[];
+  /**
+   * Schlussstellung (FEN, nur das Brett zählt): Die Hülle zeigt sie nach dem Ende, weil diese
+   * Partien ihre Züge nicht in die Partie der App schreiben (Variantenprobe 13.12.2026: sonst
+   * stand nach dem Ende die Grundstellung auf dem Brett).
+   */
+  readonly schluss?: string;
 }
 
 /** Was die Hülle der Komponente gibt. */

@@ -125,7 +125,8 @@ export function Tandembretter({
   const [auswahl, setzeAuswahl] = useState<Auswahl>(null);
   const weiter = (neu: Tandempartie) => {
     const ergebnis = tandemergebnis(neu);
-    if (ergebnis) u.beiEnde(ergebnis, [...neu.zuegeA, ...neu.zuegeB]);
+    u.beiStellung?.(brettFen(neu, "a"));
+    if (ergebnis) u.beiEnde(ergebnis, [...neu.zuegeA, ...neu.zuegeB], brettFen(neu, "a"));
     setzePartie(neu);
   };
   const botDran = !partie.ende && !heldAmZug(partie);

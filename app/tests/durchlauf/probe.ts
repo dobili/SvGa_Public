@@ -75,19 +75,39 @@ async function schliesseHinweise(seite: Page): Promise<void> {
   }
 }
 
-/** Startet Browser und Abenteuer mit dem Stand aus PROBE_STAND auf PROBE_KARTE. */
-export async function starteProbe(name: string): Promise<Probe> {
+/**
+ * Der Stand aus PROBE_STAND auf einer Karte (Eingang der Karte), mit PROBE_VARIABLEN und `variablen`.
+ * Beispiel: standFuer(daten, ordner, "wegDesertSummit.diner", {}) für Funkschach (Variantenprobe).
+ */
+export function standFuer(
+  daten: Spieldaten,
+  ordner: string,
+  karte: string,
+  variablen: Record<string, unknown> = {},
+): Abenteuerstand {
+  const sim = JSON.parse(readFileSync(STAND, "utf8")) as Record<string, unknown>;
+  const datei = join(ordner, `stand-${karte}.json`);
+  const vars = { ...(sim.vars as object), ...VARIABLEN, ...variablen };
+  writeFileSync(datei, JSON.stringify({ ...sim, karte, vars }));
+  return standAus(daten, datei);
+}
+
+/**
+ * Startet Browser und Abenteuer mit dem Stand aus PROBE_STAND auf PROBE_KARTE. `fest`: Karte und
+ * Variablen einer Probe mit festem Ort (Variantenprobe am Varianten-Tisch, 13.12.2026).
+ */
+export async function starteProbe(
+  name: string,
+  fest: { readonly karte?: string; readonly variablen?: Record<string, unknown> } = {},
+): Promise<Probe> {
+  const karte = fest.karte ?? KARTE;
   const ordner = mkdtempSync(join(tmpdir(), `${name}-`));
   const daten = ladeSpieldaten();
-  const sim = JSON.parse(readFileSync(STAND, "utf8")) as Record<string, unknown>;
-  const datei = join(ordner, "stand.json");
-  const vars = { ...(sim.vars as object), ...VARIABLEN };
-  writeFileSync(datei, JSON.stringify({ ...sim, karte: KARTE, vars }));
-  const geladen = standAus(daten, datei);
+  const geladen = standFuer(daten, ordner, karte, fest.variablen);
   const [x, y, richtung = "unten"] = FELD.split(",");
   const blick = richtung as Abenteuerstand["position"]["richtung"];
   const mitFeld: Abenteuerstand = FELD
-    ? { ...geladen, position: { karte: KARTE, x: Number(x), y: Number(y), richtung: blick } }
+    ? { ...geladen, position: { karte, x: Number(x), y: Number(y), richtung: blick } }
     : geladen;
   // PROBE_HELDFIGUR („heldin-0“, „held-0“): mit welcher Figur der Held spielt (Rennprobe).
   const figur = process.env.PROBE_HELDFIGUR as Abenteuerstand["held"]["figur"] | undefined;

@@ -49,6 +49,12 @@
       "art": "gebaeude",
       "zustand": "neu",
       "stil": "modern",
+      "sortierlinie": 175,
+      "teilbereiche": [
+        { "rechteck": [0, 27, 19, 176], "sortierlinie": 175 },
+        { "rechteck": [93, 27, 112, 176], "sortierlinie": 175 },
+        { "rechteck": [19, 27, 93, 76], "sortierlinie": 76 }
+      ],
       "maske_fein": [
         "............................",
         "............................",
@@ -92,24 +98,10 @@
         "............................",
         "............................",
         "............................",
-        "###.....................###.",
-        "............................"
+        "#####..................#####",
+        "####....................####"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        "......."
-      ],
-      "sortierlinie": 172
+      "maske_fein_von_hand": "Neue Traverse (Gemini, Jahrmarkt 13.12.2026): Türme an den vorderen Bühnenecken sortieren am Fuß, der obere Träger mit den Strahlern an seiner Unterkante, liegt also hinter dem Helden auf der Bühne (Befund des Kollisionsprüfers: vordere Traverse schnitt den Helden ab); nur die Turmfüße sperren; in der Szene ohne vorn"
     },
     "n6Lautsprecher": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Medium_Loudspeaker.png",
@@ -541,36 +533,30 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "beschreibung": "Losbude mit Glücksrad von schräg oben: rot-weiß gestreiftes Stoffdach mit Tiefe, zwei Holzpfosten, Holztresen mit leerer Platte, an der Rückwand das Glücksrad mit acht bunten Feldern, rechte Seitenwand im Schatten (Gemini 17.11.2026, Auftrag 12 Variante A; ersetzt das Abziehbild n6BudeLose, Regel 10.71)",
+      "sortierlinie": 79,
       "maske_fein": [
         "....................",
         "....................",
         "....................",
         "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        ".............####...",
-        ".............####...",
-        ".............####...",
-        ".............####...",
-        ".............####...",
-        ".............####...",
-        "..##########.####...",
-        "..##########.####...",
-        ".....#######........",
-        "........####........",
-        "............##......"
+        "..################..",
+        ".##################.",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################..",
+        "..################.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [".....", ".....", "...#.", "...#.", ".###."],
-      "sortierlinie": 60,
-      "teilbereiche": [
-        {"rechteck": [6, 0, 72, 32], "sortierlinie": 73},
-        {"rechteck": [50, 32, 56, 80], "sortierlinie": 72},
-        {"rechteck": [8, 46, 50, 78], "sortierlinie": 70}
-      ]
+      "maske_fein_von_hand": "Neue Bude von vorn (Gemini, Jahrmarkt 13.12.2026): ganz gesperrt unter der Markise, damit hinter ihr kein Gang bleibt (Befund des Kollisionsprüfers, Nische hinter botKiki)"
     },
     "n6Gluecksrad": {
       "quelle": "spiel/eigene/gluecksrad.png",

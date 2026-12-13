@@ -6885,8 +6885,7 @@
       "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
       "blick": "unten",
       "sortierlinie": 18,
-      "maske_fein": ["####", "####", "####", "####", "####", "####", "#..#", "...."],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (Teil 6, Verifizierer Teil 1 ok): Held weder dahinter noch darauf; Szene von S1 vorbereitet (b64c4abe1)"
+      "ohne_maske_fein": "Diner: Mit feiner Maske geht neben der Jukebox die Lücke hinter die Theke auf (Gegenprobe feinmasken_pruefung, RO32); vorher schloss sie eine unsichtbare Bodenkachel"
     },
     "mf12SchaukelstuhlVorn": {
       "quelle": "spiel/eigene/schaukelstuhl_vorn_klar.png",

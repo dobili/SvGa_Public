@@ -204,6 +204,16 @@ describe("Fahrzeuge", () => {
     expect(f?.strecke ?? 0).toBeGreaterThan(14);
   });
 
+  it("kein Einfahren, wenn jemand am Rand auf der Route steht (Route beginnt jenseits des Rands)", () => {
+    const vomRand = {
+      ...HAUPTSTRASSE,
+      punkte: [{ x: -4, y: 21 }, ...HAUPTSTRASSE.punkte.slice(1)],
+    };
+    const v = neuerVerkehr([vomRand], () => 0.99);
+    expect(setzeEin(v, vomRand, (x, y) => x === 2 && y === 21)).toBeNull();
+    expect(setzeEin(v, vomRand, (x, y) => x === 12 && y === 21)).not.toBeNull();
+  });
+
   it("halten Abstand zum Fahrzeug davor", () => {
     const v = neuerVerkehr([HAUPTSTRASSE], () => 0.99);
     const vorn = setzeEin(v, HAUPTSTRASSE, NIEMAND);

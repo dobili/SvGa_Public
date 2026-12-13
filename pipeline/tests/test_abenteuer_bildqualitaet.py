@@ -4,7 +4,8 @@ Dauertest: Zahl der Gemini-Bilder, die zwei oder mehr LimeZu-Grenzen überschrei
 ``OBERGRENZE`` (2.12.2026: vorher 85, nach Nacharbeit und Neuerzeugung 52; 4.12.2026: vorher 52,
 nach der Nacharbeit je Bild mit Sichtprüfung, ``werkzeuge/bildqualitaet_0412.py`` im privaten Paket,
 19; 4.12.2026: vorher 19, nach der Neuerzeugung mit Gemini und Sichtprüfung,
-``werkzeuge/neuerzeugung_0412.py``, 9).
+``werkzeuge/neuerzeugung_0412.py``, 9; 12.12.2026: 0, Bilder, die das Spiel nur als feine Fassung zeigt,
+zählen nicht mehr (die prüft test_abenteuer_fein15), zwei Sichtprüfungen in ``GEPRUEFT``).
 Die Grenze darf nur sinken. Braucht das private Paket (``SVGA_PRIVAT``); die Verfahrenstests laufen
 mit gebauten Bildern.
 """
@@ -28,7 +29,7 @@ from pipeline.abenteuer.pixelraster import (  # noqa: E402
 )
 from pipeline.abenteuer.pixelraster_nach import kante_glaetten, nacharbeiten, umriss_dunkel  # noqa: E402
 
-OBERGRENZE = 9
+OBERGRENZE = 0
 PALETTE = np.array([[40, 60, 40], [80, 140, 70], [120, 180, 90], [90, 60, 40]], np.uint8)
 
 

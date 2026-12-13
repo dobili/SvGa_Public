@@ -54,7 +54,7 @@ Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafeVell #
 
 // ---------------------------------------------------------------- Joss am Abend
 
-// Einstieg am Tisch: hochebene.joss_abend (Figur hochebene.jossAbend).
+// Einstieg am Tisch: hochebene.joss_unterwegs (die Uhr stellt Joss hin, sein Dialog bleibt hochebene.joss).
 === joss_danach ===
 {ausgangHochebeneFalkeJoss:
 - "sieg":

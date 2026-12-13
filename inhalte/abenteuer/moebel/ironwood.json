@@ -2710,6 +2710,8 @@
     },
     "iw18BahnhofMuseum": {
       "quelle": "spiel/eigene/bahnhof_museum.png",
+      "quelle_fein": "spiel/eigene/f15/bahnhof_museum.png",
+      "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
       "dach": [

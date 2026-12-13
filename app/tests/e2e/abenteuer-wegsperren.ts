@@ -11,7 +11,7 @@
  */
 import { expect, type Locator, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND } from "./abenteuer-affe";
-import { feldVon } from "./abenteuer-karte";
+import { feldVon, felderVon } from "./abenteuer-karte";
 
 /** Eine Wegsperre mit allem, was die Tests von ihr wissen müssen. */
 export interface Sperre {
@@ -93,7 +93,8 @@ const S17: Sperre = {
   anlauf: 6,
   voraussetzung: { endeAkt3Gesehen: true },
   stamm: "testteamGitter",
-  erste: "Viehgitter",
+  // Satzteil, der vor und nach dem Tausch Viehgitter → Weidetor (12.12.2026, S1) gleich bleibt.
+  erste: "hinauf zur Meisterschaft",
   // Seit dem Teilen der Zeilen (zwei Sätze je Zeile, 20.11.2026) steht die letzte Zeile bei der Wahl.
   angebot: "Zeig, dass er reicht",
   spaeter: "Das Tor steht morgen auch noch hier.",
@@ -194,9 +195,16 @@ const RUHE_MS = 700;
 /** So lange wartet ein Griff nach einem Fenster, das gerade verschwindet. */
 const KLICK_MS = 1500;
 
-/** Reihe des Wegs direkt über der Figur, die unter dem Weg steht. */
+/**
+ * Reihe des Wegs über der Figur, die unter dem Weg steht: direkt über ihr, höchstens aber die unterste
+ * Reihe des Übergangs. Warum: Im Zedernwald liegt der Übergang seit dem durchgezogenen Gleis
+ * (Dezember 2026) auf den Reihen 13 und 14, Benji steht weiter auf 16; die Reihe 15 endet an der
+ * Wand, der Held kam nie auf den Übergang (Oberflächentests seit 0.3.198 rot).
+ */
 export function wegreihe(sperre: Sperre): number {
-  return feldVon(sperre.karte, sperre.unten).y - 1;
+  const ueber = feldVon(sperre.karte, sperre.unten).y - 1;
+  const unterste = Math.max(...felderVon(sperre.karte, sperre.uebergang).map((f) => f.y));
+  return Math.min(ueber, unterste);
 }
 
 /** Kachel des Übergangs in der Wegreihe („x,y“) und die letzte Kachel davor. */

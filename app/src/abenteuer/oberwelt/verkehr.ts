@@ -20,6 +20,8 @@ export const VORSCHAU = 2;
 export const ABSTAND = 1;
 /** Felder, die zum Anfahren zusätzlich zur VORSCHAU frei sein müssen (Hysterese, 12.12.2026). */
 export const ANFAHRFREI = 1;
+/** So weit beginnen die Routen jenseits des Kartenrands (Felder, S1 12.12.2026). */
+export const RAND_FELDER = 4;
 /** Länge eines Fahrzeugs in Feldern, wenn sein Bild nichts anderes sagt (ein Auto). */
 export const FAHRZEUGLAENGE = 2;
 /** Sichtnähe: so viele Felder um den Kameraausschnitt zählt eine Route als sichtbar. */
@@ -196,6 +198,21 @@ function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
   return f.strecke - f.laenge / 2 >= laenge(f.route); // erst, wenn auch das Heck am Ende ist
 }
 
+/**
+ * Steht jemand auf den ersten Feldern der Route (Anfang jenseits des Rands, RAND_FELDER, dazu Länge
+ * und Vorschau)? Dann fährt kein Wagen ein. Warum (Oberflächentest S17 am Diner, Dezember 2026):
+ * Seit die Routen vier Felder vor dem Rand beginnen, sah der Anfang den Helden am Übergang nicht;
+ * ein Wagen kam herein und hielt direkt vor ihm.
+ */
+function einfahrtBelegt(r: Route, wagen: number, belegt: Belegt): boolean {
+  const bis = Math.min(laenge(r), RAND_FELDER + wagen + VORSCHAU);
+  for (let s = 0; s <= bis; s++) {
+    const feld = feldVon(lageBei(r, s));
+    if (belegt(feld.x, feld.y)) return true;
+  }
+  return false;
+}
+
 /** Setzt ein neues Fahrzeug an den Anfang der Route, wenn der Anfang frei ist. */
 export function setzeEin(
   v: Verkehr,
@@ -203,13 +220,12 @@ export function setzeEin(
   belegt: Belegt,
   haltBei: number | null = null,
 ): Fahrzeug | null {
-  const anfang = feldVon(lageBei(r, 0));
   const bild = r.bilder[Math.floor(v.zufall() * r.bilder.length)] ?? r.art;
   const neu = { laenge: v.laengeVon(bild) };
   const zuNah = v.fahrzeuge.some(
     (f) => f.route.name === r.name && f.strecke < mittenabstand(f, neu),
   );
-  if (belegt(anfang.x, anfang.y) || zuNah) return null;
+  if (einfahrtBelegt(r, neu.laenge, belegt) || zuNah) return null;
   const f: Fahrzeug = {
     id: v.naechsteId++,
     route: r,

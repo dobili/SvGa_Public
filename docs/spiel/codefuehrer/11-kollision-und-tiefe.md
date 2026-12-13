@@ -17,6 +17,11 @@ Jeder Eintrag im Möbelkatalog (`inhalte/abenteuer/moebel/<ort>.json`) kann trag
 - `teilbereiche`: Teile eines Bildes mit eigener Tiefe, etwa ein Dach, das den Helden verdeckt,
   während er vor der Wand steht.
 
+Alle diese Angaben stehen in Spielpixeln, auch bei Einträgen mit feinem Bild (`quelle_fein`,
+`fein` 1,5, 2 oder 2,5). Die App rechnet gemessene Umrisse feiner Bilder mit `inSpielpixeln`
+(`oberwelt/feinbild.ts`) zurück; vorher lagen Sitzplatz und Tiefe bei 11 Sitzmöbeln fein-fach
+verschoben (behoben in 0.3.204).
+
 Die App liest diese Angaben in `oberwelt/feinsperren.ts`, `oberwelt/zeichentiefe.ts`,
 `oberwelt/heldtiefe.ts` und `oberwelt/teilbereiche.ts` (Codeführer „Oberwelt“, Abschnitt
 „Zeichentiefe“). Der Held und alle Figuren stoßen nur mit einem Fußstreifen von 12 × 4 Pixeln an.
@@ -54,7 +59,15 @@ darauf bauen mehrere Prüfungen auf.
   ist durchlaufbar.
 - `konturkollision_tiefe.py` mit `gelaendertiefe.py` und `tiefenordnung.py`: die Z-Prüfung aller
   Karten, gerechnet wie die App. Ein Bild, das man betritt, darf nicht über dem Helden liegen; ein
-  aufrechtes Bild nicht flach unter ihm, wenn er dahinter steht.
+  aufrechtes Bild nicht flach unter ihm, wenn er dahinter steht. Seit 9.12.2026 gehört
+  `flachtiefe.py` dazu: Flache Bilder wie ein Gleis brauchen die Bodenebene, sonst lagen die Figuren
+  auf dem Bahnsteig unter den Schienen. Angesehene Fälle in `konturkollision_tiefe_geprueft.py`.
+- `objektgruppen.py` prüft seit 9.12.2026 auch Spülen und Auflagen über Tresen und Küchenzeilen
+  (`objektgruppen_spuele.py`: Spüle mit dem Fuß an der Vorderkante der Platte).
+- Dauertest Wandfuß (`test_abenteuer_wandfuss.py`, 12.12.2026): Kein Möbel steht mit seinem Fuß auf
+  Wand oder Wasser.
+- Fahrzeuge haben eigene Körper und Tiefen (Codeführer „Verkehr und Fahrzeuge“); unter einer Brücke
+  liegen sie unter dem Deck (`oberwelt/bruecke.ts`).
 - Wege: `figurensperre.py`, `engstelle.py`, `durchlass.py`, `kopfkachel.py`, `fussstreifen.py`,
   `feinmasken_pruefung.py` (Codeführer „Prüfwerkzeuge“).
 

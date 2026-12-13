@@ -34,7 +34,8 @@ function dateiname(zeichen: string): string {
  *
  * Eingaben: FEN-Zeichen, Ecke, Figurensatz, Farbe der Buchfiguren (je nach Brettfarben).
  * Beispiel: Abb. 1.26, weißer Springer f3: im Buchsatz Schattenriss und Navy-Figur, im
- * Satz „klassisch-cburnett“ das Bild figuren/klassisch-cburnett/wN.svg. Sonderfall: unbekanntes Zeichen zeichnet nichts.
+ * Satz „klassisch-cburnett“ das Bild figuren/klassisch-cburnett/wN.svg. Sonderfall: Ein Brettstil
+ * zeichnet jedes Zeichen selbst (auch Märchenfiguren); ohne Stil zeichnet ein unbekanntes nichts.
  */
 export function Figur({
   zeichen,
@@ -51,8 +52,11 @@ export function Figur({
 }) {
   const pfade = FIGURENPFADE[zeichen];
   const Stilfigur = useBrettstil()?.Figur;
-  if (!pfade) return null;
+  // Der Stil zuerst: Falke, Bison und Drache (H, E, D) haben keinen Pfad im Buchsatz, nur die
+  // Pixelfiguren des Abenteuers zeichnen sie. Vorher kam die Prüfung auf den Pfad zuerst, und die
+  // Märchenfiguren standen unsichtbar auf dem Brett (Befund des Autors, Drachenfest 13.12.2026).
   if (Stilfigur) return <Stilfigur zeichen={zeichen} x={x} y={y} />;
+  if (!pfade) return null;
   if (satz !== "buch") {
     return (
       <image

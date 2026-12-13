@@ -26,93 +26,93 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bea": (0, 16, 30, "jugend"),
     "bell": (6, 16, 30, "erwachsen"),
     "benji": (0, 16, 30, "jugend"),
-    "big-joe": (2, 17, 29, "erwachsen"),
-    "blaeser": (1, 17, 30, "erwachsen"),
+    "big-joe": (1, 13, 30, "erwachsen"),  # Kopfneubau 12.12.2026 abends (Probe, Kinn ohne Bart)
+    "blaeser": (1, 13, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "boateng": (2, 14, 30, "alt"),
-    "bot-amaya": (1, 17, 30, "erwachsen"),
+    "bot-amaya": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-arjun": (2, 18, 31, "erwachsen"),
-    "bot-bastian": (1, 18, 30, "erwachsen"),
-    "bot-bodo": (1, 16, 29, "erwachsen"),
-    "bot-clara": (1, 18, 30, "erwachsen"),
-    "bot-david": (2, 17, 29, "erwachsen"),
+    "bot-bastian": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-bodo": (0, 14, 31, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-clara": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-david": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-defne": (1, 18, 30, "erwachsen"),
-    "bot-dennis": (1, 18, 30, "erwachsen"),
+    "bot-dennis": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-derya": (1, 17, 30, "jugend"),
     "bot-doktor-falk": (2, 16, 30, "erwachsen"),  # Kopfneubau 12.12.2026
-    "bot-elias": (2, 18, 29, "erwachsen"),
-    "bot-ella": (1, 18, 30, "erwachsen"),
-    "bot-erik": (1, 17, 30, "erwachsen"),
+    "bot-elias": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-ella": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-erik": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-felix": (1, 17, 29, "jugend"),
     "bot-fiona": (3, 17, 28, "jugend"),
     "bot-fm-duarte": (2, 17, 29, "erwachsen"),
-    "bot-frau-albrecht": (2, 18, 29, "alt"),
-    "bot-frau-demir": (2, 18, 29, "erwachsen"),
+    "bot-frau-albrecht": (2, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-frau-demir": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-frau-hoffmann": (2, 16, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-frau-prof-reich": (2, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026
-    "bot-frau-romero": (1, 18, 30, "erwachsen"),
-    "bot-frau-schulz": (1, 17, 30, "erwachsen"),
+    "bot-frau-romero": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-frau-schulz": (1, 14, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-frau-sommer": (2, 14, 30, "erwachsen"),  # Kopfneubau 12.12.2026
-    "bot-frau-wagner": (2, 17, 29, "erwachsen"),
+    "bot-frau-wagner": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-gm-berglund": (2, 15, 29, "alt"),  # Kopfneubau 12.12.2026
-    "bot-gm-ivanova": (1, 18, 30, "erwachsen"),
+    "bot-gm-ivanova": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-gm-novak": (2, 14, 29, "alt"),  # Kopfneubau 12.12.2026
-    "bot-gm-okoro": (1, 18, 30, "erwachsen"),
+    "bot-gm-okoro": (1, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026 abends (Probe, Kinn ohne Bart)
     "bot-guenter": (2, 14, 30, "alt"),  # Kopfneubau 12.12.2026
     "bot-henry": (5, 17, 26, "kind"),
     "bot-herr-hartmann": (1, 14, 30, "erwachsen"),  # Kopfneubau 12.12.2026
-    "bot-herr-krause": (1, 18, 30, "erwachsen"),
+    "bot-herr-krause": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-herr-kuehn": (2, 15, 29, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-herr-lorenz": (2, 14, 30, "alt"),  # Kopfneubau 12.12.2026
-    "bot-herr-vogel": (1, 17, 30, "alt"),
-    "bot-herr-wolff": (2, 18, 29, "alt"),
-    "bot-herr-yilmaz": (1, 17, 29, "erwachsen"),
+    "bot-herr-vogel": (0, 14, 31, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-herr-wolff": (0, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-herr-yilmaz": (1, 14, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-holger": (1, 14, 30, "erwachsen"),
-    "bot-igor": (1, 18, 30, "erwachsen"),
+    "bot-igor": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-im-becker": (2, 17, 30, "erwachsen"),
-    "bot-im-kraft": (1, 18, 30, "erwachsen"),
-    "bot-im-lindgren": (1, 18, 30, "erwachsen"),
-    "bot-jakob": (1, 17, 30, "erwachsen"),
-    "bot-jana": (1, 18, 30, "erwachsen"),
+    "bot-im-kraft": (0, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-im-lindgren": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-jakob": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-jana": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-johanna": (2, 18, 29, "erwachsen"),
     "bot-juna": (1, 17, 30, "jugend"),
-    "bot-katrin": (1, 17, 30, "erwachsen"),
+    "bot-katrin": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-kiki": (5, 17, 26, "kind"),
     "bot-lars": (2, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026
-    "bot-leyla": (1, 17, 30, "erwachsen"),
+    "bot-leyla": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-lina": (1, 17, 30, "jugend"),
     "bot-lotte": (4, 17, 27, "kind"),
-    "bot-luca": (2, 18, 31, "erwachsen"),
+    "bot-luca": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-luis": (5, 16, 26, "kind"),
     "bot-mara": (1, 18, 30, "erwachsen"),
-    "bot-marco": (2, 17, 30, "erwachsen"),
+    "bot-marco": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-marie": (4, 18, 27, "kind"),
     "bot-mats": (1, 16, 30, "erwachsen"),
-    "bot-melek": (1, 18, 30, "erwachsen"),
+    "bot-melek": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-miriam": (2, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-moritz": (1, 16, 31, "jugend"),
-    "bot-nele": (2, 18, 29, "erwachsen"),
-    "bot-nora": (1, 18, 30, "erwachsen"),
+    "bot-nele": (0, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-nora": (1, 14, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-ole": (1, 17, 30, "erwachsen"),
     "bot-oma-erna": (1, 18, 30, "alt"),
-    "bot-oma-ilse": (2, 17, 30, "alt"),  # Kopfneubau 12.12.2026
-    "bot-onkel-bernd": (1, 18, 30, "erwachsen"),
-    "bot-onkel-otto": (1, 17, 30, "alt"),
-    "bot-opa-heinz": (1, 17, 31, "alt"),
-    "bot-opa-walter": (1, 18, 30, "alt"),
+    "bot-oma-ilse": (1, 15, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-onkel-bernd": (2, 14, 29, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-onkel-otto": (1, 15, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-opa-heinz": (1, 13, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-opa-walter": (1, 13, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-philipp": (1, 16, 30, "erwachsen"),
     "bot-pia": (1, 17, 30, "erwachsen"),
-    "bot-rolf": (1, 17, 30, "erwachsen"),
-    "bot-ronja": (1, 18, 30, "erwachsen"),
+    "bot-rolf": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-ronja": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-samira": (2, 16, 29, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-simon": (1, 16, 29, "erwachsen"),
-    "bot-svenja": (1, 18, 30, "erwachsen"),
+    "bot-svenja": (1, 14, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-tante-hilde": (1, 17, 30, "alt"),
     "bot-tarik": (1, 15, 29, "erwachsen"),
     "bot-tom": (4, 16, 27, "kind"),
-    "bot-trainer-maier": (1, 17, 30, "erwachsen"),
+    "bot-trainer-maier": (1, 13, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-wgm-tanaka": (1, 18, 30, "erwachsen"),
-    "bot-wim-okafor": (1, 18, 30, "erwachsen"),
-    "bot-yusuf": (1, 17, 30, "erwachsen"),
+    "bot-wim-okafor": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-yusuf": (1, 14, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "buck": (2, 14, 30, "erwachsen"),
     "calloway": (1, 13, 29, "alt"),
     "carla": (3, 13, 30, "jugend"),
@@ -123,17 +123,17 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "dale": (5, 16, 29, "erwachsen"),
     "darlene": (2, 15, 29, "erwachsen"),
     "dash": (1, 15, 30, "erwachsen"),
-    "delphine": (1, 17, 30, "erwachsen"),
+    "delphine": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu, Gehen ohne Korb)
     "dex": (1, 17, 30, "jugend"),
-    "dime": (1, 17, 30, "erwachsen"),
-    "dolores": (1, 17, 30, "erwachsen"),
+    "dime": (1, 14, 29, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "dolores": (0, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "dot": (1, 17, 30, "alt"),
     "dunmore": (1, 15, 30, "erwachsen"),
     "earl": (2, 14, 29, "erwachsen"),
     "edna": (1, 17, 30, "alt"),
+    "emmett-bramwell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ezra": (1, 16, 30, "erwachsen"),
     "fenwick": (1, 15, 30, "erwachsen"),
-    "ferris": (2, 11, 30, "erwachsen"),  # S3 12.12.2026, Mütze nicht mitgezählt
     "gideon": (1, 16, 30, "erwachsen"),
     "graham-hale": (0, 15, 30, "erwachsen"),
     "greta": (1, 14, 29, "erwachsen"),
@@ -146,10 +146,10 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "held-0": (2, 16, 30, "jugend"),
     "heldin-0": (1, 15, 30, "jugend"),
     "henri": (1, 15, 29, "erwachsen"),
-    "henrik": (1, 11, 30, "erwachsen"),  # S3 12.12.2026, Kinn unter dem Bart aus der Mundlinie
     "hollis": (5, 16, 29, "erwachsen"),
     "holloway": (2, 16, 29, "erwachsen"),
     "imani": (1, 16, 30, "jugend"),
+    "ines-harrow": (2, 13, 29, "erwachsen"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ivy": (6, 16, 26, "kind"),
     "joggerin": (3, 15, 29, "erwachsen"),
     "jonah": (5, 16, 26, "kind"),
@@ -177,6 +177,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "mutter": (1, 15, 30, "erwachsen"),
     "ngata": (1, 16, 30, "erwachsen"),
     "nia": (1, 15, 30, "kind"),
+    "nita-vell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "nova": (1, 16, 30, "jugend"),
     "odette": (2, 16, 29, "alt"),
     "odile": (1, 16, 30, "erwachsen"),
@@ -193,16 +194,17 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "postreiter": (4, 15, 30, "erwachsen"),
     "pratt": (1, 16, 30, "alt"),
     "priya": (4, 16, 30, "erwachsen"),
-    "pruitt": (5, 19, 30, "alt"),
+    "pruitt": (1, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "rafe-vell": (1, 12, 30, "jugend"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ray": (5, 17, 30, "alt"),
     "ray-castillo": (3, 17, 30, "erwachsen"),
     "remy": (1, 17, 30, "jugend"),
     "rosa": (2, 16, 30, "erwachsen"),
-    "rosie": (1, 18, 30, "erwachsen"),
+    "rosie": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "ruth-keene": (2, 16, 30, "erwachsen"),
     "sam": (1, 15, 30, "jugend"),
     "schaffner": (5, 16, 30, "erwachsen"),
-    "schiffskoch": (5, 19, 31, "erwachsen"),
+    "schiffskoch": (0, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "silas": (2, 15, 30, "alt"),
     "skater-jo": (1, 11, 30, "jugend"),
     "slick": (2, 15, 29, "erwachsen"),
@@ -248,6 +250,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "teague": (2, 14, 28, "alt"),
     "theo": (1, 15, 30, "jugend"),
     "theron": (2, 16, 30, "erwachsen"),
+    "tilly": (1, 15, 29, "kind"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "tobias": (1, 17, 30, "erwachsen"),
     "tomas": (2, 14, 30, "jugend"),
     "turnierleiterin": (1, 15, 29, "erwachsen"),
@@ -258,7 +261,6 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "walt": (1, 13, 30, "erwachsen"),
     "wanderer": (6, 18, 30, "erwachsen"),
     "ward": (1, 15, 29, "alt"),
-    "wren": (3, 12, 30, "erwachsen"),  # S3 12.12.2026, Scheitel unter dem Kletterhelm
     "zeitungsjunge": (5, 16, 26, "kind"),
     "zeitungsleser": (4, 16, 30, "erwachsen"),
     "zoe": (2, 15, 31, "jugend"),

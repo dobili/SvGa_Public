@@ -2544,8 +2544,7 @@
           "karte": "hochebene.felsentuerme",
           "feld": [41, 12],
           "tut": "sitzt",
-          "wenn": "ausgangHochebeneFalkeUndBison != \"\"",
-          "figur": "jossAbend"
+          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
         },
         {
           "art": "freizeit",

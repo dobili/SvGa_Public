@@ -1,3 +1,35 @@
+Stand: 13.12.2026 vormittags (Haupt-Chat): **0.3.209** auf beta. Märchenfiguren (Falke, Bison,
+Drache) standen nach dem Einsetzen unsichtbar auf dem Brett, weil Figur.tsx den Pfad im Buchsatz
+vor dem Brettstil prüfte (Befund des Autors, Drachenfest); jetzt zeichnet der Stil zuerst, Test
+src/ui/brett/Figur.test.tsx. S4 prüft alle Extravarianten mit Fotos (arbeit/variantenprobe/),
+S3 baut die 68 Figuren mit großem Kopf neu und liefert eine Vorschaumappe (Freigabe 13.12.2026).
+
+Stand: 13.12.2026 früh (Haupt-Chat): **0.3.208** auf beta, alle Prüfungen lokal grün (3054
+pytest). Gesamtsimulation läuft wieder bis zum Abspann: Kreidenacht startete nie, weil Mo nur
+abends da ist (`#uhr:abend` wartet jetzt, Belohnung 10 statt 30 Münzen, S2); Wren und Tess am
+Felsbogen, Slick sitzt vor dem Speisewagen, Ansehen-Auslöser in Riverton und im Musikhaus (S1);
+namenzeit, uhrfolge und wirtschaft grün; doppelte Einträge in kopfanteil_gemessen.py entfernt.
+Offen: Kopfneubau der übrigen 68 Figuren wartet auf die Freigabe des Autors (privat
+arbeit/kopfneubau/plan_1212.md); S1 prüft X1 (Dunmore nennt Slick zu früh) und g8 (Ivy).
+
+Stand: 13.12.2026 nachts (Haupt-Chat): **0.3.207** auf beta, alle Prüfungen lokal grün (3053
+pytest). Wartende Figuren kamen nie herein, wenn ihre Bedingung vor dem holenden `#gehe` umschlug
+(Rivalin in der Hütte Summit City und 6 weitere Stellen), neue Prüfung fruehabgang.py (S2);
+Pflaster nur graue Varianten, Stichweg Holzfällerhütte gerade, Holzstapel liegend, Ruben, Henrik,
+Tamsin auf ihren Karten (S1); Diner-Auto wartet bei belegter Einfahrt, Actions-Abenteuertests
+repariert (S4). Nächste Version: S1 9b7a8dba6 (Wren und Tess am Felsbogen, Slick vor dem
+Speisewagen), Gesamtsimulation von S2, Wiki.
+
+Stand: 12.12.2026 nachts (Haupt-Chat): **0.3.206** auf beta. Fahrzeuge passen in ihre Spur
+(S4 fahrzeugpassung.ts und Prüfung verkehrsbreite, S3 Bögen mit Dichte 1,5, Lastwagen-Bogen);
+vier Hütten in Summit City/Lockport im LimeZu-Stil neu (S3); Kopfprobe Okoro und Big Joe
+(Bestand 68, Neubau der übrigen wartet auf die Freigabe des Autors, etwa 1054 Generierungen);
+neue Figuren Henrik, Wren, Tess Ferris, Slick, Tamsin; Kartenbau ohne Befund, 83 Dinge zum
+Ansehen (ansehdinge.py), Tunnelportal Silicon Bay weg, Obergrenzen bildqualitaet, fein15,
+aufzaehlung, lageangabe GEMELDET auf 0 (S1, S2, S3); Musikhaus offen mit Klavier-Auslöser.
+Nächste Version: S2 faf7975b7 (Rivalin in der Hütte, fruehabgang.py, 6 weitere Fälle), S1
+ab725b64f (Pflaster nur grau, Stichweg, Holzstapel, Ruben/Henrik/Tamsin), danach Wiki.
+
 Stand: 12.12.2026 abends (Haupt-Chat): **0.3.205** auf beta. Diner-Gastraum: Durchgang hinter
 die Theke (durchlass war auf 0.3.204 rot, S1). Weiter offen: Playwright Abenteuer (Chromium 2/2,
 WebKit) in Actions rot, Kartenbau-Hinweise Port Delacroix/Maple-Falls-Park, Obergrenzen > 0.

@@ -431,11 +431,6 @@
       "feld": [44, 14],
       "sitzt": "links",
       "zustand": "sitzstuhl"
-    },
-    {
-      "name": "jossAbend",
-      "feld": [41, 12],
-      "sitzt": "unten"
     }
   ],
   "belebung": [

@@ -3484,6 +3484,13 @@
           "name": "figur.zeitungsleser.name",
           "sprite": "figuren/zeitungsleser.png",
           "dialog": "erinnerung-london.zeitungsleser"
+        },
+        {
+          "kennung": "erinnerungLondon.kieseritzky",
+          "name": "figur.kieseritzky.name",
+          "sprite": "figuren/statist.london-herr.png",
+          "dialog": "erinnerung-london.kieseritzky",
+          "wenn": "nicht londonTelegrafGesehen"
         }
       ],
       "ausloeser": [
@@ -5964,20 +5971,14 @@
         {
           "kennung": "hochebene.rafeVell",
           "name": "figur.rafeVell.name",
-          "sprite": "figuren/statist-20.png",
+          "sprite": "figuren/rafe-vell.png",
           "dialog": "hochebene-steintisch.rafe"
         },
         {
           "kennung": "hochebene.nitaVell",
           "name": "figur.nitaVell.name",
-          "sprite": "figuren/statist-30.png",
+          "sprite": "figuren/nita-vell.png",
           "dialog": "hochebene-steintisch.nita"
-        },
-        {
-          "kennung": "hochebene.jossAbend",
-          "name": "figur.joss.name",
-          "sprite": "figuren/joss.png",
-          "dialog": "hochebene.joss_abend"
         }
       ],
       "ausloeser": [
@@ -6336,19 +6337,19 @@
         {
           "kennung": "summitCity.tilly",
           "name": "figur.tilly.name",
-          "sprite": "figuren/statist-38.png",
+          "sprite": "figuren/tilly.png",
           "dialog": "summit-city-drachentisch.tilly"
         },
         {
           "kennung": "summitCity.emmettBramwell",
           "name": "figur.emmettBramwell.name",
-          "sprite": "figuren/statist-12.png",
+          "sprite": "figuren/emmett-bramwell.png",
           "dialog": "summit-city-drachentisch.emmett"
         },
         {
           "kennung": "summitCity.inesHarrow",
           "name": "figur.inesHarrow.name",
-          "sprite": "figuren/statist-09.png",
+          "sprite": "figuren/ines-harrow.png",
           "dialog": "summit-city-drachentisch.ines"
         }
       ],

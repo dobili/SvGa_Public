@@ -28,6 +28,17 @@ die die App je Lage mischt:
   spielen die Spuren als ein Stück.
 - `useTitelmusik.ts`: eine durchgehende Musik unter Startbild und Hauptmenü.
 
+## Kampfmusik und Wechsel
+
+- `kampfmusik.ts` (7.12.2026, Wunsch des Autors „wie bei Pokémon“): ein Kampfthema je Akt läuft in
+  jeder Partie, Clubkämpfe sind Steigerungen davon.
+- `usePartiemusik.ts` (10.12.2026): Die Partie läuft in einer eigenen Vollbildansicht; vorher
+  verließ die Welt dabei das Abenteuer, und die Kampfmusik verstummte. Der Hook hält den Ton der
+  Partie. Geprüft im Oberflächentest `abenteuer-partiemusik.spec.ts`.
+- `musikblende.ts` (10.12.2026): Bei jedem Musikwechsel (Ort, Partie, Kampf, Ende) wird das alte
+  Stück erst bis null leiser, danach das neue langsam lauter; nichts überlagert sich.
+- `glockenschlag.ts`: `#klang:turmuhr` ohne Zahl schlägt so oft, wie die Spieluhr zeigt.
+
 ## Geräusche im Raum
 
 `geraeuschraum.ts` und `raumregie.ts`: Das Dauergeräusch einer Karte liegt leise überall, schwillt
@@ -50,7 +61,8 @@ Quellen schreibt der Kartenbau in die Karte (`pipeline/abenteuer/geraeuschquelle
 - `untertitel.ts`, `untertiteltext.ts`, `Untertitelzeile.tsx`: Geräusche als Text
   („[Tür knarrt]“) für alle, die ohne Ton spielen.
 - Nachladen des Tons: `paket/aktton.ts`; Anzeige in `anbindung/Ladestand.tsx` und
-  `anbindung/Aktton.tsx`.
+  `anbindung/Aktton.tsx`. Den Ton legt beim Paketbau `app/skripte/abenteuerpaket-ton.mjs` ab (seit
+  9.12.2026 aus `baue-abenteuerpaket.mjs` ausgelagert).
 
 ## Musik bauen und prüfen
 

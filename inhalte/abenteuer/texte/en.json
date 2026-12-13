@@ -4449,9 +4449,11 @@
   "faecher.rest.partie": "active",
   "faecher.rest.aus": "off",
   "ort.wegDesertSummit.gastraum": "King's Diner",
+  "figur.tilly.name": "Tilly",
   "figur.rafeVell.name": "Rafe Vell",
   "figur.nitaVell.name": "Nita Vell",
-  "figur.tilly.name": "Tilly",
   "figur.emmettBramwell.name": "Emmett Bramwell",
-  "figur.inesHarrow.name": "Ines Harrow"
+  "figur.inesHarrow.name": "Ines Harrow",
+  "figur.kieseritzky.name": "Kieseritzky",
+  "quest.flashbackLondon.schritt2": "Go to the large clock on the coffeehouse wall and back to the present."
 }

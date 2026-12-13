@@ -81,7 +81,8 @@ export function useBrettstil(): Brettstilvorgabe | null {
   return useSyncExternalStore(
     abonniere,
     () => gesetzt,
-    () => null,
+    // Auch beim Zeichnen ohne Browser (Tests mit dem Server-Renderer) gilt der gesetzte Stil.
+    () => gesetzt,
   );
 }
 

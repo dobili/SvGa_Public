@@ -476,6 +476,68 @@
       ],
       "maske_fein_von_hand": "Kontur (konturkollision_tiefe.py, Phase 2C, 28.11.2026): Basketballkorb am Platzrand: der Fuß des Mastes sperrt, Brett und Korb verdecken den Helden dahinter; vorher flach unter ihm"
     },
+    "hb7BasketballkorbOben": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_Basketball_Net_1.png",
+      "breite": 48,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "sport",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "beschreibung": "Korb am oberen Ende des Platzes, von vorn: Brett und Ring zum Platz, die Stange steht hinter der Grundlinie auf dem Boden (Befund des Autors 13.12.2026, Foto 7: Korb schwebte ohne Stange). LimeZu-Schulpaket wie Basketball_Court_7.",
+      "sortierlinie": 62,
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "....####....",
+        "....####...."
+      ],
+      "maske_fein_von_hand": "Nur der Fuß der Stange sperrt (x 18 bis 28, y 55 bis 62, am vergrößerten Bild gemessen); Brett, Ring und Stange verdecken den Helden dahinter"
+    },
+    "hb7BasketballkorbUnten": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_Basketball_Net_2.png",
+      "breite": 48,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "sport",
+      "blick": "oben",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "beschreibung": "Korb am unteren Ende des Platzes, von hinten: Brett von hinten, Stange vorn auf dem Boden hinter der Grundlinie (Befund des Autors 13.12.2026, Foto 7: unterer Korb fehlte). LimeZu-Schulpaket wie Basketball_Court_7.",
+      "sortierlinie": 61,
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "....####....",
+        "....####...."
+      ],
+      "maske_fein_von_hand": "Nur der Fuß der Stange sperrt (x 18 bis 28, y 55 bis 62, am vergrößerten Bild gemessen); Brett, Ring und Stange verdecken den Helden dahinter"
+    },
     "hb7Felsturm": {
       "quelle": "spiel/eigene/felsturm_rot.png",
       "breite": 48,
@@ -578,7 +640,10 @@
         ".#######.."
       ],
       "sortierlinie": 130,
-      "tuer": [[4, 8], [5, 8]],
+      "tuer": [
+        [4, 8],
+        [5, 8]
+      ],
       "hinweis": "Turnhalle der Schule auf der Hochebene: Backstein, Tonnendach von oben, Fassade von vorn wie LimeZu (Befund 4 vom 7.12.2026: das alte Bild war schräg von links gesehen; Gemini 7.12.2026, werkzeuge/befunde_bilder_0712.py). Doppeltür x 68–91 mit Stufe, Kachelspalten 4–5. Ohne Schild im Bild; das Schild „Turnhalle“ (pd6SchildTurnhalle) hängt über der Tür."
     },
     "sc8PlakatDiplomtag": {

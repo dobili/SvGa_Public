@@ -148,7 +148,7 @@
         "sprite": {
           "description": "Spritesheet im Zusatzpaket (4 Richtungen, 4 Bilder je Richtung)",
           "type": "string",
-          "pattern": "^figuren/[a-z0-9-]+\\.png$"
+          "pattern": "^figuren/[a-z0-9.-]+\\.png$"
         },
         "dialog": {
           "description": "Ink-Knoten beim Ansprechen (Datei.Knoten); die Szene entscheidet selbst nach Spielstand",

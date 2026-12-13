@@ -972,6 +972,17 @@
               }
             }
           ]
+        },
+        {
+          "text": "quest.flashbackLondon.schritt2",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "erinnerung-london.rueckkehr_zurueck"
+          },
+          "ziel": {
+            "karte": "erinnerungLondon.kaffeehaus",
+            "objekt": "rueckkehr"
+          }
         }
       ]
     },

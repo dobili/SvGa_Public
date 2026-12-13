@@ -9,10 +9,11 @@ feinmasken.py, objektform.geformt). Dieser Dauertest fängt jede Tür, vor der d
 
 Regel (Blick von oben-vorn, Fußkörper wie oberwelt/heldkoerper.ts: 12 × 4 Pixel, unten auf der
 Fußlinie): Der Held kommt von unten an eine Sperre, bis sein Fußstreifen ihre Unterkante berührt; seine
-Füße stehen dann 4 Pixel darunter. Der Zugang einer Tür (bauteilregeln, bauteilkanten.zugaenge) gibt
-genau den untersten Zellstreifen (4 Pixel) über der Unterkante der Tür frei. Also stehen die Füße vor
-jeder Tür höchstens auf ihrer Unterkante. Ein Befund ist eine Tür, unter der die Füße mehr als
-TOLERANZ Pixel über ihre Unterkante kommen: „Held steht in der Tür“.
+Füße stehen dann 4 Pixel darunter. Seit der Kollisionsprüfung vom 13.12.2026 (Foto 1 des Autors: Held
+in der Bogentür der Schule, Füße über der Sockelkante) schneidet der Zugang einer Tür (bauteilregeln,
+bauteilkanten.zugaenge) die Fassade nicht mehr auf. Also steht der ganze Fußstreifen vor jeder Tür
+unter ihrer Unterkante, die Füße mindestens STREIFEN_HOEHE Pixel darunter. Ein Befund ist eine Tür,
+unter der die Füße mehr als TOLERANZ Pixel höher kommen: „Held steht in der Tür“.
 
 Eingaben: alle Gebäude (Katalogart ``gebaeude`` oder ``haus``) auf Außenkarten, wie sie in der Szene
 liegen (``objektform.geformt``: Maßstab, Spiegeln); Tür aus den Bauteilen (``tuer``,
@@ -42,12 +43,17 @@ STREIFEN_ZELLEN = 3
 # so viele Pixel dürfen die Füße über die Unterkante der Tür kommen: weniger als eine Zelle, die
 # Rundung skalierter Masken (Maßstab 1,25: Tür bis 115, Zelle bis 112)
 TOLERANZ = 3
+# Höhe des Fußstreifens in Pixeln (eine Zelle): So weit unter der Türunterkante enden die Füße.
+STREIFEN_HOEHE = ZP
 # Wasser im Raster der Szene
 WASSER = "~"
 # Katalogname → Grund, warum der Held hier in die Tür treten darf
 AUSNAHMEN: dict[str, str] = {
     "pd7Villa2": "Tür auf der Veranda: Der Türrahmen der Bauteile schließt die Schwelle mit der Matte ein "
     "(bis Pixel 172), die Wand endet bei 168; die Füße stehen auf der Matte vor der Tür (Ansicht 6.12.2026)",
+    "ld14BlockhuetteGruen": "Bild 80 × 93, Katalog 80 × 80 (bauteile.json, geprüft 28.11.2026): Die Tür "
+    "reicht bis Pixel 84 unter die Maske; die Füße enden an der Maskenunterkante 80, also schon 4 px "
+    "unter der Wand der Hütte, die strenge Regel (13.12.2026) kann dort keine Zelle mehr sperren",
 }
 
 Tuer = tuple[int, int, int, int]
@@ -102,8 +108,9 @@ def befunde_eintrag(name: str, angabe: dict, eintrag: dict, bauteile: dict) -> l
         fuss = reichweite(zellen, (x0, y0, x1, y1))
         # skaliert: eine skalierte Zelle Rundung dazu (skalierte_feine_maske sperrt ab halber Deckung)
         erlaubt = TOLERANZ if massstab == 1 else ZP * massstab + 1
-        if fuss is not None and y1 - fuss > erlaubt and y1 - fuss <= y1 - y0:
-            tief = f"Unterkante der Tür {y1} ({y1 - fuss} Pixel im Haus)"
+        soll = y1 + STREIFEN_HOEHE  # Fußstreifen ganz unter der Tür (13.12.2026)
+        if fuss is not None and soll - fuss > erlaubt and y1 - fuss <= y1 - y0:
+            tief = f"Unterkante der Tür {y1} ({soll - fuss} Pixel zu weit oben)"
             aus.append(f"Tür {t}: Füße kommen bis Pixel {fuss}, {tief}")
     return aus
 

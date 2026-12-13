@@ -287,6 +287,11 @@ def ableiten(teile: list[dict], deckend: set[Zelle] | None = None) -> Ableitung:
     begehbar = set().union(*(zellen(t["rahmen"]) for t in teile if t["typ"] in BEGEHBAR))
     for z in erg.zugaenge:
         erg.sperre -= (zellen(z) & begehbar) - tuerbild
+    # Die Zellreihe mit der Unterkante jeder Tür sperrt ganz, auch wenn die Tür sie nur anschneidet
+    # (zellen() zählt nur Zellen mit der Mitte im Rahmen): Füße ganz unter der Tür (tuerschwelle).
+    for t in (t for t in teile if t["typ"] == "tuer"):
+        x0, _, x1, y1 = t["rahmen"]
+        erg.sperre |= {(x, (y1 - 1) // ZP) for x in range(x0 // ZP, -(-x1 // ZP))}
     if deckend is not None:
         erg.sperre &= deckend
     erg.boden -= erg.sperre

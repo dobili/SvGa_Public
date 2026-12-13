@@ -127,7 +127,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "dale": (5, 16, 29, "erwachsen"),
     "darlene": (2, 15, 29, "erwachsen"),
     "dash": (1, 15, 30, "erwachsen"),
-    "delphine": (1, 17, 30, "erwachsen"),
+    "delphine": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu, Gehen ohne Korb)
     "dex": (1, 17, 30, "jugend"),
     "dime": (1, 14, 29, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "dolores": (0, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)

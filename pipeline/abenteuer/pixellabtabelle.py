@@ -27,6 +27,11 @@ STANDBILD: dict[str, tuple[str, str]] = {
         "Instrument on his",
         "Statisten laufen umher; mit dem Instrument auf dem Rücken bleibt das Bild beim Losgehen gleich.",
     ),
+    "delphine": (
+        "Idle",
+        "Delphine steht mit ihrem Korb; beim Gehen klippte er (Kommentar des Autors 13.12.2026), darum geht sie "
+        "im Zustand ohne Korb.",
+    ),
     "celeste": ("With the skateboard", "Nur dieser Zustand; Céleste trägt das Brett unter dem Arm."),
     "empfangsroboter": (
         "Without the shadow",

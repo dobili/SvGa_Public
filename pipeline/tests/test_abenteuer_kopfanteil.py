@@ -68,7 +68,6 @@ BESTAND = {
     "bot-wgm-tanaka": 0.586,
     "bot-wim-okafor": 0.586,
     "bot-yusuf": 0.552,
-    "delphine": 0.552,
     "dot": 0.552,
     "edna": 0.552,
     "okoro": 0.536,
@@ -77,7 +76,7 @@ BESTAND = {
     "statist.musik": 0.538,
     "tobias": 0.552,
 }
-OBERGRENZE_BESTAND = 58
+OBERGRENZE_BESTAND = 57
 PRIVAT = Path(os.environ.get("SVGA_PRIVAT", ""))
 
 

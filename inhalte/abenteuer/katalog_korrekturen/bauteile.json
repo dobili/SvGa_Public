@@ -23533,8 +23533,8 @@
       },
       {
         "typ": "wand",
-        "rahmen": [3, 44, 40, 63],
-        "hinweis": "Ziegelwand mit zwei Fenstern"
+        "rahmen": [3, 26, 40, 63],
+        "hinweis": "Ziegelwand mit zwei Fenstern, bis unter das Fensterband der Kanzel (Körper; Verifizierer 13.12.2026: mit 44 ergab sich kein Körper, man lief durch die Kanzel)"
       },
       {
         "typ": "treppe",

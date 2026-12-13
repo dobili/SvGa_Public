@@ -586,7 +586,8 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "industrie",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", ".##."]
+      "maske_fein": ["....", "....", "####", "####", "####", "####", "####", ".##."],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv5Leiter": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Stairs.png",
@@ -3517,7 +3518,18 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "blick": "keine"
+      "blick": "keine",
+      "maske_fein": [
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv8GlastuerNord": {
       "quelle": "spiel/eigene/glastuer_nord_doppel.png",
@@ -4640,22 +4652,23 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
+      "hinweis": "Schließfachwand mit neun Fächern (Kartenblick H3) (Gemini D5, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
+      "sortierlinie": 40,
       "maske_fein": [
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        ".###########",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
         "############",
         "############",
         "############",
         "############"
       ],
-      "hinweis": "Schließfachwand mit neun Fächern (Kartenblick H3) (Gemini D5, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
-      "sortierlinie": 40
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv27Kioskstand": {
       "quelle": "spiel/eigene/kioskstand.png",

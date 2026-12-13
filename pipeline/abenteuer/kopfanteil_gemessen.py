@@ -131,6 +131,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "dunmore": (1, 15, 30, "erwachsen"),
     "earl": (2, 14, 29, "erwachsen"),
     "edna": (1, 17, 30, "alt"),
+    "emmett-bramwell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ezra": (1, 16, 30, "erwachsen"),
     "fenwick": (1, 15, 30, "erwachsen"),
     "ferris": (2, 11, 30, "erwachsen"),  # S3 12.12.2026, Mütze nicht mitgezählt
@@ -150,6 +151,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "hollis": (5, 16, 29, "erwachsen"),
     "holloway": (2, 16, 29, "erwachsen"),
     "imani": (1, 16, 30, "jugend"),
+    "ines-harrow": (2, 13, 29, "erwachsen"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ivy": (6, 16, 26, "kind"),
     "joggerin": (3, 15, 29, "erwachsen"),
     "jonah": (5, 16, 26, "kind"),
@@ -177,6 +179,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "mutter": (1, 15, 30, "erwachsen"),
     "ngata": (1, 16, 30, "erwachsen"),
     "nia": (1, 15, 30, "kind"),
+    "nita-vell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "nova": (1, 16, 30, "jugend"),
     "odette": (2, 16, 29, "alt"),
     "odile": (1, 16, 30, "erwachsen"),
@@ -194,6 +197,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "pratt": (1, 16, 30, "alt"),
     "priya": (4, 16, 30, "erwachsen"),
     "pruitt": (1, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "rafe-vell": (1, 12, 30, "jugend"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ray": (5, 17, 30, "alt"),
     "ray-castillo": (3, 17, 30, "erwachsen"),
     "remy": (1, 17, 30, "jugend"),
@@ -248,6 +252,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "teague": (2, 14, 28, "alt"),
     "theo": (1, 15, 30, "jugend"),
     "theron": (2, 16, 30, "erwachsen"),
+    "tilly": (1, 15, 29, "kind"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "tobias": (1, 17, 30, "erwachsen"),
     "tomas": (2, 14, 30, "jugend"),
     "turnierleiterin": (1, 15, 29, "erwachsen"),

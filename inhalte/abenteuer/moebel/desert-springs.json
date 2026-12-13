@@ -6,6 +6,20 @@
       "hoehe": 32,
       "kollision": true
     },
+    "ds30BannerHaengend": {
+      "quelle": "spiel/eigene/banner_meisterschaft_haengend.png",
+      "breite": 128,
+      "hoehe": 64,
+      "kollision": false,
+      "art": "bild",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "blick": "unten",
+      "begehbar": true,
+      "begehbar_grund": "hängt an Seilen unter den Lampenköpfen über Kopfhöhe; darunter frei",
+      "sortierlinie": 63,
+      "beschreibung": "Banner der Meisterschaft zwischen zwei Laternen (mf4Laterne auf den Feldern x und x + 7, gleiche Zeile), an zwei Seilen vom Hals der Laternen; Bild von Laterne zu Laterne, oben bündig mit ihnen, Sortierlinie am Fuß der Laternen: Figuren hinter der Laternenreihe verdeckt es, Figuren davor gehen darüber (Befund des Autors 13.12.2026, Foto 6: Banner lag wie ein Teppich, die Mutter stand darauf; privat werkzeuge/banner_haengend_1312.py)"
+    },
     "ds30PickupAlt": {
       "quelle": "spiel/eigene/pickup_alt.png",
       "quelle_fein": "spiel/eigene/f15/pickup_alt.png",

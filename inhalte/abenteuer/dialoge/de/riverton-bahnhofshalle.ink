@@ -265,7 +265,7 @@ Euer Zug ist weg. Der nächste fährt in fünfzig Minuten. #sprecher:erzaehler #
 Juno schläft auf der Bank ein, den Kopf auf dem Tagebuch. #sprecher:erzaehler
 Durch die hohen Fenster leuchten die sechs Tische im Park, weiß und still. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) erzählt Ambrose nicht mehr; die Uhr führt allein nach London.
-{abschiedGesehen: -> schlag}
+{abschiedGesehen: -> uhr_schlag}
 Ich war auch einmal jung. Das ist lange her. #sprecher:ambrose #stimmung:laechelt
 Er sieht nicht zu den Fenstern. Er sieht hinauf zur Uhr. #sprecher:erzaehler
 Mein Vater baute Klaviere. Für das Holz fuhr er nach London, einmal im Jahr. #sprecher:ambrose #stimmung:nachdenklich
@@ -274,9 +274,11 @@ Ich sollte lernen, wie man Fichte prüft. Man klopft darauf und hört zu. #sprec
 Ich habe nichts gehört. Ich dachte an etwas anderes. #sprecher:ambrose #stimmung:laechelt
 * [„Woran?“]
 * [Zuhören]
-- -> schlag
+- -> uhr_schlag
 
-= schlag
+// Eigener Knoten (Befund des Autors 13.12.2026, Bahnhof Riverton): Die Quest flashbackLondon beginnt
+// erst hier, wo die Erinnerung angeboten wird, nicht schon beim ersten Blick auf die Uhr.
+=== uhr_schlag ===
 ~ uhrAngebotGesehen = true
 // Uhrprüfung (uhrstellen.py, 7.12.2026): „Neunmal“ widersprach der Spieluhr; der Klang schlägt neun, der Text zählt nicht mit.
 Die Uhr schlägt, schwer und langsam. #sprecher:erzaehler #klang:uhr_hufschlag #musik:aus

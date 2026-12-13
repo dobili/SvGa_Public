@@ -11053,7 +11053,7 @@
      "name": "ca7Banner",
      "type": "moebel",
      "x": 480,
-     "y": 464,
+     "y": 482,
      "width": 96,
      "height": 32,
      "rotation": 0,
@@ -11062,12 +11062,17 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 488
+       "value": 506
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "sortierlinie",
+       "type": "int",
+       "value": 46
       }
      ]
     },

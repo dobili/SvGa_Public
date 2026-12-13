@@ -14,10 +14,11 @@
  * anbindung/tischsprecher.ts, anbindung/spruchkarte.ts, anbindung/partieergebnis.ts.
  */
 import { useEffect, useMemo, useRef } from "react";
-import { stellungen, type Partie } from "../../spiel/partie";
+import { stellungen, varianteDer, type Partie } from "../../spiel/partie";
 import { restzeit } from "../../spiel/uhr";
 import type { Gegnerdaten } from "../daten/laden";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
+import { kenntSchach } from "../regeln/tischereignisse";
 import {
   temperamentVon,
   tischplan,
@@ -176,6 +177,7 @@ function usePlan(partie: Partie, ambroseDa: boolean, temperament: Temperament) {
       merkmale: merkmaleDer(partie, temperament),
       // Nur großspurige Gegner haben Zeilen zu „falle“ (Bullies); sonst bleibt es „hinten“.
       fallensteller: temperament === "grossspurig",
+      ohneSchach: !kenntSchach(varianteDer(partie)),
     };
     return tischplan(verlauf, partie.id, ambroseDa);
   }, [partie, ambroseDa, temperament]);

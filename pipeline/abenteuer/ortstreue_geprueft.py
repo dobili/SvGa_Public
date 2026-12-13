@@ -7,9 +7,6 @@ Figur nach Regel 1 am Platz). Neue Funde erst beheben (Fassung mit ``amplatz``, 
 """
 
 GEPRUEFT: dict[str, str] = {
-    # Varianten-Gegner 13.12.2026 (S1): Joss sitzt abends am Steintisch; S2 schreibt die Fassung
-    # {not amplatz: -> joss_abend} in hochebene.joss und streicht dann diesen Eintrag.
-    "einstieg:joss:hochebene.joss": "Fassung am Steintisch folgt mit S2 (Varianten-Gegner, 13.12.2026).",
     "schwenk:turnierleiterin:capital-arena-aussen.arena_ankunft": (
         "Die Ankunft in der Halle liegt am Morgen nach der Hotelnacht (#uhr:morgen in ankunft_zu_fuss); "
         "die Turnierleiterin ist laut Tagesablauf von 6 bis 18 Uhr in der Halle (Spieltest 9.12.2026, "

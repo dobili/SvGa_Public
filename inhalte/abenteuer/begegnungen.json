@@ -1843,8 +1843,12 @@
       "danach": "ironwood-kantine.priya_raeuberschach_danach",
       "gegner": "ironwood.priya",
       "farbe": "zufall",
-      "format": { "art": "partie" },
-      "startstellung": { "art": "grundstellung" },
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
       "kartenErlaubt": false,
       "zaehltFuerApp": false,
       "variante": "raeuberschach"
@@ -1883,6 +1887,96 @@
       "kennung": "summitCity.drachenfest",
       "danach": "summit-city-aussen.drachenfest_danach",
       "gegner": "summitCity.sol",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "drache"
+    },
+    {
+      "kennung": "hochebene.falkeRafe",
+      "danach": "hochebene-steintisch.rafe_danach",
+      "gegner": "hochebene.rafe",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "falkeUndBison"
+    },
+    {
+      "kennung": "hochebene.falkeJoss",
+      "danach": "hochebene-steintisch.joss_danach",
+      "gegner": "hochebene.joss",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "falkeUndBison"
+    },
+    {
+      "kennung": "hochebene.falkeNita",
+      "danach": "hochebene-steintisch.nita_danach",
+      "gegner": "hochebene.nita",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "falkeUndBison"
+    },
+    {
+      "kennung": "summitCity.dracheTilly",
+      "danach": "summit-city-drachentisch.tilly_danach",
+      "gegner": "summitCity.tilly",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "drache"
+    },
+    {
+      "kennung": "summitCity.dracheEmmett",
+      "danach": "summit-city-drachentisch.emmett_danach",
+      "gegner": "summitCity.emmett",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "drache"
+    },
+    {
+      "kennung": "summitCity.dracheInes",
+      "danach": "summit-city-drachentisch.ines_danach",
+      "gegner": "summitCity.ines",
       "farbe": "zufall",
       "format": {
         "art": "partie"

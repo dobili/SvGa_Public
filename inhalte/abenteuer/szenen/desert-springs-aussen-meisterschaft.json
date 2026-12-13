@@ -765,9 +765,11 @@
       "moebel": "mf4Laterne"
     },
     {
-      "feld": [30, 29],
+      "feld": [30, 30],
       "moebel": "ca7Banner",
-      "vorn": true
+      "vorn": true,
+      "versatz": [0, 2],
+      "sortierlinie": 46
     },
     {
       "moebel": "bqParkbank",

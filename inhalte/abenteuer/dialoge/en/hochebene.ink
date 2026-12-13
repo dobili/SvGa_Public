@@ -35,6 +35,8 @@ VAR jossGetroffen = false
 VAR ausgangHochebeneFalkeUndBison = ""
 VAR falkeGeschenkt = false
 VAR varianteFalkeUndBisonGelernt = false
+// Kira nennt den Abend am Steintisch einmal (hochebene-steintisch.ink, Wunsch des Autors 13.12.2026).
+VAR familieAbendErwaehnt = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -129,6 +131,11 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
 - else:
     Kira gathers up the pieces. The hawk came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
     Next time bring it in earlier. Then you'll have it when you need it. #sprecher:kira #stimmung:neutral
+}
+{not familieAbendErwaehnt:
+    ~ familieAbendErwaehnt = true
+    In the evening the whole family comes out here to the stone table. Rafe, Uncle Joss, my grandma. #sprecher:kira #stimmung:laechelt
+    If you wait that long, you can play all of them. You'll lose to Grandma, though. #sprecher:kira #stimmung:lacht
 }
 + [“One more.”]
     ~ beginnePartie("hochebene.falkeUndBison")

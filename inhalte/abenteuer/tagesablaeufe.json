@@ -2544,7 +2544,8 @@
           "karte": "hochebene.felsentuerme",
           "feld": [41, 12],
           "tut": "sitzt",
-          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
+          "wenn": "ausgangHochebeneFalkeUndBison != \"\"",
+          "figur": "jossAbend"
         },
         {
           "art": "freizeit",
@@ -4335,6 +4336,16 @@
       "bloecke": [
         {
           "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "summitCity.aussen",
+          "feld": [39, 32],
+          "tut": "sitzt",
+          "wenn": "drachenfestVorbei",
+          "figur": "solFest"
+        },
+        {
+          "art": "freizeit",
           "von": 6,
           "bis": 10,
           "karte": "summitCity.aussen",
@@ -4354,16 +4365,16 @@
           "von": 18,
           "bis": 21,
           "karte": "summitCity.aussen",
-          "feld": [40, 39],
-          "tut": "sitzt"
+          "feld": [12, 9],
+          "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 1,
           "karte": "summitCity.aussen",
-          "feld": [40, 39],
-          "tut": "sitzt"
+          "feld": [12, 9],
+          "tut": "steht"
         },
         {
           "art": "schlaf",
@@ -4375,8 +4386,8 @@
           "von": 4,
           "bis": 6,
           "karte": "summitCity.aussen",
-          "feld": [40, 39],
-          "tut": "sitzt"
+          "feld": [12, 9],
+          "tut": "steht"
         }
       ]
     },
@@ -7026,56 +7037,6 @@
         }
       ]
     },
-    "rafeVell": {
-      "ort": "hochebene",
-      "kind": false,
-      "bloecke": [
-        {
-          "art": "freizeit",
-          "von": 18,
-          "bis": 21,
-          "karte": "hochebene.felsentuerme",
-          "feld": [40, 14],
-          "tut": "sitzt",
-          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
-        },
-        {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 2
-        }
-      ]
-    },
-    "nitaVell": {
-      "ort": "hochebene",
-      "kind": false,
-      "bloecke": [
-        {
-          "art": "freizeit",
-          "von": 18,
-          "bis": 21,
-          "karte": "hochebene.felsentuerme",
-          "feld": [44, 14],
-          "tut": "sitzt",
-          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
-        },
-        {
-          "art": "zuhause",
-          "von": 8,
-          "bis": 5
-        },
-        {
-          "art": "schlaf",
-          "von": 5,
-          "bis": 8
-        }
-      ]
-    },
     "tilly": {
       "ort": "summitCity",
       "kind": false,
@@ -7101,7 +7062,57 @@
         }
       ]
     },
-    "gusBramwell": {
+    "rafe": {
+      "ort": "hochebene",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "hochebene.felsentuerme",
+          "feld": [40, 14],
+          "tut": "sitzt",
+          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "nita": {
+      "ort": "hochebene",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "hochebene.felsentuerme",
+          "feld": [44, 14],
+          "tut": "sitzt",
+          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
+        },
+        {
+          "art": "zuhause",
+          "von": 8,
+          "bis": 5
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
+        }
+      ]
+    },
+    "emmett": {
       "ort": "summitCity",
       "kind": false,
       "bloecke": [
@@ -7126,7 +7137,7 @@
         }
       ]
     },
-    "inesHarrow": {
+    "ines": {
       "ort": "summitCity",
       "kind": false,
       "bloecke": [

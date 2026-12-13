@@ -5962,16 +5962,22 @@
           "dialog": "herausforderer-8.bot_trainer_maier"
         },
         {
-          "kennung": "hochebene.rafeVell",
-          "name": "figur.rafeVell.name",
+          "kennung": "hochebene.rafe",
+          "name": "figur.rafe.name",
           "sprite": "figuren/statist-20.png",
-          "dialog": "hochebene.rafe"
+          "dialog": "hochebene-steintisch.rafe"
         },
         {
-          "kennung": "hochebene.nitaVell",
-          "name": "figur.nitaVell.name",
+          "kennung": "hochebene.nita",
+          "name": "figur.nita.name",
           "sprite": "figuren/statist-30.png",
-          "dialog": "hochebene.nita"
+          "dialog": "hochebene-steintisch.nita"
+        },
+        {
+          "kennung": "hochebene.jossAbend",
+          "name": "figur.joss.name",
+          "sprite": "figuren/joss.png",
+          "dialog": "hochebene-steintisch.joss_abend"
         }
       ],
       "ausloeser": [
@@ -6215,7 +6221,8 @@
           "sprite": "figuren/sol.png",
           "dialog": "summit-city-aussen.sol",
           "gegner": "summitCity.sol",
-          "wenn": "(nicht wardBleibGesehen oder drachenfestVorbei) und nicht (saison == \"winter\" und abschiedGesehen und solKarteGegeben)"
+          "wenn": "(nicht wardBleibGesehen oder drachenfestVorbei) und nicht (saison == \"winter\" und abschiedGesehen und solKarteGegeben)",
+          "uhr": true
         },
         {
           "kennung": "summitCity.solFest",
@@ -6330,19 +6337,19 @@
           "kennung": "summitCity.tilly",
           "name": "figur.tilly.name",
           "sprite": "figuren/statist-38.png",
-          "dialog": "summit-city-aussen.tilly"
+          "dialog": "summit-city-drachentisch.tilly"
         },
         {
-          "kennung": "summitCity.gusBramwell",
-          "name": "figur.gusBramwell.name",
+          "kennung": "summitCity.emmett",
+          "name": "figur.emmett.name",
           "sprite": "figuren/statist-12.png",
-          "dialog": "summit-city-aussen.gus"
+          "dialog": "summit-city-drachentisch.emmett"
         },
         {
-          "kennung": "summitCity.inesHarrow",
-          "name": "figur.inesHarrow.name",
+          "kennung": "summitCity.ines",
+          "name": "figur.ines.name",
           "sprite": "figuren/statist-09.png",
-          "dialog": "summit-city-aussen.ines"
+          "dialog": "summit-city-drachentisch.ines"
         }
       ],
       "ausloeser": [

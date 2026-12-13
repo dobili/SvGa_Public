@@ -32,6 +32,18 @@ export const PARTIEEREIGNISSE = [
 
 export type Partieereignis = (typeof PARTIEEREIGNISSE)[number];
 
+/**
+ * Varianten ohne Schach: Im Räuberschach darf der König geschlagen werden, ein Schachgebot gibt es
+ * nicht (Regel: docs/spiel/10_Sprueche_Schauplaetze_Varianten.md, Räuberschach). Im Königsrennen ist Schach verboten und
+ * kommt deshalb nie vor.
+ */
+const VARIANTEN_OHNE_SCHACH: ReadonlySet<string> = new Set(["raeuberschach"]);
+
+/** Kennt die Variante (Kennung oder undefined für gewöhnliches Schach) ein Schachgebot? */
+export function kenntSchach(variante: string | undefined): boolean {
+  return variante === undefined || !VARIANTEN_OHNE_SCHACH.has(variante);
+}
+
 /** Ereignisse außerhalb der Halbzüge: Uhr und Ende der Partie. */
 export type Randereignis = "zeitnot" | "sieg" | "remis" | "niederlage" | "zeitsieg";
 
@@ -105,7 +117,7 @@ export function trifftZu(ereignis: Partieereignis, verlauf: Partieverlauf, h: nu
   if (!s) return false;
   const heldZog = verlauf.vomHelden[h - 1] === true;
   const ziehend = heldZog ? verlauf.held : gegner(verlauf.held);
-  const schach = s.nach.regeln?.isCheck() === true;
+  const schach = verlauf.ohneSchach !== true && s.nach.regeln?.isCheck() === true;
   switch (ereignis) {
     case "falle":
       return (

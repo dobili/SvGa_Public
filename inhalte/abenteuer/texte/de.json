@@ -2384,7 +2384,7 @@
   "tisch.verschmitzt.zeitnot.2": "Wenig Zeit, viele Gedanken. Nimm den klarsten.",
   "tisch.verschmitzt.zeitnot.3": "Schnell denken ist auch eine Kunst.",
   "tisch.verschmitzt.zeitnot.stimmung": "laechelt",
-  "tisch.verschmitzt.sieg.1": "Gelöst! Die Partie war ein Rätsel, und du hast es geknackt.",
+  "tisch.verschmitzt.sieg.1": "Gewonnen! Und ich dachte, ich hätte dich durchschaut.",
   "tisch.verschmitzt.sieg.2": "Siehst du? Ich wusste, dass du's findest.",
   "tisch.verschmitzt.sieg.3": "Schön gespielt. Wirklich schön.",
   "tisch.verschmitzt.sieg.stimmung": "lacht",
@@ -4449,9 +4449,9 @@
   "faecher.rest.partie": "aktiv",
   "faecher.rest.aus": "aus",
   "ort.wegDesertSummit.gastraum": "King's Diner",
-  "figur.rafeVell.name": "Rafe Vell",
-  "figur.nitaVell.name": "Nita Vell",
+  "figur.rafe.name": "Rafe Vell",
+  "figur.nita.name": "Nita Vell",
   "figur.tilly.name": "Tilly",
-  "figur.gusBramwell.name": "Gus Bramwell",
-  "figur.inesHarrow.name": "Ines Harrow"
+  "figur.emmett.name": "Emmett Bramwell",
+  "figur.ines.name": "Ines Harrow"
 }

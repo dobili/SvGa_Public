@@ -35,6 +35,12 @@ export interface Ablaufblock {
    * Kira ihm Falke und Bison gezeigt hat; vorher bleibt er in der Werkstatt.
    */
   readonly wenn?: string;
+  /**
+   * Objektname (Figur aus orte.json mit demselben Bild) statt des Personennamens, wenn die Person an
+   * diesem Platz einen eigenen Dialog hat. Beispiel: Joss am Steintisch → "jossAbend"
+   * (hochebene-steintisch.joss_abend), in der Werkstatt "joss".
+   */
+  readonly figur?: string;
 }
 
 /** Ablauf einer Person aus tagesablaeufe.json (nur, was die App braucht). */
@@ -66,6 +72,8 @@ export interface Ortsfigur {
   readonly kennung: string;
   readonly sprite: string;
   readonly wenn?: string;
+  /** `wenn` blendet nur aus und hält nicht fest; die Uhr stellt die Person (Sol, 13.12.2026). */
+  readonly uhr?: boolean;
 }
 
 const STUNDEN_JE_TAG = 24;
@@ -139,7 +147,8 @@ export function festgehaltene(
     const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
     const person = zuordnung.get(name);
     if (!person) continue;
-    if (ziele.has(name) || (f.wenn !== undefined && erfuellt(f.wenn, variablen))) fest.add(person);
+    const haelt = f.wenn !== undefined && f.uhr !== true && erfuellt(f.wenn, variablen);
+    if (ziele.has(name) || haelt) fest.add(person);
   }
   return fest;
 }
@@ -214,8 +223,9 @@ export function standStattSitz(person: string, block: Ablaufblock): readonly num
 }
 
 /** Ein neues Figurenobjekt für die Karte (Pixelkoordinaten wie im Kartenbau). */
-function figurobjekt(name: string, block: Ablaufblock): Kartenobjekt {
-  const stand = standStattSitz(name, block);
+function figurobjekt(person: string, block: Ablaufblock): Kartenobjekt {
+  const name = block.figur ?? person;
+  const stand = standStattSitz(person, block);
   if (stand) {
     const [sx = 0, sy = 0] = stand;
     return { name, type: "figur", x: sx * KACHEL, y: sy * KACHEL, properties: [] };
@@ -302,7 +312,7 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
       block.art,
       amPlatz(block.feld, szenenfelder, a.innen === true),
     );
-    const objekt = eigenes ? { ...eigenes, name: person } : ersatz;
+    const objekt = eigenes ? { ...eigenes, name: ersatz.name } : ersatz;
     neu.push({ ...objekt, properties: [...(objekt.properties ?? []), ...platz] });
   }
   let eingefuegt = false;

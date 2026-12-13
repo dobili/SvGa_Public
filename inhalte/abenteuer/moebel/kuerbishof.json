@@ -567,7 +567,7 @@
       "blick": "unten",
       "zustand": "alt",
       "stil": "klassisch",
-      "hinweis": "Windrad am Kürbishof (Ortsblatt, Klangplan windrad); Bild wie wds6Windrad (Gemini 12.12.2026), Befund des Autors 13.12.2026 Foto 09: der Platzhalter windrad.png wirkte wie ein Abziehbild. In der Szene versatz [-8, -48], damit Fuß und Mitte wie beim alten 48 × 96 bleiben",
+      "hinweis": "Windrad am Kürbishof (Ortsblatt, Klangplan windrad); Bild wie wds6Windrad (Gemini 12.12.2026), Befund des Autors 13.12.2026 Foto 09: der Platzhalter windrad.png wirkte wie ein Abziehbild. In der Szene versatz [-16, 0] auf (24, 0): ganz in der Karte, Fuß über der Scheune, links der Apfelbäume (Kollisionsprüfer 13.12.2026: ragte über den Kartenrand)",
       "maske_fein": [
         "................",
         "................",

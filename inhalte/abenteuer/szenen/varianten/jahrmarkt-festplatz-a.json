@@ -72,6 +72,7 @@
     {
       "moebel": "n6Gestell",
       "feld": [32, 0],
+      "vorn": true,
       "bauteil_ok": true
     },
     {

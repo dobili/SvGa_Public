@@ -31,7 +31,8 @@ VAR annekGetroffen = false
 VAR annekSchachGelernt = false
 VAR diplomtagAufgebaut = false
 VAR jossGetroffen = false
-// Abends sitzt Joss als eigene Figur hochebene.jossAbend am Steintisch (Tagesablauf, Blockfeld figur).
+// Ortstreue (regeln/ortstreue.ts): abends sitzt Joss am Steintisch (Tagesablauf), nicht in der Werkstatt.
+VAR amplatz = true
 VAR jossAbendGetroffen = false
 // Setzt die Hülle nach der Partie gegen Kira (R42).
 VAR ausgangHochebeneFalkeUndBison = ""
@@ -201,9 +202,9 @@ Morgen ist Diplomtag. Komm wieder vorbei, dann erkennst du den Schulhof nicht wi
 
 // ---------------------------------------------------------------- Joss in der Werkstatt
 
-// Abends am Steintisch (Figur hochebene.jossAbend, Varianten-Gegner 13.12.2026): Partie hochebene.falkeJoss, Rückmeldung in
+// Abends am Steintisch (Varianten-Gegner, 13.12.2026): Partie hochebene.falkeJoss, Rückmeldung in
 // hochebene-steintisch.joss_danach.
-=== joss_abend ===
+=== joss_unterwegs ===
 {not jossAbendGetroffen:
     ~ jossAbendGetroffen = true
     Joss sitzt am Steintisch, die Hände frisch geschrubbt. Nur unter den Nägeln ist noch Öl. #sprecher:erzaehler
@@ -219,6 +220,7 @@ Morgen ist Diplomtag. Komm wieder vorbei, dann erkennst du den Schulhof nicht wi
 
 
 === joss ===
+{not amplatz: -> joss_unterwegs}
 {jossGetroffen: -> joss_alltag}
 ~ jossGetroffen = true
 Neben der Schule steht eine offene Werkstatt. Unter dem Schulbus schauen zwei Stiefel hervor. #sprecher:erzaehler

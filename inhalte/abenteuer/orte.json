@@ -5979,12 +5979,6 @@
           "name": "figur.nitaVell.name",
           "sprite": "figuren/nita-vell.png",
           "dialog": "hochebene-steintisch.nita"
-        },
-        {
-          "kennung": "hochebene.jossAbend",
-          "name": "figur.joss.name",
-          "sprite": "figuren/joss.png",
-          "dialog": "hochebene.joss_abend"
         }
       ],
       "ausloeser": [

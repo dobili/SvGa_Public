@@ -160,7 +160,9 @@ function nachUhr(welt, st, karte, objekte, gilt) {
   for (const f of ort.figuren) {
     const p = u.person[f.kennung];
     const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
-    if (p && (ziele.has(name) || (f.wenn && gilt(st, f.wenn)))) fest.add(p);
+    // uhr (13.12.2026): `wenn` blendet nur aus, die Uhr stellt die Person (Sol nach dem Fest).
+    if (p && (ziele.has(name) || (f.wenn && !f.uhr && gilt(st, f.wenn))))
+      fest.add(p);
     // fest_wenn (28.11.2026): Ein Ankunfts- oder Szenendialog beschreibt die Person an ihrem Platz.
     const festWenn = p && u.ablaeufe[p]?.fest_wenn;
     if (festWenn && gilt(st, festWenn)) fest.add(p);
@@ -206,7 +208,13 @@ function nachUhr(welt, st, karte, objekte, gilt) {
       (o.y ?? 0) / KACHEL,
     ]);
     const amplatz = amPlatz(block.feld || [], felder, innen);
-    neu.push({ name: p, typ: "figur", ablauf: block.art, amplatz });
+    // Eigener Dialog am Platz (Block `figur`, 13.12.2026): Joss am Steintisch → jossAbend.
+    neu.push({
+      name: block.figur || p,
+      typ: "figur",
+      ablauf: block.art,
+      amplatz,
+    });
   }
   return [...objekte.filter((o) => !beweglich(o) && !woanders(o)), ...neu];
 }

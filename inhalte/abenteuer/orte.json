@@ -5972,6 +5972,12 @@
           "name": "figur.nitaVell.name",
           "sprite": "figuren/statist-30.png",
           "dialog": "hochebene-steintisch.nita"
+        },
+        {
+          "kennung": "hochebene.jossAbend",
+          "name": "figur.joss.name",
+          "sprite": "figuren/joss.png",
+          "dialog": "hochebene.joss_abend"
         }
       ],
       "ausloeser": [
@@ -6215,7 +6221,8 @@
           "sprite": "figuren/sol.png",
           "dialog": "summit-city-aussen.sol",
           "gegner": "summitCity.sol",
-          "wenn": "(nicht wardBleibGesehen oder drachenfestVorbei) und nicht (saison == \"winter\" und abschiedGesehen und solKarteGegeben)"
+          "wenn": "(nicht wardBleibGesehen oder drachenfestVorbei) und nicht (saison == \"winter\" und abschiedGesehen und solKarteGegeben)",
+          "uhr": true
         },
         {
           "kennung": "summitCity.solFest",

@@ -939,9 +939,8 @@
       "ort": "riverton",
       "haupt": false,
       "start": {
-        "art": "ort",
-        "karte": "riverton.bahnhofshalle",
-        "ausloeser": "grosseUhr"
+        "art": "dialog",
+        "knoten": "riverton-bahnhofshalle.uhr_schlag"
       },
       "schritte": [
         {
@@ -962,6 +961,15 @@
             {
               "art": "muenzen",
               "anzahl": 20
+            }
+          ],
+          "umwege": [
+            {
+              "wenn": "nicht bildschirmtischeGesehen",
+              "ziel": {
+                "karte": "riverton.aussen",
+                "objekt": "bildschirmtische"
+              }
             }
           ]
         }

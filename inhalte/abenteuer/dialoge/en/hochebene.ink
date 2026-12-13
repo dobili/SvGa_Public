@@ -31,8 +31,7 @@ VAR annekGetroffen = false
 VAR annekSchachGelernt = false
 VAR diplomtagAufgebaut = false
 VAR jossGetroffen = false
-// Ortstreue (regeln/ortstreue.ts): abends sitzt Joss am Steintisch (Tagesablauf), nicht in der Werkstatt.
-VAR amplatz = true
+// Abends sitzt Joss als eigene Figur hochebene.jossAbend am Steintisch (Tagesablauf, Blockfeld figur).
 VAR jossAbendGetroffen = false
 // Setzt die Hülle nach der Partie gegen Kira (R42).
 VAR ausgangHochebeneFalkeUndBison = ""
@@ -202,9 +201,9 @@ Tomorrow is Diploma Day. Come by again, you won't recognise the schoolyard. #spr
 
 // ---------------------------------------------------------------- Joss in der Werkstatt
 
-// Abends am Steintisch (Varianten-Gegner, 13.12.2026): Partie hochebene.falkeJoss, Rückmeldung in
+// Abends am Steintisch (Figur hochebene.jossAbend, Varianten-Gegner 13.12.2026): Partie hochebene.falkeJoss, Rückmeldung in
 // hochebene-steintisch.joss_danach.
-=== joss_unterwegs ===
+=== joss_abend ===
 {not jossAbendGetroffen:
     ~ jossAbendGetroffen = true
     Joss sits at the stone table, hands freshly scrubbed. Only under his nails is there still oil. #sprecher:erzaehler
@@ -220,7 +219,6 @@ Tomorrow is Diploma Day. Come by again, you won't recognise the schoolyard. #spr
 
 
 === joss ===
-{not amplatz: -> joss_unterwegs}
 {jossGetroffen: -> joss_alltag}
 ~ jossGetroffen = true
 Next to the school is an open workshop. Two boots stick out from under the school bus. #sprecher:erzaehler

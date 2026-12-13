@@ -159,6 +159,10 @@
           "description": "Kennung im Gegnerverzeichnis, wenn die Figur Schach spielt",
           "$ref": "#/$defs/figurkennung"
         },
+        "uhr": {
+          "description": "Die Bedingung `wenn` blendet die Figur nur ein und aus; hält sie aber nicht fest: Gilt sie, stellt der Tagesablauf die Person nach der Uhr hin (Sol nach dem Drachenfest abends am Drachentisch, 13.12.2026; app/src/abenteuer/regeln/tagesablauf.ts, festgehaltene).",
+          "type": "boolean"
+        },
         "geist": {
           "description": "Die Figur ist ein Geist (Wunsch des Autors, 13.11.2026; bisher Ambrose): auf allen Karten leicht durchsichtig mit kühlem Schimmer und sanftem Schweben, das Porträt im Dialog leicht durchsichtig; in Erinnerungen nicht (app/src/abenteuer/regeln/geist.ts).",
           "type": "boolean"

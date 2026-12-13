@@ -34,6 +34,8 @@ ausschließlich), in ``katalog_korrekturen/bauteile.json``, von Claude am vergr�
   außer wo eine Treppe oder ein anderes begehbares Teil anschließt, und nur dort.
 - **Tür:** Zugang, wenn ihre Unterkante höchstens eine Kachel über dem Fuß des Körpers liegt (frei
   bis zum Fuß) oder ein begehbares Teil an ihrer Schwelle anschließt; sonst verdeckt sie nur.
+  Seit 13.12.2026 (Foto 1 des Autors) schneidet der Zugang die Fassade nicht mehr auf: frei bleiben
+  nur seine Zellen auf begehbaren Teilen außerhalb des Türbilds, die Füße enden an der Sockelkante.
 - **Sortierlinie:** Fuß des Körpers; ohne Körper die Unterkante der Sperre, bei einer ``flaeche``
   deren Mitte, bei einer Tribüne die Oberkante der Sitzstufen. Begehbare Teile über der Linie sind
   ``boden_bereiche``; ohne jede Sperre über begehbarem Grund: ``ebene: "boden"``.
@@ -278,8 +280,13 @@ def ableiten(teile: list[dict], deckend: set[Zelle] | None = None) -> Ableitung:
         if t["typ"] == "flaeche":
             flaechen |= grundzellen(t)
     erg.zugaenge = zugaenge(teile, erg.koerper)
+    # Regel: Kollisionsprüfung des Autors 13.12.2026 (Foto 1, Held in der Bogentür der Schule): Der
+    # Zugang schneidet die Fassade nicht mehr auf. Frei bleiben nur seine Zellen auf begehbaren Teilen
+    # (Podest, Treppe, Veranda) außerhalb des Türbilds; der Türauslöser wirkt vom Feld davor.
+    tuerbild = set().union(*(zellen(t["rahmen"]) for t in teile if t["typ"] == "tuer"))
+    begehbar = set().union(*(zellen(t["rahmen"]) for t in teile if t["typ"] in BEGEHBAR))
     for z in erg.zugaenge:
-        erg.sperre -= zellen(z)
+        erg.sperre -= (zellen(z) & begehbar) - tuerbild
     if deckend is not None:
         erg.sperre &= deckend
     erg.boden -= erg.sperre

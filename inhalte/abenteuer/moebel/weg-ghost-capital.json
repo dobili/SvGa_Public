@@ -445,6 +445,26 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
+      "maske": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".#####.",
+        ".#####.",
+        ".#####.",
+        ".#####.",
+        ".#####.",
+        ".#####.",
+        "..#...."
+      ],
+      "sortierlinie": 228,
+      "boden_bereiche": [[0, 176, 16, 236], [96, 176, 112, 236], [0, 232, 112, 236]],
       "maske_fein": [
         "............................",
         "............................",
@@ -504,34 +524,14 @@
         "....####################....",
         "....####################....",
         "....####################....",
-        "............................",
+        "..........######............",
         "..........#....#............",
         "..........#....#............",
         "..........#....#............",
         "......#####....#######......",
         "..........#....#............"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Sockel in drei Stücke um den Turm geteilt 28.11.2026 (Rollout Akt 4: der Sockelrahmen deckte den Turm, der Turm war begehbar); Seitenstücke als Schwelle",
-      "maske": [
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".#####.",
-        ".#####.",
-        ".#####.",
-        ".#####.",
-        ".#####.",
-        ".#####.",
-        "..#...."
-      ],
-      "sortierlinie": 228,
-      "boden_bereiche": [[0, 176, 16, 236], [96, 176, 112, 236], [0, 232, 112, 236]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Sockel in drei Stücke um den Turm geteilt 28.11.2026 (Rollout Akt 4: der Sockelrahmen deckte den Turm, der Turm war begehbar); Seitenstücke als Schwelle; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (6 Zellen, Zugänge [[42, 232, 64, 236]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gc7Waerterhaus": {
       "quelle": "spiel/serene/serene_51.png",
@@ -573,6 +573,19 @@
       "zustand": "gebraucht",
       "stil": "rustikal",
       "blick": "unten",
+      "maske": [
+        "........",
+        "........",
+        "...#####",
+        "...#####",
+        ".#######",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 152,
       "maske_fein": [
         "................................",
         "................................",
@@ -612,23 +625,10 @@
         "..############################..",
         "..############################..",
         "..############################..",
-        "..#################.....######..",
-        "..#################.....######.."
+        "..############################..",
+        "..############################.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie mf4Bauernhaus, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        "........",
-        "........",
-        "...#####",
-        "...#####",
-        ".#######",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 152
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie mf4Bauernhaus, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (10 Zellen, Zugänge [[78, 152, 98, 160]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gc7LinsenKiste": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Pier_Crates_3.png",
@@ -796,6 +796,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "hinweis": "Fährhaus aus dunklem Holz mit Schieferdach, Tür vorn, Fässer an der Seite (Gemini 15.11.2026)",
+      "maske": [".....", ".###.", ".###.", ".###.", ".###.", "#####"],
+      "sortierlinie": 88,
       "maske_fein": [
         "....................",
         "....................",
@@ -820,11 +822,9 @@
         "...##############...",
         "...##############...",
         "#################.##",
-        "#..#####....#####..."
+        "#..##############..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [".....", ".###.", ".###.", ".###.", ".###.", "#####"],
-      "sortierlinie": 88
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 92, 48, 96]]); Füße bleiben unter der Fassadenunterkante"
     },
     "gcSeefaehreGemini": {
       "quelle": "spiel/eigene/seefaehre_gemini.png",
@@ -854,6 +854,13 @@
       "stil": "klassisch",
       "tuer": [[3, 6]],
       "hinweis": "hölzernes Fährhaus auf Pfählen mit Fahrkartenschalter, Rettungsring und runder weißer Uhr im Giebel, wie die Beschreibung des Seeufers; ersetzt dort gcFaehrhausHolz (Gemini K24, Schnittstelle 26.11.2026)",
+      "maske": [".....", ".###.", "#####", "#####", "#####", "....."],
+      "sortierlinie": 72,
+      "boden_bereiche": [[0, 78, 80, 80]],
+      "teilbereiche": [
+        {"rechteck": [2, 68, 8, 96], "sortierlinie": 88},
+        {"rechteck": [74, 68, 80, 96], "sortierlinie": 88}
+      ],
       "maske_fein": [
         "....................",
         "....................",
@@ -874,20 +881,13 @@
         "..################..",
         "..################..",
         "..################..",
-        "....................",
+        ".............####...",
         "....................",
         "....................",
         "....................",
         ".#................##"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [".....", ".###.", "#####", "#####", "#####", "....."],
-      "sortierlinie": 72,
-      "boden_bereiche": [[0, 78, 80, 80]],
-      "teilbereiche": [
-        {"rechteck": [2, 68, 8, 96], "sortierlinie": 88},
-        {"rechteck": [74, 68, 80, 96], "sortierlinie": 88}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[54, 76, 68, 80]]); Füße bleiben unter der Fassadenunterkante"
     }
   }
 }

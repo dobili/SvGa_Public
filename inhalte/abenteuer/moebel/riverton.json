@@ -660,7 +660,22 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "blick": "unten"
+      "blick": "unten",
+      "maske_fein": [
+        "........",
+        "........",
+        "#######.",
+        "#######.",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "....####"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv5Bett": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/4_Bedroom_Black_Shadow_SIngles_16x16/Bedroom_Black_Shadow_Singles_523.png",
@@ -1185,18 +1200,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "....",
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
         "####",
         "####",
         "####",
         "####",
         "....",
         "...."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv5Bahnsteigtuer": {
       "quelle": "spiel/generic/generic_073.png",
@@ -1352,6 +1368,19 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "blick": "unten",
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 150,
       "maske_fein": [
         "................................",
         "................................",
@@ -1391,23 +1420,10 @@
         "..############################..",
         "..############################..",
         "..############################..",
-        "..####........################..",
+        "..############################..",
         "................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 150
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[24, 154, 56, 158]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv5Wasserturm": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Water_Tower_1.png",
@@ -1463,6 +1479,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
+      "maske": ["...", "###", "###", "###", "###", "###", "###", "#.#"],
+      "sortierlinie": 104,
       "maske_fein": [
         "............",
         "............",
@@ -1491,15 +1509,13 @@
         "############",
         "############",
         "############",
-        "####....####",
+        "############",
         ".###...####.",
         ".###...####.",
         ".###...####.",
         ".###...####."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###", "###", "###", "###", "#.#"],
-      "sortierlinie": 104
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 108, 32, 112]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv5Handyladen": {
       "quelle": "spiel/eigene/laden_perfect_move.png",
@@ -1511,6 +1527,8 @@
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
+      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 120,
       "maske_fein": [
         "....................",
         "....................",
@@ -1542,12 +1560,10 @@
         "####################",
         "####################",
         "####################",
-        "####....############",
+        "####################",
         "####....############"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 122, 34, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv5Baeckerei": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/5_Floor_Modular_Building_Singles_16x16/ME_Singles_Floor_Modular_Building_16x16_Ground_Floor_Bakery_1.png",
@@ -1569,45 +1585,6 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
-      "maske_fein": [
-        "................................",
-        "................................",
-        "................................",
-        "................................",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".##############################.",
-        ".###.......####################.",
-        ".###.......####################.",
-        ".###...................########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": [
         "........",
         "########",
@@ -1619,7 +1596,46 @@
         "########",
         "#.######"
       ],
-      "sortierlinie": 136
+      "sortierlinie": 136,
+      "maske_fein": [
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".##############################.",
+        ".####..................########."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (15 Zellen, Zugänge [[16, 134, 46, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv5Lagerhaus": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Junk_Shack_1.png",
@@ -1631,6 +1647,8 @@
       "zustand": "alt",
       "stil": "industrie",
       "blick": "unten",
+      "maske": ["......", "#####.", "#####.", "#####.", "#####.", "#####."],
+      "sortierlinie": 88,
       "maske_fein": [
         "........................",
         "........................",
@@ -1655,11 +1673,9 @@
         "..###################...",
         "..###################...",
         "..###################...",
-        "...#..............###..."
+        "...##################..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["......", "#####.", "#####.", "#####.", "#####.", "#####."],
-      "sortierlinie": 88
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (14 Zellen, Zugänge [[16, 92, 52, 96], [52, 92, 74, 96]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv5Wohnwagen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Small_1.png",
@@ -1672,6 +1688,10 @@
       "stil": "modern",
       "blick": "unten",
       "tuer": [[2, 6]],
+      "maske": ["......", "#####.", "#####.", "#####.", "######", "##.##."],
+      "sortierlinie": 76,
+      "boden_bereiche": [[30, 78, 50, 84]],
+      "teilbereiche": [{"rechteck": [0, 80, 80, 92], "sortierlinie": 84}],
       "maske_fein": [
         "........................",
         "........................",
@@ -1692,17 +1712,13 @@
         "####################....",
         "#######################.",
         "#######################.",
-        "#######.....###########.",
+        "#######################.",
         "#######.....########....",
         "########...#########....",
         "########...#########....",
         ".......#...#............"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["......", "#####.", "#####.", "#####.", "######", "##.##."],
-      "sortierlinie": 76,
-      "boden_bereiche": [[30, 78, 50, 84]],
-      "teilbereiche": [{"rechteck": [0, 80, 80, 92], "sortierlinie": 84}]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (5 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "rv5Werkstatt": {
       "quelle": "spiel/eigene/werkstatt_albescu.png",
@@ -1714,6 +1730,8 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "blick": "unten",
+      "maske": ["....", "####", "####", "####", "####"],
+      "sortierlinie": 72,
       "maske_fein": [
         "................",
         "................",
@@ -1733,12 +1751,10 @@
         "###############.",
         "###############.",
         "###############.",
-        "####....#######.",
-        "####....#######."
+        "###############.",
+        "###############."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["....", "####", "####", "####", "####"],
-      "sortierlinie": 72
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[18, 74, 32, 80]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv5Schuppen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Brown_Wood_Storage.png",
@@ -1750,6 +1766,8 @@
       "stil": "rustikal",
       "blick": "unten",
       "tuer": [[1, 4]],
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 56,
       "maske_fein": [
         "............",
         "............",
@@ -1766,11 +1784,9 @@
         "###########.",
         "###########.",
         "###########.",
-        ".##.....###."
+        ".##########."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 56
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[14, 60, 34, 64]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv5Pegelhaus": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_White_Wood_Storage.png",
@@ -2577,6 +2593,8 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
+      "maske": ["...", "###", "###", "###", "###", "###", "###", "###", "###", "###", "###", "#.#"],
+      "sortierlinie": 168,
       "maske_fein": [
         "............",
         "............",
@@ -2621,15 +2639,13 @@
         "############",
         "############",
         "############",
-        "####....####",
+        "############",
         ".###...####.",
         ".###...####.",
         ".###...####.",
         ".###...####."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["...", "###", "###", "###", "###", "###", "###", "###", "###", "###", "###", "#.#"],
-      "sortierlinie": 168
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 172, 32, 176]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv8MietshausC": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_7_Example_3.png",
@@ -2661,6 +2677,18 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
+      "maske": [
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 136,
       "maske_fein": [
         "............................",
         "............................",
@@ -2696,22 +2724,10 @@
         "############################",
         "############################",
         "############################",
-        "##################........##",
-        "##################........##"
+        "############################",
+        "############################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 136
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (16 Zellen, Zugänge [[72, 138, 104, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv8Obstkarren": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Fruit_Flowers_Cart_2.png",
@@ -3217,15 +3233,16 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
+        "..####..",
+        "..#..#..",
+        "..####..",
+        "..####..",
         ".######.",
         ".######.",
         "..####..",
         "..####.."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv8Rollkoffer": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Blue_Trolley_1.png",
@@ -3250,6 +3267,28 @@
       "tuer": [
         [10, 15],
         [11, 15]
+      ],
+      "maske": [
+        "......................",
+        "........######........",
+        "........######........",
+        "........#######.......",
+        "........#######.......",
+        "........#######.......",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "#######.##...#.#######"
+      ],
+      "sortierlinie": 232,
+      "teilbereiche": [
+        {"rechteck": [116, 222, 248, 234], "sortierlinie": 226},
+        {"rechteck": [116, 80, 248, 222], "sortierlinie": 224}
       ],
       "maske_fein": [
         "........................................................................................",
@@ -3307,35 +3346,13 @@
         "############################.##############################.############################",
         "############################.##############################.############################",
         "############################.##############################.############################",
-        "############################.##########............########.############################",
-        "############################..#########............#######..############################",
-        "############################...########............######...############################",
+        "############################.##############################.############################",
+        "############################..############################..############################",
+        "############################...##########################...############################",
         "############################................................############################",
         "############################................................############################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "......................",
-        "........######........",
-        "........######........",
-        "........#######.......",
-        "........#######.......",
-        "........#######.......",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "#######.##...#.#######"
-      ],
-      "sortierlinie": 232,
-      "teilbereiche": [
-        {"rechteck": [116, 222, 248, 234], "sortierlinie": 226},
-        {"rechteck": [116, 80, 248, 222], "sortierlinie": 224}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (36 Zellen, Zugänge [[158, 222, 206, 234]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv8Brueckenschatten": {
       "quelle": "spiel/eigene/riverton_brueckenschatten.png",
@@ -3591,6 +3608,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
+      "maske": ["....", "####", "####", "####"],
+      "sortierlinie": 56,
       "maske_fein": [
         "................",
         "................",
@@ -3607,11 +3626,9 @@
         "###############.",
         "###############.",
         "###############.",
-        "########....###."
+        "###############."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["....", "####", "####", "####"],
-      "sortierlinie": 56
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 60, 50, 64]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv8Bahnsteigbank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Lateral_1.png",
@@ -3878,7 +3895,6 @@
       "dach": [44, 28, 44],
       "blick": "unten",
       "stil": "rustikal",
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": ["...", "###", "###", "###"],
       "sortierlinie": 64,
       "maske_fein": [
@@ -3899,10 +3915,11 @@
         "###########.",
         "###########.",
         "###########.",
-        "####....###.",
+        "###########.",
         "............",
         "............"
-      ]
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 68, 32, 72]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv14Pumpenhaus": {
       "quelle": "spiel/eigene/schuppen_rot.png",
@@ -3925,7 +3942,6 @@
       "dach": [44, 28, 44],
       "blick": "unten",
       "stil": "rustikal",
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": ["...", "###", "###", "###"],
       "sortierlinie": 64,
       "maske_fein": [
@@ -3946,10 +3962,11 @@
         "###########.",
         "###########.",
         "###########.",
-        "####....###.",
+        "###########.",
         "............",
         "............"
-      ]
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 68, 32, 72]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv14Bruecke": {
       "quelle": "spiel/eigene/bruecke_strasse_gehweg_laengs_5.png",
@@ -4186,7 +4203,18 @@
       "kollision": true,
       "art": "kiste",
       "zustand": "alt",
-      "stil": "rustikal"
+      "stil": "rustikal",
+      "maske_fein": [
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv14FigurentruheB": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Trunk_Closed_2_16x16.png",
@@ -4195,7 +4223,18 @@
       "kollision": true,
       "art": "kiste",
       "zustand": "alt",
-      "stil": "rustikal"
+      "stil": "rustikal",
+      "maske_fein": [
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv16Schachuhr": {
       "quelle": "spiel/eigene/schachuhr_klein.png",
@@ -4496,7 +4535,7 @@
       "hinweis": "Bildschirmtisch mit dunklem Metallgestell, Bänken mit Beinen und Schatten, Platte leuchtet bläulich (Kartenblick R2, R24, P11) (Gemini D1, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
       "sortierlinie": 16,
       "maske_fein": [
-        "............",
+        "...######...",
         "...######...",
         "##.######.##",
         "############",
@@ -4509,7 +4548,7 @@
         "..########..",
         "...######..."
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv14BildschirmtischAus": {
       "quelle": "spiel/eigene/bildschirmtisch_aus.png",
@@ -4679,6 +4718,8 @@
       "stil": "klassisch",
       "blick": "unten",
       "hinweis": "Schmales Reihenhaus aus Ziegeln mit grüner Tür (Gemini 1.12.2026, Sichtprüfung: zwei gleiche Reihenhäuser)",
+      "maske": ["...", "###", "###", "###", "###", "###", "###", "#.#"],
+      "sortierlinie": 104,
       "maske_fein": [
         "............",
         "............",
@@ -4707,15 +4748,13 @@
         "###########.",
         "###########.",
         "###########.",
-        "####....###.",
+        "###########.",
         ".###...###..",
         ".###...###..",
         ".###...###..",
         ".###...###.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
-      "maske": ["...", "###", "###", "###", "###", "###", "###", "#.#"],
-      "sortierlinie": 104
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[15, 108, 33, 112]]); Füße bleiben unter der Fassadenunterkante"
     },
     "rv12Steintisch": {
       "quelle": "spiel/eigene/pavillon_steintisch.png",
@@ -4730,18 +4769,18 @@
       "stil": "klassisch",
       "blick": "keine",
       "beschreibung": "Langer Steintisch aus hellem Granit auf zwei Steinblöcken, im Maß von rv8Holztisch; die Bretter liegen darauf wie eingelassen (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Pavillon Riverton, Szene 100)",
+      "sortierlinie": 16,
       "maske_fein": [
         "................",
-        "................",
-        "................",
-        "###############.",
-        "###############.",
-        "###############.",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
         "###############.",
         "###############."
       ],
-      "maske_fein_von_hand": "wie rv8Holztisch (Kontur, 28.11.2026)",
-      "sortierlinie": 16
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv12Lastkahn": {
       "quelle": "spiel/eigene/lastkahn.png",

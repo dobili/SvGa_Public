@@ -26,10 +26,12 @@ def test_angefangene_kachel_zaehlt_in_der_feinen_maske():
 
 
 def test_schuppen_sperrt_bis_zur_tuer():
-    # cc27SchuppenBraun: Zugang der Tür (16..32, Unterkante 72) frei ab Pixel 68, Füße bei 72.
+    # cc27SchuppenBraun: Tür 16..32, Unterkante 72 = Unterkante des Bildes. Seit der Kollisionsprüfung
+    # vom 13.12.2026 (Foto 1 des Autors) schneidet der Zugang die Fassade nicht mehr auf: gesperrt bis
+    # 72, die Füße enden mit dem Fußkörper (4 px) bei 76, ganz unter der Fassade.
     angabe = geformt(lade_moebel()["cc27SchuppenBraun"], {"moebel": "cc27SchuppenBraun", "feld": [0, 0]})
     zellen = {(x, y) for y, z in enumerate(angabe["maske_fein"]) for x, c in enumerate(z) if c == "#"}
-    assert reichweite(zellen, (16, 40, 32, 72)) == 72
+    assert reichweite(zellen, (16, 40, 32, 72)) == 76
 
 
 def test_reichweite_ohne_sperre_unter_der_tuer():

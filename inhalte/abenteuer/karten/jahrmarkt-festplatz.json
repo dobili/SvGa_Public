@@ -5428,7 +5428,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,24"
+       "value": "17,25"
       },
       {
        "name": "bis",
@@ -5537,7 +5537,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "24,13"
+       "value": "23,12"
       },
       {
        "name": "bis",

@@ -292,6 +292,21 @@ def _mit_fluegeln(links: int, rechts: int, zaun: list[dict]) -> bool:
     return an(links) and an(rechts)
 
 
+def _durchgang(s: dict) -> bool:
+    """Durchgangsstück eines Zauns („Pass“): seine Latten sitzen im Bild tiefer als die der Nachbarn.
+
+    Warum: Befund des Autors 13.12.2026 (Foto 18, Pferch auf der Hochebene): hb9ZaunPass wirkte 1 bis
+    2 Pixel zu tief; in der Szene sitzt es mit versatz [0, -1] bündig, sein Bildfuß weicht dann ab.
+    """
+    return "Pass" in s["name"]
+
+
+def _zaunfuss(s: dict) -> int:
+    """Fuß eines Zaunteils für die Reihen; ein Durchgangsstück zählt zur nächsten ganzen Kachel."""
+    fuss = s["y"] + s["hoehe"]
+    return round(fuss / K) * K if _durchgang(s) else fuss
+
+
 def pruefe_zaeune(gesetzt: list[dict], moebel: dict) -> list[str]:
     """Zaunreihen ohne Lücke, außer zwischen Endstücken; keine versetzten Teile (10.35).
 
@@ -303,7 +318,7 @@ def pruefe_zaeune(gesetzt: list[dict], moebel: dict) -> list[str]:
     reihen: dict[int, list[dict]] = {}
     for s in zaun:
         if s["breite"] >= s["hoehe"]:
-            reihen.setdefault(s["y"] + s["hoehe"], []).append(s)
+            reihen.setdefault(_zaunfuss(s), []).append(s)
     for fuss, teile in sorted(reihen.items()):
         teile.sort(key=lambda s: s["x"])
         for a, b in zip(teile, teile[1:], strict=False):
@@ -315,7 +330,7 @@ def pruefe_zaeune(gesetzt: list[dict], moebel: dict) -> list[str]:
         for b in zaun:
             anschluss = b["x"] == a["x"] + a["breite"]
             versatz = abs((a["y"] + a["hoehe"]) - (b["y"] + b["hoehe"]))
-            if anschluss and 0 < versatz <= K // 2:
+            if anschluss and 0 < versatz <= K // 2 and not (_durchgang(a) or _durchgang(b)):
                 befunde.append(f"{b['name']} sitzt {versatz} px versetzt neben {a['name']}")
     return befunde
 

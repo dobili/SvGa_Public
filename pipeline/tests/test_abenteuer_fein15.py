@@ -6,7 +6,8 @@ Warum: Entscheidung des Autors 10.12.2026 abends: Alle Gemini-Teile bekommen ein
 
 Die Umstellung läuft in Teilschritten (Rohbild-Fälle, Grenzfälle, Schilder, Flutfassungen,
 Neubestellungen nach der Entscheidung des Autors). Deshalb zählt der Test die Katalogeinträge mit
-Gemini-Bild ohne feine Fassung und hält sie unter OBERGRENZE, die nur sinken darf (Ziel 0).
+Gemini-Bild ohne feine Fassung; seit 12.12.2026 steht jeder mit Grund in
+inhalte/abenteuer/katalog_korrekturen/ohne_feinfassung.json (vorher nur eine Obergrenze).
 Handzeichnungen in der Gemini-Liste (Wert „von Hand gezeichnet“) zählen nicht.
 
 Mit SVGA_PRIVAT prüft der zweite Test die Bildmaße: Die feine Fassung misst 1,5 × die Spielmaße,
@@ -33,9 +34,8 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 WURZEL = Path(__file__).resolve().parents[2]
 GEMINI = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "gemini_bilder.json"
 FEIN = 1.5
-# Stand 12.12.2026 nach der Wahl des Autors zu Mappe 3 (45 Ausnahmen 2× und 2,5×, privat werkzeuge/fein2.py;
-# drei davon ersetzen ein 1×-Bild, Gründe in arbeit/fein2/bericht.json); sinkt nur.
-OBERGRENZE = 77
+# Gemini-Einträge ohne feine Fassung, je mit Grund (Auftrag „alles Offene beheben“, 12.12.2026).
+OHNE_FEIN = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "ohne_feinfassung.json"
 # Wahl des Autors 11.12.2026 (Mappe 2): diese Teile bleiben 1× (Bildname ohne Endung).
 # Kaffeekiosk, Lattentor offen und Waschanlage: Gemini-Neuzeichnung auf der Prüfseite „heute lassen“.
 WAHL_ALT = {
@@ -122,28 +122,32 @@ def ohne_feine_fassung() -> list[str]:
 # Mappe (privat arbeit/fein2/wahl_mappe3.json). Die Zahl der Einträge mit feinerer Fassung steht hier fest,
 # damit keine Ausnahme ohne Wahl hinzukommt.
 AUSNAHMEN_FEINER = {2.0: 40, 2.5: 11}
+# Einträge mit fein 1.5 (Gebäude, Teile der Wahl „heute“ mit 1,5-Fassung; dazu die vier Hütten Summit
+# City, 12.12.2026 abends); steht fest wie oben.
+ANDERTHALB = 225
 
 
 def test_ausnahmen_feiner_nur_nach_mappe3():
     """Einträge mit fein 2 oder 2,5: genau die gewählten (neue Ausnahmen brauchen die Wahl des Autors)."""
     zahlen = {f: sum(1 for e in lade_moebel().values() if e.get("fein") == f) for f in AUSNAHMEN_FEINER}
     assert zahlen == AUSNAHMEN_FEINER
+    assert sum(1 for e in lade_moebel().values() if e.get("fein") == FEIN) == ANDERTHALB
 
 
 def test_gemini_teile_mit_feiner_fassung():
-    offen = ohne_feine_fassung()
-    assert len(offen) <= OBERGRENZE, f"{len(offen)} Gemini-Teile ohne feine Fassung (Obergrenze {OBERGRENZE})"
+    """Jeder Gemini-Eintrag ohne feine Fassung steht mit Grund in OHNE_FEIN, und nur solche stehen dort."""
+    daten = json.loads(OHNE_FEIN.read_text(encoding="utf-8"))
+    gelistet = {n for namen in daten["eintraege"].values() for n in namen}
+    assert set(daten["eintraege"]) <= set(daten["gruende"]), "Gruppe ohne Grund"
+    offen = set(ohne_feine_fassung())
+    assert offen - gelistet == set(), f"ohne feine Fassung und ohne Grund: {sorted(offen - gelistet)}"
+    assert gelistet - offen == set(), f"haben jetzt eine feine Fassung, streichen: {sorted(gelistet - offen)}"
 
 
 def test_wahl_alt_bleibt_einfach():
     # WAHL_GRUND: diese Teile behalten nur ihr 1×-Bild.
     fein = sorted(n for n, e in lade_moebel().items() if "fein" in e and Path(e["quelle"]).stem in WAHL_ALT)
     assert not fein, f"{WAHL_GRUND}: ohne feine Fassung, aber {fein}"
-
-
-def test_obergrenze_ist_knapp():
-    # Sinkt die Zahl, wird die Obergrenze nachgezogen, damit kein Rückschritt unbemerkt bleibt.
-    assert len(ohne_feine_fassung()) == OBERGRENZE
 
 
 @pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")

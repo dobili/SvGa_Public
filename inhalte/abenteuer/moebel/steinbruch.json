@@ -548,6 +548,8 @@
     },
     "st20StollenmundGrau": {
       "quelle": "spiel/eigene/stollenmund_grau.png",
+      "quelle_fein": "spiel/eigene/f15/stollenmund_grau.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": false,

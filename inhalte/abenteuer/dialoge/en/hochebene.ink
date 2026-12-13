@@ -157,7 +157,8 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
 
 === annek_erstes_treffen ===
 ~ annekGetroffen = true
-In front of the school, a woman in a track jacket is shooting hoops. She sinks three in a row and acts like that's normal. #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 23): Annek steht zwischen den Steintischen, nicht am Basketballplatz.
+Between the stone tables in front of the school, a woman in a track jacket is spinning a basketball on one finger. It doesn't fall, and she acts like that's normal. #sprecher:erzaehler
 Annek Vell. Math and P.E., and bus duty on Tuesdays – looking for someone? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
     // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
@@ -258,7 +259,8 @@ Up here everything's dust. #sprecher:joss #stimmung:lacht
 -> END
 
 === werkstatt ===
-{~In the workshop, wrenches hang sorted by size. A radio plays quietly.|On the workbench a half-carved bison lies next to a carburetor.|On the wall, a calendar with the school team's schedule.} #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 21): nur, was man von außen sieht, hört und riecht.
+{~The workshop door is shut. A radio plays faintly through the plank wall.|Outside the door it smells of oil and fresh wood shavings.|A strip of light falls through the cracks in the plank wall. Inside, tools clatter.} #sprecher:erzaehler
 -> END
 
 === aushang ===

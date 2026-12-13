@@ -147,20 +147,32 @@ Das Reisebrett liegt noch zwischen euch, die Figuren in der Grundstellung. {riva
 // wartet {held} an der Aussicht ({rivale} bittet darum).
 === victor_vor_seite ===
 {brueckeBergGesehen: -> victor_seite}
-{brueckeBergGebeten:
-    Noch nicht. Erst wenn die Sonne unten ist. #sprecher:victor #stimmung:nachdenklich
-    -> END
-}
+// Befund des Autors 13.12.2026 (Foto 22): Ansprechen startet das Warten; „noch nicht“ gibt es
+// nicht mehr, weil das Warten zu jeder Zeit geht (die Uhr läuft bis zum Abend, nie über ihn hinaus).
+{brueckeBergGebeten: -> victor_warten_wahl}
 ~ brueckeBergGebeten = true
 Bleib bis Sonnenuntergang. Ich will dir etwas zeigen. #sprecher:victor #stimmung:nachdenklich
-Bis dahin: Die Aussicht ist da drüben. Sie ist besser als jede Eröffnung. #sprecher:victor #stimmung:laechelt
--> END
+-> victor_warten_wahl
+
+=== victor_warten_wahl ===
+{
+- tageszeit == "abend" or tageszeit == "nacht":
+    {rivale} sieht über die Wolken. Jetzt ist es so weit. #sprecher:victor #stimmung:nachdenklich #gehe:victor>held
+    -> victor_seite
+}
+Die Aussicht ist da drüben. Sie ist besser als jede Eröffnung. #sprecher:victor #stimmung:laechelt
++ [Mit {rivale} am Geländer warten]
+    -> aussicht_warten
++ [„Später.“]
+    -> END
 
 === aussicht_warten ===
 ~ brueckeBergGesehen = true
-Du lehnst am Geländer und siehst zu, wie die Gondeln ins Weiß tauchen und wieder auftauchen. Unten am Fels pfeift ein Murmeltier. #sprecher:erzaehler #uhr:15
-Die Wolken wandern. Du zählst Gondeln, dann Gipfel, dann gar nichts mehr. #sprecher:erzaehler #uhr:17
-Hinter dir sagt {rivale}: „Jetzt.“ #sprecher:erzaehler #uhr:18 #gehe:victor>held
+// Uhr nur noch zum Abend (#uhr:abend bleibt abends und nachts stehen, 13.12.2026): #uhr:15 und
+// #uhr:17 sprangen auf den nächsten Tag, wenn man später wartete.
+Du lehnst am Geländer und siehst zu, wie die Gondeln ins Weiß tauchen und wieder auftauchen. Unten am Fels pfeift ein Murmeltier. #sprecher:erzaehler #gehe:held>9,5
+Die Wolken wandern. Du zählst Gondeln, dann Gipfel, dann gar nichts mehr. #sprecher:erzaehler
+Hinter dir sagt {rivale}: „Jetzt.“ #sprecher:erzaehler #uhr:abend #gehe:victor>held
 -> victor_seite
 
 === victor_seite ===
@@ -168,7 +180,7 @@ Hinter dir sagt {rivale}: „Jetzt.“ #sprecher:erzaehler #uhr:18 #gehe:victor>
 {victorGelacht:{rv_Er} hat gelacht, mitten in der Partie. Zum ersten Mal.|Wer gewonnen hat, ist nicht wichtig. {rivale} sieht leichter aus als vorher.} #sprecher:erzaehler #musik:victor.warm
 Ein Hale, der lächelt. Ich habe zu lange gewartet, um das zu sehen. #sprecher:ambrose #stimmung:still
 * [{rv_Ihm} zusehen]
-- Die Sonne kommt unter die Wolken, alles wird rot. #sprecher:erzaehler #uhr:abend #licht:abendrot
+- {tageszeit == "nacht":Über den Wolken stehen die ersten Sterne, das Weiß darunter leuchtet blau.|Die Sonne kommt unter die Wolken, alles wird rot.} #sprecher:erzaehler #uhr:abend #licht:abendrot
 {rivale} greift in die Innentasche der Jacke. Ein Buch, klein und alt, in Leinen gebunden. #sprecher:erzaehler
 Das hat meinem Großvater gehört. Er hat es mir gegeben, als ich sieben war. #sprecher:victor #stimmung:nachdenklich
 Mein Vater weiß nicht, dass ich es habe. #sprecher:victor #stimmung:nachdenklich

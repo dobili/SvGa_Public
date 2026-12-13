@@ -83,9 +83,15 @@ function figurangabe(kennung: string | undefined): Zielangabe | null {
 /** Ein Dialogknoten als Zielangabe: Auslöser oder Figur mit genau diesem Knoten, sonst die Karte. */
 function dialogangabe(knoten: string, daten: Spieldaten): Zielangabe | null {
   const datei = knoten.split(".")[0] ?? "";
+  // Unterknoten (13.12.2026): „uhr_schlag“ hat keinen eigenen Auslöser, aber „uhr“ führt hinein
+  // (Riverton, flashbackLondon beginnt beim Glockenschlag). Erst der Knoten, dann seine Vorsilben.
+  const teile = knoten.split("_");
+  const kandidaten = teile.map((_, i) => teile.slice(0, teile.length - i).join("_"));
   for (const ort of daten.orte) {
     const karte = ort.karten.find((k) => k.datei.endsWith(`/${datei}.json`))?.kennung;
-    const ausloeser = ort.ausloeser.find((a) => a.dialog === knoten);
+    const ausloeser = kandidaten
+      .map((k) => ort.ausloeser.find((a) => a.dialog === k))
+      .find((a) => a !== undefined);
     const ausloeserkarte = ausloeser?.karte ?? karte;
     if (ausloeser) {
       return {

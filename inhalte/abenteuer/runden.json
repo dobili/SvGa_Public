@@ -203,7 +203,8 @@
         "partie": "klassik-unsterbliche",
         "abZug": 19,
         "seite": "white"
-      }
+      },
+      "danach": "erinnerung-london.schlussbild"
     },
     {
       "kennung": "wegRivertonIronwood.tafel",

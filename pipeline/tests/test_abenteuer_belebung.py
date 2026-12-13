@@ -104,7 +104,7 @@ def test_dauertest_statisten_der_spielkarten_stehen_frei() -> None:
     Spielkarten steht in einem Möbel, einer Wand oder im Wasser; Stehende nicht auf Bank oder Stuhl.
     Wie der Kartenbau (kartenbau.py, ``baue``); Varianten zur Wahl (Ordner ``varianten``) nicht."""
     from pipeline.abenteuer.durchgang import betretbare_kacheln
-    from pipeline.abenteuer.kartenbau import GESPERRT, lade, lade_moebel, platziere, raster, sperrfelder
+    from pipeline.abenteuer.kartenbau import GESPERRT, lade, lade_moebel, platziere, raster, standfelder
     from pipeline.abenteuer.kollisionfein import feinlisten
     from pipeline.abenteuer.kollisionspinsel import pinselfelder
 
@@ -117,7 +117,7 @@ def test_dauertest_statisten_der_spielkarten_stehen_frei() -> None:
         gesetzt = platziere(szene, moebel)[0]
         # Wo der Fußkörper zwischen feinen Sperren steht (Deck eines Stegs), ist frei (kartenbau.py).
         betretbar = betretbare_kacheln(raster(szene), gesetzt, szene)
-        belegt = {f: s["name"] for s in gesetzt for f in sperrfelder(s) if f not in betretbar}
+        belegt = {f: s["name"] for s in gesetzt for f in standfelder(s) if f not in betretbar}
         belegt |= {feld: "gemalter Sperre" for feld in pinselfelder(szene)[0] | set(feinlisten(szene)[0])}
         befunde += [f"{pfad.name}: {b}" for b in pruefe_standorte(szene, raster(szene), GESPERRT, belegt)]
     assert befunde == []

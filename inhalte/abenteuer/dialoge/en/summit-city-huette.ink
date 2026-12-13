@@ -210,7 +210,7 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 === ward_laurie ===
 ~ wardLaurieGesagt = true
 In the morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #gehe:mutterHuette>held
-{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #gehe:victorHuette>9,4
+{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #gehe:victorHuette>10,4
 She and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich

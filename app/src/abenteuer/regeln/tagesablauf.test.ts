@@ -268,3 +268,76 @@ describe("Ohne Stuhlbild steht die Figur neben dem Stuhl (Wunsch des Autors, 23.
     expect(standStattSitz("niemand", block)).toBeNull();
   });
 });
+
+describe("Block mit Bedingung (Varianten-Gegner, 13.12.2026)", () => {
+  const joss = {
+    ort: "hochebene",
+    bloecke: [
+      {
+        art: "freizeit",
+        von: 18,
+        bis: 21,
+        karte: "hochebene.felsentuerme",
+        feld: [42, 15],
+        wenn: "falke",
+      },
+      { art: "freizeit", von: 17, bis: 21, karte: "hochebene.schule", feld: [9, 30] },
+    ],
+  };
+
+  it("gilt erst, wenn die Bedingung erfüllt ist, sonst der nächste passende Block", () => {
+    expect(blockZur(joss, 19)?.karte).toBe("hochebene.schule");
+    expect(blockZur(joss, 19, { falke: false })?.karte).toBe("hochebene.schule");
+    expect(blockZur(joss, 19, { falke: true })?.karte).toBe("hochebene.felsentuerme");
+    expect(blockZur(joss, 17, { falke: true })?.karte).toBe("hochebene.schule");
+  });
+});
+
+describe("Eigener Dialog am Platz und Uhr trotz Bedingung (13.12.2026)", () => {
+  const leer = { layers: [{ name: "ausloeser", objects: [] as object[] }] };
+  const ablaeufe = {
+    figuren: {
+      joss: {
+        ort: "hochebene",
+        bloecke: [
+          {
+            art: "freizeit",
+            von: 18,
+            bis: 21,
+            karte: "hochebene.felsentuerme",
+            feld: [41, 12],
+            figur: "jossAbend",
+          },
+          { art: "arbeit", von: 0, bis: 0, karte: "hochebene.schule", feld: [9, 30] },
+        ],
+      },
+    },
+  };
+
+  it("stellt die Person am Platz mit dem Objektnamen aus `figur` hin", () => {
+    const karte = nachTagesablauf(leer, {
+      karte: "hochebene.felsentuerme",
+      stunde: 19,
+      zuordnung: new Map([
+        ["joss", "joss"],
+        ["jossAbend", "joss"],
+      ]),
+      fest: new Set<string>(),
+      ablaeufe,
+    });
+    expect(karte.layers[0]?.objects).toMatchObject([{ name: "jossAbend", x: 656, y: 192 }]);
+  });
+
+  it("`uhr` an der Figur: die erfüllte Bedingung hält nicht fest", () => {
+    const figuren = [
+      { kennung: "summitCity.sol", sprite: "figuren/sol.png", wenn: "da", uhr: true },
+      { kennung: "summitCity.solFest", sprite: "figuren/sol.png", wenn: "fest" },
+    ];
+    const z = new Map([
+      ["sol", "sol"],
+      ["solFest", "sol"],
+    ]);
+    expect(festgehaltene(figuren, z, new Set(), { da: true }).has("sol")).toBe(false);
+    expect(festgehaltene(figuren, z, new Set(), { fest: true }).has("sol")).toBe(true);
+  });
+});

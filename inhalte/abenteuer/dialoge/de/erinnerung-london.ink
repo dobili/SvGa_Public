@@ -152,6 +152,31 @@ Schwarz schlägt einen Turm. Einfach so, einen ganzen Turm. #sprecher:erzaehler 
     Die Uhr an der Wand tickt. Die Partie wartet nicht ewig, aber eine Weile. #sprecher:erzaehler
     -> END
 
+// Befund des Autors 13.12.2026 (Erinnerung London): Nach dem Mitraten geschah nichts; das Schlussbild
+// und der Rückweg hingen an der Wanduhr, zu der nichts im Text führte. Jetzt ist dieser Knoten das
+// `danach` der Runde (runden.json): Ergebnis, Matt am Tisch, Kieseritzky läuft sichtbar zur Südtür
+// hinaus (#gehe in den Übergang, orte.json wenn „nicht londonTelegrafGesehen“), Ambrose zeigt zur Uhr.
+=== schlussbild ===
+{not flashbackLondonBestanden:
+    {not abschiedGesehen:
+        Fast. Sieh noch einmal hin, bevor er zieht. #sprecher:ambrose #stimmung:jung
+    - else:
+        Am Tisch in der Mitte warten alle auf den nächsten Zug. #sprecher:erzaehler
+    }
+    -> schachtisch_wahl
+}
+{londonTelegrafGesehen: -> uhr_zeigen}
+{not abschiedGesehen:
+    Genau so. Du hast es gesehen, bevor er gezogen hat. #sprecher:ambrose #stimmung:jung
+}
+~ londonSchlussGesehen = true
+Der große Mann zieht seinen König ein Feld nach vorn, als träte er einem Besucher entgegen. #sprecher:erzaehler
+Ein Springerschach, dann gibt er die Dame. Zuletzt gleitet ein Läufer ein einziges Feld, und es ist vorbei. #sprecher:erzaehler #musik:aus
+Matt. Mit drei kleinen Figuren, gegen eine ganze Armee, die nie aufgewacht ist. #sprecher:erzaehler #pause:2
+Niemand sagt etwas. #sprecher:erzaehler
+* [Warten]
+- -> rueckkehr_telegraf
+
 // ---------------------------------------------------------------- Rückkehr
 
 === rueckkehr ===
@@ -177,9 +202,8 @@ Niemand sagt etwas. #sprecher:erzaehler
 - -> rueckkehr_telegraf
 
 === rueckkehr_telegraf ===
-~ londonTelegrafGesehen = true
 Der Verlierer steht auf, der nervöse kleine Mann, und er strahlt über das ganze Gesicht. #sprecher:erzaehler #klang:lachen_kieseritzky
-Er schüttelt dem anderen die Hand mit beiden Händen, ruft etwas auf Französisch und läuft zur Tür, ohne Hut. #sprecher:erzaehler #musik:london.lauf
+Er schüttelt dem anderen die Hand mit beiden Händen, ruft etwas auf Französisch und läuft zur Tür, ohne Hut. #sprecher:erzaehler #musik:london.lauf #gehe:kieseritzky>tuer
 {abschiedGesehen:
     Er läuft zum Telegrafenamt, um seine eigene Niederlage nach Paris zu melden. Weil sie so schön war. #sprecher:erzaehler #pause:2
 - else:
@@ -190,13 +214,29 @@ Er schüttelt dem anderen die Hand mit beiden Händen, ruft etwas auf Französis
     Und ich dachte: Das. Das will ich. #sprecher:ambrose #stimmung:nachdenklich
     Eine Partie, für die der Verlierer zum Telegrafenamt läuft. #sprecher:ambrose #stimmung:laechelt #pause:2
 }
+~ londonTelegrafGesehen = true
+-> uhr_zeigen
+
+=== uhr_zeigen ===
+{not abschiedGesehen:
+    Die Uhr dort an der Wand. Sie tickt wie die in Riverton. Komm, sie bringt uns zurück. #sprecher:ambrose #stimmung:laechelt #schwenk:rueckkehr
+- else:
+    An der Wand tickt eine große Uhr, genau wie die Bahnhofsuhr in Riverton. #sprecher:erzaehler #schwenk:rueckkehr
+}
 -> rueckkehr_wahl
 
 === rueckkehr_wahl ===
 * [Zurück in die Gegenwart]
     Das Braun wird blasser. Die Stimmen werden zu Hall. #sprecher:erzaehler #musik:aus #geraeusch:aus
-    ~ reise("riverton.bahnhofshalle", "grosseUhr")
-    -> END
+    -> rueckkehr_zurueck
 * [Noch bleiben]
     -> END
 
+// Questschritt 2 von flashbackLondon (13.12.2026): Zurück in die Gegenwart.
+=== rueckkehr_zurueck ===
+~ reise("riverton.bahnhofshalle", "grosseUhr")
+-> END
+
+=== kieseritzky ===
+Der kleinere der beiden Männer sieht nicht auf. Er hat nur Augen für das Brett. #sprecher:erzaehler
+-> END

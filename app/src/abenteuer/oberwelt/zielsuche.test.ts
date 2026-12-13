@@ -276,11 +276,20 @@ describe("verfolgtesZiel (Pfeil nur auf Wunsch, 19.11.2026)", () => {
   });
 
   it("Erinnerung: nach dem Schrittziel kommt der Einstieg der Quest (Befund 10.12.2026)", () => {
-    const london = mitVerfolgung([quest("riverton.flashbackLondon")], "riverton.flashbackLondon");
+    const london = {
+      ...stand([quest("riverton.flashbackLondon")], { bildschirmtischeGesehen: true }),
+      verfolgteQuest: "riverton.flashbackLondon",
+    };
     expect(verfolgteZiele(london, daten)).toEqual([
       { karte: "erinnerungLondon.kaffeehaus", objekt: "schachtisch" },
-      { karte: "riverton.bahnhofshalle", objekt: "grosseUhr" },
+      { ort: "riverton", karte: "riverton.bahnhofshalle", objekt: "grosseUhr" },
     ]);
     expect(verfolgtesZiel(london, daten)).toEqual(verfolgteZiele(london, daten)[0]);
+    // Alter Stand ohne Bildschirmtische (Befund des Autors 13.12.2026): erst der Umweg in den Park.
+    const alt = mitVerfolgung([quest("riverton.flashbackLondon")], "riverton.flashbackLondon");
+    expect(verfolgteZiele(alt, daten)[0]).toEqual({
+      karte: "riverton.aussen",
+      objekt: "bildschirmtische",
+    });
   });
 });

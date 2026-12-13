@@ -160,7 +160,9 @@ function nachUhr(welt, st, karte, objekte, gilt) {
   for (const f of ort.figuren) {
     const p = u.person[f.kennung];
     const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
-    if (p && (ziele.has(name) || (f.wenn && gilt(st, f.wenn)))) fest.add(p);
+    // uhr (13.12.2026): `wenn` blendet nur aus, die Uhr stellt die Person (Sol nach dem Fest).
+    if (p && (ziele.has(name) || (f.wenn && !f.uhr && gilt(st, f.wenn))))
+      fest.add(p);
     // fest_wenn (28.11.2026): Ein Ankunfts- oder Szenendialog beschreibt die Person an ihrem Platz.
     const festWenn = p && u.ablaeufe[p]?.fest_wenn;
     if (festWenn && gilt(st, festWenn)) fest.add(p);
@@ -177,7 +179,8 @@ function nachUhr(welt, st, karte, objekte, gilt) {
       fest.delete(p);
     }
   }
-  const woanders = (o) => o.typ === "figur" && anderswo.has(u.person[`${ort.kennung}.${o.name}`]);
+  const woanders = (o) =>
+    o.typ === "figur" && anderswo.has(u.person[`${ort.kennung}.${o.name}`]);
   const beweglich = (o) => {
     const p = o.typ === "figur" && u.person[`${ort.kennung}.${o.name}`];
     // Nur im Heimatort zählt die Uhr; anderswo stellt die Geschichte (Mama in Ironwood).
@@ -192,15 +195,26 @@ function nachUhr(welt, st, karte, objekte, gilt) {
   const neu = [];
   for (const p of u.aufKarte[karte] || []) {
     if (fest.has(p) || fort.has(p) || anderswo.has(p)) continue;
-    const block = u.ablaeufe[p].bloecke.find((b) => imBlock(b, st.stunde));
+    const block = u.ablaeufe[p].bloecke.find(
+      (b) => imBlock(b, st.stunde) && (!b.wenn || gilt(st, b.wenn)),
+    );
     if (block?.karte !== karte) continue;
     // Ortstreue (regeln/tagesablauf.ts, nachTagesablauf): Steht der Block am Platz der Szene?
     const eigene = objekte.filter(
       (o) => o.typ === "figur" && u.person[`${ort.kennung}.${o.name}`] === p,
     );
-    const felder = eigene.map((o) => [(o.x ?? 0) / KACHEL, (o.y ?? 0) / KACHEL]);
+    const felder = eigene.map((o) => [
+      (o.x ?? 0) / KACHEL,
+      (o.y ?? 0) / KACHEL,
+    ]);
     const amplatz = amPlatz(block.feld || [], felder, innen);
-    neu.push({ name: p, typ: "figur", ablauf: block.art, amplatz });
+    // Eigener Dialog am Platz (Block `figur`, 13.12.2026): Joss am Steintisch → jossAbend.
+    neu.push({
+      name: block.figur || p,
+      typ: "figur",
+      ablauf: block.art,
+      amplatz,
+    });
   }
   return [...objekte.filter((o) => !beweglich(o) && !woanders(o)), ...neu];
 }
@@ -268,8 +282,10 @@ function stelleUhr(st, tags) {
     if (!Number.isInteger(ziel)) continue;
     const danach = (st.stunde - ziel + STUNDEN) % STUNDEN;
     // Abend und Nacht bis vor DUNKEL_BIS wie in regeln/spieluhr.ts (Spieltest 8.12.2026 abends).
-    const dunkel = ziel >= ZIELE.abend && (st.stunde >= ziel || st.stunde < DUNKEL_BIS);
-    const gleich = phase(st.stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN || dunkel;
+    const dunkel =
+      ziel >= ZIELE.abend && (st.stunde >= ziel || st.stunde < DUNKEL_BIS);
+    const gleich =
+      phase(st.stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN || dunkel;
     const bleibt = m[2] === undefined && name !== undefined && gleich;
     if (!bleibt) st.stunde = ziel % STUNDEN;
   }
@@ -287,14 +303,20 @@ function warte(st) {
  * an; sonst spielte er nach jeder Partie mit geändertem Stand endlos Revanchen.
  */
 function schonHerausgefordert(st, name, welt) {
-  if (!/^bot[A-Z]/.test(name) || st.vars["getroffenB" + name.slice(1)] !== true) return false;
+  if (!/^bot[A-Z]/.test(name) || st.vars["getroffenB" + name.slice(1)] !== true)
+    return false;
   // Ausnahme (Nach dem Abspann, 5.12.2026): Ist der Bot Ziel des laufenden Schritts einer Quest
   // (Nora und das Gästebuch, ghostTown.steinName) oder eines seiner Umwege (Die übrigen Säcke:
   // Brief an Opa Heinz), spricht ihn der Spieler wieder an.
   return !(st.staende || []).some((s) => {
     const q = !s.fertig && welt?.quests.find((x) => x.kennung === s.k);
     const sch = q && q.schritte[s.i];
-    return sch && [sch.ziel, ...(sch.umwege || []).map((u) => u.ziel)].some((z) => z?.objekt === name);
+    return (
+      sch &&
+      [sch.ziel, ...(sch.umwege || []).map((u) => u.ziel)].some(
+        (z) => z?.objekt === name,
+      )
+    );
   });
 }
 

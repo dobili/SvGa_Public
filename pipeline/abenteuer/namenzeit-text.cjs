@@ -105,6 +105,27 @@ function erwaehnt(text, tabelle) {
 /** Stellt der Satz jemanden vor („Das ist Mae“, „heißt …“, „namens …“)? Dann lernt der Spieler den Namen. */
 const EINFUEHRUNG = /\b(das ist|dies ist|heißt|heiße|heißen|namens|genannt|nennt sich|nennen|mein Name|vorstellen|stellt .{1,30} vor)\b/i;
 
+/**
+ * Rollen und Verwandtschaft, mit denen eine Figur eine dritte Person vorstellt (12.12.2026): „Mein Bruder
+ * Luis“, „Remy ist mein Enkel“, „Earl, dem Fernfahrer“, „Trainer Maier“. Dann kennt der Spieler die Person
+ * als die, die sie ist; der Name ist eingeführt wie mit „das ist“.
+ */
+const ROLLE =
+  "(?:Zwillings)?(?:Bruder|Schwester|Tochter|Sohn|Enkel(?:in)?|Cousin(?:e)?|Freund(?:in)?|Frau|Mann|Opa|Oma|" +
+  "Tante|Onkel|Nichte|Neffe|Mutter|Vater|Mama|Papa|Großmeisterin|Großmeister|Trainer(?:in)?|Betreuer(?:in)?|" +
+  "Kolleg(?:e|in)|Chef(?:in)?|Vorarbeiter(?:in)?|Lehrer(?:in)?|Fernfahrer(?:in)?|Uhrmacher(?:in)?|Rangerin|Ranger|Schmied)";
+
+/**
+ * Stellt der Satz die Person mit Namen `wort` über Rolle oder Verwandtschaft vor?
+ * Beispiel: mitRolle("Mein Bruder Luis denkt ewig.", "Luis") → true; mitRolle("Frag Luis.", "Luis") → false.
+ */
+function mitRolle(text, wort) {
+  const n = wort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const davor = new RegExp(`\\b${ROLLE}\\s+(?:[A-ZÄÖÜ][\\wäöüß.]*\\s+){0,2}${n}\\b`);
+  const danach = new RegExp(`\\b${n},?\\s+(?:ist\\s+)?(?:mein|meine|meinem|meinen|unser|unsere|ihr|ihre|sein|seine|der|die|dem|den|ein|eine)\\s+(?:\\w+\\s+){0,2}${ROLLE}`);
+  return davor.test(text) || danach.test(text);
+}
+
 /** Der Sprecher aus den Tags. Beispiel: ["sprecher:mae", "stimmung:froh"] → „mae“. */
 function sprecherAus(tags) {
   const tag = (tags || []).find((t) => t.trim().startsWith("sprecher:"));
@@ -205,6 +226,7 @@ function zeitfunde(text, stunde) {
 
 module.exports = {
   EINFUEHRUNG,
+  mitRolle,
   FREIE_SPRECHER,
   namenstabelle,
   erwaehnt,

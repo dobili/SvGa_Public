@@ -22,7 +22,7 @@ HAUPTORDNER = Path(__file__).resolve().parents[2]
 SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "namenzeit-lauf.cjs"
 # Obergrenzen je Prüfung für den Lauf des Dauertests (gruendlich, Startwert 1, ohne Uhr: mit Uhr kommt
 # der Lauf in 15 Minuten nicht ans Ende; Stand 7.12.2026); dürfen nur sinken.
-OBERGRENZEN = {"g3": 55, "g4": 10, "g6": 0, "g8": 64}
+OBERGRENZEN = {"g3": 44, "g4": 0, "g6": 0, "g8": 1}
 ZEITBUDGET_SEKUNDEN = 900
 
 
@@ -108,3 +108,12 @@ def test_funde_unter_der_obergrenze(funde, pruefung):
     assert len(liste) <= OBERGRENZEN[pruefung], (
         f"{pruefung}: {len(liste)} Funde, Obergrenze {OBERGRENZEN[pruefung]}:\n{text}"
     )
+
+
+def test_vorstellung_ueber_rolle():
+    """Rolle oder Verwandtschaft stellt eine dritte Person vor (12.12.2026)."""
+    ja = _node(
+        '[T.mitRolle("Mein Bruder Luis denkt ewig.", "Luis"), T.mitRolle("Remy ist mein Enkel.", "Remy")]'
+    )
+    nein = _node('[T.mitRolle("Frag Luis.", "Luis"), T.mitRolle("Erst Kit, dann Haraldsen.", "Kit")]')
+    assert ja == [True, True] and nein == [False, False]

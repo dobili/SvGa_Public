@@ -125,6 +125,7 @@ Here, a piece of chalk. For the next wall. #sprecher:mo #stimmung:laechelt
 And for the clock. #sprecher:mo #stimmung:laechelt
 ~ gibKarte("sanduhr")
 ~ gibFund("fotoKreidenacht")
+Mo holds up an instant photo: {rivale} and you at the folding table, both with chalk on your fingers. She presses it into your hand. #sprecher:erzaehler #gehe:mo>held
 {not abschiedGesehen:
     Nobody here asks for a name. Two people and a board. #sprecher:ambrose #stimmung:friedlich
     That's how it was in the coffeehouse, too. #sprecher:ambrose #stimmung:friedlich

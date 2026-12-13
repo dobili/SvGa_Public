@@ -126,6 +126,7 @@ Hier, ein Stück Kreide. Für die nächste Wand. #sprecher:mo #stimmung:laechelt
 Und für die Uhr. #sprecher:mo #stimmung:laechelt
 ~ gibKarte("sanduhr")
 ~ gibFund("fotoKreidenacht")
+Mo hält ein Sofortbild hoch: {rivale} und du am Klapptisch, beide mit Kreide an den Fingern. Sie drückt es dir in die Hand. #sprecher:erzaehler #gehe:mo>held
 {not abschiedGesehen:
     Niemand fragt hier nach einem Namen. Zwei Menschen und ein Brett. #sprecher:ambrose #stimmung:friedlich
     So war es im Kaffeehaus auch. #sprecher:ambrose #stimmung:friedlich

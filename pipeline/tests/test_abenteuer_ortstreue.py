@@ -97,3 +97,18 @@ def test_namensregel_der_abseitsfassungen():
             if not ziel.endswith(ABSEITS):
                 falsch.append(f"{pfad.name}: {ziel}")
     assert falsch == []
+
+
+def test_taetigkeit_braucht_ihr_ding_am_platz():
+    """Befund des Autors 13.12.2026 (Foto 23): „wirft Körbe“ zwischen den Steintischen passt nicht,
+    am Basketballplatz der Schule schon (ortstreue_taetigkeit.py)."""
+    from pipeline.abenteuer.ortstreue import _grundszene
+    from pipeline.abenteuer.ortstreue_taetigkeit import taetigkeiten_der_zeile, zeilenfunde
+
+    welt = lade_welt()
+    zeile = "Vor der Schule wirft eine Frau in Trainingsjacke Körbe."
+    szene = _grundszene(welt, "hochebene.schule")
+    assert [t.name for t in taetigkeiten_der_zeile(zeile)] == ["basketball"]
+    assert zeilenfunde(zeile, "hochebene.schule", szene, welt.katalog, [28, 29]) == ["basketball"]
+    assert zeilenfunde(zeile, "hochebene.schule", szene, welt.katalog, [46, 6]) == []
+    assert taetigkeiten_der_zeile("Er schraubt eine Thermoskanne auf.") == []

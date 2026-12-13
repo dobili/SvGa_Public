@@ -51,6 +51,7 @@ from pipeline.abenteuer.inkfluss import erreichbar
 from pipeline.abenteuer.lageangabe import _belegte_felder, _katalog, _szenen
 from pipeline.abenteuer.ortstreue_geprueft import GEPRUEFT
 from pipeline.abenteuer.ortstreue_ink import erste_zeilen, fassung, gesagte_zeilen, ist_abseits
+from pipeline.abenteuer.ortstreue_taetigkeit import szenenfunde, zeilenfunde
 from pipeline.abenteuer.ortstreue_woerter import (
     GESPROCHEN_HIER,
     PHASEN,
@@ -269,7 +270,7 @@ def _gespraech(welt: Welt, dialoge: Dialoge, person: str, block: dict):
     """Karte, Szene, Datei, Fluss, Start und ``amplatz`` eines Blocks (None ohne Gespräch dort)."""
     karte = block.get("karte")
     ort = welt.ort_der_karte.get(karte or "")
-    # Block `figur` (13.12.2026): eigener Dialog am Platz, etwa Joss am Steintisch (jossAbend).
+    # Block `figur` (13.12.2026): eigener Dialog am Platz, etwa Sol abends am Drachentisch (solFest).
     figur = _figur(welt, ort, block.get("figur") or person) if ort else None
     szene = _grundszene(welt, karte) if karte else None
     if not figur or not figur.get("dialog") or szene is None or block["art"] in OHNE_GESPRAECH:
@@ -285,7 +286,8 @@ def _gespraech(welt: Welt, dialoge: Dialoge, person: str, block: dict):
 
 
 def blockfunde(welt: Welt, dialoge: Dialoge, person: str, block: dict) -> list[Fund]:
-    """Funde „einstieg“, „ort“ und „zeit“ eines Blocks: was die Person dort sagt, gegen den Platz."""
+    """Funde „einstieg“, „ort“, „zeit“ und „taetigkeit“ (ortstreue_taetigkeit.py, in jedem Block) eines
+    Blocks: was die Person dort sagt, gegen den Platz."""
     gespraech = _gespraech(welt, dialoge, person, block)
     if gespraech is None:
         return []
@@ -314,6 +316,12 @@ def blockfunde(welt: Welt, dialoge: Dialoge, person: str, block: dict) -> list[F
                     funde.append(
                         Fund("haltung", person, stelle, zeile.nummer, text, f"{lage}, tut {block.get('tut')}")
                     )
+            for name in (
+                zeilenfunde(text, karte, szene, welt.katalog, block["feld"])
+                if ERZAEHLER in zeile.text
+                else ()
+            ):
+                funde.append(Fund("taetigkeit", person, stelle, zeile.nummer, text, f"{lage}: {name}"))
             for name, muster, passend in ZEITWOERTER if zeile.knoten not in erzaehlte_zeit else ():
                 if muster.search(text) and tageszeit not in passend:
                     funde.append(Fund("zeit", person, stelle, zeile.nummer, text, f"{lage}: {name}"))
@@ -344,7 +352,7 @@ def funde(daten: Path = DATEN) -> list[Fund]:
             alle += blockfunde(welt, dialoge, person, block)
     from pipeline.abenteuer.ortstreue_schwenk import schwenkfunde
 
-    alle += schwenkfunde(welt, dialoge)
+    alle += schwenkfunde(welt, dialoge) + szenenfunde(welt, dialoge)
     einmal: dict[str, Fund] = {}
     for fund in alle:
         einmal.setdefault(fund.schluessel, fund)

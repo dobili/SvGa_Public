@@ -11149,8 +11149,8 @@
      "id": 13,
      "name": "pendlerin",
      "type": "statist",
-     "x": 96,
-     "y": 288,
+     "x": 80,
+     "y": 272,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11159,12 +11159,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "6,18"
+       "value": "5,17"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "18,18"
+       "value": "17,17"
       },
       {
        "name": "tun",

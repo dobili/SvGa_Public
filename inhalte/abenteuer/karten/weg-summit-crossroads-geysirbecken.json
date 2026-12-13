@@ -15670,7 +15670,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "20,20"
+       "value": "19,19"
       },
       {
        "name": "sagt",
@@ -15741,12 +15741,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "15,157"
+       "value": "14,156"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "20,160"
+       "value": "19,159"
       },
       {
        "name": "sagt",
@@ -15784,7 +15784,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "20,158"
+       "value": "19,157"
       },
       {
        "name": "sagt",

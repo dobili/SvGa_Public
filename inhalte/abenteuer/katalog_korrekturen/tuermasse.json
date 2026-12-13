@@ -1099,5 +1099,9 @@
   "spiel/eigene/tunnelportal_sandstein_flach.png": {
     "herkunft": "nicht messbar",
     "grund": "keine Tür im Bild (Tunnelmund für die Bahn, Wüstenstrecke 11.12.2026), im Bild geprüft"
+  },
+  "traverse_jahrmarkt.png": {
+    "herkunft": "nicht messbar",
+    "grund": "keine Tür im Bild (Traverse über der Jahrmarktbühne, S3 13.12.2026), im Bild geprüft"
   }
 }

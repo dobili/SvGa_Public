@@ -311,7 +311,8 @@ Das ist im Turnier am schwersten. Sich erinnern, wenn alle laut sind. #sprecher:
 
 === vorrunde_geschafft ===
 ~ vorrundeGeschafft = true
-{angesprochen:Die Turnierleiterin kommt zu dir. Hinter ihr steht dein Name an der Tafel, ganz oben.|Die Turnierleiterin schreibt deinen Namen an die Tafel, ganz oben.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
+// Ortstreue der Tätigkeit (13.12.2026): Die Turnierleiterin steht 8 Felder von der Tafel; sie zeigt hin.
+{angesprochen:Die Turnierleiterin kommt zu dir und zeigt zur großen Tafel. Dein Name steht dort ganz oben.|Die Turnierleiterin zeigt zur großen Tafel. Dein Name steht dort ganz oben.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
 {punktetext()} von 4 Punkten. Du stehst im Halbfinale. Gratuliere. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Deine Beine sind aus Watte. #sprecher:erzaehler
 Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held

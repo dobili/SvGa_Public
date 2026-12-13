@@ -1340,7 +1340,7 @@
      "name": "student",
      "type": "statist",
      "x": 224,
-     "y": 64,
+     "y": 128,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1360,6 +1360,11 @@
        "name": "sagt",
        "type": "string",
        "value": "statist.cedarCreek.bibliothek.student"
+      },
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "unten"
       }
      ]
     },

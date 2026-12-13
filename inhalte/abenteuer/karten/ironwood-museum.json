@@ -1174,8 +1174,8 @@
      "id": 7,
      "name": "botMarco",
      "type": "figur",
-     "x": 320,
-     "y": 128,
+     "x": 336,
+     "y": 112,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1196,8 +1196,8 @@
      "id": 9,
      "name": "besucherin",
      "type": "statist",
-     "x": 256,
-     "y": 112,
+     "x": 240,
+     "y": 80,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1206,12 +1206,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,7"
+       "value": "15,5"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "21,7"
+       "value": "17,5"
       },
       {
        "name": "tun",

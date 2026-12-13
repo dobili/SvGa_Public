@@ -204,7 +204,7 @@
   "figuren": [
     {
       "name": "botMarco",
-      "feld": [20, 8]
+      "feld": [21, 7]
     },
     {
       "name": "teague",
@@ -215,10 +215,10 @@
     {
       "name": "besucherin",
       "typ": "statist",
-      "feld": [16, 7],
+      "feld": [15, 5],
       "eigenschaften": {
-        "von": "16,7",
-        "bis": "21,7",
+        "von": "15,5",
+        "bis": "17,5",
         "tun": "liest die Schilder",
         "wann": "tag",
         "sagt": "statist.ironwood.museum.besucherin"

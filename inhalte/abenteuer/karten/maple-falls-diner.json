@@ -1635,7 +1635,7 @@
      "id": 41,
      "name": "mf12JukeboxAn",
      "type": "moebel",
-     "x": 122,
+     "x": 130,
      "y": 75,
      "width": 16,
      "height": 26,
@@ -2353,7 +2353,7 @@
   {
    "name": "geraeuschquellen",
    "type": "string",
-   "value": "[{\"art\":\"musik\",\"felder\":[[8,6,1,1],[8,5,1,1],[7,4,1,2]]}]"
+   "value": "[{\"art\":\"musik\",\"felder\":[[8,6,1,1],[8,5,1,1],[8,4,1,2]]}]"
   }
  ]
 }

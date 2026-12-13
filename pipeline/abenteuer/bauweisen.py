@@ -80,9 +80,14 @@ def darf_ueberlappen(name: str, anderer: str, moebel: dict | None) -> bool:
 
     Warum: Eckpfosten, Seitenteil und Querlatte eines Geländers teilen sich Kacheln; das ist kein
     doppelt gestelltes Möbel. Doppelte Einträge meldet ``doppelte_eintraege``.
-    Beispiel: sd6RelingCOben und sd6RelingCObenLinks bei (1, 5) → ja; Sessel und Lampe → nein.
+    Beispiel: sd6RelingCOben und sd6RelingCObenLinks bei (1, 5) → ja; Stuhl und Tisch → ja;
+    Sessel und Lampe → nein.
     """
     arten = {art_von(name, moebel), art_von(anderer, moebel)}
+    # Stuhl hinter dem Tisch (Kollisionsprüfung 13.12.2026): Der Tisch sperrt jetzt auch seine
+    # obere Hälfte; der Stuhl dahinter teilt sich mit ihm eine Kachel, beide gehören zusammen.
+    if arten == {"stuhl", "tisch"}:
+        return True
     return GELAENDER in arten and arten <= {GELAENDER, "treppe"}
 
 

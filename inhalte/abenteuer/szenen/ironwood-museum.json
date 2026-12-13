@@ -85,7 +85,7 @@
     },
     {
       "moebel": "iw27Postsaecke",
-      "feld": [12, 10]
+      "feld": [12, 11]
     },
     {
       "moebel": "iw9FotoBrueckeA",
@@ -204,7 +204,7 @@
   "figuren": [
     {
       "name": "botMarco",
-      "feld": [21, 8]
+      "feld": [20, 8]
     },
     {
       "name": "teague",

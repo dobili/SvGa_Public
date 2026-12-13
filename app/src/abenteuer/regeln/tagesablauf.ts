@@ -37,8 +37,8 @@ export interface Ablaufblock {
   readonly wenn?: string;
   /**
    * Objektname (Figur aus orte.json mit demselben Bild) statt des Personennamens, wenn die Person an
-   * diesem Platz einen eigenen Dialog hat. Beispiel: Joss am Steintisch → "jossAbend"
-   * (hochebene-steintisch.joss_abend), in der Werkstatt "joss".
+   * diesem Platz einen eigenen Dialog hat. Beispiel: Sol nach dem Drachenfest abends am Drachentisch
+   * → "solFest" (summit-city-aussen.sol_fest), tagsüber an ihrem Platz "sol".
    */
   readonly figur?: string;
 }

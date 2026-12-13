@@ -13223,7 +13223,7 @@
      "name": "kh12Windrad",
      "type": "moebel",
      "x": 376,
-     "y": -48,
+     "y": 0,
      "width": 63,
      "height": 144,
      "rotation": 0,
@@ -13232,7 +13232,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 136
       },
       {
        "name": "kollision",

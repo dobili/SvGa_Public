@@ -159,7 +159,7 @@
     },
     {
       "moebel": "n6Lichtermast",
-      "feld": [3, 15]
+      "feld": [2, 15]
     },
     {
       "moebel": "n6Lichtermast",
@@ -175,9 +175,10 @@
     },
     {
       "moebel": "n6Lichterkette",
-      "feld": [4, 15],
+      "feld": [2, 15],
       "vorn": true,
-      "versatz": [0, 1]
+      "versatz": [8, 1],
+      "massstab": 1.5
     },
     {
       "moebel": "n6Lichterkette",
@@ -1081,7 +1082,7 @@
     },
     {
       "name": "botKiki",
-      "feld": [7, 22],
+      "feld": [5, 22],
       "blick": "oben"
     },
     {
@@ -1106,13 +1107,13 @@
     {
       "name": "buster",
       "typ": "statist",
-      "feld": [8, 20],
+      "feld": [8, 21],
       "eigenschaften": {
         "rolle": "herr",
         "tun": "Buster verkauft Lose neben seiner Bude",
         "wann": "tag",
-        "von": "8,20",
-        "bis": "8,20",
+        "von": "8,21",
+        "bis": "8,21",
         "blick": "links"
       }
     },
@@ -1410,6 +1411,7 @@
   "sperren": [
     [22, 10],
     [22, 11],
-    [39, 23]
+    [39, 23],
+    [7, 21]
   ]
 }

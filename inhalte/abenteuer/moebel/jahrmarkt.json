@@ -673,12 +673,28 @@
       "fein": 1.5,
       "breite": 80,
       "hoehe": 48,
-      "kollision": false,
       "art": "schild",
       "zustand": "neu",
       "stil": "modern",
       "begehbar": true,
-      "begehbar_grund": "Durchgang, man geht hindurch"
+      "begehbar_grund": "Durchgang, man geht hindurch",
+      "maske_fein": [
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "##................##",
+        "##................##"
+      ],
+      "kollision": true,
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): pfosten: die Füße beider Pfosten sperren, der Durchgang bleibt frei (Hinweis des Verifizierers, Auftrag Hauptchat 13.12.2026)",
+      "sortierlinie": 48
     },
     "n6Lichtermast": {
       "quelle": "spiel/eigene/lichtermast.png",

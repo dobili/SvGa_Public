@@ -18,7 +18,6 @@ from pipeline.abenteuer.kopfanteil_gemessen import GEMESSEN
 
 # Erwachsene und Alte über 0,52, Stand 10.12.2026 (Original bleibt); nur streichen, nichts hinzufügen
 BESTAND = {
-    "blaeser": 0.552,
     "bot-amaya": 0.552,
     "bot-arjun": 0.552,
     "bot-bastian": 0.586,
@@ -27,11 +26,9 @@ BESTAND = {
     "bot-david": 0.556,
     "bot-defne": 0.586,
     "bot-dennis": 0.586,
-    "bot-elias": 0.593,
     "bot-ella": 0.586,
     "bot-erik": 0.552,
     "bot-fm-duarte": 0.556,
-    "bot-frau-albrecht": 0.593,
     "bot-frau-demir": 0.593,
     "bot-frau-romero": 0.586,
     "bot-frau-schulz": 0.552,
@@ -39,7 +36,6 @@ BESTAND = {
     "bot-gm-ivanova": 0.586,
     "bot-herr-krause": 0.586,
     "bot-herr-vogel": 0.552,
-    "bot-herr-wolff": 0.593,
     "bot-herr-yilmaz": 0.571,
     "bot-igor": 0.586,
     "bot-im-becker": 0.536,
@@ -54,7 +50,6 @@ BESTAND = {
     "bot-mara": 0.586,
     "bot-marco": 0.536,
     "bot-melek": 0.586,
-    "bot-nele": 0.593,
     "bot-nora": 0.586,
     "bot-ole": 0.552,
     "bot-oma-erna": 0.586,
@@ -74,20 +69,15 @@ BESTAND = {
     "bot-wim-okafor": 0.586,
     "bot-yusuf": 0.552,
     "delphine": 0.552,
-    "dime": 0.552,
-    "dolores": 0.552,
     "dot": 0.552,
     "edna": 0.552,
     "okoro": 0.536,
     "old-pete": 0.552,
-    "pruitt": 0.56,
-    "rosie": 0.586,
-    "schiffskoch": 0.538,
     "statist.london-kutscher": 0.538,
     "statist.musik": 0.538,
     "tobias": 0.552,
 }
-OBERGRENZE_BESTAND = 68
+OBERGRENZE_BESTAND = 58
 PRIVAT = Path(os.environ.get("SVGA_PRIVAT", ""))
 
 

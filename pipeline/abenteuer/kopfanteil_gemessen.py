@@ -27,7 +27,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bell": (6, 16, 30, "erwachsen"),
     "benji": (0, 16, 30, "jugend"),
     "big-joe": (1, 13, 30, "erwachsen"),  # Kopfneubau 12.12.2026 abends (Probe, Kinn ohne Bart)
-    "blaeser": (1, 17, 30, "erwachsen"),
+    "blaeser": (1, 13, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "boateng": (2, 14, 30, "alt"),
     "bot-amaya": (1, 17, 30, "erwachsen"),
     "bot-arjun": (2, 18, 31, "erwachsen"),
@@ -39,13 +39,13 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-dennis": (1, 18, 30, "erwachsen"),
     "bot-derya": (1, 17, 30, "jugend"),
     "bot-doktor-falk": (2, 16, 30, "erwachsen"),  # Kopfneubau 12.12.2026
-    "bot-elias": (2, 18, 29, "erwachsen"),
+    "bot-elias": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-ella": (1, 18, 30, "erwachsen"),
     "bot-erik": (1, 17, 30, "erwachsen"),
     "bot-felix": (1, 17, 29, "jugend"),
     "bot-fiona": (3, 17, 28, "jugend"),
     "bot-fm-duarte": (2, 17, 29, "erwachsen"),
-    "bot-frau-albrecht": (2, 18, 29, "alt"),
+    "bot-frau-albrecht": (2, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-frau-demir": (2, 18, 29, "erwachsen"),
     "bot-frau-hoffmann": (2, 16, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-frau-prof-reich": (2, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026
@@ -68,7 +68,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-herr-kuehn": (2, 15, 29, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-herr-lorenz": (2, 14, 30, "alt"),  # Kopfneubau 12.12.2026
     "bot-herr-vogel": (1, 17, 30, "alt"),
-    "bot-herr-wolff": (2, 18, 29, "alt"),
+    "bot-herr-wolff": (0, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-herr-yilmaz": (1, 17, 29, "erwachsen"),
     "bot-holger": (1, 14, 30, "erwachsen"),
     "bot-igor": (1, 18, 30, "erwachsen"),
@@ -94,7 +94,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-melek": (1, 18, 30, "erwachsen"),
     "bot-miriam": (2, 15, 30, "erwachsen"),  # Kopfneubau 12.12.2026
     "bot-moritz": (1, 16, 31, "jugend"),
-    "bot-nele": (2, 18, 29, "erwachsen"),
+    "bot-nele": (0, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-nora": (1, 18, 30, "erwachsen"),
     "bot-ole": (1, 17, 30, "erwachsen"),
     "bot-oma-erna": (1, 18, 30, "alt"),
@@ -129,8 +129,8 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "dash": (1, 15, 30, "erwachsen"),
     "delphine": (1, 17, 30, "erwachsen"),
     "dex": (1, 17, 30, "jugend"),
-    "dime": (1, 17, 30, "erwachsen"),
-    "dolores": (1, 17, 30, "erwachsen"),
+    "dime": (1, 14, 29, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "dolores": (0, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "dot": (1, 17, 30, "alt"),
     "dunmore": (1, 15, 30, "erwachsen"),
     "earl": (2, 14, 29, "erwachsen"),
@@ -195,16 +195,16 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "postreiter": (4, 15, 30, "erwachsen"),
     "pratt": (1, 16, 30, "alt"),
     "priya": (4, 16, 30, "erwachsen"),
-    "pruitt": (5, 19, 30, "alt"),
+    "pruitt": (1, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "ray": (5, 17, 30, "alt"),
     "ray-castillo": (3, 17, 30, "erwachsen"),
     "remy": (1, 17, 30, "jugend"),
     "rosa": (2, 16, 30, "erwachsen"),
-    "rosie": (1, 18, 30, "erwachsen"),
+    "rosie": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "ruth-keene": (2, 16, 30, "erwachsen"),
     "sam": (1, 15, 30, "jugend"),
     "schaffner": (5, 16, 30, "erwachsen"),
-    "schiffskoch": (5, 19, 31, "erwachsen"),
+    "schiffskoch": (0, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "silas": (2, 15, 30, "alt"),
     "skater-jo": (1, 11, 30, "jugend"),
     "slick": (2, 15, 29, "erwachsen"),

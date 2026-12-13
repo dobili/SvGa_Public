@@ -1038,6 +1038,8 @@
   "mf12Hutschachtel": [1, 2, 15, 16],
   "mf12InnentuerGlas": [0, 19, 16, 47],
   "mf12InnentuerHolz": [0, 19, 16, 47],
+  "mf12InnentuerHolzDurchgang": [0, 19, 16, 47],
+  "mf12InnentuerHolzOffen": [0, 19, 16, 47],
   "mf12KartonAlt": [9, 15, 25, 32],
   "mf12KartonAltHoch": [9, 11, 25, 32],
   "mf12KartonWhitlock": [1, 6, 47, 32],

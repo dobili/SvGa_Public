@@ -3537,7 +3537,43 @@
       "art": "tuer",
       "zustand": "neu",
       "stil": "klassisch",
-      "blick": "unten"
+      "blick": "unten",
+      "tuer_bewegung": "schiebetuer",
+      "tuer_zwischen": ["rv8GlastuerNordZwischen1", "rv8GlastuerNordZwischen2"],
+      "tuer_offen": "rv8GlastuerNordOffen"
+    },
+    "rv8GlastuerNordZwischen1": {
+      "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_1.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Bild der sich öffnenden Glastür rv8GlastuerNord, steht in keiner Szene (tuerschicht.ts)"
+    },
+    "rv8GlastuerNordZwischen2": {
+      "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_2.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Bild der sich öffnenden Glastür rv8GlastuerNord, steht in keiner Szene (tuerschicht.ts)"
+    },
+    "rv8GlastuerNordOffen": {
+      "quelle": "spiel/eigene/glastuer_nord_doppel_offen.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Bild der sich öffnenden Glastür rv8GlastuerNord, steht in keiner Szene (tuerschicht.ts)"
     },
     "rv8GlastuerSued": {
       "quelle": "spiel/eigene/glastuer_sued_doppel.png",

@@ -1341,6 +1341,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 120,
       "maske_fein": [
         "....................",
         "....................",
@@ -1372,12 +1374,10 @@
         "####################",
         "####################",
         "####################",
-        "####....############",
+        "####################",
         "####....############"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden10, Liste übernommen und am Bild verglichen)",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden10, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 122, 34, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Markt1": {
       "quelle": "spiel/eigene/laden_feinkost.png",
@@ -1389,6 +1389,18 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 136,
       "maske_fein": [
         "............................",
         "............................",
@@ -1424,22 +1436,10 @@
         "############################",
         "############################",
         "############################",
-        "###########......###########",
-        "###########......###########"
+        "############################",
+        "############....############"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Markt5, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 136
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Markt5, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[44, 138, 68, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Laden2": {
       "quelle": "spiel/eigene/laden_mode.png",
@@ -1451,6 +1451,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 120,
       "maske_fein": [
         "....................",
         "....................",
@@ -1482,12 +1484,10 @@
         "####################",
         "####################",
         "####################",
-        "####....############",
+        "####################",
         "...........######..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen)",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 122, 34, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Markt2": {
       "quelle": "spiel/eigene/laden_kaffee.png",
@@ -1499,6 +1499,18 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 135,
       "maske_fein": [
         "............................",
         "............................",
@@ -1534,22 +1546,10 @@
         "############################",
         "############################",
         "############################",
-        "###########.....############",
+        "############....############",
         "...######..........######..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 135
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (1 Zellen, Zugänge [[46, 138, 66, 143]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Laden3": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_3.png",
@@ -1583,6 +1583,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 120,
       "maske_fein": [
         "....................",
         "....................",
@@ -1614,12 +1616,10 @@
         "####################",
         "####################",
         "####################",
-        "####....############",
+        "####################",
         "...........######..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen)",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 122, 34, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Markt4": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Medium_4.png",
@@ -1642,6 +1642,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 120,
       "maske_fein": [
         "....................",
         "....................",
@@ -1673,12 +1675,10 @@
         "####################",
         "####################",
         "####################",
-        "####....############",
+        "####################",
         "####....############"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden10, Liste übernommen und am Bild verglichen)",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden10, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 122, 34, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Markt5": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Medium_5.png",
@@ -1712,6 +1712,18 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 136,
       "maske_fein": [
         "............................",
         "............................",
@@ -1747,22 +1759,10 @@
         "############################",
         "############################",
         "############################",
-        "###########......###########",
-        "###########......###########"
+        "############################",
+        "############....############"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Markt5, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 136
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Markt5, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[44, 138, 68, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Laden7": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_7.png",
@@ -1796,6 +1796,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 120,
       "maske_fein": [
         "....................",
         "....................",
@@ -1827,12 +1829,10 @@
         "####################",
         "####################",
         "####################",
-        "####....############",
+        "####################",
         "...........######..."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen)",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden4, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 122, 34, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Markt8": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Medium_8.png",
@@ -1866,45 +1866,6 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
-      "maske_fein": [
-        "............................",
-        "............................",
-        "............................",
-        "............................",
-        "............................",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "###########.....############",
-        "...######..........######..."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
       "maske": [
         ".......",
         "#######",
@@ -1916,7 +1877,46 @@
         "#######",
         "#######"
       ],
-      "sortierlinie": 135
+      "sortierlinie": 135,
+      "maske_fein": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############....############",
+        "...######..........######..."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (1 Zellen, Zugänge [[46, 138, 66, 143]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Laden10": {
       "quelle": "spiel/eigene/laden_uhren.png",
@@ -1928,6 +1928,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 120,
       "maske_fein": [
         "....................",
         "....................",
@@ -1959,12 +1961,10 @@
         "####################",
         "####################",
         "####################",
-        "####....############",
+        "####################",
         "####....############"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden10, Liste übernommen und am Bild verglichen)",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Laden10, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 122, 34, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Markt10": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Medium_10.png",
@@ -1998,6 +1998,18 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 136,
       "maske_fein": [
         "............................",
         "............................",
@@ -2033,22 +2045,10 @@
         "############################",
         "############################",
         "############################",
-        "###########......###########",
-        "###########......###########"
+        "############################",
+        "############....############"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Markt5, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 136
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Markt5, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[44, 138, 68, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Laden12": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_12.png",
@@ -2082,6 +2082,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 182,
       "maske_fein": [
         "............................",
         "............................",
@@ -2129,25 +2144,10 @@
         "############################",
         "############################",
         "############################",
-        "##########.......###########",
+        "############################",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 182
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (7 Zellen, Zugänge [[42, 184, 70, 190]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Kaufhaus2": {
       "quelle": "spiel/eigene/laden_elektro.png",
@@ -2159,6 +2159,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 182,
       "maske_fein": [
         "............................",
         "............................",
@@ -2206,25 +2221,10 @@
         "############################",
         "############################",
         "############################",
-        "##########.......###########",
+        "############....############",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 182
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (3 Zellen, Zugänge [[42, 184, 70, 190]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Kaufhaus3": {
       "quelle": "spiel/eigene/laden_sport.png",
@@ -2236,6 +2236,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 182,
       "maske_fein": [
         "............................",
         "............................",
@@ -2283,25 +2298,10 @@
         "############################",
         "############################",
         "############################",
-        "##########.......###########",
+        "############################",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 182
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (7 Zellen, Zugänge [[42, 184, 70, 190]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Kaufhaus4": {
       "quelle": "spiel/eigene/laden_wohnen.png",
@@ -2313,6 +2313,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 182,
       "maske_fein": [
         "............................",
         "............................",
@@ -2360,25 +2375,10 @@
         "############################",
         "############################",
         "############################",
-        "##########.......###########",
+        "############....############",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 182
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (3 Zellen, Zugänge [[42, 184, 70, 190]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Kaufhaus5": {
       "quelle": "spiel/eigene/laden_galerie.png",
@@ -2390,6 +2390,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 182,
       "maske_fein": [
         "............................",
         "............................",
@@ -2437,25 +2452,10 @@
         "############################",
         "############################",
         "############################",
-        "##########.......###########",
+        "############################",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 182
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (7 Zellen, Zugänge [[42, 184, 70, 190]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Kaufhaus6": {
       "quelle": "spiel/eigene/laden_warenhaus.png",
@@ -2467,6 +2467,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "sortierlinie": 182,
       "maske_fein": [
         "............................",
         "............................",
@@ -2514,25 +2529,10 @@
         "############################",
         "############################",
         "############################",
-        "##########.......###########",
+        "############....############",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "#######"
-      ],
-      "sortierlinie": 182
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (3 Zellen, Zugänge [[42, 184, 70, 190]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Post1": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/22_Post_Office_Singles_16x16/22_Post_Office_16x16_Building_1.png",
@@ -2643,6 +2643,22 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "#..#####"
+      ],
+      "sortierlinie": 130,
+      "teilbereiche": [
+        {"rechteck": [2, 126, 16, 144], "sortierlinie": 136},
+        {"rechteck": [96, 126, 124, 144], "sortierlinie": 136}
+      ],
       "maske_fein": [
         "................................",
         "................................",
@@ -2677,27 +2693,11 @@
         "################################",
         "################################",
         "################################",
-        "####........####################",
+        "################################",
         "####....................#######.",
         "####....................#######."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "#..#####"
-      ],
-      "sortierlinie": 130,
-      "teilbereiche": [
-        {"rechteck": [2, 126, 16, 144], "sortierlinie": 136},
-        {"rechteck": [96, 126, 124, 144], "sortierlinie": 136}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[16, 134, 32, 138], [34, 134, 48, 138]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8EisenwarenB": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Hardware_Store_Example.png",
@@ -2920,81 +2920,6 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
-      "maske_fein": [
-        "............................",
-        "............................",
-        "............................",
-        "............................",
-        "............................",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "############################",
-        "###########.....############",
-        "###########.....############"
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
       "maske": [
         ".......",
         "#######",
@@ -3015,7 +2940,82 @@
         "#######",
         "#######"
       ],
-      "sortierlinie": 280
+      "sortierlinie": 280,
+      "maske_fein": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################",
+        "############################"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (10 Zellen, Zugänge [[46, 280, 66, 288]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Stadthaus44": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_44.png",
@@ -3027,6 +3027,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 120,
       "maske_fein": [
         "........................",
         "........................",
@@ -3058,12 +3060,10 @@
         "########################",
         "########################",
         "########################",
-        "########....############",
-        "########....############"
+        "########################",
+        "########################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Stadthaus, Liste übernommen und am Bild verglichen)",
-      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Stadthaus, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[32, 122, 50, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Stadthaus45": {
       "tuer": [[2, 10]],
@@ -3076,49 +3076,6 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
-      "maske_fein": [
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########....############",
-        "########....############"
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5ReihenhausHoch, Liste übernommen und am Bild verglichen)",
       "maske": [
         "......",
         "######",
@@ -3132,7 +3089,50 @@
         "######"
       ],
       "sortierlinie": 152,
-      "teilbereiche": [{"rechteck": [58, 0, 90, 36], "sortierlinie": 28}]
+      "teilbereiche": [{"rechteck": [58, 0, 90, 36], "sortierlinie": 28}],
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5ReihenhausHoch, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[32, 154, 50, 160]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Wohnhaus9": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_9.png",
@@ -3310,6 +3310,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": ["...", "###", "###", "###", "###", "###", "###", "###", "###", "###", "###", "#.#"],
+      "sortierlinie": 168,
       "maske_fein": [
         "............",
         "............",
@@ -3354,15 +3356,13 @@
         "############",
         "############",
         "############",
-        "####....####",
+        "############",
         ".###...####.",
         ".###...####.",
         ".###...####.",
         ".###...####."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Reihenhaus2, Liste übernommen und am Bild verglichen)",
-      "maske": ["...", "###", "###", "###", "###", "###", "###", "###", "###", "###", "###", "#.#"],
-      "sortierlinie": 168
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd7Reihenhaus2, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 172, 32, 176]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Reihenhaus3": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_7_Example_3.png",
@@ -3374,6 +3374,8 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": ["...", "###", "###", "###", "###", "###", "###", "###", "###", "###", "###", "#.#"],
+      "sortierlinie": 168,
       "maske_fein": [
         "............",
         "............",
@@ -3418,15 +3420,13 @@
         "############",
         "############",
         "############",
-        "####....####",
+        "############",
         ".###...####.",
         ".###...####.",
         ".###...####.",
         ".###...####."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["...", "###", "###", "###", "###", "###", "###", "###", "###", "###", "###", "#.#"],
-      "sortierlinie": 168
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[16, 172, 32, 176]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca8Wohnhaus5_1": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_1.png",
@@ -3438,6 +3438,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        "......",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "##..##"
+      ],
+      "sortierlinie": 162,
+      "boden_bereiche": [[32, 160, 64, 170]],
       "maske_fein": [
         "........................",
         "........................",
@@ -3479,27 +3494,12 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "#######.........########",
-        "#######.........########",
+        "########################",
+        "########........########",
         "........#......#........",
         "........#......#........"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5StadthausBlau, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        "......",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "##..##"
-      ],
-      "sortierlinie": 162,
-      "boden_bereiche": [[32, 160, 64, 170]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5StadthausBlau, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (10 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "ca8Wohnhaus5_2": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_2.png",
@@ -3511,6 +3511,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        "......",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "##..##"
+      ],
+      "sortierlinie": 162,
+      "boden_bereiche": [[32, 160, 64, 170]],
       "maske_fein": [
         "........................",
         "........................",
@@ -3552,27 +3567,12 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "#######.........########",
-        "#######.........########",
+        "########################",
+        "########........########",
         "........#......#........",
         "........#......#........"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5StadthausGrau, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        "......",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "##..##"
-      ],
-      "sortierlinie": 162,
-      "boden_bereiche": [[32, 160, 64, 170]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5StadthausGrau, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (10 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "ca8Wohnhaus5_3": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_3.png",
@@ -3584,6 +3584,21 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        "......",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "##..##"
+      ],
+      "sortierlinie": 162,
+      "boden_bereiche": [[32, 160, 64, 170]],
       "maske_fein": [
         "........................",
         "........................",
@@ -3625,27 +3640,12 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "#######.........########",
-        "#######.........########",
+        "########################",
+        "########........########",
         "........#......#........",
         "........#......#........"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5StadthausGelb, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        "......",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "##..##"
-      ],
-      "sortierlinie": 162,
-      "boden_bereiche": [[32, 160, 64, 170]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5StadthausGelb, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (10 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "ci8UBahnAbgang": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Stairs_Complete_1.png",
@@ -4158,12 +4158,12 @@
         "........",
         "........",
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        "..#####.",
+        "..#####.",
+        "..#####.",
+        "..#####.",
+        "..#####.",
+        "...#....",
         "..##....",
         "..##....",
         "..#####.",
@@ -4171,7 +4171,8 @@
         ".#######",
         ".#######",
         "..#####."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "ci8Gelaender": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Railing.png",
@@ -4320,6 +4321,20 @@
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
+      "maske": [
+        "......",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######"
+      ],
+      "sortierlinie": 152,
+      "teilbereiche": [{"rechteck": [58, 0, 90, 36], "sortierlinie": 28}],
       "maske_fein": [
         "........................",
         "........................",
@@ -4359,24 +4374,10 @@
         "########################",
         "########################",
         "########################",
-        "########....############",
-        "########....############"
+        "########################",
+        "########################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5ReihenhausHoch, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        "......",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######"
-      ],
-      "sortierlinie": 152,
-      "teilbereiche": [{"rechteck": [58, 0, 90, 36], "sortierlinie": 28}]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie iw5ReihenhausHoch, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[32, 154, 50, 160]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca9UbahnSchacht": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_ Stairs_Structure_1.png",
@@ -4776,6 +4777,28 @@
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
+      "maske": [
+        "...................",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###################",
+        "###############...."
+      ],
+      "sortierlinie": 280,
+      "teilbereiche": [{"rechteck": [232, 0, 304, 272], "sortierlinie": 264}],
       "maske_fein": [
         "............................................................................",
         "............................................................................",
@@ -4848,31 +4871,9 @@
         "##########################################################..................",
         "##########################################################..................",
         "#########################################################...................",
-        "#####################..........##########################..................."
+        "######################.........##########################..................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "...................",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###################",
-        "###############...."
-      ],
-      "sortierlinie": 280,
-      "teilbereiche": [{"rechteck": [232, 0, 304, 272], "sortierlinie": 264}]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (1 Zellen, Zugänge [[84, 284, 124, 288]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca10Stadthaus": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_6_Example.png",
@@ -4883,6 +4884,26 @@
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
+      "maske": [
+        "..............",
+        "#######.......",
+        "#######.......",
+        "#######.......",
+        "#######.......",
+        "#######.......",
+        "#######.......",
+        "#######.......",
+        "#############.",
+        "#############.",
+        "#############.",
+        "#############.",
+        "#############.",
+        "#############.",
+        "#############.",
+        ".............."
+      ],
+      "sortierlinie": 232,
+      "teilbereiche": [{"rechteck": [98, 226, 130, 246], "sortierlinie": 238}],
       "maske_fein": [
         "........................................................",
         "........................................................",
@@ -4943,33 +4964,13 @@
         "####################################################....",
         "####################################################....",
         "####################################################....",
-        "#########..........###############............######....",
+        "####################################################....",
         "........................########........................",
         "........................................................",
         "........................................................",
         "........................................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "..............",
-        "#######.......",
-        "#######.......",
-        "#######.......",
-        "#######.......",
-        "#######.......",
-        "#######.......",
-        "#######.......",
-        "#############.",
-        "#############.",
-        "#############.",
-        "#############.",
-        "#############.",
-        "#############.",
-        "#############.",
-        ".............."
-      ],
-      "sortierlinie": 232,
-      "teilbereiche": [{"rechteck": [98, 226, 130, 246], "sortierlinie": 238}]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (22 Zellen, Zugänge [[36, 236, 76, 240], [136, 236, 186, 240]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca10Feuerwache": {
       "tuer": [[2, 13], [3, 13]],
@@ -4982,6 +4983,25 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        "................",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "######..........",
+        "................",
+        "................"
+      ],
+      "sortierlinie": 198,
+      "boden_bereiche": [[24, 200, 72, 206]],
       "maske_fein": [
         "................................................................",
         "................................................................",
@@ -5030,10 +5050,10 @@
         ".#############################################################..",
         ".#############################################################..",
         ".#############################################################..",
-        ".#########################..............#####.............####..",
+        ".#############################################################..",
         ".######################.........................................",
         ".######################.........................................",
-        ".######..........######.........................................",
+        ".######################.........................................",
         "......#..........#..............................................",
         "......#..........#..............................................",
         "......#..........#..............................................",
@@ -5044,26 +5064,7 @@
         "................................................................",
         "................................................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "................",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "######..........",
-        "................",
-        "................"
-      ],
-      "sortierlinie": 198,
-      "boden_bereiche": [[24, 200, 72, 206]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (37 Zellen, Zugänge [[104, 188, 160, 192], [180, 188, 234, 192], [28, 200, 68, 206]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca10Polizei": {
       "tuer": [[3, 15]],
@@ -5076,6 +5077,35 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        ".....................",
+        ".....................",
+        "#########............",
+        "##########...........",
+        "##########...........",
+        "####################.",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        ".####################",
+        ".....###############.",
+        ".....##############..",
+        ".....###............."
+      ],
+      "sortierlinie": 274,
+      "boden_bereiche": [[32, 240, 80, 256], [32, 256, 80, 278]],
+      "teilbereiche": [
+        {"rechteck": [16, 216, 32, 266], "sortierlinie": 258},
+        {"rechteck": [304, 0, 334, 250], "sortierlinie": 242},
+        {"rechteck": [0, 0, 80, 216], "sortierlinie": 232},
+        {"rechteck": [0, 216, 16, 240], "sortierlinie": 232},
+        {"rechteck": [32, 216, 80, 240], "sortierlinie": 232}
+      ],
       "maske_fein": [
         "....................................................................................",
         "....................................................................................",
@@ -5136,50 +5166,21 @@
         "....###############################################################################.",
         "....###############################################################################.",
         "....###############################################################################.",
-        "....######........################################################################..",
+        "....##############################################################################..",
         "........#..........###############################################################..",
         "........#..........##############################################################...",
         "........#..........#########################################################........",
         "........#..........#########################################################........",
         "........#..........#########################################################........",
-        "....#####..........#######################.....#############################........",
-        "........#..........#######################.....#####..........##############........",
+        "....#####..........#########################################################........",
+        "........#..........########################....#############################........",
         "........#..........###################..............................................",
         "........#..........###############..................................................",
         "....................############....................................................",
         "....................................................................................",
         "...................................................................................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".....................",
-        ".....................",
-        "#########............",
-        "##########...........",
-        "##########...........",
-        "####################.",
-        "#####################",
-        "#####################",
-        "#####################",
-        "#####################",
-        "#####################",
-        "#####################",
-        "#####################",
-        "#####################",
-        ".####################",
-        ".....###############.",
-        ".....##############..",
-        ".....###............."
-      ],
-      "sortierlinie": 274,
-      "boden_bereiche": [[32, 240, 80, 256], [32, 256, 80, 278]],
-      "teilbereiche": [
-        {"rechteck": [16, 216, 32, 266], "sortierlinie": 258},
-        {"rechteck": [304, 0, 334, 250], "sortierlinie": 242},
-        {"rechteck": [0, 0, 80, 216], "sortierlinie": 232},
-        {"rechteck": [0, 216, 16, 240], "sortierlinie": 232},
-        {"rechteck": [32, 216, 80, 240], "sortierlinie": 232}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (24 Zellen, Zugänge [[40, 236, 72, 240], [170, 262, 190, 270], [208, 264, 250, 270]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca10Post": {
       "tuer": [[2, 13], [3, 13], [4, 13], [5, 13]],
@@ -5192,6 +5193,22 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 200,
       "maske_fein": [
         "................................",
         "................................",
@@ -5244,25 +5261,9 @@
         "################################",
         "################################",
         "################################",
-        "#######.................########"
+        "################################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 200
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (17 Zellen, Zugänge [[28, 204, 98, 208]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca10Post4": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/22_Post_Office_Singles_16x16/22_Post_Office_16x16_Building_4.png",
@@ -5274,6 +5275,22 @@
       "stil": "modern",
       "blick": "unten",
       "gebaeude": true,
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 200,
       "maske_fein": [
         "................................",
         "................................",
@@ -5326,25 +5343,9 @@
         "################################",
         "################################",
         "################################",
-        "#######.................########"
+        "################################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 200
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (17 Zellen, Zugänge [[28, 204, 98, 208]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca10Cafe": {
       "tuer": [[1, 9], [2, 9]],
@@ -5356,6 +5357,18 @@
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "#.######"
+      ],
+      "sortierlinie": 136,
       "maske_fein": [
         "................................",
         "................................",
@@ -5390,23 +5403,11 @@
         ".##############################.",
         ".##############################.",
         ".##############################.",
-        ".###.......####################.",
-        ".###.......####################.",
-        ".###...................########."
+        ".##############################.",
+        ".##############################.",
+        ".####..................########."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie rv5Cafe, Liste übernommen und am Bild verglichen)",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "#.######"
-      ],
-      "sortierlinie": 136
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026 (gleiche Vorlage wie rv5Cafe, Liste übernommen und am Bild verglichen); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (15 Zellen, Zugänge [[16, 134, 46, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca10Zebrastreifen": {
       "quelle": "spiel/eigene/zebrastreifen_3.png",
@@ -5556,6 +5557,9 @@
         [2, 8]
       ],
       "hinweis": "Stadthaus streng von vorn: Fachwerk über Backstein, Doppeltür, Blumenkästen; noch in keiner Karte (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)",
+      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 118,
+      "boden_bereiche": [[22, 122, 52, 126]],
       "maske_fein": [
         "........................",
         "........................",
@@ -5587,13 +5591,10 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "######......###########.",
+        "#######################.",
         "######......#.########.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
-      "sortierlinie": 118,
-      "boden_bereiche": [[22, 122, 52, 126]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (6 Zellen, Zugänge [[24, 120, 50, 126]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca21StadthausBackstein": {
       "quelle": "spiel/eigene/stadthaus_backstein.png",
@@ -5609,6 +5610,8 @@
       "gebaeude": true,
       "tuer": [[1, 8]],
       "hinweis": "Stadthaus streng von vorn: dunkler Backstein, Laden mit grauer Markise, ohne Schrift (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)",
+      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 120,
       "maske_fein": [
         "........................",
         "........................",
@@ -5641,11 +5644,9 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "###....################."
+        "#######################."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[14, 124, 30, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca21StadthausWeiss": {
       "quelle": "spiel/eigene/stadthaus_weiss.png",
@@ -5661,6 +5662,8 @@
       "gebaeude": true,
       "tuer": [[4, 8]],
       "hinweis": "Stadthaus streng von vorn: weißer Putz mit Holzbalken, leeres Ladenschild; noch in keiner Karte (an der Stelle von ca8Wohnhaus9B (63, 20) stand der Held neben dem niedrigeren Dach zugleich vor und hinter den Nachbarn, heldtiefe) (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)",
+      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 120,
       "maske_fein": [
         "........................",
         "........................",
@@ -5693,11 +5696,9 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "################.....##."
+        "#######################."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[64, 124, 86, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca21StadthausOcker": {
       "quelle": "spiel/eigene/stadthaus_ocker.png",
@@ -5713,6 +5714,8 @@
       "gebaeude": true,
       "tuer": [[2, 8]],
       "hinweis": "Stadthaus streng von vorn: ockerfarbener Backstein, zwei gestreifte Markisen, Kamin; noch in keiner Karte (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)",
+      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 120,
       "maske_fein": [
         "........................",
         "........................",
@@ -5744,12 +5747,10 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "#########......########.",
-        "#########......########."
+        "#######################.",
+        "#######################."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (12 Zellen, Zugänge [[36, 120, 60, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "ca27TribuenePublikum": {
       "quelle": "spiel/eigene/tribuene_publikum.png",

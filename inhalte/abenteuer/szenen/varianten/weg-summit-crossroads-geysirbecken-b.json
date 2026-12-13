@@ -718,22 +718,6 @@
       "feld": [3, 122]
     },
     {
-      "moebel": "sx7Bison",
-      "feld": [14, 94]
-    },
-    {
-      "moebel": "sx7BisonRechts",
-      "feld": [10, 94]
-    },
-    {
-      "moebel": "sx7BisonLiegend",
-      "feld": [3, 140]
-    },
-    {
-      "moebel": "sx7Bison",
-      "feld": [7, 146]
-    },
-    {
       "moebel": "cr8Finkenzeichen",
       "feld": [8, 64],
       "vorn": true,
@@ -919,6 +903,46 @@
         "bis": "20,158",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.schachlehrerin",
         "zeigt": "unzickerSarapu"
+      }
+    },
+    {
+      "name": "bison1",
+      "typ": "tier",
+      "feld": [16, 96],
+      "eigenschaften": {
+        "von": "16,96",
+        "bis": "16,96",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "bison2",
+      "typ": "tier",
+      "feld": [12, 96],
+      "eigenschaften": {
+        "von": "12,96",
+        "bis": "12,96",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "bison3",
+      "typ": "tier",
+      "feld": [5, 141],
+      "eigenschaften": {
+        "von": "5,141",
+        "bis": "5,141",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "bison4",
+      "typ": "tier",
+      "feld": [9, 148],
+      "eigenschaften": {
+        "von": "9,148",
+        "bis": "9,148",
+        "verhalten": "grasen"
       }
     }
   ],

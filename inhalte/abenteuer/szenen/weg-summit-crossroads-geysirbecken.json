@@ -804,18 +804,6 @@
       "feld": [2, 120]
     },
     {
-      "moebel": "sx9Bison",
-      "feld": [15, 86]
-    },
-    {
-      "moebel": "sx9BisonLiegend",
-      "feld": [19, 86]
-    },
-    {
-      "moebel": "sx9Bison",
-      "feld": [23, 88]
-    },
-    {
       "moebel": "wdsGeroell",
       "feld": [4, 109],
       "massstab": 0.75,
@@ -874,14 +862,6 @@
       "feld": [21, 47],
       "massstab": 0.75,
       "spiegeln": true
-    },
-    {
-      "moebel": "sx9BisonLiegend",
-      "feld": [4, 140]
-    },
-    {
-      "moebel": "sx9Bison",
-      "feld": [6, 135]
     },
     {
       "moebel": "ntFarn",
@@ -1294,6 +1274,56 @@
         "von": "20,126",
         "bis": "27,130",
         "verhalten": "flitzen"
+      }
+    },
+    {
+      "name": "bison1",
+      "typ": "tier",
+      "feld": [17, 88],
+      "eigenschaften": {
+        "von": "17,88",
+        "bis": "17,88",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "bison2",
+      "typ": "tier",
+      "feld": [21, 87],
+      "eigenschaften": {
+        "von": "21,87",
+        "bis": "21,87",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "bison3",
+      "typ": "tier",
+      "feld": [25, 90],
+      "eigenschaften": {
+        "von": "25,90",
+        "bis": "25,90",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "bison4",
+      "typ": "tier",
+      "feld": [6, 141],
+      "eigenschaften": {
+        "von": "6,141",
+        "bis": "6,141",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "bison5",
+      "typ": "tier",
+      "feld": [8, 137],
+      "eigenschaften": {
+        "von": "8,137",
+        "bis": "8,137",
+        "verhalten": "grasen"
       }
     }
   ],

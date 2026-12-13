@@ -676,8 +676,6 @@
       "art": "schild",
       "zustand": "neu",
       "stil": "modern",
-      "begehbar": true,
-      "begehbar_grund": "Durchgang, man geht hindurch",
       "maske_fein": [
         "....................",
         "....................",

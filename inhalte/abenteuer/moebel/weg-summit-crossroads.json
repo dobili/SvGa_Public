@@ -163,7 +163,8 @@
       ]
     },
     "sx7Geysir": {
-      "quelle": "spiel/eigene/geysir.png",
+      "quelle": "spiel/eigene/geysir_kegel.png",
+      "hinweis": "Sinterkegel ohne Dampf und ohne Schatten (Befund 13, befunde-1312b); der Dampf steht als sx7GeysirDampf1 bis 3 darüber und blendet reihum über (werkzeuge/geysir_dampf_1312.py, oberwelt/dampfloop.ts).",
       "breite": 48,
       "hoehe": 64,
       "kollision": true,
@@ -188,6 +189,42 @@
         ".###########",
         "....####...."
       ]
+    },
+    "sx7GeysirDampf1": {
+      "quelle": "spiel/eigene/geysir_dampf_1.png",
+      "breite": 48,
+      "hoehe": 64,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "Dampfsäule über dem Kegel, steht in den Szenen vorn",
+      "dampf": { "phase": 0, "phasen": 3 }
+    },
+    "sx7GeysirDampf2": {
+      "quelle": "spiel/eigene/geysir_dampf_2.png",
+      "breite": 48,
+      "hoehe": 64,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "Dampfsäule über dem Kegel, steht in den Szenen vorn",
+      "dampf": { "phase": 1, "phasen": 3 }
+    },
+    "sx7GeysirDampf3": {
+      "quelle": "spiel/eigene/geysir_dampf_3.png",
+      "breite": 48,
+      "hoehe": 64,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "Dampfsäule über dem Kegel, steht in den Szenen vorn",
+      "dampf": { "phase": 2, "phasen": 3 }
     },
     "sx7Dampf": {
       "quelle": "spiel/eigene/dampf.png",
@@ -368,8 +405,45 @@
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden"
     },
+    "sx9GeysirKleinDampf1": {
+      "quelle": "spiel/eigene/geysir_klein_dampf_1.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "Dampfsäule über dem Kegel, steht in den Szenen vorn",
+      "dampf": { "phase": 0, "phasen": 3 }
+    },
+    "sx9GeysirKleinDampf2": {
+      "quelle": "spiel/eigene/geysir_klein_dampf_2.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "Dampfsäule über dem Kegel, steht in den Szenen vorn",
+      "dampf": { "phase": 1, "phasen": 3 }
+    },
+    "sx9GeysirKleinDampf3": {
+      "quelle": "spiel/eigene/geysir_klein_dampf_3.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "Dampfsäule über dem Kegel, steht in den Szenen vorn",
+      "dampf": { "phase": 2, "phasen": 3 }
+    },
     "sx9GeysirKlein": {
-      "quelle": "spiel/eigene/geysir_klein.png",
+      "quelle": "spiel/eigene/geysir_klein_kegel.png",
+      "hinweis": "Kleiner Sinterkegel ohne Dampf und ohne Schatten (Befund 13, befunde-1312b); Dampf als sx9GeysirKleinDampf1 bis 3.",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

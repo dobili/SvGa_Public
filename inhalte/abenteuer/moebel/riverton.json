@@ -3081,6 +3081,33 @@
       "befestigung": "wand",
       "maske_fein": ["....", "....", "....", "....", "....", "##..", "####", "####"]
     },
+    "rv8SchalterTheke": {
+      "quelle": "spiel/eigene/fahrkartenschalter_theke.png",
+      "breite": 48,
+      "hoehe": 44,
+      "kollision": true,
+      "art": "theke",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "hinweis": "Fahrkartenschalter auf einer Theke: Schild TICKET und Glasvitrine aus LimeZu Museum 8 und 9, rechter Rahmen ergänzt, Holzsockel darunter (Befund 15, befunde-1312b; werkzeuge/fahrkartenschalter_1312.py). Ersetzt rv8SchalterA und rv8SchalterEnde, die frei auf dem Boden standen.",
+      "sortierlinie": 43,
+      "maske_fein_von_hand": "Thekenfuß von Hand (Befund 15, 13.12.2026): unter der Glasvitrine sperrt die ganze Breite von der Vitrinenbasis (Zeile 24) bis zum Sockelfuß (Zeile 43), darüber Schild und Glas als Tiefe; Bild vergrößert angesehen",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "............"
+      ]
+    },
     "rv8Abfahrtsmonitor": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Monitor.png",
       "breite": 32,
@@ -3539,7 +3566,43 @@
       "art": "tuer",
       "zustand": "neu",
       "stil": "klassisch",
-      "blick": "unten"
+      "blick": "unten",
+      "tuer_bewegung": "schiebetuer",
+      "tuer_zwischen": ["rv8GlastuerNordZwischen1", "rv8GlastuerNordZwischen2"],
+      "tuer_offen": "rv8GlastuerNordOffen"
+    },
+    "rv8GlastuerNordZwischen1": {
+      "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_1.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Bild der sich öffnenden Glastür rv8GlastuerNord, steht in keiner Szene (tuerschicht.ts)"
+    },
+    "rv8GlastuerNordZwischen2": {
+      "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_2.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Bild der sich öffnenden Glastür rv8GlastuerNord, steht in keiner Szene (tuerschicht.ts)"
+    },
+    "rv8GlastuerNordOffen": {
+      "quelle": "spiel/eigene/glastuer_nord_doppel_offen.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "tuer",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Bild der sich öffnenden Glastür rv8GlastuerNord, steht in keiner Szene (tuerschicht.ts)"
     },
     "rv8GlastuerSued": {
       "quelle": "spiel/eigene/glastuer_sued_doppel.png",

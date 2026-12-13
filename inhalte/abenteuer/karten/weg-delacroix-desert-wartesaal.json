@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 22,
+ "nextobjectid": 21,
  "layers": [
   {
    "id": 1,
@@ -647,19 +647,19 @@
     },
     {
      "id": 10,
-     "name": "rv8SchalterA",
+     "name": "rv8SchalterTheke",
      "type": "moebel",
      "x": 112,
      "y": 80,
-     "width": 32,
-     "height": 32,
+     "width": 48,
+     "height": 44,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 116
       },
       {
        "name": "kollision",
@@ -670,29 +670,6 @@
     },
     {
      "id": 11,
-     "name": "rv8SchalterEnde",
-     "type": "moebel",
-     "x": 144,
-     "y": 80,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 12,
      "name": "rv5Zeitungsregal",
      "type": "moebel",
      "x": 176,
@@ -715,11 +692,11 @@
      ]
     },
     {
-     "id": 13,
+     "id": 12,
      "name": "es7Petroleumlampe",
      "type": "moebel",
-     "x": 120,
-     "y": 91,
+     "x": 128,
+     "y": 98,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -728,7 +705,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 104.001
+       "value": 123.001
       },
       {
        "name": "kollision",
@@ -738,7 +715,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 13,
      "name": "rv8Wartebank",
      "type": "moebel",
      "x": 16,
@@ -761,7 +738,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 14,
      "name": "cc11BahnsteigbankHinten",
      "type": "moebel",
      "x": 64,
@@ -784,7 +761,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 15,
      "name": "gt7FassKlein",
      "type": "moebel",
      "x": 160,
@@ -807,7 +784,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 16,
      "name": "rv8Koffer",
      "type": "moebel",
      "x": 16,
@@ -830,7 +807,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 17,
      "name": "gt7Fass",
      "type": "moebel",
      "x": 160,
@@ -853,7 +830,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 18,
      "name": "pd6Pflanze",
      "type": "moebel",
      "x": 128,
@@ -876,7 +853,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 19,
      "name": "es7Fussmatte",
      "type": "moebel",
      "x": 32,
@@ -899,7 +876,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 20,
      "name": "rv5TuerSuedHolz",
      "type": "moebel",
      "x": 32,

@@ -2856,7 +2856,8 @@
     },
     {
       "moebel": "sx7Windrad",
-      "feld": [20, 74]
+      "feld": [20, 74],
+      "versatz": [-8, -48]
     },
     {
       "moebel": "wr5Scheune",

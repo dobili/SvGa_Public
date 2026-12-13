@@ -4448,5 +4448,10 @@
   "faecher.rest.zug": "1 move",
   "faecher.rest.partie": "active",
   "faecher.rest.aus": "off",
-  "ort.wegDesertSummit.gastraum": "King's Diner"
+  "ort.wegDesertSummit.gastraum": "King's Diner",
+  "figur.rafeVell.name": "Rafe Vell",
+  "figur.nitaVell.name": "Nita Vell",
+  "figur.tilly.name": "Tilly",
+  "figur.gusBramwell.name": "Gus Bramwell",
+  "figur.inesHarrow.name": "Ines Harrow"
 }

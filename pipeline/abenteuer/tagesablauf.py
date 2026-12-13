@@ -80,12 +80,14 @@ def pruefe_form(name: str, eintrag: dict) -> list[str]:
     if eintrag.get("folgt_geschichte"):
         return [] if not eintrag.get("bloecke") else [f"{name}: folgt der Geschichte, hat aber Blöcke"]
     zaehler = defaultdict(int)
-    for b in eintrag["bloecke"]:
+    # Blöcke mit `wenn` (13.12.2026) überlagern einen anderen Block, solange die Bedingung gilt.
+    for b in (b for b in eintrag["bloecke"] if "wenn" not in b):
         for h in stunden(b["von"], b["bis"]):
             zaehler[h] += 1
     befunde = [f"{name}: Stunde {h} {n}-mal belegt" for h, n in sorted(zaehler.items()) if n != 1]
     befunde += [f"{name}: Stunde {h} fehlt" for h in range(STUNDEN) if h not in zaehler]
-    schlaf = sum(len(stunden(b["von"], b["bis"])) for b in eintrag["bloecke"] if b["art"] == "schlaf")
+    feste = [b for b in eintrag["bloecke"] if "wenn" not in b]
+    schlaf = sum(len(stunden(b["von"], b["bis"])) for b in feste if b["art"] == "schlaf")
     soll = 0 if eintrag.get("ohne_schlaf") or eintrag.get("kind") else SCHLAFDAUER
     if schlaf != soll:
         befunde.append(f"{name}: {schlaf} Stunden Schlaf statt {soll}")

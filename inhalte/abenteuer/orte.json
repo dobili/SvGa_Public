@@ -5960,6 +5960,18 @@
           "name": "figur.botTrainerMaier.name",
           "sprite": "figuren/bot-trainer-maier.png",
           "dialog": "herausforderer-8.bot_trainer_maier"
+        },
+        {
+          "kennung": "hochebene.rafeVell",
+          "name": "figur.rafeVell.name",
+          "sprite": "figuren/statist-20.png",
+          "dialog": "hochebene.rafe"
+        },
+        {
+          "kennung": "hochebene.nitaVell",
+          "name": "figur.nitaVell.name",
+          "sprite": "figuren/statist-30.png",
+          "dialog": "hochebene.nita"
         }
       ],
       "ausloeser": [
@@ -6313,6 +6325,24 @@
           "name": "figur.botOpaWalter.name",
           "sprite": "figuren/bot-opa-walter.png",
           "dialog": "herausforderer-10.bot_opa_walter"
+        },
+        {
+          "kennung": "summitCity.tilly",
+          "name": "figur.tilly.name",
+          "sprite": "figuren/statist-38.png",
+          "dialog": "summit-city-aussen.tilly"
+        },
+        {
+          "kennung": "summitCity.gusBramwell",
+          "name": "figur.gusBramwell.name",
+          "sprite": "figuren/statist-12.png",
+          "dialog": "summit-city-aussen.gus"
+        },
+        {
+          "kennung": "summitCity.inesHarrow",
+          "name": "figur.inesHarrow.name",
+          "sprite": "figuren/statist-09.png",
+          "dialog": "summit-city-aussen.ines"
         }
       ],
       "ausloeser": [

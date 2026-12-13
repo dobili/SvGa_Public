@@ -41,6 +41,10 @@ WARTET_AUF_BILD: dict[tuple[str, str], str] = {
         "Befund 37: Ruben (Bild kapitaen) sitzt am Kai in Lockport auf dem Poller, vorher als "
         "Statist; seit 10.12.2026 Figur, bis zum Bodenbild steht er (S3)"
     ),
+    ("joss", "stuhl"): (
+        "Varianten-Gegner 13.12.2026: Joss sitzt abends am Steintisch der Hochebene (Campingstuhl); "
+        "bis zum Sitzbild (S3) steht er daneben (ohnesitzbild.json)"
+    ),
     ("gideon", "stuhl"): "N3423: Gideon am Bett (Erinnerung Siedlung); bis dahin steht er (9.12.2026)",
     ("victoria", "stuhl"): "N3423: Rivalin in Hütte, Saloon und Finale; bis dahin steht sie (9.12.2026)",
     ("zeitungsjunge", "stuhl"): (

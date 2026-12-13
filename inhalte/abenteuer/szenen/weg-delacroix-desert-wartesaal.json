@@ -39,14 +39,9 @@
       "feld": [10, 2]
     },
     {
-      "moebel": "rv8SchalterA",
+      "moebel": "rv8SchalterTheke",
       "feld": [7, 5],
       "id": "schalter",
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "rv8SchalterEnde",
-      "feld": [9, 5],
       "bauteil_ok": true
     },
     {

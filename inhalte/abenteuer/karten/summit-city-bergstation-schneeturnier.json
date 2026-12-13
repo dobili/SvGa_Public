@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 57,
+ "nextobjectid": 56,
  "layers": [
   {
    "id": 1,
@@ -1580,19 +1580,19 @@
     },
     {
      "id": 27,
-     "name": "rv8SchalterA",
+     "name": "rv8SchalterTheke",
      "type": "moebel",
      "x": 16,
      "y": 224,
-     "width": 32,
-     "height": 32,
+     "width": 48,
+     "height": 44,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 248
+       "value": 260
       },
       {
        "name": "kollision",
@@ -1603,33 +1603,10 @@
     },
     {
      "id": 28,
-     "name": "rv8SchalterEnde",
-     "type": "moebel",
-     "x": 48,
-     "y": 224,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 248
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 29,
      "name": "rv5Kasse",
      "type": "moebel",
-     "x": 32,
-     "y": 235,
+     "x": 40,
+     "y": 242,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1638,7 +1615,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 248.001
+       "value": 267.001
       },
       {
        "name": "kollision",
@@ -1648,7 +1625,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 29,
      "name": "cc4Fahrplan",
      "type": "moebel",
      "x": 80,
@@ -1671,7 +1648,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 30,
      "name": "rvKaffeeautomat",
      "type": "moebel",
      "x": 16,
@@ -1694,7 +1671,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 31,
      "name": "sc16Seilrad",
      "type": "moebel",
      "x": 208,
@@ -1717,7 +1694,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 32,
      "name": "rv8GlastuerNord",
      "type": "moebel",
      "x": 128,
@@ -1740,7 +1717,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 33,
      "name": "sc16GelaenderEcke",
      "type": "moebel",
      "x": 40,
@@ -1778,7 +1755,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 34,
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 84,
@@ -1801,7 +1778,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 35,
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 132,
@@ -1824,7 +1801,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 36,
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 180,
@@ -1847,7 +1824,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 37,
      "name": "sc16GelaenderEcke",
      "type": "moebel",
      "x": 224,
@@ -1870,7 +1847,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 38,
      "name": "sc16Wolkenmeer",
      "type": "moebel",
      "x": 0,
@@ -1893,7 +1870,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 39,
      "name": "sc16Wolkenmeer",
      "type": "moebel",
      "x": 64,
@@ -1916,7 +1893,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 40,
      "name": "sc16Wolkenmeer",
      "type": "moebel",
      "x": 128,
@@ -1939,7 +1916,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 41,
      "name": "sc16Wolkenmeer",
      "type": "moebel",
      "x": 192,
@@ -1962,7 +1939,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 42,
      "name": "sc16WolkenmeerRandOben",
      "type": "moebel",
      "x": 256,
@@ -1985,7 +1962,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 43,
      "name": "sc16WolkenmeerRandLinks",
      "type": "moebel",
      "x": 0,
@@ -2008,7 +1985,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 44,
      "name": "sc16WolkenmeerRandRechts",
      "type": "moebel",
      "x": 272,
@@ -2031,7 +2008,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 45,
      "name": "sc16GipfelWolken",
      "type": "moebel",
      "x": 32,
@@ -2054,7 +2031,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 46,
      "name": "sc16GipfelWolken",
      "type": "moebel",
      "x": 176,
@@ -2082,7 +2059,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 47,
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 64,
@@ -2105,7 +2082,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 48,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 80,
@@ -2128,7 +2105,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 49,
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 112,
@@ -2151,7 +2128,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 50,
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 128,
@@ -2174,7 +2151,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 51,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 144,
@@ -2197,7 +2174,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 52,
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 176,
@@ -2220,7 +2197,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 53,
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 128,
@@ -2243,7 +2220,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 54,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 144,
@@ -2266,7 +2243,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 55,
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 176,

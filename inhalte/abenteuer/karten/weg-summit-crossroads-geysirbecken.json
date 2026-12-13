@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 228,
+ "nextobjectid": 300,
  "layers": [
   {
    "id": 1,
@@ -18905,6 +18905,75 @@
     },
     {
      "id": 152,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 160,
+     "y": 384,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 440
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 153,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 160,
+     "y": 384,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 440
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 154,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 160,
+     "y": 384,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 440
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 155,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 160,
@@ -18927,7 +18996,76 @@
      ]
     },
     {
-     "id": 153,
+     "id": 156,
+     "name": "sx9GeysirKleinDampf1",
+     "type": "moebel",
+     "x": 160,
+     "y": 496,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 536
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 157,
+     "name": "sx9GeysirKleinDampf2",
+     "type": "moebel",
+     "x": 160,
+     "y": 496,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 536
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 158,
+     "name": "sx9GeysirKleinDampf3",
+     "type": "moebel",
+     "x": 160,
+     "y": 496,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 536
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 159,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 256,
@@ -18950,7 +19088,76 @@
      ]
     },
     {
-     "id": 154,
+     "id": 160,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 256,
+     "y": 512,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 568
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 161,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 256,
+     "y": 512,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 568
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 162,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 256,
+     "y": 512,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 568
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 163,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 64,
@@ -18973,7 +19180,76 @@
      ]
     },
     {
-     "id": 155,
+     "id": 164,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 64,
+     "y": 512,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 568
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 165,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 64,
+     "y": 512,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 568
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 166,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 64,
+     "y": 512,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 568
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 167,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 128,
@@ -18996,7 +19272,76 @@
      ]
     },
     {
-     "id": 156,
+     "id": 168,
+     "name": "sx9GeysirKleinDampf1",
+     "type": "moebel",
+     "x": 128,
+     "y": 608,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 648
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 169,
+     "name": "sx9GeysirKleinDampf2",
+     "type": "moebel",
+     "x": 128,
+     "y": 608,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 648
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 170,
+     "name": "sx9GeysirKleinDampf3",
+     "type": "moebel",
+     "x": 128,
+     "y": 608,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 648
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 171,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 336,
@@ -19019,7 +19364,76 @@
      ]
     },
     {
-     "id": 157,
+     "id": 172,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 336,
+     "y": 784,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 840
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 173,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 336,
+     "y": 784,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 840
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 174,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 336,
+     "y": 784,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 840
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 175,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 96,
@@ -19042,7 +19456,76 @@
      ]
     },
     {
-     "id": 158,
+     "id": 176,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 96,
+     "y": 960,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1016
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 177,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 96,
+     "y": 960,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1016
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 178,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 96,
+     "y": 960,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1016
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 179,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 32,
@@ -19065,7 +19548,76 @@
      ]
     },
     {
-     "id": 159,
+     "id": 180,
+     "name": "sx9GeysirKleinDampf1",
+     "type": "moebel",
+     "x": 32,
+     "y": 976,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1016
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 181,
+     "name": "sx9GeysirKleinDampf2",
+     "type": "moebel",
+     "x": 32,
+     "y": 976,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1016
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 182,
+     "name": "sx9GeysirKleinDampf3",
+     "type": "moebel",
+     "x": 32,
+     "y": 976,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1016
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 183,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 176,
@@ -19088,7 +19640,76 @@
      ]
     },
     {
-     "id": 160,
+     "id": 184,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 176,
+     "y": 976,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1032
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 185,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 176,
+     "y": 976,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1032
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 186,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 176,
+     "y": 976,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1032
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 187,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 288,
@@ -19111,7 +19732,76 @@
      ]
     },
     {
-     "id": 161,
+     "id": 188,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 288,
+     "y": 1040,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1096
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 189,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 288,
+     "y": 1040,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1096
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 190,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 288,
+     "y": 1040,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1096
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 191,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 224,
@@ -19134,7 +19824,76 @@
      ]
     },
     {
-     "id": 162,
+     "id": 192,
+     "name": "sx9GeysirKleinDampf1",
+     "type": "moebel",
+     "x": 224,
+     "y": 1072,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1112
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 193,
+     "name": "sx9GeysirKleinDampf2",
+     "type": "moebel",
+     "x": 224,
+     "y": 1072,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1112
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 194,
+     "name": "sx9GeysirKleinDampf3",
+     "type": "moebel",
+     "x": 224,
+     "y": 1072,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1112
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 195,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 144,
@@ -19157,7 +19916,76 @@
      ]
     },
     {
-     "id": 163,
+     "id": 196,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 144,
+     "y": 1120,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1176
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 197,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 144,
+     "y": 1120,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1176
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 198,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 144,
+     "y": 1120,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1176
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 199,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 64,
@@ -19180,7 +20008,76 @@
      ]
     },
     {
-     "id": 164,
+     "id": 200,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 64,
+     "y": 1168,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1224
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 201,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 64,
+     "y": 1168,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1224
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 202,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 64,
+     "y": 1168,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1224
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 203,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 32,
@@ -19203,7 +20100,76 @@
      ]
     },
     {
-     "id": 165,
+     "id": 204,
+     "name": "sx9GeysirKleinDampf1",
+     "type": "moebel",
+     "x": 32,
+     "y": 1296,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1336
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 205,
+     "name": "sx9GeysirKleinDampf2",
+     "type": "moebel",
+     "x": 32,
+     "y": 1296,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1336
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 206,
+     "name": "sx9GeysirKleinDampf3",
+     "type": "moebel",
+     "x": 32,
+     "y": 1296,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1336
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 207,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 96,
@@ -19226,7 +20192,76 @@
      ]
     },
     {
-     "id": 166,
+     "id": 208,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 96,
+     "y": 1296,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1352
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 209,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 96,
+     "y": 1296,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1352
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 210,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 96,
+     "y": 1296,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1352
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 211,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 32,
@@ -19249,7 +20284,76 @@
      ]
     },
     {
-     "id": 167,
+     "id": 212,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 32,
+     "y": 1472,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1528
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 213,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 32,
+     "y": 1472,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1528
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 214,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 32,
+     "y": 1472,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1528
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 215,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 112,
@@ -19272,7 +20376,76 @@
      ]
     },
     {
-     "id": 168,
+     "id": 216,
+     "name": "sx9GeysirKleinDampf1",
+     "type": "moebel",
+     "x": 112,
+     "y": 1600,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1640
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 217,
+     "name": "sx9GeysirKleinDampf2",
+     "type": "moebel",
+     "x": 112,
+     "y": 1600,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1640
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 218,
+     "name": "sx9GeysirKleinDampf3",
+     "type": "moebel",
+     "x": 112,
+     "y": 1600,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1640
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 219,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 144,
@@ -19295,7 +20468,76 @@
      ]
     },
     {
-     "id": 169,
+     "id": 220,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 144,
+     "y": 1664,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1720
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 221,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 144,
+     "y": 1664,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1720
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 222,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 144,
+     "y": 1664,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1720
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 223,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 400,
@@ -19318,7 +20560,76 @@
      ]
     },
     {
-     "id": 170,
+     "id": 224,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 400,
+     "y": 1728,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1784
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 225,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 400,
+     "y": 1728,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1784
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 226,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 400,
+     "y": 1728,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1784
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 227,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 336,
@@ -19341,7 +20652,76 @@
      ]
     },
     {
-     "id": 171,
+     "id": 228,
+     "name": "sx9GeysirKleinDampf1",
+     "type": "moebel",
+     "x": 336,
+     "y": 1744,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1784
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 229,
+     "name": "sx9GeysirKleinDampf2",
+     "type": "moebel",
+     "x": 336,
+     "y": 1744,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1784
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 230,
+     "name": "sx9GeysirKleinDampf3",
+     "type": "moebel",
+     "x": 336,
+     "y": 1744,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1784
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 231,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 80,
@@ -19364,7 +20744,76 @@
      ]
     },
     {
-     "id": 172,
+     "id": 232,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 80,
+     "y": 1760,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1816
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 233,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 80,
+     "y": 1760,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1816
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 234,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 80,
+     "y": 1760,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1816
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 235,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 256,
@@ -19387,7 +20836,76 @@
      ]
     },
     {
-     "id": 173,
+     "id": 236,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 256,
+     "y": 1904,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1960
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 237,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 256,
+     "y": 1904,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1960
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 238,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 256,
+     "y": 1904,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1960
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 239,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 384,
@@ -19410,7 +20928,76 @@
      ]
     },
     {
-     "id": 174,
+     "id": 240,
+     "name": "sx9GeysirKleinDampf1",
+     "type": "moebel",
+     "x": 384,
+     "y": 1936,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1976
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 241,
+     "name": "sx9GeysirKleinDampf2",
+     "type": "moebel",
+     "x": 384,
+     "y": 1936,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1976
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 242,
+     "name": "sx9GeysirKleinDampf3",
+     "type": "moebel",
+     "x": 384,
+     "y": 1936,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1976
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 243,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 32,
@@ -19433,7 +21020,76 @@
      ]
     },
     {
-     "id": 175,
+     "id": 244,
+     "name": "sx7GeysirDampf1",
+     "type": "moebel",
+     "x": 32,
+     "y": 1920,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1976
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 245,
+     "name": "sx7GeysirDampf2",
+     "type": "moebel",
+     "x": 32,
+     "y": 1920,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1976
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 246,
+     "name": "sx7GeysirDampf3",
+     "type": "moebel",
+     "x": 32,
+     "y": 1920,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1976
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 247,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 64,
@@ -19471,7 +21127,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 248,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 48,
@@ -19509,7 +21165,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 249,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 48,
@@ -19547,7 +21203,7 @@
      ]
     },
     {
-     "id": 178,
+     "id": 250,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 112,
@@ -19585,7 +21241,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 251,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 48,
@@ -19623,7 +21279,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 252,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 128,
@@ -19661,7 +21317,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 253,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 128,
@@ -19699,7 +21355,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 254,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 96,
@@ -19737,7 +21393,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 255,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 128,
@@ -19775,7 +21431,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 256,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 336,
@@ -19813,7 +21469,7 @@
      ]
     },
     {
-     "id": 185,
+     "id": 257,
      "name": "ntFarn",
      "type": "moebel",
      "x": 99,
@@ -19836,7 +21492,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 258,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 52,
@@ -19859,7 +21515,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 259,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 439,
@@ -19882,7 +21538,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 260,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 90,
@@ -19920,7 +21576,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 261,
      "name": "ntFarn",
      "type": "moebel",
      "x": 288,
@@ -19943,7 +21599,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 262,
      "name": "ntFarn",
      "type": "moebel",
      "x": 145,
@@ -19966,7 +21622,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 263,
      "name": "ntFichte",
      "type": "moebel",
      "x": 65,
@@ -20004,7 +21660,7 @@
      ]
     },
     {
-     "id": 192,
+     "id": 264,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 186,
@@ -20042,7 +21698,7 @@
      ]
     },
     {
-     "id": 193,
+     "id": 265,
      "name": "ntFichte",
      "type": "moebel",
      "x": 405,
@@ -20065,7 +21721,7 @@
      ]
     },
     {
-     "id": 194,
+     "id": 266,
      "name": "ntFichte",
      "type": "moebel",
      "x": 294,
@@ -20103,7 +21759,7 @@
      ]
     },
     {
-     "id": 195,
+     "id": 267,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 276,
@@ -20126,7 +21782,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 268,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 123,
@@ -20149,7 +21805,7 @@
      ]
     },
     {
-     "id": 197,
+     "id": 269,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 379,
@@ -20187,7 +21843,7 @@
      ]
     },
     {
-     "id": 198,
+     "id": 270,
      "name": "ntFichte",
      "type": "moebel",
      "x": 106,
@@ -20210,7 +21866,7 @@
      ]
     },
     {
-     "id": 199,
+     "id": 271,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 29,
@@ -20233,7 +21889,7 @@
      ]
     },
     {
-     "id": 200,
+     "id": 272,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 79,
@@ -20271,7 +21927,7 @@
      ]
     },
     {
-     "id": 201,
+     "id": 273,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 427,
@@ -20309,7 +21965,7 @@
      ]
     },
     {
-     "id": 202,
+     "id": 274,
      "name": "ntFichte",
      "type": "moebel",
      "x": 184,
@@ -20347,7 +22003,7 @@
      ]
     },
     {
-     "id": 203,
+     "id": 275,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 124,
@@ -20370,7 +22026,7 @@
      ]
     },
     {
-     "id": 204,
+     "id": 276,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 23,
@@ -20408,7 +22064,7 @@
      ]
     },
     {
-     "id": 205,
+     "id": 277,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 164,
@@ -20431,7 +22087,7 @@
      ]
     },
     {
-     "id": 206,
+     "id": 278,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 236,
@@ -20454,7 +22110,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 279,
      "name": "ntFarn",
      "type": "moebel",
      "x": 115,
@@ -20477,7 +22133,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 280,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 192,
@@ -20500,7 +22156,7 @@
      ]
     },
     {
-     "id": 209,
+     "id": 281,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 50,
@@ -20538,7 +22194,7 @@
      ]
     },
     {
-     "id": 210,
+     "id": 282,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 74,
@@ -20576,7 +22232,7 @@
      ]
     },
     {
-     "id": 211,
+     "id": 283,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 138,
@@ -20614,7 +22270,7 @@
      ]
     },
     {
-     "id": 212,
+     "id": 284,
      "name": "ntFarn",
      "type": "moebel",
      "x": 104,
@@ -20637,7 +22293,7 @@
      ]
     },
     {
-     "id": 213,
+     "id": 285,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 445,
@@ -20660,7 +22316,7 @@
      ]
     },
     {
-     "id": 214,
+     "id": 286,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 245,
@@ -20698,7 +22354,7 @@
      ]
     },
     {
-     "id": 215,
+     "id": 287,
      "name": "ntFarn",
      "type": "moebel",
      "x": 136,
@@ -20721,7 +22377,7 @@
      ]
     },
     {
-     "id": 216,
+     "id": 288,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 193,
@@ -20744,7 +22400,7 @@
      ]
     },
     {
-     "id": 217,
+     "id": 289,
      "name": "ntFichte",
      "type": "moebel",
      "x": 167,
@@ -20782,7 +22438,7 @@
      ]
     },
     {
-     "id": 218,
+     "id": 290,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 62,
@@ -20805,7 +22461,7 @@
      ]
     },
     {
-     "id": 219,
+     "id": 291,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 44,
@@ -20828,7 +22484,7 @@
      ]
     },
     {
-     "id": 220,
+     "id": 292,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 440,
@@ -20866,7 +22522,7 @@
      ]
     },
     {
-     "id": 221,
+     "id": 293,
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 133,
@@ -20889,7 +22545,7 @@
      ]
     },
     {
-     "id": 222,
+     "id": 294,
      "name": "ntFarn",
      "type": "moebel",
      "x": 182,
@@ -20912,7 +22568,7 @@
      ]
     },
     {
-     "id": 223,
+     "id": 295,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 86,
@@ -20935,7 +22591,7 @@
      ]
     },
     {
-     "id": 224,
+     "id": 296,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 198,
@@ -20973,7 +22629,7 @@
      ]
     },
     {
-     "id": 225,
+     "id": 297,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 236,
@@ -21011,7 +22667,7 @@
      ]
     },
     {
-     "id": 226,
+     "id": 298,
      "name": "baumstumpf",
      "type": "moebel",
      "x": 240,
@@ -21034,7 +22690,7 @@
      ]
     },
     {
-     "id": 227,
+     "id": 299,
      "name": "baumstumpf",
      "type": "moebel",
      "x": 272,

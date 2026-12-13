@@ -1,3 +1,11 @@
+Stand: 13.12.2026 nachts (Haupt-Chat): **0.3.207** auf beta, alle Prüfungen lokal grün (3053
+pytest). Wartende Figuren kamen nie herein, wenn ihre Bedingung vor dem holenden `#gehe` umschlug
+(Rivalin in der Hütte Summit City und 6 weitere Stellen), neue Prüfung fruehabgang.py (S2);
+Pflaster nur graue Varianten, Stichweg Holzfällerhütte gerade, Holzstapel liegend, Ruben, Henrik,
+Tamsin auf ihren Karten (S1); Diner-Auto wartet bei belegter Einfahrt, Actions-Abenteuertests
+repariert (S4). Nächste Version: S1 9b7a8dba6 (Wren und Tess am Felsbogen, Slick vor dem
+Speisewagen), Gesamtsimulation von S2, Wiki.
+
 Stand: 12.12.2026 nachts (Haupt-Chat): **0.3.206** auf beta. Fahrzeuge passen in ihre Spur
 (S4 fahrzeugpassung.ts und Prüfung verkehrsbreite, S3 Bögen mit Dichte 1,5, Lastwagen-Bogen);
 vier Hütten in Summit City/Lockport im LimeZu-Stil neu (S3); Kopfprobe Okoro und Big Joe

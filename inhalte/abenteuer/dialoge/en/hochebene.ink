@@ -64,7 +64,7 @@ I'm Kira. The bus leaves in half an hour, that's enough for one explanation. #sp
 - She holds up two pieces that don't belong in your chess set: a bird with angular wings and a broad animal with its head lowered. #sprecher:erzaehler
 The hawk moves like a bishop or jumps like a knight. The bison moves like a rook or jumps like a knight. #sprecher:kira #stimmung:neutral
 You bring them in when a piece on the back rank moves for the first time. Then they land on the square it leaves. #sprecher:kira #stimmung:neutral
-Here we just call the game Hawk and Bison. My great-grandmother carved those two one winter when the road was snowed in and the school chess set was missing two pieces. #sprecher:kira #stimmung:laechelt
+Here we just call the game Hawk and Bison. My great-grandmother carved those two one winter when the road was snowed in and everyone knew school chess by heart. #sprecher:kira #stimmung:laechelt
 The hawk, because there's always one circling over the rock towers. The bison, because her brother was so stubborn. #sprecher:kira #stimmung:lacht
 That's what my grandma says, anyway. #sprecher:kira #stimmung:lacht
 -> kira_vorfuehren
@@ -172,14 +172,16 @@ Annek Vell. Math and P.E., and bus duty on Tuesdays – looking for someone? #sp
 ~ annekSchachGelernt = true
 So Kira's already made you lose. Good. #sprecher:annek #stimmung:lacht
 Then it's your turn. #sprecher:annek #stimmung:lacht
-I always wanted to learn chess. But everyone who tried to explain it started talking about openings after five minutes. #sprecher:annek #stimmung:nachdenklich
-You sit down in front of the old barn with “Gym” over its door. You set up the pieces and explain them, one after another. #sprecher:erzaehler
-* [Start with the knight]
-- Annek takes the knight in her hand and lets it hop over the pawns. #sprecher:erzaehler
-Your knight jumps like our hawk. Only more cowardly. #sprecher:annek #stimmung:lacht
-It isn't allowed to fly on afterward. #sprecher:annek #stimmung:lacht
-And the rook is a bison that forgot how to jump. Poor thing. #sprecher:annek #stimmung:lacht
-After a quarter of an hour she plays her first game. She loses, laughs and sets up again right away. #sprecher:erzaehler
+// Befund des Autors (13.12.2026): Falke und Bison ist Seirawan-Schach mit der gewöhnlichen
+// Grundstellung; Annek kennt Springer und Turm seit ihrer Kindheit. Neu ist für sie das Spiel ohne Tasche.
+I've played Hawk and Bison since I could walk. But chess with nothing in hand? Everyone who tried to explain it started talking about openings after five minutes. #sprecher:annek #stimmung:nachdenklich
+You sit down in front of the old barn with “Gym” over its door. You set up the pieces and leave out the hawk and the bison. #sprecher:erzaehler
+* [Explain what changes without the extra pieces]
+- Annek picks up the knight and at once reaches beside the board, where the hawk usually lies. Nothing there. #sprecher:erzaehler
+Poor knight. All alone, no hawk coming in behind it. #sprecher:annek #stimmung:lacht
+And the rook has to do the work the bison is usually there for. Poor thing. #sprecher:annek #stimmung:lacht
+You explain why every piece is worth more without reinforcements in hand, and why the game starts more slowly. #sprecher:erzaehler
+After a quarter of an hour she plays her first game with nothing in hand. She loses, laughs and sets up again right away. #sprecher:erzaehler
 Tomorrow is Diploma Day. Come by again, you won't recognise the schoolyard. #sprecher:annek #stimmung:froh
 {not abschiedGesehen:
     Two games on the same board. I always thought there was only one. #sprecher:ambrose #stimmung:friedlich

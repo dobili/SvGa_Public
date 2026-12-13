@@ -275,7 +275,8 @@ First we dock at the levee. Whoever stays aboard rides back with me as soon as w
 - kuesteInSicht:
     At the levee the containers are unloaded. Helpers in rubber boots carry sandbags up the embankment; you stay on board. #sprecher:erzaehler #uhr:abend
 }
-At night the Gulf Star casts off again. Two days later the glass towers of Silicon Bay rise out of the haze. #sprecher:erzaehler #uhr:morgen+2
+At night the Gulf Star casts off again. #sprecher:erzaehler #uhr:nacht
+Two days later the glass towers of Silicon Bay rise out of the haze. #sprecher:erzaehler #uhr:morgen+2
 ~ reise("siliconBay.hafen", "faehre")
 -> END
 

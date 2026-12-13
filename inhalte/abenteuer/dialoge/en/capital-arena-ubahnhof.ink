@@ -46,7 +46,12 @@ VAR testteamStand = 0
 
 === mo_tags ===
 The Night of the Chalk Knights only starts in the evening. Come back when it's dark. #sprecher:mo #stimmung:laechelt
--> END
++ [“I'll wait here until it's dark.”]
+    You sit down on the bench by the platform. Trains come and go, upstairs it grows quiet. Then someone sets up folding tables. #sprecher:erzaehler #uhr:abend #licht:abend
+    ~ tageszeit = "abend"
+    -> mo
++ [“See you tonight, then.”]
+    -> END
 
 === mo_erstes ===
 ~ moGetroffen = true
@@ -120,6 +125,7 @@ Here, a piece of chalk. For the next wall. #sprecher:mo #stimmung:laechelt
 And for the clock. #sprecher:mo #stimmung:laechelt
 ~ gibKarte("sanduhr")
 ~ gibFund("fotoKreidenacht")
+Mo holds up an instant photo: {rivale} and you at the folding table, both with chalk on your fingers. She presses it into your hand. #sprecher:erzaehler #gehe:mo>held
 {not abschiedGesehen:
     Nobody here asks for a name. Two people and a board. #sprecher:ambrose #stimmung:friedlich
     That's how it was in the coffeehouse, too. #sprecher:ambrose #stimmung:friedlich

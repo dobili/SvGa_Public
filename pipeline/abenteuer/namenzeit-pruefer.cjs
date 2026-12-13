@@ -39,9 +39,22 @@ function stundeZurZeile(st, tags) {
 }
 
 /** Der Mitleser für einen Lauf. `funde`: Map Schlüssel → Fund, gemeinsam für alle Läufe. */
+/** Personen mit Tagesablauf (inhalte/abenteuer/tagesablaeufe.json). */
+const MIT_ABLAUF = new Set(
+  Object.keys(
+    JSON.parse(
+      require("fs").readFileSync(
+        require("path").join(__dirname, "..", "..", "inhalte", "abenteuer", "tagesablaeufe.json"),
+        "utf8",
+      ),
+    ).figuren,
+  ),
+);
+
 function neuerPruefer(welt, st, lauf, funde) {
   const tabelle = T.namenstabelle(st.vars.rivale || "Victor");
   const kennt = { figur: new Set(), ort: new Set(ANFANGSORTE) };
+  const vorgestellt = new Set();
   const gesprochen = new Map(); // Figur → Nummer des Dialogs, in dem sie zuerst sprach
   const besucht = new Set(); // Karten, auf denen der Held war (G8 prüft nur sie)
   let dialogNummer = 0;
@@ -88,7 +101,9 @@ function neuerPruefer(welt, st, lauf, funde) {
     }
     const quests = st.staende.filter((s) => !s.fertig).map((s) => `${s.k}:${s.i}`).join(",");
     for (const [wer, karten] of wo)
-      if (karten.length > 1) {
+      // Ohne Uhr stellt jede Szene ihre Figuren hin; die App verteilt Personen mit Tagesablauf nach der
+      // Uhr auf eine Karte (regeln/tagesablauf.ts). Ein Doppelgänger ohne Uhr ist dann keiner (12.12.2026).
+      if (karten.length > 1 && !(st.stunde == null && MIT_ABLAUF.has(wer))) {
         const sortiert = [...karten].sort();
         melde("g8", `${wer}@${sortiert.join("+")}`, {
           stelle: "-",
@@ -123,7 +138,7 @@ function neuerPruefer(welt, st, lauf, funde) {
       if (m.art === "figur" && m.schluessel === T.figurVon(wer)) continue; // nennt sich selbst
       if (kennt[m.art].has(m.schluessel)) continue;
       kennt[m.art].add(m.schluessel);
-      if (frei || eingefuehrt) continue;
+      if (frei || eingefuehrt || (m.art === "figur" && T.mitRolle(text, m.wort))) continue;
       melde("g3", `${ort.stelle}|${m.schluessel}`, {
         stelle: ort.stelle,
         karte: ort.karte,
@@ -139,6 +154,14 @@ function neuerPruefer(welt, st, lauf, funde) {
     const eigene = tabelle.figuren.get(figur)?.woerter || [];
     const satz = T.vorstellung(text, eigene);
     if (!satz || !gesprochen.has(figur)) return;
+    // G4 heißt „nach dem Kennenlernen noch einmal vorstellen“ (12.12.2026): Wer vorher nur gesprochen
+    // hat, ohne dass sein Name fiel („Egal. Ich bin Nia.“), stellt sich zum ersten Mal vor.
+    // Gezählt wird nur die eigene Vorstellung: Wer den Namen vorher von anderen hörte („Mein Bruder
+    // Luis“), hat die Figur noch nicht kennengelernt.
+    const bekannt = vorgestellt.has(figur);
+    vorgestellt.add(figur);
+    kennt.figur.add(figur);
+    if (!bekannt) return;
     // Früher in einem anderen Dialog gesprochen: sicher; erst in diesem Dialog: Begrüßung vor der Vorstellung.
     const frueher = gesprochen.get(figur) < dialogNummer;
     melde("g4", `${ort.stelle}|${figur}`, {

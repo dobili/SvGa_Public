@@ -2107,6 +2107,18 @@
           "karte": "riverton.spielwarenladen",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.kasse"
+        },
+        {
+          "name": "unterschriftenliste",
+          "karte": "riverton.aussen",
+          "art": "gegenstand",
+          "dialog": "riverton-aussen.unterschriftenliste"
+        },
+        {
+          "name": "plakatMeisterschaft",
+          "karte": "riverton.bahnhofshalle",
+          "art": "gegenstand",
+          "dialog": "riverton-bahnhofshalle.plakat_meisterschaft"
         }
       ],
       "club": {
@@ -8610,7 +8622,7 @@
           "karte": "capitalArena.innenstadt",
           "art": "uebergang",
           "dialog": "capital-arena-innenstadt.ubahn",
-          "wenn": "ubahnOffen",
+          "wenn": "kreideraetselBestanden und ausgangCapitalArenaFinale != \"\" und ausgangCapitalArenaFinale != \"abgebrochen\"",
           "ziel": {
             "karte": "capitalArena.ubahnhof",
             "ausloeser": "ubahnAusgang"

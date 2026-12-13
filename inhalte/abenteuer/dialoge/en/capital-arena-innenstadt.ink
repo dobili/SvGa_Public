@@ -3,7 +3,7 @@
 // 2.14).
 //
 // Einstiege wie in orte.json: kreide5 (Fund und Losungsrätsel), ubahn (Übergang hinunter; der
-// Übergang prüft ubahnOffen). Das Losungswort ist ein Zug: die Lösung des Rätsels neben der
+// Übergang prüft dieselbe Bedingung wie ubahnOffen, seit 12.12.2026 direkt in orte.json). Das Losungswort ist ein Zug: die Lösung des Rätsels neben der
 // Kreidezeichnung (Runde capitalArena.kreideraetsel). kreideraetselBestanden setzt die Hülle (R42),
 // die übrigen Variablen setzt diese Datei.
 

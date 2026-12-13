@@ -3484,6 +3484,13 @@
           "name": "figur.zeitungsleser.name",
           "sprite": "figuren/zeitungsleser.png",
           "dialog": "erinnerung-london.zeitungsleser"
+        },
+        {
+          "kennung": "erinnerungLondon.kieseritzky",
+          "name": "figur.kieseritzky.name",
+          "sprite": "figuren/statist.london-herr.png",
+          "dialog": "erinnerung-london.kieseritzky",
+          "wenn": "nicht londonTelegrafGesehen"
         }
       ],
       "ausloeser": [

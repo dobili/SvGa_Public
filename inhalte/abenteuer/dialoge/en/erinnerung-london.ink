@@ -154,6 +154,31 @@ Black takes a rook. Just like that, a whole rook. #sprecher:erzaehler #pause:2
 
 // ---------------------------------------------------------------- Rückkehr
 
+// Author's finding 13.12.2026 (London memory): after guessing along nothing happened; the closing
+// scene and the way back hung on the wall clock, and nothing led there. This knot is now the
+// `danach` of the round (runden.json): result, mate at the table, Kieseritzky visibly runs out of the
+// south door (#gehe into the exit, orte.json wenn "nicht londonTelegrafGesehen"), Ambrose points to the clock.
+=== schlussbild ===
+{not flashbackLondonBestanden:
+    {not abschiedGesehen:
+        Almost. Look again before he moves. #sprecher:ambrose #stimmung:jung
+    - else:
+        At the table in the middle everyone is waiting for the next move. #sprecher:erzaehler
+    }
+    -> schachtisch_wahl
+}
+{londonTelegrafGesehen: -> uhr_zeigen}
+{not abschiedGesehen:
+    Exactly. You saw it before he moved. #sprecher:ambrose #stimmung:jung
+}
+~ londonSchlussGesehen = true
+The tall man moves his king one square forward, as if stepping out to meet a visitor. #sprecher:erzaehler
+A knight check, then he gives up the queen. Finally a bishop glides a single square, and it is over. #sprecher:erzaehler #musik:aus
+Mate. With three small pieces, against an entire army that never woke up. #sprecher:erzaehler #pause:2
+Nobody says anything. #sprecher:erzaehler
+* [Wait]
+- -> rueckkehr_telegraf
+
 === rueckkehr ===
 A big clock on the wall of the coffeehouse. Its ticking sounds exactly like the station clock in Riverton. #sprecher:erzaehler
 {not flashbackLondonBestanden:
@@ -177,9 +202,8 @@ Nobody says a word. #sprecher:erzaehler
 - -> rueckkehr_telegraf
 
 === rueckkehr_telegraf ===
-~ londonTelegrafGesehen = true
 The loser stands up, the nervous little man, and he is beaming all over his face. #sprecher:erzaehler #klang:lachen_kieseritzky
-He shakes the other man's hand with both of his, calls out something in French and runs to the door without his hat. #sprecher:erzaehler #musik:london.lauf
+He shakes the other man's hand with both of his, calls out something in French and runs to the door without his hat. #sprecher:erzaehler #musik:london.lauf #gehe:kieseritzky>tuer
 {abschiedGesehen:
     He's running to the telegraph office to report his own defeat to Paris. Because it was so beautiful. #sprecher:erzaehler #pause:2
 - else:
@@ -190,12 +214,29 @@ He shakes the other man's hand with both of his, calls out something in French a
     And I thought: That. That's what I want. #sprecher:ambrose #stimmung:nachdenklich
     A game the loser runs to the telegraph office for. #sprecher:ambrose #stimmung:laechelt #pause:2
 }
+~ londonTelegrafGesehen = true
+-> uhr_zeigen
+
+=== uhr_zeigen ===
+{not abschiedGesehen:
+    The clock there on the wall. It ticks like the one in Riverton. Come, it will take us back. #sprecher:ambrose #stimmung:laechelt #schwenk:rueckkehr
+- else:
+    A large clock ticks on the wall, just like the station clock in Riverton. #sprecher:erzaehler #schwenk:rueckkehr
+}
 -> rueckkehr_wahl
 
 === rueckkehr_wahl ===
 * [Back to the present]
     The brown grows paler. The voices turn into echoes. #sprecher:erzaehler #musik:aus #geraeusch:aus
-    ~ reise("riverton.bahnhofshalle", "grosseUhr")
-    -> END
+    -> rueckkehr_zurueck
 * [Stay a little longer]
     -> END
+
+// Questschritt 2 von flashbackLondon (13.12.2026): Zurück in die Gegenwart.
+=== rueckkehr_zurueck ===
+~ reise("riverton.bahnhofshalle", "grosseUhr")
+-> END
+
+=== kieseritzky ===
+The smaller of the two men does not look up. He only has eyes for the board. #sprecher:erzaehler
+-> END

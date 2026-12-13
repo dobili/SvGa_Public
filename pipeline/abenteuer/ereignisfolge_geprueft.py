@@ -13,6 +13,11 @@ _AUFTRITT = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    # 13.12.2026 (S1, Befund des Autors Erinnerung London): Kieseritzky läuft mit #gehe zur Südtür.
+    "vor_dem_sprung_figur:londonTelegrafGesehen:erinnerung-london.rueckkehr_telegraf@erinnerungLondon.kaffeehaus": (  # noqa: E501
+        "Kieseritzky geht in derselben Zeile mit #gehe in den Übergang tuer und blendet dort aus; die "
+        "Variable steht erst am Ende des Knotens (regeln/auftritt.ts)"
+    ),
     # Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): {rivale} an der Talstation.
     "unter_den_fuessen_figur:ankunftSummitGesehen:summit-city-aussen.ankunft_summit@summitCity.aussen": (
         "victorAnkunft geht im Gespräch mit #gehe in den Übergang seilbahnTal und blendet dort aus, bevor "

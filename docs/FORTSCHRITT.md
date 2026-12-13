@@ -1,3 +1,11 @@
+Stand: 13.12.2026 früh (Haupt-Chat): **0.3.208** auf beta, alle Prüfungen lokal grün (3054
+pytest). Gesamtsimulation läuft wieder bis zum Abspann: Kreidenacht startete nie, weil Mo nur
+abends da ist (`#uhr:abend` wartet jetzt, Belohnung 10 statt 30 Münzen, S2); Wren und Tess am
+Felsbogen, Slick sitzt vor dem Speisewagen, Ansehen-Auslöser in Riverton und im Musikhaus (S1);
+namenzeit, uhrfolge und wirtschaft grün; doppelte Einträge in kopfanteil_gemessen.py entfernt.
+Offen: Kopfneubau der übrigen 68 Figuren wartet auf die Freigabe des Autors (privat
+arbeit/kopfneubau/plan_1212.md); S1 prüft X1 (Dunmore nennt Slick zu früh) und g8 (Ivy).
+
 Stand: 13.12.2026 nachts (Haupt-Chat): **0.3.207** auf beta, alle Prüfungen lokal grün (3053
 pytest). Wartende Figuren kamen nie herein, wenn ihre Bedingung vor dem holenden `#gehe` umschlug
 (Rivalin in der Hütte Summit City und 6 weitere Stellen), neue Prüfung fruehabgang.py (S2);

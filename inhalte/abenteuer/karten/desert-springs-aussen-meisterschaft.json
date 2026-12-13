@@ -11050,29 +11050,24 @@
     },
     {
      "id": 164,
-     "name": "ca7Banner",
+     "name": "ds30BannerHaengend",
      "type": "moebel",
-     "x": 480,
-     "y": 482,
-     "width": 96,
-     "height": 32,
+     "x": 464,
+     "y": 464,
+     "width": 128,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 506
+       "value": 1
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "sortierlinie",
-       "type": "int",
-       "value": 46
       }
      ]
     },

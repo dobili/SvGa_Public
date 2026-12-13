@@ -34,13 +34,22 @@ Kartenbauer macht daraus die Tiled-Karte. Die Regeln dafür stehen in `docs/spie
   `klippenfels.py`, `seitenkante.py`, `felsbahn.py`, `felsdecke.py`, `felsfuss.py`,
   `felsplastik.py`, `felstextur.py`, `hoehen.py`: Felswände als Gelände mit Geröll am Fuß, Klüften
   und Licht von oben links. `felsumlegen.py` legt die Felsbänder einer Szene schräg und vor und
-  zurück, statt sie gerade laufen zu lassen.
-- **Straßen**: `strasse.py`, `strassenart.py`, `stadtende.py`, `kehren.py`.
+  zurück, statt sie gerade laufen zu lassen. `dammschraege.py` (10.12.2026) zeichnet Stufen am
+  Fuß einer Dammböschung als schrägen Erdhang statt in Kachelstufen.
+- **Straßen und Verkehr**: `strasse.py`, `strassenart.py`, `stadtende.py`, `kehren.py`. Seit
+  11.12.2026 schreibt `kartenverkehr.py` die Routen des Szenenfelds `verkehr` als eigene
+  Objektebene in die Karte, `kartenfahrbahn.py` misst Bordsteine und Mittelstrich (Karteneigenschaft
+  `fahrbahnen`); Einzelheiten im Codeführer „Verkehr und Fahrzeuge“.
 - **Gebaute Bilder**: `schildbild.py`, `vitrinenbild.py`, `schraegzaun.py`, `seitentreppe.py`,
   `treppenloch.py`, `belebungsbilder.py`.
-- **Zustände und Winter**: `zustaende.py` (Liste je Karte), `winter.py` (Umfärben),
-  `kahlbaum.py` (kahle Laubbäume im milden Winter), `toenung.py` (Schleier über der Vorschau wie in
-  der App).
+- **Zustände und Jahreszeiten**: `zustaende.py` (Liste je Karte), `winter.py` (Umfärben),
+  `kahlbaum.py` (kahle Laubbäume im milden Winter), `schneeflaechen.py` mit `schneeflaechen_bau.py`
+  (Schnee nur auf Flächen, die nach oben zeigen: Dach, Simse, Heckenoberseite), `herbst.py` (Herbst
+  im Epilog in Maple Falls, `epilogHerbst`), `toenung.py` (Schleier über der Vorschau wie in der
+  App). Dieselben Farbregeln stehen in der App (`oberwelt/jahreszeitfarben.ts`, `winter.ts`);
+  Änderungen gehören in beide. Seit 8.12.2026 zeichnet `kartenbild.py` für Karten mit
+  `jahreszeit_zustaende` (orte.json) eigene Hintergründe je Stand der Geschichte
+  (`<kennung>-<zustand>.<jahreszeit>.png`, Liste über `jahreszeit.py --alternativen`).
 - **Geräusche**: `geraeuschquellen.py` findet, wo das Dauergeräusch einer Karte herkommt
   (Wasserfall, Fluss, Brunnen), und der Kartenbau schreibt die Quellen in die Karte.
 - **Belebung**: `belebung.py` (genug Statisten und Tiere, jeder Statist hat einen Satz),
@@ -48,6 +57,10 @@ Kartenbauer macht daraus die Tiled-Karte. Die Regeln dafür stehen in `docs/spie
   Vorschau).
 
 ## Kollision und Tiefe
+
+Seit dem 10.12.2026 können Katalogeinträge ein feines Bild tragen (`quelle_fein` mit `fein` 1,5,
+2 oder 2,5); Maße, Kollision, Sortierlinie und Platten bleiben in Spielpixeln, `quelle` bleibt das
+1×-Bild für Prüfungen und Vorschau (Codeführer „Bilder aus Gemini und PixelLab“).
 
 Was ein Bild sperrt und wann der Held davor oder dahinter steht, kommt aus dem Katalog: feine
 Masken, Sortierlinien und Bauteile. Dafür gibt es einen eigenen Codeführer, „Kollision und Tiefe“.

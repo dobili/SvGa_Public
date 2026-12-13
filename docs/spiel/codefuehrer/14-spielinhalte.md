@@ -27,6 +27,35 @@ wie in der App, nicht angepasst an den Helden. Ambrose schätzt jeden ein.
 - Code: `regeln/herausforderer.ts`, Liste im Tagebuch `oberwelt/Herausforderungen.tsx`.
 - Pipeline: `herausforderer.py`.
 
+## Bullies: die Blitz-Clique
+
+Seit dem 10.12.2026 fordern drei Bullies (Zane in Riverton, Rae in Silicon Bay, Kip in der Capital Arena) den Helden zu
+schnellen Partien heraus (Quest `riverton.bullyClique`). Siege, Niederlagen und der Abschluss der
+Clique rechnet `regeln/bullies.ts` aus dem Protokoll der Partien und gibt sie als Dialogvariablen
+weiter, weil Ink Niederlagen über mehrere Gespräche nicht sicher zählen kann. Für die schnellen
+Partien gibt es Vorauszüge (`regeln/vorauszug.ts`, `anbindung/useVorauszug.ts`).
+
+## Schachvarianten unterwegs lernen
+
+Der Autor fand bis Ende Akt 3 keine Variante. Seit dem 12.12.2026 lernt man sie früher (Königsrennen
+bei Jo in Akt 1, Räuberschach bei Priya in Akt 2, Atomschach und Königsrennen in Akt 3), die
+Oberwelt meldet „Neue Variante gelernt“, und das Tagebuch zeigt jede gelernte Variante mit Regel,
+Ort und Lehrer (`regeln/variantenbuch.ts`, `oberwelt/SammlungSeite.tsx`).
+
+## Zeitbrücken
+
+Wo die Geschichte Tage überspringt (Studientage in Ironwood, Übergang von Akt 3 zu Akt 4, fünf
+Tage bei Ward), erzählt eine Bildfolge die Zeit, und das eigentliche Ereignis (Joes Anruf, Sams
+Einladung zum Angeln, der Anruf zu Weihnachten, der Morgenzug im Canyon, die Hupe zum Highway)
+kommt erst nach etwa einer Minute freiem Spiel. Daten in `inhalte/abenteuer/zeitbruecken.json`,
+Regeln in `regeln/zeitbruecken.ts`, Hook `oberwelt/useZeitbruecken.ts`, Prüfung `zeitbruecken.py`.
+
+## Ansagen der Gegner
+
+Was ein Gegner vor der Partie ankündigt („Im zweiten Zug geht sie los“, „Damengambit“), soll er auch
+spielen. `inhalte/abenteuer/ansagen.json` gibt jeder Ankündigung ein zählbares Merkmal mit Grenze
+(`regeln/ansagemerkmale.ts`); `ansage.py` prüft die Texte, `ansagen.messung.ts` die Partien.
+
 ## Nach dem Abspann
 
 Nach dem Epilog geht das Spiel weiter, ohne die Geschichte zu verlängern:

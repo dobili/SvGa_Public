@@ -1,5 +1,6 @@
 /**
- * Messlauf: Spielstärke der Variantenbots (Drei-Schach, Atom, Hügel, Räuber, Ente) je Ziel-Elo.
+ * Messlauf: Spielstärke der Variantenbots (Drei-Schach, Atom, Hügel, Räuber, Ente, seit 13.12.2026
+ * Falke und Bison „seirawan“ und Drache „drache“) je Ziel-Elo.
  *
  * Warum: Die Staffel der Variantenbots war ungemessen (Skill Level aus einer groben Formel). Hier
  * spielen die Bots Partien gegeneinander und gegen einen Zufallsspieler, und ein Schiedsrichter
@@ -39,6 +40,7 @@ import {
 import { fairyZugbewerter } from "../../abenteuer/varianten/zugbewerter";
 import { ladeFairy, type Fairy } from "../../abenteuer/varianten/fairyKnoten.testhilfe";
 import { FairyEngine, type Fairyworker } from "../../engine/fairyEngine";
+import { DRACHE_INI } from "./maerchenfiguren";
 import type { Engineangabe } from "./variante";
 import { meldeVariantenengineAn, type Variantenkandidat } from "./variantenengine";
 import {
@@ -49,6 +51,8 @@ import {
 } from "./variantenstaerke";
 
 const VARIANTE = process.env.MESSUNG_VARIANTE ?? "3check";
+/** Eigene Varianten brauchen ihren Abschnitt der variants.ini (Drache, 13.12.2026). */
+const INI = VARIANTE === "drache" ? DRACHE_INI : null;
 const ORDNER = process.env.MESSUNG_ORDNER ?? "../buch/arbeit/variantenbots";
 const PARTIEN = Number(process.env.MESSUNG_PARTIEN ?? 8);
 const SCHIEDSTIEFE = Number(process.env.MESSUNG_SCHIEDSTIEFE ?? 8);
@@ -273,14 +277,18 @@ async function entenpartie(weiss: Entenspieler, schwarz: Entenspieler, schied: F
 async function ladeRegeln(): Promise<FairyStockfish> {
   const { default: Module } = await import("ffish-es6");
   const wasm = createRequire(import.meta.url).resolve("ffish-es6/ffish.wasm");
-  return Module({ wasmBinary: readFileSync(wasm) } as never);
+  const ff = await Module({ wasmBinary: readFileSync(wasm) } as never);
+  if (INI) ff.loadVariantConfig(INI);
+  return ff;
 }
 
 /** Die Partien aller Paarungen (Farben im Wechsel), je Partie eine Zeile JSON. */
 async function messe(): Promise<void> {
   mkdirSync(ORDNER, { recursive: true });
   const ff = await ladeRegeln();
-  const angabe: Engineangabe = { engine: "fairy", uciVariante: VARIANTE };
+  const angabe: Engineangabe = INI
+    ? { engine: "fairy", uciVariante: VARIANTE, ini: INI }
+    : { engine: "fairy", uciVariante: VARIANTE };
   const bot = new FairyEngine(knotenworker);
   meldeVariantenengineAn(bot);
   const schied = new FairyEngine(knotenworker);

@@ -421,21 +421,16 @@
       "standbild": "basketball"
     },
     {
-      "name": "rafe",
+      "name": "rafeVell",
       "feld": [40, 14],
       "sitzt": "rechts",
       "zustand": "sitzstuhl"
     },
     {
-      "name": "nita",
+      "name": "nitaVell",
       "feld": [44, 14],
       "sitzt": "links",
       "zustand": "sitzstuhl"
-    },
-    {
-      "name": "jossAbend",
-      "feld": [41, 12],
-      "sitzt": "unten"
     }
   ],
   "belebung": [

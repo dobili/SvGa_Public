@@ -1989,6 +1989,21 @@
       "variante": "drache"
     },
     {
+      "kennung": "summitCity.dracheSol",
+      "danach": "summit-city-drachentisch.sol_danach",
+      "gegner": "summitCity.sol",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "drache"
+    },
+    {
       "kennung": "crossroads.nebelschach",
       "gegner": "mapleFalls.ambrose",
       "farbe": "zufall",

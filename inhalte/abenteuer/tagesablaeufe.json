@@ -2544,8 +2544,7 @@
           "karte": "hochebene.felsentuerme",
           "feld": [41, 12],
           "tut": "sitzt",
-          "wenn": "ausgangHochebeneFalkeUndBison != \"\"",
-          "figur": "jossAbend"
+          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
         },
         {
           "art": "freizeit",
@@ -7062,7 +7061,7 @@
         }
       ]
     },
-    "rafe": {
+    "rafeVell": {
       "ort": "hochebene",
       "kind": false,
       "bloecke": [
@@ -7087,7 +7086,7 @@
         }
       ]
     },
-    "nita": {
+    "nitaVell": {
       "ort": "hochebene",
       "kind": false,
       "bloecke": [
@@ -7112,7 +7111,7 @@
         }
       ]
     },
-    "emmett": {
+    "emmettBramwell": {
       "ort": "summitCity",
       "kind": false,
       "bloecke": [
@@ -7137,7 +7136,7 @@
         }
       ]
     },
-    "ines": {
+    "inesHarrow": {
       "ort": "summitCity",
       "kind": false,
       "bloecke": [

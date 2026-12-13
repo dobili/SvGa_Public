@@ -5962,22 +5962,16 @@
           "dialog": "herausforderer-8.bot_trainer_maier"
         },
         {
-          "kennung": "hochebene.rafe",
-          "name": "figur.rafe.name",
-          "sprite": "figuren/statist-20.png",
+          "kennung": "hochebene.rafeVell",
+          "name": "figur.rafeVell.name",
+          "sprite": "figuren/rafe-vell.png",
           "dialog": "hochebene-steintisch.rafe"
         },
         {
-          "kennung": "hochebene.nita",
-          "name": "figur.nita.name",
-          "sprite": "figuren/statist-30.png",
+          "kennung": "hochebene.nitaVell",
+          "name": "figur.nitaVell.name",
+          "sprite": "figuren/nita-vell.png",
           "dialog": "hochebene-steintisch.nita"
-        },
-        {
-          "kennung": "hochebene.jossAbend",
-          "name": "figur.joss.name",
-          "sprite": "figuren/joss.png",
-          "dialog": "hochebene-steintisch.joss_abend"
         }
       ],
       "ausloeser": [
@@ -6336,19 +6330,19 @@
         {
           "kennung": "summitCity.tilly",
           "name": "figur.tilly.name",
-          "sprite": "figuren/statist-38.png",
+          "sprite": "figuren/tilly.png",
           "dialog": "summit-city-drachentisch.tilly"
         },
         {
-          "kennung": "summitCity.emmett",
-          "name": "figur.emmett.name",
-          "sprite": "figuren/statist-12.png",
+          "kennung": "summitCity.emmettBramwell",
+          "name": "figur.emmettBramwell.name",
+          "sprite": "figuren/emmett-bramwell.png",
           "dialog": "summit-city-drachentisch.emmett"
         },
         {
-          "kennung": "summitCity.ines",
-          "name": "figur.ines.name",
-          "sprite": "figuren/statist-09.png",
+          "kennung": "summitCity.inesHarrow",
+          "name": "figur.inesHarrow.name",
+          "sprite": "figuren/ines-harrow.png",
           "dialog": "summit-city-drachentisch.ines"
         }
       ],

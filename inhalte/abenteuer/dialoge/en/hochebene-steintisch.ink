@@ -6,7 +6,6 @@ EXTERNAL beginnePartie(begegnung)
 VAR held = "You"
 VAR rafeGetroffen = false
 VAR nitaGetroffen = false
-VAR jossAbendGetroffen = false
 // Setzt die Hülle nach den Partien (R42).
 VAR ausgangHochebeneFalkeRafe = ""
 VAR siegeHochebeneFalkeRafe = 0
@@ -22,12 +21,12 @@ VAR abschiedGesehen = false
 {rafeGetroffen: -> rafe_angebot}
 ~ rafeGetroffen = true
 A boy in a hoodie leans against the stone table, headphones around his neck. #sprecher:erzaehler
-So it's you. Kira said you know the hawk now. #sprecher:rafe #stimmung:neutral
-Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafe #stimmung:lacht
+So it's you. Kira said you know the hawk now. #sprecher:rafeVell #stimmung:neutral
+Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafeVell #stimmung:lacht
 -> rafe_angebot
 
 === rafe_angebot ===
-{~A quick one? I've only got until my mom calls.|I'll bring the bison in later this time. Maybe.|Loser packs up the pieces.} #sprecher:rafe #stimmung:laechelt
+{~A quick one? I've only got until my mom calls.|I'll bring the bison in later this time. Maybe.|Loser packs up the pieces.} #sprecher:rafeVell #stimmung:laechelt
 + [Sit down and play]
     ~ beginnePartie("hochebene.falkeRafe")
     -> END
@@ -38,14 +37,14 @@ Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafe #stim
 {ausgangHochebeneFalkeRafe:
 - "sieg":
     {siegeHochebeneFalkeRafe == 1:
-        Rafe pulls his hood over his head. Don't tell Kira. #sprecher:rafe #stimmung:ueberrascht
+        Rafe pulls his hood over his head. Don't tell Kira. #sprecher:rafeVell #stimmung:ueberrascht
     - else:
-        Again. I'll pack up, I know. #sprecher:rafe #stimmung:neutral
+        Again. I'll pack up, I know. #sprecher:rafeVell #stimmung:neutral
     }
 - "remis":
-    A draw. That counts as a win for me. #sprecher:rafe #stimmung:lacht
+    A draw. That counts as a win for me. #sprecher:rafeVell #stimmung:lacht
 - else:
-    Rafe grins. See? A year, but then properly. #sprecher:rafe #stimmung:lacht
+    Rafe grins. See? A year, but then properly. #sprecher:rafeVell #stimmung:lacht
 }
 + [“One more.”]
     ~ beginnePartie("hochebene.falkeRafe")
@@ -55,21 +54,7 @@ Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafe #stim
 
 // ---------------------------------------------------------------- Joss am Abend
 
-=== joss_abend ===
-{jossAbendGetroffen: -> joss_angebot}
-~ jossAbendGetroffen = true
-Joss sits at the stone table, hands freshly scrubbed. Only under his nails is there still oil. #sprecher:erzaehler
-Done for the day. The bus runs, the heating heats, now I play. #sprecher:joss #stimmung:laechelt
--> joss_angebot
-
-=== joss_angebot ===
-{~I play the way I fix things: slowly, and afterwards it holds.|The bison is a tractor. You just have to get it into the right gear.|One game, then I still have to check on the school bus.} #sprecher:joss #stimmung:laechelt
-+ [Sit down and play]
-    ~ beginnePartie("hochebene.falkeJoss")
-    -> END
-+ [“Later.”]
-    -> END
-
+// Einstieg am Tisch: hochebene.joss_unterwegs (die Uhr stellt Joss hin, sein Dialog bleibt hochebene.joss).
 === joss_danach ===
 {ausgangHochebeneFalkeJoss:
 - "sieg":
@@ -94,16 +79,16 @@ Done for the day. The bus runs, the heating heats, now I play. #sprecher:joss #s
 === nita ===
 {nitaGetroffen: -> nita_angebot}
 ~ nitaGetroffen = true
-An older woman in a fleece jacket sits bolt upright at the head of the table. Her reading glasses hang on a chain. #sprecher:erzaehler
-Nita Vell. Kira says you trapped her bison. Or tried to. #sprecher:nita #stimmung:neutral
-Nobody traps mine. At most you lose it. #sprecher:nita #stimmung:laechelt
+An older woman in a fleece jacket sits bolt upright at the head of the table. Her reading glasses sit right at the tip of her nose. #sprecher:erzaehler
+Nita Vell. Kira says you trapped her bison. Or tried to. #sprecher:nitaVell #stimmung:neutral
+Nobody traps mine. At most you lose it. #sprecher:nitaVell #stimmung:laechelt
 {not abschiedGesehen:
     The grandmother. Finally someone I'm allowed to be in awe of. #sprecher:ambrose #stimmung:froh
 }
 -> nita_angebot
 
 === nita_angebot ===
-{~Sit down. I have time. The others are always in a hurry.|My mother carved the hawks. She played better than she carved.|One game. And not as loud as Rafe.} #sprecher:nita #stimmung:neutral
+{~Sit down. I have time. The others are always in a hurry.|My mother carved the hawks. She played better than she carved.|One game. And not as loud as Rafe.} #sprecher:nitaVell #stimmung:neutral
 + [Sit down and play]
     ~ beginnePartie("hochebene.falkeNita")
     -> END
@@ -115,14 +100,14 @@ Nobody traps mine. At most you lose it. #sprecher:nita #stimmung:laechelt
 - "sieg":
     {siegeHochebeneFalkeNita == 1:
         Nita takes off her glasses and looks at you for a long time. Then she laughs, for the first time this evening. #sprecher:erzaehler
-        Kira! Come here. You have to see this. #sprecher:nita #stimmung:lacht
+        Kira! Come here. You have to see this. #sprecher:nitaVell #stimmung:lacht
     - else:
-        You again. Either I'm getting old or you're getting good. I'd bet on the second. #sprecher:nita #stimmung:laechelt
+        You again. Either I'm getting old or you're getting good. I'd bet on the second. #sprecher:nitaVell #stimmung:laechelt
     }
 - "remis":
-    A draw. Nita gives a short nod. That's more than Joss managed this year. #sprecher:nita #stimmung:laechelt
+    A draw. Nita gives a short nod. That's more than Joss managed this year. #sprecher:nitaVell #stimmung:laechelt
 - else:
-    Nita puts the pieces back, one by one. You're thinking about your king. Think about mine. #sprecher:nita #stimmung:neutral
+    Nita puts the pieces back, one by one. You're thinking about your king. Think about mine. #sprecher:nitaVell #stimmung:neutral
 }
 + [“One more.”]
     ~ beginnePartie("hochebene.falkeNita")

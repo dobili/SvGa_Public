@@ -1372,13 +1372,13 @@
       "zustand": "sitzstuhl"
     },
     {
-      "name": "emmett",
+      "name": "emmettBramwell",
       "feld": [27, 32],
       "sitzt": "rechts",
       "zustand": "sitzstuhl"
     },
     {
-      "name": "ines",
+      "name": "inesHarrow",
       "feld": [28, 30],
       "sitzt": "unten",
       "zustand": "sitzstuhl"

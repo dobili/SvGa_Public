@@ -1,3 +1,29 @@
+Stand: 13.12.2026 abends (Haupt-Chat): **0.3.213** auf beta, alle Prüfungen lokal grün. 0.3.212 war
+aus veralteten Zweigständen gebaut (Mischskript holte die Zweige nicht neu; behoben), deshalb kommt
+erst hier alles vom 13.12.: Jahrmarkt neu gezeichnet, Windrad, Rays Übungsbrett, Bisons, Geysirdampf,
+Fahrkartenschalter (S3); Masken Teil 3 bis 7 (Prüfer, Verifizierer) mit den Szenen von S1 (Türen
+Turnhalle/Stadel, Zeitungsregal, Museum, Nischen, Holzstapel, Bühnenkante, Diner, Blockhütte,
+Zaun am Farmhaus, Statistenwege, Zauntor, Felskanten bis aufs Plateau); Vorführungsknöpfe und
+Türen, die sich öffnen (S4, Türbilder im Paket über mitTuerbildern); Werkstatt, Bergstation, Annek,
+Prüfung „taetigkeit“ (S2). Offen: e2e-Probe der Türen mit echten Bildern (S4).
+
+Stand: 13.12.2026 abends (Haupt-Chat): **0.3.212** auf beta, alle Prüfungen lokal grün.
+Jahrmarkt in unserer Perspektive neu gezeichnet, Windrad, Rays Übungsbrett (S3); Masken Teil 3 bis 6
+(Silo, Riesenrad, Torbogen, Glücksradbude, 12 zurückgestellte Masken, Türunterkanten, Stellwerk;
+Prüfer und Verifizierer) mit Szenen von S1 (Türen Turnhalle/Stadel, Zeitungsregal, Museum, Nischen,
+Holzstapel, Bühnenkante, Diner-Jukebox, Blockhütte Summit City); Felskanten bis aufs Plateau (S1);
+Vorführungsknöpfe (S4); Werkstatt Hochebene, Bergstation, Annek, Prüfung „taetigkeit“ (S2); Türen,
+die sich öffnen (App, S4). Offen für 0.3.213: Bisons, Geysirdampf, Fahrkartenschalter und Türbilder
+(S3, Teil 7 vom Verifizierer bestätigt).
+
+Stand: 13.12.2026 nachmittags (Haupt-Chat): **0.3.211** auf beta, alle Prüfungen lokal grün.
+Varianten-Gegner mit Porträts (S1/S2/S3), Stärke der Märchenvarianten (App-Chat), Annek-Szene nach
+Seirawan-Regeln (S2), Uhr Riverton und Rückweg aus der Erinnerung London mit Kieseritzky (S1),
+Kollisionsprüfung des Katalogs Teil 1 und 2 (323 Masken, Prüfer und Verifizierer). Offen für
+0.3.212: Jahrmarkt neu gezeichnet und Windrad (S3), Masken Teil 3 bis 6 (Prüfer), Bühnenkante und
+Glücksradnische (S1), Vorführungsknöpfe (S4), Werkstatt, Bergstation und Annek, Prüfung
+„taetigkeit“ in ortstreue (S2), Carlas Fahrrad (S1).
+
 Stand: 13.12.2026 mittags (Haupt-Chat): **0.3.210** auf beta, alle Prüfungen lokal grün.
 Kopfneubau: 48 Figuren nach Wahl des Autors neu (PixelLab, großer Kopf), 19 bleiben alt; Delphine
 und Frau Schulz gehen ohne Korb bzw. Tasche (S3). Nebel, Ente und Tandem zeigten nach dem Ende die

@@ -22,6 +22,7 @@ import { staerkeDesHerausforderers } from "../regeln/herausforderer";
 import { gegnerVon } from "../../engine/gegner";
 import { gerechneteStaerke } from "../regeln/gegnerstaerke";
 import { aufschlagImDurchlauf } from "../regeln/durchlauf";
+import { eingewoehnungsabschlag } from "../regeln/varianteneingewoehnung";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Gegnerprofil, Gegnerrolle, Gegnerzustand } from "../schnittstelle/gegnerprofil";
 import type { Kartenspiel, Kartensorte } from "../schnittstelle/karten";
@@ -152,13 +153,19 @@ export function auftragFuer(
   // Ein Bot der App spielt fest wie dort (regeln/herausforderer.ts), sonst Bezugswerte A und E
   // aus dem Spielstand (R2, R3); zweiter Durchlauf +300 (R10).
   const bot = profil.staerke.art === "bot" ? gegnerVon(profil.staerke.bot) : null;
+  // Märchenvarianten: in den ersten Partien je Variante etwas schwächer (Eingewöhnung, 13.12.2026).
+  const eingewoehnung = eingewoehnungsabschlag(
+    b.variante,
+    stand.protokoll,
+    (k) => daten.begegnungen.find((x) => x.kennung === k)?.variante,
+  );
   const staerke = bot
     ? staerkeDesHerausforderers(bot)
     : gerechneteStaerke(
         profil,
         zustand,
         { aktuell: stand.wertung, eingang: stand.eingangswertung },
-        postGameAufschlag(stand),
+        postGameAufschlag(stand) + eingewoehnung,
       );
   // Nach dem ersten Sieg gegen einen Straßengegner eine ganze Partie aus der Grundstellung
   // (regeln/freiestart.ts, Wunsch des Autors 25.11.2026).

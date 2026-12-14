@@ -23,6 +23,7 @@ import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
+import { mitRand } from "./figurrand.mjs";
 import {
   fusszeileFuer,
   gespiegelt,
@@ -60,7 +61,7 @@ async function animation(ordner, name, richtung, masse) {
         .raw()
         .toBuffer({ resolveWithObject: true });
       const bild = { pixel: data, breite: info.width, hoehe: info.height };
-      return laufrahmen(bild, masse.breite, masse.hoehe);
+      return laufrahmen(bild, masse.breite, masse.hoehe, masse.oben);
     }),
   );
 }
@@ -85,10 +86,11 @@ function oderGespiegelt(eigen, partner) {
 /**
  * Die drei Reihen der Schrägen einer Figur ({ still, lauf, renn } je Schräge, schon auf der
  * Fußzeile), oder null, wenn die Figur keine Schrägen hat (kein Standbild und kein Gehen).
- * Beispiel: figuren-neu/heldin-0 → vier Schrägen, Rennen Südwest gespiegelt aus Südost.
+ * Beispiel: figuren-neu/heldin-0 → vier Schrägen, Rennen Südwest gespiegelt aus Südost. `oben`: Zeilen
+ * Rand über dem Kopf wie die geraden Rahmen (figurrand.mjs).
  */
-export async function diagonalreihen(ordner) {
-  const masse = await leinwandmasse(ordner);
+export async function diagonalreihen(ordner, oben = 0) {
+  const masse = mitRand(await leinwandmasse(ordner), oben);
   const roh = {};
   for (const { name } of SCHRAEGEN) {
     const still = await standbildAus(ordner, name, masse);

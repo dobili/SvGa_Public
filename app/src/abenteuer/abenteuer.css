@@ -726,6 +726,27 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   font-size: 1.2em;
 }
 
+/* Zugansagen in Blind- und Funkschach (Zugansagen.tsx, Befund des Autors 14.12.2026): die letzten
+   drei untereinander, die neueste kräftig, die eigenen eingerückt wie im Gespräch. */
+.abenteuer-zugansagen {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abenteuer-zugansagen > li {
+  opacity: 0.75;
+}
+
+.abenteuer-zugansagen > li:last-child {
+  font-weight: bold;
+  opacity: 1;
+}
+
+.abenteuer-zugansagen > li.vom-leser {
+  padding-left: calc(var(--raster) * 2);
+}
+
 /* Münzen oben rechts (docs/spiel/08, G6; nur zum Lesen, deshalb oben, docs/spiel/30). */
 .abenteuer-muenzen {
   position: absolute;

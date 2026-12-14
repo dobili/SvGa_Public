@@ -119,3 +119,25 @@ OHNE_FAKTOR: dict[str, str] = {
     "Körper sind so hoch wie bei den anderen, die Mütze zählt nicht zur Körperhöhe; er darf mit Mütze "
     "höher sein als alle anderen.",
 }
+
+# Pappkronen und Hüte, die nicht zur Körperhöhe zählen: Zeilen von der obersten sichtbaren Zeile bis zum
+# Scheitel (Kinder des Lebendschachs, Auftrag des Haupt-Chats 14.12.2026, von Claude am vergrößerten
+# Standbild gemessen). Ohne Abzug bekämen Kinder mit hoher Bischofsmütze oder Königskrone einen kleineren
+# Faktor als Bauern mit flacher Haube und wären im Spiel sichtbar kleiner.
+HUTZEILEN: dict[str, int] = {
+    "lebendschach-schwarz-bauer-a": 5,
+    "lebendschach-schwarz-bauer-b": 2,
+    "lebendschach-schwarz-bauer-c": 4,
+    "lebendschach-schwarz-dame": 6,
+    "lebendschach-schwarz-laeufer": 6,
+    "lebendschach-schwarz-springer": 6,
+    "lebendschach-schwarz-turm": 6,
+    "lebendschach-weiss-bauer-a": 5,
+    "lebendschach-weiss-bauer-b": 4,
+    "lebendschach-weiss-bauer-c": 5,
+    "lebendschach-weiss-dame": 7,
+    "lebendschach-weiss-koenig": 9,
+    "lebendschach-weiss-laeufer": 7,
+    "lebendschach-weiss-springer": 8,
+    "lebendschach-weiss-turm": 6,
+}

@@ -3,6 +3,8 @@
  * Kinder in Westen stehen als Figuren auf dem Rasenbrett, gehen ihre Züge Feld für Feld mit der
  * Laufanimation und gehen vom Brett, wenn sie geschlagen werden.
  *
+ * Seit den Bögen von S3 (lebendschachbilder.ts) hat jede Figur ihr eigenes Kind in Weste und
+ * Papphaube, Geschlagene verschränken kurz die Arme, und der Held trägt Weste und Krone.
  * Rolle im Gesamtbild: Bühnenteil wie fahrzeugregie.ts; den Ablauf (Ansage, Warten auf den Helden,
  * Speicherstand) steuert useLebendschach.ts. Die Kinder der Karte (Statisten weissesKindN,
  * schwarzesKindN) ruhen so lange (belebungsschicht.ts, ruhe); ihre Bögen tragen die Figuren, bei
@@ -21,17 +23,24 @@ import {
   type Steinfigur,
 } from "../regeln/lebendschach";
 import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
+import { standbildrahmen } from "./figurzustand";
 import { blickZu } from "./gefuehrterweg";
+import { bogenname, geladenerStandbildindex } from "./standbildindex";
 
 /** Gehzeit je Feld (ms), wie geführte Figuren (fuehrungsschicht.ts). */
 const MS_JE_FELD = 260;
 /** So weit neben dem Brett stehen Geschlagene (Felder). */
 const RAND_ABSTAND = 2;
+/** Standbild und Dauer des Protests eines Geschlagenen (ms). */
+const PROTEST = "standing-and-protest";
+const PROTEST_MS = 900;
 /** Ausblenden der Geschlagenen am Rand (ms). */
 const AUSBLENDEN_MS = 400;
 /** Marke auf dem Zielfeld: helles Gold, halb durchsichtig. */
 const MARKE_FARBE = 0xf2d16b;
 const MARKE_DECKKRAFT = 0.35;
+/** Die Überlagerung liegt knapp über dem Helden. */
+const UEBER_TIEFE = 0.01;
 /** Name der Sprites (Prüfungen im Browser, e2e). */
 export const LEBENDSCHACH_PRAEFIX = "lebendschach:";
 
@@ -52,14 +61,16 @@ export class Lebendschachschicht {
     private readonly szene: Phaser.Scene,
     private readonly a: Auffuehrung,
     figuren: readonly Steinfigur[],
-    bilder: Kinderbilder,
+    ersatz: Kinderbilder,
     private readonly kachel: number,
+    eigene: ReadonlyMap<number, string> = new Map(),
   ) {
     const zaehler = { w: 0, b: 0 };
     for (const f of figuren) {
       if (f.held) continue;
-      const liste = bilder[f.farbe];
-      const bogen = liste[zaehler[f.farbe]++ % Math.max(liste.length, 1)];
+      const liste = ersatz[f.farbe];
+      const kind = liste[zaehler[f.farbe]++ % Math.max(liste.length, 1)];
+      const bogen = eigene.get(f.id) ?? kind;
       if (bogen) this.stelle(f, bogen);
     }
   }
@@ -99,6 +110,16 @@ export class Lebendschachschicht {
     });
   }
 
+  /** Geschlagen: kurz die Arme verschränkt (Standbild „standing-and-protest“ von S3), wenn es eins gibt. */
+  private protestiere(s: Phaser.GameObjects.Sprite): Promise<void> {
+    const index = geladenerStandbildindex()[bogenname(s.texture.key.replace(/^.*:/, ""))];
+    const blick = s.getData("farbe") === "w" ? "oben" : "unten";
+    const rahmen = standbildrahmen(index, PROTEST, blick);
+    if (rahmen === null) return Promise.resolve();
+    s.setFrame(rahmen);
+    return new Promise((fertig) => this.szene.time.delayedCall(PROTEST_MS, fertig));
+  }
+
   /** Ein Geschlagener geht zum nächsten Rand neben das Brett und blendet aus. */
   private async geheVomBrett(id: number): Promise<void> {
     const s = this.sprites.get(id);
@@ -107,6 +128,7 @@ export class Lebendschachschicht {
     const links = Math.min(this.a.a1.x, this.a.h8.x) - RAND_ABSTAND;
     const rechts = Math.max(this.a.a1.x, this.a.h8.x) + RAND_ABSTAND;
     const ziel = { x: x - links < rechts - x ? links : rechts, y: Math.floor(s.y / this.kachel) };
+    await this.protestiere(s);
     await this.gehe(id, ziel);
     await new Promise((fertig) =>
       this.szene.tweens.add({ targets: s, alpha: 0, duration: AUSBLENDEN_MS, onComplete: fertig }),
@@ -157,8 +179,40 @@ export class Lebendschachschicht {
     return this.sprites.has(id);
   }
 
+  private ueber: { sprite: Phaser.GameObjects.Sprite; held: Phaser.GameObjects.Sprite } | null =
+    null;
+
+  /** Die Überlagerung folgt dem Helden: Bild, Spiegelung, Maßstab, Tiefe, Sichtbarkeit. */
+  private readonly folge = (): void => {
+    const u = this.ueber;
+    if (!u) return;
+    const { sprite: s, held: h } = u;
+    s.setPosition(h.x, h.y).setScale(h.scaleX, h.scaleY).setFlipX(h.flipX);
+    if (s.frame.name !== h.frame.name && s.texture.has(h.frame.name)) s.setFrame(h.frame.name);
+    // Füße gleich weit vom unteren Rand (S3): Ursprung vom unteren Rand her umrechnen.
+    s.setOrigin(h.originX, 1 - ((1 - h.originY) * h.frame.height) / s.frame.height);
+    s.setDepth(h.depth + UEBER_TIEFE)
+      .setVisible(h.visible)
+      .setAlpha(h.alpha);
+  };
+
+  /**
+   * Legt die Überlagerung (Weste und Krone, gleicher Rahmenaufbau wie der Heldenbogen, 4 Zeilen
+   * höher) über den Helden, bis `entferne` sie abnimmt.
+   */
+  ueberlagere(held: Phaser.GameObjects.Sprite, schluessel: string): void {
+    const sprite = this.szene.add.sprite(held.x, held.y, schluessel, held.frame.name);
+    sprite.setName(`${LEBENDSCHACH_PRAEFIX}held`);
+    this.ueber = { sprite, held };
+    this.folge();
+    this.szene.events.on("postupdate", this.folge);
+  }
+
   /** Räumt alle Figuren ab (Ende der Aufführung oder Kartenwechsel). */
   entferne(): void {
+    this.szene.events.off("postupdate", this.folge);
+    this.ueber?.sprite.destroy();
+    this.ueber = null;
     for (const s of this.sprites.values()) s.destroy();
     this.sprites.clear();
     this.markiere(null);

@@ -7,7 +7,7 @@
  * zählt Blindschach wie bisher nie.
  *
  * Rolle im Gesamtbild: Hook und Ansicht für PartieHuelle.tsx. Der Damestein ist ein Brettstil
- * (ui/brett/brettstil.ts) mit den Feldfarben des Lesers; bis S3 ein Raster liefert, ein Kreis.
+ * (ui/brett/brettstil.ts) mit den Feldfarben des Lesers; der Stein ist das Raster DAMESTEIN von S3.
  * Abhängigkeiten: brettstil.ts, masse.ts, app/einstellungen.ts, dienste.ts, Blindwahl.tsx.
  * Beispiel: Gretas Blindschach-Abend, Vorgabe „damesteine“ → Wahl mit „Mit Damesteinen“ vorne,
  * Tipp darauf → Steine statt Figuren, Ansagen darunter.

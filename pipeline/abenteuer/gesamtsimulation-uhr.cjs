@@ -295,6 +295,15 @@ function stelleUhr(st, tags) {
   }
 }
 
+/**
+ * Uhr wie variablenAusBesitz in der App (Spieleabend bei Greta, S2 14.12.2026): `stunde` und
+ * `spieleabendTag` (gerader Spieltag); ohne Uhr keine. Beispiel: Tag 2, 19 Uhr → {19, true}.
+ */
+function uhrvariablen(st) {
+  if (st.stunde === null || st.stunde === undefined) return {};
+  return { stunde: st.stunde, spieleabendTag: (st.tag ?? 1) % 2 === 0 };
+}
+
 /** Warten wie ein Spieler auf der Bank: zur nächsten Phase (7, 12, 19, 22). */
 function warte(st) {
   if (st.stunde === null || st.stunde === undefined) return;
@@ -328,6 +337,7 @@ function schonHerausgefordert(st, name, welt) {
 
 module.exports = {
   schonHerausgefordert,
+  uhrvariablen,
   nachUhr,
   startstunde,
   stelleUhr,

@@ -1272,6 +1272,18 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "laendlich",
+      "maske": [
+        "..........",
+        "..###.....",
+        ".#####....",
+        "#######...",
+        "##########",
+        "##########",
+        "##########",
+        "##########",
+        "##########"
+      ],
+      "sortierlinie": 136,
       "maske_fein": [
         "........................................",
         "........................................",
@@ -1307,22 +1319,10 @@
         ".######################################.",
         ".######################################.",
         ".######################################.",
-        ".###########################....#######.",
+        ".######################################.",
         ".########################............#.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "..........",
-        "..###.....",
-        ".#####....",
-        "#######...",
-        "##########",
-        "##########",
-        "##########",
-        "##########",
-        "##########"
-      ],
-      "sortierlinie": 136
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[112, 136, 128, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "mf8FlohmarktPlakat": {
       "quelle": "spiel/eigene/plakat_flohmarkt.png",

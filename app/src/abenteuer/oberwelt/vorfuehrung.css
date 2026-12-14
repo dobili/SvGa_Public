@@ -1,0 +1,104 @@
+/*
+ * Lage der Vorführung (Vorfuehrung.tsx). Befund des Autors 13.12.2026, Foto 20 („Schirows
+ * Läuferopfer, Linares 1998“): ◀ ▶ standen übereinander mitten im Erklärtext. Ursache: Die Reihe
+ * hing an „knopfreihe“ (basis.css: Spalte) und „knopfzeile“ (uebung.css: Zeile, aber nur geladen,
+ * wenn vorher die Übungen geladen waren), und sie klebte unten am Fenster über dem Text.
+ *
+ * Jetzt steht die Lage hier ausdrücklich:
+ * - hoch: Titel, Brett, Erklärtext mit festem Platz für vier Zeilen, darunter ◀ ▶ nebeneinander,
+ *   darunter „Weiter“; alles linksbündig. Das Brett ist so groß, wie der Rest Platz lässt, damit
+ *   „Weiter“ ohne Rollen im Bild liegt (Wunsch des Autors, 25.11.2026) und nichts klebt;
+ * - quer: das Brett links in voller Fensterhöhe, rechts dieselbe Reihenfolge.
+ * Das Raster quer nur an „abenteuer-vorfuehrung-folge“: Die Gedächtnisstellung trägt auch die Klasse
+ * „abenteuer-vorfuehrung“ und behält ihre Lage. Die Wahl „.bildschirm-abenteuer …“ wiegt schwerer als die allgemeinen
+ * Regeln für Fenster (bedienung.css) und Bretter in Spalten (breit.css, :has(> .brettbereich)).
+ */
+
+.abenteuer-vorfuehrung {
+  /* Was neben dem Brett Platz braucht: Titel, Zeile unter dem Brett, vier Zeilen Text, zwei
+     Knopfzeilen und die Abstände; die Höhe des Fensters wie in bedienung.css. */
+  --vf-fenster: calc(var(--welt-hoehe) - var(--kopfreihe-unten, 0px) - var(--raster) * 7);
+  --vf-text: 6.2em;
+  --vf-rest: calc(3em + 2em + var(--vf-text) + var(--tippflaeche) * 2 + var(--raster) * 10);
+}
+
+.abenteuer-vorfuehrung > .abenteuer-vorfuehrung-titel {
+  margin: 0 0 var(--raster);
+}
+
+/* Das Brett ohne die allgemeine Zweispalten-Regel (breit.css): eine Spalte, so breit wie Platz. */
+.bildschirm-abenteuer .abenteuer-vorfuehrung .abenteuer-vorfuehrung-brett {
+  display: block;
+  width: min(100%, calc(var(--vf-fenster) - var(--vf-rest)));
+  min-width: 12rem;
+}
+
+.bildschirm-abenteuer .abenteuer-vorfuehrung .abenteuer-vorfuehrung-brett > .brettbereich {
+  position: static;
+  margin: 0;
+}
+
+/* Fester Platz für den Erklärtext: Die Knöpfe darunter springen nicht von Zug zu Zug. */
+.abenteuer-vorfuehrung-seite > .abenteuer-vorfuehrung-satz {
+  min-height: var(--vf-text);
+  margin: var(--raster) 0;
+}
+
+.abenteuer-vorfuehrung-seite > .abenteuer-vorfuehrung-steuer,
+.abenteuer-vorfuehrung-seite > .abenteuer-vorfuehrung-fuss {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: calc(var(--raster) * 2);
+  margin: 0 0 var(--raster);
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  /* Quer breiter als die übrigen Fenster (bedienung.css: 36rem), damit rechts neben dem Brett
+     Titel, Text und beide Knopfzeilen ohne Rollen Platz haben. Zwei Bereiche statt einzelner
+     Zeilen: Mit einer Zeile je Kind schnitt das Raster den Text auf seine Mindesthöhe zu. */
+  .bildschirm-abenteuer .abenteuer-ergebnis.abenteuer-vorfuehrung-folge {
+    width: min(54rem, 94vw);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr);
+    grid-template-areas:
+      "brett titel"
+      "brett seite";
+    column-gap: calc(var(--raster) * 3);
+    align-items: start;
+    --vf-text: 4.6em;
+  }
+
+  .abenteuer-vorfuehrung > .abenteuer-vorfuehrung-titel {
+    grid-area: titel;
+    margin: 0;
+  }
+
+  /* Quer ist die Höhe knapp: engere Abstände und Zeilen, damit „Weiter“ auch unter vier Zeilen
+     Text ohne Rollen im Fenster liegt (gemessen in abenteuer-vorfuehrung-knoepfe.spec.ts). */
+  .abenteuer-vorfuehrung-seite > .abenteuer-vorfuehrung-satz {
+    margin: calc(var(--raster) / 2) 0;
+    line-height: 1.35;
+  }
+
+  .abenteuer-vorfuehrung-seite > .abenteuer-vorfuehrung-steuer {
+    margin-bottom: calc(var(--raster) / 2);
+  }
+
+  .abenteuer-vorfuehrung-seite > .abenteuer-vorfuehrung-fuss {
+    margin: 0;
+  }
+
+  .abenteuer-vorfuehrung > .abenteuer-vorfuehrung-seite {
+    grid-area: seite;
+  }
+
+  .bildschirm-abenteuer .abenteuer-vorfuehrung .abenteuer-vorfuehrung-brett {
+    grid-area: brett;
+    width: calc(var(--vf-fenster) - 2em);
+    min-width: 8rem;
+  }
+}

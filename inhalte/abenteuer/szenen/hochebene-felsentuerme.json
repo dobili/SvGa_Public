@@ -284,7 +284,8 @@
     {
       "moebel": "hb9ZaunPass",
       "feld": [63, 13],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "versatz": [0, -1]
     },
     {
       "moebel": "hb9ZaunMiddleLeft",

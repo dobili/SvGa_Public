@@ -270,7 +270,7 @@ def _gespraech(welt: Welt, dialoge: Dialoge, person: str, block: dict):
     """Karte, Szene, Datei, Fluss, Start und ``amplatz`` eines Blocks (None ohne Gespräch dort)."""
     karte = block.get("karte")
     ort = welt.ort_der_karte.get(karte or "")
-    # Block `figur` (13.12.2026): eigener Dialog am Platz, etwa Joss am Steintisch (jossAbend).
+    # Block `figur` (13.12.2026): eigener Dialog am Platz, etwa Sol abends am Drachentisch (solFest).
     figur = _figur(welt, ort, block.get("figur") or person) if ort else None
     szene = _grundszene(welt, karte) if karte else None
     if not figur or not figur.get("dialog") or szene is None or block["art"] in OHNE_GESPRAECH:

@@ -39,9 +39,13 @@ GEPRUEFT: dict[str, str] = {
     "schwenk:hector:maple-falls-diner.pacht_sets_geloest": (
         "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ein Block Dienst."
     ),
-    # Ortstreue der Tätigkeit (13.12.2026): Akt 1 gehört S1; gemeldet an S1 und den Hauptchat. Carla
-    # „schraubt an einem Fahrrad vor dem gelben Haus“, aber kein Fahrrad steht neben ihrem Platz, und
-    # carlaClub im Clubraum nimmt denselben Einstieg. Eintrag streichen, sobald S1 es behebt.
-    "taetigkeit:carlaSchule:maple-falls-aussen.carla_a": "GEMELDET an S1 (13.12.2026): kein Fahrrad da.",
-    "taetigkeit:carlaClub:maple-falls-aussen.carla_a": "GEMELDET an S1 (13.12.2026): spielt draußen.",
+    # Ortstreue der Tätigkeit (13.12.2026, S1): carla_a (Fahrrad vor dem gelben Haus) erreicht nur die
+    # Figur mapleFalls.carla (vor endeAkt1Gesehen), die am Haus neben dem Fahrrad steht. carlaSchule
+    # (endeAkt1Gesehen) und carlaClub (nadelIronwood > 0) führt der Einstieg carla zu carla_c/carla_d.
+    "taetigkeit:carlaSchule:maple-falls-aussen.carla_a": (
+        "Unerreichbar: carlaSchule gibt es erst ab endeAkt1Gesehen, dann führt carla nach carla_c."
+    ),
+    "taetigkeit:carlaClub:maple-falls-aussen.carla_a": (
+        "Unerreichbar: carlaClub gibt es erst ab nadelIronwood > 0, dann führt carla nach carla_d."
+    ),
 }

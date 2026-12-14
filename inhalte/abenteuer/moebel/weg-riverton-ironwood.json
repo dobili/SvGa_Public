@@ -99,45 +99,6 @@
       "gebaeude": false,
       "zustand": "gebraucht",
       "stil": "laendlich",
-      "maske_fein": [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".##################.",
-        ".###################",
-        "..##################",
-        "..##################",
-        "...##############.#.",
-        ".....##########.....",
-        "........####........"
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": [
         ".....",
         "#####",
@@ -149,7 +110,46 @@
         "#####",
         ".####"
       ],
-      "sortierlinie": 132
+      "sortierlinie": 132,
+      "maske_fein": [
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        ".##################.",
+        ".##################.",
+        "..#################.",
+        "..#################.",
+        "...##############.#.",
+        ".....##########.....",
+        "........####........"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): fuss: nur der Fuß des Siloturms sperrt (die untersten 28 px, gerade Oberkante), der Turm verdeckt; man geht hinter ihm entlang (Foto 11 des Autors, 13.12.2026)"
     },
     "wr8GraffitiSpringer": {
       "quelle": "spiel/eigene/graffiti_springer_fein.png",
@@ -283,6 +283,23 @@
       "blick": "unten",
       "zustand": "alt",
       "stil": "rustikal",
+      "maske": [
+        ".......",
+        "..#####",
+        "..#####",
+        "..#####",
+        "..#####",
+        "..#####",
+        "..#####",
+        "..#####",
+        "..#####",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "######."
+      ],
+      "sortierlinie": 214,
       "maske_fein": [
         "............................",
         "............................",
@@ -337,28 +354,11 @@
         "##########################..",
         "##########################..",
         "##########################..",
-        "####...##################...",
+        "#########################...",
         ".............##########.....",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        ".......",
-        "..#####",
-        "..#####",
-        "..#####",
-        "..#####",
-        "..#####",
-        "..#####",
-        "..#####",
-        "..#####",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        "######."
-      ],
-      "sortierlinie": 214
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (3 Zellen, Zugänge [[16, 214, 30, 218]]); Füße bleiben unter der Fassadenunterkante"
     },
     "wr5Scheune": {
       "tuer": [
@@ -394,6 +394,19 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "laendlich",
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 150,
       "maske_fein": [
         "................................",
         "................................",
@@ -433,23 +446,10 @@
         "..############################..",
         "..############################..",
         "..############################..",
-        "..####........################..",
+        "..############################..",
         "................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 150
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[24, 154, 56, 158]]); Füße bleiben unter der Fassadenunterkante"
     },
     "wr5Huehnerstall": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Chicken_Coop_16x16.png",
@@ -461,6 +461,9 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "laendlich",
+      "maske": ["....", "####", "####", "####", "...."],
+      "sortierlinie": 56,
+      "boden_bereiche": [[0, 62, 64, 64]],
       "maske_fein": [
         "................",
         "................",
@@ -476,17 +479,14 @@
         "###############.",
         "###############.",
         "###############.",
-        "#######......##.",
+        "###############.",
         "................",
         "................",
         "................",
         "................",
         "................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["....", "####", "####", "####", "...."],
-      "sortierlinie": 56,
-      "boden_bereiche": [[0, 62, 64, 64]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (6 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "wr5Vogelscheuche": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Scarecrow_16x16.png",
@@ -1290,6 +1290,16 @@
         [4, 7]
       ],
       "beschreibung": "Werkhalle aus Backstein am Kanal mit Sheddach (vier Oberlichter), zwei Schornsteinen, Sprossenfenstern und eisernem Doppeltor (Gemini K5, 26.11.2026); ersetzt die vergrößerte Blechhütte wr5Fabrikhalle, nicht begehbar",
+      "maske": [
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 104,
       "maske_fein": [
         "................................",
         "................................",
@@ -1317,20 +1327,10 @@
         "################################",
         "################################",
         "################################",
-        "###########.........############",
-        "###########.........############"
+        "################################",
+        "################################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "........",
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 104
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (18 Zellen, Zugänge [[46, 104, 82, 112]]); Füße bleiben unter der Fassadenunterkante"
     },
     "wr20LattentorZu": {
       "quelle": "spiel/eigene/lattentor_zu.png",

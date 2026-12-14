@@ -223,7 +223,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -922,6 +922,11 @@
    "name": "kennung",
    "type": "string",
    "value": "steinbruch.bude"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "6,5"
   }
  ]
 }

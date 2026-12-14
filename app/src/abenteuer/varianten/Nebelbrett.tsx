@@ -50,7 +50,10 @@ function findeZug(p: Nebelpartie, von: Square, nach: Square): Freizug | null {
 /** Spielt den Zug und meldet das Ende an die Hülle. */
 function weiter(p: Nebelpartie, zug: Freizug, u: Variantenumgebung): Nebelpartie {
   const neu = spieleNebelzug(p, zug, alsUci(zug));
-  if (neu.ende) u.beiEnde(ergebnisFuer(neu.ende.sieger, u.heldFarbe), neu.zuege);
+  // Die Hülle zeigt nach dem Ende das ganze Brett ohne Nebel (wie sichtFen am Ende).
+  const fen = `${makeBoardFen(neu.stellung.brett)} w - - 0 1`;
+  u.beiStellung?.(fen);
+  if (neu.ende) u.beiEnde(ergebnisFuer(neu.ende.sieger, u.heldFarbe), neu.zuege, fen);
   return neu;
 }
 

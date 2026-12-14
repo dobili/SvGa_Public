@@ -132,18 +132,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineLokmodell": {
       "quelle": "spiel/eigene/vitrine_lokmodell_tief_voll.png",
@@ -156,18 +157,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineFahrkarten": {
       "quelle": "spiel/eigene/vitrine_fahrkarten_samt_voll.png",
@@ -178,22 +180,23 @@
       "blick": "unten",
       "zustand": "alt",
       "stil": "klassisch",
+      "hinweis": "Vitrine mit drei alten Fahrkarten (creme, grün, rosa) auf rotem Samt statt des Stücks, das wie eine Brille aussah (Sichtprüfung g5, Antiquariat 2); Karten von Hand nachgezeichnet (werkzeuge/vitrine_fahrkarten_karten.py) (Sichtprüfung 01.12.2026, Gemini G4, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 40,
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        "#######.",
+        "#######.",
+        "#######.",
+        "#######.",
+        "#######.",
+        "#######.",
         "########",
         "########",
         "########",
         "########",
         "########"
       ],
-      "hinweis": "Vitrine mit drei alten Fahrkarten (creme, grün, rosa) auf rotem Samt statt des Stücks, das wie eine Brille aussah (Sichtprüfung g5, Antiquariat 2); Karten von Hand nachgezeichnet (werkzeuge/vitrine_fahrkarten_karten.py) (Sichtprüfung 01.12.2026, Gemini G4, werkzeuge/gemini_gegenstaende_0112.py)",
-      "sortierlinie": 40
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw30MuelleimerDeckel": {
       "quelle": "spiel/eigene/muelleimer_deckel.png",
@@ -220,18 +223,19 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
+      "hinweis": "Küchenunterschrank von vorn, zwei cremeweiße Türen, Schublade, helle Arbeitsplatte mit Glas (Mamas Zimmer; vorher ein Kasten wie eine Bank, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G9, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 24,
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
         "########"
       ],
-      "hinweis": "Küchenunterschrank von vorn, zwei cremeweiße Türen, Schublade, helle Arbeitsplatte mit Glas (Mamas Zimmer; vorher ein Kasten wie eine Bank, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G9, werkzeuge/gemini_gegenstaende_0112.py)",
-      "sortierlinie": 24
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw30DuschkabinenVorhang": {
       "quelle": "spiel/eigene/duschkabinen_vorhang.png",
@@ -668,17 +672,18 @@
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw8Absperrpfosten": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_71.png",
@@ -908,14 +913,15 @@
       "art": "schrank",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
         "#######.",
         "#######.",
         "#######.",
         ".######."
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iwVitrine": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_134.png",
@@ -1043,6 +1049,17 @@
       "zustand": "gebraucht",
       "stil": "einfach",
       "blick": "unten",
+      "maske": [
+        "......",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######"
+      ],
+      "sortierlinie": 120,
       "maske_fein": [
         "........................",
         "........................",
@@ -1074,21 +1091,10 @@
         "########################",
         "########################",
         "########################",
-        "########....############",
-        "########....############"
+        "########################",
+        "########################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "......",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######"
-      ],
-      "sortierlinie": 120
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[32, 122, 50, 128]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5ReihenhausHoch": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_45.png",
@@ -1110,49 +1116,6 @@
       "stil": "einfach",
       "blick": "unten",
       "tuer": [[2, 10]],
-      "maske_fein": [
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########################",
-        "########....############",
-        "########....############"
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": [
         "......",
         "######",
@@ -1166,7 +1129,50 @@
         "######"
       ],
       "sortierlinie": 152,
-      "teilbereiche": [{ "rechteck": [58, 0, 90, 36], "sortierlinie": 28 }]
+      "teilbereiche": [{ "rechteck": [58, 0, 90, 36], "sortierlinie": 28 }],
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[32, 154, 50, 160]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5Eisenwaren": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Hardware_Store_Example.png",
@@ -1177,6 +1183,18 @@
       "zustand": "gebraucht",
       "stil": "einfach",
       "blick": "unten",
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 134,
       "maske_fein": [
         "................................",
         "................................",
@@ -1212,22 +1230,10 @@
         "###############################.",
         "###############################.",
         "###############################.",
-        "####.......####################.",
+        "###############################.",
         "................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
-      ],
-      "sortierlinie": 134
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (7 Zellen, Zugänge [[16, 136, 46, 142]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5Kantine": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_6.png",
@@ -1274,6 +1280,9 @@
       "stil": "industrie",
       "blick": "unten",
       "tuer": [[2, 5]],
+      "maske": [".....", "..##.", "#####", "#####", "#####"],
+      "sortierlinie": 72,
+      "teilbereiche": [{ "rechteck": [30, 10, 78, 42], "sortierlinie": 34 }],
       "maske_fein": [
         "....................",
         "....................",
@@ -1294,12 +1303,9 @@
         ".##################.",
         ".##################.",
         ".##################.",
-        ".#######.....#####.."
+        ".#################.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [".....", "..##.", "#####", "#####", "#####"],
-      "sortierlinie": 72,
-      "teilbereiche": [{ "rechteck": [30, 10, 78, 42], "sortierlinie": 34 }]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[34, 76, 52, 80]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5Pfoertner": {
       "tuer": [[1, 5]],
@@ -1312,6 +1318,8 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "blick": "unten",
+      "maske": ["....", "####", "####", "####", "####"],
+      "sortierlinie": 72,
       "maske_fein": [
         "................",
         "................",
@@ -1331,12 +1339,10 @@
         "###############.",
         "###############.",
         "###############.",
-        "####....#######.",
-        "####....#######."
+        "###############.",
+        "###############."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["....", "####", "####", "####", "####"],
-      "sortierlinie": 72
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[18, 74, 32, 80]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5Kirche": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Grace_Chapel.png",
@@ -1365,6 +1371,20 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
+      "maske": [
+        ".....",
+        ".###.",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#..##"
+      ],
+      "sortierlinie": 136,
+      "boden_bereiche": [[18, 126, 62, 144]],
+      "teilbereiche": [{ "rechteck": [18, 0, 62, 128], "sortierlinie": 120 }],
       "maske_fein": [
         "....................",
         "....................",
@@ -1396,28 +1416,14 @@
         "####################",
         "####################",
         "####################",
-        "######........######",
+        "####################",
         "#####.........######",
         "#####.........######",
         "#####.........######",
         "####..........#.####",
         "####..........#.####"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Pfeiler als Wand 28.11.2026 (Rollout Akt 2)",
-      "maske": [
-        ".....",
-        ".###.",
-        "#####",
-        "#####",
-        "#####",
-        "#####",
-        "#####",
-        "#####",
-        "#..##"
-      ],
-      "sortierlinie": 136,
-      "boden_bereiche": [[18, 126, 62, 144]],
-      "teilbereiche": [{ "rechteck": [18, 0, 62, 128], "sortierlinie": 120 }]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Pfeiler als Wand 28.11.2026 (Rollout Akt 2); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (8 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "iw5Bahnhof": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/22_Post_Office_Singles_16x16/22_Post_Office_16x16_Building_1.png",
@@ -1449,6 +1455,8 @@
       "zustand": "gebraucht",
       "stil": "einfach",
       "blick": "unten",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 56,
       "maske_fein": [
         "............",
         "............",
@@ -1465,11 +1473,9 @@
         "###########.",
         "###########.",
         "###########.",
-        ".##.....###."
+        ".##########."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 56
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[14, 60, 34, 64]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5ContainerOffen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Container_Modular_13.png",
@@ -1836,6 +1842,8 @@
       "zustand": "gebraucht",
       "blick": "unten",
       "stil": "industrie",
+      "maske": ["......", "......", "######", "######", "######", "######"],
+      "sortierlinie": 88,
       "maske_fein": [
         "........................",
         "........................",
@@ -1860,11 +1868,9 @@
         ".#####################..",
         ".#####################..",
         ".#####################..",
-        ".#########......######.."
+        ".#####################.."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": ["......", "......", "######", "######", "######", "######"],
-      "sortierlinie": 88
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (6 Zellen, Zugänge [[40, 92, 64, 96]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5Schornstein": {
       "quelle": "spiel/eigene/fabrikschornstein.png",
@@ -1945,6 +1951,19 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "hinweis": "Kesselhaus des Werks: niedriges Ziegelgebäude mit Satteldach von oben und zwei hohen Ziegelschornsteinen (Befund des Autors 7.12.2026: frei stehende Schornsteine im Gras ergeben keinen Sinn; Ortsbeschreibung: zwei Schornsteine mit Rauch; Gemini, werkzeuge/befunde_bilder_0712b.py, Nacharbeit befunde_bilder_0712b_bau.py)",
+      "maske": [
+        ".....",
+        ".....",
+        ".....",
+        ".....",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####"
+      ],
+      "sortierlinie": 152,
       "maske_fein": [
         "....................",
         "....................",
@@ -1985,22 +2004,9 @@
         "###################.",
         "###################.",
         "###################.",
-        "#######......#######"
+        "####################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026",
-      "maske": [
-        ".....",
-        ".....",
-        ".....",
-        ".....",
-        "#####",
-        "#####",
-        "#####",
-        "#####",
-        "#####",
-        "#####"
-      ],
-      "sortierlinie": 152
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht des Gemini-Neubaus 7.12.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (6 Zellen, Zugänge [[29, 156, 51, 160]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5Kran": {
       "quelle": "spiel/eigene/werk_kran.png",
@@ -2036,53 +2042,6 @@
         [2, 11],
         [3, 11]
       ],
-      "maske_fein": [
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######.........########",
-        "#######.........########",
-        "........#......#........",
-        "........#......#........"
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": [
         "......",
         "######",
@@ -2097,7 +2056,54 @@
         "##..##"
       ],
       "sortierlinie": 162,
-      "boden_bereiche": [[32, 160, 64, 170]]
+      "boden_bereiche": [[32, 160, 64, 170]],
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "########################",
+        "########........########",
+        "........#......#........",
+        "........#......#........"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (10 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "iw9VitrineZeitung": {
       "quelle": "spiel/eigene/vitrine_zeitung_tief_voll.png",
@@ -2110,18 +2116,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineLaterne": {
       "quelle": "spiel/eigene/vitrine_laterne_tief_voll.png",
@@ -2134,18 +2141,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineWerkzeug": {
       "quelle": "spiel/eigene/vitrine_werkzeug_tief_voll.png",
@@ -2158,18 +2166,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineGlasfunke": {
       "quelle": "spiel/eigene/vitrine_glasfunke_tief_voll.png",
@@ -2182,18 +2191,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineLeer": {
       "quelle": "spiel/eigene/vitrine_leer_tief_voll.png",
@@ -2206,18 +2216,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
         "########",
         "########",
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw5StadthausBlau": {
       "tuer": [
@@ -2233,6 +2244,21 @@
       "zustand": "gebraucht",
       "blick": "unten",
       "stil": "klassisch",
+      "maske": [
+        "......",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "######",
+        "##..##"
+      ],
+      "sortierlinie": 162,
+      "boden_bereiche": [[32, 160, 64, 170]],
       "maske_fein": [
         "........................",
         "........................",
@@ -2274,27 +2300,12 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "#######.........########",
-        "#######.........########",
+        "########################",
+        "########........########",
         "........#......#........",
         "........#......#........"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "......",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "######",
-        "##..##"
-      ],
-      "sortierlinie": 162,
-      "boden_bereiche": [[32, 160, 64, 170]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (10 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "iw5StadthausGelb": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_3.png",
@@ -2306,53 +2317,6 @@
       "zustand": "gebraucht",
       "blick": "unten",
       "stil": "klassisch",
-      "maske_fein": [
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "........................",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######################.",
-        "#######.........########",
-        "#######.........########",
-        "........#......#........",
-        "........#......#........"
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": [
         "......",
         "######",
@@ -2367,7 +2331,54 @@
         "##..##"
       ],
       "sortierlinie": 162,
-      "boden_bereiche": [[32, 160, 64, 170]]
+      "boden_bereiche": [[32, 160, 64, 170]],
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "########################",
+        "########........########",
+        "........#......#........",
+        "........#......#........"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (10 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "iw5Laden": {
       "quelle": "spiel/eigene/fassade_kramladen.png",
@@ -2379,6 +2390,18 @@
       "zustand": "gebraucht",
       "blick": "unten",
       "stil": "einfach",
+      "maske": [
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "##.#####"
+      ],
+      "sortierlinie": 136,
       "maske_fein": [
         "................................",
         "................................",
@@ -2413,23 +2436,11 @@
         ".##############################.",
         ".##############################.",
         ".##############################.",
-        ".####........##################.",
-        ".####........##################.",
+        ".##############################.",
+        ".##############################.",
         ".####..................########."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "##.#####"
-      ],
-      "sortierlinie": 136
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (16 Zellen, Zugänge [[22, 134, 52, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw5GleisGrau": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Grey_Rail_Modular_Horizontal.png",
@@ -2459,6 +2470,8 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "industrie",
+      "maske": ["....", "####", "####", "####", "####"],
+      "sortierlinie": 72,
       "maske_fein": [
         "................",
         "................",
@@ -2478,12 +2491,10 @@
         "###############.",
         "###############.",
         "###############.",
-        "####....#######.",
-        "####....#######."
+        "###############.",
+        "###############."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["....", "####", "####", "####", "####"],
-      "sortierlinie": 72
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (8 Zellen, Zugänge [[18, 74, 32, 80]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw8Blechhuette": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/15_Police_Station_Singles_16x16/ME_Singles_Police_Station_16x16_Police_Station_Roof_Cabin_1.png",
@@ -2609,6 +2620,33 @@
         [11, 17]
       ],
       "beschreibung": "Werkskantine Ironwood (Gemini B30/G8, 25.11.2026): lange, niedrige Backsteinhalle mit flachem Blechdach, zwei Schornsteinen und Lüftungskasten, sechs hohen Werksfenstern und einer gläsernen Doppeltür genau in der Mitte unter einem Vordach; ersetzt die 1,7-fach vergrößerte Holzhalle iw17Kantinenhalle (RO37 Nr. 8) in derselben Fläche (22 × 17 Kacheln, Innenraum 34 × 16, Regel 10.75)",
+      "maske": [
+        "......................",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        "######################",
+        ".........#..#........."
+      ],
+      "sortierlinie": 248,
+      "boden_bereiche": [[144, 254, 208, 256]],
+      "teilbereiche": [
+        { "rechteck": [140, 176, 212, 212], "sortierlinie": 261 },
+        { "rechteck": [144, 212, 152, 268], "sortierlinie": 260 },
+        { "rechteck": [200, 212, 208, 268], "sortierlinie": 260 },
+        { "rechteck": [246, 2, 288, 36], "sortierlinie": 28 }
+      ],
       "maske_fein": [
         "........................................................................................",
         "........................................................................................",
@@ -2672,41 +2710,14 @@
         ".######################################################################################.",
         ".######################################################################################.",
         ".######################################################################################.",
-        ".#####################################...........######################################.",
+        ".######################################################################################.",
         ".####################################..............####################################.",
         "....................................#..............#....................................",
         "....................................#..............#....................................",
         "....................................##............##....................................",
         "....................................#..............#...................................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": [
-        "......................",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        "######################",
-        ".........#..#........."
-      ],
-      "sortierlinie": 248,
-      "boden_bereiche": [[144, 254, 208, 256]],
-      "teilbereiche": [
-        { "rechteck": [140, 176, 212, 212], "sortierlinie": 261 },
-        { "rechteck": [144, 212, 152, 268], "sortierlinie": 260 },
-        { "rechteck": [200, 212, 208, 268], "sortierlinie": 260 },
-        { "rechteck": [246, 2, 288, 36], "sortierlinie": 28 }
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (11 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "iw18BahnhofMuseum": {
       "quelle": "spiel/eigene/bahnhof_museum.png",
@@ -2735,45 +2746,6 @@
         [5, 9]
       ],
       "beschreibung": "Alter Bahnhof aus dunklem Backstein mit Uhrgiebel, heute Heimatmuseum von Ironwood (Gemini B31/G9, 25.11.2026): Schieferdach, Rundbogenfenster, hölzerne Doppeltür mit Rundbogen in der Mitte, zwei alte Laternen und eine schmale Bank an der Front; ersetzt in Ironwood den Bahnhof mit Veranda (ds6BahnhofAlt, bleibt in Desert Springs)",
-      "maske_fein": [
-        "........................................",
-        "........................................",
-        "........................................",
-        "........................................",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".######################################.",
-        ".################.....#################.",
-        ".################.....#################.",
-        ".....########..#........#..............."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": [
         "..........",
         "##########",
@@ -2785,7 +2757,46 @@
         "##########",
         "##########"
       ],
-      "sortierlinie": 132
+      "sortierlinie": 132,
+      "maske_fein": [
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".....########..#........#..............."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (10 Zellen, Zugänge [[70, 134, 90, 140]]); Füße bleiben unter der Fassadenunterkante"
     },
     "iw27Postsaecke": {
       "quelle": "spiel/eigene/postsaecke.png",
@@ -2797,18 +2808,19 @@
       "art": "kiste",
       "zustand": "alt",
       "stil": "klassisch",
+      "hinweis": "zwei Postsäcke von 1866 auf einem Holzsockel (Kartenblick Mu4) (Gemini D6, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
+      "sortierlinie": 24,
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        "...##...",
+        "..####..",
+        ".######.",
+        ".######.",
+        "########",
         "########",
         "########",
         "########"
       ],
-      "hinweis": "zwei Postsäcke von 1866 auf einem Holzsockel (Kartenblick Mu4) (Gemini D6, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
-      "sortierlinie": 24
+      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw27Duschkabinen": {
       "quelle": "spiel/eigene/duschkabinen.png",

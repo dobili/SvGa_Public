@@ -1211,10 +1211,10 @@
     {
       "name": "pendlerin",
       "typ": "statist",
-      "feld": [6, 18],
+      "feld": [5, 17],
       "eigenschaften": {
-        "von": "6,18",
-        "bis": "18,18",
+        "von": "5,17",
+        "bis": "17,17",
         "tun": "Pendlerin mit Kaffeebecher",
         "wann": "morgen",
         "sagt": "statist.wegIronwoodSilicon.glasbruecke.pendlerin"

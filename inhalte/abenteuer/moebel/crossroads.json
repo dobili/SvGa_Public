@@ -433,6 +433,9 @@
       "zustand": "neu",
       "stil": "rustikal",
       "gebaeude": true,
+      "maske": [".....", ".###.", "####.", "#####", "##.##"],
+      "sortierlinie": 66,
+      "boden_bereiche": [[30, 72, 50, 74]],
       "maske_fein": [
         "....................",
         "....................",
@@ -451,14 +454,11 @@
         "..###############...",
         "..##################",
         "..##################",
-        "########....########",
+        "####################",
         "###.................",
         "...................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen um 10 px nach links auf das Bild gerückt 28.11.2026 (Rollout Akt 2)",
-      "maske": [".....", ".###.", "####.", "#####", "##.##"],
-      "sortierlinie": 66,
-      "boden_bereiche": [[30, 72, 50, 74]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen um 10 px nach links auf das Bild gerückt 28.11.2026 (Rollout Akt 2); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[32, 70, 48, 74]]); Füße bleiben unter der Fassadenunterkante"
     },
     "cr8Kreidespringer": {
       "quelle": "spiel/eigene/kreidespringer.png",
@@ -1629,6 +1629,17 @@
       "stil": "rustikal",
       "blick": "unten",
       "hinweis": "Motel als Holzlodge mit grünem Blechdach und Veranda, Schild LODGE (Gemini 1.12.2026, Sichtprüfung: drittes gleiches Motel)",
+      "maske": [
+        "..............",
+        "##############",
+        "##############",
+        "##############",
+        "##############",
+        "##############",
+        "#####.########"
+      ],
+      "sortierlinie": 98,
+      "boden_bereiche": [[0, 104, 224, 106]],
       "maske_fein": [
         "........................................................",
         "........................................................",
@@ -1655,22 +1666,11 @@
         "#######################################################.",
         "#######################################################.",
         "####################....###############################.",
-        "#######....#########....##########...##########...#####.",
+        "#######################################################.",
         "........................................................",
         "........................................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung); Reihe 24 an der zweiten Tür (Pixel 80 bis 95) frei, damit die Rezeption begehbar ist (Bot-Welle 7, 2.12.2026)",
-      "maske": [
-        "..............",
-        "##############",
-        "##############",
-        "##############",
-        "##############",
-        "##############",
-        "#####.########"
-      ],
-      "sortierlinie": 98,
-      "boden_bereiche": [[0, 104, 224, 106]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung); Reihe 24 an der zweiten Tür (Pixel 80 bis 95) frei, damit die Rezeption begehbar ist (Bot-Welle 7, 2.12.2026); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (14 Zellen, Zugänge [[29, 100, 43, 106], [81, 100, 95, 106], [135, 100, 149, 106], [187, 100, 201, 106]]); Füße bleiben unter der Fassadenunterkante"
     },
     "cr12WerksbusRost": {
       "quelle": "spiel/eigene/werksbus_rost.png",

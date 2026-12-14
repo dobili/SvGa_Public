@@ -297,18 +297,18 @@ describe("Eigener Dialog am Platz und Uhr trotz Bedingung (13.12.2026)", () => {
   const leer = { layers: [{ name: "ausloeser", objects: [] as object[] }] };
   const ablaeufe = {
     figuren: {
-      joss: {
-        ort: "hochebene",
+      sol: {
+        ort: "summitCity",
         bloecke: [
           {
             art: "freizeit",
             von: 18,
             bis: 21,
-            karte: "hochebene.felsentuerme",
+            karte: "summitCity.aussen",
             feld: [41, 12],
-            figur: "jossAbend",
+            figur: "solFest",
           },
-          { art: "arbeit", von: 0, bis: 0, karte: "hochebene.schule", feld: [9, 30] },
+          { art: "arbeit", von: 0, bis: 0, karte: "summitCity.huette", feld: [9, 30] },
         ],
       },
     },
@@ -316,16 +316,16 @@ describe("Eigener Dialog am Platz und Uhr trotz Bedingung (13.12.2026)", () => {
 
   it("stellt die Person am Platz mit dem Objektnamen aus `figur` hin", () => {
     const karte = nachTagesablauf(leer, {
-      karte: "hochebene.felsentuerme",
+      karte: "summitCity.aussen",
       stunde: 19,
       zuordnung: new Map([
-        ["joss", "joss"],
-        ["jossAbend", "joss"],
+        ["sol", "sol"],
+        ["solFest", "sol"],
       ]),
       fest: new Set<string>(),
       ablaeufe,
     });
-    expect(karte.layers[0]?.objects).toMatchObject([{ name: "jossAbend", x: 656, y: 192 }]);
+    expect(karte.layers[0]?.objects).toMatchObject([{ name: "solFest", x: 656, y: 192 }]);
   });
 
   it("`uhr` an der Figur: die erfüllte Bedingung hält nicht fest", () => {

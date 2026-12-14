@@ -24,8 +24,17 @@ export interface Variantenumgebung {
   readonly startFen?: string;
   /** Name des Gegners für die Zeile „… überlegt“. */
   readonly gegner: string;
-  /** Ende mit Ergebnis und den gespielten Zügen (UCI; im Tandem erst Brett A, dann B). */
-  readonly beiEnde: (ergebnis: Variantenergebnis, zuege: readonly string[]) => void;
+  /**
+   * Ende mit Ergebnis, den gespielten Zügen (UCI; im Tandem erst Brett A, dann B) und der
+   * Schlussstellung (FEN des Bretts, im Tandem Brett A).
+   */
+  readonly beiEnde: (
+    ergebnis: Variantenergebnis,
+    zuege: readonly string[],
+    schluss: string,
+  ) => void;
+  /** Jede neue Stellung (FEN des Bretts): die Hülle zeigt sie, wenn der Leser aufgibt. */
+  readonly beiStellung?: (fen: string) => void;
 }
 
 /** Pause vor dem Zug des Bots in Millisekunden (der eigene Zug soll erst zu sehen sein). */

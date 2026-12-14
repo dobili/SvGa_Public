@@ -20,9 +20,9 @@ from pipeline.abenteuer.kartenbau import INHALTE
 
 ORDNER = ("", "blatt", "gross")
 
-# Bestellt, noch nicht geliefert (nur kürzer werden): Varianten-Gegner am Steintisch und am
-# Drachentisch (Wunsch des Autors 13.12.2026), Figuren und Porträts zeichnet S3 mit PixelLab.
-WARTET_AUF_BILD = {"rafe-vell", "nita-vell", "tilly", "emmett-bramwell", "ines-harrow"}
+# Bestellt, noch nicht geliefert (nur kürzer werden). Die Varianten-Gegner hat S3 am 13.12.2026
+# geliefert.
+WARTET_AUF_BILD: set[str] = set()
 
 
 def kebab(name: str) -> str:

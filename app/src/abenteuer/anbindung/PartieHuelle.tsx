@@ -33,7 +33,7 @@ import { partieBrettquelle, useAbenteuerBrettstil } from "../brett/useAbenteuerB
 import { useZurWelt } from "./zurWelt";
 import { nameNachGegen, tSpiel } from "../texte/texte";
 import { EigeneVariantenpartie } from "./EigeneVariantenpartie";
-import { eigenerAblauf } from "./eigenepartie";
+import { eigenerAblauf, gezeigteFen } from "./eigenepartie";
 import { Gegnerbild } from "./Gegnerbild";
 import { Huellenuhr as Uhr } from "./Huellenuhr";
 import { useVorauszug } from "./useVorauszug";
@@ -239,7 +239,7 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   const [stelle, setzeStelle] = useState<number | null>(null);
   const anzahl = partie.zuege.length;
   const gezeigt = partie.ende ? (stelle ?? anzahl) : anzahl;
-  const fen = gezeigt === anzahl ? s.fen : (stellungen(partie)[gezeigt] ?? s.fen);
+  const fen = gezeigteFen(partie, s.fen, gezeigt);
   // Varianten (spiel/varianten/): Hügel, Ziellinie, Explosion im Atomschach, Schachzähler.
   const variante = partie.einstellung.abenteuer?.variante;
   const stellung = useMemo(() => variantenstellung(fen, variante), [fen, variante]);

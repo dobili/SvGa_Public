@@ -10861,7 +10861,7 @@
      "name": "hb9ZaunPass",
      "type": "moebel",
      "x": 1008,
-     "y": 208,
+     "y": 207,
      "width": 48,
      "height": 16,
      "rotation": 0,
@@ -10870,7 +10870,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 215
       },
       {
        "name": "kollision",

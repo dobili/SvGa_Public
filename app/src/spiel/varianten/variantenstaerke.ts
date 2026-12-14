@@ -56,8 +56,9 @@ export const GRUNDLEITER: readonly Leiterpunkt[] = [
  * 4.12.2026 (docs/MESSUNG_VARIANTENBOTS.md). Die Elo einer Variante ist wie bei den Schachstufen
  * der Abstand zum Zufallsspieler (etwa 380) in Partien der Bots. Dieselbe Leiterstufe ist in
  * Drei-Schach und Atom viel stärker (ein Schach oder eine Explosion entscheidet sofort), im
- * Räuberschach schwächer (Schlagzwang, auch Zufall verliert langsamer). Unbekannte Varianten
- * (Rennen, Märchenfiguren) nehmen die Tabelle des Hügels, die dem Schach am nächsten kommt.
+ * Räuberschach schwächer (Schlagzwang, auch Zufall verliert langsamer). Falke und Bison
+ * („seirawan“) und Drache sind seit 13.12.2026 gemessen. Unbekannte Varianten (Rennen) nehmen die
+ * Tabelle des Hügels, die dem Schach am nächsten kommt.
  */
 export const VARIANTENSKALEN: Readonly<
   Record<string, readonly (readonly [ziel: number, grund: number])[]>
@@ -98,6 +99,36 @@ export const VARIANTENSKALEN: Readonly<
     [1446, 1600],
     [1702, 2000],
     [2041, 2400],
+    [3000, 3000],
+  ],
+  // Falke und Bison und Drache: gemessen am 13.12.2026 (16 Partien je Paarung). Dieselbe Stufe
+  // spielt in Falke und Bison deutlich stärker als im Hügel (mehr Figuren, mehr Taktik); im Drachen
+  // etwa wie dort. Drache ohne N100 (lag mit 345 im Rauschen unter dem Zufall).
+  seirawan: [
+    [380, 0],
+    [439, 100],
+    [588, 300],
+    [787, 500],
+    [1008, 700],
+    [1208, 900],
+    [1410, 1100],
+    [1701, 1300],
+    [2067, 1600],
+    [2414, 2000],
+    [2845, 2400],
+    [3000, 3000],
+  ],
+  drache: [
+    [380, 0],
+    [457, 300],
+    [546, 500],
+    [683, 700],
+    [848, 900],
+    [1130, 1100],
+    [1328, 1300],
+    [1639, 1600],
+    [2100, 2000],
+    [2421, 2400],
     [3000, 3000],
   ],
   antichess: [

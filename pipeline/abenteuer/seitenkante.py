@@ -70,3 +70,29 @@ def schraege_seitenkanten(zeilen: list[str]) -> dict[Feld, str]:
                 ergebnis.update(dict.fromkeys(lauf, "links" if links else "rechts"))
             lauf = []
     return ergebnis
+
+
+def bis_zum_plateau(zeilen: list[str], x: int, y: int, hoch: str) -> list[Feld]:
+    """Felder über (x, y), an denen die Seitenkante neben einer oberen Felswand weiterläuft.
+
+    Warum: Regel des Autors (13.12.2026, Foto 19, Canyonpfad bei (129, 4)): Die Seitenkante läuft
+    durchgehend von der unteren Felswand bis oben auf das Plateau über der oberen Felswand. Bisher
+    endete der Streifen am Fuß der oberen Wand; daneben sah die Hochfläche ebenerdig aus.
+    Regel: Über dem obersten Streifenfeld bleibt die Spalte Wand (Hochfläche) und auf der tiefen Seite
+    steht eine Felswand von Süden (Fuß, Wand, Kante); so weit läuft der Streifen hinauf.
+    Beispiel: Spalte 129, Streifen ab Reihe 4, rechts davon Wand in den Reihen 1 bis 3 → (129, 3),
+    (129, 2), (129, 1).
+    """
+    from pipeline.abenteuer.klippenrolle import rolle
+
+    tief = x + 1 if hoch == "links" else x - 1
+    felder = []
+    zeile = y - 1
+    while _wand(zeilen, x, zeile) and _wand(zeilen, tief, zeile) and rolle(zeilen, tief, zeile) in WANDROLLEN:
+        felder.append((x, zeile))
+        zeile -= 1
+    return felder
+
+
+# Rollen einer Felswand von Süden (klippenrolle.rolle), neben denen die Seitenkante weiterläuft.
+WANDROLLEN = frozenset({"kante", "wand", "fuss"})

@@ -1384,12 +1384,12 @@
       {
        "name": "maske",
        "type": "string",
-       "value": "./#/#"
+       "value": "#/#/#"
       },
       {
        "name": "maske_fein",
        "type": "string",
-       "value": "..../..../..../..../..../..../####/####/####/####/..../...."
+       "value": "..../####/####/####/####/####/####/####/####/####/..../...."
       }
      ]
     },
@@ -1696,8 +1696,8 @@
      "id": 36,
      "name": "mf2Zeitungsstapel",
      "type": "moebel",
-     "x": 32,
-     "y": 48,
+     "x": 272,
+     "y": 16,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -1706,7 +1706,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 56
       },
       {
        "name": "kollision",

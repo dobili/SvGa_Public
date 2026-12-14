@@ -41,9 +41,16 @@ export type Partieende =
       readonly grund: string;
       /** Halbzüge einer eigenen Variantenpartie (Tandem), deren Züge nicht in `zuege` stehen. */
       readonly halbzuege?: number;
+      /** Schlussstellung eigener Variantenpartien (Nebel, Ente, Tandem), die keine Züge speichern. */
+      readonly schluss?: string;
     }
   /** Remis nach den Regeln einer Variante (etwa beide Könige zugleich an der Ziellinie). */
-  | { readonly art: "varianteRemis"; readonly grund: string; readonly halbzuege?: number };
+  | {
+      readonly art: "varianteRemis";
+      readonly grund: string;
+      readonly halbzuege?: number;
+      readonly schluss?: string;
+    };
 
 /** 50 Züge je Seite ohne Bauernzug und ohne Schlag = 100 Halbzüge. */
 const FUENFZIG_ZUEGE_HALBZUEGE = 100;

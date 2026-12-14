@@ -201,6 +201,32 @@ def alle_befunde(privat: Path | None = None) -> list[Befund]:
     return ergebnis
 
 
+def doppelte(szenen: dict[str, dict] | None = None) -> list[Befund]:
+    """Dieselbe Statistenfigur zweimal auf einer Karte (Befund des Autors 14.12.2026, Foto 01b).
+
+    Regel: höchstens einmal je Karte, egal wie weit auseinander; die Bildwahl meidet es schon
+    (statistenwahl.ABZUG_GLEICH_KARTE). Was bleibt, liegt an Rollen mit zu wenigen Bildern und
+    verschwindet mit neuen Statisten von S3. Gezählt wird jede zweite und weitere Stelle eines Bildes;
+    Bilder eigener Figuren und Paare in ``GEPRUEFT`` zählen nicht. Dauertest mit Obergrenze.
+    Beispiel: zwei Rentner mit blauer Mütze in der Kantine Ironwood → ein Befund.
+    """
+    ergebnis = []
+    for name, szene in (szenen or lade_szenen()).items():
+        angaben = W.angaben_der_szene(szene)
+        gesehen: dict[str, str] = {}
+        for a, bild in zip(angaben, W.waehle(angaben), strict=True):
+            kenn = W.kennbild(bild)
+            if kenn not in W.TYPEN or (name, a.name) in GEPRUEFT:
+                continue
+            if kenn in gesehen:
+                ergebnis.append(
+                    (name, f"{a.name} ist wie {gesehen[kenn]} {kenn} (höchstens einmal je Karte)")
+                )
+            else:
+                gesehen[kenn] = a.name
+    return ergebnis
+
+
 def uebersicht() -> str:
     """Alle Statisten mit Regel und Bild, eine Zeile je Statist (für ``--alle``)."""
     zeilen = []
@@ -265,6 +291,11 @@ def main() -> int:
     for szene, satz in befunde:
         print(f"{szene}: {satz}")
     print(f"{len(befunde)} Befunde")
+    doppelt = doppelte()
+    if argumente.alle:
+        for szene, satz in doppelt:
+            print(f"doppelt {szene}: {satz}")
+    print(f"{len(doppelt)} doppelte Statistenfiguren je Karte (Obergrenze im Dauertest, Ziel 0)")
     return 1 if befunde else 0
 
 

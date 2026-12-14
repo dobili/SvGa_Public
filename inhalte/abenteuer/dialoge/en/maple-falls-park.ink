@@ -350,7 +350,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {begleiter == "juno":Juno is already with you. On foot, along the river.|Juno is waiting on the country road. On foot, along the river.} #sprecher:erzaehler
     -> END
 - else:
-    The bus to Cedar Creek is at the stop, engine running. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    The bus to Cedar Creek is just turning the corner to the stop. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 }
 * [Get on]
     You get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held

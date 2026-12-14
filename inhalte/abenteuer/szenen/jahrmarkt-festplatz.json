@@ -2,7 +2,7 @@
   "karte": "jahrmarkt.festplatz",
   "art": "aussen",
   "musikquellen": ["geigerin", "gitarrist"],
-  "beschreibung": "Am Abend: Der festgetretene Platz mit Strohballen, hinten ein durchgehender Holzzaun, vorn ein Holzzaun, vorn der Torbogen „Summer Fair“. Oben in der Mitte das Riesenrad mit Kartenhäuschen und Warteschlange, links das Karussell, rechts die Bühne mit Gerüst, Lautsprechern und zwei Tribünen davor, die zur Bühne schauen, auf der Bühne die Country-Band mit Sängerin, Gitarre und Fiedel. In der Mitte der Schachautomat, rechts daneben der Zuckerwattewagen mit rosa-weißer Markise, Zuckerwatte auf Stäbchen und Trommel. die Losbude mit Glücksrad an der Rückwand und rot-weißem Stoffdach (auf dem Tresen ein Teddy und ein Pokal als Gewinne), die Dosenbude als Marktstand mit gestreifter Markise (auf dem Tresen eine Dosenpyramide und ein Ball zum Werfen), Honigstand, Süßigkeiten, Limonade, Hot Dogs und Eiswagen, an jedem Stand jemand, der verkauft. Zwei Lichterketten zwischen Holzmasten über den Gängen, drei Flutlichtmasten. Auf dem festgetretenen Erdplatz sind einzelne Grasinseln stehen geblieben. Erster Eindruck (27.11.2026): Der Hotdog-Stand ist ein Karren von vorn mit rot-weißem Schirm wie die Buden daneben, nicht mehr ein Wagen von oben.",
+  "beschreibung": "Am Abend: Der festgetretene Platz mit Strohballen, hinten ein durchgehender Holzzaun, vorn ein Holzzaun, vorn der Torbogen „Summer Fair“. Oben in der Mitte das Riesenrad mit Kartenhäuschen und Warteschlange, links das Karussell, rechts die Bühne mit Gerüst, Lautsprechern und Zuschauerbänke in Reihen davor, die zur Bühne schauen, auf der Bühne die Country-Band mit Sängerin, Gitarre und Fiedel. In der Mitte der Schachautomat, rechts daneben der Zuckerwattewagen mit rosa-weißer Markise, Zuckerwatte auf Stäbchen und Trommel. die Losbude mit Glücksrad an der Rückwand und rot-weißem Stoffdach (auf dem Tresen ein Teddy und ein Pokal als Gewinne), die Dosenbude als Marktstand mit gestreifter Markise (auf dem Tresen eine Dosenpyramide und ein Ball zum Werfen), Honigstand, Süßigkeiten, Limonade, Hot Dogs und Eiswagen, an jedem Stand jemand, der verkauft. Zwei Lichterketten zwischen Holzmasten über den Gängen, drei Flutlichtmasten. Auf dem festgetretenen Erdplatz sind einzelne Grasinseln stehen geblieben. Erster Eindruck (27.11.2026): Der Hotdog-Stand ist ein Karren von vorn mit rot-weißem Schirm wie die Buden daneben, nicht mehr ein Wagen von oben.",
   "boden": "gras",
   "wandart": "gras",
   "boeden": {
@@ -80,14 +80,6 @@
       "feld": [41, 10]
     },
     {
-      "moebel": "n15TribueneBlickOben",
-      "feld": [32, 13]
-    },
-    {
-      "moebel": "n15TribueneBlickOben",
-      "feld": [37, 13]
-    },
-    {
       "moebel": "n6Schachautomat",
       "feld": [20, 14]
     },
@@ -156,6 +148,26 @@
     {
       "moebel": "n6Flutlicht",
       "feld": [44, 12]
+    },
+    {
+      "moebel": "n15ZuschauerbankNord",
+      "feld": [32, 13]
+    },
+    {
+      "moebel": "n15ZuschauerbankNord",
+      "feld": [32, 16]
+    },
+    {
+      "moebel": "n15ZuschauerbankNord",
+      "feld": [32, 19]
+    },
+    {
+      "moebel": "n15ZuschauerbankNord",
+      "feld": [37, 13]
+    },
+    {
+      "moebel": "n15ZuschauerbankNord",
+      "feld": [37, 16]
     },
     {
       "moebel": "n6Lichtermast",
@@ -1060,11 +1072,6 @@
     {
       "name": "zurueckCrossroads",
       "feld": [40, 35]
-    },
-    {
-      "name": "dingAutomat1",
-      "feld": [21, 16],
-      "auf_moebel": true
     }
   ],
   "figuren": [
@@ -1107,13 +1114,13 @@
     {
       "name": "buster",
       "typ": "statist",
-      "feld": [9, 21],
+      "feld": [7, 21],
       "eigenschaften": {
         "rolle": "herr",
         "tun": "Buster verkauft Lose neben seiner Bude",
         "wann": "tag",
-        "von": "9,21",
-        "bis": "9,21",
+        "von": "7,21",
+        "bis": "7,21",
         "blick": "links"
       }
     },
@@ -1354,12 +1361,12 @@
     {
       "name": "teenager",
       "typ": "statist",
-      "feld": [38, 18],
+      "feld": [36, 18],
       "eigenschaften": {
         "tun": "macht Fotos von der Bühne",
         "wann": "tag",
-        "von": "38,18",
-        "bis": "35,19"
+        "von": "36,18",
+        "bis": "36,19"
       }
     },
     {
@@ -1367,7 +1374,7 @@
       "typ": "statist",
       "feld": [41, 14],
       "eigenschaften": {
-        "tun": "steht neben der Tribüne und klatscht im Takt",
+        "tun": "steht neben den Zuschauerbänken und klatscht im Takt",
         "wann": "tag",
         "von": "41,14",
         "bis": "41,15"

@@ -171,7 +171,7 @@ describe("statistenbild", () => {
     expect(gelesen.map((b) => b.bild)).toEqual([
       "statist.konzern",
       "statist.rentner",
-      "wanderer",
+      "statist.opa-windjacke",
       "statist.hist",
       "silas",
       null,
@@ -179,7 +179,7 @@ describe("statistenbild", () => {
     expect(gelesen.slice(0, 5).map(statistenbild)).toEqual([
       "figuren/statist.konzern.png",
       "figuren/statist.rentner.png",
-      "figuren/wanderer.png",
+      "figuren/statist.opa-windjacke.png",
       "figuren/statist.hist.png",
       "figuren/silas.png",
     ]);

@@ -28,8 +28,11 @@ REGELN: dict[str, dict] = {r["rolle"]: r for r in ROLLEN["regeln"]}
 # So nah (in Feldern, waagerecht oder senkrecht) gilt dasselbe Bild als „daneben“ (gesamt.md, M05).
 NAH = 6
 # Abzüge für ein Bild; das kleinste gewinnt. Jede Stufe wiegt mehr als alle darunter zusammen:
-# Lieber ein Ausweichbild ohne Sitzbild mit falschem Geschlecht als dasselbe Bild daneben.
-ABZUG_GLEICH_NAH = 8
+# Lieber ein Ausweichbild ohne Sitzbild mit falschem Geschlecht als dasselbe Bild auf der Karte
+# (Befund des Autors 14.12.2026: dieselbe Statistenfigur höchstens einmal je Karte), und wenn es
+# sich nicht vermeiden lässt, wenigstens nicht daneben.
+ABZUG_GLEICH_NAH = 16
+ABZUG_GLEICH_KARTE = 8
 ABZUG_GESCHLECHT = 4
 ABZUG_AUSWEICH = 2
 ABZUG_OHNE_SITZBILD = 1
@@ -139,6 +142,8 @@ def _abzug(typ: str, ausweich: bool, a: Angabe, vergeben: list[tuple[Feld, str]]
     angabe = TYPEN[typ]
     eigenes = geschlecht(a.name)
     abzug = ABZUG_AUSWEICH if ausweich else 0
+    if any(bild == typ for _, bild in vergeben):
+        abzug += ABZUG_GLEICH_KARTE
     if any(bild == typ and _nah(feld, a.feld) for feld, bild in vergeben):
         abzug += ABZUG_GLEICH_NAH
     if eigenes and angabe.get("geschlecht") not in (None, eigenes):

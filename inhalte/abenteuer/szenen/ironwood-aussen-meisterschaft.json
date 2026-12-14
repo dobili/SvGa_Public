@@ -1976,6 +1976,7 @@
       "typ": "statist",
       "feld": [36, 16],
       "eigenschaften": {
+        "rolle": "werk",
         "von": "36,16",
         "bis": "36,11",
         "tun": "trägt einen Korb Wäsche nach Hause",
@@ -2114,6 +2115,7 @@
       "typ": "statist",
       "feld": [62, 17],
       "eigenschaften": {
+        "rolle": "werk",
         "von": "62,17",
         "bis": "62,17",
         "tun": "trinkt Kaffee vor der Kantine",

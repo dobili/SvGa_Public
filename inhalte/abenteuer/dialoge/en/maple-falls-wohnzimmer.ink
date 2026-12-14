@@ -206,7 +206,6 @@ Something inside slides as you lift it. A soft wooden clack, like skittles knock
 // Szene 4 nach dem Roman, Kapitel 4, und der Dialogprüfung (VM20 bis VM26). Mamas Können zeigt
 // sich ohne Worte; „Weiß steht besser“ (Entscheidung 13.11.2026, roman/akt1_befunde.md, 7).
 // Klang: Bei Mamas Satz setzt die Musik zwei Sekunden aus. Porträt „ertappt“ fehlt noch als Tag.
-~ ersterAbendGesehen = true
 // Das Herunterkommen über die knarrende Treppe steht seit dem 19.11.2026 in treppe_abend (Eingang).
 You stand next to her with the board. Mom tears open the flat box with the table and keeps searching. #sprecher:erzaehler
 Her eyes fall on the board. She isn't looking at you, but at the position. #sprecher:erzaehler #pause:2
@@ -239,7 +238,12 @@ That's just how it is now. #sprecher:mutter #stimmung:froh
     For a moment it's almost like home. #sprecher:erzaehler
 * [Say nothing, just nod]
     Mom laughs. For a moment it's almost like home. #sprecher:erzaehler
-- That night, when the house is quiet, you can't sleep. The board is waiting upstairs in your room. #sprecher:erzaehler #uhr:nacht
+// Querschnitt Textereignisse (B7, 14.12.2026): Der Tisch erscheint erst mit dem Zeitsprung in die Nacht
+// (Fassung maple-falls-wohnzimmer-tisch nach ersterAbendGesehen), nicht schon in der ersten Zeile, bevor
+// Mama das Paket aufreißt; bis dahin erzählt der Text den Aufbau.
+-
+~ ersterAbendGesehen = true
+That night, when the house is quiet, you can't sleep. The board is waiting upstairs in your room. #sprecher:erzaehler #uhr:nacht
 -> END
 
 === aufbruch ===

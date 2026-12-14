@@ -1694,16 +1694,18 @@
           "von": 18,
           "bis": 21,
           "karte": "jahrmarkt.festplatz",
-          "feld": [32, 15],
-          "tut": "sitzt"
+          "feld": [31, 15],
+          "tut": "steht",
+          "blick": "rechts"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 23,
           "karte": "jahrmarkt.festplatz",
-          "feld": [32, 15],
-          "tut": "sitzt"
+          "feld": [31, 15],
+          "tut": "steht",
+          "blick": "rechts"
         },
         {
           "art": "schlaf",
@@ -1715,8 +1717,9 @@
           "von": 2,
           "bis": 6,
           "karte": "jahrmarkt.festplatz",
-          "feld": [32, 15],
-          "tut": "sitzt"
+          "feld": [31, 15],
+          "tut": "steht",
+          "blick": "rechts"
         }
       ]
     },

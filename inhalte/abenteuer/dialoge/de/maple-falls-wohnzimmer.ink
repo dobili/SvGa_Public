@@ -209,7 +209,6 @@ Etwas darin verrutscht, als du sie anhebst. Ein leises hölzernes Klacken, wie K
 // Szene 4 nach dem Roman, Kapitel 4, und der Dialogprüfung (VM20 bis VM26). Mamas Können zeigt
 // sich ohne Worte; „Weiß steht besser“ (Entscheidung 13.11.2026, roman/akt1_befunde.md, 7).
 // Klang: Bei Mamas Satz setzt die Musik zwei Sekunden aus. Porträt „ertappt“ fehlt noch als Tag.
-~ ersterAbendGesehen = true
 // Das Herunterkommen über die knarrende Treppe steht seit dem 19.11.2026 in treppe_abend (Eingang).
 Du stellst dich mit dem Brett neben sie. Mama reißt das flache Paket mit dem Tisch auf und sucht weiter. #sprecher:erzaehler
 Ihr Blick fällt auf das Brett. Sie sieht nicht dich an, sondern die Stellung. #sprecher:erzaehler #pause:2
@@ -242,7 +241,12 @@ Das ist jetzt eben so. #sprecher:mutter #stimmung:froh
     Für einen Moment ist es fast wie zu Hause. #sprecher:erzaehler
 * [Nichts sagen, nur nicken]
     Mama lacht. Für einen Moment ist es fast wie zu Hause. #sprecher:erzaehler
-- In der Nacht, als das Haus still ist, kannst du nicht schlafen. Das Brett wartet oben in deinem Zimmer. #sprecher:erzaehler #uhr:nacht
+// Querschnitt Textereignisse (B7, 14.12.2026): Der Tisch erscheint erst mit dem Zeitsprung in die Nacht
+// (Fassung maple-falls-wohnzimmer-tisch nach ersterAbendGesehen), nicht schon in der ersten Zeile, bevor
+// Mama das Paket aufreißt; bis dahin erzählt der Text den Aufbau.
+-
+~ ersterAbendGesehen = true
+In der Nacht, als das Haus still ist, kannst du nicht schlafen. Das Brett wartet oben in deinem Zimmer. #sprecher:erzaehler #uhr:nacht
 -> END
 
 === aufbruch ===

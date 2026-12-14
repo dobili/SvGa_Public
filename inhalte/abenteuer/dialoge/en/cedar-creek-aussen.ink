@@ -627,7 +627,7 @@ She didn't ask why. She asks less these days. #sprecher:erzaehler
 // angekommen ist (cedarCreek.coachCedar, samCedar); teamAngekommen erst am Ende, sonst verschwänden
 // sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
 === team_kommt ===
-From the street you hear the bus from Maple Falls, its engine still ticking. #sprecher:erzaehler #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
+From the street you hear the bus from Maple Falls, rolling up to the stop. #sprecher:erzaehler #schwenk:bushaltestelle #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
 Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morning, advance party! Is the library still standing? #sprecher:coachDelgado #stimmung:laechelt
 I slept on the bus. With my head on the chess case, and that thing is hard. #sprecher:sam #stimmung:laechelt

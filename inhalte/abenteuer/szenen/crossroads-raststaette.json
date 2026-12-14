@@ -72,8 +72,8 @@
     {
       "moebel": "mf5Spuele",
       "auf": "spuel10",
-      "versatz": [0, 1],
-      "massstab": 0.85
+      "versatz": [0, 0],
+      "massstab": 0.7
     },
     {
       "moebel": "cr7Theke8",
@@ -152,9 +152,9 @@
     },
     {
       "moebel": "mf4Pinnwand",
-      "feld": [17, 1],
+      "feld": [9, 0],
       "an_wand": true,
-      "versatz": [0, 5]
+      "versatz": [0, 20]
     },
     {
       "moebel": "mf8Spielautomat",
@@ -315,7 +315,7 @@
     },
     {
       "moebel": "cr12Postkartenwand",
-      "feld": [9, 0],
+      "feld": [17, 0],
       "an_wand": true,
       "versatz": [0, 12]
     }

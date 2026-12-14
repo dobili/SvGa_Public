@@ -1,3 +1,11 @@
+Stand: 14.12.2026 abends (Haupt-Chat): **0.3.217** auf beta, alle Prüfungen lokal grün (pytest
+3062). 164 selbstgezeichnete Bilder durch Gemini-Neuzeichnungen ersetzt, nach Wahl des Autors in
+drei Mappen (Vergleich Runde 1 zweifach, Spielvorschau, Runde 2 zweieinhalbfach mit Perspektive der
+Nachbarn); alle Schachbretter neu, Porträts Kellner und Postreiter. Gleiche Spielgröße über
+quelle_fein und fein, Fuß und Sortierlinie unverändert; Kollision vom Verifizierer geprüft (19 ok,
+3 angepasst: Umkleidebank, Teleskop, Verkaufsschild). Einbauliste privat in
+arbeit/gemini-neu-1412-einbau.json. Gemini-Kosten zusammen etwa 10,40 €.
+
 Stand: 14.12.2026 nachmittags (Haupt-Chat): **0.3.216** auf beta, alle Prüfungen lokal grün (pytest
 3062). Gemini-Szenenbilder Hütte (Victor-Partie, Summit City) und Saloon (Fernpartie, Ghost Town),
 Porträts von Pip, Wendell, Marisol und Elias (S3, S2). Daneben: Mappe aller selbstgezeichneten

@@ -53,7 +53,7 @@ import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import type { Leisteneigenschaften } from "../schnittstelle/modul";
 import { tSpiel } from "../texte/texte";
 import { useAbenteuerstand } from "./dienste";
-import { Funkansage } from "./Funkansage";
+import { Zugansagen } from "./Zugansagen";
 import { wirkeKarte, type Wirkkontext } from "./kartenablauf";
 import { eigeneZuege } from "./kartenwirken";
 import { Kartenlehre } from "./Kartenlehre";
@@ -188,7 +188,7 @@ export function KartenleisteAnzeige({
             {zustandszeile}
           </aside>
         )}
-        <Funkansage partiekennung={partiekennung} />
+        <Zugansagen partie={steuerung.partie} partiekennung={partiekennung} />
         <Kulisse karte={steuerung.partie?.einstellung.abenteuer?.kulisse ?? null} />
       </>
     );
@@ -323,7 +323,7 @@ export function KartenleisteAnzeige({
   return (
     <aside className={leistenklasse} style={pixelrahmen?.stil} data-testid="abenteuer-kartenleiste">
       {zustandszeile}
-      <Funkansage partiekennung={partiekennung} />
+      <Zugansagen partie={steuerung.partie} partiekennung={partiekennung} />
       <Kulisse karte={steuerung.partie?.einstellung.abenteuer?.kulisse ?? null} />
       <Partiefaecher
         karten={karten}

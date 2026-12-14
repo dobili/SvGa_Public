@@ -133,6 +133,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "dunmore": (1, 15, 30, "erwachsen"),
     "earl": (2, 14, 29, "erwachsen"),
     "edna": (1, 17, 30, "alt"),
+    "elias": (3, 14, 30, "erwachsen"),  # Blindschach 14.12.2026
     "emmett-bramwell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ezra": (1, 16, 30, "erwachsen"),
     "fenwick": (1, 15, 30, "erwachsen"),
@@ -177,6 +178,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "mae": (4, 14, 26, "kind"),
     "mags": (1, 15, 30, "erwachsen"),
     "marcus": (1, 16, 30, "jugend"),
+    "marisol": (2, 13, 30, "erwachsen"),  # Blindschach 14.12.2026
     "mika": (1, 14, 30, "jugend"),  # Bully-Clique 14.12.2026 (neu gebaut, Kopf 44 %)
     "mira": (5, 15, 26, "kind"),
     "mo": (2, 16, 29, "erwachsen"),
@@ -196,6 +198,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "owen": (5, 15, 26, "kind"),
     "patel": (1, 15, 30, "erwachsen"),
     "pepe": (3, 17, 30, "alt"),
+    "pip": (1, 14, 30, "kind"),  # Blindschach 14.12.2026
     "pops": (4, 16, 30, "erwachsen"),
     "postreiter": (4, 15, 30, "erwachsen"),
     "pratt": (1, 16, 30, "alt"),
@@ -279,6 +282,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "walt": (1, 13, 30, "erwachsen"),
     "wanderer": (6, 18, 30, "erwachsen"),
     "ward": (1, 15, 29, "alt"),
+    "wendell": (3, 14, 30, "alt"),  # Blindschach 14.12.2026
     "wren": (3, 12, 30, "erwachsen"),  # S3 12.12.2026, Scheitel unter dem Kletterhelm
     "zeitungsjunge": (5, 16, 26, "kind"),
     "zeitungsleser": (4, 16, 30, "erwachsen"),

@@ -1,3 +1,10 @@
+Stand: 14.12.2026 nachmittags (Haupt-Chat): **0.3.216** auf beta, alle Prüfungen lokal grün (pytest
+3062). Gemini-Szenenbilder Hütte (Victor-Partie, Summit City) und Saloon (Fernpartie, Ghost Town),
+Porträts von Pip, Wendell, Marisol und Elias (S3, S2). Daneben: Mappe aller selbstgezeichneten
+Bilder für den Autor (728), seine Gemini-Auswahl (213 plus 10 Empfehlungen) entsteht bei S3 als
+Vergleichsmappe alt gegen neu; eingebaut wird erst nach seiner Wahl. Main bleibt bei 0.3.59, bis der
+Autor das Spiel einmal durchgespielt hat.
+
 Stand: 14.12.2026 mittags (Haupt-Chat): **0.3.215** auf beta, alle Prüfungen lokal grün (pytest
 3062). Befunde des Autors vom 14.12.: abgeschnittene Köpfe (Figurenrand), Statistenbild je Karte
 höchstens einmal und zehn neue Statisten, Zuschauerbänke zur Bühne, Spüle und Wandkarte in der

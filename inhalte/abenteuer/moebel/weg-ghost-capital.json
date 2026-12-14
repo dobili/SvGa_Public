@@ -22,7 +22,10 @@
       "blick": "unten"
     },
     "gc7Absperrbock": {
-      "quelle": "spiel/eigene/absperrbock_gesperrt.png",
+      "quelle": "spiel/eigene/n1412/gc7Absperrbock/absperrbock_gesperrt.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/gc7Absperrbock/absperrbock_gesperrt.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -695,7 +698,10 @@
       "maske_fein": ["....", ".##.", ".##.", "...."]
     },
     "gc10Linse": {
-      "quelle": "spiel/eigene/alte_linse.png",
+      "quelle": "spiel/eigene/n1412/gc10Linse/alte_linse.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/gc10Linse/alte_linse.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

@@ -215,7 +215,10 @@
       ]
     },
     "cp7Feuerstelle": {
-      "quelle": "spiel/eigene/feuerstelle_gross.png",
+      "quelle": "spiel/eigene/n1412/cp7Feuerstelle/feuerstelle_gross.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/cp7Feuerstelle/feuerstelle_gross.png",
+      "fein": 2,
+      "sortierlinie": 40,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,

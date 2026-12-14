@@ -54,7 +54,9 @@
       "beschreibung": "Ticketschalter im Museum mit Seitenwand rechts: endet nicht mehr offen im Raum, wirkt wie ein alter Ticketraum (Befund des Autors 9.12.2026, Nr. 5; werkzeuge/kartenbilder_0912.py)"
     },
     "iw18KabeltrommelTisch": {
-      "quelle": "spiel/eigene/kabeltrommel_tisch.png",
+      "quelle": "spiel/eigene/n1412/iw18KabeltrommelTisch/kabeltrommel_tisch.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw18KabeltrommelTisch/kabeltrommel_tisch.png",
+      "fein": 2.5,
       "breite": 24,
       "hoehe": 20,
       "kollision": true,
@@ -76,7 +78,9 @@
       ]
     },
     "iw18KabeltrommelHocker": {
-      "quelle": "spiel/eigene/kabeltrommel_hocker.png",
+      "quelle": "spiel/eigene/n1412/iw18KabeltrommelHocker/kabeltrommel_hocker.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/iw18KabeltrommelHocker/kabeltrommel_hocker.png",
+      "fein": 2,
       "sitzkante": 0.45,
       "breite": 16,
       "hoehe": 16,
@@ -101,7 +105,9 @@
       "beschreibung": "Steintreppe am oberen Ende der Gasse, Abhang zur Brücke (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; strenge Nachprüfung Akt 2, Fund 13)"
     },
     "iwSchlagbaum": {
-      "quelle": "spiel/eigene/schlagbaum.png",
+      "quelle": "spiel/eigene/n1412/iwSchlagbaum/schlagbaum.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iwSchlagbaum/schlagbaum.png",
+      "fein": 2.5,
       "breite": 64,
       "hoehe": 32,
       "kollision": true,
@@ -122,7 +128,10 @@
       "hinweis": "rot-weißer Schlagbaum am Werkstor, geschlossen, Pfosten mit Gegengewicht links, Gabelstütze rechts; sperrt nur Pfosten und Stütze, Fußgänger gehen darunter durch (Großkachel-Durchsicht p04: vorher ein Absperrgitter; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
     },
     "iw9VitrineMuetze": {
-      "quelle": "spiel/eigene/vitrine_muetze_tief_voll.png",
+      "quelle": "spiel/eigene/n1412/iw9VitrineMuetze/vitrine_muetze_tief_voll.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw9VitrineMuetze/vitrine_muetze_tief_voll.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -147,7 +156,10 @@
       "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineLokmodell": {
-      "quelle": "spiel/eigene/vitrine_lokmodell_tief_voll.png",
+      "quelle": "spiel/eigene/n1412/iw9VitrineLokmodell/vitrine_lokmodell_tief_voll.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw9VitrineLokmodell/vitrine_lokmodell_tief_voll.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -362,7 +374,9 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "iw9UmkleidebankWaagrecht": {
-      "quelle": "spiel/eigene/umkleidebank_waagrecht.png",
+      "quelle": "spiel/eigene/n1412/iw9UmkleidebankWaagrecht/umkleidebank_waagrecht.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/iw9UmkleidebankWaagrecht/umkleidebank_waagrecht.png",
+      "fein": 2,
       "sitzkante": 0.63,
       "breite": 48,
       "hoehe": 16,
@@ -2106,7 +2120,10 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (10 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "iw9VitrineZeitung": {
-      "quelle": "spiel/eigene/vitrine_zeitung_tief_voll.png",
+      "quelle": "spiel/eigene/n1412/iw9VitrineZeitung/vitrine_zeitung_tief_voll.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw9VitrineZeitung/vitrine_zeitung_tief_voll.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -2131,7 +2148,10 @@
       "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineLaterne": {
-      "quelle": "spiel/eigene/vitrine_laterne_tief_voll.png",
+      "quelle": "spiel/eigene/n1412/iw9VitrineLaterne/vitrine_laterne_tief_voll.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw9VitrineLaterne/vitrine_laterne_tief_voll.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -2156,7 +2176,10 @@
       "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineWerkzeug": {
-      "quelle": "spiel/eigene/vitrine_werkzeug_tief_voll.png",
+      "quelle": "spiel/eigene/n1412/iw9VitrineWerkzeug/vitrine_werkzeug_tief_voll.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw9VitrineWerkzeug/vitrine_werkzeug_tief_voll.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -2181,7 +2204,10 @@
       "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineGlasfunke": {
-      "quelle": "spiel/eigene/vitrine_glasfunke_tief_voll.png",
+      "quelle": "spiel/eigene/n1412/iw9VitrineGlasfunke/vitrine_glasfunke_tief_voll.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw9VitrineGlasfunke/vitrine_glasfunke_tief_voll.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -2206,7 +2232,10 @@
       "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "iw9VitrineLeer": {
-      "quelle": "spiel/eigene/vitrine_leer_tief_voll.png",
+      "quelle": "spiel/eigene/n1412/iw9VitrineLeer/vitrine_leer_tief_voll.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw9VitrineLeer/vitrine_leer_tief_voll.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -2528,7 +2557,9 @@
       "stil": "rustikal"
     },
     "iw10Kasse": {
-      "quelle": "spiel/eigene/kantine_kasse.png",
+      "quelle": "spiel/eigene/n1412/iw10Kasse/kantine_kasse.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/iw10Kasse/kantine_kasse.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -2548,7 +2579,11 @@
       ]
     },
     "iw10Speiseplan": {
-      "quelle": "spiel/eigene/kantine_speiseplan.png",
+      "quelle": "spiel/eigene/n1412/iw10Speiseplan/kantine_speiseplan.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/iw10Speiseplan/kantine_speiseplan.png",
+      "fein": 2,
+      "sortierlinie": 8,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 32,
       "hoehe": 16,
       "kollision": true,

@@ -7,7 +7,9 @@
       "kollision": true
     },
     "ds30BannerHaengend": {
-      "quelle": "spiel/eigene/banner_meisterschaft_haengend.png",
+      "quelle": "spiel/eigene/n1412/ds30BannerHaengend/banner_meisterschaft_haengend.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/ds30BannerHaengend/banner_meisterschaft_haengend.png",
+      "fein": 2,
       "breite": 128,
       "hoehe": 64,
       "kollision": false,
@@ -316,9 +318,9 @@
       ]
     },
     "ds6Garage": {
-      "quelle": "spiel/eigene/garage_rolltor.png",
-      "quelle_fein": "spiel/eigene/f15/garage_rolltor.png",
-      "fein": 1.5,
+      "quelle": "spiel/eigene/n1412/ds6Garage/garage_rolltor.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/ds6Garage/garage_rolltor.png",
+      "fein": 2,
       "breite": 96,
       "hoehe": 96,
       "kollision": true,
@@ -420,7 +422,10 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (9 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "ds6KisteBriefe": {
-      "quelle": "spiel/eigene/kiste_briefe.png",
+      "quelle": "spiel/eigene/n1412/ds6KisteBriefe/kiste_briefe.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/ds6KisteBriefe/kiste_briefe.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

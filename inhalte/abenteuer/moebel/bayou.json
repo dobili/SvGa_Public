@@ -201,7 +201,9 @@
       "stil": "rustikal"
     },
     "by6Luftboot": {
-      "quelle": "spiel/eigene/luftboot.png",
+      "quelle": "spiel/eigene/n1412/by6Luftboot/luftboot.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/by6Luftboot/luftboot.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 32,

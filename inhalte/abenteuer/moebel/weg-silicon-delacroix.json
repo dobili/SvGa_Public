@@ -435,7 +435,10 @@
       "begehbar_grund": "liegt im Wasser, dort läuft niemand"
     },
     "sd6Sandsack": {
-      "quelle": "spiel/eigene/sandsaecke_reihe.png",
+      "quelle": "spiel/eigene/n1412/sd6Sandsack/sandsaecke_reihe.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sd6Sandsack/sandsaecke_reihe.png",
+      "fein": 2,
+      "sortierlinie": 8,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -445,7 +448,10 @@
       "maske_fein": [".######.", ".######.", "########", "########"]
     },
     "sd6SandsackHaufen": {
-      "quelle": "spiel/eigene/sandsaecke_haufen.png",
+      "quelle": "spiel/eigene/n1412/sd6SandsackHaufen/sandsaecke_haufen.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sd6SandsackHaufen/sandsaecke_haufen.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -474,7 +480,10 @@
       "maske_fein": ["........", "#.####.#", "########", ".#....#."]
     },
     "sd6SandsackStapel": {
-      "quelle": "spiel/eigene/sandsaecke.png",
+      "quelle": "spiel/eigene/n1412/sd6SandsackStapel/sandsaecke.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sd6SandsackStapel/sandsaecke.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -493,7 +502,9 @@
       ]
     },
     "sd6Schilf": {
-      "quelle": "spiel/eigene/schilf.png",
+      "quelle": "spiel/eigene/n1412/sd6Schilf/schilf.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sd6Schilf/schilf.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": false,
@@ -504,7 +515,9 @@
       "begehbar_grund": "Schilf am Ufer, man geht hindurch"
     },
     "sd6SchilfBreit": {
-      "quelle": "spiel/eigene/schilf_breit.png",
+      "quelle": "spiel/eigene/n1412/sd6SchilfBreit/schilf_breit.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sd6SchilfBreit/schilf_breit.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -515,7 +528,10 @@
       "begehbar_grund": "Schilf am Ufer, man geht hindurch"
     },
     "sd6Zypresse": {
-      "quelle": "spiel/eigene/sumpfzypresse.png",
+      "quelle": "spiel/eigene/n1412/sd6Zypresse/sumpfzypresse.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sd6Zypresse/sumpfzypresse.png",
+      "fein": 2,
+      "sortierlinie": 72,
       "breite": 48,
       "hoehe": 80,
       "kollision": true,
@@ -1065,7 +1081,9 @@
       "beschreibung": "Muschel im Sand am Deich (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Fund muschelMitLoch, Spieltest Akt 3, 175)"
     },
     "sd12BrettGerahmt": {
-      "quelle": "spiel/eigene/brett_gerahmt_zettel.png",
+      "quelle": "spiel/eigene/n1412/sd12BrettGerahmt/brett_gerahmt_zettel.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/sd12BrettGerahmt/brett_gerahmt_zettel.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

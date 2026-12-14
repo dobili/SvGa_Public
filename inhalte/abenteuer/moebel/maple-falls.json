@@ -663,7 +663,9 @@
       "begehbar_grund": "liegt flach am Boden"
     },
     "mf2SchachbrettFiguren": {
-      "quelle": "spiel/eigene/schachbrett_figuren.png",
+      "quelle": "spiel/eigene/n1412/mf2SchachbrettFiguren/schachbrett_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf2SchachbrettFiguren/schachbrett_figuren.png",
+      "fein": 2.5,
       "breite": 18,
       "hoehe": 14,
       "kollision": true
@@ -1371,7 +1373,9 @@
       "stil": "klassisch"
     },
     "mf3BrettKlein": {
-      "quelle": "spiel/eigene/schachbrett_klein.png",
+      "quelle": "spiel/eigene/n1412/mf3BrettKlein/schachbrett_klein.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf3BrettKlein/schachbrett_klein.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -1381,7 +1385,10 @@
       "maske_fein": ["###.", "###.", "###.", "...."]
     },
     "mf3BrettKleinFiguren": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/mf3BrettKleinFiguren/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf3BrettKleinFiguren/schachbrett_klein_figuren.png",
+      "fein": 2.5,
+      "sortierlinie": 1,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -5343,7 +5350,9 @@
       "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "mf9RadioAlt": {
-      "quelle": "spiel/eigene/radio_alt.png",
+      "quelle": "spiel/eigene/n1412/mf9RadioAlt/radio_alt.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/mf9RadioAlt/radio_alt.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -5416,7 +5425,10 @@
       ]
     },
     "mf9AbsperrbockBreit": {
-      "quelle": "spiel/eigene/absperrbock_breit.png",
+      "quelle": "spiel/eigene/n1412/mf9AbsperrbockBreit/absperrbock_breit.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf9AbsperrbockBreit/absperrbock_breit.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -5668,7 +5680,9 @@
       "stil": "schule"
     },
     "mfc9BrettFiguren": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/mfc9BrettFiguren/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mfc9BrettFiguren/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -5728,7 +5742,9 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "mfc9Garderobe": {
-      "quelle": "spiel/eigene/garderobe_jacken.png",
+      "quelle": "spiel/eigene/n1412/mfc9Garderobe/garderobe_jacken.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mfc9Garderobe/garderobe_jacken.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -5934,7 +5950,10 @@
       "begehbar_grund": "offenes Tor, man geht hindurch"
     },
     "mf10SchildVerkauf": {
-      "quelle": "spiel/eigene/schild_zu_verkaufen.png",
+      "quelle": "spiel/eigene/n1412/mf10SchildVerkauf/schild_zu_verkaufen.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf10SchildVerkauf/schild_zu_verkaufen.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -5953,7 +5972,10 @@
       ]
     },
     "mf10SchildSackgasse": {
-      "quelle": "spiel/eigene/schild_sackgasse.png",
+      "quelle": "spiel/eigene/n1412/mf10SchildSackgasse/schild_sackgasse.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf10SchildSackgasse/schild_sackgasse.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -6359,7 +6381,11 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "mf12Pizzakarton": {
-      "quelle": "spiel/eigene/pizzakarton_flach.png",
+      "quelle": "spiel/eigene/n1412/mf12Pizzakarton/pizzakarton_flach.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf12Pizzakarton/pizzakarton_flach.png",
+      "fein": 2.5,
+      "sortierlinie": 8,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -6738,7 +6764,9 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[30, 168, 46, 172]]); Füße bleiben unter der Fassadenunterkante"
     },
     "mf12Kreidebrett": {
-      "quelle": "spiel/eigene/kreidebrett.png",
+      "quelle": "spiel/eigene/n1412/mf12Kreidebrett/kreidebrett.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf12Kreidebrett/kreidebrett.png",
+      "fein": 2.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": false,
@@ -6778,7 +6806,9 @@
       "sortierlinie": 40
     },
     "mf12KreidebrettSpringer": {
-      "quelle": "spiel/eigene/kreidebrett_springer.png",
+      "quelle": "spiel/eigene/n1412/mf12KreidebrettSpringer/kreidebrett_springer.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf12KreidebrettSpringer/kreidebrett_springer.png",
+      "fein": 2.5,
       "breite": 48,
       "hoehe": 16,
       "kollision": false,
@@ -6813,7 +6843,9 @@
       "hinweis": "Treppenöffnung mit Geländer im oberen Geschoss, unten offen (10.76); Bild aus bildwuensche/treppenschacht.py"
     },
     "mf12BrettDecke": {
-      "quelle": "spiel/eigene/brett_decke.png",
+      "quelle": "spiel/eigene/n1412/mf12BrettDecke/brett_decke.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf12BrettDecke/brett_decke.png",
+      "fein": 2.5,
       "breite": 22,
       "hoehe": 14,
       "kollision": true,
@@ -6824,7 +6856,9 @@
       "maske_fein": ["####", "####", "####", "###."]
     },
     "mf12BrettRadiergummi": {
-      "quelle": "spiel/eigene/schachbrett_klein_radiergummi.png",
+      "quelle": "spiel/eigene/n1412/mf12BrettRadiergummi/schachbrett_klein_radiergummi.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf12BrettRadiergummi/schachbrett_klein_radiergummi.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -7521,7 +7555,9 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (3 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "mf12Postbuendel": {
-      "quelle": "spiel/eigene/postbuendel.png",
+      "quelle": "spiel/eigene/n1412/mf12Postbuendel/postbuendel.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf12Postbuendel/postbuendel.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 8,
       "kollision": false,
@@ -7533,7 +7569,9 @@
       "beschreibung": "Ein Jahr Post mit Gummiband (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Wohnzimmer nach dem Epilog)"
     },
     "mf12Geigenkasten": {
-      "quelle": "spiel/eigene/geigenkasten.png",
+      "quelle": "spiel/eigene/n1412/mf12Geigenkasten/geigenkasten.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf12Geigenkasten/geigenkasten.png",
+      "fein": 2.5,
       "breite": 24,
       "hoehe": 10,
       "kollision": false,

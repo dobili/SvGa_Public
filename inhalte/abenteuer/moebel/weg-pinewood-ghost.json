@@ -53,7 +53,10 @@
       "maske": ["......", "......", "......", "#....#"]
     },
     "cp8Zapfsaeule": {
-      "quelle": "spiel/eigene/zapfsaeule_alt.png",
+      "quelle": "spiel/eigene/n1412/cp8Zapfsaeule/zapfsaeule_alt.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cp8Zapfsaeule/zapfsaeule_alt.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -63,7 +66,9 @@
       "maske_fein": ["....", "....", "....", "....", "####", "####", "####", "###."]
     },
     "cp8Solarpaneel": {
-      "quelle": "spiel/eigene/solarpaneel.png",
+      "quelle": "spiel/eigene/n1412/cp8Solarpaneel/solarpaneel.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/cp8Solarpaneel/solarpaneel.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -96,7 +101,10 @@
       "stil": "natur"
     },
     "cp8Greifarm": {
-      "quelle": "spiel/eigene/greifarm_z1.png",
+      "quelle": "spiel/eigene/n1412/cp8Greifarm/greifarm_z1.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/cp8Greifarm/greifarm_z1.png",
+      "fein": 2,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

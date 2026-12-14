@@ -489,7 +489,9 @@
       "art": "baum",
       "zustand": "alt",
       "stil": "einfach",
-      "quelle": "spiel/eigene/tote_zeder_stamm.png",
+      "quelle": "spiel/eigene/n1412/wc5ToteZeder/tote_zeder_stamm.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/wc5ToteZeder/tote_zeder_stamm.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 80,
       "maske_fein": [

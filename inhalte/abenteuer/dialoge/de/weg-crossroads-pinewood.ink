@@ -189,26 +189,63 @@ Der Fernwanderweg führt zurück aus dem Wald, zur Kreuzung in der Prärie. #spr
 {lebendschachGesehen: -> lebendschach_angebot}
 ~ lebendschachGesehen = true
 Auf der Lichtung ist ein Brett aus Rasen und Kies ausgelegt. Kinder in weißen und schwarzen Westen warten an den Rändern. #sprecher:erzaehler
-Ezra, Betreuer im Camp. Unser Feldherr der Weißen liegt mit Fieber im Zelt. #sprecher:ezra #stimmung:laechelt
-Du kommst wie gerufen. Kannst du kommandieren? #sprecher:ezra #stimmung:laechelt
+Ezra, Betreuer im Camp. Unser schwarzer König liegt mit Fieber im Zelt. #sprecher:ezra #stimmung:laechelt
+Du kommst wie gerufen. Spielst du ihn? Du musst nur gehen, wohin ich sage. #sprecher:ezra #stimmung:laechelt
 -> lebendschach_angebot
 
 === lebendschach_angebot ===
-Die Kinder ziehen erst, wenn sie den Zug laut hören. Und wer geschlagen werden soll, protestiert. #sprecher:ezra #stimmung:laechelt
+Wir spielen eine echte Partie nach, London 1912. Ich sage beide Seiten an, und die Kinder ziehen, wenn sie ihren Zug hören. #sprecher:ezra #stimmung:laechelt
 {not abschiedGesehen:
-    Opfere niemanden ohne Not, {held}. Diese Figuren haben eine Stimme. #sprecher:ambrose #stimmung:nachdenklich
+    Lasker gegen Thomas. Ich kenne sie. Lauf einfach, {held}. Es wird ein Spaziergang. #sprecher:ambrose #stimmung:laechelt
 }
-+ [„Ich kommandiere.“]
+// LEBENDSCHACH (S4, 14.12.2026): beginneAufgaben ersetzen durch ~ beginneLebendschach("lichtung"),
+// sobald App und Simulation die Brettansicht der Lichtung können (inhalte/abenteuer/lebendschach.json).
++ [„Ich spiele den König.“]
     ~ beginneAufgaben("wegCrossroadsPinewood.lebendschach")
     -> END
 + [„Nicht jetzt.“]
     Wir üben bis zum Sommerfest. Du findest uns hier. #sprecher:ezra #stimmung:laechelt
     -> END
 
+// Lebendschach auf der Lichtung (Befund 14 des Autors, 14.12.2026): Lasker gegen Thomas, London 1912,
+// ab 11.Dxh7+. {held} ist der schwarze König und zieht viermal (Kxh7, Kh6, Kg5, Kf4); die Kinder
+// ziehen selbst, Ezra sagt beide Seiten an (die App, lebendschach.json). Danach Szenenbilder bis
+// 18.Kd2#. Stockfish: jede Stellung ab dem Start ist erzwungenes Matt.
+
+=== lebendschach_beginn ===
+Die Kinder stellen sich auf ihre Felder. Jemand setzt dir eine Krone aus Pappe auf. #sprecher:erzaehler
+Weiß hat gerade lange überlegt. Ich sag dir nicht, was kommt. Schwarz, mach dich bereit. #sprecher:ezra #stimmung:lacht
+-> END
+
+=== lebendschach_schlag_dame ===
+Die weiße Dame verschränkt die Arme. „Ich hab mich geopfert! Freiwillig!“ #sprecher:erzaehler
+Sie stapft vom Brett, und die anderen Weißen klatschen ihr hinterher. #sprecher:erzaehler
+-> END
+
+=== lebendschach_schlag_laeufer ===
+Der schwarze Läufer setzt sich ins Gras. „Ich hab doch gar nichts gemacht!“ #sprecher:erzaehler
+Genau deshalb, mein Lieber. #sprecher:ezra #stimmung:lacht
+-> END
+
+=== lebendschach_falsch ===
+{~Halt, halt! Der König darf da nicht hin, da stündest du im Schach. Zurück auf dein Feld. #sprecher:ezra #stimmung:laechelt|Die Kinder lachen. Falsches Feld, Majestät. Hör auf meine Ansage. #sprecher:ezra #stimmung:lacht}
+-> END
+
+=== lebendschach_matt ===
+~ wegCrossroadsPinewoodLebendschachBestanden = true
+Weiß zieht weiter, Zug um Zug, und jeder Zug ist Schach. Du gehst, wohin Ezra zeigt. #sprecher:erzaehler
+Ein Bauer tritt vor dir auf g3. Schach. Du weichst nach f3 aus, mitten zwischen die Weißen. #sprecher:erzaehler
+Der Läufer schneidet dir den Weg ab. Du stehst in der Ecke der Weißen, auf g2. #sprecher:erzaehler
+Der Turm, dann ein winziger Schritt des weißen Königs. Matt. #sprecher:erzaehler
+{not abschiedGesehen:
+    Achtzehn Züge, und der schwarze König wird auf der weißen Grundreihe mattgesetzt. Lasker hätte sogar mit der Rochade mattsetzen können. #sprecher:ambrose #stimmung:lachtOhneSpott
+}
+-> lebendschach_ende
+
 === lebendschach_ende ===
 ~ lebendschachBelohnt = true
-Die weißen Kinder reißen die Arme hoch. Ein geschlagener schwarzer Bauer setzt sich ins Gras und ruft: „Ich war gerade so schön vorne!“ #sprecher:erzaehler
-Gut kommandiert. Die Kinder wollen ein Foto mit dir. #sprecher:ezra #stimmung:froh
+Die weißen Kinder reißen die Arme hoch. Die weiße Dame kommt vom Rand zurück und ruft: „Ohne mein Opfer kein Matt!“ #sprecher:erzaehler
+Das war gut. Die Kinder wollen ein Foto mit dir. #sprecher:ezra #stimmung:froh
 ~ gibFund("fotoLebendschach")
 -> END
 

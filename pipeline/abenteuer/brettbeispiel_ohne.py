@@ -150,6 +150,8 @@ OHNE: dict[tuple[str, str], str] = {
     ),
     ("bullies.ink", "rae_ansprechen"): NEBENBEI + " (Rae spottet über die Rochade, keine Erklärung)",
     ("bullies.ink", "brick_wieder"): ZUFALL + " (Brick spottet über die Rochade)",
+    ("weg-crossroads-pinewood.ink", "lebendschach_matt"): NEBENBEI
+    + " (Szenenbilder zeigen die Mattstellung auf der Lichtung, 14.12.2026)",
     ("pinewood-camp-aussen.ink", "tandem_danach"): NEBENBEI + " (Patt auf einem der Tandembretter)",
     ("weg-summit-crossroads.ink", "bell_regel_erstmals"): VARIANTE
     + " (Atomschach; Zählen zeigt Ambrose in der Wüste)",

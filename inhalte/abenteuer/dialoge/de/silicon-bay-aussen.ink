@@ -80,7 +80,7 @@ In Silicon Bay ist es nicht kalt. Es liegt kein Schnee. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 6): Akademie und Konzernturm haben seit S3 (e6a3ea88) Glasfassaden mit Spiegelung.
 Die Häuser sind aus Glas. In ihnen spiegeln sich die anderen Häuser, man sieht nicht, wo eines aufhört. #sprecher:erzaehler #schwenk:sb5AkademieBau
 Es ist still. Still wie ein Raum, in dem ein Gerät läuft, das man erst bemerkt, wenn es ausgeht. #sprecher:erzaehler
-Auf den Bänken sitzt jeder für sich, auf vielen Bildschirmen kleine Schachbretter. Niemand spielt gegen jemanden. #sprecher:erzaehler #schwenk:mf9BankRechts
+Auf der Bank am Wasserspiel spielt eine Frau auf dem Tablet Schach gegen die Maschine. Auf der anderen Bank sitzt ein alter Mann und sieht dem Wasser zu. Niemand spielt gegen jemanden. #sprecher:erzaehler #schwenk:mf9BankRechts
 * [Weitergehen]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 8): der Lieferroboter ist klein und türkis und fährt über den Platz, nicht auf den Helden zu.
 - Etwas Kleines, Türkisfarbenes summt über den Platz, ohne langsamer zu werden. #sprecher:erzaehler #klang:lieferroboter #schwenk:held

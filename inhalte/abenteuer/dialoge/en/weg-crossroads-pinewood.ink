@@ -189,26 +189,61 @@ The long-distance trail leads back out of the forest, to the crossroads on the p
 {lebendschachGesehen: -> lebendschach_angebot}
 ~ lebendschachGesehen = true
 In the clearing a board of lawn and gravel has been laid out. Kids in white and black vests wait along the edges. #sprecher:erzaehler
-Ezra, counselor at the camp. Our commander of the White army is in his tent with a fever. #sprecher:ezra #stimmung:laechelt
-You've come just in time. Can you give commands? #sprecher:ezra #stimmung:laechelt
+Ezra, counselor at the camp. Our black king is in his tent with a fever. #sprecher:ezra #stimmung:laechelt
+You've come just in time. Will you play him? You only have to walk where I tell you. #sprecher:ezra #stimmung:laechelt
 -> lebendschach_angebot
 
 === lebendschach_angebot ===
-The kids only move when they hear the move called out loud. And whoever is about to be captured protests. #sprecher:ezra #stimmung:laechelt
+We're replaying a real game, London 1912. I call out both sides, and the kids move when they hear their move. #sprecher:ezra #stimmung:laechelt
 {not abschiedGesehen:
-    Don't sacrifice anyone without need, {held}. These pieces have a voice. #sprecher:ambrose #stimmung:nachdenklich
+    Lasker against Thomas. I know it. Just walk, {held}. It'll be a stroll. #sprecher:ambrose #stimmung:laechelt
 }
-+ [“I'll command.”]
+// LEBENDSCHACH (S4, 14.12.2026): replace beginneAufgaben with ~ beginneLebendschach("lichtung")
+// once the app and the simulation can run the clearing board (inhalte/abenteuer/lebendschach.json).
++ [“I'll play the king.”]
     ~ beginneAufgaben("wegCrossroadsPinewood.lebendschach")
     -> END
 + [“Not now.”]
     We're practicing for the summer festival. You'll find us here. #sprecher:ezra #stimmung:laechelt
     -> END
 
+// Living chess in the clearing (author's finding 14, 14.12.2026): Lasker vs Thomas, London 1912, from
+// 11.Qxh7+. {held} is the black king and moves four times; the app runs the board (lebendschach.json).
+
+=== lebendschach_beginn ===
+The kids take their squares. Someone puts a cardboard crown on your head. #sprecher:erzaehler
+White has just thought for a long time. I won't tell you what's coming. Black, get ready. #sprecher:ezra #stimmung:lacht
+-> END
+
+=== lebendschach_schlag_dame ===
+The white queen folds her arms. “I sacrificed myself! On purpose!” #sprecher:erzaehler
+She stomps off the board, and the other white kids clap her off. #sprecher:erzaehler
+-> END
+
+=== lebendschach_schlag_laeufer ===
+The black bishop sits down in the grass. “But I didn't even do anything!” #sprecher:erzaehler
+That's exactly why, my friend. #sprecher:ezra #stimmung:lacht
+-> END
+
+=== lebendschach_falsch ===
+{~Stop, stop! The king can't go there, you'd be in check. Back to your square. #sprecher:ezra #stimmung:laechelt|The kids laugh. Wrong square, Your Majesty. Listen to my call. #sprecher:ezra #stimmung:lacht}
+-> END
+
+=== lebendschach_matt ===
+~ wegCrossroadsPinewoodLebendschachBestanden = true
+White keeps moving, move after move, and every move is check. You walk wherever Ezra points. #sprecher:erzaehler
+A pawn steps up in front of you on g3. Check. You dodge to f3, right among the white kids. #sprecher:erzaehler
+The bishop cuts off your path. You stand in White's corner, on g2. #sprecher:erzaehler
+The rook, then one tiny step of the white king. Mate. #sprecher:erzaehler
+{not abschiedGesehen:
+    Eighteen moves, and the black king is mated on White's back rank. Lasker could even have mated by castling. #sprecher:ambrose #stimmung:lachtOhneSpott
+}
+-> lebendschach_ende
+
 === lebendschach_ende ===
 ~ lebendschachBelohnt = true
-The white kids throw their arms up. A captured black pawn sits down in the grass and shouts: “I was just getting so far forward!” #sprecher:erzaehler
-Well commanded. The kids want a photo with you. #sprecher:ezra #stimmung:froh
+The white kids throw their arms up. The white queen comes back from the edge and shouts: “No mate without my sacrifice!” #sprecher:erzaehler
+That was good. The kids want a photo with you. #sprecher:ezra #stimmung:froh
 ~ gibFund("fotoLebendschach")
 -> END
 

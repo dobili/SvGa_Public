@@ -107,6 +107,8 @@ function neuerStand(startwert) {
     uhr: 0,
     // Spieluhr (gesamtsimulation-uhr.cjs): null ohne Uhr, sonst die Stunde (SIM_STUNDE, #uhr).
     stunde: startstunde(),
+    // Spieltag (ab 1, Wechsel um Mitternacht wie regeln/spieluhr.ts spieltag).
+    tag: 1,
     // Chaos-Prüfung (gesamtsimulation-chaos.cjs): echte Preise, zu teure Gegenstände, Chaos-Spieler.
     echt: false,
     zuTeuer: new Set(),
@@ -293,6 +295,11 @@ function stehtZumGespraech(st, figur) {
 function besitzvariablen(st) {
   // hierKarte: die Karte unter dem Helden, wie variablenAusBesitz in der App (Ward auf der Bank).
   const v = { muenzen: st.muenzen, hierKarte: st.karte };
+  // Uhr wie variablenAusBesitz (Spieleabend bei Greta, S2 14.12.2026): Stunde und gerader Spieltag.
+  if (st.stunde !== null && st.stunde !== undefined) {
+    v.stunde = st.stunde;
+    v.spieleabendTag = (st.tag ?? 1) % 2 === 0;
+  }
   for (const g of st.besitz) v["hat" + gross(g)] = true;
   for (const [k, n] of Object.entries(st.karten))
     v["hatKarte" + gross(k)] = n > 0;

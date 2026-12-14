@@ -1,6 +1,5 @@
 /**
- * Die Belebung in der Phaser-Szene: Statisten und Tiere zeichnen, bewegen und (nur Statisten, nur
- * im Stehen) sperren.
+ * Die Belebung in der Phaser-Szene: Statisten und Tiere zeichnen, bewegen und sperren.
  *
  * Rolle im Gesamtbild: Teil von oberwelt/szene.ts, ausgelagert, damit die Szene klein bleibt. Die
  * Logik steht in belebung.ts, tiere.ts und belebungsbewegung.ts. Leistung (Auftrag Runde 7: 30
@@ -132,6 +131,7 @@ export const BELEBUNG_EREIGNIS = "belebung";
 
 export class Belebungsschicht {
   private readonly darsteller: Darsteller[] = [];
+  private ruhende: ReadonlySet<string> = new Set(); // Lebendschach: unsichtbar, ohne Sperre
   readonly tierweg = new Tierweg(() => this.darsteller); // Tiere im Weg, Verscheuchen (tierweg.ts)
 
   /**
@@ -282,6 +282,15 @@ export class Belebungsschicht {
   sperren(): Phaser.GameObjects.Rectangle[] {
     return this.darsteller.flatMap((d) => (d.sperre ? [d.sperre] : []));
   }
+  /** Lebendschach (lebendschachschicht.ts): Kinder nach Namensanfang; `ruhe` blendet sie aus. */
+  kinder(praefix: string): { readonly name: string; readonly bogen: string }[] {
+    return this.darsteller.flatMap((d) =>
+      d.v.name.startsWith(praefix) && d.bogen ? [{ name: d.v.name, bogen: d.bogen }] : [],
+    );
+  }
+  ruhe(namen: readonly string[]): void {
+    this.ruhende = new Set(namen);
+  }
 
   /** Ansprechbare Statisten (mit `sagt`) und ihre Kachel gerade jetzt. */
   ansprechbare(): { readonly name: string; readonly x: number; readonly y: number }[] {
@@ -311,8 +320,11 @@ export class Belebungsschicht {
         px < sicht.right + RAND * k &&
         py > sicht.y - RAND * k &&
         py < sicht.bottom + RAND * k;
-      d.sprite.setVisible(nah);
-      if (!nah) continue;
+      const ruht = this.ruhende.has(d.v.name);
+      d.sprite.setVisible(nah && !ruht);
+      if (ruht && d.sperre?.body instanceof Phaser.Physics.Arcade.StaticBody)
+        d.sperre.body.enable = false;
+      if (!nah || ruht) continue;
       if (!belebungStill()) schritt(d.b, d.v, dt, umgebung);
       this.zeige(d);
       this.schalteSperre(d, held);

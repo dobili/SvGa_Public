@@ -181,6 +181,12 @@ async function raeumeAuf(lauf: Lauf): Promise<boolean> {
     await tippe(lauf, erzaehlung, "Erzählung „Weiter“");
     return true;
   }
+  // Blindschach fragt vor der Partie „Ganz blind“ oder „Mit Damesteinen“ (blinddarstellung.tsx).
+  const blindwahl = seite.getByTestId("abenteuer-blindwahl-blind");
+  if (await blindwahl.isVisible().catch(() => false)) {
+    await tippe(lauf, blindwahl, "Blindwahl „Ganz blind“");
+    return true;
+  }
   const lage = await liesLage(seite);
   if (!lage.dialog) return false;
   await seite

@@ -21,6 +21,13 @@ import Phaser from "phaser";
 import type { Moebel } from "./moebel";
 import { imTuerbereich, naechsteStufe, type Punkt } from "./tuerbilder";
 
+/** Was der Prüfhaken `__tueren` meldet (e2e abenteuer-tueren.spec.ts). */
+export interface Tuerstand {
+  readonly name: string;
+  readonly stufe: number;
+  readonly rahmen: string;
+}
+
 /** Eine Tür der Szene mit ihrem Bild und dem Stand der Bewegung. */
 interface Lebende {
   readonly m: Moebel;
@@ -56,6 +63,11 @@ class Tueren {
     this.liste.push({ m, bild, folge, stufe: 0, zeit: 0 });
   }
 
+  /** Stand für die Oberflächentests: Name, Stufe und gezeigter Rahmen je Tür. */
+  stand(): Tuerstand[] {
+    return this.liste.map((t) => ({ name: t.m.name, stufe: t.stufe, rahmen: t.bild.frame.name }));
+  }
+
   schritt(delta: number): void {
     if (this.liste.length === 0) return;
     const punkte = fusspunkte(this.szene);
@@ -83,6 +95,8 @@ export function richteTuerenEin(
   weiter?: (m: Moebel, bild: Phaser.GameObjects.Image) => void,
 ): (m: Moebel, bild: Phaser.GameObjects.Image) => void {
   const tueren = new Tueren(szene, kachel);
+  // Prüfhaken für die Oberflächentests (nur lesen, wie __verkehrsschicht in verkehrsschicht.ts).
+  (globalThis as { __tueren?: () => Tuerstand[] }).__tueren = () => tueren.stand();
   const schritt = (_zeit: number, delta: number) => tueren.schritt(delta);
   szene.events.on(Phaser.Scenes.Events.POST_UPDATE, schritt);
   szene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

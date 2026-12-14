@@ -1,0 +1,42 @@
+/*
+ * Ansage beim Lebendschach (oberwelt/useLebendschach.tsx, Befund 14 des Autors, 14.12.2026): eine
+ * Zeile oben in der Mitte wie die Steuerhinweise (steuerhinweis.css), darunter beim Zug des Helden
+ * der Hinweis. Steht der Held oben im Bild, liegt sie unten über dem Kreuz. Sie fängt keine Tipps
+ * ab: Der Held geht währenddessen über das Brett.
+ */
+.abenteuer-lebendschach {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--sicher-oben) + var(--raster) * 5 + var(--leistenknopf) * 2);
+  left: 50%;
+  width: max-content;
+  max-width: min(28rem, calc(100% - var(--raster) * 4));
+  padding: var(--raster) calc(var(--raster) * 1.5);
+  transform: translateX(-50%);
+  background: rgb(22 37 61 / 90%);
+  box-shadow: 0 0 0 var(--spiel-pixel) var(--spiel-gold);
+  color: var(--spiel-creme);
+  text-align: center;
+  pointer-events: none;
+}
+
+.abenteuer-lebendschach p {
+  margin: 0;
+}
+
+.abenteuer-lebendschach-hinweis {
+  margin-top: calc(var(--raster) / 2);
+  opacity: 0.85;
+  font-size: 0.9em;
+}
+
+.abenteuer-welt[data-held="oben"] .abenteuer-lebendschach {
+  top: auto;
+  bottom: var(--ueber-kreuz);
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .abenteuer-lebendschach {
+    top: calc(var(--sicher-oben) + var(--raster));
+  }
+}

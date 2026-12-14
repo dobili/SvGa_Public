@@ -47,6 +47,10 @@ function ladeWelt() {
     rolle: rollenJeBegegnung(),
     // Bullies (Gegner mit Bully-Modus, app/src/abenteuer/regeln/bullies.ts): Begegnung → Name.
     bully: bulliesJeBegegnung(),
+    // Lebendschach (lebendschach.json, App regeln/lebendschach.ts): Aufführung → Schlussdialog.
+    lebendschachEnde: Object.fromEntries(
+      Object.entries(lade("lebendschach.json")).map(([k, a]) => [k, a.ende]),
+    ),
     // Rückmeldung nach der Runde (runden.json `danach`, gesamtsimulation-dialoge.cjs).
     rundenDanach: Object.fromEntries(
       lade("runden.json")

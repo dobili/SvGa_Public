@@ -275,6 +275,12 @@ export async function spielePartie(
       await tandemSchritt(lauf, p?.eigeneFarbe !== "black", zufall);
       continue;
     }
+    // Blindschach fragt vor der Partie, wie blind (blinddarstellung.tsx): der Spieler nimmt die Vorgabe.
+    const blindwahl = seite.getByTestId("abenteuer-blindwahl").getByRole("button").first();
+    if (await blindwahl.isVisible().catch(() => false)) {
+      await tippe(lauf, blindwahl, "Blindwahl");
+      continue;
+    }
     const status = await seite
       .getByTestId("partiestatus")
       .innerText({ timeout: 2000 })

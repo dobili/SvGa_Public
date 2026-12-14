@@ -278,6 +278,8 @@ async function main() {
     "ambrose_blickpunkte.json",
     // Zeitbrücken: Ereignisse nach einer Minute freiem Spiel (regeln/zeitbruecken.ts).
     "zeitbruecken.json",
+    // Lebendschach auf einem Rasenbrett der Karte (regeln/lebendschach.ts, Befund 14, 14.12.2026).
+    "lebendschach.json",
     // Stellungsduelle, die jedes zweite Mal gespiegelt kommen (anbindung/spiegelung.ts).
     "spiegelduelle.json",
   ]) {

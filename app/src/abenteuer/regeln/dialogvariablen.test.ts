@@ -1,4 +1,5 @@
 // Dialogvariablen aus Ergebnissen: Namen wie in den Ink-Dateien der Helfer.
+import { MINUTEN_JE_STUNDE, MINUTEN_JE_TAG } from "./spieluhr";
 import { describe, expect, it } from "vitest";
 import {
   variablenNachBesuch,
@@ -133,7 +134,18 @@ describe("Dialogvariablen aus Ergebnissen", () => {
       hierKarte: stand.position.karte,
       hatTaschenlampe: true,
       hatKarteKuehlerKopf: true,
+      // Spieluhr: neuer Stand am ersten Tag um 8 Uhr (regeln/spieluhr.ts).
+      stunde: 8,
+      spieleabendTag: false,
     });
+  });
+
+  it("Spieleabend bei Greta: gerader Spieltag und Stunde der Spieluhr", () => {
+    const stand = leererAbenteuerstand(new Date("2026-11-08T12:00:00Z"), "Kim", null, false);
+    const zweiterAbend = { ...stand, spieluhr: MINUTEN_JE_TAG + 19 * MINUTEN_JE_STUNDE };
+    expect(variablenAusBesitz(zweiterAbend)).toMatchObject({ stunde: 19, spieleabendTag: true });
+    const dritterMorgen = { ...stand, spieluhr: 2 * MINUTEN_JE_TAG + 7 * MINUTEN_JE_STUNDE };
+    expect(variablenAusBesitz(dritterMorgen)).toMatchObject({ stunde: 7, spieleabendTag: false });
   });
 
   it("zählt die Nadel von 0 bis 3", () => {

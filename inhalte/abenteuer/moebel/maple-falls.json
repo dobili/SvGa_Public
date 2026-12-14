@@ -663,8 +663,8 @@
       "begehbar_grund": "liegt flach am Boden"
     },
     "mf2SchachbrettFiguren": {
-      "quelle": "spiel/eigene/n1412/mf2SchachbrettFiguren/schachbrett_figuren.png",
-      "quelle_fein": "spiel/eigene/f25/n1412/mf2SchachbrettFiguren/schachbrett_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_figuren.png",
       "fein": 2.5,
       "breite": 18,
       "hoehe": 14,
@@ -1373,8 +1373,8 @@
       "stil": "klassisch"
     },
     "mf3BrettKlein": {
-      "quelle": "spiel/eigene/n1412/mf3BrettKlein/schachbrett_klein.png",
-      "quelle_fein": "spiel/eigene/f25/n1412/mf3BrettKlein/schachbrett_klein.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein.png",
       "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
@@ -1385,8 +1385,8 @@
       "maske_fein": ["###.", "###.", "###.", "...."]
     },
     "mf3BrettKleinFiguren": {
-      "quelle": "spiel/eigene/n1412/mf3BrettKleinFiguren/schachbrett_klein_figuren.png",
-      "quelle_fein": "spiel/eigene/f25/n1412/mf3BrettKleinFiguren/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
       "fein": 2.5,
       "sortierlinie": 1,
       "breite": 12,
@@ -5556,7 +5556,11 @@
       "blick": "unten"
     },
     "mfc8BrettLeer": {
-      "quelle": "spiel/eigene/schachbrett_klein.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein.png",
+      "fein": 2.5,
+      "sortierlinie": 1,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -5680,8 +5684,8 @@
       "stil": "schule"
     },
     "mfc9BrettFiguren": {
-      "quelle": "spiel/eigene/n1412/mfc9BrettFiguren/schachbrett_klein_figuren.png",
-      "quelle_fein": "spiel/eigene/f25/n1412/mfc9BrettFiguren/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
       "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
@@ -5966,10 +5970,11 @@
         "............",
         "............",
         "............",
-        "############",
-        "###########.",
-        ".#.........."
-      ]
+        ".##.#######.",
+        ".##.........",
+        ".##........."
+      ],
+      "maske_fein_von_hand": "Verifizierer 14.12.2026 (teil9) nach der Gemini-Neuzeichnung"
     },
     "mf10SchildSackgasse": {
       "quelle": "spiel/eigene/n1412/mf10SchildSackgasse/schild_sackgasse.png",

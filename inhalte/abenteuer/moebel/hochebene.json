@@ -445,7 +445,9 @@
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
     "hb7Brett": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,

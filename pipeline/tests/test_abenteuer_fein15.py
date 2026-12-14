@@ -122,8 +122,9 @@ def ohne_feine_fassung() -> list[str]:
 # Mappe (privat arbeit/fein2/wahl_mappe3.json). Die Zahl der Einträge mit feinerer Fassung steht hier fest,
 # damit keine Ausnahme ohne Wahl hinzukommt.
 # Dazu die Gemini-Neuzeichnungen der selbstgezeichneten Bilder (Wahl des Autors 14.12.2026, privat
-# arbeit/gemini-neu-1412-einbau.json): 64 aus Runde 1 mit fein 2, 96 aus Runde 2 mit fein 2,5.
-AUSNAHMEN_FEINER = {2.0: 104, 2.5: 107}
+# arbeit/gemini-neu-1412-einbau.json): 64 aus Runde 1 mit fein 2, 96 aus Runde 2 mit fein 2,5, dazu vier
+# Bretter, die dieselbe Datei teilen (alle Bretter neu, Wunsch des Autors 14.12.2026).
+AUSNAHMEN_FEINER = {2.0: 104, 2.5: 111}
 # Einträge mit fein 1.5 (Gebäude, Teile der Wahl „heute“ mit 1,5-Fassung; dazu die vier Hütten Summit
 # City, 12.12.2026 abends); steht fest wie oben.
 ANDERTHALB = 235  # ein Eintrag mit 1,5 hat seit dem 14.12.2026 eine Neuzeichnung mit 2,5

@@ -222,13 +222,13 @@
         "............",
         "............",
         "............",
-        ".###########",
-        ".###########",
-        ".###########",
-        ".###########",
-        ".###########"
+        ".....###....",
+        "...#######..",
+        "..#########.",
+        "....#####...",
+        "......#....."
       ],
-      "maske_fein_von_hand": "Kontur (Phase 2A, 28.11.2026): nur das Stativ am Boden sperrt; Rohr und Kopf verdecken"
+      "maske_fein_von_hand": "Verifizierer 14.12.2026 (teil9) nach der Gemini-Neuzeichnung"
     },
     "n5Sternkarte": {
       "quelle": "spiel/eigene/n1412/n5Sternkarte/sternkarte_wand.png",

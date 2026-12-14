@@ -388,11 +388,11 @@
       "sortierlinie": 10,
       "maske_fein": [
         "............",
-        "############",
-        "###########.",
+        ".##########.",
+        ".##########.",
         ".#........#."
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
+      "maske_fein_von_hand": "Verifizierer 14.12.2026 (teil9) nach der Gemini-Neuzeichnung"
     },
     "iw9UmkleidebankSenkrecht": {
       "quelle": "spiel/eigene/umkleidebank_senkrecht.png",

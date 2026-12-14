@@ -332,8 +332,8 @@
       "vordergrund": { "ab": 0.31, "luecken": [[4, 17, 8, 1]] }
     },
     "pd6Brett": {
-      "quelle": "spiel/eigene/n1412/pd6Brett/schachbrett_klein_figuren.png",
-      "quelle_fein": "spiel/eigene/f25/n1412/pd6Brett/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
       "fein": 2.5,
       "breite": 12,
       "hoehe": 9,

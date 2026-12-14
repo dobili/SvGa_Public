@@ -155,7 +155,11 @@
       "kollision": true
     },
     "ccSchachbrett": {
-      "quelle": "spiel/eigene/schachbrett_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_figuren.png",
+      "fein": 2.5,
+      "sortierlinie": 6,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 18,
       "hoehe": 14,
       "kollision": true,
@@ -391,7 +395,11 @@
       "blick": "oben"
     },
     "cc3SchachbrettKlein": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
+      "sortierlinie": 1,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -521,8 +529,8 @@
       "untergrund": "gras"
     },
     "ccSchachbrettKlein": {
-      "quelle": "spiel/eigene/n1412/ccSchachbrettKlein/schachbrett_klein_figuren.png",
-      "quelle_fein": "spiel/eigene/f25/n1412/ccSchachbrettKlein/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
       "fein": 2.5,
       "sortierlinie": 1,
       "breite": 12,
@@ -1266,8 +1274,8 @@
       "maske_fein": ["....", "....", "....", "....", "####", ".##.", ".##.", "...."]
     },
     "cc4Brett": {
-      "quelle": "spiel/eigene/n1412/cc4Brett/schachbrett_klein_figuren.png",
-      "quelle_fein": "spiel/eigene/f25/n1412/cc4Brett/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
       "fein": 2.5,
       "breite": 12,
       "hoehe": 9,

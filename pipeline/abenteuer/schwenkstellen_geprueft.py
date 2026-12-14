@@ -294,7 +294,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-pavillon:Er steckt dir die Nadel an,", "silicon-bay-akademie:Eine andere Partie. Ein Opfer",
         "silicon-bay-aussen:Seine Uhr lief. Er hat",
         "summit-city-aussen:Auf dem Gipfelfelsen steht", "summit-city-huette:Ein Turm, der hängt und hängt",
-        "summit-city-huette:Nach dreißig Zügen hat", "summit-city-huette:{rivale} zieht den Turm.",
+        "summit-city-huette:{rivale} zieht den Turm.",
         "summit-city-huette:Ward zieht ihren König ein", "summit-city-huette:Er stellt die polierte",
         "summit-city-huette:{angesprochen:Ein alter Mann",
         # Abenteuer 7 (6.12.2026): „Keine Uhr“ meint die Schachuhr, die im Kellerclub fehlt.

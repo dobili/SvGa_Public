@@ -381,5 +381,6 @@
   "spiel/eigene/zuschauerbank_nord.png": "werkzeuge/jahrmarkt_ersatz.py",
   "spiel/eigene/figurentruhe.png": "werkzeuge/jahrmarkt_ersatz.py",
   "spiel/eigene/kanu_kieloben.png": "werkzeuge/jahrmarkt_ersatz.py",
-  "spiel/eigene/kanu_kieloben_kreide.png": "werkzeuge/jahrmarkt_ersatz.py"
+  "spiel/eigene/kanu_kieloben_kreide.png": "werkzeuge/jahrmarkt_ersatz.py",
+  "spiel/eigene/kioskwagen.png": "werkzeuge/gemini_schluss_0812.py"
 }

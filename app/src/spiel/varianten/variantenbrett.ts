@@ -6,6 +6,7 @@
  * Warum rein: Die Hülle (anbindung/PartieHuelle.tsx) bleibt schlank, und die Regeln lassen sich
  * ohne Brett prüfen. Die Angaben kommen aus der Variante (spiel/varianten/, `brett`).
  * Dazu für Märchenfiguren (ohne chessops) die Stellung fürs Brett, die Tasche und den letzten Zug.
+ * Seit 14.12.2026 unter spiel/varianten/, weil auch die Variantenpartien der App sie brauchen.
  * Abhängigkeiten: chessops (FEN), spiel/varianten/alle.ts, spiel/varianten/freieregeln.ts,
  * schach/stellung.ts, analyse/werkzeug.ts (Markierung).
  */
@@ -14,8 +15,8 @@ import { parseFen } from "chessops/fen";
 import { makeSquare } from "chessops/util";
 import type { Markierung } from "../../analyse/werkzeug";
 import { stellungAusFen, type Ergebnis, type Stellung } from "../../schach/stellung";
-import { varianteVon } from "../varianten/alle";
-import { freieRegeln, freiSanZuUci } from "../../spiel/varianten/freieregeln";
+import { varianteVon } from "./alle";
+import { freieRegeln, freiSanZuUci } from "./freieregeln";
 
 /** Länge eines Feldnamens in UCI („g1“). */
 const FELD = 2;

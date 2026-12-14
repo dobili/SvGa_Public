@@ -1,5 +1,6 @@
 /**
- * Wartet in der Spielhülle, bis die Regeln einer Variante geladen sind (`vorbereiten` in der
+ * Wartet in der Spielhülle und in Variantenpartien der App (seit 14.12.2026, deshalb unter ui/),
+ * bis die Regeln einer Variante geladen sind (`vorbereiten` in der
  * Variantendefinition, etwa ffish für Falke und Bison oder den Drachen; Wunsch von mittel-2,
  * 26.11.2026).
  *
@@ -9,7 +10,7 @@
  * Ausgabe: "bereit", "laedt" oder "fehler" (Laden gescheitert, etwa ohne Netz und ohne Paket).
  */
 import { useEffect, useState } from "react";
-import { varianteVon } from "../varianten/alle";
+import { varianteVon } from "../../../spiel/varianten/alle";
 
 export type Variantenbereitschaft = "bereit" | "laedt" | "fehler";
 

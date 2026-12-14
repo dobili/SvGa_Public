@@ -76,7 +76,8 @@ export function staerksterBesiegterBot(daten: Nutzerdaten): number | null {
 /** Halbzüge einer ausgewerteten eigenen Partie ohne Patzer (??) des Lesers, sonst null. */
 function halbzuegeOhnePatzer(e: Partieeintrag): number | null {
   const p = e.partie;
-  if (e.werte.length === 0 || p.einstellung.gegner !== "engine" || p.einstellung.importiert)
+  const ohneRekord = p.einstellung.importiert || p.einstellung.variante;
+  if (e.werte.length === 0 || p.einstellung.gegner !== "engine" || ohneRekord)
     return null;
   const urteile = zugurteile(p, e.werte, e.beste, e.abstaende);
   if (urteile.length === 0) return null;

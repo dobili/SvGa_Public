@@ -118,7 +118,7 @@ export interface Variantendefinition {
   /**
    * Lädt, was die Regeln brauchen, bevor die Partie angelegt oder gezeigt wird (etwa ffish für
    * die Märchenfiguren, mittel-2). Die Partie legt erst an, wenn es fertig ist (anbindung/
-   * dienste.ts), und die Hülle zeigt das Brett erst danach (useVariantenbereit.ts). Mehrfaches
+   * dienste.ts), und die Hülle zeigt das Brett erst danach (ui/komponenten/partie/useVariantenbereit.ts). Mehrfaches
    * Rufen muss billig sein (einmal laden, dann dasselbe Versprechen).
    */
   readonly vorbereiten?: () => Promise<void>;

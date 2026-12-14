@@ -34,7 +34,8 @@ const FELD_JE_ERGEBNIS: Readonly<Record<Ergebnis, "siege" | "remis" | "niederlag
 export function duellgegner(partie: Partie): string | null {
   const e = partie.einstellung;
   // Abenteuerpartien zählen nie für Duelle (Entscheidung A2), auch wenn der Gegner ein Bot der App ist.
-  if (e.gegner !== "engine" || !e.bot || e.importiert || e.abenteuer || !partie.ende) return null;
+  if (e.gegner !== "engine" || !e.bot || e.importiert || e.abenteuer || e.variante) return null;
+  if (!partie.ende) return null;
   return e.bot;
 }
 

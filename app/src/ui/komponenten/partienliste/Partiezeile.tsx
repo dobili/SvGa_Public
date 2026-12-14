@@ -15,7 +15,7 @@
  * Abhängigkeiten: spiel/partie.ts, spiel/wertung.ts, spiel/genauigkeit.ts, speicher/partien.ts,
  * Ergebnismarke, GegnerBild, Stufenmarke, zeitartzeichen.ts, ui/brett (Figur), Navigation, i18n.
  */
-import { Check, FileInput, Lock, Star, Users } from "lucide-react";
+import { Check, FileInput, Lock, Shuffle, Star, Users } from "lucide-react";
 import { Fragment, useId, type ReactNode } from "react";
 import { useEinstellungen } from "../../../app/einstellungen";
 import { useNavigation } from "../../../app/navigationsKontext";
@@ -37,6 +37,7 @@ import { Stufenmarke } from "../gegner/Stufenmarke";
 import { ZEITARTZEICHEN } from "../bausteine/zeitartzeichen";
 import { zeitklassenname } from "../fortschritt/wertungstext";
 import { Variantenmarke } from "../varianten/VariantenHinweis";
+import { variantenname } from "../spielstart/varianten/variantentexte";
 
 /** Größe der Figur für die gespielte Farbe (Bildpunkte). */
 const FIGURGROESSE = 22;
@@ -164,6 +165,11 @@ function useGegner(partie: Partie): { bild: ReactNode; name: string } {
       ),
       name: t("spielen.partieMensch"),
     };
+  }
+  // Variantenpartie der App (14.12.2026): als Variante gekennzeichnet, nicht als Stufe.
+  if (e.variante) {
+    const name = t("spielvarianten.partienliste", { name: variantenname(e.variante.kennung) });
+    return { bild: <Platzhalter>{<Shuffle size={PLATZHALTER} />}</Platzhalter>, name };
   }
   const stufenname = t("spielen.partieStufe", { nummer: stufe(e.stufe).nummer });
   if (e.bot === null) {

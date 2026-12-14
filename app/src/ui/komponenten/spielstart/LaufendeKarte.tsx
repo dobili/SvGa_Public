@@ -70,6 +70,19 @@ export function Minibrett({ fen }: { fen: string }) {
   );
 }
 
+/**
+ * Die aktuelle Stellung; solange die Regeln einer Märchenvariante (Drache, Falke und Bison) nicht
+ * geladen sind, die Startstellung (Variantenpartien der App, 14.12.2026: sonst stürzte die Karte ab).
+ */
+function sichereFen(partie: Partie): string {
+  try {
+    return aktuelleFen(partie);
+  } catch (fehler) {
+    console.warn("Stellung ohne Regeln der Variante:", fehler);
+    return partie.einstellung.startFen;
+  }
+}
+
 /** Die Karte. Beispiel: Partie gegen Derya mit 10 + 0 → Brett, „Partie läuft“, „gegen Derya · 10 + 0“. */
 export function LaufendeKarte({ partie }: { partie: Partie }) {
   const { navigiere } = useNavigation();
@@ -82,7 +95,7 @@ export function LaufendeKarte({ partie }: { partie: Partie }) {
       data-testid="laufende-partie"
       data-tour="spielen-laufend"
     >
-      <Minibrett fen={aktuelleFen(partie)} />
+      <Minibrett fen={sichereFen(partie)} />
       <div className="laufende-text">
         <h2 className="karte-titel">{t("spielenneu.laufend.titel")}</h2>
         <p>{gegenzeile(partie, eigene)}</p>

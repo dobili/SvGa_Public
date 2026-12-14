@@ -59,9 +59,9 @@ import {
   variantenmarken,
   variantenstellung,
   variantenzaehler,
-} from "./variantenbrett";
+} from "../../spiel/varianten/variantenbrett";
 import { useKurzsperre } from "./useKurzsperre";
-import { useVariantenbereit } from "./useVariantenbereit";
+import { useVariantenbereit } from "../../ui/komponenten/partie/useVariantenbereit";
 import { Testleiste } from "./Testleiste";
 import type { Farbe } from "../../schach/stellung";
 // Meldet die eigenen Partien der Sonderformen Nebel, Ente und Tandem an (variantenpartien.ts).

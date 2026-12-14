@@ -15,6 +15,8 @@
 
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
+// Lebendschach auf der Lichtung (S4, inhalte/abenteuer/lebendschach.json, Eintrag „lichtung“).
+EXTERNAL beginneLebendschach(kennung)
 EXTERNAL gibFund(kennung)
 
 VAR held = "Du"
@@ -224,11 +226,8 @@ We're replaying a real game, London 1912. I call out both sides, and the kids mo
 {not abschiedGesehen:
     Lasker against Thomas. I know it. Just walk, {held}. It'll be a stroll. #sprecher:ambrose #stimmung:laechelt
 }
-// LEBENDSCHACH (S4, 14.12.2026): replace beginneAufgaben with ~ beginneLebendschach("lichtung")
-// once the app and the simulation can run the clearing board (inhalte/abenteuer/lebendschach.json).
 + [“I'll play the king.”]
-    ~ beginneAufgaben("wegCrossroadsPinewood.lebendschach")
-    -> END
+    -> lebendschach_beginn
 + [“Not now.”]
     We're practicing for the summer festival. You'll find us here. #sprecher:ezra #stimmung:laechelt
     -> END
@@ -239,6 +238,7 @@ We're replaying a real game, London 1912. I call out both sides, and the kids mo
 === lebendschach_beginn ===
 The kids take their squares. Someone puts a cardboard crown on your head. #sprecher:erzaehler
 White has just thought for a long time. I won't tell you what's coming. Black, get ready. #sprecher:ezra #stimmung:lacht
+~ beginneLebendschach("lichtung")
 -> END
 
 === lebendschach_schlag_dame ===

@@ -389,7 +389,7 @@ Ganz hinten, auf die letzte Seite. #sprecher:juno #stimmung:froh
 
 // ---------------------------------------------------------------- Wendell am Variantentisch
 // Wunsch des Autors (14.12.2026): Nach Ambroses Abschied spielt jemand aus Gretas Runde am
-// Variantentisch Blindschach. Wendell Pike, der Briefträger im Ruhestand, sitzt dann tagsüber hier
+// Variantentisch Blindschach. Wendell Pike, der Briefträger im Ruhestand, steht dann von 9 bis 18 Uhr hier
 // (Begegnung crossroads.blindWendell, Gegner wie am Spieleabend).
 
 === wendell_tisch ===

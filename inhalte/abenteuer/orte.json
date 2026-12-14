@@ -6951,7 +6951,7 @@
           "sprite": "figuren/wendell.png",
           "dialog": "crossroads-raststaette.wendell_tisch",
           "gegner": "wegCrossroadsPinewood.wendell",
-          "wenn": "abschiedGesehen"
+          "wenn": "abschiedGesehen und stunde >= 9 und stunde < 18"
         }
       ],
       "ausloeser": [

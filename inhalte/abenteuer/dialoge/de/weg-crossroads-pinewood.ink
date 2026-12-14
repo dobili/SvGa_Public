@@ -15,6 +15,8 @@
 
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
+// Lebendschach auf der Lichtung (S4, inhalte/abenteuer/lebendschach.json, Eintrag „lichtung“).
+EXTERNAL beginneLebendschach(kennung)
 EXTERNAL gibFund(kennung)
 
 VAR held = "Du"
@@ -225,11 +227,8 @@ Wir spielen eine echte Partie nach, London 1912. Ich sage beide Seiten an, und d
 {not abschiedGesehen:
     Lasker gegen Thomas. Ich kenne sie. Lauf einfach, {held}. Es wird ein Spaziergang. #sprecher:ambrose #stimmung:laechelt
 }
-// LEBENDSCHACH (S4, 14.12.2026): beginneAufgaben ersetzen durch ~ beginneLebendschach("lichtung"),
-// sobald App und Simulation die Brettansicht der Lichtung können (inhalte/abenteuer/lebendschach.json).
 + [„Ich spiele den König.“]
-    ~ beginneAufgaben("wegCrossroadsPinewood.lebendschach")
-    -> END
+    -> lebendschach_beginn
 + [„Nicht jetzt.“]
     Wir üben bis zum Sommerfest. Du findest uns hier. #sprecher:ezra #stimmung:laechelt
     -> END
@@ -242,6 +241,7 @@ Wir spielen eine echte Partie nach, London 1912. Ich sage beide Seiten an, und d
 === lebendschach_beginn ===
 Die Kinder stellen sich auf ihre Felder. Jemand setzt dir eine Krone aus Pappe auf. #sprecher:erzaehler
 Weiß hat gerade lange überlegt. Ich sag dir nicht, was kommt. Schwarz, mach dich bereit. #sprecher:ezra #stimmung:lacht
+~ beginneLebendschach("lichtung")
 -> END
 
 === lebendschach_schlag_dame ===

@@ -8,8 +8,11 @@
  * nutzen die Bedingungen der Extras (training/extratypen.ts, Profil › Abzeichen, Themen,
  * Kapiteltests), damit es kein zweites Regelwerk gibt und der Leser sie im Profil schon kennt.
  * Jede Bedingung passt zur Idee der Variante (Begründung je Zeile, Liste an den Hauptchat).
- * Aus dem Spiel: die Liste `freieVarianten` des Spielstands (Sieg in einer Variantenbegegnung,
- * abenteuer/regeln/freievarianten.ts) und für ältere Spielstände die Dialogvariablen `variante…Gelernt` (abenteuer/regeln/variantenbuch.ts).
+ * Aus dem Spiel: erst ein Sieg in einer Variantenbegegnung (Festlegung des Autors 14.12.2026;
+ * „gelernt“ heißt im Spiel nur „gezeigt bekommen“). Das Spiel schreibt ihn in `freieVarianten`
+ * des Spielstands (abenteuer/regeln/freievarianten.ts); die App spiegelt jeden Eintrag in ihr Feld
+ * `spielvarianten` (spiegleSpielvarianten), damit das Löschen eines Spielstands nichts wegnimmt.
+ * Frei ist, was in irgendeinem Spielstand oder im Spiegel steht.
  * Variantenpartien selbst zählen nie für Abzeichen (ui/komponenten/fortschritt/erfahrung.ts,
  * istEigenePartie): Kein Ziel lässt sich mit einer Variante erspielen.
  * Abhängigkeiten: training/extras.ts (bedingungErfuellt), training/extratypen.ts (Typen).
@@ -21,8 +24,6 @@ export interface Appvariantenangabe {
   readonly kennung: string;
   /** Ziel der App, das sie freischaltet; null: immer frei. */
   readonly ziel: Bedingung | null;
-  /** Dialogvariable des Spiels, wenn ein Lehrer sie erklärt hat (variantenbuch.ts). */
-  readonly gelernt: string | null;
 }
 
 /**
@@ -36,65 +37,81 @@ export interface Appvariantenangabe {
  * - Drache: der stärkste Gegner zuletzt, für alle, die schon einmal einen Stärkeren besiegt haben.
  */
 export const APPVARIANTEN: readonly Appvariantenangabe[] = [
-  { kennung: "blind", ziel: null, gelernt: null },
-  { kennung: "schach960", ziel: null, gelernt: null },
+  { kennung: "blind", ziel: null },
+  { kennung: "schach960", ziel: null },
   {
     kennung: "dreischach",
     ziel: { art: "abzeichen", kennung: "erstesMatt" },
-    gelernt: "varianteDreischachGelernt",
   },
   {
     kennung: "koenigDerHuegel",
     ziel: { art: "meisterschaft", stufe: "gold", anzahl: 1, praefix: "endspiel" },
-    gelernt: "varianteKoenigDerHuegelGelernt",
   },
   {
     kennung: "koenigsrennen",
     ziel: { art: "abzeichen", kennung: "umwandlung" },
-    gelernt: "varianteKoenigsrennenGelernt",
   },
   {
     kennung: "raeuberschach",
     ziel: { art: "meisterschaft", stufe: "gold", anzahl: 1, praefix: "falle" },
-    gelernt: "varianteRaeuberschachGelernt",
   },
   {
     kennung: "atomschach",
     ziel: { art: "meisterschaft", stufe: "gold", anzahl: 3, praefix: "taktik" },
-    gelernt: "varianteAtomschachGelernt",
   },
   {
     kennung: "falkeUndBison",
     ziel: { art: "kapiteltests", anzahl: 3 },
-    gelernt: "varianteFalkeUndBisonGelernt",
   },
   {
     kennung: "drache",
     ziel: { art: "abzeichen", kennung: "siegGegenStaerkeren" },
-    gelernt: "varianteDracheGelernt",
   },
 ];
 
-/** Was die Freigabe aus dem Spielstand des Abenteuers liest (alles freiwillig). */
+/** Ein Spielstand des Abenteuers, so weit die Freigabe ihn liest (lose, alles freiwillig). */
 export interface Spielfreigabe {
   readonly freieVarianten?: unknown;
-  readonly dialogvariablen?: Readonly<Record<string, unknown>>;
+}
+
+/** Nur die Texte einer losen Liste. Beispiel: ["a", 3, "b"] → ["a", "b"]; kein Feld → []. */
+export function spielvariantenAus(roh: unknown): string[] {
+  return Array.isArray(roh) ? roh.filter((k): k is string => typeof k === "string") : [];
 }
 
 /**
- * Die Varianten, die das Spiel freigegeben hat: die Liste `freieVarianten` und die gelernten
- * Varianten (Dialogvariablen). Ohne Spielstand leer.
- * Beispiel: { freieVarianten: ["drache"] } → {drache}; { dialogvariablen: { varianteAtomschachGelernt:
- * true } } → {atomschach}.
+ * Die Varianten, die das Spiel freigegeben hat: der Spiegel der App und die Listen
+ * `freieVarianten` aller Spielstände (gespielter und ruhende). Ohne Spiel leer.
+ * Beispiel: Spiegel ["drache"], Stand { freieVarianten: ["atomschach"] } → {drache, atomschach}.
  */
-export function ausDemSpiel(stand: Spielfreigabe | null): ReadonlySet<string> {
-  if (!stand) return new Set();
-  const liste = Array.isArray(stand.freieVarianten) ? stand.freieVarianten : [];
-  const frei = new Set(liste.filter((k): k is string => typeof k === "string"));
-  for (const v of APPVARIANTEN) {
-    if (v.gelernt && stand.dialogvariablen?.[v.gelernt] === true) frei.add(v.kennung);
+export function ausDemSpiel(
+  spiegel: readonly string[],
+  staende: readonly (Spielfreigabe | null)[],
+): ReadonlySet<string> {
+  const frei = new Set(spiegel);
+  for (const stand of staende) {
+    for (const k of spielvariantenAus(stand?.freieVarianten)) frei.add(k);
   }
   return frei;
+}
+
+/** Nutzerdaten, so weit der Spiegel sie braucht. */
+interface Spiegeldaten {
+  readonly spielvarianten: readonly string[];
+  readonly abenteuer: Spielfreigabe | null;
+}
+
+/**
+ * Spiegelt die freien Varianten des gespielten Spielstands in das Feld `spielvarianten` der App,
+ * ohne Doppel. Warum: Löscht der Leser den Spielstand, bleibt die Freigabe (Vorschlag an den
+ * Hauptchat, bestätigt 14.12.2026). Ausgabe: dieselben Daten, wenn nichts Neues dazukommt.
+ * Beispiel: Spiegel [], Stand ["dreischach"] → Spiegel ["dreischach"].
+ */
+export function spiegleSpielvarianten<T extends Spiegeldaten>(d: T): T {
+  const neu = spielvariantenAus(d.abenteuer?.freieVarianten).filter(
+    (k) => !d.spielvarianten.includes(k),
+  );
+  return neu.length === 0 ? d : { ...d, spielvarianten: [...d.spielvarianten, ...new Set(neu)] };
 }
 
 /** Wie eine Variante frei ist: immer, durch das Spiel, durch das Ziel der App, oder gesperrt. */
@@ -103,7 +120,7 @@ export type Freigabeweg = "immer" | "spiel" | "ziel" | "gesperrt";
 /**
  * Der Weg, auf dem eine Variante frei ist (das Ziel der App vor dem Spiel, damit es auch in der
  * Fassung ohne Spiel gleich aussieht).
- * Beispiel: Drei-Schach mit Abzeichen „Erstes Matt“ → "ziel"; ohne, aber im Spiel gelernt → "spiel".
+ * Beispiel: Drei-Schach mit Abzeichen „Erstes Matt“ → "ziel"; ohne, aber im Spiel gewonnen → "spiel".
  */
 export function freigabeweg(
   v: Appvariantenangabe,

@@ -138,6 +138,8 @@ describe("Format 1", () => {
         eigeneAbweichungen: LEERER_ABWEICHUNGSSTAND,
         // Monatsturnier (zusätzliches Feld): kein Turnier, leere Historie.
         turnier: LEERER_TURNIERSTAND,
+        // Im Spiel gewonnene Varianten (zusätzliches Feld): noch keine.
+        spielvarianten: [],
         // Format 7: Felder der Gamifizierung leer, das Tagesprotokoll aus den Datumsangaben
         // nachgetragen (die Übung hat kein gültiges Datum und zählt nicht).
         ...LEERE_GAMIFIZIERUNG,

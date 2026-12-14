@@ -4,7 +4,8 @@
  *
  * Rolle im Gesamtbild: Die Regeln stehen rein in training/variantenfreigabe.ts; dieser Hook holt
  * die Lage des Lesers (Extras, ui/komponenten/extras/extralage.ts) und den Spielstand des
- * Abenteuers aus dem Speicher. Ohne Spielstand (Buch-Fassung ohne Spiel) zählt nur das App-Ziel.
+ * Abenteuers aus dem Speicher: den Spiegel `spielvarianten` und alle Spielstände. Ohne Spiel
+ * (Buch-Fassung) zählt nur das App-Ziel.
  * Abhängigkeiten: training/variantenfreigabe.ts, extras/extralage.ts, speicher.
  */
 import { useMemo } from "react";
@@ -32,10 +33,13 @@ export interface Variantenfreigabe {
 export function useVariantenfreigabe(): readonly Variantenfreigabe[] {
   const lage = useExtralage();
   // `freieVarianten` schreibt das Spiel nach einem Variantensieg (abenteuer/regeln/freievarianten.ts);
-  // gelesen wird lose, damit die Freigabe nicht vom Spieltyp abhängt.
-  const stand = useSpeicher((z) => z.daten.abenteuer) as Spielfreigabe | null;
+  // gelesen wird lose (Spielfreigabe), damit die Freigabe nicht vom Typ des Spielstands abhängt.
+  const spiegel = useSpeicher((z) => z.daten.spielvarianten);
+  const stand = useSpeicher((z) => z.daten.abenteuer);
+  const plaetze = useSpeicher((z) => z.daten.abenteuerplaetze);
   return useMemo(() => {
-    const spiel = ausDemSpiel(stand);
+    const staende: (Spielfreigabe | null)[] = [stand, ...plaetze.map((p) => p.stand)];
+    const spiel = ausDemSpiel(spiegel, staende);
     return APPVARIANTEN.map((angabe) => ({ angabe, weg: freigabeweg(angabe, lage, spiel) }));
-  }, [lage, stand]);
+  }, [lage, spiegel, stand, plaetze]);
 }

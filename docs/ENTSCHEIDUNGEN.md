@@ -10143,9 +10143,10 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
 ## Schachvarianten in der App (14.12.2026, Freigabe des Autors über den Hauptchat)
 
 Spielen bekommt die Kachel „Varianten“ (VariantenSeite.tsx): neun Varianten, Blindschach und
-Schach960 immer frei, die anderen sieben frei durch das Spiel (Spielstand `abenteuer.freieVarianten`,
-übergangsweise `variante…Gelernt`) oder ein Ziel in der App (training/variantenfreigabe.ts, Liste
-mit Gründen unter W2 in den Aufgaben), weil es eine Fassung ohne Spiel im App-Store geben wird.
+Schach960 immer frei, die anderen sieben frei durch einen Sieg im Spiel (Spielstand
+`abenteuer.freieVarianten`, gespiegelt in das App-Feld `spielvarianten`, damit das Löschen eines
+Spielstands nichts wegnimmt; „gelernt“ zählt nicht, das heißt im Spiel nur „gezeigt bekommen“)
+oder ein Ziel in der App (training/variantenfreigabe.ts, Liste mit Gründen unter W2 in den Aufgaben), weil es eine Fassung ohne Spiel im App-Store geben wird.
 Gegner: Variantengegner auf der gemessenen Skala in vier Stärken (600, 900, 1200, 1600),
 Blindschach gegen die App-Stufen; die App-Bots spielen nur klassisch. Auf Wunsch des Autors (im
 selben Gespräch) auch Spiel zu zweit am selben Gerät (Gegner „Zweiter Spieler“, gegner „mensch“)

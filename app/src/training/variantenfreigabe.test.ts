@@ -8,7 +8,14 @@ import { varianteVon } from "../spiel/varianten/alle";
 import { ABZEICHEN } from "../ui/komponenten/fortschritt/abzeichen";
 import type { Extralage } from "./extras";
 import { TRAINER } from "./trainer";
-import { APPVARIANTEN, ausDemSpiel, freieAppvarianten, freigabeweg } from "./variantenfreigabe";
+import {
+  APPVARIANTEN,
+  ausDemSpiel,
+  freieAppvarianten,
+  freigabeweg,
+  spiegleSpielvarianten,
+  spielvariantenAus,
+} from "./variantenfreigabe";
 
 const LEER: Extralage = {
   stufe: 1,
@@ -40,14 +47,27 @@ describe("Freigabe der Varianten", () => {
     expect(freigabeweg(angabe("atomschach"), drei, new Set())).toBe("ziel");
   });
 
-  it("das Spiel schaltet frei: Liste freieVarianten und gelernte Varianten", () => {
-    const spiel = ausDemSpiel({
-      freieVarianten: ["drache", 7],
-      dialogvariablen: { varianteAtomschachGelernt: true, varianteDreischachGelernt: false },
-    });
-    expect([...spiel].sort()).toEqual(["atomschach", "drache"]);
+  it("das Spiel schaltet frei: Spiegel und freieVarianten aller Spielstände, nicht „gelernt“", () => {
+    const gelernt = { freieVarianten: [], dialogvariablen: { varianteAtomschachGelernt: true } };
+    const spiel = ausDemSpiel(["koenigsrennen"], [{ freieVarianten: ["drache", 7] }, gelernt, null]);
+    expect([...spiel].sort()).toEqual(["drache", "koenigsrennen"]);
     expect(freigabeweg(angabe("drache"), LEER, spiel)).toBe("spiel");
-    expect(ausDemSpiel(null).size).toBe(0);
+    expect(freigabeweg(angabe("atomschach"), LEER, spiel)).toBe("gesperrt");
+    expect(ausDemSpiel([], []).size).toBe(0);
+  });
+
+  it("spiegelt gewonnene Varianten in die App, ohne Doppel", () => {
+    const d = { spielvarianten: ["drache"], abenteuer: { freieVarianten: ["drache", "dreischach"] } };
+    expect(spiegleSpielvarianten(d).spielvarianten).toEqual(["drache", "dreischach"]);
+    const schon = { spielvarianten: ["drache"], abenteuer: { freieVarianten: ["drache"] } };
+    expect(spiegleSpielvarianten(schon)).toBe(schon);
+    const ohne = { spielvarianten: ["drache"], abenteuer: null };
+    expect(spiegleSpielvarianten(ohne)).toBe(ohne);
+  });
+
+  it("liest den Spiegel lose", () => {
+    expect(spielvariantenAus(["a", 3, "b"])).toEqual(["a", "b"]);
+    expect(spielvariantenAus(undefined)).toEqual([]);
   });
 
   it("jede Variante ist angemeldet, Blindschach und Schach960 ohne Ziel, die anderen mit", () => {

@@ -806,7 +806,8 @@ Spielen › Kachel „Varianten“ (neu, 14.12.2026).
 
 - [ ] N3453. **Varianten ohne Spiel:** Spielen › „Varianten“ öffnen. Blindschach und Schach960 sind
       frei, die anderen sieben tragen ein Schloss mit „So wird sie frei: …“ (Ziel in der App) und,
-      wenn das Spiel da ist, „oder im Schach-Abenteuer“. Gegen die Engine: Stärke Leicht, Mittel,
+      wenn das Spiel da ist, „oder im Schach-Abenteuer“ (ein Sieg in dieser Variante im Spiel,
+      bleibt frei, auch wenn du den Spielstand löschst). Gegen die Engine: Stärke Leicht, Mittel,
       Stark, Sehr stark (etwa 600, 900, 1200, 1600 auf der Skala der Variante), Farbe, Uhr. Eine
       Partie Schach960 und eine Blindschach spielen: Fühlt sich die Stärke richtig an? Die Partien
       zählen nicht für Wertung, Abzeichen, Rekorde und Statistik.

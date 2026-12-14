@@ -10152,4 +10152,6 @@ selben Gespräch) auch Spiel zu zweit am selben Gerät (Gegner „Zweiter Spiele
 und je Variante eine aufklappbare Regelerklärung (Regelerklaerung.tsx). Variantenpartien zählen
 nicht für Wertung, Abzeichen, Rekorde, Duelle, Protokoll und „Zuletzt“. Gespeichert wird
 `einstellung.variante = { kennung, elo }`; useVariantenbereit und variantenbrett liegen jetzt
-außerhalb von src/abenteuer, damit die Fassung ohne Spiel sie hat.
+außerhalb von src/abenteuer, damit die Fassung ohne Spiel sie hat. Im Spiel schreibt ein Sieg in
+einer Begegnung mit Variante deren Kennung in `abenteuer.freieVarianten` (regeln/freievarianten.ts,
+am Rückweg nach der Partie); Remis und Niederlage geben nichts frei.

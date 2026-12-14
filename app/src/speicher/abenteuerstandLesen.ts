@@ -77,6 +77,7 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
     vorratGenutzt: liste<unknown>(roh.vorratGenutzt).filter(
       (k): k is string => typeof k === "string",
     ),
+    ...freieVariantenAus(roh.freieVarianten),
     spielzeitSekunden: zahl(roh.spielzeitSekunden),
     spielzeitJeOrt: istObjekt(roh.spielzeitJeOrt)
       ? (roh.spielzeitJeOrt as Readonly<Record<string, number>>)
@@ -274,6 +275,12 @@ function aufgabenAus(
     // Betretene Karten (regeln/vorstellungen.ts); leer oder unlesbar: kein Feld.
     ...vorstellungenAus(roh.vorstellungen),
   };
+}
+
+/** Im Spiel gewonnene Varianten (regeln/freievarianten.ts): nur Texte; leer: kein Feld. */
+function freieVariantenAus(roh: unknown): Pick<Abenteuerstand, "freieVarianten"> {
+  const texte = liste<unknown>(roh).filter((x): x is string => typeof x === "string");
+  return texte.length > 0 ? { freieVarianten: texte } : {};
 }
 
 /** Betretene Karten (regeln/vorstellungen.ts): nur Texte; leer oder unlesbar: kein Feld. */

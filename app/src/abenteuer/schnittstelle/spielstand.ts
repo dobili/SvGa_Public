@@ -246,10 +246,7 @@ export interface Abenteuerstand {
    * (Text tagebuch.eintrag.<name>) und Zeitpunkt (ISO). Fehlt bei älteren Spielständen.
    */
   readonly eintraege?: readonly { readonly name: string; readonly geschrieben: string }[];
-  /**
-   * Schon gespielte Stellungen aus dem Vorrat Bot gegen Bot (regeln/vorrat.ts), damit keine sich
-   * wiederholt, bis ein Format durch ist. Fehlt bei älteren Spielständen.
-   */
+  /** Gespielte Stellungen aus dem Vorrat Bot gegen Bot (regeln/vorrat.ts); fehlt: keine. */
   readonly vorratGenutzt?: readonly string[];
   /** Orte, die der Held schon betreten hat (W2: Schnellreise erst nach dem ersten Fußweg). */
   readonly besuchteOrte: readonly string[];
@@ -282,6 +279,8 @@ export interface Abenteuerstand {
   readonly aufgabenzwischenstand?: Aufgabenergebnis | null;
   /** Wann jede Aufgabe zuletzt kam (ms), damit sich Rätsel nicht wiederholen (aufgabengedaechtnis.ts). */
   readonly aufgabenGesehen?: Readonly<Record<string, number>>;
+  /** Im Spiel gewonnene Varianten, für die App (regeln/freievarianten.ts); fehlt: keine. */
+  readonly freieVarianten?: readonly string[];
   /** Farben aller begonnenen Partien, Weiß minus Schwarz (regeln/farbausgleich.ts). */
   readonly farbbilanz?: number;
   /** Betretene Karten je Fassung; Vorstellungen laufen dort nicht wieder (regeln/vorstellungen.ts). */

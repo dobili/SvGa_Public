@@ -8,8 +8,8 @@
  * nutzen die Bedingungen der Extras (training/extratypen.ts, Profil › Abzeichen, Themen,
  * Kapiteltests), damit es kein zweites Regelwerk gibt und der Leser sie im Profil schon kennt.
  * Jede Bedingung passt zur Idee der Variante (Begründung je Zeile, Liste an den Hauptchat).
- * Aus dem Spiel: die Liste `freieVarianten` des Spielstands (Teil C des Hauptchats) und, solange es
- * sie nicht gibt, die Dialogvariablen `variante…Gelernt` (abenteuer/regeln/variantenbuch.ts).
+ * Aus dem Spiel: die Liste `freieVarianten` des Spielstands (Sieg in einer Variantenbegegnung,
+ * abenteuer/regeln/freievarianten.ts) und für ältere Spielstände die Dialogvariablen `variante…Gelernt` (abenteuer/regeln/variantenbuch.ts).
  * Variantenpartien selbst zählen nie für Abzeichen (ui/komponenten/fortschritt/erfahrung.ts,
  * istEigenePartie): Kein Ziel lässt sich mit einer Variante erspielen.
  * Abhängigkeiten: training/extras.ts (bedingungErfuellt), training/extratypen.ts (Typen).

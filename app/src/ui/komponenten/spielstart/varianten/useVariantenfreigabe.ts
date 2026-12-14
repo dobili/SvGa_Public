@@ -31,7 +31,8 @@ export interface Variantenfreigabe {
  */
 export function useVariantenfreigabe(): readonly Variantenfreigabe[] {
   const lage = useExtralage();
-  // Der Spielstand trägt `freieVarianten` erst mit Teil C des Hauptchats; gelesen wird es lose.
+  // `freieVarianten` schreibt das Spiel nach einem Variantensieg (abenteuer/regeln/freievarianten.ts);
+  // gelesen wird lose, damit die Freigabe nicht vom Spieltyp abhängt.
   const stand = useSpeicher((z) => z.daten.abenteuer) as Spielfreigabe | null;
   return useMemo(() => {
     const spiel = ausDemSpiel(stand);

@@ -216,6 +216,8 @@ Nettes Schach hat gewonnen. Das kleb ich ein, mit extra viel Glitzer. #sprecher:
 ~ bullyZaneGetroffen = true
 ~ bullyZaneAngesprochen = bullyZaneAngesprochen + 1
 {angesprochen:Ein Junge im schwarzen Kapuzenpulli stellt sich dir in den Weg, das Handy in der Hand.|Der Junge im schwarzen Kapuzenpulli sieht nicht mal vom Handy auf.} #sprecher:erzaehler
+// Clique zu dritt (Auftrag des Autors, 14.12.2026): Dante und Jojo stehen neben Zane in der Halle.
+Dante und Jojo lachen hinter ihm. Jojo hält das Handy auf dich. #sprecher:erzaehler
 // Plausibilität Akt 2 (11.12.2026): Zane weiß Club und Glitzerheft, weil er hinsieht: Nadel an der
 // Jacke, Juno daneben oder vorhin mit {held} am Bahnhof.
 Maple Falls, steht auf der Nadel an deiner Jacke. Du bist aus dem Club da. Die mit der Bedenkzeit. #sprecher:zane #stimmung:lacht

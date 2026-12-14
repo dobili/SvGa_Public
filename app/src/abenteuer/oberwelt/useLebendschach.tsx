@@ -16,6 +16,7 @@ import { useEffect, useRef, useState, type ReactElement } from "react";
 import "./lebendschach.css";
 import { liesPaketJson } from "../paket/paketlader";
 import {
+  ablaufVon,
   laufendesLebendschach,
   liesAuffuehrungen,
   mitLebendschach,
@@ -23,6 +24,7 @@ import {
 } from "../regeln/lebendschach";
 import { tSpiel } from "../texte/texte";
 import { szeneAus, type Oberweltkern } from "./kern";
+import { ladeLebendbilder, type Lebendbilder } from "./lebendschachbilder";
 import { Lebendschachlauf, type Lebendansage } from "./lebendschachlauf";
 import { figurZu } from "./weltdaten";
 
@@ -64,6 +66,7 @@ function baueLauf(
   a: Auffuehrung,
   halbzug: number,
   aus: { zeige: (x: Lebendansage | null) => void; oeffneDialog: (v: string) => void },
+  eigene: Lebendbilder,
 ): Lebendschachlauf | null {
   const szene = szeneAus(k.spiel);
   const zugang = szene?.fuehrungszugang();
@@ -77,7 +80,7 @@ function baueLauf(
   };
   return new Lebendschachlauf(
     {
-      ...{ a, zugang, zeige: aus.zeige, oeffneDialog: aus.oeffneDialog },
+      ...{ a, zugang, zeige: aus.zeige, oeffneDialog: aus.oeffneDialog, eigene },
       bilder: { w: kinder.w.map((x) => x.bogen), b: kinder.b.map((x) => x.bogen) },
       schreibeHalbzug: (h) => schreibe(a.kennung, h),
       beende: () => {
@@ -113,6 +116,8 @@ export function useLebendschach(
   }, [karte]);
   useEffect(() => {
     let lauf: { lauf: Lebendschachlauf; szene: unknown } | null = null;
+    let laedt: unknown = null;
+    let bilder: { szene: unknown; b: Lebendbilder } | null = null;
     const raeume = () => {
       lauf?.lauf.raeumeAb();
       lauf = null;
@@ -127,9 +132,21 @@ export function useLebendschach(
       if (!a || !offen || (lauf && lauf.szene !== szene)) return raeume();
       if (!freiRef.current) return;
       if (!lauf) {
+        // Erst die Bögen der Kinder und die Überlagerung laden (lebendschachbilder.ts).
+        if (!szene || !stand) return;
+        if (bilder?.szene !== szene) {
+          if (laedt !== szene) {
+            laedt = szene;
+            const figuren = ablaufVon(a).aufstellung;
+            void ladeLebendbilder(szene, figuren, stand.held.figur)
+              .catch(() => ({ bogen: new Map<number, string>(), ueberlagerung: null }))
+              .then((b) => (bilder = { szene, b }));
+          }
+          return;
+        }
         const zeige = (x: Lebendansage | null) =>
           setzeAnsage(x ? { ...x, name: sprechername(k, a, x.farbe) } : null);
-        const neu = baueLauf(k, a, offen.halbzug, { zeige, oeffneDialog });
+        const neu = baueLauf(k, a, offen.halbzug, { zeige, oeffneDialog }, bilder.b);
         if (!neu) return;
         lauf = { lauf: neu, szene };
         setzeLaeuft(true);

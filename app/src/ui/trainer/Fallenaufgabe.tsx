@@ -36,6 +36,7 @@ import { THEMA_FALLE } from "../../speicher/themenprotokoll";
 import { antworteMitKarte } from "./kartenantwort";
 import { useSammelstellung } from "./sammelstellung";
 import { useImSpiel } from "./imSpiel";
+import { tFassung } from "../../i18n/fassungstext";
 
 const buchzug = (san: string) => sanInSprache(san, sprache());
 const NACHKOMMASTELLEN = 1;
@@ -212,7 +213,7 @@ export function Fallenaufgabe({ aufgabe, runde }: { aufgabe: Aufgabe; runde: Run
       )}
       {zeigeWarn && (
         <p className="hinweis" data-testid="falle-warnsignale">
-          {t("fallentrainer.warnHinweis", { fazit: warn.fazit })}
+          {tFassung("fallentrainer.warnHinweis", { fazit: warn.fazit })}
         </p>
       )}
       {!entschieden && (

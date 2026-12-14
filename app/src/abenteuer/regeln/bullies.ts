@@ -5,8 +5,9 @@
  * Rolle im Gesamtbild: regeln/dialogvariablen.ts (variablenAusBesitz) setzt sie beim Öffnen jedes
  * Dialogs neu. Warum gerechnet statt in Ink gezählt: Ink beginnt jeden Dialog neu und kann
  * Niederlagen über mehrere Gespräche nicht sicher zählen; das Protokoll weiß es immer.
- * Abhängigkeiten: keine (das Protokoll kommt als Liste herein).
+ * Abhängigkeiten: regeln/muenzen.ts (Höhe der Cliquenmünzen); das Protokoll kommt als Liste herein.
  */
+import { MUENZEN } from "./muenzen";
 
 /**
  * Die Bullies: Kennung des Gegners → Name in den Variablen (bullyZaneBesiegt …). Seit 14.12.2026
@@ -54,6 +55,42 @@ export function bullyvariablen(
   }
   if (alle) variablen.bullyCliqueBesiegt = true;
   return variablen;
+}
+
+/** Ort einer Bully-Kennung; die drei einer Clique teilen ihn (riverton.bullyZane → riverton). */
+function ortVon(kennung: string): string {
+  return kennung.split(".")[0] ?? "";
+}
+
+/** Ob im Protokoll jeder der Clique mindestens einmal verloren hat. */
+function cliqueGeschlagen(
+  protokoll: readonly Protokolleintrag[],
+  clique: readonly string[],
+): boolean {
+  return clique.every((k) =>
+    protokoll.some((e) => e.gegner === k && e.ergebnis.ausgang === "sieg"),
+  );
+}
+
+/**
+ * Münzen für eine geschlagene Clique (Entscheidung des Hauptchats nach Vorschlag S1, 14.12.2026):
+ * Einzelne Bullies zahlen nichts mehr; schließt dieser Sieg die drei eines Ortes (Anführer und zwei
+ * Mitläufer) ab, gibt es einmal MUENZEN.bullysieg. Warum: Vorher zahlte jeder Bully 40, mit sechs
+ * Mitläufern wären es 240 Münzen mehr gewesen (Wirtschaftsprüfung: Rest am Ende über 600); so bleibt
+ * die Summe wie vorher (drei Anführer zu 40). Lohn der Mitläufer ist der Weg zur stillen Clique.
+ * Beispiel: Zane und Dante geschlagen, jetzt Sieg gegen Jojo → 40; Revanche gegen Jojo danach → 0.
+ */
+export function gruppenMuenzen(
+  protokoll: readonly Protokolleintrag[],
+  gegner: string,
+  ausgang: string,
+): number {
+  if (ausgang !== "sieg" || !(gegner in BULLIES)) return 0;
+  const clique = Object.keys(BULLIES).filter((k) => ortVon(k) === ortVon(gegner));
+  const nachher = [...protokoll, { gegner, ergebnis: { ausgang } }];
+  return !cliqueGeschlagen(protokoll, clique) && cliqueGeschlagen(nachher, clique)
+    ? MUENZEN.bullysieg
+    : 0;
 }
 
 /** Münzen statt „Kühler Kopf“, wenn der Held die Karte schon hat (Entscheidung 4 der Bullies). */

@@ -39,6 +39,11 @@ VAR reiheRayBestanden = false
 VAR reiheRayFehlerfrei = false
 VAR slickBeobachtenBestanden = false
 VAR ausgangRivertonClubkampf = ""
+// Pflichtpartie gegen Ray vor dem Clubkampf (Auftrag des Autors, 14.12.2026): nach beiden
+// Aufgabenreihen, gewonnen oder remis (Begegnung riverton.rayPartie, Questschritt parkclub).
+VAR ausgangRivertonRayPartie = ""
+VAR siegeRivertonRayPartie = 0
+VAR remisRivertonRayPartie = 0
 VAR nadelRiverton = 0
 VAR clubkampfRivertonBesprochen = false
 VAR clubkampfRivertonNadel = 0
@@ -84,6 +89,7 @@ VAR tageszeit = "tag"
 - clubkampfRivertonBesprochen and not rivertonMontagGesehen: -> slick_bis_montag
 - clubkampfRivertonBesprochen: -> slick_alltag
 - not (reiheTamsinBestanden and reiheRayBestanden): -> slick_reihe_offen
+- nadelRiverton == 0 and not rayPartieGeschafft(): -> slick_ray_partie_offen
 - nadelRiverton == 0 and ausgangRivertonClubkampf == "niederlage": -> slick_nach_niederlage
 - else: -> slick_clubkampf
 }
@@ -376,6 +382,7 @@ The table doesn't talk either. Maybe that's why. #sprecher:tamsin #stimmung:nach
 - not rayGetroffen: -> ray_erstes_treffen
 - not reiheTamsinBestanden: -> ray_erst_tamsin
 - not reiheRayBestanden: -> ray_reihe
+- nadelRiverton == 0 and not rayPartieGeschafft(): -> ray_partie
 - else: -> ray_alltag
 }
 
@@ -430,6 +437,63 @@ Ambrose says it kindly. But between two sentences he looks away, out over the ra
 
 // ---------------------------------------------------------------- Gegenstände
 
+// Partie gegen Ray bestanden: einmal gewonnen oder remis (zählt wie bei den Clubpartien).
+=== function rayPartieGeschafft() ===
+~ return siegeRivertonRayPartie + remisRivertonRayPartie > 0
+
+=== slick_ray_partie_offen ===
+You've got the puzzles. But Ray wants to see you at the board first. #sprecher:slick #stimmung:laechelt #schwenk:slick
+Sixty years here. Whoever plays me plays him first. That's how it is. #sprecher:slick #stimmung:laechelt
+Ray straightens his felt hat and nods to you. #sprecher:erzaehler #schwenk:ray
+-> END
+
+// Pflichtpartie gegen Ray (Auftrag des Autors, 14.12.2026), nach beiden Aufgabenreihen.
+=== ray_partie ===
+{ausgangRivertonRayPartie == "niederlage": -> ray_partie_wieder}
+Ray sets his hat down next to the board, brim up. #sprecher:erzaehler #schwenk:ray
+Puzzles are stops. A game is the whole line. #sprecher:ray #stimmung:laechelt
+I drive slowly. But I always arrive. #sprecher:ray #stimmung:laechelt
+* [“All aboard.”]
+    Please. We don't need tickets. #sprecher:ray #stimmung:laechelt
+    ~ beginnePartie("riverton.rayPartie")
+    -> END
+* [“In a minute.”]
+    There's always another bus. #sprecher:ray #stimmung:laechelt
+    -> END
+
+=== ray_partie_wieder ===
+Another trip down the line? #sprecher:ray #stimmung:laechelt
+* [“One more.”]
+    ~ beginnePartie("riverton.rayPartie")
+    -> END
+* [“Later.”]
+    -> END
+
+// Rückmeldung nach der Partie (begegnungen.json `danach`).
+=== ray_partie_danach ===
+{ausgangRivertonRayPartie:
+- "sieg":
+    Ray puts his hat back on and taps the brim. #sprecher:erzaehler #schwenk:ray
+    End of the line. For me. A clean run. #sprecher:ray #stimmung:froh
+    Now Slick. He's waiting in the pavilion. #sprecher:ray #stimmung:laechelt
+    -> END
+- "remis":
+    A draw. We both arrived, just not at each other. #sprecher:ray #stimmung:laechelt
+    That's enough for Slick. He's waiting in the pavilion. #sprecher:ray #stimmung:laechelt
+    -> END
+- "niederlage":
+    Ray knocks twice on the table, like on a bus door. #sprecher:erzaehler #schwenk:ray
+    You got off too early. Two stops too early. #sprecher:ray #stimmung:nachdenklich
+    I'm happy to drive the route again. #sprecher:ray #stimmung:laechelt
+    * [“One more.”]
+        ~ beginnePartie("riverton.rayPartie")
+        -> END
+    * [“Later.”]
+        -> END
+- else:
+    -> ray
+}
+
 === gedenktafel ===
 {odumGedenktafelGesehen:
     Someone has laid fresh flowers under the plaque. Next to them stands a wooden pawn. #sprecher:erzaehler
@@ -455,7 +519,8 @@ Lemonade glasses stand in a row on the railing, each with a note: “Slick vs. R
 === ray_reihe_danach ===
 {not reiheRayBestanden: -> ray}
 {reiheRayFehlerfrei:Every puzzle solved. Mr. Odum would have built you a can trophy.|Solved. Mr. Odum would have built you a can trophy.} #sprecher:ray #stimmung:laechelt
-Slick's playing for the pin. He's already waiting for you. #sprecher:ray #stimmung:nachdenklich
+{rayPartieGeschafft():Slick's playing for the pin. He's already waiting for you.|Before Slick lets you at his board, you play me. A whole game, on schedule.} #sprecher:ray #stimmung:nachdenklich
+{not rayPartieGeschafft() and nadelRiverton == 0: -> ray_partie}
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Tamsin, dann weiter wie bisher.

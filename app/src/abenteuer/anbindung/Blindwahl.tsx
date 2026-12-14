@@ -3,47 +3,47 @@
  * der Damestein, der statt einer Figur auf dem Feld steht, und die Wahl vor der Partie.
  *
  * Rolle im Gesamtbild: reine Ansichten; Vorgabe, Speichern und Brettstil macht blinddarstellung.tsx.
- * Bis S3 das Raster DAMESTEIN liefert (brett/pixelfiguren.ts), ist der Stein ein Kreis mit Ring.
- * Abhängigkeiten: ui/brett (Maße, Figurzeichnung), texte/texte.ts.
- * Beispiel: Damestein für „N“ → cremefarbener Stein mit dunklem Rand; für „n“ → dunkler Stein.
+ * Abhängigkeiten: ui/brett (Maße, Figurzeichnung), brett/pixelfiguren.ts, brett/brettstile.ts,
+ * texte/texte.ts.
+ * Beispiel: Damestein für „N“ → heller Stein aus Ahorn; für „n“ → dunkler Stein aus Nussbaum.
  */
 import type { Figurzeichnung } from "../../ui/brett/brettstil";
 import { FELD } from "../../ui/brett/masse";
+import { figurfarben, VORGABESTIL } from "../brett/brettstile";
+import { DAMESTEIN, pixellaeufe, RASTERGROESSE } from "../brett/pixelfiguren";
 import { tSpiel } from "../texte/texte";
 import type { Blinddarstellung } from "./blinddarstellung";
 
-/** Maße des Steins im Feld (Anteile der Feldbreite): Rand und innerer Ring. */
-const STEIN_RADIUS = 0.36;
-const RING_RADIUS = 0.22;
-const STRICH = 0.05;
-/** Farben: Weiß cremefarben mit dunklem Rand, Schwarz fast schwarz mit hellem Rand. */
-const STEINFARBEN = {
-  weiss: { flaeche: "#F4ECD8", rand: "#3A2E22" },
-  schwarz: { flaeche: "#2A2623", rand: "#D8CDB8" },
-} as const;
-
-/** Ein Damestein statt der Figur (Klasse „brett-figur“ wie jede Figur). */
+/**
+ * Ein Damestein statt der Figur (Klasse „brett-figur“ wie jede Figur): das Raster DAMESTEIN von S3
+ * (brett/pixelfiguren.ts) in den Farben des Vorgabematerials (Ahorn und Nussbaum), ohne weiteren
+ * Kantenschatten; der Stein hat seinen Schatten schon.
+ */
 export function Damestein({ zeichen, x, y }: Figurzeichnung) {
-  const f = zeichen === zeichen.toUpperCase() ? STEINFARBEN.weiss : STEINFARBEN.schwarz;
-  const mitte = { cx: x + FELD / 2, cy: y + FELD / 2 };
+  const weiss = zeichen === zeichen.toUpperCase();
+  const farben = figurfarben(VORGABESTIL, weiss);
   return (
-    <g className="brett-figur abenteuer-damestein" data-farbe={f === STEINFARBEN.weiss ? "w" : "b"}>
-      <circle
-        {...mitte}
-        r={FELD * STEIN_RADIUS}
-        fill={f.flaeche}
-        stroke={f.rand}
-        strokeWidth={FELD * STRICH}
-      />
-      <circle
-        {...mitte}
-        r={FELD * RING_RADIUS}
-        fill="none"
-        stroke={f.rand}
-        strokeWidth={FELD * STRICH}
-        opacity={0.5}
-      />
-    </g>
+    <svg
+      className="brett-figur abenteuer-damestein"
+      data-farbe={weiss ? "w" : "b"}
+      x={x}
+      y={y}
+      width={FELD}
+      height={FELD}
+      viewBox={`0 0 ${RASTERGROESSE} ${RASTERGROESSE}`}
+      shapeRendering="crispEdges"
+    >
+      {pixellaeufe(DAMESTEIN).map((lauf) => (
+        <rect
+          key={`${lauf.x}-${lauf.y}`}
+          x={lauf.x}
+          y={lauf.y}
+          width={lauf.laenge}
+          height={1}
+          fill={farben[lauf.klasse]}
+        />
+      ))}
+    </svg>
   );
 }
 

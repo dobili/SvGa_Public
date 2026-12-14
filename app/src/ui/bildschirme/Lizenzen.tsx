@@ -17,6 +17,7 @@ import { nurSpiel } from "../../pwa/fassung";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { BAUSTEINE, type Lizenzbaustein } from "./lizenzbausteine";
 import { Lizenztextansicht } from "./Lizenztextansicht";
+import { tFassung } from "../../i18n/fassungstext";
 
 /** Ein offener Lizenztext: Name des Bausteins und Adresse der Datei. */
 interface OffenerText {
@@ -29,7 +30,7 @@ function bausteintext(baustein: Lizenzbaustein, feld: "name" | "lizenz" | "herku
   const schluessel = baustein.extra
     ? `extras.lizenz.${baustein.kennung}.${feld}`
     : `lizenzen.${baustein.kennung}.${feld}`;
-  return t(schluessel as Textschluessel);
+  return tFassung(schluessel as Textschluessel);
 }
 
 /** Die Seite mit Impressum, Datenschutz und den Lizenzen aller Bausteine der App. */

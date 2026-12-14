@@ -33,6 +33,15 @@ Im Code:
   Oberfläche `tests/e2e/abenteuer-chessfare.spec.ts`, nur gegen den Spielbau
   (`APP_FASSUNG=spiel npm run build`, dann `CHESSFARE_BAU=1 npx playwright test abenteuer-chessfare`);
   CI baut die Buch-App und überspringt die Datei.
+- Ohne Buch (Auftrag des Autors 14.12.2026): Texte mit Buchbezug haben eine neutrale Schwester
+  „<schluessel>.ohneBuch“, die `tFassung` (`app/src/i18n/fassungstext.ts`) in Chessfare nimmt;
+  `nurSpiel()` blendet Meldeart „Fehler im Buch“, Datenstand, Installationsseite, Ringfeier,
+  Startanimation und Sprünge ins Buch aus. Dauertests: `src/i18n/fassungstext.test.ts` und in
+  `abenteuer-chessfare.spec.ts` „kein Buch: …“ (Schirme aus „Daten und Rechtliches“, Ausnahmen
+  mit Grund im Test). Impressum und Datenschutz stehen im Spielbau ohne Buchteile da
+  (`src/startseite/spielrecht.ts`, Ersetzungen auf denselben Seiten, der Bau bricht ab, wenn eine
+  nicht genau einmal trifft); Manifest und Beschreibung von `/app/`: „Chessfare, das
+  Schach-Abenteuer“ (Entscheidung des Autors 14.12.2026).
 
 ## Einmalig einrichten (Autor, Cloudflare-Dashboard)
 

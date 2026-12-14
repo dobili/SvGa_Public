@@ -8,7 +8,7 @@ const path = require("path");
 const HAUPT = path.resolve(__dirname, "..", "..");
 const APP = path.join(HAUPT, "app", "node_modules", "inkjs");
 const { erfuellt } = require("./bedingung.cjs");
-const { nachUhr, startstunde, warte } = require("./gesamtsimulation-uhr.cjs");
+const { nachUhr, startstunde, uhrvariablen, warte } = require("./gesamtsimulation-uhr.cjs");
 // Laden der Welt (Daten, Ink, Objekte der Karten) steht seit dem 20.11.2026 in
 // gesamtsimulation-welt.cjs (Regel 4); hier nur weitergereicht, damit die Aufrufer bleiben.
 const { ladeWelt, figurenOhneKarte } = require("./gesamtsimulation-welt.cjs");
@@ -107,8 +107,7 @@ function neuerStand(startwert) {
     uhr: 0,
     // Spieluhr (gesamtsimulation-uhr.cjs): null ohne Uhr, sonst die Stunde (SIM_STUNDE, #uhr).
     stunde: startstunde(),
-    // Spieltag (ab 1, Wechsel um Mitternacht wie regeln/spieluhr.ts spieltag).
-    tag: 1,
+    tag: 1, // Spieltag ab 1, Wechsel um Mitternacht (regeln/spieluhr.ts spieltag)
     // Chaos-Prüfung (gesamtsimulation-chaos.cjs): echte Preise, zu teure Gegenstände, Chaos-Spieler.
     echt: false,
     zuTeuer: new Set(),
@@ -294,12 +293,7 @@ function stehtZumGespraech(st, figur) {
 /** Variablen aus dem Besitz, beim Öffnen jedes Dialogs neu (regeln/dialogvariablen.ts). */
 function besitzvariablen(st) {
   // hierKarte: die Karte unter dem Helden, wie variablenAusBesitz in der App (Ward auf der Bank).
-  const v = { muenzen: st.muenzen, hierKarte: st.karte };
-  // Uhr wie variablenAusBesitz (Spieleabend bei Greta, S2 14.12.2026): Stunde und gerader Spieltag.
-  if (st.stunde !== null && st.stunde !== undefined) {
-    v.stunde = st.stunde;
-    v.spieleabendTag = (st.tag ?? 1) % 2 === 0;
-  }
+  const v = { muenzen: st.muenzen, hierKarte: st.karte, ...uhrvariablen(st) };
   for (const g of st.besitz) v["hat" + gross(g)] = true;
   for (const [k, n] of Object.entries(st.karten))
     v["hatKarte" + gross(k)] = n > 0;
@@ -309,7 +303,7 @@ function besitzvariablen(st) {
 /** Fingerabdruck des Spielstands; Zähler sind gekappt, damit Wiederholungen ruhig werden. */
 function zustand(st) {
   const vars = Object.entries(st.vars)
-    .filter(([n]) => !n.startsWith("siege") && !n.startsWith("partien"))
+    .filter(([n]) => !n.startsWith("siege") && !n.startsWith("remis") && !n.startsWith("partien"))
     .map(([n, w]) => [n, typeof w === "number" ? Math.min(w, 5) : w]);
   const zaehler = (o, m) =>
     Object.entries(o).map(([k, n]) => k + Math.min(n, m));

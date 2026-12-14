@@ -24,6 +24,7 @@ import {
 } from "../regeln/lebendschach";
 import { sprechansage } from "../../schach/sprechansage";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import type { Lebendbilder } from "./lebendschachbilder";
 import { Lebendschachschicht, type Kinderbilder } from "./lebendschachschicht";
 import { stelle } from "./stellschicht";
 
@@ -48,6 +49,8 @@ export interface Laufumgebung {
   readonly a: Auffuehrung;
   readonly zugang: Fuehrungszugang;
   readonly bilder: Kinderbilder;
+  /** Eigene Bögen je Figur und die Überlagerung des Helden (lebendschachbilder.ts). */
+  readonly eigene?: Lebendbilder;
   readonly schreibeHalbzug: (halbzug: number) => void;
   /** Ende: Stand zurücksetzen (keine Aufführung mehr), Kinder wecken. */
   readonly beende: () => void;
@@ -70,7 +73,11 @@ export class Lebendschachlauf {
   ) {
     this.ablauf = ablaufVon(u.a);
     const figuren = aufstellungNach(this.ablauf, halbzug);
-    this.schicht = new Lebendschachschicht(u.zugang.szene, u.a, figuren, u.bilder, u.zugang.kachel);
+    const { szene, kachel, held: heldsprite } = u.zugang;
+    const eigene = u.eigene?.bogen;
+    this.schicht = new Lebendschachschicht(szene, u.a, figuren, u.bilder, kachel, eigene);
+    const ueber = u.eigene?.ueberlagerung;
+    if (ueber && figuren.some((f) => f.held)) this.schicht.ueberlagere(heldsprite, ueber);
     const held = figuren.find((f) => f.held);
     if (held)
       stelle(u.zugang, { wer: "held", feld: feldAufKarte(u.a, held.quadrat), liegt: false });

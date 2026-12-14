@@ -16,6 +16,7 @@ import { erkennungsbild, type Erkennungsbild, type Merkmal } from "../schach/erk
 import { feldname, type Stellung } from "../schach/stellung";
 import { farbname, linienzahl, zugzahl } from "./texte";
 import type { Befund, Markierung, Werkzeug, Werkzeugergebnis } from "./werkzeug";
+import { tFassung } from "../i18n/fassungstext";
 
 /** Werte, die Felder sind und als Feldnamen erscheinen. */
 const FELDWERTE: ReadonlySet<string> = new Set(["turm", "bauer", "partner", "ecke"]);
@@ -103,7 +104,7 @@ export function erkennungsbilder(stellung: Stellung, eigen: Color): Werkzeugerge
     art: bild.art,
     ueberschrift: t("bilder.titel"),
     befunde,
-    fazit: t(bild.art === "E" ? "bilder.fazitStandard" : "bilder.fazitBild", { name }),
+    fazit: tFassung(bild.art === "E" ? "bilder.fazitStandard" : "bilder.fazitBild", { name }),
     markierungen: markierungen(bild),
     stufen: [["bild"], ["bild", "plan"], ["bild", "plan"]],
     regel: t("werkzeug.k9-erkennungsbilder.regel"),

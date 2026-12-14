@@ -10,6 +10,7 @@
  */
 import { wandleUm, type Nutzerdaten, type Sicherungserinnerung } from "./format";
 import { aendere, speichere, speicherzustand } from "./speicher";
+import { fassung, nurSpiel, type Fassung } from "../pwa/fassung";
 
 /** Kennung im Kopf jeder Sicherungsdatei; Dateien ohne sie werden als fremd abgelehnt. */
 export const DATEIKENNUNG = "schach-von-grund-auf/nutzerdaten";
@@ -63,10 +64,11 @@ export interface Inhaltsangabe {
  * Dateiname mit dem Tag nach Ortszeit, etwa „schach-von-grund-auf-sicherung-2026-10-15.json“.
  * Sonderfall: Kurz nach Mitternacht stand vorher der Vortag im Namen (UTC; Fehlertest 1.11.2026).
  */
-export function dateiname(jetzt: Date): string {
+export function dateiname(jetzt: Date, f: Fassung = fassung()): string {
   const zweistellig = (z: number) => String(z).padStart(2, "0");
   const tag = `${jetzt.getFullYear()}-${zweistellig(jetzt.getMonth() + 1)}-${zweistellig(jetzt.getDate())}`;
-  return `schach-von-grund-auf-sicherung-${tag}.json`;
+  // Chessfare allein: ohne den Namen des Buches (Auftrag des Autors 14.12.2026).
+  return `${nurSpiel(f) ? "chessfare" : "schach-von-grund-auf"}-sicherung-${tag}.json`;
 }
 
 /** Die Sicherungsdatei als Text (rein, für Tests). */

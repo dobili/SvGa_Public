@@ -186,7 +186,7 @@
     },
     {
       "moebel": "cc5Anrichte",
-      "feld": [19, 4],
+      "feld": [23, 4],
       "id": "anrichte"
     },
     {
@@ -318,7 +318,7 @@
     },
     {
       "name": "globus",
-      "feld": [19, 6],
+      "feld": [23, 6],
       "auf_moebel": false
     },
     {

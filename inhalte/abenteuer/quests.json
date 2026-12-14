@@ -180,6 +180,18 @@
           }
         },
         {
+          "text": "quest.viertesBrett.schrittSam",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "mapleFalls.samPartie",
+            "ausgang": ["sieg", "remis"]
+          },
+          "ziel": {
+            "karte": "mapleFalls.clubraum",
+            "objekt": "sam"
+          }
+        },
+        {
           "text": "quest.viertesBrett.schritt4",
           "ereignis": {
             "art": "partie",
@@ -519,6 +531,18 @@
           ]
         },
         {
+          "text": "quest.clubkampfCedarCreek.schrittDex",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "cedarCreek.dexPartie",
+            "ausgang": ["sieg", "remis"]
+          },
+          "ziel": {
+            "karte": "cedarCreek.bibliothek",
+            "objekt": "dex"
+          }
+        },
+        {
           "text": "quest.clubkampfCedarCreek.schritt4",
           "ereignis": {
             "art": "partie",
@@ -770,6 +794,18 @@
               "karte": "zweiteChance"
             }
           ]
+        },
+        {
+          "text": "quest.parkclub.schrittRay",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "riverton.rayPartie",
+            "ausgang": ["sieg", "remis"]
+          },
+          "ziel": {
+            "karte": "riverton.pavillon",
+            "objekt": "ray"
+          }
         },
         {
           "text": "quest.parkclub.schritt6",
@@ -1200,6 +1236,18 @@
               "karte": "zweiteChance"
             }
           ]
+        },
+        {
+          "text": "quest.clubkampf.schrittHank",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "ironwood.hankPartie",
+            "ausgang": ["sieg", "remis"]
+          },
+          "ziel": {
+            "karte": "ironwood.kantine",
+            "objekt": "hank"
+          }
         },
         {
           "text": "quest.clubkampf.schritt4",

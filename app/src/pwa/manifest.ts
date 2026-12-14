@@ -79,7 +79,8 @@ function namen(
     return {
       name: beta ? `${SPIELNAME} (Beta)` : SPIELNAME,
       short_name: beta ? `${SPIELNAME} Beta` : SPIELNAME,
-      description: "Chessfare, das Schach-Abenteuer zum Buch „Schach von Grund auf“",
+      // Neutral, ohne das Buch (Entscheidung des Autors 14.12.2026).
+      description: "Chessfare, das Schach-Abenteuer",
     };
   }
   // Vorschau-Builds anderer Zweige (Cloudflare Workers Builds setzt WORKERS_CI_BRANCH) heißen

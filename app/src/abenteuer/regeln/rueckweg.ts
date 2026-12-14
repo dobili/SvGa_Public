@@ -24,7 +24,7 @@ import { BUCHRAETSEL_GELOEST, buchraetselMuenzen } from "./buchraetsel";
 import { besteNadel, clubnadel } from "./karten";
 import { herausfordererMuenzen, herausforderungGewertet } from "./herausforderer";
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
-import { cliqueMuenzen } from "./bullies";
+import { BULLIES, cliqueMuenzen, gruppenMuenzen } from "./bullies";
 import { spielminuteJetzt, spieluhrNachPartie } from "./spieluhr";
 import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
 import { standNachTagesraetsel, tagDesAuftrags } from "./tagesraetsel";
@@ -287,8 +287,9 @@ export function standNachRunde(
  * Münzen für eine beendete Partie (G1): der erste Sieg gegen einen Straßengegner
  * (strassensiegMuenzen; Revanchen keine, 8.12.2026), der erste Sieg gegen einen Bot der App und
  * die erste Nadel eines Clubs. Beispiel: erster Sieg gegen Dash → Münzen des Straßensiegs; gegen
- * einen Bully (Gegner mit Bully-Modus) die höheren Münzen des Bullysiegs, beim Abschluss der
- * Blitz-Clique mit „Kühler Kopf“ im Besitz dazu CLIQUE_MUENZEN (regeln/bullies.ts).
+ * einen Bully nichts einzeln, aber einmal die Münzen des Bullysiegs, wenn die drei seiner Clique
+ * geschlagen sind (gruppenMuenzen, 14.12.2026), beim Abschluss aller Cliquen mit „Kühler Kopf“ im
+ * Besitz dazu CLIQUE_MUENZEN (regeln/bullies.ts).
  */
 function verdienteMuenzen(
   stand: Abenteuerstand,
@@ -299,14 +300,15 @@ function verdienteMuenzen(
 ): number {
   const profil = daten.gegner.find((g) => g.kennung === gegner);
   const strasse =
-    profil?.rolle === "strasse" && ergebnis.ausgang === "sieg" && gegner
+    profil?.rolle === "strasse" && ergebnis.ausgang === "sieg" && gegner && !(gegner in BULLIES)
       ? strassensiegMuenzen(stand.protokoll, gegner, profil.flaggen === true)
       : 0;
   // Bots der App (regeln/herausforderer.ts): der erste Sieg je Bot nach seiner Gruppe.
   const bot = gegner ? herausfordererMuenzen(stand.protokoll, gegner, ergebnis.ausgang) : 0;
   const hatKarte = stand.karten.some((k) => k.kennung === "kuehlerKopf" && k.anzahl > 0);
   const clique = gegner ? cliqueMuenzen(stand.protokoll, gegner, ergebnis.ausgang, hatKarte) : 0;
-  return strasse + bot + clique + (ersteNadel ? MUENZEN.ersteNadel : 0);
+  const gruppe = gegner ? gruppenMuenzen(stand.protokoll, gegner, ergebnis.ausgang) : 0;
+  return strasse + bot + clique + gruppe + (ersteNadel ? MUENZEN.ersteNadel : 0);
 }
 
 /**

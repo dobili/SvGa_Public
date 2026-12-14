@@ -45,6 +45,9 @@ const VOR_DEM_KAMPF: Dialogvariablen = {
   brettersammelnBegonnen: true,
   reiheRemyBestanden: true,
   reiheLouBestanden: true,
+  // Pflichtpartien gegen Remy und Lou vor dem Clubkampf (Wunsch des Autors 14.12.2026).
+  siegePortDelacroixRemyPartie: 1,
+  siegePortDelacroixLouPartie: 1,
 };
 
 /** Ein Gespräch: gelesene Zeilen, Variablen danach, ob eine Partie begann, besuchte Knoten. */

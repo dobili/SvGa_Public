@@ -1,4 +1,8 @@
-"""Bully-Münzen in der Gesamtsimulation: Jeder Bully bringt genau einmal 40 Münzen.
+"""Bully-Münzen in der Gesamtsimulation: Jede Clique (Anführer und zwei Mitläufer) bringt einmal 40.
+
+Seit 14.12.2026 (Entscheidung des Hauptchats nach Vorschlag S1): Einzelne Bullies zahlen nichts,
+sobald die drei eines Orts geschlagen sind, gibt es einmal 40 (App: regeln/bullies.ts,
+gruppenMuenzen). So bleibt die Summe wie vorher mit drei Anführern zu 40.
 
 Warum: Am 10.12.2026 stand kurz an zwei Stellen, wer die 40 Münzen je erstem Bully-Sieg zahlt
 (App oder Nebenquest). Entschieden: die App (regeln/muenzen.ts, strassensiegMuenzen), und die
@@ -25,18 +29,26 @@ INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 SKRIPT = """
 const { bullyErgebnis } = require(process.argv[1]);
 const fassungen = (n) => [n, n + "Vorgabe", n + "Langsam"];
+const cliquen = { riverton: ["Zane", "Dante", "Jojo"], siliconBay: ["Rae", "Mika", "Brick"],
+  capitalArena: ["Kip", "Trey", "Sloane"] };
 const bully = {};
-for (const [k, name] of [["bully.zane", "Zane"], ["bully.rae", "Rae"], ["bully.kip", "Kip"]])
-  for (const f of fassungen(k)) bully[f] = name;
-const welt = { bully };
-function lauf(karte) {
+const bullyOrt = {};
+for (const [ort, namen] of Object.entries(cliquen))
+  for (const name of namen) {
+    bullyOrt[name] = ort;
+    for (const f of fassungen("bully." + name.toLowerCase())) bully[f] = name;
+  }
+const welt = { bully, bullyOrt };
+function lauf(karte, folge) {
   const st = { vars: {}, karten: karte ? { kuehlerKopf: 1 } : {}, muenzen: 0, zeitachse: [] };
-  const folge = [["Zane", "sieg"], ["Zane", "sieg"], ["Zane", "sieg"], ["Rae", "niederlage"],
-    ["Rae", "sieg"], ["Rae", "sieg"], ["Kip", "remis"], ["Kip", "sieg"], ["Kip", "sieg"]];
   for (const [name, a] of folge) bullyErgebnis(welt, st, name, a);
   return { muenzen: st.muenzen, vars: st.vars };
 }
-console.log(JSON.stringify({ ohne: lauf(false), mit: lauf(true) }));
+const alle = [["Zane", "sieg"], ["Zane", "sieg"], ["Dante", "niederlage"], ["Dante", "sieg"],
+  ["Jojo", "sieg"], ["Jojo", "sieg"], ["Rae", "niederlage"], ["Rae", "sieg"], ["Mika", "sieg"],
+  ["Brick", "sieg"], ["Kip", "remis"], ["Kip", "sieg"], ["Trey", "sieg"], ["Sloane", "sieg"]];
+const halb = [["Zane", "sieg"], ["Dante", "sieg"], ["Rae", "sieg"]];
+console.log(JSON.stringify({ ohne: lauf(false, alle), mit: lauf(true, alle), halb: lauf(false, halb) }));
 """
 
 
@@ -54,8 +66,12 @@ def ergebnis() -> dict:
     return json.loads(lauf.stdout)
 
 
-def test_jeder_bully_zahlt_genau_einmal_40(ergebnis: dict):
+def test_jede_clique_zahlt_genau_einmal_40(ergebnis: dict):
     assert ergebnis["ohne"]["muenzen"] == 3 * 40
+
+
+def test_einzelne_bullies_zahlen_nichts(ergebnis: dict):
+    assert ergebnis["halb"]["muenzen"] == 0
 
 
 def test_clique_mit_kuehlem_kopf_bringt_100_dazu(ergebnis: dict):
@@ -66,4 +82,4 @@ def test_variablen_wie_die_app(ergebnis: dict):
     variablen = ergebnis["ohne"]["vars"]
     assert variablen["bullyCliqueBesiegt"] is True
     assert variablen["bullyRaeNiederlagen"] == 1
-    assert all(variablen[f"bully{n}Besiegt"] for n in ("Zane", "Rae", "Kip"))
+    assert all(variablen[f"bully{n}Besiegt"] for n in ("Zane", "Dante", "Jojo", "Rae", "Kip"))

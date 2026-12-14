@@ -260,6 +260,16 @@
       "name": "zane",
       "feld": [22, 5],
       "blick": "links"
+    },
+    {
+      "name": "dante",
+      "feld": [23, 5],
+      "blick": "links"
+    },
+    {
+      "name": "jojo",
+      "feld": [23, 6],
+      "blick": "links"
     }
   ],
   "belebung": [

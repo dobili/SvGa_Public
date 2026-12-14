@@ -21,7 +21,7 @@ HAUPTORDNER = Path(__file__).resolve().parents[2]
 SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "lesefassung.cjs"
 SPIELER = HAUPTORDNER / "pipeline" / "abenteuer" / "lesefassung-spieler.cjs"
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
-ZEITBUDGET_SEKUNDEN = 300
+ZEITBUDGET_SEKUNDEN = 600  # seit 14.12.2026: 8 Pflichtpartien mehr in den Clubs ab Akt 3
 LAEUFE = 2
 AKTE = (1, 2, 3, 4)
 # Seit der Einleitung (19.11.2026): vor dem Haus, dann die Ankunft im Wohnzimmer, dann das Brett.

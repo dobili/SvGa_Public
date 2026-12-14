@@ -22,6 +22,12 @@ EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+// Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+// Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR ausgangDesertSpringsDotPartie = ""
+VAR siegeDesertSpringsDotPartie = 0
+VAR ausgangDesertSpringsTomasPartie = ""
+VAR siegeDesertSpringsTomasPartie = 0
 VAR angesprochen = false
 VAR miraClubkampfEingeleitet = false
 VAR sturmMomentGesehen = false
@@ -103,7 +109,7 @@ VAR reiheDotFehlerfrei = false
 - nadelDesertSprings > clubkampfDesertSpringsNadel: -> mira_nach_sieg
 - revancheDesertSprings: -> mira_nach_revanche
 - ausgangDesertSpringsErinnerung1858 != "" and ausgangDesertSpringsErinnerung1858 != "abgebrochen" and not erinnerung1858Besprochen: -> mira_nach_erinnerung
-- not (reiheTomasBestanden and reiheDotBestanden): -> mira_reihe_offen
+- not (reiheTomasBestanden and reiheDotBestanden and siegeDesertSpringsTomasPartie > 0 and siegeDesertSpringsDotPartie > 0): -> mira_reihe_offen
 - nadelDesertSprings == 0 and not briefGelesen: -> mira_wartet_brief
 - nadelDesertSprings == 0 and not erinnerung1858Besprochen: -> mira_erinnerung
 - nadelDesertSprings == 0 and ausgangDesertSpringsClubkampf == "niederlage": -> mira_nach_niederlage
@@ -113,11 +119,16 @@ VAR reiheDotFehlerfrei = false
 
 === mira_reihe_offen ===
 {not miraGarageGesehen: -> mira_weil_ich_kann ->}
-{not reiheTomasBestanden:
+{
+- not reiheTomasBestanden:
     Erst Tomás, dann Dot, dann ich. Tomás ist langsam. #sprecher:mira #stimmung:neutral
     Aber er hat recht. #sprecher:mira #stimmung:neutral
-- else:
+- siegeDesertSpringsTomasPartie == 0:
+    Tomás will dich erst am Brett sehen, in einer ganzen Partie. Frag ihn, er ist hier in der Garage. #sprecher:mira #stimmung:neutral
+- not reiheDotBestanden:
     Jetzt Dot. Sie spielt seit fünfzig Jahren per Post – sie hat Zeit. #sprecher:mira #stimmung:laechelt
+- else:
+    Dot will noch eine Partie mit dir, hinten in der Garage. Dann ich. #sprecher:mira #stimmung:neutral
 }
 -> END
 
@@ -354,6 +365,7 @@ Er wusste, dass er eine verlorene Partie gewonnen hatte, weil der andere die Ner
 - not versoehnungGesehen: -> garage_wartet
 - not reiheTomasBestanden: -> tomas_reihe
 - not lernkarteTaktikspuernase: -> tomas_karte
+- siegeDesertSpringsTomasPartie == 0: -> tomas_partie
 - else: -> tomas_alltag
 }
 
@@ -411,6 +423,7 @@ Du weißt, wem du es schickst. #sprecher:erzaehler
 - not reiheTomasBestanden: -> dot_warten
 - not reiheDotBestanden: -> dot_reihe
 - not dotOkoroErzaehlt: -> dot_okoro
+- siegeDesertSpringsDotPartie == 0: -> dot_partie
 - ausgangDesertSpringsDotFernpartie != "" and ausgangDesertSpringsDotFernpartie != "abgebrochen" and not dotFernpartieBesprochen: -> dot_nach_fernpartie
 - margaretErzaehlt and (ausgangDesertSpringsDotFernpartie == "" or ausgangDesertSpringsDotFernpartie == "abgebrochen"): -> dot_fernpartie
 - else: -> dot_alltag
@@ -609,3 +622,23 @@ Nicht jetzt. Ich denke. #sprecher:mira #stimmung:neutral
 Tomás sitzt auf der Bank am Bahnsteig und wischt sich Öl von den Händen, mit einem Lappen, der öliger ist als die Hände. #sprecher:erzaehler
 Feierabend. Die Motoren kühlen ab, ich auch. #sprecher:tomas #stimmung:laechelt
 -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Tomás muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.tomas_partie_danach.
+=== tomas_partie ===
+{ausgangDesertSpringsTomasPartie == "": Matt nach dem Opfer, das kannst du jetzt. Mal sehen, ob du es in einer echten Partie findest.|Noch eine? Ich verteidige mich wieder bis zum Schluss.} #sprecher:tomas #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("desertSprings.tomasPartie")
+    -> END
++ [„Später.“]
+    -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Dot muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.dot_partie_danach.
+=== dot_partie ===
+{ausgangDesertSpringsDotPartie == "": Doppelschach und Abzug, schön. Jetzt spielen wir richtig. Ich bin langsam, aber gründlich.|Noch eine? Setz dich, ich hab Tee.} #sprecher:dot #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("desertSprings.dotPartie")
+    -> END
++ [„Später.“]
+    -> END

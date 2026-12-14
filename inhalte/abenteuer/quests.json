@@ -180,6 +180,18 @@
           }
         },
         {
+          "text": "quest.viertesBrett.schrittSam",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "mapleFalls.samPartie",
+            "ausgang": ["sieg", "remis"]
+          },
+          "ziel": {
+            "karte": "mapleFalls.clubraum",
+            "objekt": "sam"
+          }
+        },
+        {
           "text": "quest.viertesBrett.schritt4",
           "ereignis": {
             "art": "partie",
@@ -519,6 +531,18 @@
           ]
         },
         {
+          "text": "quest.clubkampfCedarCreek.schrittDex",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "cedarCreek.dexPartie",
+            "ausgang": ["sieg", "remis"]
+          },
+          "ziel": {
+            "karte": "cedarCreek.bibliothek",
+            "objekt": "dex"
+          }
+        },
+        {
           "text": "quest.clubkampfCedarCreek.schritt4",
           "ereignis": {
             "art": "partie",
@@ -770,6 +794,18 @@
               "karte": "zweiteChance"
             }
           ]
+        },
+        {
+          "text": "quest.parkclub.schrittRay",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "riverton.rayPartie",
+            "ausgang": ["sieg", "remis"]
+          },
+          "ziel": {
+            "karte": "riverton.pavillon",
+            "objekt": "ray"
+          }
         },
         {
           "text": "quest.parkclub.schritt6",
@@ -1202,6 +1238,18 @@
           ]
         },
         {
+          "text": "quest.clubkampf.schrittHank",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "ironwood.hankPartie",
+            "ausgang": ["sieg", "remis"]
+          },
+          "ziel": {
+            "karte": "ironwood.kantine",
+            "objekt": "hank"
+          }
+        },
+        {
           "text": "quest.clubkampf.schritt4",
           "ereignis": {
             "art": "partie",
@@ -1615,6 +1663,14 @@
           }
         },
         {
+          "text": "quest.akademie.schrittTheoPartie",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "siliconBay.theoPartie",
+            "ausgang": ["sieg"]
+          }
+        },
+        {
           "text": "quest.akademie.schritt5",
           "ereignis": {
             "art": "aufgaben",
@@ -1626,6 +1682,14 @@
               "karte": "zweiteChance"
             }
           ]
+        },
+        {
+          "text": "quest.akademie.schrittNovaPartie",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "siliconBay.novaPartie",
+            "ausgang": ["sieg"]
+          }
         },
         {
           "text": "quest.akademie.schritt6",
@@ -1846,10 +1910,26 @@
           ]
         },
         {
+          "text": "quest.tiefpunkt.schrittRemyPartie",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "portDelacroix.remyPartie",
+            "ausgang": ["sieg"]
+          }
+        },
+        {
           "text": "quest.tiefpunkt.schritt3",
           "ereignis": {
             "art": "aufgaben",
             "runde": "portDelacroix.reiheLou"
+          }
+        },
+        {
+          "text": "quest.tiefpunkt.schrittLouPartie",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "portDelacroix.louPartie",
+            "ausgang": ["sieg"]
           }
         },
         {
@@ -2115,10 +2195,26 @@
           ]
         },
         {
+          "text": "quest.versoehnung.schrittTomasPartie",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "desertSprings.tomasPartie",
+            "ausgang": ["sieg"]
+          }
+        },
+        {
           "text": "quest.versoehnung.schritt4",
           "ereignis": {
             "art": "aufgaben",
             "runde": "desertSprings.reiheDot"
+          }
+        },
+        {
+          "text": "quest.versoehnung.schrittDotPartie",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "desertSprings.dotPartie",
+            "ausgang": ["sieg"]
           }
         },
         {
@@ -2687,10 +2783,26 @@
           ]
         },
         {
+          "text": "quest.summitEndspiel.schrittKitPartie",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "summitCity.kitPartie",
+            "ausgang": ["sieg"]
+          }
+        },
+        {
           "text": "quest.summitEndspiel.schritt4",
           "ereignis": {
             "art": "aufgaben",
             "runde": "summitCity.reiheHaraldsen"
+          }
+        },
+        {
+          "text": "quest.summitEndspiel.schrittHaraldsenPartie",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "summitCity.haraldsenPartie",
+            "ausgang": ["sieg"]
           }
         },
         {

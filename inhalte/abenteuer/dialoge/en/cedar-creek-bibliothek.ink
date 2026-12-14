@@ -30,6 +30,12 @@ VAR reiheDexFehlerfrei = false
 VAR reiheMaeBestanden = false
 VAR reiheMaeFehlerfrei = false
 VAR ausgangCedarCreekClubkampf = ""
+// Pflichtpartie gegen Dex vor dem Clubkampf (Auftrag des Autors, 14.12.2026): nach beiden
+// Aufgabenreihen, gewonnen oder remis (Begegnung cedarCreek.dexPartie). Mae lädt erst danach zur
+// Sternennacht ein, damit die Partie am Tag liegt (nachts im Lesesaal ist Dex nicht da).
+VAR ausgangCedarCreekDexPartie = ""
+VAR siegeCedarCreekDexPartie = 0
+VAR remisCedarCreekDexPartie = 0
 VAR nadelCedarCreek = 0
 VAR clubkampfCedarCreekBesprochen = 0
 VAR teamAngekommen = false
@@ -64,6 +70,7 @@ VAR lesesaalMorgen = false
 - not okaforGetroffen: -> okafor_erstes_treffen
 - hatSchachbuch and not schachbuchErkannt: -> okafor_schachbuch
 - not (reiheDexBestanden and reiheMaeBestanden): -> okafor_reihe_offen
+- nadelCedarCreek == 0 and not dexPartieGeschafft(): -> okafor_dex_partie_offen
 - nadelCedarCreek > clubkampfCedarCreekBesprochen: -> okafor_nach_sieg
 - revancheCedarCreek: -> okafor_nach_revanche
 - nadelCedarCreek == 0 and ausgangCedarCreekClubkampf == "niederlage": -> okafor_nach_niederlage
@@ -293,6 +300,7 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 {
 - not dexGetroffen: -> dex_erstes_treffen
 - not reiheDexBestanden: -> dex_reihe
+- reiheMaeBestanden and nadelCedarCreek == 0 and not dexPartieGeschafft(): -> dex_partie
 - else: -> dex_alltag
 }
 
@@ -323,13 +331,76 @@ Mate in one. Find it. #sprecher:dex #stimmung:laechelt
 {~The robot can push a pawn now, exactly one. Then it falls over.|Mate in one is like a switch. On, off, done.|Grandma says you've got patience. She almost never says that.} #sprecher:dex #stimmung:laechelt
 -> END
 
+// Partie gegen Dex bestanden: einmal gewonnen oder remis (zählt wie bei den Clubpartien).
+=== function dexPartieGeschafft() ===
+~ return siegeCedarCreekDexPartie + remisCedarCreekDexPartie > 0
+
+=== okafor_dex_partie_offen ===
+The puzzles are solved. Dex would like to play a game with you, a real one. #sprecher:okafor #stimmung:laechelt
+He won't say it, but he's waiting for it. He's sitting by his robot. #sprecher:okafor #stimmung:laechelt
+-> END
+
+// Pflichtpartie gegen Dex (Auftrag des Autors, 14.12.2026), nach beiden Aufgabenreihen.
+=== dex_partie ===
+{ausgangCedarCreekDexPartie == "niederlage": -> dex_partie_wieder}
+Dex puts down the pliers and closes the robot. #sprecher:erzaehler #schwenk:dex
+Puzzles are subcircuits. A game is the whole device. #sprecher:dex #stimmung:nachdenklich
+Will you play me? Grandma only plays once I say yes. #sprecher:dex #stimmung:neutral
+* [“Set it up.”]
+    ~ beginnePartie("cedarCreek.dexPartie")
+    -> END
+* [“In a minute.”]
+    I'll solder in the meantime. #sprecher:dex #stimmung:neutral
+    -> END
+
+=== dex_partie_wieder ===
+Another try? I found the fault. In you, not in me. #sprecher:dex #stimmung:laechelt
+* [“One more.”]
+    ~ beginnePartie("cedarCreek.dexPartie")
+    -> END
+* [“Later.”]
+    -> END
+
+// Rückmeldung nach der Partie (begegnungen.json `danach`).
+=== dex_partie_danach ===
+{ausgangCedarCreekDexPartie:
+- "sieg":
+    Dex pushes his goggles up onto his forehead and looks at the board for a long time. #sprecher:erzaehler #schwenk:dex
+    Short circuit. Mine. Good find. #sprecher:dex #stimmung:ueberrascht
+    I'll tell Grandma she can. And Mae is looking for you, it's about tonight. #sprecher:dex #stimmung:laechelt
+    -> END
+- "remis":
+    A draw. No current, no short circuit. #sprecher:dex #stimmung:nachdenklich
+    That's enough. I'll tell Grandma she can. And Mae is looking for you, it's about tonight. #sprecher:dex #stimmung:laechelt
+    -> END
+- "niederlage":
+    Dex taps the square where it happened. #sprecher:erzaehler #schwenk:dex
+    There. From there on, everything was dead. #sprecher:dex #stimmung:neutral
+    Again? I'll keep the robot closed. #sprecher:dex #stimmung:laechelt
+    * [“One more.”]
+        ~ beginnePartie("cedarCreek.dexPartie")
+        -> END
+    * [“Later.”]
+        -> END
+- else:
+    -> dex
+}
+
 // ---------------------------------------------------------------- Mae
+
+// Erst die Partie gegen Dex, dann die Einladung zur Sternennacht (14.12.2026).
+=== mae_erst_dex_partie ===
+Dex still wants to play you. A real game, at his board by the robot. #sprecher:mae #stimmung:laechelt
+After that I'll tell you something. About tonight. #sprecher:mae #stimmung:froh
+-> END
+
 
 === mae ===
 {
 - not maeGetroffen: -> mae_erstes_treffen
 - not reiheDexBestanden: -> mae_erst_dex
 - not reiheMaeBestanden: -> mae_reihe
+- nadelCedarCreek == 0 and not dexPartieGeschafft(): -> mae_erst_dex_partie
 - not maeEingeladen and not nachtImLesesaal: -> mae_einladung
 - else: -> mae_alltag
 }

@@ -1,0 +1,165 @@
+// Pflichtpartien gegen die Rätselsteller (englische Fassung von de/clubpartien.ink).
+
+EXTERNAL beginnePartie(begegnung)
+
+VAR held = "You"
+VAR ausgangSiliconBayTheoPartie = ""
+VAR ausgangSiliconBayNovaPartie = ""
+VAR ausgangPortDelacroixRemyPartie = ""
+VAR ausgangPortDelacroixLouPartie = ""
+VAR ausgangDesertSpringsTomasPartie = ""
+VAR ausgangDesertSpringsDotPartie = ""
+VAR ausgangSummitCityKitPartie = ""
+VAR ausgangSummitCityHaraldsenPartie = ""
+
+// ---------------------------------------------------------------- Theo
+
+=== theo_partie_danach ===
+{ausgangSiliconBayTheoPartie:
+- "sieg":
+    Theo stares at his screen. The line went up, not down. #sprecher:erzaehler
+    I didn't predict that. Now Nova, over by the ring light. #sprecher:theo #stimmung:ueberrascht
+    -> END
+- "remis":
+    A draw. Statistically correct, but I want a winner. #sprecher:theo #stimmung:nachdenklich
+- else:
+    Theo types something in. Sixty-eight percent. You rushed the middlegame. #sprecher:theo #stimmung:nachdenklich
+}
++ [“One more.”]
+    ~ beginnePartie("siliconBay.theoPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// ---------------------------------------------------------------- Nova
+
+=== nova_partie_danach ===
+{ausgangSiliconBayNovaPartie:
+- "sieg":
+    Nova laughs, for real this time, not for the podium. #sprecher:erzaehler
+    You didn't fall for a single one. Then it's Dr. Lin's turn, she's at her desk. #sprecher:nova #stimmung:froh
+    -> END
+- "remis":
+    A draw. We saw through each other. #sprecher:nova #stimmung:laechelt
+- else:
+    You missed the third trap. Almost nobody sees that one. #sprecher:nova #stimmung:laechelt
+}
++ [“One more.”]
+    ~ beginnePartie("siliconBay.novaPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// ---------------------------------------------------------------- Remy
+
+=== remy_partie_danach ===
+{ausgangPortDelacroixRemyPartie:
+- "sieg":
+    Remy folds the board and holds out his hand. #sprecher:erzaehler
+    My attack broke on your pawns. Now Lou, she's usually here in the gym. #sprecher:remy #stimmung:laechelt
+    -> END
+- "remis":
+    A draw. Nobody got through. #sprecher:remy #stimmung:neutral
+- else:
+    My attack got through. This time. #sprecher:remy #stimmung:laechelt
+}
++ [“One more.”]
+    ~ beginnePartie("portDelacroix.remyPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// ---------------------------------------------------------------- Lou
+
+=== lou_partie_danach ===
+{ausgangPortDelacroixLouPartie:
+- "sieg":
+    Lou nods slowly and slides her good bishop across to you. #sprecher:erzaehler
+    Yours was better than mine. Then Miss Odile will play you for the pin, here in the gym. #sprecher:lou #stimmung:laechelt
+    -> END
+- "remis":
+    A draw. Two good bishops, neither gives way. #sprecher:lou #stimmung:laechelt
+- else:
+    Your bishop was stuck behind your own pawns. You know that one. #sprecher:lou #stimmung:nachdenklich
+}
++ [“One more.”]
+    ~ beginnePartie("portDelacroix.louPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// ---------------------------------------------------------------- Tomás
+
+=== tomas_partie_danach ===
+{ausgangDesertSpringsTomasPartie:
+- "sieg":
+    Tomás leans back and whistles softly. #sprecher:erzaehler
+    I didn't see the sacrifice coming. Now Dot, she's at the back of the garage. #sprecher:tomas #stimmung:ueberrascht
+    -> END
+- "remis":
+    A draw. My defence holds, so does your attack. #sprecher:tomas #stimmung:laechelt
+- else:
+    You sacrificed, but you didn't calculate it through. Mira always tells me that too. #sprecher:tomas #stimmung:laechelt
+}
++ [“One more.”]
+    ~ beginnePartie("desertSprings.tomasPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// ---------------------------------------------------------------- Dot
+
+=== dot_partie_danach ===
+{ausgangDesertSpringsDotPartie:
+- "sieg":
+    Dot puts her teacup down and studies the position for a long time. #sprecher:erzaehler
+    Okoro would have shaken your hand. Then it's Mira's turn, here in the garage. #sprecher:dot #stimmung:laechelt
+    -> END
+- "remis":
+    A draw. That's a lot, against me. #sprecher:dot #stimmung:laechelt
+- else:
+    Thorough beats fast. Usually. #sprecher:dot #stimmung:laechelt
+}
++ [“One more.”]
+    ~ beginnePartie("desertSprings.dotPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// ---------------------------------------------------------------- Kit
+
+=== kit_partie_danach ===
+{ausgangSummitCityKitPartie:
+- "sieg":
+    Kit pushes her last pawn back into the box and grins. #sprecher:erzaehler
+    You won the endgame before I noticed. Now Haraldsen, here in the hut. #sprecher:kit #stimmung:froh
+    -> END
+- "remis":
+    A draw. The kings face each other, neither gets past. #sprecher:kit #stimmung:nachdenklich
+- else:
+    My pawn was faster. Count the squares before you run. #sprecher:kit #stimmung:laechelt
+}
++ [“One more.”]
+    ~ beginnePartie("summitCity.kitPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// ---------------------------------------------------------------- Haraldsen
+
+=== haraldsen_partie_danach ===
+{ausgangSummitCityHaraldsenPartie:
+- "sieg":
+    Haraldsen laughs out loud and knocks on the table. #sprecher:erzaehler
+    The rook belongs behind the passed pawn, and you put it there. Ward is waiting by the fire. #sprecher:haraldsen #stimmung:lacht
+    -> END
+- "remis":
+    A draw. Rook endgames are always drawn, they say up here. Almost always. #sprecher:haraldsen #stimmung:laechelt
+- else:
+    Your rook stood in front of the pawn instead of behind it. Again? #sprecher:haraldsen #stimmung:laechelt
+}
++ [“One more.”]
+    ~ beginnePartie("summitCity.haraldsenPartie")
+    -> END
++ [“Later.”]
+    -> END

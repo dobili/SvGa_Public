@@ -90,6 +90,20 @@
       "zeit": "wahl"
     },
     {
+      "kennung": "mapleFalls.samPartie",
+      "danach": "maple-falls-clubraum.sam_partie_danach",
+      "gegner": "mapleFalls.sam",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
       "kennung": "mapleFalls.clubkampf",
       "gegner": "mapleFalls.coachDelgado",
       "farbe": "zufall",
@@ -207,6 +221,20 @@
       "danach": "maple-falls-aussen.lily_samstag_ende"
     },
     {
+      "kennung": "cedarCreek.dexPartie",
+      "danach": "cedar-creek-bibliothek.dex_partie_danach",
+      "gegner": "cedarCreek.dex",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
       "kennung": "cedarCreek.clubkampf",
       "gegner": "cedarCreek.okafor",
       "farbe": "zufall",
@@ -311,6 +339,20 @@
       }
     },
     {
+      "kennung": "riverton.rayPartie",
+      "danach": "riverton-pavillon.ray_partie_danach",
+      "gegner": "riverton.ray",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
       "kennung": "riverton.clubkampf",
       "gegner": "riverton.slick",
       "farbe": "zufall",
@@ -410,6 +452,20 @@
           "dialog": "ironwood-kantine.mama_moment_angriff"
         }
       ]
+    },
+    {
+      "kennung": "ironwood.hankPartie",
+      "danach": "ironwood-kantine.hank_partie_danach",
+      "gegner": "ironwood.hank",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
     },
     {
       "kennung": "ironwood.clubkampf",
@@ -3550,6 +3606,214 @@
       "kartenErlaubt": false,
       "zaehltFuerApp": false,
       "danach": "port-delacroix-turnhalle.odile"
+    },
+    {
+      "kennung": "siliconBay.theoPartie",
+      "danach": "clubpartien.theo_partie_danach",
+      "gegner": "siliconBay.theo",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "siliconBay.novaPartie",
+      "danach": "clubpartien.nova_partie_danach",
+      "gegner": "siliconBay.nova",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "portDelacroix.remyPartie",
+      "danach": "clubpartien.remy_partie_danach",
+      "gegner": "portDelacroix.remy",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "portDelacroix.louPartie",
+      "danach": "clubpartien.lou_partie_danach",
+      "gegner": "portDelacroix.lou",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "desertSprings.tomasPartie",
+      "danach": "clubpartien.tomas_partie_danach",
+      "gegner": "desertSprings.tomas",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "desertSprings.dotPartie",
+      "danach": "clubpartien.dot_partie_danach",
+      "gegner": "desertSprings.dot",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "summitCity.kitPartie",
+      "danach": "clubpartien.kit_partie_danach",
+      "gegner": "summitCity.kit",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "summitCity.haraldsenPartie",
+      "danach": "clubpartien.haraldsen_partie_danach",
+      "gegner": "summitCity.haraldsen",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "bully.dante",
+      "gegner": "riverton.bullyDante",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.jojo",
+      "gegner": "riverton.bullyJojo",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.mika",
+      "gegner": "siliconBay.bullyMika",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.brick",
+      "gegner": "siliconBay.bullyBrick",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.trey",
+      "gegner": "capitalArena.bullyTrey",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.sloane",
+      "gegner": "capitalArena.bullySloane",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
     }
   ]
 }

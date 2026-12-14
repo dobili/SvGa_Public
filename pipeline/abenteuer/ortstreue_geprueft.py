@@ -7,6 +7,15 @@ Figur nach Regel 1 am Platz). Neue Funde erst beheben (Fassung mit ``amplatz``, 
 """
 
 GEPRUEFT: dict[str, str] = {
+    "schwenk:sam:maple-falls-clubraum.sam_partie_danach": (
+        "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "
+        "(sam_partie über den Einstieg sam, amplatz), die Rückmeldung folgt ohne Zeitsprung am selben Brett."
+    ),
+    "schwenk:hank:ironwood-kantine.hank_partie_danach": (
+        "Rückmeldung direkt nach der Partie gegen Hank (14.12.2026): Die Partie beginnt nur am Platz "
+        "(hank_partie über den Einstieg hank, amplatz), die Rückmeldung folgt ohne Zeitsprung "
+        "am selben Tisch."
+    ),
     "schwenk:turnierleiterin:capital-arena-aussen.arena_ankunft": (
         "Die Ankunft in der Halle liegt am Morgen nach der Hotelnacht (#uhr:morgen in ankunft_zu_fuss); "
         "die Turnierleiterin ist laut Tagesablauf von 6 bis 18 Uhr in der Halle (Spieltest 9.12.2026, "

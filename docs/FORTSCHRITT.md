@@ -1,3 +1,12 @@
+Stand: 14.12.2026 vormittags (Haupt-Chat): **0.3.214** auf beta. Mehr Clubpartien (Wunsch des
+Autors 14.12.): Akt 1–2 je Club eine Zusatzpartie gegen einen Rätselsteller (Sam, Dex, Ray, Hank;
+Sieg oder Remis, S1), ab Akt 3 müssen beide Rätselsteller nach ihren Rätseln geschlagen werden
+(Theo, Nova, Remy, Lou, Tomás, Dot, Kit, Haraldsen; nur Sieg, S2), zusammen 29 volle Partien auf dem
+Hauptweg. Bullies als Cliquen zu dritt: Zane mit Dante und Jojo, Rae mit Mika und Brick, Kip mit
+Trey und Sloane (Figuren und Porträts S3), Mitläufer freiwillig spielbar mit eigener Masche, Rae und
+Kip stehen jetzt auf dem Hauptweg und blicken in den Weg; Münzen je Clique einmal 40. Zugansagen im
+Blind- und Funkschach (S4). Bibliotheksgang frei (S1), e2e-Probe der Türen (S4).
+
 Stand: 13.12.2026 abends (Haupt-Chat): **0.3.213** auf beta, alle Prüfungen lokal grün. 0.3.212 war
 aus veralteten Zweigständen gebaut (Mischskript holte die Zweige nicht neu; behoben), deshalb kommt
 erst hier alles vom 13.12.: Jahrmarkt neu gezeichnet, Windrad, Rays Übungsbrett, Bisons, Geysirdampf,

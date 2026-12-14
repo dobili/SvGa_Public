@@ -71,8 +71,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/sam.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": -50
+        "art": "eingang",
+        "versatz": 110
       },
       "gewichte": {
         "verfruehteDame": 2,
@@ -229,8 +229,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/dex.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 140
       },
       "gewichte": {
         "koenigMitte": 1.5,
@@ -499,8 +499,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/ray.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 170
       },
       "gewichte": {
         "tempoverlust": 1.4,
@@ -591,8 +591,8 @@
       "temperament": "trocken",
       "portraet": "portraets/hank.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 200
       },
       "gewichte": {
         "koenigPassiv": 1.4
@@ -768,8 +768,8 @@
       "temperament": "kuehl",
       "portraet": "portraets/nova.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 50
+        "art": "eingang",
+        "versatz": 230
       },
       "gewichte": {
         "ungenau": 0.7
@@ -797,8 +797,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/theo.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 230
       },
       "gewichte": {
         "tempoverlust": 1.4,
@@ -882,8 +882,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/remy.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 260
       },
       "gewichte": {
         "koenigsschild": 1.4
@@ -915,8 +915,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/lou.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": -50
+        "art": "eingang",
+        "versatz": 260
       },
       "gewichte": {
         "bauernvorstoss": 1.5
@@ -1021,8 +1021,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/tomas.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 290
       },
       "gewichte": {
         "koenigPassiv": 1.3
@@ -1048,8 +1048,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/dot.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 50
+        "art": "eingang",
+        "versatz": 290
       },
       "gewichte": {
         "taktikUebersehen": 1.2
@@ -1273,8 +1273,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/kit.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 320
       },
       "phasenversatz": {
         "endspiel": 1
@@ -1303,8 +1303,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/haraldsen.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 320
       },
       "phasenversatz": {
         "endspiel": 1
@@ -4281,6 +4281,151 @@
         {
           "art": "stil",
           "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "riverton.bullyDante",
+      "name": "figur.dante.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/dante.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -100
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "riverton.bullyJojo",
+      "name": "figur.jojo.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/jojo.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -130
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "siliconBay.bullyMika",
+      "name": "figur.mika.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/mika.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -100
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "siliconBay.bullyBrick",
+      "name": "figur.brick.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/brick.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -130
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ],
+      "gewichte": {
+        "bauernzugOhneNot": 1.4
+      }
+    },
+    {
+      "kennung": "capitalArena.bullyTrey",
+      "name": "figur.trey.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/trey.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -90
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "capitalArena.bullySloane",
+      "name": "figur.sloane.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/sloane.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -120
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "fest",
+        "eroeffnungen": [
+          "praxis:King's Pawn Game: Wayward Queen Attack",
+          "praxis:Four Knights Game: Halloween Gambit"
+        ],
+        "alsSchwarz": [
+          "praxis:Petrov's Defense: Stafford Gambit",
+          "praxis:Englund Gambit"
+        ],
+        "abweichung": 0,
+        "system": true
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
         }
       ]
     }

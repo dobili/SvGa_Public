@@ -218,6 +218,12 @@ const FIGUREN = {
   brick: ["short01", "schwarz", "h8", "variant03", "5f705c", "", "", "variant07", "e67e22"], // 17, Rae, orange Mütze
   trey: ["short13", "schwarz", "h4", "variant12", "ececec", "dark01", "", "variant02", "d11141"], // 18, Kip, rote Cap
   sloane: ["long14", "blond", "h1", "variant12", "d11141", "", "", ""], // 17, Kip, rote Jacke
+  // Gretas Blindschach-Abend (14.12.2026, Steckbriefe S2): Platzhalter für das öffentliche Paket, die
+  // Porträtblätter liegen im privaten Paket (blatt/<name>.png).
+  pip: ["short08", "braun", "h2", "variant12", "ffd969", "", "", "variant02", "5f705c"], // 11, olivgrüne Ranger-Cap
+  wendell: ["short01", "weiss", "h2", "variant20", "03396c", "", "variant04", ""], // 72, Briefträger a. D.
+  marisol: ["long10", "schwarz", "h5", "variant05", "1abc9c", "", "", "variant07", "c0392b"], // 29, rotes Tuch
+  elias: ["short09", "grau", "h2", "variant14", "2e5e3a", "", "variant04", ""], // 48, Feuerwachturm
 };
 
 /** Alle Porträtnamen, die die Spieldaten nennen (gegner.json, orte.json). */

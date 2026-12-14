@@ -171,6 +171,21 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "kira": (1, 14, 30, "jugend"),
     "kit": (1, 15, 30, "jugend"),
     "kowalczyk": (2, 15, 30, "erwachsen"),
+    "lebendschach-schwarz-bauer-a": (5, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-bauer-b": (3, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-bauer-c": (5, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-dame": (7, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-laeufer": (7, 17, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-springer": (8, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-turm": (7, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-bauer-a": (5, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-bauer-b": (4, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-bauer-c": (5, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-dame": (8, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-koenig": (9, 17, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-laeufer": (8, 17, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-springer": (9, 17, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-turm": (7, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
     "lily": (6, 16, 26, "kind"),
     "lin": (2, 16, 29, "erwachsen"),
     "lou": (5, 18, 26, "kind"),

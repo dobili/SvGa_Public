@@ -192,14 +192,14 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 === kanu_bitte ===
 ~ brueckeKanuGebeten = true
 Ein Kreis aus Steinen, darin Glut vom Vorabend. Bis heute Abend ist es noch lang. #sprecher:erzaehler
-Dex kommt mit einem Paddel über der Schulter. #sprecher:erzaehler #gehe:dex>held
+Dex lässt das Brett am Klapptisch stehen und kommt zu dir. #sprecher:erzaehler #gehe:dex>held
 Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei den Kanus am Ufer. #sprecher:dex #stimmung:froh
 -> END
 
 === kanu_fahrt ===
 {not brueckeKanuGebeten:
     ~ brueckeKanuGebeten = true
-    Dex kommt mit einem Paddel über der Schulter. #sprecher:erzaehler #gehe:dex>held
+    Dex kommt vom Feuerplatz herunter ans Ufer. #sprecher:erzaehler #gehe:dex>held
     Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. #sprecher:dex #stimmung:froh
 }
 ~ brueckeKanuGesehen = true

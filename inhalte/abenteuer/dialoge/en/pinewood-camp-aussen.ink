@@ -187,14 +187,14 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 === kanu_bitte ===
 ~ brueckeKanuGebeten = true
 A ring of stones with last night's embers inside. It's a long time until tonight. #sprecher:erzaehler
-Dex comes along with a paddle over his shoulder. #sprecher:erzaehler #gehe:dex>held
+Dex leaves the board on the folding table and comes over to you. #sprecher:erzaehler #gehe:dex>held
 The fire's still a while off. Come out on the water, we've got a free canoe. Down by the canoes on the shore. #sprecher:dex #stimmung:froh
 -> END
 
 === kanu_fahrt ===
 {not brueckeKanuGebeten:
     ~ brueckeKanuGebeten = true
-    Dex comes along with a paddle over his shoulder. #sprecher:erzaehler #gehe:dex>held
+    Dex comes down from the campfire to the shore. #sprecher:erzaehler #gehe:dex>held
     The fire's still a while off. Come out on the water, we've got a free canoe. #sprecher:dex #stimmung:froh
 }
 ~ brueckeKanuGesehen = true

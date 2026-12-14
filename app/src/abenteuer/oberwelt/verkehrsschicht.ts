@@ -39,7 +39,7 @@ import {
   lageVon,
   neuerVerkehr,
   schrittVerkehr,
-  setzeEin,
+  setzeZumHalt,
   type Belegt,
   type Fahrzeug,
   type Sicht,
@@ -185,7 +185,7 @@ export class Verkehrsschicht {
     const r = this.verkehr.routen.find((x) => x.name === routenname);
     if (!r) return null;
     const halt = r.halt ? streckeZu(r, r.halt) : null;
-    return setzeEin(this.verkehr, r, () => false, halt);
+    return setzeZumHalt(this.verkehr, r, halt);
   }
 
   /** Story-Fahrt `abfahrt`: das gehaltene Fahrzeug der Route fährt weiter bis zum Ende. */

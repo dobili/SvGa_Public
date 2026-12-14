@@ -149,8 +149,7 @@ export function Oberwelt() {
   const { bleibt, ...kreuz } = useJoysticksteuerung(spiel, hinweis, welt !== null);
 
   if (!stand) return <p className="fehlertext">{tSpiel("oberwelt.keinSpielstand")}</p>;
-  // Der Laden zur Kennung aus den Spieldaten; unbekannt → undefined (kein Fenster).
-  const aktuellerLaden = offenerLaden
+  const aktuellerLaden = offenerLaden // Laden zur Kennung; unbekannt → undefined (kein Fenster)
     ? welt?.daten.laeden.find((l) => l.kennung === offenerLaden)
     : undefined;
 
@@ -223,6 +222,7 @@ export function Oberwelt() {
           }}
           beiZeile={buehne.zeile}
           buehneWartet={buehne.laeuft}
+          abbrechen={buehne.abbrechen}
           andereHoeren={() => andereHoerenIn(k)}
         />
       )}

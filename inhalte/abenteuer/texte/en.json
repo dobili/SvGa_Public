@@ -119,6 +119,7 @@
   "oberwelt.keinSpielstand": "No saved game. Start the adventure from the start map.",
   "oberwelt.nochNichtGebaut": "That isn't in the prototype yet.",
   "dialog.weiter": "Next",
+  "dialog.abbrechen": "Cancel",
   "dialog.titel": "Conversation",
   "fund.echoKarabiner.name": "Juniper's Carabiner",
   "fund.echoKarabiner.text": "An old carabiner with three notches in the gate. One for every echo.",

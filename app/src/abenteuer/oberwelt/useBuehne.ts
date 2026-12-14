@@ -50,7 +50,7 @@ import {
 } from "./schwenkschicht";
 import { begleitfigur } from "./begleitkamera";
 import { fahrzeugauftrag } from "./fahrzeugauftrag";
-import { fahrzeugfahrt, zeigeHeldWieder } from "./fahrzeugregie";
+import { brichAnkunftAb, fahrzeugfahrt, zeigeHeldWieder } from "./fahrzeugregie";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 
 /** Bewegung reduziert (Systemeinstellung)? Dann springt die Kamera statt zu fahren. */
@@ -116,6 +116,8 @@ export interface Buehne {
   readonly ende: () => void;
   /** Läuft gerade ein geführter Weg? Dann wartet der Dialog („Weiter“ und Wahlen gesperrt). */
   readonly laeuft: boolean;
+  /** Beim Warten auf ein ankommendes Fahrzeug: lässt es weiterfahren (Knopf „Abbrechen“). */
+  readonly abbrechen?: () => void;
 }
 
 /** Die Bühnenregie für den Kern der Oberwelt. Eingabe: Kern. Ausgabe: Rückrufe für den Dialog. */
@@ -134,6 +136,8 @@ export function useBuehne(k: Oberweltkern): Buehne {
     uhrGeaendert.current = true;
   };
   const [laeuft, setzeLaeuft] = useState(false);
+  // Warten auf ein ankommendes Fahrzeug (Befund 8 des Autors, 14.12.2026): „Abbrechen“ im Dialog.
+  const [wartendeRoute, setzeWartendeRoute] = useState<string | null>(null);
   // Wen dieses Gespräch versetzt hat (#stelle: Auftrag, #gehe: null); am Ende gemerkt (figurlagen.ts).
   const bewegt = useRef(new Map<string, Stellauftrag | null>());
   // `#erinnerung` bis `#erinnerung:aus` im Dialog: Dort lebt Ambrose, kein Begleiter. Ohne Tag gilt
@@ -211,7 +215,16 @@ export function useBuehne(k: Oberweltkern): Buehne {
     const auftrag = fahrzeugauftrag(wert);
     if (!szene || !zugang || !auftrag) return void console.warn("Story-Fahrt entfällt:", wert);
     setzeLaeuft(true);
-    void fahrzeugfahrt(szene, zugang, auftrag).then(() => setzeLaeuft(false));
+    if (auftrag.art === "ankunft") setzeWartendeRoute(auftrag.route);
+    void fahrzeugfahrt(szene, zugang, auftrag).then(() => {
+      setzeLaeuft(false);
+      setzeWartendeRoute(null);
+    });
+  };
+  const abbrechen = () => {
+    const szene = szeneAus(k.spiel);
+    if (szene && wartendeRoute) brichAnkunftAb(szene, wartendeRoute);
+    setzeWartendeRoute(null);
   };
   // Probe (tests/durchlauf/verkehrsfoto.spec.ts, VERKEHR_TAGS): dieselbe Fahrt wie aus dem Dialog.
   useEffect(() => {
@@ -283,6 +296,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
   };
   return {
     laeuft,
+    abbrechen: wartendeRoute ? abbrechen : undefined,
     zeile,
     ende: () => {
       const szene = szeneAus(k.spiel);

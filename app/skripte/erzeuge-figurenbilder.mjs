@@ -59,7 +59,9 @@ const HAAR = {
 };
 
 /**
- * Figurentabelle: Name → [Frisur, Haarfarbe, Hautton, Kleidung, Kleidungsfarbe, Brille, Bart, Hut].
+ * Figurentabelle: Name → [Frisur, Haarfarbe, Hautton, Kleidung, Kleidungsfarbe, Brille, Bart, Hut,
+ * Hutfarbe]. Die Hutfarbe ist freiwillig (seit 14.12.2026, Cliquenfarben); ohne sie wählt DiceBear
+ * eine aus dem Startwert.
  * Leere Zeichenkette heißt: ohne. Kommentar: wer die Figur ist (Story-Bibel).
  */
 const FIGUREN = {
@@ -208,6 +210,14 @@ const FIGUREN = {
   zane: ["short19", "schwarz", "h3", "variant04", "28150a", "", "", "variant02"], // 17, Fallen, Kapuze und Cap
   rae: ["long19", "dunkelbraun", "h6", "variant13", "5f705c", "", "", ""], // 16, Bauernsturm, Bomberjacke
   kip: ["short13", "blond", "h2", "variant12", "d11141", "dark01", "", ""], // 19, Flagger, Trainingsjacke
+  // Mitläufer der Bully-Cliquen (14.12.2026, Namen von S2): Platzhalter für das öffentliche Paket, die
+  // Porträtblätter liegen im privaten Paket (blatt/<name>.png). Farben je Clique wie der Anführer.
+  dante: ["short11", "schwarz", "h2", "variant04", "28150a", "", "", ""], // 16, Zane, schwarzer Hoodie
+  jojo: ["long12", "schwarz", "h6", "variant04", "28150a", "", "", "variant02", "7fd320"], // 15, Zane, neongrüne Cap
+  mika: ["long16", "schwarz", "h2", "variant13", "5f705c", "", "", ""], // 16, Rae, olivgrüner Parka
+  brick: ["short01", "schwarz", "h8", "variant03", "5f705c", "", "", "variant07", "e67e22"], // 17, Rae, orange Mütze
+  trey: ["short13", "schwarz", "h4", "variant12", "ececec", "dark01", "", "variant02", "d11141"], // 18, Kip, rote Cap
+  sloane: ["long14", "blond", "h1", "variant12", "d11141", "", "", ""], // 17, Kip, rote Jacke
 };
 
 /** Alle Porträtnamen, die die Spieldaten nennen (gegner.json, orte.json). */
@@ -227,7 +237,7 @@ function namenAusDaten() {
 }
 
 /** Ein Porträt als SVG aus einer Zeile der Tabelle. */
-function portraet(name, [frisur, haar, haut, kleidung, farbe, brille, bart, hut]) {
+function portraet(name, [frisur, haar, haut, kleidung, farbe, brille, bart, hut, hutfarbe]) {
   return createAvatar(pixelArt, {
     seed: name,
     size: GROESSE,
@@ -242,6 +252,7 @@ function portraet(name, [frisur, haar, haut, kleidung, farbe, brille, bart, hut]
     beardProbability: bart ? IMMER : OHNE,
     hat: hut ? [hut] : undefined,
     hatProbability: hut ? IMMER : OHNE,
+    hatColor: hutfarbe ? [hutfarbe] : undefined,
     accessoriesProbability: OHNE,
   }).toString();
 }

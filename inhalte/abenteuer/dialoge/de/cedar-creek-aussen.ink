@@ -638,7 +638,7 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // kam der Coach „Stunden zu spät“, nachdem {held} schon nach Hause gefahren war. Die Uhr steht nach
 // der Nacht im Lesesaal (cedar-creek-bibliothek.lesesaal_morgen) schon am Morgen; `#uhr:morgen` hier
 // nur für Stände, die vor dieser Szene gespeichert wurden.
-Von der Straße her hörst du den Bus aus Maple Falls, er rollt gerade an die Haltestelle. #sprecher:erzaehler #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
+Von der Straße her hörst du den Bus aus Maple Falls, er rollt gerade an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
 Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt

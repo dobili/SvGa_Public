@@ -244,7 +244,8 @@ Das ist jetzt eben so. #sprecher:mutter #stimmung:froh
 // Querschnitt Textereignisse (B7, 14.12.2026): Der Tisch erscheint erst mit dem Zeitsprung in die Nacht
 // (Fassung maple-falls-wohnzimmer-tisch nach ersterAbendGesehen), nicht schon in der ersten Zeile, bevor
 // Mama das Paket aufreißt; bis dahin erzählt der Text den Aufbau.
-- ~ ersterAbendGesehen = true
+-
+~ ersterAbendGesehen = true
 In der Nacht, als das Haus still ist, kannst du nicht schlafen. Das Brett wartet oben in deinem Zimmer. #sprecher:erzaehler #uhr:nacht
 -> END
 

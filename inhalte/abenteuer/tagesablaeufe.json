@@ -7280,6 +7280,144 @@
           "bis": 9
         }
       ]
+    },
+    "pip": {
+      "ort": "wegCrossroadsPinewood",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [57, 24],
+          "tut": "steht",
+          "blick": "rechts",
+          "wenn": "spieleabendTag"
+        },
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [56, 22],
+          "tut": "steht",
+          "blick": "unten"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "wendell": {
+      "ort": "wegCrossroadsPinewood",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 23,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [63, 26],
+          "tut": "sitzt",
+          "blick": "oben",
+          "wenn": "spieleabendTag"
+        },
+        {
+          "art": "zuhause",
+          "von": 18,
+          "bis": 23
+        },
+        {
+          "art": "zuhause",
+          "von": 23,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 18
+        }
+      ]
+    },
+    "marisol": {
+      "ort": "wegCrossroadsPinewood",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 23,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [61, 25],
+          "tut": "steht",
+          "blick": "links",
+          "wenn": "spieleabendTag"
+        },
+        {
+          "art": "zuhause",
+          "von": 18,
+          "bis": 23
+        },
+        {
+          "art": "zuhause",
+          "von": 23,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 18
+        }
+      ]
+    },
+    "elias": {
+      "ort": "wegCrossroadsPinewood",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 23,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [62, 22],
+          "tut": "steht",
+          "blick": "links",
+          "wenn": "spieleabendTag"
+        },
+        {
+          "art": "zuhause",
+          "von": 18,
+          "bis": 23
+        },
+        {
+          "art": "zuhause",
+          "von": 23,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 18
+        }
+      ]
     }
   }
 }

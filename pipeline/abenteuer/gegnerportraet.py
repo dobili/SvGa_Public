@@ -22,7 +22,8 @@ ORDNER = ("", "blatt", "gross")
 
 # Bestellt, noch nicht geliefert (nur kürzer werden). Die Varianten-Gegner hat S3 am 13.12.2026
 # geliefert.
-WARTET_AUF_BILD: set[str] = set()
+# Spieleabend bei Greta (14.12.2026): vier neue Figuren, Steckbriefe an S3.
+WARTET_AUF_BILD: set[str] = {"pip", "wendell", "marisol", "elias"}
 
 
 def kebab(name: str) -> str:

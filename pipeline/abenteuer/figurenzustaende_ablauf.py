@@ -38,6 +38,7 @@ WARTET_AUF_BILD: dict[tuple[str, str], str] = {
     # Miras Rennreihe kam am 8.12.2026 (PixelLab, privat ki-roh/mira-rennen-0812.zip).
     # Ambrose, Gideon, Victoria und der Zeitungsjunge auf dem Stuhl, der Kapitän am Boden kamen am
     # 12.12.2026 (PixelLab, privat werkzeuge/zustaende_1212.py, 50 Generierungen).
+    ("wendell", "stuhl"): "Spieleabend bei Greta (14.12.2026): neue Figur, Steckbrief an S3",
 }
 # Wünsche, die der Text nur deshalb als Stehen erzählt, weil das Bild fehlt (strenge Prüfung Akt 3
 # und 4, 9.12.2026; Liste N3423): Figur (Ink-Name), Zustand, Stelle. Seit 12.12.2026 sind alle vier

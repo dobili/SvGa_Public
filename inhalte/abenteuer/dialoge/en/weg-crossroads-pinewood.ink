@@ -42,6 +42,9 @@ VAR wegCrossroadsPinewoodTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Spieleabend bei Greta (14.12.2026): setzt die App beim Öffnen jedes Dialogs.
+VAR spieleabendTag = false
+VAR stunde = 12
 VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Greta und das Blindschach
@@ -100,21 +103,44 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 -> greta_angebot
 
 === greta_angebot ===
-// Blindschach an der Hütte ist die Partie gegen Ambrose (Begegnung wegCrossroadsPinewood.blindschach);
-// nach dem Abschied (abschiedGesehen) gibt es sie nicht mehr.
-{abschiedGesehen:
-    Greta pours coffee. The hikers call out their moves, and you listen with your eyes closed. #sprecher:erzaehler
-    -> END
+// Blindfold chess at the hut: against Ambrose until his farewell, on games evenings against Greta and
+// her friends (weg-crossroads-pinewood-blindabend.ink, author's wish 14.12.2026). Games evening is on
+// even game days from 18 to 23 (dialogue variables spieleabendTag and stunde, app); otherwise Greta
+// offers to wait, and the clock jumps to 19:00 of the next games evening.
+~ temp spieleabend = spieleabendTag and stunde >= 18 and stunde < 23
+{
+- spieleabend:
+    Games evening. The others are already at the fire. Pick one, or play me. #sprecher:greta #stimmung:laechelt
+- abschiedGesehen:
+    Greta pours coffee. Every second evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
+- else:
+    Your friend plays, doesn't he? Sit down on the bench, the two of you. You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
 }
-Your friend plays, doesn't he? Sit down on the bench, the two of you. #sprecher:greta #stimmung:laechelt
-You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
-+ [Blindfold chess against Ambrose]
++ {not abschiedGesehen} [Blindfold chess against Ambrose]
     The pieces vanish. Only the moves remain. #sprecher:erzaehler
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
++ {spieleabend} [Play Greta blindfold]
+    Greta puts down her pencil. Tonight someone else keeps score. #sprecher:erzaehler
+    ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
+    -> END
++ {not spieleabend} [“I'll wait for the games evening.”]
+    -> greta_warten
 + [“Not now.”]
     The cabin's been standing for a hundred years. It's not going anywhere. #sprecher:greta #stimmung:laechelt
     -> END
+
+=== greta_warten ===
+{
+- spieleabendTag and stunde < 18:
+    You help Greta stack wood until the sun disappears behind the trees. #sprecher:erzaehler #uhr:19
+- spieleabendTag:
+    You sleep in the hut, hike a stretch the next day and are back the evening after. #sprecher:erzaehler #uhr:19+2
+- else:
+    You sleep in the hut. The next day you help Greta stack wood until evening comes. #sprecher:erzaehler #uhr:19+1
+}
+Greta's friends are sitting at the fire. Games evening. #sprecher:erzaehler
+-> END
 
 === greta_nach_partie ===
 // Je nach Ausgang (Lektorat mittel-1, 19.11.2026: vorher Zufallssätze, auch nach einer Niederlage).

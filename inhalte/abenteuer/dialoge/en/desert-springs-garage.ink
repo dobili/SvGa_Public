@@ -22,6 +22,12 @@ EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+// Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+// Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR ausgangDesertSpringsDotPartie = ""
+VAR siegeDesertSpringsDotPartie = 0
+VAR ausgangDesertSpringsTomasPartie = ""
+VAR siegeDesertSpringsTomasPartie = 0
 VAR angesprochen = false
 VAR miraClubkampfEingeleitet = false
 VAR sturmMomentGesehen = false
@@ -103,7 +109,7 @@ VAR reiheDotFehlerfrei = false
 - nadelDesertSprings > clubkampfDesertSpringsNadel: -> mira_nach_sieg
 - revancheDesertSprings: -> mira_nach_revanche
 - ausgangDesertSpringsErinnerung1858 != "" and ausgangDesertSpringsErinnerung1858 != "abgebrochen" and not erinnerung1858Besprochen: -> mira_nach_erinnerung
-- not (reiheTomasBestanden and reiheDotBestanden): -> mira_reihe_offen
+- not (reiheTomasBestanden and reiheDotBestanden and siegeDesertSpringsTomasPartie > 0 and siegeDesertSpringsDotPartie > 0): -> mira_reihe_offen
 - nadelDesertSprings == 0 and not briefGelesen: -> mira_wartet_brief
 - nadelDesertSprings == 0 and not erinnerung1858Besprochen: -> mira_erinnerung
 - nadelDesertSprings == 0 and ausgangDesertSpringsClubkampf == "niederlage": -> mira_nach_niederlage
@@ -113,11 +119,16 @@ VAR reiheDotFehlerfrei = false
 
 === mira_reihe_offen ===
 {not miraGarageGesehen: -> mira_weil_ich_kann ->}
-{not reiheTomasBestanden:
+{
+- not reiheTomasBestanden:
     First Tomás, then Dot, then me. Tomás is slow. #sprecher:mira #stimmung:neutral
     But he's right. #sprecher:mira #stimmung:neutral
-- else:
+- siegeDesertSpringsTomasPartie == 0:
+    Tomás wants to see you at the board first, a whole game. Ask him, he's here in the garage. #sprecher:mira #stimmung:neutral
+- not reiheDotBestanden:
     Now Dot. She's been playing by mail for fifty years – she's got time. #sprecher:mira #stimmung:laechelt
+- else:
+    Dot still wants a game with you, at the back of the garage. Then me. #sprecher:mira #stimmung:neutral
 }
 -> END
 
@@ -353,6 +364,7 @@ He knew he had won a lost game because the other man lost his nerve. That wouldn
 - not versoehnungGesehen: -> garage_wartet
 - not reiheTomasBestanden: -> tomas_reihe
 - not lernkarteTaktikspuernase: -> tomas_karte
+- siegeDesertSpringsTomasPartie == 0: -> tomas_partie
 - else: -> tomas_alltag
 }
 
@@ -410,6 +422,7 @@ You know who you'll send it to. #sprecher:erzaehler
 - not reiheTomasBestanden: -> dot_warten
 - not reiheDotBestanden: -> dot_reihe
 - not dotOkoroErzaehlt: -> dot_okoro
+- siegeDesertSpringsDotPartie == 0: -> dot_partie
 - ausgangDesertSpringsDotFernpartie != "" and ausgangDesertSpringsDotFernpartie != "abgebrochen" and not dotFernpartieBesprochen: -> dot_nach_fernpartie
 - margaretErzaehlt and (ausgangDesertSpringsDotFernpartie == "" or ausgangDesertSpringsDotFernpartie == "abgebrochen"): -> dot_fernpartie
 - else: -> dot_alltag
@@ -605,3 +618,23 @@ Not now. I'm thinking. #sprecher:mira #stimmung:neutral
 Tomás is sitting on the bench by the platform, wiping oil off his hands with a rag that's oilier than his hands. #sprecher:erzaehler
 Quitting time. The engines are cooling down, and so am I. #sprecher:tomas #stimmung:laechelt
 -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Tomás muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.tomas_partie_danach.
+=== tomas_partie ===
+{ausgangDesertSpringsTomasPartie == "": Mate after the sacrifice, you can do that now. Let's see if you find it in a real game.|Another? I'll defend to the end again.} #sprecher:tomas #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("desertSprings.tomasPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Dot muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.dot_partie_danach.
+=== dot_partie ===
+{ausgangDesertSpringsDotPartie == "": Double check and discovery, nice. Now let's play for real. I'm slow, but thorough.|Another? Sit down, I've got tea.} #sprecher:dot #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("desertSprings.dotPartie")
+    -> END
++ [“Later.”]
+    -> END

@@ -602,7 +602,6 @@ Noch eine Schicht? #sprecher:hank #stimmung:neutral
 === hank_partie_danach ===
 {ausgangIronwoodHankPartie:
 - "sieg":
-    Hank sieht lange aufs Brett und legt dann seinen König hin. #sprecher:erzaehler #schwenk:hank
     Gut gespielt. Mehr sag ich nicht. #sprecher:hank #stimmung:laechelt
     Geh zu Big Joe. Er sitzt am Stahlbrett. #sprecher:hank #stimmung:neutral
     -> END

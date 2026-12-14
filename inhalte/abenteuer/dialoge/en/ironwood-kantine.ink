@@ -595,7 +595,6 @@ Another shift? #sprecher:hank #stimmung:neutral
 === hank_partie_danach ===
 {ausgangIronwoodHankPartie:
 - "sieg":
-    Hank looks at the board for a long time, then lays down his king. #sprecher:erzaehler #schwenk:hank
     Well played. That's all I'll say. #sprecher:hank #stimmung:laechelt
     Go to Big Joe. He's at the steel board. #sprecher:hank #stimmung:neutral
     -> END

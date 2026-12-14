@@ -108,6 +108,9 @@ def statistentyp(nummer: int) -> str:
 # Altersgruppe von Hand, wo der Prompt kein Alter nennt (sonst pixellabhoehen.altersgruppe).
 ALTER_VON_HAND: dict[str, str] = {
     "empfangsroboter": "keine",
+    # Mitläufer der Bully-Cliquen (Auftrag des Autors 14.12.2026): alle sechs als Jugendliche (Zielhöhe 27,5),
+    # Trey ist mit 18 der Älteste und läge sonst bei den Erwachsenen.
+    "trey": "jugend",
 }
 
 # Figuren ohne Höhenfaktor, mit Grund (pixellabhoehen.py gibt ihnen Faktor 1).

@@ -70,10 +70,13 @@ function spielePartie(welt, st, b) {
  * Bully, gleich über welche Fassung der Begegnung (Vorgabe, 3 + 2); Sieg, Niederlagen und Clique.
  */
 function bullyErgebnis(welt, st, name, a) {
-  if (a === "sieg" && !st.vars["bully" + name + "Besiegt"]) {
+  // Wie die App (regeln/bullies.ts, gruppenMuenzen, 14.12.2026): einzeln keine Münzen, einmal
+  // MUENZEN.bullysieg, sobald die drei Bullies dieses Orts (Anführer, zwei Mitläufer) geschlagen sind.
+  const clique = Object.keys(welt.bullyOrt).filter((n) => welt.bullyOrt[n] === welt.bullyOrt[name]);
+  const vorher = clique.every((n) => st.vars["bully" + n + "Besiegt"]);
+  if (a === "sieg") st.vars["bully" + name + "Besiegt"] = true;
+  if (!vorher && clique.every((n) => st.vars["bully" + n + "Besiegt"]))
     verdiene(st, MUENZEN_BULLYSIEG, "strasse");
-    st.vars["bully" + name + "Besiegt"] = true;
-  }
   if (a === "niederlage") {
     const n = "bully" + name + "Niederlagen";
     st.vars[n] = (st.vars[n] || 0) + 1;

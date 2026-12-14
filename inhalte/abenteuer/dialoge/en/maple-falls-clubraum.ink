@@ -489,7 +489,6 @@ Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
 === sam_partie_danach ===
 {ausgangMapleFallsSamPartie:
 - "sieg":
-    Sam stares at the board, then at you. #sprecher:erzaehler #schwenk:sam
     Okay. Okay. That counts. #sprecher:sam #stimmung:ueberrascht
     Juno draws a star in her notebook, a big one. #sprecher:erzaehler #gehe:junoClub>held
     Go to the coach before I change my mind. She's at the desk. #sprecher:sam #stimmung:laechelt

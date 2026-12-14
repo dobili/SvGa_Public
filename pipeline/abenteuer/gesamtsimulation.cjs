@@ -8,7 +8,7 @@
 // vor Ambrose), und die zeigt nur ein ganzer Durchlauf.
 //
 // Aufruf aus dem Hauptordner:
-//   node pipeline/abenteuer/gesamtsimulation.cjs --startwert 1 [--sekunden 300] [--ersatz a.b,c.d]
+//   node pipeline/abenteuer/gesamtsimulation.cjs --startwert 1 [--sekunden 600] [--ersatz a.b,c.d]
 // --startwert: Startwert des Zufalls für die Wahlen in Dialogen (wiederholbar).
 // --sekunden: Zeitbudget, danach wird der Bericht trotzdem geschrieben.
 // --ersatz: bekannte Figuren ohne Karte, die ersatzweise auf die Karte ihrer Dialogdatei gesetzt
@@ -71,7 +71,7 @@ function argumente(liste) {
   };
   return {
     startwert: Number(wert("--startwert", "1")),
-    sekunden: Number(wert("--sekunden", "300")),
+    sekunden: Number(wert("--sekunden", "600")),
     ersatz: wert("--ersatz", "").split(",").filter(Boolean),
     wirtschaft: liste.includes("--wirtschaft"),
     startwerte: wert("--startwerte", "1,2,3,4").split(",").map(Number),

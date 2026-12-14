@@ -107,7 +107,9 @@ describe("zielangabe", () => {
   it("Umweg: der Clubkampf gegen Mira zeigt erst auf Mr. Okoro, bis der Brief gelesen ist", () => {
     // Mira sagte nur „Dot sagt, du sollst erst zu Mr. Okoro.“ (eiliger Spieler, 20.11.2026).
     const schritte = daten.quests.find((q) => q.kennung === "desertSprings.versoehnung")?.schritte;
-    const kampf = schritte?.find((s) => s.ereignis.art === "partie");
+    const kampf = schritte?.find(
+      (s) => s.ereignis.art === "partie" && s.ereignis.begegnung === "desertSprings.clubkampf",
+    );
     expect(kampf && zielangabe(kampf, daten, { briefGelesen: false })).toEqual({
       karte: "desertSprings.antiquariat",
       objekt: "okoro",

@@ -493,7 +493,6 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
 === sam_partie_danach ===
 {ausgangMapleFallsSamPartie:
 - "sieg":
-    Sam starrt auf das Brett, dann auf dich. #sprecher:erzaehler #schwenk:sam
     Okay. Okay. Das zählt. #sprecher:sam #stimmung:ueberrascht
     Juno malt einen Stern ins Heft, groß. #sprecher:erzaehler #gehe:junoClub>held
     Geh zum Coach, bevor ich's mir anders überlege. Sie steht am Pult. #sprecher:sam #stimmung:laechelt

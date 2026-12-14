@@ -149,7 +149,12 @@ OHNE: dict[tuple[str, str], str] = {
         "ein Brett ohne Nebel zeigte die Regel nicht"
     ),
     ("bullies.ink", "rae_ansprechen"): NEBENBEI + " (Rae spottet über die Rochade, keine Erklärung)",
+    ("bullies.ink", "brick_wieder"): ZUFALL + " (Brick spottet über die Rochade)",
     ("pinewood-camp-aussen.ink", "tandem_danach"): NEBENBEI + " (Patt auf einem der Tandembretter)",
     ("weg-summit-crossroads.ink", "bell_regel_erstmals"): VARIANTE
     + " (Atomschach; Zählen zeigt Ambrose in der Wüste)",
+    # Pflichtpartien der Rätselsteller (14.12.2026): Vorgespräch und Rückblick auf die eigene Partie.
+    ("clubpartien.ink", "haraldsen_partie_danach"): BOT_NACHHER,
+    ("desert-springs-garage.ink", "dot_partie"): NEBENBEI + " (Dot kündigt ihren Lieblingstrick an)",
+    ("summit-city-huette.ink", "kit_partie"): NEBENBEI + " (Kit kündigt ihr Endspiel an)",
 }

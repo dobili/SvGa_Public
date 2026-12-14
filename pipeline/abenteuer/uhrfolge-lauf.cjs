@@ -26,7 +26,7 @@
 //
 // Aufruf aus dem Hauptordner:
 //   node pipeline/abenteuer/uhrfolge-lauf.cjs [--startwerte 1,2] [--spieler gruendlich,eilig,launisch]
-//     [--sekunden 300] [--json DATEI]
+//     [--sekunden 600] [--json DATEI]
 // Ausgabe: je Fund Art, Stelle (Datei.Knoten), Zeile und die Läufe, die ihn fanden; Rückgabewert 1,
 // wenn es Funde gibt (außer den geprüften in GEPRUEFT).
 "use strict";
@@ -264,7 +264,7 @@ function argumente(liste) {
   return {
     startwerte: wert("--startwerte", "1,2").split(",").map(Number),
     spieler: wert("--spieler", "gruendlich,eilig,launisch").split(","),
-    sekunden: Number(wert("--sekunden", "300")),
+    sekunden: Number(wert("--sekunden", "600")),
     json: wert("--json", null),
   };
 }

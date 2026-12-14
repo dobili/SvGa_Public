@@ -1083,7 +1083,17 @@
   "figuren": [
     {
       "name": "rae",
-      "feld": [30, 6],
+      "feld": [6, 29],
+      "blick": "links"
+    },
+    {
+      "name": "mika",
+      "feld": [8, 28],
+      "blick": "rechts"
+    },
+    {
+      "name": "brick",
+      "feld": [8, 30],
       "blick": "rechts"
     }
   ],

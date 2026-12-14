@@ -258,9 +258,9 @@ That's exactly why, my friend. #sprecher:ezra #stimmung:lacht
 === lebendschach_matt ===
 ~ wegCrossroadsPinewoodLebendschachBestanden = true
 White keeps moving, move after move, and every move is check. You walk wherever Ezra points. #sprecher:erzaehler
-A pawn steps up in front of you on g3. Check. You dodge to f3, right among the white kids. #sprecher:erzaehler
-The bishop cuts off your path. You stand in White's corner, on g2. #sprecher:erzaehler
-The rook, then one tiny step of the white king. Mate. #sprecher:erzaehler
+A pawn steps up in front of you on g3. Check. You dodge to f3, right among the white kids. #sprecher:erzaehler #szenenbild:lebendschachJagd
+The bishop cuts off your path. You stand in White's corner, on g2. #sprecher:erzaehler #szenenbild:lebendschachLaeufer
+The rook, then one tiny step of the white king. Mate. #sprecher:erzaehler #szenenbild:lebendschachMatt
 {not abschiedGesehen:
     Eighteen moves, and the black king is mated on White's back rank. Lasker could even have mated by castling. #sprecher:ambrose #stimmung:lachtOhneSpott
 }

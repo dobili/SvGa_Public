@@ -261,9 +261,9 @@ Genau deshalb, mein Lieber. #sprecher:ezra #stimmung:lacht
 === lebendschach_matt ===
 ~ wegCrossroadsPinewoodLebendschachBestanden = true
 Weiß zieht weiter, Zug um Zug, und jeder Zug ist Schach. Du gehst, wohin Ezra zeigt. #sprecher:erzaehler
-Ein Bauer tritt vor dir auf g3. Schach. Du weichst nach f3 aus, mitten zwischen die Weißen. #sprecher:erzaehler
-Der Läufer schneidet dir den Weg ab. Du stehst in der Ecke der Weißen, auf g2. #sprecher:erzaehler
-Der Turm, dann ein winziger Schritt des weißen Königs. Matt. #sprecher:erzaehler
+Ein Bauer tritt vor dir auf g3. Schach. Du weichst nach f3 aus, mitten zwischen die Weißen. #sprecher:erzaehler #szenenbild:lebendschachJagd
+Der Läufer schneidet dir den Weg ab. Du stehst in der Ecke der Weißen, auf g2. #sprecher:erzaehler #szenenbild:lebendschachLaeufer
+Der Turm, dann ein winziger Schritt des weißen Königs. Matt. #sprecher:erzaehler #szenenbild:lebendschachMatt
 {not abschiedGesehen:
     Achtzehn Züge, und der schwarze König wird auf der weißen Grundreihe mattgesetzt. Lasker hätte sogar mit der Rochade mattsetzen können. #sprecher:ambrose #stimmung:lachtOhneSpott
 }

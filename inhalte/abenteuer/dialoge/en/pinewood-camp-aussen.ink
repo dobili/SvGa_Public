@@ -195,13 +195,13 @@ The fire's still a while off. Come out on the water, we've got a free canoe. Dow
 {not brueckeKanuGebeten:
     ~ brueckeKanuGebeten = true
     Dex comes down from the campfire to the shore. #sprecher:erzaehler #gehe:dex>held
-    The fire's still a while off. Come out on the water, we've got a free canoe. #sprecher:dex #stimmung:froh
+    The fire's still a while off. Come out on the water, we've got a free canoe. #sprecher:dex #stimmung:froh #szenenbild:brueckeKanuUfer
 }
 ~ brueckeKanuGesehen = true
-Dex and Mae push the canoe with the chalk board into the water. You climb into the middle. #sprecher:erzaehler #uhr:14 #gehe:dex>held;mae>held
-Fish glide past under the canoe. You count them and get a different number every time. #sprecher:erzaehler
-On the island you eat sandwiches and play a game on the floor of the canoe until the waves knock the pieces over. #sprecher:erzaehler #uhr:16
-As you paddle back, the light turns golden. From the shore comes the smell of wood smoke. #sprecher:erzaehler #uhr:abend
+Dex and Mae push the canoe with the chalk board into the water. You climb into the middle. #sprecher:erzaehler #uhr:14 #szenenbild:brueckeKanuAblegen
+Fish glide past under the canoe. You count them and get a different number every time. #sprecher:erzaehler #szenenbild:brueckeKanuFische
+On the island you eat sandwiches and play a game on the chalk board on the canoe until the waves knock the pieces over. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
+As you paddle back, the light turns golden. From the shore comes the smell of wood smoke. #sprecher:erzaehler #uhr:abend #szenenbild:brueckeKanuRueckfahrt
 -> END
 
 === lagerfeuer_abend ===
@@ -215,7 +215,7 @@ As you paddle back, the light turns golden. From the shore comes the smell of wo
 // Kapitel 55 wird erzählt (Lou gewinnt das Räuberschach). Selbst spielen geht bei Ezra
 // (ezra_angebot, seit 26.11.2026). VARIANTE-FEHLT: Tandem (mittel-4).
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 35): das Feuer brennt schon am Tag; Tandem am neuen Klapptisch neben dem Feuer.
-In the evening the fire blazes high. At the folding table beside it you play with Sam against Dex and Mae, and pieces fly across the table. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend
+In the evening the fire blazes high. At the folding table beside it you play with Sam against Dex and Mae, and pieces fly across the table. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend #szenenbild:brueckeLagerfeuerTandem
 {not ezraGetroffen:
     ~ ezraGetroffen = true
     // Lektorat 19.11.2026: Vom Lebendschach auf der Lichtung kennt man ihn schon.
@@ -227,9 +227,9 @@ In the evening the fire blazes high. At the folding table beside it you play wit
     }
 }
 Knight! I need a knight! #sprecher:dex #stimmung:lacht
-Sam drops a queen right into the enemy position, straight from his hand. #sprecher:erzaehler
+Sam drops a queen right into the enemy position, straight from his hand. #sprecher:erzaehler #szenenbild:brueckeLagerfeuerDame
 The boss lady is back! #sprecher:sam #stimmung:froh
-He gets tickled. #sprecher:erzaehler
+He gets tickled. #sprecher:erzaehler #szenenbild:brueckeLagerfeuerGitarre
 // Nach dem Abschied (abschiedGesehen) spricht Ambrose nicht mehr: Der Abend läuft ohne seine Sätze.
 {abschiedGesehen: -> raeuberschach}
 That isn't chess. #sprecher:ambrose #stimmung:ueberrascht
@@ -240,7 +240,7 @@ I would have been unbearable. #sprecher:ambrose #stimmung:lacht
 -> raeuberschach
 
 = raeuberschach
-Then Losing Chess against Lou. Everything is upside down. #sprecher:erzaehler #musik:held.rueckwaerts
+Then Losing Chess against Lou. Everything is upside down. #sprecher:erzaehler #musik:held.rueckwaerts #szenenbild:brueckeLagerfeuerRaeuber
 You put your queen out and beg for someone to take it. #sprecher:erzaehler
 Lou wins. She had a plan. #sprecher:erzaehler
 {not abschiedGesehen:
@@ -252,14 +252,14 @@ Lou wins. She had a plan. #sprecher:erzaehler
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): niemand geht zum Steg (weit weg); der Sternenhimmel über dem Feuerplatz.
-When the little ones are in their tents, you all stay by the fire. Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22
+When the little ones are in their tents, you all stay by the fire. Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22 #szenenbild:brueckeLagerfeuerSterne
 Cassiopeia. Looks like a W. #sprecher:mae #stimmung:laechelt
 You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. #sprecher:mae #stimmung:laechelt
 The same patch of sky. Months later, five hundred miles further on. #sprecher:erzaehler
 {not stockGefunden:
     ~ stockGefunden = true
-    Sam hands you a stick, blackened by the fire, with notches in the bark. #sprecher:erzaehler #gehe:sam>held
+    Sam hands you a stick, blackened by the fire, with notches in the bark. #sprecher:erzaehler #gehe:sam>held #szenenbild:aus
     One for every win. Tradition. #sprecher:sam #stimmung:laechelt
     You've got eight. And one for that thing with the boss lady. #sprecher:sam #stimmung:laechelt
     The first one. In the club room. #sprecher:sam #stimmung:laechelt
@@ -290,7 +290,7 @@ That was always everything. #sprecher:ambrose #stimmung:friedlich #pause:2
 -> stern
 
 = stern
-A star falls above you. Mae cries out. #sprecher:erzaehler #klang:sternschnuppe
+A star falls above you. Mae cries out. #sprecher:erzaehler #klang:sternschnuppe #szenenbild:brueckeLagerfeuerSterne
 You make a wish and know it won't come true. That's all right. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
 Juno wrote that you’re heading to Ghost Town tomorrow. The dirt road behind the camp goes there, twenty miles. #sprecher:mae #stimmung:nachdenklich

@@ -377,5 +377,9 @@
   "spiel/eigene/zuckerwatte.png": "werkzeuge/jahrmarkt_ersatz.py",
   "spiel/eigene/tribuene_blick_oben.png": "werkzeuge/jahrmarkt_ersatz.py",
   "spiel/eigene/buehne_jahrmarkt.png": "werkzeuge/jahrmarkt_ersatz.py",
-  "spiel/eigene/traverse_jahrmarkt.png": "werkzeuge/jahrmarkt_ersatz.py"
+  "spiel/eigene/traverse_jahrmarkt.png": "werkzeuge/jahrmarkt_ersatz.py",
+  "spiel/eigene/zuschauerbank_nord.png": "werkzeuge/jahrmarkt_ersatz.py",
+  "spiel/eigene/figurentruhe.png": "werkzeuge/jahrmarkt_ersatz.py",
+  "spiel/eigene/kanu_kieloben.png": "werkzeuge/jahrmarkt_ersatz.py",
+  "spiel/eigene/kanu_kieloben_kreide.png": "werkzeuge/jahrmarkt_ersatz.py"
 }

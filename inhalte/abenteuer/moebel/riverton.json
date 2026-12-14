@@ -3918,12 +3918,27 @@
     },
     "rv9Figurentruhe": {
       "quelle": "spiel/eigene/figurentruhe.png",
+      "quelle_fein": "spiel/eigene/f15/figurentruhe.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
       "art": "deko",
       "zustand": "gebraucht",
-      "stil": "klassisch"
+      "stil": "klassisch",
+      "hinweis": "Truhe für Schachfiguren mit Tiefe: Deckel von oben, Front mit Eisenbändern, Schloss und zwei geschnitzten Bauern (Befund 7 des Autors 14.12.2026, vorher flach wie ein Abziehbild; Gemini J20, werkzeuge/jahrmarkt_ersatz.py, Bauern von Hand in befunde_1412_bilder.py)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "maske_fein_von_hand": "Grundfläche der Truhe (Befund 7, 14.12.2026): Deckelband und Front ab Zeile 12 bis zum Fuß gesperrt, darüber nur der Deckelrand als Tiefe; Bild vergrößert angesehen",
+      "sortierlinie": 31
     },
     "rv9PfuetzeKlein": {
       "quelle": "spiel/eigene/pfuetze_fels_klein.png",

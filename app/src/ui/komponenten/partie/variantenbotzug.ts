@@ -13,7 +13,7 @@
  * Abhängigkeiten: spiel/varianten/, spiel/botzeit.ts, ui/komponenten/partie/botzug.ts (Speicher).
  */
 import { fairyEngine } from "../../../engine/fairyEngine";
-import { stufe, type Stufennummer } from "../../../engine/stufen";
+import type { Stufennummer } from "../../../engine/stufen";
 import { mitUhrverzug } from "../../../spiel/ablauf";
 import { zieheBotMitUhr } from "../../../spiel/botzeit";
 import { aktuelleFen, type Partiezug } from "../../../spiel/partie";
@@ -101,19 +101,21 @@ async function waehleZug(v: Variantendefinition, fen: string, elo: number): Prom
 
 /**
  * Lässt den Bot in einer Variantenpartie ziehen und schreibt den Zug mit Uhr in den Speicher.
+ * `staerke`: Elo auf der Skala der Variante (Variantengegner der App, sonst die Wertung der Stufe)
+ * und die Stufe, die der Zug trägt.
  * Sonderfall: Hat sich die Stellung inzwischen geändert (Leser hat zurückgenommen), verfällt er.
  */
 export async function variantenBotzug(
   id: string,
   fen: string,
   variante: string,
-  stufennummer: Stufennummer,
+  staerke: { readonly elo: number; readonly stufe: Stufennummer },
   laeuft: () => boolean,
 ): Promise<void> {
   const v = varianteVon(variante);
   if (!v) throw new Error(`Variante ${variante} ist nicht angemeldet`);
   const start = Date.now();
-  const uci = await waehleZug(v, fen, stufe(stufennummer).wertung);
+  const uci = await waehleZug(v, fen, staerke.elo);
   const jetzt = neueste(id);
   if (!laeuft() || !jetzt || aktuelleFen(jetzt) !== fen) return;
   const san = uci ? uciZuSan(fen, uci, variante) : null;
@@ -124,7 +126,7 @@ export async function variantenBotzug(
     quelle: "engine",
     fehler: null,
     verlust: 0,
-    stufe: stufennummer,
+    stufe: staerke.stufe,
   };
   aendereNeueste(id, (p) =>
     mitUhrverzug(zieheBotMitUhr(p, zug, Date.now() - start, Date.now()), animationsverzugMs()),

@@ -39,8 +39,11 @@ import {
   PRAXIS_VORSILBE,
   gibAuf,
   leserzug,
+  varianteDer,
   type Partie,
 } from "../../../spiel/partie";
+import { variantenelo } from "../../../spiel/appvariante";
+import { stufe } from "../../../engine/stufen";
 import { findePartie } from "../../../speicher/partien";
 import {
   abweichungDerPartie,
@@ -203,11 +206,19 @@ function useEngineZug(partie: Partie | null, fen: string, amZugEngine: boolean) 
         // Stellungsanalyse): erst nach der Animation, nur wenn die Engine am Zug ist.
         const stufennummer = stufeFuer(jetzige, fen);
         // Variantenpartie (Drei-Schach, Atom …): eigener Bot über Fairy-Stockfish.
-        const variante = jetzige.einstellung.abenteuer?.variante;
+        const variante = varianteDer(jetzige);
         // Eigener Ablauf (Tandem, Ente, Nebel): Brett und Bot gehören der Komponente.
         if (variante && hatEigenenAblauf(variante)) return;
-        if (variante && brauchtVariantenbot(variante)) {
-          return variantenBotzug(id, fen, variante, stufennummer, laeuft);
+        // Variantengegner der App (Elo auf der Skala der Variante) auch für Schach960.
+        const elo = variantenelo(jetzige.einstellung);
+        if (variante && (brauchtVariantenbot(variante) || elo !== null)) {
+          return variantenBotzug(
+            id,
+            fen,
+            variante,
+            { elo: elo ?? stufe(stufennummer).wertung, stufe: stufennummer },
+            laeuft,
+          );
         }
         return vorzugFuer(id, jetzige).then((vorzug) =>
           vorzug === null

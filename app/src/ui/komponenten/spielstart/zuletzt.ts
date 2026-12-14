@@ -36,7 +36,11 @@ export function zuletztGespielt(
   return partien
     .map((e) => e.partie)
     .filter(
-      (p) => p.ende !== null && p.einstellung.gegner === "engine" && !p.einstellung.importiert,
+      (p) =>
+        p.ende !== null &&
+        p.einstellung.gegner === "engine" &&
+        !p.einstellung.importiert &&
+        !p.einstellung.variante,
     )
     .flatMap((p) => {
       const bot = p.einstellung.bot;

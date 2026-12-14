@@ -2,11 +2,7 @@
 // die Schach spielt und beim Springerzug von g1 zusätzlich „Falke einsetzen“ (g1f3h) anbietet.
 import { describe, expect, it } from "vitest";
 import { figurenAusFen } from "../../ui/brett/geometrie";
-import {
-  freierLetzterZug,
-  tascheAus,
-  variantenstellung,
-} from "../../abenteuer/anbindung/variantenbrett";
+import { freierLetzterZug, tascheAus, variantenstellung } from "./variantenbrett";
 import { legaleZiele, spieleZug, ziehbareFelder, zugzusaetze } from "../../schach/weiterspielen";
 import { partieendeNach } from "../ergebnis";
 import { spielbar } from "../partie";

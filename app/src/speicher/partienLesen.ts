@@ -18,6 +18,7 @@ import { BLINDE_FEHLERARTEN, type BlinderFleck } from "../engine/blindeFlecken";
 import { FEHLERARTEN, type Fehlerart } from "../engine/fehlerart";
 import { STIL_MAX, STIL_MIN } from "../engine/stil";
 import { abenteuerteil } from "./abenteuerteilLesen";
+import { appvarianteAus } from "../spiel/appvariante";
 import { gespielteZuege, startLadbar } from "./partieregelnLesen";
 import { besiegtAus } from "./besiegt";
 import { ersteSiegeAus } from "./ersterSieg";
@@ -151,8 +152,8 @@ function probeteil(roh: unknown): { probe?: Probeherkunft } {
 
 function einstellungAus(roh: unknown): Partie["einstellung"] | null {
   if (!istObjekt(roh) || typeof roh.startFen !== "string") return null;
-  const teil = abenteuerteil(roh.abenteuer);
-  if (!startLadbar(roh.startFen, teil.abenteuer?.variante)) return null;
+  const teil = { ...abenteuerteil(roh.abenteuer), ...appvarianteAus(roh.variante) };
+  if (!startLadbar(roh.startFen, teil.variante?.kennung ?? teil.abenteuer?.variante)) return null;
   const eigeneFarbe = farbeAus(roh.eigeneFarbe);
   const stufe = auswahl(STUFENNUMMERN, roh.stufe);
   if (!eigeneFarbe || !stufe) return null;
@@ -168,8 +169,7 @@ function einstellungAus(roh: unknown): Partie["einstellung"] | null {
     gegner: roh.gegner === "mensch" ? "mensch" : "engine",
     bot: typeof roh.bot === "string" ? roh.bot : null,
     hilfen: hilfenAus(roh.hilfen),
-    // Partien vor 0.2.41 zählen nicht für die Wertung.
-    gewertet: roh.gewertet === true,
+    gewertet: roh.gewertet === true, // Partien vor 0.2.41 zählen nicht für die Wertung.
     // Seit 0.2.143: mit Maia nur, wenn so gespeichert (ältere Partien ohne).
     ...(roh.maia === true ? { maia: true } : {}),
     ...probeteil(roh.probe),

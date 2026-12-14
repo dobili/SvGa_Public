@@ -59,9 +59,9 @@ import {
   variantenmarken,
   variantenstellung,
   variantenzaehler,
-} from "./variantenbrett";
+} from "../../spiel/varianten/variantenbrett";
 import { useKurzsperre } from "./useKurzsperre";
-import { useVariantenbereit } from "./useVariantenbereit";
+import { useVariantenbereit } from "../../ui/komponenten/partie/useVariantenbereit";
 import { Testleiste } from "./Testleiste";
 import { useBlindhuelle } from "./blinddarstellung";
 import type { Farbe } from "../../schach/stellung";

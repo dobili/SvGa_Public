@@ -7,6 +7,7 @@
  * Abhängigkeiten: brettbedienung/useBrettbedienung.ts, schach/weiterspielen.ts, usePartie.ts (Typ).
  */
 import { spieleZug } from "../../../schach/weiterspielen";
+import { varianteDer } from "../../../spiel/partie";
 import { useBrettbedienung } from "../brettbedienung/useBrettbedienung";
 import type { Partiesteuerung } from "./usePartie";
 
@@ -15,8 +16,8 @@ import type { Partiesteuerung } from "./usePartie";
  * Stellung (FEN), ob „Zählen“ gewählt ist. Beispiel: e2 und e4 antippen spielt 1. e4.
  */
 export function useLeserzug(s: Partiesteuerung, gezeigt: string, zaehlen: boolean) {
-  // Variante der Partie (Abenteuer): Das Brett bietet nur Züge nach ihren Regeln an.
-  const variante = s.partie?.einstellung.abenteuer?.variante;
+  // Variante der Partie (App oder Abenteuer): Das Brett bietet nur Züge nach ihren Regeln an.
+  const variante = s.partie ? varianteDer(s.partie) : undefined;
   return useBrettbedienung(
     {
       fen: gezeigt,

@@ -11,7 +11,7 @@
  * aussuchen“ zeigt vier Porträts. Seit 6.12.2026 dazu „Monatsturnier“ mit dem Pokal.
  * Abhängigkeiten: seiten/*.tsx, engine/gegner.ts, gegner/gegnerportraet.ts, i18n, lucide-react.
  */
-import { SlidersHorizontal, Trophy, UserPen, Users } from "lucide-react";
+import { Shuffle, SlidersHorizontal, Trophy, UserPen, Users } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import { GEGNER, istSpassbot, type EigenerGegner } from "../../../engine/gegner";
 import { STUFEN_ZAHL } from "../../../engine/stufen";
@@ -22,6 +22,7 @@ import { EigeneStufeSeite } from "./seiten/EigeneStufeSeite";
 import { FreiePartie } from "./seiten/FreiePartie";
 import { GegnerAussuchen } from "./seiten/GegnerAussuchen";
 import { TurnierSeite } from "./seiten/TurnierSeite";
+import { VariantenSeite } from "./seiten/VariantenSeite";
 import { TURNIERSEITE } from "../turnier/turnierangaben";
 
 /** Größe der Zeichen auf den Kacheln (Bildpunkte). */
@@ -86,6 +87,14 @@ export const SPIELSEITEN: readonly Spielseite[] = [
     text: () => t("turnier.kachel"),
     bild: () => <Trophy size={KACHELZEICHEN} aria-hidden="true" />,
     Seite: TurnierSeite,
+  },
+  {
+    // Schachvarianten gegen eigene Variantengegner (Freigabe des Autors 14.12.2026).
+    kennung: "varianten",
+    titel: () => t("spielvarianten.kachel.titel"),
+    text: () => t("spielvarianten.kachel.text"),
+    bild: () => <Shuffle size={KACHELZEICHEN} aria-hidden="true" />,
+    Seite: VariantenSeite,
   },
 ];
 

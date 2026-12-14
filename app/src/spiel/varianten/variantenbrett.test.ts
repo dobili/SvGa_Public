@@ -1,7 +1,7 @@
 /** Tests für variantenbrett.ts: Hügel, Explosion im Atomschach, Schachzähler im Drei-Schach. */
 import { describe, expect, it } from "vitest";
 import { explodierteFelder, variantenmarken, variantenzaehler } from "./variantenbrett";
-import { varianteVon } from "../../spiel/varianten/alle";
+import { varianteVon } from "./alle";
 
 describe("Brett der Variante", () => {
   it("Atomschach: Der Schlag auf f7 sprengt f7 und die Nachbarn, nicht das Startfeld", () => {

@@ -137,7 +137,9 @@ export function stufeZu(ep: number): Erfahrungsstufe {
 
 /** Eine in der App gegen die Engine gespielte, beendete Partie (keine eingelesene, kein Brett zu zweit). */
 export function istEigenePartie(p: Partie): boolean {
-  return p.ende !== null && p.einstellung.gegner === "engine" && !p.einstellung.importiert;
+  // Variantenpartien der App (spiel/appvariante.ts) zählen nirgends mit (Freigabe 14.12.2026).
+  const e = p.einstellung;
+  return p.ende !== null && e.gegner === "engine" && !e.importiert && !e.variante;
 }
 
 /** Hat der Leser diese Partie gewonnen? */

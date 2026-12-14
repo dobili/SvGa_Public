@@ -800,6 +800,27 @@ Brettschalter „Variante“.
       Abzweige eingerückt, jeder Zug vorgelesen und antippbar?
       Vorgeprüft: Liste mit Einrückung (Chromium, Handygröße).
 
+### App: Schachvarianten spielen
+
+Spielen › Kachel „Varianten“ (neu, 14.12.2026).
+
+- [ ] N3453. **Varianten ohne Spiel:** Spielen › „Varianten“ öffnen. Blindschach und Schach960 sind
+      frei, die anderen sieben tragen ein Schloss mit „So wird sie frei: …“ (Ziel in der App) und,
+      wenn das Spiel da ist, „oder im Schach-Abenteuer“ (ein Sieg in dieser Variante im Spiel,
+      bleibt frei, auch wenn du den Spielstand löschst). Gegen die Engine: Stärke Leicht, Mittel,
+      Stark, Sehr stark (etwa 600, 900, 1200, 1600 auf der Skala der Variante), Farbe, Uhr. Eine
+      Partie Schach960 und eine Blindschach spielen: Fühlt sich die Stärke richtig an? Die Partien
+      zählen nicht für Wertung, Abzeichen, Rekorde und Statistik.
+      Vorgeprüft: Oberflächentest (Schlösser, Blindschach verbirgt die Figuren), Komponententests.
+- [ ] N3454. **Zu zweit:** Auf der Seite „Varianten“ Gegner „Zweiter Spieler“ wählen und eine
+      Variante am selben Handy zu zweit spielen. Stärke und Farbe verschwinden, Weiß sitzt unten,
+      beide ziehen abwechselnd, das Ergebnis nennt die Farbe („Weiß hat gewonnen“).
+      Vorgeprüft: Oberflächentest Schach960 zu zweit (Weiß, Schwarz, Weiß ziehen am selben Brett).
+- [ ] N3455. **Regeln ansehen:** Unter der Liste und unter dem Brett einer Variantenpartie steht
+      zugeklappt „Regeln ansehen: …“. Aufklappen: Sind die drei bis fünf Sätze je Variante
+      verständlich und richtig? (Texte gelten als abgesegnet, du liest sie später.)
+      Vorgeprüft: Oberflächentest (aufklappen, Wechsel der Variante).
+
 ### App: Profil, Erfolge und Aussehen
 
 Profil: unten in der Leiste. Viele Erklärungen stehen hinter einem ⓘ (ein Tipp öffnet die
@@ -856,6 +877,25 @@ bitte“).
 Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfehlung folgen“, „Nein“
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
+
+### W2 Varianten in der App: Freischaltziele und Gegner (14.12.2026)
+
+Schon umgesetzt, Widerspruch genügt. Die sieben gesperrten Varianten werden frei durch das Spiel
+oder durch ein Ziel in der App (wichtig für die Fassung im App-Store ohne Spiel):
+
+- Drei-Schach: Abzeichen „Erstes Matt“ (Jagd auf den König, wer mattsetzen kann, kann Schach
+  geben).
+- König der Hügel: Gold in einer Runde des Trainers „Endspiel“ (der König läuft in die Mitte wie im
+  Endspiel).
+- Königsrennen: Abzeichen „Umwandlung“ (ein Wettlauf zur letzten Reihe wie ein Freibauer).
+- Räuberschach: Gold in einer Runde des Trainers „Falle oder Köder“ (Köder geben und nehmen).
+- Atomschach: Gold in drei Runden „Taktik“ (jeder Schlag ist eine Kombination).
+- Falke und Bison: drei bestandene Kapiteltests (solide Grundlagen vor neuen Figuren).
+- Drache: Abzeichen „Sieg gegen einen Stärkeren“ (stärkste Figur, zuletzt).
+
+Gegner: vier Stärken (600, 900, 1200, 1600) auf der gemessenen Skala jeder Variante, auch für
+Schach960; Blindschach spielt gegen die App-Stufen 2 bis 5. Dazu Spiel zu zweit am selben Gerät.
+**Antwort:** „W2 ok“ oder „W2: Notiz“.
 
 ### W1 Webseiten: in Cloudflare einrichten (8.12.2026)
 

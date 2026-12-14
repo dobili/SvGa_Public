@@ -21,6 +21,12 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibKarte(kennung)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 
+// Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+// Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR ausgangSummitCityHaraldsenPartie = ""
+VAR siegeSummitCityHaraldsenPartie = 0
+VAR ausgangSummitCityKitPartie = ""
+VAR siegeSummitCityKitPartie = 0
 VAR ausgangWegDesertSummitKoenigsrennen = ""
 VAR rivalin = false
 VAR rivale = "Victor"
@@ -108,7 +114,7 @@ In the armchair by the fire a woman sits reading. She doesn't look up. #sprecher
 - nadelSummitCity > clubkampfSummitCityNadel: -> ward_nach_sieg
 - revancheSummitCity: -> ward_nach_revanche
 - erinnerungHastingsBestanden and not erinnerungHastingsBesprochen: -> ward_nach_erinnerung
-- not (reiheKitBestanden and reiheHaraldsenBestanden): -> ward_reihe_offen
+- not (reiheKitBestanden and reiheHaraldsenBestanden and siegeSummitCityKitPartie > 0 and siegeSummitCityHaraldsenPartie > 0): -> ward_reihe_offen
 - not fernpartieEndspielGesagt: -> abend_fernpartie
 - not wardBleibGesehen: -> ward_bleib
 - not brueckeWardGesehen: -> ward_woche
@@ -155,11 +161,16 @@ Then we'll see. #sprecher:ward #stimmung:neutral
 
 === ward_reihe_offen ===
 {reiheKitBestanden and not fernpartieEndspielGesagt: -> abend_fernpartie}
-{not reiheKitBestanden:
+{
+- not reiheKitBestanden:
     Kit first. Pawn endgames. #sprecher:ward #stimmung:nachdenklich
     If you can't do those, you don't need rooks. #sprecher:ward #stimmung:nachdenklich
-- else:
+- siegeSummitCityKitPartie == 0:
+    Kit still wants a whole game against you. She's here in the hut. #sprecher:ward #stimmung:nachdenklich
+- not reiheHaraldsenBestanden:
     Now Haraldsen. He explains rooks as if they were cable cars – listen anyway. #sprecher:ward #stimmung:neutral
+- else:
+    Haraldsen still wants a game with you, here in the hut. Only then do I play. #sprecher:ward #stimmung:neutral
 }
 + {wardBleibGesehen and not erinnerungHastingsBestanden} [“The notebook in the brown paper.”]
     -> ward_heft
@@ -481,6 +492,7 @@ I don't run after anyone anymore. #sprecher:ward #stimmung:nachdenklich
     -> END
 - not reiheKitBestanden: -> kit_reihe
 - not lernkarteEndspielkompass: -> kit_karte
+- siegeSummitCityKitPartie == 0: -> kit_partie
 - else: -> kit_alltag
 }
 
@@ -533,6 +545,7 @@ The square, opposition, a spare tempo. My puzzles are small, but mean. #sprecher
     -> END
 - not reiheHaraldsenBestanden: -> haraldsen_reihe
 - not lernkarteTurmregel: -> haraldsen_karte
+- siegeSummitCityHaraldsenPartie == 0: -> haraldsen_partie
 - not studieDabei and not wardStudieGesehen and nadelSummitCity == 0: -> haraldsen_studie
 - else: -> haraldsen_alltag
 }
@@ -698,3 +711,23 @@ The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:wa
 === mutter_huette ===
 {~Go on. I'm fine sitting here.|She hasn't changed one bit. I have.|This tea is strong enough to trade rooks with.} #sprecher:mutter #stimmung:laechelt
 -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Kit muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.kit_partie_danach.
+=== kit_partie ===
+{ausgangSummitCityKitPartie == "": Square and opposition are solid. Now a whole game, down to the last pawn.|Another? The fire's still going.} #sprecher:kit #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("summitCity.kitPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Haraldsen muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.haraldsen_partie_danach.
+=== haraldsen_partie ===
+{ausgangSummitCityHaraldsenPartie == "": You know rook endgames now. Play a whole game with me, young one, I'm off today.|Another? The cable car runs without me.} #sprecher:haraldsen #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("summitCity.haraldsenPartie")
+    -> END
++ [“Later.”]
+    -> END

@@ -7904,8 +7904,8 @@
      "id": 13,
      "name": "rae",
      "type": "figur",
-     "x": 480,
-     "y": 96,
+     "x": 96,
+     "y": 464,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7914,7 +7914,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "rechts"
+       "value": "links"
       }
      ]
     },

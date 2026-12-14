@@ -19,7 +19,7 @@
 // Knoten der Datei muss eine Variable des Ergebnisses abfragen.
 //
 // Aufruf aus dem Hauptordner: node pipeline/abenteuer/rueckmeldung.cjs [--startwerte 1,2,3]
-//   [--sekunden 300]. Ausgabe: je Fund eine Zeile, am Ende „N Funde“; Rückgabewert 1 bei Funden.
+//   [--sekunden 600]. Ausgabe: je Fund eine Zeile, am Ende „N Funde“; Rückgabewert 1 bei Funden.
 // pytest: pipeline/tests/test_abenteuer_rueckmeldung.py (die Prüfung selbst nur mit
 // ABENTEUER_SIMULATION=1, die Auswertung immer).
 "use strict";
@@ -335,7 +335,7 @@ function sammle(startwerte, sekunden) {
 
 function hauptprogramm(liste) {
   const startwerte = schalter(liste, "--startwerte", "1,2,3").split(",").map(Number);
-  const sekunden = Number(schalter(liste, "--sekunden", "300"));
+  const sekunden = Number(schalter(liste, "--sekunden", "600"));
   const { starts, knoten } = ladeInk();
   const { rueckmeldungen, rundenDanach } = sammle(startwerte, sekunden);
   const gefunden = funde(starts, rueckmeldungen, knoten, rundenDanach);

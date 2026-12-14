@@ -16,7 +16,7 @@
 // Geprüft werden Schritte mit Partie, Runde oder Dialog; Schritte mit Ort-Ereignis sind ein Weg
 // dorthin und haben kein Gespräch.
 //
-// Aufruf aus dem Hauptordner: node pipeline/abenteuer/pfeilziel.cjs [--startwert 1] [--sekunden 300]
+// Aufruf aus dem Hauptordner: node pipeline/abenteuer/pfeilziel.cjs [--startwert 1] [--sekunden 600]
 // [--zeige] (--zeige: je Fund die ersten Zeilen des Gesprächs).
 // Ausgabe: je Fund Quest, Schritt, Ziel und Dialogknoten; zuletzt „N Funde“. Rückgabewert 1 bei
 // Funden. Bewusst offene Stellen stehen in AUSNAHMEN mit Grund.
@@ -214,7 +214,7 @@ function hauptprogramm(liste) {
   for (const stand of sammle(
     welt,
     startwert,
-    Number(wert(liste, "--sekunden", "300")),
+    Number(wert(liste, "--sekunden", "600")),
   )) {
     const q = welt.quests.find((x) => x.kennung === stand.k);
     const schritt = q.schritte[stand.i];

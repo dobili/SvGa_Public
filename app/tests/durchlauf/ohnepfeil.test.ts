@@ -19,13 +19,24 @@ import { ladeSpieldaten } from "./welt";
 const daten = ladeSpieldaten();
 
 /** Versöhnung Schritt 6 (zum Bahnhof), alle übrigen Hauptquests erledigt, Held in Desert Springs. */
+/** Index des Schritts von „desertSprings.versoehnung“, der auf diesen Knoten wartet (die Pflichtpartien
+ * gegen Tomás und Dot vom 14.12.2026 haben die Nummern verschoben). */
+function schrittZu(knoten: string): number {
+  const schritte =
+    daten.quests.find((q) => q.kennung === "desertSprings.versoehnung")?.schritte ?? [];
+  return schritte.findIndex((s) => s.ereignis.art === "dialog" && s.ereignis.knoten === knoten);
+}
+
 function standAmBahnhofsschritt() {
   const grund = leererAbenteuerstand(new Date(0), "Kim", null, false);
   const quests = daten.quests
     .filter((q) => q.haupt)
     .map((q) => ({
       kennung: q.kennung,
-      schritt: q.kennung === "desertSprings.versoehnung" ? 6 : 0,
+      schritt:
+        q.kennung === "desertSprings.versoehnung"
+          ? schrittZu("desert-springs-aussen.bahnhof_ende")
+          : 0,
       erledigt: q.kennung !== "desertSprings.versoehnung",
       angenommen: "2026-12-11T08:00:00.000Z",
       erledigtAm: null,
@@ -87,7 +98,9 @@ describe("Pfeillosplaner", () => {
     const stand = standAmBahnhofsschritt();
     for (let i = 0; i <= VERLOREN_AB; i++) planer.naechstes(stand);
     expect(meldungen).toHaveLength(1);
-    expect(meldungen[0]).toContain("desertSprings.versoehnung Schritt 6");
+    expect(meldungen[0]).toContain(
+      `desertSprings.versoehnung Schritt ${schrittZu("desert-springs-aussen.bahnhof_ende")}`,
+    );
     expect(hauptziele(planer, stand).some((z) => z.name === "bahnhof")).toBe(true);
   });
 
@@ -105,7 +118,9 @@ describe("Pfeillosplaner", () => {
     const weiter = {
       ...stand,
       quests: stand.quests.map((q) =>
-        q.kennung === "desertSprings.versoehnung" ? { ...q, schritt: 5 } : q,
+        q.kennung === "desertSprings.versoehnung"
+          ? { ...q, schritt: schrittZu("desert-springs-aussen.abend_motel") }
+          : q,
       ),
     };
     planer.naechstes(weiter);

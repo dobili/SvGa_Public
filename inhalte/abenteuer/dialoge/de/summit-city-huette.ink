@@ -21,6 +21,12 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibKarte(kennung)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 
+// Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+// Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR ausgangSummitCityHaraldsenPartie = ""
+VAR siegeSummitCityHaraldsenPartie = 0
+VAR ausgangSummitCityKitPartie = ""
+VAR siegeSummitCityKitPartie = 0
 VAR ausgangWegDesertSummitKoenigsrennen = ""
 VAR rivalin = false
 VAR rivale = "Victor"
@@ -108,7 +114,7 @@ Im Sessel am Feuer sitzt eine Frau und liest. Sie sieht nicht auf. #sprecher:erz
 - nadelSummitCity > clubkampfSummitCityNadel: -> ward_nach_sieg
 - revancheSummitCity: -> ward_nach_revanche
 - erinnerungHastingsBestanden and not erinnerungHastingsBesprochen: -> ward_nach_erinnerung
-- not (reiheKitBestanden and reiheHaraldsenBestanden): -> ward_reihe_offen
+- not (reiheKitBestanden and reiheHaraldsenBestanden and siegeSummitCityKitPartie > 0 and siegeSummitCityHaraldsenPartie > 0): -> ward_reihe_offen
 - not fernpartieEndspielGesagt: -> abend_fernpartie
 - not wardBleibGesehen: -> ward_bleib
 - not brueckeWardGesehen: -> ward_woche
@@ -155,11 +161,16 @@ Dann sehen wir weiter. #sprecher:ward #stimmung:neutral
 
 === ward_reihe_offen ===
 {reiheKitBestanden and not fernpartieEndspielGesagt: -> abend_fernpartie}
-{not reiheKitBestanden:
+{
+- not reiheKitBestanden:
     Kit zuerst. Bauernendspiele. #sprecher:ward #stimmung:nachdenklich
     Wer die nicht kann, braucht keine Türme. #sprecher:ward #stimmung:nachdenklich
-- else:
+- siegeSummitCityKitPartie == 0:
+    Kit will noch eine ganze Partie gegen dich. Sie sitzt hier in der Hütte. #sprecher:ward #stimmung:nachdenklich
+- not reiheHaraldsenBestanden:
     Jetzt Haraldsen. Er erklärt Türme, als wären es Seilbahnen – hör trotzdem zu. #sprecher:ward #stimmung:neutral
+- else:
+    Haraldsen will noch eine Partie mit dir, hier in der Hütte. Erst dann spiele ich. #sprecher:ward #stimmung:neutral
 }
 + {wardBleibGesehen and not erinnerungHastingsBestanden} [„Das Heft im Packpapier.“]
     -> ward_heft
@@ -490,6 +501,7 @@ Ich renne keinem mehr nach. #sprecher:ward #stimmung:nachdenklich
     -> END
 - not reiheKitBestanden: -> kit_reihe
 - not lernkarteEndspielkompass: -> kit_karte
+- siegeSummitCityKitPartie == 0: -> kit_partie
 - else: -> kit_alltag
 }
 
@@ -542,6 +554,7 @@ Quadrat, Opposition, ein Tempo in Reserve. Meine Aufgaben sind klein, aber gemei
     -> END
 - not reiheHaraldsenBestanden: -> haraldsen_reihe
 - not lernkarteTurmregel: -> haraldsen_karte
+- siegeSummitCityHaraldsenPartie == 0: -> haraldsen_partie
 - not studieDabei and not wardStudieGesehen and nadelSummitCity == 0: -> haraldsen_studie
 - else: -> haraldsen_alltag
 }
@@ -708,3 +721,23 @@ Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher
 === mutter_huette ===
 {~Geh nur. Ich sitze hier gut.|Sie hat sich kein bisschen verändert. Ich schon.|Der Tee ist stark genug, um damit Türme zu tauschen.} #sprecher:mutter #stimmung:laechelt
 -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Kit muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.kit_partie_danach.
+=== kit_partie ===
+{ausgangSummitCityKitPartie == "": Quadrat und Opposition sitzen. Jetzt eine ganze Partie, bis zum letzten Bauern.|Noch eine? Das Feuer brennt noch.} #sprecher:kit #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("summitCity.kitPartie")
+    -> END
++ [„Später.“]
+    -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Haraldsen muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.haraldsen_partie_danach.
+=== haraldsen_partie ===
+{ausgangSummitCityHaraldsenPartie == "": Turmendspiele kannst du jetzt. Spiel eine ganze Partie mit mir, junger Mensch, ich hab heute frei.|Noch eine? Die Seilbahn fährt ohne mich.} #sprecher:haraldsen #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("summitCity.haraldsenPartie")
+    -> END
++ [„Später.“]
+    -> END

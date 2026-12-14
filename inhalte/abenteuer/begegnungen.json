@@ -3550,6 +3550,118 @@
       "kartenErlaubt": false,
       "zaehltFuerApp": false,
       "danach": "port-delacroix-turnhalle.odile"
+    },
+    {
+      "kennung": "siliconBay.theoPartie",
+      "danach": "clubpartien.theo_partie_danach",
+      "gegner": "siliconBay.theo",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "siliconBay.novaPartie",
+      "danach": "clubpartien.nova_partie_danach",
+      "gegner": "siliconBay.nova",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "portDelacroix.remyPartie",
+      "danach": "clubpartien.remy_partie_danach",
+      "gegner": "portDelacroix.remy",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "portDelacroix.louPartie",
+      "danach": "clubpartien.lou_partie_danach",
+      "gegner": "portDelacroix.lou",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "desertSprings.tomasPartie",
+      "danach": "clubpartien.tomas_partie_danach",
+      "gegner": "desertSprings.tomas",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "desertSprings.dotPartie",
+      "danach": "clubpartien.dot_partie_danach",
+      "gegner": "desertSprings.dot",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "summitCity.kitPartie",
+      "danach": "clubpartien.kit_partie_danach",
+      "gegner": "summitCity.kit",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "summitCity.haraldsenPartie",
+      "danach": "clubpartien.haraldsen_partie_danach",
+      "gegner": "summitCity.haraldsen",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
     }
   ]
 }

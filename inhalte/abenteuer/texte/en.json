@@ -4455,5 +4455,13 @@
   "figur.emmettBramwell.name": "Emmett Bramwell",
   "figur.inesHarrow.name": "Ines Harrow",
   "figur.kieseritzky.name": "Kieseritzky",
-  "quest.flashbackLondon.schritt2": "Go to the large clock on the coffeehouse wall and back to the present."
+  "quest.flashbackLondon.schritt2": "Go to the large clock on the coffeehouse wall and back to the present.",
+  "quest.akademie.schrittTheoPartie": "Beat Theo in a game.",
+  "quest.akademie.schrittNovaPartie": "Beat Nova in a game.",
+  "quest.tiefpunkt.schrittRemyPartie": "Beat Remy in a game.",
+  "quest.tiefpunkt.schrittLouPartie": "Beat Lou in a game.",
+  "quest.versoehnung.schrittTomasPartie": "Beat Tomás in a game.",
+  "quest.versoehnung.schrittDotPartie": "Beat Dot in a game.",
+  "quest.summitEndspiel.schrittKitPartie": "Beat Kit in a game.",
+  "quest.summitEndspiel.schrittHaraldsenPartie": "Beat Haraldsen in a game."
 }

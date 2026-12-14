@@ -1083,8 +1083,8 @@
   "figuren": [
     {
       "name": "rae",
-      "feld": [30, 6],
-      "blick": "rechts"
+      "feld": [6, 29],
+      "blick": "links"
     }
   ],
   "belebung": [

@@ -38,6 +38,12 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
 // Mama auf den Stufen nach dem Vorwurf (Eingang der Außenkarte, orte.json).
+// Partie gegen Remy nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+// Partie gegen Lou nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR ausgangPortDelacroixLouPartie = ""
+VAR siegePortDelacroixLouPartie = 0
+VAR ausgangPortDelacroixRemyPartie = ""
+VAR siegePortDelacroixRemyPartie = 0
 VAR vorwurfStufenGesehen = false
 
 // Nach so vielen Niederlagen ohne Nadel wertet Miss Odile den Clubkampf (Notausgang).
@@ -226,7 +232,7 @@ It's dry in there. Fetch it when you need it, not before. #sprecher:odile #stimm
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 44): kein Handkarren im Bild; er steht draußen.
 - For the boards she lends you a handcart; it's standing outside the door. #sprecher:erzaehler
 We have eleven boards for forty children. Before the storm every family here had one; go and ask. #sprecher:odile #stimmung:nachdenklich
-{reiheRemyBestanden and reiheLouBestanden:You've got Remy and Lou behind you. If you want to play for the pin: I'm here.|And if you want to play for the pin: first Remy, then Lou, then me.} #sprecher:odile #stimmung:laechelt
+{reiheRemyBestanden and reiheLouBestanden and siegePortDelacroixRemyPartie > 0 and siegePortDelacroixLouPartie > 0:You've got Remy and Lou behind you. If you want to play for the pin: I'm here.|And if you want to play for the pin: first Remy, then Lou, then me.} #sprecher:odile #stimmung:laechelt
 -> END
 
 // Gutachten L3.4, Roman Kapitel 38: Miss Odile schickt den Helden mit dem Geigenkasten zum
@@ -243,7 +249,7 @@ She sends the violin case along with you. #sprecher:erzaehler
 // Sicherung für alte Spielstände: Wer schon eine Nadel hat, hat den Clubkampf gespielt.
 {nadelPortDelacroix > 0 and not clubkampfPortDelacroixGewertet: -> clubkampf_gewertet ->}
 {~Pawns are the melody. The pieces just play along.|Listen to the rhythm of the position. Not to the noise in the hall.} #sprecher:odile #stimmung:laechelt
-+ {reiheRemyBestanden and reiheLouBestanden and nadelPortDelacroix == 0} [“I'd like to play for the pin.”]
++ {reiheRemyBestanden and reiheLouBestanden and siegePortDelacroixRemyPartie > 0 and siegePortDelacroixLouPartie > 0 and nadelPortDelacroix == 0} [“I'd like to play for the pin.”]
     -> odile_clubkampf
 + {nadelPortDelacroix > 0 and nadelPortDelacroix < 3} [“A rematch for a better pin?”]
     -> odile_clubkampf
@@ -463,6 +469,7 @@ You look at it. The lid is open. #sprecher:erzaehler
 // nicht verlieren (Sackgasse in der Gesamtsimulation, 10.11.2026).
 - not brettersammelnBegonnen: -> remy_erst_odile
 - not reiheRemyBestanden: -> remy_reihe
+- siegePortDelacroixRemyPartie == 0: -> remy_partie
 - simultanGedankt: -> remy_versoehnt
 - else: -> remy_alltag
 }
@@ -503,6 +510,7 @@ Miss Odile first. She has your board. #sprecher:remy #stimmung:bitter
 - not brettersammelnBegonnen or not reiheRemyBestanden: -> lou_warten
 - not reiheLouBestanden: -> lou_reihe
 - not lernkartePlanfinder: -> lou_karte
+- siegePortDelacroixLouPartie == 0: -> lou_partie
 - else: -> lou_alltag
 }
 
@@ -635,3 +643,23 @@ Eleven, twelve, eleven. That's not a plan. That's a pattern. #sprecher:lou #stim
 Remy is sitting outside on the bench by the tracks, the trumpet in its case on his lap, and doesn't look up. #sprecher:erzaehler
 Done for the day. You too. #sprecher:remy #stimmung:bitter
 -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Remy muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.remy_partie_danach.
+=== remy_partie ===
+{ausgangPortDelacroixRemyPartie == "": The series was one thing. Now a real game, no help from the club.|One more. I'll attack again, you know that.} #sprecher:remy #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("portDelacroix.remyPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Lou muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.lou_partie_danach.
+=== lou_partie ===
+{ausgangPortDelacroixLouPartie == "": You know the bishop plans now. Show me you can play them.|Another one? I've got time, the shells aren't going anywhere.} #sprecher:lou #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("portDelacroix.louPartie")
+    -> END
++ [“Later.”]
+    -> END

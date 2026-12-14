@@ -768,8 +768,8 @@
       "temperament": "kuehl",
       "portraet": "portraets/nova.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 50
+        "art": "eingang",
+        "versatz": 230
       },
       "gewichte": {
         "ungenau": 0.7
@@ -797,8 +797,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/theo.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 230
       },
       "gewichte": {
         "tempoverlust": 1.4,
@@ -882,8 +882,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/remy.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 260
       },
       "gewichte": {
         "koenigsschild": 1.4
@@ -915,8 +915,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/lou.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": -50
+        "art": "eingang",
+        "versatz": 260
       },
       "gewichte": {
         "bauernvorstoss": 1.5
@@ -1021,8 +1021,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/tomas.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 290
       },
       "gewichte": {
         "koenigPassiv": 1.3
@@ -1048,8 +1048,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/dot.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 50
+        "art": "eingang",
+        "versatz": 290
       },
       "gewichte": {
         "taktikUebersehen": 1.2
@@ -1273,8 +1273,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/kit.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 320
       },
       "phasenversatz": {
         "endspiel": 1
@@ -1303,8 +1303,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/haraldsen.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 320
       },
       "phasenversatz": {
         "endspiel": 1

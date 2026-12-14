@@ -88,13 +88,20 @@ def test_querverweise_stimmen():
     begegnungen = {b["kennung"] for b in _lade("begegnungen.json")["begegnungen"]}
     # Versatzbereiche je Rolle (Regelwerk R4, Vorschlag V9): Straße −150..0 auf A, Clubmitglied
     # −100..+50 auf A, Clubchef genau 160 + 60 · Clubnummer auf E; Story und Turnier sind frei.
+    # Rätselsteller mit Pflichtpartie (Wunsch des Autors 14.12.2026): Clubmitglied auch 0..+400 auf E
+    # (etwa der halbe Versatz des Clubchefs, zwischen Rätsel und Clubchef).
     clubnummer = {o["club"]["chef"]: o["nummer"] for o in orte if o.get("club")}
-    bereiche = {"strasse": ("aktuell", -150, 0), "clubmitglied": ("aktuell", -100, 50)}
+    bereiche = {
+        "strasse": [("aktuell", -150, 0)],
+        "clubmitglied": [("aktuell", -100, 50), ("eingang", 0, 400)],
+    }
     for profil in _lade("gegner.json")["gegner"]:
         staerke, rolle = profil["staerke"], profil["rolle"]
         if rolle in bereiche:
-            art, unten, oben = bereiche[rolle]
-            if staerke["art"] != art or not unten <= staerke["versatz"] <= oben:
+            if not any(
+                staerke["art"] == art and unten <= staerke["versatz"] <= oben
+                for art, unten, oben in bereiche[rolle]
+            ):
                 fehler.append(f"{profil['kennung']}: Stärke {staerke} passt nicht zur Rolle {rolle}")
         elif rolle == "clubchef":
             soll = 160 + 60 * clubnummer.get(profil["kennung"], 0)

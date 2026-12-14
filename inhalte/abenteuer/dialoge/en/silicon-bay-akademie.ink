@@ -23,6 +23,12 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+// Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+// Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR ausgangSiliconBayNovaPartie = ""
+VAR siegeSiliconBayNovaPartie = 0
+VAR ausgangSiliconBayTheoPartie = ""
+VAR siegeSiliconBayTheoPartie = 0
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -86,7 +92,7 @@ VAR reiheTheoFehlerfrei = false
 - nadelSiliconBay > clubkampfSiliconBayNadel: -> lin_nach_sieg
 - revancheSiliconBay: -> lin_nach_revanche
 - clubkampfSiliconBayBesprochen: -> lin_alltag
-- not (reiheTheoBestanden and reiheNovaBestanden): -> lin_reihe_offen
+- not (reiheTheoBestanden and reiheNovaBestanden and siegeSiliconBayTheoPartie > 0 and siegeSiliconBayNovaPartie > 0): -> lin_reihe_offen
 - not schweigenErklaert: -> lin_schweigen
 - nadelSiliconBay == 0 and ausgangSiliconBayClubkampf == "niederlage": -> lin_nach_niederlage
 - else: -> lin_clubkampf
@@ -120,12 +126,17 @@ Before you play me, Theo and Nova will test you. That's the custom here. #sprech
 -> END
 
 === lin_reihe_offen ===
-{not reiheTheoBestanden:
+{
+- not reiheTheoBestanden:
     Theo first. He measures everything. #sprecher:lin #stimmung:laechelt
     Don't let him rattle you. #sprecher:lin #stimmung:laechelt
-- else:
+- siegeSiliconBayTheoPartie == 0:
+    Theo still wants a game against you before I play. He's at his screen. #sprecher:lin #stimmung:laechelt
+- not reiheNovaBestanden:
     Theo is satisfied. Now Nova. #sprecher:lin #stimmung:laechelt
     She knows every trap. #sprecher:lin #stimmung:laechelt
+- else:
+    Nova is still waiting for your game. She's over by the ring light. #sprecher:lin #stimmung:laechelt
 }
 -> END
 
@@ -234,6 +245,7 @@ I've never looked at my class's game reports that closely. #sprecher:lin #stimmu
 - not linGetroffen: -> theo_erst_lin
 - not reiheTheoBestanden: -> theo_reihe
 - not lernkarteZielkompass: -> theo_karte
+- siegeSiliconBayTheoPartie == 0: -> theo_partie
 - else: -> theo_alltag
 }
 
@@ -362,6 +374,7 @@ I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:t
 - not reiheTheoBestanden: -> nova_erst_theo
 - not reiheNovaBestanden: -> nova_reihe
 - not lernkarteWasDroht: -> nova_karte
+- siegeSiliconBayNovaPartie == 0: -> nova_partie
 - ohrempfaengerGefunden: -> nova_danach
 - else: -> nova_alltag
 }
@@ -462,3 +475,23 @@ Screens need breaks too. I left mine at the academy. #sprecher:lin #stimmung:lae
 Theo sits on a bench at the harbor, counting the bollards. Twice. #sprecher:erzaehler
 Seven. Both times. That calms me down. #sprecher:theo #stimmung:nachdenklich
 -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Theo muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.theo_partie_danach.
+=== theo_partie ===
+{ausgangSiliconBayTheoPartie == "": You passed the quiz. Now I want to see if you can do it at the board too. A whole game.|Another one? My curve says I win this time.} #sprecher:theo #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("siliconBay.theoPartie")
+    -> END
++ [“Later.”]
+    -> END
+
+// Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Nova muss geschlagen werden, bevor
+// der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.nova_partie_danach.
+=== nova_partie ===
+{ausgangSiliconBayNovaPartie == "": Spotting traps is one thing. Now play someone who sets them.|Another? This time I'll set them better.} #sprecher:nova #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("siliconBay.novaPartie")
+    -> END
++ [“Later.”]
+    -> END

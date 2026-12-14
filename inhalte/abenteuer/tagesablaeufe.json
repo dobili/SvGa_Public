@@ -6931,9 +6931,9 @@
           "von": 9,
           "bis": 20,
           "karte": "siliconBay.hafen",
-          "feld": [30, 6],
+          "feld": [6, 29],
           "tut": "steht",
-          "blick": "rechts"
+          "blick": "links"
         },
         {
           "art": "zuhause",
@@ -6961,7 +6961,7 @@
           "von": 9,
           "bis": 20,
           "karte": "capitalArena.aussen",
-          "feld": [33, 35],
+          "feld": [38, 35],
           "tut": "steht",
           "blick": "rechts"
         },

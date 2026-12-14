@@ -97,6 +97,6 @@ The automaton's puppet holds its hands still above the board. It only plays agai
 
 === dolores_unterwegs ===
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
-Dolores leans against the edge of the stands, her star-covered coat around her shoulders, watching the string lights. #sprecher:erzaehler
+Dolores leans against the end of the spectator benches, her star-covered coat around her shoulders, watching the string lights. #sprecher:erzaehler
 The puppet is off duty. Tomorrow you can guess again. #sprecher:dolores #stimmung:laechelt
 -> END

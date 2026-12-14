@@ -13,14 +13,6 @@ const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
  * später aus einer anderen Quelle; bis dahin zeigt die App keines). Name steht in den Spieltexten.
  */
 const NOCH_OHNE_PORTRAET = new Set([
-  // Mitläufer der Bully-Cliquen (14.12.2026): Porträtblatt im privaten Paket (S3), ein
-  // öffentliches Ersatzbild wie zane.svg fehlt noch.
-  "dante",
-  "jojo",
-  "mika",
-  "brick",
-  "trey",
-  "sloane",
   "ada",
   "silas",
   "kettering",

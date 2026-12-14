@@ -97,7 +97,7 @@
     },
     {
       "moebel": "n6GluecksradBude",
-      "feld": [3, 17],
+      "feld": [4, 19],
       "id": "losbude"
     },
     {
@@ -108,7 +108,7 @@
     {
       "moebel": "mf3PokalKlein",
       "auf": "losbude",
-      "versatz": [18, 4]
+      "versatz": [11, 2]
     },
     {
       "moebel": "n1Laden",

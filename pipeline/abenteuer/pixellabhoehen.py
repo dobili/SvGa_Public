@@ -136,7 +136,8 @@ def messe(privat: Path) -> list[dict]:
         if not sued.exists():
             continue
         quelle = T.statistentyp(int(ordner.name[-2:])) if ordner.name.startswith("statist-") else ordner.name
-        hoehe = sichtbare_hoehe(sued)
+        # Pappkronen der Lebendschach-Kinder zählen nicht zur Körperhöhe (pixellabtabelle.HUTZEILEN).
+        hoehe = sichtbare_hoehe(sued) - T.HUTZEILEN.get(ordner.name, 0)
         # Ohne Export (owen, statist.bauer: alter Ordner) kein Faktor: Alter und Zeichnung unbekannt.
         gruppe = altersgruppe(quelle, texte[quelle]) if quelle in texte else "ohne Export"
         # Ausnahmen mit Grund (der Schiffskoch: die Mütze zählt nicht zur Körperhöhe).

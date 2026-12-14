@@ -219,6 +219,33 @@ export const PIXELRASTER: Readonly<Record<string, readonly string[]>> = {
 };
 
 /**
+ * Damestein für die Blindschach-Fassung „Damesteine“ (Wunsch des Autors, 14.12.2026): Jede Figur erscheint
+ * als runder Stein, Weiß und Schwarz in den Farben ihres Materials (materialien.ts) wie die anderen Figuren.
+ * Draufsicht mit etwas Tiefe: Oberseite mit Rillenring (Schatten), darunter der Rand als Schattenband.
+ * Kein FEN-Zeichen, weil der Stein für jede Figur steht; die App nimmt ihn statt figurenraster(…).
+ */
+export const DAMESTEIN: readonly string[] = [
+  "..................",
+  "..................",
+  "..................",
+  "......111111......",
+  "....1122222211....",
+  "...122222222221...",
+  "..12223333332221..",
+  "..12232222223221..",
+  "..12232222223221..",
+  "..12223333332221..",
+  "..12222222222221..",
+  "..11222222222211..",
+  "..13111111111131..",
+  "..13333333333331..",
+  "...133333333331...",
+  "....1111111111....",
+  "..................",
+  "..................",
+];
+
+/**
  * Das Raster einer Figur mit Kantenschatten: Ein Körperpixel direkt links neben dem Umriss wird
  * Schatten. So bekommt jede Figur eine Schattenseite rechts, ohne dass die Zeichnung sie trägt.
  *

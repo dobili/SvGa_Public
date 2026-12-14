@@ -524,39 +524,31 @@
       "maske_fein_von_hand": "Neues Bild aus Gemini (Jahrmarkt 13.12.2026): Sperre im Fußstreifen, wo das Bild deckt, Sortierlinie an der untersten deckenden Zeile (privat werkzeuge/jahrmarkt_ersatz.py)"
     },
     "n6GluecksradBude": {
-      "quelle": "spiel/eigene/gluecksrad_bude.png",
-      "breite": 80,
-      "hoehe": 80,
+      "quelle": "spiel/eigene/gluecksrad_bude_klein.png",
+      "breite": 48,
+      "hoehe": 48,
       "kollision": true,
       "art": "stand",
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
       "beschreibung": "Losbude mit Glücksrad von schräg oben: rot-weiß gestreiftes Stoffdach mit Tiefe, zwei Holzpfosten, Holztresen mit leerer Platte, an der Rückwand das Glücksrad mit acht bunten Feldern, rechte Seitenwand im Schatten (Gemini 17.11.2026, Auftrag 12 Variante A; ersetzt das Abziehbild n6BudeLose, Regel 10.71)",
-      "sortierlinie": 79,
+      "sortierlinie": 47,
       "maske_fein": [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################..",
-        "..################.."
+        "............",
+        "............",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########."
       ],
-      "maske_fein_von_hand": "Neue Bude von vorn (Gemini, Jahrmarkt 13.12.2026): ganz gesperrt unter der Markise auf voller Kastenbreite (auch die 6 px rechts neben dem Pfosten), damit hinter und neben ihr kein Gang und keine Nische bleibt (Befund des Kollisionsprüfers, Nische hinter botKiki); Kollision Katalog 13.12.2026 (Verifizierer, Nachtrag 559bc47): Sperre auf die Bildbreite (Spalten 2–17), die äußeren Spalten waren unsichtbare Wände; die Nische rechts hat S1 in der Szene geschlossen (7a3fc2d1a)"
+      "maske_fein_von_hand": "Bude auf 48 × 48 verkleinert (Befund 10 des Autors 14.12.2026, Tresen war höher als die Figur; werkzeuge/befunde_1412_bilder.py): ganz gesperrt unter der Markise auf der Kastenbreite (Spalten 1–10), wie vorher; davor Neue Bude von vorn (Gemini, Jahrmarkt 13.12.2026): ganz gesperrt unter der Markise auf voller Kastenbreite (auch die 6 px rechts neben dem Pfosten), damit hinter und neben ihr kein Gang und keine Nische bleibt (Befund des Kollisionsprüfers, Nische hinter botKiki); Kollision Katalog 13.12.2026 (Verifizierer, Nachtrag 559bc47): Sperre auf die Bildbreite (Spalten 2–17), die äußeren Spalten waren unsichtbare Wände; die Nische rechts hat S1 in der Szene geschlossen (7a3fc2d1a)"
     },
     "n6Gluecksrad": {
       "quelle": "spiel/eigene/gluecksrad.png",
@@ -750,6 +742,30 @@
         {"rechteck": [3, 31, 61, 38], "sortierlinie": 31},
         {"rechteck": [3, 38, 61, 46], "sortierlinie": 38}
       ]
+    },
+    "n15ZuschauerbankNord": {
+      "quelle": "spiel/eigene/zuschauerbank_nord.png",
+      "breite": 64,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "bank",
+      "blick": "oben",
+      "lauf": "waagrecht",
+      "zustand": "neu",
+      "stil": "einfach",
+      "hinweis": "Zuschauerbank vor der Bühne, von hinten gesehen: Lehne vorn (Süden), Sitz dahinter, wer sitzt, blickt nach Norden zur Bühne (Befund 4 des Autors 14.12.2026; ersetzt die Tribüne n15TribueneBlickOben, die wie gestapelte Bretter wirkte; Gemini J19, werkzeuge/jahrmarkt_ersatz.py). Mehrere Reihen stellt S1 hintereinander.",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "################",
+        "################",
+        "################",
+        "################"
+      ],
+      "maske_fein_von_hand": "Standfläche der Bank von hinten (Befund 4, 14.12.2026): vom Sitz (Zeile 14) bis zu den Füßen der Lehne (Zeile 31) über die ganze Breite gesperrt; Bild vergrößert angesehen",
+      "sortierlinie": 31
     },
     "n15TribueneBlickOben": {
       "quelle": "spiel/eigene/tribuene_blick_oben.png",

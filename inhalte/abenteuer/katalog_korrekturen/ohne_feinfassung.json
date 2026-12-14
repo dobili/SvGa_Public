@@ -89,7 +89,7 @@
     ],
     "LIMEZU": ["sb10KaffeebecherKlein", "sc8ChaletBlau", "sc8ChaletBraun"],
     "BLASSER": ["sb27Serverschrank"],
-    "FARBE": ["n6Schachautomat"],
+    "FARBE": ["n15ZuschauerbankNord", "n6Schachautomat"],
     "ROHBILD_1X": ["n6Buehne", "n6Karussell", "n6Riesenrad", "n9BuehneBegehbar"]
   }
 }

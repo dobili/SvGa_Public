@@ -164,6 +164,46 @@
     "statist.radler": {
       "sitzbild": false,
       "geschlecht": "m"
+    },
+    "statist.baeckerin": {
+      "sitzbild": true,
+      "geschlecht": "w"
+    },
+    "statist.buerokraft": {
+      "sitzbild": true,
+      "geschlecht": "w"
+    },
+    "statist.einkaeuferin": {
+      "sitzbild": true,
+      "geschlecht": "w"
+    },
+    "statist.gaertnerin": {
+      "sitzbild": true,
+      "geschlecht": "w"
+    },
+    "statist.handwerker": {
+      "sitzbild": true,
+      "geschlecht": "m"
+    },
+    "statist.lehrer": {
+      "sitzbild": true,
+      "geschlecht": "m"
+    },
+    "statist.oma-strick": {
+      "sitzbild": true,
+      "geschlecht": "w"
+    },
+    "statist.opa-windjacke": {
+      "sitzbild": true,
+      "geschlecht": "m"
+    },
+    "statist.sportler": {
+      "sitzbild": true,
+      "geschlecht": "m"
+    },
+    "statist.tourist": {
+      "sitzbild": true,
+      "geschlecht": "m"
     }
   },
   "vorrat": [

@@ -113,6 +113,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-wgm-tanaka": (1, 18, 30, "erwachsen"),
     "bot-wim-okafor": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-yusuf": (1, 14, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "brick": (1, 14, 30, "jugend"),  # Bully-Clique 14.12.2026 (neu gebaut, Kopf 44 %)
     "buck": (2, 14, 30, "erwachsen"),
     "calloway": (1, 13, 29, "alt"),
     "carla": (3, 13, 30, "jugend"),
@@ -121,6 +122,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "coach-delgado": (1, 14, 30, "erwachsen"),
     "coral": (5, 16, 26, "kind"),
     "dale": (5, 16, 29, "erwachsen"),
+    "dante": (1, 14, 30, "jugend"),  # Bully-Clique 14.12.2026 (neu gebaut, Kopf 44 %)
     "darlene": (2, 15, 29, "erwachsen"),
     "dash": (1, 15, 30, "erwachsen"),
     "delphine": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu, Gehen ohne Korb)
@@ -131,6 +133,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "dunmore": (1, 15, 30, "erwachsen"),
     "earl": (2, 14, 29, "erwachsen"),
     "edna": (1, 17, 30, "alt"),
+    "elias": (3, 14, 30, "erwachsen"),  # Blindschach 14.12.2026
     "emmett-bramwell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ezra": (1, 16, 30, "erwachsen"),
     "fenwick": (1, 15, 30, "erwachsen"),
@@ -154,6 +157,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "ines-harrow": (2, 13, 29, "erwachsen"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ivy": (6, 16, 26, "kind"),
     "joggerin": (3, 15, 29, "erwachsen"),
+    "jojo": (1, 14, 30, "jugend"),  # Bully-Clique 14.12.2026 (neu gebaut, Kopf 44 %)
     "jonah": (5, 16, 26, "kind"),
     "joss": (1, 14, 30, "erwachsen"),
     "juniper": (2, 15, 29, "erwachsen"),
@@ -167,6 +171,21 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "kira": (1, 14, 30, "jugend"),
     "kit": (1, 15, 30, "jugend"),
     "kowalczyk": (2, 15, 30, "erwachsen"),
+    "lebendschach-schwarz-bauer-a": (5, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-bauer-b": (3, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-bauer-c": (5, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-dame": (7, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-laeufer": (7, 17, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-springer": (8, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-schwarz-turm": (7, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-bauer-a": (5, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-bauer-b": (4, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-bauer-c": (5, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-dame": (8, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-koenig": (9, 17, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-laeufer": (8, 17, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-springer": (9, 17, 30, "kind"),  # Lebendschach 14.12., ohne Krone
+    "lebendschach-weiss-turm": (7, 16, 30, "kind"),  # Lebendschach 14.12., ohne Krone
     "lily": (6, 16, 26, "kind"),
     "lin": (2, 16, 29, "erwachsen"),
     "lou": (5, 18, 26, "kind"),
@@ -174,6 +193,8 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "mae": (4, 14, 26, "kind"),
     "mags": (1, 15, 30, "erwachsen"),
     "marcus": (1, 16, 30, "jugend"),
+    "marisol": (2, 13, 30, "erwachsen"),  # Blindschach 14.12.2026
+    "mika": (1, 14, 30, "jugend"),  # Bully-Clique 14.12.2026 (neu gebaut, Kopf 44 %)
     "mira": (5, 15, 26, "kind"),
     "mo": (2, 16, 29, "erwachsen"),
     "mutter": (1, 15, 30, "erwachsen"),
@@ -192,6 +213,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "owen": (5, 15, 26, "kind"),
     "patel": (1, 15, 30, "erwachsen"),
     "pepe": (3, 17, 30, "alt"),
+    "pip": (1, 14, 30, "kind"),  # Blindschach 14.12.2026
     "pops": (4, 16, 30, "erwachsen"),
     "postreiter": (4, 15, 30, "erwachsen"),
     "pratt": (1, 16, 30, "alt"),
@@ -210,15 +232,21 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "silas": (2, 15, 30, "alt"),
     "skater-jo": (1, 11, 30, "jugend"),
     "slick": (2, 15, 29, "erwachsen"),
+    "sloane": (1, 14, 30, "jugend"),  # Bully-Clique 14.12.2026 (neu gebaut, Kopf 44 %)
     "sol": (1, 15, 29, "erwachsen"),
     "statist.anglerin": (4, 16, 29, "erwachsen"),
     "statist.anzug": (1, 14, 30, "erwachsen"),
     "statist.arbeiter": (4, 15, 30, "erwachsen"),
     "statist.bademeister": (3, 14, 30, "erwachsen"),
+    "statist.baeckerin": (1, 13, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.bauer": (4, 16, 30, "erwachsen"),
+    "statist.buerokraft": (1, 13, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
+    "statist.einkaeuferin": (1, 14, 31, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.fahrer": (3, 15, 31, "erwachsen"),
     "statist.fischer": (3, 14, 30, "erwachsen"),
     "statist.frau": (1, 16, 30, "erwachsen"),
+    "statist.gaertnerin": (1, 14, 29, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
+    "statist.handwerker": (1, 14, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.hist": (4, 16, 30, "erwachsen"),
     "statist.hofhelfer": (1, 16, 30, "erwachsen"),
     "statist.holzfaeller": (4, 16, 30, "erwachsen"),
@@ -232,6 +260,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "statist.kindA": (5, 16, 26, "kind"),
     "statist.kindB": (5, 15, 26, "kind"),
     "statist.konzern": (2, 15, 29, "erwachsen"),
+    "statist.lehrer": (1, 13, 29, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.london-blumenmaedchen": (2, 16, 30, "jugend"),
     "statist.london-dame": (2, 14, 29, "erwachsen"),
     "statist.london-herr": (4, 15, 30, "erwachsen"),
@@ -240,13 +269,17 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "statist.maedchen": (5, 16, 26, "kind"),
     "statist.mann": (1, 16, 30, "erwachsen"),
     "statist.musik": (2, 16, 28, "erwachsen"),
+    "statist.oma-strick": (1, 14, 30, "alt"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
+    "statist.opa-windjacke": (1, 13, 30, "alt"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.radler": (3, 13, 30, "erwachsen"),
     "statist.radlerin": (4, 15, 30, "erwachsen"),
     "statist.ranger": (5, 15, 30, "erwachsen"),
     "statist.rentner": (4, 17, 30, "alt"),
     "statist.rentnerin": (1, 15, 30, "alt"),
     "statist.service": (2, 15, 30, "erwachsen"),
+    "statist.sportler": (1, 14, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.studentin": (1, 15, 30, "erwachsen"),
+    "statist.tourist": (1, 14, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.wanderer": (6, 18, 30, "erwachsen"),
     "tamsin": (5, 15, 26, "kind"),
     "teague": (2, 14, 28, "alt"),
@@ -255,6 +288,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "tilly": (1, 15, 29, "kind"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "tobias": (1, 17, 30, "erwachsen"),
     "tomas": (2, 14, 30, "jugend"),
+    "trey": (1, 14, 29, "jugend"),  # Bully-Clique 14.12.2026 (neu gebaut, Kopf 44 %)
     "turnierleiterin": (1, 15, 29, "erwachsen"),
     "victor": (1, 15, 30, "jugend"),
     "victor-pullover": (1, 13, 30, "jugend"),
@@ -263,6 +297,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "walt": (1, 13, 30, "erwachsen"),
     "wanderer": (6, 18, 30, "erwachsen"),
     "ward": (1, 15, 29, "alt"),
+    "wendell": (3, 14, 30, "alt"),  # Blindschach 14.12.2026
     "wren": (3, 12, 30, "erwachsen"),  # S3 12.12.2026, Scheitel unter dem Kletterhelm
     "zeitungsjunge": (5, 16, 26, "kind"),
     "zeitungsleser": (4, 16, 30, "erwachsen"),

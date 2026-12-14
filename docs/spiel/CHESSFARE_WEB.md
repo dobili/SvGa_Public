@@ -38,7 +38,10 @@ Im Code:
   `nurSpiel()` blendet Meldeart „Fehler im Buch“, Datenstand, Installationsseite, Ringfeier,
   Startanimation und Sprünge ins Buch aus. Dauertests: `src/i18n/fassungstext.test.ts` und in
   `abenteuer-chessfare.spec.ts` „kein Buch: …“ (Schirme aus „Daten und Rechtliches“, Ausnahmen
-  mit Grund im Test).
+  mit Grund im Test). Impressum und Datenschutz stehen im Spielbau ohne Buchteile da
+  (`src/startseite/spielrecht.ts`, Ersetzungen auf denselben Seiten, der Bau bricht ab, wenn eine
+  nicht genau einmal trifft); Manifest und Beschreibung von `/app/`: „Chessfare, das
+  Schach-Abenteuer“ (Entscheidung des Autors 14.12.2026).
 
 ## Einmalig einrichten (Autor, Cloudflare-Dashboard)
 

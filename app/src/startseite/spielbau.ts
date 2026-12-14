@@ -12,6 +12,7 @@
  */
 import type { Fassung } from "../pwa/fassung";
 import { SPIELNAME } from "../pwa/manifest";
+import { alsSpielrechtsseite } from "./spielrecht";
 
 /** Pfade der Seiten, wie Vite sie beim Bauen nennt. */
 export const STARTSEITE_PFAD = "/index.html";
@@ -61,7 +62,7 @@ export function alsSpielAppseite(html: string): string {
     ],
     [
       /<meta name="description" content="[^"]*" \/>/,
-      `<meta name="description" content="${SPIELNAME}, das Schach-Abenteuer zum Buch „Schach von Grund auf“" />`,
+      `<meta name="description" content="${SPIELNAME}, das Schach-Abenteuer" />`,
     ],
   ];
   return schritte.reduce(
@@ -79,8 +80,8 @@ export function alsSpielAppseite(html: string): string {
  * Ausgabe: das HTML, das Vite weiterverarbeitet.
  * Beispiel: („spiel“, „/index.html“, Startseite des Buches) → Inhalt von chessfare.html; ebenso
  * „/en/index.html“, dort mit den englischen Texten (texteInHtml nimmt für /en/ en.json).
- * Sonderfälle: Außer im Spielbau bleibt jede Seite unverändert; Impressum, Datenschutz und alle
- * übrigen Seiten bleiben es auch dort.
+ * Sonderfälle: Außer im Spielbau bleibt jede Seite unverändert; im Spielbau stehen Impressum und
+ * Datenschutz ohne Buchteile da (spielrecht.ts, 14.12.2026), alle übrigen Seiten bleiben.
  */
 export function seiteImBau(
   fassung: Fassung,
@@ -91,5 +92,5 @@ export function seiteImBau(
   if (fassung !== "spiel") return html;
   if (pfad === STARTSEITE_PFAD || pfad === ENGLISCHE_STARTSEITE_PFAD) return liesSpielstartseite();
   if (pfad === APPSEITE_PFAD) return alsSpielAppseite(html);
-  return html;
+  return alsSpielrechtsseite(pfad, html) ?? html;
 }

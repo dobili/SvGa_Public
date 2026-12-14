@@ -101,3 +101,23 @@ for (const eintrag of ["Deine Daten", "Über die App und Fehler melden", "Lizenz
     }
   });
 }
+
+for (const seite of ["/impressum/", "/datenschutz/"]) {
+  test(`kein Buch: ${seite} im Spielbau`, async ({ page }) => {
+    await page.goto(seite);
+    await expect(page).toHaveTitle(/– Chessfare$/);
+    expect(await buchzeilen(page)).toEqual([]);
+  });
+}
+
+test("kein Buch: Beschreibung im Manifest und auf /app/", async ({ page, request }) => {
+  const manifest = (await (await request.get("/manifest.webmanifest")).json()) as {
+    description: string;
+  };
+  expect(manifest.description).toBe("Chessfare, das Schach-Abenteuer");
+  await page.goto("/app/");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Chessfare, das Schach-Abenteuer",
+  );
+});

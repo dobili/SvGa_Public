@@ -1456,6 +1456,7 @@
       "typ": "statist",
       "feld": [36, 16],
       "eigenschaften": {
+        "rolle": "werk",
         "von": "36,16",
         "bis": "36,11",
         "tun": "trägt Kohle nach Hause",
@@ -1593,6 +1594,7 @@
       "typ": "statist",
       "feld": [54, 19],
       "eigenschaften": {
+        "rolle": "werk",
         "von": "54,19",
         "bis": "54,19",
         "tun": "trinkt Kaffee vor der Kantine",

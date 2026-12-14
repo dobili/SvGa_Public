@@ -83,8 +83,9 @@ describe("waehleStatistenbilder", () => {
       statist("strassenmusiker", 60, 0),
       statist("rentnerin", 80, 0),
     ]);
-    expect(bilder).toEqual([
-      "statist.konzern",
+    // Seit den zehn Statisten von S3 (14.12.2026) hat der Konzern zwei Bilder.
+    expect(["statist.konzern", "statist.buerokraft"]).toContain(bilder[0]);
+    expect(bilder.slice(1)).toEqual([
       "schiffskoch",
       "statist.fischer",
       "statist.musik",
@@ -102,12 +103,13 @@ describe("waehleStatistenbilder", () => {
   });
 
   it("stellt dasselbe Bild nicht nebeneinander, auch nicht neben ein Bild von Hand", () => {
+    const senioren = ["statist.rentner", "statist.opa-windjacke"];
     const [a, b] = waehleStatistenbilder([statist("rentner", 5, 5), statist("rentner", 7, 5)]);
-    expect(a).toBe("statist.rentner");
+    expect(senioren).toContain(a);
     expect(b).not.toBe(a);
     // Auch weit auseinander nicht dasselbe Bild: höchstens einmal je Karte (Befund des Autors 14.12.2026).
     const fern = waehleStatistenbilder([statist("rentner", 5, 5), statist("rentner", 6 + NAH, 5)]);
-    expect(fern[0]).toBe("statist.rentner");
+    expect(senioren).toContain(fern[0]);
     expect(fern[1]).not.toBe(fern[0]);
     // statist-10 ist eine Kopie des Rentners.
     const nebenHand = waehleStatistenbilder([
@@ -137,7 +139,7 @@ describe("waehleStatistenbilder", () => {
 
   it("achtet auf das Geschlecht und gibt Sitzenden ein Sitzbild", () => {
     expect(waehleStatistenbilder([statist("besucherin", 0, 0)])[0]).toMatch(
-      /^(statist\.studentin|mutter|statist\.jugend|statist\.rentnerin)$/,
+      /^(statist\.studentin|mutter|statist\.jugend|statist\.rentnerin|statist\.frau|statist\.einkaeuferin|statist\.buerokraft|statist\.oma-strick)$/,
     );
     const typen: Record<string, { sitzbild: boolean }> = rollen.typen;
     for (const name of ["gast1", "gast2", "gast3", "zuschauer", "kundin", "wartender"]) {

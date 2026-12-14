@@ -152,7 +152,7 @@ def test_keine_befunde_in_allen_szenen():
 
 # Stand 14.12.2026: 40 doppelte Statistenfiguren je Karte, weil manche Rollen zu wenige Bilder haben;
 # neue Statisten von S3 senken die Zahl. Nur senken (Ziel 0).
-OBERGRENZE_DOPPELT = 40
+OBERGRENZE_DOPPELT = 0
 
 
 def test_statistenfigur_hoechstens_einmal_je_karte():

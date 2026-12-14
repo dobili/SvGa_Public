@@ -14937,6 +14937,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "rolle",
+       "type": "string",
+       "value": "werk"
+      },
+      {
        "name": "von",
        "type": "string",
        "value": "36,16"
@@ -15362,6 +15367,11 @@
      "rotation": 0,
      "visible": true,
      "properties": [
+      {
+       "name": "rolle",
+       "type": "string",
+       "value": "werk"
+      },
       {
        "name": "von",
        "type": "string",

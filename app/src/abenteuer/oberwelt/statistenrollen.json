@@ -1,5 +1,5 @@
 {
-  "erklaerung": "Bild eines Statisten nach seiner Rolle statt nach dem Los (Kartenblick M05, 24.11.2026), gemeinsam für App (oberwelt/statistenwahl.ts) und Vorschau (pipeline/abenteuer/statistenwahl.py); beide rechnen gleich (Probe: statistenwahl.probe.json). typen: Bogen im Paket (figuren/<name>.png) mit sitzbild (hat zustaende/sitzstuhl) und geschlecht (w, m; fehlt es, passt das Bild zu beiden). vorrat: die 40 alten Bögen statist-01 … statist-40 und der Typ, dessen Kopie sie sind (pipeline/abenteuer/pixellabtabelle.py). regeln: der Reihe nach; die Eigenschaft rolle eines Statisten nennt eine Regel direkt, sonst gewinnt das längste Wort aus namen, das im kleingeschriebenen Namen steckt, sonst das längste aus tun im kleingeschriebenen tun, sonst gilt die Regel in sonst. typen einer Regel sind die passenden Bilder, ausweich die noch vertretbaren, wenn sonst dasselbe Bild daneben stünde. geschlecht: der Reihe nach Endungen und Anfänge des Namens bis zum ersten Großbuchstaben oder zur ersten Ziffer, der erste Treffer gilt (ist leer: kein Geschlecht, etwa Mehrzahl). Der Bauhelm (statist.arbeiter) steht nur in der Regel bau.",
+  "erklaerung": "Bild eines Statisten nach seiner Rolle statt nach dem Los (Kartenblick M05, 24.11.2026), gemeinsam für App (oberwelt/statistenwahl.ts) und Vorschau (pipeline/abenteuer/statistenwahl.py); beide rechnen gleich (Probe: statistenwahl.probe.json). typen: Bogen im Paket (figuren/<name>.png) mit sitzbild (hat zustaende/sitzstuhl) und geschlecht (w, m; fehlt es, passt das Bild zu beiden). vorrat: die 40 alten Bögen statist-01 … statist-40 und der Typ, dessen Kopie sie sind (pipeline/abenteuer/pixellabtabelle.py). regeln: der Reihe nach; die Eigenschaft rolle eines Statisten nennt eine Regel direkt, sonst gewinnt das längste Wort aus namen, das im kleingeschriebenen Namen steckt, sonst das längste aus tun im kleingeschriebenen tun, sonst gilt die Regel in sonst. typen einer Regel sind die passenden Bilder, ausweich die noch vertretbaren, wenn sonst dasselbe Bild daneben stünde. geschlecht: der Reihe nach Endungen und Anfänge des Namens bis zum ersten Großbuchstaben oder zur ersten Ziffer, der erste Treffer gilt (ist leer: kein Geschlecht, etwa Mehrzahl). Der Bauhelm (statist.arbeiter) steht nur in der Regel bau. Zehn Typen von S3 (14.12.2026, Befund 2: dieselbe Figur höchstens einmal je Karte) sind in die Regeln verteilt: Bäckerin im Service, Gärtnerin auf dem Land, Handwerker bei Fahrer und Werk, Sportler beim Sport, Tourist unterwegs, Lehrer bei den Herren, Oma und Opa bei den Senioren, Bürokraft und Einkäuferin im Alltag.",
   "typen": {
     "statist.anzug": {
       "sitzbild": true,
@@ -304,7 +304,7 @@
       "rolle": "bau",
       "zweck": "Bau, Werk, Hafen und Gleis: der einzige Platz für Bauhelm und Warnweste.",
       "typen": ["statist.arbeiter"],
-      "ausweich": ["statist.fahrer"],
+      "ausweich": ["statist.handwerker", "statist.fahrer"],
       "namen": [
         "bauarbeiter",
         "arbeiter",
@@ -326,16 +326,28 @@
     {
       "rolle": "werk",
       "zweck": "Leute vom Werk nach der Schicht (Kantine Ironwood): blaue Arbeitskleidung, kein Helm. Nur über die Eigenschaft rolle.",
-      "typen": ["statist.fahrer"],
-      "ausweich": ["statist.jugend", "statist.rentner", "mutter", "statist.studentin"],
+      "typen": ["statist.fahrer", "statist.handwerker"],
+      "ausweich": [
+        "statist.jugend",
+        "statist.rentner",
+        "mutter",
+        "statist.studentin",
+        "statist.opa-windjacke"
+      ],
       "namen": [],
       "tun": []
     },
     {
       "rolle": "land",
       "zweck": "Hof, Feld, Garten und Marktstand: Strohhut und Latzhose.",
-      "typen": ["statist.bauer", "statist.hofhelfer"],
-      "ausweich": ["statist.rentnerin", "statist.rentner", "mutter", "statist.service"],
+      "typen": ["statist.bauer", "statist.hofhelfer", "statist.gaertnerin"],
+      "ausweich": [
+        "statist.rentnerin",
+        "statist.rentner",
+        "mutter",
+        "statist.service",
+        "statist.oma-strick"
+      ],
       "namen": [
         "bauer",
         "baeuerin",
@@ -352,7 +364,8 @@
         "fraumitpferden",
         "laubharker",
         "holzhacker",
-        "holzfaeller"
+        "holzfaeller",
+        "gaertnerin"
       ],
       "tun": []
     },
@@ -378,8 +391,8 @@
     {
       "rolle": "fahrer",
       "zweck": "Blaue Arbeitskleidung mit Mütze und Tasche: Fahrer, Post, Tankstelle, Werkstatt, Hausmeister.",
-      "typen": ["statist.fahrer"],
-      "ausweich": ["schaffner", "statist.jugend"],
+      "typen": ["statist.fahrer", "statist.handwerker"],
+      "ausweich": ["schaffner", "statist.jugend", "statist.opa-windjacke"],
       "namen": [
         "fahrer",
         "trucker",
@@ -400,7 +413,7 @@
       "rolle": "wasser",
       "zweck": "Angeln und Fischen: Ölzeug und Angel.",
       "typen": ["statist.fischer", "statist.anglerin"],
-      "ausweich": ["statist.wanderer", "statist.rentner"],
+      "ausweich": ["statist.wanderer", "statist.rentner", "statist.tourist"],
       "namen": ["angler", "fischer", "netzflicker", "bootsbauer", "kahnmaler", "muschelsammler"],
       "tun": ["angelt"]
     },
@@ -449,7 +462,7 @@
       "rolle": "jugend",
       "zweck": "Jugendliche: Mütze und Kapuzenpulli.",
       "typen": ["statist.jugend"],
-      "ausweich": ["statist.studentin", "statist.kindB", "statist.kindA"],
+      "ausweich": ["statist.studentin", "statist.kindB", "statist.kindA", "statist.sportler"],
       "namen": ["schueler", "teenager", "sprayer", "praktikant", "skater", "fans"],
       "tun": ["mit kapuze"]
     },
@@ -457,7 +470,7 @@
       "rolle": "konzern",
       "zweck": "Büro und Technik in Silicon Bay: heller Anzug, Tablet.",
       "typen": ["statist.konzern"],
-      "ausweich": ["statist.anzug", "statist.studentin"],
+      "ausweich": ["statist.buerokraft", "statist.anzug", "statist.studentin"],
       "namen": [
         "entwicklerin",
         "empfangsdame",
@@ -473,7 +486,7 @@
       "rolle": "musik",
       "zweck": "Wer ein Instrument spielt.",
       "typen": ["statist.musik"],
-      "ausweich": ["statist.jugend", "statist.studentin"],
+      "ausweich": ["statist.jugend", "statist.studentin", "statist.lehrer"],
       "namen": ["musik", "gitarrist", "geigerin", "band", "mundharmonika", "saenger"],
       "tun": ["spielt gitarre", "spielt saxofon", "spielt akkordeon", "spielt fiedel"]
     },
@@ -524,7 +537,7 @@
       "rolle": "seniorin",
       "zweck": "Ältere Frau.",
       "typen": ["statist.rentnerin"],
-      "ausweich": ["mutter"],
+      "ausweich": ["statist.oma-strick", "mutter"],
       "namen": ["rentnerin", "oma", "grossmutter"],
       "tun": []
     },
@@ -532,7 +545,7 @@
       "rolle": "senior",
       "zweck": "Älterer Mann.",
       "typen": ["statist.rentner"],
-      "ausweich": ["wanderer", "statist.anzug"],
+      "ausweich": ["statist.opa-windjacke", "wanderer", "statist.anzug"],
       "namen": [
         "rentner",
         "opa",
@@ -556,14 +569,14 @@
       "rolle": "koch",
       "zweck": "Küche: Kochmütze und Kelle.",
       "typen": ["schiffskoch"],
-      "ausweich": ["statist.service", "kellner"],
+      "ausweich": ["statist.service", "kellner", "statist.baeckerin"],
       "namen": ["koch", "metzger", "baecker", "hotdogverkaeufer", "imbissverkaeufer"],
       "tun": []
     },
     {
       "rolle": "service",
       "zweck": "Bedienung und Verkauf: Schürze.",
-      "typen": ["statist.service"],
+      "typen": ["statist.service", "statist.baeckerin"],
       "ausweich": ["kellner", "mutter"],
       "namen": [
         "kellnerin",
@@ -585,14 +598,14 @@
       "rolle": "buch",
       "zweck": "Lesen, Lernen, Schreiben: Brille, Jacke, Buch.",
       "typen": ["statist.studentin"],
-      "ausweich": ["mutter", "statist.jugend"],
+      "ausweich": ["mutter", "statist.jugend", "statist.buerokraft"],
       "namen": ["student", "leserin", "bibliothekarin", "lehrerin", "reporterin", "schachlehrerin"],
       "tun": []
     },
     {
       "rolle": "herr",
       "zweck": "Herr im Anzug: Lehrer, Händler alter Schule, Reporter.",
-      "typen": ["statist.anzug"],
+      "typen": ["statist.anzug", "statist.lehrer"],
       "ausweich": ["statist.rentner", "statist.jugend"],
       "namen": [
         "lehrer",
@@ -609,8 +622,15 @@
     {
       "rolle": "unterwegs",
       "zweck": "Draußen unterwegs: Rucksack, Mütze, Wanderstock.",
-      "typen": ["statist.wanderer", "wanderer"],
-      "ausweich": ["joggerin", "statist.studentin", "statist.jugend"],
+      "typen": ["statist.wanderer", "wanderer", "statist.tourist"],
+      "ausweich": [
+        "joggerin",
+        "statist.studentin",
+        "statist.jugend",
+        "statist.lehrer",
+        "statist.einkaeuferin",
+        "statist.opa-windjacke"
+      ],
       "namen": [
         "wander",
         "tourist",
@@ -632,7 +652,7 @@
     {
       "rolle": "sport",
       "zweck": "Sportkleidung.",
-      "typen": ["joggerin"],
+      "typen": ["joggerin", "statist.sportler"],
       "ausweich": ["statist.jugend", "statist.studentin"],
       "namen": ["jogger", "schwimmerin", "paddlerin"],
       "tun": []
@@ -648,10 +668,30 @@
         "statist.rentnerin",
         "statist.rentner",
         "statist.mann",
-        "statist.frau"
+        "statist.frau",
+        "statist.einkaeuferin",
+        "statist.buerokraft",
+        "statist.oma-strick",
+        "statist.opa-windjacke"
       ],
-      "ausweich": ["statist.wanderer", "joggerin"],
-      "namen": ["kinderwagen", "brueckenbauer", "picknickvater", "vater", "kiebitz"],
+      "ausweich": [
+        "statist.wanderer",
+        "joggerin",
+        "statist.lehrer",
+        "statist.tourist",
+        "statist.handwerker",
+        "statist.gaertnerin",
+        "statist.sportler"
+      ],
+      "namen": [
+        "kinderwagen",
+        "brueckenbauer",
+        "picknickvater",
+        "vater",
+        "kiebitz",
+        "einkaeufer",
+        "einkaeuferin"
+      ],
       "tun": []
     }
   ]

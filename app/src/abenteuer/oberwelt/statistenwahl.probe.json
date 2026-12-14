@@ -62,7 +62,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.service"
+          "erwartet": "statist.baeckerin"
         },
         {
           "name": "tourist",
@@ -72,7 +72,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "wanderer"
+          "erwartet": "statist.wanderer"
         },
         {
           "name": "rentnerin",
@@ -122,7 +122,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.anzug"
+          "erwartet": "statist.lehrer"
         },
         {
           "name": "vater",
@@ -132,7 +132,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.rentner"
+          "erwartet": "statist.opa-windjacke"
         },
         {
           "name": "schuelerin",
@@ -142,7 +142,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.jugend"
+          "erwartet": "statist.sportler"
         },
         {
           "name": "autogrammjunge",
@@ -250,9 +250,9 @@
           "y": 16,
           "tun": "trägt Kohle nach Hause",
           "bild": null,
-          "rolle": null,
+          "rolle": "werk",
           "sitzt": false,
-          "erwartet": "mutter"
+          "erwartet": "statist.jugend"
         },
         {
           "name": "taubenfuetterer",
@@ -282,7 +282,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.fahrer"
+          "erwartet": "statist.handwerker"
         },
         {
           "name": "rangierer",
@@ -292,7 +292,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.arbeiter"
+          "erwartet": "statist.fahrer"
         },
         {
           "name": "lieferfahrer",
@@ -322,7 +322,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.jugend"
+          "erwartet": "statist.studentin"
         },
         {
           "name": "busfahrerin",
@@ -340,9 +340,9 @@
           "y": 17,
           "tun": "trinkt Kaffee vor der Kantine",
           "bild": null,
-          "rolle": null,
+          "rolle": "werk",
           "sitzt": false,
-          "erwartet": "statist.arbeiter"
+          "erwartet": "mutter"
         },
         {
           "name": "nachbar",
@@ -362,7 +362,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.hofhelfer"
+          "erwartet": "statist.gaertnerin"
         },
         {
           "name": "marktstand2",
@@ -372,7 +372,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.bauer"
+          "erwartet": "statist.hofhelfer"
         },
         {
           "name": "marktstand3",
@@ -382,7 +382,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.rentnerin"
+          "erwartet": "statist.bauer"
         },
         {
           "name": "marktstand4",
@@ -392,7 +392,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.service"
+          "erwartet": "statist.rentnerin"
         },
         {
           "name": "marktstand5",
@@ -402,7 +402,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "mutter"
+          "erwartet": "statist.service"
         },
         {
           "name": "marktstand6",
@@ -412,7 +412,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.hofhelfer"
+          "erwartet": "statist.oma-strick"
         }
       ]
     },
@@ -447,7 +447,7 @@
           "bild": null,
           "rolle": "werk",
           "sitzt": true,
-          "erwartet": "statist.fahrer"
+          "erwartet": "statist.handwerker"
         },
         {
           "name": "gast2",
@@ -457,7 +457,7 @@
           "bild": null,
           "rolle": "werk",
           "sitzt": true,
-          "erwartet": "statist.jugend"
+          "erwartet": "statist.fahrer"
         },
         {
           "name": "gast3",
@@ -467,7 +467,7 @@
           "bild": null,
           "rolle": "werk",
           "sitzt": true,
-          "erwartet": "statist.rentner"
+          "erwartet": "statist.jugend"
         },
         {
           "name": "gast4",
@@ -477,7 +477,7 @@
           "bild": null,
           "rolle": "werk",
           "sitzt": true,
-          "erwartet": "mutter"
+          "erwartet": "statist.rentner"
         },
         {
           "name": "gast5",
@@ -487,7 +487,7 @@
           "bild": null,
           "rolle": "werk",
           "sitzt": true,
-          "erwartet": "statist.studentin"
+          "erwartet": "mutter"
         },
         {
           "name": "gast6",
@@ -497,7 +497,7 @@
           "bild": null,
           "rolle": "werk",
           "sitzt": true,
-          "erwartet": "statist.fahrer"
+          "erwartet": "statist.studentin"
         },
         {
           "name": "gast7",
@@ -507,7 +507,7 @@
           "bild": null,
           "rolle": "werk",
           "sitzt": true,
-          "erwartet": "statist.jugend"
+          "erwartet": "statist.opa-windjacke"
         },
         {
           "name": "feiergast1",
@@ -517,7 +517,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.rentnerin"
+          "erwartet": "statist.oma-strick"
         },
         {
           "name": "feiergast2",
@@ -527,7 +527,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.frau"
+          "erwartet": "statist.anzug"
         },
         {
           "name": "feiergast3",
@@ -537,7 +537,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.mann"
+          "erwartet": "statist.rentnerin"
         },
         {
           "name": "feiergast4",
@@ -547,7 +547,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.anzug"
+          "erwartet": "statist.mann"
         },
         {
           "name": "feiergast5",
@@ -557,7 +557,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.wanderer"
+          "erwartet": "statist.frau"
         },
         {
           "name": "feiergast6",
@@ -567,7 +567,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "joggerin"
+          "erwartet": "statist.einkaeuferin"
         },
         {
           "name": "feiergast7",
@@ -577,7 +577,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.studentin"
+          "erwartet": "statist.buerokraft"
         },
         {
           "name": "feiergast8",
@@ -587,7 +587,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.rentner"
+          "erwartet": "statist.wanderer"
         },
         {
           "name": "feiergast9",
@@ -597,7 +597,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "mutter"
+          "erwartet": "joggerin"
         },
         {
           "name": "feiergast10",
@@ -607,7 +607,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.mann"
+          "erwartet": "statist.lehrer"
         },
         {
           "name": "feiergast11",
@@ -617,7 +617,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.jugend"
+          "erwartet": "statist.tourist"
         },
         {
           "name": "feiergast12",
@@ -627,7 +627,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.studentin"
+          "erwartet": "statist.gaertnerin"
         }
       ]
     },
@@ -732,7 +732,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.anglerin"
+          "erwartet": "statist.tourist"
         },
         {
           "name": "frauMitBesen",
@@ -752,7 +752,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.mann"
+          "erwartet": "statist.opa-windjacke"
         },
         {
           "name": "mannMitSchubkarre",
@@ -812,7 +812,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.service"
+          "erwartet": "statist.baeckerin"
         },
         {
           "name": "lkwFahrer",
@@ -822,7 +822,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.fahrer"
+          "erwartet": "statist.handwerker"
         },
         {
           "name": "rentnerinnen",
@@ -867,7 +867,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.studentin"
+          "erwartet": "statist.sportler"
         },
         {
           "name": "schueler4",
@@ -877,7 +877,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.kindA"
+          "erwartet": "statist.studentin"
         },
         {
           "name": "empfangsdame",
@@ -1037,7 +1037,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.frau"
+          "erwartet": "statist.jugend"
         },
         {
           "name": "vogelbeobachterin",
@@ -1067,7 +1067,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.jugend"
+          "erwartet": "statist.kindB"
         },
         {
           "name": "brueckenbauer1",
@@ -1087,7 +1087,7 @@
           "bild": null,
           "rolle": "jugend",
           "sitzt": true,
-          "erwartet": "statist.kindB"
+          "erwartet": "statist.sportler"
         },
         {
           "name": "brueckenbauer3",
@@ -1097,7 +1097,7 @@
           "bild": null,
           "rolle": "unterwegs",
           "sitzt": true,
-          "erwartet": "statist.studentin"
+          "erwartet": "statist.tourist"
         },
         {
           "name": "brueckenbauer4",
@@ -1117,7 +1117,7 @@
           "bild": null,
           "rolle": "unterwegs",
           "sitzt": true,
-          "erwartet": "statist.wanderer"
+          "erwartet": "statist.lehrer"
         },
         {
           "name": "brueckenbauer6",
@@ -1127,7 +1127,7 @@
           "bild": null,
           "rolle": "unterwegs",
           "sitzt": true,
-          "erwartet": "wanderer"
+          "erwartet": "statist.opa-windjacke"
         }
       ]
     }

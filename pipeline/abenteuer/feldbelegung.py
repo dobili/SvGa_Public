@@ -122,11 +122,13 @@ def ablauffunde(daten: Path = DATEN) -> list[Fund]:
     """Befund „ablauf“: zwei Stationen zur selben Stunde auf einem Feld, oder auf einem Festen."""
     ablaeufe = json.loads((daten / "tagesablaeufe.json").read_text(encoding="utf-8"))["figuren"]
     gesehen: dict[str, Fund] = {}
+    blockfiguren = {b["figur"] for a in ablaeufe.values() for b in a.get("bloecke") or [] if "figur" in b}
     for ort in lade_orte(daten):
         for angabe in ort["karten"]:
-            # Wer ohne Tagesablauf auf der Grundkarte steht, steht dort immer.
+            # Wer ohne Tagesablauf auf der Grundkarte steht, steht dort immer; Objektnamen aus `figur`
+            # eines Blocks (Sol am Drachentisch als solFest, 13.12.2026) gehören zu ihrer Person.
             feste = {
-                feld: [n for n in namen if n not in ablaeufe]
+                feld: [n for n in namen if n not in ablaeufe and n not in blockfiguren]
                 for feld, namen in stehende(_objekte(daten / angabe["datei"])).items()
             }
             for stunde in STUNDEN:

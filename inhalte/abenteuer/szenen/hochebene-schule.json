@@ -83,8 +83,14 @@
       "feld": [44, 3]
     },
     {
-      "moebel": "hb7Basketballkorb",
-      "feld": [50, 2]
+      "moebel": "hb7BasketballkorbOben",
+      "feld": [49, 0],
+      "versatz": [1, 0]
+    },
+    {
+      "moebel": "hb7BasketballkorbUnten",
+      "feld": [49, 11],
+      "versatz": [1, 10]
     },
     {
       "moebel": "hb7Schaukel",
@@ -524,14 +530,14 @@
   "ausloeser": [
     {
       "name": "turnhalleTuer",
-      "feld": [11, 15],
+      "feld": [11, 16],
       "eigenschaften": {
         "durchgang": "oben"
       }
     },
     {
       "name": "turnhalleTuer",
-      "feld": [12, 15],
+      "feld": [12, 16],
       "eigenschaften": {
         "durchgang": "oben"
       }

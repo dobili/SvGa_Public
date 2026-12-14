@@ -20,6 +20,10 @@ from pipeline.abenteuer.kartenbau import INHALTE
 
 ORDNER = ("", "blatt", "gross")
 
+# Bestellt, noch nicht geliefert (nur kürzer werden). Die Varianten-Gegner hat S3 am 13.12.2026
+# geliefert.
+WARTET_AUF_BILD: set[str] = set()
+
 
 def kebab(name: str) -> str:
     """camelCase als kebab-case wie die App (``coachDelgado`` → ``coach-delgado``)."""
@@ -46,7 +50,7 @@ def befunde(privat: Path) -> list[str]:
     aus = []
     for gegner in daten.get("gegner", daten) if isinstance(daten, dict) else daten:
         name = kebab(gegner.get("portraet", "").removeprefix("portraets/").removesuffix(".svg"))
-        if name and name not in vorhanden:
+        if name and name not in vorhanden and name not in WARTET_AUF_BILD:
             aus.append(f"{gegner['kennung']}: {name} ohne Porträt und ohne Figur")
     return aus
 

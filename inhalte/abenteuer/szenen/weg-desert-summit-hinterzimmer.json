@@ -181,5 +181,9 @@
     "modern",
     "laendlich",
     "schule"
+  ],
+  "sperren": [
+    [3, 5],
+    [6, 5]
   ]
 }

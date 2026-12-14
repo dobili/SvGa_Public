@@ -13,6 +13,11 @@ _AUFTRITT = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    # 13.12.2026 (S1, Befund des Autors Erinnerung London): Kieseritzky läuft mit #gehe zur Südtür.
+    "vor_dem_sprung_figur:londonTelegrafGesehen:erinnerung-london.rueckkehr_telegraf@erinnerungLondon.kaffeehaus": (  # noqa: E501
+        "Kieseritzky geht in derselben Zeile mit #gehe in den Übergang tuer und blendet dort aus; die "
+        "Variable steht erst am Ende des Knotens (regeln/auftritt.ts)"
+    ),
     # Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): {rivale} an der Talstation.
     "unter_den_fuessen_figur:ankunftSummitGesehen:summit-city-aussen.ankunft_summit@summitCity.aussen": (
         "victorAnkunft geht im Gespräch mit #gehe in den Übergang seilbahnTal und blendet dort aus, bevor "
@@ -84,6 +89,11 @@ GEPRUEFT: dict[str, str] = {
         "offenen Stollen."
     ),
     "unter_den_fuessen_figur:diplomFertig:hochebene.diplom_ende@hochebene.schule": (_AUFTRITT),
+    # 13.12.2026 (S1): Wren und Tess stehen erst nach der Versöhnung am Felsbogen (wenn in orte.json).
+    "unter_den_fuessen_figur:versoehnungGesehen:weg-delacroix-desert.versoehnung_abend@wegDelacroixDesert.felsbogen": (  # noqa: E501
+        "Die Seilschaft kommt nach dem Gespräch sichtbar durch den nächsten Übergang an den Bogen "
+        "(regeln/auftritt.ts); ihr Ereignis beginnt erst, wenn der Held sie anspricht"
+    ),
     "unter_den_fuessen_figur:diplomtagAufgebaut:hochebene.diplomtag_aufgebaut@hochebene.schule": (_AUFTRITT),
     "vor_dem_sprung_figur:abschiedPortDelacroixGesehen:port-delacroix-aussen.abschied_mama@portDelacroix.aussen": (  # noqa: E501 (Schlüssel)
         _AUFTRITT

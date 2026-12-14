@@ -939,9 +939,8 @@
       "ort": "riverton",
       "haupt": false,
       "start": {
-        "art": "ort",
-        "karte": "riverton.bahnhofshalle",
-        "ausloeser": "grosseUhr"
+        "art": "dialog",
+        "knoten": "riverton-bahnhofshalle.uhr_schlag"
       },
       "schritte": [
         {
@@ -963,7 +962,27 @@
               "art": "muenzen",
               "anzahl": 20
             }
+          ],
+          "umwege": [
+            {
+              "wenn": "nicht bildschirmtischeGesehen",
+              "ziel": {
+                "karte": "riverton.aussen",
+                "objekt": "bildschirmtische"
+              }
+            }
           ]
+        },
+        {
+          "text": "quest.flashbackLondon.schritt2",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "erinnerung-london.rueckkehr_zurueck"
+          },
+          "ziel": {
+            "karte": "erinnerungLondon.kaffeehaus",
+            "objekt": "rueckkehr"
+          }
         }
       ]
     },
@@ -2708,16 +2727,7 @@
           "ziel": {
             "karte": "summitCity.bergstation",
             "objekt": "victor"
-          },
-          "umwege": [
-            {
-              "wenn": "brueckeBergGebeten und nicht brueckeBergGesehen",
-              "ziel": {
-                "karte": "summitCity.bergstation",
-                "objekt": "aussicht"
-              }
-            }
-          ]
+          }
         },
         {
           "text": "quest.summitEndspiel.schritt7",

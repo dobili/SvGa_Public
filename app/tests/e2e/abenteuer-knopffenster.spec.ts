@@ -65,10 +65,10 @@ const FENSTER: readonly Fenster[] = [
     knopf: "#pflicht",
   },
   {
-    // ◀ ▶ und „Weiter“ in einer Reihe, die unten klebt (Vorfuehrung.tsx): Vorher klebte „Weiter“
-    // allein und deckte ◀ ▶ halb zu (Befund des Autors, 10.12.2026, Goldmünzen-Partie).
+    // Aufbau wie Vorfuehrung.tsx (Befund des Autors 13.12.2026): Text, darunter ◀ ▶, darunter
+    // „Weiter“; das Brett so groß, dass alles ohne Rollen Platz hat (vorfuehrung.css).
     name: "vorfuehrung",
-    html: `<section class="abenteuer-ergebnis abenteuer-vorfuehrung" role="dialog"><p>${LANG.slice(0, 200)}</p><div style="width:min(100%,90vh);aspect-ratio:1;background:#b89a5e"></div><p>${LANG.slice(0, 120)}</p><div class="knopfreihe knopfzeile abenteuer-vorfuehrung-steuer"><button type="button" class="chip" id="zurueck">◀</button><button type="button" class="chip" id="vor">▶</button><button type="button" class="knopf-zweit" id="pflicht">Weiter</button></div></section>`,
+    html: `<section class="abenteuer-ergebnis abenteuer-vorfuehrung abenteuer-vorfuehrung-folge" role="dialog"><p class="abenteuer-vorfuehrung-titel"><strong>${LANG.slice(0, 40)}</strong></p><div class="abenteuer-vorfuehrung-brett"><div style="aspect-ratio:1;background:#b89a5e"></div></div><div class="abenteuer-vorfuehrung-seite"><p class="abenteuer-vorfuehrung-satz">${LANG.slice(0, 120)}</p><div class="abenteuer-vorfuehrung-steuer"><button type="button" class="chip" id="zurueck">◀</button><button type="button" class="chip" id="vor">▶</button></div><div class="abenteuer-vorfuehrung-fuss"><button type="button" class="knopf-zweit" id="pflicht">Weiter</button></div></div></section>`,
     knopf: "#pflicht",
     auch: "#zurueck, #vor",
   },

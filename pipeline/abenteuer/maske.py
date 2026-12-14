@@ -28,3 +28,28 @@ def maskenfelder(angabe: dict) -> set[tuple[int, int]]:
     oben = 1 if reihen > 1 else 0
     unten = reihen - angabe.get("frei_unten", 0)
     return {(x, y) for x in range(spalten) for y in range(oben, unten)}
+
+
+def standfelder(stueck: dict) -> set[tuple[int, int]]:
+    """Kacheln, in denen ein gesetztes Möbel wirklich sperrt (Karte, Spalte und Reihe).
+
+    Warum: Mit ``maske_fein`` und Versatz sperrt ein Möbel pixelgenau; die grobe Maske rundet auf ganze
+    Kacheln ab der linken oberen Ecke. Der Schachtisch in der Hütte von Summit City (13.12.2026)
+    sperrte so scheinbar den Stuhl der Spielerin daneben. Eine Kachel zählt, wenn die Mitte einer
+    gesperrten Feinzelle in ihr liegt. Ohne ``maske_fein`` die grobe Regel (maskenfelder).
+    Beispiel: Tisch bei x 28, Feinspalten 5 bis 7 (4 px) → Mitten 50, 54, 58 → nur Kachel 3.
+    """
+    if not stueck["kollision"]:
+        return set()
+    fein = stueck.get("maske_fein")
+    if not fein:
+        x0, y0 = stueck["x"] // K, stueck["y"] // K
+        return {(x0 + a, y0 + b) for a, b in maskenfelder(stueck)}
+    zeilen = fein.split("/") if isinstance(fein, str) else fein
+    breite, hoehe = stueck["breite"] / len(zeilen[0]), stueck["hoehe"] / len(zeilen)
+    return {
+        (int((stueck["x"] + (i + 0.5) * breite) // K), int((stueck["y"] + (j + 0.5) * hoehe) // K))
+        for j, zeile in enumerate(zeilen)
+        for i, z in enumerate(zeile)
+        if z == "#"
+    }

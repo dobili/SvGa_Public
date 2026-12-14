@@ -50,6 +50,8 @@ VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR varianteDracheGelernt = false
 VAR drachenschuppeGefunden = false
+// Aus summit-city-huette.ink: Nach dem Fest bietet Sol die Drachenpartie auf dem Gipfelfelsen an (13.12.2026).
+VAR drachenfestVorbei = false
 VAR abschiedSummitGesehen = false
 // Aus summit-city-huette.ink: Ward nennt am vierten Abend das Drachenfest (nur gelesen).
 VAR wardBleibGesehen = false
@@ -139,6 +141,10 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
     }
     ~ beginnePartie("summitCity.sol")
     -> END
++ {drachenfestVorbei} [„Eine mit dem Drachen.“]
+    Sol zieht den Drachen aus der Jackentasche. Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    ~ beginnePartie("summitCity.dracheSol")
+    -> END
 + [„Nicht jetzt.“]
     Der Felsen läuft nicht weg. Die Wolken schon. #sprecher:sol #stimmung:laechelt
     -> END
@@ -160,6 +166,10 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.sol")
     -> END
++ {drachenfestVorbei} [„Eine mit dem Drachen.“]
+    Sol zieht den Drachen aus der Jackentasche. Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    ~ beginnePartie("summitCity.dracheSol")
+    -> END
 + [„Ich steige ab.“]
     Langsam abwärts. Abwärts passieren die Unfälle. #sprecher:sol #stimmung:nachdenklich
     -> END
@@ -169,6 +179,10 @@ Gewitter. Ich hab dich gewarnt. #sprecher:sol #stimmung:lacht
 Noch mal, bevor es regnet? #sprecher:sol #stimmung:lacht
 + [„Revanche.“]
     ~ beginnePartie("summitCity.sol")
+    -> END
++ {drachenfestVorbei} [„Eine mit dem Drachen.“]
+    Sol zieht den Drachen aus der Jackentasche. Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Nicht jetzt.“]
     -> END
@@ -181,6 +195,10 @@ Remis. Der Bauer ist nicht oben angekommen. #sprecher:sol #stimmung:laechelt
 Noch mal, bevor es regnet? #sprecher:sol #stimmung:laechelt
 + [„Revanche.“]
     ~ beginnePartie("summitCity.sol")
+    -> END
++ {drachenfestVorbei} [„Eine mit dem Drachen.“]
+    Sol zieht den Drachen aus der Jackentasche. Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Nicht jetzt.“]
     -> END

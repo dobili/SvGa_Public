@@ -870,6 +870,9 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "hinweis": "Diner-Speisewagen von schräg oben mit gewölbtem Dach (ersetzt das flache diner_wagen, Regel 10.71). Das Bild ist 66 Pixel hoch: mit versatz [0, 14] setzen, dann liegt die Unterkante mit der Trittstufe auf der Kachelgrenze und die Doppeltür (Pixel 71 bis 89) über den Türfeldern; gesperrt sind dann die vier Kachelreihen des Wagens, die Reihe davor bleibt frei",
+      "maske": ["..........", "##########", "##########", "####.#####"],
+      "sortierlinie": 48,
+      "boden_bereiche": [[66, 54, 90, 56]],
       "maske_fein": [
         "........................................",
         "........................................",
@@ -883,15 +886,12 @@
         "########################################",
         "########################################",
         "########################################",
-        "#################....###################",
+        "########################################",
         "#################....###################",
         "................#....#..................",
         "........................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["..........", "##########", "##########", "####.#####"],
-      "sortierlinie": 48,
-      "boden_bereiche": [[66, 54, 90, 56]]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (4 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "wds6Motel": {
       "quelle": "spiel/eigene/motel.png",
@@ -913,6 +913,16 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "hinweis": "Starlight Motel aus Geminis Motelzeile (16.11.2026): vier der sieben bunten Türen (rot, gelb, türkis, violett), Dachfläche gekürzt, so groß wie wds6Motel; Türen 32 Pixel hoch wie die Spielfigur",
+      "maske": [
+        "..............",
+        "##############",
+        "##############",
+        "##############",
+        "##############",
+        "##############",
+        ".............."
+      ],
+      "sortierlinie": 86,
       "maske_fein": [
         "........................................................",
         "........................................................",
@@ -936,24 +946,14 @@
         "########################################################",
         "########################################################",
         "########################################################",
-        "######.....#########.....#######.....######.....########",
+        "########################################################",
         "..###...................####......................###...",
         "........................................................",
         "........................................................",
         "........................................................",
         "........................................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": [
-        "..............",
-        "##############",
-        "##############",
-        "##############",
-        "##############",
-        "##############",
-        ".............."
-      ],
-      "sortierlinie": 86
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (20 Zellen, Zugänge [[24, 90, 44, 94], [80, 90, 100, 94], [128, 90, 148, 94], [172, 90, 194, 94]]); Füße bleiben unter der Fassadenunterkante"
     },
     "wds6SchildMotel": {
       "leuchtet": true,
@@ -1465,6 +1465,16 @@
       "stil": "modern",
       "blick": "unten",
       "hinweis": "Starlight Motel: weiße Ziegelzeile mit türkisem Rand und Kiesdach (Gemini 1.12.2026, Sichtprüfung: drittes gleiches Motel)",
+      "maske": [
+        "..............",
+        "..............",
+        "##############",
+        "##############",
+        "##############",
+        "##############",
+        "##############"
+      ],
+      "sortierlinie": 96,
       "maske_fein": [
         "........................................................",
         "........................................................",
@@ -1491,21 +1501,11 @@
         ".######################################################.",
         ".######################################################.",
         ".######################################################.",
-        ".######....########....########....########....########.",
+        ".######################################################.",
         "........................................................",
         "........................................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
-      "maske": [
-        "..............",
-        "..............",
-        "##############",
-        "##############",
-        "##############",
-        "##############",
-        "##############"
-      ],
-      "sortierlinie": 96
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (16 Zellen, Zugänge [[28, 100, 44, 104], [76, 100, 92, 104], [124, 100, 140, 104], [172, 100, 188, 104]]); Füße bleiben unter der Fassadenunterkante"
     },
     "wds7RampeAsphalt": {
       "quelle": "spiel/eigene/rampe_bergstrasse.png",

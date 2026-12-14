@@ -76,8 +76,8 @@ Räuberschach 455 ms, in Atom 230 ms.
   **Je Variante** bildet `VARIANTENSKALEN` die Ziel-Elo auf eine Leiterstufe ab, aus der
   gemessenen Leiter (`N100` bis `N2400`). Dieselbe Leiterstufe ist in Drei-Schach und Atom viel
   stärker (ein Schach, eine Explosion entscheidet sofort), im Räuberschach schwächer (Schlagzwang;
-  auch Zufall verliert dort langsam). Rennen und Märchenfiguren (ungemessen) nehmen die Skala des
-  Hügels, die dem Schach am nächsten kommt. Rechenzeit 1 500 ms als Notanker (vorher 600 ms).
+  auch Zufall verliert dort langsam). Rennen (ungemessen) nimmt die Skala des Hügels, die dem
+  Schach am nächsten kommt; Falke und Bison und Drache sind seit 13.12.2026 gemessen (unten). Rechenzeit 1 500 ms als Notanker (vorher 600 ms).
 - **Ente, Tandem, Nebel** (`abenteuer/varianten/botwahl.ts`, `STAFFEL_SONDERFORMEN`): je Elo Zahl
   der Varianten, Spielraum, Suchtiefe (neu, über den Zugbewerter an Fairy-Stockfish bzw. die
   App-Engine) und Anteil der Anfängerzüge (neu): Ente irgendein Zug mit der Ente irgendwo
@@ -97,3 +97,31 @@ Mit der neuen Staffel liegen die Bots für 400 und 500 Elo in allen Varianten na
 Zufallsspieler (360 bis 590): Sie ziehen meist zufällig und sehen nichts voraus.
 Ein Kind mit 400 bis 700 Elo im Schach kann sie schlagen; vorher lag schon der schwächste Bot bei
 etwa 500 bis 900.
+
+## Nachtrag 13.12.2026: Falke und Bison, Drache
+
+Anlass: Der Spiel-Chat baut je vier wiederholbare Gegner mit Versatz zur Abenteuerwertung
+(Rückfrage des Autors). Beide Varianten nahmen bis dahin die Skala des Hügels. Messung wie oben,
+Leiter `N100` bis `N2400`, 16 Partien je Paarung (18 Paarungen), Schiedsrichter Tiefe 8. Der
+Messlauf lädt für `drache` den eigenen Abschnitt der variants.ini.
+
+| Stufe | Hügel (Annahme) | Falke und Bison (`seirawan`) | Drache (`drache`) |
+| ----- | --------------- | ---------------------------- | ----------------- |
+| N300  | 513             | 588                          | 457               |
+| N500  | etwa 660        | 787                          | 546               |
+| N700  | etwa 810        | 1008                         | 683               |
+| N900  | 961             | 1208                         | 848               |
+| N1100 | 1144            | 1410                         | 1130              |
+| N1300 | 1257            | 1701                         | 1328              |
+| N1600 | 1446            | 2067                         | 1639              |
+| N2000 | 1702            | 2414                         | 2100              |
+
+- **Falke und Bison** spielte auf derselben Stufe 170 bis 450 Elo stärker als angenommen (mehr
+  Figuren, mehr Taktik, der Schwächere verliert schneller). Ein Gegner mit Ziel 1200 lag bisher
+  bei etwa 1370. Jetzt eigene Skala.
+- **Drache** lag nahe an der Annahme (unten etwas schwächer, oben etwas stärker). Jetzt eigene
+  Skala; N100 (345) lag im Rauschen unter dem Zufallsspieler und fehlt in der Skala.
+- **Menschen:** Diese Elo ist ein Abstand unter Bots. Wer die Märchenfiguren nicht kennt, spielt
+  anfangs schwächer, als seine Abenteuerwertung sagt. Dafür spielt der Gegner in den ersten fünf
+  Partien je Märchenvariante 150 Elo schwächer (`abenteuer/regeln/varianteneingewoehnung.ts`), und
+  die Versätze der acht Gegner liegen unsymmetrisch bei −300, −100 (−50), 0, +100.

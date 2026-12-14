@@ -12,6 +12,7 @@ from pipeline.abenteuer.felskante import (
     GEPRUEFT,
     alle_befunde,
     befunde,
+    endet_vor_plateau,
     leisten,
     streifen,
     stummel,
@@ -19,7 +20,7 @@ from pipeline.abenteuer.felskante import (
 )
 from pipeline.abenteuer.kartenbau import INHALTE
 
-# Stand 10.12.2026 nachts: 0 offen (Diner behoben, 8 pixelgleiche Stellen in GEPRUEFT). Nur senken.
+# Stand 13.12.2026: 0 offen, auch „endet_vor_plateau“ (Foto 19); 8 Stellen in GEPRUEFT. Nur senken.
 OBERGRENZE = 0
 
 
@@ -64,3 +65,12 @@ def test_stummel_ueber_tieferer_kante():
     assert stummel(raster, wand) == []
     stufe = ["###...", "###...", "......"]
     assert stummel(stufe, {(2, 1): "links"}) == []
+
+
+def test_seitenkante_reicht_bis_aufs_plateau():
+    """Foto 19 (13.12.2026): Neben einer oberen Felswand läuft der Streifen bis aufs Plateau."""
+    raster = ["#######", "#######", "#######", "#######", "###....", "###....", "......."]
+    kurz = {(2, 4): "links", (2, 5): "links"}
+    assert endet_vor_plateau(raster, kurz) == [(2, 4)]
+    lang = kurz | {(2, y): "links" for y in range(4) if (2, y) not in kurz}
+    assert endet_vor_plateau(raster, lang) == []

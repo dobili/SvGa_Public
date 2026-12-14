@@ -29,6 +29,18 @@ export interface Ablaufblock {
   readonly tut?: string;
   /** Blickrichtung beim Stehen (oben, unten, links, rechts), etwa zum Nachbarn an derselben Bank. */
   readonly blick?: string;
+  /**
+   * Bedingung (regeln/bedingung.ts): Der Block gilt erst, wenn sie erfüllt ist; sonst der nächste
+   * passende (Varianten-Gegner, 13.12.2026). Beispiel: Joss sitzt abends erst am Steintisch, wenn
+   * Kira ihm Falke und Bison gezeigt hat; vorher bleibt er in der Werkstatt.
+   */
+  readonly wenn?: string;
+  /**
+   * Objektname (Figur aus orte.json mit demselben Bild) statt des Personennamens, wenn die Person an
+   * diesem Platz einen eigenen Dialog hat. Beispiel: Sol nach dem Drachenfest abends am Drachentisch
+   * → "solFest" (summit-city-aussen.sol_fest), tagsüber an ihrem Platz "sol".
+   */
+  readonly figur?: string;
 }
 
 /** Ablauf einer Person aus tagesablaeufe.json (nur, was die App braucht). */
@@ -60,6 +72,8 @@ export interface Ortsfigur {
   readonly kennung: string;
   readonly sprite: string;
   readonly wenn?: string;
+  /** `wenn` blendet nur aus und hält nicht fest; die Uhr stellt die Person (Sol, 13.12.2026). */
+  readonly uhr?: boolean;
 }
 
 const STUNDEN_JE_TAG = 24;
@@ -71,9 +85,17 @@ export function imBlock(block: Pick<Ablaufblock, "von" | "bis">, stunde: number)
   return (stunde - block.von + STUNDEN_JE_TAG) % STUNDEN_JE_TAG < laenge;
 }
 
-/** Der Block einer Person zur Stunde, oder null (ohne Ablauf). */
-export function blockZur(ablauf: Tagesablauf | undefined, stunde: number): Ablaufblock | null {
-  return ablauf?.bloecke?.find((b) => imBlock(b, stunde)) ?? null;
+/**
+ * Der Block einer Person zur Stunde, oder null (ohne Ablauf). Ein Block mit `wenn` zählt nur, wenn
+ * die Bedingung mit den Dialogvariablen gilt (ohne Variablen nie).
+ */
+export function blockZur(
+  ablauf: Tagesablauf | undefined,
+  stunde: number,
+  variablen: Readonly<Record<string, unknown>> = {},
+): Ablaufblock | null {
+  const gilt = (b: Ablaufblock): boolean => b.wenn === undefined || erfuellt(b.wenn, variablen);
+  return ablauf?.bloecke?.find((b) => imBlock(b, stunde) && gilt(b)) ?? null;
 }
 
 /** Name der Person zu einer Figur: Bild ohne Ordner und Endung, wie die Pipeline zählt. */
@@ -125,7 +147,8 @@ export function festgehaltene(
     const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
     const person = zuordnung.get(name);
     if (!person) continue;
-    if (ziele.has(name) || (f.wenn !== undefined && erfuellt(f.wenn, variablen))) fest.add(person);
+    const haelt = f.wenn !== undefined && f.uhr !== true && erfuellt(f.wenn, variablen);
+    if (ziele.has(name) || haelt) fest.add(person);
   }
   return fest;
 }
@@ -200,8 +223,9 @@ export function standStattSitz(person: string, block: Ablaufblock): readonly num
 }
 
 /** Ein neues Figurenobjekt für die Karte (Pixelkoordinaten wie im Kartenbau). */
-function figurobjekt(name: string, block: Ablaufblock): Kartenobjekt {
-  const stand = standStattSitz(name, block);
+function figurobjekt(person: string, block: Ablaufblock): Kartenobjekt {
+  const name = block.figur ?? person;
+  const stand = standStattSitz(person, block);
   if (stand) {
     const [sx = 0, sy = 0] = stand;
     return { name, type: "figur", x: sx * KACHEL, y: sy * KACHEL, properties: [] };
@@ -239,6 +263,8 @@ export interface Aufstellung {
   readonly ablaeufe: Tagesablaeufe;
   /** Innenraum? Dann gilt der ganze Raum als Platz des Dialogs (regeln/ortstreue.ts, amPlatz). */
   readonly innen?: boolean;
+  /** Dialogvariablen für Blöcke mit `wenn` (blockZur). */
+  readonly variablen?: Readonly<Record<string, unknown>>;
 }
 
 /**
@@ -275,7 +301,7 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
   const neu: Kartenobjekt[] = [];
   for (const [person, ablauf] of Object.entries(a.ablaeufe.figuren)) {
     if (a.fest.has(person) || a.fort?.has(person) || a.anderswo?.has(person)) continue;
-    const block = blockZur(ablauf, a.stunde);
+    const block = blockZur(ablauf, a.stunde, a.variablen);
     if (block?.karte !== a.karte || !block.feld) continue;
     const ersatz = figurobjekt(person, block);
     const eigene = szenenobjekte.filter((o) => a.zuordnung.get(String(o.name)) === person);
@@ -286,7 +312,7 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
       block.art,
       amPlatz(block.feld, szenenfelder, a.innen === true),
     );
-    const objekt = eigenes ? { ...eigenes, name: person } : ersatz;
+    const objekt = eigenes ? { ...eigenes, name: ersatz.name } : ersatz;
     neu.push({ ...objekt, properties: [...(objekt.properties ?? []), ...platz] });
   }
   let eingefuegt = false;

@@ -99,7 +99,7 @@
     },
     {
       "moebel": "cc4KisteLeer",
-      "feld": [4, 3],
+      "feld": [5, 3],
       "id": "kisteWhitlock"
     },
     {
@@ -219,7 +219,7 @@
     },
     {
       "name": "kisteWhitlock",
-      "feld": [4, 4],
+      "feld": [5, 4],
       "auf_moebel": true
     },
     {

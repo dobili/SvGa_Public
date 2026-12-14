@@ -372,6 +372,12 @@
       "begehbar": true,
       "begehbar_grund": "steht auf Pfählen im Wasser, dort läuft niemand",
       "kleinbau": "Fischerhütte auf Pfählen mit einem Raum, nicht zu betreten; bewusst kleiner als ein Wohnhaus (10.85)",
+      "maske": ["....", "####", "####", "....", "...."],
+      "sortierlinie": 42,
+      "teilbereiche": [
+        {"rechteck": [2, 58, 6, 76], "sortierlinie": 68},
+        {"rechteck": [19, 58, 23, 76], "sortierlinie": 68}
+      ],
       "maske_fein": [
         "................",
         "................",
@@ -384,7 +390,7 @@
         ".#############..",
         ".#############..",
         ".#############..",
-        ".######.....##..",
+        ".#############..",
         "................",
         "#######....#####",
         "................",
@@ -394,13 +400,7 @@
         "#....#..........",
         "................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["....", "####", "####", "....", "...."],
-      "sortierlinie": 42,
-      "teilbereiche": [
-        {"rechteck": [2, 58, 6, 76], "sortierlinie": 68},
-        {"rechteck": [19, 58, 23, 76], "sortierlinie": 68}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[30, 46, 48, 50]]); Füße bleiben unter der Fassadenunterkante"
     },
     "n4PfahlhausRot": {
       "quelle": "spiel/eigene/pfahlhaus_rot.png",
@@ -414,6 +414,14 @@
       "begehbar": true,
       "begehbar_grund": "steht auf Pfählen im Wasser, dort läuft niemand",
       "kleinbau": "Fischerhütte auf Pfählen mit einem Raum, nicht zu betreten; bewusst kleiner als ein Wohnhaus (10.85)",
+      "maske": ["....", "####", "####", "....", "...."],
+      "sortierlinie": 42,
+      "teilbereiche": [
+        {"rechteck": [2, 58, 6, 76], "sortierlinie": 68},
+        {"rechteck": [39, 58, 43, 76], "sortierlinie": 68},
+        {"rechteck": [58, 58, 62, 76], "sortierlinie": 68},
+        {"rechteck": [44, 48, 52, 56], "sortierlinie": 48}
+      ],
       "maske_fein": [
         "................",
         "................",
@@ -426,7 +434,7 @@
         ".#############..",
         ".#############..",
         ".#############..",
-        ".##.....######..",
+        ".#############..",
         "................",
         "####...#########",
         "................",
@@ -436,15 +444,7 @@
         "#.........#...#.",
         "................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["....", "####", "####", "....", "...."],
-      "sortierlinie": 42,
-      "teilbereiche": [
-        {"rechteck": [2, 58, 6, 76], "sortierlinie": 68},
-        {"rechteck": [39, 58, 43, 76], "sortierlinie": 68},
-        {"rechteck": [58, 58, 62, 76], "sortierlinie": 68},
-        {"rechteck": [44, 48, 52, 56], "sortierlinie": 48}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[14, 46, 32, 50]]); Füße bleiben unter der Fassadenunterkante"
     },
     "n4PfahlhausWeiss": {
       "quelle": "spiel/eigene/pfahlhaus_weiss.png",
@@ -458,6 +458,12 @@
       "begehbar": true,
       "begehbar_grund": "steht auf Pfählen im Wasser, dort läuft niemand",
       "kleinbau": "Fischerhütte auf Pfählen mit einem Raum, nicht zu betreten; bewusst kleiner als ein Wohnhaus (10.85)",
+      "maske": ["....", "####", "####", "....", "...."],
+      "sortierlinie": 42,
+      "teilbereiche": [
+        {"rechteck": [2, 58, 6, 76], "sortierlinie": 68},
+        {"rechteck": [19, 58, 23, 76], "sortierlinie": 68}
+      ],
       "maske_fein": [
         "................",
         "................",
@@ -470,7 +476,7 @@
         ".#############..",
         ".#############..",
         ".#############..",
-        ".######.....##..",
+        ".#############..",
         "................",
         "#######....#####",
         "................",
@@ -480,13 +486,7 @@
         "#....#..........",
         "................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["....", "####", "####", "....", "...."],
-      "sortierlinie": 42,
-      "teilbereiche": [
-        {"rechteck": [2, 58, 6, 76], "sortierlinie": 68},
-        {"rechteck": [19, 58, 23, 76], "sortierlinie": 68}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[30, 46, 48, 50]]); Füße bleiben unter der Fassadenunterkante"
     },
     "n4PfahlhausVogel": {
       "quelle": "spiel/eigene/pfahlhaus_vogelwarte.png",
@@ -503,6 +503,13 @@
       "begehbar_grund": "steht auf Pfählen im Wasser, dort läuft niemand; man betritt es über die Treppe vom Steg (Auslöser am Treppenfuß)",
       "kleinbau": "Pfahlhaus des Vogelbeobachters mit einem Raum (Innenraum pelikaninsel.pfahlhaus); bewusst kleiner als ein Wohnhaus (10.85)",
       "beschreibung": "Pfahlhaus des Vogelbeobachters Herr Vogel: salbeigrüne Bretter, Pappdach mit Vogelhaus am First, Fernrohr auf dem Deck, rote Tür, Treppe vom Deck auf den Steg (Gemini B1, 3.12.2026)",
+      "maske": ["....", "####", "####", "#..#", "...."],
+      "sortierlinie": 42,
+      "teilbereiche": [
+        {"rechteck": [1, 62, 7, 80], "sortierlinie": 72},
+        {"rechteck": [18, 62, 24, 80], "sortierlinie": 72},
+        {"rechteck": [58, 62, 63, 80], "sortierlinie": 72}
+      ],
       "maske_fein": [
         "................",
         "................",
@@ -516,7 +523,7 @@
         ".##############.",
         ".##############.",
         ".##############.",
-        "#..............#",
+        "#.......####...#",
         "#..............#",
         "########....####",
         "................",
@@ -525,14 +532,7 @@
         "................",
         "##..##........##"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 3.12.2026 (Gemini B1)",
-      "maske": ["....", "####", "####", "#..#", "...."],
-      "sortierlinie": 42,
-      "teilbereiche": [
-        {"rechteck": [1, 62, 7, 80], "sortierlinie": 72},
-        {"rechteck": [18, 62, 24, 80], "sortierlinie": 72},
-        {"rechteck": [58, 62, 63, 80], "sortierlinie": 72}
-      ]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 3.12.2026 (Gemini B1); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[33, 48, 48, 52]]); Füße bleiben unter der Fassadenunterkante"
     },
     "n4Netzgestell": {
       "quelle": "spiel/eigene/netzgestell.png",
@@ -586,6 +586,9 @@
       "stil": "maritim",
       "zustand": "alt",
       "blick": "unten",
+      "maske": ["...", "...", "...", ".#.", ".#.", "###"],
+      "sortierlinie": 86,
+      "teilbereiche": [{"rechteck": [12, 32, 36, 88], "sortierlinie": 80}],
       "maske_fein": [
         "............",
         "............",
@@ -608,14 +611,11 @@
         "...######...",
         "...######...",
         "...######...",
-        "..##...###..",
-        "..##...###..",
+        "..########..",
+        "..########..",
         "............"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["...", "...", "...", ".#.", ".#.", "###"],
-      "sortierlinie": 86,
-      "teilbereiche": [{"rechteck": [12, 32, 36, 88], "sortierlinie": 80}]
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (6 Zellen, Zugänge [[16, 84, 30, 94]]); Füße bleiben unter der Fassadenunterkante"
     },
     "pk9Inselfaehre": {
       "quelle": "spiel/eigene/inselfaehre.png",

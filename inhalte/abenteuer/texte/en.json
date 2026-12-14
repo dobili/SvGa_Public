@@ -2384,7 +2384,7 @@
   "tisch.verschmitzt.zeitnot.2": "Little time, lots of thoughts. Take the clearest one.",
   "tisch.verschmitzt.zeitnot.3": "Thinking fast is an art too.",
   "tisch.verschmitzt.zeitnot.stimmung": "laechelt",
-  "tisch.verschmitzt.sieg.1": "Solved! The game was a puzzle, and you cracked it.",
+  "tisch.verschmitzt.sieg.1": "You won! And I thought I had you figured out.",
   "tisch.verschmitzt.sieg.2": "See? I knew you'd find it.",
   "tisch.verschmitzt.sieg.3": "Nicely played. Really nicely.",
   "tisch.verschmitzt.sieg.stimmung": "lacht",
@@ -4448,5 +4448,12 @@
   "faecher.rest.zug": "1 move",
   "faecher.rest.partie": "active",
   "faecher.rest.aus": "off",
-  "ort.wegDesertSummit.gastraum": "King's Diner"
+  "ort.wegDesertSummit.gastraum": "King's Diner",
+  "figur.tilly.name": "Tilly",
+  "figur.rafeVell.name": "Rafe Vell",
+  "figur.nitaVell.name": "Nita Vell",
+  "figur.emmettBramwell.name": "Emmett Bramwell",
+  "figur.inesHarrow.name": "Ines Harrow",
+  "figur.kieseritzky.name": "Kieseritzky",
+  "quest.flashbackLondon.schritt2": "Go to the large clock on the coffeehouse wall and back to the present."
 }

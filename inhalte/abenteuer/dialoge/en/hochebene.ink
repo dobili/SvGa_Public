@@ -31,10 +31,15 @@ VAR annekGetroffen = false
 VAR annekSchachGelernt = false
 VAR diplomtagAufgebaut = false
 VAR jossGetroffen = false
+// Ortstreue (regeln/ortstreue.ts): abends sitzt Joss am Steintisch (Tagesablauf), nicht in der Werkstatt.
+VAR amplatz = true
+VAR jossAbendGetroffen = false
 // Setzt die Hülle nach der Partie gegen Kira (R42).
 VAR ausgangHochebeneFalkeUndBison = ""
 VAR falkeGeschenkt = false
 VAR varianteFalkeUndBisonGelernt = false
+// Kira nennt den Abend am Steintisch einmal (hochebene-steintisch.ink, Wunsch des Autors 13.12.2026).
+VAR familieAbendErwaehnt = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -62,7 +67,7 @@ I'm Kira. The bus leaves in half an hour, that's enough for one explanation. #sp
 - She holds up two pieces that don't belong in your chess set: a bird with angular wings and a broad animal with its head lowered. #sprecher:erzaehler
 The hawk moves like a bishop or jumps like a knight. The bison moves like a rook or jumps like a knight. #sprecher:kira #stimmung:neutral
 You bring them in when a piece on the back rank moves for the first time. Then they land on the square it leaves. #sprecher:kira #stimmung:neutral
-Here we just call the game Hawk and Bison. My great-grandmother carved those two one winter when the road was snowed in and the school chess set was missing two pieces. #sprecher:kira #stimmung:laechelt
+Here we just call the game Hawk and Bison. My great-grandmother carved those two one winter when the road was snowed in and everyone knew school chess by heart. #sprecher:kira #stimmung:laechelt
 The hawk, because there's always one circling over the rock towers. The bison, because her brother was so stubborn. #sprecher:kira #stimmung:lacht
 That's what my grandma says, anyway. #sprecher:kira #stimmung:lacht
 -> kira_vorfuehren
@@ -130,6 +135,11 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
     Kira gathers up the pieces. The hawk came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
     Next time bring it in earlier. Then you'll have it when you need it. #sprecher:kira #stimmung:neutral
 }
+{not familieAbendErwaehnt:
+    ~ familieAbendErwaehnt = true
+    In the evening the whole family comes out here to the stone table. Rafe, Uncle Joss, my grandma. #sprecher:kira #stimmung:laechelt
+    If you wait that long, you can play all of them. You'll lose to Grandma, though. #sprecher:kira #stimmung:lacht
+}
 + [“One more.”]
     ~ beginnePartie("hochebene.falkeUndBison")
     -> END
@@ -147,7 +157,8 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
 
 === annek_erstes_treffen ===
 ~ annekGetroffen = true
-In front of the school, a woman in a track jacket is shooting hoops. She sinks three in a row and acts like that's normal. #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 23): Annek steht zwischen den Steintischen, nicht am Basketballplatz.
+Between the stone tables in front of the school, a woman in a track jacket is spinning a basketball on one finger. It doesn't fall, and she acts like that's normal. #sprecher:erzaehler
 Annek Vell. Math and P.E., and bus duty on Tuesdays – looking for someone? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
     // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
@@ -165,14 +176,16 @@ Annek Vell. Math and P.E., and bus duty on Tuesdays – looking for someone? #sp
 ~ annekSchachGelernt = true
 So Kira's already made you lose. Good. #sprecher:annek #stimmung:lacht
 Then it's your turn. #sprecher:annek #stimmung:lacht
-I always wanted to learn chess. But everyone who tried to explain it started talking about openings after five minutes. #sprecher:annek #stimmung:nachdenklich
-You sit down in front of the old barn with “Gym” over its door. You set up the pieces and explain them, one after another. #sprecher:erzaehler
-* [Start with the knight]
-- Annek takes the knight in her hand and lets it hop over the pawns. #sprecher:erzaehler
-Your knight jumps like our hawk. Only more cowardly. #sprecher:annek #stimmung:lacht
-It isn't allowed to fly on afterward. #sprecher:annek #stimmung:lacht
-And the rook is a bison that forgot how to jump. Poor thing. #sprecher:annek #stimmung:lacht
-After a quarter of an hour she plays her first game. She loses, laughs and sets up again right away. #sprecher:erzaehler
+// Befund des Autors (13.12.2026): Falke und Bison ist Seirawan-Schach mit der gewöhnlichen
+// Grundstellung; Annek kennt Springer und Turm seit ihrer Kindheit. Neu ist für sie das Spiel ohne Tasche.
+I've played Hawk and Bison since I could walk. But chess with nothing in hand? Everyone who tried to explain it started talking about openings after five minutes. #sprecher:annek #stimmung:nachdenklich
+You sit down in front of the old barn with “Gym” over its door. You set up the pieces and leave out the hawk and the bison. #sprecher:erzaehler
+* [Explain what changes without the extra pieces]
+- Annek picks up the knight and at once reaches beside the board, where the hawk usually lies. Nothing there. #sprecher:erzaehler
+Poor knight. All alone, no hawk coming in behind it. #sprecher:annek #stimmung:lacht
+And the rook has to do the work the bison is usually there for. Poor thing. #sprecher:annek #stimmung:lacht
+You explain why every piece is worth more without reinforcements in hand, and why the game starts more slowly. #sprecher:erzaehler
+After a quarter of an hour she plays her first game with nothing in hand. She loses, laughs and sets up again right away. #sprecher:erzaehler
 Tomorrow is Diploma Day. Come by again, you won't recognise the schoolyard. #sprecher:annek #stimmung:froh
 {not abschiedGesehen:
     Two games on the same board. I always thought there was only one. #sprecher:ambrose #stimmung:friedlich
@@ -190,7 +203,25 @@ Tomorrow is Diploma Day. Come by again, you won't recognise the schoolyard. #spr
 
 // ---------------------------------------------------------------- Joss in der Werkstatt
 
+// Abends am Steintisch (Varianten-Gegner, 13.12.2026): Partie hochebene.falkeJoss, Rückmeldung in
+// hochebene-steintisch.joss_danach.
+=== joss_unterwegs ===
+{not jossAbendGetroffen:
+    ~ jossAbendGetroffen = true
+    Joss sits at the stone table, hands freshly scrubbed. Only under his nails is there still oil. #sprecher:erzaehler
+    {jossGetroffen: Done for the day. The bus runs, the heating heats, now I play. #sprecher:joss #stimmung:laechelt|Joss Vell. By day I keep the bus alive, in the evening I play. #sprecher:joss #stimmung:laechelt}
+    ~ jossGetroffen = true
+}
+{~I play the way I fix things: slowly, and afterwards it holds.|The bison is a tractor. You just have to get it into the right gear.|One game, then I still have to check on the school bus.} #sprecher:joss #stimmung:laechelt
++ [Sit down and play]
+    ~ beginnePartie("hochebene.falkeJoss")
+    -> END
++ [“Later.”]
+    -> END
+
+
 === joss ===
+{not amplatz: -> joss_unterwegs}
 {jossGetroffen: -> joss_alltag}
 ~ jossGetroffen = true
 Next to the school is an open workshop. Two boots stick out from under the school bus. #sprecher:erzaehler
@@ -228,7 +259,8 @@ Up here everything's dust. #sprecher:joss #stimmung:lacht
 -> END
 
 === werkstatt ===
-{~In the workshop, wrenches hang sorted by size. A radio plays quietly.|On the workbench a half-carved bison lies next to a carburetor.|On the wall, a calendar with the school team's schedule.} #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 21): nur, was man von außen sieht, hört und riecht.
+{~The workshop door is shut. A radio plays faintly through the plank wall.|Outside the door it smells of oil and fresh wood shavings.|A strip of light falls through the cracks in the plank wall. Inside, tools clatter.} #sprecher:erzaehler
 -> END
 
 === aushang ===

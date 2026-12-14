@@ -21,7 +21,7 @@ import type { FairyStockfish } from "ffish-es6";
 import { DRACHE_INI } from "../../src/spiel/varianten/maerchenfiguren";
 import { tippe, type Lauf } from "./eingabe";
 
-type Brett = InstanceType<FairyStockfish["Board"]>;
+export type Brett = InstanceType<FairyStockfish["Board"]>;
 
 /** Name bei Fairy-Stockfish je Variante der App; Tandem rechnet je Brett als Crazyhouse. */
 const UCI_VARIANTE: Readonly<Record<string, string>> = {
@@ -76,15 +76,31 @@ export function uciVariante(variante: string | undefined): string | null {
   return UCI_VARIANTE[variante ?? ""] ?? null;
 }
 
-/** Ein Brett für einen Aufruf; danach wird es freigegeben. */
-async function mitBrett<T>(variante: string, fen: string, arbeit: (b: Brett) => T): Promise<T> {
+/**
+ * Ein Brett für einen Aufruf; danach wird es freigegeben. `chess960`: Rochade als König schlägt
+ * Turm (Schach960, Variantenprobe 13.12.2026).
+ */
+export async function mitBrett<T>(
+  variante: string,
+  fen: string,
+  arbeit: (b: Brett) => T,
+  chess960 = false,
+): Promise<T> {
   const m = await ffish();
-  const brett = new m.Board(variante, fen);
+  const brett = new m.Board(variante, fen, chess960);
   try {
     return arbeit(brett);
   } finally {
     brett.delete();
   }
+}
+
+/**
+ * Kurznotation ohne Schach- und Mattzeichen: Die App schreibt sie nach ihren Regeln („Qe5+“ im
+ * Atomschach, „Kb8#“ am Ziel im Königsrennen), Fairy-Stockfish nicht immer (Variantenprobe).
+ */
+export function ohneZeichen(san: string): string {
+  return san.replace(/[+#]$/, "");
 }
 
 /**
@@ -95,18 +111,24 @@ export async function variantenstellung(
   variante: string,
   startFen: string,
   zuege: readonly string[],
+  chess960 = false,
 ): Promise<string | null> {
-  return mitBrett(variante, startFen, (brett) => {
-    for (const san of zuege) {
-      const uci = brett
-        .legalMoves()
-        .split(" ")
-        .find((z) => z !== "" && brett.sanMove(z) === san);
-      if (!uci) return null;
-      brett.push(uci);
-    }
-    return brett.fen();
-  });
+  return mitBrett(
+    variante,
+    startFen,
+    (brett) => {
+      for (const san of zuege) {
+        const uci = brett
+          .legalMoves()
+          .split(" ")
+          .find((z) => z !== "" && ohneZeichen(brett.sanMove(z)) === ohneZeichen(san));
+        if (!uci) return null;
+        brett.push(uci);
+      }
+      return brett.fen();
+    },
+    chess960,
+  );
 }
 
 /** Material aus Sicht von `farbe` („w“/„b“): Brett und Tasche (Großbuchstaben sind Weiß). */
@@ -133,6 +155,11 @@ function zuegeVon(brett: Brett): string[] {
 /** Wert nach dem Zug des Gegners aus Sicht von `farbe`: Matt, Patt, sonst Material (Räuberschach umgekehrt). */
 function blattwert(brett: Brett, farbe: string, umgekehrt: boolean): number {
   const amZug = brett.turn() === (farbe === "w");
+  // Siege der Variante (König auf dem Hügel, drittes Schach, Explosion des Königs, Königsrennen)
+  // kennt ffish selbst; ohne diese Abfrage galten sie als Remis (Variantenprobe 13.12.2026).
+  const ergebnis = brett.isGameOver() ? brett.result() : "";
+  if (ergebnis === "1-0" || ergebnis === "0-1")
+    return (ergebnis === "1-0") === (farbe === "w") ? MATT : -MATT;
   if (brett.numberLegalMoves() === 0) {
     // Räuberschach: Wer nicht mehr ziehen kann, hat gewonnen.
     if (umgekehrt) return amZug ? MATT : -MATT;
@@ -147,7 +174,7 @@ function blattwert(brett: Brett, farbe: string, umgekehrt: boolean): number {
 function zugwert(brett: Brett, zug: string, farbe: string, umgekehrt: boolean): number {
   brett.push(zug);
   try {
-    const antworten = zuegeVon(brett);
+    const antworten = brett.isGameOver() ? [] : zuegeVon(brett);
     if (antworten.length === 0) return blattwert(brett, farbe, umgekehrt);
     let schlechtester = Number.POSITIVE_INFINITY;
     for (const antwort of antworten) {
@@ -171,20 +198,26 @@ export async function waehleVariantenzug(
   fen: string,
   ohne: ReadonlySet<string>,
   zufall: () => number,
+  chess960 = false,
 ): Promise<string | null> {
   const farbe = fen.split(" ")[1] ?? "w";
-  return mitBrett(variante, fen, (brett) => {
-    const alle = zuegeVon(brett);
-    const kandidaten = alle.filter((z) => !ohne.has(z));
-    const liste = kandidaten.length > 0 ? kandidaten : alle;
-    const umgekehrt = UMGEKEHRT.has(variante);
-    const werte = liste.map(
-      (z) => zugwert(brett, z, farbe, umgekehrt) + (EINSETZEN.test(z) ? BONUS : 0),
-    );
-    const bester = Math.max(...werte);
-    const gute = liste.filter((_, i) => werte[i] === bester);
-    return gute[Math.floor(zufall() * gute.length)] ?? null;
-  });
+  return mitBrett(
+    variante,
+    fen,
+    (brett) => {
+      const alle = zuegeVon(brett);
+      const kandidaten = alle.filter((z) => !ohne.has(z));
+      const liste = kandidaten.length > 0 ? kandidaten : alle;
+      const umgekehrt = UMGEKEHRT.has(variante);
+      const werte = liste.map(
+        (z) => zugwert(brett, z, farbe, umgekehrt) + (EINSETZEN.test(z) ? BONUS : 0),
+      );
+      const bester = Math.max(...werte);
+      const gute = liste.filter((_, i) => werte[i] === bester);
+      return gute[Math.floor(zufall() * gute.length)] ?? null;
+    },
+    chess960,
+  );
 }
 
 /** So lange wartet der Spieler auf die Frage nach dem Einsetzen, wenn der Zug keinen Zusatz hat (ms). */

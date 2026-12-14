@@ -27,9 +27,10 @@ import type { Moebelform } from "./moebelform";
 import type { Dachangabe } from "./winter";
 import { dachfein, feinheit, zugeschnitten } from "./feinbild";
 import { starteDampfloop, type Dampfangabe } from "./dampfloop";
+import { richteTuerrahmenEin, tuerbilderAus, type Tuerangabe, type Tuerbilder } from "./tuerbilder";
 
-/** Eine Angabe aus daten/moebel.json im Paket. */
-export interface Moebelangabe {
+/** Eine Angabe aus daten/moebel.json im Paket; Türen, die sich öffnen: tuerschicht.ts. */
+export interface Moebelangabe extends Tuerangabe {
   readonly quelle: string;
   /**
    * Bildpunkte je Spielpixel im Bogen (Katalogfeld `quelle_fein`, Wunsch des Autors 4.12.2026):
@@ -123,6 +124,8 @@ export interface Moebel {
   readonly kollision?: boolean;
   /** Deckkraft 0,25 bis 1 (Karteneditor 1.5, Eigenschaft `deckkraft`); fehlt bei voller Deckkraft. */
   readonly deckkraft?: number;
+  /** Tür, die sich öffnet: Bilder von zu bis offen (tuerschicht.ts). */
+  readonly tuerbilder?: Tuerbilder;
 }
 
 /** Bildpunkte je Spielpixel (feinbild.ts); hier weitergereicht für bisherige Aufrufer. */
@@ -159,11 +162,13 @@ export async function ladeMoebel(karte: object, ort?: string): Promise<Moebel[]>
         const adresse = await paketdateiAlsAdresse(bild.pfad).catch(() => null);
         if (!adresse) return null;
         // Lage, Form, Tiefe, Kollision wie im Karteneditor (moebellage.ts, Bündel apptiefe.js).
+        const tuer = tuerbilderAus(name, roh, (n) => liste[n] && lageFuer(liste[n], ort));
         return {
           ...moebellage(name, roh, o),
           adresse,
           schluessel: bild.schluessel,
           ...(lage.bogen && lage.rahmen ? { rahmen: lage.rahmen } : {}),
+          ...(tuer ? { tuerbilder: tuer } : {}),
         };
       }),
   );
@@ -222,6 +227,7 @@ export function richteMoebelrahmenEin(szene: Phaser.Scene, moebel: readonly Moeb
     if (!szene.textures.exists(m.schluessel)) continue;
     const textur = szene.textures.get(m.schluessel);
     if (m.rahmen && !textur.has(m.name)) textur.add(m.name, 0, ...m.rahmen);
+    richteTuerrahmenEin(textur, m.tuerbilder);
     const z = m.form?.zuschnitt;
     const name = rahmenname(m);
     if (!z || !name || textur.has(name)) continue;

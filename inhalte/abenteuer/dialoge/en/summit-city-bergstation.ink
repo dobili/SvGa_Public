@@ -145,20 +145,28 @@ The travel board is still lying between you, the pieces in the starting position
 
 === victor_vor_seite ===
 {brueckeBergGesehen: -> victor_seite}
-{brueckeBergGebeten:
-    Not yet. Not until the sun is down. #sprecher:victor #stimmung:nachdenklich
-    -> END
-}
+{brueckeBergGebeten: -> victor_warten_wahl}
 ~ brueckeBergGebeten = true
 Stay until sunset. I want to show you something. #sprecher:victor #stimmung:nachdenklich
-Until then: the view is over there. It's better than any opening. #sprecher:victor #stimmung:laechelt
--> END
+-> victor_warten_wahl
+
+=== victor_warten_wahl ===
+{
+- tageszeit == "abend" or tageszeit == "nacht":
+    {rivale} looks out over the clouds. It's time now. #sprecher:victor #stimmung:nachdenklich #gehe:victor>held
+    -> victor_seite
+}
+The view is over there. It's better than any opening. #sprecher:victor #stimmung:laechelt
++ [Wait at the railing with {rivale}]
+    -> aussicht_warten
++ [“Later.”]
+    -> END
 
 === aussicht_warten ===
 ~ brueckeBergGesehen = true
-You lean on the railing and watch the gondolas dip into the white and come up again. Down on the rock a marmot whistles. #sprecher:erzaehler #uhr:15
-The clouds drift. You count gondolas, then peaks, then nothing at all. #sprecher:erzaehler #uhr:17
-Behind you, {rivale} says: “Now.” #sprecher:erzaehler #uhr:18 #gehe:victor>held
+You lean on the railing and watch the gondolas dip into the white and come up again. Down on the rock a marmot whistles. #sprecher:erzaehler #gehe:held>9,5
+The clouds drift. You count gondolas, then peaks, then nothing at all. #sprecher:erzaehler
+Behind you, {rivale} says: “Now.” #sprecher:erzaehler #uhr:abend #gehe:victor>held
 -> victor_seite
 
 === victor_seite ===
@@ -166,7 +174,7 @@ Behind you, {rivale} says: “Now.” #sprecher:erzaehler #uhr:18 #gehe:victor>h
 {victorGelacht:{rivale} laughed, right in the middle of the game. For the first time.|Who won doesn't matter. {rivale} looks lighter than before.} #sprecher:erzaehler #musik:victor.warm
 A Hale who smiles. I waited too long to see that. #sprecher:ambrose #stimmung:still
 * [Watch {rivale}]
-- The sun slips below the clouds, and everything turns red. #sprecher:erzaehler #uhr:abend #licht:abendrot
+- {tageszeit == "nacht":Above the clouds the first stars are out, and the white below glows blue.|The sun slips below the clouds, and everything turns red.} #sprecher:erzaehler #uhr:abend #licht:abendrot
 {rivale} reaches into the jacket's inside pocket. A book, small and old, bound in linen. #sprecher:erzaehler
 This belonged to my grandfather. He gave it to me when I was seven. #sprecher:victor #stimmung:nachdenklich
 My father doesn't know I have it. #sprecher:victor #stimmung:nachdenklich

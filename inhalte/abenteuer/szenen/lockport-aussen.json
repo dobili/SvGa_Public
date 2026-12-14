@@ -211,8 +211,8 @@
         ".####################################...",
         ".####################################...",
         ".####################################...",
-        ".######.........#####################...",
-        ".######.........#####################...",
+        ".####################################...",
+        ".####################################...",
         ".#####......................#########...",
         "........................................"
       ]
@@ -664,8 +664,7 @@
     {
       "name": "henrikKai",
       "feld": [61, 22],
-      "blick": "oben",
-      "wenn": "lockportTaueBestanden und nicht taueErledigt"
+      "blick": "oben"
     }
   ],
   "belebung": [
@@ -854,17 +853,11 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "rustikal",
-    "klassisch",
-    "natur",
-    "einfach",
-    "laendlich",
-    "landhaus",
-    "modern"
-  ],
+  "stil": ["rustikal", "klassisch", "natur", "einfach", "laendlich", "landhaus", "modern"],
   "ufer": "stein",
   "datei": "karten/lockport-aussen.json",
   "wasserton": "kanal",
-  "sperren": [[26, 9]]
+  "sperren": [
+    [26, 9]
+  ]
 }

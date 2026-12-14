@@ -43,7 +43,32 @@ async function ladeMoebelliste(quelle) {
   return alle;
 }
 
+/**
+ * Bilder einer Tür, die sich öffnet (Katalogfelder tuer_offen, tuer_zwischen; app
+ * src/abenteuer/oberwelt/tuerschicht.ts): Sie stehen auf keiner Karte, müssen aber auf dem Bogen
+ * der Tür liegen, damit die App den Rahmen wechseln kann (Wunsch des Autors 13.12.2026).
+ * Beispiel: { tuer_offen: "rv8GlastuerNordOffen" } → ["rv8GlastuerNordOffen"].
+ */
+export function tuerbilder(angabe) {
+  if (!angabe?.tuer_bewegung || !angabe.tuer_offen) return [];
+  return [...(angabe.tuer_zwischen ?? []), angabe.tuer_offen];
+}
+
 /** „karten/maple-falls-park.json“ → „maple-falls-park.json“ (Schlüssel der Kartentexte). */
+/**
+ * Ergänzt die genutzten Möbel um die Bilder ihrer Türen, die sich öffnen (tuer_zwischen,
+ * tuer_offen). Warum: Diese Namen stehen nur im Katalog, nie in einer Karte oder einem Dialog,
+ * deshalb fielen sie aus `genutzteMoebel` heraus, und der Paketbau fand ihre Angabe nicht.
+ * Beispiel: { rv8GlastuerNord } → { rv8GlastuerNord, rv8GlastuerNordZwischen1, …, rv8GlastuerNordOffen }.
+ * Sonderfall: Ein Türbild, das im Katalog fehlt, bleibt weg (der Katalogtest meldet es).
+ */
+export function mitTuerbildern(genutzt, alle) {
+  const ergebnis = { ...genutzt };
+  for (const angabe of Object.values(genutzt))
+    for (const bild of tuerbilder(angabe)) if (alle[bild]) ergebnis[bild] = alle[bild];
+  return ergebnis;
+}
+
 function dateiname(pfad) {
   return pfad.split("/").pop();
 }
@@ -69,6 +94,7 @@ export function moebelJeOrt(orte, kartentexte, moebel) {
         }
       }
     }
+    for (const name of [...namen]) for (const bild of tuerbilder(moebel[name])) namen.add(bild);
     if (namen.size > 0) jeOrt.set(ort.kennung, [...namen].sort());
   }
   return jeOrt;
@@ -128,7 +154,8 @@ export async function schreibeMoebel({
   schreibe,
   platzhalter,
 }) {
-  const moebel = genutzteMoebel(await ladeMoebelliste(quelle), texte);
+  const alle = await ladeMoebelliste(quelle);
+  const moebel = mitTuerbildern(genutzteMoebel(alle, texte), alle);
   const gruppen = moebelJeOrt(orte, kartentexte, moebel);
   const verortet = new Set([...gruppen.values()].flat());
   const uebrige = Object.keys(moebel).filter((n) => !verortet.has(n));

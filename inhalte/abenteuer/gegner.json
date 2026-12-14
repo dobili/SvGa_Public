@@ -2187,6 +2187,144 @@
       ]
     },
     {
+      "kennung": "hochebene.rafe",
+      "name": "figur.rafeVell.name",
+      "rolle": "story",
+      "portraet": "portraets/rafe-vell.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -300
+      },
+      "gewichte": {
+        "tempoverlust": 1.3
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "hochebene.joss",
+      "name": "figur.joss.name",
+      "rolle": "story",
+      "portraet": "portraets/joss.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": 0
+      },
+      "gewichte": {
+        "koenigPassiv": 1.1
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "hochebene.nita",
+      "name": "figur.nitaVell.name",
+      "rolle": "story",
+      "portraet": "portraets/nita-vell.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": 100
+      },
+      "gewichte": {
+        "ungenau": 0.9
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "summitCity.tilly",
+      "name": "figur.tilly.name",
+      "rolle": "story",
+      "portraet": "portraets/tilly.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -300
+      },
+      "gewichte": {
+        "figurHaengen": 1.3
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "summitCity.emmett",
+      "name": "figur.emmettBramwell.name",
+      "rolle": "story",
+      "portraet": "portraets/emmett-bramwell.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": 0
+      },
+      "gewichte": {
+        "koenigPassiv": 1.1
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "summitCity.ines",
+      "name": "figur.inesHarrow.name",
+      "rolle": "story",
+      "portraet": "portraets/ines-harrow.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": 100
+      },
+      "gewichte": {
+        "ungenau": 0.9
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
       "kennung": "bayou.theron",
       "name": "figur.theron.name",
       "rolle": "strasse",

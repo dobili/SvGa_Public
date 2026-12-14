@@ -263,7 +263,7 @@ Your train is gone. The next one leaves in fifty minutes. #sprecher:erzaehler #s
 Juno falls asleep on the bench, her head on the journal. #sprecher:erzaehler
 Through the tall windows the six tables in the park glow, white and still. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) erzählt Ambrose nicht mehr; die Uhr führt allein nach London.
-{abschiedGesehen: -> schlag}
+{abschiedGesehen: -> uhr_schlag}
 I was young once too. That was a long time ago. #sprecher:ambrose #stimmung:laechelt
 He doesn't look at the windows. He looks up at the clock. #sprecher:erzaehler
 My father built pianos. He traveled to London for the wood, once a year. #sprecher:ambrose #stimmung:nachdenklich
@@ -272,9 +272,11 @@ I was supposed to learn how to test spruce. You knock on it and listen. #spreche
 I heard nothing. I was thinking of something else. #sprecher:ambrose #stimmung:laechelt
 * [“Of what?”]
 * [Listen]
-- -> schlag
+- -> uhr_schlag
 
-= schlag
+// Eigener Knoten (Befund des Autors 13.12.2026, Bahnhof Riverton): Die Quest flashbackLondon beginnt
+// erst hier, wo die Erinnerung angeboten wird, nicht schon beim ersten Blick auf die Uhr.
+=== uhr_schlag ===
 ~ uhrAngebotGesehen = true
 The clock strikes, heavy and slow. #sprecher:erzaehler #klang:uhr_hufschlag #musik:aus
 With every stroke the hall grows brighter, and the echo turns into hooves on cobblestones. #sprecher:erzaehler

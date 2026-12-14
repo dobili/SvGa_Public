@@ -2539,6 +2539,15 @@
       "bloecke": [
         {
           "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "hochebene.felsentuerme",
+          "feld": [41, 12],
+          "tut": "sitzt",
+          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
+        },
+        {
+          "art": "freizeit",
           "von": 6,
           "bis": 9,
           "karte": "hochebene.schule",
@@ -4326,6 +4335,16 @@
       "bloecke": [
         {
           "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "summitCity.aussen",
+          "feld": [39, 32],
+          "tut": "sitzt",
+          "wenn": "drachenfestVorbei",
+          "figur": "solFest"
+        },
+        {
+          "art": "freizeit",
           "von": 6,
           "bis": 10,
           "karte": "summitCity.aussen",
@@ -4345,16 +4364,16 @@
           "von": 18,
           "bis": 21,
           "karte": "summitCity.aussen",
-          "feld": [40, 39],
-          "tut": "sitzt"
+          "feld": [12, 9],
+          "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 1,
           "karte": "summitCity.aussen",
-          "feld": [40, 39],
-          "tut": "sitzt"
+          "feld": [12, 9],
+          "tut": "steht"
         },
         {
           "art": "schlaf",
@@ -4366,8 +4385,8 @@
           "von": 4,
           "bis": 6,
           "karte": "summitCity.aussen",
-          "feld": [40, 39],
-          "tut": "sitzt"
+          "feld": [12, 9],
+          "tut": "steht"
         }
       ]
     },
@@ -6813,7 +6832,7 @@
           "von": 1,
           "bis": 6,
           "karte": "ironwood.museum",
-          "feld": [21, 8],
+          "feld": [21, 7],
           "tut": "steht"
         },
         {
@@ -6821,7 +6840,7 @@
           "von": 6,
           "bis": 21,
           "karte": "ironwood.museum",
-          "feld": [21, 8],
+          "feld": [21, 7],
           "tut": "steht"
         },
         {
@@ -6829,7 +6848,7 @@
           "von": 21,
           "bis": 22,
           "karte": "ironwood.museum",
-          "feld": [21, 8],
+          "feld": [21, 7],
           "tut": "steht"
         },
         {
@@ -7014,6 +7033,131 @@
           "art": "zuhause",
           "von": 0,
           "bis": 7
+        }
+      ]
+    },
+    "tilly": {
+      "ort": "summitCity",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 13,
+          "karte": "summitCity.aussen",
+          "feld": [30, 32],
+          "tut": "sitzt",
+          "wenn": "drachenschuppeGefunden"
+        },
+        {
+          "art": "zuhause",
+          "von": 1,
+          "bis": 22
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "rafeVell": {
+      "ort": "hochebene",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "hochebene.felsentuerme",
+          "feld": [40, 14],
+          "tut": "sitzt",
+          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "nitaVell": {
+      "ort": "hochebene",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "hochebene.felsentuerme",
+          "feld": [44, 14],
+          "tut": "sitzt",
+          "wenn": "ausgangHochebeneFalkeUndBison != \"\""
+        },
+        {
+          "art": "zuhause",
+          "von": 8,
+          "bis": 5
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
+        }
+      ]
+    },
+    "emmettBramwell": {
+      "ort": "summitCity",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "summitCity.aussen",
+          "feld": [27, 32],
+          "tut": "sitzt",
+          "wenn": "drachenschuppeGefunden"
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 3
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        }
+      ]
+    },
+    "inesHarrow": {
+      "ort": "summitCity",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 22,
+          "karte": "summitCity.aussen",
+          "feld": [28, 30],
+          "tut": "sitzt",
+          "wenn": "drachenschuppeGefunden"
+        },
+        {
+          "art": "zuhause",
+          "von": 8,
+          "bis": 5
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
         }
       ]
     }

@@ -31,10 +31,15 @@ VAR annekGetroffen = false
 VAR annekSchachGelernt = false
 VAR diplomtagAufgebaut = false
 VAR jossGetroffen = false
+// Ortstreue (regeln/ortstreue.ts): abends sitzt Joss am Steintisch (Tagesablauf), nicht in der Werkstatt.
+VAR amplatz = true
+VAR jossAbendGetroffen = false
 // Setzt die Hülle nach der Partie gegen Kira (R42).
 VAR ausgangHochebeneFalkeUndBison = ""
 VAR falkeGeschenkt = false
 VAR varianteFalkeUndBisonGelernt = false
+// Kira nennt den Abend am Steintisch einmal (hochebene-steintisch.ink, Wunsch des Autors 13.12.2026).
+VAR familieAbendErwaehnt = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -62,7 +67,7 @@ Ich bin Kira. Der Bus fährt in einer halben Stunde, das reicht für eine Erklä
 - Sie hebt zwei Figuren hoch, die nicht in dein Schachspiel gehören: einen Vogel mit eckigen Flügeln und ein breites Tier mit gesenktem Kopf. #sprecher:erzaehler
 Der Falke zieht wie ein Läufer oder springt wie ein Springer. Der Bison zieht wie ein Turm oder springt wie ein Springer. #sprecher:kira #stimmung:neutral
 Man setzt sie ein, wenn eine Figur von der Grundreihe zum ersten Mal zieht. Dann landen sie auf dem Feld, das frei wird. #sprecher:kira #stimmung:neutral
-Bei uns heißt das Spiel einfach Falke und Bison. Meine Urgroßmutter hat die zwei geschnitzt, in einem Winter, als die Straße zugeschneit war und dem Schulschach zwei Figuren fehlten. #sprecher:kira #stimmung:laechelt
+Bei uns heißt das Spiel einfach Falke und Bison. Meine Urgroßmutter hat die zwei geschnitzt, in einem Winter, als die Straße zugeschneit war und alle das Schulschach auswendig kannten. #sprecher:kira #stimmung:laechelt
 Den Falken, weil über den Felstürmen immer einer kreist. Den Bison, weil ihr Bruder so stur war. #sprecher:kira #stimmung:lacht
 Sagt jedenfalls meine Oma. #sprecher:kira #stimmung:lacht
 -> kira_vorfuehren
@@ -130,6 +135,11 @@ Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du s
     Kira räumt die Figuren zusammen. Der Falke kam wieder von hinten, oder? Das macht er immer. #sprecher:kira #stimmung:laechelt
     Nächstes Mal setzt du ihn früher ein. Dann hast du ihn, wenn du ihn brauchst. #sprecher:kira #stimmung:neutral
 }
+{not familieAbendErwaehnt:
+    ~ familieAbendErwaehnt = true
+    Abends kommt die ganze Familie hierher an den Steintisch. Rafe, Onkel Joss, meine Oma. #sprecher:kira #stimmung:laechelt
+    Wenn du so lange wartest, kannst du gegen alle spielen. Gegen Oma verlierst du aber. #sprecher:kira #stimmung:lacht
+}
 + [„Noch eine.“]
     ~ beginnePartie("hochebene.falkeUndBison")
     -> END
@@ -147,7 +157,8 @@ Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du s
 
 === annek_erstes_treffen ===
 ~ annekGetroffen = true
-Vor der Schule wirft eine Frau in Trainingsjacke Körbe. Sie trifft dreimal hintereinander und tut so, als wäre das normal. #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 23): Annek steht zwischen den Steintischen, nicht am Basketballplatz.
+Zwischen den Steintischen vor der Schule steht eine Frau in Trainingsjacke und lässt einen Basketball auf dem Zeigefinger kreiseln. Er fällt nicht, und sie tut so, als wäre das normal. #sprecher:erzaehler
 Annek Vell. Mathematik und Sport, und dienstags Busaufsicht – suchst du jemanden? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
     // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
@@ -165,14 +176,16 @@ Annek Vell. Mathematik und Sport, und dienstags Busaufsicht – suchst du jemand
 ~ annekSchachGelernt = true
 Kira hat dich also schon verlieren lassen. Gut. #sprecher:annek #stimmung:lacht
 Dann bist du dran. #sprecher:annek #stimmung:lacht
-Ich wollte immer Schach lernen. Aber jeder, der es mir erklären wollte, hat nach fünf Minuten von Eröffnungen geredet. #sprecher:annek #stimmung:nachdenklich
-Ihr setzt euch vor die alte Scheune, über deren Tor „Turnhalle“ steht. Du stellst die Figuren auf und erklärst, eine nach der anderen. #sprecher:erzaehler
-* [Mit dem Springer anfangen]
-- Annek nimmt den Springer in die Hand und lässt ihn über die Bauern hüpfen. #sprecher:erzaehler
-Euer Springer springt wie unser Falke. Nur feiger. #sprecher:annek #stimmung:lacht
-Er darf danach nicht weiterfliegen. #sprecher:annek #stimmung:lacht
-Und der Turm ist ein Bison, der das Springen verlernt hat. Armes Tier. #sprecher:annek #stimmung:lacht
-Nach einer Viertelstunde spielt sie ihre erste Partie. Sie verliert, lacht und baut sofort neu auf. #sprecher:erzaehler
+// Befund des Autors (13.12.2026): Falke und Bison ist Seirawan-Schach mit der gewöhnlichen
+// Grundstellung; Annek kennt Springer und Turm seit ihrer Kindheit. Neu ist für sie das Spiel ohne Tasche.
+Ich spiele Falke und Bison, seit ich laufen kann. Aber Schach ohne Tasche? Jeder, der es mir erklären wollte, hat nach fünf Minuten von Eröffnungen geredet. #sprecher:annek #stimmung:nachdenklich
+Ihr setzt euch vor die alte Scheune, über deren Tor „Turnhalle“ steht. Du stellst die Figuren auf. Falke und Bison lässt du weg. #sprecher:erzaehler
+* [Erklären, was ohne die Tasche anders ist]
+- Annek zieht den Springer heraus und greift sofort neben das Brett, wo sonst der Falke liegt. Da ist nichts. #sprecher:erzaehler
+Der arme Springer. Ganz allein, kein Falke, der hinter ihm hereinkommt. #sprecher:annek #stimmung:lacht
+Und der Turm muss die Arbeit machen, für die sonst der Bison da ist. Armes Tier. #sprecher:annek #stimmung:lacht
+Du erklärst, warum jede Figur ohne Verstärkung aus der Tasche mehr wert ist und warum die Partie langsamer anfängt. #sprecher:erzaehler
+Nach einer Viertelstunde spielt sie ihre erste Partie ohne Tasche. Sie verliert, lacht und baut sofort neu auf. #sprecher:erzaehler
 Morgen ist Diplomtag. Komm wieder vorbei, dann erkennst du den Schulhof nicht wieder. #sprecher:annek #stimmung:froh
 {not abschiedGesehen:
     Zwei Spiele auf demselben Brett. Ich dachte immer, es gäbe nur eins. #sprecher:ambrose #stimmung:friedlich
@@ -190,7 +203,25 @@ Morgen ist Diplomtag. Komm wieder vorbei, dann erkennst du den Schulhof nicht wi
 
 // ---------------------------------------------------------------- Joss in der Werkstatt
 
+// Abends am Steintisch (Varianten-Gegner, 13.12.2026): Partie hochebene.falkeJoss, Rückmeldung in
+// hochebene-steintisch.joss_danach.
+=== joss_unterwegs ===
+{not jossAbendGetroffen:
+    ~ jossAbendGetroffen = true
+    Joss sitzt am Steintisch, die Hände frisch geschrubbt. Nur unter den Nägeln ist noch Öl. #sprecher:erzaehler
+    {jossGetroffen: Feierabend. Der Bus fährt, die Heizung heizt, jetzt spiele ich. #sprecher:joss #stimmung:laechelt|Joss Vell. Tagsüber halte ich den Bus am Leben, abends spiele ich. #sprecher:joss #stimmung:laechelt}
+    ~ jossGetroffen = true
+}
+{~Ich spiele wie ich schraube: langsam, und hinterher hält es.|Der Bison ist ein Traktor. Man muss ihn nur in den richtigen Gang bringen.|Eine Partie, dann muss ich noch nach dem Schulbus sehen.} #sprecher:joss #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("hochebene.falkeJoss")
+    -> END
++ [„Später.“]
+    -> END
+
+
 === joss ===
+{not amplatz: -> joss_unterwegs}
 {jossGetroffen: -> joss_alltag}
 ~ jossGetroffen = true
 Neben der Schule steht eine offene Werkstatt. Unter dem Schulbus schauen zwei Stiefel hervor. #sprecher:erzaehler
@@ -228,7 +259,9 @@ Hier oben ist alles Staub. #sprecher:joss #stimmung:lacht
 -> END
 
 === werkstatt ===
-{~In der Werkstatt hängen Schraubenschlüssel nach Größe sortiert. Ein Radio spielt leise.|Auf der Werkbank liegt ein halb geschnitzter Bison neben einem Vergaser.|An der Wand ein Kalender mit dem Spielplan der Schulmannschaft.} #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 21): Man steht draußen vor der Baracke ohne Fenster; nur, was
+// man von außen sieht, hört und riecht.
+{~Das Tor der Werkstatt ist zu. Durch die Bretterwand dringt leise ein Radio.|Vor dem Tor riecht es nach Öl und frischen Holzspänen.|Durch die Ritzen der Bretterwand fällt ein Streifen Licht. Drinnen klappert Werkzeug.} #sprecher:erzaehler
 -> END
 
 === aushang ===

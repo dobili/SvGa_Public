@@ -1235,8 +1235,8 @@
      "id": 25,
      "name": "rv5Kanister",
      "type": "moebel",
-     "x": 256,
-     "y": 128,
+     "x": 240,
+     "y": 112,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1245,7 +1245,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 136
       },
       {
        "name": "kollision",

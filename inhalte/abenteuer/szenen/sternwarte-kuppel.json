@@ -115,7 +115,8 @@
     {
       "moebel": "ds6KisteBriefe",
       "feld": [10, 8],
-      "massstab": 0.75
+      "massstab": 0.75,
+      "versatz": [0, 8]
     },
     {
       "moebel": "n9Kuppelspalt",

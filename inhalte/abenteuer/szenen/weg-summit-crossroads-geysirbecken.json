@@ -1565,7 +1565,7 @@
         "tun": "fegt Laub vor dem Tor der Ranger-Station",
         "wann": "arbeit",
         "von": "14,19",
-        "bis": "20,20",
+        "bis": "19,19",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.praktikant"
       }
     },
@@ -1588,8 +1588,8 @@
       "eigenschaften": {
         "tun": "hüpft von Baumstumpf zu Baumstumpf",
         "wann": "tag",
-        "von": "15,157",
-        "bis": "20,160",
+        "von": "14,156",
+        "bis": "19,159",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.kind"
       }
     },
@@ -1601,7 +1601,7 @@
         "tun": "sammelt ihre Klasse für die Rückfahrt",
         "wann": "tag",
         "von": "14,154",
-        "bis": "20,158",
+        "bis": "19,157",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.schachlehrerin",
         "zeigt": "unzickerSarapu"
       }

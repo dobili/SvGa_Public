@@ -26,6 +26,7 @@ import { useBrettbedienung } from "../../ui/komponenten/brettbedienung/useBrettb
 import { ortBrettquelle, useAbenteuerBrettstil } from "../brett/useAbenteuerBrettstil";
 import { liesPaketJson } from "../paket/paketlader";
 import { tSpiel } from "../texte/texte";
+import "./vorfuehrung.css";
 
 const KEINE_WAHL = () => undefined;
 /** Ziehen ist hier nicht vorgesehen: Das Brett zeigt nur die Folge. */
@@ -51,10 +52,12 @@ function useVorfuehrung(kennung: string): Vorfuehrungsdaten | null | "fehlt" {
 }
 
 /**
- * Brett mit Satz und Blätterknöpfen für eine geladene Vorführung. `weiter` steht in derselben
- * Knopfreihe wie ◀ ▶: Die Reihe klebt unten am Fenster (abenteuer.css). Vorher klebte „Weiter“
- * allein dort und deckte ◀ ▶ halb zu, solange das Fenster nicht ganz unten stand (Befund des
- * Autors, 10.12.2026, Goldmünzen-Partie).
+ * Brett mit Satz und Blätterknöpfen für eine geladene Vorführung. Aufbau (Befund des Autors
+ * 13.12.2026, Foto 20, „Schirows Läuferopfer“): der Erklärtext in voller Breite mit festem Platz,
+ * darunter ◀ ▶ nebeneinander, darunter „Weiter“, alles linksbündig; quer das Brett links. Die Lage
+ * steht ausdrücklich in vorfuehrung.css: Vorher hing sie an den allgemeinen Klassen „knopfreihe“
+ * (Spalte) und „knopfzeile“ (Zeile, nur geladen, wenn die Übungen geladen waren), und die
+ * klebende Reihe deckte den Text zu.
  */
 function Vorfuehrbrett({ v, weiter }: { v: Vorfuehrungsdaten; weiter: ReactNode }) {
   const [stelle, setzeStelle] = useState(0);
@@ -72,42 +75,46 @@ function Vorfuehrbrett({ v, weiter }: { v: Vorfuehrungsdaten; weiter: ReactNode 
   const zug = stelle > 0 ? sanInSprache(v.zuege[stelle - 1] ?? "", sprache()) : null;
   return (
     <>
-      <p>
+      <p className="abenteuer-vorfuehrung-titel">
         <strong>{titel}</strong>
       </p>
-      <Brettbereich
-        stellung={stellung.wert}
-        markierungen={markierungen}
-        letzterZug={letzter}
-        bedienung={bedienung}
-        beschriftung={titel}
-        anfangsGedreht={v.aus_sicht === "schwarz"}
-      />
-      <p data-testid="abenteuer-vorfuehrung-satz">
-        {zug && <strong>{zug} </strong>}
-        {stelle > 0 ? tSpiel(`vorfuehrung.${v.kennung}.${stelle}`) : null}
-      </p>
-      <div className="knopfreihe knopfzeile abenteuer-vorfuehrung-steuer">
-        <button
-          type="button"
-          className="chip"
-          disabled={stelle === 0}
-          onClick={() => setzeStelle(stelle - 1)}
-          aria-label={t("folgespieler.zurueck")}
-        >
-          ◀
-        </button>
-        <button
-          type="button"
-          className="chip"
-          disabled={stelle >= v.zuege.length}
-          onClick={() => setzeStelle(stelle + 1)}
-          aria-label={t("folgespieler.vor")}
-          data-testid="abenteuer-vorfuehrung-vor"
-        >
-          ▶
-        </button>
-        {weiter}
+      <div className="abenteuer-vorfuehrung-brett">
+        <Brettbereich
+          stellung={stellung.wert}
+          markierungen={markierungen}
+          letzterZug={letzter}
+          bedienung={bedienung}
+          beschriftung={titel}
+          anfangsGedreht={v.aus_sicht === "schwarz"}
+        />
+      </div>
+      <div className="abenteuer-vorfuehrung-seite">
+        <p className="abenteuer-vorfuehrung-satz" data-testid="abenteuer-vorfuehrung-satz">
+          {zug && <strong>{zug} </strong>}
+          {stelle > 0 ? tSpiel(`vorfuehrung.${v.kennung}.${stelle}`) : null}
+        </p>
+        <div className="abenteuer-vorfuehrung-steuer">
+          <button
+            type="button"
+            className="chip"
+            disabled={stelle === 0}
+            onClick={() => setzeStelle(stelle - 1)}
+            aria-label={t("folgespieler.zurueck")}
+          >
+            ◀
+          </button>
+          <button
+            type="button"
+            className="chip"
+            disabled={stelle >= v.zuege.length}
+            onClick={() => setzeStelle(stelle + 1)}
+            aria-label={t("folgespieler.vor")}
+            data-testid="abenteuer-vorfuehrung-vor"
+          >
+            ▶
+          </button>
+        </div>
+        <div className="abenteuer-vorfuehrung-fuss">{weiter}</div>
       </div>
     </>
   );
@@ -132,7 +139,7 @@ export function Vorfuehrung(props: {
   );
   return (
     <section
-      className="abenteuer-ergebnis abenteuer-vorfuehrung"
+      className="abenteuer-ergebnis abenteuer-vorfuehrung abenteuer-vorfuehrung-folge"
       role="dialog"
       aria-label={tSpiel("oberwelt.vorfuehrung.titel")}
       data-testid="abenteuer-vorfuehrung"

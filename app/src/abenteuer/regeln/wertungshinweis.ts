@@ -13,6 +13,7 @@ import type { Partieergebnis } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { zaehltFuerAppWertung } from "./appwertung";
 import { kartenLassenWertung } from "./herausforderer";
+import { nurSpiel } from "../../pwa/fassung";
 
 /** Ein Hinweis der Ergebniskarte; der Text steht unter `ergebnis.hinweis.<art>`. */
 export type Wertungshinweis = "revanche" | "karte" | "app";
@@ -27,12 +28,13 @@ export type Wertungshinweis = "revanche" | "karte" | "app";
  * wertet (Bot der App, ohne Karte, nicht abgebrochen).
  * Beispiel: zweiter Sieg gegen Tom ohne Karte, 10 + 0 → [„revanche“, „app“]; Sieg gegen Big Joe
  * mit Flüstern → [„karte“]. Sonderfall: Partien, die gar nicht zählen (Kurzform, Variante), und
- * Niederlagen bekommen keinen Hinweis außer „app“.
+ * Niederlagen bekommen keinen Hinweis außer „app“; in Chessfare allein (`spielAllein`) nie „app“.
  */
 export function wertungshinweise(
   vorher: Pick<Abenteuerstand, "laufendeWertung" | "muenzen">,
   nachher: Pick<Abenteuerstand, "protokoll" | "muenzen">,
   ergebnis: Pick<Partieergebnis, "kennung" | "ausgang" | "gespielteKarten" | "ruecknahmen">,
+  spielAllein: boolean = nurSpiel(),
 ): readonly Wertungshinweis[] {
   const laufend = vorher.laufendeWertung;
   const zaehlt = laufend?.zaehlt === true;
@@ -44,7 +46,12 @@ export function wertungshinweise(
   if (sieg && zaehlt && !mitKarte && nachher.muenzen <= vorher.muenzen && schonBesiegt(nachher))
     hinweise.push("revanche");
   const abgebrochen = ergebnis.ausgang === "abgebrochen";
-  if (!abgebrochen && zaehltFuerAppWertung(laufend?.appKlasse, karten, ergebnis.ruecknahmen))
+  // Chessfare allein hat keine App mit Wertung daneben (Auftrag des Autors 14.12.2026).
+  if (
+    !abgebrochen &&
+    !spielAllein &&
+    zaehltFuerAppWertung(laufend?.appKlasse, karten, ergebnis.ruecknahmen)
+  )
     hinweise.push("app");
   return hinweise;
 }

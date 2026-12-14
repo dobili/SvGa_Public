@@ -26,6 +26,7 @@ import { AppWeitergebenKnopf } from "../teilen/AppWeitergeben";
 import { Leistungsprobe } from "./Leistungsprobe";
 import { Meldeformular } from "./Meldeformular";
 import { useVerborgeneProbe } from "./verborgeneProbe";
+import { nurSpiel } from "../../../pwa/fassung";
 
 /** Der Installationsteil der Startseite (Entscheidung 15.10.2026). */
 const INSTALLATIONSSEITE = "/installieren/";
@@ -146,7 +147,7 @@ function Knoepfe({ angaben }: { angaben: string }) {
         )}
         <FehlerMelden angaben={angaben} />
         <AppWeitergebenKnopf />
-        {!istInstalliert() && (
+        {!istInstalliert() && !nurSpiel() && (
           <a className="knopf-zweit" href={INSTALLATIONSSEITE}>
             {t("ich.installationsseite")}
           </a>
@@ -176,7 +177,7 @@ export function UeberDieApp() {
     <section className="karte">
       <dl className="einstellungen">
         <Versionszeile beiVersionstipp={probe.tippe} />
-        <Zeile name={t("ich.datenstand")} wert={datenstand} />
+        {!nurSpiel() && <Zeile name={t("ich.datenstand")} wert={datenstand} />}
         <Zeile name={t("ich.offline")} wert={offlineText} testid="offline-stand" />
       </dl>
       <Knoepfe angaben={angaben} />

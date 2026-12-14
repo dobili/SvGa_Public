@@ -53,3 +53,51 @@ test("Manifest: Chessfare mit Chessfare-Symbolen", async ({ request }) => {
     expect((await request.get(symbol.src)).ok(), symbol.src).toBe(true);
   }
 });
+
+/** Wörter, die in Chessfare nicht zu sehen sein dürfen (Auftrag des Autors 14.12.2026). */
+const BUCHWORT = /Buch|Kapitel|Abbildung|Abb\.|Handbuch|Schach von Grund auf|schach-von-grund-auf/;
+/**
+ * Begründete Ausnahmen: die Kontaktadresse (Pflichtangabe, eine andere gibt es nicht) und der
+ * Lizenzeintrag der Buchinhalte (das Spiel nutzt Stellungen des Buches; Entscheidung des Autors
+ * offen, Rückfrage über den Hauptchat 14.12.2026).
+ */
+const AUSNAHMEN = [
+  /kontakt@schach-von-grund-auf\.com/,
+  /^Buchinhalte/,
+  /^Alle Rechte vorbehalten · Buch „Schach von Grund auf“$/,
+];
+
+/** Sichtbare Zeilen mit Buchwort, ohne die Ausnahmen. */
+async function buchzeilen(seite: Page): Promise<string[]> {
+  const text = await seite.evaluate(() => document.body.innerText);
+  return text
+    .split("\n")
+    .map((z) => z.trim())
+    .filter((z) => BUCHWORT.test(z) && !AUSNAHMEN.some((a) => a.test(z)));
+}
+
+/** Vom Titelbild über das Spielmenü zu „Daten und Rechtliches“. */
+async function zuDatenUndRechtlichem(seite: Page): Promise<void> {
+  await seite.goto("/app/");
+  await seite.getByTestId("abenteuer-startbild").click();
+  await seite.getByTestId("abenteuer-menueknopf").click();
+  await seite.getByRole("button", { name: /Daten und Rechtliches/ }).click();
+}
+
+for (const eintrag of ["Deine Daten", "Über die App und Fehler melden", "Lizenzen"]) {
+  test(`kein Buch: „${eintrag}“ in Chessfare`, async ({ page }) => {
+    await zuDatenUndRechtlichem(page);
+    expect(await buchzeilen(page)).toEqual([]);
+    await page.getByRole("button", { name: eintrag, exact: true }).click();
+    await page.waitForTimeout(800);
+    expect(await buchzeilen(page)).toEqual([]);
+    // In „Über die App“: das Meldeformular (ohne „Fehler im Buch“) und „App weitergeben“.
+    for (const knopf of [/^Fehler melden$/, /^App weitergeben$/]) {
+      const k = page.getByRole("button", { name: knopf });
+      if (!(await k.first().isVisible())) continue;
+      await k.first().click();
+      await page.waitForTimeout(400);
+      expect(await buchzeilen(page), String(knopf)).toEqual([]);
+    }
+  });
+}

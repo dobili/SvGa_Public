@@ -222,10 +222,12 @@ const SPRUNG_TRAINER = /^#trainer-([A-Za-z]+)$/;
 
 /**
  * Die Ansicht zu einem Sprungziel der Adresse, oder null. Beispiel: „#abb-6.20“ → Abb. 6.20.
- * Sonderfall: Ein unbekannter Trainer („#trainer-zauberei“) öffnet nichts, die App startet normal.
+ * Sonderfall: Ein unbekannter Trainer („#trainer-zauberei“) öffnet nichts, die App startet normal;
+ * in der Spielfassung Chessfare führt nur „#lizenzen“ irgendwohin, nie ins Buch.
  */
 function ansichtZumSprung(hash: string): Ansicht | null {
   if (hash === SPRUNG_LIZENZEN) return { bildschirm: "lizenzen" };
+  if (nurSpiel()) return null; // Chessfare: keine Sprünge in Buch, Trainer, Aufgaben (14.12.2026)
   if (hash === SPRUNG_AUFGABEN && !__VEROEFFENTLICHUNG__) return { bildschirm: "autoraufgaben" };
   const trainer = TRAINER.find((t) => t.kennung === SPRUNG_TRAINER.exec(hash)?.[1]);
   if (trainer) return { bildschirm: "trainer", kennung: trainer.kennung };
@@ -360,12 +362,12 @@ function Hauptrahmen() {
       {!ohneLeiste && <Leiste />}
       {/* Gratulation bei einem vollen Ring des Fortschritts (seit 0.2.144). Nicht über dem
           Schach-Abenteuer (Spieltest „einstieg“, 15.11.2026, R6): Sie kommt zurück in der App. */}
-      {!vollbild && <Ringfeier />}
+      {!vollbild && !nurSpiel() && <Ringfeier />}
       <TourAngebot />
       {/* Über der Frage nach dem Rundgang: erst die Sprache (Wunsch des Autors, 31.10.2026). */}
       <Sprachangebot />
       <TourEbene />
-      <Startanimation aus={vollbild} />
+      <Startanimation aus={vollbild || nurSpiel()} />
     </div>
   );
 }

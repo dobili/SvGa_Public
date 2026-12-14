@@ -19,20 +19,21 @@ import {
   kopiereAdresse,
   mailLink,
   teileApp,
-  WEITERGABE_ADRESSE,
+  weitergabeadresse,
   whatsappLink,
   type Weitergabe,
 } from "./appweitergeben";
 import { QrBild } from "./QrBild";
+import { tFassung } from "../../../i18n/fassungstext";
 
 const SYMBOLGROESSE = 20;
 
 /** Satz und Betreff in der Sprache der App. */
 function weitergabe(): Weitergabe {
   return {
-    betreff: t("weitergeben.betreff"),
-    text: t("weitergeben.text"),
-    adresse: WEITERGABE_ADRESSE,
+    betreff: tFassung("weitergeben.betreff"),
+    text: tFassung("weitergeben.text"),
+    adresse: weitergabeadresse(),
   };
 }
 

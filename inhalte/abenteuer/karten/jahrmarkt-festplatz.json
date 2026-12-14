@@ -6431,7 +6431,7 @@
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },
@@ -6610,7 +6610,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 342.001
+       "value": 351.001
       },
       {
        "name": "kollision",
@@ -6633,7 +6633,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 332.001
+       "value": 351.001
       },
       {
        "name": "kollision",

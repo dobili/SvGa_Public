@@ -1,3 +1,15 @@
+Stand: 14.12.2026 mittags (Haupt-Chat): **0.3.215** auf beta, alle Prüfungen lokal grün (pytest
+3062). Befunde des Autors vom 14.12.: abgeschnittene Köpfe (Figurenrand), Statistenbild je Karte
+höchstens einmal und zehn neue Statisten, Zuschauerbänke zur Bühne, Spüle und Wandkarte in der
+Raststätte, neue Truhe, Jahrmarkttexte, kleinere Glücksradbude, Mammutbaum, Kanu- und
+Lagerfeuer-Ereignis mit Szenenbildern (S1, S2, S3). Fernbus mit Abbrechen. Lebendschach an der
+Lichtung (Lasker gegen Thomas 1912, der Held ist der schwarze König, Kinder als Figuren). Gretas
+Blindschach-Abend an jedem zweiten Spieltag mit fünf Gegnern, Wahl ganz blind oder mit Damesteinen.
+Chessfare ohne Buchverweise, eigenes Impressum und eigener Datenschutz (S4). Varianten in der App,
+freigeschaltet durch einen Sieg im Spiel oder ein App-Ziel (App-Hauptchat). Wendell am
+Variantentisch auf 17,8 (kopfkachel). Porträts der vier Blindschach-Gegner und Bilder Hütte und
+Saloon warten auf Gemini.
+
 Stand: 14.12.2026 vormittags (Haupt-Chat): **0.3.214** auf beta. Mehr Clubpartien (Wunsch des
 Autors 14.12.): Akt 1–2 je Club eine Zusatzpartie gegen einen Rätselsteller (Sam, Dex, Ray, Hank;
 Sieg oder Remis, S1), ab Akt 3 müssen beide Rätselsteller nach ihren Rätseln geschlagen werden

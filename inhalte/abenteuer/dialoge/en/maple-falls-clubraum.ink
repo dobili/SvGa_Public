@@ -41,6 +41,11 @@ VAR reiheJunoBestanden = false
 VAR reiheJunoFehlerfrei = false
 VAR todsuendenBestanden = false
 VAR ausgangMapleFallsSamRevanche = ""
+// Pflichtpartie gegen Sam vor dem Clubkampf (Auftrag des Autors, 14.12.2026): nach beiden
+// Aufgabenreihen, gewonnen oder remis (Begegnung mapleFalls.samPartie, Questschritt viertesBrett).
+VAR ausgangMapleFallsSamPartie = ""
+VAR siegeMapleFallsSamPartie = 0
+VAR remisMapleFallsSamPartie = 0
 VAR pauseVorClubkampfGesehen = false
 VAR ausgangMapleFallsClubkampf = ""
 VAR nadelMapleFalls = 0
@@ -83,6 +88,7 @@ VAR ablauf = "szene"
 {
 - not clubBeigetreten: -> coach_erstes_treffen
 - not (reiheSamBestanden and reiheJunoBestanden): -> coach_reihe_offen
+- nadelMapleFalls == 0 and not samPartieGeschafft(): -> coach_sam_partie_offen
 - nadelMapleFalls > clubkampfBesprochen: -> coach_nach_sieg
 - revancheMapleFalls: -> coach_nach_revanche
 - nadelMapleFalls > 0 and not kenntHale: -> victor
@@ -110,7 +116,7 @@ You win the pin against me. #sprecher:coachDelgado #stimmung:laechelt
     Against me. But first you show me that you can count. #sprecher:coachDelgado #stimmung:laechelt
     Sam and Juno have puzzles for you. #sprecher:coachDelgado #stimmung:laechelt
 * [“What do I have to do?”]
-    First the puzzles from Sam and Juno. Then a game against me. #sprecher:coachDelgado #stimmung:neutral
+    First the puzzles from Sam and Juno. Then a game against Sam, then one against me. #sprecher:coachDelgado #stimmung:neutral
 - That's the law here, and I'm the police. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
 In the middle of the room a boy sits at a board, his feet up on the chair opposite. He's been listening the whole time without looking over. That's Sam. #sprecher:erzaehler #schwenk:sam
 // Lektorat 19.11.2026: Wer das Brett schon angesehen hat (ansehen-maple-falls), liest es nicht zweimal.
@@ -140,7 +146,7 @@ She wrote the puzzles down herself. #sprecher:coachDelgado #stimmung:laechelt
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
 Today one desk is cleared for the match. The others crowd around. #sprecher:erzaehler #musik:mapleFalls.clubkampf
 The whistle lies on the teacher's desk. #sprecher:erzaehler
-The puzzles are done. Then it's time: you against me, for the club pin. #sprecher:coachDelgado #stimmung:nachdenklich
+The puzzles are done, and you held your own at Sam's board. Then it's time: you against me, for the club pin. #sprecher:coachDelgado #stimmung:nachdenklich
 One game. I play the way I play; I won't give you anything. #sprecher:coachDelgado #stimmung:nachdenklich
 If you lose, you come back, as often as you like. #sprecher:coachDelgado #stimmung:nachdenklich
 She lays a pin on the table. A small metal maple leaf with a checkerboard pattern in it. #sprecher:erzaehler
@@ -172,6 +178,13 @@ Outside, the rope slaps against the flagpole. You count along until you forget t
 Pausing when you want to play on right away. I could never do that. #sprecher:ambrose #stimmung:lacht
 Do it better than I did. #sprecher:ambrose #stimmung:lacht
 -> coach_clubkampf
+
+// Partie gegen Sam bestanden: einmal gewonnen oder remis (zählt wie bei den Clubpartien).
+=== function samPartieGeschafft() ===
+~ return siegeMapleFallsSamPartie + remisMapleFallsSamPartie > 0
+
+=== function gespieltSamPartie() ===
+~ return ausgangMapleFallsSamPartie != "" and ausgangMapleFallsSamPartie != "abgebrochen"
 
 === function gespieltSamRevanche() ===
 ~ return ausgangMapleFallsSamRevanche != "" and ausgangMapleFallsSamRevanche != "abgebrochen"
@@ -308,6 +321,7 @@ I'll tell you where it was good and where it wasn't. Nothing more, for now. #spr
 - not clubBeigetreten: -> sam_vor_dem_coach
 - not samGetroffen: -> sam_erstes_treffen
 - not reiheSamBestanden: -> sam_reihe
+- reiheJunoBestanden and nadelMapleFalls == 0 and not samPartieGeschafft(): -> sam_partie
 // Sams Klage startet die Nebenquest „Sams Dame“, die die erste Lektion mit Ambrose voraussetzt; wer
 // vorher kommt, hört nur den Alltag, sonst wäre die Quest verpasst (Gesamtsimulation, 15.11.2026).
 - not samKlagt and (ausgangMapleFallsErsteLektion == "" or ausgangMapleFallsErsteLektion == "abgebrochen"): -> sam_alltag
@@ -392,10 +406,10 @@ So? Are you going to show me why the boss always gets trapped? #sprecher:sam #st
     }
 }
 {ausgangMapleFallsSamRevanche == "" or ausgangMapleFallsSamRevanche == "abgebrochen":
-    // Lektorat Akt 1, 17.11.2026: keine „Revanche“ beim ersten Mal; {held} hat vorher nie gegen Sam
-    // gespielt (im Roman gewinnt Sam eine erste Partie, die es im Spiel nicht gibt).
+    // Lektorat Akt 1, 17.11.2026: keine „Revanche“ ohne frühere Partie. Seit 14.12.2026 spielt {held}
+    // vor dem Clubkampf gegen Sam (mapleFalls.samPartie); wer die schon hatte, hört „Revanche“.
     Okay. The queen stays home for now. #sprecher:sam #stimmung:laechelt
-    A game? Now? #sprecher:sam #stimmung:laechelt
+    {gespieltSamPartie():A rematch? Now?|A game? Now?} #sprecher:sam #stimmung:laechelt
 - else:
     {ausgangMapleFallsSamRevanche == "niederlage":
         Again? Sure! #sprecher:sam #stimmung:laechelt
@@ -404,10 +418,10 @@ So? Are you going to show me why the boss always gets trapped? #sprecher:sam #st
         Again! This time I'll do everything right, almost everything. #sprecher:sam #stimmung:laechelt
     }
 }
-* {not gespieltSamRevanche()} [“One game.”]
+* {not gespieltSamRevanche() and not gespieltSamPartie()} [“One game.”]
     ~ beginnePartie("mapleFalls.samRevanche")
     -> END
-* {gespieltSamRevanche()} [“Rematch.”]
+* {gespieltSamRevanche() or gespieltSamPartie()} [“Rematch.”]
     ~ beginnePartie("mapleFalls.samRevanche")
     -> END
 * [“In a minute.”]
@@ -441,6 +455,62 @@ Juno writes it in the journal. With glitter. #sprecher:erzaehler #gehe:junoClub>
     {~You cracked the coach, respect. Took me three years.|{endeAkt1Gesehen:In Cedar Creek they play in a library. I whispered the whole time. Me!|Cedar Creek has a library for a club. What do they play there, quietly?}} #sprecher:sam #stimmung:laechelt
 }
 -> END
+
+// Pflichtpartie gegen Sam (Auftrag des Autors, 14.12.2026): nach beiden Aufgabenreihen, vor dem
+// Clubkampf. Sam ist erstes Brett und lässt niemanden an den Coach, der nicht gegen ihn gespielt hat.
+=== coach_sam_partie_offen ===
+The puzzles are done. But Sam wants to see you at the board first, a real game. #sprecher:coachDelgado #stimmung:laechelt
+First board tests fourth board. It's always been that way. #sprecher:coachDelgado #stimmung:laechelt
+Sam is already at his board by the window, setting up the pieces. #sprecher:erzaehler #gehe:held>sam
+-> sam
+
+=== sam_partie ===
+{ausgangMapleFallsSamPartie == "niederlage": -> sam_partie_wieder}
+Sam takes his feet off the chair across from him and pushes it toward you with his shoe. #sprecher:erzaehler #schwenk:sam
+Puzzles are puzzles. Nobody sits across from you. #sprecher:sam #stimmung:laechelt
+Whoever wants the coach plays me first. First board. #sprecher:sam #stimmung:laechelt
+* [“Sit down.”]
+    I'm already sitting. You sit down. #sprecher:sam #stimmung:lacht
+    ~ beginnePartie("mapleFalls.samPartie")
+    -> END
+* [“In a minute.”]
+    Sure. The board isn't going anywhere. Neither am I. #sprecher:sam #stimmung:laechelt
+    -> END
+
+=== sam_partie_wieder ===
+Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
+* [“One more.”]
+    ~ beginnePartie("mapleFalls.samPartie")
+    -> END
+* [“Later.”]
+    -> END
+
+// Rückmeldung nach der Partie (begegnungen.json `danach`).
+=== sam_partie_danach ===
+{ausgangMapleFallsSamPartie:
+- "sieg":
+    Sam stares at the board, then at you. #sprecher:erzaehler #schwenk:sam
+    Okay. Okay. That counts. #sprecher:sam #stimmung:ueberrascht
+    Juno draws a star in her notebook, a big one. #sprecher:erzaehler #gehe:junoClub>held
+    Go to the coach before I change my mind. She's at the desk. #sprecher:sam #stimmung:laechelt
+    -> END
+- "remis":
+    A draw. Against me. #sprecher:sam #stimmung:nachdenklich
+    That counts. Just don't tell anyone. The coach is at the desk, go on. #sprecher:sam #stimmung:laechelt
+    -> END
+- "niederlage":
+    Sam leans back and folds his arms behind his head. #sprecher:erzaehler #schwenk:sam
+    See? Works. Almost always. #sprecher:sam #stimmung:lacht
+    You started well. Then you stopped counting. #sprecher:sam #stimmung:laechelt
+    I'm beatable today. Honestly. #sprecher:sam #stimmung:laechelt
+    * [“One more.”]
+        ~ beginnePartie("mapleFalls.samPartie")
+        -> END
+    * [“Later.”]
+        -> END
+- else:
+    -> sam
+}
 
 // ---------------------------------------------------------------- Juno im Club
 
@@ -613,7 +683,7 @@ Your phone buzzes. Mom: “Coach Delgado called. Come home, I'm in the living ro
 {not reiheJunoBestanden: -> juno}
 {reiheJunoFehlerfrei:All correct! Even my mate in one.|Done! You can read my handwriting. Not even I can do that.} #sprecher:juno #stimmung:froh
 That gets a star with glitter. #sprecher:juno #stimmung:froh
-Now there's just the coach. You only get the club pin against her. #sprecher:juno #stimmung:laechelt
+{samPartieGeschafft():Now there's just the coach. You only get the club pin against her.|Now Sam wants a real game against you, at his board by the window. Then the coach.} #sprecher:juno #stimmung:laechelt
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.

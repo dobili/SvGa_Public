@@ -23,7 +23,7 @@ GEPRUEFT: dict[str, str] = {
         "Hauptstraße beginnt; deren Weg (Big Joe in der Kantine, die Reihen von Hank und Priya) prüft "
         "hauptweg dort Schritt für Schritt."
     ),
-    "ironwood.clubkampf:4:ohne_wegweisung": (
+    "ironwood.clubkampf:5:ohne_wegweisung": (
         "Nach dem Clubkampf folgen die Studientage und die Zeitbrücke joeRuftAn (ironwood-aussen."
         "joe_ruft_an): Mama holt {held} ab und fährt zum Werk (reise ironwood.aussen); dort spielt der Kauf "
         "vor dem Werkstor, Graham Hale wartet am Platz."

@@ -84,7 +84,10 @@ describe("zielangabe", () => {
     // Spieler-Durchlauf (19.11.2026): Die Quest schickte gleich zum Wohnwagen, der bis zum Montag
     // im Pavillon verschlossen ist; ein Spieler musste das zweite Gespräch mit Slick erraten.
     const schritte = daten.quests.find((q) => q.kennung === "riverton.parkclub")?.schritte ?? [];
-    const kampf = schritte.findIndex((s) => s.ereignis.art === "partie");
+    // Seit 14.12.2026 steht davor die Partie gegen Ray; gemeint ist der Clubkampf gegen Slick.
+    const kampf = schritte.findIndex(
+      (s) => s.ereignis.art === "partie" && s.ereignis.begegnung === "riverton.clubkampf",
+    );
     const montag = schritte[kampf + 1];
     const wagen = schritte[kampf + 2];
     // Befund des Autors (8.12.2026 abends): Der Montag kommt erst beim nächsten Betreten des

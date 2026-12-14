@@ -216,6 +216,8 @@ Nice chess won. I'm gluing this in, with extra glitter. #sprecher:juno #stimmung
 ~ bullyZaneGetroffen = true
 ~ bullyZaneAngesprochen = bullyZaneAngesprochen + 1
 {angesprochen:A boy in a black hoodie steps into your path, phone in hand.|The boy in the black hoodie doesn't even look up from his phone.} #sprecher:erzaehler
+// Clique zu dritt (Auftrag des Autors, 14.12.2026): Dante und Jojo stehen neben Zane in der Halle.
+Dante and Jojo laugh behind him. Jojo holds a phone up at you. #sprecher:erzaehler
 // Plausibility act 2 (11.12.2026): Zane knows club and glitter notebook because he looks: the pin
 // on the jacket, Juno next to {held} or seen with {held} at the station earlier.
 Maple Falls, says the pin on your jacket. You're from that club. The ones with all the thinking time. #sprecher:zane #stimmung:lacht

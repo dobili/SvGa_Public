@@ -47,6 +47,11 @@ VAR ausgangIronwoodRaeuberschach = ""
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
+// Pflichtpartie gegen Hank vor dem Clubkampf (Auftrag des Autors, 14.12.2026): nach beiden
+// Aufgabenreihen, gewonnen oder remis (Begegnung ironwood.hankPartie, Questschritt clubkampf).
+VAR ausgangIronwoodHankPartie = ""
+VAR siegeIronwoodHankPartie = 0
+VAR remisIronwoodHankPartie = 0
 VAR nadelIronwood = 0
 VAR clubkampfIronwoodNadel = 0
 VAR pokalregalGesehen = false
@@ -101,6 +106,7 @@ VAR amplatz = true
 - kaufGesehen: -> big_joe_nach_kauf
 - ausgangIronwoodMama != "" and ausgangIronwoodMama != "abgebrochen" and not mamaSpielt: -> mama_nach_partie
 - not (reiheHankBestanden and reihePriyaBestanden): -> big_joe_reihe_offen
+- nadelIronwood == 0 and not hankPartieGeschafft(): -> big_joe_hank_partie_offen
 - nadelIronwood == 0 and not mamaSpielt: -> big_joe_wartet
 - mamaSpielt and not feierGesehen and not feierAbgelehnt and nadelIronwood == 0: -> feier_einladung
 - nadelIronwood == 0 and ausgangIronwoodClubkampf == "niederlage": -> big_joe_nach_niederlage
@@ -547,6 +553,7 @@ Wer nur die Figuren zählt, versteht das nie. #sprecher:mutter #stimmung:nachden
     Nicht bewegen. Wie ich nach der Nachtschicht. #sprecher:hank #stimmung:laechelt
     -> hank_reihe
 - not reiheHankBestanden: -> hank_reihe
+- reihePriyaBestanden and nadelIronwood == 0 and not hankPartieGeschafft(): -> hank_partie
 - else:
     {~Gut gemacht. Mehr sag ich nicht.|Nachtschicht, danach Schach, danach schlafen. Meistens.} #sprecher:hank #stimmung:laechelt
     -> END
@@ -559,6 +566,61 @@ Fesselungen. Willst du? #sprecher:hank #stimmung:laechelt
     -> END
 + [„Gleich.“]
     -> END
+
+// Partie gegen Hank bestanden: einmal gewonnen oder remis (zählt wie bei den Clubpartien).
+=== function hankPartieGeschafft() ===
+~ return siegeIronwoodHankPartie + remisIronwoodHankPartie > 0
+
+=== big_joe_hank_partie_offen ===
+Die Aufgaben sitzen, Kumpel. Aber eine Partie gegen Hank gehört dazu. #sprecher:bigJoe #stimmung:laechelt
+Wer gegen Hank eine Partie durchhält, hält auch meine aus. Er steht zwischen den Tischen. #sprecher:bigJoe #stimmung:laechelt
+-> END
+
+// Pflichtpartie gegen Hank (Auftrag des Autors, 14.12.2026), nach beiden Aufgabenreihen.
+=== hank_partie ===
+{ausgangIronwoodHankPartie == "niederlage": -> hank_partie_wieder}
+Hank zieht einen Stuhl heran und setzt sich, ohne etwas zu sagen. #sprecher:erzaehler #schwenk:hank
+Aufgaben sind eine Schicht. Eine Partie ist die ganze Woche. #sprecher:hank #stimmung:neutral
+Spielst du? #sprecher:hank #stimmung:neutral
+* [„Ich spiele.“]
+    Hank nickt einmal. #sprecher:erzaehler #schwenk:hank
+    ~ beginnePartie("ironwood.hankPartie")
+    -> END
+* [„Gleich.“]
+    Ich bin hier. #sprecher:hank #stimmung:neutral
+    -> END
+
+=== hank_partie_wieder ===
+Noch eine Schicht? #sprecher:hank #stimmung:neutral
+* [„Noch einmal.“]
+    ~ beginnePartie("ironwood.hankPartie")
+    -> END
+* [„Später.“]
+    -> END
+
+// Rückmeldung nach der Partie (begegnungen.json `danach`).
+=== hank_partie_danach ===
+{ausgangIronwoodHankPartie:
+- "sieg":
+    Gut gespielt. Mehr sag ich nicht. #sprecher:hank #stimmung:laechelt
+    Geh zu Big Joe. Er sitzt am Stahlbrett. #sprecher:hank #stimmung:neutral
+    -> END
+- "remis":
+    Remis. Keiner kam los. #sprecher:hank #stimmung:neutral
+    Reicht. Geh zu Big Joe, er sitzt am Stahlbrett. #sprecher:hank #stimmung:laechelt
+    -> END
+- "niederlage":
+    Hank stellt die Figuren schon wieder auf. #sprecher:erzaehler #schwenk:hank
+    Zu früh losgelassen. Dann war's vorbei. #sprecher:hank #stimmung:neutral
+    Noch eine? #sprecher:hank #stimmung:neutral
+    * [„Noch einmal.“]
+        ~ beginnePartie("ironwood.hankPartie")
+        -> END
+    * [„Später.“]
+        -> END
+- else:
+    -> hank
+}
 
 === priya ===
 {not amplatz: -> priya_unterwegs}
@@ -686,7 +748,7 @@ Jetzt Priya. Die rechnet dir Spieße vor, bis dir der Kopf brummt. #sprecher:han
 === priya_reihe_danach ===
 {not reihePriyaBestanden: -> priya}
 {reihePriyaFehlerfrei:Statik hält! Jeder Spieß saß.|Statik hält! Die Spieße saßen.} #sprecher:priya #stimmung:froh
-Jetzt fehlt nur noch Big Joe. Um die Nadel spielt er selbst. #sprecher:priya #stimmung:laechelt
+{hankPartieGeschafft():Jetzt fehlt nur noch Big Joe. Um die Nadel spielt er selbst.|Jetzt will Hank noch gegen dich spielen, eine ganze Partie. Dann erst Big Joe.} #sprecher:priya #stimmung:laechelt
 Und danach zeig ich dir Räuberschach. Hab ich aus dem Ferienlager in Pinewood mitgebracht. #sprecher:priya #stimmung:froh
 -> END
 

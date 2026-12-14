@@ -90,6 +90,20 @@
       "zeit": "wahl"
     },
     {
+      "kennung": "mapleFalls.samPartie",
+      "danach": "maple-falls-clubraum.sam_partie_danach",
+      "gegner": "mapleFalls.sam",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
       "kennung": "mapleFalls.clubkampf",
       "gegner": "mapleFalls.coachDelgado",
       "farbe": "zufall",
@@ -207,6 +221,20 @@
       "danach": "maple-falls-aussen.lily_samstag_ende"
     },
     {
+      "kennung": "cedarCreek.dexPartie",
+      "danach": "cedar-creek-bibliothek.dex_partie_danach",
+      "gegner": "cedarCreek.dex",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
       "kennung": "cedarCreek.clubkampf",
       "gegner": "cedarCreek.okafor",
       "farbe": "zufall",
@@ -311,6 +339,20 @@
       }
     },
     {
+      "kennung": "riverton.rayPartie",
+      "danach": "riverton-pavillon.ray_partie_danach",
+      "gegner": "riverton.ray",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
+    },
+    {
       "kennung": "riverton.clubkampf",
       "gegner": "riverton.slick",
       "farbe": "zufall",
@@ -410,6 +452,20 @@
           "dialog": "ironwood-kantine.mama_moment_angriff"
         }
       ]
+    },
+    {
+      "kennung": "ironwood.hankPartie",
+      "danach": "ironwood-kantine.hank_partie_danach",
+      "gegner": "ironwood.hank",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl"
     },
     {
       "kennung": "ironwood.clubkampf",

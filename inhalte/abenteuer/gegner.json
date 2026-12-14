@@ -71,8 +71,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/sam.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": -50
+        "art": "eingang",
+        "versatz": 110
       },
       "gewichte": {
         "verfruehteDame": 2,
@@ -229,8 +229,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/dex.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 140
       },
       "gewichte": {
         "koenigMitte": 1.5,
@@ -499,8 +499,8 @@
       "rolle": "clubmitglied",
       "portraet": "portraets/ray.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 170
       },
       "gewichte": {
         "tempoverlust": 1.4,
@@ -591,8 +591,8 @@
       "temperament": "trocken",
       "portraet": "portraets/hank.svg",
       "staerke": {
-        "art": "aktuell",
-        "versatz": 0
+        "art": "eingang",
+        "versatz": 200
       },
       "gewichte": {
         "koenigPassiv": 1.4

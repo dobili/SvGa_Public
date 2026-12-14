@@ -47,6 +47,7 @@ function ladeWelt() {
     rolle: rollenJeBegegnung(),
     // Bullies (Gegner mit Bully-Modus, app/src/abenteuer/regeln/bullies.ts): Begegnung → Name.
     bully: bulliesJeBegegnung(),
+    bullyOrt: bullyOrte(),
     // Rückmeldung nach der Runde (runden.json `danach`, gesamtsimulation-dialoge.cjs).
     rundenDanach: Object.fromEntries(
       lade("runden.json")
@@ -174,6 +175,15 @@ function bulliesJeBegegnung() {
     lade("begegnungen.json")
       .begegnungen.filter((b) => namen[b.gegner])
       .map((b) => [b.kennung, namen[b.gegner]]),
+  );
+}
+
+/** Ort je Bully-Name (riverton.bullyZane → Zane: riverton): die drei eines Orts bilden eine Clique. */
+function bullyOrte() {
+  return Object.fromEntries(
+    lade("gegner.json")
+      .gegner.filter((g) => g.flaggen)
+      .map((g) => [g.kennung.split(".")[1].replace(/^bully/, ""), g.kennung.split(".")[0]]),
   );
 }
 

@@ -20,7 +20,7 @@ import pytest
 HAUPTORDNER = Path(__file__).resolve().parents[2]
 SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "uhrfolge-lauf.cjs"
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
-ZEITBUDGET_SEKUNDEN = 600  # seit 14.12.2026: 8 Pflichtpartien mehr in den Clubs ab Akt 3
+ZEITBUDGET_SEKUNDEN = 1200  # 14.12.2026: Pflichtpartien in allen Clubs, Cliquen zu dritt (600 s zu knapp)
 STUNDE = 60
 
 ohne_node = pytest.mark.skipif(

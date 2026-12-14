@@ -1883,6 +1883,24 @@
           "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
         },
         {
+          "kennung": "riverton.dante",
+          "name": "figur.dante.name",
+          "sprite": "figuren/dante.png",
+          "dialog": "bullies.dante",
+          "gegner": "riverton.bullyDante",
+          "wenn": "ankunftRivertonGesehen",
+          "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0"
+        },
+        {
+          "kennung": "riverton.jojo",
+          "name": "figur.jojo.name",
+          "sprite": "figuren/jojo.png",
+          "dialog": "bullies.jojo",
+          "gegner": "riverton.bullyJojo",
+          "wenn": "ankunftRivertonGesehen",
+          "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0"
+        },
+        {
           "kennung": "riverton.ruben",
           "name": "figur.ruben.name",
           "sprite": "figuren/kapitaen.png",

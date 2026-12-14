@@ -47,6 +47,10 @@ function spielePartie(welt, st, b) {
     st.zeitachse.push({ art: "clubkampf", begegnung: b });
   if (a === "sieg")
     st.vars["siege" + name] = (st.vars["siege" + name] || 0) + 1;
+  // Remis gezählt wie in der App (regeln/dialogvariablen.ts): die Clubpartien gegen Rätselsteller
+  // (14.12.2026) gelten mit siege… + remis… > 0 als bestanden.
+  if (a === "remis")
+    st.vars["remis" + name] = (st.vars["remis" + name] || 0) + 1;
   // Begrenzte Gegner merken: Erst dann schaut die Simulation bei Wahlen voraus (erlaubteWahlen).
   if (wiederholungBegrenzt(welt, st, b)) (st.gekappt = st.gekappt || new Set()).add(b);
   // Wie die App (regeln/dialogvariablen.ts, seit 8.12.2026): jede zu Ende gespielte Partie.
@@ -66,10 +70,13 @@ function spielePartie(welt, st, b) {
  * Bully, gleich über welche Fassung der Begegnung (Vorgabe, 3 + 2); Sieg, Niederlagen und Clique.
  */
 function bullyErgebnis(welt, st, name, a) {
-  if (a === "sieg" && !st.vars["bully" + name + "Besiegt"]) {
+  // Wie die App (regeln/bullies.ts, gruppenMuenzen, 14.12.2026): einzeln keine Münzen, einmal
+  // MUENZEN.bullysieg, sobald die drei Bullies dieses Orts (Anführer, zwei Mitläufer) geschlagen sind.
+  const clique = Object.keys(welt.bullyOrt).filter((n) => welt.bullyOrt[n] === welt.bullyOrt[name]);
+  const vorher = clique.every((n) => st.vars["bully" + n + "Besiegt"]);
+  if (a === "sieg") st.vars["bully" + name + "Besiegt"] = true;
+  if (!vorher && clique.every((n) => st.vars["bully" + n + "Besiegt"]))
     verdiene(st, MUENZEN_BULLYSIEG, "strasse");
-    st.vars["bully" + name + "Besiegt"] = true;
-  }
   if (a === "niederlage") {
     const n = "bully" + name + "Niederlagen";
     st.vars[n] = (st.vars[n] || 0) + 1;

@@ -46,6 +46,11 @@ VAR ausgangIronwoodRaeuberschach = ""
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
+// Pflichtpartie gegen Hank vor dem Clubkampf (Auftrag des Autors, 14.12.2026): nach beiden
+// Aufgabenreihen, gewonnen oder remis (Begegnung ironwood.hankPartie, Questschritt clubkampf).
+VAR ausgangIronwoodHankPartie = ""
+VAR siegeIronwoodHankPartie = 0
+VAR remisIronwoodHankPartie = 0
 VAR nadelIronwood = 0
 VAR clubkampfIronwoodNadel = 0
 VAR pokalregalGesehen = false
@@ -100,6 +105,7 @@ VAR amplatz = true
 - kaufGesehen: -> big_joe_nach_kauf
 - ausgangIronwoodMama != "" and ausgangIronwoodMama != "abgebrochen" and not mamaSpielt: -> mama_nach_partie
 - not (reiheHankBestanden and reihePriyaBestanden): -> big_joe_reihe_offen
+- nadelIronwood == 0 and not hankPartieGeschafft(): -> big_joe_hank_partie_offen
 - nadelIronwood == 0 and not mamaSpielt: -> big_joe_wartet
 - mamaSpielt and not feierGesehen and not feierAbgelehnt and nadelIronwood == 0: -> feier_einladung
 - nadelIronwood == 0 and ausgangIronwoodClubkampf == "niederlage": -> big_joe_nach_niederlage
@@ -540,6 +546,7 @@ Anyone who only counts pieces will never understand it. #sprecher:mutter #stimmu
     Can't move. Like me after the night shift. #sprecher:hank #stimmung:laechelt
     -> hank_reihe
 - not reiheHankBestanden: -> hank_reihe
+- reihePriyaBestanden and nadelIronwood == 0 and not hankPartieGeschafft(): -> hank_partie
 - else:
     {~Well done. That's all I'm saying.|Night shift, then chess, then sleep. Mostly.} #sprecher:hank #stimmung:laechelt
     -> END
@@ -552,6 +559,61 @@ Pins. Want some? #sprecher:hank #stimmung:laechelt
     -> END
 + [“In a minute.”]
     -> END
+
+// Partie gegen Hank bestanden: einmal gewonnen oder remis (zählt wie bei den Clubpartien).
+=== function hankPartieGeschafft() ===
+~ return siegeIronwoodHankPartie + remisIronwoodHankPartie > 0
+
+=== big_joe_hank_partie_offen ===
+The puzzles are done, buddy. But a game against Hank comes with it. #sprecher:bigJoe #stimmung:laechelt
+If you can last a game against Hank, you can last mine. He's standing between the tables. #sprecher:bigJoe #stimmung:laechelt
+-> END
+
+// Pflichtpartie gegen Hank (Auftrag des Autors, 14.12.2026), nach beiden Aufgabenreihen.
+=== hank_partie ===
+{ausgangIronwoodHankPartie == "niederlage": -> hank_partie_wieder}
+Hank pulls up a chair and sits down without a word. #sprecher:erzaehler #schwenk:hank
+Puzzles are one shift. A game is the whole week. #sprecher:hank #stimmung:neutral
+You playing? #sprecher:hank #stimmung:neutral
+* [“I'm playing.”]
+    Hank nods once. #sprecher:erzaehler #schwenk:hank
+    ~ beginnePartie("ironwood.hankPartie")
+    -> END
+* [“In a minute.”]
+    I'm here. #sprecher:hank #stimmung:neutral
+    -> END
+
+=== hank_partie_wieder ===
+Another shift? #sprecher:hank #stimmung:neutral
+* [“One more.”]
+    ~ beginnePartie("ironwood.hankPartie")
+    -> END
+* [“Later.”]
+    -> END
+
+// Rückmeldung nach der Partie (begegnungen.json `danach`).
+=== hank_partie_danach ===
+{ausgangIronwoodHankPartie:
+- "sieg":
+    Well played. That's all I'll say. #sprecher:hank #stimmung:laechelt
+    Go to Big Joe. He's at the steel board. #sprecher:hank #stimmung:neutral
+    -> END
+- "remis":
+    A draw. Nobody got loose. #sprecher:hank #stimmung:neutral
+    That's enough. Go to Big Joe, he's at the steel board. #sprecher:hank #stimmung:laechelt
+    -> END
+- "niederlage":
+    Hank is already setting up the pieces again. #sprecher:erzaehler #schwenk:hank
+    Let go too early. Then it was over. #sprecher:hank #stimmung:neutral
+    Another one? #sprecher:hank #stimmung:neutral
+    * [“One more.”]
+        ~ beginnePartie("ironwood.hankPartie")
+        -> END
+    * [“Later.”]
+        -> END
+- else:
+    -> hank
+}
 
 === priya ===
 {not amplatz: -> priya_unterwegs}
@@ -679,7 +741,7 @@ Now Priya. She'll calculate skewers at you till your head buzzes. #sprecher:hank
 === priya_reihe_danach ===
 {not reihePriyaBestanden: -> priya}
 {reihePriyaFehlerfrei:The statics hold! Every skewer landed.|The statics hold! The skewers landed.} #sprecher:priya #stimmung:froh
-Now there's only Big Joe left. He plays for the pin himself. #sprecher:priya #stimmung:laechelt
+{hankPartieGeschafft():Now there's only Big Joe left. He plays for the pin himself.|Now Hank wants to play you, a whole game. Only then Big Joe.} #sprecher:priya #stimmung:laechelt
 And after that I'll show you Losing Chess. I brought it back from summer camp in Pinewood. #sprecher:priya #stimmung:froh
 -> END
 

@@ -80,11 +80,14 @@ Ergebnis ist ein `Gerechnetestaerke` (zielElo = Z, stufenJePhase, haeufigkeit = 
 | --------------------- | ----------- | ----------------------------------- | -------------------------- |
 | `strasse`             | A           | −150 bis 0, üblich −100             | 700                        |
 | `clubmitglied`        | A           | −100 bis +50, üblich 0              | 800 (Sam: −50 → 750)       |
+| `clubmitglied` mit Clubpartie, Club n | E | genau 80 + 30 · n (halber Clubchef) | Club 1: 910 (Sam: +110)    |
 | `clubchef` Club n     | E           | genau 160 + 60 · n                  | Club 1: 1020, Club 8: 1440 |
 | `story`               | E oder fest | frei, Begründung in der Story-Bibel | Victor am Anfang: E + 500  |
 | `turnier`             | E           | nach Liga (R22)                     | Silber-Liga: 1450 bis 1600 |
 
 Die Versatzbereiche sind Prüfregeln: Der Test `test_abenteuer.py` meldet Profile außerhalb (Schritt 8h, Vorschlag V9). Der Clubchef-Versatz folgt aus der Clubnummer in `orte.json` (Coach Delgado, Club 1: 220 ✓).
+
+Clubpartie (Auftrag des Autors, 14.12.2026): In jedem Club spielt man vor dem Clubchef eine Pflichtpartie gegen einen Rätselsteller (Begegnung `<ort>.<name>Partie`, gewonnen oder remis). Dieser Rätselsteller rechnet mit E und genau dem halben Clubchef-Versatz (80 + 30 · n), liegt also zwischen den Clubmitgliedern auf A und dem Clubchef. Der Test prüft: Ein Clubmitglied auf E braucht eine solche Begegnung und genau diesen Versatz.
 
 ### R5 Bezugspunkt für Akt und Durchlauf
 

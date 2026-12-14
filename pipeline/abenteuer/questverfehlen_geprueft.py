@@ -11,6 +11,10 @@ AUSNAHMEN: dict[str, str] = {
     "Ray setzt erst eingang_pavillon, und dessen Eingang gilt nur nach clubkampfRivertonBesprochen, "
     "das slick_nach_sieg nach Sieg oder Remis setzt; der Schritt ist dann schon erfüllt (Befund des "
     "Autors 8.12.2026 abends: Montag erst beim nächsten Betreten).",
+    "riverton.parkclub:6": "Schritt 6 ist die Partie gegen Ray (14.12.2026). Ray fehlt nur in der "
+    "Montagsfassung (rivertonMontagGesehen, erst nach clubkampfRivertonBesprochen) und im geräumten "
+    "Pavillon (slickAbschiedGesehen, nach dem Montag); den Clubkampf gibt Slick erst nach dieser Partie "
+    "frei (slick_ray_partie_offen), beide Sperren liegen also hinter dem Schritt.",
     "desertSprings.postRivale:1": "Schritt 1 ist kiste_beginn, das erste Gespräch mit {rivale} im "
     "Antiquariat (setzt kisteBegonnen). kisteSiebenFertig setzt erst kiste_ende, das der Verteiler "
     "victor nur nach kisteBegonnen, Revanche und Studie erreicht. Wer zuerst bei {rivale} war, liest "
@@ -27,7 +31,8 @@ AUSNAHMEN: dict[str, str] = {
     "endeAkt3Gesehen und feierGesehen zusammen.",
     "ironwood.clubkampf:1": "Big Joe verschwindet nur mit endeAkt3Gesehen und feierGesehen zusammen; "
     "die Feier setzt Mamas Finale voraus, das Ende von Akt 3 den Clubkampf von Ironwood (Hauptgeschichte).",
-    "ironwood.clubkampf:4": "Wie Schritt 1: Big Joe bleibt bis zum Ende von Akt 3 und danach, solange "
+    "ironwood.clubkampf:5": "Wie Schritt 1 (seit 14.12.2026 Schritt 5, davor die Partie gegen Hank): "
+    "Big Joe bleibt bis zum Ende von Akt 3 und danach, solange "
     "die Feier offen ist.",
     "ironwood.turnier:3": "Wie ironwood.clubkampf:1 (8.12.2026, Schritt 3 ist dieselbe Partie): Big Joe "
     "verschwindet nur mit endeAkt3Gesehen und feierGesehen zusammen; die Feier setzt Mamas Finale "

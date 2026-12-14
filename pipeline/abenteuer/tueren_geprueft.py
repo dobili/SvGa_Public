@@ -19,4 +19,9 @@ GEPRUEFT: dict[str, str] = {
         "Stemmtor der Schleuse, keine Tür: Seit Befund 41 (10.12.2026) ist der Steg darüber ein Weg "
         "ohne Auslöser; zu sehen gibt es die Tafel an der Schleuse. Kulisse."
     ),
+    "cedarCreek.bibliothek mf12InnentuerHolzDurchgang 19,8": (
+        "Schwingtür innerhalb der Bibliothek (S3, 13.12.2026): Sie geht beim Durchgehen auf und führt "
+        "vom unteren Gang in den Raum mit der Kellertreppe; Tippen ist Hindurchgehen. Bisher zählte der "
+        "Globus daneben, der steht seit dem Hinweis von S4 (Weg zur Tür frei) rechts der Treppe."
+    ),
 }

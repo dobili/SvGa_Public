@@ -6922,6 +6922,66 @@
         }
       ]
     },
+    "dante": {
+      "ort": "riverton",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [23, 5],
+          "tut": "steht",
+          "blick": "links"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 9
+        }
+      ]
+    },
+    "jojo": {
+      "ort": "riverton",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [23, 6],
+          "tut": "steht",
+          "blick": "links"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 9
+        }
+      ]
+    },
     "rae": {
       "ort": "siliconBay",
       "kind": false,

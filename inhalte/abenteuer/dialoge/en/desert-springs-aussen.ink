@@ -191,7 +191,7 @@ A draw! Filling up isn't enough, you've got to drive off too – again? #spreche
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): Der Held stand mitten im Becken und kann nicht sitzen; jetzt steht er am Rand.
-At night you stand at the edge of the pool, the cacti below you. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32
+At night you stand at the edge of the pool, the cacti below you. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32 #szenenbild:motelPoolNacht
 Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
 Seven! I counted again. #sprecher:juno #stimmung:froh
 Leaf, book, octagon, gear, glass, lyre, cactus. The cactus gets glitter. #sprecher:juno #stimmung:froh

@@ -15,6 +15,8 @@
 
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
+// Lebendschach auf der Lichtung (S4, inhalte/abenteuer/lebendschach.json, Eintrag „lichtung“).
+EXTERNAL beginneLebendschach(kennung)
 EXTERNAL gibFund(kennung)
 
 VAR held = "Du"
@@ -42,6 +44,9 @@ VAR wegCrossroadsPinewoodTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Spieleabend bei Greta (14.12.2026): setzt die App beim Öffnen jedes Dialogs.
+VAR spieleabendTag = false
+VAR stunde = 12
 VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Greta und das Blindschach
@@ -100,21 +105,44 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 -> greta_angebot
 
 === greta_angebot ===
-// Blindschach an der Hütte ist die Partie gegen Ambrose (Begegnung wegCrossroadsPinewood.blindschach);
-// nach dem Abschied (abschiedGesehen) gibt es sie nicht mehr.
-{abschiedGesehen:
-    Greta pours coffee. The hikers call out their moves, and you listen with your eyes closed. #sprecher:erzaehler
-    -> END
+// Blindfold chess at the hut: against Ambrose until his farewell, on games evenings against Greta and
+// her friends (weg-crossroads-pinewood-blindabend.ink, author's wish 14.12.2026). Games evening is on
+// even game days from 18 to 23 (dialogue variables spieleabendTag and stunde, app); otherwise Greta
+// offers to wait, and the clock jumps to 19:00 of the next games evening.
+~ temp spieleabend = spieleabendTag and stunde >= 18 and stunde < 23
+{
+- spieleabend:
+    Games evening. The others are already at the fire. Pick one, or play me. #sprecher:greta #stimmung:laechelt
+- abschiedGesehen:
+    Greta pours coffee. Every second evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
+- else:
+    Your friend plays, doesn't he? Sit down on the bench, the two of you. You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
 }
-Your friend plays, doesn't he? Sit down on the bench, the two of you. #sprecher:greta #stimmung:laechelt
-You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
-+ [Blindfold chess against Ambrose]
++ {not abschiedGesehen} [Blindfold chess against Ambrose]
     The pieces vanish. Only the moves remain. #sprecher:erzaehler
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
++ {spieleabend} [Play Greta blindfold]
+    Greta puts down her pencil. Tonight someone else keeps score. #sprecher:erzaehler
+    ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
+    -> END
++ {not spieleabend} [“I'll wait for the games evening.”]
+    -> greta_warten
 + [“Not now.”]
     The cabin's been standing for a hundred years. It's not going anywhere. #sprecher:greta #stimmung:laechelt
     -> END
+
+=== greta_warten ===
+{
+- spieleabendTag and stunde < 18:
+    You help Greta stack wood until the sun disappears behind the trees. #sprecher:erzaehler #uhr:19
+- spieleabendTag:
+    You sleep in the hut, hike a stretch the next day and are back the evening after. #sprecher:erzaehler #uhr:19+2
+- else:
+    You sleep in the hut. The next day you help Greta stack wood until evening comes. #sprecher:erzaehler #uhr:19+1
+}
+Greta's friends are sitting at the fire. Games evening. #sprecher:erzaehler
+-> END
 
 === greta_nach_partie ===
 // Je nach Ausgang (Lektorat mittel-1, 19.11.2026: vorher Zufallssätze, auch nach einer Niederlage).
@@ -189,26 +217,59 @@ The long-distance trail leads back out of the forest, to the crossroads on the p
 {lebendschachGesehen: -> lebendschach_angebot}
 ~ lebendschachGesehen = true
 In the clearing a board of lawn and gravel has been laid out. Kids in white and black vests wait along the edges. #sprecher:erzaehler
-Ezra, counselor at the camp. Our commander of the White army is in his tent with a fever. #sprecher:ezra #stimmung:laechelt
-You've come just in time. Can you give commands? #sprecher:ezra #stimmung:laechelt
+Ezra, counselor at the camp. Our black king is in his tent with a fever. #sprecher:ezra #stimmung:laechelt
+You've come just in time. Will you play him? You only have to walk where I tell you. #sprecher:ezra #stimmung:laechelt
 -> lebendschach_angebot
 
 === lebendschach_angebot ===
-The kids only move when they hear the move called out loud. And whoever is about to be captured protests. #sprecher:ezra #stimmung:laechelt
+We're replaying a real game, London 1912. I call out both sides, and the kids move when they hear their move. #sprecher:ezra #stimmung:laechelt
 {not abschiedGesehen:
-    Don't sacrifice anyone without need, {held}. These pieces have a voice. #sprecher:ambrose #stimmung:nachdenklich
+    Lasker against Thomas. I know it. Just walk, {held}. It'll be a stroll. #sprecher:ambrose #stimmung:laechelt
 }
-+ [“I'll command.”]
-    ~ beginneAufgaben("wegCrossroadsPinewood.lebendschach")
-    -> END
++ [“I'll play the king.”]
+    -> lebendschach_beginn
 + [“Not now.”]
     We're practicing for the summer festival. You'll find us here. #sprecher:ezra #stimmung:laechelt
     -> END
 
+// Living chess in the clearing (author's finding 14, 14.12.2026): Lasker vs Thomas, London 1912, from
+// 11.Qxh7+. {held} is the black king and moves four times; the app runs the board (lebendschach.json).
+
+=== lebendschach_beginn ===
+The kids take their squares. Someone puts a cardboard crown on your head. #sprecher:erzaehler
+White has just thought for a long time. I won't tell you what's coming. Black, get ready. #sprecher:ezra #stimmung:lacht
+~ beginneLebendschach("lichtung")
+-> END
+
+=== lebendschach_schlag_dame ===
+The white queen folds her arms. “I sacrificed myself! On purpose!” #sprecher:erzaehler
+She stomps off the board, and the other white kids clap her off. #sprecher:erzaehler
+-> END
+
+=== lebendschach_schlag_laeufer ===
+The black bishop sits down in the grass. “But I didn't even do anything!” #sprecher:erzaehler
+That's exactly why, my friend. #sprecher:ezra #stimmung:lacht
+-> END
+
+=== lebendschach_falsch ===
+{~Stop, stop! The king can't go there, you'd be in check. Back to your square. #sprecher:ezra #stimmung:laechelt|The kids laugh. Wrong square, Your Majesty. Listen to my call. #sprecher:ezra #stimmung:lacht}
+-> END
+
+=== lebendschach_matt ===
+~ wegCrossroadsPinewoodLebendschachBestanden = true
+White keeps moving, move after move, and every move is check. You walk wherever Ezra points. #sprecher:erzaehler
+A pawn steps up in front of you on g3. Check. You dodge to f3, right among the white kids. #sprecher:erzaehler #szenenbild:lebendschachJagd
+The bishop cuts off your path. You stand in White's corner, on g2. #sprecher:erzaehler #szenenbild:lebendschachLaeufer
+The rook, then one tiny step of the white king. Mate. #sprecher:erzaehler #szenenbild:lebendschachMatt
+{not abschiedGesehen:
+    Eighteen moves, and the black king is mated on White's back rank. Lasker could even have mated by castling. #sprecher:ambrose #stimmung:lachtOhneSpott
+}
+-> lebendschach_ende
+
 === lebendschach_ende ===
 ~ lebendschachBelohnt = true
-The white kids throw their arms up. A captured black pawn sits down in the grass and shouts: “I was just getting so far forward!” #sprecher:erzaehler
-Well commanded. The kids want a photo with you. #sprecher:ezra #stimmung:froh
+The white kids throw their arms up. The white queen comes back from the edge and shouts: “No mate without my sacrifice!” #sprecher:erzaehler
+That was good. The kids want a photo with you. #sprecher:ezra #stimmung:froh
 ~ gibFund("fotoLebendschach")
 -> END
 

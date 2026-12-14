@@ -36,12 +36,12 @@ VAR abschiedGesehen = false
     -> END
 }
 ~ fotoGefunden = true
-The woman who opens the door is small and has Mom's chin. #sprecher:erzaehler
+The woman who opens the door is small and has Mom's chin. #sprecher:erzaehler #gehe:omaRuth>held
 She looks at you and says nothing. #sprecher:erzaehler #pause:2
 Then she pulls you close. She smells of Mom's old laundry soap, the one from back then. #sprecher:erzaehler #musik:mama
 The last time you were here, you were six. And look at you now. #sprecher:omaRuth #stimmung:laechelt
 That ought to be illegal. #sprecher:omaRuth #stimmung:laechelt
-She makes hot chocolate and asks Juno questions as if Juno were the guest of honor. Juno answers every one. #sprecher:erzaehler
+She makes hot chocolate and asks Juno questions as if Juno were the guest of honor. Juno answers every one. #sprecher:erzaehler #gehe:omaRuth>4,4
 // Spieltest Akt 2 (8.12.2026, Bündel G): Das Zimmer liegt neben der Küche (Szene ironwood-mamas-zimmer);
 // Oma Ruth und {held} gehen hinüber, statt in der Küche vom Zimmer zu erzählen.
 Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt

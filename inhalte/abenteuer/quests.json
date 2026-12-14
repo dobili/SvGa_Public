@@ -3837,8 +3837,9 @@
         {
           "text": "quest.lebendschach.schritt1",
           "ereignis": {
-            "art": "aufgaben",
-            "runde": "wegCrossroadsPinewood.lebendschach"
+            "art": "dialog",
+            "knoten": "weg-crossroads-pinewood.lebendschach_matt",
+            "variable": "wegCrossroadsPinewoodLebendschachBestanden"
           },
           "ziel": {
             "karte": "wegCrossroadsPinewood.riesenbaeume",

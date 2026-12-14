@@ -134,7 +134,7 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-The bus to Riverton leaves from the stop on the highway. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft
+The bus to Riverton is just coming up the highway to the stop. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft
 On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]
     You get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
@@ -151,7 +151,7 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
     -> END
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
-    The long-distance bus to Silicon Bay stops at the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
+    The long-distance bus to Silicon Bay is just coming up the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
     -> bus_silicon_bay_einsteigen
 }
 -> bus_silicon_bay_abfahrt

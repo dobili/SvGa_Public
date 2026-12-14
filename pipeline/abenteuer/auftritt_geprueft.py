@@ -5,6 +5,11 @@ GEPRUEFT: Die Stelle passt, mit Grund. Bericht: docs/spiel/auftraege/auftritt_26
 """
 
 GEPRUEFT: dict[str, str] = {
+    "abgang:greta:weg-crossroads-pinewood.greta_warten@wegCrossroadsPinewood.huetten": (
+        "Zeitsprung bis zum Spieleabend (#uhr:19, +1, +2; Wunsch des Autors 14.12.2026): Greta "
+        "wechselt nach ihrem Tagesablauf vom Hüttentresen an die Bank am Feuer derselben Karte; ein "
+        "Schnitt über Stunden, kein Weggehen vor den Augen des Spielers"
+    ),
     "beamt:victor:silicon-bay-aussen.ankunft_zu_fuss@siliconBay.aussen": (
         "{rivale} spricht von hinten („Die stören die Sensoren.“), erst danach dreht sich der Held um "
         "(„Dich umdrehen“); {rivale} stand außer Bild hinter ihnen an der Glasbrücke (Spieltest Akt 3, 082)"

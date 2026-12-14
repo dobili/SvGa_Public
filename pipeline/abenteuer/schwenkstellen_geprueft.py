@@ -12,6 +12,8 @@ Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintrage
 
 # Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen (Szenenbild) fiel heraus.
 EINZELN: dict[str, str] = {
+    "crossroads-raststaette:Am Variantentisch steht Wendell": "Wendell ist der Angesprochene; der "
+    "Held steht vor ihm am Variantentisch, die Kamera ist schon dort (Spieleabend, 14.12.2026).",
     "summit-city-bergstation:Hinter dir in der Halle summt das Seil": "Nur zu hören: Seil und Gondel "
     "sind in der Halle hinter dem Helden, die Kamera bleibt bei {rivale} am Geländer (Spieltest "
     "9.12.2026, streng-0175-akt4 Nr. 10).",
@@ -162,12 +164,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-wohnzimmer:Du legst das blaue Heft neben",
         "maple-falls-wohnzimmer:Mama liest ihn im Stehen, den",
         "pinewood-camp-aussen:Ezra hat eine Gitarre, auf",
-        "pinewood-camp-aussen:Am Abend lodert das Feuer hoch",
-        "pinewood-camp-aussen:Sam stellt eine Dame mitten",
-        "pinewood-camp-aussen:Dann Räuberschach gegen Lou.",
         "pinewood-camp-aussen:Lou gewinnt. Sie hatte einen",
-        "pinewood-camp-aussen:Als die Kleinen in den Zelten",
-        "pinewood-camp-aussen:Über euch fällt ein Stern.",
         "pinewood-camp-aussen:Ezra pfeift. Was du schlägst,",
         "pinewood-camp-aussen:Am Kiosk des Camps hängen",
         "pinewood-camp-aussen:Der Steg ragt in den See. Das",
@@ -267,7 +264,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-aussen:Der Bücherbasar der", "cedar-creek-aussen:Auf einem Tisch neben der",
         "cedar-creek-aussen:Im Schilf neben dem Steg blitzt", "cedar-creek-aussen:Der Steg liegt still. Von",
         "cedar-creek-aussen:Der Bach glitzert unter dem", "cedar-creek-aussen:Um sieben fährt der Bus das",
-        "crossroads-aussen:Ganz oben, neu angeschraubt:", "ironwood-aussen:Der Bus nach Riverton fährt",
+        "crossroads-aussen:Ganz oben, neu angeschraubt:", "ironwood-aussen:Der Bus nach Riverton kommt",
         "ironwood-kantine:Wo das Stahlbrett stand, ist", "lockport-aussen:Ein Tau rutscht, das Boot",
         "maple-falls-park:Auf der Bank liegt nichts",
         "maple-falls-park:{begleiter == \"juno\":Juno ist schon",

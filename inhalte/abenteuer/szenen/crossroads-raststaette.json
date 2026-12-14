@@ -374,6 +374,11 @@
       "feld": [10, 9],
       "standbild": "bildschirm",
       "blick": "links"
+    },
+    {
+      "name": "wendellTisch",
+      "feld": [16, 9],
+      "blick": "oben"
     }
   ],
   "belebung": [

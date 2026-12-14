@@ -6962,6 +6962,14 @@
           "name": "figur.botHerrYilmaz.name",
           "sprite": "figuren/bot-herr-yilmaz.png",
           "dialog": "herausforderer-9.bot_herr_yilmaz"
+        },
+        {
+          "kennung": "crossroads.wendellTisch",
+          "name": "figur.wendell.name",
+          "sprite": "figuren/wendell.png",
+          "dialog": "crossroads-raststaette.wendell_tisch",
+          "gegner": "wegCrossroadsPinewood.wendell",
+          "wenn": "abschiedGesehen und stunde >= 9 und stunde < 18"
         }
       ],
       "ausloeser": [
@@ -7254,6 +7262,34 @@
           "sprite": "figuren/ezra.png",
           "dialog": "weg-crossroads-pinewood.ereignis_lebendschach",
           "wenn": "nicht lebendschachBelohnt"
+        },
+        {
+          "kennung": "wegCrossroadsPinewood.pip",
+          "name": "figur.pip.name",
+          "sprite": "figuren/pip.png",
+          "dialog": "weg-crossroads-pinewood-blindabend.pip",
+          "gegner": "wegCrossroadsPinewood.pip"
+        },
+        {
+          "kennung": "wegCrossroadsPinewood.wendell",
+          "name": "figur.wendell.name",
+          "sprite": "figuren/wendell.png",
+          "dialog": "weg-crossroads-pinewood-blindabend.wendell",
+          "gegner": "wegCrossroadsPinewood.wendell"
+        },
+        {
+          "kennung": "wegCrossroadsPinewood.marisol",
+          "name": "figur.marisol.name",
+          "sprite": "figuren/marisol.png",
+          "dialog": "weg-crossroads-pinewood-blindabend.marisol",
+          "gegner": "wegCrossroadsPinewood.marisol"
+        },
+        {
+          "kennung": "wegCrossroadsPinewood.elias",
+          "name": "figur.elias.name",
+          "sprite": "figuren/elias.png",
+          "dialog": "weg-crossroads-pinewood-blindabend.elias",
+          "gegner": "wegCrossroadsPinewood.elias"
         }
       ],
       "ausloeser": [

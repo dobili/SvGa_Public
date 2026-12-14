@@ -192,21 +192,21 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 === kanu_bitte ===
 ~ brueckeKanuGebeten = true
 Ein Kreis aus Steinen, darin Glut vom Vorabend. Bis heute Abend ist es noch lang. #sprecher:erzaehler
-Dex kommt mit einem Paddel über der Schulter. #sprecher:erzaehler #gehe:dex>held
+Dex lässt das Brett am Klapptisch stehen und kommt zu dir. #sprecher:erzaehler #gehe:dex>held
 Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei den Kanus am Ufer. #sprecher:dex #stimmung:froh
 -> END
 
 === kanu_fahrt ===
 {not brueckeKanuGebeten:
     ~ brueckeKanuGebeten = true
-    Dex kommt mit einem Paddel über der Schulter. #sprecher:erzaehler #gehe:dex>held
-    Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. #sprecher:dex #stimmung:froh
+    Dex kommt vom Feuerplatz herunter ans Ufer. #sprecher:erzaehler #gehe:dex>held
+    Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. #sprecher:dex #stimmung:froh #szenenbild:brueckeKanuUfer
 }
 ~ brueckeKanuGesehen = true
-Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #uhr:14 #gehe:dex>held;mae>held
-Unter dem Kanu ziehen Fische vorbei. Ihr zählt sie und kommt jedes Mal auf eine andere Zahl. #sprecher:erzaehler
-Auf der Insel esst ihr Brote und spielt auf dem Kanuboden eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16
-Als ihr zurückpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzfeuer. #sprecher:erzaehler #uhr:abend
+Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #uhr:14 #szenenbild:brueckeKanuAblegen
+Unter dem Kanu ziehen Fische vorbei. Ihr zählt sie und kommt jedes Mal auf eine andere Zahl. #sprecher:erzaehler #szenenbild:brueckeKanuFische
+Auf der Insel esst ihr Brote und spielt auf dem Kreidebrett am Kanu eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
+Als ihr zurückpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzfeuer. #sprecher:erzaehler #uhr:abend #szenenbild:brueckeKanuRueckfahrt
 -> END
 
 === lagerfeuer_abend ===
@@ -220,7 +220,7 @@ Als ihr zurückpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzf
 // Kapitel 55 wird erzählt (Lou gewinnt das Räuberschach). Selbst spielen geht bei Ezra
 // (ezra_angebot, seit 26.11.2026). VARIANTE-FEHLT: Tandem (mittel-4).
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 35): das Feuer brennt schon am Tag; Tandem am neuen Klapptisch neben dem Feuer.
-Am Abend lodert das Feuer hoch. Am Klapptisch daneben spielst du mit Sam gegen Dex und Mae, und Figuren fliegen über den Tisch. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend
+Am Abend lodert das Feuer hoch. Am Klapptisch daneben spielst du mit Sam gegen Dex und Mae, und Figuren fliegen über den Tisch. #sprecher:erzaehler #licht:nacht #musik:lagerfeuer #klang:tandem #uhr:abend #szenenbild:brueckeLagerfeuerTandem
 {not ezraGetroffen:
     ~ ezraGetroffen = true
     // Lektorat 19.11.2026: Vom Lebendschach auf der Lichtung kennt man ihn schon.
@@ -232,9 +232,9 @@ Am Abend lodert das Feuer hoch. Am Klapptisch daneben spielst du mit Sam gegen D
     }
 }
 Springer! Ich brauch einen Springer! #sprecher:dex #stimmung:lacht
-Sam stellt eine Dame mitten in die feindliche Stellung, aus der Hand. #sprecher:erzaehler
+Sam stellt eine Dame mitten in die feindliche Stellung, aus der Hand. #sprecher:erzaehler #szenenbild:brueckeLagerfeuerDame
 Die Chefin ist zurück! #sprecher:sam #stimmung:froh
-Er wird gekitzelt. #sprecher:erzaehler
+Er wird gekitzelt. #sprecher:erzaehler #szenenbild:brueckeLagerfeuerGitarre
 // Nach dem Abschied (abschiedGesehen) spricht Ambrose nicht mehr: Der Abend läuft ohne seine Sätze.
 {abschiedGesehen: -> raeuberschach}
 Das ist kein Schach. #sprecher:ambrose #stimmung:ueberrascht
@@ -245,7 +245,7 @@ Ich wäre unerträglich gewesen. #sprecher:ambrose #stimmung:lacht
 -> raeuberschach
 
 = raeuberschach
-Dann Räuberschach gegen Lou. Alles ist verkehrt herum. #sprecher:erzaehler #musik:held.rueckwaerts
+Dann Räuberschach gegen Lou. Alles ist verkehrt herum. #sprecher:erzaehler #musik:held.rueckwaerts #szenenbild:brueckeLagerfeuerRaeuber
 Du stellst deine Dame hin und flehst, dass jemand sie nimmt. #sprecher:erzaehler
 Lou gewinnt. Sie hatte einen Plan. #sprecher:erzaehler
 {not abschiedGesehen:
@@ -257,14 +257,14 @@ Lou gewinnt. Sie hatte einen Plan. #sprecher:erzaehler
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): niemand geht zum Steg (weit weg); der Sternenhimmel über dem Feuerplatz.
-Als die Kleinen in den Zelten sind, bleibt ihr am Feuer. Mae zeigt nach oben. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22
+Als die Kleinen in den Zelten sind, bleibt ihr am Feuer. Mae zeigt nach oben. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22 #szenenbild:brueckeLagerfeuerSterne
 Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. #sprecher:mae #stimmung:laechelt
 Dieselbe Stelle am Himmel. Monate später, fünfhundert Meilen weiter. #sprecher:erzaehler
 {not stockGefunden:
     ~ stockGefunden = true
-    Sam reicht dir einen Stock, vom Feuer geschwärzt, mit Kerben in der Rinde. #sprecher:erzaehler #gehe:sam>held
+    Sam reicht dir einen Stock, vom Feuer geschwärzt, mit Kerben in der Rinde. #sprecher:erzaehler #gehe:sam>held #szenenbild:aus
     Für jeden Sieg eine. Tradition. #sprecher:sam #stimmung:laechelt
     Du hast acht. Und eine für die Sache mit der Chefin. #sprecher:sam #stimmung:laechelt
     Die erste. Im Clubraum. #sprecher:sam #stimmung:laechelt
@@ -295,7 +295,7 @@ Das war immer alles. #sprecher:ambrose #stimmung:friedlich #pause:2
 -> stern
 
 = stern
-Über euch fällt ein Stern. Mae schreit auf. #sprecher:erzaehler #klang:sternschnuppe
+Über euch fällt ein Stern. Mae schreit auf. #sprecher:erzaehler #klang:sternschnuppe #szenenbild:brueckeLagerfeuerSterne
 Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in Ordnung. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
 Morgen wollt ihr nach Ghost Town, hat Juno geschrieben. Hinter dem Camp führt die Staubstraße hin, zwanzig Meilen. #sprecher:mae #stimmung:nachdenklich

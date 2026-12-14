@@ -907,6 +907,16 @@
       "name": "kip",
       "feld": [38, 35],
       "blick": "rechts"
+    },
+    {
+      "name": "trey",
+      "feld": [37, 38],
+      "blick": "rechts"
+    },
+    {
+      "name": "sloane",
+      "feld": [40, 38],
+      "blick": "oben"
     }
   ],
   "belebung": [

@@ -7160,6 +7160,126 @@
           "bis": 8
         }
       ]
+    },
+    "mika": {
+      "ort": "siliconBay",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "siliconBay.hafen",
+          "feld": [8, 28],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 3
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 9
+        }
+      ]
+    },
+    "brick": {
+      "ort": "siliconBay",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "siliconBay.hafen",
+          "feld": [8, 30],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 3
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 9
+        }
+      ]
+    },
+    "trey": {
+      "ort": "capitalArena",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "capitalArena.aussen",
+          "feld": [37, 38],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 3
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 9
+        }
+      ]
+    },
+    "sloane": {
+      "ort": "capitalArena",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 9,
+          "bis": 20,
+          "karte": "capitalArena.aussen",
+          "feld": [40, 38],
+          "tut": "steht",
+          "blick": "oben"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 3
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 9
+        }
+      ]
     }
   }
 }

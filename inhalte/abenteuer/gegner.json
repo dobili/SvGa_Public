@@ -4283,6 +4283,151 @@
           "wert": "vereinfacher"
         }
       ]
+    },
+    {
+      "kennung": "riverton.bullyDante",
+      "name": "figur.dante.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/dante.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -100
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "riverton.bullyJojo",
+      "name": "figur.jojo.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/jojo.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -130
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "siliconBay.bullyMika",
+      "name": "figur.mika.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/mika.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -100
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "siliconBay.bullyBrick",
+      "name": "figur.brick.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/brick.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -130
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ],
+      "gewichte": {
+        "bauernzugOhneNot": 1.4
+      }
+    },
+    {
+      "kennung": "capitalArena.bullyTrey",
+      "name": "figur.trey.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/trey.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -90
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "capitalArena.bullySloane",
+      "name": "figur.sloane.name",
+      "rolle": "strasse",
+      "temperament": "grossspurig",
+      "portraet": "portraets/sloane.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -120
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "fest",
+        "eroeffnungen": [
+          "praxis:King's Pawn Game: Wayward Queen Attack",
+          "praxis:Four Knights Game: Halloween Gambit"
+        ],
+        "alsSchwarz": [
+          "praxis:Petrov's Defense: Stafford Gambit",
+          "praxis:Englund Gambit"
+        ],
+        "abweichung": 0,
+        "system": true
+      },
+      "flaggen": true,
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
     }
   ]
 }

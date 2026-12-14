@@ -77,6 +77,54 @@ VAR endeBullyKip = ""
 VAR endeBullyKipVorgabe = ""
 VAR endeBullyKipLangsam = ""
 
+// Mitläufer der Cliquen (Wunsch des Autors 14.12.2026): je Ort zwei; `bully…Besiegt` und
+// `bully…Niederlagen` rechnet die App wie bei den Anführern (regeln/bullies.ts).
+VAR bullyDanteGetroffen = false
+VAR bullyDanteBesiegt = false
+VAR bullyDanteNiederlagen = 0
+VAR bullyDanteAngesprochen = 0
+VAR spieltBullyDante = false
+VAR bullyDanteSiegBesprochen = false
+VAR ausgangBullyDante = ""
+VAR bullyJojoGetroffen = false
+VAR bullyJojoBesiegt = false
+VAR bullyJojoNiederlagen = 0
+VAR bullyJojoAngesprochen = 0
+VAR spieltBullyJojo = false
+VAR bullyJojoSiegBesprochen = false
+VAR ausgangBullyJojo = ""
+VAR bullyMikaGetroffen = false
+VAR bullyMikaBesiegt = false
+VAR bullyMikaNiederlagen = 0
+VAR bullyMikaAngesprochen = 0
+VAR spieltBullyMika = false
+VAR bullyMikaSiegBesprochen = false
+VAR ausgangBullyMika = ""
+VAR bullyBrickGetroffen = false
+VAR bullyBrickBesiegt = false
+VAR bullyBrickNiederlagen = 0
+VAR bullyBrickAngesprochen = 0
+VAR spieltBullyBrick = false
+VAR bullyBrickSiegBesprochen = false
+VAR ausgangBullyBrick = ""
+VAR bullyTreyGetroffen = false
+VAR bullyTreyBesiegt = false
+VAR bullyTreyNiederlagen = 0
+VAR bullyTreyAngesprochen = 0
+VAR spieltBullyTrey = false
+VAR bullyTreySiegBesprochen = false
+VAR ausgangBullyTrey = ""
+VAR bullySloaneGetroffen = false
+VAR bullySloaneBesiegt = false
+VAR bullySloaneNiederlagen = 0
+VAR bullySloaneAngesprochen = 0
+VAR spieltBullySloane = false
+VAR bullySloaneSiegBesprochen = false
+VAR ausgangBullySloane = ""
+VAR nadelRiverton = 0
+VAR nadelSiliconBay = 0
+VAR vorrundeGeschafft = false
+
 === function ambroseFehlt() ===
 ~ return not ersteLektionBesprochen or abschiedGesehen or (tiefpunktGesehen and not versoehnungGesehen)
 
@@ -85,14 +133,15 @@ VAR endeBullyKipLangsam = ""
 ~ return begleiter ? "juno"
 
 === function besiegtZahl() ===
+// Eine Clique ist still, wenn Anführer und beide Mitläufer geschlagen sind (14.12.2026).
 ~ temp zahl = 0
-{bullyZaneBesiegt:
+{bullyZaneBesiegt and bullyDanteBesiegt and bullyJojoBesiegt:
     ~ zahl++
 }
-{bullyRaeBesiegt:
+{bullyRaeBesiegt and bullyMikaBesiegt and bullyBrickBesiegt:
     ~ zahl++
 }
-{bullyKipBesiegt:
+{bullyKipBesiegt and bullyTreyBesiegt and bullySloaneBesiegt:
     ~ zahl++
 }
 ~ return zahl
@@ -109,31 +158,33 @@ Three of them, and they all play like time is running out on them. #sprecher:erz
 {
 - besiegtZahl() >= 3:
     -> clique_dritter
-- besiegtZahl() == 2:
+- besiegtZahl() == 2 and not bullyZweiterBesiegt:
     ~ bullyZweiterBesiegt = true
     -> clique_zweiter
-- else:
+- besiegtZahl() == 1 and not bullyErsterBesiegt:
     ~ bullyErsterBesiegt = true
     -> clique_erster
+- else:
+    ->->
 }
 
 === clique_erster ===
-One of the three said nothing, for the first time. #sprecher:erzaehler
+The first clique has gone quiet. None of the three says a word any more. #sprecher:erzaehler
 // Wo die übrigen stehen, sagt seit 11.12.2026 (Plausibilität Akt 2) der Verlierer selbst nach der
 // Rückkehr aus clique_sieg (naechsterschritt: der nächste Schritt nennt Person und Ort).
 ->->
 
 === clique_zweiter ===
-Two of the three. The crew is getting quieter. #sprecher:erzaehler
+Two cliques are quiet. It's getting calmer. #sprecher:erzaehler
 // Wo die übrigen stehen, sagt seit 11.12.2026 (Plausibilität Akt 2) der Verlierer selbst nach der
 // Rückkehr aus clique_sieg (naechsterschritt: der nächste Schritt nennt Person und Ort).
 ->->
 
 === clique_dritter ===
 {ambroseFehlt():
-    All three beaten, with time to think. So that's how boring nice chess is. #sprecher:erzaehler
+    All three cliques beaten, with time to think. So that's how boring nice chess is. #sprecher:erzaehler
 - else:
-    Three quick hands, and not one of them rattled you. A cool head beats a fast hand. #sprecher:ambrose #stimmung:stolz
+    Nine quick hands, and not one of them rattled you. A cool head beats a fast hand. #sprecher:ambrose #stimmung:stolz
 }
 // Kühler Kopf (Vertrag 10.12.2026): Ink gibt die Karte; hat {held} sie schon, schreibt die App
 // 100 Münzen gut. Juno gratuliert (Hauptchat, Regel 9): als Begleiterin direkt, sonst am Telefon.
@@ -147,7 +198,7 @@ Two of the three. The crew is getting quieter. #sprecher:erzaehler
     Juno has been watching the whole time and can't hold it in any longer. #sprecher:erzaehler
 - else:
     Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
-    Zane uploaded a video. You're in it. You won! All three! #sprecher:juno #stimmung:froh
+    Zane uploaded a video. You're in it. You won! Against all of them! #sprecher:juno #stimmung:froh
 }
 Nice chess won. I'm gluing this in, with extra glitter. #sprecher:juno #stimmung:froh
 ->->
@@ -312,6 +363,7 @@ That was just the phone. It buzzed. #sprecher:zane #stimmung:bitter
 {bullyZaneGetroffen:It's you. Zane told me about you. Plays with thinking time and castles like a good kid.|You look like someone who castles first. And then thinks some more.} #sprecher:rae #stimmung:lacht
 I'm Rae. I don't make plans. I push pawns until your whole side's on fire. #sprecher:rae #stimmung:lacht
 Your club builds little houses around the king. Nice. I tear them down. #sprecher:rae #stimmung:lacht
+Mika and Brick laugh behind her. Mika points her phone at you. #sprecher:erzaehler
 -> rae_gegen ->
 -> clique ->
 -> rae_angebot
@@ -441,6 +493,7 @@ The board was crooked. For real. #sprecher:rae #stimmung:bitter
 - bullyZaneGetroffen or bullyRaeGetroffen: So it's you. Heard about you. I'm Kip. The others are my students. #sprecher:kip #stimmung:stolz
 - else: I'm Kip. I play bullet. One minute. You know what that is? #sprecher:kip #stimmung:stolz
 }
+Trey, in the same white-and-red tracksuit, grins. Sloane is already filming. #sprecher:erzaehler
 You lot in there play one game an afternoon. I play sixty before you've set up the pieces. #sprecher:kip #stimmung:lacht
 -> kip_gegen ->
 -> clique ->
@@ -551,3 +604,393 @@ That was just the phone. Got a message. #sprecher:kip #stimmung:bitter
     A fast hand is not a fast mind. Don't let him rush you. #sprecher:ambrose #stimmung:nachdenklich
 }
 ->->
+
+// ---------------------------------------------------------------- Dante (Zanes Clique)
+
+=== dante ===
+{
+- spieltBullyDante: -> dante_nachher
+- bullyDanteBesiegt: -> dante_still
+- not bullyDanteGetroffen: -> dante_ansprechen
+- else: -> dante_wieder
+}
+
+=== dante_ansprechen ===
+~ bullyDanteGetroffen = true
+~ bullyDanteAngesprochen = bullyDanteAngesprochen + 1
+A tall boy in a black hoodie doesn't even look up from his phone. I'm Dante. I move before you even know where your knight is. #sprecher:dante #stimmung:grossspurig
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> clique ->
+-> dante_angebot
+
+=== dante_wieder ===
+~ bullyDanteAngesprochen = bullyDanteAngesprochen + 1
+{
+- nadelRiverton > 0 and bullyDanteAngesprochen <= 3: Club chess, yawn. A pin for playing slowly. #sprecher:dante #stimmung:spoettisch
+- else: {~Premoves, bro. I don't think, I move.|You're still calculating? I'm three moves ahead.|Bullet is chess for people with reflexes. Your club plays chess for retirees.} #sprecher:dante #stimmung:spoettisch
+}
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> dante_angebot
+
+=== dante_angebot ===
++ [“Then play.”]
+    ~ spieltBullyDante = true
+    ~ ausgangBullyDante = ""
+    ~ beginnePartie("bully.dante")
+    -> END
++ [Walk on]
+    -> END
+
+=== dante_nachher ===
+~ spieltBullyDante = false
+{
+- ausgangBullyDante == "sieg": -> dante_nach_sieg_held
+- ausgangBullyDante == "niederlage":
+    Dante laughs without looking up from his phone. Too slow, bro. #sprecher:erzaehler
+    You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+- ausgangBullyDante == "remis":
+    A draw. Yawn. #sprecher:dante #stimmung:gelangweilt
+- else:
+    Quit? Typical club. #sprecher:dante #stimmung:lacht
+}
+-> END
+
+=== dante_nach_sieg_held ===
+~ ausgangBullyDante = ""
+{bullyDanteSiegBesprochen:
+    Luck. Not next time. #sprecher:dante #stimmung:kleinlaut
+    -> END
+}
+~ bullyDanteSiegBesprochen = true
+Dante puts his phone away. For the first time he looks at you. #sprecher:erzaehler
+-> clique_sieg ->
+-> END
+
+=== dante_still ===
+Dante taps at his phone and pretends he hasn't seen you. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Jojo (Zanes Clique)
+
+=== jojo ===
+{
+- spieltBullyJojo: -> jojo_nachher
+- bullyJojoBesiegt: -> jojo_still
+- not bullyJojoGetroffen: -> jojo_ansprechen
+- else: -> jojo_wieder
+}
+
+=== jojo_ansprechen ===
+~ bullyJojoGetroffen = true
+~ bullyJojoAngesprochen = bullyJojoAngesprochen + 1
+A girl in a neon-green cap pops a bubble. Jojo. I win on time. Always. That's a win too. #sprecher:jojo #stimmung:grossspurig
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> clique ->
+-> jojo_angebot
+
+=== jojo_wieder ===
+~ bullyJojoAngesprochen = bullyJojoAngesprochen + 1
+{
+- nadelRiverton > 0 and bullyJojoAngesprochen <= 3: Congrats on the pin. Only took three hours. #sprecher:jojo #stimmung:spoettisch
+- else: {~You've got two minutes left? I've got enough for three games.|Normal chess is like homework. With a clock it's a game.|Your club drinks tea between moves, right?} #sprecher:jojo #stimmung:spoettisch
+}
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> jojo_angebot
+
+=== jojo_angebot ===
++ [“Then play.”]
+    ~ spieltBullyJojo = true
+    ~ ausgangBullyJojo = ""
+    ~ beginnePartie("bully.jojo")
+    -> END
++ [Walk on]
+    -> END
+
+=== jojo_nachher ===
+~ spieltBullyJojo = false
+{
+- ausgangBullyJojo == "sieg": -> jojo_nach_sieg_held
+- ausgangBullyJojo == "niederlage":
+    Jojo laughs out loud and taps her watch. Time's up! #sprecher:erzaehler
+    You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+- ausgangBullyJojo == "remis":
+    A draw. Yawn. #sprecher:jojo #stimmung:gelangweilt
+- else:
+    Quit? Typical club. #sprecher:jojo #stimmung:lacht
+}
+-> END
+
+=== jojo_nach_sieg_held ===
+~ ausgangBullyJojo = ""
+{bullyJojoSiegBesprochen:
+    Luck. Not next time. #sprecher:jojo #stimmung:kleinlaut
+    -> END
+}
+~ bullyJojoSiegBesprochen = true
+Jojo forgets her gum. The bubble collapses. #sprecher:erzaehler
+-> clique_sieg ->
+-> END
+
+=== jojo_still ===
+Jojo chews and looks away. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Mika (Raes Clique)
+
+=== mika ===
+{
+- spieltBullyMika: -> mika_nachher
+- bullyMikaBesiegt: -> mika_still
+- not bullyMikaGetroffen: -> mika_ansprechen
+- else: -> mika_wieder
+}
+
+=== mika_ansprechen ===
+~ bullyMikaGetroffen = true
+~ bullyMikaAngesprochen = bullyMikaAngesprochen + 1
+A girl with a pink streak holds her phone in your face. Hi, chat! I'm Mika, and this here is a club kid. Let's see how long it lasts. #sprecher:mika #stimmung:grossspurig
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> clique ->
+-> mika_angebot
+
+=== mika_wieder ===
+~ bullyMikaAngesprochen = bullyMikaAngesprochen + 1
+{
+- nadelSiliconBay > 0 and bullyMikaAngesprochen <= 3: Chat, look: a club pin. How cute. #sprecher:mika #stimmung:spoettisch
+- else: {~Chat says you play like a robot. That's not a compliment.|I'll check you, check you, check you till you cry. For the video.|Boring chess gets no clicks.} #sprecher:mika #stimmung:spoettisch
+}
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> mika_angebot
+
+=== mika_angebot ===
++ [“Then play.”]
+    ~ spieltBullyMika = true
+    ~ ausgangBullyMika = ""
+    ~ beginnePartie("bully.mika")
+    -> END
++ [Walk on]
+    -> END
+
+=== mika_nachher ===
+~ spieltBullyMika = false
+{
+- ausgangBullyMika == "sieg": -> mika_nach_sieg_held
+- ausgangBullyMika == "niederlage":
+    Mika films your face. This is going to be a clip, chat. #sprecher:erzaehler
+    You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+- ausgangBullyMika == "remis":
+    A draw. Yawn. #sprecher:mika #stimmung:gelangweilt
+- else:
+    Quit? Typical club. #sprecher:mika #stimmung:lacht
+}
+-> END
+
+=== mika_nach_sieg_held ===
+~ ausgangBullyMika = ""
+{bullyMikaSiegBesprochen:
+    Luck. Not next time. #sprecher:mika #stimmung:kleinlaut
+    -> END
+}
+~ bullyMikaSiegBesprochen = true
+Mika lowers her phone. Okay. We'll cut that out. #sprecher:erzaehler
+-> clique_sieg ->
+-> END
+
+=== mika_still ===
+Mika films the harbour, not you. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Brick (Raes Clique)
+
+=== brick ===
+{
+- spieltBullyBrick: -> brick_nachher
+- bullyBrickBesiegt: -> brick_still
+- not bullyBrickGetroffen: -> brick_ansprechen
+- else: -> brick_wieder
+}
+
+=== brick_ansprechen ===
+~ bullyBrickGetroffen = true
+~ bullyBrickAngesprochen = bullyBrickAngesprochen + 1
+A stocky boy in an orange beanie leans on his skateboard. Brick. I push the pawns, and then you're done for the day. #sprecher:brick #stimmung:grossspurig
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> clique ->
+-> brick_angebot
+
+=== brick_wieder ===
+~ bullyBrickAngesprochen = bullyBrickAngesprochen + 1
+{
+- nadelSiliconBay > 0 and bullyBrickAngesprochen <= 3: A pin. Can you eat it? #sprecher:brick #stimmung:spoettisch
+- else: {~Club chess is a waste of time. Three minutes is enough for anything.|Castling? I never castle. Pointless.|You lot talk for an hour after every game. We play ten.} #sprecher:brick #stimmung:spoettisch
+}
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> brick_angebot
+
+=== brick_angebot ===
++ [“Then play.”]
+    ~ spieltBullyBrick = true
+    ~ ausgangBullyBrick = ""
+    ~ beginnePartie("bully.brick")
+    -> END
++ [Walk on]
+    -> END
+
+=== brick_nachher ===
+~ spieltBullyBrick = false
+{
+- ausgangBullyBrick == "sieg": -> brick_nach_sieg_held
+- ausgangBullyBrick == "niederlage":
+    Brick yawns for show. Obviously. #sprecher:erzaehler
+    You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+- ausgangBullyBrick == "remis":
+    A draw. Yawn. #sprecher:brick #stimmung:gelangweilt
+- else:
+    Quit? Typical club. #sprecher:brick #stimmung:lacht
+}
+-> END
+
+=== brick_nach_sieg_held ===
+~ ausgangBullyBrick = ""
+{bullyBrickSiegBesprochen:
+    Luck. Not next time. #sprecher:brick #stimmung:kleinlaut
+    -> END
+}
+~ bullyBrickSiegBesprochen = true
+Brick steps off his skateboard and says nothing for a while. #sprecher:erzaehler
+-> clique_sieg ->
+-> END
+
+=== brick_still ===
+Brick rolls a little way off on his skateboard. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Trey (Kips Clique)
+
+=== trey ===
+{
+- spieltBullyTrey: -> trey_nachher
+- bullyTreyBesiegt: -> trey_still
+- not bullyTreyGetroffen: -> trey_ansprechen
+- else: -> trey_wieder
+}
+
+=== trey_ansprechen ===
+~ bullyTreyGetroffen = true
+~ bullyTreyAngesprochen = bullyTreyAngesprochen + 1
+A boy in the same white-and-red tracksuit as Kip adjusts his sunglasses. Trey. You want the final? Cute. Out here we play real chess, one minute. #sprecher:trey #stimmung:grossspurig
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> clique ->
+-> trey_angebot
+
+=== trey_wieder ===
+~ bullyTreyAngesprochen = bullyTreyAngesprochen + 1
+{
+- vorrundeGeschafft  and bullyTreyAngesprochen <= 3: Got through the prelims? Anyone can, with thinking time. #sprecher:trey #stimmung:spoettisch
+- else: {~In there they play with two hours. Two hours! For one game!|A tournament with thinking time is a reading hour.|The real players stand outside.} #sprecher:trey #stimmung:spoettisch
+}
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> trey_angebot
+
+=== trey_angebot ===
++ [“Then play.”]
+    ~ spieltBullyTrey = true
+    ~ ausgangBullyTrey = ""
+    ~ beginnePartie("bully.trey")
+    -> END
++ [Walk on]
+    -> END
+
+=== trey_nachher ===
+~ spieltBullyTrey = false
+{
+- ausgangBullyTrey == "sieg": -> trey_nach_sieg_held
+- ausgangBullyTrey == "niederlage":
+    Trey pushes his sunglasses up his nose and turns away. #sprecher:erzaehler
+    You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+- ausgangBullyTrey == "remis":
+    A draw. Yawn. #sprecher:trey #stimmung:gelangweilt
+- else:
+    Quit? Typical club. #sprecher:trey #stimmung:lacht
+}
+-> END
+
+=== trey_nach_sieg_held ===
+~ ausgangBullyTrey = ""
+{bullyTreySiegBesprochen:
+    Luck. Not next time. #sprecher:trey #stimmung:kleinlaut
+    -> END
+}
+~ bullyTreySiegBesprochen = true
+Trey takes off his sunglasses. Without them he looks younger. #sprecher:erzaehler
+-> clique_sieg ->
+-> END
+
+=== trey_still ===
+Trey looks straight through you, sunglasses on. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Sloane (Kips Clique)
+
+=== sloane ===
+{
+- spieltBullySloane: -> sloane_nachher
+- bullySloaneBesiegt: -> sloane_still
+- not bullySloaneGetroffen: -> sloane_ansprechen
+- else: -> sloane_wieder
+}
+
+=== sloane_ansprechen ===
+~ bullySloaneGetroffen = true
+~ bullySloaneAngesprochen = bullySloaneAngesprochen + 1
+A girl in a red bomber jacket holds her phone up. Sloane. I'll set you a trap and you'll walk right in. All the club kids do. #sprecher:sloane #stimmung:grossspurig
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> clique ->
+-> sloane_angebot
+
+=== sloane_wieder ===
+~ bullySloaneAngesprochen = bullySloaneAngesprochen + 1
+{
+- vorrundeGeschafft  and bullySloaneAngesprochen <= 3: Oh, a pin. Wear it, then everyone can see from a distance who plays slow. #sprecher:sloane #stimmung:spoettisch
+- else: {~Fourth move, mate. Done it a hundred times.|You lot learn openings from books. I learn them so you fall for them.|Normal chess is so predictable.} #sprecher:sloane #stimmung:spoettisch
+}
+You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+-> sloane_angebot
+
+=== sloane_angebot ===
++ [“Then play.”]
+    ~ spieltBullySloane = true
+    ~ ausgangBullySloane = ""
+    ~ beginnePartie("bully.sloane")
+    -> END
++ [Walk on]
+    -> END
+
+=== sloane_nachher ===
+~ spieltBullySloane = false
+{
+- ausgangBullySloane == "sieg": -> sloane_nach_sieg_held
+- ausgangBullySloane == "niederlage":
+    Sloane holds up her phone and laughs. Fell for it! #sprecher:erzaehler
+    You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+- ausgangBullySloane == "remis":
+    A draw. Yawn. #sprecher:sloane #stimmung:gelangweilt
+- else:
+    Quit? Typical club. #sprecher:sloane #stimmung:lacht
+}
+-> END
+
+=== sloane_nach_sieg_held ===
+~ ausgangBullySloane = ""
+{bullySloaneSiegBesprochen:
+    Luck. Not next time. #sprecher:sloane #stimmung:kleinlaut
+    -> END
+}
+~ bullySloaneSiegBesprochen = true
+Sloane lowers her phone and stares at the board. #sprecher:erzaehler
+-> clique_sieg ->
+-> END
+
+=== sloane_still ===
+Sloane scrolls on her phone and doesn't look up. #sprecher:erzaehler
+-> END

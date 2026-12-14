@@ -3662,6 +3662,102 @@
       },
       "kartenErlaubt": true,
       "zeit": "wahl"
+    },
+    {
+      "kennung": "bully.dante",
+      "gegner": "riverton.bullyDante",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.jojo",
+      "gegner": "riverton.bullyJojo",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.mika",
+      "gegner": "siliconBay.bullyMika",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.brick",
+      "gegner": "siliconBay.bullyBrick",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.trey",
+      "gegner": "capitalArena.bullyTrey",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
+    },
+    {
+      "kennung": "bully.sloane",
+      "gegner": "capitalArena.bullySloane",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
+      }
     }
   ]
 }

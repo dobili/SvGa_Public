@@ -4025,6 +4025,24 @@
           "gegner": "siliconBay.bullyRae",
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "bullyRaeAngesprochen < 2 und nicht bullyRaeGespielt"
+        },
+        {
+          "kennung": "siliconBay.mika",
+          "name": "figur.mika.name",
+          "sprite": "figuren/mika.png",
+          "dialog": "bullies.mika",
+          "gegner": "siliconBay.bullyMika",
+          "wenn": "ankunftSiliconBayGesehen",
+          "anspricht": "nicht bullyMikaBesiegt und bullyMikaAngesprochen < 3 und nadelSiliconBay >= 0"
+        },
+        {
+          "kennung": "siliconBay.brick",
+          "name": "figur.brick.name",
+          "sprite": "figuren/brick.png",
+          "dialog": "bullies.brick",
+          "gegner": "siliconBay.bullyBrick",
+          "wenn": "ankunftSiliconBayGesehen",
+          "anspricht": "nicht bullyBrickBesiegt und bullyBrickAngesprochen < 3 und nadelSiliconBay >= 0"
         }
       ],
       "ausloeser": [
@@ -8589,6 +8607,24 @@
           "gegner": "capitalArena.bullyKip",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
           "anspricht": "bullyKipAngesprochen < 2 und nicht bullyKipGespielt"
+        },
+        {
+          "kennung": "capitalArena.trey",
+          "name": "figur.trey.name",
+          "sprite": "figuren/trey.png",
+          "dialog": "bullies.trey",
+          "gegner": "capitalArena.bullyTrey",
+          "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "anspricht": "nicht bullyTreyBesiegt und bullyTreyAngesprochen < 3 und vorrundeGeschafft >= 0"
+        },
+        {
+          "kennung": "capitalArena.sloane",
+          "name": "figur.sloane.name",
+          "sprite": "figuren/sloane.png",
+          "dialog": "bullies.sloane",
+          "gegner": "capitalArena.bullySloane",
+          "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "anspricht": "nicht bullySloaneBesiegt und bullySloaneAngesprochen < 3 und vorrundeGeschafft >= 0"
         }
       ],
       "ausloeser": [

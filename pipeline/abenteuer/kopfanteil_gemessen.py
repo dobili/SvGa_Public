@@ -220,10 +220,15 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "statist.anzug": (1, 14, 30, "erwachsen"),
     "statist.arbeiter": (4, 15, 30, "erwachsen"),
     "statist.bademeister": (3, 14, 30, "erwachsen"),
+    "statist.baeckerin": (1, 13, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.bauer": (4, 16, 30, "erwachsen"),
+    "statist.buerokraft": (1, 13, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
+    "statist.einkaeuferin": (1, 14, 31, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.fahrer": (3, 15, 31, "erwachsen"),
     "statist.fischer": (3, 14, 30, "erwachsen"),
     "statist.frau": (1, 16, 30, "erwachsen"),
+    "statist.gaertnerin": (1, 14, 29, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
+    "statist.handwerker": (1, 14, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.hist": (4, 16, 30, "erwachsen"),
     "statist.hofhelfer": (1, 16, 30, "erwachsen"),
     "statist.holzfaeller": (4, 16, 30, "erwachsen"),
@@ -237,6 +242,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "statist.kindA": (5, 16, 26, "kind"),
     "statist.kindB": (5, 15, 26, "kind"),
     "statist.konzern": (2, 15, 29, "erwachsen"),
+    "statist.lehrer": (1, 13, 29, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.london-blumenmaedchen": (2, 16, 30, "jugend"),
     "statist.london-dame": (2, 14, 29, "erwachsen"),
     "statist.london-herr": (4, 15, 30, "erwachsen"),
@@ -245,13 +251,17 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "statist.maedchen": (5, 16, 26, "kind"),
     "statist.mann": (1, 16, 30, "erwachsen"),
     "statist.musik": (2, 16, 28, "erwachsen"),
+    "statist.oma-strick": (1, 14, 30, "alt"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
+    "statist.opa-windjacke": (1, 13, 30, "alt"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.radler": (3, 13, 30, "erwachsen"),
     "statist.radlerin": (4, 15, 30, "erwachsen"),
     "statist.ranger": (5, 15, 30, "erwachsen"),
     "statist.rentner": (4, 17, 30, "alt"),
     "statist.rentnerin": (1, 15, 30, "alt"),
     "statist.service": (2, 15, 30, "erwachsen"),
+    "statist.sportler": (1, 14, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.studentin": (1, 15, 30, "erwachsen"),
+    "statist.tourist": (1, 14, 30, "erwachsen"),  # neuer Statist 14.12.2026 (Befund 2, Kopf 44 %)
     "statist.wanderer": (6, 18, 30, "erwachsen"),
     "tamsin": (5, 15, 26, "kind"),
     "teague": (2, 14, 28, "alt"),

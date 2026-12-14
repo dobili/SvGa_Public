@@ -45,7 +45,10 @@
  *   Hilfen sie nur dort als Eingabe, wo ein Rahmen neu entsteht.
  * - Schrägen (Held, Heldin, Juno und Mama, 26.11.2026): drei Reihen hinter allem anderen, Index
  *   figuren32/diagonalen.json (figurdiagonalen.mjs); ohne Schrägen ändert sich nichts.
- * Abhängigkeiten: sharp, rahmenwerk.mjs, figurenzustaende.mjs, figurstandbilder.mjs,
+ * - Rand über dem Kopf (Befund des Autors 14.12.2026, figurrand.mjs): Liegt nach dem Ausrichten in
+ *   der obersten Zeile eines Rahmens ein deckendes Pixel, wird die Figur mit je einer Zeile mehr
+ *   gebaut, bis über dem Kopf eine Zeile frei bleibt.
+ * Abhängigkeiten: sharp, rahmenwerk.mjs, figurrand.mjs, figurenzustaende.mjs, figurstandbilder.mjs,
  * figurdiagonalen.mjs.
  */
 import { existsSync } from "node:fs";
@@ -55,6 +58,7 @@ import sharp from "sharp";
 import { ZUSTAENDE, zustandsrahmen } from "./figurenzustaende.mjs";
 import { weitereStandbilder } from "./figurstandbilder.mjs";
 import { diagonalreihen, DIAGONALREIHEN, legeDiagonalen } from "./figurdiagonalen.mjs";
+import { HOECHSTER_RAND, mitRand, obereZeileBelegt } from "./figurrand.mjs";
 import { gedreht, gespiegelt, KANAELE, RAHMEN, verschoben, zeilenVon } from "./rahmenwerk.mjs";
 
 export { gedreht, gespiegelt, RAHMEN, verschoben, zeilenVon };
@@ -125,13 +129,17 @@ export function imRahmen(pixel, breite, hoehe, zeilen = RAHMEN) {
  * Schneidet die Leinwand (Standard 32 × 32) mittig aus einem Laufbild und setzt sie in einen
  * Rahmen 32 × `zeilen`. Beispiel: 48er-Laufbild, Leinwand 32 → Mitte mit 8 Pixel Rand;
  * 36er-Laufbild, Leinwand 24 → Mitte mit 6 Pixel Rand, dann aufgefüllt wie imRahmen; 48 × 64,
- * Leinwand 32 × 48 → Mitte mit 8 Pixel Rand je Seite.
+ * Leinwand 32 × 48 → Mitte mit 8 Pixel Rand je Seite. `randOben`: Zeilen über dem Kopf
+ * (figurrand.mjs), die aus dem Bild dazukommen; der Rahmen hat dann `zeilen` Zeilen.
  */
-export function laufrahmen(bild, leinwand = RAHMEN, zeilen = RAHMEN) {
-  const hoch = Math.min(zeilen, bild.hoehe);
+export function laufrahmen(bild, leinwand = RAHMEN, zeilen = RAHMEN, randOben = 0) {
+  // Ohne den Rand über dem Kopf (figurrand.mjs) wie bisher; der Rand holt Zeilen darüber dazu.
+  const grund = zeilen - randOben;
+  const hoch = Math.min(grund, bild.hoehe);
   const rand = Math.floor((bild.breite - leinwand) / 2);
-  const oben = Math.floor((bild.hoehe - (zeilen > RAHMEN ? hoch : leinwand)) / 2);
-  const lh = zeilen > RAHMEN ? hoch : leinwand;
+  const mittig = Math.floor((bild.hoehe - (grund > RAHMEN ? hoch : leinwand)) / 2);
+  const oben = Math.max(0, mittig - randOben);
+  const lh = (grund > RAHMEN ? hoch : leinwand) + mittig - oben;
   const mitte = Buffer.alloc(leinwand * lh * KANAELE);
   for (let y = 0; y < lh; y++) {
     const q = ((y + oben) * bild.breite + rand) * KANAELE;
@@ -212,7 +220,9 @@ async function laufbilder(ordner, richtung, masse, ordnernamen = LAUFORDNER) {
   return Promise.all(
     namen
       .slice(0, LAUFBILDER)
-      .map(async (n) => laufrahmen(await roh(join(pfad, n)), masse.breite, masse.hoehe)),
+      .map(async (n) =>
+        laufrahmen(await roh(join(pfad, n)), masse.breite, masse.hoehe, masse.oben),
+      ),
   );
 }
 
@@ -221,7 +231,9 @@ async function sitzbild(ordner, richtung, masse) {
   const pfad = join(ordner, "animations", SITZORDNER, richtung);
   if (!existsSync(pfad)) return null;
   const erstes = (await readdir(pfad)).filter((n) => n.endsWith(".png")).sort()[0];
-  return erstes ? laufrahmen(await roh(join(pfad, erstes)), masse.breite, masse.hoehe) : null;
+  return erstes
+    ? laufrahmen(await roh(join(pfad, erstes)), masse.breite, masse.hoehe, masse.oben)
+    : null;
 }
 
 /**
@@ -240,7 +252,7 @@ async function standbild(ordner, richtung, masse) {
   if (bild.breite <= RAHMEN && bild.hoehe <= masse.hoehe) {
     return imRahmen(bild.pixel, bild.breite, bild.hoehe, masse.hoehe);
   }
-  return laufrahmen(bild, masse.breite, masse.hoehe);
+  return laufrahmen(bild, masse.breite, masse.hoehe, masse.oben);
 }
 
 /** Legt einen Rahmen an Spalte und Zeile in den Bogen (Rahmenhöhe aus dem Rahmen). */
@@ -252,10 +264,14 @@ function lege(bogen, rahmen, spalte, zeile) {
   }
 }
 
-/** Standbild und Laufbilder je Richtung, mit Spiegelung und Rückfall wie im Dateikopf. */
-async function sammle(ordner) {
+/**
+ * Standbild und Laufbilder je Richtung, mit Spiegelung und Rückfall wie im Dateikopf; `oben` Zeilen
+ * Rand über dem Kopf (figurrand.mjs).
+ */
+async function sammle(ordner, oben = 0) {
   const sued = join(ordner, "rotations", "south.png");
-  const masse = await leinwandmasse(ordner, existsSync(sued) ? (await roh(sued)).breite : null);
+  const grund = await leinwandmasse(ordner, existsSync(sued) ? (await roh(sued)).breite : null);
+  const masse = mitRand(grund, oben);
   const roheDaten = {};
   for (const { name } of RICHTUNGEN) {
     roheDaten[name] = {
@@ -327,13 +343,24 @@ export async function baueFigurenbogen(ordner) {
  * Beispiel: abe mit einem weiteren Standbild → beginn 144, kennungen [„without-telescope“].
  */
 export async function baueFigurenbogenMitStandbildern(ordner) {
-  const richtungen = aufFusszeile(await sammle(ordner));
+  for (let oben = 0; ; oben++) {
+    const bogen = await baueMitRand(ordner, oben);
+    if (!bogen || !bogen.obenBelegt || oben >= HOECHSTER_RAND) return bogen?.ergebnis ?? null;
+  }
+}
+
+/**
+ * Der Bogen mit `oben` Zeilen Rand über dem Kopf (figurrand.mjs): { ergebnis, obenBelegt }, wobei
+ * obenBelegt sagt, ob noch ein Rahmen in seiner obersten Zeile deckende Pixel hat; null ohne Bild.
+ */
+async function baueMitRand(ordner, oben) {
+  const richtungen = aufFusszeile(await sammle(ordner, oben));
   if (richtungen.every((r) => !r.still)) return null;
   const hoehe = zeilenVon(richtungen.find((r) => r.still).still);
   const leer = Buffer.alloc(RAHMEN * hoehe * KANAELE);
-  const weitere = await weitereStandbilder(ordner, { breite: RAHMEN, hoehe });
+  const weitere = await weitereStandbilder(ordner, { breite: RAHMEN, hoehe, oben });
   // Mit Schrägen braucht der Bogen wie mit weiteren Standbildern alle Reihen bis zum Rennen.
-  const diagonal = await diagonalreihen(ordner);
+  const diagonal = await diagonalreihen(ordner, oben);
   const alle = weitere.kennungen.length > 0 || diagonal !== null;
   const zusatz = await zustandsreihen(ordner, richtungen, alle);
   const beginnReihe = SITZREIHE + zusatz.length;
@@ -364,5 +391,6 @@ export async function baueFigurenbogenMitStandbildern(ordner) {
     ? { beginn: beginnReihe * SPALTEN, kennungen: weitere.kennungen }
     : null;
   const diagonalen = diagonal ? diagonalReihe * SPALTEN : null;
-  return { bild, standbilder, rahmenhoehe: hoehe, diagonalen };
+  const obenBelegt = obereZeileBelegt(bogen, SPALTEN * RAHMEN, hoehe, reihen);
+  return { ergebnis: { bild, standbilder, rahmenhoehe: hoehe, diagonalen }, obenBelegt };
 }

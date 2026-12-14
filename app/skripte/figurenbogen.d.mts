@@ -51,3 +51,21 @@ export function verschoben(rahmen: Buffer, dy: number): Buffer;
 
 /** Die unterste Zeile mit einem deckenden Pixel, oder -1. */
 export function untersteZeile(rahmen: Buffer): number;
+
+/** Ein Bild als rohe RGBA-Pixel (Breite und Höhe in Pixeln). */
+export interface RohesBild {
+  readonly pixel: Buffer;
+  readonly breite: number;
+  readonly hoehe: number;
+}
+
+/**
+ * Schneidet ein Laufbild mittig auf die Leinwand zu und setzt es in einen Rahmen 32 × `zeilen`;
+ * `randOben` Zeilen über dem Kopf kommen aus dem Bild dazu (figurrand.mjs).
+ */
+export function laufrahmen(
+  bild: RohesBild,
+  leinwand?: number,
+  zeilen?: number,
+  randOben?: number,
+): Buffer;

@@ -1461,7 +1461,7 @@
   "n6Eiswagen": [2, 14, 111, 96],
   "n6Flutlicht": [4, 5, 27, 80],
   "n6Gestell": [0, 27, 112, 176],
-  "n6GluecksradBude": [6, 0, 74, 80],
+  "n6GluecksradBude": [3, 0, 45, 48],
   "n6HotDog": [0, 12, 102, 96],
   "n6Karussell": [2, 0, 94, 96],
   "n6Laterne": [3, 0, 14, 16],
@@ -1964,7 +1964,7 @@
   "rv8Zweierbank": [0, 7, 32, 32],
   "rv9Abfahrtsmonitor": [1, 0, 31, 27],
   "rv9Bogenfenster": [3, 1, 29, 31],
-  "rv9Figurentruhe": [2, 4, 30, 32],
+  "rv9Figurentruhe": [0, 3, 32, 32],
   "rv9GrossSchwarzBauer": [1, 6, 15, 24],
   "rv9GrossSchwarzDame": [1, 2, 15, 24],
   "rv9GrossSchwarzKoenig": [1, 0, 15, 24],
@@ -2823,5 +2823,8 @@
   "zaun": [3, 0, 16, 16],
   "n6Torbogen": [0, 2, 80, 48],
   "n6Zuckerwattewagen": [2, 0, 29, 40],
-  "sx10Entenfeld": [0, 3, 48, 48]
+  "sx10Entenfeld": [0, 3, 48, 48],
+  "n15ZuschauerbankNord": [0, 7, 64, 32],
+  "cp14KanuKieloben": [0, 10, 56, 24],
+  "cp14KanuKreide": [0, 7, 56, 24]
 }

@@ -125,6 +125,23 @@
   visibility: hidden;
 }
 
+/* Wahl vor einer Blindpartie (anbindung/Blindwahl.tsx, 14.12.2026): ganz blind oder mit
+   Damesteinen; an der Stelle des Bretts, bis gewählt ist. */
+.abenteuer-blindwahl {
+  display: grid;
+  gap: var(--raster);
+  padding: calc(var(--raster) * 2) 0;
+  text-align: center;
+}
+
+.abenteuer-blindwahl p {
+  margin: 0;
+}
+
+.abenteuer-blindwahl-erklaerung {
+  opacity: 0.85;
+}
+
 /* Aufgabenrunde ohne weiße Trainerkarte (docs/spiel/30): Aufgabe auf Pergament, Rückmeldung als
    Sprechblase, Fortschritt als Figurenreihe, alles in raetsel.css. */
 

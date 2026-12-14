@@ -114,6 +114,9 @@ class Satz:
     spuren: dict[str, tuple[int, ...]] = field(default_factory=dict)
     # Was die Zusatzspur ist: musiker, jukebox, steigerung oder farbe (für spuren.json).
     zusatz: str = ""
+    # Grundstimmung (Stimmungsregel des Autors, 14.12.2026, Klangplan A0.13): ein Wort aus
+    # stimmung.py; negative Stimmungen nur, wo man sich kurz aufhält (Dauertest).
+    stimmung: str = ""
 
 
 def dauer(text: str) -> float:

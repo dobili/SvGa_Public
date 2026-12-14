@@ -381,6 +381,59 @@ den Rollenspielen. Umgesetzt (Einzelheiten in `ENTSCHEIDUNGEN.md`, 7.12.2026 sp�
 - Faustregel für neue Stücke: Ein Stück, das auf mehr als drei Karten lange läuft, steht nicht
   in reinem Moll unter 80 Schlägen.
 
+### A0.13 Stimmungsregel (Wunsch des Autors, 14.12.2026)
+
+Hintergrundmusik soll auf Dauer nicht runterziehen: nicht zu traurig, nicht wütend, nicht aggressiv.
+
+- **Wo man lange bleibt** (Orte, Häuser, Clubräume, Hof): freundlich, warm, neugierig, gern auch
+  spannend, aber nicht bedrückend.
+- **Wo man kurz bleibt** (Wege zwischen den Orten, Musik einer Szene im Dialog mit `#musik:`):
+  negative Stimmung ist erlaubt, am Stück höchstens etwa 10 Minuten; dann kommt ein Kartenwechsel
+  mit anderer Musik.
+- **Prüfbar:** Jeder Satzplan trägt `stimmung` (`satzplan.py`), ein Wort aus
+  `pipeline/abenteuer/ton/stimmung.py`: positiv `warm`, `heiter`, `munter`, `ruhig`, `geborgen`,
+  `neugierig`, `feierlich`, `vertraeumt`, `spannend`, `geheimnisvoll`, `entschlossen`; negativ
+  `traurig`, `duester`, `bedrueckend`, `wuetend`, `aggressiv`. Der Dauertest
+  `pipeline/tests/test_abenteuer_stimmung.py` verlangt eine Stimmung für jede Schleife von Akt 1
+  (spätere Akte bei ihrer Umstellung) und meldet jede Schleife mit negativer Stimmung, die als
+  Kartenmusik (`orte.json`, `musik`) auf einer Karte läuft, die kein Weg ist (Kennung `weg…`).
+
+### A0.14 Akt 1 auseinandergezogen (Auftrag des Autors, 14.12.2026, Weg 1)
+
+Messung des Hauptchats über die 95 Schleifen: 53 in G-Dur, 93 im 4/4, „I | IV | I | IV V“ in 62
+Teilen, Gitarre in 79, Klavier in 76, 17 Stücke mit genau denselben Akkorden. Akt 1 ist als
+Hörprobe neu verteilt: Tonarten über den Quintenzirkel, Dreiertakt und 6/8 (als schneller
+Dreiertakt in Achteln notiert), eigene Akkordfolgen je Ort (modal über bVII, II und die dorische IV,
+Plagalschlüsse IV – I, Orgelpunkte „/1“) und eigene Besetzung. Die Köpfe von Maple Falls
+(1 – 2 – 3 – 5 | 1' – 6 – 5), Cedar Creek (1 – 3 – 2 – 4 | 5 – 5 – 3) und Ambroses Kopf am Steg
+bleiben erkennbar. Noten in `pipeline/abenteuer/ton/stuecke/akt1_teile.py`, Stücke in
+`akt1_maple.py`, `akt1_cedar.py`, `akt1_wege.py`; die alten Teile in `maple.py` und `cedar.py`
+spielen spätere Akte weiter. Alle 17 Stücke halten A0.6 (68 Messungen ohne Verstoß,
+14.12.2026).
+
+| Stück                   | Tonart         | Takt        | Akkordidee                          | Besetzung                                                        | Stimmung      |
+| ----------------------- | -------------- | ----------- | ----------------------------------- | ---------------------------------------------------------------- | ------------- |
+| Maple Falls             | G-Dur          | 6/8         | Orgelpunkt IV/1, plagal             | Flöte, Harfe, Kontrabass, Klarinette, Horn                       | heiter        |
+| Maple Falls, Nacht      | Es-Dur lydisch | 3/4         | I – II/1 – II                       | Vibraphon, Glasharfe, Cello, Violinen                            | verträumt     |
+| Maple Falls, Haus       | B-Dur          | 3/4 Wiege   | Orgelpunkt, plagal                  | Klarinette, Klavier, Fagott, Glockenspiel                        | geborgen      |
+| Maple Falls, Clubraum   | A mixolydisch  | 4/4 Shuffle | I – IV – bVII                       | Mundharmonika, Ukulele, Kontrabass, Saxophon, Marimba            | munter        |
+| Maple Falls, Lernen     | F-Dur          | 4/4         | Imaj7 – IVmaj7, Trugschluss vi      | Oboe, Marimba, Kontrabass, Cello, Glockenspiel                   | neugierig     |
+| Maple Falls, Clubkampf  | c-Moll         | 6/8 Galopp  | i – VI – III, VII                   | Violinen, Cembalo, Kontrabass, Marschtrommel, gedämpfte Trompete | spannend      |
+| Busfahrt                | As-Dur         | 4/4         | absteigender Bass I – I/7 – vi – IV | Horn, altes Klavier, Kontrabass, Vibraphon                       | warm          |
+| Cedar Creek             | d dorisch      | 3/4         | i – IV-Pendel                       | Klavier, Turmuhr, Bratschen, Fagott                              | ruhig         |
+| Cedar Creek, Nacht      | fis dorisch    | 6/8         | i – VII, IV – v                     | Glasharfe, Klavier, Cello, Flöte                                 | verträumt     |
+| Cedar Creek, Bibliothek | a dorisch      | 3/4 Menuett | i – IV – III                        | Geige, Cembalo, Cello, Flöte                                     | feierlich     |
+| Cedar Creek, Archiv     | g dorisch      | 4/4         | i über Orgelpunkt, IV/1             | Klarinette, Orgel, Cello, Vibraphon                              | geheimnisvoll |
+| Cedar Creek, Clubkampf  | e-Moll         | 4/4         | i – VI – VII                        | Violinen, Klavier, Kontrabass, Turmuhr, Trompete                 | spannend      |
+| Abend am Steg           | f dorisch      | 3/4         | i – IV – III, Ambroses Kopf         | Klavier, Cello, altes Klavier                                    | entschlossen  |
+| Landstraße              | D-Dur          | 4/4 Reel    | I – vi, IV – bVII                   | Geige, Gitarre, Kontrabass, Schellen, Cello, Mundharmonika       | munter        |
+| Kürbishof               | E-Dur          | 6/8 Jig     | Bordun über dem Grundton            | Strumstick, Fagott (Bordun), Kontrabass, Klarinette, Bratschen   | heiter        |
+| Flussweg                | Des-Dur        | 3/4         | I – iii – IV, plagal                | Cello, Harfe, Klarinette, Flöte                                  | ruhig         |
+| Zedernpfad              | h-Moll         | 4/4         | i – III – VI – VII                  | Klavier, Bratschen, Harfe, Cello                                 | geheimnisvoll |
+
+Unverändert in Akt 1: Diner (C, Blues aus der Jukebox), Nachtstück (D), Ambrose, „Lass mich“ und
+der Titel; sie klangen schon eigen oder sind Leitmotivstücke für alle Akte.
+
 ## Leitmotive (alle Akte)
 
 ### A1. Leitmotive und ihre Verwandtschaft

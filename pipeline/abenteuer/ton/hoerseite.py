@@ -75,6 +75,22 @@ def _mischpult(kennung: str, pfad: str, spuren: list[str]) -> str:
     )
 
 
+# Ein Dreiertakt ab diesem Tempo ist ein 6/8 in Achteln notiert (akt1_teile.py, 14.12.2026).
+ACHTEL_AB = 140
+
+
+def steckbrief(satz: Satz) -> str:
+    """Tonart, Takt, Tempo, Stimmung und Besetzung in einer Zeile (Hörprobe Akt 1, 14.12.2026).
+
+    Beispiel: Maple Falls → „G-Dur · 6/8 · Tempo 180 · heiter · Flöte …“ (Instrumente als Kennungen).
+    """
+    art = "Dur" if satz.tonart[0].isupper() else "Moll"
+    takt = "6/8" if satz.taktart == 3 and satz.tempo >= ACHTEL_AB else f"{satz.taktart}/4"
+    besetzung = ", ".join(dict.fromkeys(s.instrument for s in satz.stimmen))
+    teile = [f"{satz.tonart}-{art}", takt, f"Tempo {satz.tempo:g}", satz.stimmung, besetzung]
+    return " · ".join(t for t in teile if t)
+
+
 def abschnitt(satz: Satz, privat: Path, ziel: Path) -> str:
     """Ein Stück: volle Mischung, bisherige Fassung, Mischpult, Lautheit."""
     ordner = zielordner(privat, satz)
@@ -87,6 +103,7 @@ def abschnitt(satz: Satz, privat: Path, ziel: Path) -> str:
     alt = ziel / "alt" / datei.name
     teile = [
         f"<section><h2>{html.escape(satz.titel)}</h2><p>{html.escape(satz.beschreibung)}</p>",
+        f"<p><small>{html.escape(steckbrief(satz))}</small></p>",
         f'<p>Neu: <audio controls preload="none" src="{pfad}"></audio></p>',
         f'<p>Bisher: <audio controls preload="none" src="alt/{datei.name}"></audio></p>'
         if alt.exists()

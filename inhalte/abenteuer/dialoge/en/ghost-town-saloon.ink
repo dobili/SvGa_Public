@@ -93,7 +93,7 @@ A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from e
 }
 Who sets up? #sprecher:victor #stimmung:nachdenklich #bild:aus #stelle:held>7,8>sitzt:rechts
 + [“Both of us.”]
-- From the beginning, move by move, the way you read a story aloud. You move for White, {rivale} for Black. #sprecher:erzaehler #musik:fernpartie
+- From the beginning, move by move, the way you read a story aloud. You move for White, {rivale} for Black. #sprecher:erzaehler #musik:fernpartie #szenenbild:saloonFernpartie
 The pawn offered on move four. My gambit. #sprecher:ambrose #stimmung:froh
 He accepted it. I was so relieved. #sprecher:ambrose #stimmung:froh
 The knight on move twenty-six. I thought about this one for three weeks. #sprecher:ambrose #stimmung:lachtOhneSpott

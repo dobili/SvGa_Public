@@ -13,11 +13,6 @@ const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
  * später aus einer anderen Quelle; bis dahin zeigt die App keines). Name steht in den Spieltexten.
  */
 const NOCH_OHNE_PORTRAET = new Set([
-  // Spieleabend bei Greta (14.12.2026): Porträts bestellt bei S3.
-  "pip",
-  "wendell",
-  "marisol",
-  "elias",
   "ada",
   "silas",
   "kettering",

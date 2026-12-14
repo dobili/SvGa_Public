@@ -9,7 +9,7 @@
 
 EXTERNAL gibFund(kennung)
 
-// Plausibilität Nebenquests (11.12.2026): Dolores sitzt abends auf der Tribüne (Tagesablauf); dort nimmt sie die Kiste an.
+// Plausibilität Nebenquests (11.12.2026): Dolores ist abends an der Tribüne (Tagesablauf, seit 14.12.2026 stehend daneben); dort nimmt sie die Kiste an.
 VAR tageszeit = "tag"
 VAR held = "Du"
 VAR doloresGetroffen = false
@@ -38,7 +38,7 @@ VAR amplatz = true
 
 === dolores_erstes_treffen ===
 ~ doloresGetroffen = true
-Vor einem Holzkasten mit einem Brett darauf sitzt eine Puppe mit Turban. Daneben steht eine Frau in einem Mantel voller Sterne. #sprecher:erzaehler
+Hinter einem Holzkasten mit einem Brett darauf wartet eine Puppe mit Zylinder und rotem Mantel. Daneben steht eine Frau in einem Mantel voller Sterne. #sprecher:erzaehler
 Dolores, Schaustellerin. Das hier ist der Schachtürke. #sprecher:dolores #stimmung:froh
 Er hat noch nie verloren. #sprecher:dolores #stimmung:froh
 Den ersten hat Wolfgang von Kempelen gebaut, 1770. Er hat gegen Napoleon gespielt und gegen Benjamin Franklin. #sprecher:dolores #stimmung:laechelt
@@ -92,11 +92,11 @@ Sag Darlene, die Zuckerwatte geht aufs Haus. Und für dich ist auch was drin. #s
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schachautomat_abends ===
-Über dem Automaten liegt eine Decke. Dolores sitzt drüben auf der Tribüne. #sprecher:erzaehler
+Die Puppe des Schachautomaten hält die Hände still über dem Brett. Gespielt wird erst wieder, wenn Dolores sie am Tag aufzieht. #sprecher:erzaehler
 -> END
 
 === dolores_unterwegs ===
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
-Dolores sitzt oben auf der Tribüne, den Mantel voller Sterne um die Schultern, und sieht den Lichterketten zu. #sprecher:erzaehler
+Dolores lehnt am Rand der Tribüne, den Mantel voller Sterne um die Schultern, und sieht den Lichterketten zu. #sprecher:erzaehler
 Die Puppe hat Feierabend. Morgen darf man wieder raten. #sprecher:dolores #stimmung:laechelt
 -> END

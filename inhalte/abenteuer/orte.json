@@ -7199,12 +7199,6 @@
           "karte": "jahrmarkt.festplatz",
           "art": "dialog",
           "dialog": "jahrmarkt.losbude"
-        },
-        {
-          "name": "dingAutomat1",
-          "karte": "jahrmarkt.festplatz",
-          "art": "gegenstand",
-          "dialog": "ansehen-dinge.automat"
         }
       ]
     },

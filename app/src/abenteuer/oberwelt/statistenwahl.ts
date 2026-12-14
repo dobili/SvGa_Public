@@ -58,9 +58,12 @@ const GESCHLECHT: readonly Geschlechtseintrag[] = rollen.geschlecht;
 export const NAH = 6;
 /**
  * Abzüge für ein Bild; das kleinste gewinnt. Jede Stufe wiegt mehr als alle darunter zusammen:
- * Lieber ein Ausweichbild ohne Sitzbild mit falschem Geschlecht als dasselbe Bild daneben.
+ * Lieber ein Ausweichbild ohne Sitzbild mit falschem Geschlecht als dasselbe Bild auf der Karte
+ * (Befund des Autors 14.12.2026: dieselbe Statistenfigur höchstens einmal je Karte), und wenn es
+ * sich nicht vermeiden lässt, wenigstens nicht daneben.
  */
-const ABZUG_GLEICH_NAH = 8;
+const ABZUG_GLEICH_NAH = 16;
+const ABZUG_GLEICH_KARTE = 8;
 const ABZUG_GESCHLECHT = 4;
 const ABZUG_AUSWEICH = 2;
 const ABZUG_OHNE_SITZBILD = 1;
@@ -166,6 +169,7 @@ function abzugFuer(
   const angabe = TYPEN[typ];
   const eigenes = statistengeschlecht(a.name);
   let abzug = ausweich ? ABZUG_AUSWEICH : 0;
+  if (vergeben.some((v) => v.bild === typ)) abzug += ABZUG_GLEICH_KARTE;
   if (vergeben.some((v) => v.bild === typ && nah(v.feld, a.feld))) abzug += ABZUG_GLEICH_NAH;
   if (eigenes && angabe?.geschlecht && angabe.geschlecht !== eigenes) abzug += ABZUG_GESCHLECHT;
   if (a.sitzt && !angabe?.sitzbild) abzug += ABZUG_OHNE_SITZBILD;

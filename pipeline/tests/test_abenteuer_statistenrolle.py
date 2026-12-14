@@ -62,8 +62,10 @@ def test_wahl_nach_rolle_ohne_gleiche_nachbarn():
     assert bilder == ["statist.konzern", "schiffskoch", "statist.fischer"]
     erster, zweiter = W.waehle([_statist("rentner", 5), _statist("rentner", 7)])
     assert erster == "statist.rentner" and zweiter != erster
-    # Weiter als NAH auseinander darf es dasselbe Bild sein; ein Bild von Hand zählt als Nachbar.
-    assert W.waehle([_statist("rentner", 5), _statist("rentner", 6 + W.NAH)]) == ["statist.rentner"] * 2
+    # Auch weit auseinander nicht dasselbe Bild (höchstens einmal je Karte, 14.12.2026); ein Bild von
+    # Hand zählt mit.
+    fern = W.waehle([_statist("rentner", 5), _statist("rentner", 6 + W.NAH)])
+    assert fern[0] == "statist.rentner" and fern[1] != fern[0]
     assert W.waehle([_statist("rentner", 5), _statist("x", 6, bild="statist-10")])[0] != "statist.rentner"
     # Abwechslung innerhalb einer Rolle: fünf Passanten einer Straße, fünf Bilder.
     passanten = [_statist(f"passant{b}", i * 2) for i, b in enumerate("ABCDE")]
@@ -146,6 +148,16 @@ def test_keine_befunde_in_allen_szenen():
     assert [f"{szene}: {satz}" for szene, satz in R.alle_befunde()] == []
     for (szene, _name), grund in R.GEPRUEFT.items():
         assert szene in R.lade_szenen() and grund
+
+
+# Stand 14.12.2026: 40 doppelte Statistenfiguren je Karte, weil manche Rollen zu wenige Bilder haben;
+# neue Statisten von S3 senken die Zahl. Nur senken (Ziel 0).
+OBERGRENZE_DOPPELT = 40
+
+
+def test_statistenfigur_hoechstens_einmal_je_karte():
+    doppelt = R.doppelte()
+    assert len(doppelt) <= OBERGRENZE_DOPPELT, "\n".join(f"{s}: {t}" for s, t in doppelt)
 
 
 @pytest.mark.skipif(not (PRIVAT / "spiel" / "figuren-neu").exists(), reason="privates Repository fehlt")

@@ -38,7 +38,7 @@ VAR amplatz = true
 
 === dolores_erstes_treffen ===
 ~ doloresGetroffen = true
-In front of a wooden cabinet with a board on top sits a puppet in a turban. Beside it stands a woman in a coat covered in stars. #sprecher:erzaehler
+Behind a wooden cabinet with a board on top waits a puppet in a top hat and a red coat. Beside it stands a woman in a coat covered in stars. #sprecher:erzaehler
 Dolores, showwoman. This here is the Chess Turk. #sprecher:dolores #stimmung:froh
 He has never lost. #sprecher:dolores #stimmung:froh
 The first one was built by Wolfgang von Kempelen, in 1770. It played against Napoleon and against Benjamin Franklin. #sprecher:dolores #stimmung:laechelt
@@ -92,11 +92,11 @@ Tell Darlene the cotton candy's on the house. And there's something in it for yo
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schachautomat_abends ===
-A blanket lies over the automaton. Dolores is sitting over in the stands. #sprecher:erzaehler
+The automaton's puppet holds its hands still above the board. It only plays again when Dolores winds it up during the day. #sprecher:erzaehler
 -> END
 
 === dolores_unterwegs ===
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
-Dolores sits up in the stands, her star-covered coat around her shoulders, watching the string lights. #sprecher:erzaehler
+Dolores leans against the edge of the stands, her star-covered coat around her shoulders, watching the string lights. #sprecher:erzaehler
 The puppet is off duty. Tomorrow you can guess again. #sprecher:dolores #stimmung:laechelt
 -> END

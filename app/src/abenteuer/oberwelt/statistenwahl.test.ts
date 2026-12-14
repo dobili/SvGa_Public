@@ -105,9 +105,10 @@ describe("waehleStatistenbilder", () => {
     const [a, b] = waehleStatistenbilder([statist("rentner", 5, 5), statist("rentner", 7, 5)]);
     expect(a).toBe("statist.rentner");
     expect(b).not.toBe(a);
-    // Weiter als NAH auseinander darf es dasselbe Bild sein.
+    // Auch weit auseinander nicht dasselbe Bild: höchstens einmal je Karte (Befund des Autors 14.12.2026).
     const fern = waehleStatistenbilder([statist("rentner", 5, 5), statist("rentner", 6 + NAH, 5)]);
-    expect(fern).toEqual(["statist.rentner", "statist.rentner"]);
+    expect(fern[0]).toBe("statist.rentner");
+    expect(fern[1]).not.toBe(fern[0]);
     // statist-10 ist eine Kopie des Rentners.
     const nebenHand = waehleStatistenbilder([
       statist("rentner", 5, 5),

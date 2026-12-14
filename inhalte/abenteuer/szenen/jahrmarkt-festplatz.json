@@ -1060,11 +1060,6 @@
     {
       "name": "zurueckCrossroads",
       "feld": [40, 35]
-    },
-    {
-      "name": "dingAutomat1",
-      "feld": [21, 16],
-      "auf_moebel": true
     }
   ],
   "figuren": [

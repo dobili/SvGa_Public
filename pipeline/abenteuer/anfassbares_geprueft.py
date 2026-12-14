@@ -8,6 +8,11 @@ _FEST = (
     "Drachentisch (Figur solFest), die übrigen Bretter sind Kulisse des Fests"
 )
 GEPRUEFT: dict[str, str] = {
+    "jahrmarkt.festplatz n6Schachautomat 20,14": (
+        "Der Schachautomat hat seinen eigenen Dialog-Auslöser schachautomat vor dem Tresen (20, 17), "
+        "außerhalb des Suchfensters; der Getränkeautomaten-Auslöser dingAutomat1 passte nicht zum Bild "
+        "(Befund des Autors 14.12.2026, Foto 05a) und ist entfernt."
+    ),
     "riverton.bahnhofshalle rv14Fahrkartenschalter 2,1": (
         "Der Schalter ist fünf Reihen tief; sein Ansehen-Auslöser dingSchalter1 liegt an der Vorderkante "
         "(4, 5), außerhalb des Suchfensters (Kollisionsprüfung 13.12.2026: Schließfächer eine Reihe tiefer)."

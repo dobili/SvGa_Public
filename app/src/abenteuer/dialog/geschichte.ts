@@ -27,6 +27,8 @@ export interface Wirkungen {
   /** Partie gegen den Gegner des Tages (regeln/tagesgegner.ts), sobald der Dialog zu ist. */
   readonly beginneTagespartie?: () => void;
   readonly beginneAufgaben: (runde: string) => void;
+  /** Lebendschach auf dem Rasenbrett der Karte (lebendschach.json), sobald der Dialog zu ist. */
+  readonly beginneLebendschach?: (kennung: string) => void;
   readonly setzeZustand: (gegner: string, faktor: number, grund: string) => void;
   readonly schalteSteckbrief: (gegner: string, zeile: number) => void;
   /** Öffnet einen Laden (laeden.json; docs/spiel/08, G5), sobald der Dialog zu ist. */
@@ -148,6 +150,11 @@ export class Geschichte {
     this.story.BindExternalFunction(
       "beginneAufgaben",
       (k: string) => wirkungen.beginneAufgaben(k),
+      false,
+    );
+    this.story.BindExternalFunction(
+      "beginneLebendschach",
+      (k: string) => wirkungen.beginneLebendschach?.(k),
       false,
     );
     this.story.BindExternalFunction(

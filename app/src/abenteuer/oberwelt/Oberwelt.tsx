@@ -132,7 +132,6 @@ export function Oberwelt() {
   useTextspalte(dialog !== null, () => szeneAus(spiel)?.passeKameraAn());
   const weltFrei = welt !== null && !fensterOffen && meldung === null;
   const warten = useWarten(k, weltFrei, oeffneDialog); // Menü „Warten …“, Bank, Bett (useWarten.tsx)
-
   useSpieluhr(k, weltFrei && !warten.offen); // läuft nur in freier Welt (regeln/spieluhr.ts)
   // Einmalige Hinweise zur Steuerung (Erstspieler-Durchgang 20.11.2026, useSteuerhinweis.ts).
   const aktionDa = welt !== null && aktionFuer(welt, treffer) !== null;
@@ -144,7 +143,7 @@ export function Oberwelt() {
     draussen: welt !== null && !welt.innen,
   });
   const ungestoert = weltFrei && !warten.offen && hinweis.aktiv === null;
-  useRuheereignisse(k, ungestoert, treffer !== null, oeffneDialog);
+  const lebendschach = useRuheereignisse(k, ungestoert, treffer !== null, oeffneDialog);
   useAnsprechen(k, ungestoert, ausl); // Hauptfiguren sprechen an (useAnsprechen.ts)
   const { bleibt, ...kreuz } = useJoysticksteuerung(spiel, hinweis, welt !== null);
 
@@ -207,6 +206,7 @@ export function Oberwelt() {
       )}
       <Steuerhinweiszeile steuerung={hinweis} />
       {warten.element}
+      {lebendschach.element}
       {dialog && (
         <Dialog
           key={`${dialog.datei}.${dialog.knoten}`}

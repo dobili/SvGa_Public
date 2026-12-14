@@ -1,0 +1,18 @@
+{
+  "lichtung": {
+    "karte": "wegCrossroadsPinewood.riesenbaeume",
+    "a1": [9, 95],
+    "h8": [16, 88],
+    "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 1 11",
+    "zuege": ["Qxh7+", "Kxh7", "Nxf6+", "Kh6", "Neg4+", "Kg5", "h4+", "Kf4"],
+    "held": "g8",
+    "sprecher": {
+      "w": "wegCrossroadsPinewood.ezraWeg",
+      "b": "wegCrossroadsPinewood.ezraWeg"
+    },
+    "zwischen": {},
+    "falsch": "",
+    "ende": "weg-crossroads-pinewood.lebendschach_ende",
+    "hinweis": "Edward Lasker gegen George Alan Thomas, London 1912 (Königsjagd), Start nach 10…De7; der Held ist der schwarze König. Partie und Knoten von S2, Mechanik S4. Knoten zwischen, falsch und ende (lebendschach_matt) trägt S2 ein, sobald das Ink da ist."
+  }
+}

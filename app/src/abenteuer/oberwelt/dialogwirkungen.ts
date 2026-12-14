@@ -12,6 +12,7 @@
  */
 import type { Wirkungen } from "../dialog/geschichte";
 import { variablenNachFund } from "../regeln/dialogvariablen";
+import { mitLebendschach } from "../regeln/lebendschach";
 import { geschenkImDurchlauf } from "../regeln/durchlauf";
 import { mitFund } from "../regeln/funde";
 import { bezahle } from "../regeln/muenzen";
@@ -146,6 +147,13 @@ export function dialogwirkungen(k: Wirkungskontext): Wirkungen {
     },
     beginneAufgaben: (runde) => {
       m().runde.current = runde;
+    },
+    // Lebendschach (regeln/lebendschach.ts): gleich in den Stand, useLebendschach.tsx beginnt,
+    // sobald der Dialog zu ist; so übersteht es auch ein Neuladen.
+    beginneLebendschach: (kennung) => {
+      const aktuell = k.stand();
+      const dialogvariablen = mitLebendschach(aktuell.dialogvariablen, kennung);
+      k.schreibe({ ...aktuell, dialogvariablen });
     },
     beginneGedaechtnis: (kennung) => {
       m().gedaechtnis.current = kennung;

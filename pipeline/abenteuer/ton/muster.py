@@ -261,6 +261,52 @@ def rollen(a: Abschnitt) -> list[Note]:
     ]
 
 
+# ---------------------------------------------------------------- Muster für Akt 3 (15.12.2026)
+# Warum: eigene Rhythmusfamilien für Akt 3 (Wunsch des Autors): 5/4 in Silicon Bay, Bossa nova auf
+# dem Bus, Calypso in Port Delacroix. Zeiten in Schlägen je Takt.
+FUENFER = ((0.0, 1.5), (1.5, 1.5), (3.0, 1.0), (4.0, 1.0))
+BOSSA = ((0.0, 1.5, "grund"), (1.5, 0.5, "quinte"), (2.0, 1.5, "grund"), (3.5, 0.5, "quinte"))
+TRESILLO = ((0.0, 1.5, "grund"), (1.5, 1.5, "grund"), (3.0, 1.0, "quinte"))
+
+
+def _figur(a: Abschnitt, figur: tuple[tuple[float, float, str], ...], laenge: float) -> list[Note]:
+    """Ein Bassmuster je ``laenge`` Schläge: Zeitpunkt, Dauer, Grundton oder Quinte."""
+    grund, quinte = basston(a.akkord, a.lage), quintbass(a.akkord, a.lage)
+    return [
+        Note(grund if art == "grund" else quinte, start + z, d, a.staerke + (BETONUNG // 2 if z == 0 else 0))
+        for start in _schritte(a, laenge)
+        for z, d, art in figur
+        if z < a.dauer
+    ]
+
+
+def fuenfer(a: Abschnitt) -> list[Note]:
+    """Akkord im 5/4 auf 1, „zwei und“, 4 und 5 (3 + 2 wie „Take Five“), die Zwei-und betont."""
+    toene = lage(a.akkord, 64 + a.lage * OKTAVE)
+    return [
+        Note(t, a.beginn + z, d * 0.8, a.staerke + (4 if z == 1.5 else -2))
+        for z, d in FUENFER
+        if z < a.dauer
+        for t in toene
+    ]
+
+
+def bass_fuenfer(a: Abschnitt) -> list[Note]:
+    """Bass im 5/4: Grundton auf 1, Quinte auf „zwei und“, Grundton auf 4, Quinte auf 5."""
+    figur = tuple((z, d, "grund" if i % 2 == 0 else "quinte") for i, (z, d) in enumerate(FUENFER))
+    return _figur(a, figur, float(a.taktart))
+
+
+def bossa(a: Abschnitt) -> list[Note]:
+    """Bossa-nova-Bass: punktierte Viertel Grundton, Achtel Quinte, zweimal je 4/4-Takt."""
+    return _figur(a, BOSSA, 4.0)
+
+
+def tresillo(a: Abschnitt) -> list[Note]:
+    """Tresillo-Bass (3 + 3 + 2 Achtel) für Calypso: Grundton, Grundton, Quinte."""
+    return _figur(a, TRESILLO, 4.0)
+
+
 MUSTER: dict[str, Muster] = {
     "wiegen": wiegen,
     "stoss": stoss,
@@ -280,4 +326,8 @@ MUSTER: dict[str, Muster] = {
     "bass_vierer": bass_vierer,
     "habanera": habanera,
     "rollen": rollen,
+    "fuenfer": fuenfer,
+    "bass_fuenfer": bass_fuenfer,
+    "bossa": bossa,
+    "tresillo": tresillo,
 }

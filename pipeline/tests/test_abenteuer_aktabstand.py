@@ -2,10 +2,17 @@
 
 Warum: Akt 2 soll anders klingen als Akt 1, damit die Musik abwechslungsreich bleibt. Geprüft werden
 Tonart, Takt und Hauptinstrument der Ortsstücke (aktabstand.py); spätere Akte kommen bei ihrer
-Umstellung dazu.
+Umstellung dazu; entfernte Akte (Akt 1 gegen Akt 3) mit den lockeren Regeln.
 """
 
-from pipeline.abenteuer.ton.aktabstand import befunde, hauptinstrument, steckbriefe, tabelle, takt
+from pipeline.abenteuer.ton.aktabstand import (
+    befunde,
+    befunde_locker,
+    hauptinstrument,
+    steckbriefe,
+    tabelle,
+    takt,
+)
 from pipeline.abenteuer.ton.stuecke import alle
 
 
@@ -17,11 +24,20 @@ def test_akt_2_unterscheidet_sich_von_akt_1():
     assert befunde(1, 2) == []
 
 
+def test_akt_3_unterscheidet_sich_von_akt_2():
+    assert befunde(2, 3) == []
+
+
+def test_akt_3_ist_keine_kopie_von_akt_1():
+    assert befunde_locker(1, 3) == []
+
+
 def test_takte_wie_man_sie_hoert():
     assert takt(_satz("mapleFalls")) == "6/8"
     assert takt(_satz("cedarCreek")) == "3/4"
     assert takt(_satz("riverton.nacht")) == "12/8"
     assert takt(_satz("riverton.pavillon")) == "2/4"
+    assert takt(_satz("siliconBay")) == "5/4"
 
 
 def test_hauptinstrument_ist_die_melodie_der_melodiespur():
@@ -47,5 +63,5 @@ def test_hauptfarben_von_akt_1_tragen_in_akt_2_keine_melodie():
 
 def test_regel_greift():
     # Gegenprobe: Akt 1 gegen sich selbst teilt alles, die Regeln melden es.
-    assert befunde(1, 1)
+    assert befunde(1, 1) and befunde_locker(1, 1)
     assert all(zeile[4] != "nichts" for zeile in tabelle(1, 1))

@@ -519,6 +519,38 @@ Unverändert in Akt 3 (an Leitmotive und Tonarten der Geschichte gebunden): ZERO
 die Trauer, Rémys Mauer, Céleste (in G wie das verstimmte Klavier), Ambrose mit Gitarre und heiter,
 Mira und der Held, die Nacht am Motel; sie haben eine Stimmung bekommen.
 
+Akt 4 mit eigenem Klang (Auftrag des Autors, 15.12.2026, ohne Hörprobe eingebaut, Widerspruch
+genügt): Minimal-Ostinato in Summit City, Motorik für Kampf, Turnier und Fahrt, 7/8 auf der
+Hochebene, Skiffle in Pinewood, Lamento auf der Staubstraße, Gospel im 12/8 am Seeufer; Akkordideen
+Quintstieg I – V – ii – vi (der Quintenturm), Äolisch mit der III, Rückung in die bIII, chromatisch
+steigender Bass mit verminderten Durchgängen, Lamento-Bass 1 – b7 – #6, Gospel mit #iv°7. Noten in
+`akt4_teile.py`, Stücke in `akt4_gipfel.py`, `akt4_land.py`; Arena und Crossroads (alle Orte
+zusammen) in Des-Dur, das Lagerfeuer in F-Dur mit Akkordeon. Abstand zu Akt 3: keine Melodiefarbe
+und kein Paar gemeinsam, 2 von 13 Tonarten, 1 Stück im Dreiertakt; zu Akt 1 (locker): kein Paar
+gemeinsam außer dem Herbst (gewollter Rückblick, `RUECKBLICKE` in `aktabstand.py`).
+
+| Stück                  | Tonart   | Takt         | Akkordidee                              | Besetzung                                                      | Stimmung      |
+| ---------------------- | -------- | ------------ | --------------------------------------- | -------------------------------------------------------------- | ------------- |
+| Summit City            | H-Dur    | 4/4 Ostinato | Quintstieg I – V – ii – vi              | Klavier, Klavierostinato, Kontrabass, Cello, Violinen hoch     | ruhig         |
+| Summit City, Nacht     | Fis-Dur  | 4/4 Ostinato | Quintstieg                              | Harfe, Harfenostinato, gestrichener Bass, Cello, Violinen      | verträumt     |
+| Summit City, Lernen    | Des-Dur  | 4/4 Ostinato | Quintstieg                              | Marimba, Klavierostinato, Bass, Cello, Glasharfe               | neugierig     |
+| Summit City, Clubkampf | cis-Moll | 4/4 Motorik  | äolisch i – III – VI – V                | Xylophon, E-Bass, Ostinato, Motorik, Posaune, Violinen tremolo | spannend      |
+| Arena, Vorrunde        | es-Moll  | 4/4 Motorik  | Kampfthema einen Ganzton höher          | Trompete, E-Bass, Ostinato, Motorik, Posaune, Violinen tremolo | spannend      |
+| Arena                  | Des-Dur  | 4/4          | Heldenthema als Fanfare, alle Köpfe     | Trompete, Horn, Posaunen, Tuba, Streicher, Marsch              | feierlich     |
+| Hochebene              | As-Dur   | 7/8          | Rückung in die bIII, Blue Note b7       | Ukulele, Gitarre, Bass im Siebener, Holzblock, Marimba         | heiter        |
+| Hochebene, Nacht       | b-Moll   | 4/4          | i – iv – VI – V                         | Akkordeon, Bratschen tremolo, Bass, Cello                      | verträumt     |
+| Fahrt zur Hochebene    | Ges-Dur  | 4/4 Motorik  | lange I, dann iii; B-Teil Heldenthema   | Saxophon, E-Bass, Gitarrenostinato, Motorik, Trompete, Orgel   | entschlossen  |
+| Pinewood               | F-Dur    | 2/4 Skiffle  | steigender Bass, #iv° und #ii°          | Gitarre, Ukulele, Bass, Waschbrett, Posaune                    | munter        |
+| Staubstraße            | d-Moll   | 4/4          | Lamento-Bass 1 – b7 – #6                | gedämpfte Trompete, Gitarre, Bass, Posaune, Celli tremolo      | geheimnisvoll |
+| Seeufer                | D-Dur    | 12/8 Gospel  | #iv°7 zurück in die I                   | Horn, Klavier, laufender Bass, Klatschen, Posaune, Orgel       | warm          |
+| Maple Falls, Herbst    | G-Dur    | 6/8          | wie Maple Falls in Akt 1 (Rückblick)    | Gitarre allein                                                 | warm          |
+| Crossroads             | Des-Dur  | 4/4          | fünf Ortsköpfe nacheinander             | Ukulele, laufender Bass, Klatschen, Köpfe in ihren Farben      | heiter        |
+| Lagerfeuer             | F-Dur    | 4/4          | Köpfe als Strophen, Refrain Heldenthema | Akkordeon, Gitarre, Ukulele, Klatschen                         | warm          |
+
+Unverändert in Akt 4 (an Leitmotive gebunden, in G wie Ambroses Kopf): Hastings, Wald und
+Leuchtturm (Orgelpunkte), Bergstation, Finale, Nova, ZERO im Halbfinale, Abschied an der Treppe; sie
+haben eine Stimmung bekommen.
+
 ## Leitmotive (alle Akte)
 
 ### A1. Leitmotive und ihre Verwandtschaft

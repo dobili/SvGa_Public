@@ -165,6 +165,24 @@ def lope(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[N
     return noten + [_schlag(GROSSE_TROMMEL, beginn + s, staerke - 6) for s in range(0, taktart, 2)]
 
 
+# ---------------------------------------------------------------- Rhythmen für Akt 4 (15.12.2026)
+# Motorik (gerader Puls des Krautrocks) für Kampf und Fahrt, Schlagwerk im 7/8 der Hochebene.
+
+
+def motorik(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Motorik: große Trommel auf jedem Schlag, kleine Trommel auf 2 und 4, Hi-Hat in Achteln."""
+    noten = [_schlag(HIHAT, beginn + i * 0.5, staerke - 12) for i in range(taktart * 2)]
+    noten += [_schlag(GROSSE_TROMMEL, beginn + s, staerke) for s in range(taktart)]
+    return noten + [_schlag(KLEINE_TROMMEL, beginn + s, staerke - 2) for s in range(1, taktart, 2)]
+
+
+def sieben_schlag(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Schlagwerk im 7/8 (Schläge sind Achtel): große Trommel auf 1, Holzblock auf 3 und 5, Schellen."""
+    noten = [_schlag(SCHELLENEI, beginn + s, staerke - 12) for s in range(taktart)]
+    noten.append(_schlag(GROSSE_TROMMEL, beginn, staerke + 2))
+    return noten + [_schlag(HOLZBLOCK, beginn + s, staerke - 4) for s in (2, 4) if s < taktart]
+
+
 RHYTHMEN: dict[str, Rhythmus] = {
     "besen": besen,
     "klatschen": klatschen,
@@ -181,4 +199,6 @@ RHYTHMEN: dict[str, Rhythmus] = {
     "bossa_schlag": bossa,
     "zweite_linie": zweite_linie,
     "lope": lope,
+    "motorik": motorik,
+    "sieben_schlag": sieben_schlag,
 }

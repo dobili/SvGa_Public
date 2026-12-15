@@ -25,6 +25,10 @@ ACHTEL_AB = 140
 # Triolischer Swing (eine Sechstel Verschiebung) unter diesem Tempo klingt als 12/8.
 ZWOELF_ACHTEL_UNTER = 100
 TRIOLE = 1 / 6
+# Ein Siebenertakt ist ein 7/8 in Achteln notiert (akt4_teile.py, 15.12.2026).
+SIEBEN_ACHTEL = 7
+# Gewollte Rückblicke: Stücke, die bewusst wie ein früherer Akt klingen (Regel 2 gilt nicht).
+RUECKBLICKE = {"mapleFalls.herbst": "Epilog in Maple Falls, klingt wie am ersten Tag (Akt 1)"}
 GENAUIGKEIT = 1e-6
 DREIERTAKTE = frozenset({"3/4", "6/8"})
 HOECHSTENS_GLEICHE_TONARTEN = 1 / 2
@@ -46,6 +50,8 @@ def takt(satz: Satz) -> str:
     """Der Takt, wie man ihn hört. Beispiel: Maple Falls (3, Tempo 180) ist „6/8“, Riverton-Nacht „12/8“."""
     if satz.taktart == 3 and satz.tempo >= ACHTEL_AB:
         return "6/8"
+    if satz.taktart == SIEBEN_ACHTEL:
+        return "7/8"
     if satz.taktart == 4 and abs(satz.swing - TRIOLE) < GENAUIGKEIT and satz.tempo < ZWOELF_ACHTEL_UNTER:
         return "12/8"
     return f"{satz.taktart}/4"
@@ -110,7 +116,9 @@ def _gleiche_paare(alt: list[Steckbrief], neu: list[Steckbrief], vorher: int) ->
     """Stücke mit Tonart und Takt eines Stücks aus ``alt`` (Regel 2)."""
     paare = {(s.tonart, s.takt) for s in alt}
     return [
-        f"{s.kennung}: {s.tonart} im {s.takt} wie in Akt {vorher}" for s in neu if (s.tonart, s.takt) in paare
+        f"{s.kennung}: {s.tonart} im {s.takt} wie in Akt {vorher}"
+        for s in neu
+        if (s.tonart, s.takt) in paare and s.kennung not in RUECKBLICKE
     ]
 
 

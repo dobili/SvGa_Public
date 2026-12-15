@@ -32,12 +32,22 @@ def test_akt_3_ist_keine_kopie_von_akt_1():
     assert befunde_locker(1, 3) == []
 
 
+def test_akt_4_unterscheidet_sich_von_akt_3():
+    assert befunde(3, 4) == []
+
+
+def test_akt_4_ist_keine_kopie_von_akt_1():
+    # Ausnahme mit Grund: der Herbst im Epilog klingt bewusst wie Maple Falls in Akt 1 (RUECKBLICKE).
+    assert befunde_locker(1, 4) == []
+
+
 def test_takte_wie_man_sie_hoert():
     assert takt(_satz("mapleFalls")) == "6/8"
     assert takt(_satz("cedarCreek")) == "3/4"
     assert takt(_satz("riverton.nacht")) == "12/8"
     assert takt(_satz("riverton.pavillon")) == "2/4"
     assert takt(_satz("siliconBay")) == "5/4"
+    assert takt(_satz("hochebene")) == "7/8"
 
 
 def test_hauptinstrument_ist_die_melodie_der_melodiespur():

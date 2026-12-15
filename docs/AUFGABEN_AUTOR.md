@@ -692,6 +692,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Spiel, Akt 4: Summit City bis Capital Arena
 
+- [ ] N3481. **Akt 4, neue Musik ohne Hörprobe (15.12.2026, Schach-Abenteuer):** Schon eingebaut,
+      Widerspruch genügt. Akt 4 klingt deutlich anders als Akt 3 (5/4, Bossa, Western) und Akt 1.
+      Neu vertont: Summit City (Stadt, Nacht, Lernen) als Minimal Music mit einem Klavierostinato,
+      die Akkorde steigen in Quinten wie der Quintenturm; der Clubkampf in Summit City und die
+      Vorrunde in der Arena mit Motorik (gerader Puls); die Hochebene im 7/8 mit Ukulele, nachts
+      mit Akkordeon; die Fahrt zur Hochebene mit Saxophon über Motorik, im B-Teil das Thema des
+      Helden; Pinewood als Skiffle; die Staubstraße mit gedämpfter Trompete über einem fallenden
+      Bass; das Seeufer als Gospel mit Horn; Arena und Crossroads in Des-Dur; das Lagerfeuer mit
+      Akkordeon statt Flöte. Der Herbst in Maple Falls klingt bewusst wie Maple Falls in Akt 1, nur
+      Gitarre. Hör beim Durchspielen: Erkennst du die Köpfe noch? Wird dir das Ostinato in Summit
+      City oder der 7/8 auf der Hochebene auf Dauer zu viel? Klingt irgendwo etwas zu traurig, wo
+      man länger bleibt? **Antwort:** „N3481 ok“ oder Ort und was stört.
 - [ ] N2658. **Akt 4, Schwierigkeit:** Sperre am Diner vor der Bergstraße (Zoe, Endspiel mit einem
       Bauern mehr gewinnen, Remis zählt als Fehlversuch): zu schwer?
       **Rückmeldung:** „N2658 ok“ oder eine Notiz.

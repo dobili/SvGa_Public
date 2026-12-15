@@ -307,6 +307,39 @@ def tresillo(a: Abschnitt) -> list[Note]:
     return _figur(a, TRESILLO, 4.0)
 
 
+# ---------------------------------------------------------------- Muster für Akt 4 (15.12.2026)
+# Warum: eigene Rhythmen für Akt 4 (Wunsch des Autors): Minimal-Ostinato in Summit City und 7/8 auf
+# der Hochebene. Im 7/8 zählt ein Schlag eine Achtel (Taktart 7, Tempo in Achteln).
+OSTINATO = (0, 2, 1, 3, 2, 1)
+SIEBEN = ((0.0, 2.0), (2.0, 2.0), (4.0, 3.0))
+
+
+def ostinato(a: Abschnitt) -> list[Note]:
+    """Minimal-Ostinato in Achteln über den Griff (1 – 5 – 3 – 8 – 5 – 3 …), gleichmäßig leise."""
+    toene = _griff(a)
+    return [
+        Note(toene[OSTINATO[i % len(OSTINATO)] % len(toene)], z, ACHTEL, a.staerke + (4 if i == 0 else 0))
+        for i, z in enumerate(_schritte(a, ACHTEL))
+    ]
+
+
+def sieben(a: Abschnitt) -> list[Note]:
+    """Akkord im 7/8 auf den Gruppen 2 + 2 + 3 (in Achteln), die erste Gruppe betont."""
+    toene = lage(a.akkord, 64 + a.lage * OKTAVE)
+    return [
+        Note(t, a.beginn + z, d * 0.8, a.staerke + (4 if z == 0 else -2))
+        for z, d in SIEBEN
+        if z < a.dauer
+        for t in toene
+    ]
+
+
+def bass_sieben(a: Abschnitt) -> list[Note]:
+    """Bass im 7/8: Grundton, Quinte, Grundton auf den Gruppen 2 + 2 + 3."""
+    figur = tuple((z, d, "quinte" if i == 1 else "grund") for i, (z, d) in enumerate(SIEBEN))
+    return _figur(a, figur, float(a.taktart))
+
+
 MUSTER: dict[str, Muster] = {
     "wiegen": wiegen,
     "stoss": stoss,
@@ -330,4 +363,7 @@ MUSTER: dict[str, Muster] = {
     "bass_fuenfer": bass_fuenfer,
     "bossa": bossa,
     "tresillo": tresillo,
+    "ostinato": ostinato,
+    "sieben": sieben,
+    "bass_sieben": bass_sieben,
 }

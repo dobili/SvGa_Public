@@ -1,6 +1,6 @@
 """Stimmungsregel der Hintergrundmusik (Wunsch des Autors, 14.12.2026; Klangplan A0.13).
 
-Warum: Musik, die lange läuft, soll nicht runterziehen. Jede Schleife von Akt 1 bis 3 trägt eine
+Warum: Musik, die lange läuft, soll nicht runterziehen. Jede Schleife trägt eine
 Stimmung aus stimmung.py (spätere Akte folgen bei ihrer Umstellung); eine negative Stimmung darf
 eine Schleife nur haben, wenn sie keine Kartenmusik eines Orts ist, an dem man lange bleibt (Wege
 dürfen, Dialogmusik mit ``#musik:`` darf, weil sie kurz ist).
@@ -11,8 +11,8 @@ from pipeline.abenteuer.ton.stimmung import NEGATIV, POSITIV, karten_je_musik, l
 from pipeline.abenteuer.ton.stuecke import alle
 
 
-def test_jede_schleife_von_akt_1_bis_3_hat_eine_stimmung():
-    ohne = [s.kennung for s in alle() if s.akt in (1, 2, 3) and s.schleife and not s.stimmung]
+def test_jede_schleife_hat_eine_stimmung():
+    ohne = [s.kennung for s in alle() if s.schleife and not s.stimmung]
     assert ohne == []
 
 

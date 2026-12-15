@@ -1,3 +1,11 @@
+Stand: 15.12.2026 mittags (Haupt-Chat): **0.3.219** auf beta, alle Prüfungen lokal grün (pytest
+3081). Neue Musik für Akt 2 (S4): 13 Stücke für Riverton, Ironwood und die Wege, deutlich anders als
+Akt 1 (Akkordeon, gedämpfte Trompete, Saxophon, Xylophon, Streichertremolo; Train-Beat, Polka,
+Tango, Marsch, Musette, Swing, Habanera, Ragtime); der Autor hat alle gewählt. Neue Regel Klangplan
+A0.15 mit Dauertest test_abenteuer_aktabstand (Nachbarakte unterscheiden sich). Der Autor gibt den
+Rest ohne Hörprobe frei: Akt 3 ist geliefert, Akt 4 und übrige Stücke folgen (S4), Prüfpunkte in
+AUFGABEN_AUTOR.
+
 Stand: 15.12.2026 morgens (Haupt-Chat): **0.3.218** auf beta, alle Prüfungen lokal grün (pytest
 3066). Neue Musik für Akt 1 (S4, Weg 1 gegen die Gleichförmigkeit): 17 Stücke mit eigenen
 Tonarten, Takten (6/8, 3/4, Shuffle, Reel), Harmonik und Besetzung je Ort; der Autor hat alle

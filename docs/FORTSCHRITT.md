@@ -1,3 +1,10 @@
+Stand: 15.12.2026 nachmittags (Haupt-Chat): **0.3.220** auf beta, alle Prüfungen lokal grün (pytest
+3097). Neue Musik für Akt 3 (16 Stücke: Silicon Bay im 5/4, Port Delacroix als Second Line, Desert
+Springs als Western-Lope, Fähre, Bus, Wüstenzug) und Akt 4 samt Rest (15 Stücke: Summit City als
+Minimal Music, Hochebene im 7/8, Pinewood, Staubstraße, Seeufer, Arena, Crossroads, Lagerfeuer,
+Herbst als gewollter Rückblick). Ohne Hörprobe nach Freigabe des Autors eingebaut, Prüfpunkte N3480
+und N3481. A0.15 prüft jetzt 1/2, 2/3, 3/4, 1/3, 1/4; jede Schleife trägt eine Stimmung.
+
 Stand: 15.12.2026 mittags (Haupt-Chat): **0.3.219** auf beta, alle Prüfungen lokal grün (pytest
 3081). Neue Musik für Akt 2 (S4): 13 Stücke für Riverton, Ironwood und die Wege, deutlich anders als
 Akt 1 (Akkordeon, gedämpfte Trompete, Saxophon, Xylophon, Streichertremolo; Train-Beat, Polka,

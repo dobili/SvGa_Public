@@ -1,3 +1,10 @@
+Stand: 15.12.2026 morgens (Haupt-Chat): **0.3.218** auf beta, alle Prüfungen lokal grün (pytest
+3066). Neue Musik für Akt 1 (S4, Weg 1 gegen die Gleichförmigkeit): 17 Stücke mit eigenen
+Tonarten, Takten (6/8, 3/4, Shuffle, Reel), Harmonik und Besetzung je Ort; der Autor hat alle
+gewählt. Stimmungsregel des Autors (Klangplan A0.13, Dauertest test_abenteuer_stimmung): lange
+Aufenthalte nur freundliche Stimmung, Negatives nur kurz auf Wegen (höchstens etwa 10 Minuten).
+Als Nächstes Hörprobe Akt 2, deutlich anders als Akt 1.
+
 Stand: 14.12.2026 abends (Haupt-Chat): **0.3.217** auf beta, alle Prüfungen lokal grün (pytest
 3062). 164 selbstgezeichnete Bilder durch Gemini-Neuzeichnungen ersetzt, nach Wahl des Autors in
 drei Mappen (Vergleich Runde 1 zweifach, Spielvorschau, Runde 2 zweieinhalbfach mit Perspektive der

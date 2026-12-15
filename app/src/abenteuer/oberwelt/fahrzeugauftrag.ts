@@ -5,6 +5,9 @@
  * Formen:
  * - `#fahrzeug:ROUTE>ankunft`: Ein Fahrzeug fährt bis zum Halt der Route und bleibt dort stehen.
  * - `#fahrzeug:ROUTE>ankunft>aus:mutter,juno`: Danach steigen die Genannten an der Tür aus.
+ * - `#fahrzeug:ROUTE>ankunft>abbrechbar`: Die Fahrt hat der Spieler selbst gewählt (Fernbus,
+ *   Fahrplan); solange das Fahrzeug kommt, bietet der Dialog „Abbrechen“ (Befund S2, 15.12.2026:
+ *   bei Story-Ankünften brach gewohntes Tippen das Gespräch ab).
  * - `#fahrzeug:ROUTE>abfahrt`: Das stehende Fahrzeug fährt weiter bis zum Ende der Route.
  * - `#fahrzeug:ROUTE>abfahrt:held,mutter,juno`: Erst gehen die Genannten zur Tür und steigen ein.
  *   Ohne `held` ist das zugleich „Mama fährt weg“.
@@ -22,10 +25,13 @@ export interface Fahrzeugauftrag {
   readonly art: "ankunft" | "abfahrt";
   /** Ankunft: wer aussteigt; Abfahrt: wer einsteigt (in dieser Reihenfolge). */
   readonly personen: readonly string[];
+  /** Nur selbst gewählte Ankünfte (`>abbrechbar`) dürfen abgebrochen werden. */
+  readonly abbrechbar?: boolean;
 }
 
 const PFEIL = ">";
 const AUS = "aus:";
+const ABBRECHBAR = "abbrechbar";
 
 /** Namen aus „a,b,c“ (Leerzeichen und leere Teile fallen weg). */
 const namen = (text: string): string[] =>
@@ -44,7 +50,10 @@ export function fahrzeugauftrag(wert: string | undefined): Fahrzeugauftrag | nul
   if (!route || !art) return null;
   if (art === "ankunft") {
     const aus = rest.find((t) => t.startsWith(AUS));
-    return { route, art, personen: aus ? namen(aus.slice(AUS.length)) : [] };
+    const personen = aus ? namen(aus.slice(AUS.length)) : [];
+    return rest.includes(ABBRECHBAR)
+      ? { route, art, personen, abbrechbar: true }
+      : { route, art, personen };
   }
   const [name, liste] = art.split(":");
   if (name !== "abfahrt") return null;

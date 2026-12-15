@@ -138,7 +138,7 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-Der Bus nach Riverton fährt an der Haltestelle an der Schnellstraße ab. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft
+Der Bus nach Riverton fährt an der Haltestelle an der Schnellstraße ab. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
 Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 * [Einsteigen]
     Du steigst ein. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held

@@ -215,7 +215,8 @@ export function useBuehne(k: Oberweltkern): Buehne {
     const auftrag = fahrzeugauftrag(wert);
     if (!szene || !zugang || !auftrag) return void console.warn("Story-Fahrt entfällt:", wert);
     setzeLaeuft(true);
-    if (auftrag.art === "ankunft") setzeWartendeRoute(auftrag.route);
+    // „Abbrechen“ nur bei selbst gewählten Fahrten (`>abbrechbar`), nie bei Story-Ankünften.
+    if (auftrag.abbrechbar) setzeWartendeRoute(auftrag.route);
     void fahrzeugfahrt(szene, zugang, auftrag).then(() => {
       setzeLaeuft(false);
       setzeWartendeRoute(null);

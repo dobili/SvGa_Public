@@ -52,9 +52,6 @@ GEPRUEFT: dict[str, str] = {
     "desert-springs-aussen:bahnhof_fahrten:Du steigst ein": EINSTIEG,
     "ironwood-aussen:bus_silicon_bay_einsteigen:Juno und du steigt ein": EINSTIEG,
     "port-delacroix-aussen:abschied_mama:Du steigst ein": EINSTIEG,
-    "ghost-town-aussen:grab_erstes:Juno hat {rivale} seit Crossroads jeden Abend geschrieben": (
-        "Erklärt, warum {rivale} gleich ankommt (Plausibilität 11.12.2026), kein Weg im Gespräch."
-    ),
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
     "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Holztreppe": "Sie geht im Gespräch (#gehe).",

@@ -7742,7 +7742,7 @@
           "kennung": "ghostTown.victorBus",
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
-          "dialog": "ghost-town-aussen.grab",
+          "dialog": "ghost-town-aussen.grab_abschluss",
           "wenn": "nicht grabGesehen",
           "auftritt": {
             "wartet": "nicht grabGesehen",

@@ -21,6 +21,8 @@ VAR rv_Sein = "Sein"
 VAR ankunftGhostTownGesehen = false
 VAR pruittGetroffen = false
 VAR grabGesehen = false
+// Eilbefund 15.12.2026: der Bus am Grab war da ({rivale} ist ausgestiegen).
+VAR grabBusGekommen = false
 VAR fernpartieGespielt = false
 VAR ambroseSagtEsGesehen = false
 VAR held = "Du"
@@ -131,6 +133,11 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
     Der Stein ohne Namen. Auf e4 liegt eine gelbe Blume. #sprecher:erzaehler
     -> END
 }
+// Eilbefund des Autors (15.12.2026, 0.3.220): Endete das Gespräch, nachdem der Bus da war (etwa mit
+// „Abbrechen“ beim Warten), stand {rivale} am Zaun, und jedes Ansprechen begann die Sequenz von vorn.
+// Sobald der Bus gerufen ist (grabBusGekommen vor der Buszeile), führt jedes weitere Ansprechen in den
+// kurzen Abschluss, der {rivale} an den Zaun holt und grabGesehen setzt.
+{grabBusGekommen: -> grab_abschluss}
 -> grab_erstes
 
 === grab_erstes ===
@@ -167,12 +174,23 @@ Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
 // Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
 Juno hat {rivale} seit Crossroads jeden Abend geschrieben, wohin ihr fahrt. Gestern Abend stand in der Nachricht: Ghost Town. #sprecher:erzaehler
+~ grabBusGekommen = true
 Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst nie einer hält. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus
 {rivalin:Ein Mädchen|Ein Junge} steigt aus, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
 {rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. {rv_Er} geht in den Saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei
 // Erst am Ende (fruehabgang.py, 12.12.2026): Die Variable beendet das wenn einer wartenden Figur, die vorher hereinkommt.
+~ grabGesehen = true
+-> END
+
+=== grab_abschluss ===
+// Abschluss der Grabsequenz (Eilbefund 15.12.2026): Dialog der wartenden Figur ghostTown.victorBus und
+// Ziel des Steins, sobald der Bus da war. Startet die Sequenz nie neu; setzt grabGesehen am Ende.
+~ grabBusGekommen = true
+Am Zaun wartet {rivale}, mit Rucksack und einem kleinen alten Buch. {rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
+Ich bin im Saloon. #sprecher:victor #stimmung:nachdenklich
+{rv_Er} geht in den Saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei #schwenk:held
 ~ grabGesehen = true
 -> END
 

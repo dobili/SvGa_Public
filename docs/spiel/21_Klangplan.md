@@ -551,6 +551,23 @@ Unverändert in Akt 4 (an Leitmotive gebunden, in G wie Ambroses Kopf): Hastings
 Leuchtturm (Orgelpunkte), Bergstation, Finale, Nova, ZERO im Halbfinale, Abschied an der Treppe; sie
 haben eine Stimmung bekommen.
 
+### A0.17 Jede Karte klingt (Befund des Autors, 15.12.2026, Ghost Town)
+
+Auf 0.3.220 war es in Ghost Town ganz still: Die Musik fehlt dort mit Absicht (S71), aber das
+geplante Geräusch stand nicht in `orte.json`. Regel: Jede Karte hat `musik`, `geraeusch` oder
+`klangquellen`; eine gewollte Stille steht mit Grund und Verweis auf diesen Plan in
+`AUSNAHMEN` (`pipeline/abenteuer/ton/kartenton.py`), Dauertest
+`pipeline/tests/test_abenteuer_kartenton.py`. Neu ist `geraeusch_nacht` (wie `musik_nacht`): Ghost
+Town außen hat tags `ghosttown` (Wind in Brettern, schlagende Tür, rollender Busch), nachts
+`ghosttown_nacht` (dieselbe Schleife mit Grillen), der Saloon `saloon`, die übrigen Häuser
+leisen Wind (`wind_fenster`). Die 23 übrigen stillen Karten bekamen die Musik ihres Orts
+(Innenfassung, wo es eine gibt) oder ein Geräusch: Steinbruch (Ironwood, Wind am Draht), Sternwarte
+(Desert Springs nachts, Canyon), Goldmine (Tropfen im Stollen, ohne Musik wie Ghost Town),
+Erinnerung London (Kaffeehaus), Erinnerung 1866 (Kerze, Atem, Feder; S72), Rasthaus und
+Waschhalle (Silicon Bay, Küche und Waschmaschine), Silicon Bay innen (Stadtthema, Akademie,
+Serverraum, Kai), Pelikaninsel (Fähre, See), Deichhütte (Fähre), Werkstatt (Port Delacroix innen),
+Wartesaal (Wüstenzug, Bahnhofshalle), Jahrmarkt (Crossroads), Krebshütte (Grillen und Frösche).
+
 ## Leitmotive (alle Akte)
 
 ### A1. Leitmotive und ihre Verwandtschaft

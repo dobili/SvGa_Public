@@ -677,9 +677,33 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Widerspruch genügt) und der Hocker; der Platz im Südosten von Silicon Bay (Sitzinseln,
       Infostelen, Fahrradständer); im Antiquariat Bahnhofsuhr und Wartebank.
       **Antwort:** „N2811 ok“, „Fenster zurück“ oder Ort und was stört.
+- [ ] N3480. **Akt 3, neue Musik ohne Hörprobe (15.12.2026, Schach-Abenteuer):** Schon eingebaut,
+      Widerspruch genügt. Wie bei Akt 1 und 2 hat Akt 3 einen eigenen Klang, deutlich anders als
+      Akt 2 (Blech, Polka, Marsch) und Akt 1 (Walzer, 6/8, Flöte). Neu vertont: Silicon Bay (Stadt,
+      Nacht, Akademie, Clubkampf) im 5/4-Takt mit FM-Piano, die ♯4 liegt oben; der Bus nach
+      Silicon Bay als Bossa nova; Port Delacroix als Second Line aus New Orleans mit Kneipenklavier
+      und Tuba, nachts als Ballade mit Violinen, innen als Calypso mit Orgel; die Fähre als
+      Barkarole mit Cello und Schiffsglocke; Desert Springs als Western mit Hufschlag und E-Gitarre,
+      nachts ein Cowboy-Walzer mit Bratschen, innen Boom-Chick mit Fagott; der Clubkampf in Desert
+      Springs im 5/4; der Wüstenzug in Moll; dazu Rosies Wagen als Calypso und Miss Odiles Tanz als
+      Second Line. Hör beim Durchspielen: Erkennst du die Köpfe der Orte noch? Wird dir etwas auf
+      Dauer zu viel (5/4, Hufschlag)? Klingt irgendwo etwas zu traurig, wo man länger bleibt?
+      **Antwort:** „N3480 ok“ oder Ort und was stört.
 
 ### Spiel, Akt 4: Summit City bis Capital Arena
 
+- [ ] N3481. **Akt 4, neue Musik ohne Hörprobe (15.12.2026, Schach-Abenteuer):** Schon eingebaut,
+      Widerspruch genügt. Akt 4 klingt deutlich anders als Akt 3 (5/4, Bossa, Western) und Akt 1.
+      Neu vertont: Summit City (Stadt, Nacht, Lernen) als Minimal Music mit einem Klavierostinato,
+      die Akkorde steigen in Quinten wie der Quintenturm; der Clubkampf in Summit City und die
+      Vorrunde in der Arena mit Motorik (gerader Puls); die Hochebene im 7/8 mit Ukulele, nachts
+      mit Akkordeon; die Fahrt zur Hochebene mit Saxophon über Motorik, im B-Teil das Thema des
+      Helden; Pinewood als Skiffle; die Staubstraße mit gedämpfter Trompete über einem fallenden
+      Bass; das Seeufer als Gospel mit Horn; Arena und Crossroads in Des-Dur; das Lagerfeuer mit
+      Akkordeon statt Flöte. Der Herbst in Maple Falls klingt bewusst wie Maple Falls in Akt 1, nur
+      Gitarre. Hör beim Durchspielen: Erkennst du die Köpfe noch? Wird dir das Ostinato in Summit
+      City oder der 7/8 auf der Hochebene auf Dauer zu viel? Klingt irgendwo etwas zu traurig, wo
+      man länger bleibt? **Antwort:** „N3481 ok“ oder Ort und was stört.
 - [ ] N2658. **Akt 4, Schwierigkeit:** Sperre am Diner vor der Bergstraße (Zoe, Endspiel mit einem
       Bauern mehr gewinnen, Remis zählt als Fehlversuch): zu schwer?
       **Rückmeldung:** „N2658 ok“ oder eine Notiz.

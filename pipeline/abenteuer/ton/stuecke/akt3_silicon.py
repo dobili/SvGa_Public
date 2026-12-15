@@ -3,6 +3,9 @@
 Das Stadtthema nach Klangplan A0 mit Nacht, Akademie und Clubkampf steht seit dem 22.11.2026 in
 akt3_siliconbay.py; hier bleiben ZERO und die Stücke ohne Ortsthema.
 
+Seit 15.12.2026 (Akt 3 mit eigenem Klang, Klangplan A0.16) stehen die Ortsfassungen in
+akt3_bucht.py (Bus); hier bleiben die Köpfe (Zitate in Akt 4) und die Musik der Figuren.
+
 Warum: Silicon Bay ist schön und ohne Atem (Klangplan 3A1). Das Thema steht in G-lydisch: Die ♯4
 (Cis) ist der Konzernton und zugleich der fremde Ton in Ambroses Kopf (A1, „Der fremde Ton ist der
 Konzernton“); in der Melodie ist sie der höchste Ton, und eine Fläche hält sie darüber. Die Melodie
@@ -19,10 +22,6 @@ Clubkampf nach dem seltsamen Bauernzug ist eine Sache der Partie, nicht der Schl
 """
 
 from pipeline.abenteuer.ton.satzplan import Satz, Stimme, Teil
-from pipeline.abenteuer.ton.stuecke.maple import FORM as MAPLE_FORM
-from pipeline.abenteuer.ton.stuecke.maple import GEGEN_ANHEBUNG, mit_spuren
-from pipeline.abenteuer.ton.stuecke.maple import MELODIE_TEILE as MAPLE_MELODIE
-from pipeline.abenteuer.ton.stuecke.maple import teile as maple_teile
 
 TONART = "G"
 OBEN = 1
@@ -81,65 +80,41 @@ ZERO = Satz(
         Stimme("hammond", "halten", 0.4, 0.0, 0.5, 0, 34),
     ),
     akt=AKT,
+    stimmung="geheimnisvoll",
     beschreibung="Vollkommen, schön, leer: perlende Sechzehntel um die ♯4 über einer Fläche.",
 )
 
-# --- Busfahrt nach Silicon Bay: das Wegthema ohne Verzierung, gleichmäßige Achtel ---
-_BUS_STIMMEN, _BUS_SPUREN = mit_spuren(
-    (
-        Stimme("gitarre", "zupfen", 0.8, -0.25, 0.2, 0, 44),
-        Stimme("ebass", "bass_wechsel", 0.6, 0.0, 0.1, 1, 50),
-    ),
-    (
-        Stimme("gitarre", "melodie", 0.7, 0.2, 0.2, OBEN, 52, MAPLE_MELODIE),
-        Stimme("gitarre", "melodie", 0.6 * GEGEN_ANHEBUNG, 0.0, 0.2, 0, 48, nur("b")),
-    ),
-    # Die Farbe auf der Orgel: Der Bus fährt schon in den Klang des Konzerns hinein.
-    (Stimme("hammond", "noten", 0.35, 0.1, 0.3, 0, 34, kennung="farbe"),),
-)
-WEG_BUS = Satz(
-    "weg.bus",
-    "Busfahrt nach Silicon Bay",
-    TONART,
-    100,
-    4,
-    maple_teile(),
-    MAPLE_FORM,
-    _BUS_STIMMEN,
-    akt=AKT,
-    spuren=_BUS_SPUREN,
-    zusatz="farbe",
-    beschreibung="Flach, gleichmäßig: das Thema von Maple Falls ohne Verzierung, gerade Achtel, Bass, Orgel.",
-)
-
-# --- Rosies Food-Truck: warm, laut, lebendig, eigenes Thema in D-Dur ---
+# --- Rosies Food-Truck: warm, laut, lebendig, eigenes Thema; seit 15.12.2026 als Calypso in F-Dur
+# über Sextakkorden mit Tresillo-Bass und Marimba (Akt 3 mit eigenem Klang, Klangplan A0.16) ---
 ROSIE_A = Teil(
-    "I | IV | I | V | I | IV | V | I",
+    "I6 | IV6 | I6 | V | I6 | IV6 | V | I6",
     "1:0.5 3:0.5 5:1.5 6:0.5 5:1 | 4:1 6:1 1':1.5 6:0.5 | 5:1.5 3:0.5 1:1 3:1 | 2:2 r:1 5,:1 | "
     "1:0.5 3:0.5 5:1.5 6:0.5 5:1 | 4:1 6:1 1':1 2':1 | 7:1.5 6:0.5 5:1 7,:1 | 1:3 r:1",
 )
 ROSIE_B = Teil(
-    "vi | IV | I | V | vi | IV | ii | V",
+    "vi | IV6 | I6 | V | vi | IV6 | ii | V",
     "6:1 6:0.5 5:0.5 6:1 1':1 | 1':1.5 6:0.5 4:2 | 3:1 5:1 1':2 | 7:1 6:1 5:2 | "
     "6:1.5 5:0.5 3:1 2:1 | 4:1 6:1 4:1 2:1 | 2:1 4:1 6:2 | 5:2 r:2",
 )
 ROSIE = Satz(
     "rosie",
     "Rosies Wagen",
-    "D",
+    "F",
     112,
     4,
     {"vor": Teil("I | IV"), "a": ROSIE_A, "b": ROSIE_B, "ende": Teil("I | IV | V | V")},
     # Ohne Vor- und Nachspiel ohne Melodie: Die Schleife schwankte damit um 7 LU (A0.6).
     ("a", "b"),
     (
-        Stimme("gitarre", "schlagen", 0.7, -0.3, 0.2, 0, 50),
+        Stimme("gitarre", "schlagen", 0.6, -0.3, 0.2, 0, 48),
         Stimme("egitarre", "melodie", 0.75, 0.25, 0.2, OBEN, 60, nur("a", "b")),
-        Stimme("ebass", "bass_wechsel", 0.65, 0.0, 0.1, 1, 56),
-        Stimme("schlagwerk", "klatschen", 0.4, 0.3, 0.2, staerke=54),
+        Stimme("ebass", "tresillo", 0.65, 0.0, 0.1, 1, 56),
+        Stimme("marimba", "tupfen", 0.35, -0.1, 0.25, 0, 44),
+        Stimme("schlagwerk", "schellen", 0.35, 0.3, 0.2, staerke=50),
     ),
     akt=AKT,
-    beschreibung="Warm, laut, lebendig: Gitarre schlägt, E-Gitarre singt, Bass und Händeklatschen.",
+    stimmung="munter",
+    beschreibung="Warm, laut, lebendig: Calypso, E-Gitarre singt, Tresillo-Bass, Marimba, Schellen.",
 )
 
 # --- Auswertung (Kap. 33): ein tiefer, gehaltener Ton, dazu Tippen auf Glas ---
@@ -166,7 +141,8 @@ SPANNUNG = Satz(
         Stimme("glasharfe", "noten", 0.35, 0.35, 0.4, OBEN, 36, kennung="glas"),
     ),
     akt=AKT,
+    stimmung="spannend",
     beschreibung="Unbehagen: ein tiefer gestrichener Kontrabass, darüber vereinzeltes Tippen auf Glas.",
 )
 
-STUECKE = (WEG_BUS, ROSIE, ZERO, SPANNUNG)
+STUECKE = (ROSIE, ZERO, SPANNUNG)

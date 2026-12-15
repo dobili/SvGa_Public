@@ -133,6 +133,56 @@ def habanera(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> li
     ]
 
 
+# ---------------------------------------------------------------- Rhythmen für Akt 3 (15.12.2026)
+# Bossa nova (Bus), Second Line (Port Delacroix), Lope des Westerns (Desert Springs).
+# Clave der Bossa über zwei Takte (3 – 2), Zeiten im Takt.
+CLAVE = ((0.0, 1.5, 3.0), (1.0, 2.0))
+# Second Line: kleine Trommel mit Betonungen gegen den Schlag, große Trommel auf 1 und „zwei und“.
+ZWEITE_LINIE_KLEIN = (0.75, 1.0, 2.5, 3.0, 3.75)
+ZWEITE_LINIE_GROSS = (0.0, 1.5, 2.0)
+# Lope: Hufschlag in punktierter Achtel und Sechzehntel auf jedem zweiten Schlag.
+LOPE = (0.75, 1.0, 2.75, 3.0)
+
+
+def bossa(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Bossa nova: Clave auf dem Holzblock (3 – 2 über zwei Takte), Schellenei in Achteln."""
+    noten = [_schlag(SCHELLENEI, beginn + i * 0.5, staerke - 12) for i in range(taktart * 2)]
+    return noten + [_schlag(HOLZBLOCK, beginn + z, staerke - 4) for z in CLAVE[takt % 2] if z < taktart]
+
+
+def zweite_linie(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Second Line aus New Orleans: kleine Trommel gegen den Schlag, große Trommel vorn."""
+    noten = [
+        _schlag(KLEINE_TROMMEL, beginn + z, staerke - (0 if z in (1.0, 3.0) else 8))
+        for z in ZWEITE_LINIE_KLEIN
+    ]
+    return noten + [_schlag(GROSSE_TROMMEL, beginn + z, staerke + 4) for z in ZWEITE_LINIE_GROSS]
+
+
+def lope(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Lope des Westerns: Hufschlag auf dem Holzblock, große Trommel leise auf 1 und 3."""
+    noten = [_schlag(HOLZBLOCK, beginn + z, staerke - (10 if z % 1 else 2)) for z in LOPE if z < taktart]
+    return noten + [_schlag(GROSSE_TROMMEL, beginn + s, staerke - 6) for s in range(0, taktart, 2)]
+
+
+# ---------------------------------------------------------------- Rhythmen für Akt 4 (15.12.2026)
+# Motorik (gerader Puls des Krautrocks) für Kampf und Fahrt, Schlagwerk im 7/8 der Hochebene.
+
+
+def motorik(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Motorik: große Trommel auf jedem Schlag, kleine Trommel auf 2 und 4, Hi-Hat in Achteln."""
+    noten = [_schlag(HIHAT, beginn + i * 0.5, staerke - 12) for i in range(taktart * 2)]
+    noten += [_schlag(GROSSE_TROMMEL, beginn + s, staerke) for s in range(taktart)]
+    return noten + [_schlag(KLEINE_TROMMEL, beginn + s, staerke - 2) for s in range(1, taktart, 2)]
+
+
+def sieben_schlag(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Schlagwerk im 7/8 (Schläge sind Achtel): große Trommel auf 1, Holzblock auf 3 und 5, Schellen."""
+    noten = [_schlag(SCHELLENEI, beginn + s, staerke - 12) for s in range(taktart)]
+    noten.append(_schlag(GROSSE_TROMMEL, beginn, staerke + 2))
+    return noten + [_schlag(HOLZBLOCK, beginn + s, staerke - 4) for s in (2, 4) if s < taktart]
+
+
 RHYTHMEN: dict[str, Rhythmus] = {
     "besen": besen,
     "klatschen": klatschen,
@@ -146,4 +196,9 @@ RHYTHMEN: dict[str, Rhythmus] = {
     "zug": zug,
     "polka": polka,
     "habanera_schlag": habanera,
+    "bossa_schlag": bossa,
+    "zweite_linie": zweite_linie,
+    "lope": lope,
+    "motorik": motorik,
+    "sieben_schlag": sieben_schlag,
 }

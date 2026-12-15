@@ -1,5 +1,8 @@
 """Akt 3, Fähre und Port Delacroix: Fähre, Trauer, Ortsthema, Miss Odile, Benefiz, Remys Mauer, Céleste.
 
+Seit 15.12.2026 (Akt 3 mit eigenem Klang, Klangplan A0.16) stehen die Ortsfassungen in
+akt3_hafen.py; hier bleiben die Köpfe (Zitate in Akt 4) und die Musik der Figuren.
+
 Warum: Port Delacroix ist, wo Ambroses Thema herkommt (Klangplan A1, „Herkunft“). Das Ortsthema ist
 darum Miss Odiles Lied (5 – 6 – 1' – 6 – 5 – 3 – 2 – 1, pentatonisch, ohne 4 und 7), in G-Dur, so
 dass seine erste Note dieselbe ist wie die 5, die Ambroses Vater stimmt (``stimmton``). Eine Hand
@@ -18,7 +21,8 @@ das Klangbild „lautsprecher“. Das Hämmern aus den Häusern, Wellen und Möw
 """
 
 from pipeline.abenteuer.ton.satzplan import Satz, Stimme, Teil
-from pipeline.abenteuer.ton.stuecke.maple import GEGEN_ANHEBUNG, mit_spuren
+from pipeline.abenteuer.ton.stuecke import akt3_teile
+from pipeline.abenteuer.ton.stuecke.maple import GEGEN_ANHEBUNG
 
 TONART = "G"
 OBEN = 1
@@ -63,6 +67,7 @@ PORT_DELACROIX_TRAUER = Satz(
     ("a", "a2"),
     (Stimme("trompete", "melodie", 0.85, 0.0, 0.5, 0, 50),),
     akt=AKT,
+    stimmung="traurig",
     beschreibung="Wund: Miss Odiles Lied auf einer einzelnen Trompete, langsam, ohne Begleitung.",
 )
 
@@ -129,112 +134,31 @@ def _melodie(instrument: str, staerke: int, hall: float = 0.25) -> tuple[Stimme,
 KLARINETTE = (Stimme("klarinette", "noten", 0.5, -0.2, 0.25, 0, 48, kennung="klar"),)
 
 
-def _delacroix(kennung: str, titel: str, tempo: float, spuren: tuple, text: str) -> Satz:
-    """Eine Fassung des Ortsthemas in drei Spuren."""
-    stimmen, gruppen = mit_spuren(*spuren)
-    return Satz(
-        kennung,
-        titel,
-        TONART,
-        tempo,
-        4,
-        TEILE,
-        FORM,
-        stimmen,
-        akt=AKT,
-        spuren=gruppen,
-        zusatz="farbe",
-        beschreibung=text,
-    )
-
-
-PORT_DELACROIX = _delacroix(
-    "portDelacroix",
-    "Port Delacroix",
-    116,
-    (_band("marsch", 0.3), _melodie("trompete", 64), KLARINETTE),
-    "Trotzig, tanzend: Miss Odiles Lied als Tanz: Trompete, Klarinette, Banjo, Waschbrett.",
-)
-PORT_DELACROIX_NACHT = _delacroix(
-    "portDelacroix.nacht",
-    "Port Delacroix, Nacht",
-    84,
-    (
-        (
-            Stimme("strumstick", "zupfen", 0.6, -0.3, 0.3, 0, 40),
-            Stimme("tuba", "bass_grund", 0.6, 0.0, 0.25, 1, 50),
-        ),
-        _melodie("trompete_gedaempft", 56, 0.35),
-        KLARINETTE,
-    ),
-    "Nacht: das Lied langsam, gedämpfte Trompete, das Banjo gezupft, die Tuba hält.",
-)
-# Innen (Turnhalle, Musikhaus): das Klavier statt der Straßenband, die Klarinette singt.
-PORT_DELACROIX_INNEN = _delacroix(
-    "portDelacroix.innen",
-    "Port Delacroix, drinnen",
-    100,
-    (
-        (
-            Stimme("klavier", "stride", 0.7, -0.15, 0.3, 0, 46),
-            Stimme("tuba", "bass_zweier", 0.5, 0.0, 0.25, 1, 50),
-        ),
-        _melodie("klarinette", 58, 0.3),
-        (Stimme("strumstick", "zupfen", 0.45, 0.3, 0.3, 0, 40),),
-    ),
-    "Drinnen: das Lied auf Klavier und Klarinette, leise das Banjo.",
-)
+# Seit 15.12.2026 (Akt 3 mit eigenem Klang): wie das Ortsthema als Second Line in Es-Dur mit
+# Septakkorden (akt3_teile.SECOND_LINE), die Halle klatscht.
 ODILE_TANZ = Satz(
     "odile.tanz",
     "Miss Odile, Tanz",
-    TONART,
+    "Es",
     132,
     4,
-    TEILE,
+    akt3_teile.SECOND_LINE,
     FORM,
-    (*_band("klatschen", 0.4), *_melodie("trompete", 66), *KLARINETTE),
+    (
+        *_band("zweite_linie", 0.4),
+        Stimme("schlagwerk", "klatschen", 0.35, -0.3, 0.2, staerke=48),
+        *_melodie("trompete", 66),
+        Stimme("klarinette", "halten", 0.35, -0.2, 0.25, 0, 38),
+    ),
     akt=AKT,
-    beschreibung="Fest: Miss Odiles Lied schnell, Remys Trompete vorn, die Halle klatscht.",
+    stimmung="heiter",
+    beschreibung="Fest: Miss Odiles Lied schnell als Second Line, Remys Trompete vorn, die Halle klatscht.",
 )
 
-# --- Fähre (Kap. 35): langsamer Walzer in D-Dur, weit und salzig ---
-# Kopf D E Fis | H A: drei Schritte hinauf, der Quartsprung zur Sexte ist das Kennzeichen.
+
+# --- Fähre (Kap. 35): der Kopf D E Fis | H A (drei Schritte, Quartsprung zur Sexte); das Stück
+# selbst steht seit 15.12.2026 in akt3_hafen.py (Barkarole im 6/8, akt3_teile.FAEHRE).
 FAEHRE_KOPF = "1:1 2:1 3:1 | 6:2 5:1"
-FAEHRE_A = Teil("I | I | IV | V", f"{FAEHRE_KOPF} | 4:1 3:1 2:1 | 2:3")
-FAEHRE_A2 = Teil("I | I | IV V | I", f"{FAEHRE_KOPF} | 4:1 3:1 2:1 | 1:3")
-FAEHRE_OFFEN = Teil("I | I | ii | V7", f"{FAEHRE_KOPF} | 4:1 3:1 2:1 | 5,:1 6,:1 7,:1")
-# B: Die Mundharmonika schweigt, die Gitarre antwortet (als Melodie des Teils), endet auf V7.
-FAEHRE_B = Teil(
-    "vi | vi | IV | I | ii | ii | V | V7",
-    "6:2 7:1 | 1':2 6:1 | 6:2 5:1 | 3:3 | 2:2 3:1 | 4:2 6:1 | 5:3 | 4:2 2:1",
-)
-FAEHRE_TEILE = {"a": FAEHRE_A, "a2": FAEHRE_A2, "b": FAEHRE_B, "a3": FAEHRE_OFFEN}
-_FAEHRE_STIMMEN, _FAEHRE_SPUREN = mit_spuren(
-    (
-        Stimme("hammond", "walzer", 0.6, -0.2, 0.4, 0, 36),
-        Stimme("kontrabass_pizz", "bass_grund", 0.55, 0.0, 0.3, 1, 46),
-    ),
-    (
-        Stimme("mundharmonika", "melodie", 0.75, 0.2, 0.4, OBEN, 56, MELODIE_TEILE),
-        Stimme("gitarre", "melodie", 0.7 * GEGEN_ANHEBUNG, 0.25, 0.35, OBEN, 52, nur("b")),
-    ),
-    (Stimme("gitarre", "zupfen", 0.5, -0.3, 0.35, 0, 36),),
-)
-FAEHRE = Satz(
-    "faehre",
-    "Fähre",
-    "D",
-    84,
-    3,
-    FAEHRE_TEILE,
-    FORM,
-    _FAEHRE_STIMMEN,
-    akt=AKT,
-    spuren=_FAEHRE_SPUREN,
-    zusatz="farbe",
-    beschreibung="Weit, salzig: ein langsamer Walzer, Akkordeon und Gitarre teilen sich die Melodie.",
-)
-
 # --- Remys Mauer (Kap. 36): tiefe Töne kommen chromatisch näher, immer lauter ---
 MAUER_TEILE = {
     "t1": Teil("i | bII | V | i", "1:4 | b2:4 | 2:4 | 3:4"),
@@ -258,6 +182,7 @@ REMY_MAUER = Satz(
         Stimme("kontrabass", "bass_grund", 0.6, 0.0, 0.3, 0, 46),
     ),
     akt=AKT,
+    stimmung="bedrueckend",
     beschreibung="Druck: tiefe Bläser steigen in Halbtönen, Bass wie eine geriebene Pauke, immer lauter.",
 )
 
@@ -280,15 +205,12 @@ CELESTE = Satz(
     akt=AKT,
     pegel_db=-8.0,
     klangbild="lautsprecher",
+    stimmung="munter",
     beschreibung="Heute: ein leichter Beat aus Célestes Kopfhörern, leise und klein.",
 )
 
 STUECKE = (
-    FAEHRE,
     PORT_DELACROIX_TRAUER,
-    PORT_DELACROIX,
-    PORT_DELACROIX_NACHT,
-    PORT_DELACROIX_INNEN,
     ODILE_SINGT,
     ODILE_TANZ,
     REMY_MAUER,

@@ -8,20 +8,26 @@ landen im Nachladepaket des Akts (``musik/akt3``).
 from pipeline.abenteuer.ton.satzplan import Satz
 from pipeline.abenteuer.ton.stuecke import (
     akt3_ambrose,
+    akt3_bucht,
     akt3_canyon,
     akt3_delacroix,
     akt3_desert,
+    akt3_hafen,
     akt3_motive,
+    akt3_sand,
     akt3_silicon,
     akt3_siliconbay,
 )
 
 STUECKE: tuple[Satz, ...] = (
+    *akt3_bucht.STUECKE,
     *akt3_siliconbay.STUECKE,
     *akt3_silicon.STUECKE,
     *akt3_ambrose.STUECKE,
+    *akt3_hafen.STUECKE,
     *akt3_delacroix.STUECKE,
     *akt3_canyon.STUECKE,
+    *akt3_sand.STUECKE,
     *akt3_desert.STUECKE,
     *akt3_motive.STUECKE,
 )

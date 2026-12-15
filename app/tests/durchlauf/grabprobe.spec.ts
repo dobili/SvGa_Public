@@ -78,7 +78,9 @@ test("Grab in Ghost Town läuft einmal bis zum Ende", async () => {
   });
   for (const z of zeilen) console.log(`ZEILE ${z}`);
   let stand = await liesStand(seite);
-  console.log(`NACH ERSTEM LAUF grabGesehen=${String(stand.dialogvariablen.grabGesehen)} neu=${neu}`);
+  console.log(
+    `NACH ERSTEM LAUF grabGesehen=${String(stand.dialogvariablen.grabGesehen)} neu=${neu}`,
+  );
   // Weg des Autors: die wartende Figur ansprechen.
   // Steht {rivale} am Zaun, spricht der Autor sie an; sonst (Bus abgebrochen) den Stein.
   const angesprochen =

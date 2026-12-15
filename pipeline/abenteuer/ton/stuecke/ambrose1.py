@@ -41,6 +41,7 @@ AMBROSE = Satz(
         Stimme("gitarre", "zupfen", 0.55, -0.3, 0.3, 0, 36),
     ),
     beschreibung="Staunen, fragend: Ambroses Kopf auf dem alten Klavier, darunter leise Gitarre.",
+    stimmung="geheimnisvoll",
 )
 
 # Erinnerung: das Thema vollständig auf dem Cembalo, das Cello antwortet; Trugschluss auf vi.
@@ -114,6 +115,7 @@ AMBROSE_LASS_MICH = Satz(
         Stimme("cello", "bass_grund", 0.7, -0.2, 0.35, 1, 60),
     ),
     beschreibung="Drängend, Versuchung: Ambroses Kopf, lauter als je zuvor, setzt immer wieder an.",
+    stimmung="spannend",
 )
 
 # Victor: genau die Töne des Kopfes in Achteln, streng, trockenes Klavier über e-Moll-Bass.
@@ -161,6 +163,7 @@ TITEL = Satz(
         Stimme("glockenspiel", "noten", 0.6, 0.3, 0.45, OBEN, 58, nur("aha"), "aha"),
     ),
     beschreibung="Aufbruch, Staunen: Maple Falls auf der Gitarre, dann Ambroses Kopf, zum Schluss das Aha.",
+    stimmung="neugierig",
 )
 
 STUECKE = (AMBROSE, AMBROSE_ERINNERUNG, AMBROSE_WALZER, AMBROSE_LASS_MICH, VICTOR, TITEL)

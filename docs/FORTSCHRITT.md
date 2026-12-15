@@ -1,3 +1,11 @@
+Stand: 15.12.2026 abends (Haupt-Chat): **0.3.221** auf beta, alle Prüfungen lokal grün (pytest
+3104). Hotfix Ghost Town (S2): Die Grabsequenz startete endlos neu, weil der Dialog beim
+Überlandbus „Abbrechen“ an der Stelle von „Weiter“ zeigte; {rivale} am Zaun hat jetzt einen eigenen
+Abschluss, neue Prüfung selbstauftritt. „Abbrechen“ nur noch bei selbst gewählten Fahrten
+(`>abbrechbar`, eigener Knopf, S4). Jede Karte klingt (S4): Ghost Town ohne Musik, aber mit Wind,
+23 stille Karten mit Musik oder Geräusch, Dauertest test_abenteuer_kartenton. Grabstein-Mappe beim
+Autor (S3, vier Fassungen).
+
 Stand: 15.12.2026 nachmittags (Haupt-Chat): **0.3.220** auf beta, alle Prüfungen lokal grün (pytest
 3097). Neue Musik für Akt 3 (16 Stücke: Silicon Bay im 5/4, Port Delacroix als Second Line, Desert
 Springs als Western-Lope, Fähre, Bus, Wüstenzug) und Akt 4 samt Rest (15 Stücke: Summit City als

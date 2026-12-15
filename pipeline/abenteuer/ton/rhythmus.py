@@ -103,6 +103,36 @@ def triangel(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> li
     return [_schlag(TRIANGEL, beginn, staerke - 10)] if takt % 2 == 0 else []
 
 
+# ---------------------------------------------------------------- Rhythmen für Akt 2 (15.12.2026)
+# Warum: andere Rhythmusfamilien als in Akt 1 (Wunsch des Autors): Train-Beat für Riverton (Bahn),
+# Polka und Galopp, Habanera auf dem Holzblock.
+
+
+def zug(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Train-Beat: kleine Trommel in Sechzehnteln, betont auf 2 und 4, große Trommel auf 1 und 3."""
+    noten = [
+        _schlag(KLEINE_TROMMEL, beginn + i * KURZ, staerke - 14 + (BETONUNG if i % 8 == 4 else 0))
+        for i in range(taktart * 4)
+    ]
+    return noten + [_schlag(GROSSE_TROMMEL, beginn + s, staerke) for s in range(0, taktart, 2)]
+
+
+def polka(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Polka und Galopp: große Trommel auf jedem Schlag, kleine Trommel auf jedem „und“."""
+    noten = [_schlag(GROSSE_TROMMEL, beginn + s, staerke + (5 if s == 0 else 0)) for s in range(taktart)]
+    return noten + [_schlag(KLEINE_TROMMEL, beginn + s + 0.5, staerke - 6) for s in range(taktart)]
+
+
+def habanera(beginn: float, taktart: int, takt: int, staerke: int = LEISE) -> list[Note]:
+    """Habanera auf dem Holzblock je zwei Schläge (punktierte Achtel, Sechzehntel, zwei Achtel)."""
+    zeiten = (0.0, 0.75, 1.0, 1.5)
+    return [
+        _schlag(HOLZBLOCK, beginn + start + z, staerke - (0 if z == 0 else 8))
+        for start in range(0, taktart, 2)
+        for z in zeiten
+    ]
+
+
 RHYTHMEN: dict[str, Rhythmus] = {
     "besen": besen,
     "klatschen": klatschen,
@@ -113,4 +143,7 @@ RHYTHMEN: dict[str, Rhythmus] = {
     "tamburin": tamburin,
     "uhr": uhr,
     "triangel": triangel,
+    "zug": zug,
+    "polka": polka,
+    "habanera_schlag": habanera,
 }

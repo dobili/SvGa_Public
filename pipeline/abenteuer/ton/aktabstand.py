@@ -1,0 +1,107 @@
+"""Abstand zwischen Nachbarakten: Tonart, Takt und Hauptinstrument der Ortsmusik (Klangplan A0.15).
+
+Warum (Wunsch des Autors, 15.12.2026): Akt 2 soll sich deutlich von Akt 1 unterscheiden, damit die
+Musik über das ganze Spiel abwechslungsreich bleibt. Diese Datei fasst den Abstand messbar: je
+Ortsstück (Schleife mit Spuren) Tonart, Takt (2/4, 3/4, 4/4, 6/8, 12/8) und das Instrument, das die
+Melodie trägt; dazu die Überschneidungen zweier Akte. Der Dauertest
+``pipeline/tests/test_abenteuer_aktabstand.py`` prüft die Regeln, die Hörseite zeigt die Tabelle.
+
+Regeln (Klangplan A0.15), für Akt 1 gegen Akt 2:
+1. Kein Hauptinstrument von Akt 2 trägt in Akt 1 eine Melodie (Hauptfarben getrennt).
+2. Kein Stück von Akt 2 hat Tonart und Takt eines Stücks von Akt 1.
+3. Höchstens die Hälfte der Tonarten von Akt 2 kommt in Akt 1 vor.
+4. Höchstens ein Viertel der Stücke von Akt 2 steht im 3/4 oder 6/8 (die Takte von Akt 1).
+"""
+
+from dataclasses import dataclass
+
+from pipeline.abenteuer.ton.satzplan import MELODIE, Satz
+from pipeline.abenteuer.ton.stuecke import alle
+
+# Ein Dreiertakt ab diesem Tempo ist ein 6/8 in Achteln notiert (akt1_teile.py, 14.12.2026).
+ACHTEL_AB = 140
+# Triolischer Swing (eine Sechstel Verschiebung) unter diesem Tempo klingt als 12/8.
+ZWOELF_ACHTEL_UNTER = 100
+TRIOLE = 1 / 6
+GENAUIGKEIT = 1e-6
+DREIERTAKTE = frozenset({"3/4", "6/8"})
+HOECHSTENS_GLEICHE_TONARTEN = 1 / 2
+HOECHSTENS_DREIER = 1 / 4
+
+
+@dataclass(frozen=True)
+class Steckbrief:
+    """Was den Klang eines Ortsstücks bestimmt. Beispiel: Riverton → („cis“, „4/4“, „trompete_gedaempft“)."""
+
+    kennung: str
+    tonart: str
+    takt: str
+    hauptinstrument: str
+
+
+def takt(satz: Satz) -> str:
+    """Der Takt, wie man ihn hört. Beispiel: Maple Falls (3, Tempo 180) ist „6/8“, Riverton-Nacht „12/8“."""
+    if satz.taktart == 3 and satz.tempo >= ACHTEL_AB:
+        return "6/8"
+    if satz.taktart == 4 and abs(satz.swing - TRIOLE) < GENAUIGKEIT and satz.tempo < ZWOELF_ACHTEL_UNTER:
+        return "12/8"
+    return f"{satz.taktart}/4"
+
+
+def hauptinstrument(satz: Satz) -> str:
+    """Das Instrument der ersten Melodiestimme in der Spur „melodie“ (sonst der ersten überhaupt)."""
+    indizes = satz.spuren.get(MELODIE, tuple(range(len(satz.stimmen))))
+    melodien = [satz.stimmen[i] for i in indizes if satz.stimmen[i].rolle == MELODIE]
+    return melodien[0].instrument if melodien else ""
+
+
+def steckbriefe(akt: int) -> list[Steckbrief]:
+    """Die Ortsstücke eines Akts (Schleifen mit Spuren)."""
+    return [
+        Steckbrief(s.kennung, s.tonart, takt(s), hauptinstrument(s))
+        for s in alle()
+        if s.akt == akt and s.schleife and s.spuren
+    ]
+
+
+def befunde(vorher: int, nachher: int) -> list[str]:
+    """Verstöße gegen die Regeln 1 bis 4 (leer, wenn sich die Akte genug unterscheiden)."""
+    alt, neu = steckbriefe(vorher), steckbriefe(nachher)
+    if not alt or not neu:
+        return []
+    farben = {s.hauptinstrument for s in alt}
+    paare = {(s.tonart, s.takt) for s in alt}
+    tonarten = {s.tonart for s in alt}
+    ergebnis = [
+        f"{s.kennung}: Hauptinstrument {s.hauptinstrument} trägt schon in Akt {vorher}"
+        for s in neu
+        if s.hauptinstrument in farben
+    ]
+    ergebnis += [
+        f"{s.kennung}: {s.tonart} im {s.takt} wie in Akt {vorher}" for s in neu if (s.tonart, s.takt) in paare
+    ]
+    gleiche = sum(s.tonart in tonarten for s in neu)
+    if gleiche > HOECHSTENS_GLEICHE_TONARTEN * len(neu):
+        ergebnis.append(f"{gleiche} von {len(neu)} Tonarten kommen schon in Akt {vorher} vor")
+    dreier = sum(s.takt in DREIERTAKTE for s in neu)
+    if dreier > HOECHSTENS_DREIER * len(neu):
+        ergebnis.append(f"{dreier} von {len(neu)} Stücken im 3/4 oder 6/8")
+    return ergebnis
+
+
+def tabelle(vorher: int, nachher: int) -> list[tuple[str, str, str, str, str]]:
+    """Je Stück von ``nachher``: Kennung, Tonart, Takt, Hauptinstrument, Gemeinsames mit ``vorher``."""
+    alt = steckbriefe(vorher)
+    zeilen = []
+    for s in steckbriefe(nachher):
+        gleich = [
+            name
+            for name, treffer in (
+                ("Tonart", any(a.tonart == s.tonart for a in alt)),
+                ("Takt", any(a.takt == s.takt for a in alt)),
+                ("Instrument", any(a.hauptinstrument == s.hauptinstrument for a in alt)),
+            )
+            if treffer
+        ]
+        zeilen.append((s.kennung, s.tonart, s.takt, s.hauptinstrument, ", ".join(gleich) or "nichts"))
+    return zeilen

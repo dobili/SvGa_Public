@@ -63,6 +63,12 @@ KLANGFONTS = {
         "DrawbarOrganEmulation-20190712.sf2",
         "Zugriegelorgel (wie Hammond)",
     ),
+    # Akt 2 (15.12.2026): eigene Klangfarben statt der Hauptfarben von Akt 1.
+    "xylophon": Klangfont(
+        f"{FREEPATS}/ChromaticPercussion/Xylophone1/Xylophone-MediumMallets-SF2-20200706.tar.xz",
+        "Xylophone-MediumMallets-20200706.sf2",
+        "Xylophon, mittlere Schlägel",
+    ),
 }
 
 

@@ -195,7 +195,8 @@ def bass_laufend(a: Abschnitt) -> list[Note]:
 def bass_zweier(a: Abschnitt) -> list[Note]:
     """Country-Zweier: Grundton auf 1, Quinte auf 3, kurz (Kontrabass, Tuba)."""
     noten = []
-    for i, zeit in enumerate(_schritte(a, 2.0 if a.taktart == 4 else 3.0)):
+    # Im 2/4 (Polka, Marsch) ein Ton je Takt, Grundton und Quinte im Wechsel.
+    for i, zeit in enumerate(_schritte(a, 2.0 if a.taktart in (2, 4) else 3.0)):
         ton = basston(a.akkord, a.lage) if i % 2 == 0 else quintbass(a.akkord, a.lage)
         noten.append(Note(ton, zeit, 1.0, a.staerke + (BETONUNG // 2 if i % 2 == 0 else 0)))
     return noten
@@ -216,6 +217,50 @@ def stoss(a: Abschnitt) -> list[Note]:
     return [Note(t, a.beginn, 0.5, a.staerke + BETONUNG) for t in lage(a.akkord, 60 + a.lage * OKTAVE, 4)]
 
 
+# ---------------------------------------------------------------- Muster für Akt 2 (15.12.2026)
+# Warum: Akt 2 soll andere Rhythmusfamilien haben als Akt 1 (Wunsch des Autors): Polka und Marsch
+# mit Nachschlag, Habanera und Tango, Banjo-Rollen auf der Gitarre.
+NACHSCHLAG_DAUER = 0.4
+# Habanera je zwei Schläge: punktierte Achtel, Sechzehntel, zwei Achtel (Grundton, Grundton, Quinte,
+# Grundton).
+HABANERA = ((0.0, 0.75, "grund"), (0.75, 0.25, "grund"), (1.0, 0.5, "quinte"), (1.5, 0.5, "grund"))
+# Vorwärtsrolle des Banjos: Daumen, Zeige-, Mittelfinger über die Saiten des Griffs.
+ROLLE = (0, 3, 5, 1, 4, 5, 2, 4)
+
+
+def nachschlag(a: Abschnitt) -> list[Note]:
+    """Akkord kurz auf jedem „und“ (Polka, Marsch, Galopp: Bläser oder Akkordeon im Nachschlag)."""
+    toene = lage(a.akkord, 64 + a.lage * OKTAVE)
+    return [Note(t, z + ACHTEL, NACHSCHLAG_DAUER, a.staerke - 4) for z in _schritte(a, 1.0) for t in toene]
+
+
+def bass_vierer(a: Abschnitt) -> list[Note]:
+    """Bass auf jedem Schlag, Grundton und Quinte im Wechsel (Tuba im Marsch und Galopp)."""
+    return [
+        Note(basston(a.akkord, a.lage) if i % 2 == 0 else quintbass(a.akkord, a.lage), z, 0.8, a.staerke)
+        for i, z in enumerate(_schritte(a, 1.0))
+    ]
+
+
+def habanera(a: Abschnitt) -> list[Note]:
+    """Habanera-Bass je zwei Schläge (Tango, langsamer Gang). Beispiel: 2/4-Takt in gis-Moll."""
+    grund, quinte = basston(a.akkord, a.lage), quintbass(a.akkord, a.lage)
+    return [
+        Note(grund if art == "grund" else quinte, start + z, d, a.staerke + (BETONUNG // 2 if z == 0 else 0))
+        for start in _schritte(a, 2.0)
+        for z, d, art in HABANERA
+    ]
+
+
+def rollen(a: Abschnitt) -> list[Note]:
+    """Banjo-Rolle in Achteln über den Gitarrengriff (Gitarre statt Banjo), Taktanfang betont."""
+    toene = _griff(a)
+    return [
+        Note(toene[ROLLE[i % len(ROLLE)] % len(toene)], z, 1.0, a.staerke + (BETONUNG // 2 if i == 0 else -3))
+        for i, z in enumerate(_schritte(a, ACHTEL))
+    ]
+
+
 MUSTER: dict[str, Muster] = {
     "wiegen": wiegen,
     "stoss": stoss,
@@ -231,4 +276,8 @@ MUSTER: dict[str, Muster] = {
     "bass_wechsel": bass_wechsel,
     "bass_laufend": bass_laufend,
     "bass_zweier": bass_zweier,
+    "nachschlag": nachschlag,
+    "bass_vierer": bass_vierer,
+    "habanera": habanera,
+    "rollen": rollen,
 }

@@ -434,6 +434,59 @@ spielen spätere Akte weiter. Alle 17 Stücke halten A0.6 (68 Messungen ohne Ver
 Unverändert in Akt 1: Diner (C, Blues aus der Jukebox), Nachtstück (D), Ambrose, „Lass mich“ und
 der Titel; sie klangen schon eigen oder sind Leitmotivstücke für alle Akte.
 
+### A0.15 Nachbarakte unterscheiden sich (Wunsch des Autors, 15.12.2026)
+
+Damit die Musik über das ganze Spiel abwechslungsreich bleibt, klingt jeder Akt anders als der
+davor. Gemessen wird je Ortsstück (Schleife mit Spuren) Tonart, Takt, wie man ihn hört (2/4, 3/4,
+4/4, 6/8, 12/8), und das Instrument der Melodie (`pipeline/abenteuer/ton/aktabstand.py`). Regeln,
+geprüft im Dauertest `pipeline/tests/test_abenteuer_aktabstand.py` (vorerst Akt 1 gegen Akt 2,
+spätere Akte bei ihrer Umstellung):
+
+1. Kein Hauptinstrument des neuen Akts trägt im Akt davor eine Melodie; die Hauptfarben von Akt 1
+   (Flöte, Harfe, Klarinette, Horn, Glasharfe, Cembalo, Mundharmonika, Ukulele, Geige) höchstens als
+   Nebenstimme.
+2. Kein Stück hat Tonart und Takt eines Stücks im Akt davor.
+3. Höchstens die Hälfte der Tonarten kommt im Akt davor vor.
+4. Höchstens ein Viertel der Stücke steht im 3/4 oder 6/8.
+
+Die Hörseite (`hoerseite --akt N`) zeigt die Tabelle „Abstand zu Akt N−1“.
+
+### A0.16 Akt 2 mit eigenem Klang (Auftrag des Autors, 15.12.2026)
+
+Akt 2 nimmt andere Klangfamilien als Akt 1: Blech und Bläsersatz, Akkordeon, Gitarre und E-Gitarre
+mit Banjo-Rolle und Country-Anschlag (statt Banjo und Dobro), Zugriegelorgel, Kneipenklavier,
+Xylophon, Marimba, Streicher im Tremolo, Holzblock und Schlagwerk. Neu in der Besetzung: ein
+Knopfakkordeon (FreePats, Hohner, CC0; `akkordeon.py` macht aus den kurzen SFZ-Proben lange,
+gestimmte Töne), das Xylophon als Klangfont (FreePats, CC0) und Violinen, Bratschen und Celli im
+Tremolo (VSCO 2 CE, CC0). Alles bleibt gemeinfrei: Die Westerngitarre von FreePats (GPL mit
+Ausnahme) ist geprüft und verworfen. Neue Muster: Nachschlag,
+Bass auf jedem Schlag, Habanera, Banjo-Rolle; neue Rhythmen: Train-Beat, Polka, Habanera auf dem
+Holzblock. Die Köpfe bleiben erkennbar: Riverton 1 – 3 – 5 – 6 | 5 – 3 – 1, Ironwood
+1 – 3 – 5 | 6 – 5, auf den Wegen Cedar Creek und Maple Falls. Noten in
+`pipeline/abenteuer/ton/stuecke/akt2_teile.py`, Stücke in `akt2_fluss.py`, `akt2_eisen.py`,
+`akt2_strecken.py`. Abstand zu Akt 1 (A0.15): keine Melodiefarbe gemeinsam, kein Paar aus Tonart
+und Takt gemeinsam, 6 von 13 Tonarten kommen in Akt 1 vor, 1 Stück im Dreiertakt.
+
+| Stück                | Tonart   | Takt           | Akkordidee                                    | Besetzung                                                                    | Stimmung      |
+| -------------------- | -------- | -------------- | --------------------------------------------- | ---------------------------------------------------------------------------- | ------------- |
+| Riverton             | cis-Moll | 4/4 Train-Beat | i – VImaj7 – iv – V7                          | gedämpfte Trompete, E-Gitarre, E-Bass, Trommel, Violinen tremolo             | munter        |
+| Riverton, Nacht      | b-Moll   | 12/8 Blues     | Mollblues i7 – iv7 – VI7 – V7                 | Saxophon, Orgel, Kontrabass, Besen, Posaune, E-Gitarre                       | verträumt     |
+| Riverton, Pavillon   | Ges-Dur  | 2/4 Polka      | Wechseldominante II7 – V7, Trio in der IV     | Akkordeon, Tuba, Posaunen im Nachschlag, Trommeln, Schachuhren, Xylophon     | heiter        |
+| Riverton, Schuppen   | Fis-Dur  | 4/4            | Line-Cliché 1 – 7 – b7 – 6, Moll-iv           | Gitarre (Rolle und Melodie), E-Gitarre                                       | ruhig         |
+| Riverton, Wohnwagen  | Des-Dur  | 4/4            | Line-Cliché                                   | Saxophon, Orgel, Kontrabass, Posaune, Kneipenklavier                         | geborgen      |
+| Riverton, Clubkampf  | gis-Moll | 2/4 Tango      | Neapolitaner bII – V7                         | Akkordeon, Habanera-Bass, Flügel, Holzblock, Saxophon, Violinen tremolo      | spannend      |
+| Ironwood             | es-Moll  | 2/4 Marsch     | Trugschluss V – VI, Trio über III             | Trompete, Tuba, Posaunen im Nachschlag, Marschtrommel, Hammer, Celli tremolo | entschlossen  |
+| Ironwood, Nacht      | d-Moll   | 4/4            | äolisch ohne Leitton (v statt V)              | Posaune, Bratschen und Celli tremolo, Tuba, Röhrenglocken                    | geheimnisvoll |
+| Ironwood, Kantine    | F-Dur    | 3/4 Musette    | verminderter Durchgang ii – #ii° – I/3        | Akkordeon, Gitarre, Kontrabass, Posaune, Kneipenklavier                      | geborgen      |
+| Ironwood, Feier      | H-Dur    | 4/4 Big Band   | I – vi – ii – V, Brücke III7 – VI7 – II7 – V7 | Trompete, Saxophon, Posaunenstöße, Kontrabass, Kneipenklavier, Klatschen     | heiter        |
+| Ironwood, Clubkampf  | a-Moll   | 2/4 Galopp     | Kampfthema (Tango) einen Halbton höher        | Trompete, Tuba, Posaunen im Nachschlag, Trommeln, Hammer, Celli tremolo      | spannend      |
+| Zedernwald, Bahndamm | E-Dur    | 2/4 Habanera   | Medianten (iii statt V), Wechseldominante II  | Marimba, E-Gitarre (Rolle), Kontrabass, Posaune, Bratschen tremolo           | neugierig     |
+| Kanalweg, Lockport   | B-Dur    | 2/4 Ragtime    | Ragtime-Kette VI7 – II7 – V7                  | Xylophon, Kneipenklavier, Posaune, Fahrradklingel                            | munter        |
+
+Unverändert in Akt 2: Pops' Erzählung (Kontrabass), Maple Falls am Klavier (Kapitel 23), die
+Konzernfläche (der Konzernton ist Ambroses fremder Ton in G-Dur), die Szenenstücke von Ambrose und
+Mama und die Fanfaren; sie sind kurze Szenenmusik aus Ink oder an Leitmotive gebunden.
+
 ## Leitmotive (alle Akte)
 
 ### A1. Leitmotive und ihre Verwandtschaft

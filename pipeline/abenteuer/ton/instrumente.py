@@ -178,6 +178,9 @@ def laden(wurzel: Path) -> None:
             befehl = ["git", "clone", "--depth", "1", "--filter=blob:none", "--sparse", adresse, str(ziel)]
             subprocess.run(befehl, check=True)
         subprocess.run(["git", "-C", str(ziel), "sparse-checkout", "set", *ordner], check=True)
+    from pipeline.abenteuer.ton.akkordeon import laden as akkordeon_laden
+
+    akkordeon_laden(wurzel)
 
 
 # Die erweiterte Besetzung für die Musik des Spiels steht wegen der Dateilänge in orchester.py.

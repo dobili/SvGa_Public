@@ -266,7 +266,7 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
+Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler

@@ -704,6 +704,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Gitarre. Hör beim Durchspielen: Erkennst du die Köpfe noch? Wird dir das Ostinato in Summit
       City oder der 7/8 auf der Hochebene auf Dauer zu viel? Klingt irgendwo etwas zu traurig, wo
       man länger bleibt? **Antwort:** „N3481 ok“ oder Ort und was stört.
+- [ ] N3482. **Ghost Town: keine Musik, aber Wind (15.12.2026, Schach-Abenteuer, dein Befund „In
+      Ghost Town keine Musik mehr“):** Schon umgesetzt, Widerspruch genügt. Ghost Town bleibt mit
+      Absicht ohne Musik (so will es die Geschichte), war aber ganz still. Jetzt hörst du draußen
+      Wind in den Brettern, eine schlagende Tür und den rollenden Busch, nachts dazu Grillen; im
+      Saloon Wind durchs Dach und Stimmen hinter der Wand; in den übrigen Häusern leisen Wind. Dazu
+      bekamen 23 weitere stille Karten die Musik ihres Orts oder ein Geräusch (etwa Steinbruch,
+      Sternwarte, Pelikaninsel, Jahrmarkt, die Läden in Silicon Bay). Hör hin: Ist Ghost Town so
+      richtig leer und unheimlich? **Antwort:** „N3482 ok“, „Ghost Town mit Musik“ oder Ort und was
+      stört.
 - [ ] N2658. **Akt 4, Schwierigkeit:** Sperre am Diner vor der Bergstraße (Zoe, Endspiel mit einem
       Bauern mehr gewinnen, Remis zählt als Fehlversuch): zu schwer?
       **Rückmeldung:** „N2658 ok“ oder eine Notiz.

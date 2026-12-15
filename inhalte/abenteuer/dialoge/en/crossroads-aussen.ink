@@ -233,7 +233,7 @@ The cattle reluctantly make way. #sprecher:erzaehler
 === fernbus ===
 // Szenenbild (Wunsch des Autors, 30.11.2026): Jede Fahrt bekommt einen Satz zu ihrem Ziel und das
 // Bild des Fernbusses im Sommer (Akt 4), statt dass die Karte ohne Übergang wechselt.
-At the bus stop hangs a timetable with every town. The long-distance bus is just turning off the highway into the bay. #sprecher:erzaehler #fahrzeug:fernbusFahrt>ankunft
+At the bus stop hangs a timetable with every town. The long-distance bus is just turning off the highway into the bay. #sprecher:erzaehler #fahrzeug:fernbusFahrt>ankunft>abbrechbar
 // Wunsch des Autors (11.12.2026): Kein Fahrzeug fährt auf Zuruf; der Fernbus fährt seine Runde nach Fahrplan.
 The driver leans out of the window: “I drive the big loop, once through every town on the timetable. Get off wherever you like.” #sprecher:erzaehler
 + [Maple Falls]

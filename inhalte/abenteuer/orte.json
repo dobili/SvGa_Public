@@ -3209,19 +3209,24 @@
           "jahreszeit_zustaende": {
             "kaufGesehen und nadelDesertSprings < 1": "winter"
           },
-          "innen": false
+          "innen": false,
+          "musik": "musik/ironwood.m4a",
+          "geraeusch": "klang/wind_traeger.m4a"
         },
         {
           "kennung": "steinbruch.stollen",
           "datei": "karten/steinbruch-stollen.json",
           "name": "ort.steinbruch.stollen",
-          "innen": true
+          "innen": true,
+          "musik": "musik/ironwood.nacht.m4a",
+          "geraeusch": "klang/wind_fenster.m4a"
         },
         {
           "kennung": "steinbruch.bude",
           "datei": "karten/steinbruch-bude.json",
           "name": "ort.steinbruch.bude",
-          "innen": true
+          "innen": true,
+          "musik": "musik/ironwood.kantine.m4a"
         }
       ],
       "figuren": [
@@ -3314,13 +3319,16 @@
           "kennung": "sternwarte.felsnase",
           "datei": "karten/sternwarte-felsnase.json",
           "name": "ort.sternwarte.felsnase",
-          "innen": false
+          "innen": false,
+          "musik": "musik/desert-springs.nacht.m4a",
+          "geraeusch": "klang/canyon.m4a"
         },
         {
           "kennung": "sternwarte.kuppel",
           "datei": "karten/sternwarte-kuppel.json",
           "name": "ort.sternwarte.kuppel",
-          "innen": true
+          "innen": true,
+          "musik": "musik/desert-springs.nacht.m4a"
         }
       ],
       "figuren": [
@@ -3419,7 +3427,8 @@
           "kennung": "goldmine.stollen",
           "datei": "karten/goldmine-stollen.json",
           "name": "ort.goldmine.stollen",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/wald_tief.m4a"
         }
       ],
       "figuren": [],
@@ -3475,13 +3484,15 @@
           "kennung": "erinnerungLondon.strand",
           "datei": "karten/erinnerung-london-strand.json",
           "name": "ort.erinnerungLondon.strand",
-          "innen": false
+          "innen": false,
+          "geraeusch": "klang/kaffeehaus.m4a"
         },
         {
           "kennung": "erinnerungLondon.kaffeehaus",
           "datei": "karten/erinnerung-london-kaffeehaus.json",
           "name": "ort.erinnerungLondon.kaffeehaus",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/kaffeehaus.m4a"
         }
       ],
       "figuren": [
@@ -3585,13 +3596,17 @@
           "kennung": "wegIronwoodSilicon.rasthaus",
           "datei": "karten/weg-ironwood-silicon-rasthaus.json",
           "name": "ort.wegIronwoodSilicon.rasthaus",
-          "innen": true
+          "innen": true,
+          "musik": "musik/silicon-bay.m4a",
+          "geraeusch": "klang/diner_kueche.m4a"
         },
         {
           "kennung": "wegIronwoodSilicon.waschhalle",
           "datei": "karten/weg-ironwood-silicon-waschhalle.json",
           "name": "ort.wegIronwoodSilicon.waschhalle",
-          "innen": true
+          "innen": true,
+          "musik": "musik/silicon-bay.m4a",
+          "geraeusch": "klang/waschmaschine.m4a"
         }
       ],
       "figuren": [
@@ -3876,7 +3891,8 @@
           "kennung": "siliconBay.serverraum",
           "datei": "karten/silicon-bay-serverraum.json",
           "name": "ort.siliconBay.serverraum",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/serverraum.m4a"
         },
         {
           "kennung": "siliconBay.lobby",
@@ -3889,25 +3905,30 @@
           "kennung": "siliconBay.plattenladen",
           "datei": "karten/silicon-bay-plattenladen.json",
           "name": "ort.siliconBay.plattenladen",
-          "innen": true
+          "innen": true,
+          "musik": "musik/silicon-bay.m4a"
         },
         {
           "kennung": "siliconBay.angelladen",
           "datei": "karten/silicon-bay-angelladen.json",
           "name": "ort.siliconBay.angelladen",
-          "innen": true
+          "innen": true,
+          "musik": "musik/silicon-bay.m4a"
         },
         {
           "kennung": "siliconBay.hafenmeisterei",
           "datei": "karten/silicon-bay-hafenmeisterei.json",
           "name": "ort.siliconBay.hafenmeisterei",
-          "innen": true
+          "innen": true,
+          "musik": "musik/silicon-bay.m4a",
+          "geraeusch": "klang/kai.m4a"
         },
         {
           "kennung": "siliconBay.kellerclub",
           "datei": "karten/silicon-bay-kellerclub.json",
           "name": "ort.siliconBay.kellerclub",
-          "innen": true
+          "innen": true,
+          "musik": "musik/silicon-bay.akademie.m4a"
         }
       ],
       "figuren": [
@@ -4408,13 +4429,16 @@
           "kennung": "pelikaninsel.dorf",
           "datei": "karten/pelikaninsel-dorf.json",
           "name": "ort.pelikaninsel.dorf",
-          "innen": false
+          "innen": false,
+          "musik": "musik/faehre.m4a",
+          "geraeusch": "klang/see.m4a"
         },
         {
           "kennung": "pelikaninsel.pfahlhaus",
           "datei": "karten/pelikaninsel-pfahlhaus.json",
           "name": "ort.pelikaninsel.pfahlhaus",
-          "innen": true
+          "innen": true,
+          "musik": "musik/port-delacroix.innen.m4a"
         }
       ],
       "figuren": [
@@ -4542,7 +4566,8 @@
           "kennung": "wegSiliconDelacroix.deichhuette",
           "datei": "karten/weg-silicon-delacroix-deichhuette.json",
           "name": "ort.wegSiliconDelacroix.deichhuette",
-          "innen": true
+          "innen": true,
+          "musik": "musik/faehre.m4a"
         }
       ],
       "figuren": [
@@ -4753,7 +4778,8 @@
           "kennung": "portDelacroix.werkstatt",
           "datei": "karten/port-delacroix-werkstatt.json",
           "name": "ort.portDelacroix.werkstatt",
-          "innen": true
+          "innen": true,
+          "musik": "musik/port-delacroix.innen.m4a"
         },
         {
           "kennung": "portDelacroix.musikhaus",
@@ -5199,7 +5225,9 @@
           "kennung": "wegDelacroixDesert.wartesaal",
           "datei": "karten/weg-delacroix-desert-wartesaal.json",
           "name": "ort.wegDelacroixDesert.wartesaal",
-          "innen": true
+          "innen": true,
+          "musik": "musik/weg.wueste.m4a",
+          "geraeusch": "klang/bahnhofshalle.m4a"
         }
       ],
       "figuren": [
@@ -7141,7 +7169,8 @@
           "kennung": "jahrmarkt.festplatz",
           "datei": "karten/jahrmarkt-festplatz.json",
           "name": "ort.jahrmarkt.festplatz",
-          "innen": false
+          "innen": false,
+          "musik": "musik/crossroads.m4a"
         }
       ],
       "figuren": [
@@ -7687,37 +7716,44 @@
           "innen": false,
           "zustaende": {
             "goldmineOffen": "karten/ghost-town-aussen-mine-offen.json"
-          }
+          },
+          "geraeusch": "klang/ghosttown.m4a",
+          "geraeusch_nacht": "klang/ghosttown_nacht.m4a"
         },
         {
           "kennung": "ghostTown.saloon",
           "datei": "karten/ghost-town-saloon.json",
           "name": "ort.ghostTown.saloon",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/saloon.m4a"
         },
         {
           "kennung": "ghostTown.laden",
           "datei": "karten/ghost-town-laden.json",
           "name": "ort.ghostTown.laden",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/wind_fenster.m4a"
         },
         {
           "kennung": "ghostTown.barbier",
           "datei": "karten/ghost-town-barbier.json",
           "name": "ort.ghostTown.barbier",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/wind_fenster.m4a"
         },
         {
           "kennung": "ghostTown.post",
           "datei": "karten/ghost-town-post.json",
           "name": "ort.ghostTown.post",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/wind_fenster.m4a"
         },
         {
           "kennung": "ghostTown.hotel",
           "datei": "karten/ghost-town-hotel.json",
           "name": "ort.ghostTown.hotel",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/wind_fenster.m4a"
         }
       ],
       "figuren": [
@@ -7990,7 +8026,8 @@
           "kennung": "erinnerungSiedlung.huette",
           "datei": "karten/erinnerung-siedlung-huette.json",
           "name": "ort.erinnerungSiedlung.huette",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/feder.m4a"
         }
       ],
       "figuren": [
@@ -8958,7 +8995,8 @@
           "kennung": "bayou.krebshuette",
           "datei": "karten/bayou-krebshuette.json",
           "name": "ort.bayou.krebshuette",
-          "innen": true
+          "innen": true,
+          "geraeusch": "klang/grillen.m4a"
         }
       ],
       "figuren": [

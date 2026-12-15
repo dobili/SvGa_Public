@@ -134,7 +134,7 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-The bus to Riverton is just coming up the highway to the stop. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft
+The bus to Riverton is just coming up the highway to the stop. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
 On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]
     You get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held

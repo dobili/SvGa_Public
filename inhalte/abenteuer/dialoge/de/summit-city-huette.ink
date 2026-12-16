@@ -91,6 +91,7 @@ VAR angesprochen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Eingang
 
@@ -495,6 +496,7 @@ Ich renne keinem mehr nach. #sprecher:ward #stimmung:nachdenklich
 // ---------------------------------------------------------------- Kit
 
 === kit ===
+{not amplatz: -> kit_unterwegs}
 {
 - not wardLektionGesehen:
     Ich bin Kit. Erst zu Ward, sie mag es nicht, wenn man an ihr vorbeiläuft. #sprecher:kit #stimmung:nachdenklich
@@ -544,6 +546,7 @@ Quadrat, Opposition, ein Tempo in Reserve. Meine Aufgaben sind klein, aber gemei
 // ---------------------------------------------------------------- Haraldsen
 
 === haraldsen ===
+{not amplatz: -> haraldsen_unterwegs}
 {
 - not wardLektionGesehen:
     Haraldsen, ich fahre die Seilbahn. Erst zu Ward, junger Mensch, dann zu mir. #sprecher:haraldsen #stimmung:laechelt
@@ -712,6 +715,22 @@ Steinitz hätte auch nicht jeden Zug gefunden. Nicht beim ersten Mal. #sprecher:
 === ward_unterwegs ===
 // Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
 // solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
+{not wardLektionGesehen and tageszeit == "abend": -> ward_lektion}
+{
+- tageszeit == "morgen":
+    Eleanor Ward steht im Bergladen am Tisch und liest die Wetterkarte, eine Tasse Tee in der Hand. #sprecher:erzaehler
+    Erst das Wetter, dann das Brett. Um neun in der Hütte. #sprecher:ward #stimmung:nachdenklich
+- tageszeit == "tag":
+    Eleanor Ward steht draußen auf dem Platz, die Hände in den Manteltaschen, und sieht den Kindern beim Spielen zu. #sprecher:erzaehler
+    Mittag. Um eins sitze ich wieder in der Hütte. #sprecher:ward #stimmung:nachdenklich
+- else:
+    Eleanor Ward sitzt auf der Parkbank, ein Taschenschach auf den Knien, und spielt eine Stellung zu Ende. #sprecher:erzaehler
+    Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher:ward #stimmung:nachdenklich
+}
+-> END
+
+// Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
+// solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sitzt auf der Parkbank, ein Taschenschach auf den Knien, und spielt eine Stellung zu Ende. #sprecher:erzaehler
 Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher:ward #stimmung:nachdenklich
@@ -741,3 +760,32 @@ Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher
     -> END
 + [„Später.“]
     -> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== kit_unterwegs ===
+{
+- tageszeit == "morgen":
+    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} steht am Marktstand und wartet auf einen heißen Kakao. #sprecher:erzaehler
+    Ohne Kakao kein Endspiel. Um neun bin ich in der Hütte. #sprecher:kit #stimmung:laechelt
+- tageszeit == "tag":
+    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} steht im Bergladen bei den Rucksäcken und probiert einen auf. #sprecher:erzaehler
+    Mittag. Ich kaufe nichts, ich träume nur. Um eins in der Hütte. #sprecher:kit #stimmung:laechelt
+- else:
+    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} sitzt auf einer Parkbank und zählt mit dem Finger Felder auf ihrem Knie ab. #sprecher:erzaehler
+    Ich zähle Felder sogar im Schlaf. Morgen um neun in der Hütte. #sprecher:kit #stimmung:nachdenklich
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== haraldsen_unterwegs ===
+{
+- tageszeit == "morgen":
+    {haraldsenGetroffen:Haraldsen|Ein alter Mann mit weißem Bart} steht im Bergladen und lässt sich die Thermoskanne füllen. #sprecher:erzaehler
+    Kaffee für die Gondel. Um neun läuft die Seilbahn. #sprecher:haraldsen #stimmung:laechelt
+- else:
+    {haraldsenGetroffen:Haraldsen|Ein alter Mann mit weißem Bart} steht unten an der Talstation und hört auf das Summen des Seils. #sprecher:erzaehler
+    Erst die Gondel, dann das Brett. Ab vier bin ich in der Hütte. #sprecher:haraldsen #stimmung:laechelt
+}
+-> END

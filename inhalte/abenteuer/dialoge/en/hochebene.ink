@@ -33,6 +33,7 @@ VAR diplomtagAufgebaut = false
 VAR jossGetroffen = false
 // Ortstreue (regeln/ortstreue.ts): abends sitzt Joss am Steintisch (Tagesablauf), nicht in der Werkstatt.
 VAR amplatz = true
+VAR tageszeit = "tag"
 VAR jossAbendGetroffen = false
 // Setzt die Hülle nach der Partie gegen Kira (R42).
 VAR ausgangHochebeneFalkeUndBison = ""
@@ -51,6 +52,7 @@ VAR finchTurmBGezaehlt = false
 // ---------------------------------------------------------------- Kira am Steintisch
 
 === kira ===
+{not amplatz: -> kira_unterwegs}
 {
 - not kiraGetroffen: -> kira_regel
 - annekSchachGelernt and not falkeGeschenkt: -> kira_geschenk
@@ -149,6 +151,7 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
 // ---------------------------------------------------------------- Annek an der Schule
 
 === annek ===
+{not amplatz: -> annek_unterwegs}
 {
 - not annekGetroffen: -> annek_erstes_treffen
 - kiraGetroffen and not annekSchachGelernt: -> annek_schach
@@ -206,6 +209,8 @@ Tomorrow is Diploma Day. Come by again, you won't recognise the schoolyard. #spr
 // Abends am Steintisch (Varianten-Gegner, 13.12.2026): Partie hochebene.falkeJoss, Rückmeldung in
 // hochebene-steintisch.joss_danach.
 === joss_unterwegs ===
+// Tagesablauf mit Leben (16.12.2026): mittags isst Joss an den Felstürmen, abends spielt er am Steintisch.
+{tageszeit == "tag": -> joss_mittag}
 {not jossAbendGetroffen:
     ~ jossAbendGetroffen = true
     Joss sits at the stone table, hands freshly scrubbed. Only under his nails is there still oil. #sprecher:erzaehler
@@ -390,4 +395,37 @@ The yellow school bus. A forgotten pocket chess set lies on the back seat. #spre
 ~ diplomtagAufgebaut = true
 Overnight they have rebuilt the schoolyard: a grandstand of planks, stone tables with boards, pennants between the lamps. #sprecher:erzaehler #uhr:morgen
 Kira comes running across the yard, a stack of painted diplomas in her hands. #sprecher:erzaehler
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== annek_unterwegs ===
+{
+- tageszeit == "abend":
+    {annekGetroffen:Annek|A woman in a tracksuit jacket} is standing by the rock towers, watching the light on the stone. #sprecher:erzaehler
+    In the evening I don't calculate. I look. Tomorrow morning at the school. #sprecher:annek #stimmung:laechelt
+- else:
+    {annekGetroffen:Annek|A woman in a tracksuit jacket} is standing in the gym, picking the balls up off the floor. #sprecher:erzaehler
+    Back out by the stone tables in a minute. Balls first, then fractions. #sprecher:annek #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== kira_unterwegs ===
+{
+- tageszeit == "tag":
+    {kiraGetroffen:Kira|A girl with a school backpack} is standing in the schoolyard, eating an apple down to the stalk. #sprecher:erzaehler
+    Lunch. At one I'm back at the rock towers. #sprecher:kira #stimmung:froh
+- else:
+    {kiraGetroffen:Kira|A girl with a school backpack} is standing in the gym, throwing a ball against the wall, always at the same spot. #sprecher:erzaehler
+    Forty-eight. Forty-nine. Tomorrow at the rock towers, we'll play there. #sprecher:kira #stimmung:froh
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== joss_mittag ===
+{jossGetroffen:Joss|A man with oil on his forehead} is standing by a red stone at the rock towers, eating a sandwich out of its paper. #sprecher:erzaehler
+Lunch. The bus can manage an hour without me. Then back to the workshop by the school. #sprecher:joss #stimmung:laechelt
 -> END

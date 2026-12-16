@@ -91,6 +91,7 @@ VAR angesprochen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Eingang
 
@@ -486,6 +487,7 @@ I don't run after anyone anymore. #sprecher:ward #stimmung:nachdenklich
 // ---------------------------------------------------------------- Kit
 
 === kit ===
+{not amplatz: -> kit_unterwegs}
 {
 - not wardLektionGesehen:
     I'm Kit. Go to Ward first; she doesn't like it when people walk past her. #sprecher:kit #stimmung:nachdenklich
@@ -535,6 +537,7 @@ The square, opposition, a spare tempo. My puzzles are small, but mean. #sprecher
 // ---------------------------------------------------------------- Haraldsen
 
 === haraldsen ===
+{not amplatz: -> haraldsen_unterwegs}
 {
 - not wardLektionGesehen:
     Haraldsen, I run the cable car. Go to Ward first, young one, then come to me. #sprecher:haraldsen #stimmung:laechelt
@@ -703,6 +706,22 @@ Steinitz wouldn't have found every move either. Not the first time. #sprecher:wa
 === ward_unterwegs ===
 // Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
 // solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
+{not wardLektionGesehen and tageszeit == "abend": -> ward_lektion}
+{
+- tageszeit == "morgen":
+    Eleanor Ward is standing at the table in the mountain shop, reading the weather map, a cup of tea in her hand. #sprecher:erzaehler
+    Weather first, then the board. Nine o'clock in the hut. #sprecher:ward #stimmung:nachdenklich
+- tageszeit == "tag":
+    Eleanor Ward is standing outside in the square, hands in her coat pockets, watching the children play. #sprecher:erzaehler
+    Lunch. At one I'm back in the hut. #sprecher:ward #stimmung:nachdenklich
+- else:
+    Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
+    The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich
+}
+-> END
+
+// Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
+// solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
 The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich
@@ -731,3 +750,32 @@ The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:wa
     -> END
 + [“Later.”]
     -> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== kit_unterwegs ===
+{
+- tageszeit == "morgen":
+    {kitGetroffen:Kit|A young woman in a bobble hat} is standing at the market stall, waiting for a hot chocolate. #sprecher:erzaehler
+    No cocoa, no endgame. At nine I'm in the hut. #sprecher:kit #stimmung:laechelt
+- tageszeit == "tag":
+    {kitGetroffen:Kit|A young woman in a bobble hat} is standing by the backpacks in the mountain shop, trying one on. #sprecher:erzaehler
+    Lunch. I'm not buying, just dreaming. At one in the hut. #sprecher:kit #stimmung:laechelt
+- else:
+    {kitGetroffen:Kit|A young woman in a bobble hat} is sitting on a park bench, counting squares on her knee with one finger. #sprecher:erzaehler
+    I count squares even in my sleep. Tomorrow at nine in the hut. #sprecher:kit #stimmung:nachdenklich
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== haraldsen_unterwegs ===
+{
+- tageszeit == "morgen":
+    {haraldsenGetroffen:Haraldsen|An old man with a white beard} is standing in the mountain shop, having his thermos filled. #sprecher:erzaehler
+    Coffee for the gondola. The cable car runs from nine. #sprecher:haraldsen #stimmung:laechelt
+- else:
+    {haraldsenGetroffen:Haraldsen|An old man with a white beard} is standing down at the valley station, listening to the hum of the cable. #sprecher:erzaehler
+    Gondola first, then the board. From four I'm in the hut. #sprecher:haraldsen #stimmung:laechelt
+}
+-> END

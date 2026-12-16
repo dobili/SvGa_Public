@@ -391,6 +391,15 @@ A poster on the square: “State Championship – Final at the Capital Arena”.
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === sol_unterwegs ===
-Sol is sitting on a park bench in town, her climbing rope coiled beside her, cooling her fingers on a bottle. #sprecher:erzaehler
-The summit will still be there tomorrow. #sprecher:sol #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Sol is standing in the mountain shop at the rack of ropes, checking a carabiner. #sprecher:erzaehler
+    New rope? No. The old one still holds. At ten I'm on the rock. #sprecher:sol #stimmung:laechelt
+- tageszeit == "tag":
+    Sol is standing at a beer bench eating a sandwich, chalk on her fingers. #sprecher:erzaehler
+    Lunch. At one it's back to the rock. #sprecher:sol #stimmung:laechelt
+- else:
+    Sol is sitting on a park bench in town, her climbing rope coiled beside her, cooling her fingers on a bottle. #sprecher:erzaehler
+    The summit will still be there tomorrow. #sprecher:sol #stimmung:laechelt
+}
 -> END

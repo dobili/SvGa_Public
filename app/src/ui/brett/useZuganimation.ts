@@ -89,7 +89,8 @@ export function bewegungen(
 /**
  * Merkt sich die vorige Stellung und liefert die Bewegungen, solange sie gleiten.
  *
- * Eingaben: Stellung und ihre Figuren, letzter Zug, ob animiert werden darf.
+ * Eingaben: Stellung und ihre Figuren, letzter Zug, ob animiert werden darf, Dauer des Gleitens
+ * (Voreinstellung ZUG_ANIMATION_MS; das Brettbeispiel im Dialog gleitet langsamer, 16.12.2026).
  * Ausgabe: die laufenden Bewegungen (leer, wenn nichts gleitet) und merkeGewischt: Brett.tsx
  * meldet damit das Startfeld eines per Wischen abgelegten Zuges, der dann nicht gleitet.
  * Beispiel: Bot spielt 1... e5 → [{ p, e7 → e5 }] für 220 ms, dann [].
@@ -99,6 +100,7 @@ export function useZuganimation(
   figuren: ReadonlyMap<string, string>,
   letzterZug: { von: string; nach: string } | null,
   an: boolean,
+  dauer: number = ZUG_ANIMATION_MS,
 ): { laufend: readonly Bewegung[]; merkeGewischt: (von: string) => void } {
   const vorherRef = useRef<{ fen: string; figuren: ReadonlyMap<string, string> } | null>(null);
   const gewischtRef = useRef<string | null>(null);
@@ -112,7 +114,7 @@ export function useZuganimation(
     const neu = an && letzterZug && !vonHand ? bewegungen(alt.figuren, figuren, letzterZug) : [];
     setzeLaufend(neu);
     if (neu.length === 0) return;
-    const ende = setTimeout(() => setzeLaufend([]), ZUG_ANIMATION_MS + SPUR_ABSTAND_MS * 4);
+    const ende = setTimeout(() => setzeLaufend([]), dauer + SPUR_ABSTAND_MS * 4);
     return () => clearTimeout(ende);
     // Nur bei einer neuen Stellung; die Figurenkarte entsteht bei jedem Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps

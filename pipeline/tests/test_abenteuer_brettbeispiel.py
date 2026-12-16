@@ -92,3 +92,18 @@ def test_buchbeispiel_mit_anderer_stellung_faellt_auf():
     b = next(x for x in daten["beispiele"] if x["kennung"] == "karteWaage")
     b["fen"] = "4k3/8/8/8/8/8/8/4K3 w - - 0 1"
     assert any("karteWaage" in x for x in bb.buchbefunde(daten["beispiele"]))
+
+
+def test_zielpunkte_muessen_erreichbar_sein():
+    # Zielpunkte (ziele, 16.12.2026): jedes Feld ist ein legaler Zug einer Figur des Bildes,
+    # gleich welcher Farbe (Grundstellung: Reihen 3 bis 6 für Bauern und Springer).
+    import chess
+
+    from pipeline.abenteuer.brettbeispiel_pruefung import ziel_befunde
+
+    brett = chess.Board()
+    assert ziel_befunde(brett, ["e4", "f3", "e5", "c6"]) == []
+    assert ziel_befunde(brett, ["e2", "d8"]) == [
+        "Zielpunkt e2 erreicht keine Figur",
+        "Zielpunkt d8 erreicht keine Figur",
+    ]

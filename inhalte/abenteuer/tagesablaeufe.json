@@ -5578,14 +5578,14 @@
         {
           "art": "freizeit",
           "von": 12,
-          "bis": 15,
+          "bis": 14,
           "karte": "wegMapleCedar.zedernpfad",
           "feld": [133, 6],
           "tut": "sitzt"
         },
         {
           "art": "arbeit",
-          "von": 15,
+          "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
           "feld": [82, 15],
@@ -6710,14 +6710,14 @@
         {
           "art": "freizeit",
           "von": 12,
-          "bis": 15,
+          "bis": 14,
           "karte": "mapleFalls.park",
           "feld": [19, 12],
           "tut": "sitzt"
         },
         {
           "art": "arbeit",
-          "von": 15,
+          "von": 14,
           "bis": 18,
           "karte": "mapleFalls.aussen",
           "feld": [14, 24],
@@ -7173,7 +7173,7 @@
           "tut": "steht"
         },
         {
-          "art": "freizeit",
+          "art": "arbeit",
           "von": 15,
           "bis": 17,
           "karte": "mapleFalls.aussen",
@@ -7655,7 +7655,7 @@
           "tut": "steht"
         },
         {
-          "art": "arbeit",
+          "art": "freizeit",
           "von": 8,
           "bis": 14,
           "karte": "ironwood.mamasZimmer",
@@ -7721,14 +7721,14 @@
         {
           "art": "freizeit",
           "von": 12,
-          "bis": 15,
+          "bis": 14,
           "karte": "mapleFalls.park",
           "feld": [17, 11],
           "tut": "sitzt"
         },
         {
           "art": "arbeit",
-          "von": 15,
+          "von": 14,
           "bis": 17,
           "karte": "mapleFalls.aussen",
           "feld": [5, 32],
@@ -8725,7 +8725,7 @@
           "tut": "sitzt"
         },
         {
-          "art": "freizeit",
+          "art": "arbeit",
           "von": 14,
           "bis": 18,
           "karte": "riverton.pavillon",

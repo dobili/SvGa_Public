@@ -208,8 +208,8 @@ For coins you can get cards for the road here. #sprecher:pops #stimmung:laechelt
 -> pops_laden
 
 // Kapitel 19: Pops erzählt von Mr. Odum, ohne dass man fragt (etwa eine Minute; Musik riverton.pops).
-// Location fidelity (daily routines, author's request 16.12.2026): Pops takes a short break outside the
-// station at noon and another on the platform late at night. There the dialog doesn't talk about the stand.
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Pops macht mittags eine kurze Pause vor dem
+// Bahnhof und spät abends eine auf dem Bahnsteig. Dort erzählt der Dialog nicht vom Zeitungsstand.
 === pops_unterwegs ===
 {hierKarte == "riverton.aussen" and tageszeit == "nacht":Pops stands on the platform, looking down the tracks, hands in his pockets.|Pops stands outside the station in the sun, eating a sandwich from his own stand.} #sprecher:erzaehler
 {tageszeit == "nacht":The last train's gone through. Five minutes of quiet, then I lock the papers away.|Lunch break. My wife says the stand will run off if I don't watch it. It never does.} #sprecher:pops #stimmung:laechelt

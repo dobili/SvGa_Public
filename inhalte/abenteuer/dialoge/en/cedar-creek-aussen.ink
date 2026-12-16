@@ -666,9 +666,9 @@ The coach and Sam walk ahead to the library. #sprecher:erzaehler #gehe:coachCeda
 // Abenteuer 4 (docs/spiel/34_Nach_dem_Abspann.md): Der Brief aus Mr. Teagues Postsack ging an
 // Amos Kettering, den Landvermesser, der die Strecke abgesteckt hat. Er wusste schon: „Fährt doch.“
 
-// Location fidelity (daily routines, author's request 16.12.2026): Mr. Kettering takes his lunch break on
-// the bench on the square and reads the paper in the library for a quarter of an hour in the afternoon.
-// His story moments (the team arrives, the letter) keep him at the bus stop via fest_wenn.
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Mr. Kettering macht mittags Pause auf der
+// Stammbank am Platz und liest nachmittags eine Viertelstunde Zeitung in der Bibliothek. Seine
+// Story-Momente (Team kommt, Brief) halten ihn mit fest_wenn an der Haltestelle.
 === kettering_unterwegs ===
 {hierKarte == "cedarCreek.bibliothek":Mr. Kettering stands in the reading room, reading the newspaper back to front, his cap pushed back.|Mr. Kettering stands beside the bench on the square, eating a sandwich out of wax paper.} #sprecher:erzaehler
 {hierKarte == "cedarCreek.bibliothek":Ten minutes of newspaper. I know the route by heart, the news I don't.|Lunch break. The bus can wait, it's good at that.} #sprecher:kettering #stimmung:laechelt

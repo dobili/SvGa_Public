@@ -579,6 +579,30 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Spiel, Akt 1: Maple Falls (Einzug, Haus, Park, Club)
 
+- [ ] N3487. **Ambrose erklärt die Regeln (16.12.2026, Schach-Abenteuer, dein Wunsch „Wer die
+      Regeln nicht kennt, soll trotzdem spielen können“):** Schon umgesetzt, Widerspruch genügt.
+      Fang ein neues Spiel an (Hauptmenü › Neues Spiel) und geh auf den Dachboden. Wenn Ambrose
+      erwacht ist, fragt er zuerst: „Kennst du die Regeln? Weißt du, wie die Figuren ziehen?“ mit den
+      Antworten „Ja.“, „Ein bisschen.“, „Nein.“.
+      1. Wähle **„Nein.“**: Neben dem alten Brett erscheint ein Brett aus Licht, und ein Menü: „Wie
+         ziehen die Figuren?“ (dann jede Figur einzeln oder „Alle der Reihe nach“), „Was ist das
+         Ziel?“ (Schach, Schachmatt, Patt), „Was ist die Rochade?“, „Was ist en passant?“ und „Das
+         reicht, lass uns weitermachen.“ Geh jede Erklärung durch: Zu jeder Zeile zeigt das Brett die
+         Stellung. Erst erscheinen Punkte auf den Feldern, auf die die Figur ziehen darf, mit der
+         nächsten Zeile gleitet sie sichtbar auf ihr Feld (beim Bauern auch Doppelschritt, Schlagen
+         und Umwandlung, bei der Rochade König und Turm, bei en passant verschwindet der geschlagene
+         Bauer). Beim Matt sieht man den König, der nicht mehr wegkann (rot markiert).
+      2. Nach „Das reicht“ fragt er: „Willst du es selbst versuchen?“ Mit „Lieber gleich spielen.“
+         geht es direkt zur ersten Partie; deine Startstärke ist dann 400 (bei „Ein bisschen.“ 500).
+      3. Neues Spiel mit **„Ja.“**: Ambrose fragt nach Rochade und en passant (bei „Nein“ erklärt er
+         sie am Brett), dann wie bisher nach deinen Gegnern und lässt dich zwei Matt-Aufgaben lösen.
+      4. Später kannst du ihn im Gespräch auf dem Dachboden oder am Brett im Zimmer jederzeit mit
+         „Erklär mir die Regeln noch mal.“ fragen; im Neuen Spiel+ gibt es beim Wiedersehen „Erklär
+         mir erst die Regeln.“.
+      Prüfe: Sind die Erklärungen für ein Kind verständlich und kurz genug? Stimmt jede Bewegung
+      auf dem Brett zum Satz? **Antwort:** „N3487 ok“ oder Unterpunkt mit Notiz, etwa „N3487.1:
+      Springer zu schnell“.
+
 - [ ] N3486. **Tagesabläufe Akt 1 und 2: niemand steht mehr den ganzen Tag herum (16.12.2026,
       Schach-Abenteuer, dein Auftrag „Jede Figur hat einen logischen Tagesablauf“):** Schon
       umgesetzt, Widerspruch genügt. Jede benannte Figur in Maple Falls, Cedar Creek, Riverton,
@@ -590,7 +614,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Questfiguren). Wo du wen findest (Stunden der Spieluhr):
       - **Maple Falls:** Mama holt von 15 bis 17 Uhr die Post vor dem Haus. Skater Jo isst um 12
         Uhr im Diner und sitzt ab 18 Uhr auf einer Bank im Park. Hector macht um 14 Uhr eine
-        Pause am Parkrand, um 15 Uhr vor der Tür des Diners. Lily und Owen sind von 12 bis 15 Uhr
+        Pause am Parkrand, um 15 Uhr vor der Tür des Diners. Lily und Owen sind von 12 bis 14 Uhr
         im Park. Die Herausforderer: Tom mittags im Park, nachmittags bei Opa Wolffs Hecke; Wolff
         isst um 11 Uhr im Diner und sitzt abends im Park; Oma Erna isst um 13 Uhr im Diner und
         sitzt abends auf der Bank am Schulweg; Luca lernt morgens im Park und isst abends im

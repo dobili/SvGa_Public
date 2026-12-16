@@ -556,8 +556,8 @@ I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laec
 On break. So is the clock. #sprecher:gus #stimmung:laechelt
 -> END
 
-// Location fidelity (daily routines, author's request 16.12.2026): In the evening Edna stands in the museum in
-// front of the old photos. There her dialog doesn't talk about the sales window.
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Abends steht Edna im Museum vor den alten
+// Fotos. Dort erzählt ihr Dialog nicht vom Verkaufsfenster.
 === edna_unterwegs ===
 The old lady from the hardware window stands in the museum in front of the old photos, reading glasses on her nose. #sprecher:erzaehler
 Quitting time. Tomorrow morning I'll count screws again; tonight I'm looking at the people who used to need them. #sprecher:edna #stimmung:laechelt

@@ -234,8 +234,8 @@ A rope slips, the boat nearly tips. Held just in time. #sprecher:erzaehler
 Take another look at the knots before you untie the next one. #sprecher:erzaehler
 -> END
 
-// Location fidelity (daily routines, author's request 16.12.2026): Imogen and the skipper eat lunch at the
-// inn and sit there for a while in the evening. There their dialog doesn't talk about the lock and the quay.
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Imogen und der Schiffer essen mittags im
+// Gasthaus und sitzen abends noch eine Weile dort. Dort erzählt ihr Dialog nicht von Schleuse und Kai.
 === imogen_unterwegs ===
 Imogen sits in the inn over a bowl of soup, her key ring beside the plate. #sprecher:erzaehler
 {tageszeit == "abend":Quitting time. The lock is asleep, the board's still hanging outside. I'll be back there first thing tomorrow.|Lunch. The lock can wait, and so can the board. Come and find me at the board later.} #sprecher:imogen #stimmung:laechelt

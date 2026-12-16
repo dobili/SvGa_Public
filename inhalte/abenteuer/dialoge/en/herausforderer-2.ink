@@ -86,6 +86,9 @@ VAR siegeHerausfordererRonja = 0
 VAR partienHerausfordererRonja = 0
 VAR remisHerausfordererRonja = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -103,7 +106,7 @@ VAR remisHerausfordererRonja = 0
 
 === bot_henry_erst ===
 ~ getroffenBotHenry = true
-On the basketball court a boy stands with a ball at his feet. When he sees you, he grins. #sprecher:erzaehler
+{amplatz:On the basketball court a boy stands with a ball at his feet.|A boy bounces a ball from one hand to the other.} When he sees you, he grins. #sprecher:erzaehler
 I'm Henry. My brother Luis takes forever to think. I'd rather checkmate you right away. #sprecher:botHenry #stimmung:laechelt
 Check, check, check, and then mate. That's how I picture it. #sprecher:botHenry #stimmung:laechelt
 Most of the time I don't even get to the first check. Then my king suddenly stands funny. #sprecher:botHenry #stimmung:laechelt
@@ -593,7 +596,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_herr_wolff_erst ===
 ~ getroffenBotHerrWolff = true
-An elderly gentleman with garden shears nods to you over the hedge. #sprecher:erzaehler
+{amplatz:An elderly gentleman with garden shears nods to you over the hedge.|An elderly gentleman in a straw hat gives you a friendly nod.} #sprecher:erzaehler
 {tageszeit == "morgen":Wolff, good morning.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, good evening.|Wolff, good day.}} My great-grandfather came here from Germany a hundred years ago. #sprecher:botHerrWolff #stimmung:laechelt
 In his suitcase he had three shirts and a chessboard. I still have the board. #sprecher:botHerrWolff #stimmung:laechelt
 I play without tricks, I just go for it. My grandson Tom charges ahead; I don't. #sprecher:botHerrWolff #stimmung:laechelt

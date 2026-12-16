@@ -25,6 +25,9 @@ VAR nadelMapleFalls = 0
 VAR endeAkt1Gesehen = false
 VAR nadelIronwood = 0
 VAR hectorGetroffen = false
+// Ortstreue: die App setzt amplatz und hierKarte beim Ansprechen (regeln/ortstreue.ts, dialogvariablen.ts).
+VAR amplatz = true
+VAR hierKarte = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -46,6 +49,7 @@ EXTERNAL beginneSimultan(kennung)
 EXTERNAL gibFund(kennung)
 
 === hector ===
+{not amplatz: -> hector_unterwegs}
 {
 - epilogGesehen and not pachtFertig: -> pacht
 - pachtFertig: -> hector_e
@@ -54,6 +58,14 @@ EXTERNAL gibFund(kennung)
 - nadelMapleFalls > 0 and dinerAbendErlebt: -> hector_b
 - else: -> hector_a
 }
+
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Hector macht nachmittags eine kurze Pause,
+// erst am Rand des Parks, dann vor der Tür des Diners. Dort erzählt der Dialog nicht von der
+// Theke, sondern diese kurze Fassung (app/src/abenteuer/regeln/ortstreue.ts, Ortsvariablen).
+=== hector_unterwegs ===
+{hierKarte == "mapleFalls.park":Hector steht am Rand des Parks, die Schürze noch um, und blinzelt in die Sonne.|Hector steht vor der Tür des Diners, die Schürze noch um, und trinkt einen Kaffee im Stehen.} #sprecher:erzaehler
+{hierKarte == "mapleFalls.park":Zehn Minuten ohne Fett in der Luft. Dann zurück an den Grill.|Fünf Minuten Luft. Drinnen warten gleich wieder die Pfannkuchen.} #sprecher:hector #stimmung:laechelt
+-> END
 
 === hector_a ===
 {hectorGetroffen:

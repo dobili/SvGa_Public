@@ -685,10 +685,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 12,
           "karte": "mapleFalls.park",
           "feld": [7, 22],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 15,
+          "karte": "mapleFalls.aussen",
+          "feld": [46, 26],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 15,
+          "bis": 19,
+          "karte": "mapleFalls.park",
+          "feld": [7, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "mapleFalls.park",
+          "feld": [15, 24],
+          "tut": "sitzt"
         },
         {
           "art": "zuhause",
@@ -738,25 +762,49 @@
           "art": "nacht",
           "von": 2,
           "bis": 6,
+          "karte": "mapleFalls.diner",
+          "feld": [7, 8],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 6,
+          "bis": 11,
           "karte": "mapleFalls.aussen",
           "feld": [38, 37],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 11,
+          "bis": 13,
+          "karte": "mapleFalls.diner",
+          "feld": [7, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
           "karte": "mapleFalls.aussen",
           "feld": [38, 37],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "mapleFalls.park",
+          "feld": [1, 12],
+          "tut": "sitzt"
+        },
+        {
           "art": "nacht",
           "von": 21,
           "bis": 23,
-          "karte": "mapleFalls.aussen",
-          "feld": [38, 37],
-          "tut": "steht"
+          "karte": "mapleFalls.diner",
+          "feld": [7, 8],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -829,10 +877,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 11,
           "karte": "mapleFalls.park",
           "feld": [36, 9],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "mapleFalls.aussen",
+          "feld": [44, 26],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "mapleFalls.park",
+          "feld": [36, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "mapleFalls.park",
+          "feld": [22, 23],
+          "tut": "sitzt"
         },
         {
           "art": "zuhause",
@@ -886,25 +958,41 @@
           "art": "nacht",
           "von": 2,
           "bis": 6,
+          "karte": "mapleFalls.diner",
+          "feld": [7, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 13,
           "karte": "mapleFalls.park",
           "feld": [30, 25],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 13,
+          "bis": 15,
+          "karte": "mapleFalls.diner",
+          "feld": [7, 8],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 15,
+          "bis": 19,
           "karte": "mapleFalls.park",
           "feld": [30, 25],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
+          "art": "freizeit",
+          "von": 19,
           "bis": 23,
-          "karte": "mapleFalls.park",
-          "feld": [30, 25],
-          "tut": "steht"
+          "karte": "mapleFalls.aussen",
+          "feld": [55, 23],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -1094,6 +1182,30 @@
         {
           "art": "freizeit",
           "von": 7,
+          "bis": 11,
+          "karte": "mapleFalls.aussen",
+          "feld": [50, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "mapleFalls.park",
+          "feld": [9, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "mapleFalls.aussen",
+          "feld": [40, 36],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "mapleFalls.aussen",
           "feld": [50, 28],
@@ -2343,8 +2455,33 @@
       "bloecke": [
         {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 6,
+          "bis": 14,
+          "karte": "mapleFalls.diner",
+          "feld": [6, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 15,
+          "karte": "mapleFalls.park",
+          "feld": [5, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 15,
+          "bis": 16,
+          "karte": "mapleFalls.aussen",
+          "feld": [33, 24],
+          "tut": "steht",
+          "blick": "unten"
+        },
+        {
+          "art": "arbeit",
+          "von": 16,
+          "bis": 6,
           "karte": "mapleFalls.diner",
           "feld": [6, 3],
           "tut": "steht"
@@ -2886,6 +3023,22 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "mapleFalls.aussen",
+          "feld": [14, 24],
+          "tut": "sitzt am Boden"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 15,
+          "karte": "mapleFalls.park",
+          "feld": [19, 12],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 15,
           "bis": 18,
           "karte": "mapleFalls.aussen",
           "feld": [14, 24],
@@ -3202,10 +3355,19 @@
         {
           "art": "arbeit",
           "von": 9,
-          "bis": 17,
+          "bis": 15,
           "karte": "mapleFalls.wohnzimmer",
           "feld": [16, 7],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 15,
+          "bis": 17,
+          "karte": "mapleFalls.aussen",
+          "feld": [4, 26],
+          "tut": "steht",
+          "blick": "oben"
         },
         {
           "art": "freizeit",
@@ -3213,8 +3375,7 @@
           "bis": 21,
           "karte": "mapleFalls.wohnzimmer",
           "feld": [18, 7],
-          "tut": "steht",
-          "blick": "unten"
+          "tut": "steht"
         },
         {
           "art": "nacht",
@@ -3222,8 +3383,7 @@
           "bis": 1,
           "karte": "mapleFalls.wohnzimmer",
           "feld": [18, 7],
-          "tut": "steht",
-          "blick": "unten"
+          "tut": "steht"
         },
         {
           "art": "schlaf",
@@ -3236,12 +3396,11 @@
           "bis": 6,
           "karte": "mapleFalls.wohnzimmer",
           "feld": [18, 7],
-          "tut": "steht",
-          "blick": "unten"
+          "tut": "steht"
         }
       ],
       "questorte": ["mapleFalls.wohnzimmer"],
-      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen"
+      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen) oder (dinerLilyOffen und nicht dinerLos) oder (epilogGesehen und nicht postGesehen)"
     },
     "ngata": {
       "ort": "sternwarte",
@@ -3607,6 +3766,22 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "mapleFalls.aussen",
+          "feld": [5, 32],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 15,
+          "karte": "mapleFalls.park",
+          "feld": [17, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 15,
           "bis": 17,
           "karte": "mapleFalls.aussen",
           "feld": [5, 32],
@@ -4249,18 +4424,34 @@
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "mapleFalls.park",
           "feld": [16, 24],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 16,
-          "bis": 21,
+          "von": 12,
+          "bis": 13,
+          "karte": "mapleFalls.diner",
+          "feld": [7, 8],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
           "karte": "mapleFalls.park",
           "feld": [16, 24],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "mapleFalls.park",
+          "feld": [17, 12],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -6551,10 +6742,26 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 10,
+          "karte": "mapleFalls.park",
+          "feld": [17, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 10,
+          "bis": 17,
           "karte": "mapleFalls.aussen",
           "feld": [34, 12],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 21,
+          "karte": "mapleFalls.diner",
+          "feld": [7, 11],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",

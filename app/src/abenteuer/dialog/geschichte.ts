@@ -58,6 +58,8 @@ export interface Wirkungen {
    * regeln/selbsteinschaetzung.ts): setzt die Startstärke sofort, vor `beginnePartie`.
    */
   readonly schaetzeStaerke?: (punkte: number) => void;
+  /** Einsteiger (16.12.2026): 0 kennt die Regeln nicht (Start 400), 1 ein bisschen (500). */
+  readonly schaetzeEinsteiger?: (stufe: number) => void;
 }
 
 /** Werte, die über Szenen hinweg gelten (Spielstand, Feld dialogvariablen). */
@@ -191,6 +193,11 @@ export class Geschichte {
     this.story.BindExternalFunction(
       "schaetzeStaerke",
       (punkte: number) => wirkungen.schaetzeStaerke?.(punkte),
+      false,
+    );
+    this.story.BindExternalFunction(
+      "schaetzeEinsteiger",
+      (stufe: number) => wirkungen.schaetzeEinsteiger?.(stufe),
       false,
     );
     this.story.BindExternalFunction(

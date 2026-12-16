@@ -757,6 +757,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Sternwarte, Pelikaninsel, Jahrmarkt, die Läden in Silicon Bay). Hör hin: Ist Ghost Town so
       richtig leer und unheimlich? **Antwort:** „N3482 ok“, „Ghost Town mit Musik“ oder Ort und was
       stört.
+- [ ] N3483. **Startstärke für Leser, die die Regeln nicht kennen (16.12.2026, Schach-Abenteuer,
+      dein Nachtrag zur Regelerklärung):** Schon umgesetzt, Widerspruch genügt. Sagt der Leser bei
+      Ambrose auf dem Dachboden, er kenne die Regeln gar nicht, startet er mit 400 statt mit dem
+      bisher schwächsten Wert der Selbsteinschätzung; „ein bisschen“ ergibt 500. Tiefer geht es
+      nicht sinnvoll: Unter 400 spielt die Engine nicht mehr erkennbar schwächer, und Gegner mit
+      Abschlag (Zane, Juno) stehen dann schon an der untersten Stufe. Die Frage im Dialog schreibt
+      die Sitzung, die Ambroses Regelerklärung baut. Probier es mit einem neuen Spielstand: Sind
+      Zane, Juno und Ambroses erste Partie für jemanden, der gerade die Gangart lernt, schaffbar?
+      **Antwort:** „N3483 ok“, „tiefer“ oder „höher“ mit Gegner.
 - [ ] N2658. **Akt 4, Schwierigkeit:** Sperre am Diner vor der Bergstraße (Zoe, Endspiel mit einem
       Bauern mehr gewinnen, Remis zählt als Fehlversuch): zu schwer?
       **Rückmeldung:** „N2658 ok“ oder eine Notiz.

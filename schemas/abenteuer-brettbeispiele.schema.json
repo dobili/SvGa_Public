@@ -64,6 +64,11 @@
                 "type": "integer",
                 "minimum": 0
               },
+              "ziele": {
+                "description": "Zielfelder als Punkte (16.12.2026, Regelerklärung bei Ambrose: wohin eine Figur ziehen kann); jedes Feld ist ein Zug einer Figur des Bildes (brettbeispiel_pruefung.py)",
+                "type": "array",
+                "items": { "$ref": "#/$defs/feldname" }
+              },
               "pfeile": {
                 "type": "array",
                 "items": {

@@ -35,6 +35,8 @@ const PAUSE_HOECHSTENS = 2;
 /** Spanne, in der der Feierabend der meisten Figuren liegen soll (Stunden). */
 const FEIERABEND_FRUEHESTENS = 17;
 const FEIERABEND_SPAETESTENS = 18;
+/** Anteil der Arbeitsenden, ab dem der Feierabend im Licht sichtbar sein soll (Teilzeit zählt nicht). */
+const FRUEHE_ENDEN_ANTEIL = 0.1;
 
 /**
  * Feierabend je Figur: Ende eines Arbeitsblocks mit festem Ende (nicht rund um die Uhr), nach dem
@@ -59,6 +61,16 @@ function feierabendDerMeisten(): number {
     if (enden.filter((e) => e <= s).length * 2 > enden.length) return s;
   }
   throw new Error("Kein Feierabend in tagesablaeufe.json");
+}
+
+/**
+ * Frühester Feierabend, der nicht nur eine Ausnahme ist: das Ende, vor dem höchstens ein Zehntel
+ * der Arbeitenden gegangen ist. Seit 16.12.2026 arbeiten einzelne Figuren nur bis mittags (Teilzeit,
+ * Schulkinder); deren Ende um 12 Uhr ist kein Zeichen für den Abend.
+ */
+function fruehesterFeierabend(): number {
+  const enden = [...arbeitsenden()].sort((a, b) => a - b);
+  return enden[Math.floor(enden.length * FRUEHE_ENDEN_ANTEIL)] ?? STUNDEN_JE_TAG;
 }
 
 /** Relative Leuchtdichte nach WCAG eines Kanals 0..1. */
@@ -89,7 +101,7 @@ describe("Tageslicht nach der Spieluhr", () => {
 
   it("ab dem Feierabend der meisten Figuren klar anders als mittags", () => {
     const feierabend = feierabendDerMeisten();
-    const erste = Math.min(...arbeitsenden());
+    const erste = fruehesterFeierabend();
     // Feierabend der meisten zwischen 17 und 18 Uhr (16.12.2026: viele Abläufe arbeiten bis 18);
     // das Licht ist auf 17 Uhr eingestellt und wird danach nur dunkler.
     expect(feierabend).toBeGreaterThanOrEqual(FEIERABEND_FRUEHESTENS);

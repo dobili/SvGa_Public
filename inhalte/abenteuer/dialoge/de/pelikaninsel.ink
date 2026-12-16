@@ -16,12 +16,16 @@ VAR coralGetroffen = false
 VAR muschelGeschenkt = false
 VAR leuchtfeuerAuftrag = false
 VAR leuchtfeuerAn = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
+VAR tageszeit = "tag"
 VAR gefundenFinchBauerH = false
 // Zähl-Merker der Sammelstücke (Chaos-Prüfung, 14.11.2026): gesetzt erst zusammen mit dem
 // Zähler und dem Fund, damit Abbrechen oder Neuladen kein Stück verliert.
 VAR finchBauerHGezaehlt = false
 
 === delphine ===
+{not amplatz: -> delphine_unterwegs}
 {delphineGetroffen:
     Der Wind dreht. Morgen kommt die Fähre später. #sprecher:delphine #stimmung:nachdenklich
     -> END
@@ -32,6 +36,7 @@ Empfang gibt es keinen, das Internet kommt nicht über das Wasser. Uns fehlt nic
 -> END
 
 === old_pete ===
+{not amplatz: -> old_pete_unterwegs}
 {netzeBestanden:
     Das Netz hält wieder. Den Turm aus Treibholz hab ich dir ans Gestell gelegt. #sprecher:oldPete #stimmung:laechelt
     -> END
@@ -62,6 +67,7 @@ Netze hängen zum Trocknen am Gestell. In einem ist ein Loch, groß wie eine Fau
 -> END
 
 === coral ===
+{not amplatz: -> coral_unterwegs}
 {coralGetroffen and muschelGeschenkt:
     Ich hab schon siebzehn Muscheln. Die achtzehnte ist eine Dame, die versteckt sich. #sprecher:coral #stimmung:laechelt
     -> END
@@ -129,3 +135,48 @@ An einem Pfahl hängt ein kleiner Fink aus Blech. Darunter im Sand steckt ein we
 ~ gibFund("finchBauerH")
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== delphine_unterwegs ===
+{
+- tageszeit == "tag":
+    {delphineGetroffen:Delphine|Eine Frau in Ölzeug} steht bei den Fässern und isst geräucherten Fisch aus der Hand. #sprecher:erzaehler
+    Mittag. Der Fisch von heute früh. Gleich bin ich wieder am Wasser. #sprecher:delphine #stimmung:laechelt
+- else:
+    {delphineGetroffen:Delphine|Eine Frau in Ölzeug} steht im Pfahlhaus am Ofen und flickt ein Netz, das über ihren Arm hängt. #sprecher:erzaehler
+    Abends kommt das Netz in die Stube. Der Wind draußen braucht mich nicht. #sprecher:delphine #stimmung:nachdenklich
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== old_pete_unterwegs ===
+{
+- tageszeit == "morgen":
+    {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht am Poller und sieht zur Fähre hinüber. #sprecher:erzaehler
+    Erst gucken, wer kommt. Dann die Netze. #sprecher:oldPete #stimmung:laechelt
+- tageszeit == "tag":
+    {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht bei den Fässern und schält einen Apfel mit dem Taschenmesser. #sprecher:erzaehler
+    Mittag. Um eins hänge ich wieder an den Netzen. #sprecher:oldPete #stimmung:laechelt
+- tageszeit == "abend":
+    {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht am Leuchtfeuer und sieht aufs Wasser hinaus. #sprecher:erzaehler
+    Abends zähle ich die Boote, die heimkommen. Heute alle. #sprecher:oldPete #stimmung:laechelt
+- else:
+    {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht im Pfahlhaus am runden Tisch und mischt ein Kartenspiel. #sprecher:erzaehler
+    Nachts spiel ich Karten gegen mich selbst. Ich verliere immer knapp. #sprecher:oldPete #stimmung:lacht
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== coral_unterwegs ===
+{
+- tageszeit == "tag":
+    {coralGetroffen:Coral|Ein Mädchen mit nassen Knien} steht bei den Fässern und isst ein Butterbrot, Sand an den Fingern. #sprecher:erzaehler
+    Mittagspause. Die Muscheln laufen nicht weg. Fast nie. #sprecher:coral #stimmung:laechelt
+- else:
+    {coralGetroffen:Coral|Ein Mädchen mit nassen Knien} steht im Pfahlhaus und legt Muscheln in einer Reihe auf den Boden. #sprecher:erzaehler
+    Abends sortiere ich. Morgen früh geh ich wieder ins Watt. #sprecher:coral #stimmung:laechelt
+}
+-> END

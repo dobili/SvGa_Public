@@ -69,8 +69,10 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 VAR ablauf = "szene"
 === kowalczyk ===
+{not amplatz: -> kowalczyk_unterwegs}
 {kowalczykGetroffen:
     {~In Silicon Bay parkt keiner. Da fährt alles von allein.|Erst die Figuren raus. Dann die Dame.|Ich fahr gleich weiter. Neun Stunden bis zur Küste.} #sprecher:kowalczyk #stimmung:laechelt
     -> END
@@ -460,4 +462,20 @@ Wärm dich noch mal auf, dann gehen wir live. Ich bin hier, bis der Akku leer is
 === kiki_unterwegs ===
 {ablauf == "nacht": Kiki sitzt vor der Raststätte auf einer Bank, die grüne Mütze tief im Gesicht, und scrollt durch die Kommentare.|Kiki sitzt auf einer Bank an der Glasbrücke, das Ringlicht zusammengeklappt neben sich, und trinkt eine Limo.} #sprecher:erzaehler
 Stream ist aus. Der Chat schläft. Fast. #sprecher:kiki #stimmung:lacht
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== kowalczyk_unterwegs ===
+{
+- tageszeit == "morgen":
+    {kowalczykGetroffen:Kowalczyk|Eine Fernfahrerin mit Armen wie Big Joe} steht im Rasthaus am Kaffeeautomaten und wartet auf den zweiten Becher. #sprecher:erzaehler
+    Der erste Becher ist für die Augen. Der zweite für den Kopf. #sprecher:kowalczyk #stimmung:laechelt
+- tageszeit == "tag":
+    {kowalczykGetroffen:Kowalczyk|Eine Fernfahrerin mit Armen wie Big Joe} steht im Rasthaus am Tisch und isst eine Bockwurst aus der Hand. #sprecher:erzaehler
+    Mittag. Danach fahr ich weiter. Oder auch nicht. #sprecher:kowalczyk #stimmung:laechelt
+- else:
+    {kowalczykGetroffen:Kowalczyk|Eine Fernfahrerin mit Armen wie Big Joe} steht in der Waschhalle bei den Reifen und tritt prüfend gegen einen. #sprecher:erzaehler
+    Abends prüf ich die Reifen. Neun Stunden bis zur Küste, da will ich keine Überraschung. #sprecher:kowalczyk #stimmung:neutral
+}
 -> END

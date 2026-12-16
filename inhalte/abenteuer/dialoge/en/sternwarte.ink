@@ -110,6 +110,12 @@ Lucía sits outside on a bench on the rocky ledge, the star chart on her knees, 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ngata_unterwegs ===
-Dr. Ngata sits outside on the bench by the rocky ledge, the radio turned down low in her lap. #sprecher:erzaehler
-Chile will check in later. Until then, the sky belongs to us. #sprecher:ngata #stimmung:laechelt
+{
+- tageszeit == "tag":
+    Dr. Ngata is standing outside on the rocky point by a flat stone, eating a sandwich, the radio on her belt. #sprecher:erzaehler
+    Lunch. Chile's asleep now. At one I'm back in the dome. #sprecher:ngata #stimmung:laechelt
+- else:
+    Dr. Ngata sits outside on the bench by the rocky ledge, the radio turned down low in her lap. #sprecher:erzaehler
+    Chile will check in later. Until then, the sky belongs to us. #sprecher:ngata #stimmung:laechelt
+}
 -> END

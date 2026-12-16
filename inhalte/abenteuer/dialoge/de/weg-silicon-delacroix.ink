@@ -62,6 +62,7 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 // Spieltest Akt 3 (Bündel C): Mama ist vor dir an Bord gegangen; ohne diesen Eingang stand sie
 // plötzlich neben dir, ohne dass jemand sie erwähnt. Eingang der Karte, wenn noch nicht gesehen.
 === an_bord ===
@@ -402,8 +403,14 @@ Schau dir die drei Zettel noch einmal an. Das Brett hängt fest, es wartet. #spr
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === guidry_unterwegs ===
-Mr. Guidry sitzt auf einer Sitzreihe an Deck, die Gummistiefel neben sich, und reibt sich das Kreuz. #sprecher:erzaehler
-Die Säcke liegen. Jetzt liege ich auch ein bisschen. #sprecher:guidry #stimmung:nachdenklich
+{
+- tageszeit == "morgen" or tageszeit == "tag":
+    Mr. Guidry steht in der Deichhütte am Tisch und trinkt Kaffee aus einer Blechtasse. #sprecher:erzaehler
+    Erst Kaffee, dann Säcke. Die Säcke warten, der Kaffee nicht. #sprecher:guidry #stimmung:nachdenklich
+- else:
+    Mr. Guidry sitzt auf einer Sitzreihe an Deck, die Gummistiefel neben sich, und reibt sich das Kreuz. #sprecher:erzaehler
+    Die Säcke liegen. Jetzt liege ich auch ein bisschen. #sprecher:guidry #stimmung:nachdenklich
+}
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt schiffskoch zu manchen Stunden
@@ -411,6 +418,12 @@ Die Säcke liegen. Jetzt liege ich auch ein bisschen. #sprecher:guidry #stimmung
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schiffskoch_unterwegs ===
-Mr. Ruiz sitzt draußen auf einer Sitzreihe vor dem Salon, die Kochmütze neben sich, und isst seine eigene Suppe. #sprecher:erzaehler
-Die Kombüse ist zu. Die Suppe zieht über Nacht. #sprecher:schiffskoch #stimmung:laechelt
+{
+- tageszeit == "tag":
+    Mr. Ruiz steht am Steg am Deich, die Schürze noch umgebunden, und sieht aufs Wasser. #sprecher:erzaehler
+    Pause. Zwanzig Minuten ohne Zwiebeln. #sprecher:schiffskoch #stimmung:laechelt
+- else:
+    Mr. Ruiz sitzt draußen auf einer Sitzreihe vor dem Salon, die Kochmütze neben sich, und isst seine eigene Suppe. #sprecher:erzaehler
+    Die Kombüse ist zu. Die Suppe zieht über Nacht. #sprecher:schiffskoch #stimmung:laechelt
+}
 -> END

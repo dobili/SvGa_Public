@@ -49,6 +49,7 @@ VAR abschiedGesehen = false
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
 VAR spruchkarteErklaert = false
 VAR tageszeit = "tag"
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -83,6 +84,7 @@ The path leads back into the canyon, to the rock arch. #sprecher:erzaehler
 // ---------------------------------------------------------------- Buck an der Tankstelle
 
 === buck ===
+{not amplatz: -> buck_unterwegs}
 {
 - not buckGetroffen: -> buck_erstes_treffen
 - not buckSpielt or ausgangDesertSpringsBuck == "" or ausgangDesertSpringsBuck == "abgebrochen": -> buck_angebot
@@ -355,3 +357,19 @@ I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmun
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
 The road shimmers. After an hour a diner appears, a silver car by the roadside. We'll stop for gas there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
 ->->
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== buck_unterwegs ===
+{
+- tageszeit == "morgen":
+    {buckGetroffen:Buck|A man with a toothpick} is standing by the pumps at the gas station, watching the numbers. #sprecher:erzaehler
+    Gas first, then chess. From nine the board's on the hood. #sprecher:buck #stimmung:laechelt
+- tageszeit == "tag":
+    {buckGetroffen:Buck|A man with a toothpick} is standing at the fridge in the gas station shop, holding a cold bottle to the back of his neck. #sprecher:erzaehler
+    Midday heat. At one the board's back outside. #sprecher:buck #stimmung:lacht
+- else:
+    {buckGetroffen:Buck|A man with a toothpick} is standing outside the diner, chewing on his toothpick. #sprecher:erzaehler
+    Done for the day. The board sleeps in the pickup. Tomorrow at nine again. #sprecher:buck #stimmung:laechelt
+}
+-> END

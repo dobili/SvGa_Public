@@ -84,6 +84,7 @@ VAR revancheDesertSprings = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 VAR reiheDotFehlerfrei = false
 
 // ---------------------------------------------------------------- Vor der Versöhnung
@@ -417,6 +418,7 @@ You know who you'll send it to. #sprecher:erzaehler
 // ---------------------------------------------------------------- Dot
 
 === dot ===
+{not amplatz: -> dot_unterwegs}
 {
 - not versoehnungGesehen: -> dot_vorher
 - not reiheTomasBestanden: -> dot_warten
@@ -606,8 +608,14 @@ Mira's waiting for her club match. But first something else. #sprecher:dot #stim
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === mira_unterwegs ===
-Mira is sitting on the bench by the platform, knees drawn up, turning a stone in her hand. #sprecher:erzaehler
-Not now. I'm thinking. #sprecher:mira #stimmung:neutral
+{
+- tageszeit == "tag":
+    Mira is standing outside the diner, eating fries from a paper bag one at a time without looking. #sprecher:erzaehler
+    Lunch. I think while I eat. #sprecher:mira #stimmung:neutral
+- else:
+    Mira is sitting on the bench by the platform, knees drawn up, turning a stone in her hand. #sprecher:erzaehler
+    Not now. I'm thinking. #sprecher:mira #stimmung:neutral
+}
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt tomas zu manchen Stunden
@@ -615,8 +623,17 @@ Not now. I'm thinking. #sprecher:mira #stimmung:neutral
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tomas_unterwegs ===
-Tomás is sitting on the bench by the platform, wiping oil off his hands with a rag that's oilier than his hands. #sprecher:erzaehler
-Quitting time. The engines are cooling down, and so am I. #sprecher:tomas #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Tomás is standing at the coffee machine in the gas station, waiting for the cup to fill. #sprecher:erzaehler
+    Without coffee nothing starts around here. From seven I'm in the garage. #sprecher:tomas #stimmung:laechelt
+- tageszeit == "tag":
+    Tomás is standing outside the diner, eating a burger out of his hand, oil on his fingers. #sprecher:erzaehler
+    Lunch. The garage opens again at one. #sprecher:tomas #stimmung:laechelt
+- else:
+    Tomás is sitting on the bench by the platform, wiping oil off his hands with a rag that's oilier than his hands. #sprecher:erzaehler
+    Quitting time. The engines are cooling down, and so am I. #sprecher:tomas #stimmung:laechelt
+}
 -> END
 
 // Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Tomás muss geschlagen werden, bevor
@@ -638,3 +655,19 @@ Quitting time. The engines are cooling down, and so am I. #sprecher:tomas #stimm
     -> END
 + [“Later.”]
     -> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== dot_unterwegs ===
+{
+- tageszeit == "morgen":
+    {dotGetroffen:Dot|An old lady in hair curlers} is standing at the bus stop with a bundle of letters, looking down the road. #sprecher:erzaehler
+    The bus takes the post, dear. From eight I'm in the garage. #sprecher:dot #stimmung:laechelt
+- tageszeit == "tag":
+    {dotGetroffen:Dot|An old lady in hair curlers} is standing at the newspaper rack in the gas station, reading the chess column without buying the paper. #sprecher:erzaehler
+    Lunch. I'll be back in the garage in a minute, dear. #sprecher:dot #stimmung:laechelt
+- else:
+    {dotGetroffen:Dot|An old lady in hair curlers} is standing by the motel, looking up at the evening sky. #sprecher:erzaehler
+    I don't write moves in the evening, dear. In the evening I think them. Tomorrow morning in the garage. #sprecher:dot #stimmung:laechelt
+}
+-> END

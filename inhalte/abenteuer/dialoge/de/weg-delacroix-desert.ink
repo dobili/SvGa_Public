@@ -453,6 +453,15 @@ Unter seinem Fuß ist ein Feld eingebrannt. #sprecher:erzaehler
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === holloway_unterwegs ===
-Mrs. Holloway sitzt auf einer Bank zwischen den Kakteen, den Sonnenschild tief in der Stirn, und liest in ihrer Landkarte. #sprecher:erzaehler
-Wasser holen ist für morgens. Jetzt wird Karte gelesen. #sprecher:holloway #stimmung:lacht
+{
+- tageszeit == "morgen":
+    Mrs. Holloway steht im Wartesaal am Ofen und wärmt sich die Hände, die Flasche schon gefüllt. #sprecher:erzaehler
+    Morgens ist der Canyon kalt. Erst warm werden, dann laufen. #sprecher:holloway #stimmung:laechelt
+- tageszeit == "tag":
+    Mrs. Holloway steht am Wegweiser beim Felsbogen und isst einen Apfel. #sprecher:erzaehler
+    Mittag am Wegweiser. Er zeigt in drei Richtungen, ich gehe in eine. #sprecher:holloway #stimmung:lacht
+- else:
+    Mrs. Holloway sitzt auf einer Bank zwischen den Kakteen, den Sonnenschild tief in der Stirn, und liest in ihrer Landkarte. #sprecher:erzaehler
+    Wasser holen ist für morgens. Jetzt wird Karte gelesen. #sprecher:holloway #stimmung:lacht
+}
 -> END

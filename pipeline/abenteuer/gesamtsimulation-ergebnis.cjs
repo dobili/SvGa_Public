@@ -180,6 +180,8 @@ function spieleFolge(welt, st, f) {
     const ausgang = spielePartieform(welt, st, f.partieform);
     return { art: "partieform", kennung: f.partieform, ausgang };
   }
+  if (f.lebendschach)
+    return { art: "lebendschach", kennung: f.lebendschach, ausgang: "gewonnen" };
   if (f.partie)
     return {
       art: "partie",
@@ -192,6 +194,7 @@ function spieleFolge(welt, st, f) {
 /** Der Knoten der Rückmeldung: `danach` aus den Daten, sonst der Dialog, der begann; nicht nach Abbruch. */
 function rueckmeldeknoten(welt, f, ergebnis) {
   if (ergebnis.ausgang === "abgebrochen") return null;
+  if (ergebnis.art === "lebendschach") return welt.lebendschachEnde[ergebnis.kennung] || null;
   const danach =
     ergebnis.art === "runde"
       ? welt.rundenDanach[ergebnis.kennung]

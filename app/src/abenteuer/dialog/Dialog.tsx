@@ -77,6 +77,7 @@ export function Dialog({
   beiEnde,
   beiZeile,
   buehneWartet = false,
+  abbrechen,
   andereHoeren,
 }: {
   readonly json: string;
@@ -94,6 +95,8 @@ export function Dialog({
   readonly beiZeile?: (tags: Readonly<Record<string, string>>) => void;
   /** Ein geführter Weg läuft (`#gehe`, oberwelt/useBuehne.ts): „Weiter“ und Wahlen warten. */
   readonly buehneWartet?: boolean;
+  /** Beim Warten auf ein Fahrzeug (Befund 8, 14.12.2026): Knopf „Abbrechen“ beendet das Gespräch. */
+  readonly abbrechen?: () => void;
   /**
    * Hört außer dem Helden jemand zu (Figur in Hörweite, Begleiter; oberwelt/hoerweite.ts)? Dann
    * flüstert der Geist auch als Erster (Bündel 7, 7.12.2026). Ohne Angabe (Partiemomente) nur nach
@@ -269,6 +272,22 @@ export function Dialog({
         >
           {zeile?.text ?? ""}
         </p>
+        {/* Nur bei selbst gewählten Fahrten (`>abbrechbar`, Befund S2 15.12.2026): eigener Knopf auf
+          der Gegenseite von „Weiter“, damit gewohntes Tippen nicht abbricht. */}
+        {abbrechen && (
+          <button
+            type="button"
+            className="abenteuer-dialog-abbrechen"
+            data-testid="abenteuer-dialog-abbrechen"
+            onClick={() => {
+              abbrechen();
+              tonregie.dialogBeendet();
+              beiEnde(geschichte.variablen());
+            }}
+          >
+            {tSpiel("dialog.abbrechen")}
+          </button>
+        )}
         {schritt.art === "wahl" ? (
           <div className="abenteuer-dialog-wahlen">
             {schritt.wahlen.map((wahl, i) => (

@@ -68,6 +68,11 @@
           "type": "string",
           "pattern": "^klang/[a-z0-9._-]+\\.(ogg|m4a)$"
         },
+        "geraeusch_nacht": {
+          "description": "Nachtfassung des Dauergeräuschs (15.12.2026, Ghost Town mit Grillen): spielt statt `geraeusch`, wenn die Karte nachts (Spieluhr) betreten wird; fehlt sie, bleibt `geraeusch`",
+          "type": "string",
+          "pattern": "^klang/[a-z0-9._-]+\\.(ogg|m4a)$"
+        },
         "teilchen": {
           "description": "Teilchen über der Karte (Atmosphäre T8): staub (im Lichtstreifen), sternschnuppen (selten), nebel (ziehende Schwaden), regen (Port Delacroix, RO21; Riverton im Herbst); Winterkarten haben Schnee",
           "enum": ["staub", "sternschnuppen", "nebel", "regen"]

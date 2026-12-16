@@ -11,9 +11,21 @@
  * Abhängigkeiten: teilbild.ts (Adresse der Website).
  */
 import { TEILADRESSE } from "./teilbild";
+import { SPIELDOMAIN } from "../../../android/twabeschreibung";
+import { fassung, nurSpiel, type Fassung } from "../../../pwa/fassung";
 
 /** Die Seite, auf der ein Neuling die App bekommt. */
 export const WEITERGABE_ADRESSE = `https://${TEILADRESSE}/installieren/`;
+/** In der Spielfassung Chessfare: die Spielseite mit „Spielen“ und Installieren (kein Buch). */
+export const SPIELWEITERGABE_ADRESSE = `https://${SPIELDOMAIN}/`;
+
+/**
+ * Adresse zum Weitergeben in dieser Fassung (Auftrag des Autors 14.12.2026: Chessfare verweist
+ * nicht auf das Buch). Beispiel: „voll“ → …/installieren/; „spiel“ → https://chessfare.com/.
+ */
+export function weitergabeadresse(f: Fassung = fassung()): string {
+  return nurSpiel(f) ? SPIELWEITERGABE_ADRESSE : WEITERGABE_ADRESSE;
+}
 
 /** Was geteilt wird: Betreff (für Mail und Teilen-Menü), kurzer Satz und Adresse. */
 export interface Weitergabe {

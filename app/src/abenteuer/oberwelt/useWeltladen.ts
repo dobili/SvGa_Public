@@ -161,11 +161,12 @@ function starteSpiel(
   // Musik und Dauergeräusch der Karte aus orte.json (T1, T2); fehlt die Datei, bleibt es still.
   // Klangquellen mit Reichweite (T28): Ort aus dem benannten Objekt der Tiled-Karte. Woher das
   // Dauergeräusch kommt, steht in der Karte (Eigenschaft geraeuschquellen, ton/geraeuschraum.ts).
-  // Nachts (Spieluhr) die Nachtfassung des Ortsthemas, wenn orte.json eine nennt (Klangplan A0).
+  // Nachts (Spieluhr) die Nachtfassung des Ortsthemas und des Geräuschs, wenn orte.json eine nennt
+  // (Klangplan A0; geraeusch_nacht seit 15.12.2026, etwa Grillen in Ghost Town).
   const nachts = phase(stundeJetzt(stand)) === "nacht";
   tonregie.karteBetreten(
     (nachts ? eintrag?.musik_nacht : undefined) ?? eintrag?.musik,
-    eintrag?.geraeusch,
+    (nachts ? eintrag?.geraeusch_nacht : undefined) ?? eintrag?.geraeusch,
     klangorte(w.karte, eintrag?.klangquellen ?? [], KACHEL),
     geraeuschquellenAus(w.karte),
     // Spurenmischung (Klangplan A0.1): Innenräume dünner, Musiker aus geraeuschquellen.

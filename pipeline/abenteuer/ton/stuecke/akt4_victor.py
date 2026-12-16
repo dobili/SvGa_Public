@@ -124,6 +124,7 @@ BERGSTATION = Satz(
         Stimme("schlagwerk", "schellen", 0.25, 0.3, 0.15, staerke=40),
     ),
     akt=AKT,
+    stimmung="heiter",
     beschreibung="Einfach so: das Thema des Helden, Victors Thema stolpert mit, und es klingt fröhlich.",
 )
 
@@ -143,6 +144,7 @@ FINALE_EROEFFNUNG = Satz(
         Stimme("schlagwerk", "besen", 0.3, 0.25, 0.2, staerke=42),
     ),
     akt=AKT,
+    stimmung="spannend",
     beschreibung="Freundlich: Victors Thema und das Thema des Helden abwechselnd.",
 )
 
@@ -193,6 +195,7 @@ FINALE_MITTELSPIEL = Satz(
     tuple(name for name, _, _ in LEHRER),
     _mittelspiel_stimmen(),
     akt=AKT,
+    stimmung="spannend",
     beschreibung="Ruhig, reich: beide Themen miteinander, nacheinander die Farben aller Lehrer.",
 )
 

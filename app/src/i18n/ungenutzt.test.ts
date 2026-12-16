@@ -16,6 +16,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import de from "./de.json";
+import { SPIELENDUNG } from "./fassungstext";
 
 const APP = resolve(__dirname, "../..");
 /** Die HTML-Seiten außerhalb von src/ mit „{{schluessel}}“ (Startseite, Installation, Recht). */
@@ -69,10 +70,13 @@ function ungenutzteSchluessel(): string[] {
   const anfaenge = [...vorlagen, ...mitten, ...verkettet].filter(
     (a) => a.length >= KUERZESTER_ANFANG,
   );
-  // Angehängte Endungen wie `${schluessel}Da` (analyse/planfragen.ts), dazu „Eins“ und „Null“.
+  // Angehängte Endungen wie `${schluessel}Da` (analyse/planfragen.ts), dazu „Eins“, „Null“ und die
+  // Schwester der Spielfassung „….ohneBuch“ (fassungstext.ts, tFassung hängt sie an).
   const endungen = [...text.matchAll(/\$\{[^}]+\}([A-Za-z]+)`/g)].map((m) => m[1] ?? "");
   const grundformen = (k: string) =>
-    ["Eins", "Null", ...endungen].filter((e) => k.endsWith(e)).map((e) => k.slice(0, -e.length));
+    ["Eins", "Null", SPIELENDUNG, ...endungen]
+      .filter((e) => k.endsWith(e))
+      .map((e) => k.slice(0, -e.length));
   return Object.keys(de).filter(
     (k) =>
       !literale.has(k) &&

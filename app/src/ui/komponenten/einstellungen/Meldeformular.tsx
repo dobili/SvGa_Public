@@ -14,7 +14,7 @@ import { useState } from "react";
 import {
   geraeteangaben,
   KONTAKT_ADRESSE,
-  MELDEARTEN,
+  meldearten,
   sendeMeldung,
   TEXT_ZEICHEN,
   type Meldeart,
@@ -143,7 +143,7 @@ export function Meldeformular({
     <div className="meldeformular" data-testid="meldeformular">
       <Segmentwahl
         name={t("melden.art")}
-        werte={MELDEARTEN}
+        werte={meldearten()}
         gewaehlt={art}
         text={(wert) => t(`melden.art.${wert}`)}
         beiWahl={setzeArt}

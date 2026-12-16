@@ -21,6 +21,7 @@ import json
 import shutil
 from pathlib import Path
 
+from pipeline.abenteuer.ton.aktabstand import tabelle, takt
 from pipeline.abenteuer.ton.lautheit import kurve_svg, kurzbeschreibung, lies, miss
 from pipeline.abenteuer.ton.musikbau import stamm, zielordner
 from pipeline.abenteuer.ton.ortsthemenprobe_spuren import MISCHPULT_SKRIPT
@@ -75,6 +76,17 @@ def _mischpult(kennung: str, pfad: str, spuren: list[str]) -> str:
     )
 
 
+def steckbrief(satz: Satz) -> str:
+    """Tonart, Takt, Tempo, Stimmung und Besetzung in einer Zeile (Hörprobe Akt 1, 14.12.2026).
+
+    Beispiel: Maple Falls → „G-Dur · 6/8 · Tempo 180 · heiter · Flöte …“ (Instrumente als Kennungen).
+    """
+    art = "Dur" if satz.tonart[0].isupper() else "Moll"
+    besetzung = ", ".join(dict.fromkeys(s.instrument for s in satz.stimmen))
+    teile = [f"{satz.tonart}-{art}", takt(satz), f"Tempo {satz.tempo:g}", satz.stimmung, besetzung]
+    return " · ".join(t for t in teile if t)
+
+
 def abschnitt(satz: Satz, privat: Path, ziel: Path) -> str:
     """Ein Stück: volle Mischung, bisherige Fassung, Mischpult, Lautheit."""
     ordner = zielordner(privat, satz)
@@ -87,6 +99,7 @@ def abschnitt(satz: Satz, privat: Path, ziel: Path) -> str:
     alt = ziel / "alt" / datei.name
     teile = [
         f"<section><h2>{html.escape(satz.titel)}</h2><p>{html.escape(satz.beschreibung)}</p>",
+        f"<p><small>{html.escape(steckbrief(satz))}</small></p>",
         f'<p>Neu: <audio controls preload="none" src="{pfad}"></audio></p>',
         f'<p>Bisher: <audio controls preload="none" src="alt/{datei.name}"></audio></p>'
         if alt.exists()
@@ -99,13 +112,28 @@ def abschnitt(satz: Satz, privat: Path, ziel: Path) -> str:
     return "".join(teile)
 
 
+def abstand(akt: int) -> str:
+    """Tabelle: was jedes Stück mit dem Akt davor teilt (Tonart, Takt, Hauptinstrument; A0.15)."""
+    zeilen = tabelle(akt - 1, akt) if akt > 1 else []
+    if not zeilen:
+        return ""
+    kopf = (
+        "<tr><th>Stück</th><th>Tonart</th><th>Takt</th><th>Melodie</th><th>wie Akt " + f"{akt - 1}</th></tr>"
+    )
+    koerper = "".join(
+        "<tr>" + "".join(f"<td>{html.escape(z)}</td>" for z in zeile) + "</tr>" for zeile in zeilen
+    )
+    return f"<section><h2>Abstand zu Akt {akt - 1}</h2><table>{kopf}{koerper}</table></section>"
+
+
 def seite(akt: int, abschnitte: list[str]) -> str:
     """Die ganze Seite."""
     stil = (
         "body{font:17px system-ui;margin:16px;max-width:44em;background:#faf7f0;color:#222}"
         "section{background:#fff;border-radius:8px;padding:8px 14px;margin:12px 0}audio{width:100%}"
         ".pult button{margin:4px;padding:8px 12px;font:inherit}.pult label{display:block}"
-        "svg{max-width:100%;height:auto}"
+        "svg{max-width:100%;height:auto}table{border-collapse:collapse;font-size:14px}"
+        "td,th{padding:2px 6px;text-align:left;border-bottom:1px solid #8884}"
         "@media (prefers-color-scheme:dark){body{background:#1d1d1f;color:#eee}section{background:#2c2c2e}}"
     )
     einleitung = (
@@ -116,7 +144,8 @@ def seite(akt: int, abschnitte: list[str]) -> str:
         '<!doctype html><html lang="de"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>Musik Akt {akt}</title><style>{stil}</style></head><body>"
-        f"<h1>Neue Musik, Akt {akt}</h1>{einleitung}{''.join(abschnitte)}{MISCHPULT_SKRIPT}</body></html>\n"
+        f"<h1>Neue Musik, Akt {akt}</h1>{einleitung}{abstand(akt)}{''.join(abschnitte)}"
+        f"{MISCHPULT_SKRIPT}</body></html>\n"
     )
 
 

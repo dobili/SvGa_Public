@@ -8,7 +8,7 @@ const path = require("path");
 const HAUPT = path.resolve(__dirname, "..", "..");
 const APP = path.join(HAUPT, "app", "node_modules", "inkjs");
 const { erfuellt } = require("./bedingung.cjs");
-const { nachUhr, startstunde, warte } = require("./gesamtsimulation-uhr.cjs");
+const { nachUhr, startstunde, uhrvariablen, warte } = require("./gesamtsimulation-uhr.cjs");
 // Laden der Welt (Daten, Ink, Objekte der Karten) steht seit dem 20.11.2026 in
 // gesamtsimulation-welt.cjs (Regel 4); hier nur weitergereicht, damit die Aufrufer bleiben.
 const { ladeWelt, figurenOhneKarte } = require("./gesamtsimulation-welt.cjs");
@@ -107,6 +107,7 @@ function neuerStand(startwert) {
     uhr: 0,
     // Spieluhr (gesamtsimulation-uhr.cjs): null ohne Uhr, sonst die Stunde (SIM_STUNDE, #uhr).
     stunde: startstunde(),
+    tag: 1, // Spieltag ab 1, Wechsel um Mitternacht (regeln/spieluhr.ts spieltag)
     // Chaos-Prüfung (gesamtsimulation-chaos.cjs): echte Preise, zu teure Gegenstände, Chaos-Spieler.
     echt: false,
     zuTeuer: new Set(),
@@ -292,7 +293,7 @@ function stehtZumGespraech(st, figur) {
 /** Variablen aus dem Besitz, beim Öffnen jedes Dialogs neu (regeln/dialogvariablen.ts). */
 function besitzvariablen(st) {
   // hierKarte: die Karte unter dem Helden, wie variablenAusBesitz in der App (Ward auf der Bank).
-  const v = { muenzen: st.muenzen, hierKarte: st.karte };
+  const v = { muenzen: st.muenzen, hierKarte: st.karte, ...uhrvariablen(st) };
   for (const g of st.besitz) v["hat" + gross(g)] = true;
   for (const [k, n] of Object.entries(st.karten))
     v["hatKarte" + gross(k)] = n > 0;

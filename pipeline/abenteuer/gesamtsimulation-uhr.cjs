@@ -274,7 +274,7 @@ const DUNKEL_BIS = 5;
 function stelleUhr(st, tags) {
   if (st.stunde === null || st.stunde === undefined) return;
   for (const tag of tags || []) {
-    // `#uhr:tag+9`: neun Tage später um 12 Uhr (Spieltest Akt 2, 8.12.2026); hier zählt nur die Stunde.
+    // `#uhr:tag+9`: neun Tage später um 12 Uhr (Spieltest Akt 2, 8.12.2026); st.tag zählt die Tage.
     const m = /^uhr:(\w+)(\+\d{1,2})?$/.exec(tag.trim());
     if (!m) continue;
     const name = ZIELE[m[1]];
@@ -287,14 +287,29 @@ function stelleUhr(st, tags) {
     const gleich =
       phase(st.stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN || dunkel;
     const bleibt = m[2] === undefined && name !== undefined && gleich;
-    if (!bleibt) st.stunde = ziel % STUNDEN;
+    if (bleibt) continue;
+    // Spieltag wie die App (Wechsel um Mitternacht): `+N` N Tage weiter, sonst über Mitternacht.
+    const plus = m[2] ? Number(m[2].slice(1)) : 0;
+    st.tag = (st.tag ?? 1) + (plus || (ziel % STUNDEN < st.stunde ? 1 : 0));
+    st.stunde = ziel % STUNDEN;
   }
+}
+
+/**
+ * Uhr wie variablenAusBesitz in der App (Spieleabend bei Greta, S2 14.12.2026): `stunde` und
+ * `spieleabendTag` (gerader Spieltag); ohne Uhr keine. Beispiel: Tag 2, 19 Uhr → {19, true}.
+ */
+function uhrvariablen(st) {
+  if (st.stunde === null || st.stunde === undefined) return {};
+  return { stunde: st.stunde, spieleabendTag: (st.tag ?? 1) % 2 === 0 };
 }
 
 /** Warten wie ein Spieler auf der Bank: zur nächsten Phase (7, 12, 19, 22). */
 function warte(st) {
   if (st.stunde === null || st.stunde === undefined) return;
-  st.stunde = WARTEZIELE.find((h) => h > st.stunde) ?? WARTEZIELE[0];
+  const naechste = WARTEZIELE.find((h) => h > st.stunde);
+  if (naechste === undefined) st.tag = (st.tag ?? 1) + 1; // über Mitternacht
+  st.stunde = naechste ?? WARTEZIELE[0];
 }
 
 /**
@@ -322,6 +337,7 @@ function schonHerausgefordert(st, name, welt) {
 
 module.exports = {
   schonHerausgefordert,
+  uhrvariablen,
   nachUhr,
   startstunde,
   stelleUhr,

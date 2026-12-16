@@ -28,6 +28,14 @@ export const FAHRZEUGLAENGE = 2;
 export const SICHTRAND = 6;
 /** Anfahren und Bremsen: Felder je Sekunde, um die sich das Tempo je Sekunde ändert. */
 const BESCHLEUNIGUNG = 6;
+/**
+ * Story-Ankunft: So viele Felder vor dem Halt (dazu die Wagenlänge) setzt sie ein, statt am Anfang
+ * der Route. Warum (Befund 8 des Autors, 14.12.2026, Fernbus Crossroads): Von dort waren es gut
+ * 100 Felder, bei 4 Feldern je Sekunde wartete der Dialog über 20 Sekunden, man hielt das Spiel für
+ * hängend. 12 Felder liegen außerhalb des Ausschnitts (hoch 8, quer 17 Felder breit) und dauern
+ * etwa 3 bis 4 Sekunden.
+ */
+export const ANFAHRT_FELDER = 12;
 
 /** Ein Fahrzeug auf seiner Route. */
 export interface Fahrzeug {
@@ -219,11 +227,12 @@ export function setzeEin(
   r: Route,
   belegt: Belegt,
   haltBei: number | null = null,
+  beginn = 0,
 ): Fahrzeug | null {
   const bild = r.bilder[Math.floor(v.zufall() * r.bilder.length)] ?? r.art;
   const neu = { laenge: v.laengeVon(bild) };
   const zuNah = v.fahrzeuge.some(
-    (f) => f.route.name === r.name && f.strecke < mittenabstand(f, neu),
+    (f) => f.route.name === r.name && Math.abs(f.strecke - beginn) < mittenabstand(f, neu),
   );
   if (einfahrtBelegt(r, neu.laenge, belegt) || zuNah) return null;
   const f: Fahrzeug = {
@@ -231,12 +240,24 @@ export function setzeEin(
     route: r,
     bild,
     ...neu,
-    strecke: 0,
+    strecke: beginn,
     tempo: r.tempo,
     haltBei,
   };
   v.fahrzeuge.push(f);
   return f;
+}
+
+/**
+ * Story-Ankunft (fahrzeugregie.ts): ein Fahrzeug, das kurz vor dem Halt außer Sicht einsetzt
+ * (ANFAHRT_FELDER) und dort stehen bleibt. Ohne Halt fährt es vom Anfang bis zum Ende.
+ * Beispiel: Fernbus Crossroads, Halt nach 105 Feldern → Beginn bei etwa 89, Ankunft nach 4 s.
+ */
+export function setzeZumHalt(v: Verkehr, r: Route, haltBei: number | null): Fahrzeug | null {
+  if (haltBei === null) return setzeEin(v, r, () => false);
+  const bild = r.bilder[0] ?? r.art;
+  const beginn = Math.max(0, haltBei - ANFAHRT_FELDER - v.laengeVon(bild));
+  return setzeEin(v, r, () => false, haltBei, beginn);
 }
 
 /** Nächster Takt der Route: zufällig zwischen takt[0] und takt[1] Sekunden. */

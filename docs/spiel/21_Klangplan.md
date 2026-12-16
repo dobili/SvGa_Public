@@ -381,6 +381,193 @@ den Rollenspielen. Umgesetzt (Einzelheiten in `ENTSCHEIDUNGEN.md`, 7.12.2026 sp�
 - Faustregel für neue Stücke: Ein Stück, das auf mehr als drei Karten lange läuft, steht nicht
   in reinem Moll unter 80 Schlägen.
 
+### A0.13 Stimmungsregel (Wunsch des Autors, 14.12.2026)
+
+Hintergrundmusik soll auf Dauer nicht runterziehen: nicht zu traurig, nicht wütend, nicht aggressiv.
+
+- **Wo man lange bleibt** (Orte, Häuser, Clubräume, Hof): freundlich, warm, neugierig, gern auch
+  spannend, aber nicht bedrückend.
+- **Wo man kurz bleibt** (Wege zwischen den Orten, Musik einer Szene im Dialog mit `#musik:`):
+  negative Stimmung ist erlaubt, am Stück höchstens etwa 10 Minuten; dann kommt ein Kartenwechsel
+  mit anderer Musik.
+- **Prüfbar:** Jeder Satzplan trägt `stimmung` (`satzplan.py`), ein Wort aus
+  `pipeline/abenteuer/ton/stimmung.py`: positiv `warm`, `heiter`, `munter`, `ruhig`, `geborgen`,
+  `neugierig`, `feierlich`, `vertraeumt`, `spannend`, `geheimnisvoll`, `entschlossen`; negativ
+  `traurig`, `duester`, `bedrueckend`, `wuetend`, `aggressiv`. Der Dauertest
+  `pipeline/tests/test_abenteuer_stimmung.py` verlangt eine Stimmung für jede Schleife von Akt 1
+  (spätere Akte bei ihrer Umstellung) und meldet jede Schleife mit negativer Stimmung, die als
+  Kartenmusik (`orte.json`, `musik`) auf einer Karte läuft, die kein Weg ist (Kennung `weg…`).
+
+### A0.14 Akt 1 auseinandergezogen (Auftrag des Autors, 14.12.2026, Weg 1)
+
+Messung des Hauptchats über die 95 Schleifen: 53 in G-Dur, 93 im 4/4, „I | IV | I | IV V“ in 62
+Teilen, Gitarre in 79, Klavier in 76, 17 Stücke mit genau denselben Akkorden. Akt 1 ist als
+Hörprobe neu verteilt: Tonarten über den Quintenzirkel, Dreiertakt und 6/8 (als schneller
+Dreiertakt in Achteln notiert), eigene Akkordfolgen je Ort (modal über bVII, II und die dorische IV,
+Plagalschlüsse IV – I, Orgelpunkte „/1“) und eigene Besetzung. Die Köpfe von Maple Falls
+(1 – 2 – 3 – 5 | 1' – 6 – 5), Cedar Creek (1 – 3 – 2 – 4 | 5 – 5 – 3) und Ambroses Kopf am Steg
+bleiben erkennbar. Noten in `pipeline/abenteuer/ton/stuecke/akt1_teile.py`, Stücke in
+`akt1_maple.py`, `akt1_cedar.py`, `akt1_wege.py`; die alten Teile in `maple.py` und `cedar.py`
+spielen spätere Akte weiter. Alle 17 Stücke halten A0.6 (68 Messungen ohne Verstoß,
+14.12.2026).
+
+| Stück                   | Tonart         | Takt        | Akkordidee                          | Besetzung                                                        | Stimmung      |
+| ----------------------- | -------------- | ----------- | ----------------------------------- | ---------------------------------------------------------------- | ------------- |
+| Maple Falls             | G-Dur          | 6/8         | Orgelpunkt IV/1, plagal             | Flöte, Harfe, Kontrabass, Klarinette, Horn                       | heiter        |
+| Maple Falls, Nacht      | Es-Dur lydisch | 3/4         | I – II/1 – II                       | Vibraphon, Glasharfe, Cello, Violinen                            | verträumt     |
+| Maple Falls, Haus       | B-Dur          | 3/4 Wiege   | Orgelpunkt, plagal                  | Klarinette, Klavier, Fagott, Glockenspiel                        | geborgen      |
+| Maple Falls, Clubraum   | A mixolydisch  | 4/4 Shuffle | I – IV – bVII                       | Mundharmonika, Ukulele, Kontrabass, Saxophon, Marimba            | munter        |
+| Maple Falls, Lernen     | F-Dur          | 4/4         | Imaj7 – IVmaj7, Trugschluss vi      | Oboe, Marimba, Kontrabass, Cello, Glockenspiel                   | neugierig     |
+| Maple Falls, Clubkampf  | c-Moll         | 6/8 Galopp  | i – VI – III, VII                   | Violinen, Cembalo, Kontrabass, Marschtrommel, gedämpfte Trompete | spannend      |
+| Busfahrt                | As-Dur         | 4/4         | absteigender Bass I – I/7 – vi – IV | Horn, altes Klavier, Kontrabass, Vibraphon                       | warm          |
+| Cedar Creek             | d dorisch      | 3/4         | i – IV-Pendel                       | Klavier, Turmuhr, Bratschen, Fagott                              | ruhig         |
+| Cedar Creek, Nacht      | fis dorisch    | 6/8         | i – VII, IV – v                     | Glasharfe, Klavier, Cello, Flöte                                 | verträumt     |
+| Cedar Creek, Bibliothek | a dorisch      | 3/4 Menuett | i – IV – III                        | Geige, Cembalo, Cello, Flöte                                     | feierlich     |
+| Cedar Creek, Archiv     | g dorisch      | 4/4         | i über Orgelpunkt, IV/1             | Klarinette, Orgel, Cello, Vibraphon                              | geheimnisvoll |
+| Cedar Creek, Clubkampf  | e-Moll         | 4/4         | i – VI – VII                        | Violinen, Klavier, Kontrabass, Turmuhr, Trompete                 | spannend      |
+| Abend am Steg           | f dorisch      | 3/4         | i – IV – III, Ambroses Kopf         | Klavier, Cello, altes Klavier                                    | entschlossen  |
+| Landstraße              | D-Dur          | 4/4 Reel    | I – vi, IV – bVII                   | Geige, Gitarre, Kontrabass, Schellen, Cello, Mundharmonika       | munter        |
+| Kürbishof               | E-Dur          | 6/8 Jig     | Bordun über dem Grundton            | Strumstick, Fagott (Bordun), Kontrabass, Klarinette, Bratschen   | heiter        |
+| Flussweg                | Des-Dur        | 3/4         | I – iii – IV, plagal                | Cello, Harfe, Klarinette, Flöte                                  | ruhig         |
+| Zedernpfad              | h-Moll         | 4/4         | i – III – VI – VII                  | Klavier, Bratschen, Harfe, Cello                                 | geheimnisvoll |
+
+Unverändert in Akt 1: Diner (C, Blues aus der Jukebox), Nachtstück (D), Ambrose, „Lass mich“ und
+der Titel; sie klangen schon eigen oder sind Leitmotivstücke für alle Akte.
+
+### A0.15 Nachbarakte unterscheiden sich (Wunsch des Autors, 15.12.2026)
+
+Damit die Musik über das ganze Spiel abwechslungsreich bleibt, klingt jeder Akt anders als der
+davor. Gemessen wird je Ortsstück (Schleife mit Spuren) Tonart, Takt, wie man ihn hört (2/4, 3/4,
+4/4, 6/8, 12/8), und das Instrument der Melodie (`pipeline/abenteuer/ton/aktabstand.py`). Regeln,
+geprüft im Dauertest `pipeline/tests/test_abenteuer_aktabstand.py` (Akt 1/2, 2/3, 3/4):
+
+1. Kein Hauptinstrument des neuen Akts trägt im Akt davor eine Melodie; die Hauptfarben von Akt 1
+   (Flöte, Harfe, Klarinette, Horn, Glasharfe, Cembalo, Mundharmonika, Ukulele, Geige) höchstens als
+   Nebenstimme.
+2. Kein Stück hat Tonart und Takt eines Stücks im Akt davor.
+3. Höchstens die Hälfte der Tonarten kommt im Akt davor vor.
+4. Höchstens ein Viertel der Stücke steht im 3/4 oder 6/8.
+
+Locker für Akt 1 gegen Akt 3 und 4 (es gibt nur 24 Tonarten, Akt 1 belegt 18): kein Paar aus
+Tonart und Takt gemeinsam, höchstens die Hälfte der Hauptinstrumente aus Akt 1. Die Hörseite
+(`hoerseite --akt N`) zeigt die Tabelle „Abstand zu Akt N−1“.
+
+### A0.16 Akt 2 mit eigenem Klang (Auftrag des Autors, 15.12.2026)
+
+Akt 2 nimmt andere Klangfamilien als Akt 1: Blech und Bläsersatz, Akkordeon, Gitarre und E-Gitarre
+mit Banjo-Rolle und Country-Anschlag (statt Banjo und Dobro), Zugriegelorgel, Kneipenklavier,
+Xylophon, Marimba, Streicher im Tremolo, Holzblock und Schlagwerk. Neu in der Besetzung: ein
+Knopfakkordeon (FreePats, Hohner, CC0; `akkordeon.py` macht aus den kurzen SFZ-Proben lange,
+gestimmte Töne), das Xylophon als Klangfont (FreePats, CC0) und Violinen, Bratschen und Celli im
+Tremolo (VSCO 2 CE, CC0). Alles bleibt gemeinfrei: Die Westerngitarre von FreePats (GPL mit
+Ausnahme) ist geprüft und verworfen. Neue Muster: Nachschlag,
+Bass auf jedem Schlag, Habanera, Banjo-Rolle; neue Rhythmen: Train-Beat, Polka, Habanera auf dem
+Holzblock. Die Köpfe bleiben erkennbar: Riverton 1 – 3 – 5 – 6 | 5 – 3 – 1, Ironwood
+1 – 3 – 5 | 6 – 5, auf den Wegen Cedar Creek und Maple Falls. Noten in
+`pipeline/abenteuer/ton/stuecke/akt2_teile.py`, Stücke in `akt2_fluss.py`, `akt2_eisen.py`,
+`akt2_strecken.py`. Abstand zu Akt 1 (A0.15): keine Melodiefarbe gemeinsam, kein Paar aus Tonart
+und Takt gemeinsam, 6 von 13 Tonarten kommen in Akt 1 vor, 1 Stück im Dreiertakt.
+
+| Stück                | Tonart   | Takt           | Akkordidee                                    | Besetzung                                                                    | Stimmung      |
+| -------------------- | -------- | -------------- | --------------------------------------------- | ---------------------------------------------------------------------------- | ------------- |
+| Riverton             | cis-Moll | 4/4 Train-Beat | i – VImaj7 – iv – V7                          | gedämpfte Trompete, E-Gitarre, E-Bass, Trommel, Violinen tremolo             | munter        |
+| Riverton, Nacht      | b-Moll   | 12/8 Blues     | Mollblues i7 – iv7 – VI7 – V7                 | Saxophon, Orgel, Kontrabass, Besen, Posaune, E-Gitarre                       | verträumt     |
+| Riverton, Pavillon   | Ges-Dur  | 2/4 Polka      | Wechseldominante II7 – V7, Trio in der IV     | Akkordeon, Tuba, Posaunen im Nachschlag, Trommeln, Schachuhren, Xylophon     | heiter        |
+| Riverton, Schuppen   | Fis-Dur  | 4/4            | Line-Cliché 1 – 7 – b7 – 6, Moll-iv           | Gitarre (Rolle und Melodie), E-Gitarre                                       | ruhig         |
+| Riverton, Wohnwagen  | Des-Dur  | 4/4            | Line-Cliché                                   | Saxophon, Orgel, Kontrabass, Posaune, Kneipenklavier                         | geborgen      |
+| Riverton, Clubkampf  | gis-Moll | 2/4 Tango      | Neapolitaner bII – V7                         | Akkordeon, Habanera-Bass, Flügel, Holzblock, Saxophon, Violinen tremolo      | spannend      |
+| Ironwood             | es-Moll  | 2/4 Marsch     | Trugschluss V – VI, Trio über III             | Trompete, Tuba, Posaunen im Nachschlag, Marschtrommel, Hammer, Celli tremolo | entschlossen  |
+| Ironwood, Nacht      | d-Moll   | 4/4            | äolisch ohne Leitton (v statt V)              | Posaune, Bratschen und Celli tremolo, Tuba, Röhrenglocken                    | geheimnisvoll |
+| Ironwood, Kantine    | F-Dur    | 3/4 Musette    | verminderter Durchgang ii – #ii° – I/3        | Akkordeon, Gitarre, Kontrabass, Posaune, Kneipenklavier                      | geborgen      |
+| Ironwood, Feier      | H-Dur    | 4/4 Big Band   | I – vi – ii – V, Brücke III7 – VI7 – II7 – V7 | Trompete, Saxophon, Posaunenstöße, Kontrabass, Kneipenklavier, Klatschen     | heiter        |
+| Ironwood, Clubkampf  | a-Moll   | 2/4 Galopp     | Kampfthema (Tango) einen Halbton höher        | Trompete, Tuba, Posaunen im Nachschlag, Trommeln, Hammer, Celli tremolo      | spannend      |
+| Zedernwald, Bahndamm | E-Dur    | 2/4 Habanera   | Medianten (iii statt V), Wechseldominante II  | Marimba, E-Gitarre (Rolle), Kontrabass, Posaune, Bratschen tremolo           | neugierig     |
+| Kanalweg, Lockport   | B-Dur    | 2/4 Ragtime    | Ragtime-Kette VI7 – II7 – V7                  | Xylophon, Kneipenklavier, Posaune, Fahrradklingel                            | munter        |
+
+Unverändert in Akt 2: Pops' Erzählung (Kontrabass), Maple Falls am Klavier (Kapitel 23), die
+Konzernfläche (der Konzernton ist Ambroses fremder Ton in G-Dur), die Szenenstücke von Ambrose und
+Mama und die Fanfaren; sie sind kurze Szenenmusik aus Ink oder an Leitmotive gebunden.
+
+Akt 3 mit eigenem Klang (Auftrag des Autors, 15.12.2026, ohne Hörprobe eingebaut, Widerspruch
+genügt): 5/4 in Silicon Bay, Bossa nova, Barkarole, Second Line, Calypso, Lope des Westerns,
+Cowboy-Walzer, Boom-Chick; Akkordideen lydische Planing (add9, sus2), Ungarisch-Moll (i – II),
+Tritonus-Substitution (bII7), Terzfall, Westernkadenz I – bVI – bVII, Terzverwandtschaft. Noten in
+`akt3_teile.py`, Stücke in `akt3_bucht.py`, `akt3_hafen.py`, `akt3_sand.py`. Abstand zu Akt 2:
+keine Melodiefarbe und kein Paar gemeinsam, 2 von 14 Tonarten, 2 Stücke im Dreiertakt; zu Akt 1
+(locker): kein Paar gemeinsam, 6 von 14 Hauptinstrumenten.
+
+| Stück                     | Tonart           | Takt              | Akkordidee                           | Besetzung                                                               | Stimmung      |
+| ------------------------- | ---------------- | ----------------- | ------------------------------------ | ----------------------------------------------------------------------- | ------------- |
+| Silicon Bay               | A lydisch        | 5/4               | lydische Planing Iadd9 – II – IIsus2 | FM-Piano, trockener Flügel, Bass, Orgel (♯4 oben), Vibraphon, Glasharfe | neugierig     |
+| Silicon Bay, Nacht        | Es lydisch       | 5/4               | lydische Planing                     | Pfeifenorgel, Orgelfläche, Bass, Cello                                  | verträumt     |
+| Silicon Bay, Akademie     | D lydisch        | 5/4               | lydische Planing                     | Vibraphon, trockener Flügel, Bass, Schellen                             | neugierig     |
+| Silicon Bay, Clubkampf    | c Ungarisch-Moll | 5/4               | i – II mit der ♯4                    | trockener Flügel, FM-Piano, Bass, Schlagzeug, Violinen tremolo          | spannend      |
+| Bus nach Silicon Bay      | fis-Moll         | 4/4 Bossa         | Tritonus-Substitution bII7           | gezupfte Violinen, Gitarre, Bossa-Bass, Clave, Orgel                    | verträumt     |
+| Port Delacroix            | Es-Dur           | 4/4 Second Line   | Septakkorde, bII7, VI7 – II7         | Kneipenklavier, Tuba, Banjo (Strumstick), Trommel, Posaune              | munter        |
+| Port Delacroix, Nacht     | c-Moll           | 4/4 Ballade       | iv7, bII7                            | Violinen, Klavier, Bass, Besen, Cello                                   | verträumt     |
+| Port Delacroix, innen     | E-Dur            | 4/4 Calypso       | Sextakkorde, Vsus4                   | Orgel, Gitarre, Tresillo-Bass, Marimba                                  | heiter        |
+| Fähre                     | C-Dur            | 6/8 Barkarole     | Terzfall I – vi – IV, Mediante iii   | Cello, Gitarre, Bass, Bratschen, Schiffsglocke                          | ruhig         |
+| Desert Springs            | G-Dur            | 4/4 Lope          | Westernkadenz I – bVI – bVII         | E-Gitarre, Gitarre, Bass, Hufschlag, Bratschen, Windspiel               | heiter        |
+| Desert Springs, Nacht     | e-Moll           | 3/4 Cowboy-Walzer | i – VI – VII                         | Bratschen, Gitarre, Bass, Cello                                         | ruhig         |
+| Desert Springs, innen     | B-Dur            | 4/4 Boom-Chick    | Terzverwandtschaft iii, III7         | Fagott, Bass, Gitarre im Nachschlag, Posaune, Kneipenklavier            | geborgen      |
+| Desert Springs, Clubkampf | e-Moll           | 5/4               | Kampfthema mit der reinen 4          | E-Gitarre, E-Bass, Schlagzeug, Cello, Violinen tremolo                  | spannend      |
+| Wüstenzug                 | f-Moll           | 4/4 Lope          | i – VI – VII – V                     | E-Gitarre, Gitarre, Bass, Hufschlag, Cello, Violinen tremolo            | geheimnisvoll |
+| Rosies Wagen              | F-Dur            | 4/4 Calypso       | Sextakkorde                          | E-Gitarre, Gitarre, Tresillo-Bass, Marimba, Schellen                    | munter        |
+| Miss Odile, Tanz          | Es-Dur           | 4/4 Second Line   | wie Port Delacroix                   | Trompete, Banjo, Tuba, Trommel, Klatschen, Klarinette                   | heiter        |
+
+Unverändert in Akt 3 (an Leitmotive und Tonarten der Geschichte gebunden): ZERO, die Auswertung,
+die Trauer, Rémys Mauer, Céleste (in G wie das verstimmte Klavier), Ambrose mit Gitarre und heiter,
+Mira und der Held, die Nacht am Motel; sie haben eine Stimmung bekommen.
+
+Akt 4 mit eigenem Klang (Auftrag des Autors, 15.12.2026, ohne Hörprobe eingebaut, Widerspruch
+genügt): Minimal-Ostinato in Summit City, Motorik für Kampf, Turnier und Fahrt, 7/8 auf der
+Hochebene, Skiffle in Pinewood, Lamento auf der Staubstraße, Gospel im 12/8 am Seeufer; Akkordideen
+Quintstieg I – V – ii – vi (der Quintenturm), Äolisch mit der III, Rückung in die bIII, chromatisch
+steigender Bass mit verminderten Durchgängen, Lamento-Bass 1 – b7 – #6, Gospel mit #iv°7. Noten in
+`akt4_teile.py`, Stücke in `akt4_gipfel.py`, `akt4_land.py`; Arena und Crossroads (alle Orte
+zusammen) in Des-Dur, das Lagerfeuer in F-Dur mit Akkordeon. Abstand zu Akt 3: keine Melodiefarbe
+und kein Paar gemeinsam, 2 von 13 Tonarten, 1 Stück im Dreiertakt; zu Akt 1 (locker): kein Paar
+gemeinsam außer dem Herbst (gewollter Rückblick, `RUECKBLICKE` in `aktabstand.py`).
+
+| Stück                  | Tonart   | Takt         | Akkordidee                              | Besetzung                                                      | Stimmung      |
+| ---------------------- | -------- | ------------ | --------------------------------------- | -------------------------------------------------------------- | ------------- |
+| Summit City            | H-Dur    | 4/4 Ostinato | Quintstieg I – V – ii – vi              | Klavier, Klavierostinato, Kontrabass, Cello, Violinen hoch     | ruhig         |
+| Summit City, Nacht     | Fis-Dur  | 4/4 Ostinato | Quintstieg                              | Harfe, Harfenostinato, gestrichener Bass, Cello, Violinen      | verträumt     |
+| Summit City, Lernen    | Des-Dur  | 4/4 Ostinato | Quintstieg                              | Marimba, Klavierostinato, Bass, Cello, Glasharfe               | neugierig     |
+| Summit City, Clubkampf | cis-Moll | 4/4 Motorik  | äolisch i – III – VI – V                | Xylophon, E-Bass, Ostinato, Motorik, Posaune, Violinen tremolo | spannend      |
+| Arena, Vorrunde        | es-Moll  | 4/4 Motorik  | Kampfthema einen Ganzton höher          | Trompete, E-Bass, Ostinato, Motorik, Posaune, Violinen tremolo | spannend      |
+| Arena                  | Des-Dur  | 4/4          | Heldenthema als Fanfare, alle Köpfe     | Trompete, Horn, Posaunen, Tuba, Streicher, Marsch              | feierlich     |
+| Hochebene              | As-Dur   | 7/8          | Rückung in die bIII, Blue Note b7       | Ukulele, Gitarre, Bass im Siebener, Holzblock, Marimba         | heiter        |
+| Hochebene, Nacht       | b-Moll   | 4/4          | i – iv – VI – V                         | Akkordeon, Bratschen tremolo, Bass, Cello                      | verträumt     |
+| Fahrt zur Hochebene    | Ges-Dur  | 4/4 Motorik  | lange I, dann iii; B-Teil Heldenthema   | Saxophon, E-Bass, Gitarrenostinato, Motorik, Trompete, Orgel   | entschlossen  |
+| Pinewood               | F-Dur    | 2/4 Skiffle  | steigender Bass, #iv° und #ii°          | Gitarre, Ukulele, Bass, Waschbrett, Posaune                    | munter        |
+| Staubstraße            | d-Moll   | 4/4          | Lamento-Bass 1 – b7 – #6                | gedämpfte Trompete, Gitarre, Bass, Posaune, Celli tremolo      | geheimnisvoll |
+| Seeufer                | D-Dur    | 12/8 Gospel  | #iv°7 zurück in die I                   | Horn, Klavier, laufender Bass, Klatschen, Posaune, Orgel       | warm          |
+| Maple Falls, Herbst    | G-Dur    | 6/8          | wie Maple Falls in Akt 1 (Rückblick)    | Gitarre allein                                                 | warm          |
+| Crossroads             | Des-Dur  | 4/4          | fünf Ortsköpfe nacheinander             | Ukulele, laufender Bass, Klatschen, Köpfe in ihren Farben      | heiter        |
+| Lagerfeuer             | F-Dur    | 4/4          | Köpfe als Strophen, Refrain Heldenthema | Akkordeon, Gitarre, Ukulele, Klatschen                         | warm          |
+
+Unverändert in Akt 4 (an Leitmotive gebunden, in G wie Ambroses Kopf): Hastings, Wald und
+Leuchtturm (Orgelpunkte), Bergstation, Finale, Nova, ZERO im Halbfinale, Abschied an der Treppe; sie
+haben eine Stimmung bekommen.
+
+### A0.17 Jede Karte klingt (Befund des Autors, 15.12.2026, Ghost Town)
+
+Auf 0.3.220 war es in Ghost Town ganz still: Die Musik fehlt dort mit Absicht (S71), aber das
+geplante Geräusch stand nicht in `orte.json`. Regel: Jede Karte hat `musik`, `geraeusch` oder
+`klangquellen`; eine gewollte Stille steht mit Grund und Verweis auf diesen Plan in
+`AUSNAHMEN` (`pipeline/abenteuer/ton/kartenton.py`), Dauertest
+`pipeline/tests/test_abenteuer_kartenton.py`. Neu ist `geraeusch_nacht` (wie `musik_nacht`): Ghost
+Town außen hat tags `ghosttown` (Wind in Brettern, schlagende Tür, rollender Busch), nachts
+`ghosttown_nacht` (dieselbe Schleife mit Grillen), der Saloon `saloon`, die übrigen Häuser
+leisen Wind (`wind_fenster`). Die 23 übrigen stillen Karten bekamen die Musik ihres Orts
+(Innenfassung, wo es eine gibt) oder ein Geräusch: Steinbruch (Ironwood, Wind am Draht), Sternwarte
+(Desert Springs nachts, Canyon), Goldmine (Tropfen im Stollen, ohne Musik wie Ghost Town),
+Erinnerung London (Kaffeehaus), Erinnerung 1866 (Kerze, Atem, Feder; S72), Rasthaus und
+Waschhalle (Silicon Bay, Küche und Waschmaschine), Silicon Bay innen (Stadtthema, Akademie,
+Serverraum, Kai), Pelikaninsel (Fähre, See), Deichhütte (Fähre), Werkstatt (Port Delacroix innen),
+Wartesaal (Wüstenzug, Bahnhofshalle), Jahrmarkt (Crossroads), Krebshütte (Grillen und Frösche).
+
 ## Leitmotive (alle Akte)
 
 ### A1. Leitmotive und ihre Verwandtschaft

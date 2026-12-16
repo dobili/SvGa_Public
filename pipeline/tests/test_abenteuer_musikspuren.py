@@ -124,7 +124,8 @@ def test_spurenliste_nennt_spuren_zusatz_und_laenge():
     liste = spurenliste(alle())
     eintrag = liste[stamm("mapleFalls")]
     assert eintrag["spuren"] == list(SPUREN) and eintrag["zusatz"] == "farbe"
-    assert eintrag["proben"] == 50 * 44_100 and eintrag["rate"] == 44_100
+    # Maple Falls im 6/8 (seit 14.12.2026): 4 Teile zu 8 Takten à 3 Achteln bei 180 = 32 s.
+    assert eintrag["proben"] == 32 * 44_100 and eintrag["rate"] == 44_100
 
 
 def test_spurenrate_wie_sampler():

@@ -30,6 +30,7 @@ import { botplatzhalter } from "./botfiguren.mjs";
 import { alsGrossbild, HOCHGELADEN } from "./grossbilder.mjs";
 import { liesOpusvermerk } from "./opusfassungen.mjs";
 import { kopiereTon } from "./abenteuerpaket-ton.mjs";
+import { HAUBEN, haubenbogenPng } from "./lebendschachhaube.mjs";
 
 const require = createRequire(import.meta.url);
 const { Compiler } = require("inkjs/compiler/Compiler");
@@ -114,6 +115,12 @@ async function baueFigurenboegen() {
     if (bogen.standbilder) standbilder[name] = bogen.standbilder;
     if (bogen.rahmenhoehe !== RAHMEN) rahmenhoehen[name] = bogen.rahmenhoehe;
     if (bogen.diagonalen !== null) diagonalen[name] = bogen.diagonalen;
+    // Lebendschach: schwarze Weste und Krone als Überlagerung des Helden (lebendschachhaube.mjs).
+    if (HAUBEN[name]) {
+      const haube = await haubenbogenPng(bogen.bild, bogen.rahmenhoehe);
+      await schreibe(`figuren32/${HAUBEN[name]}.png`, haube.bild, "grafik");
+      rahmenhoehen[HAUBEN[name]] = haube.rahmenhoehe;
+    }
   }
   await schreibe("figuren32/standbilder.json", Buffer.from(JSON.stringify(standbilder)), "daten");
   await schreibe("figuren32/rahmenhoehen.json", Buffer.from(JSON.stringify(rahmenhoehen)), "daten");
@@ -271,6 +278,8 @@ async function main() {
     "ambrose_blickpunkte.json",
     // Zeitbrücken: Ereignisse nach einer Minute freiem Spiel (regeln/zeitbruecken.ts).
     "zeitbruecken.json",
+    // Lebendschach auf einem Rasenbrett der Karte (regeln/lebendschach.ts, Befund 14, 14.12.2026).
+    "lebendschach.json",
     // Stellungsduelle, die jedes zweite Mal gespiegelt kommen (anbindung/spiegelung.ts).
     "spiegelduelle.json",
   ]) {

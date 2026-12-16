@@ -63,6 +63,7 @@ import {
 import { useKurzsperre } from "./useKurzsperre";
 import { useVariantenbereit } from "./useVariantenbereit";
 import { Testleiste } from "./Testleiste";
+import { useBlindhuelle } from "./blinddarstellung";
 import type { Farbe } from "../../schach/stellung";
 // Meldet die eigenen Partien der Sonderformen Nebel, Ente und Tandem an (variantenpartien.ts).
 import "../varianten/Variantenpartien";
@@ -359,14 +360,13 @@ function BereitesSpielfeld({ id }: { readonly id: string }) {
   const s = usePartie(id);
   return s.partie ? <Spielfeld s={s} partie={s.partie} /> : null;
 }
-
 /** Die Zusatzansicht; `wert` ist die Id der Partie in der App. */
 export function PartieHuelle({ wert }: { readonly wert: string | null }) {
   // Erst nur der Speichereintrag: usePartie rechnet die Stellung, bei Märchenfiguren mit den Regeln
   // (Neuladen mitten im Drachenfest: Absturz, 11.12.2026). Das Brett erst nach dem Laden.
   const geladen = useSpeicher((z) => z.geladen);
   const partie = useSpeicher((z) => findePartie(z.daten.spiel, wert ?? ""));
-  const blind = partie?.einstellung.abenteuer?.variante === "blind";
+  const blind = useBlindhuelle(partie); // ganz blind oder mit Damesteinen (blinddarstellung.tsx)
   const bereit = useVariantenbereit(partie?.einstellung.abenteuer?.variante);
   // Brett und Pixelfiguren je Ort und Gegner (docs/spiel/30, Abschnitt 5); Blindschach ohne Stil.
   useAbenteuerBrettstil(partieBrettquelle(partie));
@@ -377,7 +377,7 @@ export function PartieHuelle({ wert }: { readonly wert: string | null }) {
         sprecher={sprecherAusPfad(partie?.einstellung.abenteuer?.portraet)}
         testid="partie"
         sprechend={{ zugzahl: partie?.zuege.filter((z) => z.von === "leser").length ?? 0 }}
-        klasse={`abenteuer-huelle-partie ${blind ? "abenteuer-huelle-blind" : ""}`}
+        klasse={`abenteuer-huelle-partie ${blind.klasse}`}
       >
         {!geladen && <p className="lade">{tSpiel("huelle.laedt")}</p>}
         {geladen && !partie && (
@@ -393,7 +393,7 @@ export function PartieHuelle({ wert }: { readonly wert: string | null }) {
             <Weiterknopf />
           </>
         )}
-        {partie && bereit === "bereit" && <BereitesSpielfeld id={partie.id} />}
+        {partie && bereit === "bereit" && (blind.wahl ?? <BereitesSpielfeld id={partie.id} />)}
       </Huelle>
     </TischblasenRahmen>
   );

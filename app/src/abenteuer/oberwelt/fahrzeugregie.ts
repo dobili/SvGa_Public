@@ -59,7 +59,11 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   const f = verkehr.ankunft(a.route);
   if (!f) return console.warn(`Story-Fahrt: Route ${a.route} fehlt oder ist zugestellt`);
   const steht = () => f.haltBei !== null && f.strecke >= f.haltBei && f.tempo === 0;
-  if (!(await warte(b, steht))) return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
+  // Abgebrochen (brichAnkunftAb): Das Fahrzeug fährt durch, niemand steigt aus.
+  const abgebrochen = () => f.haltBei === null;
+  if (!(await warte(b, () => steht() || abgebrochen())))
+    return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
+  if (abgebrochen()) return;
   tuerfelder(f, a.personen.length).forEach((feld, i) => {
     const wer = a.personen[i] ?? "";
     stelle(z, { wer, feld, liegt: false });
@@ -93,6 +97,15 @@ async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   }
   verkehr.abfahrt(a.route);
   await warte(b, () => !verkehr.fahrzeuge().includes(f));
+}
+
+/**
+ * „Abbrechen“ beim Warten auf ein Fahrzeug (Befund 8 des Autors, 14.12.2026): Das ankommende
+ * Fahrzeug der Route hält nicht und fährt weiter bis zum Ende; die laufende Ankunft endet sofort.
+ * Beispiel: Fernbus Crossroads biegt ein, der Leser tippt „Abbrechen“ → der Bus fährt vorbei.
+ */
+export function brichAnkunftAb(buehne: Fahrzeugbuehne, route: string): void {
+  buehne.verkehr?.abfahrt(route);
 }
 
 /** Führt eine Story-Fahrt aus; der Dialog wartet auf das Versprechen. */

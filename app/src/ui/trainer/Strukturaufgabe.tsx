@@ -34,6 +34,7 @@ import { Trainerbrett } from "./Trainerbrett";
 import type { Runde } from "./useRunde";
 import { useSammelstellung } from "./sammelstellung";
 import { useImSpiel } from "./imSpiel";
+import { tFassung } from "../../i18n/fassungstext";
 
 type Vergleich = ReturnType<typeof pruefeFelder>;
 
@@ -183,7 +184,7 @@ function Feldartschritt({
           {t("strukturtrainer.feldartErgebnis", {
             feld: frage.feld,
             art: t(`strukturtrainer.feldart.${frage.richtig}`),
-            warum: t(`strukturtrainer.feldartWarum.${frage.richtig}`),
+            warum: tFassung(`strukturtrainer.feldartWarum.${frage.richtig}`),
           })}
         </Antwortmeldung>
       )}

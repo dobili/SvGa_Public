@@ -1,5 +1,7 @@
 """Die Hauptstadt in Akt 4: Arena, Vorrunde, Nova, Halbfinale, „Zusammen“, Abschied, Mama.
 
+Die Vorrunde (Steigerung des Kampfthemas) steht seit 15.12.2026 in akt4_gipfel.py.
+
 Warum: Die Arena spielt das Thema eines Kindes (Klangplan A1, „Arena“): das Heldenthema
 vollständig als Fanfare, groß besetzt mit Bläsern, Streichern und Marsch, aber die Melodie führt
 eine einzelne Trompete. An der Treppe ziehen alle acht Ortsthemen je zwei Takte vorbei. Novas
@@ -13,12 +15,10 @@ Celesta von ZERO die Glasharfe mit dem Vibraphon, die Synthesizerfläche die Ham
 
 from pipeline.abenteuer.ton.satzplan import Satz, Stimme, Teil
 from pipeline.abenteuer.ton.stuecke import akt4_koepfe as koepfe
-from pipeline.abenteuer.ton.stuecke import akt4_summit as summit
 from pipeline.abenteuer.ton.stuecke.akt4_themen import (
     EINE_MELODIE,
     HELD,
     HELD_MELODIE,
-    HELD_OFFEN,
     KOPF_DACHBODEN,
     KOPF_DACHBODEN_AKKORDE,
     MAMA,
@@ -26,7 +26,7 @@ from pipeline.abenteuer.ton.stuecke.akt4_themen import (
     TONART,
     nur,
 )
-from pipeline.abenteuer.ton.stuecke.maple import GEGEN_ANHEBUNG, mit_spuren
+from pipeline.abenteuer.ton.stuecke.maple import mit_spuren
 
 AKT = 4
 
@@ -59,10 +59,12 @@ _ARENA_STIMMEN, _ARENA_SPUREN = mit_spuren(
         Stimme("schlagwerk", "marsch", 0.3, 0.05, 0.3, staerke=42, teile=nur(*TREPPE)),
     ),
 )
+# Seit 15.12.2026 in Des-Dur (Akt 4 mit eigenem Klang): G-Dur im 4/4 klang wie Desert Springs
+# (Klangplan A0.15); die Köpfe an der Treppe stehen in Stufen und wandern mit.
 ARENA = Satz(
     "arena",
     "Arena",
-    TONART,
+    "Des",
     104,
     4,
     {
@@ -80,38 +82,8 @@ ARENA = Satz(
     akt=AKT,
     spuren=_ARENA_SPUREN,
     zusatz="farbe",
+    stimmung="feierlich",
     beschreibung="Groß, festlich, menschlich: das Heldenthema als Fanfare, an der Treppe alle Orte.",
-)
-
-# Turnier (Vorrunde, Montage Runde 1 und 2): Steigerung des Kampfthemas von Akt 4 (akt4_summit.py)
-# in G-Dur; im B-Teil singt das Klavier das Thema des Helden, die Trompete ist die Steigerung.
-_TURNIER_B = Teil(f"{HELD.akkorde} | {HELD_OFFEN.akkorde}", f"{HELD.melodie} | {HELD_OFFEN.melodie}")
-_TURNIER_TEILE = {**summit.KAMPF_TEILE, "b": _TURNIER_B}
-_TURNIER_STIMMEN, _TURNIER_SPUREN = mit_spuren(
-    (
-        Stimme("gitarre", "schlagen", 0.6, -0.3, 0.2, 0, 48),
-        Stimme("kontrabass_pizz", "bass_laufend", 0.8, 0.0, 0.15, 1, 62),
-        Stimme("schlagwerk", "schlagzeug", 0.35, 0.2, 0.15, staerke=52),
-    ),
-    (
-        Stimme("gitarre", "melodie", 0.8, -0.2, 0.25, OBEN, 62, summit.MELODIE_TEILE),
-        Stimme("klavier", "melodie", 0.65 * GEGEN_ANHEBUNG, 0.2, 0.3, OBEN, 56, nur("b")),
-    ),
-    (Stimme("trompete", "melodie", 0.5, 0.1, 0.3, OBEN, 58),),
-)
-ARENA_VORRUNDE = Satz(
-    "arena.vorrunde",
-    "Arena, Vorrunde",
-    TONART,
-    132,
-    4,
-    _TURNIER_TEILE,
-    summit.FORM,
-    _TURNIER_STIMMEN,
-    akt=AKT,
-    spuren=_TURNIER_SPUREN,
-    zusatz="steigerung",
-    beschreibung="Fortschritt: das Kampfthema von Akt 4 gesteigert, im B-Teil das Thema des Helden.",
 )
 
 # Nova: erst nur ♯4 – 5, zögernd (der Konzernton über A-Dur, aufgelöst in den G-Dur-Akkord),
@@ -145,6 +117,7 @@ NOVA = Satz(
         Stimme("cello", "melodie", 0.65, -0.25, 0.4, 0, 50, nur("voll")),
     ),
     akt=AKT,
+    stimmung="geheimnisvoll",
     beschreibung="Zart, dann fest: Novas Thema, zuerst nur ♯4 – 5, am Ende vollständig mit Cello.",
 )
 
@@ -241,6 +214,7 @@ ZERO_HALBFINALE = Satz(
         *_held_gegen_zero(),
     ),
     akt=AKT,
+    stimmung="spannend",
     beschreibung="Schön, unerbittlich: ZERO perlt über einem tiefen Puls, der Held wird Zug um Zug dünner.",
 )
 
@@ -357,7 +331,6 @@ MAMA_RUHIG = Satz(
 STUECKE = (
     NOVA_VOLLSTAENDIG,
     ARENA,
-    ARENA_VORRUNDE,
     NOVA,
     ZERO_HALBFINALE,
     ZUSAMMEN,

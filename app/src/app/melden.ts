@@ -12,10 +12,19 @@
 import { sprache } from "../i18n/sprache";
 import { liesSchlange, merkeVor, ohne, schreibeSchlange, type Meldekoerper } from "./meldeschlange";
 import { APP_VERSION } from "./version";
+import { fassung, nurSpiel, type Fassung } from "../pwa/fassung";
 
 /** Was der Leser im Formular melden kann; Absturzberichte kommen von den Fehlergrenzen. */
 export const MELDEARTEN = ["fehler", "wunsch", "buch"] as const;
 export type Meldeart = (typeof MELDEARTEN)[number] | "absturz";
+
+/**
+ * Wählbare Arten in dieser Fassung: In Chessfare (Spiel allein) gibt es kein Buch, also keinen
+ * „Fehler im Buch“ (Auftrag des Autors 14.12.2026). Beispiel: „spiel“ → fehler, wunsch.
+ */
+export function meldearten(f: Fassung = fassung()): readonly (typeof MELDEARTEN)[number][] {
+  return nurSpiel(f) ? MELDEARTEN.filter((a) => a !== "buch") : MELDEARTEN;
+}
 
 /** Was der Leser schickt; Angaben zum Gerät nur mit seinem Häkchen. */
 export interface Meldung {

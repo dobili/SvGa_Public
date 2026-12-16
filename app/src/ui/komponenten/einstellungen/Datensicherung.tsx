@@ -37,6 +37,7 @@ import { vergissGefeierteStufe } from "../fortschritt/abzeichenstand";
 import { safariImBrowser } from "../../../app/safarihinweis";
 import { Einstellungszeile } from "./Einstellungszeile";
 import { legeSicherungAn, type Sicherungsweg } from "./sicherungAnlegen";
+import { tFassung } from "../../../i18n/fassungstext";
 
 /** So lange bleibt die Datei zum Herunterladen im Speicher. */
 type Gepruefte = Extract<Sicherungspruefung, { ok: true }>;
@@ -120,7 +121,7 @@ function Rueckfrage({
   return (
     <div className="nachfrage" role="alertdialog" aria-label={t("sicherung.importieren")}>
       <p>
-        {t("sicherung.frage", {
+        {tFassung("sicherung.frage", {
           datum: datum(sicherung.exportiert),
           version: sicherung.appVersion,
           ...angabe,

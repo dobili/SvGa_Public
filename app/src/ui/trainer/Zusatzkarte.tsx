@@ -10,6 +10,7 @@
  */
 import { sprache, t } from "../../i18n/sprache";
 import { inSprache, type Zusatzpartie } from "../../training/zusatzpartien";
+import { tFassung } from "../../i18n/fassungstext";
 
 const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
 
@@ -103,14 +104,14 @@ export function Zusatzkarte({
   if (zugeklappt)
     return (
       <details className="karte" data-testid="zusatzpartie-karte">
-        <summary>{t("zugerraten.zusatzinhalt")}</summary>
+        <summary>{tFassung("zugerraten.zusatzinhalt")}</summary>
         <Inhalt partie={partie} ohneLinks={ohneLinks} />
       </details>
     );
   return (
     <div className="karte" data-testid="zusatzpartie-karte">
       <p className="hinweis">
-        <strong>{t("zugerraten.zusatzinhalt")}</strong>
+        <strong>{tFassung("zugerraten.zusatzinhalt")}</strong>
       </p>
       <Inhalt partie={partie} ohneLinks={ohneLinks} />
     </div>

@@ -120,6 +120,7 @@ KONZERN_FLAECHE = Satz(
         Stimme("hammond", "noten", 0.35, 0.2, 0.1, OBEN, 40, kennung="quinte"),
     ),
     akt=AKT,
+    stimmung="bedrueckend",
     beschreibung="Glatt, hell, ohne Atem: der Konzernton als liegender Ton, leise die Quinte darüber.",
 )
 

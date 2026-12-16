@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { DATENSCHUTZ_PFAD, IMPRESSUM_PFAD } from "./spielrecht";
 import {
   alsSpielAppseite,
   APPSEITE_PFAD,
@@ -76,7 +77,22 @@ describe("seiteImBau", () => {
     expect(main.trimEnd().endsWith("<!-- teil: chessfaredownload -->")).toBe(true);
   });
 
-  it("lässt im Spielbau Impressum und Datenschutz, wie sie sind", () => {
-    expect(seiteImBau("spiel", "/impressum/index.html", "<recht/>", vorlage)).toBe("<recht/>");
+  it("Impressum und Datenschutz: im Spielbau ohne Buch, Kontakt und Inhalt sonst gleich", () => {
+    for (const [pfad, datei] of [
+      [IMPRESSUM_PFAD, "impressum"],
+      [DATENSCHUTZ_PFAD, "datenschutz"],
+    ] as const) {
+      const quelle = readFileSync(new URL(`../../${datei}/index.html`, import.meta.url), "utf8");
+      const spiel = seiteImBau("spiel", pfad, quelle, vorlage);
+      const sichtbar = spiel.replace(/<!--[\s\S]*?-->/g, "");
+      expect(sichtbar, datei).not.toMatch(/Buch|Abbildung|Schach von Grund auf</);
+      expect(sichtbar, datei).toMatch(/<title>\S+ – Chessfare<\/title>/);
+      expect(sichtbar, datei).toContain("kontakt@schach-von-grund-auf.com");
+      expect(seiteImBau("voll", pfad, quelle, vorlage)).toBe(quelle);
+    }
+  });
+
+  it("Rechtstext geändert: der Spielbau bricht ab, statt Buchteile zu zeigen", () => {
+    expect(() => seiteImBau("spiel", IMPRESSUM_PFAD, "<recht/>", vorlage)).toThrow(/Spielbau/);
   });
 });

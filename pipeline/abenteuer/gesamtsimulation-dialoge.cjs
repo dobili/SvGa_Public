@@ -61,6 +61,10 @@ function geschichte(welt, st, datei) {
   binde("beginneAufgaben", (r) => {
     st.folgen.runde = r;
   });
+  // Lebendschach (App useLebendschach.tsx): Die Aufführung gilt als gespielt, danach ihr Schlussdialog.
+  binde("beginneLebendschach", (k) => {
+    st.folgen.lebendschach = k;
+  });
   binde("reise", (k, a) => {
     st.folgen.reise = { karte: k, ausloeser: a };
   });

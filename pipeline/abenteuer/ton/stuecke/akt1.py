@@ -1,18 +1,14 @@
-"""Weitere Stücke von Akt 1: die Wege nach Cedar Creek, das Diner und das Nachtstück.
+"""Weitere Stücke von Akt 1: das Diner und das Nachtstück.
 
-Warum: Klangplan A0 (einprägsame Ortsthemen, vom Autor freigegeben am 22.11.2026). Der Weg ist das
-Thema von Maple Falls schneller: Fiedel und Mundharmonika über Gitarre; am Kürbishof der gezupfte
-Strumstick statt Fiedel (die freien Bibliotheken haben kein Banjo); am Fluss Cello und Gitarre; am
-Zedernpfad klingt das Thema von Cedar Creek auf dem Klavier. Das Diner hat einen eigenen Kopf, einen
-Blues aus der Jukebox: G A G E | C' B G, die blaue Septime als Kennzeichen. Alle in drei Spuren
-(grund, melodie, zusatz). Das Nachtstück (Szenenstück, genau dreimal im Spiel) bleibt.
+Warum: Klangplan A0 (einprägsame Ortsthemen, vom Autor freigegeben am 22.11.2026). Das Diner hat
+einen eigenen Kopf, einen Blues aus der Jukebox: G A G E | C' B G, die blaue Septime als
+Kennzeichen, in drei Spuren (grund, melodie, zusatz). Das Nachtstück (Szenenstück, genau dreimal im
+Spiel) bleibt. Die Wege (Landstraße, Kürbishof, Flussweg, Zedernpfad) stehen seit dem 14.12.2026 in
+akt1_wege.py, jeder mit eigener Tonart, Takt, Harmonie und Besetzung.
 """
 
 from pipeline.abenteuer.ton.satzplan import Satz, Stimme, Teil
-from pipeline.abenteuer.ton.stuecke import cedar
-from pipeline.abenteuer.ton.stuecke.maple import FORM as MAPLE_FORM
-from pipeline.abenteuer.ton.stuecke.maple import GEGEN_ANHEBUNG, MELODIE_TEILE, mit_spuren
-from pipeline.abenteuer.ton.stuecke.maple import teile as maple_teile
+from pipeline.abenteuer.ton.stuecke.maple import GEGEN_ANHEBUNG, mit_spuren
 
 OBEN = 1
 
@@ -21,94 +17,6 @@ def nur(*teile: str) -> frozenset[str]:
     """Kurzform für die Teile, in denen eine Stimme spielt."""
     return frozenset(teile)
 
-
-_MAPLE = maple_teile()
-
-
-Spuren = tuple[tuple[Stimme, ...], tuple[Stimme, ...], tuple[Stimme, ...]]
-
-
-def _maple(kennung: str, titel: str, tempo: float, spuren: Spuren, text: str) -> Satz:
-    """Eine Fassung des Themas von Maple Falls in drei Spuren (Zusatz: Farbe)."""
-    stimmen, gruppen = mit_spuren(*spuren)
-    return Satz(
-        kennung,
-        titel,
-        "G",
-        tempo,
-        4,
-        _MAPLE,
-        MAPLE_FORM,
-        stimmen,
-        spuren=gruppen,
-        zusatz="farbe",
-        beschreibung=text,
-    )
-
-
-def _weg(kennung: str, titel: str, oben: str, beschreibung: str) -> Satz:
-    """Der Weg: Thema von Maple Falls bei 112, Wechselbass, leise Schellen; Mundharmonika als Farbe."""
-    return _maple(
-        kennung,
-        titel,
-        112,
-        (
-            (
-                Stimme("gitarre", "travis", 0.8, -0.3, 0.2, 0, 50),
-                Stimme("kontrabass_pizz", "bass_zweier", 0.7, 0.0, 0.15, 1, 58),
-                Stimme("schlagwerk", "schellen", 0.25, 0.35, 0.2, staerke=42),
-            ),
-            (
-                Stimme(oben, "melodie", 0.75, 0.25, 0.25, OBEN, 60, MELODIE_TEILE),
-                Stimme("cello", "melodie", 0.7 * GEGEN_ANHEBUNG, 0.1, 0.25, 0, 56, nur("b")),
-            ),
-            (Stimme("mundharmonika", "noten", 0.5, 0.0, 0.25, OBEN, 52, kennung="farbe"),),
-        ),
-        beschreibung,
-    )
-
-
-WEG = _weg("weg", "Landstraße", "geige", "Frei, Sommerende: das Thema von Maple Falls schneller, mit Fiedel.")
-WEG_KUERBISHOF = _weg(
-    "weg.kuerbishof", "Kürbishof", "strumstick", "Wie die Landstraße, mit gezupftem Strumstick."
-)
-
-WEG_FLUSS = _maple(
-    "weg.fluss",
-    "Flussweg",
-    96,
-    (
-        (Stimme("gitarre", "zupfen", 0.8, -0.25, 0.3, 0, 46),),
-        (
-            Stimme("cello", "melodie", 0.8, 0.15, 0.35, 0, 54, MELODIE_TEILE),
-            Stimme("gitarre", "melodie", 0.65 * GEGEN_ANHEBUNG, 0.1, 0.3, OBEN, 50, nur("b")),
-        ),
-        (Stimme("geige", "noten", 0.45, 0.0, 0.35, OBEN, 44, kennung="farbe"),),
-    ),
-    "Schattig, Atem holen: Cello singt über der Gitarre, die Mundharmonika ist weg.",
-)
-
-_ZEDERN_STIMMEN, _ZEDERN_SPUREN = mit_spuren(
-    (Stimme("gitarre", "zupfen", 0.75, -0.3, 0.3, 0, 40),),
-    (
-        Stimme("klavier", "melodie", 0.7, 0.2, 0.4, OBEN, 46, cedar.MELODIE_TEILE),
-        Stimme("klavier", "melodie", 0.6 * GEGEN_ANHEBUNG, 0.1, 0.4, 0, 42, nur("b")),
-    ),
-    (Stimme("cello", "noten", 0.45, 0.0, 0.35, 1, 36, kennung="farbe"),),
-)
-WEG_ZEDERN = Satz(
-    "weg.zedern",
-    "Zedernpfad",
-    "d",
-    88,
-    4,
-    cedar.TEILE,
-    cedar.ORTSFORM,
-    _ZEDERN_STIMMEN,
-    spuren=_ZEDERN_SPUREN,
-    zusatz="farbe",
-    beschreibung="Still, man kommt woanders an: leise Gitarre, darüber das Thema von Cedar Creek.",
-)
 
 # Diner: ein eigener Kopf im Blues, frech und warm, aus der Jukebox (C, 112, geswingt).
 DINER_KOPF = "5:1 6:1/2 5:1/2 3:2 | 1':2 b7:1 5:1"
@@ -147,6 +55,7 @@ DINER = Satz(
     spuren=_DINER_SPUREN,
     zusatz="jukebox",
     beschreibung="Frech, warm, Abend: der Blueskopf aus der Jukebox, E-Gitarre, Orgel, Bass und Besen.",
+    stimmung="munter",
 )
 
 # Nachtstück: weit und zärtlich, Klavier hoch, Glockenspiel, ein Hauch Streicher (D-Dur).
@@ -173,6 +82,7 @@ NACHTSTUECK = Satz(
         Stimme("violinen", "halten", 0.4, 0.0, 0.5, 0, 30, nur("a2", "b2")),
     ),
     beschreibung="Weit, zärtlich: Klavier in hoher Lage, Glockenspiel, ein Hauch Streicher.",
+    stimmung="vertraeumt",
 )
 
-STUECKE = (WEG, WEG_KUERBISHOF, WEG_FLUSS, WEG_ZEDERN, DINER, NACHTSTUECK)
+STUECKE = (DINER, NACHTSTUECK)

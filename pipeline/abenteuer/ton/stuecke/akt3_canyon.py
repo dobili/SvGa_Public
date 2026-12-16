@@ -41,6 +41,7 @@ AMBROSE_GITARRE = Satz(
         Stimme("gitarre", "zupfen", 0.7, -0.3, 0.35, 0, 32),
     ),
     akt=AKT,
+    stimmung="ruhig",
     beschreibung="Vorsichtig: Ambroses Kopf auf der Gitarre statt auf dem Klavier, leise gezupft darunter.",
 )
 
@@ -62,6 +63,7 @@ AMBROSE_HEITER = Satz(
         Stimme("schlagwerk", "schellen", 0.3, 0.35, 0.2, staerke=40),
     ),
     akt=AKT,
+    stimmung="heiter",
     beschreibung="Hell, fast heiter: Ambroses Thema auf der Gitarre, schneller, mit Dur-Begleitung.",
 )
 

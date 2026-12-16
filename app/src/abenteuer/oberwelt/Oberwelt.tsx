@@ -132,7 +132,6 @@ export function Oberwelt() {
   useTextspalte(dialog !== null, () => szeneAus(spiel)?.passeKameraAn());
   const weltFrei = welt !== null && !fensterOffen && meldung === null;
   const warten = useWarten(k, weltFrei, oeffneDialog); // Menü „Warten …“, Bank, Bett (useWarten.tsx)
-
   useSpieluhr(k, weltFrei && !warten.offen); // läuft nur in freier Welt (regeln/spieluhr.ts)
   // Einmalige Hinweise zur Steuerung (Erstspieler-Durchgang 20.11.2026, useSteuerhinweis.ts).
   const aktionDa = welt !== null && aktionFuer(welt, treffer) !== null;
@@ -144,13 +143,12 @@ export function Oberwelt() {
     draussen: welt !== null && !welt.innen,
   });
   const ungestoert = weltFrei && !warten.offen && hinweis.aktiv === null;
-  useRuheereignisse(k, ungestoert, treffer !== null, oeffneDialog);
+  const lebendschach = useRuheereignisse(k, ungestoert, treffer !== null, oeffneDialog);
   useAnsprechen(k, ungestoert, ausl); // Hauptfiguren sprechen an (useAnsprechen.ts)
   const { bleibt, ...kreuz } = useJoysticksteuerung(spiel, hinweis, welt !== null);
 
   if (!stand) return <p className="fehlertext">{tSpiel("oberwelt.keinSpielstand")}</p>;
-  // Der Laden zur Kennung aus den Spieldaten; unbekannt → undefined (kein Fenster).
-  const aktuellerLaden = offenerLaden
+  const aktuellerLaden = offenerLaden // Laden zur Kennung; unbekannt → undefined (kein Fenster)
     ? welt?.daten.laeden.find((l) => l.kennung === offenerLaden)
     : undefined;
 
@@ -208,6 +206,7 @@ export function Oberwelt() {
       )}
       <Steuerhinweiszeile steuerung={hinweis} />
       {warten.element}
+      {lebendschach.element}
       {dialog && (
         <Dialog
           key={`${dialog.datei}.${dialog.knoten}`}
@@ -223,6 +222,7 @@ export function Oberwelt() {
           }}
           beiZeile={buehne.zeile}
           buehneWartet={buehne.laeuft}
+          abbrechen={buehne.abbrechen}
           andereHoeren={() => andereHoerenIn(k)}
         />
       )}

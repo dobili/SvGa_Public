@@ -1,3 +1,11 @@
+Stand: 16.12.2026 morgens (Haupt-Chat): **0.3.222** auf beta, alle Prüfungen lokal grün (pytest
+3107, vitest 5609). Grabstein ohne Namen neu (Variante B des Autors, 40 % kleiner, 8×8-Brett, Maske
+vom Verifizierer). Tagesablauf mit Leben (Auftrag des Autors 16.12.): Akt 1 und 2 vollständig (S1,
+tagesvielfalt Staffel 1 auf 0), Akt 3 Silicon Bay und Port Delacroix (S2), Dialoge mit Fassungen je
+Platz und Tageszeit; Werkzeug tagesvielfalt. Brettbeispiele animiert (S4: Züge gleiten, Zielpunkte,
+Matt rot), Einsteiger-Startstärke 400/500 (schaetzeEinsteiger) vorbereitet; die Regelerklärung bei
+Ambrose schreibt S1. Tageslicht-Test zählt Teilzeit-Enden nicht als Feierabend.
+
 Stand: 15.12.2026 abends (Haupt-Chat): **0.3.221** auf beta, alle Prüfungen lokal grün (pytest
 3104). Hotfix Ghost Town (S2): Die Grabsequenz startete endlos neu, weil der Dialog beim
 Überlandbus „Abbrechen“ an der Stelle von „Weiter“ zeigte; {rivale} am Zaun hat jetzt einen eigenen

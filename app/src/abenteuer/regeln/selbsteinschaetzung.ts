@@ -15,6 +15,8 @@
  * Eingangsphase (R3, zehn Partien mit K = 32) und der Aufholmodus (R2b, regeln/wertung.ts)
  * korrigieren eine falsche Einschätzung danach.
  * Beispiel: en passant ja (1), Verein (3), beide Aufgaben gelöst (4) → 8 Punkte → A = 1500.
+ * Einsteiger (16.12.2026): Wer sagt, er kenne die Regeln nicht (oder nur ein bisschen), startet mit
+ * 400 (oder 500) über `schaetzeEinsteiger(stufe)`; Ink ruft das statt `schaetzeStaerke`.
  * Sonderfälle: Eine App-Wertung geht immer vor (sie ist gemessen, die Antworten nur gesagt); nach
  * der ersten für A gezählten Partie ändert die Einschätzung nichts mehr. Eine später erstmals
  * gelesene App-Wertung überschreibt die Einschätzung (wertung.ts, mitAppWertung).
@@ -92,8 +94,35 @@ export function staerkeNachSelbsteinschaetzung(punkte: number): number {
  * Beispiel: neuer Stand ohne App-Wertung, 5 Punkte → wertung 1000, eingangswertung 1000.
  */
 export function mitSelbsteinschaetzung(stand: Abenteuerstand, punkte: number): Abenteuerstand {
+  return mitStartstaerke(stand, staerkeNachSelbsteinschaetzung(punkte));
+}
+
+/**
+ * Startstärke für Leser, die die Regeln gerade erst lernen (Wunsch des Autors, 16.12.2026: „ein
+ * neues unteres Limit …, wenn jemand wirklich sagt, er kennt die Regeln gar nicht“). Index = Stufe
+ * aus Ink (`schaetzeEinsteiger`): 0 kennt die Regeln nicht, 1 ein bisschen.
+ * Warum 400 als Untergrenze: Darunter unterscheidet das Wahlmodell der Engine nichts mehr
+ * (engine/wahlmodell.ts, Eichbereich ab 400), und die Gegnerleiter hat ihre unterste Stufe bei
+ * etwa 330 (gegnerstaerke.ts, ELO_MIN 300): Gegner mit Abschlag (Bullies) liegen dann schon an der
+ * Untergrenze. Ein Ziel 400 fällt in Stufe 1, 600 in Stufe 2: spürbar schwächer als der alte Start.
+ */
+export const EINSTEIGER_STAERKE: readonly number[] = [400, 500];
+
+/** Die Startstärke zu einer Einsteigerstufe. Beispiel: 0 → 400, 1 → 500; Unsinn → 400. */
+export function staerkeFuerEinsteiger(stufe: number): number {
+  const ganz = Number.isFinite(stufe) ? Math.floor(stufe) : 0;
+  const begrenzt = Math.min(EINSTEIGER_STAERKE.length - 1, Math.max(0, ganz));
+  return EINSTEIGER_STAERKE[begrenzt] ?? A_START;
+}
+
+/** Setzt A und E für Einsteiger wie mitSelbsteinschaetzung (dieselben Sonderfälle). */
+export function mitEinsteiger(stand: Abenteuerstand, stufe: number): Abenteuerstand {
+  return mitStartstaerke(stand, staerkeFuerEinsteiger(stufe));
+}
+
+/** A und E auf eine Startstärke, solange weder App-Wertung noch gezählte Partie etwas wissen. */
+function mitStartstaerke(stand: Abenteuerstand, wertung: number): Abenteuerstand {
   if (stand.appWertungZuletzt !== null || stand.wertungPartien > 0) return stand;
-  const wertung = staerkeNachSelbsteinschaetzung(punkte);
   if (wertung === stand.wertung) return stand;
   const eingangLaeuft = stand.eingangPartien < EINGANG_PARTIEN;
   return {

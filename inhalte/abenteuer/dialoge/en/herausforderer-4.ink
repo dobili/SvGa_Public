@@ -88,6 +88,9 @@ VAR siegeHerausfordererHolger = 0
 VAR partienHerausfordererHolger = 0
 VAR remisHerausfordererHolger = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -708,7 +711,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
-A young man is muttering moves to himself and counting them off on his fingers. #sprecher:erzaehler
+{amplatz:A young man is muttering moves to himself and counting them off on his fingers.|A young man leafs through a notebook full of openings, muttering moves to himself.} #sprecher:erzaehler
 Luca. I study in the city and I'm spending the holidays with my aunt. Out here it's quiet enough to study. #sprecher:botLuca #stimmung:laechelt
 I've studied lots of openings and know early on what I want. #sprecher:botLuca #stimmung:laechelt
 It's just that the longer the game goes, the less of it is in my notebooks. Then I sometimes lose the thread. #sprecher:botLuca #stimmung:nachdenklich

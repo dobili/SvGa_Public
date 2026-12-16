@@ -88,6 +88,9 @@ VAR siegeHerausfordererHolger = 0
 VAR partienHerausfordererHolger = 0
 VAR remisHerausfordererHolger = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -708,7 +711,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
-Ein junger Mann murmelt Züge vor sich hin und zählt sie an den Fingern ab. #sprecher:erzaehler
+{amplatz:Ein junger Mann murmelt Züge vor sich hin und zählt sie an den Fingern ab.|Ein junger Mann blättert in einem Heft voller Eröffnungen und murmelt Züge vor sich hin.} #sprecher:erzaehler
 Luca. Ich studiere in der Stadt und verbringe die Ferien bei meiner Tante. Hier draußen ist es still genug zum Lernen. #sprecher:botLuca #stimmung:laechelt
 Ich habe viele Eröffnungen studiert und weiß früh, was ich will. #sprecher:botLuca #stimmung:laechelt
 Nur je länger die Partie dauert, desto weniger davon steht in meinen Heften. Dann verliere ich manchmal den Faden. #sprecher:botLuca #stimmung:nachdenklich

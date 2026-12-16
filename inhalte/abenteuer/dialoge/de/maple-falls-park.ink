@@ -55,6 +55,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR tageszeit = "tag"
+VAR hierKarte = ""
 
 // ---------------------------------------------------------------- Mr. Abernathy
 
@@ -479,10 +481,10 @@ Lesen ist auch eine Art zu suchen. Nur im Sitzen. #sprecher:abernathy #stimmung:
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt skaterJo zu manchen Stunden
-// woanders hin (Bank am Rand des Parks, nachts Diner);
+// woanders hin (mittags und nachts Diner, abends eine Bank am Rand des Parks);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === skater_jo_unterwegs ===
-{ablauf == "nacht": Jo sitzt im Diner in einer Nische, das Board unter dem Tisch, und isst Pommes, eine nach der anderen.|Jo sitzt auf einer Bank am Rand des Parks, das Board quer über den Knien, und schraubt an einer Achse.} #sprecher:erzaehler
-Feierabend für die Rollen. #sprecher:skaterJo #stimmung:laechelt
+{hierKarte == "mapleFalls.diner": Jo sitzt im Diner, das Board unter dem Stuhl, und isst Pommes, eine nach der anderen.|Jo sitzt auf einer Bank am Rand des Parks, das Board quer über den Knien, und schraubt an einer Achse.} #sprecher:erzaehler
+{tageszeit == "tag":Mittagspause für die Rollen. Gleich geht es weiter.|Feierabend für die Rollen.} #sprecher:skaterJo #stimmung:laechelt
 -> END

@@ -86,6 +86,9 @@ VAR siegeHerausfordererRonja = 0
 VAR partienHerausfordererRonja = 0
 VAR remisHerausfordererRonja = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -103,7 +106,7 @@ VAR remisHerausfordererRonja = 0
 
 === bot_henry_erst ===
 ~ getroffenBotHenry = true
-Auf dem Basketballplatz steht ein Junge, vor ihm liegt ein Ball. Als er dich sieht, grinst er. #sprecher:erzaehler
+{amplatz:Auf dem Basketballplatz steht ein Junge, vor ihm liegt ein Ball.|Ein Junge lässt einen Ball von einer Hand in die andere springen.} Als er dich sieht, grinst er. #sprecher:erzaehler
 Ich bin Henry. Mein Bruder Luis denkt ewig. Ich will dich lieber sofort matt setzen. #sprecher:botHenry #stimmung:laechelt
 Schach, Schach, Schach, und dann Matt. So stell ich mir das vor. #sprecher:botHenry #stimmung:laechelt
 Meistens komm ich gar nicht bis zum ersten Schach. Dann steht mein König plötzlich komisch. #sprecher:botHenry #stimmung:laechelt
@@ -593,7 +596,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_herr_wolff_erst ===
 ~ getroffenBotHerrWolff = true
-Ein älterer Herr mit Gartenschere nickt dir über die Hecke zu. #sprecher:erzaehler
+{amplatz:Ein älterer Herr mit Gartenschere nickt dir über die Hecke zu.|Ein älterer Herr mit Strohhut nickt dir freundlich zu.} #sprecher:erzaehler
 {tageszeit == "morgen":Wolff, guten Morgen.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, guten Abend.|Wolff, guten Tag.}} Mein Urgroßvater kam vor hundert Jahren aus Deutschland hierher. #sprecher:botHerrWolff #stimmung:laechelt
 Im Koffer hatte er drei Hemden und ein Schachbrett. Das Brett hab ich noch. #sprecher:botHerrWolff #stimmung:laechelt
 Ich spiele ohne Kniffe, einfach drauflos. Mein Enkel Tom stürmt los, ich nicht. #sprecher:botHerrWolff #stimmung:laechelt

@@ -84,6 +84,9 @@ VAR siegeHerausfordererLotte = 0
 VAR partienHerausfordererLotte = 0
 VAR remisHerausfordererLotte = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -101,7 +104,7 @@ VAR remisHerausfordererLotte = 0
 
 === bot_tom_erst ===
 ~ getroffenBotTom = true
-A boy looks at you as if he'd been waiting for you. #sprecher:erzaehler
+{amplatz:A boy looks at you as if he'd been waiting for you.|A boy waves at you as if he'd been looking out for you.} #sprecher:erzaehler
 I'm Tom. My grandpa Wolff showed me chess, and since Monday I know how! #sprecher:botTom #stimmung:laechelt
 My plan is really simple: all my pieces at your king. All at once. #sprecher:botTom #stimmung:laechelt
 So far it's never worked. But someday it will. #sprecher:botTom #stimmung:laechelt
@@ -298,7 +301,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_oma_erna_erst ===
 ~ getroffenBotOmaErna = true
-An old lady stands by the pond, watching the ducks. #sprecher:erzaehler
+{amplatz:An old lady stands by the pond, watching the ducks.|An old lady smiles at you as if she had time for a chat.} #sprecher:erzaehler
 Oh, a customer! Everybody here calls me Grandma Erna, not just my grandsons Luis and Henry. #sprecher:botOmaErna #stimmung:laechelt
 I learned chess on a ship when I was young. Two weeks across the ocean, and a sailor had a board. #sprecher:botOmaErna #stimmung:laechelt
 Ever since, I've loved the fork. One knight, two victims! When I do find one, I cheer out loud. Sadly I don't find one often. #sprecher:botOmaErna #stimmung:laechelt
@@ -397,7 +400,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_luis_erst ===
 ~ getroffenBotLuis = true
-A boy stands in the middle of the lawn and doesn't move. He's evidently been thinking for a very long time. #sprecher:erzaehler
+{amplatz:A boy stands in the middle of the lawn and doesn't move.|A boy stares into space and doesn't move.} He's evidently been thinking for a very long time. #sprecher:erzaehler
 Shh. I'm thinking. Oh, you want to play? #sprecher:botLuis #stimmung:laechelt
 I'm Luis. I always protect everything. Twice. Sometimes three times. #sprecher:botLuis #stimmung:laechelt
 I still lose pieces. My brother Henry says I look but don't see anything. #sprecher:botLuis #stimmung:laechelt

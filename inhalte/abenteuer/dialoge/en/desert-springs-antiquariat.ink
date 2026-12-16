@@ -16,6 +16,9 @@ EXTERNAL beginnePartie(begegnung)
 // Plausibilität Nebenquests (11.12.2026): Die Revanche hängt am Ausgang des Finales (setzt die Hülle, R42).
 VAR ausgangCapitalArenaFinale = ""
 VAR okoroGetroffen = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
+VAR tageszeit = "tag"
 VAR dotOkoroErzaehlt = false
 VAR siegelBestanden = false
 VAR gefundenUmschlag = false
@@ -45,6 +48,7 @@ VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
 
 === okoro ===
+{not amplatz: -> okoro_unterwegs}
 {
 - epilogGesehen and not kisteSiebenFertig: -> okoro_kiste_sieben
 - briefGelesen: -> okoro_alltag
@@ -276,3 +280,19 @@ I'm taking the bus back to Silicon Bay. I'll write you another card. #sprecher:v
 - else: First you play, then the cellar. Talk to {rivale}. #sprecher:okoro #stimmung:laechelt
 }
 -> okoro_laden
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== okoro_unterwegs ===
+{
+- tageszeit == "morgen":
+    {okoroGetroffen:Mr. Okoro|A man with reading glasses pushed up on his forehead} is standing outside the general store, counting change in his hand. #sprecher:erzaehler
+    I open the bookshop at nine. Books are early risers. I'm not. #sprecher:okoro #stimmung:laechelt
+- tageszeit == "tag":
+    {okoroGetroffen:Mr. Okoro|A man with reading glasses pushed up on his forehead} is standing at the old station, looking along the tracks. #sprecher:erzaehler
+    Lunch. At one I'm back in the shop. #sprecher:okoro #stimmung:laechelt
+- else:
+    {okoroGetroffen:Mr. Okoro|A man with reading glasses pushed up on his forehead} is standing outside the diner, reading a book in the last of the light. #sprecher:erzaehler
+    In the evening I read what I sell during the day. Tomorrow at nine in the shop. #sprecher:okoro #stimmung:laechelt
+}
+-> END

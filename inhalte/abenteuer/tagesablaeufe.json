@@ -1192,15 +1192,56 @@
     "buck": {
       "ort": "desertSprings",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 9,
+          "karte": "desertSprings.aussen",
+          "feld": [36, 7],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 9,
+          "bis": 12,
           "karte": "desertSprings.aussen",
           "feld": [34, 17],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.tankstelle",
+          "feld": [5, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 20,
+          "karte": "desertSprings.aussen",
+          "feld": [34, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 20,
+          "bis": 23,
+          "karte": "desertSprings.aussen",
+          "feld": [14, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
@@ -1787,20 +1828,67 @@
     "dot": {
       "ort": "desertSprings",
       "kind": false,
-      "ohne_schlaf": "dienst",
+      "questorte": ["desertSprings.garage"],
+      "festhalten": "regel1",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 8,
+          "karte": "desertSprings.aussen",
+          "feld": [4, 18],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.garage",
           "feld": [10, 4],
           "tut": "steht",
           "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.tankstelle",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [10, 4],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "desertSprings.aussen",
+          "feld": [6, 30],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 7
         }
-      ],
-      "questorte": ["desertSprings.garage"],
-      "festhalten": "regel1"
+      ]
     },
     "dunmore": {
       "ort": "cedarCreek",
@@ -3248,18 +3336,36 @@
     "mira": {
       "ort": "desertSprings",
       "kind": true,
+      "questorte": ["desertSprings.garage"],
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1",
       "bloecke": [
         {
           "art": "arbeit",
           "von": 7,
-          "bis": 16,
+          "bis": 12,
           "karte": "desertSprings.garage",
           "feld": [10, 7],
           "tut": "sitzt am Boden"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.aussen",
+          "feld": [16, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "desertSprings.garage",
+          "feld": [10, 7],
+          "tut": "sitzt am Boden"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "desertSprings.aussen",
           "feld": [20, 6],
@@ -3270,9 +3376,7 @@
           "von": 21,
           "bis": 7
         }
-      ],
-      "questorte": ["desertSprings.garage"],
-      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
+      ]
     },
     "mo": {
       "ort": "capitalArena",
@@ -3584,18 +3688,60 @@
     "okoro": {
       "ort": "desertSprings",
       "kind": false,
-      "ohne_schlaf": "dienst",
+      "questorte": ["desertSprings.antiquariat"],
+      "festhalten": "regel1",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 9,
+          "karte": "desertSprings.aussen",
+          "feld": [45, 19],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 9,
+          "bis": 12,
           "karte": "desertSprings.antiquariat",
           "feld": [16, 6],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.aussen",
+          "feld": [19, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 19,
+          "karte": "desertSprings.antiquariat",
+          "feld": [16, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "desertSprings.aussen",
+          "feld": [16, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 4
+        },
+        {
+          "art": "schlaf",
+          "von": 4,
+          "bis": 7
         }
-      ],
-      "questorte": ["desertSprings.antiquariat"]
+      ]
     },
     "oldPete": {
       "ort": "pelikaninsel",
@@ -4832,19 +4978,36 @@
     "tomas": {
       "ort": "desertSprings",
       "kind": false,
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1",
       "bloecke": [
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 10,
+          "bis": 7,
+          "karte": "desertSprings.tankstelle",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 7,
+          "bis": 12,
           "karte": "desertSprings.garage",
           "feld": [9, 3],
           "tut": "steht",
           "blick": "unten"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.aussen",
+          "feld": [14, 17],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "desertSprings.garage",
           "feld": [9, 3],
@@ -4854,34 +5017,27 @@
         {
           "art": "freizeit",
           "von": 18,
-          "bis": 21,
-          "karte": "desertSprings.aussen",
-          "feld": [21, 6],
-          "tut": "sitzt"
-        },
-        {
-          "art": "nacht",
-          "von": 21,
           "bis": 22,
           "karte": "desertSprings.aussen",
           "feld": [21, 6],
           "tut": "sitzt"
         },
         {
-          "art": "schlaf",
+          "art": "zuhause",
           "von": 22,
-          "bis": 1
+          "bis": 0
         },
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "desertSprings.aussen",
-          "feld": [21, 6],
-          "tut": "sitzt"
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 6
         }
-      ],
-      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
+      ]
     },
     "turnierleiterin": {
       "ort": "capitalArena",
@@ -5466,35 +5622,51 @@
     },
     "botFrauSommer": {
       "ort": "desertSprings",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.aussen",
           "feld": [41, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [5, 5],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 19,
+          "bis": 22,
           "karte": "desertSprings.aussen",
-          "feld": [41, 31],
+          "feld": [6, 31],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "desertSprings.aussen",
-          "feld": [41, 31],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 2
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 2,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
@@ -5534,35 +5706,51 @@
     },
     "botDefne": {
       "ort": "desertSprings",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.tankstelle",
           "feld": [10, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [6, 3],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "desertSprings.tankstelle",
-          "feld": [10, 5],
+          "von": 19,
+          "bis": 22,
+          "karte": "desertSprings.aussen",
+          "feld": [37, 19],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "desertSprings.tankstelle",
-          "feld": [10, 5],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 1
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
@@ -5731,35 +5919,51 @@
     },
     "botJuna": {
       "ort": "desertSprings",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.antiquariat",
           "feld": [6, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [9, 6],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "desertSprings.antiquariat",
-          "feld": [6, 10],
+          "von": 19,
+          "bis": 22,
+          "karte": "desertSprings.aussen",
+          "feld": [18, 17],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "desertSprings.antiquariat",
-          "feld": [6, 10],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 3
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
@@ -6568,35 +6772,51 @@
     },
     "botMelek": {
       "ort": "desertSprings",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.aussen",
           "feld": [40, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [12, 5],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 19,
+          "bis": 22,
           "karte": "desertSprings.aussen",
-          "feld": [40, 21],
+          "feld": [30, 17],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "desertSprings.aussen",
-          "feld": [40, 21],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 0
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 8
         }
       ]
     },

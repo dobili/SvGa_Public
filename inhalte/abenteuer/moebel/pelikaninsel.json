@@ -361,7 +361,9 @@
       "untergrund": "wasser"
     },
     "n4PfahlhausBlau": {
-      "quelle": "spiel/eigene/pfahlhaus_blau.png",
+      "quelle": "spiel/eigene/n1412/n4PfahlhausBlau/pfahlhaus_blau.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/n4PfahlhausBlau/pfahlhaus_blau.png",
+      "fein": 2.5,
       "breite": 64,
       "hoehe": 80,
       "kollision": false,
@@ -403,7 +405,9 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[30, 46, 48, 50]]); Füße bleiben unter der Fassadenunterkante"
     },
     "n4PfahlhausRot": {
-      "quelle": "spiel/eigene/pfahlhaus_rot.png",
+      "quelle": "spiel/eigene/n1412/n4PfahlhausRot/pfahlhaus_rot.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/n4PfahlhausRot/pfahlhaus_rot.png",
+      "fein": 2.5,
       "breite": 64,
       "hoehe": 80,
       "kollision": false,
@@ -447,7 +451,9 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (5 Zellen, Zugänge [[14, 46, 32, 50]]); Füße bleiben unter der Fassadenunterkante"
     },
     "n4PfahlhausWeiss": {
-      "quelle": "spiel/eigene/pfahlhaus_weiss.png",
+      "quelle": "spiel/eigene/n1412/n4PfahlhausWeiss/pfahlhaus_weiss.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/n4PfahlhausWeiss/pfahlhaus_weiss.png",
+      "fein": 2.5,
       "breite": 64,
       "hoehe": 80,
       "kollision": false,
@@ -578,7 +584,9 @@
     "n4Leuchtfeuer": {
       "leuchtet": true,
       "lichtpunkt": [24, 19],
-      "quelle": "spiel/eigene/leuchtfeuer.png",
+      "quelle": "spiel/eigene/n1412/n4Leuchtfeuer/leuchtfeuer.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/n4Leuchtfeuer/leuchtfeuer.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 96,
       "kollision": true,
@@ -630,7 +638,10 @@
       "begehbar_grund": "liegt im Wasser, dort läuft niemand"
     },
     "pk9Netztrockner": {
-      "quelle": "spiel/eigene/netztrockner.png",
+      "quelle": "spiel/eigene/n1412/pk9Netztrockner/netztrockner.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/pk9Netztrockner/netztrockner.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,

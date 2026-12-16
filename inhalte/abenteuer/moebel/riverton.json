@@ -488,7 +488,9 @@
       "kollision": true
     },
     "rv5FahrradPlane": {
-      "quelle": "spiel/eigene/fahrrad_plane.png",
+      "quelle": "spiel/eigene/n1412/rv5FahrradPlane/fahrrad_plane.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rv5FahrradPlane/fahrrad_plane.png",
+      "fein": 2,
       "kollision": true,
       "art": "geraet",
       "zustand": "alt",
@@ -908,7 +910,9 @@
       "vordergrund": { "ab": 0.31, "luecken": [[4, 17, 8, 1]] }
     },
     "rv5Brett": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -1249,7 +1253,10 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "rv5Fahrplantafel": {
-      "quelle": "spiel/eigene/fahrplan_cedar.png",
+      "quelle": "spiel/eigene/n1412/rv5Fahrplantafel/fahrplan_cedar.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rv5Fahrplantafel/fahrplan_cedar.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 38,
       "hoehe": 32,
       "kollision": true,
@@ -3492,7 +3499,9 @@
       "blick": "keine"
     },
     "rv30PlaneGruen": {
-      "quelle": "spiel/eigene/plane_gruen_gefaltet.png",
+      "quelle": "spiel/eigene/n1412/rv30PlaneGruen/plane_gruen_gefaltet.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rv30PlaneGruen/plane_gruen_gefaltet.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -3798,7 +3807,9 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "rv9Abfahrtsmonitor": {
-      "quelle": "spiel/eigene/abfahrtsmonitor_halle.png",
+      "quelle": "spiel/eigene/n1412/rv9Abfahrtsmonitor/abfahrtsmonitor_halle.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rv9Abfahrtsmonitor/abfahrtsmonitor_halle.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -4169,7 +4180,10 @@
       ]
     },
     "rv14FigurWeissTurm": {
-      "quelle": "spiel/eigene/figur_gross_weiss_turm.png",
+      "quelle": "spiel/eigene/n1412/rv14FigurWeissTurm/figur_gross_weiss_turm.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rv14FigurWeissTurm/figur_gross_weiss_turm.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -4189,7 +4203,10 @@
       "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "####", "####"]
     },
     "rv14FigurWeissBauer": {
-      "quelle": "spiel/eigene/figur_gross_weiss_bauer.png",
+      "quelle": "spiel/eigene/n1412/rv14FigurWeissBauer/figur_gross_weiss_bauer.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rv14FigurWeissBauer/figur_gross_weiss_bauer.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -4199,7 +4216,10 @@
       "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "###.", "###."]
     },
     "rv14FigurWeissSpringer": {
-      "quelle": "spiel/eigene/figur_gross_weiss_springer.png",
+      "quelle": "spiel/eigene/n1412/rv14FigurWeissSpringer/figur_gross_weiss_springer.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rv14FigurWeissSpringer/figur_gross_weiss_springer.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -4209,7 +4229,10 @@
       "maske_fein": ["....", "....", "....", "....", "###.", "###.", "####", "####"]
     },
     "rv14FigurWeissLaeufer": {
-      "quelle": "spiel/eigene/figur_gross_weiss_laeufer.png",
+      "quelle": "spiel/eigene/n1412/rv14FigurWeissLaeufer/figur_gross_weiss_laeufer.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rv14FigurWeissLaeufer/figur_gross_weiss_laeufer.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -4248,7 +4271,10 @@
       "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "####", "####"]
     },
     "rv14FigurSchwarzBauer": {
-      "quelle": "spiel/eigene/figur_gross_schwarz_bauer.png",
+      "quelle": "spiel/eigene/n1412/rv14FigurSchwarzBauer/figur_gross_schwarz_bauer.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rv14FigurSchwarzBauer/figur_gross_schwarz_bauer.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

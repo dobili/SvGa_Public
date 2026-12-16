@@ -39,12 +39,12 @@ VAR amplatz = true
     -> END
 }
 ~ fotoGefunden = true
-Die Frau, die dir aufmacht, ist klein und hat Mamas Kinn. #sprecher:erzaehler
+Die Frau, die dir aufmacht, ist klein und hat Mamas Kinn. #sprecher:erzaehler #gehe:omaRuth>held
 Sie sieht dich an und sagt nichts. #sprecher:erzaehler #pause:2
 Dann zieht sie dich an sich. Sie riecht nach Mamas altem Waschmittel, dem von früher. #sprecher:erzaehler #musik:mama
 Als du das letzte Mal hier warst, warst du sechs. Und jetzt sieh dich an. #sprecher:omaRuth #stimmung:laechelt
 Das gehört verboten. #sprecher:omaRuth #stimmung:laechelt
-Sie macht Kakao und stellt Juno Fragen, als wäre Juno die Hauptperson. Juno beantwortet sie alle. #sprecher:erzaehler
+Sie macht Kakao und stellt Juno Fragen, als wäre Juno die Hauptperson. Juno beantwortet sie alle. #sprecher:erzaehler #gehe:omaRuth>4,4
 // Spieltest Akt 2 (8.12.2026, Bündel G): Das Zimmer liegt neben der Küche (Szene ironwood-mamas-zimmer);
 // Oma Ruth und {held} gehen hinüber, statt in der Küche vom Zimmer zu erzählen.
 // Spieltest 0.3.181 (S5, Bericht Akt 2 Nr. 10 und 24): Oma Ruth sprach außer Bild und holte das Foto

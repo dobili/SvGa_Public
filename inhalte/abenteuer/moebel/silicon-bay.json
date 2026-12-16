@@ -1309,7 +1309,9 @@
       "sortierlinie": 63
     },
     "sb5SchildPerfectMove": {
-      "quelle": "spiel/eigene/schild_perfect_move.png",
+      "quelle": "spiel/eigene/n1412/sb5SchildPerfectMove/schild_perfect_move.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sb5SchildPerfectMove/schild_perfect_move.png",
+      "fein": 2,
       "breite": 88,
       "hoehe": 16,
       "kollision": false,
@@ -3003,7 +3005,10 @@
       "gebaeude": true
     },
     "sb8Funkmast": {
-      "quelle": "spiel/eigene/funkmast_testfeld.png",
+      "quelle": "spiel/eigene/n1412/sb8Funkmast/funkmast_testfeld.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/sb8Funkmast/funkmast_testfeld.png",
+      "fein": 2.5,
+      "sortierlinie": 104,
       "breite": 48,
       "hoehe": 112,
       "kollision": true,
@@ -3225,7 +3230,10 @@
       "sortierlinie": 47
     },
     "sb8Couchtisch": {
-      "quelle": "spiel/eigene/akademie_couchtisch.png",
+      "quelle": "spiel/eigene/n1412/sb8Couchtisch/akademie_couchtisch.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/sb8Couchtisch/akademie_couchtisch.png",
+      "fein": 2.5,
+      "sortierlinie": 8,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -5383,7 +5391,10 @@
       "stil": "modern"
     },
     "sb12Klimageraet": {
-      "quelle": "spiel/eigene/klimageraet_serverraum.png",
+      "quelle": "spiel/eigene/n1412/sb12Klimageraet/klimageraet_serverraum.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/sb12Klimageraet/klimageraet_serverraum.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -6682,7 +6693,9 @@
       "beschreibung": "Alte Fischhalle am Hafen: Holzfassade, großes Tor, Netze zum Trocknen, Schild FRESH FISH DAILY (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Spieltest Akt 3, 128)"
     },
     "sb12Schraubenglaeser": {
-      "quelle": "spiel/eigene/schraubenglaeser.png",
+      "quelle": "spiel/eigene/n1412/sb12Schraubenglaeser/schraubenglaeser.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/sb12Schraubenglaeser/schraubenglaeser.png",
+      "fein": 2.5,
       "breite": 24,
       "hoehe": 10,
       "kollision": false,

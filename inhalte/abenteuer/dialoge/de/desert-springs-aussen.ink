@@ -49,6 +49,7 @@ VAR abschiedGesehen = false
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
 VAR spruchkarteErklaert = false
 VAR tageszeit = "tag"
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -83,6 +84,7 @@ Der Pfad führt zurück in den Canyon, zum Felsbogen. #sprecher:erzaehler
 // ---------------------------------------------------------------- Buck an der Tankstelle
 
 === buck ===
+{not amplatz: -> buck_unterwegs}
 {
 - not buckGetroffen: -> buck_erstes_treffen
 - not buckSpielt or ausgangDesertSpringsBuck == "" or ausgangDesertSpringsBuck == "abgebrochen": -> buck_angebot
@@ -191,7 +193,7 @@ Unentschieden! Volltanken reicht nicht, du musst auch losfahren – noch mal? #s
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): Der Held stand mitten im Becken und kann nicht sitzen; jetzt steht er am Rand.
-In der Nacht stehst du am Rand des Schwimmbeckens, unter dir die Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32
+In der Nacht stehst du am Rand des Schwimmbeckens, unter dir die Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32 #szenenbild:motelPoolNacht
 Das Telefon summt. Juno. #sprecher:erzaehler #klang:handy
 Sieben! Ich hab's nachgezählt. #sprecher:juno #stimmung:froh
 Blatt, Buch, Achteck, Zahnrad, Glas, Lyra, Kaktus. Der Kaktus kriegt Glitzer. #sprecher:juno #stimmung:froh
@@ -362,3 +364,19 @@ Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprech
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild wuestenhighwayDiner zeigt den silbernen Diner am Highway (das Neonschild ist darauf nicht zu lesen).
 Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, ein silberner Wagen am Straßenrand. Dort wird getankt, sagt Mama. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
 ->->
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== buck_unterwegs ===
+{
+- tageszeit == "morgen":
+    {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht an der Tankstelle bei den Zapfsäulen und sieht den Zahlen zu. #sprecher:erzaehler
+    Erst Sprit, dann Schach. Ab neun steht das Brett auf der Haube. #sprecher:buck #stimmung:laechelt
+- tageszeit == "tag":
+    {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht im Laden der Tankstelle vor dem Kühlschrank und hält sich eine kalte Flasche in den Nacken. #sprecher:erzaehler
+    Mittagshitze. Um eins steht das Brett wieder draußen. #sprecher:buck #stimmung:lacht
+- else:
+    {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht vor dem Diner und kaut auf seinem Zahnstocher. #sprecher:erzaehler
+    Feierabend. Das Brett schläft im Pick-up. Morgen um neun wieder. #sprecher:buck #stimmung:laechelt
+}
+-> END

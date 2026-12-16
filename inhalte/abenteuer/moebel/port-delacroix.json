@@ -332,7 +332,9 @@
       "vordergrund": { "ab": 0.31, "luecken": [[4, 17, 8, 1]] }
     },
     "pd6Brett": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -881,7 +883,9 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "pd6Laptop": {
-      "quelle": "spiel/eigene/laptop.png",
+      "quelle": "spiel/eigene/n1412/pd6Laptop/laptop.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/pd6Laptop/laptop.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -1579,7 +1583,11 @@
       "teilbereiche": [{"rechteck": [0, 6, 96, 108], "sortierlinie": 100}]
     },
     "pd6Prellbock": {
-      "quelle": "spiel/eigene/prellbock_stahl_oben.png",
+      "quelle": "spiel/eigene/n1412/pd6Prellbock/prellbock_stahl_oben.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/pd6Prellbock/prellbock_stahl_oben.png",
+      "fein": 2,
+      "sortierlinie": 24,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "lauf": "senkrecht",
       "ende": "nord",
       "verbund": "gleis",
@@ -1888,7 +1896,10 @@
       "gebaeude": false
     },
     "pd6Fluegel": {
-      "quelle": "spiel/eigene/fluegel.png",
+      "quelle": "spiel/eigene/n1412/pd6Fluegel/fluegel.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/pd6Fluegel/fluegel.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -1912,7 +1923,10 @@
       ]
     },
     "pd6KlavierPlane": {
-      "quelle": "spiel/eigene/klavier_plane.png",
+      "quelle": "spiel/eigene/n1412/pd6KlavierPlane/klavier_plane.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/pd6KlavierPlane/klavier_plane.png",
+      "fein": 2,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -1946,7 +1960,10 @@
       "stil": "rustikal"
     },
     "pd6SandsaeckeReihe": {
-      "quelle": "spiel/eigene/sandsaecke_reihe.png",
+      "quelle": "spiel/eigene/n1412/pd6SandsaeckeReihe/sandsaecke_reihe.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/pd6SandsaeckeReihe/sandsaecke_reihe.png",
+      "fein": 2,
+      "sortierlinie": 8,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -1956,7 +1973,10 @@
       "maske_fein": [".######.", ".######.", "########", "########"]
     },
     "pd6SandsaeckeHaufen": {
-      "quelle": "spiel/eigene/sandsaecke_haufen.png",
+      "quelle": "spiel/eigene/n1412/pd6SandsaeckeHaufen/sandsaecke_haufen.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/pd6SandsaeckeHaufen/sandsaecke_haufen.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -2029,7 +2049,9 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "pd6Basketballkorb": {
-      "quelle": "spiel/eigene/basketballkorb_wand.png",
+      "quelle": "spiel/eigene/n1412/pd6Basketballkorb/basketballkorb_wand.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/pd6Basketballkorb/basketballkorb_wand.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3110,7 +3132,10 @@
       ]
     },
     "pd7Blechkiste": {
-      "quelle": "spiel/eigene/blechkiste.png",
+      "quelle": "spiel/eigene/n1412/pd7Blechkiste/blechkiste.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/pd7Blechkiste/blechkiste.png",
+      "fein": 2,
+      "sortierlinie": 8,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -3133,7 +3158,9 @@
     "pd7Hausboot": {
       "zustand": "alt",
       "stil": "rustikal",
-      "quelle": "spiel/eigene/hausboot.png",
+      "quelle": "spiel/eigene/n1412/pd7Hausboot/hausboot.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/pd7Hausboot/hausboot.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 96,
       "hoehe": 64,

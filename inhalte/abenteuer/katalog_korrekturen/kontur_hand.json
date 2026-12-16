@@ -95,13 +95,37 @@
   "n5Teleskop": {
     "sperre": [
       [
-        4,
+        20,
         60,
-        48,
+        32,
+        64
+      ],
+      [
+        12,
+        64,
+        40,
+        68
+      ],
+      [
+        8,
+        68,
+        44,
+        72
+      ],
+      [
+        16,
+        72,
+        36,
+        76
+      ],
+      [
+        24,
+        76,
+        28,
         80
       ]
     ],
-    "grund": "Kontur (Phase 2A, 28.11.2026): nur das Stativ am Boden sperrt; Rohr und Kopf verdecken"
+    "grund": "Verifizierer 14.12.2026 (teil9) nach der Gemini-Neuzeichnung: Fläche zwischen den vier Beinen des Stativs, außen frei"
   },
   "n9Fernrohr": {
     "sperre": [

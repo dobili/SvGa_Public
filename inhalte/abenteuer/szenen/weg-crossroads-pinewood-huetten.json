@@ -1720,6 +1720,26 @@
     {
       "name": "greta",
       "feld": [83, 9]
+    },
+    {
+      "name": "pip",
+      "feld": [57, 24],
+      "blick": "rechts"
+    },
+    {
+      "name": "wendell",
+      "feld": [63, 26],
+      "blick": "oben"
+    },
+    {
+      "name": "marisol",
+      "feld": [61, 25],
+      "blick": "links"
+    },
+    {
+      "name": "elias",
+      "feld": [62, 22],
+      "blick": "links"
     }
   ],
   "belebung": [

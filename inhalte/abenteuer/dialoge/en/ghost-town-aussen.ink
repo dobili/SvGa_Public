@@ -21,6 +21,8 @@ VAR rv_Sein = "Sein"
 VAR ankunftGhostTownGesehen = false
 VAR pruittGetroffen = false
 VAR grabGesehen = false
+// Eilbefund 15.12.2026: der Bus am Grab war da ({rivale} ist ausgestiegen).
+VAR grabBusGekommen = false
 VAR fernpartieGespielt = false
 VAR ambroseSagtEsGesehen = false
 VAR held = "Du"
@@ -129,6 +131,9 @@ Most folks ask about the gold. #sprecher:pruitt #stimmung:laechelt
     The stone without a name. A yellow flower lies on e4. #sprecher:erzaehler
     -> END
 }
+// Author's urgent finding (15.12.2026, 0.3.220): once the bus has come, the short closing sets
+// grabGesehen instead of starting the whole sequence again.
+{grabBusGekommen: -> grab_abschluss}
 -> grab_erstes
 
 === grab_erstes ===
@@ -165,11 +170,22 @@ You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
 // Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
 Since Crossroads, Juno has written to {rivale} every evening about where you’re going. Last night’s message said: Ghost Town. #sprecher:erzaehler
+~ grabBusGekommen = true
 A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus
 {rivalin:A girl|A boy} gets off with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
 {rivale} raises a hand, a little stiffly, like someone still practicing how to wave, and heads into the saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei
+~ grabGesehen = true
+-> END
+
+=== grab_abschluss ===
+// Closing of the grave sequence (urgent finding 15.12.2026): dialogue of the waiting figure
+// ghostTown.victorBus and target of the stone once the bus has come. Never restarts the sequence.
+~ grabBusGekommen = true
+{rivale} is waiting at the fence, with a backpack and a small old book, and raises a hand, a little stiffly, like someone still practicing how to wave. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
+I'll be in the saloon. #sprecher:victor #stimmung:nachdenklich
+{rivale} heads into the saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei #schwenk:held
 ~ grabGesehen = true
 -> END
 

@@ -90,9 +90,6 @@ GEPRUEFT: dict[str, str] = {
     "ausser_sicht_quer:juno:maple-falls-park.bushaltestelle@mapleFalls.park": (
         "Wie ausser_sicht: Hinweis, wo Juno wartet; sie handelt hier nicht"
     ),
-    "ausser_sicht:ezra:pinewood-camp-aussen.lagerfeuer_abend@pinewoodCamp.aussen": (
-        "Ezra steht vier Felder neben dem Feuer am Bildrand (halb im Bild) und ruft über das Feuer"
-    ),
     "ausser_sicht:ezra:pinewood-camp-aussen.tandem_angebot@pinewoodCamp.aussen": (
         "Ezra steht vier Felder neben dem Feuer am Bildrand (halb im Bild); er pfeift nur"
     ),

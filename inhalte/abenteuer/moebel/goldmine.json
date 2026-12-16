@@ -40,7 +40,9 @@
       "teilbereiche": [{"rechteck": [0, 0, 48, 12], "sortierlinie": 41}]
     },
     "n7Grubenlampe": {
-      "quelle": "spiel/eigene/grubenlampe_haken.png",
+      "quelle": "spiel/eigene/n1412/n7Grubenlampe/grubenlampe_haken.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/n7Grubenlampe/grubenlampe_haken.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 32,
       "kollision": false,

@@ -989,7 +989,9 @@
       ]
     },
     "wds6SchildDiner": {
-      "quelle": "spiel/eigene/schild_kings_diner.png",
+      "quelle": "spiel/eigene/n1412/wds6SchildDiner/schild_kings_diner.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/wds6SchildDiner/schild_kings_diner.png",
+      "fein": 2.5,
       "breite": 96,
       "hoehe": 32,
       "kollision": false,
@@ -1209,7 +1211,9 @@
       "sortierlinie": 144
     },
     "wds6Brett": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,

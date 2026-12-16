@@ -21,6 +21,8 @@ EXTERNAL oeffneLaden(kennung)
 EXTERNAL gibFund(kennung)
 
 VAR held = "Du"
+// Setzt die Hülle nach der Blindpartie mit Wendell (14.12.2026).
+VAR ausgangCrossroadsBlindWendell = ""
 VAR darleneGetroffen = false
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
@@ -384,3 +386,30 @@ Wir waren überall! Die kommt ins Tagebuch. #sprecher:juno #stimmung:froh
 Ganz hinten, auf die letzte Seite. #sprecher:juno #stimmung:froh
 ~ gibFund("postkarteStaedte")
 -> END
+
+// ---------------------------------------------------------------- Wendell am Variantentisch
+// Wunsch des Autors (14.12.2026): Nach Ambroses Abschied spielt jemand aus Gretas Runde am
+// Variantentisch Blindschach. Wendell Pike, der Briefträger im Ruhestand, steht dann von 9 bis 18 Uhr hier
+// (Begegnung crossroads.blindWendell, Gegner wie am Spieleabend).
+
+=== wendell_tisch ===
+Am Variantentisch steht Wendell vom Spieleabend an der Hütte und wartet auf einen Gegner. #sprecher:erzaehler
+{~Du hast hier früher immer allein gespielt, mit geschlossenen Augen. Jetzt hast du einen Gegner. Einen Gegner.|Blind? Blind. Ich sag jeden Zug zweimal, du weißt ja.|Setz dich. Der Kaffee hier ist schlechter als bei Greta, aber er ist heiß.} #sprecher:wendell #stimmung:laechelt
++ [Blind gegen Wendell spielen]
+    ~ beginnePartie("crossroads.blindWendell")
+    -> END
++ [„Später.“]
+    -> END
+
+=== wendell_tisch_danach ===
+{ausgangCrossroadsBlindWendell:
+- "sieg": Gewonnen. Gewonnen. Das erzähle ich Greta am nächsten Spieleabend. #sprecher:wendell #stimmung:lacht
+- "remis": Remis. Remis. Wir schreiben es auf eine Serviette und unterschreiben beide. #sprecher:wendell #stimmung:laechelt
+- "niederlage": Der Läufer, wieder der Läufer. Sag ihn dir zweimal vor. #sprecher:wendell #stimmung:nachdenklich
+- else: Abgebrochen. Ich bleibe sitzen, ich hab Zeit. #sprecher:wendell #stimmung:laechelt
+}
++ [„Noch eine.“]
+    ~ beginnePartie("crossroads.blindWendell")
+    -> END
++ [„Später.“]
+    -> END

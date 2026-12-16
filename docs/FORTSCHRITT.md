@@ -1,3 +1,60 @@
+Stand: 15.12.2026 abends (Haupt-Chat): **0.3.221** auf beta, alle Prüfungen lokal grün (pytest
+3104). Hotfix Ghost Town (S2): Die Grabsequenz startete endlos neu, weil der Dialog beim
+Überlandbus „Abbrechen“ an der Stelle von „Weiter“ zeigte; {rivale} am Zaun hat jetzt einen eigenen
+Abschluss, neue Prüfung selbstauftritt. „Abbrechen“ nur noch bei selbst gewählten Fahrten
+(`>abbrechbar`, eigener Knopf, S4). Jede Karte klingt (S4): Ghost Town ohne Musik, aber mit Wind,
+23 stille Karten mit Musik oder Geräusch, Dauertest test_abenteuer_kartenton. Grabstein-Mappe beim
+Autor (S3, vier Fassungen).
+
+Stand: 15.12.2026 nachmittags (Haupt-Chat): **0.3.220** auf beta, alle Prüfungen lokal grün (pytest
+3097). Neue Musik für Akt 3 (16 Stücke: Silicon Bay im 5/4, Port Delacroix als Second Line, Desert
+Springs als Western-Lope, Fähre, Bus, Wüstenzug) und Akt 4 samt Rest (15 Stücke: Summit City als
+Minimal Music, Hochebene im 7/8, Pinewood, Staubstraße, Seeufer, Arena, Crossroads, Lagerfeuer,
+Herbst als gewollter Rückblick). Ohne Hörprobe nach Freigabe des Autors eingebaut, Prüfpunkte N3480
+und N3481. A0.15 prüft jetzt 1/2, 2/3, 3/4, 1/3, 1/4; jede Schleife trägt eine Stimmung.
+
+Stand: 15.12.2026 mittags (Haupt-Chat): **0.3.219** auf beta, alle Prüfungen lokal grün (pytest
+3081). Neue Musik für Akt 2 (S4): 13 Stücke für Riverton, Ironwood und die Wege, deutlich anders als
+Akt 1 (Akkordeon, gedämpfte Trompete, Saxophon, Xylophon, Streichertremolo; Train-Beat, Polka,
+Tango, Marsch, Musette, Swing, Habanera, Ragtime); der Autor hat alle gewählt. Neue Regel Klangplan
+A0.15 mit Dauertest test_abenteuer_aktabstand (Nachbarakte unterscheiden sich). Der Autor gibt den
+Rest ohne Hörprobe frei: Akt 3 ist geliefert, Akt 4 und übrige Stücke folgen (S4), Prüfpunkte in
+AUFGABEN_AUTOR.
+
+Stand: 15.12.2026 morgens (Haupt-Chat): **0.3.218** auf beta, alle Prüfungen lokal grün (pytest
+3066). Neue Musik für Akt 1 (S4, Weg 1 gegen die Gleichförmigkeit): 17 Stücke mit eigenen
+Tonarten, Takten (6/8, 3/4, Shuffle, Reel), Harmonik und Besetzung je Ort; der Autor hat alle
+gewählt. Stimmungsregel des Autors (Klangplan A0.13, Dauertest test_abenteuer_stimmung): lange
+Aufenthalte nur freundliche Stimmung, Negatives nur kurz auf Wegen (höchstens etwa 10 Minuten).
+Als Nächstes Hörprobe Akt 2, deutlich anders als Akt 1.
+
+Stand: 14.12.2026 abends (Haupt-Chat): **0.3.217** auf beta, alle Prüfungen lokal grün (pytest
+3062). 164 selbstgezeichnete Bilder durch Gemini-Neuzeichnungen ersetzt, nach Wahl des Autors in
+drei Mappen (Vergleich Runde 1 zweifach, Spielvorschau, Runde 2 zweieinhalbfach mit Perspektive der
+Nachbarn); alle Schachbretter neu, Porträts Kellner und Postreiter. Gleiche Spielgröße über
+quelle_fein und fein, Fuß und Sortierlinie unverändert; Kollision vom Verifizierer geprüft (19 ok,
+3 angepasst: Umkleidebank, Teleskop, Verkaufsschild). Einbauliste privat in
+arbeit/gemini-neu-1412-einbau.json. Gemini-Kosten zusammen etwa 10,40 €.
+
+Stand: 14.12.2026 nachmittags (Haupt-Chat): **0.3.216** auf beta, alle Prüfungen lokal grün (pytest
+3062). Gemini-Szenenbilder Hütte (Victor-Partie, Summit City) und Saloon (Fernpartie, Ghost Town),
+Porträts von Pip, Wendell, Marisol und Elias (S3, S2). Daneben: Mappe aller selbstgezeichneten
+Bilder für den Autor (728), seine Gemini-Auswahl (213 plus 10 Empfehlungen) entsteht bei S3 als
+Vergleichsmappe alt gegen neu; eingebaut wird erst nach seiner Wahl. Main bleibt bei 0.3.59, bis der
+Autor das Spiel einmal durchgespielt hat.
+
+Stand: 14.12.2026 mittags (Haupt-Chat): **0.3.215** auf beta, alle Prüfungen lokal grün (pytest
+3062). Befunde des Autors vom 14.12.: abgeschnittene Köpfe (Figurenrand), Statistenbild je Karte
+höchstens einmal und zehn neue Statisten, Zuschauerbänke zur Bühne, Spüle und Wandkarte in der
+Raststätte, neue Truhe, Jahrmarkttexte, kleinere Glücksradbude, Mammutbaum, Kanu- und
+Lagerfeuer-Ereignis mit Szenenbildern (S1, S2, S3). Fernbus mit Abbrechen. Lebendschach an der
+Lichtung (Lasker gegen Thomas 1912, der Held ist der schwarze König, Kinder als Figuren). Gretas
+Blindschach-Abend an jedem zweiten Spieltag mit fünf Gegnern, Wahl ganz blind oder mit Damesteinen.
+Chessfare ohne Buchverweise, eigenes Impressum und eigener Datenschutz (S4). Varianten in der App,
+freigeschaltet durch einen Sieg im Spiel oder ein App-Ziel (App-Hauptchat). Wendell am
+Variantentisch auf 17,8 (kopfkachel). Porträts der vier Blindschach-Gegner und Bilder Hütte und
+Saloon warten auf Gemini.
+
 Stand: 14.12.2026 vormittags (Haupt-Chat): **0.3.214** auf beta. Mehr Clubpartien (Wunsch des
 Autors 14.12.): Akt 1–2 je Club eine Zusatzpartie gegen einen Rätselsteller (Sam, Dex, Ray, Hank;
 Sieg oder Remis, S1), ab Akt 3 müssen beide Rätselsteller nach ihren Rätseln geschlagen werden

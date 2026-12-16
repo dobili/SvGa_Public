@@ -80,7 +80,11 @@
       "stil": "laendlich"
     },
     "sx7Mais": {
-      "quelle": "spiel/eigene/weizen.png",
+      "quelle": "spiel/eigene/n1412/sx7Mais/weizen.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sx7Mais/weizen.png",
+      "fein": 2,
+      "sortierlinie": 24,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -238,7 +242,10 @@
       "begehbar_grund": "hängt über Kopfhöhe"
     },
     "sx7RangerTor": {
-      "quelle": "spiel/eigene/ranger_tor_offen.png",
+      "quelle": "spiel/eigene/n1412/sx7RangerTor/ranger_tor_offen.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sx7RangerTor/ranger_tor_offen.png",
+      "fein": 2,
+      "sortierlinie": 40,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,
@@ -395,7 +402,9 @@
       "begehbar_grund": "liegt flach am Boden"
     },
     "sx9SturmkellerZu": {
-      "quelle": "spiel/eigene/sturmkeller_zu.png",
+      "quelle": "spiel/eigene/n1412/sx9SturmkellerZu/sturmkeller_zu.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sx9SturmkellerZu/sturmkeller_zu.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

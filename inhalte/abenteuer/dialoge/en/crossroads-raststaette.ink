@@ -21,6 +21,8 @@ EXTERNAL oeffneLaden(kennung)
 EXTERNAL gibFund(kennung)
 
 VAR held = "Du"
+// Setzt die Hülle nach der Blindpartie mit Wendell (14.12.2026).
+VAR ausgangCrossroadsBlindWendell = ""
 VAR darleneGetroffen = false
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
@@ -384,3 +386,29 @@ We've been everywhere! This one's going in the journal. #sprecher:juno #stimmung
 Right at the back, on the last page. #sprecher:juno #stimmung:froh
 ~ gibFund("postkarteStaedte")
 -> END
+
+// ---------------------------------------------------------------- Wendell at the variant table
+// Author's wish (14.12.2026): after Ambrose's farewell someone from Greta's circle plays blindfold
+// chess at the variant table. Wendell Pike sits here by day (encounter crossroads.blindWendell).
+
+=== wendell_tisch ===
+At the variant table stands Wendell from the games evening at the hut, waiting for an opponent. #sprecher:erzaehler
+{~You always used to play here alone, with your eyes closed. Now you have an opponent. An opponent.|Blindfold? Blindfold. I say every move twice, you know that.|Sit down. The coffee here is worse than Greta's, but it's hot.} #sprecher:wendell #stimmung:laechelt
++ [Play Wendell blindfold]
+    ~ beginnePartie("crossroads.blindWendell")
+    -> END
++ [“Later.”]
+    -> END
+
+=== wendell_tisch_danach ===
+{ausgangCrossroadsBlindWendell:
+- "sieg": You won. You won. I'll tell Greta at the next games evening. #sprecher:wendell #stimmung:lacht
+- "remis": A draw. A draw. We'll write it on a napkin and both sign it. #sprecher:wendell #stimmung:laechelt
+- "niederlage": The bishop, the bishop again. Say it to yourself twice. #sprecher:wendell #stimmung:nachdenklich
+- else: Abandoned. I'll stay put, I've got time. #sprecher:wendell #stimmung:laechelt
+}
++ [“One more.”]
+    ~ beginnePartie("crossroads.blindWendell")
+    -> END
++ [“Later.”]
+    -> END

@@ -146,7 +146,11 @@
       "stil": "klassisch"
     },
     "cr7Theke8": {
-      "quelle": "spiel/eigene/theke_holz_laengs_8.png",
+      "quelle": "spiel/eigene/n1412/cr7Theke8/theke_holz_laengs_8.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/cr7Theke8/theke_holz_laengs_8.png",
+      "fein": 2,
+      "sortierlinie": 24,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "lauf": "waagrecht",
       "breite": 128,
       "hoehe": 32,
@@ -350,7 +354,10 @@
       "maske_fein": ["....", "....", "....", "....", "....", "####", ".##.", "...."]
     },
     "cr8InfotafelDach": {
-      "quelle": "spiel/eigene/infotafel_dach.png",
+      "quelle": "spiel/eigene/n1412/cr8InfotafelDach/infotafel_dach.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cr8InfotafelDach/infotafel_dach.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1773,7 +1780,9 @@
       "beschreibung": "Holztafel an der Wand, dicht an dicht mit Postkarten aus allen Städten (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Spieltest Akt 4, 164)"
     },
     "cr12Reisebrett": {
-      "quelle": "spiel/eigene/reisebrett_mini.png",
+      "quelle": "spiel/eigene/n1412/cr12Reisebrett/reisebrett_mini.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cr12Reisebrett/reisebrett_mini.png",
+      "fein": 2.5,
       "breite": 8,
       "hoehe": 6,
       "kollision": false,

@@ -15,6 +15,8 @@
 
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
+// Lebendschach auf der Lichtung (S4, inhalte/abenteuer/lebendschach.json, Eintrag „lichtung“).
+EXTERNAL beginneLebendschach(kennung)
 EXTERNAL gibFund(kennung)
 
 VAR held = "Du"
@@ -42,6 +44,9 @@ VAR wegCrossroadsPinewoodTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Spieleabend bei Greta (14.12.2026): setzt die App beim Öffnen jedes Dialogs.
+VAR spieleabendTag = false
+VAR stunde = 12
 VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Greta und das Blindschach
@@ -100,21 +105,45 @@ Seit dem dritten Zug. Du siehst gut, für den ersten Tag. #sprecher:greta #stimm
 -> greta_angebot
 
 === greta_angebot ===
-// Blindschach an der Hütte ist die Partie gegen Ambrose (Begegnung wegCrossroadsPinewood.blindschach);
-// nach dem Abschied (abschiedGesehen) gibt es sie nicht mehr.
-{abschiedGesehen:
-    Greta schenkt Kaffee ein. Die Wanderer sagen ihre Züge an, und du hörst mit geschlossenen Augen zu. #sprecher:erzaehler
-    -> END
+// Blindschach an der Hütte: gegen Ambrose bis zu seinem Abschied (Begegnung
+// wegCrossroadsPinewood.blindschach), am Spieleabend gegen Greta und ihre Freunde
+// (weg-crossroads-pinewood-blindabend.ink, Wunsch des Autors 14.12.2026). Spieleabend ist an geraden
+// Spieltagen von 18 bis 23 Uhr (Dialogvariablen spieleabendTag und stunde, App); sonst bietet Greta an,
+// bis dahin zu warten, und die Uhr springt auf 19 Uhr des nächsten Spieleabends.
+~ temp spieleabend = spieleabendTag and stunde >= 18 and stunde < 23
+{
+- spieleabend:
+    Spieleabend. Die anderen sitzen schon am Feuer. Such dir einen aus, oder spiel gegen mich. #sprecher:greta #stimmung:laechelt
+- abschiedGesehen:
+    Greta schenkt Kaffee ein. Jeden zweiten Abend sitzen wir hier am Feuer und spielen blind. Komm dazu. #sprecher:greta #stimmung:laechelt
+- else:
+    Dein Freund spielt doch, oder? Setzt euch auf die Bank. Ihr sagt die Züge, ich schreib mit. #sprecher:greta #stimmung:laechelt
 }
-Dein Freund spielt doch, oder? Setzt euch auf die Bank. #sprecher:greta #stimmung:laechelt
-Ihr sagt die Züge, ich schreib mit. #sprecher:greta #stimmung:laechelt
-+ [Blindschach gegen Ambrose]
++ {not abschiedGesehen} [Blindschach gegen Ambrose]
     Die Figuren verschwinden. Nur die Züge bleiben. #sprecher:erzaehler
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
++ {spieleabend} [Blind gegen Greta spielen]
+    Greta legt den Stift hin. Heute schreibt jemand anders mit. #sprecher:erzaehler
+    ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
+    -> END
++ {not spieleabend} [„Ich warte bis zum Spieleabend.“]
+    -> greta_warten
 + [„Nicht jetzt.“]
     Die Hütte steht seit hundert Jahren. Die läuft nicht weg. #sprecher:greta #stimmung:laechelt
     -> END
+
+=== greta_warten ===
+{
+- spieleabendTag and stunde < 18:
+    Du hilfst Greta beim Holzstapeln, bis die Sonne hinter den Bäumen verschwindet. #sprecher:erzaehler #uhr:19
+- spieleabendTag:
+    Du schläfst in der Hütte, wanderst am nächsten Tag ein Stück und bist am Abend darauf zurück. #sprecher:erzaehler #uhr:19+2
+- else:
+    Du schläfst in der Hütte. Den nächsten Tag hilfst du Greta beim Holzstapeln, bis es Abend wird. #sprecher:erzaehler #uhr:19+1
+}
+Am Feuer sitzen Gretas Freunde. Spieleabend. #sprecher:erzaehler
+-> END
 
 === greta_nach_partie ===
 // Je nach Ausgang (Lektorat mittel-1, 19.11.2026: vorher Zufallssätze, auch nach einer Niederlage).
@@ -189,26 +218,61 @@ Der Fernwanderweg führt zurück aus dem Wald, zur Kreuzung in der Prärie. #spr
 {lebendschachGesehen: -> lebendschach_angebot}
 ~ lebendschachGesehen = true
 Auf der Lichtung ist ein Brett aus Rasen und Kies ausgelegt. Kinder in weißen und schwarzen Westen warten an den Rändern. #sprecher:erzaehler
-Ezra, Betreuer im Camp. Unser Feldherr der Weißen liegt mit Fieber im Zelt. #sprecher:ezra #stimmung:laechelt
-Du kommst wie gerufen. Kannst du kommandieren? #sprecher:ezra #stimmung:laechelt
+Ezra, Betreuer im Camp. Unser schwarzer König liegt mit Fieber im Zelt. #sprecher:ezra #stimmung:laechelt
+Du kommst wie gerufen. Spielst du ihn? Du musst nur gehen, wohin ich sage. #sprecher:ezra #stimmung:laechelt
 -> lebendschach_angebot
 
 === lebendschach_angebot ===
-Die Kinder ziehen erst, wenn sie den Zug laut hören. Und wer geschlagen werden soll, protestiert. #sprecher:ezra #stimmung:laechelt
+Wir spielen eine echte Partie nach, London 1912. Ich sage beide Seiten an, und die Kinder ziehen, wenn sie ihren Zug hören. #sprecher:ezra #stimmung:laechelt
 {not abschiedGesehen:
-    Opfere niemanden ohne Not, {held}. Diese Figuren haben eine Stimme. #sprecher:ambrose #stimmung:nachdenklich
+    Lasker gegen Thomas. Ich kenne sie. Lauf einfach, {held}. Es wird ein Spaziergang. #sprecher:ambrose #stimmung:laechelt
 }
-+ [„Ich kommandiere.“]
-    ~ beginneAufgaben("wegCrossroadsPinewood.lebendschach")
-    -> END
++ [„Ich spiele den König.“]
+    -> lebendschach_beginn
 + [„Nicht jetzt.“]
     Wir üben bis zum Sommerfest. Du findest uns hier. #sprecher:ezra #stimmung:laechelt
     -> END
 
+// Lebendschach auf der Lichtung (Befund 14 des Autors, 14.12.2026): Lasker gegen Thomas, London 1912,
+// ab 11.Dxh7+. {held} ist der schwarze König und zieht viermal (Kxh7, Kh6, Kg5, Kf4); die Kinder
+// ziehen selbst, Ezra sagt beide Seiten an (die App, lebendschach.json). Danach Szenenbilder bis
+// 18.Kd2#. Stockfish: jede Stellung ab dem Start ist erzwungenes Matt.
+
+=== lebendschach_beginn ===
+Die Kinder stellen sich auf ihre Felder. Jemand setzt dir eine Krone aus Pappe auf. #sprecher:erzaehler
+Weiß hat gerade lange überlegt. Ich sag dir nicht, was kommt. Schwarz, mach dich bereit. #sprecher:ezra #stimmung:lacht
+~ beginneLebendschach("lichtung")
+-> END
+
+=== lebendschach_schlag_dame ===
+Die weiße Dame verschränkt die Arme. „Ich hab mich geopfert! Freiwillig!“ #sprecher:erzaehler
+Sie stapft vom Brett, und die anderen Weißen klatschen ihr hinterher. #sprecher:erzaehler
+-> END
+
+=== lebendschach_schlag_laeufer ===
+Der schwarze Läufer setzt sich ins Gras. „Ich hab doch gar nichts gemacht!“ #sprecher:erzaehler
+Genau deshalb, mein Lieber. #sprecher:ezra #stimmung:lacht
+-> END
+
+=== lebendschach_falsch ===
+{~Halt, halt! Der König darf da nicht hin, da stündest du im Schach. Zurück auf dein Feld. #sprecher:ezra #stimmung:laechelt|Die Kinder lachen. Falsches Feld, Majestät. Hör auf meine Ansage. #sprecher:ezra #stimmung:lacht}
+-> END
+
+=== lebendschach_matt ===
+~ wegCrossroadsPinewoodLebendschachBestanden = true
+Weiß zieht weiter, Zug um Zug, und jeder Zug ist Schach. Du gehst, wohin Ezra zeigt. #sprecher:erzaehler
+Ein Bauer tritt vor dir auf g3. Schach. Du weichst nach f3 aus, mitten zwischen die Weißen. #sprecher:erzaehler #szenenbild:lebendschachJagd
+Der Läufer schneidet dir den Weg ab. Du stehst in der Ecke der Weißen, auf g2. #sprecher:erzaehler #szenenbild:lebendschachLaeufer
+Der Turm, dann ein winziger Schritt des weißen Königs. Matt. #sprecher:erzaehler #szenenbild:lebendschachMatt
+{not abschiedGesehen:
+    Achtzehn Züge, und der schwarze König wird auf der weißen Grundreihe mattgesetzt. Lasker hätte sogar mit der Rochade mattsetzen können. #sprecher:ambrose #stimmung:lachtOhneSpott
+}
+-> lebendschach_ende
+
 === lebendschach_ende ===
 ~ lebendschachBelohnt = true
-Die weißen Kinder reißen die Arme hoch. Ein geschlagener schwarzer Bauer setzt sich ins Gras und ruft: „Ich war gerade so schön vorne!“ #sprecher:erzaehler
-Gut kommandiert. Die Kinder wollen ein Foto mit dir. #sprecher:ezra #stimmung:froh
+Die weißen Kinder reißen die Arme hoch. Die weiße Dame kommt vom Rand zurück und ruft: „Ohne mein Opfer kein Matt!“ #sprecher:erzaehler
+Das war gut. Die Kinder wollen ein Foto mit dir. #sprecher:ezra #stimmung:froh
 ~ gibFund("fotoLebendschach")
 -> END
 

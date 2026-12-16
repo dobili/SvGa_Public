@@ -48,10 +48,12 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Henri
 
 === henri ===
+{not amplatz: -> henri_unterwegs}
 {
 - not tiefpunktGesehen: -> henri_vorher
 - not odileHandGegeben: -> henri_vorher
@@ -361,8 +363,31 @@ A laptop among the wood shavings. On the screen, audio tracks in colorful stripe
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === celeste_unterwegs ===
+{
+- tageszeit == "morgen":
+    Céleste is standing in the coffee shop, headphones round her neck, waiting for a hot chocolate. #sprecher:erzaehler
+    My laptop's charging in the workshop. I'm charging here. #sprecher:celeste #stimmung:laechelt
+- else:
+    Céleste is sitting outside on the bench by the tracks, headphones on her head, her skateboard under her feet. #sprecher:erzaehler
+    My laptop's charging in the workshop. So am I, a little. #sprecher:celeste #stimmung:laechelt
+}
+-> END
+
 // Spieltest Akt 3 (237, 257): Der Laptop bleibt in der Werkstatt (Ansehen „laptop“); draußen sitzt
 // sie erst nach ihrer Partie (fest_wenn in tagesablaeufe.json), vorher wäre sie hier eine Fremde.
 Céleste is sitting outside on the bench by the tracks, headphones on her head, her skateboard under her feet. #sprecher:erzaehler
 My laptop's charging in the workshop. So am I, a little. #sprecher:celeste #stimmung:laechelt
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== henri_unterwegs ===
+{
+- tageszeit == "morgen":
+    {henriGetroffen:Henri|A laughing man in a leather apron} is standing in the coffee shop, a mug in his hand. #sprecher:erzaehler
+    Without coffee I tune every piano a quarter tone flat. Come by the Rue des Facteurs later. #sprecher:henri #stimmung:lacht
+- else:
+    {henriGetroffen:Henri|A laughing man in a leather apron} is standing by the pastry stand eating a beignet. Powdered sugar drifts onto his apron. #sprecher:erzaehler
+    Lunch. The strings won't run away. Come by the Rue des Facteurs later. #sprecher:henri #stimmung:laechelt
+}
 -> END

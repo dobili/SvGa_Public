@@ -12,6 +12,7 @@
 import type { Probeherkunft } from "./probepartie";
 import { freieRegeln, freiSpielbar } from "./varianten/freieregeln";
 import type { Variantenkennung } from "./varianten/variante";
+import { varianteDerEinstellung, type Appvariante } from "./appvariante";
 import type { Stilmix, Stilname } from "../engine/stile";
 import type { Color } from "chessops/types";
 import type { BlinderFleck } from "../engine/blindeFlecken";
@@ -94,6 +95,8 @@ export interface Partieeinstellung {
    */
   readonly stilmix?: Stilmix;
   readonly hilfen: Spielhilfen;
+  /** Variantenpartie der App (seit 14.12.2026, spiel/appvariante.ts): Variante, Elo des Gegners. */
+  readonly variante?: Appvariante;
   /** Zählt die Partie für die Wertung des Lesers (spiel/wertung.ts)? */
   readonly gewertet: boolean;
   /**
@@ -153,11 +156,7 @@ export interface Partieeinstellung {
      * Ein Dialog in der Partie hat den Gegner stärker gemacht (abenteuer/regeln/staerkewechsel.ts).
      */
     readonly staerkeWechsel?: readonly number[];
-    /**
-     * Schachvariante eines Nebenschauplatzes (Akt 4, docs/spiel/10): Kennung einer angemeldeten
-     * Variante (spiel/varianten/variante.ts). „blind“ blendet die Figuren aus (Rahmenklasse in
-     * app/App.tsx); Regelvarianten bringen eigene Regeln und Engine mit.
-     */
+    /** Schachvariante einer Begegnung (spiel/varianten/variante.ts; „blind“ blendet Figuren aus). */
     readonly variante?: Variantenkennung;
     /** Kandidatenwahl für den ersten Zug des Gegners (spiel/vorgabezug.ts, Stream auf Weg 4). */
     readonly kandidaten?: readonly string[];
@@ -231,7 +230,7 @@ export function neuePartie(
   id: string,
   begonnen: string,
 ): Partie | null {
-  if (!spielbar(einstellung.startFen, einstellung.abenteuer?.variante)) return null;
+  if (!spielbar(einstellung.startFen, varianteDerEinstellung(einstellung))) return null;
   const uhr = einstellung.uhr ? neueUhr(einstellung.uhr) : null;
   return { id, begonnen, einstellung, zuege: [], ruecknahmen: 0, uhr, ende: null };
 }
@@ -261,9 +260,9 @@ export function ladbar(fen: string, variante?: string): boolean {
   return pos !== null && !pos.isEnd();
 }
 
-/** Die Variante der Partie (Abenteuer, spiel/varianten/), sonst undefined. */
+/** Die Variante der Partie (App oder Abenteuer, spiel/varianten/), sonst undefined. */
 export function varianteDer(partie: Partie): string | undefined {
-  return partie.einstellung.abenteuer?.variante;
+  return varianteDerEinstellung(partie.einstellung);
 }
 
 /**

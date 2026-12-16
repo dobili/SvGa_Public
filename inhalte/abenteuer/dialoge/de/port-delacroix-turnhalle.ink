@@ -92,6 +92,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 VAR reiheLouFehlerfrei = false
 
 // ---------------------------------------------------------------- Der Vorwurf
@@ -206,6 +207,7 @@ Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle 
         ~ neueNiederlage = true
     }
 }
+{not amplatz: -> odile_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
 - portDelacroixSimultanBestanden and not simultanGedankt: -> odile_nach_simultan
@@ -633,8 +635,14 @@ Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === lou_unterwegs ===
-Lou sitzt draußen auf der Bank an den Gleisen und sortiert Muscheln nach der Zahl ihrer Rillen. #sprecher:erzaehler
-Elf, zwölf, elf. Das ist kein Plan. Das ist ein Muster. #sprecher:lou #stimmung:laechelt
+{
+- tageszeit == "tag":
+    Lou steht im Kaffeeladen und sortiert Zuckertütchen nach Farben. #sprecher:erzaehler
+    Weiß, braun, weiß. Das ist kein Plan. Das ist ein Muster. #sprecher:lou #stimmung:laechelt
+- else:
+    Lou sitzt draußen auf der Bank an den Gleisen und sortiert Muscheln nach der Zahl ihrer Rillen. #sprecher:erzaehler
+    Elf, zwölf, elf. Das ist kein Plan. Das ist ein Muster. #sprecher:lou #stimmung:laechelt
+}
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt remy zu manchen Stunden
@@ -642,8 +650,17 @@ Elf, zwölf, elf. Das ist kein Plan. Das ist ein Muster. #sprecher:lou #stimmung
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === remy_unterwegs ===
-Remy sitzt draußen auf der Bank an den Gleisen, die Trompete im Kasten auf dem Schoß, und sieht nicht auf. #sprecher:erzaehler
-Feierabend. Auch für dich. #sprecher:remy #stimmung:bitter
+{
+- tageszeit == "morgen":
+    Remy steht draußen vor der Turnhalle, die Trompete im Kasten zu seinen Füßen, und wartet. #sprecher:erzaehler
+    Zu früh. Die Halle ist noch zu. #sprecher:remy #stimmung:bitter
+- tageszeit == "tag":
+    Remy steht im Kaffeeladen und isst ein Sandwich, ohne dich anzusehen. #sprecher:erzaehler
+    Mittag. Danach bin ich wieder in der Halle. #sprecher:remy #stimmung:bitter
+- else:
+    Remy sitzt draußen auf der Bank an den Gleisen, die Trompete im Kasten auf dem Schoß, und sieht nicht auf. #sprecher:erzaehler
+    Feierabend. Auch für dich. #sprecher:remy #stimmung:bitter
+}
 -> END
 
 // Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Remy muss geschlagen werden, bevor
@@ -665,3 +682,16 @@ Feierabend. Auch für dich. #sprecher:remy #stimmung:bitter
     -> END
 + [„Später.“]
     -> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== odile_unterwegs ===
+{
+- tageszeit == "morgen":
+    Miss Odile steht im Kaffeeladen, einen Becher schwarzen Kaffee in der Hand, und setzt sich nicht. #sprecher:erzaehler
+    Um neun schließe ich die Halle auf. Komm dann, vorher bin ich nur ein Mensch mit Kaffee. #sprecher:odile #stimmung:laechelt
+- else:
+    Miss Odile steht vor der Turnhalle beim Gebäckstand und isst ein Beignet aus der Papiertüte. #sprecher:erzaehler
+    Zehn Minuten Mittag. Danach in der Halle, dann reden wir. #sprecher:odile #stimmung:laechelt
+}
+-> END

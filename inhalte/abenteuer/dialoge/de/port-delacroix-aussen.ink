@@ -58,6 +58,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+VAR stunde = 12
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -120,7 +121,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
 // der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
-Am Morgen steht am Bahnhof der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzugFahrt>ankunft
+Am Morgen rollt der Wüstenzug nach Westen in den Bahnhof ein. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzugFahrt>ankunft
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
@@ -335,6 +336,7 @@ Gleich. Das Wasser steht still – noch einmal? #sprecher:batiste #stimmung:laec
 // ---------------------------------------------------------------- Mrs. Arceneaux am Gebäckstand
 
 === arceneaux ===
+{not amplatz: -> arceneaux_unterwegs}
 {arceneauxGetroffen:
     {~Beignets, frisch aus dem Fett! Für Helfer die Hälfte.|Remy ist mein Enkel. Er ist hitzig, aber ein guter Junge.|Das Musikhaus kommt wieder. Die Kuchen für die Eröffnung hab ich schon bei mir selbst bestellt.} #sprecher:arceneaux #stimmung:laechelt
     -> arceneaux_laden
@@ -350,7 +352,9 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 ~ oeffneLaden("portDelacroix.gebaeckstand")
 -> END
 
+// Tagesablauf mit Leben (16.12.2026): Der Stand ist von 8 bis 19 Uhr besetzt (tagesablaeufe.json).
 === gebaeckstand ===
+{stunde < 8 or stunde >= 19: -> gebaeckstand_zu}
 -> arceneaux
 
 // ---------------------------------------------------------------- Luftboot in den Bayou (Akt 4)
@@ -389,6 +393,42 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === batiste_unterwegs ===
-Mr. Batiste sitzt auf der Bank am Rand der Turnhalle und sieht den Kindern zu, die um die Bretter rennen. An seinen Händen klebt noch Pech. #sprecher:erzaehler
-Das Boot muss über Nacht trocknen. So lange schaue ich zu. #sprecher:batiste #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Mr. Batiste steht am Steg und sieht aufs Wasser. An seinen Händen klebt noch Pech. #sprecher:erzaehler
+    Erst das Wasser ansehen, dann das Boot. Das Wasser sagt dir, was das Boot braucht. #sprecher:batiste #stimmung:laechelt
+- tageszeit == "tag":
+    Mr. Batiste steht im Kaffeeladen und isst ein Sandwich im Stehen. #sprecher:erzaehler
+    Mittag. Das Boot läuft mir nicht weg, es liegt kieloben. #sprecher:batiste #stimmung:laechelt
+- tageszeit == "abend":
+    Mr. Batiste sitzt auf der Bank am Rand der Turnhalle und sieht den Kindern zu, die um die Bretter rennen. An seinen Händen klebt noch Pech. #sprecher:erzaehler
+    Das Boot muss über Nacht trocknen. So lange schaue ich zu. #sprecher:batiste #stimmung:laechelt
+- else:
+    Mr. Batiste sitzt auf der Bank am Rand der Turnhalle. Die Kinder schlafen schon, er spricht leise. #sprecher:erzaehler
+    Zu Hause ist es mir zu still. Hier atmet wenigstens jemand. #sprecher:batiste #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== arceneaux_unterwegs ===
+{
+- tageszeit == "morgen":
+    {arceneauxGetroffen:Mrs. Arceneaux|Eine alte Dame mit Mehl auf der Schürze} steht im Kaffeeladen, ein Blech Beignets in den Händen. #sprecher:erzaehler
+    Um acht steht mein Stand vor der Turnhalle. Vorher backe ich für die anderen. #sprecher:arceneaux #stimmung:lacht
+- else:
+    {arceneauxGetroffen:Mrs. Arceneaux|Eine alte Dame mit Mehl auf der Schürze} steht in der Turnhalle und verteilt die letzten Beignets aus einer Papiertüte an die Kinder. #sprecher:erzaehler
+    Der Stand ist zu für heute. Morgen um acht wieder, vor der Halle. #sprecher:arceneaux #stimmung:lacht
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== gebaeckstand_zu ===
+{
+- stunde < 8:
+    Der Gebäckstand ist mit einem Tuch zugedeckt. Es riecht schon nach Fett und Puderzucker. #sprecher:erzaehler
+- else:
+    Der Gebäckstand ist mit einem Tuch zugedeckt. Es riecht noch nach Puderzucker. #sprecher:erzaehler
+}
 -> END

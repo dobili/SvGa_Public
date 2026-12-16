@@ -31,6 +31,7 @@ import { standNachTagesraetsel, tagDesAuftrags } from "./tagesraetsel";
 import { volleUhrbilanz, zaehltNurUeberApp } from "./appwertung";
 import { nachStoryPartie } from "./wertung";
 import { gegnerDerRevanche, standNachRevanche } from "./revanche";
+import { mitFreierVariante, varianteDerBegegnung } from "./freievarianten";
 
 /** Ein Club mit geänderten Feldern; fehlt er noch, entsteht er leer. */
 function mitClub(
@@ -68,7 +69,8 @@ export interface Partierueckweg {
  * Clubnadel und Versuch; Protokolleintrag; Dialogvariablen; laufende Partie und Karten gelöscht.
  * Eine Partie gegen den Gegner des Tages (regeln/tagesgegner.ts) schreibt statt der Variablen
  * einer Begegnung `ausgangTagesgegner` und beim ersten Sieg des Tages den Preis; `zufall` wählt ihn.
- * Die Spieluhr rückt um die Dauer der Partie vor (spieluhrNachPartie), außer beim Abbruch.
+ * Die Spieluhr rückt um die Dauer der Partie vor (spieluhrNachPartie), außer beim Abbruch. Ein
+ * Sieg in einer Variante gibt sie für die App frei (regeln/freievarianten.ts).
  */
 export function standNachPartie(
   stand: Abenteuerstand,
@@ -76,7 +78,9 @@ export function standNachPartie(
   daten: Spieldaten,
   zufall: () => number = Math.random,
 ): Partierueckweg {
-  const r = rueckwegOhneUhr(stand, ergebnis, daten, zufall);
+  const ohne = rueckwegOhneUhr(stand, ergebnis, daten, zufall);
+  const variante = varianteDerBegegnung(daten, ohne.begegnung);
+  const r = { ...ohne, stand: mitFreierVariante(ohne.stand, variante, ergebnis.ausgang) };
   if (ergebnis.ausgang === "abgebrochen") return r;
   const spieluhr = spieluhrNachPartie(spielminuteJetzt(stand), ergebnis.halbzuege);
   return { ...r, stand: { ...r.stand, spieluhr } };

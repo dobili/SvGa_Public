@@ -15,7 +15,9 @@
       "beschreibung": "Seitenschenkel der Holztheke mit Klappe (Farben von theke_holz_laengs_4.png, werkzeuge/akt34_bilder_0912.py, 9.12.2026; Antiquariat Desert Springs: niemand läuft hinter den Schalter)"
     },
     "rq12MarshmallowMaschine": {
-      "quelle": "spiel/eigene/marshmallow_maschine.png",
+      "quelle": "spiel/eigene/n1412/rq12MarshmallowMaschine/marshmallow_maschine.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rq12MarshmallowMaschine/marshmallow_maschine.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 14,
       "kollision": true,
@@ -27,7 +29,9 @@
       "beschreibung": "Dex' Marshmallow-Maschine: zwei Böcke, Spieß mit drei Marshmallows, Kurbel mit Gummiband an einem kleinen Motor (flach gezeichnet, werkzeuge/akt34_bilder_0912.py, 9.12.2026; pinewood-camp-aussen.ink)"
     },
     "rq12BrettDreiFiguren": {
-      "quelle": "spiel/eigene/schachbrett_drei_figuren.png",
+      "quelle": "spiel/eigene/n1412/rq12BrettDreiFiguren/schachbrett_drei_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rq12BrettDreiFiguren/schachbrett_drei_figuren.png",
+      "fein": 2.5,
       "breite": 18,
       "hoehe": 14,
       "kollision": false,
@@ -39,7 +43,9 @@
       "beschreibung": "Wards Brett mit drei Figuren: Könige in Opposition, ein weißer Bauer (aus schachbrett_figuren.png, werkzeuge/akt34_bilder_0912.py, 9.12.2026; summit-city-huette.ink)"
     },
     "rq12PickupAntennen": {
-      "quelle": "spiel/eigene/pickup_antennen.png",
+      "quelle": "spiel/eigene/n1412/rq12PickupAntennen/pickup_antennen.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rq12PickupAntennen/pickup_antennen.png",
+      "fein": 2,
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 48,
@@ -66,7 +72,9 @@
       "beschreibung": "Verbeulter alter Pick-up voller Antennen: zwei Stäbe auf dem Dach, Schüssel und Mast auf der Ladefläche (flach auf pickup_alt.png gemalt, werkzeuge/schilder_0912.py, 9.12.2026; weg-summit-crossroads.ink ray)"
     },
     "rq12NamensschildTisch": {
-      "quelle": "spiel/eigene/tischkarte.png",
+      "quelle": "spiel/eigene/n1412/rq12NamensschildTisch/tischkarte.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rq12NamensschildTisch/tischkarte.png",
+      "fein": 2.5,
       "breite": 8,
       "hoehe": 5,
       "kollision": false,
@@ -78,7 +86,9 @@
       "beschreibung": "Gefaltete Namenskarte für einen Turniertisch (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; Sinclair an Tisch eins in Capital)"
     },
     "rq12BlechschildRosies": {
-      "quelle": "spiel/eigene/blechschild_rosies.png",
+      "quelle": "spiel/eigene/n1412/rq12BlechschildRosies/blechschild_rosies.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rq12BlechschildRosies/blechschild_rosies.png",
+      "fein": 2,
       "breite": 28,
       "hoehe": 16,
       "kollision": false,
@@ -102,7 +112,9 @@
       "beschreibung": "Weißes Blechschild mit rotem Rand und angedeuteten Zeilen (Hinweise wie „Betreten verboten“, „Privatweg“, „Lager“) (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; textgegenstand)"
     },
     "rq12AufstellerSchild": {
-      "quelle": "spiel/eigene/aufsteller.png",
+      "quelle": "spiel/eigene/n1412/rq12AufstellerSchild/aufsteller.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rq12AufstellerSchild/aufsteller.png",
+      "fein": 2.5,
       "breite": 10,
       "hoehe": 9,
       "kollision": false,
@@ -126,7 +138,9 @@
       "beschreibung": "Handgemaltes Plakat mit Pinselzeilen und Springer (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; textgegenstand)"
     },
     "rq12BlechdoseBlatt": {
-      "quelle": "spiel/eigene/blechdose_blatt.png",
+      "quelle": "spiel/eigene/n1412/rq12BlechdoseBlatt/blechdose_blatt.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/rq12BlechdoseBlatt/blechdose_blatt.png",
+      "fein": 2.5,
       "breite": 10,
       "hoehe": 9,
       "kollision": false,
@@ -138,7 +152,9 @@
       "beschreibung": "Rostige Blechdose mit vergilbtem Blatt (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; Fund Formular 1857 an der Landstraße)"
     },
     "rq12SchluesselRostig": {
-      "quelle": "spiel/eigene/schluessel_rostig.png",
+      "quelle": "spiel/eigene/n1412/rq12SchluesselRostig/schluessel_rostig.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rq12SchluesselRostig/schluessel_rostig.png",
+      "fein": 2,
       "breite": 12,
       "hoehe": 6,
       "kollision": false,
@@ -150,7 +166,9 @@
       "beschreibung": "Großer rostiger Schlüssel mit rundem Griff (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; Fund im Schilf am Steg, Cedar Creek)"
     },
     "rq12AngelHalter": {
-      "quelle": "spiel/eigene/angel_halter.png",
+      "quelle": "spiel/eigene/n1412/rq12AngelHalter/angel_halter.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rq12AngelHalter/angel_halter.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 24,
       "kollision": false,
@@ -174,7 +192,9 @@
       "beschreibung": "Thermoskanne mit Becher (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; Abernathy auf der Parkbank)"
     },
     "rq12Heckenschere": {
-      "quelle": "spiel/eigene/heckenschere.png",
+      "quelle": "spiel/eigene/n1412/rq12Heckenschere/heckenschere.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/rq12Heckenschere/heckenschere.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 8,
       "kollision": false,
@@ -992,7 +1012,10 @@
       "stil": "modern"
     },
     "fz11LkwRechts": {
-      "quelle": "spiel/eigene/lkw_rechts_rot.png",
+      "quelle": "spiel/eigene/n1412/fz11LkwRechts/lkw_rechts_rot.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/fz11LkwRechts/lkw_rechts_rot.png",
+      "fein": 2,
+      "sortierlinie": 72,
       "breite": 176,
       "hoehe": 80,
       "kollision": true,

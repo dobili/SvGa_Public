@@ -288,7 +288,10 @@
       "maske_fein": ["....", "....", "....", "....", "....", "####", ".##.", ".#.."]
     },
     "gt7KaktusBluete": {
-      "quelle": "spiel/eigene/kaktus_bluehend.png",
+      "quelle": "spiel/eigene/n1412/gt7KaktusBluete/kaktus_bluehend.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/gt7KaktusBluete/kaktus_bluehend.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -590,7 +593,11 @@
       "maske_fein": ["....", "....", "####", "####"]
     },
     "gt7Theke": {
-      "quelle": "spiel/eigene/theke_holz_laengs_7.png",
+      "quelle": "spiel/eigene/n1412/gt7Theke/theke_holz_laengs_7.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/gt7Theke/theke_holz_laengs_7.png",
+      "fein": 2,
+      "sortierlinie": 24,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "lauf": "waagrecht",
       "breite": 112,
       "hoehe": 32,
@@ -601,7 +608,10 @@
       "stil": "rustikal"
     },
     "gt7Flaschenregal": {
-      "quelle": "spiel/eigene/flaschenregal_holz.png",
+      "quelle": "spiel/eigene/n1412/gt7Flaschenregal/flaschenregal_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/gt7Flaschenregal/flaschenregal_holz.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -717,7 +727,9 @@
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
     "gt7Brett": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -1126,7 +1138,9 @@
       ]
     },
     "gt7Tumbleweed": {
-      "quelle": "spiel/eigene/tumbleweed.png",
+      "quelle": "spiel/eigene/n1412/gt7Tumbleweed/tumbleweed.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/gt7Tumbleweed/tumbleweed.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -1136,7 +1150,9 @@
       "begehbar_grund": "rollt, man geht hindurch"
     },
     "gt7TumbleweedGross": {
-      "quelle": "spiel/eigene/tumbleweed_gross.png",
+      "quelle": "spiel/eigene/n1412/gt7TumbleweedGross/tumbleweed_gross.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/gt7TumbleweedGross/tumbleweed_gross.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -1174,7 +1190,10 @@
       ]
     },
     "gt7FlaschenregalBreit": {
-      "quelle": "spiel/eigene/flaschenregal_holz_breit.png",
+      "quelle": "spiel/eigene/n1412/gt7FlaschenregalBreit/flaschenregal_holz_breit.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/gt7FlaschenregalBreit/flaschenregal_holz_breit.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 64,
       "hoehe": 48,
       "kollision": true,
@@ -1684,7 +1703,10 @@
       "ebene": "boden"
     },
     "gt13PfostenOhneSchild": {
-      "quelle": "spiel/eigene/pfosten_ohne_schild.png",
+      "quelle": "spiel/eigene/n1412/gt13PfostenOhneSchild/pfosten_ohne_schild.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/gt13PfostenOhneSchild/pfosten_ohne_schild.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -2229,7 +2251,9 @@
       "beschreibung": "Postfächer aus dunklem Holz mit Briefen und Bündeln (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Post Ghost Town soll sich vom Hotel unterscheiden, Spieltest Akt 4, 202 bis 207)"
     },
     "gt12Postschalter": {
-      "quelle": "spiel/eigene/postschalter.png",
+      "quelle": "spiel/eigene/n1412/gt12Postschalter/postschalter.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/gt12Postschalter/postschalter.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 80,
       "hoehe": 48,
@@ -2257,7 +2281,9 @@
       "sortierlinie": 46
     },
     "gt12Schluesselbrett": {
-      "quelle": "spiel/eigene/schluesselbrett.png",
+      "quelle": "spiel/eigene/n1412/gt12Schluesselbrett/schluesselbrett.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/gt12Schluesselbrett/schluesselbrett.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

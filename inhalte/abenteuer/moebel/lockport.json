@@ -14,7 +14,9 @@
       "sortierlinie": 14
     },
     "ld18AbsperrbockSchmal": {
-      "quelle": "spiel/eigene/absperrbock_schmal.png",
+      "quelle": "spiel/eigene/n1412/ld18AbsperrbockSchmal/absperrbock_schmal.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/ld18AbsperrbockSchmal/absperrbock_schmal.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -114,7 +116,10 @@
       ]
     },
     "ld5Flaschenregal": {
-      "quelle": "spiel/eigene/flaschenregal_holz.png",
+      "quelle": "spiel/eigene/n1412/ld5Flaschenregal/flaschenregal_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/ld5Flaschenregal/flaschenregal_holz.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -479,7 +484,9 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "ld5Kegel": {
-      "quelle": "spiel/eigene/kegel.png",
+      "quelle": "spiel/eigene/n1412/ld5Kegel/kegel.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/ld5Kegel/kegel.png",
+      "fein": 2.5,
       "verbund": "kegelbahn",
       "stelle": "ende",
       "breite": 16,
@@ -793,7 +800,9 @@
       "stil": "rustikal"
     },
     "ld10TafelKegelkoenig": {
-      "quelle": "spiel/eigene/tafel_kegelkoenig.png",
+      "quelle": "spiel/eigene/n1412/ld10TafelKegelkoenig/tafel_kegelkoenig.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/ld10TafelKegelkoenig/tafel_kegelkoenig.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

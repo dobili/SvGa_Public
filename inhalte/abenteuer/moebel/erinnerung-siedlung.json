@@ -79,7 +79,9 @@
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
     "es7Brett": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -89,7 +91,10 @@
       "maske_fein": ["###.", "###.", "###.", "...."]
     },
     "es7Ofen": {
-      "quelle": "spiel/eigene/kanonenofen.png",
+      "quelle": "spiel/eigene/n1412/es7Ofen/kanonenofen.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/es7Ofen/kanonenofen.png",
+      "fein": 2,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -270,7 +275,9 @@
       "maske_fein": ["....", "....", ".##.", ".##."]
     },
     "es7Petroleumlampe": {
-      "quelle": "spiel/eigene/petroleumlampe.png",
+      "quelle": "spiel/eigene/n1412/es7Petroleumlampe/petroleumlampe.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/es7Petroleumlampe/petroleumlampe.png",
+      "fein": 2,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,

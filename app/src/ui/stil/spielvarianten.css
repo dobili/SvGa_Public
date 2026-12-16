@@ -1,0 +1,80 @@
+/*
+ * Seite „Varianten“ unter Spielen (seit 14.12.2026): Liste der Varianten mit Schloss und
+ * Freischaltziel, Wahl von Stärke, Farbe und Uhr. Farben aus basis.css; die Knöpfe der Wahl kommen
+ * aus spielwahl.css (.zeitknopf).
+ */
+.variantenliste {
+  display: grid;
+  gap: 8px;
+}
+
+.variantenzeile {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  border: 1px solid var(--rand-bedien);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.variantenzeile[aria-checked="true"] {
+  border-color: var(--akzent);
+  box-shadow: 0 0 0 2px var(--akzent);
+}
+
+.variantenzeile:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.variantenzeile-gesperrt {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.variantenzeile-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.variantenzeile-regel,
+.variantenzeile-frei {
+  display: block;
+}
+
+.variantenwahl {
+  display: grid;
+  gap: 8px;
+}
+
+.variantenwahl h2 {
+  margin: 0;
+  font-size: var(--groesse-mittel);
+}
+
+/* Variantenpartie (bildschirme/Variantenpartie.tsx): Zähler und Tasche über dem Brett. */
+.variantenpartie-zeile {
+  margin: 0 0 6px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Blindschach in der App: Figuren unsichtbar, wie im Spiel (abenteuer-atmosphaere.css). */
+.rahmen-blindschach .brett-figur {
+  visibility: hidden;
+}
+
+/* Regelerklärung zum Aufklappen (Regelerklaerung.tsx) */
+.variantenregeln summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.variantenregeln p {
+  margin: 0.5rem 0 0;
+  line-height: 1.5;
+}

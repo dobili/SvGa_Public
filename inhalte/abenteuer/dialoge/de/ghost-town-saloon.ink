@@ -93,7 +93,7 @@ A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln aus acht Städt
 }
 Wer baut auf? #sprecher:victor #stimmung:nachdenklich #bild:aus #stelle:held>7,8>sitzt:rechts
 + [„Wir beide.“]
-- Von vorn, Zug um Zug, wie man eine Geschichte vorliest. Du ziehst für Weiß, {rivale} für Schwarz. #sprecher:erzaehler #musik:fernpartie
+- Von vorn, Zug um Zug, wie man eine Geschichte vorliest. Du ziehst für Weiß, {rivale} für Schwarz. #sprecher:erzaehler #musik:fernpartie #szenenbild:saloonFernpartie
 Der Bauer, der sich im vierten Zug anbietet. Mein Gambit. #sprecher:ambrose #stimmung:froh
 Er hat es angenommen. Ich war so erleichtert. #sprecher:ambrose #stimmung:froh
 Der Springer im sechsundzwanzigsten. Hier habe ich drei Wochen nachgedacht. #sprecher:ambrose #stimmung:lachtOhneSpott

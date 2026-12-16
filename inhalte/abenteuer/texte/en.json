@@ -666,7 +666,7 @@
   "spruch.konter.batiste.2": "You patch a boat slowly. A game too, child.",
   "spruch.konter.buck.1": "Well now, you really want to find out!",
   "spruch.konter.buck.2": "Nobody drives slow out here. Not at the board, either.",
-  "fund.gefundenExtra": "Found: {name}. That unlocks something new in “Your Look” (the app's profile).",
+  "fund.gefundenExtra": "Found: {name}. That unlocks something new for your look.",
   "spruch.immun": "{gegner} doesn't flinch. The line fizzles out.",
   "deck.zeit": "Time control",
   "deck.zeit.ohne": "No clock",
@@ -1857,7 +1857,7 @@
   "quest.geysirblitz.schritt1": "Solve Bell's puzzles before Old Patience erupts.",
   "quest.geysirblitz.schritt2": "Pick up the badge from Bell.",
   "quest.lebendschach.titel": "Living Chess Under the Redwoods",
-  "quest.lebendschach.schritt1": "Command the white kids on the lawn board.",
+  "quest.lebendschach.schritt1": "Play the black king on the lawn board and walk where Ezra calls.",
   "quest.lebendschach.schritt2": "After the game, talk to Ezra.",
   "quest.lieferung.titel": "Darlene's Delivery",
   "quest.lieferung.schritt1": "Bring Darlene's crate to Dolores at the summer fair.",
@@ -4483,5 +4483,9 @@
   "figur.mika.name": "Mika",
   "figur.brick.name": "Brick",
   "figur.trey.name": "Trey",
-  "figur.sloane.name": "Sloane"
+  "figur.sloane.name": "Sloane",
+  "figur.pip.name": "Pip Calder",
+  "figur.wendell.name": "Wendell Pike",
+  "figur.marisol.name": "Marisol Vega",
+  "figur.elias.name": "Elias Hart"
 }

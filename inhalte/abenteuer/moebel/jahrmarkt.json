@@ -687,7 +687,10 @@
       "sortierlinie": 48
     },
     "n6Lichtermast": {
-      "quelle": "spiel/eigene/lichtermast.png",
+      "quelle": "spiel/eigene/n1412/n6Lichtermast/lichtermast.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/n6Lichtermast/lichtermast.png",
+      "fein": 2,
+      "sortierlinie": 40,
       "breite": 16,
       "hoehe": 48,
       "kollision": true,

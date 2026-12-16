@@ -41,6 +41,7 @@ import { kipppunktBewerter } from "./kipppunktbewerter";
 import { mitMaiaPflicht } from "./maiapflicht";
 import { partieeinstellungAus } from "./partiestart";
 import { partieergebnisAus } from "./partieergebnis";
+import { spiegleSpielvarianten } from "../../training/variantenfreigabe";
 import { mitGeschriebenemStand, platzkennung } from "./speicherplaetze";
 import { mitFremderEroeffnung, mitVorratsstellung } from "./vorratsstellung";
 import { mitSpiegelung } from "./spiegelung";
@@ -232,9 +233,10 @@ export function useAppdienste(): Appdienste {
       // Buchrätsel (Auftrag F): fällige Taktikkarten, −1 in Chessfare allein (anbindung/buchraetsel.ts).
       faelligeBuchraetsel: faelligeBuchraetselJetzt,
       liesStand: standJetzt,
-      // Nur in den gespielten Platz (speicherplaetze.ts, verspätetes Schreiben nach einem Wechsel).
+      // Nur in den gespielten Platz (speicherplaetze.ts, verspätetes Schreiben nach einem Wechsel);
+      // gewonnene Varianten zugleich in den Spiegel der App (training/variantenfreigabe.ts).
       schreibeStand: async (stand) => {
-        await aendere((d) => mitGeschriebenemStand(d, stand));
+        await aendere((d) => spiegleSpielvarianten(mitGeschriebenemStand(d, stand)));
       },
       loescheStand: async () => {
         await aendere((d) => ({ ...d, abenteuer: null }));

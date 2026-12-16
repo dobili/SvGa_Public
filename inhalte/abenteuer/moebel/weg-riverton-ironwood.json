@@ -1019,7 +1019,9 @@
       "stil": "klassisch"
     },
     "ri8Klapptisch": {
-      "quelle": "spiel/eigene/klapptisch_brett.png",
+      "quelle": "spiel/eigene/n1412/ri8Klapptisch/klapptisch_brett.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/ri8Klapptisch/klapptisch_brett.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1063,7 +1065,9 @@
       "hinweis": "kleine blaue Finken-Plakette, mit versatz an den Gegenstand gesetzt, den der Dialog nennt (Befund des Autors 6.12.2026: das Schild war fast so groß wie eine Figur)"
     },
     "ri8Klapphocker": {
-      "quelle": "spiel/eigene/klapphocker.png",
+      "quelle": "spiel/eigene/n1412/ri8Klapphocker/klapphocker.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/ri8Klapphocker/klapphocker.png",
+      "fein": 2,
       "sitzkante": 0.31,
       "breite": 16,
       "hoehe": 16,
@@ -1507,7 +1511,9 @@
       "beschreibung": "Konservendose mit Deckel, treibt am Rastanleger (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 2 abends, 064)"
     },
     "wr12ZahnradRost": {
-      "quelle": "spiel/eigene/zahnrad_rost.png",
+      "quelle": "spiel/eigene/n1412/wr12ZahnradRost/zahnrad_rost.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/wr12ZahnradRost/zahnrad_rost.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

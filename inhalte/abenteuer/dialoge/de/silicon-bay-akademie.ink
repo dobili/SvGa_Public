@@ -466,8 +466,19 @@ Noch nicht. Bitte. #sprecher:nova #stimmung:ernst
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === lin_unterwegs ===
-Dr. Lin sitzt auf einer Bank am Hafen, die Schuhe neben sich, und sieht den Booten zu. #sprecher:erzaehler
-Auch Bildschirme brauchen Pausen. Meinen habe ich in der Akademie gelassen. #sprecher:lin #stimmung:laechelt
+// Tagesablauf mit Leben (16.12.2026): morgens am Kaffeekiosk in der Altstadt, mittags draußen auf
+// dem Campus, abends auf der Bank am Hafen.
+{
+- tageszeit == "morgen":
+    Dr. Lin steht mit einem Kaffeebecher am Kiosk in der Altstadt und liest auf dem Telefon. #sprecher:erzaehler
+    Erst Kaffee, dann Algorithmen. Die Akademie öffnet um neun. #sprecher:lin #stimmung:laechelt
+- tageszeit == "tag":
+    Dr. Lin steht draußen auf dem Campus und isst ein Sandwich im Stehen. #sprecher:erzaehler
+    Zehn Minuten ohne Bildschirm. Dann bin ich wieder in der Akademie. #sprecher:lin #stimmung:laechelt
+- else:
+    Dr. Lin sitzt auf einer Bank am Hafen, die Schuhe neben sich, und sieht den Booten zu. #sprecher:erzaehler
+    Auch Bildschirme brauchen Pausen. Meinen habe ich in der Akademie gelassen. #sprecher:lin #stimmung:laechelt
+}
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt theo zu manchen Stunden
@@ -475,8 +486,17 @@ Auch Bildschirme brauchen Pausen. Meinen habe ich in der Akademie gelassen. #spr
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === theo_unterwegs ===
-Theo sitzt auf einer Bank am Hafen und zählt die Poller. Zweimal. #sprecher:erzaehler
-Sieben. Beide Male. Das beruhigt mich. #sprecher:theo #stimmung:nachdenklich
+{
+- tageszeit == "morgen":
+    Theo steht draußen auf dem Campus und zählt die Tauben. Zweimal. #sprecher:erzaehler
+    Zwölf. Beide Male. Dann kann der Tag anfangen. #sprecher:theo #stimmung:nachdenklich
+- tageszeit == "tag":
+    Theo steht vor der Bäckerei in der Altstadt, eine Brezel in der Hand, und zählt die Salzkörner. #sprecher:erzaehler
+    Zu viele zum Zählen. Ich esse sie trotzdem. #sprecher:theo #stimmung:nachdenklich
+- else:
+    Theo sitzt auf einer Bank am Hafen und zählt die Poller. Zweimal. #sprecher:erzaehler
+    Sieben. Beide Male. Das beruhigt mich. #sprecher:theo #stimmung:nachdenklich
+}
 -> END
 
 // Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Theo muss geschlagen werden, bevor

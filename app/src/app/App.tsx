@@ -36,7 +36,7 @@ import { Nachschlagen } from "../ui/bildschirme/Nachschlagen";
 import { Training } from "../ui/bildschirme/Training";
 import { Trainer } from "../ui/bildschirme/Trainer";
 import { Uebung } from "../ui/bildschirme/Uebung";
-import { Partie } from "../ui/bildschirme/Partie";
+import { PartieOderVariante } from "../ui/bildschirme/Variantenpartie";
 import { Spielen } from "../ui/bildschirme/Spielen";
 import { Lizenzen } from "../ui/bildschirme/Lizenzen";
 import { AutorAufgaben } from "../ui/bildschirme/AutorAufgaben";
@@ -68,6 +68,7 @@ import { zusatzansicht } from "./zusatzansichten";
 import { fassung, nurSpiel } from "../pwa/fassung";
 import { anfangsstapelDerFassung, useFassungHalten } from "./fassungsstapel";
 import { findePartie } from "../speicher/partien";
+import { varianteDerEinstellung } from "../spiel/appvariante";
 import { useSpeicher } from "../speicher/speicher";
 
 /** Zeichnet die Ansicht oben auf dem Stapel. */
@@ -108,7 +109,7 @@ function Bildschirm({ ansicht }: { ansicht: Ansicht }) {
         />
       );
     case "partie":
-      return <Partie key={ansicht.id} id={ansicht.id} />;
+      return <PartieOderVariante key={ansicht.id} id={ansicht.id} />;
     case "ich":
       return <Ich />;
     case "einstellungen":
@@ -167,7 +168,7 @@ function useBlindschach(): boolean {
   return useSpeicher(
     (z) =>
       partieId !== null &&
-      findePartie(z.daten.spiel, partieId)?.einstellung.abenteuer?.variante === "blind",
+      varianteDerEinstellung(findePartie(z.daten.spiel, partieId)?.einstellung ?? {}) === "blind",
   );
 }
 

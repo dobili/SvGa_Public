@@ -15,6 +15,8 @@ const BESPRECHBARE_VARIANTEN: ReadonlySet<string> = new Set(["blind", "gehoer"])
 /** Was die Regel von der Einstellung einer Partie braucht. */
 export interface Varianteneinstellung {
   readonly abenteuer?: { readonly variante?: string };
+  /** Variantenpartie der App (spiel/appvariante.ts). */
+  readonly variante?: { readonly kennung: string };
 }
 
 /**
@@ -24,6 +26,6 @@ export interface Varianteneinstellung {
  * Beispiel: { abenteuer: { kennung: "…", variante: "schach960" } } → false; ohne variante → true.
  */
 export function besprechbarePartie(einstellung: Varianteneinstellung): boolean {
-  const variante = einstellung.abenteuer?.variante;
+  const variante = einstellung.variante?.kennung ?? einstellung.abenteuer?.variante;
   return variante === undefined || BESPRECHBARE_VARIANTEN.has(variante);
 }

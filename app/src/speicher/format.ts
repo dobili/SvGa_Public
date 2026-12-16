@@ -69,6 +69,7 @@ import { LEERER_ERFOLGSSTAND, type Erfolgsstand } from "../abenteuer/schnittstel
 import { LEERER_ABWEICHUNGSSTAND, type Abweichungsstand } from "../training/eigeneabweichungen";
 import { einstellungenAus, STANDARD_EINSTELLUNGEN, type Einstellungen } from "./einstellungsformat";
 import { LEERER_TURNIERSTAND, type Turnierstand } from "../training/monatsturnier";
+import { spielvariantenAus } from "../training/variantenfreigabe";
 import { turnierstandAus } from "./turnierLesen";
 
 // Einstellungen stehen in einstellungsformat.ts; hier weitergegeben, damit Aufrufer bleiben.
@@ -180,6 +181,8 @@ export interface Nutzerdaten extends Gamifizierungsdaten {
   readonly eigeneAbweichungen: Abweichungsstand;
   /** Monatsturnier gegen Bots und Turnierhistorie (training/monatsturnier.ts); zusätzliches Feld. */
   readonly turnier: Turnierstand;
+  /** Im Spiel gewonnene Varianten über alle Spielstände (training/variantenfreigabe.ts); zusätzliches Feld. */
+  readonly spielvarianten: readonly string[];
 }
 
 /** Ergebnis einer Prüfung: umgewandelte Daten oder ein Grund für den Leser. */
@@ -222,6 +225,7 @@ export function leereDaten(jetzt: Date): Nutzerdaten {
     abenteuererfolge: LEERER_ERFOLGSSTAND,
     eigeneAbweichungen: LEERER_ABWEICHUNGSSTAND,
     turnier: LEERER_TURNIERSTAND,
+    spielvarianten: [],
     ...LEERE_GAMIFIZIERUNG,
   };
 }
@@ -330,6 +334,7 @@ function aktuellesFormatAus(roh: Roh, jetzt: Date): Nutzerdaten {
     abenteuererfolge: erfolgsstandAus(roh.abenteuererfolge),
     eigeneAbweichungen: abweichungsstandAus(roh.eigeneAbweichungen),
     turnier: turnierstandAus(roh.turnier),
+    spielvarianten: spielvariantenAus(roh.spielvarianten),
     ...gamifizierungAus(roh),
   };
 }

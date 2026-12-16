@@ -1,7 +1,9 @@
 {
   "moebel": {
     "wg12OrtsschildTafel": {
-      "quelle": "spiel/eigene/ortsschild_maple_falls.png",
+      "quelle": "spiel/eigene/n1412/wg12OrtsschildTafel/ortsschild_maple_falls.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/wg12OrtsschildTafel/ortsschild_maple_falls.png",
+      "fein": 2.5,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,
@@ -1325,7 +1327,10 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten (4 Zellen, Zugänge [[112, 136, 128, 144]]); Füße bleiben unter der Fassadenunterkante"
     },
     "mf8FlohmarktPlakat": {
-      "quelle": "spiel/eigene/plakat_flohmarkt.png",
+      "quelle": "spiel/eigene/n1412/mf8FlohmarktPlakat/plakat_flohmarkt.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf8FlohmarktPlakat/plakat_flohmarkt.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

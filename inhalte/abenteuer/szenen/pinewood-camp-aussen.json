@@ -551,6 +551,14 @@
     {
       "moebel": "pw30Campingstuhl",
       "feld": [49, 25]
+    },
+    {
+      "moebel": "cp14KanuKreide",
+      "feld": [36, 30]
+    },
+    {
+      "moebel": "cp14KanuKieloben",
+      "feld": [40, 31]
     }
   ],
   "ausloeser": [
@@ -599,7 +607,7 @@
     },
     {
       "name": "kanus",
-      "feld": [39, 30]
+      "feld": [40, 30]
     }
   ],
   "figuren": [

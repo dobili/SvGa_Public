@@ -48,8 +48,26 @@ from pipeline.abenteuer.questsperren import sperrmengen
 from pipeline.abenteuer.questverfehlen_geprueft import AUSNAHMEN, GEMELDET
 
 DATEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
+
+
+def _lebendschach_knoten() -> dict[str, str]:
+    """Knoten aus lebendschach.json (zwischen, falsch, ende) → Kennung der Aufführung."""
+    datei = DATEN / "lebendschach.json"
+    if not datei.is_file():
+        return {}
+    aus: dict[str, str] = {}
+    for kennung, eintrag in json.loads(datei.read_text(encoding="utf-8")).items():
+        for k in [*eintrag.get("zwischen", {}).values(), eintrag.get("falsch"), eintrag.get("ende")]:
+            if k:
+                aus[k] = kennung
+    return aus
+
+
+LEBENDSCHACH_KNOTEN = _lebendschach_knoten()
 DIALOGE = DATEN / "dialoge" / "de"
-AUFRUF = re.compile(r'\b(beginneAufgaben|beginnePartie|beginneSimultan|beginneGedaechtnis)\("([^"]+)"')
+AUFRUF = re.compile(
+    r'\b(beginneAufgaben|beginnePartie|beginneSimultan|beginneGedaechtnis|beginneLebendschach)\("([^"]+)"'
+)
 SETZEN = re.compile(r"^\s*~\s*(\w+)\s*(=|\+=|-=|\+\+|--)")
 VERNEINT = re.compile(r"\bnicht\s+(\w+)|\b(\w+)\s*==\s*(?:falsch|false|0)\b")
 
@@ -254,7 +272,10 @@ def zugaenge(welt: Welt, karte: str) -> list[Kandidat]:
 def ziele_von(welt: Welt, ereignis: dict) -> tuple[set[str], str | None]:
     """Zielknoten und Gegner eines Ereignisses (Dialog, Aufgaben, Partie); Ort: keine Knoten."""
     if ereignis["art"] == "dialog":
-        return {ereignis["knoten"]}, None
+        # Lebendschach (14.12.2026): Die App öffnet die Knoten aus lebendschach.json selbst; erreichbar
+        # sind sie über den Knoten, der beginneLebendschach(kennung) aufruft.
+        aufruf = LEBENDSCHACH_KNOTEN.get(ereignis["knoten"])
+        return (welt.knoten_mit(aufruf) if aufruf else {ereignis["knoten"]}), None
     if ereignis["art"] == "aufgaben":
         return welt.knoten_mit(ereignis["runde"]), None
     if ereignis["art"] == "partie":

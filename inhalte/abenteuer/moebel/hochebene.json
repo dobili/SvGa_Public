@@ -445,7 +445,9 @@
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
     "hb7Brett": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -539,7 +541,11 @@
       "maske_fein_von_hand": "Nur der Fuß der Stange sperrt (x 18 bis 28, y 55 bis 62, am vergrößerten Bild gemessen); Brett, Ring und Stange verdecken den Helden dahinter"
     },
     "hb7Felsturm": {
-      "quelle": "spiel/eigene/felsturm_rot.png",
+      "quelle": "spiel/eigene/n1412/hb7Felsturm/felsturm_rot.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/hb7Felsturm/felsturm_rot.png",
+      "fein": 2,
+      "sortierlinie": 104,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 48,
       "hoehe": 112,
       "kollision": true,
@@ -549,7 +555,11 @@
       "stil": "natur"
     },
     "hb7FelsturmBreit": {
-      "quelle": "spiel/eigene/felsturm_rot_breit.png",
+      "quelle": "spiel/eigene/n1412/hb7FelsturmBreit/felsturm_rot_breit.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/hb7FelsturmBreit/felsturm_rot_breit.png",
+      "fein": 2.5,
+      "sortierlinie": 120,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 80,
       "hoehe": 128,
       "kollision": true,

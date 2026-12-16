@@ -246,15 +246,40 @@
     "arceneaux": {
       "ort": "portDelacroix",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 8,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [3, 10],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 8,
+          "bis": 19,
           "karte": "portDelacroix.aussen",
           "feld": [36, 25],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [9, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 21,
+          "bis": 0
+        },
+        {
+          "art": "zuhause",
+          "von": 0,
+          "bis": 6
         }
       ]
     },
@@ -265,14 +290,30 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 10,
+          "bis": 9,
+          "karte": "portDelacroix.aussen",
+          "feld": [55, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "portDelacroix.aussen",
           "feld": [54, 30],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [10, 7],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "portDelacroix.aussen",
           "feld": [54, 30],
@@ -289,19 +330,19 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 0,
           "karte": "portDelacroix.turnhalle",
           "feld": [20, 13],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 0,
+          "bis": 3
         },
         {
           "art": "nacht",
-          "von": 4,
+          "von": 3,
           "bis": 6,
           "karte": "portDelacroix.turnhalle",
           "feld": [20, 13],
@@ -434,26 +475,43 @@
     "blaeser": {
       "ort": "portDelacroix",
       "kind": false,
+      "questorte": ["portDelacroix.aussen"],
       "bloecke": [
         {
           "art": "freizeit",
           "von": 6,
           "bis": 9,
           "karte": "portDelacroix.aussen",
-          "feld": [31, 36],
+          "feld": [29, 38],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 9,
-          "bis": 17,
+          "bis": 12,
           "karte": "portDelacroix.aussen",
           "feld": [31, 36],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [8, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.aussen",
+          "feld": [31, 36],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.turnhalle",
           "feld": [19, 13],
@@ -462,26 +520,17 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 3,
           "karte": "portDelacroix.turnhalle",
           "feld": [19, 13],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "portDelacroix.turnhalle",
-          "feld": [19, 13],
-          "tut": "sitzt"
+          "von": 3,
+          "bis": 6
         }
-      ],
-      "questorte": ["portDelacroix.aussen"]
+      ]
     },
     "boateng": {
       "ort": "cedarCreek",
@@ -735,69 +784,104 @@
     },
     "botDavid": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.altstadt",
+          "feld": [42, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.plattenladen",
           "feld": [11, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.plattenladen",
-          "feld": [11, 4],
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
+          "feld": [17, 9],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 1,
-          "karte": "siliconBay.plattenladen",
-          "feld": [11, 4],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.hafen",
+          "feld": [26, 30],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 2,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
     "botDefne": {
       "ort": "desertSprings",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.tankstelle",
           "feld": [10, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [6, 3],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "desertSprings.tankstelle",
-          "feld": [10, 5],
+          "von": 19,
+          "bis": 22,
+          "karte": "desertSprings.aussen",
+          "feld": [37, 19],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "desertSprings.tankstelle",
-          "feld": [10, 5],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 1
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
@@ -1139,27 +1223,54 @@
     },
     "botFiona": {
       "ort": "portDelacroix",
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 8,
+          "bis": 10,
+          "karte": "portDelacroix.aussen",
+          "feld": [54, 44],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "portDelacroix.kaffeeladen",
           "feld": [7, 4],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 3,
-          "karte": "portDelacroix.kaffeeladen",
-          "feld": [7, 4],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [8, 13],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "portDelacroix.aussen",
+          "feld": [50, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 4
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 4,
+          "bis": 7
+        },
+        {
+          "art": "zuhause",
+          "von": 7,
+          "bis": 8
         }
       ]
     },
@@ -1491,35 +1602,51 @@
     },
     "botFrauSommer": {
       "ort": "desertSprings",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.aussen",
           "feld": [41, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [5, 5],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 19,
+          "bis": 22,
           "karte": "desertSprings.aussen",
-          "feld": [41, 31],
+          "feld": [6, 31],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "desertSprings.aussen",
-          "feld": [41, 31],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 2
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 2,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
@@ -1706,35 +1833,54 @@
     },
     "botGuenter": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.altstadt",
+          "feld": [13, 51],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.aussen",
           "feld": [60, 65],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.aussen",
-          "feld": [60, 65],
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
+          "feld": [15, 15],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "siliconBay.aussen",
-          "feld": [60, 65],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.hafen",
+          "feld": [30, 29],
           "tut": "steht"
         },
         {
           "art": "schlaf",
           "von": 22,
           "bis": 1
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 22
+        },
+        {
+          "art": "zuhause",
+          "von": 1,
+          "bis": 8
         }
       ]
     },
@@ -1783,35 +1929,54 @@
     },
     "botHerrHartmann": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.aussen",
+          "feld": [19, 48],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.akademie",
           "feld": [16, 3],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 16,
+          "bis": 19,
           "karte": "siliconBay.akademie",
-          "feld": [16, 3],
+          "feld": [13, 7],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "siliconBay.akademie",
-          "feld": [16, 3],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.altstadt",
+          "feld": [51, 45],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 22,
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
           "bis": 1
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
@@ -1867,27 +2032,54 @@
     },
     "botHerrKuehn": {
       "ort": "portDelacroix",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 0,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "portDelacroix.aussen",
+          "feld": [41, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "portDelacroix.villa",
           "feld": [14, 5],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "portDelacroix.villa",
-          "feld": [14, 5],
+          "von": 16,
+          "bis": 19,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [2, 8],
           "tut": "steht"
         },
         {
-          "art": "schlaf",
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 8
         }
       ]
     },
@@ -2111,35 +2303,54 @@
     },
     "botIgor": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.hafen",
+          "feld": [19, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.hafenmeisterei",
           "feld": [7, 3],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.hafenmeisterei",
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
           "feld": [7, 3],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "siliconBay.hafenmeisterei",
-          "feld": [7, 3],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.altstadt",
+          "feld": [44, 53],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 8
         }
       ]
     },
@@ -2398,35 +2609,51 @@
     },
     "botJuna": {
       "ort": "desertSprings",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.antiquariat",
           "feld": [6, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [9, 6],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "desertSprings.antiquariat",
-          "feld": [6, 10],
+          "von": 19,
+          "bis": 22,
+          "karte": "desertSprings.aussen",
+          "feld": [18, 17],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "desertSprings.antiquariat",
-          "feld": [6, 10],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 3
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
@@ -2959,69 +3186,104 @@
     },
     "botMelek": {
       "ort": "desertSprings",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.aussen",
           "feld": [40, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [12, 5],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 19,
+          "bis": 22,
           "karte": "desertSprings.aussen",
-          "feld": [40, 21],
+          "feld": [30, 17],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "desertSprings.aussen",
-          "feld": [40, 21],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 0
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 8
         }
       ]
     },
     "botMiriam": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.hafen",
+          "feld": [10, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.angelladen",
           "feld": [2, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.angelladen",
-          "feld": [2, 4],
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
+          "feld": [14, 14],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "siliconBay.angelladen",
-          "feld": [2, 4],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.aussen",
+          "feld": [37, 56],
           "tut": "steht"
         },
         {
           "art": "schlaf",
           "von": 0,
           "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 0
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 8
         }
       ]
     },
@@ -3154,35 +3416,54 @@
     },
     "botOle": {
       "ort": "portDelacroix",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [12, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "portDelacroix.aussen",
           "feld": [55, 17],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "portDelacroix.aussen",
-          "feld": [55, 17],
+          "von": 16,
+          "bis": 19,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [13, 13],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 1,
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
           "karte": "portDelacroix.aussen",
-          "feld": [55, 17],
+          "feld": [9, 41],
           "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 1
         },
         {
           "art": "schlaf",
           "von": 1,
           "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
@@ -3940,35 +4221,54 @@
     },
     "botWgmTanaka": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.aussen",
+          "feld": [23, 48],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.altstadt",
           "feld": [54, 44],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.altstadt",
-          "feld": [54, 44],
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
+          "feld": [19, 5],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 1,
-          "karte": "siliconBay.altstadt",
-          "feld": [54, 44],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.hafen",
+          "feld": [43, 27],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
@@ -4071,6 +4371,23 @@
         {
           "art": "freizeit",
           "von": 9,
+          "bis": 12,
+          "karte": "siliconBay.hafen",
+          "feld": [8, 30],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "siliconBay.altstadt",
+          "feld": [34, 51],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
           "bis": 20,
           "karte": "siliconBay.hafen",
           "feld": [8, 30],
@@ -4078,8 +4395,16 @@
           "blick": "rechts"
         },
         {
-          "art": "zuhause",
+          "art": "freizeit",
           "von": 20,
+          "bis": 22,
+          "karte": "siliconBay.aussen",
+          "feld": [19, 53],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
           "bis": 3
         },
         {
@@ -4097,15 +4422,56 @@
     "buck": {
       "ort": "desertSprings",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 9,
+          "karte": "desertSprings.aussen",
+          "feld": [36, 7],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 9,
+          "bis": 12,
           "karte": "desertSprings.aussen",
           "feld": [34, 17],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.tankstelle",
+          "feld": [5, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 20,
+          "karte": "desertSprings.aussen",
+          "feld": [34, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 20,
+          "bis": 23,
+          "karte": "desertSprings.aussen",
+          "feld": [14, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
@@ -4214,18 +4580,20 @@
     "celeste": {
       "ort": "portDelacroix",
       "kind": false,
+      "questorte": ["portDelacroix.werkstatt"],
+      "fest_wenn": "nicht celesteNachPartieGesehen",
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
-          "karte": "portDelacroix.aussen",
-          "feld": [5, 14],
-          "tut": "sitzt"
+          "von": 7,
+          "bis": 9,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [11, 10],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
-          "von": 10,
+          "von": 9,
           "bis": 18,
           "karte": "portDelacroix.aussen",
           "feld": [5, 14],
@@ -4235,34 +4603,26 @@
           "art": "freizeit",
           "von": 18,
           "bis": 21,
-          "karte": "portDelacroix.aussen",
-          "feld": [5, 14],
-          "tut": "sitzt"
+          "karte": "portDelacroix.werkstatt",
+          "feld": [14, 11],
+          "tut": "steht"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "portDelacroix.aussen",
-          "feld": [5, 14],
-          "tut": "sitzt"
+          "bis": 2
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 2,
+          "bis": 5
         },
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "portDelacroix.aussen",
-          "feld": [5, 14],
-          "tut": "sitzt"
+          "art": "zuhause",
+          "von": 5,
+          "bis": 7
         }
-      ],
-      "questorte": ["portDelacroix.werkstatt"],
-      "fest_wenn": "nicht celesteNachPartieGesehen"
+      ]
     },
     "clover": {
       "ort": "kuerbishof",
@@ -4519,24 +4879,45 @@
       "kind": false,
       "bloecke": [
         {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 7
+        },
+        {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
-          "karte": "siliconBay.aussen",
-          "feld": [11, 65],
-          "tut": "sitzt"
+          "karte": "siliconBay.hafen",
+          "feld": [16, 27],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "siliconBay.aussen",
           "feld": [11, 65],
           "tut": "sitzt"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "siliconBay.altstadt",
+          "feld": [45, 42],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "siliconBay.aussen",
+          "feld": [11, 65],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [30, 59],
@@ -4545,23 +4926,20 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
-          "karte": "siliconBay.aussen",
-          "feld": [30, 59],
-          "tut": "sitzt"
+          "bis": 22,
+          "karte": "siliconBay.hafen",
+          "feld": [29, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
+          "bis": 1
         },
         {
           "art": "schlaf",
           "von": 1,
           "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "siliconBay.aussen",
-          "feld": [30, 59],
-          "tut": "sitzt"
         }
       ]
     },
@@ -4757,20 +5135,67 @@
     "dot": {
       "ort": "desertSprings",
       "kind": false,
-      "ohne_schlaf": "dienst",
+      "questorte": ["desertSprings.garage"],
+      "festhalten": "regel1",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 8,
+          "karte": "desertSprings.aussen",
+          "feld": [4, 18],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 8,
+          "bis": 12,
           "karte": "desertSprings.garage",
           "feld": [10, 4],
           "tut": "steht",
           "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.tankstelle",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 19,
+          "karte": "desertSprings.garage",
+          "feld": [10, 4],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "desertSprings.aussen",
+          "feld": [6, 30],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 7
         }
-      ],
-      "questorte": ["desertSprings.garage"],
-      "festhalten": "regel1"
+      ]
     },
     "dunmore": {
       "ort": "cedarCreek",
@@ -4941,6 +5366,42 @@
           "art": "schlaf",
           "von": 3,
           "bis": 6
+        }
+      ]
+    },
+    "elias": {
+      "ort": "wegCrossroadsPinewood",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 23,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [62, 22],
+          "tut": "steht",
+          "blick": "links",
+          "wenn": "spieleabendTag"
+        },
+        {
+          "art": "zuhause",
+          "von": 18,
+          "bis": 23
+        },
+        {
+          "art": "zuhause",
+          "von": 23,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 18
         }
       ]
     },
@@ -5519,26 +5980,48 @@
     "henri": {
       "ort": "portDelacroix",
       "kind": false,
+      "fest_auf": [
+        {
+          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
+          "karte": "portDelacroix.musikhaus"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 9,
-          "karte": "portDelacroix.werkstatt",
-          "feld": [12, 6],
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [2, 4],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 9,
-          "bis": 17,
+          "bis": 12,
           "karte": "portDelacroix.werkstatt",
           "feld": [12, 6],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.aussen",
+          "feld": [34, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.werkstatt",
+          "feld": [12, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.werkstatt",
           "feld": [4, 10],
@@ -5547,29 +6030,23 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 1,
           "karte": "portDelacroix.werkstatt",
           "feld": [4, 10],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 1,
+          "bis": 4
         },
         {
           "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "von": 4,
+          "bis": 7,
           "karte": "portDelacroix.werkstatt",
           "feld": [4, 10],
           "tut": "sitzt"
-        }
-      ],
-      "fest_auf": [
-        {
-          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
-          "karte": "portDelacroix.musikhaus"
         }
       ]
     },
@@ -6265,18 +6742,41 @@
     "lin": {
       "ort": "siliconBay",
       "kind": false,
+      "questorte": ["capitalArena.halle"],
+      "festhalten": "regel1",
       "bloecke": [
         {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 7
+        },
+        {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 7,
+          "bis": 9,
+          "karte": "siliconBay.altstadt",
+          "feld": [44, 34],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "siliconBay.akademie",
           "feld": [19, 13],
           "tut": "sitzt"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "siliconBay.aussen",
+          "feld": [29, 56],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "siliconBay.akademie",
           "feld": [19, 13],
@@ -6291,45 +6791,54 @@
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 0,
-          "karte": "siliconBay.hafen",
-          "feld": [22, 27],
-          "tut": "sitzt"
+          "bis": 0
         },
         {
           "art": "schlaf",
           "von": 0,
           "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "siliconBay.hafen",
-          "feld": [22, 27],
-          "tut": "sitzt"
         }
-      ],
-      "questorte": ["capitalArena.halle"],
-      "festhalten": "regel1"
+      ]
     },
     "lou": {
       "ort": "portDelacroix",
       "kind": true,
+      "fest_auf": [
+        {
+          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
+          "karte": "portDelacroix.musikhaus"
+        }
+      ],
       "bloecke": [
         {
           "art": "arbeit",
           "von": 7,
-          "bis": 17,
+          "bis": 12,
           "karte": "portDelacroix.turnhalle",
           "feld": [12, 9],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [4, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [12, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.aussen",
           "feld": [4, 14],
@@ -6339,12 +6848,6 @@
           "art": "zuhause",
           "von": 21,
           "bis": 7
-        }
-      ],
-      "fest_auf": [
-        {
-          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
-          "karte": "portDelacroix.musikhaus"
         }
       ]
     },
@@ -6497,6 +7000,42 @@
         }
       ]
     },
+    "marisol": {
+      "ort": "wegCrossroadsPinewood",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 23,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [61, 25],
+          "tut": "steht",
+          "blick": "links",
+          "wenn": "spieleabendTag"
+        },
+        {
+          "art": "zuhause",
+          "von": 18,
+          "bis": 23
+        },
+        {
+          "art": "zuhause",
+          "von": 23,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 18
+        }
+      ]
+    },
     "mika": {
       "ort": "siliconBay",
       "kind": false,
@@ -6504,6 +7043,23 @@
         {
           "art": "freizeit",
           "von": 9,
+          "bis": 12,
+          "karte": "siliconBay.hafen",
+          "feld": [8, 28],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "siliconBay.altstadt",
+          "feld": [16, 51],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
           "bis": 20,
           "karte": "siliconBay.hafen",
           "feld": [8, 28],
@@ -6511,8 +7067,16 @@
           "blick": "rechts"
         },
         {
-          "art": "zuhause",
+          "art": "freizeit",
           "von": 20,
+          "bis": 22,
+          "karte": "siliconBay.aussen",
+          "feld": [23, 53],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
           "bis": 3
         },
         {
@@ -6530,18 +7094,36 @@
     "mira": {
       "ort": "desertSprings",
       "kind": true,
+      "questorte": ["desertSprings.garage"],
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1",
       "bloecke": [
         {
           "art": "arbeit",
           "von": 7,
-          "bis": 16,
+          "bis": 12,
           "karte": "desertSprings.garage",
           "feld": [10, 7],
           "tut": "sitzt am Boden"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.aussen",
+          "feld": [16, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "desertSprings.garage",
+          "feld": [10, 7],
+          "tut": "sitzt am Boden"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "desertSprings.aussen",
           "feld": [20, 6],
@@ -6552,9 +7134,7 @@
           "von": 21,
           "bis": 7
         }
-      ],
-      "questorte": ["desertSprings.garage"],
-      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
+      ]
     },
     "mo": {
       "ort": "capitalArena",
@@ -6770,26 +7350,50 @@
     "odile": {
       "ort": "portDelacroix",
       "kind": false,
+      "questorte": ["portDelacroix.turnhalle"],
+      "fest_wenn": "nicht bretterTurnhalleGesehen",
+      "fest_auf": [
+        {
+          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
+          "karte": "portDelacroix.musikhaus"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 9,
-          "karte": "portDelacroix.turnhalle",
-          "feld": [17, 4],
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [7, 8],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 9,
-          "bis": 17,
+          "bis": 12,
           "karte": "portDelacroix.turnhalle",
           "feld": [17, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.aussen",
+          "feld": [33, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [17, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.turnhalle",
           "feld": [18, 5],
@@ -6811,18 +7415,10 @@
         {
           "art": "nacht",
           "von": 3,
-          "bis": 6,
+          "bis": 7,
           "karte": "portDelacroix.turnhalle",
           "feld": [18, 5],
           "tut": "sitzt"
-        }
-      ],
-      "questorte": ["portDelacroix.turnhalle"],
-      "fest_wenn": "nicht bretterTurnhalleGesehen",
-      "fest_auf": [
-        {
-          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
-          "karte": "portDelacroix.musikhaus"
         }
       ]
     },
@@ -6897,18 +7493,60 @@
     "okoro": {
       "ort": "desertSprings",
       "kind": false,
-      "ohne_schlaf": "dienst",
+      "questorte": ["desertSprings.antiquariat"],
+      "festhalten": "regel1",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 9,
+          "karte": "desertSprings.aussen",
+          "feld": [45, 19],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 9,
+          "bis": 12,
           "karte": "desertSprings.antiquariat",
           "feld": [16, 6],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.aussen",
+          "feld": [19, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 19,
+          "karte": "desertSprings.antiquariat",
+          "feld": [16, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "desertSprings.aussen",
+          "feld": [16, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 4
+        },
+        {
+          "art": "schlaf",
+          "von": 4,
+          "bis": 7
         }
-      ],
-      "questorte": ["desertSprings.antiquariat"]
+      ]
     },
     "oldPete": {
       "ort": "pelikaninsel",
@@ -7163,6 +7801,36 @@
       ],
       "questorte": ["bayou.steg"]
     },
+    "pip": {
+      "ort": "wegCrossroadsPinewood",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [57, 24],
+          "tut": "steht",
+          "blick": "rechts",
+          "wenn": "spieleabendTag"
+        },
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [56, 22],
+          "tut": "steht",
+          "blick": "unten"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
     "pops": {
       "ort": "riverton",
       "kind": false,
@@ -7390,6 +8058,23 @@
         {
           "art": "freizeit",
           "von": 9,
+          "bis": 12,
+          "karte": "siliconBay.hafen",
+          "feld": [6, 29],
+          "tut": "steht",
+          "blick": "links"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "siliconBay.altstadt",
+          "feld": [14, 42],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
           "bis": 20,
           "karte": "siliconBay.hafen",
           "feld": [6, 29],
@@ -7397,8 +8082,16 @@
           "blick": "links"
         },
         {
-          "art": "zuhause",
+          "art": "freizeit",
           "von": 20,
+          "bis": 22,
+          "karte": "siliconBay.aussen",
+          "feld": [29, 53],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
           "bis": 0
         },
         {
@@ -7492,38 +8185,58 @@
     "remy": {
       "ort": "portDelacroix",
       "kind": false,
+      "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben",
+      "fest_auf": [
+        {
+          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
+          "karte": "portDelacroix.musikhaus"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
-          "karte": "portDelacroix.turnhalle",
-          "feld": [9, 8],
+          "karte": "portDelacroix.aussen",
+          "feld": [31, 22],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "portDelacroix.turnhalle",
           "feld": [9, 8],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [9, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [9, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.aussen",
           "feld": [3, 14],
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "portDelacroix.aussen",
-          "feld": [3, 14],
-          "tut": "sitzt"
+          "bis": 22
         },
         {
           "art": "schlaf",
@@ -7531,19 +8244,9 @@
           "bis": 1
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 1,
-          "bis": 6,
-          "karte": "portDelacroix.aussen",
-          "feld": [3, 14],
-          "tut": "sitzt"
-        }
-      ],
-      "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben",
-      "fest_auf": [
-        {
-          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
-          "karte": "portDelacroix.musikhaus"
+          "bis": 7
         }
       ]
     },
@@ -7618,15 +8321,45 @@
     "rosie": {
       "ort": "siliconBay",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 7
+        },
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 9,
+          "karte": "siliconBay.altstadt",
+          "feld": [7, 42],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 9,
+          "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [12, 64],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 21,
+          "bis": 22,
+          "karte": "siliconBay.hafen",
+          "feld": [37, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
         }
       ]
     },
@@ -8265,49 +8998,59 @@
       "kind": false,
       "bloecke": [
         {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 7
+        },
+        {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
-          "karte": "siliconBay.akademie",
-          "feld": [9, 6],
-          "tut": "sitzt"
+          "karte": "siliconBay.aussen",
+          "feld": [31, 55],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "siliconBay.akademie",
           "feld": [9, 6],
           "tut": "sitzt"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "siliconBay.altstadt",
+          "feld": [1, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "siliconBay.akademie",
+          "feld": [9, 6],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "siliconBay.hafen",
           "feld": [14, 27],
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "siliconBay.hafen",
-          "feld": [14, 27],
-          "tut": "sitzt"
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "siliconBay.hafen",
-          "feld": [14, 27],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 2
         }
       ]
     },
@@ -8441,19 +9184,36 @@
     "tomas": {
       "ort": "desertSprings",
       "kind": false,
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1",
       "bloecke": [
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 10,
+          "bis": 7,
+          "karte": "desertSprings.tankstelle",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 7,
+          "bis": 12,
           "karte": "desertSprings.garage",
           "feld": [9, 3],
           "tut": "steht",
           "blick": "unten"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "desertSprings.aussen",
+          "feld": [14, 17],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "desertSprings.garage",
           "feld": [9, 3],
@@ -8463,34 +9223,27 @@
         {
           "art": "freizeit",
           "von": 18,
-          "bis": 21,
-          "karte": "desertSprings.aussen",
-          "feld": [21, 6],
-          "tut": "sitzt"
-        },
-        {
-          "art": "nacht",
-          "von": 21,
           "bis": 22,
           "karte": "desertSprings.aussen",
           "feld": [21, 6],
           "tut": "sitzt"
         },
         {
-          "art": "schlaf",
+          "art": "zuhause",
           "von": 22,
-          "bis": 1
+          "bis": 0
         },
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "desertSprings.aussen",
-          "feld": [21, 6],
-          "tut": "sitzt"
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 6
         }
-      ],
-      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
+      ]
     },
     "trey": {
       "ort": "capitalArena",
@@ -8724,6 +9477,42 @@
         }
       ],
       "questorte": ["summitCity.huette"]
+    },
+    "wendell": {
+      "ort": "wegCrossroadsPinewood",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 23,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [63, 26],
+          "tut": "sitzt",
+          "blick": "oben",
+          "wenn": "spieleabendTag"
+        },
+        {
+          "art": "zuhause",
+          "von": 18,
+          "bis": 23
+        },
+        {
+          "art": "zuhause",
+          "von": 23,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 18
+        }
+      ]
     },
     "zane": {
       "ort": "riverton",

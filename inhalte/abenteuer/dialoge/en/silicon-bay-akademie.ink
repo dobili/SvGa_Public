@@ -463,8 +463,17 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === lin_unterwegs ===
-Dr. Lin sits on a bench at the harbor, her shoes beside her, watching the boats. #sprecher:erzaehler
-Screens need breaks too. I left mine at the academy. #sprecher:lin #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Dr. Lin stands at the coffee kiosk in the old town with a paper cup, reading on her phone. #sprecher:erzaehler
+    Coffee first, then algorithms. The academy opens at nine. #sprecher:lin #stimmung:laechelt
+- tageszeit == "tag":
+    Dr. Lin stands outside on the campus, eating a sandwich on her feet. #sprecher:erzaehler
+    Ten minutes without a screen. Then I'm back at the academy. #sprecher:lin #stimmung:laechelt
+- else:
+    Dr. Lin sits on a bench at the harbor, her shoes beside her, watching the boats. #sprecher:erzaehler
+    Screens need breaks too. I left mine at the academy. #sprecher:lin #stimmung:laechelt
+}
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt theo zu manchen Stunden
@@ -472,8 +481,17 @@ Screens need breaks too. I left mine at the academy. #sprecher:lin #stimmung:lae
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === theo_unterwegs ===
-Theo sits on a bench at the harbor, counting the bollards. Twice. #sprecher:erzaehler
-Seven. Both times. That calms me down. #sprecher:theo #stimmung:nachdenklich
+{
+- tageszeit == "morgen":
+    Theo stands outside on the campus, counting the pigeons. Twice. #sprecher:erzaehler
+    Twelve. Both times. Now the day can start. #sprecher:theo #stimmung:nachdenklich
+- tageszeit == "tag":
+    Theo stands outside the bakery in the old town, a pretzel in his hand, counting the salt grains. #sprecher:erzaehler
+    Too many to count. I'm eating it anyway. #sprecher:theo #stimmung:nachdenklich
+- else:
+    Theo sits on a bench at the harbor, counting the bollards. Twice. #sprecher:erzaehler
+    Seven. Both times. That calms me down. #sprecher:theo #stimmung:nachdenklich
+}
 -> END
 
 // Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Theo muss geschlagen werden, bevor

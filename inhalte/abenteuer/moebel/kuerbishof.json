@@ -505,7 +505,10 @@
       "maske_fein": ["....", "....", "....", "....", ".##.", ".###", "###.", ".##."]
     },
     "n9VogelscheucheMorphy": {
-      "quelle": "spiel/eigene/vogelscheuche_morphy.png",
+      "quelle": "spiel/eigene/n1412/n9VogelscheucheMorphy/vogelscheuche_morphy.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/n9VogelscheucheMorphy/vogelscheuche_morphy.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 48,
       "hoehe": 48,
       "kollision": true,

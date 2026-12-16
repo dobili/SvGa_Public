@@ -176,7 +176,10 @@
       "stil": "klassisch"
     },
     "el7Droschke": {
-      "quelle": "spiel/eigene/droschke.png",
+      "quelle": "spiel/eigene/n1412/el7Droschke/droschke.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/el7Droschke/droschke.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "lauf": "waagrecht",
       "varianten": {"senkrecht": "spiel/eigene/droschke_vorn.png"},
       "breite": 96,
@@ -236,7 +239,10 @@
       ]
     },
     "el7Zeitungskarren": {
-      "quelle": "spiel/eigene/zeitungskarren.png",
+      "quelle": "spiel/eigene/n1412/el7Zeitungskarren/zeitungskarren.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/el7Zeitungskarren/zeitungskarren.png",
+      "fein": 2,
+      "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -256,7 +262,10 @@
       ]
     },
     "el7Gaslaterne": {
-      "quelle": "spiel/eigene/gaslaterne.png",
+      "quelle": "spiel/eigene/n1412/el7Gaslaterne/gaslaterne.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/el7Gaslaterne/gaslaterne.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 16,
       "hoehe": 48,
       "kollision": true,
@@ -280,7 +289,11 @@
       ]
     },
     "el7Lederbank3": {
-      "quelle": "spiel/eigene/lederbank_laengs_3.png",
+      "quelle": "spiel/eigene/n1412/el7Lederbank3/lederbank_laengs_3.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/el7Lederbank3/lederbank_laengs_3.png",
+      "fein": 2.5,
+      "sortierlinie": 24,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "sitzkante": 0.93,
       "breite": 48,
       "hoehe": 32,

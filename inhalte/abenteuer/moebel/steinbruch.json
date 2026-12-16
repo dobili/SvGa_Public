@@ -54,7 +54,9 @@
       ]
     },
     "st8FeldbahnLaengs": {
-      "quelle": "spiel/eigene/feldbahn_laengs.png",
+      "quelle": "spiel/eigene/n1412/st8FeldbahnLaengs/feldbahn_laengs.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/st8FeldbahnLaengs/feldbahn_laengs.png",
+      "fein": 2,
       "lauf": "senkrecht",
       "verbund": "gleis",
       "varianten": {

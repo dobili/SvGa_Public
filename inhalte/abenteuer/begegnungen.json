@@ -3814,6 +3814,96 @@
         "sekunden": 180,
         "zuschlag": 0
       }
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.blindPip",
+      "danach": "weg-crossroads-pinewood-blindabend.pip_danach",
+      "gegner": "wegCrossroadsPinewood.pip",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "blind"
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.blindWendell",
+      "danach": "weg-crossroads-pinewood-blindabend.wendell_danach",
+      "gegner": "wegCrossroadsPinewood.wendell",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "blind"
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.blindMarisol",
+      "danach": "weg-crossroads-pinewood-blindabend.marisol_danach",
+      "gegner": "wegCrossroadsPinewood.marisol",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "blind"
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.blindElias",
+      "danach": "weg-crossroads-pinewood-blindabend.elias_danach",
+      "gegner": "wegCrossroadsPinewood.elias",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "blind"
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.blindGreta",
+      "danach": "weg-crossroads-pinewood-blindabend.greta_danach",
+      "gegner": "wegCrossroadsPinewood.greta",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "blind"
+    },
+    {
+      "kennung": "crossroads.blindWendell",
+      "danach": "crossroads-raststaette.wendell_tisch_danach",
+      "gegner": "wegCrossroadsPinewood.wendell",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "blind"
     }
   ]
 }

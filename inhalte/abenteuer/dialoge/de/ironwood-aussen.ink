@@ -138,7 +138,7 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-Der Bus nach Riverton fährt an der Haltestelle an der Schnellstraße ab. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
+Der Bus nach Riverton kommt gerade die Schnellstraße herauf zur Haltestelle. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
 Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 * [Einsteigen]
     Du steigst ein. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
@@ -156,7 +156,7 @@ Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 // Zeitbrücke B2 (9.12.2026): Das Turnier ist im Januar; vorher kommt Weihnachten (weihnachten_anruf).
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
-    Der Fernbus nach Silicon Bay hält an der Schnellstraße. Er fährt bis zur Raststätte vor der Stadt. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
+    Der Fernbus nach Silicon Bay kommt gerade die Schnellstraße herauf. Er fährt bis zur Raststätte vor der Stadt. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
     -> bus_silicon_bay_einsteigen
 }
 -> bus_silicon_bay_abfahrt

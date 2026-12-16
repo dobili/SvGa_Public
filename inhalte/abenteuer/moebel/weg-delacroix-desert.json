@@ -262,7 +262,9 @@
       ]
     },
     "dd6SteinFlach": {
-      "quelle": "spiel/eigene/stein_flach_rot.png",
+      "quelle": "spiel/eigene/n1412/dd6SteinFlach/stein_flach_rot.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/dd6SteinFlach/stein_flach_rot.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,
@@ -295,7 +297,9 @@
       "blick": "unten"
     },
     "ds8Kletterseil": {
-      "quelle": "spiel/eigene/kletterseil.png",
+      "quelle": "spiel/eigene/n1412/ds8Kletterseil/kletterseil.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/ds8Kletterseil/kletterseil.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 64,
       "kollision": false,

@@ -4428,6 +4428,106 @@
           "wert": "taktiker"
         }
       ]
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.pip",
+      "name": "figur.pip.name",
+      "rolle": "story",
+      "portraet": "portraets/pip.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -400
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.wendell",
+      "name": "figur.wendell.name",
+      "rolle": "story",
+      "portraet": "portraets/wendell.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -200
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.marisol",
+      "name": "figur.marisol.name",
+      "rolle": "story",
+      "portraet": "portraets/marisol.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -50
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.elias",
+      "name": "figur.elias.name",
+      "rolle": "story",
+      "portraet": "portraets/elias.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": 50
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "wegCrossroadsPinewood.greta",
+      "name": "figur.greta.name",
+      "rolle": "story",
+      "portraet": "portraets/greta.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": 150
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
     }
   ]
 }

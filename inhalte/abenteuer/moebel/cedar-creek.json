@@ -1,7 +1,9 @@
 {
   "moebel": {
     "cc12RoboterHalb": {
-      "quelle": "spiel/eigene/roboter_halb.png",
+      "quelle": "spiel/eigene/n1412/cc12RoboterHalb/roboter_halb.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cc12RoboterHalb/roboter_halb.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 18,
       "kollision": true,
@@ -65,7 +67,9 @@
       "beschreibung": "Nackte Glühbirne am Kabel (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; cedar-creek-archiv.ink: Eine einzige Lampe hängt am Kabel von der Decke)"
     },
     "cc12SchildFluestern": {
-      "quelle": "spiel/eigene/schild_fluestern.png",
+      "quelle": "spiel/eigene/n1412/cc12SchildFluestern/schild_fluestern.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/cc12SchildFluestern/schild_fluestern.png",
+      "fein": 2,
       "breite": 14,
       "hoehe": 9,
       "kollision": false,
@@ -151,7 +155,11 @@
       "kollision": true
     },
     "ccSchachbrett": {
-      "quelle": "spiel/eigene/schachbrett_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_figuren.png",
+      "fein": 2.5,
+      "sortierlinie": 6,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 18,
       "hoehe": 14,
       "kollision": true,
@@ -387,7 +395,11 @@
       "blick": "oben"
     },
     "cc3SchachbrettKlein": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
+      "sortierlinie": 1,
+      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -517,7 +529,10 @@
       "untergrund": "gras"
     },
     "ccSchachbrettKlein": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
+      "sortierlinie": 1,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -1259,7 +1274,9 @@
       "maske_fein": ["....", "....", "....", "....", "####", ".##.", ".##.", "...."]
     },
     "cc4Brett": {
-      "quelle": "spiel/eigene/schachbrett_klein_figuren.png",
+      "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 9,
       "kollision": true,
@@ -3146,7 +3163,9 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (3 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
     },
     "cc11BankHintenGruen": {
-      "quelle": "spiel/eigene/bank_hinten_gruen.png",
+      "quelle": "spiel/eigene/n1412/cc11BankHintenGruen/bank_hinten_gruen.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/cc11BankHintenGruen/bank_hinten_gruen.png",
+      "fein": 2,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -3190,7 +3209,9 @@
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne und Sitz bis zum Fuß"
     },
     "cc11BahnsteigbankHinten": {
-      "quelle": "spiel/eigene/bahnsteigbank_hinten.png",
+      "quelle": "spiel/eigene/n1412/cc11BahnsteigbankHinten/bahnsteigbank_hinten.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cc11BahnsteigbankHinten/bahnsteigbank_hinten.png",
+      "fein": 2.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -3265,7 +3286,9 @@
       ]
     },
     "cc12BuchOffen": {
-      "quelle": "spiel/eigene/buch_offen_klein.png",
+      "quelle": "spiel/eigene/n1412/cc12BuchOffen/buch_offen_klein.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cc12BuchOffen/buch_offen_klein.png",
+      "fein": 2.5,
       "breite": 12,
       "hoehe": 8,
       "kollision": true,
@@ -3307,7 +3330,9 @@
       "maske_fein": ["....", "....", "....", "....", "####", "####", "####", "...."]
     },
     "cc12Comicheft": {
-      "quelle": "spiel/eigene/comicheft.png",
+      "quelle": "spiel/eigene/n1412/cc12Comicheft/comicheft.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cc12Comicheft/comicheft.png",
+      "fein": 2.5,
       "breite": 8,
       "hoehe": 8,
       "kollision": true,
@@ -3328,7 +3353,10 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "cc12Zeitungsregal": {
-      "quelle": "spiel/eigene/zeitungsregal.png",
+      "quelle": "spiel/eigene/n1412/cc12Zeitungsregal/zeitungsregal.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cc12Zeitungsregal/zeitungsregal.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -3433,7 +3461,9 @@
       "stil": "klassisch"
     },
     "cc13Radio": {
-      "quelle": "spiel/eigene/radio_alt.png",
+      "quelle": "spiel/eigene/n1412/cc13Radio/radio_alt.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/cc13Radio/radio_alt.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

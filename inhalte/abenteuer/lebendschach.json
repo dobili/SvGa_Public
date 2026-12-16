@@ -10,9 +10,12 @@
       "w": "wegCrossroadsPinewood.ezraWeg",
       "b": "wegCrossroadsPinewood.ezraWeg"
     },
-    "zwischen": {},
-    "falsch": "",
-    "ende": "weg-crossroads-pinewood.lebendschach_ende",
-    "hinweis": "Edward Lasker gegen George Alan Thomas, London 1912 (Königsjagd), Start nach 10…De7; der Held ist der schwarze König. Partie und Knoten von S2, Mechanik S4. Knoten zwischen, falsch und ende (lebendschach_matt) trägt S2 ein, sobald das Ink da ist."
+    "zwischen": {
+      "2": "weg-crossroads-pinewood.lebendschach_schlag_dame",
+      "3": "weg-crossroads-pinewood.lebendschach_schlag_laeufer"
+    },
+    "falsch": "weg-crossroads-pinewood.lebendschach_falsch",
+    "ende": "weg-crossroads-pinewood.lebendschach_matt",
+    "hinweis": "Edward Lasker gegen George Alan Thomas, London 1912 (Königsjagd), Start nach 10…De7; der Held ist der schwarze König. Partie und Knoten von S2, Mechanik S4. Stockfish: jede Stellung ab dem Start ist erzwungenes Matt, ausgespielt 15.g3+ Kf3 16.Le2+ Kg2 17.Th2+ Kg1 18.Kd2# (Szenenbilder in lebendschach_matt)."
   }
 }

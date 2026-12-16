@@ -203,7 +203,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_marie_erst ===
 ~ getroffenBotMarie = true
-A girl has set up a board on a crate. Every piece stands exactly in the middle of its square. #sprecher:erzaehler
+{amplatz:A girl has set up a board on a crate. Every piece stands exactly in the middle of its square.|A girl has set up a pocket board on her knees. Every piece stands exactly in the middle of its square.} #sprecher:erzaehler
 Don't bump it, please. I only just straightened them. #sprecher:botMarie #stimmung:laechelt
 I'm Marie. My grandpa Heinz says chess is tidying up with a plan. #sprecher:botMarie #stimmung:laechelt
 There's just one thing I don't get: suddenly I'm missing a piece, and I don't know where it went. #sprecher:botMarie #stimmung:laechelt
@@ -498,7 +498,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-By the roadside stands a young woman with a backpack. A picture of a chess queen is stuck on it. #sprecher:erzaehler
+{amplatz:By the roadside stands a young woman with a backpack. A picture of a chess queen is stuck on it.|A young woman with a backpack sits on a bench. A picture of a chess queen is stuck on the backpack.} #sprecher:erzaehler
 Hi! I'm Clara. I go hiking, and my queen hikes with me. #sprecher:botClara #stimmung:laechelt
 Most of the time she sets off on move two, out into the open. #sprecher:botClara #stimmung:laechelt
 Usually something gets lost along the way. My friend Ronja down by the river thinks that's reckless. #sprecher:botClara #stimmung:laechelt
@@ -694,7 +694,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_frau_schulz_erst ===
 ~ getroffenBotFrauSchulz = true
-A woman in an office suit keeps checking her watch. In her other hand she holds a pocket board. #sprecher:erzaehler
+{amplatz:A woman in an office suit keeps checking her watch. In her other hand she holds a pocket board.|A woman in an office suit sits there, checking her watch again and again. In her other hand she holds a pocket board.} #sprecher:erzaehler
 Schulz, hi, quick, I'm on my break, the laundry's running. One game? #sprecher:botFrauSchulz #stimmung:laechelt
 I work for an insurance company. My daughters Marie and Lotte play too, just slower. #sprecher:botFrauSchulz #stimmung:laechelt
 At chess I'm fast too. I move before you're done. Afterward I see what I missed. #sprecher:botFrauSchulz #stimmung:laechelt
@@ -792,7 +792,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_lotte_erst ===
 ~ getroffenBotLotte = true
-A girl is holding a tin full of chess pieces in her arms, rattling it. #sprecher:erzaehler
+{amplatz:A girl is holding a tin full of chess pieces in her arms, rattling it.|A girl rattles a tin full of chess pieces.} #sprecher:erzaehler
 I'm Lotte. This is my collection. Every piece I capture goes into the tin. #sprecher:botLotte #stimmung:laechelt
 Pawns most of all. They're lying around everywhere, like shells by the creek. #sprecher:botLotte #stimmung:laechelt
 Marie tidies the pieces up, I clear them off. Once my queen was in there, but the tin was full! #sprecher:botLotte #stimmung:laechelt

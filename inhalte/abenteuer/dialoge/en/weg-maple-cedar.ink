@@ -59,6 +59,7 @@ VAR abschiedGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR hierKarte = ""
 
 // ---------------------------------------------------------------- Rätseltafel
 
@@ -580,6 +581,6 @@ Blitz again tomorrow. Today I'm slow. #sprecher:nia #stimmung:laechelt
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tafel_unterwegs ===
-Mr. Pratt, the janitor, sits on a bench by the dock, wiping chalk off his fingers. #sprecher:erzaehler
+{hierKarte == "wegMapleCedar.landstrasse":Mr. Pratt, the janitor, sits on the bench by the country road, eating an apple from the stand.|Mr. Pratt, the janitor, sits on a bench by the dock, wiping chalk off his fingers.} #sprecher:erzaehler
 He nods to you. The puzzle board hangs in its box next to the town sign. #sprecher:erzaehler
 -> END

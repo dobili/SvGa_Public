@@ -203,7 +203,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_marie_erst ===
 ~ getroffenBotMarie = true
-Ein Mädchen hat ein Brett auf einer Kiste aufgebaut. Jede Figur steht genau in der Mitte ihres Feldes. #sprecher:erzaehler
+{amplatz:Ein Mädchen hat ein Brett auf einer Kiste aufgebaut. Jede Figur steht genau in der Mitte ihres Feldes.|Ein Mädchen hat ein Taschenbrett auf den Knien aufgebaut. Jede Figur steht genau in der Mitte ihres Feldes.} #sprecher:erzaehler
 Nicht anstoßen, bitte. Ich hab sie gerade erst gerade gestellt. #sprecher:botMarie #stimmung:laechelt
 Ich bin Marie. Mein Opa Heinz sagt, Schach ist Aufräumen mit Plan. #sprecher:botMarie #stimmung:laechelt
 Nur eins verstehe ich nicht: Plötzlich fehlt mir eine Figur, und ich weiß nicht, wo sie hin ist. #sprecher:botMarie #stimmung:laechelt
@@ -498,7 +498,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-Am Straßenrand steht eine junge Frau mit Rucksack. Darauf klebt das Bild einer Schachdame. #sprecher:erzaehler
+{amplatz:Am Straßenrand steht eine junge Frau mit Rucksack. Darauf klebt das Bild einer Schachdame.|Eine junge Frau mit Rucksack sitzt auf einer Bank. Auf dem Rucksack klebt das Bild einer Schachdame.} #sprecher:erzaehler
 Hallo! Ich bin Clara. Ich wandere, und meine Dame wandert mit. #sprecher:botClara #stimmung:laechelt
 Meistens geht sie schon im zweiten Zug los, raus ins Gelände. #sprecher:botClara #stimmung:laechelt
 Unterwegs geht meistens was verloren. Meine Freundin Ronja am Fluss findet das leichtsinnig. #sprecher:botClara #stimmung:laechelt
@@ -694,7 +694,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_schulz_erst ===
 ~ getroffenBotFrauSchulz = true
-Eine Frau im Bürokostüm schaut ständig auf die Uhr. In der anderen Hand hält sie ein Taschenbrett. #sprecher:erzaehler
+{amplatz:Eine Frau im Bürokostüm schaut ständig auf die Uhr. In der anderen Hand hält sie ein Taschenbrett.|Eine Frau im Bürokostüm sitzt da und schaut ständig auf die Uhr. In der anderen Hand hält sie ein Taschenbrett.} #sprecher:erzaehler
 Schulz, hallo, schnell, ich hab Pause, die Wäsche läuft. Eine Partie? #sprecher:botFrauSchulz #stimmung:laechelt
 Ich arbeite bei einer Versicherung. Meine Töchter Marie und Lotte spielen auch, nur langsamer. #sprecher:botFrauSchulz #stimmung:laechelt
 Beim Schach bin ich auch schnell. Ich ziehe, bevor du fertig bist. Danach sehe ich, was ich übersehen hab. #sprecher:botFrauSchulz #stimmung:laechelt
@@ -792,7 +792,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_lotte_erst ===
 ~ getroffenBotLotte = true
-Ein Mädchen hält eine Blechdose voller Schachfiguren im Arm und klappert damit. #sprecher:erzaehler
+{amplatz:Ein Mädchen hält eine Blechdose voller Schachfiguren im Arm und klappert damit.|Ein Mädchen klappert mit einer Blechdose voller Schachfiguren.} #sprecher:erzaehler
 Ich bin Lotte. Das ist meine Sammlung. Jede Figur, die ich schlage, kommt in die Dose. #sprecher:botLotte #stimmung:laechelt
 Am liebsten Bauern. Die liegen überall herum, wie Muscheln am Bach. #sprecher:botLotte #stimmung:laechelt
 Marie räumt die Figuren auf, ich räume sie ab. Einmal war meine Dame dabei, aber die Dose war voll! #sprecher:botLotte #stimmung:laechelt

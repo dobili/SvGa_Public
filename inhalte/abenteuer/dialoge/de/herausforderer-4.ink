@@ -304,7 +304,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_erik_erst ===
 ~ getroffenBotErik = true
-Eine junge Frau mit orangem Dutt, Brille und grünem T-Shirt tritt ungeduldig von einem Fuß auf den anderen. #sprecher:erzaehler
+{amplatz:Eine junge Frau mit orangem Dutt, Brille und grünem T-Shirt tritt ungeduldig von einem Fuß auf den anderen.|Eine junge Frau mit orangem Dutt, Brille und grünem T-Shirt sitzt da und wippt ungeduldig mit dem Fuß.} #sprecher:erzaehler
 Erika! Schnell, schnell. Ich wandere den Fluss hinauf und mache hier nur kurz Rast. #sprecher:botErik #stimmung:lacht
 Am Brett genauso: ziehen, angreifen, auf deinen König zu. Deine Drohungen sehe ich dabei oft nicht. #sprecher:botErik #stimmung:laechelt
 Meine große Schwester Mara misst im Pegelhaus von Riverton den Fluss. Sie sagt, ich soll bremsen. Ich bremse nie. #sprecher:botErik #stimmung:lacht

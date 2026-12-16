@@ -5,7 +5,9 @@ import { MINUTEN_JE_STUNDE } from "../../src/abenteuer/regeln/spieluhr";
 import { merkeAufbaustunde } from "./uhrwelt";
 import { kartenwissen, ladeSpieldaten } from "./welt";
 
-const MITTAG = 12;
+// Vormittags steht die Gegnerin an der Landstraße; mittags isst sie seit den Tagesabläufen vom
+// 16.12.2026 am Zedernpfad.
+const VORMITTAG = 10;
 const MITTERNACHT = 24;
 
 /** Namen der Figuren im Kartenwissen einer Karte zur Stunde (neuer Stand). */
@@ -19,8 +21,8 @@ function figurenAuf(karte: string, stunde: number): string[] {
 }
 
 describe("Kartenwissen nach der Uhr", () => {
-  it("stellt die Gegnerin mittags an die Landstraße und nimmt sie nachts heraus", () => {
-    expect(figurenAuf("wegMapleCedar.landstrasse", MITTAG)).toContain("gegnerin");
+  it("stellt die Gegnerin vormittags an die Landstraße und nimmt sie nachts heraus", () => {
+    expect(figurenAuf("wegMapleCedar.landstrasse", VORMITTAG)).toContain("gegnerin");
     expect(figurenAuf("wegMapleCedar.landstrasse", MITTERNACHT)).not.toContain("gegnerin");
   });
 
@@ -29,8 +31,8 @@ describe("Kartenwissen nach der Uhr", () => {
   });
 
   it("nimmt für die Karte unter dem Helden die Stunde ihres Aufbaus, nicht die laufende Uhr", () => {
-    // Aufgebaut mittags: Die Gegnerin steht noch da, auch wenn die Uhr schon Mitternacht zeigt.
-    merkeAufbaustunde("wegMapleCedar.landstrasse", MITTAG);
+    // Aufgebaut vormittags: Die Gegnerin steht noch da, auch wenn die Uhr schon Mitternacht zeigt.
+    merkeAufbaustunde("wegMapleCedar.landstrasse", VORMITTAG);
     expect(figurenAuf("wegMapleCedar.landstrasse", MITTERNACHT)).toContain("gegnerin");
     merkeAufbaustunde(undefined, null);
     expect(figurenAuf("wegMapleCedar.landstrasse", MITTERNACHT)).not.toContain("gegnerin");

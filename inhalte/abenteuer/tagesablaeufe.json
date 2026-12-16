@@ -1481,6 +1481,22 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "pelikaninsel.dorf",
+          "feld": [24, 36],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "pelikaninsel.dorf",
+          "feld": [19, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 18,
           "karte": "pelikaninsel.dorf",
           "feld": [24, 36],
@@ -1490,8 +1506,8 @@
           "art": "freizeit",
           "von": 18,
           "bis": 21,
-          "karte": "pelikaninsel.dorf",
-          "feld": [24, 36],
+          "karte": "pelikaninsel.pfahlhaus",
+          "feld": [3, 4],
           "tut": "steht"
         },
         {
@@ -1641,54 +1657,51 @@
       "kind": false,
       "bloecke": [
         {
-          "art": "freizeit",
-          "von": 6,
-          "bis": 8,
+          "art": "arbeit",
+          "von": 5,
+          "bis": 12,
           "karte": "pelikaninsel.dorf",
           "feld": [9, 24],
-          "tut": "steht",
-          "blick": "links"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "pelikaninsel.dorf",
+          "feld": [19, 22],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
-          "von": 8,
-          "bis": 16,
+          "von": 13,
+          "bis": 17,
           "karte": "pelikaninsel.dorf",
           "feld": [9, 24],
-          "tut": "steht",
-          "blick": "links"
+          "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 16,
-          "bis": 21,
-          "karte": "pelikaninsel.dorf",
-          "feld": [9, 24],
-          "tut": "steht",
-          "blick": "links"
+          "von": 17,
+          "bis": 20,
+          "karte": "pelikaninsel.pfahlhaus",
+          "feld": [1, 4],
+          "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 23,
-          "karte": "pelikaninsel.dorf",
-          "feld": [9, 24],
-          "tut": "steht",
-          "blick": "links"
+          "art": "zuhause",
+          "von": 20,
+          "bis": 21
         },
         {
           "art": "schlaf",
-          "von": 23,
-          "bis": 2
+          "von": 21,
+          "bis": 0
         },
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "pelikaninsel.dorf",
-          "feld": [9, 24],
-          "tut": "steht",
-          "blick": "links"
+          "art": "zuhause",
+          "von": 0,
+          "bis": 5
         }
       ]
     },
@@ -2268,33 +2281,46 @@
           "art": "freizeit",
           "von": 6,
           "bis": 8,
-          "karte": "wegSiliconDelacroix.deich",
-          "feld": [61, 5],
+          "karte": "wegSiliconDelacroix.deichhuette",
+          "feld": [6, 4],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "wegSiliconDelacroix.deich",
           "feld": [61, 5],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "wegSiliconDelacroix.deichhuette",
+          "feld": [6, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "wegSiliconDelacroix.deich",
+          "feld": [61, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "wegSiliconDelacroix.faehre",
           "feld": [17, 42],
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 23,
-          "karte": "wegSiliconDelacroix.faehre",
-          "feld": [17, 42],
-          "tut": "sitzt"
+          "bis": 23
         },
         {
           "art": "schlaf",
@@ -2302,12 +2328,9 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "wegSiliconDelacroix.faehre",
-          "feld": [17, 42],
-          "tut": "sitzt"
+          "bis": 6
         }
       ]
     },
@@ -2597,33 +2620,46 @@
           "art": "freizeit",
           "von": 6,
           "bis": 8,
-          "karte": "wegDelacroixDesert.canyonpfad",
-          "feld": [44, 18],
+          "karte": "wegDelacroixDesert.wartesaal",
+          "feld": [2, 4],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "wegDelacroixDesert.canyonpfad",
           "feld": [44, 18],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "wegDelacroixDesert.felsbogen",
+          "feld": [5, 18],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "wegDelacroixDesert.canyonpfad",
+          "feld": [44, 18],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "wegDelacroixDesert.canyonpfad",
           "feld": [60, 12],
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 23,
-          "karte": "wegDelacroixDesert.canyonpfad",
-          "feld": [60, 12],
-          "tut": "sitzt"
+          "bis": 23
         },
         {
           "art": "schlaf",
@@ -2631,12 +2667,9 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "wegDelacroixDesert.canyonpfad",
-          "feld": [60, 12],
-          "tut": "sitzt"
+          "bis": 6
         }
       ]
     },
@@ -3032,15 +3065,61 @@
     "kowalczyk": {
       "ort": "wegIronwoodSilicon",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 8,
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 8,
+          "bis": 12,
           "karte": "wegIronwoodSilicon.raststaette",
           "feld": [121, 25],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "feld": [11, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "wegIronwoodSilicon.raststaette",
+          "feld": [121, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 20,
+          "karte": "wegIronwoodSilicon.waschhalle",
+          "feld": [7, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 20,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 6
         }
       ]
     },
@@ -3455,16 +3534,24 @@
       "kind": false,
       "bloecke": [
         {
-          "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "sternwarte.kuppel",
           "feld": [10, 5],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "sternwarte.felsnase",
+          "feld": [24, 8],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "sternwarte.kuppel",
           "feld": [10, 5],
@@ -3482,9 +3569,9 @@
           "art": "nacht",
           "von": 21,
           "bis": 2,
-          "karte": "sternwarte.felsnase",
-          "feld": [9, 9],
-          "tut": "sitzt"
+          "karte": "sternwarte.kuppel",
+          "feld": [10, 5],
+          "tut": "steht"
         },
         {
           "art": "schlaf",
@@ -3492,12 +3579,9 @@
           "bis": 5
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 5,
-          "bis": 6,
-          "karte": "sternwarte.felsnase",
-          "feld": [9, 9],
-          "tut": "sitzt"
+          "bis": 9
         }
       ]
     },
@@ -3749,15 +3833,31 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 9,
           "karte": "pelikaninsel.dorf",
-          "feld": [22, 20],
+          "feld": [15, 8],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 9,
+          "bis": 12,
+          "karte": "pelikaninsel.dorf",
+          "feld": [22, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "pelikaninsel.dorf",
+          "feld": [20, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 17,
           "karte": "pelikaninsel.dorf",
           "feld": [22, 20],
@@ -3768,29 +3868,26 @@
           "von": 17,
           "bis": 21,
           "karte": "pelikaninsel.dorf",
-          "feld": [22, 20],
+          "feld": [5, 17],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
-          "karte": "pelikaninsel.dorf",
-          "feld": [22, 20],
+          "bis": 0,
+          "karte": "pelikaninsel.pfahlhaus",
+          "feld": [6, 5],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 2,
-          "bis": 5
+          "von": 0,
+          "bis": 3
         },
         {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "pelikaninsel.dorf",
-          "feld": [22, 20],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 3,
+          "bis": 7
         }
       ]
     },
@@ -4493,49 +4590,46 @@
       "kind": false,
       "bloecke": [
         {
-          "art": "freizeit",
+          "art": "arbeit",
           "von": 6,
-          "bis": 10,
+          "bis": 14,
           "karte": "wegSiliconDelacroix.faehre",
           "feld": [17, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
+          "karte": "wegSiliconDelacroix.deich",
+          "feld": [9, 5],
           "tut": "steht"
         },
         {
           "art": "arbeit",
-          "von": 10,
-          "bis": 18,
+          "von": 16,
+          "bis": 20,
           "karte": "wegSiliconDelacroix.faehre",
           "feld": [17, 25],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 18,
-          "bis": 21,
-          "karte": "wegSiliconDelacroix.faehre",
-          "feld": [17, 38],
-          "tut": "sitzt"
-        },
-        {
-          "art": "nacht",
-          "von": 21,
-          "bis": 2,
+          "von": 20,
+          "bis": 23,
           "karte": "wegSiliconDelacroix.faehre",
           "feld": [17, 38],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 2,
-          "bis": 5
+          "von": 23,
+          "bis": 2
         },
         {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "wegSiliconDelacroix.faehre",
-          "feld": [17, 38],
-          "tut": "sitzt"
+          "art": "zuhause",
+          "von": 2,
+          "bis": 6
         }
       ]
     },
@@ -5482,35 +5576,51 @@
     },
     "botHerrVogel": {
       "ort": "pelikaninsel",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
+          "karte": "pelikaninsel.dorf",
+          "feld": [20, 13],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 12,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
           "karte": "pelikaninsel.pfahlhaus",
           "feld": [5, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "pelikaninsel.pfahlhaus",
-          "feld": [5, 4],
+          "von": 19,
+          "bis": 22,
+          "karte": "pelikaninsel.dorf",
+          "feld": [25, 13],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "pelikaninsel.pfahlhaus",
-          "feld": [5, 4],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 22,
+          "bis": 1
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
@@ -5672,35 +5782,46 @@
     },
     "botHerrLorenz": {
       "ort": "wegSiliconDelacroix",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
+          "karte": "wegSiliconDelacroix.deich",
+          "feld": [12, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 18,
           "karte": "wegSiliconDelacroix.deichhuette",
           "feld": [8, 7],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 18,
           "bis": 21,
-          "karte": "wegSiliconDelacroix.deichhuette",
-          "feld": [8, 7],
+          "karte": "wegSiliconDelacroix.deich",
+          "feld": [4, 13],
           "tut": "steht"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 0,
-          "karte": "wegSiliconDelacroix.deichhuette",
-          "feld": [8, 7],
-          "tut": "steht"
+          "bis": 0
         },
         {
           "art": "schlaf",
           "von": 0,
           "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 8
         }
       ]
     },
@@ -5756,35 +5877,46 @@
     },
     "botAmaya": {
       "ort": "wegDelacroixDesert",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "wegDelacroixDesert.wartesaal",
           "feld": [8, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "wegDelacroixDesert.wartesaal",
-          "feld": [8, 4],
+          "von": 12,
+          "bis": 16,
+          "karte": "wegDelacroixDesert.felsbogen",
+          "feld": [5, 20],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 2,
-          "karte": "wegDelacroixDesert.wartesaal",
-          "feld": [8, 4],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 21,
+          "karte": "wegDelacroixDesert.felsbogen",
+          "feld": [9, 19],
           "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 1
         },
         {
           "art": "schlaf",
-          "von": 2,
-          "bis": 5
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
@@ -5824,43 +5956,46 @@
     },
     "botFrauWagner": {
       "ort": "wegIronwoodSilicon",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "wegIronwoodSilicon.rasthaus",
-          "feld": [11, 4],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
-          "bis": 13,
+          "von": 8,
+          "bis": 12,
           "karte": "wegIronwoodSilicon.waschhalle",
           "feld": [8, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 13,
-          "bis": 21,
+          "von": 12,
+          "bis": 18,
           "karte": "wegIronwoodSilicon.rasthaus",
           "feld": [11, 4],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "wegIronwoodSilicon.rasthaus",
-          "feld": [11, 4],
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegIronwoodSilicon.raststaette",
+          "feld": [4, 12],
           "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 8
         }
       ]
     },
@@ -6543,35 +6678,41 @@
     },
     "botFrauProfReich": {
       "ort": "sternwarte",
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 13,
-          "karte": "sternwarte.kuppel",
-          "feld": [3, 4],
+          "von": 8,
+          "bis": 12,
+          "karte": "sternwarte.felsnase",
+          "feld": [25, 6],
           "tut": "steht"
-        },
-        {
-          "art": "schlaf",
-          "von": 13,
-          "bis": 16
         },
         {
           "art": "freizeit",
-          "von": 16,
-          "bis": 21,
+          "von": 12,
+          "bis": 18,
           "karte": "sternwarte.kuppel",
           "feld": [3, 4],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 6,
-          "karte": "sternwarte.kuppel",
-          "feld": [3, 4],
+          "art": "freizeit",
+          "von": 18,
+          "bis": 22,
+          "karte": "sternwarte.felsnase",
+          "feld": [6, 4],
           "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
+          "bis": 5
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
         }
       ]
     },

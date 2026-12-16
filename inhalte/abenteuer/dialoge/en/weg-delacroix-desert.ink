@@ -450,6 +450,15 @@ A square is burned into its base. #sprecher:erzaehler
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === holloway_unterwegs ===
-Mrs. Holloway is sitting on a bench among the cacti, her sun visor low over her eyes, reading her map. #sprecher:erzaehler
-Fetching water is for mornings. Now's for reading the map. #sprecher:holloway #stimmung:lacht
+{
+- tageszeit == "morgen":
+    Mrs. Holloway is standing by the stove in the waiting room, warming her hands, her bottle already filled. #sprecher:erzaehler
+    Mornings the canyon is cold. Warm up first, then walk. #sprecher:holloway #stimmung:laechelt
+- tageszeit == "tag":
+    Mrs. Holloway is standing at the signpost by the rock arch, eating an apple. #sprecher:erzaehler
+    Lunch at the signpost. It points three ways, I take one. #sprecher:holloway #stimmung:lacht
+- else:
+    Mrs. Holloway is sitting on a bench among the cacti, her sun visor low over her eyes, reading her map. #sprecher:erzaehler
+    Fetching water is for mornings. Now's for reading the map. #sprecher:holloway #stimmung:lacht
+}
 -> END

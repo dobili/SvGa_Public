@@ -16,12 +16,16 @@ VAR coralGetroffen = false
 VAR muschelGeschenkt = false
 VAR leuchtfeuerAuftrag = false
 VAR leuchtfeuerAn = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
+VAR tageszeit = "tag"
 VAR gefundenFinchBauerH = false
 // Zähl-Merker der Sammelstücke (Chaos-Prüfung, 14.11.2026): gesetzt erst zusammen mit dem
 // Zähler und dem Fund, damit Abbrechen oder Neuladen kein Stück verliert.
 VAR finchBauerHGezaehlt = false
 
 === delphine ===
+{not amplatz: -> delphine_unterwegs}
 {delphineGetroffen:
     The wind's turning. The ferry will be late tomorrow. #sprecher:delphine #stimmung:nachdenklich
     -> END
@@ -32,6 +36,7 @@ There's no signal, the internet doesn't make it across the water. We don't miss 
 -> END
 
 === old_pete ===
+{not amplatz: -> old_pete_unterwegs}
 {netzeBestanden:
     The net holds again. I put the driftwood rook on the rack for you. #sprecher:oldPete #stimmung:laechelt
     -> END
@@ -62,6 +67,7 @@ Nets hang on the rack to dry. One has a hole in it the size of a fist. #sprecher
 -> END
 
 === coral ===
+{not amplatz: -> coral_unterwegs}
 {coralGetroffen and muschelGeschenkt:
     I've got seventeen shells already. The eighteenth is a queen, and she's hiding. #sprecher:coral #stimmung:laechelt
     -> END
@@ -129,3 +135,48 @@ A little tin finch hangs from a post. Below it, stuck in the sand, is a white bo
 ~ gibFund("finchBauerH")
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== delphine_unterwegs ===
+{
+- tageszeit == "tag":
+    {delphineGetroffen:Delphine|A woman in oilskins} is standing by the barrels, eating smoked fish out of her hand. #sprecher:erzaehler
+    Lunch. This morning's fish. I'll be back at the water in a minute. #sprecher:delphine #stimmung:laechelt
+- else:
+    {delphineGetroffen:Delphine|A woman in oilskins} is standing by the stove in the stilt house, mending a net draped over her arm. #sprecher:erzaehler
+    In the evening the net comes indoors. The wind out there doesn't need me. #sprecher:delphine #stimmung:nachdenklich
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== old_pete_unterwegs ===
+{
+- tageszeit == "morgen":
+    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing by the bollard, looking across at the ferry. #sprecher:erzaehler
+    First see who's coming. Then the nets. #sprecher:oldPete #stimmung:laechelt
+- tageszeit == "tag":
+    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing by the barrels, peeling an apple with his pocketknife. #sprecher:erzaehler
+    Lunch. At one I'm back at the nets. #sprecher:oldPete #stimmung:laechelt
+- tageszeit == "abend":
+    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing at the beacon, looking out over the water. #sprecher:erzaehler
+    In the evening I count the boats coming home. All of them today. #sprecher:oldPete #stimmung:laechelt
+- else:
+    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing at the round table in the stilt house, shuffling a deck of cards. #sprecher:erzaehler
+    At night I play cards against myself. I always lose by a hair. #sprecher:oldPete #stimmung:lacht
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== coral_unterwegs ===
+{
+- tageszeit == "tag":
+    {coralGetroffen:Coral|A girl with wet knees} is standing by the barrels, eating a sandwich, sand on her fingers. #sprecher:erzaehler
+    Lunch break. The shells won't run away. Hardly ever. #sprecher:coral #stimmung:laechelt
+- else:
+    {coralGetroffen:Coral|A girl with wet knees} is standing in the stilt house, laying shells out in a row on the floor. #sprecher:erzaehler
+    In the evening I sort. Tomorrow morning I'm back on the mudflats. #sprecher:coral #stimmung:laechelt
+}
+-> END

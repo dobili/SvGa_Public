@@ -10,10 +10,13 @@ import { CompilerOptions } from "inkjs/compiler/CompilerOptions";
 import { describe, expect, it } from "vitest";
 import { Geschichte, type Dialogvariablen, type Wirkungen } from "../dialog/geschichte";
 import {
+  EINSTEIGER_STAERKE,
+  mitEinsteiger,
   mitSelbsteinschaetzung,
   OHNE_AUFGABE_HOECHSTENS,
   PUNKTE_JE_AUFGABE,
   SELBSTEINSCHAETZUNG_HOECHSTENS,
+  staerkeFuerEinsteiger,
   staerkeNachSelbsteinschaetzung,
 } from "./selbsteinschaetzung";
 import { leererAbenteuerstand } from "./spielstand";
@@ -84,6 +87,35 @@ describe("Selbsteinschätzung: Punkte und Startstärke", () => {
   it("weicht einer später erstmals gelesenen App-Wertung", () => {
     const geschaetzt = mitSelbsteinschaetzung(leererAbenteuerstand(JETZT, "Kim", null, false), 8);
     expect(mitAppWertung(geschaetzt, 750).wertung).toBe(750);
+  });
+});
+
+describe("Einsteiger: Startstärke für Leser ohne Regelkenntnis", () => {
+  it("gibt 400 für „kennt die Regeln nicht“ und 500 für „ein bisschen“", () => {
+    expect(staerkeFuerEinsteiger(0)).toBe(400);
+    expect(staerkeFuerEinsteiger(1)).toBe(500);
+    expect(EINSTEIGER_STAERKE).toEqual([400, 500]);
+  });
+
+  it("begrenzt Unsinn auf die Stufen", () => {
+    expect(staerkeFuerEinsteiger(-3)).toBe(400);
+    expect(staerkeFuerEinsteiger(7)).toBe(500);
+    expect(staerkeFuerEinsteiger(Number.NaN)).toBe(400);
+  });
+
+  it("liegt unter dem schwächsten Ergebnis der Selbsteinschätzung", () => {
+    expect(staerkeFuerEinsteiger(1)).toBeLessThan(staerkeNachSelbsteinschaetzung(1));
+  });
+
+  it("setzt A und E bei einem neuen Stand und weicht App-Wertung und gezählten Partien", () => {
+    const neu = leererAbenteuerstand(JETZT, "Kim", null, false);
+    const geschaetzt = mitEinsteiger(neu, 0);
+    expect(geschaetzt.wertung).toBe(400);
+    expect(geschaetzt.eingangswertung).toBe(400);
+    const mitApp = leererAbenteuerstand(JETZT, "Kim", 900, false);
+    expect(mitEinsteiger(mitApp, 0)).toBe(mitApp);
+    const gespielt = { ...neu, wertungPartien: 1 };
+    expect(mitEinsteiger(gespielt, 0)).toBe(gespielt);
   });
 });
 

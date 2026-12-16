@@ -22,6 +22,8 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(kennung)
 
 VAR tageszeit = "tag"
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR held = "Du"
 VAR ankunftCampGesehen = false
 VAR ezraGetroffen = false
@@ -106,6 +108,7 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 // ---------------------------------------------------------------- Ezra
 
 === ezra ===
+{not amplatz: -> ezra_unterwegs}
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
 A young man with a whistle around his neck and a clipboard under his arm comes running up. #sprecher:erzaehler
@@ -349,6 +352,7 @@ The circles win. Always. #sprecher:ezra #stimmung:lacht
 // ---------------------------------------------------------------- Hollis im Wald (Szene 96)
 
 === hollis ===
+{not amplatz: -> hollis_unterwegs}
 {
 - not hollisGetroffen: -> hollis_erstes_treffen
 - ausgangPinewoodCampHollis == "" or ausgangPinewoodCampHollis == "abgebrochen": -> hollis_angebot
@@ -480,3 +484,32 @@ The dock juts out into the lake. The water is so clear you could count the fish.
 Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in chalk. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ezra_unterwegs ===
+{
+- tageszeit == "morgen":
+    {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
+    Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
+- else:
+    {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing at the picnic table, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
+    Lunch! At one we carry on, canoes and robber chess. #sprecher:ezra #stimmung:froh
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== hollis_unterwegs ===
+{
+- tageszeit == "morgen":
+    {hollisGetroffen:Hollis|A ranger with binoculars round her neck} is standing outside the green cabin, lacing up her boots. #sprecher:erzaehler
+    From eight I'm under the giant trees. The board waits on its root. #sprecher:hollis #stimmung:laechelt
+- tageszeit == "tag":
+    {hollisGetroffen:Hollis|A ranger with binoculars round her neck} is standing by a camping chair eating an apple, binoculars on her chest. #sprecher:erzaehler
+    Lunch. Then back outside to the board. I only play outdoors. #sprecher:hollis #stimmung:laechelt
+- else:
+    {hollisGetroffen:Hollis|A ranger with binoculars round her neck} is standing at the fire pit, looking into the flames. #sprecher:erzaehler
+    Evenings I don't play. Evenings I listen to the forest. Tomorrow under the trees. #sprecher:hollis #stimmung:nachdenklich
+}
+-> END

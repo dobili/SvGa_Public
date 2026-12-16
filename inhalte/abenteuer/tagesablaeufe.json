@@ -1589,15 +1589,61 @@
     "darlene": {
       "ort": "crossroads",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 7,
+          "karte": "crossroads.motel",
+          "feld": [9, 6],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 7,
+          "bis": 12,
           "karte": "crossroads.raststaette",
           "feld": [5, 4],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "crossroads.aussen",
+          "feld": [13, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 20,
+          "karte": "crossroads.raststaette",
+          "feld": [5, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 20,
+          "bis": 22,
+          "karte": "crossroads.motel",
+          "feld": [9, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
+          "bis": 0
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 6
         }
       ]
     },
@@ -1726,10 +1772,27 @@
     "dex": {
       "ort": "pinewoodCamp",
       "kind": true,
+      "fest_wenn": "nicht ankunftCampGesehen",
       "bloecke": [
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [29, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [25, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 18,
           "karte": "pinewoodCamp.aussen",
           "feld": [29, 17],
@@ -1740,7 +1803,7 @@
           "von": 18,
           "bis": 21,
           "karte": "pinewoodCamp.aussen",
-          "feld": [29, 17],
+          "feld": [31, 29],
           "tut": "steht"
         },
         {
@@ -1748,8 +1811,7 @@
           "von": 21,
           "bis": 7
         }
-      ],
-      "fest_wenn": "nicht ankunftCampGesehen"
+      ]
     },
     "dime": {
       "ort": "wegRivertonIronwood",
@@ -1808,15 +1870,31 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 8,
+          "bis": 9,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [7, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "jahrmarkt.festplatz",
           "feld": [22, 16],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [6, 10],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "jahrmarkt.festplatz",
           "feld": [22, 16],
@@ -1828,8 +1906,7 @@
           "bis": 21,
           "karte": "jahrmarkt.festplatz",
           "feld": [31, 15],
-          "tut": "steht",
-          "blick": "rechts"
+          "tut": "steht"
         },
         {
           "art": "nacht",
@@ -1837,8 +1914,7 @@
           "bis": 23,
           "karte": "jahrmarkt.festplatz",
           "feld": [31, 15],
-          "tut": "steht",
-          "blick": "rechts"
+          "tut": "steht"
         },
         {
           "art": "schlaf",
@@ -1846,13 +1922,9 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "jahrmarkt.festplatz",
-          "feld": [31, 15],
-          "tut": "steht",
-          "blick": "rechts"
+          "bis": 8
         }
       ]
     },
@@ -2064,14 +2136,30 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 10,
+          "bis": 8,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [32, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 8,
+          "bis": 12,
           "karte": "pinewoodCamp.aussen",
           "feld": [24, 16],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [31, 28],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "pinewoodCamp.aussen",
           "feld": [24, 16],
@@ -2082,7 +2170,7 @@
           "von": 18,
           "bis": 21,
           "karte": "pinewoodCamp.aussen",
-          "feld": [24, 16],
+          "feld": [24, 14],
           "tut": "steht"
         },
         {
@@ -2090,7 +2178,7 @@
           "von": 21,
           "bis": 0,
           "karte": "pinewoodCamp.aussen",
-          "feld": [24, 16],
+          "feld": [24, 14],
           "tut": "steht"
         },
         {
@@ -2099,12 +2187,9 @@
           "bis": 3
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 3,
-          "bis": 6,
-          "karte": "pinewoodCamp.aussen",
-          "feld": [24, 16],
-          "tut": "steht"
+          "bis": 6
         }
       ]
     },
@@ -2246,10 +2331,10 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
-          "karte": "wegCrossroadsPinewood.huetten",
-          "feld": [83, 9],
+          "karte": "wegCrossroadsPinewood.riesenbaeume",
+          "feld": [3, 21],
           "tut": "steht"
         },
         {
@@ -2282,12 +2367,9 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "wegCrossroadsPinewood.huetten",
-          "feld": [60, 22],
-          "tut": "sitzt"
+          "bis": 7
         }
       ]
     },
@@ -2648,15 +2730,61 @@
     "hollis": {
       "ort": "pinewoodCamp",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 8,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [51, 9],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 8,
+          "bis": 12,
           "karte": "pinewoodCamp.aussen",
           "feld": [56, 16],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [48, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 19,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [56, 16],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 22,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [23, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 6
         }
       ]
     },
@@ -2850,15 +2978,31 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 7,
+          "bis": 9,
+          "karte": "wegPinewoodGhost.staubstrasse",
+          "feld": [4, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "wegPinewoodGhost.canyonrand",
           "feld": [73, 16],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegPinewoodGhost.tankstelle",
+          "feld": [4, 7],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "wegPinewoodGhost.canyonrand",
           "feld": [73, 16],
@@ -2886,12 +3030,9 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "wegPinewoodGhost.canyonrand",
-          "feld": [93, 9],
-          "tut": "sitzt"
+          "bis": 7
         }
       ]
     },
@@ -3396,10 +3537,27 @@
     "mae": {
       "ort": "pinewoodCamp",
       "kind": true,
+      "fest_wenn": "nicht ankunftCampGesehen",
       "bloecke": [
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [26, 19],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [25, 29],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 18,
           "karte": "pinewoodCamp.aussen",
           "feld": [26, 19],
@@ -3410,7 +3568,7 @@
           "von": 18,
           "bis": 21,
           "karte": "pinewoodCamp.aussen",
-          "feld": [26, 19],
+          "feld": [23, 23],
           "tut": "steht"
         },
         {
@@ -3418,8 +3576,7 @@
           "von": 21,
           "bis": 7
         }
-      ],
-      "fest_wenn": "nicht ankunftCampGesehen"
+      ]
     },
     "mags": {
       "ort": "wegDesertSummit",
@@ -6441,103 +6598,155 @@
     },
     "botOnkelOtto": {
       "ort": "jahrmarkt",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "jahrmarkt.festplatz",
           "feld": [29, 15],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [7, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 19,
           "karte": "jahrmarkt.festplatz",
           "feld": [29, 15],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
           "karte": "jahrmarkt.festplatz",
-          "feld": [29, 15],
+          "feld": [9, 4],
           "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 0
         },
         {
           "art": "schlaf",
           "von": 0,
           "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 8
         }
       ]
     },
     "botTanteHilde": {
       "ort": "jahrmarkt",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "jahrmarkt.festplatz",
           "feld": [15, 19],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [3, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 19,
           "karte": "jahrmarkt.festplatz",
           "feld": [15, 19],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 2,
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
           "karte": "jahrmarkt.festplatz",
-          "feld": [15, 19],
+          "feld": [7, 25],
           "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 3
         },
         {
           "art": "schlaf",
-          "von": 2,
-          "bis": 5
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
     "botBodo": {
       "ort": "jahrmarkt",
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 9,
+          "von": 9,
+          "bis": 12,
           "karte": "jahrmarkt.festplatz",
           "feld": [17, 10],
           "tut": "steht"
-        },
-        {
-          "art": "schlaf",
-          "von": 9,
-          "bis": 12
         },
         {
           "art": "freizeit",
           "von": 12,
-          "bis": 21,
+          "bis": 14,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [9, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 19,
           "karte": "jahrmarkt.festplatz",
           "feld": [17, 10],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
           "karte": "jahrmarkt.festplatz",
-          "feld": [17, 10],
+          "feld": [2, 14],
           "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 6
+        },
+        {
+          "art": "schlaf",
+          "von": 6,
+          "bis": 9
         }
       ]
     },
@@ -6609,9 +6818,33 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 12,
           "karte": "jahrmarkt.festplatz",
           "feld": [7, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [9, 18],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 19,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [7, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [3, 18],
           "tut": "steht"
         },
         {
@@ -7277,35 +7510,62 @@
     },
     "botBastian": {
       "ort": "crossroads",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "crossroads.eisenwaren",
           "feld": [10, 3],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "crossroads.aussen",
+          "feld": [34, 36],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "crossroads.eisenwaren",
           "feld": [10, 3],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "crossroads.eisenwaren",
-          "feld": [10, 3],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "crossroads.raststaette",
+          "feld": [13, 5],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "crossroads.aussen",
+          "feld": [41, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 1
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
@@ -7348,35 +7608,62 @@
     },
     "botHerrYilmaz": {
       "ort": "crossroads",
+      "kind": false,
       "bloecke": [
         {
-          "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "crossroads.motel",
           "feld": [7, 3],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "crossroads.aussen",
+          "feld": [27, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "crossroads.motel",
           "feld": [7, 3],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "crossroads.motel",
-          "feld": [7, 3],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "crossroads.raststaette",
+          "feld": [13, 6],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "crossroads.aussen",
+          "feld": [3, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 3
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
@@ -8433,11 +8720,26 @@
         {
           "art": "freizeit",
           "von": 7,
+          "bis": 12,
+          "karte": "wegCrossroadsPinewood.huetten",
+          "feld": [56, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegCrossroadsPinewood.riesenbaeume",
+          "feld": [3, 34],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
           "bis": 21,
           "karte": "wegCrossroadsPinewood.huetten",
           "feld": [56, 22],
-          "tut": "steht",
-          "blick": "unten"
+          "tut": "steht"
         },
         {
           "art": "zuhause",

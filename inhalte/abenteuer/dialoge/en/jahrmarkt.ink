@@ -97,6 +97,15 @@ The automaton's puppet holds its hands still above the board. It only plays agai
 
 === dolores_unterwegs ===
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
-Dolores leans against the end of the spectator benches, her star-covered coat around her shoulders, watching the string lights. #sprecher:erzaehler
-The puppet is off duty. Tomorrow you can guess again. #sprecher:dolores #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Dolores is standing at the market stall picking out apples, her coat full of stars over her arm. #sprecher:erzaehler
+    The doll's still asleep. Guessing starts at nine. #sprecher:dolores #stimmung:laechelt
+- tageszeit == "tag":
+    Dolores is standing at a beer bench eating a pretzel, her coat full of stars over her arm. #sprecher:erzaehler
+    Lunch. The doll waits; she's patient. #sprecher:dolores #stimmung:laechelt
+- else:
+    Dolores leans against the end of the spectator benches, her star-covered coat around her shoulders, watching the string lights. #sprecher:erzaehler
+    The puppet is off duty. Tomorrow you can guess again. #sprecher:dolores #stimmung:laechelt
+}
 -> END

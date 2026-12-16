@@ -1,3 +1,9 @@
+Stand: 16.12.2026 mittags (Haupt-Chat): **0.3.224** auf beta, alle Prüfungen lokal grün (pytest
+3108, vitest 5648). Tagesablauf mit Leben vollständig: Akt 4 (S2: Summit City, Hochebene,
+Crossroads, Jahrmarkt, Pinewood, Ghost Town, Hauptstadt, Bayou, Wege); Dienstfiguren schlafen,
+Herausforderer pendeln zwischen Zuhause, Ort und Club. tagesvielfalt 0 Befunde in beiden Staffeln,
+Ausnahmen mit Grund (Kapitän, Empfangsroboter, Gäste ihrer Stunde, Seilschaft). Prüfpunkt N3495.
+
 Stand: 16.12.2026 vormittags (Haupt-Chat): **0.3.223** auf beta, alle Prüfungen lokal grün (pytest
 3108, vitest 5648). Regelerklärung bei Ambrose (S1, Wunsch des Autors): erste Frage „Kennst du die
 Regeln?“, bei Nein oder „ein bisschen“ Menü mit Gangarten, Ziel (Schach, Matt, Patt), Rochade, en

@@ -42,7 +42,12 @@ const ZEILEN_IM_BERICHT = 8;
  * Bewusst offene Stellen: „quest#schritt“ → Grund. Leer: Jede Stelle bekommt einen Umweg oder ein
  * passendes Ziel.
  */
-const AUSNAHMEN = {};
+const AUSNAHMEN = {
+  "desertSprings.versoehnung#6":
+    "Mira zeigt vor dem Clubkampf die Erinnerung 1858 (eigene Partie, mira_erinnerung); danach " +
+    "führt dasselbe Ziel über mira_nach_erinnerung in den Clubkampf. Das Werkzeug spielt beim " +
+    "Ansprechen keine Partie, deshalb sieht es den Clubkampf nicht (geprüft 16.12.2026).",
+};
 
 function lies(datei) {
   return JSON.parse(fs.readFileSync(path.join(DATEN, datei), "utf8"));

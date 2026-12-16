@@ -297,6 +297,7 @@
       "kollision": true,
       "stil": "rustikal",
       "zustand": "alt",
+      "maske_fein_von_hand": "Verifizierer 16.12.2026 (teil10): Sperre bündig auf der Platte (x 4 bis 28)",
       "maske_fein": [
         "........",
         "........",
@@ -1735,22 +1736,26 @@
       "stil": "rustikal"
     },
     "gt13SteinOhneNamen": {
-      "quelle": "spiel/eigene/stein_ohne_namen.png",
-      "breite": 48,
+      "quelle": "spiel/eigene/n1612/gt13SteinOhneNamen/stein_ohne_namen.png",
+      "quelle_fein": "spiel/eigene/f25/n1612/gt13SteinOhneNamen/stein_ohne_namen.png",
+      "fein": 2.5,
+      "breite": 32,
       "hoehe": 32,
       "kollision": true,
       "stil": "rustikal",
       "zustand": "alt",
+      "maske_fein_von_hand": "Verifizierer 16.12.2026 (teil10): Sperre bündig auf der Platte (x 4 bis 28)",
       "maske_fein": [
-        "............",
-        "............",
-        "............",
-        "............",
-        ".###########",
-        "############",
-        ".##########.",
-        "............"
-      ]
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######."
+      ],
+      "sortierlinie": 24
     },
     "gt14Theke5": {
       "quelle": "spiel/eigene/theke_holz_laengs_5.png",

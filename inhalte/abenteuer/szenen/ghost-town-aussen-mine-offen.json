@@ -551,12 +551,13 @@
     },
     {
       "moebel": "gt13SteinOhneNamen",
-      "feld": [49, 32]
+      "feld": [49, 32],
+      "versatz": [8, 0]
     },
     {
       "moebel": "gtSteinSchild",
       "feld": [50, 31],
-      "versatz": [0, 6],
+      "versatz": [0, 14],
       "wenn": "steinSchildGesehen"
     },
     {

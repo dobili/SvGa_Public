@@ -758,7 +758,7 @@
   "gt12Weiche": [1, 0, 64, 64],
   "gt13PfostenOhneSchild": [3, 0, 44, 32],
   "gt13SchwingtuerDoppel": [2, 4, 30, 13],
-  "gt13SteinOhneNamen": [1, 5, 47, 32],
+  "gt13SteinOhneNamen": [4, 16, 29, 31],
   "gt14Kisten": [0, 5, 32, 32],
   "gt14SaeckeA": [2, 9, 30, 30],
   "gt14SaeckeB": [2, 9, 30, 30],

@@ -9786,9 +9786,9 @@
      "id": 142,
      "name": "gt13SteinOhneNamen",
      "type": "moebel",
-     "x": 784,
+     "x": 792,
      "y": 512,
-     "width": 48,
+     "width": 32,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -9810,7 +9810,7 @@
      "name": "gtSteinSchild",
      "type": "moebel",
      "x": 800,
-     "y": 502,
+     "y": 510,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -9819,7 +9819,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 510
+       "value": 518
       },
       {
        "name": "kollision",

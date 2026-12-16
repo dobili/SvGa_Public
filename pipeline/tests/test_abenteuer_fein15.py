@@ -123,8 +123,9 @@ def ohne_feine_fassung() -> list[str]:
 # damit keine Ausnahme ohne Wahl hinzukommt.
 # Dazu die Gemini-Neuzeichnungen der selbstgezeichneten Bilder (Wahl des Autors 14.12.2026, privat
 # arbeit/gemini-neu-1412-einbau.json): 64 aus Runde 1 mit fein 2, 96 aus Runde 2 mit fein 2,5, dazu vier
-# Bretter, die dieselbe Datei teilen (alle Bretter neu, Wunsch des Autors 14.12.2026).
-AUSNAHMEN_FEINER = {2.0: 104, 2.5: 111}
+# Bretter, die dieselbe Datei teilen (alle Bretter neu, Wunsch des Autors 14.12.2026). Dazu der Stein ohne Namen
+# in Ghost Town mit fein 2,5 (Wahl des Autors 16.12.2026, Variante B der Mappe privat arbeit/grabstein-1512).
+AUSNAHMEN_FEINER = {2.0: 104, 2.5: 112}
 # Einträge mit fein 1.5 (Gebäude, Teile der Wahl „heute“ mit 1,5-Fassung; dazu die vier Hütten Summit
 # City, 12.12.2026 abends); steht fest wie oben.
 ANDERTHALB = 235  # ein Eintrag mit 1,5 hat seit dem 14.12.2026 eine Neuzeichnung mit 2,5

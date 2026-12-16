@@ -12,13 +12,17 @@ VAR irrgartenBestanden = false
 VAR waageGeraten = false
 VAR held = "Du"
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
+
 === walt ===
 {waltGetroffen:
     Das Herbstfest ist in zwei Wochen. Bis dahin muss jeder Kürbis rund sein. #sprecher:walt #stimmung:nachdenklich
     -> END
 }
 ~ waltGetroffen = true
-Ein Mann mit Strohhut wischt sich die Hände an der Latzhose ab. #sprecher:erzaehler
+{amplatz:Ein Mann mit Strohhut wischt sich die Hände an der Latzhose ab.|Ein Mann mit Strohhut und Latzhose sieht dir entgegen.} #sprecher:erzaehler
 Walt Miller. Das Tor ist meistens zu, wegen der Kühe. #sprecher:walt #stimmung:laechelt
 Wer es aufbekommt, ist hier willkommen. #sprecher:walt #stimmung:laechelt
 -> END

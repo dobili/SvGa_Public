@@ -302,7 +302,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_derya_erst ===
 ~ getroffenBotDerya = true
-A girl in a purple sweater taps her foot to a beat only she can hear. #sprecher:erzaehler
+{amplatz:A girl in a purple sweater taps her foot to a beat only she can hear.|A girl in a purple sweater sits there tapping her foot to a beat only she can hear.} #sprecher:erzaehler
 Hey. Derya. My train doesn't come for an hour. Chess? #sprecher:botDerya #stimmung:laechelt
 I hunt for forks faster than anyone in my class, and faster than my cousin Yusuf. Finding them is another thing. #sprecher:botDerya #stimmung:laechelt
 It's just my own mistakes I don't see as fast. They're quieter. #sprecher:botDerya #stimmung:laechelt
@@ -400,7 +400,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_jakob_erst ===
 ~ getroffenBotJakob = true
-A young man comes over from the fruit stand, counting apples under his breath. Then he pulls out a small board. #sprecher:erzaehler
+{amplatz:A young man comes over from the fruit stand, counting apples under his breath. Then he pulls out a small board.|A young man counts something off on his fingers under his breath. Then he pulls out a small board.} #sprecher:erzaehler
 I'm Jakob, and I live with Pia and Ella by the market. I like it when the board empties out. #sprecher:botJakob #stimmung:laechelt
 Ideally trade, trade, trade, until only kings and pawns are left. Then I'd be good. #sprecher:botJakob #stimmung:laechelt
 Only, I usually lose something before I get round to trading. Doesn't bother me, though. #sprecher:botJakob #stimmung:laechelt

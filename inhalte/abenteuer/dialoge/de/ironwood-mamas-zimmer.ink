@@ -20,8 +20,11 @@ VAR mamaFotoGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue: die App setzt amplatz beim Ansprechen (regeln/ortstreue.ts).
+VAR amplatz = true
 
 === oma_ruth ===
+{not amplatz: -> oma_ruth_unterwegs}
 // Kapitel 25 (Roman): Oma Ruth kennt {held}, zuletzt gesehen mit sechs (Mama meidet Ironwood;
 // Entscheidung 17.11.2026, Dialogprüfung Akt 2); die Umarmung auf der Schwelle, dann Mamas Thema
 // (Klangplan S36, `mama`), das am leeren Blatt nach vier Tönen abbricht. Das Heft gibt sie im
@@ -139,4 +142,11 @@ An der Wand hängt eine Medaille an einem blauen Band. Silber. #sprecher:erzaehl
 ~ partieformular2001Gesehen = true
 Unter Glas ein Partieformular. Züge in zwei Spalten, in einer Schrift, die du kennst, nur runder, jünger. #sprecher:erzaehler #bild:partieformular2001
 Um den dreiunddreißigsten Zug ist ein Kreis. So fest gedrückt, dass das Papier fast durch ist. #sprecher:erzaehler
+-> END
+
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Nachmittags sitzt Oma Ruth auf einer Bank am
+// Platz in der Sonne. Ihr erster Besuch mit dem Foto hält sie mit fest_wenn zu Hause.
+=== oma_ruth_unterwegs ===
+Oma Ruth sitzt auf einer Bank in der Sonne und strickt an etwas Grauem. #sprecher:erzaehler
+Jeden Nachmittag eine Stunde hier. Die Wohnung ist klein, die Sonne nicht. Komm nachher rauf, dann gibt es Kakao. #sprecher:omaRuth #stimmung:laechelt
 -> END

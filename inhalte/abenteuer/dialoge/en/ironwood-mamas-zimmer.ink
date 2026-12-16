@@ -20,8 +20,11 @@ VAR mamaFotoGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue: die App setzt amplatz beim Ansprechen (regeln/ortstreue.ts).
+VAR amplatz = true
 
 === oma_ruth ===
+{not amplatz: -> oma_ruth_unterwegs}
 // Kapitel 25 (Roman): Oma Ruth kennt {held}, zuletzt gesehen mit sechs (Mama meidet Ironwood;
 // Entscheidung 17.11.2026, Dialogprüfung Akt 2); die Umarmung auf der Schwelle, dann Mamas Thema
 // (Klangplan S36, `mama`), das am leeren Blatt nach vier Tönen abbricht. Das Heft gibt sie im
@@ -136,4 +139,11 @@ A medal hangs on the wall from a blue ribbon. Silver. #sprecher:erzaehler
 ~ partieformular2001Gesehen = true
 Under glass, a score sheet. Moves in two columns, in a handwriting you know, only rounder, younger. #sprecher:erzaehler #bild:partieformular2001
 Move thirty-three is circled. Pressed so hard the paper is almost worn through. #sprecher:erzaehler
+-> END
+
+// Location fidelity (daily routines, author's request 16.12.2026): In the afternoon Grandma Ruth sits on a
+// bench on the square in the sun. Her first visit with the photo keeps her at home via fest_wenn.
+=== oma_ruth_unterwegs ===
+Grandma Ruth sits on a bench in the sun, knitting something grey. #sprecher:erzaehler
+An hour here every afternoon. The flat is small, the sun isn't. Come up later, there'll be cocoa. #sprecher:omaRuth #stimmung:laechelt
 -> END

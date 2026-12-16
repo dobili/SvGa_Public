@@ -281,6 +281,7 @@ Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
 // ---------------------------------------------------------------- Edna
 
 === edna ===
+{not amplatz: -> edna_unterwegs}
 {ednaGetroffen:
     {~Buy the good stuff. Buy cheap and you buy twice.|Lanterns, screws, bike parts. It holds.|Joe's been buying his screws from me for thirty years. For the steel board, he says.} #sprecher:edna #stimmung:laechelt
     -> edna_laden
@@ -553,4 +554,11 @@ I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laec
 === gus_unterwegs ===
 {ablauf == "nacht": In the canteen Gus stands at a table, a mug in his hand, counting the trains going by outside.|Gus sits on a long bench by the fence, the chess clock on his knee, not letting it run.} #sprecher:erzaehler
 On break. So is the clock. #sprecher:gus #stimmung:laechelt
+-> END
+
+// Location fidelity (daily routines, author's request 16.12.2026): In the evening Edna stands in the museum in
+// front of the old photos. There her dialog doesn't talk about the sales window.
+=== edna_unterwegs ===
+The old lady from the hardware window stands in the museum in front of the old photos, reading glasses on her nose. #sprecher:erzaehler
+Quitting time. Tomorrow morning I'll count screws again; tonight I'm looking at the people who used to need them. #sprecher:edna #stimmung:laechelt
 -> END

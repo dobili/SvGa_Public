@@ -813,12 +813,36 @@
           "tut": "steht"
         },
         {
-          "art": "freizeit",
+          "art": "arbeit",
           "von": 6,
-          "bis": 21,
+          "bis": 12,
           "karte": "lockport.bauernhaus",
           "feld": [6, 7],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "lockport.gasthaus",
+          "feld": [8, 7],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "lockport.aussen",
+          "feld": [10, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "lockport.bauernhaus",
+          "feld": [4, 5],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -849,10 +873,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 10,
           "karte": "riverton.aussen",
           "feld": [50, 10],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 10,
+          "bis": 12,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [14, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 17,
+          "karte": "riverton.aussen",
+          "feld": [50, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [45, 37],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -917,6 +965,22 @@
         {
           "art": "freizeit",
           "von": 6,
+          "bis": 11,
+          "karte": "ironwood.aussen",
+          "feld": [50, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 13,
+          "karte": "ironwood.aussen",
+          "feld": [33, 45],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
           "bis": 21,
           "karte": "ironwood.aussen",
           "feld": [50, 25],
@@ -926,8 +990,8 @@
           "art": "nacht",
           "von": 21,
           "bis": 0,
-          "karte": "ironwood.aussen",
-          "feld": [50, 25],
+          "karte": "ironwood.kantine",
+          "feld": [24, 11],
           "tut": "steht"
         },
         {
@@ -944,10 +1008,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 11,
           "karte": "riverton.aussen",
           "feld": [20, 11],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [15, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "riverton.aussen",
+          "feld": [20, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [20, 36],
+          "tut": "sitzt"
         },
         {
           "art": "zuhause",
@@ -1123,10 +1211,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 11,
           "karte": "riverton.aussen",
           "feld": [47, 43],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 13,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [12, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "riverton.aussen",
+          "feld": [47, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [46, 37],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -1157,10 +1269,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 11,
           "karte": "ironwood.wohnungGrau",
           "feld": [3, 3],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 13,
+          "karte": "ironwood.aussen",
+          "feld": [26, 30],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 17,
+          "karte": "ironwood.aussen",
+          "feld": [65, 44],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 21,
+          "karte": "ironwood.wohnungGrau",
+          "feld": [3, 5],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -1267,10 +1403,26 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 17,
+          "bis": 8,
+          "karte": "ironwood.aussen",
+          "feld": [60, 30],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 14,
           "karte": "ironwood.kantine",
           "feld": [3, 6],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 17,
+          "karte": "ironwood.aussen",
+          "feld": [31, 46],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -1682,6 +1834,22 @@
         {
           "art": "freizeit",
           "von": 6,
+          "bis": 12,
+          "karte": "kuerbishof.hof",
+          "feld": [42, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "kuerbishof.hof",
+          "feld": [34, 30],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
           "bis": 21,
           "karte": "kuerbishof.hof",
           "feld": [42, 27],
@@ -1692,7 +1860,7 @@
           "von": 21,
           "bis": 2,
           "karte": "kuerbishof.hof",
-          "feld": [42, 27],
+          "feld": [39, 30],
           "tut": "steht"
         }
       ]
@@ -1897,10 +2065,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 12,
           "karte": "wegRivertonIronwood.scheune",
           "feld": [5, 6],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "wegRivertonIronwood.kanalweg",
+          "feld": [6, 145],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "wegRivertonIronwood.scheune",
+          "feld": [5, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegRivertonIronwood.kanalweg",
+          "feld": [12, 37],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -2060,10 +2252,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 11,
           "karte": "riverton.aussen",
           "feld": [29, 29],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "riverton.spielwarenladen",
+          "feld": [9, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "riverton.aussen",
+          "feld": [29, 29],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [33, 36],
+          "tut": "sitzt"
         },
         {
           "art": "zuhause",
@@ -2086,17 +2302,41 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 10,
           "karte": "ironwood.wohnungBlau",
           "feld": [5, 7],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 10,
+          "bis": 13,
+          "karte": "ironwood.aussen",
+          "feld": [12, 49],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 17,
+          "karte": "ironwood.wohnungBlau",
+          "feld": [5, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 21,
+          "karte": "ironwood.aussen",
+          "feld": [30, 47],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 0,
           "karte": "ironwood.wohnungBlau",
-          "feld": [5, 7],
+          "feld": [8, 7],
           "tut": "steht"
         },
         {
@@ -2120,6 +2360,22 @@
         {
           "art": "freizeit",
           "von": 6,
+          "bis": 11,
+          "karte": "riverton.aussen",
+          "feld": [52, 33],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 13,
+          "karte": "riverton.spielwarenladen",
+          "feld": [4, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
           "bis": 21,
           "karte": "riverton.aussen",
           "feld": [52, 33],
@@ -2129,9 +2385,9 @@
           "art": "nacht",
           "von": 21,
           "bis": 2,
-          "karte": "riverton.aussen",
-          "feld": [52, 33],
-          "tut": "steht"
+          "karte": "riverton.bahnhofshalle",
+          "feld": [4, 11],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -2180,9 +2436,33 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 12,
           "karte": "ironwood.werkstatt",
           "feld": [5, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "ironwood.aussen",
+          "feld": [31, 46],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "ironwood.werkstatt",
+          "feld": [5, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "ironwood.aussen",
+          "feld": [34, 45],
           "tut": "steht"
         },
         {
@@ -2233,9 +2513,33 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 12,
           "karte": "steinbruch.bude",
           "feld": [7, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "steinbruch.grube",
+          "feld": [26, 10],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 17,
+          "karte": "steinbruch.bude",
+          "feld": [7, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 21,
+          "karte": "steinbruch.grube",
+          "feld": [55, 38],
           "tut": "steht"
         },
         {
@@ -2265,8 +2569,24 @@
           "tut": "steht"
         },
         {
-          "art": "freizeit",
+          "art": "arbeit",
           "von": 6,
+          "bis": 12,
+          "karte": "riverton.spielwarenladen",
+          "feld": [6, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "riverton.aussen",
+          "feld": [8, 37],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 21,
           "karte": "riverton.spielwarenladen",
           "feld": [6, 4],
@@ -2276,9 +2596,9 @@
           "art": "nacht",
           "von": 21,
           "bis": 0,
-          "karte": "riverton.spielwarenladen",
-          "feld": [6, 4],
-          "tut": "steht"
+          "karte": "riverton.bahnhofshalle",
+          "feld": [2, 11],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -2471,8 +2791,24 @@
           "tut": "steht"
         },
         {
-          "art": "freizeit",
+          "art": "arbeit",
           "von": 6,
+          "bis": 12,
+          "karte": "riverton.pegelhaus",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "riverton.aussen",
+          "feld": [65, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 21,
           "karte": "riverton.pegelhaus",
           "feld": [3, 4],
@@ -2482,9 +2818,9 @@
           "art": "nacht",
           "von": 21,
           "bis": 22,
-          "karte": "riverton.pegelhaus",
-          "feld": [3, 4],
-          "tut": "steht"
+          "karte": "riverton.bahnhofshalle",
+          "feld": [14, 12],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -2507,6 +2843,22 @@
         {
           "art": "freizeit",
           "von": 6,
+          "bis": 11,
+          "karte": "ironwood.museum",
+          "feld": [21, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 13,
+          "karte": "ironwood.aussen",
+          "feld": [16, 49],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
           "bis": 21,
           "karte": "ironwood.museum",
           "feld": [21, 7],
@@ -2517,8 +2869,9 @@
           "von": 21,
           "bis": 22,
           "karte": "ironwood.museum",
-          "feld": [21, 7],
-          "tut": "steht"
+          "feld": [15, 8],
+          "tut": "steht",
+          "blick": "oben"
         },
         {
           "art": "schlaf",
@@ -2737,10 +3090,26 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 13,
+          "bis": 8,
+          "karte": "ironwood.aussen",
+          "feld": [63, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 11,
           "karte": "ironwood.pfoertnerhaus",
           "feld": [5, 3],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 13,
+          "karte": "ironwood.aussen",
+          "feld": [65, 45],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -2923,6 +3292,22 @@
         {
           "art": "freizeit",
           "von": 6,
+          "bis": 11,
+          "karte": "kuerbishof.hof",
+          "feld": [21, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "kuerbishof.hof",
+          "feld": [30, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
           "bis": 21,
           "karte": "kuerbishof.hof",
           "feld": [21, 23],
@@ -2933,7 +3318,7 @@
           "von": 21,
           "bis": 1,
           "karte": "kuerbishof.hof",
-          "feld": [21, 23],
+          "feld": [22, 28],
           "tut": "steht"
         }
       ]
@@ -2978,10 +3363,26 @@
         {
           "art": "freizeit",
           "von": 8,
-          "bis": 21,
+          "bis": 12,
           "karte": "lockport.huette",
           "feld": [5, 6],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "lockport.gasthaus",
+          "feld": [13, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 21,
+          "karte": "lockport.huette",
+          "feld": [2, 5],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -3038,10 +3439,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 11,
           "karte": "lockport.aussen",
           "feld": [37, 11],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "lockport.gasthaus",
+          "feld": [16, 10],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "lockport.aussen",
+          "feld": [37, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "lockport.gasthaus",
+          "feld": [16, 11],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -3065,10 +3490,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 11,
           "karte": "riverton.aussen",
           "feld": [55, 17],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "riverton.pavillon",
+          "feld": [9, 6],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "riverton.aussen",
+          "feld": [55, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [34, 37],
+          "tut": "sitzt"
         },
         {
           "art": "zuhause",
@@ -3205,6 +3654,22 @@
         {
           "art": "freizeit",
           "von": 11,
+          "bis": 14,
+          "karte": "lockport.aussen",
+          "feld": [48, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 17,
+          "karte": "lockport.gasthaus",
+          "feld": [3, 8],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
           "bis": 21,
           "karte": "lockport.aussen",
           "feld": [48, 8],
@@ -3214,9 +3679,9 @@
           "art": "nacht",
           "von": 21,
           "bis": 0,
-          "karte": "lockport.aussen",
-          "feld": [48, 8],
-          "tut": "steht"
+          "karte": "lockport.gasthaus",
+          "feld": [3, 10],
+          "tut": "sitzt"
         }
       ]
     },
@@ -3234,10 +3699,26 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 11,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [13, 8],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 18,
           "karte": "riverton.pavillon",
           "feld": [16, 14],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [21, 36],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -3273,14 +3754,38 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 11,
           "karte": "lockport.aussen",
           "feld": [22, 11],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 13,
+          "karte": "lockport.gasthaus",
+          "feld": [13, 8],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 19,
+          "karte": "lockport.aussen",
+          "feld": [22, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 23,
+          "karte": "lockport.gasthaus",
+          "feld": [13, 10],
+          "tut": "sitzt"
+        },
+        {
           "art": "nacht",
-          "von": 21,
+          "von": 23,
           "bis": 2,
           "karte": "lockport.aussen",
           "feld": [22, 11],
@@ -3515,10 +4020,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 11,
           "karte": "wegRivertonIronwood.kanalweg",
           "feld": [16, 55],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "wegRivertonIronwood.scheune",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "wegRivertonIronwood.kanalweg",
+          "feld": [16, 55],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegRivertonIronwood.kanalweg",
+          "feld": [15, 110],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -3742,6 +4271,22 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "kuerbishof.hof",
+          "feld": [10, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "kuerbishof.hof",
+          "feld": [13, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 14,
           "bis": 18,
           "karte": "kuerbishof.hof",
           "feld": [10, 22],
@@ -3752,7 +4297,7 @@
           "von": 18,
           "bis": 21,
           "karte": "kuerbishof.hof",
-          "feld": [10, 22],
+          "feld": [8, 8],
           "tut": "steht"
         },
         {
@@ -3857,6 +4402,22 @@
         {
           "art": "arbeit",
           "von": 10,
+          "bis": 12,
+          "karte": "wegRivertonIronwood.kanalweg",
+          "feld": [8, 152],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "wegRivertonIronwood.scheune",
+          "feld": [8, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 14,
           "bis": 18,
           "karte": "wegRivertonIronwood.kanalweg",
           "feld": [8, 152],
@@ -3900,11 +4461,26 @@
         {
           "art": "freizeit",
           "von": 9,
-          "bis": 20,
+          "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [23, 5],
-          "tut": "steht",
-          "blick": "links"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 16,
+          "karte": "riverton.aussen",
+          "feld": [12, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 20,
+          "karte": "riverton.aussen",
+          "feld": [26, 20],
+          "tut": "steht"
         },
         {
           "art": "zuhause",
@@ -4319,15 +4895,52 @@
     "edna": {
       "ort": "ironwood",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 6,
+          "bis": 12,
           "karte": "ironwood.aussen",
           "feld": [24, 28],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "ironwood.aussen",
+          "feld": [25, 30],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 19,
+          "karte": "ironwood.aussen",
+          "feld": [24, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "ironwood.museum",
+          "feld": [14, 7],
+          "tut": "steht",
+          "blick": "oben"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 3,
+          "karte": "ironwood.aussen",
+          "feld": [24, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
         }
       ]
     },
@@ -4960,6 +5573,12 @@
         }
       ]
     },
+    "henrikKai": {
+      "ort": "lockport",
+      "kind": false,
+      "folgt_geschichte": true,
+      "vielfalt_ausnahme": "nur_waehrend_der_taue"
+    },
     "hollis": {
       "ort": "pinewoodCamp",
       "kind": false,
@@ -5033,16 +5652,34 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "lockport.aussen",
+          "feld": [53, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "lockport.gasthaus",
+          "feld": [6, 8],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 19,
           "karte": "lockport.aussen",
           "feld": [53, 9],
-          "tut": "steht",
-          "blick": "rechts"
+          "tut": "steht"
         },
         {
-          "art": "zuhause",
+          "art": "freizeit",
           "von": 19,
-          "bis": 21
+          "bis": 21,
+          "karte": "lockport.gasthaus",
+          "feld": [8, 10],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -5092,11 +5729,26 @@
         {
           "art": "freizeit",
           "von": 9,
-          "bis": 20,
+          "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [23, 6],
-          "tut": "steht",
-          "blick": "links"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 16,
+          "karte": "riverton.aussen",
+          "feld": [13, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 20,
+          "karte": "riverton.aussen",
+          "feld": [27, 20],
+          "tut": "steht"
         },
         {
           "art": "zuhause",
@@ -6312,15 +6964,43 @@
     "omaMiller": {
       "ort": "kuerbishof",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 8,
+          "bis": 12,
           "karte": "kuerbishof.hof",
           "feld": [5, 25],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "kuerbishof.hof",
+          "feld": [13, 26],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 20,
+          "karte": "kuerbishof.hof",
+          "feld": [5, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 20,
+          "bis": 5,
+          "karte": "kuerbishof.hof",
+          "feld": [9, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
@@ -6339,10 +7019,18 @@
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 14,
           "karte": "ironwood.mamasZimmer",
           "feld": [5, 7],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
+          "karte": "ironwood.aussen",
+          "feld": [66, 44],
+          "tut": "sitzt"
         },
         {
           "art": "freizeit",
@@ -6378,7 +7066,7 @@
         }
       ],
       "questorte": ["ironwood.mamasZimmer"],
-      "fest_wenn": "nicht medailleGesehen oder nicht partieformular2001Gesehen"
+      "fest_wenn": "nicht medailleGesehen oder nicht partieformular2001Gesehen oder nicht fotoGefunden oder nicht turnierheftBekommen oder nicht mamaFotoGesehen"
     },
     "owen": {
       "ort": "mapleFalls",
@@ -6482,8 +7170,40 @@
       "bloecke": [
         {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 6,
+          "bis": 13,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [23, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 14,
+          "karte": "riverton.aussen",
+          "feld": [37, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 14,
+          "bis": 22,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [23, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 22,
+          "bis": 23,
+          "karte": "riverton.aussen",
+          "feld": [24, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 23,
+          "bis": 6,
           "karte": "riverton.bahnhofshalle",
           "feld": [23, 11],
           "tut": "steht"
@@ -6917,14 +7637,40 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "lockport.aussen",
+          "feld": [11, 20],
+          "tut": "sitzt am Boden"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "lockport.gasthaus",
+          "feld": [10, 9],
+          "tut": "steht",
+          "blick": "oben"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 19,
           "karte": "lockport.aussen",
           "feld": [11, 20],
           "tut": "sitzt am Boden"
         },
         {
-          "art": "zuhause",
+          "art": "freizeit",
           "von": 19,
+          "bis": 21,
+          "karte": "lockport.gasthaus",
+          "feld": [4, 9],
+          "tut": "steht",
+          "blick": "oben"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
           "bis": 4
         },
         {
@@ -7232,14 +7978,30 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 17,
+          "bis": 9,
+          "karte": "riverton.aussen",
+          "feld": [17, 18],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 14,
           "karte": "riverton.aussen",
           "feld": [17, 18],
           "tut": "sitzt"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 14,
+          "bis": 18,
+          "karte": "riverton.pavillon",
+          "feld": [6, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "riverton.aussen",
           "feld": [17, 18],
@@ -7369,6 +8131,22 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "riverton.pavillon",
+          "feld": [9, 19],
+          "tut": "sitzt am Boden"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "riverton.spielwarenladen",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 14,
           "bis": 16,
           "karte": "riverton.pavillon",
           "feld": [9, 19],
@@ -7838,17 +8616,33 @@
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "kuerbishof.hof",
           "feld": [41, 23],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 16,
-          "bis": 21,
+          "von": 12,
+          "bis": 13,
+          "karte": "kuerbishof.hof",
+          "feld": [10, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
           "karte": "kuerbishof.hof",
           "feld": [41, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "kuerbishof.hof",
+          "feld": [23, 28],
           "tut": "steht"
         },
         {
@@ -7938,11 +8732,26 @@
         {
           "art": "freizeit",
           "von": 9,
-          "bis": 20,
+          "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [22, 5],
-          "tut": "steht",
-          "blick": "links"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 16,
+          "karte": "riverton.aussen",
+          "feld": [11, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 20,
+          "karte": "riverton.aussen",
+          "feld": [25, 20],
+          "tut": "steht"
         },
         {
           "art": "zuhause",

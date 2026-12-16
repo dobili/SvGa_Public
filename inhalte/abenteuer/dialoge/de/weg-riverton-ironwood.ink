@@ -58,6 +58,7 @@ VAR wegRivertonIronwoodTafelVersucht = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+VAR hierKarte = ""
 VAR ablauf = "szene"
 // Nach dem Abspann, Abenteuer 6 „Bitte klopfen“ (docs/spiel/34_Nach_dem_Abspann.md): epilogGesehen
 // setzt maple-falls-dachboden.ink, die Ausgänge der Fensterpartie und der Partie gegen Eli die Hülle
@@ -509,7 +510,7 @@ Am Brückenfuß hängt ein kleiner Fink aus Blech. Darunter, im Spalt zwischen z
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
-{ablauf == "nacht": Mr. Dale sitzt unter der Laterne an der Haltestelle und kaut einen Halm, als wartete er auf einen Bus, der nicht mehr kommt.|Mr. Dale sitzt auf einer Bank unter einer Pappel am Kanal und kaut einen Halm.} #sprecher:erzaehler
+{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale steht in der Scheune bei den Strohballen und kaut einen Halm.|{ablauf == "nacht": Mr. Dale sitzt unter der Laterne an der Haltestelle und kaut einen Halm, als wartete er auf einen Bus, der nicht mehr kommt.|Mr. Dale sitzt auf einer Bank unter einer Pappel am Kanal und kaut einen Halm.}} #sprecher:erzaehler
 {wetter == "schnee":Unter dem Schnee schläft das Beet. Im Frühjahr wächst es wieder, auch wenn ich nicht hinsehe.|Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man.} #sprecher:dale #stimmung:nachdenklich
 -> END
 

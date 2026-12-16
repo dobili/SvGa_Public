@@ -1488,24 +1488,45 @@
       "kind": false,
       "bloecke": [
         {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 7
+        },
+        {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
-          "karte": "siliconBay.aussen",
-          "feld": [11, 65],
-          "tut": "sitzt"
+          "karte": "siliconBay.hafen",
+          "feld": [16, 27],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "siliconBay.aussen",
           "feld": [11, 65],
           "tut": "sitzt"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "siliconBay.altstadt",
+          "feld": [45, 42],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "siliconBay.aussen",
+          "feld": [11, 65],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [30, 59],
@@ -1514,23 +1535,20 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
-          "karte": "siliconBay.aussen",
-          "feld": [30, 59],
-          "tut": "sitzt"
+          "bis": 22,
+          "karte": "siliconBay.hafen",
+          "feld": [29, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
+          "bis": 1
         },
         {
           "art": "schlaf",
           "von": 1,
           "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "siliconBay.aussen",
-          "feld": [30, 59],
-          "tut": "sitzt"
         }
       ]
     },
@@ -2910,18 +2928,41 @@
     "lin": {
       "ort": "siliconBay",
       "kind": false,
+      "questorte": ["capitalArena.halle"],
+      "festhalten": "regel1",
       "bloecke": [
         {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 7
+        },
+        {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 7,
+          "bis": 9,
+          "karte": "siliconBay.altstadt",
+          "feld": [44, 34],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "siliconBay.akademie",
           "feld": [19, 13],
           "tut": "sitzt"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "siliconBay.aussen",
+          "feld": [29, 56],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "siliconBay.akademie",
           "feld": [19, 13],
@@ -2936,29 +2977,16 @@
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 0,
-          "karte": "siliconBay.hafen",
-          "feld": [22, 27],
-          "tut": "sitzt"
+          "bis": 0
         },
         {
           "art": "schlaf",
           "von": 0,
           "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "siliconBay.hafen",
-          "feld": [22, 27],
-          "tut": "sitzt"
         }
-      ],
-      "questorte": ["capitalArena.halle"],
-      "festhalten": "regel1"
+      ]
     },
     "lou": {
       "ort": "portDelacroix",
@@ -4015,15 +4043,45 @@
     "rosie": {
       "ort": "siliconBay",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 7
+        },
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 9,
+          "karte": "siliconBay.altstadt",
+          "feld": [7, 42],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 9,
+          "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [12, 64],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 21,
+          "bis": 22,
+          "karte": "siliconBay.hafen",
+          "feld": [37, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
         }
       ]
     },
@@ -4512,49 +4570,59 @@
       "kind": false,
       "bloecke": [
         {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 7
+        },
+        {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
-          "karte": "siliconBay.akademie",
-          "feld": [9, 6],
-          "tut": "sitzt"
+          "karte": "siliconBay.aussen",
+          "feld": [31, 55],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "siliconBay.akademie",
           "feld": [9, 6],
           "tut": "sitzt"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "siliconBay.altstadt",
+          "feld": [1, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "siliconBay.akademie",
+          "feld": [9, 6],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "siliconBay.hafen",
           "feld": [14, 27],
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "siliconBay.hafen",
-          "feld": [14, 27],
-          "tut": "sitzt"
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "siliconBay.hafen",
-          "feld": [14, 27],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 2
         }
       ]
     },
@@ -4903,35 +4971,54 @@
     },
     "botGuenter": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.altstadt",
+          "feld": [13, 51],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.aussen",
           "feld": [60, 65],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.aussen",
-          "feld": [60, 65],
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
+          "feld": [15, 15],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "siliconBay.aussen",
-          "feld": [60, 65],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.hafen",
+          "feld": [30, 29],
           "tut": "steht"
         },
         {
           "art": "schlaf",
           "von": 22,
           "bis": 1
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 22
+        },
+        {
+          "art": "zuhause",
+          "von": 1,
+          "bis": 8
         }
       ]
     },
@@ -4963,69 +5050,107 @@
     },
     "botIgor": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.hafen",
+          "feld": [19, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.hafenmeisterei",
           "feld": [7, 3],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.hafenmeisterei",
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
           "feld": [7, 3],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "siliconBay.hafenmeisterei",
-          "feld": [7, 3],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.altstadt",
+          "feld": [44, 53],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 8
         }
       ]
     },
     "botMiriam": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.hafen",
+          "feld": [10, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.angelladen",
           "feld": [2, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.angelladen",
-          "feld": [2, 4],
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
+          "feld": [14, 14],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "siliconBay.angelladen",
-          "feld": [2, 4],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.aussen",
+          "feld": [37, 56],
           "tut": "steht"
         },
         {
           "art": "schlaf",
           "von": 0,
           "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 0
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 8
         }
       ]
     },
@@ -5107,69 +5232,107 @@
     },
     "botHerrHartmann": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.aussen",
+          "feld": [19, 48],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.akademie",
           "feld": [16, 3],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 16,
+          "bis": 19,
           "karte": "siliconBay.akademie",
-          "feld": [16, 3],
-          "tut": "steht"
-        },
-        {
-          "art": "nacht",
-          "von": 21,
-          "bis": 22,
-          "karte": "siliconBay.akademie",
-          "feld": [16, 3],
-          "tut": "steht"
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        }
-      ]
-    },
-    "botDavid": {
-      "ort": "siliconBay",
-      "bloecke": [
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "siliconBay.plattenladen",
-          "feld": [11, 4],
+          "feld": [13, 7],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 19,
           "bis": 21,
-          "karte": "siliconBay.plattenladen",
-          "feld": [11, 4],
-          "tut": "steht"
-        },
-        {
-          "art": "nacht",
-          "von": 21,
-          "bis": 1,
-          "karte": "siliconBay.plattenladen",
-          "feld": [11, 4],
+          "karte": "siliconBay.altstadt",
+          "feld": [51, 45],
           "tut": "steht"
         },
         {
           "art": "schlaf",
           "von": 1,
           "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 1
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
+        }
+      ]
+    },
+    "botDavid": {
+      "ort": "siliconBay",
+      "kind": false,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.altstadt",
+          "feld": [42, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
+          "karte": "siliconBay.plattenladen",
+          "feld": [11, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
+          "feld": [17, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.hafen",
+          "feld": [26, 30],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 2,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
@@ -5968,35 +6131,54 @@
     },
     "botWgmTanaka": {
       "ort": "siliconBay",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "siliconBay.aussen",
+          "feld": [23, 48],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "siliconBay.altstadt",
           "feld": [54, 44],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "siliconBay.altstadt",
-          "feld": [54, 44],
+          "von": 16,
+          "bis": 19,
+          "karte": "siliconBay.akademie",
+          "feld": [19, 5],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 1,
-          "karte": "siliconBay.altstadt",
-          "feld": [54, 44],
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "siliconBay.hafen",
+          "feld": [43, 27],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
@@ -6992,6 +7174,23 @@
         {
           "art": "freizeit",
           "von": 9,
+          "bis": 12,
+          "karte": "siliconBay.hafen",
+          "feld": [6, 29],
+          "tut": "steht",
+          "blick": "links"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "siliconBay.altstadt",
+          "feld": [14, 42],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
           "bis": 20,
           "karte": "siliconBay.hafen",
           "feld": [6, 29],
@@ -6999,8 +7198,16 @@
           "blick": "links"
         },
         {
-          "art": "zuhause",
+          "art": "freizeit",
           "von": 20,
+          "bis": 22,
+          "karte": "siliconBay.aussen",
+          "feld": [29, 53],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
           "bis": 0
         },
         {
@@ -7231,6 +7438,23 @@
         {
           "art": "freizeit",
           "von": 9,
+          "bis": 12,
+          "karte": "siliconBay.hafen",
+          "feld": [8, 28],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "siliconBay.altstadt",
+          "feld": [16, 51],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
           "bis": 20,
           "karte": "siliconBay.hafen",
           "feld": [8, 28],
@@ -7238,8 +7462,16 @@
           "blick": "rechts"
         },
         {
-          "art": "zuhause",
+          "art": "freizeit",
           "von": 20,
+          "bis": 22,
+          "karte": "siliconBay.aussen",
+          "feld": [23, 53],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
           "bis": 3
         },
         {
@@ -7261,6 +7493,23 @@
         {
           "art": "freizeit",
           "von": 9,
+          "bis": 12,
+          "karte": "siliconBay.hafen",
+          "feld": [8, 30],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "siliconBay.altstadt",
+          "feld": [34, 51],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
           "bis": 20,
           "karte": "siliconBay.hafen",
           "feld": [8, 30],
@@ -7268,8 +7517,16 @@
           "blick": "rechts"
         },
         {
-          "art": "zuhause",
+          "art": "freizeit",
           "von": 20,
+          "bis": 22,
+          "karte": "siliconBay.aussen",
+          "feld": [19, 53],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
           "bis": 3
         },
         {

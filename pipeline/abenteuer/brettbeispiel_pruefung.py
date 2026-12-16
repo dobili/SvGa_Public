@@ -12,7 +12,10 @@ Prüfarten (Feld ``pruefung`` je Beispiel, ``bild`` = Index in ``bilder``):
 - ``spiess``: ``feld`` greift ``vorne`` an, dahinter auf derselben Linie ``hinten``, dazwischen frei.
 - ``opposition``: Die Könige stehen auf einer Linie oder Reihe mit einem Feld dazwischen.
 - ``quadrat``: Ob der König den Bauern einholt (``faengt``), nach der Regel des Quadrats (Kapitel 8).
-- ``matt``: Im Bild ist Schachmatt. ``zaehlen``: Angreifer und Verteidiger auf ``feld`` (Kapitel 1).
+- ``matt``: Im Bild ist Schachmatt. ``schach``: Die Seite am Zug steht im Schach, ist aber nicht
+  matt. ``patt``: Die Seite am Zug steht nicht im Schach und hat keinen Zug (Regelerklärung
+  Ambroses, 16.12.2026; Regel: Kapitel 0, Schach, Matt und Patt).
+- ``zaehlen``: Angreifer und Verteidiger auf ``feld`` (Kapitel 1).
 - ``springerfarbe``: Die markierten Ziele (Pfeile oder Felder) sind genau die Springerzüge, alle auf
   der anderen Farbe.
 - ``turm_hinter_freibauer``: Turm auf der Linie des Freibauern, dahinter (Tarrasch-Regel, Kapitel 9).
@@ -25,7 +28,8 @@ Prüfarten (Feld ``pruefung`` je Beispiel, ``bild`` = Index in ``bilder``):
   ``differenz`` (Waage, Remisangebot: „ein Bauer mehr“).
 Grundprüfungen für jedes Beispiel: FEN gültig, Züge legal, jeder Pfeil im Bild beginnt auf einer
 Figur und ist ein Angriff oder Zug dieser Figur, oder er setzt einen Pfeil fort (Linie dahinter).
-Ausgenommen sind graue Hilfslinien und der Weg eines Bauern geradeaus nach vorn.
+Ausgenommen sind graue Hilfslinien und der Weg eines Bauern geradeaus nach vorn. Jeder Zielpunkt
+(``ziele`` im Bild, 16.12.2026) ist ein legaler Zug einer Figur des Bildes, gleich welcher Farbe.
 """
 
 import chess
@@ -33,6 +37,25 @@ import chess
 FARBEN = {"gold", "rot", "grau", "gruen", "blau"}
 # Graue Pfeile sind Hilfslinien (Rand des Quadrats im Buch): nur Farbe und Felder zählen.
 HILFSLINIE = "grau"
+
+
+def erreichbar(brett: chess.Board) -> set[str]:
+    """Felder, auf die eine Figur des Bildes legal ziehen kann, gleich welche Farbe am Zug ist.
+
+    Beispiel: Grundstellung → a3 bis h4 (Bauern) und a3, c3, f3, h3 (Springer), dazu Schwarz.
+    """
+    felder: set[str] = set()
+    for farbe in (chess.WHITE, chess.BLACK):
+        kopie = brett.copy(stack=False)
+        kopie.turn = farbe
+        felder |= {chess.square_name(z.to_square) for z in kopie.legal_moves}
+    return felder
+
+
+def ziel_befunde(brett: chess.Board, ziele: list[str]) -> list[str]:
+    """Zielpunkte, die kein Zug einer Figur des Bildes erreicht. Beispiel: Punkt auf e5 ohne Figur dorthin."""
+    moeglich = erreichbar(brett)
+    return [f"Zielpunkt {f} erreicht keine Figur" for f in ziele if f not in moeglich]
 
 
 def stellung(beispiel: dict, nach: int) -> chess.Board:
@@ -252,6 +275,8 @@ def pruefe_art(beispiel: dict, p: dict) -> list[str]:
         "springerfarbe": lambda: pruefe_springerfarbe(brett, p, bild),
         "turm_hinter_freibauer": lambda: pruefe_turm_hinter_freibauer(brett, p),
         "matt": lambda: [] if brett.is_checkmate() else ["Matt: Die Stellung ist kein Matt"],
+        "schach": lambda: [] if brett.is_check() and not brett.is_checkmate() else ["Schach: kein Schach"],
+        "patt": lambda: [] if brett.is_stalemate() else ["Patt: Die Stellung ist kein Patt"],
         "start960": lambda: pruefe_start960(brett),
         "aus_grundstellung": lambda: pruefe_aus_grundstellung(beispiel, p),
         "kandidaten": lambda: pruefe_kandidaten(brett, p, bild),
@@ -280,7 +305,9 @@ def pruefe_beispiel(beispiel: dict) -> list[str]:
         if not 0 <= bild["nach"] <= len(beispiel["zuege"]):
             befunde.append(f"Bild {i}: nach {bild['nach']} Zügen gibt es nicht")
             continue
-        befunde += [f"Bild {i}: {b}" for b in pfeil_befunde(stellung(beispiel, bild["nach"]), bild)]
+        brett_i = stellung(beispiel, bild["nach"])
+        befunde += [f"Bild {i}: {b}" for b in pfeil_befunde(brett_i, bild)]
+        befunde += [f"Bild {i}: {b}" for b in ziel_befunde(brett_i, bild.get("ziele", []))]
     for p in beispiel["pruefung"]:
         befunde += pruefe_art(beispiel, p)
     return [f"{k}: {b}" for b in befunde]

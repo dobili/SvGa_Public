@@ -426,8 +426,8 @@ Der nächste Ausbruch kommt bestimmt. Dann versuchen wir es noch einmal. #sprech
 === bell_unterwegs ===
 {
 - tageszeit == "tag":
-    {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht an einem kleinen Geysir und isst ein Brot, die Uhr in der anderen Hand. #sprecher:erzaehler
-    Mittag. Der Kleine hier bricht alle zwölf Minuten aus, pünktlicher als ich. #sprecher:bell #stimmung:froh
+    {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Rand der Prärie im Gras und isst ein Brot, die Uhr in der anderen Hand. #sprecher:erzaehler
+    Mittag. Hier draußen ist es still, kein Geysir zischt. Um eins wieder bei den Becken. #sprecher:bell #stimmung:froh
 - else:
     {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Fährhaus aus Holz und trägt etwas in ein Heft ein. #sprecher:erzaehler
     Ausbrüche aufschreiben, jeden Tag. Tagsüber bin ich bei den großen Becken. #sprecher:bell #stimmung:froh

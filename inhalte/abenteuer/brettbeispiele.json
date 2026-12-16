@@ -2215,6 +2215,445 @@
           "art": "legal"
         }
       ]
+    },
+    {
+      "kennung": "regelKoenig",
+      "konzept": "König",
+      "konzeptEn": "King",
+      "fen": "k7/8/8/8/3K4/8/8/8 w - - 0 1",
+      "zuege": ["Ke5"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [],
+          "ziele": ["c3", "c4", "c5", "d3", "d5", "e3", "e4", "e5"]
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelDame",
+      "konzept": "Dame",
+      "konzeptEn": "Queen",
+      "fen": "k7/8/8/8/3Q4/8/8/7K w - - 0 1",
+      "zuege": ["Qh8+"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [],
+          "ziele": [
+            "a4",
+            "b4",
+            "c4",
+            "e4",
+            "f4",
+            "g4",
+            "h4",
+            "d1",
+            "d2",
+            "d3",
+            "d5",
+            "d6",
+            "d7",
+            "d8",
+            "a1",
+            "b2",
+            "c3",
+            "e5",
+            "f6",
+            "g7",
+            "h8",
+            "a7",
+            "b6",
+            "c5",
+            "e3",
+            "f2",
+            "g1"
+          ]
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelTurm",
+      "konzept": "Turm",
+      "konzeptEn": "Rook",
+      "fen": "k7/8/8/8/3R4/8/8/7K w - - 0 1",
+      "zuege": ["Rh4"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [],
+          "ziele": [
+            "a4",
+            "b4",
+            "c4",
+            "e4",
+            "f4",
+            "g4",
+            "h4",
+            "d1",
+            "d2",
+            "d3",
+            "d5",
+            "d6",
+            "d7",
+            "d8"
+          ]
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelLaeufer",
+      "konzept": "Läufer",
+      "konzeptEn": "Bishop",
+      "fen": "4k3/8/8/8/8/8/8/2B1K3 w - - 0 1",
+      "zuege": ["Bf4"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [],
+          "ziele": ["d2", "e3", "f4", "g5", "h6", "b2", "a3"]
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelSpringer",
+      "konzept": "Springer",
+      "konzeptEn": "Knight",
+      "fen": "k7/8/8/2PPP3/2PNP3/2PPP3/8/7K w - - 0 1",
+      "zuege": ["Nf5"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [],
+          "ziele": ["b3", "b5", "c2", "c6", "e2", "e6", "f3", "f5"]
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelBauer",
+      "konzept": "Bauer",
+      "konzeptEn": "Pawn",
+      "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+      "zuege": ["e4"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [],
+          "ziele": ["e3", "e4"]
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelBauerSchlagen",
+      "konzept": "Bauer schlägt",
+      "konzeptEn": "Pawn captures",
+      "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+      "zuege": ["exd5"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [],
+          "ziele": ["e5", "d5"]
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelUmwandlung",
+      "konzept": "Umwandlung",
+      "konzeptEn": "Promotion",
+      "fen": "8/4P3/8/8/8/k7/8/4K3 w - - 0 1",
+      "zuege": ["e8=Q"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "e7",
+              "nach": "e8",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelSchach",
+      "konzept": "Schach",
+      "konzeptEn": "Check",
+      "fen": "4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+      "zuege": ["Ra8+"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "a1",
+              "nach": "a8",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "e8",
+              "farbe": "rot"
+            },
+            {
+              "feld": "d7",
+              "farbe": "gruen"
+            },
+            {
+              "feld": "e7",
+              "farbe": "gruen"
+            },
+            {
+              "feld": "f7",
+              "farbe": "gruen"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "schach",
+          "bild": 1
+        }
+      ]
+    },
+    {
+      "kennung": "regelMatt",
+      "konzept": "Schachmatt",
+      "konzeptEn": "Checkmate",
+      "fen": "k7/8/1K6/8/8/8/8/6Q1 w - - 0 1",
+      "zuege": ["Qg8#"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "g1",
+              "nach": "g8",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "matt",
+          "bild": 1
+        }
+      ]
+    },
+    {
+      "kennung": "regelPatt",
+      "konzept": "Patt",
+      "konzeptEn": "Stalemate",
+      "fen": "k7/2Q5/8/8/8/8/8/7K w - - 0 1",
+      "zuege": ["Qb6"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "c7",
+              "nach": "b6",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "a8",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "patt",
+          "bild": 1
+        }
+      ]
+    },
+    {
+      "kennung": "regelRochade",
+      "konzept": "Rochade",
+      "konzeptEn": "Castling",
+      "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+      "zuege": ["O-O"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "e1",
+              "nach": "g1",
+              "farbe": "gold"
+            },
+            {
+              "von": "h1",
+              "nach": "f1",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        },
+        {
+          "nach": 1,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "regelEnPassant",
+      "konzept": "En passant",
+      "konzeptEn": "En passant",
+      "fen": "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",
+      "zuege": ["d5", "exd6"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "d7",
+              "nach": "d5",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        },
+        {
+          "nach": 1,
+          "pfeile": [
+            {
+              "von": "e5",
+              "nach": "d6",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        },
+        {
+          "nach": 2,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
     }
   ]
 }

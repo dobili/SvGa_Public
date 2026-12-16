@@ -425,8 +425,8 @@ The next eruption's sure to come. Then we'll try again. #sprecher:bell #stimmung
 === bell_unterwegs ===
 {
 - tageszeit == "tag":
-    {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing at a small geyser eating a sandwich, a watch in her other hand. #sprecher:erzaehler
-    Lunch. This little one goes off every twelve minutes, more punctual than me. #sprecher:bell #stimmung:froh
+    {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing in the grass at the edge of the prairie, eating a sandwich, a watch in her other hand. #sprecher:erzaehler
+    Lunch. It's quiet out here, no geyser hissing. At one I'm back at the pools. #sprecher:bell #stimmung:froh
 - else:
     {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing at the wooden ferry house, writing something in a notebook. #sprecher:erzaehler
     Logging eruptions, every day. In the daytime I'm by the big pools. #sprecher:bell #stimmung:froh

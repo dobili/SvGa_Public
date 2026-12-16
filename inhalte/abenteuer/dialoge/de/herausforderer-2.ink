@@ -86,6 +86,9 @@ VAR siegeHerausfordererRonja = 0
 VAR partienHerausfordererRonja = 0
 VAR remisHerausfordererRonja = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -103,7 +106,7 @@ VAR remisHerausfordererRonja = 0
 
 === bot_henry_erst ===
 ~ getroffenBotHenry = true
-Auf dem Basketballplatz steht ein Junge, vor ihm liegt ein Ball. Als er dich sieht, grinst er. #sprecher:erzaehler
+{amplatz:Auf dem Basketballplatz steht ein Junge, vor ihm liegt ein Ball.|Ein Junge lässt einen Ball von einer Hand in die andere springen.} Als er dich sieht, grinst er. #sprecher:erzaehler
 Ich bin Henry. Mein Bruder Luis denkt ewig. Ich will dich lieber sofort matt setzen. #sprecher:botHenry #stimmung:laechelt
 Schach, Schach, Schach, und dann Matt. So stell ich mir das vor. #sprecher:botHenry #stimmung:laechelt
 Meistens komm ich gar nicht bis zum ersten Schach. Dann steht mein König plötzlich komisch. #sprecher:botHenry #stimmung:laechelt
@@ -201,7 +204,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_moritz_erst ===
 ~ getroffenBotMoritz = true
-Ein Junge hält ein Heft hoch. Auf dem Umschlag steht in großen Buchstaben: ZUR MITTE! #sprecher:erzaehler
+{amplatz:Ein Junge hält ein Heft hoch. Auf dem Umschlag steht in großen Buchstaben: ZUR MITTE!|Ein Junge sitzt da und hält ein Heft hoch. Auf dem Umschlag steht in großen Buchstaben: ZUR MITTE!} #sprecher:erzaehler
 Ich bin Moritz. Ich hab gelesen, dass man die Figuren zur Mitte bringt. Also mache ich das. #sprecher:botMoritz #stimmung:laechelt
 Springer zur Mitte, Läufer zur Mitte, Bauern zur Mitte. Alles schön in der Mitte. #sprecher:botMoritz #stimmung:laechelt
 Dann steht alles in der Mitte, und ich weiß nicht weiter. Felix aus meiner Schachgruppe auch nicht. #sprecher:botMoritz #stimmung:laechelt
@@ -299,7 +302,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_derya_erst ===
 ~ getroffenBotDerya = true
-Ein Mädchen im lila Pulli tippt mit dem Fuß einen Takt, den nur sie hört. #sprecher:erzaehler
+{amplatz:Ein Mädchen im lila Pulli tippt mit dem Fuß einen Takt, den nur sie hört.|Ein Mädchen im lila Pulli sitzt da und tippt mit dem Fuß einen Takt, den nur sie hört.} #sprecher:erzaehler
 Hey. Derya. Mein Zug kommt erst in einer Stunde. Schach? #sprecher:botDerya #stimmung:laechelt
 Ich suche Gabeln, schneller als alle in meiner Klasse und schneller als mein Cousin Yusuf. Finden ist was anderes. #sprecher:botDerya #stimmung:laechelt
 Nur meine eigenen Fehler sehe ich nicht so schnell. Die sind leiser. #sprecher:botDerya #stimmung:laechelt
@@ -397,7 +400,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_jakob_erst ===
 ~ getroffenBotJakob = true
-Ein junger Mann kommt vom Obststand herüber und zählt halblaut Äpfel auf. Dann holt er ein kleines Brett hervor. #sprecher:erzaehler
+{amplatz:Ein junger Mann kommt vom Obststand herüber und zählt halblaut Äpfel auf. Dann holt er ein kleines Brett hervor.|Ein junger Mann zählt halblaut etwas an den Fingern ab. Dann holt er ein kleines Brett hervor.} #sprecher:erzaehler
 Ich bin Jakob und wohne mit Pia und Ella am Markt. Ich mag es, wenn das Brett leer wird. #sprecher:botJakob #stimmung:laechelt
 Am liebsten tauschen, tauschen, tauschen, bis nur noch Könige und Bauern übrig sind. Dann wär ich gut. #sprecher:botJakob #stimmung:laechelt
 Nur geht mir vorher meistens was verloren, bevor ich zum Tauschen komme. Stört mich aber nicht. #sprecher:botJakob #stimmung:laechelt
@@ -495,7 +498,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_rolf_erst ===
 ~ getroffenBotRolf = true
-Zwischen den Bäumen steht ein Mann mit Notizbuch und schaut in die Baumkronen. #sprecher:erzaehler
+{amplatz:Zwischen den Bäumen steht ein Mann mit Notizbuch und schaut in die Baumkronen.|Ein Mann mit Notizbuch schaut den Vögeln nach.} #sprecher:erzaehler
 Ah, Gesellschaft. Rolf. Ich suche gerade den schönsten Zug der Welt. #sprecher:botRolf #stimmung:laechelt
 Meine Tochter Lina marschiert vorneweg, ich träume hinterher. Von einem Damenopfer und Matt mit einem Bauern. #sprecher:botRolf #stimmung:laechelt
 Leider finde ich meistens nur den schönen Zug. Den stillen, der gewinnt, sehe ich nie. #sprecher:botRolf #stimmung:laechelt
@@ -593,7 +596,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_herr_wolff_erst ===
 ~ getroffenBotHerrWolff = true
-Ein älterer Herr mit Gartenschere nickt dir über die Hecke zu. #sprecher:erzaehler
+{amplatz:Ein älterer Herr mit Gartenschere nickt dir über die Hecke zu.|Ein älterer Herr mit Strohhut nickt dir freundlich zu.} #sprecher:erzaehler
 {tageszeit == "morgen":Wolff, guten Morgen.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, guten Abend.|Wolff, guten Tag.}} Mein Urgroßvater kam vor hundert Jahren aus Deutschland hierher. #sprecher:botHerrWolff #stimmung:laechelt
 Im Koffer hatte er drei Hemden und ein Schachbrett. Das Brett hab ich noch. #sprecher:botHerrWolff #stimmung:laechelt
 Ich spiele ohne Kniffe, einfach drauflos. Mein Enkel Tom stürmt los, ich nicht. #sprecher:botHerrWolff #stimmung:laechelt
@@ -691,7 +694,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_felix_erst ===
 ~ getroffenBotFelix = true
-Ein Junge murmelt Züge vor sich hin: Springer f3, Läufer c4, kurze Rochade. #sprecher:erzaehler
+{amplatz:Ein Junge murmelt Züge vor sich hin: Springer f3, Läufer c4, kurze Rochade.|Ein Junge zählt an den Fingern Züge ab: Springer f3, Läufer c4, kurze Rochade.} #sprecher:erzaehler
 Oh, hallo. Felix. Ich lerne gerade Eröffnungen auswendig. Zehn Züge weit. #sprecher:botFelix #stimmung:laechelt
 Die ersten zehn Züge spiele ich wie ein Großmeister. Sagt jedenfalls Moritz. #sprecher:botFelix #stimmung:laechelt
 Danach weiß ich nicht mehr so genau. Dann ziehe ich lieber was Ruhiges. #sprecher:botFelix #stimmung:laechelt
@@ -789,7 +792,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_ronja_erst ===
 ~ getroffenBotRonja = true
-Eine junge Frau steht am Ufer, neben sich eine Angel. Die Pose treibt still auf dem Wasser. #sprecher:erzaehler
+{amplatz:Eine junge Frau steht am Ufer, neben sich eine Angel. Die Pose treibt still auf dem Wasser.|Eine junge Frau mit einer Angel über der Schulter nickt dir zu.} #sprecher:erzaehler
 Pst. Die Fische hören alles. Ich bin Ronja. #sprecher:botRonja #stimmung:laechelt
 Beim Angeln lernt man warten. Meine Freundin Clara lernt das nie. #sprecher:botRonja #stimmung:laechelt
 Ich will verteidigen und warten, bis du etwas versuchst. Nur vergesse ich beim Warten manchmal, wo meine Dame steht. #sprecher:botRonja #stimmung:laechelt

@@ -86,6 +86,9 @@ VAR siegeHerausfordererRonja = 0
 VAR partienHerausfordererRonja = 0
 VAR remisHerausfordererRonja = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -103,7 +106,7 @@ VAR remisHerausfordererRonja = 0
 
 === bot_henry_erst ===
 ~ getroffenBotHenry = true
-On the basketball court a boy stands with a ball at his feet. When he sees you, he grins. #sprecher:erzaehler
+{amplatz:On the basketball court a boy stands with a ball at his feet.|A boy bounces a ball from one hand to the other.} When he sees you, he grins. #sprecher:erzaehler
 I'm Henry. My brother Luis takes forever to think. I'd rather checkmate you right away. #sprecher:botHenry #stimmung:laechelt
 Check, check, check, and then mate. That's how I picture it. #sprecher:botHenry #stimmung:laechelt
 Most of the time I don't even get to the first check. Then my king suddenly stands funny. #sprecher:botHenry #stimmung:laechelt
@@ -201,7 +204,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_moritz_erst ===
 ~ getroffenBotMoritz = true
-A boy holds up a notebook. On the cover, in big letters: TO THE CENTER! #sprecher:erzaehler
+{amplatz:A boy holds up a notebook. On the cover, in big letters: TO THE CENTER!|A boy sits there holding up a notebook. On the cover, in big letters: TO THE CENTER!} #sprecher:erzaehler
 I'm Moritz. I read that you bring your pieces to the center. So that's what I do. #sprecher:botMoritz #stimmung:laechelt
 Knights to the center, bishops to the center, pawns to the center. Everything nicely in the center. #sprecher:botMoritz #stimmung:laechelt
 Then everything's in the center, and I don't know what to do next. Neither does Felix from my chess group. #sprecher:botMoritz #stimmung:laechelt
@@ -299,7 +302,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_derya_erst ===
 ~ getroffenBotDerya = true
-A girl in a purple sweater taps her foot to a beat only she can hear. #sprecher:erzaehler
+{amplatz:A girl in a purple sweater taps her foot to a beat only she can hear.|A girl in a purple sweater sits there tapping her foot to a beat only she can hear.} #sprecher:erzaehler
 Hey. Derya. My train doesn't come for an hour. Chess? #sprecher:botDerya #stimmung:laechelt
 I hunt for forks faster than anyone in my class, and faster than my cousin Yusuf. Finding them is another thing. #sprecher:botDerya #stimmung:laechelt
 It's just my own mistakes I don't see as fast. They're quieter. #sprecher:botDerya #stimmung:laechelt
@@ -397,7 +400,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_jakob_erst ===
 ~ getroffenBotJakob = true
-A young man comes over from the fruit stand, counting apples under his breath. Then he pulls out a small board. #sprecher:erzaehler
+{amplatz:A young man comes over from the fruit stand, counting apples under his breath. Then he pulls out a small board.|A young man counts something off on his fingers under his breath. Then he pulls out a small board.} #sprecher:erzaehler
 I'm Jakob, and I live with Pia and Ella by the market. I like it when the board empties out. #sprecher:botJakob #stimmung:laechelt
 Ideally trade, trade, trade, until only kings and pawns are left. Then I'd be good. #sprecher:botJakob #stimmung:laechelt
 Only, I usually lose something before I get round to trading. Doesn't bother me, though. #sprecher:botJakob #stimmung:laechelt
@@ -495,7 +498,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_rolf_erst ===
 ~ getroffenBotRolf = true
-Among the trees stands a man with a notebook, gazing up into the treetops. #sprecher:erzaehler
+{amplatz:Among the trees stands a man with a notebook, gazing up into the treetops.|A man with a notebook is watching the birds.} #sprecher:erzaehler
 Ah, company. Rolf. I'm searching for the most beautiful move in the world. #sprecher:botRolf #stimmung:laechelt
 My daughter Lina marches up ahead, and I dream along behind. Of a queen sacrifice and mate with a pawn. #sprecher:botRolf #stimmung:laechelt
 Unfortunately I usually only find the beautiful move. The quiet one that wins, I never see. #sprecher:botRolf #stimmung:laechelt
@@ -593,7 +596,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_herr_wolff_erst ===
 ~ getroffenBotHerrWolff = true
-An elderly gentleman with garden shears nods to you over the hedge. #sprecher:erzaehler
+{amplatz:An elderly gentleman with garden shears nods to you over the hedge.|An elderly gentleman in a straw hat gives you a friendly nod.} #sprecher:erzaehler
 {tageszeit == "morgen":Wolff, good morning.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, good evening.|Wolff, good day.}} My great-grandfather came here from Germany a hundred years ago. #sprecher:botHerrWolff #stimmung:laechelt
 In his suitcase he had three shirts and a chessboard. I still have the board. #sprecher:botHerrWolff #stimmung:laechelt
 I play without tricks, I just go for it. My grandson Tom charges ahead; I don't. #sprecher:botHerrWolff #stimmung:laechelt
@@ -691,7 +694,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_felix_erst ===
 ~ getroffenBotFelix = true
-A boy mutters moves to himself: knight f3, bishop c4, short castling. #sprecher:erzaehler
+{amplatz:A boy mutters moves to himself: knight f3, bishop c4, short castling.|A boy counts moves off on his fingers: knight f3, bishop c4, short castling.} #sprecher:erzaehler
 Oh, hi. Felix. I'm memorizing openings. Ten moves deep. #sprecher:botFelix #stimmung:laechelt
 The first ten moves I play like a grandmaster. At least that's what Moritz says. #sprecher:botFelix #stimmung:laechelt
 After that I'm not so sure. Then I'd rather play something quiet. #sprecher:botFelix #stimmung:laechelt
@@ -789,7 +792,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_ronja_erst ===
 ~ getroffenBotRonja = true
-A young woman stands on the bank, a fishing rod beside her. The float drifts quietly on the water. #sprecher:erzaehler
+{amplatz:A young woman stands on the bank, a fishing rod beside her. The float drifts quietly on the water.|A young woman with a fishing rod over her shoulder gives you a nod.} #sprecher:erzaehler
 Shh. The fish hear everything. I'm Ronja. #sprecher:botRonja #stimmung:laechelt
 Fishing teaches you to wait. My friend Clara never learns that. #sprecher:botRonja #stimmung:laechelt
 I want to defend and wait until you try something. Only, while I'm waiting I sometimes forget where my queen is. #sprecher:botRonja #stimmung:laechelt

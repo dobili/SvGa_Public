@@ -54,6 +54,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR tageszeit = "tag"
+VAR hierKarte = ""
 
 // ---------------------------------------------------------------- Mr. Abernathy
 
@@ -480,6 +482,6 @@ Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stim
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === skater_jo_unterwegs ===
-{ablauf == "nacht": Jo sits in a booth at the diner, the board under the table, eating fries one at a time.|Jo sits on a bench at the edge of the park, the board across her knees, tightening an axle.} #sprecher:erzaehler
-Quitting time for the wheels. #sprecher:skaterJo #stimmung:laechelt
+{hierKarte == "mapleFalls.diner": Jo sits in the diner, the board under her chair, eating fries one at a time.|Jo sits on a bench at the edge of the park, the board across her knees, tightening an axle.} #sprecher:erzaehler
+{tageszeit == "tag":Lunch break for the wheels. Back at it soon.|Quitting time for the wheels.} #sprecher:skaterJo #stimmung:laechelt
 -> END

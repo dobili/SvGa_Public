@@ -125,6 +125,10 @@ VAR nadelRiverton = 0
 VAR nadelSiliconBay = 0
 VAR vorrundeGeschafft = false
 
+// Ortstreue (Tagesabläufe, 16.12.2026): Die Clique zieht nachmittags vor den Handyladen und abends
+// vor den Bahnhof; die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht.
+VAR amplatz = true
+
 === function ambroseFehlt() ===
 ~ return not ersteLektionBesprochen or abschiedGesehen or (tiefpunktGesehen and not versoehnungGesehen)
 
@@ -217,7 +221,7 @@ Nettes Schach hat gewonnen. Das kleb ich ein, mit extra viel Glitzer. #sprecher:
 ~ bullyZaneAngesprochen = bullyZaneAngesprochen + 1
 {angesprochen:Ein Junge im schwarzen Kapuzenpulli stellt sich dir in den Weg, das Handy in der Hand.|Der Junge im schwarzen Kapuzenpulli sieht nicht mal vom Handy auf.} #sprecher:erzaehler
 // Clique zu dritt (Auftrag des Autors, 14.12.2026): Dante und Jojo stehen neben Zane in der Halle.
-Dante und Jojo lachen hinter ihm. Jojo hält das Handy auf dich. #sprecher:erzaehler
+{amplatz:Dante und Jojo lachen hinter ihm. Jojo hält das Handy auf dich.|Dante und Jojo lachen neben ihm. Jojo hält das Handy auf dich.} #sprecher:erzaehler
 // Plausibilität Akt 2 (11.12.2026): Zane weiß Club und Glitzerheft, weil er hinsieht: Nadel an der
 // Jacke, Juno daneben oder vorhin mit {held} am Bahnhof.
 Maple Falls, steht auf der Nadel an deiner Jacke. Du bist aus dem Club da. Die mit der Bedenkzeit. #sprecher:zane #stimmung:lacht
@@ -631,7 +635,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - nadelRiverton > 0 and bullyDanteAngesprochen <= 3: Club-Schach, gähn. Eine Nadel fürs Langsamspielen. #sprecher:dante #stimmung:spoettisch
 - else: {~Premoves, Bruder. Ich denk nicht nach, ich zieh.|Du rechnest noch? Ich bin schon drei Züge weiter.|Bullet ist Schach für Leute mit Reflexen. Dein Club spielt Schach für Rentner.} #sprecher:dante #stimmung:spoettisch
 }
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+{amplatz:Du denkst an die langen Partien im Club. Langweilig war keine davon.|Du denkst an die langen Partien im Club. Keine davon war langweilig.} #sprecher:erzaehler
 -> dante_angebot
 
 === dante_angebot ===
@@ -696,7 +700,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - nadelRiverton > 0 and bullyJojoAngesprochen <= 3: Gratuliere zur Nadel. Hat ja nur drei Stunden gedauert. #sprecher:jojo #stimmung:spoettisch
 - else: {~Du hast noch zwei Minuten? Ich hab genug für drei Partien.|Normales Schach ist wie Hausaufgaben. Mit Uhr ist es ein Spiel.|Dein Club trinkt Tee zwischen den Zügen, oder?} #sprecher:jojo #stimmung:spoettisch
 }
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+{amplatz:Du denkst an die langen Partien im Club. Langweilig war keine davon.|Du denkst an die langen Partien im Club. Keine davon war langweilig.} #sprecher:erzaehler
 -> jojo_angebot
 
 === jojo_angebot ===

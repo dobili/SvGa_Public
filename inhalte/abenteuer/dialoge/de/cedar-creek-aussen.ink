@@ -66,6 +66,7 @@ VAR basarGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+VAR hierKarte = ""
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefKetteringZugestellt diese Datei (kettering_brief).
 VAR saeckeBriefe = false
@@ -661,6 +662,7 @@ Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCe
 // mit eigener Kennung „kettering“ (noch ohne Porträt). Einstieg: Wahl in bus_zurueck.
 
 === kettering ===
+{not amplatz: -> kettering_unterwegs}
 // Lektorat der Lesefassung, 17.11.2026: Am Samstagmorgen kommt zuerst der Bus mit dem Team. Sonst las
 // Mr. Kettering an der Haltestelle Zeitung, und gleich darauf klapperte sein Bus erst heran.
 {nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt}
@@ -674,6 +676,15 @@ Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCe
 
 // Abenteuer 4 (docs/spiel/34_Nach_dem_Abspann.md): Der Brief aus Mr. Teagues Postsack ging an
 // Amos Kettering, den Landvermesser, der die Strecke abgesteckt hat. Er wusste schon: „Fährt doch.“
+
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Mr. Kettering macht mittags Pause auf der
+// Stammbank am Platz und liest nachmittags eine Viertelstunde Zeitung in der Bibliothek. Seine
+// Story-Momente (Team kommt, Brief) halten ihn mit fest_wenn an der Haltestelle.
+=== kettering_unterwegs ===
+{hierKarte == "cedarCreek.bibliothek":Mr. Kettering steht im Lesesaal und liest die Zeitung von hinten nach vorn, die Mütze in den Nacken geschoben.|Mr. Kettering steht neben der Bank am Platz und isst ein Brot aus Butterbrotpapier.} #sprecher:erzaehler
+{hierKarte == "cedarCreek.bibliothek":Zehn Minuten Zeitung. Die Strecke kenne ich auswendig, die Nachrichten nicht.|Mittagspause. Der Bus wartet, der kann das.} #sprecher:kettering #stimmung:laechelt
+-> END
+
 === kettering_brief ===
 ~ briefKetteringZugestellt = true
 Du hältst Mr. Kettering den Brief hin. Er schiebt die Mütze zurück und liest die Adresse zweimal. #sprecher:erzaehler #gehe:held>kettering
@@ -756,9 +767,9 @@ Für mich! #sprecher:ivy #stimmung:bitter
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === zwillinge_unterwegs ===
 // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 12): Die Bank hat einen Platz; Jonah steht daneben.
-Die Zwillinge sind an der Bank am Bach. Ivy lässt die Beine baumeln, Jonah zählt Boote. #sprecher:erzaehler
-Heute gewinnt keiner. Wir haben ausgemacht: unentschieden bis morgen. #sprecher:ivy #stimmung:lacht
-Bis morgen früh. #sprecher:jonah #stimmung:laechelt
+{hierKarte == "cedarCreek.waschsalon":Die Zwillinge sitzen im Waschsalon auf der Wartebank und lesen zusammen ein Comicheft. Jeder hält eine Seite fest.|Die Zwillinge sind an der Bank am Bach. Ivy lässt die Beine baumeln, Jonah zählt Boote.} #sprecher:erzaehler
+{hierKarte == "cedarCreek.waschsalon":Wir lesen um die Wette. Wer zuerst umblättern will, hat verloren.|Heute gewinnt keiner. Wir haben ausgemacht: unentschieden bis morgen.} #sprecher:ivy #stimmung:lacht
+{hierKarte == "cedarCreek.waschsalon":Ich will umblättern.|Bis morgen früh.} #sprecher:jonah #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt rosa zu manchen Stunden
@@ -766,6 +777,6 @@ Bis morgen früh. #sprecher:jonah #stimmung:laechelt
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === rosa_unterwegs ===
-Rosa sitzt auf der Bank am Bach und sieht aufs dunkle Wasser. #sprecher:erzaehler
+{hierKarte == "cedarCreek.waschsalon":Rosa sitzt im Waschsalon auf der Wartebank und sieht der Trommel beim Drehen zu.|Rosa sitzt auf der Bank am Bach und sieht aufs dunkle Wasser.} #sprecher:erzaehler
 Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 -> END

@@ -69,6 +69,7 @@ VAR wegCedarRivertonTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR hierKarte = ""
 
 // ---------------------------------------------------------------- Mrs. Fenwick
 
@@ -436,8 +437,8 @@ Have another look; the next freight train is coming soon. #sprecher:rosalind #st
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === fenwick_unterwegs ===
-Mrs. Fenwick sits on a log bench, her backpack beside her, peeling an apple with a pocketknife. #sprecher:erzaehler
-Hikers need to sit too. Otherwise you just arrive and see nothing. #sprecher:fenwick #stimmung:laechelt
+{hierKarte == "wegCedarRiverton.bahndamm":Mrs. Fenwick stands by the embankment, her backpack on, peeling an apple with a pocketknife.|Mrs. Fenwick sits on a log bench, her backpack beside her, peeling an apple with a pocketknife.} #sprecher:erzaehler
+{hierKarte == "wegCedarRiverton.bahndamm":At noon I walk as far as the tracks and back. Once a day you want to see something move.|Hikers need to sit too. Otherwise you just arrive and see nothing.} #sprecher:fenwick #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt schaffner zu manchen Stunden

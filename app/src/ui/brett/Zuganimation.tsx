@@ -29,11 +29,13 @@ function Gleiten({
   gedreht,
   satz,
   farbe,
+  dauer,
 }: {
   bewegung: Bewegung;
   gedreht: boolean;
   satz: Figurensatz;
   farbe: string;
+  dauer: number;
 }) {
   const figur = useRef<SVGGElement>(null);
   const spur = useRef<(SVGGElement | null)[]>([]);
@@ -44,7 +46,7 @@ function Gleiten({
     if (!start || !ziel) return;
     // Im SVG gelten Bildpunkte der CSS-Verschiebung als Einheiten des Brettes.
     const weg = `translate(${start.x - ziel.x}px, ${start.y - ziel.y}px)`;
-    const gleiten = { duration: ZUG_ANIMATION_MS, easing: "ease-out", fill: "both" } as const;
+    const gleiten = { duration: dauer, easing: "ease-out", fill: "both" } as const;
     spiele(figur.current, [{ transform: weg }, { transform: "translate(0px, 0px)" }], gleiten);
     spur.current.forEach((bild, i) => {
       const durchsicht = SPUR_DURCHSICHT[i] ?? 0;
@@ -90,13 +92,23 @@ export function Zuganimation({
   gedreht,
   satz,
   farbe,
+  dauer = ZUG_ANIMATION_MS,
 }: {
   laufend: readonly Bewegung[];
   gedreht: boolean;
   satz: Figurensatz;
   farbe: string;
+  /** Dauer des Gleitens (ms); das Brettbeispiel im Dialog gleitet langsamer (16.12.2026). */
+  dauer?: number;
 }) {
   return laufend.map((b) => (
-    <Gleiten key={`${b.von}${b.nach}`} bewegung={b} gedreht={gedreht} satz={satz} farbe={farbe} />
+    <Gleiten
+      key={`${b.von}${b.nach}`}
+      bewegung={b}
+      gedreht={gedreht}
+      satz={satz}
+      farbe={farbe}
+      dauer={dauer}
+    />
   ));
 }

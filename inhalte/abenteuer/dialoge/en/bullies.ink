@@ -125,6 +125,10 @@ VAR nadelRiverton = 0
 VAR nadelSiliconBay = 0
 VAR vorrundeGeschafft = false
 
+// Ortstreue (Tagesabläufe, 16.12.2026): Die Clique zieht nachmittags vor den Handyladen und abends
+// vor den Bahnhof; die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht.
+VAR amplatz = true
+
 === function ambroseFehlt() ===
 ~ return not ersteLektionBesprochen or abschiedGesehen or (tiefpunktGesehen and not versoehnungGesehen)
 
@@ -217,7 +221,7 @@ Nice chess won. I'm gluing this in, with extra glitter. #sprecher:juno #stimmung
 ~ bullyZaneAngesprochen = bullyZaneAngesprochen + 1
 {angesprochen:A boy in a black hoodie steps into your path, phone in hand.|The boy in the black hoodie doesn't even look up from his phone.} #sprecher:erzaehler
 // Clique zu dritt (Auftrag des Autors, 14.12.2026): Dante und Jojo stehen neben Zane in der Halle.
-Dante and Jojo laugh behind him. Jojo holds a phone up at you. #sprecher:erzaehler
+{amplatz:Dante and Jojo laugh behind him. Jojo holds a phone up at you.|Dante and Jojo laugh beside him. Jojo holds a phone up at you.} #sprecher:erzaehler
 // Plausibility act 2 (11.12.2026): Zane knows club and glitter notebook because he looks: the pin
 // on the jacket, Juno next to {held} or seen with {held} at the station earlier.
 Maple Falls, says the pin on your jacket. You're from that club. The ones with all the thinking time. #sprecher:zane #stimmung:lacht
@@ -631,7 +635,7 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 - nadelRiverton > 0 and bullyDanteAngesprochen <= 3: Club chess, yawn. A pin for playing slowly. #sprecher:dante #stimmung:spoettisch
 - else: {~Premoves, bro. I don't think, I move.|You're still calculating? I'm three moves ahead.|Bullet is chess for people with reflexes. Your club plays chess for retirees.} #sprecher:dante #stimmung:spoettisch
 }
-You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+{amplatz:You think of the long games at the club. None of them was boring.|You think of the long games at the club. Not one of them was boring.} #sprecher:erzaehler
 -> dante_angebot
 
 === dante_angebot ===
@@ -696,7 +700,7 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 - nadelRiverton > 0 and bullyJojoAngesprochen <= 3: Congrats on the pin. Only took three hours. #sprecher:jojo #stimmung:spoettisch
 - else: {~You've got two minutes left? I've got enough for three games.|Normal chess is like homework. With a clock it's a game.|Your club drinks tea between moves, right?} #sprecher:jojo #stimmung:spoettisch
 }
-You think of the long games at the club. None of them was boring. #sprecher:erzaehler
+{amplatz:You think of the long games at the club. None of them was boring.|You think of the long games at the club. Not one of them was boring.} #sprecher:erzaehler
 -> jojo_angebot
 
 === jojo_angebot ===

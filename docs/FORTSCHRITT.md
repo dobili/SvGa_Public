@@ -1,3 +1,10 @@
+Stand: 16.12.2026 vormittags (Haupt-Chat): **0.3.223** auf beta, alle Prüfungen lokal grün (pytest
+3108, vitest 5648). Regelerklärung bei Ambrose (S1, Wunsch des Autors): erste Frage „Kennst du die
+Regeln?“, bei Nein oder „ein bisschen“ Menü mit Gangarten, Ziel (Schach, Matt, Patt), Rochade, en
+passant an 13 animierten Brettbeispielen, Startstärke 400/500 (schaetzeEinsteiger), später jederzeit
+„Erklär mir die Regeln noch mal“. Tagesabläufe Akt 3 vollständig (S2: Desert Springs, Pelikaninsel,
+Wege, Sternwarte). Als Nächstes Akt 4 (S2).
+
 Stand: 16.12.2026 morgens (Haupt-Chat): **0.3.222** auf beta, alle Prüfungen lokal grün (pytest
 3107, vitest 5609). Grabstein ohne Namen neu (Variante B des Autors, 40 % kleiner, 8×8-Brett, Maske
 vom Verifizierer). Tagesablauf mit Leben (Auftrag des Autors 16.12.): Akt 1 und 2 vollständig (S1,

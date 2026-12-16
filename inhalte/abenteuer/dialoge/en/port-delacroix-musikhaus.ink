@@ -269,6 +269,18 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === blaeser_unterwegs ===
-The trombonist is sitting on the bench in the gym, her trombone across her knees, watching the children chase each other round the boards. #sprecher:erzaehler
-Miss Odile says I'm not allowed to practice in here. So I listen. That's music too. #sprecher:blaeser #stimmung:lacht
+{
+- tageszeit == "morgen":
+    The trombonist is standing under a lamp, warming up very quietly, breath without a note. #sprecher:erzaehler
+    Mornings, only air. The notes come later. #sprecher:blaeser #stimmung:lacht
+- tageszeit == "tag":
+    The trombonist is standing in the coffee shop, the trombone in its case beside her, eating a croissant. #sprecher:erzaehler
+    Lunch. Nobody plays trombone with their mouth full. #sprecher:blaeser #stimmung:lacht
+- tageszeit == "abend":
+    The trombonist is sitting on the bench in the gym, her trombone across her knees, watching the children chase each other round the boards. #sprecher:erzaehler
+    Miss Odile says I'm not allowed to practice in here. So I listen. That's music too. #sprecher:blaeser #stimmung:lacht
+- else:
+    The trombonist is sitting on the bench in the gym, her trombone across her knees. The gym is dark and quiet. #sprecher:erzaehler
+    At night I practice in my head. Nobody tells me off there. #sprecher:blaeser #stimmung:lacht
+}
 -> END

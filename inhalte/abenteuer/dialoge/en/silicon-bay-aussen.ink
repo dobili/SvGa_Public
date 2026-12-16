@@ -447,7 +447,7 @@ He pulls a heavy boat battery out from under the counter. #sprecher:erzaehler
     Dash stands at the harbor, the delivery bike against a bollard, watching the fishermen unload. #sprecher:erzaehler
     My shift starts soon. Some fresh air first. #sprecher:dash #stimmung:lacht
 - tageszeit == "tag":
-    Dash stands at the fountain in the old town, drinking from his cupped hand. #sprecher:erzaehler
+    Dash stands in the shade in the old town, drinking from a water bottle. #sprecher:erzaehler
     Lunch break. The bike's waiting at the food truck. #sprecher:dash #stimmung:lacht
 - tageszeit == "abend":
     Dash sits on a bench further down the street, the delivery bike leaning against it, counting his tips. #sprecher:erzaehler

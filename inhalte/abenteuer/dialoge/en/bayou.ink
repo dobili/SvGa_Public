@@ -15,6 +15,8 @@ EXTERNAL gibFund(kennung)
 
 // Plausibilität Nebenquests (11.12.2026): Nebel nur morgens (Theron: „Morgens, wenn der Nebel liegt“); die App setzt tageszeit.
 VAR tageszeit = "tag"
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR hatGummistiefel = false
 VAR theronGetroffen = false
 VAR varianteNebelschachGelernt = false
@@ -36,6 +38,7 @@ VAR finchFiguren = 0
 VAR abschiedGesehen = false
 
 === theron ===
+{not amplatz: -> theron_unterwegs}
 {theronGetroffen: -> theron_alltag}
 ~ theronGetroffen = true
 A flat airboat with a giant propeller is tied up at the dock. A man in sunglasses waves. #sprecher:erzaehler
@@ -120,6 +123,7 @@ The airboat takes you back to the quay at Port Delacroix. #sprecher:erzaehler
 // Ambroses Seite (Begegnung bayou.hausboot).
 
 === pepe ===
+{not amplatz: -> pepe_unterwegs}
 {
 - hausbootErledigt: -> pepe_danach
 - ausgangBayouHausboot != "" and ausgangBayouHausboot != "abgebrochen": -> pepe_nach_partie
@@ -241,5 +245,31 @@ A little tin finch hangs from the fish trap at the dock. Stuck between the meshe
     A square is burned into the base of the pawn. #sprecher:erzaehler
 - else:
     A square is burned into the base of the pawn. Who hides chess pieces in fish traps? #sprecher:ambrose #stimmung:ueberrascht
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== theron_unterwegs ===
+{
+- tageszeit == "tag":
+    {theronGetroffen:Theron|A man in sunglasses} is standing at the table in the crawfish shack, peeling crawfish. #sprecher:erzaehler
+    Lunch. Peeling crawfish is like fog chess: you feel more than you see. #sprecher:theron #stimmung:laechelt
+- else:
+    {theronGetroffen:Theron|A man in sunglasses} is standing at the far end of the jetty, watching the evening mist. #sprecher:erzaehler
+    The propeller's asleep. Tomorrow morning in the fog again. #sprecher:theron #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== pepe_unterwegs ===
+{
+- tageszeit == "morgen":
+    {pepeGetroffen:Pépé|An old man} is standing by the rowboat, tipping rainwater out of a tin can. #sprecher:erzaehler
+    This boat's leaked for forty years. So have I. Later at the houseboat. #sprecher:pepe #stimmung:bitter
+- else:
+    {pepeGetroffen:Pépé|An old man} is standing in the crawfish shack eating cornbread out of his hand. #sprecher:erzaehler
+    Lunch. Then back to the houseboat. #sprecher:pepe #stimmung:bitter
 }
 -> END

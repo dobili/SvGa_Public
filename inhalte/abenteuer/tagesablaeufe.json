@@ -5,15 +5,51 @@
     "abe": {
       "ort": "wegGhostCapital",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "wegGhostCapital.waerterhaus",
+          "feld": [7, 5],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 10,
+          "bis": 12,
           "karte": "wegGhostCapital.leuchtturm",
           "feld": [68, 15],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "wegGhostCapital.seeufer",
+          "feld": [13, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 14,
+          "bis": 21,
+          "karte": "wegGhostCapital.leuchtturm",
+          "feld": [68, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 5,
+          "karte": "wegGhostCapital.leuchtturm",
+          "feld": [68, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
@@ -406,16 +442,61 @@
     "bell": {
       "ort": "wegSummitCrossroads",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 8,
+          "karte": "wegSummitCrossroads.geysirbecken",
+          "feld": [1, 14],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 8,
+          "bis": 12,
           "karte": "wegSummitCrossroads.geysirbecken",
           "feld": [20, 62],
-          "tut": "steht",
-          "blick": "oben"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegSummitCrossroads.geysirbecken",
+          "feld": [1, 61],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 19,
+          "karte": "wegSummitCrossroads.geysirbecken",
+          "feld": [20, 62],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "wegSummitCrossroads.geysirbecken",
+          "feld": [1, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 7
         }
       ]
     },
@@ -2053,20 +2134,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 10,
-          "karte": "wegDesertSummit.diner",
-          "feld": [75, 10],
-          "tut": "steht",
-          "blick": "unten"
+          "bis": 8,
+          "karte": "wegDesertSummit.gastraum",
+          "feld": [7, 3],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
-          "von": 10,
+          "von": 8,
+          "bis": 12,
+          "karte": "wegDesertSummit.diner",
+          "feld": [75, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegDesertSummit.gastraum",
+          "feld": [3, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 18,
           "karte": "wegDesertSummit.diner",
           "feld": [75, 10],
-          "tut": "steht",
-          "blick": "unten"
+          "tut": "steht"
         },
         {
           "art": "freizeit",
@@ -2077,12 +2172,9 @@
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 0,
-          "karte": "wegDesertSummit.diner",
-          "feld": [7, 19],
-          "tut": "sitzt"
+          "bis": 0
         },
         {
           "art": "schlaf",
@@ -2090,12 +2182,9 @@
           "bis": 3
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 3,
-          "bis": 6,
-          "karte": "wegDesertSummit.diner",
-          "feld": [7, 19],
-          "tut": "sitzt"
+          "bis": 6
         }
       ]
     },
@@ -3581,16 +3670,53 @@
     "mags": {
       "ort": "wegDesertSummit",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 9,
+          "karte": "wegDesertSummit.diner",
+          "feld": [4, 20],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 9,
+          "bis": 12,
           "karte": "wegDesertSummit.hinterzimmer",
           "feld": [3, 6],
-          "tut": "steht",
-          "blick": "oben"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegDesertSummit.gastraum",
+          "feld": [7, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 22,
+          "karte": "wegDesertSummit.hinterzimmer",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 22,
+          "bis": 1
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
@@ -3693,18 +3819,43 @@
     "mo": {
       "ort": "capitalArena",
       "kind": false,
-      "ohne_schlaf": "dienst",
+      "questorte": ["capitalArena.ubahnhof"],
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 10,
+          "bis": 11,
+          "karte": "capitalArena.innenstadt",
+          "feld": [26, 39],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "capitalArena.innenstadt",
+          "feld": [26, 38],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 14,
+          "bis": 4,
           "karte": "capitalArena.ubahnhof",
           "feld": [18, 10],
           "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 4,
+          "bis": 7
+        },
+        {
+          "art": "zuhause",
+          "von": 7,
+          "bis": 10
         }
-      ],
-      "questorte": ["capitalArena.ubahnhof"]
+      ]
     },
     "mutter": {
       "ort": "mapleFalls",
@@ -3826,18 +3977,35 @@
     "odette": {
       "ort": "wegGhostCapital",
       "kind": false,
+      "questorte": ["wegGhostCapital.leuchtturm"],
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 7,
+          "bis": 9,
+          "karte": "wegGhostCapital.seeufer",
+          "feld": [18, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "wegGhostCapital.leuchtturm",
           "feld": [78, 14],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegGhostCapital.leuchtturm",
+          "feld": [19, 9],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "wegGhostCapital.leuchtturm",
           "feld": [78, 14],
@@ -3865,15 +4033,11 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "wegGhostCapital.seeufer",
-          "feld": [108, 19],
-          "tut": "sitzt"
+          "bis": 7
         }
-      ],
-      "questorte": ["wegGhostCapital.leuchtturm"]
+      ]
     },
     "odile": {
       "ort": "portDelacroix",
@@ -4225,54 +4389,56 @@
     "pepe": {
       "ort": "bayou",
       "kind": false,
+      "questorte": ["bayou.steg"],
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 7,
+          "bis": 9,
           "karte": "bayou.steg",
-          "feld": [8, 13],
+          "feld": [3, 31],
           "tut": "steht"
         },
         {
           "art": "arbeit",
-          "von": 10,
-          "bis": 18,
+          "von": 9,
+          "bis": 12,
           "karte": "bayou.steg",
           "feld": [8, 13],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 18,
+          "von": 12,
+          "bis": 13,
+          "karte": "bayou.krebshuette",
+          "feld": [6, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 21,
           "karte": "bayou.steg",
           "feld": [8, 13],
           "tut": "steht"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 23,
-          "karte": "bayou.steg",
-          "feld": [8, 13],
-          "tut": "steht"
+          "bis": 0
         },
         {
           "art": "schlaf",
-          "von": 23,
-          "bis": 2
+          "von": 0,
+          "bis": 3
         },
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "bayou.steg",
-          "feld": [8, 13],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 3,
+          "bis": 7
         }
-      ],
-      "questorte": ["bayou.steg"]
+      ]
     },
     "pops": {
       "ort": "riverton",
@@ -4401,15 +4567,31 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 7,
+          "bis": 9,
+          "karte": "ghostTown.laden",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "ghostTown.saloon",
           "feld": [9, 12],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "ghostTown.post",
+          "feld": [4, 4],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "ghostTown.saloon",
           "feld": [9, 12],
@@ -4437,12 +4619,9 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "ghostTown.saloon",
-          "feld": [5, 10],
-          "tut": "sitzt"
+          "bis": 7
         }
       ]
     },
@@ -4461,14 +4640,30 @@
         {
           "art": "arbeit",
           "von": 9,
-          "bis": 17,
+          "bis": 12,
           "karte": "wegSummitCrossroads.praerie",
           "feld": [23, 95],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "wegSummitCrossroads.praerie",
+          "feld": [3, 98],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "wegSummitCrossroads.praerie",
+          "feld": [23, 95],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "wegSummitCrossroads.geysirbecken",
           "feld": [23, 61],
@@ -4488,12 +4683,9 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "wegSummitCrossroads.geysirbecken",
-          "feld": [23, 61],
-          "tut": "sitzt"
+          "bis": 6
         }
       ]
     },
@@ -4669,24 +4861,38 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 9,
-          "karte": "wegDesertSummit.hinterzimmer",
-          "feld": [6, 6],
-          "tut": "steht",
-          "blick": "oben"
+          "bis": 8,
+          "karte": "wegDesertSummit.gastraum",
+          "feld": [4, 7],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
-          "von": 9,
-          "bis": 17,
+          "von": 8,
+          "bis": 12,
           "karte": "wegDesertSummit.hinterzimmer",
           "feld": [6, 6],
-          "tut": "steht",
-          "blick": "oben"
+          "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "wegDesertSummit.gastraum",
+          "feld": [5, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "wegDesertSummit.hinterzimmer",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "wegDesertSummit.diner",
           "feld": [6, 19],
@@ -4706,12 +4912,9 @@
           "bis": 2
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 2,
-          "bis": 6,
-          "karte": "wegDesertSummit.diner",
-          "feld": [6, 19],
-          "tut": "sitzt"
+          "bis": 6
         }
       ]
     },
@@ -5217,14 +5420,30 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 10,
+          "bis": 9,
           "karte": "bayou.steg",
           "feld": [17, 20],
           "tut": "steht"
         },
         {
           "art": "arbeit",
-          "von": 10,
+          "von": 9,
+          "bis": 12,
+          "karte": "bayou.steg",
+          "feld": [17, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "bayou.krebshuette",
+          "feld": [4, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 18,
           "karte": "bayou.steg",
           "feld": [17, 20],
@@ -5235,29 +5454,18 @@
           "von": 18,
           "bis": 21,
           "karte": "bayou.steg",
-          "feld": [17, 20],
-          "tut": "steht"
-        },
-        {
-          "art": "nacht",
-          "von": 21,
-          "bis": 2,
-          "karte": "bayou.steg",
-          "feld": [17, 20],
+          "feld": [8, 24],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 2,
-          "bis": 5
+          "von": 21,
+          "bis": 0
         },
         {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "bayou.steg",
-          "feld": [17, 20],
-          "tut": "steht"
+          "art": "zuhause",
+          "von": 0,
+          "bis": 6
         }
       ]
     },
@@ -6360,239 +6568,428 @@
     },
     "botMats": {
       "ort": "wegGhostCapital",
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 8,
+          "bis": 12,
           "karte": "wegGhostCapital.waerterhaus",
           "feld": [8, 6],
           "tut": "steht"
-        },
-        {
-          "art": "schlaf",
-          "von": 10,
-          "bis": 13
         },
         {
           "art": "freizeit",
-          "von": 13,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "wegGhostCapital.seeufer",
+          "feld": [5, 16],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "wegGhostCapital.waerterhaus",
           "feld": [8, 6],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 6,
-          "karte": "wegGhostCapital.waerterhaus",
-          "feld": [8, 6],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "wegGhostCapital.leuchtturm",
+          "feld": [16, 21],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "wegGhostCapital.seeufer",
+          "feld": [12, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 22
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        },
+        {
+          "art": "zuhause",
+          "von": 1,
+          "bis": 8
         }
       ]
     },
     "botFmDuarte": {
       "ort": "capitalArena",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "capitalArena.feuerwache",
           "feld": [6, 6],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.innenstadt",
+          "feld": [9, 33],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "capitalArena.feuerwache",
           "feld": [6, 6],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "capitalArena.feuerwache",
-          "feld": [6, 6],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "capitalArena.halle",
+          "feld": [8, 8],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.aussen",
+          "feld": [19, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 0
         },
         {
           "art": "schlaf",
           "von": 0,
           "bis": 3
+        },
+        {
+          "art": "zuhause",
+          "von": 3,
+          "bis": 8
         }
       ]
     },
     "botGmIvanova": {
       "ort": "capitalArena",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "capitalArena.hochhaus",
           "feld": [6, 7],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.aussen",
+          "feld": [11, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "capitalArena.hochhaus",
           "feld": [6, 7],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "capitalArena.hochhaus",
-          "feld": [6, 7],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "capitalArena.halle",
+          "feld": [13, 14],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.innenstadt",
+          "feld": [44, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 8
         }
       ]
     },
     "botImKraft": {
       "ort": "capitalArena",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "capitalArena.post",
           "feld": [11, 7],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.innenstadt",
+          "feld": [29, 33],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "capitalArena.post",
           "feld": [11, 7],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 1,
-          "karte": "capitalArena.post",
-          "feld": [11, 7],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "capitalArena.halle",
+          "feld": [13, 8],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.aussen",
+          "feld": [34, 40],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 1
         },
         {
           "art": "schlaf",
           "von": 1,
           "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },
     "botFrauHoffmann": {
       "ort": "capitalArena",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "capitalArena.cafe",
           "feld": [3, 6],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.innenstadt",
+          "feld": [42, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "capitalArena.cafe",
           "feld": [3, 6],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "capitalArena.cafe",
-          "feld": [3, 6],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "capitalArena.halle",
+          "feld": [8, 14],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.aussen",
+          "feld": [57, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 3
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
     "botWimOkafor": {
       "ort": "capitalArena",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "capitalArena.polizei",
           "feld": [6, 7],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.aussen",
+          "feld": [42, 40],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "capitalArena.polizei",
           "feld": [6, 7],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 1,
-          "karte": "capitalArena.polizei",
-          "feld": [6, 7],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "capitalArena.halle",
+          "feld": [18, 11],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.innenstadt",
+          "feld": [35, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 2
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 2,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
+          "bis": 8
         }
       ]
     },
     "botGmBerglund": {
       "ort": "bayou",
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
+          "von": 8,
+          "bis": 12,
           "karte": "bayou.krebshuette",
           "feld": [3, 6],
           "tut": "steht"
-        },
-        {
-          "art": "schlaf",
-          "von": 10,
-          "bis": 13
         },
         {
           "art": "freizeit",
-          "von": 13,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "bayou.steg",
+          "feld": [2, 16],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "bayou.krebshuette",
           "feld": [3, 6],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 6,
-          "karte": "bayou.krebshuette",
-          "feld": [3, 6],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "bayou.steg",
+          "feld": [6, 30],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "bayou.steg",
+          "feld": [7, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 3
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
@@ -7355,72 +7752,118 @@
     },
     "botArjun": {
       "ort": "ghostTown",
+      "kind": false,
       "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
+          "karte": "ghostTown.post",
+          "feld": [7, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "ghostTown.aussen",
+          "feld": [3, 30],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
+          "karte": "ghostTown.post",
+          "feld": [7, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "ghostTown.saloon",
+          "feld": [3, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "ghostTown.aussen",
+          "feld": [1, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 0
+        },
         {
           "art": "schlaf",
           "von": 0,
           "bis": 3
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 3,
-          "bis": 6,
-          "karte": "ghostTown.post",
-          "feld": [7, 5],
-          "tut": "steht",
-          "blick": "rechts"
-        },
-        {
-          "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "ghostTown.post",
-          "feld": [7, 5],
-          "tut": "steht",
-          "blick": "rechts"
-        },
-        {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
-          "karte": "ghostTown.post",
-          "feld": [7, 5],
-          "tut": "steht",
-          "blick": "rechts"
+          "bis": 8
         }
       ]
     },
     "botNora": {
       "ort": "ghostTown",
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 14,
+          "von": 9,
+          "bis": 12,
           "karte": "ghostTown.hotel",
           "feld": [3, 7],
           "tut": "steht"
-        },
-        {
-          "art": "schlaf",
-          "von": 14,
-          "bis": 17
         },
         {
           "art": "freizeit",
-          "von": 17,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "ghostTown.laden",
+          "feld": [5, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "ghostTown.hotel",
           "feld": [3, 7],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 6,
-          "karte": "ghostTown.hotel",
-          "feld": [3, 7],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "ghostTown.saloon",
+          "feld": [6, 11],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "ghostTown.aussen",
+          "feld": [4, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 6
+        },
+        {
+          "art": "schlaf",
+          "von": 6,
+          "bis": 9
         }
       ]
     },
@@ -7476,35 +7919,62 @@
     },
     "botTarik": {
       "ort": "ghostTown",
+      "kind": false,
       "bloecke": [
         {
-          "art": "schlaf",
-          "von": 2,
-          "bis": 5
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "ghostTown.barbier",
           "feld": [4, 5],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 12,
+          "bis": 14,
+          "karte": "ghostTown.post",
+          "feld": [2, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "ghostTown.barbier",
           "feld": [4, 5],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 2,
-          "karte": "ghostTown.barbier",
-          "feld": [4, 5],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "ghostTown.saloon",
+          "feld": [9, 9],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "ghostTown.aussen",
+          "feld": [1, 29],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 3
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        },
+        {
+          "art": "zuhause",
+          "von": 6,
+          "bis": 8
         }
       ]
     },
@@ -7571,38 +8041,62 @@
     },
     "botOmaIlse": {
       "ort": "capitalArena",
+      "kind": false,
       "bloecke": [
         {
-          "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 12,
           "karte": "capitalArena.stadthaus",
           "feld": [8, 3],
-          "tut": "steht",
-          "blick": "unten"
+          "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "capitalArena.stadthaus",
-          "feld": [8, 3],
-          "tut": "steht",
-          "blick": "unten"
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.innenstadt",
+          "feld": [7, 15],
+          "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 0,
+          "art": "freizeit",
+          "von": 14,
+          "bis": 16,
           "karte": "capitalArena.stadthaus",
           "feld": [8, 3],
-          "tut": "steht",
-          "blick": "unten"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "capitalArena.halle",
+          "feld": [19, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.aussen",
+          "feld": [70, 35],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 22
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        },
+        {
+          "art": "zuhause",
+          "von": 1,
+          "bis": 8
         }
       ]
     },
@@ -8331,11 +8825,34 @@
         {
           "art": "freizeit",
           "von": 9,
-          "bis": 20,
+          "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [38, 35],
-          "tut": "steht",
-          "blick": "rechts"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.innenstadt",
+          "feld": [30, 48],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 17,
+          "karte": "capitalArena.aussen",
+          "feld": [38, 35],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 20,
+          "karte": "capitalArena.aussen",
+          "feld": [36, 40],
+          "tut": "steht"
         },
         {
           "art": "zuhause",
@@ -8650,11 +9167,34 @@
         {
           "art": "freizeit",
           "von": 9,
-          "bis": 20,
+          "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [37, 38],
-          "tut": "steht",
-          "blick": "rechts"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.innenstadt",
+          "feld": [30, 49],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 17,
+          "karte": "capitalArena.aussen",
+          "feld": [37, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 20,
+          "karte": "capitalArena.aussen",
+          "feld": [34, 41],
+          "tut": "steht"
         },
         {
           "art": "zuhause",
@@ -8680,11 +9220,34 @@
         {
           "art": "freizeit",
           "von": 9,
-          "bis": 20,
+          "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [40, 38],
-          "tut": "steht",
-          "blick": "oben"
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "capitalArena.innenstadt",
+          "feld": [29, 49],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 17,
+          "karte": "capitalArena.aussen",
+          "feld": [40, 38],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 20,
+          "karte": "capitalArena.aussen",
+          "feld": [35, 40],
+          "tut": "steht"
         },
         {
           "art": "zuhause",

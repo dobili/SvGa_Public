@@ -41,6 +41,23 @@ GEPRUEFT: dict[str, str] = {
     "einstieg:botKiki:herausforderer-spass.bot_kiki_erst": _ORTSNEUTRAL,
     "einstieg:botOnkelOtto:herausforderer-spass.bot_onkel_otto_erst": _ORTSNEUTRAL,
     "einstieg:botTanteHilde:herausforderer-spass.bot_tante_hilde_erst": _ORTSNEUTRAL,
+    "einstieg:botFmDuarte:herausforderer-10.bot_fm_duarte_erst": _ORTSNEUTRAL,
+    "einstieg:botFrauHoffmann:herausforderer-10.bot_frau_hoffmann_erst": _ORTSNEUTRAL,
+    "einstieg:botGmBerglund:herausforderer-10.bot_gm_berglund_erst": _ORTSNEUTRAL,
+    "einstieg:botGmIvanova:herausforderer-10.bot_gm_ivanova_erst": _ORTSNEUTRAL,
+    "einstieg:botImKraft:herausforderer-10.bot_im_kraft_erst": _ORTSNEUTRAL,
+    "einstieg:botMats:herausforderer-10.bot_mats_erst": _ORTSNEUTRAL,
+    "einstieg:botNora:herausforderer-9.bot_nora_erst": _ORTSNEUTRAL,
+    "einstieg:botOmaIlse:herausforderer-9.bot_oma_ilse_erst": _ORTSNEUTRAL,
+    "einstieg:botTarik:herausforderer-9.bot_tarik_erst": _ORTSNEUTRAL,
+    "einstieg:botWimOkafor:herausforderer-10.bot_wim_okafor_erst": _ORTSNEUTRAL,
+    "einstieg:trey:bullies.trey_wieder": _ORTSNEUTRAL,
+    "einstieg:sloane:bullies.sloane_wieder": _ORTSNEUTRAL,
+    "einstieg:kip:bullies.kip_ansprechen": (
+        "Tagesablauf mit Leben (16.12.2026): Kip, Trey und Sloane ziehen zusammen; mittags stehen "
+        "alle drei am Café in der Innenstadt, abends am Brunnen vor der Arena, je auf Nachbarfeldern. "
+        "Die Zeile beschreibt nur Kip und die beiden anderen, keinen Ort."
+    ),
     "einstieg:brick:bullies.brick_wieder": _ORTSNEUTRAL,
     "einstieg:mika:bullies.mika_wieder": _ORTSNEUTRAL,
     "einstieg:rae:bullies.rae_nach_sieg_bully": _ORTSNEUTRAL,

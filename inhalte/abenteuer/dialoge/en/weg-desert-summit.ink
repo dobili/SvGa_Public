@@ -221,6 +221,7 @@ VAR wegDesertSummitTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ereignis: Schach über Funk (Dokument 15, 2.8)
 // Akt 4. Das CB-Funkgerät im Fenster des Diners. Partie nach Gehör gegen Mama Bear (Begegnung
@@ -317,6 +318,7 @@ A loose page full of chess diagrams is stuck under one of the truck's tires. #sp
 // ---------------------------------------------------------------- Hinterzimmer (Treffpunkt K3)
 
 === mags ===
+{not amplatz: -> mags_unterwegs}
 {
 - ausgangWegDesertSummitKreideblitz == "sieg":
     You beat me. Come back and I'll get my revenge. #sprecher:mags #stimmung:laechelt
@@ -342,6 +344,7 @@ Three minutes, two seconds added. You have to play along. #sprecher:mags #stimmu
     -> END
 
 === ruth_keene ===
+{not amplatz: -> ruth_keene_unterwegs}
 {ruthGetroffen:
     Mama Bear, over and out. I say that in here too. #sprecher:ruthKeene #stimmung:lacht
     -> END
@@ -481,6 +484,41 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === earl_unterwegs ===
-Earl sits on the garden bench in front of the diner, cap pulled low over his face, coffee mug between his hands. #sprecher:erzaehler
-Break. The kings in there push themselves without me. #sprecher:earl #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Earl is standing at the counter in the dining room, putting on the first pot of coffee. #sprecher:erzaehler
+    The door opens at eight. Before that the coffee's mine. #sprecher:earl #stimmung:laechelt
+- tageszeit == "tag":
+    Earl is standing by the stools in the dining room, eating a sandwich on his feet. #sprecher:erzaehler
+    Lunch. The kings outside can wait. #sprecher:earl #stimmung:laechelt
+- else:
+    Earl sits on the garden bench in front of the diner, cap pulled low over his face, coffee mug between his hands. #sprecher:erzaehler
+    Break. The kings in there push themselves without me. #sprecher:earl #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== mags_unterwegs ===
+{
+- tageszeit == "morgen":
+    {magsGetroffen:Mags|A woman with chalk on her fingers} is standing at the garden bench outside the diner, stretching her fingers. #sprecher:erzaehler
+    Chalk knights sleep late. From nine in the back room. #sprecher:mags #stimmung:laechelt
+- else:
+    {magsGetroffen:Mags|A woman with chalk on her fingers} is standing at the counter in the dining room, eating fries. #sprecher:erzaehler
+    Lunch. Then it's back to the back room. #sprecher:mags #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ruth_keene_unterwegs ===
+{
+- tageszeit == "morgen" or tageszeit == "tag":
+    {ruthGetroffen:Ruth Keene|A trucker with a radio on her belt} is standing at the counter in the dining room, drinking Earl's coffee. #sprecher:erzaehler
+    Mama Bear's taking a break. Then back to the radio. #sprecher:ruthKeene #stimmung:lacht
+- else:
+    {ruthGetroffen:Ruth Keene|A trucker with a radio on her belt} is sitting on the garden bench outside the diner, listening to the hiss of the radio. #sprecher:erzaehler
+    Off the air for today. Mama Bear, out. #sprecher:ruthKeene #stimmung:lacht
+}
 -> END

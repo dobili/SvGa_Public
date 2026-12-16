@@ -56,6 +56,7 @@ VAR amplatz = true
 // ---------------------------------------------------------------- Rangerin Bell und das Atomschach
 
 === bell ===
+{not amplatz: -> bell_unterwegs}
 {bellGetroffen: -> bell_alltag}
 ~ bellGetroffen = true
 Between the steaming pools stands {bellVorgestellt:Bell|a ranger} in a wide-brimmed hat, checking her watch. #sprecher:erzaehler
@@ -409,6 +410,25 @@ The next eruption's sure to come. Then we'll try again. #sprecher:bell #stimmung
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ray_unterwegs ===
-Ray Castillo sits on a bench by the info board, binoculars around his neck, watching the steam over the pool. #sprecher:erzaehler
-The horizon isn't going anywhere. I'll look again later. #sprecher:rayCastillo #stimmung:laechelt
+{
+- tageszeit == "tag":
+    Ray Castillo is standing by the scarecrow at the cornfield, eating a sandwich, eyes on the sky. #sprecher:erzaehler
+    Lunch. The storm won't wait, but it takes its time. #sprecher:rayCastillo #stimmung:laechelt
+- else:
+    Ray Castillo sits on a bench by the info board, binoculars around his neck, watching the steam over the pool. #sprecher:erzaehler
+    The horizon isn't going anywhere. I'll look again later. #sprecher:rayCastillo #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== bell_unterwegs ===
+{
+- tageszeit == "tag":
+    {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing at a small geyser eating a sandwich, a watch in her other hand. #sprecher:erzaehler
+    Lunch. This little one goes off every twelve minutes, more punctual than me. #sprecher:bell #stimmung:froh
+- else:
+    {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing at the wooden ferry house, writing something in a notebook. #sprecher:erzaehler
+    Logging eruptions, every day. In the daytime I'm by the big pools. #sprecher:bell #stimmung:froh
+}
 -> END

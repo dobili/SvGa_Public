@@ -84,6 +84,9 @@ VAR siegeHerausfordererElla = 0
 VAR partienHerausfordererElla = 0
 VAR remisHerausfordererElla = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -199,7 +202,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_lina_erst ===
 ~ getroffenBotLina = true
-Ein Mädchen steht stramm wie ein Soldat und grüßt dich mit der Hand an der Stirn. #sprecher:erzaehler
+{amplatz:Ein Mädchen steht stramm wie ein Soldat und grüßt dich mit der Hand an der Stirn.|Ein Mädchen nimmt Haltung an wie ein Soldat und grüßt dich mit der Hand an der Stirn.} #sprecher:erzaehler
 Lina, zu Diensten! Meine Bauern marschieren nach vorn. Immer. #sprecher:botLina #stimmung:laechelt
 Rochade? Ach was. Mein König bleibt in der Mitte und schaut zu. #sprecher:botLina #stimmung:laechelt
 Er wundert sich manchmal. Mein Vater Rolf hinten im Wald auch. #sprecher:botLina #stimmung:laechelt

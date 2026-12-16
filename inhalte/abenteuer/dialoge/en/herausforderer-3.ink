@@ -84,6 +84,9 @@ VAR siegeHerausfordererElla = 0
 VAR partienHerausfordererElla = 0
 VAR remisHerausfordererElla = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -199,7 +202,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_lina_erst ===
 ~ getroffenBotLina = true
-A girl stands at attention like a soldier and salutes you with her hand at her forehead. #sprecher:erzaehler
+{amplatz:A girl stands at attention like a soldier and salutes you with her hand at her forehead.|A girl snaps to attention like a soldier and salutes you with her hand at her forehead.} #sprecher:erzaehler
 Lina, at your service! My pawns march forward. Always. #sprecher:botLina #stimmung:laechelt
 Castling? Nah. My king stays in the middle and watches. #sprecher:botLina #stimmung:laechelt
 He's surprised sometimes. So is my father Rolf, back in the woods. #sprecher:botLina #stimmung:laechelt

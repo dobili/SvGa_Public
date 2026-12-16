@@ -204,7 +204,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_moritz_erst ===
 ~ getroffenBotMoritz = true
-A boy holds up a notebook. On the cover, in big letters: TO THE CENTER! #sprecher:erzaehler
+{amplatz:A boy holds up a notebook. On the cover, in big letters: TO THE CENTER!|A boy sits there holding up a notebook. On the cover, in big letters: TO THE CENTER!} #sprecher:erzaehler
 I'm Moritz. I read that you bring your pieces to the center. So that's what I do. #sprecher:botMoritz #stimmung:laechelt
 Knights to the center, bishops to the center, pawns to the center. Everything nicely in the center. #sprecher:botMoritz #stimmung:laechelt
 Then everything's in the center, and I don't know what to do next. Neither does Felix from my chess group. #sprecher:botMoritz #stimmung:laechelt
@@ -498,7 +498,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_rolf_erst ===
 ~ getroffenBotRolf = true
-Among the trees stands a man with a notebook, gazing up into the treetops. #sprecher:erzaehler
+{amplatz:Among the trees stands a man with a notebook, gazing up into the treetops.|A man with a notebook is watching the birds.} #sprecher:erzaehler
 Ah, company. Rolf. I'm searching for the most beautiful move in the world. #sprecher:botRolf #stimmung:laechelt
 My daughter Lina marches up ahead, and I dream along behind. Of a queen sacrifice and mate with a pawn. #sprecher:botRolf #stimmung:laechelt
 Unfortunately I usually only find the beautiful move. The quiet one that wins, I never see. #sprecher:botRolf #stimmung:laechelt
@@ -694,7 +694,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_felix_erst ===
 ~ getroffenBotFelix = true
-A boy mutters moves to himself: knight f3, bishop c4, short castling. #sprecher:erzaehler
+{amplatz:A boy mutters moves to himself: knight f3, bishop c4, short castling.|A boy counts moves off on his fingers: knight f3, bishop c4, short castling.} #sprecher:erzaehler
 Oh, hi. Felix. I'm memorizing openings. Ten moves deep. #sprecher:botFelix #stimmung:laechelt
 The first ten moves I play like a grandmaster. At least that's what Moritz says. #sprecher:botFelix #stimmung:laechelt
 After that I'm not so sure. Then I'd rather play something quiet. #sprecher:botFelix #stimmung:laechelt
@@ -792,7 +792,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_ronja_erst ===
 ~ getroffenBotRonja = true
-A young woman stands on the bank, a fishing rod beside her. The float drifts quietly on the water. #sprecher:erzaehler
+{amplatz:A young woman stands on the bank, a fishing rod beside her. The float drifts quietly on the water.|A young woman with a fishing rod over her shoulder gives you a nod.} #sprecher:erzaehler
 Shh. The fish hear everything. I'm Ronja. #sprecher:botRonja #stimmung:laechelt
 Fishing teaches you to wait. My friend Clara never learns that. #sprecher:botRonja #stimmung:laechelt
 I want to defend and wait until you try something. Only, while I'm waiting I sometimes forget where my queen is. #sprecher:botRonja #stimmung:laechelt

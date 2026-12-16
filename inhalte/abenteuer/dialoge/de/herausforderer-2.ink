@@ -204,7 +204,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_moritz_erst ===
 ~ getroffenBotMoritz = true
-Ein Junge hält ein Heft hoch. Auf dem Umschlag steht in großen Buchstaben: ZUR MITTE! #sprecher:erzaehler
+{amplatz:Ein Junge hält ein Heft hoch. Auf dem Umschlag steht in großen Buchstaben: ZUR MITTE!|Ein Junge sitzt da und hält ein Heft hoch. Auf dem Umschlag steht in großen Buchstaben: ZUR MITTE!} #sprecher:erzaehler
 Ich bin Moritz. Ich hab gelesen, dass man die Figuren zur Mitte bringt. Also mache ich das. #sprecher:botMoritz #stimmung:laechelt
 Springer zur Mitte, Läufer zur Mitte, Bauern zur Mitte. Alles schön in der Mitte. #sprecher:botMoritz #stimmung:laechelt
 Dann steht alles in der Mitte, und ich weiß nicht weiter. Felix aus meiner Schachgruppe auch nicht. #sprecher:botMoritz #stimmung:laechelt
@@ -498,7 +498,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_rolf_erst ===
 ~ getroffenBotRolf = true
-Zwischen den Bäumen steht ein Mann mit Notizbuch und schaut in die Baumkronen. #sprecher:erzaehler
+{amplatz:Zwischen den Bäumen steht ein Mann mit Notizbuch und schaut in die Baumkronen.|Ein Mann mit Notizbuch schaut den Vögeln nach.} #sprecher:erzaehler
 Ah, Gesellschaft. Rolf. Ich suche gerade den schönsten Zug der Welt. #sprecher:botRolf #stimmung:laechelt
 Meine Tochter Lina marschiert vorneweg, ich träume hinterher. Von einem Damenopfer und Matt mit einem Bauern. #sprecher:botRolf #stimmung:laechelt
 Leider finde ich meistens nur den schönen Zug. Den stillen, der gewinnt, sehe ich nie. #sprecher:botRolf #stimmung:laechelt
@@ -694,7 +694,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_felix_erst ===
 ~ getroffenBotFelix = true
-Ein Junge murmelt Züge vor sich hin: Springer f3, Läufer c4, kurze Rochade. #sprecher:erzaehler
+{amplatz:Ein Junge murmelt Züge vor sich hin: Springer f3, Läufer c4, kurze Rochade.|Ein Junge zählt an den Fingern Züge ab: Springer f3, Läufer c4, kurze Rochade.} #sprecher:erzaehler
 Oh, hallo. Felix. Ich lerne gerade Eröffnungen auswendig. Zehn Züge weit. #sprecher:botFelix #stimmung:laechelt
 Die ersten zehn Züge spiele ich wie ein Großmeister. Sagt jedenfalls Moritz. #sprecher:botFelix #stimmung:laechelt
 Danach weiß ich nicht mehr so genau. Dann ziehe ich lieber was Ruhiges. #sprecher:botFelix #stimmung:laechelt
@@ -792,7 +792,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_ronja_erst ===
 ~ getroffenBotRonja = true
-Eine junge Frau steht am Ufer, neben sich eine Angel. Die Pose treibt still auf dem Wasser. #sprecher:erzaehler
+{amplatz:Eine junge Frau steht am Ufer, neben sich eine Angel. Die Pose treibt still auf dem Wasser.|Eine junge Frau mit einer Angel über der Schulter nickt dir zu.} #sprecher:erzaehler
 Pst. Die Fische hören alles. Ich bin Ronja. #sprecher:botRonja #stimmung:laechelt
 Beim Angeln lernt man warten. Meine Freundin Clara lernt das nie. #sprecher:botRonja #stimmung:laechelt
 Ich will verteidigen und warten, bis du etwas versuchst. Nur vergesse ich beim Warten manchmal, wo meine Dame steht. #sprecher:botRonja #stimmung:laechelt

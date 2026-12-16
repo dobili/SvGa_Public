@@ -84,6 +84,22 @@
         {
           "art": "arbeit",
           "von": 8,
+          "bis": 12,
+          "karte": "wegMapleCedar.landstrasse",
+          "feld": [49, 16],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [54, 20],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 16,
           "karte": "wegMapleCedar.landstrasse",
           "feld": [49, 16],
@@ -531,6 +547,22 @@
         {
           "art": "arbeit",
           "von": 8,
+          "bis": 12,
+          "karte": "cedarCreek.waschsalon",
+          "feld": [10, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "cedarCreek.bibliothek",
+          "feld": [14, 9],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 16,
           "karte": "cedarCreek.waschsalon",
           "feld": [10, 5],
@@ -575,10 +607,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 11,
           "karte": "wegMapleCedar.landstrasse",
           "feld": [68, 18],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [87, 13],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "wegMapleCedar.landstrasse",
+          "feld": [68, 18],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegMapleCedar.landstrasse",
+          "feld": [81, 14],
+          "tut": "sitzt"
         },
         {
           "art": "zuhause",
@@ -647,9 +703,33 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 11,
           "karte": "cedarCreek.aussen",
           "feld": [42, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "cedarCreek.bibliothek",
+          "feld": [10, 6],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "cedarCreek.aussen",
+          "feld": [42, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [40, 32],
           "tut": "steht"
         },
         {
@@ -707,10 +787,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 10,
           "karte": "cedarCreek.aussen",
           "feld": [9, 14],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 10,
+          "bis": 12,
+          "karte": "cedarCreek.waschsalon",
+          "feld": [3, 7],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 17,
+          "karte": "cedarCreek.aussen",
+          "feld": [9, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 21,
+          "karte": "cedarCreek.bibliothek",
+          "feld": [22, 11],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -888,9 +992,33 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 11,
           "karte": "wegCedarRiverton.bahndamm",
           "feld": [100, 16],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [110, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "wegCedarRiverton.bahndamm",
+          "feld": [100, 16],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [115, 15],
           "tut": "steht"
         },
         {
@@ -907,9 +1035,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 13,
           "karte": "cedarCreek.aussen",
           "feld": [46, 39],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 15,
+          "karte": "cedarCreek.drechslerei",
+          "feld": [6, 8],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 15,
+          "bis": 18,
+          "karte": "cedarCreek.aussen",
+          "feld": [46, 39],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [47, 16],
           "tut": "steht"
         },
         {
@@ -969,10 +1122,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 12,
           "karte": "cedarCreek.aussen",
           "feld": [43, 5],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "cedarCreek.waschsalon",
+          "feld": [1, 7],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "cedarCreek.aussen",
+          "feld": [43, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [50, 26],
+          "tut": "sitzt"
         },
         {
           "art": "zuhause",
@@ -988,10 +1165,34 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 13,
           "karte": "cedarCreek.aussen",
           "feld": [6, 37],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 15,
+          "karte": "cedarCreek.bibliothek",
+          "feld": [14, 9],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 15,
+          "bis": 18,
+          "karte": "cedarCreek.aussen",
+          "feld": [6, 37],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [29, 30],
+          "tut": "sitzt"
         },
         {
           "art": "zuhause",
@@ -1151,10 +1352,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 11,
           "karte": "wegCedarRiverton.zedernwald",
           "feld": [63, 12],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "wegCedarRiverton.bahndamm",
+          "feld": [85, 18],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [63, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [55, 3],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
@@ -1178,9 +1403,33 @@
         {
           "art": "freizeit",
           "von": 7,
-          "bis": 21,
+          "bis": 11,
           "karte": "wegMapleCedar.flussweg",
           "feld": [92, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 14,
+          "karte": "wegMapleCedar.zedernpfad",
+          "feld": [134, 6],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [92, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [52, 19],
           "tut": "steht"
         },
         {
@@ -1924,17 +2173,31 @@
           "bis": 8,
           "karte": "cedarCreek.drechslerei",
           "feld": [9, 9],
-          "tut": "steht",
-          "blick": "oben"
+          "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
+          "bis": 12,
+          "karte": "cedarCreek.drechslerei",
+          "feld": [9, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "cedarCreek.aussen",
+          "feld": [16, 5],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 16,
           "karte": "cedarCreek.drechslerei",
           "feld": [9, 9],
-          "tut": "steht",
-          "blick": "oben"
+          "tut": "steht"
         },
         {
           "art": "freizeit",
@@ -2116,6 +2379,22 @@
         {
           "art": "arbeit",
           "von": 10,
+          "bis": 13,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [29, 16],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 15,
+          "karte": "wegCedarRiverton.bahndamm",
+          "feld": [82, 19],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 15,
           "bis": 18,
           "karte": "wegCedarRiverton.zedernwald",
           "feld": [29, 16],
@@ -2159,6 +2438,22 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "wegMapleCedar.landstrasse",
+          "feld": [82, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 15,
+          "karte": "wegMapleCedar.zedernpfad",
+          "feld": [133, 6],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 15,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
           "feld": [82, 15],
@@ -2700,6 +2995,22 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "cedarCreek.aussen",
+          "feld": [23, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "cedarCreek.waschsalon",
+          "feld": [3, 7],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 14,
           "bis": 16,
           "karte": "cedarCreek.aussen",
           "feld": [23, 23],
@@ -2711,8 +3022,7 @@
           "bis": 21,
           "karte": "cedarCreek.aussen",
           "feld": [51, 25],
-          "tut": "steht",
-          "blick": "links"
+          "tut": "steht"
         },
         {
           "art": "zuhause",
@@ -2729,6 +3039,22 @@
         {
           "art": "arbeit",
           "von": 7,
+          "bis": 12,
+          "karte": "cedarCreek.aussen",
+          "feld": [22, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 14,
+          "karte": "cedarCreek.waschsalon",
+          "feld": [2, 7],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 14,
           "bis": 16,
           "karte": "cedarCreek.aussen",
           "feld": [22, 23],
@@ -2940,13 +3266,47 @@
       "bloecke": [
         {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 6,
+          "bis": 11,
+          "karte": "cedarCreek.aussen",
+          "feld": [40, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
+          "bis": 12,
+          "karte": "cedarCreek.aussen",
+          "feld": [28, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 12,
+          "bis": 15,
+          "karte": "cedarCreek.aussen",
+          "feld": [40, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 15,
+          "bis": 16,
+          "karte": "cedarCreek.bibliothek",
+          "feld": [13, 6],
+          "tut": "steht",
+          "blick": "oben"
+        },
+        {
+          "art": "arbeit",
+          "von": 16,
+          "bis": 6,
           "karte": "cedarCreek.aussen",
           "feld": [40, 28],
           "tut": "steht"
         }
-      ]
+      ],
+      "fest_wenn": "(nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen) oder (saeckeBriefe und nicht briefKetteringZugestellt)"
     },
     "kiki": {
       "ort": "wegIronwoodSilicon",
@@ -3703,6 +4063,22 @@
         {
           "art": "arbeit",
           "von": 8,
+          "bis": 12,
+          "karte": "cedarCreek.bibliothek",
+          "feld": [13, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "cedarCreek.aussen",
+          "feld": [17, 5],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 16,
           "karte": "cedarCreek.bibliothek",
           "feld": [13, 7],
@@ -4005,6 +4381,22 @@
         {
           "art": "arbeit",
           "von": 10,
+          "bis": 13,
+          "karte": "wegMapleCedar.landstrasse",
+          "feld": [6, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 14,
+          "karte": "wegMapleCedar.landstrasse",
+          "feld": [81, 14],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
           "feld": [6, 14],
@@ -4279,6 +4671,22 @@
         {
           "art": "arbeit",
           "von": 8,
+          "bis": 10,
+          "karte": "cedarCreek.aussen",
+          "feld": [53, 14],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 10,
+          "bis": 12,
+          "karte": "cedarCreek.waschsalon",
+          "feld": [1, 8],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 12,
           "bis": 16,
           "karte": "cedarCreek.aussen",
           "feld": [53, 14],
@@ -4481,6 +4889,22 @@
         {
           "art": "arbeit",
           "von": 8,
+          "bis": 12,
+          "karte": "wegCedarRiverton.bahndamm",
+          "feld": [57, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [56, 3],
+          "tut": "sitzt"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
           "bis": 16,
           "karte": "wegCedarRiverton.bahndamm",
           "feld": [57, 10],
@@ -7148,10 +7572,34 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 21,
+          "bis": 10,
           "karte": "cedarCreek.aussen",
           "feld": [26, 25],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 10,
+          "bis": 12,
+          "karte": "cedarCreek.bibliothek",
+          "feld": [14, 9],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 17,
+          "karte": "cedarCreek.aussen",
+          "feld": [26, 25],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [16, 5],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
@@ -8119,6 +8567,12 @@
           "bis": 18
         }
       ]
+    },
+    "tessa": {
+      "ort": "wegMapleCedar",
+      "kind": false,
+      "folgt_geschichte": true,
+      "vielfalt_ausnahme": "drei_figuren_mit_wenn"
     }
   }
 }

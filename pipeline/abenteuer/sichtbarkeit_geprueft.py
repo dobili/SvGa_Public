@@ -25,6 +25,16 @@ NACH_PARTIE_MONTAG = (
     "steht dann bei Slick in der Mitte des Pavillons"
 )
 GEPRUEFT: dict[str, str] = {
+    # Tagesabläufe (16.12.2026): kettering_unterwegs läuft nur, wenn Mr. Kettering nicht an der
+    # Haltestelle steht (amplatz falsch). Über den Bus (Wahl „Mit dem Busfahrer reden“) ist amplatz
+    # wahr (Auslöser ohne Figur, regeln/ortstreue.ts ortsvariablen), die Fassung wird dort nie gesagt;
+    # angesprochen steht er neben der Bank am Platz oder im Lesesaal, direkt vor dem Helden.
+    "ausser_sicht:kettering:cedar-creek-aussen.kettering_unterwegs@cedarCreek.aussen": (
+        "Nur abseits der Haltestelle; über den Bus ist amplatz wahr, angesprochen steht er vor dem Helden."
+    ),
+    "ausser_sicht_quer:kettering:cedar-creek-aussen.kettering_unterwegs@cedarCreek.aussen": (
+        "Wie ausser_sicht: über den Bus ist amplatz wahr, angesprochen steht er vor dem Helden."
+    ),
     "naehe:nova:capital-arena-halle.runde3_vorher@capitalArena.halle": (
         "Handschlag über Tisch eins: Held 7,10, Nova sitzt 10,10; der Abstand ist die Tischbreite."
     ),

@@ -391,6 +391,15 @@ Ein Plakat am Platz: „Landesmeisterschaft – Finale in der Capital Arena“. 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === sol_unterwegs ===
-Sol sitzt auf einer Parkbank in der Stadt, das Kletterseil aufgerollt neben sich, und kühlt die Finger an einer Flasche. #sprecher:erzaehler
-Der Gipfel steht morgen auch noch. #sprecher:sol #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Sol steht im Bergladen vor dem Regal mit den Seilen und prüft einen Karabiner. #sprecher:erzaehler
+    Neues Seil? Nein. Das alte hält noch. Um zehn bin ich am Fels. #sprecher:sol #stimmung:laechelt
+- tageszeit == "tag":
+    Sol steht an einer Bierbank und isst ein Brot, Magnesia an den Fingern. #sprecher:erzaehler
+    Mittag. Um eins geht es wieder an den Fels. #sprecher:sol #stimmung:laechelt
+- else:
+    Sol sitzt auf einer Parkbank in der Stadt, das Kletterseil aufgerollt neben sich, und kühlt die Finger an einer Flasche. #sprecher:erzaehler
+    Der Gipfel steht morgen auch noch. #sprecher:sol #stimmung:laechelt
+}
 -> END

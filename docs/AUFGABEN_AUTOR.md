@@ -1621,3 +1621,20 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Dunmore deshalb geschrieben („Jetzt hat mir sein Junge geschrieben, Slick … Dach hat er,
       schreibt er“). Schon umgesetzt, Widerspruch genügt; dann suche ich einen anderen Anlass.
       **Antwort:** „N3452 ok“ oder „N3452: Notiz“.
+- [ ] N3495. **Tagesablauf mit Leben, Akt 3 und 4 (Schach-Abenteuer):** Alle Figuren in Silicon
+      Bay, Port Delacroix, Desert Springs, auf der Pelikaninsel, der Sternwarte, in Summit City, auf
+      der Hochebene, in Crossroads, auf dem Jahrmarkt, im Pinewood Camp, in Ghost Town, im Bayou, in
+      der Hauptstadt und auf den Wegen dazwischen haben jetzt einen Tag: morgens woanders (Kaffee,
+      Einkauf, Post), mittags Pause an einem anderen Ort, abends Feierabend, nachts zu Hause oder
+      im Bett. Herausforderer spielen nachmittags im Club ihres Orts. So prüfst du es: Such dir drei
+      Figuren aus (Vorschlag: Miss Odile in Port Delacroix, Dot in Desert Springs, Haraldsen in
+      Summit City). Besuch sie morgens, mittags und abends (die Uhr läuft mit der Spielzeit; du
+      erkennst sie am Licht: morgens hell, ab etwa 17 Uhr dunkler, nachts der Nachtschleier; die
+      Figuren wechseln beim Betreten einer Karte). Steht die Figur an einem plausiblen Ort, und
+      passt ihr Satz dazu (etwa „Um neun schließe ich die Halle auf“ morgens im Kaffeeladen)? Dazu
+      eine Stichprobe: Sprich eine Figur an, wenn sie gerade nicht an ihrem Platz ist. Sie sagt dir,
+      wo und wann du sie findest. Für Partien und Aufträge, die gerade dran sind, bleibt die Figur
+      immer an ihrem Platz. Bewusst ohne festen Tag: der Kapitän der Fähre (Dienst am Steuer), der
+      Empfangsroboter in Silicon Bay und die Gäste, die nur zu ihrer Stunde kommen (Drachentisch in
+      Summit City, Steintisch auf der Hochebene, Blindschach-Abend bei Greta).
+      **Antwort:** „N3495 ok“ oder „N3495: Notiz“.

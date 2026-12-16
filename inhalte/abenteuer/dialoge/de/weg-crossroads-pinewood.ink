@@ -44,6 +44,7 @@ VAR wegCrossroadsPinewoodTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 // Spieleabend bei Greta (14.12.2026): setzt die App beim Öffnen jedes Dialogs.
 VAR spieleabendTag = false
 VAR stunde = 12
@@ -342,6 +343,12 @@ Sag Bescheid, wenn du wieder kommandierst. #sprecher:ezra #stimmung:lacht
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === greta_unterwegs ===
-{ablauf == "nacht": Greta sitzt noch auf der Bank an der Feuerstelle und stochert in der Glut. Die Wanderer schlafen schon.|Greta sitzt auf der Bank an der Feuerstelle, die Kaffeekanne neben sich, und stochert in der Glut.} #sprecher:erzaehler
-Setz dich. Ans Feuer setzt man sich, da wird nicht gestanden. #sprecher:greta #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Greta steht zwischen den Riesenbäumen und legt die Hand an eine Rinde, so dick wie eine Tür. #sprecher:erzaehler
+    Jeden Morgen einmal hier. Die sind älter als jede Eröffnung. Ab acht bin ich bei den Hütten. #sprecher:greta #stimmung:laechelt
+- else:
+    {ablauf == "nacht": Greta sitzt noch auf der Bank an der Feuerstelle und stochert in der Glut. Die Wanderer schlafen schon.|Greta sitzt auf der Bank an der Feuerstelle, die Kaffeekanne neben sich, und stochert in der Glut.} #sprecher:erzaehler
+    Setz dich. Ans Feuer setzt man sich, da wird nicht gestanden. #sprecher:greta #stimmung:laechelt
+}
 -> END

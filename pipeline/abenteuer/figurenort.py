@@ -49,7 +49,7 @@ ORTSWOERTER: dict[str, frozenset[str]] = {
         "Archiv": "cedarCreek.archiv",
         "Waschsalon": "cedarCreek.waschsalon",
         "Werkstatt": "portDelacroix.werkstatt cedarCreek.drechslerei",
-        "Turnhalle": "portDelacroix.turnhalle",
+        "Turnhalle": "portDelacroix.turnhalle hochebene.turnhalle",
         "Saloon": "ghostTown.saloon",
         "Garage": "desertSprings.garage",
         "Antiquariat": "desertSprings.antiquariat",

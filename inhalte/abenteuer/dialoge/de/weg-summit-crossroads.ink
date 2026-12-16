@@ -56,6 +56,7 @@ VAR amplatz = true
 // ---------------------------------------------------------------- Rangerin Bell und das Atomschach
 
 === bell ===
+{not amplatz: -> bell_unterwegs}
 {bellGetroffen: -> bell_alltag}
 ~ bellGetroffen = true
 Zwischen den dampfenden Becken steht {bellVorgestellt:Bell|eine Rangerin} mit breitem Hut und sieht auf die Uhr. #sprecher:erzaehler
@@ -410,6 +411,25 @@ Der nächste Ausbruch kommt bestimmt. Dann versuchen wir es noch einmal. #sprech
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ray_unterwegs ===
-Ray Castillo sitzt auf einer Bank an der Infotafel, das Fernglas um den Hals, und sieht dem Dampf über dem Becken zu. #sprecher:erzaehler
-Der Horizont läuft nicht weg. Ich schau später wieder. #sprecher:rayCastillo #stimmung:laechelt
+{
+- tageszeit == "tag":
+    Ray Castillo steht bei der Vogelscheuche am Maisfeld und isst ein Brot, den Blick am Himmel. #sprecher:erzaehler
+    Mittag. Der Sturm wartet nicht, aber er lässt sich Zeit. #sprecher:rayCastillo #stimmung:laechelt
+- else:
+    Ray Castillo sitzt auf einer Bank an der Infotafel, das Fernglas um den Hals, und sieht dem Dampf über dem Becken zu. #sprecher:erzaehler
+    Der Horizont läuft nicht weg. Ich schau später wieder. #sprecher:rayCastillo #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== bell_unterwegs ===
+{
+- tageszeit == "tag":
+    {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Rand der Prärie im Gras und isst ein Brot, die Uhr in der anderen Hand. #sprecher:erzaehler
+    Mittag. Hier draußen ist es still, kein Geysir zischt. Um eins wieder bei den Becken. #sprecher:bell #stimmung:froh
+- else:
+    {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Fährhaus aus Holz und trägt etwas in ein Heft ein. #sprecher:erzaehler
+    Ausbrüche aufschreiben, jeden Tag. Tagsüber bin ich bei den großen Becken. #sprecher:bell #stimmung:froh
+}
 -> END

@@ -24,6 +24,8 @@ EXTERNAL oeffneLaden(kennung)
 // Ortstreue (28.11.2026): Tageszeit beim Ansprechen (regeln/ortstreue.ts); Ezras Marshmallows
 // „für heute Abend“ nicht mitten in der Nacht (uhrstellen_mehr.py, zufall, 7.12.2026).
 VAR tageszeit = "tag"
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR held = "Du"
 VAR ankunftCampGesehen = false
 VAR ezraGetroffen = false
@@ -109,6 +111,7 @@ Es ist sehr gut. Ich wollte es dir nur sagen. #sprecher:ambrose #stimmung:friedl
 // ---------------------------------------------------------------- Ezra
 
 === ezra ===
+{not amplatz: -> ezra_unterwegs}
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
 Ein junger Mann mit Pfeife um den Hals und Klemmbrett unter dem Arm kommt angelaufen. #sprecher:erzaehler
@@ -354,6 +357,7 @@ Die Kringel gewinnen. Immer. #sprecher:ezra #stimmung:lacht
 // ---------------------------------------------------------------- Hollis im Wald (Szene 96)
 
 === hollis ===
+{not amplatz: -> hollis_unterwegs}
 {
 - not hollisGetroffen: -> hollis_erstes_treffen
 - ausgangPinewoodCampHollis == "" or ausgangPinewoodCampHollis == "abgebrochen": -> hollis_angebot
@@ -485,3 +489,32 @@ Der Steg ragt in den See. Das Wasser ist so klar, dass man die Fische zählen k�
 Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbrett gemalt. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ezra_unterwegs ===
+{
+- tageszeit == "morgen":
+    {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht vor der Blockhütte mit dem Kamin und trinkt Kakao aus einem Blechbecher. #sprecher:erzaehler
+    Erst Kakao, dann Pfeife. Um acht geht's los am Platz. #sprecher:ezra #stimmung:froh
+- else:
+    {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht am Picknicktisch und verteilt Brote an eine Reihe hungriger Kinder. #sprecher:erzaehler
+    Mittag! Um eins geht's weiter, Kanu und Räuberschach. #sprecher:ezra #stimmung:froh
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== hollis_unterwegs ===
+{
+- tageszeit == "morgen":
+    {hollisGetroffen:Hollis|Eine Rangerin mit Fernglas um den Hals} steht vor der grünen Blockhütte und schnürt ihre Stiefel. #sprecher:erzaehler
+    Ab acht bin ich unter den Riesenbäumen. Das Brett wartet auf seiner Wurzel. #sprecher:hollis #stimmung:laechelt
+- tageszeit == "tag":
+    {hollisGetroffen:Hollis|Eine Rangerin mit Fernglas um den Hals} steht bei einem Campingstuhl und isst einen Apfel, das Fernglas auf der Brust. #sprecher:erzaehler
+    Mittag. Danach wieder draußen am Brett. Ich spiele nur draußen. #sprecher:hollis #stimmung:laechelt
+- else:
+    {hollisGetroffen:Hollis|Eine Rangerin mit Fernglas um den Hals} steht an der Feuerstelle und sieht in die Flammen. #sprecher:erzaehler
+    Abends spiele ich nicht. Abends höre ich dem Wald zu. Morgen unter den Bäumen. #sprecher:hollis #stimmung:nachdenklich
+}
+-> END

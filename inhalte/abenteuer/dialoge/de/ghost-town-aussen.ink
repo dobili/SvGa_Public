@@ -23,6 +23,9 @@ VAR pruittGetroffen = false
 VAR grabGesehen = false
 // Eilbefund 15.12.2026: der Bus am Grab war da ({rivale} ist ausgestiegen).
 VAR grabBusGekommen = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
+VAR tageszeit = "tag"
 VAR fernpartieGespielt = false
 VAR ambroseSagtEsGesehen = false
 VAR held = "Du"
@@ -102,6 +105,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
 // ---------------------------------------------------------------- Mr. Pruitt
 
 === pruitt ===
+{not amplatz: -> pruitt_unterwegs}
 {epilogGesehen and not steinSchildGesehen: -> stein_pruitt}
 {steinSchildGesehen: -> stein_pruitt_alltag}
 {pruittGetroffen:
@@ -352,4 +356,17 @@ Jetzt hab ich einen Nachbarn mit Namen. #sprecher:pruitt #stimmung:laechelt
 
 === stein_pruitt_alltag ===
 {~Gestern waren zwei aus Riverton da. Ich hab ihnen den Stein gezeigt.|Den Detektor hab ich in die Ecke gestellt. Ich führ jetzt lieber Besucher.|Ich bin die Einwohnerzahl. Und mein Nachbar hat jetzt einen Namen.} #sprecher:pruitt #stimmung:laechelt
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== pruitt_unterwegs ===
+{
+- tageszeit == "morgen":
+    {pruittGetroffen:Pruitt|Ein Mann mit Lederschürze} steht im Laden an der Waage und wiegt eine Handvoll Hufnägel ab. #sprecher:erzaehler
+    Nägel nach Gewicht, wie früher. Ab neun bin ich drüben im Saloon. #sprecher:pruitt #stimmung:neutral
+- else:
+    {pruittGetroffen:Pruitt|Ein Mann mit Lederschürze} steht in der Post vor den Fächern und sieht in ein leeres hinein. #sprecher:erzaehler
+    Keine Post. Wie jeden Tag. Um eins bin ich wieder im Saloon. #sprecher:pruitt #stimmung:neutral
+}
 -> END

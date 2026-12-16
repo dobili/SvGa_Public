@@ -23,6 +23,8 @@ VAR rv_Ihm = "Ihm"
 VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
 VAR moGetroffen = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR ausgangCapitalArenaKreidenacht1 = ""
 VAR ausgangCapitalArenaKreidenacht2 = ""
 VAR ausgangCapitalArenaKreidenacht3 = ""
@@ -34,6 +36,7 @@ VAR abschiedGesehen = false
 VAR testteamStand = 0
 
 === mo ===
+{not amplatz: -> mo_unterwegs}
 {
 - kreidenachtErledigt: -> mo_danach
 - tageszeit == "morgen" or tageszeit == "tag": -> mo_tags
@@ -146,4 +149,11 @@ Mo holds up an instant photo: {rivale} and you at the folding table, both with c
 
 === ausgang ===
 The stairs lead up to the roll-down gate and into downtown. #sprecher:erzaehler
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== mo_unterwegs ===
+{moGetroffen:Mo|A woman with chalk on her fingers} is standing at the coffee kiosk downtown, drinking one espresso after another. #sprecher:erzaehler
+In the daytime I'm awake, but not here. From two in the subway station. #sprecher:mo #stimmung:laechelt
 -> END

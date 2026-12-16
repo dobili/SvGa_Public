@@ -114,6 +114,7 @@ VAR wegPinewoodGhostTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ereignis: Das Gespenst der Tankstelle (Dokument 15, 2.12)
 // Akt 4. Draußen die verlassene Tankstelle, drinnen der Greifarm Z-1 (Innenraum wegPinewoodGhost.tankstelle).
@@ -225,6 +226,15 @@ Ein Autowrack, rot vom Rost und vom Sand. Im Handschuhfach liegt eine Straßenka
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === juniper_unterwegs ===
-Juniper sitzt auf einer Bank am Canyonrand, das Seil aufgerollt neben sich, und sieht in die Schlucht hinunter. #sprecher:erzaehler
-Feierabend für das Seil. Das Echo arbeitet weiter. #sprecher:juniper #stimmung:lacht
+{
+- tageszeit == "morgen":
+    Juniper steht an der Staubstraße zwischen Geröll und Kakteen und rollt ihr Seil auf. #sprecher:erzaehler
+    Morgens zum Canyon laufen. Um neun bin ich am Rand. #sprecher:juniper #stimmung:lacht
+- tageszeit == "tag":
+    Juniper steht in der Tankstelle bei einem Hocker und trinkt eine Limo in einem Zug. #sprecher:erzaehler
+    Mittag. Das Seil wartet am Canyonrand. #sprecher:juniper #stimmung:lacht
+- else:
+    Juniper sitzt auf einer Bank am Canyonrand, das Seil aufgerollt neben sich, und sieht in die Schlucht hinunter. #sprecher:erzaehler
+    Feierabend für das Seil. Das Echo arbeitet weiter. #sprecher:juniper #stimmung:lacht
+}
 -> END

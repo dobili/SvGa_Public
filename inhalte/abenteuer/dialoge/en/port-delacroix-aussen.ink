@@ -58,6 +58,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+VAR stunde = 12
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -333,6 +334,7 @@ Level. The water's standing still – once more? #sprecher:batiste #stimmung:lae
 // ---------------------------------------------------------------- Mrs. Arceneaux am Gebäckstand
 
 === arceneaux ===
+{not amplatz: -> arceneaux_unterwegs}
 {arceneauxGetroffen:
     {~Beignets, fresh from the fryer! Half price for helpers.|Remy's my grandson. He's hotheaded, but a good boy.|The music house is coming back. I've already ordered the cakes for the opening – from myself.} #sprecher:arceneaux #stimmung:laechelt
     -> arceneaux_laden
@@ -348,7 +350,9 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 ~ oeffneLaden("portDelacroix.gebaeckstand")
 -> END
 
+// Tagesablauf mit Leben (16.12.2026): Der Stand ist von 8 bis 19 Uhr besetzt (tagesablaeufe.json).
 === gebaeckstand ===
+{stunde < 8 or stunde >= 19: -> gebaeckstand_zu}
 -> arceneaux
 
 // ---------------------------------------------------------------- Luftboot in den Bayou (Akt 4)
@@ -387,6 +391,42 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === batiste_unterwegs ===
-Mr. Batiste sits on the bench at the edge of the gym, watching the children chase each other round the boards. There's still pitch on his hands. #sprecher:erzaehler
-The boat has to dry overnight. Till then, I'm watching. #sprecher:batiste #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Mr. Batiste is standing on the jetty, looking at the water. There's still pitch on his hands. #sprecher:erzaehler
+    First you look at the water, then at the boat. The water tells you what the boat needs. #sprecher:batiste #stimmung:laechelt
+- tageszeit == "tag":
+    Mr. Batiste is standing in the coffee shop, eating a sandwich on his feet. #sprecher:erzaehler
+    Lunch. The boat won't run off, it's lying keel up. #sprecher:batiste #stimmung:laechelt
+- tageszeit == "abend":
+    Mr. Batiste sits on the bench at the edge of the gym, watching the children chase each other round the boards. There's still pitch on his hands. #sprecher:erzaehler
+    The boat has to dry overnight. Till then, I'm watching. #sprecher:batiste #stimmung:laechelt
+- else:
+    Mr. Batiste sits on the bench at the edge of the gym. The children are asleep already; he keeps his voice low. #sprecher:erzaehler
+    Home is too quiet for me. Here at least somebody's breathing. #sprecher:batiste #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== arceneaux_unterwegs ===
+{
+- tageszeit == "morgen":
+    {arceneauxGetroffen:Mrs. Arceneaux|An old lady with flour on her apron} is standing in the coffee shop, a tray of beignets in her hands. #sprecher:erzaehler
+    At eight my stand is outside the gym. Before that I bake for everyone else. #sprecher:arceneaux #stimmung:lacht
+- else:
+    {arceneauxGetroffen:Mrs. Arceneaux|An old lady with flour on her apron} is standing in the gym, handing the last beignets from a paper bag to the children. #sprecher:erzaehler
+    The stand's closed for today. Tomorrow at eight again, outside the gym. #sprecher:arceneaux #stimmung:lacht
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== gebaeckstand_zu ===
+{
+- stunde < 8:
+    The pastry stand is covered with a cloth. It already smells of hot fat and powdered sugar. #sprecher:erzaehler
+- else:
+    The pastry stand is covered with a cloth. It still smells of powdered sugar. #sprecher:erzaehler
+}
 -> END

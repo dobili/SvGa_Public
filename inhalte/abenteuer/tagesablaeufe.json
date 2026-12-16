@@ -230,15 +230,40 @@
     "arceneaux": {
       "ort": "portDelacroix",
       "kind": false,
-      "ohne_schlaf": "dienst",
       "bloecke": [
         {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 8,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [3, 10],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 0,
-          "bis": 0,
+          "von": 8,
+          "bis": 19,
           "karte": "portDelacroix.aussen",
           "feld": [36, 25],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [9, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 21,
+          "bis": 0
+        },
+        {
+          "art": "zuhause",
+          "von": 0,
+          "bis": 6
         }
       ]
     },
@@ -249,14 +274,30 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 10,
+          "bis": 9,
+          "karte": "portDelacroix.aussen",
+          "feld": [55, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 9,
+          "bis": 12,
           "karte": "portDelacroix.aussen",
           "feld": [54, 30],
           "tut": "steht"
         },
         {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [10, 7],
+          "tut": "steht"
+        },
+        {
           "art": "arbeit",
-          "von": 10,
+          "von": 13,
           "bis": 18,
           "karte": "portDelacroix.aussen",
           "feld": [54, 30],
@@ -273,19 +314,19 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 0,
           "karte": "portDelacroix.turnhalle",
           "feld": [20, 13],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 0,
+          "bis": 3
         },
         {
           "art": "nacht",
-          "von": 4,
+          "von": 3,
           "bis": 6,
           "karte": "portDelacroix.turnhalle",
           "feld": [20, 13],
@@ -418,26 +459,43 @@
     "blaeser": {
       "ort": "portDelacroix",
       "kind": false,
+      "questorte": ["portDelacroix.aussen"],
       "bloecke": [
         {
           "art": "freizeit",
           "von": 6,
           "bis": 9,
           "karte": "portDelacroix.aussen",
-          "feld": [31, 36],
+          "feld": [29, 38],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 9,
-          "bis": 17,
+          "bis": 12,
           "karte": "portDelacroix.aussen",
           "feld": [31, 36],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [8, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.aussen",
+          "feld": [31, 36],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.turnhalle",
           "feld": [19, 13],
@@ -446,26 +504,17 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 3,
           "karte": "portDelacroix.turnhalle",
           "feld": [19, 13],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "portDelacroix.turnhalle",
-          "feld": [19, 13],
-          "tut": "sitzt"
+          "von": 3,
+          "bis": 6
         }
-      ],
-      "questorte": ["portDelacroix.aussen"]
+      ]
     },
     "boateng": {
       "ort": "cedarCreek",
@@ -1260,18 +1309,20 @@
     "celeste": {
       "ort": "portDelacroix",
       "kind": false,
+      "questorte": ["portDelacroix.werkstatt"],
+      "fest_wenn": "nicht celesteNachPartieGesehen",
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 10,
-          "karte": "portDelacroix.aussen",
-          "feld": [5, 14],
-          "tut": "sitzt"
+          "von": 7,
+          "bis": 9,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [11, 10],
+          "tut": "steht"
         },
         {
           "art": "arbeit",
-          "von": 10,
+          "von": 9,
           "bis": 18,
           "karte": "portDelacroix.aussen",
           "feld": [5, 14],
@@ -1281,34 +1332,26 @@
           "art": "freizeit",
           "von": 18,
           "bis": 21,
-          "karte": "portDelacroix.aussen",
-          "feld": [5, 14],
-          "tut": "sitzt"
+          "karte": "portDelacroix.werkstatt",
+          "feld": [14, 11],
+          "tut": "steht"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "portDelacroix.aussen",
-          "feld": [5, 14],
-          "tut": "sitzt"
+          "bis": 2
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 2,
+          "bis": 5
         },
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "portDelacroix.aussen",
-          "feld": [5, 14],
-          "tut": "sitzt"
+          "art": "zuhause",
+          "von": 5,
+          "bis": 7
         }
-      ],
-      "questorte": ["portDelacroix.werkstatt"],
-      "fest_wenn": "nicht celesteNachPartieGesehen"
+      ]
     },
     "clover": {
       "ort": "kuerbishof",
@@ -2373,26 +2416,48 @@
     "henri": {
       "ort": "portDelacroix",
       "kind": false,
+      "fest_auf": [
+        {
+          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
+          "karte": "portDelacroix.musikhaus"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 9,
-          "karte": "portDelacroix.werkstatt",
-          "feld": [12, 6],
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [2, 4],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 9,
-          "bis": 17,
+          "bis": 12,
           "karte": "portDelacroix.werkstatt",
           "feld": [12, 6],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.aussen",
+          "feld": [34, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.werkstatt",
+          "feld": [12, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.werkstatt",
           "feld": [4, 10],
@@ -2401,29 +2466,23 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 1,
           "karte": "portDelacroix.werkstatt",
           "feld": [4, 10],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 1,
+          "bis": 4
         },
         {
           "art": "nacht",
-          "von": 3,
-          "bis": 6,
+          "von": 4,
+          "bis": 7,
           "karte": "portDelacroix.werkstatt",
           "feld": [4, 10],
           "tut": "sitzt"
-        }
-      ],
-      "fest_auf": [
-        {
-          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
-          "karte": "portDelacroix.musikhaus"
         }
       ]
     },
@@ -2991,18 +3050,40 @@
     "lou": {
       "ort": "portDelacroix",
       "kind": true,
+      "fest_auf": [
+        {
+          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
+          "karte": "portDelacroix.musikhaus"
+        }
+      ],
       "bloecke": [
         {
           "art": "arbeit",
           "von": 7,
-          "bis": 17,
+          "bis": 12,
           "karte": "portDelacroix.turnhalle",
           "feld": [12, 9],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [4, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [12, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.aussen",
           "feld": [4, 14],
@@ -3012,12 +3093,6 @@
           "art": "zuhause",
           "von": 21,
           "bis": 7
-        }
-      ],
-      "fest_auf": [
-        {
-          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
-          "karte": "portDelacroix.musikhaus"
         }
       ]
     },
@@ -3382,26 +3457,50 @@
     "odile": {
       "ort": "portDelacroix",
       "kind": false,
+      "questorte": ["portDelacroix.turnhalle"],
+      "fest_wenn": "nicht bretterTurnhalleGesehen",
+      "fest_auf": [
+        {
+          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
+          "karte": "portDelacroix.musikhaus"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 9,
-          "karte": "portDelacroix.turnhalle",
-          "feld": [17, 4],
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [7, 8],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 9,
-          "bis": 17,
+          "bis": 12,
           "karte": "portDelacroix.turnhalle",
           "feld": [17, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.aussen",
+          "feld": [33, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [17, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.turnhalle",
           "feld": [18, 5],
@@ -3423,18 +3522,10 @@
         {
           "art": "nacht",
           "von": 3,
-          "bis": 6,
+          "bis": 7,
           "karte": "portDelacroix.turnhalle",
           "feld": [18, 5],
           "tut": "sitzt"
-        }
-      ],
-      "questorte": ["portDelacroix.turnhalle"],
-      "fest_wenn": "nicht bretterTurnhalleGesehen",
-      "fest_auf": [
-        {
-          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
-          "karte": "portDelacroix.musikhaus"
         }
       ]
     },
@@ -3933,38 +4024,58 @@
     "remy": {
       "ort": "portDelacroix",
       "kind": false,
+      "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben",
+      "fest_auf": [
+        {
+          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
+          "karte": "portDelacroix.musikhaus"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
-          "karte": "portDelacroix.turnhalle",
-          "feld": [9, 8],
+          "karte": "portDelacroix.aussen",
+          "feld": [31, 22],
           "tut": "steht"
         },
         {
           "art": "arbeit",
           "von": 8,
-          "bis": 16,
+          "bis": 12,
           "karte": "portDelacroix.turnhalle",
           "feld": [9, 8],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 16,
+          "von": 12,
+          "bis": 13,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [9, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 13,
+          "bis": 18,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [9, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "portDelacroix.aussen",
           "feld": [3, 14],
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "portDelacroix.aussen",
-          "feld": [3, 14],
-          "tut": "sitzt"
+          "bis": 22
         },
         {
           "art": "schlaf",
@@ -3972,19 +4083,9 @@
           "bis": 1
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 1,
-          "bis": 6,
-          "karte": "portDelacroix.aussen",
-          "feld": [3, 14],
-          "tut": "sitzt"
-        }
-      ],
-      "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben",
-      "fest_auf": [
-        {
-          "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
-          "karte": "portDelacroix.musikhaus"
+          "bis": 7
         }
       ]
     },
@@ -5024,27 +5125,54 @@
     },
     "botHerrKuehn": {
       "ort": "portDelacroix",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 0,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "portDelacroix.aussen",
+          "feld": [41, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "portDelacroix.villa",
           "feld": [14, 5],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "portDelacroix.villa",
-          "feld": [14, 5],
+          "von": 16,
+          "bis": 19,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [2, 8],
           "tut": "steht"
         },
         {
-          "art": "schlaf",
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        },
+        {
+          "art": "zuhause",
+          "von": 2,
+          "bis": 8
         }
       ]
     },
@@ -5550,27 +5678,54 @@
     },
     "botFiona": {
       "ort": "portDelacroix",
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
+          "von": 8,
+          "bis": 10,
+          "karte": "portDelacroix.aussen",
+          "feld": [54, 44],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "portDelacroix.kaffeeladen",
           "feld": [7, 4],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 3,
-          "karte": "portDelacroix.kaffeeladen",
-          "feld": [7, 4],
+          "art": "freizeit",
+          "von": 16,
+          "bis": 19,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [8, 13],
           "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "portDelacroix.aussen",
+          "feld": [50, 21],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 4
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 4,
+          "bis": 7
+        },
+        {
+          "art": "zuhause",
+          "von": 7,
+          "bis": 8
         }
       ]
     },
@@ -6289,35 +6444,54 @@
     },
     "botOle": {
       "ort": "portDelacroix",
+      "kind": false,
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
+          "art": "freizeit",
+          "von": 8,
+          "bis": 10,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [12, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 10,
+          "bis": 16,
           "karte": "portDelacroix.aussen",
           "feld": [55, 17],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 6,
-          "bis": 21,
-          "karte": "portDelacroix.aussen",
-          "feld": [55, 17],
+          "von": 16,
+          "bis": 19,
+          "karte": "portDelacroix.turnhalle",
+          "feld": [13, 13],
           "tut": "steht"
         },
         {
-          "art": "nacht",
-          "von": 21,
-          "bis": 1,
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
           "karte": "portDelacroix.aussen",
-          "feld": [55, 17],
+          "feld": [9, 41],
           "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 1
         },
         {
           "art": "schlaf",
           "von": 1,
           "bis": 4
+        },
+        {
+          "art": "zuhause",
+          "von": 4,
+          "bis": 8
         }
       ]
     },

@@ -468,7 +468,7 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
     Dr. Lin stands at the coffee kiosk in the old town with a paper cup, reading on her phone. #sprecher:erzaehler
     Coffee first, then algorithms. The academy opens at nine. #sprecher:lin #stimmung:laechelt
 - tageszeit == "tag":
-    Dr. Lin stands by the fountain on the campus, eating a sandwich on her feet. #sprecher:erzaehler
+    Dr. Lin stands outside on the campus, eating a sandwich on her feet. #sprecher:erzaehler
     Ten minutes without a screen. Then I'm back at the academy. #sprecher:lin #stimmung:laechelt
 - else:
     Dr. Lin sits on a bench at the harbor, her shoes beside her, watching the boats. #sprecher:erzaehler
@@ -483,7 +483,7 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
 === theo_unterwegs ===
 {
 - tageszeit == "morgen":
-    Theo stands by the fountain on the campus, counting the jets. Twice. #sprecher:erzaehler
+    Theo stands outside on the campus, counting the pigeons. Twice. #sprecher:erzaehler
     Twelve. Both times. Now the day can start. #sprecher:theo #stimmung:nachdenklich
 - tageszeit == "tag":
     Theo stands outside the bakery in the old town, a pretzel in his hand, counting the salt grains. #sprecher:erzaehler

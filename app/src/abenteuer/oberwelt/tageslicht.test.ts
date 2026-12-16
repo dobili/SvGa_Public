@@ -30,12 +30,26 @@ const INNEN_HOECHSTENS = 0.2;
 const STUNDEN_JE_TAG = 24;
 const SCHRITTE_JE_TAG = MINUTEN_JE_TAG / LICHTSCHRITT_MINUTEN;
 
-/** Arbeitsblöcke mit festem Ende (nicht rund um die Uhr). */
+/** Längste Mittagspause zwischen zwei Arbeitsblöcken, die noch kein Feierabend ist (Stunden). */
+const PAUSE_HOECHSTENS = 2;
+/** Spanne, in der der Feierabend der meisten Figuren liegen soll (Stunden). */
+const FEIERABEND_FRUEHESTENS = 17;
+const FEIERABEND_SPAETESTENS = 18;
+
+/**
+ * Feierabend je Figur: Ende eines Arbeitsblocks mit festem Ende (nicht rund um die Uhr), nach dem
+ * nicht bald ein weiterer beginnt. Seit „Tagesablauf mit Leben“ (16.12.2026) haben viele Figuren
+ * eine Mittagspause (Arbeit 9 bis 12, Pause, Arbeit 13 bis 18); das Ende um 12 ist kein Feierabend.
+ */
 function arbeitsenden(): number[] {
   const figuren = Object.values((ablaeufe as unknown as Tagesablaeufe).figuren);
-  return figuren.flatMap((f) =>
-    (f.bloecke ?? []).filter((b) => b.art === "arbeit" && b.von !== b.bis).map((b) => b.bis),
-  );
+  return figuren.flatMap((f) => {
+    const arbeit = (f.bloecke ?? []).filter((b) => b.art === "arbeit" && b.von !== b.bis);
+    const pause = (bis: number, von: number) => (von - bis + STUNDEN_JE_TAG) % STUNDEN_JE_TAG;
+    return arbeit
+      .filter((a) => !arbeit.some((b) => b !== a && pause(a.bis, b.von) <= PAUSE_HOECHSTENS))
+      .map((a) => a.bis);
+  });
 }
 
 /** Erste Stunde, zu der mehr als die Hälfte der Arbeitenden gegangen ist. */
@@ -76,7 +90,10 @@ describe("Tageslicht nach der Spieluhr", () => {
   it("ab dem Feierabend der meisten Figuren klar anders als mittags", () => {
     const feierabend = feierabendDerMeisten();
     const erste = Math.min(...arbeitsenden());
-    expect(feierabend).toBe(17);
+    // Feierabend der meisten zwischen 17 und 18 Uhr (16.12.2026: viele Abläufe arbeiten bis 18);
+    // das Licht ist auf 17 Uhr eingestellt und wird danach nur dunkler.
+    expect(feierabend).toBeGreaterThanOrEqual(FEIERABEND_FRUEHESTENS);
+    expect(feierabend).toBeLessThanOrEqual(FEIERABEND_SPAETESTENS);
     expect(staerke(erste)).toBeGreaterThanOrEqual(SICHTBAR);
     expect(staerke(feierabend)).toBeGreaterThanOrEqual(DEUTLICH);
     expect(staerke(12)).toBe(0);

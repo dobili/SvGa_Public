@@ -272,6 +272,18 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === blaeser_unterwegs ===
-Die Bläserin sitzt in der Turnhalle auf der Bank, die Posaune quer über den Knien, und sieht den Kindern zu, die um die Bretter rennen. #sprecher:erzaehler
-Üben darf ich hier nicht, sagt Miss Odile. Also höre ich zu. Ist auch Musik. #sprecher:blaeser #stimmung:lacht
+{
+- tageszeit == "morgen":
+    Die Bläserin steht unter einer Laterne und bläst sich warm, ganz leise, ohne Ton. #sprecher:erzaehler
+    Morgens nur Luft. Die Töne kommen später. #sprecher:blaeser #stimmung:lacht
+- tageszeit == "tag":
+    Die Bläserin steht im Kaffeeladen, die Posaune im Kasten neben sich, und isst ein Croissant. #sprecher:erzaehler
+    Mittag. Mit vollem Mund spielt keiner Posaune. #sprecher:blaeser #stimmung:lacht
+- tageszeit == "abend":
+    Die Bläserin sitzt in der Turnhalle auf der Bank, die Posaune quer über den Knien, und sieht den Kindern zu, die um die Bretter rennen. #sprecher:erzaehler
+    Üben darf ich hier nicht, sagt Miss Odile. Also höre ich zu. Ist auch Musik. #sprecher:blaeser #stimmung:lacht
+- else:
+    Die Bläserin sitzt in der Turnhalle auf der Bank, die Posaune quer über den Knien. Die Halle ist dunkel und still. #sprecher:erzaehler
+    Nachts übe ich im Kopf. Da schimpft keiner. #sprecher:blaeser #stimmung:lacht
+}
 -> END

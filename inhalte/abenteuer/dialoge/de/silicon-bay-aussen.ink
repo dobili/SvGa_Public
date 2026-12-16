@@ -449,7 +449,7 @@ Er zieht unter der Theke eine schwere Bootsbatterie hervor. #sprecher:erzaehler
     Dash steht am Hafen, das Lieferrad am Poller, und sieht den Fischern beim Ausladen zu. #sprecher:erzaehler
     Gleich fängt die Schicht an. Erst noch frische Luft. #sprecher:dash #stimmung:lacht
 - tageszeit == "tag":
-    Dash steht am Brunnen in der Altstadt und trinkt aus der hohlen Hand. #sprecher:erzaehler
+    Dash steht in der Altstadt im Schatten und trinkt aus einer Wasserflasche. #sprecher:erzaehler
     Mittagspause. Das Rad wartet am Foodtruck. #sprecher:dash #stimmung:lacht
 - tageszeit == "abend":
     Dash sitzt auf einer Bank weiter unten an der Straße, das Lieferrad angelehnt, und zählt sein Trinkgeld. #sprecher:erzaehler

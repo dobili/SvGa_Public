@@ -596,7 +596,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_onkel_bernd_erst ===
 ~ getroffenBotOnkelBernd = true
-A man in a plaid shirt wipes his hands on his trousers when he sees you. #sprecher:erzaehler
+{amplatz:A man in a plaid shirt wipes his hands on his trousers when he sees you.|A man in a plaid shirt raises a hand in greeting when he sees you.} #sprecher:erzaehler
 Well, company! I'm Bernd. The kids from the farm call me Uncle Bernd, though I'm only the neighbor. #sprecher:botOnkelBernd #stimmung:laechelt
 I like playing endgames. King and pawns, nice and calm. That's why I want to trade off whatever I can. Usually I lose something first. #sprecher:botOnkelBernd #stimmung:laechelt
 On the way there I'll happily give away a pawn now and then. My neighbor Krause says I should stick to building fences. #sprecher:botOnkelBernd #stimmung:laechelt

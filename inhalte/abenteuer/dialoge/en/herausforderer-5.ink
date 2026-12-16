@@ -84,6 +84,9 @@ VAR siegeHerausfordererFrauRomero = 0
 VAR partienHerausfordererFrauRomero = 0
 VAR remisHerausfordererFrauRomero = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -101,7 +104,7 @@ VAR remisHerausfordererFrauRomero = 0
 
 === bot_nele_erst ===
 ~ getroffenBotNele = true
-In the gatehouse a woman keeps an eye on the screens of the gate cameras. #sprecher:erzaehler
+{amplatz:In the gatehouse a woman keeps an eye on the screens of the gate cameras.|A woman in a gatekeeper's uniform nods to you.} #sprecher:erzaehler
 Nele, gatekeeper. Nobody gets past here without me seeing them. #sprecher:botNele #stimmung:nachdenklich
 At the board I stand like a wall and wait for your mistake. I rarely attack. But I forgive even more rarely. #sprecher:botNele #stimmung:laechelt
 Ms. Demir and Katrin from the works sometimes drop in for a game. I hold the wall against both of them. #sprecher:botNele #stimmung:laechelt
@@ -199,7 +202,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_lars_erst ===
 ~ getroffenBotLars = true
-A man in a work jacket brushes stone dust off his sleeves and nods to you. #sprecher:erzaehler
+{amplatz:A man in a work jacket brushes stone dust off his sleeves and nods to you.|A man in a work jacket brushes stone dust off his sleeves and looks over at you.} #sprecher:erzaehler
 Lars, foreman. I make sure every stone falls where it should. #sprecher:botLars #stimmung:laechelt
 At the board I'm balanced and patient. I make no big plans and no big mistakes. #sprecher:botLars #stimmung:nachdenklich
 My twin brother Holger has the barn on the canal path. I'm one minute older. I tell him so every time. #sprecher:botLars #stimmung:lacht
@@ -297,7 +300,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_jana_erst ===
 ~ getroffenBotJana = true
-A young woman murmurs moves to herself, as if reciting a poem. #sprecher:erzaehler
+{amplatz:A young woman murmurs moves to herself, as if reciting a poem.|A young woman quietly murmurs moves to herself, as if reciting a poem.} #sprecher:erzaehler
 Oh, a visitor. I'm Jana. I'm looking for an elegant solution. #sprecher:botJana #stimmung:laechelt
 I play a balanced game. But when I can choose between a sober move and a beautiful one, I take the beautiful one. #sprecher:botJana #stimmung:nachdenklich
 My sister Johanna is skating over in Riverton right now; the squares there are smoother, she says. She leaves her king in the center. I let mine dream. #sprecher:botJana #stimmung:lacht
@@ -395,7 +398,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_frau_demir_erst ===
 ~ getroffenBotFrauDemir = true
-A woman with a pencil behind her ear rolls up a plan of the rolling mill and raises her head. #sprecher:erzaehler
+{amplatz:A woman with a pencil behind her ear rolls up a plan of the rolling mill and raises her head.|A woman with a pencil behind her ear raises her head as you come closer.} #sprecher:erzaehler
 Demir, engineer at the works. I calculate before I build. #sprecher:botFrauDemir #stimmung:nachdenklich
 At the board I trade off whatever's in the way and steer into the endgame with a clear plan. #sprecher:botFrauDemir #stimmung:laechelt
 I don't like setting tactical traps. I'd rather avoid them. Katrin from the workshop says that's boring. She loses anyway. #sprecher:botFrauDemir #stimmung:laechelt
@@ -493,7 +496,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_johanna_erst ===
 ~ getroffenBotJohanna = true
-A young woman with scraped knees comes over, hands in her pockets. #sprecher:erzaehler
+{amplatz:A young woman with scraped knees comes over, hands in her pockets.|A young woman with scraped knees looks over at you, hands in her pockets.} #sprecher:erzaehler
 Yo! Johanna. I came over from Ironwood for the weekend because the square here is nice and smooth. #sprecher:botJohanna #stimmung:lacht
 At the board I leave my king in the center and storm forward with the pawns. Looks wild. It is. #sprecher:botJohanna #stimmung:lacht
 My sister Jana lives in the blue townhouse in Ironwood and dreams of beautiful moves. I dream of going forward. #sprecher:botJohanna #stimmung:laechelt
@@ -591,7 +594,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_marco_erst ===
 ~ getroffenBotMarco = true
-In front of the old photos, a man with a name tag quietly rehearses his tour. #sprecher:erzaehler
+{amplatz:In front of the old photos, a man with a name tag quietly rehearses his tour.|A man with a name tag sits there quietly rehearsing his tour.} #sprecher:erzaehler
 Marco, I do the tours here. Everything by plan, everything in order. #sprecher:botMarco #stimmung:laechelt
 Same at the board: I play the opening by the book. When the theory runs out, I prefer quiet paths. #sprecher:botMarco #stimmung:nachdenklich
 My mother cooks over in the canteen. She says I know the theory and she knows the pots. She still beats me at the board sometimes. #sprecher:botMarco #stimmung:lacht
@@ -689,7 +692,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_katrin_erst ===
 ~ getroffenBotKatrin = true
-A woman in oil-stained overalls puts down a wrench and grins at you. #sprecher:erzaehler
+{amplatz:A woman in oil-stained overalls puts down a wrench and grins at you.|A woman in oil-stained overalls wipes her hands on a rag and grins at you.} #sprecher:erzaehler
 Katrin. I fix whatever breaks at the works. And that's a lot. #sprecher:botKatrin #stimmung:lacht
 At the board I attack with the queen out in front. I don't like sending her home. #sprecher:botKatrin #stimmung:laechelt
 If you survive my kingside attack, I get nervous. Ms. Demir says I should plan more. I say I'm a mechanic. #sprecher:botKatrin #stimmung:laechelt
@@ -787,7 +790,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_frau_romero_erst ===
 ~ getroffenBotFrauRomero = true
-A woman in an apron tastes from a big spoon and nods, satisfied. #sprecher:erzaehler
+{amplatz:A woman in an apron tastes from a big spoon and nods, satisfied.|A woman in an apron nods to you as if she knew you from lunch.} #sprecher:erzaehler
 Romero. I cook here for the whole shift. #sprecher:botFrauRomero #stimmung:laechelt
 At the board I strike when there's material to be had, and I'm happy to calculate a line for it. I never give away a pawn willingly. #sprecher:botFrauRomero #stimmung:lacht
 My son Marco does the tours at the museum. He knows the theory. I know the pots and the material. #sprecher:botFrauRomero #stimmung:laechelt

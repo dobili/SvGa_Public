@@ -52,6 +52,8 @@ VAR schachuhrGerichtet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR hierKarte = ""
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Mr. Harlan
 
@@ -186,6 +188,7 @@ Unentschieden. Der Zug ist pünktlich, aber nicht schneller – noch einmal? #sp
 // ---------------------------------------------------------------- Pops
 
 === pops ===
+{not amplatz: -> pops_unterwegs}
 {
 - popsGetroffen and harlanGetroffen and not popsOdumErzaehlt: -> pops_odum
 - popsGetroffen:
@@ -205,6 +208,13 @@ Für Münzen gibt es hier Karten für unterwegs. #sprecher:pops #stimmung:laeche
 -> pops_laden
 
 // Kapitel 19: Pops erzählt von Mr. Odum, ohne dass man fragt (etwa eine Minute; Musik riverton.pops).
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Pops macht mittags eine kurze Pause vor dem
+// Bahnhof und spät abends eine auf dem Bahnsteig. Dort erzählt der Dialog nicht vom Zeitungsstand.
+=== pops_unterwegs ===
+{hierKarte == "riverton.aussen" and tageszeit == "nacht":Pops steht auf dem Bahnsteig und sieht den Gleisen nach, die Hände in den Taschen.|Pops steht vor dem Bahnhof in der Sonne und isst ein Sandwich aus seinem eigenen Kiosk.} #sprecher:erzaehler
+{tageszeit == "nacht":Der letzte Zug ist durch. Fünf Minuten Ruhe, dann schließe ich die Zeitungen weg.|Mittagspause. Der Stand läuft weg, wenn ich nicht aufpasse, sagt meine Frau. Er läuft nie weg.} #sprecher:pops #stimmung:laechelt
+-> END
+
 === pops_odum ===
 ~ popsOdumErzaehlt = true
 Pops bündelt Zeitungen. Er erzählt, ohne dass du gefragt hast. #sprecher:erzaehler #musik:riverton.pops

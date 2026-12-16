@@ -579,6 +579,74 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Spiel, Akt 1: Maple Falls (Einzug, Haus, Park, Club)
 
+- [ ] N3487. **Ambrose erklärt die Regeln (16.12.2026, Schach-Abenteuer, dein Wunsch „Wer die
+      Regeln nicht kennt, soll trotzdem spielen können“):** Schon umgesetzt, Widerspruch genügt.
+      Fang ein neues Spiel an (Hauptmenü › Neues Spiel) und geh auf den Dachboden. Wenn Ambrose
+      erwacht ist, fragt er zuerst: „Kennst du die Regeln? Weißt du, wie die Figuren ziehen?“ mit den
+      Antworten „Ja.“, „Ein bisschen.“, „Nein.“.
+      1. Wähle **„Nein.“**: Neben dem alten Brett erscheint ein Brett aus Licht, und ein Menü: „Wie
+         ziehen die Figuren?“ (dann jede Figur einzeln oder „Alle der Reihe nach“), „Was ist das
+         Ziel?“ (Schach, Schachmatt, Patt), „Was ist die Rochade?“, „Was ist en passant?“ und „Das
+         reicht, lass uns weitermachen.“ Geh jede Erklärung durch: Zu jeder Zeile zeigt das Brett die
+         Stellung. Erst erscheinen Punkte auf den Feldern, auf die die Figur ziehen darf, mit der
+         nächsten Zeile gleitet sie sichtbar auf ihr Feld (beim Bauern auch Doppelschritt, Schlagen
+         und Umwandlung, bei der Rochade König und Turm, bei en passant verschwindet der geschlagene
+         Bauer). Beim Matt sieht man den König, der nicht mehr wegkann (rot markiert).
+      2. Nach „Das reicht“ fragt er: „Willst du es selbst versuchen?“ Mit „Lieber gleich spielen.“
+         geht es direkt zur ersten Partie; deine Startstärke ist dann 400 (bei „Ein bisschen.“ 500).
+      3. Neues Spiel mit **„Ja.“**: Ambrose fragt nach Rochade und en passant (bei „Nein“ erklärt er
+         sie am Brett), dann wie bisher nach deinen Gegnern und lässt dich zwei Matt-Aufgaben lösen.
+      4. Später kannst du ihn im Gespräch auf dem Dachboden oder am Brett im Zimmer jederzeit mit
+         „Erklär mir die Regeln noch mal.“ fragen; im Neuen Spiel+ gibt es beim Wiedersehen „Erklär
+         mir erst die Regeln.“.
+      Prüfe: Sind die Erklärungen für ein Kind verständlich und kurz genug? Stimmt jede Bewegung
+      auf dem Brett zum Satz? **Antwort:** „N3487 ok“ oder Unterpunkt mit Notiz, etwa „N3487.1:
+      Springer zu schnell“.
+
+- [ ] N3486. **Tagesabläufe Akt 1 und 2: niemand steht mehr den ganzen Tag herum (16.12.2026,
+      Schach-Abenteuer, dein Auftrag „Jede Figur hat einen logischen Tagesablauf“):** Schon
+      umgesetzt, Widerspruch genügt. Jede benannte Figur in Maple Falls, Cedar Creek, Riverton,
+      Lockport, Ironwood, am Kürbishof, im Steinbruch und auf den Wegen dazwischen hat jetzt
+      mindestens drei Plätze auf zwei Karten. Spricht man sie abseits ihres Stammplatzes an, sagt
+      sie eine kurze, passende Fassung („Mittagspause …“) statt des Satzes von ihrem Stammplatz.
+      Wer für die Geschichte gebraucht wird, bleibt an seinem Platz, bis der Moment vorbei ist
+      (Mama zu Hause, Mr. Kettering an der Haltestelle, Oma Ruth beim ersten Besuch, alle
+      Questfiguren). Wo du wen findest (Stunden der Spieluhr):
+      - **Maple Falls:** Mama holt von 15 bis 17 Uhr die Post vor dem Haus. Skater Jo isst um 12
+        Uhr im Diner und sitzt ab 18 Uhr auf einer Bank im Park. Hector macht um 14 Uhr eine
+        Pause am Parkrand, um 15 Uhr vor der Tür des Diners. Lily und Owen sind von 12 bis 14 Uhr
+        im Park. Die Herausforderer: Tom mittags im Park, nachmittags bei Opa Wolffs Hecke; Wolff
+        isst um 11 Uhr im Diner und sitzt abends im Park; Oma Erna isst um 13 Uhr im Diner und
+        sitzt abends auf der Bank am Schulweg; Luca lernt morgens im Park und isst abends im
+        Diner; Luis und Henry sind mittags auf der Straße bei der Schule.
+      - **Cedar Creek:** Mrs. Okafor isst um 12 Uhr auf der Bank am Bahnhof, Mr. Boateng liest um
+        12 Uhr Zeitung in der Bibliothek, Mr. Dunmore isst um 12 Uhr auf der Bank. Rosa wartet
+        von 10 bis 12 Uhr im Waschsalon auf ihre Wäsche, die Zwillinge lesen dort von 12 bis 14
+        Uhr Comics. Mr. Kettering isst um 11 Uhr am Platz und liest um 15 Uhr im Lesesaal. Die
+        Kinder unter den Herausforderern gehen mittags in Bibliothek, Waschsalon oder Drechslerei.
+      - **Wege Akt 1:** Ada isst um 12 Uhr am Flussweg, Mr. Pratt um 13 Uhr auf der Bank an der
+        Landstraße, die Gegnerin sitzt mittags am Zedernpfad. Mrs. Fenwick geht von 13 bis 15 Uhr
+        zum Bahndamm, der Schaffner isst um 12 Uhr im Zedernwald. Tessa läuft wie bisher mit der
+        Geschichte.
+      - **Riverton:** Die Clique (Zane, Dante, Jojo) ist von 9 bis 13 Uhr in der Bahnhofshalle,
+        von 13 bis 16 Uhr vor dem Handyladen und von 16 bis 20 Uhr vor dem Bahnhof. Slick ist von
+        14 bis 18 Uhr im Pavillon. Tamsin schaut von 12 bis 14 Uhr im Spielwarenladen. Pops macht
+        um 13 Uhr Pause vor dem Bahnhof und um 22 Uhr auf dem Bahnsteig. Die Herausforderer
+        wechseln zwischen Straße, Bahnhofshalle, Pavillon und Spielwarenladen; Leyla isst um 12
+        Uhr draußen, Mara steht um 12 Uhr vor dem Pegelhaus.
+      - **Lockport, Kanalweg, Steinbruch, Kürbishof:** Imogen und der Schiffer essen um 12 Uhr im
+        Gasthaus und sitzen ab 19 Uhr noch dort. Die Herausforderer kommen mittags oder abends
+        ins Gasthaus; Dennis arbeitet nachmittags vor dem Bauernhaus. Mr. Dale ist von 12 bis 14
+        Uhr in der Scheune. Lars isst mittags auf der Bank in der Grube. Auf dem Kürbishof gehen
+        Walt, Clover, Oma Miller und die beiden Herausforderer über den Hof; Oma Miller schläft
+        jetzt von 5 bis 8 Uhr.
+      - **Ironwood:** Edna isst um 12 Uhr neben ihrem Fenster und sitzt abends im Museum. Oma Ruth
+        sitzt von 14 bis 16 Uhr auf einer Bank in der Sonne (erst nach dem Besuch mit dem Foto).
+        Die Herausforderer wechseln zwischen Werkstatt, Museum, Wohnungen und den Bänken draußen.
+      Prüfe nebenbei beim Spielen: Wirkt ein Tag unlogisch (jemand an einem Ort, der nicht zu ihm
+      passt), sagt eine Figur etwas, das nicht zu ihrem Platz passt, oder fehlt dir jemand, wenn du
+      ihn für die Geschichte brauchst? **Antwort:** „N3486 ok“ oder Figur, Uhrzeit und was stört.
+
 - [ ] N2904. **Maple Falls ansehen, Rest (27.11. bis 3.12.2026, 0.3.87):** Gartentore, Fahrrad,
       Diner-Fliesen, Dachboden und Park-Wasser hat Claude im Spiel fotografiert und für gut
       befunden. Offen für dich nur noch: (1) Vor einem Tier, das du verscheuchen kannst, passt die

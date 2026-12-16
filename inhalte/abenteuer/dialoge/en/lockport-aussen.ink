@@ -35,10 +35,14 @@ VAR auszeitErhalten = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue: die App setzt amplatz und tageszeit beim Ansprechen (regeln/ortstreue.ts).
+VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Rätseltafel und Imogen (S3)
 
 === tafel_schleuse ===
+{not amplatz: -> imogen_unterwegs}
 {kahnrennenErledigt && taueErledigt && postErledigt && not auszeitErhalten: -> auszeit}
 {lockportTafelSchleuseBestanden: -> tafel_geloest}
 {imogenGetroffen: -> tafel_angebot}
@@ -85,6 +89,7 @@ The footbridge railing lies unscrewed on the wall. A sign: “Autumn maintenance
 // ---------------------------------------------------------------- Kapitän Ruben am Kai (L1, L3)
 
 === kai ===
+{not amplatz: -> ruben_unterwegs}
 {rubenGetroffen: -> kai_auswahl}
 ~ rubenGetroffen = true
 A man in a skipper's cap sits on a bollard, looking at the empty barge. #sprecher:erzaehler
@@ -227,4 +232,16 @@ The board's still hanging. So am I. #sprecher:imogen #stimmung:nachdenklich
 {lockportTaueBestanden: -> henriks_boot}
 A rope slips, the boat nearly tips. Held just in time. #sprecher:erzaehler
 Take another look at the knots before you untie the next one. #sprecher:erzaehler
+-> END
+
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Imogen und der Schiffer essen mittags im
+// Gasthaus und sitzen abends noch eine Weile dort. Dort erzählt ihr Dialog nicht von Schleuse und Kai.
+=== imogen_unterwegs ===
+Imogen sits in the inn over a bowl of soup, her key ring beside the plate. #sprecher:erzaehler
+{tageszeit == "abend":Quitting time. The lock is asleep, the board's still hanging outside. I'll be back there first thing tomorrow.|Lunch. The lock can wait, and so can the board. Come and find me at the board later.} #sprecher:imogen #stimmung:laechelt
+-> END
+
+=== ruben_unterwegs ===
+The skipper stands in the inn, a mug of coffee in his hand, looking over at the skittle alley. #sprecher:erzaehler
+The barge won't run off. More's the pity. We'll talk more outside on the quay. #sprecher:ruben #stimmung:nachdenklich
 -> END

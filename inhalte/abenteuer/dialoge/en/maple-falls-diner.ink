@@ -59,9 +59,9 @@ EXTERNAL gibFund(kennung)
 - else: -> hector_a
 }
 
-// Location fidelity (daily routines, author's request 16.12.2026): Hector takes a short break in the
-// afternoon, first at the edge of the park, then outside the diner door. There the dialog doesn't talk
-// about the counter but says this short version (app/src/abenteuer/regeln/ortstreue.ts).
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Hector macht nachmittags eine kurze Pause,
+// erst am Rand des Parks, dann vor der Tür des Diners. Dort erzählt der Dialog nicht von der
+// Theke, sondern diese kurze Fassung (app/src/abenteuer/regeln/ortstreue.ts, Ortsvariablen).
 === hector_unterwegs ===
 {hierKarte == "mapleFalls.park":Hector stands at the edge of the park, apron still on, squinting into the sun.|Hector stands outside the diner door, apron still on, drinking a coffee on his feet.} #sprecher:erzaehler
 {hierKarte == "mapleFalls.park":Ten minutes without grease in the air. Then back to the grill.|Five minutes of air. The pancakes are waiting inside.} #sprecher:hector #stimmung:laechelt

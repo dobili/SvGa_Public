@@ -596,7 +596,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_onkel_bernd_erst ===
 ~ getroffenBotOnkelBernd = true
-Ein Mann im karierten Hemd wischt sich die Hände an der Hose ab, als er dich sieht. #sprecher:erzaehler
+{amplatz:Ein Mann im karierten Hemd wischt sich die Hände an der Hose ab, als er dich sieht.|Ein Mann im karierten Hemd hebt die Hand zum Gruß, als er dich sieht.} #sprecher:erzaehler
 Na, Besuch! Ich bin Bernd. Die Kinder vom Hof sagen Onkel Bernd, dabei bin ich nur der Nachbar. #sprecher:botOnkelBernd #stimmung:laechelt
 Ich spiele gern Endspiele. König und Bauern, ganz in Ruhe. Darum will ich abtauschen, was geht. Meist verliere ich vorher was. #sprecher:botOnkelBernd #stimmung:laechelt
 Auf dem Weg verschenke ich gern mal einen Bauern. Mein Nachbar Krause sagt, ich soll lieber Zäune bauen. #sprecher:botOnkelBernd #stimmung:laechelt

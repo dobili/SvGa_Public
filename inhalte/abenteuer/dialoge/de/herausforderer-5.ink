@@ -84,6 +84,9 @@ VAR siegeHerausfordererFrauRomero = 0
 VAR partienHerausfordererFrauRomero = 0
 VAR remisHerausfordererFrauRomero = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -101,7 +104,7 @@ VAR remisHerausfordererFrauRomero = 0
 
 === bot_nele_erst ===
 ~ getroffenBotNele = true
-Im Pförtnerhaus behält eine Frau die Bildschirme der Torkameras im Blick. #sprecher:erzaehler
+{amplatz:Im Pförtnerhaus behält eine Frau die Bildschirme der Torkameras im Blick.|Eine Frau in Pförtneruniform nickt dir zu.} #sprecher:erzaehler
 Nele, Pförtnerin. Hier kommt keiner vorbei, den ich nicht gesehen habe. #sprecher:botNele #stimmung:nachdenklich
 Am Brett stehe ich wie eine Mauer und warte auf deinen Fehler. Ich greife selten an. Aber ich verzeihe noch seltener. #sprecher:botNele #stimmung:laechelt
 Frau Demir und Katrin aus dem Werk kommen manchmal auf eine Partie herein. Gegen beide halte ich die Mauer. #sprecher:botNele #stimmung:laechelt
@@ -199,7 +202,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_lars_erst ===
 ~ getroffenBotLars = true
-Ein Mann in Arbeitsjacke klopft sich Steinstaub von den Ärmeln und nickt dir zu. #sprecher:erzaehler
+{amplatz:Ein Mann in Arbeitsjacke klopft sich Steinstaub von den Ärmeln und nickt dir zu.|Ein Mann in Arbeitsjacke klopft sich Steinstaub von den Ärmeln und sieht zu dir herüber.} #sprecher:erzaehler
 Lars, Vorarbeiter. Ich passe hier auf, dass jeder Stein dahin fällt, wo er soll. #sprecher:botLars #stimmung:laechelt
 Am Brett bin ich ausgeglichen und geduldig. Ich mache keine großen Pläne und keine großen Fehler. #sprecher:botLars #stimmung:nachdenklich
 Mein Zwillingsbruder Holger hat die Scheune am Kanalweg. Ich bin eine Minute älter. Das sage ich ihm jedes Mal. #sprecher:botLars #stimmung:lacht
@@ -297,7 +300,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_jana_erst ===
 ~ getroffenBotJana = true
-Eine junge Frau murmelt Züge vor sich hin, als läse sie ein Gedicht. #sprecher:erzaehler
+{amplatz:Eine junge Frau murmelt Züge vor sich hin, als läse sie ein Gedicht.|Eine junge Frau murmelt leise Züge vor sich hin, als läse sie ein Gedicht.} #sprecher:erzaehler
 Oh, Besuch. Ich bin Jana. Ich suche gerade eine elegante Lösung. #sprecher:botJana #stimmung:laechelt
 Ich spiele ausgeglichen. Aber wenn ich zwischen einem nüchternen und einem schönen Zug wählen kann, nehme ich den schönen. #sprecher:botJana #stimmung:nachdenklich
 Meine Schwester Johanna skatet gerade drüben in Riverton, die Plätze dort sind glatter, sagt sie. Sie lässt ihren König in der Mitte. Ich lasse meinen träumen. #sprecher:botJana #stimmung:lacht
@@ -395,7 +398,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_demir_erst ===
 ~ getroffenBotFrauDemir = true
-Eine Frau mit einem Bleistift hinter dem Ohr rollt einen Plan der Walzstraße zusammen und hebt den Kopf. #sprecher:erzaehler
+{amplatz:Eine Frau mit einem Bleistift hinter dem Ohr rollt einen Plan der Walzstraße zusammen und hebt den Kopf.|Eine Frau mit einem Bleistift hinter dem Ohr hebt den Kopf, als du näherkommst.} #sprecher:erzaehler
 Demir, Ingenieurin im Werk. Ich rechne, bevor ich baue. #sprecher:botFrauDemir #stimmung:nachdenklich
 Am Brett tausche ich ab, was stört, und steuere mit klarem Plan ins Endspiel. #sprecher:botFrauDemir #stimmung:laechelt
 Taktische Fallen stelle ich nicht gern. Ich umgehe sie lieber. Katrin aus der Werkstatt sagt, das sei langweilig. Sie verliert trotzdem. #sprecher:botFrauDemir #stimmung:laechelt
@@ -493,7 +496,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_johanna_erst ===
 ~ getroffenBotJohanna = true
-Eine junge Frau mit aufgeschürften Knien kommt herüber, die Hände in den Taschen. #sprecher:erzaehler
+{amplatz:Eine junge Frau mit aufgeschürften Knien kommt herüber, die Hände in den Taschen.|Eine junge Frau mit aufgeschürften Knien sieht zu dir herüber, die Hände in den Taschen.} #sprecher:erzaehler
 Yo! Johanna. Ich bin übers Wochenende aus Ironwood rübergekommen, weil der Platz hier so schön glatt ist. #sprecher:botJohanna #stimmung:lacht
 Am Brett lasse ich den König in der Mitte und stürme mit den Bauern vor. Sieht wild aus. Ist es auch. #sprecher:botJohanna #stimmung:lacht
 Meine Schwester Jana wohnt in Ironwood im blauen Stadthaus und träumt von schönen Zügen. Ich träume vom Vorwärtsgehen. #sprecher:botJohanna #stimmung:laechelt
@@ -591,7 +594,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_marco_erst ===
 ~ getroffenBotMarco = true
-Vor den alten Fotos übt ein Mann mit Namensschild leise seine Führung. #sprecher:erzaehler
+{amplatz:Vor den alten Fotos übt ein Mann mit Namensschild leise seine Führung.|Ein Mann mit Namensschild sitzt da und übt leise seine Führung.} #sprecher:erzaehler
 Marco, ich mache die Führungen hier. Alles nach Plan, alles in Reihenfolge. #sprecher:botMarco #stimmung:laechelt
 Am Brett genauso: Die Eröffnung spiele ich nach der Theorie. Wenn die Theorie zu Ende ist, suche ich lieber ruhige Wege. #sprecher:botMarco #stimmung:nachdenklich
 Meine Mutter kocht drüben in der Kantine. Sie sagt, ich kenne die Theorie und sie die Töpfe. Am Brett schlägt sie mich trotzdem manchmal. #sprecher:botMarco #stimmung:lacht
@@ -689,7 +692,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_katrin_erst ===
 ~ getroffenBotKatrin = true
-Eine Frau in ölverschmiertem Overall legt einen Schraubenschlüssel weg und grinst dich an. #sprecher:erzaehler
+{amplatz:Eine Frau in ölverschmiertem Overall legt einen Schraubenschlüssel weg und grinst dich an.|Eine Frau in ölverschmiertem Overall wischt sich die Hände an einem Lappen ab und grinst dich an.} #sprecher:erzaehler
 Katrin. Ich repariere, was im Werk kaputtgeht. Und das ist viel. #sprecher:botKatrin #stimmung:lacht
 Am Brett greife ich mit der Dame vorneweg an. Nach Hause lasse ich sie nicht gern. #sprecher:botKatrin #stimmung:laechelt
 Wenn du meinen Königsangriff überstehst, werde ich nervös. Frau Demir sagt, ich soll mehr planen. Ich sage, ich bin Mechanikerin. #sprecher:botKatrin #stimmung:laechelt
@@ -787,7 +790,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_romero_erst ===
 ~ getroffenBotFrauRomero = true
-Eine Frau mit Schürze probiert von einem großen Löffel und nickt zufrieden. #sprecher:erzaehler
+{amplatz:Eine Frau mit Schürze probiert von einem großen Löffel und nickt zufrieden.|Eine Frau mit Schürze nickt dir zu, als kenne sie dich schon vom Mittagessen.} #sprecher:erzaehler
 Romero. Ich koche hier für die ganze Schicht. #sprecher:botFrauRomero #stimmung:laechelt
 Am Brett schlage ich zu, wenn Material zu holen ist, und rechne dafür gern eine Variante durch. Einen Bauern verschenke ich nie freiwillig. #sprecher:botFrauRomero #stimmung:lacht
 Mein Sohn Marco macht die Führungen im Museum. Er kennt die Theorie. Ich kenne die Töpfe und das Material. #sprecher:botFrauRomero #stimmung:laechelt

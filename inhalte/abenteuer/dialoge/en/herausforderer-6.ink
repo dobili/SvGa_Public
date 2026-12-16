@@ -595,7 +595,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_samira_erst ===
 ~ getroffenBotSamira = true
-A young woman with paint on her hands steps back and looks at something only she can see. #sprecher:erzaehler
+{amplatz:A young woman with paint on her hands steps back and looks at something only she can see.|A young woman with paint on her hands sits there looking at something only she can see.} #sprecher:erzaehler
 Samira. I paint, and I sacrifice. Both make a mess. #sprecher:botSamira #stimmung:laechelt
 A sacrifice tears the position open like a brushstroke across white. Whether it's sound, I see afterward. #sprecher:botSamira #stimmung:laechelt
 I'm from Silicon Bay and I'm painting the lock this week. My brother David sells records there. He dreams more quietly than I do. #sprecher:botSamira #stimmung:laechelt

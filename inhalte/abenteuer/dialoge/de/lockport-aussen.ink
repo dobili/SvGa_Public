@@ -35,10 +35,14 @@ VAR auszeitErhalten = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue: die App setzt amplatz und tageszeit beim Ansprechen (regeln/ortstreue.ts).
+VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Rätseltafel und Imogen (S3)
 
 === tafel_schleuse ===
+{not amplatz: -> imogen_unterwegs}
 {kahnrennenErledigt && taueErledigt && postErledigt && not auszeitErhalten: -> auszeit}
 {lockportTafelSchleuseBestanden: -> tafel_geloest}
 {imogenGetroffen: -> tafel_angebot}
@@ -85,6 +89,7 @@ Das Geländer des Stegs liegt abgeschraubt auf der Mauer. Ein Schild: „Herbstw
 // ---------------------------------------------------------------- Kapitän Ruben am Kai (L1, L3)
 
 === kai ===
+{not amplatz: -> ruben_unterwegs}
 {rubenGetroffen: -> kai_auswahl}
 ~ rubenGetroffen = true
 Ein Mann mit Schiffermütze sitzt auf einem Poller und sieht auf den leeren Kahn. #sprecher:erzaehler
@@ -227,4 +232,16 @@ Die Tafel hängt noch. Ich auch. #sprecher:imogen #stimmung:nachdenklich
 {lockportTaueBestanden: -> henriks_boot}
 Ein Tau rutscht, das Boot kippt fast. Gerade noch gehalten. #sprecher:erzaehler
 Sieh dir die Knoten noch einmal an, bevor du das nächste löst. #sprecher:erzaehler
+-> END
+
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Imogen und der Schiffer essen mittags im
+// Gasthaus und sitzen abends noch eine Weile dort. Dort erzählt ihr Dialog nicht von Schleuse und Kai.
+=== imogen_unterwegs ===
+Imogen sitzt im Gasthaus vor einem Teller Suppe, den Schlüsselbund neben dem Teller. #sprecher:erzaehler
+{tageszeit == "abend":Feierabend. Die Schleuse schläft, die Tafel hängt noch draußen. Morgen früh bin ich wieder dort.|Mittag. Die Schleuse wartet, die Tafel auch. Komm nachher zu mir an die Tafel.} #sprecher:imogen #stimmung:laechelt
+-> END
+
+=== ruben_unterwegs ===
+Der Schiffer steht im Gasthaus, einen Becher Kaffee in der Hand, und sieht zur Kegelbahn hinüber. #sprecher:erzaehler
+Der Kahn läuft mir nicht weg. Leider. Draußen am Kai reden wir weiter. #sprecher:ruben #stimmung:nachdenklich
 -> END

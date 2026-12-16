@@ -595,7 +595,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_samira_erst ===
 ~ getroffenBotSamira = true
-Eine junge Frau mit Farbe an den Händen tritt einen Schritt zurück und betrachtet etwas, das nur sie sieht. #sprecher:erzaehler
+{amplatz:Eine junge Frau mit Farbe an den Händen tritt einen Schritt zurück und betrachtet etwas, das nur sie sieht.|Eine junge Frau mit Farbe an den Händen sitzt da und betrachtet etwas, das nur sie sieht.} #sprecher:erzaehler
 Samira. Ich male, und ich opfere. Beides macht Flecken. #sprecher:botSamira #stimmung:laechelt
 Ein Opfer reißt die Stellung auf wie ein Pinselstrich das Weiß. Ob es stimmt, sehe ich hinterher. #sprecher:botSamira #stimmung:laechelt
 Ich komme aus Silicon Bay und male diese Woche die Schleuse. Mein Bruder David verkauft dort Platten. Er träumt leiser als ich. #sprecher:botSamira #stimmung:laechelt

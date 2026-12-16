@@ -86,6 +86,9 @@ VAR siegeHerausfordererHerrLorenz = 0
 VAR partienHerausfordererHerrLorenz = 0
 VAR remisHerausfordererHerrLorenz = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -397,7 +400,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_elias_erst ===
 ~ getroffenBotElias = true
-Ein Mann putzt das Mundstück einer Trompete und pfeift dabei. #sprecher:erzaehler
+{amplatz:Ein Mann putzt das Mundstück einer Trompete und pfeift dabei.|Ein Mann mit einem Trompetenkoffer pfeift leise vor sich hin.} #sprecher:erzaehler
 Elias! Trompeter aus Port Delacroix. Laut und direkt, so spiele ich auch. #sprecher:botElias #stimmung:laechelt
 Diese Woche spiele ich bei der Werkskapelle von Ironwood mit. Geübt wird draußen, drinnen hält das keiner aus. #sprecher:botElias #stimmung:lacht
 Meine Dame stürmt vorneweg wie das erste Solo. Direkt zum König, keine Umwege. #sprecher:botElias #stimmung:laechelt

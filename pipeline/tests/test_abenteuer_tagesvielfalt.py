@@ -7,7 +7,7 @@ senkt S1, Staffel 2 (Akt 3 und 4) senkt S2.
 
 from pipeline.abenteuer import tagesvielfalt as tv
 
-OBERGRENZE = {1: 40, 2: 107}
+OBERGRENZE = {1: 0, 2: 107}
 
 
 def test_obergrenze_je_staffel():

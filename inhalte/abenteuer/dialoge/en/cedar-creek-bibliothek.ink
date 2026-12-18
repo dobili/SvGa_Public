@@ -488,8 +488,8 @@ We don't fight anymore. It's terrible. #sprecher:ivy #stimmung:bitter
 
 // ================================================================ Runde 11: Roman, Kapitel 15
 // Zwei geführte Momente mitten im Clubkampf (Technik T11 von mittel-2; begegnungen.json,
-// cedarCreek.clubkampf): clubkampf_bauer beim Köder (Merkmal koeder, ab Zug 12; Rückfall ab Zug
-// 18) und clubkampf_lass_mich beim möglichen Turmopfer mit weniger als vier Minuten (turmopfer,
+// cedarCreek.clubkampf): clubkampf_bauer beim Köder (Merkmal koeder, ab Zug 12; stellungsneutraler Rückfall
+// clubkampf_bauer_rueckfall ab Zug 18) und clubkampf_lass_mich beim möglichen Turmopfer mit weniger als vier Minuten (turmopfer,
 // uhrUnter 240; Rückfall ab Zug 26). Jede Szene läuft nur einmal (Variablen unten), auch wenn
 // Merkmal und Rückfall beide auslösen. Die Uhr steht, solange der Dialog offen ist; er führt keinen
 // Zug aus. Die Karte Mentor-Zug vergibt die Quest erst nach dem Clubkampf.
@@ -511,6 +511,15 @@ And why do you suppose it's standing there? #sprecher:okafor #stimmung:nachdenkl
 * [Want to take the pawn anyway]
     Well then. #sprecher:okafor #stimmung:nachdenklich #musik:karte
 - -> END
+
+// Rückfall ab Zug 18 ohne Köder auf dem Brett (Befund B7, 18.12.2026): stellungsneutral, weil die
+// Partie frei gespielt ist; erzählt nur Okafors Haltung, keine Lage. Setzt clubkampfBauerGesehen nicht.
+=== clubkampf_bauer_rueckfall ===
+{clubkampfBauerGesehen: -> END}
+Okafor leans back and looks at you, not at the board. #sprecher:erzaehler #musik:aus
+Before you take something, ask yourself why it's being offered. #sprecher:okafor #stimmung:nachdenklich #pause:2
+You count before you move. Once, twice. #sprecher:erzaehler #musik:karte
+-> END
 
 === clubkampf_lass_mich ===
 {clubkampfZaehlGesagt: -> END}

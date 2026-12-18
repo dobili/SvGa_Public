@@ -18,11 +18,13 @@ import {
   hoehenfaktorDerAdresse,
   istGrossbogen,
   rahmenhoeheDerAdresse,
+  zustandsfaktorenDerAdresse,
 } from "./figurbogen";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_HOEHE } from "./heldkoerper";
 import type { Umriss } from "./sitzplatz";
 import type { Richtung } from "./szene";
 import { figurzeichenmassstab } from "./weltmassstab";
+import { merkeZustandsfaktoren, vergissZustandsfaktor } from "./zustandshoehe";
 
 /** Bild je Blickrichtung im Spritesheet des Helden (grafik/held.png: unten, links, rechts, oben). */
 export const BILD_JE_RICHTUNG: Readonly<Record<Richtung, number>> = {
@@ -82,6 +84,7 @@ export function ladeFigurbogen(szene: Phaser.Scene, schluessel: string, adresse:
   const faktor = hoehenfaktorDerAdresse(adresse);
   if (faktor === 1) hoehenfaktoren.delete(schluessel);
   else hoehenfaktoren.set(schluessel, faktor);
+  merkeZustandsfaktoren(schluessel, zustandsfaktorenDerAdresse(adresse));
   const schraeg = diagonalbeginnDerAdresse(adresse);
   if (schraeg === null) diagonalbeginn.delete(schluessel);
   else diagonalbeginn.set(schluessel, schraeg);
@@ -235,6 +238,8 @@ export function figurmassstab(sprite: Phaser.GameObjects.Sprite): number {
 export function fussUrsprungY(sprite: Phaser.GameObjects.Sprite, kachel: number): number {
   const massstab = figurmassstab(sprite);
   sprite.setScale(massstab);
+  // Der Maßstab gilt wieder ohne Faktor eines Sitzbilds (zustandshoehe.ts, B14).
+  vergissZustandsfaktor(sprite);
   return (fusszeile(sprite) - kachel / 2 / massstab) / sprite.frame.height;
 }
 

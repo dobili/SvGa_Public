@@ -180,27 +180,50 @@ def schwimmer_ohne_schwimmbild(szene: dict) -> list[str]:
 # Flieger, die nie rasten, sondern schweben (Insekten, Drohne): ihr Weg darf über dem Wasser enden.
 SCHWEBER = frozenset({"libelle", "schmetterling", "drohne", "fledermaus"})
 RASTVERHALTEN = ("fliegen", "ausweichen")
+# Scharen wie in der App (tiere.ts, SCHARWOERTER und SCHARVERSATZ): Ein Objekt mit einem dieser Wörter
+# im Namen zeigt bis zu fünf Tiere auf dem Feld und vier Nachbarfeldern. Befund B22 des Autors
+# (18.12.2026): Pelikane standen auf dem Wasser und auf dem Dach eines Pfahlhauses.
+SCHARWOERTER = (
+    "tauben", "moewen", "kraehen", "raben", "enten", "gaense", "huehner", "ziegen", "schafe", "kuehe",
+    "rinder", "pelikane", "herde", "schar", "spatzen", "amseln", "lerchen", "seeschwalben",
+    "wildpferde", "praeriehunde", "murmeltiere",
+)  # fmt: skip
+SCHARVERSATZ = ((0, 0), (1, 0), (0, 1), (-1, 0), (1, 1))
+# Watvögel stehen im flachen Wasser, so sehen sie auch im Standbild richtig aus.
+WATVOEGEL = frozenset({"reiher", "storch", "flamingo"})
+
+
+def rastfelder(b: dict) -> list[tuple[int, int]]:
+    """Felder, auf denen die Tiere eines Objekts rasten: ``feld`` (bei einer Schar mit den vier
+    Nachbarfeldern der App), dazu ``von`` und ``bis``. Beispiel: „pelikane“ bei (40, 24) → (40, 24),
+    (41, 24), (40, 25), (39, 24), (41, 25)."""
+    e = b.get("eigenschaften", {})
+    fx, fy = b.get("feld", (0, 0))
+    schar = any(w in b.get("name", "").lower() for w in SCHARWOERTER)
+    punkte = [(fx + dx, fy + dy) for dx, dy in (SCHARVERSATZ if schar else SCHARVERSATZ[:1])]
+    return punkte + [_feld(e[k]) for k in ("von", "bis") if e.get(k)]
 
 
 def rast_auf_wasser(szene: dict) -> list[str]:
     """Befund des Autors 10.12.2026, Nr. 35: Fliegende und scheue Vögel rasten an ``feld``, ``von`` und
     ``bis`` (belebungsbewegung.ts: Pause am Wegziel, Standbild). Liegt ein Rastpunkt auf Wasser und hat
     die Art kein Schwimmbild, stand die Möwe auf dem Wasser. Die App kennt das Wasser zur Laufzeit nicht,
-    darum gilt die Regel für die Daten. Beispiel: „moewen: Rast auf Wasser (57, 8)“."""
+    darum gilt die Regel für die Daten, auch für die Nachbarfelder einer Schar und für Arten mit
+    Schwimmbild. Beispiel: „moewen: Rast auf Wasser (57, 8)“."""
     from pipeline.abenteuer.belebungsvorschau import tierart
 
-    arten = json.loads(TIERARTEN.read_text(encoding="utf-8"))["arten"]
     zeilen, gefunden = None, []
     for b in szene.get("belebung", []):
         e = b.get("eigenschaften", {})
         art = tierart(b.get("name", ""))
         if b.get("typ") != "tier" or e.get("verhalten") not in RASTVERHALTEN or not art:
             continue
-        if art in SCHWEBER or "schwimmen" in arten.get(art, {}):
+        # Seit B22 (18.12.2026) auch Arten mit Schwimmbild: Wer rastet (fliegen, ausweichen), steht im
+        # Standbild; schwimmend zeichnet die App nur ``verhalten: schwimmen``.
+        if art in SCHWEBER or art in WATVOEGEL:
             continue
         zeilen = zeilen or gezeichnetes_raster(szene)
-        punkte = [tuple(b.get("feld", (0, 0)))] + [_feld(e[k]) for k in ("von", "bis") if e.get(k)]
-        for x, y in punkte:
+        for x, y in rastfelder(b):
             if 0 <= y < len(zeilen) and 0 <= x < len(zeilen[y]) and zeilen[y][x] == WASSER:
                 gefunden.append(f"{b.get('name')}: Rast auf Wasser {(x, y)}")
     return gefunden

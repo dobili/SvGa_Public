@@ -9,6 +9,10 @@ Abhängigkeiten: keine.
 """
 
 GEPRUEFT: dict[str, str] = {
+    "fehlt_auf_karte:bus:ghost-town-aussen.grab_erstes@ghostTown.aussen": (
+        "Befund B3 des Autors (18.12.2026): Der stehende große Bus ist gelöscht; der Überlandbus fährt "
+        "in derselben Zeile als Verkehr herein (#fahrzeug:ueberlandbus>ankunft), ist also zu sehen"
+    ),
     "menge:Plakat an Laterne:riverton-aussen.ankunft@riverton.aussen": (
         "Akt 2 (S1, 11.12.2026): In allen Fassungen bis zum Ende tragen alle 12 Laternen ein Plakat "
         "(rv12LaternePlakat). Nur die Nachspiel-Fassung (nach dem Finale) hat schlichte Laternen, weil "

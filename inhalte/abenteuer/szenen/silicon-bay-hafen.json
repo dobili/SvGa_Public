@@ -554,7 +554,8 @@
     {
       "moebel": "rv8Ruderboot",
       "feld": [41, 33],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "wenn": "nicht nadelSiliconBay"
     },
     {
       "moebel": "ca9Treppe",
@@ -1017,6 +1018,12 @@
     {
       "moebel": "cc4Fahrplan",
       "feld": [44, 28]
+    },
+    {
+      "moebel": "pk18FaehreKlein",
+      "feld": [35, 32],
+      "bauteil_ok": true,
+      "wenn": "nadelSiliconBay"
     }
   ],
   "ausloeser": [

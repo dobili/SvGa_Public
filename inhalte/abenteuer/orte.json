@@ -8764,6 +8764,24 @@
           }
         },
         {
+          "name": "innenstadtStrasse",
+          "karte": "capitalArena.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.innenstadt",
+            "ausloeser": "arenaStrasse"
+          }
+        },
+        {
+          "name": "arenaStrasse",
+          "karte": "capitalArena.innenstadt",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.aussen",
+            "ausloeser": "innenstadtStrasse"
+          }
+        },
+        {
           "name": "halleTuer",
           "karte": "capitalArena.aussen",
           "art": "uebergang",

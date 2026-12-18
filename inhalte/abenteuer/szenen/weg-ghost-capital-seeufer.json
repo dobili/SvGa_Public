@@ -215,21 +215,24 @@
     },
     {
       "moebel": "ca8Lichterkette",
-      "feld": [122, 9],
+      "feld": [121, 9],
       "vorn": true,
-      "runde7": true
+      "runde7": true,
+      "versatz": [8, 0]
     },
     {
       "moebel": "ca8Lichterkette",
-      "feld": [126, 9],
+      "feld": [125, 9],
       "vorn": true,
-      "runde7": true
+      "runde7": true,
+      "versatz": [8, 0]
     },
     {
       "moebel": "ca8Lichterkette",
       "feld": [129, 9],
       "vorn": true,
-      "runde7": true
+      "runde7": true,
+      "versatz": [8, 0]
     },
     {
       "moebel": "gc9StegQuer7",
@@ -2729,43 +2732,88 @@
       "name": "simultanspieler1",
       "typ": "statist",
       "feld": [137, 15],
-      "eigenschaften": {"von": "137,15", "bis": "137,15", "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug", "wann": "tag", "blick": "oben", "sitzt": "oben"}
+      "eigenschaften": {
+        "von": "137,15",
+        "bis": "137,15",
+        "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug",
+        "wann": "tag",
+        "blick": "oben",
+        "sitzt": "oben"
+      }
     },
     {
       "name": "simultanspieler2",
       "typ": "statist",
       "feld": [141, 15],
-      "eigenschaften": {"von": "141,15", "bis": "141,15", "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug", "wann": "tag", "blick": "oben", "sitzt": "oben"}
+      "eigenschaften": {
+        "von": "141,15",
+        "bis": "141,15",
+        "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug",
+        "wann": "tag",
+        "blick": "oben",
+        "sitzt": "oben"
+      }
     },
     {
       "name": "simultanspieler3",
       "typ": "statist",
       "feld": [143, 15],
-      "eigenschaften": {"von": "143,15", "bis": "143,15", "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug", "wann": "tag", "blick": "oben", "sitzt": "oben"}
+      "eigenschaften": {
+        "von": "143,15",
+        "bis": "143,15",
+        "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug",
+        "wann": "tag",
+        "blick": "oben",
+        "sitzt": "oben"
+      }
     },
     {
       "name": "zuschauer1",
       "typ": "statist",
       "feld": [133, 12],
-      "eigenschaften": {"von": "133,12", "bis": "133,12", "tun": "schaut dem Simultan zu und klatscht", "wann": "tag", "blick": "rechts"}
+      "eigenschaften": {
+        "von": "133,12",
+        "bis": "133,12",
+        "tun": "schaut dem Simultan zu und klatscht",
+        "wann": "tag",
+        "blick": "rechts"
+      }
     },
     {
       "name": "zuschauer2",
       "typ": "statist",
       "feld": [134, 14],
-      "eigenschaften": {"von": "134,14", "bis": "134,14", "tun": "schaut dem Simultan zu und klatscht", "wann": "tag", "blick": "rechts"}
+      "eigenschaften": {
+        "von": "134,14",
+        "bis": "134,14",
+        "tun": "schaut dem Simultan zu und klatscht",
+        "wann": "tag",
+        "blick": "rechts"
+      }
     },
     {
       "name": "zuschauer3",
       "typ": "statist",
       "feld": [146, 13],
-      "eigenschaften": {"von": "146,13", "bis": "146,13", "tun": "schaut dem Simultan zu und klatscht", "wann": "tag", "blick": "links"}
+      "eigenschaften": {
+        "von": "146,13",
+        "bis": "146,13",
+        "tun": "schaut dem Simultan zu und klatscht",
+        "wann": "tag",
+        "blick": "links"
+      }
     },
     {
       "name": "zuschauer4",
       "typ": "statist",
       "feld": [147, 15],
-      "eigenschaften": {"von": "147,15", "bis": "147,15", "tun": "schaut dem Simultan zu und klatscht", "wann": "tag", "blick": "links"}
+      "eigenschaften": {
+        "von": "147,15",
+        "bis": "147,15",
+        "tun": "schaut dem Simultan zu und klatscht",
+        "wann": "tag",
+        "blick": "links"
+      }
     }
   ],
   "zustand": ["neu", "gebraucht"],

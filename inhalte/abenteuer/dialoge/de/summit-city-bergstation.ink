@@ -284,7 +284,7 @@ Der Fahrplan der Seilbahn: jede halbe Stunde eine Gondel, bei Sturm keine. Darun
 // fünften Zug). Wie victor_gabel nur als Partiemoment erreichbar (anbindung/Momentzeile.tsx); die
 // Gesamtsimulation spielt keine Züge und führt beide deshalb unter „Nie erreichte Knoten“.
 === victor_luftig ===
-Das ist schlecht. Warum hab ich das gemacht? #sprecher:victor #stimmung:ueberrascht
+Den hab ich einfach so gezogen, ohne Plan. Warum hab ich das gemacht? #sprecher:victor #stimmung:ueberrascht
 + [„Weiß ich nicht. Wie fühlt es sich an?“]
 - {rv_Er} denkt nach, ernsthaft, mit schiefem Kopf. #sprecher:erzaehler
 Komisch. Luftig. #sprecher:victor #stimmung:laechelt

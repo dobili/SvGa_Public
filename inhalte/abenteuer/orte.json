@@ -8326,7 +8326,7 @@
           "datei": "karten/capital-arena-halle.json",
           "name": "ort.capitalArena.halle",
           "innen": true,
-          "musik": "musik/arena.halle.m4a"
+          "musik": "musik/arena.m4a"
         },
         {
           "kennung": "capitalArena.stadthaus",

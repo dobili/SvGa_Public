@@ -6,8 +6,11 @@ Namensmuster des Instruments und zum Sampler passen.
 
 import pytest
 
-from pipeline.abenteuer.ton.akkordeon import LAENGE, NAHT, regionen, tonname
-from pipeline.abenteuer.ton.instrumente import INSTRUMENTE, tonhoehe_aus_namen
+# Die Proben liest scipy; in Actions ist es nicht installiert (wie test_abenteuer_lautheit.py).
+pytest.importorskip("scipy")
+
+from pipeline.abenteuer.ton.akkordeon import LAENGE, NAHT, regionen, tonname  # noqa: E402
+from pipeline.abenteuer.ton.instrumente import INSTRUMENTE, tonhoehe_aus_namen  # noqa: E402
 
 SFZ = """<region> sample=Button Accordion HN B3.wav pitch_keycenter=47 lokey=0 hikey=49 tune=-34
  loop_start=36018 loop_end=62654

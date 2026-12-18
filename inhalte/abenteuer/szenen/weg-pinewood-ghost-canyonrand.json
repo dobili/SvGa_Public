@@ -80,7 +80,9 @@
     },
     {
       "moebel": "bqParkbank",
-      "feld": [44, 14]
+      "feld": [44, 14],
+      "versatz": [4, 8],
+      "massstab": 0.75
     },
     {
       "moebel": "cp8Finkenzeichen",

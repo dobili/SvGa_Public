@@ -135,8 +135,8 @@
     },
     {
       "moebel": "mf12Kioskwagen",
-      "feld": [24, 9],
-      "versatz": [-8, 5]
+      "feld": [24, 11],
+      "versatz": [8, 5]
     },
     {
       "moebel": "mf4Laterne",
@@ -445,7 +445,7 @@
     {
       "name": "patel",
       "typ": "statist",
-      "feld": [25, 11],
+      "feld": [25, 12],
       "eigenschaften": {
         "bild": "patel",
         "tun": "verkauft Zeitungen, Limo und Schachkarten hinter der Klappe seines Wagens",

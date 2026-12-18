@@ -176,7 +176,8 @@
     {
       "moebel": "wr18EisenbrueckeFlach",
       "feld": [18, 48],
-      "versatz": [0, 12]
+      "versatz": [17, 16],
+      "massstab": 0.82
     },
     {
       "moebel": "ri8Finkenzeichen",

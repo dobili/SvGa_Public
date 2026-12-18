@@ -367,15 +367,21 @@
     },
     {
       "moebel": "pw30Campingstuhl",
-      "feld": [40, 14]
+      "feld": [40, 14],
+      "versatz": [2, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "pw30Campingstuhl",
-      "feld": [44, 14]
+      "feld": [44, 14],
+      "versatz": [2, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "pw30Campingstuhl",
-      "feld": [41, 12]
+      "feld": [41, 12],
+      "versatz": [2, 6],
+      "massstab": 0.8
     }
   ],
   "ausloeser": [

@@ -85,7 +85,9 @@
       "stil": "industrie"
     },
     "st8PrellbockFeldbahn": {
-      "quelle": "spiel/eigene/prellbock_feldbahn.png",
+      "quelle": "spiel/eigene/n1812/st8PrellbockFeldbahn/prellbock_feldbahn.png",
+      "quelle_fein": "spiel/eigene/f25/n1812/st8PrellbockFeldbahn/prellbock_feldbahn.png",
+      "fein": 2.5,
       "lauf": "senkrecht",
       "ende": "nord",
       "verbund": "gleis",
@@ -98,7 +100,10 @@
       "kollision": true,
       "art": "gleis",
       "zustand": "alt",
-      "stil": "industrie"
+      "stil": "industrie",
+      "maske_fein": ["....", "....", "####", "####"],
+      "sortierlinie": 14,
+      "beschreibung": "Prellbock der Feldbahn im Stollen, Bild wie der Prellbock der Goldmine in 16 × 16 (Befund B23 des Autors 18.12.2026: vorher ein flacher Klotz; die Südfassung bleibt)"
     },
     "st15PrellbockFeldbahnSued": {
       "quelle": "spiel/eigene/prellbock_feldbahn_sued.png",

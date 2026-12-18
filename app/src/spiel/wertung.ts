@@ -4,11 +4,12 @@
  *
  * Rolle im Gesamtbild: Die Spielstärke je Partie (spiel/genauigkeit.ts) misst nur die Genauigkeit
  * der Züge einer Partie. Die Wertung verbindet alle gewerteten Partien zu einer Zahl, die mit
- * Siegen steigt und mit Niederlagen fällt, wie eine Elo-Zahl im Verein: Die erste gewertete
- * Partie setzt die Wertung auf die Schätzung der Engine für den Leser; jede weitere zählt wie
- * eine Partie gegen einen Spieler mit der festen Zahl des Gegners aus der Gegnerwahl
- * (engine/botstaerke.ts, Rückfrage S23). K-Faktor 32 in den ersten zehn Partien, danach 20 (wie
- * beim Weltschachbund für Spieler unter 2400). Jeder Punkt des Verlaufs merkt sich Zeit, Gegner
+ * Siegen steigt und mit Niederlagen fällt, wie eine Elo-Zahl im Verein. In den ersten zehn
+ * Partien einer Zeitklasse (und nach mehr als sechs Monaten Pause wieder) rechnet sie sich nach
+ * jeder Partie neu aus den Zügen und Ergebnissen dieser Partien (spiel/wertungsanfang.ts, seit
+ * 18.12.2026); danach zählt jede Partie wie eine gegen einen Spieler mit der festen Zahl des
+ * Gegners aus der Gegnerwahl (engine/botstaerke.ts, Rückfrage S23), K-Faktor 20 (wie beim
+ * Weltschachbund für Spieler unter 2400). Jeder Punkt des Verlaufs merkt sich Zeit, Gegner
  * und Ergebnis, damit die Kurve in den Einstellungen nach Partien oder nach Zeitraum zeigen kann;
  * dazu die Schätzung der Engine für den Leser je Phase dieser Partie (Wunsch des Autors: die Kurve
  * nach Eröffnung, Mittelspiel und Endspiel umschalten, um zu sehen, wo das Üben am meisten
@@ -20,7 +21,7 @@
  * Lichess (Empfehlung, vom Autor am 24.10.2026 angenommen); ältere Punkte ohne Zeitklasse zählen
  * als Schnellschach. Die Kurve je Phase kommt aus der Schätzung über die letzten zehn Partien
  * (phasenverlauf).
- * Abhängigkeiten: spiel/genauigkeit.ts, spiel/auswertung.ts, spiel/partie.ts, spiel/zuege.ts,
+ * Abhängigkeiten: spiel/wertungsanfang.ts, spiel/genauigkeit.ts, spiel/auswertung.ts, spiel/partie.ts, spiel/zuege.ts,
  * speicher/partieeintrag.ts (Partieeintrag).
  */
 import { gegnerstaerke } from "../engine/botstaerke";
@@ -41,6 +42,23 @@ import { tempoDerPartie } from "./genutztezeit";
 import { stellungen, type Partie } from "./partie";
 import type { Phase } from "./phasen";
 import { sanZuUci } from "./zuege";
+import {
+  abschnitte,
+  ANFANGSPARTIEN,
+  naechsteWertung,
+  type Kennzahlenquelle,
+} from "./wertungsanfang";
+
+// Anfang, Neuanfang und Elo-Formel stehen seit 18.12.2026 in spiel/wertungsanfang.ts.
+export {
+  abschnittSeitPause,
+  ANFANGSPARTIEN,
+  erwartung,
+  istVorlaeufig,
+  K_ANFANG,
+  K_DANACH,
+  NEUANFANG_NACH_TAGEN,
+} from "./wertungsanfang";
 
 /** Die Grundstellung ohne Zähler (Felder, Seite am Zug, Rochade, En passant). */
 const GRUNDSTELLUNG_KERN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
@@ -95,11 +113,6 @@ export function zeitklassenMitWertung(punkte: readonly Wertungspunkt[]): Wertung
   return WERTUNGSTEMPI.filter((tempo) => punkte.some((p) => tempoDesPunkts(p) === tempo));
 }
 
-/** Vorläufig heißt eine Wertung in den ersten Partien (K-Faktor 32), wie das „?“ bei Lichess. */
-export function istVorlaeufig(verlauf: readonly Wertungspunkt[]): boolean {
-  return verlauf.length < ANFANGSPARTIEN;
-}
-
 /** Ohne Schätzung je Phase (ältere Punkte). */
 export const OHNE_PHASEN: Readonly<Record<Phase, number | null>> = {
   eroeffnung: null,
@@ -107,15 +120,6 @@ export const OHNE_PHASEN: Readonly<Record<Phase, number | null>> = {
   endspiel: null,
 };
 
-/** K-Faktor in den ersten Partien (die Wertung findet schnell ihren Platz). */
-export const K_ANFANG = 32;
-/** So viele Partien gelten als Anfang. */
-export const ANFANGSPARTIEN = 10;
-/** K-Faktor danach. */
-export const K_DANACH = 20;
-/** Elo: 400 Punkte Unterschied bedeuten eine Erwartung von etwa 91 zu 9. */
-const ERWARTUNGSTEILER = 400;
-const ERWARTUNGSBASIS = 10;
 /** Höchstens so viele Punkte bleiben im Verlauf (die ältesten fallen weg). */
 export const MAX_WERTUNGSPUNKTE = 1000;
 
@@ -182,36 +186,51 @@ export function ergebnisFuer(partie: Partie): Punktwert | null {
   return ende.sieger === partie.einstellung.eigeneFarbe ? 1 : 0;
 }
 
-/**
- * Erwartete Punkte eines Spielers gegen einen Gegner nach der Elo-Formel.
- * Beispiel: 1500 gegen 1500 → 0,5; 1500 gegen 1900 → etwa 0,09.
- */
-export function erwartung(eigene: number, gegner: number): number {
-  return 1 / (1 + ERWARTUNGSBASIS ** ((gegner - eigene) / ERWARTUNGSTEILER));
-}
-
 /** Die aktuelle Wertung: die des letzten Punktes; null ohne gewertete Partie. */
 export function aktuelleWertung(punkte: readonly Wertungspunkt[]): number | null {
   return punkte.at(-1)?.wertung ?? null;
+}
+
+/** Die Kennzahlen der Züge des Lesers in einer ausgewerteten Partie; null ohne Schätzung. */
+function kennzahlenDerPartie(eintrag: Partieeintrag): Partiekennzahlen | null {
+  const seite = staerkeDerPartie(eintrag)?.[eintrag.partie.einstellung.eigeneFarbe];
+  return seite?.schaetzung && seite.kennzahlen ? seite.kennzahlen : null;
+}
+
+/**
+ * Kennzahlenquelle über gespeicherte Partien (rechnet jede Partie höchstens einmal aus).
+ * Partien, die nicht mehr gespeichert sind, liefern null; ihr Ergebnis zählt trotzdem.
+ */
+export function kennzahlenquelle(partien: readonly Partieeintrag[]): Kennzahlenquelle {
+  const zwischen = new Map<string, Partiekennzahlen | null>();
+  return (id) => {
+    if (!zwischen.has(id)) {
+      const eintrag = partien.find((e) => e.partie.id === id);
+      zwischen.set(id, eintrag ? kennzahlenDerPartie(eintrag) : null);
+    }
+    return zwischen.get(id) ?? null;
+  };
 }
 
 /**
  * Der Wertungspunkt zu einer Partie, oder null, wenn sie nicht zählt: nicht gewertet, gegen
  * einen Menschen, nicht aus der Grundstellung, mit Rücknahme, nicht beendet, ohne Auswertung oder
  * schon gezählt. Rücknahmen: Empfehlung S9, umgesetzt in 0.2.47 (wer einen Patzer zurücknimmt,
- * spielt stärker, als er ist). Nur die erste Partie braucht die Schätzung für den Leser (zehn Züge
- * vor der Entscheidung). Seit 0.2.105 zählt eine Partie auch ohne Schätzung des Gegners: Seine
- * Zahl ist seit 0.2.85 fest (Bot oder Stufen), und seit 0.2.103 hat ein früh verschenkter Gegner
- * oft zu wenige Züge vor der Entscheidung (Rückmeldung des Autors zu den Spaß-Bots, 19.10.2026).
+ * spielt stärker, als er ist). Die Gegnerzahl ist seit 0.2.85 fest (Bot oder Stufen); seit 0.2.105
+ * zählt eine Partie auch ohne Schätzung des Gegners. Seit 18.12.2026 rechnet sich die Wertung in
+ * den ersten zehn Partien einer Zeitklasse nach jeder Partie neu aus den Zügen aller Partien des
+ * Anfangs und ihren Ergebnissen (spiel/wertungsanfang.ts); hat keine davon eine Schätzung (zu
+ * wenige Züge vor der Entscheidung), zählt die Partie nicht.
  *
- * Beispiel: erste Partie, Engine schätzt den Leser auf 1400 → Wertung 1400 (unabhängig vom
- * Ergebnis); zweite Partie gegen einen Bot mit der Zahl 1600 gewonnen → 1400 + 32 · (1 − 0,24)
- * ≈ 1424. Die Gegnerwertung ist die feste Zahl des Bots oder, bei eigenen Stufen und eigenen
- * Bots, die Schätzung aus den Stufen je Phase (engine/botstaerke.ts).
+ * Eingaben: bisherige Punkte, die Partie, die gespeicherten Partien (für die Züge der früheren
+ * Partien des Anfangs; ohne sie zählt im Anfang nur diese Partie).
+ * Beispiel: erste Partie, Züge etwa 1400, Remis gegen 1400 → 1400; elfte Partie mit Wertung 1400,
+ * Sieg gegen einen Bot mit 1600 → 1400 + 20 · (1 − 0,24) ≈ 1415.
  */
 export function wertungspunktFuer(
   punkte: readonly Wertungspunkt[],
   eintrag: Partieeintrag,
+  partien: readonly Partieeintrag[] = [],
 ): Wertungspunkt | null {
   const p = eintrag.partie;
   const ergebnis = ergebnisFuer(p);
@@ -220,28 +239,53 @@ export function wertungspunktFuer(
   }
   if (!ausGrundstellung(p) || p.ruecknahmen > 0) return null;
   if (punkte.some((punkt) => punkt.partieId === p.id)) return null;
-  const staerke = staerkeDerPartie(eintrag);
-  if (!staerke) return null;
-  const gegner = Math.round(gegnerstaerke(p.einstellung));
-  // Seit 0.2.125 je Zeitklasse eine eigene Kette (wie bei Lichess): Die Wertung dieser Partie
-  // hängt an der letzten Wertung derselben Zeitklasse, die erste Partie der Zeitklasse an der
-  // Schätzung des Elo-Modells dieser Zeitklasse.
+  if (!staerkeDerPartie(eintrag)) return null;
   const tempo = tempoDerPartie(p);
-  const kette = verlaufDerZeitklasse(punkte, tempo);
-  const bisher = aktuelleWertung(kette);
-  const eigene = bisher ?? staerke[p.einstellung.eigeneFarbe].spielstaerke;
-  if (eigene === null) return null;
-  const k = istVorlaeufig(kette) ? K_ANFANG : K_DANACH;
-  const neu = bisher === null ? eigene : eigene + k * (ergebnis - erwartung(eigene, gegner));
+  const neu = { partieId: p.id, zeit: p.begonnen, gegner: gegnerstaerke(p.einstellung), ergebnis };
+  const quelle = kennzahlenquelle([eintrag, ...partien]);
+  const wert = naechsteWertung(verlaufDerZeitklasse(punkte, tempo), neu, quelle, tempo);
+  if (wert === null) return null;
   return {
-    partieId: p.id,
-    zeit: p.begonnen,
-    gegner,
-    ergebnis,
-    wertung: Math.round(neu),
+    ...neu,
+    gegner: Math.round(neu.gegner),
+    wertung: Math.round(wert),
     phasen: OHNE_PHASEN,
     tempo,
   };
+}
+
+/**
+ * Der ganze Verlauf nach der geltenden Regel neu gerechnet (beim Laden, speicher/wertungLesen.ts).
+ * Warum: Die vorläufige Wertung gilt seit 18.12.2026 anders; ältere Verläufe mit einer
+ * glücklichen ersten Partie sollen sich sofort einpendeln (Befund des Autors, 18.12.2026).
+ * Neu gerechnet wird nur ein Abschnitt (zwischen langen Pausen), in dessen ersten zehn Partien
+ * mindestens eine gespeicherte Partie mit Schätzung liegt; die übrigen behalten ihre Zahlen,
+ * denn ohne Züge gibt es nichts Besseres als die alte Rechnung.
+ * Beispiel: Blitz 2800, 2790, 2770, alle drei Partien gespeichert (Züge etwa 1350) → etwa 1350.
+ */
+export function nachgerechnet(
+  punkte: readonly Wertungspunkt[],
+  partien: readonly Partieeintrag[],
+): readonly Wertungspunkt[] {
+  const quelle = kennzahlenquelle(partien);
+  const neueWerte = new Map<string, number>();
+  for (const tempo of WERTUNGSTEMPI) {
+    for (const abschnitt of abschnitte(verlaufDerZeitklasse(punkte, tempo))) {
+      const anfang = abschnitt.slice(0, ANFANGSPARTIEN);
+      if (!anfang.some((p) => quelle(p.partieId) !== null)) continue;
+      const kette: Wertungspunkt[] = [];
+      for (const punkt of abschnitt) {
+        const wert = naechsteWertung(kette, punkt, quelle, tempo);
+        const neu = wert === null ? punkt : { ...punkt, wertung: Math.round(wert) };
+        neueWerte.set(punkt.partieId, neu.wertung);
+        kette.push(neu);
+      }
+    }
+  }
+  return punkte.map((p) => {
+    const wert = neueWerte.get(p.partieId);
+    return wert === undefined || wert === p.wertung ? p : { ...p, wertung: wert };
+  });
 }
 
 /** Die Kennzahlen des Lesers je Partie (nur ausgewertete), für den Phasenverlauf der Kurve. */
@@ -295,8 +339,9 @@ export function phasenverlauf(
 export function mitGewerteterPartie(
   punkte: readonly Wertungspunkt[],
   eintrag: Partieeintrag,
+  partien: readonly Partieeintrag[] = [],
 ): readonly Wertungspunkt[] {
-  const punkt = wertungspunktFuer(punkte, eintrag);
+  const punkt = wertungspunktFuer(punkte, eintrag, partien);
   return punkt ? [...punkte, punkt].slice(-MAX_WERTUNGSPUNKTE) : punkte;
 }
 

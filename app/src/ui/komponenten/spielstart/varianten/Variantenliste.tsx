@@ -32,7 +32,14 @@ function Freigabezeile({ f }: { f: Variantenfreigabe }) {
   return (
     <span className="hinweis variantenzeile-frei">
       {t("spielvarianten.soFrei", { bedingung: bedingungstext(ziel) })}
-      {mitSpiel() && ` ${t("spielvarianten.soFreiSpiel")}`}
+      {/* Eigene Zeile: Der zweite Weg ist ein eigener Satz (Prüfung 18.12.2026: „„Erstes Matt“
+          Oder im …“ stand groß mitten im Satz). */}
+      {mitSpiel() && (
+        <>
+          <br />
+          {t("spielvarianten.soFreiSpiel")}
+        </>
+      )}
     </span>
   );
 }

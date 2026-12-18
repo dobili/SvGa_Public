@@ -10162,3 +10162,22 @@ am Rückweg nach der Partie); Remis und Niederlage geben nichts frei.
 Abschnitt mit einer kurzen Animation frei. Grund: Zwei Fenster übereinander verdecken die Freude,
 und der Leser sieht so, wo das Neue liegt. Die Tour kennt jetzt auch die Varianten (Kachel,
 Variantenseite, Variantenpartie).
+
+**18.12.2026, Prüfung aller offenen Testpunkte durch die Helfer (Wunsch des Autors):** Auf beta
+0.3.225 haben S1 bis S4 und der App-Hauptchat alle 183 offenen Punkte geprüft (Chromium hoch und
+quer, Stände der Gesamtsimulation, Proben, Tests; Berichte privat unter arbeit/pruefung-1812/).
+Erledigt und aus AUFGABEN_AUTOR gelöscht (geprüft OK oder nur der Punkttext veraltet): N1052 N2736 N2801 N2821 N2845 N2855 N2904 N2969 N2981 N2997 N3014 N3016 N3019 N3020 N3021 N3023 N3024 N3028 N3029 N3031 N3032 N3033 N3034 N3035 N3036 N3037 N3038 N3039 N3041 N3044 N3045 N3100 N3101 N3102 N3103 N3104 N3105 N3106 N3107 N3108 N3109 N3110 N3200 N3201 N3202 N3203 N3204 N3205 N3206 N3300 N3301 N3302 N3303 N3304 N3305 N3306 N3307 N3308 N3312 N3313 N3314 N3400 N3401 N3402 N3403 N3404 N3405 N3406 N3407 N3408 N3409 N3410 N3411 N3415 N3430 N3431 N3432 N3433 N3434 N3435 N3436 N3437 N3438 N3439 N3440 N3441 N3442 N3443 N3444 N3446 N3447 N3448 N3449 N3451 N3454 N3455 N3481 N3484 N3486 N3488 N3495 N3496 N3497 N3498 N3499 N3500 N3501.
+Behoben: N3453 (großes „Oder“ im Freischalt-Satz, App), N3481 (Ortsmusik der Finalhalle verwies
+auf ein fehlendes Stück, jetzt arena.m4a), N3310 (vor dem Motel in Desert Springs steht wieder ein geparktes Auto). Veralteter Punkttext ohne Spielfehler: N3303 (das Schild
+der Musikhaus-Ruine ist absichtlich abgefallen, Text und Bild stimmen), N3435 (Bully in Riverton
+heißt Zane), N2821 (zwei Tribünen statt vier). Die übrigen Punkte brauchen Gerät, Ohr oder Urteil
+des Autors und tragen in AUFGABEN_AUTOR einen Vermerk „Vorgeprüft am 18.12.“.
+
+**18.12.2026, Wertung in den ersten zehn Partien (App-Hauptchat, Befund des Autors):** Die erste
+Blitzpartie setzte die Profilwertung allein auf 2800, Siege gegen viel Schwächere bewegten sie danach
+kaum. Neu: In den ersten zehn gewerteten Partien einer Zeitklasse gilt Schätzung aus den Zügen aller
+Anfangspartien plus 32 × Summe (Ergebnis − Erwartung), nach jeder Partie neu gerechnet; ab der elften
+der Elo-Schritt mit K 20. Mehr als 183 Tage zwischen zwei gewerteten Partien derselben Zeitklasse
+startet den Anfang neu (Wunsch des Autors: sechs Monate, App-Öffnen zählt nicht). Gespeicherte
+Verläufe werden beim Laden nachgerechnet, soweit Partien mit Schätzung vorliegen; sonst bleibt die
+alte Zahl. Code: spiel/wertungsanfang.ts, speicher/wertungLesen.ts.

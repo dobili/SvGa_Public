@@ -1,13 +1,13 @@
 /**
- * Tests der Wertung: Elo-Erwartung, Ergebnis aus Sicht des Lesers, erste Partie setzt die
- * Wertung auf die Schätzung, weitere Partien ändern sie nach Elo, was nicht zählt, und die
- * Ausschnitte für die Kurve.
+ * Tests der Wertung: Elo-Erwartung, Ergebnis aus Sicht des Lesers, Anfang aus Zügen und
+ * Ergebnissen (spiel/wertungsanfang.ts), danach Elo, was nicht zählt, und die Ausschnitte für die
+ * Kurve. Neuanfang und Neuberechnung: wertungsanfang.test.ts.
  */
 import { staerkeDerStufe } from "../engine/botstaerke";
 import { SCHMAL } from "./elomodell";
 import { describe, expect, it } from "vitest";
 import type { Partieeintrag } from "../speicher/partien";
-import { leserzug, neuePartie, ziehe, type Partie, type Partieeinstellung } from "./partie";
+import { eintrag } from "./wertung.testhilfe";
 import {
   ANFANGSPARTIEN,
   ausGrundstellung,
@@ -27,46 +27,6 @@ import {
   zeitklassenMitWertung,
   type Wertungspunkt,
 } from "./wertung";
-
-const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-/** Spanisch, Breyer-Variante bis 20. Lg5: 39 Halbzüge, genug für die Schätzung beider Seiten. */
-const BREYER =
-  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4 c5 d5 c4 Bg5 h6 Be3 Nc5 Qd2 h5 Bg5".split(
-    " ",
-  );
-
-const EINSTELLUNG: Partieeinstellung = {
-  startFen: GRUNDSTELLUNG,
-  eigeneFarbe: "white",
-  stufe: 3,
-  stufenJePhase: { eroeffnung: 3, mittelspiel: 3, endspiel: 3 },
-  uhr: null,
-  ruecknahmeErlaubt: true,
-  abbildung: null,
-  eroeffnung: null,
-  gegner: "engine",
-  bot: null,
-  // Seit 0.2.126 trägt jede neue Partie gegen die eigene Stufe einen Stil (spielt mit Zusatzfehlern).
-  stilname: "universell",
-  hilfen: { symbole: true, werkzeuge: true },
-  gewertet: true,
-};
-
-/** Eine beendete, ausgewertete Partie (alle Werte 0: beide Seiten spielen fehlerfrei). */
-function eintrag(
-  id: string,
-  sieger: "white" | "black" | null,
-  einstellung: Partial<Partieeinstellung> = {},
-  zeit = "2026-10-17T08:00:00.000Z",
-): Partieeintrag {
-  const neu = neuePartie({ ...EINSTELLUNG, ...einstellung }, id, zeit);
-  const gespielt = BREYER.reduce<Partie | null>((p, z) => (p ? ziehe(p, leserzug(z)) : null), neu);
-  if (!gespielt) throw new Error("Zug geht nicht");
-  const ende = sieger ? { art: "aufgabe" as const, sieger } : { art: "material" as const };
-  const partie = { ...gespielt, ende };
-  const werte = partie.zuege.map(() => 0).concat([0]);
-  return { partie, werte, beste: werte.map(() => ""), abstaende: [], varianten: [] };
-}
 
 describe("Wertung", () => {
   it("Elo-Erwartung: gleich stark ½, 400 Punkte schwächer etwa 0,09", () => {
@@ -88,21 +48,29 @@ describe("Wertung", () => {
     const schaetzung = staerkeDerPartie(erste)?.white.spielstaerke ?? null;
     expect(schaetzung).not.toBeNull();
     let verlauf = mitGewerteterPartie([], erste);
+    const stufe3 = Math.round(staerkeDerStufe(3));
+    const basis = schaetzung ?? 0;
     expect(verlauf).toHaveLength(1);
-    expect(verlauf[0]?.wertung).toBe(schaetzung);
+    // Seit 18.12.2026: Schätzung aus den Zügen, verschoben um das Ergebnis (wertungsanfang.ts).
+    expect(verlauf[0]?.wertung).toBe(Math.round(basis + K_ANFANG * (0 - erwartung(basis, stufe3))));
     expect(verlauf[0]?.ergebnis).toBe(0);
     // Seit 0.2.125 steht eine Zahl je Phase nur bei schmaler Spanne, nie aus einer Partie.
     expect(verlauf[0]?.phasen.mittelspiel).toBeNull();
     expect(verlauf[0]?.phasen.endspiel).toBeNull();
     // Zweite Partie gewonnen; Gegnerwertung ist seit 0.2.85 die feste Zahl der Stufe 3.
-    verlauf = mitGewerteterPartie(verlauf, eintrag("2", "white"));
-    const stufe3 = Math.round(staerkeDerStufe(3));
+    // Beide Partien mit denselben Zügen: Die Schätzung bleibt, beide Ergebnisse zählen.
+    const zweite = eintrag("2", "white");
+    const partien = [erste, zweite];
+    verlauf = mitGewerteterPartie(verlauf, zweite, partien);
     expect(verlauf[1]?.gegner).toBe(stufe3);
-    expect(verlauf[1]?.wertung).toBe(
-      Math.round((schaetzung ?? 0) + K_ANFANG * (1 - erwartung(schaetzung ?? 0, stufe3))),
-    );
+    // Grundlage ist die Schätzung über beide Partien, dieselbe wie auf der Seite Spielen.
+    const basis2 = staerkeLetzterPartien(partien, "rapid")?.mitte ?? 0;
+    const abweichung = 0 - erwartung(basis2, stufe3) + (1 - erwartung(basis2, stufe3));
+    expect(verlauf[1]?.wertung).toBe(Math.round(basis2 + K_ANFANG * abweichung));
     for (let i = 3; i <= ANFANGSPARTIEN; i += 1) {
-      verlauf = mitGewerteterPartie(verlauf, eintrag(String(i), null));
+      const e = eintrag(String(i), null);
+      partien.push(e);
+      verlauf = mitGewerteterPartie(verlauf, e, partien);
     }
     expect(verlauf).toHaveLength(ANFANGSPARTIEN);
     const vorher = verlauf.at(-1)?.wertung ?? 0;
@@ -116,9 +84,14 @@ describe("Wertung", () => {
     let verlauf = mitGewerteterPartie([], eintrag("r1", "white"));
     verlauf = mitGewerteterPartie(verlauf, eintrag("b1", "black", { uhr: blitz }));
     expect(verlauf.map((p) => p.tempo)).toEqual(["rapid", "blitz"]);
-    // Die erste Blitz-Partie startet mit der Schätzung, nicht mit der Schnellschach-Wertung.
-    const blitzStart = staerkeDerPartie(eintrag("b1", "black", { uhr: blitz }))?.white.spielstaerke;
-    expect(verlauf[1]?.wertung).toBe(blitzStart);
+    // Die erste Blitz-Partie startet mit der Schätzung (verschoben um die Niederlage), nicht mit
+    // der Schnellschach-Wertung.
+    const blitzStart =
+      staerkeDerPartie(eintrag("b1", "black", { uhr: blitz }))?.white.spielstaerke ?? 0;
+    const stufe3 = Math.round(staerkeDerStufe(3));
+    expect(verlauf[1]?.wertung).toBe(
+      Math.round(blitzStart + K_ANFANG * (0 - erwartung(blitzStart, stufe3))),
+    );
     // Niederlage gegen Stufe 3: Die Blitz-Wertung fällt, die Schnellschach-Wertung bleibt.
     verlauf = mitGewerteterPartie(verlauf, eintrag("b2", "black", { uhr: blitz }));
     const blitzKette = verlaufDerZeitklasse(verlauf, "blitz");

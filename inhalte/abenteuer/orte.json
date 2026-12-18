@@ -7921,7 +7921,7 @@
           "karte": "ghostTown.aussen",
           "art": "uebergang",
           "dialog": "ghost-town-aussen.weg_capital",
-          "wenn": "fernpartieGespielt",
+          "wenn": "fernpartieGespielt und (lagerfeuerGesehen oder arenaGesehen)",
           "ziel": {
             "karte": "wegGhostCapital.seeufer",
             "ausloeser": "zurueckGhost"
@@ -8326,7 +8326,7 @@
           "datei": "karten/capital-arena-halle.json",
           "name": "ort.capitalArena.halle",
           "innen": true,
-          "musik": "musik/arena.halle.m4a"
+          "musik": "musik/arena.m4a"
         },
         {
           "kennung": "capitalArena.stadthaus",

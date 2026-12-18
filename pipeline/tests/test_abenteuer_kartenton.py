@@ -39,3 +39,22 @@ def test_geraeusche_liegen_im_paket():
     vorhanden = {p.name for p in privat.rglob("*.m4a")}
     fehlend = sorted(g for g in geraeusche() if g.removeprefix("klang/") not in vorhanden)
     assert fehlend == []
+
+
+def test_musik_liegt_im_paket():
+    """Prüfauftrag 18.12.2026: Die Halle der Capital Arena verwies auf musik/arena.halle.m4a, das es
+    nie gab; dort lief keine Musik. Jedes Stück der Karten liegt im Paket, als Datei oder als Spuren
+    (NAME.grund.m4a, ton/musikspuren.ts)."""
+    import json
+
+    privat = Path(os.environ.get("SVGA_PRIVAT", "/home/user/schach-abenteuer-inhalte")) / "spiel" / "musik"
+    if not privat.exists():
+        pytest.skip("privates Repository fehlt")
+    vorhanden = {p.name for p in privat.rglob("*.m4a")}
+    daten = json.loads(Path("inhalte/abenteuer/orte.json").read_text(encoding="utf-8"))
+    stuecke = {k[f] for o in daten["orte"] for k in o["karten"] for f in ("musik", "musik_nacht") if k.get(f)}
+    name = lambda s: s.removeprefix("musik/").removesuffix(".m4a")  # noqa: E731
+    fehlend = sorted(
+        s for s in stuecke if f"{name(s)}.m4a" not in vorhanden and f"{name(s)}.grund.m4a" not in vorhanden
+    )
+    assert fehlend == []

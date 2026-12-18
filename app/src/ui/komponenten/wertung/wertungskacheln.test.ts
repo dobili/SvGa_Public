@@ -40,6 +40,7 @@ describe("Kacheln der Wertung", () => {
       partien: 2,
       geschaetzt: false,
       vorlaeufig: true,
+      imAnfang: 2,
     });
     expect(kacheln[0]?.geschaetzt).toBe(true);
     expect(kacheln[0]?.wert).toBe(Math.round(wertungInZeitklasse(1500, "blitz")));

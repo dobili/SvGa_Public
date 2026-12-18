@@ -8,6 +8,10 @@
 //
 // Variablen: fernpartieGespielt setzt ghost-town-saloon.ink; die übrigen setzt diese Datei.
 
+// Aus pinewood-camp-aussen.ink und capital-arena-aussen.ink, hier nur gelesen: Der Weg zum See öffnet
+// sich erst nach dem Lagerfeuer (Entscheidung N3030, weg_capital).
+VAR lagerfeuerGesehen = false
+VAR arenaGesehen = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -84,6 +88,13 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 
 === weg_capital ===
 {
+// Author's decision on N3030 (8.12.2026): the final waits until the summer camp is done.
+// Through the gold mine you can reach Ghost Town without the camp (clock run S4, 18.12.2026); like the
+// camp exit, the road to the lake only opens after the campfire (orte.json, transition wegCapital).
+- fernpartieGespielt and not lagerfeuerGesehen and not arenaGesehen:
+    The road runs north towards the lake. #sprecher:erzaehler
+    Camp first! Mae wrote that they're saving the campfire for us. #sprecher:juno #stimmung:froh
+    Pinewood is beyond the dust road, twenty miles west. The championship doesn't start for a few days. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {held} stand am Ortsausgang, nicht auf den Stufen; er geht ans Ende des Gehsteigs, wo Ambrose wartet.
     The bus doesn't leave until morning. You walk once more to the end of the boardwalk. #sprecher:erzaehler #gehe:held>46,20

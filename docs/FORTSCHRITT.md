@@ -1,3 +1,12 @@
+Stand: 18.12.2026 nachts (Haupt-Chat): **0.3.226** auf beta, alle Prüfungen lokal grün (pytest
+3140, vitest 5677) und in Actions wieder ganz grün (seit 14.12. rot: Akkordeontest ohne scipy,
+Hängeteile lasen app/public, acht Abenteuer-Oberflächentests kannten neue Abläufe nicht). Alle 183
+offenen Prüfpunkte von den Helfern auf 0.3.225 geprüft: 107 erledigt und gelöscht, die übrigen
+mit „Vorgeprüft am 18.12.“. Behoben: Ortsmusik Finalhalle, Auto vor dem Motel, Uhrsprung Saloon,
+Finale wartet auf das Sommercamp (N3030), Freischalt-Satz der Varianten. Neu: Wertung in den ersten
+zehn Partien (App-Hauptchat, N3502), Mamas Jacke Kamel dunkel (Wahl B). Offen: Marktstände nach
+Wahl des Autors (Jahrmarkt C, Riverton B, Obstkarren E) baut S3 ein. Main bleibt bei 0.3.59.
+
 Stand: 18.12.2026 abends (Haupt-Chat): **0.3.225** auf beta, alle Prüfungen lokal grün (pytest
 3139, vitest 5671). Alle Befunde des Autors vom 18.12. (B1 bis B26) umgesetzt: Testknöpfe nur mit
 Schalter auf der Aufgabenseite, Fenster „Frühe Beta“ und „Problem melden“, Summit City im Winter,

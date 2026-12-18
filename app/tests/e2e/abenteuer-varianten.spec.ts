@@ -16,6 +16,13 @@ import { FAIRY_JS, FAIRY_WASM } from "../../src/daten/generiert/fairyfassung";
 
 const FRIST_MS = 30000;
 const NACHSEHEN_MS = 250;
+const MINUTEN_JE_STUNDE = 60;
+/**
+ * Juniper steht nur zur Arbeit am Canyonrand (9 bis 12 und 13 bis 18 Uhr, Tagesablauf mit Leben,
+ * 16.12.2026); um 8 Uhr, wo ein Stand ohne Spieluhr beginnt, ist sie an der Staubstraße. Der Test
+ * spielt um 10 Uhr.
+ */
+const JUNIPER_AM_CANYON = 10 * MINUTEN_JE_STUNDE;
 
 interface Fall {
   readonly variante: string;
@@ -26,6 +33,8 @@ interface Fall {
   readonly fen: string;
   readonly zug: string;
   readonly danach: string;
+  /** Spieluhr in Minuten seit Mitternacht, wenn die Figur nur zu einer Tageszeit dort steht. */
+  readonly spieluhr?: number;
 }
 
 // Die Felder vor Bell (20, 62) und Earl (73, 9) folgen ihrem Platz in Szene und Tagesablauf
@@ -40,6 +49,7 @@ const FAELLE: readonly Fall[] = [
     fen: "4k3/8/8/8/8/8/8/R3K3 w - - 1+3 0 1",
     zug: "a1a8",
     danach: "Drei Echos für dich",
+    spieluhr: JUNIPER_AM_CANYON,
   },
   {
     variante: "atomschach",
@@ -106,6 +116,7 @@ for (const fall of FAELLE) {
       ...GRUNDSTAND,
       position: fall.position,
       dialogvariablen: { ...EINLEITUNG_GESEHEN, ...fall.variablen },
+      ...(fall.spieluhr === undefined ? {} : { spieluhr: fall.spieluhr }),
     });
     await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
     // Vor der Partie das Kartenfenster (Varianten ohne Karten): „Ohne Karten spielen“.

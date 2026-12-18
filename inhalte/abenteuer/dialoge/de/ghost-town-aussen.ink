@@ -98,7 +98,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
         Hinter den Hügeln kommen die Farben zurück. Dann liegt ein See vor euch, so groß, dass man das andere Ufer nicht sieht. #sprecher:erzaehler
     }
 - else:
-    Am Ortsrand steht ein Bus nach Norden. Erst willst du hier etwas zu Ende bringen. #sprecher:erzaehler
+    Die Straße führt nach Norden zum See. Erst willst du hier etwas zu Ende bringen. #sprecher:erzaehler
 }
 -> END
 

@@ -373,7 +373,7 @@ Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands i
 
 === inselfaehre ===
 {nadelSiliconBay:
-    The ferryman waves you aboard. Since you got the pin, he runs for you every day. #sprecher:erzaehler
+    Down by the water the little island ferry is waiting. The ferryman waves you aboard. Since you got the pin, he runs for you every day. #sprecher:erzaehler #schwenk:pk18FaehreKlein
     -> END
 }
 A timetable hangs on the ferry hut: “Pelican Island. Sundays.” The ferryman is mending a rope and doesn't look up. #sprecher:erzaehler #schwenk:44,28

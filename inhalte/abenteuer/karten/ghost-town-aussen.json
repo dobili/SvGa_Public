@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 151,
+ "nextobjectid": 150,
  "layers": [
   {
    "id": 1,
@@ -9904,34 +9904,6 @@
     },
     {
      "id": 147,
-     "name": "caBus",
-     "type": "moebel",
-     "x": 704,
-     "y": 320,
-     "width": 112,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 376
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "nicht grabGesehen"
-      }
-     ]
-    },
-    {
-     "id": 148,
      "name": "gt12AmbossHufeisen",
      "type": "moebel",
      "x": 176,
@@ -9966,7 +9938,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 149,
+     "id": 148,
      "name": "ueberlandbus",
      "type": "verkehr",
      "x": -64,
@@ -10004,7 +9976,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 149,
      "name": "grosseSeen",
      "type": "verkehr",
      "x": -64,

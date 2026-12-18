@@ -44,7 +44,16 @@ from pipeline.abenteuer.weltpuzzle import (
 
 BEFESTIGT = (STRASSE, WEG)
 
-GEPRUEFT: dict[str, str] = {}
+GEPRUEFT: dict[str, str] = {
+    "wegIronwoodSilicon.glasbruecke:ost:1": (
+        "Autobahn hinter der Leitplanke (Reihe 5), zu Fuß nicht erreichbar; "
+        "der Fußweg geht in Reihe 18 und 19 hinüber"
+    ),
+    "wegIronwoodSilicon.raststaette:west:1": (
+        "Autobahn hinter der Leitplanke (Reihe 5), zu Fuß nicht erreichbar; "
+        "der Fußweg geht in Reihe 18 und 19 hinüber"
+    ),
+}
 
 
 @dataclass(frozen=True)

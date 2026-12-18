@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 221,
+ "nextobjectid": 222,
  "layers": [
   {
    "id": 1,
@@ -10583,6 +10583,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht nadelSiliconBay"
       }
      ]
     },
@@ -12821,6 +12826,34 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 221,
+     "name": "pk18FaehreKlein",
+     "type": "moebel",
+     "x": 560,
+     "y": 512,
+     "width": 176,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nadelSiliconBay"
       }
      ]
     }

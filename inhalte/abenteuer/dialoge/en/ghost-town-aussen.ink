@@ -96,7 +96,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
         Beyond the hills the colors come back. Then a lake lies before you, so big you can't see the far shore. #sprecher:erzaehler
     }
 - else:
-    At the edge of town a bus to the north is waiting. First you want to finish something here. #sprecher:erzaehler
+    The road runs north towards the lake. First you want to finish something here. #sprecher:erzaehler
 }
 -> END
 

@@ -7683,7 +7683,7 @@
      "id": 26,
      "name": "rentnerin",
      "type": "statist",
-     "x": 496,
+     "x": 448,
      "y": 496,
      "width": 16,
      "height": 16,
@@ -7693,17 +7693,17 @@
       {
        "name": "von",
        "type": "string",
-       "value": "31,31"
+       "value": "28,31"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "31,31"
+       "value": "28,31"
       },
       {
        "name": "tun",
        "type": "string",
-       "value": "sitzt mit Sonnenhut im Schatten der Veranda"
+       "value": "steht mit einer Decke um die Schultern in der Wintersonne"
       },
       {
        "name": "wann",
@@ -7714,11 +7714,6 @@
        "name": "sagt",
        "type": "string",
        "value": "statist.desertSprings.aussen.rentnerin"
-      },
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "unten"
       }
      ]
     },
@@ -11006,7 +11001,7 @@
      "id": 162,
      "name": "mf4Laterne",
      "type": "moebel",
-     "x": 464,
+     "x": 476,
      "y": 464,
      "width": 16,
      "height": 64,
@@ -11029,7 +11024,7 @@
      "id": 163,
      "name": "mf4Laterne",
      "type": "moebel",
-     "x": 576,
+     "x": 564,
      "y": 464,
      "width": 16,
      "height": 64,

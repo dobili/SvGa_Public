@@ -781,6 +781,12 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Sternwarte, Pelikaninsel, Jahrmarkt, die Läden in Silicon Bay). Hör hin: Ist Ghost Town so
       richtig leer und unheimlich? **Antwort:** „N3482 ok“, „Ghost Town mit Musik“ oder Ort und was
       stört.
+- [ ] N3488. **Beta-Hinweis und „Problem melden“ (18.12.2026, dein Wunsch B26):** Schon umgesetzt,
+      Widerspruch genügt. Beim ersten Start jeder neuen Version zeigt das Spiel einmal das Fenster
+      „Frühe Beta“ (spielbar, aber Fehler möglich, bitte melden) mit „Problem melden“ und
+      „Verstanden“. Im Hauptmenü und im Spielmenü (☰) steht „Problem melden“; es öffnet das
+      Meldeformular der App direkt im Spiel, dort einträgst und abschickst du. Lies den Text und
+      probier eine Meldung. **Antwort:** „N3488 ok“, Textwunsch oder was fehlt.
 - [ ] N3484. **Testknöpfe nur mit Schalter (18.12.2026, dein Befund B1):** Schon umgesetzt,
       Widerspruch genügt. Gewinnen, Remis, Verlieren und Bestehen, Verfehlen erscheinen im Spiel
       erst, wenn du sie einschaltest: Profil drei Sekunden drücken, auf der Aufgabenseite in der

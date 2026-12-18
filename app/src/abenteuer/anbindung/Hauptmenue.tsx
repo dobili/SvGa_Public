@@ -89,6 +89,8 @@ export interface Hauptmenuewege extends Sicherungswege {
    * diesem Stand. Fehlt er, gibt es den Knopf nicht.
    */
   readonly beiNeuesSpielPlus?: (stand: Abenteuerstand, wahl: Spielpluswahl) => void;
+  /** „Problem melden“ (Betahinweis.tsx, B26): öffnet das Meldefenster; fehlt er, kein Knopf. */
+  readonly beiMelden?: () => void;
   /** „Erfolge“ über alle Spielstände (Erfolgsfenster.tsx, 6.12.2026); fehlt er, gibt es den Knopf nicht. */
   readonly beiErfolge?: () => void;
   /** Fehlt im Spiel allein (Android-App „Chessfare“, pwa/fassung.ts): Dort gibt es keine App dahinter. */
@@ -344,6 +346,16 @@ export function Hauptmenue({
       >
         {t("abenteuer.hauptmenue.einstellungen")}
       </button>
+      {wege.beiMelden && (
+        <button
+          type="button"
+          className="knopf-zweit"
+          data-testid="abenteuer-hauptmenue-melden"
+          onClick={wege.beiMelden}
+        >
+          {t("abenteuer.beta.melden")}
+        </button>
+      )}
       {wege.beiRechtliches && (
         <button
           type="button"

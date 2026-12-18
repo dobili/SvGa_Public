@@ -60,8 +60,9 @@ function Zusatzzeilen({ variante, fen }: { variante: string; fen: string }) {
     [...buchstaben.toUpperCase()]
       .map((b) => variantentext(`spielvarianten.taschenfigur.${b}`) || b)
       .join(", ") || t("spielvarianten.leer");
+  if (!zaehler && !tasche) return null;
   return (
-    <>
+    <div data-tour="variantenpartie-zusatz">
       {zaehler && (
         <p className="variantenpartie-zeile" data-testid="variantenzaehler">
           {variantentext(zaehler.text, zaehler.werte)}
@@ -75,7 +76,7 @@ function Zusatzzeilen({ variante, fen }: { variante: string; fen: string }) {
           })}
         </p>
       )}
-    </>
+    </div>
   );
 }
 
@@ -86,7 +87,7 @@ function Abschluss({ partie }: { partie: Partiedaten }) {
   if (!ende) return null;
   const grund = "grund" in ende ? variantentext(ende.grund) : "";
   return (
-    <section className="karte" data-testid="variantenergebnis">
+    <section className="karte" data-testid="variantenergebnis" data-tour="variantenpartie-ergebnis">
       {grund && <p className="variantenpartie-zeile">{grund}</p>}
       <p>{kurzergebnis(partie)}</p>
       <button
@@ -131,6 +132,7 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partiedaten }) {
         }
         beschriftung={variantenname(variante)}
         anfangsGedreht={partie.einstellung.eigeneFarbe === "black"}
+        tour="variantenpartie-brett"
         ueberlagerung={<Ergebnisblende partie={partie} />}
       />
       {uhr(partie.einstellung.eigeneFarbe)}

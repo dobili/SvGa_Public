@@ -6,7 +6,8 @@
  * Laufzeit überspringt die Tour solche Schritte; ohne diesen Test fiele ein Tippfehler in der
  * Kennung also nie auf. Gesucht wird im Quelltext nach `data-tour="…"`, nach der Eigenschaft
  * `tour="…"` (Nachschlagen), nach `tour: "…"` in Tabellen (Leiste, Reiter der Einstellungen) und
- * nach bedingten Zielen `data-tour={… "…"}` (Partiestatus nur während der Partie).
+ * nach bedingten Zielen `data-tour={… "…"}` (Partiestatus nur während der Partie) und nach
+ * Vorgabewerten `tour = "…"` (Brettbereich).
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -23,6 +24,8 @@ const MUSTER = [
   /data-tour=\{[^}"]*"([^"]+)"\}/g,
   /\btour="([^"]+)"/g,
   /\btour: "([^"]+)"/g,
+  // Vorgabewerte wie `tour = "brett"` (Brettbereich, seit der Variantenpartie einstellbar).
+  /\btour = "([^"]+)"/g,
 ];
 
 /** Alle Quelldateien der App außer Tests und den Tourdaten selbst. */

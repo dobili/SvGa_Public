@@ -51,7 +51,12 @@ export function Variantenliste({
   readonly waehle: (kennung: string) => void;
 }) {
   return (
-    <div className="variantenliste" role="radiogroup" aria-label={t("spielvarianten.liste")}>
+    <div
+      className="variantenliste"
+      role="radiogroup"
+      aria-label={t("spielvarianten.liste")}
+      data-tour="varianten-liste"
+    >
       {freigaben.map((f) => {
         const k = f.angabe.kennung;
         const gesperrt = f.weg === "gesperrt";

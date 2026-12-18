@@ -206,6 +206,11 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("spielen-sprechblase", "tour.spielen.sprechblase"),
     ziel("spielen-gitter", "tour.spielen.gitter"),
     ziel("spielen-eigene", "tour.spielen.eigene"),
+    // Unterseite Varianten (Tourprüfung 18.12.2026): Liste, Regeln, Wahl; die Liste steht immer da,
+    // die Tour bleibt dort also nie leer. Kein Ersatz in der Mitte, sonst käme er auf jeder Seite.
+    ziel("varianten-liste", "tour.spielen.variantenliste"),
+    ziel("varianten-regeln", "tour.spielen.variantenregeln"),
+    ziel("varianten-wahl", "tour.spielen.variantenwahl"),
     ziel("spielen-beginnen", "tour.spielen.beginnen"),
   ]),
   // Reihenfolge wie auf dem Bildschirm (Befund der Tourprüfung, 25.10.2026). Der Status gilt nur
@@ -215,13 +220,19 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("partie-ende", "auswertungneu.tour.ende"),
     ziel("partie-zuege", "tour.partie.zuege"),
     ziel("partie-uhr", "tour.partie.uhr"),
+    // Variantenpartie (bildschirme/Variantenpartie.tsx, Tourprüfung 18.12.2026): Zähler und
+    // Tasche, eigenes Brettziel ohne Rückblick, Ergebnis mit „Noch eine Partie“, Regeln.
+    ziel("variantenpartie-zusatz", "tour.partie.variantenzusatz"),
     ziel("brett", "tour.partie.brett"),
+    ziel("variantenpartie-brett", "tour.partie.variantenbrett"),
     ziel("brett-werkzeuge", "tour.partie.brettwerkzeuge"),
     ziel("partie-merken", "tour.partie.merken"),
     ziel("brett-variante", "tour.partie.variante"),
     ziel("partie-ruhig", "tour.partie.ruhig"),
     ziel("partie-werkzeuge", "tour.partie.werkzeuge"),
     ziel("partie-status", "tour.partie.status"),
+    ziel("variantenpartie-ergebnis", "tour.partie.variantenergebnis"),
+    ziel("varianten-regeln", "tour.partie.variantenregeln"),
     ziel("rueckblick-karte", "tour.partie.rueckblick"),
     // Auswertung neu (Entwurf F2, 31.10.2026): Ergebnis oben, Zeitleiste, Zahlen, Abschluss.
     ziel("auswertung", "tour.partie.auswertung"),

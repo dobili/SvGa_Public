@@ -24,11 +24,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from pipeline.abenteuer.proportionen import lade_katalog
 from pipeline.abenteuer.tagesablauf import Karten
 
 WURZEL = Path(__file__).resolve().parents[2]
 DECKRAHMEN = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "deckrahmen.json"
-KATALOG = WURZEL / "app" / "public" / "abenteuer" / "daten" / "moebel.json"
 
 #: Namensteile der Hängeteile im Katalog.
 HAENGEWORTE = ("Lichterkette", "Banner", "Wimpel", "Girlande")
@@ -138,7 +138,8 @@ def pruefe_alle() -> list[Befund]:
     """Befunde aller Kartenfassungen ohne GEPRUEFT, je Teil und Seite einmal."""
     rahmen = json.loads(DECKRAHMEN.read_text(encoding="utf-8"))
     rahmen = rahmen.get("rahmen", rahmen)
-    katalog = json.loads(KATALOG.read_text(encoding="utf-8"))["moebel"]
+    # Katalog aus inhalte/abenteuer/moebel/*.json wie proportionen.py: app/public ist in Actions leer.
+    katalog = lade_katalog()
     karten = Karten()
     gesehen, befunde = set(), []
     for karte in sorted(karten.szenen):

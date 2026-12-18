@@ -46,6 +46,7 @@ from pipeline.abenteuer.objektform import formbild, mit_deckkraft
 from pipeline.abenteuer.randspur import randhang, randluecken
 from pipeline.abenteuer.saum import belaguebergaenge
 from pipeline.abenteuer.sitzplatz import sitzmoebel
+from pipeline.abenteuer.stegkante import stegkanten
 from pipeline.abenteuer.strasse import kehrenfelder, markiere
 from pipeline.abenteuer.toenung import schleier
 from pipeline.abenteuer.treppenrand import stirnkanten
@@ -365,7 +366,7 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     # Danach, damit die neu gemalten Randfelder ihre Verzahnung mit dem Nachbarbelag behalten.
     natur = paare(szene, gezeichnet, boeden)
     belaguebergaenge(grund, gezeichnet, boeden, kehrenfelder(szene, ergaenzt), natur)
-    grund = jahreszeitlich(grund, szene, gezeichnet)
+    grund = jahreszeitlich(stegkanten(grund, szene, privat), szene, gezeichnet)
     return grund, schleier(vorschau(szene, privat, grund), szene.get("toenung")), gezeichnet
 
 

@@ -452,10 +452,7 @@
     {
       "name": "pelikane",
       "typ": "tier",
-      "feld": [40, 24],
-      "eigenschaften": {
-        "verhalten": "fliegen"
-      }
+      "feld": [40, 22]
     },
     {
       "name": "moewen",

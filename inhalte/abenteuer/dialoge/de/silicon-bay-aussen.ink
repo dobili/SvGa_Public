@@ -375,7 +375,7 @@ Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt b
 
 === inselfaehre ===
 {nadelSiliconBay:
-    Der Fährmann winkt dich an Bord. Seit du die Nadel hast, fährt er für dich jeden Tag. #sprecher:erzaehler
+    Unten am Wasser liegt die kleine Inselfähre. Der Fährmann winkt dich an Bord. Seit du die Nadel hast, fährt er für dich jeden Tag. #sprecher:erzaehler #schwenk:pk18FaehreKlein
     -> END
 }
 Am Fährhäuschen hängt ein Fahrplan: „Pelikaninsel. Sonntags.“ Der Fährmann flickt ein Tau und schaut nicht auf. #sprecher:erzaehler #schwenk:44,28

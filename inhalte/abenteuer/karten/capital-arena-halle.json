@@ -7,7 +7,7 @@
  "version": "1.10",
  "infinite": false,
  "width": 30,
- "height": 20,
+ "height": 23,
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
@@ -18,7 +18,7 @@
    "name": "boden",
    "type": "tilelayer",
    "width": 30,
-   "height": 20,
+   "height": 23,
    "x": 0,
    "y": 0,
    "opacity": 1,
@@ -113,6 +113,96 @@
     0,
     0,
     0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     0,
     0,
     1,
@@ -631,7 +721,7 @@
    "name": "waende",
    "type": "tilelayer",
    "width": 30,
-   "height": 20,
+   "height": 23,
    "x": 0,
    "y": 0,
    "opacity": 1,
@@ -726,6 +816,96 @@
     2,
     2,
     2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     2,
     2,
     0,
@@ -1244,12 +1424,102 @@
    "name": "objekte",
    "type": "tilelayer",
    "width": 30,
-   "height": 20,
+   "height": 23,
    "x": 0,
    "y": 0,
    "opacity": 1,
    "visible": true,
    "data": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
@@ -1867,7 +2137,7 @@
      "name": "start",
      "type": "ausloeser",
      "x": 240,
-     "y": 288,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1885,7 +2155,7 @@
      "name": "halleAusgang",
      "type": "ausloeser",
      "x": 240,
-     "y": 304,
+     "y": 352,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1896,7 +2166,7 @@
      "name": "turniertafel",
      "type": "ausloeser",
      "x": 304,
-     "y": 48,
+     "y": 96,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1907,7 +2177,7 @@
      "name": "pressetisch",
      "type": "ausloeser",
      "x": 32,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1918,7 +2188,7 @@
      "name": "pressetisch",
      "type": "ausloeser",
      "x": 32,
-     "y": 208,
+     "y": 256,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1929,7 +2199,7 @@
      "name": "pressetisch",
      "type": "ausloeser",
      "x": 32,
-     "y": 224,
+     "y": 272,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1940,7 +2210,7 @@
      "name": "fanshop",
      "type": "ausloeser",
      "x": 400,
-     "y": 208,
+     "y": 256,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1951,7 +2221,7 @@
      "name": "banner",
      "type": "ausloeser",
      "x": 256,
-     "y": 80,
+     "y": 128,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1962,7 +2232,7 @@
      "name": "halleAusgang",
      "type": "ausloeser",
      "x": 256,
-     "y": 304,
+     "y": 352,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1973,7 +2243,7 @@
      "name": "halleAusgang",
      "type": "ausloeser",
      "x": 272,
-     "y": 304,
+     "y": 352,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1984,7 +2254,7 @@
      "name": "victor",
      "type": "figur",
      "x": 256,
-     "y": 64,
+     "y": 112,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2002,7 +2272,7 @@
      "name": "turnierleiterin",
      "type": "figur",
      "x": 176,
-     "y": 112,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2013,7 +2283,7 @@
      "name": "nova",
      "type": "figur",
      "x": 160,
-     "y": 160,
+     "y": 208,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2031,7 +2301,7 @@
      "name": "bea",
      "type": "figur",
      "x": 256,
-     "y": 208,
+     "y": 256,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2042,7 +2312,7 @@
      "name": "marcus",
      "type": "figur",
      "x": 96,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2053,7 +2323,7 @@
      "name": "tobias",
      "type": "figur",
      "x": 336,
-     "y": 224,
+     "y": 272,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2064,7 +2334,7 @@
      "name": "kade",
      "type": "figur",
      "x": 192,
-     "y": 256,
+     "y": 304,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2082,7 +2352,7 @@
      "name": "lin",
      "type": "figur",
      "x": 16,
-     "y": 208,
+     "y": 256,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2100,7 +2370,7 @@
      "name": "grahamHale",
      "type": "figur",
      "x": 368,
-     "y": 160,
+     "y": 208,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2111,7 +2381,7 @@
      "name": "mama",
      "type": "figur",
      "x": 208,
-     "y": 288,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2129,7 +2399,7 @@
      "name": "slickHalle",
      "type": "figur",
      "x": 48,
-     "y": 128,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2147,7 +2417,7 @@
      "name": "tamsinHalle",
      "type": "figur",
      "x": 64,
-     "y": 128,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2165,7 +2435,7 @@
      "name": "bigJoeHalle",
      "type": "figur",
      "x": 320,
-     "y": 128,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2183,7 +2453,7 @@
      "name": "miraHalle",
      "type": "figur",
      "x": 304,
-     "y": 128,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2201,7 +2471,7 @@
      "name": "wardHalle",
      "type": "figur",
      "x": 448,
-     "y": 160,
+     "y": 208,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2219,7 +2489,7 @@
      "name": "juno",
      "type": "figur",
      "x": 304,
-     "y": 288,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2237,7 +2507,7 @@
      "name": "zuschauer",
      "type": "statist",
      "x": 48,
-     "y": 272,
+     "y": 320,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2246,12 +2516,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "6,15"
+       "value": "6,18"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "6,15"
+       "value": "6,18"
       },
       {
        "name": "tun",
@@ -2275,7 +2545,7 @@
      "name": "reporter",
      "type": "statist",
      "x": 48,
-     "y": 208,
+     "y": 256,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2284,12 +2554,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "3,13"
+       "value": "3,16"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "3,13"
+       "value": "3,16"
       },
       {
        "name": "tun",
@@ -2318,7 +2588,7 @@
      "name": "vereinsmutter",
      "type": "statist",
      "x": 96,
-     "y": 112,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2327,12 +2597,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "6,7"
+       "value": "6,10"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "6,7"
+       "value": "6,10"
       },
       {
        "name": "tun",
@@ -2361,7 +2631,7 @@
      "name": "ordner",
      "type": "statist",
      "x": 400,
-     "y": 96,
+     "y": 144,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2370,12 +2640,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "25,6"
+       "value": "25,9"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "25,6"
+       "value": "25,9"
       },
       {
        "name": "tun",
@@ -2399,7 +2669,7 @@
      "name": "fanverkaeufer",
      "type": "statist",
      "x": 448,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2408,12 +2678,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "28,12"
+       "value": "28,15"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "28,12"
+       "value": "28,15"
       },
       {
        "name": "tun",
@@ -2506,7 +2776,7 @@
      "name": "ca12BuehneTief",
      "type": "moebel",
      "x": 192,
-     "y": 48,
+     "y": 96,
      "width": 96,
      "height": 64,
      "rotation": 0,
@@ -2529,7 +2799,7 @@
      "name": "ca7Tisch",
      "type": "moebel",
      "x": 224,
-     "y": 48,
+     "y": 96,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -2538,7 +2808,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 120
       },
       {
        "name": "kollision",
@@ -2552,7 +2822,7 @@
      "name": "ca7Brett",
      "type": "moebel",
      "x": 234,
-     "y": 60,
+     "y": 108,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -2561,7 +2831,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 64.001
+       "value": 112.001
       },
       {
        "name": "kollision",
@@ -2575,7 +2845,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 208,
-     "y": 48,
+     "y": 96,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2584,7 +2854,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 120
       },
       {
        "name": "kollision",
@@ -2598,7 +2868,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 256,
-     "y": 48,
+     "y": 96,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2607,7 +2877,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 120
       },
       {
        "name": "kollision",
@@ -2905,7 +3175,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 128,
-     "y": 144,
+     "y": 192,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -2914,7 +3184,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -2928,7 +3198,7 @@
      "name": "rq12NamensschildTisch",
      "type": "moebel",
      "x": 150,
-     "y": 160,
+     "y": 208,
      "width": 8,
      "height": 5,
      "rotation": 0,
@@ -2937,7 +3207,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 160.001
+       "value": 208.001
       },
       {
        "name": "kollision",
@@ -2951,7 +3221,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 112,
-     "y": 144,
+     "y": 192,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2960,7 +3230,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -2974,7 +3244,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 160,
-     "y": 144,
+     "y": 192,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2983,7 +3253,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -2997,7 +3267,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 208,
-     "y": 144,
+     "y": 192,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3006,7 +3276,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3020,7 +3290,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 192,
-     "y": 144,
+     "y": 192,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3029,7 +3299,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3043,7 +3313,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 240,
-     "y": 144,
+     "y": 192,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3052,7 +3322,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3066,7 +3336,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 288,
-     "y": 144,
+     "y": 192,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3075,7 +3345,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3089,7 +3359,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 272,
-     "y": 144,
+     "y": 192,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3098,7 +3368,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3112,7 +3382,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 320,
-     "y": 144,
+     "y": 192,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3121,7 +3391,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3135,7 +3405,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 128,
-     "y": 192,
+     "y": 240,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3144,7 +3414,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3158,7 +3428,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 112,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3167,7 +3437,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3181,7 +3451,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 160,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3190,7 +3460,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3204,7 +3474,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 208,
-     "y": 192,
+     "y": 240,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3213,7 +3483,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3227,7 +3497,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 192,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3236,7 +3506,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3250,7 +3520,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 240,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3259,7 +3529,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3273,7 +3543,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 288,
-     "y": 192,
+     "y": 240,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3282,7 +3552,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3296,7 +3566,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 272,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3305,7 +3575,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3319,7 +3589,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 320,
-     "y": 192,
+     "y": 240,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3328,7 +3598,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3342,7 +3612,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 128,
-     "y": 240,
+     "y": 288,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3351,7 +3621,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 312
       },
       {
        "name": "kollision",
@@ -3365,7 +3635,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 112,
-     "y": 240,
+     "y": 288,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3374,7 +3644,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 312
       },
       {
        "name": "kollision",
@@ -3388,7 +3658,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 160,
-     "y": 240,
+     "y": 288,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3397,7 +3667,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 312
       },
       {
        "name": "kollision",
@@ -3411,7 +3681,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 208,
-     "y": 240,
+     "y": 288,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3420,7 +3690,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 312
       },
       {
        "name": "kollision",
@@ -3434,7 +3704,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 192,
-     "y": 240,
+     "y": 288,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3443,7 +3713,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 312
       },
       {
        "name": "kollision",
@@ -3457,7 +3727,7 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 240,
-     "y": 240,
+     "y": 288,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3466,7 +3736,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 312
       },
       {
        "name": "kollision",
@@ -3480,7 +3750,7 @@
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 288,
-     "y": 240,
+     "y": 288,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3489,7 +3759,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 312
       },
       {
        "name": "kollision",
@@ -3503,7 +3773,7 @@
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 272,
-     "y": 240,
+     "y": 288,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3512,7 +3782,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 312
       },
       {
        "name": "kollision",
@@ -3526,9 +3796,55 @@
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 320,
-     "y": 240,
+     "y": 288,
      "width": 16,
      "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 312
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 76,
+     "name": "ca7Pressetisch",
+     "type": "moebel",
+     "x": 16,
+     "y": 224,
+     "width": 64,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 248
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 77,
+     "name": "ca27FanshopTresen",
+     "type": "moebel",
+     "x": 384,
+     "y": 208,
+     "width": 64,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -3545,57 +3861,11 @@
      ]
     },
     {
-     "id": 76,
-     "name": "ca7Pressetisch",
-     "type": "moebel",
-     "x": 16,
-     "y": 176,
-     "width": 64,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 200
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 77,
-     "name": "ca27FanshopTresen",
-     "type": "moebel",
-     "x": 384,
-     "y": 160,
-     "width": 64,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 216
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 78,
      "name": "ca7Pflanzekl",
      "type": "moebel",
      "x": 16,
-     "y": 256,
+     "y": 304,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3604,7 +3874,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 280
+       "value": 328
       },
       {
        "name": "kollision",
@@ -3618,7 +3888,7 @@
      "name": "ca7Pflanzekl",
      "type": "moebel",
      "x": 224,
-     "y": 272,
+     "y": 320,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3627,7 +3897,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 296
+       "value": 344
       },
       {
        "name": "kollision",
@@ -3641,7 +3911,7 @@
      "name": "ca7Fussmatte",
      "type": "moebel",
      "x": 240,
-     "y": 296,
+     "y": 344,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -3664,7 +3934,7 @@
      "name": "caGlastuerDreifach",
      "type": "moebel",
      "x": 240,
-     "y": 304,
+     "y": 352,
      "width": 48,
      "height": 16,
      "rotation": 0,
@@ -3715,7 +3985,7 @@
      "name": "ca7Pflanzekl",
      "type": "moebel",
      "x": 400,
-     "y": 272,
+     "y": 320,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3724,7 +3994,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 296
+       "value": 344
       },
       {
        "name": "kollision",
@@ -3738,7 +4008,7 @@
      "name": "ca7Pflanzekl",
      "type": "moebel",
      "x": 448,
-     "y": 256,
+     "y": 304,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3747,7 +4017,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 280
+       "value": 328
       },
       {
        "name": "kollision",
@@ -3761,7 +4031,7 @@
      "name": "mf14Muelleimer",
      "type": "moebel",
      "x": 288,
-     "y": 272,
+     "y": 320,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3770,7 +4040,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 296
+       "value": 344
       },
       {
        "name": "kollision",
@@ -3784,7 +4054,7 @@
      "name": "ca7Pflanze",
      "type": "moebel",
      "x": 16,
-     "y": 112,
+     "y": 160,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -3793,7 +4063,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 200
       },
       {
        "name": "kollision",
@@ -3807,7 +4077,7 @@
      "name": "ca7Pflanze",
      "type": "moebel",
      "x": 432,
-     "y": 112,
+     "y": 160,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -3816,7 +4086,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 200
       },
       {
        "name": "kollision",
@@ -3830,7 +4100,7 @@
      "name": "ca7Fussmatte",
      "type": "moebel",
      "x": 256,
-     "y": 296,
+     "y": 344,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -3853,7 +4123,7 @@
      "name": "ca7Fussmatte",
      "type": "moebel",
      "x": 272,
-     "y": 296,
+     "y": 344,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -3876,7 +4146,7 @@
      "name": "ca27Kordel",
      "type": "moebel",
      "x": 32,
-     "y": 96,
+     "y": 144,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -3885,7 +4155,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 168
       },
       {
        "name": "kollision",
@@ -3899,8 +4169,31 @@
      "name": "ca27Kordel",
      "type": "moebel",
      "x": 352,
-     "y": 96,
+     "y": 144,
      "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 92,
+     "name": "ca12Scheinwerfer",
+     "type": "moebel",
+     "x": 176,
+     "y": 96,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -3918,34 +4211,11 @@
      ]
     },
     {
-     "id": 92,
-     "name": "ca12Scheinwerfer",
-     "type": "moebel",
-     "x": 176,
-     "y": 48,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 93,
      "name": "ca12Scheinwerfer",
      "type": "moebel",
      "x": 288,
-     "y": 48,
+     "y": 96,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3954,7 +4224,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 120
       },
       {
        "name": "kollision",

@@ -10,7 +10,7 @@ from pipeline.abenteuer.weltpuzzle import Naht
 
 # Stand 18.12.2026: Staffel 1 (Akt 1 und 2) 0; Staffel 2: Capital Arena aussen ↔ Innenstadt
 # (B12) und Glasbrücke ↔ Raststätte, je in beiden Richtungen, an S2 gemeldet.
-OBERGRENZE = {1: 0, 2: 4}
+OBERGRENZE = {1: 0, 2: 0}
 
 
 def test_offene_befunde_je_staffel_werden_nicht_mehr():

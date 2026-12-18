@@ -194,15 +194,17 @@
     },
     {
       "moebel": "n6Lichterkette",
-      "feld": [9, 15],
+      "feld": [8, 15],
       "vorn": true,
-      "versatz": [0, 1]
+      "versatz": [8, 1],
+      "massstab": 1.25
     },
     {
       "moebel": "n6Lichterkette",
-      "feld": [14, 15],
+      "feld": [13, 15],
       "vorn": true,
-      "versatz": [0, 1]
+      "versatz": [8, 1],
+      "massstab": 1.25
     },
     {
       "moebel": "n6Lichtermast",
@@ -222,21 +224,24 @@
     },
     {
       "moebel": "n6Lichterkette",
-      "feld": [27, 16],
+      "feld": [26, 16],
       "vorn": true,
-      "versatz": [0, 1]
+      "versatz": [8, 1],
+      "massstab": 1.25
     },
     {
       "moebel": "n6Lichterkette",
-      "feld": [32, 16],
+      "feld": [31, 16],
       "vorn": true,
-      "versatz": [0, 1]
+      "versatz": [8, 1],
+      "massstab": 1.25
     },
     {
       "moebel": "n6Lichterkette",
-      "feld": [37, 16],
+      "feld": [36, 16],
       "vorn": true,
-      "versatz": [0, 1]
+      "versatz": [8, 1],
+      "massstab": 1.25
     },
     {
       "moebel": "wg4Wildblumen",

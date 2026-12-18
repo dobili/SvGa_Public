@@ -413,7 +413,7 @@
           "von": 6,
           "bis": 8,
           "karte": "capitalArena.halle",
-          "feld": [16, 13],
+          "feld": [16, 16],
           "tut": "steht"
         },
         {
@@ -421,7 +421,7 @@
           "von": 8,
           "bis": 16,
           "karte": "capitalArena.halle",
-          "feld": [16, 13],
+          "feld": [16, 16],
           "tut": "steht"
         },
         {
@@ -3896,7 +3896,7 @@
           "von": 6,
           "bis": 10,
           "karte": "capitalArena.halle",
-          "feld": [12, 16],
+          "feld": [12, 19],
           "tut": "sitzt"
         },
         {
@@ -3904,7 +3904,7 @@
           "von": 10,
           "bis": 18,
           "karte": "capitalArena.halle",
-          "feld": [12, 16],
+          "feld": [12, 19],
           "tut": "sitzt"
         },
         {
@@ -4537,7 +4537,7 @@
           "von": 6,
           "bis": 8,
           "karte": "capitalArena.halle",
-          "feld": [6, 12],
+          "feld": [6, 15],
           "tut": "steht"
         },
         {
@@ -4545,7 +4545,7 @@
           "von": 8,
           "bis": 16,
           "karte": "capitalArena.halle",
-          "feld": [6, 12],
+          "feld": [6, 15],
           "tut": "steht"
         },
         {
@@ -5553,7 +5553,8 @@
           "von": 2,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "grabGesehen und nicht abzeichenGefunden"
     },
     "ray": {
       "ort": "wegSummitCrossroads",
@@ -6488,7 +6489,7 @@
           "von": 6,
           "bis": 10,
           "karte": "capitalArena.halle",
-          "feld": [21, 14],
+          "feld": [21, 17],
           "tut": "steht"
         },
         {
@@ -6496,7 +6497,7 @@
           "von": 10,
           "bis": 18,
           "karte": "capitalArena.halle",
-          "feld": [21, 14],
+          "feld": [21, 17],
           "tut": "steht"
         },
         {
@@ -6603,7 +6604,7 @@
           "von": 6,
           "bis": 10,
           "karte": "capitalArena.halle",
-          "feld": [11, 7],
+          "feld": [11, 10],
           "tut": "steht"
         },
         {
@@ -6611,7 +6612,7 @@
           "von": 10,
           "bis": 18,
           "karte": "capitalArena.halle",
-          "feld": [11, 7],
+          "feld": [11, 10],
           "tut": "steht"
         },
         {
@@ -7718,7 +7719,7 @@
           "von": 16,
           "bis": 19,
           "karte": "capitalArena.halle",
-          "feld": [8, 8],
+          "feld": [8, 11],
           "tut": "steht"
         },
         {
@@ -7779,7 +7780,7 @@
           "von": 16,
           "bis": 19,
           "karte": "capitalArena.halle",
-          "feld": [13, 14],
+          "feld": [13, 17],
           "tut": "steht"
         },
         {
@@ -7840,7 +7841,7 @@
           "von": 16,
           "bis": 19,
           "karte": "capitalArena.halle",
-          "feld": [13, 8],
+          "feld": [13, 11],
           "tut": "steht"
         },
         {
@@ -7901,7 +7902,7 @@
           "von": 16,
           "bis": 19,
           "karte": "capitalArena.halle",
-          "feld": [8, 14],
+          "feld": [8, 17],
           "tut": "steht"
         },
         {
@@ -7962,7 +7963,7 @@
           "von": 16,
           "bis": 19,
           "karte": "capitalArena.halle",
-          "feld": [18, 11],
+          "feld": [18, 14],
           "tut": "steht"
         },
         {
@@ -9130,7 +9131,7 @@
           "von": 16,
           "bis": 19,
           "karte": "capitalArena.halle",
-          "feld": [19, 14],
+          "feld": [19, 17],
           "tut": "steht"
         },
         {

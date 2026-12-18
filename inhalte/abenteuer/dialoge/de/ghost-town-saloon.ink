@@ -146,7 +146,7 @@ Diese Partie gehört euch. Kein Wort von mir. #sprecher:ambrose #stimmung:laeche
 // {held} dreimal und weiß es nicht. Stellungsneutral.
 
 === fernpartie_wie_er ===
-{rv_Sein}e Springer decken einander, jagen deinen Turm fort, und sobald er fort ist, rückt ein Bauer nach. Eine Brücke aus zwei Pferden. #sprecher:erzaehler
+{rv_Sein}e Züge kommen ohne Zögern. Jede Figur hat eine Aufgabe. #sprecher:erzaehler
 Ambrose hat versprochen zu schweigen. Jetzt flüstert er doch, mehr zu sich als zu dir. #sprecher:erzaehler
 {rv_Er} spielt wie er. Genau wie er. #sprecher:ambrose #stimmung:still
 Nichts Überflüssiges. #sprecher:ambrose #stimmung:still
@@ -234,7 +234,9 @@ Bleibt über Nacht. Wenn es dunkel ist, stehen über Ghost Town mehr Sterne als 
 }
 ~ abzeichenGefunden = true
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Mr. Pruitt zeigt euch die alte Mine. Mit dem Metalldetektor deutet er auf den vernagelten Eingang: Da drin liegt noch Silber, aber hinein geht keiner. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+Mr. Pruitt kommt von der Schwingtür herüber. #sprecher:erzaehler #gehe:pruitt>held
+Hinter dem Tresen ist nur Staub. Kommt mit, ich zeig euch was Besseres: die alte Mine. #sprecher:pruitt #stimmung:laechelt
+Am Nachmittag steht ihr vor der Mine. Mit dem Metalldetektor deutet er auf den vernagelten Eingang: Da drin liegt noch Silber, aber hinein geht keiner. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
 Den Sonnenuntergang seht ihr von einer alten Lore aus, hinter euch das Fördergerüst. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
 Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Du kannst nicht schlafen. #sprecher:erzaehler

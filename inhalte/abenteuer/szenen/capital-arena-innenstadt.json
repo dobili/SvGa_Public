@@ -730,6 +730,18 @@
     {
       "name": "kreide5",
       "feld": [38, 47]
+    },
+    {
+      "name": "arenaStrasse",
+      "feld": [0, 33]
+    },
+    {
+      "name": "arenaStrasse",
+      "feld": [0, 34]
+    },
+    {
+      "name": "arenaStrasse",
+      "feld": [0, 35]
     }
   ],
   "figuren": [],
@@ -940,9 +952,6 @@
   "stil": ["modern", "industrie", "klassisch", "natur"],
   "sperren": [
     [10, 31],
-    [0, 33],
-    [0, 34],
-    [0, 35],
     [79, 33],
     [79, 34],
     [79, 35]

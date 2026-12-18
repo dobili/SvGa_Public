@@ -146,7 +146,7 @@ This game belongs to you two. Not a word from me. #sprecher:ambrose #stimmung:la
 // {held} dreimal und weiß es nicht. Stellungsneutral.
 
 === fernpartie_wie_er ===
-{rv_Sein} knights cover each other, chase your rook away, and as soon as it's gone, a pawn moves up. A bridge made of two horses. #sprecher:erzaehler
+{rv_Sein} moves come without hesitation. Every piece has a job. #sprecher:erzaehler
 Ambrose promised to keep quiet. Now he whispers after all, more to himself than to you. #sprecher:erzaehler
 {rv_Er} plays like him. Exactly like him. #sprecher:ambrose #stimmung:still
 Nothing superfluous. #sprecher:ambrose #stimmung:still
@@ -233,7 +233,9 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
     -> END
 }
 ~ abzeichenGefunden = true
-Mr. Pruitt shows you the old mine. With his metal detector he points at the boarded-up entrance: there's still silver in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+Mr. Pruitt comes over from the swinging door. #sprecher:erzaehler #gehe:pruitt>held
+There's only dust behind that counter. Come on, I'll show you something better: the old mine. #sprecher:pruitt #stimmung:laechelt
+In the afternoon you're standing in front of the mine. With his metal detector he points at the boarded-up entrance: there's still silver in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
 You watch the sunset from an old mine cart, the headframe behind you. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
 You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 You can't sleep. #sprecher:erzaehler

@@ -1649,3 +1649,20 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Empfangsroboter in Silicon Bay und die Gäste, die nur zu ihrer Stunde kommen (Drachentisch in
       Summit City, Steintisch auf der Hochebene, Blindschach-Abend bei Greta).
       **Antwort:** „N3495 ok“ oder „N3495: Notiz“.
+- [ ] N3497. **Deine Befunde vom 18.12. für Akt 3 und 4 (Schach-Abenteuer):** Schon umgesetzt,
+      bitte im Spiel ansehen. (1) Ghost Town: Der große alte Bus am Ortsrand ist weg; der Text sagt
+      jetzt, dass die Straße nach Norden zum See führt. Die Treppe im Laden steht an der Nordwand.
+      (2) Mine: Bevor das Bild der Mine kommt, kommt Mr. Pruitt im Saloon herüber und lädt euch
+      ein; er bleibt bis zum Fund des Abzeichens im Saloon. (3) Silicon Bay, Anleger: Seit du die
+      Nadel hast, liegt die kleine Inselfähre am Steg, die Kamera schwenkt hin. (4) Lichterketten und
+      Banner hängen an den Laternen (Jahrmarkt, Seeufer vor der Hauptstadt, Summit City, Desert
+      Springs zur Meisterschaft). Die Frau in der Bank in Desert Springs steht jetzt daneben. Eine
+      neue Prüfung meldet jedes Hängeteil, das in der Luft hängt. (5) Vögel: Keine Möwen mehr auf
+      Dächern oder im Wasser, die Pelikane auf der Insel sitzen auf dem Steg. (6) Hauptstadt: Die Straße am
+      Rand zwischen Arena-Vorplatz und Innenstadt ist jetzt ein Übergang. (7) Finale: Die Halle ist
+      drei Reihen tiefer, die Tribünen stehen an der Rückwand; ein neues Tribünenbild im Maß der
+      Figuren ist bei den Bildern bestellt. (8) Momente in frei gespielten Partien: Sie beschreiben
+      keine bestimmte Stellung mehr (Miss Odile, Dr. Lin, Victor in Ghost Town und auf der
+      Bergstation). Dein Vorschlag „Linie nachspielen, bis der Dialog vorbei ist“ ist mit der App
+      abgesprochen und kommt, sobald sie ihn kann. Eine Prüfung meldet künftig jeden solchen Moment.
+      **Antwort:** „N3497 ok“ oder „N3497: Notiz“.

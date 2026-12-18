@@ -7077,22 +7077,27 @@
      "id": 72,
      "name": "n6Lichterkette",
      "type": "moebel",
-     "x": 144,
+     "x": 136,
      "y": 241,
-     "width": 64,
-     "height": 16,
+     "width": 80,
+     "height": 20,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 249
+       "value": 253
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 1.25
       }
      ]
     },
@@ -7100,22 +7105,27 @@
      "id": 73,
      "name": "n6Lichterkette",
      "type": "moebel",
-     "x": 224,
+     "x": 216,
      "y": 241,
-     "width": 64,
-     "height": 16,
+     "width": 80,
+     "height": 20,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 249
+       "value": 253
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 1.25
       }
      ]
     },
@@ -7215,22 +7225,27 @@
      "id": 78,
      "name": "n6Lichterkette",
      "type": "moebel",
-     "x": 432,
+     "x": 424,
      "y": 257,
-     "width": 64,
-     "height": 16,
+     "width": 80,
+     "height": 20,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 265
+       "value": 269
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 1.25
       }
      ]
     },
@@ -7238,22 +7253,27 @@
      "id": 79,
      "name": "n6Lichterkette",
      "type": "moebel",
-     "x": 512,
+     "x": 504,
      "y": 257,
-     "width": 64,
-     "height": 16,
+     "width": 80,
+     "height": 20,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 265
+       "value": 269
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 1.25
       }
      ]
     },
@@ -7261,22 +7281,27 @@
      "id": 80,
      "name": "n6Lichterkette",
      "type": "moebel",
-     "x": 592,
+     "x": 584,
      "y": 257,
-     "width": 64,
-     "height": 16,
+     "width": 80,
+     "height": 20,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 265
+       "value": 269
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 1.25
       }
      ]
     },

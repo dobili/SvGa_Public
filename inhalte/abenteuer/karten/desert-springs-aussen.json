@@ -7701,7 +7701,7 @@
      "id": 27,
      "name": "rentnerin",
      "type": "statist",
-     "x": 496,
+     "x": 448,
      "y": 496,
      "width": 16,
      "height": 16,
@@ -7711,17 +7711,17 @@
       {
        "name": "von",
        "type": "string",
-       "value": "31,31"
+       "value": "28,31"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "31,31"
+       "value": "28,31"
       },
       {
        "name": "tun",
        "type": "string",
-       "value": "sitzt mit einer Decke in der Wintersonne"
+       "value": "steht mit einer Decke um die Schultern in der Wintersonne"
       },
       {
        "name": "wann",
@@ -7732,11 +7732,6 @@
        "name": "sagt",
        "type": "string",
        "value": "statist.desertSprings.aussen.rentnerin"
-      },
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "unten"
       }
      ]
     },

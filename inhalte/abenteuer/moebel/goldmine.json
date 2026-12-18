@@ -95,7 +95,9 @@
       "stil": "rustikal"
     },
     "gm9PrellbockHolz": {
-      "quelle": "spiel/eigene/prellbock_holz_oben.png",
+      "quelle": "spiel/eigene/n1812/gm9PrellbockHolz/prellbock_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n1812/gm9PrellbockHolz/prellbock_holz.png",
+      "fein": 2.5,
       "lauf": "senkrecht",
       "ende": "nord",
       "verbund": "gleis",
@@ -107,7 +109,9 @@
       "art": "gleis",
       "zustand": "alt",
       "stil": "industrie",
-      "beschreibung": "Prellbock aus Holz für die Feldbahn (eigenes Bild, prellbock_stahl.py): Bock und Balken aus Holz mit zwei Puffern, ohne Signal; Gleis senkrecht, endet oben (Querauftrag m, 10.11.2026)."
+      "maske_fein": ["........", "........", "........", "........", "########", "########", "########", "########"],
+      "sortierlinie": 28,
+      "beschreibung": "Prellbock aus Holz für die Feldbahn: zwei Pfosten mit Streben, Querbalken mit zwei Eisenpuffern, Steine am Fuß; Gleis senkrecht, endet oben. Seit 18.12.2026 Gemini-Bild nach Wahl des Autors (Befund B23, Mappe Variante A, privat werkzeuge/befunde_1812_einbau.py); vorher ein flaches eigenes Bild."
     },
     "n21GoldaderWand": {
       "quelle": "spiel/eigene/goldader_wand_stollen.png",

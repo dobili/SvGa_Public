@@ -42,5 +42,6 @@
   "rv8Zweierbank": [10, 30],
   "rv5Wartebank": [10, 30],
   "sc7Theke": [2, 12],
-  "wzArbeitsplatte": [6, 11]
+  "wzArbeitsplatte": [6, 11],
+  "rv5Marktstand": [24, 31]
 }

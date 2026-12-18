@@ -15738,9 +15738,9 @@
      "name": "rv5Marktstand",
      "type": "moebel",
      "x": 240,
-     "y": 464,
+     "y": 480,
      "width": 80,
-     "height": 64,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -15761,9 +15761,9 @@
      "name": "rv5Marktstand",
      "type": "moebel",
      "x": 336,
-     "y": 464,
+     "y": 480,
      "width": 80,
-     "height": 64,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -15844,22 +15844,37 @@
      "id": 161,
      "name": "rv8KorbAepfel",
      "type": "moebel",
-     "x": 248,
-     "y": 494,
-     "width": 16,
-     "height": 16,
+     "x": 250,
+     "y": 499,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 524.001
+       "value": 526.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "##../###./###./...."
       }
      ]
     },
@@ -15867,22 +15882,37 @@
      "id": 162,
      "name": "rv8KorbBananen",
      "type": "moebel",
-     "x": 264,
-     "y": 494,
-     "width": 16,
-     "height": 16,
+     "x": 266,
+     "y": 499,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 524.001
+       "value": 526.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": ".#../###./###./...."
       }
      ]
     },
@@ -15890,22 +15920,37 @@
      "id": 163,
      "name": "rv8KorbTrauben",
      "type": "moebel",
-     "x": 280,
-     "y": 494,
-     "width": 16,
-     "height": 16,
+     "x": 282,
+     "y": 499,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 524.001
+       "value": 526.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": ".#../###./###./...."
       }
      ]
     },
@@ -15913,22 +15958,37 @@
      "id": 164,
      "name": "rv8KorbMais",
      "type": "moebel",
-     "x": 296,
-     "y": 494,
-     "width": 16,
-     "height": 16,
+     "x": 298,
+     "y": 499,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 524.001
+       "value": 526.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "##../###./###./...."
       }
      ]
     },
@@ -15936,22 +15996,37 @@
      "id": 165,
      "name": "rv8KorbMoehren",
      "type": "moebel",
-     "x": 344,
-     "y": 494,
-     "width": 16,
-     "height": 16,
+     "x": 346,
+     "y": 499,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 524.001
+       "value": 526.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "##../###./###./...."
       }
      ]
     },
@@ -15959,22 +16034,37 @@
      "id": 166,
      "name": "rv8KorbKohl",
      "type": "moebel",
-     "x": 360,
-     "y": 494,
-     "width": 16,
-     "height": 16,
+     "x": 362,
+     "y": 499,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 524.001
+       "value": 526.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "##../###./###./...."
       }
      ]
     },
@@ -15982,22 +16072,37 @@
      "id": 167,
      "name": "rv8KorbAepfel",
      "type": "moebel",
-     "x": 376,
-     "y": 494,
-     "width": 16,
-     "height": 16,
+     "x": 378,
+     "y": 499,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 524.001
+       "value": 526.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "##../###./###./...."
       }
      ]
     },
@@ -16005,22 +16110,37 @@
      "id": 168,
      "name": "rv8KorbMoehren",
      "type": "moebel",
-     "x": 392,
-     "y": 494,
-     "width": 16,
-     "height": 16,
+     "x": 394,
+     "y": 499,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 524.001
+       "value": 526.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "##../###./###./...."
       }
      ]
     },
@@ -16029,9 +16149,9 @@
      "name": "rv8Obstkarren",
      "type": "moebel",
      "x": 256,
-     "y": 528,
+     "y": 544,
      "width": 48,
-     "height": 64,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [

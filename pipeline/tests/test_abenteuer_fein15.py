@@ -128,8 +128,9 @@ def ohne_feine_fassung() -> list[str]:
 # arbeit/grabstein-1512). Dazu der Kioskwagen im Park mit fein 2 (Befund B15 des Autors 18.12.2026:
 # halb so groß, das 64-px-Bild ist jetzt die feine Fassung). Dazu die drei Tribünenblöcke ca28 fürs Finale
 # mit fein 2,5 (Befund B13, Bildwunsch S2 18.12.2026). Dazu nach der Wahl des Autors (Mappe B21/B11/B23,
-# 18.12.2026) die beiden Prellböcke und der U-Bahn-Eingang mit fein 2,5.
-AUSNAHMEN_FEINER = {2.0: 105, 2.5: 118}
+# 18.12.2026) die beiden Prellböcke und der U-Bahn-Eingang mit fein 2,5. Dazu nach der Wahl des Autors
+# (Mappe Marktstände, 18.12.2026 abends) die beiden Marktstände und der Obstkarren mit fein 2,5.
+AUSNAHMEN_FEINER = {2.0: 105, 2.5: 121}
 # Einträge mit fein 1.5 (Gebäude, Teile der Wahl „heute“ mit 1,5-Fassung; dazu die vier Hütten Summit
 # City, 12.12.2026 abends); steht fest wie oben.
 ANDERTHALB = 235  # ein Eintrag mit 1,5 hat seit dem 14.12.2026 eine Neuzeichnung mit 2,5

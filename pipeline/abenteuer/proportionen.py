@@ -134,11 +134,6 @@ AUSNAHMEN: dict[str, str] = {
     "zeigt den Granit um den Holzrahmen mit, die Öffnung selbst ist etwa so hoch wie die Figur",
     # Mit der Erweiterung B15 (18.12.2026: Höhen aus deckrahmen.json, Band „stand“, Tresen) erstmals
     # geprüft und am Kontaktbogen neben der Figur angesehen:
-    "n6Marktstand": "gekaufter LimeZu-Marktstand mit Dach auf Pfosten, seit Anfang so; ohne feine Fassung "
-    "nur unscharf zu verkleinern (Rückfrage an den Autor, B15)",
-    "rv5Marktstand": "gekaufter LimeZu-Marktstand mit Dach auf Pfosten, seit Anfang so (Rückfrage B15)",
-    "rv8Obstkarren": "gekaufter LimeZu-Obstkarren mit großem Sonnenschirm; die Höhe ist der Schirm, der "
-    "Karren darunter in Hüfthöhe (Rückfrage B15)",
     "rq12ThekeSeiteKlappe": "Seitenteil einer Theke, von der Seite gesehen: die Bildhöhe ist ihre Länge",
     "ca27FanshopTresen": "Tresen mit Warenwand dahinter; die Höhe ist die Wand, der Tresen in Hüfthöhe",
     "gt12Postschalter": "Postschalter mit Gitteraufsatz bis über Kopfhöhe; der Tresen ist das untere Drittel",

@@ -121,7 +121,8 @@
     },
     {
       "moebel": "n6Marktstand",
-      "feld": [8, 23]
+      "feld": [8, 24],
+      "versatz": [0, 6]
     },
     {
       "moebel": "n6Suessigkeiten",
@@ -1326,6 +1327,7 @@
       "feld": [13, 26],
       "eigenschaften": {
         "tun": "bietet Honig und Marmelade an",
+        "blick": "links",
         "wann": "tag",
         "von": "13,26",
         "bis": "13,26"

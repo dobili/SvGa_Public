@@ -6029,6 +6029,11 @@
        "value": "bietet Honig und Marmelade an"
       },
       {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      },
+      {
        "name": "wann",
        "type": "string",
        "value": "tag"
@@ -6689,16 +6694,16 @@
      "name": "n6Marktstand",
      "type": "moebel",
      "x": 128,
-     "y": 368,
+     "y": 390,
      "width": 80,
-     "height": 80,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 440
+       "value": 430
       },
       {
        "name": "kollision",

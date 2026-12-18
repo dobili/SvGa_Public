@@ -132,14 +132,15 @@
     },
     {
       "moebel": "n6Marktstand",
-      "feld": [34, 16],
+      "feld": [34, 17],
+      "versatz": [0, 6],
       "id": "kiosk"
     },
     {
       "moebel": "pw17SchildKiosk",
       "feld": [0, 0],
       "auf": "kiosk",
-      "versatz": [33, -17]
+      "versatz": [0, -21]
     },
     {
       "moebel": "pw9KanuSee",
@@ -666,10 +667,10 @@
     {
       "name": "koechin",
       "typ": "statist",
-      "feld": [37, 21],
+      "feld": [37, 20],
       "eigenschaften": {
-        "von": "37,21",
-        "bis": "37,21",
+        "von": "37,20",
+        "bis": "37,20",
         "tun": "verteilt Eis am Kiosk",
         "wann": "tag",
         "sagt": "statist.pinewoodCamp.aussen.koechin",

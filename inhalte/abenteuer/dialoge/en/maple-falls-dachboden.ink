@@ -18,6 +18,8 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL zeigeFensterbank()
 EXTERNAL schaetzeStaerke(punkte)
+// Startstärke für Regel-Neulinge (S4, 16.12.2026): 0 kennt die Regeln nicht (400), 1 ein bisschen (500).
+EXTERNAL schaetzeEinsteiger(stufe)
 EXTERNAL beginneAufgaben(runde)
 
 VAR ausgangCapitalArenaFinale = ""
@@ -36,6 +38,9 @@ VAR durchlauf = 1
 VAR ambroseVertrauen = 0
 // Punkte der Selbsteinschätzung (0 bis 8, ambrose_fragt); -1, solange nicht gefragt.
 VAR selbsteinschaetzung = -1
+// Regelkenntnis aus ambrose_fragt (2 kennt sie, 1 ein bisschen, 0 nicht) und Rücksprung des Regelmenüs.
+VAR regelnKenntnis = 2
+VAR regelnZurueck = ""
 // Eine Runde der Probe läuft (probe_matt, probe_grundreihe); die Hülle setzt nach der Runde
 // mapleFallsAmbroseMattVersucht und …Bestanden (regeln/dialogvariablen.ts, Langform mit Ort).
 VAR probeOffen = false
@@ -151,25 +156,59 @@ You're holding the king like a soup spoon. #sprecher:ambrose #stimmung:laechelt
 = wiedersehen
 * [“Maybe we have.”]
     -> erste_lektion
+// Neues Spiel+ (16.12.2026): Die Fragen fallen weg, die Regeln gibt es trotzdem.
+* [“Explain the rules to me first.”]
+    He makes a motion with two fingers. Next to the old board lies a second one, made of the same light as he is. #sprecher:erzaehler
+    ~ regelnZurueck = "wiedersehen"
+    -> regeln_menue
 
 // Selbsteinschätzung (Wunsch des Autors, 7.12.2026, kindgerecht seit 8.12.2026;
-// regeln/selbsteinschaetzung.ts, R2a): zwei Fragen und eine Probe am Brett. En passant gibt 0 oder
-// 1 Punkt, die Gegner 0 bis 3, die Probe 2 je gelöster Aufgabe (Runden mapleFalls.ambroseMatt und
-// mapleFalls.ambroseGrundreihe in runden.json; nach der Ergebniskarte geht es in probe_matt_danach
-// und probe_grundreihe_danach weiter). Die Summe (0 bis 8) setzt in probe_schluss die Startstärke
-// vor der ersten Partie (Tabelle STAERKE_JE_PUNKTE). Wer immer die erste Antwort nimmt und die
-// Probe verfehlt (Simulation „eilig“), bleibt bei 600 wie bisher.
+// regeln/selbsteinschaetzung.ts, R2a). Seit dem 16.12.2026 (Wunsch des Autors: „Wer die Regeln nicht
+// kennt, soll trotzdem spielen können“) fragt Ambrose zuerst, ob {held} die Regeln kennt:
+// - „Ja.“ (regelnKenntnis 2): Rochade und en passant als Fragen (en passant 1 Punkt), dann die Gegner
+//   (0 bis 3) und die Probe am Brett (2 je gelöster Aufgabe; Runden mapleFalls.ambroseMatt und
+//   mapleFalls.ambroseGrundreihe, danach probe_matt_danach und probe_grundreihe_danach). Die Summe (0
+//   bis 8) setzt in probe_schluss die Startstärke (schaetzeStaerke, Tabelle STAERKE_JE_PUNKTE).
+// - „Ein bisschen.“ (1) oder „Nein.“ (0): das Menü der Regeln (regeln_menue), die Probe nur als
+//   Angebot; probe_schluss setzt dann die Startstärke mit schaetzeEinsteiger (500 oder 400).
+// Wer immer die erste Antwort nimmt und die Probe verfehlt (Simulation „eilig“), bleibt bei 600.
 === ambrose_fragt ===
 ~ selbsteinschaetzung = 0
-Before we play, I want to know whom I am dealing with. Three questions. #sprecher:ambrose #stimmung:streng
-First: do you know what “en passant” means? #sprecher:ambrose #stimmung:streng
+~ regelnKenntnis = 2
+Before we play, I want to know whom I am dealing with. #sprecher:ambrose #stimmung:streng
+Do you know the rules? Do you know how the pieces move? #sprecher:ambrose #stimmung:streng
+* [“Yes.”]
+    Good. Then let us see what you know. #sprecher:ambrose #stimmung:streng
+    He makes a motion with two fingers. Next to the old board lies a second one, made of the same light as he is. #sprecher:erzaehler
+    -> fragen_kenner
+* [“A little.”]
+    ~ regelnKenntnis = 1
+    A little is a beginning. I had no more than that when I was your age. #sprecher:ambrose #stimmung:laechelt
+* [“No.”]
+    ~ regelnKenntnis = 0
+    ~ ambroseVertrauen = ambroseVertrauen + 1
+    Honest. I prefer that to a guess. Then I shall show you. #sprecher:ambrose #stimmung:laechelt
+- He makes a motion with two fingers. Next to the old board lies a second one, made of the same light as he is. #sprecher:erzaehler
+~ regelnZurueck = "fragen"
+Ask me whatever you want to know. I'll explain it on this board. #sprecher:ambrose #stimmung:laechelt
+-> regeln_menue
+
+// Wer die Regeln kennt: Rochade und en passant (die alte erste Frage), dann die Gegner und die Probe.
+=== fragen_kenner ===
+Do you know what castling is? #sprecher:ambrose #stimmung:streng
+* [“Yes, king and rook move together.”]
+    Once per game, and only while both are still at home. Good. #sprecher:ambrose #stimmung:laechelt
+* [“No, explain it to me.”]
+    -> regel_rochade ->
+- And do you know what “en passant” means? #sprecher:ambrose #stimmung:streng
 * [“No.”]
     ~ ambroseVertrauen = ambroseVertrauen + 1
-    Honest. I prefer that to a guess. #sprecher:ambrose #stimmung:laechelt
+    Honest. I prefer that to a guess. Listen. #sprecher:ambrose #stimmung:laechelt
+    -> regel_en_passant ->
 * [“Yes, a pawn captures in passing.”]
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     In passing. That is exactly how it was explained to me, a very long time ago. #sprecher:ambrose #stimmung:ueberrascht
-- Second: whom do you play against? Without an opponent, you only learn half of it. #sprecher:ambrose #stimmung:streng
+- Now: whom do you play against? Without an opponent, you only learn half of it. #sprecher:ambrose #stimmung:streng
 * [“Hardly anyone.”]
     Then I shall be the first. Good enough. #sprecher:ambrose #stimmung:laechelt
 * [“Friends, family or the computer.”]
@@ -181,10 +220,146 @@ First: do you know what “en passant” means? #sprecher:ambrose #stimmung:stre
 * [“At a club, with a rating or tournaments.”]
     ~ selbsteinschaetzung = selbsteinschaetzung + 3
     Tournaments. Then you have already lost in front of an audience. Good. That teaches more than any win. #sprecher:ambrose #stimmung:laechelt
-- Third. You don't say this answer, you show it. #sprecher:ambrose #stimmung:nachdenklich
-He makes a motion with two fingers. Next to the old board lies a second one, made of the same light as he is. The pieces are already set up. #sprecher:erzaehler
+- And finally. You don't say this answer, you show it. #sprecher:ambrose #stimmung:nachdenklich
+On the board of light, the pieces arrange themselves into a new position. #sprecher:erzaehler
 * [Take a look]
 - -> probe_matt
+
+// ---------------------------------------------------------------- Die Regeln am Brett
+// Menü der Regeln (Wunsch des Autors, 16.12.2026): {held} wählt, was Ambrose erklärt, bis „Das
+// reicht“. Jede Erklärung zeigt ein Brettbeispiel (brettbeispiele.json, regel…); die Figur gleitet
+// zwischen den Bildern von Feld zu Feld, Punkte zeigen ihre Zielfelder (S4, Brettbeispiel mit
+// zuege und ziele). regelnZurueck sagt, wohin es danach geht: „fragen“ (erstes Gespräch, dann
+// Probe als Angebot), „wiedersehen“ (Neues Spiel+, dann die erste Lektion), sonst Ende (Gespräch
+// allein mit Ambrose, ambrose_rat).
+=== regeln_menue ===
+- (menue)
++ [“How do the pieces move?”]
+    -> figuren_menue ->
+    -> menue
++ [“What is the goal?”]
+    -> regel_ziel ->
+    -> menue
++ [“What is castling?”]
+    -> regel_rochade ->
+    -> menue
++ [“What is en passant?”]
+    -> regel_en_passant ->
+    -> menue
++ [“That's enough, let's go on.”]
+    -> regeln_ende
+
+=== figuren_menue ===
+- (figuren)
+Which piece? #sprecher:ambrose #stimmung:laechelt
++ [All of them, one by one]
+    -> regel_koenig ->
+    -> regel_dame ->
+    -> regel_turm ->
+    -> regel_laeufer ->
+    -> regel_springer ->
+    -> regel_bauer ->
+    ->->
++ [The king]
+    -> regel_koenig ->
+    -> figuren
++ [The queen]
+    -> regel_dame ->
+    -> figuren
++ [The rook]
+    -> regel_turm ->
+    -> figuren
++ [The bishop]
+    -> regel_laeufer ->
+    -> figuren
++ [The knight]
+    -> regel_springer ->
+    -> figuren
++ [The pawn]
+    -> regel_bauer ->
+    -> figuren
++ [Enough about the pieces.]
+    ->->
+
+=== regel_koenig ===
+The king. The most important piece on the board, and the slowest. #sprecher:ambrose #stimmung:nachdenklich #brett:regelKoenig
+He moves one square, in any direction. The dots show where he may go. #sprecher:ambrose #stimmung:laechelt #brett:regelKoenig
+There. One step. Nobody asks more of a king. #sprecher:ambrose #stimmung:laechelt #brett:regelKoenig.1
+->->
+
+=== regel_dame ===
+The queen. The strongest piece of all. #sprecher:ambrose #stimmung:stolz #brett:regelDame
+She moves straight and diagonally, as far as she likes, as long as nothing is in her way. #sprecher:ambrose #stimmung:laechelt #brett:regelDame
+Right across the board, and the king is already in check. #sprecher:ambrose #stimmung:laechelt #brett:regelDame.1
+->->
+
+=== regel_turm ===
+The rook moves straight: forward, back, left, right, as far as the way is clear. #sprecher:ambrose #stimmung:laechelt #brett:regelTurm
+It cannot move diagonally. But on an open file it is a force. #sprecher:ambrose #stimmung:laechelt #brett:regelTurm.1
+->->
+
+=== regel_laeufer ===
+The bishop moves only diagonally, as far as it likes. #sprecher:ambrose #stimmung:laechelt #brett:regelLaeufer
+This one walks only on dark squares, all its life. Its brother takes the light ones. #sprecher:ambrose #stimmung:laechelt #brett:regelLaeufer.1
+->->
+
+=== regel_springer ===
+The knight is the strangest. Two squares straight and one to the side, like an L. #sprecher:ambrose #stimmung:laechelt #brett:regelSpringer
+And it jumps. Whoever stands in its way, it doesn't care, it simply hops over them. #sprecher:ambrose #stimmung:lacht #brett:regelSpringer.1
+->->
+
+=== regel_bauer ===
+The pawn moves only forward, one square. On its very first move it may also take two. #sprecher:ambrose #stimmung:laechelt #brett:regelBauer
+There. Two squares at once, but only once in its life. #sprecher:ambrose #stimmung:laechelt #brett:regelBauer.1
+It captures differently from how it moves: diagonally forward, one square. #sprecher:ambrose #stimmung:nachdenklich #brett:regelBauerSchlagen
+You see? The black pawn stood diagonally in front of it. Now it's gone. #sprecher:ambrose #stimmung:laechelt #brett:regelBauerSchlagen.1
+And if it reaches the far end, it becomes another piece, almost always a queen. #sprecher:ambrose #stimmung:laechelt #brett:regelUmwandlung
+A pawn that makes it through becomes a queen. That is what I like about this game. #sprecher:ambrose #stimmung:stolz #brett:regelUmwandlung.1
+->->
+
+=== regel_ziel ===
+The goal is the opponent's king. If you attack it, that is called check. #sprecher:ambrose #stimmung:streng #brett:regelSchach
+Then it must save itself: move away, put something in between, or capture the attacker. Here it has three squares to flee to. #sprecher:ambrose #stimmung:nachdenklich #brett:regelSchach.1
+If it can no longer save itself, it is checkmate. Then the game is won. #sprecher:ambrose #stimmung:streng #brett:regelMatt
+The queen gives check, and every square it could flee to is guarded. Mate. #sprecher:ambrose #stimmung:stolz #brett:regelMatt.1
+But careful. If the king is not in check and still cannot make a single move, it is stalemate. #sprecher:ambrose #stimmung:nachdenklich #brett:regelPatt
+Black is to move and can go nowhere. No check, no move: that is a draw. Annoying when you were ahead. #sprecher:ambrose #stimmung:bitter #brett:regelPatt.1
+->->
+
+=== regel_rochade ===
+Castling. Once in the game, king and rook may move together. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade
+The king steps two squares to the side, and the rook comes to stand right beside him on the other side. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade.1
+Only if neither has moved yet, nothing stands in between and the king does not pass through check. To the other side it is called long castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+->->
+
+=== regel_en_passant ===
+En passant means in passing. A rare move, many people don't know it. #sprecher:ambrose #stimmung:nachdenklich #brett:regelEnPassant
+The black pawn moves two squares and lands right beside the white one. #sprecher:ambrose #stimmung:nachdenklich #brett:regelEnPassant.1
+Now the white pawn may capture it as if it had moved only one square. But only right away, on the very next move. #sprecher:ambrose #stimmung:laechelt #brett:regelEnPassant.2
+->->
+
+=== regeln_ende ===
+{
+- regelnZurueck == "fragen":
+    ~ regelnZurueck = ""
+    The rest you learn at the board, like all of us. #sprecher:ambrose #stimmung:laechelt
+    -> probe_angebot
+- regelnZurueck == "wiedersehen":
+    ~ regelnZurueck = ""
+    -> erste_lektion
+- else:
+    Come back when you've forgotten something. I forget nothing, I only have time. #sprecher:ambrose #stimmung:laechelt
+    -> END
+}
+
+// Die Matt-Probe für Regel-Neulinge nur als Angebot (Wunsch des Autors, 16.12.2026).
+=== probe_angebot ===
+Do you want to try it yourself? A mate in a single move. #sprecher:ambrose #stimmung:laechelt
+* [“Yes, show me.”]
+    On the board of light, the pieces arrange themselves into a new position. #sprecher:erzaehler
+    -> probe_matt
+* [“I'd rather just play.”]
+    -> probe_schluss
 
 // Die Runden der Probe beginnen, sobald der Dialog zu ist. `probeOffen` merkt, dass eine Runde
 // läuft: Bricht {held} sie ab (keine Ergebniskarte, kein `danach`), bietet das Brett sie wieder
@@ -237,8 +412,15 @@ Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmu
 // Die Summe setzt die Startstärke (schaetzeStaerke vor beginnePartie); höchstens 4 Punkte ohne
 // gelöste Aufgabe, ab 6 hat {held} mindestens eine Aufgabe gelöst.
 === probe_schluss ===
-~ schaetzeStaerke(selbsteinschaetzung)
+// Regel-Neulinge (regelnKenntnis 0 oder 1): Startstärke 400 oder 500 statt der Punkte (S4).
+{regelnKenntnis < 2:
+    ~ schaetzeEinsteiger(regelnKenntnis)
+- else:
+    ~ schaetzeStaerke(selbsteinschaetzung)
+}
 {
+- regelnKenntnis < 2:
+    Then we start at the very beginning. The beginning is not a bad place, I started there too. #sprecher:ambrose #stimmung:laechelt
 - selbsteinschaetzung <= 2:
     Good. Then we start at the beginning. The beginning is not a bad place. #sprecher:ambrose #stimmung:laechelt
 - selbsteinschaetzung <= 5:
@@ -385,6 +567,11 @@ Though I was, admittedly, indisposed for a while. #sprecher:ambrose #stimmung:la
 + [“Tell me about the old days.”]
     {~New Orleans had coffeehouses where people played until midnight. By candlelight.|I once played the captain of a steamboat. He wagered his ship; I declined.|Young Morphy was the best of us all. I never beat him, never.} #sprecher:ambrose #stimmung:laechelt
     -> END
+// Regeln jederzeit (Wunsch des Autors, 16.12.2026): dasselbe Menü wie im ersten Gespräch.
++ [“Explain the rules to me again.”]
+    He makes a motion with two fingers, and beside him lies a board of light. #sprecher:erzaehler
+    ~ regelnZurueck = ""
+    -> regeln_menue
 + [“See you tomorrow.”]
     Go on. #sprecher:ambrose #stimmung:laechelt
     -> END

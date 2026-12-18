@@ -222,6 +222,7 @@ VAR wegDesertSummitTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ereignis: Schach über Funk (Dokument 15, 2.8)
 // Akt 4. Das CB-Funkgerät im Fenster des Diners. Partie nach Gehör gegen Mama Bear (Begegnung
@@ -319,6 +320,7 @@ Unter einem Reifen des Lasters klemmt eine lose Seite voller Schachdiagramme. #s
 // ---------------------------------------------------------------- Hinterzimmer (Treffpunkt K3)
 
 === mags ===
+{not amplatz: -> mags_unterwegs}
 {
 - ausgangWegDesertSummitKreideblitz == "sieg":
     Du hast mich geschlagen. Komm wieder, dann revanchiere ich mich. #sprecher:mags #stimmung:laechelt
@@ -344,6 +346,7 @@ Drei Minuten, zwei Sekunden dazu. Mitspielen musst du. #sprecher:mags #stimmung:
     -> END
 
 === ruth_keene ===
+{not amplatz: -> ruth_keene_unterwegs}
 {ruthGetroffen:
     Mama Bear, Ende. Das sage ich auch hier drin. #sprecher:ruthKeene #stimmung:lacht
     -> END
@@ -483,6 +486,41 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === earl_unterwegs ===
-Earl sitzt auf der Gartenbank vor dem Diner, die Kappe tief im Gesicht, den Kaffeebecher zwischen den Händen. #sprecher:erzaehler
-Pause. Die Könige da drinnen schieben sich auch ohne mich. #sprecher:earl #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Earl steht im Gastraum an der Theke und setzt den ersten Kaffee auf. #sprecher:erzaehler
+    Um acht geht die Tür auf. Vorher gehört der Kaffee mir. #sprecher:earl #stimmung:laechelt
+- tageszeit == "tag":
+    Earl steht im Gastraum bei den Hockern und isst im Stehen ein Sandwich. #sprecher:erzaehler
+    Mittag. Die Könige draußen warten. #sprecher:earl #stimmung:laechelt
+- else:
+    Earl sitzt auf der Gartenbank vor dem Diner, die Kappe tief im Gesicht, den Kaffeebecher zwischen den Händen. #sprecher:erzaehler
+    Pause. Die Könige da drinnen schieben sich auch ohne mich. #sprecher:earl #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== mags_unterwegs ===
+{
+- tageszeit == "morgen":
+    {magsGetroffen:Mags|Eine Frau mit Kreide an den Fingern} steht vor dem Diner an der Gartenbank und dehnt die Finger. #sprecher:erzaehler
+    Kreidespringer schlafen lang. Ab neun im Hinterzimmer. #sprecher:mags #stimmung:laechelt
+- else:
+    {magsGetroffen:Mags|Eine Frau mit Kreide an den Fingern} steht im Gastraum an der Theke und isst Pommes. #sprecher:erzaehler
+    Mittag. Danach geht es hinten weiter. #sprecher:mags #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ruth_keene_unterwegs ===
+{
+- tageszeit == "morgen" or tageszeit == "tag":
+    {ruthGetroffen:Ruth Keene|Eine Fernfahrerin mit Funkgerät am Gürtel} steht im Gastraum an der Theke und trinkt Earls Kaffee. #sprecher:erzaehler
+    Mama Bear macht Pause. Danach wieder hinten am Funk. #sprecher:ruthKeene #stimmung:lacht
+- else:
+    {ruthGetroffen:Ruth Keene|Eine Fernfahrerin mit Funkgerät am Gürtel} sitzt auf der Gartenbank vor dem Diner und hört dem Rauschen im Funkgerät zu. #sprecher:erzaehler
+    Feierabend am Funk. Mama Bear, Ende. #sprecher:ruthKeene #stimmung:lacht
+}
 -> END

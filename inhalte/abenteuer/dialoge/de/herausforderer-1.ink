@@ -84,6 +84,9 @@ VAR siegeHerausfordererLotte = 0
 VAR partienHerausfordererLotte = 0
 VAR remisHerausfordererLotte = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -101,7 +104,7 @@ VAR remisHerausfordererLotte = 0
 
 === bot_tom_erst ===
 ~ getroffenBotTom = true
-Ein Junge schaut dich an, als hätte er auf dich gewartet. #sprecher:erzaehler
+{amplatz:Ein Junge schaut dich an, als hätte er auf dich gewartet.|Ein Junge winkt dir zu, als hätte er schon nach dir Ausschau gehalten.} #sprecher:erzaehler
 Ich bin Tom. Mein Opa Wolff hat mir Schach gezeigt, seit Montag kann ich es! #sprecher:botTom #stimmung:laechelt
 Mein Plan ist ganz einfach: alle Figuren auf deinen König. Alle auf einmal. #sprecher:botTom #stimmung:laechelt
 Bis jetzt hat das noch nie geklappt. Aber irgendwann klappt es. #sprecher:botTom #stimmung:laechelt
@@ -200,7 +203,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_marie_erst ===
 ~ getroffenBotMarie = true
-Ein Mädchen hat ein Brett auf einer Kiste aufgebaut. Jede Figur steht genau in der Mitte ihres Feldes. #sprecher:erzaehler
+{amplatz:Ein Mädchen hat ein Brett auf einer Kiste aufgebaut. Jede Figur steht genau in der Mitte ihres Feldes.|Ein Mädchen hat ein Taschenbrett auf den Knien aufgebaut. Jede Figur steht genau in der Mitte ihres Feldes.} #sprecher:erzaehler
 Nicht anstoßen, bitte. Ich hab sie gerade erst gerade gestellt. #sprecher:botMarie #stimmung:laechelt
 Ich bin Marie. Mein Opa Heinz sagt, Schach ist Aufräumen mit Plan. #sprecher:botMarie #stimmung:laechelt
 Nur eins verstehe ich nicht: Plötzlich fehlt mir eine Figur, und ich weiß nicht, wo sie hin ist. #sprecher:botMarie #stimmung:laechelt
@@ -298,7 +301,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_oma_erna_erst ===
 ~ getroffenBotOmaErna = true
-Eine alte Dame steht am Teich und sieht den Enten zu. #sprecher:erzaehler
+{amplatz:Eine alte Dame steht am Teich und sieht den Enten zu.|Eine alte Dame lächelt dich an, als hätte sie Zeit für einen Plausch.} #sprecher:erzaehler
 Ach, Kundschaft! Hier sagen alle Oma Erna zu mir, nicht nur meine Enkel Luis und Henry. #sprecher:botOmaErna #stimmung:laechelt
 Schach hab ich auf dem Schiff gelernt, als ich jung war. Zwei Wochen übers Meer, und ein Matrose hatte ein Brett. #sprecher:botOmaErna #stimmung:laechelt
 Seitdem liebe ich die Gabel. Ein Springer, zwei Opfer! Wenn ich mal eine finde, juble ich laut. Leider finde ich nicht oft eine. #sprecher:botOmaErna #stimmung:laechelt
@@ -397,7 +400,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_luis_erst ===
 ~ getroffenBotLuis = true
-Ein Junge steht mitten auf der Wiese und rührt sich nicht. Er denkt offenbar schon sehr lange. #sprecher:erzaehler
+{amplatz:Ein Junge steht mitten auf der Wiese und rührt sich nicht.|Ein Junge starrt vor sich hin und rührt sich nicht.} Er denkt offenbar schon sehr lange. #sprecher:erzaehler
 Psst. Ich überlege. Ach so, du willst spielen? #sprecher:botLuis #stimmung:laechelt
 Ich bin Luis. Ich decke immer alles ab. Doppelt. Manchmal dreifach. #sprecher:botLuis #stimmung:laechelt
 Trotzdem verliere ich Figuren. Mein Bruder Henry sagt, ich gucke hin, aber sehe nichts. #sprecher:botLuis #stimmung:laechelt
@@ -495,7 +498,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-Am Straßenrand steht eine junge Frau mit Rucksack. Darauf klebt das Bild einer Schachdame. #sprecher:erzaehler
+{amplatz:Am Straßenrand steht eine junge Frau mit Rucksack. Darauf klebt das Bild einer Schachdame.|Eine junge Frau mit Rucksack sitzt auf einer Bank. Auf dem Rucksack klebt das Bild einer Schachdame.} #sprecher:erzaehler
 Hallo! Ich bin Clara. Ich wandere, und meine Dame wandert mit. #sprecher:botClara #stimmung:laechelt
 Meistens geht sie schon im zweiten Zug los, raus ins Gelände. #sprecher:botClara #stimmung:laechelt
 Unterwegs geht meistens was verloren. Meine Freundin Ronja am Fluss findet das leichtsinnig. #sprecher:botClara #stimmung:laechelt
@@ -593,7 +596,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_onkel_bernd_erst ===
 ~ getroffenBotOnkelBernd = true
-Ein Mann im karierten Hemd wischt sich die Hände an der Hose ab, als er dich sieht. #sprecher:erzaehler
+{amplatz:Ein Mann im karierten Hemd wischt sich die Hände an der Hose ab, als er dich sieht.|Ein Mann im karierten Hemd hebt die Hand zum Gruß, als er dich sieht.} #sprecher:erzaehler
 Na, Besuch! Ich bin Bernd. Die Kinder vom Hof sagen Onkel Bernd, dabei bin ich nur der Nachbar. #sprecher:botOnkelBernd #stimmung:laechelt
 Ich spiele gern Endspiele. König und Bauern, ganz in Ruhe. Darum will ich abtauschen, was geht. Meist verliere ich vorher was. #sprecher:botOnkelBernd #stimmung:laechelt
 Auf dem Weg verschenke ich gern mal einen Bauern. Mein Nachbar Krause sagt, ich soll lieber Zäune bauen. #sprecher:botOnkelBernd #stimmung:laechelt
@@ -691,7 +694,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_schulz_erst ===
 ~ getroffenBotFrauSchulz = true
-Eine Frau im Bürokostüm schaut ständig auf die Uhr. In der anderen Hand hält sie ein Taschenbrett. #sprecher:erzaehler
+{amplatz:Eine Frau im Bürokostüm schaut ständig auf die Uhr. In der anderen Hand hält sie ein Taschenbrett.|Eine Frau im Bürokostüm sitzt da und schaut ständig auf die Uhr. In der anderen Hand hält sie ein Taschenbrett.} #sprecher:erzaehler
 Schulz, hallo, schnell, ich hab Pause, die Wäsche läuft. Eine Partie? #sprecher:botFrauSchulz #stimmung:laechelt
 Ich arbeite bei einer Versicherung. Meine Töchter Marie und Lotte spielen auch, nur langsamer. #sprecher:botFrauSchulz #stimmung:laechelt
 Beim Schach bin ich auch schnell. Ich ziehe, bevor du fertig bist. Danach sehe ich, was ich übersehen hab. #sprecher:botFrauSchulz #stimmung:laechelt
@@ -789,7 +792,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_lotte_erst ===
 ~ getroffenBotLotte = true
-Ein Mädchen hält eine Blechdose voller Schachfiguren im Arm und klappert damit. #sprecher:erzaehler
+{amplatz:Ein Mädchen hält eine Blechdose voller Schachfiguren im Arm und klappert damit.|Ein Mädchen klappert mit einer Blechdose voller Schachfiguren.} #sprecher:erzaehler
 Ich bin Lotte. Das ist meine Sammlung. Jede Figur, die ich schlage, kommt in die Dose. #sprecher:botLotte #stimmung:laechelt
 Am liebsten Bauern. Die liegen überall herum, wie Muscheln am Bach. #sprecher:botLotte #stimmung:laechelt
 Marie räumt die Figuren auf, ich räume sie ab. Einmal war meine Dame dabei, aber die Dose war voll! #sprecher:botLotte #stimmung:laechelt

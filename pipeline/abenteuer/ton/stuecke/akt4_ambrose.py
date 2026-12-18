@@ -256,6 +256,7 @@ ABSCHIED_TREPPE = Satz(
     ),
     akt=AKT,
     pegel_db=-4.0,
+    stimmung="warm",
     beschreibung="Abschied, warm: Ambroses Thema ganz zart als Grund, die Trompete weit weg.",
 )
 

@@ -21,6 +21,11 @@ VAR rv_Sein = "Sein"
 VAR ankunftGhostTownGesehen = false
 VAR pruittGetroffen = false
 VAR grabGesehen = false
+// Eilbefund 15.12.2026: der Bus am Grab war da ({rivale} ist ausgestiegen).
+VAR grabBusGekommen = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
+VAR tageszeit = "tag"
 VAR fernpartieGespielt = false
 VAR ambroseSagtEsGesehen = false
 VAR held = "Du"
@@ -98,6 +103,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 // ---------------------------------------------------------------- Mr. Pruitt
 
 === pruitt ===
+{not amplatz: -> pruitt_unterwegs}
 {epilogGesehen and not steinSchildGesehen: -> stein_pruitt}
 {steinSchildGesehen: -> stein_pruitt_alltag}
 {pruittGetroffen:
@@ -129,6 +135,9 @@ Most folks ask about the gold. #sprecher:pruitt #stimmung:laechelt
     The stone without a name. A yellow flower lies on e4. #sprecher:erzaehler
     -> END
 }
+// Author's urgent finding (15.12.2026, 0.3.220): once the bus has come, the short closing sets
+// grabGesehen instead of starting the whole sequence again.
+{grabBusGekommen: -> grab_abschluss}
 -> grab_erstes
 
 === grab_erstes ===
@@ -165,11 +174,22 @@ You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
 // Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
 Since Crossroads, Juno has written to {rivale} every evening about where you’re going. Last night’s message said: Ghost Town. #sprecher:erzaehler
+~ grabBusGekommen = true
 A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus
 {rivalin:A girl|A boy} gets off with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
 {rivale} raises a hand, a little stiffly, like someone still practicing how to wave, and heads into the saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei
+~ grabGesehen = true
+-> END
+
+=== grab_abschluss ===
+// Closing of the grave sequence (urgent finding 15.12.2026): dialogue of the waiting figure
+// ghostTown.victorBus and target of the stone once the bus has come. Never restarts the sequence.
+~ grabBusGekommen = true
+{rivale} is waiting at the fence, with a backpack and a small old book, and raises a hand, a little stiffly, like someone still practicing how to wave. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
+I'll be in the saloon. #sprecher:victor #stimmung:nachdenklich
+{rivale} heads into the saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei #schwenk:held
 ~ grabGesehen = true
 -> END
 
@@ -330,4 +350,17 @@ Now I've got a neighbor with a name. #sprecher:pruitt #stimmung:laechelt
 
 === stein_pruitt_alltag ===
 {~Yesterday two folks from Riverton came by. I showed them the stone.|I've put the detector in the corner. I'd rather give tours now.|I'm the population. And my neighbor has a name now.} #sprecher:pruitt #stimmung:laechelt
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== pruitt_unterwegs ===
+{
+- tageszeit == "morgen":
+    {pruittGetroffen:Pruitt|A man in a leather apron} is standing at the scales in the store, weighing out a handful of horseshoe nails. #sprecher:erzaehler
+    Nails by weight, like the old days. From nine I'm over in the saloon. #sprecher:pruitt #stimmung:neutral
+- else:
+    {pruittGetroffen:Pruitt|A man in a leather apron} is standing in the post office in front of the pigeonholes, looking into an empty one. #sprecher:erzaehler
+    No mail. Same as every day. At one I'm back in the saloon. #sprecher:pruitt #stimmung:neutral
+}
 -> END

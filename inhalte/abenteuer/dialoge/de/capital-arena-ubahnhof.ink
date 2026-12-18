@@ -23,6 +23,8 @@ VAR rv_Ihm = "Ihm"
 VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
 VAR moGetroffen = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR ausgangCapitalArenaKreidenacht1 = ""
 VAR ausgangCapitalArenaKreidenacht2 = ""
 VAR ausgangCapitalArenaKreidenacht3 = ""
@@ -34,6 +36,7 @@ VAR abschiedGesehen = false
 VAR testteamStand = 0
 
 === mo ===
+{not amplatz: -> mo_unterwegs}
 {
 - kreidenachtErledigt: -> mo_danach
 - tageszeit == "morgen" or tageszeit == "tag": -> mo_tags
@@ -147,4 +150,11 @@ Mo hält ein Sofortbild hoch: {rivale} und du am Klapptisch, beide mit Kreide an
 
 === ausgang ===
 Die Treppe führt hinauf zum Rollgitter und in die Innenstadt. #sprecher:erzaehler
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== mo_unterwegs ===
+{moGetroffen:Mo|Eine Frau mit Kreide an den Fingern} steht am Kaffeekiosk in der Innenstadt und trinkt einen Espresso nach dem anderen. #sprecher:erzaehler
+Tagsüber bin ich wach, aber nicht da. Ab zwei im U-Bahnhof. #sprecher:mo #stimmung:laechelt
 -> END

@@ -399,7 +399,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_herr_vogel_erst ===
 ~ getroffenBotHerrVogel = true
-An old gentleman with binoculars and a notebook stands in his stilt house, counting the pelicans on the pilings through the window. #sprecher:erzaehler
+{amplatz:An old gentleman with binoculars and a notebook stands in his stilt house, counting the pelicans on the pilings through the window.|An old gentleman with binoculars and a notebook is counting pelicans and writing down every number.} #sprecher:erzaehler
 My name is Vogel, which means bird, and I count pelicans. Almost fits, doesn't it? #sprecher:botHerrVogel #stimmung:laechelt
 At the board I trade down until only a few pieces are left. Then it gets calm, like on this island. #sprecher:botHerrVogel #stimmung:laechelt
 In the opening I can be beaten, I admit. My old friend Günter runs around over in the city attacking everyone. I'd rather wait. #sprecher:botHerrVogel #stimmung:laechelt
@@ -595,7 +595,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_samira_erst ===
 ~ getroffenBotSamira = true
-A young woman with paint on her hands steps back and looks at something only she can see. #sprecher:erzaehler
+{amplatz:A young woman with paint on her hands steps back and looks at something only she can see.|A young woman with paint on her hands sits there looking at something only she can see.} #sprecher:erzaehler
 Samira. I paint, and I sacrifice. Both make a mess. #sprecher:botSamira #stimmung:laechelt
 A sacrifice tears the position open like a brushstroke across white. Whether it's sound, I see afterward. #sprecher:botSamira #stimmung:laechelt
 I'm from Silicon Bay and I'm painting the lock this week. My brother David sells records there. He dreams more quietly than I do. #sprecher:botSamira #stimmung:laechelt
@@ -693,7 +693,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_frau_wagner_erst ===
 ~ getroffenBotFrauWagner = true
-{amplatz:A woman with rolled-up sleeves is counting the coins from the washing machine without looking up.|A woman with rolled-up sleeves is counting change at the register without looking up.} #sprecher:erzaehler
+{amplatz:A woman with rolled-up sleeves is counting the coins from the washing machine without looking up.|A woman with rolled-up sleeves is counting change in her cupped hand without looking up.} #sprecher:erzaehler
 Wagner. I've leased the gas station for twenty years. #sprecher:botFrauWagner #stimmung:laechelt
 At the board I trade off whatever I don't like and steer into the endgame. I know my way around there like on the highway. #sprecher:botFrauWagner #stimmung:laechelt
 Setting traps? No. I'd rather drive around traps, like road works. #sprecher:botFrauWagner #stimmung:laechelt

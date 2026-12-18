@@ -232,7 +232,19 @@ You can't measure that. #sprecher:victor #stimmung:nachdenklich
 
 // ---------------------------------------------------------------- Rosie
 
+=== rosie_unterwegs ===
+{
+- tageszeit == "morgen":
+    Rosie stands at the market stall in the old town, holding two onions up to the light. #sprecher:erzaehler
+    Shopping first. The truck opens at nine, on the campus. #sprecher:rosie #stimmung:laechelt
+- else:
+    Rosie stands at the harbor, her apron over her arm, looking at the water. #sprecher:erzaehler
+    Closing time. The truck's shut, burritos again tomorrow from nine. #sprecher:rosie #stimmung:laechelt
+}
+-> END
+
 === rosie ===
+{not amplatz: -> rosie_unterwegs}
 {rosieGetroffen:
     {~No burrito? Suit yourself.|The only thing glowing here is my hot plate.|{nadelSiliconBay > 0:Glass on your jacket, and still hungry?|Take care of yourself in the academy.}} #sprecher:rosie #stimmung:laechelt #musik:rosie
     -> rosie_laden
@@ -430,6 +442,18 @@ He pulls a heavy boat battery out from under the counter. #sprecher:erzaehler
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dash_unterwegs ===
-Dash sits on a bench further down the street, the delivery bike leaning against it, counting his tips. #sprecher:erzaehler
-{tageszeit == "morgen":My shift starts soon. One of Rosie's burritos first.|Shift's over. Rosie's burritos taste good after work too.} #sprecher:dash #stimmung:lacht
+{
+- tageszeit == "morgen":
+    Dash stands at the harbor, the delivery bike against a bollard, watching the fishermen unload. #sprecher:erzaehler
+    My shift starts soon. Some fresh air first. #sprecher:dash #stimmung:lacht
+- tageszeit == "tag":
+    Dash stands in the shade in the old town, drinking from a water bottle. #sprecher:erzaehler
+    Lunch break. The bike's waiting at the food truck. #sprecher:dash #stimmung:lacht
+- tageszeit == "abend":
+    Dash sits on a bench further down the street, the delivery bike leaning against it, counting his tips. #sprecher:erzaehler
+    Shift's over. Rosie's burritos taste good after work too. #sprecher:dash #stimmung:lacht
+- else:
+    Dash stands at the harbor, watching the lights on the water. #sprecher:erzaehler
+    One more round by the water, then bed. #sprecher:dash #stimmung:laechelt
+}
 -> END

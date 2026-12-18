@@ -88,6 +88,9 @@ VAR siegeHerausfordererHolger = 0
 VAR partienHerausfordererHolger = 0
 VAR remisHerausfordererHolger = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -105,7 +108,7 @@ VAR remisHerausfordererHolger = 0
 
 === bot_dennis_erst ===
 ~ getroffenBotDennis = true
-Ein Mann in der Wohnküche schaut nachdenklich zu dem kleinen Brett hinüber, auf dem eine Stellung aufgebaut ist. #sprecher:erzaehler
+{amplatz:Ein Mann in der Wohnküche schaut nachdenklich zu dem kleinen Brett hinüber, auf dem eine Stellung aufgebaut ist.|Ein Mann schaut nachdenklich auf ein kleines Taschenbrett, auf dem eine Stellung aufgebaut ist.} #sprecher:erzaehler
 Dennis. Ich mache Pläne, am Brett und im Haus. Sonst wird hier nichts fertig. #sprecher:botDennis #stimmung:laechelt
 Meine Kinder stehen draußen am Kai. Philipp zählt Bauern, Svenja träumt Opfer, und ich halte beide zusammen. #sprecher:botDennis #stimmung:laechelt
 Ich stelle meine Figuren gut und meide das Durcheinander. Nur die kleinen Tricks sehe ich manchmal zu spät. #sprecher:botDennis #stimmung:nachdenklich
@@ -203,7 +206,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_mara_erst ===
 ~ getroffenBotMara = true
-Im Pegelhaus trägt eine Frau Zahlen in ein dickes Heft ein, ohne aufzusehen. #sprecher:erzaehler
+{amplatz:Im Pegelhaus trägt eine Frau Zahlen in ein dickes Heft ein, ohne aufzusehen.|Eine Frau trägt Zahlen in ein dickes Heft ein, ohne aufzusehen.} #sprecher:erzaehler
 Mara. Ich messe hier den Fluss. Jeden Tag, Strich für Strich. #sprecher:botMara #stimmung:nachdenklich
 Am Brett sichere ich erst alles ab. Danach überlege ich, was ich eigentlich will. #sprecher:botMara #stimmung:laechelt
 Meine kleine Schwester Erika radelt gerade den Fluss hinauf bis nach Cedar Creek, als gäbe es keine Bremsen. Einer von uns muss ja vorsichtig sein. #sprecher:botMara #stimmung:laechelt
@@ -301,7 +304,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_erik_erst ===
 ~ getroffenBotErik = true
-Eine junge Frau mit orangem Dutt, Brille und grünem T-Shirt tritt ungeduldig von einem Fuß auf den anderen. #sprecher:erzaehler
+{amplatz:Eine junge Frau mit orangem Dutt, Brille und grünem T-Shirt tritt ungeduldig von einem Fuß auf den anderen.|Eine junge Frau mit orangem Dutt, Brille und grünem T-Shirt sitzt da und wippt ungeduldig mit dem Fuß.} #sprecher:erzaehler
 Erika! Schnell, schnell. Ich wandere den Fluss hinauf und mache hier nur kurz Rast. #sprecher:botErik #stimmung:lacht
 Am Brett genauso: ziehen, angreifen, auf deinen König zu. Deine Drohungen sehe ich dabei oft nicht. #sprecher:botErik #stimmung:laechelt
 Meine große Schwester Mara misst im Pegelhaus von Riverton den Fluss. Sie sagt, ich soll bremsen. Ich bremse nie. #sprecher:botErik #stimmung:lacht
@@ -403,7 +406,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 // vor der Vorstellung; die läuft beim nächsten Ansprechen.
 === bot_opa_heinz_brief ===
 ~ briefHeinzZugestellt = true
-Ein alter Mann mit Schiffermütze nimmt den Brief und hält ihn weit von sich, damit er die Schrift lesen kann. #sprecher:erzaehler
+{amplatz:Ein alter Mann mit Schiffermütze nimmt den Brief und hält ihn weit von sich, damit er die Schrift lesen kann.|Ein alter Mann mit Schiffermütze nimmt den Brief, setzt die Brille auf und hält ihn trotzdem weit von sich.} #sprecher:erzaehler
 „An den Schiffer der Margarethe, Lockport.“ Die Margarethe? Das war der Kahn von meinem Urgroßvater! #sprecher:botOpaHeinz #stimmung:ueberrascht
 Er fährt beim Lesen mit dem Finger unter den Zeilen entlang. #sprecher:erzaehler
 „Vierzig Kisten Schachfiguren aus Ahorn, für die Händler in New Orleans. Trocken lagern. Bei der Ankunft fehlte eine Kiste.“ #sprecher:botOpaHeinz #stimmung:nachdenklich
@@ -512,7 +515,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_leyla_erst ===
 ~ getroffenBotLeyla = true
-Hinter dem Spieltisch des Ladens stellt eine Frau Figuren auf, als würde sie einem Kind eine Gabel zeigen. #sprecher:erzaehler
+{amplatz:Hinter dem Spieltisch des Ladens stellt eine Frau Figuren auf, als würde sie einem Kind eine Gabel zeigen.|Eine Frau stellt auf einem Taschenbrett Figuren auf, als würde sie einem Kind eine Gabel zeigen.} #sprecher:erzaehler
 Willkommen im „Bim Bum“. Ich bin Leyla. Kostüme, Spiele und Schach, alles, was Spaß macht. #sprecher:botLeyla #stimmung:lacht
 Taktik sehe ich schnell, so wie andere Farben sehen. Gabel, Spieß, Fesselung, zack, wenn eine da ist. #sprecher:botLeyla #stimmung:laechelt
 Nur wenn es ruhig wird, verliere ich den Faden. Mein Mann Simon spielt abends im Pavillon, der sucht die schönen Züge. Ich finde die schnellen. #sprecher:botLeyla #stimmung:laechelt
@@ -610,7 +613,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_simon_erst ===
 ~ getroffenBotSimon = true
-Ein Mann im Pavillon schaut aufs Wasser und bewegt die Lippen, als sagte er ein Gedicht auf. #sprecher:erzaehler
+{amplatz:Ein Mann im Pavillon schaut aufs Wasser und bewegt die Lippen, als sagte er ein Gedicht auf.|Ein Mann sitzt da und bewegt die Lippen, als sagte er ein Gedicht auf.} #sprecher:erzaehler
 Simon. Ich spiele hier, weil die Züge schöner klingen unter einem Dach mit Blick aufs Wasser. #sprecher:botSimon #stimmung:laechelt
 Ich suche die schöne Kombination. Wenn sie nicht da ist, spiele ich sie trotzdem. #sprecher:botSimon #stimmung:lacht
 Meine Frau Leyla führt den Spielwarenladen an der Hauptstraße. Sie sieht, welche Kombinationen gehen. Ich sehe, welche schön wären. #sprecher:botSimon #stimmung:nachdenklich
@@ -708,7 +711,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
-Ein junger Mann murmelt Züge vor sich hin und zählt sie an den Fingern ab. #sprecher:erzaehler
+{amplatz:Ein junger Mann murmelt Züge vor sich hin und zählt sie an den Fingern ab.|Ein junger Mann blättert in einem Heft voller Eröffnungen und murmelt Züge vor sich hin.} #sprecher:erzaehler
 Luca. Ich studiere in der Stadt und verbringe die Ferien bei meiner Tante. Hier draußen ist es still genug zum Lernen. #sprecher:botLuca #stimmung:laechelt
 Ich habe viele Eröffnungen studiert und weiß früh, was ich will. #sprecher:botLuca #stimmung:laechelt
 Nur je länger die Partie dauert, desto weniger davon steht in meinen Heften. Dann verliere ich manchmal den Faden. #sprecher:botLuca #stimmung:nachdenklich
@@ -806,7 +809,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_holger_erst ===
 ~ getroffenBotHolger = true
-Ein kräftiger Mann wischt sich in der Scheune die Hände an der Hose ab und nickt dir zu. #sprecher:erzaehler
+{amplatz:Ein kräftiger Mann wischt sich in der Scheune die Hände an der Hose ab und nickt dir zu.|Ein kräftiger Mann wischt sich die Hände an der Hose ab und nickt dir zu.} #sprecher:erzaehler
 Holger. Bauer hier am Kanal, seit ich denken kann. #sprecher:botHolger #stimmung:laechelt
 Ich spiele ohne Vorlieben, so wie man es im Dorf lernt. Ich mache die üblichen Fehler, mal kleine, mal größere. #sprecher:botHolger #stimmung:laechelt
 Mein Zwillingsbruder Lars ist Vorarbeiter im Steinbruch hinter Ironwood. Wir spielen gleich stark. Er ist nur eine Minute älter und erzählt das jedem. #sprecher:botHolger #stimmung:lacht

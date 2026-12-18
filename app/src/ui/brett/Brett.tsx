@@ -28,8 +28,8 @@ import { useZiehen, wischenAn, type Ziehbedienung, type Ziehstand } from "./useZ
 import { querversaetze } from "./versatz";
 import { Zuganimation } from "./Zuganimation";
 import { Knopfschicht } from "./Knopfschicht";
-import { useZuganimation, zuganimationAn } from "./useZuganimation";
-import { useZugfolge } from "./useZugfolge";
+import { useZuganimation, ZUG_ANIMATION_MS, zuganimationAn } from "./useZuganimation";
+import { ANTWORT_PAUSE_MS, useZugfolge } from "./useZugfolge";
 import { useEinstellungen, type Figurensatz } from "../../app/einstellungen";
 import { BRETT, BRETTFARBEN, FELD, holzmuster, KOORDINATEN_GROESSE, PFEIL } from "./masse";
 
@@ -73,6 +73,12 @@ interface BrettEigenschaften {
    * Aus für Bretter, deren Stellung gesetzt statt gezogen wird (Stellungseditor).
    */
   readonly zuegeNachspielen?: boolean;
+  /**
+   * Gleiten auch auf einem Brett nur zum Ansehen, mit dieser Dauer (ms): das Brettbeispiel im
+   * Dialog (Wunsch des Autors, 16.12.2026: „dann bewegt sich der Läufer auch mit einer Animation
+   * dahin“). Ohne Angabe gleiten nur bedienbare Bretter, mit ZUG_ANIMATION_MS.
+   */
+  readonly gleitdauer?: number;
 }
 
 /** Stehen auf zwei Feldern Figuren derselben Farbe? (FEN: Großbuchstaben Weiß.) */
@@ -222,6 +228,7 @@ export function Brett({
   ueberlagerung = null,
   vollbild = false,
   zuegeNachspielen = false,
+  gleitdauer,
 }: BrettEigenschaften) {
   const { brettfarben, figurensatz, ton } = useEinstellungen();
   const stil = useBrettstil();
@@ -235,8 +242,14 @@ export function Brett({
   // Abgeschaltet in den Einstellungen (Merker auf dem Gerät); gelesen beim Öffnen des Bildschirms.
   const [wischenErlaubt] = useState(wischenAn);
   const [animationErlaubt] = useState(zuganimationAn);
-  const gleiten = animationErlaubt && beiFeld !== undefined;
-  const anzeige = useZugfolge(fen, letzterZug, gleiten && zuegeNachspielen);
+  const gleiten = animationErlaubt && (beiFeld !== undefined || gleitdauer !== undefined);
+  const dauer = gleitdauer ?? ZUG_ANIMATION_MS;
+  const anzeige = useZugfolge(
+    fen,
+    letzterZug,
+    gleiten && zuegeNachspielen,
+    dauer + ANTWORT_PAUSE_MS,
+  );
   const figuren = figurenAusFen(anzeige.fen);
   // Schimmer nur, wenn der Aufrufer einen letzten Zug zeigt; erkannte Züge gleiten nur.
   const marke = letzterZug ? anzeige.zug : null;
@@ -252,7 +265,13 @@ export function Brett({
     (m): m is Extract<Markierung, { typ: "pfeil" }> => m.typ === "pfeil",
   );
   const versaetze = querversaetze(pfeile, PFEIL.versatz);
-  const { laufend, merkeGewischt } = useZuganimation(anzeige.fen, figuren, anzeige.zug, gleiten);
+  const { laufend, merkeGewischt } = useZuganimation(
+    anzeige.fen,
+    figuren,
+    anzeige.zug,
+    gleiten,
+    dauer,
+  );
   // Ein Tipp, solange die Antwort noch aussteht, zeigt sie sofort und gilt der neuen Stellung.
   const tippe = (feld: string) => {
     if (anzeige.wartet) anzeige.abkuerzen();
@@ -304,7 +323,13 @@ export function Brett({
           gezogen={gezogen}
           verborgen={laufend.map((b) => b.nach)}
         />
-        <Zuganimation laufend={laufend} gedreht={gedreht} satz={figurensatz} farbe={farben.figur} />
+        <Zuganimation
+          laufend={laufend}
+          gedreht={gedreht}
+          satz={figurensatz}
+          farbe={farben.figur}
+          dauer={dauer}
+        />
         {ziele.map((feld) =>
           figuren.has(feld) ? (
             <Zielring key={`z${feld}`} feld={feld} gedreht={gedreht} />

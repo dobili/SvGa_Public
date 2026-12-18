@@ -182,7 +182,12 @@ interface Verlauf {
  * getippt), eine halbe Sekunde später gleitet der König nach g8.
  * Sonderfall: Ohne Erkennung oder ohne Weg bleibt alles wie bisher (Stellung und letzter Zug).
  */
-export function useZugfolge(fen: string, letzter: Zugfelder | null, an: boolean): Zuganzeige {
+export function useZugfolge(
+  fen: string,
+  letzter: Zugfelder | null,
+  an: boolean,
+  verzug: number = ANTWORT_VERZUG_MS,
+): Zuganzeige {
   const [verlauf, setzeVerlauf] = useState<Verlauf>({ fen, folge: [], zweiter: false });
   let aktuell = verlauf;
   if (verlauf.fen !== fen) {
@@ -196,10 +201,10 @@ export function useZugfolge(fen: string, letzter: Zugfelder | null, an: boolean)
     if (!doppelt) return undefined;
     const uhr = setTimeout(
       () => setzeVerlauf((v) => (v.fen === fen ? { ...v, zweiter: true } : v)),
-      ANTWORT_VERZUG_MS,
+      verzug,
     );
     return () => clearTimeout(uhr);
-  }, [doppelt, fen]);
+  }, [doppelt, fen, verzug]);
   const abkuerzen = () => setzeVerlauf((v) => (v.zweiter ? v : { ...v, zweiter: true }));
   const [eins, zwei] = aktuell.folge;
   if (doppelt && eins) return { fen: eins.fen, zug: eins.zug, wartet: true, abkuerzen };

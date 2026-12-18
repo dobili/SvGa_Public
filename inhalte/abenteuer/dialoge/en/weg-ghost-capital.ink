@@ -100,10 +100,12 @@ VAR wegGhostCapitalTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Abe am Leuchtturm
 
 === abe ===
+{not amplatz: -> abe_unterwegs}
 {abeGetroffen:
     {~In a storm the captains look for the light. For you it's the center.|The tower is a hundred years old, and so are the steps. I count them every day.|Good luck in the Arena. Bring the king into harbor.} #sprecher:abe #stimmung:laechelt
     -> abe_angebot
@@ -598,6 +600,22 @@ A small ferry terminal with a timetable under glass. The ferry crosses the lake 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === odette_unterwegs ===
-Odette Finch sits on a bench by the lake, a blanket over her knees, scattering breadcrumbs in the grass. A finch is already waiting. #sprecher:erzaehler
-Have a seat. The lake is big enough for two. #sprecher:odette #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Odette Finch is standing on the lakeshore, trouser legs rolled up, coaxing a finch with breadcrumbs. #sprecher:erzaehler
+    Mornings the finches come first. At nine I'm at the lighthouse. #sprecher:odette #stimmung:laechelt
+- tageszeit == "tag":
+    Odette Finch is standing by a flat rock eating a sandwich. A finch pecks at the crumbs. #sprecher:erzaehler
+    Lunch. The finch and I share. #sprecher:odette #stimmung:laechelt
+- else:
+    Odette Finch sits on a bench by the lake, a blanket over her knees, scattering breadcrumbs in the grass. A finch is already waiting. #sprecher:erzaehler
+    Have a seat. The lake is big enough for two. #sprecher:odette #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== abe_unterwegs ===
+{abeGetroffen:Abe|An old man in a keeper's jacket} is standing on the lakeshore, looking across at the lighthouse, hands behind his back. #sprecher:erzaehler
+Lunch. At two I'm back at the tower. #sprecher:abe #stimmung:laechelt
 -> END

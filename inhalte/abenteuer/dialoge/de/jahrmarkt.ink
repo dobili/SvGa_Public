@@ -97,6 +97,15 @@ Die Puppe des Schachautomaten hält die Hände still über dem Brett. Gespielt w
 
 === dolores_unterwegs ===
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
-Dolores lehnt am Rand der Zuschauerbänke, den Mantel voller Sterne um die Schultern, und sieht den Lichterketten zu. #sprecher:erzaehler
-Die Puppe hat Feierabend. Morgen darf man wieder raten. #sprecher:dolores #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Dolores steht am Marktstand und sucht sich Äpfel aus, den Mantel voller Sterne über dem Arm. #sprecher:erzaehler
+    Die Puppe schläft noch. Um neun darf man raten. #sprecher:dolores #stimmung:laechelt
+- tageszeit == "tag":
+    Dolores steht an einer Bierbank und isst eine Brezel, den Mantel voller Sterne über dem Arm. #sprecher:erzaehler
+    Mittag. Die Puppe wartet, sie ist geduldig. #sprecher:dolores #stimmung:laechelt
+- else:
+    Dolores lehnt am Rand der Zuschauerbänke, den Mantel voller Sterne um die Schultern, und sieht den Lichterketten zu. #sprecher:erzaehler
+    Die Puppe hat Feierabend. Morgen darf man wieder raten. #sprecher:dolores #stimmung:laechelt
+}
 -> END

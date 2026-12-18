@@ -49,6 +49,7 @@ VAR abschiedGesehen = false
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
 VAR spruchkarteErklaert = false
 VAR tageszeit = "tag"
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -83,6 +84,7 @@ Der Pfad führt zurück in den Canyon, zum Felsbogen. #sprecher:erzaehler
 // ---------------------------------------------------------------- Buck an der Tankstelle
 
 === buck ===
+{not amplatz: -> buck_unterwegs}
 {
 - not buckGetroffen: -> buck_erstes_treffen
 - not buckSpielt or ausgangDesertSpringsBuck == "" or ausgangDesertSpringsBuck == "abgebrochen": -> buck_angebot
@@ -266,7 +268,7 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft
+Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler
@@ -362,3 +364,19 @@ Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprech
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild wuestenhighwayDiner zeigt den silbernen Diner am Highway (das Neonschild ist darauf nicht zu lesen).
 Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, ein silberner Wagen am Straßenrand. Dort wird getankt, sagt Mama. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
 ->->
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== buck_unterwegs ===
+{
+- tageszeit == "morgen":
+    {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht an der Tankstelle bei den Zapfsäulen und sieht den Zahlen zu. #sprecher:erzaehler
+    Erst Sprit, dann Schach. Ab neun steht das Brett auf der Haube. #sprecher:buck #stimmung:laechelt
+- tageszeit == "tag":
+    {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht im Laden der Tankstelle vor dem Kühlschrank und hält sich eine kalte Flasche in den Nacken. #sprecher:erzaehler
+    Mittagshitze. Um eins steht das Brett wieder draußen. #sprecher:buck #stimmung:lacht
+- else:
+    {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht vor dem Diner und kaut auf seinem Zahnstocher. #sprecher:erzaehler
+    Feierabend. Das Brett schläft im Pick-up. Morgen um neun wieder. #sprecher:buck #stimmung:laechelt
+}
+-> END

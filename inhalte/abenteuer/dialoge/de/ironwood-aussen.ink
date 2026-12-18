@@ -138,7 +138,7 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 -> END
 
 === bus_riverton ===
-Der Bus nach Riverton kommt gerade die Schnellstraße herauf zur Haltestelle. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft
+Der Bus nach Riverton kommt gerade die Schnellstraße herauf zur Haltestelle. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
 Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 * [Einsteigen]
     Du steigst ein. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
@@ -286,6 +286,7 @@ Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
 // ---------------------------------------------------------------- Edna
 
 === edna ===
+{not amplatz: -> edna_unterwegs}
 {ednaGetroffen:
     {~Kauf das Gute. Das Billige kaufst du zweimal.|Laternen, Schrauben, Fahrradteile. Das hält.|Joe kauft seit dreißig Jahren seine Schrauben bei mir. Für das Stahlbrett, sagt er.} #sprecher:edna #stimmung:laechelt
     -> edna_laden
@@ -585,4 +586,11 @@ Ich habe keine Zeit. Ich habe nur Termine. #sprecher:grahamHale #stimmung:laeche
 === gus_unterwegs ===
 {ablauf == "nacht": In der Kantine steht Gus an einem Tisch, eine Tasse in der Hand, und zählt die Züge, die draußen vorbeifahren.|Gus sitzt auf einer langen Bank am Zaun, die Schachuhr auf dem Knie, und lässt sie nicht laufen.} #sprecher:erzaehler
 Pause. Die Uhr auch. #sprecher:gus #stimmung:laechelt
+-> END
+
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Abends steht Edna im Museum vor den alten
+// Fotos. Dort erzählt ihr Dialog nicht vom Verkaufsfenster.
+=== edna_unterwegs ===
+Die alte Dame vom Eisenwarenfenster steht im Museum vor den alten Fotos, die Lesebrille auf der Nase. #sprecher:erzaehler
+Feierabend. Morgen früh zähle ich wieder Schrauben, heute schaue ich mir die Leute an, die sie früher gebraucht haben. #sprecher:edna #stimmung:laechelt
 -> END

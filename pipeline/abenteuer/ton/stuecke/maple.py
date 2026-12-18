@@ -17,7 +17,7 @@ Die Teile tragen die alten Namen (vor, a1 … a6, b), weil spätere Akte sie mit
 (akt2_wege, akt3_desert, akt3_silicon, ambrose1); so klingt dort künftig das neue Thema an.
 """
 
-from pipeline.abenteuer.ton.satzplan import Satz, Stimme, Teil
+from pipeline.abenteuer.ton.satzplan import Stimme, Teil
 
 TONART = "G"
 # Die Melodie liegt eine Oktave über der kleinen Oktave (G4 = Stufe 1).
@@ -91,114 +91,6 @@ def mit_spuren(
     return stimmen, spuren
 
 
-def _fassung(
-    kennung: str,
-    titel: str,
-    tempo: float,
-    spuren: tuple[tuple[Stimme, ...], tuple[Stimme, ...], tuple[Stimme, ...]],
-    text: str,
-    zusatz: str = "farbe",
-) -> Satz:
-    """Eine Fassung des Themas: dieselben Teile und Form, andere Besetzung, drei Spuren."""
-    stimmen, gruppen = mit_spuren(*spuren)
-    return Satz(
-        kennung,
-        titel,
-        TONART,
-        tempo,
-        4,
-        teile(),
-        FORM,
-        stimmen,
-        spuren=gruppen,
-        zusatz=zusatz,
-        beschreibung=text,
-    )
-
-
-def _melodie(instrument: str, staerke: int, b_instrument: str = "cello") -> tuple[Stimme, ...]:
-    """Melodie in A, Gegenstimme in B (eine Oktave tiefer, lauter, A0.6)."""
-    return (
-        Stimme(instrument, "melodie", 0.8, 0.15, 0.3, MELODIE_OKTAVE, staerke, MELODIE_TEILE),
-        Stimme(b_instrument, "melodie", 0.7 * GEGEN_ANHEBUNG, 0.1, 0.3, 0, staerke - 2, nur("b")),
-    )
-
-
-def _farbe(instrument: str, staerke: int, lautstaerke: float = 0.6) -> tuple[Stimme, ...]:
-    """Die Farbstimme als Zusatzspur (Mono; die App verortet sie)."""
-    return (Stimme(instrument, "noten", lautstaerke, 0.0, 0.3, 1, staerke, kennung="farbe"),)
-
-
-MAPLE_FALLS = _fassung(
-    "mapleFalls",
-    "Maple Falls",
-    96,
-    (
-        (
-            Stimme("gitarre", "zupfen", 0.75, -0.3, 0.25, staerke=50),
-            Stimme("kontrabass_pizz", "bass_grund", 0.6, 0.0, 0.2, 1, 52),
-        ),
-        _melodie("floete", 60),
-        _farbe("geige", 56),
-    ),
-    "Warm, Spätsommer: die Flöte singt den Kopf über Gitarre und Bass, im B-Teil antwortet das Cello.",
-)
-
-MAPLE_FALLS_NACHT = _fassung(
-    "mapleFalls.nacht",
-    "Maple Falls, Nacht",
-    72,
-    (
-        (Stimme("harfe", "harfe", 0.5, -0.2, 0.45, staerke=38),),
-        _melodie("vibraphon", 44),
-        (Stimme("cello", "halten", 0.4, 0.0, 0.4, -1, 36),),
-    ),
-    "Nacht: dieselbe Melodie langsamer, Vibraphon über Harfe, ein Cello liegt darunter.",
-)
-
-MAPLE_FALLS_INNEN = _fassung(
-    "mapleFalls.innen",
-    "Maple Falls, Haus",
-    84,
-    (
-        (Stimme("klavier", "wiegen", 0.5, -0.1, 0.3, -1, 36),),
-        _melodie("klavier", 48, "klavier"),
-        _farbe("glockenspiel", 38, 0.4),
-    ),
-    "Im Haus: dieselbe Melodie, nur Klavier, leise; das Glockenspiel als Farbe.",
-)
-
-MAPLE_FALLS_CLUB = _fassung(
-    "mapleFalls.club",
-    "Maple Falls, Clubraum",
-    104,
-    (
-        (
-            Stimme("gitarre", "schlagen", 0.6, -0.35, 0.2, staerke=48),
-            Stimme("kontrabass_pizz", "bass_wechsel", 0.65, 0.0, 0.15, 1, 54),
-            Stimme("schlagwerk", "klatschen", 0.3, 0.3, 0.2, staerke=46),
-        ),
-        _melodie("mundharmonika", 60, "klavier"),
-        (Stimme("klavier", "tupfen", 0.4, 0.25, 0.25, 0, 40),),
-    ),
-    "Munter, aufgenommen: Mundharmonika über geschlagener Gitarre, Klatschen auf 2 und 4.",
-)
-
-MAPLE_FALLS_LERNEN = _fassung(
-    "mapleFalls.lernen",
-    "Maple Falls, Lernen",
-    92,
-    (
-        (
-            Stimme("gitarre", "zupfen", 0.7, -0.3, 0.25, staerke=46),
-            Stimme("klavier", "tupfen", 0.4, 0.2, 0.25, -1, 38),
-        ),
-        _melodie("klavier", 54, "klavier"),
-        _farbe("glockenspiel", 40, 0.45),
-    ),
-    "Lernen als Spiel: Klavier singt, Gitarre zupft, das Glockenspiel spielt mit.",
-)
-
 # Kampfthema Akt 1: derselbe Kopf in e-Moll, in Achteln geschärft (E Fis G H | E' C H).
 KAMPF_KOPF = "1:1/2 2:1/2 3:1/2 5:1/2 5:1 r:1 | 1':3/4 6:1/4 5:1 r:1/2 5:1/2 5:1"
 KAMPF_A = Teil("i | VI | i | VI V", f"{KAMPF_KOPF} | 1:1/2 2:1/2 3:1/2 5:1/2 6:1 5:1 | 2:2 #7,:2")
@@ -213,59 +105,6 @@ KAMPF_FORM = ("a", "a2", "b", "a3")
 KAMPF_MELODIE = frozenset({"a", "a2", "a3"})
 
 
-def kampf_spuren(staerke: int) -> tuple[tuple[Stimme, ...], dict[str, tuple[int, ...]]]:
-    """Grund (Bass, Klavier-Stöße, leises Schlagzeug), Melodie (Streicher, Cello in B), Horn."""
-    return mit_spuren(
-        (
-            Stimme("kontrabass_pizz", "bass_laufend", 0.85, 0.0, 0.1, 1, staerke),
-            Stimme("klavier", "stoss", 0.55, -0.2, 0.15, staerke=staerke - 12),
-            Stimme("schlagwerk", "schlagzeug", 0.4, 0.2, 0.1, staerke=staerke - 14),
-        ),
-        (
-            Stimme("violinen", "melodie", 0.75, 0.15, 0.2, MELODIE_OKTAVE, staerke, KAMPF_MELODIE),
-            Stimme("cello", "melodie", 0.75 * GEGEN_ANHEBUNG, 0.1, 0.2, 1, staerke - 4, nur("b")),
-        ),
-        (Stimme("horn", "melodie", 0.6, 0.0, 0.2, 0, staerke - 4),),
-    )
-
-
-_KAMPF_STIMMEN, _KAMPF_SPUREN = kampf_spuren(70)
-MAPLE_FALLS_CLUBKAMPF = Satz(
-    "mapleFalls.clubkampf",
-    "Maple Falls, Clubkampf",
-    "e",
-    132,
-    4,
-    KAMPF_TEILE,
-    KAMPF_FORM,
-    _KAMPF_STIMMEN,
-    spuren=_KAMPF_SPUREN,
-    zusatz="steigerung",
-    beschreibung="Kampfthema Akt 1: der Kopf von Maple Falls in Moll, geschärft, treibender Bass, 132.",
-)
-
-BUSFAHRT = Satz(
-    "busfahrt",
-    "Busfahrt nach Maple Falls",
-    TONART,
-    76,
-    4,
-    teile(),
-    # Ohne Vorspiel: Als Schleife setzte das leise Vorspiel die Naht 7 LU herab (A0.6).
-    ("a1", "a2", "b", "a5", "a6"),
-    (
-        Stimme("gitarre", "zupfen", 0.8, -0.1, 0.3, staerke=44),
-        Stimme("gitarre", "melodie", 0.7, 0.15, 0.3, MELODIE_OKTAVE, 54, nur("a1", "a2", "b", "a5", "a6")),
-    ),
-    beschreibung="Müde, glücklich: das Thema von Maple Falls kehrt leise zurück, nur Gitarre.",
-)
-
-STUECKE = (
-    MAPLE_FALLS,
-    MAPLE_FALLS_NACHT,
-    MAPLE_FALLS_INNEN,
-    MAPLE_FALLS_CLUB,
-    MAPLE_FALLS_LERNEN,
-    MAPLE_FALLS_CLUBKAMPF,
-    BUSFAHRT,
-)
+# Die Fassungen von Akt 1 stehen seit dem 14.12.2026 in akt1_maple.py (eigene Tonart, Takt,
+# Harmonie und Besetzung je Ort); die Teile hier spielen spätere Akte weiter.
+STUECKE = ()

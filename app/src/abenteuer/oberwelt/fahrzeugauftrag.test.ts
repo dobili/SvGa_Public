@@ -20,6 +20,16 @@ describe("Story-Fahrten: Tag lesen", () => {
       personen: ["mutter", "victorBus"],
     });
   });
+  it("Abbrechen nur mit der Marke abbrechbar (selbst gewählte Fahrt)", () => {
+    expect(fahrzeugauftrag("fernbusFahrt>ankunft>abbrechbar")).toEqual({
+      route: "fernbusFahrt",
+      art: "ankunft",
+      personen: [],
+      abbrechbar: true,
+    });
+    expect(fahrzeugauftrag("ueberlandbus>ankunft>aus:victorBus")?.abbrechbar).toBeUndefined();
+    expect(fahrzeugauftrag("bus>ankunft>aus:juno>abbrechbar")?.personen).toEqual(["juno"]);
+  });
   it("Abfahrt ohne und mit Einsteigenden (ohne held: Mama fährt weg)", () => {
     expect(fahrzeugauftrag("fernbus>abfahrt")).toEqual({
       route: "fernbus",

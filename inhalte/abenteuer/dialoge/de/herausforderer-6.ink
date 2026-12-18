@@ -399,7 +399,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_herr_vogel_erst ===
 ~ getroffenBotHerrVogel = true
-Ein alter Herr mit Fernglas und Notizbuch steht in seinem Pfahlhaus und zählt durchs Fenster die Pelikane auf den Pfählen. #sprecher:erzaehler
+{amplatz:Ein alter Herr mit Fernglas und Notizbuch steht in seinem Pfahlhaus und zählt durchs Fenster die Pelikane auf den Pfählen.|Ein alter Herr mit Fernglas und Notizbuch zählt Pelikane und schreibt jede Zahl auf.} #sprecher:erzaehler
 Vogel heiße ich, und Pelikane zähle ich. Passt fast, nicht wahr? #sprecher:botHerrVogel #stimmung:laechelt
 Am Brett tausche ich ab, bis nur noch wenige Figuren übrig sind. Dann wird es ruhig, wie auf dieser Insel. #sprecher:botHerrVogel #stimmung:laechelt
 In der Eröffnung bin ich zu schlagen, das gebe ich zu. Mein alter Freund Günter läuft drüben in der Stadt und greift jeden an. Ich warte lieber. #sprecher:botHerrVogel #stimmung:laechelt
@@ -595,7 +595,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_samira_erst ===
 ~ getroffenBotSamira = true
-Eine junge Frau mit Farbe an den Händen tritt einen Schritt zurück und betrachtet etwas, das nur sie sieht. #sprecher:erzaehler
+{amplatz:Eine junge Frau mit Farbe an den Händen tritt einen Schritt zurück und betrachtet etwas, das nur sie sieht.|Eine junge Frau mit Farbe an den Händen sitzt da und betrachtet etwas, das nur sie sieht.} #sprecher:erzaehler
 Samira. Ich male, und ich opfere. Beides macht Flecken. #sprecher:botSamira #stimmung:laechelt
 Ein Opfer reißt die Stellung auf wie ein Pinselstrich das Weiß. Ob es stimmt, sehe ich hinterher. #sprecher:botSamira #stimmung:laechelt
 Ich komme aus Silicon Bay und male diese Woche die Schleuse. Mein Bruder David verkauft dort Platten. Er träumt leiser als ich. #sprecher:botSamira #stimmung:laechelt
@@ -693,7 +693,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_wagner_erst ===
 ~ getroffenBotFrauWagner = true
-{amplatz:Eine Frau mit hochgekrempelten Ärmeln zählt die Münzen aus dem Waschautomaten ab, ohne aufzusehen.|Eine Frau mit hochgekrempelten Ärmeln zählt an der Kasse Wechselgeld ab, ohne aufzusehen.} #sprecher:erzaehler
+{amplatz:Eine Frau mit hochgekrempelten Ärmeln zählt die Münzen aus dem Waschautomaten ab, ohne aufzusehen.|Eine Frau mit hochgekrempelten Ärmeln zählt Wechselgeld in der hohlen Hand ab, ohne aufzusehen.} #sprecher:erzaehler
 Wagner. Die Tankstelle habe ich gepachtet, seit zwanzig Jahren. #sprecher:botFrauWagner #stimmung:laechelt
 Am Brett tausche ich ab, was mir nicht passt, und steuere ins Endspiel. Da kenne ich mich aus wie auf der Schnellstraße. #sprecher:botFrauWagner #stimmung:laechelt
 Fallen stellen? Nein. Fallen umfahre ich lieber, wie Baustellen. #sprecher:botFrauWagner #stimmung:laechelt

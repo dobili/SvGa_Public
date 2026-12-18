@@ -26,6 +26,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneGedaechtnis(kennung)
 EXTERNAL gibFund(fund)
 
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
 // capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
@@ -609,7 +611,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_arjun_erst ===
 ~ getroffenBotArjun = true
-A young man with a brown bun and big glasses, in a green checked shirt, taps a quick rhythm on the counter with his finger. #sprecher:erzaehler
+A young man with a brown bun and big glasses, in a green checked shirt, taps a quick rhythm {amplatz:on the counter|in the air} with his finger. #sprecher:erzaehler
 Arjun. I do radio. Short, long, short. I play correspondence games with people I've never seen. #sprecher:botArjun #stimmung:laechelt
 I calculate tactics like a machine. Almost never a mistake. #sprecher:botArjun #stimmung:laechelt
 My only weakness: I like it when things get sharp. Then sometimes I calculate one move too far. #sprecher:botArjun #stimmung:laechelt

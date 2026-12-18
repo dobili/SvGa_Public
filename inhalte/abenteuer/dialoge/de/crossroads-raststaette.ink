@@ -24,6 +24,9 @@ VAR held = "Du"
 // Setzt die Hülle nach der Blindpartie mit Wendell (14.12.2026).
 VAR ausgangCrossroadsBlindWendell = ""
 VAR darleneGetroffen = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
+VAR tageszeit = "tag"
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR postkarteGefunden = false
@@ -88,6 +91,7 @@ Hinter der Theke schenkt eine Frau Kaffee ein, ohne hinzusehen. #sprecher:erzaeh
 // ---------------------------------------------------------------- Darlene
 
 === darlene ===
+{not amplatz: -> darlene_unterwegs}
 {novaBitteGehoert and not lieferungFuerDolores: -> darlene_lieferung}
 {not darleneGetroffen:
     ~ darleneGetroffen = true
@@ -413,3 +417,19 @@ Am Variantentisch steht Wendell vom Spieleabend an der Hütte und wartet auf ein
     -> END
 + [„Später.“]
     -> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== darlene_unterwegs ===
+{
+- tageszeit == "morgen":
+    {darleneGetroffen:Darlene|Eine Frau mit Händen wie gegerbtes Leder} steht im Motel am runden Tisch und trinkt einen Kaffee, den sie nicht selbst gekocht hat. #sprecher:erzaehler
+    Der einzige Kaffee am Tag, den mir jemand bringt. Um sieben mach ich drüben auf. #sprecher:darlene #stimmung:laechelt
+- tageszeit == "tag":
+    {darleneGetroffen:Darlene|Eine Frau mit Händen wie gegerbtes Leder} steht draußen vor der Raststätte und streckt den Rücken. #sprecher:erzaehler
+    Fünf Minuten Luft. Dann wieder hinter die Theke. #sprecher:darlene #stimmung:laechelt
+- else:
+    {darleneGetroffen:Darlene|Eine Frau mit Händen wie gegerbtes Leder} steht im Motel am runden Tisch und zählt die Tageskasse in Häufchen. #sprecher:erzaehler
+    Feierabend. Der Laden ist zu, morgen um sieben wieder. #sprecher:darlene #stimmung:laechelt
+}
+-> END

@@ -232,7 +232,21 @@ Das kann man nicht messen. #sprecher:victor #stimmung:nachdenklich
 
 // ---------------------------------------------------------------- Rosie
 
+=== rosie_unterwegs ===
+// Tagesablauf mit Leben (16.12.2026): Der Wagen hat von neun bis neun Uhr abends offen; morgens kauft
+// Rosie auf dem Markt in der Altstadt ein, nach Feierabend steht sie noch am Hafen.
+{
+- tageszeit == "morgen":
+    Rosie steht am Marktstand in der Altstadt und hält zwei Zwiebeln gegen das Licht. #sprecher:erzaehler
+    Erst einkaufen. Der Wagen macht um neun auf, auf dem Campus. #sprecher:rosie #stimmung:laechelt
+- else:
+    Rosie steht am Hafen, die Schürze über dem Arm, und sieht aufs Wasser. #sprecher:erzaehler
+    Feierabend. Der Wagen ist zu, morgen ab neun gibt es wieder Burritos. #sprecher:rosie #stimmung:laechelt
+}
+-> END
+
 === rosie ===
+{not amplatz: -> rosie_unterwegs}
 {rosieGetroffen:
     {~Kein Burrito? Dann eben nicht.|Hier leuchtet nur meine Kochplatte.|{nadelSiliconBay > 0:Glas an der Jacke, und trotzdem hungrig?|Pass auf dich auf in der Akademie.}} #sprecher:rosie #stimmung:laechelt #musik:rosie
     -> rosie_laden
@@ -430,6 +444,18 @@ Er zieht unter der Theke eine schwere Bootsbatterie hervor. #sprecher:erzaehler
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dash_unterwegs ===
-Dash sitzt auf einer Bank weiter unten an der Straße, das Lieferrad angelehnt, und zählt sein Trinkgeld. #sprecher:erzaehler
-{tageszeit == "morgen":Gleich fängt die Schicht an. Erst noch ein Burrito von Rosie.|Schicht vorbei. Rosies Burritos schmecken auch nach Feierabend.} #sprecher:dash #stimmung:lacht
+{
+- tageszeit == "morgen":
+    Dash steht am Hafen, das Lieferrad am Poller, und sieht den Fischern beim Ausladen zu. #sprecher:erzaehler
+    Gleich fängt die Schicht an. Erst noch frische Luft. #sprecher:dash #stimmung:lacht
+- tageszeit == "tag":
+    Dash steht in der Altstadt im Schatten und trinkt aus einer Wasserflasche. #sprecher:erzaehler
+    Mittagspause. Das Rad wartet am Foodtruck. #sprecher:dash #stimmung:lacht
+- tageszeit == "abend":
+    Dash sitzt auf einer Bank weiter unten an der Straße, das Lieferrad angelehnt, und zählt sein Trinkgeld. #sprecher:erzaehler
+    Schicht vorbei. Rosies Burritos schmecken auch nach Feierabend. #sprecher:dash #stimmung:lacht
+- else:
+    Dash steht am Hafen und sieht den Lichtern auf dem Wasser zu. #sprecher:erzaehler
+    Noch eine Runde am Wasser, dann ins Bett. #sprecher:dash #stimmung:laechelt
+}
 -> END

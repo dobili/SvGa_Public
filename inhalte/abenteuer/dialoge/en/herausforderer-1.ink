@@ -84,6 +84,9 @@ VAR siegeHerausfordererLotte = 0
 VAR partienHerausfordererLotte = 0
 VAR remisHerausfordererLotte = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -101,7 +104,7 @@ VAR remisHerausfordererLotte = 0
 
 === bot_tom_erst ===
 ~ getroffenBotTom = true
-A boy looks at you as if he'd been waiting for you. #sprecher:erzaehler
+{amplatz:A boy looks at you as if he'd been waiting for you.|A boy waves at you as if he'd been looking out for you.} #sprecher:erzaehler
 I'm Tom. My grandpa Wolff showed me chess, and since Monday I know how! #sprecher:botTom #stimmung:laechelt
 My plan is really simple: all my pieces at your king. All at once. #sprecher:botTom #stimmung:laechelt
 So far it's never worked. But someday it will. #sprecher:botTom #stimmung:laechelt
@@ -200,7 +203,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_marie_erst ===
 ~ getroffenBotMarie = true
-A girl has set up a board on a crate. Every piece stands exactly in the middle of its square. #sprecher:erzaehler
+{amplatz:A girl has set up a board on a crate. Every piece stands exactly in the middle of its square.|A girl has set up a pocket board on her knees. Every piece stands exactly in the middle of its square.} #sprecher:erzaehler
 Don't bump it, please. I only just straightened them. #sprecher:botMarie #stimmung:laechelt
 I'm Marie. My grandpa Heinz says chess is tidying up with a plan. #sprecher:botMarie #stimmung:laechelt
 There's just one thing I don't get: suddenly I'm missing a piece, and I don't know where it went. #sprecher:botMarie #stimmung:laechelt
@@ -298,7 +301,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_oma_erna_erst ===
 ~ getroffenBotOmaErna = true
-An old lady stands by the pond, watching the ducks. #sprecher:erzaehler
+{amplatz:An old lady stands by the pond, watching the ducks.|An old lady smiles at you as if she had time for a chat.} #sprecher:erzaehler
 Oh, a customer! Everybody here calls me Grandma Erna, not just my grandsons Luis and Henry. #sprecher:botOmaErna #stimmung:laechelt
 I learned chess on a ship when I was young. Two weeks across the ocean, and a sailor had a board. #sprecher:botOmaErna #stimmung:laechelt
 Ever since, I've loved the fork. One knight, two victims! When I do find one, I cheer out loud. Sadly I don't find one often. #sprecher:botOmaErna #stimmung:laechelt
@@ -397,7 +400,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_luis_erst ===
 ~ getroffenBotLuis = true
-A boy stands in the middle of the lawn and doesn't move. He's evidently been thinking for a very long time. #sprecher:erzaehler
+{amplatz:A boy stands in the middle of the lawn and doesn't move.|A boy stares into space and doesn't move.} He's evidently been thinking for a very long time. #sprecher:erzaehler
 Shh. I'm thinking. Oh, you want to play? #sprecher:botLuis #stimmung:laechelt
 I'm Luis. I always protect everything. Twice. Sometimes three times. #sprecher:botLuis #stimmung:laechelt
 I still lose pieces. My brother Henry says I look but don't see anything. #sprecher:botLuis #stimmung:laechelt
@@ -495,7 +498,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-By the roadside stands a young woman with a backpack. A picture of a chess queen is stuck on it. #sprecher:erzaehler
+{amplatz:By the roadside stands a young woman with a backpack. A picture of a chess queen is stuck on it.|A young woman with a backpack sits on a bench. A picture of a chess queen is stuck on the backpack.} #sprecher:erzaehler
 Hi! I'm Clara. I go hiking, and my queen hikes with me. #sprecher:botClara #stimmung:laechelt
 Most of the time she sets off on move two, out into the open. #sprecher:botClara #stimmung:laechelt
 Usually something gets lost along the way. My friend Ronja down by the river thinks that's reckless. #sprecher:botClara #stimmung:laechelt
@@ -593,7 +596,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_onkel_bernd_erst ===
 ~ getroffenBotOnkelBernd = true
-A man in a plaid shirt wipes his hands on his trousers when he sees you. #sprecher:erzaehler
+{amplatz:A man in a plaid shirt wipes his hands on his trousers when he sees you.|A man in a plaid shirt raises a hand in greeting when he sees you.} #sprecher:erzaehler
 Well, company! I'm Bernd. The kids from the farm call me Uncle Bernd, though I'm only the neighbor. #sprecher:botOnkelBernd #stimmung:laechelt
 I like playing endgames. King and pawns, nice and calm. That's why I want to trade off whatever I can. Usually I lose something first. #sprecher:botOnkelBernd #stimmung:laechelt
 On the way there I'll happily give away a pawn now and then. My neighbor Krause says I should stick to building fences. #sprecher:botOnkelBernd #stimmung:laechelt
@@ -691,7 +694,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_frau_schulz_erst ===
 ~ getroffenBotFrauSchulz = true
-A woman in an office suit keeps checking her watch. In her other hand she holds a pocket board. #sprecher:erzaehler
+{amplatz:A woman in an office suit keeps checking her watch. In her other hand she holds a pocket board.|A woman in an office suit sits there, checking her watch again and again. In her other hand she holds a pocket board.} #sprecher:erzaehler
 Schulz, hi, quick, I'm on my break, the laundry's running. One game? #sprecher:botFrauSchulz #stimmung:laechelt
 I work for an insurance company. My daughters Marie and Lotte play too, just slower. #sprecher:botFrauSchulz #stimmung:laechelt
 At chess I'm fast too. I move before you're done. Afterward I see what I missed. #sprecher:botFrauSchulz #stimmung:laechelt
@@ -789,7 +792,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_lotte_erst ===
 ~ getroffenBotLotte = true
-A girl is holding a tin full of chess pieces in her arms, rattling it. #sprecher:erzaehler
+{amplatz:A girl is holding a tin full of chess pieces in her arms, rattling it.|A girl rattles a tin full of chess pieces.} #sprecher:erzaehler
 I'm Lotte. This is my collection. Every piece I capture goes into the tin. #sprecher:botLotte #stimmung:laechelt
 Pawns most of all. They're lying around everywhere, like shells by the creek. #sprecher:botLotte #stimmung:laechelt
 Marie tidies the pieces up, I clear them off. Once my queen was in there, but the tin was full! #sprecher:botLotte #stimmung:laechelt

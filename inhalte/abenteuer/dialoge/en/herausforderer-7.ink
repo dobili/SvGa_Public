@@ -86,6 +86,9 @@ VAR siegeHerausfordererHerrLorenz = 0
 VAR partienHerausfordererHerrLorenz = 0
 VAR remisHerausfordererHerrLorenz = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -397,7 +400,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_elias_erst ===
 ~ getroffenBotElias = true
-A man is polishing the mouthpiece of a trumpet, whistling as he works. #sprecher:erzaehler
+{amplatz:A man is polishing the mouthpiece of a trumpet, whistling as he works.|A man with a trumpet case is whistling softly to himself.} #sprecher:erzaehler
 Elias! Trumpeter from Port Delacroix. Loud and direct, and that's how I play too. #sprecher:botElias #stimmung:laechelt
 This week I'm sitting in with the Ironwood works band. We practice outside; nobody can stand it indoors. #sprecher:botElias #stimmung:lacht
 My queen charges out in front like the first solo. Straight to the king, no detours. #sprecher:botElias #stimmung:laechelt

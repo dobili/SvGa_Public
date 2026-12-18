@@ -12,6 +12,8 @@ EXTERNAL beginnePartie(begegnung)
 
 VAR held = "Du"
 VAR blindabendGesehen = false
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR ausgangWegCrossroadsPinewoodBlindPip = ""
 VAR siegeWegCrossroadsPinewoodBlindPip = 0
 VAR ausgangWegCrossroadsPinewoodBlindWendell = ""
@@ -26,6 +28,7 @@ VAR siegeWegCrossroadsPinewoodBlindGreta = 0
 // ---------------------------------------------------------------- Pip
 
 === pip ===
+{not amplatz: -> pip_unterwegs}
 {not blindabendGesehen:
     ~ blindabendGesehen = true
     At the fire in front of the hut Greta's friends sit without a board, calling out moves. Games evening, every second evening. #sprecher:erzaehler
@@ -189,3 +192,10 @@ A man in a green uniform jacket stands by the fire, hands in his pockets. #sprec
     -> END
 + [“Later.”]
     -> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== pip_unterwegs ===
+Pip is standing under a giant tree, head tipped back to see the top. #sprecher:erzaehler
+It's older than all the chess books put together. I'll be back at the huts later. #sprecher:pip #stimmung:froh
+-> END

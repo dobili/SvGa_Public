@@ -10,18 +10,23 @@ import { CompilerOptions } from "inkjs/compiler/CompilerOptions";
 import { describe, expect, it } from "vitest";
 import { Geschichte, type Dialogvariablen, type Wirkungen } from "../dialog/geschichte";
 import {
+  EINSTEIGER_STAERKE,
+  mitEinsteiger,
   mitSelbsteinschaetzung,
   OHNE_AUFGABE_HOECHSTENS,
   PUNKTE_JE_AUFGABE,
   SELBSTEINSCHAETZUNG_HOECHSTENS,
+  staerkeFuerEinsteiger,
   staerkeNachSelbsteinschaetzung,
 } from "./selbsteinschaetzung";
 import { leererAbenteuerstand } from "./spielstand";
 import { mitAppWertung } from "./wertung";
 
 const JETZT = new Date("2026-12-07T09:00:00Z");
-/** Höchstens so viele Schritte, bis die erste Partie beginnt. */
-const MAX_SCHRITTE = 80;
+/** Höchstens so viele Schritte, bis die erste Partie beginnt (mit Regelerklärung länger). */
+const MAX_SCHRITTE = 200;
+/** Erste Antwort auf „Kennst du die Regeln?“ (16.12.2026): „Ja.“ führt zu den alten Fragen. */
+const REGELN_JA = ["„Ja.“", "“Yes.”"];
 
 /** Startstärke aus den drei Teilen (en passant 0/1, Gegner 0 bis 3, gelöste Aufgaben 0 bis 2). */
 function staerkeFuer(enPassant: number, gegner: number, aufgaben: number): number {
@@ -87,6 +92,35 @@ describe("Selbsteinschätzung: Punkte und Startstärke", () => {
   });
 });
 
+describe("Einsteiger: Startstärke für Leser ohne Regelkenntnis", () => {
+  it("gibt 400 für „kennt die Regeln nicht“ und 500 für „ein bisschen“", () => {
+    expect(staerkeFuerEinsteiger(0)).toBe(400);
+    expect(staerkeFuerEinsteiger(1)).toBe(500);
+    expect(EINSTEIGER_STAERKE).toEqual([400, 500]);
+  });
+
+  it("begrenzt Unsinn auf die Stufen", () => {
+    expect(staerkeFuerEinsteiger(-3)).toBe(400);
+    expect(staerkeFuerEinsteiger(7)).toBe(500);
+    expect(staerkeFuerEinsteiger(Number.NaN)).toBe(400);
+  });
+
+  it("liegt unter dem schwächsten Ergebnis der Selbsteinschätzung", () => {
+    expect(staerkeFuerEinsteiger(1)).toBeLessThan(staerkeNachSelbsteinschaetzung(1));
+  });
+
+  it("setzt A und E bei einem neuen Stand und weicht App-Wertung und gezählten Partien", () => {
+    const neu = leererAbenteuerstand(JETZT, "Kim", null, false);
+    const geschaetzt = mitEinsteiger(neu, 0);
+    expect(geschaetzt.wertung).toBe(400);
+    expect(geschaetzt.eingangswertung).toBe(400);
+    const mitApp = leererAbenteuerstand(JETZT, "Kim", 900, false);
+    expect(mitEinsteiger(mitApp, 0)).toBe(mitApp);
+    const gespielt = { ...neu, wertungPartien: 1 };
+    expect(mitEinsteiger(gespielt, 0)).toBe(gespielt);
+  });
+});
+
 /** Die übersetzte Dachboden-Geschichte einer Sprache. */
 function dachboden(sprache: "de" | "en"): string {
   const datei = new URL(
@@ -100,38 +134,52 @@ function dachboden(sprache: "de" | "en"): string {
   );
 }
 
-/** Was ein Stück Dialog auslöst: gemeldete Punkte, begonnene Runden, Variablen am Ende. */
+/** Was ein Stück Dialog auslöst: gemeldete Punkte, Einsteigerstufen, Runden, Variablen am Ende. */
 interface Verlauf {
   readonly punkte: number[];
+  readonly einsteiger: number[];
   readonly runden: string[];
   readonly variablen: Dialogvariablen;
 }
 
-/** Spielt einen Knoten mit fester Wahl (Index, gekappt) ab. */
+/** Wahl je Schritt: fester Index (gekappt) oder eine Regel über die angebotenen Texte. */
+type Wahl = number | ((wahlen: readonly string[]) => number);
+
+/** Fester Index, aber „Ja.“ auf die Frage nach den Regeln (die alten Fragen danach). */
+function mitRegeln(wahl: number): Wahl {
+  return (wahlen) => (REGELN_JA.includes(wahlen[0] ?? "") ? 0 : Math.min(wahl, wahlen.length - 1));
+}
+
+/** Spielt einen Knoten mit fester Wahl (Index, gekappt) oder einer Wahlregel ab. */
 function spiele(
   json: string,
   knoten: string,
-  wahl: number,
+  wahl: Wahl,
   variablen: Dialogvariablen = { durchlauf: 1 },
 ): Verlauf {
   const punkte: number[] = [];
+  const einsteiger: number[] = [];
   const runden: string[] = [];
   const wirkungen = new Proxy<Wirkungen>({} as Wirkungen, {
     get: (_ziel, name) =>
       name === "schaetzeStaerke"
         ? (p: number) => punkte.push(p)
-        : name === "beginneAufgaben"
-          ? (r: string) => runden.push(r)
-          : () => undefined,
+        : name === "schaetzeEinsteiger"
+          ? (stufe: number) => einsteiger.push(stufe)
+          : name === "beginneAufgaben"
+            ? (r: string) => runden.push(r)
+            : () => undefined,
   });
   const geschichte = new Geschichte(json, wirkungen, variablen, "Kim");
   geschichte.starte(knoten);
   for (let i = 0; i < MAX_SCHRITTE; i++) {
     const schritt = geschichte.weiter();
     if (schritt.art === "ende") break;
-    if (schritt.art === "wahl") geschichte.waehle(Math.min(wahl, schritt.wahlen.length - 1));
+    if (schritt.art !== "wahl") continue;
+    const index = typeof wahl === "number" ? wahl : wahl(schritt.wahlen);
+    geschichte.waehle(Math.min(index, schritt.wahlen.length - 1));
   }
-  return { punkte, runden, variablen: geschichte.variablen() };
+  return { punkte, einsteiger, runden, variablen: geschichte.variablen() };
 }
 
 /**
@@ -141,7 +189,7 @@ function spiele(
  */
 function gespraech(sprache: "de" | "en", wahl: number, geloest: number, durchlauf = 1) {
   const json = dachboden(sprache);
-  const fragen = spiele(json, "ambrose_erwacht", wahl, { durchlauf });
+  const fragen = spiele(json, "ambrose_erwacht", mitRegeln(wahl), { durchlauf });
   const runden = [...fragen.runden];
   if (runden.length === 0) return { punkte: fragen.punkte, runden };
   const nachMatt = spiele(json, "probe_matt_danach", 0, {
@@ -174,7 +222,7 @@ describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
 
     it(`bietet eine abgebrochene Probe am Brett wieder an (${sprache})`, () => {
       const json = dachboden(sprache);
-      const fragen = spiele(json, "ambrose_erwacht", 0);
+      const fragen = spiele(json, "ambrose_erwacht", mitRegeln(0));
       expect(fragen.variablen.probeOffen).toBe(true);
       const wieder = spiele(json, "ambrose", 0, {
         ...fragen.variablen,
@@ -185,6 +233,34 @@ describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
 
     it(`fragt im Neuen Spiel+ nicht (${sprache})`, () => {
       expect(gespraech(sprache, 3, 2, 2)).toEqual({ punkte: [], runden: [] });
+    });
+
+    // Regel-Neulinge (Wunsch des Autors, 16.12.2026): „Nein.“ oder „Ein bisschen.“ öffnen das
+    // Regelmenü; „Das reicht“ und „Lieber gleich spielen“ melden die Einsteigerstufe statt Punkten.
+    it(`meldet bei „Nein“ und „Ein bisschen“ die Einsteigerstufe (${sprache})`, () => {
+      const json = dachboden(sprache);
+      for (const stufe of [0, 1]) {
+        const regel: Wahl = (wahlen) =>
+          REGELN_JA.includes(wahlen[0] ?? "") ? 2 - stufe : wahlen.length - 1;
+        const verlauf = spiele(json, "ambrose_erwacht", regel);
+        expect(verlauf.einsteiger).toEqual([stufe]);
+        expect(verlauf.punkte).toEqual([]);
+        expect(verlauf.runden).toEqual([]);
+      }
+    });
+
+    it(`erklärt alle Figuren und bietet danach die Probe an (${sprache})`, () => {
+      const json = dachboden(sprache);
+      let menue = 0;
+      const regel: Wahl = (wahlen) => {
+        if (REGELN_JA.includes(wahlen[0] ?? "")) return 2;
+        if (wahlen.length === 5) return menue++ === 0 ? 0 : 4; // Regelmenü: erst Figuren, dann genug
+        if (wahlen.length === 8) return 0; // Figurenmenü: alle der Reihe nach
+        return 0; // Probe: „Ja, zeig her.“
+      };
+      const verlauf = spiele(json, "ambrose_erwacht", regel);
+      expect(verlauf.runden).toEqual([MATT]);
+      expect(verlauf.variablen.regelnKenntnis).toBe(0);
     });
   }
 });

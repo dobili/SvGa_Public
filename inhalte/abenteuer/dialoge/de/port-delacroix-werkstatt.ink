@@ -48,10 +48,12 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Henri
 
 === henri ===
+{not amplatz: -> henri_unterwegs}
 {
 - not tiefpunktGesehen: -> henri_vorher
 - not odileHandGegeben: -> henri_vorher
@@ -361,8 +363,31 @@ Ein Laptop zwischen Hobelspänen. Auf dem Bildschirm Tonspuren in bunten Streife
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === celeste_unterwegs ===
+{
+- tageszeit == "morgen":
+    Céleste steht im Kaffeeladen, die Kopfhörer um den Hals, und wartet auf einen Kakao. #sprecher:erzaehler
+    Mein Laptop lädt in der Werkstatt. Ich lade hier. #sprecher:celeste #stimmung:laechelt
+- else:
+    Céleste sitzt draußen auf der Bank an den Gleisen, die Kopfhörer auf dem Kopf, das Skateboard unter den Füßen. #sprecher:erzaehler
+    Mein Laptop lädt in der Werkstatt. Ich auch, ein bisschen. #sprecher:celeste #stimmung:laechelt
+}
+-> END
+
 // Spieltest Akt 3 (237, 257): Der Laptop bleibt in der Werkstatt (Ansehen „laptop“); draußen sitzt
 // sie erst nach ihrer Partie (fest_wenn in tagesablaeufe.json), vorher wäre sie hier eine Fremde.
 Céleste sitzt draußen auf der Bank an den Gleisen, die Kopfhörer auf dem Kopf, das Skateboard unter den Füßen. #sprecher:erzaehler
 Mein Laptop lädt in der Werkstatt. Ich auch, ein bisschen. #sprecher:celeste #stimmung:laechelt
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== henri_unterwegs ===
+{
+- tageszeit == "morgen":
+    {henriGetroffen:Henri|Ein lachender Mann mit Lederschürze} steht im Kaffeeladen, einen Becher in der Hand. #sprecher:erzaehler
+    Ohne Kaffee stimme ich jedes Klavier einen Viertelton zu tief. Komm nachher in die Rue des Facteurs. #sprecher:henri #stimmung:lacht
+- else:
+    {henriGetroffen:Henri|Ein lachender Mann mit Lederschürze} steht beim Gebäckstand und isst ein Beignet. Puderzucker fällt auf die Schürze. #sprecher:erzaehler
+    Mittag. Die Saiten laufen nicht weg. Komm nachher in die Rue des Facteurs. #sprecher:henri #stimmung:laechelt
+}
 -> END

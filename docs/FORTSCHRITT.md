@@ -1,3 +1,62 @@
+Stand: 16.12.2026 mittags (Haupt-Chat): **0.3.224** auf beta, alle Prüfungen lokal grün (pytest
+3108, vitest 5648). Tagesablauf mit Leben vollständig: Akt 4 (S2: Summit City, Hochebene,
+Crossroads, Jahrmarkt, Pinewood, Ghost Town, Hauptstadt, Bayou, Wege); Dienstfiguren schlafen,
+Herausforderer pendeln zwischen Zuhause, Ort und Club. tagesvielfalt 0 Befunde in beiden Staffeln,
+Ausnahmen mit Grund (Kapitän, Empfangsroboter, Gäste ihrer Stunde, Seilschaft). Prüfpunkt N3495.
+
+Stand: 16.12.2026 vormittags (Haupt-Chat): **0.3.223** auf beta, alle Prüfungen lokal grün (pytest
+3108, vitest 5648). Regelerklärung bei Ambrose (S1, Wunsch des Autors): erste Frage „Kennst du die
+Regeln?“, bei Nein oder „ein bisschen“ Menü mit Gangarten, Ziel (Schach, Matt, Patt), Rochade, en
+passant an 13 animierten Brettbeispielen, Startstärke 400/500 (schaetzeEinsteiger), später jederzeit
+„Erklär mir die Regeln noch mal“. Tagesabläufe Akt 3 vollständig (S2: Desert Springs, Pelikaninsel,
+Wege, Sternwarte). Als Nächstes Akt 4 (S2).
+
+Stand: 16.12.2026 morgens (Haupt-Chat): **0.3.222** auf beta, alle Prüfungen lokal grün (pytest
+3107, vitest 5609). Grabstein ohne Namen neu (Variante B des Autors, 40 % kleiner, 8×8-Brett, Maske
+vom Verifizierer). Tagesablauf mit Leben (Auftrag des Autors 16.12.): Akt 1 und 2 vollständig (S1,
+tagesvielfalt Staffel 1 auf 0), Akt 3 Silicon Bay und Port Delacroix (S2), Dialoge mit Fassungen je
+Platz und Tageszeit; Werkzeug tagesvielfalt. Brettbeispiele animiert (S4: Züge gleiten, Zielpunkte,
+Matt rot), Einsteiger-Startstärke 400/500 (schaetzeEinsteiger) vorbereitet; die Regelerklärung bei
+Ambrose schreibt S1. Tageslicht-Test zählt Teilzeit-Enden nicht als Feierabend.
+
+Stand: 15.12.2026 abends (Haupt-Chat): **0.3.221** auf beta, alle Prüfungen lokal grün (pytest
+3104). Hotfix Ghost Town (S2): Die Grabsequenz startete endlos neu, weil der Dialog beim
+Überlandbus „Abbrechen“ an der Stelle von „Weiter“ zeigte; {rivale} am Zaun hat jetzt einen eigenen
+Abschluss, neue Prüfung selbstauftritt. „Abbrechen“ nur noch bei selbst gewählten Fahrten
+(`>abbrechbar`, eigener Knopf, S4). Jede Karte klingt (S4): Ghost Town ohne Musik, aber mit Wind,
+23 stille Karten mit Musik oder Geräusch, Dauertest test_abenteuer_kartenton. Grabstein-Mappe beim
+Autor (S3, vier Fassungen).
+
+Stand: 15.12.2026 nachmittags (Haupt-Chat): **0.3.220** auf beta, alle Prüfungen lokal grün (pytest
+3097). Neue Musik für Akt 3 (16 Stücke: Silicon Bay im 5/4, Port Delacroix als Second Line, Desert
+Springs als Western-Lope, Fähre, Bus, Wüstenzug) und Akt 4 samt Rest (15 Stücke: Summit City als
+Minimal Music, Hochebene im 7/8, Pinewood, Staubstraße, Seeufer, Arena, Crossroads, Lagerfeuer,
+Herbst als gewollter Rückblick). Ohne Hörprobe nach Freigabe des Autors eingebaut, Prüfpunkte N3480
+und N3481. A0.15 prüft jetzt 1/2, 2/3, 3/4, 1/3, 1/4; jede Schleife trägt eine Stimmung.
+
+Stand: 15.12.2026 mittags (Haupt-Chat): **0.3.219** auf beta, alle Prüfungen lokal grün (pytest
+3081). Neue Musik für Akt 2 (S4): 13 Stücke für Riverton, Ironwood und die Wege, deutlich anders als
+Akt 1 (Akkordeon, gedämpfte Trompete, Saxophon, Xylophon, Streichertremolo; Train-Beat, Polka,
+Tango, Marsch, Musette, Swing, Habanera, Ragtime); der Autor hat alle gewählt. Neue Regel Klangplan
+A0.15 mit Dauertest test_abenteuer_aktabstand (Nachbarakte unterscheiden sich). Der Autor gibt den
+Rest ohne Hörprobe frei: Akt 3 ist geliefert, Akt 4 und übrige Stücke folgen (S4), Prüfpunkte in
+AUFGABEN_AUTOR.
+
+Stand: 15.12.2026 morgens (Haupt-Chat): **0.3.218** auf beta, alle Prüfungen lokal grün (pytest
+3066). Neue Musik für Akt 1 (S4, Weg 1 gegen die Gleichförmigkeit): 17 Stücke mit eigenen
+Tonarten, Takten (6/8, 3/4, Shuffle, Reel), Harmonik und Besetzung je Ort; der Autor hat alle
+gewählt. Stimmungsregel des Autors (Klangplan A0.13, Dauertest test_abenteuer_stimmung): lange
+Aufenthalte nur freundliche Stimmung, Negatives nur kurz auf Wegen (höchstens etwa 10 Minuten).
+Als Nächstes Hörprobe Akt 2, deutlich anders als Akt 1.
+
+Stand: 14.12.2026 abends (Haupt-Chat): **0.3.217** auf beta, alle Prüfungen lokal grün (pytest
+3062). 164 selbstgezeichnete Bilder durch Gemini-Neuzeichnungen ersetzt, nach Wahl des Autors in
+drei Mappen (Vergleich Runde 1 zweifach, Spielvorschau, Runde 2 zweieinhalbfach mit Perspektive der
+Nachbarn); alle Schachbretter neu, Porträts Kellner und Postreiter. Gleiche Spielgröße über
+quelle_fein und fein, Fuß und Sortierlinie unverändert; Kollision vom Verifizierer geprüft (19 ok,
+3 angepasst: Umkleidebank, Teleskop, Verkaufsschild). Einbauliste privat in
+arbeit/gemini-neu-1412-einbau.json. Gemini-Kosten zusammen etwa 10,40 €.
+
 Stand: 14.12.2026 nachmittags (Haupt-Chat): **0.3.216** auf beta, alle Prüfungen lokal grün (pytest
 3062). Gemini-Szenenbilder Hütte (Victor-Partie, Summit City) und Saloon (Fernpartie, Ghost Town),
 Porträts von Pip, Wendell, Marisol und Elias (S3, S2). Daneben: Mappe aller selbstgezeichneten

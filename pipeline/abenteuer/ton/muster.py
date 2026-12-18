@@ -195,7 +195,8 @@ def bass_laufend(a: Abschnitt) -> list[Note]:
 def bass_zweier(a: Abschnitt) -> list[Note]:
     """Country-Zweier: Grundton auf 1, Quinte auf 3, kurz (Kontrabass, Tuba)."""
     noten = []
-    for i, zeit in enumerate(_schritte(a, 2.0 if a.taktart == 4 else 3.0)):
+    # Im 2/4 (Polka, Marsch) ein Ton je Takt, Grundton und Quinte im Wechsel.
+    for i, zeit in enumerate(_schritte(a, 2.0 if a.taktart in (2, 4) else 3.0)):
         ton = basston(a.akkord, a.lage) if i % 2 == 0 else quintbass(a.akkord, a.lage)
         noten.append(Note(ton, zeit, 1.0, a.staerke + (BETONUNG // 2 if i % 2 == 0 else 0)))
     return noten
@@ -216,6 +217,129 @@ def stoss(a: Abschnitt) -> list[Note]:
     return [Note(t, a.beginn, 0.5, a.staerke + BETONUNG) for t in lage(a.akkord, 60 + a.lage * OKTAVE, 4)]
 
 
+# ---------------------------------------------------------------- Muster für Akt 2 (15.12.2026)
+# Warum: Akt 2 soll andere Rhythmusfamilien haben als Akt 1 (Wunsch des Autors): Polka und Marsch
+# mit Nachschlag, Habanera und Tango, Banjo-Rollen auf der Gitarre.
+NACHSCHLAG_DAUER = 0.4
+# Habanera je zwei Schläge: punktierte Achtel, Sechzehntel, zwei Achtel (Grundton, Grundton, Quinte,
+# Grundton).
+HABANERA = ((0.0, 0.75, "grund"), (0.75, 0.25, "grund"), (1.0, 0.5, "quinte"), (1.5, 0.5, "grund"))
+# Vorwärtsrolle des Banjos: Daumen, Zeige-, Mittelfinger über die Saiten des Griffs.
+ROLLE = (0, 3, 5, 1, 4, 5, 2, 4)
+
+
+def nachschlag(a: Abschnitt) -> list[Note]:
+    """Akkord kurz auf jedem „und“ (Polka, Marsch, Galopp: Bläser oder Akkordeon im Nachschlag)."""
+    toene = lage(a.akkord, 64 + a.lage * OKTAVE)
+    return [Note(t, z + ACHTEL, NACHSCHLAG_DAUER, a.staerke - 4) for z in _schritte(a, 1.0) for t in toene]
+
+
+def bass_vierer(a: Abschnitt) -> list[Note]:
+    """Bass auf jedem Schlag, Grundton und Quinte im Wechsel (Tuba im Marsch und Galopp)."""
+    return [
+        Note(basston(a.akkord, a.lage) if i % 2 == 0 else quintbass(a.akkord, a.lage), z, 0.8, a.staerke)
+        for i, z in enumerate(_schritte(a, 1.0))
+    ]
+
+
+def habanera(a: Abschnitt) -> list[Note]:
+    """Habanera-Bass je zwei Schläge (Tango, langsamer Gang). Beispiel: 2/4-Takt in gis-Moll."""
+    grund, quinte = basston(a.akkord, a.lage), quintbass(a.akkord, a.lage)
+    return [
+        Note(grund if art == "grund" else quinte, start + z, d, a.staerke + (BETONUNG // 2 if z == 0 else 0))
+        for start in _schritte(a, 2.0)
+        for z, d, art in HABANERA
+    ]
+
+
+def rollen(a: Abschnitt) -> list[Note]:
+    """Banjo-Rolle in Achteln über den Gitarrengriff (Gitarre statt Banjo), Taktanfang betont."""
+    toene = _griff(a)
+    return [
+        Note(toene[ROLLE[i % len(ROLLE)] % len(toene)], z, 1.0, a.staerke + (BETONUNG // 2 if i == 0 else -3))
+        for i, z in enumerate(_schritte(a, ACHTEL))
+    ]
+
+
+# ---------------------------------------------------------------- Muster für Akt 3 (15.12.2026)
+# Warum: eigene Rhythmusfamilien für Akt 3 (Wunsch des Autors): 5/4 in Silicon Bay, Bossa nova auf
+# dem Bus, Calypso in Port Delacroix. Zeiten in Schlägen je Takt.
+FUENFER = ((0.0, 1.5), (1.5, 1.5), (3.0, 1.0), (4.0, 1.0))
+BOSSA = ((0.0, 1.5, "grund"), (1.5, 0.5, "quinte"), (2.0, 1.5, "grund"), (3.5, 0.5, "quinte"))
+TRESILLO = ((0.0, 1.5, "grund"), (1.5, 1.5, "grund"), (3.0, 1.0, "quinte"))
+
+
+def _figur(a: Abschnitt, figur: tuple[tuple[float, float, str], ...], laenge: float) -> list[Note]:
+    """Ein Bassmuster je ``laenge`` Schläge: Zeitpunkt, Dauer, Grundton oder Quinte."""
+    grund, quinte = basston(a.akkord, a.lage), quintbass(a.akkord, a.lage)
+    return [
+        Note(grund if art == "grund" else quinte, start + z, d, a.staerke + (BETONUNG // 2 if z == 0 else 0))
+        for start in _schritte(a, laenge)
+        for z, d, art in figur
+        if z < a.dauer
+    ]
+
+
+def fuenfer(a: Abschnitt) -> list[Note]:
+    """Akkord im 5/4 auf 1, „zwei und“, 4 und 5 (3 + 2 wie „Take Five“), die Zwei-und betont."""
+    toene = lage(a.akkord, 64 + a.lage * OKTAVE)
+    return [
+        Note(t, a.beginn + z, d * 0.8, a.staerke + (4 if z == 1.5 else -2))
+        for z, d in FUENFER
+        if z < a.dauer
+        for t in toene
+    ]
+
+
+def bass_fuenfer(a: Abschnitt) -> list[Note]:
+    """Bass im 5/4: Grundton auf 1, Quinte auf „zwei und“, Grundton auf 4, Quinte auf 5."""
+    figur = tuple((z, d, "grund" if i % 2 == 0 else "quinte") for i, (z, d) in enumerate(FUENFER))
+    return _figur(a, figur, float(a.taktart))
+
+
+def bossa(a: Abschnitt) -> list[Note]:
+    """Bossa-nova-Bass: punktierte Viertel Grundton, Achtel Quinte, zweimal je 4/4-Takt."""
+    return _figur(a, BOSSA, 4.0)
+
+
+def tresillo(a: Abschnitt) -> list[Note]:
+    """Tresillo-Bass (3 + 3 + 2 Achtel) für Calypso: Grundton, Grundton, Quinte."""
+    return _figur(a, TRESILLO, 4.0)
+
+
+# ---------------------------------------------------------------- Muster für Akt 4 (15.12.2026)
+# Warum: eigene Rhythmen für Akt 4 (Wunsch des Autors): Minimal-Ostinato in Summit City und 7/8 auf
+# der Hochebene. Im 7/8 zählt ein Schlag eine Achtel (Taktart 7, Tempo in Achteln).
+OSTINATO = (0, 2, 1, 3, 2, 1)
+SIEBEN = ((0.0, 2.0), (2.0, 2.0), (4.0, 3.0))
+
+
+def ostinato(a: Abschnitt) -> list[Note]:
+    """Minimal-Ostinato in Achteln über den Griff (1 – 5 – 3 – 8 – 5 – 3 …), gleichmäßig leise."""
+    toene = _griff(a)
+    return [
+        Note(toene[OSTINATO[i % len(OSTINATO)] % len(toene)], z, ACHTEL, a.staerke + (4 if i == 0 else 0))
+        for i, z in enumerate(_schritte(a, ACHTEL))
+    ]
+
+
+def sieben(a: Abschnitt) -> list[Note]:
+    """Akkord im 7/8 auf den Gruppen 2 + 2 + 3 (in Achteln), die erste Gruppe betont."""
+    toene = lage(a.akkord, 64 + a.lage * OKTAVE)
+    return [
+        Note(t, a.beginn + z, d * 0.8, a.staerke + (4 if z == 0 else -2))
+        for z, d in SIEBEN
+        if z < a.dauer
+        for t in toene
+    ]
+
+
+def bass_sieben(a: Abschnitt) -> list[Note]:
+    """Bass im 7/8: Grundton, Quinte, Grundton auf den Gruppen 2 + 2 + 3."""
+    figur = tuple((z, d, "quinte" if i == 1 else "grund") for i, (z, d) in enumerate(SIEBEN))
+    return _figur(a, figur, float(a.taktart))
+
+
 MUSTER: dict[str, Muster] = {
     "wiegen": wiegen,
     "stoss": stoss,
@@ -231,4 +355,15 @@ MUSTER: dict[str, Muster] = {
     "bass_wechsel": bass_wechsel,
     "bass_laufend": bass_laufend,
     "bass_zweier": bass_zweier,
+    "nachschlag": nachschlag,
+    "bass_vierer": bass_vierer,
+    "habanera": habanera,
+    "rollen": rollen,
+    "fuenfer": fuenfer,
+    "bass_fuenfer": bass_fuenfer,
+    "bossa": bossa,
+    "tresillo": tresillo,
+    "ostinato": ostinato,
+    "sieben": sieben,
+    "bass_sieben": bass_sieben,
 }

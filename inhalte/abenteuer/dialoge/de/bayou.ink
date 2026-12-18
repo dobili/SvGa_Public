@@ -15,6 +15,8 @@ EXTERNAL gibFund(kennung)
 
 // Plausibilität Nebenquests (11.12.2026): Nebel nur morgens (Theron: „Morgens, wenn der Nebel liegt“); die App setzt tageszeit.
 VAR tageszeit = "tag"
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR hatGummistiefel = false
 VAR theronGetroffen = false
 VAR varianteNebelschachGelernt = false
@@ -36,6 +38,7 @@ VAR finchFiguren = 0
 VAR abschiedGesehen = false
 
 === theron ===
+{not amplatz: -> theron_unterwegs}
 {theronGetroffen: -> theron_alltag}
 ~ theronGetroffen = true
 Am Bootssteg liegt ein flaches Luftboot mit einem riesigen Propeller. Ein Mann mit Sonnenbrille winkt. #sprecher:erzaehler
@@ -120,6 +123,7 @@ Das Luftboot bringt dich zurück zum Kai von Port Delacroix. #sprecher:erzaehler
 // Ambroses Seite (Begegnung bayou.hausboot).
 
 === pepe ===
+{not amplatz: -> pepe_unterwegs}
 {
 - hausbootErledigt: -> pepe_danach
 - ausgangBayouHausboot != "" and ausgangBayouHausboot != "abgebrochen": -> pepe_nach_partie
@@ -241,5 +245,31 @@ An der Reuse am Steg hängt ein kleiner Fink aus Blech. Zwischen den Maschen ste
     Unter dem Bauern ist ein Feld eingebrannt. #sprecher:erzaehler
 - else:
     Unter dem Bauern ist ein Feld eingebrannt. Wer versteckt Schachfiguren in Fischreusen? #sprecher:ambrose #stimmung:ueberrascht
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== theron_unterwegs ===
+{
+- tageszeit == "tag":
+    {theronGetroffen:Theron|Ein Mann mit Sonnenbrille} steht in der Krebshütte am Tisch und schält Flusskrebse. #sprecher:erzaehler
+    Mittag. Krebse schälen ist wie Nebelschach: Man fühlt mehr, als man sieht. #sprecher:theron #stimmung:laechelt
+- else:
+    {theronGetroffen:Theron|Ein Mann mit Sonnenbrille} steht am anderen Ende des Stegs und sieht dem Abendnebel zu. #sprecher:erzaehler
+    Der Propeller schläft. Morgen früh im Nebel wieder. #sprecher:theron #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== pepe_unterwegs ===
+{
+- tageszeit == "morgen":
+    {pepeGetroffen:Pépé|Ein alter Mann} steht beim Ruderboot und kippt Regenwasser aus einer Dose. #sprecher:erzaehler
+    Das Boot leckt seit vierzig Jahren. Ich auch. Nachher am Hausboot. #sprecher:pepe #stimmung:bitter
+- else:
+    {pepeGetroffen:Pépé|Ein alter Mann} steht in der Krebshütte und isst Maisbrot aus der Hand. #sprecher:erzaehler
+    Mittag. Danach wieder am Hausboot. #sprecher:pepe #stimmung:bitter
 }
 -> END

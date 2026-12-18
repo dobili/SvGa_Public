@@ -11,6 +11,8 @@ from pipeline.abenteuer.ton.satzplan import Satz
 from pipeline.abenteuer.ton.stuecke import (
     akt4_ambrose,
     akt4_finale,
+    akt4_gipfel,
+    akt4_land,
     akt4_motive,
     akt4_summit,
     akt4_treffen,
@@ -19,7 +21,9 @@ from pipeline.abenteuer.ton.stuecke import (
 )
 
 STUECKE: tuple[Satz, ...] = (
+    *akt4_land.STUECKE,
     *akt4_wege.STUECKE,
+    *akt4_gipfel.STUECKE,
     *akt4_summit.STUECKE,
     *akt4_treffen.STUECKE,
     *akt4_ambrose.STUECKE,

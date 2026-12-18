@@ -1,6 +1,9 @@
 """Akt 3, Wüste und Desert Springs: Wüstenzug, Ortsthema, Clubkampf gegen Mira, Mira und der Held,
 Nacht am Motel.
 
+Seit 15.12.2026 (Akt 3 mit eigenem Klang, Klangplan A0.16) stehen die Ortsfassungen in
+akt3_sand.py; hier bleiben die Köpfe (Zitate in Akt 4) und die Musik der Figuren.
+
 Warum: Desert Springs ist trocken, hell und tröstlich (Klangplan 3A1), mit viel Raum zwischen den
 Tönen; das Ortsthema steht in E-Dur, der Tonart der offenen Gitarre. Seit der Umstellung auf A0
 (Etappe Akt 3, 22.11.2026) hat es einen Kopf (H E' Dis H | Cis), Form A A' B A' offen, drei Spuren
@@ -18,10 +21,6 @@ Tönen kann der Satzplan nicht schreiben), das Windspiel ein leises Glockenspiel
 """
 
 from pipeline.abenteuer.ton.satzplan import Satz, Stimme, Teil
-from pipeline.abenteuer.ton.stuecke.maple import FORM as MAPLE_FORM
-from pipeline.abenteuer.ton.stuecke.maple import GEGEN_ANHEBUNG, mit_spuren
-from pipeline.abenteuer.ton.stuecke.maple import MELODIE_TEILE as MAPLE_MELODIE
-from pipeline.abenteuer.ton.stuecke.maple import teile as maple_teile
 
 TONART = "E"
 OBEN = 1
@@ -45,33 +44,6 @@ MIRA_AKKORDE = "I ii | I ii | I | V"
 HELD = "2:1 3:1 5:2 | 2:1 3:1 5:1 6:1 | 5:1 3:1 2:1 1:4 r:1"
 HELD_AKKORDE = "V | V vi7 | I | I"
 
-_WUESTE_STIMMEN, _WUESTE_SPUREN = mit_spuren(
-    (
-        Stimme("gitarre", "zupfen", 0.75, -0.3, 0.5, 0, 38),
-        Stimme("kontrabass", "bass_grund", 0.45, 0.0, 0.5, 1, 36),
-    ),
-    (
-        Stimme("egitarre", "melodie", 0.8, 0.2, 0.6, OBEN, 52, MAPLE_MELODIE),
-        Stimme("gitarre", "melodie", 0.65 * GEGEN_ANHEBUNG, 0.0, 0.5, 0, 46, nur("b")),
-    ),
-    # Das Windspiel spielt die Farbstimme von Maple Falls, leise und hoch.
-    (Stimme("glockenspiel", "noten", 0.3, 0.3, 0.6, OBEN, 30, kennung="farbe"),),
-)
-WEG_WUESTE = Satz(
-    "weg.wueste",
-    "Wüstenzug",
-    "G",
-    70,
-    4,
-    maple_teile(),
-    MAPLE_FORM,
-    _WUESTE_STIMMEN,
-    akt=AKT,
-    spuren=_WUESTE_SPUREN,
-    zusatz="farbe",
-    beschreibung="Weit, leer: das Thema von Maple Falls langsam, Slide-Gitarre, viel Hall, ein Windspiel.",
-)
-
 # --- Desert Springs (A0, Etappe Akt 3): Kopf H E' Dis H | Cis H Gis ---
 # Der Quartsprung hinauf ist das Kennzeichen; die Linie fällt in Schritten. Ohne Pausen: Mit Pausen
 # und langen Tönen der Slide-Gitarre schwankte die Lautheit zu stark (LRA über 5, A0.6).
@@ -88,133 +60,8 @@ B = Teil(
 WINDSPIEL_1 = "r:4 | r:2.5 5':0.25 1'':0.25 6':1 | r:4 | r:1 3':0.25 5':0.25 2':0.5 r:2"
 WINDSPIEL_2 = "r:4 | r:3 6':0.25 5':0.25 3':0.5 | r:4 | r:2 2':0.25 3':0.25 5':1.5"
 WIND = {"a": WINDSPIEL_1, "a2": WINDSPIEL_2, "b": f"{WINDSPIEL_1} | {WINDSPIEL_2}", "a3": WINDSPIEL_1}
-DESERT_TEILE = {
-    name: Teil(teil.akkorde, teil.melodie, {"wind": WIND[name]})
-    for name, teil in (("a", A), ("a2", A2), ("b", B), ("a3", A_OFFEN))
-}
-FORM = ("a", "a2", "b", "a3")
-MELODIE_TEILE = nur("a", "a2", "a3")
 WIND_STIMME = (Stimme("glockenspiel", "noten", 0.3, 0.4, 0.55, OBEN, 30, kennung="wind"),)
 
-
-def _desert(kennung: str, titel: str, tempo: float, spuren: tuple, text: str) -> Satz:
-    """Eine Fassung des Ortsthemas in drei Spuren (Zusatz: das Windspiel)."""
-    stimmen, gruppen = mit_spuren(*spuren)
-    return Satz(
-        kennung,
-        titel,
-        TONART,
-        tempo,
-        4,
-        DESERT_TEILE,
-        FORM,
-        stimmen,
-        akt=AKT,
-        spuren=gruppen,
-        zusatz="farbe",
-        beschreibung=text,
-    )
-
-
-def _melodie(instrument: str, staerke: int, hall: float) -> tuple[Stimme, ...]:
-    """Melodie in A, die Gitarre antwortet im B-Teil (lauter, A0.6)."""
-    return (
-        Stimme(instrument, "melodie", 0.65, 0.15, hall, OBEN, staerke, MELODIE_TEILE),
-        Stimme("gitarre", "melodie", 0.48 * GEGEN_ANHEBUNG, -0.1, hall, 0, staerke - 6, nur("b")),
-    )
-
-
-DESERT_SPRINGS = _desert(
-    "desertSprings",
-    "Desert Springs",
-    72,
-    (
-        (
-            Stimme("gitarre", "halten", 0.85, -0.3, 0.45, 0, 40),
-            Stimme("gitarre", "zupfen", 0.5, 0.25, 0.4, 0, 34),
-            Stimme("kontrabass_pizz", "bass_grund", 0.6, 0.0, 0.3, 1, 48),
-        ),
-        _melodie("egitarre", 52, 0.5),
-        WIND_STIMME,
-    ),
-    "Trocken, hell, tröstlich: der Kopf auf der Slide-Gitarre, ein Akkord je Takt, ein Windspiel.",
-)
-DESERT_SPRINGS_NACHT = _desert(
-    "desertSprings.nacht",
-    "Desert Springs, Nacht",
-    # 64 statt 58: Bei langsamem Tempo stehen die einzelnen Anschläge als Spitzen heraus (A0.6).
-    64,
-    (
-        (
-            Stimme("gitarre", "halten", 0.8, -0.3, 0.55, 0, 38),
-            Stimme("gitarre", "zupfen", 0.55, 0.25, 0.5, 0, 34),
-            Stimme("kontrabass_pizz", "bass_grund", 0.55, 0.0, 0.4, 1, 44),
-        ),
-        _melodie("egitarre", 46, 0.6),
-        WIND_STIMME,
-    ),
-    "Nacht: dieselbe Melodie langsam, leise gezupft, viel Hall, das Windspiel.",
-)
-# Innen (Garage, Antiquariat): die Melodie auf der Mundharmonika, leise gezupft darunter (gezupft
-# allein stand jeder Anschlag als Spitze heraus, A0.6).
-DESERT_SPRINGS_INNEN = _desert(
-    "desertSprings.innen",
-    "Desert Springs, drinnen",
-    84,
-    (
-        (
-            Stimme("gitarre", "zupfen", 0.8, -0.25, 0.3, 0, 42),
-            Stimme("kontrabass_pizz", "bass_grund", 0.6, 0.0, 0.25, 1, 46),
-        ),
-        _melodie("mundharmonika", 48, 0.3),
-        WIND_STIMME,
-    ),
-    "Drinnen: das Thema von Desert Springs auf der Mundharmonika, leise gezupft darunter.",
-)
-
-# --- Clubkampf gegen Mira: Steigerung des Kampfthemas von Akt 3 (akt3_siliconbay.py) ---
-# Derselbe Kopf, aber mit der reinen 4 wie in Miras Motiv (sie kennt den fremden Ton nicht); im
-# B-Teil liegt der Held ruhig darunter; Miras Motiv auf der Ukulele ist die Steigerung.
-KAMPF_KOPF = "3:1/2 5:1/2 4:1/2 5:1/2 2':1 r:1 | 2':3/4 1':1/4 5:1 r:1/2 4:1/2 5:1"
-KAMPF_A = Teil("I | IV | I | V", f"{KAMPF_KOPF} | 3:1/2 5:1/2 4:1/2 2:1/2 3:1 r:1 | 2:2 7,:2")
-KAMPF_A2 = Teil("I | IV | ii V | I", f"{KAMPF_KOPF} | 6:1/2 5:1/2 4:1/2 2:1/2 7,:2 | 1:4")
-KAMPF_OFFEN = Teil("I | IV | ii | V7", f"{KAMPF_KOPF} | 6:1/2 5:1/2 4:1/2 2:1/2 7,:2 | 2:1 3:1 4:1 7,:1")
-KAMPF_B = Teil(
-    "V | I | V | IV | I | V | I | V7",
-    "2:2 3:2 | 5:4 | 2:2 3:2 | 5:2 6:2 | 5:2 3:2 | 2:2 1:2 | 1:4 | 2:2 7,:2",
-)
-STILL_ACHT = " | ".join(["r:4"] * 8)
-MIRA_LINIE = {"a": MIRA, "a2": MIRA, "b": STILL_ACHT, "a3": MIRA}
-KAMPF_TEILE = {
-    name: Teil(teil.akkorde, teil.melodie, {"mira": MIRA_LINIE[name]})
-    for name, teil in (("a", KAMPF_A), ("a2", KAMPF_A2), ("b", KAMPF_B), ("a3", KAMPF_OFFEN))
-}
-_KAMPF_STIMMEN, _KAMPF_SPUREN = mit_spuren(
-    (
-        Stimme("gitarre", "schlagen", 0.55, -0.3, 0.15, 0, 46),
-        Stimme("kontrabass_pizz", "bass_laufend", 0.75, 0.0, 0.15, 1, 60),
-        Stimme("schlagwerk", "klatschen", 0.4, 0.3, 0.15, staerke=56),
-    ),
-    (
-        Stimme("gitarre", "melodie", 0.8, 0.2, 0.2, OBEN, 62, MELODIE_TEILE),
-        Stimme("cello", "melodie", 0.7 * GEGEN_ANHEBUNG, -0.15, 0.3, 0, 54, nur("b")),
-    ),
-    (Stimme("ukulele", "noten", 0.55, 0.0, 0.2, OBEN, 56, kennung="mira"),),
-)
-DESERT_SPRINGS_CLUBKAMPF = Satz(
-    "desertSprings.clubkampf",
-    "Desert Springs, Clubkampf",
-    TONART,
-    144,
-    4,
-    KAMPF_TEILE,
-    FORM,
-    _KAMPF_STIMMEN,
-    akt=AKT,
-    spuren=_KAMPF_SPUREN,
-    zusatz="steigerung",
-    beschreibung="Sturm gegen Ruhe: Kampfthema mit der reinen 4, der Held im B-Teil, Miras Motiv steigert.",
-)
 
 # --- Nach „Atme“: Miras Motiv und der Held im selben Tempo ---
 MIRA_HELD_AKKORDE = "V | V | I | Imaj7"
@@ -238,6 +85,7 @@ MIRA_HELD = Satz(
         Stimme("schlagwerk", "klatschen", 0.25, 0.3, 0.2, staerke=42, teile=nur("m2")),
     ),
     akt=AKT,
+    stimmung="entschlossen",
     beschreibung="Zäh und schön: Miras Motiv und das Thema des Helden miteinander, im selben Tempo.",
 )
 
@@ -258,15 +106,11 @@ MOTEL_NACHT = Satz(
         Stimme("gitarre", "melodie", 0.65, 0.25, 0.45, OBEN, 40, nur("held")),
     ),
     akt=AKT,
+    stimmung="vertraeumt",
     beschreibung="Weit, leer, zärtlich: Slide-Gitarre allein, darüber leise das Thema des Helden.",
 )
 
 STUECKE = (
-    WEG_WUESTE,
-    DESERT_SPRINGS,
-    DESERT_SPRINGS_NACHT,
-    DESERT_SPRINGS_INNEN,
-    DESERT_SPRINGS_CLUBKAMPF,
     MIRA_HELD,
     MOTEL_NACHT,
 )

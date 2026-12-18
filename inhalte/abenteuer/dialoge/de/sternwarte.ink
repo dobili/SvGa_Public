@@ -110,6 +110,12 @@ Lucía sitzt draußen auf der Felsnase auf einer Bank, die Sternkarte auf den Kn
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ngata_unterwegs ===
-Dr. Ngata sitzt draußen auf der Bank an der Felsnase, das Funkgerät leise gestellt auf dem Schoß. #sprecher:erzaehler
-Chile meldet sich später. Bis dahin gehört der Himmel uns. #sprecher:ngata #stimmung:laechelt
+{
+- tageszeit == "tag":
+    Dr. Ngata steht draußen an der Felsnase bei einem flachen Stein und isst ein Brot, das Funkgerät am Gürtel. #sprecher:erzaehler
+    Mittag. Chile schläft jetzt. Um eins bin ich wieder in der Kuppel. #sprecher:ngata #stimmung:laechelt
+- else:
+    Dr. Ngata sitzt draußen auf der Bank an der Felsnase, das Funkgerät leise gestellt auf dem Schoß. #sprecher:erzaehler
+    Chile meldet sich später. Bis dahin gehört der Himmel uns. #sprecher:ngata #stimmung:laechelt
+}
 -> END

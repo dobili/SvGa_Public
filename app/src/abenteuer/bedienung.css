@@ -212,6 +212,24 @@
   margin: calc(var(--raster) * 3) 0 0 auto;
 }
 
+/* „Abbrechen“ beim Warten auf eine selbst gewählte Fahrt: klein, gestrichelt, auf der Gegenseite
+   von „Weiter“ (Befund S2, 15.12.2026), damit gewohntes Tippen nicht abbricht. */
+.abenteuer-dialog-abbrechen {
+  display: block;
+  min-height: 44px;
+  margin: calc(var(--raster) * 3) 0 0 auto;
+  padding: 0 calc(var(--raster) * 2);
+  border: 1px dashed var(--gold);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--creme);
+  font-size: calc(var(--groesse) * 0.85);
+}
+
+[data-steuerkreuz="links"] .abenteuer-dialog-abbrechen {
+  margin: calc(var(--raster) * 3) auto 0 0;
+}
+
 .abenteuer-dialog-text[data-weiter="ja"] {
   cursor: pointer;
 }

@@ -88,6 +88,9 @@ VAR siegeHerausfordererHolger = 0
 VAR partienHerausfordererHolger = 0
 VAR remisHerausfordererHolger = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -105,7 +108,7 @@ VAR remisHerausfordererHolger = 0
 
 === bot_dennis_erst ===
 ~ getroffenBotDennis = true
-A man in the farmhouse kitchen glances thoughtfully over at a small board with a position set up on it. #sprecher:erzaehler
+{amplatz:A man in the farmhouse kitchen glances thoughtfully over at a small board with a position set up on it.|A man looks thoughtfully at a small pocket board with a position set up on it.} #sprecher:erzaehler
 Dennis. I make plans, at the board and around the house. Otherwise nothing gets finished here. #sprecher:botDennis #stimmung:laechelt
 My kids are out on the quay. Philipp counts pawns, Svenja dreams of sacrifices, and I keep the two of them together. #sprecher:botDennis #stimmung:laechelt
 I place my pieces well and avoid the mess. Only the little tricks I sometimes see too late. #sprecher:botDennis #stimmung:nachdenklich
@@ -203,7 +206,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_mara_erst ===
 ~ getroffenBotMara = true
-In the gauge house a woman is entering numbers into a thick notebook without looking up. #sprecher:erzaehler
+{amplatz:In the gauge house a woman is entering numbers into a thick notebook without looking up.|A woman is entering numbers into a thick notebook without looking up.} #sprecher:erzaehler
 Mara. I measure the river here. Every day, mark by mark. #sprecher:botMara #stimmung:nachdenklich
 At the board I secure everything first. Then I think about what I actually want. #sprecher:botMara #stimmung:laechelt
 My little sister Erika is cycling up the river all the way to Cedar Creek, as if there were no brakes. One of us has to be careful. #sprecher:botMara #stimmung:laechelt
@@ -301,7 +304,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_erik_erst ===
 ~ getroffenBotErik = true
-A young woman with an orange bun, glasses and a green T-shirt shifts impatiently from one foot to the other. #sprecher:erzaehler
+{amplatz:A young woman with an orange bun, glasses and a green T-shirt shifts impatiently from one foot to the other.|A young woman with an orange bun, glasses and a green T-shirt sits there, tapping her foot impatiently.} #sprecher:erzaehler
 Erika! Quick, quick. I'm hiking up the river and just taking a short break here. #sprecher:botErik #stimmung:lacht
 Same at the board: move, attack, straight at your king. I often don't see your threats while I'm at it. #sprecher:botErik #stimmung:laechelt
 My big sister Mara measures the river in the gauge house in Riverton. She says I should brake. I never brake. #sprecher:botErik #stimmung:lacht
@@ -403,7 +406,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 // vor der Vorstellung; die läuft beim nächsten Ansprechen.
 === bot_opa_heinz_brief ===
 ~ briefHeinzZugestellt = true
-An old man in a skipper's cap takes the letter and holds it at arm's length so he can read the writing. #sprecher:erzaehler
+{amplatz:An old man in a skipper's cap takes the letter and holds it at arm's length so he can read the writing.|An old man in a skipper's cap takes the letter, puts on his glasses and still holds it at arm's length.} #sprecher:erzaehler
 “To the Skipper of the Margarethe, Lockport.” The Margarethe? That was my great-grandfather's barge! #sprecher:botOpaHeinz #stimmung:ueberrascht
 As he reads, he runs his finger along under the lines. #sprecher:erzaehler
 “Forty crates of maple chessmen, for the merchants in New Orleans. Store dry. On arrival one crate was missing.” #sprecher:botOpaHeinz #stimmung:nachdenklich
@@ -512,7 +515,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_leyla_erst ===
 ~ getroffenBotLeyla = true
-Behind the shop's game table a woman is setting up pieces as if showing a child a fork. #sprecher:erzaehler
+{amplatz:Behind the shop's game table a woman is setting up pieces as if showing a child a fork.|A woman is setting up pieces on a pocket board as if showing a child a fork.} #sprecher:erzaehler
 Welcome to “Bim Bum”. I'm Leyla. Costumes, games and chess, everything that's fun. #sprecher:botLeyla #stimmung:lacht
 I see tactics quickly, the way other people see colors. Fork, skewer, pin, bam, when there is one. #sprecher:botLeyla #stimmung:laechelt
 Only when things get quiet do I lose the thread. My husband Simon plays in the pavilion in the evenings, he looks for the beautiful moves. I find the fast ones. #sprecher:botLeyla #stimmung:laechelt
@@ -610,7 +613,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_simon_erst ===
 ~ getroffenBotSimon = true
-A man in the pavilion gazes at the water and moves his lips as if reciting a poem. #sprecher:erzaehler
+{amplatz:A man in the pavilion gazes at the water and moves his lips as if reciting a poem.|A man sits there moving his lips as if reciting a poem.} #sprecher:erzaehler
 Simon. I play here because moves sound more beautiful under a roof with a view of the water. #sprecher:botSimon #stimmung:laechelt
 I look for the beautiful combination. If it isn't there, I play it anyway. #sprecher:botSimon #stimmung:lacht
 My wife Leyla runs the toy shop on Main Street. She sees which combinations work. I see which ones would be beautiful. #sprecher:botSimon #stimmung:nachdenklich
@@ -708,7 +711,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
-A young man is muttering moves to himself and counting them off on his fingers. #sprecher:erzaehler
+{amplatz:A young man is muttering moves to himself and counting them off on his fingers.|A young man leafs through a notebook full of openings, muttering moves to himself.} #sprecher:erzaehler
 Luca. I study in the city and I'm spending the holidays with my aunt. Out here it's quiet enough to study. #sprecher:botLuca #stimmung:laechelt
 I've studied lots of openings and know early on what I want. #sprecher:botLuca #stimmung:laechelt
 It's just that the longer the game goes, the less of it is in my notebooks. Then I sometimes lose the thread. #sprecher:botLuca #stimmung:nachdenklich
@@ -806,7 +809,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_holger_erst ===
 ~ getroffenBotHolger = true
-A sturdy man in the barn wipes his hands on his trousers and nods to you. #sprecher:erzaehler
+{amplatz:A sturdy man in the barn wipes his hands on his trousers and nods to you.|A sturdy man wipes his hands on his trousers and nods to you.} #sprecher:erzaehler
 Holger. Farmer here by the canal, for as long as I can remember. #sprecher:botHolger #stimmung:laechelt
 I play without preferences, the way you learn it in the village. I make the usual mistakes, some small, some bigger. #sprecher:botHolger #stimmung:laechelt
 My twin brother Lars is foreman at the quarry behind Ironwood. We play exactly as strong as each other. He's only a minute older and tells everyone. #sprecher:botHolger #stimmung:lacht

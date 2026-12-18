@@ -16,7 +16,7 @@ import { mitLebendschach } from "../regeln/lebendschach";
 import { geschenkImDurchlauf } from "../regeln/durchlauf";
 import { mitFund } from "../regeln/funde";
 import { bezahle } from "../regeln/muenzen";
-import { mitSelbsteinschaetzung } from "../regeln/selbsteinschaetzung";
+import { mitEinsteiger, mitSelbsteinschaetzung } from "../regeln/selbsteinschaetzung";
 import { wendeWirkungenAn } from "../regeln/quests";
 import type { Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
@@ -177,6 +177,12 @@ export function dialogwirkungen(k: Wirkungskontext): Wirkungen {
     schaetzeStaerke: (punkte) => {
       const aktuell = k.stand();
       const geschaetzt = mitSelbsteinschaetzung(aktuell, punkte);
+      if (geschaetzt !== aktuell) k.schreibe(geschaetzt);
+    },
+    // Einsteiger (16.12.2026): Start 400 oder 500, wer die Regeln gerade erst lernt.
+    schaetzeEinsteiger: (stufe) => {
+      const aktuell = k.stand();
+      const geschaetzt = mitEinsteiger(aktuell, stufe);
       if (geschaetzt !== aktuell) k.schreibe(geschaetzt);
     },
     setzeZustand: (gegner, faktor, grund) => mitWirkung({ art: "zustand", gegner, faktor, grund }),

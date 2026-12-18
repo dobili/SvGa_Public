@@ -6,7 +6,61 @@ Figur nach Regel 1 am Platz). Neue Funde erst beheben (Fassung mit ``amplatz``, 
 ``tageszeit`` in Ink, ``fest_wenn`` im Ablauf), sonst hier mit Grund eintragen.
 """
 
+_ORTSNEUTRAL = (
+    "Tagesablauf mit Leben (16.12.2026): Die Zeile beschreibt nur die Person (Kleidung, Geste, ein Ding, "
+    "das sie bei sich trägt) oder einen Gedanken des Helden, keinen Ort; sie stimmt an jedem Platz des "
+    "Ablaufs."
+)
 GEPRUEFT: dict[str, str] = {
+    "einstieg:botDavid:herausforderer-6.bot_david_erst": _ORTSNEUTRAL,
+    "einstieg:botGuenter:herausforderer-6.bot_guenter_erst": _ORTSNEUTRAL,
+    "einstieg:botHerrHartmann:herausforderer-6.bot_herr_hartmann_erst": _ORTSNEUTRAL,
+    "einstieg:botIgor:herausforderer-6.bot_igor_erst": _ORTSNEUTRAL,
+    "einstieg:botMiriam:herausforderer-6.bot_miriam_erst": _ORTSNEUTRAL,
+    "einstieg:botWgmTanaka:herausforderer-8.bot_wgm_tanaka_erst": _ORTSNEUTRAL,
+    "einstieg:botFiona:herausforderer-7.bot_fiona_erst": _ORTSNEUTRAL,
+    "einstieg:botHerrKuehn:herausforderer-7.bot_herr_kuehn_erst": _ORTSNEUTRAL,
+    "einstieg:botOle:herausforderer-9.bot_ole_erst": _ORTSNEUTRAL,
+    "einstieg:botDefne:herausforderer-7.bot_defne_erst": _ORTSNEUTRAL,
+    "einstieg:botFrauSommer:herausforderer-7.bot_frau_sommer_erst": _ORTSNEUTRAL,
+    "einstieg:botJuna:herausforderer-7.bot_juna_erst": _ORTSNEUTRAL,
+    "einstieg:botMelek:herausforderer-9.bot_melek_erst": _ORTSNEUTRAL,
+    "einstieg:botAmaya:herausforderer-7.bot_amaya_erst": _ORTSNEUTRAL,
+    "einstieg:botFrauProfReich:herausforderer-8.bot_frau_prof_reich_erst": _ORTSNEUTRAL,
+    "einstieg:botHerrLorenz:herausforderer-7.bot_herr_lorenz_erst": _ORTSNEUTRAL,
+    "einstieg:botGmNovak:herausforderer-8.bot_gm_novak_erst": _ORTSNEUTRAL,
+    "einstieg:botGmOkoro:herausforderer-8.bot_gm_okoro_erst": _ORTSNEUTRAL,
+    "einstieg:botImBecker:herausforderer-8.bot_im_becker_erst": _ORTSNEUTRAL,
+    "einstieg:botImLindgren:herausforderer-8.bot_im_lindgren_erst": _ORTSNEUTRAL,
+    "einstieg:botOpaWalter:herausforderer-10.bot_opa_walter_erst": _ORTSNEUTRAL,
+    "einstieg:botDoktorFalk:herausforderer-8.bot_doktor_falk_erst": _ORTSNEUTRAL,
+    "einstieg:botTrainerMaier:herausforderer-8.bot_trainer_maier_erst": _ORTSNEUTRAL,
+    "einstieg:botBastian:herausforderer-9.bot_bastian_erst": _ORTSNEUTRAL,
+    "einstieg:botBodo:herausforderer-spass.bot_bodo_erst": _ORTSNEUTRAL,
+    "einstieg:botHerrYilmaz:herausforderer-9.bot_herr_yilmaz_erst": _ORTSNEUTRAL,
+    "einstieg:botKiki:herausforderer-spass.bot_kiki_erst": _ORTSNEUTRAL,
+    "einstieg:botOnkelOtto:herausforderer-spass.bot_onkel_otto_erst": _ORTSNEUTRAL,
+    "einstieg:botTanteHilde:herausforderer-spass.bot_tante_hilde_erst": _ORTSNEUTRAL,
+    "einstieg:botFmDuarte:herausforderer-10.bot_fm_duarte_erst": _ORTSNEUTRAL,
+    "einstieg:botFrauHoffmann:herausforderer-10.bot_frau_hoffmann_erst": _ORTSNEUTRAL,
+    "einstieg:botGmBerglund:herausforderer-10.bot_gm_berglund_erst": _ORTSNEUTRAL,
+    "einstieg:botGmIvanova:herausforderer-10.bot_gm_ivanova_erst": _ORTSNEUTRAL,
+    "einstieg:botImKraft:herausforderer-10.bot_im_kraft_erst": _ORTSNEUTRAL,
+    "einstieg:botMats:herausforderer-10.bot_mats_erst": _ORTSNEUTRAL,
+    "einstieg:botNora:herausforderer-9.bot_nora_erst": _ORTSNEUTRAL,
+    "einstieg:botOmaIlse:herausforderer-9.bot_oma_ilse_erst": _ORTSNEUTRAL,
+    "einstieg:botTarik:herausforderer-9.bot_tarik_erst": _ORTSNEUTRAL,
+    "einstieg:botWimOkafor:herausforderer-10.bot_wim_okafor_erst": _ORTSNEUTRAL,
+    "einstieg:trey:bullies.trey_wieder": _ORTSNEUTRAL,
+    "einstieg:sloane:bullies.sloane_wieder": _ORTSNEUTRAL,
+    "einstieg:kip:bullies.kip_ansprechen": (
+        "Tagesablauf mit Leben (16.12.2026): Kip, Trey und Sloane ziehen zusammen; mittags stehen "
+        "alle drei am Café in der Innenstadt, abends am Brunnen vor der Arena, je auf Nachbarfeldern. "
+        "Die Zeile beschreibt nur Kip und die beiden anderen, keinen Ort."
+    ),
+    "einstieg:brick:bullies.brick_wieder": _ORTSNEUTRAL,
+    "einstieg:mika:bullies.mika_wieder": _ORTSNEUTRAL,
+    "einstieg:rae:bullies.rae_nach_sieg_bully": _ORTSNEUTRAL,
     "schwenk:sam:maple-falls-clubraum.sam_partie_danach": (
         "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "
         "(sam_partie über den Einstieg sam, amplatz), die Rückmeldung folgt ohne Zeitsprung am selben Brett."

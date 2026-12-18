@@ -100,10 +100,12 @@ VAR wegGhostCapitalTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Abe am Leuchtturm
 
 === abe ===
+{not amplatz: -> abe_unterwegs}
 {abeGetroffen:
     {~Bei Sturm suchen die Kapitäne das Licht. Bei dir ist es die Mitte.|Der Turm ist hundert Jahre alt, die Stufen auch. Ich zähle sie jeden Tag.|Viel Glück in der Arena. Bring den König in den Hafen.} #sprecher:abe #stimmung:laechelt
     -> abe_angebot
@@ -599,6 +601,22 @@ Ein kleines Fährterminal mit einem Fahrplan unter Glas. Die Fähre fährt zweim
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === odette_unterwegs ===
-Odette Finch sitzt auf einer Bank am Seeufer, eine Decke über den Knien, und streut Brotkrumen ins Gras. Ein Fink wartet schon. #sprecher:erzaehler
-Setz dich ruhig. Der See ist groß genug für zwei. #sprecher:odette #stimmung:laechelt
+{
+- tageszeit == "morgen":
+    Odette Finch steht am Seeufer, die Hosenbeine hochgekrempelt, und lockt mit Brotkrumen einen Fink. #sprecher:erzaehler
+    Morgens kommen die Finken zuerst. Um neun bin ich am Leuchtturm. #sprecher:odette #stimmung:laechelt
+- tageszeit == "tag":
+    Odette Finch steht an einem flachen Felsen und isst ein Butterbrot. Ein Fink pickt die Krümel. #sprecher:erzaehler
+    Mittag. Der Fink und ich teilen. #sprecher:odette #stimmung:laechelt
+- else:
+    Odette Finch sitzt auf einer Bank am Seeufer, eine Decke über den Knien, und streut Brotkrumen ins Gras. Ein Fink wartet schon. #sprecher:erzaehler
+    Setz dich ruhig. Der See ist groß genug für zwei. #sprecher:odette #stimmung:laechelt
+}
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== abe_unterwegs ===
+{abeGetroffen:Abe|Ein alter Mann in Wärterjacke} steht am Seeufer und sieht zum Leuchtturm hinüber, die Hände auf dem Rücken. #sprecher:erzaehler
+Mittag. Um zwei bin ich wieder am Turm. #sprecher:abe #stimmung:laechelt
 -> END

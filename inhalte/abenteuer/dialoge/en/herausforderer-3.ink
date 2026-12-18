@@ -84,6 +84,9 @@ VAR siegeHerausfordererElla = 0
 VAR partienHerausfordererElla = 0
 VAR remisHerausfordererElla = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -101,7 +104,7 @@ VAR remisHerausfordererElla = 0
 
 === bot_herr_krause_erst ===
 ~ getroffenBotHerrKrause = true
-A man with a hammer on his belt is inspecting the farm's fences. #sprecher:erzaehler
+{amplatz:A man with a hammer on his belt is inspecting the farm's fences.|A man with a hammer on his belt is looking around the farmyard.} #sprecher:erzaehler
 Krause. I build fences, here on the farm and on the board, unlike Bernd next door. #sprecher:botHerrKrause #stimmung:laechelt
 Castle early, pawns in front, fence closed. Then wait. #sprecher:botHerrKrause #stimmung:laechelt
 I don't like attacking. While I'm waiting, though, I sometimes miss what comes over the fence. #sprecher:botHerrKrause #stimmung:laechelt
@@ -199,7 +202,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_lina_erst ===
 ~ getroffenBotLina = true
-A girl stands at attention like a soldier and salutes you with her hand at her forehead. #sprecher:erzaehler
+{amplatz:A girl stands at attention like a soldier and salutes you with her hand at her forehead.|A girl snaps to attention like a soldier and salutes you with her hand at her forehead.} #sprecher:erzaehler
 Lina, at your service! My pawns march forward. Always. #sprecher:botLina #stimmung:laechelt
 Castling? Nah. My king stays in the middle and watches. #sprecher:botLina #stimmung:laechelt
 He's surprised sometimes. So is my father Rolf, back in the woods. #sprecher:botLina #stimmung:laechelt
@@ -297,7 +300,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_pia_erst ===
 ~ getroffenBotPia = true
-A young woman twirls a chess queen between her fingers like a lucky charm. #sprecher:erzaehler
+{amplatz:A young woman twirls a chess queen between her fingers like a lucky charm.|A young woman sits there twirling a chess queen between her fingers like a lucky charm.} #sprecher:erzaehler
 I'm Pia. This is my queen. She's the best piece on the board, and she knows it. #sprecher:botPia #stimmung:laechelt
 When the path is clear, she attacks. Boom. Against strong players it is rarely clear. #sprecher:botPia #stimmung:laechelt
 Jakob always wants to trade her off. Sometimes I trade her myself by accident. And when someone chases her away, I forget what I wanted. #sprecher:botPia #stimmung:laechelt
@@ -395,7 +398,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_yusuf_erst ===
 ~ getroffenBotYusuf = true
-A young man looks over at the canal as if he were already counting the rings his pebbles are about to make. #sprecher:erzaehler
+{amplatz:A young man looks over at the canal as if he were already counting the rings his pebbles are about to make.|A young man turns a flat pebble between his fingers as if he were already counting the rings on the water.} #sprecher:erzaehler
 Hey. Yusuf. I like to calculate short and fast. Two moves, three moves, bam. #sprecher:botYusuf #stimmung:laechelt
 When I see a combination, I play it right away, just like my cousin Derya. I just don't see as many as I'd like. #sprecher:botYusuf #stimmung:laechelt
 Pawn structure? Endgame? Boring. I want things to go bang. #sprecher:botYusuf #stimmung:laechelt
@@ -493,7 +496,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_svenja_erst ===
 ~ getroffenBotSvenja = true
-A young woman looks at the barge in the canal and smiles as if she'd had an idea. #sprecher:erzaehler
+{amplatz:A young woman looks at the barge in the canal and smiles as if she'd had an idea.|A young woman sits there smiling as if she'd had an idea.} #sprecher:erzaehler
 Hi. Svenja. I'm dreaming of the great sacrifice. #sprecher:botSvenja #stimmung:laechelt
 Rook gone, queen gone, and in the end mate with the knight. That's my dream. #sprecher:botSvenja #stimmung:laechelt
 My brother Philipp counts coins; I count dreams. Usually I'm one move short at the end. #sprecher:botSvenja #stimmung:laechelt
@@ -591,7 +594,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_philipp_erst ===
 ~ getroffenBotPhilipp = true
-A young man in a vest is counting coins from one hand into the other. #sprecher:erzaehler
+{amplatz:A young man in a vest is counting coins from one hand into the other.|A young man in a vest sits there counting coins from one hand into the other.} #sprecher:erzaehler
 Philipp, pleased to meet you. I manage the lock fees. Every coin counts. #sprecher:botPhilipp #stimmung:laechelt
 Chess is just the same. A pawn is a coin. Whoever has more is richer. #sprecher:botPhilipp #stimmung:laechelt
 My sister Svenja gives pieces away; I never do. I never turn down a pawn that's offered to me. #sprecher:botPhilipp #stimmung:laechelt
@@ -689,7 +692,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_frau_albrecht_erst ===
 ~ getroffenBotFrauAlbrecht = true
-A lady with loose white hair in a dark red blouse turns from the pavilion to you, as if she had just been studying a painting. #sprecher:erzaehler
+{amplatz:A lady with loose white hair in a dark red blouse turns from the pavilion to you, as if she had just been studying a painting.|A lady with loose white hair in a dark red blouse sits there and looks up at you, as if she had just been studying a painting.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Montag stehen Bildschirmtische im Pavillon; sie schwärmt
 // dann von dem, was war.
 {rivertonMontagGesehen:Albrecht, pleased to meet you. It was so pretty, the pavilion. Now it only glows.|Albrecht, pleased to meet you. Isn't it pretty, the pavilion?} #sprecher:botFrauAlbrecht #stimmung:laechelt
@@ -789,7 +792,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_ella_erst ===
 ~ getroffenBotElla = true
-A young woman with a short red bob takes out a notebook and writes moves in it, neatly one below the other. #sprecher:erzaehler
+{amplatz:A young woman with a short red bob takes out a notebook and writes moves in it, neatly one below the other.|A young woman with a short red bob sits there, takes out a notebook and writes moves in it, neatly one below the other.} #sprecher:erzaehler
 I'm Ella. I play completely normally, no tricks. With all the mistakes you make when you're starting out. #sprecher:botElla #stimmung:laechelt
 My coach, Mrs. Albrecht, says I'm a good yardstick. Whoever beats me has gotten better. #sprecher:botElla #stimmung:laechelt
 I write down every game, Jakob's and Pia's too. That way you can see who's improving. #sprecher:botElla #stimmung:laechelt

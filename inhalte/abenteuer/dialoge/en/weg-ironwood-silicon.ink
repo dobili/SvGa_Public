@@ -69,8 +69,10 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 VAR ablauf = "szene"
 === kowalczyk ===
+{not amplatz: -> kowalczyk_unterwegs}
 {kowalczykGetroffen:
     {~Nobody parks in Silicon Bay. Everything drives itself there.|Pieces out first. Then the queen.|I'm heading on in a minute. Nine hours to the coast.} #sprecher:kowalczyk #stimmung:laechelt
     -> END
@@ -460,4 +462,20 @@ Warm up again, then we'll go live. I'm here till my battery dies. #sprecher:kiki
 === kiki_unterwegs ===
 {ablauf == "nacht": Kiki sits on a bench outside the rest stop, green beanie pulled low, scrolling through the comments.|Kiki sits on a bench by the glass bridge, the ring light folded up beside her, drinking a soda.} #sprecher:erzaehler
 Stream's off. The chat's asleep. Almost. #sprecher:kiki #stimmung:lacht
+-> END
+
+// Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
+// (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
+=== kowalczyk_unterwegs ===
+{
+- tageszeit == "morgen":
+    {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing at the coffee machine in the service building, waiting for her second cup. #sprecher:erzaehler
+    The first cup is for the eyes. The second's for the head. #sprecher:kowalczyk #stimmung:laechelt
+- tageszeit == "tag":
+    {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing at a table in the service building, eating a sausage out of her hand. #sprecher:erzaehler
+    Lunch. Then I drive on. Or not. #sprecher:kowalczyk #stimmung:laechelt
+- else:
+    {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing by the tyres in the wash bay, giving one a testing kick. #sprecher:erzaehler
+    Evenings I check the tyres. Nine hours to the coast, I don't want surprises. #sprecher:kowalczyk #stimmung:neutral
+}
 -> END

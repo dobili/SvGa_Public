@@ -272,10 +272,12 @@ export function Dialog({
         >
           {zeile?.text ?? ""}
         </p>
-        {abbrechen ? (
+        {/* Nur bei selbst gewählten Fahrten (`>abbrechbar`, Befund S2 15.12.2026): eigener Knopf auf
+          der Gegenseite von „Weiter“, damit gewohntes Tippen nicht abbricht. */}
+        {abbrechen && (
           <button
             type="button"
-            className="abenteuer-dialog-weiter"
+            className="abenteuer-dialog-abbrechen"
             data-testid="abenteuer-dialog-abbrechen"
             onClick={() => {
               abbrechen();
@@ -285,7 +287,8 @@ export function Dialog({
           >
             {tSpiel("dialog.abbrechen")}
           </button>
-        ) : schritt.art === "wahl" ? (
+        )}
+        {schritt.art === "wahl" ? (
           <div className="abenteuer-dialog-wahlen">
             {schritt.wahlen.map((wahl, i) => (
               <button

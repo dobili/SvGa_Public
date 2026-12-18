@@ -26,6 +26,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneGedaechtnis(kennung)
 EXTERNAL gibFund(fund)
 
+// Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz (regeln/ortstreue.ts).
+VAR amplatz = true
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
 // capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
@@ -609,7 +611,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_arjun_erst ===
 ~ getroffenBotArjun = true
-Ein junger Mann mit braunem Dutt und großer Brille im grünen Karohemd tippt mit dem Finger einen schnellen Takt auf die Theke. #sprecher:erzaehler
+Ein junger Mann mit braunem Dutt und großer Brille im grünen Karohemd tippt mit dem Finger einen schnellen Takt {amplatz:auf die Theke|in die Luft}. #sprecher:erzaehler
 Arjun. Ich funke. Kurz, lang, kurz. Ich spiele Fernpartien mit Leuten, die ich nie gesehen habe. #sprecher:botArjun #stimmung:laechelt
 Ich rechne Taktik wie eine Maschine. Fast nie ein Fehler. #sprecher:botArjun #stimmung:laechelt
 Meine einzige Schwäche: Ich mag es, wenn es scharf wird. Dann rechne ich manchmal einen Zug zu weit. #sprecher:botArjun #stimmung:laechelt

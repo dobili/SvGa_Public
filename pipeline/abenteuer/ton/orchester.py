@@ -204,4 +204,38 @@ ORCHESTER = {
         0.6,
         "Pfeifenorgel, leises Register",
     ),
+    # Akt 2 (15.12.2026): Streicher im Tremolo (Bahn, Wasser, Eisen), eigene Farbe gegen Akt 1.
+    "violinen_trem": Instrument(
+        VSCO,
+        "Strings/Violin Section/Trem",
+        rf"_Trem_{TON}_v{STUFE_ZIFFER}",
+        2,
+        0.4,
+        "Violinen (Gruppe), Tremolo",
+    ),
+    "bratschen_trem": Instrument(
+        VSCO,
+        "Strings/Viola Section/trem",
+        rf"_trem_{TON}_v{STUFE_ZIFFER}_rr1",
+        2,
+        0.4,
+        "Bratschen (Gruppe), Tremolo",
+    ),
+    "celli_trem": Instrument(
+        VSCO,
+        "Strings/Cello Section/trem",
+        rf"^trem_{TON}_v{STUFE_ZIFFER}_1",
+        2,
+        0.4,
+        "Celli (Gruppe), Tremolo",
+    ),
+    # Seit 15.12.2026 (Akt 2): lange, gestimmte Töne aus den SFZ-Proben, angelegt von akkordeon.py.
+    "akkordeon": Instrument(
+        "freepats",
+        "akkordeon",
+        rf"akk_{TON}\.wav",
+        1,
+        0.15,
+        "Knopfakkordeon (FreePats, Hohner, CC0)",
+    ),
 }

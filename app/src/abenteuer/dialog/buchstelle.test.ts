@@ -23,7 +23,23 @@ const BEGRIFFE = new Set(GLOSSAR.eintraege.map((e) => e.begriff));
 // Ohne Buchstelle: Springerfarbe (Merkregel), Gästebuch (Gedächtnisstellung im Nachspiel),
 // Königsrennen und Räuberschach (Schachvarianten, die das Buch nicht behandelt; Jo in Akt 1, Priya
 // in Akt 2, 12.12.2026).
-const OHNE_BUCH = ["springerfarbe", "gaestebuch", "koenigsrennen", "raeuberschach"];
+// Gangarten der Figuren aus Ambroses Regelerklärung (16.12.2026): Das Glossar hat keinen Eintrag
+// für König, Dame usw., und die Abbildungen 0.4 bis 0.9 zeigen sie ohne Könige (keine legale
+// Stellung für die Prüfung „gleiche Stellung“); Schach, Matt, Patt, Rochade, en passant und
+// Umwandlung führen über ihren Glossarbegriff ins Buch.
+const OHNE_BUCH = [
+  "springerfarbe",
+  "gaestebuch",
+  "koenigsrennen",
+  "raeuberschach",
+  "regelKoenig",
+  "regelDame",
+  "regelTurm",
+  "regelLaeufer",
+  "regelSpringer",
+  "regelBauer",
+  "regelBauerSchlagen",
+];
 
 /**
  * Beispiele der Kartenlehre (anbindung/Kartenlehre.tsx, 6.12.2026) heißen wie ihre Karte, nicht wie

@@ -579,6 +579,74 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Spiel, Akt 1: Maple Falls (Einzug, Haus, Park, Club)
 
+- [ ] N3487. **Ambrose erklärt die Regeln (16.12.2026, Schach-Abenteuer, dein Wunsch „Wer die
+      Regeln nicht kennt, soll trotzdem spielen können“):** Schon umgesetzt, Widerspruch genügt.
+      Fang ein neues Spiel an (Hauptmenü › Neues Spiel) und geh auf den Dachboden. Wenn Ambrose
+      erwacht ist, fragt er zuerst: „Kennst du die Regeln? Weißt du, wie die Figuren ziehen?“ mit den
+      Antworten „Ja.“, „Ein bisschen.“, „Nein.“.
+      1. Wähle **„Nein.“**: Neben dem alten Brett erscheint ein Brett aus Licht, und ein Menü: „Wie
+         ziehen die Figuren?“ (dann jede Figur einzeln oder „Alle der Reihe nach“), „Was ist das
+         Ziel?“ (Schach, Schachmatt, Patt), „Was ist die Rochade?“, „Was ist en passant?“ und „Das
+         reicht, lass uns weitermachen.“ Geh jede Erklärung durch: Zu jeder Zeile zeigt das Brett die
+         Stellung. Erst erscheinen Punkte auf den Feldern, auf die die Figur ziehen darf, mit der
+         nächsten Zeile gleitet sie sichtbar auf ihr Feld (beim Bauern auch Doppelschritt, Schlagen
+         und Umwandlung, bei der Rochade König und Turm, bei en passant verschwindet der geschlagene
+         Bauer). Beim Matt sieht man den König, der nicht mehr wegkann (rot markiert).
+      2. Nach „Das reicht“ fragt er: „Willst du es selbst versuchen?“ Mit „Lieber gleich spielen.“
+         geht es direkt zur ersten Partie; deine Startstärke ist dann 400 (bei „Ein bisschen.“ 500).
+      3. Neues Spiel mit **„Ja.“**: Ambrose fragt nach Rochade und en passant (bei „Nein“ erklärt er
+         sie am Brett), dann wie bisher nach deinen Gegnern und lässt dich zwei Matt-Aufgaben lösen.
+      4. Später kannst du ihn im Gespräch auf dem Dachboden oder am Brett im Zimmer jederzeit mit
+         „Erklär mir die Regeln noch mal.“ fragen; im Neuen Spiel+ gibt es beim Wiedersehen „Erklär
+         mir erst die Regeln.“.
+      Prüfe: Sind die Erklärungen für ein Kind verständlich und kurz genug? Stimmt jede Bewegung
+      auf dem Brett zum Satz? **Antwort:** „N3487 ok“ oder Unterpunkt mit Notiz, etwa „N3487.1:
+      Springer zu schnell“.
+
+- [ ] N3486. **Tagesabläufe Akt 1 und 2: niemand steht mehr den ganzen Tag herum (16.12.2026,
+      Schach-Abenteuer, dein Auftrag „Jede Figur hat einen logischen Tagesablauf“):** Schon
+      umgesetzt, Widerspruch genügt. Jede benannte Figur in Maple Falls, Cedar Creek, Riverton,
+      Lockport, Ironwood, am Kürbishof, im Steinbruch und auf den Wegen dazwischen hat jetzt
+      mindestens drei Plätze auf zwei Karten. Spricht man sie abseits ihres Stammplatzes an, sagt
+      sie eine kurze, passende Fassung („Mittagspause …“) statt des Satzes von ihrem Stammplatz.
+      Wer für die Geschichte gebraucht wird, bleibt an seinem Platz, bis der Moment vorbei ist
+      (Mama zu Hause, Mr. Kettering an der Haltestelle, Oma Ruth beim ersten Besuch, alle
+      Questfiguren). Wo du wen findest (Stunden der Spieluhr):
+      - **Maple Falls:** Mama holt von 15 bis 17 Uhr die Post vor dem Haus. Skater Jo isst um 12
+        Uhr im Diner und sitzt ab 18 Uhr auf einer Bank im Park. Hector macht um 14 Uhr eine
+        Pause am Parkrand, um 15 Uhr vor der Tür des Diners. Lily und Owen sind von 12 bis 14 Uhr
+        im Park. Die Herausforderer: Tom mittags im Park, nachmittags bei Opa Wolffs Hecke; Wolff
+        isst um 11 Uhr im Diner und sitzt abends im Park; Oma Erna isst um 13 Uhr im Diner und
+        sitzt abends auf der Bank am Schulweg; Luca lernt morgens im Park und isst abends im
+        Diner; Luis und Henry sind mittags auf der Straße bei der Schule.
+      - **Cedar Creek:** Mrs. Okafor isst um 12 Uhr auf der Bank am Bahnhof, Mr. Boateng liest um
+        12 Uhr Zeitung in der Bibliothek, Mr. Dunmore isst um 12 Uhr auf der Bank. Rosa wartet
+        von 10 bis 12 Uhr im Waschsalon auf ihre Wäsche, die Zwillinge lesen dort von 12 bis 14
+        Uhr Comics. Mr. Kettering isst um 11 Uhr am Platz und liest um 15 Uhr im Lesesaal. Die
+        Kinder unter den Herausforderern gehen mittags in Bibliothek, Waschsalon oder Drechslerei.
+      - **Wege Akt 1:** Ada isst um 12 Uhr am Flussweg, Mr. Pratt um 13 Uhr auf der Bank an der
+        Landstraße, die Gegnerin sitzt mittags am Zedernpfad. Mrs. Fenwick geht von 13 bis 15 Uhr
+        zum Bahndamm, der Schaffner isst um 12 Uhr im Zedernwald. Tessa läuft wie bisher mit der
+        Geschichte.
+      - **Riverton:** Die Clique (Zane, Dante, Jojo) ist von 9 bis 13 Uhr in der Bahnhofshalle,
+        von 13 bis 16 Uhr vor dem Handyladen und von 16 bis 20 Uhr vor dem Bahnhof. Slick ist von
+        14 bis 18 Uhr im Pavillon. Tamsin schaut von 12 bis 14 Uhr im Spielwarenladen. Pops macht
+        um 13 Uhr Pause vor dem Bahnhof und um 22 Uhr auf dem Bahnsteig. Die Herausforderer
+        wechseln zwischen Straße, Bahnhofshalle, Pavillon und Spielwarenladen; Leyla isst um 12
+        Uhr draußen, Mara steht um 12 Uhr vor dem Pegelhaus.
+      - **Lockport, Kanalweg, Steinbruch, Kürbishof:** Imogen und der Schiffer essen um 12 Uhr im
+        Gasthaus und sitzen ab 19 Uhr noch dort. Die Herausforderer kommen mittags oder abends
+        ins Gasthaus; Dennis arbeitet nachmittags vor dem Bauernhaus. Mr. Dale ist von 12 bis 14
+        Uhr in der Scheune. Lars isst mittags auf der Bank in der Grube. Auf dem Kürbishof gehen
+        Walt, Clover, Oma Miller und die beiden Herausforderer über den Hof; Oma Miller schläft
+        jetzt von 5 bis 8 Uhr.
+      - **Ironwood:** Edna isst um 12 Uhr neben ihrem Fenster und sitzt abends im Museum. Oma Ruth
+        sitzt von 14 bis 16 Uhr auf einer Bank in der Sonne (erst nach dem Besuch mit dem Foto).
+        Die Herausforderer wechseln zwischen Werkstatt, Museum, Wohnungen und den Bänken draußen.
+      Prüfe nebenbei beim Spielen: Wirkt ein Tag unlogisch (jemand an einem Ort, der nicht zu ihm
+      passt), sagt eine Figur etwas, das nicht zu ihrem Platz passt, oder fehlt dir jemand, wenn du
+      ihn für die Geschichte brauchst? **Antwort:** „N3486 ok“ oder Figur, Uhrzeit und was stört.
+
 - [ ] N2904. **Maple Falls ansehen, Rest (27.11. bis 3.12.2026, 0.3.87):** Gartentore, Fahrrad,
       Diner-Fliesen, Dachboden und Park-Wasser hat Claude im Spiel fotografiert und für gut
       befunden. Offen für dich nur noch: (1) Vor einem Tier, das du verscheuchen kannst, passt die
@@ -677,9 +745,51 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Widerspruch genügt) und der Hocker; der Platz im Südosten von Silicon Bay (Sitzinseln,
       Infostelen, Fahrradständer); im Antiquariat Bahnhofsuhr und Wartebank.
       **Antwort:** „N2811 ok“, „Fenster zurück“ oder Ort und was stört.
+- [ ] N3480. **Akt 3, neue Musik ohne Hörprobe (15.12.2026, Schach-Abenteuer):** Schon eingebaut,
+      Widerspruch genügt. Wie bei Akt 1 und 2 hat Akt 3 einen eigenen Klang, deutlich anders als
+      Akt 2 (Blech, Polka, Marsch) und Akt 1 (Walzer, 6/8, Flöte). Neu vertont: Silicon Bay (Stadt,
+      Nacht, Akademie, Clubkampf) im 5/4-Takt mit FM-Piano, die ♯4 liegt oben; der Bus nach
+      Silicon Bay als Bossa nova; Port Delacroix als Second Line aus New Orleans mit Kneipenklavier
+      und Tuba, nachts als Ballade mit Violinen, innen als Calypso mit Orgel; die Fähre als
+      Barkarole mit Cello und Schiffsglocke; Desert Springs als Western mit Hufschlag und E-Gitarre,
+      nachts ein Cowboy-Walzer mit Bratschen, innen Boom-Chick mit Fagott; der Clubkampf in Desert
+      Springs im 5/4; der Wüstenzug in Moll; dazu Rosies Wagen als Calypso und Miss Odiles Tanz als
+      Second Line. Hör beim Durchspielen: Erkennst du die Köpfe der Orte noch? Wird dir etwas auf
+      Dauer zu viel (5/4, Hufschlag)? Klingt irgendwo etwas zu traurig, wo man länger bleibt?
+      **Antwort:** „N3480 ok“ oder Ort und was stört.
 
 ### Spiel, Akt 4: Summit City bis Capital Arena
 
+- [ ] N3481. **Akt 4, neue Musik ohne Hörprobe (15.12.2026, Schach-Abenteuer):** Schon eingebaut,
+      Widerspruch genügt. Akt 4 klingt deutlich anders als Akt 3 (5/4, Bossa, Western) und Akt 1.
+      Neu vertont: Summit City (Stadt, Nacht, Lernen) als Minimal Music mit einem Klavierostinato,
+      die Akkorde steigen in Quinten wie der Quintenturm; der Clubkampf in Summit City und die
+      Vorrunde in der Arena mit Motorik (gerader Puls); die Hochebene im 7/8 mit Ukulele, nachts
+      mit Akkordeon; die Fahrt zur Hochebene mit Saxophon über Motorik, im B-Teil das Thema des
+      Helden; Pinewood als Skiffle; die Staubstraße mit gedämpfter Trompete über einem fallenden
+      Bass; das Seeufer als Gospel mit Horn; Arena und Crossroads in Des-Dur; das Lagerfeuer mit
+      Akkordeon statt Flöte. Der Herbst in Maple Falls klingt bewusst wie Maple Falls in Akt 1, nur
+      Gitarre. Hör beim Durchspielen: Erkennst du die Köpfe noch? Wird dir das Ostinato in Summit
+      City oder der 7/8 auf der Hochebene auf Dauer zu viel? Klingt irgendwo etwas zu traurig, wo
+      man länger bleibt? **Antwort:** „N3481 ok“ oder Ort und was stört.
+- [ ] N3482. **Ghost Town: keine Musik, aber Wind (15.12.2026, Schach-Abenteuer, dein Befund „In
+      Ghost Town keine Musik mehr“):** Schon umgesetzt, Widerspruch genügt. Ghost Town bleibt mit
+      Absicht ohne Musik (so will es die Geschichte), war aber ganz still. Jetzt hörst du draußen
+      Wind in den Brettern, eine schlagende Tür und den rollenden Busch, nachts dazu Grillen; im
+      Saloon Wind durchs Dach und Stimmen hinter der Wand; in den übrigen Häusern leisen Wind. Dazu
+      bekamen 23 weitere stille Karten die Musik ihres Orts oder ein Geräusch (etwa Steinbruch,
+      Sternwarte, Pelikaninsel, Jahrmarkt, die Läden in Silicon Bay). Hör hin: Ist Ghost Town so
+      richtig leer und unheimlich? **Antwort:** „N3482 ok“, „Ghost Town mit Musik“ oder Ort und was
+      stört.
+- [ ] N3483. **Startstärke für Leser, die die Regeln nicht kennen (16.12.2026, Schach-Abenteuer,
+      dein Nachtrag zur Regelerklärung):** Schon umgesetzt, Widerspruch genügt. Sagt der Leser bei
+      Ambrose auf dem Dachboden, er kenne die Regeln gar nicht, startet er mit 400 statt mit dem
+      bisher schwächsten Wert der Selbsteinschätzung; „ein bisschen“ ergibt 500. Tiefer geht es
+      nicht sinnvoll: Unter 400 spielt die Engine nicht mehr erkennbar schwächer, und Gegner mit
+      Abschlag (Zane, Juno) stehen dann schon an der untersten Stufe. Die Frage im Dialog schreibt
+      die Sitzung, die Ambroses Regelerklärung baut. Probier es mit einem neuen Spielstand: Sind
+      Zane, Juno und Ambroses erste Partie für jemanden, der gerade die Gangart lernt, schaffbar?
+      **Antwort:** „N3483 ok“, „tiefer“ oder „höher“ mit Gegner.
 - [ ] N2658. **Akt 4, Schwierigkeit:** Sperre am Diner vor der Bergstraße (Zoe, Endspiel mit einem
       Bauern mehr gewinnen, Remis zählt als Fehlversuch): zu schwer?
       **Rückmeldung:** „N2658 ok“ oder eine Notiz.
@@ -1511,3 +1621,20 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Dunmore deshalb geschrieben („Jetzt hat mir sein Junge geschrieben, Slick … Dach hat er,
       schreibt er“). Schon umgesetzt, Widerspruch genügt; dann suche ich einen anderen Anlass.
       **Antwort:** „N3452 ok“ oder „N3452: Notiz“.
+- [ ] N3495. **Tagesablauf mit Leben, Akt 3 und 4 (Schach-Abenteuer):** Alle Figuren in Silicon
+      Bay, Port Delacroix, Desert Springs, auf der Pelikaninsel, der Sternwarte, in Summit City, auf
+      der Hochebene, in Crossroads, auf dem Jahrmarkt, im Pinewood Camp, in Ghost Town, im Bayou, in
+      der Hauptstadt und auf den Wegen dazwischen haben jetzt einen Tag: morgens woanders (Kaffee,
+      Einkauf, Post), mittags Pause an einem anderen Ort, abends Feierabend, nachts zu Hause oder
+      im Bett. Herausforderer spielen nachmittags im Club ihres Orts. So prüfst du es: Such dir drei
+      Figuren aus (Vorschlag: Miss Odile in Port Delacroix, Dot in Desert Springs, Haraldsen in
+      Summit City). Besuch sie morgens, mittags und abends (die Uhr läuft mit der Spielzeit; du
+      erkennst sie am Licht: morgens hell, ab etwa 17 Uhr dunkler, nachts der Nachtschleier; die
+      Figuren wechseln beim Betreten einer Karte). Steht die Figur an einem plausiblen Ort, und
+      passt ihr Satz dazu (etwa „Um neun schließe ich die Halle auf“ morgens im Kaffeeladen)? Dazu
+      eine Stichprobe: Sprich eine Figur an, wenn sie gerade nicht an ihrem Platz ist. Sie sagt dir,
+      wo und wann du sie findest. Für Partien und Aufträge, die gerade dran sind, bleibt die Figur
+      immer an ihrem Platz. Bewusst ohne festen Tag: der Kapitän der Fähre (Dienst am Steuer), der
+      Empfangsroboter in Silicon Bay und die Gäste, die nur zu ihrer Stunde kommen (Drachentisch in
+      Summit City, Steintisch auf der Hochebene, Blindschach-Abend bei Greta).
+      **Antwort:** „N3495 ok“ oder „N3495: Notiz“.

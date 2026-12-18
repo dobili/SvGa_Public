@@ -84,6 +84,9 @@ VAR siegeHerausfordererElla = 0
 VAR partienHerausfordererElla = 0
 VAR remisHerausfordererElla = 0
 
+// Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Die App setzt beim Ansprechen, ob der
+// Bot an seinem Szenenplatz steht (amplatz); abseits beschreibt die erste Zeile nicht den Platz.
+VAR amplatz = true
 // ---------------------------------------------------------------- gemeinsam
 
 === function ambroseFehlt() ===
@@ -101,7 +104,7 @@ VAR remisHerausfordererElla = 0
 
 === bot_herr_krause_erst ===
 ~ getroffenBotHerrKrause = true
-Ein Mann mit einem Hammer am Gürtel mustert die Zäune des Hofs. #sprecher:erzaehler
+{amplatz:Ein Mann mit einem Hammer am Gürtel mustert die Zäune des Hofs.|Ein Mann mit einem Hammer am Gürtel sieht sich auf dem Hof um.} #sprecher:erzaehler
 Krause. Ich baue Zäune, hier auf dem Hof und auf dem Brett, nicht wie Bernd nebenan. #sprecher:botHerrKrause #stimmung:laechelt
 Früh rochieren, Bauern davor, Zaun zu. Dann warten. #sprecher:botHerrKrause #stimmung:laechelt
 Angreifen mag ich nicht. Beim Warten übersehe ich allerdings manchmal, was über den Zaun kommt. #sprecher:botHerrKrause #stimmung:laechelt
@@ -199,7 +202,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_lina_erst ===
 ~ getroffenBotLina = true
-Ein Mädchen steht stramm wie ein Soldat und grüßt dich mit der Hand an der Stirn. #sprecher:erzaehler
+{amplatz:Ein Mädchen steht stramm wie ein Soldat und grüßt dich mit der Hand an der Stirn.|Ein Mädchen nimmt Haltung an wie ein Soldat und grüßt dich mit der Hand an der Stirn.} #sprecher:erzaehler
 Lina, zu Diensten! Meine Bauern marschieren nach vorn. Immer. #sprecher:botLina #stimmung:laechelt
 Rochade? Ach was. Mein König bleibt in der Mitte und schaut zu. #sprecher:botLina #stimmung:laechelt
 Er wundert sich manchmal. Mein Vater Rolf hinten im Wald auch. #sprecher:botLina #stimmung:laechelt
@@ -297,7 +300,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_pia_erst ===
 ~ getroffenBotPia = true
-Eine junge Frau dreht eine Schachdame zwischen den Fingern wie einen Glücksbringer. #sprecher:erzaehler
+{amplatz:Eine junge Frau dreht eine Schachdame zwischen den Fingern wie einen Glücksbringer.|Eine junge Frau sitzt da und dreht eine Schachdame zwischen den Fingern wie einen Glücksbringer.} #sprecher:erzaehler
 Ich bin Pia. Das ist meine Dame. Sie ist die Beste auf dem Brett, und sie weiß es. #sprecher:botPia #stimmung:laechelt
 Wenn der Weg frei ist, greift sie an. Bumm. Gegen starke Leute ist er selten frei. #sprecher:botPia #stimmung:laechelt
 Jakob will sie immer abtauschen. Manchmal tausch ich sie aus Versehen selbst. Und wenn jemand sie wegjagt, weiß ich nicht mehr, was ich wollte. #sprecher:botPia #stimmung:laechelt
@@ -395,7 +398,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_yusuf_erst ===
 ~ getroffenBotYusuf = true
-Ein junger Mann sieht zum Kanal hinüber, als zählte er schon die Ringe, die seine Kiesel gleich machen. #sprecher:erzaehler
+{amplatz:Ein junger Mann sieht zum Kanal hinüber, als zählte er schon die Ringe, die seine Kiesel gleich machen.|Ein junger Mann dreht einen flachen Kiesel zwischen den Fingern, als zählte er schon die Ringe auf dem Wasser.} #sprecher:erzaehler
 Hey. Yusuf. Ich rechne gern kurz und schnell. Zwei Züge, drei Züge, zack. #sprecher:botYusuf #stimmung:laechelt
 Wenn ich eine Kombination sehe, spiele ich sie sofort, genau wie meine Cousine Derya. Ich seh nur nicht so viele, wie ich gern würde. #sprecher:botYusuf #stimmung:laechelt
 Bauernstruktur? Endspiel? Langweilig. Ich will, dass es knallt. #sprecher:botYusuf #stimmung:laechelt
@@ -493,7 +496,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_svenja_erst ===
 ~ getroffenBotSvenja = true
-Eine junge Frau schaut auf den Kahn im Kanal und lächelt, als hätte sie eine Idee. #sprecher:erzaehler
+{amplatz:Eine junge Frau schaut auf den Kahn im Kanal und lächelt, als hätte sie eine Idee.|Eine junge Frau sitzt da und lächelt, als hätte sie eine Idee.} #sprecher:erzaehler
 Hi. Svenja. Ich träume gerade vom großen Opfer. #sprecher:botSvenja #stimmung:laechelt
 Turm weg, Dame weg, und am Ende Matt mit dem Springer. Das ist mein Traum. #sprecher:botSvenja #stimmung:laechelt
 Mein Bruder Philipp zählt Münzen, ich zähle Träume. Meistens fehlt mir am Ende ein Zug. #sprecher:botSvenja #stimmung:laechelt
@@ -591,7 +594,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_philipp_erst ===
 ~ getroffenBotPhilipp = true
-Ein junger Mann in Weste zählt Münzen von einer Hand in die andere. #sprecher:erzaehler
+{amplatz:Ein junger Mann in Weste zählt Münzen von einer Hand in die andere.|Ein junger Mann in Weste sitzt da und zählt Münzen von einer Hand in die andere.} #sprecher:erzaehler
 Philipp, angenehm. Ich verwalte das Schleusengeld. Jede Münze zählt. #sprecher:botPhilipp #stimmung:laechelt
 Beim Schach ist es genauso. Ein Bauer ist eine Münze. Wer mehr hat, ist reicher. #sprecher:botPhilipp #stimmung:laechelt
 Meine Schwester Svenja verschenkt Figuren, ich nie. Einen geschenkten Bauern lehne ich nie ab. #sprecher:botPhilipp #stimmung:laechelt
@@ -689,7 +692,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_albrecht_erst ===
 ~ getroffenBotFrauAlbrecht = true
-Eine Dame mit offenem weißem Haar in dunkelroter Bluse dreht sich vom Pavillon zu dir um, als hätte sie eben ein Gemälde betrachtet. #sprecher:erzaehler
+{amplatz:Eine Dame mit offenem weißem Haar in dunkelroter Bluse dreht sich vom Pavillon zu dir um, als hätte sie eben ein Gemälde betrachtet.|Eine Dame mit offenem weißem Haar in dunkelroter Bluse sitzt da und sieht zu dir auf, als hätte sie eben ein Gemälde betrachtet.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Montag stehen Bildschirmtische im Pavillon; sie schwärmt
 // dann von dem, was war.
 {rivertonMontagGesehen:Albrecht, angenehm. Er war so hübsch, der Pavillon. Jetzt leuchtet er nur noch.|Albrecht, angenehm. Ist er nicht hübsch, der Pavillon?} #sprecher:botFrauAlbrecht #stimmung:laechelt
@@ -789,7 +792,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_ella_erst ===
 ~ getroffenBotElla = true
-Eine junge Frau mit kurzem rotem Bob holt ein Heft hervor und schreibt Züge hinein, sauber untereinander. #sprecher:erzaehler
+{amplatz:Eine junge Frau mit kurzem rotem Bob holt ein Heft hervor und schreibt Züge hinein, sauber untereinander.|Eine junge Frau mit kurzem rotem Bob sitzt da, holt ein Heft hervor und schreibt Züge hinein, sauber untereinander.} #sprecher:erzaehler
 Ich bin Ella. Ich spiele ganz normal, ohne Tricks. Mit allen Fehlern, die man am Anfang so macht. #sprecher:botElla #stimmung:laechelt
 Meine Trainerin Frau Albrecht sagt, ich bin ein guter Maßstab. Wer mich schlägt, ist besser geworden. #sprecher:botElla #stimmung:laechelt
 Ich schreibe jede Partie auf, auch die von Jakob und Pia. Dann sieht man, wer besser wird. #sprecher:botElla #stimmung:laechelt

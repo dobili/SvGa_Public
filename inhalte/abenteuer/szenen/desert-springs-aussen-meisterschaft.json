@@ -758,11 +758,13 @@
     },
     {
       "feld": [29, 29],
-      "moebel": "mf4Laterne"
+      "moebel": "mf4Laterne",
+      "versatz": [12, 0]
     },
     {
       "feld": [36, 29],
-      "moebel": "mf4Laterne"
+      "moebel": "mf4Laterne",
+      "versatz": [-12, 0]
     },
     {
       "feld": [29, 29],
@@ -1026,14 +1028,13 @@
     {
       "name": "rentnerin",
       "typ": "statist",
-      "feld": [31, 31],
+      "feld": [28, 31],
       "eigenschaften": {
-        "von": "31,31",
-        "bis": "31,31",
-        "tun": "sitzt mit Sonnenhut im Schatten der Veranda",
+        "von": "28,31",
+        "bis": "28,31",
+        "tun": "steht mit einer Decke um die Schultern in der Wintersonne",
         "wann": "tag",
-        "sagt": "statist.desertSprings.aussen.rentnerin",
-        "sitzt": "unten"
+        "sagt": "statist.desertSprings.aussen.rentnerin"
       }
     },
     {

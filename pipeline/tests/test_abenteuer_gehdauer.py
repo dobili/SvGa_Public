@@ -66,7 +66,7 @@ def test_danach_dialoge_kennt_partien_runden_und_simultan():
 
 def test_rueckweg_nach_partie_zaehlt(monkeypatch):
     """Befund aus S4s Lauf (11.12.2026): Ohne den Weg nebenbei bei der Ansage ginge der Held nach
-    Runde 4 von seinem Tisch (17,16) erst in runde3_vorher zu Tisch eins, 16 Felder. Diesen Weg
+    Runde 4 von seinem Tisch (17,19) erst in runde3_vorher zu Tisch eins, 16 Felder. Diesen Weg
     sieht nur der Rückweg nach der Partie, nicht der Einstieg bei der Turnierleiterin."""
     from pipeline.abenteuer.inkfluss import lies
 
@@ -76,7 +76,7 @@ def test_rueckweg_nach_partie_zaehlt(monkeypatch):
         if datei != "capital-arena-halle":
             return echt(daten, datei)
         text = (INK / f"{datei}.ink").read_text(encoding="utf-8")
-        return lies(text.replace(" #gehe:held>7,10>nebenbei;turnierleiterin>8,11>nebenbei", ""))
+        return lies(text.replace(" #gehe:held>7,13>nebenbei;turnierleiterin>8,14>nebenbei", ""))
 
     monkeypatch.setattr(gehdauer, "_fluss", wie_vorher)
     wege = [f for f in alle_wege() if f.knoten == "runde3_vorher" and f.wer == "held"]

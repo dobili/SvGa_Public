@@ -153,3 +153,15 @@ test("Adminmenü: „Spiel öffnen“ führt zur Startkarte des Schach-Abenteuer
   await karte.getByTestId("abenteuer-admin-knopf").click();
   await expect(page.getByTestId("abenteuer-start")).toBeVisible();
 });
+
+test("Adminmenü: Schalter „Testknöpfe im Spiel“ ist aus und merkt sich die Wahl (B1, 18.12.2026)", async ({
+  page,
+}) => {
+  await oeffneUeberAdresse(page);
+  const schalter = page.getByTestId("abenteuer-admin-testknoepfe");
+  await expect(schalter).not.toBeChecked();
+  await schalter.check();
+  expect(await page.evaluate(() => window.localStorage.getItem("svga.testknoepfe"))).toBe("an");
+  await page.reload();
+  await expect(page.getByTestId("abenteuer-admin-testknoepfe")).toBeChecked();
+});

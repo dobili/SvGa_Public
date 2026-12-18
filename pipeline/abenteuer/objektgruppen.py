@@ -45,7 +45,7 @@ from pipeline.abenteuer.kartenbau import platziere, raster
 from pipeline.abenteuer.kollisionfein import ZP, sperrzellen, stueckzellen, zellen_im_rechteck
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.objektform import hat_form
-from pipeline.abenteuer.objektgruppen_spuele import ist_eingelassen, ohne_auf, zu_hoch
+from pipeline.abenteuer.objektgruppen_spuele import daneben, ist_eingelassen, ohne_auf, zu_hoch
 
 WURZEL = Path(__file__).resolve().parents[2]
 SZENEN = WURZEL / "inhalte" / "abenteuer" / "szenen"
@@ -72,9 +72,9 @@ LUFT = 2  # so weit hinter der Vorderkante (bzw. vor der Hinterkante) setzt ``--
 
 # (Szenenanfang, Auflage, Unterlage, Befundart) → Grund. Nur mit Grund und nach Ansicht am Bild.
 GEPRUEFT: dict[tuple[str, str, str, str], str] = {
-    ("jahrmarkt-festplatz", "mf7Teddy", "n6GluecksradBude", "schwebt"): (
-        "Theke der Bude schräg im Bild: Der Teddy sitzt hinten auf ihr; tiefer gesetzt verschwand er "
-        "hinter der Vorderkante (Ausschnitt angesehen 3.12.2026)"
+    ("crossroads-raststaette", "rq12AufstellerSchild", "cr7LangtischR", "daneben"): (
+        "Endstück eines dreiteiligen Langtischs (deckend nur 7 px breit); das Schild steht über der Naht "
+        "zum Mittelstück auf dem Tisch (B25, 18.12.2026)"
     ),
 }
 # Stellen, die ``--beheben`` nicht anfasst (Szenenanfang, Auflage). Leer seit 9.12.2026: Die Spüle
@@ -351,6 +351,7 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict, platten: d
     befunde = []
     for paar in paare:
         roh = fussbefunde(paar, katalog, rahmen, platten) + tiefenbefunde(paar, katalog, rahmen, gesperrt)
+        roh += daneben(deckend(paar.auflage, katalog, rahmen), deckend(paar.unterlage, katalog, rahmen))
         if paar.frei:
             auflage = paar.auflage["name"]
             roh += ohne_auf(auflage, katalog[auflage], katalog[paar.unterlage["name"]])

@@ -1398,7 +1398,7 @@
     {
       "name": "moewen",
       "typ": "tier",
-      "feld": [64, 10],
+      "feld": [65, 10],
       "eigenschaften": {
         "von": "53,8",
         "bis": "64,14",

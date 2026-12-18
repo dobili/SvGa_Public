@@ -1,17 +1,19 @@
 {
   "moebel": {
     "mf12Kioskwagen": {
-      "quelle": "spiel/eigene/kioskwagen.png",
-      "breite": 64,
-      "hoehe": 64,
+      "quelle": "spiel/eigene/n1812/mf12Kioskwagen/kioskwagen.png",
+      "quelle_fein": "spiel/eigene/kioskwagen.png",
+      "fein": 2,
+      "breite": 32,
+      "hoehe": 32,
       "kollision": true,
       "art": "strassenmoebel",
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
-      "maske_fein": ["................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", ".##############.", ".##############.", ".##############.", ".##############.", "................"],
-      "sortierlinie": 60,
-      "beschreibung": "Patels Verkaufswagen: Zeitungen, Comics, Limo, die hochgeklappte Klappe als bunte Markise auf zwei Stangen; zwischen Markise und Theke offen, damit Patel dahinter zu sehen ist (Gemini S36, werkzeuge/gemini_schluss_0812.py, 8.12.2026; maple-falls-park.ink kiosk: „Hinter der Klappe sortiert ein Mann Zeitschriften“)"
+      "maske_fein": ["........", "........", "........", "........", "........", ".######.", ".######.", ".######."],
+      "sortierlinie": 30,
+      "beschreibung": "Patels Verkaufswagen: Zeitungen, Comics, Limo, die hochgeklappte Klappe als bunte Markise auf zwei Stangen; zwischen Markise und Theke offen, damit Patel dahinter zu sehen ist (Gemini S36, werkzeuge/gemini_schluss_0812.py, 8.12.2026; maple-falls-park.ink kiosk: „Hinter der Klappe sortiert ein Mann Zeitschriften“); seit 18.12.2026 halb so groß (fein 2, Befund B15 des Autors: der Held reichte kaum an den Tresen), Tresen jetzt bei 0,65 der Figur"
     },
     "mf12FundSpringer": {
       "quelle": "spiel/eigene/fensterbank_springer.png",

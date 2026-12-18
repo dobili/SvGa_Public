@@ -278,7 +278,7 @@ The cable car timetable: a gondola every half hour, none in a storm. Below it, a
 // fünften Zug). Wie victor_gabel nur als Partiemoment erreichbar (anbindung/Momentzeile.tsx); die
 // Gesamtsimulation spielt keine Züge und führt beide deshalb unter „Nie erreichte Knoten“.
 === victor_luftig ===
-That's bad. Why did I do that? #sprecher:victor #stimmung:ueberrascht
+I just played that one, no plan at all. Why did I do that? #sprecher:victor #stimmung:ueberrascht
 + [“I don't know. How does it feel?”]
 - {rivale} thinks about it, seriously, head tilted. #sprecher:erzaehler
 Strange. Airy. #sprecher:victor #stimmung:laechelt

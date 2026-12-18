@@ -6,9 +6,13 @@
  * optional über das Adminmenü zu laden und von dort zu starten sein, ohne dass Leser darauf stoßen.
  * Nach dem Laden erscheint zusätzlich die Karte auf „Spielen“ (Abenteuerkarte.tsx); die
  * Leserfassung zeigt die Aufgabenseite gar nicht (__VEROEFFENTLICHUNG__ in app/App.tsx).
+ * Dazu der Schalter „Testknöpfe im Spiel“ (Befund B1 des Autors, 18.12.2026): Gewinnen, Remis,
+ * Verlieren und Bestehen, Verfehlen erscheinen im Spiel erst, wenn er hier eingeschaltet ist.
  * Rolle im Gesamtbild: Gehört zum Kern der App (klein), nutzt nur die Adresse der Zusatzansicht.
- * Abhängigkeiten: app/navigationsKontext.ts, schnittstelle/modul.ts, i18n.
+ * Abhängigkeiten: app/navigationsKontext.ts, schnittstelle/modul.ts, autor/autorgeraet.ts, i18n.
  */
+import { useState } from "react";
+import { setzeTestknoepfe, testknoepfeGewuenscht } from "../../autor/autorgeraet";
 import { t } from "../../i18n/sprache";
 import { useNavigation } from "../../app/navigationsKontext";
 import { ANSICHT_ABENTEUER } from "../schnittstelle/modul";
@@ -28,6 +32,26 @@ export function AbenteuerAdmin() {
       >
         {t("abenteuer.admin.knopf")}
       </button>
+      <TestknoepfeSchalter />
     </section>
+  );
+}
+
+/** Schalter „Testknöpfe im Spiel“; merkt sich die Wahl im Gerätespeicher (Vorgabe aus). */
+function TestknoepfeSchalter() {
+  const [an, setzeAn] = useState(testknoepfeGewuenscht);
+  return (
+    <label className="schalterzeile">
+      <input
+        type="checkbox"
+        data-testid="abenteuer-admin-testknoepfe"
+        checked={an}
+        onChange={(e) => {
+          setzeTestknoepfe(e.target.checked);
+          setzeAn(e.target.checked);
+        }}
+      />
+      <span>{t("abenteuer.admin.testknoepfe")}</span>
+    </label>
   );
 }

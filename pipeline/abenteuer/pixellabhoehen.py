@@ -156,6 +156,10 @@ def main() -> None:
         print(f"{z['name']:22} {z['gruppe']:9} {z['hoehe']:3}  {z['faktor'] or ''}")
     faktoren = {z["name"]: z["faktor"] for z in zeilen if z["faktor"]}
     daten = {"ziele": ZIELHOEHE, "hoechstens": HOECHSTENS, "faktoren": faktoren}
+    # Die Faktoren der Zustandsbilder (zustandshoehen.py, Befund B14) bleiben erhalten.
+    alt = json.loads(TABELLE.read_text(encoding="utf-8")) if TABELLE.exists() else {}
+    if "zustaende" in alt:
+        daten["zustaende"] = alt["zustaende"]
     TABELLE.write_text(json.dumps(daten, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(zeilen)} Figuren gemessen, {len(faktoren)} mit Faktor → {TABELLE}")
 

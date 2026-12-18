@@ -4,7 +4,13 @@
  * überlappte den Helden), darf sich aber immer entfernen.
  */
 import { describe, expect, it } from "vitest";
-import { abstandZurStrecke, draengt, seitwaerts } from "./gefolgeschritt";
+import {
+  abstandZurStrecke,
+  draengt,
+  GEHABSTAND_PX,
+  rueckZuNah,
+  seitwaerts,
+} from "./gefolgeschritt";
 
 describe("Begleiter drängt nicht", () => {
   const held = { x: 100, y: 100 };
@@ -44,5 +50,19 @@ describe("Seitwärts um den stehenden Helden (S5 Punkt 6, 9.12.2026)", () => {
   it("nur auf begehbaren Boden, sonst wartet er", () => {
     expect(seitwaerts({ x: 6, y: 0 }, schritt, held, (p) => p.y > 0)?.y).toBeCloseTo(1);
     expect(seitwaerts({ x: 6, y: 0 }, schritt, held, () => false)).toBeNull();
+  });
+});
+
+describe("Begleiter hält hinter dem gehenden Helden Abstand (Befund 16, 18.12.2026)", () => {
+  const held = { x: 100, y: 100 };
+
+  it("rückt nicht näher als knapp eine Kachel auf", () => {
+    expect(rueckZuNah({ x: 80, y: 100 }, { x: 90, y: 100 }, held)).toBe(true);
+    expect(rueckZuNah({ x: 80, y: 100 }, { x: 100 - GEHABSTAND_PX - 1, y: 100 }, held)).toBe(false);
+  });
+
+  it("darf sich immer entfernen und das Nachbarfeld erreichen", () => {
+    expect(rueckZuNah({ x: 90, y: 100 }, { x: 88, y: 100 }, held)).toBe(false);
+    expect(rueckZuNah({ x: 80, y: 100 }, { x: 84, y: 100 }, held)).toBe(false);
   });
 });

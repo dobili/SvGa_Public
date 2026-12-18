@@ -6820,18 +6820,11 @@
      "name": "pelikane",
      "type": "tier",
      "x": 640,
-     "y": 384,
+     "y": 352,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "verhalten",
-       "type": "string",
-       "value": "fliegen"
-      }
-     ]
+     "visible": true
     },
     {
      "id": 14,
@@ -7092,6 +7085,121 @@
     },
     {
      "id": 23,
+     "name": "pelikan",
+     "type": "tier",
+     "x": 384,
+     "y": 160,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "sitzen"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "name": "pelikan",
+     "type": "tier",
+     "x": 560,
+     "y": 368,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "sitzen"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "name": "pelikan",
+     "type": "tier",
+     "x": 736,
+     "y": 400,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "sitzen"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "name": "pelikan",
+     "type": "tier",
+     "x": 608,
+     "y": 336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "sitzen"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "name": "pelikan",
+     "type": "tier",
+     "x": 512,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "sitzen"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
+    },
+    {
+     "id": 28,
      "name": "n4Leuchtfeuer",
      "type": "moebel",
      "x": 96,
@@ -7114,7 +7222,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 29,
      "name": "n4SeefelsGrossWasser",
      "type": "moebel",
      "x": 0,
@@ -7137,7 +7245,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 30,
      "name": "n4SeefelsWasser",
      "type": "moebel",
      "x": 32,
@@ -7160,7 +7268,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 31,
      "name": "n4SeefelsWasser",
      "type": "moebel",
      "x": 208,
@@ -7183,7 +7291,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 32,
      "name": "n4SeefelsKleinWasser",
      "type": "moebel",
      "x": 0,
@@ -7206,7 +7314,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 33,
      "name": "n4SeefelsWasser",
      "type": "moebel",
      "x": 16,
@@ -7229,7 +7337,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 34,
      "name": "n4SeefelsKleinWasser",
      "type": "moebel",
      "x": 736,
@@ -7252,7 +7360,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 35,
      "name": "n4PfahlhausRot",
      "type": "moebel",
      "x": 560,
@@ -7275,7 +7383,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 36,
      "name": "n4PfahlhausBlau",
      "type": "moebel",
      "x": 640,
@@ -7298,7 +7406,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 37,
      "name": "n4PfahlhausWeiss",
      "type": "moebel",
      "x": 720,
@@ -7321,7 +7429,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 38,
      "name": "n4PfahlhausVogel",
      "type": "moebel",
      "x": 560,
@@ -7344,7 +7452,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 39,
      "name": "n4PfahlhausRot",
      "type": "moebel",
      "x": 640,
@@ -7367,7 +7475,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 40,
      "name": "n4Rettungsring",
      "type": "moebel",
      "x": 608,
@@ -7390,7 +7498,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 41,
      "name": "n4Rettungsring",
      "type": "moebel",
      "x": 768,
@@ -7409,121 +7517,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      }
-     ]
-    },
-    {
-     "id": 37,
-     "name": "n4PelikanRechts",
-     "type": "moebel",
-     "x": 336,
-     "y": 144,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 38,
-     "name": "n4PelikanLinks",
-     "type": "moebel",
-     "x": 544,
-     "y": 272,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 39,
-     "name": "n4PelikanRechts",
-     "type": "moebel",
-     "x": 704,
-     "y": 400,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 40,
-     "name": "n4PelikanLinks",
-     "type": "moebel",
-     "x": 624,
-     "y": 272,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 41,
-     "name": "n4PelikanLinks",
-     "type": "moebel",
-     "x": 608,
-     "y": 160,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
       }
      ]
     },

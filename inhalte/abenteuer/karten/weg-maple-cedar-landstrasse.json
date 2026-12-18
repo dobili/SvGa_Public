@@ -28426,10 +28426,10 @@
      "id": 692,
      "name": "pw30Campingstuhl",
      "type": "moebel",
-     "x": 1392,
-     "y": 336,
-     "width": 16,
-     "height": 32,
+     "x": 1394,
+     "y": 342,
+     "width": 13,
+     "height": 26,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -28442,6 +28442,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
       }
      ]
     },

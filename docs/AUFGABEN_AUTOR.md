@@ -760,6 +760,17 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Spiel, Akt 4: Summit City bis Capital Arena
 
+- [ ] N3496. **Summit City im Winter verschneit (18.12.2026, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Wenn dein Gerät Winter zeigt (1. Dezember bis Ende Februar) und du den
+      Abschied nach dem Finale gesehen hast, liegt in Summit City draußen Schnee, ebenso auf der
+      Hochebene (Felsentürme, Schule). Auf der Bergstraße zum Diner und am Geysirbecken liegt
+      nur ein leichter Winterhauch, als Übergang zur Wüste und zu Crossroads. Am Stadteingang,
+      rechts neben dem Plakat mit den acht Gesichtern, steht ein zweites Plakat. Sprich es an:
+      „Ein neues Plakat … SCHNEETURNIER IN DER BERGSTATION“ (Bild mit Schneeflocke und Gondel).
+      Die Kamera schwenkt zur Talstation der Seilbahn und wieder zurück. Sol sagt im Winter „Noch
+      mal, bevor es wieder schneit?“ statt „bevor es regnet“.
+      **Antwort:** „N3496 ok“ oder Notiz.
+
 - [ ] N3481. **Akt 4, neue Musik ohne Hörprobe (15.12.2026, Schach-Abenteuer):** Schon eingebaut,
       Widerspruch genügt. Akt 4 klingt deutlich anders als Akt 3 (5/4, Bossa, Western) und Akt 1.
       Neu vertont: Summit City (Stadt, Nacht, Lernen) als Minimal Music mit einem Klavierostinato,
@@ -781,6 +792,33 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Sternwarte, Pelikaninsel, Jahrmarkt, die Läden in Silicon Bay). Hör hin: Ist Ghost Town so
       richtig leer und unheimlich? **Antwort:** „N3482 ok“, „Ghost Town mit Musik“ oder Ort und was
       stört.
+- [ ] N3488. **Beta-Hinweis und „Problem melden“ (18.12.2026, dein Wunsch B26):** Schon umgesetzt,
+      Widerspruch genügt. Beim ersten Start jeder neuen Version zeigt das Spiel einmal das Fenster
+      „Frühe Beta“ (spielbar, aber Fehler möglich, bitte melden) mit „Problem melden“ und
+      „Verstanden“. Im Hauptmenü und im Spielmenü (☰) steht „Problem melden“; es öffnet das
+      Meldeformular der App direkt im Spiel, dort einträgst und abschickst du. Lies den Text und
+      probier eine Meldung. **Antwort:** „N3488 ok“, Textwunsch oder was fehlt.
+- [ ] N3484. **Testknöpfe nur mit Schalter (18.12.2026, dein Befund B1):** Schon umgesetzt,
+      Widerspruch genügt. Gewinnen, Remis, Verlieren und Bestehen, Verfehlen erscheinen im Spiel
+      erst, wenn du sie einschaltest: Profil drei Sekunden drücken, auf der Aufgabenseite in der
+      Karte „Chessfare“ den Haken „Testknöpfe im Spiel“ setzen. Er gilt nur auf diesem Gerät.
+      **Antwort:** „N3484 ok“ oder was fehlt.
+- [ ] N3485. **Keine Hauptfigur als Passant, Juno sitzt kleiner (18.12.2026, deine Befunde B10 und
+      B14):** Schon umgesetzt, Widerspruch genügt. Statisten tragen nie mehr das Bild einer Figur, die
+      selbst spricht (vorher etwa die Mutter, der Kapitän, der Kellner als Passanten). Wer am Boden
+      sitzt, ist höchstens drei Viertel so hoch wie im Stehen; Juno im Finale ist jetzt deutlich
+      kleiner als der stehende Held. Kinder auf Stühlen sind etwas kleiner geworden. Schau im Finale
+      und auf belebten Plätzen: Passt es? **Antwort:** „N3485 ok“ oder Ort und was stört.
+- [ ] N3486. **Vögel fliegen auf (18.12.2026, dein Befund B22):** Schon umgesetzt, Widerspruch
+      genügt. Möwen, Tauben, Krähen und Spatzen, die zwischen zwei Plätzen hin und her fliegen,
+      flogen nicht auf, wenn du durch sie liefst, solange sie saßen; jetzt fliegen sie auf. Die
+      Pelikane auf der Pelikaninsel sind noch Bilder statt Tiere; die Szene stellt S2 um. Lauf über
+      Plätze und Kais durch Vögel: Fliegen alle auf? **Antwort:** „N3486 ok“ oder Ort und Vogel.
+- [ ] N3487. **Partie mit Moment: erst nachspielen, dann selbst (18.12.2026, dein Befund B7):** Schon
+      umgesetzt in der App, Widerspruch genügt. Eine Partie kann jetzt eine Linie vorspielen: Die App
+      zieht für dich, der Gegner antwortet, ein Gespräch dazwischen hält an, danach spielst du
+      selbst. Die Fernpartie im Saloon (Victoria) und ähnliche Partien stellt S2 darauf um. Probier
+      sie danach: Passt jeder Satz zur Stellung? **Antwort:** „N3487 ok“ oder Partie und Satz.
 - [ ] N3483. **Startstärke für Leser, die die Regeln nicht kennen (16.12.2026, Schach-Abenteuer,
       dein Nachtrag zur Regelerklärung):** Schon umgesetzt, Widerspruch genügt. Sagt der Leser bei
       Ambrose auf dem Dachboden, er kenne die Regeln gar nicht, startet er mit 400 statt mit dem
@@ -1638,3 +1676,22 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Empfangsroboter in Silicon Bay und die Gäste, die nur zu ihrer Stunde kommen (Drachentisch in
       Summit City, Steintisch auf der Hochebene, Blindschach-Abend bei Greta).
       **Antwort:** „N3495 ok“ oder „N3495: Notiz“.
+- [ ] N3497. **Deine Befunde vom 18.12. für Akt 3 und 4 (Schach-Abenteuer):** Schon umgesetzt,
+      bitte im Spiel ansehen. (1) Ghost Town: Der große alte Bus am Ortsrand ist weg; der Text sagt
+      jetzt, dass die Straße nach Norden zum See führt. Die Treppe im Laden steht an der Nordwand.
+      (2) Mine: Bevor das Bild der Mine kommt, kommt Mr. Pruitt im Saloon herüber und lädt euch
+      ein; er bleibt bis zum Fund des Abzeichens im Saloon. (3) Silicon Bay, Anleger: Seit du die
+      Nadel hast, liegt die kleine Inselfähre am Steg, die Kamera schwenkt hin. (4) Lichterketten und
+      Banner hängen an den Laternen (Jahrmarkt, Seeufer vor der Hauptstadt, Summit City, Desert
+      Springs zur Meisterschaft). Die Frau in der Bank in Desert Springs steht jetzt daneben. Eine
+      neue Prüfung meldet jedes Hängeteil, das in der Luft hängt. (5) Vögel: Keine Möwen mehr auf
+      Dächern oder im Wasser. Die Pelikane der Insel sind jetzt Tiere statt Bilder
+      und sitzen auf den Stegen; geht man zu ihnen, fliegen sie auf. (6) Hauptstadt: Die Straße am
+      Rand zwischen Arena-Vorplatz und Innenstadt ist jetzt ein Übergang. (7) Finale: Die Halle ist
+      drei Reihen tiefer, an der Rückwand stehen neue Tribünen mit Zuschauern im Maß
+      der Figuren (beim Jubel stehen sie auf). (8) Momente in frei gespielten Partien: Sie beschreiben
+      keine bestimmte Stellung mehr (Miss Odile, Dr. Lin, Victor auf der Bergstation). Die
+      Fernpartie im Saloon von Ghost Town folgt deinem Vorschlag: Das Spiel spielt fünf Züge beider
+      Seiten selbst vor, bis Ambrose von der Brücke aus zwei Springern geflüstert hat; danach spielst
+      du frei (die Aufgabe hat dafür fünf Züge mehr). Eine Prüfung meldet künftig jeden solchen Moment.
+      **Antwort:** „N3497 ok“ oder „N3497: Notiz“.

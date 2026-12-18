@@ -38,6 +38,17 @@ SOMMERWORT = re.compile(r"\b(Libelle\w*|Grille\w*|blüh\w*|Blüte\w*|bade\w*|Lau
 ZWEIG = re.compile(r"^(\s*)-\s*(.*):\s*$")
 # (Datei, Anfang der Zeile) → Grund, warum die Zeile nur bei einem Wetter läuft.
 GEPRUEFT = {
+    # Summit City hat seit dem 17.12.2026 Schnee nach dem Abschied im Winter (saison, orte.json).
+    (
+        "summit-city-aussen.ink",
+        "Es ist Juli, und auf den Gipfeln",
+    ): "Ankunft in Akt 4 im Juli, vor dem Abschied",
+    ("summit-city-huette.ink", "Am ersten Morgen hackst du Holz"): "Woche bei Ward (Akt 4), erzählte Zeit",
+    ("summit-city-huette.ink", "Am vierten Tag steigt ihr"): "Woche bei Ward (Akt 4), erzählte Zeit",
+    (
+        "summit-city-huette.ink",
+        "Am Abend stellt Ward die Schneeschuhe",
+    ): "Woche bei Ward (Akt 4), erzählte Zeit",
     ("riverton-aussen.ink", "Der Feldweg neben den Gleisen"): "erste Ankunft (Akt 2, vor dem Schnee)",
     ("riverton-aussen.ink", "Riverton riecht nach Regen"): "erste Ankunft (ankunftRivertonGesehen)",
     ("riverton-aussen.ink", "Zwei Nadeln haben wir schon"): "erste Ankunft (ankunftRivertonGesehen)",

@@ -42,12 +42,18 @@ export interface Flug {
 }
 
 const ARTEN: ReadonlySet<string> = new Set(tierarten.auffliegen);
-/** Verhalten, die schon fliegen, schwimmen, schlafen oder folgen: dort bleibt alles wie bisher. */
-const EIGENE: readonly Tierverhalten[] = ["fliegen", "schwimmen", "schlafen", "folgen"];
+/**
+ * Verhalten, die schwimmen, schlafen oder folgen: dort bleibt alles wie bisher. „fliegen“ gehört
+ * seit Befund B22 (18.12.2026) nicht mehr dazu: Möwen, Tauben und Krähen auf ihrer Flugroute saßen
+ * an deren Enden und ließen den Helden durch sich hindurchlaufen; sie fliegen jetzt auf wie die
+ * übrigen, aber nur, solange sie sitzen (auffliegen, `nurInRuhe`).
+ */
+const EIGENE: readonly Tierverhalten[] = ["schwimmen", "schlafen", "folgen"];
 
 /**
  * Fliegt dieses Tier auf, statt wegzulaufen? Eingabe: Typ, Verhalten, Name und Bild (Art).
- * Beispiel: „pelikane“ (sitzen) → ja; „ente“ (schwimmen) → nein; „katze“ → nein.
+ * Beispiel: „pelikane“ (sitzen) → ja; „moewen“ (fliegen) → ja; „ente“ (schwimmen) → nein;
+ * „katze“ → nein.
  */
 export function fliegtAuf(v: Pick<Belebung, "typ" | "verhalten" | "name" | "bild">): boolean {
   if (v.typ !== "tier" || EIGENE.includes(v.verhalten)) return false;
@@ -122,14 +128,16 @@ function lande(b: Bewegung, u: Umgebung): void {
 /**
  * Ein Schritt eines Vogels, der auffliegen kann. Ausgabe: true, wenn dieses Modul den Schritt
  * übernommen hat (im Flug, beim Auffliegen, beim Start des Heimflugs); false: das übliche Verhalten
- * (sitzen, picken, ausweichen) gilt. Ändert `b`.
+ * (sitzen, picken, ausweichen, die eigene Flugroute) gilt. Ändert `b`.
+ * `nurInRuhe` (Vögel mit Flugroute, Verhalten „fliegen“): Unterwegs auf der Route fliegen sie
+ * weiter; aufgescheucht werden sie nur, wo sie sitzen.
  */
-export function auffliegen(b: Bewegung, dt: number, u: Umgebung): boolean {
+export function auffliegen(b: Bewegung, dt: number, u: Umgebung, nurInRuhe = false): boolean {
   if (b.fliegt && b.ziel) {
     if (fliegeZu(b, b.ziel, FLUGTEMPO * dt)) lande(b, u);
     return true;
   }
-  if (abstand(b, u.held) < AUFFLIEGEN_AB) {
+  if (abstand(b, u.held) < AUFFLIEGEN_AB && !(nurInRuhe && b.ziel)) {
     const ziel = landeziel(b, u);
     if (!ziel) return false;
     b.heim ??= { x: Math.round(b.x), y: Math.round(b.y) };

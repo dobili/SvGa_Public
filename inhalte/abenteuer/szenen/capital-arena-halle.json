@@ -25,6 +25,9 @@
     "#............................#",
     "#............................#",
     "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
     "###############...############"
   ],
   "objekte": [
@@ -46,11 +49,11 @@
     },
     {
       "moebel": "ca12BuehneTief",
-      "feld": [12, 3]
+      "feld": [12, 6]
     },
     {
       "moebel": "ca7Tisch",
-      "feld": [14, 3],
+      "feld": [14, 6],
       "id": "fin"
     },
     {
@@ -60,61 +63,39 @@
     },
     {
       "moebel": "ca7StuhlRechts",
-      "feld": [13, 3],
+      "feld": [13, 6],
       "zu": "fin"
     },
     {
       "moebel": "ca7StuhlLinks",
-      "feld": [16, 3],
+      "feld": [16, 6],
       "zu": "fin"
     },
     {
-      "moebel": "ca27TribuenePublikum",
+      "moebel": "ca28Tribuene",
       "feld": [1, 3],
       "wenn": "nicht publikumSteht"
     },
     {
-      "moebel": "ca27TribuenePublikumSteht",
+      "moebel": "ca28TribueneJubel",
       "feld": [1, 3],
       "wenn": "publikumSteht"
     },
     {
-      "moebel": "ca27TribuenePublikum",
-      "feld": [5, 3],
-      "spiegeln": true,
-      "wenn": "nicht publikumSteht"
-    },
-    {
-      "moebel": "ca27TribuenePublikumSteht",
-      "feld": [5, 3],
-      "spiegeln": true,
-      "wenn": "publikumSteht"
-    },
-    {
-      "moebel": "ca27TribuenePublikum",
+      "moebel": "ca28Tribuene",
       "feld": [21, 3],
-      "wenn": "nicht publikumSteht"
-    },
-    {
-      "moebel": "ca27TribuenePublikumSteht",
-      "feld": [21, 3],
-      "wenn": "publikumSteht"
-    },
-    {
-      "moebel": "ca27TribuenePublikum",
-      "feld": [25, 3],
       "spiegeln": true,
       "wenn": "nicht publikumSteht"
     },
     {
-      "moebel": "ca27TribuenePublikumSteht",
-      "feld": [25, 3],
+      "moebel": "ca28TribueneJubel",
+      "feld": [21, 3],
       "spiegeln": true,
       "wenn": "publikumSteht"
     },
     {
       "moebel": "ca8KlapptischBrett",
-      "feld": [8, 9],
+      "feld": [8, 12],
       "id": "r8_9"
     },
     {
@@ -124,159 +105,159 @@
     },
     {
       "moebel": "ca7StuhlRechts",
-      "feld": [7, 9],
-      "zu": "r8_9"
-    },
-    {
-      "moebel": "ca7StuhlLinks",
-      "feld": [10, 9],
-      "zu": "r8_9"
-    },
-    {
-      "moebel": "ca8KlapptischBrett",
-      "feld": [13, 9],
-      "id": "r13_9"
-    },
-    {
-      "moebel": "ca7StuhlRechts",
-      "feld": [12, 9],
-      "zu": "r13_9"
-    },
-    {
-      "moebel": "ca7StuhlLinks",
-      "feld": [15, 9],
-      "zu": "r13_9"
-    },
-    {
-      "moebel": "ca8KlapptischBrett",
-      "feld": [18, 9],
-      "id": "r18_9"
-    },
-    {
-      "moebel": "ca7StuhlRechts",
-      "feld": [17, 9],
-      "zu": "r18_9"
-    },
-    {
-      "moebel": "ca7StuhlLinks",
-      "feld": [20, 9],
-      "zu": "r18_9"
-    },
-    {
-      "moebel": "ca8KlapptischBrett",
-      "feld": [8, 12],
-      "id": "r8_12"
-    },
-    {
-      "moebel": "ca7StuhlRechts",
       "feld": [7, 12],
-      "zu": "r8_12"
+      "zu": "r8_9"
     },
     {
       "moebel": "ca7StuhlLinks",
       "feld": [10, 12],
-      "zu": "r8_12"
+      "zu": "r8_9"
     },
     {
       "moebel": "ca8KlapptischBrett",
       "feld": [13, 12],
-      "id": "r13_12"
+      "id": "r13_9"
     },
     {
       "moebel": "ca7StuhlRechts",
       "feld": [12, 12],
-      "zu": "r13_12"
+      "zu": "r13_9"
     },
     {
       "moebel": "ca7StuhlLinks",
       "feld": [15, 12],
-      "zu": "r13_12"
+      "zu": "r13_9"
     },
     {
       "moebel": "ca8KlapptischBrett",
       "feld": [18, 12],
-      "id": "r18_12"
+      "id": "r18_9"
     },
     {
       "moebel": "ca7StuhlRechts",
       "feld": [17, 12],
-      "zu": "r18_12"
+      "zu": "r18_9"
     },
     {
       "moebel": "ca7StuhlLinks",
       "feld": [20, 12],
-      "zu": "r18_12"
+      "zu": "r18_9"
     },
     {
       "moebel": "ca8KlapptischBrett",
       "feld": [8, 15],
-      "id": "r8_15"
+      "id": "r8_12"
     },
     {
       "moebel": "ca7StuhlRechts",
       "feld": [7, 15],
-      "zu": "r8_15"
+      "zu": "r8_12"
     },
     {
       "moebel": "ca7StuhlLinks",
       "feld": [10, 15],
-      "zu": "r8_15"
+      "zu": "r8_12"
     },
     {
       "moebel": "ca8KlapptischBrett",
       "feld": [13, 15],
-      "id": "r13_15"
+      "id": "r13_12"
     },
     {
       "moebel": "ca7StuhlRechts",
       "feld": [12, 15],
-      "zu": "r13_15"
+      "zu": "r13_12"
     },
     {
       "moebel": "ca7StuhlLinks",
       "feld": [15, 15],
-      "zu": "r13_15"
+      "zu": "r13_12"
     },
     {
       "moebel": "ca8KlapptischBrett",
       "feld": [18, 15],
-      "id": "r18_15"
+      "id": "r18_12"
     },
     {
       "moebel": "ca7StuhlRechts",
       "feld": [17, 15],
-      "zu": "r18_15"
+      "zu": "r18_12"
     },
     {
       "moebel": "ca7StuhlLinks",
       "feld": [20, 15],
+      "zu": "r18_12"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [8, 18],
+      "id": "r8_15"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [7, 18],
+      "zu": "r8_15"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [10, 18],
+      "zu": "r8_15"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [13, 18],
+      "id": "r13_15"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [12, 18],
+      "zu": "r13_15"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [15, 18],
+      "zu": "r13_15"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [18, 18],
+      "id": "r18_15"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [17, 18],
+      "zu": "r18_15"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [20, 18],
       "zu": "r18_15"
     },
     {
       "moebel": "ca7Pressetisch",
-      "feld": [1, 11]
+      "feld": [1, 14]
     },
     {
       "moebel": "ca27FanshopTresen",
-      "feld": [24, 10]
+      "feld": [24, 13]
     },
     {
       "moebel": "ca7Pflanzekl",
-      "feld": [1, 16]
+      "feld": [1, 19]
     },
     {
       "moebel": "ca7Pflanzekl",
-      "feld": [14, 17]
+      "feld": [14, 20]
     },
     {
       "moebel": "ca7Fussmatte",
-      "feld": [15, 18],
+      "feld": [15, 21],
       "versatz": [0, 8],
       "ebene": -2
     },
     {
       "moebel": "caGlastuerDreifach",
-      "feld": [15, 19],
+      "feld": [15, 22],
       "an_wand": true,
       "deckkraft": 75
     },
@@ -288,51 +269,51 @@
     },
     {
       "moebel": "ca7Pflanzekl",
-      "feld": [25, 17]
+      "feld": [25, 20]
     },
     {
       "moebel": "ca7Pflanzekl",
-      "feld": [28, 16]
+      "feld": [28, 19]
     },
     {
       "moebel": "mf14Muelleimer",
-      "feld": [18, 17]
+      "feld": [18, 20]
     },
     {
       "moebel": "ca7Pflanze",
-      "feld": [1, 7]
+      "feld": [1, 10]
     },
     {
       "moebel": "ca7Pflanze",
-      "feld": [27, 7]
+      "feld": [27, 10]
     },
     {
       "moebel": "ca7Fussmatte",
-      "feld": [16, 18],
+      "feld": [16, 21],
       "versatz": [0, 8],
       "ebene": -2
     },
     {
       "moebel": "ca7Fussmatte",
-      "feld": [17, 18],
+      "feld": [17, 21],
       "versatz": [0, 8],
       "ebene": -2
     },
     {
       "moebel": "ca27Kordel",
-      "feld": [2, 6]
+      "feld": [2, 9]
     },
     {
       "moebel": "ca27Kordel",
-      "feld": [22, 6]
+      "feld": [22, 9]
     },
     {
       "moebel": "ca12Scheinwerfer",
-      "feld": [11, 3]
+      "feld": [11, 6]
     },
     {
       "moebel": "ca12Scheinwerfer",
-      "feld": [18, 3]
+      "feld": [18, 6]
     },
     {
       "moebel": "ca12Wandbildschirm",
@@ -380,125 +361,125 @@
   "ausloeser": [
     {
       "name": "start",
-      "feld": [15, 18],
+      "feld": [15, 21],
       "eigenschaften": {
         "richtung": "oben"
       }
     },
     {
       "name": "halleAusgang",
-      "feld": [15, 19]
+      "feld": [15, 22]
     },
     {
       "name": "turniertafel",
-      "feld": [19, 3],
+      "feld": [19, 6],
       "auf_moebel": true
     },
     {
       "name": "pressetisch",
-      "feld": [2, 12],
+      "feld": [2, 15],
       "auf_moebel": true
     },
     {
       "name": "pressetisch",
-      "feld": [2, 13]
+      "feld": [2, 16]
     },
     {
       "name": "pressetisch",
-      "feld": [2, 14]
+      "feld": [2, 17]
     },
     {
       "name": "fanshop",
-      "feld": [25, 13],
+      "feld": [25, 16],
       "auf_moebel": true
     },
     {
       "name": "banner",
-      "feld": [16, 5]
+      "feld": [16, 8]
     },
     {
       "name": "halleAusgang",
-      "feld": [16, 19]
+      "feld": [16, 22]
     },
     {
       "name": "halleAusgang",
-      "feld": [17, 19]
+      "feld": [17, 22]
     }
   ],
   "figuren": [
     {
       "name": "victor",
-      "feld": [16, 4],
+      "feld": [16, 7],
       "sitzt": "links"
     },
     {
       "name": "turnierleiterin",
-      "feld": [11, 7]
+      "feld": [11, 10]
     },
     {
       "name": "nova",
-      "feld": [10, 10],
+      "feld": [10, 13],
       "sitzt": "links"
     },
     {
       "name": "bea",
-      "feld": [16, 13]
+      "feld": [16, 16]
     },
     {
       "name": "marcus",
-      "feld": [6, 12]
+      "feld": [6, 15]
     },
     {
       "name": "tobias",
-      "feld": [21, 14]
+      "feld": [21, 17]
     },
     {
       "name": "kade",
-      "feld": [12, 16],
+      "feld": [12, 19],
       "sitzt": "rechts"
     },
     {
       "name": "lin",
-      "feld": [1, 13],
+      "feld": [1, 16],
       "blick": "oben"
     },
     {
       "name": "grahamHale",
-      "feld": [23, 10]
+      "feld": [23, 13]
     },
     {
       "name": "mama",
-      "feld": [13, 18],
+      "feld": [13, 21],
       "blick": "links"
     },
     {
       "name": "slickHalle",
-      "feld": [3, 8],
+      "feld": [3, 11],
       "blick": "unten"
     },
     {
       "name": "tamsinHalle",
-      "feld": [4, 8],
+      "feld": [4, 11],
       "blick": "links"
     },
     {
       "name": "bigJoeHalle",
-      "feld": [20, 8],
+      "feld": [20, 11],
       "blick": "unten"
     },
     {
       "name": "miraHalle",
-      "feld": [19, 8],
+      "feld": [19, 11],
       "blick": "unten"
     },
     {
       "name": "wardHalle",
-      "feld": [28, 10],
+      "feld": [28, 13],
       "blick": "links"
     },
     {
       "name": "juno",
-      "feld": [19, 18],
+      "feld": [19, 21],
       "sitzt": "links"
     }
   ],
@@ -506,10 +487,10 @@
     {
       "name": "zuschauer",
       "typ": "statist",
-      "feld": [3, 17],
+      "feld": [3, 20],
       "eigenschaften": {
-        "von": "6,15",
-        "bis": "6,15",
+        "von": "6,18",
+        "bis": "6,18",
         "tun": "schaut gebannt auf die Bretter",
         "wann": "immer",
         "sagt": "statist.capitalArena.halle.zuschauer"
@@ -518,10 +499,10 @@
     {
       "name": "reporter",
       "typ": "statist",
-      "feld": [3, 13],
+      "feld": [3, 16],
       "eigenschaften": {
-        "von": "3,13",
-        "bis": "3,13",
+        "von": "3,16",
+        "bis": "3,16",
         "tun": "tippt leise auf einem Laptop",
         "wann": "immer",
         "sagt": "statist.capitalArena.halle.reporter",
@@ -531,10 +512,10 @@
     {
       "name": "vereinsmutter",
       "typ": "statist",
-      "feld": [6, 7],
+      "feld": [6, 10],
       "eigenschaften": {
-        "von": "6,7",
-        "bis": "6,7",
+        "von": "6,10",
+        "bis": "6,10",
         "tun": "hält eine Brotdose voller Brote",
         "wann": "immer",
         "sagt": "statist.capitalArena.halle.vereinsmutter",
@@ -544,10 +525,10 @@
     {
       "name": "ordner",
       "typ": "statist",
-      "feld": [25, 6],
+      "feld": [25, 9],
       "eigenschaften": {
-        "von": "25,6",
-        "bis": "25,6",
+        "von": "25,9",
+        "bis": "25,9",
         "tun": "steht mit Weste an der Wand und passt auf",
         "wann": "immer",
         "sagt": "statist.capitalArena.halle.ordner"
@@ -556,10 +537,10 @@
     {
       "name": "fanverkaeufer",
       "typ": "statist",
-      "feld": [28, 12],
+      "feld": [28, 15],
       "eigenschaften": {
-        "von": "28,12",
-        "bis": "28,12",
+        "von": "28,15",
+        "bis": "28,15",
         "tun": "verkauft Schals und Trikots am Fanshop",
         "wann": "immer",
         "blick": "links"

@@ -12,6 +12,10 @@ und ``versatz`` über dem Stahltisch und lag in der Tiefe unter ihm. Regeln für
 2. ``zu_hoch``: Ein eingelassenes Gerät (Spüle, Becken, Kochfeld) steht mit dem Fuß mehr als
    ``EINGELASSEN`` Pixel hinter der Vorderkante der Platte. Es gehört an die Vorderkante: Dann liegt
    das Becken ganz auf der Platte, nur der Hahn steht vor der Wand.
+3. ``daneben`` (Befund B25 des Autors 18.12.2026, Jahrmarkt: Teddy und Kleinteile hingen neben der
+   Losbude in der Luft, seit sie kleiner ist): Die deckende Fläche der Auflage ragt seitlich mehr als
+   ``DANEBEN_ANTEIL`` ihrer Breite über die deckende Fläche der Unterlage hinaus. Wer eine Unterlage
+   umskaliert, muss die Auflagen mitziehen (``versatz``, ``massstab``).
 """
 
 import re
@@ -21,6 +25,7 @@ TRESEN = {"tresen", "theke", "kuechenzeile"}
 # Eingelassene Geräte nach Namen (ohne eigene Art im Katalog, mf5Spuele hat Art „geraet“).
 EINGELASSEN_NAME = re.compile(r"Spuele|Waschbecken|Kochfeld")
 EINGELASSEN = 1  # so viele Pixel Fuß vor der Vorderkante fallen nicht auf (Rand der Platte)
+DANEBEN_ANTEIL = 0.5  # mehr als die Hälfte der Breite daneben (Nähte langer Tische: bis zur Hälfte gewollt)
 
 
 def ist_eingelassen(name: str, angabe: dict) -> bool:
@@ -51,4 +56,17 @@ def zu_hoch(auflage: str, angabe: dict, fuss: float, vorderkante: float) -> list
         return [
             ("zu_hoch", f"Fuß {vorderkante - fuss:.0f} px hinter der Vorderkante, Becken ragt an die Wand")
         ]
+    return []
+
+
+def daneben(auflage: tuple, unterlage: tuple) -> list[tuple[str, str]]:
+    """Befund 3: Ragt die Auflage seitlich über die Unterlage hinaus? Rechtecke (links, oben, rechts, unten).
+
+    Beispiel: Teddy 57 bis 72 auf der Losbude 67 bis 109 → 10 von 15 px daneben → ("daneben", …);
+    Pokal 94 bis 105 auf derselben Bude → [].
+    """
+    breite = max(1.0, auflage[2] - auflage[0])
+    draussen = max(0.0, unterlage[0] - auflage[0]) + max(0.0, auflage[2] - unterlage[2])
+    if draussen > DANEBEN_ANTEIL * breite:
+        return [("daneben", f"{draussen:.0f} von {breite:.0f} px neben der Unterlage")]
     return []

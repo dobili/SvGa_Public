@@ -71,18 +71,24 @@ export async function mitRivale(seite: Page, rivalin: boolean): Promise<void> {
   await seite.evaluate(setze, [TESTSCHALTER_RIVALIN, rivalin] as const);
 }
 
-/** Wie MERKER_AUTORGERAET in autor/autorgeraet.ts, mit der Vorsilbe aus app/merker.ts. */
-const MERKER_AUTORGERAET = "svga.autorgeraet";
+/** Wie MERKER_AUTORGERAET und MERKER_TESTKNOEPFE in autor/autorgeraet.ts, mit Vorsilbe „svga.“. */
+const MERKER_GERAET_UND_SCHALTER: readonly (readonly [string, string])[] = [
+  ["svga.autorgeraet", "ja"],
+  ["svga.testknoepfe", "an"],
+];
 
 /**
- * Gibt sich als Gerät des Autors aus (als hätte es die Aufgabenseite geöffnet), damit das Spiel
- * seine Testleiste zeigt (abenteuer/anbindung/testende.ts, seit 20.11.2026 nur dort). Gilt für alle
- * Seiten des Tests, auch nach Neuladen.
+ * Gibt sich als Gerät des Autors aus (als hätte es die Aufgabenseite geöffnet) und schaltet dort
+ * „Testknöpfe im Spiel“ ein, damit das Spiel seine Testleiste zeigt (abenteuer/anbindung/testende.ts;
+ * seit 18.12.2026 ist der Schalter sonst aus, Befund B1). Gilt für alle Seiten des Tests, auch nach
+ * Neuladen.
  */
 export async function alsAutorgeraet(seite: Page): Promise<void> {
-  const setze = (name: string) => window.localStorage.setItem(name, "ja");
-  await seite.context().addInitScript(setze, MERKER_AUTORGERAET);
-  await seite.evaluate(setze, MERKER_AUTORGERAET);
+  const setze = (paare: readonly (readonly [string, string])[]) => {
+    for (const [name, wert] of paare) window.localStorage.setItem(name, wert);
+  };
+  await seite.context().addInitScript(setze, MERKER_GERAET_UND_SCHALTER);
+  await seite.evaluate(setze, MERKER_GERAET_UND_SCHALTER);
 }
 
 /**

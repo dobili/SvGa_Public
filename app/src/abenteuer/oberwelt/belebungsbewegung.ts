@@ -281,7 +281,7 @@ function scheue(b: Bewegung, v: Belebung, g: Gangart, u: Umgebung): void {
 export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void {
   const g = gangartVon(v);
   if (b.durchlass) b.durchlass = Math.max(0, b.durchlass - dt);
-  if (fliegtAuf(v) && auffliegen(b, dt, u)) return; // Landvögel fliegen auf (auffliegen.ts)
+  if (fliegtAuf(v) && auffliegen(b, dt, u, v.verhalten === "fliegen")) return; // auffliegen.ts, B22
   if (v.typ === "tier" && v.verhalten === "folgen") folge(b, u);
   else scheue(b, v, g, u);
   // Auch mitten im Gehen: Lief ein Statist beim Ansprechen schon, ging er weiter, und seine

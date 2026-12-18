@@ -200,6 +200,7 @@ export function auftragFuer(
     ...(b.buchbruch
       ? { buchbruch: { linie: b.buchbruch.linie, stufe: alsStufe(b.buchbruch.stufe) } }
       : {}),
+    ...(b.vorspiel ? { vorspiel: b.vorspiel.linie } : {}),
   };
 }
 

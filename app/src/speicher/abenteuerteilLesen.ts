@@ -66,6 +66,8 @@ function formteil(roh: Record<string, unknown>): Partial<Abenteuerteil> {
   if (kandidaten) teil.kandidaten = kandidaten;
   const buchbruch = buchbruchAus(roh.buchbruch);
   if (buchbruch) teil.buchbruch = buchbruch;
+  const vorspiel = textliste(roh.vorspiel);
+  if (vorspiel) teil.vorspiel = vorspiel;
   if (typeof roh.kulisse === "string") teil.kulisse = roh.kulisse;
   if (typeof roh.portraet === "string") teil.portraet = roh.portraet;
   if (typeof roh.spielstand === "string") teil.spielstand = roh.spielstand;

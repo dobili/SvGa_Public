@@ -573,12 +573,6 @@
       "feld": [33, 37]
     },
     {
-      "moebel": "caBus",
-      "feld": [44, 20],
-      "bauteil_ok": true,
-      "wenn": "nicht grabGesehen"
-    },
-    {
       "moebel": "gt12AmbossHufeisen",
       "feld": [11, 21]
     }

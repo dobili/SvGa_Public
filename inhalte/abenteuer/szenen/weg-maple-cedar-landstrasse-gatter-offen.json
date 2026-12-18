@@ -4509,7 +4509,9 @@
     },
     {
       "moebel": "pw30Campingstuhl",
-      "feld": [87, 21]
+      "feld": [87, 21],
+      "versatz": [2, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "mf8Wohnmobil",

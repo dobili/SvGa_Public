@@ -506,7 +506,7 @@
   },
   {
     "karte": "capitalArena.halle",
-    "feld": [26, 13],
+    "feld": [26, 16],
     "radius": 3,
     "knoten": "blick_capitalArena_halle_fanshop"
   },

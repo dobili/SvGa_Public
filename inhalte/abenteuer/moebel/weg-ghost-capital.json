@@ -654,24 +654,50 @@
       "stil": "modern"
     },
     "gc9StegQuer7": {
-      "quelle": "spiel/eigene/bruecke_fuss_quer_7.png",
+      "quelle": "spiel/eigene/steg_strand_quer_7.png",
       "lauf": "waagrecht",
       "breite": 112,
       "hoehe": 36,
-      "kollision": false,
+      "kollision": true,
       "art": "steg",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "ebene": "boden",
+      "maske": ["#######", "......."],
+      "maske_fein": [
+        "############################",
+        "############################",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................"
+      ],
+      "hinweis": "Steg auf dem Sandstrand: unteres Geländer weggeschnitten, vom Strand begehbar; das obere Geländer zum Wasser sperrt (Befund B8 des Autors 18.12.2026, privat werkzeuge/steg_strand_1812.py)"
     },
     "gc9StegQuer3": {
-      "quelle": "spiel/eigene/bruecke_fuss_quer_3.png",
+      "quelle": "spiel/eigene/steg_strand_quer_3.png",
       "lauf": "waagrecht",
       "breite": 48,
       "hoehe": 36,
-      "kollision": false,
+      "kollision": true,
       "art": "steg",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "ebene": "boden",
+      "maske": ["###", "..."],
+      "maske_fein": [
+        "############",
+        "############",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............"
+      ],
+      "hinweis": "Steg auf dem Sandstrand: unteres Geländer weggeschnitten, vom Strand begehbar; das obere Geländer zum Wasser sperrt (Befund B8 des Autors 18.12.2026, privat werkzeuge/steg_strand_1812.py)"
     },
     "gc10Seefaehre": {
       "quelle": "spiel/eigene/seefaehre.png",

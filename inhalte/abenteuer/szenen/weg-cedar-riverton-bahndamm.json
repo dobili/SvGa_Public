@@ -2922,7 +2922,7 @@
     {
       "name": "moewen",
       "typ": "tier",
-      "feld": [76, 26],
+      "feld": [76, 25],
       "eigenschaften": {
         "von": "76,26",
         "bis": "86,26",

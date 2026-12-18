@@ -804,6 +804,18 @@
     {
       "name": "fahnen",
       "feld": [33, 44]
+    },
+    {
+      "name": "innenstadtStrasse",
+      "feld": [79, 36]
+    },
+    {
+      "name": "innenstadtStrasse",
+      "feld": [79, 37]
+    },
+    {
+      "name": "innenstadtStrasse",
+      "feld": [79, 38]
     }
   ],
   "figuren": [
@@ -1181,10 +1193,7 @@
   "sperren": [
     [0, 36],
     [0, 37],
-    [0, 38],
-    [79, 36],
-    [79, 37],
-    [79, 38]
+    [0, 38]
   ],
   "verkehr": [
     {

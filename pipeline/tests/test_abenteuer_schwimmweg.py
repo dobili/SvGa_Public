@@ -85,8 +85,9 @@ def test_schwimmer_ohne_schwimmbild_wird_gefunden():
     assert [b.split(":")[0] for b in S.schwimmer_ohne_schwimmbild(szene)] == ["gans1", "moewe"]
 
 
-def test_rast_auf_wasser_nur_fuer_vogel_ohne_schwimmbild():
-    """Befund des Autors 10.12.2026, Nr. 35: Möwen rasteten über dem Wasser und standen darauf."""
+def test_rast_auf_wasser_mit_scharfeldern():
+    """Befund des Autors 10.12.2026, Nr. 35: Möwen rasteten über dem Wasser und standen darauf. Seit B22
+    (18.12.2026) zählen die Nachbarfelder einer Schar mit, wie die App sie setzt (tiere.ts)."""
     szene = {
         "raster": ["~~..", "~~.."],
         "belebung": [
@@ -99,4 +100,17 @@ def test_rast_auf_wasser_nur_fuer_vogel_ohne_schwimmbild():
             {"name": "libellen", "typ": "tier", "feld": [0, 1], "eigenschaften": {"verhalten": "fliegen"}},
         ],
     }
-    assert S.rast_auf_wasser(szene) == ["moewen: Rast auf Wasser (0, 0)"]
+    assert S.rast_auf_wasser(szene) == ["moewen: Rast auf Wasser (1, 0)", "moewen: Rast auf Wasser (0, 0)"]
+
+
+def test_rast_auf_wasser_auch_mit_schwimmbild():
+    """Befund B22 (18.12.2026): Pelikane mit verhalten fliegen standen im Wasser, obwohl die Art ein
+    Schwimmbild hat; die App zeichnet rastende Tiere stehend. Watvögel (Reiher) dürfen im Wasser stehen."""
+    szene = {
+        "raster": ["~~~~", "~~~~"],
+        "belebung": [
+            {"name": "pelikan", "typ": "tier", "feld": [0, 0], "eigenschaften": {"verhalten": "fliegen"}},
+            {"name": "reiher", "typ": "tier", "feld": [2, 0], "eigenschaften": {"verhalten": "fliegen"}},
+        ],
+    }
+    assert S.rast_auf_wasser(szene) == ["pelikan: Rast auf Wasser (0, 0)"]

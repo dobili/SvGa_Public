@@ -125,5 +125,116 @@
     "victoria": 0.859,
     "victoria-pullover": 0.887,
     "zoe": 0.859
+  },
+  "zustaende": {
+    "boateng": {
+      "sitzstuhl": 0.933
+    },
+    "bot-johanna": {
+      "sitzstuhl": 0.933
+    },
+    "bot-oma-erna": {
+      "sitzstuhl": 0.938
+    },
+    "bot-simon": {
+      "sitzstuhl": 0.935
+    },
+    "bot-tarik": {
+      "sitzstuhl": 0.935
+    },
+    "dale": {
+      "sitzstuhl": 0.933
+    },
+    "earl": {
+      "sitzstuhl": 0.935
+    },
+    "harlan": {
+      "sitzstuhl": 0.933
+    },
+    "held-0": {
+      "sitzboden": 0.727
+    },
+    "henri": {
+      "sitzstuhl": 0.935
+    },
+    "ivy": {
+      "sitzstuhl": 0.917
+    },
+    "juniper": {
+      "sitzstuhl": 0.933
+    },
+    "juno": {
+      "sitzboden": 0.727
+    },
+    "kapitaen": {
+      "sitzboden": 0.75
+    },
+    "lily": {
+      "sitzboden": 0.717,
+      "sitzstuhl": 0.917
+    },
+    "lou": {
+      "sitzstuhl": 0.917
+    },
+    "mira": {
+      "sitzboden": 0.717,
+      "sitzstuhl": 0.917
+    },
+    "nia": {
+      "sitzstuhl": 0.917
+    },
+    "nova": {
+      "sitzboden": 0.726
+    },
+    "oma-ruth": {
+      "sitzstuhl": 0.933
+    },
+    "slick": {
+      "sitzboden": 0.75,
+      "sitzstuhl": 0.933
+    },
+    "sol": {
+      "sitzstuhl": 0.933
+    },
+    "statist-01": {
+      "sitzstuhl": 0.88
+    },
+    "statist-02": {
+      "sitzstuhl": 0.917
+    },
+    "statist-03": {
+      "sitzstuhl": 0.88
+    },
+    "statist-04": {
+      "sitzstuhl": 0.917
+    },
+    "statist-05": {
+      "sitzstuhl": 0.88
+    },
+    "statist-06": {
+      "sitzstuhl": 0.917
+    },
+    "statist-07": {
+      "sitzstuhl": 0.88
+    },
+    "statist-08": {
+      "sitzstuhl": 0.917
+    },
+    "statist.kindA": {
+      "sitzstuhl": 0.88
+    },
+    "statist.kindB": {
+      "sitzstuhl": 0.917
+    },
+    "tamsin": {
+      "sitzboden": 0.75,
+      "sitzstuhl": 0.917
+    },
+    "teague": {
+      "sitzstuhl": 0.931
+    },
+    "ward": {
+      "sitzstuhl": 0.935
+    }
   }
 }

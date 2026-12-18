@@ -176,7 +176,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
 
 === sol_nach_niederlage ===
 Thunderstorm. I warned you. #sprecher:sol #stimmung:lacht
-Again, before it rains? #sprecher:sol #stimmung:lacht
+{wetter == "schnee":Again, before it snows some more?|Again, before it rains?} #sprecher:sol #stimmung:lacht
 + [“Rematch.”]
     ~ beginnePartie("summitCity.sol")
     -> END
@@ -192,7 +192,7 @@ Again, before it rains? #sprecher:sol #stimmung:lacht
 // Spieler-Durchlauf, 19.11.2026).
 === sol_nach_remis ===
 A draw. The pawn didn't make it to the top. #sprecher:sol #stimmung:laechelt
-Again, before it rains? #sprecher:sol #stimmung:laechelt
+{wetter == "schnee":Again, before it snows some more?|Again, before it rains?} #sprecher:sol #stimmung:laechelt
 + [“Rematch.”]
     ~ beginnePartie("summitCity.sol")
     -> END
@@ -366,6 +366,8 @@ VAR ambroseSprichtWieder = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Wetter der Außenkarte (oberwelt/kartenjahreszeit.ts): nach dem Abschied im Winter liegt Schnee.
+VAR wetter = ""
 
 === plakat ===
 A poster on the square: “State Championship – Final at the Capital Arena”. Underneath, someone has written in pencil: “We're going!” #sprecher:erzaehler

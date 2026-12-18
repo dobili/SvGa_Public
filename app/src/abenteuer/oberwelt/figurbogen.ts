@@ -25,12 +25,15 @@
  */
 import { liesPaketJson, paketdateiAlsAdresseOderNull } from "../paket/paketlader";
 import figurhoehen from "./figurhoehen.json";
+import { zustandsfaktorenNachName, type Zustandsfaktoren } from "./zustandshoehe";
 
 /** Adressen der geladenen Bögen mit Rahmen 32 × 32. */
 const grossbogen = new Set<string>();
 /** Höhenfaktor je Adresse eines PixelLab-Bogens (nur wo er von 1 abweicht). */
 const faktorJeAdresse = new Map<string, number>();
 const FAKTOREN: Readonly<Record<string, number>> = figurhoehen.faktoren;
+/** Faktoren der Sitz- und Bodenbilder je Adresse (zustandshoehe.ts, nur wo es welche gibt). */
+const zustandsfaktorenJeAdresse = new Map<string, Zustandsfaktoren>();
 /** Rahmenhöhe je Adresse eines PixelLab-Bogens (nur wo sie von 32 abweicht). */
 const hoeheJeAdresse = new Map<string, number>();
 /** Rahmenhöhe der gewöhnlichen PixelLab-Bögen. */
@@ -93,6 +96,11 @@ export function hoehenfaktorDerAdresse(adresse: string): number {
   return faktorJeAdresse.get(adresse) ?? 1;
 }
 
+/** Faktoren der Zustandsbilder des Bogens hinter einer Adresse (Befund B14), sonst undefined. */
+export function zustandsfaktorenDerAdresse(adresse: string): Zustandsfaktoren | undefined {
+  return zustandsfaktorenJeAdresse.get(adresse);
+}
+
 /** Ordner der PixelLab-Bögen statt `figuren/`. */
 const ALT = /^figuren\//;
 const NEU = "figuren32/";
@@ -125,6 +133,8 @@ export async function figurenbildAdresse(
       nameJeAdresse.set(neu, name);
       const faktor = hoehenfaktor(name);
       if (faktor !== 1) faktorJeAdresse.set(neu, faktor);
+      const zustaende = zustandsfaktorenNachName(name);
+      if (zustaende) zustandsfaktorenJeAdresse.set(neu, zustaende);
       const hoehe = (await hoehen())[name];
       if (hoehe && hoehe !== GROSS_HOEHE) hoeheJeAdresse.set(neu, hoehe);
       const schraeg = (await diagonalen())[name];

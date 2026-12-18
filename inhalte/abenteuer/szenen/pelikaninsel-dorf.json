@@ -132,26 +132,6 @@
       "feld": [48, 22]
     },
     {
-      "moebel": "n4PelikanRechts",
-      "feld": [21, 9]
-    },
-    {
-      "moebel": "n4PelikanLinks",
-      "feld": [34, 17]
-    },
-    {
-      "moebel": "n4PelikanRechts",
-      "feld": [44, 25]
-    },
-    {
-      "moebel": "n4PelikanLinks",
-      "feld": [39, 17]
-    },
-    {
-      "moebel": "n4PelikanLinks",
-      "feld": [38, 10]
-    },
-    {
       "moebel": "pk9Netztrockner",
       "feld": [19, 19]
     },
@@ -452,10 +432,7 @@
     {
       "name": "pelikane",
       "typ": "tier",
-      "feld": [40, 24],
-      "eigenschaften": {
-        "verhalten": "fliegen"
-      }
+      "feld": [40, 22]
     },
     {
       "name": "moewen",
@@ -546,6 +523,51 @@
         "von": "40,34",
         "bis": "46,34",
         "verhalten": "fliegen"
+      }
+    },
+    {
+      "name": "pelikan",
+      "typ": "tier",
+      "feld": [24, 10],
+      "eigenschaften": {
+        "verhalten": "sitzen",
+        "blick": "rechts"
+      }
+    },
+    {
+      "name": "pelikan",
+      "typ": "tier",
+      "feld": [35, 23],
+      "eigenschaften": {
+        "verhalten": "sitzen",
+        "blick": "links"
+      }
+    },
+    {
+      "name": "pelikan",
+      "typ": "tier",
+      "feld": [46, 25],
+      "eigenschaften": {
+        "verhalten": "sitzen",
+        "blick": "rechts"
+      }
+    },
+    {
+      "name": "pelikan",
+      "typ": "tier",
+      "feld": [38, 21],
+      "eigenschaften": {
+        "verhalten": "sitzen",
+        "blick": "links"
+      }
+    },
+    {
+      "name": "pelikan",
+      "typ": "tier",
+      "feld": [32, 8],
+      "eigenschaften": {
+        "verhalten": "sitzen",
+        "blick": "links"
       }
     }
   ],

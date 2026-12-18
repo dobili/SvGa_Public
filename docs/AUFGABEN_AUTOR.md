@@ -664,6 +664,14 @@ einige Sekunden.
       Vorgeprüft am 18.12.: Wie sich das Wischen mit Einrasten am Finger anfühlt, lässt sich nicht
       nachstellen.
 
+- [ ] N3502. **Wertung in den ersten zehn Partien (18.12.2026, Schach-App, dein Befund):** Schon
+      umgesetzt, Widerspruch genügt. Öffne nach dem Update Profil › Blitz. Die Wertung liegt jetzt
+      nahe an „aus deinen Zügen“ (bei dir etwa 1350) statt bei fast 3000. In den ersten zehn
+      gewerteten Partien einer Zeitklasse rechnet sie sich nach jeder Partie neu aus den Zügen aller
+      dieser Partien und den Ergebnissen gegen die Gegner; „vorläufig · N von 10“ zählt mit. Ab der
+      elften Partie gilt der gewohnte Elo-Schritt. Liegen mehr als sechs Monate zwischen zwei
+      gewerteten Partien derselben Zeitklasse, beginnen die zehn Partien von vorn.
+
 ### App: Varianten
 
 Varianten öffnest du über Training › Kachel „Varianten“ oder an einer Abbildung mit dem

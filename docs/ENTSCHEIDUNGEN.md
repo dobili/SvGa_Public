@@ -10172,3 +10172,12 @@ auf ein fehlendes Stück, jetzt arena.m4a), N3310 (vor dem Motel in Desert Sprin
 der Musikhaus-Ruine ist absichtlich abgefallen, Text und Bild stimmen), N3435 (Bully in Riverton
 heißt Zane), N2821 (zwei Tribünen statt vier). Die übrigen Punkte brauchen Gerät, Ohr oder Urteil
 des Autors und tragen in AUFGABEN_AUTOR einen Vermerk „Vorgeprüft am 18.12.“.
+
+**18.12.2026, Wertung in den ersten zehn Partien (App-Hauptchat, Befund des Autors):** Die erste
+Blitzpartie setzte die Profilwertung allein auf 2800, Siege gegen viel Schwächere bewegten sie danach
+kaum. Neu: In den ersten zehn gewerteten Partien einer Zeitklasse gilt Schätzung aus den Zügen aller
+Anfangspartien plus 32 × Summe (Ergebnis − Erwartung), nach jeder Partie neu gerechnet; ab der elften
+der Elo-Schritt mit K 20. Mehr als 183 Tage zwischen zwei gewerteten Partien derselben Zeitklasse
+startet den Anfang neu (Wunsch des Autors: sechs Monate, App-Öffnen zählt nicht). Gespeicherte
+Verläufe werden beim Laden nachgerechnet, soweit Partien mit Schätzung vorliegen; sonst bleibt die
+alte Zahl. Code: spiel/wertungsanfang.ts, speicher/wertungLesen.ts.

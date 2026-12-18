@@ -1707,6 +1707,32 @@
       ],
       "sortierlinie": 44,
       "beschreibung": "Meisterschaftsplakat an der Seilbahnstation mit acht Gesichtern: das zweite Nova, das vierte der Rivale, das achte der Held mit Ketchup (flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 4 abends, 005)"
+    },
+    "sc18PlakatSchneeturnier": {
+      "quelle": "spiel/eigene/plakat_schneeturnier.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        ".#....#."
+      ],
+      "sortierlinie": 44,
+      "beschreibung": "Winterplakat am Stadteingang: SCHNEE-/TURNIER auf Winterblau, Schneeflocke, Seilbahn, Schnee auf der Oberkante; Maße, Fuß und Maske wie sc7Plakat und sc12PlakatGesichter (Bildwunsch S1 18.12.2026, werkzeuge/plakat_schneeturnier_1812.py)"
     }
   }
 }

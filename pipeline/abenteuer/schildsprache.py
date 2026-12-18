@@ -78,6 +78,8 @@ HINWEISE = {
     "LANDES-": "Plakat zur Landesmeisterschaft (Ereignis der Geschichte)",
     "MEISTER": "Plakat zur Landesmeisterschaft",
     "SCHAFT": "Plakat zur Landesmeisterschaft",
+    "SCHNEE-": "Winterplakat Schneeturnier in Summit City (Ereignis der Geschichte)",
+    "TURNIER": "Winterplakat Schneeturnier in Summit City",
 }
 # Großgeschriebene Zeichenketten, die keine Aufschrift sind.
 KEIN_TEXT = {

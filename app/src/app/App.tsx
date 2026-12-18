@@ -19,6 +19,7 @@
  */
 import { useEffect, useState, type MouseEvent } from "react";
 import { useAnzeigesatz } from "../ui/komponenten/einstellungen/maiastand";
+import { Freischaltwaechter } from "../ui/komponenten/lernpfad/Freischaltwaechter";
 import { Ringfeier } from "../ui/komponenten/fortschritt/Ringfeier";
 import { Abbildung } from "../ui/bildschirme/Abbildung";
 import { Buch } from "../ui/bildschirme/Buch";
@@ -364,6 +365,9 @@ function Hauptrahmen() {
       {/* Gratulation bei einem vollen Ring des Fortschritts (seit 0.2.144). Nicht über dem
           Schach-Abenteuer (Spieltest „einstieg“, 15.11.2026, R6): Sie kommt zurück in der App. */}
       {!vollbild && !nurSpiel() && <Ringfeier />}
+      {/* Freischaltungen auf dem Lernpfad (Wunsch des Autors, 18.12.2026): öffnet kurz die Karte,
+          nicht im Schach-Abenteuer und nicht in einer laufenden Partie. */}
+      {!vollbild && !nurSpiel() && <Freischaltwaechter />}
       <TourAngebot />
       {/* Über der Frage nach dem Rundgang: erst die Sprache (Wunsch des Autors, 31.10.2026). */}
       <Sprachangebot />

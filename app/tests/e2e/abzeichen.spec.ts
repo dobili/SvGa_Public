@@ -2,7 +2,8 @@
  * Oberflächentests der Erfahrungspunkte und Abzeichen (Paket Abzeichen): Das Profil zeigt Stufe,
  * Balken und das Gitter der Abzeichen (offene grau); die Karte „Abzeichen testen“ auf der
  * Aufgabenseite löst die Meldungen für ein Abzeichen und einen Stufenaufstieg aus, ohne echte
- * Daten zu ändern; „Probe beenden“ stellt alles zurück.
+ * Daten zu ändern; „Probe beenden“ stellt alles zurück. Seit dem 18.12.2026 öffnet das neue
+ * Abzeichen danach die Karte des Lernpfads und schaltet es dort sichtbar frei.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { ladeMitSprung, oeffneProfil, starteImBrowser } from "./hilfen";
@@ -39,6 +40,16 @@ test("Profil zeigt Stufe und Abzeichen; die Probe löst Meldungen aus und lässt
   await page.screenshot({ path: "test-results/bilder/abzeichen-meldung.png" });
   await meldung.getByRole("button", { name: "Weiter" }).click();
   await expect(meldung).toHaveCount(0);
+  // Seit dem 18.12.2026 öffnet sich danach die Karte des Lernpfads: Das Bündel von Kapitel 0
+  // steht erst ohne das Stück da und wird dann vor den Augen frei; „Weiter“ führt zurück.
+  const freischaltung = page.getByTestId("lernpfad-freischaltung");
+  await expect(freischaltung).toContainText("Neu freigeschaltet");
+  await expect(page.getByTestId("nebenaufgaben-0")).toHaveClass(/freischaltung-jetzt/);
+  await page.screenshot({ path: "test-results/bilder/lernpfad-freischaltung.png" });
+  await freischaltung.getByRole("button", { name: "Weiter" }).click();
+  await expect(probe).toBeVisible();
+  if (!(await probe.getByRole("button", { name: "Probe beenden" }).isVisible()))
+    await probe.locator("summary").click();
   await expect(probe.getByRole("button", { name: "Erste Partie: verdienen" })).toBeDisabled();
   await probe.getByRole("button", { name: "Nächste Stufe erreichen" }).click();
   await expect(meldung.getByRole("heading", { name: "Neue Stufe erreicht" })).toBeVisible();

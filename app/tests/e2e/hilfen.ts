@@ -38,7 +38,8 @@ export function gewaehlteWerkzeuge(seite: Page): Locator {
  * mit `weitermachen: true`. Der einmalige Maia-Hinweis beim ersten Bot (26.10.2026) gilt als
  * gezeigt; spielen.spec.ts prüft ihn mit `maiaHinweis: true`. Die Meldung neuer Abzeichen und
  * Stufen (Paket Abzeichen) schweigt, weil sie sonst nach der ersten Partie oder Übung vor dem
- * Brett läge; abzeichen.spec.ts prüft sie mit `abzeichenMeldung: true`.
+ * Brett läge; abzeichen.spec.ts prüft sie mit `abzeichenMeldung: true`. Mit ihr schweigt der
+ * Wächter der Freischaltungen, der sonst die Karte des Lernpfads öffnete (lernpfad.spec.ts).
  */
 export async function starteImBrowser(
   seite: Page,

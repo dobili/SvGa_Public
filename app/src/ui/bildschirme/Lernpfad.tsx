@@ -16,84 +16,129 @@
  * daraus, denn seit dem 6.11.2026 zählt eine Station auch die Warum-Fragen und die abgehakten
  * Lernziele der Gesamt-Checkliste (lernpfad.ts, STATIONSTEILE). Der Weg wartet deshalb, bis
  * nachschlagen.json geladen ist, damit keine Station kurz fertig aussieht.
- * Abhängigkeiten: komponenten/lernpfad/, daten/laden.ts, speicher, app/lernstand.ts,
- * app/merker.ts, i18n.
+ * Seit dem 18.12.2026 (Wunsch des Autors) zeigt die Karte, was seit dem letzten Öffnen frei
+ * geworden ist, erst im alten Zustand, rückt es ins Bild und schaltet es dann sichtbar frei
+ * (useFreischaltbuehne.ts); der Wächter in App.tsx öffnet sie dafür von selbst (Wert
+ * „freischaltung“, dann führt „Weiter“ zurück). Den Stand rechnet useLernpfadstand.ts.
+ * Abhängigkeiten: komponenten/lernpfad/ (useLernpfadstand, useFreischaltbuehne, freischaltung),
+ * app/merker.ts, Navigation, i18n.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLernstand } from "../../app/lernstand";
 import { liesMerker } from "../../app/merker";
-import { ladeIndex, type Datenverzeichnis } from "../../daten/laden";
-import { t } from "../../i18n/sprache";
-import { useSpeicher } from "../../speicher/speicher";
-import { useDaten } from "../komponenten/bausteine/useDaten";
+import { useNavigation } from "../../app/navigationsKontext";
+import { t, tZahl } from "../../i18n/sprache";
 import {
   aktuelleStation,
-  etappen,
   kapitelDerNummer,
   MERKER_STATION,
-  stationen,
-  type Stationsquelle,
 } from "../komponenten/lernpfad/lernpfad";
 import { Lernpfadkopf } from "../komponenten/lernpfad/Lernpfadkopf";
-import { useLernzielzahlen, useNebenaufgaben } from "../komponenten/lernpfad/useNebenaufgaben";
+import { zurueckhalten } from "../komponenten/lernpfad/freischaltung";
+import {
+  bewegungReduziert,
+  useFreischaltbuehne,
+  type Freischaltbuehne,
+} from "../komponenten/lernpfad/useFreischaltbuehne";
+import { useLernpfadstand, type Lernpfadstand } from "../komponenten/lernpfad/useLernpfadstand";
 import { Weg } from "../komponenten/lernpfad/Weg";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import "../stil/lernpfad.css";
 import "../stil/lernpfad-land.css";
+import "../stil/freischaltung.css";
 import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
-/** Ob das Gerät „Bewegung reduzieren“ wünscht (dann springt die Ansicht ohne Gleiten). */
-function bewegungReduziert(): boolean {
+/** Wert der Ansicht, wenn der Wächter die Karte für eine Freischaltung geöffnet hat. */
+export const WERT_FREISCHALTUNG = "freischaltung";
+
+/**
+ * Die Zeile über dem Weg, sobald etwas frei geworden ist; „Weiter“ führt zurück, wenn der
+ * Wächter die Karte von selbst geöffnet hat (Freischaltwaechter.tsx).
+ */
+function Freischaltzeile({ anzahl, vonSelbst }: { anzahl: number; vonSelbst: boolean }) {
+  const { zurueck } = useNavigation();
   return (
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    <div className="freischaltzeile" role="status" data-testid="lernpfad-freischaltung">
+      <span>{tZahl("lernpfad.freischaltung", anzahl, { n: anzahl })}</span>
+      {vonSelbst && (
+        <button type="button" className="knopf-haupt" onClick={zurueck}>
+          {t("lernpfad.freischaltungWeiter")}
+        </button>
+      )}
+    </div>
   );
 }
 
-/** Der Weg mit Satz; die aktuelle Station rückt beim Öffnen in die Mitte des Bildschirms. */
-function Pfad({ index, quelle }: { index: Datenverzeichnis; quelle: Stationsquelle }) {
+/** Der Weg mit Satz; die aktuelle Station (oder das Neue) rückt beim Öffnen in die Mitte. */
+function Pfad({
+  stand,
+  buehne,
+  vonSelbst,
+}: {
+  stand: Lernpfadstand;
+  buehne: Freischaltbuehne;
+  vonSelbst: boolean;
+}) {
   const rahmen = useRef<HTMLDivElement>(null);
   // Die Station vom letzten Öffnen; die Figur merkt sich danach die neue (Wegfigur.tsx).
   const [vorher] = useState(() => kapitelDerNummer(liesMerker(MERKER_STATION)));
-  const liste = stationen(index.kapitel, quelle);
-  const teile = etappen(liste, index.kapitel, quelle.fortschritt);
+  const gezeigt = useMemo(
+    () => zurueckhalten(stand.etappen, stand.nebenaufgaben ?? new Map(), buehne.zurueck),
+    [stand, buehne.zurueck],
+  );
+  const liste = gezeigt.etappen.flatMap((e) => e.stationen);
   const aktuell = aktuelleStation(liste, kapitelDerNummer(liesMerker("zuletzt")));
   const station = liste[aktuell];
+  const mitNeuem = buehne.neu.length > 0;
   useEffect(() => {
+    // Mit Neuem rückt die Bühne das Neue ins Bild (useFreischaltbuehne.ts).
+    if (mitNeuem) return;
     const ziel = rahmen.current?.querySelector(".lernpfad-station.aktuell");
     ziel?.scrollIntoView?.({ block: "center", behavior: bewegungReduziert() ? "auto" : "smooth" });
-  }, []);
-  const titel = (kapitel: number) => index.kapitel.find((k) => k.kapitel === kapitel)?.titel ?? "";
-  const nummern = useMemo(() => index.kapitel.map((k) => k.kapitel), [index]);
-  const nebenaufgaben = useNebenaufgaben(nummern);
+  }, [mitNeuem]);
+  const titel = (kapitel: number) =>
+    stand.index.kapitel.find((k) => k.kapitel === kapitel)?.titel ?? "";
   return (
     <div ref={rahmen}>
-      <Lernpfadkopf liste={liste} aktuell={aktuell} etappen={teile} />
+      <Lernpfadkopf liste={liste} aktuell={aktuell} etappen={gezeigt.etappen} />
+      {mitNeuem && buehne.zurueck.size === 0 && (
+        <Freischaltzeile anzahl={buehne.neu.length} vonSelbst={vonSelbst} />
+      )}
       <Weg
-        etappen={teile}
+        etappen={gezeigt.etappen}
         titel={titel}
         aktuell={station?.kapitel ?? 0}
         vorher={vorher}
-        nebenaufgaben={nebenaufgaben}
+        nebenaufgaben={stand.nebenaufgaben ? gezeigt.nebenaufgaben : null}
       />
     </div>
   );
 }
 
-/** Der Bildschirm (Zusatzansicht „lernpfad“; der Wert wird nicht gebraucht). */
-export function Lernpfad() {
-  const index = useDaten(ladeIndex, "index");
-  const fortschritt = useSpeicher((z) => z.daten.fortschritt);
-  const lernstand = useLernstand();
-  const lernziele = useLernzielzahlen();
-  const bereit = index.art === "fertig" && lernziele !== null;
+/** Wartet mit dem Weg, bis die Bühne weiß, was neu ist (sonst stünde Neues kurz fertig da). */
+function Buehnenpfad({ stand, vonSelbst }: { stand: Lernpfadstand; vonSelbst: boolean }) {
+  const rahmen = useRef<HTMLDivElement>(null);
+  const buehne = useFreischaltbuehne(stand.etappen, stand.nebenaufgaben, rahmen);
+  return (
+    <div ref={rahmen}>
+      {buehne ? (
+        <Pfad stand={stand} buehne={buehne} vonSelbst={vonSelbst} />
+      ) : (
+        <p className="lade">…</p>
+      )}
+    </div>
+  );
+}
+
+/** Der Bildschirm (Zusatzansicht „lernpfad“; Wert „freischaltung“, wenn der Wächter ihn öffnet). */
+export function Lernpfad({ wert = null }: { wert?: string | null }) {
+  const ladung = useLernpfadstand();
   return (
     <div className="bildschirm bildschirm-lernpfad">
       <Kopfzeile titel={t("lernpfad.titel")} zurueckText={t("lernpfad.zurueck")} />
-      {index.art !== "fehler" && !bereit && <p className="lade">…</p>}
-      {index.art === "fehler" && <Ladefehler meldung={index.meldung} />}
-      {index.art === "fertig" && lernziele !== null && (
-        <Pfad index={index.wert} quelle={{ fortschritt, lernstand, lernziele }} />
+      {ladung.art === "laedt" && <p className="lade">…</p>}
+      {ladung.art === "fehler" && <Ladefehler meldung={ladung.meldung} />}
+      {ladung.art === "fertig" && (
+        <Buehnenpfad stand={ladung.stand} vonSelbst={wert === WERT_FREISCHALTUNG} />
       )}
     </div>
   );

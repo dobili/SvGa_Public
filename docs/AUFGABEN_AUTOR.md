@@ -60,6 +60,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Partie zählt auch für deine Wertung in der App.“ Bitte prüfen: Sind die Sätze für Kinder
       verständlich und stören sie nicht?
       Vorgeprüft am 18.12.: Verständlichkeit für Kinder; Logik der Hinweise in appwertung.test grün.
+- [ ] N3503. **Neue Marktstände (18.12.2026, Schach-Abenteuer, deine Wahl):** Jahrmarkt (und Kiosk
+      im Pinewood Camp) blau-weiß mit Wimpeln, Riverton dunkelblau, Obstkarren mit Stoffdach. Sie
+      sind jetzt etwa 2,2-mal so hoch wie eine Figur statt bis 3,5. Prüfe, dass keine Ware auf der
+      Markise liegt (in Riverton liegen die Körbe auf der Theke) und dass du an den Ständen nicht
+      hängen bleibst oder hindurchläufst.
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood

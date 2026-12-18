@@ -1,3 +1,8 @@
+Stand: 18.12.2026 nachts, später (Haupt-Chat): **0.3.227** auf beta, alle Prüfungen lokal grün
+(pytest 3140, vitest 5677). Marktstände neu nach Wahl des Autors (Jahrmarkt und Pinewood-Kiosk C,
+Riverton B, Obstkarren E), 2,2-mal Figurhöhe statt bis 3,5, Ware nicht auf der Markise (Körbe in
+Riverton auf der Theke), Kollision vom Verifizierer bestätigt. Prüfpunkt N3503. Main bleibt bei 0.3.59.
+
 Stand: 18.12.2026 nachts (Haupt-Chat): **0.3.226** auf beta, alle Prüfungen lokal grün (pytest
 3140, vitest 5677) und in Actions wieder ganz grün (seit 14.12. rot: Akkordeontest ohne scipy,
 Hängeteile lasen app/public, acht Abenteuer-Oberflächentests kannten neue Abläufe nicht). Alle 183

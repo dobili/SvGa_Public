@@ -41,6 +41,7 @@ import { Huelle } from "./Huelle";
 import { Erzaehlvorhang, Kurzformzeile, Nachwort } from "./Kurzformzeile";
 import { endgrund, gegnerName, sprecherAusPfad, statustext } from "./huellentexte";
 import { Momentzeile } from "./Momentzeile";
+import { useVorspiel } from "./useVorspiel";
 import { Schutzengelzeile } from "./Schutzengelzeile";
 import { BrettfreieZeile, TischblasenRahmen } from "./Tischblase";
 import { Tischgespraech } from "./Tischgespraech";
@@ -201,8 +202,9 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   const gegner = gegnerName(partie);
   const begegnung = useBegegnung(partie.einstellung.abenteuer?.kennung ?? "");
   usePartiemusik(partie, begegnung); // Kampfmusik (ton/usePartiemusik.ts, 10.12.2026)
+  const vorspiel = useVorspiel(s, partie); // Linie nachspielen, bis die Momente vorbei sind (B7)
   // Schutzengel (K4): Solange er wacht, prüft die Engine jeden Zug, bevor er gespielt wird.
-  const engel = useSchutzengel(s, partie);
+  const engel = useSchutzengel(vorspiel, partie);
   // Spielstärke durch Dialog (staerkeNach in begegnungen.json), etwa „Atme“ gegen Mira.
   useStaerkewechsel(partie);
   // Zugerraten im Halbfinale (regeln/zugerraten.ts): prüft den Zug vor dem Schutzengel.
@@ -262,9 +264,8 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   const wertet = kurz?.gesperrt ?? false;
   return (
     <>
-      {/* Partiemomente der Begegnung (T5) und das Tischgespräch sprechen in den Kopf der Partie
-          (Sprechkopf.tsx, Wunsch des Autors 28.11.2026): kein Fenster mehr über dem Brett. */}
-      <Momentzeile s={s} partie={partie} />
+      {/* Momente (T5) und Tischgespräch sprechen in den Kopf der Partie (Sprechkopf.tsx, 28.11.2026). */}
+      <Momentzeile s={vorspiel} partie={partie} />
       <Tischgespraech
         partie={partie}
         jetztMs={s.jetztMs}
@@ -289,10 +290,8 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
           {tSpiel(zaehler.text, zaehler.werte)}
         </BrettfreieZeile>
       )}
-      {/* Brett mit der Uhr des Gegners darüber: ein Block mit fester Lage (huellenlage.css). Hoch steht
-          er oben, darunter rollt die Spalte für sich; quer steht das Brett links und die Uhr oben
-          rechts. So schiebt nichts, was unten erscheint oder verschwindet, das Brett (Befund des
-          Autors, 25.11.2026: „das ganze Schachbrett rutscht hin und her“). */}
+      {/* Brett mit der Uhr des Gegners darüber, feste Lage (huellenlage.css): hoch oben, quer links,
+          so schiebt nichts, was unten erscheint, das Brett (Befund des Autors, 25.11.2026). */}
       <div className="abenteuer-partie-brett abenteuer-partie-brett-uhr">
         {partie.uhr && (
           <Uhr

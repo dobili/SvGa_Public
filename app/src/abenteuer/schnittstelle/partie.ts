@@ -139,6 +139,8 @@ export interface Partieauftrag {
   readonly kandidaten?: readonly string[];
   /** Buch und Bruch: Linie des Gegners, danach diese Stufe (spiel/vorgabezug.ts). */
   readonly buchbruch?: { readonly linie: readonly string[]; readonly stufe: Stufennummer };
+  /** Vorspiel (B7): beide Seiten spielen diese Linie selbst, dann der Leser (spiel/vorgabezug.ts). */
+  readonly vorspiel?: readonly string[];
   /** Vorrat Bot gegen Bot: die Züge bis zur Startstellung, für den erzählten Einstieg. */
   readonly vorgeschichte?: readonly string[];
   /** Lebendschach: Karte, deren Hintergrundbild hinter dem Brett steht (anbindung/Kulisse.tsx). */

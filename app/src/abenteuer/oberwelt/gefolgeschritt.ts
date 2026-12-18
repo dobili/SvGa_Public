@@ -46,6 +46,24 @@ export function abstandZurStrecke(p: Punkt, a: Punkt, b: Punkt): number {
   return Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);
 }
 
+/**
+ * Abstand, unter den ein Begleiter nicht an den gehenden Helden heranrückt (Pixel): knapp eine
+ * Kachel, damit das Nachbarfeld im Stehen erreichbar bleibt.
+ */
+export const GEHABSTAND_PX = 15;
+
+/**
+ * Rückt der Begleiter dem gehenden Helden zu nah auf? Näher als GEHABSTAND_PX und dabei näher als
+ * vorher. Warum (Befund 16 des Autors, 18.12.2026, Desert Springs): Juno zielt auf das Feld hinter
+ * der Fußkachel des Helden; mitten im Schritt liegt es nur eine halbe Kachel hinter ihm, und sie lief
+ * halb in ihn hinein. Im Stehen gilt das nicht (dann steht sie eine Kachel neben ihm).
+ * Beispiel: Held (100, 100), Juno (80, 100) → (90, 100): ja; → (84, 100): nein (16 Pixel).
+ */
+export function rueckZuNah(sprite: Punkt, neu: Punkt, held: Punkt): boolean {
+  const nachher = Math.hypot(neu.x - held.x, neu.y - held.y);
+  return nachher < GEHABSTAND_PX && nachher < Math.hypot(sprite.x - held.x, sprite.y - held.y);
+}
+
 /** Richtung und Länge des Schritts, der in den Helden ginge (gefolgeschicht.ts, gehe). */
 export interface Schritt {
   readonly dx: number;

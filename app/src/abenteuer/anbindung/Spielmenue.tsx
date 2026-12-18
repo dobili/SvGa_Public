@@ -42,6 +42,7 @@ export function Spielmenue({
   beiSchliessen,
   beiZurueck,
   beiRechtliches,
+  beiMelden,
   beiSpeichern,
   beiLaden,
   beiHauptmenue,
@@ -55,6 +56,8 @@ export function Spielmenue({
   beiZurueck?: () => void;
   /** „Daten und Rechtliches“; nur im Spiel allein (DatenUndRechtliches.tsx). */
   beiRechtliches?: () => void;
+  /** „Problem melden“ (Betahinweis.tsx, B26): öffnet das Meldefenster. */
+  beiMelden?: () => void;
   /** Sichert den Stand von jetzt (Sicherung des Lesers). */
   beiSpeichern: (stand: Abenteuerstand) => Promise<Sicherungsergebnis>;
   /** Öffnet die Ladeliste (verlässt die Welt; der Stand ist schon gespeichert). */
@@ -97,6 +100,16 @@ export function Spielmenue({
         </>
       )}
       <Menueeinstellungen beiSchliessen={beiSchliessen} />
+      {beiMelden && (
+        <button
+          type="button"
+          className="knopf-zweit"
+          data-testid="abenteuer-menue-melden"
+          onClick={beiMelden}
+        >
+          {t("abenteuer.beta.melden")}
+        </button>
+      )}
       {beiRechtliches && (
         <button
           type="button"

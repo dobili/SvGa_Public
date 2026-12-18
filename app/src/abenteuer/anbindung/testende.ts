@@ -12,7 +12,7 @@
  * Abhängigkeiten: spiel/partie.ts, spiel/ablauf.ts, training/wiederholung.ts.
  * Beispiel: Leser Weiß, Knopf „Gewinnen“ → ende { art: „aufgabe“, sieger: „white“ }.
  */
-import { istAutorgeraet } from "../../autor/autorgeraet";
+import { istAutorgeraet, testknoepfeGewuenscht } from "../../autor/autorgeraet";
 import { pausiere } from "../../spiel/ablauf";
 import type { Partie } from "../../spiel/partie";
 import type { Antwortergebnis } from "../../training/wiederholung";
@@ -22,11 +22,12 @@ export type Testausgang = "sieg" | "remis" | "niederlage";
 
 /**
  * Zeigt das Spiel die Testknöpfe? Nur in Fassungen für den Autor (nie in der Veröffentlichung) und
- * nur auf dem Gerät des Autors. Beispiel: main, Leser öffnet #abenteuer → nein; der Autor hat die
- * Aufgabenseite einmal geöffnet → ja.
+ * nur auf dem Gerät des Autors, und dort nur mit dem Schalter „Testknöpfe im Spiel“ (Befund B1,
+ * 18.12.2026; Vorgabe aus). Beispiel: main, Leser öffnet #abenteuer → nein; der Autor hat die
+ * Aufgabenseite geöffnet, Schalter aus → nein; Schalter an → ja.
  */
 export function testknoepfeAn(): boolean {
-  return !__VEROEFFENTLICHUNG__ && istAutorgeraet();
+  return !__VEROEFFENTLICHUNG__ && istAutorgeraet() && testknoepfeGewuenscht();
 }
 
 /**

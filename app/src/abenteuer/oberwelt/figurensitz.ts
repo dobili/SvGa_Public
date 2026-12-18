@@ -12,11 +12,12 @@ import type Phaser from "phaser";
 import type { Bildversatz } from "./figurversatz";
 import { legeFigurkoerper, SITZVERSATZ } from "./figurkoerper";
 import type { Sitzlage } from "./sitzplatz";
-import { hatSitzbilder, SITZ_HUB, sitzbild } from "./sitzrichtung";
+import { BODEN_BEGINN, hatSitzbilder, SITZ_HUB, sitzbild } from "./sitzrichtung";
 import { sichtbarImSprite } from "./sitzumriss";
 import { legeSitzausschnitt, zerstoere } from "./vordergrund";
 import { SITZT } from "./zuwendungsschicht";
 import type { Richtung } from "./szene";
+import { skaliereFuerZustand, type Sitzzustand } from "./zustandshoehe";
 
 /** Zahl der Rahmen eines Sprites (ohne den Grundrahmen „__BASE“ von Phaser). */
 export function rahmenzahl(sprite: Phaser.GameObjects.Sprite): number {
@@ -42,6 +43,12 @@ function kinderhub(sprite: Phaser.GameObjects.Sprite, lage?: Sitzlage | null): n
   if (!sichtbar) return 0;
   const fehlt = Math.max(0, ERWACHSEN_SITZHOEHE - sichtbar.hoehe);
   return Math.round(fehlt * KINDERHUB_ANTEIL * sprite.scaleY);
+}
+
+/** Zustand hinter einem Sitzrahmen: Bodenreihe, Sitzreihe oder keiner (Standbild mit Hub). */
+function zustandDesBilds(rahmen: number, bild: number): Sitzzustand | null {
+  if (!hatSitzbilder(rahmen)) return null;
+  return bild >= BODEN_BEGINN ? "sitzboden" : "sitzstuhl";
 }
 
 /** Datenschlüssel am Sprite: der Vordergrund seines Sitzmöbels (vordergrund.ts). */
@@ -80,7 +87,10 @@ export function setzeSitzend(
   // Sitzende drehen sich im Gespräch nicht zum Helden (zuwendung.ts).
   sprite.setData(SITZT, true);
   // Am Boden der Schneidersitz aus der Bodenreihe, wenn der Bogen sie hat (sitzrichtung.ts).
-  sprite.setFrame(sitzbild(rahmen, richtung, lage?.amBoden));
+  const bild = sitzbild(rahmen, richtung, lage?.amBoden);
+  sprite.setFrame(bild);
+  // Sitz- und Bodenbilder mit eigenem Höhenfaktor (zustandshoehe.ts, Befund B14 des Autors).
+  skaliereFuerZustand(sprite, zustandDesBilds(rahmen, bild));
   // Alles in Kartenpixeln; der Hub zählt in Figurenpixeln, also mal Maßstab (PixelLab 2/3).
   // Am Boden (BODENSITZ, Lily auf dem Bordstein) gibt es keine Sitzfläche, also keinen Hub.
   legeSitzvordergrund(sprite, richtung, lage);
@@ -127,6 +137,7 @@ export function verschiebeFigurbild(
  */
 export function stehtVomSitzAuf(sprite: Phaser.GameObjects.Sprite): void {
   if (sprite.getData(SITZT) !== true) return;
+  skaliereFuerZustand(sprite, null);
   zerstoere(sprite.getData(VORDERGRUND));
   sprite.setData(VORDERGRUND, undefined);
   sprite.setData(SITZT, false).setData(SITZVERSATZ, undefined);

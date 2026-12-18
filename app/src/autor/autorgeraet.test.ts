@@ -24,16 +24,22 @@ afterEach(() => {
 });
 
 describe("Gerät des Autors", () => {
-  it("ist erst nach dem Öffnen der Aufgabenseite gesetzt, dann zeigt das Spiel die Testknöpfe", async () => {
+  it("ist erst nach dem Öffnen der Aufgabenseite gesetzt, Testknöpfe erst mit dem Schalter", async () => {
     const inhalt = stelleGeraetBereit();
-    const { istAutorgeraet, merkeAutorgeraet } = await import("./autorgeraet");
+    const { istAutorgeraet, merkeAutorgeraet, setzeTestknoepfe } = await import("./autorgeraet");
     const { testknoepfeAn } = await import("../abenteuer/anbindung/testende");
     expect(istAutorgeraet()).toBe(false);
     expect(testknoepfeAn()).toBe(false);
     merkeAutorgeraet();
     expect(inhalt.get("svga.autorgeraet")).toBe("ja");
     expect(istAutorgeraet()).toBe(true);
+    // Befund B1 (18.12.2026): auf dem Gerät des Autors aus, bis der Schalter an ist.
+    expect(testknoepfeAn()).toBe(false);
+    setzeTestknoepfe(true);
+    expect(inhalt.get("svga.testknoepfe")).toBe("an");
     expect(testknoepfeAn()).toBe(true);
+    setzeTestknoepfe(false);
+    expect(testknoepfeAn()).toBe(false);
   });
 
   it("ohne lesbaren Gerätespeicher: kein Gerät des Autors", async () => {

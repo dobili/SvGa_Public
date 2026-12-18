@@ -184,6 +184,7 @@ export function partieeinstellungAus(
       ...(auftrag.kandidaten ? { kandidaten: auftrag.kandidaten } : {}),
       ...(auftrag.kulisse ? { kulisse: auftrag.kulisse } : {}),
       ...(auftrag.buchbruch ? { buchbruch: auftrag.buchbruch } : {}),
+      ...(auftrag.vorspiel ? { vorspiel: auftrag.vorspiel } : {}),
       ...(profil.portraet ? { portraet: profil.portraet } : {}),
       ...(profil.flaggen ? { flaggen: true } : {}),
       ...(kurzform ? { kurzform } : {}),

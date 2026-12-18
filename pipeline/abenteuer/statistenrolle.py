@@ -8,6 +8,9 @@ die Wahl nicht richten kann: von Hand gesetzte Bilder, unbekannte Rollen, zu wen
 
 Befunde, je Szene (jede Fassung für sich):
 - ``rolle`` nennt keine Regel aus ``statistenrollen.json``.
+- Ein von Hand gesetztes ``bild`` gehört einer benannten Figur (Befund B10, 18.12.2026:
+  Passantin mit dem Bild der Mutter; ``hauptfiguren.py``), außer der Statist ist sie selbst
+  (sein Name beginnt mit ihrem, etwa „slickAufDerBank“).
 - Ein von Hand gesetztes ``bild`` aus dem Vorrat passt nicht zur Regel des Statisten (weder unter
   ``typen`` noch unter ``ausweich``). Bilder eigener Figuren („otis“) sind immer recht.
 - Der Bauhelm (``BAUHELM``) steht bei jemandem, dessen Regel nicht ``bau`` ist.
@@ -15,8 +18,9 @@ Befunde, je Szene (jede Fassung für sich):
 - Auf einer Erinnerungskarte (Kennung beginnt mit „erinnerung“) steht ein Bild, das zu keiner Regel
   der Vergangenheit gehört (``ERINNERUNGSREGELN``: ``london`` für London 1851, seit 25.11.2026,
   ``historisch`` für die übrigen).
-Dazu die Liste selbst: Jedes genannte Bild ist ein Typ, der Vorrat stimmt mit
-``pixellabtabelle.statistentyp`` überein; mit ``--privat`` auch: Jeder Typ liegt im Paket, und
+Dazu die Liste selbst: Kein Bild einer Regel gehört einer benannten Figur, jedes genannte Bild ist
+ein Typ, der Vorrat stimmt mit ``pixellabtabelle.statistentyp`` überein;
+mit ``--privat`` auch: Jeder Typ liegt im Paket, und
 ``sitzbild`` stimmt mit dem Ordner ``zustaende/sitzstuhl`` überein.
 
 Ausnahmen stehen mit Grund in ``GEPRUEFT``. Dauertest (pipeline/tests): „0 Befunde“.
@@ -31,9 +35,11 @@ Ablauf (im Hauptordner): python -m pipeline.abenteuer.statistenrolle [--alle] [-
 
 import argparse
 import json
+from functools import cache
 from pathlib import Path
 
 from pipeline.abenteuer import statistenwahl as W
+from pipeline.abenteuer.hauptfiguren import bilder_benannter_figuren
 from pipeline.abenteuer.kartenbau import INHALTE
 from pipeline.abenteuer.pixellabtabelle import STATISTEN, statistentyp
 
@@ -63,6 +69,11 @@ GEPRUEFT: dict[tuple[str, str], str] = {
     ("erinnerung-london-kaffeehaus", "gastAmFenstertisch"): _NUR_DREI_HISTORISCHE,
     ("erinnerung-london-kaffeehaus", "kieseritzky"): _NUR_DREI_HISTORISCHE,
     ("erinnerung-london-kaffeehaus", "zeitungsleserBank"): _NUR_DREI_HISTORISCHE,
+    ("erinnerung-london-kaffeehaus", "zuschauer"): (
+        "Seit Befund B10 (18.12.2026) ist das Bild „zeitungsleser“ kein Statistenbild mehr: Der "
+        "Zeitungsleser sitzt als eigene Figur in genau diesem Raum. Für London 1851 bleiben drei "
+        "Bilder für sechs Statisten; zwei stehende Zuschauer teilen sich statist.hist."
+    ),
     ("weg-crossroads-pinewood-riesenbaeume", "weissesKind3"): _ZWEI_WESTEN,
     ("weg-crossroads-pinewood-riesenbaeume", "weissesKind4"): _ZWEI_WESTEN,
     ("weg-crossroads-pinewood-riesenbaeume", "schwarzesKind3"): _ZWEI_WESTEN,
@@ -102,9 +113,18 @@ def _bilder_der_regel(regel: dict) -> list[str]:
     return regel["typen"] + regel["ausweich"]
 
 
+@cache
+def _benannte() -> frozenset[str]:
+    """Bilder benannter Figuren (einmal je Lauf gelesen)."""
+    return frozenset(bilder_benannter_figuren())
+
+
 def _rollenbefunde(a: W.Angabe, bild: str) -> list[str]:
-    """Befunde eines Statisten für sich: unbekannte Rolle, falsches Bild von Hand, Bauhelm."""
+    """Befunde eines Statisten für sich: unbekannte Rolle, falsches Bild von Hand, Bauhelm, Figur."""
     befunde = []
+    # Die Figur selbst als Statist (Juno auf dem Jahrmarkt, „slickAufDerBank“) ist dieselbe Person.
+    if W.kennbild(bild) in _benannte() and not a.name.lower().startswith(W.kennbild(bild).lower()):
+        befunde.append(f"{a.name}: Bild „{bild}“ gehört einer benannten Figur (B10); bild streichen")
     if a.rolle and a.rolle not in W.REGELN:
         befunde.append(f"{a.name}: rolle „{a.rolle}“ steht nicht in statistenrollen.json")
     regel = W.regel_fuer(a.name, a.tun, a.rolle)
@@ -163,6 +183,11 @@ def listenbefunde(privat: Path | None = None) -> list[str]:
             f"Regel {regel['rolle']}: Bild „{t}“ ist kein Typ"
             for t in _bilder_der_regel(regel)
             if t not in W.TYPEN
+        ]
+        befunde += [
+            f"Regel {regel['rolle']}: Bild „{t}“ gehört einer benannten Figur (B10)"
+            for t in _bilder_der_regel(regel)
+            if t in _benannte()
         ]
         if BAUHELM in _bilder_der_regel(regel) and regel["rolle"] != BAUREGEL:
             befunde.append(f"Regel {regel['rolle']}: Der Bauhelm gehört nur in die Regel {BAUREGEL}")

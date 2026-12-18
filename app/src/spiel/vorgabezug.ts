@@ -8,6 +8,9 @@
  *   drei vorgegebenen, einer davon ein Fehler; der Leser soll ihn bestrafen (Kapitel 4).
  * - Buch und Bruch (Z-1 in der Tankstelle): Der Gegner folgt einer Hauptvariante; weicht der Leser
  *   davon ab, spielt er von da an nur noch auf einer schwachen Stufe (Kapitel 11).
+ * - Vorspiel (Befund B7 des Autors, 18.12.2026): Beide Seiten folgen einer Linie, die App spielt
+ *   auch die Züge des Lesers (anbindung/useVorspiel.ts), damit Partiemomente zur Stellung passen;
+ *   danach übernimmt der Leser.
  * Abhängigkeiten: spiel/partie.ts (Typen), engine/stufen.ts (Typ der Stufe).
  */
 import type { Stufennummer } from "../engine/stufen";
@@ -19,6 +22,8 @@ export interface Zugvorgabe {
   readonly kandidaten?: readonly string[];
   /** Hauptvariante ab der Startstellung (SAN, beide Seiten) und die Stufe nach dem Abweichen. */
   readonly buchbruch?: { readonly linie: readonly string[]; readonly stufe: Stufennummer };
+  /** Vorspiel: Linie beider Seiten ab der Startstellung (SAN), die die App selbst spielt. */
+  readonly vorspiel?: readonly string[];
 }
 
 type Partieteil = Pick<Partie, "zuege" | "einstellung">;
@@ -44,6 +49,8 @@ export function vorgegebenerZug(
   zufall: () => number,
 ): string | null {
   const { kandidaten, buchbruch } = vorgabeVon(partie);
+  const imVorspiel = naechsterVorspielzug(partie);
+  if (imVorspiel && legal(imVorspiel)) return imVorspiel;
   const ersterZugDesGegners = !partie.zuege.some((z) => z.von === "engine");
   if (kandidaten && kandidaten.length > 0 && ersterZugDesGegners) {
     const moegliche = kandidaten.filter(legal);
@@ -66,4 +73,15 @@ export function stufeNachBruch(partie: Partieteil): Stufennummer | null {
   const { buchbruch } = vorgabeVon(partie);
   if (!buchbruch || folgtLinie(partie, buchbruch.linie)) return null;
   return buchbruch.stufe;
+}
+
+/**
+ * Der nächste Zug des Vorspiels (Zug beider Seiten), solange die Partie der Linie folgt; sonst null.
+ * Beispiel: Vorspiel ["Rd8+", "Kh7", "Rd7"], gespielt „Rd8+“ → „Kh7“; nach „Rd7“ → null (vorbei).
+ * Sonderfall: Ist die Partie abgewichen (Testknopf, alter Spielstand), ist das Vorspiel vorbei.
+ */
+export function naechsterVorspielzug(partie: Partieteil): string | null {
+  const { vorspiel } = vorgabeVon(partie);
+  if (!vorspiel || !folgtLinie(partie, vorspiel)) return null;
+  return vorspiel[partie.zuege.length] ?? null;
 }

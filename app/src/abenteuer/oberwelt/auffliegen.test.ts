@@ -42,7 +42,9 @@ describe("Landvögel fliegen auf", () => {
     expect(fliegtAuf(tier("taube", "ausweichen"))).toBe(true);
     expect(fliegtAuf(tier("katze"))).toBe(false);
     expect(fliegtAuf(tier("ente", "schwimmen"))).toBe(false);
-    expect(fliegtAuf(tier("moewe", "fliegen"))).toBe(false); // fliegt ohnehin (Laufweg in der Luft)
+    // Seit B22 (18.12.2026) auch Vögel mit Flugroute, aber nur, wo sie sitzen (Test unten).
+    expect(fliegtAuf(tier("moewe", "fliegen"))).toBe(true);
+    expect(fliegtAuf(tier("adler", "fliegen"))).toBe(false);
     expect(fliegtAuf({ ...tier("pelikan"), typ: "statist" })).toBe(false);
   });
 
@@ -81,6 +83,19 @@ describe("Landvögel fliegen auf", () => {
     fliege(b, v, u, FLUG_S + HEIMKEHR_S);
     expect(Math.hypot(b.x - 8, b.y - 10)).toBeGreaterThanOrEqual(AUFFLIEGEN_AB);
     expect(b.heim).toEqual({ x: 10, y: 10 });
+  });
+
+  it("Möwe mit Flugroute: sitzt sie, fliegt sie auf; unterwegs fliegt sie ihre Route weiter (B22)", () => {
+    const sitzt = tier("moewe", "fliegen");
+    const b = neueBewegung(sitzt.feld);
+    b.pause = 5; // sitzt am Ende ihrer Route
+    schritt(b, sitzt, DT, umgebung({ x: 9, y: 10 }));
+    expect(b.fliegt).toBe(true);
+    const unterwegs = { ...tier("moewe", "fliegen"), bis: { x: 20, y: 10 } };
+    const c = neueBewegung(unterwegs.feld);
+    c.ziel = { x: 20, y: 10 };
+    schritt(c, unterwegs, DT, umgebung({ x: 9, y: 10 }));
+    expect(c.fliegt ?? false).toBe(false);
   });
 
   it("eine Katze fliegt nicht, sie bleibt sitzen", () => {

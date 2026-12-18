@@ -28,7 +28,7 @@ import Phaser from "phaser";
 import type { Blick, Kachelfeld } from "../regeln/begleiter";
 import { Spur, spurplatz } from "../regeln/gefolge";
 import { folgeziel, freiesFeldWeit, verdecktHelden } from "../regeln/gefolgeplatz";
-import { draengt, seitwaerts } from "./gefolgeschritt";
+import { draengt, rueckZuNah, seitwaerts } from "./gefolgeschritt";
 import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { sektorZu, winkelVon } from "./joystick";
 import {
@@ -216,7 +216,8 @@ function gehe(
         return standVon(z)(f.x, f.y);
       })
     : neu;
-  if (!weiter) return 0;
+  // Hinter dem gehenden Helden eine Kachel Luft (Befund 16, 18.12.2026; gefolgeschritt.ts).
+  if (!weiter || (heldBewegtSich(z.held) && rueckZuNah(g.sprite, weiter, z.held))) return 0;
   g.sprite.setPosition(weiter.x, weiter.y);
   g.richtung = sektorZu(winkelVon(dx, dy), g.richtung);
   g.blick = blickZu(g.richtung, g.blick);

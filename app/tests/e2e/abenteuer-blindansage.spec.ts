@@ -98,13 +98,29 @@ test("Blindschach mit Damesteinen: Steine statt Figuren, Vorgabe bleibt", async 
   // Figuren sind keine zu sehen: Jede gezeichnete Figur ist ein Stein.
   await expect(page.locator(".abenteuer-partie-brett .brett-figur")).toHaveCount(32);
   await expect(page.locator(".abenteuer-huelle-blind")).toHaveCount(0);
-  await expect(page.getByTestId("abenteuer-zugansagen")).toBeAttached();
   // Neuladen vor dem ersten eigenen Zug: Die Wahl kommt wieder, „Mit Damesteinen“ vorn; hat der
   // Gegner schon gezogen, gilt die Vorgabe gleich.
   await page.reload();
   const wahl = page.getByTestId("abenteuer-blindwahl");
   await expect(wahl.or(steine.first())).toBeVisible({ timeout: ENGINE_FRIST });
-  if (await wahl.isVisible())
+  if (await wahl.isVisible()) {
     await expect(wahl.getByRole("button").first()).toHaveText("Mit Damesteinen");
-  else await expect(steine.first()).toBeVisible();
+    await wahl.getByRole("button").first().click();
+  }
+  await expect(steine.first()).toBeVisible();
+  // Auch mit Steinen sagen beide Seiten an. Die Liste steht erst mit der ersten Ansage da: Mit
+  // Schwarz hat Ambrose schon angesagt, mit Weiß zieht der Leser erst (die Farbe ist Zufall; vorher
+  // lief der Test mit Weiß in eine leere Liste, etwa jeder zweite Lauf, 18.12.2026).
+  await expect(page.getByTestId("partiestatus")).toContainText("Du bist am Zug", {
+    timeout: ENGINE_FRIST,
+  });
+  const liste = page.getByTestId("abenteuer-zugansagen");
+  const weiss = ((await page.evaluate(liesPartieImBrowser))?.zuege.length ?? 0) % 2 === 0;
+  if (weiss) {
+    const brett = page.locator(".abenteuer-partie-brett");
+    const feld = (name: string) => brett.getByRole("button", { name: new RegExp(`^${name}(,|$)`) });
+    await feld("e2").click();
+    await feld("e4").click();
+    await expect(liste.locator("li.vom-leser").last()).toHaveText("Du: „Bauer e4“");
+  } else await expect(liste.locator("li.vom-gegner")).toHaveCount(1);
 });

@@ -72,6 +72,23 @@ async function weiterBis(seite: Page, text: string) {
   await expect(ansage).toContainText(text);
 }
 
+/**
+ * Schließt den Dialog, der mit einer Ansage aufgeht (Ezras Korrektur „Falsches Feld, Majestät“,
+ * lebendschach.json `falsch`): Er öffnet im selben Takt wie der Hinweis in der Ansage, weiterBis
+ * kehrt also schon mit offenem Dialog zurück. Solange er offen ist, läuft der Held nicht.
+ */
+async function schliesseDialog(seite: Page) {
+  const dialog = seite.getByTestId("abenteuer-dialog");
+  await expect(dialog).toBeVisible({ timeout: FRIST_MS });
+  for (let i = 0; i < 20 && (await dialog.isVisible()); i++) {
+    await dialog
+      .getByRole("button", { name: "Weiter" })
+      .click({ timeout: 2000 })
+      .catch(() => undefined);
+  }
+  await expect(dialog).toHaveCount(0);
+}
+
 test("Lebendschach: Ansage, Korrektur auf falschem Feld, Zug, Neuladen", async ({
   page,
   browserName,
@@ -89,6 +106,7 @@ test("Lebendschach: Ansage, Korrektur auf falschem Feld, Zug, Neuladen", async (
   // Falsches Feld g7: stehen bleiben → Korrektur, zurück auf g8.
   await geheBis(page, "ArrowDown", G7);
   await weiterBis(page, "Du stehst auf g7");
+  await schliesseDialog(page);
   await expect.poll(async () => (await probe(page))?.held, { timeout: FRIST_MS }).toEqual(G8);
   await foto(page, "lebendschach-falsch", "hoch");
 

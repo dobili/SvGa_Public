@@ -36,6 +36,20 @@ export function zufallMit(startwert: number): () => number {
  */
 export const EINLEITUNG_GESEHEN = { einleitungGesehen: true, ankunftGesehen: true };
 
+/**
+ * Bereit für den Clubkampf gegen Coach Delgado (maple-falls-clubraum.ink, Knoten `coach`): im Club,
+ * beide Aufgabenreihen bestanden und seit der Pflichtpartie gegen Sam (Auftrag des Autors,
+ * 14.12.2026, `coach_sam_partie_offen`) auch die Partie gegen Sam gewonnen. Ohne sie schickt der
+ * Coach den Helden erst zu Sam, und dessen Aufgabenrunde geht auf statt der Deckwahl.
+ */
+export const BEREIT_FUER_CLUBKAMPF = {
+  clubBeigetreten: true,
+  reiheSamBestanden: true,
+  reiheJunoBestanden: true,
+  ausgangMapleFallsSamPartie: "sieg",
+  siegeMapleFallsSamPartie: 1,
+};
+
 /** Ein Spielstand im Park von Maple Falls; die Szenarien ändern Position und Besitz. */
 export const GRUNDSTAND = {
   version: 1,

@@ -8,7 +8,12 @@
  * eingeschaltet; nach dem Neuladen spielt der Leser einen ruhigen Zug.
  */
 import { expect, test } from "@playwright/test";
-import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import {
+  BEREIT_FUER_CLUBKAMPF,
+  EINLEITUNG_GESEHEN,
+  GRUNDSTAND,
+  starteMitStand,
+} from "./abenteuer-affe";
 import { feldDarunter } from "./abenteuer-karte";
 import { liesPartieImBrowser, tippeZug } from "./abenteuer-zugwahl";
 
@@ -21,9 +26,7 @@ const STAND = {
   },
   dialogvariablen: {
     ...EINLEITUNG_GESEHEN,
-    clubBeigetreten: true,
-    reiheSamBestanden: true,
-    reiheJunoBestanden: true,
+    ...BEREIT_FUER_CLUBKAMPF,
     nadelCedarCreek: 1,
   },
 };

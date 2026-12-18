@@ -115,7 +115,7 @@ function Kurvenkopf({ kachel }: { kachel: Wertungskachel }) {
       <h3>{zeitklassenname(kachel.tempo)}</h3>
       {kachel.vorlaeufig && (
         <span className="wertung-plakette" data-testid="wertung-vorlaeufig">
-          {t("profil.wertung.vorlaeufig", { anzahl: kachel.partien, gesamt: ANFANGSPARTIEN })}
+          {t("profil.wertung.vorlaeufig", { anzahl: kachel.imAnfang, gesamt: ANFANGSPARTIEN })}
         </span>
       )}
     </div>
@@ -201,7 +201,7 @@ export function Wertungsdetail({
       <Mehr
         kennung={kennung}
         beiWahl={beiAusschnitt}
-        vorlaeufig={kachel.vorlaeufig ? kachel.partien : null}
+        vorlaeufig={kachel.vorlaeufig ? kachel.imAnfang : null}
       />
     </div>
   );

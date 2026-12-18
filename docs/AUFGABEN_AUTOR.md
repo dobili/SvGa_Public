@@ -70,6 +70,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       von hinten trägt jetzt eine dunklere Jacke und längeres Haar: Wirkt sie noch nackt?
       Vorgeprüft am 18.12.: Bildurteil; Dauertest textgegenstand grün; Mama von hinten: Haar länger,
       helle Jackenstellen nahe am Hautton (Vorschlag: dunkler).
+      Neu am 18.12.: Mamas Jacke ist nach deiner Wahl B in Kamel dunkel umgefärbt, hinten mit
+      Naht, damit sie von hinten nicht mehr hautfarben wirkt (alle Richtungen, Gehen, Sitzen).
 - [ ] N3026. **Ein Brocken in jedem Ort, Karten in Herausforderungen (0.3.152):** Schon
       umgesetzt, Widerspruch genügt. In jedem Hauptort steht jetzt ein Bot 550 bis 765 Elo über
       dem Niveau des Orts: Luca (945) in Maple Falls vor dem Diner, Erika (886) in Cedar Creek,

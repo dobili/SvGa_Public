@@ -13,9 +13,9 @@ from pipeline.abenteuer.momentstellung import (
     vorgespielte_heldenzuege,
 )
 
-# Stand 18.12.2026: Staffel 1 cedarCreek.clubkampf#1 (Bauer vor ihrem König ab Zug 18 ohne
-# Merkmal), an S1 gemeldet; Staffel 2 auf 0 (Texte stellungsneutral).
-OBERGRENZE = {1: 1, 2: 0}
+# Stand 18.12.2026: beide Staffeln 0. Staffel 1: Rückfall des Clubkampfs ab Zug 18
+# (clubkampf_bauer_rueckfall) stellungsneutral, Staffel 2: Texte stellungsneutral.
+OBERGRENZE = {1: 0, 2: 0}
 
 
 def test_offene_befunde_je_staffel_werden_nicht_mehr():

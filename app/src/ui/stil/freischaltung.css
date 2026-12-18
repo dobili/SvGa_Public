@@ -1,0 +1,76 @@
+/*
+ * Freischaltung auf dem Lernpfad (Wunsch des Autors, 18.12.2026, lernpfad/useFreischaltbuehne.ts):
+ * Das Neue stand eben noch im alten Zustand da; jetzt springt sein Bild kurz auf, leuchtet golden
+ * und ein Ring läuft nach außen. Animiert wird das erste Kind des Ziels (Marke der Station, Bild des
+ * Ordens, Bild des Bündels), weil die Ziele selbst über `transform` an ihrem Platz liegen; `scale`
+ * und `filter` stören das nicht. Bei „Bewegung reduzieren“ nur der goldene Schein ohne Sprung.
+ * Dazu die Zeile „Neu freigeschaltet“ über dem Weg.
+ */
+.lernpfad-flaeche .freischaltung-jetzt > :first-child {
+  animation: freischaltung-sprung 1.1s ease-out both;
+}
+
+.lernpfad-flaeche .freischaltung-jetzt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: freischaltung-ring 1.1s ease-out both;
+}
+
+@keyframes freischaltung-sprung {
+  0% {
+    scale: 0.7;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  45% {
+    scale: 1.35;
+    filter: drop-shadow(0 0 14px var(--gold));
+  }
+  100% {
+    scale: 1;
+    filter: drop-shadow(0 0 4px var(--gold));
+  }
+}
+
+@keyframes freischaltung-ring {
+  0% {
+    opacity: 0.9;
+    scale: 0.6;
+  }
+  100% {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lernpfad-flaeche .freischaltung-jetzt > :first-child {
+    animation: none;
+    filter: drop-shadow(0 0 6px var(--gold));
+  }
+
+  .lernpfad-flaeche .freischaltung-jetzt::after {
+    display: none;
+  }
+}
+
+.freischaltzeile {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--flaeche);
+  color: var(--gold-text);
+  font-weight: 600;
+}

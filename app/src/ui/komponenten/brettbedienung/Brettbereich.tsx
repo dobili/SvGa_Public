@@ -101,6 +101,7 @@ export function Brettbereich({
   skelett = false,
   seitenleiste = null,
   ueberlagerung = null,
+  tour = "brett",
 }: {
   stellung: Stellung;
   markierungen: readonly Markierung[];
@@ -115,6 +116,8 @@ export function Brettbereich({
   /** Über dem Brett, etwa das Ergebnis am Partieende (R38); als Funktion mit der Drehung,
       wenn die Lage vom Feld abhängt (Zugmarke, 0.2.131). */
   ueberlagerung?: React.ReactNode | ((gedreht: boolean) => React.ReactNode);
+  /** Ziel-Kennung des Bretts für die Tour; die Variantenpartie hat ihren eigenen Text (ohne Rückblick). */
+  tour?: string;
 }) {
   const [gedreht, setzeGedreht] = useState(anfangsGedreht);
   // Die Koordinaten stellt man in den Einstellungen ein; der Bildschirm liest sie beim Öffnen.
@@ -123,7 +126,7 @@ export function Brettbereich({
   const ansage = useZugansage(stellung.fen, letzterZug);
   return (
     <div className="brettbereich">
-      <div className={seitenleiste ? "brett-mit-leiste" : undefined} data-tour="brett">
+      <div className={seitenleiste ? "brett-mit-leiste" : undefined} data-tour={tour}>
         {seitenleiste?.(gedreht)}
         <Brett
           fen={skelett ? skelettFen(stellung.fen) : stellung.fen}

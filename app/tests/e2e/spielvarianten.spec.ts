@@ -74,3 +74,38 @@ test("Blindschach gegen die Engine verbirgt die Figuren", async ({ page: seite }
   await expect(seite.locator(".rahmen-blindschach")).toBeVisible();
   await expect(seite.locator(".brett-figur").first()).toBeHidden();
 });
+
+/** Öffnet die Tour und liest alle Texte bis „Fertig“ (Tourprüfung 18.12.2026). */
+async function tourtexte(seite: Page): Promise<string[]> {
+  await seite
+    .getByRole("button", { name: /Tour zu diesem Bildschirm/ })
+    .first()
+    .click();
+  const karte = seite.getByTestId("tour").getByRole("dialog");
+  await expect(karte).toBeVisible();
+  const texte: string[] = [];
+  for (;;) {
+    texte.push((await karte.locator(".tour-text").innerText()).trim());
+    const fertig = karte.getByRole("button", { name: "Fertig" });
+    if (await fertig.isVisible()) {
+      await fertig.click();
+      return texte;
+    }
+    await karte.getByRole("button", { name: "Weiter" }).click();
+  }
+}
+
+test("Tour auf der Variantenseite und in der Variantenpartie", async ({ page: seite }) => {
+  await oeffneVarianten(seite);
+  const seitentexte = await tourtexte(seite);
+  expect(seitentexte.join(" ")).toContain("Schach mit anderen Regeln");
+  expect(seitentexte.join(" ")).toContain("zu zweit am selben Gerät");
+  await seite.getByTestId("variante-schach960").click();
+  await seite.getByTestId("variantengegner-mensch").click();
+  await seite.getByRole("button", { name: /Schach960 zu zweit spielen/ }).click();
+  await expect(seite.getByTestId("partie")).toBeVisible();
+  const partietexte = (await tourtexte(seite)).join(" ");
+  expect(partietexte).toContain("besonderer Bedeutung in dieser Variante");
+  expect(partietexte).toContain("Regeln dieser Variante zum Nachlesen");
+  expect(partietexte).not.toContain("im Rückblick");
+});

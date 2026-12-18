@@ -173,6 +173,14 @@ export function merkeGefeiert(kennungen: readonly string[], stufe: number): void
   melde();
 }
 
+/**
+ * Ob Meldungen schweigen (Merker „abzeichenStill“, gesetzt von den Oberflächentests); dann öffnet
+ * auch der Wächter der Freischaltungen die Karte nicht von selbst (lernpfad/Freischaltwaechter.tsx).
+ */
+export function meldungenStill(): boolean {
+  return liesMerker(MERKER_STILL) === "ja";
+}
+
 /** Beim ersten Start die erreichte Stufe still merken: Aufstiege zählen erst ab jetzt. */
 export function merkeErsteStufe(stufe: number): void {
   if (stand.stufeGefeiert !== null) return;

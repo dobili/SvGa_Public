@@ -107,7 +107,7 @@ interface Wahlprops {
  */
 export function Variantenwahl({ kennung, wahl, setze }: Wahlprops) {
   return (
-    <section className="karte variantenwahl">
+    <section className="karte variantenwahl" data-tour="varianten-wahl">
       <h2>{t("spielvarianten.gegner")}</h2>
       <Knopfreihe
         name={t("spielvarianten.gegner")}

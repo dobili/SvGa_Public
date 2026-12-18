@@ -21,7 +21,11 @@ export function Regelerklaerung({ kennung }: { readonly kennung: string }) {
   const text = variantenerklaerung(kennung);
   if (!text) return null;
   return (
-    <details className="karte variantenregeln" data-testid="variantenregeln">
+    <details
+      className="karte variantenregeln"
+      data-testid="variantenregeln"
+      data-tour="varianten-regeln"
+    >
       <summary>
         {t("spielvarianten.regelnAnsehen")}: {variantenname(kennung)}
       </summary>

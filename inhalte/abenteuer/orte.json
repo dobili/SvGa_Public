@@ -5716,7 +5716,10 @@
           "datei": "karten/weg-desert-summit-bergstrasse.json",
           "name": "ort.wegDesertSummit.bergstrasse",
           "innen": false,
-          "musik": "musik/weg.wueste.held.m4a"
+          "musik": "musik/weg.wueste.held.m4a",
+          "jahreszeit_zustaende": {
+            "saison == \"winter\" und abschiedGesehen": "winter_mild"
+          }
         },
         {
           "kennung": "wegDesertSummit.gastraum",
@@ -5973,7 +5976,10 @@
           "name": "ort.hochebene.felsentuerme",
           "innen": false,
           "musik": "musik/hochebene.m4a",
-          "musik_nacht": "musik/hochebene.nacht.m4a"
+          "musik_nacht": "musik/hochebene.nacht.m4a",
+          "jahreszeit_zustaende": {
+            "saison == \"winter\" und abschiedGesehen": "winter"
+          }
         },
         {
           "kennung": "hochebene.schule",
@@ -5989,6 +5995,9 @@
           "eingang": {
             "dialog": "hochebene.diplomtag_aufgebaut",
             "wenn": "annekSchachGelernt und nicht diplomtagAufgebaut"
+          },
+          "jahreszeit_zustaende": {
+            "saison == \"winter\" und abschiedGesehen": "winter"
           }
         },
         {
@@ -6196,7 +6205,10 @@
           "name": "ort.summitCity.aussen",
           "innen": false,
           "musik": "musik/summit-city.m4a",
-          "musik_nacht": "musik/summit-city.nacht.m4a"
+          "musik_nacht": "musik/summit-city.nacht.m4a",
+          "jahreszeit_zustaende": {
+            "saison == \"winter\" und abschiedGesehen": "winter"
+          }
         },
         {
           "kennung": "summitCity.huette",
@@ -6542,6 +6554,13 @@
           "dialog": "summit-city-aussen.plakat"
         },
         {
+          "name": "schneeturnierPlakat",
+          "karte": "summitCity.aussen",
+          "art": "dialog",
+          "dialog": "saisonturniere.schnee_plakat",
+          "wenn": "saison == \"winter\" und abschiedGesehen"
+        },
+        {
           "name": "fernrohr",
           "karte": "summitCity.aussen",
           "art": "dialog",
@@ -6739,7 +6758,10 @@
           "geraeusch": "klang/geysire.m4a",
           "datei": "karten/weg-summit-crossroads-geysirbecken.json",
           "name": "ort.wegSummitCrossroads.geysirbecken",
-          "innen": false
+          "innen": false,
+          "jahreszeit_zustaende": {
+            "saison == \"winter\" und abschiedGesehen": "winter_mild"
+          }
         },
         {
           "kennung": "wegSummitCrossroads.praerie",

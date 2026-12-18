@@ -44,6 +44,14 @@ CONST SIEGPUNKTE = 2
 - else: -> schnee_gewonnen_schon
 }
 
+// Plakat am Stadteingang (Auftrag 17.12.2026): Wer im Winter nach dem Abschied ankommt, sieht den
+// Hinweis aufs Schneeturnier und die Kamera zeigt die Talstation der Seilbahn.
+=== schnee_plakat ===
+Über das Meisterschaftsplakat ist ein Zettel geklebt, der Rand schon weiß vom Schnee: SCHNEETURNIER IN DER BERGSTATION. DREI BRETTER, EIN PREIS. #sprecher:erzaehler
+Darunter ein Pfeil zur Seilbahn. #sprecher:erzaehler #schwenk:seilbahnTal
+Gespielt wird oben, die Liste ist offen. #sprecher:erzaehler #schwenk:held
+-> END
+
 === schnee_angebot ===
 Schneeturnier! Drei Bretter, drei Gegner aus Summit City. Zwei Punkte, und die Karte Kühler Kopf gehört dir. #sprecher:turnierleiterin #stimmung:laechelt
 + [„Ich spiele mit.“]

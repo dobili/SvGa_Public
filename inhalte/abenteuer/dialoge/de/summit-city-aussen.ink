@@ -176,7 +176,7 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
 
 === sol_nach_niederlage ===
 Gewitter. Ich hab dich gewarnt. #sprecher:sol #stimmung:lacht
-Noch mal, bevor es regnet? #sprecher:sol #stimmung:lacht
+{wetter == "schnee":Noch mal, bevor es wieder schneit?|Noch mal, bevor es regnet?} #sprecher:sol #stimmung:lacht
 + [„Revanche.“]
     ~ beginnePartie("summitCity.sol")
     -> END
@@ -192,7 +192,7 @@ Noch mal, bevor es regnet? #sprecher:sol #stimmung:lacht
 // Spieler-Durchlauf, 19.11.2026).
 === sol_nach_remis ===
 Remis. Der Bauer ist nicht oben angekommen. #sprecher:sol #stimmung:laechelt
-Noch mal, bevor es regnet? #sprecher:sol #stimmung:laechelt
+{wetter == "schnee":Noch mal, bevor es wieder schneit?|Noch mal, bevor es regnet?} #sprecher:sol #stimmung:laechelt
 + [„Revanche.“]
     ~ beginnePartie("summitCity.sol")
     -> END
@@ -366,6 +366,8 @@ VAR ambroseSprichtWieder = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Wetter der Außenkarte (oberwelt/kartenjahreszeit.ts): nach dem Abschied im Winter liegt Schnee.
+VAR wetter = ""
 
 === plakat ===
 Ein Plakat am Platz: „Landesmeisterschaft – Finale in der Capital Arena“. Darunter hat jemand mit Bleistift geschrieben: „Wir fahren hin!“ #sprecher:erzaehler

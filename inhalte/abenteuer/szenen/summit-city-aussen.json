@@ -235,6 +235,11 @@
       "feld": [42, 53]
     },
     {
+      "moebel": "sc7Plakat",
+      "feld": [45, 53],
+      "wenn": "saison == \"winter\" und abschiedGesehen"
+    },
+    {
       "moebel": "wds6Bank",
       "feld": [38, 50]
     },
@@ -1286,6 +1291,10 @@
       "feld": [42, 56]
     },
     {
+      "name": "schneeturnierPlakat",
+      "feld": [45, 56]
+    },
+    {
       "name": "fernrohr",
       "feld": [18, 8]
     },
@@ -1700,7 +1709,5 @@
     [78, 30],
     [78, 31]
   ],
-  "sperren_fein": [
-    [77, 15, "...#...#########"]
-  ]
+  "sperren_fein": [[77, 15, "...#...#########"]]
 }

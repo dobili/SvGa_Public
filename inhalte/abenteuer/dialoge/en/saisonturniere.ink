@@ -44,6 +44,14 @@ CONST SIEGPUNKTE = 2
 - else: -> schnee_gewonnen_schon
 }
 
+// Plakat am Stadteingang (Auftrag 17.12.2026): Wer im Winter nach dem Abschied ankommt, sieht den
+// Hinweis aufs Schneeturnier und die Kamera zeigt die Talstation der Seilbahn.
+=== schnee_plakat ===
+A note is pasted over the championship poster, its edge already white with snow: SNOW TOURNAMENT AT THE MOUNTAIN STATION. THREE BOARDS, ONE PRIZE. #sprecher:erzaehler
+Below it, an arrow points to the cable car. #sprecher:erzaehler #schwenk:seilbahnTal
+The games are up there, and sign-up is open. #sprecher:erzaehler #schwenk:held
+-> END
+
 === schnee_angebot ===
 Snow tournament! Three boards, three opponents from Summit City. Two points, and the Cool Head card is yours. #sprecher:turnierleiterin #stimmung:laechelt
 + [“I’m in.”]

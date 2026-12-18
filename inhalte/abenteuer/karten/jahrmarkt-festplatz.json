@@ -6543,10 +6543,10 @@
      "id": 49,
      "name": "mf7Teddy",
      "type": "moebel",
-     "x": 57,
-     "y": 304,
-     "width": 16,
-     "height": 32,
+     "x": 70,
+     "y": 320,
+     "width": 12,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -6559,6 +6559,21 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#/."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../###./..../..../..../...."
       }
      ]
     },
@@ -6566,10 +6581,10 @@
      "id": 50,
      "name": "mf3PokalKlein",
      "type": "moebel",
-     "x": 91,
-     "y": 318,
-     "width": 16,
-     "height": 16,
+     "x": 94,
+     "y": 328,
+     "width": 12,
+     "height": 12,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -6582,6 +6597,21 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": ".#../.##./.#../...."
       }
      ]
     },

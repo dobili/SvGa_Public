@@ -10397,7 +10397,7 @@
      "name": "bqParkbank",
      "type": "moebel",
      "x": 548,
-     "y": 504,
+     "y": 520,
      "width": 24,
      "height": 24,
      "rotation": 0,
@@ -10406,7 +10406,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 520
+       "value": 536
       },
       {
        "name": "kollision",

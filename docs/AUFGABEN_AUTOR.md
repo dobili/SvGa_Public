@@ -935,14 +935,6 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Blumen bleiben. Gefällt dir die Farbe, oder soll es weniger kräftig sein?
       Vorgeprüft am 18.12.: Ob die Farbe gefällt, ist Geschmack; die Laubbäume in Park und Straße
       sind im Herbst orange, Nadelbäume und Häuser unverändert (b_herbst).
-- [ ] N3310. **Bilder nach dem Spieltest (Akt 1 bis 4):** Auf der Landstraße liegt das Formular jetzt
-      im Gras neben dem Flohmarktschild. Am Kai von Port Delacroix sitzen die Pelikane weiter
-      südlich, Elias ist frei zu sehen. An der Canyonbrücke findest du die Nieten vor dem Pfeiler mit
-      der Platte 1879. Hinter den Gebäckwagen von Mrs. Arceneaux kommst du nicht mehr. Vor dem Motel
-      in Desert Springs steht das Auto weiter rechts, daneben Liegestuhl und Tisch. Am Viehgatter in
-      Crossroads verdeckt dich keine Laterne mehr. Passt es?
-      Prüfung 18.12.: Vor dem Motel stand kein Auto mehr; wird gerade ergänzt (geparktes Auto),
-      sonst passt alles.
 - [ ] N3311. **Sitzende sitzen vorn auf der Sitzfläche:** Wer auf einem Stuhl, Hocker oder einer
       Bank zu dir schaut, sitzt jetzt mit dem Knie an der vorderen Kante, die Unterschenkel hängen
       davor herunter (etwa im Turnier, auf der Parkbank, im Diner, im Bus). Sieht es richtig aus,

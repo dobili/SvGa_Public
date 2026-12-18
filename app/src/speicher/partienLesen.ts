@@ -41,12 +41,7 @@ import {
   type Spielhilfen,
 } from "../spiel/partie";
 import { neueUhr, type Uhreinstellung, type Uhrstand } from "../spiel/uhr";
-import {
-  MAX_WERTUNGSPUNKTE,
-  OHNE_PHASEN,
-  type Punktwert,
-  type Wertungspunkt,
-} from "../spiel/wertung";
+import { wertungAus } from "./wertungLesen";
 import { WERTUNGSTEMPI } from "../spiel/elomodell";
 
 import {
@@ -333,35 +328,6 @@ function variantenAus(roh: unknown): string[][] {
   return gueltig ? roh : [];
 }
 
-const ERGEBNISSE: readonly Punktwert[] = [0, 0.5, 1];
-
-/** Ein Wertungspunkt aus Rohdaten; null, wenn ein Feld fehlt oder nicht passt. */
-function wertungspunktAus(roh: unknown): Wertungspunkt | null {
-  if (!istObjekt(roh) || typeof roh.partieId !== "string" || typeof roh.zeit !== "string") {
-    return null;
-  }
-  if (!istZahl(roh.gegner) || !istZahl(roh.wertung)) return null;
-  const ergebnis = ERGEBNISSE.find((e) => e === roh.ergebnis);
-  if (ergebnis === undefined) return null;
-  const ph = istObjekt(roh.phasen) ? roh.phasen : {};
-  const zahlOderNull = (w: unknown) => (istZahl(w) ? w : null);
-  // Zeitklasse seit 0.2.125; ältere Punkte ohne Angabe zählen als Schnellschach (tempoDesPunkts).
-  const tempo = WERTUNGSTEMPI.find((t) => t === roh.tempo);
-  return {
-    partieId: roh.partieId,
-    zeit: roh.zeit,
-    gegner: roh.gegner,
-    ergebnis,
-    wertung: roh.wertung,
-    ...(tempo ? { tempo } : {}),
-    phasen: {
-      eroeffnung: zahlOderNull(ph.eroeffnung) ?? OHNE_PHASEN.eroeffnung,
-      mittelspiel: zahlOderNull(ph.mittelspiel) ?? OHNE_PHASEN.mittelspiel,
-      endspiel: zahlOderNull(ph.endspiel) ?? OHNE_PHASEN.endspiel,
-    },
-  };
-}
-
 /** Eine Partie ohne Probepartie (für „laufend“) und nur eine Probepartie (für „probe“). */
 const ohneProbe = (p: Partie | null) => (p?.einstellung.probe ? null : p);
 const nurProbe = (p: Partie | null) => (p?.einstellung.probe ? p : null);
@@ -370,7 +336,6 @@ const nurProbe = (p: Partie | null) => (p?.einstellung.probe ? p : null);
 export function spielstandAus(roh: unknown): Spielstand {
   if (!istObjekt(roh)) return LEERER_SPIELSTAND;
   const partien = Array.isArray(roh.partien) ? roh.partien.map(eintragAus) : [];
-  const wertung = Array.isArray(roh.wertung) ? roh.wertung.map(wertungspunktAus) : [];
   const gueltige = gekuerzt(
     partien.filter((e): e is Partieeintrag => e !== null && !e.partie.einstellung.probe),
     MAX_PARTIEN,
@@ -385,7 +350,7 @@ export function spielstandAus(roh: unknown): Spielstand {
     probe: nurProbe(partieAus(roh.probe)),
     partien: gueltige,
     vorlieben: vorliebenAus(roh.vorlieben),
-    wertung: wertung.filter((w): w is Wertungspunkt => w !== null).slice(-MAX_WERTUNGSPUNKTE),
+    wertung: wertungAus(roh.wertung, gueltige),
     eigeneGegner: eigeneGegnerAus(roh.eigeneGegner),
     besiegt: besiegtAus(
       roh.besiegt,

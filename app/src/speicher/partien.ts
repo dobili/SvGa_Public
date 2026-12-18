@@ -224,7 +224,7 @@ export function mitWerten(
     e.partie.id === id ? { partie: e.partie, werte, beste, abstaende, varianten } : e,
   );
   const eintrag = partien.find((e) => e.partie.id === id);
-  const wertung = eintrag ? mitGewerteterPartie(stand.wertung, eintrag) : stand.wertung;
+  const wertung = eintrag ? mitGewerteterPartie(stand.wertung, eintrag, partien) : stand.wertung;
   return { ...stand, partien, wertung };
 }
 

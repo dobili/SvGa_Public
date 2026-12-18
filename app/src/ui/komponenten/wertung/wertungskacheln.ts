@@ -17,6 +17,7 @@ import { WERTUNGSTEMPI, type Wertungstempo } from "../../../spiel/elomodell";
 import { umgerechnet } from "../../../spiel/umrechnung";
 import {
   aktuelleWertung,
+  abschnittSeitPause,
   istVorlaeufig,
   verlaufDerZeitklasse,
   type Wertungspunkt,
@@ -40,6 +41,8 @@ export interface Wertungskachel {
   /** Keine eigene Partie: Schätzung aus einer anderen Zeitklasse. */
   readonly geschaetzt: boolean;
   readonly vorlaeufig: boolean;
+  /** Partien seit dem Neuanfang (nach sechs Monaten Pause beginnt der Anfang neu, 18.12.2026). */
+  readonly imAnfang: number;
 }
 
 /**
@@ -89,10 +92,11 @@ export function wertungskacheln(punkte: readonly Wertungspunkt[]): Wertungskache
         partien: kette.length,
         geschaetzt: false,
         vorlaeufig: istVorlaeufig(kette),
+        imAnfang: abschnittSeitPause(kette).length,
       };
     }
     const wert = schnell === null ? null : Math.round(wertungInZeitklasse(schnell, tempo));
-    return { tempo, wert, partien: 0, geschaetzt: true, vorlaeufig: false };
+    return { tempo, wert, partien: 0, geschaetzt: true, vorlaeufig: false, imAnfang: 0 };
   });
 }
 

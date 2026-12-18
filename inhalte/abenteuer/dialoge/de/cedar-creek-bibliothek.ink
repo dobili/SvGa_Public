@@ -527,7 +527,7 @@ Was glaubst du denn, warum er dort steht? #sprecher:okafor #stimmung:nachdenklic
 // Partie frei gespielt ist; erzählt nur Okafors Haltung, keine Lage. Setzt clubkampfBauerGesehen nicht.
 === clubkampf_bauer_rueckfall ===
 {clubkampfBauerGesehen: -> END}
-Okafor lehnt sich zurück und sieht dich an, nicht das Brett. #sprecher:erzaehler #musik:aus
+Mrs. Okafor lehnt sich zurück und sieht dich an, nicht das Brett. #sprecher:erzaehler #musik:aus
 Bevor du etwas nimmst, frag dich, warum man es dir gibt. #sprecher:okafor #stimmung:nachdenklich #pause:2
 Du zählst, bevor du ziehst. Einmal, zweimal. #sprecher:erzaehler #musik:karte
 -> END

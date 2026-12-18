@@ -1,3 +1,10 @@
+Stand: 18.12.2026 abends (Haupt-Chat): **0.3.225** auf beta, alle Prüfungen lokal grün (pytest
+3139, vitest 5671). Alle Befunde des Autors vom 18.12. (B1 bis B26) umgesetzt: Testknöpfe nur mit
+Schalter auf der Aufgabenseite, Fenster „Frühe Beta“ und „Problem melden“, Summit City im Winter,
+Tribünen der Finalhalle mit Kollision (Verifizierer ok), Prellbock, Stegkante und U-Bahn nach Wahl,
+Pelikane als Tiere, Partien mit Vorspiel, dazu Varianten in der Tour und Freischaltung im Lernpfad
+(App-Hauptchat). Prüfpunkte N3484 bis N3501. Main bleibt bei 0.3.59 bis zum Go des Autors.
+
 Stand: 16.12.2026 mittags (Haupt-Chat): **0.3.224** auf beta, alle Prüfungen lokal grün (pytest
 3108, vitest 5648). Tagesablauf mit Leben vollständig: Akt 4 (S2: Summit City, Hochebene,
 Crossroads, Jahrmarkt, Pinewood, Ghost Town, Hauptstadt, Bayou, Wege); Dienstfiguren schlafen,

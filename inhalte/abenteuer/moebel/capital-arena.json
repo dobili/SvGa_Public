@@ -5852,7 +5852,7 @@
       "blick": "unten",
       "hinweis": "Tribünenblock fürs Finale (8 × 6 Felder), vier ansteigende Bankreihen mit Geländer (Gemini, privat werkzeuge/tribuene_1812.py), Befund B13 des Autors 18.12.2026: die alten Tribünen waren zu klein; sitzendes Publikum aus zivilen Statisten im Figurenmaß (werkzeuge/tribuene_1812_bau.py)",
       "maske_fein": [
-        "................................",
+        "################################",
         "################################",
         "################################",
         "################################",
@@ -5877,7 +5877,7 @@
         "################################",
         "################################"
       ],
-      "maske_fein_von_hand": "S3 18.12.2026 (B13): der ganze Block sperrt (Stufen und Bänke, niemand steht darauf oder dahinter), Teilbereiche je Sitzreihe für die Zeichentiefe",
+      "maske_fein_von_hand": "S3 18.12.2026 (B13): der ganze Block sperrt (Stufen und Bänke, niemand steht darauf oder dahinter), Teilbereiche je Sitzreihe für die Zeichentiefe; Kollisionsprüfer 18.12.2026: auch die oberste Zellreihe, sonst blieb an der Rückwand ein 4 px hoher Streifen für den Fußkörper (12 × 4)",
       "maske": ["########", "########", "########", "########", "########", "########"],
       "sortierlinie": 92,
       "teilbereiche": [
@@ -5902,7 +5902,7 @@
       "blick": "unten",
       "hinweis": "Tribünenblock fürs Finale (8 × 6 Felder), vier ansteigende Bankreihen mit Geländer (Gemini, privat werkzeuge/tribuene_1812.py), Befund B13 des Autors 18.12.2026: die alten Tribünen waren zu klein; leer",
       "maske_fein": [
-        "................................",
+        "################################",
         "################################",
         "################################",
         "################################",
@@ -5927,7 +5927,7 @@
         "################################",
         "################################"
       ],
-      "maske_fein_von_hand": "S3 18.12.2026 (B13): der ganze Block sperrt (Stufen und Bänke, niemand steht darauf oder dahinter), Teilbereiche je Sitzreihe für die Zeichentiefe",
+      "maske_fein_von_hand": "S3 18.12.2026 (B13): der ganze Block sperrt (Stufen und Bänke, niemand steht darauf oder dahinter), Teilbereiche je Sitzreihe für die Zeichentiefe; Kollisionsprüfer 18.12.2026: auch die oberste Zellreihe, sonst blieb an der Rückwand ein 4 px hoher Streifen für den Fußkörper (12 × 4)",
       "maske": ["########", "########", "########", "########", "########", "########"],
       "sortierlinie": 92,
       "teilbereiche": [
@@ -5952,7 +5952,7 @@
       "blick": "unten",
       "hinweis": "Tribünenblock fürs Finale (8 × 6 Felder), vier ansteigende Bankreihen mit Geländer (Gemini, privat werkzeuge/tribuene_1812.py), Befund B13 des Autors 18.12.2026: die alten Tribünen waren zu klein; stehendes Publikum aus zivilen Statisten im Figurenmaß (werkzeuge/tribuene_1812_bau.py)",
       "maske_fein": [
-        "................................",
+        "################################",
         "################################",
         "################################",
         "################################",
@@ -5977,7 +5977,7 @@
         "################################",
         "################################"
       ],
-      "maske_fein_von_hand": "S3 18.12.2026 (B13): der ganze Block sperrt (Stufen und Bänke, niemand steht darauf oder dahinter), Teilbereiche je Sitzreihe für die Zeichentiefe",
+      "maske_fein_von_hand": "S3 18.12.2026 (B13): der ganze Block sperrt (Stufen und Bänke, niemand steht darauf oder dahinter), Teilbereiche je Sitzreihe für die Zeichentiefe; Kollisionsprüfer 18.12.2026: auch die oberste Zellreihe, sonst blieb an der Rückwand ein 4 px hoher Streifen für den Fußkörper (12 × 4)",
       "maske": ["########", "########", "########", "########", "########", "########"],
       "sortierlinie": 92,
       "teilbereiche": [

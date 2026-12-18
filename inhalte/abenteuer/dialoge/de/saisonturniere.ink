@@ -47,7 +47,7 @@ CONST SIEGPUNKTE = 2
 // Plakat am Stadteingang (Auftrag 17.12.2026): Wer im Winter nach dem Abschied ankommt, sieht den
 // Hinweis aufs Schneeturnier und die Kamera zeigt die Talstation der Seilbahn.
 === schnee_plakat ===
-Über das Meisterschaftsplakat ist ein Zettel geklebt, der Rand schon weiß vom Schnee: SCHNEETURNIER IN DER BERGSTATION. DREI BRETTER, EIN PREIS. #sprecher:erzaehler
+Ein neues Plakat, oben schon weiß vom Schnee: SCHNEETURNIER IN DER BERGSTATION. DREI BRETTER, EIN PREIS. #sprecher:erzaehler
 Darunter ein Pfeil zur Seilbahn. #sprecher:erzaehler #schwenk:seilbahnTal
 Gespielt wird oben, die Liste ist offen. #sprecher:erzaehler #schwenk:held
 -> END

@@ -47,7 +47,7 @@ CONST SIEGPUNKTE = 2
 // Plakat am Stadteingang (Auftrag 17.12.2026): Wer im Winter nach dem Abschied ankommt, sieht den
 // Hinweis aufs Schneeturnier und die Kamera zeigt die Talstation der Seilbahn.
 === schnee_plakat ===
-A note is pasted over the championship poster, its edge already white with snow: SNOW TOURNAMENT AT THE MOUNTAIN STATION. THREE BOARDS, ONE PRIZE. #sprecher:erzaehler
+A new poster, its top already white with snow: SNOW TOURNAMENT AT THE MOUNTAIN STATION. THREE BOARDS, ONE PRIZE. #sprecher:erzaehler
 Below it, an arrow points to the cable car. #sprecher:erzaehler #schwenk:seilbahnTal
 The games are up there, and sign-up is open. #sprecher:erzaehler #schwenk:held
 -> END

@@ -235,7 +235,7 @@
       "feld": [42, 53]
     },
     {
-      "moebel": "sc7Plakat",
+      "moebel": "sc18PlakatSchneeturnier",
       "feld": [45, 53],
       "wenn": "saison == \"winter\" und abschiedGesehen"
     },

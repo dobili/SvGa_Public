@@ -766,10 +766,9 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Hochebene (Felsentürme, Schule). Auf der Bergstraße zum Diner und am Geysirbecken liegt
       nur ein leichter Winterhauch, als Übergang zur Wüste und zu Crossroads. Am Stadteingang,
       rechts neben dem Plakat mit den acht Gesichtern, steht ein zweites Plakat. Sprich es an:
-      „Über das Meisterschaftsplakat ist ein Zettel geklebt … SCHNEETURNIER IN DER BERGSTATION“.
+      „Ein neues Plakat … SCHNEETURNIER IN DER BERGSTATION“ (Bild mit Schneeflocke und Gondel).
       Die Kamera schwenkt zur Talstation der Seilbahn und wieder zurück. Sol sagt im Winter „Noch
-      mal, bevor es wieder schneit?“ statt „bevor es regnet“. Ein eigenes Schneeturnier-Plakat
-      als Bild ist bei den Bildern bestellt; bis dahin zeigt das Plakat die Meisterschaft.
+      mal, bevor es wieder schneit?“ statt „bevor es regnet“.
       **Antwort:** „N3496 ok“ oder Notiz.
 
 - [ ] N3481. **Akt 4, neue Musik ohne Hörprobe (15.12.2026, Schach-Abenteuer):** Schon eingebaut,

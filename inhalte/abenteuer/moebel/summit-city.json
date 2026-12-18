@@ -1421,8 +1421,8 @@
       "stil": "rustikal",
       "hinweis": "Drahtständer mit gefalteten Wanderkarten statt sechs Rechtecken (Kartenblick B1) (Gemini F11, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
       "sortierlinie": 24,
-      "maske_fein": ["####", "####", "####", "####", "####", "####", "####", ".##."],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein": ["....", "....", "....", "....", "####", "####", "###.", ".##."],
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "sc27BankHolz": {
       "quelle": "spiel/eigene/holzbank_hell.png",

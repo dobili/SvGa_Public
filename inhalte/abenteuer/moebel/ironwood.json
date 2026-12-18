@@ -141,19 +141,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        "########",
-        "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw9VitrineLokmodell": {
       "quelle": "spiel/eigene/n1412/iw9VitrineLokmodell/vitrine_lokmodell_tief_voll.png",
@@ -169,19 +169,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        "########",
-        "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw9VitrineFahrkarten": {
       "quelle": "spiel/eigene/vitrine_fahrkarten_samt_voll.png",
@@ -195,20 +195,20 @@
       "hinweis": "Vitrine mit drei alten Fahrkarten (creme, grün, rosa) auf rotem Samt statt des Stücks, das wie eine Brille aussah (Sichtprüfung g5, Antiquariat 2); Karten von Hand nachgezeichnet (werkzeuge/vitrine_fahrkarten_karten.py) (Sichtprüfung 01.12.2026, Gemini G4, werkzeuge/gemini_gegenstaende_0112.py)",
       "sortierlinie": 40,
       "maske_fein": [
-        ".######.",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         "#######.",
         "#######.",
-        "#######.",
-        "#######.",
-        "#######.",
-        "#######.",
-        "########",
-        "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw30MuelleimerDeckel": {
       "quelle": "spiel/eigene/muelleimer_deckel.png",
@@ -238,16 +238,16 @@
       "hinweis": "Küchenunterschrank von vorn, zwei cremeweiße Türen, Schublade, helle Arbeitsplatte mit Glas (Mamas Zimmer; vorher ein Kasten wie eine Bank, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G9, werkzeuge/gemini_gegenstaende_0112.py)",
       "sortierlinie": 24,
       "maske_fein": [
-        ".######.",
-        "########",
-        "########",
-        "########",
+        "........",
+        "........",
+        "........",
+        "........",
         "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw30DuschkabinenVorhang": {
       "quelle": "spiel/eigene/duschkabinen_vorhang.png",
@@ -686,18 +686,18 @@
       "maske_fein": [
         "........",
         "........",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw8Absperrpfosten": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_71.png",
@@ -927,15 +927,15 @@
       "art": "schrank",
       "maske_fein": [
         "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
         ".######.",
-        "#######.",
-        "#######.",
-        "#######.",
         ".######."
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iwVitrine": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_134.png",
@@ -2133,19 +2133,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        "########",
-        "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw9VitrineLaterne": {
       "quelle": "spiel/eigene/n1412/iw9VitrineLaterne/vitrine_laterne_tief_voll.png",
@@ -2161,19 +2161,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        "########",
         "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw9VitrineWerkzeug": {
       "quelle": "spiel/eigene/n1412/iw9VitrineWerkzeug/vitrine_werkzeug_tief_voll.png",
@@ -2189,19 +2189,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        "########",
         "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw9VitrineGlasfunke": {
       "quelle": "spiel/eigene/n1412/iw9VitrineGlasfunke/vitrine_glasfunke_tief_voll.png",
@@ -2217,19 +2217,19 @@
       "stil": "klassisch",
       "maske_fein": [
         "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        "########",
-        "########",
         "########",
         "########",
         "########"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "iw9VitrineLeer": {
       "quelle": "spiel/eigene/n1412/iw9VitrineLeer/vitrine_leer_tief_voll.png",

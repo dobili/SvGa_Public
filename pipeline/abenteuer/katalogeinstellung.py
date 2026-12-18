@@ -44,7 +44,6 @@ NICHT_AM_BODEN = {"auf", "wand", "vorn"}
 AUSNAHMEN: dict[str, str] = {
     "caGlastuerDreifachOffen": "Tür in der Wand: der Durchgang ist begehbar, das Bild liegt flach",
     "ds20RolltorInnen": "Rolltor in der Südwand: Durchgang, das Bild liegt flach",
-    "st20StollenmundGrau": "Stolleneingang im Felsband: Durchgang, der Fels daneben sperrt als Gelände",
     "wgEhrlichkeitskasseOhne": "Kasse für den Stand (noch in keiner Karte): kommt mit „auf“ auf die Theke",
     "mf12SchaukelstuhlSchraeg": "19 × 26, nicht im Kachelraster (noch in keiner Karte): grobe Regel",
     "mf12TreppenlochDachboden": "nicht mehr verwendet (Hinweis im Katalog)",

@@ -2125,19 +2125,19 @@
       "blick": "unten",
       "maske_fein": [
         "........",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".######.",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         "#######.",
         "#######.",
-        "########",
-        "########",
+        "#######.",
         "#######."
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert (Löcher im Glas gefüllt, Verifizierer)"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "sb5SesselRund": {
       "quelle": "modern-office/Modern Office Singles/Modern_Office_Singles_196.png",
@@ -5428,19 +5428,19 @@
       "stil": "modern",
       "maske_fein": [
         "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
         ".######.",
         ".######.",
-        ".######.",
-        ".######.",
-        "########",
-        "########",
-        "########",
-        "########",
-        ".######."
+        "........"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "sb12Serverreihe": {
       "quelle": "spiel/eigene/serverreihe_6.png",
@@ -6564,20 +6564,20 @@
       "beschreibung": "Serverschrank wie sb27Serverschrank, eingeschaltet: grüne und einzelne gelbe Lämpchen auf allen Einschüben („tausend grüne Lichter“, Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Szene 124/125)",
       "sortierlinie": 40,
       "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
         ".######.",
         ".######.",
         ".######.",
-        ".######.",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########"
+        ".######."
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "sb12TuerKartenleser": {
       "quelle": "spiel/eigene/tuer_kartenleser.png",

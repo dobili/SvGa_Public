@@ -70,7 +70,22 @@
     },
     {
       "moebel": "el7Zeitungshalter",
-      "feld": [1, 8]
+      "feld": [1, 8],
+      "maske_fein": [
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####"
+      ],
+      "maske_fein_grund": "Möbel an der Wand sperrt bis zur Wand, kein Spalt dahinter (Befund des Autors 13.12.2026); freistehende sperren nur den Fuß (Befund 18.12.2026, B17), Prüfung wandspalt.py"
     },
     {
       "moebel": "ld5StuhlDunkelR",

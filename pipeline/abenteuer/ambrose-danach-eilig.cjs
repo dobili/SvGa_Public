@@ -1,8 +1,8 @@
 // Ambrose nach dem Abschied, der eilige Spieler: läuft bis zum Abschied nur der Hauptgeschichte
 // nach und lässt Abstecher, Nebenorte und alles am Wegrand liegen.
 //
-// Zweck: Nachholbare Szenen (Ankunft im Pinewood Camp, Lagerfeuer, Gretas erstes Treffen, die
-// Hochebene, die Nebenorte) laufen im gründlichen Durchlauf vor dem Finale; ob Ambrose in ihnen
+// Zweck: Nachholbare Szenen (Gretas erstes Treffen, die Hochebene, die Nebenorte; Pinewood Camp
+// nicht mehr, es liegt seit N3030 vor dem Finale) laufen im gründlichen Durchlauf vor dem Finale; ob Ambrose in ihnen
 // nach dem Abschied noch spricht, zeigt nur ein Spielstand, der sie offen gelassen hat.
 // Warum so: Die Gesamtsimulation (gesamtsimulation.cjs) fasst alles an. Hier bekommt sie über den
 // Haken `st.auslassen` einen Spieler, der in Orten ohne offene Hauptquest nichts anfasst und sonst
@@ -15,14 +15,14 @@
 const { FOLGE } = require("./gesamtsimulation-regeln.cjs");
 
 /**
- * Orte, die die Hauptgeschichte nicht braucht (13_Wegenetz: Pinewood Camp und Hochebene sind
- * Abstecher, die Nebenorte N1 bis N7 liegen an Seitenwegen). Der Jahrmarkt bleibt offen: Darlenes
- * Lieferung dorthin öffnet die Alte Minenstraße nach Ghost Town.
+ * Orte, die die Hauptgeschichte nicht braucht (13_Wegenetz: die Hochebene ist ein Abstecher, die
+ * Nebenorte N1 bis N7 liegen an Seitenwegen). Pinewood Camp gehört seit der Entscheidung des Autors
+ * zu N3030 (8.12.2026, „das Finale wartet, bis das Sommercamp erledigt ist“) zur Hauptgeschichte:
+ * Der Weg zum See öffnet sich erst nach dem Lagerfeuer (Uhrlauf S4, 18.12.2026). Der Jahrmarkt bleibt
+ * offen: Darlenes Lieferung dorthin öffnet die Alte Minenstraße nach Ghost Town.
  */
 const SPAETER = [
   "hochebene",
-  "wegCrossroadsPinewood",
-  "pinewoodCamp",
   "wegPinewoodGhost",
   "kuerbishof",
   "lockport",
@@ -104,9 +104,8 @@ function zuFussErreichbar(welt, ort) {
 /**
  * Die nächste Phase ohne die Orte aus SPAETER, oder null, wenn der eilige Spieler nicht von sich
  * aus weitergehen soll: am Ende der Folge, oder wenn der nächste Ort nur über einen Abstecher zu
- * Fuß erreichbar ist. Beispiel: Nach Crossroads käme Ghost Town, dorthin führt ohne das Pinewood
- * Camp nur die Alte Minenstraße (eine Reise im Dialog, mit Darlenes Schlüssel); dann bleibt er in
- * Crossroads, bis die Gesamtsimulation von selbst weitergeht (alles angefasst, nichts ändert sich).
+ * Fuß erreichbar ist. Beispiel: Liegt der nächste Ort nur hinter einem Abstecher (Hochebene), bleibt
+ * er, bis die Gesamtsimulation von selbst weitergeht (alles angefasst, nichts ändert sich).
  */
 function naechstePhase(welt, phase) {
   let p = phase + 1;
@@ -134,8 +133,7 @@ function ortDavor(phase) {
  * Macht aus dem Stand einen eiligen Spieler und schließt in der Welt die Übergänge in die Orte aus
  * SPAETER. Eingaben: Welt und frischer Stand. Ausgabe: `oeffne()`, das nach dem Abschied alles
  * zurückstellt (Übergänge wie in orte.json, Spieler wieder gründlich).
- * Beispiel: In Crossroads bleibt der Wanderweg zum Pinewood Camp zu; {held} nimmt mit Darlenes
- * Schlüssel die Alte Minenstraße nach Ghost Town.
+ * Beispiel: In Summit City bleibt die Fahrt zur Hochebene zu.
  * Sonderfall: Kommt er 120 Schritte nicht voran, fasst er alles an, bis sich etwas ändert.
  */
 function eiligerSpieler(welt, st) {

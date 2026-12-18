@@ -38,6 +38,9 @@ VAR ausgangCapitalArenaFinale = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Von der App beim Öffnen gesetzt (regeln/ortstreue.ts, oberwelt/useAusloeser.ts): Am Abend erzählt
+// der Fund des Abzeichens den nächsten Tag (uhrfolge „sprung“, Prüfauftrag 18.12.2026).
+VAR tageszeit = "tag"
 // Die Fernpartie steht auf dem Brett (Victors b5 ist gezogen). Eine VAR, weil die App jeden Dialog
 // neu beginnt und Besuchszähler von Knoten dann wieder auf null stehen.
 VAR fernpartieAufgebaut = false
@@ -236,7 +239,7 @@ Bleibt über Nacht. Wenn es dunkel ist, stehen über Ghost Town mehr Sterne als 
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
 Mr. Pruitt kommt von der Schwingtür herüber. #sprecher:erzaehler #gehe:pruitt>held
 Hinter dem Tresen ist nur Staub. Kommt mit, ich zeig euch was Besseres: die alte Mine. #sprecher:pruitt #stimmung:laechelt
-Am Nachmittag steht ihr vor der Mine. Mit dem Metalldetektor deutet er auf den vernagelten Eingang: Da drin liegt noch Silber, aber hinein geht keiner. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+{tageszeit == "abend" or tageszeit == "nacht":Am nächsten Nachmittag|Am Nachmittag} steht ihr vor der Mine. Mit dem Metalldetektor deutet er auf den vernagelten Eingang: Da drin liegt noch Silber, aber hinein geht keiner. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
 Den Sonnenuntergang seht ihr von einer alten Lore aus, hinter euch das Fördergerüst. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
 Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Du kannst nicht schlafen. #sprecher:erzaehler

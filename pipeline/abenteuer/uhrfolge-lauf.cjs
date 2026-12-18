@@ -79,11 +79,14 @@ const GEPRUEFT = {
   // setzt tageszeit nicht; die App und gesamtsimulation-uhr.cjs setzen es beim Ansprechen.
   "sprung|silicon-bay-akademie.lin_schweigen": "Nacht als Tunnel nach tageszeit",
   "sprung|port-delacroix-aussen.bretter_turnhalle": "Nacht als Tunnel nach tageszeit",
-  // GEMELDET (7.12.2026, offen für den Hauptchat): Das Sommercamp ist eine Hauptquest vor dem
-  // Finale, der Abschied in Capital Arena verlangt sie aber nicht; der eilige Spieler holt das
-  // Lagerfeuer („die letzte unbeschwerte Nacht“) erst nach dem Abschied nach. Abhilfe braucht eine
-  // Entscheidung über die Reihenfolge von Akt 4 (Sperre vor dem Finale oder Fassung danach).
-  "reihenfolge|pinewood-camp-aussen.lagerfeuer_abend": "Akt-4-Reihenfolge gemeldet",
+  // Das Sommercamp liegt seit der Entscheidung des Autors zu N3030 vor dem Finale; seit 18.12.2026
+  // sperrt auch der Weg von Ghost Town zum See bis zum Lagerfeuer (vorher ging es über die Goldmine
+  // ohne Camp). Der Fund im Saloon: Am Abend erzählt der Text „Am nächsten Nachmittag“ nach
+  // tageszeit; dieser Lauf setzt tageszeit nicht (wie bei lin_schweigen oben).
+  "sprung|ghost-town-saloon.fund_abzeichen": "Tag nach tageszeit erzählt",
+  // Die Hochebene ist ein Abstecher (13_Wegenetz); der Diplomtag ist ein abgeschlossener Morgen
+  // (#uhr:morgen, „Über Nacht haben sie …“) und passt vor oder nach dem Abschied.
+  "reihenfolge|hochebene.diplomtag_aufgebaut": "Abstecher, abgeschlossener Morgen",
   // Nebenquest Lily (Akt 1) zu beliebiger Zeit; ein Tagessprung verschöbe die Hauptgeschichte
   // (wie GEPRUEFT in uhrstellen.py).
   "zeitwort|maple-falls-aussen.lily_samstag": "Nebenquest ohne Tagessprung",

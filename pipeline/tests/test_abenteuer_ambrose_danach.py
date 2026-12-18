@@ -82,9 +82,10 @@ def test_beide_spieler_erreichen_den_abschied_und_gehen_die_welt_ab(ausgabe: str
 
 
 def test_der_eilige_spieler_laesst_abstecher_fuer_danach(ausgabe: str):
-    """Pinewood Camp und Hochebene besucht er erst nach dem Abschied; betreten werden sie dann."""
+    """Die Hochebene besucht er erst nach dem Abschied; betreten wird sie dann. Pinewood Camp liegt
+    seit der Entscheidung des Autors zu N3030 (8.12.2026) vor dem Finale, also nicht mehr danach."""
     zeile = next(z for z in ausgabe.splitlines() if z.startswith("Spieler „eilig“"))
-    assert "pinewoodCamp" in zeile and "hochebene" in zeile
+    assert "hochebene" in zeile and "pinewoodCamp" not in zeile
     assert "auch danach nie betreten" not in ausgabe
 
 

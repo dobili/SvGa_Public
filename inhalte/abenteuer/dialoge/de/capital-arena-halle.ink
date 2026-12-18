@@ -395,9 +395,9 @@ In Summit City hatte ich selbst eines in der Tasche. Ich hab es getragen. #sprec
 Niemand klatscht. Aber hinten an der Wand richtet sich Ward auf, ganz gerade. #sprecher:erzaehler #schwenk:wardHalle
 Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehler #schwenk:bigJoeHalle
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Seit dem Bild ca27TribuenePublikumSteht (S3) steht das Publikum auf der Tribüne.
-// Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026.
+// Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026; seit 18.12.2026 ca28TribueneJubel im Figurenmaß (B13).
 ~ publikumSteht = true
-Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
+Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #schwenk:ca28TribueneJubel
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei
 Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral

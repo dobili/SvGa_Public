@@ -21,10 +21,10 @@ const AUSNAHMEN: Readonly<Record<string, string>> = {
   sx10Entenfeld: "Brettfeld des Entenschachs mit Entenfigur (am Bild geprüft), kein Tier",
 };
 /**
- * Stand 18.12.2026: 5 Pelikanbilder auf pelikaninsel-dorf (eine Karte mit Fassungen zählt einmal je
- * Objekt). S2 setzt sie als Tiere um; danach 0.
+ * Stand 18.12.2026: 0. Die 5 Pelikanbilder auf pelikaninsel-dorf stehen als Tiere in der Belebung (je
+ * Objekt einmal gezählt, von S2 umgesetzt).
  */
-const OBERGRENZE = 5;
+const OBERGRENZE = 0;
 
 describe("Vögel, die auffliegen, stehen als Tier auf der Karte", () => {
   it("kein Möbelbild einer auffliegenden Art (B22)", () => {

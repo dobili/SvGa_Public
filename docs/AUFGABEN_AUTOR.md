@@ -1685,11 +1685,13 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Banner hängen an den Laternen (Jahrmarkt, Seeufer vor der Hauptstadt, Summit City, Desert
       Springs zur Meisterschaft). Die Frau in der Bank in Desert Springs steht jetzt daneben. Eine
       neue Prüfung meldet jedes Hängeteil, das in der Luft hängt. (5) Vögel: Keine Möwen mehr auf
-      Dächern oder im Wasser, die Pelikane auf der Insel sitzen auf dem Steg. (6) Hauptstadt: Die Straße am
+      Dächern oder im Wasser. Die Pelikane der Insel sind jetzt Tiere statt Bilder
+      und sitzen auf den Stegen; geht man zu ihnen, fliegen sie auf. (6) Hauptstadt: Die Straße am
       Rand zwischen Arena-Vorplatz und Innenstadt ist jetzt ein Übergang. (7) Finale: Die Halle ist
-      drei Reihen tiefer, die Tribünen stehen an der Rückwand; ein neues Tribünenbild im Maß der
-      Figuren ist bei den Bildern bestellt. (8) Momente in frei gespielten Partien: Sie beschreiben
-      keine bestimmte Stellung mehr (Miss Odile, Dr. Lin, Victor in Ghost Town und auf der
-      Bergstation). Dein Vorschlag „Linie nachspielen, bis der Dialog vorbei ist“ ist mit der App
-      abgesprochen und kommt, sobald sie ihn kann. Eine Prüfung meldet künftig jeden solchen Moment.
+      drei Reihen tiefer, an der Rückwand stehen neue Tribünen mit Zuschauern im Maß
+      der Figuren (beim Jubel stehen sie auf). (8) Momente in frei gespielten Partien: Sie beschreiben
+      keine bestimmte Stellung mehr (Miss Odile, Dr. Lin, Victor auf der Bergstation). Die
+      Fernpartie im Saloon von Ghost Town folgt deinem Vorschlag: Das Spiel spielt fünf Züge beider
+      Seiten selbst vor, bis Ambrose von der Brücke aus zwei Springern geflüstert hat; danach spielst
+      du frei (die Aufgabe hat dafür fünf Züge mehr). Eine Prüfung meldet künftig jeden solchen Moment.
       **Antwort:** „N3497 ok“ oder „N3497: Notiz“.

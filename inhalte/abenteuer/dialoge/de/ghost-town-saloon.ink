@@ -146,7 +146,7 @@ Diese Partie gehört euch. Kein Wort von mir. #sprecher:ambrose #stimmung:laeche
 // {held} dreimal und weiß es nicht. Stellungsneutral.
 
 === fernpartie_wie_er ===
-{rv_Sein}e Züge kommen ohne Zögern. Jede Figur hat eine Aufgabe. #sprecher:erzaehler
+{rv_Sein}e Springer decken einander, einer auf c6, einer auf e5. Eine Brücke aus zwei Pferden. Dahinter laufen {rv_sein}e Bauern los, einer nach dem anderen. #sprecher:erzaehler
 Ambrose hat versprochen zu schweigen. Jetzt flüstert er doch, mehr zu sich als zu dir. #sprecher:erzaehler
 {rv_Er} spielt wie er. Genau wie er. #sprecher:ambrose #stimmung:still
 Nichts Überflüssiges. #sprecher:ambrose #stimmung:still

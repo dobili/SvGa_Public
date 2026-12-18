@@ -146,7 +146,7 @@ This game belongs to you two. Not a word from me. #sprecher:ambrose #stimmung:la
 // {held} dreimal und weiß es nicht. Stellungsneutral.
 
 === fernpartie_wie_er ===
-{rv_Sein} moves come without hesitation. Every piece has a job. #sprecher:erzaehler
+{rv_Sein} knights cover each other, one on c6, one on e5. A bridge made of two horses. Behind them, {rv_sein} pawns start running, one after another. #sprecher:erzaehler
 Ambrose promised to keep quiet. Now he whispers after all, more to himself than to you. #sprecher:erzaehler
 {rv_Er} plays like him. Exactly like him. #sprecher:ambrose #stimmung:still
 Nothing superfluous. #sprecher:ambrose #stimmung:still

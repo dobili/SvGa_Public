@@ -11,8 +11,10 @@ Regel: Je Moment ohne ``merkmal`` und ohne ``zugerraten`` werden die gesagten Ze
 Wahltexte). Befund, wenn eine Zeile ein Feld nennt (e4, h7) oder eine Figur mit einer Lage oder
 Handlung verbindet („ein Bauer steht vor ihrem König“, „ihre Figuren rücken zurück“). Sätze über
 die Spielweise („Sie spielt, wie man über Eis geht“) sind frei. Abhilfe: Text stellungsneutral,
-Bedingung mit ``merkmal`` oder (sobald die App es kann) die Partie spielt eine feste Linie, bis der
-Moment gesagt ist. Ausnahmen in ``GEPRUEFT`` (Schlüssel „kennung#index“) mit Grund.
+Bedingung mit ``merkmal`` oder ``vorspiel`` (die App spielt eine feste Linie beider Seiten, seit
+18.12.2026): Ein Moment, dessen ``zug`` oder ``abZug`` höchstens die Zahl der vorgespielten Züge des
+Helden ist, steht auf einer bekannten Stellung und ist frei. Ausnahmen in ``GEPRUEFT``
+(Schlüssel „kennung#index“) mit Grund.
 
 Aufruf: ``python -m pipeline.abenteuer.momentstellung [--alle]`` (Rückgabe 1 bei offenen Befunden).
 Dauertest: ``pipeline/tests/test_abenteuer_momentstellung.py`` (Obergrenze je Staffel, nur sinken).
@@ -96,6 +98,28 @@ def stellungszeile(zeilen: list[str]) -> str | None:
     return None
 
 
+def vorgespielte_heldenzuege(begegnung: dict) -> int:
+    """Zahl der Züge des Helden in ``vorspiel.linie`` (0 ohne Vorspiel oder bei Farbe „zufall“).
+
+    Warum: Die App zählt die vorgespielten Züge für ``zug`` und ``abZug`` mit (S4, 18.12.2026). Am Zug
+    ist zuerst die Seite der Startstellung (FEN, sonst Weiß). Beispiel: Fernpartie Ghost Town, Held
+    Weiß, Weiß am Zug, Linie mit 9 Halbzügen → 5."""
+    linie = begegnung.get("vorspiel", {}).get("linie", [])
+    farbe = begegnung.get("farbe")
+    if not linie or farbe not in ("white", "black"):
+        return 0
+    fen = begegnung.get("startstellung", {}).get("fen", "")
+    weiss_beginnt = not fen or fen.split()[1] == "w"
+    held_beginnt = weiss_beginnt == (farbe == "white")
+    return (len(linie) + (1 if held_beginnt else 0)) // 2
+
+
+def im_vorspiel(wenn: dict, heldenzuege: int) -> bool:
+    """Steht der Moment auf einer vorgespielten Stellung (Zugbedingung, keine Uhr)?"""
+    nummer = wenn.get("zug", wenn.get("abZug"))
+    return nummer is not None and "uhrUnter" not in wenn and nummer <= heldenzuege
+
+
 def alle_befunde() -> list[Befund]:
     """Alle Befunde ohne Filter nach GEPRUEFT."""
     begegnungen = json.loads((INHALTE / "begegnungen.json").read_text(encoding="utf-8"))["begegnungen"]
@@ -103,9 +127,10 @@ def alle_befunde() -> list[Befund]:
     staffel = staffeln()
     liste = []
     for begegnung in begegnungen:
+        heldenzuege = vorgespielte_heldenzuege(begegnung)
         for index, moment in enumerate(begegnung.get("momente", [])):
             wenn = moment.get("wenn", {})
-            if "merkmal" in wenn or moment.get("zugerraten"):
+            if "merkmal" in wenn or moment.get("zugerraten") or im_vorspiel(wenn, heldenzuege):
                 continue
             zeile = stellungszeile(moment_zeilen(moment, texte))
             if zeile:

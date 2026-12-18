@@ -51,6 +51,7 @@ import { Spielmenue } from "./Spielmenue";
 import { DatenUndRechtliches } from "./DatenUndRechtliches";
 import { Erfolgsfenster } from "./Erfolgsfenster";
 import { mitRechtlichem, rechtlichesBeiRueckkehr } from "./rechtlichesweg";
+import { Betahinweis, Meldefenster } from "./Betahinweis";
 import { NAME_HOECHSTENS, Startkarte } from "./Startkarte";
 import type { Abenteuerstand, Heldfigur } from "../schnittstelle/spielstand";
 import { ERSATZFIGUR } from "../regeln/heldfigur";
@@ -195,6 +196,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
   const [menue, setzeMenue] = useState(false);
   // „Daten und Rechtliches“ (Spiel allein); nach dem Rückweg aus seinen Bildschirmen wieder offen.
   const [rechtliches, setzeRechtliches] = useState(rechtlichesBeiRueckkehr);
+  const [melden, setzeMelden] = useState(false); // „Problem melden“ (Betahinweis.tsx, B26)
   const [startbild, setzeStartbild] = useState(startbildFaellig);
   // Fenster „Erfolge“ aus dem Hauptmenü (Erfolgsfenster.tsx, 6.12.2026).
   const [erfolge, setzeErfolge] = useState(false);
@@ -331,6 +333,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
             beiErfolge: () => setzeErfolge(true),
             beiZurApp: zurApp,
             beiRechtliches: zumRechtlichen,
+            beiMelden: () => setzeMelden(true),
           }}
         />
       ) : (
@@ -357,6 +360,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
           beiSchliessen={() => setzeMenue(false)}
           beiZurueck={zurApp}
           beiRechtliches={zumRechtlichen}
+          beiMelden={() => setzeMelden(true)}
           beiSpeichern={plaetze.sichere}
           beiLaden={() => verlasseWelt(true)}
           beiHauptmenue={() => verlasseWelt(false)}
@@ -366,6 +370,8 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
       )}
       {erfolge && imMenue && <Erfolgsfenster beiSchliessen={() => setzeErfolge(false)} />}
       {rechtliches && <DatenUndRechtliches beiSchliessen={() => setzeRechtliches(false)} />}
+      <Betahinweis bereit={!startbild} beiMelden={() => setzeMelden(true)} />
+      {melden && <Meldefenster beiSchliessen={() => setzeMelden(false)} />}
       {startbild && (
         <Startbild
           figur={plaetze.plaetze[0]?.stand.held.figur ?? ERSATZFIGUR}

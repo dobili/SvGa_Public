@@ -4,7 +4,14 @@ Warum: Momente in frei gespielten Partien erzählten eine Lage, die nicht auf de
 Zahl der offenen Befunde je Staffel darf nur sinken (Ziel 0); die übrigen Tests prüfen die Muster.
 """
 
-from pipeline.abenteuer.momentstellung import GEPRUEFT, alle_befunde, befunde, stellungszeile
+from pipeline.abenteuer.momentstellung import (
+    GEPRUEFT,
+    alle_befunde,
+    befunde,
+    im_vorspiel,
+    stellungszeile,
+    vorgespielte_heldenzuege,
+)
 
 # Stand 18.12.2026: Staffel 1 cedarCreek.clubkampf#1 (Bauer vor ihrem König ab Zug 18 ohne
 # Merkmal), an S1 gemeldet; Staffel 2 auf 0 (Texte stellungsneutral).
@@ -33,3 +40,16 @@ def test_spielweise_ist_frei():
     assert stellungszeile(["Sie spielt, wie man über Eis geht."]) is None
     assert stellungszeile(["Jede Figur hat eine Aufgabe."]) is None
     assert stellungszeile(["Was hängt? Geh sie durch."]) is None
+
+
+def test_vorspiel_deckt_fruehe_momente():
+    fern = {
+        "farbe": "white",
+        "startstellung": {"fen": "8/8/8/8/8/8/8/8 w - - 0 41"},
+        "vorspiel": {"linie": ["a"] * 9},
+    }
+    assert vorgespielte_heldenzuege(fern) == 5
+    assert vorgespielte_heldenzuege({**fern, "farbe": "black"}) == 4
+    assert vorgespielte_heldenzuege({**fern, "farbe": "zufall"}) == 0
+    assert im_vorspiel({"abZug": 5}, 5) and not im_vorspiel({"abZug": 6}, 5)
+    assert not im_vorspiel({"abZug": 3, "uhrUnter": 60}, 5)

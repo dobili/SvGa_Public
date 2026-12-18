@@ -282,7 +282,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         'capital-arena-ubahnhof:"remis": {rv_Er} hält dir die',
         "cedar-creek-aussen:Die Zwillinge stehen noch auf",
         "cedar-creek-bibliothek:Stille. Die Uhr tickt.", "desert-springs-garage:Gegen einen Läufer und einen",
-        "ghost-town-saloon:Ein Turm gegen zwei Springer.",
+        "ghost-town-saloon:Ein Turm gegen zwei Springer.", "ghost-town-saloon:{rv_Sein}e Springer decken",
         "ironwood-aussen:Am Güterbahnhof sitzt ein", "ironwood-aussen:Das Kreidebrett ist halb",
         "ironwood-kantine:Die Nadel liegt auf dem", "ironwood-kantine:Dahinter, auf derselben",
         "ironwood-museum:Du siehst noch einmal durch",

@@ -392,9 +392,9 @@ In Summit City I had one in my own pocket. I wore it. #sprecher:victor #stimmung
 Nobody claps. But at the back, by the wall, Ward draws herself up, very straight. #sprecher:erzaehler #schwenk:wardHalle
 Then Big Joe, down by the stands, with hands like shovels. #sprecher:erzaehler #schwenk:bigJoeHalle
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Auf der Tribüne sitzen alle (Bild ohne Stehende, Bildwunsch); die Clubs stehen in der Halle.
-// Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026.
+// Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026; seit 18.12.2026 ca28TribueneJubel im Figurenmaß (B13).
 ~ publikumSteht = true
-In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #schwenk:ca27TribuenePublikumSteht
+In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #schwenk:ca28TribueneJubel
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 The tournament director clears her throat. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei
 The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral

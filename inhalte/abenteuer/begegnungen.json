@@ -894,12 +894,15 @@
       "farbe": "white",
       "format": {
         "art": "stellungsduell",
-        "zuege": 15,
+        "zuege": 20,
         "mindestvorteil": 1.0
       },
       "startstellung": {
         "art": "fen",
         "fen": "6k1/p2R4/2n4p/1p6/2n1P3/6KP/P5P1/8 w - - 0 41"
+      },
+      "vorspiel": {
+        "linie": ["Rc7", "N4e5", "Kh4", "a5", "Kh5", "a4", "g4", "b4", "Kxh6"]
       },
       "kartenErlaubt": false,
       "momente": [

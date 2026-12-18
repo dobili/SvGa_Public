@@ -85,8 +85,9 @@ describe("waehleStatistenbilder", () => {
     ]);
     // Seit den zehn Statisten von S3 (14.12.2026) hat der Konzern zwei Bilder.
     expect(["statist.konzern", "statist.buerokraft"]).toContain(bilder[0]);
+    // Seit B10 (18.12.2026) trägt der Koch kein Figurenbild mehr („schiffskoch“ spricht selbst).
     expect(bilder.slice(1)).toEqual([
-      "schiffskoch",
+      "statist.mann",
       "statist.fischer",
       "statist.musik",
       "statist.rentnerin",

@@ -59,7 +59,8 @@ def test_geschlecht_kennbild_und_streuwert():
 
 def test_wahl_nach_rolle_ohne_gleiche_nachbarn():
     bilder = W.waehle([_statist("empfangsdame", 0), _statist("kantinenkoch", 20), _statist("angler", 40)])
-    assert bilder == ["statist.konzern", "schiffskoch", "statist.fischer"]
+    # Seit B10 (18.12.2026) trägt der Koch kein Figurenbild mehr („schiffskoch“ spricht selbst).
+    assert bilder == ["statist.konzern", "statist.mann", "statist.fischer"]
     erster, zweiter = W.waehle([_statist("rentner", 5), _statist("rentner", 7)])
     assert erster == "statist.rentner" and zweiter != erster
     # Auch weit auseinander nicht dasselbe Bild (höchstens einmal je Karte, 14.12.2026); ein Bild von
@@ -163,3 +164,18 @@ def test_statistenfigur_hoechstens_einmal_je_karte():
 @pytest.mark.skipif(not (PRIVAT / "spiel" / "figuren-neu").exists(), reason="privates Repository fehlt")
 def test_typen_liegen_im_paket_mit_passendem_sitzbild():
     assert R.listenbefunde(PRIVAT) == []
+
+
+def test_kein_statist_traegt_das_bild_einer_benannten_figur():
+    # Befund B10 (18.12.2026): Passantin mit dem Bild der Mutter, die dem Helden folgte.
+    from pipeline.abenteuer.hauptfiguren import bilder_benannter_figuren
+
+    benannte = bilder_benannter_figuren()
+    assert {"mutter", "kapitaen", "juno"} <= benannte
+    regelbilder = {b for r in W.ROLLEN["regeln"] for b in r["typen"] + r["ausweich"]}
+    assert sorted(regelbilder & benannte) == []
+    for name, szene in R.lade_szenen().items():
+        angaben = W.angaben_der_szene(szene)
+        for a, bild in zip(angaben, W.waehle(angaben), strict=True):
+            kenn = W.kennbild(bild)
+            assert kenn not in benannte or a.name.lower().startswith(kenn.lower()), (name, a.name, bild)

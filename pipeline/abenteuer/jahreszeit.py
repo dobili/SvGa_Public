@@ -74,6 +74,8 @@ SUED_ORTE = {
 # Winter ohne Schnee im Norden, nur als Übergang zwischen Schnee und Sommer (Karte → Grund).
 UEBERGANG_MILD = {
     "wegCedarRiverton.bahndamm": "Winter von Akt 3: zwischen dem verschneiten Riverton und Cedar Creek",
+    "wegDesertSummit.bergstrasse": "Winter nach dem Abschied: zwischen Summit City und dem Diner",
+    "wegSummitCrossroads.geysirbecken": "Winter nach dem Abschied: zwischen Summit City und der Prärie",
 }
 # Herbst nur im Epilog in Maple Falls (Entscheidung des Hauptchats 8.12.2026, Variable epilogHerbst).
 HERBST_ORTE = {"mapleFalls"}
@@ -98,6 +100,11 @@ _SCHRITTE = [
     ("Wintereinbruch und Akt 3", {"kaufGesehen": True, "einladungGesehen": True}),
     ("Ende Akt 3", {"nadelDesertSprings": 1, "endeAkt3Gesehen": True}),
     ("Akt 4 und Finale", {"ausgangCapitalArenaFinale": "sieg"}),
+    # Nach dem Abschied (Postgame): im Winter des Gerätekalenders liegt in Summit City Schnee
+    # (Befund des Autors 17.12.2026, Schneeturnier; Variable saison aus regeln/saison.ts).
+    # saison ist für alle Karten eines Stands gleich (Gerätekalender), daher Meilenstein, nicht Fall.
+    ("Nach dem Abschied im Winter", {"abschiedGesehen": True, "saison": "winter"}),
+    ("Nach dem Abschied, sonst", {"saison": ""}),
     ("Epilog im Herbst", {"epilogHerbst": True}),
 ]
 STAENDE = [(name, dict(itertools.chain.from_iterable(s.items() for _, s in _SCHRITTE[: i + 1])))
@@ -269,7 +276,8 @@ def pruefe() -> list[str]:
             rechts = {(s, z) for st, s, z in zeiten[b] if st == stand}
             sprung = [(x, y) for x in links for y in rechts if {x[1], y[1]} in GEGENSAETZE]
             if sprung and (a, b) not in AUSNAHMEN:
-                (sa, za), (sb, zb) = sorted(sprung)[0]
+                # Jahreszeit None (Sommer) sortiert wie ein Text, damit der erste Sprung fest ist.
+                (sa, za), (sb, zb) = min(sprung, key=lambda p: (p[0][0], str(p[0][1]), p[1][0], str(p[1][1])))
                 links_, rechts_ = f"{a} ({sa}, {za or 'keine'})", f"{b} ({sb}, {zb or 'keine'})"
                 anders = "Herbst" if "herbst" in (za, zb) else "Sommer"
                 befunde.append(f"{stand}: {links_} grenzt an {rechts_}, Schnee neben {anders} (Sprung)")

@@ -760,6 +760,17 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Spiel, Akt 4: Summit City bis Capital Arena
 
+- [ ] N3496. **Summit City im Winter verschneit (18.12.2026, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Wenn dein Gerät Winter zeigt (1. Dezember bis Ende Februar) und du den
+      Abschied nach dem Finale gesehen hast, liegt in Summit City draußen Schnee, ebenso auf der
+      Hochebene (Felsentürme, Schule). Auf der Bergstraße zum Diner und am Geysirbecken liegt
+      nur ein leichter Winterhauch, als Übergang zur Wüste und zu Crossroads. Am Stadteingang,
+      rechts neben dem Plakat mit den acht Gesichtern, steht ein zweites Plakat. Sprich es an:
+      „Ein neues Plakat … SCHNEETURNIER IN DER BERGSTATION“ (Bild mit Schneeflocke und Gondel).
+      Die Kamera schwenkt zur Talstation der Seilbahn und wieder zurück. Sol sagt im Winter „Noch
+      mal, bevor es wieder schneit?“ statt „bevor es regnet“.
+      **Antwort:** „N3496 ok“ oder Notiz.
+
 - [ ] N3481. **Akt 4, neue Musik ohne Hörprobe (15.12.2026, Schach-Abenteuer):** Schon eingebaut,
       Widerspruch genügt. Akt 4 klingt deutlich anders als Akt 3 (5/4, Bossa, Western) und Akt 1.
       Neu vertont: Summit City (Stadt, Nacht, Lernen) als Minimal Music mit einem Klavierostinato,

@@ -550,7 +550,9 @@
     },
     {
       "moebel": "pw30Campingstuhl",
-      "feld": [49, 25]
+      "feld": [49, 25],
+      "versatz": [2, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "cp14KanuKreide",

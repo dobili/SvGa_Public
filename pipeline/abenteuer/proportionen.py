@@ -60,7 +60,15 @@ BAENDER: dict[str, tuple[float, float]] = {
     "buecherregal": (0.7, 2.0),
     "schrank": (0.65, 2.0),
     "lampe": (1.5, 3.2),  # nur Straßenlaternen (außen, LAMPENMAST): 1,6 bis 2,2, echte Masten 4 bis 5 m
+    # Verkaufsstand, Kiosk- und Imbisswagen (Befund B15 des Autors 18.12.2026: der Held reichte kaum an
+    # den Tresen des Kioskwagens): Tresen in Hüfthöhe 0,55 bis 0,65, Markise oder Dach 1,15 bis 1,3, dazu
+    # das Dach von oben.
+    "stand": (1.0, 2.5),  # bis 2,5: Glücksrad-Bude 2,4 sieht im Spiel richtig aus (Foto 25, B25)
 }
+# Arten mit demselben Band unter anderem Namen (Tresen wie Theke).
+GLEICHE_ART = {"tresen": "theke"}
+# Straßenmöbel, die Verkaufsstände sind (Kennung oder Bild), bekommen das Band „stand“ (B15, 18.12.2026).
+STAND_NAMEN = ("Kiosk", "kiosk", "Stand", "stand", "karren", "Karren", "Zuckerwatte")
 # Blickrichtungen, in denen die Bildhöhe die Höhe des Dings ist (von vorn oder von hinten).
 VORN = {None, "unten", "oben"}
 # Von hinten (Blick oben) zeigen Stuhl und Bank nur die Lehne, ohne Sitzfläche: niedriger.
@@ -124,6 +132,22 @@ AUSNAHMEN: dict[str, str] = {
     # in docs/AUFGABEN_AUTOR.md. Durchgänge bleiben eine Kachel breit (Körper 12 px).
     "st20StollenmundGrau": "Stollenmund in der Felskante der Grube (Durchsicht 6.12.2026): das Bild "
     "zeigt den Granit um den Holzrahmen mit, die Öffnung selbst ist etwa so hoch wie die Figur",
+    # Mit der Erweiterung B15 (18.12.2026: Höhen aus deckrahmen.json, Band „stand“, Tresen) erstmals
+    # geprüft und am Kontaktbogen neben der Figur angesehen:
+    "n6Marktstand": "gekaufter LimeZu-Marktstand mit Dach auf Pfosten, seit Anfang so; ohne feine Fassung "
+    "nur unscharf zu verkleinern (Rückfrage an den Autor, B15)",
+    "rv5Marktstand": "gekaufter LimeZu-Marktstand mit Dach auf Pfosten, seit Anfang so (Rückfrage B15)",
+    "rv8Obstkarren": "gekaufter LimeZu-Obstkarren mit großem Sonnenschirm; die Höhe ist der Schirm, der "
+    "Karren darunter in Hüfthöhe (Rückfrage B15)",
+    "rq12ThekeSeiteKlappe": "Seitenteil einer Theke, von der Seite gesehen: die Bildhöhe ist ihre Länge",
+    "ca27FanshopTresen": "Tresen mit Warenwand dahinter; die Höhe ist die Wand, der Tresen in Hüfthöhe",
+    "gt12Postschalter": "Postschalter mit Gitteraufsatz bis über Kopfhöhe; der Tresen ist das untere Drittel",
+    "ca27TribuenePublikum": "Tribüne mit Publikum in mehreren Reihen übereinander",
+    "ca27TribuenePublikumSteht": "Tribüne mit stehendem Publikum in mehreren Reihen übereinander",
+    "ca27Cafetisch": "Sitzgruppe aus Tisch und zwei Stühlen auf einer Pflasterplatte; die Höhe enthält die "
+    "Stühle dahinter und davor (wie ein Picknicktisch)",
+    "sc27Bierbank": "Bierzeltgarnitur: Tisch mit Bank davor, wie ein Picknicktisch (Band PICKNICK bis 1,3)",
+    "cc12KellertuerRiegel": INNENTUER,
     "cc4Kellertuer": INNENTUER,
     "wzTuer": INNENTUER,
     "mf2Haustuer": INNENTUER,
@@ -199,6 +223,10 @@ def band_fuer(angabe: dict) -> tuple[float, float] | None:
     Hocker 16 × 16 → OHNE_LEHNE; Glastür im Süden (16 hoch) → None.
     """
     art, blick, hoch = angabe.get("art"), angabe.get("blick"), angabe.get("hoehe", 0)
+    art = GLEICHE_ART.get(art, art)
+    name = angabe.get("kennung", "") + angabe.get("quelle", "").rsplit("/", 1)[-1]
+    if art == "strassenmoebel" and any(t in name for t in STAND_NAMEN):
+        art = "stand"
     if art not in BAENDER or blick not in VORN:
         return None
     if art == "tuer" and hoch <= EINE_KACHEL:
@@ -306,8 +334,15 @@ def lade_szenen() -> dict[str, dict]:
 
 
 def lade_hoehen() -> dict[str, int]:
-    """Gespeicherte Bildhöhen (leer, wenn noch nicht gemessen)."""
-    return json.loads(BILDHOEHEN.read_text()) if BILDHOEHEN.exists() else {}
+    """Bildhöhen je Katalogeintrag: aus den deckenden Bildrändern (deckrahmen.json, bei jedem Bildtausch
+    nachgezogen), sonst die gespeicherte Messung.
+
+    Warum: bildhoehen.json wurde nur bei Bedarf neu gemessen. Neue und getauschte Bilder fehlten dort oder
+    standen mit der alten Höhe, und die Prüfung übersprang sie stillschweigend (Befund B15 des Autors,
+    18.12.2026: Kioskwagen im Park doppelt so hoch wie die Figur, ohne Befund).
+    """
+    gespeichert = json.loads(BILDHOEHEN.read_text()) if BILDHOEHEN.exists() else {}
+    return {**gespeichert, **{k: r[3] - r[1] for k, r in lade_rahmen().items()}}
 
 
 def miss(privat: Path, katalog: dict) -> dict[str, int]:

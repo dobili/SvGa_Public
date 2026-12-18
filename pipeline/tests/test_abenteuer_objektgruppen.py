@@ -12,7 +12,16 @@ from pipeline.abenteuer.objektgruppen_spuele import ohne_auf
 # Whitlock-Haus stehen seit 3.12.2026 als eigener Spülenschrank da. Spieltest 9.12.2026 (Sammlung Nr. 1):
 # 6 Spülen „zu_hoch“ (Becken ragte an die Wand), die Spüle der Raststätte frei gesetzt („ohne_auf“,
 # „verdeckt“); alle behoben, Ziel 0.
-OBERGRENZE = {"vorn": 0, "haengt": 0, "schwebt": 0, "verdeckt": 0, "platte": 0, "zu_hoch": 0, "ohne_auf": 0}
+OBERGRENZE = {
+    "vorn": 0,
+    "haengt": 0,
+    "schwebt": 0,
+    "verdeckt": 0,
+    "platte": 0,
+    "zu_hoch": 0,
+    "ohne_auf": 0,
+    "daneben": 0,
+}
 # Aufrecht und durchlaufbar: vorher 7 (Kartons im Whitlock-Haus frei gepinselt, rotes Fahrrad);
 # das Fahrrad mf12FahrradSteht sperrt seit 3.12.2026 seinen Fuß (neues Bild mit maske_fein).
 OBERGRENZE_AUFRECHT = 0
@@ -85,3 +94,11 @@ def test_objektgruppen_obergrenzen():
 def test_aufrechte_gegenstaende_sperren_ihren_fuss():
     befunde = aufrecht.pruefe()
     assert len(befunde) <= OBERGRENZE_AUFRECHT, "\n".join(b.zeile() for b in befunde)
+
+
+def test_auflage_neben_der_unterlage():
+    """B25 (18.12.2026): Teddy neben der verkleinerten Losbude, Pokal auf ihr."""
+    from pipeline.abenteuer.objektgruppen_spuele import daneben
+
+    assert [a for a, _ in daneben((57, 310, 72, 325), (67, 304, 109, 352))] == ["daneben"]
+    assert daneben((94, 310, 105, 326), (67, 304, 109, 352)) == []

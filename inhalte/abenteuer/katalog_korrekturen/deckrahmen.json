@@ -35,7 +35,7 @@
   "mf12FundZahnrad": [0, 0, 5, 5],
   "mf12FundMuschel": [0, 0, 5, 4],
   "mf12FundLinse": [0, 0, 4, 4],
-  "mf12Kioskwagen": [0, 0, 63, 64],
+  "mf12Kioskwagen": [0, 0, 32, 32],
   "pd12SchildWhitlockDuval": [0, 1, 64, 16],
   "rq12Hinweisschild": [0, 0, 12, 9],
   "rq12AufstellerSchild": [2, 1, 9, 9],

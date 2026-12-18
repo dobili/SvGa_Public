@@ -67,3 +67,15 @@ def test_innenfaktor_vergroessert_die_figur_nur_innen():
     assert p.figurhoehe({"art": "innen"}, 1.25) == 25
     assert p.figurhoehe({"art": "aussen"}, 1.25) == 20
     assert p.figurhoehe({"art": "aussen"}) == 20
+
+
+def test_neue_bilder_ohne_messung_werden_geprueft():
+    """B15 (18.12.2026): Höhen kommen aus deckrahmen.json; der Kioskwagen fehlte in bildhoehen.json und blieb
+    mit 64 px (3,2 der Figur) ohne Befund. Jetzt halb so groß (fein 2) und im Band „stand“."""
+    hoehen = p.lade_hoehen()
+    assert hoehen["mf12Kioskwagen"] == 32
+    katalog = {"kiosk": {"art": "strassenmoebel", "quelle": "spiel/eigene/kioskwagen.png", "hoehe": 64}}
+    szene = {"art": "aussen", "objekte": [{"moebel": "kiosk", "feld": [1, 1]}]}
+    befunde = p.pruefe({"park": szene}, katalog, {"kiosk": 64})
+    assert [(b.moebel, b.band) for b in befunde] == [("kiosk", p.BAENDER["stand"])]
+    assert p.pruefe({"park": szene}, katalog, {"kiosk": 32}) == []

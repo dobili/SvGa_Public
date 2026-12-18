@@ -663,6 +663,7 @@
       "zustand": "gebraucht",
       "stil": "natur",
       "ebene": "boden",
+      "maske": ["#######", "......."],
       "maske_fein": [
         "############################",
         "############################",
@@ -685,6 +686,7 @@
       "zustand": "gebraucht",
       "stil": "natur",
       "ebene": "boden",
+      "maske": ["###", "..."],
       "maske_fein": [
         "############",
         "############",

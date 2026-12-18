@@ -52,9 +52,20 @@ async function starteAmTisch(seite: Page, antwort: RegExp): Promise<void> {
   await expect(status).toBeVisible({ timeout: ENGINE_FRIST });
 }
 
-/** Zahl der gezeichneten Figuren im Brett der Hülle. */
+/**
+ * Zahl der Figuren im Brett der Hülle. Während ein Zug gleitet (ui/brett/Zuganimation.tsx), zeichnet
+ * die Ebene `zuganimation` die Figur mehrfach (Spur, geschlagene Figur) und das Zielfeld bleibt
+ * leer; deshalb zählt jede gleitende Bewegung als eine Figur. Ohne das zählte „vorher“ mitten im
+ * Gleiten des ersten Gegenzugs bis zu drei Figuren zu viel (CI ab 14.12.2026, „Falke“ und „Drache“).
+ */
 function figurenImBrett(seite: Page): Promise<number> {
-  return seite.locator(".abenteuer-partie-brett .brett-figur").count();
+  return seite.locator(".abenteuer-partie-brett").evaluate((brett) => {
+    const gleitend = brett.querySelectorAll('[data-testid="zuganimation"]').length;
+    const stehend = [...brett.querySelectorAll(".brett-figur")].filter(
+      (f) => f.closest('[data-testid="zuganimation"]') === null,
+    ).length;
+    return stehend + gleitend;
+  });
 }
 
 /** Wartet, bis der Leser am Zug ist; Ausgabe: true, wenn er Weiß spielt. */

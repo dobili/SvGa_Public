@@ -112,17 +112,15 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   await page.waitForTimeout(800);
 
   // Dachboden (Umbau des Autors im Karteneditor, 16.11.2026): Der Held steht auf (2,9) vor dem
-  // Treppenloch (1..2, 7..8); das Brett liegt auf dem runden Tisch unter dem Giebelfenster bei
-  // (7,6), die Hutschachtel sperrt (5,9). Rechts bis (4,9), hinauf bis (4,5), rechts bis (6,5),
-  // hinauf bis (6,4), rechts bis (7,4) und hinunter auf die Tischplatte (7,5); das Brett liegt dann
-  // vor ihm.
+  // Treppenloch (1..2, 7..8); das Brett liegt auf dem runden Tisch unter dem Giebelfenster
+  // (Auslöser 7..8, 5..6), die Hutschachtel sperrt (5,9). Rechts bis (4,9), hinauf bis (4,5) und
+  // rechts bis (6,5) neben den Tisch; der Held blickt dann nach rechts auf das Brett. Der frühere
+  // Umweg über (6,4) und (7,4) ist seit der Katalogkollision vom 13.12.2026 zu: Die leere Kiste
+  // (cc4KisteLeer, 5..6, 3..4) sperrt jetzt ihr ganzes Bild, auch die linke Hälfte von (6,4).
   await expect.poll(() => kachel(page), { timeout: 10000 }).toBe("2,9");
   await laufeBis(page, "ArrowRight", "4,9");
   await laufeBis(page, "ArrowUp", "4,5");
   await laufeBis(page, "ArrowRight", "6,5");
-  await laufeBis(page, "ArrowUp", "6,4");
-  await laufeBis(page, "ArrowRight", "7,4");
-  await laufeBis(page, "ArrowDown", "7,5");
   const aktion = page.getByTestId("abenteuer-aktion");
   await expect(aktion).toBeVisible({ timeout: 5000 });
   // WebKit auf dem iPhone lädt die Dialogdatei aus dem Zwischenspeicher manchmal langsam, und ein

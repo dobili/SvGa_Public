@@ -5,7 +5,12 @@
  * wird über den Tonmesser (`soll`: was die Lage spielen will, auch ohne hörbaren Ton im Testbrowser).
  */
 import { expect, test } from "@playwright/test";
-import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import {
+  BEREIT_FUER_CLUBKAMPF,
+  EINLEITUNG_GESEHEN,
+  GRUNDSTAND,
+  starteMitStand,
+} from "./abenteuer-affe";
 import { feldDarunter } from "./abenteuer-karte";
 
 const STAND = {
@@ -17,9 +22,7 @@ const STAND = {
   },
   dialogvariablen: {
     ...EINLEITUNG_GESEHEN,
-    clubBeigetreten: true,
-    reiheSamBestanden: true,
-    reiheJunoBestanden: true,
+    ...BEREIT_FUER_CLUBKAMPF,
     nadelCedarCreek: 1,
   },
 };

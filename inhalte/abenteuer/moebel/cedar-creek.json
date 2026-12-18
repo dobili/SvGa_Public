@@ -349,7 +349,22 @@
       "art": "buecherregal",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "blick": "unten"
+      "blick": "unten",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        "........",
+        "........"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17 Bildart Regal: Fuß y 24 bis 40 wie cc4RegalB (grob sperrte 32 px)"
     },
     "cc3OrdnerregalB": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_72.png",
@@ -359,7 +374,22 @@
       "art": "buecherregal",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "blick": "unten"
+      "blick": "unten",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        "........",
+        "........"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17 Bildart Regal: Fuß y 24 bis 40 wie cc4RegalB (grob sperrte 32 px)"
     },
     "cc3Schreibtisch": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_25.png",
@@ -665,10 +695,10 @@
       "maske_fein": [
         "........",
         "........",
-        ".######.",
-        "########",
-        "########",
-        "########",
+        "........",
+        "........",
+        "........",
+        "........",
         "########",
         "########",
         "########",
@@ -676,7 +706,7 @@
         "........",
         "........"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "cc4Pflanze": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_16.png",
@@ -1101,7 +1131,21 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "ohne_maske_fein": "Gegenprobe: feine Maske öffnet eine abgeschlossene Fläche (feinmasken_pruefung)"
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        "........",
+        "........"
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17 Bildart Regal: Fuß y 24 bis 40 wie cc4RegalB (grob sperrte 32 px)"
     },
     "cc4RegalB": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_71.png",
@@ -1113,20 +1157,20 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": [
-        ".#....#.",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
         ".######.",
         ".######.",
-        ".######.",
-        ".#######",
-        ".#######",
-        ".#######",
-        ".#######",
         "........",
         "........"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "cc4RegalC": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_69.png",
@@ -1141,17 +1185,17 @@
         "........",
         "........",
         "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
         ".######.",
-        "#######.",
-        "#######.",
-        "#######.",
-        "#######.",
+        ".######.",
         "........",
         "........"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "cc4RegalD": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_72.png",
@@ -1163,20 +1207,20 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": [
-        ".#....#.",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
         ".######.",
         ".######.",
-        ".######.",
-        ".#######",
-        ".#######",
-        ".#######",
-        ".#######",
         "........",
         "........"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "cc4Zeitungsregal": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_72.png",
@@ -2506,20 +2550,20 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "maske_fein": [
-        "#######.",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
         "########",
         "########",
         "########",
         "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        "########",
-        ".######.",
+        "........",
         "........"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "cc7Werkbank": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Wooden_Table_16x16.png",

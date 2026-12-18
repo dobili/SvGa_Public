@@ -196,7 +196,9 @@
       "kollision": true,
       "stil": "rustikal",
       "zustand": "alt",
-      "untergrund": "gras"
+      "untergrund": "gras",
+      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", ".###"],
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B5 Bildart Grab: Grabhügel sperrt, Kreuzarme darüber nicht"
     },
     "gt7GrabOhneName": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Big_Pile_Of_Dirt.png",
@@ -204,7 +206,9 @@
       "hoehe": 32,
       "kollision": true,
       "stil": "rustikal",
-      "zustand": "alt"
+      "zustand": "alt",
+      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", ".###"],
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B5 Bildart Grab: ganzer Grabhügel sperrt"
     },
     "gt7Grabstein": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Small_Brown_Tombstone_1.png",
@@ -239,18 +243,19 @@
       "zustand": "alt",
       "maske_fein": [
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "....####....",
         "...######...",
         "...######...",
         "...######...",
         "...######...",
-        "...#####....",
+        "...######...",
+        "...######...",
+        "...######...",
+        "...######...",
+        "....####....",
         "............"
-      ]
+      ],
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B5: offene Grube samt Erdrand und Leiter sperrt ganz (vorher nur untere Hälfte)"
     },
     "gt7Saguaro": {
       "quelle": "spiel/eigene/kaktus_saguaro.png",

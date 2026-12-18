@@ -1863,17 +1863,17 @@
         "........",
         "........",
         "........",
+        "........",
+        "........",
+        "........",
         ".######.",
         ".######.",
         ".######.",
-        "#######.",
-        "#######.",
-        "#######.",
-        "#######.",
+        ".######.",
         "........",
         "........"
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "mf4Pinnwand": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_33.png",
@@ -5286,20 +5286,20 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "maske_fein": [
-        "####",
-        "####",
-        "####",
-        "####",
-        "####",
-        "####",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
         "####",
         "####",
         "####",
         "####",
         "....",
+        "....",
         "...."
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "mf9Vorrat102": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/16_Grocery_Store_Black_Shadow_Singles_16x16/Grocery_Store_Black_Shadow_Singles_102.png",
@@ -5311,20 +5311,20 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "maske_fein": [
-        "####",
-        "####",
-        "####",
-        "####",
-        "####",
-        "####",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
         "####",
         "####",
         "####",
         "####",
         "....",
+        "....",
         "...."
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "mf9Vorrat105": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/16_Grocery_Store_Black_Shadow_Singles_16x16/Grocery_Store_Black_Shadow_Singles_105.png",
@@ -5336,20 +5336,20 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "maske_fein": [
-        "####",
-        "####",
-        "####",
-        "####",
-        "####",
-        "####",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
         "####",
         "####",
         "####",
         "####",
         "....",
+        "....",
         "...."
       ],
-      "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, am Bild geprüft, Verifizierer): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
     "mf9RadioAlt": {
       "quelle": "spiel/eigene/n1412/mf9RadioAlt/radio_alt.png",

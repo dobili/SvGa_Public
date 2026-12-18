@@ -164,7 +164,22 @@
     },
     {
       "moebel": "cc4RegalC",
-      "feld": [15, 4]
+      "feld": [15, 4],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        "#######.",
+        "#######.",
+        "#######.",
+        "#######.",
+        "........",
+        "........"
+      ],
+      "maske_fein_grund": "Regal an der Wand sperrt bis zur Oberkante, kein Spalt zur Wand (Befund des Autors 13.12.2026, Foto 2); freistehende Regale sperren nur den Fuß (Befund 18.12.2026, B17)"
     },
     {
       "moebel": "pd6Kommode",

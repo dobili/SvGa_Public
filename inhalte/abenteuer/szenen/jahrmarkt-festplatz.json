@@ -151,23 +151,33 @@
     },
     {
       "moebel": "n15ZuschauerbankNord",
-      "feld": [32, 13]
+      "feld": [32, 13],
+      "versatz": [6, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "n15ZuschauerbankNord",
-      "feld": [32, 16]
+      "feld": [32, 16],
+      "versatz": [6, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "n15ZuschauerbankNord",
-      "feld": [32, 19]
+      "feld": [32, 19],
+      "versatz": [6, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "n15ZuschauerbankNord",
-      "feld": [37, 13]
+      "feld": [37, 13],
+      "versatz": [6, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "n15ZuschauerbankNord",
-      "feld": [37, 16]
+      "feld": [37, 16],
+      "versatz": [6, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "n6Lichtermast",

@@ -8,8 +8,7 @@
     "LIMEZU": "LimeZu-Bild (verkleinert oder ohne Schatten), kein Gemini-Rohbild; passt in 1× zum Paket",
     "BLASSER": "Mappe 3 gewählt 2×, auch angeglichen blasser als das Spielbild (privat arbeit/fein2/bericht.json)",
     "FARBE": "feine Fassung blieb nach dem Farbangleich heller als das 1×-Bild (test_farben_wie_spielfassung); bleibt 1× (Jahrmarkt 13.12.2026)",
-    "ROHBILD_1X": "Gemini zeichnete das Rohbild in unserer 1×-Dichte (unter 0,7 Gemini-Pixeln je Bildpunkt der feinen Fassung, auch im zweiten Anlauf; Jahrmarkt 13.12.2026, privat werkzeuge/jahrmarkt_ersatz.py NUR_1X); 1× ist die Dichte von LimeZu",
-    "NACHGETRAGEN": "Gemini-Bild, erst am 14.12.2026 ins Register nachgetragen (Verzeichnis der selbstgezeichneten Bilder); eine feine Fassung kommt mit der nächsten Gemini-Runde, wenn der Autor entscheidet"
+    "ROHBILD_1X": "Gemini zeichnete das Rohbild in unserer 1×-Dichte (unter 0,7 Gemini-Pixeln je Bildpunkt der feinen Fassung, auch im zweiten Anlauf; Jahrmarkt 13.12.2026, privat werkzeuge/jahrmarkt_ersatz.py NUR_1X); 1× ist die Dichte von LimeZu"
   },
   "eintraege": {
     "MAPPE3_HEUTE": [
@@ -96,7 +95,6 @@
       "n6Karussell",
       "n6Riesenrad",
       "n9BuehneBegehbar"
-    ],
-    "NACHGETRAGEN": ["mf12Kioskwagen"]
+    ]
   }
 }

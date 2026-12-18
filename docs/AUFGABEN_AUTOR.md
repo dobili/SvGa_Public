@@ -809,12 +809,12 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       sitzt, ist höchstens drei Viertel so hoch wie im Stehen; Juno im Finale ist jetzt deutlich
       kleiner als der stehende Held. Kinder auf Stühlen sind etwas kleiner geworden. Schau im Finale
       und auf belebten Plätzen: Passt es? **Antwort:** „N3485 ok“ oder Ort und was stört.
-- [ ] N3486. **Vögel fliegen auf (18.12.2026, dein Befund B22):** Schon umgesetzt, Widerspruch
+- [ ] N3498. **Vögel fliegen auf (18.12.2026, dein Befund B22):** Schon umgesetzt, Widerspruch
       genügt. Möwen, Tauben, Krähen und Spatzen, die zwischen zwei Plätzen hin und her fliegen,
       flogen nicht auf, wenn du durch sie liefst, solange sie saßen; jetzt fliegen sie auf. Die
       Pelikane auf der Pelikaninsel sind noch Bilder statt Tiere; die Szene stellt S2 um. Lauf über
       Plätze und Kais durch Vögel: Fliegen alle auf? **Antwort:** „N3486 ok“ oder Ort und Vogel.
-- [ ] N3487. **Partie mit Moment: erst nachspielen, dann selbst (18.12.2026, dein Befund B7):** Schon
+- [ ] N3499. **Partie mit Moment: erst nachspielen, dann selbst (18.12.2026, dein Befund B7):** Schon
       umgesetzt in der App, Widerspruch genügt. Eine Partie kann jetzt eine Linie vorspielen: Die App
       zieht für dich, der Gegner antwortet, ein Gespräch dazwischen hält an, danach spielst du
       selbst. Die Fernpartie im Saloon (Victoria) und ähnliche Partien stellt S2 darauf um. Probier
@@ -929,6 +929,15 @@ einige Sekunden.
       dem, was du gespielt hast? Beim PGN-Export steht hinter jedem Zug {[%clk 0:04:32]}; Lichess
       zeigt das beim Einlesen als Uhr an. Gilt nur für Partien, die ab dieser Version gespielt
       werden.
+
+- [ ] N3500. **Freischaltung auf dem Weg (18.12.2026, Schach-App):** Schon umgesetzt, Widerspruch
+      genügt. Unter Aufgaben die Karte „Abzeichen testen“ öffnen und eine Freischaltung auslösen:
+      Nach den Gratulationen öffnet sich die Karte des Lernpfads, und der neue Abschnitt wird dort
+      sichtbar frei (kurze Animation). Die Karte wartet, bis alle Gratulationen weggetippt sind.
+- [ ] N3501. **Tour kennt die Varianten (18.12.2026, Schach-App):** Starte die Tour (Fragezeichen)
+      unter Training: Ein Schritt zeigt auf die Kachel „Varianten“. Starte sie auch auf der
+      Variantenseite und in einer laufenden Variantenpartie: Jeder Schritt zeigt auf etwas, das
+      wirklich da ist, und erklärt es verständlich.
 
 ### App: Varianten
 

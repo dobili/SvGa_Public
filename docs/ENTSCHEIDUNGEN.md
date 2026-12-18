@@ -10156,3 +10156,9 @@ nicht für Wertung, Abzeichen, Rekorde, Duelle, Protokoll und „Zuletzt“. Ges
 außerhalb von src/abenteuer, damit die Fassung ohne Spiel sie hat. Im Spiel schreibt ein Sieg in
 einer Begegnung mit Variante deren Kennung in `abenteuer.freieVarianten` (regeln/freievarianten.ts,
 am Rückweg nach der Partie); Remis und Niederlage geben nichts frei.
+
+**18.12.2026, Lernpfad: Karte wartet hinter Gratulationen (App-Hauptchat):** Eine Freischaltung
+öffnet die Karte des Lernpfads erst, wenn alle Gratulationen weggetippt sind. Dort wird der neue
+Abschnitt mit einer kurzen Animation frei. Grund: Zwei Fenster übereinander verdecken die Freude,
+und der Leser sieht so, wo das Neue liegt. Die Tour kennt jetzt auch die Varianten (Kachel,
+Variantenseite, Variantenpartie).

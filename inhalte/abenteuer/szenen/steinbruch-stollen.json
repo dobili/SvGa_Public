@@ -38,72 +38,88 @@
   ],
   "objekte": [
     {
+      "moebel": "scFelsKlein",
+      "feld": [24, 3]
+    },
+    {
       "moebel": "st8PrellbockFeldbahn",
-      "feld": [18, 6]
+      "feld": [18, 6],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 10]
+      "feld": [18, 10],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 11]
+      "feld": [18, 11],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 12]
+      "feld": [18, 12],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 13]
+      "feld": [18, 13],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 14]
+      "feld": [18, 14],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 15]
+      "feld": [18, 15],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 16]
+      "feld": [18, 16],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 17]
+      "feld": [18, 17],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 18]
+      "feld": [18, 18],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 19]
+      "feld": [18, 19],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 20]
+      "feld": [18, 20],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 21]
+      "feld": [18, 21],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 22]
+      "feld": [18, 22],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 23]
+      "feld": [18, 23],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8LoreLaengs",
-      "feld": [18, 12]
-    },
-    {
-      "moebel": "st8LoreLaengs",
-      "feld": [18, 19]
+      "feld": [18, 7],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8Tuerstock",
@@ -187,10 +203,6 @@
       "feld": [29, 3]
     },
     {
-      "moebel": "scFelsKlein",
-      "feld": [24, 7]
-    },
-    {
       "moebel": "scFelsMittel",
       "feld": [9, 17]
     },
@@ -220,7 +232,7 @@
     },
     {
       "moebel": "scFelsKlein",
-      "feld": [20, 7]
+      "feld": [24, 7]
     },
     {
       "moebel": "st21StollensteinFlach",
@@ -237,15 +249,18 @@
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 7]
+      "feld": [18, 7],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 8]
+      "feld": [18, 8],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st8FeldbahnLaengs",
-      "feld": [18, 9]
+      "feld": [18, 9],
+      "versatz": [4, 0]
     },
     {
       "moebel": "st11Eingangslicht",

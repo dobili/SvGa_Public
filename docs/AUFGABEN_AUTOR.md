@@ -781,6 +781,27 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Sternwarte, Pelikaninsel, Jahrmarkt, die Läden in Silicon Bay). Hör hin: Ist Ghost Town so
       richtig leer und unheimlich? **Antwort:** „N3482 ok“, „Ghost Town mit Musik“ oder Ort und was
       stört.
+- [ ] N3484. **Testknöpfe nur mit Schalter (18.12.2026, dein Befund B1):** Schon umgesetzt,
+      Widerspruch genügt. Gewinnen, Remis, Verlieren und Bestehen, Verfehlen erscheinen im Spiel
+      erst, wenn du sie einschaltest: Profil drei Sekunden drücken, auf der Aufgabenseite in der
+      Karte „Chessfare“ den Haken „Testknöpfe im Spiel“ setzen. Er gilt nur auf diesem Gerät.
+      **Antwort:** „N3484 ok“ oder was fehlt.
+- [ ] N3485. **Keine Hauptfigur als Passant, Juno sitzt kleiner (18.12.2026, deine Befunde B10 und
+      B14):** Schon umgesetzt, Widerspruch genügt. Statisten tragen nie mehr das Bild einer Figur, die
+      selbst spricht (vorher etwa die Mutter, der Kapitän, der Kellner als Passanten). Wer am Boden
+      sitzt, ist höchstens drei Viertel so hoch wie im Stehen; Juno im Finale ist jetzt deutlich
+      kleiner als der stehende Held. Kinder auf Stühlen sind etwas kleiner geworden. Schau im Finale
+      und auf belebten Plätzen: Passt es? **Antwort:** „N3485 ok“ oder Ort und was stört.
+- [ ] N3486. **Vögel fliegen auf (18.12.2026, dein Befund B22):** Schon umgesetzt, Widerspruch
+      genügt. Möwen, Tauben, Krähen und Spatzen, die zwischen zwei Plätzen hin und her fliegen,
+      flogen nicht auf, wenn du durch sie liefst, solange sie saßen; jetzt fliegen sie auf. Die
+      Pelikane auf der Pelikaninsel sind noch Bilder statt Tiere; die Szene stellt S2 um. Lauf über
+      Plätze und Kais durch Vögel: Fliegen alle auf? **Antwort:** „N3486 ok“ oder Ort und Vogel.
+- [ ] N3487. **Partie mit Moment: erst nachspielen, dann selbst (18.12.2026, dein Befund B7):** Schon
+      umgesetzt in der App, Widerspruch genügt. Eine Partie kann jetzt eine Linie vorspielen: Die App
+      zieht für dich, der Gegner antwortet, ein Gespräch dazwischen hält an, danach spielst du
+      selbst. Die Fernpartie im Saloon (Victoria) und ähnliche Partien stellt S2 darauf um. Probier
+      sie danach: Passt jeder Satz zur Stellung? **Antwort:** „N3487 ok“ oder Partie und Satz.
 - [ ] N3483. **Startstärke für Leser, die die Regeln nicht kennen (16.12.2026, Schach-Abenteuer,
       dein Nachtrag zur Regelerklärung):** Schon umgesetzt, Widerspruch genügt. Sagt der Leser bei
       Ambrose auf dem Dachboden, er kenne die Regeln gar nicht, startet er mit 400 statt mit dem

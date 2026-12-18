@@ -38,6 +38,9 @@ VAR ausgangCapitalArenaFinale = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Von der App beim Öffnen gesetzt (regeln/ortstreue.ts, oberwelt/useAusloeser.ts): Am Abend erzählt
+// der Fund des Abzeichens den nächsten Tag (uhrfolge „sprung“, Prüfauftrag 18.12.2026).
+VAR tageszeit = "tag"
 // Die Fernpartie steht auf dem Brett (Victors b5 ist gezogen). Eine VAR, weil die App jeden Dialog
 // neu beginnt und Besuchszähler von Knoten dann wieder auf null stehen.
 VAR fernpartieAufgebaut = false
@@ -235,7 +238,7 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
 ~ abzeichenGefunden = true
 Mr. Pruitt comes over from the swinging door. #sprecher:erzaehler #gehe:pruitt>held
 There's only dust behind that counter. Come on, I'll show you something better: the old mine. #sprecher:pruitt #stimmung:laechelt
-In the afternoon you're standing in front of the mine. With his metal detector he points at the boarded-up entrance: there's still silver in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+{tageszeit == "abend" or tageszeit == "nacht":The next afternoon|In the afternoon} you're standing in front of the mine. With his metal detector he points at the boarded-up entrance: there's still silver in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
 You watch the sunset from an old mine cart, the headframe behind you. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
 You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 You can't sleep. #sprecher:erzaehler

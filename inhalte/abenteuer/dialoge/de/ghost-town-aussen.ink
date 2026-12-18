@@ -8,6 +8,10 @@
 //
 // Variablen: fernpartieGespielt setzt ghost-town-saloon.ink; die übrigen setzt diese Datei.
 
+// Aus pinewood-camp-aussen.ink und capital-arena-aussen.ink, hier nur gelesen: Der Weg zum See öffnet
+// sich erst nach dem Lagerfeuer (Entscheidung N3030, weg_capital).
+VAR lagerfeuerGesehen = false
+VAR arenaGesehen = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -85,6 +89,13 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
 
 === weg_capital ===
 {
+// Entscheidung des Autors zu N3030 (8.12.2026): Das Finale wartet, bis das Sommercamp erledigt ist.
+// Über die Goldmine kommt man auch ohne Camp nach Ghost Town (Uhrlauf S4, 18.12.2026); der Weg zum
+// See öffnet sich wie der Camp-Ausgang erst nach dem Lagerfeuer (orte.json, Übergang wegCapital).
+- fernpartieGespielt and not lagerfeuerGesehen and not arenaGesehen:
+    Die Straße führt nach Norden zum See. #sprecher:erzaehler
+    Erst noch ins Camp! Mae hat geschrieben, sie warten mit dem Lagerfeuer auf uns. #sprecher:juno #stimmung:froh
+    Pinewood liegt hinter der Staubstraße, zwanzig Meilen nach Westen. Die Meisterschaft fängt erst in ein paar Tagen an. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {held} stand am Ortsausgang, nicht auf den Stufen; er geht ans Ende des Gehsteigs, wo Ambrose wartet.
     Der Bus fährt erst am Morgen. Du gehst noch einmal bis ans Ende des Gehsteigs. #sprecher:erzaehler #gehe:held>46,20

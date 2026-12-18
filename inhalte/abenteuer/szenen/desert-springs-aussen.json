@@ -85,6 +85,11 @@
       "id": "tankstelle"
     },
     {
+      "moebel": "cr7AutoParkendAuf",
+      "feld": [15, 30],
+      "id": "motelAuto"
+    },
+    {
       "moebel": "ds30PickupAlt",
       "feld": [34, 13],
       "id": "bucksWagen",

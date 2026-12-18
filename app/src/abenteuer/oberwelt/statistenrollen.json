@@ -287,8 +287,8 @@
     {
       "rolle": "london",
       "zweck": "Erinnerung London 1851 (Kaffeehaus, Strand): Herren mit Zylinder, Damen mit Haube (Kartenblick B, K11). Nur über die Eigenschaft rolle, nie über Wörter. Berufe tragen ihr eigenes Bild über die Eigenschaft bild (statist.london-laternenanzuender, -kutscher, -blumenmaedchen; der Kellner als Figur kellner-london) und stehen darum nicht unter typen.",
-      "typen": ["statist.london-herr", "statist.london-dame", "statist.hist", "zeitungsleser"],
-      "ausweich": ["zeitungsjunge"],
+      "typen": ["statist.london-herr", "statist.london-dame", "statist.hist"],
+      "ausweich": [],
       "namen": [],
       "tun": []
     },
@@ -296,7 +296,7 @@
       "rolle": "historisch",
       "zweck": "Erinnerung Siedlung 1866 und weitere ohne eigene Regel: nur über die Eigenschaft rolle, nie über Wörter.",
       "typen": ["statist.hist", "postreiter"],
-      "ausweich": ["zeitungsjunge"],
+      "ausweich": [],
       "namen": [],
       "tun": []
     },
@@ -330,9 +330,10 @@
       "ausweich": [
         "statist.jugend",
         "statist.rentner",
-        "mutter",
         "statist.studentin",
-        "statist.opa-windjacke"
+        "statist.opa-windjacke",
+        "statist.mann",
+        "statist.frau"
       ],
       "namen": [],
       "tun": []
@@ -344,9 +345,10 @@
       "ausweich": [
         "statist.rentnerin",
         "statist.rentner",
-        "mutter",
         "statist.service",
-        "statist.oma-strick"
+        "statist.oma-strick",
+        "statist.frau",
+        "statist.einkaeuferin"
       ],
       "namen": [
         "bauer",
@@ -372,8 +374,8 @@
     {
       "rolle": "uniform",
       "zweck": "Dienst in Uniform mit Schirmmütze: Bahn, Bus, Polizei, Wache, Schalter.",
-      "typen": ["schaffner"],
-      "ausweich": ["statist.fahrer", "statist.anzug"],
+      "typen": ["statist.fahrer"],
+      "ausweich": ["statist.anzug"],
       "namen": [
         "schaffner",
         "busfahrer",
@@ -392,7 +394,7 @@
       "rolle": "fahrer",
       "zweck": "Blaue Arbeitskleidung mit Mütze und Tasche: Fahrer, Post, Tankstelle, Werkstatt, Hausmeister.",
       "typen": ["statist.fahrer", "statist.handwerker"],
-      "ausweich": ["schaffner", "statist.jugend", "statist.opa-windjacke"],
+      "ausweich": ["statist.jugend", "statist.opa-windjacke", "statist.mann", "statist.anzug"],
       "namen": [
         "fahrer",
         "trucker",
@@ -420,8 +422,8 @@
     {
       "rolle": "hafen",
       "zweck": "Schifffahrt: Kapitänsmütze und Uniformjacke.",
-      "typen": ["kapitaen"],
-      "ausweich": ["statist.fischer", "schaffner"],
+      "typen": ["statist.fischer"],
+      "ausweich": ["statist.mann", "statist.opa-windjacke"],
       "namen": ["matrose", "hafenmeister", "kapitaen", "schiffer"],
       "tun": []
     },
@@ -486,7 +488,13 @@
       "rolle": "musik",
       "zweck": "Wer ein Instrument spielt.",
       "typen": ["statist.musik"],
-      "ausweich": ["statist.jugend", "statist.studentin", "statist.lehrer"],
+      "ausweich": [
+        "statist.jugend",
+        "statist.studentin",
+        "statist.lehrer",
+        "statist.tourist",
+        "statist.frau"
+      ],
       "namen": ["musik", "gitarrist", "geigerin", "band", "mundharmonika", "saenger"],
       "tun": ["spielt gitarre", "spielt saxofon", "spielt akkordeon", "spielt fiedel"]
     },
@@ -510,7 +518,7 @@
       "rolle": "rad",
       "zweck": "Radfahrer in Radkleidung mit Helm, neben dem Rad aus dem Katalog (Mappe 19, 1.12.2026).",
       "typen": ["statist.radlerin", "statist.radler"],
-      "ausweich": ["joggerin", "statist.wanderer"],
+      "ausweich": ["statist.sportler", "statist.wanderer"],
       "namen": ["radfahrer", "radfahrerin", "radler", "radlerin"],
       "tun": []
     },
@@ -518,7 +526,7 @@
       "rolle": "ranger",
       "zweck": "Aufsicht in der Natur: Rangerhut und Khaki.",
       "typen": ["statist.ranger"],
-      "ausweich": ["statist.wanderer", "wanderer"],
+      "ausweich": ["statist.wanderer", "statist.tourist", "statist.sportler"],
       "namen": [
         "ranger",
         "foerster",
@@ -537,7 +545,7 @@
       "rolle": "seniorin",
       "zweck": "Ältere Frau.",
       "typen": ["statist.rentnerin"],
-      "ausweich": ["statist.oma-strick", "mutter"],
+      "ausweich": ["statist.oma-strick"],
       "namen": ["rentnerin", "oma", "grossmutter"],
       "tun": []
     },
@@ -545,7 +553,13 @@
       "rolle": "senior",
       "zweck": "Älterer Mann.",
       "typen": ["statist.rentner"],
-      "ausweich": ["statist.opa-windjacke", "wanderer", "statist.anzug"],
+      "ausweich": [
+        "statist.opa-windjacke",
+        "statist.anzug",
+        "statist.mann",
+        "statist.lehrer",
+        "statist.tourist"
+      ],
       "namen": [
         "rentner",
         "opa",
@@ -560,16 +574,16 @@
     {
       "rolle": "kellner",
       "zweck": "Bedienung mit Tablett, männlich.",
-      "typen": ["kellner"],
-      "ausweich": ["statist.service"],
+      "typen": ["statist.service"],
+      "ausweich": ["statist.baeckerin", "statist.frau"],
       "namen": ["kellner", "wirt"],
       "tun": []
     },
     {
       "rolle": "koch",
       "zweck": "Küche: Kochmütze und Kelle.",
-      "typen": ["schiffskoch"],
-      "ausweich": ["statist.service", "kellner", "statist.baeckerin"],
+      "typen": ["statist.baeckerin", "statist.service"],
+      "ausweich": ["statist.frau", "statist.mann"],
       "namen": ["koch", "metzger", "baecker", "hotdogverkaeufer", "imbissverkaeufer"],
       "tun": []
     },
@@ -577,7 +591,7 @@
       "rolle": "service",
       "zweck": "Bedienung und Verkauf: Schürze.",
       "typen": ["statist.service", "statist.baeckerin"],
-      "ausweich": ["kellner", "mutter"],
+      "ausweich": ["statist.frau", "statist.einkaeuferin"],
       "namen": [
         "kellnerin",
         "koechin",
@@ -598,7 +612,7 @@
       "rolle": "buch",
       "zweck": "Lesen, Lernen, Schreiben: Brille, Jacke, Buch.",
       "typen": ["statist.studentin"],
-      "ausweich": ["mutter", "statist.jugend", "statist.buerokraft"],
+      "ausweich": ["statist.jugend", "statist.buerokraft"],
       "namen": ["student", "leserin", "bibliothekarin", "lehrerin", "reporterin", "schachlehrerin"],
       "tun": []
     },
@@ -622,9 +636,8 @@
     {
       "rolle": "unterwegs",
       "zweck": "Draußen unterwegs: Rucksack, Mütze, Wanderstock.",
-      "typen": ["statist.wanderer", "wanderer", "statist.tourist"],
+      "typen": ["statist.wanderer", "statist.tourist"],
       "ausweich": [
-        "joggerin",
         "statist.studentin",
         "statist.jugend",
         "statist.lehrer",
@@ -652,8 +665,8 @@
     {
       "rolle": "sport",
       "zweck": "Sportkleidung.",
-      "typen": ["joggerin", "statist.sportler"],
-      "ausweich": ["statist.jugend", "statist.studentin"],
+      "typen": ["statist.sportler"],
+      "ausweich": ["statist.radlerin", "statist.jugend", "statist.studentin"],
       "namen": ["jogger", "schwimmerin", "paddlerin"],
       "tun": []
     },
@@ -663,7 +676,6 @@
       "typen": [
         "statist.studentin",
         "statist.anzug",
-        "mutter",
         "statist.jugend",
         "statist.rentnerin",
         "statist.rentner",
@@ -676,12 +688,13 @@
       ],
       "ausweich": [
         "statist.wanderer",
-        "joggerin",
         "statist.lehrer",
         "statist.tourist",
         "statist.handwerker",
         "statist.gaertnerin",
-        "statist.sportler"
+        "statist.sportler",
+        "statist.radler",
+        "statist.radlerin"
       ],
       "namen": [
         "kinderwagen",

@@ -77,7 +77,7 @@ def pruefe(b: dict) -> str | None:
         return "keine Stellung"
     if b["format"]["art"] not in KURZE_FORMEN:
         return "keine kurze Form"
-    for feld in ("kandidaten", "buchbruch", "momente"):
+    for feld in ("kandidaten", "buchbruch", "momente", "vorspiel"):
         if b.get(feld):
             return f"hat {feld}"
     for sprache in SPRACHEN:

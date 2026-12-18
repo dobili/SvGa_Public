@@ -322,6 +322,22 @@
             }
           }
         },
+        "vorspiel": {
+          "description": "Vorspiel (Befund B7 des Autors, 18.12.2026): Die App spielt diese Linie (SAN beider Seiten ab der Startstellung) selbst nach, auch die Züge des Lesers, damit Partiemomente zur Stellung passen; ein geführter Moment hält das Vorspiel an. Danach übernimmt der Leser, der Gegner spielt mit der Engine weiter. Die Züge des Lesers im Vorspiel zählen für `zug`, `abZug` und die Zugzahl kurzer Formen mit",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["linie"],
+          "properties": {
+            "linie": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 2
+              }
+            }
+          }
+        },
         "kulisse": {
           "description": "Lebendschach (Runde 6, Weg 9): Kennung einer Karte (orte.json); ihr Hintergrundbild steht in der Partie hinter dem Brett",
           "type": "string",

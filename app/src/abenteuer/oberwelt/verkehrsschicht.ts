@@ -9,6 +9,9 @@
  * Abhängigkeiten: Phaser, verkehr.ts, verkehrsroute.ts, heldkoerper.ts, moebel.ts (Typ).
  * Beispiel: Desert Springs, Hauptstraße: alle ein bis zwei Minuten ein Pickup von links bis zum
  * Bahnhof; steht der Held auf der Fahrbahn, hält es ein bis zwei Felder vor ihm und fährt an, wenn er geht.
+ * Fahrende und stehende Fahrzeuge sperren den Helden; ihre Felder (`belegtesFeld`) meiden Statisten,
+ * Tiere und Wege aus `#gehe` (verkehrsbelegung.ts, Befund des Autors 19.12.2026). Jede Route hat
+ * ihre eigene Größe der Bögen nach ihrer Spur (fahrzeugpassung.ts).
  * Sonderfälle: Steht ein Fahrzeug schon auf dem Helden (er lief seitlich hinein), schaltet sein
  * Körper ab, bis beide frei sind: Der Held wird nie eingeklemmt.
  */
@@ -17,8 +20,7 @@ import type { Feld } from "./belebung";
 import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, spurlage, type Fahrbahn } from "./fahrbahn";
 import { passeBoegenAn } from "./fahrzeugpassung";
-import { fusskachel } from "./heldkoerper";
-import { geglaettet } from "./verkehrsbogen";
+import { routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
 import type { Moebel } from "./moebel";
 import { blendeStandbilder, standbilder, type Standbild } from "./standbild";
 import {
@@ -29,31 +31,24 @@ import {
   KUPPLUNG_PX,
   ladeFahrzeugbilder,
   teileVon,
-  VORGABEBILDER,
   wagenlaenge,
   type Fahrzeugbild,
 } from "./fahrzeugbogen";
 import {
   FAHRZEUGLAENGE,
   fahreAb,
+  fahrzeugfelder,
   lageVon,
   neuerVerkehr,
   schrittVerkehr,
   setzeZumHalt,
+  stelleAnDenHalt,
   type Belegt,
   type Fahrzeug,
   type Sicht,
   type Verkehr,
 } from "./verkehr";
-import {
-  gegenspur,
-  laenge,
-  lageBei,
-  liesRouten,
-  streckeZu,
-  type Lage,
-  type Route,
-} from "./verkehrsroute";
+import { laenge, lageBei, streckeZu, type Lage, type Route } from "./verkehrsroute";
 
 /** Platzhalter: Textur und Farbe, bis ein Bild da ist. */
 const PLATZHALTER = "verkehr:platzhalter";
@@ -77,18 +72,6 @@ interface Darstellung {
   readonly sperre: Phaser.GameObjects.Rectangle;
 }
 
-/**
- * Alle Routen der Karte mit ihren Gegenspuren (Gegenverkehr, `gegen`); Routen ohne `bilder`
- * bekommen die Vorgabebilder ihrer Art (fahrzeugbogen.ts); Ecken mit Halbmesser werden Bögen
- * (verkehrsbogen.ts).
- */
-export function routenMitGegenverkehr(karte: object): Route[] {
-  return liesRouten(karte)
-    .map((r) => (r.bilder.length ? r : { ...r, bilder: VORGABEBILDER[r.art] ?? [] }))
-    .flatMap((r) => (r.gegen > 0 ? [r, gegenspur(r)] : [r]))
-    .map(geglaettet);
-}
-
 /** Proben setzen `window.__verkehrSofort = true`: kein Warten auf den ersten Takt. */
 const verkehrSofort = () => (globalThis as { __verkehrSofort?: unknown }).__verkehrSofort === true;
 /** Fährt das Fahrzeug nach rechts (auch schräg)? */
@@ -110,6 +93,10 @@ export class Verkehrsschicht {
   private readonly gruppe: Phaser.Physics.Arcade.StaticGroup;
   /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
+  /** Dieselben Bögen je Route, in ihre Spur eingepasst (fahrzeugpassung.ts). */
+  private routenboegen = new Map<string, Readonly<Record<string, Fahrzeugbild>>>();
+  /** Felder unter den Fahrzeugen jetzt (Figuren warten davor, verkehrsbelegung.ts). */
+  private felder = new Set<string>();
   private geladen = false;
   /** Gemessene Straßenquerschnitte der Karte (fahrbahn.ts): Autos liegen in ihrer Spur. */
   private readonly fahrbahnen: readonly Fahrbahn[];
@@ -123,7 +110,8 @@ export class Verkehrsschicht {
     private readonly kachel: number,
     private readonly held: Phaser.Physics.Arcade.Sprite,
   ) {
-    this.verkehr = neuerVerkehr(routenMitGegenverkehr(karte), Math.random, (b) => this.laenge(b));
+    const laengeVon = (b: string, r: Route) => this.laenge(b, r);
+    this.verkehr = neuerVerkehr(routenMitGegenverkehr(karte), Math.random, laengeVon);
     this.fahrbahnen = liesFahrbahnen(karte);
     this.bruecken = brueckenflaechen(moebel, kachel);
     this.standbilder = standbilder(moebel, this.verkehr.routen, kachel);
@@ -155,6 +143,7 @@ export class Verkehrsschicht {
     for (const f of schrittVerkehr(this.verkehr, dt, this.sicht(), belegt)) this.entferne(f);
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
     for (const d of this.darstellungen.values()) this.unterBruecken(d);
+    this.felder = fahrzeugfelder(this.verkehr.fahrzeuge);
     blendeStandbilder(this.szene, this.standbilder, this.verkehr.fahrzeuge);
   }
 
@@ -171,6 +160,9 @@ export class Verkehrsschicht {
       ...{ textur: b.texture.key, rahmen: b.frame.name, breite: b.displayWidth },
     }));
   }
+
+  /** Steht auf diesem Feld ein Fahrzeug (fahrend oder stehend)? Für Figuren und `#gehe`. */
+  readonly belegtesFeld = (x: number, y: number): boolean => this.felder.has(`${x},${y}`);
 
   /** Sind die Bögen geladen (vorher setzt die Schicht keine Fahrzeuge ein)? */
   get bereit(): boolean {
@@ -218,15 +210,32 @@ export class Verkehrsschicht {
     lader.start();
   }
 
-  /** Bögen geladen: jedes Fahrzeug in die schmalste Spur der Karte einpassen (fahrzeugpassung.ts). */
+  /** Bögen geladen: jedes Fahrzeug in die schmalste Spur seiner Route einpassen (fahrzeugpassung.ts). */
   private readonly alsGeladen = (): void => {
-    this.boegen = passeBoegenAn(this.szene, this.boegen, this.fahrbahnen, bogenschluessel);
+    const { szene, boegen, verkehr, fahrbahnen, kachel } = this;
+    this.routenboegen = passeBoegenAn(
+      szene,
+      boegen,
+      verkehr.routen,
+      fahrbahnen,
+      kachel,
+      bogenschluessel,
+    );
     this.geladen = true;
+    // Routen mit `steht` (verkehrsroute.ts): das Fahrzeug wartet schon am Halt.
+    for (const r of verkehr.routen) {
+      if (r.stehtAmHalt && r.halt) stelleAnDenHalt(verkehr, r, streckeZu(r, r.halt));
+    }
   };
 
+  /** Die Bögen einer Route (eingepasst), vor dem Einpassen die geladenen. */
+  private boegenVon(r: Route): Readonly<Record<string, Fahrzeugbild>> {
+    return this.routenboegen.get(r.name) ?? this.boegen;
+  }
+
   /** Länge eines Fahrzeugs in Feldern: aus dem Bogen, sonst Katalogbild (Breite oder Höhe). */
-  private laenge(bild: string): number {
-    const ausBogen = fahrzeuglaenge(bild, this.boegen, this.kachel);
+  private laenge(bild: string, r: Route): number {
+    const ausBogen = fahrzeuglaenge(bild, this.boegenVon(r), this.kachel);
     if (ausBogen !== null) return ausBogen;
     const m = this.moebel.find((x) => x.name === bild);
     if (!m) return FAHRZEUGLAENGE;
@@ -253,8 +262,8 @@ export class Verkehrsschicht {
     d.sperre.setPosition(mitte.x, mitte.y).setSize(breite, hoehe);
     const koerper = d.sperre.body as Phaser.Physics.Arcade.StaticBody;
     koerper.setSize(breite, hoehe).position.set(mitte.x - breite / 2, mitte.y - hoehe / 2);
-    // Nur fahrende Wagen sperren: Wer steht, wartet auf den Helden (S17 am Diner, Dezember 2026).
-    koerper.enable = f.tempo > 0 && !this.ueberlapptHeld(koerper);
+    // Fahrend und stehend (Befund des Autors 19.12.2026: Figur lief durch einen Pkw); nie einklemmen.
+    koerper.enable = !this.ueberlapptHeld(koerper);
   }
 
   /** Unter einer Brücke liegt jeder Wagen unter Deck und Aufbauten (bruecke.ts). */
@@ -282,7 +291,7 @@ export class Verkehrsschicht {
     let vorn = f.strecke + f.laenge / 2;
     const zug = f.route.art === "zug";
     teileVon(f.bild).forEach((teil, i) => {
-      const b = this.boegen[teil];
+      const b = this.boegenVon(f.route)[teil];
       const bild = d.bilder[i];
       if (!b || !bild) return;
       const lang = wagenlaenge(b.angabe) / k;
@@ -334,7 +343,7 @@ export class Verkehrsschicht {
     const sperre = this.szene.add.rectangle(0, 0, this.kachel, this.kachel).setVisible(false);
     this.gruppe.add(sperre);
     const bilder = this.mitBoegen(f.bild)
-      ? teileVon(f.bild).map((t) => this.bogenbild(t))
+      ? teileVon(f.bild).map((t) => this.bogenbild(t, f.route))
       : [this.katalogbild(f)];
     const d = { bilder, sperre };
     this.darstellungen.set(f.id, d);
@@ -342,8 +351,8 @@ export class Verkehrsschicht {
   }
 
   /** Bild eines Wagens aus seinem Bogen, bei doppelter Dichte halb so groß gezeichnet. */
-  private bogenbild(teil: string): Phaser.GameObjects.Image {
-    const b = this.boegen[teil];
+  private bogenbild(teil: string, r: Route): Phaser.GameObjects.Image {
+    const b = this.boegenVon(r)[teil];
     const bild = this.szene.add.image(0, 0, bogenschluessel(teil), 0);
     return b ? bild.setScale(1 / dichteVon(b.angabe)) : bild;
   }
@@ -375,26 +384,4 @@ export class Verkehrsschicht {
     g.generateTexture(PLATZHALTER, FAHRZEUGLAENGE * k, k);
     g.destroy();
   }
-}
-
-/**
- * Belegte Felder für den Verkehr: der Held, alle benannten Figuren (auch Begleiter `gefolge:…`)
- * und was die Belebung meldet (Statisten, Tiere am Boden; tierweg.ts). Eingabe: Szene, Feld des
- * Helden, Belegung der Belebung. Ausgabe: Abfrage je Feld.
- */
-export function verkehrsbelegung(
-  szene: Phaser.Scene,
-  held: Feld,
-  kachel: number,
-  belebung: Belegt | null,
-): Belegt {
-  const felder = new Set([`${Math.round(held.x)},${Math.round(held.y)}`]);
-  for (const kind of szene.children.list) {
-    // Begleiter (`gefolge:juno`) sind einfache Sprites, keine Arcade-Figuren; der Geist zählt nicht.
-    if (!(kind instanceof Phaser.GameObjects.Sprite) || !kind.name || !kind.visible) continue;
-    if (kind.alpha <= 0 || kind.name.startsWith("begleiter:")) continue;
-    const f = fusskachel(kind, kachel);
-    felder.add(`${f.x},${f.y}`);
-  }
-  return (x, y) => felder.has(`${x},${y}`) || belebung?.(x, y) === true;
 }

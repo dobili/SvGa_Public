@@ -304,7 +304,7 @@ export class Belebungsschicht {
     deltaMs: number,
     held: Feld,
     frei: Umgebung["frei"],
-    blick?: Pick<Umgebung, "heldBlick" | "heldGeht">,
+    blick?: Pick<Umgebung, "heldBlick" | "heldGeht" | "verkehr">,
   ): void {
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     const sicht = this.szene.cameras.main.worldView;

@@ -62,3 +62,9 @@ def test_spurbreite_aus_dem_raster():
 def test_kein_fahrzeug_zu_breit_fuer_seine_spur():
     befunde, _ = alle()
     assert befunde == []
+
+
+def test_pkw_in_echter_groesse_auch_ueber_die_spur():
+    """Wahl des Autors 19.12.2026: Pkw 52 px lang auch in der Spur von 24 px; Bus bleibt in der Spur."""
+    assert 63 / gezeigte_dichte(32, 1.5, 24, 63, "pkw_red") == pytest.approx(4.5 * PIXEL_JE_METER)
+    assert 32 / gezeigte_dichte(32, 1.5, 24, 90, "bus_2") == pytest.approx(24 - RAND)

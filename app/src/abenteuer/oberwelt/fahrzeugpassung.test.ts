@@ -14,6 +14,7 @@ import {
   RAND,
   schmalsteSpur,
   spurDerRoute,
+  spurfrei,
 } from "./fahrzeugpassung";
 
 const KACHEL = 16;
@@ -65,15 +66,23 @@ describe("Fahrzeuge so groß wie die Spur erlaubt", () => {
     expect(spurDerRoute(platz, [SCHMAL], KACHEL)).toBe(NORMALE_SPUR);
   });
 
-  it("füllt die Spur mit Luft: Breite von oben gleich Spur weniger Rand", () => {
-    expect(32 / passendeDichte(PKW, "pkw_grey", 32, 24)).toBeCloseTo(24 - RAND);
-    expect(32 / passendeDichte(PKW, "pkw_grey", 32, 16)).toBeCloseTo(16 - RAND);
+  it("Bus füllt die Spur mit Luft: Breite von oben gleich Spur weniger Rand", () => {
+    expect(32 / passendeDichte(PKW, "bus_2", 32, 24)).toBeCloseTo(24 - RAND);
+    expect(32 / passendeDichte(PKW, "lastwagen", 32, 16)).toBeCloseTo(16 - RAND);
   });
 
-  it("wird auf breiter Straße größer als bisher, aber nie größer als echt", () => {
-    const breit = passendeDichte(PKW, "pkw_grey", 32, 64);
-    expect(breit).toBeLessThan(1.5);
-    expect(63 / breit).toBeCloseTo(4.5 * PIXEL_JE_METER);
+  it("Bus wird auf breiter Straße größer, aber nie größer als echt", () => {
+    const breit = passendeDichte({ ...PKW, laenge: { O: 90 } }, "bus_2", 32, 400);
+    expect(90 / breit).toBeCloseTo(12 * PIXEL_JE_METER);
+  });
+
+  it("Pkw, Pickup und Wohnmobil fahren in echter Größe, auch über die Spur (Wahl des Autors)", () => {
+    expect(63 / passendeDichte(PKW, "pkw_grey", 32, 24)).toBeCloseTo(4.5 * PIXEL_JE_METER);
+    expect(63 / passendeDichte(PKW, "pkw_grey", 32, 16)).toBeCloseTo(4.5 * PIXEL_JE_METER);
+    expect(spurfrei("pickup")).toBe(true);
+    expect(spurfrei("wohnmobil")).toBe(true);
+    expect(spurfrei("bus_1")).toBe(false);
+    expect(spurfrei("fernbus")).toBe(false);
   });
 
   it("kennt die echten Längen nach dem Bildnamen", () => {
@@ -83,7 +92,7 @@ describe("Fahrzeuge so groß wie die Spur erlaubt", () => {
   });
 
   it("ohne Platz oder Breite bleibt die eigene Dichte", () => {
-    expect(passendeDichte(PKW, "pkw_grey", 32, 0)).toBe(1.5);
-    expect(passendeDichte(PKW, "pkw_grey", 0, 24)).toBe(1.5);
+    expect(passendeDichte(PKW, "bus_2", 32, 0)).toBe(1.5);
+    expect(passendeDichte(PKW, "bus_2", 0, 24)).toBe(1.5);
   });
 });

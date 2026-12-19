@@ -220,7 +220,10 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
       type Schicht = { fahrzeuge(): readonly object[]; bildlagen(): readonly object[] };
       const v = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
       const fahrzeuge = v?.fahrzeuge().map((f) => ({ ...f, route: undefined }));
-      return { fahrzeuge, bilder: v?.bildlagen() };
+      // Sichtbare Figuren mit Feld (figurenblick.ts), etwa wer an der Zugtür aussteigt.
+      type Blick = () => object | null;
+      const figuren = (globalThis as { __abenteuerFiguren?: Blick }).__abenteuerFiguren?.();
+      return { fahrzeuge, bilder: v?.bildlagen(), figuren };
     });
     writeFileSync(join(ORDNER, `${s.datei}-${i}.json`), JSON.stringify({ ...lage, gedrueckt }));
     await seite.waitForTimeout(ABSTAND_MS);

@@ -71,6 +71,8 @@ const TUER_ENTLANG = [0, 1, -1, 2, -2] as const;
  * Stück entlang des Wagens (Bank am Bahnsteig). Befunde des Verifizierers 19.12.2026: Der Morgenzug
  * in Desert Springs hatte die Tür hinter dem Gleis, der Wüstenzug in Port Delacroix am Kartenrand,
  * der Bahnsteig liegt dort zwei Felder neben der Zugmitte. Ohne freies Feld bleibt es rechts.
+ * `held`: Steht der Held neben einem Zug, sucht die Tür zuerst auf seiner Seite (Spielfoto
+ * 19.12.2026: hinter dem Morgenzug ist Sand begehbar, Mama stieg dort unsichtbar aus).
  * Beispiel: Bus nach links auf Reihe 25 → Tür auf Reihe 24; Zug nach unten auf Spalte 1, Spalte 0
  * Rand, Spalte 2 Gleisbett, (3,14) Bank → Tür auf (3,15).
  */
@@ -78,6 +80,7 @@ export function tuerfelder(
   f: Fahrzeug,
   anzahl: number,
   frei: (x: number, y: number) => boolean = () => true,
+  held?: Feld,
 ): Feld[] {
   const l = lageVon(f);
   const vor = { x: Math.round(Math.cos(l.winkel)), y: Math.round(Math.sin(l.winkel)) };
@@ -88,13 +91,21 @@ export function tuerfelder(
   });
   // Erst beide Seiten neben der Mitte, dann entlang: Ein Feld schräg hinter dem Gleis gewinnt
   // nicht gegen den Bahnsteig gegenüber.
+  // Nur Züge: Busse halten die Tür rechts zum Gehweg, auch wenn der Held gegenüber steht.
+  const heldseite =
+    held && f.route.art === "zug"
+      ? Math.sign((held.x - l.x) * rechts.x + (held.y - l.y) * rechts.y)
+      : 0;
+  const zuerst = heldseite === 0 ? 1 : heldseite;
   const versuche = TUER_SEITLICH.flatMap((d) =>
-    TUER_ENTLANG.flatMap((entlang) => [d, -d].map((seite) => ({ seite, entlang }))),
+    TUER_ENTLANG.flatMap((entlang) =>
+      [d * zuerst, -d * zuerst].map((seite) => ({ seite, entlang })),
+    ),
   );
   const tuer = versuche.find((v) => {
     const t = feld(v.seite, v.entlang);
     return frei(t.x, t.y);
-  }) ?? { seite: 1, entlang: 0 };
+  }) ?? { seite: zuerst, entlang: 0 };
   return Array.from({ length: anzahl }, (_, i) =>
     feld(tuer.seite, tuer.entlang + i - Math.floor(anzahl / 2)),
   );

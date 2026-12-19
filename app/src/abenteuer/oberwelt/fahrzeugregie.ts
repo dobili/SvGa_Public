@@ -15,6 +15,7 @@ import Phaser from "phaser";
 import { blendeFigur } from "./figurblende";
 import { schrittInsFahrzeug, tuerfelder, type Fahrzeugauftrag } from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import { fusskachel } from "./heldkoerper";
 import { stelle } from "./stellschicht";
 import type { Fahrzeug } from "./verkehr";
 import { zugschritt } from "./zugtuer";
@@ -60,6 +61,9 @@ function figurZu(z: Fuehrungszugang, wer: string): Phaser.GameObjects.Sprite | n
   return k instanceof Phaser.GameObjects.Sprite ? k : null;
 }
 
+/** Feld unter den Füßen des Helden: Die Tür öffnet zu seiner Seite (fahrzeugauftrag.ts tuerfelder). */
+const heldfeld = (z: Fuehrungszugang) => fusskachel(z.held, z.kachel);
+
 /** Begehbar für das Aussteigen: Standkacheln der Wege, sonst die freien Kacheln (fuehrungsschicht.ts). */
 const tuerfrei = (z: Fuehrungszugang) => (x: number, y: number) => (z.weg ?? z.frei)(x, y);
 
@@ -78,7 +82,7 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   if (!(await warte(b, () => steht() || abgebrochen())))
     return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
   if (abgebrochen()) return;
-  const felder = tuerfelder(f, a.personen.length, tuerfrei(z));
+  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z));
   const zug = f.route.art === ZUG;
   await Promise.all(
     felder.map((feld, i) => {
@@ -112,7 +116,7 @@ async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   const verkehr = b.verkehr;
   const f = verkehr?.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
   if (!verkehr || !f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
-  const felder = tuerfelder(f, a.personen.length, tuerfrei(z));
+  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z));
   await Promise.all(
     a.personen.map((wer, i) =>
       fuehre(z, {

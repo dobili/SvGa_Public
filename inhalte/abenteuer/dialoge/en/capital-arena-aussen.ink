@@ -293,9 +293,12 @@ Two flags in front of the grand staircase, each with a king and the year of the 
 
 === wanderer_buch ===
 ~ buchGeschenkt = true
-The man with the yellow backpack is holding a bundle of old sheets, freshly bound in a linen cover. #sprecher:erzaehler
+// Book pages (19.12.2026, author's request): the scene image sammlungWanderer (S3) shows the book with
+// a picture on the cover, the only deliberate reference to the book; the text names no title.
+The man with the yellow backpack is holding a freshly bound book. On the cover is a picture, bright and new, quite unlike the old sheets inside. #sprecher:erzaehler #szenenbild:sammlungWanderer
 // Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
 I had it bound twice, at the bookbinder's here in the city. One for me, one for whoever found them. #sprecher:wanderer #stimmung:laechelt
+I didn't want grey linen. Those sheets were on the road long enough; now they deserve something nice to wear. #sprecher:wanderer #stimmung:laechelt
 For you. Thirteen sheets were missing, and you've held every one of them in your hands. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:

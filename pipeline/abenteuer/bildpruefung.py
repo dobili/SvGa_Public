@@ -9,7 +9,9 @@ welche geliefert, aber nirgends benutzt sind, und welche die falsche Größe hab
 Gemeldet wird:
 - fehlend: benutzt (Ink oder Daten), aber nicht im Paket; mit Fundstelle. Ein Fund ohne Feld
   ``bild`` in funde.json zählt mit seinem Namen nach der Regel ``fund-<kennung>``;
-- ungenutzt: im Paket, aber nirgends benutzt;
+- ungenutzt: im Paket, aber nirgends benutzt. Eine Sprachfassung (``<name>.en``, Wunsch des
+  Autors 19.12.2026, ``app/src/abenteuer/dialog/bildsprache.ts``) zählt als benutzt, wenn ihr
+  Grundbild benutzt ist;
 - Größe und Format: Szenen 1024 × 768 (Raster 256 × 192, vierfach), Fundbilder (``fund-…``)
   512 × 512, verlustfreies WebP. Ein hochgeladenes PNG oder JPG mit dem richtigen Namen ist kein
   Fehler: Der Paketbau wandelt es um (``app/skripte/grossbilder.mjs``); es wird als „wird beim
@@ -46,6 +48,15 @@ AUS = "aus"
 SZENE = (1024, 768)
 FUND = (512, 512)
 HOCHGELADEN = (".png", ".jpg", ".jpeg")
+# Sprachfassung eines Bildes: ``sammlung-wanderer.en`` gehört zu ``sammlung-wanderer``.
+SPRACHFASSUNG = re.compile(r"^(?P<grund>.+)\.(?P<sprache>[a-z]{2})$")
+
+
+def grundname(name: str) -> str:
+    """Name des Grundbilds zu einer Sprachfassung, sonst der Name selbst.
+    Beispiel: ``sammlung-wanderer.en`` → ``sammlung-wanderer``."""
+    treffer = SPRACHFASSUNG.match(name)
+    return treffer["grund"] if treffer else name
 
 
 def sollmass(name: str) -> tuple[int, int]:
@@ -66,7 +77,7 @@ class Bildlage:
 
     @property
     def ungenutzt(self) -> list[str]:
-        return sorted(n for n in self.vorhanden if n not in self.benutzt)
+        return sorted(n for n in self.vorhanden if grundname(n) not in self.benutzt)
 
 
 def kurzpfad(datei: Path) -> str:

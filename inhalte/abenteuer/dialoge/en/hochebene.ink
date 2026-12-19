@@ -358,7 +358,9 @@ I drew one extra. For the examiner. #sprecher:kira #stimmung:laechelt
     There's nothing left at the foot of the flagpole. #sprecher:erzaehler
     -> END
 }
-At the foot of the flagpole a loose page flutters in the wind, full of chess diagrams. #sprecher:erzaehler
+At the foot of the flagpole a loose page flutters in the wind, with a single chess diagram. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Underneath, in pencil: “A pawn given away so the pieces come into play faster.” #sprecher:erzaehler #brett:fund.seite03
 ~ seite03Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite03")

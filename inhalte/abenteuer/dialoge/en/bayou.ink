@@ -226,7 +226,9 @@ The water stands ankle-deep over the planks. {hatGummistiefel:In rubber boots yo
     There's only moss on the bank now. #sprecher:erzaehler
     -> END
 }
-A sheet of paper is stuck to a root on the bank. A loose page full of chess diagrams. #sprecher:erzaehler
+A sheet of paper is stuck to a root on the bank. A loose page with a single chess diagram. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Underneath, in pencil: “Two pawns one behind the other on the c-file?” #sprecher:erzaehler #brett:fund.seite05
 ~ seite05Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite05")

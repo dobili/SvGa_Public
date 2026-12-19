@@ -390,6 +390,8 @@ An der Klappe des Sturmkellers hat sich ein loses Blatt verfangen. Darauf eine g
 {not abschiedGesehen:
     Der Sturm trägt alles irgendwohin. Sogar Stellungen. #sprecher:ambrose #stimmung:nachdenklich
 }
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Mit Bleistift darunter: „Turmendspiele sind immer remis.“ Jemand anderes hat „fast“ dazugeschrieben. #sprecher:erzaehler #brett:fund.seite09
 ~ seite09Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite09")

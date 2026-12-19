@@ -71,6 +71,11 @@ export function setzeBrettstil(vorgabe: Brettstilvorgabe | null): () => void {
   };
 }
 
+/** Der gerade gesetzte Stil außerhalb von React (null: keiner); etwa vor dem Setzen eines eigenen. */
+export function aktuellerBrettstil(): Brettstilvorgabe | null {
+  return gesetzt;
+}
+
 function abonniere(hoere: () => void): () => void {
   hoerer.add(hoere);
   return () => hoerer.delete(hoere);

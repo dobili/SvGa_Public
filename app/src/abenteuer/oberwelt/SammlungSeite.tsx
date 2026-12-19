@@ -27,6 +27,8 @@ import { gelernteVarianten, type GelernteVariante } from "../regeln/variantenbuc
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { Fundbild } from "./Fundbild";
+import { Fundbrett } from "./Fundbrett";
+import { usePapierbrett } from "./fundbrettstil";
 import { Erfolgsuebersicht } from "../anbindung/Erfolgsuebersicht";
 import "../sammlung.css";
 
@@ -99,7 +101,11 @@ function Fundort({ gruppe }: { readonly gruppe: Fundgruppe }) {
         {gruppe.kaestchen.map((k) =>
           k.gefunden && k.name ? (
             <li key={k.kennung} className="gefunden">
-              <Fundbild bild={offen ? k.bild : null} klein />
+              {k.brett ? (
+                offen && <Fundbrett fen={k.brett} klein />
+              ) : (
+                <Fundbild bild={offen ? k.bild : null} klein />
+              )}
               <span>{tSpiel(k.name)}</span>
             </li>
           ) : (
@@ -158,6 +164,10 @@ export function SammlungSeite({
 }) {
   const ziele = sammelziele(stand, daten).filter((z) => z.sichtbar);
   const volle = ziele.filter((z) => z.voll).length;
+  // Lose Seiten mit Stellung zeichnen ihr Brett in Sepia (Fundbrett.tsx, 19.12.2026).
+  usePapierbrett(
+    daten.funde.some((f) => f.brett && stand.funde.some((g) => g.kennung === f.kennung)),
+  );
   return (
     <>
       <p>

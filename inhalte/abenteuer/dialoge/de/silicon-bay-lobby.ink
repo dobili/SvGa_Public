@@ -43,6 +43,10 @@ VAR nadelSiliconBay = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Aus den Wegen (gibFund seite00 bis seite12), hier nur gelesen; lehrbuchAmbroseGesagt: Ambrose sagt
+// seinen Satz an der Lehrbuch-Vitrine nur einmal.
+VAR buchseiten = 0
+VAR lehrbuchAmbroseGesagt = false
 
 // ---------------------------------------------------------------- Victor
 
@@ -209,5 +213,19 @@ Mein Vater sagt, es war die einzige Zeitverschwendung, die er sich erlaubt hat. 
 
 // Lektorat 19.11.2026: Zwischen Tiefpunkt (Port Delacroix) und Céleste schweigt Ambrose auch hier;
 // wer in dieser Zeit zurückkommt, hörte ihn sonst (wie regeln/abwesenheit.ts, ambroseSprichtJetzt).
+// Buchseiten (19.12.2026, Auftrag des Autors): eine zweite Vitrine mit einem alten Lehrbuch, dem
+// Seiten fehlen; eine leise Verbindung zu den losen Seiten des Wanderers, ohne Titel und ohne
+// Werbung. Das Szenenbild altesLehrbuch zeichnet S3 (bis dahin ein Platzhalter im Paket).
+=== vitrine_lehrbuch ===
+In der schmalen Glasvitrine neben dem Empfang steht ein altes Buch aus Leder aufrecht auf dem Sockel, an den Ecken abgewetzt. #sprecher:erzaehler #szenenbild:altesLehrbuch
+Vom Titel sind nur ein paar matte Goldreste übrig. Wo früher ein Springer eingeprägt war, ist das Leder etwas heller. #sprecher:erzaehler
+Auf dem Kärtchen davor steht: „Ein altes Buch über Schach, Besitzer unbekannt. Es fehlen einige Seiten.“ #sprecher:erzaehler
+{buchseiten > 0 and not lehrbuchAmbroseGesagt and not abschiedGesehen and not ambroseSchweigt():
+    ~ lehrbuchAmbroseGesagt = true
+    Draußen auf den Wegen liegen lose Seiten, und hier liegt ein Buch, dem welche fehlen. #sprecher:ambrose #stimmung:nachdenklich
+    Nicht alles, was man findet, gehört zu dem, was jemand vermisst. Aber manches. #sprecher:ambrose #stimmung:nachdenklich
+}
+-> END
+
 === function ambroseSchweigt() ===
 ~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen

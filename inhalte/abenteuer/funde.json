@@ -307,7 +307,11 @@
       "ort": "wegMapleCedar",
       "name": "fund.seite00.name",
       "text": "fund.seite00.text",
-      "bild": "bilder/fund-seite00.webp"
+      "bild": "bilder/fund-seite00.webp",
+      "brett": {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "abbildung": "0.1"
+      }
     },
     {
       "kennung": "finchBauerA",
@@ -342,7 +346,11 @@
       "ort": "wegCedarRiverton",
       "name": "fund.seite01.name",
       "text": "fund.seite01.text",
-      "bild": "bilder/fund-seite01.webp"
+      "bild": "bilder/fund-seite01.webp",
+      "brett": {
+        "fen": "r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8",
+        "abbildung": "1.22"
+      }
     },
     {
       "kennung": "thermoskanneGwen",
@@ -371,7 +379,11 @@
       "name": "fund.seite06.name",
       "text": "fund.seite06.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite06.webp"
+      "bild": "bilder/fund-seite06.webp",
+      "brett": {
+        "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+        "abbildung": "6.20"
+      }
     },
     {
       "kennung": "finchLaeuferB",
@@ -407,7 +419,11 @@
       "name": "fund.seite08.name",
       "text": "fund.seite08.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite08.webp"
+      "bild": "bilder/fund-seite08.webp",
+      "brett": {
+        "fen": "8/4k3/8/8/5K2/4P3/8/8 b - - 0 1",
+        "abbildung": "8.58"
+      }
     },
     {
       "kennung": "spurPM4",
@@ -422,7 +438,11 @@
       "name": "fund.seite03.name",
       "text": "fund.seite03.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite03.webp"
+      "bild": "bilder/fund-seite03.webp",
+      "brett": {
+        "fen": "rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+        "abbildung": "3.2"
+      }
     },
     {
       "kennung": "finchTurmB",
@@ -449,7 +469,12 @@
       "ort": "wegPinewoodGhost",
       "name": "fund.seite11.name",
       "text": "fund.seite11.text",
-      "muenzen": 5
+      "muenzen": 5,
+      "bild": "bilder/fund-seite11.webp",
+      "brett": {
+        "fen": "rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 11",
+        "abbildung": "11.98"
+      }
     },
     {
       "kennung": "bauerZ1",
@@ -541,7 +566,11 @@
       "name": "fund.seite04.name",
       "text": "fund.seite04.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite04.webp"
+      "bild": "bilder/fund-seite04.webp",
+      "brett": {
+        "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3pP3/1B6/PPP2PPP/RNBQK2R w KQkq - 0 8",
+        "abbildung": "4.34"
+      }
     },
     {
       "kennung": "spurPM2",
@@ -577,7 +606,11 @@
       "name": "fund.seite09.name",
       "text": "fund.seite09.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite09.webp"
+      "bild": "bilder/fund-seite09.webp",
+      "brett": {
+        "fen": "4k3/R7/8/3KP3/8/8/8/7r b - - 0 1",
+        "abbildung": "9.45"
+      }
     },
     {
       "kennung": "rangerabzeichen",
@@ -599,7 +632,11 @@
       "name": "fund.seite10.name",
       "text": "fund.seite10.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite10.webp"
+      "bild": "bilder/fund-seite10.webp",
+      "brett": {
+        "fen": "7K/1k6/8/3P3p/8/8/8/8 w - - 0 1",
+        "abbildung": "10.26"
+      }
     },
     {
       "kennung": "finchDame",
@@ -629,7 +666,11 @@
       "name": "fund.seite02.name",
       "text": "fund.seite02.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite02.webp"
+      "bild": "bilder/fund-seite02.webp",
+      "brett": {
+        "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+        "abbildung": "2.3"
+      }
     },
     {
       "kennung": "finchTurmA",
@@ -659,7 +700,11 @@
       "name": "fund.seite05.name",
       "text": "fund.seite05.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite05.webp"
+      "bild": "bilder/fund-seite05.webp",
+      "brett": {
+        "fen": "3k4/ppp2ppp/2p5/4P3/8/8/PPP2PPP/6K1 w - - 0 1",
+        "abbildung": "5.15"
+      }
     },
     {
       "kennung": "finchBauerC",
@@ -681,7 +726,11 @@
       "name": "fund.seite12.name",
       "text": "fund.seite12.text",
       "muenzen": 5,
-      "bild": "bilder/fund-seite12.webp"
+      "bild": "bilder/fund-seite12.webp",
+      "brett": {
+        "fen": "r1bq1rk1/pp1n1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+        "abbildung": "12.5"
+      }
     },
     {
       "kennung": "finchKoenig",
@@ -753,7 +802,11 @@
       "ort": "wegRivertonIronwood",
       "name": "fund.seite07.name",
       "text": "fund.seite07.text",
-      "bild": "bilder/fund-seite07.webp"
+      "bild": "bilder/fund-seite07.webp",
+      "brett": {
+        "fen": "8/8/5k2/3N4/1q6/8/8/7K b - - 0 1",
+        "abbildung": "7.2"
+      }
     },
     {
       "kennung": "spurPM1",

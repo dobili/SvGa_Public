@@ -18,7 +18,8 @@ import { zugFelder } from "../../schach/weiterspielen";
 import { stellungNach } from "../../training/uebungsaufgabe";
 import type { Dialogzeile } from "./geschichte";
 
-const MARKE = /^([a-z][a-zA-Z0-9]*)(?:\.(\d+))?$/;
+// Kennung, wahlweise mit Vorsilbe „fund.“ (lose Seite, fundbeispiel.ts), dann die Bildnummer.
+const MARKE = /^((?:fund\.)?[a-z][a-zA-Z0-9]*)(?:\.(\d+))?$/;
 
 /** Was eine Marke zeigen will. */
 export interface Brettmarke {
@@ -28,7 +29,8 @@ export interface Brettmarke {
 
 /**
  * Die Marke einer Zeile oder null. Beispiel: `#brett:springergabel` → { springergabel, 0 },
- * `#brett:mamaspiess.2` → { mamaspiess, 2 }. Sonderfälle: `#brett:aus` und Unsinn → null.
+ * `#brett:mamaspiess.2` → { mamaspiess, 2 }, `#brett:fund.seite03` → { fund.seite03, 0 } (lose
+ * Seite, seit 19.12.2026). Sonderfälle: `#brett:aus` und Unsinn → null.
  */
 export function brettmarke(tags: Dialogzeile["tags"]): Brettmarke | null {
   const wert = tags.brett?.trim() ?? "";

@@ -357,6 +357,8 @@ Im Pumpenhaus brummt eine alte Pumpe. An der Tür hängt ein Zettel: „Läuft. 
     -> END
 }
 An der Reling hat sich ein Blatt Papier verfangen, nass von der Gischt. Darauf eine gezeichnete Stellung. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Mit Bleistift darunter: „Der Läufer auf b5 fragt, der Bauer auf a6 fragt zurück.“ #sprecher:erzaehler #brett:fund.seite02
 ~ seite02Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite02")

@@ -4188,6 +4188,12 @@
           "dialog": "silicon-bay-lobby.vitrine"
         },
         {
+          "name": "vitrineLehrbuch",
+          "karte": "siliconBay.lobby",
+          "art": "gegenstand",
+          "dialog": "silicon-bay-lobby.vitrine_lehrbuch"
+        },
+        {
           "name": "hotel",
           "karte": "siliconBay.aussen",
           "art": "gegenstand",

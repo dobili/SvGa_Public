@@ -433,6 +433,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Die aus dem Graben an der Landstraße. Sie ist mir als erste davongeflogen, gleich hinter Maple Falls. #sprecher:wanderer #stimmung:laechelt
+        Noch steht alles an seinem Platz. Von hier aus ist jede Partie möglich. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite00
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -443,6 +444,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Schotter in den Ecken. Die lag am Bahndamm, oder? Der Zug hat sie sicher ein Stück mitgenommen. #sprecher:wanderer #stimmung:laechelt
+        Der König, der früh spazieren geht. Ich hab's auch einmal gemacht, nur einmal. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite01
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -454,6 +456,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     - kommentiert < WANDERER_KOMMENTARE:
         // Plausibilität Nebenquests (11.12.2026): Er verliert die Seiten selbst unterwegs (wanderer_erstes); diese riss ihm der Wind auf der Fähre weg.
         Salz am Rand. Die hat mir der Wind auf der Fähre aus der Hand gerissen. Ich dachte, sie ist im See. #sprecher:wanderer #stimmung:laechelt
+        Der Läufer drückt, und Schwarz fragt mit dem Bauern zurück. So reden zwei, die sich lange kennen. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite02
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -464,6 +467,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Die von der Hochebene. Da oben weht es so, dass man jede Stellung im Kopf behalten muss. #sprecher:wanderer #stimmung:laechelt
+        Ein Bauer weg, dafür offene Wege. Mutige Leute haben so angefangen. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite03
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -474,6 +478,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Ein Kaffeerand. Natürlich, der Rastplatz. Wer dort wartet, rechnet gern. #sprecher:wanderer #stimmung:laechelt
+        Ein Läufer, der sich zu wohl fühlt. Zwei Bauernzüge, und er kommt nie mehr heraus. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite04
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -484,6 +489,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Moos auf der Rückseite. Im Bayou trocknet nichts. Die lege ich heute Nacht unter die Matratze. #sprecher:wanderer #stimmung:laechelt
+        Zwei Bauern hintereinander. Sie decken sich nicht und stehen sich im Weg. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite05
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -494,6 +500,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Roter Staub. Die hat unter dem Felsbogen gelegen, das sehe ich an der Farbe. #sprecher:wanderer #stimmung:laechelt
+        Die Ketten sind verhakt. Jetzt rennt jeder auf seiner Seite, und wer zuerst ankommt, gewinnt. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite06
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -504,6 +511,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Die vom Kanal, und trocken geblieben. Das hätte ich ihr nicht zugetraut. #sprecher:wanderer #stimmung:laechelt
+        Ein Springer, König und Dame zugleich. Mehr braucht man nicht für einen guten Tag. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite07
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -514,6 +522,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Ein Reifenabdruck quer über die Figuren. Sie stehen trotzdem alle noch auf ihren Feldern. #sprecher:wanderer #stimmung:laechelt
+        Erst kommt der König, dann der Bauer. Wer das umdreht, behält oft nur den König. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite08
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -524,6 +533,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Die hat im Sturmkeller Schutz gesucht. Kluges Blatt. #sprecher:wanderer #stimmung:laechelt
+        Turmendspiele sind fast immer remis, sagt man. Das Fast hat mich viele Partien gekostet. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite09
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -534,6 +544,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Zwischen den Mammutbäumen? Dort sieht jede Stellung klein aus. Hier wieder groß. #sprecher:wanderer #stimmung:laechelt
+        Ein König, der zwei Dinge zugleich tut: den fremden Bauern jagen und dem eigenen helfen. Und am Ende reicht es. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite10
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -544,6 +555,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Ölflecken. Die hat in einer alten Werkstatt übernachtet. #sprecher:wanderer #stimmung:laechelt
+        Die Partie aus der Opernloge. Weiß hat entwickelt, Schwarz hat Bauern gezählt. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite11
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -554,6 +566,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Noch feucht vom See. Fast hätte ich sie aufgegeben. #sprecher:wanderer #stimmung:laechelt
+        Am Ende fragt man immer dasselbe: Was droht, was will ich? Danach zieht es sich leichter. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite12
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -579,7 +592,9 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     Am Anleger schaukelt nur noch das Wasser. #sprecher:erzaehler
     -> END
 }
-Am Anleger klebt ein Blatt an einem Pfosten. Eine lose Seite voller Schachdiagramme. #sprecher:erzaehler
+Am Anleger klebt ein Blatt an einem Pfosten. Eine lose Seite mit einem einzigen Schachdiagramm. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Mit Bleistift darunter: „Was droht? Was will ich? Erst dann ziehen.“ #sprecher:erzaehler #brett:fund.seite12
 ~ seite12Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite12")

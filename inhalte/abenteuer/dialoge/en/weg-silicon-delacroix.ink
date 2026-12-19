@@ -357,6 +357,8 @@ In the pump house an old pump hums. A note hangs on the door: “Running. Please
     -> END
 }
 A sheet of paper has caught on the railing, wet with spray. On it, a hand-drawn position. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Underneath, in pencil: “The bishop on b5 asks, the pawn on a6 asks back.” #sprecher:erzaehler #brett:fund.seite02
 ~ seite02Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite02")

@@ -104,6 +104,11 @@
       "feld": [13, 6]
     },
     {
+      "moebel": "sb5VitrineBuch",
+      "feld": [20, 6],
+      "id": "vitrineLehrbuch"
+    },
+    {
       "moebel": "sb5Fussmatte",
       "feld": [12, 12],
       "versatz": [0, 8],
@@ -162,6 +167,10 @@
     {
       "name": "lobbyAusgang",
       "feld": [13, 13]
+    },
+    {
+      "name": "vitrineLehrbuch",
+      "feld": [20, 9]
     }
   ],
   "figuren": [

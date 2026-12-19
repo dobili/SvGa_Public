@@ -25,6 +25,9 @@ import { ANTWORT_PAUSE_MS } from "../../ui/brett/useZugfolge";
 import { spielsprache, tSpiel } from "../texte/texte";
 import { useBrettbeispiel } from "./brettbeispieldaten";
 import { brettbild, zwischenstaende, type Brettmarke, type Zwischenstand } from "./brettmarke";
+import { useDialogbrettstil } from "./dialogbrettstil";
+import { istFundmarke } from "./fundbeispiel";
+import "../oberwelt/fundbrett.css";
 
 /** Gleitdauer im Brettbeispiel (ms): langsamer als in der Partie, damit man den Zug sieht. */
 export const BEISPIEL_GLEITEN_MS = 600;
@@ -83,11 +86,15 @@ export function Brettbeispiel({ marke }: { readonly marke: Brettmarke }) {
   const bild = beispiel ? brettbild(beispiel, marke.bild) : null;
   const nach = beispiel?.bilder[marke.bild]?.nach ?? 0;
   const zwischen = useNachspielen(beispiel, marke, nach);
+  // Im Spielstil, nie im Buchstil der App (dialogbrettstil.ts, 19.12.2026).
+  useDialogbrettstil(marke.kennung);
   if (!beispiel || !bild) return null;
   const imZiel = zwischen === null;
+  // Lose Seite: auf Papier, ohne Konzept in der Beschriftung (fundbeispiel.ts).
+  const fund = istFundmarke(marke.kennung);
   return (
     <figure
-      className="abenteuer-grossansicht abenteuer-brettbeispiel"
+      className={`abenteuer-grossansicht abenteuer-brettbeispiel${fund ? " abenteuer-brettbeispiel-fund" : ""}`}
       data-testid="abenteuer-brettbeispiel"
       data-beispiel={`${marke.kennung}.${marke.bild}`}
       data-matt={imZiel && bild.matt ? bild.matt : undefined}
@@ -97,9 +104,13 @@ export function Brettbeispiel({ marke }: { readonly marke: Brettmarke }) {
         markierungen={imZiel ? bild.markierungen : []}
         letzterZug={zwischen?.letzterZug ?? bild.letzterZug}
         ziele={imZiel ? bild.ziele : []}
-        beschriftung={tSpiel("dialog.brettbeispiel", {
-          konzept: spielsprache() === "en" ? beispiel.konzeptEn : beispiel.konzept,
-        })}
+        beschriftung={
+          fund
+            ? tSpiel("fund.brett")
+            : tSpiel("dialog.brettbeispiel", {
+                konzept: spielsprache() === "en" ? beispiel.konzeptEn : beispiel.konzept,
+              })
+        }
         koordinaten={false}
         gleitdauer={BEISPIEL_GLEITEN_MS}
       />

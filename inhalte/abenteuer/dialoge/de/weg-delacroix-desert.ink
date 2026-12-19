@@ -413,7 +413,9 @@ Er hält mehr, als er wiegt. #sprecher:wren #stimmung:laechelt
     Unter dem Bogen ist nur noch Sand. #sprecher:erzaehler
     -> END
 }
-Unter dem Felsbogen klemmt eine lose Seite zwischen zwei Steinen, voller Schachdiagramme. #sprecher:erzaehler
+Unter dem Felsbogen klemmt eine lose Seite zwischen zwei Steinen, mit einem einzigen Schachdiagramm. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Mit Bleistift darunter: „Die Ketten sind verhakt. Wer ist zuerst da?“ #sprecher:erzaehler #brett:fund.seite06
 ~ seite06Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite06")

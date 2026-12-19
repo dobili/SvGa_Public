@@ -43,6 +43,10 @@ VAR nadelSiliconBay = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// From the roads (gibFund seite00 to seite12), only read here; lehrbuchAmbroseGesagt: Ambrose says
+// his line at the textbook case only once.
+VAR buchseiten = 0
+VAR lehrbuchAmbroseGesagt = false
 
 // ---------------------------------------------------------------- Victor
 
@@ -208,5 +212,19 @@ My father says it was the only waste of time he ever allowed himself. #sprecher:
 
 // Lektorat 19.11.2026: Zwischen Tiefpunkt (Port Delacroix) und Céleste schweigt Ambrose auch hier;
 // wer in dieser Zeit zurückkommt, hörte ihn sonst (wie regeln/abwesenheit.ts, ambroseSprichtJetzt).
+// Book pages (19.12.2026, author's request): a second display case with an old textbook missing
+// pages; a quiet link to the wanderer's loose pages, without title and without advertising. The
+// scene image altesLehrbuch is drawn by S3 (a placeholder in the package until then).
+=== vitrine_lehrbuch ===
+In the narrow glass case next to the reception an old leather book stands upright on the plinth, worn at the corners. #sprecher:erzaehler #szenenbild:altesLehrbuch
+Only a few dull flecks of gold are left of the title. Where a knight was once pressed into the cover, the leather is a little lighter. #sprecher:erzaehler
+The little card in front of it reads: “An old book on chess, owner unknown. Some pages are missing.” #sprecher:erzaehler
+{buchseiten > 0 and not lehrbuchAmbroseGesagt and not abschiedGesehen and not ambroseSchweigt():
+    ~ lehrbuchAmbroseGesagt = true
+    Out on the roads there are loose pages, and here is a book that is missing some. #sprecher:ambrose #stimmung:nachdenklich
+    Not everything you find belongs to what someone is missing. But some things do. #sprecher:ambrose #stimmung:nachdenklich
+}
+-> END
+
 === function ambroseSchweigt() ===
 ~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen

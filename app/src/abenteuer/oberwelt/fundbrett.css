@@ -1,0 +1,29 @@
+/* Stellung einer losen Seite (Fundbrett.tsx): das Brett auf Papierton mit schmalem Rand, als wäre
+   es auf das Blatt gezeichnet; ohne Titel und Unterschrift. */
+.abenteuer-fundbrett {
+  box-sizing: border-box;
+  width: min(100%, 15rem);
+  margin: 0;
+  padding: calc(var(--raster) * 1.5);
+  background: var(--spiel-pergament, #efe2c4);
+  border: 2px solid var(--spiel-pergament-tief, #c9b48a);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 20%);
+}
+
+.abenteuer-fundbrett-klein {
+  width: 7.5rem;
+  padding: calc(var(--raster) / 2);
+}
+
+.abenteuer-meldung > .abenteuer-fundbrett {
+  flex: none;
+  width: calc(var(--raster) * 9);
+  padding: calc(var(--raster) / 2);
+}
+
+/* Fund-Dialog mit #brett:fund.<kennung> (dialog/fundbeispiel.ts): dasselbe Blatt über der Zeile. */
+.abenteuer-brettbeispiel.abenteuer-brettbeispiel-fund {
+  padding: calc(var(--raster) * 1.5);
+  background: var(--spiel-pergament, #efe2c4);
+  border: 2px solid var(--spiel-pergament-tief, #c9b48a);
+}

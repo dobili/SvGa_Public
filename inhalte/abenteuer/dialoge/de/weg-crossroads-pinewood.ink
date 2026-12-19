@@ -291,6 +291,8 @@ Zwischen den Wurzeln eines Mammutbaums steckt eine lose Seite mit einer gezeichn
 {not abschiedGesehen:
     Ein Blatt Papier an einem Baum, der älter ist als jedes Papier. #sprecher:ambrose #stimmung:nachdenklich
 }
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Mit Bleistift darunter: „Der König ist viel zu weit weg. Oder doch nicht?“ #sprecher:erzaehler #brett:fund.seite10
 ~ seite10Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite10")

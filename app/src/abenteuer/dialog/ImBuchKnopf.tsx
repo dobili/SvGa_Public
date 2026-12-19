@@ -17,6 +17,7 @@ import { t } from "../../i18n/sprache";
 import { useBrettbeispiel } from "./brettbeispieldaten";
 import type { Brettmarke } from "./brettmarke";
 import { buchstelle, buchVorhanden, type Buchstelle } from "./buchstelle";
+import { istFundmarke } from "./fundbeispiel";
 import "./buchblatt.css";
 
 const Buchblatt = lazy(() => import("./Buchblatt"));
@@ -114,6 +115,7 @@ function KnopfMitBlatt({ marke }: { readonly marke: Brettmarke }) {
  * Abbildung → kein Knopf.
  */
 export function ImBuchKnopf({ marke }: { readonly marke: Brettmarke }) {
-  if (!buchVorhanden()) return null;
+  // Lose Seiten verraten das Buch nie (Paket „Buchseiten“, 19.12.2026), auch nicht in der Fassung „voll“.
+  if (!buchVorhanden() || istFundmarke(marke.kennung)) return null;
   return <KnopfMitBlatt marke={marke} />;
 }

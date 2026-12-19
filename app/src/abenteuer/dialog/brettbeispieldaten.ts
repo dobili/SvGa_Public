@@ -6,14 +6,18 @@
  * Datei daten/brettbeispiele.json wird dafür nur einmal gelesen.
  * Warum eine eigene Datei: Vorher lud Brettbeispiel.tsx selbst; mit zwei Nutzern gehört das Laden
  * an eine Stelle (keine doppelte Logik).
- * Abhängigkeiten: paket/paketlader.ts, daten/generiert/abenteuer-brettbeispiele (Typ).
+ * Fundmarken (`#brett:fund.seite03`, seit 19.12.2026) nimmt es aus funde.json (fundbeispiel.ts).
+ * Abhängigkeiten: paket/paketlader.ts, daten/laden.ts, fundbeispiel.ts,
+ * daten/generiert/abenteuer-brettbeispiele (Typ).
  */
 import { useEffect, useState } from "react";
 import type {
   Beispiel,
   BrettbeispieleDesSchachAbenteuers,
 } from "../../daten/generiert/abenteuer-brettbeispiele";
+import { ladeSpieldaten, type Funddaten } from "../daten/laden";
 import { liesPaketJson } from "../paket/paketlader";
+import { beispielAusFund, istFundmarke } from "./fundbeispiel";
 
 const DATEI = "daten/brettbeispiele.json";
 let geladen: Promise<BrettbeispieleDesSchachAbenteuers | null> | null = null;
@@ -33,14 +37,24 @@ export function ladeBrettbeispiele(): Promise<BrettbeispieleDesSchachAbenteuers 
  */
 export function useBrettbeispiel(kennung: string): Beispiel | null {
   const [daten, setzeDaten] = useState<BrettbeispieleDesSchachAbenteuers | null>(null);
+  const [funde, setzeFunde] = useState<readonly Funddaten[] | null>(null);
+  const fund = istFundmarke(kennung);
   useEffect(() => {
     let aktiv = true;
-    void ladeBrettbeispiele().then((d) => {
-      if (aktiv) setzeDaten(d);
-    });
+    if (fund)
+      ladeSpieldaten()
+        .then((d) => {
+          if (aktiv) setzeFunde(d.funde);
+        })
+        .catch((fehler: unknown) => console.warn("Funde für das Brett nicht geladen:", fehler));
+    else
+      void ladeBrettbeispiele().then((d) => {
+        if (aktiv) setzeDaten(d);
+      });
     return () => {
       aktiv = false;
     };
-  }, []);
+  }, [fund]);
+  if (fund) return funde ? beispielAusFund(kennung, funde) : null;
   return daten?.beispiele.find((b) => b.kennung === kennung) ?? null;
 }

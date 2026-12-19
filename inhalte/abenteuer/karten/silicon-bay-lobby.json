@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 35,
+ "nextobjectid": 37,
  "layers": [
   {
    "id": 1,
@@ -1134,6 +1134,17 @@
     },
     {
      "id": 6,
+     "name": "vitrineLehrbuch",
+     "type": "ausloeser",
+     "x": 320,
+     "y": 144,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
      "name": "empfangsroboter",
      "type": "figur",
      "x": 288,
@@ -1144,7 +1155,7 @@
      "visible": true
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "victorVitrine",
      "type": "figur",
      "x": 192,
@@ -1162,7 +1173,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "besucherin",
      "type": "statist",
      "x": 288,
@@ -1200,7 +1211,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "besucher",
      "type": "statist",
      "x": 304,
@@ -1233,7 +1244,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "besucherMitTasche",
      "type": "statist",
      "x": 320,
@@ -1271,7 +1282,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "wartender",
      "type": "statist",
      "x": 80,
@@ -1309,7 +1320,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "sb5Aufzug",
      "type": "moebel",
      "x": 32,
@@ -1332,7 +1343,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "sb5Aufzug",
      "type": "moebel",
      "x": 80,
@@ -1355,7 +1366,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "sb5Aufzug",
      "type": "moebel",
      "x": 128,
@@ -1378,7 +1389,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "sb5BildschirmB",
      "type": "moebel",
      "x": 192,
@@ -1401,7 +1412,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "sb5BildschirmC",
      "type": "moebel",
      "x": 256,
@@ -1424,7 +1435,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "sb5Empfang",
      "type": "moebel",
      "x": 240,
@@ -1447,33 +1458,10 @@
      ]
     },
     {
-     "id": 18,
-     "name": "sb5Topfpflanze",
-     "type": "moebel",
-     "x": 16,
-     "y": 48,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 19,
      "name": "sb5Topfpflanze",
      "type": "moebel",
-     "x": 336,
+     "x": 16,
      "y": 48,
      "width": 32,
      "height": 48,
@@ -1496,6 +1484,29 @@
      "id": 20,
      "name": "sb5Topfpflanze",
      "type": "moebel",
+     "x": 336,
+     "y": 48,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "name": "sb5Topfpflanze",
+     "type": "moebel",
      "x": 16,
      "y": 160,
      "width": 32,
@@ -1516,7 +1527,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "sb5Topfpflanze",
      "type": "moebel",
      "x": 336,
@@ -1539,7 +1550,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "sb17SesselWeissRechts",
      "type": "moebel",
      "x": 48,
@@ -1562,7 +1573,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "sb27Loungesofa",
      "type": "moebel",
      "x": 72,
@@ -1585,7 +1596,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "sb17SesselWeissLinks",
      "type": "moebel",
      "x": 112,
@@ -1608,7 +1619,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "sb8Couchtisch",
      "type": "moebel",
      "x": 80,
@@ -1631,7 +1642,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "sb5Sockel",
      "type": "moebel",
      "x": 144,
@@ -1654,7 +1665,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "sb5VitrineHale",
      "type": "moebel",
      "x": 176,
@@ -1677,7 +1688,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "sb5SockelB",
      "type": "moebel",
      "x": 208,
@@ -1700,7 +1711,30 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
+     "name": "sb5VitrineBuch",
+     "type": "moebel",
+     "x": 320,
+     "y": 96,
+     "width": 16,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 31,
      "name": "sb5Fussmatte",
      "type": "moebel",
      "x": 192,
@@ -1723,7 +1757,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "rv8GlastuerSued",
      "type": "moebel",
      "x": 176,
@@ -1751,7 +1785,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "sb8GlastuerSued",
      "type": "moebel",
      "x": 208,
@@ -1779,7 +1813,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "sb5Fussmatte",
      "type": "moebel",
      "x": 176,
@@ -1802,7 +1836,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 35,
      "name": "sb5Fussmatte",
      "type": "moebel",
      "x": 208,
@@ -1825,7 +1859,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "sb8Statistik",
      "type": "moebel",
      "x": 320,

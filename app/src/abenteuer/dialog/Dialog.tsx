@@ -37,6 +37,9 @@ import { useDialogfokus } from "./useDialogfokus";
 import { useGeistsprecher } from "./useGeistsprecher";
 import { schutzdauer, useSchrittschutz } from "./schrittschutz";
 import { useWahlschutz } from "./wahlschutz";
+import { istLoseSeite, ohneVermerk } from "./loseseite";
+import { LoseSeite } from "./LoseSeite";
+import "./loseseite.css";
 import { Geschichte, type Dialogschritt, type Dialogvariablen, type Wirkungen } from "./geschichte";
 
 const ERZAEHLER = "erzaehler";
@@ -219,6 +222,8 @@ export function Dialog({
   // Ein Brettbeispiel zur Zeile (#brett:kennung), wenn die Figur ein Konzept zeigt.
   const brett = zeile ? brettmarke(zeile.tags) : null;
   const textWeiter = schritt.art !== "wahl" && !wartet && !zeileGeschuetzt;
+  // Fund einer losen Buchseite: die Seite frei über der Welt, das Fenster darunter (loseseite.ts).
+  const seite = istLoseSeite(sprecher, brett);
   return (
     <>
       <Szenenbild pfad={szene} />
@@ -234,7 +239,13 @@ export function Dialog({
         onClick={fahrt.laeuft ? fahrt.springe : undefined}
       >
         {bild && <Grossansicht pfad={bild} />}
-        {brett && !bild && <Brettbeispiel marke={brett} />}
+        {brett &&
+          !bild &&
+          (seite && zeile ? (
+            <LoseSeite marke={brett} text={zeile.text} />
+          ) : (
+            <Brettbeispiel marke={brett} />
+          ))}
         {sprecher !== ERZAEHLER && (
           <div
             className="abenteuer-dialog-kopf"
@@ -270,7 +281,7 @@ export function Dialog({
           data-ton={fluestert ? "fluestern" : gedanke ? "gedanke" : undefined}
           onClick={textWeiter ? weiter : undefined}
         >
-          {zeile?.text ?? ""}
+          {seite && zeile ? ohneVermerk(zeile.text) : (zeile?.text ?? "")}
         </p>
         {/* Nur bei selbst gewählten Fahrten (`>abbrechbar`, Befund S2 15.12.2026): eigener Knopf auf
           der Gegenseite von „Weiter“, damit gewohntes Tippen nicht abbricht. */}

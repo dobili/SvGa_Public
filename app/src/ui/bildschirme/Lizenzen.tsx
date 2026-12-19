@@ -4,7 +4,8 @@
  * Rolle im Gesamtbild: Die GPL verlangt den Hinweis auf die Lizenz und den Quellcode; die
  * Figurenschrift SkakNew (LPPL) und die Schriften (OFL) verlangen Namensnennung.
  * Impressum und Datenschutz stehen als statische Seiten neben der Startseite des Buches
- * (/impressum/, /datenschutz/); hier nur die Verweise.
+ * (/impressum/, /datenschutz/, englisch seit 19.12.2026 unter /en/…; Pfad aus der Sprachdatei);
+ * hier nur die Verweise.
  * Alle Texte dieser Seite stehen in der Sprachdatei, damit es sie auch englisch gibt (AP 18).
  * Die Liste der Bausteine steht in lizenzbausteine.ts.
  * Im Spiel allein (Fassung „spiel“) öffnet „Lizenztext“ den Text in der App
@@ -55,8 +56,8 @@ export function Lizenzen({ beiZurueck }: { beiZurueck?: () => void }) {
       <section className="karte">
         <h2 className="karte-titel">{t("lizenzen.rechtliches")}</h2>
         <p>
-          <a href="/impressum/">{t("lizenzen.impressum")}</a> ·{" "}
-          <a href="/datenschutz/">{t("lizenzen.datenschutz")}</a>
+          <a href={t("installation.impressumPfad")}>{t("lizenzen.impressum")}</a> ·{" "}
+          <a href={t("installation.datenschutzPfad")}>{t("lizenzen.datenschutz")}</a>
         </p>
       </section>
       <section className="karte">

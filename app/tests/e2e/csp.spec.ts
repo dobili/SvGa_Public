@@ -69,7 +69,16 @@ test("Content Security Policy: Startseite, App, Engine und Partie ohne Verstoß"
   expect(await verstoesse(page)).toEqual([]);
 });
 
-const WEBSEITEN = ["/", "/installieren/", "/impressum/", "/datenschutz/", "/training/", "/admin/"];
+const WEBSEITEN = [
+  "/",
+  "/installieren/",
+  "/impressum/",
+  "/datenschutz/",
+  "/en/impressum/",
+  "/en/datenschutz/",
+  "/training/",
+  "/admin/",
+];
 const NACHSCHLAGEN = [
   "Glossar",
   "Denkroutine",

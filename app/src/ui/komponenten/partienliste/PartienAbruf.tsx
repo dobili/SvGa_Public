@@ -25,7 +25,8 @@ import { Segmentwahl } from "../bausteine/Segmentwahl";
 import { Abrufliste, Uebersprungen } from "./Abrufliste";
 
 const PLATTFORMEN: readonly Plattform[] = ["lichess", "chesscom"];
-const DATENSCHUTZ = "/datenschutz/#partien-holen";
+/** Abschnitt der Datenschutzerklärung zum Holen der Partien (in jeder Sprachfassung gleich). */
+const ABSCHNITT = "#partien-holen";
 
 /** Was der Abschnitt gerade zeigt. */
 type Stand =
@@ -142,7 +143,7 @@ function Formular() {
       </button>
       <p className="hinweis klein">
         {t("spielen.abruf.datenschutz", { plattform: plattformname(plattform) })}{" "}
-        <a href={DATENSCHUTZ}>{t("melden.datenschutzLink")}</a>
+        <a href={t("installation.datenschutzPfad") + ABSCHNITT}>{t("melden.datenschutzLink")}</a>
       </p>
       {hinweis && (
         <p className="hinweis" role="status">

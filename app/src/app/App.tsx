@@ -17,6 +17,7 @@
  * Nutzungsprüfung 25.10.2026): Stürzt er ab, bleiben Leiste und Navigation.
  * Abhängigkeiten: Navigation, Bildschirme, Komponenten, Tour.
  */
+import { useOhneBrowserzoom } from "./ohneBrowserzoom";
 import { useEffect, useState, type MouseEvent } from "react";
 import { useAnzeigesatz } from "../ui/komponenten/einstellungen/maiastand";
 import { Freischaltwaechter } from "../ui/komponenten/lernpfad/Freischaltwaechter";
@@ -329,6 +330,7 @@ function Hauptrahmen() {
   // Monatsturnier: Abbruch als Niederlage, Ehrung und Monatswechsel (6.12.2026).
   useTurnierAbgleich();
   const vollbild = useVollbild();
+  useOhneBrowserzoom(vollbild);
   const blind = useBlindschach();
   // Spiel allein: auch über den Bildschirmen der Buch-App, die „Daten und Rechtliches“ öffnet
   // (abenteuer/anbindung/DatenUndRechtliches.tsx), keine Leiste; ihr Zurück führt ins Spiel.

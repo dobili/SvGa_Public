@@ -183,8 +183,8 @@ export function UeberDieApp() {
       <Knoepfe angaben={angaben} />
       {probe.sichtbar && <Leistungsprobe />}
       <p className="rechtliche-links">
-        <a href="/datenschutz/">{t("lizenzen.datenschutz")}</a>
-        <a href="/impressum/">{t("lizenzen.impressum")}</a>
+        <a href={t("installation.datenschutzPfad")}>{t("lizenzen.datenschutz")}</a>
+        <a href={t("installation.impressumPfad")}>{t("lizenzen.impressum")}</a>
       </p>
     </section>
   );

@@ -93,6 +93,9 @@ const SEITEN = {
   app: "app/index.html",
   impressum: "impressum/index.html",
   datenschutz: "datenschutz/index.html",
+  // Englische Fassungen von Impressum und Datenschutz (Wunsch des Autors, 19.12.2026).
+  impressumEnglisch: "en/impressum/index.html",
+  datenschutzEnglisch: "en/datenschutz/index.html",
   // Seit R57 (24.10.2026) das Dashboard des Autors, hinter Cloudflare Access.
   admin: "admin/index.html",
   ...erzeugeTrainingsseiten(),

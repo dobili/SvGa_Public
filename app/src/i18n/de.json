@@ -152,6 +152,8 @@
   "installation.imBrowser": "Im Browser verwenden",
   "installation.impressum": "Impressum",
   "installation.datenschutz": "Datenschutz",
+  "installation.impressumPfad": "/impressum/",
+  "installation.datenschutzPfad": "/datenschutz/",
   "installation.lizenzen": "Lizenzen",
   "leiste.titel": "Hauptbereiche",
   "leiste.buch": "Buch",

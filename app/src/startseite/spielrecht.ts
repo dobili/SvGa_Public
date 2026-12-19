@@ -4,7 +4,7 @@
  * Kontaktadresse bleibt, solange es keine andere gibt, sonst inhaltlich wie die Seiten der App.
  *
  * Rolle im Gesamtbild: spielbau.ts (seiteImBau) wendet die Ersetzungen auf app/impressum/ und
- * app/datenschutz/ an. Eine Quelle für beide Fassungen: Jede Ersetzung muss genau einmal treffen,
+ * app/datenschutz/ an, seit 19.12.2026 ebenso auf die englischen Fassungen unter app/en/. Eine Quelle für beide Fassungen: Jede Ersetzung muss genau einmal treffen,
  * sonst bricht der Bau ab (ändert jemand den Rechtstext, fällt es hier auf, statt dass Chessfare
  * still wieder Buchteile zeigt). Leerräume und Zeilenumbrüche im Text zählen dabei nicht.
  * Abhängigkeiten: pwa/manifest.ts (Name des Spiels).
@@ -15,6 +15,9 @@ import { SPIELNAME } from "../pwa/manifest";
 /** Pfade der beiden Seiten, wie Vite sie nennt. */
 export const IMPRESSUM_PFAD = "/impressum/index.html";
 export const DATENSCHUTZ_PFAD = "/datenschutz/index.html";
+/** Die englischen Fassungen (Wunsch des Autors, 19.12.2026). */
+export const IMPRESSUM_PFAD_EN = "/en/impressum/index.html";
+export const DATENSCHUTZ_PFAD_EN = "/en/datenschutz/index.html";
 
 /** Muster zu einer Wortfolge: Leerräume beliebig, alles andere wörtlich. */
 function wortfolge(text: string): RegExp {
@@ -55,13 +58,51 @@ const DATENSCHUTZ: readonly (readonly [string, string])[] = [
   ["wenn es um die App oder das Buch geht,", "wenn es um die App geht,"],
 ];
 
+const IMPRESSUM_EN: readonly (readonly [string, string])[] = [
+  [
+    "<title>Legal notice – Chess from the Ground Up</title>",
+    `<title>Legal notice – ${SPIELNAME}</title>`,
+  ],
+  [
+    "The contents of the book “Chess from the Ground Up” (German edition “Schach von Grund auf”; texts and figures) are protected by copyright.",
+    "The texts and music of the game are protected by copyright. Some of the graphics come from licensed packs by their creators, and some were made with AI tools; their origin and licenses are listed on the licenses page.",
+  ],
+  ["Settings › Licenses</a>.", "Data and legal › Licenses</a>."],
+];
+
+const DATENSCHUTZ_EN: readonly (readonly [string, string])[] = [
+  ["<title>Privacy – Chess from the Ground Up</title>", `<title>Privacy – ${SPIELNAME}</title>`],
+  ["the chess engine and all book data are", "the chess engine and all game data are"],
+  [
+    "such as Lichess, GitHub (source code of the app) or retailers of the book.",
+    "such as Lichess or GitHub (source code of the app).",
+  ],
+  [
+    "With “Report a bug” in the settings and “Report an error in the book” at a figure, you can send us a bug, a wish or an error in the book.",
+    "With “Report a bug” under “Data and legal” you can send us a bug or a wish.",
+  ],
+  [
+    "screen size, language) as well as the number of the figure and the position on the board.",
+    "screen size, language).",
+  ],
+  ["to improve the app and the book", "to improve the app"],
+  ["if it concerns the app or the book,", "if it concerns the app,"],
+];
+
+/** Ersetzungen je Rechtsseite, deutsch und englisch. */
+const LISTEN: Readonly<Record<string, readonly (readonly [string, string])[]>> = {
+  [IMPRESSUM_PFAD]: IMPRESSUM,
+  [DATENSCHUTZ_PFAD]: DATENSCHUTZ,
+  [IMPRESSUM_PFAD_EN]: IMPRESSUM_EN,
+  [DATENSCHUTZ_PFAD_EN]: DATENSCHUTZ_EN,
+};
+
 /**
  * Die Seite im Spielbau, wenn sie eine Rechtsseite ist; sonst null (unverändert lassen).
  * Wirft, wenn eine Ersetzung nicht genau einmal trifft (Rechtstext geändert: hier anpassen).
  */
 export function alsSpielrechtsseite(pfad: string, html: string): string | null {
-  const liste =
-    pfad === IMPRESSUM_PFAD ? IMPRESSUM : pfad === DATENSCHUTZ_PFAD ? DATENSCHUTZ : null;
+  const liste = Object.hasOwn(LISTEN, pfad) ? LISTEN[pfad] : null;
   if (!liste) return null;
   return liste.reduce((stand, [alt, neu]) => {
     const muster = wortfolge(alt);

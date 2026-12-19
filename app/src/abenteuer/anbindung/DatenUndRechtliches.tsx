@@ -35,10 +35,10 @@ const BILDSCHIRME: readonly { readonly text: Textschluessel; readonly ziel: Ansi
   { text: "installation.lizenzen", ziel: { bildschirm: "lizenzen" } },
 ];
 
-/** Die statischen Seiten derselben Herkunft. */
-const SEITEN: readonly { readonly text: Textschluessel; readonly pfad: string }[] = [
-  { text: "lizenzen.impressum", pfad: "/impressum/" },
-  { text: "lizenzen.datenschutz", pfad: "/datenschutz/" },
+/** Die statischen Seiten derselben Herkunft; der Pfad kommt aus der Sprachdatei (/en/… seit 19.12.2026). */
+const SEITEN: readonly { readonly text: Textschluessel; readonly pfad: Textschluessel }[] = [
+  { text: "lizenzen.impressum", pfad: "installation.impressumPfad" },
+  { text: "lizenzen.datenschutz", pfad: "installation.datenschutzPfad" },
 ];
 
 /**
@@ -67,7 +67,7 @@ export function DatenUndRechtliches({ beiSchliessen }: { readonly beiSchliessen:
         </button>
       ))}
       {SEITEN.map(({ text, pfad }) => (
-        <a key={pfad} className="knopf-zweit" href={pfad} target="_blank" rel="noopener">
+        <a key={pfad} className="knopf-zweit" href={t(pfad)} target="_blank" rel="noopener">
           {t(text)}
         </a>
       ))}

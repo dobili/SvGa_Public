@@ -23,8 +23,6 @@ import {
 import { t } from "../../../i18n/sprache";
 import { Segmentwahl } from "../bausteine/Segmentwahl";
 
-const DATENSCHUTZ = "/datenschutz/";
-
 /**
  * Die Angaben, die mit dem Häkchen mitgehen, mit ihren echten Werten (T3).
  * Beispiel: App-Version 0.2.131, Browser und Gerät „Mozilla/5.0 (Linux; Android 14 …)“,
@@ -167,7 +165,8 @@ export function Meldeformular({
       </label>
       <Sendeangaben abbildung={abbildung} stellung={stellung} />
       <p className="hinweis klein">
-        {t("melden.datenschutz")} <a href={DATENSCHUTZ}>{t("melden.datenschutzLink")}</a>
+        {t("melden.datenschutz")}{" "}
+        <a href={t("installation.datenschutzPfad")}>{t("melden.datenschutzLink")}</a>
       </p>
       <div className="knopfreihe">
         <button

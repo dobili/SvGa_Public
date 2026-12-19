@@ -56,8 +56,8 @@ function fuss(): string {
     <footer class="startseite-fuss">
       <a class="knopf-link klein" href="/">{{training.seite.startseite}}</a>
       <a class="knopf-link klein" href="/app/">{{training.seite.app}}</a>
-      <a class="knopf-link klein" href="/impressum/">{{installation.impressum}}</a>
-      <a class="knopf-link klein" href="/datenschutz/">{{installation.datenschutz}}</a>
+      <a class="knopf-link klein" href="{{installation.impressumPfad}}">{{installation.impressum}}</a>
+      <a class="knopf-link klein" href="{{installation.datenschutzPfad}}">{{installation.datenschutz}}</a>
       <a class="knopf-link klein" href="/app/#lizenzen">{{installation.lizenzen}}</a>
     </footer>`;
 }

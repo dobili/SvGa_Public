@@ -62,5 +62,8 @@ describe("wer auf den Helden wartet, lässt ihn vorbei (S17 am Diner)", () => {
     expect(wartetAufFeld(PKW, { x: 13, y: 7 })).toBe(true);
     expect(wartetAufFeld(PKW, { x: 13, y: 9 })).toBe(false);
     expect(wartetAufFeld({ ...PKW, tempo: 4 }, { x: 13, y: 7 })).toBe(false);
+    // Am eigenen Halt sperrt es weiter, auch wenn der Held davor steht.
+    expect(wartetAufFeld({ ...PKW, haltBei: PKW.strecke }, { x: 13, y: 7 })).toBe(false);
+    expect(wartetAufFeld({ ...PKW, haltBei: PKW.strecke + 5 }, { x: 13, y: 7 })).toBe(true);
   });
 });

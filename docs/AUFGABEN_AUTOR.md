@@ -104,6 +104,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       schlank und lang und passen in die Spur. In Cedar Creek hält der gelbe Schulbus gerade an der
       Haltestelle, in Ghost Town zwei Felder früher als bisher. Am Diner kommst du an wartenden
       Autos vorbei. In Desert Springs steigt Mama am Bahnsteig aus. Passt das im Spiel?
+- [ ] N3514. **E-Book-Kauf über Payhip, nur auf der Beta (19.12.2026, Schach-App, dein Auftrag):**
+      Auf der Beta-Startseite steht unter den Shops die Karte „Als E-Book direkt beim Autor“ mit
+      Kaufknopf (reiner Link zu Payhip, noch ohne Produkt, Preis „Preis folgt“). In der
+      Datenschutzseite (deutsch und englisch) steht ein Absatz „E-Book-Kauf über Payhip“. Auf main
+      erscheint beides nicht. Passen Karte und Absatz?
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood
@@ -935,6 +940,10 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
 Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
 
+- [ ] Q-EB1. **E-Book über Payhip für main (19.12.2026):** Bevor Karte und Datenschutzabsatz auch
+      auf main kommen, braucht es: das Einverständnis deines Verlags, den Payhip-Produktlink und
+      den E-Book-Preis (Buchpreisbindung: derselbe Preis wie bei allen anderen E-Book-Händlern).
+      **Antwort:** etwa „Q-EB1: Verlag ok, Link …, Preis … €, auf main“.
 - [ ] Q-REL1. **Version 0.4.0 ist auf main (19.12.2026), live mit echter Grafik:** Das Spiel ist
       dort mit dem Reiter „Abenteuer“ sichtbar. Bitte am Handy: installierte App öffnen, „Neue
       Version“ antippen, Nummer 0.4.0 (Einstellungen › Über die App), Daten und Lernstand noch da;

@@ -28,6 +28,7 @@ import { eingebetteteSkripte, sicherheitsregel } from "./src/startseite/csp";
 import { pwaManifest } from "./src/pwa/manifest";
 import type { Fassung } from "./src/pwa/fassung";
 import { seiteImBau } from "./src/startseite/spielbau";
+import { teilImBau } from "./src/startseite/betateile";
 import { bilderreiheHtml, seitensprache, type Seitensprache } from "./src/startseite/werbebilder";
 import { startpfadPruefung } from "./src/bau/startpfad";
 import { bausteinDateiname } from "./src/bau/bausteinnamen";
@@ -122,9 +123,11 @@ function liesTexte(sprache: Seitensprache): Record<string, string> {
 /**
  * Ein Baustein der statischen Seiten ohne seinen Kopfkommentar; gibt es ihn eigens für die Sprache
  * der Seite (NAME.en.html), gilt dieser, sonst NAME.html (seit 8.12.2026, etwa „buchkauf“: deutsch
- * mit Shops, englisch mit Platzhaltern bis zum Erscheinen).
+ * mit Shops, englisch mit Platzhaltern bis zum Erscheinen). Bausteine nur für die Beta (etwa der
+ * E-Book-Kauf, betateile.ts) bleiben in anderen Bauten leer.
  */
 function liesTeil(name: string, sprache: Seitensprache): string {
+  if (!teilImBau(name, BETA || process.env.BETA_TEILE === "1", FASSUNG)) return "";
   const eigen = new URL(`${name}.${sprache}.html`, TEILE);
   const datei = existsSync(eigen) ? eigen : new URL(`${name}.html`, TEILE);
   return readFileSync(datei, "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");

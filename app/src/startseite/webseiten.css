@@ -96,7 +96,9 @@
   text-align: center;
 }
 
-.chessfare-download .knopf-haupt {
+/* Kaufknopf des E-Books (teile/ebookkauf.html, nur Beta): ein Link im Stil des Hauptknopfs. */
+.chessfare-download .knopf-haupt,
+.ebook-kaufen {
   display: flex;
   align-items: center;
   justify-content: center;

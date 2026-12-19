@@ -544,7 +544,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Zwischen den Mammutbäumen? Dort sieht jede Stellung klein aus. Hier wieder groß. #sprecher:wanderer #stimmung:laechelt
-        Ein König, der zwei Bauern zugleich jagt und keinen einholen kann. Und am Ende reicht es doch. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite10
+        Ein König, der zwei Dinge zugleich tut: den fremden Bauern jagen und dem eigenen helfen. Und am Ende reicht es. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite10
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1

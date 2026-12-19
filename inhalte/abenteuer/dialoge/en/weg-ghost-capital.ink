@@ -543,7 +543,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Among the redwoods? Every position looks small there. Here it's big again. #sprecher:wanderer #stimmung:laechelt
-        A king chasing two pawns at once and catching neither. And in the end it's still enough. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite10
+        A king doing two things at once: chasing the other pawn and helping his own. And in the end it's enough. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite10
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1

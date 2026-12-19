@@ -2200,6 +2200,7 @@
   "sb5Tuer": [1, 11, 15, 32],
   "sb5TuerSued": [1, 1, 15, 16],
   "sb5Vitrine": [0, 13, 32, 30],
+  "sb5VitrineBuch": [0, 6, 16, 47],
   "sb5VitrineHale": [2, 3, 30, 48],
   "sb5Wasserspender": [1, 8, 15, 38],
   "sb5Werbetafel": [3, 4, 77, 95],

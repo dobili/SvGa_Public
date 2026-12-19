@@ -1712,11 +1712,11 @@
     },
     {
      "id": 30,
-     "name": "iwVitrine",
+     "name": "sb5VitrineBuch",
      "type": "moebel",
      "x": 320,
      "y": 96,
-     "width": 32,
+     "width": 16,
      "height": 48,
      "rotation": 0,
      "visible": true,

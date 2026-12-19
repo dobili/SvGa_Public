@@ -217,7 +217,7 @@ Mein Vater sagt, es war die einzige Zeitverschwendung, die er sich erlaubt hat. 
 // Seiten fehlen; eine leise Verbindung zu den losen Seiten des Wanderers, ohne Titel und ohne
 // Werbung. Das Szenenbild altesLehrbuch zeichnet S3 (bis dahin ein Platzhalter im Paket).
 === vitrine_lehrbuch ===
-In der schmalen Glasvitrine neben dem Empfang liegt ein altes Buch aus Leder, an den Ecken abgewetzt. #sprecher:erzaehler #szenenbild:altesLehrbuch
+In der schmalen Glasvitrine neben dem Empfang steht ein altes Buch aus Leder aufrecht auf dem Sockel, an den Ecken abgewetzt. #sprecher:erzaehler #szenenbild:altesLehrbuch
 Vom Titel sind nur ein paar matte Goldreste übrig. Wo früher ein Springer eingeprägt war, ist das Leder etwas heller. #sprecher:erzaehler
 Auf dem Kärtchen davor steht: „Ein altes Buch über Schach, Besitzer unbekannt. Es fehlen einige Seiten.“ #sprecher:erzaehler
 {buchseiten > 0 and not lehrbuchAmbroseGesagt and not abschiedGesehen and not ambroseSchweigt():

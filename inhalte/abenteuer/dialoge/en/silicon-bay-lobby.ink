@@ -216,7 +216,7 @@ My father says it was the only waste of time he ever allowed himself. #sprecher:
 // pages; a quiet link to the wanderer's loose pages, without title and without advertising. The
 // scene image altesLehrbuch is drawn by S3 (a placeholder in the package until then).
 === vitrine_lehrbuch ===
-In the narrow glass case next to the reception lies an old leather book, worn at the corners. #sprecher:erzaehler #szenenbild:altesLehrbuch
+In the narrow glass case next to the reception an old leather book stands upright on the plinth, worn at the corners. #sprecher:erzaehler #szenenbild:altesLehrbuch
 Only a few dull flecks of gold are left of the title. Where a knight was once pressed into the cover, the leather is a little lighter. #sprecher:erzaehler
 The little card in front of it reads: “An old book on chess, owner unknown. Some pages are missing.” #sprecher:erzaehler
 {buchseiten > 0 and not lehrbuchAmbroseGesagt and not abschiedGesehen and not ambroseSchweigt():

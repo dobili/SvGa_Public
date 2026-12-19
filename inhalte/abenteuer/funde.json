@@ -470,6 +470,7 @@
       "name": "fund.seite11.name",
       "text": "fund.seite11.text",
       "muenzen": 5,
+      "bild": "bilder/fund-seite11.webp",
       "brett": {
         "fen": "rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 11",
         "abbildung": "11.98"

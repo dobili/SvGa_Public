@@ -80,6 +80,7 @@ HINWEISE = {
     "SCHAFT": "Plakat zur Landesmeisterschaft",
     "SCHNEE-": "Winterplakat Schneeturnier in Summit City (Ereignis der Geschichte)",
     "TURNIER": "Winterplakat Schneeturnier in Summit City",
+    "SCHACH": "Titel des echten Buchs „Schach von Grund auf“ auf dem Deckel (Szenenbild sammlungWanderer)",
 }
 # Großgeschriebene Zeichenketten, die keine Aufschrift sind.
 KEIN_TEXT = {

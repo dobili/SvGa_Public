@@ -449,7 +449,8 @@
       "ort": "wegPinewoodGhost",
       "name": "fund.seite11.name",
       "text": "fund.seite11.text",
-      "muenzen": 5
+      "muenzen": 5,
+      "bild": "bilder/fund-seite11.webp"
     },
     {
       "kennung": "bauerZ1",

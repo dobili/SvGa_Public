@@ -217,7 +217,7 @@ My father says it was the only waste of time he ever allowed himself. #sprecher:
 // scene image altesLehrbuch is drawn by S3 (a placeholder in the package until then).
 === vitrine_lehrbuch ===
 In the narrow glass case next to the reception lies an old leather book, worn at the corners. #sprecher:erzaehler #szenenbild:altesLehrbuch
-Hardly anything can be made out on the cover, just the hint of a chessboard. #sprecher:erzaehler
+Only a few dull flecks of gold are left of the title. Where a knight was once pressed into the cover, the leather is a little lighter. #sprecher:erzaehler
 The little card in front of it reads: “An old book on chess, owner unknown. Some pages are missing.” #sprecher:erzaehler
 {buchseiten > 0 and not lehrbuchAmbroseGesagt and not abschiedGesehen and not ambroseSchweigt():
     ~ lehrbuchAmbroseGesagt = true

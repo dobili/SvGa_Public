@@ -26,7 +26,9 @@ const IMPRESSUM: readonly (readonly [string, string])[] = [
   ["<title>Impressum – Schach von Grund auf</title>", `<title>Impressum – ${SPIELNAME}</title>`],
   [
     "Die Inhalte des Buches „Schach von Grund auf“ (Texte und Abbildungen) sind urheberrechtlich geschützt.",
-    "Die Inhalte des Spiels (Texte, Bilder und Musik) sind urheberrechtlich geschützt.",
+    // Genauer gefasst bei der Lizenzprüfung vor 0.4.0 (19.12.2026): Die gekaufte Grafik gehört
+    // ihren Urhebern, bei KI-Bildern ist der Schutz offen; die Lizenzseite nennt jede Quelle.
+    "Texte und Musik des Spiels sind urheberrechtlich geschützt. Die Grafik stammt zum Teil aus lizenzierten Paketen ihrer Urheber und ist zum Teil mit KI-Werkzeugen erstellt; Herkunft und Lizenzen nennt die Lizenzseite.",
   ],
   ["Einstellungen › Lizenzen</a>.", "Daten und Rechtliches › Lizenzen</a>."],
 ];

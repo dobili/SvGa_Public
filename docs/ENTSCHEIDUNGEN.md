@@ -10191,4 +10191,8 @@ jetzt auf Main auch mit dem Abenteuer bitte.“ Der Reiter „Abenteuer“ fehlt
 Leserfassung (`__ABENTEUERREITER_VERBORGEN__`, vite.config.ts). main baut weiter mit `npm run build`
 (Fassung des Autors, Testknöpfe nur auf dem Autorgerät). Lizenzprüfung vor dem Schritt: ffish auf
 den GPL-Text, Porträts ohne Baukasten, Lizenzlink auf chessfare.com, Tablebase, Spiel-Lizenzen;
-offen beim Autor Winterwald (Maru), Hafenpaket und der Urheberrechtssatz im Impressum des Spiels.
+auf Wunsch des Autors („Fehlende Lizenzangaben sollst du natürlich auch ergänzen selbstständig“)
+auch: Hafenpaket mit den einheitlichen Bedingungen von Cute SCKR (vier Paketseiten wortgleich),
+Winterwald (Maru) ohne Lizenz und unbenutzt, deshalb aus Abspann und Lizenzseite genommen, Satz im
+Impressum des Spiels genauer (Texte und Musik geschützt, Grafik aus lizenzierten Paketen und
+KI-Werkzeugen, Verweis auf die Lizenzseite), Stand der Geräuschherkunft im privaten Repository.

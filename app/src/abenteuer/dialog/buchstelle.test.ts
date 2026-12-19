@@ -39,6 +39,9 @@ const OHNE_BUCH = [
   "regelSpringer",
   "regelBauer",
   "regelBauerSchlagen",
+  // Die losen Seiten des Wanderers (19.12.2026): je eine Abbildung eines Kapitels, aber ohne Weg ins
+  // Buch (Entscheidung vom 10.11.2026: kein Buchverweis); die Abbildung steht nur in funde.json.
+  ...Array.from({ length: 13 }, (_, i) => `seite${String(i).padStart(2, "0")}`),
 ];
 
 /**

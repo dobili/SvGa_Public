@@ -360,6 +360,8 @@ Eins hab ich extra gemalt. Für den Prüfer. #sprecher:kira #stimmung:laechelt
     -> END
 }
 Am Fuß der Fahnenstange flattert eine lose Seite im Wind, voller Schachdiagramme. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Groß in der Mitte eine Stellung. Mit Bleistift darunter: „Ein Bauer verschenkt, damit die Figuren schneller ins Spiel kommen.“ #sprecher:erzaehler #brett:seite03
 ~ seite03Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite03")

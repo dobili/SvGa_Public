@@ -291,6 +291,8 @@ Zwischen den Wurzeln eines Mammutbaums steckt eine lose Seite mit einer gezeichn
 {not abschiedGesehen:
     Ein Blatt Papier an einem Baum, der älter ist als jedes Papier. #sprecher:ambrose #stimmung:nachdenklich
 }
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Groß in der Mitte eine Stellung. Mit Bleistift darunter: „Zwei Bauern, ein König, der keinen einholen kann. Oder doch?“ #sprecher:erzaehler #brett:seite10
 ~ seite10Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite10")

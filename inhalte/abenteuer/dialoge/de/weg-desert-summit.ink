@@ -301,6 +301,8 @@ Im Blumenkasten am Motel steckt ein kleiner Fink aus Blech. Zwischen den Blumen 
     -> END
 }
 Unter einem Reifen des Lasters klemmt eine lose Seite voller Schachdiagramme. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Groß in der Mitte eine Stellung. Mit Bleistift darunter: „Erst der König, dann der Bauer.“ #sprecher:erzaehler #brett:seite08
 ~ seite08Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite08")

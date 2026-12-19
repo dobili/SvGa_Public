@@ -414,6 +414,8 @@ Er hält mehr, als er wiegt. #sprecher:wren #stimmung:laechelt
     -> END
 }
 Unter dem Felsbogen klemmt eine lose Seite zwischen zwei Steinen, voller Schachdiagramme. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Groß in der Mitte eine Stellung. Mit Bleistift darunter: „Die Ketten sind verhakt. Wer ist zuerst da?“ #sprecher:erzaehler #brett:seite06
 ~ seite06Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite06")

@@ -227,6 +227,8 @@ The water stands ankle-deep over the planks. {hatGummistiefel:In rubber boots yo
     -> END
 }
 A sheet of paper is stuck to a root on the bank. A loose page full of chess diagrams. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+A single large position in the middle. Underneath, in pencil: “Two pawns one behind the other on the c-file?” #sprecher:erzaehler #brett:seite05
 ~ seite05Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite05")

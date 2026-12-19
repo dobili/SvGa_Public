@@ -196,6 +196,8 @@ An der Tür klebt ein Typenschild: „Prototyp Z-1, Testlabor Perfect Move. Nich
     -> END
 }
 Im alten Ölwechsel-Graben liegt eine lose Seite, kaum ölig und voller Schachdiagramme. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Groß in der Mitte eine Stellung. Mit Bleistift darunter: „Weiß hat alles entwickelt. Schwarz hat Bauern gezählt.“ #sprecher:erzaehler #brett:seite11
 ~ seite11Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite11")

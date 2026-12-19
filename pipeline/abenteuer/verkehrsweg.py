@@ -99,6 +99,41 @@ def routenfelder(ecken: list) -> tuple[list[Feld], list[str]]:
     return felder, befunde
 
 
+# Halbe Länge eines haltenden Fahrzeugs in Feldern, mit Luft (Bus mit Bögen in echten Proportionen
+# etwa 6,5 Felder lang). Züge prüft das nicht: ihr Halt ist der Bahnsteig am Gleis.
+HALT_HALB = {"bus": 3.5, "fernbus": 3.5, "auto": 2.0}
+HALT_HALB_SONST = 2.5
+
+
+def haltbefunde(eintrag: dict) -> list[str]:
+    """Ein Fahrzeug hält nur auf einem geraden Abschnitt (Wunsch des Hauptchats 19.12.2026: Ein
+    stehender Bus steht nie schräg). Der Halt liegt auf einem waagrechten oder senkrechten Abschnitt
+    und ist von beiden Ecken mindestens die halbe Fahrzeuglänge entfernt, dazu der Bogenhalbmesser
+    einer runden Ecke.
+    Beispiel: Cedar Creek, Route … [29,22] [33,26] [42,26] …, Halt (35,26): nur 2 Felder hinter der
+    Schräge, Befund; Halt (37,26): 4 Felder, in Ordnung.
+    """
+    if eintrag.get("art") == "zug":
+        return []
+    halb = HALT_HALB.get(eintrag.get("art", "auto"), HALT_HALB_SONST)
+    hx, hy = eintrag["halt"][:2]
+    roh = eintrag["route"]
+    for a, b in zip(roh, roh[1:], strict=False):
+        (ax, ay), (bx, by) = a[:2], b[:2]
+        waagrecht = ay == by == hy and min(ax, bx) <= hx <= max(ax, bx)
+        senkrecht = ax == bx == hx and min(ay, by) <= hy <= max(ay, by)
+        if not (waagrecht or senkrecht):
+            continue
+        bis_a = abs(hx - ax) + abs(hy - ay) - (a[2] if len(a) > 2 else 0)
+        bis_b = abs(hx - bx) + abs(hy - by) - (b[2] if len(b) > 2 else 0)
+        erstes, letztes = a is roh[0], b is roh[-1]
+        if (erstes or bis_a >= halb) and (letztes or bis_b >= halb):
+            return []
+    return [
+        f"halt {tuple(eintrag['halt'][:2])} nicht auf einem geraden Stück (je {halb} Felder bis zur Ecke)"
+    ]
+
+
 def gegenspur(ecken: list[Feld], versatz: int) -> list[Feld]:
     """Eckpunkte der Gegenspur: rückwärts, je Ecke um die Summe der Normalen (dy, -dx) mal N versetzt.
 
@@ -203,6 +238,8 @@ def pruefe_eintrag(eintrag: dict, netz: dict) -> list[str]:
         befunde += [f"Gegenspur: {b}" for b in _spur(gegen, eintrag, netz, enden[::-1], boegen)]
     if "halt" in eintrag and tuple(eintrag["halt"]) not in felder:
         befunde.append(f"halt {tuple(eintrag['halt'])} liegt nicht auf der Route")
+    if "halt" in eintrag:
+        befunde += haltbefunde(eintrag)
     if "steht" in eintrag and not (eintrag.get("story") and "halt" in eintrag):
         befunde.append("steht nur mit story und halt (Fahrzeug steht am Halt)")
     bekannt = netz.get("fahrzeuge")

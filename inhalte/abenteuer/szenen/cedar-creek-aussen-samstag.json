@@ -1497,7 +1497,7 @@
       "enden": ["rand", "rand"],
       "story": true,
       "steht": "teamAngekommen und nicht endeAkt1Gesehen",
-      "halt": [35, 26],
+      "halt": [37, 26],
       "bilder": ["bus_2"]
     }
   ]

@@ -99,3 +99,16 @@ def test_route_darf_nicht_wie_ein_ausloeser_heissen():
     szene = {"ausloeser": [{"name": "wuestenzug", "feld": [3, 19]}], "verkehr": [{"name": "wuestenzug"}]}
     assert namensgleiche(szene) == ["Route wuestenzug heißt wie ein Objekt der Szene"]
     assert namensgleiche({"ausloeser": [], "verkehr": [{"name": "wuestenzugFahrt"}]}) == []
+
+
+def test_halt_nur_auf_geradem_stueck():
+    """Wunsch des Hauptchats 19.12.2026: Ein stehender Bus steht nie schräg (Cedar Creek)."""
+    from pipeline.abenteuer.verkehrsweg import haltbefunde
+
+    route = [[-4, 22], [29, 22], [33, 26], [42, 26], [44, 24]]
+    assert haltbefunde({"art": "bus", "route": route, "halt": [35, 26]})
+    assert haltbefunde({"art": "bus", "route": route, "halt": [37, 26]}) == []
+    assert haltbefunde({"art": "bus", "route": route, "halt": [31, 24]})  # mitten in der Schräge
+    # Am Kartenrand zählt die Ecke nicht, Züge prüft die Regel nicht.
+    assert haltbefunde({"art": "fernbus", "route": [[-4, 22], [60, 22]], "halt": [-2, 22]}) == []
+    assert haltbefunde({"art": "zug", "route": [[1, 13], [1, 62]], "halt": [1, 14]}) == []

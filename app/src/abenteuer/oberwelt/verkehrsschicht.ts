@@ -86,6 +86,8 @@ const bildblick = (m: Moebel | undefined): string => {
 };
 /** Fährt es senkrecht (oben oder unten)? */
 const senkrecht = (l: Lage) => l.richtung === "oben" || l.richtung === "unten";
+/** Fährt es schräg (in einer Kurve, Hinweis des Hauptchats 19.12.2026)? */
+const schraeg = (l: Lage) => !senkrecht(l) && l.richtung !== "links" && l.richtung !== "rechts";
 
 export class Verkehrsschicht {
   private readonly verkehr: Verkehr;
@@ -258,7 +260,8 @@ export class Verkehrsschicht {
     if (this.mitBoegen(f.bild)) this.zeigeBoegen(f, d);
     else this.zeigeKatalogbild(f, d.bilder[0], l, randblende(f.route, f.strecke));
     const lang = f.laenge * k;
-    const [breite, hoehe] = senkrecht(l) ? [k, lang] : [lang, k];
+    // Schräg (Kurve): nur die Mitte sperrt, sonst stünde eine unsichtbare Kante neben dem Bild.
+    const [breite, hoehe] = schraeg(l) ? [k, k] : senkrecht(l) ? [k, lang] : [lang, k];
     d.sperre.setPosition(mitte.x, mitte.y).setSize(breite, hoehe);
     const koerper = d.sperre.body as Phaser.Physics.Arcade.StaticBody;
     koerper.setSize(breite, hoehe).position.set(mitte.x - breite / 2, mitte.y - hoehe / 2);

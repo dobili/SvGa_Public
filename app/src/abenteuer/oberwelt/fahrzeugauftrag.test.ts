@@ -102,6 +102,19 @@ describe("Story-Fahrten: Türfelder", () => {
     );
     const nurBahnsteig = (_x: number, y: number) => y >= 5;
     expect(tuerfelder(f, 1, nurBahnsteig)).toEqual([{ x: 27, y: 5 }]);
+    // Neben der Mitte vor schräg dahinter: Felder entlang hinter dem Gleis zählen erst später.
+    const hinterGleisSchraeg = (x: number, y: number) => y >= 5 || (y === 3 && x !== 27);
+    expect(tuerfelder(f, 1, hinterGleisSchraeg)).toEqual([{ x: 27, y: 5 }]);
+    // Zug mit Gleisbett (Port Delacroix): Rand und Bett gesperrt, Bank auf dem Bahnsteig.
+    const zug = fahrzeug(
+      route([
+        { x: 1, y: 13 },
+        { x: 1, y: 62 },
+      ]),
+      1,
+    );
+    const bahnsteig = (x: number, y: number) => x >= 3 && !(x === 3 && y === 14);
+    expect(tuerfelder(zug, 1, bahnsteig)).toEqual([{ x: 3, y: 15 }]);
     // Beide Seiten gesperrt: wie bisher rechts (die Figur bleibt stehen, nichts hängt).
     expect(tuerfelder(f, 1, () => false)).toEqual([{ x: 27, y: 3 }]);
   });

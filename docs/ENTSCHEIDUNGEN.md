@@ -7404,6 +7404,8 @@ var(--schriftfaktor, 1)) }`); ein Skript in app/index.html setzt sie vor dem ers
   Familie (Entscheidung R12).
 - Website (Startseite, Trainingsseiten, Impressum, Datenschutz) bleibt deutsch; „English
   (preview)“ bleibt als Bezeichnung, bis der Autor das englische Buch festlegt (EN1).
+  Für Impressum und Datenschutz ersetzt am 19.12.2026, siehe „Impressum und Datenschutz auf
+  Englisch“.
 
 ## Startbild aus dem Cover (24.10.2026 abends, Wunsch des Autors, R39)
 
@@ -10196,3 +10198,13 @@ auch: Hafenpaket mit den einheitlichen Bedingungen von Cute SCKR (vier Paketseit
 Winterwald (Maru) ohne Lizenz und unbenutzt, deshalb aus Abspann und Lizenzseite genommen, Satz im
 Impressum des Spiels genauer (Texte und Musik geschützt, Grafik aus lizenzierten Paketen und
 KI-Werkzeugen, Verweis auf die Lizenzseite), Stand der Geräuschherkunft im privaten Repository.
+
+### Impressum und Datenschutz auf Englisch (19.12.2026)
+
+Wunsch des Autors am 19.12.2026, umgesetzt vom App-Hauptchat (varianten-app 170a96ece). Die
+englische App heißt „Chess from the Ground Up“, und /en/impressum/ und /en/datenschutz/ sind
+Übersetzungen mit dem Hinweis, dass die deutsche Fassung maßgeblich ist. Beide Richtungen haben
+Sprachlinks, die Fußzeilen und die App nutzen die Pfade aus installation.impressumPfad und
+installation.datenschutzPfad. Das ersetzt die Entscheidung vom 24.10.2026 („Impressum, Datenschutz
+bleiben deutsch“). Ändert sich der deutsche Rechtstext, muss die englische Seite mitgezogen
+werden. /installieren/ bleibt deutsch (nicht beauftragt).

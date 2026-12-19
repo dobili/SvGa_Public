@@ -1,3 +1,8 @@
+Stand: 20.12.2026 kurz nach Mitternacht (Haupt-Chat): **0.4.4 auf main** (Freigabe des Autors,
+b33e4a260: neue Fahrzeuge, Diner, Zugtüren, Buchseiten aus 0.4.2), **0.4.5** für beta: E-Book mit
+persönlichem Vermerk (nur Beta, App-Nebenchat, docs/EBOOK_VERKAUF.md), „Weiter“ nach Neustart wartet
+auf den Spielstand (S4). Testpunkte N3515, N3516; Q-EB1 ergänzt.
+
 Stand: 19.12.2026 nachts (Haupt-Chat): **0.4.4** für beta: Schulbus b2 (sechs Farben), Fernbus E,
 Lastwagen C (Wahl des Autors, Endabnahme in Mappe RzxUYKQhDLf93rXqV1jbN1), Verklemmung am Diner (S17)
 behoben, Aussteigen auf der begehbaren Seite. main bleibt 0.4.0 bis zur Freigabe. Offen: Bild vom

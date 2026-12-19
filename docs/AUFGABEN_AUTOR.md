@@ -109,6 +109,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Kaufknopf (reiner Link zu Payhip, noch ohne Produkt, Preis „Preis folgt“). In der
       Datenschutzseite (deutsch und englisch) steht ein Absatz „E-Book-Kauf über Payhip“. Auf main
       erscheint beides nicht. Passen Karte und Absatz?
+- [ ] N3515. **E-Book mit persönlichem Vermerk, nur auf der Beta (19.12.2026, Schach-App, dein
+      Wunsch):** Öffne auf der Beta die Seite /ebook/ und lege mit deiner eigenen E-Mail einen
+      Probekauf an. Lade das Buch herunter und öffne es in einer Lese-App: Unter dem Probetext steht
+      „Diese Ausgabe ist lizenziert für …“ mit deiner E-Mail und der Bestellnummer. Lade es noch
+      viermal herunter; der sechste Versuch zeigt „aufgebraucht“. Probekäufe verschwinden nach zwei
+      Tagen. Passt das so?
+- [ ] N3516. **Weiter nach einem Neustart (19.12.2026, Schach-Abenteuer):** Starte die App neu, geh
+      sofort in eine Runde (etwa Simultan oder Gedächtnis), beende sie und tippe schnell auf
+      „Weiter“. Du landest in der Welt, nicht im Hauptmenü.
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood
@@ -943,10 +952,18 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
 - [ ] Q-EB1. **E-Book über Payhip für main (19.12.2026):** Bevor Karte und Datenschutzabsatz auch
       auf main kommen, braucht es: das Einverständnis deines Verlags, den Payhip-Produktlink und
       den E-Book-Preis (Buchpreisbindung: derselbe Preis wie bei allen anderen E-Book-Händlern).
+      Für den Verkauf mit Vermerk dazu: im Cloudflare-Dashboard unter R2 einen privaten Speicher
+      „svga-ebook“ anlegen und das EPUB als „schach-von-grund-auf.epub“ hochladen (danach trage ich
+      die Verbindung ein); im EPUB auf der Impressumsseite den Kommentar <!-- lizenzvermerk -->
+      setzen; in Payhip als Datei nur eine kurze Abholanleitung hochladen, unter Settings ›
+      Developer die Webhook-Adresse https://schach-von-grund-auf.com/api/ebook/payhip eintragen und
+      den API-Schlüssel von dort im Cloudflare-Dashboard beim Worker als Secret PAYHIP_SCHLUESSEL
+      speichern (nie im Chat). Ein Testkauf mit echtem Geld klärt, wie Payhip die Bestellnummer
+      nennt.
       **Antwort:** etwa „Q-EB1: Verlag ok, Link …, Preis … €, auf main“.
-- [ ] Q-REL1. **Version 0.4.0 ist auf main (19.12.2026), live mit echter Grafik:** Das Spiel ist
+- [ ] Q-REL1. **Version 0.4.4 ist auf main (19.12.2026), live mit echter Grafik:** Das Spiel ist
       dort mit dem Reiter „Abenteuer“ sichtbar. Bitte am Handy: installierte App öffnen, „Neue
-      Version“ antippen, Nummer 0.4.0 (Einstellungen › Über die App), Daten und Lernstand noch da;
+      Version“ antippen, Nummer 0.4.4 (Einstellungen › Über die App), Daten und Lernstand noch da;
       Reiter „Abenteuer“, Spiel laden, eine Partie und ein Rätsel, im Flugmodus neu öffnen.
       **Antwort:** etwa „Q-REL1 ok“.
 

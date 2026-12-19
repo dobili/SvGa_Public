@@ -390,7 +390,7 @@ A loose sheet has caught on the storm cellar hatch. A position is drawn on it. #
     The storm carries everything somewhere. Even positions. #sprecher:ambrose #stimmung:nachdenklich
 }
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-A single large position in the middle. Underneath, in pencil: “Rook endings are always drawn.” Someone else has added “almost”. #sprecher:erzaehler #brett:seite09
+Underneath, in pencil: “Rook endings are always drawn.” Someone else has added “almost”. #sprecher:erzaehler #brett:fund.seite09
 ~ seite09Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite09")

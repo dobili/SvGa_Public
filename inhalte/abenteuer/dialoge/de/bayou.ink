@@ -226,9 +226,9 @@ Das Wasser steht knöcheltief über den Planken. {hatGummistiefel:Mit Gummistief
     Am Ufer liegt nur noch Moos. #sprecher:erzaehler
     -> END
 }
-Am Ufer klebt ein Blatt an einer Wurzel. Eine lose Seite voller Schachdiagramme. #sprecher:erzaehler
+Am Ufer klebt ein Blatt an einer Wurzel. Eine lose Seite mit einem einzigen Schachdiagramm. #sprecher:erzaehler
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-Groß in der Mitte eine Stellung. Mit Bleistift darunter: „Zwei Bauern hintereinander auf der c-Linie?“ #sprecher:erzaehler #brett:seite05
+Mit Bleistift darunter: „Zwei Bauern hintereinander auf der c-Linie?“ #sprecher:erzaehler #brett:fund.seite05
 ~ seite05Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite05")

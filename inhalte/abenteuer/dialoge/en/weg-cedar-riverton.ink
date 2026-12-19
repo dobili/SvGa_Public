@@ -317,7 +317,7 @@ Underneath, smaller: “He knows me too well.” #sprecher:erzaehler
 A sheet of paper flutters between the gravel stones beside the platform. #sprecher:erzaehler
 // Kein Buchverweis (Entscheidung vom 10.11.2026): ein loses Blatt mit einer Stellung.
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-A loose page with a hand-drawn position. Beneath it, in pencil: “The black king went for a walk too early.” #sprecher:erzaehler #brett:seite01
+A loose page with a hand-drawn position. Beneath it, in pencil: “The black king went for a walk too early.” #sprecher:erzaehler #brett:fund.seite01
 ~ seite01Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite01")

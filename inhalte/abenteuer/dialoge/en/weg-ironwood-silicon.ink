@@ -342,7 +342,7 @@ A loose page, blown in by the wind, is caught under the puzzle board. A position
     Somebody did some calculating here on their break. Pick it up. #sprecher:ambrose #stimmung:nachdenklich
 }
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-A single large position in the middle. Underneath, in pencil: “Two more pawn moves and the bishop on b3 is stuck.” #sprecher:erzaehler #brett:seite04
+Underneath, in pencil: “Two more pawn moves and the bishop on b3 is stuck.” #sprecher:erzaehler #brett:fund.seite04
 ~ seite04Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite04")

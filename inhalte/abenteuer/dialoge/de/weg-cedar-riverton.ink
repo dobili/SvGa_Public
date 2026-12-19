@@ -317,7 +317,7 @@ Darunter, kleiner: „Er kennt mich zu gut.“ #sprecher:erzaehler
 Zwischen den Schottersteinen neben dem Bahnsteig flattert ein Blatt Papier. #sprecher:erzaehler
 // Kein Buchverweis (Entscheidung vom 10.11.2026): ein loses Blatt mit einer Stellung.
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-Eine lose Seite mit einer gezeichneten Stellung. Darunter steht mit Bleistift: „Der schwarze König ist zu früh spazieren gegangen.“ #sprecher:erzaehler #brett:seite01
+Eine lose Seite mit einer gezeichneten Stellung. Darunter steht mit Bleistift: „Der schwarze König ist zu früh spazieren gegangen.“ #sprecher:erzaehler #brett:fund.seite01
 ~ seite01Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite01")

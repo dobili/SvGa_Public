@@ -489,9 +489,9 @@ It turns slowly toward Dime, as if it were watching. #sprecher:erzaehler
     -> END
 }
 Wedged between the stones on the canal bank is a sheet of paper, dry and clean. #sprecher:erzaehler
-A loose page full of chess diagrams. #sprecher:erzaehler
+A loose page with a single chess diagram. #sprecher:erzaehler
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-A single large position in the middle. Underneath, in pencil: “One knight, two targets.” #sprecher:erzaehler #brett:seite07
+Underneath, in pencil: “One knight, two targets.” #sprecher:erzaehler #brett:fund.seite07
 ~ gibFund("seite07")
 ~ buchseiten = buchseiten + 1
 -> END

@@ -298,9 +298,9 @@ A little tin finch is stuck in the flower box at the motel. Among the flowers li
     Only dust lies in the parking lot now. #sprecher:erzaehler
     -> END
 }
-A loose page full of chess diagrams is stuck under one of the truck's tires. #sprecher:erzaehler
+A loose page with a single chess diagram is stuck under one of the truck's tires. #sprecher:erzaehler
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-A single large position in the middle. Underneath, in pencil: “King first, then the pawn.” #sprecher:erzaehler #brett:seite08
+Underneath, in pencil: “King first, then the pawn.” #sprecher:erzaehler #brett:fund.seite08
 ~ seite08Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite08")

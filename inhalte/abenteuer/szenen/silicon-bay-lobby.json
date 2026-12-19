@@ -104,8 +104,8 @@
       "feld": [13, 6]
     },
     {
-      "moebel": "sb5Vitrine",
-      "feld": [15, 9],
+      "moebel": "iwVitrine",
+      "feld": [20, 6],
       "id": "vitrineLehrbuch"
     },
     {
@@ -170,11 +170,11 @@
     },
     {
       "name": "vitrineLehrbuch",
-      "feld": [15, 11]
+      "feld": [20, 9]
     },
     {
       "name": "vitrineLehrbuch",
-      "feld": [16, 11]
+      "feld": [21, 9]
     }
   ],
   "figuren": [

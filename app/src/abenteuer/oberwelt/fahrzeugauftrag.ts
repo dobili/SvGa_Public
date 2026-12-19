@@ -60,14 +60,19 @@ export function fahrzeugauftrag(wert: string | undefined): Fahrzeugauftrag | nul
   return { route, art: "abfahrt", personen: namen(liste ?? "") };
 }
 
+/** Wie weit seitlich (Felder) und wie weit entlang des Wagens die Tür ein freies Feld sucht. */
+const TUER_SEITLICH = [1, 2] as const;
+const TUER_ENTLANG = [0, 1, -1, 2, -2] as const;
+
 /**
  * Felder an der Tür eines stehenden Fahrzeugs: rechts zur Fahrtrichtung (Gehweg bei Rechtsverkehr),
- * ein Feld neben dem Wagen, für mehrere Personen nebeneinander entlang des Wagens. Ist das Feld
- * rechts nicht begehbar (`frei`), aber links, steigt man links aus (Befund des Verifizierers
- * 19.12.2026: Der Morgenzug in Desert Springs fährt nach links, rechts lag hinter dem Gleis, Mama
- * stand dort ohne Weg; der Bahnsteig liegt links).
- * Beispiel: Bus fährt nach links auf Reihe 25 → Tür auf Reihe 24 (rechts von links ist oben);
- * Reihe 24 gesperrt, Reihe 26 frei → Tür auf Reihe 26.
+ * ein Feld neben dem Wagen, für mehrere Personen nebeneinander entlang des Wagens. Ist dort nichts
+ * begehbar (`frei`), sucht die Tür erst links, dann zwei Felder weit (Zug mit Gleisbett) und ein
+ * Stück entlang des Wagens (Bank am Bahnsteig). Befunde des Verifizierers 19.12.2026: Der Morgenzug
+ * in Desert Springs hatte die Tür hinter dem Gleis, der Wüstenzug in Port Delacroix am Kartenrand,
+ * der Bahnsteig liegt dort zwei Felder neben der Zugmitte. Ohne freies Feld bleibt es rechts.
+ * Beispiel: Bus nach links auf Reihe 25 → Tür auf Reihe 24; Zug nach unten auf Spalte 1, Spalte 0
+ * Rand, Spalte 2 Gleisbett, (3,14) Bank → Tür auf (3,15).
  */
 export function tuerfelder(
   f: Fahrzeug,
@@ -76,18 +81,21 @@ export function tuerfelder(
 ): Feld[] {
   const l = lageVon(f);
   const vor = { x: Math.round(Math.cos(l.winkel)), y: Math.round(Math.sin(l.winkel)) };
-  const seite = (s: number) => ({ x: -vor.y * s, y: vor.x * s });
-  const mitte = (s: number) => ({
-    x: Math.round(l.x + seite(s).x),
-    y: Math.round(l.y + seite(s).y),
+  const rechts = { x: -vor.y, y: vor.x };
+  const feld = (seite: number, entlang: number) => ({
+    x: Math.round(l.x + rechts.x * seite + vor.x * entlang),
+    y: Math.round(l.y + rechts.y * seite + vor.y * entlang),
   });
-  const rechtsFrei = frei(mitte(1).x, mitte(1).y);
-  const s = rechtsFrei || !frei(mitte(-1).x, mitte(-1).y) ? 1 : -1;
-  return Array.from({ length: anzahl }, (_, i) => {
-    const entlang = i - Math.floor(anzahl / 2);
-    return {
-      x: Math.round(l.x + seite(s).x + vor.x * entlang),
-      y: Math.round(l.y + seite(s).y + vor.y * entlang),
-    };
-  });
+  // Erst beide Seiten neben der Mitte, dann entlang: Ein Feld schräg hinter dem Gleis gewinnt
+  // nicht gegen den Bahnsteig gegenüber.
+  const versuche = TUER_SEITLICH.flatMap((d) =>
+    TUER_ENTLANG.flatMap((entlang) => [d, -d].map((seite) => ({ seite, entlang }))),
+  );
+  const tuer = versuche.find((v) => {
+    const t = feld(v.seite, v.entlang);
+    return frei(t.x, t.y);
+  }) ?? { seite: 1, entlang: 0 };
+  return Array.from({ length: anzahl }, (_, i) =>
+    feld(tuer.seite, tuer.entlang + i - Math.floor(anzahl / 2)),
+  );
 }

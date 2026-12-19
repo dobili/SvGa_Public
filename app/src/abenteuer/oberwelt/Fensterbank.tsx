@@ -13,6 +13,8 @@ import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { bildDesFundes, fensterbankfunde } from "./fensterbankfunde";
 import { Fundbild } from "./Fundbild";
+import { Fundbrett } from "./Fundbrett";
+import { usePapierbrett } from "./fundbrettstil";
 
 /** Die Ansicht der Fensterbank; „Weiter“ oder Zurück schließt sie. */
 export function Fensterbank({
@@ -26,6 +28,7 @@ export function Fensterbank({
 }) {
   useZurueckSchliesst(true, beiSchliessen);
   const liste = fensterbankfunde(gefunden, funde);
+  usePapierbrett(liste.some((f) => f.brett)); // lose Seiten mit Stellung (Fundbrett.tsx)
   return (
     <section
       className="abenteuer-ergebnis abenteuer-fensterbank"
@@ -38,7 +41,11 @@ export function Fensterbank({
         <ul>
           {liste.map((f) => (
             <li key={f.kennung}>
-              <Fundbild bild={bildDesFundes(f)} klein />
+              {f.brett ? (
+                <Fundbrett fen={f.brett.fen} klein />
+              ) : (
+                <Fundbild bild={bildDesFundes(f)} klein />
+              )}
               <strong>{tSpiel(f.name)}</strong> {tSpiel(f.text)}
             </li>
           ))}

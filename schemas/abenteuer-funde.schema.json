@@ -43,6 +43,24 @@
           "type": "string",
           "pattern": "^bilder/fund-[a-z0-9]+(-[a-z0-9]+)*\\.webp$"
         },
+        "brett": {
+          "description": "Stellung auf einer losen Seite (seite00 bis seite12, Paket „Buchseiten“, 19.12.2026): Tagebuch-Sammlung, Fund-Fenster und Fensterbank zeigen sie als kleines Brett im Spielstil auf Papierton (oberwelt/Fundbrett.tsx), der Fund-Dialog mit #brett:fund.<kennung>. Ohne Titel, Bildunterschrift und „Im Buch nachlesen“: Man soll nicht merken, dass die Seite aus einem echten Buch stammt",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fen"],
+          "properties": {
+            "fen": {
+              "description": "Volle FEN der Stellung (Dauertest: legal)",
+              "type": "string",
+              "minLength": 15
+            },
+            "abbildung": {
+              "description": "Nur Datenangabe: Kennung der Abbildung im Buch, aus der die Stellung stammt; die App zeigt sie nie",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
         "nachspiel": {
           "description": "Nur nach dem Abspann zu finden (Nachspiel-Abenteuer, docs/spiel/34): Die Sammlung im Tagebuch zählt den Fund mit, verbirgt aber vor dem Abspann seinen Ort (app/src/abenteuer/regeln/sammlungfunde.ts)",
           "const": true

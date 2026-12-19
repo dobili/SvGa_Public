@@ -42,7 +42,8 @@ DIALOGE = HAUPT / "inhalte" / "abenteuer" / "dialoge" / "de"
 BEISPIELE = HAUPT / "inhalte" / "abenteuer" / "brettbeispiele.json"
 GLOSSAR = HAUPT / "app" / "public" / "daten" / "de" / "a1" / "glossar.json"
 BUCHDATEN = HAUPT / "app" / "public" / "daten" / "de" / "a1"
-MARKE = re.compile(r"#brett:([a-z][a-zA-Z0-9]*)(?:\.(\d+))?")
+# Kennung, wahlweise „fund.<kennung>“ (lose Seite aus funde.json, fundbrett.py, 19.12.2026).
+MARKE = re.compile(r"#brett:((?:fund\.)?[a-z][a-zA-Z0-9]*)(?:\.(\d+))?")
 # Glossarbegriffe, die im Dialog fast immer allgemein gemeint sind („die Zeit“, „ein Schach“).
 ALLGEMEIN = {
     "Figur", "Material", "Zeit", "Linie", "Reihe", "Matt", "Schach", "Ruhe", "Raum", "Spannung",
@@ -138,6 +139,8 @@ def befunde(funde: list[Fund], daten: dict) -> list[str]:
         if not f.marke and (f.datei, f.knoten) not in OHNE:
             liste.append(f"{f.datei}:{f.zeile} [{f.knoten}] {f.begriff}: weder Brett noch Grund")
     for datei, nr, kennung, bild in marken():
+        if kennung.startswith("fund."):
+            continue  # lose Seiten prüft fundbrett.py gegen funde.json
         b = beispiele.get(kennung)
         if not b or bild >= len(b["bilder"]):
             liste.append(f"{datei}:{nr}: #brett:{kennung}.{bild} gibt es nicht")

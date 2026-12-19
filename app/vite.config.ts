@@ -80,6 +80,24 @@ function erzeugeTrainingsseiten(): Record<string, string> {
   return seiten;
 }
 
+/** Vorschau-Build eines anderen Zweigs als main (Cloudflare Workers Builds): die Beta-Fassung. */
+const BETA =
+  typeof process.env.WORKERS_CI_BRANCH === "string" && process.env.WORKERS_CI_BRANCH !== "main";
+
+/**
+ * Standardfassung des Baus (pwa/fassung.ts): ohne Angabe „voll“; APP_FASSUNG=spiel baut die eigene
+ * Spielseite Chessfare (npm run build:chessfare, docs/spiel/CHESSFARE_WEB.md, Wunsch des Autors
+ * 3.12.2026). Ein Tippfehler bricht den Bau ab, statt still die Buch-App zu bauen.
+ */
+function standardfassung(): Fassung {
+  const wert = process.env.APP_FASSUNG ?? "voll";
+  if (wert === "voll" || wert === "buch" || wert === "spiel") return wert;
+  throw new Error(`APP_FASSUNG „${wert}“ unbekannt (erlaubt: voll, buch, spiel)`);
+}
+const FASSUNG = standardfassung();
+/** Beta-Bau oder lokal BETA_TEILE=1: Bausteine und Seiten nur für die Beta (betateile.ts). */
+const BETA_BAU = BETA || process.env.BETA_TEILE === "1";
+
 /**
  * Die Seiten der Website (Entscheidung 15.10.2026): die statische Startseite des Buches unter /,
  * der Installationsteil für den QR-Code, die App unter /app/, Impressum und Datenschutz; seit
@@ -99,6 +117,8 @@ const SEITEN = {
   datenschutzEnglisch: "en/datenschutz/index.html",
   // Seit R57 (24.10.2026) das Dashboard des Autors, hinter Cloudflare Access.
   admin: "admin/index.html",
+  // Abholseite des E-Books (19.12.2026) nur, wo auch die Kaufkarte steht (betateile.ts).
+  ...(teilImBau("ebookkauf", BETA_BAU, FASSUNG) ? { ebook: "ebook/index.html" } : {}),
   ...erzeugeTrainingsseiten(),
 };
 
@@ -127,7 +147,7 @@ function liesTexte(sprache: Seitensprache): Record<string, string> {
  * E-Book-Kauf, betateile.ts) bleiben in anderen Bauten leer.
  */
 function liesTeil(name: string, sprache: Seitensprache): string {
-  if (!teilImBau(name, BETA || process.env.BETA_TEILE === "1", FASSUNG)) return "";
+  if (!teilImBau(name, BETA_BAU, FASSUNG)) return "";
   const eigen = new URL(`${name}.${sprache}.html`, TEILE);
   const datei = existsSync(eigen) ? eigen : new URL(`${name}.html`, TEILE);
   return readFileSync(datei, "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
@@ -245,22 +265,6 @@ function ohneOrtWasm(): Plugin {
     },
   };
 }
-
-/** Vorschau-Build eines anderen Zweigs als main (Cloudflare Workers Builds): die Beta-Fassung. */
-const BETA =
-  typeof process.env.WORKERS_CI_BRANCH === "string" && process.env.WORKERS_CI_BRANCH !== "main";
-
-/**
- * Standardfassung des Baus (pwa/fassung.ts): ohne Angabe „voll“; APP_FASSUNG=spiel baut die eigene
- * Spielseite Chessfare (npm run build:chessfare, docs/spiel/CHESSFARE_WEB.md, Wunsch des Autors
- * 3.12.2026). Ein Tippfehler bricht den Bau ab, statt still die Buch-App zu bauen.
- */
-function standardfassung(): Fassung {
-  const wert = process.env.APP_FASSUNG ?? "voll";
-  if (wert === "voll" || wert === "buch" || wert === "spiel") return wert;
-  throw new Error(`APP_FASSUNG „${wert}“ unbekannt (erlaubt: voll, buch, spiel)`);
-}
-const FASSUNG = standardfassung();
 
 /**
  * Im Spielbau: / zeigt die Spielseite Chessfare, /app/ heißt Chessfare (src/startseite/spielbau.ts).

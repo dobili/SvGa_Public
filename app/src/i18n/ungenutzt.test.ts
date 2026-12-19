@@ -28,6 +28,7 @@ const SEITEN = [
   "admin/index.html",
   "datenschutz/index.html",
   "impressum/index.html",
+  "ebook/index.html",
 ];
 /** Kürzere Anfänge zusammengesetzter Schlüssel („t.“) sagen nichts; sie zählen nicht. */
 const KUERZESTER_ANFANG = 3;

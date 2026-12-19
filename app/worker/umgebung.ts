@@ -33,6 +33,16 @@ export interface Dateien {
   fetch(anfrage: Request): Promise<Response>;
 }
 
+/** Ein Objekt im Dateispeicher (Cloudflare R2), nur was der Worker braucht. */
+export interface Speicherobjekt {
+  arrayBuffer(): Promise<ArrayBuffer>;
+}
+
+/** Der Dateispeicher für das E-Book (R2-Bucket, Bindung EBOOK_DATEIEN). */
+export interface Dateispeicher {
+  get(schluessel: string): Promise<Speicherobjekt | null>;
+}
+
 /** Hält den Worker am Leben, bis eine Nebenaufgabe (etwa eine Mail) fertig ist. */
 export interface Ausfuehrung {
   waitUntil(versprechen: Promise<unknown>): void;
@@ -47,6 +57,10 @@ export interface Ausfuehrung {
  * - BERICHT_SCHLUESSEL (Secret): ohne ihn nimmt /api/bericht nichts an.
  * - TURNSTILE_SECRET (Secret): mit ihm verlangt /api/melden einen gültigen Turnstile-Nachweis.
  * - RESEND_KEY, MAIL_AN, MAIL_VON (Secrets): mit ihnen gehen Mails an den Autor.
+ * - E-Book (worker/ebook.ts, 19.12.2026): PAYHIP_SCHLUESSEL (Secret, API-Schlüssel von Payhip),
+ *   EBOOK_PRODUKT (Produktkennung bei Payhip), EBOOK_DATEIEN (R2-Bucket mit dem EPUB),
+ *   EBOOK_DATEI (Name darin, Vorgabe schach-von-grund-auf.epub), EBOOK_PROBE ("1" auf der Beta:
+ *   Probekäufe mit Probedatei).
  */
 export interface Umgebung {
   ASSETS: Dateien;
@@ -58,6 +72,11 @@ export interface Umgebung {
   RESEND_KEY?: string;
   MAIL_AN?: string;
   MAIL_VON?: string;
+  PAYHIP_SCHLUESSEL?: string;
+  EBOOK_PRODUKT?: string;
+  EBOOK_DATEIEN?: Dateispeicher;
+  EBOOK_DATEI?: string;
+  EBOOK_PROBE?: string;
 }
 
 /** Antwort als JSON mit Statuscode; nie zwischenspeichern. */

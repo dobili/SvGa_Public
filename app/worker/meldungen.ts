@@ -82,12 +82,19 @@ export async function hash(text: string): Promise<string> {
 /**
  * Zählt eine Meldung des Absenders in der laufenden Stunde; false, wenn er schon genug geschickt
  * hat. Der Schlüssel ist ein Hash aus IP-Adresse und Tag, damit kein Absender wiederzuerkennen
- * ist. Alte Stunden werden dabei gelöscht.
+ * ist. Alte Stunden werden dabei gelöscht. Andere Zähler (etwa das Abholen des E-Books) geben
+ * eine eigene Grenze und einen Vorsatz mit, damit sie nicht mit den Meldungen zusammenzählen.
  */
-export async function darfMelden(env: Umgebung, ip: string, jetzt: Date): Promise<boolean> {
+export async function darfMelden(
+  env: Umgebung,
+  ip: string,
+  jetzt: Date,
+  grenze = MELDUNGEN_JE_STUNDE,
+  vorsatz = "",
+): Promise<boolean> {
   const tag = jetzt.toISOString().slice(0, "JJJJ-MM-TT".length);
   const stunde = jetzt.toISOString().slice(0, "JJJJ-MM-TTTHH".length);
-  const schluessel = await hash(`${ip}|${tag}`);
+  const schluessel = await hash(`${vorsatz}${ip}|${tag}`);
   const db = env.ADMIN_DB;
   await db.batch([
     db.prepare("DELETE FROM drossel WHERE stunde < ?").bind(tag),
@@ -102,7 +109,7 @@ export async function darfMelden(env: Umgebung, ip: string, jetzt: Date): Promis
     .prepare("SELECT anzahl FROM drossel WHERE schluessel = ? AND stunde = ?")
     .bind(schluessel, stunde)
     .first<{ anzahl: number }>();
-  return (zeile?.anzahl ?? 0) <= MELDUNGEN_JE_STUNDE;
+  return (zeile?.anzahl ?? 0) <= grenze;
 }
 
 const TURNSTILE_PRUEFUNG = "https://challenges.cloudflare.com/turnstile/v0/siteverify";

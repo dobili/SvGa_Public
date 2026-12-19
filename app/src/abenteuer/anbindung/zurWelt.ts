@@ -11,12 +11,15 @@
  * (spielsitzung.ts): Wer die Partie aus der App öffnete (Reiter „Spielen“, nach „Zurück zur
  * App“) oder nach einem Neustart der App in der Partie stand, landete nach „Weiter“ sonst im
  * Hauptmenü, beim Neustart sogar erst im Startbild, statt in der Welt, die das Ergebnis zeigt.
+ * Nach einem Neustart kann „Weiter“ schon da sein, bevor die Nutzerdaten aus IndexedDB geladen
+ * sind; der Rückweg wartet dann auf das Laden, sonst sähe er keinen Stand und merkte nichts (CI
+ * 19.12.2026, abenteuer-platzwechsel.spec.ts, nur unter Last: der Tab landete im Startbild).
  * Abhängigkeiten: app/navigationsKontext.ts, app/stapel.ts, schnittstelle/modul.ts,
  * speicher/speicher.ts, spielsitzung.ts, speicherplaetze.ts.
  */
 import { useNavigation } from "../../app/navigationsKontext";
 import type { Stapel } from "../../app/stapel";
-import { speicherzustand } from "../../speicher/speicher";
+import { lade, speicherzustand } from "../../speicher/speicher";
 import { ANSICHT_ABENTEUER } from "../schnittstelle/modul";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { platzkennung } from "./speicherplaetze";
@@ -46,12 +49,20 @@ export function merkeWegInDieWelt(stand: Abenteuerstand | null): void {
   if (stand) merkeSitzung(platzkennung(stand));
 }
 
-/** Rückruf für den Knopf „Weiter“ von Partiehülle und Aufgabenrunde (siehe wegZurWelt). */
+/**
+ * Rückruf für den Knopf „Weiter“ von Partiehülle und Aufgabenrunde (siehe wegZurWelt).
+ * Sonderfall: Vor dem Laden der Nutzerdaten (Neustart, schneller Tipp) wartet er auf das Laden;
+ * `lade` scheitert nie (Fehler stehen im Zustand), danach geht es in jedem Fall weiter.
+ */
 export function useZurWelt(): () => void {
   const { stapel, zurueck, ersetze } = useNavigation();
-  return () => {
+  const weiter = () => {
     merkeWegInDieWelt(speicherzustand().daten.abenteuer);
     if (wegZurWelt(stapel) === "zurueck") zurueck();
     else ersetze({ bildschirm: "zusatz", kennung: ANSICHT_ABENTEUER });
+  };
+  return () => {
+    if (speicherzustand().geladen) weiter();
+    else void lade().then(weiter);
   };
 }

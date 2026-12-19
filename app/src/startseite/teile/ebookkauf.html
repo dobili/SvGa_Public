@@ -4,7 +4,8 @@
   lädt weiter nichts von fremden Servern (Datenschutz „Keine eingebundenen Inhalte“, CSP); erst
   der Klick führt zu Payhip, wo bezahlt und heruntergeladen wird. Preis und Produktlink stehen in
   de.json (startseite.ebook.*). Der Preis muss dem E-Book-Preis bei allen anderen Händlern
-  gleichen (Buchpreisbindung je Ausgabe).
+  gleichen (Buchpreisbindung je Ausgabe). Abgeholt wird das Buch mit persönlichem Vermerk auf
+  /ebook/ (worker/ebook.ts, weicher Kopierschutz, Wunsch des Autors 19.12.2026).
 -->
 <section class="karte" aria-labelledby="ebook-titel" data-testid="ebook">
   <h2 id="ebook-titel" class="karte-titel">{{startseite.ebook.titel}}</h2>
@@ -18,4 +19,5 @@
     >{{startseite.ebook.kaufen}}</a
   >
   <p class="hinweis">{{startseite.ebook.hinweis}}</p>
+  <p><a href="/ebook/" data-testid="ebook-abholen-link">{{startseite.ebook.abholen}}</a></p>
 </section>

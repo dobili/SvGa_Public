@@ -825,7 +825,7 @@
       ],
       "enden": ["rand", "rand"],
       "story": true,
-      "halt": [51, 22],
+      "halt": [49, 22],
       "bilder": ["bus_6"],
       "piste": true
     },
@@ -838,7 +838,7 @@
       ],
       "enden": ["rand", "rand"],
       "story": true,
-      "halt": [51, 22],
+      "halt": [49, 22],
       "bilder": ["bus_6"],
       "piste": true
     }

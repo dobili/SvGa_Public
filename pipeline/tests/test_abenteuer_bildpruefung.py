@@ -62,3 +62,14 @@ def test_hochgeladenes_png_zaehlt_und_wird_umgewandelt(tmp_path: Path) -> None:
     lage = pruefe(privat, dialoge, (daten,))
     assert lage.fehlend == []
     assert "`einzug-fahrt`: wird beim Bau umgewandelt" in bericht(lage)
+
+
+def test_sprachfassung_zaehlt_zum_grundbild(tmp_path: Path) -> None:
+    """``sternen-himmel.en.webp`` gehört zum benutzten ``sternen-himmel``, ``alt.en`` nicht."""
+    dialoge, daten, privat = aufbau(tmp_path)
+    bilder = privat / "spiel" / "bilder"
+    lege_bild(bilder, "sternen-himmel.en.webp", (1024, 768))
+    lege_bild(bilder, "alt.en.webp", (1024, 768))
+    lage = pruefe(privat, dialoge, (daten,))
+    assert "sternen-himmel.en" not in lage.ungenutzt
+    assert "alt.en" in lage.ungenutzt

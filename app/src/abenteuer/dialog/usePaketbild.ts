@@ -5,20 +5,25 @@
  * Warum eine eigene Datei: Beide Ansichten brauchen dasselbe Laden mit Merkliste; eine Datei mit
  * Komponenten soll nur Komponenten ausgeben (schnelles Neuladen beim Entwickeln).
  * Die Merkliste gilt bis zur nächsten Änderung am Paket (paket/paketmerker.ts, Befund 25.11.2026).
- * Abhängigkeiten: paket/paketlader.ts, paket/paketmerker.ts.
+ * Bilder mit Schrift haben eine Fassung je Sprache (`<name>.en.webp`, dialog/bildsprache.ts).
+ * Abhängigkeiten: paket/paketlader.ts, paket/paketmerker.ts, dialog/bildsprache.ts.
  */
 import { useEffect, useState } from "react";
 import { paketdateiAlsAdresseOderNull } from "../paket/paketlader";
 import { paketmerkliste, usePaketstand } from "../paket/paketmerker";
+import { spielsprache } from "../texte/texte";
+import { ladeInSprache } from "./bildsprache";
 
 /** Einmal geladene Bilder (null: fehlt im Paket), damit ein zweites Zeigen nicht neu lädt. */
 const geladen = paketmerkliste<Promise<string | null>>();
 
 function lade(pfad: string): Promise<string | null> {
-  let adresse = geladen.get(pfad);
+  const sprache = spielsprache();
+  const schluessel = `${sprache}:${pfad}`;
+  let adresse = geladen.get(schluessel);
   if (!adresse) {
-    adresse = paketdateiAlsAdresseOderNull(pfad);
-    geladen.set(pfad, adresse);
+    adresse = ladeInSprache(pfad, sprache, paketdateiAlsAdresseOderNull);
+    geladen.set(schluessel, adresse);
   }
   return adresse;
 }

@@ -105,6 +105,13 @@ describe("Story-Fahrten: Türfelder", () => {
     // Neben der Mitte vor schräg dahinter: Felder entlang hinter dem Gleis zählen erst später.
     const hinterGleisSchraeg = (x: number, y: number) => y >= 5 || (y === 3 && x !== 27);
     expect(tuerfelder(f, 1, hinterGleisSchraeg)).toEqual([{ x: 27, y: 5 }]);
+    // Hinter dem Gleis begehbarer Sand (Spielfoto 19.12.2026): Die Seite des Helden gewinnt.
+    const morgenzug: Fahrzeug = { ...f, route: { ...f.route, art: "zug" } };
+    expect(tuerfelder(morgenzug, 1, () => true, { x: 28, y: 6 })).toEqual([{ x: 27, y: 5 }]);
+    expect(tuerfelder(morgenzug, 1, () => true, { x: 27, y: 1 })).toEqual([{ x: 27, y: 3 }]);
+    expect(tuerfelder(morgenzug, 1, () => true)).toEqual([{ x: 27, y: 3 }]);
+    // Bus: Tür bleibt rechts zum Gehweg, wo auch immer der Held steht.
+    expect(tuerfelder(f, 1, () => true, { x: 28, y: 6 })).toEqual([{ x: 27, y: 3 }]);
     // Zug mit Gleisbett (Port Delacroix): Rand und Bett gesperrt, Bank auf dem Bahnsteig.
     const zug = fahrzeug(
       route([

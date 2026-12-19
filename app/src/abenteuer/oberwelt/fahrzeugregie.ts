@@ -13,10 +13,12 @@
  */
 import Phaser from "phaser";
 import { blendeFigur } from "./figurblende";
-import { tuerfelder, type Fahrzeugauftrag } from "./fahrzeugauftrag";
+import { schrittInsFahrzeug, tuerfelder, type Fahrzeugauftrag } from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import { fusskachel } from "./heldkoerper";
 import { stelle } from "./stellschicht";
 import type { Fahrzeug } from "./verkehr";
+import { zugschritt } from "./zugtuer";
 
 /** Länger wartet kein Dialog auf ein Fahrzeug (ms): danach geht es ohne weiter. */
 const FRIST_MS = 20_000;
@@ -49,6 +51,19 @@ function warte(buehne: Fahrzeugbuehne, fertig: () => boolean): Promise<boolean> 
   });
 }
 
+/** Art der Route, deren Fahrzeug mit Schritt ein- und aussteigen lässt (zugtuer.ts). */
+const ZUG = "zug";
+
+/** Sprite einer Person: Held, Figur der Karte oder Begleiter („gefolge:…“), sonst null. */
+function figurZu(z: Fuehrungszugang, wer: string): Phaser.GameObjects.Sprite | null {
+  if (wer === "held") return z.held;
+  const k = z.szene.children.getByName(wer) ?? z.szene.children.getByName(`gefolge:${wer}`);
+  return k instanceof Phaser.GameObjects.Sprite ? k : null;
+}
+
+/** Feld unter den Füßen des Helden: Die Tür öffnet zu seiner Seite (fahrzeugauftrag.ts tuerfelder). */
+const heldfeld = (z: Fuehrungszugang) => fusskachel(z.held, z.kachel);
+
 /** Begehbar für das Aussteigen: Standkacheln der Wege, sonst die freien Kacheln (fuehrungsschicht.ts). */
 const tuerfrei = (z: Fuehrungszugang) => (x: number, y: number) => (z.weg ?? z.frei)(x, y);
 
@@ -67,12 +82,29 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   if (!(await warte(b, () => steht() || abgebrochen())))
     return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
   if (abgebrochen()) return;
-  tuerfelder(f, a.personen.length, tuerfrei(z)).forEach((feld, i) => {
-    const wer = a.personen[i] ?? "";
-    stelle(z, { wer, feld, liegt: false });
-    if (wer === "held") return void z.held.setAlpha(1).setData(EINGESTIEGEN, false);
-    blendeFigur(z.szene, wer, 1);
-  });
+  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z));
+  const zug = f.route.art === ZUG;
+  await Promise.all(
+    felder.map((feld, i) => {
+      const wer = a.personen[i] ?? "";
+      stelle(z, { wer, feld, liegt: false });
+      if (wer === "held") z.held.setData(EINGESTIEGEN, false);
+      // Zug: aus dem Wagen auf das Türfeld (zugtuer.ts); sonst an der Tür einblenden.
+      const figur = zug ? figurZu(z, wer) : null;
+      if (figur)
+        return zugschritt(
+          z.szene,
+          figur,
+          schrittInsFahrzeug(f, feld),
+          z.kachel,
+          false,
+          wer === "held",
+        );
+      if (wer === "held") z.held.setAlpha(1);
+      else blendeFigur(z.szene, wer, 1);
+      return Promise.resolve();
+    }),
+  );
   // Die Tür liegt oft hinter dem Wagenbild (Gehweg oben): Wer aussteigt, kommt zum Helden hervor
   // (Probe Ironwood, 12.12.2026: Juno blieb hinter dem Fernbus unsichtbar).
   if (a.personen.includes("held")) return;
@@ -84,7 +116,7 @@ async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   const verkehr = b.verkehr;
   const f = verkehr?.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
   if (!verkehr || !f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
-  const felder = tuerfelder(f, a.personen.length, tuerfrei(z));
+  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z));
   await Promise.all(
     a.personen.map((wer, i) =>
       fuehre(z, {
@@ -93,11 +125,28 @@ async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
       }),
     ),
   );
-  for (const wer of a.personen) {
-    if (wer === "held") z.held.setAlpha(0).setData(EINGESTIEGEN, true);
-    else blendeFigur(z.szene, wer, 0);
-    z.szene.children.getByName(`gefolge:${wer}`)?.setData(EINGESTIEGEN, true);
-  }
+  const zug = f.route.art === ZUG;
+  await Promise.all(
+    a.personen.map((wer, i) => {
+      if (wer === "held") z.held.setData(EINGESTIEGEN, true);
+      z.szene.children.getByName(`gefolge:${wer}`)?.setData(EINGESTIEGEN, true);
+      // Zug: vom Türfeld einen Schritt in den Wagen, dabei ausblenden (zugtuer.ts).
+      const figur = zug ? figurZu(z, wer) : null;
+      const feld = felder[i] ?? felder[0];
+      if (figur && feld)
+        return zugschritt(
+          z.szene,
+          figur,
+          schrittInsFahrzeug(f, feld),
+          z.kachel,
+          true,
+          wer === "held",
+        );
+      if (wer === "held") z.held.setAlpha(0);
+      else blendeFigur(z.szene, wer, 0);
+      return Promise.resolve();
+    }),
+  );
   verkehr.abfahrt(a.route);
   await warte(b, () => !verkehr.fahrzeuge().includes(f));
 }

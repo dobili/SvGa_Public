@@ -71,6 +71,23 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N3505. **Kein Zoom im Spiel (19.12.2026, Schach-Abenteuer, dein Wunsch):** Tippe im
       Abenteuer schnell zweimal hintereinander auf die Karte und auf das Brett: Die Seite darf nicht
       mehr vergrößern. Nach dem Verlassen des Spiels zoomt der Browser wieder wie gewohnt.
+- [ ] N3507. **Lose Seiten mit Stellung (19.12.2026, Schach-Abenteuer, dein Wunsch):** Finde eine
+      lose Seite, etwa im Graben an der Landstraße zwischen Maple Falls und Cedar Creek oder am
+      Bahndamm vor Riverton. Beim Fund zeigt der Dialog die Stellung als Brett im Spielstil, dazu
+      einen Bleistiftvermerk zur Stellung (Grundstellung: „Weiß zieht“; am Bahndamm: der schwarze
+      König steht zu früh in der Mitte). Nirgends steht ein Buchtitel, ein Kapitel oder eine
+      Abbildungsnummer, und es gibt keinen Knopf „Im Buch nachlesen“. Passen Stellungen und Sätze?
+- [ ] N3508. **Der Wanderer kommentiert die Stellung (19.12.2026, Schach-Abenteuer):** Bring dem
+      Wanderer am Seeufer vor der Hauptstadt gefundene Seiten. Er sagt zu jeder erst etwas über den
+      Fundort und dann einen Satz zum Thema der Stellung, die dabei als Brett erscheint (etwa „Ein
+      Springer, König und Dame zugleich …“). Klingen die Sätze nach ihm?
+- [ ] N3509. **Altes Buch in der Lobby von Silicon Bay (19.12.2026, Schach-Abenteuer, deine
+      Idee):** Unter dem Empfang steht eine zweite, kleine Vitrine. „Ansehen“ zeigt ein Bild und
+      sagt: ein altes Lederbuch über Schach, Besitzer unbekannt, es fehlen Seiten. Hast du schon
+      lose Seiten gefunden, sagt Ambrose einmal etwas dazu. Ist die Verbindung leise genug?
+- [ ] N3510. **Die Sammlung des Wanderers im Finale (19.12.2026, Schach-Abenteuer, deine Idee):**
+      Nach dem Finale überreicht der Wanderer das gebundene Buch; ein Bild zeigt es mit deinem Cover
+      auf dem Deckel. Der Text nennt keinen Titel. Passt das?
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood

@@ -1,4 +1,4 @@
-Stand: 19.12.2026 mittags (Haupt-Chat): **0.4.1** auf main und beta, Arbeit des App-Hauptchats:
+Stand: 19.12.2026 mittags (Haupt-Chat): **0.4.1** auf beta (main bleibt 0.4.0 bis zum Paket Buchseiten, Wunsch des Autors), Arbeit des App-Hauptchats:
 englische App „Chess from the Ground Up“ ohne Sprachfrage auf der englischen Domain, Impressum
 und Datenschutz auf Englisch, kein Browser-Zoom im Vollbild des Spiels, Auslöser rückt beim
 Versetzen einer Figur mit (Juno im Clubraum). Testpunkte N3504 bis N3506.

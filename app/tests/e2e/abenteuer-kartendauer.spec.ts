@@ -105,6 +105,10 @@ async function partieMitDeck(seite: Page): Promise<void> {
   await seite.getByTestId("abenteuer-deck-los").click();
   await expect(seite.getByTestId("abenteuer-kartenleiste")).toBeVisible({ timeout: 30000 });
   const angaben = { deck: DECK, fen: STELLUNG };
+  // Erst die App verlassen, dann schreiben: Sonst speichert die laufende App ihren Stand danach
+  // noch einmal und überschreibt das Deck (Lauf in Actions 19.12.2026: 1 statt 5 Karten im Fächer).
+  // Die Lizenzdatei liegt auf derselben Herkunft, also mit derselben IndexedDB.
+  await seite.goto("/lizenzen/gpl-3.0.txt");
   await expect.poll(() => seite.evaluate(setzePartieImBrowser, angaben)).toBe(true);
   await seite.goto("/app/#abenteuer");
   await seite.reload();
@@ -166,7 +170,32 @@ async function ziehe(seite: Page): Promise<void> {
       return;
     }
   }
+  // Keiner der festen Züge geht (die Antworten des Bots sind offen, Lauf in Actions 19.12.2026):
+  // irgendeine eigene Figur mit einem Zielfeld ziehen.
+  if (await zieheIrgendwie(seite, vorher, bild)) {
+    await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
+    return;
+  }
   throw new Error("Kein Zug ging");
+}
+
+/** Probiert jede weiße Figur und ihr erstes Zielfeld; true, sobald sich das Brett ändert. */
+async function zieheIrgendwie(
+  seite: Page,
+  vorher: string,
+  bild: () => Promise<string>,
+): Promise<boolean> {
+  const figuren = seite.getByRole("button", { name: /^[a-h][1-8], .+ \(Weiß\)$/ });
+  const anzahl = await figuren.count();
+  for (let i = 0; i < anzahl; i += 1) {
+    await figuren.nth(i).click();
+    const ziele = seite.getByRole("button", { name: /^[a-h][1-8]$/ });
+    if ((await ziele.count()) === 0) continue;
+    await ziele.first().click();
+    await seite.waitForTimeout(300);
+    if ((await bild()) !== vorher) return true;
+  }
+  return false;
 }
 
 test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page }) => {

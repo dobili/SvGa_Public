@@ -134,6 +134,18 @@ function hindernis(f: Fahrzeug, belegt: Belegt, bis: number): number | null {
 }
 
 /**
+ * Wartet das Fahrzeug im Stand auf dieses Feld (meist das des Helden)? Dann sperrt sein Körper den
+ * Helden nicht (verkehrsschicht.ts): Sonst stünde der Held vor dem Wagen und der Wagen vor ihm
+ * (Wegsperre S17 am Diner, die Autobahn liegt auf dem Weg zum Rand; CI 0.4.3, 19.12.2026).
+ * Beispiel: Pkw steht, Held 2 Felder vor der Front → ja; Pkw fährt → nein.
+ */
+export function wartetAufFeld(f: Fahrzeug, feld: Feld): boolean {
+  if (f.tempo > 0) return false;
+  const gleich = (x: number, y: number) => x === feld.x && y === feld.y;
+  return hindernis(f, gleich, f.laenge / 2 + VORSCHAU + 1) !== null;
+}
+
+/**
  * Notbremse (Wunsch des Autors 12.12.2026, „niemand wird überfahren“): Wer kurz vor der Front auf die
  * Fahrbahn tritt (Statist, Tier, Figur im Tagesablauf), wäre im Bremsweg. Die Front bleibt immer
  * mindestens ein Feld vor dem belegten Feld (dessen Rand liegt ein halbes Feld vor seiner Mitte);

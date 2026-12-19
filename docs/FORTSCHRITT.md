@@ -1,3 +1,9 @@
+Stand: 19.12.2026 nachmittags (Haupt-Chat): **0.4.2** auf beta und main, Go des Autors („Bitte
+alles auf Main“). Paket Buchseiten: 13 lose Seiten mit je einer Stellung als ausgerissene Buchseite
+(A4, unleserliche Zeilen, Bleistiftvermerk), Kommentar des Wanderers, Lederbuch-Vitrine in der Lobby
+von Silicon Bay, Szenenbild „Sammlung des Wanderers“ (Fassung k2, Cover deutsch und englisch,
+Sprachwahl der Szenenbilder). Testpunkte N3507 bis N3510.
+
 Stand: 19.12.2026 mittags (Haupt-Chat): **0.4.1** auf beta (main bleibt 0.4.0 bis zum Paket Buchseiten, Wunsch des Autors), Arbeit des App-Hauptchats:
 englische App „Chess from the Ground Up“ ohne Sprachfrage auf der englischen Domain, Impressum
 und Datenschutz auf Englisch, kein Browser-Zoom im Vollbild des Spiels, Auslöser rückt beim

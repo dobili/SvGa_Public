@@ -73,8 +73,9 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       mehr vergrößern. Nach dem Verlassen des Spiels zoomt der Browser wieder wie gewohnt.
 - [ ] N3507. **Lose Seiten mit Stellung (19.12.2026, Schach-Abenteuer, dein Wunsch):** Finde eine
       lose Seite, etwa im Graben an der Landstraße zwischen Maple Falls und Cedar Creek oder am
-      Bahndamm vor Riverton. Beim Fund zeigt der Dialog die Stellung als Brett im Spielstil, dazu
-      einen Bleistiftvermerk zur Stellung (Grundstellung: „Weiß zieht“; am Bahndamm: der schwarze
+      Bahndamm vor Riverton. Beim Fund erscheint die Seite selbst: hochkant im A4-Format, mit
+      ausgerissener Bindungskante, unleserlichen verblichenen Zeilen, dem Brett im Spielstil und
+      einem Bleistiftvermerk zur Stellung; darunter das Fenster mit „Weiter“ (Grundstellung: „Weiß zieht“; am Bahndamm: der schwarze
       König steht zu früh in der Mitte). Nirgends steht ein Buchtitel, ein Kapitel oder eine
       Abbildungsnummer, und es gibt keinen Knopf „Im Buch nachlesen“. Passen Stellungen und Sätze?
 - [ ] N3508. **Der Wanderer kommentiert die Stellung (19.12.2026, Schach-Abenteuer):** Bring dem

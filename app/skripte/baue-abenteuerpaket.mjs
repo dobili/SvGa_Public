@@ -133,6 +133,7 @@ async function baueFigurenboegen() {
  * privaten Ordner bilder/, Gruppe grafik; dazu PNG und JPG, die der Autor selbst hochlädt (seit
  * 20.11.2026, skripte/grossbilder.mjs). Ohne Ordner nichts; die Dialogzeile erscheint dann ohne Bild.
  * Sie laden nach dem Start im Hintergrund (Feld hintergrund, Auftrag „Größe und Startzeit“, 20.11.2026).
+ * Sprachfassungen (`<name>.en.webp` oder `.en.png`, dialog/bildsprache.ts) kommen ebenso mit.
  */
 async function kopiereBilder() {
   const quelle = join(PRIVAT, "bilder");

@@ -542,7 +542,12 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
 {not nachtImLesesaal and not endeAkt1Gesehen: You're not going back yet. You two are the advance party. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Ride to Maple Falls]
-    The bus pulls up to the stop. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    {
+    - teamAngekommen and not endeAkt1Gesehen:
+        The bus is still waiting in the bay. Mr. Kettering opens the door for you. #sprecher:erzaehler #schwenk:bushaltestelle
+    - else:
+        The bus pulls up to the stop. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    }
     You get on. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
     The bus rolls along the country road. Behind you the cedars grow smaller. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")

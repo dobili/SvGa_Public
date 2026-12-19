@@ -811,11 +811,6 @@
       "feld": [2, 34]
     },
     {
-      "moebel": "fz11SchulbusRechts",
-      "feld": [33, 23],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "cc8HeckeSenkrecht",
       "feld": [0, 24],
       "bauteil_ok": true
@@ -1501,6 +1496,7 @@
       ],
       "enden": ["rand", "rand"],
       "story": true,
+      "steht": "teamAngekommen und nicht endeAkt1Gesehen",
       "halt": [35, 26],
       "bilder": ["bus_2"]
     }

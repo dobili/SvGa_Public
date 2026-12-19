@@ -546,7 +546,14 @@ Auf dem Fahrplan steht Maple Falls. Der Bus wartet, der Motor tuckert im Leerlau
 {not nachtImLesesaal and not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Nach Maple Falls fahren]
-    Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    // Bus in Cedar Creek (19.12.2026): Nach der Ankunft des Teams steht der Bus schon in der Busbucht
+    // (Route „bus“ mit `steht` in der Samstagsfassung); dann fährt er nicht noch einmal an.
+    {
+    - teamAngekommen and not endeAkt1Gesehen:
+        Der Bus steht noch in der Busbucht. Mr. Kettering öffnet dir die Tür. #sprecher:erzaehler #schwenk:bushaltestelle
+    - else:
+        Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    }
     Du steigst ein. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
     Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")

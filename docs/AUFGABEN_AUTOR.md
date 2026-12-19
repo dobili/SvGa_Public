@@ -99,6 +99,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       ein, Mr. Kettering, Coach und Sam steigen aus. Nach dem Neuladen steht der Bus in der Busbucht.
       Auch in Ironwood, im Park von Maple Falls und in Port Delacroix steht kein fester Bus oder Zug
       mehr; der Zug in Port Delacroix fährt beim Abschied ein und bleibt danach am Bahnsteig.
+- [ ] N3513. **Neue Busse und Lastwagen (19.12.2026, Schach-Abenteuer, deine Wahl):** Schulbus
+      (in sechs Farben), Fernbus (weiß mit grünem Band) und Lastwagen (grünes Führerhaus) sind
+      schlank und lang und passen in die Spur. In Cedar Creek hält der gelbe Schulbus gerade an der
+      Haltestelle, in Ghost Town zwei Felder früher als bisher. Am Diner kommst du an wartenden
+      Autos vorbei. In Desert Springs steigt Mama am Bahnsteig aus. Passt das im Spiel?
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood

@@ -1,3 +1,8 @@
+Stand: 19.12.2026 nachts (Haupt-Chat): **0.4.4** für beta: Schulbus b2 (sechs Farben), Fernbus E,
+Lastwagen C (Wahl des Autors, Endabnahme in Mappe RzxUYKQhDLf93rXqV1jbN1), Verklemmung am Diner (S17)
+behoben, Aussteigen auf der begehbaren Seite. main bleibt 0.4.0 bis zur Freigabe. Offen: Bild vom
+Bahnsteig Port Delacroix für den Autor (S4), Entscheidung Bahnsteigfeld. Testpunkt N3513.
+
 Stand: 19.12.2026 abends (Haupt-Chat): **0.4.3** für beta: fahrende Autos in echter Größe (S4),
 Busankunft Cedar Creek mit Fahrzeug statt Möbel, feste Busse und Züge entfernt, Werkzeug
 festesverkehrsmittel (S2). main bleibt 0.4.0 bis zur Freigabe. Offen: Lkw Variante C fertig

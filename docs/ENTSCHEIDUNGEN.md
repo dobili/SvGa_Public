@@ -10234,3 +10234,10 @@ vorerst wie heute; die neuen Bilder hatten die falsche Perspektive (reines Profi
 schräg oben mit Dach), neue Varianten folgen. Feste Bus- und Zugmöbel neben einer Fahrzeugroute
 derselben Art sind entfernt (Werkzeug festesverkehrsmittel); geparkte Kulisse an Raststätte,
 Crossroads, Ironwood-Werkshof und Capital Arena bleibt.
+
+Ergänzung (19.12.2026 abends, Mappen 94eW3vuq9aQrhD4DGH8cXM und RzxUYKQhDLf93rXqV1jbN1): Schulbus
+b2 (von Gemini nach dem heutigen Schulbus gezeichnet) in allen sechs Busfarben per Farbtausch,
+Fernbus E, Lastwagen C; Endabnahme „so auf beta“. Fahrzeugregeln: Wer stehend auf den Helden wartet,
+lässt ihn vorbei (S17 am Diner), ein Fahrzeug am eigenen Halt sperrt weiter; Fahrgäste steigen auf
+der begehbaren Seite aus. Für Fahrzeuge werden nur Haltepunkte und Fahrwege geändert, nie die Karte
+(Wunsch des Autors); in Ghost Town hält der Bus auf (49,22).

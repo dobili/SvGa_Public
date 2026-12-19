@@ -1,0 +1,103 @@
+/*
+ * Lose Buchseite frei über der Welt (dialog/LoseSeite.tsx, Wunsch des Autors 19.12.2026): eine aus
+ * dem Buch gelöste Seite, altweiß und leicht vergilbt, links die ausgerissene Bindungskante, ein
+ * Knick quer, ein paar Stockflecken als Pixelmuster; darauf das Brett im Papierstil und der
+ * Bleistiftvermerk grau und schräg (die Pixelschrift hat keine Handschrift). Satz und „Weiter“
+ * stehen im normalen Dialogfenster darunter, nicht auf der Seite (Hinweis des Autors).
+ *
+ * Lage wie ein Großbild: hoch oben über der Welt (das Fenster liegt unten), quer in der freien
+ * Fläche neben der Textspalte (querformat.css). `position: fixed` löst die Seite aus dem rollenden
+ * Fenster, in dem sie im Baum steht.
+ *
+ * Alles aus Code, ohne Bilddatei und ohne fremde Grafik: Die beiden kleinen SVG-Muster unten sind
+ * hier geschrieben (Kante 6 × 24, Flecken 20 × 20 Pixel, je doppelt vergrößert). Die Kante
+ * schneidet eine Maske aus der Seite, damit dort die Welt durchscheint; ein Schatten ginge mit der
+ * Maske verloren, deshalb trägt ein dunklerer Saum innen die Form.
+ */
+
+.abenteuer-loseseite {
+  --seite-papier: #efe6cc;
+  --seite-vergilbt: rgba(160, 120, 50, 0.3);
+  --seite-tinte: #3b2f20;
+  --seite-bleistift: #6f6a63;
+  --seite-kante: 12px;
+  position: fixed;
+  z-index: 1;
+  top: calc(var(--sicher-oben, 0px) + var(--raster) * 2);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - var(--raster) * 4), 22rem);
+  margin: 0;
+  padding: calc(var(--raster) * 2) calc(var(--raster) * 2) calc(var(--raster) * 2)
+    calc(var(--raster) * 2 + var(--seite-kante));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--raster);
+  color: var(--seite-tinte);
+  pointer-events: none;
+  background:
+    /* Knick quer über die Seite, dunkel mit heller Kante darunter. */
+    linear-gradient(
+      to bottom,
+      transparent 37%,
+      rgba(120, 90, 40, 0.22) 37%,
+      rgba(120, 90, 40, 0.22) calc(37% + 2px),
+      rgba(255, 255, 255, 0.35) calc(37% + 2px),
+      rgba(255, 255, 255, 0.35) calc(37% + 4px),
+      transparent calc(37% + 4px)
+    ),
+    /* Ränder vergilbt, die Mitte heller. */
+    radial-gradient(ellipse at 60% 45%, transparent 45%, var(--seite-vergilbt) 100%),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges' fill='%237a5a2a'><rect x='3' y='2' width='2' height='1' fill-opacity='0.18'/><rect x='4' y='3' width='1' height='1' fill-opacity='0.14'/><rect x='13' y='6' width='1' height='1' fill-opacity='0.16'/><rect x='9' y='14' width='2' height='2' fill-opacity='0.1'/><rect x='10' y='15' width='1' height='1' fill-opacity='0.12'/><rect x='16' y='15' width='1' height='1' fill-opacity='0.18'/><rect x='1' y='11' width='1' height='1' fill-opacity='0.12'/><rect x='11' y='1' width='1' height='1' fill-opacity='0.1'/><rect x='6' y='17' width='1' height='1' fill-opacity='0.16'/><rect x='18' y='8' width='1' height='2' fill-opacity='0.08'/></svg>")
+      0 0 / 40px 40px repeat,
+    var(--seite-papier);
+  box-shadow: inset 0 0 0 2px rgba(120, 90, 40, 0.28);
+  -webkit-mask:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 24' shape-rendering='crispEdges'><rect x='3' y='0' width='3' height='1'/><rect x='2' y='1' width='4' height='1'/><rect x='2' y='2' width='4' height='1'/><rect x='1' y='3' width='5' height='1'/><rect x='0' y='4' width='6' height='1'/><rect x='1' y='5' width='5' height='1'/><rect x='1' y='6' width='5' height='1'/><rect x='2' y='7' width='4' height='1'/><rect x='4' y='8' width='2' height='1'/><rect x='3' y='9' width='3' height='1'/><rect x='2' y='10' width='4' height='1'/><rect x='2' y='11' width='4' height='1'/><rect x='1' y='12' width='5' height='1'/><rect x='0' y='13' width='6' height='1'/><rect x='0' y='14' width='6' height='1'/><rect x='1' y='15' width='5' height='1'/><rect x='3' y='16' width='3' height='1'/><rect x='5' y='17' width='1' height='1'/><rect x='4' y='18' width='2' height='1'/><rect x='2' y='19' width='4' height='1'/><rect x='1' y='20' width='5' height='1'/><rect x='1' y='21' width='5' height='1'/><rect x='2' y='22' width='4' height='1'/><rect x='3' y='23' width='3' height='1'/></svg>")
+      left top / var(--seite-kante) 48px repeat-y,
+    linear-gradient(#000, #000) right top / calc(100% - var(--seite-kante)) 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 24' shape-rendering='crispEdges'><rect x='3' y='0' width='3' height='1'/><rect x='2' y='1' width='4' height='1'/><rect x='2' y='2' width='4' height='1'/><rect x='1' y='3' width='5' height='1'/><rect x='0' y='4' width='6' height='1'/><rect x='1' y='5' width='5' height='1'/><rect x='1' y='6' width='5' height='1'/><rect x='2' y='7' width='4' height='1'/><rect x='4' y='8' width='2' height='1'/><rect x='3' y='9' width='3' height='1'/><rect x='2' y='10' width='4' height='1'/><rect x='2' y='11' width='4' height='1'/><rect x='1' y='12' width='5' height='1'/><rect x='0' y='13' width='6' height='1'/><rect x='0' y='14' width='6' height='1'/><rect x='1' y='15' width='5' height='1'/><rect x='3' y='16' width='3' height='1'/><rect x='5' y='17' width='1' height='1'/><rect x='4' y='18' width='2' height='1'/><rect x='2' y='19' width='4' height='1'/><rect x='1' y='20' width='5' height='1'/><rect x='1' y='21' width='5' height='1'/><rect x='2' y='22' width='4' height='1'/><rect x='3' y='23' width='3' height='1'/></svg>")
+      left top / var(--seite-kante) 48px repeat-y,
+    linear-gradient(#000, #000) right top / calc(100% - var(--seite-kante)) 100% no-repeat;
+  image-rendering: pixelated;
+  animation: abenteuer-grossansicht-ein 0.4s ease-out;
+}
+
+/* Das Brett liegt direkt auf dem Papier, ohne eigenes Blatt (fundbrett.css) und ohne zweite Blende. */
+.abenteuer-loseseite > .abenteuer-brettbeispiel {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  animation: none;
+}
+
+.abenteuer-dialog-bleistift {
+  margin: 0;
+  color: var(--seite-bleistift);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  /* Quer in der freien Fläche links neben der Textspalte, so hoch, wie sie ist. */
+  .abenteuer-loseseite {
+    top: calc(var(--sicher-oben, 0px) + var(--raster));
+    bottom: calc(env(safe-area-inset-bottom) + var(--raster));
+    left: calc(env(safe-area-inset-left) + (100% - var(--textspalte) - var(--raster) * 2) / 2);
+    width: auto;
+    max-width: calc(100% - var(--textspalte) - var(--raster) * 4);
+    padding-top: var(--raster);
+    padding-bottom: var(--raster);
+    justify-content: center;
+  }
+
+  .abenteuer-loseseite .abenteuer-brettbeispiel .brett {
+    width: auto;
+    height: min(100%, calc(100dvh - var(--raster) * 10));
+    max-height: calc(100dvh - var(--raster) * 10);
+  }
+}

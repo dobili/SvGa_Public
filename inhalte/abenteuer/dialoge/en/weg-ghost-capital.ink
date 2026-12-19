@@ -432,7 +432,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         The one from the ditch by the country road. It was the first to fly off, just past Maple Falls. #sprecher:wanderer #stimmung:laechelt
-        Everything is still in its place. From here, every game is possible. #sprecher:wanderer #stimmung:nachdenklich #brett:seite00
+        Everything is still in its place. From here, every game is possible. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite00
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -443,7 +443,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Gravel in the corners. That one lay by the railway embankment, didn't it? The train surely carried it a while. #sprecher:wanderer #stimmung:laechelt
-        The king who goes for an early walk. I did it once too. Only once. #sprecher:wanderer #stimmung:nachdenklich #brett:seite01
+        The king who goes for an early walk. I did it once too. Only once. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite01
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -455,7 +455,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     - kommentiert < WANDERER_KOMMENTARE:
         // Plausibilität Nebenquests (11.12.2026): Er verliert die Seiten selbst unterwegs (wanderer_erstes); diese riss ihm der Wind auf der Fähre weg.
         Salt on the edge. The wind tore this one out of my hand on the ferry. I thought it was in the lake. #sprecher:wanderer #stimmung:laechelt
-        The bishop presses, and Black asks back with a pawn. That's how two old acquaintances talk. #sprecher:wanderer #stimmung:nachdenklich #brett:seite02
+        The bishop presses, and Black asks back with a pawn. That's how two old acquaintances talk. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite02
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -466,7 +466,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         The one from the plateau. The wind up there makes you keep every position in your head. #sprecher:wanderer #stimmung:laechelt
-        A pawn gone, open roads instead. Brave people started like that. #sprecher:wanderer #stimmung:nachdenklich #brett:seite03
+        A pawn gone, open roads instead. Brave people started like that. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite03
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -477,7 +477,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         A coffee ring. Of course, the rest stop. People who wait there like to calculate. #sprecher:wanderer #stimmung:laechelt
-        A bishop that feels too comfortable. Two pawn moves and it never gets out. #sprecher:wanderer #stimmung:nachdenklich #brett:seite04
+        A bishop that feels too comfortable. Two pawn moves and it never gets out. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite04
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -488,7 +488,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Moss on the back. Nothing dries in the bayou. I'll put it under the mattress tonight. #sprecher:wanderer #stimmung:laechelt
-        Two pawns one behind the other. They can't protect each other and get in each other's way. #sprecher:wanderer #stimmung:nachdenklich #brett:seite05
+        Two pawns one behind the other. They can't protect each other and get in each other's way. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite05
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -499,7 +499,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Red dust. That one lay under the rock arch, I can tell by the color. #sprecher:wanderer #stimmung:laechelt
-        The chains are locked. Now each side runs on its own wing, and whoever arrives first wins. #sprecher:wanderer #stimmung:nachdenklich #brett:seite06
+        The chains are locked. Now each side runs on its own wing, and whoever arrives first wins. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite06
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -510,7 +510,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         The one from the canal, and still dry. I wouldn't have expected that of it. #sprecher:wanderer #stimmung:laechelt
-        One knight, king and queen at once. A good day needs nothing more. #sprecher:wanderer #stimmung:nachdenklich #brett:seite07
+        One knight, king and queen at once. A good day needs nothing more. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite07
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -521,7 +521,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         A tire print right across the pieces. They're all still standing on their squares. #sprecher:wanderer #stimmung:laechelt
-        First the king, then the pawn. Whoever turns that around often keeps only the king. #sprecher:wanderer #stimmung:nachdenklich #brett:seite08
+        First the king, then the pawn. Whoever turns that around often keeps only the king. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite08
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -532,7 +532,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         This one took shelter in the storm cellar. Clever sheet. #sprecher:wanderer #stimmung:laechelt
-        Rook endings are almost always drawn, they say. That almost has cost me many games. #sprecher:wanderer #stimmung:nachdenklich #brett:seite09
+        Rook endings are almost always drawn, they say. That almost has cost me many games. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite09
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -543,7 +543,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Among the redwoods? Every position looks small there. Here it's big again. #sprecher:wanderer #stimmung:laechelt
-        A king chasing two pawns at once and catching neither. And in the end it's still enough. #sprecher:wanderer #stimmung:nachdenklich #brett:seite10
+        A king chasing two pawns at once and catching neither. And in the end it's still enough. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite10
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -554,7 +554,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Oil stains. This one spent the night in an old workshop. #sprecher:wanderer #stimmung:laechelt
-        The game from the opera box. White developed, Black counted pawns. #sprecher:wanderer #stimmung:nachdenklich #brett:seite11
+        The game from the opera box. White developed, Black counted pawns. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite11
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -565,7 +565,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         Still damp from the lake. I nearly gave up on it. #sprecher:wanderer #stimmung:laechelt
-        In the end you always ask the same: what's the threat, what do I want? After that, moving is easier. #sprecher:wanderer #stimmung:nachdenklich #brett:seite12
+        In the end you always ask the same: what's the threat, what do I want? After that, moving is easier. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite12
         ~ kommentiert = kommentiert + 1
     - else:
         ~ uebrig = uebrig + 1
@@ -591,9 +591,9 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     Only the water rocks at the landing now. #sprecher:erzaehler
     -> END
 }
-A sheet is stuck to a post at the landing. A loose page full of chess diagrams. #sprecher:erzaehler
+A sheet is stuck to a post at the landing. A loose page with a single chess diagram. #sprecher:erzaehler
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-A single large position in the middle. Underneath, in pencil: “What's the threat? What do I want? Only then move.” #sprecher:erzaehler #brett:seite12
+Underneath, in pencil: “What's the threat? What do I want? Only then move.” #sprecher:erzaehler #brett:fund.seite12
 ~ seite12Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite12")

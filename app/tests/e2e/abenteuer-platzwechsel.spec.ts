@@ -228,13 +228,37 @@ function stapelMitRunde(): string {
   });
 }
 
-test("„Weiter“ nach einem Neustart in einer Runde führt in die Welt, nicht ins Hauptmenü (27.11.2026)", async ({
-  page,
-  context,
-}) => {
+/** Wie lange der neue Tab seine Nutzerdaten zurückhält (ms): länger als ein Tipp auf „Weiter“. */
+const LADEN_VERZOEGERT_MS = 3000;
+
+/**
+ * Hält im Browser jedes erfolgreiche Öffnen der Datenbank um `ms` zurück (die App öffnet sie über
+ * idb mit addEventListener). So steht „Weiter“ der Runde sicher vor dem Laden der Nutzerdaten da,
+ * wie unter Last in CI (19.12.2026: der Tab landete im Startbild statt in der Welt).
+ */
+function verzoegereDatenbank(ms: number): void {
+  const oeffne = indexedDB.open.bind(indexedDB);
+  indexedDB.open = ((...angaben: Parameters<typeof oeffne>) => {
+    const anfrage = oeffne(...angaben);
+    const melde = anfrage.addEventListener.bind(anfrage);
+    anfrage.addEventListener = ((art: string, hoerer: EventListener, wahl?: boolean) =>
+      melde(
+        art,
+        art === "success" ? (e: Event) => setTimeout(() => hoerer(e), ms) : hoerer,
+        wahl,
+      )) as typeof anfrage.addEventListener;
+    return anfrage;
+  }) as typeof indexedDB.open;
+}
+
+/**
+ * „Weiter“ nach einem Neustart in einer Runde; `langsam`: Die Nutzerdaten laden erst nach dem
+ * Tipp (zurWelt.ts wartet dann auf das Laden).
+ */
+async function weiterNachNeustart(page: Page, langsam: boolean): Promise<void> {
   test.slow();
   // Ohne den Springer der App, auch in weiteren Tabs (wie abenteuer-hauptmenue.spec.ts).
-  await context.addInitScript(() => {
+  await page.context().addInitScript(() => {
     window.sessionStorage.setItem("svga.startanimation.sitzung", "ja");
   });
   await page.goto("/app/#abenteuer");
@@ -244,7 +268,8 @@ test("„Weiter“ nach einem Neustart in einer Runde führt in die Welt, nicht 
   await page.getByTestId("abenteuer-spielen").click();
   await expect(page.getByTestId("abenteuer-welt")).toBeVisible({ timeout: FRIST_MS });
   // Neustart der App (neuer Tab, leerer Sitzungsspeicher) mitten in der Runde.
-  const zweite = await context.newPage();
+  const zweite = await page.context().newPage();
+  if (langsam) await zweite.addInitScript(verzoegereDatenbank, LADEN_VERZOEGERT_MS);
   await zweite.addInitScript((stapel) => {
     window.localStorage.setItem("svga.stapel", stapel);
   }, stapelMitRunde());
@@ -254,4 +279,16 @@ test("„Weiter“ nach einem Neustart in einer Runde führt in die Welt, nicht 
   await expect(zweite.getByTestId("abenteuer-hauptmenue")).toHaveCount(0);
   await expect(zweite.getByTestId("abenteuer-startbild")).toHaveCount(0);
   await zweite.close();
+}
+
+test("„Weiter“ nach einem Neustart in einer Runde führt in die Welt, nicht ins Hauptmenü (27.11.2026)", async ({
+  page,
+}) => {
+  await weiterNachNeustart(page, false);
+});
+
+test("„Weiter“ vor dem Laden der Nutzerdaten führt auch in die Welt (CI 19.12.2026)", async ({
+  page,
+}) => {
+  await weiterNachNeustart(page, true);
 });

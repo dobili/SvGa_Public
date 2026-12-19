@@ -249,6 +249,17 @@ export function setzeEin(
 }
 
 /**
+ * Story-Fahrzeug, das beim Betreten schon am Halt steht (Routeneigenschaft `steht`, Wunsch S2
+ * 19.12.2026: Schulbus in Cedar Creek nach der Ankunft): an derselben Stelle wie nach einer
+ * Ankunft (setzeZumHalt), stehend, bis `fahreAb`. Ausgabe: das Fahrzeug, oder null (Halt besetzt).
+ */
+export function stelleAnDenHalt(v: Verkehr, r: Route, haltBei: number): Fahrzeug | null {
+  const f = setzeEin(v, r, () => false, haltBei, haltBei);
+  if (f) f.tempo = 0;
+  return f;
+}
+
+/**
  * Story-Ankunft (fahrzeugregie.ts): ein Fahrzeug, das kurz vor dem Halt außer Sicht einsetzt
  * (ANFAHRT_FELDER) und dort stehen bleibt. Ohne Halt fährt es vom Anfang bis zum Ende.
  * Beispiel: Fernbus Crossroads, Halt nach 105 Feldern → Beginn bei etwa 89, Ankunft nach 4 s.

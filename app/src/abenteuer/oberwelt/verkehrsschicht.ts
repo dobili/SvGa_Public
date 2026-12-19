@@ -42,6 +42,7 @@ import {
   neuerVerkehr,
   schrittVerkehr,
   setzeZumHalt,
+  stelleAnDenHalt,
   type Belegt,
   type Fahrzeug,
   type Sicht,
@@ -221,6 +222,10 @@ export class Verkehrsschicht {
       bogenschluessel,
     );
     this.geladen = true;
+    // Routen mit `steht` (verkehrsroute.ts): das Fahrzeug wartet schon am Halt.
+    for (const r of verkehr.routen) {
+      if (r.stehtAmHalt && r.halt) stelleAnDenHalt(verkehr, r, streckeZu(r, r.halt));
+    }
   };
 
   /** Die Bögen einer Route (eingepasst), vor dem Einpassen die geladenen. */

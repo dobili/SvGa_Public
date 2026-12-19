@@ -5,7 +5,9 @@
  * Rolle im Gesamtbild: reine Regeln für verkehr.ts (Fahrzeuge) und verkehrsschicht.ts (Phaser).
  * Der Kartenbau (pipeline/abenteuer/kartenverkehr.py) schreibt jede Route der Szene (`verkehr`)
  * als Objekt `type: "verkehr"` mit den Eigenschaften `route` („x,y;x,y;…“ in Feldern), `art`,
- * `dichte`, `tempo`, `bilder`, `takt` („min,max“ in Sekunden), `halt` („x,y“), `wenn`, `gegen`.
+ * `dichte`, `tempo`, `bilder`, `takt` („min,max“ in Sekunden), `halt` („x,y“), `wenn`, `gegen`,
+ * `steht` (Bedingung: Story-Fahrzeug steht beim Betreten am Halt; regeln/figurbedingung.ts setzt
+ * sie beim Laden auf „true“ oder entfernt sie).
  * Abhängigkeiten: achtrichtung.ts, ausloeserebene.ts (Tiledobjekt), belebung.ts (Feld).
  * Beispiel: Route [[0,21],[30,21]] → Länge 30 Felder, Lage nach 10 Feldern (10, 21), Richtung rechts.
  */
@@ -46,6 +48,8 @@ export interface Route {
   readonly gegen: number;
   /** Nur Story-Fahrten (`#fahrzeug:ROUTE>…`, fahrzeugregie.ts), kein Takt: Fernbus, Morgenzug. */
   readonly story?: boolean;
+  /** Steht beim Betreten schon am Halt, bis `#fahrzeug:ROUTE>abfahrt` (Wunsch S2, 19.12.2026). */
+  readonly stehtAmHalt?: boolean;
 }
 
 /** Lage auf der Route: Mitte in Feldern (nicht gerundet), Fahrrichtung und genauer Winkel. */
@@ -118,6 +122,7 @@ export function routeAus(o: Tiledobjekt): Route | null {
     wenn: eigenschaft(o, "wenn"),
     gegen: versatzAus(eigenschaft(o, "gegen")),
     ...(eigenschaft(o, "story") === "true" ? { story: true } : {}),
+    ...(eigenschaft(o, "steht") === "true" ? { stehtAmHalt: true } : {}),
   };
 }
 

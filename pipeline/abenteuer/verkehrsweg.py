@@ -203,6 +203,8 @@ def pruefe_eintrag(eintrag: dict, netz: dict) -> list[str]:
         befunde += [f"Gegenspur: {b}" for b in _spur(gegen, eintrag, netz, enden[::-1], boegen)]
     if "halt" in eintrag and tuple(eintrag["halt"]) not in felder:
         befunde.append(f"halt {tuple(eintrag['halt'])} liegt nicht auf der Route")
+    if "steht" in eintrag and not (eintrag.get("story") and "halt" in eintrag):
+        befunde.append("steht nur mit story und halt (Fahrzeug steht am Halt)")
     bekannt = netz.get("fahrzeuge")
     if bekannt is not None:
         teile = [t for bild in eintrag.get("bilder", []) for t in bild.split("+")]

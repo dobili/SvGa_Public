@@ -50,16 +50,50 @@ function steht(
   return wenn === undefined || erfuellt(wenn, variablen);
 }
 
+/** Wert der Eigenschaft `steht` nach der Bedingung: „true“ oder leer. */
+function stehtWert(wert: unknown, variablen: Readonly<Record<string, unknown>>): string {
+  return typeof wert === "string" && wert !== "" && erfuellt(wert, variablen) ? "true" : "";
+}
+
+/**
+ * Story-Fahrzeuge, die beim Betreten am Halt stehen (Routeneigenschaft `steht`, Wunsch S2
+ * 19.12.2026): Die Bedingung wird hier ausgewertet und als „true“ oder leer an die Route gegeben
+ * (oberwelt/verkehrsroute.ts liest nur „true“). Beispiel: steht = "teamAngekommen und nicht
+ * endeAkt1Gesehen", beides passend → „true“: Der Schulbus wartet in der Busbucht.
+ */
+function mitStehendenFahrzeugen<T extends object>(
+  karte: T,
+  variablen: Readonly<Record<string, unknown>>,
+): T {
+  const ebenen = (karte as { layers?: readonly { objects?: readonly Kartenobjekt[] }[] }).layers;
+  const hatSteht = (o: Kartenobjekt) =>
+    o.type === "verkehr" && (o.properties ?? []).some((e) => e.name === "steht");
+  if (!ebenen?.some((e) => e.objects?.some(hatSteht))) return karte;
+  const umgesetzt = ebenen.map((e) => {
+    if (!e.objects) return e;
+    const objects = e.objects.map((o) => {
+      if (!hatSteht(o)) return o;
+      const properties = (o.properties ?? []).map((p) =>
+        p.name === "steht" ? { ...p, value: stehtWert(p.value, variablen) } : p,
+      );
+      return { ...o, properties };
+    });
+    return { ...e, objects };
+  });
+  return { ...karte, layers: umgesetzt };
+}
+
 /**
  * Die Tiled-Karte ohne die Figuren und Möbel, deren Bedingung nicht gilt; sonst unverändert.
  * Beispiel: Tessa mit `wenn: "tessaStufe >= 2"` und tessaStufe = 1 → Objekt „tessa“ fehlt;
  * Möbel mit Eigenschaft wenn = "lilyGeholfen" fehlt, solange lilyGeholfen nicht gesetzt ist.
  */
 export function ohneFigurenNachBedingung<T extends object>(
-  karte: T,
+  roh: T,
   bedingungZu: (name: string) => string | undefined,
   variablen: Readonly<Record<string, unknown>>,
 ): T {
+  const karte = mitStehendenFahrzeugen(roh, variablen);
   const ebenen = (karte as { layers?: readonly { objects?: readonly Kartenobjekt[] }[] }).layers;
   if (!ebenen) return karte;
   const fehlt = ebenen.some((e) => e.objects?.some((o) => !steht(o, bedingungZu, variablen)));

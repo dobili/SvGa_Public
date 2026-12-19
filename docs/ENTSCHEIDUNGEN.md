@@ -10208,3 +10208,10 @@ Sprachlinks, die Fußzeilen und die App nutzen die Pfade aus installation.impres
 installation.datenschutzPfad. Das ersetzt die Entscheidung vom 24.10.2026 („Impressum, Datenschutz
 bleiben deutsch“). Ändert sich der deutsche Rechtstext, muss die englische Seite mitgezogen
 werden. /installieren/ bleibt deutsch (nicht beauftragt).
+
+### Buchbilder im Spiel: Wahl des Autors (19.12.2026)
+
+In der Mappe hat der Autor gewählt: Szenenbild „Sammlung des Wanderers“ Fassung C, altes Lederbuch
+Fassung A, Vitrine Fassung A. Bei C soll das Buch kleiner werden, damit es in der Perspektive etwa
+A4 hat; etwas größer ist erlaubt, damit das Cover gut zu sehen bleibt. Die korrigierte Fassung C
+und alle 13 losen Seiten sieht der Autor als Vorschau im Spiel, bevor sie eingebaut werden.

@@ -279,6 +279,12 @@ export default defineConfig({
     __VEROEFFENTLICHUNG__: JSON.stringify(process.env.VEROEFFENTLICHUNG === "1"),
     // Fassung ohne Angabe in der Adresse: „spiel“ auf der Spielseite Chessfare (APP_FASSUNG).
     __STANDARDFASSUNG__: JSON.stringify(FASSUNG),
+    // Reiter „Abenteuer“ verborgen: in der Leserfassung und im Bau von main (Frage F1, Empfehlung
+    // „verborgen lassen“, umgesetzt mit 0.4.0 am 19.12.2026). Das Spiel bleibt über /app/#abenteuer
+    // und die Aufgabenseite erreichbar; beta und Vorschauen zeigen den Reiter weiter.
+    __ABENTEUERREITER_VERBORGEN__: JSON.stringify(
+      process.env.VEROEFFENTLICHUNG === "1" || process.env.WORKERS_CI_BRANCH === "main",
+    ),
   },
   // Maia rechnet seit 0.3.39 in einem eigenen Worker (engine/maiaWorker.ts). Er lädt
   // onnxruntime-web erst bei Bedarf nach (dynamischer Import), das geht nur als ES-Modul; die

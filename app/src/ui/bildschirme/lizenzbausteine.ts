@@ -60,7 +60,9 @@ export const BAUSTEINE: readonly Lizenzbaustein[] = [
   },
   { kennung: "ortwasm", text: "/maia/LIZENZEN-onnxruntime-wasm.txt" },
   { kennung: "chessops", text: PAKETTEXTE, pakete: ["chessops"] },
-  { kennung: "ffish", text: PAKETTEXTE, pakete: ["ffish-es6"] },
+  // ffish-es6 bringt keine Lizenzdatei mit: In bausteine.txt steht nur seine Überschrift, deshalb
+  // verweist der Eintrag auf den GPL-Text selbst (Lizenzprüfung vor 0.4.0, 19.12.2026).
+  { kennung: "ffish", text: "/lizenzen/gpl-3.0.txt", pakete: ["ffish-es6"] },
   { kennung: "skaknew", text: "/lizenzen/lppl-1.3c.txt" },
   { kennung: "cburnett", text: "/lizenzen/gpl-3.0.txt" },
   { kennung: "mpchess", text: "/lizenzen/gpl-3.0.txt" },

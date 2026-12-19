@@ -10181,3 +10181,15 @@ der Elo-Schritt mit K 20. Mehr als 183 Tage zwischen zwei gewerteten Partien der
 startet den Anfang neu (Wunsch des Autors: sechs Monate, App-Öffnen zählt nicht). Gespeicherte
 Verläufe werden beim Laden nachgerechnet, soweit Partien mit Schätzung vorliegen; sonst bleibt die
 alte Zahl. Code: spiel/wertungsanfang.ts, speicher/wertungLesen.ts.
+
+### Version 0.4.0 auf main (19.12.2026)
+
+Der Autor gab am 19.12.2026 das Go: „Bring alles jetzt bitte als Version 0.4 auf Main.“ main bekommt
+den ganzen Stand von beta 0.3.227 als 0.4.0, mit dem Schach-Abenteuer. Frage F1 (sichtbar oder
+verborgen) nach der Empfehlung „verborgen lassen“: Im Bau von main (Cloudflare setzt
+WORKERS_CI_BRANCH=main) und in der Leserfassung zeigt die Leiste den Reiter „Abenteuer“ nicht
+(`__ABENTEUERREITER_VERBORGEN__`, vite.config.ts); das Spiel bleibt über `/app/#abenteuer` und die
+Aufgabenseite erreichbar, beta und Vorschauen zeigen den Reiter. Grund: Sensibilitätslesung und
+Datenschutzprüfung stehen noch aus; verborgen ist leicht zurückzubauen, sichtbar nicht. Rückbau
+auf Wunsch: nur noch VEROEFFENTLICHUNG prüfen. main baut weiter mit `npm run build` (Fassung des
+Autors, Testknöpfe nur auf dem Autorgerät).

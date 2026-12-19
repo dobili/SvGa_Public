@@ -1,3 +1,8 @@
+Stand: 19.12.2026 (Haupt-Chat): **0.4.0** auf main und beta, Go des Autors. Ganzer Stand von
+beta 0.3.227 mit dem Schach-Abenteuer. Reiter „Abenteuer“ im Bau von main verborgen (F1,
+Empfehlung, Widerspruch genügt), Spiel über /app/#abenteuer. Offen beim Autor: Q-REL1
+(GRAFIK_TOKEN für die Produktion, Update am Handy).
+
 Stand: 18.12.2026 nachts, später (Haupt-Chat): **0.3.227** auf beta, alle Prüfungen lokal grün
 (pytest 3140, vitest 5677). Marktstände neu nach Wahl des Autors (Jahrmarkt und Pinewood-Kiosk C,
 Riverton B, Obstkarren E), 2,2-mal Figurhöhe statt bis 3,5, Ware nicht auf der Markise (Körbe in

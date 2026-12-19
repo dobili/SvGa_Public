@@ -95,7 +95,7 @@ export function Leiste() {
   });
   return (
     <nav className="leiste" aria-label={t("leiste.titel")}>
-      {reiterDerLeiste(!__VEROEFFENTLICHUNG__ && mitSpiel()).map((reiter) => {
+      {reiterDerLeiste(!__ABENTEUERREITER_VERBORGEN__ && mitSpiel()).map((reiter) => {
         if (reiter === "abenteuer") return <AbenteuerKnopf key={reiter} />;
         const { bereich, symbol: Symbol, text, tour } = reiter;
         const mitDruck = bereich === "ich";

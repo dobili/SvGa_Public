@@ -13,3 +13,9 @@ declare const __VEROEFFENTLICHUNG__: boolean;
  * build:chessfare, docs/spiel/CHESSFARE_WEB.md, Wunsch des Autors 3.12.2026).
  */
 declare const __STANDARDFASSUNG__: "voll" | "buch" | "spiel";
+/**
+ * true, wenn die Leiste den Reiter „Abenteuer“ nicht zeigt: in der Leserfassung und im Bau von main
+ * (Cloudflare setzt WORKERS_CI_BRANCH=main), Frage F1 des Autors, seit 0.4.0. Rückbau: in
+ * vite.config.ts nur noch VEROEFFENTLICHUNG prüfen.
+ */
+declare const __ABENTEUERREITER_VERBORGEN__: boolean;

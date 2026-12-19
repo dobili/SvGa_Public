@@ -178,6 +178,9 @@ export class Verkehrsschicht {
   ankunft(routenname: string): Fahrzeug | null {
     const r = this.verkehr.routen.find((x) => x.name === routenname);
     if (!r) return null;
+    // Steht schon eines am Halt (Routeneigenschaft `steht`), ist es angekommen: kein zweites.
+    const da = this.verkehr.fahrzeuge.find((x) => x.route.name === r.name && x.haltBei !== null);
+    if (da) return da;
     const halt = r.halt ? streckeZu(r, r.halt) : null;
     return setzeZumHalt(this.verkehr, r, halt);
   }

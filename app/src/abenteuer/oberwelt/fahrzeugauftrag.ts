@@ -62,18 +62,32 @@ export function fahrzeugauftrag(wert: string | undefined): Fahrzeugauftrag | nul
 
 /**
  * Felder an der Tür eines stehenden Fahrzeugs: rechts zur Fahrtrichtung (Gehweg bei Rechtsverkehr),
- * ein Feld neben dem Wagen, für mehrere Personen nebeneinander entlang des Wagens.
- * Beispiel: Bus fährt nach links auf Reihe 25 → Tür auf Reihe 24 (rechts von links ist oben).
+ * ein Feld neben dem Wagen, für mehrere Personen nebeneinander entlang des Wagens. Ist das Feld
+ * rechts nicht begehbar (`frei`), aber links, steigt man links aus (Befund des Verifizierers
+ * 19.12.2026: Der Morgenzug in Desert Springs fährt nach links, rechts lag hinter dem Gleis, Mama
+ * stand dort ohne Weg; der Bahnsteig liegt links).
+ * Beispiel: Bus fährt nach links auf Reihe 25 → Tür auf Reihe 24 (rechts von links ist oben);
+ * Reihe 24 gesperrt, Reihe 26 frei → Tür auf Reihe 26.
  */
-export function tuerfelder(f: Fahrzeug, anzahl: number): Feld[] {
+export function tuerfelder(
+  f: Fahrzeug,
+  anzahl: number,
+  frei: (x: number, y: number) => boolean = () => true,
+): Feld[] {
   const l = lageVon(f);
   const vor = { x: Math.round(Math.cos(l.winkel)), y: Math.round(Math.sin(l.winkel)) };
-  const rechts = { x: -vor.y, y: vor.x };
+  const seite = (s: number) => ({ x: -vor.y * s, y: vor.x * s });
+  const mitte = (s: number) => ({
+    x: Math.round(l.x + seite(s).x),
+    y: Math.round(l.y + seite(s).y),
+  });
+  const rechtsFrei = frei(mitte(1).x, mitte(1).y);
+  const s = rechtsFrei || !frei(mitte(-1).x, mitte(-1).y) ? 1 : -1;
   return Array.from({ length: anzahl }, (_, i) => {
     const entlang = i - Math.floor(anzahl / 2);
     return {
-      x: Math.round(l.x + rechts.x + vor.x * entlang),
-      y: Math.round(l.y + rechts.y + vor.y * entlang),
+      x: Math.round(l.x + seite(s).x + vor.x * entlang),
+      y: Math.round(l.y + seite(s).y + vor.y * entlang),
     };
   });
 }

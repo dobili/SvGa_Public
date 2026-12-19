@@ -76,12 +76,14 @@ def _momente_der_zeile(lauf: sicht.Lauf, stand: sicht.Stand, tags, stelle: dict)
 
 def unsichtbar_wartende(daten: Path = DATEN) -> set[str]:
     """Objektnamen der Figuren, die unsichtbar warten, bis ihr Dialog sie auftreten lässt
-    (``auftritt.wartet``)."""
+    (``auftritt.wartet``). Nur Figuren mit ``wenn``: Eine ständige Figur, die bloß zeitweise wartet
+    (Mr. Kettering kommt am Samstagmorgen mit dem Bus, 19.12.2026), wird sonst an ihrem Platz
+    angesprochen; dort steht dann auch der Held."""
     return {
         f["kennung"].split(".", 1)[1]
         for ort in lade_orte(daten)
         for f in ort["figuren"]
-        if (f.get("auftritt") or {}).get("wartet")
+        if (f.get("auftritt") or {}).get("wartet") and f.get("wenn")
     }
 
 

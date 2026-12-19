@@ -31,7 +31,14 @@ const momente = JSON.parse(readFileSync(new URL("./gehmomente.json", import.meta
 };
 
 /** Befund (Schlüssel „Art:Datei:Zeile:wer>ziel“) → Grund, warum er bleiben darf. */
-const GEPRUEFT: Readonly<Record<string, string>> = {};
+const GEPRUEFT: Readonly<Record<string, string>> = {
+  // Bus in Cedar Creek (Befund des Autors zu 0.4.2, 19.12.2026): Coach und Sam warten unsichtbar
+  // im Bus (auftritt.wartet), deshalb setzt gehweg.py den Helden auch an den Karteneingang. Dort
+  // beginnt team_kommt nie (Start an Haltestelle, Plakat oder bei Mr. Kettering); nur von dort aus
+  // laufen beide auf dem schmalen Zedernpfad nebeneinander.
+  "ueberlappt:cedar-creek-aussen:659:coachCedar+samCedar":
+    "Lage unmöglich: team_kommt startet nie am Karteneingang",
+};
 /** Höchstens so viele offene Befunde (Verfahren „neu“); Stand 7.12.2026: 0 (alt: 84). */
 const OBERGRENZE = 0;
 

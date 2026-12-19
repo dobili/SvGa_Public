@@ -32,6 +32,9 @@ NOTIZFELDER = {
     "zustand_der_karte",
     "wenn",
     "fest_wenn",
+    # Auftritt (orte.json `auftritt.wartet`, regeln/auftritt.ts): Bedingung, solange die Figur
+    # unsichtbar wartet (Bus in Cedar Creek, 19.12.2026: drei Bedingungen, über 40 Zeichen).
+    "wartet",
     # Wer den Helden von selbst anspricht (orte.json, Bullies 10.12.2026, oberwelt/ansprechziel.ts).
     "anspricht",
     # Bedingung der Blickpunkte (ambrose_blickpunkte.json, regeln/blickpunkte.ts).

@@ -82,7 +82,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Fundort und dann einen Satz zum Thema der Stellung, die dabei als Brett erscheint (etwa „Ein
       Springer, König und Dame zugleich …“). Klingen die Sätze nach ihm?
 - [ ] N3509. **Altes Buch in der Lobby von Silicon Bay (19.12.2026, Schach-Abenteuer, deine
-      Idee):** Unter dem Empfang steht eine zweite, kleine Vitrine. „Ansehen“ zeigt ein Bild und
+      Idee):** Rechts neben dem Empfang steht eine schmale Glasvitrine. „Ansehen“ zeigt ein Bild und
       sagt: ein altes Lederbuch über Schach, Besitzer unbekannt, es fehlen Seiten. Hast du schon
       lose Seiten gefunden, sagt Ambrose einmal etwas dazu. Ist die Verbindung leise genug?
 - [ ] N3510. **Die Sammlung des Wanderers im Finale (19.12.2026, Schach-Abenteuer, deine Idee):**

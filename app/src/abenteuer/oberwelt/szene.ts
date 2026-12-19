@@ -265,9 +265,8 @@ export class Oberweltszene extends Phaser.Scene {
   }
 
   /**
-   * Versetzt den Helden auf derselben Karte (Übergang innerhalb einer Karte, etwa der Steg über
-   * die Schleuse in Lockport, Sperre S3). Der Zielauslöser zählt wie beim Kartenwechsel erst nach
-   * dem Verlassen, sonst schickte er den Helden gleich zurück.
+   * Versetzt den Helden auf derselben Karte (etwa Steg über die Schleuse in Lockport, Sperre S3).
+   * Der Zielauslöser zählt wie beim Kartenwechsel erst nach dem Verlassen (sonst gleich zurück).
    */
   versetze(x: number, y: number): void {
     if (!this.held) return;
@@ -295,7 +294,7 @@ export class Oberweltszene extends Phaser.Scene {
       szene: this,
       held,
       kachel: KACHEL,
-      frei: this.sperren.kachel,
+      frei: (x, y) => this.sperren.kachel(x, y) && this.verkehr?.belegtesFeld(x, y) !== true,
       weg: this.sperren.stand,
       zelle: this.sperren.zelle,
       statisten: () => this.belebungsschicht?.sperren() ?? [],
@@ -313,7 +312,8 @@ export class Oberweltszene extends Phaser.Scene {
   override update(_zeit: number, delta: number): void {
     if (!this.held) return;
     const heldfeld: Feld = { x: this.held.x / KACHEL - 0.5, y: this.held.y / KACHEL - 0.5 };
-    const blick = { heldBlick: this.blick, heldGeht: this.geht }; // wen er ansieht, bleibt stehen
+    const verkehr = this.verkehr?.belegtesFeld; // Statisten warten vor Fahrzeugen (tierweg.ts)
+    const blick = { heldBlick: this.blick, heldGeht: this.geht, verkehr }; // Angesehene bleiben
     this.belebungsschicht?.aktualisiere(delta, heldfeld, this.sperren.kachel, blick);
     this.verkehr?.aktualisiere(delta, heldfeld, this.belebungsschicht?.tierweg.belegt(heldfeld));
     const gewuenscht = this.steuerung.wunsch(this.blick) ?? this.tippschritt();

@@ -51,7 +51,7 @@ export function liesFahrbahnen(karte: object): Fahrbahn[] {
 }
 
 /** Die Fahrbahn unter einer Lage (Feldkoordinaten), passend zur Richtung, oder null. */
-function fahrbahnBei(liste: readonly Fahrbahn[], l: Lage, k: number): Fahrbahn | null {
+export function fahrbahnBei(liste: readonly Fahrbahn[], l: Lage, k: number): Fahrbahn | null {
   const waagrecht = Math.cos(l.winkel) ** 2 >= GERADE;
   const senkrecht = Math.sin(l.winkel) ** 2 >= GERADE;
   const mitte = { x: (l.x + 0.5) * k, y: (l.y + 0.5) * k };

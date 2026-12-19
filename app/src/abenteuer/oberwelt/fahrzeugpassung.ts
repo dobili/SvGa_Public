@@ -1,49 +1,97 @@
 /**
- * Fahrzeuge passen in ihre Spur (Befund des Autors 12.12.2026 abends: „Zu breite Autos und Busse
- * für die Spur“, Bus auf der Wüstenstraße über der Randlinie im Sand).
+ * Fahrzeuge so groß wie möglich, aber in ihrer Spur (Befunde des Autors 12.12.2026: „Zu breite Autos
+ * und Busse für die Spur“; 19.12.2026: „Fahrzeuge zu klein, ein Pkw kaum länger als eine Figur
+ * breit“).
  *
- * Die Bögen von S3 sind in Spielpixeln gezeichnet: ein Pkw von oben 32, ein Bus 41 Pixel breit (mit
- * Spiegeln). Die meisten Straßen der Karten sind 3 Kacheln breit, eine Spur also 24 Pixel; manche nur
- * 2 Kacheln (16 Pixel je Spur). Regel: Nach dem Laden misst die Schicht die Breite jedes Bogens von
- * oben (Rahmen 0, Richtung N, deckende Pixel) und erhöht seine Dichte, bis er mit RAND Pixeln Luft in
- * die schmalste Spur der Karte passt. Alle Maße teilen schon durch die Dichte (Länge, Abstand,
- * Radlinie, fahrzeugbogen.ts, fahrbahn.ts), also schrumpft das Fahrzeug überall gleich. Züge bleiben:
- * Ihre Lage gibt das Gleis vor (Angabe `gleismitte`). Liefert S3 Bögen, die von sich aus passen,
- * bleibt die Dichte, wie sie ist.
+ * Maßstab: Eine Figur ist etwa 30,5 Spielpixel hoch (figurhoehen.json, Erwachsene) für 1,75 m, also
+ * gut 17 Pixel je Meter; ein Pkw ist 4,5 m lang, ein Bus 12 m. Die Bögen von S3 sind gedrungen
+ * gezeichnet (Pkw 63, Bus 90 Bildpunkte lang, beide 32 breit), echte Länge hieße bei beiden eine
+ * Breite weit über jeder Spur. Regel deshalb: Jeder Bogen wird so groß gezeichnet, wie seine Spur
+ * es mit RAND Pixeln Luft erlaubt, höchstens in echter Größe. Seit 19.12.2026 gilt die schmalste
+ * Spur der eigenen Route, nicht mehr die der ganzen Karte: Auf dem Weg Maple Falls–Cedar Creek
+ * machte ein schmaler Feldweg auch die Autos der breiten Landstraße klein. Gemessen wird die Breite
+ * von oben (Rahmen 0, Richtung N, deckende Pixel) gegen die halbe Straßenbreite (zwei Spuren).
+ * Alle Maße teilen schon durch die Dichte (Länge, Abstand, Radlinie, fahrzeugbogen.ts, fahrbahn.ts),
+ * also wächst oder schrumpft das Fahrzeug überall gleich. Züge bleiben: Ihre Lage gibt das Gleis vor.
  * Rolle im Gesamtbild: Hilfe für verkehrsschicht.ts; dieselbe Rechnung prüft pipeline/abenteuer/
- * verkehrsweg.py (Befund „zu_breit“). Abhängigkeiten: Phaser, fahrbahn.ts, fahrzeugbogen.ts,
+ * verkehrsbreite.py. Abhängigkeiten: Phaser, fahrbahn.ts, fahrzeugbogen.ts, verkehrsroute.ts,
  * sitzumriss.ts (Pixel eines Rahmens).
  */
 import type Phaser from "phaser";
-import type { Fahrbahn } from "./fahrbahn";
+import { fahrbahnBei, type Fahrbahn } from "./fahrbahn";
 import { dichteVon, type Fahrzeugangabe, type Fahrzeugbild } from "./fahrzeugbogen";
 import { pixelDesRahmens, umrissAusPixeln } from "./sitzumriss";
+import { laenge, lageBei, type Route } from "./verkehrsroute";
 
 /** So viele Spielpixel Luft bleiben zwischen Fahrzeug und Spurrand (zusammen, beide Seiten). */
 export const RAND = 2;
+/** Spielpixel je Meter: Figur 30,5 Pixel (figurhoehen.json) für 1,75 m. */
+export const PIXEL_JE_METER = 30.5 / 1.75;
+/** Echte Längen in Metern nach dem Anfang des Bildnamens; sonst ein Pkw. */
+const ECHTE_LAENGE: readonly (readonly [string, number])[] = [
+  ["fernbus", 13],
+  ["bus", 12],
+  ["lastwagen", 9],
+  ["wohnmobil", 7.5],
+  ["pickup", 5.5],
+];
+const PKW_METER = 4.5;
+/** Abstand der Stichproben entlang der Route (Felder). */
+const STICHPROBE = 0.5;
+
+const breiteVon = (f: Fahrbahn): number =>
+  f.a === "w" ? (f.unten ?? 0) - (f.oben ?? 0) : (f.rechts ?? 0) - (f.links ?? 0);
 
 /**
  * Breite der schmalsten Spur der Karte in Spielpixeln: Straßenbreite durch 2 (zwei Spuren), oder
  * null ohne gemessene Fahrbahn. Beispiel: Fahrbahn oben 240, unten 288 → 24.
  */
 export function schmalsteSpur(fahrbahnen: readonly Fahrbahn[]): number | null {
-  const breiten = fahrbahnen.map((f) =>
-    f.a === "w" ? (f.unten ?? 0) - (f.oben ?? 0) : (f.rechts ?? 0) - (f.links ?? 0),
-  );
-  const gueltig = breiten.filter((b) => b > 0).map((b) => b / 2);
-  return gueltig.length > 0 ? Math.min(...gueltig) : null;
+  const gueltig = fahrbahnen.map(breiteVon).filter((b) => b > 0);
+  return gueltig.length > 0 ? Math.min(...gueltig) / 2 : null;
 }
 
 /**
- * Dichte, mit der ein Bogen in die Spur passt. Eingaben: Angabe, Breite von oben in Bildpunkten des
- * Bogens, Spurbreite in Spielpixeln. Ausgabe: mindestens die eigene Dichte.
- * Beispiel: Bus 41 Bildpunkte, Dichte 1, Spur 24 → 41 / 22 ≈ 1,86 (von oben 22 Spielpixel breit).
+ * Schmalste Spur, über die eine Route fährt (Stichproben alle halbe Felder), sonst die schmalste der
+ * Karte (Route über einen Platz ohne gemessene Straße). Beispiel: Landstraße 48 px breit auf einer
+ * Karte mit einem Feldweg von 32 px → 24 statt 16.
  */
-export function passendeDichte(angabe: Fahrzeugangabe, breite: number, spur: number): number {
-  const eigen = dichteVon(angabe);
+export function spurDerRoute(
+  route: Pick<Route, "punkte">,
+  fahrbahnen: readonly Fahrbahn[],
+  kachel: number,
+): number | null {
+  const gesamt = laenge(route);
+  const breiten: number[] = [];
+  for (let s = 0; s <= gesamt; s += STICHPROBE) {
+    const f = fahrbahnBei(fahrbahnen, lageBei(route, s), kachel);
+    if (f && breiteVon(f) > 0) breiten.push(breiteVon(f) / 2);
+  }
+  return breiten.length > 0 ? Math.min(...breiten) : schmalsteSpur(fahrbahnen);
+}
+
+/** Echte Länge eines Fahrzeugbilds in Metern. Beispiel: „bus_3“ → 12, „pkw_grey“ → 4,5. */
+export function echteLaenge(teil: string): number {
+  return ECHTE_LAENGE.find(([anfang]) => teil.startsWith(anfang))?.[1] ?? PKW_METER;
+}
+
+/**
+ * Dichte (Bildpunkte je Spielpixel) eines Bogens in seiner Spur. Eingaben: Angabe, Bildname, Breite
+ * von oben in Bildpunkten, Spurbreite in Spielpixeln. So groß, wie die Spur erlaubt, höchstens echt.
+ * Beispiel: Pkw 32 Bildpunkte breit, 63 lang, Spur 24 → 32 / 22 ≈ 1,45 (Länge 43 px); Spur 40 →
+ * 0,84 (echte Länge 78 px, Breite 38 passt in 38).
+ */
+export function passendeDichte(
+  angabe: Fahrzeugangabe,
+  teil: string,
+  breite: number,
+  spur: number,
+): number {
   const platz = spur - RAND;
-  if (platz <= 0 || breite <= 0) return eigen;
-  return Math.max(eigen, breite / platz);
+  if (platz <= 0 || breite <= 0) return dichteVon(angabe);
+  const lang = angabe.laenge.O ?? angabe.laenge.N ?? angabe.zelle;
+  const echt = lang / (echteLaenge(teil) * PIXEL_JE_METER);
+  return Math.max(echt, breite / platz);
 }
 
 /** Breite der deckenden Pixel im Rahmen 0 (von oben, Richtung N) in Bildpunkten, oder null. */
@@ -56,23 +104,34 @@ function breiteVonOben(szene: Phaser.Scene, schluessel: string): number | null {
 }
 
 /**
- * Die Bögen mit passender Dichte für die schmalste Spur der Karte (Züge unverändert). Eingaben:
- * Szene (geladene Texturen), Bögen nach Teil, Fahrbahnen der Karte, Texturschlüssel je Teil.
+ * Die Bögen je Route mit passender Dichte (Züge und Routen ohne Fahrbahn unverändert). Eingaben:
+ * Szene (geladene Texturen), Bögen nach Teil, Routen, Fahrbahnen, Kachelgröße, Texturschlüssel.
+ * Ausgabe: je Routenname die Bögen nach Teil.
  */
 export function passeBoegenAn(
   szene: Phaser.Scene,
   boegen: Readonly<Record<string, Fahrzeugbild>>,
+  routen: readonly Route[],
   fahrbahnen: readonly Fahrbahn[],
+  kachel: number,
   schluessel: (teil: string) => string,
-): Readonly<Record<string, Fahrzeugbild>> {
-  const spur = schmalsteSpur(fahrbahnen);
-  if (spur === null) return boegen;
-  return Object.fromEntries(
-    Object.entries(boegen).map(([teil, b]) => {
-      const breite = b.angabe.gleismitte ? null : breiteVonOben(szene, schluessel(teil));
-      if (breite === null) return [teil, b];
-      const dichte = passendeDichte(b.angabe, breite, spur);
-      return [teil, dichte === dichteVon(b.angabe) ? b : { ...b, angabe: { ...b.angabe, dichte } }];
-    }),
+): Map<string, Readonly<Record<string, Fahrzeugbild>>> {
+  const breiten = new Map(
+    Object.entries(boegen).map(([teil, b]) => [
+      teil,
+      b.angabe.gleismitte ? null : breiteVonOben(szene, schluessel(teil)),
+    ]),
   );
+  const jeRoute = new Map<string, Readonly<Record<string, Fahrzeugbild>>>();
+  for (const r of routen) {
+    const spur = r.art === "zug" ? null : spurDerRoute(r, fahrbahnen, kachel);
+    const angepasst = Object.entries(boegen).map(([teil, b]) => {
+      const breite = breiten.get(teil) ?? null;
+      if (spur === null || breite === null) return [teil, b] as const;
+      const dichte = passendeDichte(b.angabe, teil, breite, spur);
+      return [teil, { ...b, angabe: { ...b.angabe, dichte } }] as const;
+    });
+    jeRoute.set(r.name, Object.fromEntries(angepasst));
+  }
+  return jeRoute;
 }

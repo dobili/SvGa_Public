@@ -1,14 +1,17 @@
 """Fahrzeugbreite gegen Spurbreite (Befund des Autors 12.12.2026 abends: „Zu breite Autos und Busse
 für die Spur“, Bus auf der Wüstenstraße über der Randlinie im Sand).
 
-Rechnet wie die App (app/src/abenteuer/oberwelt/fahrzeugpassung.ts): Spurbreite ist die halbe
-Straßenbreite der schmalsten gemessenen Fahrbahn der Szene (kartenfahrbahn.py), die Breite eines
-Bogens von oben die deckenden Pixel im Rahmen 0 (Richtung N). Die App erhöht die Dichte eines Bogens,
-bis er mit RAND Pixeln Luft in die Spur passt; Züge bleiben (das Gleis gibt die Lage vor).
+Rechnet wie die App (app/src/abenteuer/oberwelt/fahrzeugpassung.ts): Spurbreite ist seit
+19.12.2026 die halbe Straßenbreite der schmalsten gemessenen Fahrbahn, über die die Route fährt
+(Stichproben alle halbe Felder; ohne Fahrbahn unter der Route die schmalste der Szene,
+kartenfahrbahn.py), die Breite eines Bogens von oben die deckenden Pixel im Rahmen 0 (Richtung N).
+Die App zeichnet jeden Bogen so groß, wie er mit RAND Pixeln Luft in die Spur passt, höchstens in
+echter Größe (Befund des Autors 19.12.2026: Fahrzeuge zu klein; Figur 30,5 Pixel für 1,75 m);
+Züge bleiben (das Gleis gibt die Lage vor).
 
 Befund „zu_breit“: Ein Fahrzeug passt auch so nicht (Spur schmaler als RAND, Bogen ohne Breite).
-Hinweis „verkleinert“ (``--hinweise``): Die App muss den Bogen beim Laden verkleinern; schöner sind
-Bögen, die von sich aus passen (S3), weil die App dabei Bildpunkte weglässt.
+Hinweis (``--hinweise``): je Route und Bild die gezeichnete Länge gegen die echte; kleiner als echt
+heißt: Die Spur ist der Engpass (Straße zu schmal für echte Größe).
 Nur mit ``SVGA_PRIVAT`` (Bögen im privaten Paket); ohne Paket keine Befunde.
 
 Aufruf: ``python -m pipeline.abenteuer.verkehrsbreite [--hinweise]``
@@ -33,6 +36,11 @@ VORGABE = {
     "fernbus": ["fernbus"],
 }
 SICHTBAR_AB = 40  # Deckkraft wie sitzumriss.ts
+KACHEL = 16
+PIXEL_JE_METER = 30.5 / 1.75  # wie fahrzeugpassung.ts
+ECHTE_LAENGE = (("fernbus", 13), ("bus", 12), ("lastwagen", 9), ("wohnmobil", 7.5), ("pickup", 5.5))
+PKW_METER = 4.5
+STICHPROBE = 0.5
 
 
 def spurbreite(szene: dict) -> float | None:
@@ -45,8 +53,51 @@ def spurbreite(szene: dict) -> float | None:
     return min(gueltig) if gueltig else None
 
 
-def boegen(ordner: Path) -> dict[str, tuple[float, float]]:
-    """Name → (Breite von oben in Bildpunkten, Dichte) aller Straßenbögen (ohne Züge)."""
+def _breite(f: dict) -> float:
+    return (f["unten"] - f["oben"]) if f["a"] == "w" else (f["rechts"] - f["links"])
+
+
+def _fahrbahn_bei(liste: list[dict], x: float, y: float, waagrecht: bool, senkrecht: bool) -> dict | None:
+    """Wie fahrbahnBei in fahrbahn.ts: Fahrbahn unter der Lage, passend zur Richtung."""
+    mx, my = (x + 0.5) * KACHEL, (y + 0.5) * KACHEL
+    for f in liste:
+        entlang = x if f["a"] == "w" else y
+        if entlang < f["von"] - 0.5 or entlang > f["bis"] + 0.5:
+            continue
+        if f["a"] == "w" and waagrecht and f["oben"] < my < f["unten"]:
+            return f
+        if f["a"] == "s" and senkrecht and f["links"] < mx < f["rechts"]:
+            return f
+    return None
+
+
+def spur_der_route(szene: dict, route: dict) -> float | None:
+    """Schmalste Spur unter der Route (gerade Stücke zwischen den Eckpunkten), sonst die der Szene."""
+    liste = fahrbahnen(szene, szene.get("raster", []))
+    punkte = [(float(p[0]), float(p[1])) for p in route.get("route", [])]
+    breiten = []
+    for (ax, ay), (bx, by) in zip(punkte, punkte[1:], strict=False):
+        dx, dy = bx - ax, by - ay
+        laenge = (dx * dx + dy * dy) ** 0.5
+        if laenge == 0:
+            continue
+        waagrecht, senkrecht = (dx / laenge) ** 2 >= 0.9, (dy / laenge) ** 2 >= 0.9
+        schritte = int(laenge / STICHPROBE)
+        for i in range(schritte + 1):
+            t = i * STICHPROBE / laenge
+            f = _fahrbahn_bei(liste, ax + dx * t, ay + dy * t, waagrecht, senkrecht)
+            if f and _breite(f) > 0:
+                breiten.append(_breite(f) / 2)
+    return min(breiten) if breiten else spurbreite(szene)
+
+
+def echte_laenge(teil: str) -> float:
+    """Echte Länge in Metern nach dem Bildnamen (wie fahrzeugpassung.ts)."""
+    return next((m for anfang, m in ECHTE_LAENGE if teil.startswith(anfang)), PKW_METER)
+
+
+def boegen(ordner: Path) -> dict[str, tuple[float, float, float]]:
+    """Name → (Breite von oben, Dichte, Länge nach Osten; Bildpunkte) aller Straßenbögen (ohne Züge)."""
     from PIL import Image
 
     erg = {}
@@ -58,24 +109,32 @@ def boegen(ordner: Path) -> dict[str, tuple[float, float]]:
         with Image.open(angabe.with_suffix(".png")) as bild:
             alpha = bild.convert("RGBA").crop((0, 0, zelle, zelle)).getchannel("A")
             rahmen = alpha.point(lambda a: 255 if a >= SICHTBAR_AB else 0).getbbox()
-        erg[angabe.stem] = ((rahmen[2] - rahmen[0]) if rahmen else 0.0, float(daten.get("dichte", 1)))
+        lang = float(daten.get("laenge", {}).get("O") or daten.get("laenge", {}).get("N") or zelle)
+        breite = float(rahmen[2] - rahmen[0]) if rahmen else 0.0
+        erg[angabe.stem] = (breite, float(daten.get("dichte", 1)), lang)
     return erg
 
 
-def angezeigte_breite(breite: float, dichte: float, spur: float) -> float:
-    """Breite, mit der die App den Bogen zeichnet (fahrzeugpassung.ts, passendeDichte)."""
+def gezeigte_dichte(breite: float, dichte: float, spur: float, lang: float = 0, teil: str = "") -> float:
+    """Dichte, mit der die App den Bogen zeichnet (fahrzeugpassung.ts, passendeDichte)."""
     platz = spur - RAND
     if platz <= 0 or breite <= 0:
-        return breite / dichte
-    return breite / max(dichte, breite / platz)
+        return dichte
+    echt = lang / (echte_laenge(teil) * PIXEL_JE_METER) if lang else 0
+    return max(echt, breite / platz)
+
+
+def angezeigte_breite(breite: float, dichte: float, spur: float, lang: float = 0, teil: str = "") -> float:
+    """Breite, mit der die App den Bogen zeichnet."""
+    return breite / gezeigte_dichte(breite, dichte, spur, lang, teil)
 
 
 def pruefe_szene(szene: dict, name: str, bogenmasse: dict) -> tuple[list[str], list[str]]:
-    """Befunde und Hinweise der Routen einer Szene."""
+    """Befunde und Hinweise der Routen einer Szene (Spur je Route)."""
     befunde, hinweise = [], []
-    spur = spurbreite(szene)
     for route in szene.get("verkehr", []):
-        if route.get("art") == "zug" or spur is None:
+        spur = None if route.get("art") == "zug" else spur_der_route(szene, route)
+        if spur is None:
             continue
         teile = [
             t for b in route.get("bilder") or VORGABE.get(route.get("art", "auto"), []) for t in b.split("+")
@@ -83,15 +142,19 @@ def pruefe_szene(szene: dict, name: str, bogenmasse: dict) -> tuple[list[str], l
         for teil in teile:
             if teil not in bogenmasse:
                 continue
-            breite, dichte = bogenmasse[teil]
-            gezeigt = angezeigte_breite(breite, dichte, spur)
+            breite, dichte, lang = bogenmasse[teil]
+            gezeigt_dichte = gezeigte_dichte(breite, dichte, spur, lang, teil)
+            gezeigt = breite / gezeigt_dichte
             ort = f"{name} {route.get('name', '?')} {teil}"
             if breite <= 0 or gezeigt > spur - RAND + 1e-6:
                 befunde.append(f"{ort}: zu_breit, {gezeigt:.1f} px in einer Spur von {spur:.0f} px")
-            elif breite / dichte > spur - RAND:
-                hinweise.append(
-                    f"{ort}: verkleinert von {breite / dichte:.0f} auf {gezeigt:.1f} px (Spur {spur:.0f})"
-                )
+                continue
+            echt = echte_laenge(teil) * PIXEL_JE_METER
+            vorher = lang / max(dichte, breite / max((spurbreite(szene) or spur) - RAND, 1e-6))
+            hinweise.append(
+                f"{ort}: Spur {spur:.0f}, Länge {lang / gezeigt_dichte:.0f} px "
+                f"(vorher {vorher:.0f}, echt {echt:.0f}, {lang / gezeigt_dichte / echt:.0%})"
+            )
     return befunde, hinweise
 
 

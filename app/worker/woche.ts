@@ -9,6 +9,7 @@
  */
 import { ladeBerichte, type Bericht } from "./bericht";
 import { sorgeFuerTabellen } from "./datenbank";
+import { raeumeKaeufeAuf } from "./ebook";
 import { DASHBOARD, mailEingerichtet, schickeMail } from "./mail";
 import type { Umgebung } from "./umgebung";
 
@@ -42,7 +43,7 @@ export function wochentext(neu: number, offen: number, bericht: Bericht | null):
 
 /**
  * Löscht, was nach der Datenschutzerklärung weg muss: Zähler der Drossel von früheren Tagen
- * und Meldungen, die älter als zwölf Monate sind.
+ * und Meldungen, die älter als zwölf Monate sind, dazu abgelaufene Käufe des E-Books.
  */
 export async function raeumeAuf(env: Umgebung, jetzt: Date): Promise<void> {
   await sorgeFuerTabellen(env.ADMIN_DB);
@@ -53,6 +54,7 @@ export async function raeumeAuf(env: Umgebung, jetzt: Date): Promise<void> {
     db.prepare("DELETE FROM drossel WHERE stunde < ?").bind(heute),
     db.prepare("DELETE FROM meldungen WHERE zeit < ?").bind(grenze),
   ]);
+  await raeumeKaeufeAuf(env, jetzt);
 }
 
 /** Täglicher Zeitplan: aufräumen, montags dazu die Wochenübersicht. */

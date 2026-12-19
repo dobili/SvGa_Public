@@ -7,13 +7,21 @@
  * eingesetzt wird. Beta ist der Vorschau-Bau eines anderen Zweigs als main (WORKERS_CI_BRANCH),
  * lokal zum Ansehen auch BETA_TEILE=1. Die Spielseite Chessfare bekommt die Bausteine nie: Sie
  * verkauft das Buch nicht (spielrecht.ts).
- * Freigabe für main: den Namen aus BETA_TEILE nehmen, dann steht der Baustein überall.
+ * Freigabe für main: den Namen aus BETA_TEILE nehmen, dann steht der Baustein überall (die
+ * Abholseite /ebook/ folgt der Kaufkarte, vite.config.ts SEITEN).
  * Abhängigkeiten: keine.
  */
 import type { Fassung } from "../pwa/fassung";
 
-/** Die Bausteine nur für die Beta: Kaufkarte auf der Buchseite und Absatz im Datenschutz. */
-export const BETA_TEILE: ReadonlySet<string> = new Set(["ebookkauf", "ebookdatenschutz"]);
+/**
+ * Die Bausteine nur für die Beta: Kaufkarte auf der Buchseite, Absatz im Datenschutz und der
+ * Probekauf der Abholseite /ebook/ (der bleibt auch nach der Freigabe hier).
+ */
+export const BETA_TEILE: ReadonlySet<string> = new Set([
+  "ebookkauf",
+  "ebookdatenschutz",
+  "ebookprobe",
+]);
 
 /**
  * Wird der Baustein in diesem Bau eingesetzt? Eingaben: Name, Beta-Bau ja/nein, Fassung.

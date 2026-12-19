@@ -49,10 +49,13 @@
   // Block. Die Beta nutzt bewusst dieselbe Datenbank und dasselbe Access wie die App, damit ihre
   // Meldungen im selben Dashboard landen (docs/spiel/BETA_ANLEITUNG.md). Cron-Auslöser gibt es in
   // Vorschauen nicht; das Aufräumen macht die App.
+  // EBOOK_PROBE (19.12.2026): Auf der Beta legt die Abholseite /ebook/ Probekäufe an, die eine
+  // Probedatei mit Wasserzeichen bekommen (worker/ebook.ts); auf main bleibt das aus.
   "previews": {
     "vars": {
       "ACCESS_TEAM": "wild-thunder-31ee.cloudflareaccess.com",
       "ACCESS_AUD": "17695deb8d7418e3f5078ee155779c71532644bc756c2271dc7f4dbcfdad78a0",
+      "EBOOK_PROBE": "1",
     },
     "d1_databases": [
       {

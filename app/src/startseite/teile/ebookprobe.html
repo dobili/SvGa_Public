@@ -1,0 +1,21 @@
+<!--
+  Baustein „Probekauf“ der Abholseite /ebook/ (nur Beta, betateile.ts; 19.12.2026): legt einen
+  Probekauf an, der eine Probedatei mit Vermerk bekommt (worker/ebook.ts, EBOOK_PROBE). Bleibt in
+  BETA_TEILE, auch wenn der E-Book-Kauf für main freigegeben wird.
+-->
+<section class="karte" aria-labelledby="probe-titel">
+  <h2 id="probe-titel" class="karte-titel">{{ebook.probe.titel}}</h2>
+  <p>{{ebook.probe.text}}</p>
+  <form
+    class="ebook-formular"
+    method="post"
+    action="/api/ebook/probekauf"
+    data-testid="ebook-probekauf"
+  >
+    <label>
+      {{ebook.abholen.mail}}
+      <input name="mail" type="email" autocomplete="email" required maxlength="200" />
+    </label>
+    <button class="knopf-zweit" type="submit">{{ebook.probe.knopf}}</button>
+  </form>
+</section>

@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Abholseite des E-Books unter /ebook/ (Wunsch des Autors, 19.12.2026; nur im Beta-Bau, vite.config
+  SEITEN): Wer bei Payhip gekauft hat, gibt E-Mail und Bestellnummer ein und bekommt das EPUB mit
+  persönlichem Vermerk (worker/ebook.ts, worker/wasserzeichen.ts). Das Formular schickt ganz
+  gewöhnlich ab, ohne Skript; ebookabholen.ts füllt nur Felder vor und zeigt den Grund, wenn der
+  Worker zurückleitet. Auf der Beta legt der Baustein „ebookprobe“ Probekäufe an (Probedatei statt
+  Buch); er bleibt auch nach der Freigabe nur auf der Beta (betateile.ts).
+-->
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="text-scale" content="scale" />
+    <meta name="theme-color" content="#16253D" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/symbole/symbol.svg" type="image/svg+xml" />
+    <title>{{ebook.abholen.seitentitel}}</title>
+    <script type="module" src="/src/startseite/ebookabholen.ts"></script>
+  </head>
+  <body>
+    <div class="startseite">
+      <main class="startseite-inhalt">
+        <h1>{{ebook.abholen.titel}}</h1>
+        <section class="karte" aria-labelledby="abholen-titel">
+          <h2 id="abholen-titel" class="karte-titel">{{ebook.abholen.formulartitel}}</h2>
+          <p>{{ebook.abholen.text}}</p>
+          <p class="ebook-meldung" data-meldung="probe" hidden>{{ebook.abholen.probeAngelegt}}</p>
+          <p class="ebook-meldung fehler" data-meldung="angaben" hidden>
+            {{ebook.abholen.fehler.angaben}}
+          </p>
+          <p class="ebook-meldung fehler" data-meldung="unbekannt" hidden>
+            {{ebook.abholen.fehler.unbekannt}}
+          </p>
+          <p class="ebook-meldung fehler" data-meldung="erstattet" hidden>
+            {{ebook.abholen.fehler.erstattet}}
+          </p>
+          <p class="ebook-meldung fehler" data-meldung="aufgebraucht" hidden>
+            {{ebook.abholen.fehler.aufgebraucht}}
+          </p>
+          <p class="ebook-meldung fehler" data-meldung="drossel" hidden>
+            {{ebook.abholen.fehler.drossel}}
+          </p>
+          <p class="ebook-meldung fehler" data-meldung="datei" hidden>
+            {{ebook.abholen.fehler.datei}}
+          </p>
+          <form
+            class="ebook-formular"
+            method="post"
+            action="/api/ebook/abholen"
+            data-testid="ebook-abholen"
+          >
+            <label>
+              {{ebook.abholen.mail}}
+              <input name="mail" type="email" autocomplete="email" required maxlength="200" />
+            </label>
+            <label>
+              {{ebook.abholen.bestellung}}
+              <input name="bestellung" type="text" autocomplete="off" required maxlength="200" />
+            </label>
+            <button class="knopf-haupt" type="submit">{{ebook.abholen.knopf}}</button>
+          </form>
+          <p class="hinweis">{{ebook.abholen.hinweis}}</p>
+        </section>
+        <!-- teil: ebookprobe -->
+      </main>
+      <footer class="startseite-fuss">
+        <a class="knopf-link klein" href="/">Zur Startseite</a>
+        <a class="knopf-link klein" href="/impressum/">Impressum</a>
+        <a class="knopf-link klein" href="/datenschutz/">Datenschutz</a>
+      </footer>
+    </div>
+  </body>
+</html>

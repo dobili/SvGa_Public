@@ -7,6 +7,8 @@
  * - POST /api/melden: Meldungen aus App und Website (öffentlich, gedrosselt).
  * - POST /api/bericht: Prüfbericht aus GitHub Actions (gemeinsamer Schlüssel).
  * - POST /api/wiki: Seiten des Wikis aus GitHub Actions (derselbe Schlüssel, Paket D).
+ * - POST /api/ebook/payhip, /api/ebook/abholen, /api/ebook/probekauf: E-Book-Verkauf mit
+ *   Wasserzeichen (ebook.ts, 19.12.2026, vorerst nur auf der Beta eingeschaltet).
  * - /api/admin/*: Schnittstellen des Dashboards (nur mit Cloudflare Access).
  * - /admin/: die Seite des Dashboards (statische Datei, nur mit Cloudflare Access).
  * - /, /index.html, /app/, /app/index.html, /manifest.webmanifest: Weiche nach Domain
@@ -15,6 +17,7 @@
  * Abhängigkeiten: alle Dateien in worker/.
  */
 import { nimmBerichtAn } from "./bericht";
+import { holeEbook, legeProbekaufAn, nimmPayhipAn } from "./ebook";
 import { DAUERHAFT, englischeBuchdomain, umleitungsziel } from "./domains";
 import { nimmMeldungAn } from "./meldungen";
 import { taeglich } from "./woche";
@@ -74,6 +77,13 @@ async function statisch(anfrage: Request, env: Umgebung): Promise<Response> {
   return (await englischeBuchdomain(anfrage, env.ASSETS)) ?? env.ASSETS.fetch(anfrage);
 }
 
+/** Schnittstellen des E-Books (ebook.ts), alle nur mit POST. */
+const EBOOK_PFADE: Record<string, (anfrage: Request, env: Umgebung) => Promise<Response>> = {
+  "/api/ebook/payhip": nimmPayhipAn,
+  "/api/ebook/abholen": (a, env) => holeEbook(a, env, new Date()),
+  "/api/ebook/probekauf": (a, env) => legeProbekaufAn(a, env, new Date()),
+};
+
 /** Verteilt eine Anfrage; Fehler landen im Protokoll und als 500 beim Aufrufer. */
 async function beantworte(
   anfrage: Request,
@@ -92,6 +102,8 @@ async function beantworte(
   if (pathname === "/api/wiki") {
     return anfrage.method === "POST" ? nimmWikiAn(anfrage, env) : fehler(405, "methode");
   }
+  const ebook = EBOOK_PFADE[pathname];
+  if (ebook) return anfrage.method === "POST" ? ebook(anfrage, env) : fehler(405, "methode");
   if (pathname.startsWith("/api/admin")) {
     // Ändernde Anfragen nur von der eigenen Seite (gegen untergeschobene Anfragen fremder Seiten).
     const herkunft = anfrage.headers.get("Origin");

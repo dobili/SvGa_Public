@@ -14,6 +14,8 @@ import type { D1Datenbank } from "./umgebung";
  * berichte: die Prüfberichte aus GitHub Actions (Ampel je Punkt als JSON).
  * wikiseiten: die Seiten der Wikis „app“ und „spiel“ (worker/wiki.ts), je Wiki beim Hochladen ganz
  * ersetzt. Die frühere Tabelle „wiki“ (nur das Wiki der App) übernimmt MIGRATION_WIKI.
+ * ebookkaeufe: Käufe des E-Books über Payhip (worker/ebook.ts): Bestellnummer, E-Mail, Zeit, Zahl
+ * der Downloads, Sperre nach Erstattung, Probekauf der Beta; nach einem Jahr gelöscht.
  * drossel: Zähler je Absender (nur ein Hash der IP-Adresse mit Tag) und Stunde gegen Flut.
  */
 const SCHEMA = [
@@ -54,6 +56,14 @@ const SCHEMA = [
     stand TEXT,
     zeit TEXT NOT NULL,
     PRIMARY KEY (wiki, pfad)
+  )`,
+  `CREATE TABLE IF NOT EXISTS ebookkaeufe (
+    bestellung TEXT PRIMARY KEY,
+    mail TEXT NOT NULL,
+    zeit TEXT NOT NULL,
+    downloads INTEGER NOT NULL DEFAULT 0,
+    gesperrt INTEGER NOT NULL DEFAULT 0,
+    probe INTEGER NOT NULL DEFAULT 0
   )`,
   `CREATE TABLE IF NOT EXISTS drossel (
     schluessel TEXT NOT NULL,

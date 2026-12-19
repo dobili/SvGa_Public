@@ -196,6 +196,8 @@ A nameplate is stuck to the door: “Prototype Z-1, Perfect Move Test Lab. Do no
     -> END
 }
 In the old oil-change pit lies a loose page, barely oily and full of chess diagrams. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+A single large position in the middle. Underneath, in pencil: “White has developed everything. Black has counted pawns.” #sprecher:erzaehler #brett:seite11
 ~ seite11Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite11")

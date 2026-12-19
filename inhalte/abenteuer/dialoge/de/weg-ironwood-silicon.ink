@@ -341,6 +341,8 @@ Unter der Rätseltafel klemmt eine lose Seite, vom Wind hergeweht. Darauf eine g
 {(not abschiedGesehen and not ambroseSchweigt()):
     Jemand hat hier in der Pause gerechnet. Heb es auf. #sprecher:ambrose #stimmung:nachdenklich
 }
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Groß in der Mitte eine Stellung. Mit Bleistift darunter: „Noch zwei Bauernzüge, und der Läufer auf b3 sitzt fest.“ #sprecher:erzaehler #brett:seite04
 ~ seite04Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite04")

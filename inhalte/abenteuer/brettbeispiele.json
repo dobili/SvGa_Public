@@ -2654,6 +2654,271 @@
           "art": "legal"
         }
       ]
+    },
+    {
+      "kennung": "seite00",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "aus_grundstellung",
+          "bild": 0,
+          "zuege": []
+        }
+      ]
+    },
+    {
+      "kennung": "seite01",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "kennung": "seite02",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "aus_grundstellung",
+          "bild": 0,
+          "zuege": ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6"]
+        }
+      ]
+    },
+    {
+      "kennung": "seite03",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "aus_grundstellung",
+          "bild": 0,
+          "zuege": ["e4", "e5", "f4", "exf4"]
+        }
+      ]
+    },
+    {
+      "kennung": "seite04",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3pP3/1B6/PPP2PPP/RNBQK2R w KQkq - 0 8",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "kennung": "seite05",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "3k4/ppp2ppp/2p5/4P3/8/8/PPP2PPP/6K1 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "kennung": "seite06",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "kennung": "seite07",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "8/8/5k2/3N4/1q6/8/8/7K b - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "gabel",
+          "bild": 0,
+          "feld": "d5",
+          "ziele": ["f6", "b4"]
+        }
+      ]
+    },
+    {
+      "kennung": "seite08",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "8/4k3/8/8/5K2/4P3/8/8 b - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "kennung": "seite09",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "4k3/R7/8/3KP3/8/8/8/7r b - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "kennung": "seite10",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "7K/1k6/8/3P3p/8/8/8/8 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "kennung": "seite11",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 11",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "kennung": "seite12",
+      "konzept": "Lose Seite",
+      "konzeptEn": "Loose page",
+      "fen": "r1bq1rk1/pp1n1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal",
+          "bild": 0
+        }
+      ]
     }
   ]
 }

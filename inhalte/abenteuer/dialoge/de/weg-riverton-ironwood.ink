@@ -491,6 +491,8 @@ Sie dreht sich langsam zu Dime, als würde sie zuschauen. #sprecher:erzaehler
 }
 Zwischen den Steinen am Kanalufer klemmt ein Blatt, trocken und sauber. #sprecher:erzaehler
 Eine lose Seite voller Schachdiagramme. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+Groß in der Mitte eine Stellung. Mit Bleistift darunter: „Ein Springer, zwei Ziele.“ #sprecher:erzaehler #brett:seite07
 ~ gibFund("seite07")
 ~ buchseiten = buchseiten + 1
 -> END

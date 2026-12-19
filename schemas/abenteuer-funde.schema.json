@@ -33,6 +33,19 @@
           "minimum": 1,
           "maximum": 200
         },
+        "brett": {
+          "description": "Nur lose Seiten (seite00 bis seite12, docs/spiel/15, 1.2): die Stellung der Seite, aus Kapitel NN des Buches; die Abbildung steht nur in den Daten und wird nie angezeigt (keine Buchverweise, Entscheidung vom 10.11.2026)",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fen", "abbildung"],
+          "properties": {
+            "fen": { "type": "string", "minLength": 15 },
+            "abbildung": {
+              "type": "string",
+              "pattern": "^\\d{1,2}\\.\\d{1,3}$"
+            }
+          }
+        },
         "feld": {
           "description": "Nur Figuren der Finch-Jagd (finch<Figur><Buchstabe>, docs/spiel/15, 1.1): das Feld, das unter der Figur eingebrannt ist (Feld in Finchs Meisterproblem); die Sammelkarte im Tagebuch zeigt es nach dem Fund",
           "type": "string",

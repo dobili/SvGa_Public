@@ -288,6 +288,8 @@ Between the roots of a giant sequoia sticks a loose page with a position drawn o
 {not abschiedGesehen:
     A sheet of paper on a tree older than any paper. #sprecher:ambrose #stimmung:nachdenklich
 }
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+A single large position in the middle. Underneath, in pencil: “Two pawns, a king that can't catch either. Or can it?” #sprecher:erzaehler #brett:seite10
 ~ seite10Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite10")

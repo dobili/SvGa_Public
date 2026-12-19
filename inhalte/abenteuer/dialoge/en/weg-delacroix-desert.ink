@@ -411,6 +411,8 @@ It holds more than it weighs. #sprecher:wren #stimmung:laechelt
     -> END
 }
 Under the rock arch, a loose page full of chess diagrams is wedged between two stones. #sprecher:erzaehler
+// Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
+A single large position in the middle. Underneath, in pencil: “The chains are locked. Who gets there first?” #sprecher:erzaehler #brett:seite06
 ~ seite06Gezaehlt = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite06")

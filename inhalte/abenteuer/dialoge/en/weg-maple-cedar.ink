@@ -350,7 +350,7 @@ We'll meet again. I drive farther than you think. #sprecher:odette #stimmung:lae
 A sheet of paper is stuck in the ditch next to the farm, damp with dew. #sprecher:erzaehler
 // Runde 11: Kein Buchverweis (Entscheidung vom 10.11.2026, Befund in 22_Dialogpruefung.md); ein
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
-A loose page with a drawn position. Someone has written “White to move” underneath in pencil. #sprecher:erzaehler
+A loose page with a drawn position. Someone has written “White to move” underneath in pencil. #sprecher:erzaehler #brett:seite00
 // Plausibilität Nebenquests (11.12.2026): Der Sammler stempelt jede Seite mit einer festen Anschrift, bevor er sie verliert.
 In the margin, a small stamp: “Collection W. Finder, please bring to the lighthouse on the Great Lakes.” #sprecher:erzaehler
 ~ seite00Gefunden = true

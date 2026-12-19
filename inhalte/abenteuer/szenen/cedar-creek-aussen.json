@@ -743,12 +743,6 @@
       "feld": [44, 38]
     },
     {
-      "moebel": "heSchulbus",
-      "feld": [31, 23],
-      "bauteil_ok": true,
-      "wenn": "endeAkt1Gesehen"
-    },
-    {
       "moebel": "cc5BankZumBach",
       "feld": [50, 24]
     },

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 263,
+ "nextobjectid": 262,
  "layers": [
   {
    "id": 1,
@@ -19876,29 +19876,6 @@
     },
     {
      "id": 259,
-     "name": "pd18Wuestenzug",
-     "type": "moebel",
-     "x": 16,
-     "y": 192,
-     "width": 32,
-     "height": 176,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 360
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 260,
      "name": "cc4Fahrplan",
      "type": "moebel",
      "x": 48,
@@ -19933,7 +19910,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 261,
+     "id": 260,
      "name": "zumHafen",
      "type": "verkehr",
      "x": -64,
@@ -19971,7 +19948,7 @@
      ]
     },
     {
-     "id": 262,
+     "id": 261,
      "name": "wuestenzugFahrt",
      "type": "verkehr",
      "x": 16,
@@ -19990,6 +19967,11 @@
        "name": "art",
        "type": "string",
        "value": "zug"
+      },
+      {
+       "name": "steht",
+       "type": "string",
+       "value": "abschiedPortDelacroixGesehen"
       },
       {
        "name": "bilder",

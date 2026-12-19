@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 415,
+ "nextobjectid": 414,
  "layers": [
   {
    "id": 1,
@@ -24100,34 +24100,6 @@
     },
     {
      "id": 406,
-     "name": "iw12BusRechts",
-     "type": "moebel",
-     "x": 224,
-     "y": 464,
-     "width": 112,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 520
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "nadelIronwood > 0 und nicht abfahrtSiliconGesehen"
-      }
-     ]
-    },
-    {
-     "id": 407,
      "name": "dz12Lieferwagen",
      "type": "moebel",
      "x": 896,
@@ -24155,7 +24127,7 @@
      ]
     },
     {
-     "id": 408,
+     "id": 407,
      "name": "iw12AutoSchwarz",
      "type": "moebel",
      "x": 944,
@@ -24183,7 +24155,7 @@
      ]
     },
     {
-     "id": 409,
+     "id": 408,
      "name": "iw18KabeltrommelHocker",
      "type": "moebel",
      "x": 928,
@@ -24206,7 +24178,7 @@
      ]
     },
     {
-     "id": 410,
+     "id": 409,
      "name": "iw18KabeltrommelTisch",
      "type": "moebel",
      "x": 924,
@@ -24229,7 +24201,7 @@
      ]
     },
     {
-     "id": 411,
+     "id": 410,
      "name": "rv12BlechschildAnleger",
      "type": "moebel",
      "x": 192,
@@ -24264,7 +24236,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 412,
+     "id": 411,
      "name": "fernbus",
      "type": "verkehr",
      "x": 1344,
@@ -24302,7 +24274,7 @@
      ]
     },
     {
-     "id": 413,
+     "id": 412,
      "name": "riverton",
      "type": "verkehr",
      "x": 1344,
@@ -24340,7 +24312,7 @@
      ]
     },
     {
-     "id": 414,
+     "id": 413,
      "name": "werkstor",
      "type": "verkehr",
      "x": 1344,

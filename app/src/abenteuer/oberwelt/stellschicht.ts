@@ -12,6 +12,7 @@
  * figurbilder.ts, figurensitz.ts, liegen.ts, sitzplatz.ts, standlage.ts, stehtiefe.ts.
  */
 import Phaser from "phaser";
+import { rueckeAusloeser } from "./auftrittsziele";
 import { gibBegleiterFrei, stelleBegleiter } from "./begleiterweg";
 import { stelleAufKachel } from "./figurbilder";
 import { pruefeRuecken } from "./figurkoerper";
@@ -69,12 +70,17 @@ function setzeHin(
  * feldfrei.ts), liegend auf die Mitte (Bett; legeHin: Liegebild oder gekippt), sitzend auf den
  * Sitz (setzeHin). Ein liegender Held hat keinen Körper, damit ihn das Bett nicht hinausschiebt;
  * der nächste Weg stellt ihn wieder auf. Begleiter (Juno, Mama, Ambrose) über begleiterweg.ts.
+ * Der Auslöser einer Figur rückt mit (Befund des Autors, 19.12.2026, Clubraum Maple Falls: Juno
+ * stand nach der Partie gegen Sam wieder beim Coach, wo das Gespräch sie hingeführt hatte, ihr
+ * Auslöser aber auf ihrem Platz der Szene; ansprechen ging nur am leeren Feld). Gilt auch für
+ * gemerkte Lagen nach dem Neuaufbau der Karte (figurlagenschicht.ts).
  */
 export function stelle(z: Fuehrungszugang, auftrag: Stellauftrag): void {
   const figur = figurNamens(z, auftrag.wer);
   if (!figur) return void stelleBegleiter(z, auftrag);
   // Sitz- und Liegebilder liegen im Gehbogen: erst vom Rad (heldbild.ts).
   if (figur === z.held && (auftrag.sitzt || auftrag.liegt)) z.zuFuss?.();
+  if (figur !== z.held) rueckeAusloeser(z, auftrag.wer, auftrag.feld);
   if (auftrag.sitzt) return setzeHin(z, figur, auftrag.feld, auftrag.sitzt);
   if (figur === z.held && heldRuht(figur)) aufstehen(z);
   const stand = { feld: auftrag.feld, frei: z.weg ?? z.frei };
@@ -86,6 +92,9 @@ export function stelle(z: Fuehrungszugang, auftrag: Stellauftrag): void {
   else nimmDeckeWeg(figur.setDepth(tiefeIn(z, figur)));
   if (figur.body instanceof Phaser.Physics.Arcade.Body) figur.body.enable = !auftrag.liegt;
   pruefeRuecken(figur, z.frei, z.kachel); // Fußstreifen oder Kachel (figurkoerper.ts)
+  // Stehend kann stellfeld auf ein freies Nachbarfeld ausweichen: dort steht der Auslöser.
+  if (figur !== z.held && !auftrag.liegt)
+    rueckeAusloeser(z, auftrag.wer, fusskachel(figur, z.kachel));
 }
 
 /**

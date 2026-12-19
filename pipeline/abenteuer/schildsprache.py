@@ -39,11 +39,12 @@ NAMEN = frozenset(
     {
         "ACADEMY", "ALBESCU BIKES", "ARENA", "ASSAY", "BAKERY", "BANK", "BARBER", "BASIN", "BOOKS",
         "CABLE CAR",
-        "CANDY", "CANTEEN", "CAPITAL", "CEDAR CREEK", "CHAMPIONSHIP", "CHESS PLAYERS 211", "CLOCKS",
+        "CANDY", "CANTEEN", "CAPITAL", "CEDAR CREEK", "CHAMPIONSHIP", "CHESS", "CHESS PLAYERS 211", "CLOCKS",
         "COFFEE", "COFFEE HOUSE",
         "COMING SOON", "CROSSROADS", "DELI", "DEPOT", "DEPT STORE", "DEPUIS 1889", "DESERT",
         "DESERT SPRINGS", "DINER", "ELECTRONICS", "FAIR", "FAN SHOP", "FASHION", "FERRY", "FISH",
-        "FISH HALL", "FLOWERS", "FOR", "GALLERY", "GAS", "GELATO", "GOLD", "GYM", "HARBOR MASTER", "HARDWARE",
+        "FISH HALL", "FLOWERS", "FOR", "GALLERY", "GAS", "GELATO", "GOLD", "GROUND UP", "GYM",
+        "HARBOR MASTER", "HARDWARE",
         "HATS", "HITLOCK", "HOME", "HOTEL", "HOTEL BAYVIEW", "ICE", "IRONWOOD", "KING", "KING'S",
         "KIOSK", "LANE", "LAUNDROMAT", "LIVERY", "LODGE", "LONG", "MAISON DE", "MAPLE FALLS",
         "MISTAKES", "MOTEL",
@@ -81,6 +82,7 @@ HINWEISE = {
     "SCHNEE-": "Winterplakat Schneeturnier in Summit City (Ereignis der Geschichte)",
     "TURNIER": "Winterplakat Schneeturnier in Summit City",
     "SCHACH": "Titel des echten Buchs „Schach von Grund auf“ auf dem Deckel (Szenenbild sammlungWanderer)",
+    "GRUND AUF": "Titel des echten Buchs „Schach von Grund auf“ auf dem Deckel (Szenenbild sammlungWanderer)",
 }
 # Großgeschriebene Zeichenketten, die keine Aufschrift sind.
 KEIN_TEXT = {

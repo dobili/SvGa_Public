@@ -115,7 +115,8 @@ export function naechstesFeld(b: Bewegung): Feld | null {
  * seinen Weg von `von` nach `bis` blind und mitten durch den Weidezaun. Jetzt wartet es davor und
  * kehrt um wie vor einem Menschen (schritt, WARTEN_HOECHSTENS). Schwimmer und Flieger fragt das
  * nicht; ihr Weg liegt im Wasser oder in der Luft (schwimmweg.py prüft die Schwimmer). Felder unter
- * einem Fahrzeug (`verkehr`) gelten seit 19.12.2026 für alle außer Fliegern, auch für Statisten:
+ * einem Fahrzeug (`verkehr`) gelten seit 19.12.2026 für alle außer Fliegern und Schwimmern (Ente unter der
+ * Brücke), auch für Statisten:
  * Sie warten davor und kehren nach WARTEN_HOECHSTENS um; das Fahrzeug wartet seinerseits.
  * Beispiel: Pferd auf (28, 22) mit Ziel (30, 22), Zaun auf (29, 22) → true.
  */
@@ -129,7 +130,8 @@ export function versperrt(
   const hier = { x: Math.round(b.x), y: Math.round(b.y) };
   if (feld.x === hier.x && feld.y === hier.y) return false;
   // Vor einem Fahrzeug warten alle, die gehen, auch Statisten (Befund des Autors 19.12.2026).
-  if (v.verhalten !== "fliegen" && u.verkehr?.(feld.x, feld.y) === true) return true;
+  const amWasserOderInDerLuft = v.verhalten === "fliegen" || v.verhalten === "schwimmen";
+  if (!amWasserOderInDerLuft && u.verkehr?.(feld.x, feld.y) === true) return true;
   if (!amBoden(v)) return false;
   return !u.frei(feld.x, feld.y) || u.belegt?.(feld.x, feld.y) === true;
 }

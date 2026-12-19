@@ -80,6 +80,8 @@ export interface Fuehrungszugang {
    * über Stege zwischen Geländern führen; ohne Angabe gilt `frei` mit der Kachelmitte.
    */
   readonly weg?: Begehbar;
+  /** Felder unter Fahrzeugen (verkehrsbelegung.ts): Wege planen um sie herum, wenn es geht. */
+  readonly verkehr?: (x: number, y: number) => boolean;
   /**
    * Möbel mit Zeichentiefe (heldtiefe.ts, tiefenmoebelAus): Gehende und Begleiter bekommen ihre Tiefe
    * nach der Regel des Helden (stehtiefe.ts), damit das vordere Geländer eines Stegs sie deckt wie
@@ -144,12 +146,14 @@ export function ziele(
 
 /**
  * Begehbar für diesen Weg: frei und nicht unter einer anderen Figur (oder dem Helden). `heldAuf`:
- * wo der Held für diese Rechnung steht (null: nirgends; ohne Angabe, wo er steht).
+ * wo der Held für diese Rechnung steht (null: nirgends; ohne Angabe, wo er steht). `mitVerkehr`:
+ * auch nicht unter einem Fahrzeug (Befund des Autors 19.12.2026, Figur lief durch einen Pkw).
  */
 export function freiFuer(
   z: Fuehrungszugang,
   wer: Phaser.GameObjects.Sprite,
   heldAuf?: Feld | null,
+  mitVerkehr = true,
 ): Begehbar {
   const besetzt = new Set<string>();
   if (heldAuf && wer !== z.held) besetzt.add(`${heldAuf.x},${heldAuf.y}`);
@@ -173,7 +177,9 @@ export function freiFuer(
     besetzt.add(`${Math.floor(k.center.x / z.kachel)},${Math.floor(k.center.y / z.kachel)}`);
   }
   const weg: Begehbar = z.weg ?? z.frei;
-  const frei = (x: number, y: number) => weg(x, y) && !besetzt.has(`${x},${y}`);
+  const auto = mitVerkehr ? z.verkehr : undefined;
+  const frei = (x: number, y: number) =>
+    weg(x, y) && !besetzt.has(`${x},${y}`) && auto?.(x, y) !== true;
   return weg.schritt ? mitSchritt(frei, weg.schritt, weg.punkt) : frei;
 }
 
@@ -189,8 +195,11 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): P
   const frei = freiFuer(z, wer);
   const { felder, blickAuf, weiter } = ziele(z, auftrag, frei);
   const start = kachelVon(wer, z.kachel);
-  // Lieber in den zweiten Ring als in eine Bank oder unter eine Krone (durchblickschicht.ts).
-  const suche = (ziele: readonly Feld[]) => wegZu(start, ziele, frei);
+  // Lieber in den zweiten Ring als in eine Bank oder unter eine Krone (durchblickschicht.ts). Steht
+  // ein Fahrzeug auf dem Ziel oder quer im Weg, wie bisher ohne Fahrzeuge (nichts bleibt stehen).
+  const ohneVerkehr = freiFuer(z, wer, undefined, false);
+  const suche = (ziele: readonly Feld[]) =>
+    wegZu(start, ziele, frei) ?? wegZu(start, ziele, ohneVerkehr);
   // Neben einer Figur lieber seitlich als direkt darüber oder darunter (feldfrei.ts).
   const stufen = blickAuf ? seitlichGestuft(z.szene, z.held, z.kachel, wer, felder) : [felder];
   const gefunden = sichtbarZuerst([...stufen, weiter], suche, feldVerdeckt(z));

@@ -223,8 +223,8 @@ export class Oberweltszene extends Phaser.Scene {
   }
 
   /**
-   * Der Joystick: Laufrichtung und Blick, oder null (Daumen weg). Ein kurzes Antippen läuft bis zur
-   * nächsten Kachel weiter (tippschritt.ts), wenn der Held seine Kachel noch nicht verlassen hat.
+   * Der Joystick: Richtung und Blick, oder null (Daumen weg). Kurzes Antippen läuft bis zur nächsten
+   * Kachel (tippschritt.ts), solange der Held seine Kachel noch nicht verlassen hat.
    */
   setzeSteuerung(eingabe: Steuereingabe | null): void {
     const mitte = this.held ? { x: this.held.x, y: this.held.y } : null;
@@ -277,8 +277,7 @@ export class Oberweltszene extends Phaser.Scene {
 
   /** Wo der Held steht, in Kachelkoordinaten (für den Spielstand beim Verlassen). */
   position(): Weltposition {
-    // Vor create() (Verlassen während des Hochfahrens) gilt die Startposition weiter.
-    if (!this.held) return { ...this.daten.start, richtung: this.blick };
+    if (!this.held) return { ...this.daten.start, richtung: this.blick }; // vor create()
     // Mitten in einem geführten Weg zählt schon das Ziel: Nach dem Neuladen steht er dort.
     const ziel = this.fuehrung?.ziel;
     if (ziel) return { karte: "", ...ziel, richtung: this.fuehrung?.zielblick ?? this.blick };
@@ -296,6 +295,7 @@ export class Oberweltszene extends Phaser.Scene {
       kachel: KACHEL,
       frei: (x, y) => this.sperren.kachel(x, y) && this.verkehr?.belegtesFeld(x, y) !== true,
       weg: this.sperren.stand,
+      verkehr: (x, y) => this.verkehr?.belegtesFeld(x, y) === true,
       zelle: this.sperren.zelle,
       statisten: () => this.belebungsschicht?.sperren() ?? [],
       tiefen: this.tiefen,

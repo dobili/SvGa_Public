@@ -1,7 +1,7 @@
 /**
  * Fahrzeuge sperren Figuren (Befund des Autors 19.12.2026: Figur lief durch einen Pkw): Felder unter
  * einem Fahrzeug (verkehr.ts, fahrzeugfelder), und Statisten wie Tiere warten davor (tierweg.ts,
- * versperrt); Flieger nicht.
+ * versperrt); Flieger und Schwimmer nicht.
  */
 import { describe, expect, it } from "vitest";
 import { fahrzeugfelder, type Fahrzeug } from "./verkehr";
@@ -50,6 +50,8 @@ describe("vor einem Fahrzeug warten", () => {
 
   it("Flieger fliegen darüber, freie Felder lassen jeden gehen", () => {
     expect(versperrt(unterwegs, { typ: "tier", verhalten: "fliegen" }, umgebung)).toBe(false);
+    // Die Ente unter der Brücke wartet nicht auf den Wagen oben (Hinweis des Verifizierers).
+    expect(versperrt(unterwegs, { typ: "tier", verhalten: "schwimmen" }, umgebung)).toBe(false);
     const frei = { ...umgebung, verkehr: () => false };
     expect(versperrt(unterwegs, { typ: "statist", verhalten: "ausweichen" }, frei)).toBe(false);
   });

@@ -43,6 +43,8 @@ describe("Seiten ohne eingebettete Ereignis-Handler", () => {
     "../../installieren/index.html",
     "../../datenschutz/index.html",
     "../../impressum/index.html",
+    "../../en/datenschutz/index.html",
+    "../../en/impressum/index.html",
     "./teile/installationsteil.html",
   ];
   it.each(SEITEN)("%s hat kein on…=-Attribut", (seite) => {

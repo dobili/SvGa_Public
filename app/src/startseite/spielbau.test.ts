@@ -3,7 +3,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { DATENSCHUTZ_PFAD, IMPRESSUM_PFAD } from "./spielrecht";
+import {
+  DATENSCHUTZ_PFAD,
+  DATENSCHUTZ_PFAD_EN,
+  IMPRESSUM_PFAD,
+  IMPRESSUM_PFAD_EN,
+} from "./spielrecht";
 import {
   alsSpielAppseite,
   APPSEITE_PFAD,
@@ -57,7 +62,11 @@ describe("seiteImBau", () => {
     expect(seiteImBau("spiel", ENGLISCHE_STARTSEITE_PFAD, "<buch/>", vorlage)).toBe(
       SPIELSTARTSEITE,
     );
-    for (const ziel of ['href="/impressum/"', 'href="/datenschutz/"']) {
+    // Der Pfad kommt aus der Sprachdatei: /impressum/ deutsch, /en/impressum/ englisch.
+    for (const ziel of [
+      'href="{{installation.impressumPfad}}"',
+      'href="{{installation.datenschutzPfad}}"',
+    ]) {
       expect(wurzel).toContain(ziel);
     }
     // Keine Buchseiten derselben Adresse (Training, Installation, Messplan).
@@ -81,12 +90,16 @@ describe("seiteImBau", () => {
     for (const [pfad, datei] of [
       [IMPRESSUM_PFAD, "impressum"],
       [DATENSCHUTZ_PFAD, "datenschutz"],
+      [IMPRESSUM_PFAD_EN, "en/impressum"],
+      [DATENSCHUTZ_PFAD_EN, "en/datenschutz"],
     ] as const) {
       const quelle = readFileSync(new URL(`../../${datei}/index.html`, import.meta.url), "utf8");
       const spiel = seiteImBau("spiel", pfad, quelle, vorlage);
       const sichtbar = spiel.replace(/<!--[\s\S]*?-->/g, "");
-      expect(sichtbar, datei).not.toMatch(/Buch|Abbildung|Schach von Grund auf</);
-      expect(sichtbar, datei).toMatch(/<title>\S+ – Chessfare<\/title>/);
+      expect(sichtbar, datei).not.toMatch(
+        /Buch|Abbildung|Schach von Grund auf<|\bbook\b|\bfigure\b|Ground Up/,
+      );
+      expect(sichtbar, datei).toMatch(/<title>[^<]+ – Chessfare<\/title>/);
       expect(sichtbar, datei).toContain("kontakt@schach-von-grund-auf.com");
       expect(seiteImBau("voll", pfad, quelle, vorlage)).toBe(quelle);
     }

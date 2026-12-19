@@ -7,7 +7,7 @@
  * Abhängigkeiten: app/merker.ts, app/sprachwahl.ts (Merker der Sprachwahl), i18n, React.
  */
 import { useSyncExternalStore } from "react";
-import { verfuegbareSprachen } from "../i18n/sprache";
+import { sprache, verfuegbareSprachen } from "../i18n/sprache";
 import { beobachteMerker, liesMerker } from "./merker";
 import { MERKER_SPRACHE } from "./sprachwahl";
 
@@ -26,14 +26,18 @@ export function ersteGeraetesprache(): string {
 
 /**
  * Soll das Angebot erscheinen? Einmal je Gerät, ohne gemerkte Sprachwahl, bei einer anderen
- * ersten Gerätesprache als Deutsch, und nur wenn es Englisch gibt.
+ * ersten Gerätesprache als Deutsch, nur wenn es Englisch gibt und die App gerade Deutsch zeigt.
  * Beispiel: iPhone auf „en-GB“, erster Start → ja; „de-AT“ → nein; schon gefragt → nein.
+ * Sonderfall (Prüfung nach 0.4.0, 19.12.2026): Auf chess-from-the-ground-up.com startet die App
+ * schon auf Englisch (sprachwahl.ts, ohneWahl); dort fragte sie trotzdem „Would you like to use
+ * the app in English?“ mit „Keep German“. Seitdem kein Angebot, wenn sie nicht Deutsch zeigt.
  */
 export function sprachangebotFaellig(): boolean {
   return (
     liesMerker(MERKER_SPRACHANGEBOT) === null &&
     liesMerker(MERKER_SPRACHE) === null &&
     ersteGeraetesprache() !== DEUTSCH &&
+    sprache() === DEUTSCH &&
     verfuegbareSprachen().includes(ENGLISCH)
   );
 }

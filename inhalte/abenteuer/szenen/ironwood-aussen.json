@@ -1800,12 +1800,6 @@
       "massstab": 0.75
     },
     {
-      "moebel": "iw12BusRechts",
-      "feld": [14, 29],
-      "bauteil_ok": true,
-      "wenn": "nadelIronwood > 0 und nicht abfahrtSiliconGesehen"
-    },
-    {
       "moebel": "dz12Lieferwagen",
       "feld": [56, 16],
       "wenn": "nadelIronwood > 0 und nicht kaufGesehen"

@@ -1054,11 +1054,6 @@
       "auf": "eimer"
     },
     {
-      "moebel": "pd18Wuestenzug",
-      "feld": [1, 12],
-      "vorn": true
-    },
-    {
       "moebel": "cc4Fahrplan",
       "feld": [3, 20]
     }
@@ -1416,7 +1411,8 @@
       "enden": ["station", "rand"],
       "story": true,
       "halt": [1, 14],
-      "bilder": ["lok+personenwagen+personenwagen"]
+      "bilder": ["lok+personenwagen+personenwagen"],
+      "steht": "abschiedPortDelacroixGesehen"
     }
   ]
 }

@@ -45,6 +45,7 @@ from pathlib import Path
 
 from pipeline.abenteuer import sichtbarkeit as sv
 from pipeline.abenteuer.anwesenheit import BEGLEITUNG, lade_welt
+from pipeline.abenteuer.festesverkehrsmittel import faehrt_dort
 from pipeline.abenteuer.figurenort import DATEN, _fluss, lade_orte
 from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, heldfelder, lade_karten
 from pipeline.abenteuer.szenenbild import unter_szenenbild
@@ -189,6 +190,8 @@ def _pruefe_dinge(lauf: Lauf, stand: sv.Stand, zeile, datei: str, text: str) -> 
         lauf.funde.append(Fund(pruefung, was, datei, zeile.nummer, zeile.knoten, karte.kennung, text))
 
     for ding in _dinge(text):
+        if faehrt_dort(ding, karte.kennung):
+            continue  # Bus oder Zug des Verkehrs (festesverkehrsmittel.py, 19.12.2026)
         passende = _passende(lauf, GEGENSTAENDE[ding][1])
         if not passende:
             fund("fehlt_auf_karte", ding)

@@ -273,12 +273,6 @@
       "feld": [12, 17]
     },
     {
-      "moebel": "fz11SchulbusRechts",
-      "feld": [15, 14],
-      "bauteil_ok": true,
-      "wenn": "ankunftCedarCreekGesehen"
-    },
-    {
       "moebel": "rq12Thermoskanne",
       "auf": "bank",
       "versatz": [7, 6]

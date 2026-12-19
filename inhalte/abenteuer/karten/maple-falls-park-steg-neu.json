@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 85,
+ "nextobjectid": 84,
  "layers": [
   {
    "id": 1,
@@ -5954,34 +5954,6 @@
     },
     {
      "id": 79,
-     "name": "fz11SchulbusRechts",
-     "type": "moebel",
-     "x": 240,
-     "y": 224,
-     "width": 112,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 280
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "ankunftCedarCreekGesehen"
-      }
-     ]
-    },
-    {
-     "id": 80,
      "name": "rq12Thermoskanne",
      "type": "moebel",
      "x": 67,
@@ -6004,7 +5976,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 80,
      "name": "pd6Ball",
      "type": "moebel",
      "x": 126,
@@ -6027,7 +5999,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 81,
      "name": "rv12Skateboard",
      "type": "moebel",
      "x": 246,
@@ -6050,7 +6022,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 82,
      "name": "cc4Fahrplan",
      "type": "moebel",
      "x": 448,
@@ -6085,7 +6057,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 84,
+     "id": 83,
      "name": "bus",
      "type": "verkehr",
      "x": -64,

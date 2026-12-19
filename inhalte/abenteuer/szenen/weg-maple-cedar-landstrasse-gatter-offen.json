@@ -36,14 +36,14 @@
     "#...................................................ee.................................................................#",
     "#...................................................ee.................................................................#",
     "#...................................................ee.................................................................#",
-    "#..................lllllll..........................ee.................................................................#",
-    "#...............lllllllllllll.......................ee.................................................................#",
-    "lllllllllllllllllllllllllllllllllllll...............ee...........lllllllllllllllllllllllllllllllllllllllllllllllllllllll",
-    "llllllllllllllll.......ee....lllllllllll............ee........llllllllllllllllllllllllllllllllllllllllllllllllllllllllll",
-    "lllllllllllll..........ee.......lllllllllll.........ee.....lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",
-    "#.......................................llllllllllllllllllllll.................................kk......................#",
-    "#..........................................llllllllllllllll.............................kkkkkkkkkkk....................#",
-    "~~~~~~~~~.....................................llllllllll................................kkkkkkkkkkk...................~~",
+    "#...............llllllllllll........................ee.................................................................#",
+    "#............llllllllllllllllll.....................ee.................................................................#",
+    "lllllllllllllllllllllllllllllllllllllll.............ee........llllllllllllllllllllllllllllllllllllllllllllllllllllllllll",
+    "lllllllllllllllll......ee..lllllllllllllll..........ee.....lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",
+    "llllllllllllll.........ee.....lllllllllllllll.......ee..llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",
+    "#.....................................lllllllllllllllllllllllll................................kk......................#",
+    "#........................................lllllllllllllllllll............................kkkkkkkkkkk....................#",
+    "~~~~~~~~~...................................lllllllllllll...............................kkkkkkkkkkk...................~~",
     "~~~~~~~~~~..............................................................................kkkkkkkkkkk..................~~~",
     "~~~~~~~~~~~~............................................................................kkkkkkkkkkk..................~~~",
     "~~~~~~~~~~~~~...........................................................................kkkkkkkkkkk.................~~~~",
@@ -402,43 +402,43 @@
     },
     {
       "moebel": "wg14LandstrasseSchraegOben",
-      "feld": [13, 14]
+      "feld": [10, 14]
     },
     {
       "moebel": "wg14LandstrasseSchraegOben",
-      "feld": [16, 13]
+      "feld": [13, 13]
     },
     {
       "moebel": "wg14LandstrasseSchraegUnten",
-      "feld": [26, 13]
+      "feld": [28, 13]
     },
     {
       "moebel": "wg14LandstrasseSchraegUnten",
-      "feld": [29, 14]
+      "feld": [31, 14]
     },
     {
       "moebel": "wg14LandstrasseSchraegUnten",
-      "feld": [37, 15]
+      "feld": [39, 15]
     },
     {
       "moebel": "wg14LandstrasseSchraegUnten",
-      "feld": [40, 16]
+      "feld": [42, 16]
     },
     {
       "moebel": "wg14LandstrasseSchraegUnten",
-      "feld": [43, 17]
+      "feld": [45, 17]
     },
     {
       "moebel": "wg14LandstrasseSchraegOben",
-      "feld": [56, 17]
+      "feld": [53, 17]
     },
     {
       "moebel": "wg14LandstrasseSchraegOben",
-      "feld": [59, 16]
+      "feld": [56, 16]
     },
     {
       "moebel": "wg14LandstrasseSchraegOben",
-      "feld": [62, 15]
+      "feld": [59, 15]
     },
     {
       "moebel": "ccKorn",
@@ -3570,7 +3570,7 @@
     },
     {
       "moebel": "wg4BlumeBlau",
-      "feld": [38, 18]
+      "feld": [38, 19]
     },
     {
       "moebel": "wg4BuschKlein",

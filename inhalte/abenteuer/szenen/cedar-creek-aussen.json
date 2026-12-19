@@ -1526,7 +1526,7 @@
       ],
       "enden": ["rand", "rand"],
       "story": true,
-      "halt": [35, 26],
+      "halt": [37, 26],
       "bilder": ["bus_2"]
     }
   ]

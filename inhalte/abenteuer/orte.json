@@ -832,7 +832,10 @@
           "kennung": "cedarCreek.kettering",
           "name": "figur.kettering.name",
           "sprite": "figuren/kettering.png",
-          "dialog": "cedar-creek-aussen.kettering"
+          "dialog": "cedar-creek-aussen.kettering",
+          "auftritt": {
+            "wartet": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen"
+          }
         },
         {
           "kennung": "cedarCreek.zwillingeDrinnen",
@@ -880,14 +883,20 @@
           "name": "figur.coachDelgado.name",
           "sprite": "figuren/coach-delgado.png",
           "dialog": "cedar-creek-aussen.team_kommt",
-          "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen"
+          "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen",
+          "auftritt": {
+            "wartet": "nicht teamAngekommen"
+          }
         },
         {
           "kennung": "cedarCreek.samCedar",
           "name": "figur.sam.name",
           "sprite": "figuren/sam.png",
           "dialog": "cedar-creek-aussen.team_kommt",
-          "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen"
+          "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen",
+          "auftritt": {
+            "wartet": "nicht teamAngekommen"
+          }
         },
         {
           "kennung": "cedarCreek.coachBibliothek",

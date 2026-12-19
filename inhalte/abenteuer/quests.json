@@ -572,7 +572,7 @@
               "wenn": "nachtImLesesaal und nicht teamAngekommen",
               "ziel": {
                 "karte": "cedarCreek.aussen",
-                "objekt": "coachCedar"
+                "objekt": "busZurueck"
               }
             }
           ]

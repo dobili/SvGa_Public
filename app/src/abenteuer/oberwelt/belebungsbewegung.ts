@@ -2,11 +2,9 @@
  * Bewegung von Statisten und Tieren: einfache Schritte in Kacheln, ohne Physik (Leistung auf dem
  * Handy, Auftrag Runde 7: „ohne Physik für Tiere und nur Bewegung im Sichtbereich“).
  *
- * Rolle im Gesamtbild: Reine Logik für belebungsschicht.ts (getestet in belebungsbewegung.test.ts).
- * Jeder Statist und jedes Tier hat einen Zustand `Bewegung`; `schritt` rückt ihn um eine Zeitspanne
- * weiter. Laufwege gehen erst waagerecht, dann senkrecht (wie auf einem Brett). Regeln: Dokument 16,
- * Abschnitt 5.1 (Verhalten der Tiere) und Auftrag Runde 7 (Statisten laufen zwischen von und bis
- * mit Pausen).
+ * Rolle im Gesamtbild: Reine Logik für belebungsschicht.ts. Jeder Statist und jedes Tier hat einen
+ * Zustand `Bewegung`; `schritt` rückt ihn weiter, Laufwege erst waagerecht, dann senkrecht. Regeln:
+ * Dokument 16, Abschnitt 5.1 (Tiere), Auftrag Runde 7 (Statisten laufen mit Pausen von und bis).
  * Beispiel: Eine Taube mit „ausweichen“ läuft langsam zwischen von und bis; kommt der Held näher als
  * drei Kacheln, läuft sie zwei Kacheln von ihm weg, wenn dort frei ist.
  */
@@ -57,6 +55,8 @@ export interface Umgebung {
   readonly heldGeht?: boolean;
   /** Felder mit Menschen, Tieren am Boden, Sitzen und dem Helden (tierweg.ts); fehlt: keine. */
   readonly belegt?: (x: number, y: number) => boolean;
+  /** Felder unter Fahrzeugen (verkehrsbelegung.ts): Statisten und Tiere warten davor. */
+  readonly verkehr?: (x: number, y: number) => boolean;
 }
 
 /** Werte eines Verhaltens: Tempo in Kacheln je Sekunde, Pausen in Sekunden, Scheu in Kacheln. */

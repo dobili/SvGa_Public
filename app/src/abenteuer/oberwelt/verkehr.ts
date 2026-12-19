@@ -72,14 +72,14 @@ export interface Verkehr {
   naechsteId: number;
   readonly zufall: () => number;
   /** Länge eines Fahrzeugbildes in Feldern (verkehrsschicht.ts misst das Bild). */
-  readonly laengeVon: (bild: string) => number;
+  readonly laengeVon: (bild: string, route: Route) => number;
 }
 
 /** Neuer Verkehr für die Routen einer Karte; das erste Fahrzeug kommt nach einem Teil des Takts. */
 export function neuerVerkehr(
   routen: readonly Route[],
   zufall: () => number = Math.random,
-  laengeVon: (bild: string) => number = () => FAHRZEUGLAENGE,
+  laengeVon: (bild: string, route: Route) => number = () => FAHRZEUGLAENGE,
 ): Verkehr {
   const bisNaechstes = new Map(routen.map((r) => [r.name, r.takt[0] * zufall()]));
   return { routen, fahrzeuge: [], bisNaechstes, naechsteId: 1, zufall, laengeVon };
@@ -230,7 +230,7 @@ export function setzeEin(
   beginn = 0,
 ): Fahrzeug | null {
   const bild = r.bilder[Math.floor(v.zufall() * r.bilder.length)] ?? r.art;
-  const neu = { laenge: v.laengeVon(bild) };
+  const neu = { laenge: v.laengeVon(bild, r) };
   const zuNah = v.fahrzeuge.some(
     (f) => f.route.name === r.name && Math.abs(f.strecke - beginn) < mittenabstand(f, neu),
   );
@@ -249,6 +249,17 @@ export function setzeEin(
 }
 
 /**
+ * Story-Fahrzeug, das beim Betreten schon am Halt steht (Routeneigenschaft `steht`, Wunsch S2
+ * 19.12.2026: Schulbus in Cedar Creek nach der Ankunft): an derselben Stelle wie nach einer
+ * Ankunft (setzeZumHalt), stehend, bis `fahreAb`. Ausgabe: das Fahrzeug, oder null (Halt besetzt).
+ */
+export function stelleAnDenHalt(v: Verkehr, r: Route, haltBei: number): Fahrzeug | null {
+  const f = setzeEin(v, r, () => false, haltBei, haltBei);
+  if (f) f.tempo = 0;
+  return f;
+}
+
+/**
  * Story-Ankunft (fahrzeugregie.ts): ein Fahrzeug, das kurz vor dem Halt außer Sicht einsetzt
  * (ANFAHRT_FELDER) und dort stehen bleibt. Ohne Halt fährt es vom Anfang bis zum Ende.
  * Beispiel: Fernbus Crossroads, Halt nach 105 Feldern → Beginn bei etwa 89, Ankunft nach 4 s.
@@ -256,7 +267,7 @@ export function setzeEin(
 export function setzeZumHalt(v: Verkehr, r: Route, haltBei: number | null): Fahrzeug | null {
   if (haltBei === null) return setzeEin(v, r, () => false);
   const bild = r.bilder[0] ?? r.art;
-  const beginn = Math.max(0, haltBei - ANFAHRT_FELDER - v.laengeVon(bild));
+  const beginn = Math.max(0, haltBei - ANFAHRT_FELDER - v.laengeVon(bild, r));
   return setzeEin(v, r, () => false, haltBei, beginn);
 }
 
@@ -308,4 +319,27 @@ export function lageVon(f: Fahrzeug): Lage {
 /** Story-Fahrt: Das gehaltene Fahrzeug fährt weiter bis zum Ende der Route. */
 export function fahreAb(f: Fahrzeug): void {
   f.haltBei = null;
+}
+
+/** Abstand der Stichproben entlang eines Fahrzeugs (Felder). */
+const STICHPROBE = 0.5;
+
+/**
+ * Felder unter den Fahrzeugen (fahrend oder stehend; verkehrsbelegung.ts): eine Reihe (waagrecht) oder Spalte
+ * (senkrecht) über die Länge, wie der Körper, der den Helden sperrt. Schräg: das Feld der Mitte
+ * und je eines vorn und hinten. Beispiel: Pkw 2,7 Felder lang, Mitte (10,4; 7), nach rechts →
+ * (9, 7), (10, 7), (11, 7).
+ */
+export function fahrzeugfelder(fahrzeuge: readonly Fahrzeug[]): Set<string> {
+  const felder = new Set<string>();
+  for (const f of fahrzeuge) {
+    const l = lageVon(f);
+    const dx = Math.cos(l.winkel);
+    const dy = Math.sin(l.winkel);
+    const halb = f.laenge / 2;
+    for (let s = -halb; s <= halb + 1e-6; s += STICHPROBE) {
+      felder.add(`${Math.round(l.x + dx * s)},${Math.round(l.y + dy * s)}`);
+    }
+  }
+  return felder;
 }

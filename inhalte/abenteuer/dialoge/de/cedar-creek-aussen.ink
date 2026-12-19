@@ -546,7 +546,14 @@ Auf dem Fahrplan steht Maple Falls. Der Bus wartet, der Motor tuckert im Leerlau
 {not nachtImLesesaal and not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Nach Maple Falls fahren]
-    Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    // Bus in Cedar Creek (19.12.2026): Nach der Ankunft des Teams steht der Bus schon in der Busbucht
+    // (Route „bus“ mit `steht` in der Samstagsfassung); dann fährt er nicht noch einmal an.
+    {
+    - teamAngekommen and not endeAkt1Gesehen:
+        Der Bus steht noch in der Busbucht. Mr. Kettering öffnet dir die Tür. #sprecher:erzaehler #schwenk:bushaltestelle
+    - else:
+        Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    }
     Du steigst ein. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
     Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
@@ -639,8 +646,11 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // kam der Coach „Stunden zu spät“, nachdem {held} schon nach Hause gefahren war. Die Uhr steht nach
 // der Nacht im Lesesaal (cedar-creek-bibliothek.lesesaal_morgen) schon am Morgen; `#uhr:morgen` hier
 // nur für Stände, die vor dieser Szene gespeichert wurden.
-Von der Straße her hörst du den Bus aus Maple Falls, er rollt gerade an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
-Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
+// Befund des Autors zu 0.4.2 (19.12.2026): Coach, Sam und Mr. Kettering standen schon an der Haltestelle,
+// bevor der Bus kam. Jetzt warten sie unsichtbar (orte.json auftritt.wartet) und steigen aus dem Bus aus;
+// Mr. Kettering geht danach an seinen Platz an der Haltestelle.
+Von der Straße her hörst du den Bus aus Maple Falls, er rollt gerade an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:kettering,coachCedar,samCedar
+Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held;kettering>40,28>nebenbei
 Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [„Wir haben elf Sternschnuppen gesehen.“]

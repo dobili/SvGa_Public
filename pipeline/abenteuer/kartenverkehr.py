@@ -26,7 +26,8 @@ from __future__ import annotations
 K = 16  # Kachelgröße in Pixeln (wie kartentiled.K)
 DICHTEN = ("stadt", "land", "highway")
 WAND = "#"
-TEXTFELDER = ("art", "dichte", "tempo", "wenn")
+# steht: Bedingung, unter der ein Story-Fahrzeug beim Betreten schon am Halt steht (verkehrsroute.ts).
+TEXTFELDER = ("art", "dichte", "tempo", "wenn", "steht")
 
 
 def _ohne_halbmesser(route: list[list[float]]) -> list[list[int]]:

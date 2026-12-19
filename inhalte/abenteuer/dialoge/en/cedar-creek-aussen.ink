@@ -628,8 +628,10 @@ She didn't ask why. She asks less these days. #sprecher:erzaehler
 // angekommen ist (cedarCreek.coachCedar, samCedar); teamAngekommen erst am Ende, sonst verschwänden
 // sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
 === team_kommt ===
-From the street you hear the bus from Maple Falls, rolling up to the stop. #sprecher:erzaehler #schwenk:bushaltestelle #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
-Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
+// Author finding on 0.4.2 (19.12.2026): coach, Sam and Mr. Kettering waited at the stop before the bus
+// came. Now they wait unseen (orte.json auftritt.wartet) and step out of the bus.
+From the street you hear the bus from Maple Falls, rolling up to the stop. #sprecher:erzaehler #schwenk:bushaltestelle #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:kettering,coachCedar,samCedar
+Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held;kettering>40,28>nebenbei
 Morning, advance party! Is the library still standing? #sprecher:coachDelgado #stimmung:laechelt
 I slept on the bus. With my head on the chess case, and that thing is hard. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [“We saw eleven shooting stars.”]

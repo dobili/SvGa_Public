@@ -43,6 +43,7 @@ import {
   schrittVerkehr,
   setzeZumHalt,
   stelleAnDenHalt,
+  wartetAufFeld,
   type Belegt,
   type Fahrzeug,
   type Sicht,
@@ -143,7 +144,8 @@ export class Verkehrsschicht {
     const belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     for (const f of schrittVerkehr(this.verkehr, dt, this.sicht(), belegt)) this.entferne(f);
-    for (const f of this.verkehr.fahrzeuge) this.zeige(f);
+    const heldfeld = { x: Math.round(held.x), y: Math.round(held.y) };
+    for (const f of this.verkehr.fahrzeuge) this.zeige(f, heldfeld);
     for (const d of this.darstellungen.values()) this.unterBruecken(d);
     this.felder = fahrzeugfelder(this.verkehr.fahrzeuge);
     blendeStandbilder(this.szene, this.standbilder, this.verkehr.fahrzeuge);
@@ -255,7 +257,7 @@ export class Verkehrsschicht {
     return { links: w.x / k, oben: w.y / k, rechts: w.right / k, unten: w.bottom / k };
   }
 
-  private zeige(f: Fahrzeug): void {
+  private zeige(f: Fahrzeug, heldfeld: Feld): void {
     const d = this.darstellungen.get(f.id) ?? this.neueDarstellung(f);
     const l = lageVon(f);
     const k = this.kachel;
@@ -268,8 +270,9 @@ export class Verkehrsschicht {
     d.sperre.setPosition(mitte.x, mitte.y).setSize(breite, hoehe);
     const koerper = d.sperre.body as Phaser.Physics.Arcade.StaticBody;
     koerper.setSize(breite, hoehe).position.set(mitte.x - breite / 2, mitte.y - hoehe / 2);
-    // Fahrend und stehend (Befund des Autors 19.12.2026: Figur lief durch einen Pkw); nie einklemmen.
-    koerper.enable = !this.ueberlapptHeld(koerper);
+    // Fahrend und stehend (Befund des Autors 19.12.2026: Figur lief durch einen Pkw); nie einklemmen,
+    // und wer im Stand auf den Helden wartet, lässt ihn vorbei (S17 am Diner, sonst Verklemmung).
+    koerper.enable = !this.ueberlapptHeld(koerper) && !wartetAufFeld(f, heldfeld);
   }
 
   /** Unter einer Brücke liegt jeder Wagen unter Deck und Aufbauten (bruecke.ts). */

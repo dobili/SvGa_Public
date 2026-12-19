@@ -92,4 +92,17 @@ describe("Story-Fahrten: Türfelder", () => {
     );
     expect(tuerfelder(f, 1)).toEqual([{ x: 10, y: 28 }]);
   });
+  it("rechts gesperrt, links frei: Tür auf der Bahnsteigseite (Morgenzug Desert Springs)", () => {
+    const f = fahrzeug(
+      route([
+        { x: 63, y: 4 },
+        { x: -4, y: 4 },
+      ]),
+      36,
+    );
+    const nurBahnsteig = (_x: number, y: number) => y >= 5;
+    expect(tuerfelder(f, 1, nurBahnsteig)).toEqual([{ x: 27, y: 5 }]);
+    // Beide Seiten gesperrt: wie bisher rechts (die Figur bleibt stehen, nichts hängt).
+    expect(tuerfelder(f, 1, () => false)).toEqual([{ x: 27, y: 3 }]);
+  });
 });

@@ -4,7 +4,7 @@
  * versperrt); Flieger und Schwimmer nicht.
  */
 import { describe, expect, it } from "vitest";
-import { fahrzeugfelder, type Fahrzeug } from "./verkehr";
+import { fahrzeugfelder, wartetAufFeld, type Fahrzeug } from "./verkehr";
 import { versperrt } from "./tierweg";
 import type { Bewegung, Umgebung } from "./belebungsbewegung";
 import type { Route } from "./verkehrsroute";
@@ -54,5 +54,16 @@ describe("vor einem Fahrzeug warten", () => {
     expect(versperrt(unterwegs, { typ: "tier", verhalten: "schwimmen" }, umgebung)).toBe(false);
     const frei = { ...umgebung, verkehr: () => false };
     expect(versperrt(unterwegs, { typ: "statist", verhalten: "ausweichen" }, frei)).toBe(false);
+  });
+});
+
+describe("wer auf den Helden wartet, lässt ihn vorbei (S17 am Diner)", () => {
+  it("stehender Pkw mit dem Helden 2 Felder vor der Front wartet auf ihn", () => {
+    expect(wartetAufFeld(PKW, { x: 13, y: 7 })).toBe(true);
+    expect(wartetAufFeld(PKW, { x: 13, y: 9 })).toBe(false);
+    expect(wartetAufFeld({ ...PKW, tempo: 4 }, { x: 13, y: 7 })).toBe(false);
+    // Am eigenen Halt sperrt es weiter, auch wenn der Held davor steht.
+    expect(wartetAufFeld({ ...PKW, haltBei: PKW.strecke }, { x: 13, y: 7 })).toBe(false);
+    expect(wartetAufFeld({ ...PKW, haltBei: PKW.strecke + 5 }, { x: 13, y: 7 })).toBe(true);
   });
 });

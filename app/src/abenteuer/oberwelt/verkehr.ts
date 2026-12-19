@@ -133,6 +133,23 @@ function hindernis(f: Fahrzeug, belegt: Belegt, bis: number): number | null {
   return null;
 }
 
+/** So nah am Halt (Felder) gilt ein Fahrzeug als angekommen. */
+const HALT_TOLERANZ = 0.01;
+
+/**
+ * Wartet das Fahrzeug im Stand auf dieses Feld (meist das des Helden)? Dann sperrt sein Körper den
+ * Helden nicht (verkehrsschicht.ts): Sonst stünde der Held vor dem Wagen und der Wagen vor ihm
+ * (Wegsperre S17 am Diner, die Autobahn liegt auf dem Weg zum Rand; CI 0.4.3, 19.12.2026).
+ * Beispiel: Pkw steht, Held 2 Felder vor der Front → ja; Pkw fährt → nein; Bus am Halt → nein.
+ */
+export function wartetAufFeld(f: Fahrzeug, feld: Feld): boolean {
+  // Am eigenen Halt steht es für die Geschichte, nicht für den Helden: Dort sperrt es weiter.
+  const amHalt = f.haltBei !== null && f.strecke >= f.haltBei - HALT_TOLERANZ;
+  if (f.tempo > 0 || amHalt) return false;
+  const gleich = (x: number, y: number) => x === feld.x && y === feld.y;
+  return hindernis(f, gleich, f.laenge / 2 + VORSCHAU + 1) !== null;
+}
+
 /**
  * Notbremse (Wunsch des Autors 12.12.2026, „niemand wird überfahren“): Wer kurz vor der Front auf die
  * Fahrbahn tritt (Statist, Tier, Figur im Tagesablauf), wäre im Bremsweg. Die Front bleibt immer

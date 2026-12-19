@@ -49,6 +49,9 @@ function warte(buehne: Fahrzeugbuehne, fertig: () => boolean): Promise<boolean> 
   });
 }
 
+/** Begehbar für das Aussteigen: Standkacheln der Wege, sonst die freien Kacheln (fuehrungsschicht.ts). */
+const tuerfrei = (z: Fuehrungszugang) => (x: number, y: number) => (z.weg ?? z.frei)(x, y);
+
 /**
  * Ankunft: Fahrzeug bis zum Halt, dann steigen die Genannten an der Tür aus (blenden ein) und gehen
  * zum Helden; steigt der Held selbst aus (Ankunft auf der Karte), geht er von dort selbst weiter.
@@ -64,7 +67,7 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   if (!(await warte(b, () => steht() || abgebrochen())))
     return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
   if (abgebrochen()) return;
-  tuerfelder(f, a.personen.length).forEach((feld, i) => {
+  tuerfelder(f, a.personen.length, tuerfrei(z)).forEach((feld, i) => {
     const wer = a.personen[i] ?? "";
     stelle(z, { wer, feld, liegt: false });
     if (wer === "held") return void z.held.setAlpha(1).setData(EINGESTIEGEN, false);
@@ -81,7 +84,7 @@ async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   const verkehr = b.verkehr;
   const f = verkehr?.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
   if (!verkehr || !f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
-  const felder = tuerfelder(f, a.personen.length);
+  const felder = tuerfelder(f, a.personen.length, tuerfrei(z));
   await Promise.all(
     a.personen.map((wer, i) =>
       fuehre(z, {

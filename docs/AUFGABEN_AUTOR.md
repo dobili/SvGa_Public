@@ -891,17 +891,18 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
 Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
 
-- [ ] Q-REL1. **Version 0.4.0 ist auf main (19.12.2026), bitte nachsehen:** (1) **Reiter
-      verborgen:** Schon umgesetzt, Widerspruch genügt. Auf main zeigt die Leiste den Reiter
-      „Abenteuer“ nicht, bis Sensibilitätslesung und Datenschutz geklärt sind; das Spiel öffnest du
-      dort über `/app/#abenteuer` oder die Aufgabenseite (drei Sekunden auf „Profil“). Auf beta
-      bleibt der Reiter. Soll er auf main sichtbar sein, genügt ein Satz, das ist eine Zeile.
-      (2) **Cloudflare:** Ist `GRAFIK_TOKEN` auch für die Produktion (main) eingetragen,
-      `NODE_VERSION` 22? Ohne Schlüssel bricht der Bau von main bewusst ab, dann bleibt 0.3.59
-      online. Prüfen: schach-von-grund-auf.com/app/ zeigt unter Einstellungen › Über die App
-      0.4.0. (3) **Am Handy:** installierte App öffnen, „Neue Version“ antippen, Nummer 0.4.0,
-      Daten und Lernstand noch da; `/app/#abenteuer` öffnen, eine Partie und ein Rätsel, im
-      Flugmodus neu öffnen. **Antwort:** etwa „Q-REL1 ok“.
+- [ ] Q-REL1. **Version 0.4.0 ist auf main (19.12.2026), bitte nachsehen:** Das Spiel ist dort
+      mit dem Reiter „Abenteuer“ sichtbar, wie gewünscht. (1) **Cloudflare:** Ist `GRAFIK_TOKEN`
+      auch für die Produktion (main) eingetragen, `NODE_VERSION` 22? Ohne Schlüssel bricht der Bau
+      von main bewusst ab, dann bleibt 0.3.59 online. Prüfen: schach-von-grund-auf.com/app/ zeigt
+      unter Einstellungen › Über die App 0.4.0. (2) **Am Handy:** installierte App öffnen, „Neue
+      Version“ antippen, Nummer 0.4.0, Daten und Lernstand noch da; Reiter „Abenteuer“, Spiel
+      laden, eine Partie und ein Rätsel, im Flugmodus neu öffnen. (3) **Lizenzen, nur du:**
+      Winterwald (Maru) ohne Lizenzangabe (derzeit nicht verwendet: erfragen oder Nennung
+      streichen); Hafenpaket (Cute SCKR) ohne abgelegte Lizenz, an 4 Stellen benutzt: Kaufseite
+      oder Lizenzdatei ins private Repository; Satz im Impressum des Spiels „Texte, Bilder und
+      Musik sind urheberrechtlich geschützt“ rechtlich prüfen lassen (KI-Bilder, gekaufte Grafik).
+      **Antwort:** etwa „Q-REL1 ok“.
 
 ### Schlussrunde: Logik in Akt 1, Akt 2 und Nachspiel (8.12.2026)
 

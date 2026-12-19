@@ -10186,10 +10186,9 @@ alte Zahl. Code: spiel/wertungsanfang.ts, speicher/wertungLesen.ts.
 
 Der Autor gab am 19.12.2026 das Go: „Bring alles jetzt bitte als Version 0.4 auf Main.“ main bekommt
 den ganzen Stand von beta 0.3.227 als 0.4.0, mit dem Schach-Abenteuer. Frage F1 (sichtbar oder
-verborgen) nach der Empfehlung „verborgen lassen“: Im Bau von main (Cloudflare setzt
-WORKERS_CI_BRANCH=main) und in der Leserfassung zeigt die Leiste den Reiter „Abenteuer“ nicht
-(`__ABENTEUERREITER_VERBORGEN__`, vite.config.ts); das Spiel bleibt über `/app/#abenteuer` und die
-Aufgabenseite erreichbar, beta und Vorschauen zeigen den Reiter. Grund: Sensibilitätslesung und
-Datenschutzprüfung stehen noch aus; verborgen ist leicht zurückzubauen, sichtbar nicht. Rückbau
-auf Wunsch: nur noch VEROEFFENTLICHUNG prüfen. main baut weiter mit `npm run build` (Fassung des
-Autors, Testknöpfe nur auf dem Autorgerät).
+verborgen): zuerst nach der Empfehlung „verborgen“ umgesetzt, dann vom Autor entschieden: „Nein, ab
+jetzt auf Main auch mit dem Abenteuer bitte.“ Der Reiter „Abenteuer“ fehlt nur noch in der
+Leserfassung (`__ABENTEUERREITER_VERBORGEN__`, vite.config.ts). main baut weiter mit `npm run build`
+(Fassung des Autors, Testknöpfe nur auf dem Autorgerät). Lizenzprüfung vor dem Schritt: ffish auf
+den GPL-Text, Porträts ohne Baukasten, Lizenzlink auf chessfare.com, Tablebase, Spiel-Lizenzen;
+offen beim Autor Winterwald (Maru), Hafenpaket und der Urheberrechtssatz im Impressum des Spiels.

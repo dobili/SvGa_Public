@@ -891,13 +891,10 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
 Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
 
-- [ ] Q-REL1. **Version 0.4.0 ist auf main (19.12.2026), bitte nachsehen:** Das Spiel ist dort
-      mit dem Reiter „Abenteuer“ sichtbar, wie gewünscht. (1) **Cloudflare:** Ist `GRAFIK_TOKEN`
-      auch für die Produktion (main) eingetragen, `NODE_VERSION` 22? Ohne Schlüssel bricht der Bau
-      von main bewusst ab, dann bleibt 0.3.59 online. Prüfen: schach-von-grund-auf.com/app/ zeigt
-      unter Einstellungen › Über die App 0.4.0. (2) **Am Handy:** installierte App öffnen, „Neue
-      Version“ antippen, Nummer 0.4.0, Daten und Lernstand noch da; Reiter „Abenteuer“, Spiel
-      laden, eine Partie und ein Rätsel, im Flugmodus neu öffnen.
+- [ ] Q-REL1. **Version 0.4.0 ist auf main (19.12.2026), live mit echter Grafik:** Das Spiel ist
+      dort mit dem Reiter „Abenteuer“ sichtbar. Bitte am Handy: installierte App öffnen, „Neue
+      Version“ antippen, Nummer 0.4.0 (Einstellungen › Über die App), Daten und Lernstand noch da;
+      Reiter „Abenteuer“, Spiel laden, eine Partie und ein Rätsel, im Flugmodus neu öffnen.
       **Antwort:** etwa „Q-REL1 ok“.
 
 ### Schlussrunde: Logik in Akt 1, Akt 2 und Nachspiel (8.12.2026)

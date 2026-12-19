@@ -39,6 +39,13 @@ describe("ImBuchKnopf", () => {
     expect(ladeGlossar).not.toHaveBeenCalled();
   });
 
+  it("lose Seite (#brett:fund.seite03): auch in der vollen Fassung kein Knopf, keine Suche", () => {
+    expect(renderToStaticMarkup(<ImBuchKnopf marke={{ kennung: "fund.seite03", bild: 0 }} />)).toBe(
+      "",
+    );
+    expect(useBrettbeispiel).not.toHaveBeenCalled();
+  });
+
   it("volle Fassung: sucht das Beispiel; solange es lädt, noch kein Knopf", () => {
     expect(renderToStaticMarkup(<ImBuchKnopf marke={MARKE} />)).toBe("");
     expect(useBrettbeispiel).toHaveBeenCalledWith("springergabel");

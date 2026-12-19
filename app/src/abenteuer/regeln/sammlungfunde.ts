@@ -25,6 +25,8 @@ export interface Fundkaestchen {
   readonly name: string | null;
   /** Bild im Paket; null, solange der Fund fehlt oder keins hat. */
   readonly bild: string | null;
+  /** FEN der Stellung einer losen Seite (funde.json `brett`); null, solange er fehlt oder ohne. */
+  readonly brett: string | null;
 }
 
 /**
@@ -61,6 +63,7 @@ function kaestchen(fund: Funddaten, gefunden: boolean): Fundkaestchen {
     gefunden,
     name: gefunden ? fund.name : null,
     bild: gefunden ? (fund.bild ?? null) : null,
+    brett: gefunden ? (fund.brett?.fen ?? null) : null,
   };
 }
 

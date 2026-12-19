@@ -21,7 +21,7 @@ import { wendeWirkungenAn } from "../regeln/quests";
 import type { Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
-import { bildDesFundes } from "./fensterbankfunde";
+import { fundmeldungsbild } from "./fundanzeige";
 import { auftragFuer } from "./auftraege";
 import { auftragDesTages } from "./tagespartie";
 import { toenungsvariable, type Licht } from "./toenung";
@@ -75,7 +75,7 @@ function gibFund(k: Wirkungskontext, kennung: string): void {
     tSpiel(fund?.extra ? "fund.gefundenExtra" : "fund.gefunden", {
       name: tSpiel(fund?.name ?? kennung),
     }),
-    fund ? bildDesFundes(fund) : undefined,
+    fund ? fundmeldungsbild(fund) : undefined,
   );
 }
 

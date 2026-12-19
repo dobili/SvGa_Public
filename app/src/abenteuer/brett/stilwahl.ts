@@ -1,7 +1,7 @@
 /**
  * Welcher Brettstil gilt: für eine Partie aus Begegnung und Ort, für eine Rätselrunde aus dem Ort
  * der Runde, für eine Erinnerung Sepia, für Vorführung und Gedächtnisstellung der Oberwelt aus dem
- * Ort, an dem der Held gerade steht.
+ * Ort, an dem der Held gerade steht, für die Stellungen der losen Seiten (Funde) Sepia wie Papier.
  *
  * Rolle im Gesamtbild: docs/spiel/30_Bedienung_und_Brettstile.md, Abschnitt 5: „Jeder Ort bekommt
  * einen Stil, einzelne Gegner dürfen ihn ändern (Feld `brett` in begegnungen.json, Vorgabe aus
@@ -15,7 +15,9 @@ import { istBrettstil, VORGABESTIL, type Brettstilkennung } from "./brettstile";
 export type Brettquelle =
   | { readonly art: "partie"; readonly begegnung: string }
   | { readonly art: "runde"; readonly runde: string; readonly erinnerung: boolean }
-  | { readonly art: "ort"; readonly ort: string };
+  | { readonly art: "ort"; readonly ort: string }
+  /** Stellung auf einer losen Seite (funde.json `brett`): wie gezeichnet, auf Papierton. */
+  | { readonly art: "papier" };
 
 /** Was die Wahl aus den Spieldaten braucht: nur Kennungen, Orte der Runden und „brett“. */
 export interface Stildaten {
@@ -60,6 +62,7 @@ export function waehleBrettstil(
     return stilDesOrtes(daten, ortAusKennung(quelle.begegnung));
   }
   if (quelle.art === "ort") return stilDesOrtes(daten, quelle.ort);
+  if (quelle.art === "papier") return "sepia";
   if (quelle.erinnerung) return "sepia";
   // Eine Runde darf wie eine Begegnung ihr eigenes Brett haben (Wards Hütte, 28.11.2026).
   const runde = daten.runden.find((r) => r.kennung === quelle.runde);

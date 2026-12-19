@@ -33,19 +33,6 @@
           "minimum": 1,
           "maximum": 200
         },
-        "brett": {
-          "description": "Nur lose Seiten (seite00 bis seite12, docs/spiel/15, 1.2): die Stellung der Seite, aus Kapitel NN des Buches; die Abbildung steht nur in den Daten und wird nie angezeigt (keine Buchverweise, Entscheidung vom 10.11.2026)",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["fen", "abbildung"],
-          "properties": {
-            "fen": { "type": "string", "minLength": 15 },
-            "abbildung": {
-              "type": "string",
-              "pattern": "^\\d{1,2}\\.\\d{1,3}$"
-            }
-          }
-        },
         "feld": {
           "description": "Nur Figuren der Finch-Jagd (finch<Figur><Buchstabe>, docs/spiel/15, 1.1): das Feld, das unter der Figur eingebrannt ist (Feld in Finchs Meisterproblem); die Sammelkarte im Tagebuch zeigt es nach dem Fund",
           "type": "string",
@@ -55,6 +42,24 @@
           "description": "Bild des Fundes im Zusatzpaket (Bildliste von mittel-3), gezeigt im Fund-Fenster und auf der Fensterbank; fehlt die Datei, bleibt es beim Text",
           "type": "string",
           "pattern": "^bilder/fund-[a-z0-9]+(-[a-z0-9]+)*\\.webp$"
+        },
+        "brett": {
+          "description": "Stellung auf einer losen Seite (seite00 bis seite12, Paket „Buchseiten“, 19.12.2026): Tagebuch-Sammlung, Fund-Fenster und Fensterbank zeigen sie als kleines Brett im Spielstil auf Papierton (oberwelt/Fundbrett.tsx), der Fund-Dialog mit #brett:fund.<kennung>. Ohne Titel, Bildunterschrift und „Im Buch nachlesen“: Man soll nicht merken, dass die Seite aus einem echten Buch stammt",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fen", "abbildung"],
+          "properties": {
+            "fen": {
+              "description": "Volle FEN der Stellung ohne Pfeile und Markierungen (Dauertest fundbrett.py: legal)",
+              "type": "string",
+              "minLength": 15
+            },
+            "abbildung": {
+              "description": "Nur Datenangabe: Kennung der Abbildung im Buch, aus der die Stellung stammt; die App zeigt sie nie (keine Buchverweise, Entscheidung vom 10.11.2026)",
+              "type": "string",
+              "pattern": "^\\d{1,2}\\.\\d{1,3}$"
+            }
+          }
         },
         "nachspiel": {
           "description": "Nur nach dem Abspann zu finden (Nachspiel-Abenteuer, docs/spiel/34): Die Sammlung im Tagebuch zählt den Fund mit, verbirgt aber vor dem Abspann seinen Ort (app/src/abenteuer/regeln/sammlungfunde.ts)",

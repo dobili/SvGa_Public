@@ -39,6 +39,17 @@ const ECHTE_LAENGE: readonly (readonly [string, number])[] = [
 ];
 const PKW_METER = 4.5;
 /**
+ * Fahrzeuge, die in echter Größe fahren, auch wenn sie über die Spur ragen (Wahl des Autors in der
+ * Fahrzeugmappe, 19.12.2026: „Noch größer, auch wenn sie die Spur überragen“). Bus, Fernbus und
+ * Lastwagen bleiben in der Spur, bis S3 schlankere Bögen liefert.
+ */
+const SPURFREI = ["pkw", "pickup", "wohnmobil", "dots_auto"];
+
+/** Fährt dieses Bild in echter Größe (ohne Spurgrenze)? Beispiel: „pkw_red“ → ja, „bus_2“ → nein. */
+export function spurfrei(teil: string): boolean {
+  return SPURFREI.some((anfang) => teil.startsWith(anfang));
+}
+/**
  * Spur einer normalen Straße (3 Kacheln, zwei Spuren): Schmaler wird kein Fahrzeug gezeichnet
  * (Wunsch des Autors 19.12.2026: „Landstraßen müssen nicht so breit sein, dass zwei Autos perfekt
  * nebeneinander passen; bei Gegenverkehr weicht man halb über das Gras aus. Keine Karten umbauen.“).
@@ -87,9 +98,10 @@ export function echteLaenge(teil: string): number {
 
 /**
  * Dichte (Bildpunkte je Spielpixel) eines Bogens in seiner Spur. Eingaben: Angabe, Bildname, Breite
- * von oben in Bildpunkten, Spurbreite in Spielpixeln. So groß, wie die Spur erlaubt, höchstens echt.
- * Beispiel: Pkw 32 Bildpunkte breit, 63 lang, Spur 24 → 32 / 22 ≈ 1,45 (Länge 43 px); Spur 32 →
- * 1,21 (echte Länge 52 px, Breite 26 statt der möglichen 30).
+ * von oben in Bildpunkten, Spurbreite in Spielpixeln. So groß, wie die Spur erlaubt, höchstens echt;
+ * Pkw, Pickup und Wohnmobil immer echt (spurfrei).
+ * Beispiel: Bus 32 Bildpunkte breit, 90 lang, Spur 24 → 32 / 22 ≈ 1,45 (Länge 62 px); Pkw 63 lang
+ * in jeder Spur 63 / 52 ≈ 1,21 (echte Länge 52 px, Breite 26).
  */
 export function passendeDichte(
   angabe: Fahrzeugangabe,
@@ -97,10 +109,11 @@ export function passendeDichte(
   breite: number,
   spur: number,
 ): number {
-  const platz = spur - RAND;
-  if (platz <= 0 || breite <= 0) return dichteVon(angabe);
   const lang = angabe.laenge.O ?? angabe.laenge.N ?? angabe.zelle;
   const echt = lang / (echteLaenge(teil) * PIXEL_JE_METER);
+  if (spurfrei(teil)) return echt;
+  const platz = spur - RAND;
+  if (platz <= 0 || breite <= 0) return dichteVon(angabe);
   return Math.max(echt, breite / platz);
 }
 

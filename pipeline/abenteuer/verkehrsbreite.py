@@ -5,11 +5,15 @@ Rechnet wie die App (app/src/abenteuer/oberwelt/fahrzeugpassung.ts): Spurbreite 
 19.12.2026 die halbe Straßenbreite der schmalsten gemessenen Fahrbahn, über die die Route fährt
 (Stichproben alle halbe Felder; ohne Fahrbahn unter der Route die schmalste der Szene,
 kartenfahrbahn.py), nie schmaler als eine normale Straße (24 px; Wunsch des Autors: auf der
-Landstraße weichen Autos halb über das Gras aus), die Breite eines Bogens von oben die deckenden Pixel im Rahmen 0 (Richtung N).
+Landstraße weichen Autos halb über das Gras aus), die Breite eines Bogens von oben die deckenden
+Pixel im Rahmen 0 (Richtung N).
 Die App zeichnet jeden Bogen so groß, wie er mit RAND Pixeln Luft in die Spur passt, höchstens in
 echter Größe (Befund des Autors 19.12.2026: Fahrzeuge zu klein; Figur draußen gut 20 Kartenpixel
 für 1,75 m);
 Züge bleiben (das Gleis gibt die Lage vor).
+
+Pkw, Pickup und Wohnmobil fahren in echter Größe, auch wenn sie über die Spur ragen (Wahl des Autors
+19.12.2026); für sie gibt es keinen Befund „zu_breit“.
 
 Befund „zu_breit“: Ein Fahrzeug passt auch so nicht (Spur schmaler als RAND, Bogen ohne Breite).
 Hinweis (``--hinweise``): je Route und Bild die gezeichnete Länge gegen die echte; kleiner als echt
@@ -42,6 +46,8 @@ KACHEL = 16
 PIXEL_JE_METER = 30.5 * 2 / 3 / 1.75  # wie fahrzeugpassung.ts (Figur draußen mit 2/3 gezeichnet)
 ECHTE_LAENGE = (("fernbus", 13), ("bus", 12), ("lastwagen", 9), ("wohnmobil", 7.5), ("pickup", 5.5))
 PKW_METER = 4.5
+# Fahren in echter Größe, auch über die Spur (Wahl des Autors 19.12.2026, wie spurfrei in fahrzeugpassung.ts).
+SPURFREI = ("pkw", "pickup", "wohnmobil", "dots_auto")
 STICHPROBE = 0.5
 NORMALE_SPUR = 24  # wie fahrzeugpassung.ts: nie schmaler (Landstraße: halb über das Gras)
 
@@ -121,10 +127,12 @@ def boegen(ordner: Path) -> dict[str, tuple[float, float, float]]:
 
 def gezeigte_dichte(breite: float, dichte: float, spur: float, lang: float = 0, teil: str = "") -> float:
     """Dichte, mit der die App den Bogen zeichnet (fahrzeugpassung.ts, passendeDichte)."""
+    echt = lang / (echte_laenge(teil) * PIXEL_JE_METER) if lang else 0
+    if teil.startswith(SPURFREI) and echt:
+        return echt
     platz = spur - RAND
     if platz <= 0 or breite <= 0:
         return dichte
-    echt = lang / (echte_laenge(teil) * PIXEL_JE_METER) if lang else 0
     return max(echt, breite / platz)
 
 
@@ -150,7 +158,7 @@ def pruefe_szene(szene: dict, name: str, bogenmasse: dict) -> tuple[list[str], l
             gezeigt_dichte = gezeigte_dichte(breite, dichte, spur, lang, teil)
             gezeigt = breite / gezeigt_dichte
             ort = f"{name} {route.get('name', '?')} {teil}"
-            if breite <= 0 or gezeigt > spur - RAND + 1e-6:
+            if breite <= 0 or (gezeigt > spur - RAND + 1e-6 and not teil.startswith(SPURFREI)):
                 befunde.append(f"{ort}: zu_breit, {gezeigt:.1f} px in einer Spur von {spur:.0f} px")
                 continue
             echt = echte_laenge(teil) * PIXEL_JE_METER

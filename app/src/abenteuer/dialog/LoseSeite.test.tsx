@@ -18,6 +18,12 @@ describe("lose Buchseite", () => {
     expect(html).not.toContain("<button");
   });
 
+  it("füllt die Seite mit unleserlichen Zeilen, die Vorleser überspringen", () => {
+    const html = renderToStaticMarkup(<LoseSeite marke={MARKE} text="Eine lose Seite." />);
+    const bloecke = html.match(/class="abenteuer-seitenzeilen"[^>]*aria-hidden="true"/g) ?? [];
+    expect(bloecke).toHaveLength(2);
+  });
+
   it("zeigt ohne Vermerk nur die Seite", () => {
     const html = renderToStaticMarkup(<LoseSeite marke={MARKE} text="Eine lose Seite." />);
     expect(html).not.toContain("figcaption");

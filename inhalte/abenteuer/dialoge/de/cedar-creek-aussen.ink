@@ -528,7 +528,7 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
 - endeAkt1Gesehen:
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
 // Feste Busse (19.12.2026): Nach Akt 1 steht kein Bus mehr in der Busbucht; er kommt, wenn du fährst.
-Auf dem Fahrplan steht Maple Falls. Mr. Kettering kommt mit dem Bus, sobald jemand mitwill. #sprecher:erzaehler
+Auf dem Fahrplan steht Maple Falls. Der Bus kommt, sobald jemand mitwill. #sprecher:erzaehler
 - nadelCedarCreek > 0:
     // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
     Um sieben fährt der Bus das Team zurück. Vorher muss Mr. Kettering ohnehin nach Maple Falls zum Tanken; wer will, fährt mit. #sprecher:erzaehler

@@ -34,16 +34,9 @@ UMKREIS = 3
 
 # Schlüssel „Karte|Fassung|Auslöser|Ding“ → Grund. Nur mit Grund, der am Bild oder Text geprüft ist.
 GEPRUEFT: dict[str, str] = {
-    "cedarCreek.aussen|cedar-creek-aussen-samstag.json|busZurueck|bus": (
-        "Der Schulbus steht dort als Fahrzeug des Verkehrs (Route „bus“ mit steht, 19.12.2026), "
-        "nicht mehr als Möbel; die Grundfassung hat den Möbelbus nur nach endeAkt1Gesehen."
-    ),
     "mapleFalls.park|maple-falls-park-steg-neu.json|steg|schild": (
         "Das Schild der Stadt steht nur im Zweig nadelMapleFalls < 1; "
         "die Fassung gilt ab nadelMapleFalls >= 1."
-    ),
-    "ironwood.aussen|ironwood-aussen-meisterschaft.json|busRiverton|bus": (
-        "Der Text nennt die Buslinie und ihre Abfahrt, keinen stehenden Bus; die Fahrt zeigt ein Szenenbild."
     ),
     "portDelacroix.aussen|port-delacroix-aussen-musikhaus-neu.json|bauzaun|schild": (
         "„Am Musikhaus hängt ein neues Schild“: das Bild pd18MusikhausNeu trägt die Schildtafel über der Tür "

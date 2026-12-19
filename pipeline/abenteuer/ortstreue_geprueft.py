@@ -111,4 +111,8 @@ GEPRUEFT: dict[str, str] = {
     "taetigkeit:carlaClub:maple-falls-aussen.carla_a": (
         "Unerreichbar: carlaClub gibt es erst ab nadelIronwood > 0, dann führt carla nach carla_d."
     ),
+    "taetigkeit:skaterJo:maple-falls-park.skater_jo_unterwegs": (
+        "Jo schraubt an der Achse seines eigenen Boards auf den Knien, kein Werkstattmöbel nötig; bis "
+        "19.12.2026 zählte der feste Schulbus daneben als Fahrzeug (festesverkehrsmittel.py)."
+    ),
 }

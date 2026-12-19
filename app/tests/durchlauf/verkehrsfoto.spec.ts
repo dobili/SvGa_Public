@@ -13,6 +13,9 @@
  * VERKEHR_TAGS prüft sie wie aus dem Dialog, mit Ein- und Aussteigen (siehe unten).
  * Weitere Angaben: VERKEHR_STELLE="karte,x,y,datei" für eine eigene Stelle, VERKEHR_SEKUNDEN
  * (Mindestwartezeit, Vorgabe 0), VERKEHR_SERIE (Fotos je Stelle), VERKEHR_ABSTAND_MS (Abstand, Vorgabe 1000).
+ * VERKEHR_DRUECKE="oben,1500" (Kollision, Befund des Autors 19.12.2026): vor jedem Foto hält die Probe
+ * diese Pfeiltaste so lange; der Held läuft gegen ein stehendes Fahrzeug, die Lage vorher und
+ * nachher steht in der JSON des Fotos.
  * Fotos nur lokal oder im privaten Repository (Paketbilder). Nicht in CI.
  * Abhängigkeiten: simstand.ts, welt.ts, e2e/abenteuer-affe.ts.
  */
@@ -79,6 +82,30 @@ function stellen(): readonly Stelle[] {
 
 /** VERKEHR_STORY=ROUTE: statt Takt eine Story-Fahrt (ankunft bis zum halt, später abfahrt). */
 const STORY = process.env.VERKEHR_STORY ?? "";
+const [DRUECKE_TASTE, DRUECKE_MS] = (process.env.VERKEHR_DRUECKE ?? "").split(",");
+const PFEIL: Readonly<Record<string, string>> = {
+  oben: "ArrowUp",
+  unten: "ArrowDown",
+  links: "ArrowLeft",
+  rechts: "ArrowRight",
+};
+
+/** Kachel des Helden (Testkennung abenteuer-kachel, wie lage.ts), für die Kollisionsprobe. */
+const heldlage = (seite: Page) =>
+  seite.evaluate(
+    () => document.querySelector("[data-testid='abenteuer-kachel']")?.textContent ?? null,
+  );
+
+/** Hält die Pfeiltaste aus VERKEHR_DRUECKE; Ausgabe: Lage des Helden vorher und nachher. */
+async function drueckeGegen(seite: Page): Promise<object | null> {
+  const taste = DRUECKE_TASTE ? PFEIL[DRUECKE_TASTE] : undefined;
+  if (!taste) return null;
+  const vorher = await heldlage(seite);
+  await seite.keyboard.down(taste);
+  await seite.waitForTimeout(Number(DRUECKE_MS ?? "1500"));
+  await seite.keyboard.up(taste);
+  return { vorher, nachher: await heldlage(seite) };
+}
 
 /**
  * VERKEHR_TAGS="fernbus>ankunft>aus:juno;fernbus>abfahrt:held,juno": Werte von `#fahrzeug:` wie im
@@ -187,14 +214,15 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
   for (let i = 1; i <= SERIE; i++) {
     // Jedes Foto mit einem Fahrzeug im Bild (Hauptchat 11.12.2026: maple-falls-2 war leer).
     if (!OHNE_FAHRZEUG) await wartAufFahrzeug(seite, nah);
+    const gedrueckt = await drueckeGegen(seite);
     await seite.screenshot({ path: join(ORDNER, `${s.datei}-${i}.png`) });
     const lage = await seite.evaluate(() => {
       type Schicht = { fahrzeuge(): readonly object[]; bildlagen(): readonly object[] };
       const v = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
       const fahrzeuge = v?.fahrzeuge().map((f) => ({ ...f, route: undefined }));
-      return JSON.stringify({ fahrzeuge, bilder: v?.bildlagen() });
+      return { fahrzeuge, bilder: v?.bildlagen() };
     });
-    writeFileSync(join(ORDNER, `${s.datei}-${i}.json`), lage);
+    writeFileSync(join(ORDNER, `${s.datei}-${i}.json`), JSON.stringify({ ...lage, gedrueckt }));
     await seite.waitForTimeout(ABSTAND_MS);
     // Story-Fahrt: nach der Hälfte der Serie fährt das gehaltene Fahrzeug wieder ab.
     if (STORY && i === Math.ceil(SERIE / 2)) await fahreAb(seite);

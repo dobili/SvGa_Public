@@ -8,8 +8,9 @@
  * je Meter. Ein Pkw ist 4,5 m lang (52 px), ein Bus 12 m (139 px). Die Bögen von S3 sind gedrungen
  * gezeichnet (Pkw 63, Bus 90 Bildpunkte lang, beide 32 breit); beim Bus begrenzt die Spur. Regel deshalb: Jeder Bogen wird so groß gezeichnet, wie seine Spur
  * es mit RAND Pixeln Luft erlaubt, höchstens in echter Größe. Seit 19.12.2026 gilt die schmalste
- * Spur der eigenen Route, nicht mehr die der ganzen Karte: Auf dem Weg Maple Falls–Cedar Creek
- * machte ein schmaler Feldweg auch die Autos der breiten Landstraße klein. Gemessen wird die Breite
+ * Spur der eigenen Route, nicht mehr die der ganzen Karte, und nie weniger als die einer normalen
+ * Straße (NORMALE_SPUR): Auf der schmalen Landstraße Maple Falls–Cedar Creek schrumpften die Autos
+ * sonst auf 28 px. Gemessen wird die Breite
  * von oben (Rahmen 0, Richtung N, deckende Pixel) gegen die halbe Straßenbreite (zwei Spuren).
  * Alle Maße teilen schon durch die Dichte (Länge, Abstand, Radlinie, fahrzeugbogen.ts, fahrbahn.ts),
  * also wächst oder schrumpft das Fahrzeug überall gleich. Züge bleiben: Ihre Lage gibt das Gleis vor.
@@ -37,6 +38,12 @@ const ECHTE_LAENGE: readonly (readonly [string, number])[] = [
   ["pickup", 5.5],
 ];
 const PKW_METER = 4.5;
+/**
+ * Spur einer normalen Straße (3 Kacheln, zwei Spuren): Schmaler wird kein Fahrzeug gezeichnet
+ * (Wunsch des Autors 19.12.2026: „Landstraßen müssen nicht so breit sein, dass zwei Autos perfekt
+ * nebeneinander passen; bei Gegenverkehr weicht man halb über das Gras aus. Keine Karten umbauen.“).
+ */
+export const NORMALE_SPUR = 24;
 /** Abstand der Stichproben entlang der Route (Felder). */
 const STICHPROBE = 0.5;
 
@@ -54,8 +61,8 @@ export function schmalsteSpur(fahrbahnen: readonly Fahrbahn[]): number | null {
 
 /**
  * Schmalste Spur, über die eine Route fährt (Stichproben alle halbe Felder), sonst die schmalste der
- * Karte (Route über einen Platz ohne gemessene Straße). Beispiel: Landstraße 48 px breit auf einer
- * Karte mit einem Feldweg von 32 px → 24 statt 16.
+ * Karte (Route über einen Platz ohne gemessene Straße), nie unter NORMALE_SPUR. Beispiel: Route auf
+ * einer Straße von 64 px → 32; Landstraße mit Stufen von 32 px → 24 (das Auto ragt halb ins Gras).
  */
 export function spurDerRoute(
   route: Pick<Route, "punkte">,
@@ -68,7 +75,9 @@ export function spurDerRoute(
     const f = fahrbahnBei(fahrbahnen, lageBei(route, s), kachel);
     if (f && breiteVon(f) > 0) breiten.push(breiteVon(f) / 2);
   }
-  return breiten.length > 0 ? Math.min(...breiten) : schmalsteSpur(fahrbahnen);
+  const spur = breiten.length > 0 ? Math.min(...breiten) : schmalsteSpur(fahrbahnen);
+  // Nie schmaler als eine normale Straße: Auf der Landstraße weichen sich Autos über das Gras aus.
+  return spur === null ? null : Math.max(spur, NORMALE_SPUR);
 }
 
 /** Echte Länge eines Fahrzeugbilds in Metern. Beispiel: „bus_3“ → 12, „pkw_grey“ → 4,5. */

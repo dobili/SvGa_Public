@@ -4,7 +4,8 @@ für die Spur“, Bus auf der Wüstenstraße über der Randlinie im Sand).
 Rechnet wie die App (app/src/abenteuer/oberwelt/fahrzeugpassung.ts): Spurbreite ist seit
 19.12.2026 die halbe Straßenbreite der schmalsten gemessenen Fahrbahn, über die die Route fährt
 (Stichproben alle halbe Felder; ohne Fahrbahn unter der Route die schmalste der Szene,
-kartenfahrbahn.py), die Breite eines Bogens von oben die deckenden Pixel im Rahmen 0 (Richtung N).
+kartenfahrbahn.py), nie schmaler als eine normale Straße (24 px; Wunsch des Autors: auf der
+Landstraße weichen Autos halb über das Gras aus), die Breite eines Bogens von oben die deckenden Pixel im Rahmen 0 (Richtung N).
 Die App zeichnet jeden Bogen so groß, wie er mit RAND Pixeln Luft in die Spur passt, höchstens in
 echter Größe (Befund des Autors 19.12.2026: Fahrzeuge zu klein; Figur draußen gut 20 Kartenpixel
 für 1,75 m);
@@ -42,6 +43,7 @@ PIXEL_JE_METER = 30.5 * 2 / 3 / 1.75  # wie fahrzeugpassung.ts (Figur draußen m
 ECHTE_LAENGE = (("fernbus", 13), ("bus", 12), ("lastwagen", 9), ("wohnmobil", 7.5), ("pickup", 5.5))
 PKW_METER = 4.5
 STICHPROBE = 0.5
+NORMALE_SPUR = 24  # wie fahrzeugpassung.ts: nie schmaler (Landstraße: halb über das Gras)
 
 
 def spurbreite(szene: dict) -> float | None:
@@ -89,7 +91,8 @@ def spur_der_route(szene: dict, route: dict) -> float | None:
             f = _fahrbahn_bei(liste, ax + dx * t, ay + dy * t, waagrecht, senkrecht)
             if f and _breite(f) > 0:
                 breiten.append(_breite(f) / 2)
-    return min(breiten) if breiten else spurbreite(szene)
+    spur = min(breiten) if breiten else spurbreite(szene)
+    return None if spur is None else max(spur, NORMALE_SPUR)
 
 
 def echte_laenge(teil: str) -> float:

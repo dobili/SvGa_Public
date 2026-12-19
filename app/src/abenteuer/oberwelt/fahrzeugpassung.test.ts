@@ -8,6 +8,7 @@ import type { Fahrbahn } from "./fahrbahn";
 import type { Fahrzeugangabe } from "./fahrzeugbogen";
 import {
   echteLaenge,
+  NORMALE_SPUR,
   passendeDichte,
   PIXEL_JE_METER,
   RAND,
@@ -37,27 +38,31 @@ describe("Fahrzeuge so groß wie die Spur erlaubt", () => {
   });
 
   it("eine Route auf der breiten Straße richtet sich nicht nach dem schmalen Weg daneben", () => {
+    const breit: Fahrbahn = { a: "w", von: 0, bis: 149, oben: 400, unten: 464, linie: 432 };
     const route = {
       punkte: [
-        { x: 0, y: 15 },
-        { x: 40, y: 15 },
+        { x: 0, y: 26 },
+        { x: 40, y: 26 },
       ],
     };
-    expect(spurDerRoute(route, [STRASSE, SCHMAL], KACHEL)).toBe(24);
+    expect(spurDerRoute(route, [breit, SCHMAL], KACHEL)).toBe(32);
+  });
+
+  it("schmaler als eine normale Straße wird kein Fahrzeug (Landstraße: halb über das Gras)", () => {
     const quer = {
       punkte: [
         { x: 6, y: 4 },
         { x: 6, y: 19 },
       ],
     };
-    expect(spurDerRoute(quer, [STRASSE, SCHMAL], KACHEL)).toBe(16);
+    expect(spurDerRoute(quer, [STRASSE, SCHMAL], KACHEL)).toBe(NORMALE_SPUR);
     const platz = {
       punkte: [
         { x: 60, y: 2 },
         { x: 70, y: 2 },
       ],
     };
-    expect(spurDerRoute(platz, [STRASSE, SCHMAL], KACHEL)).toBe(16);
+    expect(spurDerRoute(platz, [SCHMAL], KACHEL)).toBe(NORMALE_SPUR);
   });
 
   it("füllt die Spur mit Luft: Breite von oben gleich Spur weniger Rand", () => {

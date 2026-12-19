@@ -44,6 +44,7 @@ def test_spur_der_route_statt_der_szene():
     }
     assert spurbreite(szene) < 24  # der schmale Weg bestimmt die Szene
     assert spur_der_route(szene, {"route": [[0, 3], [7, 3]]}) == 24
+    assert spur_der_route(szene, {"route": [[0, 5], [7, 5]]}) == 24  # nie unter einer normalen Straße
 
 
 def test_spurbreite_aus_dem_raster():

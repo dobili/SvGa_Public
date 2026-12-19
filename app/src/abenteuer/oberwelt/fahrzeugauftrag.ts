@@ -99,3 +99,17 @@ export function tuerfelder(
     feld(tuer.seite, tuer.entlang + i - Math.floor(anzahl / 2)),
   );
 }
+
+/**
+ * Richtung (ein Feld) vom Türfeld zum Wagen (zugtuer.ts, Wunsch des Autors 19.12.2026), quer zur Fahrtrichtung. Ausgabe {0, 0}, wenn das Türfeld
+ * auf der Mitte liegt. Beispiel: Zug fährt nach unten auf Spalte 1, Tür auf (3,15) → {x: -1, y: 0}.
+ */
+export function schrittInsFahrzeug(f: Fahrzeug, tuer: Feld): Feld {
+  const l = lageVon(f);
+  const vor = { x: Math.round(Math.cos(l.winkel)), y: Math.round(Math.sin(l.winkel)) };
+  const quer = { x: -vor.y, y: vor.x };
+  const abstand = (l.x - tuer.x) * quer.x + (l.y - tuer.y) * quer.y;
+  const s = Math.sign(abstand);
+  // „+ 0“ macht aus −0 eine 0 (sonst vergleichen Tests und Schlüssel ungleich).
+  return { x: quer.x * s + 0, y: quer.y * s + 0 };
+}

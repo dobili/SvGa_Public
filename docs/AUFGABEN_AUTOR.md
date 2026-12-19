@@ -65,6 +65,12 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       sind jetzt etwa 2,2-mal so hoch wie eine Figur statt bis 3,5. Prüfe, dass keine Ware auf der
       Markise liegt (in Riverton liegen die Körbe auf der Theke) und dass du an den Ständen nicht
       hängen bleibst oder hindurchläufst.
+- [ ] N3504. **Juno nach der Partie gegen Sam (19.12.2026, Schach-Abenteuer, dein Befund):** Im
+      Clubraum von Maple Falls steht Juno nach der Partie gegen Sam beim Coach. Sprich sie dort
+      direkt an; früher ging das nur an ihrem alten Platz.
+- [ ] N3505. **Kein Zoom im Spiel (19.12.2026, Schach-Abenteuer, dein Wunsch):** Tippe im
+      Abenteuer schnell zweimal hintereinander auf die Karte und auf das Brett: Die Seite darf nicht
+      mehr vergrößern. Nach dem Verlassen des Spiels zoomt der Browser wieder wie gewohnt.
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood
@@ -676,6 +682,11 @@ einige Sekunden.
       dieser Partien und den Ergebnissen gegen die Gegner; „vorläufig · N von 10“ zählt mit. Ab der
       elften Partie gilt der gewohnte Elo-Schritt. Liegen mehr als sechs Monate zwischen zwei
       gewerteten Partien derselben Zeitklasse, beginnen die zehn Partien von vorn.
+- [ ] N3506. **Englische Seite (19.12.2026, Schach-App):** Öffne chess-from-the-ground-up.com.
+      Die App heißt „Chess from the Ground Up“ (Kopf, Titel, Name beim Installieren) und fragt beim
+      ersten Start nicht mehr, ob sie Englisch zeigen soll. Unten öffnen „Legal notice“ und
+      „Privacy“ die englischen Seiten, mit Hinweis, dass die deutsche Fassung maßgeblich ist, und
+      einem Link zur deutschen Fassung. Stimmt die Übersetzung von Impressum und Datenschutz?
 
 ### App: Varianten
 

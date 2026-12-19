@@ -1,3 +1,8 @@
+Stand: 19.12.2026 mittags (Haupt-Chat): **0.4.1** auf main und beta, Arbeit des App-Hauptchats:
+englische App „Chess from the Ground Up“ ohne Sprachfrage auf der englischen Domain, Impressum
+und Datenschutz auf Englisch, kein Browser-Zoom im Vollbild des Spiels, Auslöser rückt beim
+Versetzen einer Figur mit (Juno im Clubraum). Testpunkte N3504 bis N3506.
+
 Stand: 19.12.2026 (Haupt-Chat): **0.4.0** auf main und beta, Go des Autors. Ganzer Stand von
 beta 0.3.227 mit dem Schach-Abenteuer. Spiel auf main mit Reiter „Abenteuer“ sichtbar
 (Entscheidung des Autors), Lizenzangaben geprüft und nachgezogen. Live auf

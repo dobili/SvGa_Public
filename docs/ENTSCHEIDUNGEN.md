@@ -10215,3 +10215,10 @@ In der Mappe hat der Autor gewählt: Szenenbild „Sammlung des Wanderers“ Fas
 Fassung A, Vitrine Fassung A. Bei C soll das Buch kleiner werden, damit es in der Perspektive etwa
 A4 hat; etwas größer ist erlaubt, damit das Cover gut zu sehen bleibt. Die korrigierte Fassung C
 und alle 13 losen Seiten sieht der Autor als Vorschau im Spiel, bevor sie eingebaut werden.
+
+Ergänzung, Vorschau der Buchseiten (19.12.2026, Mappe 8p8rYhNBx5fmLMC6pvFZvr): Szenenbild im
+Finale Fassung k2 (Buch etwa 22 × 30 cm, hoch vor der Brust, ganzes Cover über dem Dialog), mit
+deutschem und englischem Cover („Chess from the Ground Up“). Alle 13 losen Seiten freigegeben,
+Seite 10 mit dem schachlich korrigierten Text (je ein Bauer pro Seite). Neuer Wunsch: Der Fund
+einer losen Seite (Dialog ohne Sprecher) zeigt statt des Standard-Dialogfensters eine aus einem
+Buch herausgelöste Seite; Vorschau von zwei Seiten vor dem Einbau.

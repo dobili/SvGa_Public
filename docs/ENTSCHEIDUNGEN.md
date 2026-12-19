@@ -10222,3 +10222,15 @@ deutschem und englischem Cover („Chess from the Ground Up“). Alle 13 losen S
 Seite 10 mit dem schachlich korrigierten Text (je ein Bauer pro Seite). Neuer Wunsch: Der Fund
 einer losen Seite (Dialog ohne Sprecher) zeigt statt des Standard-Dialogfensters eine aus einem
 Buch herausgelöste Seite; Vorschau von zwei Seiten vor dem Einbau.
+
+### Fahrzeuge im Maßstab: Wahl des Autors (19.12.2026)
+
+Mappe 2qaGHaA4n13VchLN1wdtEU: Fahrende Autos größer, auch wenn sie die Spur überragen; geparkte
+Fahrzeuge bleiben wie sie sind; schlankere Bilder für Bus, Fernbus und Lastwagen als Auswahl.
+Karten werden für Fahrzeuge nicht umgebaut, auf Landstraßen dürfen Autos bei Gegenverkehr etwas ins
+Gras ausweichen. Mappe 6ypWhJiCwGUYGExyEn3VHD: Autos in echter Größe (Pkw 52 px bei 20-px-Figur)
+passen. Lastwagen Variante C (grünes Führerhaus, cremefarbener Koffer). Schulbus und Fernbus bleiben
+vorerst wie heute; die neuen Bilder hatten die falsche Perspektive (reines Profil statt Blick von
+schräg oben mit Dach), neue Varianten folgen. Feste Bus- und Zugmöbel neben einer Fahrzeugroute
+derselben Art sind entfernt (Werkzeug festesverkehrsmittel); geparkte Kulisse an Raststätte,
+Crossroads, Ironwood-Werkshof und Capital Arena bleibt.

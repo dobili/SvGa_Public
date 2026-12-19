@@ -89,6 +89,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N3510. **Die Sammlung des Wanderers im Finale (19.12.2026, Schach-Abenteuer, deine Idee):**
       Nach dem Finale überreicht der Wanderer das gebundene Buch; ein Bild zeigt es mit deinem Cover
       auf dem Deckel. Der Text nennt keinen Titel. Passt das?
+- [ ] N3511. **Autos in echter Größe (19.12.2026, Schach-Abenteuer, deine Wahl):** Fahrende Autos,
+      Pickups und Wohnmobile sind jetzt so groß wie echt (ein Auto etwa zweieinhalb Figuren lang) und
+      ragen auf engen Straßen etwas über die Spur. Geh in Maple Falls und auf der Landstraße nach
+      Cedar Creek neben die Straße. Wirken sie neben Figuren und geparkten Autos richtig? Läufst du
+      gegen ein stehendes Auto, bleibst du davor stehen.
+- [ ] N3512. **Bus kommt erst an (19.12.2026, Schach-Abenteuer, dein Befund):** Samstagmorgen in
+      Cedar Creek steht vor der Ankunft weder Bus noch Mannschaft an der Haltestelle. Der Bus fährt
+      ein, Mr. Kettering, Coach und Sam steigen aus. Nach dem Neuladen steht der Bus in der Busbucht.
+      Auch in Ironwood, im Park von Maple Falls und in Port Delacroix steht kein fester Bus oder Zug
+      mehr; der Zug in Port Delacroix fährt beim Abschied ein und bleibt danach am Bahnsteig.
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood

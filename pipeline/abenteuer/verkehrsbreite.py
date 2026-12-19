@@ -6,7 +6,8 @@ Rechnet wie die App (app/src/abenteuer/oberwelt/fahrzeugpassung.ts): Spurbreite 
 (Stichproben alle halbe Felder; ohne Fahrbahn unter der Route die schmalste der Szene,
 kartenfahrbahn.py), die Breite eines Bogens von oben die deckenden Pixel im Rahmen 0 (Richtung N).
 Die App zeichnet jeden Bogen so groß, wie er mit RAND Pixeln Luft in die Spur passt, höchstens in
-echter Größe (Befund des Autors 19.12.2026: Fahrzeuge zu klein; Figur 30,5 Pixel für 1,75 m);
+echter Größe (Befund des Autors 19.12.2026: Fahrzeuge zu klein; Figur draußen gut 20 Kartenpixel
+für 1,75 m);
 Züge bleiben (das Gleis gibt die Lage vor).
 
 Befund „zu_breit“: Ein Fahrzeug passt auch so nicht (Spur schmaler als RAND, Bogen ohne Breite).
@@ -37,7 +38,7 @@ VORGABE = {
 }
 SICHTBAR_AB = 40  # Deckkraft wie sitzumriss.ts
 KACHEL = 16
-PIXEL_JE_METER = 30.5 / 1.75  # wie fahrzeugpassung.ts
+PIXEL_JE_METER = 30.5 * 2 / 3 / 1.75  # wie fahrzeugpassung.ts (Figur draußen mit 2/3 gezeichnet)
 ECHTE_LAENGE = (("fernbus", 13), ("bus", 12), ("lastwagen", 9), ("wohnmobil", 7.5), ("pickup", 5.5))
 PKW_METER = 4.5
 STICHPROBE = 0.5

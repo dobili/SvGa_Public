@@ -3,10 +3,10 @@
  * und Busse für die Spur“; 19.12.2026: „Fahrzeuge zu klein, ein Pkw kaum länger als eine Figur
  * breit“).
  *
- * Maßstab: Eine Figur ist etwa 30,5 Spielpixel hoch (figurhoehen.json, Erwachsene) für 1,75 m, also
- * gut 17 Pixel je Meter; ein Pkw ist 4,5 m lang, ein Bus 12 m. Die Bögen von S3 sind gedrungen
- * gezeichnet (Pkw 63, Bus 90 Bildpunkte lang, beide 32 breit), echte Länge hieße bei beiden eine
- * Breite weit über jeder Spur. Regel deshalb: Jeder Bogen wird so groß gezeichnet, wie seine Spur
+ * Maßstab: Eine erwachsene Figur ist im Bogen 30,5 Pixel hoch (figurhoehen.json) und wird draußen
+ * mit 2/3 gezeichnet (weltmassstab.ts), auf der Karte also gut 20 Pixel für 1,75 m: knapp 12 Pixel
+ * je Meter. Ein Pkw ist 4,5 m lang (52 px), ein Bus 12 m (139 px). Die Bögen von S3 sind gedrungen
+ * gezeichnet (Pkw 63, Bus 90 Bildpunkte lang, beide 32 breit); beim Bus begrenzt die Spur. Regel deshalb: Jeder Bogen wird so groß gezeichnet, wie seine Spur
  * es mit RAND Pixeln Luft erlaubt, höchstens in echter Größe. Seit 19.12.2026 gilt die schmalste
  * Spur der eigenen Route, nicht mehr die der ganzen Karte: Auf dem Weg Maple Falls–Cedar Creek
  * machte ein schmaler Feldweg auch die Autos der breiten Landstraße klein. Gemessen wird die Breite
@@ -22,11 +22,12 @@ import { fahrbahnBei, type Fahrbahn } from "./fahrbahn";
 import { dichteVon, type Fahrzeugangabe, type Fahrzeugbild } from "./fahrzeugbogen";
 import { pixelDesRahmens, umrissAusPixeln } from "./sitzumriss";
 import { laenge, lageBei, type Route } from "./verkehrsroute";
+import { GROSS_MASSSTAB } from "./weltmassstab";
 
 /** So viele Spielpixel Luft bleiben zwischen Fahrzeug und Spurrand (zusammen, beide Seiten). */
 export const RAND = 2;
-/** Spielpixel je Meter: Figur 30,5 Pixel (figurhoehen.json) für 1,75 m. */
-export const PIXEL_JE_METER = 30.5 / 1.75;
+/** Kartenpixel je Meter: Figur 30,5 Bogenpixel (figurhoehen.json) mal 2/3 draußen für 1,75 m. */
+export const PIXEL_JE_METER = (30.5 * GROSS_MASSSTAB) / 1.75;
 /** Echte Längen in Metern nach dem Anfang des Bildnamens; sonst ein Pkw. */
 const ECHTE_LAENGE: readonly (readonly [string, number])[] = [
   ["fernbus", 13],
@@ -78,8 +79,8 @@ export function echteLaenge(teil: string): number {
 /**
  * Dichte (Bildpunkte je Spielpixel) eines Bogens in seiner Spur. Eingaben: Angabe, Bildname, Breite
  * von oben in Bildpunkten, Spurbreite in Spielpixeln. So groß, wie die Spur erlaubt, höchstens echt.
- * Beispiel: Pkw 32 Bildpunkte breit, 63 lang, Spur 24 → 32 / 22 ≈ 1,45 (Länge 43 px); Spur 40 →
- * 0,84 (echte Länge 78 px, Breite 38 passt in 38).
+ * Beispiel: Pkw 32 Bildpunkte breit, 63 lang, Spur 24 → 32 / 22 ≈ 1,45 (Länge 43 px); Spur 32 →
+ * 1,21 (echte Länge 52 px, Breite 26 statt der möglichen 30).
  */
 export function passendeDichte(
   angabe: Fahrzeugangabe,

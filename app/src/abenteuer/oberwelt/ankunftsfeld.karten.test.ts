@@ -7,8 +7,8 @@
  * wie ankunft.ts (erst ganz freie Kacheln mit `begehbar`, sonst Standkacheln mit `freiMitMitte`).
  * Die App prüft ein festes Feld beim Ankommen nicht (festeAnkunft), deshalb muss es hier stimmen.
  * Ausnahmen nur mit Grund in GEPRUEFT; Ziel „0 Befunde“.
- * Beispiel: riverton-aussen-tische-kaputt.json, pavillonEingang mit ankunft „40,54“ und
- * gc7Absperrbock auf (39,54) → Befund (behoben: „41,54“).
+ * Grenze: Nach dieser Regel galt Rivertons (40,54) als Standkachel (der Bock deckt sie nur zum
+ * Teil); die strengere Kachelregel prüft pipeline/tests/test_abenteuer_ankunftsfeld_dauer.py.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

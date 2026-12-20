@@ -234,3 +234,43 @@ describe("statistenportraet", () => {
     expect(statistenportraet({ name: "bauarbeiter", bild: null })).toBe("statist.arbeiter");
   });
 });
+
+describe("Mehrpunktweg (laufweg.ts, Freigabe 20.12.2026)", () => {
+  const lies = (type: string, eig: Record<string, string>) =>
+    liesBelebung({
+      layers: [
+        {
+          objects: [
+            {
+              name: "joggerin",
+              type,
+              x: 48,
+              y: 656,
+              properties: Object.entries(eig).map(([name, value]) => ({ name, value })),
+            },
+          ],
+        },
+      ],
+    })[0];
+
+  it("liest weg, wegart und halt; von und bis sind erster und letzter Punkt", () => {
+    const b = lies("statist", { weg: "3,41 30,41 30,48", wegart: "durch", halt: "30,41:5" });
+    expect(b?.weg).toEqual({
+      punkte: [
+        { x: 3, y: 41 },
+        { x: 30, y: 41 },
+        { x: 30, y: 48 },
+      ],
+      art: "durch",
+      halte: { "30,41": 5 },
+    });
+    expect(b?.von).toEqual({ x: 3, y: 41 });
+    expect(b?.bis).toEqual({ x: 30, y: 48 });
+  });
+
+  it("ohne gültigen weg bleibt es bei von und bis; Tiere und Sitzende bekommen keinen", () => {
+    expect(lies("statist", { weg: "3,41", von: "1,1", bis: "2,2" })?.weg).toBeUndefined();
+    expect(lies("tier", { weg: "3,41 9,41" })?.weg).toBeUndefined();
+    expect(lies("statist", { weg: "3,41 9,41", zustand: "sitzboden" })?.weg).toBeUndefined();
+  });
+});

@@ -11,6 +11,7 @@
  * Beispiel: Objekt „tauben“ (type tier, verhalten ausweichen) → Art „taube“, eine Schar aus drei
  * bis fünf Tauben, Bild „tiere/taube.png“ mit Rahmen 16 × 16.
  */
+import { mehrpunktweg, type Mehrpunktweg } from "./laufweg";
 import {
   haltungAus,
   liesMenschenzustand,
@@ -80,6 +81,8 @@ export interface Belebung {
   readonly haltung?: Menschenzustand;
   /** Weiteres Standbild eines Statisten (Kennung, figurzustand.ts). */
   readonly standbild?: string;
+  /** Laufweg mit mehreren Punkten (laufweg.ts, `weg`, `wegart`, `halt`); fehlt: von ↔ bis. */
+  readonly weg?: Mehrpunktweg;
 }
 
 const VERHALTEN: readonly Tierverhalten[] = [
@@ -137,12 +140,14 @@ function alsBelebung(o: Tiledobjekt): Belebung | null {
   // Wer sitzt oder ruht, bleibt auf seinem Feld (figurensitz.ts).
   const bleibt =
     sitzt !== null || haltung === "liegt" || (tierzustand && tierzustand !== "schwimmen");
+  // Mehrpunktweg nur für Statisten (Freigabe 20.12.2026); von und bis sind dann erster und letzter Punkt.
+  const weg = o.type === "statist" && !bleibt ? wegAus(o) : null;
   return {
     name: o.name,
     typ: o.type,
     feld,
-    von: bleibt ? feld : (liesFeld(eigenschaft(o, "von")) ?? feld),
-    bis: bleibt ? feld : (liesFeld(eigenschaft(o, "bis")) ?? feld),
+    von: weg?.punkte[0] ?? (bleibt ? feld : (liesFeld(eigenschaft(o, "von")) ?? feld)),
+    bis: weg?.punkte.at(-1) ?? (bleibt ? feld : (liesFeld(eigenschaft(o, "bis")) ?? feld)),
     wann: wann && TAGESZEITEN.includes(wann) ? wann : "immer",
     sagt: o.type === "statist" ? (eigenschaft(o, "sagt") ?? null) : null,
     zeigt: o.type === "statist" ? (eigenschaft(o, "zeigt") ?? null) : null,
@@ -153,7 +158,13 @@ function alsBelebung(o: Tiledobjekt): Belebung | null {
     ...(blick ? { blick } : {}),
     ...(haltung ? { haltung } : {}),
     ...(standbild ? { standbild } : {}),
+    ...(weg ? { weg } : {}),
   };
+}
+
+/** Mehrpunktweg aus `weg`, `wegart`, `halt` (laufweg.ts), sonst null. */
+function wegAus(o: Tiledobjekt): Mehrpunktweg | null {
+  return mehrpunktweg(eigenschaft(o, "weg"), eigenschaft(o, "wegart"), eigenschaft(o, "halt"));
 }
 
 /** Was die Bildwahl von einem Statisten wissen muss (statistenwahl.ts). */

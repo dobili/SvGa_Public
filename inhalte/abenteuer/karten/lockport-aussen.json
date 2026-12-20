@@ -12118,7 +12118,22 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "55,34"
+       "value": "12,35"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "3,34 57,34 57,46 12,46 12,35"
+      },
+      {
+       "name": "wegart",
+       "type": "string",
+       "value": "runde"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "57,46:6"
       }
      ]
     },

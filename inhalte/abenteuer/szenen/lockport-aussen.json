@@ -807,7 +807,10 @@
         "tun": "geht mit Schirm durch den Nebel",
         "wann": "abend",
         "von": "3,34",
-        "bis": "55,34"
+        "bis": "12,35",
+        "weg": "3,34 57,34 57,46 12,46 12,35",
+        "wegart": "runde",
+        "halt": "57,46:6"
       }
     },
     {

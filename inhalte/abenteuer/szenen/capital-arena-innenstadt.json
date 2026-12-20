@@ -868,10 +868,12 @@
     {
       "name": "jogger",
       "typ": "statist",
-      "feld": [40, 14],
+      "feld": [4, 14],
       "eigenschaften": {
         "von": "4,14",
-        "bis": "76,14",
+        "bis": "41,16",
+        "weg": "4,14 55,14 55,32 41,32 41,16",
+        "wegart": "runde",
         "tun": "joggt die Gasse entlang",
         "wann": "morgen"
       }
@@ -881,8 +883,10 @@
       "typ": "statist",
       "feld": [53, 38],
       "eigenschaften": {
-        "von": "55,38",
+        "von": "53,38",
         "bis": "53,50",
+        "weg": "53,38 53,50",
+        "halt": "53,50:8",
         "tun": "schiebt eine Sackkarre mit Kisten",
         "wann": "arbeit"
       }

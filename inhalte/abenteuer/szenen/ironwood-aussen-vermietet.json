@@ -2100,7 +2100,9 @@
       "feld": [29, 11],
       "eigenschaften": {
         "von": "29,11",
-        "bis": "43,12",
+        "bis": "16,11",
+        "weg": "29,11 16,11",
+        "wegart": "durch",
         "tun": "geht mit Ranzen von der Schule heim",
         "wann": "tag",
         "sagt": "statist.ironwood.aussen.schuelerin"

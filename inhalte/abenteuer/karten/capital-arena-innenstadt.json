@@ -14969,7 +14969,7 @@
      "id": 22,
      "name": "jogger",
      "type": "statist",
-     "x": 640,
+     "x": 64,
      "y": 224,
      "width": 16,
      "height": 16,
@@ -14984,7 +14984,17 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "76,14"
+       "value": "41,16"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "4,14 55,14 55,32 41,32 41,16"
+      },
+      {
+       "name": "wegart",
+       "type": "string",
+       "value": "runde"
       },
       {
        "name": "tun",
@@ -15012,12 +15022,22 @@
       {
        "name": "von",
        "type": "string",
-       "value": "55,38"
+       "value": "53,38"
       },
       {
        "name": "bis",
        "type": "string",
        "value": "53,50"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "53,38 53,50"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "53,50:8"
       },
       {
        "name": "tun",

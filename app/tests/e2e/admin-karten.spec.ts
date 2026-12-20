@@ -227,6 +227,14 @@ type Editor3 = {
   pruefe: (s: unknown) => { art: string; stufe: string }[];
   setzeLaufpunkt: (e: unknown, p: string, f: number[]) => void;
   spieleLaufweg: (e: unknown) => void;
+  bearbeiteLaufpunkt: (e: unknown, aktion: string, i: number, f?: number[]) => void;
+  aendereLaufweg: (
+    e: unknown,
+    name: string,
+    tu: (w: { art: string; halte: Record<string, number> }) => void,
+  ) => void;
+  laufLage: (w: unknown, t: number) => number[] | null;
+  laufpunkte: (e: unknown) => unknown;
   setzePin: (x: number, y: number, text: string) => string;
   ladePins: () => Promise<void>;
   ladeVerlauf: (d?: string) => Promise<{ staende: unknown[] }>;
@@ -316,6 +324,43 @@ test("Karteneditor Stufe 3: Pins, Laufweg, Verlauf, Was ist das?", async ({ page
   expect(laufweg).toMatchObject({ sauber: 0, bis: "9,0" });
   expect(laufweg?.danach).toContain("rot");
   await expect(page.locator(".laufwegfeld")).toContainText("Abspielen aus");
+  // Mehrpunktweg (Freigabe 20.12.2026): Punkt anhängen und einfügen, Wegart, Halt; von und bis
+  // bleiben erster und letzter Punkt; zurück auf zwei Punkte ohne Halt wird wieder von/bis.
+  const mehrpunkt = await page.evaluate(() => {
+    const ke = () => (window as unknown as { KE: Editor3 }).KE;
+    const statist = ke()
+      .szene()
+      .belebung.find((b) => b.name === "kellnerin");
+    if (!statist) return null;
+    ke().setzeLaufpunkt(statist, "bis", [10, 4]);
+    ke().bearbeiteLaufpunkt(statist, "anhaengen", 0, [10, 6]);
+    ke().bearbeiteLaufpunkt(statist, "einfuegen", 0, [6, 4]);
+    ke().aendereLaufweg(statist, "Wegart", (w) => {
+      w.art = "runde";
+      w.halte["6,4"] = 5;
+    });
+    const voll = { ...statist.eigenschaften };
+    const lage = ke().laufLage(ke().laufpunkte(statist), 0.5);
+    ke().aendereLaufweg(statist, "Wegart", (w) => {
+      w.art = "hin_zurueck";
+      w.halte = {};
+    });
+    ke().bearbeiteLaufpunkt(statist, "loeschen", 1);
+    ke().bearbeiteLaufpunkt(statist, "loeschen", 2);
+    ke().meldeAenderung();
+    return { voll, lage, danach: { ...statist.eigenschaften } };
+  });
+  expect(mehrpunkt?.voll).toMatchObject({
+    weg: "1,4 6,4 10,4 10,6",
+    wegart: "runde",
+    halt: "6,4:5",
+    von: "1,4",
+    bis: "10,6",
+  });
+  expect(mehrpunkt?.lage).toHaveLength(2);
+  expect(mehrpunkt?.danach).toMatchObject({ von: "1,4", bis: "10,4" });
+  expect(mehrpunkt?.danach).not.toHaveProperty("weg");
+  await expect(page.locator(".laufwegfeld")).toContainText("2 Punkte, hin und zurück");
   // Verlauf: frühere Stände der Diner-Karte aus dem Bau, Unterschiede zum Stand im Editor.
   const verlauf = await page.evaluate(async () => {
     const ke = () => (window as unknown as { KE: Editor3 }).KE;

@@ -49,11 +49,12 @@
     aufraeumen(e);
   };
 
-  /** Belebung: Laufweg (von, bis) mitnehmen, wenn er auf dem alten Feld lag. */
+  /** Belebung: Laufweg (von, bis oder Punkte von weg) mitnehmen, wenn er auf dem alten Feld lag. */
   function belebungMitnehmen(t, altesFeld) {
     const eig = t.eintrag.eigenschaften;
     if (t.liste !== "belebung" || !eig) return;
     const alt = altesFeld.join(",");
+    if (eig.weg) return KE.ersetzeLaufpunkt(t.eintrag, alt, t.eintrag.feld.join(",")); // laufpunkte.js
     for (const k of ["von", "bis"]) if (eig[k] === alt) eig[k] = t.eintrag.feld.join(",");
   }
 

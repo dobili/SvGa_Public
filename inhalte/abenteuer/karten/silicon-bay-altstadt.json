@@ -12586,7 +12586,7 @@
      "id": 18,
      "name": "feuerwehrmann",
      "type": "statist",
-     "x": 640,
+     "x": 480,
      "y": 352,
      "width": 16,
      "height": 16,
@@ -12606,12 +12606,27 @@
       {
        "name": "von",
        "type": "string",
-       "value": "30,22"
+       "value": "19,22"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "60,22"
+       "value": "19,47"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "19,22 42,22 42,47 19,47"
+      },
+      {
+       "name": "wegart",
+       "type": "string",
+       "value": "runde"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "42,22:4 19,47:4"
       },
       {
        "name": "sagt",

@@ -15,6 +15,7 @@
  * Beispiel: Kühe auf (19, 20), Weite 2, Zaun in Spalte 17 → die vierte Kuh steht nicht auf dem Zaun
  * (17, 20), sondern auf dem nächsten freien Versatz, (21, 22).
  */
+import { verschobenerWeg } from "./laufweg";
 import type { Belebung, Feld } from "./belebung";
 import { laufwegfelder, scharplatz } from "./tiere";
 
@@ -107,5 +108,6 @@ export function scharplaetze(
 /** Das Tier um `d` · `weite` Kacheln verschoben, mit seinem ganzen Laufweg. */
 function verschoben(v: Belebung, d: Feld, weite: number): Belebung {
   const plus = (f: Feld) => ({ x: f.x + d.x * weite, y: f.y + d.y * weite });
-  return { ...v, feld: plus(v.feld), von: plus(v.von), bis: plus(v.bis) };
+  const weg = v.weg ? { weg: verschobenerWeg(v.weg, d.x * weite, d.y * weite) } : {};
+  return { ...v, feld: plus(v.feld), von: plus(v.von), bis: plus(v.bis), ...weg };
 }

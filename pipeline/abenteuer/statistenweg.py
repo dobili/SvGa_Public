@@ -5,6 +5,11 @@ Feld, der Held kommt nicht hinein; dort kann man sie nicht ansprechen. Die App b
 zwischen ``von`` und ``bis`` erst waagerecht, dann senkrecht (app/src/abenteuer/oberwelt/
 belebungsbewegung.ts) und prüft dabei nur ihre eigene, gröbere Sperre.
 
+Seit 20.12.2026 auch Wege mit mehreren Punkten (``weg``, ``wegart``, ``halt``; Lesart in
+laufpunkte.py, gemeinsam mit laufbahn.py): geprüft werden alle Abschnitte, dazu das Format und bei
+``wegart`` „durch“ der letzte Punkt (an einem Übergang, einer Tür oder am Kartenrand, dort geht die
+Figur fort; mitten auf dem Platz verschwände sie vor den Augen des Spielers).
+
 Regel: Jede Kachel auf dem Hin- und Rückweg (je erst waagerecht, dann senkrecht) ist für den Helden
 überwiegend begehbar: höchstens ``GRENZE`` der 16 Feinzellen gesperrt (Raster, Möbel mit Kollision,
 gemalte Sperren; engstelle.sperrzellen). Tiere, Flieger und Schwimmer zählen nicht (eigene Prüfungen
@@ -17,40 +22,23 @@ Ausnahmen mit Grund in ``GEPRUEFT`` (Schlüssel „szene:statist“).
 
 import json
 import sys
+
+__all__ = ["GEPRUEFT", "befunde_der_szene", "pruefe", "weg"]
 from pathlib import Path
 
 from pipeline.abenteuer.engstelle import sperrzellen
+from pipeline.abenteuer.figurensperre import uebergangsnamen
 from pipeline.abenteuer.kartenbau import lade_moebel, platziere, raster
 from pipeline.abenteuer.kollisionfein import Z
+from pipeline.abenteuer.laufpunkte import Feld, formatbefunde, kacheln, laufweg, weg
 
 SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
 # Feinzellen je Kachel (4 × 4) und wie viele davon gesperrt sein dürfen, ohne dass die Kachel zählt.
 ZELLEN = Z * Z
 GRENZE = ZELLEN // 2
-Feld = tuple[int, int]
 
 # Szene:Statist → Grund, warum der Weg so bleiben darf.
 GEPRUEFT: dict[str, str] = {}
-
-
-def _feld(text: str | None) -> Feld | None:
-    """„26,4“ → (26, 4); sonst None."""
-    if not isinstance(text, str) or "," not in text:
-        return None
-    x, y = text.split(",", 1)
-    return int(x), int(y)
-
-
-def weg(von: Feld, bis: Feld) -> list[Feld]:
-    """Kacheln von ``von`` nach ``bis``: erst waagerecht, dann senkrecht (wie die App).
-
-    Beispiel: (1, 1) → (3, 2) ergibt (1, 1), (2, 1), (3, 1), (3, 2).
-    """
-    (x0, y0), (x1, y1) = von, bis
-    schritt_x = 1 if x1 >= x0 else -1
-    schritt_y = 1 if y1 >= y0 else -1
-    felder = [(x, y0) for x in range(x0, x1 + schritt_x, schritt_x)]
-    return felder + [(x1, y) for y in range(y0 + schritt_y, y1 + schritt_y, schritt_y)]
 
 
 def gesperrte_kacheln(szene: dict, moebel: dict) -> set[Feld]:
@@ -63,33 +51,56 @@ def gesperrte_kacheln(szene: dict, moebel: dict) -> set[Feld]:
     return {k for k, n in zaehler.items() if n > GRENZE}
 
 
-def befunde_der_szene(name: str, szene: dict, moebel: dict) -> list[str]:
-    """Befunde einer Szene: laufende Statisten, deren Weg eine gesperrte Kachel kreuzt."""
-    laufende = []
-    for b in szene.get("belebung", []):
-        e = b.get("eigenschaften", {})
-        von, bis = _feld(e.get("von")), _feld(e.get("bis"))
-        if b.get("typ") == "statist" and von and bis and von != bis:
-            laufende.append((b["name"], von, bis))
+def befunde_der_szene(name: str, szene: dict, moebel: dict, uebergaenge: set[str] | None = None) -> list[str]:
+    """Befunde einer Szene: Format, Wege über gesperrte Kacheln, „durch“ ohne Ausgang."""
+    aus = [
+        f"{name}: {t}"
+        for b in szene.get("belebung", [])
+        if b.get("typ") == "statist"
+        for t in formatbefunde(b)
+    ]
+    laufende = [w for b in szene.get("belebung", []) if (w := laufweg(b))]
     if not laufende:
-        return []
+        return aus
     gesperrt = gesperrte_kacheln(szene, moebel)
-    aus = []
-    for statist, von, bis in laufende:
-        if f"{name}:{statist}" in GEPRUEFT:
+    for w in laufende:
+        if f"{name}:{w.name}" in GEPRUEFT:
             continue
-        treffer = sorted({f for f in weg(von, bis) + weg(bis, von) if f in gesperrt})
+        treffer = sorted({f for f in kacheln(w) if f in gesperrt})
         if treffer:
-            aus.append(f"{name}: {statist} {von}→{bis} läuft über gesperrte Kacheln {treffer[:6]}")
+            strecke = "→".join(str(p) for p in w.punkte)
+            aus.append(f"{name}: {w.name} {strecke} läuft über gesperrte Kacheln {treffer[:6]}")
+        if w.art == "durch" and not am_ausgang(w.punkte[-1], szene, uebergaenge or set()):
+            aus.append(f"{name}: {w.name} geht bei {w.punkte[-1]} fort, dort ist weder Übergang noch Rand")
     return aus
+
+
+AUSGANG_ABSTAND = 1  # so viele Kacheln darf der letzte Punkt neben einem Übergang liegen
+
+
+def am_ausgang(f: Feld, szene: dict, uebergaenge: set[str]) -> bool:
+    """Liegt das Feld am Kartenrand oder höchstens AUSGANG_ABSTAND neben einem Übergang (orte.json)
+    oder Durchgang (Auslöser mit ``durchgang``)?"""
+    zeilen = raster(szene)
+    hoehe, breite = len(zeilen), len(zeilen[0]) if zeilen else 0
+    if f[0] <= 0 or f[1] <= 0 or f[0] >= breite - 1 or f[1] >= hoehe - 1:
+        return True  # auf dem Randfeld: die Figur geht aus dem Bild
+    for a in szene.get("ausloeser", []):
+        tuer = a["name"] in uebergaenge or "durchgang" in a.get("eigenschaften", {})
+        x, y = a["feld"]
+        if tuer and abs(x - f[0]) <= AUSGANG_ABSTAND and abs(y - f[1]) <= AUSGANG_ABSTAND:
+            return True
+    return False
 
 
 def pruefe() -> list[str]:
     """Befunde aller Szenen (ohne Varianten zur Wahl)."""
     moebel = lade_moebel()
+    namen = uebergangsnamen()
     aus = []
     for pfad in sorted(SZENEN.glob("*.json")):
-        aus += befunde_der_szene(pfad.stem, json.loads(pfad.read_text(encoding="utf-8")), moebel)
+        szene = json.loads(pfad.read_text(encoding="utf-8"))
+        aus += befunde_der_szene(pfad.stem, szene, moebel, namen.get(szene.get("karte", ""), set()))
     return aus
 
 

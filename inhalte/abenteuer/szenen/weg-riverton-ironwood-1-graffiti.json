@@ -2400,7 +2400,9 @@
       "feld": [18, 2],
       "eigenschaften": {
         "von": "18,2",
-        "bis": "18,90",
+        "bis": "18,188",
+        "weg": "18,2 18,188",
+        "wegart": "durch",
         "tun": "radelt zur Schicht",
         "wann": "morgen"
       }

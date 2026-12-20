@@ -9819,7 +9819,17 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "55,21"
+       "value": "51,21"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "51,19 55,19 55,21 51,21"
+      },
+      {
+       "name": "wegart",
+       "type": "string",
+       "value": "runde"
       }
      ]
     },
@@ -9933,7 +9943,17 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "58,34"
+       "value": "57,33"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "52,33 57,33"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "57,33:5"
       },
       {
        "name": "sagt",
@@ -10009,7 +10029,17 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "55,46"
+       "value": "55,45"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "49,45 52,45 55,45"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "52,45:3"
       },
       {
        "name": "sagt",
@@ -10156,12 +10186,22 @@
       {
        "name": "von",
        "type": "string",
-       "value": "9,8"
+       "value": "9,9"
       },
       {
        "name": "bis",
        "type": "string",
        "value": "15,9"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "9,9 15,9"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "15,9:5"
       },
       {
        "name": "sagt",

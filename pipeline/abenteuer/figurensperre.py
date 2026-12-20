@@ -33,6 +33,7 @@ from collections import deque
 from pipeline.abenteuer.durchgang import gesperrte_felder
 from pipeline.abenteuer.kartenbau import INHALTE, platziere, raster
 from pipeline.abenteuer.kollisionfein import Z, kachelzellen
+from pipeline.abenteuer.laufpunkte import laufweg, lies_punkte
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.sitzplatz import K, ist_sitzmoebel
 
@@ -41,10 +42,13 @@ NACHBARN = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
 def steht_fest(b: dict) -> bool:
-    """Ein Statist ohne Strecke oder mit ``von`` gleich ``bis`` (wie ``stehtFest`` in der App)."""
+    """Ein Statist ohne Strecke oder mit ``von`` gleich ``bis`` (wie ``stehtFest`` in der App);
+    mit Mehrpunktweg (``weg``, laufpunkte.py) läuft er, sobald zwei Punkte verschieden sind."""
     if b.get("typ") != "statist":
         return False
     e = b.get("eigenschaften", {})
+    if lies_punkte(e.get("weg")):
+        return laufweg(b) is None
     return e.get("von") == e.get("bis")
 
 

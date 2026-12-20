@@ -92,22 +92,36 @@
           : null;
       return { x, y, richtung, aufAusloeser: false, festgelegt: true, fehler };
     }
-    const platz = (x, y) => {
-      let zahl = 0;
-      for (let dy = -1; dy <= 1; dy++)
-        for (let dx = -1; dx <= 1; dx++) if (frei(x + dx, y + dy)) zahl++;
-      return zahl;
+    // Wie die App (ankunft.ts): erst ganz freie Kacheln, sonst Standkacheln zwischen feinen
+    // Sperren (freiMitMitte, Urteil des Verifizierers 20.12.2026: Schule Maple Falls, Deich).
+    const bewerte = (offen) => {
+      let beste = null;
+      let bestwert = -Infinity;
+      const platzIn = (x, y) => {
+        let zahl = 0;
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++) if (offen(x + dx, y + dy)) zahl++;
+        return zahl;
+      };
+      for (const f of felder)
+        for (const [dx, dy, richtung] of NACHBARN) {
+          const x = f.feld[0] + dx;
+          const y = f.feld[1] + dy;
+          if (!offen(x, y) || belegt.has(x + "," + y)) continue;
+          const wert = platzIn(x, y) - (verdeckt(stuecke, x, y) ? VERDECKT_ABZUG : 0);
+          if (wert > bestwert) [bestwert, beste] = [wert, { x, y, richtung, aufAusloeser: false }];
+        }
+      return beste;
     };
-    let beste = null;
-    let bestwert = -Infinity;
-    for (const f of felder)
-      for (const [dx, dy, richtung] of NACHBARN) {
-        const x = f.feld[0] + dx;
-        const y = f.feld[1] + dy;
-        if (!frei(x, y) || belegt.has(x + "," + y)) continue;
-        const wert = platz(x, y) - (verdeckt(stuecke, x, y) ? VERDECKT_ABZUG : 0);
-        if (wert > bestwert) [bestwert, beste] = [wert, { x, y, richtung, aufAusloeser: false }];
-      }
+    let beste = bewerte(frei);
+    if (!beste && KE.standlageFrei && KE.freiheit) {
+      const fein = KE.freiheit(szene, stuecke);
+      const zeilen = szene.raster || [];
+      beste = bewerte(
+        (x, y) =>
+          y >= 0 && y < zeilen.length && x >= 0 && x < zeilen[y].length && KE.standlageFrei(fein, x, y),
+      );
+    }
     const [x, y] = felder[0].feld;
     return beste ?? { x, y, richtung: "unten", aufAusloeser: true, fehler: "kein Feld frei" };
   };

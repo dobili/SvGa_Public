@@ -133,7 +133,12 @@ test("Karteneditor Stufe 2: Prüfampel, Zeit und Stand, Probelauf", async ({ pag
   );
   type Editor = {
     oeffne: (d: string) => void;
-    szene: () => { karte: string; ausloeser: { name: string }[]; figuren: { name: string }[] };
+    szene: () => {
+      karte: string;
+      ausloeser: { name: string }[];
+      figuren: { name: string }[];
+      raster: string[];
+    };
     pruefe: (s: unknown) => { stufe: string; art: string }[];
     regel: (k: string, n: string) => { art?: string } | null;
     ankunftsort: (s: unknown, n: string) => { x: number; y: number };
@@ -162,13 +167,17 @@ test("Karteneditor Stufe 2: Prüfampel, Zeit und Stand, Probelauf", async ({ pag
     const name =
       szene.ausloeser.find((a) => ke.regel(szene.karte, a.name)?.art === "uebergang")?.name ?? "";
     const an = ke.ankunftsort(szene, name);
-    const sperrend =
-      Object.entries(ke.zustand.daten.moebel).find(
-        ([, m]) => m.kollision && m.breite >= 48 && m.hoehe >= 32 && !m.umgebung,
-      )?.[0] ?? "";
-    ke.fuegeEin(sperrend, an.x * 16 - 16, an.y * 16 - 16);
+    // Alle Kacheln um die Ankunft werden Wand (Raster „#“): dann ist kein Feld frei, auch keine
+    // Standlage zwischen feinen Sperren (freiMitMitte), und drinnen ist nichts erreichbar.
+    const raster = ke.szene().raster;
+    const vorher = [...raster];
+    for (let y = an.y - 1; y <= an.y + 1; y++) {
+      const zeile = [...(raster[y] ?? "")];
+      for (let x = an.x - 1; x <= an.x + 1; x++) if (zeile[x] !== undefined) zeile[x] = "#";
+      raster[y] = zeile.join("");
+    }
     const zugestellt = ke.pruefe(ke.szene()).map((b) => b.art);
-    ke.rueckgaengig();
+    vorher.forEach((z, i) => (raster[i] = z));
     ke.zustand.zeitstand = { an: true, stunde: 13, variablen: {} };
     const mitStand = ke.markierungen(ke.szene()).filter((m) => m.liste === "figuren").length;
     ke.zustand.zeitstand = { an: false, stunde: 13, variablen: {} };

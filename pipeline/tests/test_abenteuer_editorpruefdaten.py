@@ -39,3 +39,25 @@ def test_zeitdaten_bringt_tagesablaeufe():
     daten = editorpruefdaten.zeitdaten([], [])
     assert daten["zustaende"] == {}
     assert len(daten["tagesablaeufe"]) > 100
+
+
+def test_reiseziele_aus_dialogen_auch_ueber_spruenge():
+    orte = [
+        {
+            "karten": [{"kennung": "fluss.steg"}, {"kennung": "fluss.ufer"}],
+            "ausloeser": [
+                {"name": "faehre", "dialog": "fluss-steg.faehre"},
+                {"name": "tafel", "karte": "fluss.ufer", "dialog": "fluss-steg.tafel"},
+                {"name": "tor", "art": "uebergang"},
+            ],
+        }
+    ]
+    ink = {
+        "fluss-steg": "=== faehre ===\nAb geht es.\n-> ueberfahrt\n"
+        '=== ueberfahrt ===\n~ reise("insel.hafen", "steg")\n'
+        "=== tafel ===\nNur lesen.\n"
+    }
+    assert editorpruefdaten.reiseziele(orte, ink) == {
+        "fluss.steg": ["insel.hafen"],
+        "fluss.ufer": ["insel.hafen"],
+    }

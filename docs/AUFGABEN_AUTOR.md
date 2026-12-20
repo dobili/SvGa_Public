@@ -129,6 +129,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       dem Buch. Über dem Brett steht jetzt die Aufgabe aus dem Buch (deutsch und englisch), Züge in
       der Notation der Sprache, Verweise auf Abbildungen antippbar. Im Schach-Abenteuer bleiben die
       eigenen Texte. Passt das?
+- [ ] N3519. **Karteneditor im Dashboard (20.12.2026, dein Auftrag):** schach-von-grund-auf.com/admin/,
+      Reiter „Karten“ → „Editor öffnen“ (auf beta-Bauten). Probiere: eine Karte öffnen, ein Bild
+      verschieben, die Prüfampel ansehen (Klick springt zur Stelle), „Probelauf“ (Taste N, Pfeile,
+      Esc), Uhrzeit- und Stand-Regler, einen Notiz-Pin setzen, einen Laufweg abspielen, „Verlauf“
+      einer Karte mit Schieber, „Was ist das?“ an einem Objekt, dann „An den Chat schicken“. Auf
+      dem Handy: Karte mit zwei Fingern zoomen, Pin setzen und lesen. Fehlt im Reiter der Editor
+      („Editordaten fehlen“), hat der Cloudflare-Bau kein Python; dann melde ich mich.
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood
@@ -960,6 +967,20 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
 Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
 
+- [ ] Q-TOK1. **Zugang der Chats zum Dashboard (20.12.2026):** Damit Chats Einsendungen des
+      Karteneditors abholen und Berichte zurücklegen können, braucht es ein Cloudflare-Service-Token
+      (das alte antwortet mit „nicht berechtigt“). 1) dash.cloudflare.com → Zero Trust → Access
+      controls → Service credentials → Service Tokens → „Create Service Token“, Name
+      claude-dashboard, Dauer 1 Jahr, „Generate token“, Client ID und Client Secret für dich notieren
+      (das Secret erscheint nur einmal). 2) Access controls → Applications → Anwendung für
+      schach-von-grund-auf.com/admin (und /api/admin, falls eigene) → Policies → neue Policy
+      „Claude (Service Token)“, Action „Service Auth“ (nicht „Allow“), Include: Selector „Service
+      Token“ = claude-dashboard, speichern. 3) In der Claude-Umgebung (Menü in der Titelleiste →
+      Edit): Variable CF_ACCESS_CLIENT_ID auf die neue Client ID setzen, Variable
+      CF_ACCESS_CLIENT_SECRET löschen. 4) Dem Hauptchat „Formular bitte“ schreiben: Das Secret kommt
+      in das sichere Formular (Kopfzeile CF-Access-Client-Secret), nie in den Chat. Empfehlung dazu:
+      Notifications → Add → „Expiring Access Service Token“. Ohne Token geht es wie bisher über
+      „Änderungen herunterladen“ und Hochladen nach editor/rueck/.
 - [ ] Q-EB1. **E-Book über Payhip für main (19.12.2026):** Bevor Karte und Datenschutzabsatz auch
       auf main kommen, braucht es: das Einverständnis deines Verlags, den Payhip-Produktlink und
       den E-Book-Preis (Buchpreisbindung: derselbe Preis wie bei allen anderen E-Book-Händlern).

@@ -1,3 +1,8 @@
+Stand: 20.12.2026 nachmittags (Haupt-Chat): **0.4.7** für beta: Karteneditor im Dashboard, Stufen 1
+bis 3 (S4: Reiter „Karten“, Einsenden, Prüfampel, Probelauf, Zeit/Stand, Pins, Laufwege, Verlauf,
+„Was ist das?“, Handy), Ankunft Pavillon Riverton (41,54) und Dauertests für Ankunftsfelder (S2,
+Urteil Verifizierer). Offen beim Autor: Q-TOK1 (Service-Token), N3517 bis N3519. main bleibt 0.4.4.
+
 Stand: 20.12.2026 mittags (Haupt-Chat): **0.4.6** für beta: Wiki-Umbau (Lesepfad, Rezepte, Baum,
 Inhaltsverzeichnis, Diagramme, Verlauf; App-Nebenchat), Aufgabentext bei Buchübungen der App,
 E-Book-Knopf in der Kaufkarte (nur Beta). In Arbeit: Karteneditor im Dashboard, Stufen 1 bis 3 (S4,

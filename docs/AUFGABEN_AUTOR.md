@@ -105,8 +105,9 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Haltestelle, in Ghost Town zwei Felder früher als bisher. Am Diner kommst du an wartenden
       Autos vorbei. In Desert Springs steigt Mama am Bahnsteig aus. Passt das im Spiel?
 - [ ] N3514. **E-Book-Kauf über Payhip, nur auf der Beta (19.12.2026, Schach-App, dein Auftrag):**
-      Auf der Beta-Startseite steht unter den Shops die Karte „Als E-Book direkt beim Autor“ mit
-      Kaufknopf (reiner Link zu Payhip, noch ohne Produkt, Preis „Preis folgt“). In der
+      Auf der Beta-Startseite ist in der Karte „Das Buch erhältst du“ unter Thalia und Amazon der
+      dritte Knopf „als E-Book direkt beim Autor“ (seit 0.4.6, statt eigener Karte). Das Info-Symbol
+      daneben öffnet ein Fenster mit Text, Preis („Preis folgt“), Payhip-Hinweis und Link. In der
       Datenschutzseite (deutsch und englisch) steht ein Absatz „E-Book-Kauf über Payhip“. Auf main
       erscheint beides nicht. Passen Karte und Absatz?
 - [ ] N3515. **E-Book mit persönlichem Vermerk, nur auf der Beta (19.12.2026, Schach-App, dein
@@ -118,6 +119,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N3516. **Weiter nach einem Neustart (19.12.2026, Schach-Abenteuer):** Starte die App neu, geh
       sofort in eine Runde (etwa Simultan oder Gedächtnis), beende sie und tippe schnell auf
       „Weiter“. Du landest in der Welt, nicht im Hauptmenü.
+- [ ] N3517. **Wiki im Dashboard (20.12.2026, dein Auftrag):** schach-von-grund-auf.com/admin/,
+      Reiter „Wiki“ (sichtbar nach dem nächsten Schritt auf main). Tippe „Neu hier? Hier anfangen“,
+      folge dem Lesepfad, öffne ein Rezept („So änderst du …“), tippe einen Link zu einer anderen
+      Seite und dann „Zurück“. Prüfe auf Handy und PC: Seitenleiste als Baum, Inhaltsverzeichnis,
+      Brotkrumen, Quellenlink, Diagramme, Tabellen zum Wischen. Entscheidungen und Fortschritt
+      stehen zugeklappt unter „Verlauf“. Ist es so verständlich und gut zu bedienen?
+- [ ] N3518. **Aufgabentext bei den Buchübungen (20.12.2026, Schach-App):** Öffne eine Übung aus
+      dem Buch. Über dem Brett steht jetzt die Aufgabe aus dem Buch (deutsch und englisch), Züge in
+      der Notation der Sprache, Verweise auf Abbildungen antippbar. Im Schach-Abenteuer bleiben die
+      eigenen Texte. Passt das?
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood

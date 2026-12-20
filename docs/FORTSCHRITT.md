@@ -1,3 +1,8 @@
+Stand: 20.12.2026 mittags (Haupt-Chat): **0.4.6** für beta: Wiki-Umbau (Lesepfad, Rezepte, Baum,
+Inhaltsverzeichnis, Diagramme, Verlauf; App-Nebenchat), Aufgabentext bei Buchübungen der App,
+E-Book-Knopf in der Kaufkarte (nur Beta). In Arbeit: Karteneditor im Dashboard, Stufen 1 bis 3 (S4,
+Zweig editor-dashboard). main bleibt 0.4.4.
+
 Stand: 20.12.2026 kurz nach Mitternacht (Haupt-Chat): **0.4.4 auf main** (Freigabe des Autors,
 b33e4a260: neue Fahrzeuge, Diner, Zugtüren, Buchseiten aus 0.4.2), **0.4.5** für beta: E-Book mit
 persönlichem Vermerk (nur Beta, App-Nebenchat, docs/EBOOK_VERKAUF.md), „Weiter“ nach Neustart wartet

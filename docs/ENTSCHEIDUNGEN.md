@@ -10241,3 +10241,11 @@ Fernbus E, Lastwagen C; Endabnahme „so auf beta“. Fahrzeugregeln: Wer stehen
 lässt ihn vorbei (S17 am Diner), ein Fahrzeug am eigenen Halt sperrt weiter; Fahrgäste steigen auf
 der begehbaren Seite aus. Für Fahrzeuge werden nur Haltepunkte und Fahrwege geändert, nie die Karte
 (Wunsch des Autors); in Ghost Town hält der Bus auf (49,22).
+
+## Aufgabentext der Buchübungen in der App (20.12.2026, Entscheidung des Autors)
+
+Ausnahme von „keine Buchtexte in der App“: Übungen der App, die aus dem Buch stammen, zeigen den
+Aufgabentext aus dem Buch (Kapiteldaten `uebungen[].aufgabe`, de und en) über dem Brett, damit man
+nicht im Buch blättern muss. Die Ausnahme gilt nur für diese Übungen. Das Schach-Abenteuer zeigt
+bei Buchübungen weiter eigene Texte (rundenaufgaben.ts, N2614). Umsetzung: App-Nebenchat, Zweig
+uebung-aufgabentext.

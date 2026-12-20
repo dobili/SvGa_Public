@@ -1,9 +1,9 @@
 /**
  * Bildschirm „Übung“: eine Übung des Buches auf dem Brett lösen (AP 13).
  *
- * Rolle im Gesamtbild: Konzept 9.2, Eingabeart „Zug ziehen“ für die Übungen. Die Aufgabe steht im
- * Buch (keine Buchtexte in der App, Entscheidung vom 15.10.2026); hier stehen Diagramm, Seite am
- * Zug, Rückmeldung, Hinweise in drei Stufen (Motiv, Figur, Zug als Pfeil), „Lösung zeigen“ und
+ * Rolle im Gesamtbild: Konzept 9.2, Eingabeart „Zug ziehen“ für die Übungen. Oben steht der
+ * Aufgabentext aus dem Buch (Ausnahme des Autors von „keine Buchtexte in der App“, 20.12.2026:
+ * Man soll für eine Übung nicht im Buch blättern müssen); dazu Diagramm, Seite am Zug, Rückmeldung, Hinweise in drei Stufen (Motiv, Figur, Zug als Pfeil), „Lösung zeigen“ und
  * danach die freigegebene knappe Erklärung (inhalte/de/texte/). Denkaufgaben ohne Zug auf dem
  * Brett: erst selbst denken, dann Erklärung lesen und sich einschätzen.
  * Eine Reihe von Übungen (Kapitel oder fällige Wiederholungen) geht mit „Nächste Übung“ weiter.
@@ -33,6 +33,7 @@ import { Knopfsymbol } from "../komponenten/bausteine/Knopfsymbol";
 import { GabelKnopf } from "../komponenten/varianten/VariantenHinweis";
 import { alsWert } from "../komponenten/varianten/variantenwert";
 import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
+import { Buchtext } from "../komponenten/abbildung/Unterschrift";
 
 const OHNE_WAHL = () => undefined;
 
@@ -192,6 +193,12 @@ function Inhalt({
   const fertig = s.status !== "offen" || (aufgabe.art === "denken" && s.hilfeFrei);
   return (
     <div className="uebung" data-testid="uebung">
+      <p className="uebung-aufgabe" data-testid="uebung-aufgabe">
+        <Buchtext
+          teile={uebung.aufgabe}
+          aktionen={{ beiVerweis: (nummer) => navigiere({ bildschirm: "abbildung", nummer }) }}
+        />
+      </p>
       <p className="hinweis" data-tour="uebung-auftrag">
         {aufgabe.art === "zug" ? t("uebung.auftragZug") : t("uebung.auftragDenken")}
         {erste && (

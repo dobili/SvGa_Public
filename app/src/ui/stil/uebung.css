@@ -16,6 +16,12 @@
   gap: var(--raster);
 }
 
+/* Aufgabentext aus dem Buch über dem Brett (Ausnahme des Autors, 20.12.2026). */
+.uebung-aufgabe {
+  margin: 0;
+  line-height: 1.5;
+}
+
 .uebung-hilfe {
   display: flex;
   flex-direction: column;

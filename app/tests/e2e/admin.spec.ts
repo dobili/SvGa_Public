@@ -134,9 +134,9 @@ test("Dashboard: Wiki mit Bereichen, Suche und Seite (Paket D)", async ({ page }
   await page.goto("/admin/");
   await page.getByRole("button", { name: "Wiki" }).click();
   const wiki = page.getByTestId("wiki");
-  await expect(wiki.getByRole("button", { name: "Arbeitsregeln (CLAUDE.md)" })).toBeVisible();
-  await wiki.getByRole("button", { name: "Code", exact: true }).click();
-  await expect(wiki.getByRole("button", { name: "Module: spiel" })).toBeVisible();
+  // Seit 20.12.2026 Seitenleiste mit Baum je Bereich (Links), die Bereiche offen außer „Verlauf“.
+  await expect(wiki.getByRole("link", { name: "Arbeitsregeln (CLAUDE.md)" })).toBeVisible();
+  await expect(wiki.getByRole("link", { name: "Module: spiel" })).toBeVisible();
   await wiki.getByLabel("Im Wiki suchen").fill("Speichern");
   await wiki.getByRole("button", { name: "Suchen" }).click();
   await wiki.getByRole("button", { name: /Arbeitsregeln.*Tests vor jedem/ }).click();
@@ -148,10 +148,12 @@ test("Dashboard: Wiki mit Bereichen, Suche und Seite (Paket D)", async ({ page }
   await expect(seite.locator("script")).toHaveCount(0);
   // Seit 17.11.2026 zwei Wikis: Umschalter oben, Zustand in der Adresse (Links, Neuladen).
   await expect(page).toHaveURL(/\?wiki=app&seite=projekt%2Farbeitsregeln$/);
-  await seite.getByRole("button", { name: "Zurück zur Liste" }).click();
+  // „Zurück“ geht im Browserverlauf zurück (Wunsch des Autors 20.12.2026).
+  await seite.getByRole("button", { name: "Zurück", exact: true }).click();
+  await expect(page).toHaveURL(/\?wiki=app$/);
   await wiki.getByRole("button", { name: "Spiel", exact: true }).click();
   await expect(wiki.getByRole("heading", { name: "Wiki des Spiels" })).toBeVisible();
-  await expect(wiki.getByRole("button", { name: "Regelwerk des Spiels" })).toBeVisible();
+  await expect(wiki.getByRole("link", { name: "Regelwerk des Spiels" })).toBeVisible();
   await expect(page).toHaveURL(/\?wiki=spiel$/);
   await page.reload();
   await expect(

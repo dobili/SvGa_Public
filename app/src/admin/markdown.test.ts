@@ -23,6 +23,7 @@ describe("Markdown des Wikis", () => {
           ["a", "b"],
           ["1", "2"],
         ],
+        kopf: true,
       },
     ]);
   });

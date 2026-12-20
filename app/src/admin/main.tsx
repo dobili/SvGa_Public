@@ -10,6 +10,7 @@ import "@fontsource/source-sans-3/latin-600.css";
 import "@fontsource/source-serif-4/latin-600.css";
 import "../ui/stil/basis.css";
 import "./admin.css";
+import "./wiki.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Dashboard } from "./Dashboard";

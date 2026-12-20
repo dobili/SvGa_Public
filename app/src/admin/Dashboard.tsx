@@ -65,6 +65,14 @@ function Aufgabe({ uebersicht }: { uebersicht: Uebersicht }) {
   );
 }
 
+/**
+ * Reiter des Dashboards. Ein neuer Reiter (etwa „Karten“ für den Karteneditor): Namen hier
+ * eintragen, Beschriftung in TEXTE.reiter, Inhalt in der Weiche am Ende von `Dashboard`.
+ * Die Übersicht bleibt schmal (eine Spalte), das Wiki nutzt die ganze Breite.
+ */
+const REITER = ["uebersicht", "wiki"] as const;
+type Reiter = (typeof REITER)[number];
+
 /** Das ganze Dashboard; lädt Übersicht und Meldungen der gewählten Ansicht. */
 export function Dashboard() {
   const [uebersicht, setzeUebersicht] = useState<Uebersicht | null>(null);
@@ -72,9 +80,7 @@ export function Dashboard() {
   const [meldungen, setzeMeldungen] = useState<GespeicherteMeldung[] | null>(null);
   const [fehler, setzeFehler] = useState<number | null>(null);
   // Nennt die Adresse ein Wiki (Link auf eine Seite), öffnet das Dashboard gleich den Reiter Wiki.
-  const [reiter, setzeReiter] = useState<"uebersicht" | "wiki">(() =>
-    liesWikiadresse() ? "wiki" : "uebersicht",
-  );
+  const [reiter, setzeReiter] = useState<Reiter>(() => (liesWikiadresse() ? "wiki" : "uebersicht"));
   // Jeder Tipp auf „Neu laden“ und jede Änderung zählt hoch und löst das Laden neu aus.
   const [ladung, setzeLadung] = useState(0);
   const lade = () => setzeLadung((n) => n + 1);
@@ -112,23 +118,24 @@ export function Dashboard() {
       </header>
       <p className="admin-leise">{mit(TEXTE.angemeldet, { wer: uebersicht.wer })}</p>
       <div className="admin-reiter" role="group">
-        {(["uebersicht", "wiki"] as const).map((r) => (
+        {REITER.map((r) => (
           <button key={r} type="button" aria-pressed={reiter === r} onClick={() => setzeReiter(r)}>
             {TEXTE.reiter[r]}
           </button>
         ))}
       </div>
-      {reiter === "wiki" ? (
-        <Wiki />
-      ) : (
-        <Uebersichtsteil
-          uebersicht={uebersicht}
-          ansicht={ansicht}
-          setzeAnsicht={setzeAnsicht}
-          setzeMeldungen={setzeMeldungen}
-          meldungen={meldungen}
-          lade={lade}
-        />
+      {reiter === "wiki" && <Wiki />}
+      {reiter === "uebersicht" && (
+        <div className="admin-schmal">
+          <Uebersichtsteil
+            uebersicht={uebersicht}
+            ansicht={ansicht}
+            setzeAnsicht={setzeAnsicht}
+            setzeMeldungen={setzeMeldungen}
+            meldungen={meldungen}
+            lade={lade}
+          />
+        </div>
       )}
     </>
   );

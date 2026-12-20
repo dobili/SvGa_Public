@@ -1,0 +1,275 @@
+/*
+ * Stil des Wikis im Dashboard (Paket D, Wiki.tsx, Wikileiste.tsx, WikiSeite.tsx, Markdown.tsx):
+ * Suche, Seitenleiste mit Baum, Raster (Handy eine Spalte, ab 1000 px Leiste und Seite),
+ * Lesebreite, Tabellen und Code zum Wischen, Brotkrumen, Inhaltsverzeichnis, Diagramme.
+ * Seit 20.12.2026 eigene Datei (Wunsch des Autors: das Wiki allein verstehen, Bedienung zuerst).
+ * Farben und Abstände aus basis.css, Grundformen der Knöpfe aus admin.css.
+ */
+.admin-wikisuche {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--raster);
+  margin-bottom: var(--raster);
+}
+
+.admin-wikisuche input {
+  flex: 1 1 200px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-wikiliste {
+  list-style: none;
+  margin: var(--raster) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.admin .admin-wikilink {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--raster);
+  text-align: left;
+}
+
+/* Lesebreite etwa 75 Zeichen (Wunsch des Autors 20.12.2026); breite Tabellen und Code wischt man
+   waagrecht statt sie umzubrechen. */
+.admin-wikitext {
+  max-width: 75ch;
+  overflow-wrap: break-word;
+  line-height: 1.55;
+}
+
+.admin-wikitext code,
+.admin-code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+.admin-code {
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--raster);
+  border-radius: var(--radius);
+  background: var(--grund);
+}
+
+.admin-tabelle {
+  overflow-x: auto;
+  margin: var(--raster) 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Die Tabelle ist so breit wie ihr Inhalt (Zellen höchstens 42 Zeichen) und mindestens so breit
+   wie der Text; was nicht passt, wischt man waagrecht. */
+.admin-tabelle table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.admin-tabelle th,
+.admin-tabelle td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--linie);
+  vertical-align: top;
+  text-align: left;
+  min-width: 6ch;
+  max-width: 42ch;
+  overflow-wrap: normal;
+}
+
+.admin-tabelle th {
+  border-bottom: 2px solid var(--linie-stark);
+  background: var(--grund);
+  white-space: nowrap;
+}
+
+.admin-tabelle tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--grund) 50%, transparent);
+}
+
+/* Wiki seit 20.12.2026 (Wunsch des Autors: das Wiki allein verstehen): Hier anfangen, Gruppen je
+   Bereich, Brotkrumen, Inhaltsverzeichnis, Diagramme. */
+.admin .admin-hieranfangen {
+  width: 100%;
+  padding: var(--raster);
+  font-weight: 600;
+  margin-bottom: var(--raster);
+}
+
+.admin-wikigruppe {
+  margin-top: var(--raster);
+}
+
+.admin-wikigruppe > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.admin-brotkrumen {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.admin .admin-textknopf {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-verzeichnis {
+  padding: var(--raster);
+  border-radius: var(--radius);
+  background: var(--grund);
+}
+
+.admin-verzeichnis ul {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+}
+
+.admin-verzeichnis .tiefer {
+  margin-left: 1em;
+}
+
+.admin-diagramm {
+  overflow-x: auto;
+}
+
+/* Hohe Flussdiagramme nicht größer als etwa zwei Drittel des Bildschirms. */
+.admin-diagramm svg {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Wiki-Raster: auf dem Handy eine Spalte, entweder Leiste oder Seite; ab 1000 px Leiste links
+   (eigener Bildlauf, bleibt stehen) und Seite rechts. */
+.admin-wikiraster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--raster) * 2);
+}
+
+.admin-wikiraster[data-seite="ja"] > .admin-wikileiste {
+  display: none;
+}
+
+/* Auf dem Handy steht die Einleitung des Wikis über der Liste. */
+.admin-wikileiste {
+  min-width: 0;
+  order: 2;
+}
+
+.admin-wikiinhalt {
+  min-width: 0;
+  order: 1;
+}
+
+.admin-wikiinhalt .admin-karte {
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 1000px) {
+  .admin-wikiraster {
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .admin-wikikopf {
+    grid-column: 1 / -1;
+  }
+
+  .admin-wikileiste {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .admin-wikiinhalt {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .admin-wikiraster[data-seite] > .admin-wikileiste {
+    display: block;
+    position: sticky;
+    top: var(--raster);
+    max-height: calc(100vh - var(--raster) * 2);
+    overflow-y: auto;
+    padding-right: var(--raster);
+  }
+}
+
+.admin-baum,
+.admin-baum ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-baum ul {
+  padding-left: 1.1em;
+  border-left: 1px solid var(--linie);
+  margin-left: 0.7em;
+}
+
+.admin-zweig {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.admin .admin-aufklapper {
+  flex: 0 0 1.6em;
+  min-height: 0;
+  height: 1.9em;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-leise);
+  cursor: pointer;
+}
+
+.admin-baumlink {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+  padding: 0.25em 0.4em;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.admin-baumlink:hover {
+  background: var(--grund);
+}
+
+.admin-baumlink[aria-current="page"],
+.admin .admin-hieranfangen[aria-current="page"] {
+  background: var(--navy);
+  color: var(--creme);
+}
+
+.admin-wikifilter {
+  width: 100%;
+  box-sizing: border-box;
+}

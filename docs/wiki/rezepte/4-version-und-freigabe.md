@@ -15,7 +15,7 @@ deiner Freigabe auf `main`, die echte App unter schach-von-grund-auf.com.
 
 ## Schritte
 
-1. Der Weg führt über drei Zweige. Im **Arbeitszweig** entsteht die Arbeit; Helfer committen und
+1. Der Weg führt über drei Zweige: **Arbeitszweig → `beta` → `main`**. Im **Arbeitszweig** entsteht die Arbeit; Helfer committen und
    pushen nicht selbst, sie übergeben an den Hauptchat (Arbeitsablauf, Punkt 6 in
    [CLAUDE.md](../../../CLAUDE.md)). Der Hauptchat führt zusammen und pusht auf **`beta`**;
    Cloudflare baut daraus die Beta mit eigener Adresse

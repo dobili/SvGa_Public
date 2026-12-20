@@ -280,14 +280,16 @@ Netzzugang der Cloud-Umgebung: „Voll“. npm und PyPI sind erreichbar, es gilt
 ## Arbeitsablauf
 
 1. Je Arbeitspaket ein eigener Zweig (`ap1-durchstich` usw.).
-2. Jeder Push löst die Prüfungen aus. Der Autor testet auf `main` (schach-von-grund-auf.com/app/);
-   die App ist fertig, bevor das Buch erscheint, deshalb bleibt das so (Entscheidung V2,
-   19.10.2026).
-3. Der Autor prüft nach `docs/AUFGABEN_AUTOR.md` (Teil 1) auf dem Handy und gibt frei.
-4. Nach der Freigabe wird der Zweig in `main` übernommen. `main` ist die veröffentlichte App.
-   Der Autor erlaubt ausdrücklich (14.10.2026), jederzeit nach `main` zu pushen, wenn es sinnvoll
-   ist (etwa Testversionen). Vorher immer alle Prüfungen bestehen lassen und die Versionsnummer
-   erhöhen.
+2. Jeder Push löst die Prüfungen aus. Der Weg eines Stands ist heute **Arbeitszweig → `beta` →
+   `main`** (seit der Beta-Fassung, Entscheidung D2 vom 7.11.2026, `docs/spiel/BETA_ANLEITUNG.md`):
+   Der Hauptchat führt die Arbeitszweige zusammen und pusht auf `beta`; Cloudflare baut daraus die
+   Beta mit eigener Adresse. Nur `main` und `beta` bauen bei Cloudflare.
+3. Der Autor prüft die Beta nach `docs/AUFGABEN_AUTOR.md` (Teil 1) auf dem Handy und gibt frei.
+4. Nach der Freigabe kommt derselbe Stand von `beta` nach `main`. `main` ist die veröffentlichte
+   App unter schach-von-grund-auf.com/app/; die App ist fertig, bevor das Buch erscheint
+   (Entscheidung V2, 19.10.2026). Vorher immer alle Prüfungen bestehen lassen und die
+   Versionsnummer erhöhen. Der Autor erlaubt ausdrücklich (14.10.2026), nach `main` zu pushen,
+   wenn es sinnvoll ist; der übliche Weg führt seit der Beta aber über `beta`.
 5. Schutz vor Arbeitsverlust: Teilschritte, die in eine Sitzung passen. Nach jedem Teilschritt
    committen und pushen, spätestens nach etwa 30 Minuten. `docs/FORTSCHRITT.md` hält fest, was fertig
    ist, was offen ist und den genauen nächsten Schritt. Im claude.ai-Projekt hält

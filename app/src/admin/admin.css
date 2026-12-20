@@ -3,7 +3,7 @@
  * für das Handy (eine Spalte, große Tippflächen).
  */
 .admin {
-  max-width: 760px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: calc(var(--raster) * 2);
   font-family: var(--schrift);
@@ -203,122 +203,7 @@
   color: var(--creme);
 }
 
-.admin-wikisuche {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--raster);
-  margin-bottom: var(--raster);
-}
-
-.admin-wikisuche input,
-.admin [data-testid="wiki"] > input {
-  flex: 1 1 200px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.admin-wikiliste {
-  list-style: none;
-  margin: var(--raster) 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-}
-
-.admin .admin-wikilink {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: var(--raster);
-  text-align: left;
-}
-
-.admin-wikitext {
-  overflow-wrap: anywhere;
-  line-height: 1.5;
-}
-
-.admin-wikitext code,
-.admin-code {
-  font-family: ui-monospace, monospace;
-  font-size: 0.9em;
-}
-
-.admin-code {
-  overflow-x: auto;
-  padding: var(--raster);
-  border-radius: var(--radius);
-  background: var(--grund);
-}
-
-.admin-tabelle {
-  overflow-x: auto;
-}
-
-.admin-tabelle td {
-  padding: 4px 8px;
-  border-bottom: 1px solid var(--linie);
-  vertical-align: top;
-}
-
-/* Wiki seit 20.12.2026 (Wunsch des Autors: das Wiki allein verstehen): Hier anfangen, Gruppen je
-   Bereich, Brotkrumen, Inhaltsverzeichnis, Diagramme. */
-.admin .admin-hieranfangen {
-  width: 100%;
-  padding: var(--raster);
-  font-weight: 600;
-  margin-bottom: var(--raster);
-}
-
-.admin-wikigruppe {
-  margin-top: var(--raster);
-}
-
-.admin-wikigruppe > summary {
-  cursor: pointer;
-  font-weight: 600;
-  padding: 4px 0;
-}
-
-.admin-brotkrumen {
-  font-size: 0.9em;
-  overflow-wrap: anywhere;
-}
-
-.admin .admin-textknopf {
-  background: none;
-  border: none;
-  padding: 0;
-  color: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-  font: inherit;
-}
-
-.admin-verzeichnis {
-  padding: var(--raster);
-  border-radius: var(--radius);
-  background: var(--grund);
-}
-
-.admin-verzeichnis ul {
-  margin: 4px 0 0;
-  padding-left: 1.2em;
-}
-
-.admin-verzeichnis .tiefer {
-  margin-left: 1em;
-}
-
-.admin-diagramm {
-  overflow-x: auto;
-}
-
-.admin-diagramm svg {
-  max-width: 100%;
-  height: auto;
+/* Übersicht des Dashboards bleibt eine schmale Spalte. */
+.admin-schmal {
+  max-width: 760px;
 }

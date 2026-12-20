@@ -7,7 +7,7 @@
 import { createContext, createElement, useContext } from "react";
 import { Diagramm } from "./Diagramm";
 import { inline, type Block } from "./markdown";
-import { suchteilZu, type Wikiname } from "./wikiadresse";
+import { adresseZu, type Wikiname } from "./wikiadresse";
 
 /** Öffnet eine Seite des Wikis (Pfad, Sprungmarke oder ""). */
 export type Oeffne = (pfad: string, marke: string) => void;
@@ -19,7 +19,7 @@ const Ziel = createContext<{ wiki: Wikiname; oeffne: Oeffne } | null>(null);
 function Wikilink({ text, pfad, marke }: { text: string; pfad: string; marke: string }) {
   const ziel = useContext(Ziel);
   if (!ziel) return <span>{text}</span>;
-  const adresse = `${suchteilZu({ wiki: ziel.wiki, seite: pfad })}${marke ? `#${marke}` : ""}`;
+  const adresse = adresseZu({ wiki: ziel.wiki, seite: pfad, marke });
   return (
     <a
       href={adresse}
@@ -82,7 +82,9 @@ function Blockansicht({ block }: { block: Block }) {
       return block.sprache === "mermaid" ? (
         <Diagramm text={block.text} />
       ) : (
-        <pre className="admin-code">{block.text}</pre>
+        <pre className="admin-code" tabIndex={0}>
+          {block.text}
+        </pre>
       );
     case "liste":
       return createElement(
@@ -94,14 +96,26 @@ function Blockansicht({ block }: { block: Block }) {
           </li>
         )),
       );
-    case "tabelle":
+    case "tabelle": {
+      const [kopf, ...rumpf] = block.kopf ? block.zeilen : [undefined, ...block.zeilen];
       return (
-        <div className="admin-tabelle">
+        <div className="admin-tabelle" tabIndex={0}>
           <table>
+            {kopf && (
+              <thead>
+                <tr>
+                  {kopf.map((zelle, j) => (
+                    <th key={j}>
+                      <Zeile text={zelle} />
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+            )}
             <tbody>
-              {block.zeilen.map((zeile, i) => (
+              {rumpf.map((zeile, i) => (
                 <tr key={i}>
-                  {zeile.map((zelle, j) => (
+                  {(zeile ?? []).map((zelle, j) => (
                     <td key={j}>
                       <Zeile text={zelle} />
                     </td>
@@ -112,6 +126,7 @@ function Blockansicht({ block }: { block: Block }) {
           </table>
         </div>
       );
+    }
   }
 }
 

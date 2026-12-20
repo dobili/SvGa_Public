@@ -28,7 +28,12 @@ export type Block =
   | { readonly art: "absatz"; readonly text: string }
   | { readonly art: "liste"; readonly geordnet: boolean; readonly punkte: readonly string[] }
   | { readonly art: "code"; readonly text: string; readonly sprache: string }
-  | { readonly art: "tabelle"; readonly zeilen: readonly (readonly string[])[] }
+  | {
+      readonly art: "tabelle";
+      readonly zeilen: readonly (readonly string[])[];
+      /** Erste Zeile ist die Kopfzeile (es gab eine Trennzeile „|---|“). */
+      readonly kopf: boolean;
+    }
   | { readonly art: "zitat"; readonly text: string };
 
 const UEBERSCHRIFT = /^(#{1,6})\s+(.*)$/;
@@ -82,7 +87,11 @@ export function bloecke(markdown: string): Block[] {
       i++;
     } else if (zeile.trimStart().startsWith("|")) {
       const { gesammelt, weiter } = sammle(zeilen, i, (z) => z.trimStart().startsWith("|"));
-      aus.push({ art: "tabelle", zeilen: tabellenzeilen(gesammelt) });
+      aus.push({
+        art: "tabelle",
+        zeilen: tabellenzeilen(gesammelt),
+        kopf: gesammelt.some((z) => TABELLENTRENNER.test(z)),
+      });
       i = weiter;
     } else if (zeile.startsWith(">")) {
       const { gesammelt, weiter } = sammle(zeilen, i, (z) => z.startsWith(">"));

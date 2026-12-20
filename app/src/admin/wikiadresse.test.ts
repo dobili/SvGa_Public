@@ -1,6 +1,6 @@
 /** Tests des Wiki-Zustands in der Adresse (zwei Wikis seit 17.11.2026). */
 import { describe, expect, it } from "vitest";
-import { quelladresse, suchteilZu, wikiadresseAus } from "./wikiadresse";
+import { adresseZu, quelladresse, suchteilZu, wikiadresseAus } from "./wikiadresse";
 
 describe("Wiki in der Adresse", () => {
   it("liest Wiki und Seite, ohne Wiki keine Angabe", () => {
@@ -18,6 +18,14 @@ describe("Wiki in der Adresse", () => {
     expect(suchteilZu(adresse)).toBe("?wiki=spiel&seite=projekt%2Fregelwerk");
     expect(wikiadresseAus(suchteilZu(adresse))).toEqual(adresse);
     expect(suchteilZu({ wiki: "app", seite: null })).toBe("?wiki=app");
+  });
+
+  it("trägt die Sprungmarke hinter „#“ hin und zurück", () => {
+    const adresse = { wiki: "app", seite: "projekt/regelwerk", marke: "größe" } as const;
+    const text = adresseZu(adresse);
+    expect(text).toBe("?wiki=app&seite=projekt%2Fregelwerk#gr%C3%B6%C3%9Fe");
+    const [suche = "", anker = ""] = text.split("#");
+    expect(wikiadresseAus(suche, anker)).toEqual(adresse);
   });
 
   it("verlinkt die Quelle einer Seite auf GitHub, Ordner als Baum", () => {

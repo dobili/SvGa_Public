@@ -10001,7 +10001,17 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "44,21"
+       "value": "58,8"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "1,20 49,20 49,8 58,8"
+      },
+      {
+       "name": "wegart",
+       "type": "string",
+       "value": "durch"
       }
      ]
     },

@@ -15312,7 +15312,17 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "43,12"
+       "value": "16,11"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "29,11 16,11"
+      },
+      {
+       "name": "wegart",
+       "type": "string",
+       "value": "durch"
       },
       {
        "name": "tun",

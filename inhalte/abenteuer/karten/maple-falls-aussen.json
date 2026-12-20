@@ -8879,6 +8879,16 @@
        "value": "46,28"
       },
       {
+       "name": "weg",
+       "type": "string",
+       "value": "4,28 31,28 46,28"
+      },
+      {
+       "name": "halt",
+       "type": "string",
+       "value": "31,28:5"
+      },
+      {
        "name": "sagt",
        "type": "string",
        "value": "statist.mapleFalls.aussen.hundebesitzerin"
@@ -8914,7 +8924,17 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "20,24"
+       "value": "62,25"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "49,24 62,25"
+      },
+      {
+       "name": "wegart",
+       "type": "string",
+       "value": "durch"
       },
       {
        "name": "sagt",
@@ -9018,7 +9038,17 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "60,41"
+       "value": "2,41"
+      },
+      {
+       "name": "weg",
+       "type": "string",
+       "value": "3,41 29,41 29,31 27,31 27,28 2,28 2,41"
+      },
+      {
+       "name": "wegart",
+       "type": "string",
+       "value": "runde"
       }
      ]
     },

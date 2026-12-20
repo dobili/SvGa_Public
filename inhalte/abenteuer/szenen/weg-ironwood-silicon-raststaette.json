@@ -1347,10 +1347,12 @@
     {
       "name": "radfahrer",
       "typ": "statist",
-      "feld": [20, 19],
+      "feld": [138, 20],
       "eigenschaften": {
-        "von": "20,19",
-        "bis": "72,19",
+        "von": "138,20",
+        "bis": "1,19",
+        "weg": "138,20 78,20 78,18 73,19 1,19",
+        "wegart": "durch",
         "tun": "Radfahrer auf dem Küstenpfad",
         "wann": "tag",
         "sagt": "statist.wegIronwoodSilicon.raststaette.radfahrer"

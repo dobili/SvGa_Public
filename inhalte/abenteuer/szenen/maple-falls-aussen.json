@@ -1653,6 +1653,8 @@
         "wann": "tag",
         "von": "4,28",
         "bis": "46,28",
+        "weg": "4,28 31,28 46,28",
+        "halt": "31,28:5",
         "sagt": "statist.mapleFalls.aussen.hundebesitzerin"
       }
     },
@@ -1664,7 +1666,9 @@
         "tun": "geht von der Schule nach Hause",
         "wann": "tag",
         "von": "49,24",
-        "bis": "20,24",
+        "bis": "62,25",
+        "weg": "49,24 62,25",
+        "wegart": "durch",
         "sagt": "statist.mapleFalls.aussen.schuelerin"
       }
     },
@@ -1698,7 +1702,9 @@
         "tun": "joggt die Gasse hinter den Gärten entlang",
         "wann": "morgen",
         "von": "3,41",
-        "bis": "60,41"
+        "bis": "2,41",
+        "weg": "3,41 29,41 29,31 27,31 27,28 2,28 2,41",
+        "wegart": "runde"
       }
     },
     {

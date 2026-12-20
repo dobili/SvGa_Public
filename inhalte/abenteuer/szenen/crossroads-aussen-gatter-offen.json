@@ -1340,7 +1340,9 @@
         "tun": "spritzt den Vorplatz der Tankstelle ab",
         "wann": "tag",
         "von": "51,19",
-        "bis": "55,21"
+        "bis": "51,21",
+        "weg": "51,19 55,19 55,21 51,21",
+        "wegart": "runde"
       }
     },
     {
@@ -1376,7 +1378,9 @@
         "tun": "wischt sich die Hände an einem Lappen ab",
         "wann": "tag",
         "von": "52,33",
-        "bis": "58,34",
+        "bis": "57,33",
+        "weg": "52,33 57,33",
+        "halt": "57,33:5",
         "sagt": "statist.crossroads.aussen.mechaniker"
       }
     },
@@ -1400,7 +1404,9 @@
         "tun": "harkt den Weg vor der Kapelle",
         "wann": "tag",
         "von": "49,45",
-        "bis": "55,46",
+        "bis": "55,45",
+        "weg": "49,45 52,45 55,45",
+        "halt": "52,45:3",
         "sagt": "statist.crossroads.aussen.kuesterin"
       }
     },
@@ -1447,8 +1453,10 @@
       "eigenschaften": {
         "tun": "wirft Heu über den Zaun",
         "wann": "tag",
-        "von": "9,8",
+        "von": "9,9",
         "bis": "15,9",
+        "weg": "9,9 15,9",
+        "halt": "15,9:5",
         "sagt": "statist.crossroads.aussen.farmerOffen"
       }
     },

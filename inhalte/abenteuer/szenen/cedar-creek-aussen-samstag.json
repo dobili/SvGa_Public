@@ -1435,7 +1435,9 @@
         "tun": "fährt mit dem Rad durch den Ort",
         "wann": "tag",
         "von": "1,20",
-        "bis": "44,21"
+        "bis": "58,8",
+        "weg": "1,20 49,20 49,8 58,8",
+        "wegart": "durch"
       }
     },
     {

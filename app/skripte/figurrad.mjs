@@ -22,12 +22,16 @@
  *   eine Aufsteigerichtung (PixelLab liefert vier), die nächstliegende nach NAECHSTE (die Schräge
  *   nimmt ihre waagrechte Hauptrichtung, dort sieht man das Rad von der Seite), sonst das
  *   Standbild des Aufsteigens.
- * Abhängigkeiten: sharp.
+ * - Maßstab (Befund des Autors, 20.12.2026): Fahren und Stehen auf dem Rad werden je Richtung um den
+ *   Faktor aus figurhoehen.json (Feld `rad`, pipeline/abenteuer/radhoehen.py) verkleinert, damit
+ *   die Figur beim Aufsteigen nicht wächst (radmassstab.mjs).
+ * Abhängigkeiten: sharp, radmassstab.mjs.
  */
 import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import sharp from "sharp";
+import { radfaktor, radfaktoren, verkleinere } from "./radmassstab.mjs";
 
 /** Rahmen der Radbilder und Abstand der Fußlinie vom unteren Rand (wie die Gehbögen). */
 export const RAD_RAHMEN = 48;
@@ -55,12 +59,15 @@ const NAECHSTE = {
   "south-east": "east",
 };
 
-/** Ein PNG als Rahmen 48 × 48 (kleinere Bilder unten mittig, größere mittig beschnitten). */
-async function rahmenAus(pfad) {
-  const { data, info } = await sharp(pfad)
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+/**
+ * Ein PNG als Rahmen 48 × 48 (kleinere Bilder unten mittig, größere mittig beschnitten), vorher um
+ * `faktor` verkleinert (radmassstab.mjs; unten mittig bleibt der Fußpunkt, wo er war).
+ */
+async function rahmenAus(pfad, faktor = 1) {
+  const roh = await sharp(pfad).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const klein = verkleinere(roh.data, roh.info.width, roh.info.height, faktor);
+  const data = klein.daten;
+  const info = { width: klein.breite, height: klein.hoehe };
   const aus = Buffer.alloc(RAD_RAHMEN * RAD_RAHMEN * KANAELE);
   const links = Math.floor((RAD_RAHMEN - info.width) / 2);
   const oben = RAD_RAHMEN - info.height;
@@ -121,27 +128,33 @@ export function aufRadfusslinie(folge) {
 }
 
 /** Das Standbild eines Zustands in einer Richtung, oder null. */
-async function standbild(zustand, richtung) {
+async function standbild(zustand, richtung, faktor) {
   const pfad = join(zustand, "rotations", `${richtung}.png`);
-  return existsSync(pfad) ? rahmenAus(pfad) : null;
+  return existsSync(pfad) ? rahmenAus(pfad, faktor) : null;
 }
 
 /** Die Animationsbilder eines Zustands in einer Richtung, oder null. */
-async function animation(zustand, richtung) {
+async function animation(zustand, richtung, faktor) {
   const pfad = join(zustand, "animations", richtung);
   if (!existsSync(pfad)) return null;
   const namen = (await readdir(pfad)).filter((n) => n.endsWith(".png")).sort();
-  return namen.length ? Promise.all(namen.map((n) => rahmenAus(join(pfad, n)))) : null;
+  return namen.length ? Promise.all(namen.map((n) => rahmenAus(join(pfad, n), faktor))) : null;
 }
 
-/** Rohbilder je Richtung: { still, fahren, auf } (noch nicht auf der Fußlinie). */
-async function sammle(ordner) {
+/**
+ * Rohbilder je Richtung: { still, fahren, auf } (noch nicht auf der Fußlinie), Fahren und Stehen
+ * auf dem Rad mit dem Faktor ihrer Richtung aus figurhoehen.json (`tabelle`, Figur = Ordnername).
+ */
+async function sammle(ordner, tabelle) {
   const z = (name) => join(ordner, "zustaende", name);
+  const f = (zustand, richtung) => radfaktor(tabelle, basename(ordner), zustand, richtung);
   const roh = {};
   for (const { name } of RICHTUNGEN) {
     roh[name] = {
-      still: (await standbild(z("radstehen"), name)) ?? (await standbild(z("radfahren"), name)),
-      fahren: await animation(z("radfahren"), name),
+      still:
+        (await standbild(z("radstehen"), name, f("radstehen", name))) ??
+        (await standbild(z("radfahren"), name, f("radfahren", name))),
+      fahren: await animation(z("radfahren"), name, f("radfahren", name)),
       auf: await animation(z("radaufsteigen"), name),
       aufStill: await standbild(z("radaufsteigen"), name),
     };
@@ -178,9 +191,9 @@ function lege(bogen, rahmen, spalte, zeile, spalten) {
  * Ausgabe: { bild (PNG), index: { spalten, fahren, aufsteigen } }.
  * Beispiel: held-0 mit 11 Fahr- und 9 Aufsteigebildern → 576 × 768 Pixel, spalten 12.
  */
-export async function baueRadbogen(ordner) {
+export async function baueRadbogen(ordner, tabelle = radfaktoren()) {
   if (!existsSync(join(ordner, "zustaende", "radfahren"))) return null;
-  const roh = await sammle(ordner);
+  const roh = await sammle(ordner, tabelle);
   const reihen = RICHTUNGEN.map((r) => vervollstaendigt(roh, r));
   if (reihen.every((r) => !r.still && r.fahren.length === 0)) return null;
   const fahren = Math.max(...reihen.map((r) => r.fahren.length));

@@ -5,6 +5,8 @@
  * Aufruf (nach npm run build, Stand aus aktstand.cjs --akt 3):
  *   PROBE_STAND=akt3.json PROBE_KARTE=ironwood.aussen PROBE_HELDFIGUR=heldin-0 RENN_MESSUNG=1 \
  *   RAD_ORDNER=ORDNER CHROMIUM_PFAD=… npx playwright test --config playwright.durchlauf.config.ts radprobe
+ * Mit RAD_FOLGE=1 fotografiert die Probe dazu das Aufsteigen nach dem Neuladen Bild für Bild
+ * (folge-00.png …; vorher steht „nach-neuladen.png“, danach „wieder-auf-dem-rad.png“).
  * Der Test scheitert, wenn der Radknopf fehlt oder „abgestiegen“ das Neuladen nicht übersteht.
  * Abhängigkeiten: probe.ts, oberwelt/rennmessung.ts, oberwelt/Radknopf.tsx.
  */
@@ -66,6 +68,21 @@ const jetzt = (seite: Page) =>
     () => ((globalThis as { __rennSpur?: Rennspurbild[] }).__rennSpur ?? []).at(-1)?.t ?? 0,
   );
 
+/** Bilder der Aufsteigefolge (RAD_FOLGE=1) und Abstand zwischen ihnen (ms). */
+const FOLGE_BILDER = 9;
+const FOLGE_ABSTAND_MS = 100;
+
+/**
+ * Fotografiert das Aufsteigen Bild für Bild (Befund des Autors 20.12.2026: „beim Aufsteigen wächst
+ * er“), damit man Stehen, Aufsteigen und Fahren an derselben Stelle vergleichen kann.
+ */
+async function aufsteigefolge(seite: Page, ziel: string): Promise<void> {
+  for (let i = 0; i < FOLGE_BILDER; i++) {
+    await seite.screenshot({ path: join(ziel, `folge-${String(i).padStart(2, "0")}.png`) });
+    await seite.waitForTimeout(FOLGE_ABSTAND_MS);
+  }
+}
+
 test("Radprobe: fahren, absteigen, neu laden, aufsteigen", async () => {
   test.skip(!STAND || !KARTE, "nur mit PROBE_STAND und PROBE_KARTE");
   test.setTimeout(PROBE_MS);
@@ -99,6 +116,7 @@ test("Radprobe: fahren, absteigen, neu laden, aufsteigen", async () => {
   await expect(knopf).toHaveAttribute("data-faehrt", "nein", { timeout: 40000 });
   await seite.screenshot({ path: join(ziel, "nach-neuladen.png") });
   await knopf.click();
+  if (process.env.RAD_FOLGE) await aufsteigefolge(seite, ziel);
   await expect(knopf).toHaveAttribute("data-faehrt", "ja");
   await seite.waitForTimeout(1200);
   await fahre(lauf, -1, GROSS, join(ziel, "wieder-auf-dem-rad.png"));

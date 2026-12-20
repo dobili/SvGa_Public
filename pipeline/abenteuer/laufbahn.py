@@ -42,9 +42,10 @@ VERSCHIEBUNG = 3  # so weit darf --beheben die Strecke quer verschieben
 # (Szene, Statist) → Grund.
 GEPRUEFT: dict[tuple[str, str], str] = {
     ("weg-riverton-ironwood-1", "radfahrerin"): (
-        "Fährt morgens den ganzen Treidelpfad (18,2 bis 18,90); nur x 17 und 18 sind durchgehend frei "
-        "(x 16 bei 9 und 39 zu, auf x 19 alle zehn Felder ein Poller). Neben ihr bleiben drei Spuren; "
-        "Entscheidung des Hauptchats, 24.11.2026."
+        "Fährt morgens den ganzen Treidelpfad (seit 20.12.2026 „durch“ von 18,2 bis 18,188 an der Brücke, "
+        "vorher 18,2 bis 18,90 hin und zurück); nur x 17 und 18 sind durchgehend frei (x 16 bei 9 und 39 "
+        "zu, auf x 19 alle zehn Felder ein Poller). Neben ihr bleiben drei Spuren; Entscheidung des "
+        "Hauptchats, 24.11.2026."
     ),
     ("weg-riverton-ironwood-1-graffiti", "radfahrerin"): "wie weg-riverton-ironwood-1",
 }
@@ -137,10 +138,17 @@ def verschiebung(von: Feld, bis: Feld, frei: set[Feld]) -> Feld | None:
 
 
 def mitten_im_weg(w: Laufweg, frei: set[Feld]) -> list[Feld]:
-    """Felder aller Abschnitte, die mitten auf einem schmalen Pfad liegen (je mit eigener Querrichtung)."""
+    """Felder aller Abschnitte, die mitten auf einem schmalen Pfad liegen, je mit eigener Querrichtung.
+
+    Ein Weg aus ``von`` und ``bis`` zählt wie bisher als gerade Linie. Bei einem Mehrpunktweg geht ein
+    schräger Abschnitt in zwei Strecken auf, wie die App ihn geht: erst waagerecht, dann senkrecht.
+    """
     gesehen: dict[Feld, None] = {}
-    for a, b in abschnitte(w):  # gerade Linie: Rückwege ergeben dieselben Felder
-        gesehen.update(dict.fromkeys(mitten(strecke(a, b), quer(a, b), frei)))
+    for a, b in abschnitte(w):  # Rückwege ergeben dieselben Felder
+        strecken = [(a, b)] if not w.mehrpunkt else [(a, (b[0], a[1])), ((b[0], a[1]), b)]
+        for s, z in strecken:
+            if s != z or len(strecken) == 1:
+                gesehen.update(dict.fromkeys(mitten(strecke(s, z), quer(s, z), frei)))
     return list(gesehen)
 
 

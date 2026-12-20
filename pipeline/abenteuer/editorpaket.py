@@ -11,8 +11,9 @@ der Karten und den Boden- und Wandkacheln, dazu (ab Editor 1.4) die Übergänge 
 
 Aufruf: ``python -m pipeline.abenteuer.editorpaket PRIVAT ZIEL`` (ZIEL üblich: ``PRIVAT/editor``).
 Optionen: ``--nur maple-falls-diner`` (nur diese Szenen, für Tests), ``--szenen`` und ``--moebel``
-(andere Ordner, für Tests). Braucht Pillow nicht: Bilder gehen unverändert als PNG ins Paket, nur
-die Kacheln werden ausgeschnitten (dafür Pillow).
+(andere Ordner, für Tests), ``--teile`` (Daten in Stücken unter 20 MB für das Dashboard,
+/admin/karten/, skripte/baue-editor.mjs). Braucht Pillow nicht: Bilder gehen unverändert als PNG
+ins Paket, nur die Kacheln werden ausgeschnitten (dafür Pillow).
 """
 
 import argparse
@@ -24,6 +25,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from pipeline.abenteuer.editorkatalog import UMGEBUNG, bibliothekseintrag
+from pipeline.abenteuer.editorpruefdaten import pruefdaten, zeitdaten
 from pipeline.abenteuer.kartenbau import HAUPT, INHALTE, K, lade
 from pipeline.abenteuer.katalog import katalogeintraege
 from pipeline.abenteuer.moebelliste import ORDNER as MOEBELORDNER
@@ -264,11 +266,56 @@ def baue_daten(privat: Path, szenenordner: Path, moebelordner: Path, nur: list[s
         "held": heldbilder(privat),
         "umgebung": list(UMGEBUNG),
         "befunde": befunde,
+        # Prüfampel (Stufe 2 im Dashboard): Bänder, Bildhöhen und Ränder der Pipeline.
+        "pruefdaten": pruefdaten(),
+        # Regler „Zeit und Stand“ (Stufe 2): Tagesabläufe und Zustandsfassungen je Karte.
+        "zeit": zeitdaten(orte, szenen),
     }
 
 
-def schreibe_paket(daten: dict, ziel: Path) -> Path:
-    """Editorseite und daten.js nach ZIEL; gibt den Pfad von daten.js zurück."""
+# Größte Länge (Zeichen) eines Datenteils mit --teile: Cloudflare liefert Dateien bis 25 MiB aus;
+# mit dem Maskieren der Anführungszeichen bleibt jeder Teil so unter 20 MB.
+TEILLAENGE = 16_000_000
+# Wie index.html die Daten lädt; mit --teile stehen davor die Skripte der Teile.
+DATENSKRIPT = '<script src="daten.js"></script>'
+
+
+def schreibe_teile(inhalt: str, ziel: Path) -> list[str]:
+    """Schreibt den JSON-Text in Teile daten-1.js … (je ein String an EDITOR_DATEN_TEILE) und
+    daten.js, das sie zusammensetzt. Ausgabe: die Dateinamen der Teile in Ladereihenfolge.
+
+    Warum: Im Dashboard (/admin/karten/, Wunsch des Autors 20.12.2026) liefert Cloudflare die Daten
+    aus, höchstens 25 MiB je Datei; das ganze Paket hat rund 48 MB. Beispiel: 40 Mio. Zeichen →
+    daten-1.js bis daten-3.js.
+    """
+    namen = []
+    for nummer, anfang in enumerate(range(0, len(inhalt), TEILLAENGE), start=1):
+        name = f"daten-{nummer}.js"
+        stueck = json.dumps(inhalt[anfang : anfang + TEILLAENGE], ensure_ascii=False)
+        (ziel / name).write_text(
+            f"(window.EDITOR_DATEN_TEILE = window.EDITOR_DATEN_TEILE || []).push({stueck});\n",
+            encoding="utf-8",
+        )
+        namen.append(name)
+    (ziel / "daten.js").write_text(
+        'window.EDITOR_DATEN = JSON.parse(window.EDITOR_DATEN_TEILE.join(""));\n'
+        "delete window.EDITOR_DATEN_TEILE;\n",
+        encoding="utf-8",
+    )
+    seite = ziel / "index.html"
+    skripte = "".join(f'<script src="{n}"></script>\n    ' for n in namen)
+    seite.write_text(
+        seite.read_text(encoding="utf-8").replace(DATENSKRIPT, skripte + DATENSKRIPT), encoding="utf-8"
+    )
+    return namen
+
+
+def schreibe_paket(daten: dict, ziel: Path, teile: bool = False) -> Path:
+    """Editorseite und daten.js nach ZIEL; gibt den Pfad von daten.js zurück.
+
+    Mit ``teile`` kommen die Daten in Stücken (schreibe_teile), sonst in einer Datei wie bisher
+    (Offline-Paket per Doppelklick).
+    """
     ziel.mkdir(parents=True, exist_ok=True)
     for teil in EDITORDATEIEN:
         quelle = EDITOR / teil
@@ -278,7 +325,10 @@ def schreibe_paket(daten: dict, ziel: Path) -> Path:
             shutil.copy2(quelle, ziel / teil)
     datei = ziel / "daten.js"
     inhalt = json.dumps(daten, ensure_ascii=False, separators=(",", ":"))
-    datei.write_text(f"window.EDITOR_DATEN = {inhalt};\n", encoding="utf-8")
+    if teile:
+        schreibe_teile(inhalt, ziel)
+    else:
+        datei.write_text(f"window.EDITOR_DATEN = {inhalt};\n", encoding="utf-8")
     return datei
 
 
@@ -290,12 +340,14 @@ def main(argumente: list[str] | None = None) -> int:
     teiler.add_argument("--szenen", type=Path, default=INHALTE / "szenen")
     teiler.add_argument("--moebel", type=Path, default=MOEBELORDNER)
     teiler.add_argument("--nur", nargs="*", help="nur diese Szenen (Dateinamen ohne .json)")
+    teiler.add_argument("--teile", action="store_true", help="Daten in Stücken unter 20 MB (Dashboard)")
     a = teiler.parse_args(argumente)
     daten = baue_daten(a.privat, a.szenen, a.moebel, a.nur)
-    datei = schreibe_paket(daten, a.ziel)
+    datei = schreibe_paket(daten, a.ziel, a.teile)
     groesse = sum(p.stat().st_size for p in a.ziel.rglob("*") if p.is_file())
     print(f"Paket in {a.ziel}: {len(daten['szenen'])} Karten, {len(daten['moebel'])} Bilder der Bibliothek,")
-    print(f"  daten.js {datei.stat().st_size / 1e6:.1f} MB, zusammen {groesse / 1e6:.1f} MB")
+    daten_mb = sum(p.stat().st_size for p in datei.parent.glob("daten*.js")) / 1e6
+    print(f"  Daten {daten_mb:.1f} MB, zusammen {groesse / 1e6:.1f} MB")
     for befund in daten["befunde"]:
         print(f"  - {befund}")
     return 0

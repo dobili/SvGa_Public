@@ -1,6 +1,7 @@
 /**
  * Das Dashboard /admin/ (R57): Kopf, Einrichtung, Aufgabe für Claude, Prüfungen, Meldungen;
- * seit 0.3.12 mit den Reitern „Übersicht“ und „Wiki“ (Paket D, Wiki.tsx).
+ * seit 0.3.12 mit den Reitern „Übersicht“ und „Wiki“ (Paket D, Wiki.tsx), seit 20.12.2026 „Karten“
+ * (Karteneditor, Karten.tsx).
  *
  * Rolle im Gesamtbild: Von src/admin/main.tsx gezeigt. Lädt die Übersicht und die Meldungen der
  * gewählten Ansicht und lädt nach jeder Änderung neu.
@@ -19,6 +20,7 @@ import {
   type Uebersicht,
 } from "./schnittstelle";
 import { mit, TEXTE } from "./texte";
+import { Karten } from "./Karten";
 import { Wiki } from "./Wiki";
 import { liesWikiadresse } from "./wikiadresse";
 
@@ -70,7 +72,7 @@ function Aufgabe({ uebersicht }: { uebersicht: Uebersicht }) {
  * eintragen, Beschriftung in TEXTE.reiter, Inhalt in der Weiche am Ende von `Dashboard`.
  * Die Übersicht bleibt schmal (eine Spalte), das Wiki nutzt die ganze Breite.
  */
-const REITER = ["uebersicht", "wiki"] as const;
+const REITER = ["uebersicht", "wiki", "karten"] as const;
 type Reiter = (typeof REITER)[number];
 
 /** Das ganze Dashboard; lädt Übersicht und Meldungen der gewählten Ansicht. */
@@ -125,6 +127,7 @@ export function Dashboard() {
         ))}
       </div>
       {reiter === "wiki" && <Wiki />}
+      {reiter === "karten" && <Karten />}
       {reiter === "uebersicht" && (
         <div className="admin-schmal">
           <Uebersichtsteil

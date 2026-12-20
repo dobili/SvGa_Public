@@ -97,6 +97,26 @@ def test_paket_schreibt_seite_und_daten(tmp_path):
     assert not (tmp_path / "paket" / "test").exists()
 
 
+def test_paket_in_teilen_fuer_das_dashboard(tmp_path, monkeypatch):
+    """--teile (Dashboard, 20.12.2026): Teile setzen genau die Daten zusammen, index.html lädt sie."""
+    monkeypatch.setattr(editorpaket, "TEILLAENGE", 10)
+    daten = {"format": 1, "szenen": [{"name": 'Diner "Route 9"', "bild": "data:image/png;base64,AAAA"}]}
+    editorpaket.schreibe_paket(daten, tmp_path / "paket", teile=True)
+    ordner = tmp_path / "paket"
+    teile = sorted(ordner.glob("daten-*.js"), key=lambda p: int(p.stem.split("-")[1]))
+    assert len(teile) > 1
+    vorsilbe = "(window.EDITOR_DATEN_TEILE = window.EDITOR_DATEN_TEILE || []).push("
+    text = "".join(json.loads(t.read_text(encoding="utf-8").strip()[len(vorsilbe) : -2]) for t in teile)
+    assert json.loads(text) == daten
+    seite = (ordner / "index.html").read_text(encoding="utf-8")
+    assert (
+        seite.index('src="daten-1.js"')
+        < seite.index(f'src="daten-{len(teile)}.js"')
+        < seite.index('src="daten.js"')
+    )
+    assert "JSON.parse" in (ordner / "daten.js").read_text(encoding="utf-8")
+
+
 def _aenderung(vorher: dict, nachher: dict, zuordnung: list) -> dict:
     return {
         "format": "karteneditor-aenderungen",

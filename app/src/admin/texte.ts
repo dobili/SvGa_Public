@@ -18,7 +18,7 @@ export const TEXTE = {
     "Kein Zugang. Bitte über schach-von-grund-auf.com/admin/ mit dem Einmalcode anmelden. Steht hier trotzdem „Kein Zugang“, fehlen im Worker noch ACCESS_TEAM und ACCESS_AUD.",
   fehler: "Abruf gescheitert ({status}). Später erneut versuchen.",
   neuLaden: "Neu laden",
-  reiter: { uebersicht: "Übersicht", wiki: "Wiki" },
+  reiter: { uebersicht: "Übersicht", wiki: "Wiki", karten: "Karten" },
   wiki: {
     titel: { app: "Wiki der Schach-App", spiel: "Wiki des Spiels" },
     erklaerung: {

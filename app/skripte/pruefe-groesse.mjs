@@ -47,11 +47,25 @@ const ABENTEUER = /^(abenteuer\/|assets\/abenteuer-)/;
 const NUR_DASHBOARD = new Set(
   JSON.parse(await readFile(join(DIST, "admin/bausteine.json"), "utf8")),
 );
+/**
+ * Der Karteneditor im Dashboard (skripte/baue-editor.mjs, 20.12.2026): nur hinter Cloudflare
+ * Access, nie auf dem Gerät der Leser (nicht in der Liste des Service Workers); er zählt nicht zur
+ * Obergrenze und wird eigens ausgewiesen.
+ */
+const EDITOR = /^admin\/karten\//;
 
 /** Größe aller Dateien unterhalb eines Ordners, getrennt nach Kern, Sprachpaketen und Rest. */
 async function ordnergroesse(
   ordner,
-  summen = { alles: 0, sprachpakete: 0, ohneListe: 0, zusatz: 0, abenteuer: 0, dashboard: 0 },
+  summen = {
+    alles: 0,
+    sprachpakete: 0,
+    ohneListe: 0,
+    zusatz: 0,
+    abenteuer: 0,
+    dashboard: 0,
+    editor: 0,
+  },
 ) {
   for (const eintrag of await readdir(ordner, { withFileTypes: true })) {
     const pfad = join(ordner, eintrag.name);
@@ -67,6 +81,10 @@ async function ordnergroesse(
     }
     if (NUR_DASHBOARD.has(relativ)) {
       summen.dashboard += groesse;
+      continue;
+    }
+    if (EDITOR.test(relativ)) {
+      summen.editor += groesse;
       continue;
     }
     if (ABENTEUER.test(relativ)) {
@@ -86,7 +104,7 @@ function mb(bytes) {
 }
 
 async function main() {
-  const { alles, sprachpakete, ohneListe, zusatz, abenteuer, dashboard } =
+  const { alles, sprachpakete, ohneListe, zusatz, abenteuer, dashboard, editor } =
     await ordnergroesse(DIST);
   if (alles > OBERGRENZE_BYTES) {
     console.error(`Größenbudget überschritten: ${mb(alles)} MB (Obergrenze ${OBERGRENZE_MB} MB).`);
@@ -96,7 +114,8 @@ async function main() {
   console.log(
     `Größenbudget eingehalten: ${mb(alles)} MB von ${OBERGRENZE_MB} MB ` +
       `(vorab geladen höchstens ${mb(vorab)} MB, Sprachpakete auf Wahl ${mb(sprachpakete)} MB); ` +
-      `Zusatzpaket Maia ${mb(zusatz)} MB, Schach-Abenteuer ${mb(abenteuer)} MB, Diagramme im Dashboard ${mb(dashboard)} MB.`,
+      `Zusatzpaket Maia ${mb(zusatz)} MB, Schach-Abenteuer ${mb(abenteuer)} MB, ` +
+      `Diagramme im Dashboard ${mb(dashboard)} MB, Karteneditor (nur Dashboard) ${mb(editor)} MB.`,
   );
 }
 

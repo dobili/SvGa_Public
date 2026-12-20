@@ -3,12 +3,14 @@
  *
  * Rolle im Gesamtbild: Die Seite /admin/ (worker/adminseite.ts) holt hier die Übersicht
  * (Ampel mit Verlauf, Zahlen der Meldungen) und die Meldungen und setzt deren Status; seit
- * 0.3.12 auch die Seiten des Wikis (worker/wiki.ts).
+ * 0.3.12 auch die Seiten des Wikis (worker/wiki.ts), seit 20.12.2026 die Einsendungen des
+ * Karteneditors (worker/editor.ts).
  * Claude liest dieselben Schnittstellen mit dem Service Token des Autors.
  * Abhängigkeiten: worker/umgebung.ts, worker/datenbank.ts, worker/bericht.ts, worker/mail.ts.
  */
 import { ladeBerichte, verlaufJePunkt } from "./bericht";
 import { sorgeFuerTabellen } from "./datenbank";
+import { editor } from "./editor";
 import { mailEingerichtet } from "./mail";
 import { fehler, jsonAntwort, type Umgebung } from "./umgebung";
 import { wikiliste, wikiseite, wikisuche } from "./wiki";
@@ -104,6 +106,8 @@ export async function verwalte(anfrage: Request, env: Umgebung, wer: string): Pr
   if (anfrage.method === "GET" && pfad === "wiki") return wikiliste(env, url);
   if (anfrage.method === "GET" && pfad === "wiki/seite") return wikiseite(env, url);
   if (anfrage.method === "GET" && pfad === "wiki/suche") return wikisuche(env, url);
+  // Karteneditor (worker/editor.ts, 20.12.2026)
+  if (pfad === "editor" || pfad.startsWith("editor/")) return editor(anfrage, env, wer, pfad);
   const treffer = /^meldungen\/(\d+)$/.exec(pfad);
   if (anfrage.method === "POST" && treffer?.[1]) {
     return aendereMeldung(env, Number(treffer[1]), anfrage);

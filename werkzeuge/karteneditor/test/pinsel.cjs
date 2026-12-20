@@ -27,7 +27,10 @@ function kachelpunkt(seite, [x, y]) {
     ([x, y]) => {
       const r = document.getElementById("leinwand").getBoundingClientRect();
       const a = KE.zustand.ansicht;
-      return { x: r.left + (x * 16 + 8 - a.x) * a.zoom, y: r.top + (y * 16 + 8 - a.y) * a.zoom };
+      return {
+        x: r.left + (x * 16 + 8 - a.x) * a.zoom,
+        y: r.top + (y * 16 + 8 - a.y) * a.zoom,
+      };
     },
     [x, y],
   );
@@ -45,18 +48,25 @@ function stellen(seite) {
     const grund = KE.grundsperren(s, stuecke, false);
     const belegt = new Set([...grund, ...KE.sperrkacheln(s, stuecke)]);
     for (const m of KE.markierungen(s)) belegt.add(m.eintrag.feld.join(","));
-    const frei = (x, y) => y > 0 && y < s.raster.length - 1 && !belegt.has(x + "," + y);
+    const frei = (x, y) =>
+      y > 0 && y < s.raster.length - 1 && !belegt.has(x + "," + y);
     const benutzt = new Set();
-    const nimm = (felder) => (felder.forEach((f) => benutzt.add(f.join(","))), felder);
+    const nimm = (felder) => (
+      felder.forEach((f) => benutzt.add(f.join(","))),
+      felder
+    );
     const suche = (passt) => {
       for (let y = 1; y < s.raster.length - 1; y++)
-        for (let x = 1; x < s.raster[y].length - 2; x++) if (passt(x, y)) return [x, y];
+        for (let x = 1; x < s.raster[y].length - 2; x++)
+          if (passt(x, y)) return [x, y];
       return null;
     };
     const ok = (x, y) => frei(x, y) && !benutzt.has(x + "," + y);
     const [sx, sy] = suche((x, y) => ok(x, y) && ok(x + 1, y) && ok(x + 2, y));
     const strich = nimm([0, 1, 2].map((d) => [sx + d, sy]));
-    const [rx, ry] = suche((x, y) => ok(x, y) && ok(x + 1, y) && ok(x, y + 1) && ok(x + 1, y + 1));
+    const [rx, ry] = suche(
+      (x, y) => ok(x, y) && ok(x + 1, y) && ok(x, y + 1) && ok(x + 1, y + 1),
+    );
     const rechteck = nimm([
       [rx, ry],
       [rx + 1, ry],
@@ -64,21 +74,32 @@ function stellen(seite) {
       [rx + 1, ry + 1],
     ]);
     const raster = (x, y) => (s.raster[y] || "")[x];
-    const marken = new Set(KE.markierungen(s).map((m) => m.eintrag.feld.join(",")));
+    const marken = new Set(
+      KE.markierungen(s).map((m) => m.eintrag.feld.join(",")),
+    );
     // Gesperrt nur durch ein Möbel: Boden im Raster, keine Figur, kein Auslöser.
     const moebel = suche(
-      (x, y) => grund.has(x + "," + y) && !"#~ ".includes(raster(x, y)) && !marken.has(x + "," + y),
+      (x, y) =>
+        grund.has(x + "," + y) &&
+        !"#~ ".includes(raster(x, y)) &&
+        !marken.has(x + "," + y),
     );
-    const wand = suche((x, y) => raster(x, y) === "#" && raster(x, y + 1) === ".");
+    const wand = suche(
+      (x, y) => raster(x, y) === "#" && raster(x, y + 1) === ".",
+    );
     return { strich, rechteck, moebel, wand };
   });
 }
 
 const liste = (seite, name, datei) =>
-  seite.evaluate(([n, d]) => (KE.szene(d)[n] || []).map((f) => f.join(",")), [name, datei]);
+  seite.evaluate(
+    ([n, d]) => (KE.szene(d)[n] || []).map((f) => f.join(",")),
+    [name, datei],
+  );
 const gesperrt = (seite, feld) =>
   seite.evaluate(
-    (f) => KE.sperrkacheln(KE.szene(), KE.platziere(KE.szene())).has(f.join(",")),
+    (f) =>
+      KE.sperrkacheln(KE.szene(), KE.platziere(KE.szene())).has(f.join(",")),
     feld,
   );
 
@@ -99,24 +120,33 @@ async function klick(seite, feld) {
 }
 
 async function sperrenUndRechteck(seite, pruefe, st) {
+  // Die Karte kann schon gemalte Sperren tragen (Diner seit Dezember 2026): nur die neuen zählen.
+  const vorher = (await liste(seite, "sperren")).length;
   await seite.keyboard.press("s");
   pruefe(
-    await seite.evaluate(() => KE.zustand.kpinsel === "sperren" && KE.zustand.schalter.kollision),
+    await seite.evaluate(
+      () => KE.zustand.kpinsel === "sperren" && KE.zustand.schalter.kollision,
+    ),
     "Taste S: Kollisionspinsel „Sperren“, Kollisionsanzeige an",
   );
   pruefe(await seite.isVisible("#kpinselwahl"), "Modusknöpfe erscheinen");
   await streiche(seite, st.strich);
   const sperren = await liste(seite, "sperren");
   pruefe(
-    st.strich.every((f) => sperren.includes(f.join(","))) && sperren.length === 3,
+    st.strich.every((f) => sperren.includes(f.join(","))) &&
+      sperren.length === vorher + 3,
     `Ziehen sperrt drei Kacheln (${sperren})`,
   );
-  pruefe(await gesperrt(seite, st.strich[1]), "Gemalte Sperre zählt in der Kollision");
+  pruefe(
+    await gesperrt(seite, st.strich[1]),
+    "Gemalte Sperre zählt in der Kollision",
+  );
   await streiche(seite, [st.rechteck[0], st.rechteck[3]], true);
   const mit = await liste(seite, "sperren");
   pruefe(
-    st.rechteck.every((f) => mit.includes(f.join(","))) && mit.length === 7,
-    `Umschalt+Ziehen malt ein Rechteck (${mit.length} Kacheln)`,
+    st.rechteck.every((f) => mit.includes(f.join(","))) &&
+      mit.length === vorher + 7,
+    `Umschalt+Ziehen malt ein Rechteck (${mit.length - vorher} neue Kacheln)`,
   );
   await h.foto(seite, "20-pinsel-sperren");
 }
@@ -138,15 +168,27 @@ async function freigebenUndRadierer(seite, pruefe, st) {
   await h.foto(seite, "21-pinsel-freigeben");
   await seite.keyboard.press("x");
   await klick(seite, st.moebel);
-  pruefe((await liste(seite, "freigeben")).length === 0, "Radierer entfernt die Freigabe");
+  pruefe(
+    (await liste(seite, "freigeben")).length === 0,
+    "Radierer entfernt die Freigabe",
+  );
   pruefe(await gesperrt(seite, st.moebel), "Radierer: das Möbel sperrt wieder");
   await seite.keyboard.press("Control+z");
-  pruefe((await liste(seite, "freigeben")).length === 1, "Strg+Z holt die Freigabe zurück");
+  pruefe(
+    (await liste(seite, "freigeben")).length === 1,
+    "Strg+Z holt die Freigabe zurück",
+  );
   await seite.keyboard.press("Control+y");
-  pruefe((await liste(seite, "freigeben")).length === 0, "Strg+Y entfernt sie wieder");
+  pruefe(
+    (await liste(seite, "freigeben")).length === 0,
+    "Strg+Y entfernt sie wieder",
+  );
   await seite.keyboard.press("Control+z");
   await seite.keyboard.press("x");
-  pruefe(await seite.evaluate(() => KE.zustand.kpinsel === null), "Taste X noch einmal: aus");
+  pruefe(
+    await seite.evaluate(() => KE.zustand.kpinsel === null),
+    "Taste X noch einmal: aus",
+  );
 }
 
 async function wandMitGrund(seite, pruefe, st) {
@@ -156,19 +198,29 @@ async function wandMitGrund(seite, pruefe, st) {
     (await liste(seite, "freigeben")).includes(st.wand.join(",")),
     `Freigabe in der Wand (${st.wand})`,
   );
-  pruefe(await seite.isVisible("#eigenschaften .pinselfeld .grundhinweis"), "Hinweis: Grund fehlt");
+  pruefe(
+    await seite.isVisible("#eigenschaften .pinselfeld .grundhinweis"),
+    "Hinweis: Grund fehlt",
+  );
   await seite.fill("#freigabegrund", "Geheimgang zum Test");
   await seite.press("#freigabegrund", "Enter");
   pruefe(
-    (await seite.evaluate(() => KE.szene().freigeben_grund)) === "Geheimgang zum Test",
+    (await seite.evaluate(() => KE.szene().freigeben_grund)) ===
+      "Geheimgang zum Test",
     "Grund der Freigabe gespeichert",
   );
-  pruefe(!(await seite.isVisible(".pinselfeld .grundhinweis")), "Hinweis verschwindet mit Grund");
+  pruefe(
+    !(await seite.isVisible(".pinselfeld .grundhinweis")),
+    "Hinweis verschwindet mit Grund",
+  );
   await seite.click("[data-schalter=raster]");
   await h.foto(seite, "22-pinsel-wand-raster");
   await seite.click("[data-schalter=raster]");
   await seite.keyboard.press("Escape");
-  pruefe(await seite.evaluate(() => KE.zustand.kpinsel === null), "Esc beendet den Pinsel");
+  pruefe(
+    await seite.evaluate(() => KE.zustand.kpinsel === null),
+    "Esc beendet den Pinsel",
+  );
 }
 
 async function aufFassung(seite, pruefe) {
@@ -184,7 +236,10 @@ async function aufFassung(seite, pruefe) {
     hier.length > 0 && hier.every((k) => dort.includes(k)),
     `Pinselkacheln auf die Fassung übertragen (${dort.length})`,
   );
-  pruefe(/Pinselkachel/.test(await seite.textContent("#status")), "Status nennt die Pinselkacheln");
+  pruefe(
+    /Pinselkachel/.test(await seite.textContent("#status")),
+    "Status nennt die Pinselkacheln",
+  );
 }
 
 /** Der ganze Ablauf auf der Diner-Karte (h.KARTE); die Änderungen gehen in den Rücklauf. */
@@ -193,7 +248,10 @@ async function kollisionspinsel(seite, pruefe) {
   await seite.evaluate((d) => KE.oeffne(d), h.KARTE);
   await seite.waitForTimeout(200);
   const st = await stellen(seite);
-  pruefe(!!(st.strich && st.rechteck && st.moebel && st.wand), `Teststellen ${JSON.stringify(st)}`);
+  pruefe(
+    !!(st.strich && st.rechteck && st.moebel && st.wand),
+    `Teststellen ${JSON.stringify(st)}`,
+  );
   await sperrenUndRechteck(seite, pruefe, st);
   await freigebenUndRadierer(seite, pruefe, st);
   await wandMitGrund(seite, pruefe, st);
@@ -203,23 +261,40 @@ async function kollisionspinsel(seite, pruefe) {
 
 /** Prüft Änderungsdatei und Rücklauf (Ausgabe von editorrueck) auf die Pinselfelder des Diners. */
 function ruecklauf(ausgabe, daten, dinerdatei, pruefe) {
-  pruefe(/Kollision: Pinsel sperrt .*Raster/.test(ausgabe), "Bericht nennt gemalte Sperren");
+  pruefe(
+    /Kollision: Pinsel sperrt .*Raster/.test(ausgabe),
+    "Bericht nennt gemalte Sperren",
+  );
   pruefe(
     /Kollision: Pinsel gibt frei unter .*\(sperrte dort\)/.test(ausgabe),
     "Bericht nennt die Freigabe mit dem Bild darunter",
   );
-  pruefe(/Grund der Freigaben: Geheimgang zum Test/.test(ausgabe), "Bericht nennt den Grund");
-  const diner = daten.szenen.find((s) => s.datei === h.KARTE).nachher;
   pruefe(
-    diner.sperren?.length === 6 && diner.freigeben?.length === 2,
+    /Grund der Freigaben: Geheimgang zum Test/.test(ausgabe),
+    "Bericht nennt den Grund",
+  );
+  const { vorher, nachher: diner } = daten.szenen.find(
+    (s) => s.datei === h.KARTE,
+  );
+  // Ausgangsbestand der Karte (gemalte Sperren, die sie schon trägt) zählt mit.
+  const sperrenVorher = vorher.sperren?.length ?? 0;
+  const freigabenVorher = vorher.freigeben?.length ?? 0;
+  pruefe(
+    diner.sperren?.length === sperrenVorher + 6 &&
+      diner.freigeben?.length === freigabenVorher + 2,
     "Datei trägt die Pinselfelder",
   );
-  const pinselpruefung = execFileSync("python3", ["-c", DINERPRUEFUNG, dinerdatei], {
-    cwd: h.HAUPT,
-    encoding: "utf8",
-  }).trim();
+  const pinselpruefung = execFileSync(
+    "python3",
+    ["-c", DINERPRUEFUNG, dinerdatei],
+    {
+      cwd: h.HAUPT,
+      encoding: "utf8",
+    },
+  ).trim();
   pruefe(
-    pinselpruefung === "[] ['freigeben', 'sperren'] 6 Geheimgang zum Test",
+    pinselpruefung ===
+      `[] ['freigeben', 'sperren'] ${sperrenVorher + 6} Geheimgang zum Test`,
     `Diner-Kopie: Pinsel ohne Befund, in der Tiled-Karte (${pinselpruefung})`,
   );
 }

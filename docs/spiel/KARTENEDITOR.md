@@ -4,6 +4,69 @@ Mit dem Karteneditor rückst du Karten des Schach-Abenteuers selbst zurecht: Bil
 drehen, kopieren, löschen, neue aus der Bibliothek holen. Er läuft am Windows-PC in Chrome oder
 Edge, ohne Installation und ohne Internet.
 
+## 0. Im Dashboard (seit 20.12.2026, empfohlen)
+
+1. schach-von-grund-auf.com/admin/ öffnen (Anmeldung über Cloudflare Access wie immer).
+2. Reiter „Karten“, dann „Editor öffnen“. Der Editor öffnet sich in einem eigenen Tab, immer mit
+   den Karten und Bildern des zuletzt gebauten Pakets (beta oder main). Kein Herunterladen nötig.
+3. Bearbeiten wie unten beschrieben. Die Änderungen bleiben in diesem Browser gespeichert
+   (Verwerfen und „Änderungen laden“ wie bisher).
+4. „An den Chat schicken“ (oben, neben „Änderungen herunterladen“). Eine Notiz für den Chat ist
+   möglich. Die Einsendung erscheint im Reiter „Karten“ mit dem Stand „neu“.
+5. Ein Chat holt sie ab (`python -m pipeline.abenteuer.editorabholen --privat PRIVAT`), schreibt
+   die Karten zurück und legt Bericht und Vorschaubilder dazu. Der Stand wird „eingearbeitet“
+   oder „Konflikt“ (die Karte wurde inzwischen anders geändert; der Bericht nennt sie).
+   Der Chat meldet sich dafür mit dem Service Token beim Dashboard an. Die Client-ID steht in der
+   Umgebung, das Secret trägst du einmal im sicheren Formular der Umgebung ein (Netzwerk-Secret für
+   schach-von-grund-auf.com); im Chat und im Repository steht es nie.
+
+Die Bilder des Editors sind nur nach der Anmeldung erreichbar, wie das ganze Dashboard.
+
+### Prüfampel, Probelauf, Zeit und Stand (seit 20.12.2026)
+
+- **Prüfampel** (oben rechts im Bedienfeld): grün, wenn an der Karte alles stimmt, sonst die
+  Befunde. Rot heißt: so geht es im Spiel nicht. Gelb heißt: bitte ansehen. Ein Klick auf einen
+  Befund springt zur Stelle. Geprüft werden:
+  - Übergänge mit Gegenseite (gelb: Die Gegenseite führt nicht hierher zurück)
+  - Ankunft auf freiem Feld
+  - Durchgang mittig betretbar
+  - jeder Auslöser und jede Figur von einer Ankunft aus erreichbar
+  - Fußmatte hinter der Tür
+  - Proportionen der Möbel gegen die Figur
+
+  Die Regeln sind dieselben wie in den Prüfungen der Pipeline.
+- **Probelauf** (Knopf „Probelauf“ oder Taste N): Der Held läuft mit den Pfeiltasten oder WASD
+  durch die Karte, im Tempo des Spiels, mit seiner Kollision und Zeichentiefe. Umschalt rennt, Enter
+  auf einem Übergang wechselt auf die Zielkarte, Esc beendet. Dialoge, Uhr und Belebung laufen
+  dabei nicht; der Spielstand bleibt unberührt.
+- **Zeit und Stand** (Bedienfeld): mit „anwenden“, der Stunde und den Haken für die Variablen
+  dieser Karte zeigt der Editor, wer dann wo steht. Fehlende Figuren verschwinden, Personen mit
+  Tagesablauf stehen an ihrem Platz zu dieser Stunde. Gibt es eine eigene Fassung der Karte für
+  diesen Stand, öffnet ein Knopf sie. Die Szene ändert sich dabei nicht.
+
+### Pins, Laufwege, Verlauf, „Was ist das?“, Handy (seit 20.12.2026)
+
+- **Pin** (Knopf „Pin“ oder Taste I, dann auf die Stelle klicken): eine Notiz für den Chat an
+  dieser Stelle, auf Wunsch mit einem Foto des Ausschnitts. Neue Pins sind orange und gehen mit
+  „An den Chat schicken“ mit. Danach zeigt die Farbe den Stand:
+  - gelb: offen
+  - blau: beantwortet
+  - grün: erledigt
+
+  Ein Klick auf den Pin zeigt Text und Antwort. Im Reiter „Karten“ stehen die Pins mit der
+  Einsendung.
+- **Laufweg** (einen Statisten auswählen): „Von setzen“ und „Bis setzen“, dann auf die Kachel
+  klicken. Noch einmal setzen verschiebt den Punkt, „Weg löschen“ lässt ihn stehen, „Abspielen“
+  zeigt ihn im Tempo des Spiels. Mehr als zwei Punkte kennt das Spiel nicht. Die Prüfampel meldet
+  Wege durch Sperren und Wege mitten auf schmalen Pfaden.
+- **Verlauf** (Bedienfeld, nur im Dashboard): „Frühere Stände laden“, einen Stand wählen. Dann
+  „Überblenden“ (Regler für die Durchsicht) oder „Schieber“ (links früher, rechts jetzt). Mit
+  „Unterschiede markieren“ ist neu grün, weg rot und verschoben gelb. Es ändert sich nichts.
+- **Was ist das?** (ein Bild auswählen): Name, Art, Maße, Kollision und Zeichentiefe des Bildes,
+  dazu Links ins Wiki des Spiels.
+- **Handy und Tablet:** ansehen, mit zwei Fingern zoomen und verschieben, Pins setzen und lesen.
+  Den Bericht liest du im Dashboard unter „Karten“. Bearbeiten bleibt am PC.
+
 ## 1. Herunterladen
 
 1. Im privaten Repository `schach-abenteuer-inhalte` den Ordner `editor` öffnen.

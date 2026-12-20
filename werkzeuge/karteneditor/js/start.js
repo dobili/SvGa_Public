@@ -50,7 +50,13 @@
     klick("zoomraus", () => KE.zoome(0.8));
     klick("einpassen", () => KE.einpassen());
     klick("heldknopf", () => KE.heldprobe()); // Heldenprobe (heldprobe.js, Editor 2.0)
+    klick("probeknopf", () => KE.probelauf()); // Probelauf (probelauf.js, Stufe 2)
+    klick("pinknopf", () => KE.pinmodus()); // Notiz-Pin (pins.js, Stufe 3)
     klick("herunterladen", () => KE.herunterladen());
+    // Im Dashboard (einsenden.js, 20.12.2026): schicken statt herunterladen und hochladen.
+    document.getElementById("anchat").hidden = !KE.imDashboard();
+    KE.ladePins(); // gesendete Pins mit Stand und Antwort (pins.js)
+    klick("anchat", () => KE.anDenChat());
     klick("laden", () => document.getElementById("ladedatei").click());
     document.getElementById("ladedatei").addEventListener("change", (e) => {
       const datei = e.target.files && e.target.files[0];
@@ -91,6 +97,7 @@
     KE.bindeTastatur();
     KE.bindePinsel(); // Kollisionspinsel (pinsel.js)
     window.addEventListener("resize", groesse);
+    KE.bindeGesten(); // Handy und Tablet: zwei Finger zoomen und verschieben (mobil.js)
     document.getElementById("version").textContent =
       `Editor ${KE.VERSION} · Paket vom ${window.EDITOR_DATEN.erstellt.slice(0, 10)}`;
     groesse();

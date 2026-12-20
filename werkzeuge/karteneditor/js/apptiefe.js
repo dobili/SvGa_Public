@@ -11,6 +11,7 @@ var KE_APP = (() => {
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __export = (target, all) => {
     for (var name in all)
       __defProp(target, name, { get: all[name], enumerable: true });
@@ -24,6 +25,7 @@ var KE_APP = (() => {
     return to;
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
   // src/abenteuer/oberwelt/editortiefe.ts
   var editortiefe_exports = {};
@@ -33,7 +35,9 @@ var KE_APP = (() => {
     KOERPER_OBEN: () => KOERPER_OBEN,
     KOERPER_UNTEN: () => KOERPER_UNTEN,
     bildteile: () => bildteile,
+    blockZur: () => blockZur,
     bodenbereiche: () => bodenbereiche,
+    erfuellt: () => erfuellt,
     formAus: () => formAus,
     geformtAusObjekt: () => geformtAusObjekt,
     hatForm: () => hatForm,
@@ -43,6 +47,7 @@ var KE_APP = (() => {
     moebellage: () => moebellage,
     moebeltiefe: () => moebeltiefe,
     objekttiefeAus: () => objekttiefeAus,
+    personenDerFiguren: () => personenDerFiguren,
     sortierlinie: () => sortierlinie,
     stehtDahinter: () => stehtDahinter,
     tiefeReicht: () => tiefeReicht,
@@ -591,5 +596,142 @@ var KE_APP = (() => {
       ...deckkraft < 1 ? { deckkraft } : {}
     };
   }
+
+  // src/abenteuer/regeln/bedingung.ts
+  var ZEICHEN = /\s*(\(|\)|==|!=|>=|<=|>|<|"[^"]*"|-?\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*)/y;
+  var VERGLEICHE = ["==", "!=", ">=", "<=", ">", "<"];
+  var WORTWERTE = {
+    wahr: true,
+    true: true,
+    falsch: false,
+    false: false
+  };
+  function zerlege(text) {
+    const zeichen = [];
+    ZEICHEN.lastIndex = 0;
+    while (ZEICHEN.lastIndex < text.length) {
+      if (text.slice(ZEICHEN.lastIndex).trim() === "") break;
+      const start = ZEICHEN.lastIndex;
+      const treffer = ZEICHEN.exec(text);
+      if (!treffer?.[1]) throw new Error(`Bedingung „${text}“: unlesbar ab Stelle ${start}`);
+      zeichen.push(treffer[1]);
+    }
+    return zeichen;
+  }
+  function wertAus(zeichen, text) {
+    if (zeichen.startsWith('"')) return zeichen.slice(1, -1);
+    if (/^-?\d/.test(zeichen)) return Number(zeichen);
+    const wort = WORTWERTE[zeichen];
+    if (wort === void 0) throw new Error(`Bedingung „${text}“: „${zeichen}“ ist kein Wert`);
+    return wort;
+  }
+  function vergleiche(links, op, rechts) {
+    const leer = typeof rechts === "number" ? 0 : typeof rechts === "string" ? "" : false;
+    const l = links === void 0 || links === null ? leer : links;
+    if (op === "==") return l === rechts;
+    if (op === "!=") return l !== rechts;
+    if (typeof l !== "number" || typeof rechts !== "number") return false;
+    if (op === ">=") return l >= rechts;
+    if (op === "<=") return l <= rechts;
+    return op === ">" ? l > rechts : l < rechts;
+  }
+  var Leser = class {
+    constructor(zeichen, text, variablen) {
+      __publicField(this, "zeichen", zeichen);
+      __publicField(this, "text", text);
+      __publicField(this, "variablen", variablen);
+      __publicField(this, "i", 0);
+    }
+    ganz() {
+      const wert = this.oder();
+      if (this.i < this.zeichen.length) this.fehler(`unerwartet „${this.zeichen[this.i]}“`);
+      return wert;
+    }
+    oder() {
+      let wert = this.und();
+      while (this.zeichen[this.i] === "oder") {
+        this.i++;
+        const rechts = this.und();
+        wert = wert || rechts;
+      }
+      return wert;
+    }
+    und() {
+      let wert = this.nicht();
+      while (this.zeichen[this.i] === "und") {
+        this.i++;
+        const rechts = this.nicht();
+        wert = wert && rechts;
+      }
+      return wert;
+    }
+    nicht() {
+      if (this.zeichen[this.i] !== "nicht") return this.einfach();
+      this.i++;
+      return !this.nicht();
+    }
+    einfach() {
+      const z = this.zeichen[this.i++];
+      if (z === "(") {
+        const wert = this.oder();
+        if (this.zeichen[this.i++] !== ")") this.fehler("„)“ fehlt");
+        return wert;
+      }
+      if (!z || !/^[A-Za-z_]/.test(z) || z in WORTWERTE) this.fehler("Variable erwartet");
+      const name = z ?? "";
+      const op = this.zeichen[this.i];
+      if (!op || !VERGLEICHE.includes(op)) return Boolean(this.variablen[name]);
+      this.i++;
+      const rechts = this.zeichen[this.i++];
+      if (rechts === void 0) this.fehler("Wert fehlt");
+      return vergleiche(this.variablen[name], op, wertAus(rechts ?? "", this.text));
+    }
+    fehler(was) {
+      throw new Error(`Bedingung „${this.text}“: ${was}`);
+    }
+  };
+  function erfuellt(bedingung, variablen) {
+    return new Leser(zerlege(bedingung), bedingung, variablen).ganz();
+  }
+
+  // src/abenteuer/regeln/spieluhr.ts
+  var MINUTEN_JE_STUNDE = 60;
+  var STUNDEN_JE_TAG = 24;
+  var MINUTEN_JE_TAG = MINUTEN_JE_STUNDE * STUNDEN_JE_TAG;
+  var START_SPIELMINUTE = 8 * MINUTEN_JE_STUNDE;
+
+  // src/abenteuer/regeln/ohnesitzbild.json
+  var ohnesitzbild_default = {
+    erklaerung: "Personen ohne Stuhlbild: stehen neben dem Stuhl (figurenzustaende_ablauf.py)",
+    personen: {}
+  };
+
+  // src/abenteuer/regeln/tagesablauf.ts
+  var STUNDEN_JE_TAG2 = 24;
+  function imBlock(block, stunde) {
+    const laenge = (block.bis - block.von + STUNDEN_JE_TAG2) % STUNDEN_JE_TAG2 || STUNDEN_JE_TAG2;
+    return (stunde - block.von + STUNDEN_JE_TAG2) % STUNDEN_JE_TAG2 < laenge;
+  }
+  function blockZur(ablauf, stunde, variablen = {}) {
+    const gilt = (b) => b.wenn === void 0 || erfuellt(b.wenn, variablen);
+    return ablauf?.bloecke?.find((b) => imBlock(b, stunde) && gilt(b)) ?? null;
+  }
+  function bildname(sprite) {
+    return sprite.slice(sprite.lastIndexOf("/") + 1).replace(/\.png$/, "");
+  }
+  function personenDerFiguren(figuren, ablaeufe) {
+    const nachBild = /* @__PURE__ */ new Map();
+    for (const f of figuren) {
+      const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
+      if (ablaeufe.figuren[name]) nachBild.set(bildname(f.sprite), name);
+    }
+    const zuordnung = /* @__PURE__ */ new Map();
+    for (const f of figuren) {
+      const person = nachBild.get(bildname(f.sprite));
+      if (person) zuordnung.set(f.kennung.slice(f.kennung.indexOf(".") + 1), person);
+    }
+    return zuordnung;
+  }
+  var OHNE_SITZBILD = ohnesitzbild_default.personen;
   return __toCommonJS(editortiefe_exports);
 })();

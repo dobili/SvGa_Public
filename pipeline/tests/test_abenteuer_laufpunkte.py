@@ -74,3 +74,14 @@ def test_laufbahn_misst_jeden_abschnitt_quer():
     assert w and len(LB.mitten_im_weg(w, frei)) > LB.MINDEST
     rand = L.laufweg(statist(weg="16,0 16,24 35,24"))
     assert rand and LB.mitten_im_weg(rand, frei) == []
+
+
+def test_laufbahn_teilt_schraege_abschnitte_eines_mehrpunktwegs():
+    # Waagrechter Pfad y 10 bis 13 (4 breit), darüber und darunter zu; ein schräger Abschnitt von
+    # (2, 13) nach (30, 10) läuft in der App erst auf y 13 (Rand), dann senkrecht bei x 30 hinauf.
+    frei = {(x, y) for x in range(40) for y in range(10, 14)}
+    schraeg = L.laufweg(statist(weg="2,13 30,10"))
+    assert schraeg and LB.mitten_im_weg(schraeg, frei) == []
+    # Als altes Paar von/bis bleibt es die gerade Linie (quer durch die Mitte).
+    alt = L.laufweg(statist(von="2,13", bis="30,10"))
+    assert alt and len(LB.mitten_im_weg(alt, frei)) >= LB.MINDEST

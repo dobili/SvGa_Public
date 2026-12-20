@@ -100,13 +100,26 @@
     return links + rechts + 1 <= SCHMAL && links > 0 && rechts > 0;
   }
 
-  /** Felder aller Abschnitte mitten auf einem schmalen Pfad (laufbahn.mitten_im_weg). */
-  function mittenImWeg(w, frei) {
+  /**
+   * Felder aller Abschnitte mitten auf einem schmalen Pfad (laufbahn.mitten_im_weg): von und bis als
+   * gerade Linie wie bisher, ein schräger Abschnitt eines Mehrpunktwegs erst waagerecht, dann senkrecht.
+   */
+  function mittenImWeg(w, frei, mehrpunkt) {
     const felder = new Map();
     for (const [a, b] of KE.laufabschnitte(w)) {
-      const quer = Math.abs(b[1] - a[1]) >= Math.abs(b[0] - a[0]) ? [1, 0] : [0, 1];
-      for (const f of strecke(a, b))
-        if (frei.has(f.join(",")) && mittenAufSchmalem(f, quer, frei)) felder.set(f.join(","), f);
+      const ecke = [b[0], a[1]];
+      const strecken = mehrpunkt
+        ? [
+            [a, ecke],
+            [ecke, b],
+          ]
+        : [[a, b]];
+      for (const [s, z] of strecken) {
+        if (mehrpunkt && s[0] === z[0] && s[1] === z[1]) continue;
+        const quer = Math.abs(z[1] - s[1]) >= Math.abs(z[0] - s[0]) ? [1, 0] : [0, 1];
+        for (const f of strecke(s, z))
+          if (frei.has(f.join(",")) && mittenAufSchmalem(f, quer, frei)) felder.set(f.join(","), f);
+      }
     }
     return [...felder.values()];
   }
@@ -143,7 +156,7 @@
       const ende = w.punkte[w.punkte.length - 1];
       if (w.art === "durch" && !amAusgang(ende, szene))
         melde("rot", b, `geht bei (${ende}) fort, dort ist weder Übergang noch Rand`, ende);
-      const mitte = mittenImWeg(w, frei);
+      const mitte = mittenImWeg(w, frei, Boolean(b.eigenschaften?.weg));
       if (mitte.length >= MINDEST && !freiGegeben("laufbahn", b.name))
         melde("gelb", b, `läuft ${mitte.length} Felder mitten auf einem schmalen Pfad`, mitte[0]);
       const art = b.eigenschaften?.wegart;

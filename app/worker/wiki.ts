@@ -18,7 +18,12 @@ import { schluesselStimmt } from "./bericht";
 import { sorgeFuerTabellen } from "./datenbank";
 import { fehler, jsonAntwort, type Umgebung } from "./umgebung";
 
-export const BEREICHE = ["projekt", "code"] as const;
+/**
+ * Bereiche einer Seite. Seit 20.12.2026 (Wunsch des Autors: das Wiki allein verstehen) dazu
+ * „start“ (Hier anfangen), „rezepte“ (So änderst du …) und „verlauf“ (Entscheidungen und
+ * Fortschritt, in der Suche zuletzt).
+ */
+export const BEREICHE = ["start", "projekt", "code", "rezepte", "verlauf"] as const;
 /** Die Wikis der Plattform; „app“ ist die Vorgabe für Sendungen und Abfragen ohne Angabe. */
 export const WIKIS = ["app", "spiel"] as const;
 export type Wikiname = (typeof WIKIS)[number];
@@ -31,6 +36,8 @@ export interface Wikiseite {
   titel: string;
   inhalt: string;
   quelle: string;
+  /** Tag der letzten Änderung der Quelle (JJJJ-MM-TT) oder leer. */
+  geaendert: string;
 }
 
 /** Größte angenommene Sendung in Bytes (alle Seiten zusammen, heute etwa 1,3 MB). */
@@ -48,20 +55,22 @@ const UMFELD = 80;
 /** Kürzester Suchbegriff. */
 const KUERZESTE_SUCHE = 2;
 
+const TAG = /^\d{4}-\d{2}-\d{2}$/;
 const istText = (wert: unknown, laenge: number): wert is string =>
   typeof wert === "string" && wert.length > 0 && wert.length <= laenge;
 
 /** Prüft eine Seite; null bei ungültigem Inhalt. */
 export function pruefeSeite(roh: unknown): Wikiseite | null {
   if (typeof roh !== "object" || roh === null) return null;
-  const { pfad, bereich, titel, inhalt, quelle } = roh as Record<string, unknown>;
+  const { pfad, bereich, titel, inhalt, quelle, geaendert } = roh as Record<string, unknown>;
   if (!istText(pfad, KURZTEXT) || !/^[a-z0-9/-]+$/.test(pfad)) return null;
   if (typeof bereich !== "string" || !(BEREICHE as readonly string[]).includes(bereich)) {
     return null;
   }
   if (!istText(titel, KURZTEXT) || !istText(quelle, KURZTEXT)) return null;
   if (typeof inhalt !== "string" || inhalt.length > LAENGSTE_SEITE) return null;
-  return { pfad, bereich: bereich as Wikibereich, titel, inhalt, quelle };
+  const tag = typeof geaendert === "string" && TAG.test(geaendert) ? geaendert : "";
+  return { pfad, bereich: bereich as Wikibereich, titel, inhalt, quelle, geaendert: tag };
 }
 
 /** Die Wiki-Kennung aus einem Wert; ohne Angabe die Vorgabe, unbekannt → null. */
@@ -107,9 +116,19 @@ export async function nimmWikiAn(anfrage: Request, env: Umgebung): Promise<Respo
   const einfuegen = sendung.seiten.map((s) =>
     db
       .prepare(
-        "INSERT INTO wikiseiten (wiki, pfad, bereich, titel, inhalt, quelle, stand, zeit) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO wikiseiten (wiki, pfad, bereich, titel, inhalt, quelle, stand, zeit, geaendert) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
       )
-      .bind(sendung.wiki, s.pfad, s.bereich, s.titel, s.inhalt, s.quelle, sendung.stand, zeit),
+      .bind(
+        sendung.wiki,
+        s.pfad,
+        s.bereich,
+        s.titel,
+        s.inhalt,
+        s.quelle,
+        sendung.stand,
+        zeit,
+        s.geaendert || null,
+      ),
   );
   // Erst das Wiki leeren, dann in Stapeln einfügen; eine Sammelanweisung ist in D1 eine Transaktion.
   const leeren = db.prepare("DELETE FROM wikiseiten WHERE wiki = ?").bind(sendung.wiki);
@@ -128,7 +147,7 @@ export async function wikiliste(env: Umgebung, url: URL): Promise<Response> {
   const wiki = wikiDer(url);
   if (!wiki) return fehler(400, "wiki");
   const { results } = await env.ADMIN_DB.prepare(
-    "SELECT pfad, bereich, titel, quelle, LENGTH(inhalt) AS laenge, stand, zeit FROM wikiseiten WHERE wiki = ? ORDER BY rowid",
+    "SELECT pfad, bereich, titel, quelle, LENGTH(inhalt) AS laenge, stand, zeit, geaendert FROM wikiseiten WHERE wiki = ? ORDER BY rowid",
   )
     .bind(wiki)
     .all();
@@ -141,7 +160,7 @@ export async function wikiseite(env: Umgebung, url: URL): Promise<Response> {
   if (!wiki) return fehler(400, "wiki");
   const pfad = url.searchParams.get("pfad") ?? "";
   const seite = await env.ADMIN_DB.prepare(
-    "SELECT pfad, bereich, titel, inhalt, quelle, stand, zeit FROM wikiseiten WHERE wiki = ? AND pfad = ?",
+    "SELECT pfad, bereich, titel, inhalt, quelle, stand, zeit, geaendert FROM wikiseiten WHERE wiki = ? AND pfad = ?",
   )
     .bind(wiki, pfad)
     .first();
@@ -160,7 +179,10 @@ export function ausschnitt(inhalt: string, suche: string): string {
   return `${anfang > 0 ? "…" : ""}${inhalt.slice(anfang, ende)}${ende < inhalt.length ? "…" : ""}`;
 }
 
-/** GET /api/admin/wiki/suche?wiki=…&q=…: Seiten eines Wikis, in deren Titel oder Text der Begriff steht. */
+/**
+ * GET /api/admin/wiki/suche?wiki=…&q=…: Seiten eines Wikis, in deren Titel oder Text der Begriff
+ * steht; „Hier anfangen“ zuerst, dann Projekt und Code, dann Rezepte, der Verlauf zuletzt.
+ */
 export async function wikisuche(env: Umgebung, url: URL): Promise<Response> {
   const wiki = wikiDer(url);
   if (!wiki) return fehler(400, "wiki");
@@ -168,7 +190,8 @@ export async function wikisuche(env: Umgebung, url: URL): Promise<Response> {
   if (suche.length < KUERZESTE_SUCHE) return jsonAntwort({ treffer: [] });
   const muster = `%${suche.replace(/[\\%_]/g, (z) => `\\${z}`)}%`;
   const { results } = await env.ADMIN_DB.prepare(
-    "SELECT pfad, bereich, titel, inhalt FROM wikiseiten WHERE wiki = ? AND (titel LIKE ? ESCAPE '\\' OR inhalt LIKE ? ESCAPE '\\') LIMIT ?",
+    `SELECT pfad, bereich, titel, inhalt FROM wikiseiten WHERE wiki = ? AND (titel LIKE ? ESCAPE '\\' OR inhalt LIKE ? ESCAPE '\\')
+     ORDER BY CASE bereich WHEN 'start' THEN 0 WHEN 'verlauf' THEN 3 WHEN 'rezepte' THEN 2 ELSE 1 END, rowid LIMIT ?`,
   )
     .bind(wiki, muster, muster, TREFFER)
     .all<{ pfad: string; bereich: string; titel: string; inhalt: string }>();

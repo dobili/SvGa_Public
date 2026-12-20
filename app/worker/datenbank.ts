@@ -86,6 +86,23 @@ const MIGRATION_WIKI = [
     SELECT 'app', pfad, bereich, titel, inhalt, quelle, stand, zeit FROM wiki`,
 ];
 
+/**
+ * Spalte „geaendert“ der Wikiseiten (20.12.2026): Tag der letzten Änderung der Quelldatei. Ältere
+ * Datenbanken bekommen sie nachträglich; der Worker von main schreibt sie noch nicht und lässt sie
+ * leer (Beta und main teilen die Datenbank).
+ */
+async function sorgeFuerSpalte(db: D1Datenbank, tabelle: string, spalte: string): Promise<void> {
+  const { results } = await db.prepare(`PRAGMA table_info(${tabelle})`).all<{ name: string }>();
+  if (!results.some((r) => r.name === spalte)) {
+    try {
+      await db.prepare(`ALTER TABLE ${tabelle} ADD COLUMN ${spalte} TEXT`).run();
+    } catch (grund) {
+      // Zwei Instanzen zugleich: Die andere hat die Spalte eben angelegt; alles andere ist ein Fehler.
+      if (!/duplicate column/i.test(String(grund))) throw grund;
+    }
+  }
+}
+
 let angelegt = false;
 
 /** Gibt es die Tabelle? (sqlite_master; D1 ist SQLite.) */
@@ -102,6 +119,7 @@ export async function sorgeFuerTabellen(db: D1Datenbank): Promise<void> {
   if (angelegt) return;
   await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
   if (await gibtTabelle(db, "wiki")) await db.batch(MIGRATION_WIKI.map((sql) => db.prepare(sql)));
+  await sorgeFuerSpalte(db, "wikiseiten", "geaendert");
   angelegt = true;
 }
 

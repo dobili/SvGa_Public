@@ -37,13 +37,15 @@ LAENGSTE_SEITE = 400_000
 
 @dataclass(frozen=True)
 class Wikiseite:
-    """Eine Seite: eindeutiger Pfad, Bereich („projekt“ oder „code“), Titel, Markdown, Quelle."""
+    """Eine Seite: eindeutiger Pfad, Bereich („start“, „projekt“, „code“, „rezepte“, „verlauf“),
+    Titel, Markdown, Quelle (Pfad im Repository) und Tag der letzten Änderung der Quelle."""
 
     pfad: str
     bereich: str
     titel: str
     inhalt: str
     quelle: str
+    geaendert: str = ""
 
 
 def kennung(text: str) -> str:
@@ -171,8 +173,11 @@ def konzeptkarte(wurzel: Path) -> list[Wikiseite]:
     return seiten
 
 
-def baue_seiten(wurzel: Path = HAUPTORDNER) -> list[Wikiseite]:
-    """Alle Seiten des Wikis, Projekt-Teil zuerst."""
+def baue_seiten(wurzel: Path = HAUPTORDNER, tote: list[str] | None = None) -> list[Wikiseite]:
+    """Alle Seiten des Wikis: „Hier anfangen“, Projekt, Code, Rezepte, Verlauf (wiki_aufbereiten).
+    `tote` sammelt tote interne Links."""
+    from pipeline.wiki_aufbereiten import aufbereiten
+
     docs = wurzel / "docs"
     seiten = [
         ganze_datei("projekt/arbeitsregeln", "projekt", "Arbeitsregeln (CLAUDE.md)", wurzel / "CLAUDE.md"),
@@ -189,7 +194,7 @@ def baue_seiten(wurzel: Path = HAUPTORDNER) -> list[Wikiseite]:
         )
         seiten.append(ganze_datei(f"code/{kennung(datei.stem)}", "code", titel, datei))
     seiten += konzeptkarte(wurzel)
-    return [s for s in seiten if len(s.inhalt) <= LAENGSTE_SEITE]
+    return aufbereiten(seiten, wurzel, docs / "wiki", tote)
 
 
 def sende(seiten: list[Wikiseite], wiki: str = "app") -> bool:
@@ -223,11 +228,16 @@ def main() -> int:
     from pipeline.wiki_spiel import baue_spielseiten
 
     gut = True
-    for wiki, seiten in (("app", baue_seiten()), (SPIEL, baue_spielseiten())):
+    for wiki, bauen in (("app", baue_seiten), (SPIEL, baue_spielseiten)):
+        tote: list[str] = []
+        seiten = bauen(tote=tote)
         if argumente.zeigen:
             for s in seiten:
                 print(f"{wiki:5} {s.bereich:8} {len(s.inhalt):7} {s.pfad}  {s.titel}")
-        print(f"Wiki „{wiki}“: {len(seiten)} Seiten, {sum(len(s.inhalt) for s in seiten)} Zeichen.")
+        zeichen = sum(len(s.inhalt) for s in seiten)
+        print(f"Wiki „{wiki}“: {len(seiten)} Seiten, {zeichen} Zeichen, {len(tote)} tote interne Links.")
+        for tot in tote:
+            print(f"  toter Link: {tot}")
         if argumente.senden:
             gut = sende(seiten, wiki) and gut
     return 0 if gut else 1

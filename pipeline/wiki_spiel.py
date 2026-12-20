@@ -25,7 +25,6 @@ from pipeline.wiki import (
     AUSGESCHLOSSEN,
     FORTSCHRITT_STAENDE,
     HAUPTORDNER,
-    LAENGSTE_SEITE,
     Wikiseite,
     abschnitte,
     kennung,
@@ -365,8 +364,10 @@ def codefuehrer(wurzel: Path) -> list[Wikiseite]:
     return seiten
 
 
-def baue_spielseiten(wurzel: Path = HAUPTORDNER) -> list[Wikiseite]:
-    """Alle Seiten des Spiel-Wikis, Projekt-Teil zuerst."""
+def baue_spielseiten(wurzel: Path = HAUPTORDNER, tote: list[str] | None = None) -> list[Wikiseite]:
+    """Alle Seiten des Spiel-Wikis, aufbereitet wie das der App (wiki_aufbereiten)."""
+    from pipeline.wiki_aufbereiten import aufbereiten
+
     spiel = wurzel / "docs" / "spiel"
     seiten = [
         Wikiseite(
@@ -391,4 +392,4 @@ def baue_spielseiten(wurzel: Path = HAUPTORDNER) -> list[Wikiseite]:
         *module(wurzel),
         *werkzeuge(wurzel),
     ]
-    return [s for s in seiten if len(s.inhalt) <= LAENGSTE_SEITE]
+    return aufbereiten(seiten, wurzel, spiel / "wiki", tote)

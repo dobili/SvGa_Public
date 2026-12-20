@@ -91,13 +91,19 @@ export const aendereMeldung = (id: number, aenderung: Aenderung) =>
 /** Eine Seite des Wikis in der Liste (ohne Inhalt). */
 export interface Wikieintrag {
   pfad: string;
-  bereich: "projekt" | "code";
+  bereich: Wikibereich;
   titel: string;
   quelle: string;
   laenge: number;
   stand: string | null;
   zeit: string;
+  /** Tag der letzten Änderung der Quelldatei (seit 20.12.2026; ältere Sendungen ohne). */
+  geaendert?: string | null;
 }
+
+/** Bereiche des Wikis in der Reihenfolge der Liste (worker/wiki.ts, BEREICHE). */
+export const WIKIBEREICHE = ["start", "projekt", "code", "rezepte", "verlauf"] as const;
+export type Wikibereich = (typeof WIKIBEREICHE)[number];
 
 export interface Wikitreffer {
   pfad: string;

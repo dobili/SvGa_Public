@@ -5,6 +5,9 @@
  * Rolle im Gesamtbild: Paket D (Wiki). Die Seiten sind die Markdown-Dateien aus docs/ und
  * CLAUDE.md; gebraucht werden nur Überschriften, Absätze, Listen (auch Aufgabenpunkte),
  * Codeblöcke, Tabellen, Fett, Code im Text und Links. Eine Bibliothek wäre mehr, als nötig ist.
+ * Seit 20.12.2026 (Wunsch des Autors: das Wiki allein verstehen) dazu interne Links „wiki:PFAD“
+ * (pipeline/wiki_aufbereiten.py schreibt relative Links so um), Sprungmarken an Überschriften,
+ * ein Inhaltsverzeichnis und die Sprache eines Codeblocks (für Diagramme aus „```mermaid“).
  * Abhängigkeiten: keine.
  */
 
@@ -12,14 +15,25 @@ export type Inline =
   | { readonly art: "text"; readonly text: string }
   | { readonly art: "fett"; readonly text: string }
   | { readonly art: "code"; readonly text: string }
-  | { readonly art: "link"; readonly text: string; readonly ziel: string };
+  | { readonly art: "link"; readonly text: string; readonly ziel: string }
+  | { readonly art: "wiki"; readonly text: string; readonly pfad: string; readonly marke: string };
 
 export type Block =
-  | { readonly art: "ueberschrift"; readonly ebene: number; readonly text: string }
+  | {
+      readonly art: "ueberschrift";
+      readonly ebene: number;
+      readonly text: string;
+      readonly marke: string;
+    }
   | { readonly art: "absatz"; readonly text: string }
   | { readonly art: "liste"; readonly geordnet: boolean; readonly punkte: readonly string[] }
-  | { readonly art: "code"; readonly text: string }
-  | { readonly art: "tabelle"; readonly zeilen: readonly (readonly string[])[] }
+  | { readonly art: "code"; readonly text: string; readonly sprache: string }
+  | {
+      readonly art: "tabelle";
+      readonly zeilen: readonly (readonly string[])[];
+      /** Erste Zeile ist die Kopfzeile (es gab eine Trennzeile „|---|“). */
+      readonly kopf: boolean;
+    }
   | { readonly art: "zitat"; readonly text: string };
 
 const UEBERSCHRIFT = /^(#{1,6})\s+(.*)$/;
@@ -65,14 +79,19 @@ export function bloecke(markdown: string): Block[] {
       i++;
     } else if (zeile.startsWith("```")) {
       const { gesammelt, weiter } = sammle(zeilen, i + 1, (z) => !z.startsWith("```"));
-      aus.push({ art: "code", text: gesammelt.join("\n") });
+      aus.push({ art: "code", text: gesammelt.join("\n"), sprache: zeile.slice(3).trim() });
       i = weiter + 1;
     } else if (kopf) {
-      aus.push({ art: "ueberschrift", ebene: kopf[1]?.length ?? 1, text: kopf[2] ?? "" });
+      const text = kopf[2] ?? "";
+      aus.push({ art: "ueberschrift", ebene: kopf[1]?.length ?? 1, text, marke: marke(text) });
       i++;
     } else if (zeile.trimStart().startsWith("|")) {
       const { gesammelt, weiter } = sammle(zeilen, i, (z) => z.trimStart().startsWith("|"));
-      aus.push({ art: "tabelle", zeilen: tabellenzeilen(gesammelt) });
+      aus.push({
+        art: "tabelle",
+        zeilen: tabellenzeilen(gesammelt),
+        kopf: gesammelt.some((z) => TABELLENTRENNER.test(z)),
+      });
       i = weiter;
     } else if (zeile.startsWith(">")) {
       const { gesammelt, weiter } = sammle(zeilen, i, (z) => z.startsWith(">"));
@@ -114,6 +133,51 @@ function liste(zeilen: readonly string[], i: number, aus: Block[]): number {
   return j;
 }
 
+/** Ein Link: extern (http, https), intern („wiki:PFAD#marke“) oder sonst nur Text. */
+function linkteil(text: string, ziel: string): Inline {
+  if (/^https?:\/\//.test(ziel)) return { art: "link", text, ziel };
+  if (ziel.startsWith("wiki:")) {
+    const [pfad = "", marke = ""] = ziel.slice("wiki:".length).split("#");
+    return { art: "wiki", text, pfad, marke };
+  }
+  return { art: "text", text };
+}
+
+const UMLAUTE: Record<string, string> = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
+/** Längste Sprungmarke (wie kennung in pipeline/wiki.py). */
+const LAENGSTE_MARKE = 80;
+
+/**
+ * Sprungmarke einer Überschrift, gleich gebildet wie `kennung` in pipeline/wiki.py (die Pipeline
+ * setzt sie in umgeschriebene Links). Beispiel: „Größe ändern (`x`)“ → „groesse-aendern-x“.
+ */
+export function marke(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[äöüß]/g, (z) => UMLAUTE[z] ?? z)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, LAENGSTE_MARKE);
+}
+
+/** Ab so vielen Überschriften bekommt eine Seite ein Inhaltsverzeichnis. */
+export const MINDESTENS_FUER_VERZEICHNIS = 3;
+
+/**
+ * Inhaltsverzeichnis einer Seite: Überschriften der Ebenen 2 und 3, nur ab drei Stück.
+ * Beispiel: drei „##“-Überschriften → drei Einträge mit Text und Sprungmarke.
+ */
+export function inhaltsverzeichnis(
+  alle: readonly Block[],
+): { ebene: number; text: string; marke: string }[] {
+  const eintraege = alle.flatMap((b) =>
+    b.art === "ueberschrift" && b.ebene >= 2 && b.ebene <= 3
+      ? [{ ebene: b.ebene, text: b.text, marke: b.marke }]
+      : [],
+  );
+  return eintraege.length >= MINDESTENS_FUER_VERZEICHNIS ? eintraege : [];
+}
+
 const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
 
 /**
@@ -131,11 +195,7 @@ export function inline(text: string): Inline[] {
     else if (teil.startsWith("**")) aus.push({ art: "fett", text: teil.slice(2, -2) });
     else {
       const [, beschriftung = "", ziel = ""] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(teil) ?? [];
-      aus.push(
-        /^https?:\/\//.test(ziel)
-          ? { art: "link", text: beschriftung, ziel }
-          : { art: "text", text: beschriftung },
-      );
+      aus.push(linkteil(beschriftung, ziel));
     }
     rest = stelle + teil.length;
   }

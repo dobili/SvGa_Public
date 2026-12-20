@@ -136,6 +136,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       einer Karte mit Schieber, „Was ist das?“ an einem Objekt, dann „An den Chat schicken“. Auf
       dem Handy: Karte mit zwei Fingern zoomen, Pin setzen und lesen. Fehlt im Reiter der Editor
       („Editordaten fehlen“), hat der Cloudflare-Bau kein Python; dann melde ich mich.
+- [ ] N3520. **Statisten mit Wegen über mehrere Punkte (20.12.2026, Schach-Abenteuer):** Maple Falls
+      morgens: Die Joggerin läuft eine Runde hinter den Gärten, die Schülerin geht zum Park und
+      verschwindet. Capital Arena: Der Jogger läuft um den Park. Kanalweg: Die Radfahrerin fährt bis
+      zur Brücke und ist weg. In Ironwood geht die Schülerin ins blaue Wohnhaus: Passt das Haus?
+      Wirken die Wege natürlich?
 - [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
       Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
       Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood

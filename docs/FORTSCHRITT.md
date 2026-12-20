@@ -1,3 +1,8 @@
+Stand: 20.12.2026 abends (Haupt-Chat): **0.4.8** auf beta und main (Freigabe des Autors): alles seit
+0.4.4 (Wiki-Umbau, Aufgabentext bei Buchübungen, Karteneditor im Dashboard Stufen 1 bis 3,
+Pavillon Riverton, Statistenwege über mehrere Punkte). E-Book-Kauf weiter nur auf beta (Q-EB1 wartet
+auf den Verlag). Service-Token der Chats wirkt.
+
 Stand: 20.12.2026 nachmittags (Haupt-Chat): **0.4.7** für beta: Karteneditor im Dashboard, Stufen 1
 bis 3 (S4: Reiter „Karten“, Einsenden, Prüfampel, Probelauf, Zeit/Stand, Pins, Laufwege, Verlauf,
 „Was ist das?“, Handy), Ankunft Pavillon Riverton (41,54) und Dauertests für Ankunftsfelder (S2,

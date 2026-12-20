@@ -10256,3 +10256,12 @@ Der Autor hat ein neues Cloudflare-Service-Token „claude-dashboard“ angelegt
 Umgebungsvariablen der Claude-Umgebung eingetragen (auf eigenen Wunsch, Risiko bewusst; das sichere
 Formular des Proxys bleibt die Empfehlung). Test aus einer frischen Sitzung: /api/admin/uebersicht
 antwortet mit 200. Laufende Sitzungen sehen die neuen Werte erst nach einem Neustart.
+
+## Statistenwege über mehrere Punkte (20.12.2026, Freigabe des Autors)
+
+Statisten können über mehrere Punkte laufen (Szene: `weg`, `wegart` hin_zurueck | runde | durch,
+`halt` mit Pausen); ohne `weg` gilt von/bis wie bisher. Bei „durch“ verschwindet die Figur an Tür
+oder Rand und kommt nach 20 bis 40 s am ersten Punkt wieder. Tiere bleiben vorerst bei von/bis.
+15 auffällige Wege umgestellt (S4, Zweige statistenwege-1 und -2), keine Karte umgebaut; Zeitungsjunge
+Cedar Creek und Ellis Silicon Bay bewusst weggelassen. Der Autor verzichtet auf Vorher-nachher-Fotos;
+der Hauptchat hat sie angesehen und gibt frei.

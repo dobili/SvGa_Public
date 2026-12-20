@@ -181,6 +181,28 @@
     return false;
   }
 
+  /**
+   * Standkachel wie freiMitMitte der App (mittenkacheln.ts, standlage.ts lagenDerKachel): Der
+   * Fußkörper (3 × 1 Zellen) passt in einer der 16 Lagen der Kachel zwischen die feinen Sperren, mit
+   * Körpertiefe (KE_APP.tiefeReicht, 12 Pixel freier Boden über oder unter den Füßen).
+   * Ausgabe: der Fußpunkt [px, py] der ersten freien Lage oder null.
+   * Beispiel: Steg mit Geländern, beide Ränder ein Viertel gesperrt → die Kachel ist frei.
+   */
+  KE.standlageFrei = function (f, x, y) {
+    const zellfrei = (zx, zy) => f.frei(zx, zy);
+    for (const dy of [3, 2, 1, 0])
+      for (const dx of [0, 1, -1, 2]) {
+        const zx = 4 * x + dx;
+        const zy = 4 * y + dy;
+        if (![0, 1, 2].every((i) => f.frei(zx + i, zy))) continue;
+        const px = zx * ZP + KE.koerper().halb;
+        const py = zy * ZP - KE.koerper().oben;
+        if (!window.KE_APP?.tiefeReicht || window.KE_APP.tiefeReicht(zellfrei, px, py))
+          return [px, py];
+      }
+    return null;
+  };
+
   KE.freiheit = freiheit; // auch für den Probelauf (probelauf.js)
   KE.koerperFrei = koerperFrei;
 
@@ -197,6 +219,21 @@
       namen.get(a.name).push(a);
     }
     return namen;
+  }
+
+  /**
+   * Gibt es von der Zielkarte einen Weg zurück? (Urteil des Verifizierers 20.12.2026) Ja, wenn
+   * ein Übergang der Zielkarte auf diese Karte führt (der Gegenauslöser oder ein anderer, etwa der
+   * Highway statt des Bahnhofs) oder ein Dialog dort mit reise() hierher reist (Fähre, Bus;
+   * pruefdaten.reisen aus editorpruefdaten.reiseziele).
+   */
+  function rueckweg(hier, zielkarte, zieldatei) {
+    if ((KE.zustand.daten.pruefdaten?.reisen?.[zielkarte] || []).includes(hier)) return true;
+    const dort = new Set((lies(zieldatei)?.ausloeser || []).map((a) => a.name));
+    return [...dort].some((name) => {
+      const regel = KE.regel(zielkarte, name);
+      return regel?.art === UEBERGANG && regel.ziel?.karte === hier;
+    });
   }
 
   /** Befunde zu Ziel und Gegenseite eines Übergangs. */
@@ -228,13 +265,12 @@
           feld,
         },
       ];
-    const zurueck = KE.regel(ziel.karte, ziel.ausloeser)?.ziel;
-    if (!zurueck || zurueck.karte !== szene.karte)
+    if (!rueckweg(szene.karte, ziel.karte, datei))
       return [
         {
           stufe: "gelb",
           art: "Übergang",
-          text: `„${name}“: Gegenseite „${ziel.ausloeser}“ führt nicht hierher zurück`,
+          text: `„${name}“: von ${KE.kartenname(ziel.karte)} führt kein Weg hierher zurück`,
           feld,
         },
       ];
@@ -250,14 +286,17 @@
       const feld = felder[0].feld;
       befunde.push(...gegenseite(szene, name, feld));
       const an = KE.ankunftsort(szene, name, stuecke);
-      if (an?.fehler || !an || !koerperFrei(f, mitte(an.x), mitte(an.y)))
+      // Fußpunkt der Ankunft: Kachelmitte oder eine Standlage zwischen feinen Sperren (App).
+      const mittig = an && koerperFrei(f, mitte(an.x), mitte(an.y)) && [mitte(an.x), mitte(an.y)];
+      const fuss = an && !an.fehler ? mittig || KE.standlageFrei(f, an.x, an.y) : null;
+      if (!fuss)
         befunde.push({
           stufe: "rot",
           art: "Ankunft",
           text: `„${name}“: Ankunft (${an?.x}, ${an?.y}) nicht begehbar${an?.fehler ? ` (${an.fehler})` : ""}`,
           feld: an ? [an.x, an.y] : feld,
         });
-      else starts.push([mitte(an.x), mitte(an.y)]);
+      else starts.push(fuss);
       // Mit Grund freigegeben (GEPRUEFT in durchgangsmitte.py): nicht melden.
       const stamm = String(KE.zustand.datei || "").replace(/\.json$/, "");
       const geprueft = KE.zustand.daten.pruefdaten?.geprueft?.durchgangsmitte || [];

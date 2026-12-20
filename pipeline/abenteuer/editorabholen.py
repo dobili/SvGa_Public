@@ -10,11 +10,12 @@ und Stand zurück: „eingearbeitet“ oder „konflikt“ (Rücklauf meldet Kon
 Danach sind die Szenen geändert wie nach jedem Rücklauf; prüfen, committen und pushen macht der
 Chat wie gewohnt (Kollisionsänderungen nur mit Urteil des Verifizierers).
 
-Zugang (Entscheidung des Hauptchats 20.12.2026): Service Token des Autors für Cloudflare Access in
-einer einzigen Kopfzeile, die der Netzwerk-Proxy der Sitzung für schach-von-grund-auf.com einsetzt
-(Access-Anwendung mit ``read_service_tokens_from_header``). Das Werkzeug kennt und schickt keinen
-Schlüssel; keine Umgebungsvariablen, nichts im Code. Ohne Proxy-Schlüssel leitet Access auf die
-Anmeldung um, und der Abruf scheitert mit einer klaren Meldung.
+Zugang (Entscheidung des Hauptchats 20.12.2026): Service Token des Autors für Cloudflare Access.
+``CF-Access-Client-Id`` kommt aus der Umgebungsvariablen ``CF_ACCESS_CLIENT_ID`` (kein Geheimnis).
+``CF-Access-Client-Secret`` setzt der Netzwerk-Proxy der Sitzung als Netzwerk-Secret für
+schach-von-grund-auf.com ein; das Werkzeug schickt dafür nur einen Platzhalter. Die Variable
+``CF_ACCESS_CLIENT_SECRET`` liest es nicht. Fehlt etwas, leitet Access auf die Anmeldung um, und der
+Abruf scheitert mit einer klaren Meldung.
 
 Aufruf: ``python -m pipeline.abenteuer.editorabholen --privat PRIVAT [--nur 4] [--trocken]
 [--ohne-bau] [--adresse URL]``. ``--trocken`` holt nur und legt die Datei ab, ohne Rücklauf und
@@ -25,6 +26,7 @@ ohne Bericht. Pins (Stufe 3) stehen als Liste im Bericht; antworten mit ``--pin 
 import argparse
 import base64
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -37,6 +39,8 @@ ADRESSE = "https://schach-von-grund-auf.com"
 PFAD = "/api/admin/editor"
 # Stände eines Pins (worker/editorpins.ts, PINSTAND).
 PINSTAND = ("offen", "beantwortet", "erledigt")
+# Platzhalter für CF-Access-Client-Secret: der Proxy setzt das Netzwerk-Secret ein.
+SECRET_PLATZHALTER = "vom-proxy-ersetzt"
 # Vorschaubilder je Bericht und Größe, wie der Worker sie annimmt (worker/editor.ts).
 BILDER_JE_BERICHT = 60
 BILD_BYTES = 1_000_000
@@ -49,12 +53,19 @@ Abruf = Callable[[str, str, dict | None], dict]
 
 
 def http_abruf(adresse: str) -> Abruf:
-    """Abruf über HTTPS; den Schlüssel für Access setzt der Proxy der Sitzung ein (siehe oben).
+    """Abruf über HTTPS mit Client-ID aus der Umgebung und Platzhalter für das Secret (siehe oben).
 
-    Sonderfall: ohne Proxy-Schlüssel antwortet Access mit einer Anmeldeseite oder 401/403, und der
-    Abruf scheitert mit einer klaren Meldung.
+    Sonderfall: ohne ID oder ohne Netzwerk-Secret antwortet Access mit einer Anmeldeseite oder
+    401/403, und der Abruf scheitert mit einer klaren Meldung.
     """
-    kopf = {"Content-Type": "application/json", "User-Agent": "svga-editorabholen"}
+    kopf = {
+        "Content-Type": "application/json",
+        "User-Agent": "svga-editorabholen",
+        # Den Wert ersetzt der Proxy durch das Netzwerk-Secret; im Code steht nie ein Schlüssel.
+        "CF-Access-Client-Secret": SECRET_PLATZHALTER,
+    }
+    if os.environ.get("CF_ACCESS_CLIENT_ID"):
+        kopf["CF-Access-Client-Id"] = os.environ["CF_ACCESS_CLIENT_ID"]
 
     def abruf(methode: str, pfad: str, koerper: dict | None) -> dict:
         daten = None if koerper is None else json.dumps(koerper).encode("utf-8")

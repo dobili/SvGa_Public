@@ -9,7 +9,10 @@
  * pipeline/wiki_spiel.py (projekt/kartenregeln aus docs/spiel/KARTENREGELN.md, code/… aus
  * docs/spiel/codefuehrer/). Zuordnung: Kollision und Tiefe → code/kollision-und-tiefe, Fahrzeuge →
  * code/verkehr-und-fahrzeuge, sonst die Kartenregeln (Abschnitt im Text genannt, etwa 10.92 für
- * Türen). Abgestimmt mit dem App-Nebenchat, der die Wiki-Adressen baut.
+ * Türen). Abgestimmt mit dem App-Nebenchat, der die Wiki-Adressen baut: Feinere Unterseiten je
+ * Abschnitt (projekt/kartenregeln/10-…/10-92-…) kommen mit seinem Zweig wiki-lesepfad; bis dahin
+ * nur Seiten, die es gibt (eine unbekannte bliebe bei „Laden …“ stehen). Der Test
+ * pipeline/tests/test_abenteuer_editorwiki.py prüft jeden Pfad hier gegen das gebaute Wiki.
  * Abhängigkeiten: panel.js (Aufruf), zustand.js (Katalog im Paket).
  */
 "use strict";

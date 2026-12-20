@@ -47,12 +47,39 @@ def geprueft() -> dict[str, list[str]]:
     }
 
 
+def reiseziele(orte: list[dict], ink: dict[str, str]) -> dict[str, list[str]]:
+    """Je Karte die Karten, auf die ein Dialog-Auslöser dort mit ``reise(Karte, Eingang)`` führt.
+
+    Warum: Die Prüfampel zählt das als Rückweg einer Gegenseite (Urteil des Verifizierers
+    20.12.2026, Fähre: relingHeck, relingBug). Gleiche Suche wie die Weltkarte (weltkarte.knotentext,
+    Sprünge bis zur Tiefe 4). Ein Auslöser ohne ``karte`` gilt für alle Karten seines Orts.
+    Beispiel: siliconBay.faehre → ["siliconBay.hafen", …].
+    """
+    from pipeline.abenteuer.weltkarte import REISE, knotentext
+
+    ziele: dict[str, set[str]] = {}
+    for ort in orte:
+        karten = [k["kennung"] for k in ort.get("karten", [])]
+        for regel in ort.get("ausloeser", []):
+            if not regel.get("dialog"):
+                continue
+            datei, _, knoten = regel["dialog"].partition(".")
+            treffer = {k for k, _ in REISE.findall(knotentext(ink, datei, knoten))}
+            for karte in [regel["karte"]] if regel.get("karte") else karten:
+                ziele.setdefault(karte, set()).update(treffer)
+    return {k: sorted(v) for k, v in sorted(ziele.items()) if v}
+
+
 def pruefdaten() -> dict:
-    """Prüfdaten für das Editorpaket (Proportionen, Ränder der Fußmatten, geprüfte Ausnahmen)."""
+    """Prüfdaten für das Editorpaket (Proportionen, Fußmatten, geprüfte Ausnahmen, Reisen)."""
     return {
         "masse": fussmatte.lade_masse(),
         "proportionen": proportionsdaten(proportionen.lade_katalog(), proportionen.lade_hoehen()),
         "geprueft": geprueft(),
+        "reisen": reiseziele(
+            json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"],
+            {p.stem: p.read_text(encoding="utf-8") for p in (INHALTE / "dialoge" / "de").glob("*.ink")},
+        ),
     }
 
 

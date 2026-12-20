@@ -16,6 +16,9 @@ Edge, ohne Installation und ohne Internet.
 5. Ein Chat holt sie ab (`python -m pipeline.abenteuer.editorabholen --privat PRIVAT`), schreibt
    die Karten zurück und legt Bericht und Vorschaubilder dazu. Der Stand wird „eingearbeitet“
    oder „Konflikt“ (die Karte wurde inzwischen anders geändert; der Bericht nennt sie).
+   Der Chat meldet sich dafür mit dem Service Token beim Dashboard an. Die Client-ID steht in der
+   Umgebung, das Secret trägst du einmal im sicheren Formular der Umgebung ein (Netzwerk-Secret für
+   schach-von-grund-auf.com); im Chat und im Repository steht es nie.
 
 Die Bilder des Editors sind nur nach der Anmeldung erreichbar, wie das ganze Dashboard.
 

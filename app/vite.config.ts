@@ -150,7 +150,10 @@ function liesTeil(name: string, sprache: Seitensprache): string {
   if (!teilImBau(name, BETA_BAU, FASSUNG)) return "";
   const eigen = new URL(`${name}.${sprache}.html`, TEILE);
   const datei = existsSync(eigen) ? eigen : new URL(`${name}.html`, TEILE);
-  return readFileSync(datei, "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
+  // Bausteine dürfen Bausteine enthalten (seit 20.12.2026: der E-Book-Knopf in der Kaufkarte).
+  return readFileSync(datei, "utf8")
+    .replace(/^<!--[\s\S]*?-->\s*/, "")
+    .replace(/<!-- teil: ([a-z]+) -->/g, (_ganz, innen: string) => liesTeil(innen, sprache));
 }
 
 /** Ordner der statischen Dateien; die Werbebilder kopiert skripte/kopiere-werbebilder.mjs hinein. */

@@ -1,23 +1,39 @@
 <!--
   Baustein „E-Book-Kauf“ (deutsch, nur Beta; betateile.ts): das E-Book (EPUB) direkt beim Autor
-  über Payhip (Wunsch des Autors, 19.12.2026). Nur ein Link, kein Skript von Payhip: Die Seite
-  lädt weiter nichts von fremden Servern (Datenschutz „Keine eingebundenen Inhalte“, CSP); erst
-  der Klick führt zu Payhip, wo bezahlt und heruntergeladen wird. Preis und Produktlink stehen in
-  de.json (startseite.ebook.*). Der Preis muss dem E-Book-Preis bei allen anderen Händlern
-  gleichen (Buchpreisbindung je Ausgabe). Abgeholt wird das Buch mit persönlichem Vermerk auf
-  /ebook/ (worker/ebook.ts, weicher Kopierschutz, Wunsch des Autors 19.12.2026).
+  über Payhip (Wunsch des Autors, 19.12.2026). Seit 20.12.2026 (Wunsch des Autors: „einfach einen
+  E-Book-Knopf mit einem Info-Symbol statt des langen Abschnitts“) ein dritter Eintrag in der
+  Liste der Kaufkarte (buchkauf.de.html) mit Info-Knopf daneben; die Erklärung öffnet sich als
+  Popover (natives HTML, kein Skript). Nur Links, kein Skript von Payhip: Erst der Klick führt zu
+  Payhip (Datenschutz, CSP). Preis und Produktlink in de.json (startseite.ebook.*); der Preis muss
+  dem E-Book-Preis bei allen anderen Händlern gleichen (Buchpreisbindung je Ausgabe). Abgeholt
+  wird das Buch mit persönlichem Vermerk auf /ebook/ (worker/ebook.ts).
 -->
-<section class="karte" aria-labelledby="ebook-titel" data-testid="ebook">
-  <h2 id="ebook-titel" class="karte-titel">{{startseite.ebook.titel}}</h2>
-  <p>{{startseite.ebook.text}}</p>
-  <p class="ebook-preis"><strong>{{startseite.ebook.preis}}</strong></p>
-  <a
-    class="knopf-haupt ebook-kaufen"
-    href="{{startseite.ebook.link}}"
-    rel="noopener"
-    data-testid="ebook-kaufen"
+<li class="shop-mit-info" data-testid="ebook">
+  <a class="shop" href="{{startseite.ebook.link}}" rel="noopener" data-testid="ebook-kaufen"
     >{{startseite.ebook.kaufen}}</a
   >
-  <p class="hinweis">{{startseite.ebook.hinweis}}</p>
-  <p><a href="/ebook/" data-testid="ebook-abholen-link">{{startseite.ebook.abholen}}</a></p>
-</section>
+  <button
+    class="shop-info"
+    type="button"
+    popovertarget="ebook-info"
+    aria-label="{{startseite.ebook.info}}"
+    title="{{startseite.ebook.info}}"
+    data-testid="ebook-info"
+  >
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+      <line x1="12" y1="11" x2="12" y2="17" stroke="currentColor" stroke-width="2" />
+      <circle cx="12" cy="7.5" r="1.3" fill="currentColor" />
+    </svg>
+  </button>
+  <div id="ebook-info" class="ebook-info" popover aria-labelledby="ebook-titel">
+    <h3 id="ebook-titel" class="karte-titel">{{startseite.ebook.titel}}</h3>
+    <p>{{startseite.ebook.text}}</p>
+    <p class="ebook-preis"><strong>{{startseite.ebook.preis}}</strong></p>
+    <p class="hinweis">{{startseite.ebook.hinweis}}</p>
+    <p><a href="/ebook/" data-testid="ebook-abholen-link">{{startseite.ebook.abholen}}</a></p>
+    <button class="knopf-zweit" type="button" popovertarget="ebook-info" popovertargetaction="hide">
+      {{startseite.ebook.schliessen}}
+    </button>
+  </div>
+</li>

@@ -96,9 +96,8 @@
   text-align: center;
 }
 
-/* Kaufknopf des E-Books (teile/ebookkauf.html, nur Beta): ein Link im Stil des Hauptknopfs. */
-.chessfare-download .knopf-haupt,
-.ebook-kaufen {
+/* Download-Knopf der Spielseite Chessfare: ein Link im Stil des Hauptknopfs. */
+.chessfare-download .knopf-haupt {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -132,4 +131,46 @@
 }
 .ebook-meldung.fehler {
   font-weight: 600;
+}
+
+/* E-Book in der Kaufkarte (teile/ebookkauf.html, nur Beta, 20.12.2026): Eintrag wie die Shops,
+   rechts daneben ein runder Info-Knopf; die Erklärung als Popover über der Seite. */
+.shop-mit-info {
+  display: flex;
+  gap: var(--raster);
+}
+.shop-mit-info .shop {
+  flex: 1;
+}
+.shop-info {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tippflaeche);
+  min-height: var(--tippflaeche);
+  border: 1px solid var(--linie-stark);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+  cursor: pointer;
+}
+.ebook-info {
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: calc(var(--raster) * 2);
+  border: 1px solid var(--linie-stark);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+}
+.ebook-info::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+.ebook-info .knopf-zweit {
+  width: 100%;
+}
+.ebook-info:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) * 1.5);
 }

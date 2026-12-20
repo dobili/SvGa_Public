@@ -15,6 +15,8 @@ Eine Belebung ist ein Eintrag in ``belebung`` mit ``typ`` statist oder tier. Ein
 import json
 from pathlib import Path
 
+from pipeline.abenteuer.laufpunkte import lies_punkte
+
 TEXTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "texte" / "de.json"
 # Mindestzahlen je Außenkarte: (Statisten, davon ansprechbar, Tiere)
 STADT = (12, 6, 4)
@@ -93,8 +95,10 @@ SITZZUSTAENDE = {"sitzstuhl", "sitzboden", "liegt"}
 
 
 def _standfelder(b: dict) -> list[tuple[int, int]]:
-    """Startfeld und, falls angegeben, die Wegpunkte ``von`` und ``bis`` („26,4“) einer Belebung."""
+    """Startfeld und, falls angegeben, die Wegpunkte ``von`` und ``bis`` („26,4“) einer Belebung,
+    dazu die Punkte von ``weg`` (Mehrpunktweg, laufpunkte.py, seit 20.12.2026)."""
     felder = [tuple(b["feld"])]
+    felder += list(lies_punkte(b.get("eigenschaften", {}).get("weg")) or ())
     for schluessel in ("von", "bis"):
         wert = b.get("eigenschaften", {}).get(schluessel)
         if isinstance(wert, str) and "," in wert:

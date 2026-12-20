@@ -9,6 +9,7 @@
  * Beispiel: Eine Theke 48 × 32 auf (32, 48) sperrt die Kacheln (2..4, 4), ihre oberste Reihe
  * (2..4, 3) bleibt frei, weil man hinter hohen Möbeln durchgehen kann.
  */
+import { liesWeg } from "./laufweg";
 import { feinsperrenAus, kachelnMitFeinsperre, moebelRechtecke } from "./feinsperren";
 import { geformtAusObjekt } from "./moebelform";
 import { istSitzmoebel } from "./sitzplatz";
@@ -64,10 +65,15 @@ export function hatKollision(
   return typeof wert === "boolean" ? wert : undefined;
 }
 
-/** Ein Statist, der an seinem Fleck bleibt (ohne Strecke oder `von` gleich `bis`). */
+/**
+ * Ein Statist, der an seinem Fleck bleibt (ohne Strecke oder `von` gleich `bis`); mit Mehrpunktweg
+ * (`weg`, laufweg.ts) läuft er, sobald zwei Punkte verschieden sind.
+ */
 function stehtFest(o: { readonly type?: string; readonly properties?: readonly Eigenschaft[] }) {
   if (o.type !== "statist") return false;
   const wert = (n: string) => o.properties?.find((e) => e.name === n)?.value;
+  const weg = liesWeg(typeof wert("weg") === "string" ? String(wert("weg")) : undefined);
+  if (weg) return new Set(weg.map((p) => `${p.x},${p.y}`)).size < 2;
   return wert("von") === wert("bis");
 }
 

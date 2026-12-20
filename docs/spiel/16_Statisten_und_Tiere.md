@@ -17,6 +17,10 @@ legt die Mindestzahlen fest, und der Kartenbauer prüft sie.
   Tageszeit (`wann`), Tiere mit Verhalten:
   - `fliegen`, `sitzen`, `ausweichen`, `folgen`;
   - `flitzen`, `schwimmen`, `rennen`, `schlafen`.
+- Seit 20.12.2026 (Freigabe des Autors) kann ein Statist statt `von` und `bis` einen Weg mit
+  mehreren Punkten haben: `weg` („3,41 30,41 30,48“), `wegart` (`hin_zurueck`, `runde`, `durch`)
+  und `halt` („30,41:5“). Format und Regeln: `inhalte/abenteuer/szenen/README.md` (Belebung);
+  App `oberwelt/laufweg.ts`, Prüfungen `statistenweg` und `laufbahn` über `laufpunkte.py`.
 - **Die App zeichnet sie noch nicht** (`oberwelt/szene.ts` überspringt `statist` und `tier`).
   Deshalb wirken die Karten leer. Das ändert Runde 7 (Abschnitt 5).
 - Statisten können noch nichts sagen. Neu ist `eigenschaften.sagt` mit einem Textschlüssel.

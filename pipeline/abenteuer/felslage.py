@@ -16,6 +16,7 @@ from typing import NamedTuple
 
 from pipeline.abenteuer.kartenbau import GESPERRT, K, platziere, raster, sperrfelder
 from pipeline.abenteuer.klippenrolle import WAND
+from pipeline.abenteuer.laufpunkte import lies_punkte
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 # Umkreis (Felder) um Figuren, um Auslöser (man muss sie erreichen, oft an der Kante: Aussicht)
@@ -52,12 +53,15 @@ def _geschuetzt(szene: dict) -> set[tuple[int, int]]:
         x, y = eintrag["feld"]
         felder.add((x, y))
         eigen = eintrag.get("eigenschaften", {})
-        if "von" in eigen and "bis" in eigen:
-            (x0, y0), (x1, y1) = _feld(eigen["von"]), _feld(eigen["bis"])
+        punkte = lies_punkte(eigen.get("weg"))  # Mehrpunktweg (laufpunkte.py), sonst von und bis
+        if not punkte and "von" in eigen and "bis" in eigen:
+            punkte = (_feld(eigen["von"]), _feld(eigen["bis"]))
+        if punkte:
+            xs, ys = [p[0] for p in punkte], [p[1] for p in punkte]
             felder |= {
                 (a, b)
-                for a in range(min(x0, x1) - ABSTAND_LAUFWEG, max(x0, x1) + ABSTAND_LAUFWEG + 1)
-                for b in range(min(y0, y1) - ABSTAND_LAUFWEG, max(y0, y1) + ABSTAND_LAUFWEG + 1)
+                for a in range(min(xs) - ABSTAND_LAUFWEG, max(xs) + ABSTAND_LAUFWEG + 1)
+                for b in range(min(ys) - ABSTAND_LAUFWEG, max(ys) + ABSTAND_LAUFWEG + 1)
             }
     felder |= {tuple(f) for f in szene.get("sperren", [])}
     moebel = lade_moebel()

@@ -27,7 +27,7 @@
 
   /**
    * Kopien der Markierungen eine Kachel rechts daneben (ein Übergang über zwei Kacheln, ein
-   * zweiter Statist). Bei Belebung wandert der Laufweg (von, bis) mit. Ausgabe: neue uids.
+   * zweiter Statist). Bei Belebung wandert der Laufweg (von, bis oder weg) mit. Ausgabe: neue uids.
    * Aufruf nur innerhalb von KE.schritt (bearbeiten.js, KE.dupliziere).
    */
   KE.kopiereMarkierungen = function (szene, auswahl) {
@@ -37,7 +37,9 @@
       kopie.feld = [t.eintrag.feld[0] + 1, t.eintrag.feld[1]];
       kopie._uid = KE.neueUid();
       const eig = kopie.eigenschaften;
-      if (t.liste === "belebung" && eig)
+      if (t.liste === "belebung" && eig?.weg)
+        KE.verschiebeLaufweg(kopie, 1, 0); // laufpunkte.js
+      else if (t.liste === "belebung" && eig)
         for (const k of ["von", "bis"]) if (k in eig) eig[k] = feldtextPlus(eig[k], 1);
       (szene[t.liste] ??= []).push(kopie);
       neu.push(kopie._uid);

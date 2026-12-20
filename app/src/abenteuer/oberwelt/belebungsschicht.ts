@@ -321,11 +321,12 @@ export class Belebungsschicht {
         py > sicht.y - RAND * k &&
         py < sicht.bottom + RAND * k;
       const ruht = this.ruhende.has(d.v.name);
-      d.sprite.setVisible(nah && !ruht);
-      if (ruht && d.sperre?.body instanceof Phaser.Physics.Arcade.StaticBody)
+      if (nah && !ruht && !belebungStill()) schritt(d.b, d.v, dt, umgebung);
+      const fort = d.b.fort !== undefined; // „durch“: hinausgegangen, bis sie wiederkommt (laufweg.ts)
+      d.sprite.setVisible(nah && !ruht && !fort);
+      if ((ruht || fort) && d.sperre?.body instanceof Phaser.Physics.Arcade.StaticBody)
         d.sperre.body.enable = false;
-      if (!nah || ruht) continue;
-      if (!belebungStill()) schritt(d.b, d.v, dt, umgebung);
+      if (!nah || ruht || fort) continue;
       this.zeige(d);
       this.schalteSperre(d, held);
     }
@@ -342,8 +343,7 @@ export class Belebungsschicht {
     const fliegt = d.v.verhalten === "fliegen" || d.b.fliegt === true; // auch aufgeflogen
     d.sprite.setDepth(fliegt ? FLUGTIEFE : (d.tiefe ?? statistentiefe(d, this.lagen.tiefen, k)));
     if (!d.bogen) return;
-    // Statisten mit Verhalten „rennen“ (Kinder zwischen den Fahnen) rennen auch im Bild; Tiere mit
-    // eigenen Schwimmbildern schwimmen mit ihnen (tiere.ts).
+    // „rennen“ (Kinder an den Fahnen) rennt auch im Bild, Schwimmbilder schwimmen (tiere.ts).
     const schwimmt = d.tier !== undefined && mitSchwimmbildern(d.tier, d.v.verhalten);
     const flug = fliegt && d.tier?.flugreihe != null; // eigene Flugreihe (Gans, S3)
     const gang = gangname(schwimmt, flug, d.v.verhalten === "rennen");

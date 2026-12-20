@@ -17,6 +17,10 @@ Geprüft werden alle Szenen, jede Fassung für sich (zuerst die Wege, seit 24.11
 Städte). Wo kein Rand frei war (Briefträgerin Riverton, Postbotin Lockport), ist die Strecke kürzer
 und liegt an einer breiten, ruhigeren Stelle. Dauertest (pipeline/tests): „0 Befunde“.
 
+Seit 20.12.2026 auch Wege mit mehreren Punkten (``weg``, laufpunkte.py, gemeinsam mit
+statistenweg.py): jeder Abschnitt zählt mit seiner eigenen Querrichtung; ``--beheben`` verschiebt
+nur Wege aus ``von`` und ``bis`` (Punktlisten legt man im Karteneditor um).
+
 Ablauf (im Hauptordner): python -m pipeline.abenteuer.laufbahn [--beheben] [--muster MUSTER]
 """
 
@@ -29,6 +33,7 @@ from pathlib import Path
 from pipeline.abenteuer.durchgang import gesperrte_felder
 from pipeline.abenteuer.figurensperre import erreichbar
 from pipeline.abenteuer.kartenbau import INHALTE, platziere, raster
+from pipeline.abenteuer.laufpunkte import Laufweg, abschnitte, laufweg
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 SCHMAL = 4  # höchstens so breit (in Kacheln) zählt ein Pfad als schmal
@@ -57,11 +62,13 @@ class Befund:
     bis: Feld
     mitten: list[Feld]
     verschiebung: Feld | None  # Vorschlag (dx, dy) oder None, wenn keine passt
+    punkte: tuple[Feld, ...] = ()  # alle Punkte bei einem Mehrpunktweg
 
     def text(self) -> str:
         vorschlag = f", Vorschlag: um {self.verschiebung} verschieben" if self.verschiebung else ""
+        strecke = "–".join(str(p) for p in self.punkte) if self.punkte else f"{self.von}–{self.bis}"
         return (
-            f"{self.szene}: {self.name} {self.von}–{self.bis} läuft auf {len(self.mitten)} Feldern mitten "
+            f"{self.szene}: {self.name} {strecke} läuft auf {len(self.mitten)} Feldern mitten "
             f"auf einem Pfad von höchstens {SCHMAL} Kacheln (etwa {self.mitten[0]}){vorschlag}"
         )
 
@@ -69,7 +76,7 @@ class Befund:
 def feld_aus(text: str) -> Feld:
     """„17,75“ → (17, 75)."""
     x, y = (int(t) for t in str(text).split(","))
-    return x, y
+    return x, y  # wie laufpunkte.feld_aus, hier mit Fehler statt None (nur für Tests und --beheben)
 
 
 def strecke(von: Feld, bis: Feld) -> list[Feld]:
@@ -129,22 +136,27 @@ def verschiebung(von: Feld, bis: Feld, frei: set[Feld]) -> Feld | None:
     return None
 
 
+def mitten_im_weg(w: Laufweg, frei: set[Feld]) -> list[Feld]:
+    """Felder aller Abschnitte, die mitten auf einem schmalen Pfad liegen (je mit eigener Querrichtung)."""
+    gesehen: dict[Feld, None] = {}
+    for a, b in abschnitte(w):  # gerade Linie: Rückwege ergeben dieselben Felder
+        gesehen.update(dict.fromkeys(mitten(strecke(a, b), quer(a, b), frei)))
+    return list(gesehen)
+
+
 def pruefe_szene(name: str, szene: dict, moebel: dict) -> list[Befund]:
     """Befunde einer Szene."""
-    laeufer = [
-        b
-        for b in szene.get("belebung", [])
-        if b.get("typ") == "statist" and (e := b.get("eigenschaften", {})).get("von") and e.get("bis")
-    ]
-    laeufer = [b for b in laeufer if b["eigenschaften"]["von"] != b["eigenschaften"]["bis"]]
+    laeufer = [w for b in szene.get("belebung", []) if (w := laufweg(b))]
     if not laeufer:
         return []
     frei, befunde = freie_felder(szene, moebel), []
-    for b in laeufer:
-        von, bis = feld_aus(b["eigenschaften"]["von"]), feld_aus(b["eigenschaften"]["bis"])
-        auf = mitten(strecke(von, bis), quer(von, bis), frei)
-        if len(auf) >= MINDEST and (name, b["name"]) not in GEPRUEFT:
-            befunde.append(Befund(name, b["name"], von, bis, auf, verschiebung(von, bis, frei)))
+    for w in laeufer:
+        auf = mitten_im_weg(w, frei)
+        if len(auf) < MINDEST or (name, w.name) in GEPRUEFT:
+            continue
+        von, bis = w.punkte[0], w.punkte[-1]
+        vorschlag = None if w.mehrpunkt else verschiebung(von, bis, frei)
+        befunde.append(Befund(name, w.name, von, bis, auf, vorschlag, w.punkte if w.mehrpunkt else ()))
     return befunde
 
 

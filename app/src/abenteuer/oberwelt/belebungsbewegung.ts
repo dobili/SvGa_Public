@@ -13,10 +13,11 @@ import type { Belebung, Feld, Tierverhalten } from "./belebung";
 import { RUHENDE_SCHEU, fliehtInRuhe, type Tierangabe } from "./scheutiere";
 import { auffliegen, fliegtAuf, type Flug } from "./auffliegen";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
+import { fortGeht, pauseNachAnkunft, umkehrziel, wegziel, type Wegstand } from "./laufweg";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
 /** Zustand eines bewegten Statisten oder Tiers; Kachelkoordinaten, die Mitte ist ganzzahlig. */
-export interface Bewegung extends Flug {
+export interface Bewegung extends Flug, Wegstand {
   x: number;
   y: number;
   richtung: Richtung;
@@ -246,14 +247,6 @@ function geheZu(b: Bewegung, ziel: Feld, weite: number): boolean {
   return abstand(b, ziel) <= ANGEKOMMEN;
 }
 
-/** Das nächste Ziel des Laufwegs (von ↔ bis); null, wenn von und bis dasselbe Feld sind. */
-function naechstesWegziel(b: Bewegung, von: Feld, bis: Feld): Feld | null {
-  if (von.x === bis.x && von.y === bis.y) return null;
-  const ziel = b.zumBis ? bis : von;
-  b.zumBis = !b.zumBis;
-  return ziel;
-}
-
 /** Folgen (Hund, Katze): nachlaufen, wenn der Held nah ist, aber nur ein paar Kacheln. */
 function folge(b: Bewegung, u: Umgebung): void {
   const weit = abstand(b, u.held);
@@ -265,8 +258,7 @@ function folge(b: Bewegung, u: Umgebung): void {
 /** Scheu: Kommt der Held zu nah, wegfliegen (fliegen) oder weglaufen (ausweichen, flitzen). */
 function scheue(b: Bewegung, v: Belebung, g: Gangart, u: Umgebung): void {
   if (g.scheu === 0 || b.flieht || abstand(b, u.held) >= g.scheu) return;
-  const ziel =
-    v.verhalten === "fliegen" ? naechstesWegziel(b, v.von, v.bis) : fluchtziel(b, g.flucht, u);
+  const ziel = v.verhalten === "fliegen" ? wegziel(b, v) : fluchtziel(b, g.flucht, u);
   if (!ziel) return;
   b.ziel = ziel;
   b.flieht = true;
@@ -288,11 +280,11 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
   // Sprechblase schloss sich mitten im Satz (Statist im Bergladen, 20.11.2026; auf langsamen
   // Geräten öfter, weil ein Bild dort weiter rückt). Auf der Flucht hört niemand zu.
   if (!b.flieht && hoertZu(b, v, dt, u)) return;
+  if (fortGeht(b, v.weg, dt)) return; // „durch“: fort, bis die Figur am Anfang wiederkommt
   if (!b.ziel) {
     b.pause -= dt;
     if (b.pause > 0 || g.tempo === 0) return;
-    b.ziel =
-      v.typ === "tier" && v.verhalten === "folgen" ? null : naechstesWegziel(b, v.von, v.bis);
+    b.ziel = v.typ === "tier" && v.verhalten === "folgen" ? null : wegziel(b, v);
     if (!b.ziel) b.pause = zufallspause(g, u.zufall);
     return;
   }
@@ -304,7 +296,7 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
     if (b.wartet >= WARTEN_HOECHSTENS) {
       b.wartet = 0;
       [b.flieht, b.verscheucht] = [false, false];
-      b.ziel = naechstesWegziel(b, v.von, v.bis);
+      b.ziel = umkehrziel(b, v);
       // Gleich umdrehen: Mit dem alten Blick stünde der Held weiter „im Weg“.
       if (b.ziel) geheZu(b, b.ziel, UMDREHEN);
     }
@@ -316,10 +308,11 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
   const angekommen = geheZu(b, b.ziel, eile * dt);
   if (v.verhalten === "folgen") b.gefolgt += abstand(vorher, b);
   if (!angekommen) return;
+  const weg = b.flieht || b.verscheucht ? undefined : v.weg; // nach der Flucht: Zufallspause
   b.ziel = null;
   b.flieht = false;
   b.verscheucht = false;
-  b.pause = zufallspause(g, u.zufall);
+  b.pause = pauseNachAnkunft(b, weg, zufallspause(g, u.zufall), u.zufall);
 }
 
 /** Steht der Statist oder das Tier gerade (für Standbild und Sperre)? */

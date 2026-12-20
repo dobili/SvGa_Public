@@ -91,6 +91,16 @@ nachträgliches Möblieren:
     `app/src/abenteuer/oberwelt/statistenrollen.json` (`historisch` auf Erinnerungskarten, `kind`,
     `werk` …). `bild` nur für eigene Figuren (`otis`), nicht mehr `statist-NN`. Wer sitzt, braucht
     `sitzt` mit der Blickrichtung; „sitzt“ im `tun` allein genügt nicht (`tunplatz` listet die Fälle).
+  - Laufwege mit mehreren Punkten (Freigabe des Autors 20.12.2026; App `oberwelt/laufweg.ts`,
+    Pipeline `laufpunkte.py`, Editor `laufpunkte.js`): `weg` = Punkte „x,y“ mit Leerzeichen
+    („3,41 30,41 30,48“, mindestens zwei), `wegart` = `hin_zurueck` (Vorgabe), `runde` (vom letzten
+    Punkt zum ersten weiter) oder `durch` (am letzten Punkt geht die Figur fort und kommt nach 20 bis
+    40 Sekunden am ersten wieder; der letzte Punkt liegt am Kartenrand oder höchstens ein Feld neben
+    einem Übergang oder Durchgang), `halt` = Pausen „x,y:Sekunden“ an Punkten des Wegs. Zwischen zwei
+    Punkten geht die App erst waagerecht, dann senkrecht (keine Wegsuche); Pausen an den Enden 2 bis
+    6 Sekunden, an Zwischenpunkten keine, außer mit `halt`. `von` und `bis` bleiben als erster und
+    letzter Punkt stehen; ohne `weg` gilt `von` ↔ `bis` wie bisher. Nur für Statisten, die nicht sitzen
+    oder liegen; `statistenweg` und `laufbahn` prüfen jeden Abschnitt und das Format.
   - Tiere: `"typ": "tier"` mit `verhalten` (`sitzen`, `fliegen`, `ausweichen`, `flitzen`, `folgen`,
     `rennen`, `schwimmen`, `schlafen`).
 - **Auslöser** und Figuren behalten ihre Namen aus orte.json; Übergänge anderer Karten zeigen auf sie.

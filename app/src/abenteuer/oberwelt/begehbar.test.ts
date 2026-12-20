@@ -136,3 +136,31 @@ describe("Sitzende sperren die Kachel über sich (Angleichung an die Szene, 18.1
     expect(sperrkacheln(k, { stuhl: STUHL }, KACHEL, false).has("1,1")).toBe(false);
   });
 });
+
+describe("Statisten mit Laufweg sperren nicht fest (laufweg.ts, Freigabe 20.12.2026)", () => {
+  const karte = (eigenschaften: Record<string, string>): Tiledkarte => ({
+    width: 4,
+    height: 3,
+    layers: [
+      {
+        type: "objectgroup",
+        objects: [
+          {
+            name: "jogger",
+            type: "statist",
+            x: 16,
+            y: 16,
+            properties: Object.entries(eigenschaften).map(([name, value]) => ({ name, value })),
+          },
+        ],
+      },
+    ],
+  });
+  const frei = (k: Tiledkarte) => begehbar(k, sperrkacheln(k, {}, 16))(1, 1);
+
+  it("ein Mehrpunktweg mit verschiedenen Punkten läuft, auch wenn von gleich bis ist", () => {
+    expect(frei(karte({ weg: "1,1 3,1 1,1", von: "1,1", bis: "1,1" }))).toBe(true);
+    expect(frei(karte({ von: "1,1", bis: "1,1" }))).toBe(false);
+    expect(frei(karte({ weg: "1,1 1,1" }))).toBe(false);
+  });
+});

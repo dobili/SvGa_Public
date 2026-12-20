@@ -7,11 +7,11 @@
  * Katalog (inhalte/abenteuer/moebel/*.json) und in den Regeln; hier steht sie am Objekt.
  * Wiki-Adressen: /admin/?wiki=spiel&seite=… (app/src/admin/wikiadresse.ts); die Seiten erzeugt
  * pipeline/wiki_spiel.py (projekt/kartenregeln aus docs/spiel/KARTENREGELN.md, code/… aus
- * docs/spiel/codefuehrer/). Zuordnung: Kollision und Tiefe → code/kollision-und-tiefe, Fahrzeuge →
- * code/verkehr-und-fahrzeuge, sonst die Kartenregeln (Abschnitt im Text genannt, etwa 10.92 für
- * Türen). Abgestimmt mit dem App-Nebenchat, der die Wiki-Adressen baut: Feinere Unterseiten je
- * Abschnitt (projekt/kartenregeln/10-…/10-92-…) kommen mit seinem Zweig wiki-lesepfad; bis dahin
- * nur Seiten, die es gibt (eine unbekannte bliebe bei „Laden …“ stehen). Der Test
+ * docs/spiel/codefuehrer/, rezepte/…). Zuordnung: je Art ihre Seite der Kartenregeln (Türen
+ * 10.92, Möbel 10.93, Natur 6, Straßenmöbel 5, sonst Katalog 7), Fahrzeuge → code/verkehr-und-
+ * fahrzeuge; dazu immer „Kollision anpassen“ (rezepte/kollision) und die Zeichentiefe der
+ * Anleitung. Abgestimmt mit dem App-Nebenchat, der die Wiki-Seiten baut (Zweig wiki-lesepfad, seit
+ * 0.4.7 auf beta). Eine unbekannte Seite bliebe im Wiki bei „Laden …“ stehen; der Test
  * pipeline/tests/test_abenteuer_editorwiki.py prüft jeden Pfad hier gegen das gebaute Wiki.
  * Abhängigkeiten: panel.js (Aufruf), zustand.js (Katalog im Paket).
  */
@@ -19,19 +19,44 @@
 
 (function (KE) {
   const WIKI = "/admin/?wiki=spiel&seite=";
-  const KARTENREGELN = "projekt/kartenregeln";
-  const KOLLISION = "code/kollision-und-tiefe";
+  // Pfade ganz ausgeschrieben: pipeline/tests/test_abenteuer_editorwiki.py prüft jeden gegen das Wiki.
+  const TUEREN =
+    "projekt/kartenregeln/10-regeln-aus-der-rueckmeldung-des-autors-zu-runde-4-9-11-2026/10-92-tueren-in-menschengroesse-autor-16-11-2026";
+  const MOEBELMASS =
+    "projekt/kartenregeln/10-regeln-aus-der-rueckmeldung-des-autors-zu-runde-4-9-11-2026/10-93-moebel-im-mass-der-figur-20-11-2026";
+  const NATUR = "projekt/kartenregeln/6-natur-und-wasser";
+  const AUSSEN = "projekt/kartenregeln/5-aussen-strassen-wege-grundstuecke";
+  const KATALOG = "projekt/kartenregeln/7-bilder-katalog";
   const VERKEHR = "code/verkehr-und-fahrzeuge";
-  /** Abschnitt der Kartenregeln je Art (docs/spiel/KARTENREGELN.md). */
-  const ABSCHNITT = {
-    tuer: "10.92 Türen in Menschengröße",
-    stuhl: "10.93 Möbel im Maß der Figur",
-    bank: "10.93 Möbel im Maß der Figur",
-    tisch: "10.93 Möbel im Maß der Figur",
-    theke: "10.93 Möbel im Maß der Figur",
-    bett: "10.93 Möbel im Maß der Figur",
-    schrank: "10.93 Möbel im Maß der Figur",
-    regal: "10.93 Möbel im Maß der Figur",
+  /** „So passt du die Kollision eines Objekts an“ (für Laien verständlicher als die Regel). */
+  const KOLLISION = "rezepte/kollision";
+  /** Heldenprobe und Zeichentiefe in der Anleitung des Editors. */
+  const TIEFE = "projekt/karteneditor/6c-heldenprobe-und-zeichentiefe";
+  /** Regelseite je Art (docs/spiel/KARTENREGELN.md); sonst der Katalog (Abschnitt 7). */
+  const SEITE_JE_ART = {
+    tuer: [TUEREN, "Türen in Menschengröße (10.92)"],
+    ...Object.fromEntries(
+      [
+        "stuhl",
+        "bank",
+        "tisch",
+        "theke",
+        "tresen",
+        "bett",
+        "schrank",
+        "regal",
+        "buecherregal",
+        "lampe",
+        "stand",
+      ].map((art) => [art, [MOEBELMASS, "Möbel im Maß der Figur (10.93)"]]),
+    ),
+    ...Object.fromEntries(
+      ["baum", "busch", "zaun", "pflanze", "blume", "wasser"].map((art) => [
+        art,
+        [NATUR, "Natur und Wasser (6)"],
+      ]),
+    ),
+    strassenmoebel: [AUSSEN, "Außen, Straßen, Wege (5)"],
   };
 
   /** Ein Link auf eine Seite des Wikis (neuer Tab, das Dashboard öffnet die Seite). */
@@ -91,15 +116,12 @@
     if (m.begehbar_grund) zeile("Grund", m.begehbar_grund);
     const links = KE.el("div", "wikilinks");
     const fahrzeug = /fahrzeug/i.test(m.kategorie || "") || m.art === "fahrzeug";
-    links.append(wikilink(KOLLISION, "Wiki: Kollision und Tiefe"), " · ");
-    links.append(
-      fahrzeug
-        ? wikilink(VERKEHR, "Wiki: Verkehr und Fahrzeuge")
-        : wikilink(
-            KARTENREGELN,
-            `Wiki: Kartenregeln${ABSCHNITT[m.art] ? ` (${ABSCHNITT[m.art]})` : ""}`,
-          ),
-    );
+    const [seite, titel] = fahrzeug
+      ? [VERKEHR, "Verkehr und Fahrzeuge"]
+      : SEITE_JE_ART[m.art] || [KATALOG, "Bilder und Katalog (7)"];
+    links.append(wikilink(seite, `Wiki: ${titel}`), " · ");
+    links.append(wikilink(KOLLISION, "Wiki: Kollision anpassen"), " · ");
+    links.append(wikilink(TIEFE, "Wiki: Zeichentiefe"));
     box.append(links);
     ziel.append(box);
   };

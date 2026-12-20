@@ -12,6 +12,7 @@
 import { useEffect, useState } from "react";
 import { ladeEinsendungen, type Einsendung } from "./schnittstelle";
 import { Markdown } from "./Markdown";
+import { bloecke } from "./markdown";
 import { KARTENTEXTE } from "./kartentexte";
 import { mit, zeitText } from "./texte";
 
@@ -32,7 +33,7 @@ function Einsendungszeile({ e }: { e: Einsendung }) {
       {offen ? (
         <div>
           {e.bericht ? (
-            <Markdown text={e.bericht} />
+            <Markdown bloecke={bloecke(e.bericht)} />
           ) : (
             <p className="admin-leise">{KARTENTEXTE.ohneBericht}</p>
           )}

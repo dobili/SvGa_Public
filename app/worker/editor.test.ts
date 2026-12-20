@@ -138,6 +138,60 @@ describe("Karteneditor im Dashboard", () => {
     }
   });
 
+  it("Pins: mit der Einsendung abgelegt, Foto nur hinter Access, Antwort des Chats", async () => {
+    const env = testumgebung({ ACCESS_TEAM: TEAM, ACCESS_AUD: AUD });
+    const kopf = await zugangskopf();
+    const foto = `data:image/png;base64,${btoa(String.fromCharCode(0x89, 0x50, 0x4e, 0x47))}`;
+    const pin = {
+      id: "p1",
+      datei: "maple-falls-diner.json",
+      x: 40,
+      y: 72,
+      text: "Tisch zu hoch?",
+      foto,
+    };
+    const schicke = (pins: unknown[]) =>
+      rufe(env, "/api/admin/editor", {
+        method: "POST",
+        headers: kopf,
+        body: JSON.stringify({ aenderungen: { ...aenderungen(), pins } }),
+      });
+    expect((await schicke([{ ...pin, id: "../x" }])).status).toBe(400);
+    expect((await schicke([{ ...pin, foto: "data:text/html;base64,AAAA" }])).status).toBe(400);
+    expect((await schicke([pin])).status).toBe(200);
+    const eine = (await (await rufe(env, "/api/admin/editor/1", { headers: kopf })).json()) as {
+      aenderungen: { pins: { foto: unknown }[] };
+    };
+    expect(eine.aenderungen.pins[0]?.foto).toBe(true); // Foto nicht in den Teilen
+    expect((await rufe(env, "/api/admin/editor/pin/p1/foto")).status).toBe(403);
+    const bild = await rufe(env, "/api/admin/editor/pin/p1/foto", { headers: kopf });
+    expect(bild.headers.get("Content-Type")).toBe("image/png");
+    const antworte = (body: unknown) =>
+      rufe(env, "/api/admin/editor/pin/p1", {
+        method: "POST",
+        headers: kopf,
+        body: JSON.stringify(body),
+      });
+    expect((await antworte({ stand: "fertig" })).status).toBe(400);
+    expect((await antworte({ stand: "beantwortet", antwort: "Auf 0,9 verkleinert." })).status).toBe(
+      200,
+    );
+    const pins = (
+      (await (
+        await rufe(env, "/api/admin/editor/pins?datei=maple-falls-diner.json", { headers: kopf })
+      ).json()) as {
+        pins: { id: string; stand: string; antwort: string; foto: boolean }[];
+      }
+    ).pins;
+    expect(pins).toMatchObject([
+      { id: "p1", stand: "beantwortet", antwort: "Auf 0,9 verkleinert.", foto: true },
+    ]);
+    const liste = (await (await rufe(env, "/api/admin/editor", { headers: kopf })).json()) as {
+      einsendungen: { pins: { id: string }[] }[];
+    };
+    expect(liste.einsendungen[0]?.pins.map((p) => p.id)).toEqual(["p1"]);
+  });
+
   it("Kartenliste der Übersicht", () => {
     expect(kartenDer({ szenen: [{ datei: "a.json" }, { datei: "varianten/b.json" }] })).toBe(
       "a, varianten/b",

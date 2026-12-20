@@ -103,6 +103,10 @@ async function main() {
   if (!ok) throw new Error("editorpaket.py ist gescheitert (Protokoll oben)");
   const befunde = await pruefeEditor(ZIEL);
   if (befunde.length) throw new Error(befunde.join("; "));
+  // Verlauf je Karte (Stufe 3): frühere Stände aus Git; ohne Geschichte (flacher Klon) weniger
+  // oder keine, der Editor zeigt dann „kein Verlauf“. Kein Grund, den Bau abzubrechen.
+  if (!fuehreAus(PYTHON, ["-m", "pipeline.abenteuer.editorverlauf", join(ZIEL, "verlauf")]))
+    console.warn("Karteneditor: Verlauf nicht gebaut (Protokoll oben)");
   console.log(`Karteneditor: gebaut nach ${ZIEL}.`);
 }
 

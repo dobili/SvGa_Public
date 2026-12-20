@@ -262,11 +262,15 @@
     if (!z.datei) return ziel.append(el("div", "leer", "Links eine Karte wählen."));
     const auswahl = KE.ausgewaehlt();
     KE.heldfeld(ziel); // Heldenprobe: Tiefe, vor und hinter, begehbar (heldprobe.js, Editor 2.0)
+    KE.pinfeld(ziel); // gewählter Notiz-Pin mit Antwort des Chats (pins.js)
     KE.ampelfeld(ziel); // Prüfampel: Übergang, Ankunft, Durchgang, erreichbar … (pruefampel.js)
     KE.zeitstandfeld(ziel); // Regler: wer wann wo steht, Fassung nach Stand (zeitstand.js)
+    KE.laufwegfeld(ziel); // Laufweg eines Statisten: setzen, löschen, abspielen (laufwege.js)
+    KE.verlauffeld(ziel); // frühere Stände der Karte und Vergleich (verlauf.js)
     if (!auswahl.length) ziel.append(el("div", "leer", "Nichts ausgewählt. Klick auf ein Bild."));
     else if (auswahl.length === 1) einzelheiten(ziel, auswahl[0]);
     else ziel.append(el("div", "titel", `${auswahl.length} ausgewählt`));
+    KE.wasistdasfeld(ziel); // Katalogeintrag und Wiki-Link zum gewählten Objekt (wasistdas.js)
     if (auswahl.length)
       werkzeuge(
         ziel,

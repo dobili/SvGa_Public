@@ -19,6 +19,15 @@ const EINSENDUNG = {
   bericht: "## Diner\n\n2 Tische verschoben.",
   aktualisiert: "2026-12-20T09:30:00Z",
   bilder: ["diner.png"],
+  pins: [
+    {
+      id: "p1",
+      datei: "maple-falls-diner.json",
+      text: "Zaun fehlt",
+      stand: "erledigt",
+      antwort: "Zaun ergänzt",
+    },
+  ],
 };
 /** Ein Pixel als PNG (Vorschaubild). */
 const PIXEL = Buffer.from(
@@ -59,6 +68,8 @@ test("Dashboard: Reiter Karten mit Einsendungen, Stand und Bericht", async ({ pa
   await page.getByRole("button", { name: /Nr\. 4 vom/ }).click();
   await expect(page.getByText("2 Tische verschoben.")).toBeVisible();
   await expect(page.getByRole("img", { name: "diner.png" })).toBeVisible();
+  await expect(page.getByText("Zaun fehlt")).toBeVisible();
+  await expect(page.getByText("Zaun ergänzt")).toBeVisible();
   expect(bildGeholt).toBe(true);
 });
 
@@ -194,4 +205,184 @@ test("Karteneditor Stufe 2: Prüfampel, Zeit und Stand, Probelauf", async ({ pag
     false,
   );
   expect(fehler).toEqual([]);
+});
+
+/** Zugriff auf den Editor im Browser (nur, was die Tests der Stufe 3 brauchen). */
+type Editor3 = {
+  oeffne: (d: string) => void;
+  szene: () => {
+    belebung: { name: string; _uid: string; eigenschaften?: Record<string, string> }[];
+    objekte: { _uid: string }[];
+  };
+  zustand: { auswahl: Set<string>; ansicht: { zoom: number } };
+  pruefe: (s: unknown) => { art: string; stufe: string }[];
+  setzeLaufpunkt: (e: unknown, p: string, f: number[]) => void;
+  spieleLaufweg: (e: unknown) => void;
+  setzePin: (x: number, y: number, text: string) => string;
+  ladePins: () => Promise<void>;
+  ladeVerlauf: (d?: string) => Promise<{ staende: unknown[] }>;
+  unterschiede: (
+    a: unknown,
+    b: unknown,
+  ) => { neu: unknown[]; weg: unknown[]; verschoben: unknown[] };
+  meldeAenderung: (t?: string) => void;
+};
+
+test("Karteneditor Stufe 3: Pins, Laufweg, Verlauf, Was ist das?", async ({ page }) => {
+  test.slow();
+  const fehler: string[] = [];
+  page.on("pageerror", (e) => fehler.push(e.message));
+  const post: { daten: { aenderungen: { pins?: { text: string }[] } } | null } = { daten: null };
+  await page.route("**/api/admin/editor", async (route) => {
+    post.daten = route.request().postDataJSON() as typeof post.daten;
+    await route.fulfill({ json: { ok: true, id: 9 } });
+  });
+  await page.route("**/api/admin/editor/pins", (route) =>
+    route.fulfill({
+      json: {
+        pins: [
+          {
+            id: "p9",
+            datei: "maple-falls-diner.json",
+            x: 80,
+            y: 120,
+            text: "Zaun?",
+            foto: false,
+            stand: "beantwortet",
+            antwort: "Zaun ergänzt",
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto("/admin/karten/");
+  test.skip(
+    !(await page.locator("#anchat").count()),
+    "Bau ohne Editordaten (kein privates Repository)",
+  );
+  await page.waitForFunction(() =>
+    Boolean((window as unknown as { KE?: { zustand?: { daten?: unknown } } }).KE?.zustand?.daten),
+  );
+  // Pin: setzen, mit der Einsendung schicken, Antwort des Chats am Pin.
+  await page.evaluate(() => {
+    const ke = () => (window as unknown as { KE: Editor3 }).KE;
+    ke().oeffne("maple-falls-diner.json");
+    ke().setzePin(40, 60, "Tisch zu hoch?");
+  });
+  page.once("dialog", (d) => void d.accept(""));
+  await page.locator("#anchat").click();
+  await expect(page.locator("#status")).toContainText("Einsendung 9");
+  expect(post.daten?.aenderungen.pins?.[0]?.text).toBe("Tisch zu hoch?");
+  await page.evaluate(() => (window as unknown as { KE: Editor3 }).KE.ladePins());
+  const leinwand = page.locator("#leinwand");
+  const punkt = await page.evaluate(() => {
+    const r = (document.getElementById("leinwand") as HTMLCanvasElement).getBoundingClientRect();
+    const a = (
+      window as unknown as { KE: { zustand: { ansicht: { x: number; y: number; zoom: number } } } }
+    ).KE.zustand.ansicht;
+    return { x: r.left + (80 - a.x) * a.zoom, y: r.top + (120 - 8 - a.y) * a.zoom };
+  });
+  await page.mouse.click(punkt.x, punkt.y);
+  await expect(page.locator(".pinfeld")).toContainText("Antwort: Zaun ergänzt");
+  // Laufweg: Bis in die Wand → Ampel rot; Abspielen geht ohne Fehler.
+  const laufweg = await page.evaluate(() => {
+    const ke = () => (window as unknown as { KE: Editor3 }).KE;
+    ke().oeffne("maple-falls-diner-tischset.json");
+    const statist = ke()
+      .szene()
+      .belebung.find((b) => b.name === "kellnerin");
+    const sauber = ke()
+      .pruefe(ke().szene())
+      .filter((b) => b.art === "Laufweg").length;
+    if (!statist) return null;
+    ke().setzeLaufpunkt(statist, "bis", [9, 0]);
+    const danach = ke()
+      .pruefe(ke().szene())
+      .filter((b) => b.art === "Laufweg")
+      .map((b) => b.stufe);
+    ke().zustand.auswahl = new Set([statist._uid]);
+    ke().spieleLaufweg(statist);
+    return { sauber, danach, bis: statist.eigenschaften?.bis };
+  });
+  expect(laufweg).toMatchObject({ sauber: 0, bis: "9,0" });
+  expect(laufweg?.danach).toContain("rot");
+  await expect(page.locator(".laufwegfeld")).toContainText("Abspielen aus");
+  // Verlauf: frühere Stände der Diner-Karte aus dem Bau, Unterschiede zum Stand im Editor.
+  const verlauf = await page.evaluate(async () => {
+    const ke = () => (window as unknown as { KE: Editor3 }).KE;
+    ke().oeffne("maple-falls-diner.json");
+    const v = await ke().ladeVerlauf();
+    return { zahl: v.staende.length };
+  });
+  expect(verlauf.zahl).toBeGreaterThan(0);
+  await page.evaluate(() =>
+    (window as unknown as { KE: { zeichnePanel: () => void } }).KE.zeichnePanel(),
+  );
+  await page.locator(".verlauf summary").click();
+  await page.locator(".verlauf select").selectOption(String(verlauf.zahl - 1));
+  await expect(page.locator(".verlauf")).toContainText("verschoben (gelb)");
+  await page.locator(".verlauf button", { hasText: "Schieber" }).click();
+  // Was ist das?: Katalogeintrag und Wiki-Link zum gewählten Objekt.
+  await page.evaluate(() => {
+    const ke = () => (window as unknown as { KE: Editor3 }).KE;
+    const erstes = ke().szene().objekte[0];
+    if (!erstes) return;
+    ke().zustand.auswahl = new Set([erstes._uid]);
+    ke().meldeAenderung();
+  });
+  await expect(page.locator(".wasistdas summary")).toHaveText("Was ist das?");
+  const link = await page.locator(".wikilinks a").first().getAttribute("href");
+  expect(link).toContain("/admin/?wiki=spiel&seite=");
+  await expect(leinwand).toBeVisible();
+  expect(fehler).toEqual([]);
+});
+
+test("Karteneditor auf dem Handy: untereinander, zwei Finger zoomen", async ({ browser }) => {
+  test.slow();
+  const kontext = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const seite = await kontext.newPage();
+  await seite.goto("/admin/karten/");
+  test.skip(
+    !(await seite.locator("#anchat").count()),
+    "Bau ohne Editordaten (kein privates Repository)",
+  );
+  await seite.waitForFunction(() =>
+    Boolean((window as unknown as { KE?: { zustand?: { daten?: unknown } } }).KE?.zustand?.daten),
+  );
+  await seite.evaluate(() =>
+    (window as unknown as { KE: Editor3 }).KE.oeffne("maple-falls-diner.json"),
+  );
+  await expect(seite.locator("#bibliothek")).toBeHidden();
+  await expect(seite.locator("#pinknopf")).toBeVisible();
+  const breite = await seite.evaluate(() => document.documentElement.scrollWidth);
+  expect(breite).toBeLessThanOrEqual(390);
+  // Zwei Finger auseinander: Zoom wächst.
+  const zoom = await seite.evaluate(() => {
+    const ke = () => (window as unknown as { KE: Editor3 }).KE;
+    const l = document.getElementById("leinwand") as HTMLCanvasElement;
+    const r = l.getBoundingClientRect();
+    const vorher = ke().zustand.ansicht.zoom;
+    const finger = (id: number, x: number) =>
+      new Touch({ identifier: id, target: l, clientX: r.left + x, clientY: r.top + 100 });
+    const sende = (art: string, a: number, b: number) =>
+      l.dispatchEvent(
+        new TouchEvent(art, {
+          touches: [finger(1, a), finger(2, b)],
+          changedTouches: [finger(1, a), finger(2, b)],
+          cancelable: true,
+          bubbles: true,
+        }),
+      );
+    sende("touchstart", 150, 200);
+    sende("touchmove", 120, 230);
+    sende("touchmove", 90, 260);
+    sende("touchend", 90, 260);
+    return { vorher, nachher: ke().zustand.ansicht.zoom };
+  });
+  expect(zoom.nachher).toBeGreaterThan(zoom.vorher);
+  await kontext.close();
 });

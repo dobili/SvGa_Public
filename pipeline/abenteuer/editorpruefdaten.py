@@ -12,7 +12,7 @@ gemessener Höhe, ohne Ausnahme). Beispiel: Schulstuhl von vorn → band [0.7, 1
 
 import json
 
-from pipeline.abenteuer import fussmatte, proportionen
+from pipeline.abenteuer import durchgangsmitte, fussmatte, laufbahn, proportionen, statistenweg
 from pipeline.abenteuer.kartenbau import INHALTE
 
 
@@ -34,11 +34,25 @@ def proportionsdaten(katalog: dict, hoehen: dict[str, int]) -> dict[str, dict]:
     return daten
 
 
+def geprueft() -> dict[str, list[str]]:
+    """Ausnahmen mit Grund je Regel als „szene:name“ (Szene ohne .json), wie die Werkzeuge sie führen.
+
+    Warum: Die Ampel soll nicht melden, was die Pipeline mit Grund freigegeben hat. Beispiel:
+    laufbahn → ["weg-riverton-ironwood-1:radfahrerin", …].
+    """
+    return {
+        "laufbahn": sorted(f"{szene}:{name}" for szene, name in laufbahn.GEPRUEFT),
+        "statistenweg": sorted(statistenweg.GEPRUEFT),
+        "durchgangsmitte": sorted(durchgangsmitte.GEPRUEFT),
+    }
+
+
 def pruefdaten() -> dict:
-    """Prüfdaten für das Editorpaket (Proportionen und Ränder für die Fußmatten)."""
+    """Prüfdaten für das Editorpaket (Proportionen, Ränder der Fußmatten, geprüfte Ausnahmen)."""
     return {
         "masse": fussmatte.lade_masse(),
         "proportionen": proportionsdaten(proportionen.lade_katalog(), proportionen.lade_hoehen()),
+        "geprueft": geprueft(),
     }
 
 

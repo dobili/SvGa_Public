@@ -24,7 +24,8 @@
   /** Schickt die Änderungen mit einer Notiz; Ausgabe: true, wenn der Worker sie angenommen hat. */
   KE.anDenChat = async function () {
     const aenderungen = KE.aenderungen();
-    if (!aenderungen.szenen.length && !aenderungen.uebergaenge && !aenderungen.katalog) {
+    const leer = !aenderungen.szenen.length && !aenderungen.uebergaenge && !aenderungen.katalog;
+    if (leer && !aenderungen.pins?.length) {
       KE.status("Noch keine Änderungen zum Schicken.");
       return false;
     }
@@ -39,6 +40,7 @@
       });
       if (!antwort.ok) throw new Error(`Status ${antwort.status}`);
       const { id } = await antwort.json();
+      KE.pinsGesendet?.(); // Pins sind jetzt beim Chat (pins.js)
       KE.status(
         `Einsendung ${id} mit ${aenderungen.szenen.length} Karte(n) ist beim Chat. ` +
           "Den Stand siehst du im Dashboard unter „Karten“.",

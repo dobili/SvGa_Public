@@ -258,12 +258,10 @@
           feld: an ? [an.x, an.y] : feld,
         });
       else starts.push([mitte(an.x), mitte(an.y)]);
-      if (
-        !mittigFrei(
-          f,
-          felder.map((a) => a.feld),
-        )
-      )
+      // Mit Grund freigegeben (GEPRUEFT in durchgangsmitte.py): nicht melden.
+      const stamm = String(KE.zustand.datei || "").replace(/\.json$/, "");
+      const geprueft = KE.zustand.daten.pruefdaten?.geprueft?.durchgangsmitte || [];
+      if (!geprueft.includes(`${stamm}:${name}`) && !mittigFrei(f, felder.map((a) => a.feld)))
         befunde.push({
           stufe: "rot",
           art: "Durchgang",

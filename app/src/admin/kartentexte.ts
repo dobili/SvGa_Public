@@ -6,6 +6,7 @@
  * Abhängigkeiten: worker/editor.ts (Stände, nur Typ).
  */
 import type { Editorstand } from "../../worker/editor";
+import type { Pinstand } from "../../worker/editorpins";
 
 export const KARTENTEXTE = {
   erklaerung:
@@ -18,6 +19,12 @@ export const KARTENTEXTE = {
   laden: "Lade Einsendungen …",
   keine: "Noch keine Einsendungen.",
   fehler: "Die Einsendungen ließen sich nicht laden.",
+  pins: "Pins",
+  pinstand: {
+    offen: "offen",
+    beantwortet: "beantwortet",
+    erledigt: "erledigt",
+  } satisfies Record<Pinstand, string>,
   stand: {
     neu: "neu",
     eingearbeitet: "eingearbeitet",

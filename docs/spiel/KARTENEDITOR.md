@@ -41,6 +41,29 @@ Die Bilder des Editors sind nur nach der Anmeldung erreichbar, wie das ganze Das
   Tagesablauf stehen an ihrem Platz zu dieser Stunde. Gibt es eine eigene Fassung der Karte für
   diesen Stand, öffnet ein Knopf sie. Die Szene ändert sich dabei nicht.
 
+### Pins, Laufwege, Verlauf, „Was ist das?“, Handy (seit 20.12.2026)
+
+- **Pin** (Knopf „Pin“ oder Taste I, dann auf die Stelle klicken): eine Notiz für den Chat an
+  dieser Stelle, auf Wunsch mit einem Foto des Ausschnitts. Neue Pins sind orange und gehen mit
+  „An den Chat schicken“ mit. Danach zeigt die Farbe den Stand:
+  - gelb: offen
+  - blau: beantwortet
+  - grün: erledigt
+
+  Ein Klick auf den Pin zeigt Text und Antwort. Im Reiter „Karten“ stehen die Pins mit der
+  Einsendung.
+- **Laufweg** (einen Statisten auswählen): „Von setzen“ und „Bis setzen“, dann auf die Kachel
+  klicken. Noch einmal setzen verschiebt den Punkt, „Weg löschen“ lässt ihn stehen, „Abspielen“
+  zeigt ihn im Tempo des Spiels. Mehr als zwei Punkte kennt das Spiel nicht. Die Prüfampel meldet
+  Wege durch Sperren und Wege mitten auf schmalen Pfaden.
+- **Verlauf** (Bedienfeld, nur im Dashboard): „Frühere Stände laden“, einen Stand wählen. Dann
+  „Überblenden“ (Regler für die Durchsicht) oder „Schieber“ (links früher, rechts jetzt). Mit
+  „Unterschiede markieren“ ist neu grün, weg rot und verschoben gelb. Es ändert sich nichts.
+- **Was ist das?** (ein Bild auswählen): Name, Art, Maße, Kollision und Zeichentiefe des Bildes,
+  dazu Links ins Wiki des Spiels.
+- **Handy und Tablet:** ansehen, mit zwei Fingern zoomen und verschieben, Pins setzen und lesen.
+  Den Bericht liest du im Dashboard unter „Karten“. Bearbeiten bleibt am PC.
+
 ## 1. Herunterladen
 
 1. Im privaten Repository `schach-abenteuer-inhalte` den Ordner `editor` öffnen.

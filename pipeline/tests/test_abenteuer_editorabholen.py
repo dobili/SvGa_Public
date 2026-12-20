@@ -62,3 +62,22 @@ def test_zu_grosse_vorschau_bleibt_draussen(tmp_path):
     (tmp_path / "klein.png").write_bytes(b"x")
     (tmp_path / "gross.png").write_bytes(b"x" * (editorabholen.BILD_BYTES + 1))
     assert [b["name"] for b in editorabholen.bilder_des_berichts(tmp_path)] == ["klein.png"]
+
+
+def test_pins_im_bericht_und_antwort():
+    text = editorabholen.pinliste(
+        {"pins": [{"id": "p1", "datei": "a.json", "x": 4, "y": 8, "text": "Zaun?", "foto": True}]}
+    )
+    assert "## Aufträge (Pins)" in text and "- p1 a (4, 8): Zaun? [Foto]" in text
+    assert editorabholen.pinliste({}) == ""
+    gesendet = []
+    editorabholen.beantworte_pin(
+        lambda m, p, k: gesendet.append((m, p, k)) or {}, "p1", "erledigt", "ergänzt"
+    )
+    assert gesendet == [("POST", "/api/admin/editor/pin/p1", {"stand": "erledigt", "antwort": "ergänzt"})]
+    try:
+        editorabholen.beantworte_pin(lambda *_: {}, "../x", "erledigt", None)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("ungültige Kennung angenommen")

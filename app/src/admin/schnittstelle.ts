@@ -9,6 +9,7 @@
 import type { PunktMitVerlauf } from "../../worker/bericht";
 import type { Meldeart } from "../../worker/meldungen";
 import type { Editorstand } from "../../worker/editor";
+import type { Pinstand } from "../../worker/editorpins";
 import type { Meldestatus } from "../../worker/verwaltung";
 import type { Wikiname } from "./wikiadresse";
 
@@ -134,6 +135,8 @@ export interface Einsendung {
   bericht: string | null;
   aktualisiert: string | null;
   bilder: string[];
+  /** Notiz-Pins der Einsendung (worker/editorpins.ts, Stufe 3). */
+  pins: { id: string; datei: string; text: string; stand: Pinstand; antwort: string | null }[];
 }
 
 /** Die Einsendungen des Karteneditors, neueste zuerst (Reiter „Karten“). */

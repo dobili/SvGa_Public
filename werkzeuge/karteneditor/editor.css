@@ -467,3 +467,93 @@ footer {
   display: block;
   font-size: 12px;
 }
+
+/* Notiz-Pins (pins.js, Stufe 3) */
+.pinfeld {
+  margin: 6px 0;
+  border: 1px solid #f08a24;
+  padding: 4px;
+}
+.pinfoto {
+  max-width: 100%;
+  image-rendering: pixelated;
+}
+.pinantwort {
+  color: #8ab4f8;
+  margin-top: 4px;
+}
+
+/* Verlauf je Karte (verlauf.js, Stufe 3) */
+.verlauf {
+  margin: 6px 0;
+  border: 1px solid #555;
+  padding: 4px;
+}
+.verlauf summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.verlauf select {
+  width: 100%;
+}
+
+/* „Was ist das?“ (wasistdas.js, Stufe 3) */
+.wasistdas {
+  margin: 6px 0;
+  border: 1px solid #555;
+  padding: 4px;
+  font-size: 12px;
+}
+.wasistdas summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.wikilinks a {
+  color: #8ab4f8;
+}
+
+/* Handy und Tablet (mobil.js, Stufe 3): ansehen, zoomen, Pins; Bearbeiten bleibt am PC. */
+@media (pointer: coarse) {
+  button {
+    padding: 6px 10px;
+  }
+}
+@media (max-width: 900px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+  }
+  main {
+    flex-direction: column;
+  }
+  #links {
+    width: auto;
+    max-height: 22vh;
+    border-right: none;
+    border-bottom: 1px solid var(--rand);
+  }
+  #mitte {
+    flex: none;
+    height: 55vh;
+  }
+  #rechts {
+    width: auto;
+    border-left: none;
+  }
+  #eigenschaften {
+    max-height: none;
+  }
+  /* Bearbeiten am PC: Bibliothek und reine Bearbeitungsknöpfe ausblenden. */
+  #bibkopf,
+  #bibliothek,
+  #leiste [data-schalter="pinsel"],
+  #leiste [data-schalter="tiefe"],
+  #leiste [data-schalter="umgebungSperren"],
+  #leiste #heldknopf,
+  #leiste #probeknopf,
+  #leiste #laden,
+  #leiste #verwerfen,
+  #leiste .trenner {
+    display: none;
+  }
+}

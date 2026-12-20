@@ -19,7 +19,8 @@ import type { D1Datenbank } from "./umgebung";
  * drossel: Zähler je Absender (nur ein Hash der IP-Adresse mit Tag) und Stunde gegen Flut.
  * editor_einsendungen, editor_teile, editor_bilder: Änderungen des Karteneditors aus dem
  * Dashboard (worker/editor.ts, 20.12.2026): Kopf mit Stand, die Änderungsdatei in Teilen (D1 fasst
- * höchstens 2 MB je Zeile), Vorschaubilder des Berichts als Base64.
+ * höchstens 2 MB je Zeile), Vorschaubilder des Berichts als Base64; editor_pins: Notiz-Pins mit
+ * Stand, Antwort und Ausschnitt-Foto (worker/editorpins.ts, Stufe 3).
  */
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS meldungen (
@@ -91,6 +92,19 @@ const SCHEMA = [
     art TEXT NOT NULL,
     daten TEXT NOT NULL,
     PRIMARY KEY (einsendung, name)
+  )`,
+  `CREATE TABLE IF NOT EXISTS editor_pins (
+    id TEXT PRIMARY KEY,
+    einsendung INTEGER NOT NULL,
+    datei TEXT NOT NULL,
+    x INTEGER NOT NULL,
+    y INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    foto TEXT,
+    stand TEXT NOT NULL DEFAULT 'offen',
+    antwort TEXT,
+    zeit TEXT NOT NULL,
+    aktualisiert TEXT
   )`,
   `CREATE TABLE IF NOT EXISTS drossel (
     schluessel TEXT NOT NULL,

@@ -18,8 +18,10 @@
  * - GET editor/<id> → { einsendung, aenderungen }
  * - GET editor/<id>/bild/<name> → das Bild
  * - POST editor/<id>/bericht { stand, bericht, bilder?: [{ name, art, daten (Base64) }] }
+ * - Notiz-Pins unter editor/pins und editor/pin/… (worker/editorpins.ts, Stufe 3)
  * Abhängigkeiten: worker/umgebung.ts.
  */
+import { pinpfad, pinsAus, speicherePins } from "./editorpins";
 import { fehler, jsonAntwort, type Umgebung } from "./umgebung";
 
 export const EDITORSTAND = ["neu", "eingearbeitet", "konflikt"] as const;
@@ -72,7 +74,10 @@ async function nimmAn(anfrage: Request, env: Umgebung, wer: string): Promise<Res
   if (!aenderungen || (aenderungen as { format?: unknown }).format !== FORMAT) {
     return fehler(400, "format");
   }
-  const text = JSON.stringify(aenderungen);
+  // Notiz-Pins (Stufe 3, worker/editorpins.ts): einzeln mit Foto ablegen, in den Teilen ohne Foto.
+  const mitPins = pinsAus(aenderungen as Record<string, unknown>);
+  if (typeof mitPins === "string") return fehler(400, mitPins);
+  const text = JSON.stringify(mitPins.aenderungen);
   if (text.length > EINSENDUNG_ZEICHEN) return fehler(413, "zu_gross");
   const teile = Math.ceil(text.length / TEIL_ZEICHEN);
   const zeile = await env.ADMIN_DB.prepare(
@@ -88,6 +93,7 @@ async function nimmAn(anfrage: Request, env: Umgebung, wer: string): Promise<Res
     ).bind(zeile.id, nummer, text.slice(nummer * TEIL_ZEICHEN, (nummer + 1) * TEIL_ZEICHEN)),
   );
   await env.ADMIN_DB.batch(abfragen);
+  await speicherePins(env, zeile.id, mitPins.pins);
   return jsonAntwort({ ok: true, id: zeile.id });
 }
 
@@ -107,9 +113,13 @@ async function liste(env: Umgebung, url: URL): Promise<Response> {
   const { results: bilder } = await env.ADMIN_DB.prepare(
     "SELECT einsendung, name FROM editor_bilder ORDER BY einsendung, name",
   ).all<{ einsendung: number; name: string }>();
+  const { results: pins } = await env.ADMIN_DB.prepare(
+    "SELECT id, einsendung, datei, text, stand, antwort FROM editor_pins ORDER BY zeit",
+  ).all<{ einsendung: number }>();
   const einsendungen = results.map((e) => ({
     ...e,
     bilder: bilder.filter((b) => b.einsendung === e.id).map((b) => b.name),
+    pins: pins.filter((p) => p.einsendung === e.id),
   }));
   return jsonAntwort({ einsendungen });
 }
@@ -204,6 +214,8 @@ export async function editor(
   pfad: string,
 ): Promise<Response> {
   const url = new URL(anfrage.url);
+  const pin = pinpfad(anfrage, env, pfad);
+  if (pin) return pin;
   if (pfad === "editor") {
     if (anfrage.method === "POST") return nimmAn(anfrage, env, wer);
     if (anfrage.method === "GET") return liste(env, url);

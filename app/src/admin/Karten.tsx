@@ -36,6 +36,20 @@ function Einsendungszeile({ e }: { e: Einsendung }) {
           ) : (
             <p className="admin-leise">{KARTENTEXTE.ohneBericht}</p>
           )}
+          {e.pins.length ? (
+            <>
+              <h3>{KARTENTEXTE.pins}</h3>
+              <ul>
+                {e.pins.map((p) => (
+                  <li key={p.id}>
+                    <strong>{KARTENTEXTE.pinstand[p.stand]}</strong> ·{" "}
+                    {p.datei.replace(/\.json$/, "")}: {p.text}
+                    {p.antwort ? <p className="admin-leise">{p.antwort}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
           {e.bilder.map((name) => (
             <figure key={name}>
               <img

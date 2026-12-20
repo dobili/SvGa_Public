@@ -22,6 +22,7 @@ interface Sperreintrag {
   readonly version?: string;
   readonly license?: string;
   readonly dev?: boolean;
+  readonly dependencies?: Readonly<Record<string, string>>;
 }
 const SPERRE = JSON.parse(lies("package-lock.json")) as {
   packages: Record<string, Sperreintrag>;
@@ -68,13 +69,40 @@ const VERTRAEGLICH = new Set([
   "GPL-3.0-only",
   "GPL-3.0-or-later",
   "(MIT AND CC-BY-4.0)",
+  // Bausteine von mermaid (nur Dashboard): wählbar Apache 2.0 bzw. GPL 3.0, Unlicense ist gemeinfrei.
+  "(MPL-2.0 OR Apache-2.0)",
+  "EPL-2.0 OR GPL-3.0-or-later",
+  "Unlicense",
 ]);
 
 /** Von Hand geprüfte Angaben, wo das Paket keinen SPDX-Namen nennt. */
 const GEPRUEFTE_LIZENZ: Readonly<Record<string, string>> = {
   // LICENSE.txt im Paket ist die Apache License 2.0 (geprüft 1.11.2026).
   flatbuffers: "Apache-2.0",
+  // Datei „license“ im Paket ist die MIT-Lizenz (geprüft 20.12.2026).
+  khroma: "MIT",
 };
+
+/**
+ * mermaid zeichnet nur die Diagramme im Wiki des Dashboards (src/admin/Diagramm.tsx, 20.12.2026).
+ * Kein Leser lädt es (src/bau/adminbausteine.ts nimmt die Bausteine aus dem Offline-Speicher),
+ * deshalb steht es nicht auf der Lizenzseite der App, sondern in docs/LIZENZEN.md; die Lizenztexte
+ * kommen trotzdem mit dem Build nach /lizenzen/bausteine.txt. Die Lizenzen prüft der Test weiter.
+ */
+const NUR_DASHBOARD = "mermaid";
+
+/** mermaid mit allen Laufzeitabhängigkeiten laut Sperrdatei. */
+function dashboardpakete(): Set<string> {
+  const gefunden = new Set<string>();
+  const offen = [NUR_DASHBOARD];
+  while (offen.length > 0) {
+    const name = offen.pop() ?? "";
+    if (gefunden.has(name)) continue;
+    gefunden.add(name);
+    offen.push(...Object.keys(SPERRE.packages[`node_modules/${name}`]?.dependencies ?? {}));
+  }
+  return gefunden;
+}
 
 /** Laufzeitpakete laut Sperrdatei (ohne Entwicklungspakete und reine Typen). */
 function laufzeitpakete(): Set<string> {
@@ -128,7 +156,8 @@ describe("Lizenzseite gegen die Auslieferung", () => {
   const ausgeliefert = new Set([...laufzeitpakete(), ...paketeImServiceWorker(), ...paketeInOrt()]);
 
   it("nennt jedes ausgelieferte npm-Paket", () => {
-    const fehlend = [...ausgeliefert].filter((name) => !abgedeckt(name));
+    const nurDashboard = dashboardpakete();
+    const fehlend = [...ausgeliefert].filter((name) => !abgedeckt(name) && !nurDashboard.has(name));
     expect(fehlend, "Eintrag in lizenzbausteine.ts und docs/LIZENZEN.md fehlt").toEqual([]);
     expect(ausgeliefert.has("react")).toBe(true);
     expect(ausgeliefert.has("workbox-precaching")).toBe(true);

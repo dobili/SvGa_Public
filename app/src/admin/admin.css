@@ -264,3 +264,61 @@
   border-bottom: 1px solid var(--linie);
   vertical-align: top;
 }
+
+/* Wiki seit 20.12.2026 (Wunsch des Autors: das Wiki allein verstehen): Hier anfangen, Gruppen je
+   Bereich, Brotkrumen, Inhaltsverzeichnis, Diagramme. */
+.admin .admin-hieranfangen {
+  width: 100%;
+  padding: var(--raster);
+  font-weight: 600;
+  margin-bottom: var(--raster);
+}
+
+.admin-wikigruppe {
+  margin-top: var(--raster);
+}
+
+.admin-wikigruppe > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.admin-brotkrumen {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.admin .admin-textknopf {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-verzeichnis {
+  padding: var(--raster);
+  border-radius: var(--radius);
+  background: var(--grund);
+}
+
+.admin-verzeichnis ul {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+}
+
+.admin-verzeichnis .tiefer {
+  margin-left: 1em;
+}
+
+.admin-diagramm {
+  overflow-x: auto;
+}
+
+.admin-diagramm svg {
+  max-width: 100%;
+  height: auto;
+}

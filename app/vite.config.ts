@@ -32,6 +32,10 @@ import { teilImBau } from "./src/startseite/betateile";
 import { bilderreiheHtml, seitensprache, type Seitensprache } from "./src/startseite/werbebilder";
 import { startpfadPruefung } from "./src/bau/startpfad";
 import { bausteinDateiname } from "./src/bau/bausteinnamen";
+import { adminbausteine } from "./src/bau/adminbausteine";
+
+/** Bausteine nur für das Dashboard (mermaid), gefüllt nach dem Bündeln. */
+const NUR_DASHBOARD = new Set<string>();
 
 /** App-Version aus package.json, sichtbar in den Einstellungen (Konzept Abschnitt 14.1). */
 const paket = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
@@ -326,6 +330,7 @@ export default defineConfig({
     sicherheitsregelDatei(),
     // Buch-Fassung: kein Code aus src/abenteuer/ beim Start (Auftrag 4.12.2026).
     startpfadPruefung(FASSUNG),
+    adminbausteine(NUR_DASHBOARD),
     react(),
     VitePWA({
       // Eigener Service Worker (src/sw.ts), damit die Installationsseite den Ladefortschritt
@@ -359,6 +364,10 @@ export default defineConfig({
           "werbung/**",
         ],
         maximumFileSizeToCacheInBytes: GROESSTE_DATEI_BYTES,
+        // Was nur das Dashboard lädt (Diagramme im Wiki, src/bau/adminbausteine.ts), nicht vorab.
+        manifestTransforms: [
+          (eintraege) => ({ manifest: eintraege.filter((e) => !NUR_DASHBOARD.has(e.url)) }),
+        ],
       },
       // Das Manifest steht seit 3.12.2026 in src/pwa/manifest.ts, weil die Android-Fassung
       // (docs/ANDROID.md) dieselben Werte nutzt; im Spielbau das Manifest von Chessfare.

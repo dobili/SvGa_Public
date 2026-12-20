@@ -9,7 +9,7 @@
 // weiteren Sprache (daten/en/**, assets/sprachpaket-en-…js) kommen erst, wenn der Leser sie wählt
 // (src/sw/dateiliste.ts). Die Obergrenze gilt weiter für alles zusammen (wer Englisch wählt, hat
 // beides auf dem Gerät); zusätzlich steht da, wie viel davon vorab lädt.
-import { readdir, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,11 +39,19 @@ const ZUSATZPAKET = /^maia\//;
  * der Code-Baustein assets/abenteuer-*.js kommen erst auf Wunsch; sie zählen nicht zur Obergrenze.
  */
 const ABENTEUER = /^(abenteuer\/|assets\/abenteuer-)/;
+/**
+ * Bausteine, die nur das Dashboard lädt (mermaid für die Diagramme im Wiki, 20.12.2026); die
+ * Liste schreibt src/bau/adminbausteine.ts, der Service Worker lässt sie aus. Kein Leser lädt
+ * sie, deshalb zählen sie wie Maia nicht zur Obergrenze und werden eigens ausgewiesen.
+ */
+const NUR_DASHBOARD = new Set(
+  JSON.parse(await readFile(join(DIST, "admin/bausteine.json"), "utf8")),
+);
 
 /** Größe aller Dateien unterhalb eines Ordners, getrennt nach Kern, Sprachpaketen und Rest. */
 async function ordnergroesse(
   ordner,
-  summen = { alles: 0, sprachpakete: 0, ohneListe: 0, zusatz: 0, abenteuer: 0 },
+  summen = { alles: 0, sprachpakete: 0, ohneListe: 0, zusatz: 0, abenteuer: 0, dashboard: 0 },
 ) {
   for (const eintrag of await readdir(ordner, { withFileTypes: true })) {
     const pfad = join(ordner, eintrag.name);
@@ -55,6 +63,10 @@ async function ordnergroesse(
     const relativ = relative(DIST, pfad).split(sep).join("/");
     if (ZUSATZPAKET.test(relativ)) {
       summen.zusatz += groesse;
+      continue;
+    }
+    if (NUR_DASHBOARD.has(relativ)) {
+      summen.dashboard += groesse;
       continue;
     }
     if (ABENTEUER.test(relativ)) {
@@ -74,7 +86,8 @@ function mb(bytes) {
 }
 
 async function main() {
-  const { alles, sprachpakete, ohneListe, zusatz, abenteuer } = await ordnergroesse(DIST);
+  const { alles, sprachpakete, ohneListe, zusatz, abenteuer, dashboard } =
+    await ordnergroesse(DIST);
   if (alles > OBERGRENZE_BYTES) {
     console.error(`Größenbudget überschritten: ${mb(alles)} MB (Obergrenze ${OBERGRENZE_MB} MB).`);
     process.exit(1);
@@ -83,7 +96,7 @@ async function main() {
   console.log(
     `Größenbudget eingehalten: ${mb(alles)} MB von ${OBERGRENZE_MB} MB ` +
       `(vorab geladen höchstens ${mb(vorab)} MB, Sprachpakete auf Wahl ${mb(sprachpakete)} MB); ` +
-      `Zusatzpaket Maia ${mb(zusatz)} MB, Schach-Abenteuer ${mb(abenteuer)} MB.`,
+      `Zusatzpaket Maia ${mb(zusatz)} MB, Schach-Abenteuer ${mb(abenteuer)} MB, Diagramme im Dashboard ${mb(dashboard)} MB.`,
   );
 }
 

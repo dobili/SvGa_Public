@@ -2,24 +2,26 @@
  * Reiter „Wiki“ des Dashboards (Paket D): Liste nach Bereich (Projekt, Code), Titelfilter, Suche
  * im ganzen Text mit Ausschnitt, Ansicht einer Seite. Seit 17.11.2026 zwei getrennte Wikis auf
  * derselben Plattform, oben der Umschalter „Schach-App / Spiel“; Wiki und offene Seite stehen in
- * der Adresse (wikiadresse.ts), damit Links und Neuladen genau dorthin führen.
+ * der Adresse (wikiadresse.ts), damit Links und Neuladen genau dorthin führen. Seit 20.12.2026
+ * (Wunsch des Autors: das Wiki allein verstehen) oben „Hier anfangen“, die Liste in aufklappbaren
+ * Gruppen je Bereich (der Verlauf zugeklappt) und die Seite in WikiSeite.tsx.
  *
  * Rolle im Gesamtbild: Wunsch des Autors (Ideensammlung 26.10.2026): Code und Projekt
  * aufbereitet nachlesen, auch auf dem Handy, mit Suche. Die Seiten liegen in D1 (worker/wiki.ts);
  * gebaut werden sie im Lauf „Wartung“ (pipeline/wiki.py).
- * Abhängigkeiten: schnittstelle.ts, wikiadresse.ts, Markdown.tsx, texte.ts.
+ * Abhängigkeiten: schnittstelle.ts, wikiadresse.ts, WikiSeite.tsx, markdown.ts, texte.ts.
  */
 import { useEffect, useState } from "react";
-import { Markdown } from "./Markdown";
 import { seitentitel } from "./markdown";
 import {
   ladeWikiliste,
-  ladeWikiseite,
   sucheImWiki,
+  WIKIBEREICHE,
   type Wikieintrag,
   type Wikitreffer,
 } from "./schnittstelle";
-import { mit, TEXTE, zeitText } from "./texte";
+import { TEXTE } from "./texte";
+import { WikiSeite } from "./WikiSeite";
 import {
   liesWikiadresse,
   schreibeWikiadresse,
@@ -29,38 +31,6 @@ import {
 } from "./wikiadresse";
 
 type Bereich = Wikieintrag["bereich"];
-
-/** Eine geöffnete Seite mit Knopf zurück. */
-function Seite({ wiki, pfad, zurueck }: { wiki: Wikiname; pfad: string; zurueck: () => void }) {
-  const [seite, setzeSeite] = useState<(Wikieintrag & { inhalt: string }) | null>(null);
-  useEffect(() => {
-    let aktiv = true;
-    ladeWikiseite(wiki, pfad)
-      .then((s) => aktiv && setzeSeite(s))
-      .catch((grund: unknown) => console.warn("Wiki-Seite nicht geladen:", grund));
-    return () => {
-      aktiv = false;
-    };
-  }, [wiki, pfad]);
-  return (
-    <article className="admin-karte" data-testid="wiki-seite">
-      <button type="button" onClick={zurueck}>
-        {TEXTE.wiki.zurueck}
-      </button>
-      {!seite ? (
-        <p>{TEXTE.laden}</p>
-      ) : (
-        <>
-          <h2>{seitentitel(seite.titel)}</h2>
-          <p className="admin-leise">
-            {mit(TEXTE.wiki.stand, { quelle: seite.quelle, zeit: zeitText(seite.zeit) })}
-          </p>
-          <Markdown text={seite.inhalt} titel={seite.titel} />
-        </>
-      )}
-    </article>
-  );
-}
 
 /** Suchfeld und Treffer mit Ausschnitt. */
 function Suche({ wiki, oeffne }: { wiki: Wikiname; oeffne: (pfad: string) => void }) {
@@ -134,33 +104,61 @@ function useWikiadresse(): [Wikiadresse, (neu: Wikiadresse) => void] {
   return [adresse, setze];
 }
 
-/** Liste eines Wikis: Bereichswahl, Titelfilter, Einträge. */
+/** Gruppe eines Bereichs, aufklappbar; der Verlauf ist zu Beginn zugeklappt. */
+function Gruppe(props: {
+  bereich: Bereich;
+  seiten: Wikieintrag[];
+  offen: boolean;
+  oeffne: (pfad: string) => void;
+}) {
+  if (props.seiten.length === 0) return null;
+  return (
+    <details className="admin-wikigruppe" open={props.offen}>
+      <summary>
+        {TEXTE.wiki.bereiche[props.bereich]} ({props.seiten.length})
+      </summary>
+      <ul className="admin-wikiliste">
+        {props.seiten.map((s) => (
+          <li key={s.pfad}>
+            <button type="button" className="admin-wikilink" onClick={() => props.oeffne(s.pfad)}>
+              {seitentitel(s.titel)}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+/**
+ * Liste eines Wikis: oben „Hier anfangen“, dann je Bereich eine aufklappbare Gruppe (Projekt,
+ * Code, Rezepte offen, Verlauf zu), dazu ein Titelfilter, der alle Gruppen öffnet.
+ */
 function Liste({ wiki, oeffne }: { wiki: Wikiname; oeffne: (pfad: string) => void }) {
   const [seiten, setzeSeiten] = useState<Wikieintrag[] | null>(null);
-  const [bereich, setzeBereich] = useState<Bereich>("projekt");
   const [filter, setzeFilter] = useState("");
   useEffect(() => {
     ladeWikiliste(wiki)
       .then(setzeSeiten)
       .catch((grund: unknown) => console.warn("Wiki nicht geladen:", grund));
   }, [wiki]);
-  const sichtbar = (seiten ?? []).filter(
-    (s) => s.bereich === bereich && s.titel.toLowerCase().includes(filter.toLowerCase()),
+  const passend = (seiten ?? []).filter((s) =>
+    s.titel.toLowerCase().includes(filter.toLowerCase()),
   );
+  const start = passend.filter((s) => s.bereich === "start");
   return (
     <>
-      <div className="admin-reiter" role="group">
-        {(["projekt", "code"] as const).map((b) => (
-          <button
-            key={b}
-            type="button"
-            aria-pressed={bereich === b}
-            onClick={() => setzeBereich(b)}
-          >
-            {TEXTE.wiki.bereiche[b]}
-          </button>
-        ))}
-      </div>
+      {start.map((s) => (
+        <button
+          key={s.pfad}
+          type="button"
+          className="admin-hieranfangen"
+          data-testid="wiki-hier-anfangen"
+          onClick={() => oeffne(s.pfad)}
+        >
+          {TEXTE.wiki.hierAnfangen}
+        </button>
+      ))}
       <input
         type="search"
         aria-label={TEXTE.wiki.filter}
@@ -170,15 +168,15 @@ function Liste({ wiki, oeffne }: { wiki: Wikiname; oeffne: (pfad: string) => voi
       />
       {!seiten && <p>{TEXTE.laden}</p>}
       {seiten && seiten.length === 0 && <p className="admin-leise">{TEXTE.wiki.leer}</p>}
-      <ul className="admin-wikiliste">
-        {sichtbar.map((s) => (
-          <li key={s.pfad}>
-            <button type="button" className="admin-wikilink" onClick={() => oeffne(s.pfad)}>
-              {seitentitel(s.titel)}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {WIKIBEREICHE.filter((b) => b !== "start").map((b) => (
+        <Gruppe
+          key={`${b}-${filter !== ""}`}
+          bereich={b}
+          seiten={passend.filter((s) => s.bereich === b)}
+          offen={filter !== "" || b !== "verlauf"}
+          oeffne={oeffne}
+        />
+      ))}
     </>
   );
 }
@@ -186,8 +184,22 @@ function Liste({ wiki, oeffne }: { wiki: Wikiname; oeffne: (pfad: string) => voi
 /** Der Reiter: Umschalter der Wikis, Suche, Liste oder Seite. */
 export function Wiki() {
   const [{ wiki, seite }, setze] = useWikiadresse();
-  const oeffne = (pfad: string) => setze({ wiki, seite: pfad });
-  if (seite) return <Seite wiki={wiki} pfad={seite} zurueck={() => setze({ wiki, seite: null })} />;
+  const [marke, setzeMarke] = useState("");
+  const oeffne = (pfad: string, sprung = "") => {
+    setzeMarke(sprung);
+    setze({ wiki, seite: pfad });
+  };
+  if (seite) {
+    return (
+      <WikiSeite
+        wiki={wiki}
+        pfad={seite}
+        marke={marke}
+        oeffne={oeffne}
+        zurueck={() => setze({ wiki, seite: null })}
+      />
+    );
+  }
   return (
     <section className="admin-karte" data-testid="wiki">
       <Umschalter wiki={wiki} waehle={(w) => setze({ wiki: w, seite: null })} />

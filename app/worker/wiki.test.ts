@@ -72,6 +72,28 @@ describe("Wiki", () => {
     expect(leer.treffer).toEqual([]);
   });
 
+  it("speichert den Stand je Seite und sortiert den Verlauf in der Suche nach hinten", async () => {
+    const env = testumgebung({ BERICHT_SCHLUESSEL: SCHLUESSEL });
+    const seiten = [
+      { ...seite("entscheidungen/a", "Orden im Verlauf"), bereich: "verlauf" },
+      { ...seite("code/b", "Orden im Code"), bereich: "code", geaendert: "2026-12-19" },
+      { ...seite("start/hier-anfangen", "Orden"), bereich: "start", geaendert: "kein Tag" },
+    ];
+    expect((await sende(env, { seiten })).status).toBe(200);
+    const treffer = await json<{ treffer: { pfad: string }[] }>(
+      wikisuche(env, url("wiki/suche?q=orden")),
+    );
+    expect(treffer.treffer.map((t) => t.pfad)).toEqual([
+      "start/hier-anfangen",
+      "code/b",
+      "entscheidungen/a",
+    ]);
+    const liste = await json<{ seiten: { pfad: string; geaendert: string | null }[] }>(
+      wikiliste(env, LISTE),
+    );
+    expect(liste.seiten.map((s) => s.geaendert)).toEqual([null, "2026-12-19", null]);
+  });
+
   it("Ausschnitt um die Fundstelle", () => {
     const text = `${"a".repeat(200)}Orden${"b".repeat(200)}`;
     const teil = ausschnitt(text, "orden");

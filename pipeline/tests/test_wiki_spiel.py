@@ -15,7 +15,7 @@ SEITEN = baue_spielseiten()
 def test_seiten_eindeutig_und_in_beiden_bereichen() -> None:
     assert len(SEITEN) > 40
     assert not [p for p, n in Counter(s.pfad for s in SEITEN).items() if n > 1]
-    assert {s.bereich for s in SEITEN} == {"projekt", "code"}
+    assert {s.bereich for s in SEITEN} == {"start", "projekt", "code", "rezepte", "verlauf"}
     assert all(len(s.inhalt) <= LAENGSTE_SEITE for s in SEITEN)
 
 

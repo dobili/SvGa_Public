@@ -7,6 +7,7 @@
  * bestimmten Wikis funktionieren (in Notizen, im Chat), steht der Zustand in der Adresse; ein
  * Neuladen öffnet genau diese Seite wieder. Reine Funktionen auf dem Suchteil der Adresse,
  * dazu zwei kleine Helfer für window.location und history.
+ * Dazu die Adresse der Quelle einer Seite auf GitHub (quelladresse).
  * Abhängigkeiten: keine.
  */
 
@@ -45,4 +46,16 @@ export const liesWikiadresse = (): Wikiadresse | null => wikiadresseAus(window.l
 export function schreibeWikiadresse(adresse: Wikiadresse): void {
   const neu = suchteilZu(adresse);
   if (neu !== window.location.search) window.history.pushState(null, "", neu);
+}
+
+/** Öffentliches Repository: Quelle einer Seite zum Nachlesen auf GitHub. */
+export const REPOSITORY = "https://github.com/dobili/SvGa_Public";
+
+/**
+ * Adresse der Quelle auf GitHub; Ordner (mit „/“ am Ende) als Baum.
+ * Beispiel: „docs/ARCHITEKTUR.md“ → „…/blob/main/docs/ARCHITEKTUR.md“.
+ */
+export function quelladresse(quelle: string): string {
+  const art = quelle.endsWith("/") ? "tree" : "blob";
+  return `${REPOSITORY}/${art}/main/${quelle}`;
 }

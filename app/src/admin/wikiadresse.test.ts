@@ -1,6 +1,6 @@
 /** Tests des Wiki-Zustands in der Adresse (zwei Wikis seit 17.11.2026). */
 import { describe, expect, it } from "vitest";
-import { suchteilZu, wikiadresseAus } from "./wikiadresse";
+import { quelladresse, suchteilZu, wikiadresseAus } from "./wikiadresse";
 
 describe("Wiki in der Adresse", () => {
   it("liest Wiki und Seite, ohne Wiki keine Angabe", () => {
@@ -18,5 +18,14 @@ describe("Wiki in der Adresse", () => {
     expect(suchteilZu(adresse)).toBe("?wiki=spiel&seite=projekt%2Fregelwerk");
     expect(wikiadresseAus(suchteilZu(adresse))).toEqual(adresse);
     expect(suchteilZu({ wiki: "app", seite: null })).toBe("?wiki=app");
+  });
+
+  it("verlinkt die Quelle einer Seite auf GitHub, Ordner als Baum", () => {
+    expect(quelladresse("docs/ARCHITEKTUR.md")).toBe(
+      "https://github.com/dobili/SvGa_Public/blob/main/docs/ARCHITEKTUR.md",
+    );
+    expect(quelladresse("app/src/analyse/")).toBe(
+      "https://github.com/dobili/SvGa_Public/tree/main/app/src/analyse/",
+    );
   });
 });

@@ -22,7 +22,7 @@ def test_seiten_eindeutig_und_ohne_buchbefunde() -> None:
     assert len(seiten) > 50
     assert not [p for p, n in Counter(s.pfad for s in seiten).items() if n > 1]
     assert not [s for s in seiten if "buchbefund" in s.titel.lower()]
-    assert {s.bereich for s in seiten} == {"projekt", "code"}
+    assert {s.bereich for s in seiten} == {"start", "projekt", "code", "rezepte", "verlauf"}
 
 
 def test_wichtige_seiten_da() -> None:

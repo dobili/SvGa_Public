@@ -26,7 +26,8 @@ test("Übung 1.40 auf dem Brett lösen: falscher Zug, Hinweise, richtiger Zug, E
     .getByRole("button", { name: /Abb\. 1\.40/ })
     .click();
   const uebung = page.getByTestId("uebung");
-  await expect(uebung).toContainText("Die Aufgabe steht im Buch");
+  // Seit 20.12.2026 steht der Aufgabentext aus dem Buch über dem Brett.
+  await expect(page.getByTestId("uebung-aufgabe")).toContainText("Springer auf b5");
   // Erst selbst denken (locker): Hinweise erst nach „Ich habe nachgedacht“.
   await expect(uebung.getByRole("button", { name: "Hinweis 1" })).toHaveCount(0);
   await uebung.getByRole("button", { name: "Ich habe nachgedacht" }).click();

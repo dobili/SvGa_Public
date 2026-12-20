@@ -17,6 +17,9 @@ import type { D1Datenbank } from "./umgebung";
  * ebookkaeufe: Käufe des E-Books über Payhip (worker/ebook.ts): Bestellnummer, E-Mail, Zeit, Zahl
  * der Downloads, Sperre nach Erstattung, Probekauf der Beta; nach einem Jahr gelöscht.
  * drossel: Zähler je Absender (nur ein Hash der IP-Adresse mit Tag) und Stunde gegen Flut.
+ * editor_einsendungen, editor_teile, editor_bilder: Änderungen des Karteneditors aus dem
+ * Dashboard (worker/editor.ts, 20.12.2026): Kopf mit Stand, die Änderungsdatei in Teilen (D1 fasst
+ * höchstens 2 MB je Zeile), Vorschaubilder des Berichts als Base64.
  */
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS meldungen (
@@ -64,6 +67,30 @@ const SCHEMA = [
     downloads INTEGER NOT NULL DEFAULT 0,
     gesperrt INTEGER NOT NULL DEFAULT 0,
     probe INTEGER NOT NULL DEFAULT 0
+  )`,
+  `CREATE TABLE IF NOT EXISTS editor_einsendungen (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    zeit TEXT NOT NULL,
+    wer TEXT NOT NULL,
+    notiz TEXT NOT NULL DEFAULT '',
+    karten TEXT NOT NULL DEFAULT '',
+    stand TEXT NOT NULL DEFAULT 'neu',
+    bericht TEXT,
+    aktualisiert TEXT,
+    teile INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS editor_teile (
+    einsendung INTEGER NOT NULL,
+    nummer INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    PRIMARY KEY (einsendung, nummer)
+  )`,
+  `CREATE TABLE IF NOT EXISTS editor_bilder (
+    einsendung INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    art TEXT NOT NULL,
+    daten TEXT NOT NULL,
+    PRIMARY KEY (einsendung, name)
   )`,
   `CREATE TABLE IF NOT EXISTS drossel (
     schluessel TEXT NOT NULL,

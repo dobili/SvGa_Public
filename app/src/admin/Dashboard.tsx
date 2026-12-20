@@ -1,6 +1,7 @@
 /**
  * Das Dashboard /admin/ (R57): Kopf, Einrichtung, Aufgabe für Claude, Prüfungen, Meldungen;
- * seit 0.3.12 mit den Reitern „Übersicht“ und „Wiki“ (Paket D, Wiki.tsx).
+ * seit 0.3.12 mit den Reitern „Übersicht“ und „Wiki“ (Paket D, Wiki.tsx), seit 20.12.2026 „Karten“
+ * (Karteneditor, Karten.tsx).
  *
  * Rolle im Gesamtbild: Von src/admin/main.tsx gezeigt. Lädt die Übersicht und die Meldungen der
  * gewählten Ansicht und lädt nach jeder Änderung neu.
@@ -19,6 +20,7 @@ import {
   type Uebersicht,
 } from "./schnittstelle";
 import { mit, TEXTE } from "./texte";
+import { Karten } from "./Karten";
 import { Wiki } from "./Wiki";
 import { liesWikiadresse } from "./wikiadresse";
 
@@ -72,7 +74,7 @@ export function Dashboard() {
   const [meldungen, setzeMeldungen] = useState<GespeicherteMeldung[] | null>(null);
   const [fehler, setzeFehler] = useState<number | null>(null);
   // Nennt die Adresse ein Wiki (Link auf eine Seite), öffnet das Dashboard gleich den Reiter Wiki.
-  const [reiter, setzeReiter] = useState<"uebersicht" | "wiki">(() =>
+  const [reiter, setzeReiter] = useState<"uebersicht" | "wiki" | "karten">(() =>
     liesWikiadresse() ? "wiki" : "uebersicht",
   );
   // Jeder Tipp auf „Neu laden“ und jede Änderung zählt hoch und löst das Laden neu aus.
@@ -112,7 +114,7 @@ export function Dashboard() {
       </header>
       <p className="admin-leise">{mit(TEXTE.angemeldet, { wer: uebersicht.wer })}</p>
       <div className="admin-reiter" role="group">
-        {(["uebersicht", "wiki"] as const).map((r) => (
+        {(["uebersicht", "wiki", "karten"] as const).map((r) => (
           <button key={r} type="button" aria-pressed={reiter === r} onClick={() => setzeReiter(r)}>
             {TEXTE.reiter[r]}
           </button>
@@ -120,6 +122,8 @@ export function Dashboard() {
       </div>
       {reiter === "wiki" ? (
         <Wiki />
+      ) : reiter === "karten" ? (
+        <Karten />
       ) : (
         <Uebersichtsteil
           uebersicht={uebersicht}

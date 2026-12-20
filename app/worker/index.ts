@@ -31,7 +31,7 @@ const SEITE = "https://schach-von-grund-auf.com";
  * Strenge Inhaltsregeln für das Dashboard: nur eigene Skripte, keine Einbettung, keine Formulare
  * nach außen. Zusätzlicher Schutz, falls je ein Lesertext doch als HTML ankäme.
  */
-const ADMIN_CSP = [
+export const ADMIN_CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",

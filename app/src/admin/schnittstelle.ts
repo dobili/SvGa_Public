@@ -8,6 +8,7 @@
  */
 import type { PunktMitVerlauf } from "../../worker/bericht";
 import type { Meldeart } from "../../worker/meldungen";
+import type { Editorstand } from "../../worker/editor";
 import type { Meldestatus } from "../../worker/verwaltung";
 import type { Wikiname } from "./wikiadresse";
 
@@ -121,3 +122,20 @@ export const sucheImWiki = (wiki: Wikiname, begriff: string) =>
   hole<{ treffer: Wikitreffer[] }>(
     `/api/admin/wiki/suche?wiki=${wiki}&q=${encodeURIComponent(begriff)}`,
   ).then((d) => d.treffer);
+
+/** Eine Einsendung des Karteneditors (worker/editor.ts), ohne die Änderungsdatei selbst. */
+export interface Einsendung {
+  id: number;
+  zeit: string;
+  wer: string;
+  notiz: string;
+  karten: string;
+  stand: Editorstand;
+  bericht: string | null;
+  aktualisiert: string | null;
+  bilder: string[];
+}
+
+/** Die Einsendungen des Karteneditors, neueste zuerst (Reiter „Karten“). */
+export const ladeEinsendungen = () =>
+  hole<{ einsendungen: Einsendung[] }>("/api/admin/editor").then((d) => d.einsendungen);

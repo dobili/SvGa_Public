@@ -4,6 +4,21 @@ Mit dem Karteneditor rückst du Karten des Schach-Abenteuers selbst zurecht: Bil
 drehen, kopieren, löschen, neue aus der Bibliothek holen. Er läuft am Windows-PC in Chrome oder
 Edge, ohne Installation und ohne Internet.
 
+## 0. Im Dashboard (seit 20.12.2026, empfohlen)
+
+1. schach-von-grund-auf.com/admin/ öffnen (Anmeldung über Cloudflare Access wie immer).
+2. Reiter „Karten“, dann „Editor öffnen“. Der Editor öffnet sich in einem eigenen Tab, immer mit
+   den Karten und Bildern des zuletzt gebauten Pakets (beta oder main). Kein Herunterladen nötig.
+3. Bearbeiten wie unten beschrieben. Die Änderungen bleiben in diesem Browser gespeichert
+   (Verwerfen und „Änderungen laden“ wie bisher).
+4. „An den Chat schicken“ (oben, neben „Änderungen herunterladen“). Eine Notiz für den Chat ist
+   möglich. Die Einsendung erscheint im Reiter „Karten“ mit dem Stand „neu“.
+5. Ein Chat holt sie ab (`python -m pipeline.abenteuer.editorabholen --privat PRIVAT`), schreibt
+   die Karten zurück und legt Bericht und Vorschaubilder dazu. Der Stand wird „eingearbeitet“
+   oder „Konflikt“ (die Karte wurde inzwischen anders geändert; der Bericht nennt sie).
+
+Die Bilder des Editors sind nur nach der Anmeldung erreichbar, wie das ganze Dashboard.
+
 ## 1. Herunterladen
 
 1. Im privaten Repository `schach-abenteuer-inhalte` den Ordner `editor` öffnen.

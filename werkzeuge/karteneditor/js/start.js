@@ -51,6 +51,9 @@
     klick("einpassen", () => KE.einpassen());
     klick("heldknopf", () => KE.heldprobe()); // Heldenprobe (heldprobe.js, Editor 2.0)
     klick("herunterladen", () => KE.herunterladen());
+    // Im Dashboard (einsenden.js, 20.12.2026): schicken statt herunterladen und hochladen.
+    document.getElementById("anchat").hidden = !KE.imDashboard();
+    klick("anchat", () => KE.anDenChat());
     klick("laden", () => document.getElementById("ladedatei").click());
     document.getElementById("ladedatei").addEventListener("change", (e) => {
       const datei = e.target.files && e.target.files[0];

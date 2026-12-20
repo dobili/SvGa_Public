@@ -10249,3 +10249,10 @@ Aufgabentext aus dem Buch (Kapiteldaten `uebungen[].aufgabe`, de und en) über d
 nicht im Buch blättern muss. Die Ausnahme gilt nur für diese Übungen. Das Schach-Abenteuer zeigt
 bei Buchübungen weiter eigene Texte (rundenaufgaben.ts, N2614). Umsetzung: App-Nebenchat, Zweig
 uebung-aufgabentext.
+
+## Zugang der Chats zum Dashboard (20.12.2026, Q-TOK1 erledigt)
+
+Der Autor hat ein neues Cloudflare-Service-Token „claude-dashboard“ angelegt und ID und Secret als
+Umgebungsvariablen der Claude-Umgebung eingetragen (auf eigenen Wunsch, Risiko bewusst; das sichere
+Formular des Proxys bleibt die Empfehlung). Test aus einer frischen Sitzung: /api/admin/uebersicht
+antwortet mit 200. Laufende Sitzungen sehen die neuen Werte erst nach einem Neustart.

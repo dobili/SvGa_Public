@@ -967,20 +967,6 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
 Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
 
-- [ ] Q-TOK1. **Zugang der Chats zum Dashboard (20.12.2026):** Damit Chats Einsendungen des
-      Karteneditors abholen und Berichte zurücklegen können, braucht es ein Cloudflare-Service-Token
-      (das alte antwortet mit „nicht berechtigt“). 1) dash.cloudflare.com → Zero Trust → Access
-      controls → Service credentials → Service Tokens → „Create Service Token“, Name
-      claude-dashboard, Dauer 1 Jahr, „Generate token“, Client ID und Client Secret für dich notieren
-      (das Secret erscheint nur einmal). 2) Access controls → Applications → Anwendung für
-      schach-von-grund-auf.com/admin (und /api/admin, falls eigene) → Policies → neue Policy
-      „Claude (Service Token)“, Action „Service Auth“ (nicht „Allow“), Include: Selector „Service
-      Token“ = claude-dashboard, speichern. 3) In der Claude-Umgebung (Menü in der Titelleiste →
-      Edit): Variable CF_ACCESS_CLIENT_ID auf die neue Client ID setzen, Variable
-      CF_ACCESS_CLIENT_SECRET löschen. 4) Dem Hauptchat „Formular bitte“ schreiben: Das Secret kommt
-      in das sichere Formular (Kopfzeile CF-Access-Client-Secret), nie in den Chat. Empfehlung dazu:
-      Notifications → Add → „Expiring Access Service Token“. Ohne Token geht es wie bisher über
-      „Änderungen herunterladen“ und Hochladen nach editor/rueck/.
 - [ ] Q-EB1. **E-Book über Payhip für main (19.12.2026):** Bevor Karte und Datenschutzabsatz auch
       auf main kommen, braucht es: das Einverständnis deines Verlags, den Payhip-Produktlink und
       den E-Book-Preis (Buchpreisbindung: derselbe Preis wie bei allen anderen E-Book-Händlern).

@@ -77,6 +77,38 @@ describe("naechsteHeldenlage", () => {
     expect(naechsteHeldenlage(8900, 4000, 96, 9120, 192)).toBe(8516);
   });
 
+  it("beginnt vor einer Lücke am Kartenanfang mit der Überlappung", () => {
+    expect(naechsteHeldenlage(0, 3910, 96, 9120, 192)).toBe(3814);
+  });
+
+  it("deckt den Kanalweg, obwohl die Kamera den Helden nicht mittig hält", () => {
+    // Nachbau des Fehlers vom 20.12.2026: Kanalweg 9120 px hoch, Ansicht 8000, der Held steht
+    // 3910 px vom Anfang der Ansicht; der erste Teil liegt am unteren Rand (1360 bis 9120).
+    const laenge = 190 * KACHEL;
+    const sicht = 8000;
+    const versatz = 3910;
+    const fenster = 4 * KACHEL;
+    const abdeckung = new Abdeckung(laenge);
+    const ansicht = (held: number) => {
+      const von = Math.min(held - versatz, laenge - sicht);
+      return { von: Math.max(0, von), bis: Math.min(laenge, von + sicht) };
+    };
+    abdeckung.decke({ von: 1360, bis: laenge });
+    let heldImBild = sicht / 2; // erster Teil am Rand: Annahme „Mitte“ wie kartenfotobild.ts
+    let teile = 1;
+    for (let luecke = abdeckung.ersteLuecke(); luecke !== null; luecke = abdeckung.ersteLuecke()) {
+      const ziel = naechsteHeldenlage(luecke, heldImBild, 2 * KACHEL, laenge, fenster);
+      const held = Math.floor(ziel / KACHEL) * KACHEL + KACHEL / 2;
+      const ab = ansicht(held);
+      const neu = abdeckung.decke(ab, { von: held - fenster, bis: held + fenster });
+      expect(neu.length).toBeGreaterThan(0);
+      if (ab.von > 0 && ab.bis < laenge) heldImBild = held - ab.von; // gemessen wie im Spiel
+      teile += 1;
+      expect(teile).toBeLessThan(6);
+    }
+    expect(teile).toBeLessThanOrEqual(4);
+  });
+
   it("deckt den Zedernpfad in wenigen Teilen (Kamera hält an den Rändern)", () => {
     // Nachbau: Ansicht 8000 breit, Kamera mittig auf dem Helden, an den Kartenrändern begrenzt.
     const laenge = 240 * KACHEL;

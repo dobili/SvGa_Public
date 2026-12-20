@@ -98,6 +98,15 @@ export async function nimmTeil(seite: Page, a: Kartenauftrag): Promise<Teil> {
   return { bild, lage, held: { x: held.x - karte.x, y: held.y - karte.y }, befunde };
 }
 
+/**
+ * Abstand des Helden vom Anfang der Ansicht, gemessen an einem Teil, den kein Kartenrand begrenzt;
+ * sonst null. Warum: Die Kamera hält den Helden nicht genau in der Mitte (Kanalweg: 3910 statt
+ * 4000 px); mit der Annahme „Mitte“ lag der nächste Teil 90 px zu spät und deckte nichts Neues.
+ */
+function gemesseneHeldenlage(ab: Abschnitt, held: number, laenge: number): number | null {
+  return ab.von > 0 && ab.bis < laenge ? held - ab.von : null;
+}
+
 /** Abschnitt eines Teils entlang der Achse. */
 function abschnitt(t: Teil, achse: "x" | "y"): Abschnitt {
   return achse === "x"
@@ -131,7 +140,7 @@ export async function setzeZusammen(
   const erstAb = abschnitt(erster, achse);
   const heldErster = achse === "x" ? erster.held.x : erster.held.y;
   const amRand = erstAb.von === 0 || erstAb.bis === laenge;
-  const heldImBild = amRand ? sichtLaenge / 2 : heldErster - erstAb.von;
+  let heldImBild = amRand ? sichtLaenge / 2 : heldErster - erstAb.von;
   for (let i = 1; i < TEILE_HOECHSTENS; i++) {
     const luecke = abdeckung.ersteLuecke();
     if (luecke === null) break;
@@ -147,6 +156,7 @@ export async function setzeZusammen(
     if (!neu.length)
       throw new Error(`Teil ${i + 1} (Held bei Kachel ${kachel}) deckt nichts Neues`);
     stuecke.push({ teil: t, neu });
+    heldImBild = gemesseneHeldenlage(abschnitt(t, achse), h, laenge) ?? heldImBild;
   }
   const luecke = abdeckung.ersteLuecke();
   if (luecke !== null) throw new Error(`Lücke im Gesamtbild bei ${luecke} px`);

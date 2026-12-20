@@ -120,6 +120,7 @@ export class Abdeckung {
  * Ansicht reicht von ihm aus über die Lücke hinaus.
  * Beispiel: Lücke 7500, Überlappung 96, Held 4000 vom Anfang, Länge 20000 → 11404.
  * Lücke 8900, Länge 9120, Fenster 192 → 8516 (vor der Lücke).
+ * Lücke 0, Held 3910 vom Anfang → 3814 (die Ansicht beginnt vor dem Kartenanfang).
  */
 export function naechsteHeldenlage(
   luecke: number,
@@ -128,7 +129,10 @@ export function naechsteHeldenlage(
   laenge: number,
   fenster: number,
 ): number {
-  const dahinter = Math.max(0, luecke - ueberlappung) + heldImBild;
+  // Die Überlappung gilt auch vor einer Lücke am Kartenanfang (Kanalweg, 20.12.2026: abgeschnitten
+  // auf 0 begann die Ansicht 98 px zu spät, die erste Zeile blieb offen); die Kamera zeigt
+  // jenseits des Rands nichts, also schadet ein Anfang vor 0 nicht.
+  const dahinter = Math.max(0, luecke - ueberlappung + heldImBild);
   if (dahinter + fenster < laenge) return dahinter;
   return Math.max(0, luecke - 2 * fenster);
 }

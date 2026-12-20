@@ -19,6 +19,28 @@ Edge, ohne Installation und ohne Internet.
 
 Die Bilder des Editors sind nur nach der Anmeldung erreichbar, wie das ganze Dashboard.
 
+### Prüfampel, Probelauf, Zeit und Stand (seit 20.12.2026)
+
+- **Prüfampel** (oben rechts im Bedienfeld): grün, wenn an der Karte alles stimmt, sonst die
+  Befunde. Rot heißt: so geht es im Spiel nicht. Gelb heißt: bitte ansehen. Ein Klick auf einen
+  Befund springt zur Stelle. Geprüft werden:
+  - Übergänge mit Gegenseite (gelb: Die Gegenseite führt nicht hierher zurück)
+  - Ankunft auf freiem Feld
+  - Durchgang mittig betretbar
+  - jeder Auslöser und jede Figur von einer Ankunft aus erreichbar
+  - Fußmatte hinter der Tür
+  - Proportionen der Möbel gegen die Figur
+
+  Die Regeln sind dieselben wie in den Prüfungen der Pipeline.
+- **Probelauf** (Knopf „Probelauf“ oder Taste N): Der Held läuft mit den Pfeiltasten oder WASD
+  durch die Karte, im Tempo des Spiels, mit seiner Kollision und Zeichentiefe. Umschalt rennt, Enter
+  auf einem Übergang wechselt auf die Zielkarte, Esc beendet. Dialoge, Uhr und Belebung laufen
+  dabei nicht; der Spielstand bleibt unberührt.
+- **Zeit und Stand** (Bedienfeld): mit „anwenden“, der Stunde und den Haken für die Variablen
+  dieser Karte zeigt der Editor, wer dann wo steht. Fehlende Figuren verschwinden, Personen mit
+  Tagesablauf stehen an ihrem Platz zu dieser Stunde. Gibt es eine eigene Fassung der Karte für
+  diesen Stand, öffnet ein Knopf sie. Die Szene ändert sich dabei nicht.
+
 ## 1. Herunterladen
 
 1. Im privaten Repository `schach-abenteuer-inhalte` den Ordner `editor` öffnen.

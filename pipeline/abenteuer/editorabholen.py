@@ -10,8 +10,11 @@ und Stand zurück: „eingearbeitet“ oder „konflikt“ (Rücklauf meldet Kon
 Danach sind die Szenen geändert wie nach jedem Rücklauf; prüfen, committen und pushen macht der
 Chat wie gewohnt (Kollisionsänderungen nur mit Urteil des Verifizierers).
 
-Zugang: Service Token des Autors für Cloudflare Access aus den Umgebungsvariablen
-``CF_ACCESS_CLIENT_ID`` und ``CF_ACCESS_CLIENT_SECRET`` (docs/PLAN_DASHBOARD.md); nie im Code.
+Zugang (Entscheidung des Hauptchats 20.12.2026): Service Token des Autors für Cloudflare Access in
+einer einzigen Kopfzeile, die der Netzwerk-Proxy der Sitzung für schach-von-grund-auf.com einsetzt
+(Access-Anwendung mit ``read_service_tokens_from_header``). Das Werkzeug kennt und schickt keinen
+Schlüssel; keine Umgebungsvariablen, nichts im Code. Ohne Proxy-Schlüssel leitet Access auf die
+Anmeldung um, und der Abruf scheitert mit einer klaren Meldung.
 
 Aufruf: ``python -m pipeline.abenteuer.editorabholen --privat PRIVAT [--nur 4] [--trocken]
 [--ohne-bau] [--adresse URL]``. ``--trocken`` holt nur und legt die Datei ab, ohne Rücklauf und
@@ -21,7 +24,6 @@ ohne Bericht.
 import argparse
 import base64
 import json
-import os
 import sys
 import urllib.request
 from collections.abc import Callable
@@ -43,15 +45,12 @@ Abruf = Callable[[str, str, dict | None], dict]
 
 
 def http_abruf(adresse: str) -> Abruf:
-    """Abruf über HTTPS mit dem Service Token aus der Umgebung.
+    """Abruf über HTTPS; den Schlüssel für Access setzt der Proxy der Sitzung ein (siehe oben).
 
-    Sonderfall: ohne Token schickt er nichts mit; dann antwortet Access mit einer Anmeldeseite oder
-    403, und der Abruf scheitert mit einer klaren Meldung.
+    Sonderfall: ohne Proxy-Schlüssel antwortet Access mit einer Anmeldeseite oder 401/403, und der
+    Abruf scheitert mit einer klaren Meldung.
     """
     kopf = {"Content-Type": "application/json", "User-Agent": "svga-editorabholen"}
-    if os.environ.get("CF_ACCESS_CLIENT_ID") and os.environ.get("CF_ACCESS_CLIENT_SECRET"):
-        kopf["CF-Access-Client-Id"] = os.environ["CF_ACCESS_CLIENT_ID"]
-        kopf["CF-Access-Client-Secret"] = os.environ["CF_ACCESS_CLIENT_SECRET"]
 
     def abruf(methode: str, pfad: str, koerper: dict | None) -> dict:
         daten = None if koerper is None else json.dumps(koerper).encode("utf-8")
@@ -61,7 +60,8 @@ def http_abruf(adresse: str) -> Abruf:
         try:
             return json.loads(text)
         except json.JSONDecodeError as fehler:
-            raise RuntimeError(f"{pfad}: keine JSON-Antwort (Access-Anmeldung? Token prüfen)") from fehler
+            meldung = f"{pfad}: keine JSON-Antwort (Access-Anmeldung? Schlüssel im Proxy prüfen)"
+            raise RuntimeError(meldung) from fehler
 
     return abruf
 

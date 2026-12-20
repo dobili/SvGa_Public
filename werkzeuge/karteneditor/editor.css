@@ -412,3 +412,58 @@ footer {
   object-fit: contain;
   image-rendering: pixelated;
 }
+
+/* Prüfampel (pruefampel.js, Stufe 2 im Dashboard, 20.12.2026) */
+.ampel {
+  margin: 6px 0;
+  border: 1px solid #555;
+  padding: 4px;
+}
+.ampel summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.ampel summary::before {
+  content: "● ";
+}
+.ampel-gruen::before,
+.ampel-gruen {
+  color: #4caf50;
+}
+.ampel-gelb {
+  color: #e0b030;
+}
+.ampel-rot {
+  color: #e05050;
+}
+.ampelzeile {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+.ampelzeile:hover {
+  text-decoration: underline;
+}
+
+/* Regler „Zeit und Stand“ (zeitstand.js) */
+.zeitstand {
+  margin: 6px 0;
+  border: 1px solid #555;
+  padding: 4px;
+}
+.zeitstand summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.zeituhr {
+  width: 100%;
+}
+.zeitvariable {
+  display: block;
+  font-size: 12px;
+}

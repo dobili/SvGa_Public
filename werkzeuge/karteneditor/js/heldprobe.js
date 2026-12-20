@@ -29,6 +29,7 @@
     oben: window.KE_APP?.KOERPER_OBEN ?? 4,
     unten: window.KE_APP?.KOERPER_UNTEN ?? 8,
   });
+  KE.koerper = koerper; // auch für die Prüfampel (pruefampel.js)
   const RICHTUNGEN = ["unten", "links", "rechts", "oben"];
   const el = (...a) => KE.el(...a);
   const bilder = {};
@@ -49,7 +50,8 @@
       return KE.meldeAenderung("Heldenprobe aus");
     }
     const [x, y] = KE.mitte().map(Math.round);
-    const figur = z.heldprobe?.figur || Object.keys(z.daten.held || {})[0] || "held-0";
+    const figur =
+      z.heldprobe?.figur || Object.keys(z.daten.held || {})[0] || "held-0";
     z.heldprobe = { datei: z.datei, x, y, blick: "unten", figur };
     KE.meldeAenderung("Heldenprobe: Held ziehen (pixelgenau), Tiefe rechts");
   };
@@ -61,31 +63,55 @@
     const m = MASSSTAB * (daten?.faktor ?? 1) * (innen ? INNEN : 1);
     const seite = RAHMEN * m;
     const oben = p.y - (FUSSZEILE - K / 2 / m) * m;
-    return { m, bild: { x: p.x - seite / 2, y: oben, breite: seite, hoehe: seite } };
+    return {
+      m,
+      bild: { x: p.x - seite / 2, y: oben, breite: seite, hoehe: seite },
+    };
   };
 
   /** Ob der Fußkörper (12 × 4 an den Füßen) frei ist und die Körpertiefe reicht; sonst der Grund. */
   function begehbarkeit(szene, stuecke, p) {
     const [b, h] = KE.kartengroesse(szene);
     const k = koerper();
-    if (p.x - k.halb < 0 || p.y + k.oben < 0 || p.x + k.halb > b || p.y + k.unten > h)
+    if (
+      p.x - k.halb < 0 ||
+      p.y + k.oben < 0 ||
+      p.x + k.halb > b ||
+      p.y + k.unten > h
+    )
       return "am Kartenrand";
     const zellen = KE.grundzellen(szene, stuecke);
     const fest = KE.figurensperren(szene).fest;
     for (let x = Math.floor((p.x - k.halb) / ZP); x * ZP < p.x + k.halb; x++)
-      for (let y = Math.floor((p.y + k.oben) / ZP); y * ZP < p.y + k.unten; y++) {
-        if (zellen.has(x + "," + y)) return `gesperrt (Zelle bei ${x * ZP}, ${y * ZP})`;
-        if (fest.has(Math.floor(x / 4) + "," + Math.floor(y / 4))) return "eine Figur steht hier";
+      for (
+        let y = Math.floor((p.y + k.oben) / ZP);
+        y * ZP < p.y + k.unten;
+        y++
+      ) {
+        if (zellen.has(x + "," + y))
+          return `gesperrt (Zelle bei ${x * ZP}, ${y * ZP})`;
+        if (fest.has(Math.floor(x / 4) + "," + Math.floor(y / 4)))
+          return "eine Figur steht hier";
       }
     const frei = (zx, zy) =>
-      zx >= 0 && zy >= 0 && zx * ZP < b && zy * ZP < h && !zellen.has(zx + "," + zy);
-    if (window.KE_APP?.tiefeReicht && !window.KE_APP.tiefeReicht(frei, p.x, p.y))
+      zx >= 0 &&
+      zy >= 0 &&
+      zx * ZP < b &&
+      zy * ZP < h &&
+      !zellen.has(zx + "," + zy);
+    if (
+      window.KE_APP?.tiefeReicht &&
+      !window.KE_APP.tiefeReicht(frei, p.x, p.y)
+    )
       return "zu eng: über oder unter den Füßen keine 12 Pixel Boden (Ritze)";
     return null;
   }
 
   const schneiden = (a, b) =>
-    a.x < b.x + b.breite && b.x < a.x + a.breite && a.y < b.y + b.hoehe && b.y < a.y + a.hoehe;
+    a.x < b.x + b.breite &&
+    b.x < a.x + a.breite &&
+    a.y < b.y + b.hoehe &&
+    b.y < a.y + a.hoehe;
 
   /** Rechteck eines Bildteils in der Karte. */
   function teilrechteck(t) {
@@ -112,14 +138,27 @@
     if (merker.schluessel === schluessel) return merker.wert;
     const { bild } = KE.heldmasse(p);
     const moebel = KE.tiefenmoebelDer(szene, stuecke);
-    const { tiefe, widerspruch } = window.KE_APP.heldtiefe(p.x, p.y, bild, moebel, K);
+    const { tiefe, widerspruch } = window.KE_APP.heldtiefe(
+      p.x,
+      p.y,
+      bild,
+      moebel,
+      K,
+    );
     const ueber = [];
     const unter = [];
     for (const t of KE.zeichenteile(szene, stuecke)) {
       if (t.s.fehlt || !schneiden(teilrechteck(t), bild)) continue;
       (t.tiefe > tiefe ? ueber : unter).push(t);
     }
-    const wert = { tiefe, widerspruch, frei: begehbarkeit(szene, stuecke, p), ueber, unter, bild };
+    const wert = {
+      tiefe,
+      widerspruch,
+      frei: begehbarkeit(szene, stuecke, p),
+      ueber,
+      unter,
+      bild,
+    };
     merker = { schluessel, wert };
     return wert;
   };
@@ -131,7 +170,9 @@
    */
   KE.zeichenfolge = function (szene, stuecke, sichtbar) {
     const zeigen = new Set(sichtbar.map((s) => s.uid));
-    const teile = KE.zeichenteile(szene, stuecke).filter((t) => zeigen.has(t.s.uid));
+    const teile = KE.zeichenteile(szene, stuecke).filter((t) =>
+      zeigen.has(t.s.uid),
+    );
     const auswertung = KE.heldAuswertung(szene, stuecke);
     if (!auswertung) return teile;
     const stelle = teile.findIndex((t) => t.tiefe > auswertung.tiefe);
@@ -161,13 +202,17 @@
       bilder[url].onload = () => KE.zeichne();
       bilder[url].src = url;
     }
-    return bilder[url].complete && bilder[url].naturalWidth ? bilder[url] : null;
+    return bilder[url].complete && bilder[url].naturalWidth
+      ? bilder[url]
+      : null;
   }
 
   /** Der Held als Bild, ohne Bild im Paket als Platzhalter in Figurengröße (Kopf und Körper). */
   KE.zeichneHeld = function (ctx, { probe, auswertung }) {
     const r = auswertung.bild;
-    const b = bildAus(KE.zustand.daten.held?.[probe.figur]?.bilder?.[probe.blick]);
+    const b = bildAus(
+      KE.zustand.daten.held?.[probe.figur]?.bilder?.[probe.blick],
+    );
     if (b) return ctx.drawImage(b, r.x, r.y, r.breite, r.hoehe);
     const mitte = probe.x;
     ctx.fillStyle = "#e8a23a";
@@ -204,9 +249,15 @@
     if (!p) return null;
     const { bild } = KE.heldmasse(p);
     const imBild =
-      px >= bild.x && px < bild.x + bild.breite && py >= bild.y && py < bild.y + bild.hoehe;
-    const amFuss = Math.abs(px - p.x) <= KOERPER_HALB && Math.abs(py - p.y) <= KOERPER_HALB;
-    return imBild || amFuss ? { art: "held", dx: px - p.x, dy: py - p.y } : null;
+      px >= bild.x &&
+      px < bild.x + bild.breite &&
+      py >= bild.y &&
+      py < bild.y + bild.hoehe;
+    const halb = koerper().halb;
+    const amFuss = Math.abs(px - p.x) <= halb && Math.abs(py - p.y) <= halb;
+    return imBild || amFuss
+      ? { art: "held", dx: px - p.x, dy: py - p.y }
+      : null;
   };
 
   /** Ziehen: pixelgenau, ohne Einrasten (Wunsch des Autors). */
@@ -229,7 +280,8 @@
   }
 
   const name = (t) => KE.zustand.daten.moebel[t.s.kennung]?.name || t.s.kennung;
-  const zahl = (wert) => (Number.isInteger(wert) ? String(wert) : wert.toFixed(2));
+  const zahl = (wert) =>
+    Number.isInteger(wert) ? String(wert) : wert.toFixed(2);
   function liste(titel, teile) {
     const box = el("div", "heldliste");
     box.append(el("div", "", titel));
@@ -264,12 +316,16 @@
         `Fuß (${p.x}, ${p.y}), Kachel (${Math.floor(p.x / K)}, ${Math.floor(p.y / K)})`,
       ),
     );
-    box.append(el("div", "heldtiefe", `Tiefe des Helden ${zahl(a.tiefe)} (Fuß ${p.y})`));
+    box.append(
+      el("div", "heldtiefe", `Tiefe des Helden ${zahl(a.tiefe)} (Fuß ${p.y})`),
+    );
     box.append(
       el(
         "div",
         a.frei ? "heldgesperrt" : "heldfrei",
-        a.frei ? `Hier kann er nicht stehen: ${a.frei}` : "Hier kann er stehen.",
+        a.frei
+          ? `Hier kann er nicht stehen: ${a.frei}`
+          : "Hier kann er stehen.",
       ),
     );
     if (a.widerspruch)
@@ -280,7 +336,10 @@
           "Widerspruch: hinter einem Bild und zugleich vor einem tieferen; das Spiel nimmt den Fußpunkt.",
         ),
       );
-    box.append(liste("Verdeckt den Helden:", a.ueber), liste("Liegt unter dem Helden:", a.unter));
+    box.append(
+      liste("Verdeckt den Helden:", a.ueber),
+      liste("Liegt unter dem Helden:", a.unter),
+    );
     const reihe = el("div", "knopfreihe");
     for (const [dx, dy, z] of [
       [-1, 0, "←"],
@@ -294,17 +353,26 @@
       reihe.append(k);
     }
     const blick = el("select", "heldblick");
-    for (const r of RICHTUNGEN) blick.append(Object.assign(el("option", "", r), { value: r }));
+    for (const r of RICHTUNGEN)
+      blick.append(Object.assign(el("option", "", r), { value: r }));
     blick.value = p.blick;
     blick.title = "Blickrichtung des Helden";
-    blick.addEventListener("change", () => ((p.blick = blick.value), KE.meldeAenderung()));
+    blick.addEventListener(
+      "change",
+      () => ((p.blick = blick.value), KE.meldeAenderung()),
+    );
     const figur = el("select", "heldfigur");
     for (const f of Object.keys(KE.zustand.daten.held || {}))
       figur.append(
-        Object.assign(el("option", "", f === "heldin-0" ? "Heldin" : "Held"), { value: f }),
+        Object.assign(el("option", "", f === "heldin-0" ? "Heldin" : "Held"), {
+          value: f,
+        }),
       );
     figur.value = p.figur;
-    figur.addEventListener("change", () => ((p.figur = figur.value), KE.meldeAenderung()));
+    figur.addEventListener(
+      "change",
+      () => ((p.figur = figur.value), KE.meldeAenderung()),
+    );
     const weg = el("button", "heldweg", "Held wegnehmen");
     weg.addEventListener("click", () => KE.heldprobe());
     reihe.append(blick, figur, weg);

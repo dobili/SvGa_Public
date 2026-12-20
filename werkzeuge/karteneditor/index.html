@@ -19,22 +19,43 @@
       <button id="zurueck" title="Rückgängig (Strg+Z)">↶ Rückgängig</button>
       <button id="vor" title="Wiederholen (Strg+Y)">↷ Wiederholen</button>
       <span class="trenner"></span>
-      <button data-schalter="raster" title="Raster mit Koordinaten (G)">Raster</button>
-      <button data-schalter="kollision" title="Kollision zeigen (K)">Kollision</button>
-      <button data-schalter="figuren" title="Figuren und Tiere als Bild zeigen (P)">Figuren</button>
+      <button data-schalter="raster" title="Raster mit Koordinaten (G)">
+        Raster
+      </button>
+      <button data-schalter="kollision" title="Kollision zeigen (K)">
+        Kollision
+      </button>
+      <button
+        data-schalter="figuren"
+        title="Figuren und Tiere als Bild zeigen (P)"
+      >
+        Figuren
+      </button>
       <button
         data-schalter="markierungen"
         title="Farbige Markierungen: Auslöser, Figuren und Tiere mit Namen (M)"
       >
         Markierungen
       </button>
-      <button data-schalter="nurUmgebung" title="Nur Boden, Wände, Gebäude, Wasser (U)">
+      <button
+        data-schalter="nurUmgebung"
+        title="Nur Boden, Wände, Gebäude, Wasser (U)"
+      >
         Nur Umgebung
       </button>
-      <button data-schalter="umgebungSperren" title="Boden, Wände, Gebäude nicht anwählbar (L)">
+      <button
+        data-schalter="umgebungSperren"
+        title="Boden, Wände, Gebäude nicht anwählbar (L)"
+      >
         Umgebung sperren
       </button>
       <button data-schalter="vorher" title="Original zeigen (V)">Vorher</button>
+      <button
+        id="probeknopf"
+        title="Probelauf: mit dem Helden durch die Karte laufen, Kollision und Tiefe wie im Spiel (N)"
+      >
+        Probelauf
+      </button>
       <button data-schalter="pinsel" title="Boden malen (B)">Pinsel</button>
       <button
         id="heldknopf"
@@ -51,7 +72,10 @@
       <span id="pinselwahl" hidden>
         <select id="pinselzeichen" title="Was der Pinsel malt"></select>
       </span>
-      <button id="kpinselknopf" title="Kollision malen: Kacheln sperren oder freigeben (S)">
+      <button
+        id="kpinselknopf"
+        title="Kollision malen: Kacheln sperren oder freigeben (S)"
+      >
         Kollisionspinsel
       </button>
       <span id="kpinselwahl" hidden>
@@ -69,19 +93,36 @@
       <span class="trenner"></span>
       <button id="zoomraus" title="Kleiner (−)">−</button>
       <button id="zoomrein" title="Größer (+)">+</button>
-      <button id="einpassen" title="Ganze Karte (F, außer im Kollisionspinsel)">Einpassen</button>
+      <button id="einpassen" title="Ganze Karte (F, außer im Kollisionspinsel)">
+        Einpassen
+      </button>
       <span class="trenner"></span>
       <button id="herunterladen" class="wichtig" title="Strg+S">
         Änderungen herunterladen (0)
       </button>
-      <button id="anchat" class="wichtig" hidden title="Änderungen an das Dashboard schicken">
+      <button
+        id="anchat"
+        class="wichtig"
+        hidden
+        title="Änderungen an das Dashboard schicken"
+      >
         An den Chat schicken
       </button>
-      <button id="laden" title="Eine heruntergeladene Änderungsdatei wieder öffnen">
+      <button
+        id="laden"
+        title="Eine heruntergeladene Änderungsdatei wieder öffnen"
+      >
         Änderungen laden
       </button>
-      <input id="ladedatei" type="file" accept=".json,application/json" hidden />
-      <button id="verwerfen" title="Alle Änderungen verwerfen">Verwerfen</button>
+      <input
+        id="ladedatei"
+        type="file"
+        accept=".json,application/json"
+        hidden
+      />
+      <button id="verwerfen" title="Alle Änderungen verwerfen">
+        Verwerfen
+      </button>
       <button id="hilfeknopf" title="Tastenkürzel (?)">?</button>
     </header>
     <main>
@@ -96,7 +137,11 @@
         <div id="eigenschaften"></div>
         <div id="bibkopf">
           <div class="zwischentitel">Bibliothek</div>
-          <input id="bibsuche" type="search" placeholder="Bild suchen (Sofa, Brücke …)" />
+          <input
+            id="bibsuche"
+            type="search"
+            placeholder="Bild suchen (Sofa, Brücke …)"
+          />
           <label><input id="bibumgebung" type="checkbox" /> nur Umgebung</label>
         </div>
         <div id="bibliothek"></div>
@@ -155,7 +200,9 @@
           </tr>
           <tr>
             <td>Entf</td>
-            <td>löschen (Bilder, Auslöser; Figuren und Belebung nach Rückfrage)</td>
+            <td>
+              löschen (Bilder, Auslöser; Figuren und Belebung nach Rückfrage)
+            </td>
           </tr>
           <tr>
             <td>Strg+A</td>
@@ -203,7 +250,9 @@
           </tr>
           <tr>
             <td>S / O / X</td>
-            <td>Kollisionspinsel: sperren / freigeben / Radierer (nochmal: aus)</td>
+            <td>
+              Kollisionspinsel: sperren / freigeben / Radierer (nochmal: aus)
+            </td>
           </tr>
           <tr>
             <td>Umschalt+Ziehen</td>
@@ -211,11 +260,17 @@
           </tr>
           <tr>
             <td>F (im Kollisionspinsel oder bei „Kollision bearbeiten“)</td>
-            <td>Fein: in Vierteln einer Kachel malen (4-Pixel-Gitter); sonst ganze Karte zeigen</td>
+            <td>
+              Fein: in Vierteln einer Kachel malen (4-Pixel-Gitter); sonst ganze
+              Karte zeigen
+            </td>
           </tr>
           <tr>
             <td>Fußsymbol</td>
-            <td>Ankunftsfeld eines Übergangs (weiß automatisch, türkis fest, rot falsch)</td>
+            <td>
+              Ankunftsfeld eines Übergangs (weiß automatisch, türkis fest, rot
+              falsch)
+            </td>
           </tr>
           <tr>
             <td>Zuschneiden (rechts)</td>
@@ -223,17 +278,30 @@
           </tr>
           <tr>
             <td>J</td>
-            <td>Heldenprobe: Held in die Mitte stellen oder wegnehmen; ziehen pixelgenau</td>
+            <td>
+              Heldenprobe: Held in die Mitte stellen oder wegnehmen; ziehen
+              pixelgenau
+            </td>
+          </tr>
+          <tr>
+            <td>N</td>
+            <td>
+              Probelauf: Pfeiltasten oder WASD laufen, Umschalt rennt, Enter am
+              Übergang, Esc beendet
+            </td>
           </tr>
           <tr>
             <td>T</td>
-            <td>Tiefe des gewählten Bildes zeigen und bearbeiten (Linie, Teilbereiche)</td>
+            <td>
+              Tiefe des gewählten Bildes zeigen und bearbeiten (Linie,
+              Teilbereiche)
+            </td>
           </tr>
           <tr>
             <td>Esc</td>
             <td>
-              Auswahl aufheben, Modus „Kollision“, „Übergang hier“, „Neuer Übergang“, „Zuschneiden“
-              oder Kollisionspinsel beenden
+              Auswahl aufheben, Modus „Kollision“, „Übergang hier“, „Neuer
+              Übergang“, „Zuschneiden“ oder Kollisionspinsel beenden
             </td>
           </tr>
         </table>
@@ -268,6 +336,9 @@
     <script src="js/heldprobe.js"></script>
     <script src="js/tiefenfeld.js"></script>
     <script src="js/tiefenmalen.js"></script>
+    <script src="js/pruefampel.js"></script>
+    <script src="js/zeitstand.js"></script>
+    <script src="js/probelauf.js"></script>
     <script src="js/panel.js"></script>
     <script src="js/export.js"></script>
     <script src="js/einsenden.js"></script>

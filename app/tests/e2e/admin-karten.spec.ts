@@ -118,3 +118,80 @@ test("Karteneditor unter /admin/karten/: läuft mit den Regeln des Dashboards un
   });
   expect(fehler.filter((f) => /Content Security Policy|Refused/.test(f))).toEqual([]);
 });
+
+test("Karteneditor Stufe 2: Prüfampel, Zeit und Stand, Probelauf", async ({ page }) => {
+  test.slow();
+  const fehler: string[] = [];
+  page.on("pageerror", (e) => fehler.push(e.message));
+  await page.goto("/admin/karten/");
+  test.skip(
+    !(await page.locator("#anchat").count()),
+    "Bau ohne Editordaten (kein privates Repository)",
+  );
+  await page.waitForFunction(() =>
+    Boolean((window as unknown as { KE?: { zustand?: { daten?: unknown } } }).KE?.zustand?.daten),
+  );
+  type Editor = {
+    oeffne: (d: string) => void;
+    szene: () => { karte: string; ausloeser: { name: string }[]; figuren: { name: string }[] };
+    pruefe: (s: unknown) => { stufe: string; art: string }[];
+    regel: (k: string, n: string) => { art?: string } | null;
+    ankunftsort: (s: unknown, n: string) => { x: number; y: number };
+    fuegeEin: (k: string, x: number, y: number) => void;
+    rueckgaengig: () => void;
+    markierungen: (s: unknown) => { liste: string; name: string }[];
+    probe: () => { x: number; y: number } | null;
+    probelauf: () => void;
+    imProbelauf: () => boolean;
+    zustand: {
+      daten: {
+        moebel: Record<
+          string,
+          { kollision?: boolean; breite: number; hoehe: number; umgebung?: boolean }
+        >;
+      };
+      zeitstand?: unknown;
+      heldprobe: unknown;
+    };
+  };
+  const ergebnis = await page.evaluate(() => {
+    const ke = (window as unknown as { KE: Editor }).KE;
+    ke.oeffne("maple-falls-diner.json");
+    const sauber = ke.pruefe(ke.szene()).filter((b) => b.stufe === "rot").length;
+    const szene = ke.szene();
+    const name =
+      szene.ausloeser.find((a) => ke.regel(szene.karte, a.name)?.art === "uebergang")?.name ?? "";
+    const an = ke.ankunftsort(szene, name);
+    const sperrend =
+      Object.entries(ke.zustand.daten.moebel).find(
+        ([, m]) => m.kollision && m.breite >= 48 && m.hoehe >= 32 && !m.umgebung,
+      )?.[0] ?? "";
+    ke.fuegeEin(sperrend, an.x * 16 - 16, an.y * 16 - 16);
+    const zugestellt = ke.pruefe(ke.szene()).map((b) => b.art);
+    ke.rueckgaengig();
+    ke.zustand.zeitstand = { an: true, stunde: 13, variablen: {} };
+    const mitStand = ke.markierungen(ke.szene()).filter((m) => m.liste === "figuren").length;
+    ke.zustand.zeitstand = { an: false, stunde: 13, variablen: {} };
+    const ohneStand = ke.markierungen(ke.szene()).filter((m) => m.liste === "figuren").length;
+    ke.zustand.heldprobe = null;
+    ke.probelauf();
+    return { sauber, zugestellt, mitStand, ohneStand, start: { ...ke.probe() } };
+  });
+  expect(ergebnis.sauber).toBe(0);
+  expect(ergebnis.zugestellt).toContain("Ankunft");
+  expect(ergebnis.zugestellt).toContain("Erreichbar");
+  // Mama steht im Diner nur unter ihrer Bedingung (orte.json `wenn`), ohne Stand immer.
+  expect(ergebnis.mitStand).toBeLessThan(ergebnis.ohneStand);
+  await page.keyboard.down("ArrowUp");
+  await page.waitForTimeout(1000);
+  await page.keyboard.up("ArrowUp");
+  const nachher = await page.evaluate(() => (window as unknown as { KE: Editor }).KE.probe());
+  // Tempo der App: 56 Pixel je Sekunde (szene.ts), mit Spielraum für den Takt des Browsers.
+  expect((ergebnis.start.y ?? 0) - (nachher?.y ?? 0)).toBeGreaterThan(40);
+  expect((ergebnis.start.y ?? 0) - (nachher?.y ?? 0)).toBeLessThan(70);
+  await page.keyboard.press("Escape");
+  expect(await page.evaluate(() => (window as unknown as { KE: Editor }).KE.imProbelauf())).toBe(
+    false,
+  );
+  expect(fehler).toEqual([]);
+});

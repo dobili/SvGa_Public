@@ -18,30 +18,37 @@ function kachelpunkt(seite, x, y) {
     ([x, y]) => {
       const r = document.getElementById("leinwand").getBoundingClientRect();
       const a = KE.zustand.ansicht;
-      return { x: r.left + (x * 16 + 8 - a.x) * a.zoom, y: r.top + (y * 16 + 8 - a.y) * a.zoom };
+      return {
+        x: r.left + (x * 16 + 8 - a.x) * a.zoom,
+        y: r.top + (y * 16 + 8 - a.y) * a.zoom,
+      };
     },
     [x, y],
   );
 }
 
 /**
- * Zwei freie Kacheln nebeneinander ohne Auslöser, mit freiem Raum ringsum (3 × 4), damit der Held
+ * Zwei freie Kacheln nebeneinander ohne Auslöser und die beiden darunter frei, damit der Held
  * daneben ankommen kann. Ausgabe: [x, y] der linken.
+ * Warum nur 2 × 2 (20.12.2026): Der Dachboden ist inzwischen eingerichtet; einen freien Block von
+ * 4 × 3 Kacheln ohne Auslöser gibt es dort nicht mehr, und der Test brach ab.
  */
 function freieStelle(seite) {
   return seite.evaluate(() => {
     const szene = KE.szene();
     const gesperrt = KE.sperrkacheln(szene, KE.platziere(szene));
-    const belegt = new Set((szene.ausloeser || []).map((a) => a.feld.join(",")));
+    const belegt = new Set(
+      (szene.ausloeser || []).map((a) => a.feld.join(",")),
+    );
     const frei = (x, y) =>
       (szene.raster[y] || "")[x] !== undefined &&
       !gesperrt.has(x + "," + y) &&
       !belegt.has(x + "," + y);
-    for (let y = 2; y < szene.raster.length - 2; y++)
-      for (let x = 2; x < szene.raster[y].length - 3; x++) {
+    for (let y = 1; y < szene.raster.length - 2; y++)
+      for (let x = 1; x < szene.raster[y].length - 2; x++) {
         let gut = true;
-        for (let dy = -1; dy <= 1; dy++)
-          for (let dx = -1; dx <= 2; dx++) gut &&= frei(x + dx, y + dy);
+        for (let dy = 0; dy <= 1; dy++)
+          for (let dx = 0; dx <= 1; dx++) gut &&= frei(x + dx, y + dy);
         if (gut) return [x, y];
       }
     return null;
@@ -54,14 +61,22 @@ async function neuerUebergang(seite, pruefe) {
   await seite.click("summary.neuerUebergang");
   await seite.selectOption("#neuart", "treppe");
   await seite.fill("#zielsuche", "diner");
-  const optionen = await seite.$$eval("#neuzielkarte option", (o) => o.map((x) => x.value));
-  pruefe(optionen.includes(DINER) && !optionen.includes(DACHBODEN), "Suche filtert die Zielkarten");
+  const optionen = await seite.$$eval("#neuzielkarte option", (o) =>
+    o.map((x) => x.value),
+  );
+  pruefe(
+    optionen.includes(DINER) && !optionen.includes(DACHBODEN),
+    "Suche filtert die Zielkarten",
+  );
   await seite.selectOption("#neuzielkarte", DINER);
   pruefe(
     (await seite.inputValue("#neuname")) === "treppeDiner",
     "Namensvorschlag aus Art und Zielkarte",
   );
-  pruefe((await seite.inputValue("#neuzielausloeser")) === "", "Vorgabe: neuer Gegenauslöser");
+  pruefe(
+    (await seite.inputValue("#neuzielausloeser")) === "",
+    "Vorgabe: neuer Gegenauslöser",
+  );
   await seite.selectOption("#neudurchgang", "links");
   await seite.click("#eigenschaften button.neuSetzen");
   const [x, y] = await freieStelle(seite);
@@ -105,13 +120,18 @@ async function neuerUebergang(seite, pruefe) {
       ergebnis.zurueck.ziel.ausloeser === "treppeDiner",
     `Beide Seiten verweisen aufeinander (${JSON.stringify(ergebnis)})`,
   );
-  pruefe(ergebnis.fassung, "Gegenauslöser auch in der Zustandsfassung (Tischset)");
+  pruefe(
+    ergebnis.fassung,
+    "Gegenauslöser auch in der Zustandsfassung (Tischset)",
+  );
   return [gx, gy];
 }
 
 async function ankunft(seite, pruefe, [gx, gy]) {
   const text = await seite.textContent("#ankunftsanzeige");
-  const auto = await seite.evaluate(() => KE.ankunftsort(KE.szene(), "treppeDachboden"));
+  const auto = await seite.evaluate(() =>
+    KE.ankunftsort(KE.szene(), "treppeDachboden"),
+  );
   pruefe(
     /automatisch/.test(text) &&
       auto &&
@@ -135,13 +155,18 @@ async function ankunft(seite, pruefe, [gx, gy]) {
   });
   await seite.selectOption("#blickwahl", "oben");
   const eigen = await seite.evaluate(
-    () => KE.szene().ausloeser.find((a) => a.name === "treppeDachboden").eigenschaften,
+    () =>
+      KE.szene().ausloeser.find((a) => a.name === "treppeDachboden")
+        .eigenschaften,
   );
   pruefe(
     eigen?.ankunft === ziel.join(",") && eigen.blick === "oben",
     `Festes Ankunftsfeld mit Blick (${JSON.stringify(eigen)})`,
   );
-  pruefe(/fest/.test(await seite.textContent("#ankunftsanzeige")), "Anzeige nennt das feste Feld");
+  pruefe(
+    /fest/.test(await seite.textContent("#ankunftsanzeige")),
+    "Anzeige nennt das feste Feld",
+  );
   await seite.click("[data-schalter=raster]");
   await h.foto(seite, "32-ankunft-fest");
   await seite.click("[data-schalter=raster]");
@@ -179,16 +204,29 @@ function ruecklaufArgumente(arbeit) {
 
 /** Prüft Bericht und orte.json-Kopie nach dem Rücklauf; die echte orte.json bleibt unberührt. */
 function pruefeRuecklauf(ausgabe, arbeit, pruefe) {
-  const orte = JSON.parse(fs.readFileSync(path.join(arbeit, "orte.json"), "utf8"));
+  const orte = JSON.parse(
+    fs.readFileSync(path.join(arbeit, "orte.json"), "utf8"),
+  );
   const maple = orte.orte.find((o) => o.kennung === "mapleFalls").ausloeser;
-  const hin = maple.find((a) => a.name === "treppeDiner" && a.karte === DACHBODEN);
-  const zurueck = maple.find((a) => a.name === "treppeDachboden" && a.karte === DINER);
+  const hin = maple.find(
+    (a) => a.name === "treppeDiner" && a.karte === DACHBODEN,
+  );
+  const zurueck = maple.find(
+    (a) => a.name === "treppeDachboden" && a.karte === DINER,
+  );
   pruefe(
-    hin?.ziel?.ausloeser === "treppeDachboden" && zurueck?.ziel?.ausloeser === "treppeDiner",
+    hin?.ziel?.ausloeser === "treppeDachboden" &&
+      zurueck?.ziel?.ausloeser === "treppeDiner",
     "Rücklauf schreibt beide Übergänge in die Kopie von orte.json",
   );
-  pruefe(/Übergang neu: mapleFalls treppeDiner/.test(ausgabe), "Bericht nennt neue Übergänge");
-  const echt = fs.readFileSync(path.join(h.HAUPT, "inhalte/abenteuer/orte.json"), "utf8");
+  pruefe(
+    /Übergang neu: mapleFalls treppeDiner/.test(ausgabe),
+    "Bericht nennt neue Übergänge",
+  );
+  const echt = fs.readFileSync(
+    path.join(h.HAUPT, "inhalte/abenteuer/orte.json"),
+    "utf8",
+  );
   pruefe(!echt.includes('"treppeDiner"'), "Echte orte.json bleibt unberührt");
 }
 

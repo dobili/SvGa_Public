@@ -277,6 +277,7 @@
     x: () => KE.kollisionspinsel("radierer"),
     "?": () => KE.hilfe(true),
     j: () => KE.heldprobe(), // Heldenprobe an oder aus (heldprobe.js)
+    n: () => KE.probelauf(), // Probelauf an oder aus (probelauf.js, Stufe 2)
     t: () => KE.schalte("tiefe"), // Tiefe des gewählten Bildes zeigen (tiefenmalen.js)
     escape: () => {
       KE.hilfe(false);

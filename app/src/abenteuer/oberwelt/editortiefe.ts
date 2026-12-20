@@ -10,6 +10,8 @@
  * in der App, schlägt er fehl, bis das Bündel neu erzeugt ist (`node skripte/editortiefe.mjs`).
  * Der Test editortiefe.karten.test.ts prüft zusätzlich über alle Karten, dass der Editor aus der
  * Szene dieselben Möbel baut wie die App aus der Tiled-Karte.
+ * Seit Stufe 2 des Editors im Dashboard (20.12.2026) auch die Bedingungen und Tagesabläufe für den
+ * Regler „Zeit und Stand“ (werkzeuge/karteneditor/js/zeitstand.js): wer wann wo steht.
  */
 export { hatKollision } from "./begehbar";
 export { KOERPER_HALB, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
@@ -20,3 +22,5 @@ export { moebellage } from "./moebellage";
 export { mitObjekttiefe, objekttiefeAus } from "./objekttiefe";
 export { bildteile, bodenbereiche } from "./teilbereiche";
 export { BODENTIEFE, moebeltiefe, sortierlinie, zeichentiefe } from "./zeichentiefe";
+export { erfuellt } from "../regeln/bedingung";
+export { blockZur, personenDerFiguren } from "../regeln/tagesablauf";

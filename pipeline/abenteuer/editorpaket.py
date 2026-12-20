@@ -25,6 +25,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from pipeline.abenteuer.editorkatalog import UMGEBUNG, bibliothekseintrag
+from pipeline.abenteuer.editorpruefdaten import pruefdaten, zeitdaten
 from pipeline.abenteuer.kartenbau import HAUPT, INHALTE, K, lade
 from pipeline.abenteuer.katalog import katalogeintraege
 from pipeline.abenteuer.moebelliste import ORDNER as MOEBELORDNER
@@ -265,6 +266,10 @@ def baue_daten(privat: Path, szenenordner: Path, moebelordner: Path, nur: list[s
         "held": heldbilder(privat),
         "umgebung": list(UMGEBUNG),
         "befunde": befunde,
+        # Prüfampel (Stufe 2 im Dashboard): Bänder, Bildhöhen und Ränder der Pipeline.
+        "pruefdaten": pruefdaten(),
+        # Regler „Zeit und Stand“ (Stufe 2): Tagesabläufe und Zustandsfassungen je Karte.
+        "zeit": zeitdaten(orte, szenen),
     }
 
 

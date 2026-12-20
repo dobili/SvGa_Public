@@ -50,6 +50,7 @@
     klick("zoomraus", () => KE.zoome(0.8));
     klick("einpassen", () => KE.einpassen());
     klick("heldknopf", () => KE.heldprobe()); // Heldenprobe (heldprobe.js, Editor 2.0)
+    klick("probeknopf", () => KE.probelauf()); // Probelauf (probelauf.js, Stufe 2)
     klick("herunterladen", () => KE.herunterladen());
     // Im Dashboard (einsenden.js, 20.12.2026): schicken statt herunterladen und hochladen.
     document.getElementById("anchat").hidden = !KE.imDashboard();

@@ -319,6 +319,11 @@ var KE_APP = (() => {
   // src/abenteuer/oberwelt/zeichentiefe.ts
   var BODENTIEFE = 1;
   var ZUSCHNITT_OBEN = 1;
+  var HAENGETIEFE = 9e4;
+  var HAENGEWORTE = ["Lichterkette", "Banner", "Wimpel", "Girlande"];
+  function istHaengeteil(name) {
+    return HAENGEWORTE.some((wort) => name.includes(wort));
+  }
   function sortierlinie(m) {
     const linie = m.angabe.sortierlinie;
     if (typeof linie !== "number" || m.form && m.form.drehung !== 0) return void 0;
@@ -326,6 +331,7 @@ var KE_APP = (() => {
     return m.y + Math.max(0, linie - oben) * (m.form?.massstab ?? 1);
   }
   function zeichentiefe(m, kachel) {
+    if (istHaengeteil(m.name)) return HAENGETIEFE;
     if (m.angabe.ebene === "boden") return BODENTIEFE;
     const linie = sortierlinie(m);
     if (linie !== void 0) return linie;
@@ -339,6 +345,7 @@ var KE_APP = (() => {
     return Math.min(unten, m.y + (reihe + 1) * kachel - kachel / 2);
   }
   function moebeltiefe(m, kachel) {
+    if (istHaengeteil(m.name)) return HAENGETIEFE;
     const vorgabe = m.y + m.angabe.hoehe - kachel / 2;
     if (m.tiefe === void 0 || m.tiefe === vorgabe) return zeichentiefe(m, kachel);
     return m.tiefe;

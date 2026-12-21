@@ -13,6 +13,26 @@ export const BODENTIEFE = 1;
 const ZUSCHNITT_OBEN = 1;
 
 /**
+ * Tiefe der Hängeteile in der Luft (Banner, Lichterketten, Wimpel, Girlanden): über allen Möbeln
+ * und Figuren der Karte, unter Fliegern und Zielmarker (100 000), Tönung (200 000) und Wetter
+ * (300 000). Warum (Befund des Autors 21.12.2026, Foto 3, Desert Springs): Die Bank vor dem Banner
+ * „STATE CHAMPIONSHIP“ wurde über das Banner gezeichnet; was zwischen Laternen hängt, hängt über
+ * allem, was am Boden steht.
+ */
+export const HAENGETIEFE = 90_000;
+
+/** Namensteile der Hängeteile, wie pipeline/abenteuer/haengeteile.py (HAENGEWORTE). */
+const HAENGEWORTE = ["Lichterkette", "Banner", "Wimpel", "Girlande"] as const;
+
+/**
+ * Ist das Möbel ein Hängeteil? Nach seinem Namen (Katalogschlüssel, etwa „ds30BannerHaengend“).
+ * Beispiel: „ca8Lichterkette“ → ja; „mf4Laterne“ → nein.
+ */
+export function istHaengeteil(name: string): boolean {
+  return HAENGEWORTE.some((wort) => name.includes(wort));
+}
+
+/**
  * Die Sortierlinie eines Möbels in Kartenpixeln oder undefined (Katalogfeld `sortierlinie`, Pixel ab
  * der Oberkante des Katalogbilds; pipeline/abenteuer/konturkollision.py, KARTENREGELN 10.95).
  * Warum: Steht der Fuß des Helden unter der Linie, gehört er vor das Bild, darüber dahinter; die
@@ -42,10 +62,11 @@ export function sortierlinie(m: Moebel): number | undefined {
  * sie galt bisher immer die Bildunterkante, und das Haus des Helden lag über ihm, wenn er vor der
  * Haustür stand.
  * Beispiel: Whitlock-Haus 13 Reihen, Reihe 9 ganz gesperrt → Tiefe y + 10 · 16 − 8.
- * Vorrang (Kontur, 28.11.2026): Bodenebene (BODENTIEFE), dann die Sortierlinie des Katalogs, dann
- * die Regel der Maske.
+ * Vorrang (Kontur, 28.11.2026): Hängeteil (HAENGETIEFE, 21.12.2026), Bodenebene (BODENTIEFE), dann
+ * die Sortierlinie des Katalogs, dann die Regel der Maske.
  */
 export function zeichentiefe(m: Moebel, kachel: number): number {
+  if (istHaengeteil(m.name)) return HAENGETIEFE;
   if (m.angabe.ebene === "boden") return BODENTIEFE;
   const linie = sortierlinie(m);
   if (linie !== undefined) return linie;
@@ -70,6 +91,7 @@ export function zeichentiefe(m: Moebel, kachel: number): number {
  * Beispiel: Whitlock-Haus auf y 160, Höhe 208, Tiefe 360 aus der Karte → 312 (Reihe 9 ganz gesperrt).
  */
 export function moebeltiefe(m: Moebel, kachel: number): number {
+  if (istHaengeteil(m.name)) return HAENGETIEFE; // auch gegen eine Tiefe aus der Karte
   const vorgabe = m.y + m.angabe.hoehe - kachel / 2;
   if (m.tiefe === undefined || m.tiefe === vorgabe) return zeichentiefe(m, kachel);
   return m.tiefe;

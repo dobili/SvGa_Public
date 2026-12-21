@@ -1,7 +1,7 @@
 /** Tests für zeichentiefe.ts: Figuren auf Veranden stehen vor dem Haus. */
 import { describe, expect, it } from "vitest";
 import type { Moebel } from "./moebel";
-import { moebeltiefe, zeichentiefe } from "./zeichentiefe";
+import { HAENGETIEFE, istHaengeteil, moebeltiefe, zeichentiefe } from "./zeichentiefe";
 
 const KACHEL = 16;
 
@@ -65,5 +65,22 @@ describe("moebeltiefe", () => {
   });
   it("rechnet ohne Tiefe in der Karte wie zeichentiefe", () => {
     expect(moebeltiefe(moebel(veranda, 64), KACHEL)).toBe(100 + 2 * KACHEL - 8);
+  });
+});
+
+describe("Hängeteile (Befund des Autors 21.12.2026, Banner hinter der Bank)", () => {
+  it("liegen über allem, auch gegen Sortierlinie und Tiefe aus der Karte", () => {
+    const banner = { ...moebel(undefined, 48), name: "ds30BannerHaengend", tiefe: 412 } as Moebel;
+    const mitLinie = { ...banner, angabe: { ...banner.angabe, sortierlinie: 40 } } as Moebel;
+    expect(moebeltiefe(banner, KACHEL)).toBe(HAENGETIEFE);
+    expect(zeichentiefe(mitLinie, KACHEL)).toBe(HAENGETIEFE);
+    expect(moebeltiefe(moebel(undefined, 48), KACHEL)).toBeLessThan(HAENGETIEFE);
+  });
+
+  it("erkennt Banner, Lichterketten, Wimpel und Girlanden am Namen", () => {
+    expect(
+      ["ca8Lichterkette", "ds30BannerHaengend", "n6Wimpel", "jm2Girlande"].every(istHaengeteil),
+    ).toBe(true);
+    expect(istHaengeteil("mf4Laterne")).toBe(false);
   });
 });

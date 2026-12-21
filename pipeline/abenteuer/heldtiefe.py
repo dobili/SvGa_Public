@@ -34,6 +34,11 @@ KNAPP = 0.01
 AUFLAGE_STUFE = 0.001
 # Tiefe der Bodenebene (zeichentiefe.ts BODENTIEFE).
 BODENTIEFE = 1
+#: Hängeteile in der Luft (Banner, Lichterketten, Wimpel, Girlanden) liegen über allem auf der Karte,
+#: wie HAENGETIEFE in zeichentiefe.ts (Befund des Autors 21.12.2026, Foto 3, Desert Springs).
+HAENGETIEFE = 90_000
+#: Namensteile der Hängeteile (auch haengeteile.py).
+HAENGEWORTE = ("Lichterkette", "Banner", "Wimpel", "Girlande")
 # Arten mit der einfachen Regel (Krone über dem Stamm, heldtiefe.ts OHNE_SEITENREGEL).
 OHNE_SEITENREGEL = {"baum"}
 # Bild des Helden um den Fußpunkt (heldtiefe.karten.test.ts: großzügig, PixelLab 2/3).
@@ -89,6 +94,8 @@ def app_tiefe(stueck: dict, katalog: dict) -> float:
     Sortierlinie des Katalogs (ungedreht, mit Zuschnitt und Maßstab), Regel der Maske.
     Beispiel: Laterne auf y 400, sortierlinie 64 → 464.
     """
+    if any(wort in stueck.get("name", "") for wort in HAENGEWORTE):
+        return HAENGETIEFE  # Hängeteile über allem (zeichentiefe.ts, Befund des Autors 21.12.2026)
     if stueck["tiefe"] != vorgabe(stueck):
         return stueck["tiefe"]
     katalog = katalogsicht(katalog, stueck.get("objekttiefe") or {})  # Tiefe der Stelle

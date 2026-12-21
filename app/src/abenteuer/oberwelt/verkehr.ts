@@ -200,7 +200,15 @@ function fremdeFahrzeuge(f: Fahrzeug, v: Verkehr): Belegt {
   return (x, y) => felder.has(`${x},${y}`);
 }
 
-function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
+/**
+ * Darf das Fahrzeug von seiner Strecke bis `neu` fahren? verkehrsschicht.ts prüft den Grundriss
+ * aller Wagen an der neuen Stelle gegen den Helden, Figuren und Begleiter (fahrzeugkoerper.ts):
+ * Niemand wird überfahren oder geschoben, auch nicht neben der Routenreihe (Befund des Autors
+ * 21.12.2026, Juno im Bus). Ohne Prüfung (Tests, Pipeline) darf es.
+ */
+export type Darf = (f: Fahrzeug, neu: number) => boolean;
+
+function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number, darf?: Darf): boolean {
   const fremd = fremdeFahrzeuge(f, v);
   // Hysterese: Wer steht, fährt erst an, wenn ein Feld mehr frei ist (kein Zucken an der Grenze).
   const zusatz = f.tempo === 0 ? ANFAHRFREI : 0;
@@ -217,6 +225,10 @@ function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
   }
   if (f.haltBei !== null && f.strecke <= f.haltBei && neu >= f.haltBei) {
     neu = f.haltBei;
+    f.tempo = 0;
+  }
+  if (neu > f.strecke && darf && !darf(f, neu)) {
+    neu = f.strecke; // vor dem Helden, einer Figur oder einem Begleiter anhalten
     f.tempo = 0;
   }
   f.strecke = neu;
@@ -304,6 +316,7 @@ export function schrittVerkehr(
   sicht: Sicht,
   belegt: Belegt,
   aktiv: (r: Route) => boolean = () => true,
+  darf?: Darf,
 ): Fahrzeug[] {
   const sichtbar = new Set(
     v.routen.filter((r) => aktiv(r) && inSicht(r, sicht)).map((r) => r.name),
@@ -311,7 +324,8 @@ export function schrittVerkehr(
   const weg: Fahrzeug[] = [];
   // Vorderste zuerst: Wer dahinter fährt, sieht schon die neue Lage des Vordermanns.
   for (const f of [...v.fahrzeuge].sort((a, b) => b.strecke - a.strecke)) {
-    const ende = sichtbar.has(f.route.name) || f.haltBei !== null ? bewege(f, v, belegt, dt) : true;
+    const faehrt = sichtbar.has(f.route.name) || f.haltBei !== null;
+    const ende = faehrt ? bewege(f, v, belegt, dt, darf) : true;
     if (ende) weg.push(f);
   }
   v.fahrzeuge = v.fahrzeuge.filter((f) => !weg.includes(f));

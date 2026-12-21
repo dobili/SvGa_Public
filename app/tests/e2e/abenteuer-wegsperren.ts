@@ -189,6 +189,10 @@ export const SPERREN = {
 
 /** Höchstens so viele Schritte bis zum Rand, so viele Fenster hintereinander. */
 const MAX_SCHRITTE = 12;
+/** So lange wartet ein Schritt höchstens auf ein Fahrzeug vor dem Helden (6 s warten, 1 s ausblenden). */
+const FAHRZEUG_WARTET_MS = 9000;
+/** So lange wartet ein Tipp auf die neue Kachel. */
+const SCHRITT_MS = 2000;
 const MAX_FENSTER = 30;
 /** So lange muss die Welt frei sein, bis kein Fenster mehr nachkommt. */
 const RUHE_MS = 700;
@@ -259,6 +263,26 @@ export async function kachel(seite: Page): Promise<string> {
   return (await seite.getByTestId("abenteuer-kachel").textContent()) ?? "";
 }
 
+/**
+ * Tippt, bis der Held die Kachel verlässt. Warum (21.12.2026): Fahrzeuge sperren jetzt immer
+ * (fahrzeugkoerper.ts, Befund des Autors: nie durch ein Fahrzeug). Hält auf der Autobahn am Diner
+ * ein Auto vor dem Helden, steht er, bis es nach der Wartezeit ausweicht (WARTEN_HOECHSTENS 6 s,
+ * Ausblenden 1 s); vorher lief er durch den wartenden Wagen hindurch.
+ */
+async function tippeBisBewegt(seite: Page, knopf: Locator, vorher: string): Promise<void> {
+  const bis = Date.now() + FAHRZEUG_WARTET_MS;
+  do {
+    await knopf.click();
+    const bewegt = await expect
+      .poll(() => kachel(seite), { timeout: SCHRITT_MS })
+      .not.toBe(vorher)
+      .then(() => true)
+      .catch(() => false);
+    if (bewegt) return;
+  } while (Date.now() < bis);
+  await expect.poll(() => kachel(seite), { timeout: SCHRITT_MS }).not.toBe(vorher);
+}
+
 /** Knopf des Steuerkreuzes zur Taste der Sperre. */
 const KREUZKNOPF: Readonly<Record<Sperre["taste"], string>> = {
   ArrowLeft: "Nach links",
@@ -278,8 +302,7 @@ export async function geheZumRand(seite: Page, sperre: Sperre): Promise<void> {
   const knopf = seite.getByRole("button", { name: KREUZKNOPF[sperre.taste] });
   for (let i = 0; i < MAX_SCHRITTE && (await kachel(seite)) !== rand; i++) {
     const vorher = await kachel(seite);
-    await knopf.click();
-    await expect.poll(() => kachel(seite), { timeout: 5000 }).not.toBe(vorher);
+    await tippeBisBewegt(seite, knopf, vorher);
     // Der Tippschritt endet in der Mitte der Kachel; erst danach zählt sie.
     await seite.waitForTimeout(150);
   }

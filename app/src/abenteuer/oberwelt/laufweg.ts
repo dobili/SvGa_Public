@@ -219,3 +219,41 @@ export function umkehrziel(
   b.wegSchritt = 1;
   return w.punkte[b.wegIndex] ?? null;
 }
+
+/**
+ * Alle Kacheln, die die Figur auf ihrem Mehrpunktweg betritt, erst waagerecht, dann senkrecht:
+ * hin und zurück in beiden Richtungen, die Runde mit dem Rückweg zum ersten Punkt, „durch“ nur
+ * vorwärts (wie pipeline/abenteuer/laufpunkte.py, kacheln). Für begehbar.ts, laufwege.
+ * Beispiel: „0,0 2,0 2,1“ hin und zurück → (0,0) (1,0) (2,0) (2,1).
+ */
+export function wegkacheln(w: Mehrpunktweg): Wegfeld[] {
+  const p = w.punkte;
+  const vor = p.slice(1).map((b, i): [Wegfeld, Wegfeld] => [p[i] ?? b, b]);
+  const zurueck = vor.map(([a, b]): [Wegfeld, Wegfeld] => [b, a]);
+  const erster = p[0];
+  const letzter = p.at(-1);
+  const runde: [Wegfeld, Wegfeld][] = erster && letzter ? [[letzter, erster]] : [];
+  const abschnitte =
+    w.art === "hin_zurueck" ? [...vor, ...zurueck] : w.art === "runde" ? [...vor, ...runde] : vor;
+  const felder = new Map<string, Wegfeld>();
+  for (const [a, b] of abschnitte) {
+    for (const f of strecke(a, b)) felder.set(schluessel(f), f);
+  }
+  return [...felder.values()];
+}
+
+/** Kacheln von a nach b, erst waagerecht, dann senkrecht, beide Enden eingeschlossen. */
+function strecke(a: Wegfeld, b: Wegfeld): Wegfeld[] {
+  const felder: Wegfeld[] = [];
+  const sx = Math.sign(b.x - a.x);
+  const sy = Math.sign(b.y - a.y);
+  for (let x = a.x; ; x += sx) {
+    felder.push({ x, y: a.y });
+    if (x === b.x) break;
+  }
+  for (let y = a.y + sy; sy !== 0; y += sy) {
+    felder.push({ x: b.x, y });
+    if (y === b.y) break;
+  }
+  return felder;
+}

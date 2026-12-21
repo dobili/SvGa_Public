@@ -10,7 +10,14 @@
  * meldet einen 14 Pixel breiten Spalt als gesperrt, obwohl der Held hindurchpasst.
  */
 import { describe, expect, it } from "vitest";
-import { begehbar, sitzkacheln, sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
+import {
+  begehbar,
+  laufwege,
+  sitzkacheln,
+  sperrkacheln,
+  type Sperrangabe,
+  type Tiledkarte,
+} from "./begehbar";
 
 const KACHEL = 16;
 const KISTE: Sperrangabe = { breite: 16, hoehe: 16, kollision: true };
@@ -162,5 +169,15 @@ describe("Statisten mit Laufweg sperren nicht fest (laufweg.ts, Freigabe 20.12.2
     expect(frei(karte({ weg: "1,1 3,1 1,1", von: "1,1", bis: "1,1" }))).toBe(true);
     expect(frei(karte({ von: "1,1", bis: "1,1" }))).toBe(false);
     expect(frei(karte({ weg: "1,1 1,1" }))).toBe(false);
+  });
+
+  it("laufwege zählt beim Mehrpunktweg nur seine Kacheln, nicht das Rechteck aus von und bis", () => {
+    const felder = laufwege(
+      karte({ weg: "1,0 3,0 3,2", wegart: "durch", von: "1,0", bis: "3,2" }),
+      16,
+    )[0]?.felder.map((f) => `${f.x},${f.y}`);
+    expect(felder).toEqual(["1,1", "1,0", "2,0", "3,0", "3,1", "3,2"]);
+    const alt = laufwege(karte({ von: "1,0", bis: "3,2" }), 16)[0]?.felder ?? [];
+    expect(alt.some((f) => f.x === 1 && f.y === 2)).toBe(true);
   });
 });

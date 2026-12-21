@@ -35,21 +35,9 @@ GRUND: dict[str, str] = {
     "held": "der Spieler selbst; Held oder Heldin, das Dialogfenster zeigt kein Porträt des Spielers",
 }
 # Bekannte Lücken mit Grund; die Liste wird nur kürzer (Dauertest test_abenteuer_portraetluecken.py)
-OFFEN: dict[str, str] = {
-    typ: "Porträt in der Mappe portraets2012 (20.12.2026), Einbau nach der Wahl des Autors"
-    for typ in (
-        "statist.baeckerin",
-        "statist.buerokraft",
-        "statist.einkaeuferin",
-        "statist.gaertnerin",
-        "statist.handwerker",
-        "statist.lehrer",
-        "statist.oma-strick",
-        "statist.opa-windjacke",
-        "statist.sportler",
-        "statist.tourist",
-    )
-}
+# Die zehn Statistentypen der Mappe portraets2012 sind seit dem 21.12.2026 nach der Wahl des Autors
+# eingebaut (portraets/gross/statist.<typ>.png); die Liste ist leer.
+OFFEN: dict[str, str] = {}
 
 
 def kebab(name: str) -> str:

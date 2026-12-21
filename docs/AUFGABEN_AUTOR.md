@@ -136,6 +136,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       einer Karte mit Schieber, „Was ist das?“ an einem Objekt, dann „An den Chat schicken“. Auf
       dem Handy: Karte mit zwei Fingern zoomen, Pin setzen und lesen. Fehlt im Reiter der Editor
       („Editordaten fehlen“), hat der Cloudflare-Bau kein Python; dann melde ich mich.
+- [ ] N3523. **Porträts der Statisten (0.4.10, nur Beta):** Die zehn Statistentypen, die bisher
+      ohne Bild sprachen (Bäckerin, Bürokraft, Einkäuferin, Gärtnerin, Handwerker, Lehrer, Oma mit
+      Strickjacke, Opa mit Windjacke, Sportler, Tourist), zeigen im Gespräch jetzt das Porträt
+      deiner Wahl. Bitte die beiden Stellen von deinen Fotos (Mann im Hemd, Farmerin) und ein oder
+      zwei weitere Statisten ansprechen.
 - [ ] N3521. **Fahrrad in der Größe des Helden (0.4.9, nur Beta):** Mit dem Helden und mit der
       Heldin aufs Rad steigen und wieder absteigen. Die Figur darf beim Aufsteigen nicht größer
       werden und auf dem Rad nicht größer wirken als die Heldin. Die abgesegneten PixelLab-Fahrbilder

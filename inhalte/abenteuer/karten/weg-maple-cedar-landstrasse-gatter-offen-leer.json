@@ -22303,7 +22303,7 @@
      "name": "wg4Bank",
      "type": "moebel",
      "x": 1280,
-     "y": 224,
+     "y": 208,
      "width": 32,
      "height": 16,
      "rotation": 0,
@@ -22312,7 +22312,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 232
+       "value": 216
       },
       {
        "name": "kollision",

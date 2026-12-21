@@ -1456,12 +1456,12 @@
     {
       "name": "anhalterin",
       "typ": "statist",
-      "feld": [4, 20],
+      "feld": [4, 18],
       "eigenschaften": {
         "tun": "winkt am Straßenrand mit einem Pappschild „Capital“",
         "wann": "tag",
-        "von": "2,20",
-        "bis": "5,20",
+        "von": "2,18",
+        "bis": "5,18",
         "sagt": "statist.crossroads.aussen.anhalterin"
       }
     },

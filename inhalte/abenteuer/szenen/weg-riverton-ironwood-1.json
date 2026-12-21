@@ -2278,7 +2278,8 @@
     },
     {
       "moebel": "ld5Seil",
-      "feld": [22, 167]
+      "feld": [22, 167],
+      "versatz": [0, -9]
     },
     {
       "moebel": "iw5Haltestellenschild",

@@ -2830,7 +2830,8 @@
     },
     {
       "name": "durchlass",
-      "feld": [64, 12]
+      "feld": [64, 12],
+      "auf_moebel": true
     },
     {
       "name": "dingSchachbrett1",

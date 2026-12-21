@@ -1,3 +1,9 @@
+Stand: 21.12.2026 nachts (Haupt-Chat): **0.4.9 nur auf beta** (main bleibt 0.4.8): Fahrrad im
+Maßstab des stehenden Helden (S3, radhoehen.py), Zeitereignisse nur an passenden Orten (S2,
+zeitereignis.py), Laufwege-Prüfung kennt Mehrpunktwege (S4, behebt den roten Zeitlupe-Test auf
+main 0.4.8; kommt mit dem nächsten Stand nach main). Offen: Porträtwahl des Autors (Mappe
+E5UJ6uVkCzusAuFbnAHYXQ), Rückfrage Q-RAD1 (Fahrbilder im Chibi-Stil).
+
 Stand: 20.12.2026 abends (Haupt-Chat): **0.4.8** auf beta und main (Freigabe des Autors): alles seit
 0.4.4 (Wiki-Umbau, Aufgabentext bei Buchübungen, Karteneditor im Dashboard Stufen 1 bis 3,
 Pavillon Riverton, Statistenwege über mehrere Punkte). E-Book-Kauf weiter nur auf beta (Q-EB1 wartet

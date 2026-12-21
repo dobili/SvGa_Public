@@ -136,6 +136,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       einer Karte mit Schieber, „Was ist das?“ an einem Objekt, dann „An den Chat schicken“. Auf
       dem Handy: Karte mit zwei Fingern zoomen, Pin setzen und lesen. Fehlt im Reiter der Editor
       („Editordaten fehlen“), hat der Cloudflare-Bau kein Python; dann melde ich mich.
+- [ ] N3521. **Fahrrad in der Größe des Helden (0.4.9, nur Beta):** Mit dem Helden und mit der
+      Heldin aufs Rad steigen und wieder absteigen. Die Figur darf beim Aufsteigen nicht größer
+      werden und auf dem Rad nicht größer wirken als die Heldin. Die Fahrbilder haben noch andere
+      Proportionen (kleinerer Kopf, längere Beine); ob sie neu im Chibi-Stil gezeichnet werden
+      sollen, steht als Rückfrage unten.
+- [ ] N3522. **Zeitereignisse an passender Stelle (0.4.9, nur Beta):** Ereignisse, die nach einer
+      Weile Spielzeit kommen (Anruf von Joe, Sam beim Angeln, Herbstbilder, Abend bei Juno), kommen
+      nur noch an Orten, die zur Geschichte passen, und wer spricht, steht im Bild. Beim
+      Kartenwechsel in den Wald kommt keine Szene „zu Hause bei Juno“ mehr. In Ghost Town nach dem
+      Abschied kein Text mit Juno, an der Fähre nachts ein Hinweis statt des Fährmanns.
 - [ ] N3520. **Statisten mit Wegen über mehrere Punkte (20.12.2026, Schach-Abenteuer):** Maple Falls
       morgens: Die Joggerin läuft eine Runde hinter den Gärten, die Schülerin geht zum Park und
       verschwindet. Capital Arena: Der Jogger läuft um den Park. Kanalweg: Die Radfahrerin fährt bis
@@ -855,6 +865,14 @@ bitte“).
 Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfehlung folgen“, „Nein“
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
+
+### Q-RAD1 Fahrbilder des Helden im Chibi-Stil? (21.12.2026)
+
+- [ ] Q-RAD1. **Fahrbilder neu zeichnen?** Seit 0.4.9 hat der Held auf dem Rad dieselbe Höhe wie
+      im Stehen. Die Fahrbilder (Held und Heldin) haben aber noch andere Proportionen als die
+      Gehbilder: kleinerer Kopf, längere Beine. Empfehlung: neue Fahrbilder im Chibi-Stil der
+      Gehbilder (Kopfanteil wie beim Gehen) mit PixelLab zeichnen lassen, zur Auswahl in einer
+      Mappe. Das kostet Generierungen, deshalb erst nach deinem Ja. Antwort „Q-RAD1 ja“ oder „nein“.
 
 ### W2 Varianten in der App: Freischaltziele und Gegner (14.12.2026)
 

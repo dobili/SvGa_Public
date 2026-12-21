@@ -219,7 +219,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "gespraech": (
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.
         "ironwood-aussen:Ihr spielt Partie um Partie.", "ironwood-aussen:Als die Lampen am Gleis",
-        "maple-falls-aussen:Juno hält dir ihr Telefon hin.",
         "maple-falls-aussen:Lily hat ein neues Kreidebrett", "maple-falls-aussen:Ihr spielt mit dem",
         # Clubkampf (Befund B7, 18.12.2026): Moment mitten in der Partie, Okafor sitzt am Brett gegenüber.
         "cedar-creek-bibliothek:Mrs. Okafor lehnt sich zurück",
@@ -357,7 +356,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Am Samstag früh klingelt eine", "maple-falls-wohnzimmer:Ein paar Tage nach",
         "maple-falls-clubraum:Dein Handy summt. Mama: „Coach",
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
-        "cedar-creek-aussen:Es ist Oktober geworden. Ihr",
+        "cedar-creek-aussen:Es ist Oktober geworden. Heute",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",
         "capital-arena-halle:Als die Halle leer wird,",
         "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:Die Nacht verbringt ihr im",

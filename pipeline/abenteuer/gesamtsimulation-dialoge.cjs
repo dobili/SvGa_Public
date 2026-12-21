@@ -219,7 +219,10 @@ function partieDerWahl(st, s, i) {
  */
 function erlaubteWahlen(welt, st, s) {
   const alle = s.currentChoices.map((_, i) => i);
-  if (st.leser || alle.length < 2 || !(st.gekappt && st.gekappt.size)) return alle;
+  // Ein Leser liest sonst auch die Zeilen der Vorschau mit; wer `mitVorschau` setzt, überspringt
+  // sie selbst (st.vorschau) und behält den Schutz gegen begrenzte Wiederholpartien (zeitereignis-lauf.cjs).
+  const ohneVorschau = st.leser && !st.leser.mitVorschau;
+  if (ohneVorschau || alle.length < 2 || !(st.gekappt && st.gekappt.size)) return alle;
   const frei = alle.filter((i) => {
     const b = partieDerWahl(st, s, i);
     return !b || !wiederholungBegrenzt(welt, st, b);

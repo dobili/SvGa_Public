@@ -340,6 +340,13 @@ Darunter: „Mit Perfect Move. Ist das nicht toll?“ #sprecher:erzaehler #pause
 Riverton liegt hinter dem Zedernwald. Am Steg in Cedar Creek fängt der Waldweg an. Da gehen wir hin. #sprecher:juno #stimmung:nachdenklich
 Im Rucksack liegt das Brett. Schwarz ist am Zug. #sprecher:erzaehler
 Später, denkst du. Aber nicht mehr lange. #sprecher:erzaehler
+// Zeitereignisse (Befund des Autors 20.12.2026): Die Wochen bis Oktober vergehen hier, nach der
+// Heimfahrt. Vorher erzählte sie der Waldweg (zedernwald), wenn {held} schon allein nach Cedar Creek
+// gegangen war: „Ihr seid mit dem Bus gefahren“, und die Wochen vergingen am Waldrand.
+Seit dem Clubkampf sind Wochen vergangen. Der September ist vergangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
+Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
+Es ist Oktober geworden. Heute ist schulfrei. Juno wartet in Cedar Creek am Steg, wo der Waldweg nach Riverton anfängt. #sprecher:erzaehler #uhr:morgen #licht:tag
 // Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.
 ~ reise("mapleFalls.park", "bushaltestelle")
 -> END
@@ -606,11 +613,8 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 // sieht dabei zum Bildschirm; Mama fragt weniger. Den Baumwitz sagt Ambrose nur hier (nicht mehr bei
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
-// Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Seit dem Clubkampf sind Wochen vergangen. Der September ist vergangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
-Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
-Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler #szenenbild:aus #uhr:morgen
+// Zeitereignisse (20.12.2026): Die Wochen bis Oktober erzählt jetzt das Ende von Akt 1 (ende_akt1_bus);
+// hier steht {held} schon in Cedar Creek, Juno ist Begleiterin (orte.json cedarCreek.begleiter).
 Juno hält dir ihr Handy hin. Dasselbe Foto wie im Bus: eine Wiese, eine Reihe Tische mit Bildschirmen. #sprecher:erzaehler
 Sie zeigt es dir jeden Tag. Als könnte es sich ändern, wenn man es oft genug ansieht. #sprecher:erzaehler
 Wir müssen hin. Bevor es weg ist. #sprecher:juno #stimmung:ueberrascht #schwenk:juno

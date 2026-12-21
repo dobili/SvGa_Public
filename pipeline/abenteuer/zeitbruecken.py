@@ -8,7 +8,7 @@ Hände; diese Prüfung hält sie zusammen.
 
 Ein Eintrag: ``{"kennung": "joeRuftAn", "wenn": "studientageGesehen und nicht joeAngerufen",
 "dialog": "ironwood-aussen.joe_ruft_an", "sekunden": 60, "klang": "pfiff" | null,
-"karte": "<optional>"}``; die Datei ist ``{"beschreibung": …, "eintraege": [...]}``.
+"karte": "<optional>", "orte": ["<optional>"]}``; die Datei ist ``{"beschreibung": …, "eintraege": [...]}``.
 
 Befunde:
 1. Form: Kennung (einmalig), ``wenn`` in der Sprache der Bedingungen (bedingung.py), Dialog
@@ -16,7 +16,7 @@ Befunde:
 2. Der Dialog existiert: ``dialoge/de/<datei>.ink`` hat den Knoten ``=== knoten ===``.
 3. Der Dialog beendet die Brücke: ``wenn`` nennt eine Variable mit „nicht X“, und die Ink-Datei
    setzt X (``~ X = true`` oder eine Zahl). Sonst käme das Ereignis jede Minute wieder.
-4. Die Karte (falls angegeben) steht in orte.json.
+4. Die Karte (falls angegeben) steht in orte.json, ebenso jeder Ort aus ``orte``.
 5. Der Klang (falls angegeben und das private Paket da ist, SVGA_PRIVAT) liegt in spiel/klang.
 6. Jede angekündigte Brücke hat einen Eintrag (Befund des Autors, Spieltest 0.3.195, 11.12.2026: B5
    und B6 standen nur im Kommentar, Morgenzug und Hupe kamen nie). Ein Kommentarblock in Ink, der
@@ -116,6 +116,11 @@ def pruefe(eintraege: list[dict] | None = None, privat: str | None = None) -> li
             eigene += _dialog(e)
         if e.get("karte") is not None and e["karte"] not in karten:
             eigene.append(f"Karte {e['karte']} steht nicht in orte.json")
+        # Feld „orte“ (Befund des Autors 20.12.2026): Liste von Ortskennungen (vor dem Punkt).
+        orte = e.get("orte")
+        bekannte = {k.split(".")[0] for k in karten}
+        if orte is not None and not (isinstance(orte, list) and all(o in bekannte for o in orte)):
+            eigene.append(f"Orte {orte} stehen nicht alle in orte.json")
         if isinstance(e.get("klang"), str) and not _klang_da(e["klang"], privat):
             eigene.append(f"Klang {e['klang']} fehlt in spiel/klang")
         befunde += [f"{kennung}: {b}" for b in eigene]

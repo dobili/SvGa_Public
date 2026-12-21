@@ -378,9 +378,10 @@ Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt b
     Unten am Wasser liegt die kleine Inselfähre. Der Fährmann winkt dich an Bord. Seit du die Nadel hast, fährt er für dich jeden Tag. #sprecher:erzaehler #schwenk:pk18FaehreKlein
     -> END
 }
-Am Fährhäuschen hängt ein Fahrplan: „Pelikaninsel. Sonntags.“ Der Fährmann flickt ein Tau und schaut nicht auf. #sprecher:erzaehler #schwenk:44,28
-Heute ist nicht Sonntag. Unter der Woche fahr ich nur Leute, die man hier kennt. #sprecher:faehrmann #schwenk:50,29 #stimmung:nachdenklich
-Hol dir die Nadel im Club, dann kennt man dich. #sprecher:faehrmann #stimmung:nachdenklich
+// Zeitereignisse (20.12.2026): Der Fährmann ist der Statist pike am Steg und steht nur tagsüber dort;
+// abends sprach er ohne dazustehen. Den Hinweis gibt jetzt der Fahrplan.
+Am Fährhäuschen hängt ein Fahrplan: „Pelikaninsel. Sonntags.“ #sprecher:erzaehler #schwenk:44,28
+Darunter, mit Kreide: „Unter der Woche nur für Leute, die man hier kennt. Wer die Nadel vom Club trägt, fährt jeden Tag.“ #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ansehen (Runde 6)

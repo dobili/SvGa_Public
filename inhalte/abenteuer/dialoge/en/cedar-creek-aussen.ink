@@ -336,6 +336,13 @@ Underneath: “With Perfect Move. Isn't it great?” #sprecher:erzaehler #pause:
 Riverton is past the cedar woods. The forest trail starts at the dock in Cedar Creek. That's where we're going. #sprecher:juno #stimmung:nachdenklich
 The board is in your backpack. Black to move. #sprecher:erzaehler
 Later, you think. But not for much longer. #sprecher:erzaehler
+// Zeitereignisse (Befund des Autors 20.12.2026): Die Wochen bis Oktober vergehen hier, nach der
+// Heimfahrt. Vorher erzählte sie der Waldweg (zedernwald), wenn {held} schon allein nach Cedar Creek
+// gegangen war: „Ihr seid mit dem Bus gefahren“, und die Wochen vergingen am Waldrand.
+Weeks have passed since the club match. September has gone by; every morning Juno waved to you from the gate. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
+In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
+It has turned October. There's no school today. Juno is waiting in Cedar Creek on the jetty, where the forest trail to Riverton begins. #sprecher:erzaehler #uhr:morgen #licht:tag
 // Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.
 ~ reise("mapleFalls.park", "bushaltestelle")
 -> END
@@ -599,10 +606,7 @@ The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
 // sieht dabei zum Bildschirm; Mama fragt weniger. Den Baumwitz sagt Ambrose nur hier (nicht mehr bei
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
-Weeks have passed since the club match. September has gone by; every morning Juno waved to you from the gate. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
-There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
-In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-It has turned October. You took the bus as far as Cedar Creek and are standing on the jetty, where the creek runs into the forest. #sprecher:erzaehler #szenenbild:aus #uhr:morgen
+// Zeitereignisse (20.12.2026): Die Wochen bis Oktober erzählt jetzt das Ende von Akt 1 (ende_akt1_bus).
 Juno holds out her phone. The same photo as on the bus: a meadow, a row of tables with screens. #sprecher:erzaehler
 She shows it to you every day. As if it might change if you look at it often enough. #sprecher:erzaehler
 We have to go there. Before it's gone. #sprecher:juno #stimmung:ueberrascht #schwenk:juno

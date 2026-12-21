@@ -31,7 +31,9 @@ const EINTRAEGE = eintraege();
  */
 function zeitbruecke(welt, st, karte) {
   // Feld „karte“ (S4, regeln/zeitbruecken.ts): gezählt und ausgelöst wird dann nur dort.
-  const faellig = EINTRAEGE.find((e) => (!e.karte || e.karte === karte) && gilt(st, e.wenn));
+  // Feld „orte“ (Befund des Autors 20.12.2026): nur auf Karten dieser Orte.
+  const ortOk = (e) => !e.orte || e.orte.includes(String(karte).split(".")[0]);
+  const faellig = EINTRAEGE.find((e) => (!e.karte || e.karte === karte) && ortOk(e) && gilt(st, e.wenn));
   if (!faellig) return;
   const folgen = dialog(welt, st, faellig.dialog);
   wendeFolgenAn(welt, st, folgen, null, () => true);

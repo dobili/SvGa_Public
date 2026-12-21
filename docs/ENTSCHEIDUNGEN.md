@@ -10265,3 +10265,9 @@ oder Rand und kommt nach 20 bis 40 s am ersten Punkt wieder. Tiere bleiben vorer
 15 auffällige Wege umgestellt (S4, Zweige statistenwege-1 und -2), keine Karte umgebaut; Zeitungsjunge
 Cedar Creek und Ellis Silicon Bay bewusst weggelassen. Der Autor verzichtet auf Vorher-nachher-Fotos;
 der Hauptchat hat sie angesehen und gibt frei.
+
+## Fahrbilder des Helden bleiben (21.12.2026, Q-RAD1 erledigt)
+
+Der Autor: Die Fahrbilder aus PixelLab sind abgesegnet und funktionieren, es wird nichts neu
+gezeichnet. Seit 0.4.9 skaliert der Paketbau sie nur auf die Höhe des stehenden Helden
+(pipeline/abenteuer/radhoehen.py, Feld `rad` in figurhoehen.json).

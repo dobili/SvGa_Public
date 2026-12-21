@@ -24,7 +24,10 @@ from pipeline.abenteuer.tunnelportal import PORTALE
 WURZEL = Path(__file__).resolve().parents[2]
 SZENEN = WURZEL / "inhalte" / "abenteuer" / "szenen"
 ORTE = WURZEL / "inhalte" / "abenteuer" / "orte.json"
-DURCHLAESSE = {"wc5Durchlass"}
+# Durchlässe und Stollenmünder, die nicht in PORTALE stehen (Empfehlung des Verifizierers 21.12.2026:
+# eine spätere Platzierung ohne Übergang soll auffallen). Die Wandkacheln bkWandFelsStollen* haben keine
+# Öffnung und gehören nicht dazu.
+DURCHLAESSE = {"wc5Durchlass", "st20StollenmundGrau", "st5Stollenmund", "cc4Portal"}
 FREI_OBEN = 2
 KACHEL = 16
 
@@ -43,9 +46,13 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, offen: set[str]) -> list
     """Befunde einer Szene: Portal ohne Übergang mit offener Zelle in der Öffnung."""
     portale = PORTALE.keys() | DURCHLAESSE
     gesetzt, _ = platziere(szene, katalog)
-    objekte = [o for o in szene.get("objekte", []) if o["moebel"] in portale]
+    objekte = szene.get("objekte", [])
+    if len(gesetzt) != len(objekte):
+        raise ValueError(f"{name}: platziere liefert {len(gesetzt)} Stücke für {len(objekte)} Objekte")
     befunde = []
-    for stueck, objekt in zip([s for s in gesetzt if s["name"] in portale], objekte, strict=False):
+    for stueck, objekt in zip(gesetzt, objekte, strict=True):
+        if stueck["name"] not in portale:
+            continue
         x0, y0 = int(stueck["x"] // KACHEL), int(stueck["y"] // KACHEL)
         x1 = int((stueck["x"] + stueck["breite"] - 1) // KACHEL)
         y1 = int((stueck["y"] + stueck["hoehe"] - 1) // KACHEL)

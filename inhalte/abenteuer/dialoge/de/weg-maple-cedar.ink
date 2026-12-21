@@ -594,10 +594,11 @@ Blitz gibt's morgen wieder. Heute bin ich langsam. #sprecher:nia #stimmung:laech
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt pratt zu manchen Stunden
-// woanders hin (Bänke am Flussweg);
+// woanders hin (Bänke am Flussweg; auf der Landstraße steht er immer an seinem Platz bei der Tafel,
+// darum gibt es keine Fassung für die Landstraße mehr, Verifizierer 21.12.2026);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tafel_unterwegs ===
-{hierKarte == "wegMapleCedar.landstrasse":Mr. Pratt, der Hausmeister, sitzt auf der Bank an der Landstraße und isst einen Apfel vom Stand.|Mr. Pratt, der Hausmeister, sitzt auf einer Bank am Flussweg und wischt sich Kreide von den Fingern.} #sprecher:erzaehler
+Mr. Pratt, der Hausmeister, sitzt auf einer Bank am Flussweg und wischt sich Kreide von den Fingern. #sprecher:erzaehler
 Er nickt dir zu. Die Rätseltafel hängt in ihrem Kasten neben dem Ortsschild. #sprecher:erzaehler
 -> END

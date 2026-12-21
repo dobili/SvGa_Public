@@ -595,6 +595,6 @@ Blitz again tomorrow. Today I'm slow. #sprecher:nia #stimmung:laechelt
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tafel_unterwegs ===
-{hierKarte == "wegMapleCedar.landstrasse":Mr. Pratt, the janitor, sits on the bench by the country road, eating an apple from the stand.|Mr. Pratt, the janitor, sits on a bench by the river path, wiping chalk off his fingers.} #sprecher:erzaehler
+Mr. Pratt, the janitor, sits on a bench by the river path, wiping chalk off his fingers. #sprecher:erzaehler
 He nods to you. The puzzle board hangs in its box next to the town sign. #sprecher:erzaehler
 -> END

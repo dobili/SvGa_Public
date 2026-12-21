@@ -1,3 +1,10 @@
+Stand: 21.12.2026 abends (Haupt-Chat): **0.4.13 nur auf beta** (main bleibt 0.4.8): Porträts
+für zehn Statistentypen (0.4.10), Befunde des Autors 21.12. (Seil, Graffiti, Fink, Tunnel,
+Gleisbrücke, Hängeteile über allem, 0.4.11), Fahrzeugkollision aus jeder Richtung mit
+Bodengrundriss, Warten am Endpunkt bis außer Sicht, Figuren mit Standplatz vom Fahrweg, Nia
+tritt nach dem Gespräch an den Rand (0.4.12/0.4.13). Offen: Tests N3521 bis N3525 des Autors,
+Bank an der Landstraße steht im Fahrweg (Kartenbefund), Q-EB1 (Verlag).
+
 Stand: 21.12.2026 nachts (Haupt-Chat): **0.4.9 nur auf beta** (main bleibt 0.4.8): Fahrrad im
 Maßstab des stehenden Helden (S3, radhoehen.py), Zeitereignisse nur an passenden Orten (S2,
 zeitereignis.py), Laufwege-Prüfung kennt Mehrpunktwege (S4, behebt den roten Zeitlupe-Test auf

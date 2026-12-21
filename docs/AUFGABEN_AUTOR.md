@@ -136,6 +136,17 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       einer Karte mit Schieber, „Was ist das?“ an einem Objekt, dann „An den Chat schicken“. Auf
       dem Handy: Karte mit zwei Fingern zoomen, Pin setzen und lesen. Fehlt im Reiter der Editor
       („Editordaten fehlen“), hat der Cloudflare-Bau kein Python; dann melde ich mich.
+- [ ] N3525. **Fahrzeuge: nicht mehr hindurch, Warten am Endpunkt (0.4.12, nur Beta):** Durch
+      Autos, Busse und Züge kommst du aus keiner Richtung mehr, egal ob sie fahren oder stehen,
+      zu Fuß und auf dem Rad. Gesperrt ist die Fläche, auf der das Fahrzeug steht; hinter einem
+      Bus kannst du verdeckt stehen. Ein Auto, das auf dich zufährt, hält an und wartet. Am Ende
+      einer Route mitten auf der Karte bleibt es stehen und verschwindet erst, wenn es nicht mehr
+      im Bild ist; am Start taucht es nur außer Sicht auf. Der Morgenzug in Desert Springs lässt
+      dich am freien Zugende aussteigen. Figuren, die bisher mitten auf Fahrwegen standen, stehen
+      am Rand; wer eine Straße nur kreuzt, darf das. Nia (Skateboard) auf der Landstraße hält
+      laut Geschichte den Verkehr auf und rollt nach dem Gespräch an den Rand. Bitte ausprobieren:
+      Straße queren, gegen einen stehenden und einen fahrenden Bus laufen, einem Auto bis zum Ende
+      seiner Route folgen.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß

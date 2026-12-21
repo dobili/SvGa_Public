@@ -106,10 +106,9 @@ export function tuerfelder(
     Array.from({ length: anzahl }, (_, i) => feld(v.seite, v.entlang + i - Math.floor(anzahl / 2)));
   const draussen = (v: Tuerversuch) => gruppe(v).every((t) => !drin(t.x, t.y));
   const versuche = tuerversuche(zuerst, Math.ceil(f.laenge / 2) + 1, draussen);
-  const tuer = versuche.find((v) => {
-    const t = feld(v.seite, v.entlang);
-    return frei(t.x, t.y) && draussen(v);
-  }) ??
+  // Jedes Feld der Gruppe frei, nicht nur das erste (Hinweis des Verifizierers 21.12.2026: die
+  // dritte Person stand beim Morgenzug auf (11,3), an der Raststätte auf (138,20), beide gesperrt).
+  const tuer = versuche.find((v) => gruppe(v).every((t) => frei(t.x, t.y)) && draussen(v)) ??
     versuche.find(draussen) ?? { seite: zuerst, entlang: 0 };
   return gruppe(tuer);
 }

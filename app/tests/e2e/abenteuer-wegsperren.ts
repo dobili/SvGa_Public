@@ -191,6 +191,12 @@ export const SPERREN = {
 const MAX_SCHRITTE = 12;
 /** So lange versucht ein Schritt höchstens, an einem Fahrzeug vorbeizukommen. */
 const FAHRZEUG_WARTET_MS = 30000;
+/** Nach so vielen Runden ohne Fortschritt zur Randkachel verlässt der Held die Spur. */
+const STILLSTAND_RUNDEN = 6;
+/** So viele Felder tritt er dann zurück und geht ebenso viele Reihen von der Spur. */
+const RUECKZUG = 2;
+/** So lange wartet er dort, bis das Auto vorbei ist. */
+const VORBEI_MS = 4000;
 /** So lange wartet der Held, wenn kein Schritt geht, und nach dem letzten Schritt. */
 const WARTEN_MS = 300;
 /** So lange wartet ein Tipp auf die neue Kachel. */
@@ -323,23 +329,45 @@ export async function geheZumRand(seite: Page, sperre: Sperre): Promise<void> {
   const rand = feldAus(randkachel(sperre));
   const seitwaerts = KREUZKNOPF[sperre.taste];
   const bis = Date.now() + FAHRZEUG_WARTET_MS + MAX_SCHRITTE * SCHRITT_MS;
+  let stillstand = 0;
+  let bester = Number.POSITIVE_INFINITY;
+  const verlauf: string[] = [];
   while (Date.now() < bis && !(await gespraechOffen(seite))) {
     const hier = feldAus(await kachel(seite));
+    verlauf.push(`${hier.x},${hier.y}${stillstand > 0 ? `(${stillstand})` : ""}`);
     if (hier.x === rand.x && hier.y === rand.y) break;
+    // Fortschritt zählt nur zur Randspalte hin: Am wartenden Auto rutscht ein Tipp zur Seite auf
+    // die Reihe darunter, der nächste zurück, und der Held pendelte, ohne je still zu stehen.
+    const abstand = Math.abs(hier.x - rand.x) + Math.abs(hier.y - rand.y);
+    if (abstand < bester) [bester, stillstand] = [abstand, 0];
+    else stillstand++;
+    // Geht lange nichts voran, steht ein Auto auf der Randkachel und wartet auf Held und Begleiterin
+    // vor ihm auf seiner Spur (die Route fährt dem Helden auf Reihe 17 entgegen): wie ein Spieler
+    // zwei Felder zurück (direkt vor dem Wagen schöbe ihn der Ausweg auf die Reihe darunter), zwei
+    // Reihen hoch und warten, bis die Begleiterin folgt und das Auto vorbeigefahren ist.
+    if (stillstand >= STILLSTAND_RUNDEN) {
+      for (let i = 0; i < RUECKZUG; i++) await tippe(seite, ZURUECK[sperre.taste]);
+      for (let i = 0; i < RUECKZUG; i++) await tippe(seite, "Nach oben");
+      await seite.waitForTimeout(VORBEI_MS);
+      [stillstand, bester] = [0, Number.POSITIVE_INFINITY];
+      continue;
+    }
     const zurReihe = hier.y > rand.y ? "Nach oben" : "Nach unten";
-    // Erst bis zur Spalte der Randkachel, nie darüber hinaus auf den Übergang.
+    // Unter der Fahrbahn zuerst zurück auf die Reihe; sonst erst bis zur Spalte der Randkachel, nie
+    // darüber hinaus auf den Übergang (oben am Auto vorbei geht es an der Randkachel zurück).
+    if (hier.y > rand.y && (await tippe(seite, zurReihe))) continue;
     if (hier.x !== rand.x && (await tippe(seite, seitwaerts))) continue;
     if (hier.y !== rand.y && (await tippe(seite, zurReihe))) continue;
-    // Ein Fahrzeug steht im Weg und wartet, bis der Weg frei ist: eine Reihe höher daran vorbei
-    // (zurück auf die Reihe geht es an der Randkachel), sonst einen Schritt zurück, bis es vorbei ist.
+    // Ein Fahrzeug steht im Weg und wartet, bis der Weg frei ist: eine Reihe höher daran vorbei.
     if (hier.x !== rand.x && hier.y === rand.y && (await tippe(seite, "Nach oben"))) continue;
-    if (await tippe(seite, ZURUECK[sperre.taste])) continue;
     await seite.waitForTimeout(WARTEN_MS);
   }
   // Der Tippschritt endet in der Mitte der Kachel; erst danach zählt sie.
   await seite.waitForTimeout(WARTEN_MS);
   if (await gespraechOffen(seite)) return;
-  await expect.poll(() => kachel(seite), { timeout: 2000 }).toBe(randkachel(sperre));
+  await expect
+    .poll(() => kachel(seite), { timeout: 2000, message: `Verlauf ${verlauf.join(" ")}` })
+    .toBe(randkachel(sperre));
 }
 
 /**

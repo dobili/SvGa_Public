@@ -142,6 +142,13 @@ describe("Story-Fahrten: Türfelder", () => {
     const zugDrin = (x: number, y: number) => x >= 14 && x <= 40 && y >= 2 && y <= 4;
     const nurBahnsteig = (_x: number, y: number) => y === 2 || y === 3;
     expect(tuerfelder(zug, 1, nurBahnsteig, undefined, zugDrin)).toEqual([{ x: 12, y: 3 }]);
+    // Drei Personen: Jedes Feld muss frei sein; (11,3) ist gesperrt, also das hintere Zugende.
+    const ohne11 = (x: number, y: number) => nurBahnsteig(x, y) && x !== 11;
+    expect(tuerfelder(zug, 3, ohne11, undefined, zugDrin)).toEqual([
+      { x: 43, y: 3 },
+      { x: 42, y: 3 },
+      { x: 41, y: 3 },
+    ]);
     // Hinter dem Gleis begehbarer Sand: trotzdem am Zugende auf dem Bahnsteig, nicht hinter dem Zug.
     expect(tuerfelder(zug, 1, () => true, { x: 27, y: 2 }, zugDrin)).toEqual([{ x: 12, y: 3 }]);
   });

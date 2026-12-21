@@ -3,13 +3,14 @@
  * gehen oder fahren darf (Befund des Autors 21.12.2026, Foto 6: Juno stand mitten im fahrenden Bus;
  * „von keiner Richtung darf man durch ein Fahrzeug, egal ob es steht oder fährt“).
  *
- * Warum der ganze sichtbare Umriss: Die Bögen von S3 zeigen Autos, Busse und Züge fast von oben
- * (Dach sichtbar); was man vom Fahrzeug sieht, ist seine Fläche am Boden. Bisher sperrte ein Streifen
- * von einer Kachel Breite auf der Routenreihe; das Bild lag aber nach der Spur versetzt und war bei
- * Bussen fast zwei Kacheln hoch, in Kurven sperrte nur die mittlere Kachel. Jetzt misst die Schicht
- * je Bogen und Blickrichtung (acht Spalten der ersten Reihe) die deckenden Pixel und legt sie mit
- * Lage und Dichte des Bildes auf die Karte. In den Schrägen sperren auch die leeren Ecken des
- * Rechtecks (Arcade kennt nur achsparallele Körper); „nie durch“ geht vor.
+ * Warum der Bodengrundriss (Urteil des Verifizierers teil18, Entscheidung des Hauptchats 21.12.2026):
+ * Die Bögen von S3 zeigen Dach und Seite in Dreiviertelansicht. Wie bei aufrechten Möbeln sperrt nur
+ * die Fläche am Boden; hinter einem Fahrzeug steht man verdeckt. Bisher sperrte der ganze Umriss,
+ * beim Pkw 25 statt etwa 21 Pixel tief, beim Personenwagen 58 statt 34, und das Dach sperrte die
+ * Gehwegreihe hinter der Spur. Jetzt misst die Schicht je Bogen und Blickrichtung (acht Spalten der
+ * ersten Reihe) die deckenden Pixel, nimmt davon ab der Unterkante nur die Tiefe am Boden
+ * (bodenumrisse) und legt das mit Lage und Dichte des Bildes auf die Karte. In den Schrägen sperren
+ * auch die leeren Ecken des Rechtecks (Arcade kennt nur achsparallele Körper); „nie durch“ geht vor.
  * Rolle im Gesamtbild: reine Rechnung für fahrzeugkoerper.ts und verkehrsschicht.ts; Messen braucht
  * Phaser (nur zur Laufzeit). Abhängigkeiten: fahrzeugbogen.ts, sitzumriss.ts, heldkoerper.ts.
  * Beispiel: Bus nach rechts, Umriss 89 × 34 Bildpunkte ab (14, 51) in der Zelle 116, Dichte 1,45,
@@ -41,6 +42,10 @@ export type Umrisse = Readonly<Partial<Record<Himmel, Umriss>>>;
 
 /** Kantenlänge einer Zelle der feinen Sperren (sperrkarte.ts, zelle). */
 const ZELLE_PX = 4;
+/** Eine Vierteldrehung in Spalten des Bogens (acht Richtungen). */
+const VIERTELDREHUNG = 2;
+/** So weit schiebt der Ausweg den Helden höchstens (zwei Felder zu 16 Pixeln). */
+const AUSWEG_HOECHSTENS_PX = 32;
 /** So viele Pixel Luft hält der Ausweg zwischen Held und Fahrzeug. */
 const LUFT_PX = 1;
 
@@ -64,8 +69,28 @@ export function misseUmrisse(
       const u = daten ? umrissAusPixeln(daten, rahmen.cutWidth, rahmen.cutHeight) : null;
       if (u) umrisse[himmel] = u;
     });
-    aus.set(teil, umrisse);
+    aus.set(teil, bodenumrisse(umrisse));
   }
+  return aus;
+}
+
+/**
+ * Fläche am Boden je Blickrichtung: ab der Unterkante des Umrisses so tief, wie der Wagen um 90°
+ * gedreht breit ist (W/O: Breite der N/S-Ansicht, also die Wagenbreite; N/S: Breite der W/O-Ansicht,
+ * die Wagenlänge; Schräg: Breite der anderen Schräge), höchstens so hoch wie der Umriss. Fehlt die
+ * gedrehte Richtung, bleibt der Umriss. Beispiel: Pkw nach rechts 42 × 25, Breite nach Norden 21
+ * → 42 × 21, unten bündig.
+ */
+export function bodenumrisse(umrisse: Umrisse): Umrisse {
+  const aus: Partial<Record<Himmel, Umriss>> = {};
+  SPALTEN.forEach((himmel, i) => {
+    const u = umrisse[himmel];
+    if (!u) return;
+    const gedreht = (um: number) => umrisse[SPALTEN[(i + um) % SPALTEN.length] ?? himmel];
+    const quer = gedreht(VIERTELDREHUNG) ?? gedreht(SPALTEN.length - VIERTELDREHUNG);
+    const tiefe = Math.min(u.hoehe, quer?.breite ?? u.hoehe);
+    aus[himmel] = { ...u, y: u.y + u.hoehe - tiefe, hoehe: tiefe };
+  });
   return aus;
 }
 
@@ -127,6 +152,30 @@ export function ueberschneiden(a: Rechteck, b: Rechteck): boolean {
   return a.x < b.x + b.breite && b.x < a.x + a.breite && a.y < b.y + b.hoehe && b.y < a.y + a.hoehe;
 }
 
+/**
+ * Spielraum für Figuren am Fahrbahnrand (Kartenfiguren, Statisten, Begleiter; nicht der Held): Erst
+ * wenn ein Grundriss tiefer als so viele Pixel in ihren Fußstreifen ragt, hält das Fahrzeug an.
+ * Warum (Empfehlung S4 zu teil18 B, 21.12.2026): Pkw fahren in echter Größe (fahrzeugpassung.ts,
+ * Wahl des Autors 19.12.2026), 26,6 Pixel in einer Spur von 24; die hintere Spur ragt so 4,6 Pixel
+ * über den Bordstein, wo Figuren am Gehwegrand stehen. Ohne Spielraum hielte dort jeder Wagen für
+ * immer an (er wartet im Bild, bis der Weg frei ist).
+ */
+export const FIGURENSPIEL_PX = 5;
+
+/**
+ * Wie tief ragt `a` in `b` (kürzeste Strecke, um die man sie trennen müsste)? 0 ohne Überschneidung.
+ * Beispiel: Pkw-Grundriss ab y 395,4, Fußstreifen y 396 bis 400 → 4,6.
+ */
+export function eindringtiefe(a: Rechteck, b: Rechteck): number {
+  if (!ueberschneiden(a, b)) return 0;
+  return Math.min(
+    a.x + a.breite - b.x,
+    b.x + b.breite - a.x,
+    a.y + a.hoehe - b.y,
+    b.y + b.hoehe - a.y,
+  );
+}
+
 /** Fußstreifen einer Figur am Fußpunkt (wie der Körper des Helden, heldkoerper.ts). */
 export function fusskoerper(punkt: { x: number; y: number }): Rechteck {
   return {
@@ -156,7 +205,9 @@ export function kachelnUnter(r: Rechteck, k: number): string[] {
  * Kürzester Weg des Helden aus Fahrzeugen, in denen er steckt (er kam durch Einsetzen, Ankunft oder
  * Teleport hinein; Arcade trennt tief steckende Körper nicht). Probiert links, rechts, oben, unten,
  * den kürzesten zuerst, und nimmt den ersten, auf dem der Körper frei steht: alle Zellen begehbar
- * (`frei` in Zellen von 4 Pixeln) und in keinem Fahrzeug. Ausgabe: Verschiebung oder null.
+ * (`frei` in Zellen von 4 Pixeln) und in keinem Fahrzeug. Höchstens zwei Felder weit (Hinweis des
+ * Verifizierers 21.12.2026: aus der Hülle eines Zuges wäre es ein Sprung über viele Felder); weiter
+ * nicht, dann schaltet fahrzeugkoerper.ts den Körper ab. Ausgabe: Verschiebung oder null.
  */
 export function ausweg(
   held: Rechteck,
@@ -171,7 +222,9 @@ export function ausweg(
     { dx: hulle.x + hulle.breite - held.x + LUFT_PX, dy: 0 },
     { dx: 0, dy: hulle.y - (held.y + held.hoehe) - LUFT_PX },
     { dx: 0, dy: hulle.y + hulle.hoehe - held.y + LUFT_PX },
-  ].sort((a, b) => Math.abs(a.dx + a.dy) - Math.abs(b.dx + b.dy));
+  ]
+    .filter((w) => Math.abs(w.dx + w.dy) <= AUSWEG_HOECHSTENS_PX)
+    .sort((a, b) => Math.abs(a.dx + a.dy) - Math.abs(b.dx + b.dy));
   for (const w of wege) {
     const neu = { ...held, x: held.x + w.dx, y: held.y + w.dy };
     if (sperren.some((s) => ueberschneiden(neu, s))) continue;

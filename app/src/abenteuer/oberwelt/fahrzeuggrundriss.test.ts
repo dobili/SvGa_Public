@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ausweg,
+  bodenumrisse,
   ersatzgrundriss,
   fusskoerper,
   grundriss,
@@ -83,5 +84,26 @@ describe("Ausweg aus einem Fahrzeug", () => {
   it("ohne freien Ausweg null (dann schaltet der Körper ab, nie einklemmen)", () => {
     expect(ausweg(fusskoerper({ x: 130, y: 112 }), [bus], () => false)).toBeNull();
     expect(ausweg(fusskoerper({ x: 10, y: 10 }), [bus], ueberall)).toBeNull(); // nicht drin
+  });
+
+  it("schiebt höchstens zwei Felder weit (Zug: lieber Körper aus als ein großer Sprung)", () => {
+    const zug = { x: 0, y: 0, breite: 420, hoehe: 80 };
+    expect(ausweg(fusskoerper({ x: 210, y: 36 }), [zug], ueberall)).toBeNull();
+  });
+});
+
+describe("Bodengrundriss", () => {
+  // Pkw: nach Norden 21 breit, nach Osten 42 × 25 (Dach und Seite), schräg 36 × 30.
+  const pkw = {
+    N: { x: 50, y: 30, breite: 21, hoehe: 44 },
+    NO: { x: 40, y: 35, breite: 36, hoehe: 30 },
+    O: { x: 40, y: 40, breite: 42, hoehe: 25 },
+  } as const;
+
+  it("nimmt ab der Unterkante nur die Tiefe am Boden (Breite der gedrehten Ansicht)", () => {
+    const boden = bodenumrisse(pkw);
+    expect(boden.O).toEqual({ x: 40, y: 44, breite: 42, hoehe: 21 }); // unten bündig, 21 tief
+    expect(boden.N).toEqual({ x: 50, y: 32, breite: 21, hoehe: 42 }); // so tief, wie der Wagen lang ist
+    expect(boden.NO).toEqual(pkw.NO); // ohne die andere Schräge bleibt der Umriss
   });
 });

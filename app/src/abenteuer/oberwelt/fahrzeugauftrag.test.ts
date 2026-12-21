@@ -125,4 +125,24 @@ describe("Story-Fahrten: Türfelder", () => {
     // Beide Seiten gesperrt: wie bisher rechts (die Figur bleibt stehen, nichts hängt).
     expect(tuerfelder(f, 1, () => false)).toEqual([{ x: 27, y: 3 }]);
   });
+  it("nie im Fahrzeug: Tür neben dem Grundriss, sonst an den freien Enden (teil18 C und D)", () => {
+    const r = route([
+      { x: 63, y: 4 },
+      { x: -4, y: 4 },
+    ]);
+    // Bus, dessen Grundriss Reihe 3 deckt: Tür eine Reihe weiter weg.
+    const bus = fahrzeug(r, 36);
+    const busDrin = (x: number, y: number) => x >= 24 && x <= 30 && y >= 3 && y <= 4;
+    expect(tuerfelder(bus, 2, () => true, undefined, busDrin)).toEqual([
+      { x: 28, y: 5 },
+      { x: 27, y: 5 },
+    ]);
+    // Morgenzug Desert Springs: 27 Felder lang, deckt x 14 bis 40 auf beiden Bahnsteigreihen 2 und 3.
+    const zug: Fahrzeug = { ...fahrzeug({ ...r, art: "zug" }, 36), laenge: 27 };
+    const zugDrin = (x: number, y: number) => x >= 14 && x <= 40 && y >= 2 && y <= 4;
+    const nurBahnsteig = (_x: number, y: number) => y === 2 || y === 3;
+    expect(tuerfelder(zug, 1, nurBahnsteig, undefined, zugDrin)).toEqual([{ x: 12, y: 3 }]);
+    // Hinter dem Gleis begehbarer Sand: trotzdem am Zugende auf dem Bahnsteig, nicht hinter dem Zug.
+    expect(tuerfelder(zug, 1, () => true, { x: 27, y: 2 }, zugDrin)).toEqual([{ x: 12, y: 3 }]);
+  });
 });

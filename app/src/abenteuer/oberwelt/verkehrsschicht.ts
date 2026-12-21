@@ -22,7 +22,13 @@ import type { Feld } from "./belebung";
 import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, type Fahrbahn } from "./fahrbahn";
 import { passeBoegenAn } from "./fahrzeugpassung";
-import { misseUmrisse, type Rechteck, type Umrisse } from "./fahrzeuggrundriss";
+import {
+  fusskoerper,
+  misseUmrisse,
+  ueberschneiden,
+  type Rechteck,
+  type Umrisse,
+} from "./fahrzeuggrundriss";
 import { Fahrzeugkoerper, WARTEN_HOECHSTENS, type Zellen } from "./fahrzeugkoerper";
 import { geschuetzteKoerper, routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
 import { wagengrundrisse, wagenlagen } from "./wagenlage";
@@ -63,6 +69,8 @@ import { laenge, streckeZu, type Route } from "./verkehrsroute";
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
 const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
+/** Mitte einer Kachel (Standpunkt einer Figur auf ihrem Feld). */
+const MITTE = 0.5;
 /** Untergrenze des Routentempos für die Fahrbilder (Felder je Sekunde; Tempo 0 hieße teilen durch 0). */
 const KLEINSTES_TEMPO = 1;
 
@@ -141,7 +149,9 @@ export class Verkehrsschicht {
     const geschuetzt = geschuetzteKoerper(this.szene);
     this.angehalten = new Set();
     const darf: Darf = (f, neu) => {
-      const frei = !this.koerper.trifft(this.grundrisse(f, neu), geschuetzt);
+      const amHalt =
+        f.haltBei !== null && f.strecke <= f.haltBei ? this.grundrisse(f, f.haltBei) : [];
+      const frei = !this.koerper.trifft(this.grundrisse(f, neu), geschuetzt, amHalt);
       if (!frei) this.angehalten.add(f.id);
       return frei;
     };
@@ -155,6 +165,15 @@ export class Verkehrsschicht {
     const unter = this.koerper.kacheln(this.kachel);
     this.felder = new Set([...fahrzeugfelder(this.verkehr.fahrzeuge), ...unter]);
     blendeStandbilder(this.szene, this.standbilder, this.verkehr.fahrzeuge);
+  }
+
+  /**
+   * Läge eine Figur auf dem Feld mit ihrem Fußstreifen im Fahrzeug (Türfelder, fahrzeugregie.ts;
+   * Urteil des Verifizierers teil18 C: Aussteigende standen im Bus)? Die Figur steht in der Mitte.
+   */
+  imFahrzeug(f: Fahrzeug, x: number, y: number): boolean {
+    const fuss = fusskoerper({ x: (x + MITTE) * this.kachel, y: (y + MITTE) * this.kachel });
+    return this.grundrisse(f, f.strecke).some((g) => ueberschneiden(g, fuss));
   }
 
   /** Grundrisse der Wagen jetzt (Probe verkehrsfoto.spec.ts, Dauertest). */

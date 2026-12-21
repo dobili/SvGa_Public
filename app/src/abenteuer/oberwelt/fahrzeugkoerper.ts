@@ -19,7 +19,14 @@
  * Abhängigkeiten: Phaser, fahrzeuggrundriss.ts.
  */
 import Phaser from "phaser";
-import { ausweg, kachelnUnter, ueberschneiden, type Rechteck } from "./fahrzeuggrundriss";
+import {
+  FIGURENSPIEL_PX,
+  ausweg,
+  eindringtiefe,
+  kachelnUnter,
+  ueberschneiden,
+  type Rechteck,
+} from "./fahrzeuggrundriss";
 
 /** So lange (Sekunden) darf ein Fahrzeug auf den Helden warten, dann weicht es aus (blendet aus). */
 export const WARTEN_HOECHSTENS = 6;
@@ -126,12 +133,22 @@ export class Fahrzeugkoerper {
 
   /**
    * Würden die Grundrisse den Helden oder einen der geschützten Körper treffen (Figuren,
-   * Begleiter)? Wer schon darin steckt, zählt auch: Ein Fahrzeug zieht niemanden mit.
+   * Begleiter)? Wer schon darin steckt, zählt auch: Ein Fahrzeug zieht niemanden mit. Der Held
+   * zählt bei jeder Berührung, die übrigen erst tiefer als FIGURENSPIEL_PX (Bordstein). `amHalt`:
+   * Grundrisse am eigenen Halt, solange das Fahrzeug dorthin fährt (ohneGaesteAmHalt).
    */
-  trifft(grundrisse: readonly Rechteck[], geschuetzt: readonly Rechteck[]): boolean {
+  trifft(
+    grundrisse: readonly Rechteck[],
+    alleGeschuetzten: readonly Rechteck[],
+    amHalt: readonly Rechteck[] = [],
+  ): boolean {
     const held = this.heldkoerper();
-    const alle = held ? [held, ...geschuetzt] : geschuetzt;
-    return grundrisse.some((g) => alle.some((k) => ueberschneiden(g, k)));
+    const geschuetzt = ohneGaesteAmHalt(alleGeschuetzten, amHalt);
+    return grundrisse.some(
+      (g) =>
+        (held !== null && ueberschneiden(g, held)) ||
+        geschuetzt.some((k) => eindringtiefe(g, k) > FIGURENSPIEL_PX),
+    );
   }
 
   /** Wartezeit eines Fahrzeugs auf den Helden zählen (oder zurücksetzen); Ausgabe: Sekunden. */
@@ -140,4 +157,18 @@ export class Fahrzeugkoerper {
     this.gewartet.set(id, zeit);
     return zeit;
   }
+}
+
+/**
+ * Geschützte Körper ohne die, die am eigenen Halt des Fahrzeugs stehen (in seinem Grundriss dort,
+ * tiefer als FIGURENSPIEL_PX): Wer an der Haltestelle wartet oder einsteigt, hält die Ankunft nicht
+ * auf (Entscheidung des Hauptchats zu teil18 B, 21.12.2026). Nur bis zum Halt und nur für sie; wer
+ * unterwegs im Weg steht, zählt weiter (Auflage des Verifizierers). Beispiel: Edna an der Haltestelle
+ * Ironwood → fällt heraus; Juno zehn Felder vor dem Halt → bleibt.
+ */
+export function ohneGaesteAmHalt(
+  geschuetzt: readonly Rechteck[],
+  amHalt: readonly Rechteck[],
+): Rechteck[] {
+  return geschuetzt.filter((k) => !amHalt.some((g) => eindringtiefe(g, k) > FIGURENSPIEL_PX));
 }

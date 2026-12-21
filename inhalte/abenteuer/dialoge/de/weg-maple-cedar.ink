@@ -31,6 +31,7 @@ VAR held = "Du"
 VAR wegMapleCedarTafelBestanden = false
 VAR wandererBesuche = 0
 VAR niaGetroffen = false
+VAR niaAmRand = false
 VAR ausgangWegMapleCedarNia = ""
 // Ausgang des Duells mit Jo im Park (setzt die Hülle): Nia spricht nur dann von Jo, wenn {held}
 // wirklich gegen sie gespielt hat (Dialogprüfung, 17.11.2026).
@@ -178,6 +179,7 @@ Sonst trägst du mein Board bis Cedar Creek. #sprecher:nia #stimmung:lacht
     -> nia_duell
 * [„Nicht jetzt.“]
     Ich bin schnell. Du nicht, bis gleich. #sprecher:nia #stimmung:laechelt
+    -> nia_an_den_rand ->
     -> END
 
 === nia_duell ===
@@ -194,6 +196,7 @@ Okay, okay. Du bist schneller, als du aussiehst – noch mal? #sprecher:nia #sti
     -> nia_duell
 + [„Ich muss weiter.“]
     Sag Jo, ich hab extra langsam gespielt. Stimmt nicht, aber sag es ihr. #sprecher:nia #stimmung:lacht
+    -> nia_an_den_rand ->
     -> END
 
 === nia_nach_niederlage ===
@@ -202,6 +205,7 @@ Board tragen! War nur Spaß – noch eine Runde? #sprecher:nia #stimmung:lacht
 + [„Revanche.“]
     -> nia_duell
 + [„Nicht jetzt.“]
+    -> nia_an_den_rand ->
     -> END
 
 // Remis im Stellungsduell oder Endspiel (Regelwerk R13, R13a): Vorteil unter dem Mindest-
@@ -212,7 +216,18 @@ Unentschieden! Keiner trägt das Board – noch eine Runde? #sprecher:nia #stimm
 + [„Revanche.“]
     -> nia_duell
 + [„Nicht jetzt.“]
+    -> nia_an_den_rand ->
     -> END
+
+// Figuren vom Fahrweg (Ergänzung des Autors, 21.12.2026): Nia versperrt laut Geschichte halb die
+// Landstraße, die Autos warten vor ihr. Nach dem Gespräch rollt sie sichtbar an den Straßenrand; ab
+// dann hält ihr Tagesablauf sie dort (tagesablaeufe.json fest_auf „nicht niaAmRand“ zu ihrer Zeit auf der Straße, 7 bis 18 Uhr; Rand 82,17).
+=== nia_an_den_rand ===
+{niaAmRand: ->->}
+Nia stößt sich ab und rollt mit dem Board an den Straßenrand. #sprecher:erzaehler #gehe:gegnerin>82,17
+Sonst halte ich hier noch alle Autos auf. #sprecher:nia #stimmung:lacht
+~ niaAmRand = true
+->->
 
 // ---------------------------------------------------------------- Fund
 

@@ -3021,6 +3021,12 @@
     "gegnerin": {
       "ort": "wegMapleCedar",
       "kind": true,
+      "fest_auf": [
+        {
+          "wenn": "nicht niaAmRand und stunde >= 7 und stunde < 18",
+          "karte": "wegMapleCedar.landstrasse"
+        }
+      ],
       "bloecke": [
         {
           "art": "arbeit",

@@ -52,6 +52,30 @@ const ARTEN = ["bus", "pkw", "zug"] as const;
 const privat = process.env.ABENTEUER_PRIVAT ?? "";
 const fahrzeugordner = join(privat, "fahrzeuge");
 const inhalte = new URL("../../../../inhalte/abenteuer/", import.meta.url);
+/**
+ * Figuren, die laut Geschichte auf der Straße stehen (Ergänzung des Autors, 21.12.2026: „Ein Grund
+ * mehr, diese anzusprechen, wenn sie den Verkehr aufhalten“). Bis zum Gespräch warten die Wagen vor
+ * ihnen; danach treten sie sichtbar an den Rand (`#gehe` auf `rand`, Variable `nach`, ab dann hält
+ * ihr Tagesablauf sie dort). Der Test verlangt: Am Randfeld stehen sie keinem Wagen im Weg. Nur
+ * diese Liste; alle übrigen Figuren stehen nie im Fahrweg. Schlüssel „karte route figur“.
+ */
+const STORY_STRASSE = new Map<string, { grund: string; nach: string; rand: [number, number] }>(
+  [
+    "weg-maple-cedar-landstrasse",
+    "weg-maple-cedar-landstrasse-flohmarkt-leer",
+    "weg-maple-cedar-landstrasse-gatter-offen",
+    "weg-maple-cedar-landstrasse-gatter-offen-leer",
+  ].map((karte) => [
+    `${karte} landstrasseWest figur:gegnerin`,
+    {
+      grund:
+        "Nia „versperrt halb den Weg“ (weg-maple-cedar.ink nia_erstes_treffen, Straßengegnerin); nach dem Gespräch rollt sie an den Rand (nia_an_den_rand)",
+      nach: "niaAmRand",
+      rand: [82, 17],
+    },
+  ]),
+);
+
 /** Bögen aus dem Paket, ihre Pixel je Spalte in PIXEL (Schlüssel „b:teil|spalte“). */
 async function ladeBoegen(): Promise<Record<string, Fahrzeugbild>> {
   const boegen: Record<string, Fahrzeugbild> = {};
@@ -209,6 +233,7 @@ it.skipIf(!privat || !existsSync(fahrzeugordner))(
     const moebel = alleMoebel();
     const weg = new Set<string>();
     const tueren: string[] = [];
+    const nachDemGespraech: string[] = [];
     for (const d of readdirSync(new URL("karten/", inhalte)).filter((n) => n.endsWith(".json"))) {
       const tiled = JSON.parse(readFileSync(new URL(`karten/${d}`, inhalte), "utf8")) as Tiledkarte;
       const karte = d.slice(0, -".json".length);
@@ -218,12 +243,22 @@ it.skipIf(!privat || !existsSync(fahrzeugordner))(
       const leute = figuren(tiled);
       for (const fahrt of fahrten(karte, tiled, mess)) {
         for (const b of imFahrweg(fahrt, leute)) weg.add(b);
+        // Nach dem Gespräch (Variable `nach`): dieselbe Figur auf ihrem Randfeld.
+        for (const [schluessel, s] of STORY_STRASSE) {
+          const [k, route, name] = schluessel.split(" ");
+          if (k !== karte || route !== fahrt.route.name) continue;
+          const versetzt = [{ name: name ?? "", x: s.rand[0], y: s.rand[1] }];
+          nachDemGespraech.push(...imFahrweg(fahrt, versetzt));
+        }
         tueren.push(...tuerImFahrzeug(fahrt, frei));
       }
     }
     expect(tueren).toEqual([]);
-    // Die Liste OFFEN ist seit dem 21.12.2026 leer (S2 hat alle Figuren vom Fahrweg gerückt).
-    expect([...weg].sort()).toEqual([]);
+    // OFFEN ist seit dem 21.12.2026 leer (S2 hat alle Figuren ohne Geschichte vom Fahrweg gerückt).
+    expect([...weg].filter((b) => !STORY_STRASSE.has(b)).sort()).toEqual([]);
+    // Die Liste schrumpft nur: Wer nicht mehr im Fahrweg steht, kommt heraus.
+    expect([...STORY_STRASSE.keys()].filter((b) => !weg.has(b)).sort()).toEqual([]);
+    expect(nachDemGespraech).toEqual([]);
   },
   120_000,
 );

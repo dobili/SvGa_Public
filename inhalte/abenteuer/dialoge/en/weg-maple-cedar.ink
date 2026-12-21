@@ -31,6 +31,7 @@ VAR held = "Du"
 VAR wegMapleCedarTafelBestanden = false
 VAR wandererBesuche = 0
 VAR niaGetroffen = false
+VAR niaAmRand = false
 VAR ausgangWegMapleCedarNia = ""
 // Ausgang des Duells mit Jo im Park (setzt die Hülle): Nia spricht nur dann von Jo, wenn {held}
 // wirklich gegen sie gespielt hat (Dialogprüfung, 17.11.2026).
@@ -178,6 +179,7 @@ Otherwise you carry my board all the way to Cedar Creek. #sprecher:nia #stimmung
     -> nia_duell
 * [“Not now.”]
     I'm fast. You're not, see you in a bit. #sprecher:nia #stimmung:laechelt
+    -> nia_an_den_rand ->
     -> END
 
 === nia_duell ===
@@ -194,6 +196,7 @@ Okay, okay. You're faster than you look – again? #sprecher:nia #stimmung:ueber
     -> nia_duell
 + [“I have to move on.”]
     Tell Jo I played extra slow. It's not true, but tell her. #sprecher:nia #stimmung:lacht
+    -> nia_an_den_rand ->
     -> END
 
 === nia_nach_niederlage ===
@@ -202,6 +205,7 @@ Carry the board! Just kidding – another round? #sprecher:nia #stimmung:lacht
 + [“Rematch.”]
     -> nia_duell
 + [“Not now.”]
+    -> nia_an_den_rand ->
     -> END
 
 // Remis im Stellungsduell oder Endspiel (Regelwerk R13, R13a): Vorteil unter dem Mindest-
@@ -212,7 +216,17 @@ A draw! Nobody carries the board – another round? #sprecher:nia #stimmung:laec
 + [“Rematch.”]
     -> nia_duell
 + [“Not now.”]
+    -> nia_an_den_rand ->
     -> END
+
+// Figuren vom Fahrweg (Ergänzung des Autors, 21.12.2026): Nia rollt nach dem Gespräch an den Rand
+// (tagesablaeufe.json fest_auf „nicht niaAmRand“).
+=== nia_an_den_rand ===
+{niaAmRand: ->->}
+Nia pushes off and rolls her board to the side of the road. #sprecher:erzaehler #gehe:gegnerin>82,17
+Otherwise I'll hold up every car around here. #sprecher:nia #stimmung:lacht
+~ niaAmRand = true
+->->
 
 // ---------------------------------------------------------------- Fund
 

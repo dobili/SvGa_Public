@@ -189,8 +189,10 @@ export const SPERREN = {
 
 /** Höchstens so viele Schritte bis zum Rand, so viele Fenster hintereinander. */
 const MAX_SCHRITTE = 12;
-/** So lange wartet ein Schritt höchstens auf ein Fahrzeug vor dem Helden (6 s warten, 1 s ausblenden). */
-const FAHRZEUG_WARTET_MS = 9000;
+/** So lange versucht ein Schritt höchstens, an einem Fahrzeug vorbeizukommen. */
+const FAHRZEUG_WARTET_MS = 30000;
+/** So lange wartet der Held, wenn kein Schritt geht, und nach dem letzten Schritt. */
+const WARTEN_MS = 300;
 /** So lange wartet ein Tipp auf die neue Kachel. */
 const SCHRITT_MS = 2000;
 const MAX_FENSTER = 30;
@@ -263,25 +265,43 @@ export async function kachel(seite: Page): Promise<string> {
   return (await seite.getByTestId("abenteuer-kachel").textContent()) ?? "";
 }
 
-/**
- * Tippt, bis der Held die Kachel verlässt. Warum (21.12.2026): Fahrzeuge sperren jetzt immer
- * (fahrzeugkoerper.ts, Befund des Autors: nie durch ein Fahrzeug). Hält auf der Autobahn am Diner
- * ein Auto vor dem Helden, steht er, bis es nach der Wartezeit ausweicht (WARTEN_HOECHSTENS 6 s,
- * Ausblenden 1 s); vorher lief er durch den wartenden Wagen hindurch.
- */
-async function tippeBisBewegt(seite: Page, knopf: Locator, vorher: string): Promise<void> {
-  const bis = Date.now() + FAHRZEUG_WARTET_MS;
-  do {
-    await knopf.click();
-    const bewegt = await expect
-      .poll(() => kachel(seite), { timeout: SCHRITT_MS })
-      .not.toBe(vorher)
-      .then(() => true)
-      .catch(() => false);
-    if (bewegt) return;
-  } while (Date.now() < bis);
-  await expect.poll(() => kachel(seite), { timeout: SCHRITT_MS }).not.toBe(vorher);
+/** Feld „x,y“ als Zahlenpaar. */
+function feldAus(text: string): { x: number; y: number } {
+  const [x, y] = text.split(",").map(Number);
+  return { x: x ?? 0, y: y ?? 0 };
 }
+
+/**
+ * Ein Tipp auf das Steuerkreuz; true, wenn der Held danach auf einer anderen Kachel steht.
+ * Tippt nicht mehr, sobald ein Gespräch offen ist (dann liegt das Steuerkreuz darunter).
+ */
+async function tippe(seite: Page, richtung: string): Promise<boolean> {
+  if (await gespraechOffen(seite)) return false;
+  const vorher = await kachel(seite);
+  await seite
+    .getByRole("button", { name: richtung })
+    .click({ timeout: KLICK_MS })
+    .catch(() => {});
+  return expect
+    .poll(() => kachel(seite), { timeout: SCHRITT_MS })
+    .not.toBe(vorher)
+    .then(() => true)
+    .catch(() => false);
+}
+
+/** Ist das Gespräch (etwa der Truppe am Übergang) offen? */
+function gespraechOffen(seite: Page): Promise<boolean> {
+  return seite
+    .getByTestId("abenteuer-dialog")
+    .isVisible()
+    .catch(() => false);
+}
+
+/** Knopf des Steuerkreuzes weg vom Übergang. */
+const ZURUECK: Readonly<Record<Sperre["taste"], string>> = {
+  ArrowLeft: "Nach rechts",
+  ArrowRight: "Nach links",
+};
 
 /** Knopf des Steuerkreuzes zur Taste der Sperre. */
 const KREUZKNOPF: Readonly<Record<Sperre["taste"], string>> = {
@@ -295,18 +315,31 @@ const KREUZKNOPF: Readonly<Record<Sperre["taste"], string>> = {
  * Warum Tipps statt gehaltener Taste: Unter Last (vier Worker) kam die Abfrage der Kachel zu spät,
  * der Held lief mit der gehaltenen Taste über die Randkachel auf den Übergang, das Gespräch der
  * Truppe öffnete sich zu früh, und der nächste Schritt wartete vergeblich (4 von 8 Läufen,
- * 19.11.2026).
+ * 19.11.2026). Fahrzeuge sperren seit 21.12.2026 immer (fahrzeugkoerper.ts), und ein Auto, das vor
+ * dem Helden hält, bleibt stehen, bis der Weg frei ist: Auf der Autobahn am Diner geht er wie ein
+ * Spieler außen herum.
  */
 export async function geheZumRand(seite: Page, sperre: Sperre): Promise<void> {
-  const rand = randkachel(sperre);
-  const knopf = seite.getByRole("button", { name: KREUZKNOPF[sperre.taste] });
-  for (let i = 0; i < MAX_SCHRITTE && (await kachel(seite)) !== rand; i++) {
-    const vorher = await kachel(seite);
-    await tippeBisBewegt(seite, knopf, vorher);
-    // Der Tippschritt endet in der Mitte der Kachel; erst danach zählt sie.
-    await seite.waitForTimeout(150);
+  const rand = feldAus(randkachel(sperre));
+  const seitwaerts = KREUZKNOPF[sperre.taste];
+  const bis = Date.now() + FAHRZEUG_WARTET_MS + MAX_SCHRITTE * SCHRITT_MS;
+  while (Date.now() < bis && !(await gespraechOffen(seite))) {
+    const hier = feldAus(await kachel(seite));
+    if (hier.x === rand.x && hier.y === rand.y) break;
+    const zurReihe = hier.y > rand.y ? "Nach oben" : "Nach unten";
+    // Erst bis zur Spalte der Randkachel, nie darüber hinaus auf den Übergang.
+    if (hier.x !== rand.x && (await tippe(seite, seitwaerts))) continue;
+    if (hier.y !== rand.y && (await tippe(seite, zurReihe))) continue;
+    // Ein Fahrzeug steht im Weg und wartet, bis der Weg frei ist: eine Reihe höher daran vorbei
+    // (zurück auf die Reihe geht es an der Randkachel), sonst einen Schritt zurück, bis es vorbei ist.
+    if (hier.x !== rand.x && hier.y === rand.y && (await tippe(seite, "Nach oben"))) continue;
+    if (await tippe(seite, ZURUECK[sperre.taste])) continue;
+    await seite.waitForTimeout(WARTEN_MS);
   }
-  await expect.poll(() => kachel(seite), { timeout: 2000 }).toBe(rand);
+  // Der Tippschritt endet in der Mitte der Kachel; erst danach zählt sie.
+  await seite.waitForTimeout(WARTEN_MS);
+  if (await gespraechOffen(seite)) return;
+  await expect.poll(() => kachel(seite), { timeout: 2000 }).toBe(randkachel(sperre));
 }
 
 /**

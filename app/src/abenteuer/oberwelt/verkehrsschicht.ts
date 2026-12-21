@@ -12,9 +12,10 @@
  * Fahrende und stehende Fahrzeuge sperren den Helden mit dem Grundriss jedes Wagens (seit
  * 21.12.2026, fahrzeuggrundriss.ts, fahrzeugkoerper.ts: von keiner Richtung durch ein Fahrzeug);
  * ihre Felder (`belegtesFeld`) meiden Statisten, Tiere und Wege aus `#gehe` (verkehrsbelegung.ts).
- * Kein Fahrzeug fährt in den Helden, eine Figur oder einen Begleiter (verkehr.ts, Darf); wartet es
- * länger als WARTEN_HOECHSTENS auf jemanden auf der Fahrbahn, blendet es aus (es biegt ab). Jede
- * Route hat ihre eigene Größe der Bögen nach ihrer Spur (fahrzeugpassung.ts).
+ * Kein Fahrzeug fährt in den Helden, eine Figur oder einen Begleiter (verkehr.ts, Darf); es wartet,
+ * bis der Weg frei ist, und verschwindet nach WARTEN_HOECHSTENS nur außer Sicht. An Endpunkten auf
+ * der Karte hält es und verschwindet ebenfalls erst außer Sicht (verkehrssicht.ts). Jede Route hat
+ * ihre eigene Größe der Bögen nach ihrer Spur (fahrzeugpassung.ts).
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
@@ -25,6 +26,7 @@ import { misseUmrisse, type Rechteck, type Umrisse } from "./fahrzeuggrundriss";
 import { Fahrzeugkoerper, WARTEN_HOECHSTENS, type Zellen } from "./fahrzeugkoerper";
 import { geschuetzteKoerper, routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
 import { wagengrundrisse, wagenlagen } from "./wagenlage";
+import { fahrzeugAusserSicht, mitInnenenden } from "./verkehrssicht";
 import {
   erzeugePlatzhalter,
   kataloglaenge,
@@ -75,8 +77,6 @@ const bogenschluessel = (teil: string) => `fahrzeug:${teil}`;
 interface Darstellung {
   readonly bilder: Phaser.GameObjects.Image[];
 }
-/** So lange (Sekunden) blendet ein Fahrzeug aus, das nicht länger warten will. */
-const AUSWEICHEN_S = 1;
 
 /** Proben setzen `window.__verkehrSofort = true`: kein Warten auf den ersten Takt. */
 const verkehrSofort = () => (globalThis as { __verkehrSofort?: unknown }).__verkehrSofort === true;
@@ -88,8 +88,6 @@ export class Verkehrsschicht {
   private umrisse = new Map<string, Umrisse>();
   /** Fahrzeuge, die dieses Bild vor jemandem angehalten haben (Darf). */
   private angehalten = new Set<number>();
-  /** Ausblendende Fahrzeuge: verbleibende Sekunden. */
-  private readonly weichen = new Map<number, number>();
   /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
   /** Dieselben Bögen je Route, in ihre Spur eingepasst (fahrzeugpassung.ts). */
@@ -111,7 +109,8 @@ export class Verkehrsschicht {
     zellen: Zellen | null = null,
   ) {
     const laengeVon = (b: string, r: Route) => this.laenge(b, r);
-    this.verkehr = neuerVerkehr(routenMitGegenverkehr(karte), Math.random, laengeVon);
+    const routen = mitInnenenden(routenMitGegenverkehr(karte), karte);
+    this.verkehr = neuerVerkehr(routen, Math.random, laengeVon);
     this.fahrbahnen = liesFahrbahnen(karte);
     this.bruecken = brueckenflaechen(moebel, kachel);
     this.standbilder = standbilder(moebel, this.verkehr.routen, kachel);
@@ -149,7 +148,7 @@ export class Verkehrsschicht {
     const weg = schrittVerkehr(this.verkehr, dt, this.sicht(), belegt, undefined, darf);
     for (const f of weg) this.entferne(f);
     const heldfeld = { x: Math.round(held.x), y: Math.round(held.y) };
-    this.weicheAus(dt, heldfeld);
+    this.weicheAus(dt, heldfeld, this.sicht());
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
     for (const d of this.darstellungen.values()) this.unterBruecken(d);
     this.koerper.befreie();
@@ -165,23 +164,17 @@ export class Verkehrsschicht {
 
   /**
    * Wartet ein Fahrzeug länger als WARTEN_HOECHSTENS auf jemanden auf der Fahrbahn (den Helden vor
-   * ihm oder wen der Grundriss träfe), blendet es über AUSWEICHEN_S aus und verschwindet: Es biegt
-   * ab, statt durchzufahren oder zu schieben. Story-Fahrzeuge und Busse am Halt warten weiter.
+   * ihm oder wen der Grundriss träfe), verschwindet es, sobald es außer Sicht ist; im Bild bleibt
+   * es stehen, bis der Weg frei ist (Wunsch des Autors 21.12.2026: nichts verschwindet im Bild; der
+   * Held geht außen herum). Story-Fahrzeuge und Busse am Halt warten weiter.
    */
-  private weicheAus(dt: number, heldfeld: Feld): void {
+  private weicheAus(dt: number, heldfeld: Feld, sicht: Sicht): void {
     for (const f of [...this.verkehr.fahrzeuge]) {
-      const rest = this.weichen.get(f.id);
-      if (rest !== undefined) {
-        if (rest - dt > 0) this.weichen.set(f.id, rest - dt);
-        else this.entferneGanz(f);
-        continue;
-      }
       const story = f.haltBei !== null || f.route.story;
       const steht = f.tempo === 0 && !story;
       const aufJemanden = steht && (this.angehalten.has(f.id) || wartetAufFeld(f, heldfeld));
-      if (this.koerper.wartet(f.id, aufJemanden, dt) > WARTEN_HOECHSTENS) {
-        this.weichen.set(f.id, AUSWEICHEN_S);
-      }
+      const lange = this.koerper.wartet(f.id, aufJemanden, dt) > WARTEN_HOECHSTENS;
+      if (lange && fahrzeugAusserSicht(f, sicht)) this.entferneGanz(f);
     }
   }
 
@@ -306,8 +299,6 @@ export class Verkehrsschicht {
       const m = this.moebel.find((x) => x.name === f.bild);
       zeigeKatalogbild(d.bilder[0], m, l, this.kachel, randblende(f.route, f.strecke));
     }
-    const rest = this.weichen.get(f.id);
-    if (rest !== undefined) for (const b of d.bilder) b.setAlpha(b.alpha * (rest / AUSWEICHEN_S));
     this.koerper.setze(f.id, this.grundrisse(f, f.strecke));
   }
 
@@ -378,7 +369,6 @@ export class Verkehrsschicht {
     const d = this.darstellungen.get(f.id);
     if (!d) return;
     this.koerper.entferne(f.id);
-    this.weichen.delete(f.id);
     for (const bild of d.bilder) bild.destroy();
     this.darstellungen.delete(f.id);
   }

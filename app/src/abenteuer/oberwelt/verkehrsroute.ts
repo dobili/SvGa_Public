@@ -50,6 +50,13 @@ export interface Route {
   readonly story?: boolean;
   /** Steht beim Betreten schon am Halt, bis `#fahrzeug:ROUTE>abfahrt` (Wunsch S2, 19.12.2026). */
   readonly stehtAmHalt?: boolean;
+  /**
+   * Endpunkt oder Anfang liegt auf der Karte (Station, Sackgasse), nicht jenseits des Rands
+   * (verkehrsschicht.ts setzt es nach der Kartengröße). Dort hält das Fahrzeug und verschwindet erst
+   * außer Sicht; dort taucht es nur außer Sicht auf (Wunsch des Autors 21.12.2026, verkehr.ts).
+   */
+  readonly endeInnen?: boolean;
+  readonly startInnen?: boolean;
 }
 
 /** Lage auf der Route: Mitte in Feldern (nicht gerundet), Fahrrichtung und genauer Winkel. */

@@ -136,6 +136,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       einer Karte mit Schieber, „Was ist das?“ an einem Objekt, dann „An den Chat schicken“. Auf
       dem Handy: Karte mit zwei Fingern zoomen, Pin setzen und lesen. Fehlt im Reiter der Editor
       („Editordaten fehlen“), hat der Cloudflare-Bau kein Python; dann melde ich mich.
+- [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
+      liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
+      Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß
+      der Brücke und lässt sich dort ansehen. Ins schwarze Tunnelloch im Bahndamm (und in die
+      Felstunnel) kommt man nicht mehr. Über die Gleisbrücke in Cedar Creek laufen sichtbar
+      Schienen. Das Banner „State Championship“ in Desert Springs und alle Lichterketten, Wimpel
+      und Girlanden hängen vor Bänken und Figuren.
 - [ ] N3523. **Porträts der Statisten (0.4.10, nur Beta):** Die zehn Statistentypen, die bisher
       ohne Bild sprachen (Bäckerin, Bürokraft, Einkäuferin, Gärtnerin, Handwerker, Lehrer, Oma mit
       Strickjacke, Opa mit Windjacke, Sportler, Tourist), zeigen im Gespräch jetzt das Porträt

@@ -9,7 +9,7 @@
  * Beispiel: Eine Theke 48 × 32 auf (32, 48) sperrt die Kacheln (2..4, 4), ihre oberste Reihe
  * (2..4, 3) bleibt frei, weil man hinter hohen Möbeln durchgehen kann.
  */
-import { liesWeg } from "./laufweg";
+import { liesWeg, mehrpunktweg, wegkacheln } from "./laufweg";
 import { feinsperrenAus, kachelnMitFeinsperre, moebelRechtecke } from "./feinsperren";
 import { geformtAusObjekt } from "./moebelform";
 import { istSitzmoebel } from "./sitzplatz";
@@ -271,6 +271,8 @@ export interface Laufweg {
  * Richtungen (belebungsbewegung.ts). Fliegende Tiere sperren nie, schwimmende liegen im Wasser,
  * folgende halten den Helden nicht auf (haeltAuf); sie fehlen hier. Figuren stehen schon in `sperrkacheln`.
  * Beispiel: Statist von 3,5 bis 6,7 → (3..6, 5), (6, 5..7), (3..6, 7), (3, 5..7).
+ * Mit Mehrpunktweg (`weg`, laufweg.ts, seit 20.12.2026) zählen nur die Kacheln seiner Abschnitte;
+ * das Rechteck aus `von` und `bis` (erster und letzter Punkt) läge sonst quer über der Karte.
  */
 export function laufwege(karte: Tiledkarte, kachel: number): Laufweg[] {
   const wege: Laufweg[] = [];
@@ -284,6 +286,15 @@ export function laufwege(karte: Tiledkarte, kachel: number): Laufweg[] {
     const bis = feldAus(wert("bis")) ?? start;
     const felder = new Map<string, { x: number; y: number }>([[`${start.x},${start.y}`, start]]);
     const merke = (x: number, y: number) => felder.set(`${x},${y}`, { x, y });
+    // Mehrpunktweg (laufweg.ts): nur die Kacheln, die die Figur wirklich betritt.
+    const text = (n: string) => (typeof wert(n) === "string" ? String(wert(n)) : undefined);
+    const weg =
+      o.type === "statist" ? mehrpunktweg(text("weg"), text("wegart"), text("halt")) : null;
+    if (weg) {
+      for (const f of wegkacheln(weg)) merke(f.x, f.y);
+      wege.push({ name: o.name ?? "", start, felder: [...felder.values()] });
+      continue;
+    }
     for (let x = Math.min(von.x, bis.x); x <= Math.max(von.x, bis.x); x++) {
       merke(x, von.y);
       merke(x, bis.y);

@@ -1666,8 +1666,8 @@
         "tun": "geht von der Schule nach Hause",
         "wann": "tag",
         "von": "49,24",
-        "bis": "62,25",
-        "weg": "49,24 62,25",
+        "bis": "62,24",
+        "weg": "49,24 62,24",
         "wegart": "durch",
         "sagt": "statist.mapleFalls.aussen.schuelerin"
       }

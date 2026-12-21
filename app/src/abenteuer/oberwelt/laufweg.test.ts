@@ -13,6 +13,7 @@ import {
   mehrpunktweg,
   umkehrziel,
   verschobenerWeg,
+  wegkacheln,
   wegziel,
   type Mehrpunktweg,
 } from "./laufweg";
@@ -151,5 +152,14 @@ describe("Wegarten", () => {
     expect(wegziel(r, runde)).toEqual({ x: 0, y: 0 });
     const alt = { zumBis: false };
     expect(umkehrziel(alt, { von: { x: 1, y: 1 }, bis: { x: 4, y: 1 } })).toEqual({ x: 1, y: 1 });
+  });
+
+  it("zählt die Kacheln jeder Wegart (begehbar.ts, laufwege)", () => {
+    const k = (w: Mehrpunktweg | undefined) => (w ? wegkacheln(w).map((f) => `${f.x},${f.y}`) : []);
+    expect(k(weg("0,0 2,0 2,1"))).toEqual(["0,0", "1,0", "2,0", "2,1"]);
+    // Runde: der Rückweg 2,1 → 0,0 geht erst waagerecht über (1,1), (0,1).
+    expect(k(weg("0,0 2,0 2,1", "runde"))).toEqual(["0,0", "1,0", "2,0", "2,1", "1,1", "0,1"]);
+    // Schülerin Maple Falls: nur die Gehwegreihe, nicht das Rechteck bis zur Reihe darunter.
+    expect(k(weg("49,24 62,24", "durch"))).toHaveLength(14);
   });
 });

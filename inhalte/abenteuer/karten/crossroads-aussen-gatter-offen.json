@@ -9561,7 +9561,7 @@
      "name": "tamsin",
      "type": "figur",
      "x": 240,
-     "y": 336,
+     "y": 320,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -10243,7 +10243,7 @@
      "name": "anhalterin",
      "type": "statist",
      "x": 64,
-     "y": 336,
+     "y": 320,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -10252,7 +10252,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "hält ein Pappschild mit „Capital“ hoch"
+       "value": "winkt am Straßenrand mit einem Pappschild „Capital“"
       },
       {
        "name": "wann",
@@ -10262,12 +10262,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "2,21"
+       "value": "2,20"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "5,21"
+       "value": "5,20"
       },
       {
        "name": "sagt",

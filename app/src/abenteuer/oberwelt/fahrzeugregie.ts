@@ -32,6 +32,8 @@ export interface Fahrzeugbuehne {
     ankunft(route: string): Fahrzeug | null;
     abfahrt(route: string): Fahrzeug | null;
     fahrzeuge(): readonly Fahrzeug[];
+    /** Stünde eine Figur auf dem Feld im Fahrzeug (verkehrsschicht.ts)? */
+    imFahrzeug?(f: Fahrzeug, x: number, y: number): boolean;
   } | null;
   readonly events: Phaser.Events.EventEmitter;
 }
@@ -64,6 +66,12 @@ function figurZu(z: Fuehrungszugang, wer: string): Phaser.GameObjects.Sprite | n
 /** Feld unter den Füßen des Helden: Die Tür öffnet zu seiner Seite (fahrzeugauftrag.ts tuerfelder). */
 const heldfeld = (z: Fuehrungszugang) => fusskachel(z.held, z.kachel);
 
+/** Felder, auf denen eine Figur im Fahrzeug stünde (ohne Schicht: keine). */
+const drinnen =
+  (verkehr: Fahrzeugbuehne["verkehr"], f: Fahrzeug) =>
+  (x: number, y: number): boolean =>
+    verkehr?.imFahrzeug?.(f, x, y) === true;
+
 /** Begehbar für das Aussteigen: Standkacheln der Wege, sonst die freien Kacheln (fuehrungsschicht.ts). */
 const tuerfrei = (z: Fuehrungszugang) => (x: number, y: number) => (z.weg ?? z.frei)(x, y);
 
@@ -82,7 +90,7 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   if (!(await warte(b, () => steht() || abgebrochen())))
     return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
   if (abgebrochen()) return;
-  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z));
+  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drinnen(verkehr, f));
   const zug = f.route.art === ZUG;
   await Promise.all(
     felder.map((feld, i) => {
@@ -116,7 +124,7 @@ async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   const verkehr = b.verkehr;
   const f = verkehr?.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
   if (!verkehr || !f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
-  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z));
+  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drinnen(verkehr, f));
   await Promise.all(
     a.personen.map((wer, i) =>
       fuehre(z, {

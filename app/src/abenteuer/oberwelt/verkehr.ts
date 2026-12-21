@@ -13,6 +13,7 @@
  */
 import type { Feld } from "./belebung";
 import { laenge, lageBei, type Lage, type Route } from "./verkehrsroute";
+import { ausserSicht, fahrzeugAusserSicht } from "./verkehrssicht";
 
 /** So viele Felder vor seiner Front prüft ein Fahrzeug auf Hindernisse (hält etwa 1 bis 2 davor). */
 export const VORSCHAU = 2;
@@ -22,6 +23,8 @@ export const ABSTAND = 1;
 export const ANFAHRFREI = 1;
 /** So weit beginnen die Routen jenseits des Kartenrands (Felder, S1 12.12.2026). */
 export const RAND_FELDER = 4;
+/** Abstand der Stichproben entlang eines Fahrzeugs (Felder). */
+const STICHPROBE = 0.5;
 /** Länge eines Fahrzeugs in Feldern, wenn sein Bild nichts anderes sagt (ein Auto). */
 export const FAHRZEUGLAENGE = 2;
 /** Sichtnähe: so viele Felder um den Kameraausschnitt zählt eine Route als sichtbar. */
@@ -50,6 +53,8 @@ export interface Fahrzeug {
   tempo: number;
   /** Story-Fahrt: hält an dieser Strecke und bleibt stehen, bis `fahreAb`. */
   haltBei: number | null;
+  /** Am Endpunkt auf der Karte angekommen: steht, bis es außer Sicht ist (endeInnen). */
+  angekommen?: boolean;
 }
 
 /** Was ein Fahrzeug von der Welt wissen muss: Wer steht auf diesem Feld? */
@@ -200,7 +205,15 @@ function fremdeFahrzeuge(f: Fahrzeug, v: Verkehr): Belegt {
   return (x, y) => felder.has(`${x},${y}`);
 }
 
-function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
+/**
+ * Darf das Fahrzeug von seiner Strecke bis `neu` fahren? verkehrsschicht.ts prüft den Grundriss
+ * aller Wagen an der neuen Stelle gegen den Helden, Figuren und Begleiter (fahrzeugkoerper.ts):
+ * Niemand wird überfahren oder geschoben, auch nicht neben der Routenreihe (Befund des Autors
+ * 21.12.2026, Juno im Bus). Ohne Prüfung (Tests, Pipeline) darf es.
+ */
+export type Darf = (f: Fahrzeug, neu: number) => boolean;
+
+function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number, darf?: Darf): boolean {
   const fremd = fremdeFahrzeuge(f, v);
   // Hysterese: Wer steht, fährt erst an, wenn ein Feld mehr frei ist (kein Zucken an der Grenze).
   const zusatz = f.tempo === 0 ? ANFAHRFREI : 0;
@@ -219,7 +232,19 @@ function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
     neu = f.haltBei;
     f.tempo = 0;
   }
+  if (neu > f.strecke && darf && !darf(f, neu)) {
+    neu = f.strecke; // vor dem Helden, einer Figur oder einem Begleiter anhalten
+    f.tempo = 0;
+  }
+  // Endpunkt auf der Karte: mit der Front am Ende halten, außer Sicht verschwinden (schrittVerkehr).
+  const amEnde = laenge(f.route) - f.laenge / 2;
+  if (f.route.endeInnen && neu >= amEnde) {
+    neu = Math.max(f.strecke, amEnde);
+    f.tempo = 0;
+    f.angekommen = true;
+  }
   f.strecke = neu;
+  if (f.route.endeInnen) return false;
   return f.strecke - f.laenge / 2 >= laenge(f.route); // erst, wenn auch das Heck am Ende ist
 }
 
@@ -227,13 +252,14 @@ function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number): boolean {
  * Steht jemand auf den ersten Feldern der Route (Anfang jenseits des Rands, RAND_FELDER, dazu Länge
  * und Vorschau)? Dann fährt kein Wagen ein. Warum (Oberflächentest S17 am Diner, Dezember 2026):
  * Seit die Routen vier Felder vor dem Rand beginnen, sah der Anfang den Helden am Übergang nicht;
- * ein Wagen kam herein und hielt direkt vor ihm.
+ * ein Wagen kam herein und hielt direkt vor ihm. Mit `darf` zählt auch der Grundriss (21.12.2026):
+ * Ein Wagen, der vor dem Helden am Übergang hielte, wartete im Bild und versperrte ihn für immer.
  */
-function einfahrtBelegt(r: Route, wagen: number, belegt: Belegt): boolean {
-  const bis = Math.min(laenge(r), RAND_FELDER + wagen + VORSCHAU);
-  for (let s = 0; s <= bis; s++) {
-    const feld = feldVon(lageBei(r, s));
-    if (belegt(feld.x, feld.y)) return true;
+function einfahrtBelegt(f: Fahrzeug, belegt: Belegt, darf?: Darf): boolean {
+  const bis = Math.min(laenge(f.route), f.strecke + RAND_FELDER + f.laenge + VORSCHAU);
+  for (let s = f.strecke; s <= bis; s += STICHPROBE) {
+    const feld = feldVon(lageBei(f.route, s));
+    if (belegt(feld.x, feld.y) || (darf && !darf(f, s))) return true;
   }
   return false;
 }
@@ -245,22 +271,23 @@ export function setzeEin(
   belegt: Belegt,
   haltBei: number | null = null,
   beginn = 0,
+  darf?: Darf,
 ): Fahrzeug | null {
   const bild = r.bilder[Math.floor(v.zufall() * r.bilder.length)] ?? r.art;
-  const neu = { laenge: v.laengeVon(bild, r) };
-  const zuNah = v.fahrzeuge.some(
-    (f) => f.route.name === r.name && Math.abs(f.strecke - beginn) < mittenabstand(f, neu),
-  );
-  if (einfahrtBelegt(r, neu.laenge, belegt) || zuNah) return null;
   const f: Fahrzeug = {
-    id: v.naechsteId++,
+    id: v.naechsteId,
     route: r,
     bild,
-    ...neu,
+    laenge: v.laengeVon(bild, r),
     strecke: beginn,
     tempo: r.tempo,
     haltBei,
   };
+  const zuNah = v.fahrzeuge.some(
+    (g) => g.route.name === r.name && Math.abs(g.strecke - beginn) < mittenabstand(g, f),
+  );
+  if (zuNah || einfahrtBelegt(f, belegt, darf)) return null;
+  v.naechsteId++;
   v.fahrzeuge.push(f);
   return f;
 }
@@ -304,6 +331,7 @@ export function schrittVerkehr(
   sicht: Sicht,
   belegt: Belegt,
   aktiv: (r: Route) => boolean = () => true,
+  darf?: Darf,
 ): Fahrzeug[] {
   const sichtbar = new Set(
     v.routen.filter((r) => aktiv(r) && inSicht(r, sicht)).map((r) => r.name),
@@ -311,21 +339,33 @@ export function schrittVerkehr(
   const weg: Fahrzeug[] = [];
   // Vorderste zuerst: Wer dahinter fährt, sieht schon die neue Lage des Vordermanns.
   for (const f of [...v.fahrzeuge].sort((a, b) => b.strecke - a.strecke)) {
-    const ende = sichtbar.has(f.route.name) || f.haltBei !== null ? bewege(f, v, belegt, dt) : true;
-    if (ende) weg.push(f);
+    const faehrt = sichtbar.has(f.route.name) || f.haltBei !== null;
+    const ende = faehrt ? bewege(f, v, belegt, dt, darf) : true;
+    // Am Endpunkt auf der Karte angekommen: erst außer Sicht weg (Wunsch des Autors 21.12.2026).
+    if (ende || (f.angekommen && fahrzeugAusserSicht(f, sicht))) weg.push(f);
   }
   v.fahrzeuge = v.fahrzeuge.filter((f) => !weg.includes(f));
   for (const r of v.routen) {
     if (!sichtbar.has(r.name) || r.story) continue; // Story-Routen nur auf Ansage (fahrzeugregie.ts)
     const rest = (v.bisNaechstes.get(r.name) ?? 0) - dt;
     const anzahl = v.fahrzeuge.filter((f) => f.route.name === r.name).length;
-    if (rest > 0 || anzahl >= r.hoechstens) {
+    if (rest > 0 || anzahl >= r.hoechstens || !einsatzUnsichtbar(v, r, sicht)) {
       v.bisNaechstes.set(r.name, Math.max(0, rest));
       continue;
     }
-    if (setzeEin(v, r, belegt)) v.bisNaechstes.set(r.name, naechsterTakt(v, r));
+    if (setzeEin(v, r, belegt, null, 0, darf)) v.bisNaechstes.set(r.name, naechsterTakt(v, r));
   }
   return weg;
+}
+
+/**
+ * Darf auf der Route jetzt eines auftauchen, ohne dass man es sieht? Beginnt die Route auf der Karte
+ * (startInnen), nur wenn ihr Anfang außer Sicht ist; endet sie auf der Karte, erst wenn das
+ * angekommene Fahrzeug fort ist (sonst käme das nächste aus dem Nichts hinterher).
+ */
+function einsatzUnsichtbar(v: Verkehr, r: Route, sicht: Sicht): boolean {
+  if (r.endeInnen && v.fahrzeuge.some((f) => f.route.name === r.name && f.angekommen)) return false;
+  return !r.startInnen || ausserSicht(lageBei(r, 0), sicht);
 }
 
 /** Lage eines Fahrzeugs jetzt (für die Schicht). */
@@ -337,9 +377,6 @@ export function lageVon(f: Fahrzeug): Lage {
 export function fahreAb(f: Fahrzeug): void {
   f.haltBei = null;
 }
-
-/** Abstand der Stichproben entlang eines Fahrzeugs (Felder). */
-const STICHPROBE = 0.5;
 
 /**
  * Felder unter den Fahrzeugen (fahrend oder stehend; verkehrsbelegung.ts): eine Reihe (waagrecht) oder Spalte

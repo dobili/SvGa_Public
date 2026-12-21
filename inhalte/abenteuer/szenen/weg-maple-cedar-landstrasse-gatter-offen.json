@@ -4812,11 +4812,11 @@
     },
     {
       "name": "pratt",
-      "feld": [6, 14]
+      "feld": [6, 13]
     },
     {
       "name": "wanderer",
-      "feld": [67, 14]
+      "feld": [67, 17]
     },
     {
       "name": "gegnerin",
@@ -4825,7 +4825,7 @@
     },
     {
       "name": "ada",
-      "feld": [49, 16],
+      "feld": [49, 14],
       "blick": "links"
     },
     {

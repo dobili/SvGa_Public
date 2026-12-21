@@ -409,10 +409,22 @@ export async function findeAusweg(seite: Page, frist = 90_000): Promise<void> {
       [zeichen, ende] = [jetzt, Math.min(grenze, Math.max(ende, Date.now() + FORTSCHRITT_MS))];
     const wo = await ort(seite);
     if (wo === "app" || wo === "leer") await seite.goto("/app/#abenteuer");
+    // „Problem melden“ liegt über dem Spielmenü (gleiche Klasse): wie ein Spieler mit Zurück
+    // schließen (useZurueckSchliesst). Vorher klickte der Ausweg auf „Weiterspielen“ darunter, der
+    // Klick warf und brach den Lauf ab (Fahrzeugpaket 21.12.2026: Der Affe ging einen anderen Weg).
+    const melden = seite.getByTestId("abenteuer-meldefenster");
+    if (await melden.isVisible().catch(() => false)) {
+      await seite.goBack().catch(() => null);
+      versucht.push(`${wo}: Meldefenster zurück`);
+      continue;
+    }
     // Das Spielmenü liegt über allem: zuerst schließen.
     const menue = seite.getByTestId("abenteuer-menue");
     if (await menue.isVisible().catch(() => false)) {
-      await menue.getByRole("button", { name: "Weiterspielen" }).click({ timeout: 2000 });
+      await menue
+        .getByRole("button", { name: "Weiterspielen" })
+        .click({ timeout: 2000 })
+        .catch(() => null);
       versucht.push(`${wo}: Menü schließen`);
       continue;
     }

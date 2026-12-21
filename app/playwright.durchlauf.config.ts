@@ -36,6 +36,7 @@ export default defineConfig({
     "ansprechprobe.spec.ts",
     "neuladeprobe.spec.ts",
     "tierfoto.spec.ts",
+    "fahrzeugprobe.spec.ts",
     "figurenwahlprobe.spec.ts",
     "verdeckungsfoto.spec.ts",
     "flohmarktprobe.spec.ts",

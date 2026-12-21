@@ -198,7 +198,7 @@ export class Oberweltszene extends Phaser.Scene {
     const schicht = new Belebungsschicht(this, ...angaben);
     this.physics.add.collider(held, schicht.sperren());
     this.belebungsschicht = schicht;
-    this.verkehr = new Verkehrsschicht(this, tiledkarte, liste, KACHEL, held);
+    this.verkehr = new Verkehrsschicht(this, tiledkarte, liste, KACHEL, held, this.sperren);
     schicht.tierweg.setzeFeste(festeFelder(liste, this.ausloeser, KACHEL)); // Sitze, Betten, Figuren
     this.toenungsschicht = new Toenungsschicht(this, KACHEL, this.daten.innen === true);
     this.toenungsschicht.setzeLichtquellen(lichtquellenAus(liste, KACHEL), karte);

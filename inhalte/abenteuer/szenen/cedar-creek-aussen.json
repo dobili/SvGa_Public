@@ -1372,7 +1372,7 @@
     {
       "name": "bibliothekarin",
       "typ": "statist",
-      "feld": [29, 19],
+      "feld": [27, 19],
       "eigenschaften": {
         "tun": "macht Pause vor der Bibliothek",
         "wann": "tag",

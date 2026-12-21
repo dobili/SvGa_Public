@@ -73,6 +73,10 @@ const TUER_ENTLANG = [0, 1, -1, 2, -2] as const;
  * der Bahnsteig liegt dort zwei Felder neben der Zugmitte. Ohne freies Feld bleibt es rechts.
  * `held`: Steht der Held neben einem Zug, sucht die Tür zuerst auf seiner Seite (Spielfoto
  * 19.12.2026: hinter dem Morgenzug ist Sand begehbar, Mama stieg dort unsichtbar aus).
+ * `drin`: Felder, auf denen eine Figur mit dem Fußstreifen im Fahrzeug stünde (Urteil des
+ * Verifizierers teil18 C, 21.12.2026: bei 16 von 29 Halten lag ein Türfeld im Bus). Kein Feld der
+ * Gruppe darf darin liegen; deckt der Wagen die Seite ganz (Morgenzug Desert Springs: Zug über beiden
+ * Bahnsteigreihen), steigt man an den freien Enden ein und aus (Entscheidung des Hauptchats).
  * Beispiel: Bus nach links auf Reihe 25 → Tür auf Reihe 24; Zug nach unten auf Spalte 1, Spalte 0
  * Rand, Spalte 2 Gleisbett, (3,14) Bank → Tür auf (3,15).
  */
@@ -81,6 +85,7 @@ export function tuerfelder(
   anzahl: number,
   frei: (x: number, y: number) => boolean = () => true,
   held?: Feld,
+  drin: (x: number, y: number) => boolean = () => false,
 ): Feld[] {
   const l = lageVon(f);
   const vor = { x: Math.round(Math.cos(l.winkel)), y: Math.round(Math.sin(l.winkel)) };
@@ -97,18 +102,45 @@ export function tuerfelder(
       ? Math.sign((held.x - l.x) * rechts.x + (held.y - l.y) * rechts.y)
       : 0;
   const zuerst = heldseite === 0 ? 1 : heldseite;
-  const versuche = TUER_SEITLICH.flatMap((d) =>
-    TUER_ENTLANG.flatMap((entlang) =>
-      [d * zuerst, -d * zuerst].map((seite) => ({ seite, entlang })),
-    ),
+  const gruppe = (v: Tuerversuch) =>
+    Array.from({ length: anzahl }, (_, i) => feld(v.seite, v.entlang + i - Math.floor(anzahl / 2)));
+  const draussen = (v: Tuerversuch) => gruppe(v).every((t) => !drin(t.x, t.y));
+  const versuche = tuerversuche(zuerst, Math.ceil(f.laenge / 2) + 1, draussen);
+  // Jedes Feld der Gruppe frei, nicht nur das erste (Hinweis des Verifizierers 21.12.2026: die
+  // dritte Person stand beim Morgenzug auf (11,3), an der Raststätte auf (138,20), beide gesperrt).
+  const tuer = versuche.find((v) => gruppe(v).every((t) => frei(t.x, t.y)) && draussen(v)) ??
+    versuche.find(draussen) ?? { seite: zuerst, entlang: 0 };
+  return gruppe(tuer);
+}
+
+/** Ein Türversuch: Seite (Felder quer, + rechts) und Versatz entlang des Wagens. */
+interface Tuerversuch {
+  readonly seite: number;
+  readonly entlang: number;
+}
+
+/**
+ * Reihenfolge der Türversuche: neben der Mitte und ein Stück entlang, beide Seiten; danach die
+ * freien Enden (vorn zuerst, `ende` Felder von der Mitte). Deckt der Wagen die bevorzugte Seite
+ * neben der Mitte ganz (Morgenzug über beiden Bahnsteigreihen), kommen ihre Enden vor der anderen
+ * Seite: Sonst stiege man hinter dem Zug auf den Sand aus (Spielfoto 19.12.2026).
+ */
+function tuerversuche(
+  zuerst: number,
+  ende: number,
+  draussen: (v: Tuerversuch) => boolean,
+): Tuerversuch[] {
+  const nah = TUER_SEITLICH.flatMap((d) =>
+    TUER_ENTLANG.flatMap((e) => [d * zuerst, -d * zuerst].map((seite) => ({ seite, entlang: e }))),
   );
-  const tuer = versuche.find((v) => {
-    const t = feld(v.seite, v.entlang);
-    return frei(t.x, t.y);
-  }) ?? { seite: zuerst, entlang: 0 };
-  return Array.from({ length: anzahl }, (_, i) =>
-    feld(tuer.seite, tuer.entlang + i - Math.floor(anzahl / 2)),
-  );
+  const enden = (seite: number) =>
+    TUER_SEITLICH.flatMap((d) =>
+      [ende, -ende, ende + 1, -ende - 1].map((e) => ({ seite: d * seite, entlang: e })),
+    );
+  const bedeckt = nah.filter((v) => Math.sign(v.seite) === zuerst).every((v) => !draussen(v));
+  return bedeckt
+    ? [...enden(zuerst), ...nah, ...enden(-zuerst)]
+    : [...nah, ...enden(zuerst), ...enden(-zuerst)];
 }
 
 /**

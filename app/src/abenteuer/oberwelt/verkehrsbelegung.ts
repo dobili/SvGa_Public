@@ -15,6 +15,7 @@
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
 import { VORGABEBILDER } from "./fahrzeugbogen";
+import { fusskoerper, type Rechteck } from "./fahrzeuggrundriss";
 import { fusskachel } from "./heldkoerper";
 import type { Belegt } from "./verkehr";
 import { geglaettet } from "./verkehrsbogen";
@@ -52,4 +53,20 @@ export function verkehrsbelegung(
     felder.add(`${f.x},${f.y}`);
   }
   return (x, y) => felder.has(`${x},${y}`) || belebung?.(x, y) === true;
+}
+
+/**
+ * Fußstreifen aller benannten, sichtbaren Figuren der Szene (auch Begleiter `gefolge:…`, ohne den
+ * Geist), wie in `verkehrsbelegung`: Kein Fahrzeug fährt mit seinem Grundriss in sie hinein
+ * (fahrzeugkoerper.ts, Befund des Autors 21.12.2026: Juno stand im fahrenden Bus). Der Held zählt
+ * mit seinem Körper selbst (fahrzeugkoerper.ts, heldkoerper).
+ */
+export function geschuetzteKoerper(szene: Phaser.Scene): Rechteck[] {
+  const aus: Rechteck[] = [];
+  for (const kind of szene.children.list) {
+    if (!(kind instanceof Phaser.GameObjects.Sprite) || !kind.name || !kind.visible) continue;
+    if (kind.alpha <= 0 || kind.name.startsWith("begleiter:")) continue;
+    aus.push(fusskoerper(kind));
+  }
+  return aus;
 }

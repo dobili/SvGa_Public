@@ -114,7 +114,7 @@
           "von": 6,
           "bis": 8,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [49, 16],
+          "feld": [49, 14],
           "tut": "steht"
         },
         {
@@ -122,7 +122,7 @@
           "von": 8,
           "bis": 12,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [49, 16],
+          "feld": [49, 14],
           "tut": "steht"
         },
         {
@@ -138,23 +138,23 @@
           "von": 13,
           "bis": 16,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [49, 16],
+          "feld": [49, 14],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 16,
           "bis": 21,
-          "karte": "wegMapleCedar.landstrasse",
-          "feld": [80, 14],
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [87, 13],
           "tut": "sitzt"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 0,
-          "karte": "wegMapleCedar.landstrasse",
-          "feld": [80, 14],
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [87, 13],
           "tut": "sitzt"
         },
         {
@@ -166,8 +166,8 @@
           "art": "nacht",
           "von": 3,
           "bis": 6,
-          "karte": "wegMapleCedar.landstrasse",
-          "feld": [80, 14],
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [87, 13],
           "tut": "sitzt"
         }
       ]
@@ -732,8 +732,8 @@
           "von": 18,
           "bis": 21,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [81, 14],
-          "tut": "sitzt"
+          "feld": [81, 13],
+          "tut": "steht"
         },
         {
           "art": "zuhause",
@@ -1019,7 +1019,7 @@
           "von": 12,
           "bis": 15,
           "karte": "mapleFalls.aussen",
-          "feld": [46, 26],
+          "feld": [46, 27],
           "tut": "steht"
         },
         {
@@ -1300,7 +1300,7 @@
           "von": 11,
           "bis": 14,
           "karte": "mapleFalls.aussen",
-          "feld": [44, 26],
+          "feld": [44, 27],
           "tut": "steht"
         },
         {
@@ -2309,7 +2309,7 @@
           "von": 12,
           "bis": 13,
           "karte": "crossroads.aussen",
-          "feld": [13, 21],
+          "feld": [13, 20],
           "tut": "steht"
         },
         {
@@ -2637,7 +2637,7 @@
           "von": 7,
           "bis": 8,
           "karte": "desertSprings.aussen",
-          "feld": [4, 18],
+          "feld": [2, 17],
           "tut": "steht"
         },
         {
@@ -3021,13 +3021,19 @@
     "gegnerin": {
       "ort": "wegMapleCedar",
       "kind": true,
+      "fest_auf": [
+        {
+          "wenn": "nicht niaAmRand und stunde >= 7 und stunde < 18",
+          "karte": "wegMapleCedar.landstrasse"
+        }
+      ],
       "bloecke": [
         {
           "art": "arbeit",
           "von": 7,
           "bis": 12,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [82, 15],
+          "feld": [82, 17],
           "tut": "steht"
         },
         {
@@ -3043,7 +3049,7 @@
           "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [82, 15],
+          "feld": [82, 17],
           "tut": "steht"
         },
         {
@@ -4013,7 +4019,7 @@
           "von": 6,
           "bis": 10,
           "karte": "wegIronwoodSilicon.glasbruecke",
-          "feld": [66, 8],
+          "feld": [69, 8],
           "tut": "steht"
         },
         {
@@ -4021,7 +4027,7 @@
           "von": 10,
           "bis": 18,
           "karte": "wegIronwoodSilicon.glasbruecke",
-          "feld": [66, 8],
+          "feld": [69, 8],
           "tut": "steht"
         },
         {
@@ -4690,7 +4696,7 @@
           "von": 15,
           "bis": 17,
           "karte": "mapleFalls.aussen",
-          "feld": [4, 26],
+          "feld": [3, 26],
           "tut": "steht",
           "blick": "oben"
         },
@@ -5380,7 +5386,7 @@
           "von": 6,
           "bis": 10,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [6, 14],
+          "feld": [6, 13],
           "tut": "steht"
         },
         {
@@ -5388,15 +5394,15 @@
           "von": 10,
           "bis": 13,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [6, 14],
+          "feld": [6, 13],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 13,
           "bis": 14,
-          "karte": "wegMapleCedar.landstrasse",
-          "feld": [81, 14],
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [86, 13],
           "tut": "sitzt"
         },
         {
@@ -5404,7 +5410,7 @@
           "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [6, 14],
+          "feld": [6, 13],
           "tut": "steht"
         },
         {
@@ -7362,7 +7368,7 @@
           "von": 19,
           "bis": 22,
           "karte": "desertSprings.aussen",
-          "feld": [37, 19],
+          "feld": [37, 20],
           "tut": "steht"
         },
         {
@@ -7703,7 +7709,7 @@
           "von": 12,
           "bis": 14,
           "karte": "capitalArena.innenstadt",
-          "feld": [9, 33],
+          "feld": [9, 32],
           "tut": "steht"
         },
         {
@@ -7825,7 +7831,7 @@
           "von": 12,
           "bis": 14,
           "karte": "capitalArena.innenstadt",
-          "feld": [29, 33],
+          "feld": [29, 32],
           "tut": "steht"
         },
         {

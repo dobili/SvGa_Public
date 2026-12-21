@@ -7626,7 +7626,7 @@
      "name": "hilfssheriff",
      "type": "statist",
      "x": 640,
-     "y": 272,
+     "y": 288,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7635,12 +7635,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "40,17"
+       "value": "40,18"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "46,17"
+       "value": "46,18"
       },
       {
        "name": "tun",

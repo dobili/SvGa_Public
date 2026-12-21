@@ -15844,7 +15844,7 @@
      "name": "radfahrerin",
      "type": "statist",
      "x": 336,
-     "y": 496,
+     "y": 464,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15853,12 +15853,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "21,31"
+       "value": "21,29"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "21,31"
+       "value": "21,29"
       },
       {
        "name": "tun",

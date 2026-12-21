@@ -10243,7 +10243,7 @@
      "name": "anhalterin",
      "type": "statist",
      "x": 64,
-     "y": 320,
+     "y": 288,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -10262,12 +10262,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "2,20"
+       "value": "2,18"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "5,20"
+       "value": "5,18"
       },
       {
        "name": "sagt",

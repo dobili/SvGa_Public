@@ -20,8 +20,13 @@ const VARIABLEN = {
   muenzenErklaert: true,
   staerkeErklaert: true,
 };
-/** Lange freie Reihen: draußen vor dem Haus, innen im Clubraum. */
-const DRAUSSEN = { karte: "mapleFalls.aussen", x: 29, y: 25, richtung: "rechts" };
+/**
+ * Lange freie Reihen: draußen am Flussweg (weit weg von Fahrbahn und Laufwegen), innen im Clubraum.
+ * Vorher lief der Test vor dem Haus in Maple Falls auf Reihe 25; das ist die Fahrbahn der Autos.
+ * Seit die Wagen nicht mehr vor Figuren festhängen (Figuren vom Fahrweg, 21.12.2026), fuhren sie
+ * dort durch und hielten den Helden zufällig auf (0 oder 1 Feld statt mehrerer).
+ */
+const DRAUSSEN = { karte: "wegMapleCedar.flussweg", x: 20, y: 6, richtung: "rechts" };
 const INNEN = { karte: "mapleFalls.clubraum", x: 3, y: 13, richtung: "rechts" };
 
 async function kachelX(seite: Page): Promise<number> {

@@ -136,7 +136,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       einer Karte mit Schieber, „Was ist das?“ an einem Objekt, dann „An den Chat schicken“. Auf
       dem Handy: Karte mit zwei Fingern zoomen, Pin setzen und lesen. Fehlt im Reiter der Editor
       („Editordaten fehlen“), hat der Cloudflare-Bau kein Python; dann melde ich mich.
-- [ ] N3525. **Fahrzeuge: nicht mehr hindurch, Warten am Endpunkt (0.4.12, nur Beta):** Durch
+- [ ] N3525. **Fahrzeuge: nicht mehr hindurch, Warten am Endpunkt (0.4.13, nur Beta):** Durch
       Autos, Busse und Züge kommst du aus keiner Richtung mehr, egal ob sie fahren oder stehen,
       zu Fuß und auf dem Rad. Gesperrt ist die Fläche, auf der das Fahrzeug steht; hinter einem
       Bus kannst du verdeckt stehen. Ein Auto, das auf dich zufährt, hält an und wartet. Am Ende

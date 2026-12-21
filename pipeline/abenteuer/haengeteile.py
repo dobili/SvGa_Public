@@ -24,14 +24,13 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from pipeline.abenteuer.heldtiefe import HAENGEWORTE
 from pipeline.abenteuer.proportionen import lade_katalog
 from pipeline.abenteuer.tagesablauf import Karten
 
 WURZEL = Path(__file__).resolve().parents[2]
 DECKRAHMEN = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "deckrahmen.json"
 
-#: Namensteile der Hängeteile im Katalog.
-HAENGEWORTE = ("Lichterkette", "Banner", "Wimpel", "Girlande")
 #: Namensteile der Träger (Laternen, Masten, Pfosten).
 TRAEGERWORTE = ("laterne", "mast", "pfosten", "pfahl", "stange")
 #: Größter Abstand zweier Kettenstücke, die als verbunden gelten (Pixel waagrecht, senkrecht).

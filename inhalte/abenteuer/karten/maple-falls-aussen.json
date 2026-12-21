@@ -8602,7 +8602,7 @@
      "id": 22,
      "name": "mutterAussen",
      "type": "figur",
-     "x": 80,
+     "x": 32,
      "y": 384,
      "width": 16,
      "height": 16,
@@ -8621,7 +8621,7 @@
      "name": "brieftraegerin",
      "type": "statist",
      "x": 96,
-     "y": 384,
+     "y": 448,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -8640,12 +8640,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "6,24"
+       "value": "6,28"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "30,24"
+       "value": "30,28"
       },
       {
        "name": "sagt",

@@ -1425,7 +1425,7 @@
     {
       "name": "vogelbeobachterin",
       "typ": "statist",
-      "feld": [48, 18],
+      "feld": [48, 19],
       "eigenschaften": {
         "tun": "beobachtet den Reiher durchs Fernglas",
         "wann": "morgen",
@@ -1435,7 +1435,7 @@
     {
       "name": "picknickVater",
       "typ": "statist",
-      "feld": [70, 16],
+      "feld": [70, 17],
       "eigenschaften": {
         "tun": "packt den Picknickkorb aus",
         "wann": "tag",

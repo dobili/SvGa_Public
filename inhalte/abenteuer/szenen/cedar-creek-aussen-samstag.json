@@ -1342,7 +1342,7 @@
     {
       "name": "bibliothekarin",
       "typ": "statist",
-      "feld": [29, 19],
+      "feld": [27, 19],
       "eigenschaften": {
         "tun": "macht Pause vor der Bibliothek",
         "wann": "tag",
@@ -1419,24 +1419,24 @@
     {
       "name": "mutterMitKinderwagen",
       "typ": "statist",
-      "feld": [29, 23],
+      "feld": [29, 24],
       "eigenschaften": {
         "tun": "schiebt einen Kinderwagen",
         "wann": "tag",
-        "von": "29,23",
-        "bis": "10,23"
+        "von": "29,24",
+        "bis": "10,24"
       }
     },
     {
       "name": "radfahrer",
       "typ": "statist",
-      "feld": [1, 20],
+      "feld": [1, 3],
       "eigenschaften": {
         "tun": "fährt mit dem Rad durch den Ort",
         "wann": "tag",
-        "von": "1,20",
+        "von": "1,3",
         "bis": "58,8",
-        "weg": "1,20 49,20 49,8 58,8",
+        "weg": "1,3 41,3 41,8 58,8",
         "wegart": "durch"
       }
     },

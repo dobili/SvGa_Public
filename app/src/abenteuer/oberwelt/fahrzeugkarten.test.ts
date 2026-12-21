@@ -52,71 +52,6 @@ const ARTEN = ["bus", "pkw", "zug"] as const;
 const privat = process.env.ABENTEUER_PRIVAT ?? "";
 const fahrzeugordner = join(privat, "fahrzeuge");
 const inhalte = new URL("../../../../inhalte/abenteuer/", import.meta.url);
-/**
- * Bekannte Figuren im Fahrweg („karte route figur“, Stand 21.12.2026): Karteninhalte, die S2 oder
- * der Hauptchat ein Feld vom Fahrweg rücken oder mit einer Bedingung versehen (S4 fasst Karten nicht
- * an). Bis dahin hält dort jeder Wagen an. Die Liste schrumpft nur.
- */
-const OFFEN = new Set<string>([
-  "cedar-creek-aussen bus statist:bibliothekarin",
-  "cedar-creek-aussen bus statist:mutterMitKinderwagen",
-  "cedar-creek-aussen bus statist:radfahrer",
-  "cedar-creek-aussen-samstag bus statist:bibliothekarin",
-  "cedar-creek-aussen-samstag bus statist:mutterMitKinderwagen",
-  "cedar-creek-aussen-samstag bus statist:radfahrer",
-  "crossroads-aussen fernbusFahrt figur:tamsin",
-  "crossroads-aussen fernbusFahrt statist:anhalterin",
-  "crossroads-aussen-gatter-offen fernbusFahrt figur:tamsin",
-  "crossroads-aussen-gatter-offen fernbusFahrt statist:anhalterin",
-  "desert-springs-aussen vonDerTankstelle statist:hilfssheriff",
-  "desert-springs-aussen-meisterschaft vonDerTankstelle statist:hilfssheriff",
-  "maple-falls-aussen schwarzerWagen figur:mutterAussen",
-  "maple-falls-aussen schwarzerWagen statist:brieftraegerin",
-  "maple-falls-aussen wendeschleife figur:mutterAussen",
-  "maple-falls-aussen wendeschleife statist:brieftraegerin",
-  "port-delacroix-aussen zumHafen statist:kehrerin",
-  "port-delacroix-aussen-musikhaus-neu zumHafen statist:kehrerin",
-  "weg-desert-summit-bergstrasse serpentine:gegen statist:radfahrerin",
-  "weg-ironwood-silicon-glasbruecke autobahnSuedBusse figur:kiki",
-  "weg-maple-cedar-flussweg flussstrasseOst statist:picknickVater",
-  "weg-maple-cedar-flussweg flussstrasseOst statist:vogelbeobachterin",
-  "weg-maple-cedar-flussweg flussstrasseWest statist:picknickVater",
-  "weg-maple-cedar-landstrasse landstrasseOst figur:ada",
-  "weg-maple-cedar-landstrasse landstrasseOst statist:bauer",
-  "weg-maple-cedar-landstrasse landstrasseOst statist:radfahrer",
-  "weg-maple-cedar-landstrasse landstrasseWest figur:gegnerin",
-  "weg-maple-cedar-landstrasse landstrasseWest figur:pratt",
-  "weg-maple-cedar-landstrasse landstrasseWest figur:wanderer",
-  "weg-maple-cedar-landstrasse landstrasseWest statist:bauer",
-  "weg-maple-cedar-landstrasse landstrasseWest statist:radfahrer",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseOst figur:ada",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseOst statist:bauer",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseOst statist:radfahrer",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseOst statist:wanderin",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseWest figur:gegnerin",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseWest figur:pratt",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseWest figur:wanderer",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseWest statist:bauer",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer landstrasseWest statist:radfahrer",
-  "weg-maple-cedar-landstrasse-gatter-offen landstrasseOst figur:ada",
-  "weg-maple-cedar-landstrasse-gatter-offen landstrasseOst statist:bauer",
-  "weg-maple-cedar-landstrasse-gatter-offen landstrasseOst statist:radfahrer",
-  "weg-maple-cedar-landstrasse-gatter-offen landstrasseWest figur:gegnerin",
-  "weg-maple-cedar-landstrasse-gatter-offen landstrasseWest figur:pratt",
-  "weg-maple-cedar-landstrasse-gatter-offen landstrasseWest figur:wanderer",
-  "weg-maple-cedar-landstrasse-gatter-offen landstrasseWest statist:bauer",
-  "weg-maple-cedar-landstrasse-gatter-offen landstrasseWest statist:radfahrer",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseOst figur:ada",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseOst statist:bauer",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseOst statist:radfahrer",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseOst statist:wanderin",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseWest figur:gegnerin",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseWest figur:pratt",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseWest figur:wanderer",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseWest statist:bauer",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer landstrasseWest statist:radfahrer",
-]);
-
 /** Bögen aus dem Paket, ihre Pixel je Spalte in PIXEL (Schlüssel „b:teil|spalte“). */
 async function ladeBoegen(): Promise<Record<string, Fahrzeugbild>> {
   const boegen: Record<string, Fahrzeugbild> = {};
@@ -287,9 +222,8 @@ it.skipIf(!privat || !existsSync(fahrzeugordner))(
       }
     }
     expect(tueren).toEqual([]);
-    expect([...weg].filter((b) => !OFFEN.has(b)).sort()).toEqual([]);
-    // Die Liste schrumpft nur: Behobenes kommt heraus.
-    expect([...OFFEN].filter((b) => !weg.has(b)).sort()).toEqual([]);
+    // Die Liste OFFEN ist seit dem 21.12.2026 leer (S2 hat alle Figuren vom Fahrweg gerückt).
+    expect([...weg].sort()).toEqual([]);
   },
   120_000,
 );

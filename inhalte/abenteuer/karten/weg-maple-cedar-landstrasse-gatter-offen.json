@@ -11068,7 +11068,7 @@
      "name": "pratt",
      "type": "figur",
      "x": 96,
-     "y": 224,
+     "y": 208,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11079,7 +11079,7 @@
      "name": "wanderer",
      "type": "figur",
      "x": 1072,
-     "y": 224,
+     "y": 272,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11090,7 +11090,7 @@
      "name": "gegnerin",
      "type": "figur",
      "x": 1312,
-     "y": 240,
+     "y": 272,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11108,7 +11108,7 @@
      "name": "ada",
      "type": "figur",
      "x": 784,
-     "y": 256,
+     "y": 224,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11137,7 +11137,7 @@
      "name": "bauer",
      "type": "statist",
      "x": 480,
-     "y": 192,
+     "y": 144,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11146,12 +11146,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "30,12"
+       "value": "30,9"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "35,12"
+       "value": "35,9"
       },
       {
        "name": "bild",
@@ -11175,7 +11175,7 @@
      "name": "radfahrer",
      "type": "statist",
      "x": 976,
-     "y": 240,
+     "y": 304,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11184,17 +11184,17 @@
       {
        "name": "von",
        "type": "string",
-       "value": "61,15"
+       "value": "61,19"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "74,15"
+       "value": "74,19"
       },
       {
        "name": "tun",
        "type": "string",
-       "value": "überholt auf der Straße"
+       "value": "radelt neben der Landstraße entlang"
       },
       {
        "name": "wann",

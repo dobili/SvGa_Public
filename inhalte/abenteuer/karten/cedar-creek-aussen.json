@@ -9802,7 +9802,7 @@
      "id": 49,
      "name": "bibliothekarin",
      "type": "statist",
-     "x": 464,
+     "x": 432,
      "y": 304,
      "width": 16,
      "height": 16,
@@ -10034,7 +10034,7 @@
      "name": "mutterMitKinderwagen",
      "type": "statist",
      "x": 464,
-     "y": 368,
+     "y": 384,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -10053,12 +10053,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "29,23"
+       "value": "29,24"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "10,23"
+       "value": "10,24"
       }
      ]
     },
@@ -10067,7 +10067,7 @@
      "name": "radfahrer",
      "type": "statist",
      "x": 16,
-     "y": 320,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -10086,7 +10086,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "1,20"
+       "value": "1,3"
       },
       {
        "name": "bis",
@@ -10096,7 +10096,7 @@
       {
        "name": "weg",
        "type": "string",
-       "value": "1,20 49,20 49,8 58,8"
+       "value": "1,3 41,3 41,8 58,8"
       },
       {
        "name": "wegart",

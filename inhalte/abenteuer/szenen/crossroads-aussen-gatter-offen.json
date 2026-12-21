@@ -1243,7 +1243,7 @@
     },
     {
       "name": "tamsin",
-      "feld": [15, 21],
+      "feld": [15, 20],
       "blick": "links"
     }
   ],
@@ -1463,12 +1463,12 @@
     {
       "name": "anhalterin",
       "typ": "statist",
-      "feld": [4, 21],
+      "feld": [4, 20],
       "eigenschaften": {
-        "tun": "hält ein Pappschild mit „Capital“ hoch",
+        "tun": "winkt am Straßenrand mit einem Pappschild „Capital“",
         "wann": "tag",
-        "von": "2,21",
-        "bis": "5,21",
+        "von": "2,20",
+        "bis": "5,20",
         "sagt": "statist.crossroads.aussen.anhalterin"
       }
     }

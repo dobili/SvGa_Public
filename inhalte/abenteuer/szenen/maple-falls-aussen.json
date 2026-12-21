@@ -1562,7 +1562,7 @@
     },
     {
       "name": "mutterAussen",
-      "feld": [5, 24],
+      "feld": [2, 24],
       "blick": "links"
     }
   ],
@@ -1570,12 +1570,12 @@
     {
       "name": "brieftraegerin",
       "typ": "statist",
-      "feld": [6, 24],
+      "feld": [6, 28],
       "eigenschaften": {
         "tun": "trägt Briefe aus",
         "wann": "morgen",
-        "von": "6,24",
-        "bis": "30,24",
+        "von": "6,28",
+        "bis": "30,28",
         "sagt": "statist.mapleFalls.aussen.brieftraegerin"
       }
     },

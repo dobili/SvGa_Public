@@ -41,13 +41,17 @@ GEPRUEFT: dict[str, str] = {
     "abschied:cedarCreek.coachCedar:cedar-creek-aussen.zedernwald": (
         "Steht nur bis zur Ankunft des Teams (wenn: nicht teamAngekommen), lange vor dem Aufbruch."
     ),
-    "abschied:cedarCreek.samCedar:cedar-creek-aussen.zedernwald": (
-        "Sam kommt nur in der Herbst-Bildfolge vor (Zeitbrücke B8, Clubraum in Maple Falls); er "
-        "verabschiedet sich hier nicht."
+    "ort:cedarCreek.maeSteg:cedar-creek-aussen.ende_akt1_bus": (
+        "Herbst-Bildfolge (Zeitbrücke B8) unter Szenenbildern nach der Heimfahrt: Der Clubraum ist der in "
+        "Maple Falls, nicht ein Ort am Steg; seit 20.12.2026 hier statt am Waldweg (Zeitereignisse)."
     ),
-    "abschied:cedarCreek.samBibliothek:cedar-creek-aussen.zedernwald": (
-        "Sam kommt nur in der Herbst-Bildfolge vor (Zeitbrücke B8, Clubraum in Maple Falls); er "
-        "verabschiedet sich hier nicht."
+    "ort:cedarCreek.dexSteg:cedar-creek-aussen.ende_akt1_bus": (
+        "Herbst-Bildfolge (Zeitbrücke B8) unter Szenenbildern nach der Heimfahrt: Der Clubraum ist der in "
+        "Maple Falls, nicht ein Ort am Steg; seit 20.12.2026 hier statt am Waldweg (Zeitereignisse)."
+    ),
+    "ort:cedarCreek.okaforSteg:cedar-creek-aussen.ende_akt1_bus": (
+        "Herbst-Bildfolge (Zeitbrücke B8) unter Szenenbildern nach der Heimfahrt: Der Clubraum ist der in "
+        "Maple Falls, nicht ein Ort am Steg; seit 20.12.2026 hier statt am Waldweg (Zeitereignisse)."
     ),
     "abschied:cedarCreek.coachBibliothek:cedar-creek-aussen.zedernwald": (
         "Steht nur bis zur Nadel von Cedar Creek (wenn: nadelCedarCreek == 0), vor dem Aufbruch."

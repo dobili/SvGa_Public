@@ -13,6 +13,8 @@
  * - `sekunden`: so viel freie Spielzeit, solange `wenn` gilt.
  * - `klang` (optional): Klang aus dem Paket (spiel/klang), kurz vor dem Dialog.
  * - `karte` (optional, Wunsch von S2): nur auf dieser Karte zählen und auslösen.
+ * - `orte` (optional, Befund des Autors 20.12.2026): nur auf Karten dieser Orte (Teil der Kennung vor
+ *   dem Punkt). Mamas Anruf „Ich fahr hin, ich hol dich ab“ kam sonst, als {held} schon in Ironwood war.
  *
  * Frei heißt wie bei den Blickpunkten: Karte sichtbar, kein Fenster (Dialog, Partie, Menü, Laden,
  * Reise), keine Meldung, kein Warten, kein Eingangsdialog, keine offene Rückmeldung. Die Zählung
@@ -42,6 +44,7 @@ export interface Zeitbruecke {
   readonly sekunden: number;
   readonly klang?: string | null;
   readonly karte?: string;
+  readonly orte?: readonly string[];
 }
 
 /** Gezählte freie Spielzeit je Kennung (ms). */
@@ -58,7 +61,8 @@ function istZeitbruecke(wert: unknown): wert is Zeitbruecke {
     typeof z.sekunden === "number" &&
     z.sekunden > 0 &&
     klangOk &&
-    (z.karte === undefined || typeof z.karte === "string")
+    (z.karte === undefined || typeof z.karte === "string") &&
+    (z.orte === undefined || (Array.isArray(z.orte) && z.orte.every((o) => typeof o === "string")))
   );
 }
 
@@ -72,9 +76,10 @@ export function liesZeitbruecken(roh: unknown): readonly Zeitbruecke[] {
   return Array.isArray(liste) ? liste.filter(istZeitbruecke) : [];
 }
 
-/** Gilt die Brücke hier und jetzt (Bedingung erfüllt, richtige Karte)? */
+/** Gilt die Brücke hier und jetzt (Bedingung erfüllt, richtige Karte, richtiger Ort)? */
 export function brueckeGilt(b: Zeitbruecke, karte: string, variablen: Variablen): boolean {
-  return (b.karte === undefined || b.karte === karte) && erfuellt(b.wenn, variablen);
+  const ortOk = b.orte === undefined || b.orte.includes(karte.split(".")[0] ?? "");
+  return (b.karte === undefined || b.karte === karte) && ortOk && erfuellt(b.wenn, variablen);
 }
 
 /**

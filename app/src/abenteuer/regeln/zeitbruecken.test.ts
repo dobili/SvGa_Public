@@ -65,6 +65,22 @@ describe("Zeitbrücken", () => {
     expect(faelligeBruecke({ wardWoche: 60_000 }, [WARD], "summitCity.huette", vars)).toBe(WARD);
   });
 
+  it("mit Orten: zählt und löst nur auf Karten dieser Orte aus (Befund 20.12.2026)", () => {
+    const daheim: Zeitbruecke = { ...JOE, orte: ["mapleFalls"] };
+    const imWerk = { ...FREI, karte: "ironwood.umkleide" };
+    expect(brueckentakt({}, [daheim], imWerk, 250)).toEqual({});
+    expect(brueckentakt({}, [daheim], { ...FREI, karte: "mapleFalls.park" }, 250)).toEqual({
+      joeRuftAn: 250,
+    });
+    expect(
+      faelligeBruecke({ joeRuftAn: 60_000 }, [daheim], "ironwood.aussen", NACH_STUDIENTAGEN),
+    ).toBe(null);
+    expect(
+      faelligeBruecke({ joeRuftAn: 60_000 }, [daheim], "mapleFalls.aussen", NACH_STUDIENTAGEN),
+    ).toBe(daheim);
+    expect(liesZeitbruecken({ eintraege: [{ ...JOE, orte: [3] }] })).toEqual([]);
+  });
+
   it("beginnt nach dem Auslösen von vorn", () => {
     expect(nachBruecke({ joeRuftAn: 60_000, andere: 5 }, "joeRuftAn")).toEqual({
       joeRuftAn: 0,

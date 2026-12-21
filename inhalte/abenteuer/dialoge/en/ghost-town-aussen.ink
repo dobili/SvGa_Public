@@ -67,7 +67,9 @@ VAR steinZeile = ""
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38 (006-023)): Ankunft war um 22 Uhr bei Nacht, der Text und das Zwischenbild am Grab erzählen den Tag; die Uhr springt auf den Tag.
 You sleep one night under the open sky and set off early. #sprecher:erzaehler
 With every mile everything grows paler. The red of the earth, the green of the bushes, the blue of the sky. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
-Look. It looks like an old photo. #sprecher:juno #stimmung:ueberrascht
+// Zeitereignisse (20.12.2026, zeitereignis-lauf.cjs): Wer Ghost Town erst nach dem Abschied erreicht, kommt
+// allein (Juno begleitet nur bis abschiedGesehen, orte.json ghostTown.begleiter); dann spricht sie nicht.
+{not abschiedGesehen:Look. It looks like an old photo. #sprecher:juno #stimmung:ueberrascht}
 The town arrives without a sign. Houses of planks the weather has turned silver. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Der Balkon im Bild ist gerade (Bildwunsch abgesacktes Balkonende notiert).
 A saloon with a balcony sagging down on one side. #sprecher:erzaehler #schwenk:gt7SaloonFassade

@@ -142,8 +142,10 @@ You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 ~ angesprochen = true
 -> juno_trifft
 
+// Befund des Autors (20.12.2026 abends): Die Brücke lief auf der Landstraße, Juno sprach außer Bild.
+// Seitdem zählt sie nur auf mapleFalls.aussen (zeitbruecken.json „karte“); Juno kommt zum Helden.
 === angeln_einladung ===
-Juno holds out her phone. A message from Sam. #sprecher:erzaehler
+Juno holds out her phone. A message from Sam. #sprecher:erzaehler #gehe:juno>held
 “You two coming to the river? My grandpa has two spare rods. I need someone who can keep quiet.” #sprecher:erzaehler
 I can keep quiet. If I want to. #sprecher:juno #stimmung:lacht
 * [“We're coming.”]

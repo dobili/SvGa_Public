@@ -66,9 +66,11 @@ VAR steinZeile = ""
 ~ ankunftGhostTownGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38 (006-023)): Ankunft war um 22 Uhr bei Nacht, der Text und das Zwischenbild am Grab erzählen den Tag; die Uhr springt auf den Tag.
 // Zeitbrücken (9.12.2026, uhrfolge „sprung“): Die Nacht wird erzählt.
-Ihr schlaft eine Nacht unter freiem Himmel und brecht früh auf. #sprecher:erzaehler
+// Zeitereignisse (20.12.2026, zeitereignis-lauf.cjs): Wer Ghost Town erst nach dem Abschied erreicht, kommt
+// allein (Juno begleitet nur bis abschiedGesehen, orte.json ghostTown.begleiter); dann spricht sie nicht.
+{abschiedGesehen:Du schläfst eine Nacht unter freiem Himmel und brichst früh auf.|Ihr schlaft eine Nacht unter freiem Himmel und brecht früh auf.} #sprecher:erzaehler
 Mit jedem Kilometer wird alles blasser. Das Rot der Erde, das Grün der Büsche, das Blau am Himmel. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
-Guck mal. Es sieht aus wie ein altes Foto. #sprecher:juno #stimmung:ueberrascht
+{not abschiedGesehen:Guck mal. Es sieht aus wie ein altes Foto. #sprecher:juno #stimmung:ueberrascht}
 Die Stadt kommt ohne Schild. Häuser aus Brettern, die das Wetter silbern gemacht hat. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Das Bild saloon_fassade_abgesackt (S3) zeigt den abgesackten Balkon.
 Ein Saloon mit einem Balkon, der an einer Seite herunterhängt. #sprecher:erzaehler #schwenk:gt7SaloonFassade

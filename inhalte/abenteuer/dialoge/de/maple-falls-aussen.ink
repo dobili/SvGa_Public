@@ -150,8 +150,11 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 // Probedurchlauf 11.12.2026: Der Zielpfeil zeigt nach Ironwood, die Brücke löst deshalb oft unterwegs
 // aus (Zedernpfad). Früher ging es danach nach Hause zurück und der Weg begann von vorn; jetzt
 // nennt der Samstag keinen Ort und geht gleich in juno_fahrrad über (Zug nach Riverton).
+// Befund des Autors (20.12.2026 abends): Die Brücke lief auf der Landstraße, Juno sprach außer Bild.
+// Seitdem zählt sie nur auf mapleFalls.aussen (zeitbruecken.json „karte“), wo Juno in dieser Zeit
+// steht; sie kommt zum Helden (#gehe:juno>held). Prüfung: zeitereignis.py und zeitereignis-lauf.cjs.
 === angeln_einladung ===
-Juno hält dir ihr Telefon hin. Eine Nachricht von Sam. #sprecher:erzaehler
+Juno hält dir ihr Telefon hin. Eine Nachricht von Sam. #sprecher:erzaehler #gehe:juno>held
 „Kommt ihr mit an den Fluss? Mein Opa hat zwei Angeln übrig. Ich brauch jemanden, der still sein kann.“ #sprecher:erzaehler
 Still sein kann ich. Wenn ich will. #sprecher:juno #stimmung:lacht
 * [„Wir kommen.“]

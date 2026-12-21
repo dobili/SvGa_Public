@@ -1570,12 +1570,12 @@
     {
       "name": "brieftraegerin",
       "typ": "statist",
-      "feld": [6, 28],
+      "feld": [6, 24],
       "eigenschaften": {
         "tun": "trägt Briefe aus",
         "wann": "morgen",
-        "von": "6,28",
-        "bis": "30,28",
+        "von": "6,24",
+        "bis": "30,24",
         "sagt": "statist.mapleFalls.aussen.brieftraegerin"
       }
     },

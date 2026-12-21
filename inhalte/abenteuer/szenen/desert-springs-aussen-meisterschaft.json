@@ -1004,10 +1004,10 @@
     {
       "name": "hilfssheriff",
       "typ": "statist",
-      "feld": [40, 18],
+      "feld": [40, 17],
       "eigenschaften": {
-        "von": "40,18",
-        "bis": "46,18",
+        "von": "40,17",
+        "bis": "46,17",
         "tun": "dreht seine Runde auf dem Gehweg",
         "wann": "tag",
         "sagt": "statist.desertSprings.aussen.hilfssheriff"

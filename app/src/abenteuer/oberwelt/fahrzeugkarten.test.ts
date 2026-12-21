@@ -121,21 +121,74 @@ function attrappe(boegen: Record<string, Fahrzeugbild>): never {
   return { textures } as never;
 }
 
-/** Figuren und Statisten der Karte mit ihrem Feld (Objekte 16 × 16 ohne gid). */
-function figuren(karte: Tiledkarte): { name: string; x: number; y: number }[] {
-  const objekte = karte.layers.flatMap((e) => e.objects ?? []) as {
-    type?: string;
-    name?: string;
-    x?: number;
-    y?: number;
-  }[];
-  return objekte
-    .filter((o) => o.type === "figur" || o.type === "statist")
-    .map((o) => ({
-      name: `${o.type}:${o.name}`,
-      x: Math.floor((o.x ?? 0) / K),
-      y: Math.floor((o.y ?? 0) / K),
-    }));
+type Platz = { name: string; x: number; y: number };
+type Objekt = {
+  type?: string;
+  name?: string;
+  x?: number;
+  y?: number;
+  properties?: { name: string; value: unknown }[];
+};
+const feldAus = (t: string): [number, number] => t.split(",").map(Number) as [number, number];
+
+/**
+ * Standplätze der Karte (Klarstellung des Autors, 21.12.2026: nur wer dauerhaft auf dem Fahrweg
+ * steht, hält den Verkehr auf; wer eine Straße kreuzt, darf sie kreuzen, das Auto wartet kurz):
+ * Figuren auf ihrem Szenenfeld, Statisten ohne Laufweg (oder von gleich bis) auf ihrem Feld, Halte
+ * eines Laufwegs (`halt`, laufweg.ts) und Stationen der Tagesabläufe auf dieser Karte. Laufstrecken
+ * und die kurzen Pausen an ihren Enden zählen nicht.
+ */
+function standplaetze(karte: Tiledkarte, stationen: readonly Platz[]): Platz[] {
+  const objekte = karte.layers.flatMap((e) => e.objects ?? []) as Objekt[];
+  const aus: Platz[] = [...stationen];
+  for (const o of objekte.filter((o) => o.type === "figur" || o.type === "statist")) {
+    const e = (n: string) => o.properties?.find((p) => p.name === n)?.value as string | undefined;
+    const name = `${o.type}:${o.name}`;
+    const von = e("von");
+    const laeuft =
+      o.type === "statist" && (e("weg") !== undefined || (von !== undefined && von !== e("bis")));
+    if (!laeuft) aus.push({ name, x: Math.floor((o.x ?? 0) / K), y: Math.floor((o.y ?? 0) / K) });
+    for (const h of (e("halt") ?? "").split(" ").filter(Boolean)) {
+      const [x, y] = feldAus(h.split(":")[0] ?? "");
+      aus.push({ name: `${name}@halt`, x, y });
+    }
+  }
+  return aus;
+}
+
+/** Kartendatei (ohne .json) → Kennung, auch für jede Fassung aus `zustaende` (orte.json). */
+function kennungen(): Map<string, string> {
+  const orte = JSON.parse(readFileSync(new URL("orte.json", inhalte), "utf8")) as {
+    orte: { karten: { kennung: string; datei: string; zustaende?: Record<string, string> }[] }[];
+  };
+  const datei = (d: string) => d.replace(/^karten\//, "").replace(/\.json$/, "");
+  const m = new Map<string, string>();
+  for (const k of orte.orte.flatMap((o) => o.karten)) {
+    m.set(datei(k.datei), k.kennung);
+    for (const d of Object.values(k.zustaende ?? {})) m.set(datei(d), k.kennung);
+  }
+  return m;
+}
+
+/** Stationen der Tagesabläufe je Kartenkennung („ablauf:person“). */
+function stationen(): Map<string, Platz[]> {
+  const t = JSON.parse(readFileSync(new URL("tagesablaeufe.json", inhalte), "utf8")) as {
+    figuren: Record<string, { bloecke?: { karte?: string; feld?: [number, number] }[] }>;
+  };
+  const m = new Map<string, Platz[]>();
+  for (const [person, a] of Object.entries(t.figuren))
+    for (const b of a.bloecke ?? []) {
+      if (!b.karte || !b.feld) continue;
+      const liste = m.get(b.karte) ?? [];
+      if (
+        !liste.some(
+          (p) => p.name === `ablauf:${person}` && p.x === b.feld?.[0] && p.y === b.feld?.[1],
+        )
+      )
+        liste.push({ name: `ablauf:${person}`, x: b.feld[0], y: b.feld[1] });
+      m.set(b.karte, liste);
+    }
+  return m;
 }
 
 const fuss = (x: number, y: number) => fusskoerper({ x: (x + MITTE) * K, y: (y + MITTE) * K });
@@ -157,7 +210,7 @@ interface Fahrt {
  * Figuren im überstrichenen Grundriss („karte route figur“). Wer im Grundriss am eigenen Halt steht,
  * zählt bis zum Halt nicht (ohneGaesteAmHalt, wie im Spiel).
  */
-function imFahrweg(fahrt: Fahrt, leute: ReturnType<typeof figuren>): string[] {
+function imFahrweg(fahrt: Fahrt, leute: readonly Platz[]): string[] {
   const { karte, route, f, halt, grundrisse } = fahrt;
   const gaeste = halt === null ? [] : leute.filter((p) => haelt(grundrisse(halt), fuss(p.x, p.y)));
   const aus = new Set<string>();
@@ -231,6 +284,8 @@ it.skipIf(!privat || !existsSync(fahrzeugordner))(
     const szene = attrappe(boegen);
     const mess: Messung = { boegen, szene, umrisse: misseUmrisse(szene, boegen, schluessel) };
     const moebel = alleMoebel();
+    const kenn = kennungen();
+    const plaetze = stationen();
     const weg = new Set<string>();
     const tueren: string[] = [];
     const nachDemGespraech: string[] = [];
@@ -240,7 +295,7 @@ it.skipIf(!privat || !existsSync(fahrzeugordner))(
       const gesperrt = sperrkacheln(tiled, moebel, K);
       for (const w of laufwege(tiled, K)) gesperrt.add(`${w.start.x},${w.start.y}`);
       const frei = freiMitMitte(tiled, moebel, K, gesperrt);
-      const leute = figuren(tiled);
+      const leute = standplaetze(tiled, plaetze.get(kenn.get(karte) ?? "") ?? []);
       for (const fahrt of fahrten(karte, tiled, mess)) {
         for (const b of imFahrweg(fahrt, leute)) weg.add(b);
         // Nach dem Gespräch (Variable `nach`): dieselbe Figur auf ihrem Randfeld.

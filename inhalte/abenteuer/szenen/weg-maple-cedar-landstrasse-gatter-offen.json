@@ -4837,10 +4837,10 @@
     {
       "name": "bauer",
       "typ": "statist",
-      "feld": [30, 9],
+      "feld": [30, 12],
       "eigenschaften": {
-        "von": "30,9",
-        "bis": "35,9",
+        "von": "30,12",
+        "bis": "35,12",
         "bild": "otis",
         "tun": "Otis prüft das reife Korn am Feldrand",
         "wann": "tag"
@@ -4849,11 +4849,11 @@
     {
       "name": "radfahrer",
       "typ": "statist",
-      "feld": [61, 19],
+      "feld": [61, 15],
       "eigenschaften": {
-        "von": "61,19",
-        "bis": "74,19",
-        "tun": "radelt neben der Landstraße entlang",
+        "von": "61,15",
+        "bis": "74,15",
+        "tun": "überholt auf der Straße",
         "wann": "tag"
       }
     },

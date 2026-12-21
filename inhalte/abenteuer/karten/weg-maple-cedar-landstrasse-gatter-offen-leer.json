@@ -11119,7 +11119,7 @@
      "name": "bauer",
      "type": "statist",
      "x": 480,
-     "y": 144,
+     "y": 192,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11128,12 +11128,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "30,9"
+       "value": "30,12"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "35,9"
+       "value": "35,12"
       },
       {
        "name": "bild",
@@ -11157,7 +11157,7 @@
      "name": "radfahrer",
      "type": "statist",
      "x": 976,
-     "y": 304,
+     "y": 240,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11166,17 +11166,17 @@
       {
        "name": "von",
        "type": "string",
-       "value": "61,19"
+       "value": "61,15"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "74,19"
+       "value": "74,15"
       },
       {
        "name": "tun",
        "type": "string",
-       "value": "radelt neben der Landstraße entlang"
+       "value": "überholt auf der Straße"
       },
       {
        "name": "wann",
@@ -11391,7 +11391,7 @@
      "name": "wanderin",
      "type": "statist",
      "x": 1360,
-     "y": 272,
+     "y": 256,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11400,12 +11400,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "80,17"
+       "value": "80,16"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "92,17"
+       "value": "92,16"
       },
       {
        "name": "tun",

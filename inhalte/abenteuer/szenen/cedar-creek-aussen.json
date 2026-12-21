@@ -463,27 +463,32 @@
     {
       "moebel": "cc4Gleis",
       "feld": [50, 1],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "ebene": 1
     },
     {
       "moebel": "cc4Gleis",
       "feld": [51, 1],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "ebene": 1
     },
     {
       "moebel": "cc4Gleis",
       "feld": [52, 1],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "ebene": 1
     },
     {
       "moebel": "cc4Gleis",
       "feld": [53, 1],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "ebene": 1
     },
     {
       "moebel": "cc4Gleis",
       "feld": [54, 1],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "ebene": 1
     },
     {
       "moebel": "cc4Gleis",

@@ -181,9 +181,9 @@
     },
     {
       "moebel": "ri8Finkenzeichen",
-      "feld": [29, 52],
-      "versatz": [-3, 4],
-      "vorn": true
+      "feld": [28, 51],
+      "versatz": [1, 1],
+      "ebene": 1
     },
     {
       "moebel": "wr12WaerterhausVernagelt",
@@ -218,11 +218,6 @@
     {
       "moebel": "ri8Kreidespringer",
       "feld": [19, 62]
-    },
-    {
-      "moebel": "wr5GraffitiKrone",
-      "feld": [28, 52],
-      "vorn": true
     },
     {
       "moebel": "mf4Laterne",

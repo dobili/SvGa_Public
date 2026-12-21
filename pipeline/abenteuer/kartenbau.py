@@ -251,7 +251,7 @@ def pruefe(
                 and zeilen[feld[1]][feld[0]] in GESPERRT
             )
             am_rand = feld[0] in (0, len(zeilen[0]) - 1) or feld[1] in (0, len(zeilen) - 1)
-            frei = am_rand or "Tunnelportal" in s["name"]  # sitzt in der Felswand, Lage: tunnelportal.py
+            frei = am_rand or "Tunnelportal" in s["name"] or "Durchlass" in s["name"]  # in Fels/Damm
             if auf_wand and aussen and frei and zeilen[feld[1]][feld[0]] == WAND:
                 auf_wand = False
             if auf_wand and not aussen and gelaender_am_loch(s["name"], moebel, zeilen, feld):

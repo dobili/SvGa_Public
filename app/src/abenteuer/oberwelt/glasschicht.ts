@@ -23,8 +23,8 @@
 import Phaser from "phaser";
 import { durchblickDer, type Gemerkt } from "./durchblickschicht";
 import glasdaten from "./fensterglas.json" with { type: "json" };
-import { glaszeilen, staerkeSchritt, type Glaszeile } from "./glasflaeche";
-import { Lampenschein } from "./lampenschein";
+import { glaszeilen, type Glaszeile } from "./glasflaeche";
+import { Lampenschein, UMBLENDEN_MS } from "./lampenschein";
 
 /** Schein eines Fensters: Mitte und Halbmesser in Bildpixeln. */
 type Scheinpunkt = readonly [x: number, y: number, halbmesser: number];
@@ -54,6 +54,8 @@ interface Scheibe {
   readonly raum: string | null;
   readonly schein: Lampenschein | null;
   staerke: number;
+  /** Wohin sie zuletzt blendete. */
+  ziel: number;
 }
 
 /** Größe der Karte in Pixeln: Der Schein endet am Rand. */
@@ -76,7 +78,7 @@ export class Glasschicht {
   ) {
     for (const eintrag of durchblickDer(szene)?.gemerkte() ?? []) this.nimm(eintrag);
     if (this.scheiben.length === 0) return;
-    const schritt = (_zeit: number, delta: number) => this.schritt(delta);
+    const schritt = () => this.schritt();
     szene.events.on(Phaser.Scenes.Events.POST_UPDATE, schritt);
     szene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       szene.events.off(Phaser.Scenes.Events.POST_UPDATE, schritt);
@@ -92,10 +94,15 @@ export class Glasschicht {
   zeige(nacht: number, sofort: boolean): void {
     this.nacht = nacht;
     for (const s of this.scheiben) {
-      if (sofort) s.staerke = this.ziel(s);
-      s.schein?.zeige(this.ziel(s), sofort);
+      const ziel = this.ziel(s);
+      s.schein?.zeige(ziel, sofort);
+      if (ziel === s.ziel) continue;
+      s.ziel = ziel;
+      this.szene.tweens.killTweensOf(s);
+      if (sofort) s.staerke = ziel;
+      else this.szene.tweens.add({ targets: s, staerke: ziel, duration: UMBLENDEN_MS });
     }
-    this.schritt(0);
+    this.schritt();
   }
 
   /** Wohin die Scheibe blendet: innen nach der Nacht, außen nur, wenn drinnen jemand wach ist. */
@@ -103,10 +110,13 @@ export class Glasschicht {
     return raum === null || this.wach.has(raum) ? this.nacht : 0;
   }
 
-  /** Jedes Bild: weiter zum Ziel; die Scheibe folgt der Deckkraft ihres Möbels (Durchblick). */
-  private schritt(deltaMs: number): void {
+  /**
+   * Jedes Bild: Die Scheibe folgt der Deckkraft ihres Möbels (Durchblick). Ihre Stärke blendet wie
+   * der Schein über einen Tween: Mit dem Delta des Bildes gerechnet, leuchtete sie bei wenigen
+   * Bildern je Sekunde noch lange, wenn der Schein schon aus war (Verifizierer, 22.12.2026).
+   */
+  private schritt(): void {
     for (const s of this.scheiben) {
-      s.staerke = staerkeSchritt(s.staerke, this.ziel(s), deltaMs);
       const alpha = s.staerke * (s.moebel.bild.alpha / (s.moebel.grund || 1));
       if (s.glas.alpha !== alpha) s.glas.setAlpha(alpha);
     }
@@ -118,7 +128,7 @@ export class Glasschicht {
     if (innen) {
       const glas = this.scheibe(eintrag, innen);
       glas.setTint(NACHTGLAS).setBlendMode(Phaser.BlendModes.MULTIPLY);
-      this.scheiben.push({ glas, moebel: eintrag, raum: null, schein: null, staerke: 0 });
+      this.scheiben.push({ glas, moebel: eintrag, raum: null, schein: null, staerke: 0, ziel: 0 });
       return;
     }
     const haus = AUSSEN[eintrag.moebel.name];
@@ -126,7 +136,7 @@ export class Glasschicht {
     const glas = this.scheibe(eintrag, haus.zeilen).setTint(FENSTERLICHT);
     const erstes = !this.scheiben.some((s) => s.moebel.moebel === eintrag.moebel);
     const schein = erstes ? this.scheinVon(eintrag, haus.schein) : null;
-    this.scheiben.push({ glas, moebel: eintrag, raum: haus.raum, schein, staerke: 0 });
+    this.scheiben.push({ glas, moebel: eintrag, raum: haus.raum, schein, staerke: 0, ziel: 0 });
   }
 
   /** Der Schein vor den Fenstern eines Hauses, je Haus einmal (nicht je Bildteil). */

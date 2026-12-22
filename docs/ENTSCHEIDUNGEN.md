@@ -10295,3 +10295,15 @@ hast.“ N3530 bis N3534 sind damit erledigt.
 Steht der Held hinter einem Haus, soll nur ein weicher, runder Bereich um ihn durchsichtig werden,
 nicht das ganze Haus (Wunsch des Autors). Probe am roten Haus (Maple Falls) und an der Bäckerei (Riverton),
 Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urteil.
+
+### Schach-Abenteuer: Reisen, Zeitsprünge, Schneedächer, Fenster (Entscheidungen des Autors, 22.12.2026)
+
+- **Mama und Juno auf Reisen (Q-AKT1, 3):** Wo es erzählerisch Sinn ergibt, steigen sie mit ein und sind am
+  Ziel dabei; in Maple Falls geht jeder an seinen Platz. Wo nicht, bleibt die Person zurück und sagt es.
+- **Zeitsprünge (Q-AKT1, 1 und 2):** Aufbruch nach Cedar Creek erst nach einer Nacht am Freitagmorgen,
+  Schulvormittag vor dem Treffen mit dem Coach. Vergeht Zeit, erzählt das ein illustriertes Bild mit kurzen
+  Zeilen, nicht nur ein Satz. Neue Bilder wählt der Autor in einer Mappe.
+- **Leuchtende Fenster (Q-LICHT):** Probe an Diner, Haus des Helden und Clubhaus in Maple Falls.
+- **Schneedächer:** Rand in einer Mischung aus Dachfarbe und Schnee statt tiefdunkel, für alle Orte; der
+  Schnee liegt genau auf den Dachflächen (alle Gebäude auf Schneekarten prüfen).
+- **Flussfarbe am Pavillon Riverton:** wie der Kanal draußen.

@@ -111,3 +111,16 @@ def test_heller_dachstreifen_unterbricht_den_umriss_nicht():
     fertig = umriss_bewahrt(1, 6, alt, neu, [[0, 0, 1, 6]])
     assert fertig[:4] == [(134, 133, 143, 255)] * 2 + [(122, 122, 130, 255)] * 2
     assert fertig[4:] == neu[4:]
+
+
+def test_jedes_verschneite_dach_zeigt_seinen_rand():
+    """Wunsch des Autors 22.12.2026: Der Dachrand scheint durch den Schnee, bei allen Häusern gleich. Ein
+    neues Gebäude auf einer Schneekarte braucht ``dach_umriss`` (ohne Dach, etwa die Fabrikruine, nicht)."""
+    katalog = B.katalog()
+    namen = {
+        o.get("moebel")
+        for szene in winterkarten()
+        for o in json.loads((B.INHALTE / "szenen" / f"{szene}.json").read_text(encoding="utf-8"))["objekte"]
+    }
+    haeuser = [n for n in namen if katalog.get(n, {}).get("art") in ("gebaeude", "haus")]
+    assert sorted(n for n in haeuser if katalog[n].get("dach") and not katalog[n].get("dach_umriss")) == []

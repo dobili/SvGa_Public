@@ -935,7 +935,7 @@ Maple Falls (Diner, dein Haus, Clubhaus): warmes Licht in den Fenstern, solange 
 Die Häuserbilder bleiben unverändert, das Licht liegt nur darüber. Noch nicht umgesetzt, weil es das
 Aussehen aller Orte ändert. Magst du die Probe?
 
-### Q-AKT1 Zwei Übergänge in Akt 1 (22.12.2026)
+### Q-AKT1 Zwei Übergänge in Akt 1, eine Zugfahrt in Akt 4 (22.12.2026)
 
 1. **Aufbruch nach Cedar Creek:** Clubkampf und Rivale enden abends, danach schickt Mama den Helden
    sofort los. Die Texte unterwegs erzählen aber von warmer Sonne und Freitag. **Empfehlung:** erst
@@ -944,7 +944,12 @@ Aussehen aller Orte ändert. Magst du die Probe?
    einen ganzen Schulvormittag. **Empfehlung:** ein kurzer Übergang dazwischen, etwa „Der Vormittag
    vergeht.“
 
-Beides ändert die Erzählung, deshalb noch nicht umgesetzt.
+3. **Morgenzug von Desert Springs nach Maple Falls (Akt 4):** Mama bleibt laut Text in Desert Springs
+   („Ruf an, wenn du angekommen bist“), steht bei der Ankunft aber schon zu Hause im Wohnzimmer. Mit
+   Juno ist es nach dem Highway-Aufbruch genauso. **Empfehlung:** Wer da ist, fährt nach Maple Falls
+   mit, und zu Hause geht jeder an seinen Platz. Die Fahrt nach Port Delacroix bleibt unverändert.
+
+Alles drei ändert die Erzählung, deshalb noch nicht umgesetzt.
 
 ### W2 Varianten in der App: Freischaltziele und Gegner (14.12.2026)
 

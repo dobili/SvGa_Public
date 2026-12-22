@@ -43,6 +43,9 @@ VAR mapleFallsPachtSetsBestanden = false
 VAR mapleFallsSchachabendBestanden = false
 VAR mapleFallsSchachabendVersucht = false
 VAR schachabendPunkte = 0
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginneSimultan(kennung)
@@ -99,7 +102,7 @@ Most people just nod. But I know what it means. #sprecher:hector #stimmung:laech
     Then I can do it too. Someday. #sprecher:hector #stimmung:laechelt
 * [“My mother was faster.”]
     Your mother? She just ordered ketchup. #sprecher:hector #stimmung:lacht
-    {not abschiedGesehen:
+    {ambroseDa():
         A gentleman keeps quiet about ladies. You said it nonetheless. #sprecher:ambrose #stimmung:lacht
     }
 - -> hector_sets
@@ -116,7 +119,7 @@ Mate. #sprecher:hector #stimmung:laechelt
 Did you hear? I solved one. #sprecher:hector #stimmung:froh
 Myself! Mate in two! #sprecher:hector #stimmung:froh
 When you pay, you hear it a third time. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     {dauer:Three weeks for a mate in two.|A mate in two, found all by himself.} I would not have needed a day. #sprecher:ambrose #stimmung:still
     But I would not have been so glad. #sprecher:ambrose #stimmung:still
 }
@@ -268,3 +271,8 @@ And from now on your cocoa is on the house. Forever. Or until the next lease. #s
 === hector_e ===
 {~Cocoa? It's on the house, I promised.|Chess night again next month. People are already asking.|The second placemat hangs straight. I used a spirit level.} #sprecher:hector #stimmung:froh
 -> hector_sets
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

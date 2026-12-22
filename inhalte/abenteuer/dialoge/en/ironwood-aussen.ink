@@ -75,6 +75,9 @@ VAR partienIronwoodGus = 0
 VAR gusErgebnisZuPartie = -1
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Ankunft und Verbot
 
@@ -219,7 +222,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Not yet]
-    {not abschiedGesehen:
+    {ambroseDa():
         Silicon Bay. We'll go when you're ready, not before. #sprecher:ambrose #stimmung:laechelt
     }
     -> END
@@ -248,7 +251,7 @@ Ten for you, five for my sandwich. #sprecher:gus #stimmung:laechelt
 Ten minutes, plus five seconds a move. A position with an advantage for White. Seven moves. #sprecher:gus #stimmung:neutral
 Ready? #sprecher:gus #stimmung:laechelt
 + [“Ready.”]
-    {not abschiedGesehen:
+    {ambroseDa():
         He plays like a timetable running late: reliable, but not always on time. #sprecher:ambrose #stimmung:lacht
     }
     ~ beginnePartie("ironwood.gus")
@@ -527,7 +530,7 @@ In the hardware store window: screws in jars, three lanterns, a bike chain and a
 ~ kreidebrettGesehen = true
 One of the chalk boards is freshly drawn, the pieces are pebbles. #sprecher:erzaehler
 The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     A board of chalk, pieces of stone. We had no more than that, and it was enough. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -579,3 +582,8 @@ On break. So is the clock. #sprecher:gus #stimmung:laechelt
 The old lady from the hardware window stands in the museum in front of the old photos, reading glasses on her nose. #sprecher:erzaehler
 Quitting time. Tomorrow morning I'll count screws again; tonight I'm looking at the people who used to need them. #sprecher:edna #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

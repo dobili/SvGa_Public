@@ -39,6 +39,9 @@ VAR nadelCedarCreek = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Wohnzimmer
 
@@ -59,7 +62,7 @@ VAR abschiedGesehen = false
         ~ angesehenPizzakarton = true
     }
     {ersteLektionBesprochen:Ein leerer Pizzakarton auf dem Boden. Ein Stück fehlt, und niemand gibt es zu.|Ein Pizzakarton auf dem Boden, noch zu. Es riecht schon nach Käse.} #sprecher:erzaehler
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         Bei uns aß man von Tellern. Und man räumte sie weg. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
@@ -73,7 +76,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenTischPizzakarton = true
     Unter einem Tischbein steckt ein gefalteter Pizzakarton. Der Tisch wackelt nicht mehr, fast nicht. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Bei uns legte man ein Spielkartenblatt unter. Herz Sieben, meistens. #sprecher:ambrose #stimmung:lacht
     }
 }
@@ -86,7 +89,7 @@ VAR abschiedGesehen = false
 {
 - lilyGeholfen:
     Neben dem Kreidebrett ist ein L gemalt, dann noch eins und noch eins, bis zur Ecke. Weiß, schwarz, weiß, schwarz. #sprecher:erzaehler
-    {not angesehenKreidebrett and not abschiedGesehen and not lilyKreideGesehen:
+    {not angesehenKreidebrett and ambroseDa() and not lilyKreideGesehen:
         ~ angesehenKreidebrett = true
         Neun Felder in einer Reihe. Sie wird es merken, wenn sie so weit ist. #sprecher:ambrose #stimmung:lacht
         Der Springer zuerst. #sprecher:ambrose #stimmung:lacht
@@ -109,7 +112,7 @@ VAR abschiedGesehen = false
         ~ angesehenHutschachtel = true
     }
     Eine runde Hutschachtel mit Samtband. Darin liegt ein Damenhut mit einer kleinen Feder. #sprecher:erzaehler
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         Ein Hut für den Sonntag. Meine Schwester trug so einen zur Kirche. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
@@ -117,13 +120,13 @@ VAR abschiedGesehen = false
 
 === spiegel ===
 {angesehenSpiegel:
-    Im Spiegel nur du und die Kisten. {not abschiedGesehen:Ambrose schweigt diesmal höflich.} #sprecher:erzaehler
+    Im Spiegel nur du und die Kisten. {ambroseDa():Ambrose schweigt diesmal höflich.} #sprecher:erzaehler
 - else:
     {ersteLektionBesprochen:
         ~ angesehenSpiegel = true
     }
     Ein alter Spiegel mit einem Sprung quer über das Glas. Darin siehst du dich und die Kisten, sonst niemand. #sprecher:erzaehler
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         Ich habe nachgesehen. Geister haben kein Spiegelbild. #sprecher:ambrose #stimmung:lacht
         Schade, ich war ein ansehnlicher Mann. #sprecher:ambrose #stimmung:lacht
     }
@@ -138,7 +141,7 @@ VAR abschiedGesehen = false
         ~ angesehenZeitungen1961 = true
     }
     Ein Stapel Zeitungen von 1961, gelb und brüchig. Ganz oben: „Miss Whitlock gewinnt die Schachmeisterschaft des Kreises“. #sprecher:erzaehler
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         Eine Whitlock, die gewinnt. Endlich. #sprecher:ambrose #stimmung:stolz
     }
 }
@@ -160,7 +163,7 @@ VAR abschiedGesehen = false
     ~ angesehenKisteWhitlock = true
     Eine Kiste aus Holz, nicht aus Pappe. Auf dem Deckel steht in steiler, altmodischer Schrift: „Whitlock – nicht wegwerfen“. #sprecher:erzaehler
     Obenauf ein gerahmtes Foto: eine Frau mit weißem Dutt, vor ihr ein Schachbrett. Auf der Rückseite: „Margaret, Sonntag“. #sprecher:erzaehler #klang:holzklacken
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         Sie hält den König richtig. Das sieht man sogar auf einem Bild. #sprecher:ambrose #stimmung:still
     }
 }
@@ -183,7 +186,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenBrettOhneDame = true
     Auf einem Brett fehlt die schwarze Dame. An ihrer Stelle steht ein Radiergummi. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Wenigstens zieht diese Dame nicht zu früh heraus. #sprecher:ambrose #stimmung:lacht
     }
 }
@@ -195,7 +198,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenPlakatZaehlen = true
     Ein handgemaltes Plakat in großen Buchstaben: ERST ZÄHLEN. Darunter ist mit Filzstift eine Trillerpfeife gezeichnet. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Gegen dieses Plakat habe ich nichts einzuwenden. Ausnahmsweise. #sprecher:ambrose #stimmung:laechelt
     }
 }
@@ -213,8 +216,13 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenBildschirmPult = true
     Ein Bildschirm auf einem Ständer neben dem Lehrertisch, ausgeschaltet. Auf dem Rahmen ein Aufkleber: „Perfect Move – Pilotschule“. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Ein Brett, das allein spielt. Gegen wen eigentlich? #sprecher:ambrose #stimmung:still
     }
 }
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

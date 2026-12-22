@@ -25,6 +25,9 @@ VAR gluecksbauerErkannt = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === dunmore ===
 {not amplatz: -> dunmore_unterwegs}
@@ -54,7 +57,7 @@ Die Mähne will nicht. #sprecher:dunmore #stimmung:nachdenklich
     Zusehen ist frei. Reden kostet einen Span. #sprecher:dunmore #stimmung:laechelt
 * [„Warum ist der Springer so schwer?“]
     Alles andere ist rund. Das Pferd hat einen Kopf – Köpfe sind schwer. #sprecher:dunmore #stimmung:laechelt
-- {not abschiedGesehen: Ein Handwerker, der an einem Springer verzweifelt. Willkommen im Schach, Sir. #sprecher:ambrose #stimmung:lacht}
+- {ambroseDa(): Ein Handwerker, der an einem Springer verzweifelt. Willkommen im Schach, Sir. #sprecher:ambrose #stimmung:lacht}
 -> END
 
 === dunmore_b ===
@@ -67,7 +70,7 @@ Das Pferd will nicht. Noch nicht. #sprecher:dunmore #stimmung:nachdenklich
 Der Springer ist fertig. Er ist ein wenig schief und sieht sehr stolz aus. #sprecher:erzaehler
 Steht drüben im Club, auf dem langen Tisch. Mrs. Okafor sagt, er schaut immer zur falschen Seite. #sprecher:dunmore #stimmung:laechelt
 Ich sage: Er schaut dahin, wo er hinwill. #sprecher:dunmore #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     Ein Springer mit eigenem Kopf. Das sind die besten. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -91,3 +94,8 @@ Figuren braucht er trotzdem. #sprecher:dunmore #stimmung:nachdenklich
 {ablauf == "nacht": Mr. Dunmore sitzt noch auf der Stammbank an der Wiese. Aus der Tasche seiner Schürze ragt ein Springer ohne Mähne.|Mr. Dunmore sitzt draußen auf einer Bank und schnitzt mit dem Taschenmesser an einem Rest Ahorn. Holzlocken fallen ihm auf die Schuhe.} #sprecher:erzaehler
 Die Drechselbank braucht auch mal Ruhe. Ich nicht, aber sie. #sprecher:dunmore #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

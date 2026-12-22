@@ -38,6 +38,9 @@ VAR abschiedGesehen = false
 // Ortstreue: die App setzt amplatz und tageszeit beim Ansprechen (regeln/ortstreue.ts).
 VAR amplatz = true
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Rätseltafel und Imogen (S3)
 
@@ -138,7 +141,7 @@ A letter? For me? #sprecher:ruben #stimmung:ueberrascht
 ~ lastkahnFrei = true
 Ruben reads, then laughs so loud the gulls take off. #sprecher:erzaehler
 A load of steel girders. As long as Joe's in charge, the Belle sails again. #sprecher:ruben #stimmung:froh
-{not abschiedGesehen:
+{ambroseDa():
     A letter can move a whole ship. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -245,3 +248,8 @@ Imogen sits in the inn over a bowl of soup, her key ring beside the plate. #spre
 The skipper stands in the inn, a mug of coffee in his hand, looking over at the skittle alley. #sprecher:erzaehler
 The barge won't run off. More's the pity. We'll talk more outside on the quay. #sprecher:ruben #stimmung:nachdenklich
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

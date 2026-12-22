@@ -78,6 +78,9 @@ VAR angelnOffen = false
 VAR angelnGesehen = false
 VAR dinerLilyOffen = false
 VAR lilyKreideGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === juno ===
 // Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
@@ -127,7 +130,7 @@ Say yes. #sprecher:juno #stimmung:laechelt
 This is the club journal. Everything goes in here. #sprecher:juno #stimmung:laechelt
 You're going in too. How do you spell your name? #sprecher:juno #stimmung:laechelt
 {junoAnDerSchultuer:Room 12, ground floor. Come on, I'll take you.|After school, Room 12, ground floor. No excuses.} #sprecher:juno #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     A young lady with a journal and glitter. She will drag you everywhere. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -261,7 +264,7 @@ Will you show me the horse now? The knight, I mean. #sprecher:lily #stimmung:lae
 
 === lily_lektion ===
 // Nach dem Abschied (abschiedGesehen) fordert Ambrose nicht mehr auf: {held} setzt sich gleich zu Lily.
-{abschiedGesehen: -> erklaeren}
+{not ambroseDa(): -> erklaeren}
 Explain it to her. #sprecher:ambrose #stimmung:laechelt
 * [“You'd do it better.”]
     She cannot hear me. And even if she could. #sprecher:ambrose #stimmung:nachdenklich
@@ -288,7 +291,7 @@ Again! Show me where it catches two! #sprecher:lily #stimmung:froh
 An L! Always onto the other color! #sprecher:lily #stimmung:froh #klang:aha
 And two at once, that's the fork! #sprecher:lily #stimmung:froh #brett:springergabel
 She makes the plastic horse hop along the whole sidewalk, all the way to the corner. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Ambrose says nothing. But he watches her go. #sprecher:erzaehler #pause:2
 }
 -> END
@@ -358,7 +361,7 @@ Nobody ever opened the boxes in the attic. Not even her. #sprecher:calloway #sti
 Then she blinks, as if coming back from far away, and smiles. #sprecher:erzaehler
 You'll be late for school, child. #sprecher:calloway #stimmung:froh
 // Roman: Ambrose schweigt, bis sie außer Hörweite sind.
-{not abschiedGesehen:
+{ambroseDa():
     Ambrose stays silent until you are out of earshot. #sprecher:erzaehler #pause:3 #schwenk:held
     By mail. For sixty years. #sprecher:ambrose #stimmung:still
     At my table. #sprecher:ambrose #stimmung:still #musik:karte
@@ -418,7 +421,7 @@ The knight, the boy says, always jumps onto the other color. Is that true? #spre
 - Since sixty-four I've lived next to a chessboard. Now I'm starting. #sprecher:calloway #stimmung:laechelt
 Margaret would have laughed. She laughed a lot. #sprecher:calloway #stimmung:laechelt
 Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     I did not know that. #sprecher:ambrose #stimmung:still
 }
 -> END
@@ -497,7 +500,7 @@ Delgado asked. And I had nothing going on Saturdays anyway. #sprecher:carla #sti
     Don't tell Juno. Or it'll be in the journal tomorrow, with glitter. #sprecher:carla #stimmung:laechelt
 * [“The eraser has already won two games.”]
     Three. One more this morning. #sprecher:carla #stimmung:froh
-- {not abschiedGesehen: She is coming back. That is how it begins. #sprecher:ambrose #stimmung:still}
+- {ambroseDa(): She is coming back. That is how it begins. #sprecher:ambrose #stimmung:still}
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): nicht bestanden ein Satz von Lily; bestanden wie bisher (lily_danke).
@@ -714,3 +717,8 @@ For your board. So you don't forget who taught you. #sprecher:lily #stimmung:lae
 === lily_nachspiel_alltag ===
 {~Caleb wants a rematch every Saturday. Sometimes I let him win. No, that's not true.|Who attacks, who guards. I always say that now.|I'm teaching it to my teddy now. He's still on the horse.} #sprecher:lily #stimmung:froh
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

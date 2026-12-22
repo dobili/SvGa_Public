@@ -17,6 +17,9 @@ VAR angesehenWaerterhausTruhe = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Capital Arena
 
@@ -35,7 +38,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenHochhausGlobus = true
     Auf dem Globus stecken winzige Fähnchen, eines neben dem anderen. Lauter Städte, in denen Turniere stattfanden. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         So viele Reisen. Und alle für vierundsechzig Felder. #sprecher:ambrose #stimmung:froh
     }
 }
@@ -65,7 +68,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenPostBriefkasten = true
     Ein Briefkasten mit schmalem Schlitz. Darüber klebt ein Zettel: „Fernschach bitte hier einwerfen.“ #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Fernschach. Ein Zug pro Woche. #sprecher:ambrose #stimmung:laechelt
         Ich hätte Zeit dafür. #sprecher:ambrose #stimmung:laechelt
     }
@@ -104,3 +107,8 @@ VAR abschiedGesehen = false
     Eine Seemannstruhe mit Messingecken. Auf dem Deckel ist ein Leuchtturm eingeschnitzt. #sprecher:erzaehler
 }
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

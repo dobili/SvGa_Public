@@ -67,6 +67,9 @@ VAR amplatz = true
 // Wetter der Karte (oberwelt/kartenjahreszeit.ts): „schnee“ nach dem Kauf des Werks, sonst „regen“.
 VAR wetter = ""
 VAR ablauf = "szene"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -116,7 +119,7 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 {nadelRiverton > 0:
     Der Treidelpfad am Kanal führt nach Ironwood. Zu Fuß ist es ein gutes Stück. #sprecher:erzaehler
     // Spieltest Akt 2 (8.12.2026, Bündel G): Wer schon in Ironwood war, hört keinen Erstbesuch.
-    {not abschiedGesehen and not ankunftIronwoodGesehen:
+    {ambroseDa() and not ankunftIronwoodGesehen:
         Ironwood. Dort riecht die Luft nach Eisen, sagt man. #sprecher:ambrose #stimmung:laechelt
         Gehen wir. #sprecher:ambrose #stimmung:laechelt
     }
@@ -311,7 +314,7 @@ Er sagt es laut, mit seiner alten Stimme. Aber er sieht weiter hin. #sprecher:er
 {
 - not eliGesehen: -> eli
 - else:
-    Auf allen Bildschirmen laufen Partien, Zug um Zug, ohne Pause. {not abschiedGesehen:Ambrose sieht hin. Lange.} #sprecher:erzaehler #musik:konzern.flaeche
+    Auf allen Bildschirmen laufen Partien, Zug um Zug, ohne Pause. {ambroseDa():Ambrose sieht hin. Lange.} #sprecher:erzaehler #musik:konzern.flaeche
     -> END
 }
 
@@ -352,7 +355,7 @@ Im Schaufenster, unter dem Logo von Perfect Move: „Dein persönlicher Trainer,
 Am Brückenkopf, wo sonst ein Straßenmusiker Gitarre spielt, liegt auf einer Kiste ein Läufer aus hellem Holz. #sprecher:erzaehler
 Daneben ein Zettel in krakeliger Schrift: „Hier gefunden. Behalt ihn, ich spiele nur Gitarre.“ #sprecher:erzaehler
 ~ gibFund("holzlaeufer")
-{not abschiedGesehen:
+{ambroseDa():
     Ein Läufer aus hellem Holz, ganz allein. Jemand hat einen ganzen Satz verloren. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -401,3 +404,8 @@ Die Werkstatt ist zu. Ein Rad, das heute nicht fertig wird, wird morgen fertig. 
 === unterschriftenliste ===
 Auf dem Picknicktisch liegen zwei alte Programmhefte vom Parkturnier. Auf ihre Rückseiten hat Slick eine Liste gegen die Übernahme geschrieben. Viele Namen, manche in Kinderschrift. #sprecher:erzaehler
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

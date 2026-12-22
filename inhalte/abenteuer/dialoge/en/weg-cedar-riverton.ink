@@ -70,6 +70,7 @@ VAR wegCedarRivertonTafelVersucht = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR hierKarte = ""
+VAR ambroseSprichtWieder = false
 
 // ---------------------------------------------------------------- Mrs. Fenwick
 
@@ -100,7 +101,7 @@ Everybody knows that. Until they attack. #sprecher:fenwick #stimmung:laechelt
 // wortgleich neu an).
 {wegCedarRivertonTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
 On the signpost “Riverton, 3 miles” hangs a wooden board with three diagrams: “One move, two attacks. Can you find them?” #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Double attacks. One move, two targets. #sprecher:ambrose #stimmung:nachdenklich
 }
 + [Solve the puzzles]
@@ -136,7 +137,7 @@ I won on time. My bishop's still offended, though. #sprecher:juno #stimmung:froh
 ~ gueterzugGesehen = true
 First the rail sings. Then the ground trembles. #sprecher:erzaehler #klang:gueterzug
 Then a freight train rattles past, forty cars. You count them. #sprecher:erzaehler
-{abschiedGesehen: ->->}
+{not ambroseDa(): ->->}
 So fast. #sprecher:ambrose #stimmung:ueberrascht #pause:2
 He doesn't sound impressed. He sounds tired. #sprecher:erzaehler
 It took me eleven days. From New Orleans to … well. #sprecher:ambrose #stimmung:traurig
@@ -149,7 +150,7 @@ Eleven days, and I never arrived. #sprecher:ambrose #stimmung:traurig
 === quinn_angebot ===
 Now you. Three minutes, plus two seconds for every move. #sprecher:schaffner #stimmung:laechelt
 + [“Deal.”]
-    {not abschiedGesehen:
+    {ambroseDa():
         Calm. The clock is a piece too. #sprecher:ambrose #stimmung:nachdenklich
         It belongs to the game. But it isn't the king. #sprecher:ambrose #stimmung:nachdenklich
     }
@@ -186,7 +187,7 @@ I never understood what it was good for. #sprecher:schaffner #stimmung:nachdenkl
 -
 // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
 // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
-{not spruchkarteErklaert and not abschiedGesehen and not (tiefpunktGesehen and not versoehnungGesehen):
+{not spruchkarteErklaert and ambroseDa():
     ~ spruchkarteErklaert = true
     A saying card from the same series as your Pointer. You say the saying yourself; that's your business, not mine. #sprecher:ambrose #stimmung:laechelt
 }
@@ -197,7 +198,7 @@ You don't have one. #sprecher:erzaehler
 
 === quinn_nach_niederlage ===
 Running late. Happens to the best of us – once more? #sprecher:schaffner #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     Don't let yourself be rushed. #sprecher:ambrose #stimmung:nachdenklich
 }
 + [“Rematch.”]
@@ -227,7 +228,7 @@ On time, but not ahead. A draw – once more? #sprecher:schaffner #stimmung:laec
 ~ pfeilspitzeGefunden = true
 Something glints under a fern by the creek: a stone arrowhead, sharp as on the first day. #sprecher:erzaehler
 ~ gibFund("pfeilspitze")
-{not abschiedGesehen:
+{ambroseDa():
     Whoever hunted here knew the forest better than any map. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -243,7 +244,7 @@ A square is burned into the base, and next to it a tiny finch. #sprecher:erzaehl
 ~ holzspringerGefunden = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchSpringerA")
-{not abschiedGesehen:
+{ambroseDa():
     A knight, alone in the forest. I suppose it's still hopping. #sprecher:ambrose #stimmung:lacht
 }
 -> END
@@ -256,7 +257,7 @@ A square is burned into the base, and next to it a tiny finch. #sprecher:erzaehl
 ~ fahrkarte1958Gefunden = true
 A yellowed cardboard ticket is stuck in the gravel: “Riverton, one way, 1958”. #sprecher:erzaehler
 ~ gibFund("fahrkarte1958")
-{not abschiedGesehen:
+{ambroseDa():
     One way. Who traveled back then, and did they arrive? #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -297,7 +298,7 @@ The bishop would have been hanging. And Clyde sees that kind of thing right away
 You hang the better move on the signal. The freight train rattles past; from the cab a hand waves a board. #sprecher:erzaehler
 Here, the old signal paddle from the signal box. I haven't needed it since we got electricity. #sprecher:rosalind #stimmung:nachdenklich
 ~ gibFund("signalkelle")
-{not abschiedGesehen:
+{ambroseDa():
     They wait for each other. And it doesn't make them unhappy. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -388,7 +389,7 @@ Ten moves against Benji. Whoever stands better afterward wins. #sprecher:zoe #st
 === testteam_wald_niederlage ===
 Data point 4113. Thank you. #sprecher:zoe #stimmung:laechelt
 {testteamWaldNiederlagen >= 3: -> testteam_wald_genug}
-{not abschiedGesehen:
+{ambroseDa():
     He captures without looking. Let him capture, and you look. #sprecher:ambrose #stimmung:nachdenklich
 - else:
     He captured without looking. So did you. #sprecher:erzaehler
@@ -450,3 +451,8 @@ Have another look; the next freight train is coming soon. #sprecher:rosalind #st
 {hierKarte == "wegCedarRiverton.zedernwald":Mr. Quinn sits on the log bench by the track|Mr. Quinn sits on the bench by the signal box}, his cap beside him, the two-faced clock silent on his knee. #sprecher:erzaehler
 {hierKarte == "wegCedarRiverton.zedernwald":Lunch break.|Off duty.} The trains run anyway, just without my blessing. #sprecher:schaffner #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

@@ -16,6 +16,9 @@ VAR kegelKerbeGefunden = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Henrik (L2)
 
@@ -75,7 +78,12 @@ Ein Foto der Schleuse im Hochwasser: nur noch die Kurbeln schauen aus dem Wasser
 
 === kegelkoenig ===
 Auf der Tafel steht „Kegelkönig des Monats“. Darunter, seit über dreißig Jahren nicht weggewischt: Henrik. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Manche Throne bleiben einfach besetzt. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

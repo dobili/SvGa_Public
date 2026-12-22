@@ -63,6 +63,9 @@ VAR amplatz = true
 VAR ablauf = "szene"
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Slick
 
@@ -191,7 +194,7 @@ Well fought. But Riverton stays with me. #sprecher:slick #stimmung:laechelt
 Once more, while the pavilion's still here? #sprecher:slick #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
-{not abschiedGesehen:
+{ambroseDa():
     He plays fast so that you'll play fast. Play slowly, and he's left alone with his hurry. #sprecher:ambrose #stimmung:nachdenklich
 }
 + [“Once more.”]
@@ -501,7 +504,7 @@ Another trip down the line? #sprecher:ray #stimmung:laechelt
 }
 ~ odumGedenktafelGesehen = true
 By the railing above the river stands a small plaque under a wooden roof, with a brass plate: “For Elias Odum, who showed generations of children the game of chess here.” #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     A teacher who gets a plaque. That's more than most masters get. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -575,3 +578,8 @@ Did you see? He only looks forward. #sprecher:tamsin #stimmung:nachdenklich
 === zuschauer ===
 {~“Shh. It's about to start.”|“We're only here to watch. You play.”|“We're keeping our fingers crossed.”} #sprecher:erzaehler
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

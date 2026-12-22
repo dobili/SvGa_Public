@@ -69,6 +69,7 @@ VAR amplatz = true
 VAR ablauf = "szene"
 VAR tageszeit = "tag"
 VAR hierKarte = ""
+VAR ambroseSprichtWieder = false
 
 // ---------------------------------------------------------------- Mr. Abernathy
 
@@ -97,7 +98,7 @@ This morning I was down by the pond counting the ducks. After that I remember no
 * [“What does it look like?”]
     Small, green, with magnetic pieces. Next to it there's a slip of paper with puzzles I can't solve. #sprecher:abernathy #stimmung:laechelt
     And there's a position set up on it. Please don't move anything. #sprecher:abernathy #stimmung:laechelt
-- {not abschiedGesehen: A man who keeps positions. I like that. #sprecher:ambrose #stimmung:laechelt}
+- {ambroseDa(): A man who keeps positions. I like that. #sprecher:ambrose #stimmung:laechelt}
 -> END
 
 === bibliothekar_wartet ===
@@ -121,7 +122,7 @@ W. #sprecher:abernathy #stimmung:nachdenklich
 You live in Margaret's house now, don't you? Then this belongs with you more than with me. #sprecher:abernathy #stimmung:nachdenklich
 You don't just throw something like that away. I copied it out – keep the copy. #sprecher:abernathy #stimmung:laechelt
 // Nach dem Abschied (abschiedGesehen) erkennt {held} die Züge selbst; Ambrose spricht nicht mehr.
-{abschiedGesehen:
+{not ambroseDa():
     A. W. #sprecher:erzaehler
     You recognize the moves. This is how his game against Hale begins. #sprecher:erzaehler
     -> END
@@ -162,7 +163,7 @@ There's a pawn missing. #sprecher:ambrose #stimmung:lacht
 ~ parkbankBrettGefunden = true
 On the bench lies a small green board with magnetic pieces. Next to it, a slip of paper with three little diagrams. #sprecher:erzaehler
 “Whoever moves mates in one.” #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     One move, {ambroseNenntNamen:{held}|apprentice}. Look where the king can still go. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> parkbank_raetsel
@@ -243,7 +244,7 @@ Another one? But this time from the start, with all the pieces. #sprecher:skater
 - else:
     Lemonade, please. With ice. #sprecher:skaterJo #stimmung:lacht
 }
-{not abschiedGesehen:
+{ambroseDa():
     You forgot to ask what's hanging. #sprecher:ambrose #stimmung:nachdenklich
 }
 + [“Rematch.”]
@@ -283,7 +284,7 @@ Whoever gets their king to the last rank first wins. Giving check isn't allowed.
 === jo_koenigsrennen_erstmals ===
 -> jo_koenigsrennen_regel ->
 The truck drivers at the truck stop play it for coffee. I play it for lemonade. #sprecher:skaterJo #stimmung:lacht
-{not abschiedGesehen:
+{ambroseDa():
     A race without an attack. Remember how the king walks. #sprecher:ambrose #stimmung:nachdenklich
 }
 Shall we race? #sprecher:skaterJo #stimmung:laechelt
@@ -348,7 +349,7 @@ You hand Jo the cold lemon soda. She drinks half the bottle in one go and leans 
     Thanks. You already beat me, so I won't give away much more. #sprecher:skaterJo #stimmung:laechelt
     Just this much: I don't like moving backward. Rematch when the lemonade's gone. #sprecher:skaterJo #stimmung:laechelt
 }
-{not abschiedGesehen:
+{ambroseDa():
     A lemonade for a weakness. A good trade. #sprecher:ambrose #stimmung:lacht
 }
 She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehler
@@ -407,7 +408,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
     The chess cards are an ancient series. They still print it, and people still collect it. #sprecher:patel #stimmung:laechelt
     You earn coins by winning. At my place, you get rid of them again. #sprecher:patel #stimmung:lacht
-    {ersteLektionBesprochen and not abschiedGesehen and not (tiefpunktGesehen and not versoehnungGesehen):
+    {ersteLektionBesprochen and ambroseDa():
         So they still print them. Well then, I shall find my way to you through the new ones too. #sprecher:ambrose #stimmung:laechelt #pause
     }
 }
@@ -507,14 +508,14 @@ Someone has carved letters into the railing: “M. W. + E. C. 1952”. #sprecher
 === parkbank_danach ===
 {parkbankRaetselBestanden:
     Three positions, three mates in one. You fold up the green board. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Well counted. The gentleman with the thermos is looking for his board – bring it to him. #sprecher:ambrose #stimmung:laechelt
     - else:
         Mr. Abernathy is waiting up on his bench. He's surely looking for his board already. #sprecher:erzaehler
     }
 - else:
     In one position the king still slips away. The slip of paper stays on the bench. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         One still slips away from you. Count his squares, one after another. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
@@ -537,3 +538,8 @@ Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stim
 {hierKarte == "mapleFalls.diner": Jo sits in the diner, the board under her chair, eating fries one at a time.|Jo sits on a bench at the edge of the park, the board across her knees, tightening an axle.} #sprecher:erzaehler
 {tageszeit == "tag":Lunch break for the wheels. Back at it soon.|Quitting time for the wheels.} #sprecher:skaterJo #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

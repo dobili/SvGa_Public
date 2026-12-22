@@ -68,6 +68,9 @@ VAR bitteKlopfenBegonnen = false
 VAR bitteKlopfenFertig = false
 VAR ausgangWegRivertonIronwoodFensterpartie = ""
 VAR ausgangWegRivertonIronwoodEli = ""
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Mr. Dale
 
@@ -124,7 +127,7 @@ Der Turm kriegt Ultramarin. Opa hätte gesagt: zu bunt. #sprecher:noor #stimmung
 // wortgleich neu an).
 {wegRivertonIronwoodTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
 An einem alten Wartehäuschen aus Holz, an dem kein Bus mehr hält, hängt eine Rätseltafel aus Blech: „Was festgenagelt ist, kann nicht weg.“ #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Festgenagelt. Ein hartes Wort für eine Figur, die nur treu ist. #sprecher:ambrose #stimmung:laechelt
 }
 + [Die Aufgaben lösen]
@@ -145,7 +148,7 @@ Eine Fabrik aus rotem Stein, und niemand ist darin. Fenster ohne Glas. #sprecher
 Aus dem Schornstein wächst ein Baum. #sprecher:erzaehler
 Am Zaun liegt ein Zahnrad, so groß wie eine Hand. #sprecher:erzaehler #schwenk:held
 ~ gibFund("zahnrad")
-{not abschiedGesehen:
+{ambroseDa():
     Ein Rad, das kein anderes mehr dreht. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -169,7 +172,7 @@ Auf dem nächsten auch. Und auf dem übernächsten. #sprecher:erzaehler
 Der Erbauer. Der hat überall unterschrieben – Angeber! #sprecher:juno #stimmung:lacht
 ~ gibFund("nietenkopf")
 // Nach dem Abschied (abschiedGesehen) steht Ambrose nicht mehr am Geländer; {held} kennt den Namen.
-{abschiedGesehen:
+{not ambroseDa():
     J. H. #sprecher:erzaehler #bild:aus
     Du weißt inzwischen, wessen Brücke das ist. #sprecher:erzaehler
     ->->
@@ -196,7 +199,7 @@ Ambrose steht noch einen Augenblick am Geländer. Eine Hand ausgestreckt, dicht 
 Und Tausende Nieten, runde Köpfe in geraden Reihen. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) gibt es Ambroses Kaffeehaus-Trick und seine Karte nicht mehr
 // (die Karte „Großes Maul“ schenkt auch Buck in Desert Springs); es bleibt der Fund an den Nieten.
-{abschiedGesehen:
+{not ambroseDa():
     {nietenkopfGefunden == false:
         -> jh ->
     }
@@ -477,7 +480,7 @@ Noch eine? #sprecher:dime #stimmung:laechelt
 }
 Über dem Kanal steht eine Drohne. Auf der Unterseite leuchtet ein Logo: Perfect Move. #sprecher:erzaehler
 Sie dreht sich langsam zu Dime, als würde sie zuschauen. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Wer so etwas baut, sitzt in einer großen Stadt. Dort, wo die großen Turniere sind. #sprecher:ambrose #stimmung:nachdenklich
 }
 ~ gibFund("spurPM1")
@@ -530,3 +533,8 @@ Die Tische unter der Brücke haben Feierabend. Ich nicht, ich rede noch. #sprech
 // seinem Tagesablauf am Kanalweg sitzt (ab 18 Uhr). Dann ist er hier nicht.
 Unter der Brücke ist niemand. Abends sitzt Dime am Kanalweg und redet mit den Tauben. #sprecher:erzaehler
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

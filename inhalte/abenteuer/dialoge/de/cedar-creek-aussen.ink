@@ -79,6 +79,9 @@ VAR saeckeBriefe = false
 VAR briefKetteringZugestellt = false
 // Aus maple-falls-park.ink (Abschrift des Briefs von A. W.); hier nur gelesen (ende_akt1, Wahl „Die Fernpartie“).
 VAR abernathyBrief = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -112,7 +115,7 @@ Mrs. Okafor erwartet uns. Der Coach kommt erst morgen mit dem Bus. #sprecher:jun
 {nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt}
 Ein großes, glänzendes Plakat: „Perfect Move – Schach für die Zukunft. Bald auch in deiner Stadt.“ #sprecher:erzaehler
 Darauf ein Kind, das in einen Bildschirm lächelt. Es ist das einzige Glänzende weit und breit. #sprecher:erzaehler
-{abschiedGesehen: -> END}
+{not ambroseDa(): -> END}
 Ein Plakat, das droht. Und es lächelt dabei. #sprecher:ambrose #stimmung:streng
 * [„Das ist die Firma von {rivale}s Vater.“]
     So. Dann hat die Drohung einen Namen. #sprecher:ambrose #stimmung:nachdenklich
@@ -137,7 +140,7 @@ Ein Plakat, das droht. Und es lächelt dabei. #sprecher:ambrose #stimmung:streng
 Auf einem Tisch neben der Haltestelle stehen Kartons mit Büchern und Krimskrams. Ein Pappschild: „Basar der Bibliothek. Preise auf den Zetteln. Geld in die Dose.“ #sprecher:erzaehler
 Daneben eine Blechdose mit Schlitz. Niemand passt auf. #sprecher:erzaehler
 Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch und ein kleiner Bauer aus Holz an einem Lederband. #sprecher:erzaehler
-{not abschiedGesehen: Eine Kasse ohne Kassierer. In meiner Zeit hätte ich das für eine Falle gehalten. #sprecher:ambrose #stimmung:laechelt}
+{ambroseDa(): Eine Kasse ohne Kassierer. In meiner Zeit hätte ich das für eine Falle gehalten. #sprecher:ambrose #stimmung:laechelt}
 -> basar_laden
 
 = basar_laden
@@ -214,7 +217,7 @@ Die da ist Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Und das ist der Große Wagen, und das … #sprecher:mae #stimmung:laechelt
 Mae. Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. Sonst weiß man nicht, was man sieht. #sprecher:mae #stimmung:laechelt
-* {not abschiedGesehen} [Die Hand auf das Brett legen]
+* {ambroseDa()} [Die Hand auf das Brett legen]
     Das Brett steckt in deinem Rucksack, in sein Handtuch gewickelt. Du legst die Hand darauf. #sprecher:erzaehler
     -> sterne_ambrose ->
 * [Nach oben sehen]
@@ -454,7 +457,7 @@ Rosa klappt das Magnetbrett auf ihren Knien auf. Die Figuren klicken auf ihre Fe
 === rosa_nach_sieg ===
 Nicht gezappelt. Gut. #sprecher:rosa #stimmung:laechelt
 Noch eine Runde, während die Fische schlafen? #sprecher:rosa #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     Ruhige Hände, ruhiger Kopf. Das hatte ich in deinem Alter nicht. #sprecher:ambrose #stimmung:laechelt
 }
 + [„Noch eine.“]
@@ -754,7 +757,7 @@ Mr. Kettering sieht hinüber und sagt nichts. Er nickt dir zu und lässt den Mot
 === kettering_d ===
 Der neue Fahrplan ist überklebt. Darauf steht mit Kugelschreiber: „Fährt doch.“ #sprecher:erzaehler #gehe:held>kettering
 Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     Ein Mann, der seine Strecke nicht hergibt. Er hätte auch Postkutschen gefahren. #sprecher:ambrose #stimmung:laechelt
 }
 -> bus_zurueck.wahl
@@ -814,3 +817,8 @@ Für mich! #sprecher:ivy #stimmung:bitter
 {hierKarte == "cedarCreek.waschsalon":Rosa sitzt im Waschsalon auf der Wartebank und sieht der Trommel beim Drehen zu.|Rosa sitzt auf der Bank am Bach und sieht aufs dunkle Wasser.} #sprecher:erzaehler
 Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

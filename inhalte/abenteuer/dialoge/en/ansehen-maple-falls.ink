@@ -39,6 +39,9 @@ VAR nadelCedarCreek = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Wohnzimmer
 
@@ -59,7 +62,7 @@ VAR abschiedGesehen = false
         ~ angesehenPizzakarton = true
     }
     {ersteLektionBesprochen:An empty pizza box on the floor. One slice is missing, and nobody admits to it.|A pizza box on the floor, still closed. It already smells of cheese.} #sprecher:erzaehler
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         In my day we ate off plates. And we put them away afterwards. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
@@ -73,7 +76,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenTischPizzakarton = true
     A folded pizza box is wedged under one table leg. The table no longer wobbles, almost. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         In my day we used a playing card. The seven of hearts, usually. #sprecher:ambrose #stimmung:lacht
     }
 }
@@ -86,7 +89,7 @@ VAR abschiedGesehen = false
 {
 - lilyGeholfen:
     Next to the chalk board someone has drawn an L, then another and another, all the way to the corner. White, black, white, black. #sprecher:erzaehler
-    {not angesehenKreidebrett and not abschiedGesehen and not lilyKreideGesehen:
+    {not angesehenKreidebrett and ambroseDa() and not lilyKreideGesehen:
         ~ angesehenKreidebrett = true
         Nine squares in a row. She'll notice when she's ready. #sprecher:ambrose #stimmung:lacht
         The knight first. #sprecher:ambrose #stimmung:lacht
@@ -109,7 +112,7 @@ VAR abschiedGesehen = false
         ~ angesehenHutschachtel = true
     }
     A round hatbox with a velvet ribbon. Inside lies a lady's hat with a small feather. #sprecher:erzaehler
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         A Sunday hat. My sister wore one like it to church. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
@@ -117,13 +120,13 @@ VAR abschiedGesehen = false
 
 === spiegel ===
 {angesehenSpiegel:
-    In the mirror, only you and the boxes. {not abschiedGesehen:This time Ambrose politely says nothing.} #sprecher:erzaehler
+    In the mirror, only you and the boxes. {ambroseDa():This time Ambrose politely says nothing.} #sprecher:erzaehler
 - else:
     {ersteLektionBesprochen:
         ~ angesehenSpiegel = true
     }
     An old mirror with a crack running across the glass. In it you see yourself and the boxes, and nobody else. #sprecher:erzaehler
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         I checked. Ghosts have no reflection. #sprecher:ambrose #stimmung:lacht
         A pity, I was a handsome man. #sprecher:ambrose #stimmung:lacht
     }
@@ -138,7 +141,7 @@ VAR abschiedGesehen = false
         ~ angesehenZeitungen1961 = true
     }
     A stack of newspapers from 1961, yellow and brittle. On top: “Miss Whitlock Wins County Chess Championship”. #sprecher:erzaehler
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         A Whitlock who wins. At last. #sprecher:ambrose #stimmung:stolz
     }
 }
@@ -160,7 +163,7 @@ VAR abschiedGesehen = false
     ~ angesehenKisteWhitlock = true
     A crate made of wood, not cardboard. On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away”. #sprecher:erzaehler
     On top lies a framed photo: a woman with a white bun, a chessboard in front of her. On the back: “Margaret, Sunday”. #sprecher:erzaehler #klang:holzklacken
-    {ersteLektionBesprochen and not abschiedGesehen:
+    {ersteLektionBesprochen and ambroseDa():
         She holds the king correctly. You can see that even in a picture. #sprecher:ambrose #stimmung:still
     }
 }
@@ -183,7 +186,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenBrettOhneDame = true
     One board is missing its black queen. An eraser stands in her place. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         At least this queen won't come out too early. #sprecher:ambrose #stimmung:lacht
     }
 }
@@ -195,7 +198,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenPlakatZaehlen = true
     A hand-painted poster in big letters: COUNT FIRST. Below it, someone has drawn a whistle in marker. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         I have no objection to this poster. For once. #sprecher:ambrose #stimmung:laechelt
     }
 }
@@ -213,8 +216,13 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenBildschirmPult = true
     A screen on a stand next to the teacher's desk, switched off. A sticker on the frame: “Perfect Move – Pilot School”. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         A board that plays by itself. Against whom, exactly? #sprecher:ambrose #stimmung:still
     }
 }
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

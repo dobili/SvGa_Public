@@ -58,6 +58,7 @@ export default defineConfig({
     "grabprobe.spec.ts",
     "busprobe.spec.ts",
     "abfahrtprobe.spec.ts",
+    "weiterprobe.spec.ts",
   ],
   timeout: (minuten + ZUSCHLAG_MINUTEN) * MS_JE_MINUTE,
   workers: 1,

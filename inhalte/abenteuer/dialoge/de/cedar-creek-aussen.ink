@@ -315,7 +315,7 @@ Das Wort liegt zwischen euch auf dem Steg. #sprecher:erzaehler
 Ambrose lacht. Zum ersten Mal ohne Spott. #sprecher:erzaehler #musik:aus
 Es klingt wie jemand, der sehr lange die Luft angehalten hat. #sprecher:erzaehler #pause:4
 Ein Kind. Bei allen Heiligen. #sprecher:ambrose #stimmung:lacht
-Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht
+Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht #figur:kettering:aus
 -> ende_akt1_bus
 
 === ende_akt1_bus ===
@@ -325,10 +325,11 @@ Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht
 // Schachclub, und {held} ging allein bis Cedar Creek. Jetzt geht sie ab der Haltestelle durchgehend mit;
 // `begleiter` endet erst mit der Ankunft in Riverton (riverton-aussen.ink, dort gilt orte.json).
 ~ begleiter = "juno"
-Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #schwenk:bushaltestelle #figur:kettering:aus #fahrzeug:bus>ankunft
+// Mr. Kettering sitzt am Steuer: Eine Zeile vorher, noch außer Bild, ist er an der Haltestelle ausgeblendet.
+Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #schwenk:37,27 #fahrzeug:bus>ankunft
 // Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
 // der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
-Ihr steigt ein. Der Coach und Sam sitzen schon drin. Mr. Kettering schließt die Tür hinter euch. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,juno
+Ihr steigt ein. Der Coach und Sam sitzen schon drin. Mr. Kettering schließt die Tür hinter euch. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno
 Die Witwe. – Der Hühnerstall. – Achtung, der lange Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen #szenenbild:busfahrt
 Sam schläft nach der dritten Kurve ein, den Kopf auf dem Schachkoffer. #sprecher:erzaehler
 Vorn rechnet der Coach etwas auf einem Spielbericht. Keine Schachaufgabe: Zahlen mit Dollarzeichen. #sprecher:erzaehler
@@ -569,15 +570,15 @@ Auf dem Fahrplan steht Maple Falls. Der Bus kommt, sobald jemand mitwill. #sprec
     // (Route „bus“ mit `steht` in der Samstagsfassung); dann fährt er nicht noch einmal an.
     {
     - teamAngekommen and not endeAkt1Gesehen:
-        Der Bus steht noch in der Busbucht. Mr. Kettering öffnet dir die Tür. #sprecher:erzaehler #schwenk:bushaltestelle
+        Der Bus steht noch in der Busbucht. Mr. Kettering öffnet dir die Tür. #sprecher:erzaehler #schwenk:37,27
     - else:
-        Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+        Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>ankunft
     }
     {
     - junoDabei():
-        Ihr steigt ein. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,juno,kettering
+        Ihr steigt ein. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,kettering
     - else:
-        Du steigst ein. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
+        Du steigst ein. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,kettering
     }
     Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
@@ -670,7 +671,7 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // Befund des Autors zu 0.4.2 (19.12.2026): Coach, Sam und Mr. Kettering standen schon an der Haltestelle,
 // bevor der Bus kam. Jetzt warten sie unsichtbar (orte.json auftritt.wartet) und steigen aus dem Bus aus;
 // Mr. Kettering geht danach an seinen Platz an der Haltestelle.
-Von der Straße her hörst du den Bus aus Maple Falls, er rollt gerade an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:kettering,coachCedar,samCedar
+Von der Straße her hörst du den Bus aus Maple Falls, er rollt gerade an die Haltestelle. #sprecher:erzaehler #schwenk:37,27 #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:kettering,coachCedar,samCedar
 Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held;kettering>40,28>nebenbei
 Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt

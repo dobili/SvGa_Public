@@ -311,7 +311,7 @@ The word lies between you on the jetty. #sprecher:erzaehler
 Ambrose laughs. For the first time without mockery. #sprecher:erzaehler #musik:aus
 It sounds like someone who has been holding his breath for a very long time. #sprecher:erzaehler #pause:4
 A child. By all the saints. #sprecher:ambrose #stimmung:lacht
-A child with an eraser for a queen. #sprecher:ambrose #stimmung:lacht
+A child with an eraser for a queen. #sprecher:ambrose #stimmung:lacht #figur:kettering:aus
 -> ende_akt1_bus
 
 === ende_akt1_bus ===
@@ -321,10 +321,11 @@ A child with an eraser for a queen. #sprecher:ambrose #stimmung:lacht
 // Schachclub, und {held} ging allein bis Cedar Creek. Jetzt geht sie ab der Haltestelle durchgehend mit;
 // `begleiter` endet erst mit der Ankunft in Riverton (riverton-aussen.ink, dort gilt orte.json).
 ~ begleiter = "juno"
-Behind you, the bus honks. Mr. Kettering drives the way he has driven for thirty-one years. #sprecher:erzaehler #klang:bus_hupe #schwenk:bushaltestelle #figur:kettering:aus #fahrzeug:bus>ankunft
+// Mr. Kettering sitzt am Steuer: Eine Zeile vorher, noch außer Bild, ist er an der Haltestelle ausgeblendet.
+Behind you, the bus honks. Mr. Kettering drives the way he has driven for thirty-one years. #sprecher:erzaehler #klang:bus_hupe #schwenk:37,27 #fahrzeug:bus>ankunft
 // Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
 // der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
-You get on. Coach and Sam are already inside. Mr. Kettering shuts the door behind you. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,juno
+You get on. Coach and Sam are already inside. Mr. Kettering shuts the door behind you. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno
 The Widow. – The Henhouse. – Careful, Long Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen #szenenbild:busfahrt
 Sam falls asleep after the third bend, head on the chess case. #sprecher:erzaehler
 Up front, the coach is working something out on a score sheet. Not a chess problem: numbers with dollar signs. #sprecher:erzaehler
@@ -562,15 +563,15 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
 + {nachtImLesesaal or endeAkt1Gesehen} [Ride to Maple Falls]
     {
     - teamAngekommen and not endeAkt1Gesehen:
-        The bus is still waiting in the bay. Mr. Kettering opens the door for you. #sprecher:erzaehler #schwenk:bushaltestelle
+        The bus is still waiting in the bay. Mr. Kettering opens the door for you. #sprecher:erzaehler #schwenk:37,27
     - else:
-        The bus pulls up to the stop. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+        The bus pulls up to the stop. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>ankunft
     }
     {
     - junoDabei():
-        You both get on. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,juno,kettering
+        You both get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,kettering
     - else:
-        You get on. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
+        You get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,kettering
     }
     The bus rolls along the country road. Behind you the cedars grow smaller. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
@@ -655,7 +656,7 @@ She didn't ask why. She asks less these days. #sprecher:erzaehler
 === team_kommt ===
 // Author finding on 0.4.2 (19.12.2026): coach, Sam and Mr. Kettering waited at the stop before the bus
 // came. Now they wait unseen (orte.json auftritt.wartet) and step out of the bus.
-From the street you hear the bus from Maple Falls, rolling up to the stop. #sprecher:erzaehler #schwenk:bushaltestelle #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:kettering,coachCedar,samCedar
+From the street you hear the bus from Maple Falls, rolling up to the stop. #sprecher:erzaehler #schwenk:37,27 #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:kettering,coachCedar,samCedar
 Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held;kettering>40,28>nebenbei
 Morning, advance party! Is the library still standing? #sprecher:coachDelgado #stimmung:laechelt
 I slept on the bus. With my head on the chess case, and that thing is hard. #sprecher:sam #stimmung:laechelt

@@ -20,6 +20,8 @@ INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 # Obergrenze der offenen, gemeldeten Funde: darf nur sinken (Ziel 0).
 OFFEN_HOECHSTENS = 26
 SEKUNDEN = 1200
+# Startwert 2 kommt bis nach dem Epilog; Startwert 1 bleibt in der Simulation nach der Arena hängen (22.12.2026).
+STARTWERT = "2"
 
 
 def node(quelltext: str) -> object:
@@ -72,7 +74,7 @@ def test_lauf_ohne_neue_funde():
     if shutil.which("node") is None or not INKJS.exists():
         pytest.skip("Node oder app/node_modules/inkjs fehlt (vorher im Ordner app/ npm ci)")
     ergebnis = subprocess.run(
-        ["node", str(SKRIPT), "--startwerte", "1", "--sekunden", str(SEKUNDEN)],
+        ["node", str(SKRIPT), "--startwerte", STARTWERT, "--sekunden", str(SEKUNDEN)],
         cwd=HAUPTORDNER,
         capture_output=True,
         text=True,

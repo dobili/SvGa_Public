@@ -7870,7 +7870,7 @@
           "name": "figur.pruitt.name",
           "sprite": "figuren/pruitt.png",
           "dialog": "ghost-town-aussen.pruitt",
-          "wenn": "nicht gaestebuchGesehen oder steinSchildGesehen"
+          "wenn": "(grabGesehen und nicht gaestebuchGesehen) oder steinSchildGesehen"
         },
         {
           "kennung": "ghostTown.victorBus",

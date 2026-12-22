@@ -721,8 +721,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### App: Website, erster Start und Rundgang
 
-- [ ] N3043. **Drei Webseiten (8.12.2026):** Erst nach dem Einrichten in Cloudflare (Teil 2,
-      W1). Auf dem Handy nacheinander öffnen:
+- [ ] N3043. **Drei Webseiten (8.12.2026):** Die Adressen sind eingerichtet (22.12.).
+      Auf dem Handy nacheinander öffnen:
       chessfare.com: Logo, ein Satz, „Bald bei Google Play“, Geschichte, Merkmale, Fotos aus dem
       Spiel, das Buch mit Thalia, Amazon und ISBN (kein Link auf schach-von-grund-auf.com), „Für
       Eltern und Lehrkräfte“, ganz unten „Jetzt schon spielen“; oben „English“ wechselt auf

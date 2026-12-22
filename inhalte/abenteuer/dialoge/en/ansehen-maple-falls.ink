@@ -32,6 +32,8 @@ VAR ersteLektionBesprochen = false
 VAR angesehenTischPizzakarton = false
 VAR angesehenKreidebrett = false
 VAR lilyGeholfen = false
+// Aus maple-falls-aussen.ink: Seit Lily neu gemalt hat, sind es acht Felder je Reihe, nicht neun.
+VAR lilyKreideGesehen = false
 VAR angesehenBildschirmPult = false
 VAR nadelCedarCreek = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -84,7 +86,7 @@ VAR abschiedGesehen = false
 {
 - lilyGeholfen:
     Next to the chalk board someone has drawn an L, then another and another, all the way to the corner. White, black, white, black. #sprecher:erzaehler
-    {not angesehenKreidebrett and not abschiedGesehen:
+    {not angesehenKreidebrett and not abschiedGesehen and not lilyKreideGesehen:
         ~ angesehenKreidebrett = true
         Nine squares in a row. She'll notice when she's ready. #sprecher:ambrose #stimmung:lacht
         The knight first. #sprecher:ambrose #stimmung:lacht

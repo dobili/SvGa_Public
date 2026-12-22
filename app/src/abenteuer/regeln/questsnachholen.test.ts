@@ -130,3 +130,48 @@ describe("Dialogschritt mit Variable (Nachspiel S5, 8.12.2026)", () => {
     );
   });
 });
+
+// Post nach dem Epilog (22.12.2026): Der Knoten eines Briefs beginnt die Quest auch, wenn der Besuch schon
+// war („Da warst du schon“); sie blieb dann für immer offen.
+describe("Briefe nach dem Epilog, deren Besuch schon war", () => {
+  const BRIEFE = [
+    ["ghostTown.postPruitt", "post_brief_pruitt", "steinAuftragGesehen"],
+    ["desertSprings.postRivale", "post_brief_rivale", "kisteBegonnen"],
+    ["ironwood.postTeague", "post_brief_teague", "saeckeBegonnen"],
+    ["mapleFalls.postHector", "post_brief_hector", "pachtBegonnen"],
+    ["wegRivertonIronwood.postTamsin", "post_brief_tamsin", "bitteKlopfenBegonnen"],
+    ["siliconBay.postTheo", "post_brief_theo", "kellerclubBegonnen"],
+  ] as const;
+
+  it.each(BRIEFE)("%s ist gleich erledigt, wenn der Besuch schon war", (quest, knoten, merker) => {
+    const lies = (dialogvariablen: Abenteuerstand["dialogvariablen"]) =>
+      werteEreignisAus(
+        { ...START, dialogvariablen },
+        QUESTS.map((q) => ({ ...q, voraussetzung: [] })),
+        { art: "dialog", knoten: `maple-falls-wohnzimmer.${knoten}` },
+        JETZT,
+      ).stand.quests.find((q) => q.kennung === quest);
+    expect(lies({ [merker]: true })?.erledigt).toBe(true);
+    expect(lies({})?.erledigt).toBe(false);
+  });
+
+  it("ein alter Spielstand mit hängender Quest löst sich beim Betreten einer Karte", () => {
+    const haengt: Abenteuerstand = {
+      ...START,
+      dialogvariablen: { steinAuftragGesehen: true },
+      quests: [
+        {
+          kennung: "ghostTown.postPruitt",
+          schritt: 0,
+          erledigt: false,
+          angenommen: JETZT.toISOString(),
+          erledigtAm: null,
+        },
+      ],
+    };
+    const ort = { art: "ort", karte: "ghostTown.aussen" } as const;
+    expect(werteEreignisAus(haengt, QUESTS, ort, JETZT).erledigt).toEqual(["ghostTown.postPruitt"]);
+    const offen = { ...haengt, dialogvariablen: {} };
+    expect(werteEreignisAus(offen, QUESTS, ort, JETZT).erledigt).toEqual([]);
+  });
+});

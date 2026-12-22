@@ -606,6 +606,7 @@
       "breite": 96,
       "hoehe": 96,
       "dach": [[6, 0, 90, 66]],
+      "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
       "zustand": "gebraucht",

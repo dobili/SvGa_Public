@@ -44,8 +44,6 @@ HAND: dict[str, list[list[int]]] = {
     "gcFaehrhausHolz": [[0, 3, 80, 76]],
     "sc7Talstation": [[0, 4, 40, 57], [88, 4, 128, 57], [40, 5, 88, 8]],
     "sc8Stall": [[0, 0, 160, 93]],
-    # Diese beiden Dächer zeigten im Schnee schon ihren dunklen Rand; die Flächen lassen ihn stehen
-    "hb7TurnhalleBogendach": [[20, 16, 139, 21], [19, 21, 141, 33], [18, 33, 142, 95]],
     "cp8Schuppen": [[8, 2, 88, 62]],
 }
 

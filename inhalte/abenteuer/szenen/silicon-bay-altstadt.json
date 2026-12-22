@@ -1332,7 +1332,7 @@
       "feld": [20, 45],
       "eigenschaften": {
         "tun": "malt mit Kreide auf den Marktplatz",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "20,44",
         "bis": "23,45",
         "sagt": "statist.siliconBay.altstadt.schuelerin"
@@ -1408,7 +1408,7 @@
       "feld": [39, 52],
       "eigenschaften": {
         "tun": "baut im Park eine Burg aus Laub",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "36,52",
         "bis": "42,53"
       }
@@ -1473,7 +1473,7 @@
       "feld": [42, 52],
       "eigenschaften": {
         "tun": "rollt einen Ball über den Rasen",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "41,53",
         "bis": "44,53"
       }

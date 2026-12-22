@@ -78,7 +78,6 @@ She's waiting for you, not for me. #sprecher:lin #stimmung:laechelt
 // Nachgespräch (Quest Schritt 3): Novas erstes freies Turnier, Fund und Tagebuch. Das Plakat an der
 // Wand ist ein Möbel mit wenn kellerclubFertig (szenen/silicon-bay-kellerclub.json).
 === lin_ende ===
-~ kellerclubFertig = true
 Dr. Lin stood at the board the whole game and didn't look over. Almost didn't. #sprecher:erzaehler
 {
 - ausgangSiliconBayKellerNova == "sieg":
@@ -92,8 +91,10 @@ This morning she signed up. A small tournament at the city library, Saturday, no
 Her first one where nobody knows beforehand who'll win. Not even her. #sprecher:lin #stimmung:nachdenklich
 Theo drew the poster, with a ruler. One hangs here on the wall, the second one is for you. #sprecher:lin #stimmung:laechelt
 ~ gibFund("turnierplakatNova")
-Come back whenever you like. The heater is always on. #sprecher:lin #stimmung:laechelt
+Come back whenever you like. In the evenings I'm here, during the day back up at the academy. #sprecher:lin #stimmung:laechelt
 ~ schreibeTagebuch("kellerclub")
+// Erst am Ende: Danach steht Dr. Lin tagsüber wieder in der Akademie (tagesablaeufe.json).
+~ kellerclubFertig = true
 -> END
 
 === lin_alltag ===

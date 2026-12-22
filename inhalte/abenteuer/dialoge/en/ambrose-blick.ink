@@ -59,7 +59,7 @@ VAR pruittGetroffen = false
 {ambroseFehlt(): -> END}
 A whole house in pasteboard boxes. In my day that took two wagons and a cousin. #sprecher:ambrose #stimmung:nachdenklich
 * [We had a truck. #gedanke]
-    A wagon without horses that carries a house. I don't believe a word of it, and yet it stands outside. #sprecher:ambrose #stimmung:ueberrascht
+    A wagon without horses that carries a house. I don't believe a word of it, and yet the boxes are here. #sprecher:ambrose #stimmung:ueberrascht
 * [Mom will unpack all this in a week. #gedanke]
     Your mother sounds like someone who keeps her word. The boxes just don't know it yet. #sprecher:ambrose #stimmung:laechelt
 * [I miss my old room. #gedanke]
@@ -92,12 +92,12 @@ Only the porches I recognize. You sit on a porch the same way in every century. 
 
 === blick_mapleFalls_park_skater ===
 {ambroseFehlt(): -> END}
-A river, an oak, a bench. That's what a place looks like where one may lose in peace. #sprecher:ambrose #stimmung:laechelt
-And that child over there has scrapes on both knees and laughs anyway. Good heavens. #sprecher:ambrose #stimmung:ueberrascht
+A pond, a maple, a bench. That's what a place looks like where one may lose in peace. #sprecher:ambrose #stimmung:laechelt #schwenk:21,26
+And there lies a little board on four small wheels. Good heavens. Who plays on that? #sprecher:ambrose #stimmung:ueberrascht #schwenk:16,24
 * [That's a skateboard. #gedanke]
     A board you ride instead of thinking. I'll stick with mine. #sprecher:ambrose #stimmung:lacht
-* [Is the river like the Mississippi? #gedanke]
-    The Mississippi would drink this one for breakfast. But it babbles prettily. #sprecher:ambrose #stimmung:stolz
+* [There's a river over there, too. #gedanke]
+    The Mississippi would drink it for breakfast. But it babbles prettily. #sprecher:ambrose #stimmung:stolz
 * [Shall we play a game here? #gedanke]
     Always. Find us a spot in the shade; one thinks better there. #sprecher:ambrose #stimmung:laechelt
 - -> END
@@ -221,7 +221,7 @@ Down here time lies in stacks. Every year neatly bound, as if you could open it 
 === blick_cedarCreek_drechslerei_spaene ===
 {ambroseFehlt(): -> END}
 Shavings, a lathe, half-finished knights. That's how a chess set comes into being: first out of wood, then out of patience. #sprecher:ambrose #stimmung:laechelt
-I could watch the man for hours. #sprecher:ambrose #stimmung:nachdenklich
+I could watch in here for hours. #sprecher:ambrose #stimmung:nachdenklich
 * [The knight is the hardest, isn't it? #gedanke]
     Certainly. Any apprentice can turn a rook. A horse's face takes a master. #sprecher:ambrose #stimmung:stolz
 * [Your board is made of wood too. #gedanke]
@@ -338,19 +338,19 @@ The mules are gone, the path has stayed. That's how it goes for some of us. #spr
     Nobody, it seems. They hum and go by themselves. The mules would be offended. #sprecher:ambrose #stimmung:lacht
 * [But you stayed too. #gedanke]
     Exactly. The path and I understand each other. #sprecher:ambrose #stimmung:laechelt
-* [That factory over there is huge. #gedanke]
-    Smokestacks I know. Only ours were smaller, and the sky above them was blacker. #sprecher:ambrose #stimmung:nachdenklich
+* [Did you have canals too? #gedanke]
+    We had the river. It did the work for free, and nobody had to dig. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_wegRivertonIronwood_bruecke_hoehe ===
 {ambroseFehlt(): -> END}
-So high above the water, and nothing sways. I'll walk in the middle all the same, if you don't mind. #sprecher:ambrose #stimmung:ueberrascht
+So high above the water, and nothing sways. I'll walk in the middle all the same, if you don't mind. #sprecher:ambrose #stimmung:ueberrascht #schwenk:24,50
 * [But you can't even fall. #gedanke]
     I know that. My knees don't know it yet. #sprecher:ambrose #stimmung:lacht
 * [It's been holding for over a hundred years. #gedanke]
     Then it's nearly my age. We old folks can take more than people think. #sprecher:ambrose #stimmung:stolz
-* [Look, sheep. #gedanke]
-    Sheep always move all at once. No plan, but an enviable unity. #sprecher:ambrose #stimmung:lacht
+* [The wind really whistles up here. #gedanke]
+    It whistles right through me. Odd, but not unpleasant. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_lockport_aussen_schleuse ===
@@ -519,7 +519,7 @@ He says the same thing to everyone. A good hotel would have dismissed him for it
 
 === blick_siliconBay_akademie_saal ===
 {ambroseFehlt(): -> END}
-Not a single wooden board. No clack, no sigh, no creaking chair. #sprecher:ambrose #stimmung:nachdenklich
+There is not a single wooden board in this hall. No clack, no sigh, no creaking chair. #sprecher:ambrose #stimmung:nachdenklich
 And yet they play here, very precisely too. I have to watch whether I want to or not. #sprecher:ambrose #stimmung:gebannt
 * [You like it, though. #gedanke]
     It draws me in. Whether I like it, I don't know yet. #sprecher:ambrose #stimmung:gebannt
@@ -543,11 +543,11 @@ I live in a board. I should be the last to marvel at its lodgings. #sprecher:amb
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. A baker, a post office, a record shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh
+Ah. A post office, a delicatessen, a record shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh #schwenk:49,19
 For the first time since the glass bridge, I know where I am. #sprecher:ambrose #stimmung:laechelt
 * [It's cozier here. #gedanke]
     Cozy means: someone made mistakes and left them standing. Crooked doors, winding alleys. #sprecher:ambrose #stimmung:laechelt
-* [Shall we look in at the record shop again? #gedanke]
+* [Shall we look in at the record shop? #gedanke]
     Gladly. Music on black discs you can hold in your hand. I like that better than boxes that hum. #sprecher:ambrose #stimmung:froh
 * [Even here a robot is cleaning. #gedanke]
     It sweeps very thoroughly and greets nobody. Our street sweeper could do both. #sprecher:ambrose #stimmung:lacht
@@ -562,7 +562,7 @@ A harbor smells the same everywhere: of tar, of fish and of people who'll soon b
 * [The ships have no sails. #gedanke]
     And no paddle wheels. They lie there like shoe boxes. But they float, you have to give them that. #sprecher:ambrose #stimmung:lacht
 * [Where does the ferry go? #gedanke]
-    Out, by the look of it. For a ship, that's information enough for me. #sprecher:ambrose #stimmung:laechelt
+    Out, I suppose. For a ship, that's information enough for me. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_pelikaninsel_dorf_pelikane ===
@@ -788,26 +788,26 @@ Sand below, earth already up here. We're changing seasons on foot. #sprecher:amb
 
 === blick_hochebene_felsentuerme_pferde ===
 {ambroseFehlt(): -> END}
-Towers of red rock, and nobody has ever moved them. The biggest board I've ever seen. #sprecher:ambrose #stimmung:ueberrascht
-And at last, horses! I thought you'd done away with them all. #sprecher:ambrose #stimmung:froh
+At last, horses! I thought you'd done away with them all. #sprecher:ambrose #stimmung:froh #schwenk:64,18
+And over there, towers of red rock, and nobody has ever moved them. The biggest board I've ever seen. #sprecher:ambrose #stimmung:ueberrascht #schwenk:88,19
 * [The rooks are badly placed, though. #gedanke]
     Each one stands in the other's way. But they've stood for ages and don't complain. #sprecher:ambrose #stimmung:lacht
 * [Can you ride? #gedanke]
     Passably. The horse and I rarely agreed on which of us was leading. #sprecher:ambrose #stimmung:lacht
-* [There's a hawk circling up there. #gedanke]
-    It sees the whole board at once. I envy it that more than its wings. #sprecher:ambrose #stimmung:nachdenklich
+* [Do you think hawks live here? #gedanke]
+    Certainly. From up there they see the whole board at once. I envy them that more than their wings. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_hochebene_schule_schulbus ===
 {ambroseFehlt(): -> END}
-A school in the middle of nowhere, and a yellow wagon brings the children from everywhere. #sprecher:ambrose #stimmung:ueberrascht
+A school in the middle of nowhere, and at this sign a yellow wagon stops that brings the children from everywhere. #sprecher:ambrose #stimmung:ueberrascht
 In my day you walked an hour or stayed ignorant. Most walked. #sprecher:ambrose #stimmung:laechelt
 * [I'd rather take the bus too. #gedanke]
     Of course. But whoever walks can turn a position over in their head along the way. #sprecher:ambrose #stimmung:laechelt
 * [Were you good at school? #gedanke]
     At arithmetic, yes; at sitting still, no. My teacher called me a knight, and it wasn't praise. #sprecher:ambrose #stimmung:lacht
-* [They're throwing a ball into a basket. #gedanke]
-    And they're happy every time. A game with only one move. Restful, I imagine. #sprecher:ambrose #stimmung:lacht
+* [There's a flagpole in front of the school. #gedanke]
+    All alone and undefended. On the board I would have put a pawn beside it long ago. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_summitCity_aussen_seilbahn ===
@@ -961,7 +961,7 @@ And in the evening a fire. The best games were told around the fire, long before
 
 === blick_wegPinewoodGhost_canyonrand_kletterer ===
 {ambroseFehlt(): -> END}
-There are people hanging on the rock face. Voluntarily, from a thread! #sprecher:ambrose #stimmung:ueberrascht
+There is a rope hanging on the rock face. People climb up there. Voluntarily, on a thread! #sprecher:ambrose #stimmung:ueberrascht #schwenk:79,18
 And I thought I was daring at the board. #sprecher:ambrose #stimmung:lacht
 * [That's called climbing. #gedanke]
     That's called recklessness with equipment. But I admit I like to watch. #sprecher:ambrose #stimmung:lacht
@@ -1004,7 +1004,7 @@ Back then mules stood all the way to the end of the street. Today only {pruittGe
 * [It's just an empty town. #gedanke]
     For you. For me there's still a hat hanging on every post. #sprecher:ambrose #stimmung:nachdenklich
 * [We'll go whenever you want. #gedanke]
-    Not yet. I owe it to this place to look at it once by daylight. #sprecher:ambrose #stimmung:friedlich
+    Not yet. I owe it to this place to look at it once in peace. #sprecher:ambrose #stimmung:friedlich
 - -> END
 
 === blick_ghostTown_laden_kasse ===
@@ -1047,7 +1047,7 @@ Most found stone. And dug on the next morning anyway. I respect that. #sprecher:
 
 === blick_wegGhostCapital_seeufer_strand ===
 {ambroseFehlt(): -> END}
-A lake so big it thinks it's a sea. And people lying in the sand doing nothing. #sprecher:ambrose #stimmung:friedlich
+A lake so big it thinks it's a sea. And umbrellas in the sand, where one lies down and does nothing. #sprecher:ambrose #stimmung:friedlich
 Doing nothing as a pleasure. I should have learned that sooner. #sprecher:ambrose #stimmung:laechelt
 * [Then learn it now. #gedanke]
     I'm practicing. You see? I'm standing here wanting nothing at all. It's going quite well. #sprecher:ambrose #stimmung:friedlich
@@ -1084,10 +1084,10 @@ And the coffee comes from a house that itself looks like a cup. They clearly wan
 === blick_capitalArena_ubahnhof_zug ===
 {ambroseFehlt(): -> END}
 A station under the earth, and the train is painted like a circus wagon. #sprecher:ambrose #stimmung:ueberrascht
-And between the pillars they're playing chess, with chalk and folding tables. That's the most beautiful thing I've seen in this city. #sprecher:ambrose #stimmung:froh
+And between the pillars there are chessboards on folding tables. That's the most beautiful thing I've seen in this city. #sprecher:ambrose #stimmung:froh
 * [Almost like a coffeehouse. #gedanke]
     Better. In the coffeehouse you played to be seen. Here you play though nobody sees. #sprecher:ambrose #stimmung:friedlich
-* [They play insanely fast. #gedanke]
+* [They play insanely fast here. #gedanke]
     A move in a single breath. In that time my opponents would have polished their spectacles. #sprecher:ambrose #stimmung:lacht
 * [Everything echoes down here. #gedanke]
     Then every move sounds like a drumbeat. It should always be so. #sprecher:ambrose #stimmung:froh
@@ -1232,7 +1232,7 @@ My father would have unscrewed it to see where the piano was hidden. #sprecher:a
 
 === blick_siliconBay_hafen_faehre ===
 {ambroseFehlt(): -> END}
-That ferry there: no paddle wheel, no boiler, no stoker with a black face. It just hums and goes. #sprecher:ambrose #stimmung:nachdenklich
+That ferry there: no paddle wheel, no boiler, no stoker with a black face. It just hums and goes. #sprecher:ambrose #stimmung:nachdenklich #schwenk:41,34
 A steamer panted like an animal. You knew it was making an effort. This one is more polite, but I trust it less. #sprecher:ambrose #stimmung:laechelt
 * [But it's on time. #gedanke]
     On time. A steamer came when the river allowed it. You learned patience or card games. #sprecher:ambrose #stimmung:lacht
@@ -1486,8 +1486,8 @@ A cookshop on wheels. It comes to the hungry instead of waiting for them. #sprec
     Back home they pushed a cart of oysters through the alleys. The idea is the same; only the cart has grown. #sprecher:ambrose #stimmung:lacht
 * [What would you eat? #gedanke]
     Anything that steams. I've saved up a hundred and sixty years of appetite. #sprecher:ambrose #stimmung:froh
-* [The line is long. #gedanke]
-    A good sign. Nobody lines up in front of a bad kitchen. #sprecher:ambrose #stimmung:laechelt
+* [You can smell it all the way down the street. #gedanke]
+    A good sign. A bad kitchen keeps its window shut. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_portDelacroix_aussen_rohbau ===

@@ -21,6 +21,9 @@ GLASBRUECKE = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    "handelt:juno:maple-falls-wohnzimmer.aufbruch_morgen@mapleFalls.wohnzimmer": (
+        "Der Satz sagt, dass Juno woanders wartet: am Park, an der Landstraße (junoLandstrasse)"
+    ),
     "handelt:mutter:maple-falls-dachboden.nach_erster_partie@mapleFalls.dachboden": (
         "Mama ruft von unten (Auftragsherkunft, S5, 9.12.2026); sie ist im Wohnzimmer, nicht hier"
     ),

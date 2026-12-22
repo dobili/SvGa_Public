@@ -3097,7 +3097,7 @@
       "eigenschaften": {
         "rolle": "ranger",
         "tun": "Leif Sorensen erklärt den Kindern die Schnitzeljagd",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "links"
       }
     },
@@ -3107,7 +3107,7 @@
       "feld": [23, 12],
       "eigenschaften": {
         "tun": "Pfadfinderkind, sucht Kreidepfeile",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "rechts"
       }
     },
@@ -3166,7 +3166,7 @@
       "feld": [24, 12],
       "eigenschaften": {
         "tun": "Pfadfinderkind, malt einen Kreidepfeil",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "links"
       }
     },
@@ -3176,7 +3176,7 @@
       "feld": [21, 12],
       "eigenschaften": {
         "tun": "Pfadfinderkind, hört Leif zu",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "rechts"
       }
     },

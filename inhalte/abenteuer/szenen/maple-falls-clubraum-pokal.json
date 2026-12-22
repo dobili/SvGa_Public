@@ -968,7 +968,7 @@
       "feld": [11, 8],
       "eigenschaften": {
         "tun": "sitzt am Tisch und stellt die Figuren auf",
-        "wann": "tag",
+        "wann": "kinder",
         "sagt": "statist.mapleFalls.clubraum.schuelerin",
         "bild": "statist-07",
         "sitzt": "rechts"

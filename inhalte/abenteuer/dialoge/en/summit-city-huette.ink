@@ -267,11 +267,11 @@ Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
 ~ revancheSummitCity = false
 // Revanche um eine bessere Nadel: nur Wards Satz, nicht noch einmal die ganze Nadelszene mit Juno.
 {clubkampfSummitCityNadel > 0:
-    ~ clubkampfSummitCityNadel = nadelSummitCity
     A better pin. Down to the last pawn, as promised. #sprecher:ward #stimmung:neutral
+    ~ clubkampfSummitCityNadel = nadelSummitCity
     -> END
 }
-~ clubkampfSummitCityNadel = nadelSummitCity
+// Der Merker kommt erst ganz am Ende (ward_nadel_ende): {rivale} klatscht noch und bleibt so lange stehen.
 {ausgangSummitCityClubkampf == "remis":
     A draw. Down to the last pawn. #sprecher:ward #stimmung:neutral
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward bleibt im Sessel.
@@ -308,18 +308,22 @@ I left a page free! #sprecher:juno #stimmung:froh
 // Hauptweg (11.12.2026): Juno plant die Reise zur Meisterschaft im Tagebuch, die Strecke hat Mama ihr gesagt.
 The next one is for the championship! Mama says tomorrow we go down to the geyser basin and then to Crossroads. #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
-{abschiedGesehen: -> END}
+{abschiedGesehen: -> ward_nadel_ende}
 * [“It wasn't a beautiful game.”]
 - {zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < KURZE_WARDPARTIE: -> ward_kurze_partie}
 It was flawless. #sprecher:ambrose #stimmung:laechelt
 Almost. One or two moves were inaccurate. #sprecher:ambrose #stimmung:froh
 But it was beautiful. I didn't know something so quiet could be beautiful. #sprecher:ambrose #stimmung:froh
 I'm still learning. Imagine that. #sprecher:ambrose #stimmung:lacht
--> END
+-> ward_nadel_ende
 
 === ward_kurze_partie ===
 It was short. She miscalculated once, and you saw it. #sprecher:ambrose #stimmung:laechelt
 That is no small thing. Against her you see that once a year. #sprecher:ambrose #stimmung:froh
+-> ward_nadel_ende
+
+=== ward_nadel_ende ===
+~ clubkampfSummitCityNadel = nadelSummitCity
 -> END
 
 === ward_alltag ===

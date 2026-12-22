@@ -40,3 +40,24 @@ def test_alter_stand_kommt_mit_juno_nach_riverton(name: str):
         timeout=FRIST_SEKUNDEN,
     )
     assert lauf.returncode == 0, lauf.stdout + lauf.stderr
+
+
+@pytest.mark.parametrize("name", sorted(p.stem for p in STAENDE.glob("vor-uebergaengen-*.json")))
+def test_alter_stand_mitten_in_akt_1_haengt_nicht(name: str):
+    """Übergänge Akt 1 (22.12.2026): Vor der Änderung endete der Aufbruch am selben Abend.
+
+    Ein Stand steht kurz vor dem Gespräch mit Mama, einer direkt danach (`aufbruchGesehen` gesetzt, der
+    Merker `aufbruchBesprochen` unbekannt). Beide kommen ans Ende von Akt 1.
+    """
+    if shutil.which("node") is None or not INKJS.exists():
+        pytest.skip("Node oder app/node_modules/inkjs fehlt (vorher im Ordner app/ npm ci)")
+    stand = STAENDE / f"{name}.json"
+    assert "aufbruchBesprochen" not in json.loads(stand.read_text(encoding="utf-8"))["vars"]
+    lauf = subprocess.run(
+        ["node", str(SKRIPT), str(stand), "--bis", "endeAkt1Gesehen", "--sekunden", str(FRIST_SEKUNDEN - 60)],
+        cwd=HAUPTORDNER,
+        capture_output=True,
+        text=True,
+        timeout=FRIST_SEKUNDEN,
+    )
+    assert lauf.returncode == 0, lauf.stdout + lauf.stderr

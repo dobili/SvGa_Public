@@ -63,6 +63,49 @@ def test_loest_aus():
     assert auswertung(f'p.loestAus({{ partie: "o.vorrunde" }}, {dialog})') is True
 
 
+def weiter_bei(knoten: str, runde: str, merker: str) -> bool:
+    """Bringt das Gespräch ``knoten`` die Runde weiter, wenn zuletzt jemand unterwegs angesprochen wurde?"""
+    skript = f"""
+        const p = require({json.dumps(str(SKRIPT))});
+        const r = require({json.dumps(str(SKRIPT.with_name("gesamtsimulation-regeln.cjs")))});
+        const welt = r.ladeWelt(), st = r.neuerStand(1);
+        Object.assign(st.vars, {merker}, {{ amplatz: false, ablauf: "freizeit", tageszeit: "morgen" }});
+        const stand = {{ ...st, besitz: [...st.besitz] }};
+        const e = {{ art: "aufgaben", runde: {json.dumps(runde)} }};
+        console.log(p.versuche(welt, stand, {json.dumps(knoten)}, e, 1, undefined) === null);
+    """
+    lauf = subprocess.run(["node", "-e", skript], cwd=HAUPTORDNER, capture_output=True, text=True, check=True)
+    return json.loads(lauf.stdout)
+
+
+@ohne_node
+def test_ziel_an_seinem_platz_und_echte_funde_bleiben():
+    """Tomas um 7 Uhr (22.12.2026): kein Fund, nur weil die zuletzt angesprochene Figur unterwegs war.
+
+    Gegenproben mit eingebautem Fehler: der Pfeil auf Dot statt auf Tomas, und Tomas vor der
+    Versöhnung („garage_wartet“), bleiben Funde.
+    """
+    tomas, reihe = "desert-springs-garage.tomas", "desertSprings.reiheTomas"
+    bereit = "{ miraGarageGesehen: true, versoehnungGesehen: true }"
+    assert weiter_bei(tomas, reihe, bereit) is True
+    assert weiter_bei("desert-springs-garage.dot", reihe, bereit) is False
+    assert weiter_bei(tomas, reihe, "{ miraGarageGesehen: true }") is False
+
+
+@ohne_node
+def test_vorrunden_der_arena_sind_pflicht():
+    """Alle Vorrunden stehen bei den Pflichtpartien, die der Spieler nicht endlos aufschiebt."""
+    skript = (
+        f"const w = require({json.dumps(str(SKRIPT.with_name('gesamtsimulation-welt.cjs')))}).ladeWelt();"
+        "console.log(JSON.stringify([...w.questBegegnungen].filter((k) => /^capitalArena/.test(k))))"
+    )
+    lauf = subprocess.run(["node", "-e", skript], cwd=HAUPTORDNER, capture_output=True, text=True, check=True)
+    pflicht = set(json.loads(lauf.stdout))
+    daten = json.loads((HAUPTORDNER / "inhalte/abenteuer/begegnungen.json").read_text(encoding="utf-8"))
+    runden = {b["kennung"] for b in daten["begegnungen"] if b["kennung"].startswith("capitalArena.runde")}
+    assert len(runden) == 4 and runden <= pflicht
+
+
 # Spieluhr und Tagesabläufe (22.11.2026): je Tagesphase ein Lauf mit fester Uhr (Morgen, Mittag,
 # Abend, Nacht wie ZIELE in regeln/spieluhr.ts); ohne Wert der Lauf ohne Uhr wie bisher.
 PHASEN = [None, "7", "12", "19", "22"]

@@ -520,7 +520,7 @@ Slowly, move by move, against something that never hesitates. #sprecher:erzaehle
     -> END
 
 === victor_weg ===
-Only on the way to the jetty, between the cedar hedges, do you hear Ambrose again. #sprecher:erzaehler #musik:victor
+Only when {rv_er} looks back at the tablet do you hear Ambrose again. #sprecher:erzaehler #musik:victor
 {rv_Er} holds {rv_sein} head the way he did. A little to one side – when he was calculating. #sprecher:ambrose #stimmung:nachdenklich
 * [“The way who did?”]
     No answer. #sprecher:erzaehler #pause:2
@@ -617,7 +617,7 @@ The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
     A narrow forest track leads in among the cedars. It's too late for that today; better take the bus. #sprecher:erzaehler
     -> END
 - aufbruchRivertonGesehen:
-    The forest track to Riverton. Juno is already walking a little way ahead. #sprecher:erzaehler
+    The forest track to Riverton.{junoDabei(): Juno is already walking a little way ahead.} #sprecher:erzaehler
     -> END
 }
 // Runde 11 (Roman, Kapitel 17, Szene 26): Oktober; Juno zeigt jeden Tag dasselbe Foto (die Reihe

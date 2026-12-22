@@ -184,17 +184,21 @@
         },
         {
           "kennung": "mapleFalls.coachDelgado",
+          "uhr": true,
           "name": "figur.coachDelgado.name",
           "sprite": "figuren/coach-delgado.png",
           "dialog": "maple-falls-clubraum.coach",
-          "gegner": "mapleFalls.coachDelgado"
+          "gegner": "mapleFalls.coachDelgado",
+          "wenn": "nicht nachtImLesesaal oder nadelCedarCreek > 0 oder endeAkt1Gesehen"
         },
         {
           "kennung": "mapleFalls.sam",
+          "uhr": true,
           "name": "figur.sam.name",
           "sprite": "figuren/sam.png",
           "dialog": "maple-falls-clubraum.sam",
-          "gegner": "mapleFalls.sam"
+          "gegner": "mapleFalls.sam",
+          "wenn": "nicht nachtImLesesaal oder nadelCedarCreek > 0 oder endeAkt1Gesehen"
         },
         {
           "kennung": "mapleFalls.skaterJo",
@@ -205,6 +209,7 @@
         },
         {
           "kennung": "mapleFalls.juno",
+          "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-aussen.juno",
@@ -255,6 +260,7 @@
         },
         {
           "kennung": "mapleFalls.carla",
+          "nachts_heim": true,
           "name": "figur.carla.name",
           "sprite": "figuren/carla.png",
           "dialog": "maple-falls-aussen.carla",
@@ -262,6 +268,7 @@
         },
         {
           "kennung": "mapleFalls.carlaSchule",
+          "nachts_heim": true,
           "name": "figur.carla.name",
           "sprite": "figuren/carla.png",
           "dialog": "maple-falls-aussen.carla",
@@ -269,6 +276,7 @@
         },
         {
           "kennung": "mapleFalls.carlaClub",
+          "nachts_heim": true,
           "name": "figur.carla.name",
           "sprite": "figuren/carla.png",
           "dialog": "maple-falls-aussen.carla",
@@ -276,13 +284,15 @@
         },
         {
           "kennung": "mapleFalls.owen",
+          "nachts_heim": true,
           "name": "figur.owen.name",
           "sprite": "figuren/owen.png",
-          "dialog": "maple-falls-aussen.calloway",
+          "dialog": "maple-falls-aussen.owen",
           "wenn": "endeAkt1Gesehen"
         },
         {
           "kennung": "mapleFalls.prattSteg",
+          "nachts_heim": true,
           "name": "figur.pratt.name",
           "sprite": "figuren/pratt.png",
           "dialog": "maple-falls-park.steg",
@@ -290,6 +300,7 @@
         },
         {
           "kennung": "mapleFalls.junoClub",
+          "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-clubraum.juno",
@@ -788,6 +799,7 @@
         },
         {
           "kennung": "cedarCreek.dex",
+          "nachts_heim": true,
           "name": "figur.dex.name",
           "sprite": "figuren/dex.png",
           "dialog": "cedar-creek-bibliothek.dex",
@@ -795,6 +807,7 @@
         },
         {
           "kennung": "cedarCreek.mae",
+          "nachts_heim": "maeEingeladen oder nachtImLesesaal oder nicht reiheMaeBestanden",
           "name": "figur.mae.name",
           "sprite": "figuren/mae.png",
           "dialog": "cedar-creek-bibliothek.mae",
@@ -822,6 +835,7 @@
         },
         {
           "kennung": "cedarCreek.zwillinge",
+          "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
           "dialog": "cedar-creek-aussen.zwillinge",
@@ -829,6 +843,7 @@
         },
         {
           "kennung": "cedarCreek.jonah",
+          "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
           "dialog": "cedar-creek-aussen.zwillinge",
@@ -845,6 +860,7 @@
         },
         {
           "kennung": "cedarCreek.zwillingeDrinnen",
+          "nachts_heim": true,
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
           "dialog": "cedar-creek-bibliothek.zwillinge",
@@ -852,6 +868,7 @@
         },
         {
           "kennung": "cedarCreek.jonahDrinnen",
+          "nachts_heim": true,
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
           "dialog": "cedar-creek-bibliothek.zwillinge",
@@ -923,7 +940,11 @@
           "name": "figur.okafor.name",
           "sprite": "figuren/okafor.png",
           "dialog": "cedar-creek-archiv.karton",
-          "wenn": "okaforGetroffen und nicht archivGeordnet"
+          "wenn": "okaforGetroffen und nicht archivGeordnet",
+          "auftritt": {
+            "wartet": "nicht archivGeordnet",
+            "von": "kellerAusgang"
+          }
         },
         {
           "kennung": "cedarCreek.botMarie",
@@ -1283,6 +1304,7 @@
         },
         {
           "kennung": "wegMapleCedar.pratt",
+          "nachts_heim": true,
           "name": "figur.pratt.name",
           "sprite": "figuren/pratt.png",
           "dialog": "weg-maple-cedar.tafel",
@@ -1290,6 +1312,7 @@
         },
         {
           "kennung": "wegMapleCedar.tessa",
+          "nachts_heim": true,
           "name": "figur.tessa.name",
           "sprite": "figuren/joggerin.png",
           "dialog": "weg-maple-cedar.tessa",
@@ -1304,6 +1327,7 @@
         },
         {
           "kennung": "wegMapleCedar.odette",
+          "nachts_heim": "flohmarktKarteErhalten",
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
           "dialog": "weg-maple-cedar.ereignis_flohmarkt",
@@ -1311,6 +1335,7 @@
         },
         {
           "kennung": "wegMapleCedar.tessaFluss",
+          "nachts_heim": true,
           "name": "figur.tessa.name",
           "sprite": "figuren/joggerin.png",
           "dialog": "weg-maple-cedar.tessa",
@@ -1325,6 +1350,7 @@
         },
         {
           "kennung": "wegMapleCedar.tessaZedern",
+          "nachts_heim": true,
           "name": "figur.tessa.name",
           "sprite": "figuren/joggerin.png",
           "dialog": "weg-maple-cedar.tessa",
@@ -1762,6 +1788,7 @@
         },
         {
           "kennung": "riverton.tamsin",
+          "nachts_heim": "slickGetroffen und (zuschauenAngeboten oder nicht reiheTamsinBestanden)",
           "name": "figur.tamsin.name",
           "sprite": "figuren/tamsin.png",
           "dialog": "riverton-pavillon.tamsin",
@@ -1787,21 +1814,33 @@
           "name": "figur.pops.name",
           "sprite": "figuren/pops.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.harlanPavillon",
           "name": "figur.harlan.name",
           "sprite": "figuren/harlan.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.albescuPavillon",
           "name": "figur.albescu.name",
           "sprite": "figuren/albescu.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.pops",
@@ -1821,6 +1860,7 @@
         },
         {
           "kennung": "riverton.albescu",
+          "nachts_heim": "schuppenOffen oder nicht gefundenSchluessel",
           "name": "figur.albescu.name",
           "sprite": "figuren/albescu.png",
           "dialog": "riverton-aussen.albescu",
@@ -3918,7 +3958,11 @@
           "datei": "karten/silicon-bay-akademie.json",
           "name": "ort.siliconBay.akademie",
           "innen": true,
-          "musik": "musik/silicon-bay.akademie.m4a"
+          "musik": "musik/silicon-bay.akademie.m4a",
+          "eingang": {
+            "dialog": "silicon-bay-akademie.lin_zettel",
+            "wenn": "epilogGesehen und nicht kellerclubFertig und nicht linZettelGesehen"
+          }
         },
         {
           "kennung": "siliconBay.serverraum",
@@ -6373,7 +6417,7 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "summit-city-huette.victor_huette",
-          "wenn": "endeAkt3Gesehen und (nicht victorKriseGesehen oder victorSeiteGegeben)",
+          "wenn": "endeAkt3Gesehen und (nicht victorKriseGesehen oder (victorSeiteGegeben und clubkampfSummitCityNadel == 0))",
           "auftritt": {
             "wartet": "nicht victorKriseGesehen",
             "von": "huetteAusgang"
@@ -7853,7 +7897,7 @@
           "name": "figur.pruitt.name",
           "sprite": "figuren/pruitt.png",
           "dialog": "ghost-town-aussen.pruitt",
-          "wenn": "nicht gaestebuchGesehen oder steinSchildGesehen"
+          "wenn": "(grabGesehen und nicht gaestebuchGesehen) oder steinSchildGesehen"
         },
         {
           "kennung": "ghostTown.victorBus",

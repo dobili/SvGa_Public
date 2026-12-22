@@ -761,7 +761,7 @@
         "von": "46,24",
         "bis": "57,24",
         "tun": "zwei Kinder laufen um die Wette",
-        "wann": "tag"
+        "wann": "kinder"
       }
     },
     {
@@ -888,7 +888,7 @@
         "von": "26,30",
         "bis": "26,30",
         "tun": "spielt am Picknicktisch Räuberschach",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "oben",
         "sagt": "statist.pinewoodCamp.aussen.raeuberkind"
       }
@@ -901,7 +901,7 @@
         "von": "26,27",
         "bis": "26,27",
         "tun": "verschenkt am Picknicktisch eine Dame",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "unten",
         "sagt": "statist.pinewoodCamp.aussen.raeuberkindB"
       }

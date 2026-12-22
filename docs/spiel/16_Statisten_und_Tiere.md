@@ -286,6 +286,9 @@ Karte höchstens zwei Zitate, damit es nicht wie ein Kalender klingt.
 | `rennen`     | Herde zieht über die Karte (Bisons, wilde Pferde)                                                        |
 | `schwimmen`  | auf Wasserfeldern zwischen `von` und `bis` (Enten, Alligator, Delfin)                                    |
 
+Ein folgendes Tier mit der Eigenschaft `revier` (`ja`) bleibt zwischen `von` und `bis`: Der Hund in
+Cedar Creek kommt auf dem Gehweg mit, aber nie auf die Fahrbahn (22.12.2026).
+
 Tiere sperren nicht. Der Held läuft nie an einem Tier fest.
 
 ### 5.2 Bilder

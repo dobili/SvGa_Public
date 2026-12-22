@@ -56,6 +56,8 @@ export default defineConfig({
     "verkehrsfoto.spec.ts",
     "variantenprobe.spec.ts",
     "grabprobe.spec.ts",
+    "busprobe.spec.ts",
+    "abfahrtprobe.spec.ts",
   ],
   timeout: (minuten + ZUSCHLAG_MINUTEN) * MS_JE_MINUTE,
   workers: 1,

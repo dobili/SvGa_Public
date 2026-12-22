@@ -126,7 +126,17 @@ export function Dialog({
   // Kameraschwenk (oberwelt/schwenkschicht.ts): Die Zeile erscheint erst am Ziel; ein Tippen auf
   // „Weiter“ oder das Fenster lässt die Fahrt ans Ziel springen.
   const fahrt = useSchwenkfahrt();
-  const wartet = pausiert || buehneWartet || fahrt.laeuft;
+  // Zeile mit `#fahrzeug`: gesperrt vom ersten Bild an, auch bevor die Bühne sie übernommen hat
+  // (der Effekt unten läuft ein Bild später), und kein Überspringen des Schwenks über „Weiter“: Der
+  // Knopf bliebe danach bis zum Ende der Fahrt gesperrt und flackerte (teil22). Ein Tipp aufs
+  // Fenster überspringt den Schwenk weiterhin.
+  const [gespielt, setzeGespielt] = useState<Dialogschritt | null>(null);
+  const mitFahrzeug =
+    beiZeile !== undefined &&
+    letzteZeile?.art === "zeile" &&
+    letzteZeile.zeile.tags.fahrzeug !== undefined;
+  const wartet =
+    pausiert || buehneWartet || fahrt.laeuft || (mitFahrzeug && gespielt !== letzteZeile);
   const [erinnerung, setzeErinnerung] = useState(() =>
     letzteZeile ? erinnerungNach(false, letzteZeile) : false,
   );
@@ -141,6 +151,9 @@ export function Dialog({
     if (letzteZeile?.art === "zeile") {
       tonregie.dialogzeile(letzteZeile.zeile.tags);
       beiZeile?.(letzteZeile.zeile.tags);
+      // Zusammen mit der Sperre der Bühne in einem Zug, sonst wäre „Weiter“ dazwischen ein Bild frei.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (letzteZeile.zeile.tags.fahrzeug !== undefined) setzeGespielt(letzteZeile);
     }
     const dauer = letzteZeile ? dauerVon(letzteZeile) : 0;
     if (dauer === 0) return;
@@ -320,7 +333,7 @@ export function Dialog({
           <button
             type="button"
             className="abenteuer-dialog-weiter"
-            disabled={wartet && !fahrt.laeuft}
+            disabled={wartet && (mitFahrzeug || !fahrt.laeuft)}
             data-pause={wartet ? "ja" : undefined}
             aria-disabled={zeileGeschuetzt ? true : undefined}
             onClick={fahrt.laeuft || zeileGeschuetzt ? undefined : weiter}

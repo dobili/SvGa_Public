@@ -89,6 +89,7 @@ function zugang() {
     kachel: KACHEL,
     frei: () => true,
     szene: {
+      tweens: { add: (t: { onComplete: () => void }) => t.onComplete() },
       cameras: { main: { worldView: { contains: () => true, width: 400, height: 800 } } },
       children: { getByName: () => null, list: [] },
     },
@@ -130,5 +131,58 @@ describe("Abfahrt im Gespräch", () => {
     expect(held.alpha).toBe(0);
     loeseAbfahrt();
     expect(abfahrt).toHaveBeenCalledWith("bus");
+  });
+
+  it("fährt das Fahrzeug noch ein, wird erst eingestiegen, wenn es steht (Crossroads, teil22)", async () => {
+    const einfahrend: Fahrzeug = { ...amHalt(), strecke: HALT - 3, tempo: 4 };
+    const { buehne, abfahrt } = buehneMit([einfahrend]);
+    const pruefer: (() => void)[] = [];
+    const events = {
+      on: (_e: string, fn: () => void) => pruefer.push(fn),
+      off: (_e: string, fn: () => void) => pruefer.splice(pruefer.indexOf(fn), 1),
+    };
+    const mitBild = { ...buehne, events: events as unknown as Fahrzeugbuehne["events"] };
+    const { z, held } = zugang();
+    const fahrt = fahrzeugfahrt(mitBild, z, { route: "bus", art: "abfahrt", personen: ["held"] });
+    await Promise.resolve();
+    pruefer.forEach((p) => p()); // ein Bild: fährt noch
+    expect(held.alpha).toBe(1); // noch nicht eingestiegen
+    Object.assign(einfahrend, { strecke: HALT, tempo: 0 });
+    [...pruefer].forEach((p) => p()); // steht
+    await fahrt;
+    expect(held.alpha).toBe(0);
+    expect(abfahrt).not.toHaveBeenCalled();
+    loeseAbfahrt();
+  });
+
+  it("steht es vor jemandem, der nicht weicht, wird dort eingestiegen, egal wie weit vor dem Halt", async () => {
+    vi.useFakeTimers();
+    try {
+      const bus = { ...amHalt(), strecke: HALT - 8.5 }; // Fernbus Ironwood
+      const { buehne } = buehneMit([bus]);
+      const bilder = new Set<() => void>();
+      const events = {
+        on: (_e: string, fn: () => void) => bilder.add(fn),
+        off: (_e: string, fn: () => void) => bilder.delete(fn),
+      };
+      const mitBild: Fahrzeugbuehne = {
+        verkehr: buehne.verkehr && { ...buehne.verkehr, stehtVorJemandem: () => true },
+        events: events as unknown as Fahrzeugbuehne["events"],
+      };
+      const { z, held } = zugang();
+      const fahrt = fahrzeugfahrt(mitBild, z, { route: "bus", art: "abfahrt", personen: ["held"] });
+      await Promise.resolve();
+      expect(held.alpha).toBe(1);
+      [...bilder].forEach((b) => b());
+      vi.advanceTimersByTime(3000);
+      [...bilder].forEach((b) => b());
+      // Der Held steht hier mehr als 6 Felder von der Tür; das Umstellen blendet (Attrappe sofort).
+      await fahrt;
+      expect(held.alpha).toBe(0);
+      expect(bus.haltBei).toBe(HALT - 8.5); // bleibt dort stehen, rollt nicht zum Halt nach
+      loeseAbfahrt();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

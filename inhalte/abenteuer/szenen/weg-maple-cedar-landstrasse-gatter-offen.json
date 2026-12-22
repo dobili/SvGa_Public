@@ -4933,11 +4933,11 @@
     {
       "name": "wildpferde",
       "typ": "tier",
-      "feld": [24, 22],
+      "feld": [26, 23],
       "eigenschaften": {
         "verhalten": "ausweichen",
-        "von": "20,21",
-        "bis": "28,23"
+        "von": "26,23",
+        "bis": "27,23"
       }
     },
     {

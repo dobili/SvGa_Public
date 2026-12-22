@@ -76,8 +76,9 @@ export function schwenkeKamera(
 }
 
 /**
- * Fährt die Kamera zu einem Punkt der Karte (Kartenpixel), wie schwenkeKamera zu einem benannten
- * Ziel; bis zur Ankunft meldet der Speicher „Fahrt läuft“. Für `>abfahrt` ohne `#schwenk`, wenn das
+ * Fährt die Kamera zu einem Punkt der Karte (Kartenpixel). Anders als schwenkeKamera meldet sie
+ * keine Fahrt: Die Zeile steht schon da und wartet ohnehin auf das Einsteigen; sonst verschwände der
+ * Text, und „Weiter“ wäre zum Überspringen kurz aktiv (Flackern, teil22). Für `>abfahrt` ohne `#schwenk`, wenn das
  * Fahrzeug außerhalb des Ausschnitts steht (Vorgabe S2, 22.12.2026). Ohne Kameraführung nichts.
  */
 export function schwenkeZuPunkt(
@@ -92,8 +93,7 @@ export function schwenkeZuPunkt(
   const kamera = z.szene.cameras.main;
   const bild = { breite: kamera.width, hoehe: kamera.height };
   const raender = raenderMitDialog(verdeckt, dialog, bild, kamera.zoomX || 1);
-  setzeFahrt(true, () => fuehrung.ueberspringe());
-  if (!fuehrung.schwenke(punkt, raender, sofort, () => setzeFahrt(false))) setzeFahrt(false);
+  fuehrung.schwenke(punkt, raender, sofort);
 }
 
 /** Lage einer sichtbaren Figur der Szene in Kartenpixeln, oder null. */

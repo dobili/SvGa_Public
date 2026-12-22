@@ -180,6 +180,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Juno hat ihren eigenen. Läuft das Spiel dort flüssig? Gefällt es dir, bekommen es alle Häuser.
 - [ ] N3537. **Furt im Zedernwald (0.4.18, nur Beta):** Die vier Trittsteine liegen im Wasser, ohne
       grüne Streifen daneben, und du kommst hinüber und zurück.
+- [ ] N3538. **Briefe nach dem Epilog (0.4.18, nur Beta):** Hast du eine Person schon besucht, bevor
+      du ihren Brief liest, bleibt die Aufgabe nicht mehr offen. Hing sie bei dir schon, löst sie
+      sich beim Betreten der nächsten Karte.
+- [ ] N3539. **Große Tiere in echter Größe (0.4.18, nur Beta, dein Wunsch):** Kühe, Pferde, Bisons,
+      Pony, Hirsch, Reh, Robbe, Alligator, Delfin, Pelikan und Schwan. Gut zu sehen auf der Weide an
+      der Landstraße und in Crossroads. Durch die hinteren Tiere einer Gruppe kannst du noch
+      hindurchlaufen, und beim Ausweichen überlappen sie sich manchmal; beides ist in Arbeit.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß
@@ -927,6 +934,27 @@ Nachts leuchtet im ganzen Spiel kein einziges Fenster. Beim Diner in Maple Falls
 Maple Falls (Diner, dein Haus, Clubhaus): warmes Licht in den Fenstern, solange dort jemand wach ist.
 Die Häuserbilder bleiben unverändert, das Licht liegt nur darüber. Noch nicht umgesetzt, weil es das
 Aussehen aller Orte ändert. Magst du die Probe?
+
+### Q-AKT1 Zwei Übergänge in Akt 1, eine Zugfahrt in Akt 4 (22.12.2026)
+
+1. **Aufbruch nach Cedar Creek:** Clubkampf und Rivale enden abends, danach schickt Mama den Helden
+   sofort los. Die Texte unterwegs erzählen aber von warmer Sonne und Freitag. **Empfehlung:** erst
+   schlafen, dann ein Satz wie „Am nächsten Morgen, es ist Freitag.“ und die Uhr auf Morgen.
+2. **Schultür in Maple Falls:** Juno sagt „Komm, ich bring dich hin“, gleich danach erzählt der Coach
+   einen ganzen Schulvormittag. **Empfehlung:** ein kurzer Übergang dazwischen, etwa „Der Vormittag
+   vergeht.“
+
+3. **Morgenzug von Desert Springs nach Maple Falls (Akt 4):** Mama bleibt laut Text in Desert Springs
+   („Ruf an, wenn du angekommen bist“), steht bei der Ankunft aber schon zu Hause im Wohnzimmer. Mit
+   Juno ist es nach dem Highway-Aufbruch genauso. **Empfehlung:** Wer da ist, fährt nach Maple Falls
+   mit, und zu Hause geht jeder an seinen Platz. Die Fahrt nach Port Delacroix bleibt unverändert.
+
+   **Dasselbe am Fernbus aus Crossroads und an der Fähre nach Silicon Bay:** Mama (teils auch Juno)
+   steigt laut Text mit ein oder steht mit an Deck, fehlt am Ziel aber ohne ein Wort. **Empfehlung als
+   gemeinsame Regel für alle Reisen:** Wer mit einsteigt, ist am Ziel auch dabei; nur in Maple Falls
+   geht jeder an seinen Platz. Kommt Juno erst am Ziel dazu, sagt sie einen kurzen Satz.
+
+Alles drei ändert die Erzählung, deshalb noch nicht umgesetzt.
 
 ### W2 Varianten in der App: Freischaltziele und Gegner (14.12.2026)
 

@@ -52,6 +52,7 @@ import {
 } from "./schwenkschicht";
 import { begleitfigur } from "./begleitkamera";
 import { fahrzeugauftrag } from "./fahrzeugauftrag";
+import { Buehnensperre } from "./buehnensperre";
 import { brichAnkunftAb, fahrzeugfahrt, loeseAbfahrt, zeigeHeldWieder } from "./fahrzeugregie";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 
@@ -138,6 +139,8 @@ export function useBuehne(k: Oberweltkern): Buehne {
     uhrGeaendert.current = true;
   };
   const [laeuft, setzeLaeuft] = useState(false);
+  // Wege, Fahrten, Warten auf die Szene: „Weiter“ erst, wenn alles fertig ist (buehnensperre.ts).
+  const [sperre] = useState(() => new Buehnensperre(setzeLaeuft));
   // Warten auf ein ankommendes Fahrzeug (Befund 8 des Autors, 14.12.2026): „Abbrechen“ im Dialog.
   const [wartendeRoute, setzeWartendeRoute] = useState<string | null>(null);
   // Wen dieses Gespräch versetzt hat (#stelle: Auftrag, #gehe: null); am Ende gemerkt (figurlagen.ts).
@@ -189,7 +192,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
     // Ohne Zugang (keine Szene) ging die Anweisung früher still verloren (Durchlauf eilig, 9.12.2026).
     if (!zugang) console.warn("Bühne ohne Szene, Anweisung entfällt:", tags.stelle ?? tags.gehe);
     if (!zugang || wege.length === 0) return;
-    setzeLaeuft(true);
+    const angekommen = sperre.beginne();
     const fertig = Promise.all(
       wege.map((w) => (w.nebenbei ? void fuehre(zugang, w) : fuehre(zugang, w))),
     );
@@ -205,7 +208,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
     const aktuell = k.standRef.current;
     if (aktuell) k.schreibe({ ...aktuell, position: k.position(aktuell) });
     void fertig.then(() => {
-      setzeLaeuft(false);
+      angekommen();
       if (zurueck) schwenkeZurueck(zugang, ruhig());
     });
   };
@@ -216,7 +219,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
     const zugang = szene?.fuehrungszugang();
     const auftrag = fahrzeugauftrag(wert);
     if (!szene || !zugang || !auftrag) return void console.warn("Story-Fahrt entfällt:", wert);
-    setzeLaeuft(true);
+    const gefahren = sperre.beginne();
     // „Abbrechen“ nur bei selbst gewählten Fahrten (`>abbrechbar`), nie bei Story-Ankünften.
     if (auftrag.abbrechbar) setzeWartendeRoute(auftrag.route);
     // `>abfahrt`: Steht das Fahrzeug außer Bild und schwenkt die Zeile nicht selbst, fährt die
@@ -226,7 +229,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
         ? (p: { x: number; y: number }) => schwenkeZuPunkt(zugang, p, dialoglage(), ruhig())
         : undefined;
     void fahrzeugfahrt(szene, zugang, auftrag, zeige).then(() => {
-      setzeLaeuft(false);
+      gefahren();
       setzeWartendeRoute(null);
     });
   };
@@ -246,16 +249,12 @@ export function useBuehne(k: Oberweltkern): Buehne {
    * stand leer). So lange wartet die Zeile, „Weiter“ ist gesperrt (szenebereit.ts).
    */
   const zeile = (tags: Readonly<Record<string, string>>): void => {
-    let wartet = false;
+    let bereit: (() => void) | null = null;
     const sofort = wennSzeneBereit(k.spiel.current, () => {
-      if (!wartet) return spieleZeile(tags);
-      setzeLaeuft(false);
-      spieleZeile(tags);
+      spieleZeile(tags); // erst die Sperren der Zeile, dann die des Wartens: kein Aufblitzen
+      bereit?.();
     });
-    if (!sofort) {
-      wartet = true;
-      setzeLaeuft(true);
-    }
+    if (!sofort) bereit = sperre.beginne();
   };
   const spieleZeile = (tags: Readonly<Record<string, string>>): void => {
     // Wer in der Zeile davor eingestiegen ist, fährt jetzt ab (fahrzeugregie.ts, ohne Warten).
@@ -316,6 +315,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (zugang && karte) merkeBewegte(zugang, karte, bewegt.current);
       bewegt.current = new Map();
       if (zugang) stehAuf(zugang);
+      sperre.leere();
       loeseAbfahrt(); // eingestiegen in der letzten Zeile: das Fahrzeug fährt jetzt ab
       if (zugang) zeigeHeldWieder(zugang); // eingestiegen, aber keine Reise (fahrzeugregie.ts)
       if (zugang) wendeZurueck(zugang);

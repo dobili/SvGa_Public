@@ -1264,10 +1264,10 @@
     {
       "name": "rinder",
       "typ": "tier",
-      "feld": [12, 3],
+      "feld": [11, 2],
       "eigenschaften": {
         "von": "11,2",
-        "bis": "14,5",
+        "bis": "12,3",
         "verhalten": "ausweichen"
       }
     },
@@ -1466,13 +1466,43 @@
       }
     },
     {
-      "name": "rinderStrasse",
+      "name": "rind1",
       "typ": "tier",
-      "feld": [60, 22],
+      "feld": [60, 23],
       "eigenschaften": {
-        "von": "60,22",
+        "von": "60,23",
         "bis": "60,23",
-        "verhalten": "ausweichen"
+        "verhalten": "stehen"
+      }
+    },
+    {
+      "name": "rind2",
+      "typ": "tier",
+      "feld": [62, 23],
+      "eigenschaften": {
+        "von": "62,23",
+        "bis": "62,23",
+        "verhalten": "stehen"
+      }
+    },
+    {
+      "name": "rind3",
+      "typ": "tier",
+      "feld": [60, 25],
+      "eigenschaften": {
+        "von": "60,25",
+        "bis": "60,25",
+        "verhalten": "stehen"
+      }
+    },
+    {
+      "name": "rind4",
+      "typ": "tier",
+      "feld": [62, 25],
+      "eigenschaften": {
+        "von": "62,25",
+        "bis": "62,25",
+        "verhalten": "stehen"
       }
     }
   ],

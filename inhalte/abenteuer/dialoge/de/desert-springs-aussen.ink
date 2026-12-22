@@ -323,11 +323,14 @@ Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleic
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Ruf an, wenn du angekommen bist. Wir warten hier auf dich.“|Mama bleibt hier. „Ich komme mit dem Fernbus nach, das Zimmer ist bezahlt. Ruf an, wenn du angekommen bist.“} #sprecher:erzaehler
     }
-    {highwayAufbruchGesehen and mamaHier():
-        Juno und Mama bleiben hier. #sprecher:erzaehler
-        Fahr ruhig. Wir warten hier auf dich. #sprecher:mutter #stimmung:laechelt
+    // Nach dem Aufbruch fahren beide mit und gehen zu Hause an ihren Platz (22.12.2026): „Wir warten hier“
+    // stimmte nicht, Mama stand bei der Ankunft im Wohnzimmer (begleitluecke-reise.cjs).
+    {
+    - highwayAufbruchGesehen and mamaHier():
+        Ihr steigt ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held,mutter,juno
+    - else:
+        Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
-    Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
     Erst am nächsten Morgen hält er in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")

@@ -1638,12 +1638,32 @@
       }
     },
     {
-      "name": "wildpferde",
+      "name": "wildpferd1",
       "typ": "tier",
       "feld": [15, 27],
       "eigenschaften": {
         "von": "15,27",
         "bis": "21,27",
+        "verhalten": "rennen"
+      }
+    },
+    {
+      "name": "wildpferd2",
+      "typ": "tier",
+      "feld": [18, 31],
+      "eigenschaften": {
+        "von": "18,31",
+        "bis": "22,31",
+        "verhalten": "rennen"
+      }
+    },
+    {
+      "name": "wildpferd3",
+      "typ": "tier",
+      "feld": [25, 28],
+      "eigenschaften": {
+        "von": "25,28",
+        "bis": "31,28",
         "verhalten": "rennen"
       }
     },

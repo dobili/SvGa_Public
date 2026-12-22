@@ -35,7 +35,7 @@ def test_keine_funde_in_den_staenden():
     assert lauf.returncode == 0, (lauf.stdout + lauf.stderr)[-4000:]
     # Gegenprobe: Es wurde wirklich gespielt.
     knoten = [int(n) for n in re.findall(r"(\d+) Knoten", lauf.stdout)]
-    assert len(knoten) >= 1 and min(knoten) > 200
+    assert len(knoten) == 2 and min(knoten) > 200
 
 
 @ohne_node

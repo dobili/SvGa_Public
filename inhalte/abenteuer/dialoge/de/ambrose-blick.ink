@@ -796,8 +796,8 @@ Und endlich Pferde! Ich dachte schon, ihr hättet sie alle abgeschafft. #spreche
     Jeder steht dem anderen im Weg. Aber sie stehen seit Ewigkeiten und beschweren sich nicht. #sprecher:ambrose #stimmung:lacht
 * [Kannst du reiten? #gedanke]
     Leidlich. Das Pferd und ich waren uns selten einig, wer von uns führt. #sprecher:ambrose #stimmung:lacht
-* [Da oben kreist ein Falke. #gedanke]
-    Er sieht das ganze Brett auf einmal. Darum beneide ich ihn mehr als um die Flügel. #sprecher:ambrose #stimmung:nachdenklich
+* [Ob hier Falken wohnen? #gedanke]
+    Gewiss. Von dort oben sehen sie das ganze Brett auf einmal. Darum beneide ich sie mehr als um die Flügel. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_hochebene_schule_schulbus ===
@@ -808,8 +808,8 @@ Zu meiner Zeit ging man eine Stunde zu Fuß oder blieb dumm. Die meisten gingen.
     Natürlich. Aber wer geht, kann unterwegs eine Stellung im Kopf drehen. #sprecher:ambrose #stimmung:laechelt
 * [Warst du gut in der Schule? #gedanke]
     Im Rechnen ja, im Stillsitzen nein. Mein Lehrer nannte mich einen Springer, und es war kein Lob. #sprecher:ambrose #stimmung:lacht
-* [Die werfen einen Ball in einen Korb. #gedanke]
-    Und freuen sich jedes Mal. Ein Spiel mit nur einem Zug. Erholsam, stelle ich mir vor. #sprecher:ambrose #stimmung:lacht
+* [Vor der Schule steht ein Fahnenmast. #gedanke]
+    Ganz allein und ohne Deckung. Auf dem Brett hätte ich da längst einen Bauern danebengestellt. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_summitCity_aussen_seilbahn ===
@@ -963,7 +963,7 @@ Und am Abend ein Feuer. Am Feuer wurden die besten Partien erzählt, lange bevor
 
 === blick_wegPinewoodGhost_canyonrand_kletterer ===
 {ambroseFehlt(): -> END}
-Dort hängen Leute an der Felswand. Freiwillig, an einem Faden! #sprecher:ambrose #stimmung:ueberrascht
+Dort hängt ein Seil in der Felswand. Da steigen Leute hinauf. Freiwillig, an einem Faden! #sprecher:ambrose #stimmung:ueberrascht
 Und ich dachte, ich sei am Brett waghalsig gewesen. #sprecher:ambrose #stimmung:lacht
 * [Das nennt man Klettern. #gedanke]
     Das nennt man Leichtsinn mit Ausrüstung. Aber ich sehe gern zu, das gebe ich zu. #sprecher:ambrose #stimmung:lacht
@@ -1049,7 +1049,7 @@ Die meisten fanden Stein. Und gruben am nächsten Morgen trotzdem weiter. Das ac
 
 === blick_wegGhostCapital_seeufer_strand ===
 {ambroseFehlt(): -> END}
-Ein See, so groß, dass er sich für ein Meer hält. Und Leute, die im Sand liegen und nichts tun. #sprecher:ambrose #stimmung:friedlich
+Ein See, so groß, dass er sich für ein Meer hält. Und Schirme im Sand, unter denen man liegt und nichts tut. #sprecher:ambrose #stimmung:friedlich
 Nichtstun als Vergnügen. Das hätte ich früher lernen sollen. #sprecher:ambrose #stimmung:laechelt
 * [Dann lern es jetzt. #gedanke]
     Ich übe. Siehst du? Ich stehe hier und will gar nichts. Es geht ganz gut. #sprecher:ambrose #stimmung:friedlich
@@ -1086,10 +1086,10 @@ Und der Kaffee kommt aus einem Haus, das selbst wie ein Becher aussieht. Man wil
 === blick_capitalArena_ubahnhof_zug ===
 {ambroseFehlt(): -> END}
 Ein Bahnhof unter der Erde, und der Zug ist bemalt wie ein Zirkuswagen. #sprecher:ambrose #stimmung:ueberrascht
-Und zwischen den Pfeilern spielen sie Schach, mit Kreide und Klapptischen. Das ist das Schönste, was ich in dieser Stadt gesehen habe. #sprecher:ambrose #stimmung:froh
+Und zwischen den Pfeilern stehen Schachbretter auf Klapptischen. Das ist das Schönste, was ich in dieser Stadt gesehen habe. #sprecher:ambrose #stimmung:froh
 * [Fast wie ein Kaffeehaus. #gedanke]
     Besser. Im Kaffeehaus spielte man, um gesehen zu werden. Hier spielt man, obwohl es keiner sieht. #sprecher:ambrose #stimmung:friedlich
-* [Die spielen irre schnell. #gedanke]
+* [Hier wird irre schnell gespielt. #gedanke]
     Ein Zug in einem Atemzug. Meine Gegner hätten in der Zeit ihre Brille geputzt. #sprecher:ambrose #stimmung:lacht
 * [Hier unten hallt alles. #gedanke]
     Dann klingt jeder Zug wie ein Paukenschlag. So sollte es immer sein. #sprecher:ambrose #stimmung:froh

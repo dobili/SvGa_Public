@@ -794,8 +794,8 @@ And at last, horses! I thought you'd done away with them all. #sprecher:ambrose 
     Each one stands in the other's way. But they've stood for ages and don't complain. #sprecher:ambrose #stimmung:lacht
 * [Can you ride? #gedanke]
     Passably. The horse and I rarely agreed on which of us was leading. #sprecher:ambrose #stimmung:lacht
-* [There's a hawk circling up there. #gedanke]
-    It sees the whole board at once. I envy it that more than its wings. #sprecher:ambrose #stimmung:nachdenklich
+* [Do you think hawks live here? #gedanke]
+    Certainly. From up there they see the whole board at once. I envy them that more than their wings. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_hochebene_schule_schulbus ===
@@ -806,8 +806,8 @@ In my day you walked an hour or stayed ignorant. Most walked. #sprecher:ambrose 
     Of course. But whoever walks can turn a position over in their head along the way. #sprecher:ambrose #stimmung:laechelt
 * [Were you good at school? #gedanke]
     At arithmetic, yes; at sitting still, no. My teacher called me a knight, and it wasn't praise. #sprecher:ambrose #stimmung:lacht
-* [They're throwing a ball into a basket. #gedanke]
-    And they're happy every time. A game with only one move. Restful, I imagine. #sprecher:ambrose #stimmung:lacht
+* [There's a flagpole in front of the school. #gedanke]
+    All alone and undefended. On the board I would have put a pawn beside it long ago. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_summitCity_aussen_seilbahn ===
@@ -961,7 +961,7 @@ And in the evening a fire. The best games were told around the fire, long before
 
 === blick_wegPinewoodGhost_canyonrand_kletterer ===
 {ambroseFehlt(): -> END}
-There are people hanging on the rock face. Voluntarily, from a thread! #sprecher:ambrose #stimmung:ueberrascht
+There is a rope hanging on the rock face. People climb up there. Voluntarily, on a thread! #sprecher:ambrose #stimmung:ueberrascht
 And I thought I was daring at the board. #sprecher:ambrose #stimmung:lacht
 * [That's called climbing. #gedanke]
     That's called recklessness with equipment. But I admit I like to watch. #sprecher:ambrose #stimmung:lacht
@@ -1047,7 +1047,7 @@ Most found stone. And dug on the next morning anyway. I respect that. #sprecher:
 
 === blick_wegGhostCapital_seeufer_strand ===
 {ambroseFehlt(): -> END}
-A lake so big it thinks it's a sea. And people lying in the sand doing nothing. #sprecher:ambrose #stimmung:friedlich
+A lake so big it thinks it's a sea. And umbrellas in the sand, where one lies down and does nothing. #sprecher:ambrose #stimmung:friedlich
 Doing nothing as a pleasure. I should have learned that sooner. #sprecher:ambrose #stimmung:laechelt
 * [Then learn it now. #gedanke]
     I'm practicing. You see? I'm standing here wanting nothing at all. It's going quite well. #sprecher:ambrose #stimmung:friedlich
@@ -1084,10 +1084,10 @@ And the coffee comes from a house that itself looks like a cup. They clearly wan
 === blick_capitalArena_ubahnhof_zug ===
 {ambroseFehlt(): -> END}
 A station under the earth, and the train is painted like a circus wagon. #sprecher:ambrose #stimmung:ueberrascht
-And between the pillars they're playing chess, with chalk and folding tables. That's the most beautiful thing I've seen in this city. #sprecher:ambrose #stimmung:froh
+And between the pillars there are chessboards on folding tables. That's the most beautiful thing I've seen in this city. #sprecher:ambrose #stimmung:froh
 * [Almost like a coffeehouse. #gedanke]
     Better. In the coffeehouse you played to be seen. Here you play though nobody sees. #sprecher:ambrose #stimmung:friedlich
-* [They play insanely fast. #gedanke]
+* [They play insanely fast here. #gedanke]
     A move in a single breath. In that time my opponents would have polished their spectacles. #sprecher:ambrose #stimmung:lacht
 * [Everything echoes down here. #gedanke]
     Then every move sounds like a drumbeat. It should always be so. #sprecher:ambrose #stimmung:froh

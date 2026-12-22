@@ -58,6 +58,7 @@ class Auftrag:
     wasser: bool
     land: dict[Feld, str] = field(default_factory=dict)  # Landfelder am Rand → Bodenart
     offen: set[Feld] = field(default_factory=set)  # Nachbarfelder ohne Rand
+    rund: Callable[[tuple[float, float]], bool] | None = None  # Ufer nachrunden (Szenenfeld ufer_rund)
     hart: set[Feld] = field(default_factory=set)  # Felder der Fläche, die Kacheln bleiben
     stirn: set[tuple[Feld, Feld]] = field(default_factory=set)  # feste Kanten (Wegende an der Tür)
     nur_umriss: set[Feld] = field(default_factory=set)  # Land für den Umriss, wird nicht bemalt
@@ -347,7 +348,7 @@ def male(bild: Image.Image, auftrag: Auftrag, kachel_aus: Callable[[str], Image.
     }
     if not frei:
         return 0
-    zuege = randzuege(auftrag.felder, auftrag.fest)
+    zuege = randzuege(auftrag.felder, auftrag.fest, auftrag.rund)
     r = ringe(maske(bild.size, zuege, [flaeche(z) for z in zuege]), auftrag.offen)
     lager: dict[str | None, object] = {None: auftrag.innen.load()}
 
@@ -391,4 +392,9 @@ def weiche_raender(
         auftrag.treppen = treppen
         auftrag.vorher = vorher.load() if vorher else None
         gemalt += male(bild, auftrag, kachel_aus)
-    return gemalt + male(bild, wasserauftrag(szene, gezeichnet, kachel_aus), kachel_aus)
+    wasser = wasserauftrag(szene, gezeichnet, kachel_aus)
+    if stellen := szene.get("ufer_rund"):
+        wasser.rund = lambda p: any(
+            x <= p[0] / K <= x + b and y <= p[1] / K <= y + h for x, y, b, h in stellen
+        )
+    return gemalt + male(bild, wasser, kachel_aus)

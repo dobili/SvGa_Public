@@ -241,8 +241,12 @@ WAHL: dict[str, Wahl] = {
         "idle",
         "idle",
         VIERBEINER + " „liegen“: die liegende Kuh (PixelLab-Zustand heißt „sitting“, das Bild liegt; bis "
-        "12.12.2026 als „sitzen“ geführt), „grasen“ mit gesenktem Kopf.",
+        "12.12.2026 als „sitzen“ geführt), „grasen“ mit gesenktem Kopf. Fester Maßstab 0,96 (Autor "
+        "22.12.2026: „Die Kühe darfst du gerne realistisch groß machen“): Nach der Höhe (0,63) war die "
+        "Kuh 17 hoch und reichte dem Erwachsenen (30,5) bis zur Hüfte. 0,96 gibt 26 hoch, den Rücken "
+        "auf 16 Pixeln, Brusthöhe, und bleibt dicht am Bild (scharf).",
         {"liegen": "sitting", "grasen": "grazing"},
+        massstab=0.96,
     ),
     "pferd": Wahl("idle", "idle", VIERBEINER + " „grasen“ mit gesenktem Kopf.", {"grasen": "grazing"}),
     "pony": Wahl("idle", "idle", VIERBEINER),

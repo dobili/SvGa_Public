@@ -135,9 +135,10 @@ WAHL: dict[str, Wahl] = {
         "flying",
         "Pelikan steht am Ufer (Idle); Bewegung ist der Flügelschlag am Flugzustand (Befund des Autors "
         "12.12.2026: er lief nur, Pelikane fliegen auf; Zustand und Animation werkzeuge/tiere_natur.py). "
-        "Schwimmt mit eigenem Zustand.",
+        "Schwimmt mit eigenem Zustand." + MENSCHENMASS + "1,2 m hoch, 21 Pixel.",
         SITZ,
         "swimming",
+        massstab=0.57,
     ),
     "ente": Wahl(
         "idle",
@@ -147,7 +148,12 @@ WAHL: dict[str, Wahl] = {
         "swimming",
     ),
     "schwan": Wahl(
-        "idle", "flying", "Schwan steht am Ufer (Idle); im Wasser der Schwimmzustand.", {}, "swimming"
+        "idle",
+        "flying",
+        "Schwan steht am Ufer (Idle); im Wasser der Schwimmzustand." + MENSCHENMASS + "1,2 m hoch, 21 Pixel.",
+        {},
+        "swimming",
+        massstab=0.7,
     ),
     # Kleine Säuger und Kriechtiere
     "maus": Wahl("walking on", "walking on", AUFRECHT),

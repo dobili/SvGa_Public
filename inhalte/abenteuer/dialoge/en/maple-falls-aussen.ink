@@ -548,8 +548,19 @@ Grab a box, any box. We'll go in together. #sprecher:mutter #stimmung:muede
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === calloway_unterwegs ===
-{ablauf == "nacht": In the diner Mrs. Calloway sits at a round table, laying out solitaire without looking.|On the park bench under the maple, Mrs. Calloway sits laying out cards on her knee.} #sprecher:erzaehler
+{ablauf == "nacht": In the diner Mrs. Calloway sits on a stool, laying out solitaire on the counter without looking.|On the park bench under the maple, Mrs. Calloway sits laying out cards on her knee.} #sprecher:erzaehler
 On the porch you sit all day. In the evening you sit somewhere else, or you turn into furniture. #sprecher:calloway #stimmung:laechelt
+-> END
+
+// Probelauf Akt 1 (22.12.2026): Owen sprach überall mit Mrs. Calloways Dialog. Von 12 bis 14 Uhr sitzt
+// er allein im Park, der Text erzählte aber von ihr. Auf der Veranda bleibt es das Gespräch zu dritt.
+=== owen ===
+{not amplatz: -> owen_unterwegs}
+-> calloway
+
+=== owen_unterwegs ===
+Owen, the boy from across the street, sits on a bench in the park, his bike helmet on, fanning out five cards. #sprecher:erzaehler
+He sees you and quickly turns them the right way round. #sprecher:erzaehler
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt carla zu manchen Stunden

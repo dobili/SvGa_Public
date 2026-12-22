@@ -560,8 +560,19 @@ Nimm einen Karton, irgendeinen. Wir gehen zusammen rein. #sprecher:mutter #stimm
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === calloway_unterwegs ===
-{ablauf == "nacht": Im Diner sitzt Mrs. Calloway an einem runden Tisch und legt eine Patience, ohne hinzusehen.|Auf der Parkbank unter dem Ahorn sitzt Mrs. Calloway und legt Karten auf dem Knie aus.} #sprecher:erzaehler
+{ablauf == "nacht": Im Diner sitzt Mrs. Calloway auf einem Hocker und legt eine Patience auf die Theke, ohne hinzusehen.|Auf der Parkbank unter dem Ahorn sitzt Mrs. Calloway und legt Karten auf dem Knie aus.} #sprecher:erzaehler
 Auf der Veranda sitzt man den ganzen Tag. Abends sitzt man woanders, sonst wird man ein Möbelstück. #sprecher:calloway #stimmung:laechelt
+-> END
+
+// Probelauf Akt 1 (22.12.2026): Owen sprach überall mit Mrs. Calloways Dialog. Von 12 bis 14 Uhr sitzt
+// er allein im Park, der Text erzählte aber von ihr. Auf der Veranda bleibt es das Gespräch zu dritt.
+=== owen ===
+{not amplatz: -> owen_unterwegs}
+-> calloway
+
+=== owen_unterwegs ===
+Owen, der Junge von gegenüber, sitzt auf einer Bank im Park, den Fahrradhelm auf dem Kopf, und fächert fünf Karten auf. #sprecher:erzaehler
+Er sieht dich und dreht sie schnell richtig herum. #sprecher:erzaehler
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt carla zu manchen Stunden

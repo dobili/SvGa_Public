@@ -278,7 +278,7 @@
           "kennung": "mapleFalls.owen",
           "name": "figur.owen.name",
           "sprite": "figuren/owen.png",
-          "dialog": "maple-falls-aussen.calloway",
+          "dialog": "maple-falls-aussen.owen",
           "wenn": "endeAkt1Gesehen"
         },
         {

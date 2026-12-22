@@ -1,4 +1,4 @@
-// Regeln der Gesamtsimulation (gesamtsimulation.cjs): Spieldaten, Spielstand, Quests und Bewegung
+// Regeln der Gesamtsimulation (gesamtsimulation.cjs): Spieldaten, Spielstand und Bewegung
 // wie in der App; Dialoge und ihre Folgen stehen in gesamtsimulation-dialoge.cjs. Wie in der App (oberwelt/Oberwelt.tsx, regeln/quests.ts, dialogvariablen.ts);
 // eigene Datei, damit jede unter 400 Zeilen bleibt (CLAUDE.md, Regel 4).
 "use strict";
@@ -8,10 +8,22 @@ const path = require("path");
 const HAUPT = path.resolve(__dirname, "..", "..");
 const APP = path.join(HAUPT, "app", "node_modules", "inkjs");
 const { erfuellt } = require("./bedingung.cjs");
-const { nachUhr, startstunde, uhrvariablen, warte } = require("./gesamtsimulation-uhr.cjs");
+const {
+  KEIN_FORTSCHRITT,
+  nachUhr,
+  startstunde,
+  uhrvariablen,
+  warte,
+} = require("./gesamtsimulation-uhr.cjs");
 // Laden der Welt (Daten, Ink, Objekte der Karten) steht seit dem 20.11.2026 in
 // gesamtsimulation-welt.cjs (Regel 4); hier nur weitergereicht, damit die Aufrufer bleiben.
 const { ladeWelt, figurenOhneKarte } = require("./gesamtsimulation-welt.cjs");
+const {
+  gross,
+  variablenname,
+  melde,
+  verdiene,
+} = require("./gesamtsimulation-quests.cjs");
 const DATEN = path.join(HAUPT, "inhalte", "abenteuer");
 
 /** Gebiete in der Reihenfolge der Geschichte (Story-Bibel, Teil 1 bis 4). Die Hochebene folgt
@@ -56,9 +68,6 @@ const SCHRITTE_NACH_DEM_ENDE = 2 * RUHE_ENDE;
 
 // ---------------------------------------------------------------- Aufruf und Daten
 
-const gross = (s) => s[0].toUpperCase() + s.slice(1);
-const variablenname = (kennung) => kennung.split(".").map(gross).join("");
-
 /**
  * Die Objekte der Fassung, die gerade gilt: die letzte Zustandskarte, deren Bedingung erfüllt ist,
  * sonst die Grundkarte (oberwelt/kartenfassung.ts). Beispiel: mapleFalls.zimmer hat den Schreibtisch
@@ -81,7 +90,9 @@ function objekteJetzt(welt, st, karte) {
  * wählt die Umgebungsvariable ABENTEUER_RIVALIN=1; ohne sie spielt die Simulation mit Victor.
  */
 function rivalvariablen() {
-  const formen = JSON.parse(fs.readFileSync(path.join(DATEN, "rivalformen.json"), "utf8")).de;
+  const formen = JSON.parse(
+    fs.readFileSync(path.join(DATEN, "rivalformen.json"), "utf8"),
+  ).de;
   const rivalin = process.env.ABENTEUER_RIVALIN === "1";
   return { rivalin, ...(rivalin ? formen.rivalin : formen.rivale) };
 }
@@ -139,95 +150,6 @@ function zufall(st) {
   return st.saat / LCG_MODUL;
 }
 
-function passt(e, x) {
-  if (e.art !== x.art) return false;
-  if (e.art === "dialog") return e.knoten === x.knoten;
-  if (e.art === "aufgaben") return e.runde === x.runde;
-  if (e.art === "partie")
-    return (
-      e.begegnung === x.begegnung &&
-      x.ausgang.some((a) => e.ausgang.includes(a))
-    );
-  return (
-    e.karte === x.karte &&
-    (e.ausloeser === undefined || e.ausloeser === x.ausloeser)
-  );
-}
-
-function wirke(st, wirkungen) {
-  for (const w of wirkungen || []) {
-    if (w.art === "karte") {
-      st.karten[w.karte] = (st.karten[w.karte] || 0) + 1;
-      st.zeitachse.push({ art: "karte", karte: w.karte });
-    }
-    if (w.art === "gegenstand") st.besitz.add(w.gegenstand);
-    if (w.art === "gegenstandWeg") st.besitz.delete(w.gegenstand);
-    if (w.art === "muenzen") {
-      verdiene(st, w.anzahl, "quest");
-    }
-  }
-}
-
-/**
- * Schon eingetreten (wie schonEingetreten in regeln/quests.ts): Runde bestanden oder Partie mit
- * passendem Ausgang, ablesbar an den Variablen `<ort><Name>Bestanden` und `ausgang<Begegnung>`;
- * Dialogschritt mit `variable`, sobald sie wahr ist.
- */
-function schonEingetreten(st, e) {
-  if (e.art === "dialog") return e.variable !== undefined && st.vars[e.variable] === true;
-  if (e.art === "aufgaben") {
-    const teile = e.runde.split(".");
-    const name = teile.pop();
-    return Boolean(st.vars[teile.join("") + gross(name) + "Bestanden"]);
-  }
-  if (e.art === "partie")
-    return e.ausgang.includes(st.vars["ausgang" + variablenname(e.begegnung)]);
-  return false;
-}
-
-/** Rückt über Schritte vor, deren Ereignis schon eingetreten ist (außer dem gemeldeten). */
-function holeNach(st, q, s, x) {
-  while (!s.fertig) {
-    const e = q.schritte[s.i].ereignis;
-    if (passt(e, x) || !schonEingetreten(st, e)) return;
-    wirke(st, q.schritte[s.i].wirkungen);
-    s.i++;
-    s.fertig = s.i >= q.schritte.length;
-  }
-}
-
-/** Ein Ereignis der Welt: Schritte laufender Quests, dann neue Quests (wie regeln/quests.ts). */
-function melde(welt, st, x) {
-  for (const s of st.staende) {
-    if (s.fertig) continue;
-    const q = welt.quests.find((q) => q.kennung === s.k);
-    if (!passt(q.schritte[s.i].ereignis, x)) continue;
-    wirke(st, q.schritte[s.i].wirkungen);
-    s.i++;
-    s.fertig = s.i >= q.schritte.length;
-    holeNach(st, q, s, x);
-  }
-  for (const q of welt.quests) {
-    if (st.staende.some((s) => s.k === q.kennung) || !passt(q.start, x))
-      continue;
-    if (
-      !(q.voraussetzung || []).every((v) =>
-        st.staende.some((s) => s.k === v && s.fertig),
-      )
-    )
-      continue;
-    const neu = { k: q.kennung, i: 0, fertig: false };
-    st.staende.push(neu);
-    holeNach(st, q, neu, x);
-  }
-}
-
-/** Münzen gutschreiben: im Stand (für die Dialogvariable `muenzen`) und in der Zeitachse. */
-function verdiene(st, anzahl, quelle) {
-  st.muenzen += anzahl;
-  st.zeitachse.push({ art: "muenzen", anzahl, quelle });
-}
-
 /**
  * Ob die Erkundung zu Ende ist, weil die Geschichte erzählt ist: Abspann gesehen, jede Hauptquest
  * fertig, und seitdem SCHRITTE_NACH_DEM_ENDE Schritte. Danach übernimmt die Rückkehr die offenen
@@ -239,7 +161,11 @@ function verdiene(st, anzahl, quelle) {
  */
 function fertigErkundet(welt, st) {
   if (!st.abspann) return false;
-  if (!welt.quests.every((q) => !q.haupt || st.staende.some((s) => s.k === q.kennung && s.fertig)))
+  if (
+    !welt.quests.every(
+      (q) => !q.haupt || st.staende.some((s) => s.k === q.kennung && s.fertig),
+    )
+  )
     return false;
   st.schritteNachDemEnde = (st.schritteNachDemEnde || 0) + 1;
   return st.schritteNachDemEnde > SCHRITTE_NACH_DEM_ENDE;
@@ -303,7 +229,13 @@ function besitzvariablen(st) {
 /** Fingerabdruck des Spielstands; Zähler sind gekappt, damit Wiederholungen ruhig werden. */
 function zustand(st) {
   const vars = Object.entries(st.vars)
-    .filter(([n]) => !n.startsWith("siege") && !n.startsWith("remis") && !n.startsWith("partien"))
+    .filter(([n]) => !KEIN_FORTSCHRITT.has(n))
+    .filter(
+      ([n]) =>
+        !n.startsWith("siege") &&
+        !n.startsWith("remis") &&
+        !n.startsWith("partien"),
+    )
     .map(([n, w]) => [n, typeof w === "number" ? Math.min(w, 5) : w]);
   const zaehler = (o, m) =>
     Object.entries(o).map(([k, n]) => k + Math.min(n, m));

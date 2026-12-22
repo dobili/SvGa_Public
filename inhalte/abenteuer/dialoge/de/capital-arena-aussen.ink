@@ -15,6 +15,9 @@ EXTERNAL gibFund(kennung)
 EXTERNAL zeigeAbspann()
 EXTERNAL reise(karte, ausloeser)
 
+// Nur beim ersten Mal erzählt, danach bleiben Juno und Mama ohne Zeile, die den Spieler anhält
+// (Hauptchat, 22.12.2026).
+VAR halleBleibenErzaehlt = false
 VAR abeGetroffen = false
 VAR ausgangGhostTownFernpartie = ""
 VAR finaleBesprochen = false
@@ -98,6 +101,10 @@ Eins für die Nadeln, eins für die Gesichter. #sprecher:juno #stimmung:froh
 
 === weg_ghost ===
 Der Weg führt zurück zum Leuchtturm und weiter nach Ghost Town. #sprecher:erzaehler
+{arenaGesehen and not abschiedGesehen and not halleBleibenErzaehlt:
+    ~ halleBleibenErzaehlt = true
+    Juno und Mama bleiben in der Halle, bei den anderen. #sprecher:erzaehler
+}
 -> END
 
 // ---------------------------------------------------------------- Die Capital Arena (Szene 103)

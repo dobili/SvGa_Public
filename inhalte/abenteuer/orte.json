@@ -3,6 +3,12 @@
   "orte": [
     {
       "kennung": "mapleFalls",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht ankunftRivertonGesehen"
+        }
+      ],
       "brett": "turniervinyl",
       "name": "ort.mapleFalls.name",
       "nummer": 1,
@@ -685,7 +691,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "ahorn",
@@ -1211,6 +1217,12 @@
     },
     {
       "kennung": "wegMapleCedar",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        }
+      ],
       "name": "ort.wegMapleCedar.name",
       "nummer": 0,
       "staffel": 1,
@@ -1346,6 +1358,7 @@
         {
           "name": "zurueckPark",
           "art": "uebergang",
+          "dialog": "weg-maple-cedar.zurueck_park",
           "ziel": {
             "karte": "mapleFalls.park",
             "ausloeser": "landstrasse"
@@ -1476,7 +1489,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegCedarRiverton.name",
@@ -1643,7 +1656,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "steintisch",
@@ -2175,7 +2188,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegRivertonIronwood.name",
@@ -2663,7 +2676,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "stahl",
@@ -3426,6 +3439,16 @@
     },
     {
       "kennung": "goldmine",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
+        }
+      ],
       "brett": "grubenlampe",
       "name": "ort.goldmine.name",
       "nummer": 0,
@@ -3579,7 +3602,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegIronwoodSilicon.name",
@@ -3849,7 +3872,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "glas",
@@ -5421,11 +5444,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "sandstein",
@@ -5703,11 +5726,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegDesertSummit.name",
@@ -5978,6 +6001,16 @@
     },
     {
       "kennung": "hochebene",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
+        }
+      ],
       "brett": "abgegriffen",
       "name": "ort.hochebene.name",
       "nummer": 0,
@@ -6193,14 +6226,14 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen",
           "wenn_karte": {
             "summitCity.bergstation": "nicht victorKriseGesehen oder wardLaurieGesagt"
           }
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen",
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen",
           "wenn_karte": {
             "summitCity.huette": "nicht endeAkt3Gesehen",
             "summitCity.bergstation": "nicht victorKriseGesehen oder wardLaurieGesagt"
@@ -6756,11 +6789,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegSummitCrossroads.name",
@@ -6912,11 +6945,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.crossroads.name",
@@ -7197,6 +7230,16 @@
     },
     {
       "kennung": "jahrmarkt",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
+        }
+      ],
       "name": "ort.jahrmarkt.name",
       "nummer": 0,
       "staffel": 2,
@@ -7281,11 +7324,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegCrossroadsPinewood.name",
@@ -7440,11 +7483,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.pinewoodCamp.name",
@@ -7567,11 +7610,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegPinewoodGhost.name",
@@ -7734,11 +7777,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.ghostTown.name",
@@ -8108,11 +8151,11 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegGhostCapital.name",
@@ -9148,6 +9191,12 @@
     },
     {
       "kennung": "kuerbishof",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        }
+      ],
       "brett": "scheune",
       "name": "ort.kuerbishof.name",
       "nummer": 0,

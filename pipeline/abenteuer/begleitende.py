@@ -2,7 +2,8 @@
 
 Warum: anwesenheit.BEGLEITUNG nennt Juno als Begleiterin für Weg und Cedar Creek in Akt 1. Die App lässt
 sie aber nur folgen, solange die Dialogvariable ``begleiter`` sie nennt: maple-falls-park.ink setzt sie,
-cedar-creek-aussen.ink (``ende_akt1_bus``) leert sie am Ende von Akt 1. Knoten, die erst danach laufen
+riverton-aussen.ink (``ankunft``) leert sie (bis 22.12.2026
+schon cedar-creek-aussen.ink am Ende von Akt 1). Knoten, die erst danach laufen
 (Bedingung mit ``endeAkt1Gesehen`` oder ``aufbruchRivertonGesehen`` im Knoten), zeigen Juno nicht mehr
 als Begleiterin. Befund des Autors 8.12.2026: Juno spricht auf der Holzbrücke in Cedar Creek (Knoten
 ``zedernwald``) und ist nicht im Bild; anwesenheit.py und sichtbarkeit.py nahmen sie als Begleiterin aus.

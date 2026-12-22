@@ -66,9 +66,9 @@ from pipeline.abenteuer.textgegenstand_muster import (
 )
 
 KACHEL = 16
-# Die feste Begleitung aus anwesenheit.BEGLEITUNG (Juno in Akt 1) endet mit dem Bus am Aktende:
-# cedar-creek-aussen.ink, ende_akt1_bus setzt `begleiter = ""`. Knoten, die erst danach laufen, nennen
-# eine dieser Variablen in ihrer Bedingung; dort folgt die Figur nicht mehr.
+# Die feste Begleitung aus anwesenheit.BEGLEITUNG (Juno in Akt 1) gilt nur bis zum Aktende: `begleiter`
+# leert riverton-aussen.ink (ankunft), danach regelt orte.json, wo sie mitgeht. Knoten, die erst
+# danach laufen, nennen eine dieser Variablen in ihrer Bedingung; dort folgt die Figur nicht mehr.
 NACH_AKT1 = ("endeAkt1Gesehen", "aufbruchRivertonGesehen")
 
 

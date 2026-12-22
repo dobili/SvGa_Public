@@ -210,7 +210,7 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 - nadelRiverton > 0:
     ~ return "Riverton hat im Tagebuch sieben Seiten. Eine davon ist nur Regen."
 - endeAkt1Gesehen:
-    ~ return "Cedar Creek hat im Tagebuch vier Seiten bekommen. Als Nächstes Riverton: durch den Zedernwald, ab dem Steg in Cedar Creek."
+    ~ return "Cedar Creek hat im Tagebuch vier Seiten bekommen. Für Riverton ist die nächste frei. Die Nadel fehlt noch."
 - else:
     ~ return "Samstag Cedar Creek! Ich packe Kekse ein. Für die Nerven."
 }

@@ -22,6 +22,26 @@ function kartenOhneWeg(welt, st) {
   );
 }
 
+/**
+ * Pflichtpartien (Partieschritte der Hauptquests), die nach dem ersten Ausgang nicht wieder gespielt
+ * wurden. Der erste Ausgang jeder Partie ist „abgebrochen“ (gesamtsimulation-ergebnis.cjs), danach
+ * Niederlage, Remis, Sieg: Wer hier fehlt, kam nach Abbruch, Niederlage oder Remis nie mehr ans Brett.
+ * Warum (22.12.2026): Ein Hänger im Halbfinale, so kurz vor dem Schluss, wäre der schlimmste Fehler.
+ */
+function pflichtpartienOhneWiederholung(welt, st) {
+  return welt.quests
+    .filter((q) => q.haupt)
+    .flatMap((q) => q.schritte)
+    .filter((s) => s.ereignis?.art === "partie")
+    .filter((s) => {
+      // Zählt „Niederlage“ schon als erledigt, genügt der zweite Versuch, ein Pflichtsieg braucht vier.
+      const reihe = ["abgebrochen", "niederlage", "remis", "sieg"];
+      const noetig = 1 + reihe.findIndex((a) => (s.ereignis.ausgang || ["sieg"]).includes(a));
+      return (st.partien[s.ereignis.begegnung] || 0) < noetig;
+    })
+    .map((s) => s.ereignis.begegnung);
+}
+
 function bericht(welt, st, ohneKarte, rueck) {
   const zeilen = [
     `Abspann: ${st.abspann ? "ja" : "NEIN"}`,
@@ -44,6 +64,9 @@ function bericht(welt, st, ohneKarte, rueck) {
     const nie = ks.filter((k) => !st.gesehen.has(datei + "." + k));
     if (nie.length) zeilen.push(`  ${datei}: ${nie.join(", ")}`);
   }
+  zeilen.push(
+    `Pflichtpartien ohne neuen Anlauf: ${pflichtpartienOhneWiederholung(welt, st).join(", ") || "keine"}`,
+  );
   zeilen.push(`Figuren ohne Karte: ${ohneKarte.join(", ") || "keine"}`);
   zeilen.push(`Hilfskarten ohne Weg: ${kartenOhneWeg(welt, st).join(", ") || "keine"}`);
   zeilen.push(
@@ -78,4 +101,4 @@ function sackgasse(welt, st) {
   return hauptOffen || !st.abspann || datenFehlen;
 }
 
-module.exports = { bericht, sackgasse };
+module.exports = { bericht, sackgasse, pflichtpartienOhneWiederholung };

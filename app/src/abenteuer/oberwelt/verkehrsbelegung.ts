@@ -36,15 +36,18 @@ export function routenMitGegenverkehr(karte: object): Route[] {
 /**
  * Belegte Felder für den Verkehr: der Held, alle benannten Figuren (auch Begleiter `gefolge:…`)
  * und was die Belebung meldet (Statisten, Tiere am Boden; tierweg.ts). Eingabe: Szene, Feld des
- * Helden, Belegung der Belebung. Ausgabe: Abfrage je Feld.
+ * Helden, Belegung der Belebung, ob der Held in einem Fahrzeug sitzt (dann zählt sein Feld nicht).
+ * Ausgabe: Abfrage je Feld.
  */
 export function verkehrsbelegung(
   szene: Phaser.Scene,
   held: Feld,
   kachel: number,
   belebung: Belegt | null,
+  eingestiegen = false,
 ): Belegt {
-  const felder = new Set([`${Math.round(held.x)},${Math.round(held.y)}`]);
+  const heldfeld = `${Math.round(held.x)},${Math.round(held.y)}`;
+  const felder = new Set(eingestiegen ? [] : [heldfeld]);
   for (const kind of szene.children.list) {
     // Begleiter (`gefolge:juno`) sind einfache Sprites, keine Arcade-Figuren; der Geist zählt nicht.
     if (!(kind instanceof Phaser.GameObjects.Sprite) || !kind.name || !kind.visible) continue;
@@ -52,7 +55,11 @@ export function verkehrsbelegung(
     const f = fusskachel(kind, kachel);
     felder.add(`${f.x},${f.y}`);
   }
-  return (x, y) => felder.has(`${x},${y}`) || belebung?.(x, y) === true;
+  return (x, y) => {
+    const feld = `${x},${y}`;
+    if (eingestiegen && feld === heldfeld) return false; // die Belebung meldet ihn dort noch
+    return felder.has(feld) || belebung?.(x, y) === true;
+  };
 }
 
 /**

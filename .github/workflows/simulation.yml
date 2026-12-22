@@ -2,7 +2,9 @@
 # dazu die Prüfungen am Spielverlauf (ABENTEUER_SIMULATION=1) und alte Spielstände.
 # Warum: Diese Läufe dauern Stunden und liefen nur von Hand. Startwert 1 kam deshalb tagelang nicht
 # mehr bis zum Abschied, ohne dass es jemand bemerkte (22.12.2026).
-# Zeitpläne laufen nur auf dem Hauptzweig; von Hand geht es über „Run workflow“ auf jedem Zweig.
+# Ein Job je Testdatei: Ein Hänger trifft nur seinen Teil, und man sieht sofort, welchen.
+# Der Zeitplan startet auf dem Hauptzweig, prüft aber beta, weil dort gearbeitet wird; von Hand
+# („Run workflow“) gilt der gewählte Zweig. Grün ist die Bedingung, bevor eine Fassung nach main geht.
 name: Gesamtsimulation
 
 on:
@@ -15,14 +17,37 @@ permissions:
 
 env:
   ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+  ZWEIG: ${{ github.event_name == 'schedule' && 'beta' || github.ref }}
 
 jobs:
-  simulation:
-    name: Gesamtsimulation
+  # Die Liste kommt aus dem geprüften Stand: Neue Simulationstests laufen ohne Änderung hier mit.
+  dateien:
+    name: Testdateien
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    outputs:
+      liste: ${{ steps.liste.outputs.liste }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.ZWEIG }}
+      - id: liste
+        run: |
+          namen=$(grep -l ABENTEUER_SIMULATION pipeline/tests/test_*.py; echo pipeline/tests/test_abenteuer_altstand.py)
+          echo "liste=$(echo "$namen" | xargs -n1 basename -s .py | sort -u | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  simulation:
+    name: ${{ matrix.datei }}
+    needs: dateien
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        datei: ${{ fromJSON(needs.dateien.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.ZWEIG }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -40,7 +65,5 @@ jobs:
       - name: Spielverlauf
         env:
           ABENTEUER_SIMULATION: "1"
-        run: |
-          python -m pytest -q -n 2 --dist loadfile \
-            $(grep -l ABENTEUER_SIMULATION pipeline/tests/test_*.py) \
-            pipeline/tests/test_abenteuer_altstand.py
+          DATEI: ${{ matrix.datei }}
+        run: python -m pytest -q "pipeline/tests/$DATEI.py"

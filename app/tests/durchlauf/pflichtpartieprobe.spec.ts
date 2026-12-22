@@ -2,7 +2,8 @@
  * Pflichtpartieprobe (Auftrag vom 22.12.2026, Nebenbefund Halbfinale der Gesamtsimulation): Wer eine
  * Pflichtpartie aufgibt, verlässt und abbricht oder mitten darin neu lädt, muss sie immer wieder
  * beginnen können; ein Hänger so kurz vor dem Schluss wäre der schlimmste Fehler im Spiel.
- * Ablauf: Figur ansprechen, Partie beginnen, drei Wege hinaus nacheinander, jedes Mal wieder hinein:
+ * Ablauf: Figur ansprechen, Partie beginnen, vier Wege hinaus nacheinander, jedes Mal wieder hinein:
+ *   matt      mit den schwächsten Zügen bis zum Matt verlieren
  *   aufgeben  „Aufgeben“ in der Partie
  *   verlassen Zurück-Taste, dann „Abbrechen“ auf der Fortsetzungskarte
  *   neuladen  Seite neu laden (App geschlossen), die Partie läuft weiter, dann aufgeben
@@ -13,7 +14,8 @@
  * Ergebnis: je Weg eine Zeile und ein Foto der neu begonnenen Partie; nicht in CI (Paketbilder).
  * Abhängigkeiten: probe.ts, laufen.ts, lage.ts, welt.ts, eingabe.ts, schwach.ts (gibAuf), partie.ts.
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { tippe, type Lauf } from "./eingabe";
@@ -21,7 +23,8 @@ import { bedieneFenster, neuesFenstergedaechtnis } from "./fenster";
 import { geheAn } from "./laufen";
 import { liesLage, liesSpeicher, liesStand } from "./lage";
 import { KARTE, PROBE_MS, STAND, starteProbe, type Probe } from "./probe";
-import { gibAuf } from "./schwach";
+import { spielePartie } from "./partie";
+import { gibAuf, Schwaechling } from "./schwach";
 import { kartenwissen } from "./welt";
 
 const DING = process.env.PROBE_DING ?? "";
@@ -86,13 +89,22 @@ async function verlasse(lauf: Lauf): Promise<void> {
   await abbrechen.click({ timeout: LADEN_MS * 5 });
 }
 
-test("Pflichtpartie: nach Aufgeben, Verlassen und Neuladen immer wieder spielbar", async () => {
+/** Verliert am Brett: Der schwache Spieler (schwach.ts) nimmt immer den schlechtesten Zug. */
+async function verliere(lauf: Lauf): Promise<void> {
+  const schwach = new Schwaechling(mkdtempSync(join(tmpdir(), "schwach-")), true);
+  const partie = await spielePartie({ ...lauf, schwach }, neuesFenstergedaechtnis());
+  console.log(`matt: ${partie?.ausgang ?? "?"} nach ${partie?.halbzuege ?? "?"} Halbzügen`);
+  expect(partie?.ausgang).toBe("niederlage");
+}
+
+test("Pflichtpartie: nach Matt, Aufgeben, Verlassen und Neuladen immer wieder spielbar", async () => {
   test.skip(!STAND || !KARTE || !DING, "nur mit PROBE_STAND, PROBE_KARTE, PROBE_DING");
   test.setTimeout(PROBE_MS);
   mkdirSync(ORDNER, { recursive: true });
   const probe = await starteProbe("pflichtpartie");
   const { lauf, browser } = probe;
   const wege: readonly (readonly [string, () => Promise<void>])[] = [
+    ["matt", () => verliere(lauf)],
     ["aufgeben", () => gibAuf(lauf)],
     ["verlassen", () => verlasse(lauf)],
     [
@@ -105,8 +117,8 @@ test("Pflichtpartie: nach Aufgeben, Verlassen und Neuladen immer wieder spielbar
       },
     ],
   ];
-  // Einzeln: PFLICHT_WEGE=verlassen,neuladen (Vorgabe alle drei).
-  const nur = (process.env.PFLICHT_WEGE ?? "aufgeben,verlassen,neuladen").split(",");
+  // Einzeln: PFLICHT_WEGE=verlassen,neuladen (Vorgabe alle vier).
+  const nur = (process.env.PFLICHT_WEGE ?? "matt,aufgeben,verlassen,neuladen").split(",");
   let id = await bisZurPartie(probe, null);
   for (const [name, hinaus] of wege.filter(([n]) => nur.includes(n))) {
     await hinaus();

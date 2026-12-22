@@ -18,7 +18,7 @@ ohne Hinweis, Zahl der Hinweise höchstens ``OBERGRENZE`` (darf nur sinken).
 
 Feld = tuple[int, int]
 
-# Höchstzahl der Stichweg-Hinweise über alle Szenen (Stand 4.12.2026: 51 → 48, 22.12.2026: 47); darf nur sinken.
+# Höchstzahl der Stichweg-Hinweise über alle Szenen (Stand 22.12.2026: 47); darf nur sinken.
 # Geprüft 12.12.2026: Alle sind gewollter Bestand, jeder hat unten in GEPRUEFT ein Ziel (Tür, Tor,
 # Zaunlücke, Mündung); die Zahl zählt jede Fassung einer Karte mit. Kein offener Fehler.
 OBERGRENZE = 47

@@ -26,6 +26,7 @@ import {
 } from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import { fusskachel } from "./heldkoerper";
+import { EINGESTIEGEN } from "./fahrzeugkoerper";
 import { raeumeHalteweg, tretenZurSeite } from "./haltweg";
 import { stehtAmHalt, warte, type Fahrzeugbuehne } from "./haltwarten";
 import { stelle } from "./stellschicht";
@@ -36,8 +37,6 @@ export type { Fahrzeugbuehne } from "./haltwarten";
 
 /** Mitte einer Kachel. */
 const MITTE = 0.5;
-/** Datenfeld am Helden: Er ist eingestiegen und unsichtbar (zeigeHeldWieder macht ihn sichtbar). */
-const EINGESTIEGEN = "eingestiegen";
 
 /** Art der Route, deren Fahrzeug mit Schritt ein- und aussteigen lässt (zugtuer.ts). */
 const ZUG = "zug";

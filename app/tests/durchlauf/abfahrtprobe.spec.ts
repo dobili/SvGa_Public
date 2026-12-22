@@ -81,7 +81,13 @@ function zustand(seite: Page, route: string) {
     const v = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
     const f = v?.fahrzeuge().find((x) => x.route.name === r);
     const amHalt = !!f && f.haltBei !== null && f.strecke >= f.haltBei && f.tempo === 0;
-    return { da: !!f, amHalt, faehrt: !!f && f.tempo > 0, held: v?.koerper.held.alpha ?? 1 };
+    return {
+      da: !!f,
+      strecke: f?.strecke ?? 0,
+      amHalt,
+      faehrt: !!f && f.tempo > 0,
+      held: v?.koerper.held.alpha ?? 1,
+    };
   }, route);
 }
 
@@ -137,8 +143,13 @@ async function probe(browser: Browser, daten: Spieldaten, h: Halt): Promise<obje
     const z = await zustand(seite, h.route);
     return z.faehrt || !z.da;
   }, NACH_EINSTIEG_MS * 3);
+  await seite.waitForTimeout(NACH_EINSTIEG_MS);
+  const spaeter = await zustand(seite, h.route);
+  // Felder, die es wirklich fuhr (Morgenzug 22.12.2026: rollte an und hielt vor seinem Fahrgast).
+  const gefahren = spaeter.da ? Math.round(spaeter.strecke - danach.strecke) : "aus dem Bild";
   await kontext.close();
-  return { ...h, ankunft, einstieg, stehtNachEinstieg: danach.amHalt, faehrtMitNaechsterZeile: ab };
+  const ergebnis = { stehtNachEinstieg: danach.amHalt, faehrtMitNaechsterZeile: ab, gefahren };
+  return { ...h, ankunft, einstieg, ...ergebnis };
 }
 
 test("Abfahrtprobe: Einsteigen an jeder Haltestelle", async () => {

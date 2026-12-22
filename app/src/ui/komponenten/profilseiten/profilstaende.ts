@@ -19,9 +19,12 @@ import { useExtralage } from "../extras/extralage";
 import { useGewaehlteExtras } from "../extras/extrawahl";
 import { useFortschrittsringe } from "../fortschritt/fortschrittsringe";
 import { rekordstand } from "../rekorde/rekordvorschlaege";
+import { useRekordnachtrag } from "../rekorde/useRekordpruefung";
+import { useThemennachtrag } from "../themen/useMeisterschaft";
 
 /** Verdiente Orden und Abzeichen, wie der Zähler der Karte „Deine Erfolge“. */
 export function useErfolgsstand(): string {
+  useThemennachtrag();
   const stand = useErfolge();
   if (!stand) return "";
   return t("profilseiten.erfolge.stand", { erreicht: stand.verdient, gesamt: stand.gesamt });
@@ -29,6 +32,7 @@ export function useErfolgsstand(): string {
 
 /** Aufgestellte Rekorde und, sobald es sie gibt, Rückblicke: „3 Rekorde · 2 Rückblicke“. */
 export function useRekordzeile(): string {
+  useRekordnachtrag();
   const daten = useSpeicher((z) => z.daten);
   const rekorde = rekordstand(daten, REKORDARTEN).aufgestellt.length;
   const monate = rueckblickMonate(daten.aktivitaet, new Date()).length;

@@ -568,9 +568,11 @@ Grab a box, any box. We'll go in together. #sprecher:mutter #stimmung:muede
 === einleitung_hinein ===
 // Geführte Wege (Wunsch des Autors, 20.11.2026): Beide gehen sichtbar zur Haustür, statt ins Haus
 // gebeamt zu werden; Mama zuerst, {held} folgt ihr (#gehe, oberwelt/gefuehrterweg.ts).
+// Mama bleibt neben der Tür stehen (4,21), statt durch sie zu verschwinden: Sonst folgte {held}
+// niemandem und stand allein davor (Verifizierer, 22.12.2026).
 * [Take a box and go inside with Mom]
-    Mom goes ahead and holds the front door open. #sprecher:erzaehler #gehe:mutterAussen>haustuer
-    You take the box on top and follow her. #sprecher:erzaehler #gehe:held>mutterAussen
+    Mom goes ahead and holds the front door open. #sprecher:erzaehler #gehe:mutterAussen>4,21
+    You take the box on top and follow her. #sprecher:erzaehler #gehe:held>3,21
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 

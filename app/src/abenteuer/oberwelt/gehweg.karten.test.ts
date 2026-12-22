@@ -36,7 +36,7 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
   // im Bus (auftritt.wartet), deshalb setzt gehweg.py den Helden auch an den Karteneingang. Dort
   // beginnt team_kommt nie (Start an Haltestelle, Plakat oder bei Mr. Kettering); nur von dort aus
   // laufen beide auf dem schmalen Zedernpfad nebeneinander.
-  "ueberlappt:cedar-creek-aussen:688:coachCedar+samCedar":
+  "ueberlappt:cedar-creek-aussen:690:coachCedar+samCedar":
     "Lage unmöglich: team_kommt startet nie am Karteneingang",
 };
 /** Höchstens so viele offene Befunde (Verfahren „neu“); Stand 7.12.2026: 0 (alt: 84). */

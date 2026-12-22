@@ -1806,6 +1806,11 @@
        "value": true
       },
       {
+       "name": "sortierlinie",
+       "type": "int",
+       "value": 4
+      },
+      {
        "name": "maske",
        "type": "string",
        "value": "###"
@@ -1839,6 +1844,11 @@
        "value": true
       },
       {
+       "name": "sortierlinie",
+       "type": "int",
+       "value": 4
+      },
+      {
        "name": "maske",
        "type": "string",
        "value": "###"
@@ -1870,6 +1880,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "sortierlinie",
+       "type": "int",
+       "value": 4
       },
       {
        "name": "maske",

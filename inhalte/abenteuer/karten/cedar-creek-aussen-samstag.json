@@ -9638,7 +9638,12 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "19,19"
+       "value": "21,19"
+      },
+      {
+       "name": "revier",
+       "type": "string",
+       "value": "ja"
       },
       {
        "name": "verhalten",

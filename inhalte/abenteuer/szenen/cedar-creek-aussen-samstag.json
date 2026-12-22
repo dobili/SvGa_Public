@@ -1319,7 +1319,8 @@
       "feld": [17, 19],
       "eigenschaften": {
         "von": "17,19",
-        "bis": "19,19",
+        "bis": "21,19",
+        "revier": "ja",
         "verhalten": "folgen"
       }
     },

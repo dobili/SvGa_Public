@@ -519,7 +519,7 @@ He says the same thing to everyone. A good hotel would have dismissed him for it
 
 === blick_siliconBay_akademie_saal ===
 {ambroseFehlt(): -> END}
-Not a single wooden board. No clack, no sigh, no creaking chair. #sprecher:ambrose #stimmung:nachdenklich
+There is not a single wooden board in this hall. No clack, no sigh, no creaking chair. #sprecher:ambrose #stimmung:nachdenklich
 And yet they play here, very precisely too. I have to watch whether I want to or not. #sprecher:ambrose #stimmung:gebannt
 * [You like it, though. #gedanke]
     It draws me in. Whether I like it, I don't know yet. #sprecher:ambrose #stimmung:gebannt
@@ -547,7 +547,7 @@ Ah. A baker, a post office, a record shop. Here the town has kept its old face. 
 For the first time since the glass bridge, I know where I am. #sprecher:ambrose #stimmung:laechelt
 * [It's cozier here. #gedanke]
     Cozy means: someone made mistakes and left them standing. Crooked doors, winding alleys. #sprecher:ambrose #stimmung:laechelt
-* [Shall we look in at the record shop again? #gedanke]
+* [Shall we look in at the record shop? #gedanke]
     Gladly. Music on black discs you can hold in your hand. I like that better than boxes that hum. #sprecher:ambrose #stimmung:froh
 * [Even here a robot is cleaning. #gedanke]
     It sweeps very thoroughly and greets nobody. Our street sweeper could do both. #sprecher:ambrose #stimmung:lacht
@@ -562,7 +562,7 @@ A harbor smells the same everywhere: of tar, of fish and of people who'll soon b
 * [The ships have no sails. #gedanke]
     And no paddle wheels. They lie there like shoe boxes. But they float, you have to give them that. #sprecher:ambrose #stimmung:lacht
 * [Where does the ferry go? #gedanke]
-    Out, by the look of it. For a ship, that's information enough for me. #sprecher:ambrose #stimmung:laechelt
+    Out, I suppose. For a ship, that's information enough for me. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_pelikaninsel_dorf_pelikane ===
@@ -1486,8 +1486,8 @@ A cookshop on wheels. It comes to the hungry instead of waiting for them. #sprec
     Back home they pushed a cart of oysters through the alleys. The idea is the same; only the cart has grown. #sprecher:ambrose #stimmung:lacht
 * [What would you eat? #gedanke]
     Anything that steams. I've saved up a hundred and sixty years of appetite. #sprecher:ambrose #stimmung:froh
-* [The line is long. #gedanke]
-    A good sign. Nobody lines up in front of a bad kitchen. #sprecher:ambrose #stimmung:laechelt
+* [You can smell it all the way down the street. #gedanke]
+    A good sign. A bad kitchen keeps its window shut. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_portDelacroix_aussen_rohbau ===

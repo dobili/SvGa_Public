@@ -521,7 +521,7 @@ Er sagt allen dasselbe. In einem guten Hotel hätte man ihn dafür entlassen. #s
 
 === blick_siliconBay_akademie_saal ===
 {ambroseFehlt(): -> END}
-Kein einziges Brett aus Holz. Kein Klacken, kein Seufzen, kein Stuhl, der knarrt. #sprecher:ambrose #stimmung:nachdenklich
+In diesem Saal steht kein einziges Brett aus Holz. Kein Klacken, kein Seufzen, kein Stuhl, der knarrt. #sprecher:ambrose #stimmung:nachdenklich
 Und doch wird hier gespielt, sehr genau sogar. Ich muss hinsehen, ob ich will oder nicht. #sprecher:ambrose #stimmung:gebannt
 * [Dir gefällt das doch. #gedanke]
     Es zieht mich an. Ob es mir gefällt, weiß ich noch nicht. #sprecher:ambrose #stimmung:gebannt
@@ -549,7 +549,7 @@ Ah. Ein Bäcker, ein Postamt, ein Plattenladen. Hier hat die Stadt ihr altes Ges
 Zum ersten Mal seit der gläsernen Brücke weiß ich, wo ich bin. #sprecher:ambrose #stimmung:laechelt
 * [Hier ist es gemütlicher. #gedanke]
     Gemütlich heißt: Jemand hat Fehler gemacht und sie stehen lassen. Schiefe Türen, krumme Gassen. #sprecher:ambrose #stimmung:laechelt
-* [Schauen wir noch mal in den Plattenladen? #gedanke]
+* [Schauen wir in den Plattenladen? #gedanke]
     Gern. Musik auf schwarzen Scheiben, die man in der Hand halten kann. Das gefällt mir mehr als Kästen, die summen. #sprecher:ambrose #stimmung:froh
 * [Sogar hier putzt ein Roboter. #gedanke]
     Er kehrt sehr gründlich und grüßt niemanden. Unser Straßenfeger konnte beides. #sprecher:ambrose #stimmung:lacht
@@ -564,7 +564,7 @@ Ein Hafen riecht überall gleich: nach Teer, nach Fisch und nach Leuten, die bal
 * [Die Schiffe haben keine Segel. #gedanke]
     Und keine Schaufelräder. Sie liegen da wie Schuhkartons. Aber sie schwimmen, das muss man ihnen lassen. #sprecher:ambrose #stimmung:lacht
 * [Wohin fährt die Fähre? #gedanke]
-    Hinaus, wie es aussieht. Das genügt mir bei einem Schiff als Auskunft. #sprecher:ambrose #stimmung:laechelt
+    Hinaus, nehme ich an. Das genügt mir bei einem Schiff als Auskunft. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_pelikaninsel_dorf_pelikane ===
@@ -1488,8 +1488,8 @@ Eine Garküche auf Rädern. Sie kommt zu den Hungrigen, statt auf sie zu warten.
     Bei uns schob man einen Karren mit Austern durch die Gassen. Der Gedanke ist derselbe, nur der Karren ist gewachsen. #sprecher:ambrose #stimmung:lacht
 * [Was würdest du essen? #gedanke]
     Alles, was dampft. Ich habe hundertsechzig Jahre Appetit aufgespart. #sprecher:ambrose #stimmung:froh
-* [Die Schlange ist lang. #gedanke]
-    Ein gutes Zeichen. Vor einer schlechten Küche steht niemand an. #sprecher:ambrose #stimmung:laechelt
+* [Es riecht bis auf die Straße. #gedanke]
+    Ein gutes Zeichen. Eine schlechte Küche hält das Fenster zu. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_portDelacroix_aussen_rohbau ===

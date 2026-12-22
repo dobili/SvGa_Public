@@ -145,15 +145,15 @@ test("Profil: Wertung in drei Kacheln, Kurve und Zahl im Maßstab der Einstellun
   await page.getByRole("button", { name: "Einstellungen" }).click();
   await page.getByRole("button", { name: /^Bots und Wertung/ }).click();
   const massstab = page.getByRole("radiogroup", { name: "Maßstab der Wertung" });
-  await massstab.getByRole("radio", { name: "chess.com" }).click();
+  await massstab.getByRole("radio", { name: "Chess.com" }).click();
   await page.reload();
   await oeffneProfil(page);
   await expect(karte.getByTestId("wertung-massstab")).toHaveText(
-    "Zahlen wie bei chess.com · ändern in den Einstellungen",
+    "Zahlen wie bei Chess.com · ändern in den Einstellungen",
   );
   await expect(karte.getByTestId("wertung-zahl-rapid")).toHaveText(/^\d{3,4}$/);
   await expect(karte.getByTestId("wertung-bereich")).toHaveText(
-    /^Bereich \d{3,4}–\d{3,4} · chess\.com Schnellschach$/,
+    /^Bereich \d{3,4}–\d{3,4} · Chess\.com Schnellschach$/,
   );
   await expect(karte.getByTestId("wertungskurve")).toBeVisible();
   await page.setViewportSize({ width: 400, height: 900 });

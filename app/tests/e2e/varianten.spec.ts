@@ -109,12 +109,12 @@ test("Variante aus Abb. 2.40: Abzweig, Pfeile, Kommentar, Hauptvariante, Lösche
 test("PGN einlesen, umbenennen, Partie-Hinweis und Variante löschen", async ({ page }) => {
   await starteImBrowser(page);
   await oeffneVarianten(page);
-  await page.getByRole("button", { name: "PGN", exact: true }).click();
+  await page.getByRole("button", { name: "PGN einlesen" }).click();
   const feld = page.getByTestId("varianten-einfuegen");
   await feld
     .getByLabel("PGN oder FEN")
     .fill('[Event "Sizilianisch"]\n\n1. e4 c5 (1... e5 {Offen} 2. Sf3) 2. Sf3 d6 $1 *');
-  await feld.getByRole("button", { name: "Einlesen" }).click();
+  await feld.getByRole("button", { name: "Einlesen und speichern" }).click();
   await expect(page.getByTestId("variantentitel")).toHaveText("Sizilianisch");
   await expect(page.getByTestId("variantenstatus")).toContainText("Gespeichert");
   // Geöffnet wird am Anfang; dort zweigt 1... c5 und 1... e5 ab, nach 1. e4.
@@ -181,7 +181,7 @@ test("Laden aus Grundstellung, FEN, Stellungseditor, Partie (mit Engine-Folgen),
   await expect(page.getByTestId("variantentitel")).toHaveText("Neue Variante");
   await quelle("PGN / FEN einfügen");
   await page.getByLabel("PGN oder FEN").fill("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1");
-  await page.getByRole("button", { name: "Einlesen" }).click();
+  await page.getByRole("button", { name: "Einlesen und speichern" }).click();
   await expect(page.getByTestId("variantentitel")).toHaveText("Eigene Stellung");
   await quelle("Stellung aufbauen");
   await page.getByRole("button", { name: "Grundstellung" }).last().click();

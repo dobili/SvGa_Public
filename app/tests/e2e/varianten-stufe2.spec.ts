@@ -239,9 +239,9 @@ test("PGN: Pfeile, Felder, Nummerntexte und Legende hin und zurück", async ({ p
     .getByRole("button", { name: "Nicht speichern" })
     .click();
   await page.getByTestId("kachel-varianten").getByRole("button").click();
-  await page.getByRole("button", { name: "PGN", exact: true }).click();
+  await page.getByRole("button", { name: "PGN einlesen" }).click();
   await page.getByLabel("PGN oder FEN").fill("1. e4 { [%csl Gd5][%cal Ye2e4,Rd1h5] } e5 *");
-  await page.getByRole("button", { name: "Einlesen" }).click();
+  await page.getByRole("button", { name: "Einlesen und speichern" }).click();
   await page.getByRole("button", { name: "Einen Halbzug vor" }).click();
   await expect(page.getByTestId("markennummer")).toHaveCount(3);
   await expect(page.getByTestId("legende-gruen")).toBeVisible();
@@ -249,9 +249,9 @@ test("PGN: Pfeile, Felder, Nummerntexte und Legende hin und zurück", async ({ p
   await expect(page.getByTestId("legende-rot")).toBeVisible();
   // Die eigene PGN kommt mit Texten zurück.
   await page.getByRole("button", { name: "Zurück" }).first().click();
-  await page.getByRole("button", { name: "PGN", exact: true }).click();
+  await page.getByRole("button", { name: "PGN einlesen" }).click();
   await page.getByLabel("PGN oder FEN").fill(pgn);
-  await page.getByRole("button", { name: "Einlesen" }).click();
+  await page.getByRole("button", { name: "Einlesen und speichern" }).click();
   // Die Marken liegen nach 3. Sxe5, dem fünften Halbzug.
   for (let i = 0; i < 5; i += 1)
     await page.getByRole("button", { name: "Einen Halbzug vor" }).click();

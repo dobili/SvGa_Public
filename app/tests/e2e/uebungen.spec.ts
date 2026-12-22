@@ -112,3 +112,15 @@ test("T1: ein vom Buch gestützter, gleich guter Zug löst Übung 6 (Abb. 1.42) 
   await feld(page, "b4").click();
   await expect(uebung).toContainText("Auch dieser Zug ist gleich gut");
 });
+
+test("Übung ohne eigenen Text zeigt den Auftrag unter dem Diagramm des Buches", async ({
+  page,
+}) => {
+  await starteImBrowser(page);
+  await oeffneKapitelUebungen(page, 7);
+  await page
+    .getByTestId("kapitel-uebungen")
+    .getByRole("button", { name: /Abb\. 7\.54/ })
+    .click();
+  await expect(page.getByTestId("uebung-lage")).toHaveText("Weiß am Zug setzt in zwei Zügen matt.");
+});

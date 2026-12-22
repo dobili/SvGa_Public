@@ -4,6 +4,7 @@ jsonschema==4.26.0
 fonttools==4.65.0
 brotli==1.2.1  # nur für pipeline/abenteuer/schriftglyphe.py (woff2 lesen und schreiben)
 pytest==9.0.0
+pytest-xdist==3.8.0  # Prüfungen auf alle Prozessorkerne verteilen (22.12.2026: 56 statt 14 Minuten ohne)
 ruff==0.14.0
 zstandard==0.25.0  # nur für pipeline/menschenprofil/sammeln.py (Lichess-Datenbank, Datenstrom)
 pillow==13.0.0  # Bildprüfungen des Abenteuers (dammschraege, wandobjekte, deckrahmen); ohne sie bricht die Testsammlung in CI ab

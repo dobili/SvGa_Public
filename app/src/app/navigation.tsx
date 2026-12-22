@@ -15,6 +15,9 @@
  * Zurück-Taste schließt zuerst das oberste von ihnen und lässt die Ansicht stehen (Fehlertest f3,
  * 01.11.2026). Schließt ein Blatt auf anderem Weg und braucht sonst nichts den Wächter, geht der
  * Rahmen selbst einen Schritt im Verlauf zurück; dieses eigene Zurück übergeht er danach.
+ * Ein Schritt im Verlauf ist erst mit dem „popstate“ getan. Bis dahin beginnt der Rahmen keinen
+ * weiteren (`unterwegs`): Ein Doppeltipp auf „Zurück“ oder zwei Glückwunschfenster kurz
+ * nacheinander gingen sonst zwei Schritte zurück und verließen die App (App-Prüfung, 22.12.2026).
  * Abhängigkeiten: stapel.ts, stapelMerker.ts, navigationsKontext.ts, blattstapel.ts, verlassenswaechter.ts, React.
  */
 import {
@@ -34,6 +37,9 @@ import { sichereStapel } from "./stapelMerker";
 
 /** Markierung des Wächter-Eintrags im Browserverlauf. */
 const WAECHTER = { app: "schach-von-grund-auf", waechter: true };
+
+/** So lange (ms) gilt ein begonnener Schritt im Verlauf höchstens als unterwegs. */
+const SCHRITT_HOECHSTENS = 1000;
 
 /** Ob ein Eintrag im Browserverlauf der Wächter ist (etwa nach einem Neuladen). */
 function istWaechter(zustand: unknown): boolean {
@@ -67,6 +73,18 @@ export function NavigationsRahmen({
   const blaetterVorher = useRef(0);
   // Ob das nächste „popstate“ vom Knopf „Zurück“ der App kommt (dann ohne Blätter).
   const ansichtZurueck = useRef(false);
+  // Beginn des laufenden Schritts im Verlauf, null ohne; endet mit „popstate“.
+  const schrittSeit = useRef<number | null>(null);
+  const unterwegs = useCallback(
+    () => schrittSeit.current !== null && Date.now() - schrittSeit.current < SCHRITT_HOECHSTENS,
+    [],
+  );
+  const geheImVerlaufZurueck = useCallback(() => {
+    schrittSeit.current = Date.now();
+    window.history.back();
+  }, []);
+  // Zählt nach jedem eigenen Schritt hoch, damit der Wächter danach neu geprüft wird.
+  const [angekommen, melde] = useReducer((n: number) => n + 1, 0);
 
   // Jeden Stand sichern (V2).
   useEffect(() => {
@@ -77,6 +95,8 @@ export function NavigationsRahmen({
   // Wächter setzen, sobald es etwas zum Zurückgehen oder ein offenes Blatt gibt.
   useEffect(() => {
     const bedarf = stapel.ansichten.length > 1 || blaetter > 0;
+    // Erst nach dem laufenden Schritt entscheiden; „popstate“ prüft dann erneut.
+    if (unterwegs()) return;
     const blattGeschlossen = blaetterVorher.current > 0 && blaetter === 0;
     blaetterVorher.current = blaetter;
     if (bedarf && !waechterAktiv.current) {
@@ -86,15 +106,17 @@ export function NavigationsRahmen({
       // Das Blatt schloss über einen Knopf: Sein Wächter würde sonst ein Drücken verschlucken.
       eigenesZurueck.current = true;
       waechterAktiv.current = false;
-      window.history.back();
+      geheImVerlaufZurueck();
     }
-  }, [stapel, blaetter]);
+  }, [stapel, blaetter, angekommen, unterwegs, geheImVerlaufZurueck]);
 
   // Zurück-Taste: Der Browser hat den Wächter verlassen; die App schließt das oberste Blatt
   // oder geht eine Ansicht zurück.
   useEffect(() => {
     const beiZurueck = () => {
       waechterAktiv.current = false;
+      schrittSeit.current = null;
+      melde();
       if (eigenesZurueck.current) {
         eigenesZurueck.current = false;
         return;
@@ -114,13 +136,14 @@ export function NavigationsRahmen({
     // Der Knopf in der App geht denselben Weg wie die Zurück-Taste, damit der Verlauf stimmt.
     // Er meint die Ansicht, nicht ein offenes Blatt (etwa „Löschen“ im Blatt einer Variante,
     // das danach zur Liste zurückgeht); deshalb überspringt das folgende popstate die Blätter.
+    if (ansichtZurueck.current && unterwegs()) return;
     if (waechterAktiv.current && tiefe.current > 1) {
       ansichtZurueck.current = true;
-      window.history.back();
+      geheImVerlaufZurueck();
     } else {
       ausfuehren({ art: "zurueck" });
     }
-  }, []);
+  }, [unterwegs, geheImVerlaufZurueck]);
 
   const wert = useMemo<Navigation>(
     () => ({

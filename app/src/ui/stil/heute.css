@@ -246,6 +246,9 @@
 .heute-alternativen .heute-kachel {
   flex: 1 1 0;
   min-width: 0;
+  /* Bei großer Schrift „Tages-aufgabe“ statt in die Nachbarkachel hinein. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
   min-height: 48px;
   gap: var(--raster);
   padding: 6px var(--raster);

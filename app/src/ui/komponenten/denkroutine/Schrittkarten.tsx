@@ -105,7 +105,7 @@ export function Schrittkarten({ routine }: { routine: Routine }) {
       <p className="denk-ziehen">
         <Check size={PFEILGROESSE} aria-hidden="true" />
         <strong>{routine.abschluss}</strong>
-        <span className="hinweis">· {t("denkroutine.zurueck", { frage: routine.zurueck })}</span>
+        <span className="hinweis">{t("denkroutine.zurueck", { frage: routine.zurueck })}</span>
       </p>
     </section>
   );

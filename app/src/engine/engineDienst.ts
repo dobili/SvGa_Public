@@ -16,7 +16,14 @@
  */
 import { brauchtChess960 } from "../schach/chess960";
 import { stockfishKannLesen } from "./stockfishlesbar";
-import { leseBesterZug, leseInfozeile, type Variante } from "./uci";
+import {
+  leseBesterZug,
+  leseInfozeile,
+  merkeZeile,
+  ordneVarianten,
+  type Variante,
+  type Zeilenspeicher,
+} from "./uci";
 
 /** Verbindung zur Engine: Befehle senden, Zeilen empfangen. */
 export interface Kanal {
@@ -102,7 +109,9 @@ const WACHHUND_ZUSCHLAG_MS = 10_000;
 interface LaufenderAuftrag {
   readonly weissAmZug: boolean;
   readonly beginn: number;
-  readonly varianten: Map<number, Variante>;
+  /** Zahl der verlangten Varianten (MultiPV). */
+  readonly anzahl: number;
+  readonly zeilen: Zeilenspeicher;
   tiefe: number;
   knotenJeSekunde: number;
   abgebrochen: boolean;
@@ -187,7 +196,7 @@ export class EngineDienst {
     if (!auftrag) return;
     const info = leseInfozeile(zeile, auftrag.weissAmZug);
     if (info) {
-      auftrag.varianten.set(info.variante.nummer, info.variante);
+      merkeZeile(auftrag.zeilen, info);
       auftrag.tiefe = Math.max(auftrag.tiefe, info.tiefe);
       auftrag.knotenJeSekunde = info.knotenJeSekunde || auftrag.knotenJeSekunde;
       return;
@@ -206,9 +215,8 @@ export class EngineDienst {
       auftrag.ablehnen(new AuftragAbgebrochen());
       return;
     }
-    const varianten = [...auftrag.varianten.values()].sort((a, b) => a.nummer - b.nummer);
     auftrag.erfuellen({
-      varianten,
+      varianten: ordneVarianten(auftrag.zeilen, auftrag.anzahl),
       tiefe: auftrag.tiefe,
       knotenJeSekunde: auftrag.knotenJeSekunde,
       rechenzeitMs: performance.now() - auftrag.beginn,
@@ -286,11 +294,13 @@ export class EngineDienst {
     if (!kanal) {
       return Promise.reject(new Error("Die Engine ist nicht gestartet."));
     }
+    const anzahl = Math.max(varianten, nurZuege.length);
     const ergebnis = new Promise<Bewertung>((erfuellen, ablehnen) => {
       this.auftrag = {
         weissAmZug: fen.split(" ")[1] !== "b",
         beginn: performance.now(),
-        varianten: new Map(),
+        anzahl,
+        zeilen: new Map(),
         tiefe: 0,
         knotenJeSekunde: 0,
         abgebrochen: false,
@@ -299,7 +309,7 @@ export class EngineDienst {
       };
     });
     staerkebefehle(staerke).forEach((befehl) => kanal.senden(befehl));
-    kanal.senden(`setoption name MultiPV value ${Math.max(varianten, nurZuege.length)}`);
+    kanal.senden(`setoption name MultiPV value ${anzahl}`);
     // Schach960 (Abenteuer, Varianten-Tisch): Modus nur umschalten, wenn die Stellung es braucht;
     // im gewöhnlichen Schach wird nie ein zusätzlicher Befehl gesendet.
     const chess960 = brauchtChess960(fen);

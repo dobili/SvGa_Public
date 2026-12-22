@@ -79,8 +79,12 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: calc(var(--raster) / 2);
+  gap: var(--raster);
+}
+
+/* Alle Knöpfe gleich breit, damit die Liste ruhig steht (App-Prüfung, 22.12.2026). */
+.faellig-liste button {
+  width: 100%;
 }
 
 .faellig-prinzip summary {

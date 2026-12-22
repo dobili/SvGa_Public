@@ -40,6 +40,15 @@ const SEITE_HOECHSTENS = 5;
 /** So oft sieht die Regie nach, ob wieder jemand im Weg steht (ms). */
 const NACHSEHEN_MS = 200;
 
+/** Länger (ms) wartet niemand auf einen Schritt zur Seite: Das Gespräch geht weiter. */
+const SCHRITT_FRIST_MS = 4000;
+
+/** Wartet auf alle Wege, höchstens SCHRITT_FRIST_MS: Ein abgebrochener Weg meldet sich nie. */
+function mitFrist(wege: Iterable<Promise<void> | undefined>): Promise<unknown> {
+  const frist = new Promise((fertig) => setTimeout(fertig, SCHRITT_FRIST_MS));
+  return Promise.race([Promise.all(wege), frist]);
+}
+
 /** Was auf dem Weg eines Fahrzeugs bis zum Halt liegt. */
 export interface Halteweg {
   /** Liegt das Feld in der Spur, vor der das Fahrzeug bremst? */
@@ -211,7 +220,7 @@ export function raeumeHalteweg(z: Fuehrungszugang, r: Raeumung): () => Promise<v
   r.events.on("update", pruefe);
   return async () => {
     r.events.off("update", pruefe);
-    await Promise.all(unterwegs.values());
+    if (unterwegs.size > 0) await mitFrist(unterwegs.values());
   };
 }
 
@@ -227,7 +236,7 @@ export async function tretenZurSeite(
   gruppe: readonly string[],
 ): Promise<void> {
   const vergeben = besetzteFelder(z);
-  await Promise.all(
+  await mitFrist(
     personen(z, gruppe).map((p) => {
       const hier = fusskachel(p.sprite, z.kachel);
       if (!p.gruppe || (!weg.strasse(hier) && !weg.spur(hier))) return undefined;

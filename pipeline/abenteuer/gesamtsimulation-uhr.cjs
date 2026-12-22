@@ -40,6 +40,13 @@ const NAH_AM_PLATZ = 2;
 /** Ablauf einer Figur, die die Szene stellt (ABLAUF_SZENE in regeln/ortstreue.ts). */
 const ABLAUF_SZENE = "szene";
 
+/**
+ * Ortsvariablen des letzten Ansprechens (angesprochen): kein Fortschritt.
+ * Warum: Mit Uhr wechselten sie bei jeder Figur, der Stand galt nie als ruhig, und der Spieler blieb
+ * bis zum Zeitbudget in Maple Falls (Lauf mit SIM_STUNDE=22, 22.12.2026).
+ */
+const KEIN_FORTSCHRITT = new Set(["amplatz", "ablauf", "tageszeit"]);
+
 const lies = (name) =>
   JSON.parse(fs.readFileSync(path.join(DATEN, name), "utf8"));
 
@@ -372,6 +379,7 @@ function schonHerausgefordert(st, name, welt) {
 }
 
 module.exports = {
+  KEIN_FORTSCHRITT,
   schonHerausgefordert,
   uhrvariablen,
   nachUhr,

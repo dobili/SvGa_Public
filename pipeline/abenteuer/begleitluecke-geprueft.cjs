@@ -16,7 +16,17 @@ const GEPRUEFT = {
     "Wie Juno: wartet an der Talstation.",
 };
 
+// Nur beim ersten Mal erzählt (Hauptchat, 22.12.2026: wer oft hin und her läuft, liest sonst jedes Mal
+// denselben Satz): Steht der Merker, kommt oder geht die Begleitung an dieser Grenze ohne Dialog.
+const EINMAL = [
+  { von: "mapleFalls.park", nach: "wegMapleCedar", art: "dazu", merker: "junoEinholenErzaehlt" },
+  { von: "wegMapleCedar", nach: "mapleFalls.park", art: "fort", merker: "junoHeimgehenErzaehlt" },
+  { von: "desertSprings.aussen", nach: "wegDelacroixDesert", art: "fort", merker: "wuesteBleibenErzaehlt" },
+  { von: "wegDelacroixDesert", nach: "desertSprings.aussen", art: "dazu", merker: "wuesteWiedersehenErzaehlt" },
+  { von: "capitalArena.aussen", nach: "wegGhostCapital", art: "fort", merker: "halleBleibenErzaehlt" },
+];
+
 const OFFEN = {
 };
 
-module.exports = { GEPRUEFT, OFFEN };
+module.exports = { GEPRUEFT, EINMAL, OFFEN };

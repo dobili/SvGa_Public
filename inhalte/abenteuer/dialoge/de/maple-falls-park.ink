@@ -22,6 +22,9 @@ VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
 VAR ankunftSummitGesehen = false
 VAR arenaGesehen = false
+// Nur beim ersten Mal erzählt, danach kommt oder geht sie ohne Zeile, die den Spieler anhält
+// (Hauptchat, 22.12.2026).
+VAR junoEinholenErzaehlt = false
 VAR ambroseNenntNamen = false
 VAR held = "Du"
 VAR abernathyGetroffen = false
@@ -419,7 +422,14 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 - not aufbruchGesehen:
     Hier beginnt die Landstraße nach Cedar Creek. Für heute bleibst du lieber in der Stadt. #sprecher:erzaehler
 - ankunftCedarCreekGesehen:
-    {not junoSchonDa() and junoDabei(): Am Ortsschild holt Juno dich ein, den Rucksack auf dem Rücken. #sprecher:erzaehler}
+    {not junoSchonDa() and junoDabei() and not junoEinholenErzaehlt:
+        ~ junoEinholenErzaehlt = true
+        {tageszeit == "nacht":
+            Am Ortsschild holt Juno dich ein, ganz außer Atem. Im Dunkeln lässt sie dich nicht allein gehen. #sprecher:erzaehler
+        - else:
+            Am Ortsschild holt Juno dich ein, den Rucksack auf dem Rücken. #sprecher:erzaehler
+        }
+    }
     Die Landstraße nach Cedar Creek. {junoDabei():Ihr kennt|Du kennst} den Weg schon. #sprecher:erzaehler
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
 // (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
@@ -471,7 +481,14 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
 // Vor dem Übergang „zedernpfad“ (wenn: nadelCedarCreek).
 === stamm_s2 ===
 {nadelCedarCreek >= 1:
-    {not junoSchonDa() and junoDabei(): Am Anfang des Pfads holt Juno dich ein, den Rucksack auf dem Rücken. #sprecher:erzaehler}
+    {not junoSchonDa() and junoDabei() and not junoEinholenErzaehlt:
+        ~ junoEinholenErzaehlt = true
+        {tageszeit == "nacht":
+            Am Anfang des Pfads holt Juno dich ein, ganz außer Atem. Im Dunkeln lässt sie dich nicht allein gehen. #sprecher:erzaehler
+        - else:
+            Am Anfang des Pfads holt Juno dich ein, den Rucksack auf dem Rücken. #sprecher:erzaehler
+        }
+    }
     -> END
 - else:
     Hinter der Brücke liegt eine umgestürzte Zeder quer über dem Pfad. Von hier kommst du nicht weiter. #sprecher:erzaehler

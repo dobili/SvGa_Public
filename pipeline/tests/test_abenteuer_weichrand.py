@@ -4,6 +4,8 @@ Anlass: Kartenblick 24.11.2026, M03 und M04. Geprüft wird an kleinen gemalten K
 private Paket: einfarbige Kacheln für Gras, Sand, Holz und Wasser.
 """
 
+from types import SimpleNamespace
+
 import pytest
 
 pytest.importorskip("PIL.Image")  # in Actions fehlt Pillow
@@ -11,7 +13,7 @@ pytest.importorskip("PIL.Image")  # in Actions fehlt Pillow
 from PIL import Image  # noqa: E402
 
 from pipeline.abenteuer.randmaler import ERDE, ERDE_DUNKEL, ERDE_HELL, K, maske  # noqa: E402
-from pipeline.abenteuer.weichrand import weiche_raender  # noqa: E402
+from pipeline.abenteuer.weichrand import _lose_franse, _schlicht, weiche_raender  # noqa: E402
 
 FARBEN = {
     "gras": (71, 151, 87, 255),
@@ -19,6 +21,7 @@ FARBEN = {
     "holzDunkel": (120, 80, 50, 255),
     "wasser": (60, 163, 178, 255),
     "erde": (170, 143, 90, 255),
+    "nadelstreu": (160, 110, 70, 255),
 }
 BOEDEN = {"erde": {"rand": [0, 0], "feld": [1, 1]}, "gras": {}, "sand": {}, "holzDunkel": {}, "wasser": {}}
 ERDKANTE = {ERDE, ERDE_HELL, ERDE_DUNKEL}
@@ -107,3 +110,37 @@ def test_innenkarten_bleiben_unveraendert():
     vorher = bild.copy()
     assert weiche_raender(bild, szene, gezeichnet, BOEDEN, _kachel) == 0
     assert list(bild.get_flattened_data()) == list(vorher.get_flattened_data())
+
+
+KORN = (10, 20, 30, 255)
+
+
+@pytest.mark.parametrize(("land", "bleibt"), [("nadelstreu", True), ("gras", False)])
+def test_weg_an_nadelstreu_behaelt_koernung_und_felsschatten(land, bleibt):
+    """Durchsicht Akt 1, 22.12.2026, Zedernpfad: Die flache Innenkachel wischte den Felsschatten aus."""
+    szene = {
+        "art": "aussen",
+        "boeden": {".": land, "e": "erde"},
+        "raster": ["........", "eeeeeeee", "eeeeeeee", "........"],
+    }
+    bild, gezeichnet = _karte(szene)
+    bild.putpixel((4 * K + 8, K + 10), KORN)
+    weiche_raender(bild, szene, gezeichnet, {**BOEDEN, "nadelstreu": {}}, _kachel, vorher=bild.copy())
+    assert (bild.getpixel((4 * K + 8, K + 10)) == KORN) is bleibt
+
+
+@pytest.mark.parametrize(("umriss_ab", "lose"), [(K, False), (K + 3, True)])
+def test_franse_ist_nur_lose_wo_der_umriss_zurueckweicht(umriss_ab, lose):
+    """Durchsicht Akt 1, 22.12.2026: Neben abgerundeten Wegecken stand eine dünne eckige Linie."""
+    ringe = SimpleNamespace(drin=lambda x, y: x >= umriss_ab)
+    auftrag = SimpleNamespace(felder={(1, 0)})
+    assert _lose_franse(ringe, auftrag, (0, 0), K - 1, 8) is lose
+    assert not _lose_franse(ringe, auftrag, (0, 0), 2, 8)  # weit weg von der Wegkante: keine Franse
+
+
+def test_treppenfeld_im_weg_bleibt_flach():
+    """Zedernpfad (149..150, 9): Sonst läge ein einzelner Balken der Rampe quer über dem Weg."""
+    auftrag = SimpleNamespace(vorher=object(), treppen={(3, 3)})
+    assert _schlicht(auftrag, (3, 4), [(0, 1, "nadelstreu")])
+    assert not _schlicht(auftrag, (3, 3), [(0, 1, "nadelstreu")])
+    assert not _schlicht(auftrag, (3, 4), [(0, 1, "nadelstreu"), (1, 0, "gras")])

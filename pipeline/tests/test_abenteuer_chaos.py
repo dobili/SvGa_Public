@@ -23,9 +23,11 @@ SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "gesamtsimulation.cjs"
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 STARTWERTE = "1-8"
 SCHRITTE = "100,250"
-SEKUNDEN_JE_LAUF = 40
+# Notbremse gegen Hänger, keine Regel: Teilt sich der Lauf den Rechner mit anderen Prüfungen
+# (pytest -n auto, 22.12.2026), reichten 40 Sekunden nicht immer.
+SEKUNDEN_JE_LAUF = 180
 # 300 s seit 8.12.2026: Die Simulation wuchs mit der Schlussrunde und brauchte unter Last 134 s.
-ZEITGRENZE = 300
+ZEITGRENZE = 1200
 
 
 def test_akt1_ohne_sackgasse_bei_chaos():

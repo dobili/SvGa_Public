@@ -601,7 +601,7 @@ Mae wartet mit ihren Mattbildern. Die mit den Namen. #sprecher:dex #stimmung:neu
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === okafor_unterwegs ===
-{ablauf == "nacht": Mrs. Okafor sitzt noch draußen auf der Stammbank, das Buch zugeklappt, und sieht zu den dunklen Fenstern der Bibliothek hinauf.|Mrs. Okafor sitzt draußen auf der Stammbank, ein Buch auf dem Schoß, und hebt nur kurz den Blick.} #sprecher:erzaehler
+{ablauf == "nacht": Mrs. Okafor sitzt noch draußen auf der Stammbank, das Buch zugeklappt, und sieht zu den dunklen Fenstern der Bibliothek hinauf.|Mrs. Okafor sitzt draußen auf einer Bank, ein Buch auf dem Schoß, und hebt nur kurz den Blick.} #sprecher:erzaehler
 // Spieltest Akt 1 (7.12.2026, Bündel 4): „Die Bibliothek ist zu“ stimmte nicht, die Tür ist immer offen.
 {ablauf == "nacht":Die Bücher schlafen schon. Ich nie ganz.|Drinnen findet mich jeder. Hier draußen nur, wer mich sucht.} #sprecher:okafor #stimmung:laechelt
 -> END

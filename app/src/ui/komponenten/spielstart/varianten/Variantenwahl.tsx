@@ -55,7 +55,7 @@ function Knopfreihe<T extends string>(p: {
 }
 
 /** Was die Wahl ändert. */
-interface Wahlteile {
+export interface Wahlteile {
   readonly gegner: Gegnerart;
   readonly staerke: Variantenstaerke;
   readonly farbe: Farbwahl;

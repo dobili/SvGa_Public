@@ -64,6 +64,7 @@
     {
       "moebel": "fz11TraktorRechts",
       "feld": [37, 12],
+      "versatz": [32, -6],
       "bauteil_ok": true
     },
     {

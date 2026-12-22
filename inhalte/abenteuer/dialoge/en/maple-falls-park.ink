@@ -39,6 +39,8 @@ VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Riverton.
 VAR begleiter = ""
+// Nur gelesen (junoDabei).
+VAR ankunftRivertonGesehen = false
 VAR landstrasseMitJuno = false
 VAR patelGetroffen = false
 VAR hatLimo = false
@@ -346,6 +348,11 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 
 // ---------------------------------------------------------------- Bushaltestelle
 
+// Geht Juno mit {held}? Ab der Landstraße über `begleiter`, nach Akt 1 bis Riverton auch über orte.json
+// (mapleFalls.begleiter): In Spielständen bis 0.4.16 ist `begleiter` nach der Heimfahrt leer.
+=== function junoSchonDa() ===
+~ return begleiter == "juno" or (endeAkt1Gesehen and not ankunftRivertonGesehen)
+
 === bushaltestelle ===
 // Beim ersten Mal geht es nur zu Fuß mit Juno (Roman, Kapitel 10; Entscheidung des Hauptchats
 // 13.11.2026). Der Bus nach Cedar Creek ist erst nach der ersten Ankunft dort frei.
@@ -362,7 +369,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 }
 * [Get on]
     {
-    - begleiter == "juno":
+    - junoSchonDa():
         You both get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held,juno
     - else:
         You get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
@@ -402,14 +409,14 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 // Geht Juno jenseits der Ortsgrenze mit (orte.json wegMapleCedar.begleiter)? In Maple Falls ist sie nach
 // Riverton zu Hause; am Ortsschild kommt sie dazu und verabschiedet sich dort (Autor, 22.12.2026).
 === function junoDabei() ===
-~ return begleiter == "juno" or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
+~ return junoSchonDa() or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
 
 === landstrasse ===
 {
 - not aufbruchGesehen:
     Here begins the country road to Cedar Creek. For today you'd rather stay in town. #sprecher:erzaehler
 - ankunftCedarCreekGesehen:
-    {begleiter != "juno" and junoDabei(): At the town sign Juno catches up with you, her backpack on. #sprecher:erzaehler}
+    {not junoSchonDa() and junoDabei(): At the town sign Juno catches up with you, her backpack on. #sprecher:erzaehler}
     The country road to Cedar Creek. You{junoDabei(): both} already know the way. #sprecher:erzaehler
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
 // (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
@@ -461,7 +468,7 @@ Someone has carved letters into the railing: “M. W. + E. C. 1952”. #sprecher
 // Vor dem Übergang „zedernpfad“ (wenn: nadelCedarCreek).
 === stamm_s2 ===
 {nadelCedarCreek >= 1:
-    {begleiter != "juno" and junoDabei(): At the start of the path Juno catches up with you, her backpack on. #sprecher:erzaehler}
+    {not junoSchonDa() and junoDabei(): At the start of the path Juno catches up with you, her backpack on. #sprecher:erzaehler}
     -> END
 - else:
     Past the bridge a fallen cedar lies across the path. You can't get any further from here. #sprecher:erzaehler

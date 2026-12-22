@@ -24,8 +24,8 @@ import { ordenAusRing } from "../erfolge/erfolgsstuecke";
 import { Infofenster } from "../erfolge/Infofenster";
 
 /**
- * Ein Ring der Reihe: Name (zum Vorlesen, und in der Legende, wenn `legende` fehlt), kurzer
- * Legendentext, Zeichen, Anteil, Prüfkennung.
+ * Ein Ring der Reihe: Name (zum Vorlesen, und unter dem Ring, wenn `legende` fehlt), kurzer Name
+ * unter dem Ring (sichtbar seit dem 22.12.2026), Zeichen, Anteil, Prüfkennung.
  */
 export interface Symbolringangabe {
   readonly name: string;
@@ -81,6 +81,9 @@ export function Symbolringreihe({
                 )}
                 <span data-testid={ring.testid} aria-hidden="true">
                   {wert}
+                </span>
+                <span className="symbolring-name" aria-hidden="true">
+                  {ring.legende ?? ring.name}
                 </span>
               </button>
               {/* P9: ein verdienter Orden lässt sich als Bild teilen. */}

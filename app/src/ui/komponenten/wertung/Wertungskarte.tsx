@@ -12,140 +12,22 @@
  * Erklärung und „Wertung zurücksetzen“ liegen im aufklappbaren Bereich „Mehr“ (Wertungsdetail.tsx).
  * Seit dem 31.10.2026 zurückgeholt: „Aus deinen Zügen“ unter den Kacheln (Zugschaetzung.tsx), der
  * Verlauf je Phase (Tipp auf einen Phasenbalken) und der Hinweis, welche Partien zählen.
- * Abhängigkeiten: wertungskacheln.ts, Wertungsdetail.tsx, Phasenbalken.tsx, Zugschaetzung.tsx,
- * fortschritt/wertungsmassstab.ts, fortschritt/wertungstext.ts, Navigation, i18n,
- * Stil in ui/stil/wertungskarte.css.
+ * Seit dem Umbau des Profils (22.12.2026) auf der eigenen Seite „Wertung“; im Profil stehen nur
+ * die Kacheln (profilseiten/Wertungsuebersicht.tsx).
+ * Abhängigkeiten: Wertungsbausteine.tsx, wertungskacheln.ts, Wertungsdetail.tsx, Phasenbalken.tsx,
+ * Zugschaetzung.tsx, fortschritt/wertungsmassstab.ts.
  */
-import { Play } from "lucide-react";
 import { useState } from "react";
-import { useNavigation } from "../../../app/navigationsKontext";
-import { t, tZahl } from "../../../i18n/sprache";
 import type { Wertungstempo } from "../../../spiel/elomodell";
 import type { Partieeintrag } from "../../../speicher/partien";
 import type { Wertungspunkt } from "../../../spiel/wertung";
-import "../../stil/wertungskarte.css";
-import { MitInfoblase } from "../bausteine/Infoblase";
-import { Leerzustand } from "../bausteine/Leerzustand";
-import { Titelsymbol } from "../bausteine/Titelsymbol";
-import {
-  grenzText,
-  useWertungsmassstab,
-  type Wertungsmassstab,
-} from "../fortschritt/wertungsmassstab";
-import { zeitklassenname } from "../fortschritt/wertungstext";
+import { useWertungsmassstab } from "../fortschritt/wertungsmassstab";
 import { ausschnittsbereich, STANDARD_AUSSCHNITT } from "./ausschnitte";
 import { Phasenbalken } from "./Phasenbalken";
+import { Wertungseinladung, Wertungskachelreihe, Wertungskopf } from "./Wertungsbausteine";
 import { Wertungsdetail } from "./Wertungsdetail";
 import { Zugschaetzung } from "./Zugschaetzung";
-import {
-  startklasse,
-  wertungskacheln,
-  zahlInMassstab,
-  type Wertungskachel,
-} from "./wertungskacheln";
-
-/** Steht für eine Zahl ohne Entsprechung im Maßstab. */
-const OHNE_ZAHL = "–";
-
-/** Die Zahl einer Kachel als Text: „1310“, „≈ 1460“, „unter 1660“, „über 2480“ (FIDE) oder „–“. */
-function kachelzahl(kachel: Wertungskachel, massstab: Wertungsmassstab): string {
-  if (kachel.wert === null) return OHNE_ZAHL;
-  const zahl = zahlInMassstab(kachel.tempo, kachel.wert, massstab);
-  if (zahl === null) return grenzText(kachel.tempo, kachel.wert, massstab) ?? OHNE_ZAHL;
-  return kachel.geschaetzt ? t("profil.wertung.ungefaehr", { zahl }) : String(zahl);
-}
-
-/**
- * Überschrift „Deine Wertung“ mit ⓘ (Weniger Text P2, 31.10.2026): Die Regeln, welche Partien
- * zählen, und dass die Wertung je Zeitklasse getrennt steht, stehen vollständig in der Blase.
- */
-function TitelMitRegeln() {
-  return (
-    <MitInfoblase
-      zeile={
-        <h2 className="karte-titel">
-          <Titelsymbol art="wertung" />
-          {t("profil.wertung.titel")}
-        </h2>
-      }
-      thema={t("profil.wertung.titel")}
-      erklaerung={
-        <>
-          <p>{t("profil.wertung.einladung")}</p>
-          <p>{t("profil.wertung.welchePartien")}</p>
-        </>
-      }
-    />
-  );
-}
-
-/** Kopf der Karte: Titel mit ⓘ und der gewählte Maßstab mit Hinweis auf die Einstellungen. */
-function Kopf({ massstab }: { massstab: Wertungsmassstab }) {
-  return (
-    <>
-      <TitelMitRegeln />
-      <p className="hinweis" data-testid="wertung-massstab">
-        {t("profil.wertung.massstab", { liste: t(`wertung.massstab.${massstab}`) })}
-      </p>
-    </>
-  );
-}
-
-/** Eine Kachel: Zeitklasse, Zahl, „3 Partien“ oder „geschätzt“; ein Tipp wählt sie. */
-function Kachel({
-  kachel,
-  massstab,
-  gewaehlt,
-  beiWahl,
-}: {
-  kachel: Wertungskachel;
-  massstab: Wertungsmassstab;
-  gewaehlt: boolean;
-  beiWahl: (tempo: Wertungstempo) => void;
-}) {
-  const zusatz = kachel.geschaetzt
-    ? t("profil.wertung.geschaetzt")
-    : tZahl("profil.wertung.partien", kachel.partien, { anzahl: kachel.partien });
-  return (
-    <button
-      type="button"
-      className={`wertungskachel${gewaehlt ? " gewaehlt" : ""}${kachel.geschaetzt ? " geschaetzt" : ""}`}
-      aria-pressed={gewaehlt}
-      data-testid={`wertung-kachel-${kachel.tempo}`}
-      onClick={() => beiWahl(kachel.tempo)}
-    >
-      <span className="wertungskachel-klasse">{zeitklassenname(kachel.tempo)}</span>
-      <span className="wertungskachel-zahl" data-testid={`wertung-zahl-${kachel.tempo}`}>
-        {kachelzahl(kachel, massstab)}
-      </span>
-      <span className="wertungskachel-zusatz">{zusatz}</span>
-    </button>
-  );
-}
-
-/**
- * Ohne gewertete Partie: leere Zeitkacheln, „Noch keine Wertung.“ und „Erste Partie“ (Weniger
- * Text P1); der frühere Einladungssatz und die Regeln stehen im ⓘ der Überschrift.
- */
-function Einladung() {
-  const { wechsleBereich } = useNavigation();
-  return (
-    <section className="karte wertung" data-testid="wertung" data-tour="einstellungen-wertung">
-      <TitelMitRegeln />
-      <Leerzustand
-        bild="zeitkacheln"
-        zeile={t("wenigertext.seiten.wertung.leer")}
-        testid="wertung-einladung"
-        knopf={{
-          text: t("wenigertext.seiten.knopf.erstePartie"),
-          symbol: Play,
-          beiTipp: () => wechsleBereich("spielen"),
-          haupt: true,
-        }}
-      />
-    </section>
-  );
-}
+import { startklasse, wertungskacheln } from "./wertungskacheln";
 
 /**
  * Die Karte. `jetzt` für die Zeiträume (in Tests fest).
@@ -156,33 +38,31 @@ function Einladung() {
 export function Wertungskarte({
   punkte,
   partien,
+  start = null,
   jetzt = new Date(),
 }: {
   punkte: readonly Wertungspunkt[];
   partien: readonly Partieeintrag[];
+  /** Zeitklasse, mit der die Karte beginnt (Tipp auf eine Kachel im Profil). */
+  start?: Wertungstempo | null;
   jetzt?: Date;
 }) {
-  const [wahl, setzeWahl] = useState<Wertungstempo | null>(null);
+  const [wahl, setzeWahl] = useState<Wertungstempo | null>(start);
   const [ausschnitt, setzeAusschnitt] = useState(STANDARD_AUSSCHNITT);
   const [massstab] = useWertungsmassstab();
   const kacheln = wertungskacheln(punkte);
-  if (punkte.length === 0) return <Einladung />;
+  if (punkte.length === 0) return <Wertungseinladung />;
   const tempo = startklasse(punkte, wahl);
   const kachel = kacheln.find((k) => k.tempo === tempo);
   return (
     <section className="karte wertung" data-testid="wertung" data-tour="einstellungen-wertung">
-      <Kopf massstab={massstab} />
-      <div className="wertungskacheln" role="group" aria-label={t("profil.wertung.zeitklassen")}>
-        {kacheln.map((k) => (
-          <Kachel
-            key={k.tempo}
-            kachel={k}
-            massstab={massstab}
-            gewaehlt={k.tempo === tempo}
-            beiWahl={setzeWahl}
-          />
-        ))}
-      </div>
+      <Wertungskopf massstab={massstab} />
+      <Wertungskachelreihe
+        kacheln={kacheln}
+        massstab={massstab}
+        gewaehlt={tempo}
+        beiWahl={setzeWahl}
+      />
       {kachel && !kachel.geschaetzt && (
         <Zugschaetzung partien={partien} tempo={tempo} massstab={massstab} />
       )}

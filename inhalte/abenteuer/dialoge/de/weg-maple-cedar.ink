@@ -27,6 +27,7 @@ EXTERNAL gibFund(kennung)
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR begleiter = ""
 VAR endeAkt1Gesehen = false
+VAR ankunftRivertonGesehen = false
 VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
 VAR ankunftSummitGesehen = false
@@ -399,14 +400,19 @@ Ein weißer Bauer aus Buchsbaum. Unter dem Fuß ist ein Feld eingebrannt. #sprec
 
 // Vor dem Übergang „zedernZurueckPark“ (wenn: nadelCedarCreek). Mr. Dunmore räumt den Stamm nach
 // der Clubnadel von Cedar Creek.
+// Geht Juno auch in Maple Falls mit (bis Riverton, orte.json mapleFalls.begleiter)? Dann bleibt sie nicht
+// am Ortsschild zurück.
+=== function junoSchonDa() ===
+~ return begleiter == "juno" or (endeAkt1Gesehen and not ankunftRivertonGesehen)
+
 // Geht Juno jenseits der Ortsgrenze mit (orte.json wegMapleCedar.begleiter)? In Maple Falls ist sie nach
 // Riverton zu Hause; am Ortsschild kommt sie dazu und verabschiedet sich dort (Autor, 22.12.2026).
 === function junoDabei() ===
-~ return begleiter == "juno" or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
+~ return junoSchonDa() or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
 
 // Übergang „zurueckPark“ (orte.json) von der Landstraße nach Maple Falls.
 === zurueck_park ===
-{begleiter != "juno" and junoDabei():
+{not junoSchonDa() and junoDabei():
     Am Ortsschild bleibt Juno stehen. #sprecher:erzaehler
     -> juno_geht_heim
 }
@@ -418,7 +424,7 @@ Ich geh nach Hause. Bis nachher! #sprecher:juno #stimmung:froh
 
 === stamm_s2 ===
 {nadelCedarCreek >= 1:
-    {begleiter != "juno" and junoDabei():
+    {not junoSchonDa() and junoDabei():
         Am Ende des Pfads bleibt Juno stehen. #sprecher:erzaehler
         -> juno_geht_heim
     }

@@ -4055,8 +4055,13 @@
         "####.......#################",
         "#####......#################",
         "#######.....################",
-        ".######....###############.."
-      ]
+        ".######....###############..",
+        ".######....################.",
+        "...........################.",
+        "...........################.",
+        "............................"
+      ],
+      "maske_fein_von_hand": "Annäherung 22.12.2026 (annaeherung.py, Befund des Autors Stehlampe): Die Sperre endete über dem Fuß, der Held stand von unten auf dem Bild; jetzt bis zum Fuß"
     },
     "pd12Lastwagen": {
       "quelle": "spiel/eigene/lastwagen_vorn.png",

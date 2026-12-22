@@ -94,6 +94,11 @@
   cursor: pointer;
 }
 
+/* Schachvarianten: Die Zusammenfassung ist dort kein Knopf (Variantenstart.tsx). */
+div.startleiste-wer {
+  cursor: default;
+}
+
 .startleiste-bild {
   flex: none;
   display: grid;
@@ -115,10 +120,14 @@
   min-width: 0;
 }
 
+/* Der Name darf in eine zweite Zeile: „Mensch (beide Seiten selbst)“ war abgeschnitten. */
 .startleiste-text strong {
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.25;
 }
 
 /* Spielstärke hinter dem Namen (0.2.138): gleiche Zeile, nicht fett, damit der Name führt. */

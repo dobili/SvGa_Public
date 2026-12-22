@@ -3,6 +3,12 @@
   "orte": [
     {
       "kennung": "mapleFalls",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht ankunftRivertonGesehen"
+        }
+      ],
       "brett": "turniervinyl",
       "name": "ort.mapleFalls.name",
       "nummer": 1,

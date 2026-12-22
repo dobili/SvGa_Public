@@ -4,7 +4,7 @@
  * Bedingung, „Üben“ und Teilen; Probe auf der Aufgabenseite schaltet den Titel „Taktiker“ frei.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { ladeMitSprung, oeffneProfil, oeffneTrainer, starteImBrowser } from "./hilfen";
+import { ladeMitSprung, oeffneProfilseite, oeffneTrainer, starteImBrowser } from "./hilfen";
 
 /** Aufgaben je Runde im Trainer „Falle oder Köder“. */
 const FALLEN_JE_RUNDE = 8;
@@ -69,7 +69,7 @@ test("Rundenende meldet die neue Stufe, die Profilkarte zeigt Medaille und Forts
   await expect(meldung).toContainText("Fesselung: Bronze!");
   await expect(meldung.getByRole("button", { name: /Teilen/ }).first()).toBeVisible();
 
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "erfolge");
   const karte = page.getByTestId("themenkarte");
   await expect(karte.getByRole("heading", { name: "Deine Themen" })).toBeVisible();
   const fesselung = karte.getByTestId("thema-taktik:fesselung");
@@ -96,21 +96,23 @@ test("Probe auf Gold schaltet den Titel „Taktiker“ frei, er steht unter dem 
     await probe.getByRole("button", { name: `${name} zur Probe auf Gold` }).click();
   await page.goto("/app/");
   await page.reload();
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "erfolge");
   const karte = page.getByTestId("themenkarte");
   await expect(karte.getByTestId("thema-taktik:fesselung").locator("[data-stufe]")).toHaveAttribute(
     "data-stufe",
     "gold",
   );
+  await karte.screenshot({ path: "test-results/bilder/meisterschaft-probe.png" });
+  await oeffneProfilseite(page, "aussehen");
   const extras = page.getByTestId("extras");
   await extras.getByRole("tab", { name: "Titel" }).click();
   await extras.getByRole("button", { name: "Titel „Taktiker“: antippen zum Anlegen" }).click();
-  await expect(page.getByTestId("profiltitel")).toHaveText("Taktiker");
-  await karte.screenshot({ path: "test-results/bilder/meisterschaft-probe.png" });
-  await page
-    .getByTestId("profilkarte")
-    .screenshot({ path: "test-results/bilder/meisterschaft-titel.png" });
   await expect(extras.getByTestId("extra-titel-endspielkenner")).toContainText(
     "3 Themen in Gold: Endspieltrainer",
   );
+  await page.goBack();
+  await expect(page.getByTestId("profiltitel")).toHaveText("Taktiker");
+  await page
+    .getByTestId("profilkarte")
+    .screenshot({ path: "test-results/bilder/meisterschaft-titel.png" });
 });

@@ -52,3 +52,17 @@ export function mitInnenenden(routen: readonly Route[], karte: object): Route[] 
     startInnen: innen(r.punkte[0]),
   }));
 }
+
+/**
+ * Steckt das Fahrzeug noch ganz hinter dem Kartenrand, an dem seine Route beginnt (Front höchstens
+ * `rand` Felder weit, so weit beginnt die Route vor dem Rand)? Dann sieht es niemand, und es darf
+ * sich zurückziehen (verkehr.ts, schrittVerkehr). Nicht für Story-Fahrten und Routen, die auf der
+ * Karte beginnen. Warum (Dinerprobe 22.12.2026, Drosselung 6): Ein Pkw fuhr am Diner noch durch die
+ * Felder hinter dem Rand, als der Held an den Übergang kam; er hielt mit der Nase im Bild vor ihm und
+ * wartete, für immer (halb sichtbar gilt nicht als außer Sicht).
+ * Beispiel: Route ab x −4, Pkw 2 Felder lang, Strecke 2,5 → Front bei 3,5 ≤ 4: ja.
+ */
+export function hinterDemRand(f: Fahrzeug, rand: number): boolean {
+  if (f.haltBei !== null || f.route.story || f.route.startInnen) return false;
+  return f.strecke + f.laenge / 2 <= rand;
+}

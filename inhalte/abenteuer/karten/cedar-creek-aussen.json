@@ -10690,8 +10690,8 @@
      "id": 80,
      "name": "mfLaterne",
      "type": "moebel",
-     "x": 397,
-     "y": 268,
+     "x": 413,
+     "y": 256,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -10700,7 +10700,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 324
+       "value": 312
       },
       {
        "name": "kollision",
@@ -12851,7 +12851,7 @@
      "id": 172,
      "name": "cc4NadelbaumB",
      "type": "moebel",
-     "x": 448,
+     "x": 432,
      "y": 432,
      "width": 32,
      "height": 48,

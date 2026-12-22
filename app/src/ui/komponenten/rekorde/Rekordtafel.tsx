@@ -13,17 +13,17 @@
  * rekordvorschlaege.ts, Rekordvorschlag.tsx, teilen/Teilenknopf.tsx, Navigation, Speicher, i18n,
  * Stil in ui/stil/rekorde.css.
  */
-import { useEffect } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
 import type { Ansicht, Bereich } from "../../../app/stapel";
 import { datumText, t, tZahl } from "../../../i18n/sprache";
-import { aendere, useSpeicher } from "../../../speicher/speicher";
+import { useSpeicher } from "../../../speicher/speicher";
 import { REKORDARTEN } from "../../../training/rekordarten";
-import { ALLE_QUELLEN, pruefeRekorde, type Rekordart } from "../../../training/rekorde";
+import type { Rekordart } from "../../../training/rekorde";
 import "../../stil/rekorde.css";
 import { Teilenknopf } from "../teilen/Teilenknopf";
 import { rekordname, rekordtext } from "./rekordtexte";
 import { rekordstand, rekordzeichen } from "./rekordvorschlaege";
+import { useRekordnachtrag } from "./useRekordpruefung";
 import { Rekordkaestchen, Rekordvorschlag } from "./Rekordvorschlag";
 
 /** Ansichten, die zugleich ein Hauptbereich sind: „Los“ wechselt dorthin. */
@@ -117,9 +117,7 @@ function Herausforderung({
 export function Rekordtafel() {
   const { navigiere, wechsleBereich } = useNavigation();
   const daten = useSpeicher((z) => z.daten);
-  useEffect(() => {
-    void aendere((d) => pruefeRekorde(d, { quelle: ALLE_QUELLEN }, new Date(), REKORDARTEN).daten);
-  }, []);
+  useRekordnachtrag();
   const oeffne = (ziel: Ansicht) => {
     if (BEREICHE.includes(ziel.bildschirm)) wechsleBereich(ziel.bildschirm as Bereich);
     else navigiere(ziel);

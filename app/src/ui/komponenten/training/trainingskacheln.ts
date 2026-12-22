@@ -1,7 +1,7 @@
 /**
  * Die Kacheln im Bereich Training (Entwurf C2, 31.10.2026) als Liste zum Eintragen:
  * Lernsammlung, Fehlerdatenbank, Varianten und „Alle Kapitel“ (die Trainingsseiten der
- * Website). Seit 1.11.2026 stehen sie oben unter dem Stapel, und die Fehlerdatenbank hat eine
+ * Website). Seit 22.12.2026 stehen sie unter den Trainern als „Deine Sammlungen“; die Fehlerdatenbank hat eine
  * eigene Kachel (Wunsch des Autors: Er fand sie nach „Merken“ in der Reihe „Praxis“ nicht wieder).
  *
  * Rolle im Gesamtbild: Ein späteres Werkzeug mit eigener Seite trägt hier eine Zeile ein (Symbol,

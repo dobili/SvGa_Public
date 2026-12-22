@@ -14,13 +14,14 @@ import { ChevronRight, Palette } from "lucide-react";
 import { useOeffne } from "../../../app/navigationsKontext";
 import { t } from "../../../i18n/sprache";
 import { merkeAussehenssprung } from "../extras/aussehenssprung";
+import { profilansicht } from "../profilseiten/kennungen";
 
 /** Größe des Symbols links (wie in Seitenliste.tsx). */
 const SYMBOLGROESSE = 21;
 /** Größe des Pfeils rechts. */
 const PFEILGROESSE = 18;
 
-/** Die Zeile; ein Tipp wechselt ins Profil, der Reiter „Brett“ steht offen im Bild. */
+/** Die Zeile; ein Tipp öffnet die Seite „Aussehen“, der Reiter „Brett“ steht offen im Bild. */
 export function AussehenKnopf() {
   const oeffne = useOeffne();
   return (
@@ -31,7 +32,7 @@ export function AussehenKnopf() {
         data-tour="einstellungen-aussehen"
         onClick={() => {
           merkeAussehenssprung("brett");
-          oeffne({ bildschirm: "ich" });
+          oeffne(profilansicht("profil-aussehen"));
         }}
       >
         <Palette className="einstellungszeile-symbol" size={SYMBOLGROESSE} aria-hidden="true" />

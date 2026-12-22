@@ -15,7 +15,7 @@ Die ganzen Seiten der App, eine Datei je Bildschirm. Die fünf Startseiten der L
 (Karte „Heute“, Nummernfeld „Abbildung öffnen“, Kapitel), `Training.tsx` (Stapel der fälligen
 Wiederholungen, je Buchteil eine Wischreihe mit Trainer-Karten), `Spielen.tsx` (laufende Partie,
 „Schnell eine Partie“, Monatsturnier, Kacheln zu den Unterseiten, „Zuletzt gespielt“),
-`Nachschlagen.tsx` und `Ich.tsx` (Profil mit Wertung, Fortschritt, Erfolgen und Partien). Dazu
+`Nachschlagen.tsx` und `Ich.tsx` (Profil als Übersicht mit Unterseiten). Dazu
 `Kapitel.tsx`, `Abbildung.tsx` mit `AbbildungKarten.tsx` (Brett mit Buchmarkierungen, Werkzeugen,
 Engine), `Zielpartie.tsx` (eine Abbildung mit Ziel „Gewinne“, „Halte Remis“ oder „Setze matt in N“
 gegen die Engine ausspielen), `Kapiteltest.tsx` (zehn gemischte Aufgaben am Ende eines Kapitels),
@@ -107,9 +107,16 @@ zuordnet. Dazu die Startanimation mit einem neuen Stück (`useStartorden`, `Star
 
 ## ui/komponenten/profilkarten
 
-Die Liste der Karten im Profil unter „Dein Fortschritt“ (`profilkarten.ts`): Themen
-(Meisterschaft), Rekorde, erreichte Ziele, Monatsrückblicke, Fundstücke, Bot-Album und „Dein
+Die Liste der Karten auf den Unterseiten des Profils (`profilkarten.ts`, Feld `seite`): Themen
+(Meisterschaft), Rekorde, erreichte Ziele, Monatsrückblicke, Fundstücke und „Dein
 Aussehen“. Jedes Paket trägt seine Karte mit einer Zeile ein.
+
+## ui/komponenten/profilseiten
+
+Das Profil als Übersicht (Umbau 22.12.2026): `Profilzeilen.tsx` mit je einer Zeile und ihrem Stand
+(`profilstaende.ts`), `profilseiten.ts` mit der Liste der Unterseiten Wertung, Erfolge, Rekorde, Weg
+durchs Buch, Aussehen und Partien (`Seiteninhalte.tsx`), `Wertungsuebersicht.tsx` für die kurzen
+Karten oben. Alles, was früher untereinander stand, steht vollständig auf einer dieser Seiten.
 
 ## ui/komponenten/themen
 
@@ -156,8 +163,8 @@ stehen im Album (`Fundstueckalbum`, eigener Bildschirm) und in einer Profilkarte
 Das **Sammelalbum der Bots** (seit 6.12.2026): alle vorgefertigten Bots als Gitter in der Folge
 der Gegnerwahl, besiegte farbig, die anderen als Schatten (`Botalbum`, eigener Bildschirm). Ein
 Tipp öffnet das Blatt eines Bots (`Botblatt`) mit Porträt, Stärke, Persönlichkeit, Datum des
-ersten Siegs, Bilanz je Zeitklasse (`Bilanzzeile`) und „Herausfordern“. Die Profilkarte
-„Bot-Album“ (`BotalbumProfilkarte`) zeigt, wie viele besiegt sind. Die Rechnung steht in
+ersten Siegs, Bilanz je Zeitklasse (`Bilanzzeile`) und „Herausfordern“. Die Zeile
+„Bot-Album“ im Profil zeigt, wie viele besiegt sind, `ZuletztBesiegt` im Album die letzten Siege. Die Rechnung steht in
 `botalbum.ts`, das Datum des ersten Siegs in `speicher/ersterSieg.ts`.
 
 ## ui/komponenten/turnier
@@ -444,6 +451,7 @@ Speicher laden), `sw.ts` der Service Worker, der alle Dateien für den Offline-B
 Die Hülle: `App.tsx` zeigt den aktuellen Bildschirm, die Leiste unten und die Hinweise.
 `navigation.tsx` und `stapel.ts`: Die App hat keine Adressen wie eine Website, sondern einen
 Stapel von Ansichten; „Zurück“ nimmt die oberste weg (offene Blätter zuerst, `blattstapel.ts`).
+`seitenhoehe.ts` lässt neue Seiten oben beginnen und findet beim Zurück die alte Stelle.
 `zusatzansichten.ts` ist eine Liste weiterer Bildschirme (Lernpfad, Rückblick, Fundstücke,
 Bot-Album, Kapiteltest, Druckansicht, Varianten, Unterseiten der Einstellungen …), die man
 eintragen kann, ohne die Navigation zu ändern; `spruenge.ts` versteht Sprünge in der Adresse wie

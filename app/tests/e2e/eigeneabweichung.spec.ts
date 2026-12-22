@@ -8,7 +8,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { spielePartienEin } from "./auswertungpartie";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, starteImBrowser } from "./hilfen";
 import { liesDaten } from "./zustand";
 
 const SANS = ["e4", "e5", "Nf3", "Nc6", "d4", "exd4", "Nxd4", "Nf6", "Bc4", "Nxe4"];
@@ -62,7 +62,7 @@ const feld = (seite: Page, name: string) =>
 async function oeffneAuswertung(page: Page): Promise<void> {
   await starteImBrowser(page);
   await spielePartienEin(page, [eintrag()]);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page
     .locator(".partienliste li.partieeintrag")
     .first()

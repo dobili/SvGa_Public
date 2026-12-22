@@ -11,6 +11,7 @@
  */
 import type { Ansicht } from "../../../app/stapel";
 import { BOTALBUM } from "../botalbum/botalbum";
+import { profilansicht } from "../profilseiten/kennungen";
 import { BUCHTEILE } from "../fortschritt/ringrechnung";
 import { verdientSchluessel, type Erfolgsstueck } from "./erfolgsstuecke";
 
@@ -20,7 +21,9 @@ type Ziel = Ansicht | ((kapitel: number) => Ansicht);
 const SPIELEN: Ansicht = { bildschirm: "spielen" };
 const GEGNER: Ansicht = { bildschirm: "spielen", seite: "gegner" };
 const BUCH: Ansicht = { bildschirm: "buch" };
-const PROFIL: Ansicht = { bildschirm: "ich" };
+/** Seit dem Umbau des Profils (22.12.2026) die Unterseiten mit den Rekorden und den Themen. */
+const REKORDE: Ansicht = profilansicht("profil-rekorde");
+const ERFOLGE: Ansicht = profilansicht("profil-erfolge");
 const KAPITEL = (nummer: number): Ansicht => ({ bildschirm: "kapitel", nummer });
 /** Das Sammelalbum der Bots (6.12.2026): Dort sieht man, wer noch fehlt, und fordert ihn heraus. */
 const ALBUM: Ansicht = { bildschirm: "zusatz", kennung: BOTALBUM };
@@ -70,9 +73,9 @@ const ZIELE: Readonly<Record<string, Ziel>> = {
   "abzeichen:botalbum50": ALBUM,
   "abzeichen:botalbumVoll": ALBUM,
   "abzeichen:turniersieg": { bildschirm: "spielen", seite: "turnier" },
-  "abzeichen:dreiRekorde": PROFIL,
-  "abzeichen:erstesGold": PROFIL,
-  "abzeichen:fuenfSilber": PROFIL,
+  "abzeichen:dreiRekorde": REKORDE,
+  "abzeichen:erstesGold": ERFOLGE,
+  "abzeichen:fuenfSilber": ERFOLGE,
   "abzeichen:alleTaktikGold": { bildschirm: "trainer", kennung: "taktik" },
   // Orden der fünf Teile des Buches: das erste Kapitel des Teils (Fehlertest f3, 01.11.2026:
   // im Profil hatten sie als einzige Orden keinen Knopf).
@@ -94,7 +97,7 @@ export function stueckziel(stueck: Erfolgsstueck, kapitel = 0): Ansicht | null {
 }
 
 /**
- * Führt das Ziel woandershin als die gezeigte Ansicht? Im Profil hat „Deine Themen“ (Ziel Profil)
+ * Führt das Ziel woandershin als die gezeigte Ansicht? Auf der Seite „Erfolge“ hat „Deine Themen“
  * keinen Knopf, auf dem Lernpfad schon. Beispiel: Ziel { ich } bei Ansicht { ich } → false.
  */
 export function fuehrtWoandershin(ziel: Ansicht | null, gezeigt: Ansicht): ziel is Ansicht {

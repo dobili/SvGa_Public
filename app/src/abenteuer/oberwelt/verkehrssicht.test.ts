@@ -159,3 +159,56 @@ describe("Einfahrt vor dem Helden", () => {
     expect(v.fahrzeuge).toHaveLength(1);
   });
 });
+
+describe("Rückzug hinter dem Rand (Dinerprobe 22.12.2026)", () => {
+  const r = route(
+    [
+      { x: -4, y: 20 },
+      { x: 64, y: 20 },
+    ],
+    "durch",
+  );
+  /** Der Held steht an der Randkachel (1, 20): Wer dorthin führe, darf nicht. */
+  const heldAmRand: Darf = (_f, neu) => -4 + neu + 1 < 1;
+  const amRand: Sicht = { links: 0, oben: 11, rechts: 8, unten: 29 };
+
+  it("ein Wagen, der noch ganz hinter dem Rand steckt, zieht sich zurück, statt halb im Bild zu warten", () => {
+    const v = neuerVerkehr(
+      [r],
+      () => 0,
+      () => 2,
+    );
+    v.bisNaechstes.set(r.name, 1000); // kein neuer
+    v.fahrzeuge.push({
+      id: 1,
+      route: r,
+      bild: "pkw",
+      laenge: 2,
+      strecke: 1,
+      tempo: 4,
+      haltBei: null,
+    });
+    schrittVerkehr(v, DT, amRand, NIEMAND, undefined, heldAmRand);
+    expect(v.fahrzeuge).toHaveLength(0);
+  });
+
+  it("ein Wagen, der schon im Bild ist, wartet weiter (nichts verschwindet im Bild)", () => {
+    const v = neuerVerkehr(
+      [r],
+      () => 0,
+      () => 2,
+    );
+    v.bisNaechstes.set(r.name, 1000);
+    v.fahrzeuge.push({
+      id: 1,
+      route: r,
+      bild: "pkw",
+      laenge: 2,
+      strecke: 6,
+      tempo: 0,
+      haltBei: null,
+    });
+    for (let t = 0; t < 3; t += DT) schrittVerkehr(v, DT, amRand, NIEMAND, undefined, heldAmRand);
+    expect(v.fahrzeuge).toHaveLength(1);
+  });
+});

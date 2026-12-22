@@ -156,3 +156,34 @@ export function schrittInsFahrzeug(f: Fahrzeug, tuer: Feld): Feld {
   // „+ 0“ macht aus −0 eine 0 (sonst vergleichen Tests und Schlüssel ungleich).
   return { x: quer.x * s + 0, y: quer.y * s + 0 };
 }
+
+/** Ringe um die Tür, auf die eine ferne Person zuerst gestellt wird (Felder). */
+const NAHE_RINGE = [2, 3, 1] as const;
+
+/**
+ * Freies Feld nahe der Tür für eine Person, die zu weit weg ist (Vorgabe S2 zu `>abfahrt`,
+ * 22.12.2026: wer weiter als etwa 6 Felder weg oder nicht im Bild ist, wird zuerst nahe der Tür
+ * aufgestellt und geht den Rest sichtbar). Sucht in Ringen um die Tür, zur Seite der Person zuerst,
+ * nur begehbar und nicht im Fahrzeug. Ohne freies Feld die Tür selbst.
+ * Beispiel: Tür (37,27), Held am Steg (60,30) → (39,28) oder ein ähnliches Feld rechts der Tür.
+ */
+export function feldNaheTuer(
+  tuer: Feld,
+  von: Feld,
+  frei: (x: number, y: number) => boolean,
+  drin: (x: number, y: number) => boolean,
+): Feld {
+  const abstand = (a: Feld, b: Feld) => Math.hypot(a.x - b.x, a.y - b.y);
+  for (const r of NAHE_RINGE) {
+    const ring: Feld[] = [];
+    for (let dy = -r; dy <= r; dy++)
+      for (let dx = -r; dx <= r; dx++)
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === r)
+          ring.push({ x: tuer.x + dx, y: tuer.y + dy });
+    const passend = ring
+      .filter((f) => frei(f.x, f.y) && !drin(f.x, f.y))
+      .sort((a, b) => abstand(a, von) - abstand(b, von));
+    if (passend[0]) return passend[0];
+  }
+  return tuer;
+}

@@ -227,15 +227,17 @@ export class Verkehrsschicht {
 
   /**
    * Story-Fahrt `ankunft` (fahrzeugregie.ts): ein Fahrzeug der Route fährt bis zu ihrem Halt und
-   * bleibt dort stehen. Ausgabe: das Fahrzeug, oder null (keine Route, Anfang besetzt).
+   * bleibt dort stehen. Ausgabe: das Fahrzeug, oder null (keine Route, Anfang besetzt). `amHalt`:
+   * gleich stehend an den Halt (`>abfahrt` ohne Fahrzeug, Vorgabe S2 22.12.2026, Punkt 5).
    */
-  ankunft(routenname: string): Fahrzeug | null {
+  ankunft(routenname: string, amHalt = false): Fahrzeug | null {
     const r = this.verkehr.routen.find((x) => x.name === routenname);
     if (!r) return null;
     // Steht schon eines am Halt (Routeneigenschaft `steht`), ist es angekommen: kein zweites.
     const da = this.verkehr.fahrzeuge.find((x) => x.route.name === r.name && x.haltBei !== null);
     if (da) return da;
     const halt = r.halt ? streckeZu(r, r.halt) : null;
+    if (amHalt && halt !== null) return stelleAnDenHalt(this.verkehr, r, halt);
     return setzeZumHalt(this.verkehr, r, halt);
   }
 

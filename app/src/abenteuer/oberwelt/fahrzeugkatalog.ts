@@ -8,6 +8,7 @@
 import type Phaser from "phaser";
 import type { Moebel } from "./moebel";
 import { FAHRZEUGLAENGE, type Fahrzeug } from "./verkehr";
+import { ersatzgrundriss, fahrzeugtiefe } from "./fahrzeuggrundriss";
 import type { Lage } from "./verkehrsroute";
 
 /** Platzhalter: Textur und Farbe, bis ein Bild da ist. */
@@ -62,18 +63,22 @@ export function katalogbild(
   return bild;
 }
 
-/** Katalogbild (gespiegelt nach Blick) oder Platzhalter auf der Fußlinie der Lage. */
+/**
+ * Katalogbild (gespiegelt nach Blick) oder Platzhalter auf der Fußlinie der Lage; Tiefe aus dem
+ * Ersatzgrundriss über die Länge wie bei den Bögen (fahrzeugtiefe, Befund des Autors 22.12.2026).
+ */
 export function zeigeKatalogbild(
   bild: Phaser.GameObjects.Image,
   m: Moebel | undefined,
   l: Lage,
   kachel: number,
   alpha: number,
+  laenge: number,
 ): void {
   const fuss = (l.y + 1) * kachel;
   bild
     .setPosition((l.x + 0.5) * kachel, fuss)
-    .setDepth(fuss)
+    .setDepth(fahrzeugtiefe(ersatzgrundriss(l, laenge, kachel)))
     .setAlpha(alpha);
   const blick = bildblick(m);
   const gespiegelt = blick === "links" ? nachRechts(l) : blick === "rechts" && !nachRechts(l);

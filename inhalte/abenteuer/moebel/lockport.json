@@ -1023,6 +1023,7 @@
         [54, 56, 56, 110],
         [56, 56, 58, 109]
       ],
+      "dach_umriss": true,
       "kollision": true,
       "art": "haus",
       "blick": "unten",

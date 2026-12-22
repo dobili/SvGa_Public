@@ -169,7 +169,7 @@ test("Lichess-PGN mit Bewertungen: Balken sofort, Zugarten erst nach der Analyse
   test.setTimeout(ANALYSE_FRIST * 2);
   await starteImBrowser(page);
   await oeffneVarianten(page);
-  await page.getByRole("button", { name: "PGN", exact: true }).click();
+  await page.getByRole("button", { name: "PGN einlesen" }).click();
   const feld = page.getByTestId("varianten-einfuegen");
   const pgn =
     '[Event "Studie"]\n\n1. e4 { [%eval 0.3] } e5 { [%eval 0.25] } 2. Nf3 { [%eval 0.3] } ' +

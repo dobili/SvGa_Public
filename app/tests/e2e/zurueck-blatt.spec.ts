@@ -109,7 +109,7 @@ test("Variante: Zurück beantwortet erst die Nachfrage, dann schließt es das Bl
   await starteImBrowser(page);
   await page.getByRole("navigation").getByRole("button", { name: "Training" }).click();
   await page.getByTestId("kachel-varianten").getByRole("button").click();
-  await page.getByRole("button", { name: "PGN", exact: true }).click();
+  await page.getByRole("button", { name: "PGN einlesen" }).click();
   const feld = page.getByTestId("varianten-einfuegen");
   await feld.getByLabel("PGN oder FEN").fill('[Event "Probe"]\n\n1. e4 c5 *');
   await feld.getByRole("button", { name: "Einlesen" }).click();
@@ -124,4 +124,34 @@ test("Variante: Zurück beantwortet erst die Nachfrage, dann schließt es das Bl
   await page.goBack();
   await expect(variantenblatt).not.toBeVisible();
   await expect(page.getByTestId("variantentitel")).toHaveText("Probe");
+});
+
+test("Doppeltipp auf den Zurück-Knopf: höchstens eine Ansicht zurück, die App bleibt offen", async ({
+  page,
+}) => {
+  await page.setViewportSize(HANDY);
+  await starteImBrowser(page);
+  await page
+    .getByRole("button", { name: /Kapitel 1 ·/ })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { name: "Kapitel 1", level: 1 })).toBeVisible();
+  // Beide Tipps vor dem „popstate“ des ersten: Früher ging der Verlauf zwei Schritte zurück und
+  // verließ die App (App-Prüfung, 22.12.2026).
+  await page
+    .getByRole("button", { name: "Buch" })
+    .first()
+    .evaluate((knopf: HTMLElement) => {
+      knopf.click();
+      knopf.click();
+    });
+  await expect(page.locator(".kapitelliste")).toBeVisible();
+  // Danach führt die Zurück-Taste wie gewohnt eine Ansicht zurück.
+  await page
+    .getByRole("button", { name: /Kapitel 2 ·/ })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { name: "Kapitel 2", level: 1 })).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(".kapitelliste")).toBeVisible();
 });

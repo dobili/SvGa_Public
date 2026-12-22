@@ -20,10 +20,10 @@ async function oeffneVarianten(seite: Page): Promise<void> {
 /** Liest eine PGN als neue Variante ein. */
 async function liesEin(seite: Page, pgn: string): Promise<void> {
   await oeffneVarianten(seite);
-  await seite.getByRole("button", { name: "PGN", exact: true }).click();
+  await seite.getByRole("button", { name: "PGN einlesen" }).click();
   const feld = seite.getByTestId("varianten-einfuegen");
   await feld.getByLabel("PGN oder FEN").fill(pgn);
-  await feld.getByRole("button", { name: "Einlesen" }).click();
+  await feld.getByRole("button", { name: "Einlesen und speichern" }).click();
   await expect(seite.getByTestId("variantenstatus")).toContainText("Gespeichert");
 }
 

@@ -19,7 +19,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
-import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
+import { brueckenflaechen, tiefeUnterBrueckeBild, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, type Fahrbahn } from "./fahrbahn";
 import { passeBoegenAn } from "./fahrzeugpassung";
 import {
@@ -331,11 +331,13 @@ export class Verkehrsschicht {
     return wagengrundrisse(f, strecke, boegen, this.umrisse, this.fahrbahnen, this.kachel);
   }
 
-  /** Unter einer Brücke liegt jeder Wagen unter Deck und Aufbauten (bruecke.ts). */
+  /** Berührt ein Wagenbild eine Brücke, liegt es unter Deck und Aufbauten (bruecke.ts). */
   private unterBruecken(d: Darstellung): void {
     if (this.bruecken.length === 0) return;
     for (const b of d.bilder) {
-      const tiefe = tiefeUnterBruecke(this.bruecken, b.x, b.depth);
+      const r = b.getBounds();
+      const bild = { links: r.left, oben: r.top, rechts: r.right, unten: r.bottom };
+      const tiefe = tiefeUnterBrueckeBild(this.bruecken, bild, b.depth);
       if (tiefe !== null) b.setDepth(tiefe);
     }
   }

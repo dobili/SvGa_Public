@@ -4354,10 +4354,17 @@
           "karte": "siliconBay.kellerclub"
         },
         {
+          "wenn": "epilogGesehen und aussageGesehen und spurenPM >= 6 und nicht mappeGezeigt",
+          "karte": "capitalArena.halle"
+        },
+        {
           "wenn": "epilogGesehen und stunde >= 9 und stunde < 18",
           "karte": "siliconBay.akademie"
         },
-        { "wenn": "epilogGesehen", "karte": "siliconBay.kellerclub" }
+        {
+          "wenn": "epilogGesehen",
+          "karte": "siliconBay.kellerclub"
+        }
       ],
       "bloecke": [
         {
@@ -6544,7 +6551,7 @@
       ],
       "fest_auf": [
         {
-          "wenn": "epilogGesehen",
+          "wenn": "epilogGesehen und (serverraumOffen oder nicht victorFalschGesagt)",
           "karte": "siliconBay.kellerclub"
         }
       ]

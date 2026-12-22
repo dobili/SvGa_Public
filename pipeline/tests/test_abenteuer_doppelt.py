@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 
 HAUPTORDNER = Path(__file__).resolve().parents[2]
+STAND_NACH_AKT_1 = Path(__file__).resolve().parent / "altstaende" / "0.4.14-nach-akt1-heimfahrt.json"
 SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "doppelt-lauf.cjs"
 GEPRUEFT = HAUPTORDNER / "pipeline" / "abenteuer" / "doppelt-geprueft.cjs"
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
@@ -62,6 +63,38 @@ def test_wer_unsichtbar_wartet_zaehlt_nicht():
     figur = '{kennung: "a.b", auftritt: {wartet: "nicht geholt"}}'
     assert node(f"d.sichtbar({st.replace('WERT', 'false')}, {figur})") is False
     assert node(f"d.sichtbar({st.replace('WERT', 'true')}, {figur})") is True
+
+
+def nach_dem_epilog(person: str, merker: str, stunde: int) -> list[str]:
+    """Wo die Person nach dem Epilog zur Stunde steht, mit weiteren Merkern (Aufstellung wie die App)."""
+    stand = json.dumps(str(STAND_NACH_AKT_1))
+    laden = json.dumps(str(SKRIPT.with_name("altstand-lauf.cjs")))
+    regeln = json.dumps(str(SKRIPT.with_name("gesamtsimulation-regeln.cjs")))
+    return node(f"""(() => {{
+        const welt = require({regeln}).ladeWelt(), st = require({laden}).ladeStand({stand});
+        st.staende = [];
+        st.besucht = new Set(["siliconBay", "capitalArena"]);
+        const ende = {{ epilogGesehen: true, abschiedGesehen: true, arenaGesehen: true }};
+        Object.assign(st.vars, ende, {merker});
+        return d.aufstellung(welt, st, {stunde}).get({json.dumps(person)}) || [];
+    }})()""")
+
+
+def test_fester_platz_versperrt_keine_nebenquest():
+    """D8 darf niemanden dort wegnehmen, wo eine offene Nebenquest ihn braucht (22.12.2026).
+
+    Theo öffnet in der Akademie den Serverraum (Spielberichte), Dr. Lin zeigt in der Halle ihre Mappe
+    (Spuren von Perfect Move); beides kann erst nach dem Epilog dran sein.
+    """
+    offen = "{ victorFalschGesagt: true, serverraumOffen: false }"
+    assert any("akademie" in p for p in nach_dem_epilog("theo", offen, 10))
+    assert nach_dem_epilog("theo", "{ victorFalschGesagt: true, serverraumOffen: true }", 10) == [
+        "siliconBay.kellerclub.theoKeller"
+    ]
+    mappe = "{ kellerclubFertig: true, aussageGesehen: true, spurenPM: 6, mappeGezeigt: false }"
+    assert nach_dem_epilog("lin", mappe, 10) == ["capitalArena.halle.lin"]
+    danach = "{ kellerclubFertig: true, aussageGesehen: true, spurenPM: 6, mappeGezeigt: true }"
+    assert len(nach_dem_epilog("lin", danach, 10)) == 1
 
 
 @pytest.mark.skipif(os.environ.get("ABENTEUER_SIMULATION") != "1", reason="nur mit ABENTEUER_SIMULATION=1")

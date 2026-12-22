@@ -9714,7 +9714,7 @@
      "name": "hund",
      "type": "tier",
      "x": 272,
-     "y": 320,
+     "y": 304,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -9723,12 +9723,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "17,20"
+       "value": "17,19"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "19,20"
+       "value": "19,19"
       },
       {
        "name": "verhalten",

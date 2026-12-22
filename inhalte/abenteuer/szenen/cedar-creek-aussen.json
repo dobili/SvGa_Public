@@ -1341,10 +1341,10 @@
     {
       "name": "hund",
       "typ": "tier",
-      "feld": [17, 20],
+      "feld": [17, 19],
       "eigenschaften": {
-        "von": "17,20",
-        "bis": "19,20",
+        "von": "17,19",
+        "bis": "19,19",
         "verhalten": "folgen"
       }
     },

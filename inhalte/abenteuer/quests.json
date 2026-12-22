@@ -1764,7 +1764,8 @@
           "text": "quest.spielberichte.schritt2",
           "ereignis": {
             "art": "dialog",
-            "knoten": "silicon-bay-serverraum.schummelgeraete"
+            "knoten": "silicon-bay-serverraum.schummelgeraete",
+            "variable": "ohrempfaengerGefunden"
           },
           "wirkungen": [
             {
@@ -4139,7 +4140,8 @@
           "text": "quest.finchJagd.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "weg-ghost-capital.odette_koenig"
+            "knoten": "weg-ghost-capital.odette_koenig",
+            "variable": "finchKoenigErhalten"
           },
           "ziel": {
             "karte": "wegGhostCapital.leuchtturm",
@@ -4158,7 +4160,8 @@
           "text": "quest.finchJagd.schritt3",
           "ereignis": {
             "art": "dialog",
-            "knoten": "weg-ghost-capital.odette_geloest"
+            "knoten": "weg-ghost-capital.odette_geloest",
+            "variable": "finchErledigt"
           },
           "ziel": {
             "karte": "wegGhostCapital.leuchtturm",
@@ -4249,14 +4252,16 @@
           "text": "quest.kreidespringer.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "capital-arena-innenstadt.kreide5"
+            "knoten": "capital-arena-innenstadt.kreide5",
+            "variable": "kreide5Gefunden"
           }
         },
         {
           "text": "quest.kreidespringer.schritt2",
           "ereignis": {
             "art": "dialog",
-            "knoten": "capital-arena-ubahnhof.mo_victor"
+            "knoten": "capital-arena-ubahnhof.mo_victor",
+            "variable": "kreidenachtErledigt"
           },
           "ziel": {
             "karte": "capitalArena.ubahnhof",

@@ -244,8 +244,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:In der Garage ist es still.",
         "desert-springs-garage:Mira zieht die Hand zurück", "ironwood-kantine:Am Tisch am Fenster ist ein",
         "ironwood-kantine:Big Joe hat die Augen", "ironwood-kantine:{feierGesehen:Big Joe reibt",
-        "maple-falls-aussen:Auf dem zweiten Stuhl liegt",
-        "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Carla wartet auf die Kinder",
+        "maple-falls-aussen:Auf dem zweiten Stuhl liegt", "maple-falls-aussen:Carla klingelt zweimal,",
+        "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Mrs. Calloway hebt eine",
         "maple-falls-aussen:Lily schiebt das Plastikpferd", "maple-falls-clubraum:Coach Delgado hat die",
         "pinewood-camp-aussen:Er drückt dir einen", "pinewood-camp-aussen:Sam springt auf und reißt die",
         "pinewood-camp-aussen:Dex und Mae klatschen sich", "pinewood-camp-aussen:Ezra reißt ein Blatt von",
@@ -254,10 +254,10 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "port-delacroix-werkstatt:Céleste sieht auf den Hocker.", "riverton-aussen:{rivale} steht unter dem",
         "riverton-aussen:Eli spielt heute unter der", "riverton-aussen:Eli sitzt am Rand unter der",
         "riverton-bahnhofshalle:Pops bündelt Zeitungen. Er", "summit-city-aussen:Sol lacht und schiebt dir",
-        "summit-city-aussen:Sol schiebt den Drachen neben",
+        "summit-city-aussen:Sol schiebt den Drachen neben", "maple-falls-aussen:Carla sitzt vor dem Brett",
     ),
     "am ausloeser": (
-        "riverton-aussen:Die Tür des Wohnwagens steht",
+        "riverton-aussen:Die Tür des Wohnwagens steht", "maple-falls-park:Die Bank ist leer. Das",
         # Befund 41 des Autors (10.12.2026): Der Held steht am Steg-Auslöser.
         "lockport-aussen:Der Steg ist wieder offen.",
         # Abenteuer 7 (6.12.2026): Ladentür am Hafen, der Held steht davor (Satz vor dem Wechsel).
@@ -360,7 +360,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-aussen:Es ist Oktober geworden. Heute",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",
         "capital-arena-halle:Als die Halle leer wird,",
-        "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:Die Nacht verbringt ihr im",
+        "maple-falls-park:Heute ist Freitag. Zurück", "ghost-town-saloon:Die Nacht verbringt ihr im",
         "ironwood-aussen:Im Dezember, auf der Treppe", "maple-falls-park:Ihr geht ein Stück am Teich",
         "silicon-bay-akademie:Für heute ist es zu spät.",
     ),

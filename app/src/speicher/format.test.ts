@@ -2,6 +2,7 @@
  * Tests für das Format der Nutzerdaten (Konzept 13: „Jedes frühere Format wird korrekt
  * umgewandelt“).
  */
+import { LEERE_TAKTIKWERTUNG } from "./taktikwertungLesen";
 import { LEERER_TURNIERSTAND } from "../training/monatsturnier";
 import { describe, expect, it } from "vitest";
 import {
@@ -49,6 +50,7 @@ describe("Format 0: Merker der Versionen 0.2.x", () => {
       warum: {},
       eingeschaetzt: {},
       kapiteltests: {},
+      taktikwertung: LEERE_TAKTIKWERTUNG,
     });
     expect(ergebnis.daten.angelegt).toBe(JETZT.toISOString());
   });
@@ -117,7 +119,13 @@ describe("Format 1", () => {
           sicherungserinnerung: "vierWochen",
         },
         // Beantwortete Warum-Fragen fehlen in Format 1 und lesen sich leer.
-        fortschritt: { ...format1.fortschritt, warum: {}, eingeschaetzt: {}, kapiteltests: {} },
+        fortschritt: {
+          ...format1.fortschritt,
+          warum: {},
+          eingeschaetzt: {},
+          kapiteltests: {},
+          taktikwertung: LEERE_TAKTIKWERTUNG,
+        },
         schemaVersion: SCHEMA_VERSION,
         spiel: LEERER_SPIELSTAND,
         karten: {},

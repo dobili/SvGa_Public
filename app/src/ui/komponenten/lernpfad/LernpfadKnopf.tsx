@@ -3,7 +3,7 @@
  *
  * Rolle im Gesamtbild: steht als Symbol oben rechts auf der Buch-Startseite (Name für Vorlesehilfen
  * „Als Weg anzeigen“; seit der Gestaltung A2 vom 31.10.2026, damit die Kapitel weiter oben
- * beginnen) und mit Text im Profil unter „Dein Fortschritt“ („Dein Weg durchs Buch“). Öffnet die Zusatzansicht „lernpfad“
+ * beginnen) und mit Text im Profil auf der Seite „Dein Weg durchs Buch“. Öffnet die Zusatzansicht „lernpfad“
  * (app/zusatzansichten.ts), ohne den Router zu ändern.
  * Abhängigkeiten: Navigation, i18n, lucide-react.
  */
@@ -43,7 +43,7 @@ export function LernpfadKnopf({ ort }: { ort: "buch" | "profil" }) {
       onClick={() => navigiere({ bildschirm: "zusatz", kennung: "lernpfad" })}
     >
       <Route size={ZEICHENGROESSE} aria-hidden="true" />
-      {t("lernpfad.titel")}
+      {t("profilseiten.weg.lernpfad")}
     </button>
   );
 }

@@ -6,7 +6,7 @@
  * Dazu Bildschirmfotos in 393 px Breite, hell und dunkel (test-results/bilder/).
  */
 import { expect, test, type Page } from "@playwright/test";
-import { ladeMitSprung, oeffneProfil, starteImBrowser } from "./hilfen";
+import { ladeMitSprung, oeffneProfil, oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 /** Stufe des Probestands: Schachbrettkante und Holzbrett sind ab Stufe 4 frei. */
 const PROBESTUFE = 4;
@@ -58,28 +58,31 @@ for (const schema of ["hell", "dunkel"] as const) {
       "konfetti",
     );
 
+    await oeffneProfilseite(page, "aussehen");
     const karte = page.getByTestId("extras");
     await karte.getByTestId("extra-rahmen-schachbrett").click();
     await karte.getByRole("tab", { name: "Hintergrund" }).click();
     await karte.getByTestId("extra-hintergrund-holzbrett").click();
-    await expect(kopf.getByTestId("spielerbild")).toHaveAttribute("data-rahmen", "schachbrett");
-    await expect(kopf.locator(".spielerbild-schmuck")).toBeVisible();
-    await expect(kopf.locator("[data-hintergrund]")).toHaveAttribute(
-      "data-hintergrund",
-      "holzbrett",
-    );
     // Gesperrtes bleibt gesperrt: der Sternenhimmel kommt erst ab Stufe 7.
     await expect(karte.getByTestId("extra-hintergrund-sternenhimmel")).toContainText("Ab Stufe 7");
     await expect(karte.getByTestId("extras-zaehler")).toContainText(/\d+ von \d+/);
 
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await kopf.screenshot({ path: `test-results/bilder/aussehen-kopf-${schema}.png` });
     await karte.scrollIntoViewIfNeeded();
     await karte.screenshot({ path: `test-results/bilder/aussehen-karte-${schema}.png` });
     await karte.getByRole("tab", { name: "Rahmen" }).click();
     await karte.screenshot({ path: `test-results/bilder/aussehen-rahmen-${schema}.png` });
     await karte.getByRole("tab", { name: "Anstecker" }).click();
     await karte.screenshot({ path: `test-results/bilder/aussehen-anstecker-${schema}.png` });
+
+    // Zurück im Profil trägt der Kopf die Wahl.
+    await page.goBack();
+    await expect(kopf.getByTestId("spielerbild")).toHaveAttribute("data-rahmen", "schachbrett");
+    await expect(kopf.locator(".spielerbild-schmuck")).toBeVisible();
+    await expect(kopf.locator("[data-hintergrund]")).toHaveAttribute(
+      "data-hintergrund",
+      "holzbrett",
+    );
+    await kopf.screenshot({ path: `test-results/bilder/aussehen-kopf-${schema}.png` });
 
     // Nach dem Neuladen bleibt alles gewählt.
     await page.reload();

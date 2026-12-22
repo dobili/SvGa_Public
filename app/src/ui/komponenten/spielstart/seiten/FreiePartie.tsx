@@ -3,13 +3,18 @@
  * (Editor) und eigene Stellung (FEN).
  *
  * Rolle im Gesamtbild: Vorher der Schalter „Engine | Mensch“ über der Gegnerwahl und die Karte
- * der Startstellung am Ende des Bildschirms. Ohne den Schalter „Mensch“ spielt der zuletzt
+ * der Startstellung am Ende des Bildschirms. Seit dem 22.12.2026 ist „Mensch“ beim Öffnen
+ * eingeschaltet, weil die Kachel „Mensch gegen Mensch“ verspricht (App-Prüfung). Mit einer eigenen
+ * Stellung geht der Schalter von selbst aus: Die spielt man meist gegen die Engine. Wer ihn
+ * antippt, hat das letzte Wort. Er gilt nur auf dieser Seite und kommt erst mit dem Beginn der
+ * Partie in die Vorlieben. Ohne „Mensch“ spielt der zuletzt
  * gewählte Gegner (Bot oder eigene Stufe) aus der Stellung; eine aufgebaute Stellung zählt nicht
  * für die Wertung, aus ihr gibt es auch „Ohne Uhr“ (Blatt „Partie einstellen“).
  * Abhängigkeiten: Unterseite, Startstellung, spielwahl.ts, spiel/partie.ts, engine/gegner.ts,
  * engine/gruppe.ts, i18n, lucide-react.
  */
 import { Users } from "lucide-react";
+import { useState } from "react";
 import { gegnerVon } from "../../../../engine/gegner";
 import { istGruppe } from "../../../../engine/gruppe";
 import { t } from "../../../../i18n/sprache";
@@ -18,18 +23,21 @@ import { useSpeicher } from "../../../../speicher/speicher";
 import { MitInfoblase } from "../../bausteine/Infoblase";
 import { Startstellung } from "../Startstellung";
 import { Unterseite } from "../Unterseite";
+import { GRUNDSTELLUNG } from "../spielwahl";
 import { abgeleitet, useSpielwahl } from "../useSpielwahl";
 import type { Startgegner } from "../startangaben";
 
 /** Größe des Zeichens am Schalter (Bildpunkte). */
 const ZEICHEN = 20;
 
-/** Die Seite. Beispiel: Schalter „Mensch“ an, König und Dame aufgebaut → Leiste „Mensch · Spielen“. */
+/** Die Seite. Beispiel: geöffnet → „Mensch · Spielen“; Matt mit der Dame aufgebaut → „Tom · Spielen“. */
 export function FreiePartie({ startFen, abbildung }: { startFen?: string; abbildung?: string }) {
   const sw = useSpielwahl(startFen, abbildung);
   const eigene = useSpeicher((z) => z.daten.spiel.eigeneGegner);
-  const v = sw.wahl.vorlieben;
-  const mensch = v.gegner === "mensch";
+  const [gewaehlt, setzeMensch] = useState<boolean | null>(null);
+  const mensch = gewaehlt ?? sw.fen === GRUNDSTELLUNG;
+  const gemerkt = sw.wahl.vorlieben;
+  const v = { ...gemerkt, gegner: mensch ? ("mensch" as const) : ("engine" as const) };
   const bekannt =
     gegnerVon(v.bot) !== null || istGruppe(v.bot) || eigene.some((g) => g.kennung === v.bot);
   const art: Startgegner = mensch ? "mensch" : bekannt ? "bot" : "stufe";
@@ -53,7 +61,7 @@ export function FreiePartie({ startFen, abbildung }: { startFen?: string; abbild
                     type="checkbox"
                     role="switch"
                     checked={mensch}
-                    onChange={(e) => seite.mit({ gegner: e.target.checked ? "mensch" : "engine" })}
+                    onChange={(e) => setzeMensch(e.target.checked)}
                   />
                 </label>
               }

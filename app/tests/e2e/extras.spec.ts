@@ -8,13 +8,13 @@
  * legt sie ab; der Bronzerahmen bleibt gesperrt.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { ladeMitSprung, oeffneProfil, starteImBrowser } from "./hilfen";
+import { ladeMitSprung, oeffneProfil, oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 /** Öffnet das Profil frisch (Neuladen beginnt beim Buch) und liefert die Karte der Extras. */
 async function extraskarte(page: Page) {
   await page.goto("/app/");
   await page.reload();
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "aussehen");
   const karte = page.getByTestId("extras");
   await expect(karte.getByRole("heading", { name: "Dein Aussehen" })).toBeVisible();
   return karte;
@@ -79,18 +79,15 @@ test("Ein gewählter Rahmen erscheint am Porträt und bleibt auch ohne Bedingung
     }
   });
   await starteImBrowser(page);
+  await oeffneProfil(page);
+  const kopf = page.getByTestId("profilkarte").getByTestId("spielerbild");
+  await expect(kopf).toHaveAttribute("data-rahmen", "gold");
   const karte = await extraskarte(page);
-  await expect(page.getByTestId("profilkarte").getByTestId("spielerbild")).toHaveAttribute(
-    "data-rahmen",
-    "gold",
-  );
   await expect(karte.getByTestId("extra-rahmen-gold")).toContainText("Angelegt");
   await karte.getByRole("button", { name: "Rahmen ablegen" }).click();
-  await expect(page.getByTestId("profilkarte").getByTestId("spielerbild")).toHaveAttribute(
-    "data-rahmen",
-    "ohne",
-  );
   // Abgelegt und ohne Stufe 9: jetzt wieder gesperrt.
   await expect(karte.getByTestId("extra-rahmen-gold")).toContainText("Ab Stufe 9");
   await expect(karte.getByRole("button", { name: "Rahmen ablegen" })).toHaveCount(0);
+  await page.goBack();
+  await expect(kopf).toHaveAttribute("data-rahmen", "ohne");
 });

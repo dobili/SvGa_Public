@@ -18,7 +18,8 @@
  * Ein Schritt im Verlauf ist erst mit dem „popstate“ getan. Bis dahin beginnt der Rahmen keinen
  * weiteren (`unterwegs`): Ein Doppeltipp auf „Zurück“ oder zwei Glückwunschfenster kurz
  * nacheinander gingen sonst zwei Schritte zurück und verließen die App (App-Prüfung, 22.12.2026).
- * Abhängigkeiten: stapel.ts, stapelMerker.ts, navigationsKontext.ts, blattstapel.ts, verlassenswaechter.ts, React.
+ * Abhängigkeiten: stapel.ts, stapelMerker.ts, navigationsKontext.ts, blattstapel.ts, verlassenswaechter.ts,
+ * seitenhoehe.ts (wo eine Seite beim Öffnen steht), React.
  */
 import {
   useCallback,
@@ -33,6 +34,7 @@ import { abonniereBlaetter, anzahlOffenerBlaetter, schliesseOberstesBlatt } from
 import { bewacheWechsel } from "./verlassenswaechter";
 import { NavigationsKontext, type Navigation } from "./navigationsKontext";
 import { oben, schritt, type Stapel } from "./stapel";
+import { useSeitenhoehe } from "./seitenhoehe";
 import { sichereStapel } from "./stapelMerker";
 
 /** Markierung des Wächter-Eintrags im Browserverlauf. */
@@ -85,6 +87,8 @@ export function NavigationsRahmen({
   }, []);
   // Zählt nach jedem eigenen Schritt hoch, damit der Wächter danach neu geprüft wird.
   const [angekommen, melde] = useReducer((n: number) => n + 1, 0);
+
+  const merkeHoehe = useSeitenhoehe(stapel);
 
   // Jeden Stand sichern (V2).
   useEffect(() => {
@@ -149,12 +153,15 @@ export function NavigationsRahmen({
     () => ({
       stapel,
       ansicht: oben(stapel),
-      navigiere: (ansicht) => ausfuehren({ art: "navigiere", ansicht }),
+      navigiere: (ansicht) => {
+        merkeHoehe();
+        ausfuehren({ art: "navigiere", ansicht });
+      },
       ersetze: (ansicht) => ausfuehren({ art: "ersetze", ansicht }),
       zurueck,
       wechsleBereich: (bereich) => bewacheWechsel(() => ausfuehren({ art: "bereich", bereich })),
     }),
-    [stapel, zurueck],
+    [stapel, zurueck, merkeHoehe],
   );
   return <NavigationsKontext.Provider value={wert}>{children}</NavigationsKontext.Provider>;
 }

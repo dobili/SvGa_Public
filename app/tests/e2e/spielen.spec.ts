@@ -7,7 +7,7 @@
  */
 import { expect, type Page } from "@playwright/test";
 import { test } from "@playwright/test";
-import { oeffneAbbildung, oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneAbbildung, oeffneProfilseite, starteImBrowser } from "./hilfen";
 import {
   oeffneSpielen,
   oeffneSpielseite,
@@ -129,8 +129,8 @@ test("Abb. 1.26: gegen die Engine mit Schwarz, ruhige Ansicht, Aufgeben", async 
   await page.getByRole("navigation").getByRole("button", { name: "Spielen" }).click();
   await expect(page.getByTestId("laufende-partie")).toHaveCount(0);
   // Seit 0.2.134 stehen die gespielten Partien im Profil.
-  await oeffneProfil(page);
-  await expect(page.getByRole("heading", { name: "Deine Partien" })).toBeVisible();
+  await oeffneProfilseite(page, "partien");
+  await expect(page.getByRole("heading", { name: "Deine Partien", level: 1 })).toBeVisible();
 });
 
 test("2. g4?? erlaubt Matt ohne Rückfrage, Auswertung, nach dem Matt kein Zurücknehmen", async ({
@@ -337,7 +337,7 @@ test("Stellung aufbauen (K e6, D a3 gegen K e8), zu zweit ohne Werkzeuge spielen
   // Zu zweit spielt keine Engine: kein Satz über ihre absichtlichen Fehler (bis 0.2.89 stand er da).
   await expect(page.getByTestId("auswertung")).toBeVisible();
   await expect(page.getByText(/Die Engine hat in dieser Partie/)).toHaveCount(0);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await expect(page.locator(".partienliste")).toContainText("1–0");
 });
 
@@ -578,7 +578,7 @@ test("Partienliste: Filter und Sortieren mit Listen in Worten, Chips (R22, R54)"
   for (const farbe of ["Weiß", "Schwarz", "Weiß", "Schwarz"] as const) {
     await aufgegebenePartie(page, farbe);
   }
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   const liste = page.locator(".partienliste li.partieeintrag");
   const filter = page.getByTestId("partienfilter");
   await expect(liste).toHaveCount(4);
@@ -620,7 +620,7 @@ test("PGN einlesen (R23): Partie erscheint ungewertet, wird geöffnet und ausgew
   page,
 }) => {
   await starteImBrowser(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = page.getByTestId("pgnimport");
   await formular.getByRole("button", { name: "Einlesen und auswerten" }).click();
@@ -632,7 +632,7 @@ test("PGN einlesen (R23): Partie erscheint ungewertet, wird geöffnet und ausgew
   await formular.getByRole("button", { name: "Einlesen und auswerten" }).click();
   await expect(page.getByTestId("partieende")).toContainText("Matt", { timeout: ENGINE_FRIST });
   await page.screenshot({ path: "test-results/bilder/pgnimport.png", fullPage: true });
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   const eintrag = page.locator(".partienliste li.partieeintrag").first();
   // Seit 0.2.142 links der Gegner aus dem PGN unter einem Dateizeichen (Leser spielte Schwarz).
   await expect(eintrag.locator(".partie-wer-name")).toHaveText("Anna");

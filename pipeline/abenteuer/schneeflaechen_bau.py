@@ -80,7 +80,6 @@ HAND: dict[str, list[list[int]]] = {
 
 # Giebel zur Kamera (Spitze x, Spitze y, links, rechts, unten): die senkrechte Giebelfront im Dachrechteck
 # bekommt keinen Schnee. Von Claude am vergrößerten Bild bestimmt; Häuser mit gleichem Bild teilen ihn.
-FARMHAUS2 = (52, 74, 10, 96, 112)
 # Schuppen in Lockport (rot, blau, Bootsschuppen): gleiche Vorlage, Spitze der Giebelleiste bei y 28, unten
 # bei y 44 über die ganze Breite (Befund des Autors 10.12.2026, Nr. 42: Schnee auf der Giebelfront)
 LOCKPORTSCHUPPEN = (24, 28, 0, 48, 44)
@@ -89,12 +88,7 @@ GIEBEL: dict[str, tuple[int, int, int, int, int]] = {
     "ld14BlockhuetteKamin": (34, 26, 4, 64, 54),
     "ld20Dorfbaeckerei": (56, 36, 8, 104, 88),
     "iw5Kesselhaus": (40, 104, -4, 84, 124),
-    "ld14HausGruen": FARMHAUS2,
-    "mf4BauernhausBreit": FARMHAUS2,
-    "mf8FlohmarktHof": FARMHAUS2,
-    "pd10WerkGruen": FARMHAUS2,
     # Summit City (Fund D11, 22.12.2026), gleiche Bilder wie die Häuser oben
-    "sc8HofBreit": FARMHAUS2,
     # Summit City und Hochebene, Dachkante je Bild am vergrößerten Bild bestimmt
     "pw7Campbude": (40, 27, 0, 80, 47),
     "pw21BlockhuetteRot": (37, 33, 0, 74, 60),

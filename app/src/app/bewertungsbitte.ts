@@ -8,7 +8,7 @@
  * nur Zufriedene zum Bewerten zu schicken.
  * Abhängigkeiten: app/merker.ts, pwa/fassung.ts, training/kurzplaene.ts, speicher.
  */
-import { fassung, PAKETNAMEN, type Fassung } from "../pwa/fassung";
+import { fassung, storeseite, type Fassung } from "../pwa/fassung";
 import type { Nutzerdaten } from "../speicher/format";
 import { lerntage } from "../speicher/aktivitaet";
 import { tagesschluessel } from "../training/kurzplaene";
@@ -24,7 +24,7 @@ export const BEWERTUNG_AB_LERNTAGEN = 5;
 const ERSTER_TAG = "0000-01-01";
 
 /** Die Seite der App im Play Store. */
-export const STORESEITE = `https://play.google.com/store/apps/details?id=${PAKETNAMEN.buch}`;
+export const STORESEITE = storeseite("buch");
 
 /**
  * Ist heute der Tag für die Bitte?

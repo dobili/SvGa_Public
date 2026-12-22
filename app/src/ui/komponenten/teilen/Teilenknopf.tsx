@@ -12,7 +12,7 @@
 import { useState } from "react";
 import { datumText, t } from "../../../i18n/sprache";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
-import { TEILADRESSE, teilbildSvg, teildateiname, type Teilart } from "./teilbild";
+import { herkunftszeile, teilbildSvg, teildateiname, type Teilart } from "./teilbild";
 import { teileBild } from "./teileBild";
 
 /** Was nach dem Tipp unter dem Knopf steht. */
@@ -53,7 +53,7 @@ export function Teilenknopf({
       zeile: zeile ?? (datum ? t("teilen.verdientAm", { datum: datumText(datum) }) : null),
       bild,
       fuss: t("app.titel"),
-      adresse: TEILADRESSE,
+      adresse: herkunftszeile(),
     });
     try {
       const ergebnis = await teileBild(svg, teildateiname(art, kennung));

@@ -93,3 +93,15 @@ test("App weitergeben: auch unter Einstellungen › Über die App", async ({ pag
   await page.getByTestId("app-weitergeben").click();
   await expect(page.getByTestId("weitergeben-blatt").getByTestId("qr-bild")).toBeVisible();
 });
+
+test("die App aus dem Store gibt ihre Store-Seite weiter, nicht die kostenlose Webseite", async ({
+  page,
+}) => {
+  await starteImBrowser(page);
+  await page.goto("/app/?fassung=buch");
+  await oeffneProfil(page);
+  await page.getByTestId("app-weitergeben").first().click();
+  await expect(page.getByTestId("weitergeben-adresse")).toHaveText(
+    "https://play.google.com/store/apps/details?id=com.schachvongrundauf.app",
+  );
+});

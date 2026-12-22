@@ -11,6 +11,10 @@ stehen in `docs/ANDROID.md`.
 | Play Store „Schach von Grund auf“ | App ohne Schach-Abenteuer | kostenlos                                             |
 | Play Store „Chessfare“            | nur das Schach-Abenteuer  | kostenpflichtig (Entscheidung des Autors, 22.12.2026) |
 
+**In Store-Texten, Bildern, Neuigkeiten und Antworten auf Bewertungen steht nie, dass es App oder
+Spiel auf der Webseite kostenlos gibt** (Vorgabe des Autors, 22.12.2026). Auch die Store-Fassungen
+selbst geben ihre Store-Seite weiter (`istStoreApp`, `app/src/pwa/fassung.ts`).
+
 **Achtung beim Preis von Chessfare** (Hilfe der Play Console, gelesen am 22.12.2026):
 
 - Eine App, die einmal kostenlos angeboten wurde, lässt sich nicht mehr kostenpflichtig machen. Es
@@ -102,7 +106,7 @@ Neue Stadt, neues Zimmer, überall Umzugskisten. Auf dem Dachboden in Maple Fall
 Chessfare ist ein Schach-Abenteuer im Pixelstil. Du reist durch ein ganzes Land, triffst Clubchefs und Straßenspieler, findest Freunde, legst dich mit deinem Rivalen an und kommst Ambroses Geheimnis Stück für Stück näher, bis zur Landesmeisterschaft in der Capital Arena.
 
 DAS ERWARTET DICH
-• Eine Geschichte in vier Akten mit zwölf Hauptorten und vielen Wegen dazwischen
+• Mehr als zehn Stunden Geschichte in vier Akten, mit zwölf Hauptorten und vielen Wegen dazwischen
 • Gegner mit eigenem Stil, die sich nach deiner Stärke richten und Fehler machen wie echte Menschen
 • Spielkarten für deine Partien: Nimm einen Patzer zurück oder lass dir von Ambrose gute Züge zuflüstern
 • Rätselrunden und Schachvarianten, sogar mit Märchenfiguren wie Falke, Bison und Drache
@@ -124,7 +128,7 @@ A new town, a new room, moving boxes everywhere. In the attic in Maple Falls you
 Chessfare is a pixel-art chess adventure. Travel across a whole country, meet club captains and street players, make friends, take on your rival and uncover Ambrose's secret piece by piece, all the way to the national championship at the Capital Arena.
 
 WHAT AWAITS YOU
-• A story in four acts with twelve main places and many roads in between
+• More than ten hours of story in four acts, with twelve main places and many roads in between
 • Opponents with their own style who adapt to your strength and slip up like real people
 • Playing cards for your games: take back a blunder or let Ambrose whisper good moves to you
 • Puzzle rounds and chess variants, even with fairy pieces like the falcon, the bison and the dragon

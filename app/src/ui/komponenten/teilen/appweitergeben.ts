@@ -12,7 +12,7 @@
  */
 import { TEILADRESSE } from "./teilbild";
 import { SPIELDOMAIN } from "../../../android/twabeschreibung";
-import { fassung, nurSpiel, type Fassung } from "../../../pwa/fassung";
+import { fassung, istStoreApp, nurSpiel, storeseite, type Fassung } from "../../../pwa/fassung";
 
 /** Die Seite, auf der ein Neuling die App bekommt. */
 export const WEITERGABE_ADRESSE = `https://${TEILADRESSE}/installieren/`;
@@ -21,9 +21,11 @@ export const SPIELWEITERGABE_ADRESSE = `https://${SPIELDOMAIN}/`;
 
 /**
  * Adresse zum Weitergeben in dieser Fassung (Auftrag des Autors 14.12.2026: Chessfare verweist
- * nicht auf das Buch). Beispiel: „voll“ → …/installieren/; „spiel“ → https://chessfare.com/.
+ * nicht auf das Buch). Die Apps aus dem Store nennen ihre Store-Seite, nie die kostenlose
+ * Webseite (Vorgabe des Autors, 22.12.2026). Beispiel: „voll“ → …/installieren/; „spiel“ → https://chessfare.com/.
  */
-export function weitergabeadresse(f: Fassung = fassung()): string {
+export function weitergabeadresse(f: Fassung = fassung(), store = istStoreApp()): string {
+  if (store) return storeseite(nurSpiel(f) ? "spiel" : "buch");
   return nurSpiel(f) ? SPIELWEITERGABE_ADRESSE : WEITERGABE_ADRESSE;
 }
 

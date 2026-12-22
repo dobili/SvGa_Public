@@ -13,7 +13,7 @@ import { datumText, t, tZahl } from "../../../i18n/sprache";
 import { tagesschluessel } from "../../../training/kurzplaene";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
 import { brettbildSvg } from "./brettbild";
-import { TEILADRESSE, teilbildSvg } from "./teilbild";
+import { herkunftszeile, teilbildSvg } from "./teilbild";
 import { teileBild } from "./teileBild";
 
 /** Das ganze Bild, schon übersetzt. */
@@ -25,7 +25,7 @@ function tagesbild(aufgabe: Taktikaufgabe, serie: number, heute: Date): string {
     zeile: tZahl("tagesteilen.serie", serie, { anzahl: serie }),
     bild: brettbildSvg(aufgabe.fen, aufgabe.amZug === "b"),
     fuss: t("app.titel"),
-    adresse: TEILADRESSE,
+    adresse: herkunftszeile(),
   });
 }
 

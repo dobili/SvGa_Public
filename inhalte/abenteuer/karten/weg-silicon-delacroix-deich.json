@@ -20320,7 +20320,7 @@
      "name": "ente3",
      "type": "tier",
      "x": 2848,
-     "y": 64,
+     "y": 0,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20329,12 +20329,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "178,4"
+       "value": "178,0"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "165,4"
+       "value": "165,0"
       },
       {
        "name": "verhalten",

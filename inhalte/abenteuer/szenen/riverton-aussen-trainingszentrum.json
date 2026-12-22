@@ -1832,20 +1832,20 @@
     {
       "name": "ente4",
       "typ": "tier",
-      "feld": [16, 43],
+      "feld": [16, 40],
       "eigenschaften": {
-        "von": "16,43",
-        "bis": "24,43",
+        "von": "16,40",
+        "bis": "24,40",
         "verhalten": "schwimmen"
       }
     },
     {
       "name": "ente5",
       "typ": "tier",
-      "feld": [31, 43],
+      "feld": [31, 40],
       "eigenschaften": {
-        "von": "31,43",
-        "bis": "26,43",
+        "von": "31,40",
+        "bis": "26,40",
         "verhalten": "schwimmen"
       }
     },

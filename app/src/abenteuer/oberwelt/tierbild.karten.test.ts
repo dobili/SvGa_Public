@@ -25,10 +25,14 @@ const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
 const FAHRBAHN = ["asphalt", "asphaltMitte", "asphaltMitteSenkrecht", "landstrasse"];
 const WASSER = "~";
 
+const RINDER_AUF_DER_STRASSE =
+  "Geschichte: „Dahinter stehen Rinder mitten auf dem Asphalt“ (Viehgatter vor der Minenstraße)";
 /** „Karte: Tier: Art“ → Grund, warum es so bleibt. */
 const GEPRUEFT: Readonly<Record<string, string>> = {
-  "crossroads-aussen: rinderStrasse: fahrbahn":
-    "Geschichte: „Dahinter stehen Rinder mitten auf dem Asphalt“ (Viehgatter vor der Minenstraße)",
+  "crossroads-aussen: rind1: fahrbahn": RINDER_AUF_DER_STRASSE,
+  "crossroads-aussen: rind2: fahrbahn": RINDER_AUF_DER_STRASSE,
+  "crossroads-aussen: rind3: fahrbahn": RINDER_AUF_DER_STRASSE,
+  "crossroads-aussen: rind4: fahrbahn": RINDER_AUF_DER_STRASSE,
 };
 /** Bekannt, noch nicht behoben; darf nur kürzer werden. */
 const OFFEN: readonly string[] = [];

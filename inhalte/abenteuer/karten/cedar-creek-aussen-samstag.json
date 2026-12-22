@@ -10075,8 +10075,8 @@
      "id": 55,
      "name": "ente3",
      "type": "tier",
-     "x": 832,
-     "y": 336,
+     "x": 896,
+     "y": 432,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -10085,12 +10085,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "52,21"
+       "value": "56,27"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "52,26"
+       "value": "56,31"
       },
       {
        "name": "verhalten",
@@ -10131,8 +10131,8 @@
      "id": 57,
      "name": "ente5",
      "type": "tier",
-     "x": 832,
-     "y": 496,
+     "x": 864,
+     "y": 512,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -10141,12 +10141,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "52,31"
+       "value": "54,32"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "52,37"
+       "value": "54,37"
       },
       {
        "name": "verhalten",

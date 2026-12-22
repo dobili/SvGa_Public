@@ -437,9 +437,9 @@
     {
       "name": "ente3",
       "typ": "tier",
-      "feld": [23, 26],
+      "feld": [24, 26],
       "eigenschaften": {
-        "von": "23,26",
+        "von": "24,26",
         "bis": "25,26",
         "verhalten": "schwimmen"
       }
@@ -447,9 +447,9 @@
     {
       "name": "ente4",
       "typ": "tier",
-      "feld": [29, 26],
+      "feld": [28, 26],
       "eigenschaften": {
-        "von": "29,26",
+        "von": "28,26",
         "bis": "27,26",
         "verhalten": "schwimmen"
       }
@@ -457,10 +457,10 @@
     {
       "name": "ente5",
       "typ": "tier",
-      "feld": [25, 29],
+      "feld": [25, 28],
       "eigenschaften": {
-        "von": "25,29",
-        "bis": "27,29",
+        "von": "25,28",
+        "bis": "27,28",
         "verhalten": "schwimmen"
       }
     },

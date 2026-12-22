@@ -1071,10 +1071,10 @@
     {
       "name": "ente3",
       "typ": "tier",
-      "feld": [178, 4],
+      "feld": [178, 0],
       "eigenschaften": {
-        "von": "178,4",
-        "bis": "165,4",
+        "von": "178,0",
+        "bis": "165,0",
         "verhalten": "schwimmen"
       }
     },

@@ -555,7 +555,7 @@
     {
       "name": "pelikan",
       "typ": "tier",
-      "feld": [46, 21],
+      "feld": [34, 21],
       "eigenschaften": {
         "verhalten": "sitzen",
         "blick": "links"

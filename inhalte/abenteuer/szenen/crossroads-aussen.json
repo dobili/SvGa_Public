@@ -1466,12 +1466,42 @@
       }
     },
     {
-      "name": "rinderStrasse",
+      "name": "rind1",
       "typ": "tier",
-      "feld": [61, 22],
+      "feld": [60, 23],
       "eigenschaften": {
-        "von": "61,22",
-        "bis": "61,23",
+        "von": "60,23",
+        "bis": "60,23",
+        "verhalten": "stehen"
+      }
+    },
+    {
+      "name": "rind2",
+      "typ": "tier",
+      "feld": [62, 23],
+      "eigenschaften": {
+        "von": "62,23",
+        "bis": "62,23",
+        "verhalten": "stehen"
+      }
+    },
+    {
+      "name": "rind3",
+      "typ": "tier",
+      "feld": [60, 25],
+      "eigenschaften": {
+        "von": "60,25",
+        "bis": "60,25",
+        "verhalten": "stehen"
+      }
+    },
+    {
+      "name": "rind4",
+      "typ": "tier",
+      "feld": [62, 25],
+      "eigenschaften": {
+        "von": "62,25",
+        "bis": "62,25",
         "verhalten": "stehen"
       }
     }

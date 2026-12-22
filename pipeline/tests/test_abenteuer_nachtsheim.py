@@ -72,7 +72,7 @@ def test_simulation_laesst_kinder_nachts_fehlen():
 
 
 def test_coach_und_sam_folgen_zu_hause_weiter_der_uhr() -> None:
-    """Ihr `wenn` (weg, während das Team in Cedar Creek spielt) hielte sie sonst Tag und Nacht im Club fest."""
+    """Ihr `wenn` (weg, während das Team in Cedar Creek spielt) hielte sie sonst immer im Club fest."""
     figuren = _figuren()
     for kennung in ("mapleFalls.coachDelgado", "mapleFalls.sam"):
         assert "nachtImLesesaal" in figuren[kennung]["wenn"]

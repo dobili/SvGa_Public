@@ -20,6 +20,7 @@ EXTERNAL beginnePartie(begegnung)
 
 VAR held = "Du"
 VAR blindabendGesehen = false
+VAR pipKennengelernt = false
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
 VAR amplatz = true
 VAR ausgangWegCrossroadsPinewoodBlindPip = ""
@@ -42,7 +43,13 @@ VAR siegeWegCrossroadsPinewoodBlindGreta = 0
     Am Feuer vor der Hütte sitzen Gretas Freunde ohne Brett und sagen Züge an. Spieleabend, jeden zweiten Abend. #sprecher:erzaehler
 }
 Ein Mädchen mit Ranger-Mütze hält sich die Augen zu und zählt leise Züge. #sprecher:erzaehler
-{~Ich bin Pip. Ich weiß fast immer, wo mein Turm steht.|Spielst du mit mir? Ich frag auch nur zweimal, wo mein Turm steht.|Papa sagt, blind ist wie Fährtenlesen. Nur ohne Fährte.} #sprecher:pip #stimmung:froh
+// Namenzeit (Gesamtsimulation, 22.12.2026): Pip stellt sich nur beim ersten Gespräch vor.
+{pipKennengelernt:
+    {~Spielst du mit mir? Ich frag auch nur zweimal, wo mein Turm steht.|Papa sagt, blind ist wie Fährtenlesen. Nur ohne Fährte.} #sprecher:pip #stimmung:froh
+- else:
+    ~ pipKennengelernt = true
+    Ich bin Pip. Ich weiß fast immer, wo mein Turm steht. #sprecher:pip #stimmung:froh
+}
 + [Blind gegen Pip spielen]
     ~ beginnePartie("wegCrossroadsPinewood.blindPip")
     -> END

@@ -44,7 +44,6 @@ HAND: dict[str, list[list[int]]] = {
     "gcFaehrhausHolz": [[0, 3, 80, 76]],
     "sc7Talstation": [[0, 4, 40, 57], [88, 4, 128, 57], [40, 5, 88, 8]],
     "sc8Stall": [[0, 0, 160, 93]],
-    "cp8Schuppen": [[8, 2, 88, 62]],
 }
 
 # Giebel zur Kamera (Spitze x, Spitze y, links, rechts, unten): die senkrechte Giebelfront im Dachrechteck

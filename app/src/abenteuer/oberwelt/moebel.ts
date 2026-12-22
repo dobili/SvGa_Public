@@ -63,11 +63,9 @@ export interface Moebelangabe extends Tuerangabe {
   readonly dach?: Dachangabe;
   /** Dunkler Rand der Form bleibt im Schnee stehen (winterumriss.ts). */
   readonly dach_umriss?: boolean;
-  /** Laubbaum auf hellem Belag (Beet in Platten): im Winter ohne Schnee halber Schleier (kahlbaum.ts). */
-  readonly boden_hell?: boolean;
   /**
-   * Schon kahl gezeichneter Laubbaum (Gemini, Befund des Autors 7.12.2026): im Winter ohne Schnee nicht
-   * noch einmal kahl rechnen, nur fahl färben wie eine Pflanze (jahreszeitfarben.ts, Sorte „pflanze“).
+   * Schon kahl gezeichneter Laubbaum (Gemini, Befund des Autors 7.12.2026): nur er steht im
+   * Winter ohne Schnee, fahl gefärbt wie eine Pflanze (jahreszeitfarben.ts, Sorte „pflanze“).
    */
   readonly kahl?: boolean;
   /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
@@ -247,7 +245,7 @@ export function richteMoebelrahmenEin(szene: Phaser.Scene, moebel: readonly Moeb
 
 /**
  * Die Sorte eines Möbels für die Jahreszeit (jahreszeitfarben.ts); ein schon kahl gezeichneter
- * Laubbaum (Katalogfeld `kahl`) zählt als Pflanze: fahl, aber nicht noch einmal kahl gerechnet.
+ * Laubbaum (Katalogfeld `kahl`) zählt als Pflanze: im Winter ohne Schnee fahl, im Herbst nicht bunt.
  * Beispiel: `ntKahlCity14` (art baum, kahl) → pflanze; `sb5Baum` (art baum) → laubbaum.
  */
 function sorteDes(m: Moebel): Sorte {

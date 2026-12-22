@@ -998,7 +998,7 @@ auf jeder soll etwas passieren, das man entdecken kann. Die Geschichten dazu ste
     tragen Schnee auf dem Dach bis zur Traufe (RO53.5).
     **Winter ohne Schnee** (`"jahreszeit": "winter_mild"`, RO53.5 vom 24.11.2026): im Süden von
     Akt 3 (Silicon Bay, Pelikaninsel, Weg nach Port Delacroix, Weg von Ironwood, Port Delacroix,
-    Bayou). Gras fahl, Laubbäume kahl (gezeichnete Äste in Stammfarbe), Büsche und Hecken gedämpft,
+    Bayou). Gras fahl, Laubbäume kahl (eigene Bilder `ntKahl*`, nie gerechnet), Büsche und Hecken gedämpft,
     Schilf fahl; Nadelbäume und Häuser bleiben. Schnee (`winter`) nur im Norden und in den Bergen.
     Zwei Karten, die zu Fuß aneinanderstoßen, springen nicht vom Schnee in den Sommer; Winter ohne
     Schnee darf an beide grenzen. Prüfung: `python -m pipeline.abenteuer.jahreszeit`.

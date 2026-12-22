@@ -1,0 +1,58 @@
+"""Dauertest: Im Winter ohne Schnee steht kein belaubter Laubbaum, und kein Baum wird gerechnet entlaubt.
+
+Warum: Der Autor hat den gerechneten kahlen Baum („Strichmännchen“) schon am 7.12.2026 durch gezeichnete
+ersetzen lassen und möchte ihn nie wieder sehen (22.12.2026). Trotzdem standen noch vier in Silicon Bay,
+26 am Bahndamm (Winter nur nach dem Stand der Geschichte) und elf Fichten am Geysirbecken, die als
+Laubbaum galten. Die Rechnung ist seither fort; dieser Test sorgt dafür, dass jede Karte in jedem Stand
+kahl gezeichnete Bäume (Katalogfeld ``kahl``) hat. Ohne privates Paket.
+"""
+
+from pipeline.abenteuer import jahreszeit as J
+from pipeline.abenteuer.bedingung import erfuellt
+from pipeline.abenteuer.moebelliste import lade_moebel
+from pipeline.abenteuer.winter import faerbe, sorte
+
+
+def _belaubt(szene: dict, variablen: dict, katalog: dict) -> list[str]:
+    """Laubbäume mit Laub, die in diesem Stand zu sehen sind."""
+    namen = [
+        o["moebel"]
+        for o in szene.get("objekte", [])
+        if o.get("moebel") in katalog and ("wenn" not in o or erfuellt(o["wenn"], variablen))
+    ]
+    return [n for n in namen if sorte(n, katalog[n].get("art")) == "laubbaum" and not katalog[n].get("kahl")]
+
+
+def _befunde(szenen: dict[str, dict]) -> set[str]:
+    """„Szene: Möbel“ für jede Karte, jeden Stand und jede Fassung im Winter ohne Schnee."""
+    katalog, befunde = lade_moebel(), set()
+    for eintrag in J.karteneintraege(J.lade_orte()).values():
+        for _, meilensteine in J.STAENDE:
+            for neben in J.faelle(eintrag):
+                variablen = {**neben, **meilensteine}
+                name = J.fassung(eintrag, variablen)
+                szene = szenen.get(name, {})
+                zeit = J.jahreszeit_vorgabe(eintrag, variablen) or szene.get("jahreszeit")
+                if zeit == "winter_mild":
+                    befunde |= {f"{name}: {n}" for n in _belaubt(szene, variablen, katalog)}
+    return befunde
+
+
+def test_im_milden_winter_nur_gezeichnete_kahle_baeume():
+    assert sorted(_befunde(J.lade_szenen())) == []
+
+
+def test_belaubter_baum_wird_gemeldet():
+    szenen = J.lade_szenen()
+    name = "weg-cedar-riverton-bahndamm"
+    ohne = [{k: v for k, v in o.items() if k != "wenn"} for o in szenen[name]["objekte"]]
+    szenen[name] = {**szenen[name], "objekte": ohne}
+    assert f"{name}: wc5Birke" in _befunde(szenen)
+
+
+def test_kein_baum_wird_gerechnet_entlaubt():
+    """Der Umriss eines Laubbaums bleibt in jeder Jahreszeit; Fichten sind Nadelbäume."""
+    baum = [(70, 150, 60, 255)] * 12 + [(110, 75, 45, 255), (0, 0, 0, 0)] * 6
+    for zeit in ("winter", "winter_mild", "herbst"):
+        assert [p[3] for p in faerbe("laubbaum", zeit, 4, 6, baum)] == [p[3] for p in baum], zeit
+    assert sorte("ntFichteGross", "baum") == "nadelbaum"

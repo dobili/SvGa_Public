@@ -4752,10 +4752,10 @@
     {
       "name": "wildpferde",
       "typ": "tier",
-      "feld": [26, 22],
+      "feld": [26, 23],
       "eigenschaften": {
         "verhalten": "ausweichen",
-        "von": "26,22",
+        "von": "26,23",
         "bis": "27,23"
       }
     },

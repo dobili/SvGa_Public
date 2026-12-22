@@ -17,6 +17,7 @@ import {
   tierbildbefunde,
   tierwege,
   type Untergrund,
+  uferecken,
 } from "./tierbildlage.testhilfe";
 
 const KACHEL = 16;
@@ -33,6 +34,9 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
   "crossroads-aussen: rind2: fahrbahn": RINDER_AUF_DER_STRASSE,
   "crossroads-aussen: rind3: fahrbahn": RINDER_AUF_DER_STRASSE,
   "crossroads-aussen: rind4: fahrbahn": RINDER_AUF_DER_STRASSE,
+  "hochebene-felsentuerme: pferd: kopf": "steht vor dem Heuhaufen und frisst davon",
+  "kuerbishof-hof: wildpferd2: kopf": "läuft vor dem Busch vorbei und verdeckt ihn",
+  "weg-cedar-riverton-zedernwald: hirsch: kopf": "liegt vor dem Stamm der Zeder",
 };
 /** Bekannt, noch nicht behoben; darf nur kürzer werden. */
 const OFFEN: readonly string[] = [];
@@ -64,7 +68,9 @@ function alleBefunde(): string[] {
       const u = untergrund(datei, karte);
       const tiere = liesBelebung(karte).filter((v) => v.typ === "tier");
       const wege = tiere.flatMap((v) => tierwege(v, u.frei));
-      const ziele = tiere.flatMap((v) => schwimmziele(v) ?? []);
+      const ziele = tiere.flatMap((v) =>
+        [schwimmziele(v) ?? [], uferecken(v, u.wasser) ?? []].flat(),
+      );
       return [...tierbildbefunde(wege, u), ...ziele].map(
         (b) => `${datei.replace(".json", "")}: ${b}`,
       );

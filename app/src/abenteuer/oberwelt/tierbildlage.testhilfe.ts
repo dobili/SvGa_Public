@@ -125,6 +125,31 @@ function amFuss(b: Bild, trifft: Freiabfrage): boolean {
   return false;
 }
 
+/**
+ * Liegt der Kopf auf einem Zaun, einer Wand oder einem Möbel hinter dem Tier (Verifizierer,
+ * 22.12.2026: Pferd mit dem Kopf auf dem Weidezaun)? Geprüft wird die obere Kante des Bildes.
+ */
+function kopfDrauf(b: Bild, frei: Freiabfrage): boolean {
+  const y = Math.floor((b.y + SPIELRAUM) / KACHEL);
+  for (let x = b.x + SPIELRAUM; x <= b.x + b.b - SPIELRAUM; x++) {
+    if (!frei(Math.floor(x / KACHEL), y)) return true;
+  }
+  return false;
+}
+
+/**
+ * Schwimmer jeder Größe an einer Uferecke: Land seitlich und darüber oder darunter. Warum: Der
+ * Zeichner rundet solche Ecken ab, das Wasserfeld ist dort halb Wiese (Enten im Park und in Cedar
+ * Creek auf dem Ufer, Fotos vom 22.12.2026). Ausgabe: „ente3: uferecke“ oder null.
+ */
+export function uferecken(v: Belebung, wasser: Freiabfrage): string | null {
+  if (v.verhalten !== "schwimmen") return null;
+  const ecke = ({ x, y }: Feld) =>
+    (!wasser(x - 1, y) || !wasser(x + 1, y)) && (!wasser(x, y - 1) || !wasser(x, y + 1));
+  const felder = scharplaetze(v, scharGroesse(v.name), 1).flatMap(betreteneFelder);
+  return felder.some(ecke) ? `${v.name}: uferecke` : null;
+}
+
 /** Ragt das Bild eines Schwimmers irgendwo über das Wasser hinaus (Rand der Wellen ausgenommen)? */
 function ueberUfer(b: Bild, wasser: Freiabfrage): boolean {
   for (let y = b.y + SPIELRAUM; y <= b.y + b.h - SPIELRAUM; y += SPIELRAUM) {
@@ -158,6 +183,8 @@ export function tierbildbefunde(wege: readonly Tierweg[], u: Untergrund): string
     } else {
       melde("wand", (x, y) => !u.frei(x, y));
       melde("fahrbahn", u.fahrbahn);
+      if (w.bilder.some((b) => kopfDrauf(b, (x, y) => u.frei(x, y) || u.wasser(x, y))))
+        befunde.add(`${w.name}: kopf`);
     }
   }
   for (const [i, a] of wege.entries()) {

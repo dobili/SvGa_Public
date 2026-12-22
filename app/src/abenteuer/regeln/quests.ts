@@ -121,6 +121,9 @@ function voraussetzungenErfuellt(quest: Questdaten, staende: readonly Queststand
  * Wertet ein Ereignis aus: Zuerst kommen laufende Quests einen Schritt weiter, dann beginnen
  * neue Quests, deren Start passt. Eine Quest, die mit demselben Ereignis beginnt und schon
  * ihren ersten Schritt erfüllt, braucht das Ereignis zweimal (so bleiben Schritte lesbar).
+ * Sonderfall: Beim Betreten einer Karte rückt auch ein Dialogschritt vor, dessen `variable` schon wahr
+ * ist. Warum: Wer Mr. Pruitt besuchte, bevor er die Post las, bekam die Quest „Ein Brief aus Ghost
+ * Town“ mit einem Schritt, der nie mehr kam; solche Spielstände lösen sich so von selbst.
  */
 export function werteEreignisAus(
   stand: Abenteuerstand,
@@ -137,7 +140,16 @@ export function werteEreignisAus(
     const quest = quests.find((q) => q.kennung === qs.kennung);
     if (!quest || qs.erledigt) return qs;
     const schritt = quest.schritte[qs.schritt];
-    if (!schritt || !passtEreignis(schritt.ereignis, ereignis)) return qs;
+    if (!schritt) return qs;
+    if (!passtEreignis(schritt.ereignis, ereignis)) {
+      // Hängende Dialogschritte in alten Ständen lösen (Post nach dem Epilog, 22.12.2026).
+      if (ereignis.art !== "ort" || schritt.ereignis.art !== "dialog") return qs;
+      const geloest = holeEingetreteneNach(quest, qs, stand, ereignis, iso);
+      if (geloest.qs === qs) return qs;
+      wirkungen.push(...geloest.wirkungen);
+      (geloest.qs.erledigt ? erledigt : fortgeschritten).push(qs.kennung);
+      return geloest.qs;
+    }
     wirkungen.push(...(schritt.wirkungen ?? []));
     const fertig = qs.schritt + 1 >= quest.schritte.length;
     const weiter = {

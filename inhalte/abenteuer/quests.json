@@ -4580,7 +4580,8 @@
           "text": "quest.postPruitt.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "ghost-town-aussen.stein_auftrag"
+            "knoten": "ghost-town-aussen.stein_auftrag",
+            "variable": "steinAuftragGesehen"
           },
           "ziel": {
             "karte": "ghostTown.saloon",
@@ -4641,7 +4642,8 @@
           "text": "quest.postRivale.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "desert-springs-antiquariat.kiste_beginn"
+            "knoten": "desert-springs-antiquariat.kiste_beginn",
+            "variable": "kisteBegonnen"
           },
           "ziel": {
             "karte": "desertSprings.antiquariat",
@@ -4774,7 +4776,8 @@
           "text": "quest.postTeague.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "ironwood-museum.saecke_beginn"
+            "knoten": "ironwood-museum.saecke_beginn",
+            "variable": "saeckeBegonnen"
           },
           "ziel": {
             "karte": "ironwood.museum",
@@ -4868,7 +4871,8 @@
           "text": "quest.postHector.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "maple-falls-diner.pacht_beginn"
+            "knoten": "maple-falls-diner.pacht_beginn",
+            "variable": "pachtBegonnen"
           },
           "ziel": {
             "karte": "mapleFalls.diner",
@@ -4946,7 +4950,8 @@
           "text": "quest.postTamsin.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "weg-riverton-ironwood.waerterhaus_klopfen"
+            "knoten": "weg-riverton-ironwood.waerterhaus_klopfen",
+            "variable": "bitteKlopfenBegonnen"
           },
           "ziel": {
             "karte": "wegRivertonIronwood.bruecke",
@@ -5026,7 +5031,8 @@
           "text": "quest.postTheo.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "silicon-bay-kellerclub.lin_beginn"
+            "knoten": "silicon-bay-kellerclub.lin_beginn",
+            "variable": "kellerclubBegonnen"
           },
           "ziel": {
             "karte": "siliconBay.kellerclub",

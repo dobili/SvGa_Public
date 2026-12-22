@@ -8,7 +8,13 @@ const path = require("path");
 const HAUPT = path.resolve(__dirname, "..", "..");
 const APP = path.join(HAUPT, "app", "node_modules", "inkjs");
 const { erfuellt } = require("./bedingung.cjs");
-const { KEIN_FORTSCHRITT, nachUhr, startstunde, uhrvariablen, warte } = require("./gesamtsimulation-uhr.cjs");
+const {
+  KEIN_FORTSCHRITT,
+  nachUhr,
+  startstunde,
+  uhrvariablen,
+  warte,
+} = require("./gesamtsimulation-uhr.cjs");
 // Laden der Welt (Daten, Ink, Objekte der Karten) steht seit dem 20.11.2026 in
 // gesamtsimulation-welt.cjs (Regel 4); hier nur weitergereicht, damit die Aufrufer bleiben.
 const { ladeWelt, figurenOhneKarte } = require("./gesamtsimulation-welt.cjs");
@@ -81,7 +87,9 @@ function objekteJetzt(welt, st, karte) {
  * wählt die Umgebungsvariable ABENTEUER_RIVALIN=1; ohne sie spielt die Simulation mit Victor.
  */
 function rivalvariablen() {
-  const formen = JSON.parse(fs.readFileSync(path.join(DATEN, "rivalformen.json"), "utf8")).de;
+  const formen = JSON.parse(
+    fs.readFileSync(path.join(DATEN, "rivalformen.json"), "utf8"),
+  ).de;
   const rivalin = process.env.ABENTEUER_RIVALIN === "1";
   return { rivalin, ...(rivalin ? formen.rivalin : formen.rivale) };
 }
@@ -174,7 +182,8 @@ function wirke(st, wirkungen) {
  * Dialogschritt mit `variable`, sobald sie wahr ist.
  */
 function schonEingetreten(st, e) {
-  if (e.art === "dialog") return e.variable !== undefined && st.vars[e.variable] === true;
+  if (e.art === "dialog")
+    return e.variable !== undefined && st.vars[e.variable] === true;
   if (e.art === "aufgaben") {
     const teile = e.runde.split(".");
     const name = teile.pop();
@@ -201,7 +210,12 @@ function melde(welt, st, x) {
   for (const s of st.staende) {
     if (s.fertig) continue;
     const q = welt.quests.find((q) => q.kennung === s.k);
-    if (!passt(q.schritte[s.i].ereignis, x)) continue;
+    if (!passt(q.schritte[s.i].ereignis, x)) {
+      // Hängende Dialogschritte lösen sich beim Betreten einer Karte (wie werteEreignisAus).
+      if (x.art === "ort" && q.schritte[s.i].ereignis.art === "dialog")
+        holeNach(st, q, s, x);
+      continue;
+    }
     wirke(st, q.schritte[s.i].wirkungen);
     s.i++;
     s.fertig = s.i >= q.schritte.length;
@@ -239,7 +253,11 @@ function verdiene(st, anzahl, quelle) {
  */
 function fertigErkundet(welt, st) {
   if (!st.abspann) return false;
-  if (!welt.quests.every((q) => !q.haupt || st.staende.some((s) => s.k === q.kennung && s.fertig)))
+  if (
+    !welt.quests.every(
+      (q) => !q.haupt || st.staende.some((s) => s.k === q.kennung && s.fertig),
+    )
+  )
     return false;
   st.schritteNachDemEnde = (st.schritteNachDemEnde || 0) + 1;
   return st.schritteNachDemEnde > SCHRITTE_NACH_DEM_ENDE;
@@ -304,7 +322,12 @@ function besitzvariablen(st) {
 function zustand(st) {
   const vars = Object.entries(st.vars)
     .filter(([n]) => !KEIN_FORTSCHRITT.has(n))
-    .filter(([n]) => !n.startsWith("siege") && !n.startsWith("remis") && !n.startsWith("partien"))
+    .filter(
+      ([n]) =>
+        !n.startsWith("siege") &&
+        !n.startsWith("remis") &&
+        !n.startsWith("partien"),
+    )
     .map(([n, w]) => [n, typeof w === "number" ? Math.min(w, 5) : w]);
   const zaehler = (o, m) =>
     Object.entries(o).map(([k, n]) => k + Math.min(n, m));

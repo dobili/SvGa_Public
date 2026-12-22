@@ -61,12 +61,14 @@ Grundlagen (Claude Docs, nur lesen):
    festhalten und dann sofort umsetzen („Schon umgesetzt in …, Widerspruch genügt“). Widerspricht
    der Autor später, wird es zurückgebaut. Nur warten, wenn Umsetzen und späterer Rückbau
    verwickelte Probleme machen könnten (etwa Datenformate im Speicher der Leser, Löschen von
-   Buchdaten, Veröffentlichung). Ausnahme für die Beta (Wunsch des Autors, 6.11.2026): Solange es
-   keine echten Leser gibt, darf das Speicherformat jederzeit geändert werden, wenn es sinnvoll
-   ist, auch wenn dabei Speicherstände verloren gehen; dafür nicht mehr fragen. Ergänzung (Wunsch des Autors, 17.10.2026 nachts): Texte, die der
+   Buchdaten, Veröffentlichung). **Das Buch ist erschienen**
+   (Autor, 22.12.2026), es kann echte Leser geben: Lernstand und Spielstände bleiben bei jeder
+   neuen Version erhalten; eine Änderung am Speicherformat braucht eine Übernahme alter Stände mit
+   Test (die Ausnahme für die Beta vom 6.11.2026 gilt nicht mehr). Ergänzung (Wunsch des Autors, 17.10.2026 nachts): Texte, die der
    Autor absegnen soll (Entwürfe von Erklärungen, Fragen, Sätzen in der App), gelten vorerst als
    abgesegnet und kommen in die App; er liest sie später. Buchbefunde (Fehler oder Widersprüche
-   im Buch) bleiben Rückfragen, weil nur er das Buch ändert.
+   im Buch) führen zu keiner Änderung am Buch mehr; sie werden in `docs/ENTSCHEIDUNGEN.md`
+   festgehalten, die App bleibt beim gedruckten Text.
 
 ## Aufbau
 
@@ -297,7 +299,7 @@ Netzzugang der Cloud-Umgebung: „Voll“. npm und PyPI sind erreichbar, es gilt
    Beta mit eigener Adresse. Nur `main` und `beta` bauen bei Cloudflare.
 3. Der Autor prüft die Beta nach `docs/AUFGABEN_AUTOR.md` (Teil 1) auf dem Handy und gibt frei.
 4. Nach der Freigabe kommt derselbe Stand von `beta` nach `main`. `main` ist die veröffentlichte
-   App unter schach-von-grund-auf.com/app/; die App ist fertig, bevor das Buch erscheint
+   App unter schach-von-grund-auf.com/app/; das Buch ist erschienen (22.12.2026)
    (Entscheidung V2, 19.10.2026). Vorher immer alle Prüfungen bestehen lassen und die
    Versionsnummer erhöhen. Der Autor erlaubt ausdrücklich (14.10.2026), nach `main` zu pushen,
    wenn es sinnvoll ist; der übliche Weg führt seit der Beta aber über `beta`.

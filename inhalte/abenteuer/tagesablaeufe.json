@@ -2509,6 +2509,12 @@
           "von": 21,
           "bis": 7
         }
+      ],
+      "fest_auf": [
+        {
+          "wenn": "maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0",
+          "karte": "cedarCreek.aussen"
+        }
       ]
     },
     "dime": {
@@ -4526,6 +4532,12 @@
           "von": 21,
           "bis": 7
         }
+      ],
+      "fest_auf": [
+        {
+          "wenn": "maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0",
+          "karte": "cedarCreek.aussen"
+        }
       ]
     },
     "mags": {
@@ -5047,7 +5059,13 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["cedarCreek.bibliothek"]
+      "questorte": ["cedarCreek.bibliothek"],
+      "fest_auf": [
+        {
+          "wenn": "maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0",
+          "karte": "cedarCreek.aussen"
+        }
+      ]
     },
     "okoro": {
       "ort": "desertSprings",

@@ -925,7 +925,11 @@
           "name": "figur.okafor.name",
           "sprite": "figuren/okafor.png",
           "dialog": "cedar-creek-archiv.karton",
-          "wenn": "okaforGetroffen und nicht archivGeordnet"
+          "wenn": "okaforGetroffen und nicht archivGeordnet",
+          "auftritt": {
+            "wartet": "nicht archivGeordnet",
+            "von": "kellerAusgang"
+          }
         },
         {
           "kennung": "cedarCreek.botMarie",

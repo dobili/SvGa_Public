@@ -659,7 +659,7 @@
       "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
-      "dach": [[16, 15, 144, 97]],
+      "dach": [[20, 16, 139, 21], [19, 21, 141, 33], [18, 33, 142, 95]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

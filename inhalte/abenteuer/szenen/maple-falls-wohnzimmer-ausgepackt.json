@@ -71,8 +71,7 @@
     },
     {
       "moebel": "wzStehlampe",
-      "feld": [5, 5],
-      "maske": [".", "#", "."]
+      "feld": [5, 5]
     },
     {
       "moebel": "wzPflanze",

@@ -9,7 +9,7 @@ alt, industrie, natur …). Szenen legen fest, welche Zustände und Stile erlaub
 """
 
 from pipeline.abenteuer.bauweisen import antritt, gemalt_belegt, im_loch
-from pipeline.abenteuer.figurdeckung import gedeckte_kacheln
+from pipeline.abenteuer.figurdeckung import gedeckte_kacheln, geprueft_davor
 from pipeline.abenteuer.kollisionspinsel import pinselfelder
 from pipeline.abenteuer.maske import maskenfelder
 from pipeline.abenteuer.objektform import formbefunde
@@ -84,7 +84,7 @@ def pruefe_regeln(szene: dict, zeilen: list[str], gesetzt: list[dict], moebel: d
             sitz = any(w in s["name"].lower() for w in SITZMOEBEL)
             nah = [
                 f
-                for f in figurfelder
+                for f in figurfelder - geprueft_davor(eintrag)
                 if x0 <= f[0] <= x1
                 and y0 <= f[1] <= y1
                 and not (sitz and f in sitzend)

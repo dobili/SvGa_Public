@@ -127,17 +127,30 @@
     {
       "moebel": "sc16Gelaender",
       "feld": [5, 4],
-      "versatz": [4, 0]
+      "versatz": [4, 4],
+      "figur_davor": {
+        "feld": [6, 5],
+        "hinweis": "Victor steht vor dem Geländer: Das Bild ragt 4 Pixel in seine Kachel, seine Füße beginnen darunter"
+      },
+      "maske_fein": ["............", "############", "############", "............"],
+      "sortierlinie": 4,
+      "maske_fein_grund": "Sperre bleibt, wo sie vor dem Tieferlegen des Bilds war (Gesprächswege am Geländer)"
     },
     {
       "moebel": "sc16Gelaender",
       "feld": [8, 4],
-      "versatz": [4, 0]
+      "versatz": [4, 4],
+      "maske_fein": ["............", "############", "############", "............"],
+      "sortierlinie": 4,
+      "maske_fein_grund": "Sperre bleibt, wo sie vor dem Tieferlegen des Bilds war (Gesprächswege am Geländer)"
     },
     {
       "moebel": "sc16Gelaender",
       "feld": [11, 4],
-      "versatz": [4, 0]
+      "versatz": [4, 4],
+      "maske_fein": ["............", "############", "############", "............"],
+      "sortierlinie": 4,
+      "maske_fein_grund": "Sperre bleibt, wo sie vor dem Tieferlegen des Bilds war (Gesprächswege am Geländer)"
     },
     {
       "moebel": "sc16GelaenderEcke",

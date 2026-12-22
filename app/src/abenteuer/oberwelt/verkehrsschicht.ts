@@ -318,7 +318,8 @@ export class Verkehrsschicht {
     if (this.mitBoegen(f.bild)) this.zeigeBoegen(f, d);
     else if (d.bilder[0]) {
       const m = this.moebel.find((x) => x.name === f.bild);
-      zeigeKatalogbild(d.bilder[0], m, l, this.kachel, randblende(f.route, f.strecke));
+      const alpha = randblende(f.route, f.strecke);
+      zeigeKatalogbild(d.bilder[0], m, l, this.kachel, alpha, f.laenge);
     }
     this.koerper.setze(f.id, this.grundrisse(f, f.strecke));
   }
@@ -359,6 +360,7 @@ export class Verkehrsschicht {
       this.boegenVon(f.route),
       this.fahrbahnen,
       this.kachel,
+      this.umrisse,
     )) {
       const bild = d.bilder[w.index];
       if (!bild) continue;

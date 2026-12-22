@@ -42,3 +42,17 @@ def gedeckte_kacheln(s: dict) -> tuple[int, int, int, int]:
         (s["x"] + rechts - 1) // K,
         (s["y"] + unten - 1) // K,
     )
+
+
+def geprueft_davor(eintrag: dict) -> set[tuple[int, int]]:
+    """Fuß- und Kopfkachel einer Figur, die nach Ansicht sichtbar vor genau diesem Möbel steht.
+
+    Format am Szeneneintrag: ``"figur_davor": {"feld": [6, 5], "hinweis": "…"}`` (Fußfeld der Figur).
+    Ohne Hinweis (Grund) gilt die Ausnahme nicht; jede andere Figur und jedes andere Möbel bleibt ein Befund.
+    Beispiel: Victor am Geländer der Bergstation → {(6, 5), (6, 4)}.
+    """
+    ausnahme = eintrag.get("figur_davor", {})
+    if not str(ausnahme.get("hinweis", "")).strip():
+        return set()
+    x, y = ausnahme["feld"]
+    return {(x, y), (x, y - 1)}

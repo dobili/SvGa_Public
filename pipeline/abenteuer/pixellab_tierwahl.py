@@ -195,11 +195,12 @@ WAHL: dict[str, Wahl] = {
         + " Keine Laufanimation (wippt); schwimmt im Moor des Bayou (auch auf der Pelikaninsel; "
         "das Moorwasser ist halb durchsichtig)."
         + MENSCHENMASS
-        + "3,5 m lang, 60 Pixel, etwa doppelt so lang wie ein Mensch groß ist.",
+        + "33 Pixel lang statt 60: Von vorn ist er gestaucht gezeichnet und wäre sonst breiter als "
+        "zwei Menschen (Haupt-Chat 22.12.2026, Mittelwert).",
         {},
         "swimming",
         "moor",
-        massstab=1,
+        massstab=0.55,
     ),
     # Wasser
     "robbe": Wahl(
@@ -215,10 +216,12 @@ WAHL: dict[str, Wahl] = {
     "delfin": Wahl(
         "swimming",
         "swimming",
-        NUR_WASSER + MENSCHENMASS + "2,5 m lang, 44 Pixel.",
+        NUR_WASSER
+        + MENSCHENMASS
+        + "30 Pixel lang statt 44: Von hinten wirkte er sonst wie ein Wal (Haupt-Chat 22.12.2026).",
         {},
         "swimming",
-        massstab=0.78,
+        massstab=0.5,
     ),
     "qualle": Wahl("swimming", "swimming", NUR_WASSER, {}, "swimming"),
     "hecht": Wahl("swimming", "swimming", NUR_WASSER, {}, "swimming"),

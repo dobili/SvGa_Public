@@ -1481,10 +1481,10 @@
     {
       "name": "delfin",
       "typ": "tier",
-      "feld": [25, 54],
+      "feld": [24, 54],
       "eigenschaften": {
-        "von": "25,58",
-        "bis": "25,47",
+        "von": "24,58",
+        "bis": "24,47",
         "verhalten": "schwimmen"
       }
     },

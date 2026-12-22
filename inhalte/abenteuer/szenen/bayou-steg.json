@@ -468,10 +468,10 @@
     {
       "name": "alligator",
       "typ": "tier",
-      "feld": [26, 28],
+      "feld": [29, 27],
       "eigenschaften": {
         "von": "26,28",
-        "bis": "26,33",
+        "bis": "26,34",
         "verhalten": "schwimmen"
       }
     },

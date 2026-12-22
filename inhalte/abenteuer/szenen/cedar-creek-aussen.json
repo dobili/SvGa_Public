@@ -1449,17 +1449,17 @@
         "tun": "trägt Zeitungen aus",
         "wann": "morgen",
         "von": "2,23",
-        "bis": "39,23"
+        "bis": "21,23"
       }
     },
     {
       "name": "mutterMitKinderwagen",
       "typ": "statist",
-      "feld": [29, 23],
+      "feld": [21, 23],
       "eigenschaften": {
         "tun": "schiebt einen Kinderwagen",
         "wann": "tag",
-        "von": "29,23",
+        "von": "21,23",
         "bis": "10,23"
       }
     },

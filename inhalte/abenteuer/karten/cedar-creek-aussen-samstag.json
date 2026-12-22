@@ -9951,7 +9951,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "39,23"
+       "value": "21,23"
       }
      ]
     },
@@ -9959,7 +9959,7 @@
      "id": 52,
      "name": "mutterMitKinderwagen",
      "type": "statist",
-     "x": 464,
+     "x": 336,
      "y": 368,
      "width": 16,
      "height": 16,
@@ -9979,7 +9979,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "29,23"
+       "value": "21,23"
       },
       {
        "name": "bis",

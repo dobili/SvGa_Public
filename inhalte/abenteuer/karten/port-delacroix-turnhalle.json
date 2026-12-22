@@ -1265,7 +1265,7 @@
      "name": "kinder",
      "type": "statist",
      "x": 160,
-     "y": 192,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1274,12 +1274,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "9,12"
+       "value": "9,11"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "12,12"
+       "value": "12,11"
       },
       {
        "name": "tun",
@@ -1303,7 +1303,7 @@
      "name": "hausmeister",
      "type": "statist",
      "x": 80,
-     "y": 144,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1312,12 +1312,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "1,8"
+       "value": "1,10"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "8,8"
+       "value": "8,10"
       },
       {
        "name": "tun",

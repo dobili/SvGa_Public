@@ -1570,12 +1570,12 @@
     {
       "name": "brieftraegerin",
       "typ": "statist",
-      "feld": [6, 24],
+      "feld": [15, 24],
       "eigenschaften": {
         "tun": "trägt Briefe aus",
         "wann": "morgen",
-        "von": "6,24",
-        "bis": "30,24",
+        "von": "15,24",
+        "bis": "26,24",
         "sagt": "statist.mapleFalls.aussen.brieftraegerin"
       }
     },
@@ -1663,12 +1663,10 @@
       "typ": "statist",
       "feld": [49, 24],
       "eigenschaften": {
-        "tun": "geht von der Schule nach Hause",
+        "tun": "wartet nach der Schule und läuft auf und ab",
         "wann": "kinder",
         "von": "49,24",
-        "bis": "62,24",
-        "weg": "49,24 62,24",
-        "wegart": "durch",
+        "bis": "53,24",
         "sagt": "statist.mapleFalls.aussen.schuelerin"
       }
     },

@@ -16056,7 +16056,7 @@
      "name": "schulklasse",
      "type": "statist",
      "x": 416,
-     "y": 864,
+     "y": 880,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -16075,12 +16075,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "22,54"
+       "value": "22,55"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "30,55"
+       "value": "28,56"
       }
      ]
     },

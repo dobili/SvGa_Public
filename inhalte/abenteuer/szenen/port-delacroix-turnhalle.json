@@ -401,10 +401,10 @@
     {
       "name": "kinder",
       "typ": "statist",
-      "feld": [10, 12],
+      "feld": [10, 11],
       "eigenschaften": {
-        "von": "9,12",
-        "bis": "12,12",
+        "von": "9,11",
+        "bis": "12,11",
         "tun": "spielen Fangen um die Bretter",
         "wann": "immer",
         "sagt": "statist.portDelacroix.turnhalle.kinder"
@@ -413,10 +413,10 @@
     {
       "name": "hausmeister",
       "typ": "statist",
-      "feld": [5, 9],
+      "feld": [5, 11],
       "eigenschaften": {
-        "von": "1,8",
-        "bis": "8,8",
+        "von": "1,10",
+        "bis": "8,10",
         "tun": "wischt mit einem breiten Besen den Hallenboden",
         "wann": "immer",
         "sagt": "statist.portDelacroix.turnhalle.hausmeister"

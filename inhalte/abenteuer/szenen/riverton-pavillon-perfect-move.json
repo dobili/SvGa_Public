@@ -512,12 +512,12 @@
     {
       "name": "techniker",
       "typ": "statist",
-      "feld": [6, 10],
+      "feld": [7, 10],
       "eigenschaften": {
         "tun": "richtet einen Bildschirmtisch ein",
         "wann": "tag",
-        "von": "6,10",
-        "bis": "6,14"
+        "von": "7,10",
+        "bis": "7,14"
       }
     },
     {

@@ -286,11 +286,13 @@ def winterliche_moebel(
     bild: Image.Image, name: str = "", art: str | None = None, szene=None, angabe: dict | None = None
 ) -> Image.Image:
     """Ein Möbelbild in der Jahreszeit der Szene (ohne Szene: Schnee wie bisher).
-    ``angabe`` (Katalogeintrag): sein ``dach`` in Spielpixeln wird auf die Bildhöhe umgerechnet."""
+    ``angabe`` (Katalogeintrag): sein ``dach`` in Spielpixeln wird auf die Bildbreite umgerechnet. Warum
+    nicht auf die Höhe: Die Blockhütten in Lockport sind höher als ihre Katalogangabe, das Spiel zeigt sie
+    unverzerrt; die Vorschau legte den Schnee dort zu tief (Deckungsprüfung 22.12.2026)."""
     rgba = bild.convert("RGBA")
     zeit = jahreszeit(szene) if szene is not None else "winter"
     dach = (angabe or {}).get("dach")
-    zeilen = _umgerechnet(dach, rgba.height / angabe["hoehe"]) if dach is not None and angabe else None
+    zeilen = _umgerechnet(dach, rgba.width / angabe["breite"]) if dach is not None and angabe else None
     from PIL import Image
 
     neu = Image.new("RGBA", rgba.size)

@@ -168,6 +168,10 @@
           "description": "Die Bedingung `wenn` blendet die Figur nur ein und aus; hält sie aber nicht fest: Gilt sie, stellt der Tagesablauf die Person nach der Uhr hin (Sol nach dem Drachenfest abends am Drachentisch, 13.12.2026; app/src/abenteuer/regeln/tagesablauf.ts, festgehaltene).",
           "type": "boolean"
         },
+        "nachts_heim": {
+          "description": "Von 21 bis 7 Uhr ist die Person nicht an ihrem Szenenplatz, auch wenn `wenn` gilt (Befund N6, 22.12.2026): true oder eine Bedingung, ab wann das gilt; ausgenommen, wer Ziel einer Quest ist (app/src/abenteuer/regeln/nachtsheim.ts). Kann die Person selbst eine Quest beginnen, schließt die Bedingung diesen Stand aus.",
+          "type": ["boolean", "string"]
+        },
         "geist": {
           "description": "Die Figur ist ein Geist (Wunsch des Autors, 13.11.2026; bisher Ambrose): auf allen Karten leicht durchsichtig mit kühlem Schimmer und sanftem Schweben, das Porträt im Dialog leicht durchsichtig; in Erinnerungen nicht (app/src/abenteuer/regeln/geist.ts).",
           "type": "boolean"

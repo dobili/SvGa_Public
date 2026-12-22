@@ -74,6 +74,8 @@ export interface Ortsfigur {
   readonly wenn?: string;
   /** `wenn` blendet nur aus und hält nicht fest; die Uhr stellt die Person (Sol, 13.12.2026). */
   readonly uhr?: boolean;
+  /** Von 21 bis 7 Uhr nicht am Szenenplatz, immer oder nach Bedingung (regeln/nachtsheim.ts). */
+  readonly nachts_heim?: boolean | string;
 }
 
 const STUNDEN_JE_TAG = 24;
@@ -260,6 +262,8 @@ export interface Aufstellung {
   readonly fort?: ReadonlySet<string>;
   /** Anderswo festgehalten (festAuf): weder Szene noch Uhr stellt sie hier hin. */
   readonly anderswo?: ReadonlySet<string>;
+  /** Objektnamen, die nachts zu Hause sind und hier fehlen (regeln/nachtsheim.ts). */
+  readonly fehlt?: ReadonlySet<string>;
   readonly ablaeufe: Tagesablaeufe;
   /** Innenraum? Dann gilt der ganze Raum als Platz des Dialogs (regeln/ortstreue.ts, amPlatz). */
   readonly innen?: boolean;
@@ -292,9 +296,12 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
       !!a.ablaeufe.figuren[person]?.bloecke
     );
   };
-  // Anderswo festgehalten (festAuf): Ihr Objekt verschwindet hier, auch außerhalb des Heimatorts.
+  // Anderswo festgehalten (festAuf) oder nachts zu Hause: Ihr Objekt verschwindet hier, auch
+  // außerhalb des Heimatorts.
   const anderswo = (o: Kartenobjekt): boolean =>
-    o.type === "figur" && a.anderswo?.has(a.zuordnung.get(String(o.name)) ?? "") === true;
+    o.type === "figur" &&
+    (a.anderswo?.has(a.zuordnung.get(String(o.name)) ?? "") === true ||
+      a.fehlt?.has(String(o.name)) === true);
   // Steht der Block auf dem Feld der Szene, gilt dort das Objekt der Szene mit Zustand,
   // Standbild und Versatz aus dem Editor (Karteneditor 1.9); sonst stellt der Ablauf die Figur hin.
   const szenenobjekte = ebenen.flatMap((e) => e.objects ?? []).filter(beweglich);

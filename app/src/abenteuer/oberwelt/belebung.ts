@@ -83,6 +83,8 @@ export interface Belebung {
   readonly standbild?: string;
   /** Laufweg mit mehreren Punkten (laufweg.ts, `weg`, `wegart`, `halt`); fehlt: von ↔ bis. */
   readonly weg?: Mehrpunktweg;
+  /** Folgendes Tier bleibt zwischen `von` und `bis` (Hund auf dem Gehweg, Befund N5, 22.12.2026). */
+  readonly revier?: boolean;
 }
 
 const VERHALTEN: readonly Tierverhalten[] = [
@@ -167,6 +169,7 @@ function alsBelebung(o: Tiledobjekt): Belebung | null {
     ...(haltung ? { haltung } : {}),
     ...(standbild ? { standbild } : {}),
     ...(weg ? { weg } : {}),
+    ...(o.type === "tier" && eigenschaft(o, "revier") === "ja" ? { revier: true } : {}),
   };
 }
 

@@ -73,6 +73,13 @@ def test_jede_hilfskarte_ist_erreichbar(ausgabe: str):
     assert treffer.group(1).strip() == "keine"
 
 
+def test_pflichtpartien_nach_abbruch_wieder_spielbar(ausgabe: str):
+    """Jede Pflichtpartie wird nach Abbruch, Niederlage und Remis wieder angeboten (22.12.2026)."""
+    treffer = re.search(r"^Pflichtpartien ohne neuen Anlauf: (.*)$", ausgabe, re.M)
+    assert treffer, "Die Ausgabe nennt keine Zeile „Pflichtpartien ohne neuen Anlauf“"
+    assert treffer.group(1).strip() == "keine"
+
+
 def test_wirtschaft_ziele():
     """Wirtschaft (R17, R21 ff.): sparsamer Spieler mindestens Silber, vor jedem Clubkampf eine
     leichte Karte im Besitz oder kaufbar, starke Karten erst ab Akt 3 im Laden, und der sparsame

@@ -205,6 +205,7 @@
         },
         {
           "kennung": "mapleFalls.juno",
+          "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-aussen.juno",
@@ -290,6 +291,7 @@
         },
         {
           "kennung": "mapleFalls.junoClub",
+          "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-clubraum.juno",

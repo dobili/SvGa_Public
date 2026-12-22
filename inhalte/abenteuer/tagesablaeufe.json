@@ -3889,9 +3889,56 @@
       ]
     },
     "juno": {
-      "orte": ["capitalArena", "mapleFalls"],
-      "folgt_geschichte": true,
-      "questorte": ["mapleFalls.clubraum"]
+      "ort": "mapleFalls",
+      "kind": true,
+      "questorte": ["mapleFalls.clubraum"],
+      "fest_wenn": "junoGetroffen und nicht clubBeigetreten",
+      "fest_auf": [
+        {
+          "wenn": "nicht junoGetroffen und nicht clubBeigetreten",
+          "karte": "mapleFalls.aussen"
+        },
+        {
+          "wenn": "clubBeigetreten und nicht aufbruchGesehen",
+          "karte": "mapleFalls.clubraum"
+        },
+        {
+          "wenn": "(angelnOffen und nicht angelnGesehen) oder (verbotGesehen und nicht ankunftIronwoodGesehen)",
+          "karte": "mapleFalls.aussen"
+        }
+      ],
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 8,
+          "karte": "mapleFalls.aussen",
+          "feld": [55, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 8,
+          "bis": 16,
+          "karte": "mapleFalls.clubraum",
+          "feld": [22, 8],
+          "tut": "steht",
+          "figur": "junoClub"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 21,
+          "karte": "mapleFalls.aussen",
+          "feld": [55, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
     },
     "kade": {
       "ort": "capitalArena",

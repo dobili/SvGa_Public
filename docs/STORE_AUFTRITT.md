@@ -11,6 +11,9 @@ stehen in `docs/ANDROID.md`.
 | Play Store „Schach von Grund auf“ | App ohne Schach-Abenteuer | kostenlos                                             |
 | Play Store „Chessfare“            | nur das Schach-Abenteuer  | kostenpflichtig (Entscheidung des Autors, 22.12.2026) |
 
+Veröffentlicht wird nur bei Google Play, Apple ist nicht geplant (Entscheidung des Autors,
+22.12.2026). Auf dem iPhone installiert man die App weiter über die Webseite.
+
 **In Store-Texten, Bildern, Neuigkeiten und Antworten auf Bewertungen steht nie, dass es App oder
 Spiel auf der Webseite kostenlos gibt** (Vorgabe des Autors, 22.12.2026). Auch die Store-Fassungen
 selbst geben ihre Store-Seite weiter (`istStoreApp`, `app/src/pwa/fassung.ts`).

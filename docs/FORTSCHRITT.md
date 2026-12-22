@@ -1,3 +1,10 @@
+Stand: 22.12.2026 abends (Haupt-Chat): **0.4.18 für beta** (main bleibt 0.4.8): Einsteigen mit
+Zählsperre für „Weiter“ (S4, buehnensperre.ts), Juno bis Riverton und die vier Begleitlücken (S2),
+Guckloch als Probe an zwei Häusern (guckloch.ts), Furt und vier Hintergründe, kartenbildstand.py (S3).
+Folgt: große Tiere (S3, s3/tiere-gross-2212), Herden sperren und Dunst, Pavillon, Durchblick (S4),
+Glasbrücke (S4, zurück wegen Tiefe neben der Brücke), schluss/nachts-heim (S2, wartet auf S3s
+Nachstellung: die Nachtfotos stammten vom Beginn von Akt 3). Probelauf Akt 1: zuerst Fundlisten.
+
 Stand: 22.12.2026 nachmittags (Haupt-Chat): **0.4.17 für beta**: App-Umbau A bis J (App-Nebenchat, Zweig
 app-umbau, neues Feld fortschritt.taktikwertung ohne neue Formatnummer), Waldwege, sieben Funde aus
 Akt 1 (S3). Folgt: Bus und Juno (S2, schluss/begleitung, danach schluss/begleitung-luecken), Kühe und

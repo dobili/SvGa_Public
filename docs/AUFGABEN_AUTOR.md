@@ -168,6 +168,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3535. **Bus und Juno (0.4.18, nur Beta, deine Befunde vom 22.12.):** (1) Steigst du irgendwo
+      in Bus oder Zug, gehen alle zur Tür, steigen sichtbar ein, und erst dann wird „Weiter“ frei,
+      genau einmal. (2) Nach Akt 1 fährt Juno mit nach Hause und geht mit dir durch Cedar Creek und
+      den Zedernwald bis Riverton. (3) Später holt sie dich am Ortsschild von Maple Falls ein und
+      verabschiedet sich dort wieder. In der Halle der Capital Arena bleiben Juno und Mama bis zum
+      Abschied.
+- [ ] N3536. **Runder Bereich statt durchsichtigem Haus, Probe (0.4.18, nur Beta, dein Wunsch):**
+      Geh in Maple Falls hinter das rote Haus unten in der Wohnstraße und in Riverton hinter die
+      Bäckerei. Nur ein weicher, runder Bereich um dich ist durchsichtig, das Haus bleibt stehen;
+      Juno hat ihren eigenen. Läuft das Spiel dort flüssig? Gefällt es dir, bekommen es alle Häuser.
+- [ ] N3537. **Furt im Zedernwald (0.4.18, nur Beta):** Die vier Trittsteine liegen im Wasser, ohne
+      grüne Streifen daneben, und du kommst hinüber und zurück.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß

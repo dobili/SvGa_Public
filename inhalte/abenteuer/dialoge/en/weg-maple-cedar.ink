@@ -616,7 +616,7 @@ Come back if you want to see them again. I'm here all weekend. #sprecher:odette 
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ada_unterwegs ===
 {ablauf == "nacht": Ada is still sitting on the bench by the roadside, looking into the darkness over the meadow.|Ada sits on the bench by the roadside, her rubber boots off.} #sprecher:erzaehler
-The buckets are empty for today. You never know what'll come in tomorrow. #sprecher:ada #stimmung:laechelt
+The buckets are empty. You never know what'll come in next. #sprecher:ada #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt gegnerin zu manchen Stunden
@@ -624,8 +624,8 @@ The buckets are empty for today. You never know what'll come in tomorrow. #sprec
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === gegnerin_unterwegs ===
-Nia sits on a bench by the river path, the skateboard across her knees, tapping on the board stuck to it. #sprecher:erzaehler
-Blitz again tomorrow. Today I'm slow. #sprecher:nia #stimmung:laechelt
+{hierKarte == "wegMapleCedar.zedernpfad":Nia sits on a log bench among the cedars|Nia sits on a bench by the river path}, the skateboard across her knees, tapping on the board stuck to it. #sprecher:erzaehler
+{hierKarte == "wegMapleCedar.zedernpfad":Blitz again in a bit. At noon I'm slow.|Blitz again tomorrow. Today I'm slow.} #sprecher:nia #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt pratt zu manchen Stunden

@@ -619,7 +619,7 @@ Komm wieder, wenn du sie noch einmal sehen willst. Ich bin das ganze Wochenende 
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ada_unterwegs ===
 {ablauf == "nacht": Ada sitzt noch auf der Bank am Wegrand und sieht in die Dunkelheit über der Wiese.|Ada sitzt auf der Bank am Wegrand, die Gummistiefel ausgezogen.} #sprecher:erzaehler
-Für heute sind die Eimer leer. Man weiß ja nie, was morgen reinkommt. #sprecher:ada #stimmung:laechelt
+Die Eimer sind leer. Man weiß ja nie, was als Nächstes reinkommt. #sprecher:ada #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt gegnerin zu manchen Stunden
@@ -627,8 +627,8 @@ Für heute sind die Eimer leer. Man weiß ja nie, was morgen reinkommt. #spreche
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === gegnerin_unterwegs ===
-Nia sitzt auf einer Bank am Flussweg, das Skateboard quer über den Knien, und tippt mit dem Finger auf das aufgeklebte Brett. #sprecher:erzaehler
-Blitz gibt's morgen wieder. Heute bin ich langsam. #sprecher:nia #stimmung:laechelt
+{hierKarte == "wegMapleCedar.zedernpfad":Nia sitzt auf einer Baumstammbank zwischen den Zedern|Nia sitzt auf einer Bank am Flussweg}, das Skateboard quer über den Knien, und tippt mit dem Finger auf das aufgeklebte Brett. #sprecher:erzaehler
+{hierKarte == "wegMapleCedar.zedernpfad":Blitz gibt's gleich wieder. Mittags bin ich langsam.|Blitz gibt's morgen wieder. Heute bin ich langsam.} #sprecher:nia #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt pratt zu manchen Stunden

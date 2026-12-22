@@ -447,6 +447,6 @@ Schau noch einmal drauf, der nächste Güterzug kommt bald. #sprecher:rosalind #
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schaffner_unterwegs ===
-Mr. Quinn sitzt auf der Bank am Stellwerk, die Mütze neben sich, die Uhr mit den zwei Zifferblättern still auf dem Knie. #sprecher:erzaehler
-Dienstschluss. Die Züge fahren trotzdem, nur ohne meinen Segen. #sprecher:schaffner #stimmung:laechelt
+{hierKarte == "wegCedarRiverton.zedernwald":Mr. Quinn sitzt auf der Baumstammbank am Gleis|Mr. Quinn sitzt auf der Bank am Stellwerk}, die Mütze neben sich, die Uhr mit den zwei Zifferblättern still auf dem Knie. #sprecher:erzaehler
+{hierKarte == "wegCedarRiverton.zedernwald":Mittagspause.|Dienstschluss.} Die Züge fahren trotzdem, nur ohne meinen Segen. #sprecher:schaffner #stimmung:laechelt
 -> END

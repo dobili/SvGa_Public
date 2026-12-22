@@ -10295,3 +10295,34 @@ hast.“ N3530 bis N3534 sind damit erledigt.
 Steht der Held hinter einem Haus, soll nur ein weicher, runder Bereich um ihn durchsichtig werden,
 nicht das ganze Haus (Wunsch des Autors). Probe am roten Haus (Maple Falls) und an der Bäckerei (Riverton),
 Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urteil.
+
+### Schach-Abenteuer: Reisen, Zeitsprünge, Schneedächer, Fenster (Entscheidungen des Autors, 22.12.2026)
+
+- **Mama und Juno auf Reisen (Q-AKT1, 3):** Wo es erzählerisch Sinn ergibt, steigen sie mit ein und sind am
+  Ziel dabei; in Maple Falls geht jeder an seinen Platz. Wo nicht, bleibt die Person zurück und sagt es.
+- **Zeitsprünge (Q-AKT1, 1 und 2):** Aufbruch nach Cedar Creek erst nach einer Nacht am Freitagmorgen,
+  Schulvormittag vor dem Treffen mit dem Coach. Vergeht Zeit, erzählt das ein illustriertes Bild mit kurzen
+  Zeilen, nicht nur ein Satz. Neue Bilder wählt der Autor in einer Mappe.
+- **Leuchtende Fenster (Q-LICHT):** Probe an Diner, Haus des Helden und Clubhaus in Maple Falls.
+- **Schneedächer:** Rand in einer Mischung aus Dachfarbe und Schnee statt tiefdunkel, für alle Orte; der
+  Schnee liegt genau auf den Dachflächen (alle Gebäude auf Schneekarten prüfen).
+- **Flussfarbe am Pavillon Riverton:** wie der Kanal draußen.
+
+### Vertrieb, Spielzeit, Kiefern, Zweige der Helfer (Entscheidungen des Autors, 22.12.2026)
+
+- **Website:** Die App mit dem Schach-Abenteuer bleibt dort dauerhaft kostenlos, als Zugabe zum Buch.
+- **Store:** Das Spiel immer einzeln und kostenpflichtig, die App ohne Spiel einzeln und kostenlos. Die
+  Texte und die Store-Fassungen selbst weisen nicht auf die kostenlose Fassung der Website hin.
+  Laut Google lässt sich eine einmal kostenlos angebotene App nicht mehr kostenpflichtig machen: Der Preis
+  des Spiels wird vor der ersten Veröffentlichung gesetzt. Nur Google Play; Apple vorerst nicht (zu teuer).
+- **Spielzeit:** „Mehr als zehn Stunden“ darf in die Texte (der Autor brauchte 13 Stunden).
+- **Kiefern:** Stamm rindenbraun statt rot, sonst das gleiche Bild.
+- **Zweige:** Der Hauptchat entscheidet, welche Helfer eigene Arbeitszweige anlegen. Beta und main lädt nur
+  der Hauptchat hoch, main nur nach Freigabe des Autors.
+- **Dachrand im Schnee:** halb Dachfarbe, halb Schnee (Widerspruch genügt).
+- **Kahle Bäume Silicon Bay:** gezeichnetes Bild wie die Nachbarn. Laubbäume werden nie gerechnet entlaubt.
+- **Neue Gemini-Bilder** wählt der Hauptchat selbst aus, ohne Auswahlmappe. Ein vorhandenes Bild auf einer
+  Karte zu ersetzen bleibt Entscheidung des Autors. Zeitsprungbilder: Schulvormittag A, Abend B, Freitag A.
+- **Neue Webseite (Zweig app-store):** Der Autor hat die Vorschaubilder gesehen und sie für das nächste Update
+  freigegeben (gemeldet vom App-Nebenchat). Der Kurs „Erste Schritte“, Tageszeile und Erinnerung sind noch
+  nicht auf der Beta geprüft; beides geht nur zusammen nach main, den Zeitpunkt nennt der Autor.

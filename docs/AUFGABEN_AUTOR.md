@@ -927,25 +927,6 @@ Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfeh
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
 
-### Q-LICHT Leuchtende Fenster bei Nacht im Schach-Abenteuer (22.12.2026)
-
-Nachts leuchtet im ganzen Spiel kein einziges Fenster. Beim Diner in Maple Falls fällt es auf: Um
-23 Uhr sitzen drinnen Gäste, von außen ist er dunkel. **Empfehlung:** Probe an drei Gebäuden in
-Maple Falls (Diner, dein Haus, Clubhaus): warmes Licht in den Fenstern, solange dort jemand wach ist.
-Die Häuserbilder bleiben unverändert, das Licht liegt nur darüber. Noch nicht umgesetzt, weil es das
-Aussehen aller Orte ändert. Magst du die Probe?
-
-### Q-AKT1 Zwei Übergänge in Akt 1 (22.12.2026)
-
-1. **Aufbruch nach Cedar Creek:** Clubkampf und Rivale enden abends, danach schickt Mama den Helden
-   sofort los. Die Texte unterwegs erzählen aber von warmer Sonne und Freitag. **Empfehlung:** erst
-   schlafen, dann ein Satz wie „Am nächsten Morgen, es ist Freitag.“ und die Uhr auf Morgen.
-2. **Schultür in Maple Falls:** Juno sagt „Komm, ich bring dich hin“, gleich danach erzählt der Coach
-   einen ganzen Schulvormittag. **Empfehlung:** ein kurzer Übergang dazwischen, etwa „Der Vormittag
-   vergeht.“
-
-Beides ändert die Erzählung, deshalb noch nicht umgesetzt.
-
 ### W2 Varianten in der App: Freischaltziele und Gegner (14.12.2026)
 
 Schon umgesetzt, Widerspruch genügt. Die sieben gesperrten Varianten werden frei durch das Spiel

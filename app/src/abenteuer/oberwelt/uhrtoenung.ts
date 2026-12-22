@@ -2,12 +2,15 @@
  * Tönung nach der Spieluhr (Wunsch des Autors, 22.11.2026): Auf Außenkarten wird es morgens
  * dämmrig, abends warm, nachts dunkelblau; mittags gibt es keinen Schleier. Seit dem 30.11.2026
  * gleitet das Licht über die Stunden (tageslicht.ts): Ab dem Feierabend der Figuren sieht man
- * den Unterschied zum Mittag. Innenräume dezent, nachts nur etwas gedämpft.
+ * den Unterschied zum Mittag. Innenräume dezent, nachts nur etwas gedämpft; offene Hallen
+ * (orte.json `offen`) wie draußen, etwas heller.
  *
  * Geschichte geht vor: Was Dialog, orte.json oder Szene festlegen (Nebel, Sepia, dunkel, die erste
  * Nacht …), gilt vor der Uhr. Reihenfolge: Dialogvariable `toenung.<karte>` („keine“ hebt auf),
  * dann ein Licht aus orte.json, dann die Tönung der Szene, dann die Uhr. `licht: tag` in orte.json
- * heißt hier „kein besonderes Licht“: Dann gilt die Uhr. Erinnerungen (Ambroses Zeit) bleiben ohne
+ * heißt hier „kein besonderes Licht“: Dann gilt die Uhr. `dunst` ist Wetter bei Tag (Zedernpfad,
+ * Riesenbäume, Befund vom 22.12.2026: um 22 Uhr heller als mittags): Sobald die Uhr Abend oder Nacht
+ * sagt, gilt die Uhr. Erinnerungen (Ambroses Zeit) bleiben ohne
  * Uhr. Die Tönungsschicht blendet beim Wechsel weich über (toenungsschicht.ts). Im Winter
  * (WINTERLICHT) dunkelt es früher (tageslicht.ts, lichtminute).
  * Rolle im Gesamtbild: gerufen beim Laden der Karte (useWeltladen.ts), bei Dialogwirkungen
@@ -17,7 +20,7 @@
 import { erfuellt } from "../regeln/bedingung";
 import { spielminuteJetzt } from "../regeln/spieluhr";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { tageslicht } from "./tageslicht";
+import { offenesLicht, tageslicht } from "./tageslicht";
 import {
   istToenung,
   KEINE_TOENUNG,
@@ -30,13 +33,19 @@ import {
   type Toenung,
 } from "./toenung";
 
+/** Karteneintrag aus orte.json: `offen` ist ein Innenraum ohne Wände (Pavillon von Riverton). */
+interface Lichteintrag extends Lichtangabe {
+  readonly kennung: string;
+  readonly offen?: boolean;
+}
+
 /** Was von der Welt für die Tönung zählt. */
 export interface Toenungswelt {
   readonly karte: object;
   readonly kennung: string;
   readonly innen: boolean;
   readonly erinnerung: boolean;
-  readonly ort: { readonly karten: readonly ({ readonly kennung: string } & Lichtangabe)[] };
+  readonly ort: { readonly karten: readonly Lichteintrag[] };
 }
 
 type Uhrstand = Pick<Abenteuerstand, "dialogvariablen" | "spieluhr">;
@@ -47,6 +56,20 @@ type Uhrstand = Pick<Abenteuerstand, "dialogvariablen" | "spieluhr">;
  * liegen Januar in Ironwood und der Winter von Akt 3; im ganzen Land, auch im Süden.
  */
 export const WINTERLICHT = "kaufGesehen und nicht highwayAufbruchGesehen";
+
+const DUNST: Toenung = "dunst";
+/** Ab hier weicht der Dunst der Uhr. */
+const DUNKLE_STUNDEN: readonly (Toenung | null)[] = ["abend", "nacht"];
+
+/**
+ * Das feste Licht aus orte.json oder Szene gegen das Licht der Uhr.
+ * Beispiel: Dunst um 12 Uhr → Dunst, um 22 Uhr → Nacht; Nebel um 22 Uhr → Nebel.
+ * Sonderfall: Erinnerungen haben keine Uhr, dort bleibt auch der Dunst.
+ */
+function festesLicht(fest: Toenung, uhr: Licht, erinnerung: boolean): Licht {
+  const dunkel = DUNKLE_STUNDEN.includes(uhr.toenung);
+  return fest === DUNST && dunkel && !erinnerung ? uhr : lichtAus(fest);
+}
 
 /**
  * Das Licht, das jetzt gilt (Reihenfolge im Dateikopf): Tönung mit Namen und Schleier.
@@ -59,12 +82,14 @@ export function lichtJetzt(w: Toenungswelt, stand: Uhrstand): Licht {
   if (gesetzt === KEINE_TOENUNG) return lichtAus(null);
   if (istToenung(gesetzt)) return lichtAus(gesetzt);
   const eintrag = w.ort.karten.find((x) => x.kennung === w.kennung);
+  const [minute, winter] = [spielminuteJetzt(stand), erfuellt(WINTERLICHT, variablen)];
+  const uhr = eintrag?.offen ? offenesLicht(minute, winter) : tageslicht(minute, w.innen, winter);
   const ausOrten = lichtAusOrten(eintrag, variablen);
-  if (ausOrten) return lichtAus(ausOrten);
+  if (ausOrten) return festesLicht(ausOrten, uhr, w.erinnerung);
   const ausKarte = ausOrten === undefined ? toenungAusKarte(w.karte) : null;
-  if (ausKarte) return lichtAus(ausKarte);
+  if (ausKarte) return festesLicht(ausKarte, uhr, w.erinnerung);
   if (w.erinnerung) return lichtAus(null);
-  return tageslicht(spielminuteJetzt(stand), w.innen, erfuellt(WINTERLICHT, variablen));
+  return uhr;
 }
 
 /** Nur der Name der Tönung, die jetzt gilt (für Tests und Hülle). Beispiel: 22 Uhr → „nacht“. */

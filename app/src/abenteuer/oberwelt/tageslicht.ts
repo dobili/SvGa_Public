@@ -146,6 +146,29 @@ export function tageslicht(spielminute: number, innen: boolean, winter = false):
   return { toenung: name, schleier };
 }
 
+/** So viel heller als unter freiem Himmel ist es in einer offenen Halle (Anteil zum vollen Licht). */
+export const OFFEN_HELLER = 0.25;
+
+/**
+ * Das Licht in einer offenen Halle (orte.json `offen`, Pavillon von Riverton): wie draußen, unter
+ * dem Dach mit seinen Lampen etwas heller. Eingaben: Spielminute, ob Winter ist (tageslicht).
+ * Beispiel: 23 Uhr → „nacht“ mit Deckkraft 0,41 statt 0,55; 12 Uhr → kein Schleier wie draußen.
+ */
+export function offenesLicht(spielminute: number, winter = false): Licht {
+  const { toenung, schleier } = tageslicht(spielminute, false, winter);
+  if (!schleier) return { toenung, schleier };
+  if (schleier.mischung === "multiplizieren") {
+    return {
+      toenung,
+      schleier: { ...schleier, farbe: mische(schleier.farbe, VOLL, OFFEN_HELLER) },
+    };
+  }
+  return {
+    toenung,
+    schleier: { ...schleier, deckkraft: schleier.deckkraft * (1 - OFFEN_HELLER) },
+  };
+}
+
 /**
  * Wie stark das Licht das Bild dunkelt (0: gar nicht, 1: schwarz), als Helligkeit der Lichtfarbe;
  * ein gewöhnlicher Schleier zählt mit seiner Deckkraft auf Weiß.

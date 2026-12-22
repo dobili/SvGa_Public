@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   fahlfarbe,
   faerbeDaten,
+  verschneieRasen,
   herbstgras,
   herbstlaub,
   jahreszeitDer,
@@ -153,5 +154,21 @@ describe("Sorte und Jahreszeit", () => {
     );
     expect(jahreszeitDer({ properties: [{ name: "toenung", value: "nebel" }] })).toBeNull();
     expect(jahreszeitDer({})).toBeNull();
+  });
+});
+
+describe("Offene Halle im Schnee (Pavillon Riverton, 22.12.2026)", () => {
+  it("im Bild des Geländers verschneit nur der Rasen, Metall, Holz und Leeres bleiben", () => {
+    const [gras, metall, holz] = [
+      [106, 170, 72, 255],
+      [150, 150, 190, 255],
+      [150, 110, 70, 255],
+    ];
+    const bild = Uint8ClampedArray.from([...gras, ...metall, ...holz, 0, 0, 0, 0]);
+    verschneieRasen(bild);
+    expect(Math.min(...bild.slice(0, 3))).toBeGreaterThan(200); // Schnee
+    expect([...bild.slice(4, 8)]).toEqual(metall);
+    expect([...bild.slice(8, 12)]).toEqual(holz);
+    expect([...bild.slice(12)]).toEqual([0, 0, 0, 0]);
   });
 });

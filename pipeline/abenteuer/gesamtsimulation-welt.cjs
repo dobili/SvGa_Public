@@ -23,13 +23,19 @@ const lade = (name) =>
  * Moment“ und lief bis zum Zeitbudget durch die Welt (faelligePartie, gesamtsimulation-dialoge.cjs).
  */
 const VORRUNDEN = [1, 2, 3, 4].map((n) => `capitalArena.runde${n}`);
+/**
+ * Ebenso der Clubkampf in Port Delacroix: Der letzte Schritt von portDelacroix.tiefpunkt wartet auf den
+ * Knoten clubkampf_gewertet. Startwert 1 verlor einmal gegen Miss Odile, würfelte danach 16-mal „Noch
+ * nicht“ oder „Bis später“ und kam nie in den Wüstenzug, obwohl sie die Partie jedes Mal anbietet.
+ */
+const PFLICHT_OHNE_QUESTNAMEN = [...VORRUNDEN, "portDelacroix.clubkampf"];
 
 /**
- * Kennungen aller Begegnungen, die irgendwo in den Quests als Wert stehen, dazu VORRUNDEN.
+ * Kennungen aller Begegnungen, die irgendwo in den Quests als Wert stehen, dazu PFLICHT_OHNE_QUESTNAMEN.
  * Beispiel: ironwood.turnier nennt „ironwood.clubkampf“ → enthalten; „ironwood.gus“ steht in keiner Quest.
  */
 function questBegegnungen(quests) {
-  const namen = new Set(VORRUNDEN);
+  const namen = new Set(PFLICHT_OHNE_QUESTNAMEN);
   const sammle = (o) => {
     if (typeof o === "string") namen.add(o);
     else if (Array.isArray(o)) o.forEach(sammle);

@@ -17,6 +17,8 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL beginneGedaechtnis(kennung)
 
+// Mama und Juno fahren mit (Fernbus ab Crossroads, crossroads-aussen.ink; Entscheidung vom 22.12.2026).
+VAR reisenZuDritt = false
 VAR tageszeit = "tag"
 VAR held = "Du"
 VAR ambroseSprichtWieder = false

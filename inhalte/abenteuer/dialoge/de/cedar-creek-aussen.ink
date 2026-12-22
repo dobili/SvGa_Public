@@ -79,6 +79,7 @@ VAR saeckeBriefe = false
 VAR briefKetteringZugestellt = false
 // Aus maple-falls-park.ink (Abschrift des Briefs von A. W.); hier nur gelesen (ende_akt1, Wahl „Die Fernpartie“).
 VAR abernathyBrief = false
+VAR reisenZuDritt = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -578,11 +579,15 @@ Auf dem Fahrplan steht Maple Falls. Der Bus kommt, sobald jemand mitwill. #sprec
     }
     {
     - junoDabei():
-        Ihr steigt ein. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,kettering
+        Ihr steigt ein. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,mutter,kettering
     - else:
         Du steigst ein. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,kettering
     }
     Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrtZedern
+    {reisenZuDritt:
+        ~ reisenZuDritt = false
+        In Maple Falls geht Mama schon mal aufschließen, und Juno rennt hinüber zum gelben Haus. #sprecher:erzaehler
+    }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Mit dem Busfahrer reden]

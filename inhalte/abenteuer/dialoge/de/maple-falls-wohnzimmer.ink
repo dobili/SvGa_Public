@@ -349,7 +349,7 @@ Mamas Telefon klingelt. Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehl
 Joe. Sie verkaufen das Werk. #sprecher:mutter #stimmung:verschlossen
 Ich fahr hin. Jetzt. #sprecher:mutter #stimmung:verschlossen
 * [„Ich komm mit.“]
-- Die ganze Fahrt sagt sie nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+- Juno quetscht sich auf die Rückbank, neben Mamas Tasche. Die ganze Fahrt sagt Mama nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
 ~ reise("ironwood.aussen", "pfoertnerTuer")
 -> END
 

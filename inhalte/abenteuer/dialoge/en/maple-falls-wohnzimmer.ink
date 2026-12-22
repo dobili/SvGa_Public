@@ -337,7 +337,7 @@ Mom's phone rings. She just listens and picks up her coat. #sprecher:erzaehler #
 Joe. They're selling the works. #sprecher:mutter #stimmung:verschlossen
 I'm driving over. Now. #sprecher:mutter #stimmung:verschlossen
 * [“I'm coming.”]
-- She says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+- Juno squeezes onto the back seat, next to Mom's bag. Mom says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
 ~ reise("ironwood.aussen", "pfoertnerTuer")
 -> END
 

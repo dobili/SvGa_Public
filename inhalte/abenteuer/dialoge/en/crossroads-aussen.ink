@@ -40,6 +40,10 @@ VAR gatterschluessel = false
 VAR abschiedGesehen = false
 // Kapitel 53 (Roman): Delgado und der Bildschirm; noch ohne Figur in Crossroads.
 VAR coachCrossroadsGetroffen = false
+// Mama und Juno sind mit {held} unterwegs (Fernbus ab Crossroads, Entscheidung des Autors 22.12.2026):
+// Sie gehen dann auch in den alten Orten mit (orte.json `begleiter`); in Maple Falls endet es.
+VAR reisenZuDritt = false
+VAR junoInDelacroixGewesen = false
 
 // ---------------------------------------------------------------- Ankunft (Szene 93)
 
@@ -239,41 +243,54 @@ At the bus stop hangs a timetable with every town. The long-distance bus is just
 // Wunsch des Autors (11.12.2026): Kein Fahrzeug fährt auf Zuruf; der Fernbus fährt seine Runde nach Fahrplan.
 The driver leans out of the window: “I drive the big loop, once through every town on the timetable. Get off wherever you like.” #sprecher:erzaehler
 + [Maple Falls]
+    ~ reisenZuDritt = false
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away. Hours later, beyond the maple trees, the waterfall of Maple Falls roars. #sprecher:erzaehler #szenenbild:fernbusSommer
+    {not arenaGesehen and not abschiedGesehen:In Maple Falls Juno takes off, over to the yellow house. Mama goes ahead to unlock the door.} #sprecher:erzaehler
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Cedar Creek]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away, along country roads, until the cedars of Cedar Creek slide past the window. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 + [Riverton]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away and doesn't stop until Riverton station, right by the river. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 + [Ironwood]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away. Eventually the smokestacks of Ironwood rise above the fields. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("ironwood.aussen", "bushaltestelle")
     -> END
 + [Silicon Bay, rest stop on the coast]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away, along the highway, to a rest stop on the coast. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("wegIronwoodSilicon.raststaette", "zurueckIronwood")
     -> END
 + [Port Delacroix]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away, until the boats of Port Delacroix appear behind the levee. #sprecher:erzaehler #szenenbild:fernbusSommer
+    {reisenZuDritt and not junoInDelacroixGewesen:
+        ~ junoInDelacroixGewesen = true
+        You played here without me? You have to show me everything. The gym first. #sprecher:juno #stimmung:froh
+    }
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [Desert Springs]
+    ~ reisenZuDritt = false
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away, out into the desert, to the old station of Desert Springs. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("desertSprings.aussen", "bahnhof")
     -> END
 + [Summit City]
+    ~ reisenZuDritt = false
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away. The road climbs until the mountains around Summit City are close. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("summitCity.aussen", "wegCrossroads")

@@ -79,6 +79,7 @@ VAR saeckeBriefe = false
 VAR briefKetteringZugestellt = false
 // Aus maple-falls-park.ink (Abschrift des Briefs von A. W.); hier nur gelesen (ende_akt1, Wahl „Die Fernpartie“).
 VAR abernathyBrief = false
+VAR reisenZuDritt = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -571,11 +572,15 @@ Only when {rv_er} looks back at the tablet do you hear Ambrose again. #sprecher:
     }
     {
     - junoDabei():
-        You both get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,kettering
+        You both get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,mutter,kettering
     - else:
         You get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,kettering
     }
     The bus rolls along the country road. Behind you the cedars grow smaller. #sprecher:erzaehler #szenenbild:busfahrtZedern
+    {reisenZuDritt:
+        ~ reisenZuDritt = false
+        In Maple Falls Mama goes ahead to unlock the door, and Juno runs over to the yellow house. #sprecher:erzaehler
+    }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Talk to the bus driver]

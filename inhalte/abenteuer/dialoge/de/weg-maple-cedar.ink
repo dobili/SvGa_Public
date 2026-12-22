@@ -72,6 +72,7 @@ VAR abschiedGesehen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR hierKarte = ""
+VAR reisenZuDritt = false
 
 // ---------------------------------------------------------------- Rätseltafel
 
@@ -415,6 +416,10 @@ Ein weißer Bauer aus Buchsbaum. Unter dem Fuß ist ein Feld eingebrannt. #sprec
 
 // Übergang „zurueckPark“ (orte.json) von der Landstraße nach Maple Falls.
 === zurueck_park ===
+{reisenZuDritt:
+    ~ reisenZuDritt = false
+    Mama nimmt dir den Rucksack ab. „Ich setz schon mal Wasser auf.“ #sprecher:erzaehler
+}
 {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
     Am Ortsschild bleibt Juno stehen. #sprecher:erzaehler
     -> juno_geht_heim
@@ -427,6 +432,10 @@ Ich geh nach Hause. Bis nachher! #sprecher:juno #stimmung:froh
 -> END
 
 === stamm_s2 ===
+{reisenZuDritt:
+    ~ reisenZuDritt = false
+    Mama nimmt dir den Rucksack ab. „Ich setz schon mal Wasser auf.“ #sprecher:erzaehler
+}
 {nadelCedarCreek >= 1:
     {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
         Am Ende des Pfads bleibt Juno stehen. #sprecher:erzaehler

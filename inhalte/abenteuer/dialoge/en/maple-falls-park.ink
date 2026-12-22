@@ -388,6 +388,10 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
         You get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
     }
     The bus pulls away, along the country road to Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
+    {not junoSchonDa() and junoDabei():
+        At the corner Juno waves her backpack, and the bus stops once more. #sprecher:erzaehler
+        ~ junoEinholenErzaehlt = true
+    }
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 * [Not now]

@@ -59,6 +59,7 @@ VAR clubkampfPortDelacroixGewertet = false
 VAR amplatz = true
 VAR tageszeit = "tag"
 VAR stunde = 12
+VAR mamaVorausDelacroix = false
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -69,6 +70,7 @@ VAR stunde = 12
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
+{mamaVorausDelacroix: Am Ende des Deichs wartet Mama, Gummistiefel an den Füßen. #sprecher:erzaehler}
 Diese Luft. Salz und Holz. #sprecher:ambrose #stimmung:fern
 Und Teer. Und etwas Süßes, das fault: die Magnolien. #sprecher:ambrose #stimmung:fern
 Ich kenne diese Luft. #sprecher:ambrose #stimmung:fern

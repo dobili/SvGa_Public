@@ -228,6 +228,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-waschsalon:Maschinen brummen, warme", "maple-falls-aussen:Die Kette ist wieder",
         # Nach dem Abspann (5.12.2026): Okoro, Lily und Mama sprechen mit dem Helden.
         "desert-springs-antiquariat:Mr. Okoro sieht von", "maple-falls-diner:Hector rückt den Rahmen",
+        "cedar-creek-aussen:Ivy malt einen Strich",
         # Abenteuer 4 und 5 (5.12.2026): Teague, Mrs. Calloway und Hector sprechen mit dem Helden.
         "ironwood-museum:Mr. Teague zieht gerade", "ironwood-museum:Das Wachs hält noch.",
         "ironwood-museum:Mr. Teague löst das Wachs", "ironwood-museum:Mr. Teague hört zu, als",

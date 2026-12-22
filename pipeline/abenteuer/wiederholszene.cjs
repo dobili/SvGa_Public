@@ -6,7 +6,8 @@
 // ansprechbare Figur der Orte von Akt 1 zweimal nacheinander ansprechen, an ihrem Szenenplatz.
 // Fund: Im zweiten Gespräch kommen nur Zeilen des ersten vor, und es sind mindestens ZEILEN, oder Ambrose
 // sagt darin denselben Satz noch einmal. Gespräche mit Partie, Aufgaben oder Laden zählen nicht
-// (Herausforderer fordern jedes Mal mit denselben Worten).
+// (Herausforderer fordern jedes Mal mit denselben Worten). Führt das Gespräch in eine Wahl (Busfahrer,
+// Schalter), zählt zusätzlich der Einstieg bis dahin, auch wenn eine Reise folgt: ab EINSTIEG gleichen Zeilen.
 //
 // Aufruf aus dem Hauptordner: node pipeline/abenteuer/wiederholszene.cjs [--alle] [STAND.json …]
 // Ausgabe: je Fund Figur, Knoten und Zeilenzahl, zuletzt „N Funde“; Rückgabewert 1 bei Funden ohne Grund.
@@ -33,7 +34,9 @@ const ORTE = [
   "riverton",
 ];
 /** Ab so vielen gleichen Zeilen ist es eine Szene und kein Alltagssatz. */
-const ZEILEN = 5;
+const ZEILEN = 4;
+/** Ab so vielen gleichen Zeilen vor der ersten Wahl muss man die Szene jedes Mal wegtippen. */
+const EINSTIEG = 3;
 /** Gewollte Wiederholungen, mit Grund. */
 const GEPRUEFT = {
   "cedarCreek.kettering cedar-creek-aussen.kettering":
@@ -42,6 +45,8 @@ const GEPRUEFT = {
     "Herausforderer: Er bietet die Partie an.",
   "wegMapleCedar.tessaZedern weg-maple-cedar.tessa":
     "Läuft im Spiel von selbst vorbei und steht danach nicht mehr da (tessaZedernGesehen).",
+  "wegMapleCedar.tessaFluss weg-maple-cedar.tessa":
+    "Läuft im Spiel von selbst vorbei und steht danach nicht mehr da (tessaFlussGesehen).",
   "cedarCreek.coachCedar cedar-creek-aussen.team_kommt":
     "Einmalige Szene: Danach ist das Team in der Bibliothek (teamAngekommen).",
 };
@@ -49,6 +54,7 @@ const GEPRUEFT = {
 /** Ein Gespräch: gesagte Zeilen als { sprecher, text } und ob es in eine Partie oder Runde führt. */
 function gespraech(welt, st, knoten) {
   const zeilen = [];
+  let bisWahl = null;
   st.leser = {
     beginn() {},
     zeile(text, tags) {
@@ -58,25 +64,31 @@ function gespraech(welt, st, knoten) {
         sprecher: marke ? marke.trim().slice("sprecher:".length) : "",
       });
     },
-    waehle: () => 0,
+    waehle() {
+      bisWahl ??= zeilen.length;
+      return 0;
+    },
     ende() {},
   };
   const folgen = dialog(welt, st, knoten);
   st.leser = undefined;
+  const spiel = ["partie", "runde", "laden", "lebendschach"].some(
+    (x) => folgen[x],
+  );
   return {
     zeilen,
-    spiel: ["partie", "runde", "laden", "reise", "lebendschach"].some(
-      (x) => folgen[x],
-    ),
+    einstieg: zeilen.slice(0, bisWahl ?? 0),
+    spiel,
+    fort: spiel || Boolean(folgen.reise),
   };
 }
 
 /** Wiederholt das zweite Gespräch die Szene des ersten? Rückgabe: Zahl der Zeilen oder 0. */
-function wiederholt(erstes, zweites) {
+function wiederholt(erstes, zweites, ab = ZEILEN) {
   const alt = new Set(erstes.map((z) => z.text));
   if (!zweites.length || !zweites.every((z) => alt.has(z.text))) return 0;
   const ambrose = zweites.some((z) => z.sprecher === "ambrose");
-  return ambrose || zweites.length >= ZEILEN ? zweites.length : 0;
+  return ambrose || zweites.length >= ab ? zweites.length : 0;
 }
 
 /**
@@ -108,8 +120,15 @@ function pruefe(datei, funde = new Map(), vergessen = []) {
         for (const merker of vergessen) st.vars[merker] = false;
         const zweites = gespraech(welt, st, figur.dialog);
         if (erstes.spiel || zweites.spiel) continue;
-        const zahl = wiederholt(erstes.zeilen, zweites.zeilen);
         const wo = `${figur.kennung} ${figur.dialog}`;
+        const vorne = wiederholt(erstes.einstieg, zweites.einstieg, EINSTIEG);
+        if (vorne)
+          funde.set(`${wo} (Einstieg)`, {
+            zahl: vorne,
+            text: zweites.einstieg[0].text,
+          });
+        if (erstes.fort || zweites.fort) continue;
+        const zahl = wiederholt(erstes.zeilen, zweites.zeilen);
         if (zahl) funde.set(wo, { zahl, text: zweites.zeilen[0].text });
       }
     }

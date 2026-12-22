@@ -24,7 +24,9 @@ EXTERNAL oeffneLaden(laden)
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR ketteringAGesehen = false
+VAR ketteringBGesehen = false
 VAR zwillingeAGesehen = false
+VAR zwillingeBGesehen = false
 VAR arenaGesehen = false
 VAR begleiter = ""
 VAR rivalin = false
@@ -749,6 +751,11 @@ Sag dem Mann im Museum, die Linie fährt noch. #sprecher:kettering #stimmung:lae
 - -> bus_zurueck.wahl
 
 === kettering_b ===
+{ketteringBGesehen:
+    Geprüft wird immer noch. Gefahren auch. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+    -> bus_zurueck.wahl
+}
+~ ketteringBGesehen = true
 Die Linie wird geprüft, haben sie gesagt. Was es da zu prüfen gibt, weiß ich nicht. #sprecher:kettering #stimmung:nachdenklich #gehe:held>kettering
 Er sieht die Straße hinunter. #sprecher:erzaehler
 Ich fahr sie jedenfalls, solange sie mich lassen. #sprecher:kettering #stimmung:nachdenklich
@@ -803,6 +810,12 @@ Dann ziehst du ja nie! #sprecher:ivy #stimmung:lacht
 -> END
 
 === zwillinge_b ===
+{zwillingeBGesehen:
+    Ivy malt einen Strich auf den Zettel. Jonah malt daneben auch einen. #sprecher:erzaehler
+    Dreizehn zu dreizehn, sagt Miss Ashby. Die kann zählen. #sprecher:ivy #stimmung:lacht
+    -> END
+}
+~ zwillingeBGesehen = true
 Die Zwillinge stehen wieder auf dem Gehweg. Ivy hat jetzt einen Zettel mit Strichen dabei. #sprecher:erzaehler
 Miss Ashby aus der Bibliothek führt die Liste. Sie ist die Schiedsrichterin, die Liste hängt am Tresen. #sprecher:ivy #stimmung:laechelt
 Dreizehn zu zwölf. Für mich. #sprecher:jonah #stimmung:laechelt

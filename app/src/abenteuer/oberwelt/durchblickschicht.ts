@@ -161,13 +161,23 @@ export class Durchblick {
         eintrag.bild.setAlpha(deckkraftSchritt(eintrag.bild.alpha, ziel, deltaMs));
       }
     }
-    for (const haus of this.haeuser.values()) this.schrittHaus(haus, deltaMs, figuren);
+    if (this.haeuser.size === 0) return;
+    const mitgehend = this.mitgehende();
+    for (const haus of this.haeuser.values()) this.schrittHaus(haus, deltaMs, figuren, mitgehend);
   }
 
-  /** Löcher eines Hauses: Held und Sprechende, und solange der Held verdeckt ist, wer mit ihm geht. */
-  private schrittHaus(haus: Gucklochhaus, deltaMs: number, figuren: readonly Figur[]): void {
+  /**
+   * Löcher eines Hauses: Held, Sprechende und wer mit dem Helden geht, jeder, solange er selbst
+   * verdeckt ist. Bis zur Nachprüfung (22.12.2026) schloss sich Junos Loch, sobald der Held
+   * heraustrat; blieb sie dahinter stehen, ragte nur ihr Kopf über die Dachkante.
+   */
+  private schrittHaus(
+    haus: Gucklochhaus,
+    deltaMs: number,
+    figuren: readonly Figur[],
+    mitgehend: readonly Figur[],
+  ): void {
     const teile = this.bilder.filter((b) => b.haus === haus && b.bild.active);
-    const mitgehend = teile.some((b) => b.verdeckt.has("held")) ? this.mitgehende() : [];
     for (const { name, sprite } of mitgehend) {
       for (const teil of teile) {
         if (this.verdeckt(teil, sprite, teil.verdeckt.has(name))) teil.verdeckt.add(name);

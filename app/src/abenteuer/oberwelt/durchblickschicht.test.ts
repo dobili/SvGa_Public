@@ -113,6 +113,10 @@ describe("Haus mit Guckloch (guckloch.ts, 22.12.2026)", () => {
     durchblick.schritt(1000, held);
     expect(bild.alpha).toBe(1);
     expect(loecher.letzte).toHaveLength(2);
+    // Der Held tritt heraus, Juno steht noch dahinter: Ihr Loch bleibt offen.
+    verdeckt.mockImplementation(((_teil: unknown, figur: unknown) => figur === juno) as never);
+    durchblick.schritt(1000, held);
+    expect(loecher.letzte).toHaveLength(1);
     verdeckt.mockReturnValue(false);
     durchblick.schritt(1000, held);
     expect(loecher.letzte).toHaveLength(0);

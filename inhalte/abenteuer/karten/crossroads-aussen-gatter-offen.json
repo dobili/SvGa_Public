@@ -9606,8 +9606,8 @@
      "id": 24,
      "name": "rinder",
      "type": "tier",
-     "x": 192,
-     "y": 48,
+     "x": 176,
+     "y": 32,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -9621,7 +9621,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "14,5"
+       "value": "12,3"
       },
       {
        "name": "verhalten",
@@ -9662,8 +9662,8 @@
      "id": 26,
      "name": "rinderRand",
      "type": "tier",
-     "x": 960,
-     "y": 432,
+     "x": 976,
+     "y": 464,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -9672,17 +9672,17 @@
       {
        "name": "von",
        "type": "string",
-       "value": "59,26"
+       "value": "61,29"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "62,27"
+       "value": "60,30"
       },
       {
        "name": "verhalten",
        "type": "string",
-       "value": "ausweichen"
+       "value": "grasen"
       }
      ]
     },

@@ -18,6 +18,9 @@
 // E nach dem Abspann (Abenteuer 5 „Die Pacht“, Abschnitt am Ende der Datei): Schachabend für die
 //    Pacht; danach hängt das zweite gerahmte Tischset, und der Kakao geht aufs Haus.
 
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR hectorCGesehen = false
+VAR hectorBGesehen = false
 VAR held = "Du"
 VAR dinerAbendGesehen = false
 VAR dinerAbendErlebt = false
@@ -91,6 +94,12 @@ Die liegen da, weil ich keins löse. Ich kauf sie trotzdem jede Woche. #sprecher
 - -> END
 
 === hector_b ===
+{hectorBGesehen:
+    Hector rückt den Rahmen an der Wand gerade. #sprecher:erzaehler
+    Heute hat schon wieder einer gefragt, wer das gemalt hat. #sprecher:hector #stimmung:froh
+    -> hector_sets
+}
+~ hectorBGesehen = true
 An der Wand hinter der Theke hängt ein Papierset in einem Rahmen. Mit einem Pfeil darauf – in deiner Schrift. #sprecher:erzaehler
 Das erste, das hier einer gelöst hat. Am ersten Abend – ich zeig's jedem. #sprecher:hector #stimmung:froh
 Die meisten nicken nur. Aber ich weiß, was es heißt. #sprecher:hector #stimmung:laechelt
@@ -105,6 +114,11 @@ Die meisten nicken nur. Aber ich weiß, was es heißt. #sprecher:hector #stimmun
 - -> hector_sets
 
 === hector_c ===
+{hectorCGesehen:
+    Matt in zwei. Ich hab's heute Morgen noch mal nachgerechnet. Stimmt immer noch! #sprecher:hector #stimmung:froh
+    -> hector_sets
+}
+~ hectorCGesehen = true
 Hast du's gehört? Ich hab eins gelöst. #sprecher:hector #stimmung:froh
 Selbst! Matt in zwei! #sprecher:hector #stimmung:froh
 Ich hab erst die Dame gezogen, dann gemerkt, das ist falsch, dann den Turm. Und dann stand er da. #sprecher:hector #stimmung:laechelt

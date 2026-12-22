@@ -12,6 +12,9 @@
 // Drechselbank) → cedar-creek-drechslerei.dunmore. Für jede Stufe braucht die Karte ein Ding
 // (Satz ohne Springer, drei missratene Springer auf der Fensterbank, zweiter Satz).
 
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR dunmoreCGesehen = false
+VAR dunmoreAGesehen = false
 VAR nadelCedarCreek = 0
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
@@ -46,6 +49,12 @@ Bauern gehen leicht. Die haben keinen Kopf, nur einen Willen nach vorn. #spreche
 -> dunmore
 
 === dunmore_a ===
+{dunmoreAGesehen:
+    Der Springer fehlt immer noch. #sprecher:erzaehler
+    Die Mähne. Frag nicht. #sprecher:dunmore #stimmung:nachdenklich
+    -> END
+}
+~ dunmoreAGesehen = true
 Späne auf dem Boden, Harz in der Luft. Ein Mann mit Schürze dreht ein Stück Ahorn auf der Drechselbank. #sprecher:erzaehler
 Auf dem Regal steht ein Figurensatz aus hellem und dunklem Holz. Ein Springer fehlt. #sprecher:erzaehler
 Für den Club. Alles fertig bis auf das Pferd. #sprecher:dunmore #stimmung:nachdenklich
@@ -64,6 +73,12 @@ Das Pferd will nicht. Noch nicht. #sprecher:dunmore #stimmung:nachdenklich
 -> END
 
 === dunmore_c ===
+{dunmoreCGesehen:
+    Jetzt kommt ein ganzer Satz. Zweiunddreißig Stück, und vier davon sind Pferde. #sprecher:dunmore #stimmung:laechelt
+    Er seufzt und legt einen Klotz auf die Bank. #sprecher:erzaehler
+    -> END
+}
+~ dunmoreCGesehen = true
 Der Springer ist fertig. Er ist ein wenig schief und sieht sehr stolz aus. #sprecher:erzaehler
 Steht drüben im Club, auf dem langen Tisch. Mrs. Okafor sagt, er schaut immer zur falschen Seite. #sprecher:dunmore #stimmung:laechelt
 Ich sage: Er schaut dahin, wo er hinwill. #sprecher:dunmore #stimmung:laechelt

@@ -222,12 +222,12 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-aussen:Ihr spielt Partie um Partie.", "ironwood-aussen:Als die Lampen am Gleis",
         "maple-falls-aussen:Lily hat ein neues Kreidebrett", "maple-falls-aussen:Ihr spielt mit dem",
         # Clubkampf (Befund B7, 18.12.2026): Moment mitten in der Partie, Okafor sitzt am Brett gegenüber.
-        "cedar-creek-bibliothek:Mrs. Okafor lehnt sich zurück",
+        "cedar-creek-bibliothek:Mrs. Okafor lehnt sich zurück", "maple-falls-aussen:Owen legt drei Karten",
         "cedar-creek-bibliothek:Mrs. Okafor zeigt dir die Nadel", "maple-falls-park:Du reichst Jo die kalte",
         "silicon-bay-akademie:Am Abend ist die Akademie fast", "silicon-bay-lobby:{rivale} wartet draußen am",
-        "cedar-creek-waschsalon:Maschinen brummen, warme",
+        "cedar-creek-waschsalon:Maschinen brummen, warme", "maple-falls-aussen:Die Kette ist wieder",
         # Nach dem Abspann (5.12.2026): Okoro, Lily und Mama sprechen mit dem Helden.
-        "desert-springs-antiquariat:Mr. Okoro sieht von",
+        "desert-springs-antiquariat:Mr. Okoro sieht von", "maple-falls-diner:Hector rückt den Rahmen",
         # Abenteuer 4 und 5 (5.12.2026): Teague, Mrs. Calloway und Hector sprechen mit dem Helden.
         "ironwood-museum:Mr. Teague zieht gerade", "ironwood-museum:Das Wachs hält noch.",
         "ironwood-museum:Mr. Teague löst das Wachs", "ironwood-museum:Mr. Teague hört zu, als",

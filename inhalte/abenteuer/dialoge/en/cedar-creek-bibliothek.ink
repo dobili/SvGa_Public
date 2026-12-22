@@ -14,6 +14,8 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR zwillingeCGesehen = false
 VAR held = "Du"
 VAR zuegeCedarCreekClubkampf = 0
 VAR okaforGetroffen = false
@@ -473,6 +475,11 @@ Dex is coming, Juno's coming, Mrs. Okafor is keeping an eye on us. Are you comin
 }
 
 === zwillinge_c ===
+{zwillingeCGesehen:
+    The twins are playing at the long table and don't look up. The tally sheet still says 14 to 14. #sprecher:erzaehler
+    -> END
+}
+~ zwillingeCGesehen = true
 A tally sheet in Miss Ashby's handwriting hangs at the desk: Ivy 14, Jonah 14. #sprecher:erzaehler
 The twins are playing at the long table. Quietly. #sprecher:erzaehler
 Neither says who's winning. #sprecher:erzaehler

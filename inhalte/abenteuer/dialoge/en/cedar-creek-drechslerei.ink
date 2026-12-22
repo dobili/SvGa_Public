@@ -12,6 +12,9 @@
 // Drechselbank) → cedar-creek-drechslerei.dunmore. Für jede Stufe braucht die Karte ein Ding
 // (Satz ohne Springer, drei missratene Springer auf der Fensterbank, zweiter Satz).
 
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR dunmoreCGesehen = false
+VAR dunmoreAGesehen = false
 VAR nadelCedarCreek = 0
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
@@ -46,6 +49,12 @@ Pawns are easy. They've got no head, just a will to go forward. #sprecher:dunmor
 -> dunmore
 
 === dunmore_a ===
+{dunmoreAGesehen:
+    The knight is still missing. #sprecher:erzaehler
+    The mane. Don't ask. #sprecher:dunmore #stimmung:nachdenklich
+    -> END
+}
+~ dunmoreAGesehen = true
 Shavings on the floor, resin in the air. A man in an apron is turning a piece of maple on the lathe. #sprecher:erzaehler
 On the shelf stands a chess set of light and dark wood. One knight is missing. #sprecher:erzaehler
 For the club. All done except the horse. #sprecher:dunmore #stimmung:nachdenklich
@@ -64,6 +73,12 @@ The horse won't cooperate. Not yet. #sprecher:dunmore #stimmung:nachdenklich
 -> END
 
 === dunmore_c ===
+{dunmoreCGesehen:
+    Next comes a whole set. Thirty-two pieces, and four of them are horses. #sprecher:dunmore #stimmung:laechelt
+    He sighs and puts a block on the bench. #sprecher:erzaehler
+    -> END
+}
+~ dunmoreCGesehen = true
 The knight is finished. It's a little crooked and looks very proud. #sprecher:erzaehler
 It's over at the club, on the long table. Mrs. Okafor says it always looks the wrong way. #sprecher:dunmore #stimmung:laechelt
 I say: it's looking where it wants to go. #sprecher:dunmore #stimmung:laechelt

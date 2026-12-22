@@ -22,6 +22,9 @@ EXTERNAL oeffneLaden(laden)
 
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR ketteringAGesehen = false
+VAR zwillingeAGesehen = false
 VAR arenaGesehen = false
 VAR begleiter = ""
 VAR rivalin = false
@@ -716,9 +719,14 @@ Tell the man at the museum the line is still running. #sprecher:kettering #stimm
 -> bus_zurueck.wahl
 
 === kettering_a ===
-The bus driver has pushed his cap back. #sprecher:erzaehler #gehe:held>kettering
-Thirty-one years I've been driving this route. Every bend has a name. #sprecher:kettering #stimmung:laechelt
-Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
+{ketteringAGesehen:
+    Well, fourth board? The bus is waiting, and so am I. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+- else:
+    ~ ketteringAGesehen = true
+    The bus driver has pushed his cap back. #sprecher:erzaehler #gehe:held>kettering
+    Thirty-one years I've been driving this route. Every bend has a name. #sprecher:kettering #stimmung:laechelt
+    Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
+}
 + [“Which bend is the nicest?”]
     The Widow. Right after it you can see the waterfall. #sprecher:kettering #stimmung:laechelt
 + [“Doesn't it get boring?”]
@@ -761,6 +769,12 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
 }
 
 === zwillinge_a ===
+{zwillingeAGesehen:
+    The twins are holding their rooks out at each other again. Nobody has moved. #sprecher:erzaehler
+    He's still watching. #sprecher:ivy #stimmung:lacht
+    -> END
+}
+~ zwillingeAGesehen = true
 // Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
 The twins are still standing on the sidewalk. Now each of them has a rook in their fist. #sprecher:erzaehler
 This time I'm watching the whole time. #sprecher:jonah #stimmung:nachdenklich

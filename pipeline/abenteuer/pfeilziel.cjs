@@ -260,4 +260,4 @@ function hauptprogramm(liste) {
 
 if (require.main === module) hauptprogramm(process.argv.slice(2));
 
-module.exports = { pfeilziel, knotenZu, loestAus };
+module.exports = { pfeilziel, knotenZu, loestAus, versuche };

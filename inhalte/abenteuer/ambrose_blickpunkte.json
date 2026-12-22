@@ -580,7 +580,8 @@
     "karte": "siliconBay.hafen",
     "feld": [51, 28],
     "radius": 3,
-    "knoten": "blick_siliconBay_hafen_faehre"
+    "knoten": "blick_siliconBay_hafen_faehre",
+    "wann": "nadelSiliconBay > 0"
   },
   {
     "karte": "bayou.steg",

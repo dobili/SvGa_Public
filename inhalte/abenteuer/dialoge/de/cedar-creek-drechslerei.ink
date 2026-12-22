@@ -88,6 +88,6 @@ Figuren braucht er trotzdem. #sprecher:dunmore #stimmung:nachdenklich
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dunmore_unterwegs ===
-{ablauf == "nacht": Mr. Dunmore sitzt noch auf der Stammbank an der Wiese. Aus der Tasche seiner Schürze ragt ein Springer ohne Mähne.|Mr. Dunmore sitzt auf der Stammbank an der Wiese und schnitzt mit dem Taschenmesser an einem Rest Ahorn. Holzlocken fallen ins Gras.} #sprecher:erzaehler
-Feierabend. Die Drechselbank braucht auch mal Ruhe. Ich nicht, aber sie. #sprecher:dunmore #stimmung:laechelt
+{ablauf == "nacht": Mr. Dunmore sitzt noch auf der Stammbank an der Wiese. Aus der Tasche seiner Schürze ragt ein Springer ohne Mähne.|Mr. Dunmore sitzt draußen auf einer Bank und schnitzt mit dem Taschenmesser an einem Rest Ahorn. Holzlocken fallen ihm auf die Schuhe.} #sprecher:erzaehler
+Die Drechselbank braucht auch mal Ruhe. Ich nicht, aber sie. #sprecher:dunmore #stimmung:laechelt
 -> END

@@ -125,9 +125,11 @@ VAR lilyGetroffen = false
 - fotoGefunden and not mamaFotoGesehen: -> mama_foto
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
-- joGetroffen and not dinerAbendGesehen: -> diner_einladung
-- dinerLilyOffen and not dinerLos and (lilyKreideGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> diner_los
-- dinerLilyOffen and not dinerLos: -> diner_warten
+// Probelauf Akt 1 (22.12.2026): Der Abend erzählt, dass Mama heimlich mitspielt. Hat sie schon offen
+// gespielt (mamaSpielt), passt er nicht mehr und fällt weg.
+- joGetroffen and not dinerAbendGesehen and not mamaSpielt: -> diner_einladung
+- dinerLilyOffen and not dinerLos and not mamaSpielt and (lilyKreideGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> diner_los
+- dinerLilyOffen and not dinerLos and not mamaSpielt: -> diner_warten
 - epilogGesehen and not postGesehen: -> post_nach_epilog
 - else: -> mutter_alltag
 }

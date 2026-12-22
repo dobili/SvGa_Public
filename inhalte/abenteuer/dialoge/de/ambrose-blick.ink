@@ -59,7 +59,7 @@ VAR pruittGetroffen = false
 {ambroseFehlt(): -> END}
 Ein ganzes Haus in Pappschachteln. Zu meiner Zeit brauchte man dafür zwei Fuhrwerke und einen Vetter. #sprecher:ambrose #stimmung:nachdenklich
 * [Wir hatten einen Lastwagen. #gedanke]
-    Einen Wagen ohne Pferde, der ein Haus trägt. Ich glaube dir kein Wort, und doch steht er draußen. #sprecher:ambrose #stimmung:ueberrascht
+    Einen Wagen ohne Pferde, der ein Haus trägt. Ich glaube dir kein Wort, und doch sind die Kisten hier. #sprecher:ambrose #stimmung:ueberrascht
 * [Mama packt das in einer Woche aus. #gedanke]
     Deine Mutter klingt nach jemandem, der Wort hält. Die Kisten wissen es nur noch nicht. #sprecher:ambrose #stimmung:laechelt
 * [Mir fehlt mein altes Zimmer. #gedanke]
@@ -92,8 +92,8 @@ Nur die Veranden kenne ich. Auf einer Veranda sitzt man in jedem Jahrhundert gle
 
 === blick_mapleFalls_park_skater ===
 {ambroseFehlt(): -> END}
-Ein Fluss, eine Eiche, eine Bank. So sieht ein Ort aus, an dem man in Ruhe verlieren darf. #sprecher:ambrose #stimmung:laechelt
-Und das Kind dort hat Schrammen an beiden Knien und lacht trotzdem. Donnerwetter. #sprecher:ambrose #stimmung:ueberrascht
+Ein Fluss, ein Ahorn, eine Bank. So sieht ein Ort aus, an dem man in Ruhe verlieren darf. #sprecher:ambrose #stimmung:laechelt
+Und da liegt ein Brettchen auf vier kleinen Rädern. Donnerwetter. Wer spielt denn darauf? #sprecher:ambrose #stimmung:ueberrascht
 * [Das ist ein Skateboard. #gedanke]
     Ein Brett, auf dem man fährt, statt zu denken. Ich bleibe bei meinem. #sprecher:ambrose #stimmung:lacht
 * [Ist der Fluss wie der Mississippi? #gedanke]
@@ -221,7 +221,7 @@ Hier unten liegt die Zeit in Stapeln. Jeder Jahrgang sauber gebunden, als könnt
 === blick_cedarCreek_drechslerei_spaene ===
 {ambroseFehlt(): -> END}
 Späne, eine Drehbank, halbfertige Springer. So entsteht ein Schachspiel: erst aus Holz, dann aus Geduld. #sprecher:ambrose #stimmung:laechelt
-Ich könnte dem Mann stundenlang zusehen. #sprecher:ambrose #stimmung:nachdenklich
+Hier könnte ich stundenlang zusehen. #sprecher:ambrose #stimmung:nachdenklich
 * [Der Springer ist am schwersten, oder? #gedanke]
     Gewiss. Einen Turm dreht jeder Lehrjunge. Für ein Pferdegesicht braucht es einen Meister. #sprecher:ambrose #stimmung:stolz
 * [Dein Brett ist auch aus Holz. #gedanke]
@@ -338,8 +338,8 @@ Die Maultiere sind fort, der Pfad ist geblieben. So geht es manchem von uns. #sp
     Niemand, wie mir scheint. Sie brummen und fahren von allein. Die Maultiere wären gekränkt. #sprecher:ambrose #stimmung:lacht
 * [Du bist doch auch geblieben. #gedanke]
     Eben. Der Pfad und ich, wir verstehen uns. #sprecher:ambrose #stimmung:laechelt
-* [Die Fabrik da drüben ist riesig. #gedanke]
-    Schornsteine kenne ich. Nur waren unsere kleiner, und der Himmel darüber war schwärzer. #sprecher:ambrose #stimmung:nachdenklich
+* [Hattet ihr auch Kanäle? #gedanke]
+    Den Fluss hatten wir. Er hat die Arbeit umsonst gemacht, und niemand musste graben. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_wegRivertonIronwood_bruecke_hoehe ===
@@ -349,8 +349,8 @@ So hoch über dem Wasser, und nichts wackelt. Ich gehe trotzdem in der Mitte, we
     Das weiß ich. Meine Knie wissen es noch nicht. #sprecher:ambrose #stimmung:lacht
 * [Die hält schon über hundert Jahre. #gedanke]
     Dann ist sie fast in meinem Alter. Wir alten Herrschaften halten mehr aus, als man denkt. #sprecher:ambrose #stimmung:stolz
-* [Schau mal, Schafe. #gedanke]
-    Schafe ziehen immer alle zugleich. Kein Plan, aber eine beneidenswerte Einigkeit. #sprecher:ambrose #stimmung:lacht
+* [Der Wind pfeift hier ganz schön. #gedanke]
+    Er pfeift durch mich hindurch. Seltsam, aber nicht unangenehm. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_lockport_aussen_schleuse ===
@@ -521,7 +521,7 @@ Er sagt allen dasselbe. In einem guten Hotel hätte man ihn dafür entlassen. #s
 
 === blick_siliconBay_akademie_saal ===
 {ambroseFehlt(): -> END}
-Kein einziges Brett aus Holz. Kein Klacken, kein Seufzen, kein Stuhl, der knarrt. #sprecher:ambrose #stimmung:nachdenklich
+In diesem Saal steht kein einziges Brett aus Holz. Kein Klacken, kein Seufzen, kein Stuhl, der knarrt. #sprecher:ambrose #stimmung:nachdenklich
 Und doch wird hier gespielt, sehr genau sogar. Ich muss hinsehen, ob ich will oder nicht. #sprecher:ambrose #stimmung:gebannt
 * [Dir gefällt das doch. #gedanke]
     Es zieht mich an. Ob es mir gefällt, weiß ich noch nicht. #sprecher:ambrose #stimmung:gebannt
@@ -549,7 +549,7 @@ Ah. Ein Bäcker, ein Postamt, ein Plattenladen. Hier hat die Stadt ihr altes Ges
 Zum ersten Mal seit der gläsernen Brücke weiß ich, wo ich bin. #sprecher:ambrose #stimmung:laechelt
 * [Hier ist es gemütlicher. #gedanke]
     Gemütlich heißt: Jemand hat Fehler gemacht und sie stehen lassen. Schiefe Türen, krumme Gassen. #sprecher:ambrose #stimmung:laechelt
-* [Schauen wir noch mal in den Plattenladen? #gedanke]
+* [Schauen wir in den Plattenladen? #gedanke]
     Gern. Musik auf schwarzen Scheiben, die man in der Hand halten kann. Das gefällt mir mehr als Kästen, die summen. #sprecher:ambrose #stimmung:froh
 * [Sogar hier putzt ein Roboter. #gedanke]
     Er kehrt sehr gründlich und grüßt niemanden. Unser Straßenfeger konnte beides. #sprecher:ambrose #stimmung:lacht
@@ -564,7 +564,7 @@ Ein Hafen riecht überall gleich: nach Teer, nach Fisch und nach Leuten, die bal
 * [Die Schiffe haben keine Segel. #gedanke]
     Und keine Schaufelräder. Sie liegen da wie Schuhkartons. Aber sie schwimmen, das muss man ihnen lassen. #sprecher:ambrose #stimmung:lacht
 * [Wohin fährt die Fähre? #gedanke]
-    Hinaus, wie es aussieht. Das genügt mir bei einem Schiff als Auskunft. #sprecher:ambrose #stimmung:laechelt
+    Hinaus, nehme ich an. Das genügt mir bei einem Schiff als Auskunft. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_pelikaninsel_dorf_pelikane ===
@@ -796,8 +796,8 @@ Und endlich Pferde! Ich dachte schon, ihr hättet sie alle abgeschafft. #spreche
     Jeder steht dem anderen im Weg. Aber sie stehen seit Ewigkeiten und beschweren sich nicht. #sprecher:ambrose #stimmung:lacht
 * [Kannst du reiten? #gedanke]
     Leidlich. Das Pferd und ich waren uns selten einig, wer von uns führt. #sprecher:ambrose #stimmung:lacht
-* [Da oben kreist ein Falke. #gedanke]
-    Er sieht das ganze Brett auf einmal. Darum beneide ich ihn mehr als um die Flügel. #sprecher:ambrose #stimmung:nachdenklich
+* [Ob hier Falken wohnen? #gedanke]
+    Gewiss. Von dort oben sehen sie das ganze Brett auf einmal. Darum beneide ich sie mehr als um die Flügel. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_hochebene_schule_schulbus ===
@@ -808,8 +808,8 @@ Zu meiner Zeit ging man eine Stunde zu Fuß oder blieb dumm. Die meisten gingen.
     Natürlich. Aber wer geht, kann unterwegs eine Stellung im Kopf drehen. #sprecher:ambrose #stimmung:laechelt
 * [Warst du gut in der Schule? #gedanke]
     Im Rechnen ja, im Stillsitzen nein. Mein Lehrer nannte mich einen Springer, und es war kein Lob. #sprecher:ambrose #stimmung:lacht
-* [Die werfen einen Ball in einen Korb. #gedanke]
-    Und freuen sich jedes Mal. Ein Spiel mit nur einem Zug. Erholsam, stelle ich mir vor. #sprecher:ambrose #stimmung:lacht
+* [Vor der Schule steht ein Fahnenmast. #gedanke]
+    Ganz allein und ohne Deckung. Auf dem Brett hätte ich da längst einen Bauern danebengestellt. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_summitCity_aussen_seilbahn ===
@@ -963,7 +963,7 @@ Und am Abend ein Feuer. Am Feuer wurden die besten Partien erzählt, lange bevor
 
 === blick_wegPinewoodGhost_canyonrand_kletterer ===
 {ambroseFehlt(): -> END}
-Dort hängen Leute an der Felswand. Freiwillig, an einem Faden! #sprecher:ambrose #stimmung:ueberrascht
+Dort hängt ein Seil in der Felswand. Da steigen Leute hinauf. Freiwillig, an einem Faden! #sprecher:ambrose #stimmung:ueberrascht
 Und ich dachte, ich sei am Brett waghalsig gewesen. #sprecher:ambrose #stimmung:lacht
 * [Das nennt man Klettern. #gedanke]
     Das nennt man Leichtsinn mit Ausrüstung. Aber ich sehe gern zu, das gebe ich zu. #sprecher:ambrose #stimmung:lacht
@@ -1006,7 +1006,7 @@ Damals standen hier Maultiere bis ans Ende der Straße. Heute steht nur noch {pr
 * [Es ist nur eine leere Stadt. #gedanke]
     Für dich. Für mich hängt an jedem Pfosten noch ein Hut. #sprecher:ambrose #stimmung:nachdenklich
 * [Wir gehen, wann du willst. #gedanke]
-    Noch nicht. Ich bin es diesem Ort schuldig, ihn einmal bei Tag anzusehen. #sprecher:ambrose #stimmung:friedlich
+    Noch nicht. Ich bin es diesem Ort schuldig, ihn einmal in Ruhe anzusehen. #sprecher:ambrose #stimmung:friedlich
 - -> END
 
 === blick_ghostTown_laden_kasse ===
@@ -1049,7 +1049,7 @@ Die meisten fanden Stein. Und gruben am nächsten Morgen trotzdem weiter. Das ac
 
 === blick_wegGhostCapital_seeufer_strand ===
 {ambroseFehlt(): -> END}
-Ein See, so groß, dass er sich für ein Meer hält. Und Leute, die im Sand liegen und nichts tun. #sprecher:ambrose #stimmung:friedlich
+Ein See, so groß, dass er sich für ein Meer hält. Und Schirme im Sand, unter denen man liegt und nichts tut. #sprecher:ambrose #stimmung:friedlich
 Nichtstun als Vergnügen. Das hätte ich früher lernen sollen. #sprecher:ambrose #stimmung:laechelt
 * [Dann lern es jetzt. #gedanke]
     Ich übe. Siehst du? Ich stehe hier und will gar nichts. Es geht ganz gut. #sprecher:ambrose #stimmung:friedlich
@@ -1086,10 +1086,10 @@ Und der Kaffee kommt aus einem Haus, das selbst wie ein Becher aussieht. Man wil
 === blick_capitalArena_ubahnhof_zug ===
 {ambroseFehlt(): -> END}
 Ein Bahnhof unter der Erde, und der Zug ist bemalt wie ein Zirkuswagen. #sprecher:ambrose #stimmung:ueberrascht
-Und zwischen den Pfeilern spielen sie Schach, mit Kreide und Klapptischen. Das ist das Schönste, was ich in dieser Stadt gesehen habe. #sprecher:ambrose #stimmung:froh
+Und zwischen den Pfeilern stehen Schachbretter auf Klapptischen. Das ist das Schönste, was ich in dieser Stadt gesehen habe. #sprecher:ambrose #stimmung:froh
 * [Fast wie ein Kaffeehaus. #gedanke]
     Besser. Im Kaffeehaus spielte man, um gesehen zu werden. Hier spielt man, obwohl es keiner sieht. #sprecher:ambrose #stimmung:friedlich
-* [Die spielen irre schnell. #gedanke]
+* [Hier wird irre schnell gespielt. #gedanke]
     Ein Zug in einem Atemzug. Meine Gegner hätten in der Zeit ihre Brille geputzt. #sprecher:ambrose #stimmung:lacht
 * [Hier unten hallt alles. #gedanke]
     Dann klingt jeder Zug wie ein Paukenschlag. So sollte es immer sein. #sprecher:ambrose #stimmung:froh
@@ -1488,8 +1488,8 @@ Eine Garküche auf Rädern. Sie kommt zu den Hungrigen, statt auf sie zu warten.
     Bei uns schob man einen Karren mit Austern durch die Gassen. Der Gedanke ist derselbe, nur der Karren ist gewachsen. #sprecher:ambrose #stimmung:lacht
 * [Was würdest du essen? #gedanke]
     Alles, was dampft. Ich habe hundertsechzig Jahre Appetit aufgespart. #sprecher:ambrose #stimmung:froh
-* [Die Schlange ist lang. #gedanke]
-    Ein gutes Zeichen. Vor einer schlechten Küche steht niemand an. #sprecher:ambrose #stimmung:laechelt
+* [Es riecht bis auf die Straße. #gedanke]
+    Ein gutes Zeichen. Eine schlechte Küche hält das Fenster zu. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_portDelacroix_aussen_rohbau ===

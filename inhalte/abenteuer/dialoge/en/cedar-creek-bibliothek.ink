@@ -468,7 +468,7 @@ Dex is coming, Juno's coming, Mrs. Okafor is keeping an eye on us. Are you comin
 - nadelIronwood > 0: -> zwillinge_d
 - nadelRiverton > 0: -> zwillinge_c
 - else:
-    The twins are sitting outside on the steps. In here it's quiet. #sprecher:erzaehler
+    The twins are having a contest to see who can whisper more quietly. Neither gives in. #sprecher:erzaehler
     -> END
 }
 
@@ -590,6 +590,6 @@ Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stim
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === okafor_unterwegs ===
-{ablauf == "nacht": Mrs. Okafor is still sitting outside on her usual bench, her book closed, looking up at the dark windows of the library.|Mrs. Okafor sits outside on her usual bench, a book in her lap, and only briefly looks up.} #sprecher:erzaehler
+{ablauf == "nacht": Mrs. Okafor is still sitting outside on her usual bench, her book closed, looking up at the dark windows of the library.|Mrs. Okafor sits outside on a bench, a book in her lap, and only briefly looks up.} #sprecher:erzaehler
 {ablauf == "nacht":The books are already asleep. I never quite am.|Inside, anyone can find me. Out here, only those who are looking.} #sprecher:okafor #stimmung:laechelt
 -> END

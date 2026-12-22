@@ -24,6 +24,7 @@ VAR abschiedGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR hierKarte = ""
 
 === boateng ===
 {not amplatz: -> boateng_unterwegs}
@@ -147,6 +148,6 @@ Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === boateng_unterwegs ===
 // S3 (9.12.2026): Der Wäschekorb (cc4Waeschekorb) steht rechts neben der grünen Bank.
-{ablauf == "nacht": Mr. Boateng sitzt noch auf der grünen Bank am Bahnsteig. Die Fenster des Waschsalons sind dunkel.|Mr. Boateng sitzt auf der grünen Bank am Bahnsteig, den Wäschekorb neben sich, und sieht den Gleisen nach.} #sprecher:erzaehler
-Die Maschinen haben Feierabend. Ich auch, ein bisschen. #sprecher:boateng #stimmung:laechelt
+{hierKarte == "cedarCreek.bibliothek":Mr. Boateng sitzt im Lesesaal vor einer aufgeschlagenen Zeitung und hat die Augen zu.|{ablauf == "nacht": Mr. Boateng sitzt noch auf der grünen Bank am Bahnsteig. Die Fenster des Waschsalons sind dunkel.|Mr. Boateng sitzt auf der grünen Bank am Bahnsteig, den Wäschekorb neben sich, und sieht den Gleisen nach.}} #sprecher:erzaehler
+{hierKarte == "cedarCreek.bibliothek":Mittagspause. Hier schleudert wenigstens nichts.|Die Maschinen haben Feierabend. Ich auch, ein bisschen.} #sprecher:boateng #stimmung:laechelt
 -> END

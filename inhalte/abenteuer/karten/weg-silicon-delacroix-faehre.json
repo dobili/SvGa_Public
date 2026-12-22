@@ -7687,7 +7687,7 @@
      "id": 22,
      "name": "delfin",
      "type": "tier",
-     "x": 384,
+     "x": 400,
      "y": 864,
      "width": 16,
      "height": 16,
@@ -7697,12 +7697,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "24,58"
+       "value": "25,58"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "24,47"
+       "value": "25,47"
       },
       {
        "name": "verhalten",

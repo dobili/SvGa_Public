@@ -4863,7 +4863,13 @@
     "nova": {
       "orte": ["capitalArena", "crossroads", "riverton", "siliconBay"],
       "folgt_geschichte": true,
-      "questorte": ["crossroads.raststaette"]
+      "questorte": ["crossroads.raststaette"],
+      "fest_auf": [
+        {
+          "wenn": "epilogGesehen",
+          "karte": "siliconBay.kellerclub"
+        }
+      ]
     },
     "odette": {
       "ort": "wegGhostCapital",
@@ -6516,6 +6522,12 @@
           "art": "schlaf",
           "von": 23,
           "bis": 2
+        }
+      ],
+      "fest_auf": [
+        {
+          "wenn": "epilogGesehen",
+          "karte": "siliconBay.kellerclub"
         }
       ]
     },

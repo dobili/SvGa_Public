@@ -94,3 +94,17 @@ def test_umriss_bleibt_im_schnee_nur_mit_dach_umriss():
     assert fertig[0] == fertig[3] == dunkel
     assert fertig[4] == (214, 213, 211, 255)
     assert B.katalog()["rv5Wasserturm"]["dach_umriss"] is True
+
+
+def test_heller_dachstreifen_unterbricht_den_umriss_nicht():
+    """Wohnwagen Riverton (22.12.2026): Der helle Dachstreifen reicht bis an den Rand, dort riss der dunkle
+    Umriss ab. Zwischen zwei dunklen Randpixeln schließt er sich, das helle Ende unten bleibt Schnee;
+    gleiche Farben wie in winterumriss.test.ts."""
+    from pipeline.abenteuer.schneeflaechen import flaechenschnee, umriss_bewahrt
+
+    dunkel, spaeter, hell = (58, 58, 80, 255), (40, 40, 60, 255), (200, 200, 210, 255)
+    alt = [dunkel, hell, hell, spaeter, hell, hell]
+    neu = flaechenschnee(1, 6, alt, [[0, 0, 1, 6]])
+    fertig = umriss_bewahrt(1, 6, alt, neu)
+    assert fertig[:4] == [dunkel, dunkel, spaeter, spaeter]
+    assert fertig[4:] == neu[4:]

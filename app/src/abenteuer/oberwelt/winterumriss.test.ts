@@ -30,6 +30,27 @@ describe("Dachumriss im Schnee (Wasserturm Riverton, 22.12.2026)", () => {
     expect(pixel(d, 0)).not.toEqual(DUNKEL);
   });
 
+  it("schließt die Lücke am hellen Dachstreifen (Wohnwagen), das helle Ende bleibt Schnee", () => {
+    const spaeter = [40, 40, 60, 255];
+    const hell = [200, 200, 210, 255];
+    const d = Uint8ClampedArray.from([DUNKEL, hell, hell, spaeter, hell, hell].flat());
+    faerbeDaten("haus", "winter", d, 1, 6, { dach: [[0, 0, 1, 6]], umriss: true });
+    expect([0, 1, 2, 3].map((i) => pixel(d, i))).toEqual([DUNKEL, DUNKEL, spaeter, spaeter]);
+    expect(pixel(d, 4)).not.toEqual(spaeter);
+    expect(pixel(d, 4)).toEqual(pixel(d, 5));
+  });
+
+  it("macht den Rand im feinen Bild nicht doppelt dick (Talstation)", () => {
+    // 4 × 6 bei fein 2: äußere Reihe dunkel, darunter hell; die zweite Reihe ist keine Lücke
+    const hell = [200, 200, 210, 255];
+    const leer = [0, 0, 0, 0];
+    const reihe = (p: number[]) => [p, p, p, p].flat();
+    const d = Uint8ClampedArray.from([leer, DUNKEL, hell, hell, hell, hell].flatMap(reihe));
+    faerbeDaten("haus", "winter", d, 4, 6, { dach: [[0, 0, 4, 6]], umriss: true, fein: 2 });
+    expect(pixel(d, 5)).toEqual(DUNKEL);
+    expect(pixel(d, 9)).not.toEqual(DUNKEL);
+  });
+
   it("winterangaben nennt nur gesetzte Felder", () => {
     const grund = { quelle: "", breite: 48, hoehe: 112, kollision: true };
     expect(winterangaben(grund)).toEqual({});

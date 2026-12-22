@@ -144,3 +144,20 @@ def test_treppenfeld_im_weg_bleibt_flach():
     assert _schlicht(auftrag, (3, 4), [(0, 1, "nadelstreu")])
     assert not _schlicht(auftrag, (3, 3), [(0, 1, "nadelstreu")])
     assert not _schlicht(auftrag, (3, 4), [(0, 1, "nadelstreu"), (1, 0, "gras")])
+
+
+@pytest.mark.parametrize(("moebel", "streifen"), [("wc8Trittstein", False), ("wc11HolzbrueckeQuer", True)])
+def test_furt_hat_keine_uferkacheln_eine_bruecke_schon(moebel, streifen):
+    """Durchsicht Akt 1, 22.12.2026, Fund 16: grüne Streifen quer über den Weg im Zedernwald."""
+    szene = {
+        "art": "aussen",
+        "bruecken": ["h"],
+        "boeden": {"e": "erde", "n": "nadelstreu"},
+        "raster": ["nneenn", "~~hh~~", "~~hh~~", "nneenn"],
+        "objekte": [{"moebel": moebel, "feld": [x, y]} for x in (2, 3) for y in (1, 2)],
+    }
+    bild, gezeichnet = _karte({**szene, "raster": ["nneenn", "~~~~~~", "~~~~~~", "nneenn"]})
+    gras = Image.new("RGBA", (2 * K, 6), FARBEN["gras"])  # Grasrand der Uferkachel
+    bild.paste(gras, (2 * K, K))
+    weiche_raender(bild, szene, gezeichnet, {**BOEDEN, "nadelstreu": {}}, _kachel)
+    assert (FARBEN["gras"] in _farben(bild, (2, 1))) is streifen

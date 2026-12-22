@@ -183,6 +183,10 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N3538. **Briefe nach dem Epilog (0.4.18, nur Beta):** Hast du eine Person schon besucht, bevor
       du ihren Brief liest, bleibt die Aufgabe nicht mehr offen. Hing sie bei dir schon, löst sie
       sich beim Betreten der nächsten Karte.
+- [ ] N3539. **Große Tiere in echter Größe (0.4.18, nur Beta, dein Wunsch):** Kühe, Pferde, Bisons,
+      Pony, Hirsch, Reh, Robbe, Alligator, Delfin, Pelikan und Schwan. Gut zu sehen auf der Weide an
+      der Landstraße und in Crossroads. Durch die hinteren Tiere einer Gruppe kannst du noch
+      hindurchlaufen, und beim Ausweichen überlappen sie sich manchmal; beides ist in Arbeit.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß

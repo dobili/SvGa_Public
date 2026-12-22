@@ -721,7 +721,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "sagt",
@@ -759,7 +759,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "sagt",
@@ -797,7 +797,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "rolle",
@@ -830,7 +830,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "sagt",
@@ -868,7 +868,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "rolle",

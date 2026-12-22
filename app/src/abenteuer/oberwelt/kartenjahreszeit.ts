@@ -18,7 +18,7 @@
  * Rolle im Gesamtbild: reine Logik für weltdaten.ts und useWeltladen.ts, ohne Phaser.
  */
 import { erfuellt } from "../regeln/bedingung";
-import { jahreszeitDer, type Jahreszeit } from "./jahreszeitfarben";
+import { HALLENSCHNEE, jahreszeitDer, type Jahreszeit } from "./jahreszeitfarben";
 
 /** Dialogvariable mit dem Wetter der letzten Außenkarte. */
 export const WETTER = "wetter";
@@ -28,6 +28,8 @@ export type Wetter = "schnee" | "regen" | "";
 /** Was diese Regel von einer Karte in orte.json liest. */
 export interface Jahreszeitangabe {
   readonly jahreszeit_zustaende?: Readonly<Record<string, Jahreszeit>>;
+  /** Innenraum ohne Wände (Pavillon von Riverton): Die Jahreszeit gilt nur für den Hintergrund. */
+  readonly offen?: boolean;
 }
 
 /** Blumen und Pilze (nicht der Pilzkiosk) blühen in keinem Winter (winter.py, BLUEHT). */
@@ -114,6 +116,14 @@ export function mitJahreszeit<T extends object>(karte: T, jahreszeit: Jahreszeit
   };
 }
 
+/** Eine offene Halle im Schnee trägt nur HALLENSCHNEE, keine Jahreszeit (sonst schneite es darin). */
+function halleMit<T extends object>(karte: T, jahreszeit: Jahreszeit | null): T {
+  if (jahreszeit !== "winter") return karte;
+  const { properties = [] } = karte as { properties?: readonly Eigenschaft[] };
+  const schnee = { name: HALLENSCHNEE, type: "bool", value: true };
+  return { ...karte, properties: [...properties, schnee] };
+}
+
 /**
  * Pfad des Hintergrunds: grafik/karten/<kennung>[-<zustand>][.<jahreszeit>].png; die Jahreszeit
  * nur, wenn der Stand sie vorgibt und sie von der eigenen der Szene abweicht.
@@ -143,6 +153,9 @@ export function wetterDer(jahreszeit: Jahreszeit | null, teilchen: string | null
  * Die geladene Tiled-Karte einer Fassung in der Jahreszeit nach dem Stand und der Pfad ihres
  * Hintergrunds (für weltdaten.ts). Beispiel: Riverton, Fassung „tische-kaputt“, nach dem Kauf →
  * Karte mit jahreszeit = winter, Hintergrund riverton.aussen-tische-kaputt.winter.png.
+ * Sonderfall offene Halle (`offen`): Nur der Hintergrund wechselt. Unter dem Dach schneit es nicht,
+ * und Topfpflanzen und Möbel bleiben, wie sie sind (Abstimmung mit S3, 22.12.2026); im Schnee
+ * verschneit dazu der Rasen in den Bildern der Geländer (HALLENSCHNEE, jahreszeitfarben.ts).
  */
 export function jahreszeitlich<T extends object>(
   geladen: T,
@@ -153,7 +166,7 @@ export function jahreszeitlich<T extends object>(
 ): { readonly karte: T; readonly hintergrund: string } {
   const vorgabe = jahreszeitvorgabe(angabe, variablen);
   return {
-    karte: mitJahreszeit(geladen, vorgabe),
+    karte: angabe.offen ? halleMit(geladen, vorgabe) : mitJahreszeit(geladen, vorgabe),
     hintergrund: hintergrundpfad(kennung, zustand, vorgabe, jahreszeitDer(geladen)),
   };
 }

@@ -31,7 +31,7 @@ def test_dunmore_auf_der_bank():
     assert platz is False
     werte = {"amplatz": platz, "ablauf": "freizeit", "tageszeit": "abend"}
     gesagt = " ".join(fassung(fluss.zeilen[i].text, werte) for i in gesagte_zeilen(fluss, start, werte))
-    assert "Stammbank" in gesagt and "Späne auf dem Boden" not in gesagt
+    assert "draußen auf einer Bank" in gesagt and "Späne auf dem Boden" not in gesagt
     arbeit = next(b for b in welt.ablauf["dunmore"]["bloecke"] if b["art"] == "arbeit")
     assert _gespraech(welt, dialoge, "dunmore", arbeit)[5] is True
 

@@ -88,6 +88,6 @@ Still needs pieces, though. #sprecher:dunmore #stimmung:nachdenklich
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dunmore_unterwegs ===
-{ablauf == "nacht": Mr. Dunmore is still sitting on his usual bench by the meadow. A knight without a mane pokes out of his apron pocket.|Mr. Dunmore sits on his usual bench by the meadow, whittling a leftover piece of maple with his pocketknife. Wood curls fall into the grass.} #sprecher:erzaehler
-Closing time. The lathe needs a rest now and then too. I don't, but it does. #sprecher:dunmore #stimmung:laechelt
+{ablauf == "nacht": Mr. Dunmore is still sitting on his usual bench by the meadow. A knight without a mane pokes out of his apron pocket.|Mr. Dunmore sits outside on a bench, whittling a leftover piece of maple with his pocketknife. Wood curls fall on his shoes.} #sprecher:erzaehler
+The lathe needs a rest now and then too. I don't, but it does. #sprecher:dunmore #stimmung:laechelt
 -> END

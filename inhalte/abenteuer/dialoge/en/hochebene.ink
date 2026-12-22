@@ -408,7 +408,7 @@ Kira comes running across the yard, a stack of painted diplomas in her hands. #s
     In the evening I don't calculate. I look. Tomorrow morning at the school. #sprecher:annek #stimmung:laechelt
 - else:
     {annekGetroffen:Annek|A woman in a tracksuit jacket} is standing in the gym, picking the balls up off the floor. #sprecher:erzaehler
-    Back out by the stone tables in a minute. Balls first, then fractions. #sprecher:annek #stimmung:laechelt
+    The stone tables won't run away. Balls first, then fractions. #sprecher:annek #stimmung:laechelt
 }
 -> END
 

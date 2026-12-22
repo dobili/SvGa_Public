@@ -80,6 +80,12 @@ GEPRUEFT: dict[str, str] = {
         "Kade sitzt laut Tagesablauf von 6 bis 18 Uhr an seinem Tisch in der Halle (Spieltest "
         "9.12.2026, streng-0175-akt4 Nr. 33)."
     ),
+    "schwenk:juno:maple-falls-aussen.schultuer": (
+        "Bis zum ersten Treffen hält fest_auf sie vor der Schule, zu jeder Stunde (D8, 22.12.2026)."
+    ),
+    "schwenk:juno:maple-falls-clubraum.victor_ambrose": (
+        "Vom Clubbeitritt bis zum Aufbruch hält fest_auf sie im Clubraum, zu jeder Stunde (D8, 22.12.2026)."
+    ),
     "schwenk:harlan:riverton-pavillon.slick_clubkampf": (
         "Der Schwenk gilt harlanPavillon, dem Zuschauer am Geländer (eigene Figur mit Bedingung, ohne "
         "Tagesablauf), nicht Harlan in der Bahnhofshalle."

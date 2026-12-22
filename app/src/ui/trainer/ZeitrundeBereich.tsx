@@ -27,6 +27,7 @@ import {
   serieNach,
   seriePausiert,
   tagesaufgabe,
+  tagesschluessel,
   zeitrundeRestSekunden,
   zeitrundeVorbei,
   ZEITRUNDE_AUFGABEN,
@@ -39,6 +40,8 @@ import { Knopfsymbol } from "../komponenten/bausteine/Knopfsymbol";
 import { NeueRekorde } from "../komponenten/rekorde/NeueRekorde";
 import { aendereMitRekorden } from "../komponenten/rekorde/useRekordpruefung";
 import { useDaten } from "../komponenten/bausteine/useDaten";
+import { TagesaufgabeTeilen } from "../komponenten/teilen/TagesaufgabeTeilen";
+import { taktikFrei } from "../komponenten/teilen/taktikherausforderung";
 import { Taktikaufgabe } from "./Taktikaufgabe";
 import { useJetzt } from "./usePlanstand";
 import { useFreieRunde } from "./useFreieRunde";
@@ -206,7 +209,11 @@ export function Tagesaufgabe({
   };
   if (daten.art === "laedt") return <p className="lade">…</p>;
   if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
-  const leichte = daten.wert.aufgaben.filter((a) => a.schwierigkeit <= ZWEITLEICHTESTE_STUFE);
+  // Nur freie Aufgaben (Lichess): Alle haben an einem Tag dieselbe und dürfen sie teilen (E7).
+  const leichte = daten.wert.aufgaben.filter(
+    (a) => a.schwierigkeit <= ZWEITLEICHTESTE_STUFE && taktikFrei(a),
+  );
+  const heuteGeloest = fertig || serie.letzterTag === tagesschluessel(heute);
   const aufgabe = tagesaufgabe(leichte, heute);
   return (
     <div className="trainerrunde" data-testid="tagesaufgabe">
@@ -222,7 +229,10 @@ export function Tagesaufgabe({
       ) : (
         <p className="hinweis">{t("trainer.keineAufgaben")}</p>
       )}
-      {fertig && <p className="meldung">{t("kurzplan.tagFertig")}</p>}
+      {heuteGeloest && <p className="meldung">{t("kurzplan.tagFertig")}</p>}
+      {heuteGeloest && aufgabe && (
+        <TagesaufgabeTeilen aufgabe={aufgabe} serie={geltendeSerie(serie)} />
+      )}
       <NeueRekorde neue={neue} />
       <button type="button" className="knopf-link" onClick={zurueck}>
         {zurueckText}

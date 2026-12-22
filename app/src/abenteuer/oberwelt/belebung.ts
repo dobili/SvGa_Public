@@ -31,7 +31,7 @@ export { streuwert } from "./statistenwahl";
  * „arbeit“ (Abendfotos, 1.12.2026): Wer tagsüber arbeitet (Bauarbeiter, Briefträgerin,
  * Marktstand, Landvermesser, Schulklasse), hat um 18 Uhr Feierabend; „tag“ reicht bis 22 Uhr.
  */
-export type Tageszeit = "morgen" | "tag" | "arbeit" | "abend" | "nacht" | "immer";
+export type Tageszeit = "morgen" | "tag" | "kinder" | "arbeit" | "abend" | "nacht" | "immer";
 
 /** Verhalten eines Tiers (Dokument 16, Abschnitt 5.1). */
 export type Tierverhalten =
@@ -83,6 +83,8 @@ export interface Belebung {
   readonly standbild?: string;
   /** Laufweg mit mehreren Punkten (laufweg.ts, `weg`, `wegart`, `halt`); fehlt: von ↔ bis. */
   readonly weg?: Mehrpunktweg;
+  /** Folgendes Tier bleibt zwischen `von` und `bis` (Hund auf dem Gehweg, Befund N5, 22.12.2026). */
+  readonly revier?: boolean;
 }
 
 const VERHALTEN: readonly Tierverhalten[] = [
@@ -98,7 +100,15 @@ const VERHALTEN: readonly Tierverhalten[] = [
   "grasen",
   "liegen",
 ];
-const TAGESZEITEN: readonly Tageszeit[] = ["morgen", "tag", "arbeit", "abend", "nacht", "immer"];
+const TAGESZEITEN: readonly Tageszeit[] = [
+  "morgen",
+  "tag",
+  "kinder",
+  "arbeit",
+  "abend",
+  "nacht",
+  "immer",
+];
 const KACHEL = 16;
 
 interface Tiledobjekt {
@@ -159,6 +169,7 @@ function alsBelebung(o: Tiledobjekt): Belebung | null {
     ...(haltung ? { haltung } : {}),
     ...(standbild ? { standbild } : {}),
     ...(weg ? { weg } : {}),
+    ...(o.type === "tier" && eigenschaft(o, "revier") === "ja" ? { revier: true } : {}),
   };
 }
 
@@ -204,6 +215,9 @@ export function liesBelebung(karte: object): Belebung[] {
 const STUNDEN: Readonly<Record<Exclude<Tageszeit, "immer">, readonly [number, number]>> = {
   morgen: [5, 12],
   tag: [6, 22],
+  // Kinder (Befund D7, 22.12.2026): Um 6 Uhr spielten sie im Dunkeln auf dem Spielplatz. Ende wie in
+  // den Tagesabläufen, wo Kinder ab 21 Uhr zu Hause sind.
+  kinder: [8, 21],
   // Feierabend wie in den Tagesabläufen (tagesablaeufe.json: ab 16 Uhr gehen die ersten).
   arbeit: [6, 18],
   abend: [16, 24],

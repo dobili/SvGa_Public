@@ -524,7 +524,7 @@ Langsam, Zug um Zug, gegen etwas, das nie zögert. #sprecher:erzaehler
     -> END
 
 === victor_weg ===
-Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. #sprecher:erzaehler #musik:victor
+Erst als {rv_er} wieder auf das Tablet sieht, hörst du Ambrose wieder. #sprecher:erzaehler #musik:victor
 {rv_Er} hält den Kopf wie er. Ein wenig schief – wenn er rechnet. #sprecher:ambrose #stimmung:nachdenklich
 * [„Wie wer?“]
     Keine Antwort. #sprecher:erzaehler #pause:2
@@ -624,7 +624,7 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
     Ein schmaler Waldweg führt zwischen die Zedern. Für heute ist es zu spät, nimm lieber den Bus. #sprecher:erzaehler
     -> END
 - aufbruchRivertonGesehen:
-    Der Waldweg nach Riverton. Juno läuft schon ein Stück voraus. #sprecher:erzaehler
+    Der Waldweg nach Riverton.{junoDabei(): Juno läuft schon ein Stück voraus.} #sprecher:erzaehler
     -> END
 }
 // Runde 11 (Roman, Kapitel 17, Szene 26): Oktober; Juno zeigt jeden Tag dasselbe Foto (die Reihe

@@ -81,6 +81,16 @@ VAR tageszeit = "tag"
 VAR amplatz = true
 VAR reiheTheoFehlerfrei = false
 
+// Nach dem Epilog ist Dr. Lin im Kellerclub, bis er geschafft ist (tagesablaeufe.json, fest_auf). Wer sie
+// für eine Revanche hier sucht, erfährt beim Betreten einmal, wo sie ist (orte.json `eingang`).
+VAR linZettelGesehen = false
+
+=== lin_zettel ===
+~ linZettelGesehen = true
+Durch die Glaswand leuchten die Bildschirme, aber Dr. Lins Schreibtisch ist leer. #sprecher:erzaehler #schwenk:19,13
+Auf dem Tisch liegt ein Zettel in ihrer Schrift: „Ich unterrichte unten am Hafen, im Laden mit dem Schild ‚Bald geöffnet‘. Revanchen später wieder hier. E. L.“ #sprecher:erzaehler #schwenk:held
+-> END
+
 // ---------------------------------------------------------------- Dr. Lin
 
 === lin ===

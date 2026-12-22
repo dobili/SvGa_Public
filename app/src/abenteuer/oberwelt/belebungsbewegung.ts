@@ -253,12 +253,15 @@ function geheZu(b: Bewegung, ziel: Feld, weite: number): boolean {
   return abstand(b, ziel) <= ANGEKOMMEN;
 }
 
-/** Folgen (Hund, Katze): nachlaufen, wenn der Held nah ist, aber nur ein paar Kacheln. */
-function folge(b: Bewegung, u: Umgebung): void {
+/** Folgen (Hund, Katze): nachlaufen, wenn der Held nah ist, aber nur ein paar Kacheln (`revier`: darin). */
+function folge(b: Bewegung, v: Belebung, u: Umgebung): void {
   const weit = abstand(b, u.held);
   if (weit > FOLGEN_NEU_AB) b.gefolgt = 0;
   const soll = weit < FOLGEN_AB && weit > FOLGEN_ABSTAND && b.gefolgt < FOLGEN_HOECHSTENS;
-  b.ziel = soll ? { x: Math.round(u.held.x), y: Math.round(u.held.y) } : null;
+  const innen = (z: number, a: number, e: number) =>
+    v.revier ? Math.min(Math.max(z, Math.min(a, e)), Math.max(a, e)) : z;
+  const zu = { x: innen(u.held.x, v.von.x, v.bis.x), y: innen(u.held.y, v.von.y, v.bis.y) };
+  b.ziel = soll ? { x: Math.round(zu.x), y: Math.round(zu.y) } : null;
 }
 
 /** Scheu: Kommt der Held zu nah, wegfliegen (fliegen) oder weglaufen (ausweichen, flitzen). */
@@ -280,7 +283,7 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
   const g = gangartVon(v);
   if (b.durchlass) b.durchlass = Math.max(0, b.durchlass - dt);
   if (fliegtAuf(v) && auffliegen(b, dt, u, v.verhalten === "fliegen")) return; // auffliegen.ts, B22
-  if (v.typ === "tier" && v.verhalten === "folgen") folge(b, u);
+  if (v.typ === "tier" && v.verhalten === "folgen") folge(b, v, u);
   else scheue(b, v, g, u);
   // Auch mitten im Gehen: Lief ein Statist beim Ansprechen schon, ging er weiter, und seine
   // Sprechblase schloss sich mitten im Satz (Statist im Bergladen, 20.11.2026; auf langsamen

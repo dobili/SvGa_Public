@@ -81,6 +81,22 @@ describe("Jahreszeit nach dem Stand", () => {
     expect(w.hintergrund).toBe("grafik/karten/riverton.aussen.winter.png");
   });
 
+  it("offene Halle: Schnee nur im Hintergrund, keine Flocken und keine umgefärbten Möbel", () => {
+    const karte = {
+      properties: [],
+      layers: [{ objects: [{ name: "rvBlumentopf", type: "moebel" }] }],
+    };
+    const pavillon = { ...RIVERTON, offen: true };
+    const w = jahreszeitlich(karte, pavillon, { kaufGesehen: true }, "riverton.pavillon", "montag");
+    expect(w.karte.layers).toBe(karte.layers); // Topfpflanzen bleiben
+    expect(w.karte.properties).toEqual([{ name: "hallenschnee", type: "bool", value: true }]);
+    expect(jahreszeitDer(w.karte)).toBeNull(); // danach richten sich Schnee und Farben (szene.ts)
+    expect(w.hintergrund).toBe("grafik/karten/riverton.pavillon-montag.winter.png");
+    const sommer = jahreszeitlich(karte, pavillon, {}, "riverton.pavillon", null);
+    expect(sommer.hintergrund).toBe("grafik/karten/riverton.pavillon.png");
+    expect(sommer.karte).toBe(karte);
+  });
+
   it("Wetter für Ink: Schnee vor Regen", () => {
     expect(wetterDer("winter", "regen")).toBe("schnee");
     expect(wetterDer(null, "regen")).toBe("regen");

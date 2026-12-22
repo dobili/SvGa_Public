@@ -35,8 +35,9 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
   // Bus in Cedar Creek (Befund des Autors zu 0.4.2, 19.12.2026): Coach und Sam warten unsichtbar
   // im Bus (auftritt.wartet), deshalb setzt gehweg.py den Helden auch an den Karteneingang. Dort
   // beginnt team_kommt nie (Start an Haltestelle, Plakat oder bei Mr. Kettering); nur von dort aus
-  // laufen beide auf dem schmalen Zedernpfad nebeneinander.
-  "ueberlappt:cedar-creek-aussen:690:coachCedar+samCedar":
+  // laufen beide auf dem schmalen Zedernpfad nebeneinander. Schlüssel mit Knoten statt Zeile
+  // (22.12.2026): Zwei neue Zeilen darüber machten die Ausnahme sonst ungültig.
+  "ueberlappt:cedar-creek-aussen:team_kommt:coachCedar+samCedar":
     "Lage unmöglich: team_kommt startet nie am Karteneingang",
 };
 /** Höchstens so viele offene Befunde (Verfahren „neu“); Stand 7.12.2026: 0 (alt: 84). */
@@ -121,7 +122,7 @@ function meldeUeberlappungen(faelle: readonly Fall[], ort: string, alle: Map<str
     for (let j = i + 1; j < faelle.length; j++) {
       const [a, b] = [faelle[i] as Fall, faelle[j] as Fall];
       if (a.m.wer === b.m.wer || !ueberlappen(a.gang, b.gang, a.ab, b.ab)) continue;
-      const schluessel = `ueberlappt:${a.m.datei}:${a.m.zeile}:${a.m.wer}+${b.m.wer}`;
+      const schluessel = `ueberlappt:${a.m.datei}:${a.m.knoten}:${a.m.wer}+${b.m.wer}`;
       if (!alle.has(schluessel)) alle.set(schluessel, { art: "ueberlappt", schluessel, text: ort });
     }
   }

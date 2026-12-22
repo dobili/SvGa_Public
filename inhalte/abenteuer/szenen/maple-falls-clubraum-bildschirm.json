@@ -978,7 +978,7 @@
       "feld": [11, 8],
       "eigenschaften": {
         "tun": "sitzt am Tisch und stellt die Figuren auf",
-        "wann": "tag",
+        "wann": "kinder",
         "sagt": "statist.mapleFalls.clubraum.schuelerin",
         "bild": "statist-07",
         "sitzt": "rechts"
@@ -1015,6 +1015,7 @@
       "eigenschaften": {
         "von": "20,8",
         "bis": "20,8",
+        "wann": "tag",
         "tun": "sitzt bei Carla am Brett und zählt Angreifer",
         "sitzt": "links"
       }
@@ -1026,6 +1027,7 @@
       "eigenschaften": {
         "von": "19,9",
         "bis": "19,9",
+        "wann": "tag",
         "tun": "steht am Tisch und zählt mit dem Finger mit",
         "blick": "oben"
       }

@@ -63,6 +63,9 @@ VAR zuegeMapleFallsErsteLektion = 0
 // Unter so vielen Zügen des Helden gilt die erste Partie als kurz (Nachgespräch, R2).
 CONST KURZE_PARTIE = 12
 VAR reiheSamBestanden = false
+// Partien gegen Sam (begegnungen.json mapleFalls.samPartie): Vorher lässt er niemanden an den Coach.
+VAR siegeMapleFallsSamPartie = 0
+VAR remisMapleFallsSamPartie = 0
 VAR reiheJunoBestanden = false
 VAR nadelMapleFalls = 0
 VAR endeAkt1Gesehen = false
@@ -560,6 +563,7 @@ Von unten aus dem Wohnzimmer ruft Mama: „{held}? Die Pizza ist warm! Und bring
 {
 - not clubBeigetreten: Die Schule, Kind. Das Schachteam wartet, und ich werde nicht jünger. #sprecher:ambrose #stimmung:laechelt
 - not (reiheSamBestanden and reiheJunoBestanden): Erst die Stellungen, die deine Mitspieler dir vorlegen. Wer das Rätsel scheut, scheut auch den Gegner. #sprecher:ambrose #stimmung:nachdenklich
+- nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: Erst der Junge am Fenster, dann die Trainerin. So viel Ordnung muss sein. #sprecher:ambrose #stimmung:laechelt
 - nadelMapleFalls == 0: Die Trainerin wartet. #sprecher:ambrose #stimmung:laechelt
 - not kenntHale: Eine Nadel am Kragen. Früher gab es dafür Wein, für dich gibt es Limonade. #sprecher:ambrose #stimmung:lacht
 - endeAkt1Gesehen and not ankunftRivertonGesehen: Riverton, Kind. Der Waldweg fängt am Steg an, und deine Freundin hat den Rucksack schon auf. #sprecher:ambrose #stimmung:laechelt

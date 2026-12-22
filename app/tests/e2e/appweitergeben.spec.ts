@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { oeffneEinstellungsseite, oeffneProfil, starteImBrowser } from "./hilfen";
 
 const ADRESSE = "https://schach-von-grund-auf.com/installieren/";
-const SATZ = "Lern Schach mit mir! Die kostenlose App zum Buch „Schach von Grund auf“:";
+const SATZ = "Lern Schach mit mir! Die kostenlose App „Schach von Grund auf“:";
 
 /** Öffnet das Blatt über den Knopf im Profil. */
 async function oeffneBlatt(page: Page) {
@@ -92,4 +92,30 @@ test("App weitergeben: auch unter Einstellungen › Über die App", async ({ pag
   await oeffneEinstellungsseite(page, "Über die App");
   await page.getByTestId("app-weitergeben").click();
   await expect(page.getByTestId("weitergeben-blatt").getByTestId("qr-bild")).toBeVisible();
+});
+
+test("die App aus dem Store gibt ihre Store-Seite weiter, nicht die kostenlose Webseite", async ({
+  page,
+}) => {
+  await starteImBrowser(page);
+  await page.goto("/app/?fassung=buch");
+  await oeffneProfil(page);
+  await page.getByTestId("app-weitergeben").first().click();
+  await expect(page.getByTestId("weitergeben-adresse")).toHaveText(
+    "https://play.google.com/store/apps/details?id=com.schachvongrundauf.app",
+  );
+});
+
+test("Trainingsseiten: Link zur Startseite auf der Webseite, nicht in der App aus dem Store", async ({
+  page,
+}) => {
+  await page.goto("/training/");
+  const startseite = page.locator('footer a[href="/"]');
+  await expect(startseite).toHaveCount(1);
+  await starteImBrowser(page);
+  await page.goto("/app/?fassung=buch");
+  await oeffneProfil(page);
+  await page.goto("/training/");
+  await expect(page.locator('footer a[href="/app/"]')).toBeVisible();
+  await expect(startseite).toHaveCount(0);
 });

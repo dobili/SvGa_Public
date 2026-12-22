@@ -1597,7 +1597,7 @@
       "feld": [51, 34],
       "eigenschaften": {
         "tun": "spielt Ball auf dem Spielplatz",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "50,37",
         "bis": "53,37",
         "sagt": "statist.mapleFalls.aussen.kindMitBall"
@@ -1664,7 +1664,7 @@
       "feld": [49, 24],
       "eigenschaften": {
         "tun": "geht von der Schule nach Hause",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "49,24",
         "bis": "62,24",
         "weg": "49,24 62,24",
@@ -1689,7 +1689,7 @@
       "feld": [53, 34],
       "eigenschaften": {
         "tun": "malt mit Kreide ein Brett auf den Boden",
-        "wann": "tag",
+        "wann": "kinder",
         "sagt": "statist.mapleFalls.aussen.kinderKreide",
         "zeigt": "laskerThomas"
       }

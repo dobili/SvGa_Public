@@ -49,6 +49,7 @@ export type Art = "haengt" | "umweg" | "flackert" | "durch_moebel" | "ueberlappt
 export interface Moment {
   readonly datei: string;
   readonly zeile: number;
+  readonly knoten: string;
   /** Nummer des Wegs in seiner Zeile (die App plant sie nacheinander, useBuehne.ts). */
   readonly nr: number;
   readonly karte: string;

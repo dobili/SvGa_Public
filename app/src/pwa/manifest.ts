@@ -24,6 +24,18 @@ export interface ManifestSymbol {
   purpose?: "any" | "maskable" | "monochrome";
 }
 
+/** Ein Kurzweg: langer Druck auf das Symbol der installierten App (Android, Rechner). */
+export interface ManifestKurzweg {
+  name: string;
+  url: string;
+}
+
+/** Kurzwege der Buch-App; das Ziel steht in app/spruenge.ts und tour/TourAngebot.tsx. */
+const KURZWEGE: ManifestKurzweg[] = [
+  { name: "Tagesaufgabe", url: "/app/#tagesaufgabe" },
+  { name: "Spielen", url: "/app/#spielen" },
+];
+
 /** Die Felder des Manifests, die die App setzt. */
 export interface PwaManifest {
   id: string;
@@ -38,6 +50,8 @@ export interface PwaManifest {
   theme_color: string;
   background_color: string;
   icons: ManifestSymbol[];
+  categories: string[];
+  shortcuts: ManifestKurzweg[];
 }
 
 /** Name des Spiels, wie er in der App steht (de.json „abenteuer.titel“). */
@@ -89,7 +103,8 @@ function namen(
   return {
     name: beta ? "Schach von Grund auf (Beta)" : "Schach von Grund auf",
     short_name: beta ? "Schach Beta" : "Schach",
-    description: "Die App zum Buch „Schach von Grund auf“",
+    description:
+      "Schach verstehen, nicht nur spielen: Kurs, Tagesaufgabe, Training und Partien. Ohne Konto, ohne Werbung, auch offline.",
   };
 }
 
@@ -123,5 +138,7 @@ export function pwaManifest(beta: boolean, fassung: Fassung = "voll"): PwaManife
     theme_color: NAVY,
     background_color: CREME,
     icons: spiel ? SPIELSYMBOLE : BUCHSYMBOLE,
+    categories: spiel ? ["games"] : ["education", "games"],
+    shortcuts: spiel ? [] : KURZWEGE,
   };
 }

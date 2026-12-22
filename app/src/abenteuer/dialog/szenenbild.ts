@@ -57,3 +57,22 @@ export function mitSzenenbild(tags: Tags, szenenbild: string | null): Tags {
 export function szenenbildpfad(tags: Tags): string | null {
   return pfadZurKennung(tags[SZENENBILD]);
 }
+
+/**
+ * Waagrechte Bildmitte im Hochformat (`object-position`, Vorgabe 50 %). Ein Handy zeigt hochkant nur
+ * etwa ein Drittel eines Bilds von 1024 × 768; wer am Rand sitzt, fehlte. Befund im Spieler-Durchlauf
+ * (22.12.2026): Im Schulvormittag war von Juno nur der Ärmel zu sehen.
+ */
+const BILDMITTE: Readonly<Record<string, string>> = {
+  "bilder/bruecke-schul-vormittag.webp": "78%",
+  "bilder/bruecke-rucksack-abend.webp": "55%",
+  "bilder/bruecke-freitag-morgen.webp": "57%",
+};
+
+/**
+ * Die Bildmitte zum Pfad eines Szenenbilds. Beispiel: „bilder/bruecke-schul-vormittag.webp“ → „78%“,
+ * „bilder/busfahrt.webp“ → „50%“.
+ */
+export function bildmitte(pfad: string): string {
+  return BILDMITTE[pfad] ?? "50%";
+}

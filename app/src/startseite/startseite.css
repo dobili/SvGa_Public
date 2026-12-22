@@ -386,3 +386,32 @@
   font-weight: 600;
   text-decoration: none;
 }
+
+/* Drei Einstiege in die App, auch ohne Buch (Wunsch des Autors, 22.12.2026). */
+.einstiege {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.einstiege a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tippflaeche);
+  padding: calc(var(--raster) * 1.5) calc(var(--raster) * 2);
+  border: 1px solid var(--linie-stark);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.einstiege span {
+  color: var(--text-leise);
+  font-size: var(--groesse-klein);
+}

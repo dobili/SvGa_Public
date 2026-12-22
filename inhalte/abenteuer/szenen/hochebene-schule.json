@@ -612,7 +612,7 @@
         "von": "24,30",
         "bis": "24,30",
         "tun": "spielen Fangen",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "rechts"
       }
     },
@@ -660,7 +660,7 @@
         "von": "22,30",
         "bis": "22,30",
         "tun": "hüpft Kästchen auf dem Hof",
-        "wann": "tag",
+        "wann": "kinder",
         "sagt": "statist.hochebene.schule.schulkind"
       }
     },
@@ -745,7 +745,7 @@
         "von": "26,27",
         "bis": "26,27",
         "tun": "spielt am Steintisch Falke und Bison",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "oben",
         "sagt": "statist.hochebene.schule.schuelerin"
       }
@@ -758,7 +758,7 @@
         "von": "26,24",
         "bis": "26,24",
         "tun": "denkt am Steintisch über seinen nächsten Zug nach",
-        "wann": "tag",
+        "wann": "kinder",
         "blick": "unten",
         "sagt": "statist.hochebene.schule.schueler"
       }

@@ -16,7 +16,7 @@
  * Abends und nachts geben dieselben Lichtquellen über dem Schleier einen warmen Schein
  * (lampenschein.ts, Abendfotos 1.12.2026), stärker, je dunkler das Tageslicht; innen endet er an
  * den Wänden des Raums (scheinmaske.ts).
- * Mit derselben Stärke wird innen der Himmel im Fenster dunkel (glasschicht.ts).
+ * Mit derselben Stärke wird innen der Himmel im Fenster dunkel, und außen leuchten Fenster (glasschicht.ts).
  * Abhängigkeiten: Phaser, toenung.ts, glasschicht.ts, kameraregie.ts (sichtbare Fläche bei vergrößernder Kamera),
  * lichtkarte.ts, lichtquellen.ts, lampenschein.ts, scheinmaske.ts (nur der Typ).
  */
@@ -55,7 +55,7 @@ export class Toenungsschicht {
   /** Warmer Schein der Lampen am Abend und in der Nacht (lampenschein.ts), über dem Schleier. */
   private readonly schein: Lampenschein;
   /** Fensterscheiben nach der Tageszeit (glasschicht.ts), an den Möbelbildern der Karte. */
-  private readonly glas: Glasschicht;
+  private glas: Glasschicht | null = null;
 
   constructor(
     private readonly szene: Phaser.Scene,
@@ -64,7 +64,6 @@ export class Toenungsschicht {
     private readonly innen = false,
   ) {
     this.schein = new Lampenschein(szene, TIEFE + 1);
-    this.glas = new Glasschicht(szene);
   }
 
   /**
@@ -76,6 +75,7 @@ export class Toenungsschicht {
     this.lampen = liste.length > 0 ? { liste, breite, hoehe } : null;
     const waende = this.innen ? wandkarteAus(karte, this.kachel) : null;
     this.schein.setzeLampen(liste, breite, hoehe, waende);
+    this.glas = new Glasschicht(this.szene, TIEFE + 1, { breite, hoehe });
   }
 
   /**
@@ -85,12 +85,14 @@ export class Toenungsschicht {
    * im Tageslicht, das Foto der Zeile war hell).
    */
   setze(licht: Licht, laterne: boolean, sofortGewuenscht = false): void {
+    const staerke = lampenscheinStaerke(licht);
+    if (licht.wach) this.glas?.setzeWache(licht.wach);
+    this.glas?.zeige(staerke, sofortGewuenscht || !this.gesetzt);
     const vorher = this.zuletzt;
     if (vorher && gleich(vorher.licht, licht) && vorher.laterne === laterne) return;
     this.zuletzt = { licht, laterne };
     const sofort = sofortGewuenscht || !this.gesetzt;
-    this.schein.zeige(lampenscheinStaerke(licht), sofort);
-    this.glas.zeige(lampenscheinStaerke(licht), sofort);
+    this.schein.zeige(staerke, sofort);
     if (!sofort && this.gleite(vorher?.licht ?? null, licht)) return;
     this.gesetzt = true;
     this.farbwechsel?.stop();

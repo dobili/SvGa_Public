@@ -16,20 +16,68 @@ import {
   fortgeschickte,
   nachTagesablauf,
   personenDerFiguren,
+  type Aufstellung,
   type Tagesablaeufe,
 } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { zielangabe, zielangaben } from "./zielsuche";
 
 let vorrat: Promise<Tagesablaeufe> | null = null;
+/** Die Abläufe, sobald sie da sind (geladeneAblaeufe). */
+let geladen: Tagesablaeufe | null = null;
 
 /** Die Abläufe aus dem Paket, einmal je Sitzung (daten/tagesablaeufe.json). */
 export function ladeTagesablaeufe(): Promise<Tagesablaeufe> {
-  vorrat ??= liesPaketJson<Tagesablaeufe>("daten/tagesablaeufe.json").catch((fehler: unknown) => {
-    vorrat = null;
-    throw fehler;
-  });
+  vorrat ??= liesPaketJson<Tagesablaeufe>("daten/tagesablaeufe.json")
+    .then((ablaeufe) => (geladen = ablaeufe))
+    .catch((fehler: unknown) => {
+      vorrat = null;
+      throw fehler;
+    });
   return vorrat;
+}
+
+/** Die Abläufe ohne Warten; null, bevor die erste Karte mit Uhr geladen ist (fensterwache.ts). */
+export function geladeneAblaeufe(): Tagesablaeufe | null {
+  return geladen;
+}
+
+/** Wen die Geschichte auf einer Karte festhält, fernhält oder fortgeschickt hat (Regel 1). */
+export type Geschichtslage = Required<
+  Pick<Aufstellung, "zuordnung" | "fest" | "anderswo" | "fort">
+>;
+
+/**
+ * Die Lage der Geschichte für eine Karte des Orts, ohne sie zu laden: für die Aufstellung
+ * (nachUhr) und die leuchtenden Fenster (fensterwache.ts), damit beide dasselbe sagen.
+ */
+export function geschichtslage(
+  kennung: string,
+  ort: Pick<Ortdaten, "figuren">,
+  stand: Abenteuerstand,
+  daten: Spieldaten,
+  variablen: Readonly<Record<string, unknown>>,
+  ablaeufe: Tagesablaeufe,
+): Geschichtslage {
+  const zuordnung = personenDerFiguren(ort.figuren, ablaeufe);
+  // Regel 1: Ziele laufender und nächster Schritte und der erste Schritt jeder noch nicht begonnenen
+  // Hauptquest (sonst träfe man Odile draußen, bevor die Quest in der Turnhalle beginnt, und ihr
+  // Vorwurf wäre vorbei; der Schritt wartete dann vergeblich, Lauf der Simulation mit Uhr).
+  const kommende = daten.quests
+    .filter((q) => q.haupt && !stand.quests.some((s) => s.kennung === q.kennung))
+    .flatMap((q) => (q.schritte[0] ? [zielangabe(q.schritte[0], daten, variablen)] : []));
+  const ziele = new Set(
+    [...zielangaben(stand, daten), ...kommende, ...naechsteZiele(stand, daten, variablen)].flatMap(
+      (z) => (z?.objekt ? [z.objekt] : []),
+    ),
+  );
+  const fest = festgehaltene(ort.figuren, zuordnung, ziele, variablen, ablaeufe);
+  // Ortsgebunden festgehalten (fest_auf): hier fest, anderswo nicht da (12.12.2026, Musikhaus-Saal).
+  const gebunden = festAuf(ablaeufe, kennung, variablen);
+  for (const p of gebunden.hier) fest.add(p);
+  for (const p of gebunden.anderswo) fest.delete(p);
+  const fort = fortgeschickte(ort.figuren, zuordnung, variablen);
+  return { zuordnung, fest, anderswo: gebunden.anderswo, fort };
 }
 
 /**
@@ -49,30 +97,11 @@ export function nachUhr<T extends object>(
   ablaeufe: Tagesablaeufe,
   stunde: number = stundeJetzt(stand),
 ): T {
-  const zuordnung = personenDerFiguren(ort.figuren, ablaeufe);
-  // Regel 1: Ziele laufender und nächster Schritte und der erste Schritt jeder noch nicht begonnenen
-  // Hauptquest (sonst träfe man Odile draußen, bevor die Quest in der Turnhalle beginnt, und ihr
-  // Vorwurf wäre vorbei; der Schritt wartete dann vergeblich, Lauf der Simulation mit Uhr).
-  const kommende = daten.quests
-    .filter((q) => q.haupt && !stand.quests.some((s) => s.kennung === q.kennung))
-    .flatMap((q) => (q.schritte[0] ? [zielangabe(q.schritte[0], daten, variablen)] : []));
-  const ziele = new Set(
-    [...zielangaben(stand, daten), ...kommende, ...naechsteZiele(stand, daten, variablen)].flatMap(
-      (z) => (z?.objekt ? [z.objekt] : []),
-    ),
-  );
-  const fest = festgehaltene(ort.figuren, zuordnung, ziele, variablen, ablaeufe);
-  // Ortsgebunden festgehalten (fest_auf): hier fest, anderswo nicht da (12.12.2026, Musikhaus-Saal).
-  const gebunden = festAuf(ablaeufe, kennung, variablen);
-  for (const p of gebunden.hier) fest.add(p);
-  for (const p of gebunden.anderswo) fest.delete(p);
+  const lage = geschichtslage(kennung, ort, stand, daten, variablen, ablaeufe);
   return nachTagesablauf(karte, {
     karte: kennung,
     stunde,
-    zuordnung,
-    fest,
-    anderswo: gebunden.anderswo,
-    fort: fortgeschickte(ort.figuren, zuordnung, variablen),
+    ...lage,
     ablaeufe,
     innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,
     variablen,

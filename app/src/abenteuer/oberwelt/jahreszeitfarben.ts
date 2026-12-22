@@ -27,6 +27,7 @@ import {
   laub,
   winterlaub,
 } from "./winter";
+import { umrissBewahrt, type Winterangaben } from "./winterumriss";
 
 /** Die Jahreszeiten einer Karte (ohne Eigenschaft: wie die Bilder der Pakete). */
 export type Jahreszeit = "winter" | "winter_mild" | "herbst";
@@ -176,12 +177,15 @@ export function faerbeDaten(
   d: Uint8ClampedArray,
   breite: number,
   hoehe: number,
-  zusatz: { readonly dach?: Dachangabe; readonly hell?: boolean; readonly fein?: number } = {},
+  zusatz: Winterangaben = {},
 ): void {
-  const { dach, hell = false, fein = 1 } = zusatz;
+  const { dach, umriss = false, hell = false, fein = 1 } = zusatz;
   if (zeit === "winter") {
-    if (sorte_ === "haus") dachschnee(d, breite, hoehe, dach, fein);
-    else {
+    if (sorte_ === "haus") {
+      const alt = umriss ? Uint8ClampedArray.from(d) : null;
+      dachschnee(d, breite, hoehe, dach, fein);
+      if (alt) umrissBewahrt(d, alt, breite, hoehe, fein);
+    } else {
       const lang = Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite);
       faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein);
     }
@@ -217,6 +221,8 @@ export interface Texturteil {
   readonly sorte: Sorte;
   /** Katalogfeld `dach` in Zeilen der Textur (winter.ts, dachschnee); fehlt meist. */
   readonly dach?: Dachangabe;
+  /** Katalogfeld `dach_umriss`: dunkler Rand der Form bleibt im Schnee (winterumriss.ts). */
+  readonly umriss?: boolean;
   /** Katalogfeld `boden_hell`: kahler Baum auf hellem Belag, halber Schleier (kahlbaum.ts). */
   readonly hell?: boolean;
   /** Feine Auflösung des Bildes (Katalogfeld `fein`, feinbild.ts); fehlt bei 1. */

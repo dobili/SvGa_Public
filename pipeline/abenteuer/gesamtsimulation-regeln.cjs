@@ -8,7 +8,7 @@ const path = require("path");
 const HAUPT = path.resolve(__dirname, "..", "..");
 const APP = path.join(HAUPT, "app", "node_modules", "inkjs");
 const { erfuellt } = require("./bedingung.cjs");
-const { nachUhr, startstunde, uhrvariablen, warte } = require("./gesamtsimulation-uhr.cjs");
+const { KEIN_FORTSCHRITT, nachUhr, startstunde, uhrvariablen, warte } = require("./gesamtsimulation-uhr.cjs");
 // Laden der Welt (Daten, Ink, Objekte der Karten) steht seit dem 20.11.2026 in
 // gesamtsimulation-welt.cjs (Regel 4); hier nur weitergereicht, damit die Aufrufer bleiben.
 const { ladeWelt, figurenOhneKarte } = require("./gesamtsimulation-welt.cjs");
@@ -299,13 +299,6 @@ function besitzvariablen(st) {
     v["hatKarte" + gross(k)] = n > 0;
   return v;
 }
-
-/**
- * Ortsvariablen des letzten Ansprechens (gesamtsimulation-uhr.cjs, angesprochen): kein Fortschritt.
- * Warum: Mit Uhr wechselten sie bei jeder Figur, der Stand galt nie als ruhig, und der Spieler blieb
- * bis zum Zeitbudget in Maple Falls (Lauf mit SIM_STUNDE=22, 22.12.2026).
- */
-const KEIN_FORTSCHRITT = new Set(["amplatz", "ablauf", "tageszeit"]);
 
 /** Fingerabdruck des Spielstands; Zähler sind gekappt, damit Wiederholungen ruhig werden. */
 function zustand(st) {

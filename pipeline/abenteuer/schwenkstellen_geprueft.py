@@ -12,6 +12,7 @@ Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintrage
 
 # Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen (Szenenbild) fiel heraus.
 EINZELN: dict[str, str] = {
+    "capital-arena-aussen:Juno und Mama bleiben in der Halle": "Sagt nur, wer nicht mitkommt; kein Bild.",
     "crossroads-raststaette:Am Variantentisch steht Wendell": "Wendell ist der Angesprochene; der "
     "Held steht vor ihm am Variantentisch, die Kamera ist schon dort (Spieleabend, 14.12.2026).",
     "summit-city-bergstation:Hinter dir in der Halle summt das Seil": "Nur zu hören: Seil und Gondel "

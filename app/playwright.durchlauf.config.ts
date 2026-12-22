@@ -42,6 +42,7 @@ export default defineConfig({
     "flohmarktprobe.spec.ts",
     "blickprobe.spec.ts",
     "gespraechsprobe.spec.ts",
+    "busprobe.spec.ts",
     "auftrittsprobe.spec.ts",
     "lichtfoto.spec.ts",
     "kartenfoto.spec.ts",

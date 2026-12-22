@@ -15,6 +15,11 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+// Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR endeAkt1Gesehen = false
+VAR junoHeimGesehen = false
+VAR ankunftSummitGesehen = false
+VAR arenaGesehen = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -56,6 +61,7 @@ VAR amplatz = true
 === ankunft_zu_fuss ===
 {ankunftDesertSpringsGesehen:
     Der Pfad aus dem Canyon endet an der Hauptstraße von Desert Springs. #sprecher:erzaehler
+    {mamaHier(): {junoHier():Juno und Mama kommen|Mama kommt} dir schon entgegen. #sprecher:erzaehler}
     -> END
 }
 // Kapitel 43 (Roman): Desert Springs ist eine Straße. Musik sparsam, Windspiel.
@@ -77,8 +83,17 @@ Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #schwenk:held #geis
 }
 -> END
 
+// Wer in Desert Springs mitgeht (orte.json `begleiter`), bleibt vor Canyon und Morgenzug hier und sagt es
+// (Autor, 22.12.2026; vorher fehlten beide ohne ein Wort).
+=== function mamaHier() ===
+~ return endeAkt3Gesehen and not arenaGesehen and not abschiedGesehen
+
+=== function junoHier() ===
+~ return endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
+
 === canyon ===
 Der Pfad führt zurück in den Canyon, zum Felsbogen. #sprecher:erzaehler
+{mamaHier(): {junoHier():Juno und Mama bleiben|Mama bleibt} in Desert Springs und {junoHier():winken|winkt} dir nach. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Buck an der Tankstelle
@@ -279,6 +294,7 @@ Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleic
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Grüß Miss Odile. Wir warten hier auf dich, dann geht es den Highway hinauf.“|Mama bleibt hier, das Zimmer ist bis zum Fernbus bezahlt. „Grüß Miss Odile von mir. Und komm zurück, wir fahren zusammen nach Hause.“} #sprecher:erzaehler
     }
+    {highwayAufbruchGesehen and mamaHier(): Juno und Mama bleiben hier. „Fahr ruhig. Wir warten im Diner auf dich.“ #sprecher:erzaehler}
     Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     Der Zug rollt aus dem kleinen Bahnhof, hinaus in die Wüste. Die Tafelberge bleiben lange am Fenster. #sprecher:erzaehler #szenenbild:zugWueste
     // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
@@ -294,6 +310,7 @@ Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleic
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Ruf an, wenn du angekommen bist. Wir warten hier auf dich.“|Mama bleibt hier. „Ich komme mit dem Fernbus nach, das Zimmer ist bezahlt. Ruf an, wenn du angekommen bist.“} #sprecher:erzaehler
     }
+    {highwayAufbruchGesehen and mamaHier(): Juno und Mama bleiben hier. „Fahr ruhig. Wir warten im Diner auf dich.“ #sprecher:erzaehler}
     Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
     Erst am nächsten Morgen hält er in Maple Falls. #sprecher:erzaehler #uhr:morgen

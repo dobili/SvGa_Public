@@ -17,14 +17,6 @@ const GEPRUEFT = {
 };
 
 const OFFEN = {
-  "weg|desertSprings.aussen>wegDelacroixDesert.felsbogen|juno|fort":
-    "Rückweg in den Canyon: Der Ort hat keine Begleiter.",
-  "weg|desertSprings.aussen>wegDelacroixDesert.felsbogen|mutter|fort":
-    "Rückweg in den Canyon: Der Ort hat keine Begleiter.",
-  "weg|wegDelacroixDesert.felsbogen>desertSprings.aussen|juno|dazu":
-    "Rückweg in den Canyon: Der Ort hat keine Begleiter.",
-  "weg|wegDelacroixDesert.felsbogen>desertSprings.aussen|mutter|dazu":
-    "Rückweg in den Canyon: Der Ort hat keine Begleiter.",
   "weg|wegGhostCapital.leuchtturm>capitalArena.aussen|juno|fort":
     "Ab der Ankunft in der Arena bleiben beide in der Halle; auf dem Rückweg gehen sie ohne Satz mit.",
   "weg|wegGhostCapital.leuchtturm>capitalArena.aussen|mutter|fort":
@@ -33,10 +25,6 @@ const OFFEN = {
     "Ab der Ankunft in der Arena bleiben beide in der Halle; auf dem Rückweg gehen sie ohne Satz mit.",
   "weg|capitalArena.aussen>wegGhostCapital.leuchtturm|mutter|dazu":
     "Ab der Ankunft in der Arena bleiben beide in der Halle; auf dem Rückweg gehen sie ohne Satz mit.",
-  "einsteigen|desert-springs-aussen.bahnhof|juno":
-    "Nach dem Highway fährt {held} allein mit dem Morgenzug; vorher sagt Mama, dass sie bleibt.",
-  "einsteigen|desert-springs-aussen.bahnhof|mutter":
-    "Nach dem Highway fährt {held} allein mit dem Morgenzug; vorher sagt Mama, dass sie bleibt.",
 };
 
 module.exports = { GEPRUEFT, OFFEN };

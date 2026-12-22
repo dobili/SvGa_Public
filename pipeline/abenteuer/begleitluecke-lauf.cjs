@@ -182,6 +182,12 @@ function einsteigende(tags) {
   return tag ? tag.split(">abfahrt:")[1].split(",").map((n) => n.trim()) : null;
 }
 
+/** Sagt eine Zeile, dass die Figur hier bleibt? Beispiel: „Juno und Mama bleiben hier.“ → true. */
+function bleibtHier(zeilen, wer) {
+  const muster = NAMEN[wer];
+  return Boolean(muster) && zeilen.some((z) => muster.test(z) && /\bbleib(t|en)\b/.test(z));
+}
+
 /** Übergangsdialog → Zielkarte: Nach dem Gespräch steht der Held dort. */
 function zielkarten(welt) {
   const ziele = new Map();
@@ -206,7 +212,7 @@ function mitleser(welt, st, namen, funde) {
       const drin = einsteigende(tags);
       if (drin?.includes("held"))
         for (const wer of offen.mit)
-          if (!drin.includes(wer))
+          if (!drin.includes(wer) && !bleibtHier(offen.zeilen, wer))
             merke(
               funde,
               { schluessel: ["einsteigen", offen.knoten, wer].join("|"), text: sauber },
@@ -289,4 +295,4 @@ function hauptprogramm(liste) {
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
 
-module.exports = { wechsel, nennt, einsteigende, merker, offeneUebergaenge, probebuehne, pruefeUebergang, lauf, WARTET };
+module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, offeneUebergaenge, probebuehne, pruefeUebergang, lauf, WARTET };

@@ -10323,3 +10323,6 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
 - **Kahle Bäume Silicon Bay:** gezeichnetes Bild wie die Nachbarn. Laubbäume werden nie gerechnet entlaubt.
 - **Neue Gemini-Bilder** wählt der Hauptchat selbst aus, ohne Auswahlmappe. Ein vorhandenes Bild auf einer
   Karte zu ersetzen bleibt Entscheidung des Autors. Zeitsprungbilder: Schulvormittag A, Abend B, Freitag A.
+- **Neue Webseite (Zweig app-store):** Der Autor hat die Vorschaubilder gesehen und sie für das nächste Update
+  freigegeben (gemeldet vom App-Nebenchat). Der Kurs „Erste Schritte“, Tageszeile und Erinnerung sind noch
+  nicht auf der Beta geprüft; beides geht nur zusammen nach main, den Zeitpunkt nennt der Autor.

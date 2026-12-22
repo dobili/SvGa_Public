@@ -8,7 +8,7 @@ const path = require("path");
 const HAUPT = path.resolve(__dirname, "..", "..");
 const APP = path.join(HAUPT, "app", "node_modules", "inkjs");
 const { erfuellt } = require("./bedingung.cjs");
-const { nachUhr, startstunde, uhrvariablen, warte } = require("./gesamtsimulation-uhr.cjs");
+const { KEIN_FORTSCHRITT, nachUhr, startstunde, uhrvariablen, warte } = require("./gesamtsimulation-uhr.cjs");
 // Laden der Welt (Daten, Ink, Objekte der Karten) steht seit dem 20.11.2026 in
 // gesamtsimulation-welt.cjs (Regel 4); hier nur weitergereicht, damit die Aufrufer bleiben.
 const { ladeWelt, figurenOhneKarte } = require("./gesamtsimulation-welt.cjs");
@@ -303,6 +303,7 @@ function besitzvariablen(st) {
 /** Fingerabdruck des Spielstands; Zähler sind gekappt, damit Wiederholungen ruhig werden. */
 function zustand(st) {
   const vars = Object.entries(st.vars)
+    .filter(([n]) => !KEIN_FORTSCHRITT.has(n))
     .filter(([n]) => !n.startsWith("siege") && !n.startsWith("remis") && !n.startsWith("partien"))
     .map(([n, w]) => [n, typeof w === "number" ? Math.min(w, 5) : w]);
   const zaehler = (o, m) =>

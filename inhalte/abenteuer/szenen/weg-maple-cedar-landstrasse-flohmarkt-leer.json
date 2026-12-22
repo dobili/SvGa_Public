@@ -4784,10 +4784,10 @@
     {
       "name": "hundefuehrer",
       "typ": "statist",
-      "feld": [72, 18],
+      "feld": [72, 19],
       "eigenschaften": {
-        "von": "68,18",
-        "bis": "76,18",
+        "von": "68,19",
+        "bis": "76,19",
         "tun": "führt einen Hund, der schräg über die Wiese zieht",
         "wann": "tag",
         "sagt": "statist.wegMapleCedar.landstrasse.hundefuehrer"

@@ -1889,7 +1889,7 @@
      "id": 9,
      "name": "techniker",
      "type": "statist",
-     "x": 96,
+     "x": 112,
      "y": 160,
      "width": 16,
      "height": 16,
@@ -1909,12 +1909,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "6,10"
+       "value": "7,10"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "6,14"
+       "value": "7,14"
       }
      ]
     },

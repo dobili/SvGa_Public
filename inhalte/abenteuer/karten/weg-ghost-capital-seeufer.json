@@ -13756,12 +13756,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "17,9"
+       "value": "17,10"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "28,10"
+       "value": "23,11"
       },
       {
        "name": "tun",

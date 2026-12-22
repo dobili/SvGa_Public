@@ -15348,7 +15348,7 @@
      "name": "radfahrer",
      "type": "statist",
      "x": 960,
-     "y": 352,
+     "y": 368,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15357,12 +15357,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "60,22"
+       "value": "60,23"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "74,22"
+       "value": "74,23"
       },
       {
        "name": "tun",

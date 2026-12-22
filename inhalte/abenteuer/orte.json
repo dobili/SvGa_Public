@@ -187,14 +187,16 @@
           "name": "figur.coachDelgado.name",
           "sprite": "figuren/coach-delgado.png",
           "dialog": "maple-falls-clubraum.coach",
-          "gegner": "mapleFalls.coachDelgado"
+          "gegner": "mapleFalls.coachDelgado",
+          "wenn": "nicht nachtImLesesaal oder nadelCedarCreek > 0 oder endeAkt1Gesehen"
         },
         {
           "kennung": "mapleFalls.sam",
           "name": "figur.sam.name",
           "sprite": "figuren/sam.png",
           "dialog": "maple-falls-clubraum.sam",
-          "gegner": "mapleFalls.sam"
+          "gegner": "mapleFalls.sam",
+          "wenn": "nicht nachtImLesesaal oder nadelCedarCreek > 0 oder endeAkt1Gesehen"
         },
         {
           "kennung": "mapleFalls.skaterJo",

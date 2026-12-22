@@ -391,6 +391,10 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
         Du steigst ein. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
     }
     Der Bus fährt los, die Landstraße entlang nach Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
+    {not junoSchonDa() and junoDabei():
+        An der Ecke winkt Juno mit dem Rucksack, und der Bus hält noch einmal. #sprecher:erzaehler
+        ~ junoEinholenErzaehlt = true
+    }
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 * [Nicht jetzt]

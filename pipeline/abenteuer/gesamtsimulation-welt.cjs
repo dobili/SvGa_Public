@@ -17,11 +17,19 @@ const lade = (name) =>
   JSON.parse(fs.readFileSync(path.join(DATEN, name), "utf8"));
 
 /**
- * Kennungen aller Begegnungen, die irgendwo in den Quests als Wert stehen.
+ * Pflichtpartien, die keine Quest beim Namen nennt: Die Meisterschaft wartet auf den Knoten
+ * vorrunde_geschafft, und den gibt es erst nach allen vier Runden. Warum (22.12.2026): Nach der
+ * abgebrochenen dritten Runde würfelte der gründliche Spieler um 10 und 19 Uhr weiter „Noch einen
+ * Moment“ und lief bis zum Zeitbudget durch die Welt (faelligePartie, gesamtsimulation-dialoge.cjs).
+ */
+const VORRUNDEN = [1, 2, 3, 4].map((n) => `capitalArena.runde${n}`);
+
+/**
+ * Kennungen aller Begegnungen, die irgendwo in den Quests als Wert stehen, dazu VORRUNDEN.
  * Beispiel: ironwood.turnier nennt „ironwood.clubkampf“ → enthalten; „ironwood.gus“ steht in keiner Quest.
  */
 function questBegegnungen(quests) {
-  const namen = new Set();
+  const namen = new Set(VORRUNDEN);
   const sammle = (o) => {
     if (typeof o === "string") namen.add(o);
     else if (Array.isArray(o)) o.forEach(sammle);

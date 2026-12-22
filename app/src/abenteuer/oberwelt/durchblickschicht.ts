@@ -40,6 +40,8 @@ import { VORGABE_AB } from "./vordergrund";
 
 /** Betten erkennt man am Namen (wie vordergrund.ts); ihre Decke deckt die Liegende mit Absicht. */
 const BETT = /Bett/;
+/** Lichtkegel durchs Fenster: Ihre Deckkraft führt allein lampenschein.ts nach dem Tageslicht. */
+const LICHTKEGEL = "licht";
 
 /** Namen der Sprites, die mit dem Helden gehen. */
 const MITGEHEND = /^(gefolge|begleiter):/;
@@ -50,12 +52,17 @@ interface Figur {
   readonly sprite: Phaser.GameObjects.Sprite;
 }
 
-/** Ein Möbelbild, das blenden darf. */
-interface Blendbild {
+/** Ein Möbelbild oder Bildteil, wie andere Schichten es brauchen (glasschicht.ts). */
+export interface Gemerkt {
+  readonly moebel: Moebel;
   readonly bild: Phaser.GameObjects.Image;
   readonly zuschnitt: Rechteck | undefined;
   /** Eigene Deckkraft des Bildes (Katalog `deckkraft`), Ziel ohne Verdeckung. */
   readonly grund: number;
+}
+
+/** Ein Möbelbild, das blenden darf. */
+interface Blendbild extends Gemerkt {
   /** Figuren (Name, „held“), die es im letzten Bild verdeckte. */
   readonly verdeckt: Set<string>;
   /** Haus mit Guckloch (guckloch.ts): bleibt deckend, nur um die Figur entsteht ein Loch. */
@@ -99,10 +106,14 @@ function grenzenVon(bild: Phaser.GameObjects.Image): Rechteck {
   return { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
 }
 
-/** Darf das Möbel blenden? Nicht Sitz- und Liegemöbel (ihr Vordergrund deckt mit Absicht). */
+/**
+ * Darf das Möbel blenden? Nicht Sitz- und Liegemöbel (ihr Vordergrund deckt mit Absicht) und keine
+ * Lichtkegel: Der Durchblick zog sie nachts auf volle Deckkraft zurück, auf dem Dachboden lag um
+ * 23 Uhr Sonnenlicht (Befund 22.12.2026). Sie sind so zart, dass sie niemanden verdecken.
+ */
 export function darfBlenden(m: Pick<Moebel, "name" | "angabe">): boolean {
   const art = m.angabe.art ?? "";
-  return !(art in VORGABE_AB) && art !== "bett" && !BETT.test(m.name);
+  return !(art in VORGABE_AB) && art !== LICHTKEGEL && art !== "bett" && !BETT.test(m.name);
 }
 
 /** Durchblick einer Szene: Bilder merken, je Bild prüfen und blenden. */
@@ -123,7 +134,13 @@ export class Durchblick {
     }
     const haus = this.hausFuer(m, bild);
     const grund = m.deckkraft ?? 1;
-    this.bilder.push({ bild, zuschnitt, grund, verdeckt: new Set(), ...(haus ? { haus } : {}) });
+    const verdeckt = new Set<string>();
+    this.bilder.push({ moebel: m, bild, zuschnitt, grund, verdeckt, ...(haus ? { haus } : {}) });
+  }
+
+  /** Alle gemerkten Bilder und Bildteile der Karte mit ihrem Möbel (glasschicht.ts). */
+  gemerkte(): readonly Gemerkt[] {
+    return this.bilder;
   }
 
   /** Das Haus mit Guckloch zu einem Möbel der Probe, sonst undefined (blendet dann ganz). */

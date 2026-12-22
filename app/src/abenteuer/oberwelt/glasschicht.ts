@@ -1,0 +1,180 @@
+/**
+ * Fensterscheiben nach der Tageszeit: eine zweite Lage genau auf den Glasflächen eines
+ * Möbelbildes. Innen wird der Himmel hinter dem Fenster nachts dunkelblau (Befund 22.12.2026: auf
+ * dem Dachboden der Whitlocks stand um 23 Uhr blauer Himmel im runden Fenster). Außen leuchten
+ * abends die Fenster, hinter denen jemand wach ist (Probe an drei Häusern in Maple Falls,
+ * 22.12.2026, fensterwache.ts).
+ *
+ * Wie: Zu jedem Möbel, dessen Glas in fensterglas.json steht (Zeilen aus Spalten, gemessen am
+ * Bild), ein Bild mit nur diesen Pixeln, deckungsgleich mit dem Möbel und in der Zeichenfolge
+ * direkt darüber, in derselben Tiefe: Figuren davor bleiben davor, das Möbelbild bleibt
+ * unverändert. Blendet der Durchblick das Möbel, blendet die Scheibe mit. Tagsüber hat die Scheibe
+ * Deckkraft 0 und wird nicht gezeichnet.
+ * Dunkel wird durch Malnehmen: Aus dem hellen Himmel wird Nachtblau, das Laub davor wird dunkel,
+ * die Lichtstreifen im Glas bleiben ganz schwach zu sehen. Leuchtende Scheiben sind warm gelb und
+ * liegen unter dem Nachtschleier; heller macht sie ein weicher Schein darüber (lampenschein.ts),
+ * der wie bei den Laternen auch auf Boden und Figuren vor dem Fenster fällt.
+ * Rolle im Gesamtbild: Teil von toenungsschicht.ts, dieselbe Stärke wie der Lampenschein
+ * (lampenscheinstaerke.ts). Abhängigkeiten: Phaser, durchblickschicht.ts (gemerkte Möbelbilder),
+ * lampenschein.ts.
+ * Beispiel: Dachboden Maple Falls, 12 Uhr → Himmel blau; 23 Uhr → Nachthimmel. Diner von außen,
+ * 23 Uhr → Schaufenster und Türen leuchten; das Haus des Helden um 3 Uhr → dunkel.
+ */
+import Phaser from "phaser";
+import { durchblickDer, type Gemerkt } from "./durchblickschicht";
+import glasdaten from "./fensterglas.json" with { type: "json" };
+import { glaszeilen, staerkeSchritt, type Glaszeile } from "./glasflaeche";
+import { Lampenschein } from "./lampenschein";
+
+/** Schein eines Fensters: Mitte und Halbmesser in Bildpixeln. */
+type Scheinpunkt = readonly [x: number, y: number, halbmesser: number];
+
+/** Ein Haus mit leuchtenden Fenstern (fensterglas.json, `aussen`). */
+interface Fensterhaus {
+  readonly raum: string;
+  readonly schein: readonly Scheinpunkt[];
+  readonly zeilen: readonly Glaszeile[];
+}
+
+/** Glasflächen je Möbel: Zeile, erste Spalte, Spalte nach der letzten (Bildpixel). */
+const INNEN = glasdaten.innen as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
+const AUSSEN = glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>;
+/** Farbe zum Malnehmen: Himmelblau (0x96c4e8) wird Nachtblau wie im Bild „Fenster bei Nacht“. */
+const NACHTGLAS = 0x35_38_58;
+/** Farbe leuchtender Scheiben: warmes Zimmerlicht. */
+const FENSTERLICHT = 0xff_c8_59;
+/** Schlüssel der Texturen, je Möbel und Zuschnitt eine. */
+const TEXTUR = "glas";
+
+/** Eine Scheibe und das Möbelbild darunter. */
+interface Scheibe {
+  readonly glas: Phaser.GameObjects.Image;
+  readonly moebel: Gemerkt;
+  /** Raum hinter dem Fenster; null innen (der Himmel richtet sich nur nach der Zeit). */
+  readonly raum: string | null;
+  readonly schein: Lampenschein | null;
+  staerke: number;
+}
+
+/** Größe der Karte in Pixeln: Der Schein endet am Rand. */
+interface Kartengroesse {
+  readonly breite: number;
+  readonly hoehe: number;
+}
+
+/** Die Scheiben einer Karte, weich ein- und ausgeblendet. */
+export class Glasschicht {
+  private readonly scheiben: Scheibe[] = [];
+  private nacht = 0;
+  private wach: ReadonlySet<string> = new Set();
+
+  /** `scheintiefe`: Zeichentiefe des Scheins, über dem Schleier (toenungsschicht.ts). */
+  constructor(
+    private readonly szene: Phaser.Scene,
+    private readonly scheintiefe: number,
+    private readonly karte: Kartengroesse,
+  ) {
+    for (const eintrag of durchblickDer(szene)?.gemerkte() ?? []) this.nimm(eintrag);
+    if (this.scheiben.length === 0) return;
+    const schritt = (_zeit: number, delta: number) => this.schritt(delta);
+    szene.events.on(Phaser.Scenes.Events.POST_UPDATE, schritt);
+    szene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      szene.events.off(Phaser.Scenes.Events.POST_UPDATE, schritt);
+    });
+  }
+
+  /** Räume, in denen jemand wach ist (fensterwache.ts); wirkt mit dem nächsten `zeige`. */
+  setzeWache(raeume: readonly string[]): void {
+    this.wach = new Set(raeume);
+  }
+
+  /** Stärke 0 (Tag) bis 1 (Nacht); `sofort` beim Betreten der Karte, sonst weich. */
+  zeige(nacht: number, sofort: boolean): void {
+    this.nacht = nacht;
+    for (const s of this.scheiben) {
+      if (sofort) s.staerke = this.ziel(s);
+      s.schein?.zeige(this.ziel(s), sofort);
+    }
+    this.schritt(0);
+  }
+
+  /** Wohin die Scheibe blendet: innen nach der Nacht, außen nur, wenn drinnen jemand wach ist. */
+  private ziel({ raum }: Scheibe): number {
+    return raum === null || this.wach.has(raum) ? this.nacht : 0;
+  }
+
+  /** Jedes Bild: weiter zum Ziel; die Scheibe folgt der Deckkraft ihres Möbels (Durchblick). */
+  private schritt(deltaMs: number): void {
+    for (const s of this.scheiben) {
+      s.staerke = staerkeSchritt(s.staerke, this.ziel(s), deltaMs);
+      const alpha = s.staerke * (s.moebel.bild.alpha / (s.moebel.grund || 1));
+      if (s.glas.alpha !== alpha) s.glas.setAlpha(alpha);
+    }
+  }
+
+  /** Legt die Scheibe zu einem Möbelbild an, wenn seine Glasflächen bekannt sind. */
+  private nimm(eintrag: Gemerkt): void {
+    const innen = INNEN[eintrag.moebel.name];
+    if (innen) {
+      const glas = this.scheibe(eintrag, innen);
+      glas.setTint(NACHTGLAS).setBlendMode(Phaser.BlendModes.MULTIPLY);
+      this.scheiben.push({ glas, moebel: eintrag, raum: null, schein: null, staerke: 0 });
+      return;
+    }
+    const haus = AUSSEN[eintrag.moebel.name];
+    if (!haus) return;
+    const glas = this.scheibe(eintrag, haus.zeilen).setTint(FENSTERLICHT);
+    const erstes = !this.scheiben.some((s) => s.moebel.moebel === eintrag.moebel);
+    const schein = erstes ? this.scheinVon(eintrag, haus.schein) : null;
+    this.scheiben.push({ glas, moebel: eintrag, raum: haus.raum, schein, staerke: 0 });
+  }
+
+  /** Der Schein vor den Fenstern eines Hauses, je Haus einmal (nicht je Bildteil). */
+  private scheinVon({ moebel, bild }: Gemerkt, punkte: readonly Scheinpunkt[]): Lampenschein {
+    const [links = 0, oben = 0] = moebel.form?.zuschnitt ?? [];
+    const ecke = bild.getTopLeft();
+    const schein = new Lampenschein(this.szene, this.scheintiefe);
+    const lichter = punkte.map(([x, y, halbmesser]) => ({
+      x: ecke.x + (x - links) * bild.scaleX,
+      y: ecke.y + (y - oben) * bild.scaleY,
+      halbmesser,
+    }));
+    schein.setzeLampen(lichter, this.karte.breite, this.karte.hoehe);
+    return schein;
+  }
+
+  /** Das Bild einer Scheibe: Lage, Form, Zuschnitt und Tiefe wie das Möbelbild, direkt darüber. */
+  private scheibe({ moebel, bild, zuschnitt }: Gemerkt, zeilen: readonly Glaszeile[]) {
+    const glas = this.szene.add
+      .image(bild.x, bild.y, this.textur(moebel, bild, zeilen))
+      .setOrigin(bild.originX, bild.originY)
+      .setScale(bild.scaleX, bild.scaleY)
+      .setAngle(bild.angle)
+      .setFlip(bild.flipX, bild.flipY)
+      .setDepth(bild.depth)
+      .setAlpha(0);
+    if (zuschnitt) glas.setCrop(zuschnitt.x, zuschnitt.y, zuschnitt.breite, zuschnitt.hoehe);
+    this.szene.children.moveAbove(glas, bild);
+    return glas;
+  }
+
+  /** Weiße Glaspixel so groß wie der Rahmen des Möbelbildes (mit Zuschnitt aus dem Editor). */
+  private textur(
+    m: Gemerkt["moebel"],
+    bild: Phaser.GameObjects.Image,
+    zeilen: readonly Glaszeile[],
+  ): string {
+    const [links = 0, oben = 0] = m.form?.zuschnitt ?? [];
+    const schluessel = `${TEXTUR}:${m.name}:${links},${oben}`;
+    if (this.szene.textures.exists(schluessel)) return schluessel;
+    const { cutWidth: breite, cutHeight: hoehe } = bild.frame;
+    const textur = this.szene.textures.createCanvas(schluessel, breite, hoehe);
+    const ctx = textur?.getContext();
+    if (!textur || !ctx) return schluessel;
+    ctx.fillStyle = "#ffffff";
+    for (const r of glaszeilen(zeilen, links, oben)) ctx.fillRect(r.x, r.y, r.breite, 1);
+    textur.refresh();
+    textur.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    return schluessel;
+  }
+}

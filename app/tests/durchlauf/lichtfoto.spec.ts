@@ -11,6 +11,7 @@
  *   npx playwright test --config playwright.durchlauf.config.ts lichtfoto
  * Dateien: <karte>_<format>_<stunde>.png, dazu je Karte und Format ein Foto mit offener Blase
  * des Sonnenstands um 17 Uhr (…_blase.png); LICHTFOTO_FORMATE=hoch nur hoch.
+ * LICHTFOTO_FELD=8,7 stellt den Helden auf dieses Feld (sonst auf den Eingang der Karte).
  * Nicht in CI (braucht das private Spielpaket).
  * Abhängigkeiten: simstand.ts, welt.ts, e2e/abenteuer-affe.ts, e2e/abenteuer-quer.ts.
  */
@@ -26,6 +27,7 @@ const STAND = process.env.PROBE_STAND ?? "";
 const ORDNER = process.env.LICHTFOTO_ORDNER ?? "";
 const KARTEN = (process.env.LICHTFOTO_KARTEN ?? "mapleFalls.aussen,mapleFalls.diner").split(",");
 const STUNDEN = (process.env.LICHTFOTO_STUNDEN ?? "12,16,17,18,21").split(",").map(Number);
+const FELD = process.env.LICHTFOTO_FELD?.split(",").map(Number);
 const ADRESSE = `http://localhost:${process.env.PLAYWRIGHT_PORT ?? "4183"}`;
 const MINUTEN_JE_STUNDE = 60;
 const ZWEITER_TAG = 24 * MINUTEN_JE_STUNDE;
@@ -58,8 +60,13 @@ async function fotografiere(
   const sim = JSON.parse(readFileSync(STAND, "utf8")) as Record<string, unknown>;
   const datei = join(ORDNER, `${ziel.karte}.stand.json`);
   writeFileSync(datei, JSON.stringify({ ...sim, karte: ziel.karte }));
+  const grund = standAus(daten, datei);
+  const [x, y] = FELD ?? [];
+  const position =
+    x !== undefined && y !== undefined ? { ...grund.position, x, y } : grund.position;
   const stand = {
-    ...standAus(daten, datei),
+    ...grund,
+    position,
     spieluhr: ZWEITER_TAG + ziel.stunde * MINUTEN_JE_STUNDE,
   };
   const format = ziel.format === "quer" ? geraet("iPhone 15 landscape") : devices["Pixel 7"];
@@ -68,6 +75,9 @@ async function fotografiere(
     const seite = await kontext.newPage();
     await starteMitStand(seite, stand);
     await schliesseHinweise(seite);
+    // Die Hinweistafel verdeckt sonst die Nordwand (Fenster auf dem Dachboden).
+    const tafel = '[data-testid="abenteuer-steuerhinweis"] { visibility: hidden !important; }';
+    await seite.addStyleTag({ content: tafel });
     await seite.waitForTimeout(AUFBAU_MS);
     const name = `${ziel.karte}_${ziel.format}_${String(ziel.stunde).padStart(2, "0")}`;
     await seite.screenshot({ path: join(ORDNER, `${name}.png`) });

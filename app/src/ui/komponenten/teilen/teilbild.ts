@@ -8,11 +8,16 @@
  * TEILARTEN; ein späteres Paket trägt seine Art mit einer Zeile ein. Die Bilder der Stücke kommen
  * als fertiger SVG-Text aus ordenkunst/entwuerfe.ts (stueckSvg) und werden als inneres SVG
  * eingesetzt. Reine Funktionen; alle Texte werden für XML maskiert.
- * Abhängigkeiten: keine.
+ * Abhängigkeiten: pwa/fassung.ts (App aus dem Store).
  */
+import { istStoreApp } from "../../../pwa/fassung";
 
 /** Adresse der Seite, wie sie auf dem Bild steht. */
 export const TEILADRESSE = "schach-von-grund-auf.com";
+/** Unterste Zeile des Bildes: in der App aus dem Store der Store, sonst die Adresse der Seite. */
+export function herkunftszeile(store = istStoreApp()): string {
+  return store ? "Google Play" : TEILADRESSE;
+}
 /** Adresse der App für Links (Herausforderungen). */
 export const APP_ADRESSE = `https://${TEILADRESSE}/app/`;
 

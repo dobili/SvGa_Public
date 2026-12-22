@@ -160,7 +160,10 @@ danach die Einträge beider Apps.
    einen geschlossenen Test mit mindestens 12 Testern über 14 Tage. Ein Organisationskonto braucht
    stattdessen eine D-U-N-S-Nummer.
 2. **Zwei Apps anlegen:** „Schach von Grund auf“ (Sprache Deutsch, App, nicht Spiel, kostenlos)
-   und „Chessfare“ (Spiel, Kategorie etwa „Brettspiele“ oder „Lernspiele“, kostenlos). Jede hat
+   und „Chessfare“ (Spiel, Kategorie etwa „Brettspiele“ oder „Lernspiele“,
+   kostenpflichtig, Entscheidung des Autors vom 22.12.2026). **Den Preis vor der ersten
+   Veröffentlichung setzen:** Einmal kostenlos angeboten, lässt sich eine App nie mehr
+   kostenpflichtig machen (`docs/STORE_AUFTRITT.md`, Abschnitt 1). Jede hat
    einen eigenen Store-Eintrag mit Beschreibung, Bildern, Inhaltseinstufung und Formular
    Datensicherheit; die Angaben unten gelten für beide. Bei einem privaten Konto braucht jede App
    ihren eigenen geschlossenen Test (12 Tester, 14 Tage).
@@ -183,7 +186,7 @@ danach die Einträge beider Apps.
    -Leistung (Diagnose)“, beide optional, Zweck „App-Funktionen“ (Fehler beheben), keine Analyse,
    verschlüsselt übertragen, Löschung auf Anfrage per E-Mail. Kein Konto, keine Werbung, kein
    Standort.
-8. **Store-Einträge:** je App Kurzbeschreibung (80 Zeichen), Beschreibung, Symbol 512 × 512 (vorerst
+8. **Store-Einträge** (fertige Texte und Bilder: `docs/STORE_AUFTRITT.md`): je App Kurzbeschreibung (80 Zeichen), Beschreibung, Symbol 512 × 512 (vorerst
    für beide aus `app/public/symbole/`; für Chessfare besser ein eigenes), Vorstellungsgrafik
    1024 × 500, mindestens zwei Bildschirmfotos vom Handy, Kategorie (Buch-App „Lernen“, Chessfare
    „Brettspiele“), Kontakt-E-Mail.

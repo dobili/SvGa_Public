@@ -50,11 +50,14 @@ function band(ueberzeile: string, titel: string): string {
     </header>`;
 }
 
-/** Fuß mit Startseite, App, Impressum, Datenschutz und Lizenzen (wie die Startseite). */
+/**
+ * Fuß mit Startseite, App, Impressum, Datenschutz und Lizenzen (wie die Startseite). Den Link zur
+ * Startseite nimmt rechtliches.ts in der App aus dem Store weg (data-nur-webseite).
+ */
 function fuss(): string {
   return `
     <footer class="startseite-fuss">
-      <a class="knopf-link klein" href="/">{{training.seite.startseite}}</a>
+      <a class="knopf-link klein" href="/" data-nur-webseite>{{training.seite.startseite}}</a>
       <a class="knopf-link klein" href="/app/">{{training.seite.app}}</a>
       <a class="knopf-link klein" href="{{installation.impressumPfad}}">{{installation.impressum}}</a>
       <a class="knopf-link klein" href="{{installation.datenschutzPfad}}">{{installation.datenschutz}}</a>

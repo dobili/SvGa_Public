@@ -222,3 +222,48 @@ describe("Briefe nach dem Epilog, deren Besuch schon war", () => {
     expect(werteEreignisAus(erst.stand, quest, besuch, JETZT).wirkungen).toEqual([]);
   });
 });
+
+// Nebenquests, deren einmaliges Gespräch vor dem Beginn möglich ist (questvorbei.py, 22.12.2026).
+describe("Gespräche, die schon vor dem Beginn der Quest geführt wurden", () => {
+  const beginne = (
+    kennung: string,
+    ereignis: Parameters<typeof werteEreignisAus>[2],
+    dialogvariablen: Abenteuerstand["dialogvariablen"],
+  ) => {
+    const auswertung = werteEreignisAus({ ...START, dialogvariablen }, QUESTS, ereignis, JETZT);
+    const quest = auswertung.stand.quests.find((q) => q.kennung === kennung);
+    return { quest, wirkungen: auswertung.wirkungen };
+  };
+  const FINCH = "wegGhostCapital.finchJagd";
+  const flohmarkt = { art: "dialog", knoten: "weg-maple-cedar.flohmarkt_karte" } as const;
+  const KREIDE = "capitalArena.kreidespringer";
+  const kreide1 = {
+    art: "ort",
+    karte: "wegRivertonIronwood.bruecke",
+    ausloeser: "kreide1",
+  } as const;
+
+  it("Odettes König schon erhalten: die Finch-Jagd steht beim Meisterproblem", () => {
+    expect(beginne(FINCH, flohmarkt, { finchKoenigErhalten: true }).quest?.schritt).toBe(1);
+    expect(beginne(FINCH, flohmarkt, {}).quest?.schritt).toBe(0);
+  });
+
+  it("Meisterproblem gelöst und besprochen: gleich erledigt, mit den 50 Münzen", () => {
+    const fertig = {
+      finchKoenigErhalten: true,
+      ausgangWegGhostCapitalMeisterproblem: "sieg",
+      finchErledigt: true,
+    };
+    const { quest, wirkungen } = beginne(FINCH, flohmarkt, fertig);
+    expect(quest?.erledigt).toBe(true);
+    expect(wirkungen).toContainEqual({ art: "muenzen", anzahl: 50 });
+  });
+
+  it("Kreidenacht schon gespielt: der Kreidespringer verlangt Mos Gespräch nicht noch einmal", () => {
+    const beide = { kreide5Gefunden: true, kreidenachtErledigt: true };
+    expect(beginne(KREIDE, kreide1, beide).quest?.erledigt).toBe(true);
+    // Mo noch nicht gesprochen: Die Quest wartet dort, ihr Gespräch geht nicht verloren.
+    const offen = beginne(KREIDE, kreide1, { kreide5Gefunden: true }).quest;
+    expect([offen?.schritt, offen?.erledigt]).toEqual([1, false]);
+  });
+});

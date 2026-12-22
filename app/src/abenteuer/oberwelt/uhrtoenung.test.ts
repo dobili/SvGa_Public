@@ -56,4 +56,31 @@ describe("Tönung nach der Spieluhr", () => {
     expect(toenungJetzt(welt({ ort, karte: karte("nebel") }), stand(23))).toBe("nacht");
     expect(toenungJetzt(welt({ erinnerung: true }), stand(23))).toBeNull();
   });
+
+  // Befund 22.12.2026: Zedernpfad (orte.json) und Riesenbäume (Szene) waren nachts heller als mittags.
+  it("Dunst nur bei Tag: abends und nachts gilt die Uhr, im Winter früher", () => {
+    const zedern = welt({
+      kennung: "wegMapleCedar.zedernpfad",
+      ort: { karten: [{ kennung: "wegMapleCedar.zedernpfad", licht: "dunst" }] },
+    });
+    const riesen = welt({ karte: karte("dunst"), kennung: "wegCrossroadsPinewood.riesenbaeume" });
+    for (const w of [zedern, riesen]) {
+      const stunden = [7, 12, 17, 19, 22, 2];
+      const erwartet = ["dunst", "dunst", "dunst", "abend", "nacht", "nacht"];
+      expect(stunden.map((s) => toenungJetzt(w, stand(s)))).toEqual(erwartet);
+      expect(lichtJetzt(w, stand(22))).toEqual(lichtJetzt(welt(), stand(22)));
+      const winter = { spieluhr: um(19), dialogvariablen: { kaufGesehen: true } };
+      expect(toenungJetzt(w, winter)).toBe("nacht");
+    }
+  });
+
+  it("nur der Dunst weicht: anderes Licht, ein Dialog und Erinnerungen bleiben auch nachts", () => {
+    for (const fest of ["nebel", "sepia", "dunkel", "abend"])
+      expect(toenungJetzt(welt({ karte: karte(fest) }), stand(22))).toBe(fest);
+    const gesagt = stand(22, { "toenung.mapleFalls.aussen": "dunst" });
+    expect(toenungJetzt(welt(), gesagt)).toBe("dunst");
+    expect(toenungJetzt(welt({ karte: karte("dunst"), erinnerung: true }), stand(22))).toBe(
+      "dunst",
+    );
+  });
 });

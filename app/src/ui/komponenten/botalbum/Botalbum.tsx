@@ -5,7 +5,7 @@
  * blass mit Name und Stärke. Ein Tipp öffnet das Blatt des Bots (Botblatt.tsx).
  *
  * Rolle im Gesamtbild: Sammlung zum Durchblättern wie das Fundstückalbum; geöffnet aus der
- * Profilkarte. Anders als dort zeigen die Lücken den Bot (blass), weil er ein Ziel ist.
+ * Zeile „Bot-Album“ im Profil. Anders als dort zeigen die Lücken den Bot (blass), weil er ein Ziel ist.
  * Abhängigkeiten: botalbum.ts, botfolge.ts, Botblatt.tsx, GegnerBild.tsx, staerkeangabe.ts,
  * speicher, Kopfzeile, i18n.
  */
@@ -29,6 +29,7 @@ import {
 } from "./botalbum";
 import { Bilanzzeile } from "./Bilanzzeile";
 import { Botblatt } from "./Botblatt";
+import { ZuletztBesiegt } from "./ZuletztBesiegt";
 import "../../stil/botalbum.css";
 
 /** Eine Kachel: Porträt, Name und darunter Datum und Bilanz (besiegt) oder die Stärke. */
@@ -86,6 +87,7 @@ export function Botalbum() {
         {t("botalbum.stand", { anzahl: besiegteAnzahl(spiel.besiegt, bots), gesamt: bots.length })}
       </p>
       <p className="hinweis">{t("botalbum.erklaerung")}</p>
+      <ZuletztBesiegt />
       <ol className="botalbum-gitter" data-tour="botalbum-gitter">
         {bots.map((bot) => (
           <li key={bot.kennung}>

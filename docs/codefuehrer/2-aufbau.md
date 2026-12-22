@@ -64,8 +64,8 @@ zu fünf Startseiten:
 | Buch         | `Buch.tsx`         | Karte „Heute“ (Woche, nächster Schritt), Nummernfeld, Kapitel, Knopf zum Lernpfad; jede Kapitelseite (`Kapitel.tsx`) endet mit dem Kapiteltest |
 | Training     | `Training.tsx`     | Stapel der fälligen Wiederholungen, Wischreihen mit Trainern je Buchteil                                                                       |
 | Spielen      | `Spielen.tsx`      | laufende Partie, „Schnell eine Partie“, Rivale, Karte des Monatsturniers, Kacheln zu den Unterseiten                                           |
-| Nachschlagen | `Nachschlagen.tsx` | Glossar, Denkroutine, Checkliste, Steckbriefe, Werkzeuge                                                                                       |
-| Profil       | `Ich.tsx`          | Name und Porträt, Wertung, Fortschritt, Erfolge, Bot-Album, Partien, Einstellungen                                                             |
+| Nachschlagen | `Nachschlagen.tsx` | Glossar, Abbildung suchen, Denkroutine, Checkliste, Steckbriefe, Werkzeuge                                                                     |
+| Profil       | `Ich.tsx`          | Übersicht: Name und Porträt, Einstellungen, Wertung, Stufe und je Unterseite eine Zeile                                                        |
 
 In der Beta steht hinter „Spielen“ ein sechster Reiter „Abenteuer“ (Landkarte). Er führt ins
 Schach-Abenteuer und fehlt in der Fassung für die Leser und in der Buch-Fassung.

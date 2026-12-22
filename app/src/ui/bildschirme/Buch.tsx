@@ -8,6 +8,7 @@
  * Leser tippen die Nummer aus dem Buch ein, etwa „1.26“, oder öffnen ein Kapitel (Kapitelübersicht).
  * Abhängigkeiten: daten/laden.ts, daten/finde.ts, speicher (Fortschritt), Navigation, i18n.
  */
+import { LEERE_TAKTIKWERTUNG } from "../../speicher/taktikwertungLesen";
 import { Startkarten } from "../komponenten/start/Startkarten";
 import { useState, type FormEvent } from "react";
 import { liesMerker } from "../../app/merker";
@@ -93,7 +94,15 @@ function Nummernfeld({ index }: { index: Datenverzeichnis }) {
 function useGesehen(nummer: number, abbildungen: readonly string[]): Anteil {
   const gesehen = useSpeicher((zustand) => zustand.daten.fortschritt.gesehen);
   return kapitelfortschritt(
-    { gesehen, uebungen: {}, trainer: {}, warum: {}, eingeschaetzt: {}, kapiteltests: {} },
+    {
+      gesehen,
+      uebungen: {},
+      trainer: {},
+      warum: {},
+      eingeschaetzt: {},
+      kapiteltests: {},
+      taktikwertung: LEERE_TAKTIKWERTUNG,
+    },
     nummer,
     abbildungen,
     [],

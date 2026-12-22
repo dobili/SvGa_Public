@@ -165,14 +165,26 @@ export async function oeffneProfil(seite: Page): Promise<void> {
     .click();
 }
 
+/** Die Unterseiten des Profils seit dem Umbau vom 22.12.2026. */
+export type Profilseite = "wertung" | "erfolge" | "rekorde" | "weg" | "aussehen" | "partien";
+
+/** Öffnet das Profil und dort eine Unterseite über ihre Zeile. */
+export async function oeffneProfilseite(seite: Page, name: Profilseite): Promise<Locator> {
+  await oeffneProfil(seite);
+  await seite.getByTestId(`profilzeile-${name}`).click();
+  const ziel = seite.getByTestId(`profil-${name}`);
+  await expect(ziel).toBeVisible();
+  return ziel;
+}
+
 /**
- * Öffnet im Profil die Karte „Dein Aussehen“ mit einem Reiter („Brett“, „Figuren“, „Rahmen“ …).
+ * Öffnet Profil › Aussehen mit einem Reiter („Brett“, „Figuren“, „Rahmen“ …).
  * Seit dem Wunsch des Autors vom 7.11.2026 wählt man Brett und Figuren nur noch dort; eine
  * Kachel ist dann `karte.getByTestId("wahl-brett-gruen")` (immer frei) oder
  * `karte.getByTestId("extra-figuren-gold")` (Extra).
  */
 export async function oeffneAussehen(seite: Page, reiter: string): Promise<Locator> {
-  await oeffneProfil(seite);
+  await oeffneProfilseite(seite, "aussehen");
   const karte = seite.getByTestId("extras");
   await karte.getByRole("tab", { name: reiter, exact: true }).click();
   return karte;

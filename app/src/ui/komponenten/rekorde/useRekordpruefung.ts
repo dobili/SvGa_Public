@@ -6,7 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { aendere } from "../../../speicher/speicher";
 import { REKORDARTEN } from "../../../training/rekordarten";
 import type { Nutzerdaten } from "../../../speicher/format";
-import { pruefeRekorde, type Rekordanlass, type Verbesserung } from "../../../training/rekorde";
+import {
+  ALLE_QUELLEN,
+  pruefeRekorde,
+  type Rekordanlass,
+  type Verbesserung,
+} from "../../../training/rekorde";
 
 /**
  * Ändert die Nutzerdaten, prüft danach die Rekorde des Anlasses und speichert beides in einem Zug.
@@ -45,4 +50,15 @@ export function useRekordpruefung(anlass: Rekordanlass): readonly Verbesserung[]
     });
   }, [quelle, wert]);
   return neue;
+}
+
+/**
+ * Trägt beim Öffnen nach, was schon erreicht, aber noch kein Rekord ist (etwa nach dem Einlesen
+ * einer Sicherung). Gilt für die Rekordtafel und die Übersicht im Profil: Sonst stünde dort
+ * „0 Rekorde“, bis man die Unterseite einmal geöffnet hat.
+ */
+export function useRekordnachtrag(): void {
+  useEffect(() => {
+    void aendere((d) => pruefeRekorde(d, { quelle: ALLE_QUELLEN }, new Date(), REKORDARTEN).daten);
+  }, []);
 }

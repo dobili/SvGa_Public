@@ -9,7 +9,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { eintrag, oeffnePartie, spielePartienEin } from "./auswertungpartie";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 /** Die Züge der Opernpartie als UCI (wie in auswertungpartie.ts). */
 const UCI_DER_PARTIE =
@@ -62,7 +62,7 @@ test("Partie als Variante: Engine-Folgen, Werte übernommen, Analyse nur neu, Ba
   // Zurück in der Partie und in der Partienliste: die Zahl der eigenen Varianten.
   await page.getByRole("button", { name: "Zurück" }).first().click();
   await expect(page.getByTestId("variantenzahl")).toContainText("1 eigene Variante");
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await expect(page.getByTestId("variantenmarke").first()).toHaveAttribute(
     "aria-label",
     "1 eigene Variante",
@@ -145,7 +145,7 @@ test("Klar verloren, aber beste Züge: kein „?“, Rekord „ohne Patzer“ (N
 }) => {
   await starteImBrowser(page);
   await spielePartienEin(page, [verloreneBestePartie()]);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page
     .locator(".partienliste li.partieeintrag")
     .first()
@@ -159,7 +159,7 @@ test("Klar verloren, aber beste Züge: kein „?“, Rekord „ohne Patzer“ (N
   await expect(page.getByTestId("zeitleiste")).toContainText("Gut gespielt!");
   await expect(page.getByTestId("moment-fehler")).toHaveCount(0);
   // Profil › Deine Rekorde: die Partie zählt als längste ohne Patzer.
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "rekorde");
   await expect(page.getByTestId("rekordtafel")).toContainText("30 Halbzüge ohne Patzer");
 });
 

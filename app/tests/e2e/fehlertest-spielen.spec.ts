@@ -3,7 +3,7 @@
  * Handygröße 360 × 800: Was dabei als Fehler auffiel, hält dieser Test fest.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfil, oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 /** So lange darf das Öffnen der eingelesenen Partie samt Auswertung dauern (ms). */
 const AUSWERTUNG_FRIST = 30_000;
@@ -14,7 +14,7 @@ test("PGN in deutscher Notation mit Doppeltipp: richtig gelesen und nur einmal a
   page,
 }) => {
   await starteImBrowser(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = page.getByTestId("pgnimport");
   // Schäfermatt deutsch: „Sc6“ und „Lc4“ wurden früher als Bauernzüge c6 und c4 gelesen.
@@ -23,13 +23,13 @@ test("PGN in deutscher Notation mit Doppeltipp: richtig gelesen und nur einmal a
   await expect(page.getByTestId("partieende")).toContainText("Matt", {
     timeout: AUSWERTUNG_FRIST,
   });
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await expect(page.locator(".partienliste li.partieeintrag")).toHaveCount(1);
 });
 
 test("PGN einer Schachvariante wird mit Grund abgelehnt", async ({ page }) => {
   await starteImBrowser(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = page.getByTestId("pgnimport");
   await formular
@@ -61,6 +61,7 @@ test("zwei Tabs: Änderung im ersten Tab überlebt eine Änderung im zweiten", a
   await expect(zweite.getByTestId("profilname")).toHaveText("Noch ohne Namen");
   await setzeName(page, "Anna");
   // Der zweite Tab ändert etwas anderes: PGN einlesen.
+  await zweite.getByTestId("profilzeile-partien").click();
   await zweite.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = zweite.getByTestId("pgnimport");
   await formular.getByLabel("PGN der Partie").fill("1. f3 e5 2. g4 Qh4# 0-1");
@@ -68,6 +69,7 @@ test("zwei Tabs: Änderung im ersten Tab überlebt eine Änderung im zweiten", a
   await expect(zweite.getByTestId("partieende")).toContainText("Matt");
   await page.reload();
   await oeffneProfil(page);
-  await expect(page.locator(".partienliste li.partieeintrag")).toHaveCount(1);
   await expect(page.getByTestId("profilname")).toHaveText("Anna");
+  await oeffneProfilseite(page, "partien");
+  await expect(page.locator(".partienliste li.partieeintrag")).toHaveCount(1);
 });

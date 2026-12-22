@@ -115,6 +115,16 @@
   margin-left: auto;
 }
 
+/* Ab Kapitel 7 kommen „Warnsignale“ als achter Knopf dazu; statt einer Reihe und einem einzelnen
+   Knopf darunter stehen auf schmalen Geräten zwei gleiche Reihen (App-Prüfung, 22.12.2026). */
+@media (max-width: 440px) {
+  .brettschalter-gruppe:has(> :nth-child(8)) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(var(--tippflaeche), 1fr));
+    width: 100%;
+  }
+}
+
 /* Symbol mit kurzem Wort darunter (DS5): Einsteiger erkennen „Röntgen“ oder „Zählen“ nicht am
    Bild allein. Sieben Knöpfe (mit „Sammlung“) passen auch bei 360 Pixeln in eine Zeile. */
 .brettschalter {

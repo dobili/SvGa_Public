@@ -125,10 +125,12 @@ export class Verkehrsschicht {
     this.koerper = new Fahrzeugkoerper(szene, held, zellen);
     erzeugePlatzhalter(szene, kachel);
     if (!this.leer) void this.ladeBoegen();
+    // Prüfhaken für Proben (nur lesen, wie __tueren in tuerschicht.ts): Die Dinerprobe braucht die
+    // Fahrzeuge auch ohne __verkehrSofort, das den Takt ändert.
+    (globalThis as { __verkehrsschicht?: Verkehrsschicht }).__verkehrsschicht = this;
     // Fotos und Proben (verkehrsfoto.spec.ts): das erste Fahrzeug je Route kommt sofort.
     if (!verkehrSofort()) return;
     for (const r of this.verkehr.routen) this.verkehr.bisNaechstes.set(r.name, 0);
-    (globalThis as { __verkehrsschicht?: Verkehrsschicht }).__verkehrsschicht = this; // Probe liest
   }
 
   /** Hat die Karte Verkehr? Ohne Routen rechnet die Schicht nichts. */

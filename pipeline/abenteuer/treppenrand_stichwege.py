@@ -18,17 +18,16 @@ ohne Hinweis, Zahl der Hinweise höchstens ``OBERGRENZE`` (darf nur sinken).
 
 Feld = tuple[int, int]
 
-# Höchstzahl der Stichweg-Hinweise über alle Szenen (Stand 4.12.2026: 51 → 48); darf nur sinken.
-# Geprüft 12.12.2026: Alle 48 sind gewollter Bestand, jeder hat unten in GEPRUEFT ein Ziel (Tür, Tor,
+# Höchstzahl der Stichweg-Hinweise über alle Szenen (Stand 22.12.2026: 47); darf nur sinken.
+# Geprüft 12.12.2026: Alle sind gewollter Bestand, jeder hat unten in GEPRUEFT ein Ziel (Tür, Tor,
 # Zaunlücke, Mündung); die Zahl zählt jede Fassung einer Karte mit. Kein offener Fehler.
-OBERGRENZE = 48
+OBERGRENZE = 47
 
 # Szenen einer Karte, die dasselbe Raster haben (Fassungen), teilen sich einen Eintrag.
 CEDAR = ("cedar-creek-aussen", "cedar-creek-aussen-samstag")
 CROSSROADS = ("crossroads-aussen", "crossroads-aussen-gatter-offen")
 GHOST = ("ghost-town-aussen", "ghost-town-aussen-mine-offen")
 LOCKPORT = ("lockport-aussen", "lockport-aussen-steg-offen", "lockport-aussen-boot-an-land")
-PARK = ("maple-falls-park", "maple-falls-park-steg-neu")
 RIVERTON = (
     "riverton-aussen",
     "riverton-aussen-nachspiel",
@@ -52,7 +51,7 @@ GEPRUEFT: dict[tuple[tuple[str, ...], Feld], str] = {
     (LOCKPORT, (7, 46)): "Weg endet vor der Tür der Bäckerei (gekürzt 4.12.2026)",
     (LOCKPORT, (68, 45)): "Weg endet an der Tür des Schuppens",
     (("maple-falls-aussen",), (55, 31)): "Weg vom Gehsteig endet an der Lücke im Spielplatzzaun",
-    (PARK, (5, 8)): "Weg endet an der Absperrung vor der kaputten Brücke (Geschichte)",
+    (("maple-falls-park",), (5, 8)): "Weg endet an der Absperrung vor der kaputten Brücke (Geschichte)",
     (("pinewood-camp-aussen",), (35, 21)): "Weg endet am Fahnenmast neben dem Stand",
     (RIVERTON, (47, 53)): "Weg am Pavillon mündet seitlich in das Pflaster am Südrand",
     (("summit-city-aussen",), (74, 33)): "Weg endet an der Steinstufe der Bergwacht (gekürzt 4.12.2026)",

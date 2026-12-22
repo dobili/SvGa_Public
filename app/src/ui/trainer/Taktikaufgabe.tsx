@@ -33,7 +33,9 @@ import { useBrettbedienung } from "../komponenten/brettbedienung/useBrettbedienu
 import { Antwortmeldung } from "./Rundenrahmen";
 import type { Runde } from "./useRunde";
 import { themaTaktik } from "../../speicher/themenprotokoll";
+import { notiereTaktikwertung } from "../../training/taktikwertung";
 import { antworteMitKarte } from "./kartenantwort";
+import { Taktikwertungsaenderung } from "./Taktikwertungsaenderung";
 import { useSammelstellung } from "./sammelstellung";
 import { Knopfsymbol } from "../komponenten/bausteine/Knopfsymbol";
 import { TaktikHerausforderungsknopf } from "../komponenten/teilen/TaktikHerausforderung";
@@ -230,7 +232,10 @@ export function Taktikaufgabe({
   const kartenwertung = useKartenwertung();
   const melde = (richtig: boolean) => {
     if (!kartenwertung) {
-      antworteMitKarte(runde, "taktik", aufgabe.id, richtig, thema);
+      antworteMitKarte(runde, "taktik", aufgabe.id, richtig, thema, (daten, jetzt) =>
+        // Die Taktikwertung gehört zum Trainer der App; Rätsel im Schach-Abenteuer zählen nicht.
+        imSpiel ? daten : notiereTaktikwertung(daten, aufgabe, richtig, jetzt),
+      );
     } else if (runde.ergebnis === null) {
       runde.beantworte(richtig);
       kartenwertung(aufgabe.id, richtig);
@@ -327,6 +332,7 @@ export function Taktikaufgabe({
           })}
         </Antwortmeldung>
       )}
+      {!imSpiel && <Taktikwertungsaenderung fertig={fertig} />}
       {fertig && motivAbfragen && <MotivBenennen aufgabe={aufgabe} />}
       {/* P9: gelöste Aufgabe aus freier Quelle als Herausforderung teilen (nur Lichess, E7). */}
       {fertig && !imSpiel && <TaktikHerausforderungsknopf aufgabe={aufgabe} />}

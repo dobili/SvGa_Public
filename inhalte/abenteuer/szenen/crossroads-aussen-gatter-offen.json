@@ -1261,10 +1261,10 @@
     {
       "name": "rinder",
       "typ": "tier",
-      "feld": [12, 3],
+      "feld": [11, 2],
       "eigenschaften": {
         "von": "11,2",
-        "bis": "14,5",
+        "bis": "12,3",
         "verhalten": "ausweichen"
       }
     },
@@ -1281,11 +1281,11 @@
     {
       "name": "rinderRand",
       "typ": "tier",
-      "feld": [60, 27],
+      "feld": [61, 29],
       "eigenschaften": {
-        "von": "59,26",
-        "bis": "62,27",
-        "verhalten": "ausweichen"
+        "von": "61,29",
+        "bis": "60,30",
+        "verhalten": "grasen"
       }
     },
     {

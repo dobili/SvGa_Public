@@ -1,7 +1,10 @@
 Stand: 22.12.2026 abends (Haupt-Chat): **0.4.18 für beta** (main bleibt 0.4.8): Einsteigen mit
 Zählsperre für „Weiter“ (S4, buehnensperre.ts), Juno bis Riverton und die vier Begleitlücken (S2),
-Guckloch als Probe an zwei Häusern (guckloch.ts), Furt und vier Hintergründe, kartenbildstand.py (S3).
-Folgt: große Tiere (S3, s3/tiere-gross-2212), Herden sperren und Dunst, Pavillon, Durchblick (S4),
+Guckloch als Probe an zwei Häusern (guckloch.ts), Furt und vier Hintergründe, kartenbildstand.py,
+große Tiere in echter Größe (S3), hängende Briefaufgaben nach dem Epilog (S2, schluss/briefe-haengen).
+Folgt: Winter (S3: s3/winter-ufer-2212, s3/schnee-fassaden-2212, s3/riesenbaeume-ufer-2212), Akt-1-Texte
+und doppelte Figuren (S2: schluss/akt1-funde, schluss/doppelt), Herden sperren und Dunst, Pavillon,
+Durchblick (S4),
 Glasbrücke (S4, zurück wegen Tiefe neben der Brücke), schluss/nachts-heim (S2, wartet auf S3s
 Nachstellung: die Nachtfotos stammten vom Beginn von Akt 3). Probelauf Akt 1: zuerst Fundlisten.
 

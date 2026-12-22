@@ -23,6 +23,14 @@ WURZEL = Path(__file__).resolve().parents[2]
 INHALTE = WURZEL / "inhalte" / "abenteuer"
 SCHNEE_TYPEN = ("dach",)
 AUSSPAREN = ("schild", "fenster", "tuer", "sonstiges", "schornstein")
+# Dächer, deren Schnee je Pixel am Bild bestimmt ist (Warum: Rechtecke um Aufbauten blieben frei, unter
+# Traufen fehlte Schnee; Deckungsprüfung 22.12.2026). Gilt vor HAND, GIEBEL und den Bauteilen.
+PIXELDATEI = INHALTE / "katalog_korrekturen" / "schneeflaechen_pixel.json"
+PIXELGENAU: dict[str, list] = {
+    name: gruppe["dach"]
+    for gruppe in json.loads(PIXELDATEI.read_text(encoding="utf-8"))["daecher"]
+    for name in gruppe["namen"]
+}
 # Von Claude am vergrößerten Bild bestimmt, wo die Bauteile nicht reichen
 HAND: dict[str, list[list[int]]] = {
     # Kirche Ironwood: braune Dachflächen links und rechts des Giebels bis zur Giebelkante (gestuft je
@@ -76,7 +84,6 @@ HAND: dict[str, list[list[int]]] = {
 # bekommt keinen Schnee. Von Claude am vergrößerten Bild bestimmt; Häuser mit gleichem Bild teilen ihn.
 SCHUPPENGIEBEL = (24, 26, 0, 48, 36)
 FARMHAUS2 = (52, 74, 10, 96, 112)
-SCHEUNE = (64, 92, 0, 128, 112)
 # Schuppen in Lockport (rot, blau, Bootsschuppen): gleiche Vorlage, Spitze der Giebelleiste bei y 28, unten
 # bei y 44 über die ganze Breite (Befund des Autors 10.12.2026, Nr. 42: Schnee auf der Giebelfront)
 LOCKPORTSCHUPPEN = (24, 28, 0, 48, 44)
@@ -85,18 +92,13 @@ GIEBEL: dict[str, tuple[int, int, int, int, int]] = {
     "ld14BlockhuetteKamin": (34, 26, 4, 64, 54),
     "ld20Dorfbaeckerei": (56, 36, 8, 104, 88),
     "iw5Kesselhaus": (40, 104, -4, 84, 124),
-    "iw8SchuppenRot": SCHUPPENGIEBEL,
-    "iw5Schuppen": SCHUPPENGIEBEL,
     "wc5Gartenhaus": SCHUPPENGIEBEL,
     "wc5GartenhausB": SCHUPPENGIEBEL,
     "ld14HausGruen": FARMHAUS2,
     "mf4BauernhausBreit": FARMHAUS2,
     "mf8FlohmarktHof": FARMHAUS2,
     "pd10WerkGruen": FARMHAUS2,
-    "wr5Scheune": SCHEUNE,
-    "rv5Gueterschuppen": SCHEUNE,
     # Summit City (Fund D11, 22.12.2026), gleiche Bilder wie die Häuser oben
-    "sc8Stadel": SCHEUNE,
     "sc8HofBreit": FARMHAUS2,
     "rv5Schuppen": SCHUPPENGIEBEL,
     # Summit City und Hochebene, Dachkante je Bild am vergrößerten Bild bestimmt
@@ -255,7 +257,9 @@ def chalet() -> list[Rechteck]:
 
 
 def schneeflaechen(name: str, bauteile: dict) -> list[Rechteck]:
-    """Von Hand (HAND, FARMHAUS1, CHALET) oder aus den Bauteilen, ohne Giebelfront (GIEBEL)."""
+    """Je Pixel (PIXELGENAU), von Hand (HAND, FARMHAUS1, CHALET) oder aus den Bauteilen, ohne Giebelfront (GIEBEL)."""
+    if name in PIXELGENAU:
+        return list(PIXELGENAU[name])
     if name in FARMHAUS1:
         return farmhaus1()
     if name in CHALET:

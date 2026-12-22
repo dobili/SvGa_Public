@@ -23,6 +23,7 @@ import {
   type Fahrzeugauftrag,
 } from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import { wegZu } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
 import { stelle } from "./stellschicht";
 import { lageVon, type Fahrzeug } from "./verkehr";
@@ -63,6 +64,30 @@ function warte(buehne: Fahrzeugbuehne, fertig: () => boolean): Promise<boolean> 
   });
 }
 
+/** So nah vor dem Halt (Felder) und so lange (ms) muss ein Fahrzeug stehen, um als da zu gelten. */
+const KURZ_VOR_HALT = 8;
+const STEHT_MS = 400;
+
+/**
+ * Prüfung je Bild: Steht das Fahrzeug an seinem Halt? Auch kurz davor, wenn es dort steht, weil
+ * jemand auf der Fahrbahn wartet: Es kommt nicht weiter, bis der Dialog weitergeht, und der wartet
+ * auf das Fahrzeug (Weiterprobe 22.12.2026: Der Fernbus nach Silicon Bay hielt 7 Felder vor dem Halt
+ * vor Held, Mama und Juno, in Crossroads 5; beide Zeilen hingen bis zur Frist von 20 Sekunden).
+ */
+function stehtAmHalt(f: Fahrzeug): () => boolean {
+  let seit: number | null = null;
+  return () => {
+    if (f.haltBei === null || f.tempo > 0) {
+      seit = null;
+      return false;
+    }
+    if (f.strecke >= f.haltBei) return true;
+    if (f.haltBei - f.strecke > KURZ_VOR_HALT) return false;
+    seit ??= Date.now();
+    return Date.now() - seit >= STEHT_MS;
+  };
+}
+
 /** Art der Route, deren Fahrzeug mit Schritt ein- und aussteigen lässt (zugtuer.ts). */
 const ZUG = "zug";
 
@@ -94,7 +119,7 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
   const f = verkehr.ankunft(a.route);
   if (!f) return console.warn(`Story-Fahrt: Route ${a.route} fehlt oder ist zugestellt`);
-  const steht = () => f.haltBei !== null && f.strecke >= f.haltBei && f.tempo === 0;
+  const steht = stehtAmHalt(f);
   // Abgebrochen (brichAnkunftAb): Das Fahrzeug fährt durch, niemand steigt aus.
   const abgebrochen = () => f.haltBei === null;
   if (!(await warte(b, () => steht() || abgebrochen())))
@@ -129,8 +154,16 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   await Promise.all(a.personen.map((wer) => fuehre(z, { wer, ziel: { name: "held" } })));
 }
 
-/** So weit (Felder) darf eine Person weg sein und geht noch ganz zur Tür; weiter wird sie aufgestellt. */
+/**
+ * So lang (Felder) darf der Weg einer Person zur Tür sein, dann geht sie ihn ganz; sonst wird sie nahe
+ * der Tür aufgestellt. Weglänge statt Luftlinie (Weiterprobe 22.12.2026, Wüstenzug Port Delacroix:
+ * nah in der Luftlinie, außen herum gut 4 Sekunden).
+ */
 const NAHE_FELDER = 6;
+/** Höchstens so lang (Felder) ist der Weg vom Aufstellfeld zur Tür. */
+const KURZER_WEG = 4;
+/** So lange blendet eine Person beim Umstellen an die Tür aus und wieder ein (ms). */
+const UMSTELLEN_MS = 200;
 /** So nah (Felder) muss eine Person nach ihrem Weg an ihrem Türfeld sein, sonst fand sie keinen Weg. */
 const AN_DER_TUER = 1;
 
@@ -166,22 +199,45 @@ function bildNachSchwenk(z: Fuehrungszugang, mitte: { x: number; y: number }, ze
 }
 
 /**
- * Wer weiter als NAHE_FELDER weg oder nicht im Bild ist, steht zuerst nahe der Tür und geht den Rest
- * (Vorgabe S2, Punkt 2: am Steg kam der Held nie ins Bild, der Bus fuhr ohne ihn sichtbar ab).
+ * Wer einen weiteren Weg als NAHE_FELDER hat oder nicht im Bild ist, steht zuerst nahe der Tür und geht den Rest
+ * (Vorgabe S2, Punkt 2: am Steg kam der Held nie ins Bild, der Bus fuhr ohne ihn sichtbar ab). Steht
+ * die Person jetzt im Bild, blendet sie dabei kurz aus und wieder ein (Vorbehalt des Verifizierers
+ * teil22: sie sprang sichtbar 4 bis 29 Felder weit).
  */
-function holeHeran(
+async function holeHeran(
   z: Fuehrungszugang,
   wer: string,
   tuer: Feld,
   bild: Phaser.Geom.Rectangle,
   drin: (x: number, y: number) => boolean,
-): void {
+): Promise<void> {
   const figur = figurZu(z, wer);
   if (!figur) return;
   const hier = fusskachel(figur, z.kachel);
-  const weit = Math.max(Math.abs(hier.x - tuer.x), Math.abs(hier.y - tuer.y)) > NAHE_FELDER;
-  if (!weit && bild.contains(figur.x, figur.y)) return;
-  stelle(z, { wer, feld: feldNaheTuer(tuer, hier, tuerfrei(z), drin), liegt: false });
+  if (weglaenge(z, hier, tuer) <= NAHE_FELDER && bild.contains(figur.x, figur.y)) return;
+  // Nur ein Feld, von dem der Weg zur Tür auch kurz ist (nicht hinter einer Bank oder am Gleis).
+  const abseits = (x: number, y: number) => drin(x, y) || weglaenge(z, { x, y }, tuer) > KURZER_WEG;
+  const feld = feldNaheTuer(tuer, hier, tuerfrei(z), abseits);
+  const sichtbar = z.szene.cameras.main.worldView.contains(figur.x, figur.y);
+  if (sichtbar) await blende(z, figur, 0);
+  stelle(z, { wer, feld, liegt: false });
+  if (sichtbar) await blende(z, figur, 1);
+}
+
+/** Felder bis zur Tür auf dem Weg, den die Person ginge; unendlich ohne Weg. */
+const weglaenge = (z: Fuehrungszugang, von: Feld, tuer: Feld): number =>
+  wegZu(von, [tuer], z.weg ?? z.frei)?.length ?? Infinity;
+
+/** Blendet eine Figur in UMSTELLEN_MS auf die Deckkraft `ziel`. */
+function blende(z: Fuehrungszugang, figur: Phaser.GameObjects.Sprite, ziel: number): Promise<void> {
+  return new Promise((fertig) => {
+    z.szene.tweens.add({
+      targets: figur,
+      alpha: ziel,
+      duration: UMSTELLEN_MS,
+      onComplete: () => fertig(),
+    });
+  });
 }
 
 /** Nach dem Weg: Wer die Tür nicht erreicht hat (kein Weg), steht jetzt an ihr (Punkt 2). */
@@ -208,14 +264,18 @@ async function abfahrt(
 ): Promise<void> {
   const verkehr = b.verkehr;
   if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
-  const steht = verkehr.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
-  const f = steht ?? verkehr.ankunft(a.route, true);
+  const gehalten = verkehr.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
+  const f = gehalten ?? verkehr.ankunft(a.route, true);
   if (!f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
+  // Fährt es noch ein, erst warten, bis es steht: Die Türfelder rechnen von seiner Lage
+  // (Vorbehalt des Verifizierers teil22, Crossroads).
+  const steht = stehtAmHalt(f);
+  await warte(b, () => f.haltBei === null || steht());
   const drin = drinnen(verkehr, f);
   const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drin);
   const tuer = (i: number) => felder[i] ?? felder[0] ?? f.route.punkte[0] ?? { x: 0, y: 0 };
   const bild = bildNachSchwenk(z, fahrzeugmitte(f, z.kachel), zeige);
-  a.personen.forEach((wer, i) => holeHeran(z, wer, tuer(i), bild, drin));
+  await Promise.all(a.personen.map((wer, i) => holeHeran(z, wer, tuer(i), bild, drin)));
   await Promise.all(a.personen.map((wer, i) => fuehre(z, { wer, ziel: { feld: tuer(i) } })));
   a.personen.forEach((wer, i) => anDieTuer(z, wer, tuer(i)));
   await steigeEin(z, f, a.personen, tuer);

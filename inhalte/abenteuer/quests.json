@@ -268,7 +268,7 @@
           "text": "quest.besserWerden.schritt4",
           "ereignis": {
             "art": "dialog",
-            "knoten": "maple-falls-wohnzimmer.aufbruch"
+            "knoten": "maple-falls-wohnzimmer.aufbruch_morgen"
           },
           "wirkungen": [
             {

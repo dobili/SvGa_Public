@@ -448,7 +448,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {not landstrasseMitJuno: Juno walks beside you, backpack on her back. Two hours, along the river. #sprecher:erzaehler}
     ~ landstrasseMitJuno = true
 - else:
-    Juno is waiting at the town sign. Two hours, along the river. #sprecher:erzaehler
+    Juno is already waiting where the country road begins. Two hours, along the river. #sprecher:erzaehler
     There you are! I brought cookies. #sprecher:juno #stimmung:froh
     ~ begleiter = "juno"
     ~ landstrasseMitJuno = true

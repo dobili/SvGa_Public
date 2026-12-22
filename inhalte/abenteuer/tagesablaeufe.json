@@ -3918,7 +3918,7 @@
           "karte": "mapleFalls.aussen"
         },
         {
-          "wenn": "clubBeigetreten und nicht aufbruchGesehen",
+          "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen",
           "karte": "mapleFalls.clubraum"
         },
         {

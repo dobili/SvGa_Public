@@ -949,6 +949,11 @@ Aussehen aller Orte ändert. Magst du die Probe?
    Juno ist es nach dem Highway-Aufbruch genauso. **Empfehlung:** Wer da ist, fährt nach Maple Falls
    mit, und zu Hause geht jeder an seinen Platz. Die Fahrt nach Port Delacroix bleibt unverändert.
 
+   **Dasselbe am Fernbus aus Crossroads und an der Fähre nach Silicon Bay:** Mama (teils auch Juno)
+   steigt laut Text mit ein oder steht mit an Deck, fehlt am Ziel aber ohne ein Wort. **Empfehlung als
+   gemeinsame Regel für alle Reisen:** Wer mit einsteigt, ist am Ziel auch dabei; nur in Maple Falls
+   geht jeder an seinen Platz. Kommt Juno erst am Ziel dazu, sagt sie einen kurzen Satz.
+
 Alles drei ändert die Erzählung, deshalb noch nicht umgesetzt.
 
 ### W2 Varianten in der App: Freischaltziele und Gegner (14.12.2026)

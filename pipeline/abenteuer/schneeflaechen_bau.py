@@ -213,7 +213,7 @@ def chalet() -> list[Rechteck]:
 
 
 def schneeflaechen(name: str, bauteile: dict) -> list[Rechteck]:
-    """Je Pixel (PIXELGENAU), von Hand (HAND, FARMHAUS1, CHALET) oder aus den Bauteilen, ohne Giebelfront (GIEBEL)."""
+    """Je Pixel (PIXELGENAU), von Hand (HAND, FARMHAUS1, CHALET) oder aus den Bauteilen, ohne GIEBEL."""
     if name in PIXELGENAU:
         return list(PIXELGENAU[name])
     if name in FARMHAUS1:

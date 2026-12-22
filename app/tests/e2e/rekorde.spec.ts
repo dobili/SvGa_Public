@@ -4,7 +4,13 @@
  * Erreichtem, Vorschlägen und „Los“), Übernahme des Merkers der Zeitrunde.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneProfilseite, oeffneTrainer, starteImBrowser, starteUebung } from "./hilfen";
+import {
+  oeffneProfil,
+  oeffneProfilseite,
+  oeffneTrainer,
+  starteImBrowser,
+  starteUebung,
+} from "./hilfen";
 
 const feld = (page: Page, name: string) =>
   page.getByRole("button", { name: new RegExp(`^${name}(,|$)`) });
@@ -22,7 +28,10 @@ test("Rundenende meldet neue Rekorde, die Tafel im Profil zeigt sie", async ({ p
   const meldung = page.getByTestId("runde-ende").getByTestId("neuer-rekord");
   await expect(meldung).toContainText("Neuer Rekord: 16 richtige Antworten.");
   await expect(meldung).toContainText("Neuer Rekord: 1 Lerntag.");
-  await oeffneProfilseite(page, "rekorde");
+  // Schon die Übersicht trägt nach: Ihre Zeile nennt die Rekorde, bevor man die Seite öffnet.
+  await oeffneProfil(page);
+  await expect(page.getByTestId("profilzeile-rekorde")).toContainText(/[1-9]\d* Rekord/);
+  await page.getByTestId("profilzeile-rekorde").click();
   const tafel = page.getByTestId("rekordtafel");
   await expect(tafel).toContainText("Deine Rekorde");
   await expect(tafel.getByTestId("rekord-trainerTag")).toContainText("16 richtige Antworten");

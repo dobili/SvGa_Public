@@ -158,3 +158,25 @@ test("Doppeltipp auf den Zurück-Knopf: höchstens eine Ansicht zurück, die App
   await page.goBack();
   await expect(page.locator(".kapitelliste")).toBeVisible();
 });
+
+test("Neuladen mit geerbtem Wächter: Schließen und „Zurück“ verlassen die App nicht", async ({
+  page,
+}) => {
+  await page.setViewportSize(HANDY);
+  await starteImBrowser(page);
+  // Der ungünstigste Fall: Der Eintrag des Wächters ist der einzige der App im Verlauf.
+  await page.evaluate(() =>
+    window.history.replaceState({ app: "schach-von-grund-auf", waechter: true }, ""),
+  );
+  await page.reload();
+  await oeffneProfilseite(page, "erfolge");
+  await page.getByTestId("abzeichen-erstePartie").getByRole("button").click();
+  await page.getByTestId("infofenster").getByRole("button", { name: "Schließen" }).click();
+  await expect(page.getByTestId("infofenster")).toHaveCount(0);
+  await page.getByRole("button", { name: "Profil", exact: true }).first().click();
+  await expect(page.getByRole("heading", { name: "Profil", level: 1 })).toBeVisible();
+  await page.getByRole("button", { name: "App weitergeben" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Profil", level: 1 })).toBeVisible();
+});

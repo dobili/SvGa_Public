@@ -35,6 +35,13 @@ const VERSUCHE = 6;
 const SAATABSTAND = 7919;
 /** So oft spricht der Spieler dasselbe Ziel hintereinander an. */
 const GESPRAECHE = 3;
+/**
+ * Das Ziel eines laufenden Schritts steht an seinem Platz (Regel 1, zielobjekte in
+ * gesamtsimulation-uhr.cjs). Warum: Der gemerkte Stand trug noch die Werte der zuletzt
+ * angesprochenen Figur; war die unterwegs, antwortete das Ziel mit seinem „unterwegs“-Knoten, und
+ * das Werkzeug meldete mit Uhr Funde, die es im Spiel nicht gibt (Tomas um 7 Uhr, 22.12.2026).
+ */
+const AN_SEINEM_PLATZ = { amplatz: true, ablauf: "szene" };
 /** So viele Zeilen des Gesprächs zeigt --zeige je Fund. */
 const ZEILEN_IM_BERICHT = 8;
 
@@ -153,7 +160,7 @@ function versuche(welt, stand, knoten, e, startwert, umweg) {
   let erste = [];
   for (let v = 1; v <= VERSUCHE; v++) {
     const st = neuerStand(startwert * SAATABSTAND + v);
-    st.vars = { ...stand.vars };
+    st.vars = { ...stand.vars, ...AN_SEINEM_PLATZ };
     st.besitz = new Set(stand.besitz);
     st.karten = { ...stand.karten };
     st.muenzen = stand.muenzen;

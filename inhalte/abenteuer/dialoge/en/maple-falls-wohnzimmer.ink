@@ -295,7 +295,7 @@ All done? Then get your things together. #sprecher:mutter #stimmung:laechelt
 === aufbruch_morgen ===
 You wrap the board in its towel and slide it down to the very bottom of the backpack. The sandwiches go on top. #sprecher:erzaehler #szenenbild:brueckeRucksackAbend #uhr:nacht #licht:nacht
 Downstairs, Mom is still clattering with the dishes. Then it goes dark down there, too. #sprecher:erzaehler
-On Friday the kitchen smells of toast. Mom already has her coat on and slides an apple across the table to you. #sprecher:erzaehler #szenenbild:brueckeFreitagMorgen #uhr:morgen #licht:tag
+On Friday the kitchen smells of toast. Mom already has her coat on and holds out an apple to you. #sprecher:erzaehler #szenenbild:brueckeFreitagMorgen #uhr:morgen #licht:tag
 ~ aufbruchGesehen = true
 At the park, where the country road to Cedar Creek begins, Juno is waiting. #sprecher:erzaehler #szenenbild:aus
 -> END

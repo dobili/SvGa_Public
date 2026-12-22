@@ -65,9 +65,6 @@ GEPRUEFT: dict[str, str] = {
     "abschied:mapleFalls.mutterAussen:maple-falls-wohnzimmer.aufbruch_morgen": (
         "Wartet nur bis zur Ankunft im Wohnzimmer (wenn: nicht ankunftGesehen und nicht brettBeruehrt)."
     ),
-    "abschied:mapleFalls.coachDelgado:maple-falls-wohnzimmer.aufbruch_morgen": (
-        "Der Coach ruft nur an; er fährt erst am Samstag mit dem Team im Bus (Story-Bibel, Szene 13)."
-    ),
     "abschied:desertSprings.dot:desert-springs-aussen.highway_aufbruch": (
         "Dot leiht Mama ihr Auto und bleibt selbst in ihrer Garage."
     ),

@@ -299,7 +299,7 @@ Alles erledigt? Dann pack deine Sachen. #sprecher:mutter #stimmung:laechelt
 === aufbruch_morgen ===
 Du wickelst das Brett in sein Handtuch und schiebst es ganz unten in den Rucksack. Die Brote kommen obendrauf. #sprecher:erzaehler #szenenbild:brueckeRucksackAbend #uhr:nacht #licht:nacht
 Unten klappert Mama noch mit dem Geschirr. Dann wird es auch dort dunkel. #sprecher:erzaehler
-Am Freitag riecht die Küche nach Toast. Mama hat den Mantel schon an und schiebt dir einen Apfel über den Tisch. #sprecher:erzaehler #szenenbild:brueckeFreitagMorgen #uhr:morgen #licht:tag
+Am Freitag riecht die Küche nach Toast. Mama hat den Mantel schon an und hält dir einen Apfel hin. #sprecher:erzaehler #szenenbild:brueckeFreitagMorgen #uhr:morgen #licht:tag
 ~ aufbruchGesehen = true
 Am Park, wo die Landstraße nach Cedar Creek beginnt, wartet Juno. #sprecher:erzaehler #szenenbild:aus
 -> END

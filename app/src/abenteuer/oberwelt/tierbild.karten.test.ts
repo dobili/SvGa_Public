@@ -30,24 +30,9 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
   "crossroads-aussen: rinderStrasse: fahrbahn":
     "Geschichte: „Dahinter stehen Rinder mitten auf dem Asphalt“ (Viehgatter vor der Minenstraße)",
 };
-/**
- * Bekannt, noch nicht behoben; darf nur kürzer werden. Kürbishof: Die drei Pferde rennen sechs Felder
- * weit auf einer Linie und holen einander ein. „enten: ziel“: Die Schar schwimmt zum selben Feld
- * (Befund B1, 22.12.2026; im Park behoben, dort hat jede Ente ihre eigene Bahn).
- */
+/** Bekannt, noch nicht behoben; darf nur kürzer werden. */
 const OFFEN: readonly string[] = [
   "kuerbishof-hof: wildpferde: tiere",
-  "bayou-steg: enten: ziel",
-  "cedar-creek-aussen-samstag: enten: ziel",
-  "cedar-creek-aussen: enten: ziel",
-  "lockport-aussen-boot-an-land: enten: ziel",
-  "lockport-aussen-steg-offen: enten: ziel",
-  "lockport-aussen: enten: ziel",
-  "riverton-aussen-nachspiel: enten: ziel",
-  "riverton-aussen-tische-kaputt: enten: ziel",
-  "riverton-aussen-trainingszentrum: enten: ziel",
-  "riverton-aussen-unterschriften: enten: ziel",
-  "riverton-aussen: enten: ziel",
   "weg-ghost-capital-seeufer: enten: ziel",
   "weg-maple-cedar-flussweg: enten: ziel",
   "weg-silicon-delacroix-deich: enten: ziel",

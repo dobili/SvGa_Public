@@ -22,6 +22,7 @@ import { Feuerwerk } from "../bausteine/Feuerwerk";
 import { Heutekopf, Wochenmeldung } from "./Heutekopf";
 import { useLage } from "./naechsterLage";
 import { blendeNaechsterSchrittAus, naechsterSchrittSichtbar } from "./naechsterSchrittMerker";
+import { Tageszeile } from "./Tageszeile";
 import { Tageskette, Tageswahl } from "./Tageskette";
 import { useWochenfeier } from "./wochenfeier";
 import { sichtbareAbschnitte, WOCHENABSCHNITTE } from "./wochenabschnitte";
@@ -32,7 +33,8 @@ import { Wochenreiter } from "./Wochenreiter";
 /** Was die Karte gerade zeigt; reine Ableitung aus Daten, Tag und lokalem Zustand. */
 function useHeuteZustand() {
   const daten = useSpeicher((z) => z.daten);
-  const lage = useLage();
+  const grundlage = useLage();
+  const lage = grundlage && { ...grundlage, weg: liesStartweg() };
   const [aus, setzeAus] = useState(false);
   const [spaeter, setzeSpaeter] = useState(false);
   const [aendern, setzeAendern] = useState(false);
@@ -41,10 +43,7 @@ function useHeuteZustand() {
   const mitZiel = woche.ziel !== null;
   const wocheSichtbar = wochenkarteSichtbar(daten, jetzt) && !(spaeter && !mitZiel);
   const frageOffen = !mitZiel && !spaeter && !spaeterDieseWoche(jetzt) && wocheSichtbar;
-  const liste =
-    !aus && naechsterSchrittSichtbar(jetzt) && lage
-      ? vorschlaege({ ...lage, weg: liesStartweg() })
-      : [];
+  const liste = !aus && naechsterSchrittSichtbar(jetzt) && lage ? vorschlaege(lage) : [];
   const nichtJetzt = () => {
     blendeNaechsterSchrittAus(new Date());
     setzeAus(true);
@@ -56,6 +55,7 @@ function useHeuteZustand() {
   const abschnitte = wocheSichtbar ? sichtbareAbschnitte(WOCHENABSCHNITTE, daten, jetzt) : [];
   return {
     daten,
+    lage,
     woche,
     mitZiel,
     frageOffen,
@@ -91,6 +91,7 @@ export function Heutekarte() {
         </>
       )}
       <Vorschlagskacheln liste={z.liste} nichtJetzt={z.nichtJetzt} />
+      <Tageszeile lage={z.lage} liste={z.liste} />
       <Wochenreiter abschnitte={z.abschnitte} />
     </article>
   );

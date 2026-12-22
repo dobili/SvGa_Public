@@ -35,6 +35,7 @@ import { MERKER_ZUGANIMATION } from "../../brett/useZuganimation";
 import { MERKER_STARTANIMATION } from "../rahmen/Startanimation";
 import { zeigeErklaerungenWieder } from "../werkzeugkarten/useErklaerung";
 import { Einstellungszeile, Schalter } from "./Einstellungszeile";
+import { Erinnerungszeile } from "./Erinnerungszeile";
 
 /** Ein Schalter, gemerkt auf dem Gerät (Voreinstellung: an, gespeichert als „an“ oder „aus“). */
 export interface Merkerschalter {
@@ -121,7 +122,7 @@ function TonZeile() {
 }
 
 /**
- * Startweg (Buch, Spielen, Umsehen): bestimmt, was die Karte „Heute“ zuerst vorschlägt (Wunsch
+ * Startweg (Lernen, Spielen, Buch, Umsehen): bestimmt, was die Karte „Heute“ zuerst vorschlägt (Wunsch
  * des Autors, 6.11.2026). Nur auf dem Gerät gemerkt, wie die Startwahl der ersten Tour.
  */
 function StartwegZeile() {
@@ -160,6 +161,7 @@ export function BedienungZeilen() {
         <MerkerZeile key={s.merker} schalter={s} />
       ))}
       <StartwegZeile />
+      <Erinnerungszeile />
     </>
   );
 }

@@ -1,0 +1,28 @@
+<!--
+  Baustein „Einstiege“ für die Buchseiten (deutsch /, englisch /en/): drei Wege in die App, damit
+  sich auch Besucher ohne Buch gleich angesprochen fühlen (Wunsch des Autors, 22.12.2026). Der
+  Parameter „start“ überspringt die Startwahl der App (src/tour/TourAngebot.tsx).
+-->
+<section class="karte" aria-labelledby="einstiege-titel" data-testid="einstiege">
+  <h2 id="einstiege-titel" class="karte-titel">{{webseite.einstieg.titel}}</h2>
+  <ul class="einstiege">
+    <li>
+      <a href="/app/?start=lernen">
+        <strong>{{webseite.einstieg.lernen}}</strong>
+        <span>{{webseite.einstieg.lernen.text}}</span>
+      </a>
+    </li>
+    <li>
+      <a href="/app/?start=spielen">
+        <strong>{{webseite.einstieg.spielen}}</strong>
+        <span>{{webseite.einstieg.spielen.text}}</span>
+      </a>
+    </li>
+    <li>
+      <a href="/app/?start=buch">
+        <strong>{{webseite.einstieg.buch}}</strong>
+        <span>{{webseite.einstieg.buch.text}}</span>
+      </a>
+    </li>
+  </ul>
+</section>

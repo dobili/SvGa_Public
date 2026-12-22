@@ -22,7 +22,7 @@ test("Startseite: Buch, Shops, Installationsteil, Fußzeile; „Im Browser verwe
     /amazon\.de\/.*\/dp\/3982471583/,
   );
   await expect(page.getByTestId("shops")).toContainText("ISBN 978-3-9824715-8-7");
-  await expect(page.getByTestId("installationsteil")).toContainText("Die App zum Buch");
+  await expect(page.getByTestId("installationsteil")).toContainText("Die App installieren");
   const vorschau = page.locator('meta[property="og:image"]');
   await expect(vorschau).toHaveAttribute("content", /cover-teilen\.jpg$/);
   await page.screenshot({ path: "test-results/bilder/startseite.png", fullPage: true });

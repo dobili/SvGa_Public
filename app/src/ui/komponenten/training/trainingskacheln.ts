@@ -9,10 +9,13 @@
  * Gezeichnet werden die Kacheln in Trainingskacheln.tsx.
  * Abhängigkeiten: lucide, i18n, app/stapel.ts (Ansicht), speicher/format.ts (Nutzerdaten).
  */
-import { BookmarkPlus, Database, GitFork, Map as KartenSymbol, type LucideIcon } from "lucide-react";
+import { BookmarkPlus, Database, GitFork, GraduationCap, Map as KartenSymbol, type LucideIcon } from "lucide-react";
 import type { Ansicht } from "../../../app/stapel";
 import { t, tZahl, type Textschluessel } from "../../../i18n/sprache";
 import type { Nutzerdaten } from "../../../speicher/format";
+import { geschaffteLektionen } from "../../../training/ersteschritte/kursstand";
+import { ERSTESCHRITTE } from "../../../training/ersteschritte/kursvorschlag";
+import { LEKTIONSKENNUNGEN } from "../../../training/ersteschritte/lektionen";
 
 /** Eine Kachel: Ziel ist ein Bildschirm der App oder eine Adresse der Website. */
 export interface Trainingskachel {
@@ -56,6 +59,19 @@ export const TRAININGSKACHELN: readonly Trainingskachel[] = [
       tZahl("trainingslook.fehler", daten.fehler.length, { anzahl: daten.fehler.length }),
     ziel: { ansicht: { bildschirm: "trainer", kennung: "fehlerdatenbank" } },
     tour: "training-fehler",
+  },
+  {
+    // Kurs am Brett für alle, die Schach gerade erst lernen (22.12.2026).
+    kennung: ERSTESCHRITTE,
+    symbol: GraduationCap,
+    titel: "ersteschritte.titel",
+    unterzeile: () =>
+      t("ersteschritte.fortschritt", {
+        anzahl: geschaffteLektionen().length,
+        gesamt: LEKTIONSKENNUNGEN.length,
+      }),
+    ziel: { ansicht: { bildschirm: "zusatz", kennung: ERSTESCHRITTE } },
+    tour: "training-ersteschritte",
   },
   {
     kennung: "kapitel",

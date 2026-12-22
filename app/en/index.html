@@ -13,10 +13,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="text-scale" content="scale" />
     <meta name="theme-color" content="#16253D" />
-    <meta name="description" content="{{buchseite.meta}}" />
-    <meta property="og:type" content="book" />
+    <meta name="description" content="{{startseite.meta}}" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="{{buchseite.titel}}" />
-    <meta property="og:description" content="{{buchseite.meta}}" />
+    <meta property="og:description" content="{{startseite.meta}}" />
     <meta property="og:image" content="https://chess-from-the-ground-up.com/cover-en-teilen.jpg" />
     <meta property="og:url" content="https://chess-from-the-ground-up.com/" />
     <meta property="og:locale" content="en_US" />
@@ -46,7 +46,7 @@
       crossorigin
       href="/node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2"
     />
-    <title>{{buchseite.titel}} – {{startseite.untertitel}}</title>
+    <title>{{buchseite.titel}} – {{startseite.motto}}</title>
     <script>
       // Die installierte App startet direkt in der App, auch wenn sie sich / gemerkt hat.
       if (
@@ -65,9 +65,8 @@
         <img src="/cover-en.webp" alt="{{buchseite.cover}}" width="140" height="198" />
         <div>
           <h1>{{buchseite.titel}}</h1>
-          <p class="startseite-untertitel">{{startseite.untertitel}}</p>
-          <p class="startseite-beta">{{buchseite.erscheint}}</p>
-          <p class="startseite-beta">{{startseite.beta}}</p>
+          <p class="startseite-untertitel">{{startseite.motto}}</p>
+          <p class="startseite-beta">{{startseite.versprechen}}</p>
         </div>
         <!-- DS47: Der Weg in die App gleich oben, statt drei Bildschirme tiefer. -->
         <nav class="startseite-aktionen" aria-label="{{startseite.aktionen}}">
@@ -85,15 +84,17 @@
         </nav>
       </header>
       <main class="startseite-inhalt">
-        <section class="karte" aria-labelledby="buch-titel">
+        <!-- teil: einstiege -->
+        <!-- teil: appvorzuege -->
+        <!-- teil: installationsteil -->
+        <section class="karte" id="buch" aria-labelledby="buch-titel">
           <h2 id="buch-titel" class="karte-titel">{{startseite.buch.titel}}</h2>
           <p class="buch-untertitel">{{buchseite.untertitel}}</p>
+          <p class="hinweis">{{buchseite.erscheint}}</p>
           <p>{{startseite.buch.text1}}</p>
           <p>{{startseite.buch.text2}}</p>
         </section>
         <!-- teil: buchkauf -->
-        <!-- teil: appvorzuege -->
-        <!-- teil: installationsteil -->
       </main>
       <footer class="startseite-fuss">
         <a class="knopf-link klein" href="{{installation.impressumPfad}}"

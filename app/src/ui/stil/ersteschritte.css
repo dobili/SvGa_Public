@@ -1,0 +1,74 @@
+/*
+ * „Erste Schritte“ (22.12.2026): Übersicht der Lektionen und die Lektion am Brett. Farben nur über
+ * die Größen aus basis.css, damit Hell und Dunkel stimmen; geschafft zeigt Häkchen und Gold.
+ */
+.erstschritt-stand {
+  display: flex;
+  align-items: center;
+  gap: var(--raster);
+}
+
+.erstschritt-stand .fortschrittsbalken {
+  flex: 1;
+}
+
+.lektionsliste {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) * 0.75);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lektionszeile {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--raster) * 1.5);
+  width: 100%;
+  min-height: var(--tippflaeche);
+  padding: var(--raster) calc(var(--raster) * 1.5);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+  text-align: left;
+}
+
+.lektionszeile.naechste {
+  border-color: var(--gold);
+}
+
+.lektionszeile-nummer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--linie-stark);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.lektionszeile.geschafft .lektionszeile-nummer {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.lektionszeile-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.erstschritt-ende {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}
+
+/* Text, Auftrag und Brett enger als auf anderen Seiten: So bleibt „Weiter“ auf dem Handy im Blick. */
+.erstschritt > p {
+  margin: 0;
+}

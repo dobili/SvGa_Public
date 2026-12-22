@@ -17,6 +17,8 @@ import { naechsterSchrittSichtbar } from "./naechsterSchrittMerker";
 import { Rivalenkarte } from "../rivale/Rivalenkarte";
 import { rivalenkarteSichtbar } from "../rivale/rivalenmerker";
 import { RueckblickStartkarte } from "../rueckblick/RueckblickKarten";
+import { bewertungFaellig } from "../../../app/bewertungsbitte";
+import { Bewertungskarte } from "../bewertung/Bewertungskarte";
 import { rueckblickkarteJetzt } from "../rueckblick/rueckblickMerker";
 
 /** Eine Karte der Startseite. */
@@ -45,6 +47,13 @@ export const STARTKARTEN: readonly Startkarte[] = [
   { kennung: "rivale", rang: 30, sichtbar: rivalenkarteSichtbar, Karte: Rivalenkarte },
   // P12 Monatsrückblick: Rang 15 statt 40, sonst verdrängen P1 und P4 die Karte immer (Bericht).
   { kennung: "rueckblick", rang: 15, sichtbar: rueckblickkarteJetzt, Karte: RueckblickStartkarte },
+  // Einmalige Bitte um eine Bewertung, nur in der App aus dem Store (22.12.2026).
+  {
+    kennung: "bewertung",
+    rang: 12,
+    sichtbar: (daten, jetzt) => bewertungFaellig(daten, jetzt),
+    Karte: Bewertungskarte,
+  },
 ];
 
 /**

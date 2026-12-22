@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { oeffneEinstellungsseite, oeffneProfil, starteImBrowser } from "./hilfen";
 
 const ADRESSE = "https://schach-von-grund-auf.com/installieren/";
-const SATZ = "Lern Schach mit mir! Die kostenlose App zum Buch „Schach von Grund auf“:";
+const SATZ = "Lern Schach mit mir! Die kostenlose App „Schach von Grund auf“:";
 
 /** Öffnet das Blatt über den Knopf im Profil. */
 async function oeffneBlatt(page: Page) {

@@ -33,6 +33,8 @@ VAR epilogHinauf = false
 // (orte.json jahreszeit_zustaende, kartenjahreszeit.ts); bleibt gesetzt.
 VAR epilogHerbst = false
 VAR abschiedGesehen = false
+// Aus riverton-aussen.ink (ambrose_rat); hier nur gelesen.
+VAR ankunftRivertonGesehen = false
 // Durchlauf der Geschichte (1, ab „Neues Spiel+“ 2 und mehr; regeln/durchlauf.ts).
 VAR durchlauf = 1
 VAR ambroseVertrauen = 0
@@ -560,6 +562,7 @@ Von unten aus dem Wohnzimmer ruft Mama: „{held}? Die Pizza ist warm! Und bring
 - not (reiheSamBestanden and reiheJunoBestanden): Erst die Stellungen, die deine Mitspieler dir vorlegen. Wer das Rätsel scheut, scheut auch den Gegner. #sprecher:ambrose #stimmung:nachdenklich
 - nadelMapleFalls == 0: Die Trainerin wartet. #sprecher:ambrose #stimmung:laechelt
 - not kenntHale: Eine Nadel am Kragen. Früher gab es dafür Wein, für dich gibt es Limonade. #sprecher:ambrose #stimmung:lacht
+- endeAkt1Gesehen and not ankunftRivertonGesehen: Riverton, Kind. Der Waldweg fängt am Steg an, und deine Freundin hat den Rucksack schon auf. #sprecher:ambrose #stimmung:laechelt
 - endeAkt1Gesehen: Der Weg führt weiter, aber nicht heute. Ruh dich aus. #sprecher:ambrose #stimmung:laechelt
 // Spieltest Akt 1 (7.12.2026, Bündel 4): „Den Namen habe ich nie gehört“ kam auch, nachdem Ambrose
 // mit {held} in Cedar Creek gewesen war.

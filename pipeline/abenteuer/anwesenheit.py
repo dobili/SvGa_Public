@@ -53,6 +53,9 @@ from pipeline.abenteuer.inkfluss import erreichbar
 from pipeline.abenteuer.ortstreue_ink import ist_abseits
 from pipeline.abenteuer.szenenbild import unter_szenenbild
 
+# Begleitung, die nur vom Ende von Akt 1 bis Riverton gilt (Juno in Maple Falls, orte.json): zählt hier nicht
+# als ständige Anwesenheit, sonst übersähe die Prüfung Szenen mit Juno an ihrem Platz (22.12.2026).
+NUR_BIS_RIVERTON = "nicht ankunftRivertonGesehen"
 # Sprecher ohne Platz auf der Karte: Erzähler, Held, Ambrose als Geist neben dem Helden.
 OHNE_PLATZ = frozenset({"erzaehler", "held", "ambrose"})
 SPRECHER = re.compile(r"#sprecher:(\w+)")
@@ -224,7 +227,9 @@ def lade_welt(daten: Path = DATEN) -> Welt:
     orte = lade_orte(daten)
     welt = Welt(namen=_namen(orte, daten), akt=_akte(orte, daten), hauptknoten=_hauptknoten(daten))
     for ort in orte:
-        welt.begleitung[ort["kennung"]] = {b["name"] for b in ort.get("begleiter", [])}
+        welt.begleitung[ort["kennung"]] = {
+            b["name"] for b in ort.get("begleiter", []) if NUR_BIS_RIVERTON not in b.get("wenn", "")
+        }
         if ort.get("art") == "erinnerung" or ort["kennung"].startswith("erinnerung"):
             welt.erinnerungsorte.add(ort["kennung"])
         for karte in ort["karten"]:

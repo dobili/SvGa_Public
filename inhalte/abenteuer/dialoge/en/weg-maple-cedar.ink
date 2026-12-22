@@ -24,6 +24,14 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+// Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR begleiter = ""
+VAR endeAkt1Gesehen = false
+VAR ankunftRivertonGesehen = false
+VAR junoHeimGesehen = false
+VAR highwayAufbruchGesehen = false
+VAR ankunftSummitGesehen = false
+VAR arenaGesehen = false
 VAR ambroseNenntNamen = false
 VAR buchseiten = 0
 VAR finchFiguren = 0
@@ -389,8 +397,34 @@ A white boxwood pawn. A square is burned into the underside of its base. #sprech
 
 // Vor dem Übergang „zedernZurueckPark“ (wenn: nadelCedarCreek). Mr. Dunmore räumt den Stamm nach
 // der Clubnadel von Cedar Creek.
+// Geht Juno auch in Maple Falls mit (bis Riverton, orte.json mapleFalls.begleiter)? Dann bleibt sie nicht
+// am Ortsschild zurück.
+=== function junoSchonDa() ===
+~ return begleiter == "juno" or (endeAkt1Gesehen and not ankunftRivertonGesehen)
+
+// Geht Juno jenseits der Ortsgrenze mit (orte.json wegMapleCedar.begleiter)? In Maple Falls ist sie nach
+// Riverton zu Hause; am Ortsschild kommt sie dazu und verabschiedet sich dort (Autor, 22.12.2026).
+=== function junoDabei() ===
+~ return junoSchonDa() or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
+
+// Übergang „zurueckPark“ (orte.json) von der Landstraße nach Maple Falls.
+=== zurueck_park ===
+{not junoSchonDa() and junoDabei():
+    At the town sign Juno stops. #sprecher:erzaehler
+    -> juno_geht_heim
+}
+-> END
+
+=== juno_geht_heim ===
+I'm heading home. See you later! #sprecher:juno #stimmung:froh
+-> END
+
 === stamm_s2 ===
 {nadelCedarCreek >= 1:
+    {not junoSchonDa() and junoDabei():
+        At the end of the path Juno stops. #sprecher:erzaehler
+        -> juno_geht_heim
+    }
     -> END
 - else:
     A cedar lies across the path; a storm knocked it down. You can't get over it. #sprecher:erzaehler

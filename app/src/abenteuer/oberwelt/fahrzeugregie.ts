@@ -1,7 +1,8 @@
 /**
  * Story-Fahrten auf der Karte (fahrzeugauftrag.ts, Format mit S2): Fahrzeug kommt bis zum Halt seiner
- * Route, Figuren steigen an der Tür aus; oder Figuren gehen zur Tür, steigen ein, und das Fahrzeug
- * fährt ab. Der Dialog wartet, bis das erledigt ist (useBuehne.ts, `laeuft`).
+ * Route, Figuren steigen an der Tür aus; oder Figuren gehen zur Tür und steigen ein, das Fahrzeug
+ * wartet im Bild und fährt mit der nächsten Zeile ab. Der Dialog wartet auf Ankunft und Einsteigen
+ * (useBuehne.ts, `laeuft`), nicht auf die Abfahrt.
  *
  * Rolle im Gesamtbild: Bühnenteil wie fuehrungsschicht.ts (Wege) und stellschicht.ts (Versetzen); das
  * Fahren selbst macht verkehrsschicht.ts. Gewartet wird über das `update`-Ereignis der Szene, mit
@@ -9,17 +10,26 @@
  * Abhängigkeiten: Phaser, fahrzeugauftrag.ts, verkehr.ts, verkehrsroute.ts, fuehrungsschicht.ts,
  * stellschicht.ts, figurblende.ts.
  * Beispiel: `#fahrzeug:fernbus>abfahrt:held,juno` → Held und Juno gehen zur Bustür, blenden aus, der
- * Bus fährt aus dem Bild; am Dialogende ist der Held wieder sichtbar (meist folgt eine Reise).
+ * Bus steht, bis weitergetippt wird, dann fährt er aus dem Bild; am Dialogende ist der Held wieder
+ * sichtbar (meist folgt eine Reise).
  */
 import Phaser from "phaser";
 import { blendeFigur } from "./figurblende";
-import { schrittInsFahrzeug, tuerfelder, type Fahrzeugauftrag } from "./fahrzeugauftrag";
+import type { Feld } from "./belebung";
+import {
+  feldNaheTuer,
+  schrittInsFahrzeug,
+  tuerfelder,
+  type Fahrzeugauftrag,
+} from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import { fusskachel } from "./heldkoerper";
 import { stelle } from "./stellschicht";
-import type { Fahrzeug } from "./verkehr";
+import { lageVon, type Fahrzeug } from "./verkehr";
 import { zugschritt } from "./zugtuer";
 
+/** Mitte einer Kachel. */
+const MITTE = 0.5;
 /** Länger wartet kein Dialog auf ein Fahrzeug (ms): danach geht es ohne weiter. */
 const FRIST_MS = 20_000;
 /** Datenfeld am Helden: Er ist eingestiegen und unsichtbar (zeigeHeldWieder macht ihn sichtbar). */
@@ -29,7 +39,7 @@ const EINGESTIEGEN = "eingestiegen";
 export interface Fahrzeugbuehne {
   readonly verkehr: {
     readonly bereit: boolean;
-    ankunft(route: string): Fahrzeug | null;
+    ankunft(route: string, amHalt?: boolean): Fahrzeug | null;
     abfahrt(route: string): Fahrzeug | null;
     fahrzeuge(): readonly Fahrzeug[];
     /** Stünde eine Figur auf dem Feld im Fahrzeug (verkehrsschicht.ts)? */
@@ -119,33 +129,118 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   await Promise.all(a.personen.map((wer) => fuehre(z, { wer, ziel: { name: "held" } })));
 }
 
-/** Abfahrt: Die Genannten gehen zur Tür und steigen ein (blenden aus), dann fährt es ab. */
-async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag): Promise<void> {
-  const verkehr = b.verkehr;
-  const f = verkehr?.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
-  if (!verkehr || !f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
-  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drinnen(verkehr, f));
-  await Promise.all(
-    a.personen.map((wer, i) =>
-      fuehre(z, {
-        wer,
-        ziel: { feld: felder[i] ?? felder[0] ?? f.route.punkte[0] ?? { x: 0, y: 0 } },
-      }),
-    ),
+/** So weit (Felder) darf eine Person weg sein und geht noch ganz zur Tür; weiter wird sie aufgestellt. */
+const NAHE_FELDER = 6;
+/** So nah (Felder) muss eine Person nach ihrem Weg an ihrem Türfeld sein, sonst fand sie keinen Weg. */
+const AN_DER_TUER = 1;
+
+/** Kamera für `>abfahrt` (useBuehne.ts): fährt zum Punkt, wenn die Zeile selbst keinen Schwenk hat. */
+export type Zeige = (punkt: { readonly x: number; readonly y: number }) => void;
+
+/** Die Abfahrt, die mit der nächsten Zeile oder dem Dialogende kommt (loeseAbfahrt). */
+let ausstehend: {
+  readonly verkehr: NonNullable<Fahrzeugbuehne["verkehr"]>;
+  readonly route: string;
+} | null = null;
+
+/** Mitte des Fahrzeugs in Kartenpixeln. */
+function fahrzeugmitte(f: Fahrzeug, kachel: number): { x: number; y: number } {
+  const l = lageVon(f);
+  return { x: (l.x + MITTE) * kachel, y: (l.y + MITTE) * kachel };
+}
+
+/**
+ * Was nach dem Einsteigen im Bild ist: der jetzige Ausschnitt, oder, liegt das Fahrzeug außerhalb
+ * und darf die Kamera hin (`zeige`), derselbe Ausschnitt um das Fahrzeug (Vorgabe S2, Punkt 1).
+ */
+function bildNachSchwenk(z: Fuehrungszugang, mitte: { x: number; y: number }, zeige?: Zeige) {
+  const sicht = z.szene.cameras.main.worldView;
+  if (sicht.contains(mitte.x, mitte.y) || !zeige) return sicht;
+  zeige(mitte);
+  return new Phaser.Geom.Rectangle(
+    mitte.x - sicht.width / 2,
+    mitte.y - sicht.height / 2,
+    sicht.width,
+    sicht.height,
   );
+}
+
+/**
+ * Wer weiter als NAHE_FELDER weg oder nicht im Bild ist, steht zuerst nahe der Tür und geht den Rest
+ * (Vorgabe S2, Punkt 2: am Steg kam der Held nie ins Bild, der Bus fuhr ohne ihn sichtbar ab).
+ */
+function holeHeran(
+  z: Fuehrungszugang,
+  wer: string,
+  tuer: Feld,
+  bild: Phaser.Geom.Rectangle,
+  drin: (x: number, y: number) => boolean,
+): void {
+  const figur = figurZu(z, wer);
+  if (!figur) return;
+  const hier = fusskachel(figur, z.kachel);
+  const weit = Math.max(Math.abs(hier.x - tuer.x), Math.abs(hier.y - tuer.y)) > NAHE_FELDER;
+  if (!weit && bild.contains(figur.x, figur.y)) return;
+  stelle(z, { wer, feld: feldNaheTuer(tuer, hier, tuerfrei(z), drin), liegt: false });
+}
+
+/** Nach dem Weg: Wer die Tür nicht erreicht hat (kein Weg), steht jetzt an ihr (Punkt 2). */
+function anDieTuer(z: Fuehrungszugang, wer: string, tuer: Feld): void {
+  const figur = figurZu(z, wer);
+  if (!figur) return;
+  const hier = fusskachel(figur, z.kachel);
+  if (Math.max(Math.abs(hier.x - tuer.x), Math.abs(hier.y - tuer.y)) <= AN_DER_TUER) return;
+  stelle(z, { wer, feld: tuer, liegt: false });
+}
+
+/**
+ * Abfahrt (Vorgabe S2, 22.12.2026, Foto des Autors „Ihr steigt ein“ ohne Bus): Das Fahrzeug steht
+ * und ist im Bild (fehlt es, steht es gleich am Halt), die Genannten gehen sichtbar zur Tür und
+ * steigen ein; dann ist „Weiter“ frei. Abfahren tut es erst mit der nächsten Zeile oder dem
+ * Dialogende (loeseAbfahrt), ohne dass der Dialog darauf wartet. Vorher fuhr es schon während der
+ * Zeile ab, und der Text stand bis zu 20 Sekunden über der leeren Haltestelle.
+ */
+async function abfahrt(
+  b: Fahrzeugbuehne,
+  z: Fuehrungszugang,
+  a: Fahrzeugauftrag,
+  zeige?: Zeige,
+): Promise<void> {
+  const verkehr = b.verkehr;
+  if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
+  const steht = verkehr.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
+  const f = steht ?? verkehr.ankunft(a.route, true);
+  if (!f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
+  const drin = drinnen(verkehr, f);
+  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drin);
+  const tuer = (i: number) => felder[i] ?? felder[0] ?? f.route.punkte[0] ?? { x: 0, y: 0 };
+  const bild = bildNachSchwenk(z, fahrzeugmitte(f, z.kachel), zeige);
+  a.personen.forEach((wer, i) => holeHeran(z, wer, tuer(i), bild, drin));
+  await Promise.all(a.personen.map((wer, i) => fuehre(z, { wer, ziel: { feld: tuer(i) } })));
+  a.personen.forEach((wer, i) => anDieTuer(z, wer, tuer(i)));
+  await steigeEin(z, f, a.personen, tuer);
+  ausstehend = { verkehr, route: a.route };
+}
+
+/** Die Genannten steigen ein: Zug mit einem Schritt in den Wagen, sonst blenden sie aus. */
+function steigeEin(
+  z: Fuehrungszugang,
+  f: Fahrzeug,
+  personen: readonly string[],
+  tuer: (i: number) => Feld,
+): Promise<unknown> {
   const zug = f.route.art === ZUG;
-  await Promise.all(
-    a.personen.map((wer, i) => {
+  return Promise.all(
+    personen.map((wer, i) => {
       if (wer === "held") z.held.setData(EINGESTIEGEN, true);
       z.szene.children.getByName(`gefolge:${wer}`)?.setData(EINGESTIEGEN, true);
       // Zug: vom Türfeld einen Schritt in den Wagen, dabei ausblenden (zugtuer.ts).
       const figur = zug ? figurZu(z, wer) : null;
-      const feld = felder[i] ?? felder[0];
-      if (figur && feld)
+      if (figur)
         return zugschritt(
           z.szene,
           figur,
-          schrittInsFahrzeug(f, feld),
+          schrittInsFahrzeug(f, tuer(i)),
           z.kachel,
           true,
           wer === "held",
@@ -155,8 +250,16 @@ async function abfahrt(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
       return Promise.resolve();
     }),
   );
-  verkehr.abfahrt(a.route);
-  await warte(b, () => !verkehr.fahrzeuge().includes(f));
+}
+
+/**
+ * Nächste Zeile oder Dialogende (useBuehne.ts): Das Fahrzeug, in das gerade eingestiegen wurde,
+ * fährt jetzt ab; niemand wartet darauf. Folgt ein Szenenbild oder eine Reise, liegt sie darüber.
+ */
+export function loeseAbfahrt(): void {
+  const offen = ausstehend;
+  ausstehend = null;
+  offen?.verkehr.abfahrt(offen.route);
 }
 
 /**
@@ -173,10 +276,11 @@ export function fahrzeugfahrt(
   buehne: Fahrzeugbuehne,
   zugang: Fuehrungszugang,
   auftrag: Fahrzeugauftrag,
+  zeige?: Zeige,
 ): Promise<void> {
   return auftrag.art === "ankunft"
     ? ankunft(buehne, zugang, auftrag)
-    : abfahrt(buehne, zugang, auftrag);
+    : abfahrt(buehne, zugang, auftrag, zeige);
 }
 
 /** Eine anstehende Ankunft im Fahrzeug (Kartenwechsel an einen Auslöser mit `fahrzeug: ROUTE`). */

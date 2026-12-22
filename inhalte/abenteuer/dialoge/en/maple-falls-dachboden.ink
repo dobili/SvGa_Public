@@ -33,6 +33,8 @@ VAR epilogHinauf = false
 // (orte.json jahreszeit_zustaende, kartenjahreszeit.ts); bleibt gesetzt.
 VAR epilogHerbst = false
 VAR abschiedGesehen = false
+// Aus riverton-aussen.ink (ambrose_rat); hier nur gelesen.
+VAR ankunftRivertonGesehen = false
 // Durchlauf der Geschichte (1, ab „Neues Spiel+“ 2 und mehr; regeln/durchlauf.ts).
 VAR durchlauf = 1
 VAR ambroseVertrauen = 0
@@ -559,6 +561,7 @@ From the living room downstairs Mom calls: “{held}? The pizza's warm! And brin
 - not (reiheSamBestanden and reiheJunoBestanden): First the positions your teammates set for you. Whoever shies away from a puzzle shies away from an opponent too. #sprecher:ambrose #stimmung:nachdenklich
 - nadelMapleFalls == 0: The coach is waiting. #sprecher:ambrose #stimmung:laechelt
 - not kenntHale: A pin on your collar. In my day there was wine for that; for you there's lemonade. #sprecher:ambrose #stimmung:lacht
+- endeAkt1Gesehen and not ankunftRivertonGesehen: Riverton, child. The forest trail begins at the jetty, and your friend already has her backpack on. #sprecher:ambrose #stimmung:laechelt
 - endeAkt1Gesehen: The road goes on, but not today. Get some rest. #sprecher:ambrose #stimmung:laechelt
 - ankunftCedarCreekGesehen: Cedar Creek. A clock you can hear through the ceiling, and a woman who reads footnotes. Your team is waiting there, child. #sprecher:ambrose #stimmung:nachdenklich
 - else: Cedar Creek? I've never heard the name. #sprecher:ambrose #stimmung:lacht

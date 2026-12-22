@@ -15,6 +15,11 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+// Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR endeAkt1Gesehen = false
+VAR junoHeimGesehen = false
+VAR ankunftSummitGesehen = false
+VAR arenaGesehen = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -56,6 +61,7 @@ VAR amplatz = true
 === ankunft_zu_fuss ===
 {ankunftDesertSpringsGesehen:
     The path out of the canyon ends at the main street of Desert Springs. #sprecher:erzaehler
+    {mamaHier(): {junoHier():Juno and Mama are|Mama is} already coming to meet you. #sprecher:erzaehler}
     -> END
 }
 // Kapitel 43 (Roman): Desert Springs ist eine Straße. Musik sparsam, Windspiel.
@@ -77,8 +83,17 @@ Ambrose says nothing. The sign says it all. #sprecher:erzaehler #schwenk:held #g
 }
 -> END
 
+// Wer in Desert Springs mitgeht (orte.json `begleiter`), bleibt vor Canyon und Morgenzug hier und sagt es
+// (Autor, 22.12.2026; vorher fehlten beide ohne ein Wort).
+=== function mamaHier() ===
+~ return endeAkt3Gesehen and not arenaGesehen and not abschiedGesehen
+
+=== function junoHier() ===
+~ return endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
+
 === canyon ===
 The path leads back into the canyon, to the rock arch. #sprecher:erzaehler
+{mamaHier(): {junoHier():Juno and Mama stay|Mama stays} in Desert Springs and {junoHier():wave|waves} after you. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Buck an der Tankstelle
@@ -275,6 +290,7 @@ On the timetable: morning train to Port Delacroix and Maple Falls. The train's a
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mama stays here; the room is paid until the coach leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
     }
+    {highwayAufbruchGesehen and mamaHier(): Juno and Mama stay here. “Go ahead. We'll wait for you at the diner.” #sprecher:erzaehler}
     You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     The train rolls out of the little station, out into the desert. The mesas stay in the window for a long time. #sprecher:erzaehler #szenenbild:zugWueste
     // Lauf S4 nach dem Abspann (11.12.2026): Wer abends oder nachts abfährt, kommt nicht „am Abend“ an.
@@ -290,6 +306,7 @@ On the timetable: morning train to Port Delacroix and Maple Falls. The train's a
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama stays with Dot. “Call me when you get there. We’ll wait here for you.”|Mama stays here. “I’ll follow on the coach, the room is paid. Call me when you get there.”} #sprecher:erzaehler
     }
+    {highwayAufbruchGesehen and mamaHier(): Juno and Mama stay here. “Go ahead. We'll wait for you at the diner.” #sprecher:erzaehler}
     You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
     It isn't until the next morning that it stops in Maple Falls. #sprecher:erzaehler #uhr:morgen

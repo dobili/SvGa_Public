@@ -1,0 +1,22 @@
+// Begleitung lückenlos: geprüfte Ausnahmen mit Grund und offene, gemeldete Funde.
+//
+// Schlüssel wie in der Ausgabe von begleitluecke-lauf.cjs („weg|VON>NACH|figur|dazu“ usw.).
+// GEPRUEFT: so gewollt, mit Grund. OFFEN: gemeldet, Behebung braucht eine Entscheidung zur Geschichte;
+// die Liste wird nur kürzer (Obergrenze im Dauertest test_abenteuer_begleitluecke.py).
+"use strict";
+
+const GEPRUEFT = {
+  "weg|summitCity.aussen>summitCity.huette|mutter|fort":
+    "Die Ankunft erzählt: „Mama bleibt unten“ (summit-city-aussen, weg zur Hütte); wenn_karte ist so gewollt.",
+  "weg|summitCity.huette>summitCity.aussen|mutter|dazu":
+    "Sie hat unten in der Stadt gewartet, wie erzählt.",
+  "weg|summitCity.bergstation>summitCity.aussen|juno|dazu":
+    "„Juno und Mama bleiben an der Talstation“ (seilbahn); dort warten sie bei der Rückkehr.",
+  "weg|summitCity.bergstation>summitCity.aussen|mutter|dazu":
+    "Wie Juno: wartet an der Talstation.",
+};
+
+const OFFEN = {
+};
+
+module.exports = { GEPRUEFT, OFFEN };

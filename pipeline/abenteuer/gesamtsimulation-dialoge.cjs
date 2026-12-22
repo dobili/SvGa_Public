@@ -147,6 +147,7 @@ function dialog(welt, st, knoten) {
   }
   st.leser?.beginn(knoten, s);
   const abbruch = spieleAb(welt, st, s, datei, knoten);
+  merkeZoegern(st, knoten);
   st.folgen.besucht = [];
   for (const kk of welt.knoten[datei])
     if (s.state.VisitCountAtPathString(kk) > 0) {
@@ -230,6 +231,30 @@ function erlaubteWahlen(welt, st, s) {
   return frei.length ? frei : alle;
 }
 
+/** So oft darf der Zufall eine Pflichtpartie aufschieben („Noch einen Moment“), dann spielt er sie. */
+const ZOEGERN_HOECHSTENS = 2;
+
+/**
+ * Nach ZOEGERN_HOECHSTENS Aufschüben am selben Knoten die Wahl, die eine Questpartie startet, sonst null.
+ * Warum (22.12.2026): Nach dem abgebrochenen Halbfinale ändert sich am Stand nichts mehr; der gründliche
+ * Spieler fragte nur noch selten nach und würfelte jedes Mal „Noch einen Moment“. Startwert 1 irrte so
+ * bis zum Zeitbudget umher und erreichte den Abspann nie, obwohl das Spiel die Partie immer anbietet.
+ */
+function faelligePartie(welt, st, s, knoten) {
+  if (st.leser && !st.leser.mitVorschau) return null;
+  if ((st.zoegern?.[knoten] || 0) < ZOEGERN_HOECHSTENS) return null;
+  const i = s.currentChoices.findIndex((_, n) => welt.questBegegnungen.has(partieDerWahl(st, s, n)));
+  return i >= 0 ? i : null;
+}
+
+/** Zählt je Knoten, wie oft hintereinander gewählt, aber nichts gespielt wurde. */
+function merkeZoegern(st, knoten) {
+  st.zoegern = st.zoegern || {};
+  const gespielt = st.folgen.partie || st.folgen.runde || st.folgen.partieform;
+  if (gespielt) st.zoegern[knoten] = 0;
+  else if (st.folgen.wahlen) st.zoegern[knoten] = (st.zoegern[knoten] || 0) + 1;
+}
+
 /**
  * Spielt mit zufälligen Wahlen ab und meldet jeden neu besuchten Knoten (Besuchszahl wie
  * dialog/geschichte.ts, neueKnoten): Der Zeiger nach der letzten Zeile vor END steht auf nichts,
@@ -269,7 +294,8 @@ function spieleAb(welt, st, s, datei, knoten) {
       if (!s.currentChoices.length) return null;
       st.folgen.wahlen += 1;
       st.folgen.offeneFrage = "";
-      const erlaubt = erlaubteWahlen(welt, st, s);
+      const faellig = faelligePartie(welt, st, s, knoten);
+      const erlaubt = faellig === null ? erlaubteWahlen(welt, st, s) : [faellig];
       s.ChooseChoiceIndex(erlaubt[waehle(st, erlaubt.map((i) => s.currentChoices[i]))]);
     }
   } catch (e) {

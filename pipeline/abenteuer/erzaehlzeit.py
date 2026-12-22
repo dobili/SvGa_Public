@@ -49,6 +49,7 @@ EINSTIEG = "Einstieg im Gespräch: #fahrzeug:…>abfahrt lässt den Helden sicht
 GEPRUEFT: dict[str, str] = {
     "cedar-creek-aussen:ende_akt1_bus:Ihr steigt ein": EINSTIEG,
     "cedar-creek-aussen:bus_zurueck:Du steigst ein": EINSTIEG,
+    "cedar-creek-aussen:bus_zurueck:Ihr steigt ein": EINSTIEG,
     "desert-springs-aussen:bahnhof_fahrten:Du steigst ein": EINSTIEG,
     "ironwood-aussen:bus_silicon_bay_einsteigen:Juno und du steigt ein": EINSTIEG,
     "port-delacroix-aussen:abschied_mama:Du steigst ein": EINSTIEG,

@@ -144,7 +144,7 @@
   },
   {
     "karte": "wegRivertonIronwood.bruecke",
-    "feld": [24, 50],
+    "feld": [26, 50],
     "radius": 3,
     "knoten": "blick_wegRivertonIronwood_bruecke_hoehe",
     "ziele": [[24, 49]]

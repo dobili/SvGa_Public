@@ -344,7 +344,7 @@ Die Maultiere sind fort, der Pfad ist geblieben. So geht es manchem von uns. #sp
 
 === blick_wegRivertonIronwood_bruecke_hoehe ===
 {ambroseFehlt(): -> END}
-So hoch über dem Wasser, und nichts wackelt. Ich gehe trotzdem in der Mitte, wenn es dir recht ist. #sprecher:ambrose #stimmung:ueberrascht
+So hoch über dem Wasser, und nichts wackelt. Ich gehe trotzdem in der Mitte, wenn es dir recht ist. #sprecher:ambrose #stimmung:ueberrascht #schwenk:24,50
 * [Du kannst doch gar nicht fallen. #gedanke]
     Das weiß ich. Meine Knie wissen es noch nicht. #sprecher:ambrose #stimmung:lacht
 * [Die hält schon über hundert Jahre. #gedanke]

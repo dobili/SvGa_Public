@@ -344,7 +344,7 @@ The mules are gone, the path has stayed. That's how it goes for some of us. #spr
 
 === blick_wegRivertonIronwood_bruecke_hoehe ===
 {ambroseFehlt(): -> END}
-So high above the water, and nothing sways. I'll walk in the middle all the same, if you don't mind. #sprecher:ambrose #stimmung:ueberrascht
+So high above the water, and nothing sways. I'll walk in the middle all the same, if you don't mind. #sprecher:ambrose #stimmung:ueberrascht #schwenk:24,50
 * [But you can't even fall. #gedanke]
     I know that. My knees don't know it yet. #sprecher:ambrose #stimmung:lacht
 * [It's been holding for over a hundred years. #gedanke]

@@ -1208,11 +1208,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "./#/."
       }
      ]
     },

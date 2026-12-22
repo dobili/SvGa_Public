@@ -871,6 +871,7 @@
         [0, 28, 37, 30],
         [43, 28, 80, 30]
       ],
+      "dach_umriss": true,
       "kollision": true,
       "art": "haus",
       "blick": "unten",
@@ -940,6 +941,7 @@
         [36, 26, 64, 28],
         [0, 53, 4, 54]
       ],
+      "dach_umriss": true,
       "kollision": true,
       "art": "haus",
       "blick": "unten",

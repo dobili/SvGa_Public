@@ -75,6 +75,27 @@ export function schwenkeKamera(
   return "faehrt";
 }
 
+/**
+ * Fährt die Kamera zu einem Punkt der Karte (Kartenpixel). Anders als schwenkeKamera meldet sie
+ * keine Fahrt: Die Zeile steht schon da und wartet ohnehin auf das Einsteigen; sonst verschwände der
+ * Text, und „Weiter“ wäre zum Überspringen kurz aktiv (Flackern, teil22). Für `>abfahrt` ohne `#schwenk`, wenn das
+ * Fahrzeug außerhalb des Ausschnitts steht (Vorgabe S2, 22.12.2026). Ohne Kameraführung nichts.
+ */
+export function schwenkeZuPunkt(
+  z: Fuehrungszugang,
+  punkt: { readonly x: number; readonly y: number },
+  dialog: Dialoglage,
+  sofort: boolean,
+): void {
+  const fuehrung = kamerafuehrungVon(z.szene);
+  const verdeckt = fuehrung?.verdeckt;
+  if (!fuehrung || !verdeckt) return;
+  const kamera = z.szene.cameras.main;
+  const bild = { breite: kamera.width, hoehe: kamera.height };
+  const raender = raenderMitDialog(verdeckt, dialog, bild, kamera.zoomX || 1);
+  fuehrung.schwenke(punkt, raender, sofort);
+}
+
 /** Lage einer sichtbaren Figur der Szene in Kartenpixeln, oder null. */
 export function figurlage(z: Fuehrungszugang, name: string): { x: number; y: number } | null {
   return karteVon(z).figur(name);

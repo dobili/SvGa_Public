@@ -156,3 +156,61 @@ export function schrittInsFahrzeug(f: Fahrzeug, tuer: Feld): Feld {
   // „+ 0“ macht aus −0 eine 0 (sonst vergleichen Tests und Schlüssel ungleich).
   return { x: quer.x * s + 0, y: quer.y * s + 0 };
 }
+
+/**
+ * Türfelder zum Einsteigen wie `tuerfelder`, aber nicht auf Feldern, auf denen jemand steht: Die Tür
+ * bleibt auf ihrer Seite (Gehweg) und rückt am Wagen entlang. Warum (Weiterprobe 22.12.2026): Mama
+ * winkt in Ironwood genau an der Bustür, der Held stand dann auf ihr. Ist auf der Seite kein Platz,
+ * bleibt es bei der gewöhnlichen Tür.
+ * Beispiel: Tür (14,28) und (13,28), Mama auf (14,28) → (13,28) und (12,28).
+ */
+export function freieTuerfelder(
+  f: Fahrzeug,
+  anzahl: number,
+  frei: (x: number, y: number) => boolean,
+  held: Feld | undefined,
+  drin: (x: number, y: number) => boolean,
+  besetzt: (x: number, y: number) => boolean,
+): Feld[] {
+  const tueren = tuerfelder(f, anzahl, frei, held, drin);
+  const erste = tueren[0];
+  if (!erste || !tueren.some((t) => besetzt(t.x, t.y))) return tueren;
+  const seite = schrittInsFahrzeug(f, erste);
+  const offen = (x: number, y: number) => {
+    const hier = schrittInsFahrzeug(f, { x, y });
+    return frei(x, y) && !besetzt(x, y) && hier.x === seite.x && hier.y === seite.y;
+  };
+  const gerueckt = tuerfelder(f, anzahl, offen, held, drin);
+  return gerueckt.every((t) => offen(t.x, t.y) && !drin(t.x, t.y)) ? gerueckt : tueren;
+}
+
+/** Ringe um die Tür, auf die eine ferne Person zuerst gestellt wird (Felder). */
+const NAHE_RINGE = [2, 3, 1] as const;
+
+/**
+ * Freies Feld nahe der Tür für eine Person, die zu weit weg ist (Vorgabe S2 zu `>abfahrt`,
+ * 22.12.2026: wer weiter als etwa 6 Felder weg oder nicht im Bild ist, wird zuerst nahe der Tür
+ * aufgestellt und geht den Rest sichtbar). Sucht in Ringen um die Tür, zur Seite der Person zuerst,
+ * nur begehbar und nicht im Fahrzeug. Ohne freies Feld die Tür selbst.
+ * Beispiel: Tür (37,27), Held am Steg (60,30) → (39,28) oder ein ähnliches Feld rechts der Tür.
+ */
+export function feldNaheTuer(
+  tuer: Feld,
+  von: Feld,
+  frei: (x: number, y: number) => boolean,
+  drin: (x: number, y: number) => boolean,
+): Feld {
+  const abstand = (a: Feld, b: Feld) => Math.hypot(a.x - b.x, a.y - b.y);
+  for (const r of NAHE_RINGE) {
+    const ring: Feld[] = [];
+    for (let dy = -r; dy <= r; dy++)
+      for (let dx = -r; dx <= r; dx++)
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === r)
+          ring.push({ x: tuer.x + dx, y: tuer.y + dy });
+    const passend = ring
+      .filter((f) => frei(f.x, f.y) && !drin(f.x, f.y))
+      .sort((a, b) => abstand(a, von) - abstand(b, von));
+    if (passend[0]) return passend[0];
+  }
+  return tuer;
+}

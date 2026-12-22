@@ -38,6 +38,13 @@ const NAH_AM_PLATZ = 2;
 /** Ablauf einer Figur, die die Szene stellt (ABLAUF_SZENE in regeln/ortstreue.ts). */
 const ABLAUF_SZENE = "szene";
 
+/**
+ * Ortsvariablen des letzten Ansprechens (angesprochen): kein Fortschritt.
+ * Warum: Mit Uhr wechselten sie bei jeder Figur, der Stand galt nie als ruhig, und der Spieler blieb
+ * bis zum Zeitbudget in Maple Falls (Lauf mit SIM_STUNDE=22, 22.12.2026).
+ */
+const KEIN_FORTSCHRITT = new Set(["amplatz", "ablauf", "tageszeit"]);
+
 const lies = (name) =>
   JSON.parse(fs.readFileSync(path.join(DATEN, name), "utf8"));
 
@@ -82,21 +89,26 @@ function uhrdaten(welt) {
   return welt.uhr;
 }
 
-/** Kennung einer Figur („mapleFalls.carlaClub“) → Person mit Ablauf („carla“), wie in der App. */
+/**
+ * Kennung einer Figur („mapleFalls.carlaClub“) → Person mit Ablauf („carla“), je Ort wie in der App
+ * (personenDerFiguren bekommt nur die Figuren des Orts). Warum je Ort: Zwei Personen teilen sich ein
+ * Bild (botLuis im Park und Kip in der Arena); über alle Orte gezählt galt Luis als Kip und stand in
+ * der Simulation nachts noch im Park (Nachtliste, 22.12.2026).
+ */
 function personen(orte, ablaeufe) {
   const bild = (s) => s.slice(s.lastIndexOf("/") + 1).replace(/\.png$/, "");
-  const nachBild = {};
   const zuordnung = {};
-  for (const o of orte)
+  for (const o of orte) {
+    const nachBild = {};
     for (const f of o.figuren) {
       const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
       if (ablaeufe[name]) nachBild[bild(f.sprite)] = name;
     }
-  for (const o of orte)
     for (const f of o.figuren) {
       const p = nachBild[bild(f.sprite)];
       if (p) zuordnung[f.kennung] = p;
     }
+  }
   return zuordnung;
 }
 
@@ -336,6 +348,7 @@ function schonHerausgefordert(st, name, welt) {
 }
 
 module.exports = {
+  KEIN_FORTSCHRITT,
   schonHerausgefordert,
   uhrvariablen,
   nachUhr,

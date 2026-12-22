@@ -141,6 +141,7 @@
       "breite": 64,
       "hoehe": 80,
       "dach": [[0, 0, 48, 42]],
+      "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

@@ -3798,6 +3798,7 @@
       "kollision": true,
       "art": "gebaeude",
       "dach": [44, 28, 44],
+      "dach_umriss": true,
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "laendlich",

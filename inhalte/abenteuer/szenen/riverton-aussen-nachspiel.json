@@ -1793,12 +1793,52 @@
       }
     },
     {
-      "name": "enten",
+      "name": "ente1",
       "typ": "tier",
       "feld": [14, 41],
       "eigenschaften": {
         "von": "14,41",
         "bis": "32,41",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente2",
+      "typ": "tier",
+      "feld": [12, 42],
+      "eigenschaften": {
+        "von": "12,42",
+        "bis": "20,42",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente3",
+      "typ": "tier",
+      "feld": [30, 42],
+      "eigenschaften": {
+        "von": "30,42",
+        "bis": "23,42",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente4",
+      "typ": "tier",
+      "feld": [16, 40],
+      "eigenschaften": {
+        "von": "16,40",
+        "bis": "24,40",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente5",
+      "typ": "tier",
+      "feld": [31, 40],
+      "eigenschaften": {
+        "von": "31,40",
+        "bis": "26,40",
         "verhalten": "schwimmen"
       }
     },

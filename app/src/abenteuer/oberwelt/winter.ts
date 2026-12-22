@@ -62,7 +62,7 @@ export function hls(r: number, g: number, b: number): readonly [number, number, 
 }
 
 /** Schnee mit der Helligkeit der Farbe (Schatten im Schnee bleiben sichtbar). */
-function schneeton(r: number, g: number, b: number): Farbe {
+export function schneeton(r: number, g: number, b: number): Farbe {
   const v = SCHNEE_GRUND + SCHNEE_ANTEIL * hls(r, g, b)[1];
   const [fr, fg, fb] = SCHNEE_FARBE.map(([f, d]) => Math.min(VOLL, Math.round(f * v + d)));
   return [fr ?? r, fg ?? g, fb ?? b];

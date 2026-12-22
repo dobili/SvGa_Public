@@ -239,17 +239,20 @@ def gedaempft(breite: int, hoehe: int, pixel: list) -> list:
 
 
 HECKE = re.compile(r"hecke|busch", re.I)
+# Gezeichnete Grashänge (Möbel der Art „boden“) färben sich wie das Gras um sie (Bahndamm, 22.12.2026)
+HANG = re.compile(r"boeschung", re.I)
 NADEL = re.compile(r"nadel|kiefer|tanne|zeder|zypresse|pinie|kegelbaum|mammut", re.I)
 
 
 def sorte(name: str, art: str | None) -> str:
     """Wie ein Möbel im Winter gefärbt wird: laubbaum, nadelbaum, busch, pflanze, haus oder sonst.
-    Beispiel: (``pw7Tanne``, baum) → nadelbaum; (``wg4Laubbaum``, baum) → laubbaum."""
+    Beispiel: (``pw7Tanne``, baum) → nadelbaum; (``wg4Laubbaum``, baum) → laubbaum;
+    (``wc9BoeschungNord``, boden) → pflanze: Der Grashang blieb sommergrün im fahlen Gras."""
     if art == "baum":
         return "nadelbaum" if NADEL.search(name) else "laubbaum"
     if art in ("busch", "hecke") or HECKE.search(name):
         return "busch"
-    if art == "pflanze":
+    if art == "pflanze" or HANG.search(name):
         return "pflanze"
     return "haus" if art in ("gebaeude", "haus") else "sonst"
 
@@ -283,7 +286,9 @@ def winterliche_moebel(
     bild: Image.Image, name: str = "", art: str | None = None, szene=None, angabe: dict | None = None
 ) -> Image.Image:
     """Ein Möbelbild in der Jahreszeit der Szene (ohne Szene: Schnee wie bisher).
-    ``angabe`` (Katalogeintrag): sein ``dach`` in Spielpixeln wird auf die Bildhöhe umgerechnet."""
+    ``angabe`` (Katalogeintrag): sein ``dach`` in Spielpixeln wird auf die Bildbreite umgerechnet. Warum
+    nicht auf die Höhe: Die Blockhütten in Lockport sind höher als ihre Katalogangabe, das Spiel zeigt sie
+    unverzerrt; die Vorschau legte den Schnee dort zu tief (Deckungsprüfung 22.12.2026)."""
     if szene and szene.get("art") == "innen" and jahreszeit(szene):
         from pipeline.abenteuer.offenehalle import moebel_in_halle  # nutzt diese Datei
 
@@ -291,7 +296,7 @@ def winterliche_moebel(
     rgba = bild.convert("RGBA")
     zeit = jahreszeit(szene) if szene is not None else "winter"
     dach = (angabe or {}).get("dach")
-    zeilen = _umgerechnet(dach, rgba.height / angabe["hoehe"]) if dach is not None and angabe else None
+    zeilen = _umgerechnet(dach, rgba.width / angabe["breite"]) if dach is not None and angabe else None
     from PIL import Image
 
     neu = Image.new("RGBA", rgba.size)
@@ -299,7 +304,12 @@ def winterliche_moebel(
     hell = bool((angabe or {}).get("boden_hell"))
     # Schon kahl gezeichnete Laubbäume (Katalogfeld ``kahl``, Gemini 7.12.2026) nur fahl wie eine Pflanze
     wie = "pflanze" if (angabe or {}).get("kahl") else sorte(name, art)
-    neu.putdata(faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell))
+    farben = faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell)
+    if wie == "haus" and (angabe or {}).get("dach_umriss") and (zeit or "winter") == "winter":
+        from pipeline.abenteuer.schneeflaechen import umriss_bewahrt  # nutzt diese Datei
+
+        farben = umriss_bewahrt(rgba.width, rgba.height, pixel, farben, zeilen)
+    neu.putdata(farben)
     return neu
 
 
@@ -345,12 +355,14 @@ def ist_winter(szene: dict) -> bool:
 
 
 # Blumen und Pilze bleiben beim Umfärben bunt; in Winterszenen (mit und ohne Schnee) kommen sie weg.
-BLUEHT = re.compile(r"blume|pilz(?!kiosk)", re.I)
+# Dazu Löwenzahn und die reifen Kürbisse im Feld (Bahndamm, 22.12.2026); Kürbisware im Korb bleibt.
+BLUEHT = re.compile(r"blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$", re.I)
 
 
 # Pfützen sind offenes Wasser; im Schnee gehören sie weg (Durchsicht Riverton 6.12.2026, Vorplatz und
 # Promenade im Zustand „tische-kaputt“). Im Winter ohne Schnee (Süden, Regen) dürfen sie bleiben.
-PFUETZE = re.compile(r"pfuetze", re.I)
+# Seerosen trugen Schneehauben auf offenem Wasser (Steinbruchgrube, 22.12.2026).
+PFUETZE = re.compile(r"pfuetze|seerose", re.I)
 
 # Tiere, die man im Winter (mit und ohne Schnee) nicht sieht: Insekten fliegen nicht, Frösche, Echsen,
 # Schildkröten, Fledermäuse und Murmeltiere ruhen (Spieltest 8.12.2026: Libellen im Schneetreiben am
@@ -387,5 +399,5 @@ def winterbefunde(szene: dict) -> list[str]:
     ]
     if ist_winter(szene):
         pfuetzen = sorted(set(filter(PFUETZE.search, objekte)))
-        befunde += [f"{n}: offene Pfütze im Schnee gehört nicht in eine Winterszene" for n in pfuetzen]
+        befunde += [f"{n}: offene Pfützen und Seerosen gehören nicht in den Schnee" for n in pfuetzen]
     return befunde

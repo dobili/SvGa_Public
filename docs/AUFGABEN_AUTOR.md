@@ -168,20 +168,25 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
-- [ ] N3530. **Schach-App: Profil als Übersicht (0.4.17, nur Beta):** Öffne Profil. Oben stehen Name,
-      Wertung und Stufe, darunter sieben Zeilen. Tippe jede an und gehe mit „Zurück“ wieder heraus:
-      Du landest an derselben Stelle im Profil. Fehlt dir etwas, das früher dort stand?
-- [ ] N3531. **Schach-App: Training und Spielen (0.4.17, nur Beta):** Im Training stehen die Trainer
-      direkt unter dem Stapel, „Deine Sammlungen“ ganz unten. Unter Spielen gibt es „Deine
-      Spielstärke“ nicht mehr, sie steht unter Profil > Wertung. „Schachvarianten“ hat unten eine
-      feste Startleiste, „Freie Partie“ öffnet mit „Mensch“.
-- [ ] N3532. **Schach-App: Abbildung suchen (0.4.17, nur Beta):** Nachschlagen > Abbildung suchen,
-      „Fesselung“ eingeben und einen Treffer öffnen.
-- [ ] N3533. **Schach-App: Taktikwertung (0.4.17, nur Beta):** Löse im Taktiktrainer eine neue Aufgabe.
-      Danach steht dort deine Taktikwertung, im Profil unter Wertung auch der höchste Stand; die
-      Kurve kommt ab dem zweiten Übungstag.
-- [ ] N3534. **Schach-App dunkel (0.4.17, nur Beta):** Dieselben Seiten im dunklen Farbschema ansehen,
-      auch quer.
+- [ ] N3535. **Bus und Juno (0.4.18, nur Beta, deine Befunde vom 22.12.):** (1) Steigst du irgendwo
+      in Bus oder Zug, gehen alle zur Tür, steigen sichtbar ein, und erst dann wird „Weiter“ frei,
+      genau einmal. (2) Nach Akt 1 fährt Juno mit nach Hause und geht mit dir durch Cedar Creek und
+      den Zedernwald bis Riverton. (3) Später holt sie dich am Ortsschild von Maple Falls ein und
+      verabschiedet sich dort wieder. In der Halle der Capital Arena bleiben Juno und Mama bis zum
+      Abschied.
+- [ ] N3536. **Runder Bereich statt durchsichtigem Haus, Probe (0.4.18, nur Beta, dein Wunsch):**
+      Geh in Maple Falls hinter das rote Haus unten in der Wohnstraße und in Riverton hinter die
+      Bäckerei. Nur ein weicher, runder Bereich um dich ist durchsichtig, das Haus bleibt stehen;
+      Juno hat ihren eigenen. Läuft das Spiel dort flüssig? Gefällt es dir, bekommen es alle Häuser.
+- [ ] N3537. **Furt im Zedernwald (0.4.18, nur Beta):** Die vier Trittsteine liegen im Wasser, ohne
+      grüne Streifen daneben, und du kommst hinüber und zurück.
+- [ ] N3538. **Briefe nach dem Epilog (0.4.18, nur Beta):** Hast du eine Person schon besucht, bevor
+      du ihren Brief liest, bleibt die Aufgabe nicht mehr offen. Hing sie bei dir schon, löst sie
+      sich beim Betreten der nächsten Karte.
+- [ ] N3539. **Große Tiere in echter Größe (0.4.18, nur Beta, dein Wunsch):** Kühe, Pferde, Bisons,
+      Pony, Hirsch, Reh, Robbe, Alligator, Delfin, Pelikan und Schwan. Gut zu sehen auf der Weide an
+      der Landstraße und in Crossroads. Durch die hinteren Tiere einer Gruppe kannst du noch
+      hindurchlaufen, und beim Ausweichen überlappen sie sich manchmal; beides ist in Arbeit.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß

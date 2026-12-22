@@ -12,6 +12,10 @@ name: Prüfen
 
 on:
   push:
+    # Der Arbeitszweig des Haupt-Chats bekommt denselben Stand wie beta; doppelt geprüft hielt er die
+    # Läufe von beta auf (22.12.2026). Alle anderen Zweige prüfen weiter bei jedem Push.
+    branches-ignore:
+      - claude/friendly-shannon-y8bf90
   pull_request:
   workflow_dispatch:
 

@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from PIL import Image
 
 from pipeline.abenteuer.bodenraster import HOLZ_BOEDEN
+from pipeline.abenteuer.furt import furtfelder
 from pipeline.abenteuer.kartenbau import WAND, WASSER, K, raster
 from pipeline.abenteuer.klippe import (
     HOEHE_STANDARD,
@@ -61,6 +62,7 @@ class Auftrag:
     stirn: set[tuple[Feld, Feld]] = field(default_factory=set)  # feste Kanten (Wegende an der Tür)
     nur_umriss: set[Feld] = field(default_factory=set)  # Land für den Umriss, wird nicht bemalt
     treppen: set[Feld] = field(default_factory=set)  # Treppenfelder im Fels (``_schlicht``)
+    furt: set[Feld] = field(default_factory=set)  # Trittsteine im Bach (furt.py)
     vorher: object = None  # Pixel des Bodens vor den Säumen (``_schlicht``, ``_lose_franse``), sonst None
 
     def fest(self, feld: Feld, richtung: Feld) -> bool:
@@ -93,18 +95,19 @@ def wasserauftrag(szene: dict, gezeichnet: dict, kachel_aus: Callable[[str], Ima
     Eingaben: Szene, ``gezeichnet`` aus ``kartenbild.hintergrund`` (Feld → (Bodenart, Kachel)),
     ``kachel_aus(bodenart)``: die Innenkachel einer Bodenart. Ausgabe: Auftrag; ``hart`` sind die
     Felder an Kaimauern und eigenen Ufern (``uferart.weich``) und die Felder unter einer Brücke
-    (Szene „bruecken“): Dort läuft das Kachelufer gerade unter dem Brückenbild durch.
+    (Szene „bruecken“, ohne Furten): Dort läuft das Kachelufer gerade unter dem Brückenbild durch.
     Beispiel: Seeufer → Land sind Strand und Gras, offen der Steg; nichts ist hart.
     """
     zeilen, roh, bruecken = gezeichnetes_raster(szene), raster(szene), set(szene.get("bruecken", []))
     felder = {(x, y) for y, zeile in enumerate(zeilen) for x, z in enumerate(zeile) if z == WASSER}
-    ufer = szene.get("ufer")
+    ufer, furt = szene.get("ufer"), furtfelder(szene)
     auftrag = Auftrag(
         felder=felder,
         innen=kachel_aus(f"wasser_{ufer}" if ufer else "wasser"),
         stil=lambda art: uferart(ufer, art),
         wasser=True,
-        hart={f for f in felder if not weich(szene, zeilen, *f) or roh[f[1]][f[0]] in bruecken},
+        hart={f for f in felder if not weich(szene, zeilen, *f) or roh[f[1]][f[0]] in bruecken} - furt,
+        furt=furt,
     )
     _nachbarn(auftrag, gezeichnet, lambda art: art not in HOLZ_BOEDEN)
     _ufer_am_fuss(auftrag, klippenfuesse(szene))
@@ -305,6 +308,7 @@ def _male_feld(px, r: Ringe, auftrag: Auftrag, feld: Feld, kacheln: Callable) ->
         (dx, dy, auftrag.land[n]) for dx, dy in ACHT if (n := (feld[0] + dx, feld[1] + dy)) in auftrag.land
     ]
     innen, vorher = kacheln(None), auftrag.vorher
+    furt = any((feld[0] + dx, feld[1] + dy) in auftrag.furt for dx, dy in (*ACHT, (0, 0)))
     schlicht = _schlicht(auftrag, feld, nachbarn + ([(0, 0, eigen)] if eigen else []))
     einheitlich = eigen or (nachbarn[0][2] if len({n[2] for n in nachbarn}) == 1 else None)
     for v in range(K):
@@ -316,7 +320,8 @@ def _male_feld(px, r: Ringe, auftrag: Auftrag, feld: Feld, kacheln: Callable) ->
             if eigen and not drin and not r.ferne(x, y):
                 continue
             art = einheitlich or _naechste_art(nachbarn, u, v)
-            stil = auftrag.stil(art)
+            # An einer Furt gilt der Erdweg als loser Boden: Schaumkante statt Grasbüschel.
+            stil = "boden" if furt and art == "erde" else auftrag.stil(art)
             land = px[x, y] if eigen else kacheln(art)[u, v]
             if not drin:
                 px[x, y] = landfarbe(r, x, y, land, stil)

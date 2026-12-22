@@ -39,6 +39,8 @@ VAR muenzen = 0
 VAR held = "Du"
 VAR rivertonMontagGesehen = false
 VAR ankunftRivertonGesehen = false
+// Wer mit {held} geht (regeln/gefolge.ts), gesetzt in cedar-creek-aussen.ink (ende_akt1_bus).
+VAR begleiter = ""
 VAR novaGesehen = false
 VAR victorRivertonGesehen = false
 VAR bildschirmtischeGesehen = false
@@ -79,6 +81,8 @@ The dirt road beside the tracks ends at a red-brick station. It starts to rain. 
 === ankunft ===
 // Kapitel 18: laut, nass, lebendig. Musik und Regen kommen von der Karte (riverton, regen).
 ~ ankunftRivertonGesehen = true
+// Ab hier regelt orte.json (riverton.begleiter), wo Juno mitgeht; in Maple Falls ist sie wieder zu Hause.
+~ begleiter = ""
 Riverton smells of rain on stone. Beyond the park, terraced houses of brick, red and sooty. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
 Somewhere a bus honks. Someone shouts across the street for an Earl. #sprecher:erzaehler
 Two kinds of music come out of two windows and argue. #sprecher:erzaehler

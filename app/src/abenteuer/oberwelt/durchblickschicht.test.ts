@@ -24,6 +24,7 @@ import type Phaser from "phaser";
 import { DURCHSICHT } from "./durchblick";
 import { Durchblick, richteDurchblickEin } from "./durchblickschicht";
 import type { Moebel } from "./moebel";
+import Phaser_ from "phaser";
 
 /** Ein kleiner Ereignisgeber mit on, off, once und emit, wie Phaser ihn hat. */
 function ereignisse() {
@@ -55,6 +56,16 @@ function laterne() {
   return bild as unknown as Phaser.GameObjects.Image;
 }
 
+const loecher = vi.hoisted(() => ({ letzte: [] as readonly { offen: number }[] }));
+vi.mock("./gucklochfilter", () => ({
+  legeGucklochAn: () => ({
+    setze: (l: readonly { offen: number }[]) => {
+      loecher.letzte = l;
+    },
+  }),
+}));
+vi.mock("./sitzumriss", () => ({ sichtbarImSprite: () => null, pixelDesRahmens: () => null }));
+
 describe("richteDurchblickEin", () => {
   it("blendet mit dem Delta, das Phaser nach jedem update mitgibt, und nie auf NaN", () => {
     const events = ereignisse();
@@ -75,6 +86,40 @@ describe("richteDurchblickEin", () => {
     verdeckt.mockReturnValue(false);
     for (let i = 0; i < BILDER; i += 1) events.emit("postupdate", ZEIT + i * DELTA, DELTA);
     expect(bild.alpha).toBe(1);
+    verdeckt.mockRestore();
+  });
+});
+
+describe("Haus mit Guckloch (guckloch.ts, 22.12.2026)", () => {
+  it("bleibt deckend; wer mit dem Helden geht, bekommt ein eigenes Loch, solange er verdeckt ist", () => {
+    const juno = Object.assign(new Phaser_.GameObjects.Sprite({} as never, 0, 0, ""), {
+      name: "gefolge:juno",
+    });
+    const szene = { children: { list: [juno], getByName: () => null } } as unknown as Phaser.Scene;
+    const durchblick = new Durchblick(szene);
+    const verdeckt = vi
+      .spyOn(Durchblick.prototype as unknown as { verdeckt: () => boolean }, "verdeckt")
+      .mockReturnValue(true);
+    const bild = Object.assign(laterne(), {
+      depth: 500,
+      frame: { cutWidth: 16, cutHeight: 32 },
+    });
+    durchblick.merke({ name: "rv8Baeckerei", angabe: {} } as unknown as Moebel, bild);
+    const held = {
+      depth: 1,
+      getBounds: () => ({ x: 0, y: 0, width: 16, height: 32 }),
+    } as unknown as Phaser.GameObjects.Sprite;
+    Object.assign(juno, held);
+    durchblick.schritt(1000, held);
+    expect(bild.alpha).toBe(1);
+    expect(loecher.letzte).toHaveLength(2);
+    // Der Held tritt heraus, Juno steht noch dahinter: Ihr Loch bleibt offen.
+    verdeckt.mockImplementation(((_teil: unknown, figur: unknown) => figur === juno) as never);
+    durchblick.schritt(1000, held);
+    expect(loecher.letzte).toHaveLength(1);
+    verdeckt.mockReturnValue(false);
+    durchblick.schritt(1000, held);
+    expect(loecher.letzte).toHaveLength(0);
     verdeckt.mockRestore();
   });
 });

@@ -62,6 +62,8 @@ export default defineConfig({
     "busprobe.spec.ts",
     "pflichtpartieprobe.spec.ts",
     "abfahrtprobe.spec.ts",
+    "ankunftsprobe.spec.ts",
+    "weiterprobe.spec.ts",
   ],
   timeout: (minuten + ZUSCHLAG_MINUTEN) * MS_JE_MINUTE,
   workers: 1,

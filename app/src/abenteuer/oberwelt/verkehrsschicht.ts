@@ -30,6 +30,8 @@ import {
   type Umrisse,
 } from "./fahrzeuggrundriss";
 import { Fahrzeugkoerper, WARTEN_HOECHSTENS, type Zellen } from "./fahrzeugkoerper";
+import { ladeBoegenInSzene } from "./fahrzeugladen";
+import { haltewegVon, type Halteweg } from "./haltweg";
 import { geschuetzteKoerper, routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
 import { wagengrundrisse, wagenlagen } from "./wagenlage";
 import { fahrzeugAusserSicht, mitInnenenden } from "./verkehrssicht";
@@ -50,6 +52,7 @@ import {
   type Fahrzeugbild,
 } from "./fahrzeugbogen";
 import {
+  ANFAHRFREI,
   fahreAb,
   fahrzeugfelder,
   lageVon,
@@ -58,6 +61,7 @@ import {
   setzeZumHalt,
   stelleAnDenHalt,
   wartetAufFeld,
+  wegFrei,
   type Belegt,
   type Darf,
   type Fahrzeug,
@@ -96,15 +100,14 @@ export class Verkehrsschicht {
   private umrisse = new Map<string, Umrisse>();
   /** Fahrzeuge, die dieses Bild vor jemandem angehalten haben (Darf). */
   private angehalten = new Set<number>();
-  /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
+  private belegt: Belegt = () => false; // im letzten Bild
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
   /** Dieselben Bögen je Route, in ihre Spur eingepasst (fahrzeugpassung.ts). */
   private routenboegen = new Map<string, Readonly<Record<string, Fahrzeugbild>>>();
   /** Felder unter den Fahrzeugen jetzt (Figuren warten davor, verkehrsbelegung.ts). */
   private felder = new Set<string>();
   private geladen = false;
-  /** Gemessene Straßenquerschnitte der Karte (fahrbahn.ts): Autos liegen in ihrer Spur. */
-  private readonly fahrbahnen: readonly Fahrbahn[];
+  private readonly fahrbahnen: readonly Fahrbahn[]; // gemessen (fahrbahn.ts): Autos in ihrer Spur
   private readonly bruecken: readonly Brueckenflaeche[];
   private readonly standbilder: readonly Standbild[]; // gemalte Busse am Halt (standbild.ts)
 
@@ -116,21 +119,17 @@ export class Verkehrsschicht {
     held: Phaser.Physics.Arcade.Sprite,
     zellen: Zellen | null = null,
   ) {
-    const laengeVon = (b: string, r: Route) => this.laenge(b, r);
     const routen = mitInnenenden(routenMitGegenverkehr(karte), karte);
-    this.verkehr = neuerVerkehr(routen, Math.random, laengeVon);
+    this.verkehr = neuerVerkehr(routen, Math.random, (b, r) => this.laenge(b, r));
     this.fahrbahnen = liesFahrbahnen(karte);
     this.bruecken = brueckenflaechen(moebel, kachel);
     this.standbilder = standbilder(moebel, this.verkehr.routen, kachel);
     this.koerper = new Fahrzeugkoerper(szene, held, zellen);
     erzeugePlatzhalter(szene, kachel);
     if (!this.leer) void this.ladeBoegen();
-    // Prüfhaken für Proben (nur lesen, wie __tueren in tuerschicht.ts): Die Dinerprobe braucht die
-    // Fahrzeuge auch ohne __verkehrSofort, das den Takt ändert.
+    // Prüfhaken für Proben (nur lesen); auch ohne __verkehrSofort, das den Takt ändert.
     (globalThis as { __verkehrsschicht?: Verkehrsschicht }).__verkehrsschicht = this;
-    // Fotos und Proben (verkehrsfoto.spec.ts): das erste Fahrzeug je Route kommt sofort.
-    if (!verkehrSofort()) return;
-    for (const r of this.verkehr.routen) this.verkehr.bisNaechstes.set(r.name, 0);
+    if (verkehrSofort()) this.sofort(); // Fotos und Proben (verkehrsfoto.spec.ts)
   }
 
   /** Hat die Karte Verkehr? Ohne Routen rechnet die Schicht nichts. */
@@ -146,7 +145,8 @@ export class Verkehrsschicht {
   /** Ein Bild weiter; belegt sind Held, Figuren, Begleiter und was die Belebung meldet (tierweg.ts). */
   aktualisiere(deltaMs: number, held: Feld, belebung?: Belegt): void {
     if (this.leer || !this.geladen) return;
-    const belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null);
+    const drin = this.koerper.eingestiegen;
+    this.belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null, drin);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     const geschuetzt = geschuetzteKoerper(this.szene);
     this.angehalten = new Set();
@@ -157,7 +157,7 @@ export class Verkehrsschicht {
       if (!frei) this.angehalten.add(f.id);
       return frei;
     };
-    const weg = schrittVerkehr(this.verkehr, dt, this.sicht(), belegt, undefined, darf);
+    const weg = schrittVerkehr(this.verkehr, dt, this.sicht(), this.belegt, undefined, darf);
     for (const f of weg) this.entferne(f);
     const heldfeld = { x: Math.round(held.x), y: Math.round(held.y) };
     this.weicheAus(dt, heldfeld, this.sicht());
@@ -178,16 +178,26 @@ export class Verkehrsschicht {
     return this.grundrisse(f, f.strecke).some((g) => ueberschneiden(g, fuss));
   }
 
+  /** Der Weg des Fahrzeugs bis zu seinem Halt: Dort macht die Gruppe Platz (haltweg.ts). */
+  halteweg(f: Fahrzeug): Halteweg {
+    return haltewegVon(f, (s) => this.grundrisse(f, s), this.fahrbahnen, this.kachel);
+  }
+
+  /** Steht das Fahrzeug vor jemandem (Held, Figur, Tier), nicht vor einem Wagen (haltwarten.ts)? */
+  stehtVorJemandem(f: Fahrzeug): boolean {
+    if (this.angehalten.has(f.id)) return true;
+    return !wegFrei(f, { ...this.verkehr, fahrzeuge: [] }, this.belegt, ANFAHRFREI);
+  }
+
   /** Grundrisse der Wagen jetzt (Probe verkehrsfoto.spec.ts, Dauertest). */
   grundrisseJetzt(): readonly Rechteck[] {
     return this.koerper.alle();
   }
 
   /**
-   * Wartet ein Fahrzeug länger als WARTEN_HOECHSTENS auf jemanden auf der Fahrbahn (den Helden vor
-   * ihm oder wen der Grundriss träfe), verschwindet es, sobald es außer Sicht ist; im Bild bleibt
-   * es stehen, bis der Weg frei ist (Wunsch des Autors 21.12.2026: nichts verschwindet im Bild; der
-   * Held geht außen herum). Story-Fahrzeuge und Busse am Halt warten weiter.
+   * Wartet ein Fahrzeug länger als WARTEN_HOECHSTENS auf jemanden auf der Fahrbahn, verschwindet es,
+   * sobald es außer Sicht ist (Wunsch des Autors 21.12.2026: nichts verschwindet im Bild; der Held
+   * geht außen herum). Story-Fahrzeuge und Busse am Halt warten weiter.
    */
   private weicheAus(dt: number, heldfeld: Feld, sicht: Sicht): void {
     for (const f of [...this.verkehr.fahrzeuge]) {
@@ -228,9 +238,8 @@ export class Verkehrsschicht {
   }
 
   /**
-   * Story-Fahrt `ankunft` (fahrzeugregie.ts): ein Fahrzeug der Route fährt bis zu ihrem Halt und
-   * bleibt dort stehen. Ausgabe: das Fahrzeug, oder null (keine Route, Anfang besetzt). `amHalt`:
-   * gleich stehend an den Halt (`>abfahrt` ohne Fahrzeug, Vorgabe S2 22.12.2026, Punkt 5).
+   * Story-Fahrt `ankunft` (fahrzeugregie.ts): ein Fahrzeug bis zum Halt, mit `amHalt` gleich dort
+   * stehend (`>abfahrt` ohne Fahrzeug); null, wenn die Route fehlt oder ihr Anfang besetzt ist.
    */
   ankunft(routenname: string, amHalt = false): Fahrzeug | null {
     const r = this.verkehr.routen.find((x) => x.name === routenname);
@@ -260,17 +269,7 @@ export class Verkehrsschicht {
     } catch (fehler) {
       console.warn("Fahrzeugbögen nicht geladen", fehler);
     }
-    const lader = this.szene.load;
-    const neu = Object.entries(this.boegen).filter(
-      ([t]) => !this.szene.textures.exists(bogenschluessel(t)),
-    );
-    for (const [teil, b] of neu) {
-      const groesse = { frameWidth: b.angabe.zelle, frameHeight: b.angabe.zelle };
-      lader.spritesheet(bogenschluessel(teil), b.adresse, groesse);
-    }
-    if (neu.length === 0) return this.alsGeladen();
-    lader.once(Phaser.Loader.Events.COMPLETE, this.alsGeladen);
-    lader.start();
+    ladeBoegenInSzene(this.szene, this.boegen, bogenschluessel, this.alsGeladen);
   }
 
   /** Bögen geladen: jedes Fahrzeug in die schmalste Spur seiner Route einpassen (fahrzeugpassung.ts). */

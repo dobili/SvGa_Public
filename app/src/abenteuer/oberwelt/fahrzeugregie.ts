@@ -14,54 +14,29 @@
  * sichtbar (meist folgt eine Reise).
  */
 import Phaser from "phaser";
+import { GEHALTEN } from "./begleiterweg";
 import { blendeFigur } from "./figurblende";
 import type { Feld } from "./belebung";
+import { anDieTuer, holeHeran, unbeteiligte } from "./einsteigen";
 import {
-  feldNaheTuer,
+  freieTuerfelder,
   schrittInsFahrzeug,
   tuerfelder,
   type Fahrzeugauftrag,
 } from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import { fusskachel } from "./heldkoerper";
+import { EINGESTIEGEN } from "./fahrzeugkoerper";
+import { raeumeHalteweg, tretenZurSeite } from "./haltweg";
+import { stehtAmHalt, warte, type Fahrzeugbuehne } from "./haltwarten";
 import { stelle } from "./stellschicht";
 import { lageVon, type Fahrzeug } from "./verkehr";
 import { zugschritt } from "./zugtuer";
 
+export type { Fahrzeugbuehne } from "./haltwarten";
+
 /** Mitte einer Kachel. */
 const MITTE = 0.5;
-/** Länger wartet kein Dialog auf ein Fahrzeug (ms): danach geht es ohne weiter. */
-const FRIST_MS = 20_000;
-/** Datenfeld am Helden: Er ist eingestiegen und unsichtbar (zeigeHeldWieder macht ihn sichtbar). */
-const EINGESTIEGEN = "eingestiegen";
-
-/** Was die Regie von der Szene braucht (szene.ts). */
-export interface Fahrzeugbuehne {
-  readonly verkehr: {
-    readonly bereit: boolean;
-    ankunft(route: string, amHalt?: boolean): Fahrzeug | null;
-    abfahrt(route: string): Fahrzeug | null;
-    fahrzeuge(): readonly Fahrzeug[];
-    /** Stünde eine Figur auf dem Feld im Fahrzeug (verkehrsschicht.ts)? */
-    imFahrzeug?(f: Fahrzeug, x: number, y: number): boolean;
-  } | null;
-  readonly events: Phaser.Events.EventEmitter;
-}
-
-/** Wartet Bild für Bild, bis `fertig` gilt; Ausgabe false nach der Frist. */
-function warte(buehne: Fahrzeugbuehne, fertig: () => boolean): Promise<boolean> {
-  if (fertig()) return Promise.resolve(true);
-  return new Promise((loese) => {
-    const beginn = Date.now();
-    const pruefe = () => {
-      const zeitUm = Date.now() - beginn > FRIST_MS;
-      if (!fertig() && !zeitUm) return;
-      buehne.events.off("update", pruefe);
-      loese(!zeitUm);
-    };
-    buehne.events.on("update", pruefe);
-  });
-}
 
 /** Art der Route, deren Fahrzeug mit Schritt ein- und aussteigen lässt (zugtuer.ts). */
 const ZUG = "zug";
@@ -86,6 +61,26 @@ const drinnen =
 const tuerfrei = (z: Fuehrungszugang) => (x: number, y: number) => (z.weg ?? z.frei)(x, y);
 
 /**
+ * Wartet, bis das Fahrzeug am Halt steht oder die Ankunft abgebrochen ist; wer so lange auf der
+ * Fahrbahn steht, tritt zur Seite (haltweg.ts). Ausgabe false nach der Frist.
+ */
+async function bisZumHalt(
+  b: Fahrzeugbuehne,
+  z: Fuehrungszugang,
+  f: Fahrzeug,
+  mitfahrende: readonly string[],
+): Promise<boolean> {
+  const verkehr = b.verkehr;
+  if (!verkehr) return false;
+  const steht = stehtAmHalt(f, verkehr);
+  const halteweg = () => verkehr.halteweg?.(f) ?? null;
+  const beende = raeumeHalteweg(z, { events: b.events, fahrzeug: f, halteweg, mitfahrende });
+  const da = await warte(b, () => f.haltBei === null || steht());
+  await beende();
+  return da;
+}
+
+/**
  * Ankunft: Fahrzeug bis zum Halt, dann steigen die Genannten an der Tür aus (blenden ein) und gehen
  * zum Helden; steigt der Held selbst aus (Ankunft auf der Karte), geht er von dort selbst weiter.
  */
@@ -94,18 +89,21 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
   const f = verkehr.ankunft(a.route);
   if (!f) return console.warn(`Story-Fahrt: Route ${a.route} fehlt oder ist zugestellt`);
-  const steht = () => f.haltBei !== null && f.strecke >= f.haltBei && f.tempo === 0;
   // Abgebrochen (brichAnkunftAb): Das Fahrzeug fährt durch, niemand steigt aus.
   const abgebrochen = () => f.haltBei === null;
-  if (!(await warte(b, () => steht() || abgebrochen())))
+  if (!(await bisZumHalt(b, z, f, a.personen)))
     return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
   if (abgebrochen()) return;
-  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drinnen(verkehr, f));
+  // Mit dem Held steigen seine Begleiter aus (Juno stand sonst im Bus, Raststätte 22.12.2026).
+  const mitHeld = a.personen.includes("held") ? gefolge(z).map(begleitername) : [];
+  const personen = [...new Set([...a.personen, ...mitHeld])];
+  const felder = tuerfelder(f, personen.length, tuerfrei(z), heldfeld(z), drinnen(verkehr, f));
   const zug = f.route.art === ZUG;
   await Promise.all(
     felder.map((feld, i) => {
-      const wer = a.personen[i] ?? "";
+      const wer = personen[i] ?? "";
       stelle(z, { wer, feld, liegt: false });
+      if (mitHeld.includes(wer)) figurZu(z, wer)?.setData(EINGESTIEGEN, false);
       if (wer === "held") z.held.setData(EINGESTIEGEN, false);
       // Zug: aus dem Wagen auf das Türfeld (zugtuer.ts); sonst an der Tür einblenden.
       const figur = zug ? figurZu(z, wer) : null;
@@ -125,14 +123,13 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   );
   // Die Tür liegt oft hinter dem Wagenbild (Gehweg oben): Wer aussteigt, kommt zum Helden hervor
   // (Probe Ironwood, 12.12.2026: Juno blieb hinter dem Fernbus unsichtbar).
-  if (a.personen.includes("held")) return;
+  if (a.personen.includes("held")) {
+    const weg = verkehr.halteweg?.(f);
+    if (weg) await tretenZurSeite(z, weg, personen);
+    return;
+  }
   await Promise.all(a.personen.map((wer) => fuehre(z, { wer, ziel: { name: "held" } })));
 }
-
-/** So weit (Felder) darf eine Person weg sein und geht noch ganz zur Tür; weiter wird sie aufgestellt. */
-const NAHE_FELDER = 6;
-/** So nah (Felder) muss eine Person nach ihrem Weg an ihrem Türfeld sein, sonst fand sie keinen Weg. */
-const AN_DER_TUER = 1;
 
 /** Kamera für `>abfahrt` (useBuehne.ts): fährt zum Punkt, wenn die Zeile selbst keinen Schwenk hat. */
 export type Zeige = (punkt: { readonly x: number; readonly y: number }) => void;
@@ -166,34 +163,6 @@ function bildNachSchwenk(z: Fuehrungszugang, mitte: { x: number; y: number }, ze
 }
 
 /**
- * Wer weiter als NAHE_FELDER weg oder nicht im Bild ist, steht zuerst nahe der Tür und geht den Rest
- * (Vorgabe S2, Punkt 2: am Steg kam der Held nie ins Bild, der Bus fuhr ohne ihn sichtbar ab).
- */
-function holeHeran(
-  z: Fuehrungszugang,
-  wer: string,
-  tuer: Feld,
-  bild: Phaser.Geom.Rectangle,
-  drin: (x: number, y: number) => boolean,
-): void {
-  const figur = figurZu(z, wer);
-  if (!figur) return;
-  const hier = fusskachel(figur, z.kachel);
-  const weit = Math.max(Math.abs(hier.x - tuer.x), Math.abs(hier.y - tuer.y)) > NAHE_FELDER;
-  if (!weit && bild.contains(figur.x, figur.y)) return;
-  stelle(z, { wer, feld: feldNaheTuer(tuer, hier, tuerfrei(z), drin), liegt: false });
-}
-
-/** Nach dem Weg: Wer die Tür nicht erreicht hat (kein Weg), steht jetzt an ihr (Punkt 2). */
-function anDieTuer(z: Fuehrungszugang, wer: string, tuer: Feld): void {
-  const figur = figurZu(z, wer);
-  if (!figur) return;
-  const hier = fusskachel(figur, z.kachel);
-  if (Math.max(Math.abs(hier.x - tuer.x), Math.abs(hier.y - tuer.y)) <= AN_DER_TUER) return;
-  stelle(z, { wer, feld: tuer, liegt: false });
-}
-
-/**
  * Abfahrt (Vorgabe S2, 22.12.2026, Foto des Autors „Ihr steigt ein“ ohne Bus): Das Fahrzeug steht
  * und ist im Bild (fehlt es, steht es gleich am Halt), die Genannten gehen sichtbar zur Tür und
  * steigen ein; dann ist „Weiter“ frei. Abfahren tut es erst mit der nächsten Zeile oder dem
@@ -208,16 +177,27 @@ async function abfahrt(
 ): Promise<void> {
   const verkehr = b.verkehr;
   if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
-  const steht = verkehr.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
-  const f = steht ?? verkehr.ankunft(a.route, true);
+  const gehalten = verkehr.fahrzeuge().find((x) => x.route.name === a.route && x.haltBei !== null);
+  const f = gehalten ?? verkehr.ankunft(a.route, true);
   if (!f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
+  // Fährt es noch ein, erst warten, bis es steht: Die Türfelder rechnen von seiner Lage
+  // (Vorbehalt des Verifizierers teil22, Crossroads).
+  await bisZumHalt(b, z, f, a.personen);
   const drin = drinnen(verkehr, f);
-  const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drin);
+  const gruppe = a.personen.flatMap((wer) => {
+    const figur = figurZu(z, wer);
+    return figur ? [{ wer, figur }] : [];
+  });
+  const andere = unbeteiligte(z, gruppe);
+  const felder = freieTuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drin, (x, y) =>
+    andere.has(`${x},${y}`),
+  );
   const tuer = (i: number) => felder[i] ?? felder[0] ?? f.route.punkte[0] ?? { x: 0, y: 0 };
+  const leute = gruppe.map((p) => ({ ...p, tuer: tuer(a.personen.indexOf(p.wer)) }));
   const bild = bildNachSchwenk(z, fahrzeugmitte(f, z.kachel), zeige);
-  a.personen.forEach((wer, i) => holeHeran(z, wer, tuer(i), bild, drin));
+  await holeHeran(z, leute, bild, drin);
   await Promise.all(a.personen.map((wer, i) => fuehre(z, { wer, ziel: { feld: tuer(i) } })));
-  a.personen.forEach((wer, i) => anDieTuer(z, wer, tuer(i)));
+  leute.forEach((p) => anDieTuer(z, p));
   await steigeEin(z, f, a.personen, tuer);
   ausstehend = { verkehr, route: a.route };
 }
@@ -309,15 +289,21 @@ export function starteFahrzeugankunft(
   ankunftImFahrzeug = null;
   z.held.setAlpha(0).setData(EINGESTIEGEN, true);
   // Begleiter (Juno, Mama) sitzen mit im Bus; ihre Sprites entstehen evtl. erst nach der Szene.
-  const versteckeGefolge = () =>
+  const versteckeGefolge = () => {
+    if (z.held.getData(EINGESTIEGEN) !== true) return; // ausgestiegen, sie sind mit draußen
     gefolge(z).forEach((g) => g.setAlpha(0).setData(EINGESTIEGEN, true));
+  };
   buehne.events.on("update", versteckeGefolge);
   const auftrag: Fahrzeugauftrag = { route: offen.route, art: "ankunft", personen: ["held"] };
   void ankunft(buehne, z, auftrag).finally(() => {
     buehne.events.off("update", versteckeGefolge);
     zeigeHeldWieder(z);
+    gefolge(z).forEach((g) => g.setData(GEHALTEN, false)); // sie folgen dem Helden wieder
   });
 }
+
+/** Name eines Begleiters für `#gehe` und `#stelle` („gefolge:juno“ → „juno“). */
+const begleitername = (g: Phaser.GameObjects.Sprite): string => g.name.slice("gefolge:".length);
 
 /** Die Begleiter der Karte (gefolgeschicht.ts: Sprites „gefolge:NAME“). */
 function gefolge(z: Fuehrungszugang): Phaser.GameObjects.Sprite[] {

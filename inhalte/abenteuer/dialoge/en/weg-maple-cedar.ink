@@ -32,6 +32,9 @@ VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
 VAR ankunftSummitGesehen = false
 VAR arenaGesehen = false
+// Nur beim ersten Mal erzählt, danach kommt oder geht sie ohne Zeile, die den Spieler anhält
+// (Hauptchat, 22.12.2026).
+VAR junoHeimgehenErzaehlt = false
 VAR ambroseNenntNamen = false
 VAR buchseiten = 0
 VAR finchFiguren = 0
@@ -409,19 +412,20 @@ A white boxwood pawn. A square is burned into the underside of its base. #sprech
 
 // Übergang „zurueckPark“ (orte.json) von der Landstraße nach Maple Falls.
 === zurueck_park ===
-{not junoSchonDa() and junoDabei():
+{not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
     At the town sign Juno stops. #sprecher:erzaehler
     -> juno_geht_heim
 }
 -> END
 
 === juno_geht_heim ===
+~ junoHeimgehenErzaehlt = true
 I'm heading home. See you later! #sprecher:juno #stimmung:froh
 -> END
 
 === stamm_s2 ===
 {nadelCedarCreek >= 1:
-    {not junoSchonDa() and junoDabei():
+    {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
         At the end of the path Juno stops. #sprecher:erzaehler
         -> juno_geht_heim
     }

@@ -162,6 +162,15 @@ describe("Der Held wird nie eingesperrt", () => {
     }
   });
 
+  it("ein Pferd vor ihm tritt zur Seite, statt immer wieder vor ihm herzulaufen (Landstraße)", () => {
+    const weide = (x: number, y: number) => x >= 18 && x <= 31 && y >= 20 && y <= 24;
+    for (const y of [20, 22, 24]) {
+      const pferd = { v: tier("wildpferde", 25, y), b: neueBewegung({ x: 25, y }) };
+      const zeit = draenge([pferd], { x: 26, y }, "links", weide);
+      expect(zeit ?? Infinity, `Reihe ${y}`).toBeLessThanOrEqual(2.5);
+    }
+  });
+
   it("zwischen zwei Kacheln hält ihn die Kuh auf, an der er wirklich hängt", () => {
     const herde = herdeAuf([[10, 5]]);
     expect(grossesTierVor({ x: 9.5, y: 6 }, "oben", herde)).toBe(herde[0]);

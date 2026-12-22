@@ -142,12 +142,15 @@ export function versperrt(
  * Die erste Weite kommt aus dem Zufall, dann wird kürzer gesucht; zuletzt ein Feld zur Seite oder
  * weg (eng zwischen Laterne, Zaun und Stühlen: der Hund vor der Veranda in Maple Falls). Kein Ziel
  * → null (dann lässt das Tier den Helden durch, `scheuche`).
+ * `seitlich`: zuerst ein oder zwei Felder zur Seite (große Tiere). Geradeaus weg liefen die Pferde an
+ * der Landstraße immer wieder vor ihm her, er kam erst nach fünf Sekunden an ihnen vorbei.
  */
 export function verscheuchziel(
   b: Pick<Bewegung, "x" | "y">,
   held: Feld,
   frei: (x: number, y: number) => boolean,
   zufall: () => number,
+  seitlich = false,
 ): Feld | null {
   const start = { x: Math.round(b.x), y: Math.round(b.y) };
   const dx = start.x - Math.round(held.x);
@@ -157,6 +160,12 @@ export function verscheuchziel(
       ? { x: Math.sign(dx) || 1, y: 0 }
       : { x: 0, y: Math.sign(dy) || 1 };
   const richtungen = [weg, { x: weg.y, y: weg.x }, { x: -weg.y, y: -weg.x }];
+  const bei = (r: Feld, n: number) => ({ x: start.x + r.x * n, y: start.y + r.y * n });
+  const begehbar = (f: Feld) => frei(f.x, f.y);
+  for (const r of seitlich ? richtungen.slice(1) : []) {
+    if (!begehbar(bei(r, WEITE_ENG))) continue;
+    return begehbar(bei(r, WEITE_MINDESTENS)) ? bei(r, WEITE_MINDESTENS) : bei(r, WEITE_ENG);
+  }
   const spanne = WEITE_HOECHSTENS - WEITE_MINDESTENS + 1;
   const erste = WEITE_MINDESTENS + Math.floor(zufall() * spanne);
   for (let i = 0; i < spanne; i++) {
@@ -189,8 +198,9 @@ export function scheuche(
   held: Feld,
   frei: (x: number, y: number) => boolean,
   zufall: () => number,
+  seitlich = false,
 ) {
-  const ziel = verscheuchziel(b, held, frei, zufall);
+  const ziel = verscheuchziel(b, held, frei, zufall, seitlich);
   if (!ziel) {
     b.durchlass = DURCHLASS_S;
     return false;
@@ -306,7 +316,7 @@ export class Tierweg<T extends { readonly v: Belebung; readonly b: Bewegung }> {
     this.draengen += dt;
     if (this.draengen < DRAENGEN_S) return;
     this.draengen = 0;
-    scheuche(tier.b, u.held, this.umgebungFuer(tier, u).frei, u.zufall);
+    scheuche(tier.b, u.held, this.umgebungFuer(tier, u).frei, u.zufall, brauchtAbstand(tier.v));
   }
 
   /** Die Umgebung dieses Tiers: große halten Abstand voneinander (grosstiere.ts), sonst `u`. */
@@ -335,6 +345,7 @@ export class Tierweg<T extends { readonly v: Belebung; readonly b: Bewegung }> {
     const tier = this.tierVorHeld();
     const u = this.letzte;
     if (tier === null || u === null) return false;
-    return scheuche(tier.b, u.held, this.umgebungFuer(tier, u).frei, u.zufall);
+    const { frei } = this.umgebungFuer(tier, u);
+    return scheuche(tier.b, u.held, frei, u.zufall, brauchtAbstand(tier.v));
   }
 }

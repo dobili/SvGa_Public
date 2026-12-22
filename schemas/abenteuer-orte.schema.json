@@ -54,7 +54,7 @@
         "name": { "$ref": "#/$defs/textschluessel" },
         "innen": { "type": "boolean" },
         "offen": {
-          "description": "Innenraum ohne Wände (Pavillon von Riverton, 22.12.2026): Das Licht folgt der Uhr wie draußen und ist unter dem Dach etwas heller (oberwelt/tageslicht.ts, offenesLicht); Musik, Türen, Schritte und Sperren bleiben wie innen, Wetter gibt es nicht",
+          "description": "Innenraum ohne Wände (Pavillon von Riverton, 22.12.2026): Das Licht folgt der Uhr wie draußen und ist unter dem Dach etwas heller (oberwelt/tageslicht.ts, offenesLicht); jahreszeit_zustaende wechselt nur den Hintergrund (oberwelt/kartenjahreszeit.ts); Musik, Türen, Schritte und Sperren bleiben wie innen, Regen und Schnee fallen nicht",
           "type": "boolean"
         },
         "musik": {

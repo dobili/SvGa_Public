@@ -1,0 +1,237 @@
+/**
+ * Tests der großen Tiere (grosstiere.ts): Jede Kuh einer Herde sperrt, der Held kommt trotzdem immer
+ * in höchstens etwa vier Sekunden frei, und große Tiere laufen nicht ineinander.
+ * Der Held wird mit seinem Fußkörper gegen die Sperren bewegt wie im Spiel (belebungsschicht.ts,
+ * schalteSperre: Sperre aus, solange er darin steckt oder das Tier ihn durchlässt).
+ */
+import { describe, expect, it } from "vitest";
+import type { Belebung, Feld, Tierverhalten } from "./belebung";
+import {
+  FUSSSTREIFEN,
+  neueBewegung,
+  schritt,
+  sperreAn,
+  type Bewegung,
+  type Umgebung,
+} from "./belebungsbewegung";
+import { brauchtAbstand, grossesTierVor, mitAbstand, sperrtInSchar } from "./grosstiere";
+import type { Richtung } from "./szene";
+import { sperreAus, Tierweg } from "./tierweg";
+
+const DT = 0.05;
+const TEMPO = 3.5; // Kacheln je Sekunde, der Held geht
+const FREI_HOECHSTENS_S = 4;
+const BLICKE: readonly Richtung[] = ["oben", "rechts", "unten", "links"];
+const VOR: Readonly<Record<Richtung, Feld>> = {
+  oben: { x: 0, y: -1 },
+  unten: { x: 0, y: 1 },
+  links: { x: -1, y: 0 },
+  rechts: { x: 1, y: 0 },
+};
+
+const tier = (
+  name: string,
+  x: number,
+  y: number,
+  verhalten: Tierverhalten = "stehen",
+): Belebung => ({
+  name,
+  typ: "tier",
+  feld: { x, y },
+  von: { x, y },
+  bis: { x, y },
+  wann: "immer",
+  sagt: null,
+  zeigt: null,
+  bild: null,
+  verhalten,
+  sitzt: null,
+});
+
+interface Darsteller {
+  readonly v: Belebung;
+  readonly b: Bewegung;
+}
+
+/** Stößt der Held an (x, y) an eine eingeschaltete Sperre oder eine gesperrte Kachel? */
+function frei(
+  p: Feld,
+  jetzt: Feld,
+  herde: readonly Darsteller[],
+  karte: (x: number, y: number) => boolean,
+): boolean {
+  const an = (d: Darsteller) => sperreAn(jetzt, d.b.x, d.b.y, FUSSSTREIFEN) && !sperreAus(d.v, d.b);
+  if (herde.some((d) => an(d) && !sperreAn(p, d.b.x, d.b.y, FUSSSTREIFEN))) return false;
+  const ecken = [-0.375, 0.37].map((dx) => ({
+    x: Math.round(p.x + dx),
+    y: Math.round(p.y + 0.35),
+  }));
+  return ecken.every((e) => karte(e.x, e.y));
+}
+
+/** Der Held drängt `blick` lang; Ausgabe: Sekunden, bis er drei Kacheln weit weg ist, oder null. */
+function draenge(
+  herde: Darsteller[],
+  start: Feld,
+  blick: Richtung,
+  karte: (x: number, y: number) => boolean,
+): number | null {
+  const weg = new Tierweg(() => herde);
+  const held = { ...start };
+  for (let t = 0; t < FREI_HOECHSTENS_S * 2; t += DT) {
+    const belegt = weg.belegt(held);
+    const u: Umgebung = {
+      held: { ...held },
+      frei: (x, y) => karte(x, y) && !belegt(x, y),
+      belegt,
+      zufall: () => 0.5,
+      heldBlick: blick,
+      heldGeht: true,
+    };
+    for (const d of herde) schritt(d.b, d.v, DT, weg.umgebungFuer(d, u));
+    weg.nachBild(u, DT);
+    const neu = { x: held.x + VOR[blick].x * TEMPO * DT, y: held.y + VOR[blick].y * TEMPO * DT };
+    if (frei(neu, held, herde, karte)) Object.assign(held, neu);
+    if (Math.hypot(held.x - start.x, held.y - start.y) >= 3) return t;
+  }
+  return null;
+}
+
+const herdeAuf = (felder: readonly [number, number][], verhalten: Tierverhalten = "stehen") =>
+  felder.map(([x, y]) => {
+    const v = tier("kuehe", x, y, verhalten);
+    return { v, b: neueBewegung(v.feld) };
+  });
+
+describe("Wer in einer Herde sperrt", () => {
+  it("jede Kuh, jedes Pferd; von kleinen Tieren und rennenden Herden nur das erste", () => {
+    expect([0, 1, 3].map((i) => sperrtInSchar(tier("kuehe", 0, 0), i))).toEqual([true, true, true]);
+    expect(sperrtInSchar(tier("wildpferde", 0, 0, "ausweichen"), 2)).toBe(true);
+    expect(sperrtInSchar(tier("wildpferde", 0, 0, "rennen"), 1)).toBe(false);
+    for (const name of ["tauben", "schafe", "ziegen", "huehner"])
+      expect([0, 1].map((i) => sperrtInSchar(tier(name, 0, 0), i))).toEqual([true, false]);
+  });
+});
+
+describe("Der Held wird nie eingesperrt", () => {
+  const wiese = () => true;
+
+  it("vier Kühe rund um ihn: in jede Richtung in höchstens vier Sekunden hinaus", () => {
+    const rund: [number, number][] = [
+      [9, 10],
+      [11, 10],
+      [10, 9],
+      [10, 11],
+    ];
+    for (const verhalten of ["stehen", "grasen", "liegen", "ausweichen"] as const)
+      for (const blick of BLICKE) {
+        const zeit = draenge(herdeAuf(rund, verhalten), { x: 10, y: 10 }, blick, wiese);
+        expect(zeit ?? Infinity, `${verhalten} ${blick}`).toBeLessThanOrEqual(FREI_HOECHSTENS_S);
+      }
+  });
+
+  it("acht Kühe rund um ihn, auch schräg und zwischen den Kacheln", () => {
+    const ring: [number, number][] = [9, 10, 11].flatMap((x) =>
+      [9, 10, 11].filter((y) => x !== 10 || y !== 10).map((y): [number, number] => [x, y]),
+    );
+    for (const start of [
+      { x: 10, y: 10 },
+      { x: 10.12, y: 9.9 },
+      { x: 9.9, y: 10.12 },
+    ])
+      for (const blick of BLICKE) {
+        const zeit = draenge(herdeAuf(ring), start, blick, wiese);
+        expect(zeit ?? Infinity, `${start.x},${start.y} ${blick}`).toBeLessThanOrEqual(
+          FREI_HOECHSTENS_S,
+        );
+      }
+  });
+
+  it("vier Kühe nebeneinander vor dem Zaun, der Held dahinter in der Ecke", () => {
+    // Zaun links (Spalte 9) und oben (Reihe 9), Kühe in Spalte 11 und Reihe 11.
+    const karte = (x: number, y: number) => x > 9 && y > 9;
+    const felder: [number, number][] = [
+      [11, 10],
+      [11, 11],
+      [10, 11],
+      [12, 10],
+    ];
+    for (const blick of ["rechts", "unten"] as const) {
+      const zeit = draenge(herdeAuf(felder), { x: 10, y: 10 }, blick, karte);
+      expect(zeit ?? Infinity, blick).toBeLessThanOrEqual(FREI_HOECHSTENS_S);
+    }
+  });
+
+  it("zwischen zwei Kacheln hält ihn die Kuh auf, an der er wirklich hängt", () => {
+    const herde = herdeAuf([[10, 5]]);
+    expect(grossesTierVor({ x: 9.5, y: 6 }, "oben", herde)).toBe(herde[0]);
+    expect(grossesTierVor({ x: 9.1, y: 6 }, "oben", herde)).toBeNull();
+    expect(grossesTierVor({ x: 10, y: 6 }, "unten", herde)).toBeNull();
+    const taube = [{ v: tier("tauben", 10, 5), b: neueBewegung({ x: 10, y: 5 }) }];
+    expect(grossesTierVor({ x: 9.5, y: 6 }, "oben", taube)).toBeNull();
+  });
+});
+
+describe("Große Tiere laufen nicht ineinander", () => {
+  const u: Umgebung = {
+    held: { x: 0, y: 0 },
+    frei: () => true,
+    belegt: () => false,
+    zufall: () => 0.5,
+  };
+  const bei = (x: number, y: number, ziel: Feld | null = null) => ({ x, y, ziel });
+
+  it("Nachbarfelder anderer großer Tiere und ihrer Ziele sind belegt, entfernen darf es sich", () => {
+    const eng = mitAbstand(u, { x: 24, y: 23 }, [bei(27, 23)]);
+    expect([25, 26, 27, 28].map((x) => eng.frei(x, 23))).toEqual([true, false, false, false]);
+    const mitZiel = mitAbstand(u, { x: 20, y: 23 }, [bei(27, 23, { x: 23, y: 23 })]);
+    expect(mitZiel.frei(22, 23)).toBe(false);
+    const zuNah = mitAbstand(u, { x: 26, y: 23 }, [bei(27, 23)]);
+    expect(zuNah.frei(25, 23)).toBe(true);
+    expect(zuNah.frei(27, 22)).toBe(false);
+    expect(mitAbstand(u, { x: 1, y: 1 }, [])).toBe(u);
+  });
+
+  it("wer Abstand braucht: Kuh, Pferd, Pelikan; nicht Ente, Hund, schwimmender Pelikan", () => {
+    const braucht = (name: string, v: Tierverhalten = "stehen") =>
+      brauchtAbstand(tier(name, 0, 0, v));
+    expect(["kuehe", "wildpferde", "pelikane", "bison1"].map((n) => braucht(n))).toEqual([
+      true,
+      true,
+      true,
+      true,
+    ]);
+    expect(["enten", "hund", "schafe"].map((n) => braucht(n))).toEqual([false, false, false]);
+    expect(braucht("pelikan", "schwimmen")).toBe(false);
+  });
+
+  it("drei Pferde in der engen Weide: Der Held scheucht sie, keine zwei kommen sich zu nah", () => {
+    // Weide Landstraße: Spalten 22 bis 31, Reihen 22 bis 24.
+    const weide = (x: number, y: number) => x >= 22 && x <= 31 && y >= 22 && y <= 24;
+    const pferde = ([24, 27, 30] as const).map((x) => {
+      const v = tier("wildpferde", x, 23, "ausweichen");
+      return { v, b: neueBewegung(v.feld) };
+    });
+    const weg = new Tierweg(() => pferde);
+    let naechste = Infinity;
+    for (let t = 0; t < 60; t += DT) {
+      const held = { x: 22 + ((t * 0.8) % 9), y: 22 + (Math.floor(t / 7) % 3) };
+      const belegt = weg.belegt(held);
+      const um: Umgebung = {
+        held,
+        frei: (x, y) => weide(x, y) && !belegt(x, y),
+        belegt,
+        zufall: () => (t * 7.3) % 1,
+        heldBlick: "rechts",
+        heldGeht: true,
+      };
+      for (const d of pferde) schritt(d.b, d.v, DT, weg.umgebungFuer(d, um));
+      weg.nachBild(um, DT);
+      for (const [i, a] of pferde.entries())
+        for (const c of pferde.slice(i + 1))
+          naechste = Math.min(naechste, Math.max(Math.abs(a.b.x - c.b.x), Math.abs(a.b.y - c.b.y)));
+      for (const d of pferde) expect(weide(Math.round(d.b.x), Math.round(d.b.y))).toBe(true);
+    }
+    expect(naechste).toBeGreaterThanOrEqual(1.4);
+  });
+});

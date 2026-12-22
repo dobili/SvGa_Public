@@ -18,6 +18,7 @@
  */
 import type { Belebung, Feld } from "./belebung";
 import type { Bewegung, Umgebung } from "./belebungsbewegung";
+import { brauchtAbstand, grossesTierVor, mitAbstand } from "./grosstiere";
 import type { Richtung } from "./szene";
 
 /** Tempo eines verscheuchten Tiers in Kacheln je Sekunde (auch Tiere, die sonst nur sitzen). */
@@ -305,19 +306,35 @@ export class Tierweg<T extends { readonly v: Belebung; readonly b: Bewegung }> {
     this.draengen += dt;
     if (this.draengen < DRAENGEN_S) return;
     this.draengen = 0;
-    scheuche(tier.b, u.held, u.frei, u.zufall);
+    scheuche(tier.b, u.held, this.umgebungFuer(tier, u).frei, u.zufall);
+  }
+
+  /** Die Umgebung dieses Tiers: große halten Abstand voneinander (grosstiere.ts), sonst `u`. */
+  umgebungFuer(d: T, u: Umgebung): Umgebung {
+    if (!brauchtAbstand(d.v)) return u;
+    const andere = this.darsteller().filter((a) => a !== d && brauchtAbstand(a.v));
+    return mitAbstand(
+      u,
+      d.b,
+      andere.map((a) => a.b),
+    );
   }
 
   /** Das Tier am Boden direkt vor dem Helden, nach dem letzten Bild; sonst null. */
   tierVorHeld(): T | null {
     const u = this.letzte;
-    return u?.heldBlick ? tierVor(u.held, u.heldBlick, this.darsteller()) : null;
+    if (!u?.heldBlick) return null;
+    const tiere = this.darsteller();
+    // Zuerst das große Tier, an dem er wirklich hängt: Hinter einer Kuh, die ihn durchließ, stand
+    // sonst die zweite, und ausweichen sollte immer wieder die erste (grosstiere.test.ts, Zaun).
+    return grossesTierVor(u.held, u.heldBlick, tiere) ?? tierVor(u.held, u.heldBlick, tiere);
   }
 
   /** Verscheucht das Tier vor dem Helden (Aktionsknopf); false, wenn keins da ist oder kein Platz. */
   verscheuche(): boolean {
     const tier = this.tierVorHeld();
     const u = this.letzte;
-    return tier !== null && u !== null && scheuche(tier.b, u.held, u.frei, u.zufall);
+    if (tier === null || u === null) return false;
+    return scheuche(tier.b, u.held, this.umgebungFuer(tier, u).frei, u.zufall);
   }
 }

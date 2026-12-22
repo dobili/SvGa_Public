@@ -1,0 +1,131 @@
+/**
+ * Tierbilder in echter Größe entlang ihres Laufwegs (Verifizierer und Haupt-Chat, 22.12.2026).
+ *
+ * Warum: Die Prüfung weidetiere.karten.test.ts sieht nur Felder. Als die Kühe realistisch groß
+ * wurden, standen sie in Crossroads übereinander und eine halb auf der Fahrbahn, und alle
+ * Prüfungen waren grün. Hier zählt das gezeichnete Bild: Länge und Höhe aus tierarten.json mal
+ * Maßstab, Füße an der Unterkante des Felds (tiere.ts, tierAnsicht), dazu die Streuung der Schar.
+ * Gemeldet wird, was der Fußstreifen des Bildes seitlich berührt (Zaun, Wand, Möbel, Wasser,
+ * Fahrbahn, bei Schwimmern das Ufer), und zwei Tiere, deren Bilder sich zu weit decken können.
+ * Nach oben darf ein Bild ragen: Wer vor einem Zaun steht, verdeckt ihn, wie es sein soll.
+ * Rolle im Gesamtbild: nur für tierbild.karten.test.ts. Abhängigkeiten: scharwahl.ts, tiere.ts.
+ */
+import type { Belebung, Feld } from "./belebung";
+import { betreteneFelder, scharplaetze, type Freiabfrage } from "./scharwahl";
+import { scharGroesse, scharstreuung, tierartVon, TIERBILDER } from "./tiere";
+import roh from "./tierarten.json";
+
+const KACHEL = 16;
+/** Ab dieser Bildlänge (Pixel) ragt ein Tier spürbar über sein Feld hinaus; kleinere prüft die Liste nicht. */
+export const GROSS_AB = 20;
+/** Höhe des Fußstreifens: Nur er steht am Boden, der Rest des Bildes ragt nach oben. */
+const FUSSSTREIFEN = 6;
+/** So weit darf der Fußstreifen seitlich in ein fremdes Feld reichen (Beine stehen weiter innen). */
+const SPIELRAUM = 4;
+/** Von vorn ist ein Vierbeiner schmaler als von der Seite (Kuh 19 zu 32 Pixel, Pferd ähnlich). */
+const ANTEIL_VORN = 0.65;
+/** Zwei Tiere stehen übereinander, wenn sie mehr als diesen Teil des kleineren Bildes teilen. */
+const DECKUNG_HOECHSTENS = 0.25;
+
+const MASSE = roh.arten as Record<string, { gemessen?: number; gemessen_laenge?: number }>;
+
+/** Ein Rechteck in Kartenpixeln. */
+interface Bild {
+  readonly x: number;
+  readonly y: number;
+  readonly b: number;
+  readonly h: number;
+}
+
+/** Ein einzelnes Tier (jedes einer Schar für sich) mit allen Bildern entlang seines Wegs. */
+export interface Tierweg {
+  readonly name: string;
+  readonly nr: number;
+  readonly schwimmt: boolean;
+  readonly bilder: readonly Bild[];
+}
+
+/** Die Abfragen der Karte: frei für Tiere am Boden, Fahrbahn, Wasser. */
+export interface Untergrund {
+  readonly frei: Freiabfrage;
+  readonly fahrbahn: Freiabfrage;
+  readonly wasser: Freiabfrage;
+}
+
+function bildAuf(f: Feld, laenge: number, hoehe: number, s: { dx: number; dy: number }): Bild {
+  const mitte = (f.x + 0.5) * KACHEL + s.dx;
+  return { x: mitte - laenge / 2, y: (f.y + 1) * KACHEL + s.dy - hoehe, b: laenge, h: hoehe };
+}
+
+/**
+ * Die großen Tiere eines Belebungsobjekts mit ihren Bildern (Plätze wie in der App, scharwahl.ts).
+ * Beispiel: „kuehe“ auf der Landstraße → vier Kühe zu je einem Bild (sie liegen).
+ * Sonderfälle: kleine Tiere und Arten ohne Messung → leer; Flieger prüft die Liste nicht.
+ */
+export function tierwege(v: Belebung, frei: Freiabfrage): Tierweg[] {
+  const art = tierartVon(v.name, v.bild);
+  const bild = art ? TIERBILDER[art] : undefined;
+  const mass = art ? MASSE[art] : undefined;
+  if (!bild || !mass?.gemessen || !mass.gemessen_laenge || v.verhalten === "fliegen") return [];
+  const laenge = mass.gemessen_laenge * bild.massstab;
+  if (laenge < GROSS_AB) return [];
+  const schwimmt = v.verhalten === "schwimmen";
+  const weite = Math.ceil((bild.breite * bild.massstab) / KACHEL);
+  return scharplaetze(v, scharGroesse(v.name), weite, frei).map((platz, i) => {
+    const felder = betreteneFelder(platz);
+    const seitlich = schwimmt || felder.some((f) => f.x !== platz.feld.x);
+    const breite = seitlich ? laenge : laenge * ANTEIL_VORN;
+    const hoehe = (mass.gemessen ?? 0) * bild.massstab;
+    const streuung = scharstreuung(v.name, i, schwimmt);
+    return {
+      name: v.name,
+      nr: i + 1,
+      schwimmt,
+      bilder: felder.map((f) => bildAuf(f, breite, hoehe, streuung)),
+    };
+  });
+}
+
+/** Berührt der Fußstreifen des Bildes ein Feld, für das `trifft` gilt? */
+function amFuss(b: Bild, trifft: Freiabfrage): boolean {
+  const unten = b.y + b.h - 1;
+  for (const y of [unten - FUSSSTREIFEN, unten]) {
+    for (let x = b.x + SPIELRAUM; x <= b.x + b.b - SPIELRAUM; x++) {
+      if (trifft(Math.floor(x / KACHEL), Math.floor((y - SPIELRAUM) / KACHEL))) return true;
+    }
+  }
+  return false;
+}
+
+/** Wie viel vom kleineren Bild das andere deckt (0 bis 1). */
+export function deckung(a: Bild, b: Bild): number {
+  const breite = Math.min(a.x + a.b, b.x + b.b) - Math.max(a.x, b.x);
+  const hoehe = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  if (breite <= 0 || hoehe <= 0) return 0;
+  return (breite * hoehe) / Math.min(a.b * a.h, b.b * b.h);
+}
+
+/**
+ * Die Befunde einer Karte, je Objekt und Art der Berührung einmal: „rinder: tiere“.
+ * Beispiel: Schar von drei Kühen, deren Wege sich kreuzen → „rinder: tiere“.
+ */
+export function tierbildbefunde(wege: readonly Tierweg[], u: Untergrund): string[] {
+  const befunde = new Set<string>();
+  for (const w of wege) {
+    const melde = (art: string, trifft: Freiabfrage) => {
+      if (w.bilder.some((b) => amFuss(b, trifft))) befunde.add(`${w.name}: ${art}`);
+    };
+    if (w.schwimmt) melde("ufer", (x, y) => !u.wasser(x, y));
+    else {
+      melde("wand", (x, y) => !u.frei(x, y));
+      melde("fahrbahn", u.fahrbahn);
+    }
+  }
+  for (const [i, a] of wege.entries()) {
+    for (const b of wege.slice(i + 1)) {
+      const deckt = a.bilder.some((p) => b.bilder.some((q) => deckung(p, q) > DECKUNG_HOECHSTENS));
+      if (deckt) befunde.add(`${[...new Set([a.name, b.name])].join("+")}: tiere`);
+    }
+  }
+  return [...befunde].sort();
+}

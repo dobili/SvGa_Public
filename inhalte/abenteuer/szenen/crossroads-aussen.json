@@ -1264,10 +1264,10 @@
     {
       "name": "rinder",
       "typ": "tier",
-      "feld": [12, 3],
+      "feld": [11, 2],
       "eigenschaften": {
         "von": "11,2",
-        "bis": "14,5",
+        "bis": "12,3",
         "verhalten": "ausweichen"
       }
     },
@@ -1468,10 +1468,10 @@
     {
       "name": "rinderStrasse",
       "typ": "tier",
-      "feld": [60, 22],
+      "feld": [61, 22],
       "eigenschaften": {
-        "von": "60,22",
-        "bis": "60,23",
+        "von": "61,22",
+        "bis": "61,23",
         "verhalten": "ausweichen"
       }
     }

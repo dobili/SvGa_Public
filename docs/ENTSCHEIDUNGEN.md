@@ -10307,3 +10307,15 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
 - **Schneedächer:** Rand in einer Mischung aus Dachfarbe und Schnee statt tiefdunkel, für alle Orte; der
   Schnee liegt genau auf den Dachflächen (alle Gebäude auf Schneekarten prüfen).
 - **Flussfarbe am Pavillon Riverton:** wie der Kanal draußen.
+
+### Vertrieb, Spielzeit, Kiefern, Zweige der Helfer (Entscheidungen des Autors, 22.12.2026)
+
+- **Website:** Die App mit dem Schach-Abenteuer bleibt dort dauerhaft kostenlos, als Zugabe zum Buch.
+- **Store:** Das Spiel immer einzeln und kostenpflichtig, die App ohne Spiel einzeln und kostenlos. Die
+  Texte und die Store-Fassungen selbst weisen nicht auf die kostenlose Fassung der Website hin.
+  Laut Google lässt sich eine einmal kostenlos angebotene App nicht mehr kostenpflichtig machen: Der Preis
+  des Spiels wird vor der ersten Veröffentlichung gesetzt. Ob auch Apple gemeint ist, ist offen.
+- **Spielzeit:** „Mehr als zehn Stunden“ darf in die Texte (der Autor brauchte 13 Stunden).
+- **Kiefern:** Stamm rindenbraun statt rot, sonst das gleiche Bild.
+- **Zweige:** Der Hauptchat entscheidet, welche Helfer eigene Arbeitszweige anlegen. Beta und main lädt nur
+  der Hauptchat hoch, main nur nach Freigabe des Autors.

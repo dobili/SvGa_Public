@@ -11,7 +11,8 @@
  * Umspringen: Wer daneben weitergeht, behält seine Tiefe, der Wagen seine.
  * Geprüft: jeder Bogen in allen acht Richtungen (gerade Route ohne Fahrbahn), dazu jede Route aller
  * Karten mit Gegenspur und jedem Bild Schritt für Schritt (Kurven, Züge, Spuren, Tunnelenden). Unter
- * einer Brücke liegt der Wagen unter dem Deck (bruecke.ts); dort zählt nur, dass er darunter bleibt.
+ * einer Brücke (Bild berührt ihre Fläche) liegt der Wagen unter dem Deck (bruecke.ts); dort zählt nur,
+ * dass er darunter bleibt.
  * Ohne privates Paket übersprungen.
  */
 import { readdirSync, readFileSync } from "node:fs";
@@ -24,9 +25,9 @@ vi.mock("./sitzumriss", async (original) => {
   return { ...m, pixelDesRahmens: (r: { key: string }) => PIXEL.get(r.key) ?? null };
 });
 
-import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
+import { brueckenflaechen, tiefeUnterBrueckeBild, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, type Fahrbahn } from "./fahrbahn";
-import { SPALTEN, fahrzeuglaenge, type Fahrzeugbild } from "./fahrzeugbogen";
+import { SPALTEN, dichteVon, fahrzeuglaenge, type Fahrzeugbild } from "./fahrzeugbogen";
 import { attrappe, fahrzeugordner, ladeBoegen, schluessel } from "./fahrzeugbogenpixel.testhilfe";
 import { FIGURENSPIEL_PX, misseUmrisse, type Rechteck, type Umrisse } from "./fahrzeuggrundriss";
 import { passeBoegenAn } from "./fahrzeugpassung";
@@ -98,8 +99,11 @@ function befundeBei(
   const grundrisse = wagengrundrisse(f, s, boegen, mess.umrisse, fahrbahnen, K);
   return lagen.flatMap((w, i) => {
     const g = grundrisse[i] as Rechteck;
-    const unterBruecke = tiefeUnterBruecke(bruecken, w.x, w.tiefe);
-    if (unterBruecke !== null) return [];
+    // Wie verkehrsschicht.ts: Berührt das Bild (Ursprung in der Mitte, Maßstab 1/Dichte) eine Brücke,
+    // liegt der Wagen unter dem Deck (bruecke.ts tiefeUnterBrueckeBild).
+    const halb = w.bogen.angabe.zelle / dichteVon(w.bogen.angabe) / 2;
+    const bild = { links: w.x - halb, oben: w.y - halb, rechts: w.x + halb, unten: w.y + halb };
+    if (tiefeUnterBrueckeBild(bruecken, bild, w.tiefe) !== null) return [];
     const nord = g.y - KOERPER_UNTEN;
     const sued = g.y + g.hoehe - KOERPER_OBEN - FIGURENSPIEL_PX;
     if (w.tiefe > nord && w.tiefe < sued) return [];

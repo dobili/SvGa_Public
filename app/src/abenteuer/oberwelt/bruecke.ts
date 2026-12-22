@@ -3,10 +3,13 @@
  * weg-ironwood-silicon-glasbruecke). Ohne eigene Regel lägen Fahrzeuge nach ihrer Radlinie über
  * dem Deck und fuhren sichtbar über die Brücke.
  *
- * Regel: Liegt die Radlinie eines Fahrzeugs in der Bildfläche eines Möbels mit Katalogart
- * „bruecke“ (ein Feld rundum dazu), wird es knapp unter der Oberkante dieser Fläche gezeichnet: unter
- * Deck, Geländer und allem, was auf der Brücke steht (deren Fuß liegt tiefer im Bild), über dem
- * Boden. Rolle im Gesamtbild: reine Regel für verkehrsschicht.ts.
+ * Regel: Berührt das Bild eines Wagens die Bildfläche eines Möbels mit Katalogart „bruecke“ (ein
+ * Feld rundum dazu), wird es knapp unter der Oberkante dieser Fläche gezeichnet: unter Deck, Geländer
+ * und allem, was auf der Brücke steht (deren Fuß liegt tiefer im Bild), über dem Boden; höher als
+ * seine eigene Tiefe wird es dabei nie (tiefeUnterBrueckeBild). Bis 22.12.2026 zählte nur sein
+ * Tiefenpunkt: Fuhr ein Wagen unten heraus, sprang er von 143 auf 286 über Deck und Held (200),
+ * obwohl sein Bild noch auf dem Deck lag (Hinweis des Verifizierers, Glasbrücke).
+ * Rolle im Gesamtbild: reine Regel für verkehrsschicht.ts.
  * Abhängigkeiten: moebel.ts (Typ).
  * Beispiel: Deck wsgDeck16 auf Reihe 10 bis 15 → Fahrzeug auf Reihe 12 bekommt Tiefe 143 (Oberkante
  * 160 minus ein Feld minus 1), der Held auf dem Deck (Fuß etwa 200) liegt darüber.
@@ -33,7 +36,7 @@ export function brueckenflaechen(moebel: readonly Moebel[], kachel: number): Bru
     }));
 }
 
-/** Zeichentiefe unter der Brücke an Punkt (x, Radlinie y), oder null außerhalb jeder Brücke. */
+/** Zeichentiefe unter der Brücke an einem Punkt (x, Tiefe), oder null außerhalb jeder Brücke. */
 export function tiefeUnterBruecke(
   flaechen: readonly Brueckenflaeche[],
   x: number,
@@ -44,4 +47,26 @@ export function tiefeUnterBruecke(
   );
   if (treffer.length === 0) return null;
   return Math.min(...treffer.map((f) => f.oben)) - 1;
+}
+
+/**
+ * Zeichentiefe eines Wagenbilds unter der Brücke (Bildrechteck in Kartenpixeln, eigene Tiefe), oder
+ * null, wenn das Bild keine Brückenfläche berührt. Nie höher als die eigene Tiefe: Wer nördlich der
+ * Brücke fährt und die Fläche nur streift, rückt nicht vor Figuren dort.
+ * Beispiel: Wagen nach Süden, Bild y 240 bis 300 (Punkt 286), Fläche bis 270, Oberkante 144 → 143.
+ */
+export function tiefeUnterBrueckeBild(
+  flaechen: readonly Brueckenflaeche[],
+  bild: Brueckenflaeche,
+  eigen: number,
+): number | null {
+  const treffer = flaechen.filter(
+    (f) =>
+      bild.links <= f.rechts &&
+      bild.rechts >= f.links &&
+      bild.oben <= f.unten &&
+      bild.unten >= f.oben,
+  );
+  if (treffer.length === 0) return null;
+  return Math.min(eigen, Math.min(...treffer.map((f) => f.oben)) - 1);
 }

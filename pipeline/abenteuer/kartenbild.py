@@ -352,9 +352,9 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     grund = veredle(szene, grund, privat)  # Felskanten als Gelände (nach der Bodenvariation)
     schraege_stufen(grund, szene)  # Dammfuß schräg statt in Kachelstufen (dammschraege.py, Befund 31)
     ergaenzt = randergaenzt(raster(szene), "wandart" in szene)
+    ohne_saum = grund.copy()  # für Wege an Nadelstreu (weichrand._schlicht)
     markiere(grund, ergaenzt, szene, gezeichnet, mat["boeden"])
-    # Zuletzt die weichen Ränder von Wegen und Wasser (weichrand.py): über Variation und Säumen.
-    boeden = mat["boeden"]
+    boeden = mat["boeden"]  # zuletzt die weichen Ränder (weichrand.py): über Variation und Säumen
     weiche_raender(
         grund,
         szene,
@@ -362,6 +362,7 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
         boeden,
         lambda art: kachel(privat, mat["boegen"], boeden[art], boeden[art]["feld"]),
         stirnkanten(szene, lade_moebel()),
+        ohne_saum,
     )
     # Danach, damit die neu gemalten Randfelder ihre Verzahnung mit dem Nachbarbelag behalten.
     natur = paare(szene, gezeichnet, boeden)

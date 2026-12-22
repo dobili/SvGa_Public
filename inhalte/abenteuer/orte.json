@@ -3433,6 +3433,16 @@
     },
     {
       "kennung": "goldmine",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+        }
+      ],
       "brett": "grubenlampe",
       "name": "ort.goldmine.name",
       "nummer": 0,
@@ -5985,6 +5995,16 @@
     },
     {
       "kennung": "hochebene",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+        }
+      ],
       "brett": "abgegriffen",
       "name": "ort.hochebene.name",
       "nummer": 0,
@@ -7204,6 +7224,16 @@
     },
     {
       "kennung": "jahrmarkt",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+        }
+      ],
       "name": "ort.jahrmarkt.name",
       "nummer": 0,
       "staffel": 2,

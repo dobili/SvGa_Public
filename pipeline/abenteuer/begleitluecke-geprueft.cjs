@@ -25,30 +25,6 @@ const OFFEN = {
     "Rückweg in den Canyon: Der Ort hat keine Begleiter.",
   "weg|wegDelacroixDesert.felsbogen>desertSprings.aussen|mutter|dazu":
     "Rückweg in den Canyon: Der Ort hat keine Begleiter.",
-  "weg|summitCity.aussen>hochebene.felsentuerme|juno|fort":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|summitCity.aussen>hochebene.felsentuerme|mutter|fort":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|hochebene.felsentuerme>summitCity.aussen|juno|dazu":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|hochebene.felsentuerme>summitCity.aussen|mutter|dazu":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|ghostTown.aussen>goldmine.stollen|juno|fort":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|ghostTown.aussen>goldmine.stollen|mutter|fort":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|goldmine.stollen>ghostTown.aussen|juno|dazu":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|goldmine.stollen>ghostTown.aussen|mutter|dazu":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|crossroads.aussen>jahrmarkt.festplatz|juno|fort":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|crossroads.aussen>jahrmarkt.festplatz|mutter|fort":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|jahrmarkt.festplatz>crossroads.aussen|juno|dazu":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
-  "weg|jahrmarkt.festplatz>crossroads.aussen|mutter|dazu":
-    "Nebenort ohne Begleiter und ohne Satz, wo die beiden bleiben.",
   "weg|wegGhostCapital.leuchtturm>capitalArena.aussen|juno|fort":
     "Ab der Ankunft in der Arena bleiben beide in der Halle; auf dem Rückweg gehen sie ohne Satz mit.",
   "weg|wegGhostCapital.leuchtturm>capitalArena.aussen|mutter|fort":

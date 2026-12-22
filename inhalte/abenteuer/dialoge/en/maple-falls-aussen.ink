@@ -25,6 +25,9 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(fund)
 EXTERNAL schreibeTagebuch(name)
 
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR callowayCGesehen = false
+VAR carlaAGesehen = false
 VAR fahrradErhalten = false
 // Nach dem Abspann, Abenteuer 1 „Was hängt?“ (lily_nachspiel): epilogGesehen setzt
 // maple-falls-dachboden.ink, die übrigen die Hülle (Runde, Duell) und diese Datei.
@@ -390,6 +393,12 @@ People who know how to lose. Then she would not have liked me. #sprecher:ambrose
 // Stufe C (nach Akt 1): Owen Fisk sitzt auf dem zweiten Stuhl und lernt Karten. Sie spricht von
 // Margaret zum ersten Mal in der Vergangenheit.
 === calloway_c ===
+{callowayCGesehen:
+    Owen lays down three cards and grins. Mrs. Calloway looks at her own and sighs. #sprecher:erzaehler
+    He learns too fast. I won't tell him that, of course. #sprecher:calloway #stimmung:froh
+    -> END
+}
+~ callowayCGesehen = true
 On the second chair sits a boy in a bike helmet, holding five cards like a fan. Owen Fisk from across the street. #sprecher:erzaehler
 I'm teaching him rummy. He's teaching me how to turn up the volume on a phone. #sprecher:calloway #stimmung:froh
 Margaret never played cards. She thought cards were luck, and luck was too loud for her. #sprecher:calloway #stimmung:nachdenklich
@@ -438,6 +447,12 @@ Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
 
 // Stufe A (Ankunft): Sie repariert ein Fahrrad am Zaun und winkt ab, wenn es um Schach geht.
 === carla_a ===
+{carlaAGesehen:
+    The chain has come off again. Carla says a word that Juno isn't supposed to hear. #sprecher:erzaehler
+    You didn't hear anything? Good. #sprecher:carla #stimmung:laechelt
+    -> END
+}
+~ carlaAGesehen = true
 In front of the yellow house a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     You're Juno's new fourth board? Good luck. #sprecher:carla #stimmung:laechelt

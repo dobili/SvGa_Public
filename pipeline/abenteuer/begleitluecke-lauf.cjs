@@ -16,6 +16,7 @@
 //   wartet  eine Zeile sagt, die Figur warte anderswo, während sie mitgeht
 //   einsteigen  der Held steigt ein (#fahrzeug:ROUTE>abfahrt:held,…), die Begleitung fehlt in der Liste
 //           und bliebe an der Haltestelle stehen (Foto des Autors, Cedar Creek, 22.12.2026)
+//   reise   Text gegen Begleitung vor und nach einer Fahrt (begleitluecke-reise.cjs)
 //
 // Aufruf aus dem Hauptordner:
 //   node pipeline/abenteuer/begleitluecke-lauf.cjs [--startwerte 1] [--sekunden 900] [--alle]
@@ -30,6 +31,7 @@ const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.
 const { dialog } = require("./gesamtsimulation-dialoge.cjs");
 const { begleiter, sprecherDer } = require("./anwesenheit-lauf.cjs");
 const { GEPRUEFT, EINMAL, OFFEN } = require("./begleitluecke-geprueft.cjs");
+const { reisefunde } = require("./begleitluecke-reise.cjs");
 
 const MILLISEKUNDEN = 1000;
 /** Wie der Text die Begleiter nennt. */
@@ -203,6 +205,12 @@ function zielkarten(welt) {
   return ziele;
 }
 
+/** Wer von Juno und Mama steht auf irgendeiner Karte dieses Orts an ihrem Platz? */
+function imOrt(welt, st, karte) {
+  const karten = (welt.karteZuOrt[karte]?.karten || []).map((k) => k.kennung);
+  return new Set(Object.keys(NAMEN).filter((wer) => karten.some((k) => stehtHier(welt, st, k, wer))));
+}
+
 /** Der Mitleser des Spielverlaufs: Wechsel im Gespräch und „wartet“ während des Mitgehens. */
 function mitleser(welt, st, namen, funde) {
   const ziele = zielkarten(welt);
@@ -217,6 +225,7 @@ function mitleser(welt, st, namen, funde) {
       const sauber = text.trim();
       offen.zeilen.push(mitSprecher(text, tags));
       const drin = einsteigende(tags);
+      if (drin) offen.drin = drin;
       if (drin?.includes("held"))
         for (const wer of offen.mit)
           if (!drin.includes(wer) && !bleibtHier(offen.zeilen, wer))
@@ -235,6 +244,22 @@ function mitleser(welt, st, namen, funde) {
       if (!offen) return;
       const bild = kurzbild(st, namen);
       const nach = begleiter(welt, st, folgen?.reise ? folgen.reise.karte : offen.karte);
+      if (folgen?.reise)
+        for (const f of reisefunde({
+          vor: offen.mit,
+          nach,
+          dort: imOrt(welt, st, folgen.reise.karte),
+          zeilen: offen.zeilen,
+          drin: offen.drin || null,
+        }))
+          merke(
+            funde,
+            {
+              schluessel: ["reise", `${knoten}>${folgen.reise.karte}`, f.wer, f.art].join("|"),
+              text: offen.zeilen.join(" / ").slice(-220),
+            },
+            bild,
+          );
       if (!folgen?.reise)
         for (const w of wechsel(offen.mit, nach))
           if (

@@ -265,8 +265,9 @@ export function teileJeTextur(
   for (const m of moebel) {
     const liste = karte.get(m.schluessel) ?? [];
     const rahmen = m.rahmen ?? null;
+    const rand = m.angabe.art === "zaun" || m.angabe.art === "tuer" ? { rand: true } : {};
     if (!liste.some((t) => t.rahmen === rahmen))
-      liste.push({ rahmen, sorte: sorteDes(m), ...winterangaben(m.angabe) });
+      liste.push({ rahmen, sorte: sorteDes(m), ...winterangaben(m.angabe), ...rand });
     karte.set(m.schluessel, liste);
   }
   return karte;

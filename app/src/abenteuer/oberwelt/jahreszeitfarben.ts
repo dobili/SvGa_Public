@@ -25,6 +25,7 @@ import {
   HECKE_STRECKUNG,
   hls,
   laub,
+  winterfarbe,
   winterlaub,
 } from "./winter";
 import { umrissBewahrt, type Winterangaben } from "./winterumriss";
@@ -215,6 +216,25 @@ export function jahreszeitDer(karte: object): Jahreszeit | null {
   return wert === "winter" || wert === "winter_mild" || wert === "herbst" ? wert : null;
 }
 
+/** Karteneigenschaft einer offenen Halle im Schnee (kartenjahreszeit.ts, jahreszeitlich). */
+export const HALLENSCHNEE = "hallenschnee";
+
+/** Steht die Karte als offene Halle im Schnee (Pavillon von Riverton)? */
+function halleImSchnee(karte: object): boolean {
+  const { properties } = karte as { properties?: readonly { name?: string; value?: unknown }[] };
+  return (properties ?? []).some((e) => e.name === HALLENSCHNEE && e.value === true);
+}
+
+/**
+ * Rasen im Bild eines Geländers oder Durchgangs verschneien, sonst nichts: In den Ecken des Pavillons
+ * gehört das grüne Dreieck draußen zum Bild des schrägen Geländers. Wie `moebel_in_halle` in
+ * pipeline/abenteuer/offenehalle.py (S3, 22.12.2026).
+ * Beispiel: Gras (106, 170, 72) → Schnee; Metall und Holz des Geländers bleiben.
+ */
+export function verschneieRasen(d: Uint8ClampedArray): void {
+  jedesPixel(d, (r, g, b) => (laub(r, g, b).laub ? winterfarbe(r, g, b, false) : null));
+}
+
 /** Ein Möbel auf einer Textur: Rahmen (x, y, Breite, Höhe; null = ganzes Bild) und Sorte. */
 export interface Texturteil {
   readonly rahmen: readonly [number, number, number, number] | null;
@@ -223,6 +243,8 @@ export interface Texturteil {
   readonly dach?: Dachangabe;
   /** Katalogfeld `dach_umriss`: dunkler Rand der Form bleibt im Schnee (winterumriss.ts). */
   readonly umriss?: boolean;
+  /** Geländer oder Durchgang: In einer offenen Halle verschneit nur der Rasen im Bild. */
+  readonly rand?: boolean;
   /** Katalogfeld `boden_hell`: kahler Baum auf hellem Belag, halber Schleier (kahlbaum.ts). */
   readonly hell?: boolean;
   /** Feine Auflösung des Bildes (Katalogfeld `fein`, feinbild.ts); fehlt bei 1. */
@@ -251,7 +273,8 @@ export function faerbeJahreszeitlich(
   karte: object = {},
 ): void {
   const wasserton = wassertonDer(karte);
-  if (!zeit && !wasserton) return; // ohne Jahreszeit und Wasserton bleiben die Bilder, wie sie sind
+  const halle = halleImSchnee(karte);
+  if (!zeit && !wasserton && !halle) return; // ohne Jahreszeit und Wasserton bleiben die Bilder, wie sie sind
   for (const [s, liste] of teile) {
     if (!szene.textures.exists(s)) continue;
     const quelle = szene.textures.get(s).getSourceImage() as CanvasImageSource & {
@@ -268,6 +291,7 @@ export function faerbeJahreszeitlich(
       const [x, y, breite, hoehe] = teil.rahmen ?? [0, 0, leinwand.width, leinwand.height];
       const bild = malen.getImageData(x, y, breite, hoehe);
       if (zeit) faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe, teil);
+      else if (halle && teil.rand) verschneieRasen(bild.data);
       toeneWasserDaten(bild.data, wasserton, zeit === "winter");
       malen.putImageData(bild, x, y);
     }

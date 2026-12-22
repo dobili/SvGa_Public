@@ -10293,5 +10293,5 @@ Der Autor zum App-Umbau A bis J (0.4.17): „sieht alles gut aus, ist so abgenom
 hast.“ N3530 bis N3534 sind damit erledigt.
 
 Steht der Held hinter einem Haus, soll nur ein weicher, runder Bereich um ihn durchsichtig werden,
-nicht das ganze Haus (Wunsch des Autors). Probe an Schule (Maple Falls) und Bäckerei (Riverton),
+nicht das ganze Haus (Wunsch des Autors). Probe am roten Haus (Maple Falls) und an der Bäckerei (Riverton),
 Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urteil.

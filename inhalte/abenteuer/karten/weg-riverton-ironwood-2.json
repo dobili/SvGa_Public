@@ -25888,7 +25888,7 @@
      "type": "moebel",
      "x": 36,
      "y": 1472,
-     "width": 132,
+     "width": 120,
      "height": 96,
      "rotation": 0,
      "visible": true,
@@ -25906,7 +25906,7 @@
       {
        "name": "zuschnitt",
        "type": "string",
-       "value": "12,0,0,0"
+       "value": "12,0,12,0"
       }
      ]
     },
@@ -25916,7 +25916,7 @@
      "type": "moebel",
      "x": 36,
      "y": 1760,
-     "width": 132,
+     "width": 120,
      "height": 96,
      "rotation": 0,
      "visible": true,
@@ -25934,7 +25934,7 @@
       {
        "name": "zuschnitt",
        "type": "string",
-       "value": "12,0,0,0"
+       "value": "12,0,12,0"
       }
      ]
     },
@@ -25944,7 +25944,7 @@
      "type": "moebel",
      "x": 36,
      "y": 2048,
-     "width": 132,
+     "width": 120,
      "height": 96,
      "rotation": 0,
      "visible": true,
@@ -25962,7 +25962,7 @@
       {
        "name": "zuschnitt",
        "type": "string",
-       "value": "12,0,0,0"
+       "value": "12,0,12,0"
       }
      ]
     },
@@ -25972,7 +25972,7 @@
      "type": "moebel",
      "x": 36,
      "y": 2256,
-     "width": 132,
+     "width": 120,
      "height": 96,
      "rotation": 0,
      "visible": true,
@@ -25990,7 +25990,7 @@
       {
        "name": "zuschnitt",
        "type": "string",
-       "value": "12,0,0,0"
+       "value": "12,0,12,0"
       }
      ]
     },
@@ -26000,7 +26000,7 @@
      "type": "moebel",
      "x": 36,
      "y": 2384,
-     "width": 132,
+     "width": 120,
      "height": 112,
      "rotation": 0,
      "visible": true,
@@ -26018,7 +26018,7 @@
       {
        "name": "zuschnitt",
        "type": "string",
-       "value": "12,0,0,0"
+       "value": "12,0,12,0"
       }
      ]
     },

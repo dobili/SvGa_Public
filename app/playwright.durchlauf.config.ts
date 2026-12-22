@@ -44,6 +44,7 @@ export default defineConfig({
     "gespraechsprobe.spec.ts",
     "auftrittsprobe.spec.ts",
     "lichtfoto.spec.ts",
+    "herdenprobe.spec.ts",
     "kartenfoto.spec.ts",
     "oberflaechenprobe.spec.ts",
     "gehwegprobe.spec.ts",

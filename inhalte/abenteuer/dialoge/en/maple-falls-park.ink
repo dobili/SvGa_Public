@@ -22,6 +22,9 @@ VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
 VAR ankunftSummitGesehen = false
 VAR arenaGesehen = false
+// Nur beim ersten Mal erzählt, danach kommt oder geht sie ohne Zeile, die den Spieler anhält
+// (Hauptchat, 22.12.2026).
+VAR junoEinholenErzaehlt = false
 VAR ambroseNenntNamen = false
 VAR held = "Du"
 VAR abernathyGetroffen = false
@@ -416,7 +419,14 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 - not aufbruchGesehen:
     Here begins the country road to Cedar Creek. For today you'd rather stay in town. #sprecher:erzaehler
 - ankunftCedarCreekGesehen:
-    {not junoSchonDa() and junoDabei(): At the town sign Juno catches up with you, her backpack on. #sprecher:erzaehler}
+    {not junoSchonDa() and junoDabei() and not junoEinholenErzaehlt:
+        ~ junoEinholenErzaehlt = true
+        {tageszeit == "nacht":
+            At the town sign Juno catches up with you, out of breath. She won't let you walk alone in the dark. #sprecher:erzaehler
+        - else:
+            At the town sign Juno catches up with you, her backpack on. #sprecher:erzaehler
+        }
+    }
     The country road to Cedar Creek. You{junoDabei(): both} already know the way. #sprecher:erzaehler
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
 // (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
@@ -468,7 +478,14 @@ Someone has carved letters into the railing: “M. W. + E. C. 1952”. #sprecher
 // Vor dem Übergang „zedernpfad“ (wenn: nadelCedarCreek).
 === stamm_s2 ===
 {nadelCedarCreek >= 1:
-    {not junoSchonDa() and junoDabei(): At the start of the path Juno catches up with you, her backpack on. #sprecher:erzaehler}
+    {not junoSchonDa() and junoDabei() and not junoEinholenErzaehlt:
+        ~ junoEinholenErzaehlt = true
+        {tageszeit == "nacht":
+            At the start of the path Juno catches up with you, out of breath. She won't let you walk alone in the dark. #sprecher:erzaehler
+        - else:
+            At the start of the path Juno catches up with you, her backpack on. #sprecher:erzaehler
+        }
+    }
     -> END
 - else:
     Past the bridge a fallen cedar lies across the path. You can't get any further from here. #sprecher:erzaehler

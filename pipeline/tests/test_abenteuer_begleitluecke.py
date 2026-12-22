@@ -60,6 +60,15 @@ def test_wartet_anderswo():
     assert node('b.WARTET.test("Juno wartet schon neben einem grünen Fahrrad.")') is False
 
 
+def test_beim_zweiten_mal_ohne_zeile():
+    """Der Merker gilt nur an seiner Grenze und erst, wenn der Satz einmal gesagt ist."""
+    grenze = '"mapleFalls.park", "wegMapleCedar.landstrasse", "dazu"'
+    assert node(f"b.schonErzaehlt({{vars: {{junoEinholenErzaehlt: true}}}}, {grenze})") is True
+    assert node(f"b.schonErzaehlt({{vars: {{}}}}, {grenze})") is False
+    fort = '"mapleFalls.park", "wegMapleCedar.landstrasse", "fort"'
+    assert node(f"b.schonErzaehlt({{vars: {{junoEinholenErzaehlt: true}}}}, {fort})") is False
+
+
 def test_offene_funde_nur_weniger():
     ausnahmen = 'require("./pipeline/abenteuer/begleitluecke-geprueft.cjs")'
     offen = node(f"Object.values({ausnahmen}.OFFEN)")

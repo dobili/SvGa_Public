@@ -29,7 +29,7 @@ const { ladeWelt, neuerStand, objekteJetzt, zufall, gilt } = require("./gesamtsi
 const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.cjs");
 const { dialog } = require("./gesamtsimulation-dialoge.cjs");
 const { begleiter, sprecherDer } = require("./anwesenheit-lauf.cjs");
-const { GEPRUEFT, OFFEN } = require("./begleitluecke-geprueft.cjs");
+const { GEPRUEFT, EINMAL, OFFEN } = require("./begleitluecke-geprueft.cjs");
 
 const MILLISEKUNDEN = 1000;
 /** Wie der Text die Begleiter nennt. */
@@ -129,6 +129,13 @@ function nennt(zeilen, wer) {
   return zeilen.some((z) => z.startsWith(`${wer}: `) || muster.test(z));
 }
 
+/** Ist dieser Wechsel im Stand schon einmal erzählt (EINMAL)? Danach kommt oder geht sie ohne Zeile. */
+function schonErzaehlt(st, von, nach, art) {
+  return EINMAL.some(
+    (e) => von.startsWith(e.von) && nach.startsWith(e.nach) && e.art === art && st.vars[e.merker] === true,
+  );
+}
+
 /** Ein Übergang zu Fuß im Stand `st`: Funde an dieser Grenze. */
 function pruefeUebergang(buehne, st, karte, a) {
   const { welt } = buehne;
@@ -142,7 +149,7 @@ function pruefeUebergang(buehne, st, karte, a) {
   if (willkommen) dialog(welt, buehne.st, willkommen);
   const zeilen = buehne.zeilen;
   return wechsel(vor, nach)
-    .filter((w) => !nennt(zeilen, w.wer))
+    .filter((w) => !nennt(zeilen, w.wer) && !schonErzaehlt(st, karte, a.ziel.karte, w.art))
     .filter((w) => w.art === "dazu" || !stehtHier(welt, buehne.st, a.ziel.karte, w.wer))
     .map((w) => ({
       schluessel: ["weg", `${karte}>${a.ziel.karte}`, w.wer, w.art].join("|"),
@@ -295,4 +302,4 @@ function hauptprogramm(liste) {
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
 
-module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, offeneUebergaenge, probebuehne, pruefeUebergang, lauf, WARTET };
+module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };

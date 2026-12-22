@@ -3,6 +3,12 @@
   "orte": [
     {
       "kennung": "mapleFalls",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht ankunftRivertonGesehen"
+        }
+      ],
       "brett": "turniervinyl",
       "name": "ort.mapleFalls.name",
       "nummer": 1,
@@ -1211,6 +1217,12 @@
     },
     {
       "kennung": "wegMapleCedar",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht ankunftRivertonGesehen"
+        }
+      ],
       "name": "ort.wegMapleCedar.name",
       "nummer": 0,
       "staffel": 1,
@@ -9148,6 +9160,12 @@
     },
     {
       "kennung": "kuerbishof",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht ankunftRivertonGesehen"
+        }
+      ],
       "brett": "scheune",
       "name": "ort.kuerbishof.name",
       "nummer": 0,

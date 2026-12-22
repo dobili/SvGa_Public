@@ -33,6 +33,9 @@ VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Riverton.
 VAR begleiter = ""
+// Nur gelesen (junoDabei).
+VAR endeAkt1Gesehen = false
+VAR ankunftRivertonGesehen = false
 VAR landstrasseMitJuno = false
 VAR patelGetroffen = false
 VAR hatLimo = false
@@ -340,6 +343,11 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 
 // ---------------------------------------------------------------- Bushaltestelle
 
+// Geht Juno mit {held}? Ab der Landstraße über `begleiter`, nach Akt 1 bis Riverton auch über orte.json
+// (mapleFalls.begleiter): In Spielständen bis 0.4.16 ist `begleiter` nach der Heimfahrt leer.
+=== function junoDabei() ===
+~ return begleiter == "juno" or (endeAkt1Gesehen and not ankunftRivertonGesehen)
+
 === bushaltestelle ===
 // Beim ersten Mal geht es nur zu Fuß mit Juno (Roman, Kapitel 10; Entscheidung des Hauptchats
 // 13.11.2026). Der Bus nach Cedar Creek ist erst nach der ersten Ankunft dort frei.
@@ -356,7 +364,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 }
 * [Get on]
     {
-    - begleiter == "juno":
+    - junoDabei():
         You both get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held,juno
     - else:
         You get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
@@ -398,7 +406,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 - not aufbruchGesehen:
     Here begins the country road to Cedar Creek. For today you'd rather stay in town. #sprecher:erzaehler
 - ankunftCedarCreekGesehen:
-    The country road to Cedar Creek. You{begleiter == "juno": both} already know the way. #sprecher:erzaehler
+    The country road to Cedar Creek. You{junoDabei(): both} already know the way. #sprecher:erzaehler
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
 // (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
 // Creek. Vorher wartete sie nur im Text, und am Obststand legte sie einen Dollar in die Dose,

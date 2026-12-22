@@ -34,6 +34,9 @@ VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Riverton.
 VAR begleiter = ""
+// Nur gelesen (junoDabei).
+VAR endeAkt1Gesehen = false
+VAR ankunftRivertonGesehen = false
 VAR landstrasseMitJuno = false
 VAR patelGetroffen = false
 VAR hatLimo = false
@@ -343,6 +346,11 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 
 // ---------------------------------------------------------------- Bushaltestelle
 
+// Geht Juno mit {held}? Ab der Landstraße über `begleiter`, nach Akt 1 bis Riverton auch über orte.json
+// (mapleFalls.begleiter): In Spielständen bis 0.4.16 ist `begleiter` nach der Heimfahrt leer.
+=== function junoDabei() ===
+~ return begleiter == "juno" or (endeAkt1Gesehen and not ankunftRivertonGesehen)
+
 === bushaltestelle ===
 // Beim ersten Mal geht es nur zu Fuß mit Juno (Roman, Kapitel 10; Entscheidung des Hauptchats
 // 13.11.2026). Der Bus nach Cedar Creek ist erst nach der ersten Ankunft dort frei.
@@ -359,7 +367,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 }
 * [Einsteigen]
     {
-    - begleiter == "juno":
+    - junoDabei():
         Ihr steigt ein. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held,juno
     - else:
         Du steigst ein. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
@@ -401,7 +409,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 - not aufbruchGesehen:
     Hier beginnt die Landstraße nach Cedar Creek. Für heute bleibst du lieber in der Stadt. #sprecher:erzaehler
 - ankunftCedarCreekGesehen:
-    Die Landstraße nach Cedar Creek. {begleiter == "juno":Ihr kennt|Du kennst} den Weg schon. #sprecher:erzaehler
+    Die Landstraße nach Cedar Creek. {junoDabei():Ihr kennt|Du kennst} den Weg schon. #sprecher:erzaehler
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
 // (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
 // Creek. Vorher wartete sie nur im Text, und am Obststand legte sie einen Dollar in die Dose,

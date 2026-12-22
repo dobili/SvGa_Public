@@ -21,6 +21,8 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
+// Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR arenaGesehen = false
 VAR begleiter = ""
 VAR rivalin = false
 VAR rivale = "Victor"
@@ -538,7 +540,7 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
 // Geht Juno gerade mit {held}? Bis Riverton über `begleiter`, danach wie in orte.json (cedarCreek.begleiter).
 // Wer mitgeht, steigt sichtbar mit ein (Befund des Autors, 22.12.2026).
 === function junoDabei() ===
-~ return begleiter == "juno" or (endeAkt1Gesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
+~ return begleiter == "juno" or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
 
 === bus_zurueck ===
 {

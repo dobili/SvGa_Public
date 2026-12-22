@@ -22,6 +22,8 @@ EXTERNAL zahle(muenzen)
 EXTERNAL oeffneLaden(laden)
 
 // Nur gelesen (junoDabei): wann Juno mitgeht.
+// Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR arenaGesehen = false
 VAR endeAkt1Gesehen = false
 VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
@@ -145,7 +147,7 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 // Geht Juno gerade mit {held} (orte.json ironwood.begleiter)? Dann steigt sie mit ein, statt an der
 // Haltestelle zu bleiben und in Riverton wieder dazustehen (begleitluecke-lauf.cjs, 22.12.2026).
 === function junoDabei() ===
-~ return endeAkt1Gesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
+~ return endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
 
 === bus_riverton ===
 Der Bus nach Riverton kommt gerade die Schnellstraße herauf zur Haltestelle. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar

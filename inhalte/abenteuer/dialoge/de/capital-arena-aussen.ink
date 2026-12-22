@@ -98,6 +98,7 @@ Eins für die Nadeln, eins für die Gesichter. #sprecher:juno #stimmung:froh
 
 === weg_ghost ===
 Der Weg führt zurück zum Leuchtturm und weiter nach Ghost Town. #sprecher:erzaehler
+{arenaGesehen and not abschiedGesehen: Juno und Mama bleiben in der Halle, bei den anderen. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Die Capital Arena (Szene 103)

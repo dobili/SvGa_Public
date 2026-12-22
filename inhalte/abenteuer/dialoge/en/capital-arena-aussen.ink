@@ -98,6 +98,7 @@ One for the pins, one for the faces. #sprecher:juno #stimmung:froh
 
 === weg_ghost ===
 The path leads back to the lighthouse and on to Ghost Town. #sprecher:erzaehler
+{arenaGesehen and not abschiedGesehen: Juno and Mama stay in the hall with the others. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Die Capital Arena (Szene 103)

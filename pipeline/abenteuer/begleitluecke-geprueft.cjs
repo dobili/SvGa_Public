@@ -17,14 +17,6 @@ const GEPRUEFT = {
 };
 
 const OFFEN = {
-  "weg|wegGhostCapital.leuchtturm>capitalArena.aussen|juno|fort":
-    "Ab der Ankunft in der Arena bleiben beide in der Halle; auf dem Rückweg gehen sie ohne Satz mit.",
-  "weg|wegGhostCapital.leuchtturm>capitalArena.aussen|mutter|fort":
-    "Ab der Ankunft in der Arena bleiben beide in der Halle; auf dem Rückweg gehen sie ohne Satz mit.",
-  "weg|capitalArena.aussen>wegGhostCapital.leuchtturm|juno|dazu":
-    "Ab der Ankunft in der Arena bleiben beide in der Halle; auf dem Rückweg gehen sie ohne Satz mit.",
-  "weg|capitalArena.aussen>wegGhostCapital.leuchtturm|mutter|dazu":
-    "Ab der Ankunft in der Arena bleiben beide in der Halle; auf dem Rückweg gehen sie ohne Satz mit.",
 };
 
 module.exports = { GEPRUEFT, OFFEN };

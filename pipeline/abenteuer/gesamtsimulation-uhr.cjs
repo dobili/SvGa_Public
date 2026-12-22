@@ -82,21 +82,26 @@ function uhrdaten(welt) {
   return welt.uhr;
 }
 
-/** Kennung einer Figur („mapleFalls.carlaClub“) → Person mit Ablauf („carla“), wie in der App. */
+/**
+ * Kennung einer Figur („mapleFalls.carlaClub“) → Person mit Ablauf („carla“), je Ort wie in der App
+ * (personenDerFiguren bekommt nur die Figuren des Orts). Warum je Ort: Zwei Personen teilen sich ein
+ * Bild (botLuis im Park und Kip in der Arena); über alle Orte gezählt galt Luis als Kip und stand in
+ * der Simulation nachts noch im Park (Nachtliste, 22.12.2026).
+ */
 function personen(orte, ablaeufe) {
   const bild = (s) => s.slice(s.lastIndexOf("/") + 1).replace(/\.png$/, "");
-  const nachBild = {};
   const zuordnung = {};
-  for (const o of orte)
+  for (const o of orte) {
+    const nachBild = {};
     for (const f of o.figuren) {
       const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
       if (ablaeufe[name]) nachBild[bild(f.sprite)] = name;
     }
-  for (const o of orte)
     for (const f of o.figuren) {
       const p = nachBild[bild(f.sprite)];
       if (p) zuordnung[f.kennung] = p;
     }
+  }
   return zuordnung;
 }
 

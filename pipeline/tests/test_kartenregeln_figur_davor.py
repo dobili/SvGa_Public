@@ -25,6 +25,6 @@ def test_ohne_ausnahme_bleibt_der_befund():
 
 
 def test_ausnahme_gilt_nur_mit_grund_und_nur_fuer_dieses_feld():
-    assert befunde({"feld": [2, 3], "grund": "steht davor"}) == []
-    assert befunde({"feld": [2, 3], "grund": " "})
-    assert befunde({"feld": [4, 3], "grund": "steht davor"})
+    assert befunde({"feld": [2, 3], "hinweis": "steht davor"}) == []
+    assert befunde({"feld": [2, 3], "hinweis": " "})
+    assert befunde({"feld": [4, 3], "hinweis": "steht davor"})

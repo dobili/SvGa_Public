@@ -122,7 +122,7 @@
       "versatz": [4, 4],
       "figur_davor": {
         "feld": [6, 5],
-        "grund": "Victor steht vor dem Geländer: Das Bild ragt 4 Pixel in seine Kachel, seine Füße beginnen darunter"
+        "hinweis": "Victor steht vor dem Geländer: Das Bild ragt 4 Pixel in seine Kachel, seine Füße beginnen darunter"
       },
       "maske_fein": ["............", "############", "############", "............"],
       "sortierlinie": 4,

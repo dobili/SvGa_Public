@@ -166,7 +166,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Bibliothek auf dem Gehweg, und die Tanne verdeckt den Fahrplan nicht mehr. (3) Auf der
       Landstraße steht der Traktor ganz auf der Wiese. (4) Am Bahndamm und am Wohnwagen in Riverton
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
-      neuen Steg. (6) Auf langsamen Handys bleibt am Rand der Landstraße beim Diner kein Auto mehr vor
+      neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
 - [ ] N3530. **Schach-App: Profil als Übersicht (0.4.17, nur Beta):** Öffne Profil. Oben stehen Name,
       Wertung und Stufe, darunter sieben Zeilen. Tippe jede an und gehe mit „Zurück“ wieder heraus:

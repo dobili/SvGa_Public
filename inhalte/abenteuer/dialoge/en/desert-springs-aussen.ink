@@ -319,11 +319,14 @@ On the timetable: morning train to Port Delacroix and Maple Falls. The train's a
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
         {brueckeFruehlingGesehen:Mama stays with Dot. “Call me when you get there. We’ll wait here for you.”|Mama stays here. “I’ll follow on the coach, the room is paid. Call me when you get there.”} #sprecher:erzaehler
     }
-    {highwayAufbruchGesehen and mamaHier():
-        Juno and Mama stay here. #sprecher:erzaehler
-        Go ahead. We'll wait for you here. #sprecher:mutter #stimmung:laechelt
+    // Nach dem Aufbruch fahren beide mit und gehen zu Hause an ihren Platz (22.12.2026): „Wir warten hier“
+    // stimmte nicht, Mama stand bei der Ankunft im Wohnzimmer (begleitluecke-reise.cjs).
+    {
+    - highwayAufbruchGesehen and mamaHier():
+        You all get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held,mutter,juno
+    - else:
+        You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
-    You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
     It isn't until the next morning that it stops in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")

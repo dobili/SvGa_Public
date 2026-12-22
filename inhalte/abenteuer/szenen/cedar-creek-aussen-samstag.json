@@ -1196,6 +1196,11 @@
       "feld": [16, 3]
     },
     {
+      "name": "zugRiverton",
+      "feld": [20, 5],
+      "auf_moebel": true
+    },
+    {
       "name": "flussweg",
       "feld": [0, 19]
     },

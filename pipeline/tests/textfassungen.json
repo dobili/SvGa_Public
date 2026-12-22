@@ -47,6 +47,28 @@
     "sagt": ["hat sein Brett wieder"]
   },
   {
+    "fund": "11 Carla vor Juno",
+    "knoten": "maple-falls-aussen.carla",
+    "sagt": ["ein paar Jahre älter als du"],
+    "sagt_nicht": ["älter als Juno"]
+  },
+  {
+    "fund": "11 Carla nach Juno",
+    "knoten": "maple-falls-aussen.carla",
+    "vars": {
+      "junoGetroffen": true
+    },
+    "sagt": ["älter als Juno, und schraubt"]
+  },
+  {
+    "fund": "12 Carla im Club",
+    "knoten": "maple-falls-aussen.carla",
+    "vars": {
+      "nadelIronwood": 1
+    },
+    "sagt_nicht": ["wartet auf die Kinder"]
+  },
+  {
     "fund": "13a Zedernwald allein",
     "knoten": "cedar-creek-aussen.zedernwald",
     "vars": {
@@ -129,6 +151,28 @@
     "sagt_nicht": ["wenn ihr geht"]
   },
   {
+    "fund": "14 Rat vor Sams Partie",
+    "knoten": "maple-falls-dachboden.ambrose_rat",
+    "vars": {
+      "clubBeigetreten": true,
+      "reiheSamBestanden": true,
+      "reiheJunoBestanden": true
+    },
+    "sagt": ["Erst der Junge"],
+    "sagt_nicht": ["Die Trainerin wartet"]
+  },
+  {
+    "fund": "14 Rat nach Sams Partie",
+    "knoten": "maple-falls-dachboden.ambrose_rat",
+    "vars": {
+      "clubBeigetreten": true,
+      "reiheSamBestanden": true,
+      "reiheJunoBestanden": true,
+      "siegeMapleFallsSamPartie": 1
+    },
+    "sagt": ["Die Trainerin wartet"]
+  },
+  {
     "fund": "15 Bus am Freitag",
     "knoten": "maple-falls-park.bushaltestelle",
     "vars": {
@@ -152,5 +196,23 @@
     "fund": "17 Ambrose an der Haltestelle",
     "knoten": "cedar-creek-aussen.victor_weg",
     "sagt_nicht": ["Weg zum Steg"]
+  },
+  {
+    "fund": "19 Carla zum zweiten Mal",
+    "knoten": "maple-falls-aussen.carla",
+    "vars": {
+      "nadelMapleFalls": 1,
+      "carlaBGesehen": true
+    },
+    "sagt_nicht": ["Wie war der Clubkampf"]
+  },
+  {
+    "fund": "19 Mrs. Calloway zum zweiten Mal",
+    "knoten": "maple-falls-aussen.calloway",
+    "vars": {
+      "nadelMapleFalls": 1,
+      "callowayBGesehen": true
+    },
+    "sagt_nicht": ["eine Nadel abgenommen"]
   }
 ]

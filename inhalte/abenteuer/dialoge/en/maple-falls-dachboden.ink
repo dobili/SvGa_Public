@@ -63,6 +63,9 @@ VAR zuegeMapleFallsErsteLektion = 0
 // Unter so vielen Zügen des Helden gilt die erste Partie als kurz (Nachgespräch, R2).
 CONST KURZE_PARTIE = 12
 VAR reiheSamBestanden = false
+// Partien gegen Sam (begegnungen.json mapleFalls.samPartie): Vorher lässt er niemanden an den Coach.
+VAR siegeMapleFallsSamPartie = 0
+VAR remisMapleFallsSamPartie = 0
 VAR reiheJunoBestanden = false
 VAR nadelMapleFalls = 0
 VAR endeAkt1Gesehen = false
@@ -559,6 +562,7 @@ From the living room downstairs Mom calls: “{held}? The pizza's warm! And brin
 {
 - not clubBeigetreten: School, child. The chess team is waiting, and I'm not getting any younger. #sprecher:ambrose #stimmung:laechelt
 - not (reiheSamBestanden and reiheJunoBestanden): First the positions your teammates set for you. Whoever shies away from a puzzle shies away from an opponent too. #sprecher:ambrose #stimmung:nachdenklich
+- nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: First the boy by the window, then the coach. One must have some order. #sprecher:ambrose #stimmung:laechelt
 - nadelMapleFalls == 0: The coach is waiting. #sprecher:ambrose #stimmung:laechelt
 - not kenntHale: A pin on your collar. In my day there was wine for that; for you there's lemonade. #sprecher:ambrose #stimmung:lacht
 - endeAkt1Gesehen and not ankunftRivertonGesehen: Riverton, child. The forest trail begins at the jetty, and your friend already has her backpack on. #sprecher:ambrose #stimmung:laechelt

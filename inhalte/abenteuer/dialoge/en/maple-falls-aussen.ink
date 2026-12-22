@@ -47,6 +47,10 @@ VAR nadelRiverton = 0
 VAR einladungGesehen = false
 VAR ausgangMapleFallsErsteLektion = ""
 VAR junoGetroffen = false
+// Probelauf Akt 1 (22.12.2026): Carla und Mrs. Calloway fragten nach der ersten Nadel bei jedem Ansprechen
+// dasselbe; ab dem zweiten Mal eine kurze andere Zeile.
+VAR carlaBGesehen = false
+VAR callowayBGesehen = false
 VAR clubBeigetreten = false
 VAR lilyGetroffen = false
 VAR lilyGeholfen = false
@@ -367,6 +371,12 @@ You'll be late for school, child. #sprecher:calloway #stimmung:froh
 
 // Stufe B (nach der Clubnadel): Auf dem leeren Stuhl liegt ein Kartenspiel.
 === calloway_b ===
+{callowayBGesehen:
+    Mrs. Calloway draws a card, looks at it and slips it back into the middle. #sprecher:erzaehler
+    Go on and wear that pin, child. In a drawer nobody sees it. #sprecher:calloway #stimmung:laechelt
+    -> END
+}
+~ callowayBGesehen = true
 There's a deck of cards on the second chair now. Mrs. Calloway shuffles it without looking. #sprecher:erzaehler
 I hear you took a pin off the teacher. #sprecher:calloway #stimmung:laechelt
 * [“It was close.”]
@@ -428,7 +438,7 @@ Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
 
 // Stufe A (Ankunft): Sie repariert ein Fahrrad am Zaun und winkt ab, wenn es um Schach geht.
 === carla_a ===
-In front of the yellow house a girl, older than Juno, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
+In front of the yellow house a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     You're Juno's new fourth board? Good luck. #sprecher:carla #stimmung:laechelt
     She'll talk until you drop. #sprecher:carla #stimmung:laechelt
@@ -444,6 +454,12 @@ In front of the yellow house a girl, older than Juno, kneels, tinkering with a b
 
 // Stufe B (nach der Clubnadel): Das Fahrrad ist fertig. Sie kennt die Eröffnung.
 === carla_b ===
+{carlaBGesehen:
+    Carla rings the bell twice, just to test it. #sprecher:erzaehler
+    Don't tell Delgado about the bishop. You came up with that yourself. #sprecher:carla #stimmung:laechelt
+    -> END
+}
+~ carlaBGesehen = true
 The bike stands finished by the fence. Carla is just pushing it out onto the street. #sprecher:erzaehler
 So? How was the club match? #sprecher:carla #stimmung:laechelt
 * {ausgangMapleFallsClubkampf != "remis"} [“Won. Against the coach.”]
@@ -472,7 +488,7 @@ Carla is standing at the clubroom window, looking in. Inside, two sixth-graders 
 === carla_d ===
 // Nachspiel S5 (8.12.2026, Bündel B): Um 22 Uhr baute sie noch für Kinder auf, „die gleich kommen“.
 {tageszeit == "nacht": -> carla_d_spaet}
-Carla is waiting for the sixth-graders, the board with the eraser under her arm. #sprecher:erzaehler
+Carla sits at the board with the eraser, tapping on a pawn. #sprecher:erzaehler
 Who's attacking? Who's defending? #sprecher:carla #stimmung:laechelt
 Count first, then capture. #sprecher:carla #stimmung:laechelt
 She sees you and shrugs. #sprecher:erzaehler

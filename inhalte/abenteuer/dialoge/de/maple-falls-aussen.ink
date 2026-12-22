@@ -47,6 +47,10 @@ VAR nadelRiverton = 0
 VAR einladungGesehen = false
 VAR ausgangMapleFallsErsteLektion = ""
 VAR junoGetroffen = false
+// Probelauf Akt 1 (22.12.2026): Carla und Mrs. Calloway fragten nach der ersten Nadel bei jedem Ansprechen
+// dasselbe; ab dem zweiten Mal eine kurze andere Zeile.
+VAR carlaBGesehen = false
+VAR callowayBGesehen = false
 VAR clubBeigetreten = false
 VAR lilyGetroffen = false
 VAR lilyGeholfen = false
@@ -379,6 +383,12 @@ Du kommst zu spät zur Schule, Kind. #sprecher:calloway #stimmung:froh
 
 // Stufe B (nach der Clubnadel): Auf dem leeren Stuhl liegt ein Kartenspiel.
 === calloway_b ===
+{callowayBGesehen:
+    Mrs. Calloway hebt eine Karte ab, sieht sie an und steckt sie wieder in die Mitte. #sprecher:erzaehler
+    Trag die Nadel ruhig, Kind. In der Schublade sieht sie keiner. #sprecher:calloway #stimmung:laechelt
+    -> END
+}
+~ callowayBGesehen = true
 Auf dem zweiten Stuhl liegt jetzt ein Kartenspiel. Mrs. Calloway mischt es, ohne hinzusehen. #sprecher:erzaehler
 Man hat mir erzählt, du hast der Lehrerin eine Nadel abgenommen. #sprecher:calloway #stimmung:laechelt
 * [„Es war knapp.“]
@@ -440,7 +450,7 @@ Das weiß kaum einer. #sprecher:calloway #stimmung:laechelt
 
 // Stufe A (Ankunft): Sie repariert ein Fahrrad am Zaun und winkt ab, wenn es um Schach geht.
 === carla_a ===
-Vor dem gelben Haus kniet ein Mädchen, älter als Juno, und schraubt an einem Fahrrad. #sprecher:erzaehler #schwenk:carla
+Vor dem gelben Haus kniet ein Mädchen, {junoGetroffen:älter als Juno|ein paar Jahre älter als du}, und schraubt an einem Fahrrad. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     Du bist Junos neues viertes Brett? Viel Glück. #sprecher:carla #stimmung:laechelt
     Sie redet, bis du umfällst. #sprecher:carla #stimmung:laechelt
@@ -456,6 +466,12 @@ Vor dem gelben Haus kniet ein Mädchen, älter als Juno, und schraubt an einem F
 
 // Stufe B (nach der Clubnadel): Das Fahrrad ist fertig. Sie kennt die Eröffnung.
 === carla_b ===
+{carlaBGesehen:
+    Carla klingelt zweimal, nur zur Probe. #sprecher:erzaehler
+    Sag Delgado nichts von dem Läufer. Den hast du dir selbst gedacht. #sprecher:carla #stimmung:laechelt
+    -> END
+}
+~ carlaBGesehen = true
 Das Fahrrad steht fertig am Zaun. Carla schiebt es gerade auf die Straße. #sprecher:erzaehler
 Und? Wie war der Clubkampf? #sprecher:carla #stimmung:laechelt
 * {ausgangMapleFallsClubkampf != "remis"} [„Gewonnen. Gegen den Coach.“]
@@ -484,7 +500,7 @@ Vor dem Fenster des Clubraums steht Carla und sieht hinein. Drinnen spielen zwei
 === carla_d ===
 // Nachspiel S5 (8.12.2026, Bündel B): Um 22 Uhr baute sie noch für Kinder auf, „die gleich kommen“.
 {tageszeit == "nacht": -> carla_d_spaet}
-Carla wartet auf die Kinder aus der Sechsten, das Brett mit dem Radiergummi unter dem Arm. #sprecher:erzaehler
+Carla sitzt vor dem Brett mit dem Radiergummi und tippt auf einen Bauern. #sprecher:erzaehler
 Wer greift an? Wer verteidigt? #sprecher:carla #stimmung:laechelt
 Erst zählen, dann schlagen. #sprecher:carla #stimmung:laechelt
 Sie sieht dich und zuckt die Schultern. #sprecher:erzaehler

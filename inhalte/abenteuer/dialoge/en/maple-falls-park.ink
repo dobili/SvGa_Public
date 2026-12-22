@@ -436,9 +436,9 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {not junoSchonDa() and junoDabei() and not junoEinholenErzaehlt:
         ~ junoEinholenErzaehlt = true
         {tageszeit == "nacht":
-            At the town sign Juno catches up with you, out of breath. She won't let you walk alone in the dark. #sprecher:erzaehler
+            At the edge of the park Juno catches up with you, out of breath. She won't let you walk alone in the dark. #sprecher:erzaehler
         - else:
-            At the town sign Juno catches up with you, her backpack on. #sprecher:erzaehler
+            At the edge of the park Juno catches up with you, her backpack on. #sprecher:erzaehler
         }
     }
     The country road to Cedar Creek. You{junoDabei(): both} already know the way. #sprecher:erzaehler

@@ -6776,6 +6776,10 @@
       ],
       "fest_auf": [
         {
+          "wenn": "victorSeiteGegeben und clubkampfSummitCityNadel == 0",
+          "karte": "summitCity.huette"
+        },
+        {
           "wenn": "ausgangCapitalArenaKreidenacht2 != \"\" und ausgangCapitalArenaKreidenacht2 != \"abgebrochen\" und nicht kreidenachtErledigt",
           "karte": "capitalArena.ubahnhof"
         }

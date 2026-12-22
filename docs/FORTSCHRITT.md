@@ -1,3 +1,8 @@
+Stand: 22.12.2026 mittags (Haupt-Chat): **0.4.16 für beta**: Zeichentiefe der Fahrzeuge (S4),
+Schleusentore, Stehlampe, Bagger, Geländer der Bergstation, Dauerprüfungen annaeherung und anschluss
+(S3). In Arbeit: Juno und Einsteigen (S2, S4, Zweig schluss/begleitung), Funde Akt 1 (S3). Frage beim
+Autor: 26 Stellen, an denen Juno oder Mama ohne Erklärung verschwinden.
+
 Stand: 22.12.2026 (Haupt-Chat): **0.4.15 für beta** (main bleibt 0.4.8): App-Prüfung (N3526),
 Kartenwächter (kartenwaechter.py), vier Karten neu gebaut, Python-Prüfungen in 13 statt 56 Minuten.
 Prüfplan des Autors läuft, Bedingung „nichts verschlimmern“, Vergleichsstand ef220b82b (privat

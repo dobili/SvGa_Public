@@ -1,5 +1,6 @@
 /**
- * Lage jedes Wagens eines Fahrzeugs auf seiner Route: von vorn nach hinten, je Wagen die Tangente an
+ * Lage jedes Wagens eines Fahrzeugs auf seiner Route (Bildmitte, Bodengrundriss, Zeichentiefe aus
+ * dem Grundriss, fahrzeuggrundriss.ts fahrzeugtiefe): von vorn nach hinten, je Wagen die Tangente an
  * seiner Mitte (Züge biegen so sauber um die Ecke), Züge mit `gleismitte` auf dem Gleis, Straßen-
  * fahrzeuge in ihrer Spur (fahrbahn.ts, spurlage).
  * Warum eine eigene Datei (21.12.2026): Bild und Körper müssen genau dieselbe Lage haben; bisher
@@ -19,6 +20,7 @@ import {
 } from "./fahrzeugbogen";
 import {
   ersatzgrundriss,
+  fahrzeugtiefe,
   grundriss,
   kupplung,
   type Rechteck,
@@ -38,7 +40,10 @@ export interface Wagenlage {
   readonly strecke: number;
   readonly x: number;
   readonly y: number;
+  /** Zeichentiefe aus dem Grundriss (fahrzeugtiefe), für Bild und Prüfung dieselbe. */
   readonly tiefe: number;
+  /** Bodengrundriss des Wagens (gemessen, sonst Ersatz über seine Länge). */
+  readonly grundriss: Rechteck;
 }
 
 /**
@@ -52,6 +57,7 @@ export function wagenlagen(
   boegen: Readonly<Record<string, Fahrzeugbild>>,
   fahrbahnen: readonly Fahrbahn[],
   k: number,
+  umrisse: ReadonlyMap<string, Umrisse> = new Map(),
 ): Wagenlage[] {
   let vorn = strecke + f.laenge / 2;
   const zug = f.route.art === "zug";
@@ -64,7 +70,19 @@ export function wagenlagen(
     const lage = lageBei(f.route, mitte);
     vorn -= lang + KUPPLUNG_PX / k;
     const punkt = (zug && gleislage(bogen.angabe, lage, k)) || spurlage(bogen, lage, k, fahrbahnen);
-    aus.push({ index, teil, bogen, lage, strecke: mitte, ...punkt });
+    const u = umrisse.get(teil)?.[himmelVon(lage.richtung)];
+    const g = u ? grundriss(u, bogen.angabe, punkt) : ersatzgrundriss(lage, lang, k);
+    aus.push({
+      index,
+      teil,
+      bogen,
+      lage,
+      strecke: mitte,
+      x: punkt.x,
+      y: punkt.y,
+      grundriss: g,
+      tiefe: fahrzeugtiefe(g),
+    });
   });
   return aus;
 }
@@ -86,11 +104,7 @@ export function wagengrundrisse(
   if (!teileVon(f.bild).every((t) => boegen[t])) {
     return [ersatzgrundriss(lageBei(f.route, strecke), f.laenge, k)];
   }
-  const wagen = wagenlagen(f, strecke, boegen, fahrbahnen, k).map((w) => {
-    const u = umrisse.get(w.teil)?.[himmelVon(w.lage.richtung)];
-    if (u) return grundriss(u, w.bogen.angabe, w);
-    return ersatzgrundriss(w.lage, wagenlaenge(w.bogen.angabe) / k, k);
-  });
+  const wagen = wagenlagen(f, strecke, boegen, fahrbahnen, k, umrisse).map((w) => w.grundriss);
   // Zwischen zwei Wagen schließt eine Kupplung jeden Spalt (Kurven, fahrzeuggrundriss.ts).
   const kupplungen = wagen.slice(1).flatMap((b, i) => {
     const a = wagen[i];

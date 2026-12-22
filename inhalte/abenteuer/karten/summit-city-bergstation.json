@@ -1789,7 +1789,7 @@
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 84,
-     "y": 64,
+     "y": 68,
      "width": 48,
      "height": 16,
      "rotation": 0,
@@ -1798,12 +1798,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 76
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "sortierlinie",
+       "type": "int",
+       "value": 4
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "###"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/############/############/............"
       }
      ]
     },
@@ -1812,7 +1827,7 @@
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 132,
-     "y": 64,
+     "y": 68,
      "width": 48,
      "height": 16,
      "rotation": 0,
@@ -1821,12 +1836,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 76
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "sortierlinie",
+       "type": "int",
+       "value": 4
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "###"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/############/############/............"
       }
      ]
     },
@@ -1835,7 +1865,7 @@
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 180,
-     "y": 64,
+     "y": 68,
      "width": 48,
      "height": 16,
      "rotation": 0,
@@ -1844,12 +1874,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 76
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "sortierlinie",
+       "type": "int",
+       "value": 4
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "###"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/############/############/............"
       }
      ]
     },

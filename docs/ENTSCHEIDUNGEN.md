@@ -10326,3 +10326,6 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
 - **Neue Webseite (Zweig app-store):** Der Autor hat die Vorschaubilder gesehen und sie für das nächste Update
   freigegeben (gemeldet vom App-Nebenchat). Der Kurs „Erste Schritte“, Tageszeile und Erinnerung sind noch
   nicht auf der Beta geprüft; beides geht nur zusammen nach main, den Zeitpunkt nennt der Autor.
+- **PixelLab:** Das Guthaben des Abos darf für sinnvolle Figuren und Zustände genutzt werden, ohne einzeln zu
+  fragen (keine Zusatzkäufe). Zane, Rae und Kip bekommen eigene Figuren passend zu ihren Porträts; bisher
+  trugen sie auf der Karte das Bild anderer Personen.

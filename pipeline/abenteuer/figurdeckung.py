@@ -18,6 +18,9 @@ from pipeline.abenteuer.deckrahmen import lade as lade_rahmen
 from pipeline.abenteuer.objektform import hat_form
 
 K = 16
+# So viele Pixel darf ein Bild von oben in die Kachel ragen: Der Fußkörper (12 × 4 px) beginnt erst
+# darunter, die Figur steht davor (Geländer der Bergstation, 22.12.2026, Victor am Geländer).
+FUSSLUFT = 4
 
 
 @cache
@@ -40,5 +43,5 @@ def gedeckte_kacheln(s: dict) -> tuple[int, int, int, int]:
         (s["x"] + links) // K,
         (s["y"] + oben) // K,
         (s["x"] + rechts - 1) // K,
-        (s["y"] + unten - 1) // K,
+        max((s["y"] + oben) // K, (s["y"] + unten - 1 - FUSSLUFT) // K),
     )

@@ -127,17 +127,23 @@
     {
       "moebel": "sc16Gelaender",
       "feld": [5, 4],
-      "versatz": [4, 0]
+      "versatz": [4, 4],
+      "maske_fein": ["............", "############", "############", "............"],
+      "maske_fein_grund": "Sperre bleibt, wo sie vor dem Tieferlegen des Bilds war (Gesprächswege am Geländer)"
     },
     {
       "moebel": "sc16Gelaender",
       "feld": [8, 4],
-      "versatz": [4, 0]
+      "versatz": [4, 4],
+      "maske_fein": ["............", "############", "############", "............"],
+      "maske_fein_grund": "Sperre bleibt, wo sie vor dem Tieferlegen des Bilds war (Gesprächswege am Geländer)"
     },
     {
       "moebel": "sc16Gelaender",
       "feld": [11, 4],
-      "versatz": [4, 0]
+      "versatz": [4, 4],
+      "maske_fein": ["............", "############", "############", "............"],
+      "maske_fein_grund": "Sperre bleibt, wo sie vor dem Tieferlegen des Bilds war (Gesprächswege am Geländer)"
     },
     {
       "moebel": "sc16GelaenderEcke",

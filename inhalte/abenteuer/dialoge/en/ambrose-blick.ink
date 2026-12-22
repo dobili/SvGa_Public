@@ -92,12 +92,12 @@ Only the porches I recognize. You sit on a porch the same way in every century. 
 
 === blick_mapleFalls_park_skater ===
 {ambroseFehlt(): -> END}
-A river, a maple, a bench. That's what a place looks like where one may lose in peace. #sprecher:ambrose #stimmung:laechelt
-And there lies a little board on four small wheels. Good heavens. Who plays on that? #sprecher:ambrose #stimmung:ueberrascht
+A pond, a maple, a bench. That's what a place looks like where one may lose in peace. #sprecher:ambrose #stimmung:laechelt #schwenk:21,26
+And there lies a little board on four small wheels. Good heavens. Who plays on that? #sprecher:ambrose #stimmung:ueberrascht #schwenk:16,24
 * [That's a skateboard. #gedanke]
     A board you ride instead of thinking. I'll stick with mine. #sprecher:ambrose #stimmung:lacht
-* [Is the river like the Mississippi? #gedanke]
-    The Mississippi would drink this one for breakfast. But it babbles prettily. #sprecher:ambrose #stimmung:stolz
+* [There's a river over there, too. #gedanke]
+    The Mississippi would drink it for breakfast. But it babbles prettily. #sprecher:ambrose #stimmung:stolz
 * [Shall we play a game here? #gedanke]
     Always. Find us a spot in the shade; one thinks better there. #sprecher:ambrose #stimmung:laechelt
 - -> END
@@ -344,7 +344,7 @@ The mules are gone, the path has stayed. That's how it goes for some of us. #spr
 
 === blick_wegRivertonIronwood_bruecke_hoehe ===
 {ambroseFehlt(): -> END}
-So high above the water, and nothing sways. I'll walk in the middle all the same, if you don't mind. #sprecher:ambrose #stimmung:ueberrascht
+So high above the water, and nothing sways. I'll walk in the middle all the same, if you don't mind. #sprecher:ambrose #stimmung:ueberrascht #schwenk:24,50
 * [But you can't even fall. #gedanke]
     I know that. My knees don't know it yet. #sprecher:ambrose #stimmung:lacht
 * [It's been holding for over a hundred years. #gedanke]
@@ -543,7 +543,7 @@ I live in a board. I should be the last to marvel at its lodgings. #sprecher:amb
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. A baker, a post office, a record shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh
+Ah. A post office, a delicatessen, a record shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh #schwenk:49,19
 For the first time since the glass bridge, I know where I am. #sprecher:ambrose #stimmung:laechelt
 * [It's cozier here. #gedanke]
     Cozy means: someone made mistakes and left them standing. Crooked doors, winding alleys. #sprecher:ambrose #stimmung:laechelt
@@ -788,8 +788,8 @@ Sand below, earth already up here. We're changing seasons on foot. #sprecher:amb
 
 === blick_hochebene_felsentuerme_pferde ===
 {ambroseFehlt(): -> END}
-Towers of red rock, and nobody has ever moved them. The biggest board I've ever seen. #sprecher:ambrose #stimmung:ueberrascht
-And at last, horses! I thought you'd done away with them all. #sprecher:ambrose #stimmung:froh
+At last, horses! I thought you'd done away with them all. #sprecher:ambrose #stimmung:froh #schwenk:64,18
+And over there, towers of red rock, and nobody has ever moved them. The biggest board I've ever seen. #sprecher:ambrose #stimmung:ueberrascht #schwenk:88,19
 * [The rooks are badly placed, though. #gedanke]
     Each one stands in the other's way. But they've stood for ages and don't complain. #sprecher:ambrose #stimmung:lacht
 * [Can you ride? #gedanke]
@@ -800,7 +800,7 @@ And at last, horses! I thought you'd done away with them all. #sprecher:ambrose 
 
 === blick_hochebene_schule_schulbus ===
 {ambroseFehlt(): -> END}
-A school in the middle of nowhere, and a yellow wagon brings the children from everywhere. #sprecher:ambrose #stimmung:ueberrascht
+A school in the middle of nowhere, and at this sign a yellow wagon stops that brings the children from everywhere. #sprecher:ambrose #stimmung:ueberrascht
 In my day you walked an hour or stayed ignorant. Most walked. #sprecher:ambrose #stimmung:laechelt
 * [I'd rather take the bus too. #gedanke]
     Of course. But whoever walks can turn a position over in their head along the way. #sprecher:ambrose #stimmung:laechelt
@@ -961,7 +961,7 @@ And in the evening a fire. The best games were told around the fire, long before
 
 === blick_wegPinewoodGhost_canyonrand_kletterer ===
 {ambroseFehlt(): -> END}
-There is a rope hanging on the rock face. People climb up there. Voluntarily, on a thread! #sprecher:ambrose #stimmung:ueberrascht
+There is a rope hanging on the rock face. People climb up there. Voluntarily, on a thread! #sprecher:ambrose #stimmung:ueberrascht #schwenk:79,18
 And I thought I was daring at the board. #sprecher:ambrose #stimmung:lacht
 * [That's called climbing. #gedanke]
     That's called recklessness with equipment. But I admit I like to watch. #sprecher:ambrose #stimmung:lacht
@@ -1232,7 +1232,7 @@ My father would have unscrewed it to see where the piano was hidden. #sprecher:a
 
 === blick_siliconBay_hafen_faehre ===
 {ambroseFehlt(): -> END}
-That ferry there: no paddle wheel, no boiler, no stoker with a black face. It just hums and goes. #sprecher:ambrose #stimmung:nachdenklich
+That ferry there: no paddle wheel, no boiler, no stoker with a black face. It just hums and goes. #sprecher:ambrose #stimmung:nachdenklich #schwenk:41,34
 A steamer panted like an animal. You knew it was making an effort. This one is more polite, but I trust it less. #sprecher:ambrose #stimmung:laechelt
 * [But it's on time. #gedanke]
     On time. A steamer came when the river allowed it. You learned patience or card games. #sprecher:ambrose #stimmung:lacht

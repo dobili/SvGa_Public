@@ -21,7 +21,12 @@
     "karte": "mapleFalls.park",
     "feld": [19, 24],
     "radius": 3,
-    "knoten": "blick_mapleFalls_park_skater"
+    "knoten": "blick_mapleFalls_park_skater",
+    "ziele": [
+      [24, 26],
+      [17, 28],
+      [15, 24]
+    ]
   },
   {
     "karte": "mapleFalls.clubraum",
@@ -141,7 +146,8 @@
     "karte": "wegRivertonIronwood.bruecke",
     "feld": [26, 50],
     "radius": 3,
-    "knoten": "blick_wegRivertonIronwood_bruecke_hoehe"
+    "knoten": "blick_wegRivertonIronwood_bruecke_hoehe",
+    "ziele": [[24, 49]]
   },
   {
     "karte": "lockport.aussen",
@@ -237,7 +243,12 @@
     "karte": "siliconBay.altstadt",
     "feld": [39, 20],
     "radius": 3,
-    "knoten": "blick_siliconBay_altstadt_laeden"
+    "knoten": "blick_siliconBay_altstadt_laeden",
+    "ziele": [
+      [39, 19],
+      [46, 19],
+      [52, 19]
+    ]
   },
   {
     "karte": "siliconBay.hafen",
@@ -352,13 +363,18 @@
     "karte": "hochebene.felsentuerme",
     "feld": [63, 19],
     "radius": 4,
-    "knoten": "blick_hochebene_felsentuerme_pferde"
+    "knoten": "blick_hochebene_felsentuerme_pferde",
+    "ziele": [
+      [64, 18],
+      [88, 19]
+    ]
   },
   {
     "karte": "hochebene.schule",
     "feld": [47, 31],
-    "radius": 3,
-    "knoten": "blick_hochebene_schule_schulbus"
+    "radius": 2,
+    "knoten": "blick_hochebene_schule_schulbus",
+    "ziele": [[46, 31]]
   },
   {
     "karte": "summitCity.aussen",
@@ -436,7 +452,8 @@
     "karte": "wegPinewoodGhost.canyonrand",
     "feld": [72, 17],
     "radius": 3,
-    "knoten": "blick_wegPinewoodGhost_canyonrand_kletterer"
+    "knoten": "blick_wegPinewoodGhost_canyonrand_kletterer",
+    "ziele": [[79, 18]]
   },
   {
     "karte": "wegPinewoodGhost.staubstrasse",
@@ -581,7 +598,8 @@
     "feld": [51, 28],
     "radius": 3,
     "knoten": "blick_siliconBay_hafen_faehre",
-    "wann": "nadelSiliconBay > 0"
+    "wann": "nadelSiliconBay > 0",
+    "ziele": [[41, 34]]
   },
   {
     "karte": "bayou.steg",

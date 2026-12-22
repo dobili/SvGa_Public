@@ -93,6 +93,7 @@ Vier Bretter. Dann brauchen sie dich. #sprecher:ambrose #stimmung:nachdenklich
 === heimfahrt ===
 * [Mit dem Abendzug nach Hause fahren]
     Der Zug ruckelt durch die Dunkelheit. Juno schläft nach zwei Stationen ein, den Kopf am Fenster. #sprecher:erzaehler #szenenbild:nachtzug #uhr:abend
+    In Cedar Creek ist die Strecke zu Ende. Der letzte Bus bringt euch nach Hause. #sprecher:erzaehler
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Noch in Riverton bleiben]

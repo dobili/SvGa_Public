@@ -31,6 +31,9 @@ import {
 /** So lange (Sekunden) darf ein Fahrzeug auf den Helden warten, dann weicht es aus (blendet aus). */
 export const WARTEN_HOECHSTENS = 6;
 
+/** Datenfeld am Helden: Er ist eingestiegen und unsichtbar (fahrzeugregie.ts). */
+export const EINGESTIEGEN = "eingestiegen";
+
 /** Begehbarkeit in Zellen von 4 Pixeln (sperrkarte.ts, zelle). */
 export interface Zellen {
   readonly zelle: (zx: number, zy: number) => boolean;
@@ -99,8 +102,18 @@ export class Fahrzeugkoerper {
     return held !== null && this.alle().some((r) => ueberschneiden(held, r));
   }
 
-  /** Rechteck des Körpers des Helden jetzt; null, solange er keinen hat (Szene im Aufbau). */
+  /** Sitzt der Held gerade in einem Fahrzeug? */
+  get eingestiegen(): boolean {
+    return this.held.getData(EINGESTIEGEN) === true;
+  }
+
+  /**
+   * Rechteck des Körpers des Helden jetzt; null, solange er keinen hat (Szene im Aufbau) oder in einem
+   * Fahrzeug sitzt: Beim Zug steht er nach dem Schritt durch die Tür im Wagen, und der Zug fuhr nicht
+   * ab, weil er vor seinem eigenen Fahrgast hielt (Verifizierer 22.12.2026, Morgenzug).
+   */
   heldkoerper(): Rechteck | null {
+    if (this.eingestiegen) return null;
     const h = this.held.body;
     if (!(h instanceof Phaser.Physics.Arcade.Body)) return null;
     return { x: h.x, y: h.y, breite: h.width, hoehe: h.height };

@@ -294,7 +294,7 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
+Am Fahrplan: Morgenzug nach Port Delacroix und Cedar Creek. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler
@@ -336,9 +336,9 @@ Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleic
         Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
-    Erst am nächsten Morgen hält er in Maple Falls. #sprecher:erzaehler #uhr:morgen
+    Erst am nächsten Morgen hält er in Cedar Creek, am Ende der Strecke. Von dort fährt der Bus nach Maple Falls. #sprecher:erzaehler #uhr:morgen
     {mamaHier():
-        Dort geht Mama schon mal aufschließen.{highwayAufbruchGesehen: Juno rennt hinüber zum gelben Haus.} #sprecher:erzaehler
+        In Maple Falls geht Mama schon mal aufschließen.{highwayAufbruchGesehen: Juno rennt hinüber zum gelben Haus.} #sprecher:erzaehler
     }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END

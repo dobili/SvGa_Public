@@ -439,9 +439,9 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     {not junoSchonDa() and junoDabei() and not junoEinholenErzaehlt:
         ~ junoEinholenErzaehlt = true
         {tageszeit == "nacht":
-            Am Ortsschild holt Juno dich ein, ganz außer Atem. Im Dunkeln lässt sie dich nicht allein gehen. #sprecher:erzaehler
+            Am Rand des Parks holt Juno dich ein, ganz außer Atem. Im Dunkeln lässt sie dich nicht allein gehen. #sprecher:erzaehler
         - else:
-            Am Ortsschild holt Juno dich ein, den Rucksack auf dem Rücken. #sprecher:erzaehler
+            Am Rand des Parks holt Juno dich ein, den Rucksack auf dem Rücken. #sprecher:erzaehler
         }
     }
     Die Landstraße nach Cedar Creek. {junoDabei():Ihr kennt|Du kennst} den Weg schon. #sprecher:erzaehler
@@ -455,7 +455,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     {not landstrasseMitJuno: Juno geht neben dir her, den Rucksack auf dem Rücken. Zwei Stunden, am Fluss entlang. #sprecher:erzaehler}
     ~ landstrasseMitJuno = true
 - else:
-    Juno wartet am Ortsschild. Zwei Stunden, am Fluss entlang. #sprecher:erzaehler
+    Juno wartet schon, wo die Landstraße beginnt. Zwei Stunden, am Fluss entlang. #sprecher:erzaehler
     Da bist du ja! Ich hab Kekse dabei. #sprecher:juno #stimmung:froh
     ~ begleiter = "juno"
     ~ landstrasseMitJuno = true

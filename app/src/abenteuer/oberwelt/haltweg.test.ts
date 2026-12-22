@@ -160,6 +160,31 @@ describe("Halteweg eines Story-Fahrzeugs", () => {
     expect(danach[1]).toMatchObject({ x: 17, y: 28 }); // der Geist macht keinen Platz
   });
 
+  it("meldet sich ein Weg nie, geht das Gespräch nach der Frist trotzdem weiter", async () => {
+    const f = bus(40);
+    const held = person("held", 17, 29);
+    const z = { held, kachel: K, frei, szene: { children: { list: [held] } } };
+    vi.mocked(fuehre).mockReturnValue(new Promise(() => undefined));
+    let bild: () => unknown = () => undefined;
+    const events = { on: (_e: string, fn: () => void) => (bild = fn), off: vi.fn() } as never;
+    const beende = raeumeHalteweg(z as unknown as Fuehrungszugang, {
+      events,
+      fahrzeug: f,
+      halteweg: () => halteweg(f),
+      mitfahrende: [],
+    });
+    for (let i = 0; i < 3; i++) {
+      vi.advanceTimersByTime(250);
+      bild();
+    }
+    expect(fuehre).toHaveBeenCalled();
+    let fertig = false;
+    const ende = beende().then(() => (fertig = true));
+    await vi.advanceTimersByTimeAsync(5000);
+    await ende;
+    expect(fertig).toBe(true);
+  });
+
   it("wer am Gehweg wartet (Edna), bleibt; eine Figur in der Spur geht zur Seite", async () => {
     const danach = await raeume(
       [person("held", 20, 26), person("edna", 13, 28), person("mamaBus", 19, 29)],

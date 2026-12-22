@@ -177,8 +177,14 @@ describe("Kandidaten gegen die Spieldaten", () => {
     readonly wenn?: string;
   }[];
   const ablaeufe = tagesablaufdatei.figuren as Record<string, { readonly ort?: string }>;
-  /** Bedingungen, die nach dem Abspann sicher gelten (Versöhnung kommt vor Akt 4). */
-  const GILT_NACH_DEM_ABSPANN = new Set(["versoehnungGesehen"]);
+  /**
+   * Bedingungen, die nach dem Abspann sicher gelten: Die Versöhnung kommt vor Akt 4, und das Ende von
+   * Akt 1 bleibt wahr (Coach Delgado fehlt zu Hause nur, während das Team in Cedar Creek spielt).
+   */
+  const GILT_NACH_DEM_ABSPANN = new Set([
+    "versoehnungGesehen",
+    "nicht nachtImLesesaal oder nadelCedarCreek > 0 oder endeAkt1Gesehen",
+  ]);
 
   it.each(TAGESGEGNER_KANDIDATEN)("%s steht nach dem Abspann noch in seinem Ort", (gegner) => {
     expect(gegnerdatei.gegner.some((g) => g.kennung === gegner)).toBe(true);

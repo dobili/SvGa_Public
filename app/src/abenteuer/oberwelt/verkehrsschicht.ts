@@ -101,7 +101,6 @@ export class Verkehrsschicht {
   /** Fahrzeuge, die dieses Bild vor jemandem angehalten haben (Darf). */
   private angehalten = new Set<number>();
   private belegt: Belegt = () => false; // im letzten Bild
-  /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
   /** Dieselben Bögen je Route, in ihre Spur eingepasst (fahrzeugpassung.ts). */
   private routenboegen = new Map<string, Readonly<Record<string, Fahrzeugbild>>>();
@@ -146,8 +145,8 @@ export class Verkehrsschicht {
   /** Ein Bild weiter; belegt sind Held, Figuren, Begleiter und was die Belebung meldet (tierweg.ts). */
   aktualisiere(deltaMs: number, held: Feld, belebung?: Belegt): void {
     if (this.leer || !this.geladen) return;
-    const belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null);
-    this.belegt = belegt;
+    const drin = this.koerper.eingestiegen;
+    this.belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null, drin);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     const geschuetzt = geschuetzteKoerper(this.szene);
     this.angehalten = new Set();
@@ -158,7 +157,7 @@ export class Verkehrsschicht {
       if (!frei) this.angehalten.add(f.id);
       return frei;
     };
-    const weg = schrittVerkehr(this.verkehr, dt, this.sicht(), belegt, undefined, darf);
+    const weg = schrittVerkehr(this.verkehr, dt, this.sicht(), this.belegt, undefined, darf);
     for (const f of weg) this.entferne(f);
     const heldfeld = { x: Math.round(held.x), y: Math.round(held.y) };
     this.weicheAus(dt, heldfeld, this.sicht());

@@ -119,4 +119,11 @@ describe("Szenenbild: Aufbau", () => {
     expect(html).toContain('aria-hidden="true"');
     expect(renderToStaticMarkup(<Szenenbild pfad={null} />)).toBe("");
   });
+
+  it("im Schulvormittag rückt der Ausschnitt nach rechts zu Juno, sonst bleibt die Mitte", () => {
+    const schule = <Szenenbild pfad="bilder/bruecke-schul-vormittag.webp" />;
+    expect(renderToStaticMarkup(schule)).toContain("--bildmitte:78%");
+    const fahrt = <Szenenbild pfad="bilder/busfahrt.webp" />;
+    expect(renderToStaticMarkup(fahrt)).toContain("--bildmitte:50%");
+  });
 });

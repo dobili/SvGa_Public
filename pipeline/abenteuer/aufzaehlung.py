@@ -43,6 +43,12 @@ OHNE = re.compile(
 )
 
 GEPRUEFT: dict[str, str] = {
+    "aufzaehlung:juno:maple-falls-wohnzimmer.nicht_ironwood@mapleFalls.wohnzimmer": (
+        "Der Satz verweist auf sie; sie steht draußen vor dem Haus (fest_auf, 22.12.2026)"
+    ),
+    "aufzaehlung:juno:maple-falls-wohnzimmer.aufbruch_morgen@mapleFalls.wohnzimmer": (
+        "Sie wartet laut Text am Park, an der Landstraße (junoLandstrasse), nicht hier"
+    ),
     # Befund-Abbau 12.12.2026 (Auftrag „alles Offene beheben“): „Notzelt“ ist der Ort, nicht der Junge
     # aus dem Notzelt (Figurname „Junge aus dem Notzelt“).
     "aufzaehlung:notzeltjunge:port-delacroix-aussen.abschied_mama@portDelacroix.aussen": "„das Notzelt“: Ort",

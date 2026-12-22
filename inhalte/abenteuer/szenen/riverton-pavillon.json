@@ -756,7 +756,7 @@
       "feld": [10, 6],
       "eigenschaften": {
         "tun": "sitzt auf der Bank und schaut der Partie auf dem Bodenbrett zu",
-        "wann": "immer",
+        "wann": "tag",
         "sagt": "statist.riverton.pavillon.zuschauer",
         "sitzt": "unten"
       }
@@ -767,7 +767,7 @@
       "feld": [21, 7],
       "eigenschaften": {
         "tun": "sitzt am Brett und wettet um eine Limonade",
-        "wann": "immer",
+        "wann": "tag",
         "sagt": "statist.riverton.pavillon.wettender",
         "sitzt": "unten"
       }
@@ -778,7 +778,7 @@
       "feld": [21, 10],
       "eigenschaften": {
         "tun": "sitzt dem Wettenden gegenüber am Steintisch und schlägt auf die Uhr",
-        "wann": "immer",
+        "wann": "tag",
         "sagt": "statist.riverton.pavillon.gegenspieler",
         "sitzt": "oben"
       }

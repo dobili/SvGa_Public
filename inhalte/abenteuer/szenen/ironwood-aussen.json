@@ -2095,7 +2095,7 @@
       "feld": [60, 28],
       "eigenschaften": {
         "von": "60,28",
-        "bis": "66,28",
+        "bis": "62,28",
         "tun": "wartet am Werkstor auf den Pförtner",
         "wann": "arbeit",
         "sagt": "statist.ironwood.aussen.lieferfahrer"

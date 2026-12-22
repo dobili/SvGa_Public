@@ -1941,7 +1941,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 9,
           "karte": "mapleFalls.aussen",
           "feld": [3, 32],
@@ -1979,7 +1979,7 @@
         {
           "art": "nacht",
           "von": 4,
-          "bis": 6,
+          "bis": 7,
           "karte": "mapleFalls.diner",
           "feld": [4, 6],
           "tut": "sitzt"
@@ -3918,7 +3918,7 @@
           "karte": "mapleFalls.aussen"
         },
         {
-          "wenn": "clubBeigetreten und nicht aufbruchGesehen",
+          "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen",
           "karte": "mapleFalls.clubraum"
         },
         {
@@ -4350,19 +4350,19 @@
       "festhalten": "regel1",
       "fest_auf": [
         {
-          "wenn": "epilogGesehen und nicht kellerclubFertig",
-          "karte": "siliconBay.kellerclub"
-        },
-        {
-          "wenn": "epilogGesehen und aussageGesehen und spurenPM >= 6 und nicht mappeGezeigt",
+          "wenn": "epilogGesehen und kellerclubFertig und aussageGesehen und spurenPM >= 6 und nicht mappeGezeigt",
           "karte": "capitalArena.halle"
         },
         {
-          "wenn": "epilogGesehen und stunde >= 9 und stunde < 18",
+          "wenn": "epilogGesehen und nicht kellerclubFertig und (nicht aussageGesehen oder spurenPM < 6 oder mappeGezeigt)",
+          "karte": "siliconBay.kellerclub"
+        },
+        {
+          "wenn": "epilogGesehen und stunde >= 9 und stunde < 18 und (nicht aussageGesehen oder spurenPM < 6 oder mappeGezeigt)",
           "karte": "siliconBay.akademie"
         },
         {
-          "wenn": "epilogGesehen",
+          "wenn": "epilogGesehen und (nicht aussageGesehen oder spurenPM < 6 oder mappeGezeigt)",
           "karte": "siliconBay.kellerclub"
         }
       ],

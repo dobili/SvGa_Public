@@ -25,6 +25,9 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(fund)
 EXTERNAL schreibeTagebuch(name)
 
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR callowayCGesehen = false
+VAR carlaAGesehen = false
 VAR fahrradErhalten = false
 // Nach dem Abspann, Abenteuer 1 „Was hängt?“ (lily_nachspiel): epilogGesehen setzt
 // maple-falls-dachboden.ink, die übrigen die Hülle (Runde, Duell) und diese Datei.
@@ -163,6 +166,8 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
 // vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.
 === juno_fahrrad ===
+// Züge fahren nur, wo Gleise liegen (Befund des Autors, 22.12.2026, zugstrecke.py): Die Strecke endet in
+// Cedar Creek am Prellbock, das letzte Stück nach Maple Falls fährt der Bus.
 // Szenenbild (30.11.2026): Junos grünes Rad im Zug nach Riverton; die Karte beginnt dort am Kanalweg.
 {junoFahrradGesehen:
     The bike's ready. The train won't wait. #sprecher:juno #stimmung:laechelt
@@ -172,14 +177,14 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes.
     Juno is already waiting next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike leans beside it}. #sprecher:erzaehler #klang:fahrradklingel
     I'm not even asking. I'm just coming along. #sprecher:juno #stimmung:froh
-    The train takes us as far as Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
+    {fahrradErhalten:First we ride our bikes to Cedar Creek, that's where the railroad starts.|The bus takes us to Cedar Creek, that's where the railroad starts.} Then the train to Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
 }
 * [Ride to Riverton with Juno]
     // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
     {fahrradErhalten:
-        On the train your bikes lean against the door, your red one next to Juno's green one. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek the train is already waiting at the end of the line. Inside, your bikes lean against the door, your red one next to Juno's green one. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     - else:
-        On the train Juno's green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek the train is already waiting at the end of the line. Inside, Juno's green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     }
     ~ reise("riverton.aussen", "bahnhof")
     -> END
@@ -200,7 +205,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
     ~ return "Four pins in the journal. And a photo of your mom. With glitter, this time yes."
 // Lektorat 20.11.2026: Junos „Ich warte. Das Rad auch.“ (juno_fahrrad) greift sie hier auf.
 - verbotGesehen and not ankunftIronwoodGesehen:
-    ~ return "The bike's still outside your door. Train to Riverton, then along the canal."
+    ~ return "The bike's still outside your door. To Cedar Creek, train to Riverton, then along the canal."
 - nadelRiverton > 0:
     ~ return "Riverton has seven pages in the journal. One of them is just rain."
 - endeAkt1Gesehen:
@@ -390,6 +395,12 @@ People who know how to lose. Then she would not have liked me. #sprecher:ambrose
 // Stufe C (nach Akt 1): Owen Fisk sitzt auf dem zweiten Stuhl und lernt Karten. Sie spricht von
 // Margaret zum ersten Mal in der Vergangenheit.
 === calloway_c ===
+{callowayCGesehen:
+    Owen lays down three cards and grins. Mrs. Calloway looks at her own and sighs. #sprecher:erzaehler
+    He learns too fast. I won't tell him that, of course. #sprecher:calloway #stimmung:froh
+    -> END
+}
+~ callowayCGesehen = true
 On the second chair sits a boy in a bike helmet, holding five cards like a fan. Owen Fisk from across the street. #sprecher:erzaehler
 I'm teaching him rummy. He's teaching me how to turn up the volume on a phone. #sprecher:calloway #stimmung:froh
 Margaret never played cards. She thought cards were luck, and luck was too loud for her. #sprecher:calloway #stimmung:nachdenklich
@@ -438,6 +449,12 @@ Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
 
 // Stufe A (Ankunft): Sie repariert ein Fahrrad am Zaun und winkt ab, wenn es um Schach geht.
 === carla_a ===
+{carlaAGesehen:
+    The chain has come off again. Carla says a word that Juno isn't supposed to hear. #sprecher:erzaehler
+    You didn't hear anything? Good. #sprecher:carla #stimmung:laechelt
+    -> END
+}
+~ carlaAGesehen = true
 In front of the yellow house a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     You're Juno's new fourth board? Good luck. #sprecher:carla #stimmung:laechelt

@@ -26,6 +26,9 @@ REISE_ZU_DRITT = "Nur nach einer Fahrt zu dritt; dann ist sie als Begleitung dab
 GEPRUEFT: dict[str, str] = {
     "genannt:mutter:weg-maple-cedar.stamm_s2@wegMapleCedar.zedernpfad": REISE_ZU_DRITT,
     "genannt:mutter:weg-maple-cedar.zurueck_park@wegMapleCedar.landstrasse": REISE_ZU_DRITT,
+    "handelt:juno:maple-falls-wohnzimmer.aufbruch_morgen@mapleFalls.wohnzimmer": (
+        "Der Satz sagt, dass Juno woanders wartet: am Park, an der Landstraße (junoLandstrasse)"
+    ),
     "handelt:mutter:maple-falls-dachboden.nach_erster_partie@mapleFalls.dachboden": (
         "Mama ruft von unten (Auftragsherkunft, S5, 9.12.2026); sie ist im Wohnzimmer, nicht hier"
     ),

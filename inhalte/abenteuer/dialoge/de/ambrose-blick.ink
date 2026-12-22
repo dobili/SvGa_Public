@@ -92,12 +92,12 @@ Nur die Veranden kenne ich. Auf einer Veranda sitzt man in jedem Jahrhundert gle
 
 === blick_mapleFalls_park_skater ===
 {ambroseFehlt(): -> END}
-Ein Fluss, ein Ahorn, eine Bank. So sieht ein Ort aus, an dem man in Ruhe verlieren darf. #sprecher:ambrose #stimmung:laechelt
-Und da liegt ein Brettchen auf vier kleinen Rädern. Donnerwetter. Wer spielt denn darauf? #sprecher:ambrose #stimmung:ueberrascht
+Ein Teich, ein Ahorn, eine Bank. So sieht ein Ort aus, an dem man in Ruhe verlieren darf. #sprecher:ambrose #stimmung:laechelt #schwenk:21,26
+Und da liegt ein Brettchen auf vier kleinen Rädern. Donnerwetter. Wer spielt denn darauf? #sprecher:ambrose #stimmung:ueberrascht #schwenk:16,24
 * [Das ist ein Skateboard. #gedanke]
     Ein Brett, auf dem man fährt, statt zu denken. Ich bleibe bei meinem. #sprecher:ambrose #stimmung:lacht
-* [Ist der Fluss wie der Mississippi? #gedanke]
-    Der Mississippi würde diesen hier zum Frühstück trinken. Aber er plätschert hübsch. #sprecher:ambrose #stimmung:stolz
+* [Drüben fließt auch ein Fluss. #gedanke]
+    Der Mississippi würde ihn zum Frühstück trinken. Aber er plätschert hübsch. #sprecher:ambrose #stimmung:stolz
 * [Spielen wir hier eine Partie? #gedanke]
     Immer. Such uns einen Platz im Schatten, dort denkt es sich besser. #sprecher:ambrose #stimmung:laechelt
 - -> END
@@ -344,7 +344,7 @@ Die Maultiere sind fort, der Pfad ist geblieben. So geht es manchem von uns. #sp
 
 === blick_wegRivertonIronwood_bruecke_hoehe ===
 {ambroseFehlt(): -> END}
-So hoch über dem Wasser, und nichts wackelt. Ich gehe trotzdem in der Mitte, wenn es dir recht ist. #sprecher:ambrose #stimmung:ueberrascht
+So hoch über dem Wasser, und nichts wackelt. Ich gehe trotzdem in der Mitte, wenn es dir recht ist. #sprecher:ambrose #stimmung:ueberrascht #schwenk:24,50
 * [Du kannst doch gar nicht fallen. #gedanke]
     Das weiß ich. Meine Knie wissen es noch nicht. #sprecher:ambrose #stimmung:lacht
 * [Die hält schon über hundert Jahre. #gedanke]
@@ -545,7 +545,7 @@ Ich wohne in einem Brett. Ich sollte der Letzte sein, der sich über ihre Wohnun
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. Ein Bäcker, ein Postamt, ein Plattenladen. Hier hat die Stadt ihr altes Gesicht aufgehoben. #sprecher:ambrose #stimmung:froh
+Ah. Ein Postamt, ein Feinkostladen, ein Plattenladen. Hier hat die Stadt ihr altes Gesicht aufgehoben. #sprecher:ambrose #stimmung:froh #schwenk:49,19
 Zum ersten Mal seit der gläsernen Brücke weiß ich, wo ich bin. #sprecher:ambrose #stimmung:laechelt
 * [Hier ist es gemütlicher. #gedanke]
     Gemütlich heißt: Jemand hat Fehler gemacht und sie stehen lassen. Schiefe Türen, krumme Gassen. #sprecher:ambrose #stimmung:laechelt
@@ -790,8 +790,8 @@ Unten Sand, hier schon Erde. Wir wechseln die Jahreszeit zu Fuß. #sprecher:ambr
 
 === blick_hochebene_felsentuerme_pferde ===
 {ambroseFehlt(): -> END}
-Türme aus rotem Stein, und keiner hat sie je gezogen. Das größte Brett, das ich je sah. #sprecher:ambrose #stimmung:ueberrascht
-Und endlich Pferde! Ich dachte schon, ihr hättet sie alle abgeschafft. #sprecher:ambrose #stimmung:froh
+Endlich Pferde! Ich dachte schon, ihr hättet sie alle abgeschafft. #sprecher:ambrose #stimmung:froh #schwenk:64,18
+Und dort drüben Türme aus rotem Stein, und keiner hat sie je gezogen. Das größte Brett, das ich je sah. #sprecher:ambrose #stimmung:ueberrascht #schwenk:88,19
 * [Die Türme stehen aber schlecht. #gedanke]
     Jeder steht dem anderen im Weg. Aber sie stehen seit Ewigkeiten und beschweren sich nicht. #sprecher:ambrose #stimmung:lacht
 * [Kannst du reiten? #gedanke]
@@ -802,7 +802,7 @@ Und endlich Pferde! Ich dachte schon, ihr hättet sie alle abgeschafft. #spreche
 
 === blick_hochebene_schule_schulbus ===
 {ambroseFehlt(): -> END}
-Eine Schule mitten im Nichts, und ein gelber Wagen bringt die Kinder von überall her. #sprecher:ambrose #stimmung:ueberrascht
+Eine Schule mitten im Nichts, und an diesem Schild hält ein gelber Wagen, der die Kinder von überall her bringt. #sprecher:ambrose #stimmung:ueberrascht
 Zu meiner Zeit ging man eine Stunde zu Fuß oder blieb dumm. Die meisten gingen. #sprecher:ambrose #stimmung:laechelt
 * [Ich würde auch lieber Bus fahren. #gedanke]
     Natürlich. Aber wer geht, kann unterwegs eine Stellung im Kopf drehen. #sprecher:ambrose #stimmung:laechelt
@@ -963,7 +963,7 @@ Und am Abend ein Feuer. Am Feuer wurden die besten Partien erzählt, lange bevor
 
 === blick_wegPinewoodGhost_canyonrand_kletterer ===
 {ambroseFehlt(): -> END}
-Dort hängt ein Seil in der Felswand. Da steigen Leute hinauf. Freiwillig, an einem Faden! #sprecher:ambrose #stimmung:ueberrascht
+Dort hängt ein Seil in der Felswand. Da steigen Leute hinauf. Freiwillig, an einem Faden! #sprecher:ambrose #stimmung:ueberrascht #schwenk:79,18
 Und ich dachte, ich sei am Brett waghalsig gewesen. #sprecher:ambrose #stimmung:lacht
 * [Das nennt man Klettern. #gedanke]
     Das nennt man Leichtsinn mit Ausrüstung. Aber ich sehe gern zu, das gebe ich zu. #sprecher:ambrose #stimmung:lacht
@@ -1234,7 +1234,7 @@ Mein Vater hätte ihn aufgeschraubt, um nachzusehen, wo das Klavier steckt. #spr
 
 === blick_siliconBay_hafen_faehre ===
 {ambroseFehlt(): -> END}
-Die Fähre dort: kein Schaufelrad, kein Kessel, kein Heizer mit schwarzem Gesicht. Sie brummt nur und fährt. #sprecher:ambrose #stimmung:nachdenklich
+Die Fähre dort: kein Schaufelrad, kein Kessel, kein Heizer mit schwarzem Gesicht. Sie brummt nur und fährt. #sprecher:ambrose #stimmung:nachdenklich #schwenk:41,34
 Ein Dampfer hat geschnauft wie ein Tier. Man wusste, dass er sich anstrengt. Das hier ist höflicher, aber ich traue ihm weniger. #sprecher:ambrose #stimmung:laechelt
 * [Dafür ist sie pünktlich. #gedanke]
     Pünktlich. Ein Dampfer kam, wenn der Fluss es erlaubte. Man lernte Geduld oder Kartenspielen. #sprecher:ambrose #stimmung:lacht

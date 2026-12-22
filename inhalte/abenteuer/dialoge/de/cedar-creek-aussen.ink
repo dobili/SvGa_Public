@@ -22,6 +22,9 @@ EXTERNAL oeffneLaden(laden)
 
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR ketteringAGesehen = false
+VAR zwillingeAGesehen = false
 VAR arenaGesehen = false
 VAR begleiter = ""
 VAR rivalin = false
@@ -543,6 +546,17 @@ Erst als {rv_er} wieder auf das Tablet sieht, hörst du Ambrose wieder. #spreche
 === function junoDabei() ===
 ~ return begleiter == "juno" or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
 
+// Bahnsteig (Hauptchat, 22.12.2026): Von Riverton fährt der Zug hierher, jetzt auch zurück, sobald
+// man einmal dort war (orte.json zugRiverton); der erste Weg bleibt zu Fuß. Der Text behauptet keinen Zug im Bild.
+=== zug_riverton ===
+Am Fahrplan: Cedar Creek bis Riverton. Der nächste Zug kommt gleich. #sprecher:erzaehler
+* [Nach Riverton fahren]
+    {junoDabei():Ihr steigt|Du steigst} ein, und der Zug ruckelt los. Draußen ziehen Zedern, der Bahndamm und Felder vorbei. #sprecher:erzaehler #szenenbild:zugRegen
+    ~ reise("riverton.aussen", "bahnhof")
+    -> END
+* [Noch bleiben]
+    -> END
+
 === bus_zurueck ===
 {
 - not ankunftCedarCreekGesehen: -> ankunft
@@ -736,9 +750,14 @@ Sag dem Mann im Museum, die Linie fährt noch. #sprecher:kettering #stimmung:lae
 -> bus_zurueck.wahl
 
 === kettering_a ===
-Der Busfahrer hat die Mütze in den Nacken geschoben. #sprecher:erzaehler #gehe:held>kettering
-Einunddreißig Jahre fahr ich diese Strecke. Jede Kurve hat einen Namen. #sprecher:kettering #stimmung:laechelt
-Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
+{ketteringAGesehen:
+    Na, viertes Brett? Der Bus wartet, ich auch. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+- else:
+    ~ ketteringAGesehen = true
+    Der Busfahrer hat die Mütze in den Nacken geschoben. #sprecher:erzaehler #gehe:held>kettering
+    Einunddreißig Jahre fahr ich diese Strecke. Jede Kurve hat einen Namen. #sprecher:kettering #stimmung:laechelt
+    Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
+}
 + [„Welche Kurve ist die schönste?“]
     Die Witwe. Nach der sieht man den Wasserfall. #sprecher:kettering #stimmung:laechelt
 + [„Wird es nicht langweilig?“]
@@ -781,6 +800,12 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
 }
 
 === zwillinge_a ===
+{zwillingeAGesehen:
+    Die Zwillinge halten sich wieder die Türme hin. Keiner hat gezogen. #sprecher:erzaehler
+    Er guckt immer noch. #sprecher:ivy #stimmung:lacht
+    -> END
+}
+~ zwillingeAGesehen = true
 // Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
 Die Zwillinge stehen noch auf dem Gehweg. Jetzt hat jeder einen Turm in der Faust. #sprecher:erzaehler
 Diesmal guck ich die ganze Zeit. #sprecher:jonah #stimmung:nachdenklich

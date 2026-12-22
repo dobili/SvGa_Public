@@ -1371,9 +1371,9 @@
         "wann": "tag",
         "von": "19,22",
         "bis": "19,47",
-        "weg": "19,22 42,22 42,47 19,47",
+        "weg": "19,22 41,22 41,47 19,47",
         "wegart": "runde",
-        "halt": "42,22:4 19,47:4",
+        "halt": "41,22:4 19,47:4",
         "sagt": "statist.siliconBay.altstadt.feuerwehrmann"
       }
     },
@@ -1470,12 +1470,12 @@
     {
       "name": "kind2",
       "typ": "statist",
-      "feld": [42, 52],
+      "feld": [42, 53],
       "eigenschaften": {
         "tun": "rollt einen Ball über den Rasen",
         "wann": "kinder",
-        "von": "41,53",
-        "bis": "44,53"
+        "von": "41,54",
+        "bis": "44,54"
       }
     }
   ],

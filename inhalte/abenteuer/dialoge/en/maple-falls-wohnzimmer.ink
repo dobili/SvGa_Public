@@ -24,6 +24,8 @@ VAR ankunftGesehen = false
 VAR ersterAbendGesehen = false
 VAR ersteNachtGesehen = false
 VAR aufbruchGesehen = false
+// Mama weiß vom Fußweg am Freitag, {held} hat aber noch nicht geschlafen (aufbruch, 22.12.2026).
+VAR aufbruchBesprochen = false
 VAR kenntHale = false
 VAR ausgangMapleFallsErsteLektion = ""
 VAR ersteLektionBesprochen = false
@@ -116,6 +118,7 @@ VAR lilyGetroffen = false
     Done up there? The pizza's getting cold, but it's got a few minutes left. #sprecher:mutter #stimmung:laechelt
     -> END
 - ersteLektionBesprochen and not ersterAbendGesehen: -> erster_abend
+- aufbruchBesprochen and not aufbruchGesehen: -> aufbruch_bereit
 - kenntHale and nadelMapleFalls > 0 and not aufbruchGesehen: -> aufbruch
 - studientageGesehen and not joeAngerufen: -> joe_ruft_an_zuhause
 - einladungGesehen and not weihnachtenGesehen: -> weihnachten_zuhause
@@ -165,7 +168,7 @@ Down in the living room Mom stands between the boxes, looking for the screws for
 ~ setzeSzene("akt1.ankunft")
 // Erstspieler-Durchgang 20.11.2026: kürzer bis zum ersten Schritt; Sofa und Rauschen erzählt schon die Einleitung.
 By evening the moving truck is gone. Boxes everywhere, the light falling in long, dusty stripes. #sprecher:erzaehler #musik:aus #bild:einzug_wohnzimmer #uhr:abend #schwenk:mf4KartonStapel
-Most of the boxes have just one name on them, yours or hers. #sprecher:erzaehler #bild:aus
+Most of the boxes have just one name on them, yours or hers. #sprecher:erzaehler #bild:aus #schwenk:mutter
 Anything with just one name on it goes in the living room. #sprecher:mutter #stimmung:muede #schwenk:mutter
 Hear that? The waterfall. That's where the name comes from. #sprecher:mutter #stimmung:laechelt
 You get used to it, the realtor says. After a week you don't hear it anymore. #sprecher:mutter #stimmung:nachdenklich
@@ -251,7 +254,11 @@ That night, when the house is quiet, you can't sleep. The board is waiting upsta
 === aufbruch ===
 // Szene 13 nach dem Roman, Kapitel 10 (zu Fuß mit Juno, Nacht im Lesesaal; Entscheidung 13.11.2026)
 // und der Dialogprüfung (Szene 13, ohne Nummer). Der Schulbus mit dem Team fährt am Samstag.
-~ aufbruchGesehen = true
+// Übergänge Akt 1 (Autor, 22.12.2026): Bis zum Freitagmorgen fehlte der Abend, Juno stand gleich danach
+// am Park. {held} packt den Rucksack (oder erledigt vorher noch etwas), und die Nacht vergeht unter zwei
+// Bildern. aufbruchGesehen kommt deshalb erst am Morgen (aufbruch_morgen); aufbruchBesprochen heißt:
+// Mama weiß Bescheid.
+~ aufbruchBesprochen = true
 Coach Delgado called. You're playing in Cedar Creek on Saturday? #sprecher:mutter #stimmung:laechelt
 * [“Juno and I are going Friday already. On foot.”]
     On foot. #sprecher:mutter #stimmung:ueberrascht
@@ -271,7 +278,26 @@ Don't lose the board. #sprecher:mutter #stimmung:froh
 * [“How do you know I'm taking it?”]
     You've been carrying it around for days. Like a pet. #sprecher:mutter #stimmung:lacht
 * [“Promise.”]
-- Juno is waiting at the park, where the country road begins. #sprecher:erzaehler
+- Don't stay up too late. Tomorrow morning Juno will be at the park, where the country road begins. #sprecher:mutter #stimmung:laechelt
+-> aufbruch_abend
+
+// Wer noch etwas vorhatte: Mama fragt nur kurz, bis {held} schlafen geht.
+=== aufbruch_bereit ===
+All done? Then get your things together. #sprecher:mutter #stimmung:laechelt
+-> aufbruch_abend
+
+=== aufbruch_abend ===
+* [Pack your backpack and go to bed]
+    -> aufbruch_morgen
+* [“There's something I want to do first.”]
+    -> END
+
+=== aufbruch_morgen ===
+You wrap the board in its towel and slide it down to the very bottom of the backpack. The sandwiches go on top. #sprecher:erzaehler #szenenbild:brueckeRucksackAbend #uhr:nacht #licht:nacht
+Downstairs, Mom is still clattering with the dishes. Then it goes dark down there, too. #sprecher:erzaehler
+On Friday the kitchen smells of toast. Mom already has her coat on and holds out an apple to you. #sprecher:erzaehler #szenenbild:brueckeFreitagMorgen #uhr:morgen #licht:tag
+~ aufbruchGesehen = true
+At the park, where the country road to Cedar Creek begins, Juno is waiting. #sprecher:erzaehler #szenenbild:aus
 -> END
 
 === mama_foto ===
@@ -535,6 +561,8 @@ People are afraid of other people, of debts, of the dentist. But of a town. #spr
 - Not to the tournament, you say. That is a distinction lawyers make. #sprecher:ambrose #stimmung:laechelt
 He doesn't sound reproachful. He sounds curious. #sprecher:erzaehler
 For the first time since Riverton, something interests him more than the tables. #sprecher:erzaehler
+// Der Weg (Entscheidung des Autors, 22.12.2026): Wer gleich loslief, ging zehn Karten zu Fuß.
+There is still time until Saturday. Juno will surely know how to get to Ironwood. #sprecher:erzaehler
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).

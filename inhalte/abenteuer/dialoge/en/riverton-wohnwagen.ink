@@ -90,6 +90,7 @@ Four boards. Then they need you. #sprecher:ambrose #stimmung:nachdenklich
 === heimfahrt ===
 * [Take the evening train home]
     The train rattles through the dark. Juno falls asleep after two stops, her head against the window. #sprecher:erzaehler #szenenbild:nachtzug #uhr:abend
+    Cedar Creek is the end of the line. The last bus takes you home. #sprecher:erzaehler
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Stay in Riverton a while longer]

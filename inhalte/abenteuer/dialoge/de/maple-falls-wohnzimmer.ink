@@ -24,6 +24,8 @@ VAR ankunftGesehen = false
 VAR ersterAbendGesehen = false
 VAR ersteNachtGesehen = false
 VAR aufbruchGesehen = false
+// Mama weiß vom Fußweg am Freitag, {held} hat aber noch nicht geschlafen (aufbruch, 22.12.2026).
+VAR aufbruchBesprochen = false
 VAR kenntHale = false
 VAR ausgangMapleFallsErsteLektion = ""
 VAR ersteLektionBesprochen = false
@@ -119,6 +121,7 @@ VAR lilyGetroffen = false
     Bist du oben fertig? Die Pizza wird kalt, aber ein paar Minuten hat sie noch. #sprecher:mutter #stimmung:laechelt
     -> END
 - ersteLektionBesprochen and not ersterAbendGesehen: -> erster_abend
+- aufbruchBesprochen and not aufbruchGesehen: -> aufbruch_bereit
 - kenntHale and nadelMapleFalls > 0 and not aufbruchGesehen: -> aufbruch
 - studientageGesehen and not joeAngerufen: -> joe_ruft_an_zuhause
 - einladungGesehen and not weihnachtenGesehen: -> weihnachten_zuhause
@@ -168,7 +171,7 @@ Unten im Wohnzimmer steht Mama zwischen den Kartons und sucht die Schrauben für
 ~ setzeSzene("akt1.ankunft")
 // Erstspieler-Durchgang 20.11.2026: kürzer bis zum ersten Schritt; Sofa und Rauschen erzählt schon die Einleitung.
 Am Abend ist der Umzugswagen weg. Kartons überall, das Licht fällt in langen staubigen Streifen. #sprecher:erzaehler #musik:aus #bild:einzug_wohnzimmer #uhr:abend #schwenk:mf4KartonStapel
-Auf den meisten Kartons steht nur ein Name, deiner oder ihrer. #sprecher:erzaehler #bild:aus
+Auf den meisten Kartons steht nur ein Name, deiner oder ihrer. #sprecher:erzaehler #bild:aus #schwenk:mutter
 Alles, wo nur ein Name draufsteht, ins Wohnzimmer. #sprecher:mutter #stimmung:muede #schwenk:mutter
 Hörst du das? Der Wasserfall. Daher der Name. #sprecher:mutter #stimmung:laechelt
 Man gewöhnt sich dran, sagt die Maklerin. Nach einer Woche hört man ihn nicht mehr. #sprecher:mutter #stimmung:nachdenklich
@@ -254,7 +257,11 @@ In der Nacht, als das Haus still ist, kannst du nicht schlafen. Das Brett wartet
 === aufbruch ===
 // Szene 13 nach dem Roman, Kapitel 10 (zu Fuß mit Juno, Nacht im Lesesaal; Entscheidung 13.11.2026)
 // und der Dialogprüfung (Szene 13, ohne Nummer). Der Schulbus mit dem Team fährt am Samstag.
-~ aufbruchGesehen = true
+// Übergänge Akt 1 (Autor, 22.12.2026): Bis zum Freitagmorgen fehlte der Abend, Juno stand gleich danach
+// am Park. {held} packt den Rucksack (oder erledigt vorher noch etwas), und die Nacht vergeht unter zwei
+// Bildern. aufbruchGesehen kommt deshalb erst am Morgen (aufbruch_morgen); aufbruchBesprochen heißt:
+// Mama weiß Bescheid.
+~ aufbruchBesprochen = true
 Coach Delgado hat angerufen. Ihr spielt Samstag in Cedar Creek? #sprecher:mutter #stimmung:laechelt
 * [„Juno und ich gehen Freitag schon. Zu Fuß.“]
     Zu Fuß. #sprecher:mutter #stimmung:ueberrascht
@@ -275,7 +282,26 @@ Brett nicht verlieren. #sprecher:mutter #stimmung:froh
 * [„Woher weißt du, dass ich es mitnehme?“]
     Du trägst es seit Tagen herum. Wie ein Haustier. #sprecher:mutter #stimmung:lacht
 * [„Versprochen.“]
-- Juno wartet am Park, wo die Landstraße beginnt. #sprecher:erzaehler
+- Geh nicht zu spät ins Bett. Morgen früh steht Juno am Park, wo die Landstraße beginnt. #sprecher:mutter #stimmung:laechelt
+-> aufbruch_abend
+
+// Wer noch etwas vorhatte: Mama fragt nur kurz, bis {held} schlafen geht.
+=== aufbruch_bereit ===
+Alles erledigt? Dann pack deine Sachen. #sprecher:mutter #stimmung:laechelt
+-> aufbruch_abend
+
+=== aufbruch_abend ===
+* [Rucksack packen und schlafen gehen]
+    -> aufbruch_morgen
+* [„Ich hab vorher noch was vor.“]
+    -> END
+
+=== aufbruch_morgen ===
+Du wickelst das Brett in sein Handtuch und schiebst es ganz unten in den Rucksack. Die Brote kommen obendrauf. #sprecher:erzaehler #szenenbild:brueckeRucksackAbend #uhr:nacht #licht:nacht
+Unten klappert Mama noch mit dem Geschirr. Dann wird es auch dort dunkel. #sprecher:erzaehler
+Am Freitag riecht die Küche nach Toast. Mama hat den Mantel schon an und hält dir einen Apfel hin. #sprecher:erzaehler #szenenbild:brueckeFreitagMorgen #uhr:morgen #licht:tag
+~ aufbruchGesehen = true
+Am Park, wo die Landstraße nach Cedar Creek beginnt, wartet Juno. #sprecher:erzaehler #szenenbild:aus
 -> END
 
 === mama_foto ===
@@ -556,6 +582,8 @@ Vor Menschen hat man Angst, vor Schulden, vor dem Zahnarzt. Aber vor einer Stadt
 - Nicht zum Turnier, sagst du. Das ist eine Unterscheidung, die Advokaten machen. #sprecher:ambrose #stimmung:laechelt
 Er klingt nicht tadelnd. Er klingt neugierig. #sprecher:erzaehler
 Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprecher:erzaehler
+// Der Weg (Entscheidung des Autors, 22.12.2026): Wer gleich loslief, ging zehn Karten zu Fuß.
+Bis Samstag ist noch Zeit. Juno weiß bestimmt, wie man nach Ironwood kommt. #sprecher:erzaehler
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).

@@ -18,6 +18,8 @@ EXTERNAL gibFund(kennung)
 
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR endeAkt1Gesehen = false
+// Aus cedar-creek-bibliothek.ink: die Nacht vor dem Auswärtsspiel, danach ist Samstag.
+VAR nachtImLesesaal = false
 VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
 VAR ankunftSummitGesehen = false
@@ -149,6 +151,9 @@ Es fehlt ein Bauer. #sprecher:ambrose #stimmung:lacht
     -> END
 - not parkbankBrettGefunden: -> parkbank_fund
 - not parkbankRaetselBestanden: -> parkbank_raetsel
+- not abernathyBrief:
+    Die Bank ist leer. Das grüne Brett hast du eingesteckt, für Mr. Abernathy. #sprecher:erzaehler
+    -> END
 - else:
     Auf der Bank liegt nichts mehr. Mr. Abernathy hat sein Brett wieder. #sprecher:erzaehler
     -> END
@@ -369,6 +374,11 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 - not ankunftCedarCreekGesehen:
     Am Fahrplan ein Zettel: „Mr. Kettering fährt nach Cedar Creek nur samstags.“ #sprecher:erzaehler
     {begleiter == "juno":Juno ist schon bei dir. Zu Fuß, am Fluss entlang.|Juno wartet an der Landstraße. Zu Fuß, am Fluss entlang.} #sprecher:erzaehler
+    -> END
+// Probelauf Akt 1 (22.12.2026): Am Freitag nach der ersten Ankunft zurückgelaufen, fuhr der Bus doch.
+- not (nachtImLesesaal or endeAkt1Gesehen):
+    Am Fahrplan ein Zettel: „Mr. Kettering fährt nach Cedar Creek nur samstags.“ #sprecher:erzaehler
+    Heute ist Freitag. Zurück geht es wieder zu Fuß, am Fluss entlang. #sprecher:erzaehler
     -> END
 - else:
     Der Bus nach Cedar Creek biegt gerade um die Ecke zur Haltestelle. Der Fahrer nickt dir zu. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft

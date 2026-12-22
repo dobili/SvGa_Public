@@ -1,5 +1,52 @@
 [
   {
+    "fund": "5 Zwillinge drinnen",
+    "knoten": "cedar-creek-bibliothek.zwillinge",
+    "sagt": ["flüstern um die Wette"],
+    "sagt_nicht": ["draußen"]
+  },
+  {
+    "fund": "8 Diner nach Mamas Partie",
+    "knoten": "maple-falls-wohnzimmer.mutter",
+    "vars": {
+      "ankunftGesehen": true,
+      "joGetroffen": true,
+      "mamaSpielt": true,
+      "abschiedGesehen": true,
+      "nadelRiverton": 1,
+      "ankunftIronwoodGesehen": true,
+      "fotoGefunden": true,
+      "mamaFotoGesehen": true,
+      "mamaInKantine": true,
+      "ersteLektionBesprochen": true,
+      "ersterAbendGesehen": true,
+      "aufbruchGesehen": true
+    },
+    "sagt_nicht": ["Diner?"]
+  },
+  {
+    "fund": "9 Bank vor der Rückgabe",
+    "knoten": "maple-falls-park.parkbank",
+    "vars": {
+      "abernathyGetroffen": true,
+      "parkbankBrettGefunden": true,
+      "parkbankRaetselBestanden": true
+    },
+    "sagt": ["eingesteckt"],
+    "sagt_nicht": ["hat sein Brett wieder"]
+  },
+  {
+    "fund": "9 Bank nach der Rückgabe",
+    "knoten": "maple-falls-park.parkbank",
+    "vars": {
+      "abernathyGetroffen": true,
+      "parkbankBrettGefunden": true,
+      "parkbankRaetselBestanden": true,
+      "abernathyBrief": true
+    },
+    "sagt": ["hat sein Brett wieder"]
+  },
+  {
     "fund": "13a Zedernwald allein",
     "knoten": "cedar-creek-aussen.zedernwald",
     "vars": {
@@ -80,6 +127,26 @@
     },
     "sagt": ["wenn du gehst"],
     "sagt_nicht": ["wenn ihr geht"]
+  },
+  {
+    "fund": "15 Bus am Freitag",
+    "knoten": "maple-falls-park.bushaltestelle",
+    "vars": {
+      "aufbruchGesehen": true,
+      "ankunftCedarCreekGesehen": true
+    },
+    "sagt": ["nur samstags"],
+    "sagt_nicht": ["biegt gerade um die Ecke"]
+  },
+  {
+    "fund": "15 Bus am Samstag",
+    "knoten": "maple-falls-park.bushaltestelle",
+    "vars": {
+      "aufbruchGesehen": true,
+      "ankunftCedarCreekGesehen": true,
+      "nachtImLesesaal": true
+    },
+    "sagt": ["biegt gerade um die Ecke"]
   },
   {
     "fund": "17 Ambrose an der Haltestelle",

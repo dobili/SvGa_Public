@@ -479,7 +479,7 @@ Dex kommt, Juno kommt, Mrs. Okafor passt auf. Kommst du auch? #sprecher:mae #sti
 - nadelIronwood > 0: -> zwillinge_d
 - nadelRiverton > 0: -> zwillinge_c
 - else:
-    Die Zwillinge sitzen draußen auf der Treppe. Hier drinnen ist es still. #sprecher:erzaehler
+    Die Zwillinge flüstern um die Wette, wer leiser flüstern kann. Keiner gibt auf. #sprecher:erzaehler
     -> END
 }
 

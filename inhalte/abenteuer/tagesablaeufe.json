@@ -4230,6 +4230,12 @@
     "lily": {
       "ort": "mapleFalls",
       "kind": true,
+      "fest_auf": [
+        {
+          "wenn": "dinerLilyOffen und nicht dinerLos und nicht lilyKreideGesehen und nicht mamaSpielt und stunde >= 7 und stunde < 18",
+          "karte": "mapleFalls.aussen"
+        }
+      ],
       "bloecke": [
         {
           "art": "arbeit",
@@ -4731,7 +4737,7 @@
         }
       ],
       "questorte": ["mapleFalls.wohnzimmer"],
-      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen) oder (dinerLilyOffen und nicht dinerLos) oder (epilogGesehen und nicht postGesehen)"
+      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen und nicht mamaSpielt) oder (dinerLilyOffen und nicht dinerLos und nicht mamaSpielt) oder (epilogGesehen und nicht postGesehen)"
     },
     "ngata": {
       "ort": "sternwarte",

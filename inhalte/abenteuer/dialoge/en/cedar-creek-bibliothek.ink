@@ -468,7 +468,7 @@ Dex is coming, Juno's coming, Mrs. Okafor is keeping an eye on us. Are you comin
 - nadelIronwood > 0: -> zwillinge_d
 - nadelRiverton > 0: -> zwillinge_c
 - else:
-    The twins are sitting outside on the steps. In here it's quiet. #sprecher:erzaehler
+    The twins are having a contest to see who can whisper more quietly. Neither gives in. #sprecher:erzaehler
     -> END
 }
 

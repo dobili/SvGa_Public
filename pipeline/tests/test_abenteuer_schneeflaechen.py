@@ -8,11 +8,26 @@ Die Flächen liegen im Bild, und das Giebeldreieck wird richtig ausgeschnitten.
 import json
 
 from pipeline.abenteuer import schneeflaechen_bau as B
-from pipeline.abenteuer.schneeflaechen_bau import gebaeude_ohne_dach, katalog, ohne, ohne_giebel
+from pipeline.abenteuer.schneeflaechen_bau import (
+    gebaeude_ohne_dach,
+    katalog,
+    ohne,
+    ohne_giebel,
+    winterkarten,
+)
 
 
 def test_jedes_gebaeude_im_winter_hat_dach_oder_schneeflaechen():
     assert gebaeude_ohne_dach() == []
+
+
+def test_winterkarten_kommen_aus_orte_json():
+    """Fund D11 (22.12.2026): Eine feste Liste kannte Summit City und die Hochebene nicht. Jede Fassung einer
+    Karte mit Schnee zählt, Karten mit mildem Winter nicht."""
+    karten = winterkarten()
+    for szene in ("summit-city-aussen", "hochebene-schule-vor-diplom", "riverton-aussen-nachspiel"):
+        assert szene in karten
+    assert "weg-cedar-riverton-bahndamm" not in karten
 
 
 def test_schneeflaechen_liegen_im_bild():

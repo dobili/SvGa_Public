@@ -339,7 +339,7 @@ export class Verkehrsschicht {
     for (const b of d.bilder) {
       const r = b.getBounds();
       const bild = { links: r.left, oben: r.top, rechts: r.right, unten: r.bottom };
-      const tiefe = tiefeUnterBrueckeBild(this.bruecken, bild, b.depth);
+      const tiefe = tiefeUnterBrueckeBild(this.bruecken, bild, b.depth, this.kachel);
       if (tiefe !== null) b.setDepth(tiefe);
     }
   }

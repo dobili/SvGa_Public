@@ -3,7 +3,7 @@
  * 11.12.2026): Lesen der Tag-Formen und Türfelder rechts zur Fahrtrichtung.
  */
 import { describe, expect, it } from "vitest";
-import { fahrzeugauftrag, feldNaheTuer, tuerfelder } from "./fahrzeugauftrag";
+import { fahrzeugauftrag, feldNaheTuer, freieTuerfelder, tuerfelder } from "./fahrzeugauftrag";
 import type { Fahrzeug } from "./verkehr";
 import type { Route } from "./verkehrsroute";
 
@@ -151,6 +151,27 @@ describe("Story-Fahrten: Türfelder", () => {
     ]);
     // Hinter dem Gleis begehbarer Sand: trotzdem am Zugende auf dem Bahnsteig, nicht hinter dem Zug.
     expect(tuerfelder(zug, 1, () => true, { x: 27, y: 2 }, zugDrin)).toEqual([{ x: 12, y: 3 }]);
+  });
+  it("steht jemand an der Tür (Mama in Ironwood), rückt sie am Wagen entlang und bleibt am Gehweg", () => {
+    const f = fahrzeug(
+      route([
+        { x: 84, y: 29 },
+        { x: -4, y: 29 },
+      ]),
+      71,
+    );
+    const alles = () => true;
+    const nie = () => false;
+    const gewoehnlich = tuerfelder(f, 2, alles);
+    expect(gewoehnlich.every((t) => t.y === 28)).toBe(true);
+    const mama = gewoehnlich[0];
+    const besetzt = (x: number, y: number) => x === mama?.x && y === mama.y;
+    const frei = freieTuerfelder(f, 2, alles, undefined, nie, besetzt);
+    expect(frei.every((t) => t.y === 28 && !besetzt(t.x, t.y))).toBe(true);
+    // Niemand an der Tür oder kein Platz auf der Seite: die gewöhnliche Tür.
+    expect(freieTuerfelder(f, 2, alles, undefined, nie, nie)).toEqual(gewoehnlich);
+    const alleBesetzt = (_x: number, y: number) => y <= 28;
+    expect(freieTuerfelder(f, 2, alles, undefined, nie, alleBesetzt)).toEqual(gewoehnlich);
   });
 });
 

@@ -4341,6 +4341,17 @@
       "kind": false,
       "questorte": ["capitalArena.halle"],
       "festhalten": "regel1",
+      "fest_auf": [
+        {
+          "wenn": "epilogGesehen und nicht kellerclubFertig",
+          "karte": "siliconBay.kellerclub"
+        },
+        {
+          "wenn": "epilogGesehen und stunde >= 9 und stunde < 18",
+          "karte": "siliconBay.akademie"
+        },
+        { "wenn": "epilogGesehen", "karte": "siliconBay.kellerclub" }
+      ],
       "bloecke": [
         {
           "art": "zuhause",

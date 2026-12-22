@@ -146,7 +146,10 @@ function zielobjekte(welt, st, gilt) {
     if (e.art === "partie") ziele.add(name(u.gegner[e.begegnung]));
     for (const n of u.dialogfiguren[e.knoten] || []) ziele.add(n);
   }
-  if (laufend.length === 0) for (const z of LUECKENZIELE) ziele.add(z);
+  // Wie oberwelt/wasjetzt.ts nur bis zum Beitritt zum Schachteam; danach stünde Juno in jeder Lücke
+  // zwischen zwei Quests vor der Schule und im Club zugleich fest.
+  if (laufend.length === 0 && !st.vars.clubBeigetreten)
+    for (const z of LUECKENZIELE) ziele.add(z);
   return ziele;
 }
 

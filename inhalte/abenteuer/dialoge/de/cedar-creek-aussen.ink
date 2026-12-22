@@ -45,6 +45,10 @@ VAR ausgangCedarCreekRosaDuell = ""
 VAR victorCedarCreekGesehen = false
 VAR nadelCedarCreek = 0
 VAR endeAkt1Gesehen = false
+// Nur gelesen (junoDabei): wann Juno wieder mitgeht.
+VAR junoHeimGesehen = false
+VAR highwayAufbruchGesehen = false
+VAR ankunftSummitGesehen = false
 // Das Gespräch begann von selbst: eine Figur sprach an (regeln/ansprechen.ts) oder ein Auslöser im
 // Vorbeigehen (regeln/ortsvorbei.ts, der Steg am Abend, 30.11.2026).
 VAR angesprochen = false
@@ -317,12 +321,14 @@ Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht
 === ende_akt1_bus ===
 // Gehdauer (gehdauer.py, 3.12.2026): Der Weg zum Bus ist lang; die nächste Zeile legt das Szenenbild
 // der Fahrt darüber, also wartet der Dialog nicht auf den Weg (`>nebenbei`).
-// Juno fährt mit im Bus; zu Hause steht sie wieder an ihren Plätzen (regeln/gefolge.ts).
-~ begleiter = ""
-Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+// Befund des Autors (22.12.2026): Juno will mit {held} nach Riverton, stand aber nach der Fahrt wieder am
+// Schachclub, und {held} ging allein bis Cedar Creek. Jetzt geht sie ab der Haltestelle durchgehend mit;
+// `begleiter` endet erst mit der Ankunft in Riverton (riverton-aussen.ink, dort gilt orte.json).
+~ begleiter = "juno"
+Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #schwenk:bushaltestelle #figur:kettering:aus #fahrzeug:bus>ankunft
 // Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
 // der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
-Ihr steigt ein. Mr. Kettering schließt die Tür hinter euch. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
+Ihr steigt ein. Der Coach und Sam sitzen schon drin. Mr. Kettering schließt die Tür hinter euch. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,juno
 Die Witwe. – Der Hühnerstall. – Achtung, der lange Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen #szenenbild:busfahrt
 Sam schläft nach der dritten Kurve ein, den Kopf auf dem Schachkoffer. #sprecher:erzaehler
 Vorn rechnet der Coach etwas auf einem Spielbericht. Keine Schachaufgabe: Zahlen mit Dollarzeichen. #sprecher:erzaehler
@@ -346,7 +352,7 @@ Später, denkst du. Aber nicht mehr lange. #sprecher:erzaehler
 Seit dem Clubkampf sind Wochen vergangen. Der September ist vergangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-Es ist Oktober geworden. Heute ist schulfrei. Juno wartet in Cedar Creek am Steg, wo der Waldweg nach Riverton anfängt. #sprecher:erzaehler #uhr:morgen #licht:tag
+Es ist Oktober geworden. Heute ist schulfrei, und Juno steht mit gepacktem Rucksack neben dir an der Haltestelle. Der Waldweg nach Riverton fängt am Steg in Cedar Creek an. #sprecher:erzaehler #uhr:morgen #licht:tag
 // Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.
 ~ reise("mapleFalls.park", "bushaltestelle")
 -> END
@@ -528,6 +534,11 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
 
 // ---------------------------------------------------------------- Rückfahrt
 
+// Geht Juno gerade mit {held}? Bis Riverton über `begleiter`, danach wie in orte.json (cedarCreek.begleiter).
+// Wer mitgeht, steigt sichtbar mit ein (Befund des Autors, 22.12.2026).
+=== function junoDabei() ===
+~ return begleiter == "juno" or (endeAkt1Gesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
+
 === bus_zurueck ===
 {
 - not ankunftCedarCreekGesehen: -> ankunft
@@ -562,7 +573,12 @@ Auf dem Fahrplan steht Maple Falls. Der Bus kommt, sobald jemand mitwill. #sprec
     - else:
         Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>ankunft
     }
-    Du steigst ein. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
+    {
+    - junoDabei():
+        Ihr steigt ein. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,juno,kettering
+    - else:
+        Du steigst ein. #sprecher:erzaehler #schwenk:bushaltestelle #fahrzeug:bus>abfahrt:held,kettering
+    }
     Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END

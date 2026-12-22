@@ -31,7 +31,7 @@ VAR varianteKoenigsrennenGelernt = false
 VAR ausgangMapleFallsKoenigsrennen = ""
 VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
-// Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
+// Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Riverton.
 VAR begleiter = ""
 VAR landstrasseMitJuno = false
 VAR patelGetroffen = false
@@ -355,7 +355,12 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     The bus to Cedar Creek is just turning the corner to the stop. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 }
 * [Get on]
-    You get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
+    {
+    - begleiter == "juno":
+        You both get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held,juno
+    - else:
+        You get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
+    }
     The bus pulls away, along the country road to Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
@@ -393,7 +398,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 - not aufbruchGesehen:
     Here begins the country road to Cedar Creek. For today you'd rather stay in town. #sprecher:erzaehler
 - ankunftCedarCreekGesehen:
-    The country road to Cedar Creek. You already know the way. #sprecher:erzaehler
+    The country road to Cedar Creek. You{begleiter == "juno": both} already know the way. #sprecher:erzaehler
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
 // (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
 // Creek. Vorher wartete sie nur im Text, und am Obststand legte sie einen Dollar in die Dose,

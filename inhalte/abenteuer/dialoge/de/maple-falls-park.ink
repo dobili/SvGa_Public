@@ -32,7 +32,7 @@ VAR varianteKoenigsrennenGelernt = false
 VAR ausgangMapleFallsKoenigsrennen = ""
 VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
-// Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
+// Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Riverton.
 VAR begleiter = ""
 VAR landstrasseMitJuno = false
 VAR patelGetroffen = false
@@ -358,7 +358,12 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     Der Bus nach Cedar Creek biegt gerade um die Ecke zur Haltestelle. Der Fahrer nickt dir zu. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 }
 * [Einsteigen]
-    Du steigst ein. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
+    {
+    - begleiter == "juno":
+        Ihr steigt ein. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held,juno
+    - else:
+        Du steigst ein. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
+    }
     Der Bus fährt los, die Landstraße entlang nach Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
@@ -396,7 +401,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 - not aufbruchGesehen:
     Hier beginnt die Landstraße nach Cedar Creek. Für heute bleibst du lieber in der Stadt. #sprecher:erzaehler
 - ankunftCedarCreekGesehen:
-    Die Landstraße nach Cedar Creek. Du kennst den Weg schon. #sprecher:erzaehler
+    Die Landstraße nach Cedar Creek. {begleiter == "juno":Ihr kennt|Du kennst} den Weg schon. #sprecher:erzaehler
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
 // (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
 // Creek. Vorher wartete sie nur im Text, und am Obststand legte sie einen Dollar in die Dose,

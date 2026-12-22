@@ -11505,8 +11505,8 @@
      "id": 35,
      "name": "fz11TraktorRechts",
      "type": "moebel",
-     "x": 592,
-     "y": 192,
+     "x": 624,
+     "y": 186,
      "width": 80,
      "height": 64,
      "rotation": 0,
@@ -11515,7 +11515,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 248
+       "value": 242
       },
       {
        "name": "kollision",

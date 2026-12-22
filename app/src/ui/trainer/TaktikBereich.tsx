@@ -4,7 +4,7 @@
  * Rolle im Gesamtbild: Trainer „taktik“ (Pflichtenheft 7: „Aufgaben nach Motiv oder gemischt,
  * als Themenblock wie im 30-Minuten-Plan“). Die Aufgaben lädt die Datei taktik.json
  * (daten/trainerdaten.ts); die Runde läuft im gemeinsamen Rundenablauf. Vor dem Start zeigt die
- * Startkarte (TaktikStart.tsx, Entwurf G1 vom 31.10.2026) Quelle („Aus dem Buch“ oder zusätzlich
+ * Startkarte (TaktikStart.tsx, Entwurf G1 vom 31.10.2026) Quelle („Motive des Buches“ oder zusätzlich
  * Lichess, Paket 8), Motiv und Stufe; fällige Wiederholungen beider Quellen kommen in eine Runde.
  * Gamifizierung P5: „Serie ohne Fehler“ (TaktikSerie.tsx) ist ein weiterer Modus der Startkarte.
  * Mit Thema geöffnet („taktik:fesselung“, ui/trainer/trainerthema.ts) ist das Motiv vorgewählt.

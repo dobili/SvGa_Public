@@ -81,12 +81,17 @@ export function vorgewaehltesThema(
   return bekannt !== undefined && (anzahl.get(bekannt) ?? 0) > 0 ? bekannt : "gemischt";
 }
 
+/** Dieser Teil einer Runde ist den Aufgaben des Buches vorbehalten. */
+const BUCHANTEIL = 0.25;
+
 /**
  * Eine Runde Aufgaben zum Thema, leichteste zuerst.
  *
  * Warum: Ein Themenblock wie im 30-Minuten-Plan (Kapitel 12) übt ein Motiv am Stück. Mit
  * gewählter Stufe kommen Aufgaben dieser Stufe; reichen sie nicht, die der Nachbarstufen.
- * Buchaufgaben gehen bei gleicher Stufe vor.
+ * Höchstens ein Viertel der Runde ist Aufgaben aus dem Buch vorbehalten (bei gleicher Stufe),
+ * der Rest kommt aus dem ganzen Bestand. Früher gingen alle Buchaufgaben vor: „gemischt“ zeigte nur
+ * die 37 Aufgaben des Buches, auf Stufe 1 immer dieselben acht (App-Prüfung, 22.12.2026).
  * Ausgabe: höchstens `anzahl` Aufgaben, nach Schwierigkeit sortiert.
  */
 export function taktikrunde(
@@ -101,10 +106,13 @@ export function taktikrunde(
   );
   const abstand = (a: Taktikaufgabe) =>
     wahl.stufe === null ? 0 : Math.abs(a.schwierigkeit - wahl.stufe);
-  const buchZuerst = (a: Taktikaufgabe) => (a.herkunft.quelle === "buch" ? 0 : 1);
-  const auswahl = [...zumThema]
-    .sort((a, b) => abstand(a) - abstand(b) || buchZuerst(a) - buchZuerst(b))
-    .slice(0, anzahl);
+  const nachStufe = [...zumThema].sort((a, b) => abstand(a) - abstand(b));
+  const erste = nachStufe[0];
+  const ausDemBuch = nachStufe
+    .filter((a) => a.herkunft.quelle === "buch" && erste && abstand(a) === abstand(erste))
+    .slice(0, Math.floor(anzahl * BUCHANTEIL));
+  const uebrige = nachStufe.filter((a) => !ausDemBuch.includes(a));
+  const auswahl = [...ausDemBuch, ...uebrige].slice(0, anzahl);
   return auswahl.sort((a, b) => a.schwierigkeit - b.schwierigkeit);
 }
 

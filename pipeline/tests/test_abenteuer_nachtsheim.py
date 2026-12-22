@@ -69,3 +69,11 @@ def test_simulation_laesst_kinder_nachts_fehlen():
     assert {"dex", "mae"} <= set(tag)
     assert not {"dex", "mae"} & set(nacht)
     assert "mae" in einladung and "dex" not in einladung
+
+
+def test_coach_und_sam_folgen_zu_hause_weiter_der_uhr() -> None:
+    """Ihr `wenn` (weg, während das Team in Cedar Creek spielt) hielte sie sonst rund um die Uhr im Club fest."""
+    figuren = _figuren()
+    for kennung in ("mapleFalls.coachDelgado", "mapleFalls.sam"):
+        assert "nachtImLesesaal" in figuren[kennung]["wenn"]
+        assert figuren[kennung]["uhr"] is True

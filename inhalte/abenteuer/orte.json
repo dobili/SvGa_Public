@@ -184,6 +184,7 @@
         },
         {
           "kennung": "mapleFalls.coachDelgado",
+          "uhr": true,
           "name": "figur.coachDelgado.name",
           "sprite": "figuren/coach-delgado.png",
           "dialog": "maple-falls-clubraum.coach",
@@ -192,6 +193,7 @@
         },
         {
           "kennung": "mapleFalls.sam",
+          "uhr": true,
           "name": "figur.sam.name",
           "sprite": "figuren/sam.png",
           "dialog": "maple-falls-clubraum.sam",

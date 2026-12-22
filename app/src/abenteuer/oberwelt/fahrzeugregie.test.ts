@@ -158,7 +158,8 @@ describe("Abfahrt im Gespräch", () => {
   it("hält es kurz vor dem Halt vor Wartenden, wird dort eingestiegen statt bis zur Frist gewartet", async () => {
     vi.useFakeTimers();
     try {
-      const { buehne } = buehneMit([{ ...amHalt(), strecke: HALT - 7 }]); // Fernbus Ironwood
+      const bus = { ...amHalt(), strecke: HALT - 7 }; // Fernbus Ironwood
+      const { buehne } = buehneMit([bus]);
       const bilder = new Set<() => void>();
       const events = {
         on: (_e: string, fn: () => void) => bilder.add(fn),
@@ -174,6 +175,7 @@ describe("Abfahrt im Gespräch", () => {
       // Der Held steht hier mehr als 6 Felder von der Tür; das Umstellen blendet (Attrappe sofort).
       await fahrt;
       expect(held.alpha).toBe(0);
+      expect(bus.haltBei).toBe(HALT - 7); // bleibt dort stehen, rollt nicht zum Halt nach
       loeseAbfahrt();
     } finally {
       vi.useRealTimers();

@@ -69,10 +69,8 @@ const KURZ_VOR_HALT = 8;
 const STEHT_MS = 400;
 
 /**
- * Prüfung je Bild: Steht das Fahrzeug an seinem Halt? Auch kurz davor, wenn es dort steht, weil
- * jemand auf der Fahrbahn wartet: Es kommt nicht weiter, bis der Dialog weitergeht, und der wartet
- * auf das Fahrzeug (Weiterprobe 22.12.2026: Der Fernbus nach Silicon Bay hielt 7 Felder vor dem Halt
- * vor Held, Mama und Juno, in Crossroads 5; beide Zeilen hingen bis zur Frist von 20 Sekunden).
+ * Prüfung je Bild: Steht das Fahrzeug an seinem Halt? Auch kurz davor, wenn dort jemand auf der
+ * Fahrbahn wartet (Fernbus Ironwood 7 Felder davor, die Zeile hing 20 s). Dann ist dort sein Halt.
  */
 function stehtAmHalt(f: Fahrzeug): () => boolean {
   let seit: number | null = null;
@@ -84,7 +82,9 @@ function stehtAmHalt(f: Fahrzeug): () => boolean {
     if (f.strecke >= f.haltBei) return true;
     if (f.haltBei - f.strecke > KURZ_VOR_HALT) return false;
     seit ??= Date.now();
-    return Date.now() - seit >= STEHT_MS;
+    if (Date.now() - seit < STEHT_MS) return false;
+    f.haltBei = f.strecke; // sonst rollte es nach, sobald die Wartenden eingestiegen sind
+    return true;
   };
 }
 

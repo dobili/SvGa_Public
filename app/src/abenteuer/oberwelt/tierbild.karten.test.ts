@@ -11,7 +11,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { begehbar, sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
 import { liesBelebung } from "./belebung";
-import { deckung, tierbildbefunde, tierwege, type Untergrund } from "./tierbildlage.testhilfe";
+import {
+  deckung,
+  schwimmziele,
+  tierbildbefunde,
+  tierwege,
+  type Untergrund,
+} from "./tierbildlage.testhilfe";
 
 const KACHEL = 16;
 const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
@@ -26,9 +32,26 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
 };
 /**
  * Bekannt, noch nicht behoben; darf nur kürzer werden. Kürbishof: Die drei Pferde rennen sechs Felder
- * weit auf einer Linie und holen einander ein.
+ * weit auf einer Linie und holen einander ein. „enten: ziel“: Die Schar schwimmt zum selben Feld
+ * (Befund B1, 22.12.2026; im Park behoben, dort hat jede Ente ihre eigene Bahn).
  */
-const OFFEN: readonly string[] = ["kuerbishof-hof: wildpferde: tiere"];
+const OFFEN: readonly string[] = [
+  "kuerbishof-hof: wildpferde: tiere",
+  "bayou-steg: enten: ziel",
+  "cedar-creek-aussen-samstag: enten: ziel",
+  "cedar-creek-aussen: enten: ziel",
+  "lockport-aussen-boot-an-land: enten: ziel",
+  "lockport-aussen-steg-offen: enten: ziel",
+  "lockport-aussen: enten: ziel",
+  "riverton-aussen-nachspiel: enten: ziel",
+  "riverton-aussen-tische-kaputt: enten: ziel",
+  "riverton-aussen-trainingszentrum: enten: ziel",
+  "riverton-aussen-unterschriften: enten: ziel",
+  "riverton-aussen: enten: ziel",
+  "weg-ghost-capital-seeufer: enten: ziel",
+  "weg-maple-cedar-flussweg: enten: ziel",
+  "weg-silicon-delacroix-deich: enten: ziel",
+];
 
 const lies = (pfad: string): unknown => JSON.parse(readFileSync(new URL(pfad, INHALTE), "utf8"));
 
@@ -57,7 +80,10 @@ function alleBefunde(): string[] {
       const u = untergrund(datei, karte);
       const tiere = liesBelebung(karte).filter((v) => v.typ === "tier");
       const wege = tiere.flatMap((v) => tierwege(v, u.frei));
-      return tierbildbefunde(wege, u).map((b) => `${datei.replace(".json", "")}: ${b}`);
+      const ziele = tiere.flatMap((v) => schwimmziele(v) ?? []);
+      return [...tierbildbefunde(wege, u), ...ziele].map(
+        (b) => `${datei.replace(".json", "")}: ${b}`,
+      );
     });
 }
 

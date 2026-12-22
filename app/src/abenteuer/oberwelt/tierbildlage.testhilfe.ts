@@ -8,6 +8,8 @@
  * Gemeldet wird, was der Fußstreifen des Bildes seitlich berührt (Zaun, Wand, Möbel, Wasser,
  * Fahrbahn, bei Schwimmern das Ufer), und zwei Tiere, deren Bilder sich zu weit decken können.
  * Nach oben darf ein Bild ragen: Wer vor einem Zaun steht, verdeckt ihn, wie es sein soll.
+ * Dazu Schwimmer jeder Größe (Enten im Park, 22.12.2026): Eine Schar mit einem Weg startet versetzt,
+ * schwimmt aber zum selben Feld und liegt dort aufeinander (schwimmziele).
  * Rolle im Gesamtbild: nur für tierbild.karten.test.ts. Abhängigkeiten: scharwahl.ts, tiere.ts.
  */
 import type { Belebung, Feld } from "./belebung";
@@ -98,6 +100,18 @@ export function tierwege(v: Belebung, frei: Freiabfrage): Tierweg[] {
       ),
     };
   });
+}
+
+/**
+ * Schwimmer einer Schar, die alle zum selben Feld schwimmen (tiere.ts, scharplatz: gleiches `bis`).
+ * Ausgabe: „enten: ziel“ oder null. Beispiel: fünf Enten im Parkteich, Ziel (27, 27) → „enten: ziel“;
+ * fünf Objekte „ente1“ bis „ente5“ mit eigenen Bahnen → null.
+ * Sonderfall: Eine kleine Art ohne Messung zählt mit, denn es geht nur um das Feld.
+ */
+export function schwimmziele(v: Belebung): string | null {
+  if (v.verhalten !== "schwimmen") return null;
+  const ziele = scharplaetze(v, scharGroesse(v.name), 1).map((p) => `${p.bis.x},${p.bis.y}`);
+  return new Set(ziele).size < ziele.length ? `${v.name}: ziel` : null;
 }
 
 /** Berührt der Fußstreifen des Bildes ein Feld, für das `trifft` gilt? */

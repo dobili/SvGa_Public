@@ -139,6 +139,13 @@
   font-weight: 600;
 }
 
+/* Als Überschrift so groß wie die Zeilennamen daneben, nicht wie ein Kapiteltitel. */
+h2.einstellung-name,
+h3.einstellung-name {
+  margin: 0;
+  font-size: var(--groesse-grund);
+}
+
 .chipreihe {
   display: flex;
   flex-wrap: wrap;
@@ -233,10 +240,21 @@
 
 /* ---------- Steckbriefe und Werkzeuge des Buches (0.2.99) ---------- */
 
+/* Pfeil und Abschnitt bleiben rechts in der Zeile; ein langer Name bricht für sich um. */
 .steckbrief > summary {
-  flex-wrap: wrap;
   list-style: none;
   cursor: pointer;
+}
+
+.steckbrief > summary .hinweis {
+  flex: none;
+}
+
+/* Bei großer Schrift trennt sich „Vertei-digung“, statt den Pfeil aus der Seite zu schieben. */
+.steckbrief > summary h3 {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .steckbrief > summary::-webkit-details-marker {

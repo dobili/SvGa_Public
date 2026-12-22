@@ -76,7 +76,7 @@ export function TurnierSeite() {
   const offen = turnier !== null && !istAbgeschlossen(turnier, jetzt) && !daten.spiel.laufend;
   return (
     <div className="bildschirm bildschirm-spielen turnierseite" data-testid="turnierseite">
-      <Kopfzeile titel={t("turnier.titel")} zurueckText={t("spielen.zurueck")} />
+      <Kopfzeile titel={t("turnier.titel")} zurueckText={t("spielenneu.zurueck")} />
       {turnier ? (
         <>
           <Turnierkarte turnier={turnier} mitTabelle={false} />

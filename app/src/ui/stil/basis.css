@@ -241,6 +241,11 @@ h3 {
   margin: 0;
 }
 
+/* Zugeklappt zählt der leere Inhalt sonst als Zeile, und die Karte steht unten hohl. */
+details.karte:not([open]) {
+  gap: 0;
+}
+
 .karte-kopf {
   display: flex;
   justify-content: space-between;
@@ -1041,4 +1046,6 @@ a.knopf-zweit {
   flex-direction: column;
   gap: var(--raster);
   font-size: var(--groesse-mittel);
+  /* Lange Adressen brechen um; bei großer Schrift ließ sich die Seite sonst seitlich schieben. */
+  overflow-wrap: anywhere;
 }

@@ -114,7 +114,7 @@ function motivzeile<T extends string>(
   });
 }
 
-/** Die Zeile „Aufgaben: Aus dem Buch | Zusätzlich Lichess“. */
+/** Die Zeile „Aufgaben: Motive des Buches | Zusätzlich Lichess“. */
 function quellenzeile(quelle: Quelle, setze: (q: Quelle) => void): Einstellung {
   return einstellung({
     kennung: "quelle",
@@ -178,7 +178,7 @@ function useModi(
  * Die Startkarte des Taktiktrainers.
  *
  * Eingaben: Buchaufgaben, Ladezustand der Zusatzaufgaben, Zahl der fälligen Wiederholungen,
- * Start. Beispiel: „Aufgaben: Aus dem Buch · Motiv: Gemischt · 674 · Stufe: alle Stufen“.
+ * Start. Beispiel: „Aufgaben: Motive des Buches · Motiv: Gemischt · 674 · Stufe: alle Stufen“.
  */
 export function TaktikStart({
   aufgaben,

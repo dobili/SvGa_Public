@@ -99,7 +99,7 @@ export function VariantenSeite() {
   };
   return (
     <div className="bildschirm bildschirm-spielen spielvarianten" data-testid="spielvarianten">
-      <Kopfzeile titel={t("spielvarianten.titel")} zurueckText={t("spielen.zurueck")} />
+      <Kopfzeile titel={t("spielvarianten.titel")} zurueckText={t("spielenneu.zurueck")} />
       <p className="hinweis">{t("spielvarianten.einleitung")}</p>
       {vorab === "laedt" && <p className="hinweis">{t("spielvarianten.offline")}</p>}
       {vorab === "fehler" && <p className="hinweis">{t("spielvarianten.offlineFehler")}</p>}

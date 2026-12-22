@@ -1004,7 +1004,7 @@ Back then mules stood all the way to the end of the street. Today only {pruittGe
 * [It's just an empty town. #gedanke]
     For you. For me there's still a hat hanging on every post. #sprecher:ambrose #stimmung:nachdenklich
 * [We'll go whenever you want. #gedanke]
-    Not yet. I owe it to this place to look at it once by daylight. #sprecher:ambrose #stimmung:friedlich
+    Not yet. I owe it to this place to look at it once in peace. #sprecher:ambrose #stimmung:friedlich
 - -> END
 
 === blick_ghostTown_laden_kasse ===

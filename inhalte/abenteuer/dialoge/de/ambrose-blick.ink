@@ -1006,7 +1006,7 @@ Damals standen hier Maultiere bis ans Ende der Straße. Heute steht nur noch {pr
 * [Es ist nur eine leere Stadt. #gedanke]
     Für dich. Für mich hängt an jedem Pfosten noch ein Hut. #sprecher:ambrose #stimmung:nachdenklich
 * [Wir gehen, wann du willst. #gedanke]
-    Noch nicht. Ich bin es diesem Ort schuldig, ihn einmal bei Tag anzusehen. #sprecher:ambrose #stimmung:friedlich
+    Noch nicht. Ich bin es diesem Ort schuldig, ihn einmal in Ruhe anzusehen. #sprecher:ambrose #stimmung:friedlich
 - -> END
 
 === blick_ghostTown_laden_kasse ===

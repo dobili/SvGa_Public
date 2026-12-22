@@ -151,7 +151,9 @@ def test_alles_von_start_erreichbar(ort: dict, eintrag: dict):
     for eingang in (o for o in alle if o.name in namen and not o.figur):
         x, y = eingang.feld
         for feld in [(x, y), (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]:
-            begehbar |= k.erreichbar(karte, feld)
+            # Von einem erreichten Feld kommt dieselbe Fläche heraus, von einem gesperrten keine.
+            if feld not in begehbar and feld not in gesperrt:
+                begehbar |= k.erreichbar(karte, feld)
     # Kollision fein: Was die Mitte des Helden erreicht, ist erreichbar (siehe _fein).
     betretbar, mitte = _fein(eintrag, set(begehbar))
     begehbar |= mitte

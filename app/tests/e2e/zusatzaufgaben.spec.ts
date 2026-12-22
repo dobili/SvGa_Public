@@ -1,5 +1,5 @@
 /**
- * Oberflächentest der Zusatzaufgaben im Taktiktrainer (Paket 8): Wahl „Aus dem Buch“ |
+ * Oberflächentest der Zusatzaufgaben im Taktiktrainer (Paket 8): Wahl „Motive des Buches“ |
  * „Zusatzaufgaben (Lichess)“, Kennzeichnung als Zusatzinhalt, Thema und Stufe, vorgespielter
  * Gegnerzug, Lösung zeigen und die Wiederholung einer falsch gelösten Zusatzaufgabe.
  */
@@ -13,7 +13,7 @@ test("Taktiktrainer: Zusatzaufgaben wählen, lösen lassen und wiederholen", asy
   const wahl = page.getByTestId("taktik-wahl");
   const quelle = wahl.getByTestId("taktik-quelle");
   // Vorgabe wie bisher: Aufgaben aus dem Buch.
-  await expect(quelle).toContainText("Aus dem Buch");
+  await expect(quelle).toContainText("Motive des Buches");
   await waehleInZeile(page, "taktik-quelle", "Zusätzlich Lichess");
   await expect(page.getByTestId("taktik-quellenhinweis")).toContainText(
     "Zusatzinhalt (nicht aus dem Buch), Quelle: Lichess-Puzzle-Datenbank (CC0)",

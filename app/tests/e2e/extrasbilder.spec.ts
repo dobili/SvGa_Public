@@ -7,7 +7,7 @@
  * test-results/bilder/ für den Bericht an den Autor.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { ladeMitSprung, oeffneProfil, starteImBrowser } from "./hilfen";
+import { ladeMitSprung, oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 /** Stufe des Probestands (Schwellen aus fortschritt/erfahrung.ts, über die Probe erreicht). */
 const PROBESTUFE = 6;
@@ -37,7 +37,7 @@ for (const schema of ["dunkel", "hell"] as const) {
     await hebeStufe(page);
     await page.goto("/app/");
     await page.reload();
-    await oeffneProfil(page);
+    await oeffneProfilseite(page, "aussehen");
     const karte = page.getByTestId("extras");
     await expect(karte.getByTestId("extras-buehne")).toBeVisible();
     await karte.screenshot({ path: `test-results/bilder/extras-neu-rahmen-${schema}.png` });

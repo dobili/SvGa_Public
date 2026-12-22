@@ -1475,7 +1475,8 @@
     },
     {
       "moebel": "wc5Wildblumen",
-      "feld": [6, 52]
+      "feld": [7, 51],
+      "versatz": [0, 4]
     },
     {
       "moebel": "rv12Lastkahn",

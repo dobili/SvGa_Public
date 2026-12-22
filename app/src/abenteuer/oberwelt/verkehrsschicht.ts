@@ -100,7 +100,7 @@ export class Verkehrsschicht {
   private umrisse = new Map<string, Umrisse>();
   /** Fahrzeuge, die dieses Bild vor jemandem angehalten haben (Darf). */
   private angehalten = new Set<number>();
-  private belegt: Belegt = () => false; // wer im letzten Bild wo stand
+  private belegt: Belegt = () => false; // im letzten Bild
   /** Bögen der Fahrzeuge (S3); bis sie geladen sind, fährt nichts. */
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
   /** Dieselben Bögen je Route, in ihre Spur eingepasst (fahrzeugpassung.ts). */
@@ -128,9 +128,9 @@ export class Verkehrsschicht {
     this.koerper = new Fahrzeugkoerper(szene, held, zellen);
     erzeugePlatzhalter(szene, kachel);
     if (!this.leer) void this.ladeBoegen();
-    // Fotos und Proben (verkehrsfoto.spec.ts): das erste Fahrzeug je Route kommt sofort.
-    if (verkehrSofort()) this.sofort();
-    (globalThis as { __verkehrsschicht?: Verkehrsschicht }).__verkehrsschicht = this; // Probe liest
+    // Prüfhaken für Proben (nur lesen); auch ohne __verkehrSofort, das den Takt ändert.
+    (globalThis as { __verkehrsschicht?: Verkehrsschicht }).__verkehrsschicht = this;
+    if (verkehrSofort()) this.sofort(); // Fotos und Proben (verkehrsfoto.spec.ts)
   }
 
   /** Hat die Karte Verkehr? Ohne Routen rechnet die Schicht nichts. */
@@ -239,9 +239,8 @@ export class Verkehrsschicht {
   }
 
   /**
-   * Story-Fahrt `ankunft` (fahrzeugregie.ts): ein Fahrzeug der Route fährt bis zu ihrem Halt und
-   * bleibt dort stehen. Ausgabe: das Fahrzeug, oder null (keine Route, Anfang besetzt). `amHalt`:
-   * gleich stehend an den Halt (`>abfahrt` ohne Fahrzeug, Vorgabe S2 22.12.2026, Punkt 5).
+   * Story-Fahrt `ankunft` (fahrzeugregie.ts): ein Fahrzeug bis zum Halt, mit `amHalt` gleich dort
+   * stehend (`>abfahrt` ohne Fahrzeug); null, wenn die Route fehlt oder ihr Anfang besetzt ist.
    */
   ankunft(routenname: string, amHalt = false): Fahrzeug | null {
     const r = this.verkehr.routen.find((x) => x.name === routenname);
@@ -321,7 +320,8 @@ export class Verkehrsschicht {
     if (this.mitBoegen(f.bild)) this.zeigeBoegen(f, d);
     else if (d.bilder[0]) {
       const m = this.moebel.find((x) => x.name === f.bild);
-      zeigeKatalogbild(d.bilder[0], m, l, this.kachel, randblende(f.route, f.strecke));
+      const alpha = randblende(f.route, f.strecke);
+      zeigeKatalogbild(d.bilder[0], m, l, this.kachel, alpha, f.laenge);
     }
     this.koerper.setze(f.id, this.grundrisse(f, f.strecke));
   }
@@ -362,6 +362,7 @@ export class Verkehrsschicht {
       this.boegenVon(f.route),
       this.fahrbahnen,
       this.kachel,
+      this.umrisse,
     )) {
       const bild = d.bilder[w.index];
       if (!bild) continue;

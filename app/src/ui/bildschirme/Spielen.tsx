@@ -1,6 +1,6 @@
 /**
  * Spielen-Bildschirm (Entwurf J3 „Schnell eine Partie“, Wahl des Autors 31.10.2026): Startseite
- * mit laufender Partie, Vorschlagskarte, Rivale, Spielstärke, Kacheln zu den Unterseiten und
+ * mit laufender Partie, Vorschlagskarte, Rivale, Kacheln zu den Unterseiten und
  * „Zuletzt gespielt“; die Unterseiten selbst kommen aus der Liste SPIELSEITEN.
  *
  * Rolle im Gesamtbild: Startseite des Bereichs „Spielen“ (Leiste) und Ziel des Knopfes „Gegen die
@@ -11,11 +11,13 @@
  * stehen im Blatt „Partie einstellen“ (PartieEinstellen.tsx); Gegnerarten, eigene Stufe, eigene
  * Bots und freie Partie (Mensch, Stellung, FEN) sind eigene Seiten (spielseiten.tsx). Aus einer
  * Abbildung steht ihre Stellung oben (DS51), die Kacheln reichen sie an die Unterseiten weiter.
+ * „Deine Spielstärke“ steht seit dem 22.12.2026 im Profil unter „Wertung“ (App-Prüfung: Wer hier
+ * tippt, will spielen; die Kacheln rücken nach oben).
  * Die Wahl merkt sich der Speicher (Vorlieben, useSpielwahl.ts).
  * Abhängigkeiten: spielstart/ (useSpielwahl, useVorschlaege, Vorschlagskarte, PartieEinstellen,
  * LaufendeKarte, ZuletztGespielt, spielseiten, Startstellung, vorbelegung), Rivalenkarte, Turnierkarte,
  * varianten/Probekarte (nicht beendete Probepartie),
- * LetzteSpielstaerke, Kopfzeile, TourKnopf, Navigation, Speicher, i18n.
+ * Kopfzeile, TourKnopf, Navigation, Speicher, i18n.
  */
 import { useState, type ReactNode } from "react";
 import { useNavigation } from "../../app/navigationsKontext";
@@ -23,7 +25,6 @@ import { t } from "../../i18n/sprache";
 import { spielbar } from "../../spiel/partie";
 import { useSpeicher } from "../../speicher/speicher";
 import { TourKnopf } from "../../tour/TourKnopf";
-import { LetzteSpielstaerke } from "../komponenten/fortschritt/LetzteSpielstaerke";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { Rivalenkarte } from "../komponenten/rivale/Rivalenkarte";
 import { TurnierkarteDesMonats } from "../komponenten/turnier/Turnierkarte";
@@ -170,7 +171,6 @@ function Startseite(p: { startFen?: string; abbildung?: string; vorbelegt: boole
       {!spiel.laufend && ausGrund && <Rivalenkarte />}
       {/* Monatsturnier (6.12.2026): Stand und nächste Partie, sobald der Leser angemeldet ist. */}
       {ausGrund && <TurnierkarteDesMonats />}
-      <LetzteSpielstaerke partien={spiel.partien} />
       {/* Schach-Abenteuer (docs/spiel): Einstieg ins Spiel als letzte Kachel, nur aus der
           Grundstellung sinnvoll; die Buch-App ohne Spiel (Android, pwa/fassung.ts) zeigt ihn nicht. */}
       <Spielkacheln sw={sw}>{ausGrund && mitSpiel() && <Abenteuerkarte />}</Spielkacheln>

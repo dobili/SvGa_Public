@@ -1,15 +1,16 @@
 /**
- * Unterseite „Varianten“ von Spielen (Freigabe des Autors 14.12.2026, Teil B): Schachvarianten
+ * Unterseite „Schachvarianten“ von Spielen (Freigabe des Autors 14.12.2026, Teil B): Schachvarianten
  * gegen eigene Variantengegner, Blindschach gegen die Stufen der App.
  *
  * Rolle im Gesamtbild: Kachel auf der Startseite von Spielen (spielseiten.tsx). Oben die Liste der
  * Varianten mit Schloss und Freischaltziel (Variantenliste.tsx), darunter Stärke (vier Stufen,
- * leicht bis sehr stark), Farbe und Uhr, unten „Spielen“. Die Partie läuft im gewohnten
+ * leicht bis sehr stark), Farbe und Uhr. „Spielen“ steht seit dem 22.12.2026 in der festen Leiste
+ * unten (varianten/Variantenstart.tsx): Vorher lag der Knopf unter der ganzen Liste (App-Prüfung). Die Partie läuft im gewohnten
  * Partie-Bildschirm; Varianten mit eigenen Regeln zeigt er schlank (bildschirme/Variantenpartie.tsx).
  * Die Wahl gilt nur auf dieser Seite (keine Vorlieben im Speicher), damit die gewohnte Wahl von
  * Spielen unberührt bleibt.
  * Abhängigkeiten: spiel/variantenstart.ts, spiel/partie.ts, useVariantenfreigabe.ts,
- * useVariantenengineVorab.ts, Variantenliste.tsx, Variantenwahl.tsx, BeginnenKnopf, Navigation.
+ * useVariantenengineVorab.ts, Variantenliste.tsx, Variantenwahl.tsx, Variantenstart.tsx, Navigation.
  */
 import { useState } from "react";
 import { useNavigation } from "../../../../app/navigationsKontext";
@@ -25,14 +26,13 @@ import {
   type Variantenwahl,
 } from "../../../../spiel/variantenstart";
 import { Kopfzeile } from "../../rahmen/Kopfzeile";
-import { BeginnenKnopf } from "../BeginnenKnopf";
 import { neueKennung } from "../spielwahl";
 import { useVariantenengineVorab } from "../varianten/useVariantenengineVorab";
 import { useVariantenfreigabe } from "../varianten/useVariantenfreigabe";
 import { Regelerklaerung } from "../varianten/Regelerklaerung";
 import { Variantenliste } from "../varianten/Variantenliste";
 import { Variantenwahl as Wahlblock } from "../varianten/Variantenwahl";
-import { variantenname } from "../varianten/variantentexte";
+import { Variantenstart } from "../varianten/Variantenstart";
 import "../../../stil/spielvarianten.css";
 
 /** Die Uhr „Mit Uhr“: 10 Minuten, 5 Sekunden je Zug. */
@@ -99,7 +99,7 @@ export function VariantenSeite() {
   };
   return (
     <div className="bildschirm bildschirm-spielen spielvarianten" data-testid="spielvarianten">
-      <Kopfzeile titel={t("spielvarianten.titel")} zurueckText={t("spielen.zurueck")} />
+      <Kopfzeile titel={t("spielvarianten.titel")} zurueckText={t("spielenneu.zurueck")} />
       <p className="hinweis">{t("spielvarianten.einleitung")}</p>
       {vorab === "laedt" && <p className="hinweis">{t("spielvarianten.offline")}</p>}
       {vorab === "fehler" && <p className="hinweis">{t("spielvarianten.offlineFehler")}</p>}
@@ -107,20 +107,11 @@ export function VariantenSeite() {
       <Regelerklaerung kennung={kennung} />
       <Wahlblock kennung={kennung} wahl={wahl} setze={(teil) => setzeWahl({ ...wahl, ...teil })} />
       {fehler && <p className="fehlertext">{t("spielvarianten.regelnFehlen")}</p>}
-      <BeginnenKnopf
-        text={t("spielvarianten.spielen")}
-        vorlesen={
-          wahl.gegner === "mensch"
-            ? t("spielvarianten.spielenZuZweit", { variante: variantenname(kennung) })
-            : t("spielvarianten.spielenGegen", {
-                variante: variantenname(kennung),
-                staerke: t(`spielvarianten.staerke.${wahl.staerke}`),
-              })
-        }
-        gross
+      <Variantenstart
+        kennung={kennung}
+        wahl={wahl}
         laufend={laufend}
         moeglich={frei.includes(kennung)}
-        hinweis={null}
         beiBeginn={beginne}
       />
     </div>

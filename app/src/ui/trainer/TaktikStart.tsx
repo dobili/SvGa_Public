@@ -40,6 +40,7 @@ import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkt, useGemerkteStufe } from "./startkarte/useGemerkt";
 import { useTrainerthema } from "./trainerthema";
 import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
+import { Taktikwertungszeile } from "../komponenten/wertung/Taktikwertungskarte";
 import { Drucklink } from "../komponenten/druck/Druckeinstieg";
 
 const AUFGABEN_JE_RUNDE = 8;
@@ -114,7 +115,7 @@ function motivzeile<T extends string>(
   });
 }
 
-/** Die Zeile „Aufgaben: Aus dem Buch | Zusätzlich Lichess“. */
+/** Die Zeile „Aufgaben: Motive des Buches | Zusätzlich Lichess“. */
 function quellenzeile(quelle: Quelle, setze: (q: Quelle) => void): Einstellung {
   return einstellung({
     kennung: "quelle",
@@ -178,7 +179,7 @@ function useModi(
  * Die Startkarte des Taktiktrainers.
  *
  * Eingaben: Buchaufgaben, Ladezustand der Zusatzaufgaben, Zahl der fälligen Wiederholungen,
- * Start. Beispiel: „Aufgaben: Aus dem Buch · Motiv: Gemischt · 674 · Stufe: alle Stufen“.
+ * Start. Beispiel: „Aufgaben: Motive des Buches · Motiv: Gemischt · 674 · Stufe: alle Stufen“.
  */
 export function TaktikStart({
   aufgaben,
@@ -222,8 +223,13 @@ export function TaktikStart({
               buch ? { thema, stufe: w.stufe } : { zusatz: { thema: zthema, stufe: w.stufe } },
             ),
         }}
+        nachStart={<Taktikwertungszeile />}
         modi={modi}
-        hilfen={[t("zusatzaufgaben.buchHinweis"), t("serie.erklaerung")]}
+        hilfen={[
+          t("zusatzaufgaben.buchHinweis"),
+          t("serie.erklaerung"),
+          t("taktikwertung.erklaerung"),
+        ]}
       />
       {/* Funktion C (5.12.2026): das gewählte Motiv als Arbeitsblatt mit Lösungsseite drucken. */}
       {buch && <Drucklink wert={`taktik:${thema}`} text={t("druck.einstieg.taktik")} />}

@@ -1292,8 +1292,13 @@
         "####.......#################",
         "#####......#################",
         "#######.....################",
-        ".######....###############.."
-      ]
+        ".######....###############..",
+        ".######....################.",
+        "...........################.",
+        "...........################.",
+        "............................"
+      ],
+      "maske_fein_von_hand": "Annäherung 22.12.2026 (annaeherung.py, Befund des Autors Stehlampe): Die Sperre endete über dem Fuß, der Held stand von unten auf dem Bild; jetzt bis zum Fuß"
     },
     "fz12BaggerRechts": {
       "quelle": "spiel/eigene/bagger_rechts.png",

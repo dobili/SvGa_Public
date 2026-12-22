@@ -147,6 +147,41 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       laut Geschichte den Verkehr auf und rollt nach dem Gespräch an den Rand. Bitte ausprobieren:
       Straße queren, gegen einen stehenden und einen fahrenden Bus laufen, einem Auto bis zum Ende
       seiner Route folgen.
+- [ ] N3526. **Schach-App: vier Korrekturen (0.4.15, nur Beta):** (1) Bei Bewertungen mit mehreren
+      Zügen fehlt kein Zug mehr, statt eines Werts stand manchmal „–“. (2) Tippst du schnell zweimal
+      auf „Zurück“, verlässt du die App nicht mehr. (3) Der Taktiktrainer zeigt wechselnde Runden,
+      höchstens ein Viertel der Aufgaben kommt aus dem Buch. (4) Die Aufträge der Übungen 35 bis 49,
+      Namen wie „Chess.com“ und die große Schrift sind durchgesehen. Bitte ausprobieren: zwei
+      Taktikrunden hintereinander, einen Doppeltipp auf „Zurück“, eine Übung ab Nummer 35.
+- [ ] N3527. **Deine Befunde vom 22.12., erster Teil (0.4.16, nur Beta):** (1) Läufst du von unten
+      auf ein Auto, einen Bus oder einen Zug zu, stehst du davor, dein Kopf verschwindet nicht mehr
+      darunter. (2) An den fünf Schleusentoren am Kanalweg zwischen Riverton und Ironwood läuft die
+      Mauer glatt durch. (3) An der Stehlampe im Erdgeschoss deines Hauses hältst du vor dem Fuß.
+      (4) Dazu gefunden: Auf den Baggern in Port Delacroix und im Steinbruch stehst du nicht mehr
+      auf der Kette, und das Geländer der Bergstation in Summit City hat keine Stufe mehr. Bitte
+      ausprobieren: von unten an ein Auto, das Tor am Kanalweg, die Lampe von unten.
+- [ ] N3528. **Waldwege und Kleinigkeiten in Akt 1 (0.4.17, nur Beta):** (1) Auf dem Zedernpfad und im
+      Zedernwald haben die Wege weiche Ränder, die zweite eckige Kante daneben ist weg, und der
+      Schatten der Felsen läuft weich über den Weg. (2) In Cedar Creek steht die Laterne vor der
+      Bibliothek auf dem Gehweg, und die Tanne verdeckt den Fahrplan nicht mehr. (3) Auf der
+      Landstraße steht der Traktor ganz auf der Wiese. (4) Am Bahndamm und am Wohnwagen in Riverton
+      wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
+      neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
+      dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3530. **Schach-App: Profil als Übersicht (0.4.17, nur Beta):** Öffne Profil. Oben stehen Name,
+      Wertung und Stufe, darunter sieben Zeilen. Tippe jede an und gehe mit „Zurück“ wieder heraus:
+      Du landest an derselben Stelle im Profil. Fehlt dir etwas, das früher dort stand?
+- [ ] N3531. **Schach-App: Training und Spielen (0.4.17, nur Beta):** Im Training stehen die Trainer
+      direkt unter dem Stapel, „Deine Sammlungen“ ganz unten. Unter Spielen gibt es „Deine
+      Spielstärke“ nicht mehr, sie steht unter Profil > Wertung. „Schachvarianten“ hat unten eine
+      feste Startleiste, „Freie Partie“ öffnet mit „Mensch“.
+- [ ] N3532. **Schach-App: Abbildung suchen (0.4.17, nur Beta):** Nachschlagen > Abbildung suchen,
+      „Fesselung“ eingeben und einen Treffer öffnen.
+- [ ] N3533. **Schach-App: Taktikwertung (0.4.17, nur Beta):** Löse im Taktiktrainer eine neue Aufgabe.
+      Danach steht dort deine Taktikwertung, im Profil unter Wertung auch der höchste Stand; die
+      Kurve kommt ab dem zweiten Übungstag.
+- [ ] N3534. **Schach-App dunkel (0.4.17, nur Beta):** Dieselben Seiten im dunklen Farbschema ansehen,
+      auch quer.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß
@@ -708,8 +743,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### App: Website, erster Start und Rundgang
 
-- [ ] N3043. **Drei Webseiten (8.12.2026):** Erst nach dem Einrichten in Cloudflare (Teil 2,
-      W1). Auf dem Handy nacheinander öffnen:
+- [ ] N3043. **Drei Webseiten (8.12.2026):** Die Adressen sind eingerichtet (22.12.).
+      Auf dem Handy nacheinander öffnen:
       chessfare.com: Logo, ein Satz, „Bald bei Google Play“, Geschichte, Merkmale, Fotos aus dem
       Spiel, das Buch mit Thalia, Amazon und ISBN (kein Link auf schach-von-grund-auf.com), „Für
       Eltern und Lehrkräfte“, ganz unten „Jetzt schon spielen“; oben „English“ wechselt auf
@@ -877,12 +912,11 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
 
 Bei den Wünschen der Arbeitsliste nimmt Claude zunächst die eigene Empfehlung und setzt sie um
 („Schon umgesetzt, Widerspruch genügt“); was du nicht beantworten musst, steht nicht mehr hier.
-Buchbefunde bleiben Rückfragen, weil nur du das Buch änderst.
+Das Buch ist erschienen; Buchbefunde stehen deshalb nicht mehr hier.
 
 Offen aus deinen Antworten über die Entscheidungsseite (8.11.2026): deine Rückfragen zu Q10-2
 („Betrifft das die Anzeige im Spiel oder unter Profil?“: gemeint ist die Karte „Deine
-Spielstärke“ unter „Spielen“ in der App, nicht das Spiel) und zu Q11-1 („Erläuter mir das
-bitte“).
+Spielstärke“ unter Profil > Wertung in der App, nicht das Spiel).
 
 Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfehlung folgen“, „Nein“
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
@@ -907,22 +941,6 @@ Gegner: vier Stärken (600, 900, 1200, 1600) auf der gemessenen Skala jeder Vari
 Schach960; Blindschach spielt gegen die App-Stufen 2 bis 5. Dazu Spiel zu zweit am selben Gerät.
 **Antwort:** „W2 ok“ oder „W2: Notiz“.
 
-### W1 Webseiten: in Cloudflare einrichten (8.12.2026)
-
-Die Seiten sind gebaut; damit sie unter den neuen Domains erscheinen, braucht es drei Schritte
-im Dashboard von Cloudflare (Workers & Pages):
-
-1. Worker `schach-von-grund-auf` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
-   `chess-from-the-ground-up.com`, danach ebenso `www.chess-from-the-ground-up.com`.
-2. Worker `chessfare` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
-   `www.chessfare.com` (chessfare.com selbst ist schon eingetragen).
-3. Die alte Adresse `chessfare.schach-von-grund-auf.com` bleibt eingetragen: Ihre Startseite
-   leitet jetzt auf chessfare.com um, die App darunter bleibt, damit dein Spielstand dort nicht
-   verloren geht.
-
-Die englische Buchseite kommt vom Haupt-Worker und erscheint deshalb erst, wenn die Änderung auf
-main ist; chessfare.com zeigt sie, sobald sie auf beta ist. Danach N3043 testen.
-
 ### Q22 Schach-Abenteuer: Runde 7 (10.11.2026)
 
 - [ ] Q22-1. **Der Wanderer mit dem gelben Rucksack:** Seit „Das Spiel steht für sich“ (13.11.2026)
@@ -941,27 +959,6 @@ main ist; chessfare.com zeigt sie, sobald sie auf beta ist. Danach N3043 testen.
       andere Pfeilfarben die Buchpfeile schlechter lesbar machen können. Sag Bescheid, was du
       willst.
 
-### Q11 Startwahl und Nebenaufgaben (31.10.2026)
-
-- [ ] Q11-1. **QR-Code im Buch:** Die App versteht `schach-von-grund-auf.com/app/?start=buch`:
-      Wer sie öffnet, landet ohne Startwahl im Buch-Weg. Empfehlung: den QR-Code im Buch auf diese
-      Adresse setzen (das ändert nur du im Buch). Wer nur den Link der Website weitergegeben
-      bekommt, sieht weiter die Startwahl.
-
-### Q7 Buchbefund Kapitel 8: Wann beginnt das Endspiel? (30.10.2026)
-
-- [ ] Q7-1. **Endspiel ohne Materialgrenze:** Das Buch erkennt das Endspiel an vier Fragen
-      (Damen vom Brett, Könige vor Mattangriff sicher, König kann ins Zentrum, Bauern entscheiden);
-      überwiegt das Ja, ist es Endspiel. Danach wäre eine Stellung mit je zwei Türmen und zwei
-      Leichtfiguren ohne Damen schon Endspiel. Schachexperten nennen das ein „damenloses
-      Mittelspiel“: Speelman zählt erst ab höchstens 13 Punkten Figuren je Seite (ohne Bauern,
-      etwa Turm, Turm und Läufer) zum Endspiel, Lichess ab höchstens sechs Figuren am Brett. In
-      deinen eigenen Partien rechnet die App schon so (Entscheidung 12). An den Abbildungen gilt
-      weiter das Buch. **Empfehlung:** In Kapitel 8 nach den vier Fragen einen Satz ergänzen, etwa:
-      „Ohne Damen, aber mit vielen Figuren ist es noch ein damenloses Mittelspiel; zum Endspiel
-      wird es, wenn je Seite höchstens etwa Turm, Turm und Leichtfigur übrig sind.“ Sag „Q7-1 ja“
-      (dann gilt die Grenze auch an den Abbildungen) oder „Q7-1 nein“ (alles bleibt, wie es ist).
-
 ### Q6 Webverweise der App (30.10.2026)
 
 Dein Wunsch vom 26.10.: prüfen, auf welche Webinhalte die App und die Trainingsseiten verweisen
@@ -974,9 +971,6 @@ weil die App eigene Trainer hat; Studien und Lichess Practice haben keine freie 
 Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis fünf Steine knapp
 1 GB).
 
-- [ ] Q6-4. **Buchbefund, klein:** Kapitel 0 schreibt „www.schachbund.de“, Kapitel 12
-      „schachbund.de“; beide funktionieren. Empfehlung: im Buch einheitlich „schachbund.de“.
-      Willst du das?
 - [ ] Q6-5. **Später: Tablebase online im Endspieltrainer?** Ein Knopf „Tablebase“ schlüge eine
       Stellung mit bis zu sieben Steinen bei der freien Lichess-Tablebase nach (nur mit Netz);
       dafür geht die Stellung an Lichess, die Datenschutzerklärung ändert sich. Empfehlung:

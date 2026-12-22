@@ -14696,7 +14696,7 @@
      "name": "kehrerin",
      "type": "statist",
      "x": 736,
-     "y": 448,
+     "y": 432,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -14705,12 +14705,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "40,28"
+       "value": "40,27"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "50,28"
+       "value": "50,27"
       },
       {
        "name": "tun",

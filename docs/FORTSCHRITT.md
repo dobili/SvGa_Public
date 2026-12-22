@@ -1,3 +1,22 @@
+Stand: 22.12.2026 nachmittags (Haupt-Chat): **0.4.17 für beta**: App-Umbau A bis J (App-Nebenchat, Zweig
+app-umbau, neues Feld fortschritt.taktikwertung ohne neue Formatnummer), Waldwege, sieben Funde aus
+Akt 1 (S3). Folgt: Bus und Juno (S2, schluss/begleitung, danach schluss/begleitung-luecken), Kühe und
+große Tiere (S3, Crossroads fehlt), Dunst nur am Tag, Herden sperren (S4). Offen: Halbfinale in der
+Gesamtsimulation (S2).
+
+Stand: 22.12.2026 mittags (Haupt-Chat): **0.4.16 für beta**: Zeichentiefe der Fahrzeuge (S4),
+Schleusentore, Stehlampe, Bagger, Geländer der Bergstation, Dauerprüfungen annaeherung und anschluss
+(S3). In Arbeit: Juno und Einsteigen (S2, S4, Zweig schluss/begleitung), Funde Akt 1 (S3). Frage beim
+Autor: 26 Stellen, an denen Juno oder Mama ohne Erklärung verschwinden.
+
+Stand: 22.12.2026 (Haupt-Chat): **0.4.15 für beta** (main bleibt 0.4.8): App-Prüfung (N3526),
+Kartenwächter (kartenwaechter.py), vier Karten neu gebaut, Python-Prüfungen in 13 statt 56 Minuten.
+Prüfplan des Autors läuft, Bedingung „nichts verschlimmern“, Vergleichsstand ef220b82b (privat
+6f824ac64). Schritt 1: Schleuse und Stehlampe (S3), Juno ab Maple Falls und Einsteigen mit
+sichtbarem Fahrzeug (S2), Zeichentiefe der Fahrzeuge (S4, Zweig fahrzeugtiefe, wartet auf Radprobe
+und Verifizierer). Schritt 2: Probelauf Akt 1, zuerst Fundlisten. Schritt 3: Akte 2 bis 4, die
+Ausnahmen, danach Prüfer mit gemeinsamer Grundlage zusammenlegen.
+
 Stand: 21.12.2026 abends (Haupt-Chat): **0.4.13 nur auf beta** (main bleibt 0.4.8): Porträts
 für zehn Statistentypen (0.4.10), Befunde des Autors 21.12. (Seil, Graffiti, Fink, Tunnel,
 Gleisbrücke, Hängeteile über allem, 0.4.11), Fahrzeugkollision aus jeder Richtung mit

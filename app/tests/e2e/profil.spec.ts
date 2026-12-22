@@ -6,7 +6,7 @@
  * (31.10.2026) drei Kacheln und der Maßstab in den Einstellungen.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfil, oeffneProfilseite, starteImBrowser } from "./hilfen";
 import { spieleVorschlag, vorschlagskarte } from "./spielenhilfen";
 
 test("Profil: Name und Porträt festlegen, in der Partie sichtbar", async ({ page }) => {
@@ -127,7 +127,7 @@ test("Profil: Wertung in drei Kacheln, Kurve und Zahl im Maßstab der Einstellun
 }) => {
   await starteImBrowser(page);
   await spieleWertungEin(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "wertung");
   const karte = page.getByTestId("wertung");
   // Seit dem Profil neu (31.10.2026): drei Kacheln, Blitz ohne Partie geschätzt.
   await expect(karte.getByTestId("wertung-zahl-rapid")).toHaveText("1680");
@@ -142,38 +142,36 @@ test("Profil: Wertung in drei Kacheln, Kurve und Zahl im Maßstab der Einstellun
     "Deine erste gewertete Partie in Blitz ersetzt die Schätzung.",
   );
   // Der Maßstab steht in den Einstellungen (Seite „Bots und Wertung“) und gilt danach überall.
+  await page.goBack();
   await page.getByRole("button", { name: "Einstellungen" }).click();
   await page.getByRole("button", { name: /^Bots und Wertung/ }).click();
   const massstab = page.getByRole("radiogroup", { name: "Maßstab der Wertung" });
-  await massstab.getByRole("radio", { name: "chess.com" }).click();
+  await massstab.getByRole("radio", { name: "Chess.com" }).click();
   await page.reload();
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "wertung");
   await expect(karte.getByTestId("wertung-massstab")).toHaveText(
-    "Zahlen wie bei chess.com · ändern in den Einstellungen",
+    "Zahlen wie bei Chess.com · ändern in den Einstellungen",
   );
   await expect(karte.getByTestId("wertung-zahl-rapid")).toHaveText(/^\d{3,4}$/);
   await expect(karte.getByTestId("wertung-bereich")).toHaveText(
-    /^Bereich \d{3,4}–\d{3,4} · chess\.com Schnellschach$/,
+    /^Bereich \d{3,4}–\d{3,4} · Chess\.com Schnellschach$/,
   );
   await expect(karte.getByTestId("wertungskurve")).toBeVisible();
   await page.setViewportSize({ width: 400, height: 900 });
   await karte.screenshot({ path: "test-results/bilder/wertung-kacheln.png" });
   // Klassisch 1500 liegt unter der FIDE-Tabelle: „unter 1660“ (seit 0.3.159 statt „–“) und die Grenze.
+  await page.goBack();
   await page.getByRole("button", { name: "Einstellungen" }).click();
   await page.getByRole("button", { name: /^Bots und Wertung/ }).click();
   await massstab.getByRole("radio", { name: "FIDE" }).click();
   await page.reload();
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "wertung");
   await karte.getByTestId("wertung-kachel-classical").click();
   await expect(karte.getByTestId("wertung-zahl-classical")).toHaveText("unter 1660");
   await expect(karte.getByTestId("massstab-ausserhalb")).toHaveText(
     "FIDE erst ab etwa 1730 (Lichess Klassisch)",
   );
-  // Die Wahl gilt auch in „Deine Spielstärke“ unter Spielen.
-  await page
-    .getByRole("navigation", { name: "Hauptbereiche" })
-    .getByRole("button", { name: "Spielen" })
-    .click();
+  // Die Wahl gilt auch in „Deine Spielstärke“ darunter (seit 22.12.2026 hier statt auf Spielen).
   const kachel = page.getByTestId("letzte-spielstaerke-rapid");
   await expect(kachel).toContainText("FIDE");
   await expect(kachel).toContainText(/Wertung \d{3,4}–\d{3,4}/);
@@ -185,7 +183,7 @@ test("Profil: ohne gewertete Partie lädt die Wertungskarte zur ersten Partie ei
   page,
 }) => {
   await starteImBrowser(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "wertung");
   await expect(page.getByTestId("wertung-einladung")).toContainText("Noch keine Wertung.");
   // Weniger Text P2 (31.10.2026): die Regeln stehen im ⓘ neben „Deine Wertung“.
   await expect(page.getByTestId("wertung")).not.toContainText("mindestens zehn Züge");

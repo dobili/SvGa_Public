@@ -1,0 +1,25 @@
+/*
+ * Übersicht des Profils (Umbau 22.12.2026): Knöpfe nebeneinander und Zeilen zu den Unterseiten.
+ * Die Zeilen übernehmen den Aufbau der Einträge in „Nachschlagen“ (nachschlagen.css).
+ */
+.profil-knoepfe {
+  display: grid;
+  /* Bei großer Schrift stehen die Knöpfe untereinander statt gequetscht. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: var(--raster);
+}
+
+.profil-knoepfe > .knopf-zweit {
+  width: 100%;
+  margin: 0;
+  justify-content: center;
+}
+
+.profilzeilen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}

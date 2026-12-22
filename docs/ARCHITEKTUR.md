@@ -37,12 +37,13 @@ Version 0.3.143 (7.12.2026).
   Engine erst bei Bedarf geladen wird (`spiel/varianten/variantenengine.ts`, `sw/variantenengine.ts`).
 - **Speicher:** alle Daten des Lesers in einer IndexedDB auf dem Gerät, mit Formatversion
   (`speicher/format.ts`, heute 12) und Umwandlung älterer Stände. Kleine neue Felder (Kapiteltests,
-  Monatsturnier, erster Sieg je Bot, Profil) kommen ohne neue Version dazu: Ältere Stände lesen sich
+  Monatsturnier, erster Sieg je Bot, Profil, Taktikwertung) kommen ohne neue Version dazu: Ältere Stände lesen sich
   dann als leer. Belohnungen (Erfahrung, Orden, Abzeichen) werden möglichst aus vorhandenen Daten
   gerechnet (`speicher/gamifizierung.ts`). Gesichert wird über eine Datei (`speicher/sicherung.ts`);
   ist eine Sicherung fällig, erinnert ein Band auf den Startseiten (`app/sicherungshinweis.ts`).
 - **Erweiterbar über Listen:** neue Bildschirme (`app/zusatzansichten.ts`), Karten oben im Buch
-  (`ui/komponenten/start/startkarten.ts`) und im Profil (`ui/komponenten/profilkarten/`),
+  (`ui/komponenten/start/startkarten.ts`) und auf den Seiten des Profils
+  (`ui/komponenten/profilkarten/`, Seiten in `ui/komponenten/profilseiten/`),
   Meldungen am Rundenende (`ui/trainer/nachDerRunde.ts`) und nach der Partie
   (`speicher/partieprotokoll.ts`, auch Monatsturnier) tragen je eine Zeile ein, ohne Router oder
   Bildschirme zu ändern. So kamen Kapiteltest, Bot-Album, Monatsturnier und „Mit Ziel ausspielen“

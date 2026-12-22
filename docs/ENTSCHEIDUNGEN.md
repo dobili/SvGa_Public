@@ -10271,3 +10271,18 @@ der Hauptchat hat sie angesehen und gibt frei.
 Der Autor: Die Fahrbilder aus PixelLab sind abgesegnet und funktionieren, es wird nichts neu
 gezeichnet. Seit 0.4.9 skaliert der Paketbau sie nur auf die Höhe des stehenden Helden
 (pipeline/abenteuer/radhoehen.py, Feld `rad` in figurhoehen.json).
+
+## Das Buch ist erschienen (22.12.2026)
+
+Der Autor: „Am Buch selbst machen wir keine Änderungen, da es schon erschienen ist.“ Damit erledigt:
+Q7-1 (Endspiel: an den Abbildungen gelten weiter die vier Fragen des Buches, in eigenen Partien die
+Materialgrenze der App), Q11-1 (QR-Code; der Link `?start=buch` funktioniert weiter), Q6-4
+(Schreibweise schachbund.de). Folge für die App: Speicherstände bleiben ab jetzt bei jeder Version
+erhalten. W1 ist erledigt: chess-from-the-ground-up.com, chessfare.com und ihre www-Adressen
+antworten richtig (geprüft am 22.12.2026).
+
+## Juno, Mama und die Kühe (22.12.2026, Freigabe des Autors)
+
+Lücken in der Begleitung: Juno holt den Helden in Akt 2 am Ortsschild ein; Juno und Mama gehen in
+Hochebene, Goldmine und Jahrmarkt mit; je ein Satz erklärt, warum sie in Desert Springs und in der
+Halle der Capital Arena bleiben. Kühe werden realistisch groß (gleiches Bild, größerer Maßstab).

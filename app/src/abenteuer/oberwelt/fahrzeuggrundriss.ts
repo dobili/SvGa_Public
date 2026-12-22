@@ -147,6 +147,26 @@ export function kupplung(a: Rechteck, b: Rechteck): Rechteck | null {
   return { x: (x0 + x1 - breite) / 2, y: (y0 + y1 - hoehe) / 2, breite, hoehe };
 }
 
+/** Abstand der Fahrzeugtiefe unter der Grenze, damit Gleichstand nie vorkommt (Pixel). */
+const TIEFE_ABSTAND = 0.5;
+
+/**
+ * Zeichentiefe eines Wagens aus seinem Bodengrundriss: knapp über dem Punkt einer Figur, die von
+ * Süden mit dem Fußstreifen an seine Unterkante stößt (Punkt = Unterkante − KOERPER_OBEN).
+ * Warum (Befund des Autors 22.12.2026: „Läuft der Held von unten auf ein Auto zu, verschwindet sein
+ * Kopf unter dem Auto“): Bisher war die Tiefe die Radlinie, also die Unterkante selbst. Held,
+ * Begleiter und Statisten haben ihren Punkt als Tiefe, 4 bis 8 Pixel über ihrem Fußstreifen; wer
+ * von unten anstieß, lag 4 Pixel unter dem Wagen. Jetzt gilt für alle: südlich des Grundrisses
+ * davor, nördlich dahinter (Punkt höchstens Oberkante − KOERPER_UNTEN), seitlich kein Umspringen.
+ * Dazu FIGURENSPIEL_PX Spielraum: Begleiter und Figuren dürfen so tief in den Grundriss ragen, und
+ * Arcade lässt beim Anstoßen kurz wenige Pixel Überlappung zu (Fahrzeugprobe Riverton: Juno 1 Pixel
+ * im Wagen lag dahinter). Geprüft in fahrzeugtiefe.test.ts mit den echten Bögen und in der
+ * Fahrzeugprobe im Spiel. Beispiel: Grundriss bis y 416 → 406,5.
+ */
+export function fahrzeugtiefe(g: Rechteck): number {
+  return g.y + g.hoehe - KOERPER_OBEN - FIGURENSPIEL_PX - TIEFE_ABSTAND;
+}
+
 /** Überschneiden sich zwei Rechtecke (Berühren zählt nicht)? */
 export function ueberschneiden(a: Rechteck, b: Rechteck): boolean {
   return a.x < b.x + b.breite && b.x < a.x + a.breite && a.y < b.y + b.hoehe && b.y < a.y + a.hoehe;

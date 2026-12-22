@@ -60,7 +60,8 @@ function Blaettern({ kapitel, nummer }: { kapitel: Kapitel; nummer: string }) {
   const { ersetze } = useNavigation();
   const stelle = kapitel.abbildungen.findIndex((a) => a.id === nummer);
   const vorige = kapitel.abbildungen[stelle - 1];
-  const naechste = kapitel.abbildungen[stelle + 1];
+  // Eine unbekannte Nummer (Stelle -1) hat keine Nachbarn; „weiter“ spränge sonst auf die erste.
+  const naechste = stelle < 0 ? undefined : kapitel.abbildungen[stelle + 1];
   return (
     <span className="blaettern" data-tour="abbildung-blaettern">
       <button
@@ -293,7 +294,12 @@ export function Abbildung({ nummer }: { nummer: string }) {
       {kapitel.art === "laedt" && <p className="lade">…</p>}
       {kapitel.art === "fehler" && !unbekanntesKapitel && <Ladefehler meldung={kapitel.meldung} />}
       {nichtGefunden && (
-        <p className="fehlertext">{t("buch.nichtGefunden", { eingabe: nummer })}</p>
+        <>
+          <p className="fehlertext">{t("buch.nichtGefunden", { eingabe: nummer })}</p>
+          <button type="button" className="knopf-zweit" onClick={() => setzeSprung(true)}>
+            {t("buch.andereNummer")}
+          </button>
+        </>
       )}
       {kapitel.art === "fertig" && abbildung && (
         <Inhalt key={abbildung.id} kapitel={kapitel.wert} abbildung={abbildung} />

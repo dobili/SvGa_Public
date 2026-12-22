@@ -6,7 +6,12 @@
  */
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneAbbildung, oeffneEinstellungsseite, oeffneProfil, starteImBrowser } from "./hilfen";
+import {
+  oeffneAbbildung,
+  oeffneEinstellungsseite,
+  oeffneProfilseite,
+  starteImBrowser,
+} from "./hilfen";
 
 const GRUND = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 /** So lange darf das Einlesen einer Partie samt Auswertung dauern (ms). */
@@ -109,12 +114,12 @@ test("Variante aus Abb. 2.40: Abzweig, Pfeile, Kommentar, Hauptvariante, Lösche
 test("PGN einlesen, umbenennen, Partie-Hinweis und Variante löschen", async ({ page }) => {
   await starteImBrowser(page);
   await oeffneVarianten(page);
-  await page.getByRole("button", { name: "PGN", exact: true }).click();
+  await page.getByRole("button", { name: "PGN einlesen" }).click();
   const feld = page.getByTestId("varianten-einfuegen");
   await feld
     .getByLabel("PGN oder FEN")
     .fill('[Event "Sizilianisch"]\n\n1. e4 c5 (1... e5 {Offen} 2. Sf3) 2. Sf3 d6 $1 *');
-  await feld.getByRole("button", { name: "Einlesen" }).click();
+  await feld.getByRole("button", { name: "Einlesen und speichern" }).click();
   await expect(page.getByTestId("variantentitel")).toHaveText("Sizilianisch");
   await expect(page.getByTestId("variantenstatus")).toContainText("Gespeichert");
   // Geöffnet wird am Anfang; dort zweigt 1... c5 und 1... e5 ab, nach 1. e4.
@@ -165,7 +170,7 @@ test("Laden aus Grundstellung, FEN, Stellungseditor, Partie (mit Engine-Folgen),
   await page.getByRole("button", { name: "Ja, Daten ersetzen" }).click();
   await expect(page.getByText("Sicherung eingespielt.")).toBeVisible();
   // Eine Partie einlesen (für die Quelle „Partie“).
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = page.getByTestId("pgnimport");
   await formular.getByLabel("PGN der Partie").fill("1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0");
@@ -181,7 +186,7 @@ test("Laden aus Grundstellung, FEN, Stellungseditor, Partie (mit Engine-Folgen),
   await expect(page.getByTestId("variantentitel")).toHaveText("Neue Variante");
   await quelle("PGN / FEN einfügen");
   await page.getByLabel("PGN oder FEN").fill("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1");
-  await page.getByRole("button", { name: "Einlesen" }).click();
+  await page.getByRole("button", { name: "Einlesen und speichern" }).click();
   await expect(page.getByTestId("variantentitel")).toHaveText("Eigene Stellung");
   await quelle("Stellung aufbauen");
   await page.getByRole("button", { name: "Grundstellung" }).last().click();
@@ -276,7 +281,7 @@ test("zwei Tabs: eine Variante im ersten Tab überlebt eine Änderung im zweiten
   await page.getByTestId("variante-speichern").click();
   await expect(page.getByTestId("variantenstatus")).toContainText("Gespeichert");
   // Der zweite Tab ändert etwas anderes und speichert seinen ganzen Stand.
-  await oeffneProfil(zweite);
+  await oeffneProfilseite(zweite, "partien");
   await zweite.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = zweite.getByTestId("pgnimport");
   await formular.getByLabel("PGN der Partie").fill("1. f3 e5 2. g4 Qh4# 0-1");
@@ -287,7 +292,7 @@ test("zwei Tabs: eine Variante im ersten Tab überlebt eine Änderung im zweiten
   await page.reload();
   await oeffneVarianten(page);
   await expect(page.getByTestId("variantenkarte")).toContainText("2 Züge");
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await expect(page.locator(".partienliste li.partieeintrag")).toHaveCount(1);
 });
 
@@ -314,7 +319,7 @@ test("Probepartie von hier: zählt nicht, Züge als Abzweig in die Variante", as
   await expect(page.getByTestId("variantenstatus")).toContainText("Gespeichert");
   await expect(page.getByTestId("variantenzeile")).toContainText("1. e4");
   // Nichts davon steht in der Partienliste.
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await expect(page.locator(".partienliste li.partieeintrag")).toHaveCount(0);
 });
 

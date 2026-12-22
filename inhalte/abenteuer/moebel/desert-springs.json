@@ -490,6 +490,7 @@
       "breite": 128,
       "hoehe": 144,
       "dach": [[0, 0, 128, 76], [0, 76, 41, 90], [87, 76, 128, 90]],
+      "dach_umriss": true,
       "kollision": true,
       "art": "haus",
       "zustand": "gebraucht",

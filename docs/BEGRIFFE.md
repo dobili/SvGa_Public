@@ -57,6 +57,8 @@ des Buches in der Reihenfolge, in der das Buch sie lehrt.
 | Fundstück                                | Seltene Karte mit Schachgeschichte am Ende einer Runde                                 | `training/fundstuecke.ts`                               |
 | Monatsrückblick                          | „Dein Oktober“                                                                         | `training/rueckblick.ts`                                |
 | `Startkarte`, `Profilkarte`              | Karten oben im Buch („Heute“) und im Profil                                            | `ui/komponenten/start/`, `ui/komponenten/profilkarten/` |
+| `Profilseite`                            | Unterseite des Profils: Wertung, Erfolge, Rekorde, Weg, Aussehen, Partien              | `ui/komponenten/profilseiten/`                          |
+| `Taktikwertung`                          | Eigene Zahl aus dem Taktiktrainer, zählt jede Aufgabe einmal                           | `training/taktikwertung.ts`                             |
 | `Vorschlag`                              | „Schnell eine Partie“: ein passender Bot                                               | `ui/komponenten/spielstart/vorschlag.ts`                |
 | Herausforderung                          | Geteilter Link auf eine Aufgabe                                                        | `ui/komponenten/teilen/`                                |
 

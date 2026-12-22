@@ -11,7 +11,7 @@
  * Abhängigkeiten: training/dreissigminuten.ts, usePlanstand.ts, Planschritte.tsx,
  * speicher/fortschritt.ts, spiel/uhr.ts (nur Zeitanzeige), i18n.
  */
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { t } from "../../i18n/sprache";
 import { zeitAlsText } from "../../spiel/uhr";
 import { notiereDurchgang } from "../../speicher/fortschritt";
@@ -32,6 +32,9 @@ import {
 import { Planschritt } from "./Planschritte";
 import { useJetzt, usePlanstand } from "./usePlanstand";
 import { Knopfsymbol } from "../komponenten/bausteine/Knopfsymbol";
+
+/** Beginnt die Einheit eines Tages. */
+type Starter = (tag: Tagesart) => void;
 
 /** Der Plan eines Tages als Tabelle: Zeit, Aktivität, Ziel. */
 function Tagesplan({ tag }: { tag: Tagesart }) {
@@ -54,27 +57,39 @@ function Tagesplan({ tag }: { tag: Tagesart }) {
   );
 }
 
-/** Ohne laufende Einheit: der Plan beider Tage und die beiden Startknöpfe. */
-function Start({ vorschlag, starte }: { vorschlag: Tagesart; starte: (tag: Tagesart) => void }) {
+/** Startknopf eines Tages. */
+function Startknopf({ tag, haupt, starte }: { tag: Tagesart; haupt: boolean; starte: Starter }) {
+  return (
+    <button
+      type="button"
+      className={haupt ? "knopf-haupt" : "knopf-zweit"}
+      onClick={() => starte(tag)}
+    >
+      <Knopfsymbol art="starten" />
+      {t("dreissig.starten", { tag: t(`dreissig.tag.${tag}`) })}
+    </button>
+  );
+}
+
+/**
+ * Ohne laufende Einheit: der vorgeschlagene Tag gleich zum Starten, darunter sein Plan, dann der
+ * andere Tag mit Knopf (beide Knöpfe standen bis 22.12.2026 erst unter beiden Tabellen).
+ */
+function Start({ vorschlag, starte }: { vorschlag: Tagesart; starte: Starter }) {
+  const andere = TAGESARTEN.filter((tag) => tag !== vorschlag);
   return (
     <div className="trainerrunde trainerwahl" data-testid="plan-start" data-tour="trainer-wahl">
       <p>{t("dreissig.heute", { tag: t(`dreissig.tag.${vorschlag}`) })}</p>
-      {TAGESARTEN.map((tag) => (
-        <Tagesplan key={tag} tag={tag} />
+      <Startknopf tag={vorschlag} haupt starte={starte} />
+      <Tagesplan tag={vorschlag} />
+      {andere.map((tag) => (
+        <Fragment key={tag}>
+          <Tagesplan tag={tag} />
+          <Startknopf tag={tag} haupt={false} starte={starte} />
+        </Fragment>
       ))}
       <p className="hinweis">{t("dreissig.langePartie")}</p>
       <p className="hinweis">{t("dreissig.weniger")}</p>
-      {TAGESARTEN.map((tag) => (
-        <button
-          key={tag}
-          type="button"
-          className={tag === vorschlag ? "knopf-haupt" : "knopf-zweit"}
-          onClick={() => starte(tag)}
-        >
-          <Knopfsymbol art="starten" />
-          {t("dreissig.starten", { tag: t(`dreissig.tag.${tag}`) })}
-        </button>
-      ))}
     </div>
   );
 }

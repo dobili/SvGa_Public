@@ -98,15 +98,15 @@ test("Bot-Album: Zahl, erster Sieg, Bilanz und Herausfordern", async ({ page }) 
   await expect.poll(() => page.evaluate(schreibeSpiel, SPIEL)).toBe(true);
   await page.reload();
   await oeffneProfil(page);
-  const karte = page.getByTestId("profilkarte-botalbum");
-  await expect(karte.getByTestId("botalbum-karte-stand")).toHaveText("2 von 84 Bots besiegt");
-  await expect(karte.locator(".botalbum-reihe img")).toHaveCount(2);
-  await karte.scrollIntoViewIfNeeded();
+  const zeile = page.getByTestId("profilzeile-botalbum");
+  await expect(zeile).toContainText("2 von 84 Bots besiegt");
+  await zeile.scrollIntoViewIfNeeded();
   await fotos(page, "profilkarte");
-  await karte.getByRole("button", { name: "Album öffnen" }).click();
+  await zeile.click();
 
   const album = page.getByTestId("botalbum");
   await expect(album.getByTestId("botalbum-stand")).toHaveText("2 von 84 Bots besiegt");
+  await expect(album.getByTestId("botalbum-zuletzt").locator("img")).toHaveCount(2);
   await expect(album.locator(".botalbum-kachel")).toHaveCount(84);
   const tom = album.getByTestId("botalbum-kachel-tom");
   await expect(tom).toHaveAttribute("data-besiegt", "true");

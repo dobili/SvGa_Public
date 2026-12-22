@@ -5,7 +5,7 @@
  * test-results/bilder/ für den Bericht an den Autor.
  */
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { oeffneEinstellungsseite, oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneEinstellungsseite, oeffneProfilseite, starteImBrowser } from "./hilfen";
 import { oeffneSpielen, oeffneSpielseite, spieleVorschlag, ungewertet } from "./spielenhilfen";
 
 /** Handybreite des Auftrags. */
@@ -49,7 +49,7 @@ async function starte(seite: Page, schema: "hell" | "dunkel"): Promise<void> {
 for (const schema of ["dunkel", "hell"] as const) {
   test(`P1, P2: Leerzustände und Wertungsregeln (${schema})`, async ({ page }) => {
     await starte(page, schema);
-    await oeffneProfil(page);
+    await oeffneProfilseite(page, "wertung");
     const wertung = page.getByTestId("wertung");
     await expect(wertung.getByTestId("wertung-einladung")).toContainText("Noch keine Wertung.");
     await expect(
@@ -58,9 +58,11 @@ for (const schema of ["dunkel", "hell"] as const) {
     await wertung.screenshot({ path: `test-results/bilder/p01-wertung-${schema}.png` });
     await mitBlase(wertung, `p02-wertung-info-${schema}`);
     await expect(wertung).toContainText("mindestens zehn Züge");
+    await oeffneProfilseite(page, "erfolge");
     const themen = page.getByTestId("themenkarte");
     await expect(themen.getByRole("button", { name: "Taktik üben" })).toBeVisible();
     await themen.screenshot({ path: `test-results/bilder/p01-themen-${schema}.png` });
+    await oeffneProfilseite(page, "partien");
     const partien = page.locator(".partienliste");
     await expect(partien.getByTestId("partien-leer")).toBeVisible();
     await partien.screenshot({ path: `test-results/bilder/p01-partien-${schema}.png` });
@@ -140,7 +142,7 @@ for (const schema of ["dunkel", "hell"] as const) {
     await oeffneEinstellungsseite(page, "Über die App");
     const ueber = page.locator(".einstellung-mit-blase");
     await mitBlase(ueber, `p15-beta-${schema}`, /^Erklärung: Beta$/);
-    await oeffneProfil(page);
+    await oeffneProfilseite(page, "aussehen");
     const extras = page.getByTestId("extras");
     await mitBlase(extras, `p15-extras-${schema}`);
     await ohneUeberstand(page);

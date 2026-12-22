@@ -231,7 +231,7 @@ der [Konzeptkarte](7-konzeptkarte.md) kannst du jede Datei anklicken und den Weg
    Altersgruppe, dann ein Bild. Die Gruppe „Besiegte Bots“ (`Botbildgitter.tsx`) bietet das
    Porträt jedes Bots, den der Leser gewertet besiegt hat.
 3. Beim Ablegen einer gewonnenen Partie merkt `speicher/ersterSieg.ts` das Datum des ersten Siegs.
-4. Das Bot-Album: Die Profilkarte `BotalbumProfilkarte.tsx` zeigt „N von 84 Bots besiegt“, das
+4. Das Bot-Album: Die Zeile im Profil (`profilseiten/Profilzeilen.tsx`) zeigt „N von 84 Bots besiegt“, das
    Album (`ui/komponenten/botalbum/Botalbum.tsx`) alle Bots in der Folge der Gegnerwahl
    (`ui/komponenten/gegner/botfolge.ts`). Die Bilanz je Bot rechnet `botalbum.ts` aus den
    gespeicherten Partien. Ein Tipp öffnet das Blatt des Bots (`Botblatt.tsx`) mit „Herausfordern“.

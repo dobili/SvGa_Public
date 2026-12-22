@@ -10,6 +10,8 @@
  */
 import type { Textschluessel } from "../i18n/sprache";
 import type { Tour, Tourschritt } from "./touren";
+import type { Profilseite } from "../ui/komponenten/profilseiten/kennungen";
+import { profiltour } from "./profiltouren";
 import { zusatzbildschirmtour, type Zusatztour } from "./zusatztouren";
 
 /**
@@ -73,7 +75,13 @@ export const VARIANTENTOUREN: Readonly<Record<Variantentour, Tour>> = {
 };
 
 /** Die Tour zu einem Bildschirm der Ansicht „zusatz“; der Lernpfad hat seine eigene. */
-export function zusatztour(kennung: string): Variantentour | Zusatztour | "lernpfad" | null {
+export function zusatztour(
+  kennung: string,
+): Variantentour | Zusatztour | Profilseite | "lernpfad" | null {
   if (kennung === "lernpfad") return kennung;
-  return VARIANTENBILDSCHIRME.find((k) => k === kennung) ?? zusatzbildschirmtour(kennung);
+  return (
+    VARIANTENBILDSCHIRME.find((k) => k === kennung) ??
+    zusatzbildschirmtour(kennung) ??
+    profiltour(kennung)
+  );
 }

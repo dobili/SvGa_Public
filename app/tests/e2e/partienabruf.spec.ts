@@ -8,7 +8,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { eintrag, spielePartienEin } from "./auswertungpartie";
-import { oeffneEinstellungsseite, oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneEinstellungsseite, oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 const LICHESS = "https://lichess.org/api/games/user/**";
 const CHESSCOM = "https://api.chess.com/pub/player/**";
@@ -57,7 +57,7 @@ function zaehleFremde(seite: Page): { anzahl: number } {
 
 /** Öffnet im Profil den Abschnitt „Von Lichess oder Chess.com holen“. */
 async function oeffneAbruf(seite: Page) {
-  await oeffneProfil(seite);
+  await oeffneProfilseite(seite, "partien");
   await seite
     .getByRole("button", { name: "Von Lichess oder Chess.com holen", exact: true })
     .click();

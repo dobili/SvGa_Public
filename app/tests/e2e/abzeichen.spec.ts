@@ -22,6 +22,8 @@ test("Profil zeigt Stufe und Abzeichen; die Probe löst Meldungen aus und lässt
   await oeffneProfil(page);
   await expect(page.getByTestId("erfahrung-stufe")).toHaveText("Stufe 1 von 10: Erster Zug");
   await expect(page.getByText("Noch 100 EP bis zur Stufe „Entwicklung“")).toBeVisible();
+  // Seit dem 22.12.2026 auf der Seite „Erfolge“.
+  await page.getByTestId("profilzeile-erfolge").click();
   // Seit dem Profil neu (31.10.2026) ein Regal in „Deine Erfolge“ mit Zähler.
   const gitter = page.getByTestId("erfolge-regal-abzeichen");
   const zaehler = gitter.getByTestId("erfolge-zaehler-abzeichen");
@@ -58,6 +60,7 @@ test("Profil zeigt Stufe und Abzeichen; die Probe löst Meldungen aus und lässt
 
   await profilMitAbzeichen(page);
   await expect(page.getByTestId("erfahrung-stufe")).toHaveText("Stufe 2 von 10: Entwicklung");
+  await page.getByTestId("profilzeile-erfolge").click();
   await expect(zaehler).toHaveText(/^1 von \d+$/);
   await expect(gitter.getByRole("img", { name: "Abzeichen: Erste Partie" })).toBeVisible();
 
@@ -68,6 +71,7 @@ test("Profil zeigt Stufe und Abzeichen; die Probe löst Meldungen aus und lässt
   await expect(probe.getByRole("button", { name: "Erste Partie: verdienen" })).toBeEnabled();
   await profilMitAbzeichen(page);
   await expect(page.getByTestId("erfahrung-stufe")).toHaveText("Stufe 1 von 10: Erster Zug");
+  await page.getByTestId("profilzeile-erfolge").click();
   await expect(zaehler).toHaveText(/^0 von \d+$/);
   await expect(page.getByTestId("abzeichenmeldung")).toHaveCount(0);
 });

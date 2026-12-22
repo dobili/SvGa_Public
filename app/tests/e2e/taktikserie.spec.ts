@@ -4,7 +4,7 @@
  * „Versuchen“ zum Taktiktrainer.
  */
 import { expect, test } from "@playwright/test";
-import { oeffneProfil, oeffneTrainer, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, oeffneTrainer, starteImBrowser } from "./hilfen";
 
 test("Serie ohne Fehler: ein Fehler beendet die Serie, „Neue Serie“ beginnt von vorn", async ({
   page,
@@ -36,7 +36,7 @@ test("Serie ohne Fehler: ein Fehler beendet die Serie, „Neue Serie“ beginnt 
 
 test("Rekordtafel: Zeile „Taktikserie ohne Fehler“ führt zum Taktiktrainer", async ({ page }) => {
   await starteImBrowser(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "rekorde");
   // Seit dem Profil neu (31.10.2026): beim frischen Start unter „Noch 7 weitere Rekorde“.
   await page.getByTestId("rekord-weitere").locator("summary").click();
   const zeile = page.getByTestId("rekord-taktikSerie");

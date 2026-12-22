@@ -10,7 +10,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { oeffnePartie } from "./auswertungpartie";
-import { oeffneEinstellungen, oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneEinstellungen, oeffneProfilseite, starteImBrowser } from "./hilfen";
 import { oeffneSpielen, oeffneSpielseite } from "./spielenhilfen";
 
 /** Handygröße der Vorprüfung (Pixel). */
@@ -52,7 +52,7 @@ test("Neue Variante aus Partie: Engine-Folgen und Fehler des Gegners vorab an", 
 }) => {
   await page.setViewportSize(HANDY);
   await starteImBrowser(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = page.getByTestId("pgnimport");
   await formular.getByLabel("PGN der Partie").fill("1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0");

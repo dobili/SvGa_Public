@@ -31,7 +31,10 @@
 
 .variantenzeile-gesperrt {
   cursor: default;
-  opacity: 0.7;
+  /* Gestrichelt und leiser statt durchscheinend: Mit 70 % Deckkraft lag „So wird sie frei“ bei
+     3,5 : 1 und damit unter der Lesbarkeitsgrenze (22.12.2026). */
+  border-style: dashed;
+  color: var(--text-leise);
 }
 
 .variantenzeile-name {
@@ -77,4 +80,9 @@
 .variantenregeln p {
   margin: 0.5rem 0 0;
   line-height: 1.5;
+}
+
+/* Vier Stärken in einer Reihe: „Very strong“ stieß auf Englisch an den Knopfrand. */
+.zeitknopf.variantenknopf {
+  padding-inline: 4px;
 }

@@ -9,7 +9,7 @@ import {
   oeffneAbbildung,
   oeffneAussehen,
   oeffneEinstellungsseite,
-  oeffneProfil,
+  oeffneProfilseite,
   starteImBrowser,
 } from "./hilfen";
 import { oeffneSpielseite } from "./spielenhilfen";
@@ -43,11 +43,12 @@ test("Fortschritt: angesehene Abbildung zählt in Kapitel, Buch und Einstellunge
   await expect(haken("1.26")).toHaveAttribute("aria-pressed", "true");
   await expect(haken("1.28")).toHaveAttribute("aria-pressed", "false");
   // Seit 0.2.134 steht der Fortschritt im Profil.
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "weg");
   await expect(page.getByTestId("ich-abbildungen")).toHaveText(/^2 von \d+$/);
   // Seit 0.3.7 Orden für Übungen, die fünf Teile des Buches und die Bündel der Bots; seit dem
   // Profil neu (31.10.2026) stehen Teile und Bots als Regale in „Deine Erfolge“.
   await expect(page.getByTestId("ich-uebungen")).toHaveText(/^0 von 86$/);
+  await oeffneProfilseite(page, "erfolge");
   const erfolge = page.getByTestId("erfolge");
   await expect(erfolge.getByTestId("erfolge-erstes")).toBeVisible();
   const teile = erfolge.getByTestId("erfolge-regal-teile");
@@ -62,7 +63,7 @@ test("Fortschritt: angesehene Abbildung zählt in Kapitel, Buch und Einstellunge
   await expect(bots.getByRole("img", { name: /^Noch offen: Engine \(Stufe 10\)$/ })).toBeAttached();
   // Ohne Partien: die Karte „Deine Partien“ mit Leerzustand (Weniger Text P1, 31.10.2026); der
   // frühere Satz steht im ⓘ.
-  await expect(page.getByRole("heading", { name: "Deine Partien" })).toBeVisible();
+  await oeffneProfilseite(page, "partien");
   await expect(page.getByTestId("partien-leer")).toContainText("Noch keine Partie.");
   await page.getByRole("button", { name: "Erklärung: Deine Partien" }).click();
   await expect(page.getByText("Noch keine Partie gespielt.", { exact: false })).toBeVisible();
@@ -129,7 +130,7 @@ test("Merker von 0.2.x werden beim ersten Laden übernommen", async ({ page }) =
   await starteImBrowser(page);
   let karte = await oeffneAussehen(page, "Brett");
   await expect(karte.getByTestId("wahl-brett-holz")).toHaveAttribute("aria-pressed", "true");
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "weg");
   await expect(page.getByTestId("ich-lernziele")).toHaveText(/^1 von \d+$/);
   const merker = await page.evaluate(() => [
     localStorage.getItem("svga.einstellungen"),
@@ -167,8 +168,9 @@ test("Datensicherung: Export auf einem Gerät, Import auf einem anderen", async 
   const anderes = await browser.newContext({ ...test.info().project.use });
   const zweite = await anderes.newPage();
   await starteImBrowser(zweite);
-  await oeffneProfil(zweite);
+  await oeffneProfilseite(zweite, "weg");
   await expect(zweite.getByTestId("ich-abbildungen")).toHaveText(/^0 von/);
+  await zweite.goBack();
   await zweite.getByRole("button", { name: "Einstellungen", exact: true }).click();
   await zweite.getByRole("button", { name: /^Deine Daten/ }).click();
   await zweite.getByTestId("sicherung-datei").setInputFiles(datei);
@@ -179,10 +181,10 @@ test("Datensicherung: Export auf einem Gerät, Import auf einem anderen", async 
   await expect(zweite.getByText("Sicherung eingespielt.")).toBeVisible();
   const zweiteKarte = await oeffneAussehen(zweite, "Brett");
   await expect(zweiteKarte.getByTestId("wahl-brett-gruen")).toHaveAttribute("aria-pressed", "true");
-  await oeffneProfil(zweite);
+  await oeffneProfilseite(zweite, "weg");
   await expect(zweite.getByTestId("ich-abbildungen")).toHaveText(/^1 von/);
   await zweite.reload();
-  await oeffneProfil(zweite);
+  await oeffneProfilseite(zweite, "weg");
   await expect(zweite.getByTestId("ich-abbildungen")).toHaveText(/^1 von/);
   await anderes.close();
 });
@@ -222,14 +224,15 @@ test("Alle Daten löschen entfernt auch die Datenbank mit dem Fortschritt", asyn
   await starteImBrowser(page);
   await oeffneAbbildung(page, "1.26", "1.26");
   await page.clock.runFor(VERWEILZEIT_MS);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "weg");
   await expect(page.getByTestId("ich-abbildungen")).toHaveText(/^1 von/);
+  await page.goBack();
   await page.getByRole("button", { name: "Einstellungen", exact: true }).click();
   await page.getByRole("button", { name: /^Deine Daten/ }).click();
   await page.getByRole("button", { name: "Alle Daten dieser App löschen" }).click();
   await page.getByRole("button", { name: "Ja, alles löschen" }).click();
   await expect(page.getByText("Alle Daten sind gelöscht.")).toBeVisible({ timeout: LOESCHZEIT_MS });
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "weg");
   await expect(page.getByTestId("ich-abbildungen")).toHaveText(/^0 von/);
   const datenbanken = await page.evaluate(async () => (await indexedDB.databases()).length);
   expect(datenbanken).toBe(0);

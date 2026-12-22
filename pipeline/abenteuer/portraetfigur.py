@@ -9,7 +9,8 @@ eine eigene Figur (``spiel/figuren-neu/<name>``) oder ein ausdrücklich gesetzte
 Liste wird nur kürzer.
 Zweite Regel (22.12.2026, S2 und S3): Eine benannte Figur aus orte.json mit eigenem Porträt trägt nicht
 das Kartenbild (``sprite``) einer anderen benannten Figur. Zane, Rae und Kip liefen als Skaterin Jo, Nele
-und Luis herum, während im Gespräch ihr eigenes Gesicht zu sehen war. Ausnahmen mit Grund: ``GETEILT``.
+und Luis herum, während im Gespräch ihr eigenes Gesicht zu sehen war (seither eigene Figuren).
+Ausnahmen mit Grund: ``GETEILT``.
 Eingaben: Szenen (``inhalte/abenteuer/szenen``), orte.json, privates Paket (Porträts und Figuren).
 Ausgabe: Befunde.
 Aufruf: ``python -m pipeline.abenteuer.portraetfigur [--privat PRIVAT]``
@@ -29,11 +30,7 @@ PORTRAETORDNER = ("blatt", "gross")
 # Offen, bis PixelLab eine eigene Figur liefert (Wortlaut für die Mappe an den Hauptchat, 10.12.2026).
 OFFEN: dict[str, str] = {}
 # Benannte Figur mit eigenem Porträt und fremdem Kartenbild (Kennung ohne Ort → Grund); wird nur kürzer.
-_PIXELLAB = "eigene Figur bei PixelLab geplant (bullies_figuren_s3_10-12.md), wartet auf das Ja des Autors"
 GETEILT: dict[str, str] = {
-    "zane": _PIXELLAB,
-    "rae": _PIXELLAB,
-    "kip": _PIXELLAB,
     "ruben": "Bild des Fährkapitäns Fall; man trifft beide in verschiedenen Akten (Hauptchat 22.12.2026)",
 }
 

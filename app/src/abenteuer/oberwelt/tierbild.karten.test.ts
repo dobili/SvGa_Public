@@ -31,12 +31,7 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
     "Geschichte: „Dahinter stehen Rinder mitten auf dem Asphalt“ (Viehgatter vor der Minenstraße)",
 };
 /** Bekannt, noch nicht behoben; darf nur kürzer werden. */
-const OFFEN: readonly string[] = [
-  "kuerbishof-hof: wildpferde: tiere",
-  "weg-ghost-capital-seeufer: enten: ziel",
-  "weg-maple-cedar-flussweg: enten: ziel",
-  "weg-silicon-delacroix-deich: enten: ziel",
-];
+const OFFEN: readonly string[] = ["kuerbishof-hof: wildpferde: tiere"];
 
 const lies = (pfad: string): unknown => JSON.parse(readFileSync(new URL(pfad, INHALTE), "utf8"));
 

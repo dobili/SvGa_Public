@@ -1935,7 +1935,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 9,
           "karte": "mapleFalls.aussen",
           "feld": [3, 32],
@@ -1973,7 +1973,7 @@
         {
           "art": "nacht",
           "von": 4,
-          "bis": 6,
+          "bis": 7,
           "karte": "mapleFalls.diner",
           "feld": [4, 6],
           "tut": "sitzt"

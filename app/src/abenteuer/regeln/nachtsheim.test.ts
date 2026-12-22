@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import { aufstellungsstunde } from "./auftritt";
 import { nachtsheim } from "./nachtsheim";
 import {
+  blockZur,
   nachTagesablauf,
   personenDerFiguren,
   type Ortsfigur,
@@ -90,6 +91,15 @@ describe("nachtsheim", () => {
     expect(
       weg("cedarCreek", {}, [], aufstellungsstunde(vorher, "cedarCreek.aussen", 22)),
     ).toContain("dex");
+  });
+
+  it("setzt Mrs. Calloway erst auf die Veranda, wenn auch Owen da ist (ihr Text beschreibt ihn)", () => {
+    for (let stunde = 0; stunde < 24; stunde++) {
+      const block = blockZur(ablaeufe.figuren.calloway, stunde);
+      const veranda = block?.karte === "mapleFalls.aussen";
+      const owenWeg = weg("mapleFalls", { endeAkt1Gesehen: true }, [], stunde).includes("owen");
+      expect(veranda && owenWeg, `${stunde} Uhr`).toBe(false);
+    }
   });
 
   it("nimmt fehlende Objekte von der Karte, andere bleiben", () => {

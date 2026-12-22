@@ -1168,6 +1168,7 @@
         [0, 28, 21, 30],
         [27, 28, 48, 30]
       ],
+      "dach_umriss": true,
       "zum_wasser": true,
       "kollision": true,
       "art": "haus",
@@ -1258,6 +1259,7 @@
       "kollision": true,
       "art": "haus",
       "dach": [44, 28, 44],
+      "dach_umriss": true,
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",

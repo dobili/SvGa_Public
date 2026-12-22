@@ -3935,7 +3935,11 @@
           "datei": "karten/silicon-bay-akademie.json",
           "name": "ort.siliconBay.akademie",
           "innen": true,
-          "musik": "musik/silicon-bay.akademie.m4a"
+          "musik": "musik/silicon-bay.akademie.m4a",
+          "eingang": {
+            "dialog": "silicon-bay-akademie.lin_zettel",
+            "wenn": "epilogGesehen und nicht kellerclubFertig und nicht linZettelGesehen"
+          }
         },
         {
           "kennung": "siliconBay.serverraum",

@@ -221,6 +221,12 @@
           "feld": [13, 12],
           "tut": "sitzt"
         }
+      ],
+      "fest_auf": [
+        {
+          "wenn": "sonntagRivertonGesehen und nicht clubkampfRivertonBesprochen und ausgangRivertonClubkampf != \"niederlage\" und (fahrradErhalten oder nicht gefundenSchluessel)",
+          "karte": "riverton.pavillon"
+        }
       ]
     },
     "ambrose": {
@@ -3438,7 +3444,13 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["riverton.bahnhofshalle"]
+      "questorte": ["riverton.bahnhofshalle"],
+      "fest_auf": [
+        {
+          "wenn": "sonntagRivertonGesehen und nicht clubkampfRivertonBesprochen und ausgangRivertonClubkampf != \"niederlage\"",
+          "karte": "riverton.pavillon"
+        }
+      ]
     },
     "hector": {
       "ort": "mapleFalls",
@@ -5439,7 +5451,13 @@
           "tut": "steht"
         }
       ],
-      "fest_wenn": "nicht harlanGetroffen"
+      "fest_wenn": "nicht harlanGetroffen",
+      "fest_auf": [
+        {
+          "wenn": "sonntagRivertonGesehen und nicht clubkampfRivertonBesprochen und ausgangRivertonClubkampf != \"niederlage\"",
+          "karte": "riverton.pavillon"
+        }
+      ]
     },
     "pratt": {
       "ort": "wegMapleCedar",
@@ -6231,7 +6249,13 @@
       ],
       "questorte": ["riverton.pavillon"],
       "festhalten": "regel1",
-      "fest_wenn": "nicht clubkampfRivertonBesprochen oder nicht rivertonMontagErlebt"
+      "fest_wenn": "nicht clubkampfRivertonBesprochen oder nicht rivertonMontagErlebt",
+      "fest_auf": [
+        {
+          "wenn": "rivertonMontagErlebt und nicht slickAbschiedGesehen",
+          "karte": "riverton.wohnwagen"
+        }
+      ]
     },
     "sol": {
       "ort": "summitCity",

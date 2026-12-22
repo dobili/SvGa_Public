@@ -1792,21 +1792,33 @@
           "name": "figur.pops.name",
           "sprite": "figuren/pops.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.harlanPavillon",
           "name": "figur.harlan.name",
           "sprite": "figuren/harlan.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.albescuPavillon",
           "name": "figur.albescu.name",
           "sprite": "figuren/albescu.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.pops",

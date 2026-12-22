@@ -187,6 +187,12 @@ function richtungZu(b: Pick<Bewegung, "x" | "y">, ziel: Feld): Richtung {
   return ziel.y > Math.round(b.y) ? "unten" : "oben";
 }
 
+/** Liegt das Ziel in der Richtung, in der der Held vor dem Tier steht (nicht zur Seite)? */
+function laeuftVorher(b: Pick<Bewegung, "x" | "y">, held: Feld, ziel: Feld): boolean {
+  const waagerecht = Math.abs(b.x - held.x) >= Math.abs(b.y - held.y);
+  return waagerecht ? ziel.x !== Math.round(b.x) : ziel.y !== Math.round(b.y);
+}
+
 /**
  * Schickt das Tier zum Ziel weg vom Helden. Es dreht sich sofort zum Ziel: Mit dem alten Blick
  * prüfte `versperrt` das Feld des Helden oder den Stein dahinter, das Tier wartete und kehrte auf
@@ -201,10 +207,15 @@ export function scheuche(
   seitlich = false,
 ) {
   const ziel = verscheuchziel(b, held, frei, zufall, seitlich);
-  if (!ziel) {
+  // Ein großes Tier läuft nur einmal geradeaus vor ihm her, dann lässt es ihn durch: In der engen
+  // Weide an der Landstraße dauerte es sonst fünf Sekunden (Herdenprobe 22.12.2026).
+  const geradeaus = seitlich && ziel !== null && laeuftVorher(b, held, ziel);
+  if (!ziel || (geradeaus && b.liefVorher)) {
     b.durchlass = DURCHLASS_S;
+    b.liefVorher = false;
     return false;
   }
+  b.liefVorher = geradeaus;
   b.ziel = ziel;
   b.richtung = richtungZu(b, ziel);
   b.flieht = true;

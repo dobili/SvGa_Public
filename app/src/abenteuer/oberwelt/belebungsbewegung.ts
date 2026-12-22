@@ -41,6 +41,8 @@ export interface Bewegung extends Flug, Wegstand {
   verscheucht?: boolean;
   /** Sekunden, die ein eingeklemmtes Tier den Helden noch durchlässt (Sperre aus, tierweg.ts). */
   durchlass?: number;
+  /** Ein großes Tier wich zuletzt geradeaus aus und lief vor dem Helden her (tierweg.ts, scheuche). */
+  liefVorher?: boolean;
 }
 
 /** Was ein Schritt von der Welt wissen muss. */
@@ -234,13 +236,17 @@ function hoertZu(b: Bewegung, v: Belebung, dt: number, u: Umgebung): boolean {
   return b.hoertZu < ZUHOEREN_HOECHSTENS;
 }
 
+// Ein so kleiner Rest dreht niemanden um: Ein Pferd auf 23,98 glich erst nach rechts aus, blickte so
+// zum Helden, hielt das Feld für besetzt und stand 2,5 Sekunden im Weg (Herdenprobe 22.12.2026).
+const KORREKTUR = 0.1;
+
 /** Rückt auf das Ziel zu, erst waagerecht, dann senkrecht; true, wenn es angekommen ist. */
 function geheZu(b: Bewegung, ziel: Feld, weite: number): boolean {
   const achse = Math.abs(ziel.x - b.x) > ANGEKOMMEN ? "x" : "y";
   const rest = ziel[achse] - b[achse];
   const schritt = Math.sign(rest) * Math.min(Math.abs(rest), weite);
   b[achse] += schritt;
-  if (schritt !== 0) {
+  if (Math.abs(rest) > KORREKTUR) {
     if (achse === "x") b.richtung = schritt > 0 ? "rechts" : "links";
     else b.richtung = schritt > 0 ? "unten" : "oben";
   }

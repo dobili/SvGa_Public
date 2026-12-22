@@ -171,6 +171,28 @@ describe("Der Held wird nie eingesperrt", () => {
     }
   });
 
+  it("steht das Pferd eine Spur neben der Kachelmitte, geht es trotzdem gleich los", () => {
+    // Held rechts neben ihm, Ziel oben: Der kleine Ausgleich nach rechts darf es nicht umdrehen.
+    const held = { x: 24.85, y: 23 };
+    const u: Umgebung = {
+      held,
+      frei: () => true,
+      belegt: (x, y) => x === 25 && y === 23,
+      zufall: () => 0.5,
+    };
+    const v = tier("wildpferde", 24, 23);
+    const b = { ...neueBewegung({ x: 23.95, y: 23 }, "oben"), ziel: { x: 24, y: 21 } };
+    b.verscheucht = true;
+    for (let t = 0; t < 0.5; t += DT) schritt(b, v, DT, u);
+    expect(b.y).toBeLessThan(22);
+  });
+
+  it("im Gang ohne Platz zur Seite: einmal geradeaus, dann lässt die Kuh ihn durch", () => {
+    const gang = (x: number, y: number) => y === 10 && x > 0;
+    const zeit = draenge(herdeAuf([[20, 10]], "liegen"), { x: 21, y: 10 }, "links", gang);
+    expect(zeit ?? Infinity).toBeLessThanOrEqual(FREI_HOECHSTENS_S);
+  });
+
   it("zwischen zwei Kacheln hält ihn die Kuh auf, an der er wirklich hängt", () => {
     const herde = herdeAuf([[10, 5]]);
     expect(grossesTierVor({ x: 9.5, y: 6 }, "oben", herde)).toBe(herde[0]);

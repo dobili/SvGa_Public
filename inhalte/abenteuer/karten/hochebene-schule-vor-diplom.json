@@ -7466,7 +7466,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       }
      ]
     },
@@ -7613,7 +7613,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "sagt",
@@ -7862,7 +7862,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "blick",
@@ -7905,7 +7905,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "blick",

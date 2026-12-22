@@ -11273,7 +11273,7 @@
      "name": "kindSteinehuepfen",
      "type": "statist",
      "x": 1024,
-     "y": 336,
+     "y": 320,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11287,17 +11287,17 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "von",
        "type": "string",
-       "value": "63,21"
+       "value": "63,20"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "65,21"
+       "value": "65,20"
       },
       {
        "name": "sagt",

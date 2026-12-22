@@ -33,6 +33,8 @@
   background: var(--flaeche);
   color: var(--text);
   font-family: inherit;
+  /* Auch die Auswahl folgt der eingestellten Schriftgröße (App-Prüfung, 22.12.2026). */
+  font-size: max(16px, var(--groesse-grund));
 }
 
 .druckwahl-titel {

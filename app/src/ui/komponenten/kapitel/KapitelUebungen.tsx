@@ -15,7 +15,8 @@ import { useSpeicher } from "../../../speicher/speicher";
 
 /**
  * Die Übungen eines Kapitels mit ihrem Stand; „Übungen lösen“ geht sie der Reihe nach durch, die
- * ungelösten zuerst.
+ * ungelösten zuerst. Sind alle gelöst, wird daraus der ruhigere Knopf „Alle gelöst: noch einmal
+ * üben“ statt „0 von 3 offen“ (App-Prüfung, 22.12.2026).
  */
 export function KapitelUebungen({ kapitel }: { kapitel: Kapitel }) {
   const { navigiere } = useNavigation();
@@ -33,10 +34,12 @@ export function KapitelUebungen({ kapitel }: { kapitel: Kapitel }) {
       {erste && (
         <button
           type="button"
-          className="knopf-haupt"
+          className={offen.length > 0 ? "knopf-haupt" : "knopf-zweit"}
           onClick={() => navigiere({ bildschirm: "uebung", ...erste, reihe })}
         >
-          {t("kapitel.uebungenLoesen", { offen: offen.length, gesamt: kapitel.uebungen.length })}
+          {offen.length > 0
+            ? t("kapitel.uebungenLoesen", { offen: offen.length, gesamt: kapitel.uebungen.length })
+            : t("kapitel.uebungenAlleGeloest")}
         </button>
       )}
       {/* Seit 0.2.85 (Wunsch des Autors) ein Raster kleiner Nummern statt einer langen Liste:

@@ -33,12 +33,12 @@ describe("Maßstab der eigenen Wertung", () => {
     const u = umgerechnet("rapid", 1680, "chesscom");
     expect(rapid).toEqual({
       zahl: `${u?.von}–${u?.bis}`,
-      liste: "chess.com Schnellschach",
+      liste: "Chess.com Schnellschach",
       ausserhalb: false,
     });
-    expect(zahlImMassstab("blitz", 1500, "chesscom").liste).toBe("chess.com Blitz");
+    expect(zahlImMassstab("blitz", 1500, "chesscom").liste).toBe("Chess.com Blitz");
     // Klassisch auf chess.com: Vergleich mit Schnellschach, chess.com hat keine klassische Wertung.
-    expect(zahlImMassstab("classical", 2120, "chesscom").liste).toBe("chess.com Schnellschach");
+    expect(zahlImMassstab("classical", 2120, "chesscom").liste).toBe("Chess.com Schnellschach");
     expect(zahlImMassstab("classical", 2120, "chesscom").zahl).toMatch(/^\d{4}–\d{4}$/);
     const fide = zahlImMassstab("classical", 2120, "fide");
     expect(fide.liste).toBe("FIDE");
@@ -57,7 +57,7 @@ describe("Maßstab der eigenen Wertung", () => {
       "FIDE erst ab etwa 1730 (Lichess Klassisch)",
     );
     expect(ausserhalbText("blitz", 3200, "chesscom")).toMatch(
-      /^chess\.com Blitz nur bis etwa \d{4} \(Lichess Blitz\)$/,
+      /^Chess\.com Blitz nur bis etwa \d{4} \(Lichess Blitz\)$/,
     );
   });
 
@@ -99,7 +99,7 @@ describe("Maßstab der eigenen Wertung", () => {
     const html = renderToStaticMarkup(<Massstabwahl massstab="fide" beiWahl={() => {}} />);
     expect(html).toContain('aria-label="Maßstab der Wertung"');
     expect(html).toMatch(/aria-checked="false"[^>]*>Lichess</);
-    expect(html).toMatch(/aria-checked="false"[^>]*>chess\.com</);
+    expect(html).toMatch(/aria-checked="false"[^>]*>Chess\.com</);
     expect(html).toMatch(/aria-checked="true"[^>]*>FIDE</);
   });
 });

@@ -218,6 +218,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:In die Hütte lässt Ward ihn",
     ),
     "gespraech": (
+        "maple-falls-aussen:Owen legt drei Karten ab", "maple-falls-aussen:Die Kette ist wieder abgesprungen.",
+        "maple-falls-diner:Hector rückt den Rahmen an",
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.
         "ironwood-aussen:Ihr spielt Partie um Partie.", "ironwood-aussen:Als die Lampen am Gleis",
         "maple-falls-aussen:Lily hat ein neues Kreidebrett", "maple-falls-aussen:Ihr spielt mit dem",

@@ -19,6 +19,7 @@ import {
   type Tagesablaeufe,
 } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { nachtsheim } from "../regeln/nachtsheim";
 import { zielangabe, zielangaben } from "./zielsuche";
 
 let vorrat: Promise<Tagesablaeufe> | null = null;
@@ -62,6 +63,9 @@ export function nachUhr<T extends object>(
     ),
   );
   const fest = festgehaltene(ort.figuren, zuordnung, ziele, variablen, ablaeufe);
+  // Nachts nach Hause (Befund N6, 22.12.2026): Das `wenn` der Szene hält diese Personen nicht mehr.
+  const heim = nachtsheim(ort, zuordnung, ziele, variablen, ablaeufe, stunde);
+  for (const p of heim.frei) fest.delete(p);
   // Ortsgebunden festgehalten (fest_auf): hier fest, anderswo nicht da (12.12.2026, Musikhaus-Saal).
   const gebunden = festAuf(ablaeufe, kennung, variablen);
   for (const p of gebunden.hier) fest.add(p);
@@ -72,6 +76,7 @@ export function nachUhr<T extends object>(
     zuordnung,
     fest,
     anderswo: gebunden.anderswo,
+    fehlt: heim.fehlt,
     fort: fortgeschickte(ort.figuren, zuordnung, variablen),
     ablaeufe,
     innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,

@@ -3011,3 +3011,17 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   deckende Punkte: Der Schatten der Camper fällt weg, damit `unten` auf den Rädern liegt wie beim Pkw.
 - **Ordner:** Paketbau und App kennen nur pkw, bus und zug. Darum liegen die neuen Bögen dort; die
   Routen nennen sie über `bilder`. Werkzeug: werkzeuge/fahrzeuge_land.py im privaten Repository.
+
+## Nachts nach Hause: `nachts_heim` (Befund N6, 22.12.2026)
+
+- **Warum:** Gilt das `wenn` einer Figur in orte.json, hielt die Geschichte sie rund um die Uhr
+  fest; außerhalb des Heimatorts zählt der Tagesablauf gar nicht. So saßen um 23 Uhr Kinder in der
+  Bibliothek und Mrs. Albescu im Regen.
+- **Regel:** Eine Figur mit `nachts_heim` (true oder Bedingung) ist von 21 bis 7 Uhr nicht an ihrem
+  Szenenplatz. Im Heimatort stellt sie dann der Tagesablauf auf, sonst fehlt sie.
+- **Ausnahmen:** Wer Ziel eines Schritts, Umwegs oder von „Was jetzt?“ ist, bleibt. Wer selbst eine
+  Quest beginnen kann, trägt eine Bedingung (Mae, Tamsin, Mrs. Albescu, Odette).
+- **Nie vor den Augen des Spielers:** Auf derselben Karte gilt die Stunde des letzten Aufbaus weiter,
+  auch über Gespräch und Partie.
+- **Wo:** app/src/abenteuer/regeln/nachtsheim.ts, dieselbe Regel in
+  pipeline/abenteuer/gesamtsimulation-uhr.cjs; Tests nachtsheim.test.ts, test_abenteuer_nachtsheim.py.

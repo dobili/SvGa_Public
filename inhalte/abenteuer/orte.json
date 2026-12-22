@@ -255,6 +255,7 @@
         },
         {
           "kennung": "mapleFalls.carla",
+          "nachts_heim": true,
           "name": "figur.carla.name",
           "sprite": "figuren/carla.png",
           "dialog": "maple-falls-aussen.carla",
@@ -262,6 +263,7 @@
         },
         {
           "kennung": "mapleFalls.carlaSchule",
+          "nachts_heim": true,
           "name": "figur.carla.name",
           "sprite": "figuren/carla.png",
           "dialog": "maple-falls-aussen.carla",
@@ -269,6 +271,7 @@
         },
         {
           "kennung": "mapleFalls.carlaClub",
+          "nachts_heim": true,
           "name": "figur.carla.name",
           "sprite": "figuren/carla.png",
           "dialog": "maple-falls-aussen.carla",
@@ -276,6 +279,7 @@
         },
         {
           "kennung": "mapleFalls.owen",
+          "nachts_heim": true,
           "name": "figur.owen.name",
           "sprite": "figuren/owen.png",
           "dialog": "maple-falls-aussen.calloway",
@@ -283,6 +287,7 @@
         },
         {
           "kennung": "mapleFalls.prattSteg",
+          "nachts_heim": true,
           "name": "figur.pratt.name",
           "sprite": "figuren/pratt.png",
           "dialog": "maple-falls-park.steg",
@@ -788,6 +793,7 @@
         },
         {
           "kennung": "cedarCreek.dex",
+          "nachts_heim": true,
           "name": "figur.dex.name",
           "sprite": "figuren/dex.png",
           "dialog": "cedar-creek-bibliothek.dex",
@@ -795,6 +801,7 @@
         },
         {
           "kennung": "cedarCreek.mae",
+          "nachts_heim": "maeEingeladen oder nachtImLesesaal oder nicht reiheMaeBestanden",
           "name": "figur.mae.name",
           "sprite": "figuren/mae.png",
           "dialog": "cedar-creek-bibliothek.mae",
@@ -822,6 +829,7 @@
         },
         {
           "kennung": "cedarCreek.zwillinge",
+          "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
           "dialog": "cedar-creek-aussen.zwillinge",
@@ -829,6 +837,7 @@
         },
         {
           "kennung": "cedarCreek.jonah",
+          "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
           "dialog": "cedar-creek-aussen.zwillinge",
@@ -845,6 +854,7 @@
         },
         {
           "kennung": "cedarCreek.zwillingeDrinnen",
+          "nachts_heim": true,
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
           "dialog": "cedar-creek-bibliothek.zwillinge",
@@ -852,6 +862,7 @@
         },
         {
           "kennung": "cedarCreek.jonahDrinnen",
+          "nachts_heim": true,
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
           "dialog": "cedar-creek-bibliothek.zwillinge",
@@ -1283,6 +1294,7 @@
         },
         {
           "kennung": "wegMapleCedar.pratt",
+          "nachts_heim": true,
           "name": "figur.pratt.name",
           "sprite": "figuren/pratt.png",
           "dialog": "weg-maple-cedar.tafel",
@@ -1290,6 +1302,7 @@
         },
         {
           "kennung": "wegMapleCedar.tessa",
+          "nachts_heim": true,
           "name": "figur.tessa.name",
           "sprite": "figuren/joggerin.png",
           "dialog": "weg-maple-cedar.tessa",
@@ -1304,6 +1317,7 @@
         },
         {
           "kennung": "wegMapleCedar.odette",
+          "nachts_heim": "flohmarktKarteErhalten",
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
           "dialog": "weg-maple-cedar.ereignis_flohmarkt",
@@ -1311,6 +1325,7 @@
         },
         {
           "kennung": "wegMapleCedar.tessaFluss",
+          "nachts_heim": true,
           "name": "figur.tessa.name",
           "sprite": "figuren/joggerin.png",
           "dialog": "weg-maple-cedar.tessa",
@@ -1325,6 +1340,7 @@
         },
         {
           "kennung": "wegMapleCedar.tessaZedern",
+          "nachts_heim": true,
           "name": "figur.tessa.name",
           "sprite": "figuren/joggerin.png",
           "dialog": "weg-maple-cedar.tessa",
@@ -1761,6 +1777,7 @@
         },
         {
           "kennung": "riverton.tamsin",
+          "nachts_heim": "slickGetroffen und (zuschauenAngeboten oder nicht reiheTamsinBestanden)",
           "name": "figur.tamsin.name",
           "sprite": "figuren/tamsin.png",
           "dialog": "riverton-pavillon.tamsin",
@@ -1820,6 +1837,7 @@
         },
         {
           "kennung": "riverton.albescu",
+          "nachts_heim": "schuppenOffen oder nicht gefundenSchluessel",
           "name": "figur.albescu.name",
           "sprite": "figuren/albescu.png",
           "dialog": "riverton-aussen.albescu",

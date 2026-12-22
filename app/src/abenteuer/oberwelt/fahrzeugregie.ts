@@ -25,68 +25,18 @@ import {
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import { wegZu } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
+import { raeumeHalteweg } from "./haltweg";
+import { stehtAmHalt, warte, type Fahrzeugbuehne } from "./haltwarten";
 import { stelle } from "./stellschicht";
 import { lageVon, type Fahrzeug } from "./verkehr";
 import { zugschritt } from "./zugtuer";
 
+export type { Fahrzeugbuehne } from "./haltwarten";
+
 /** Mitte einer Kachel. */
 const MITTE = 0.5;
-/** Länger wartet kein Dialog auf ein Fahrzeug (ms): danach geht es ohne weiter. */
-const FRIST_MS = 20_000;
 /** Datenfeld am Helden: Er ist eingestiegen und unsichtbar (zeigeHeldWieder macht ihn sichtbar). */
 const EINGESTIEGEN = "eingestiegen";
-
-/** Was die Regie von der Szene braucht (szene.ts). */
-export interface Fahrzeugbuehne {
-  readonly verkehr: {
-    readonly bereit: boolean;
-    ankunft(route: string, amHalt?: boolean): Fahrzeug | null;
-    abfahrt(route: string): Fahrzeug | null;
-    fahrzeuge(): readonly Fahrzeug[];
-    /** Stünde eine Figur auf dem Feld im Fahrzeug (verkehrsschicht.ts)? */
-    imFahrzeug?(f: Fahrzeug, x: number, y: number): boolean;
-  } | null;
-  readonly events: Phaser.Events.EventEmitter;
-}
-
-/** Wartet Bild für Bild, bis `fertig` gilt; Ausgabe false nach der Frist. */
-function warte(buehne: Fahrzeugbuehne, fertig: () => boolean): Promise<boolean> {
-  if (fertig()) return Promise.resolve(true);
-  return new Promise((loese) => {
-    const beginn = Date.now();
-    const pruefe = () => {
-      const zeitUm = Date.now() - beginn > FRIST_MS;
-      if (!fertig() && !zeitUm) return;
-      buehne.events.off("update", pruefe);
-      loese(!zeitUm);
-    };
-    buehne.events.on("update", pruefe);
-  });
-}
-
-/** So nah vor dem Halt (Felder) und so lange (ms) muss ein Fahrzeug stehen, um als da zu gelten. */
-const KURZ_VOR_HALT = 8;
-const STEHT_MS = 400;
-
-/**
- * Prüfung je Bild: Steht das Fahrzeug an seinem Halt? Auch kurz davor, wenn dort jemand auf der
- * Fahrbahn wartet (Fernbus Ironwood 7 Felder davor, die Zeile hing 20 s). Dann ist dort sein Halt.
- */
-function stehtAmHalt(f: Fahrzeug): () => boolean {
-  let seit: number | null = null;
-  return () => {
-    if (f.haltBei === null || f.tempo > 0) {
-      seit = null;
-      return false;
-    }
-    if (f.strecke >= f.haltBei) return true;
-    if (f.haltBei - f.strecke > KURZ_VOR_HALT) return false;
-    seit ??= Date.now();
-    if (Date.now() - seit < STEHT_MS) return false;
-    f.haltBei = f.strecke; // sonst rollte es nach, sobald die Wartenden eingestiegen sind
-    return true;
-  };
-}
 
 /** Art der Route, deren Fahrzeug mit Schritt ein- und aussteigen lässt (zugtuer.ts). */
 const ZUG = "zug";
@@ -111,6 +61,26 @@ const drinnen =
 const tuerfrei = (z: Fuehrungszugang) => (x: number, y: number) => (z.weg ?? z.frei)(x, y);
 
 /**
+ * Wartet, bis das Fahrzeug am Halt steht oder die Ankunft abgebrochen ist; wer so lange auf der
+ * Fahrbahn steht, tritt zur Seite (haltweg.ts). Ausgabe false nach der Frist.
+ */
+async function bisZumHalt(
+  b: Fahrzeugbuehne,
+  z: Fuehrungszugang,
+  f: Fahrzeug,
+  mitfahrende: readonly string[],
+): Promise<boolean> {
+  const verkehr = b.verkehr;
+  if (!verkehr) return false;
+  const steht = stehtAmHalt(f, verkehr);
+  const halteweg = () => verkehr.halteweg?.(f) ?? null;
+  const beende = raeumeHalteweg(z, { events: b.events, fahrzeug: f, halteweg, mitfahrende });
+  const da = await warte(b, () => f.haltBei === null || steht());
+  await beende();
+  return da;
+}
+
+/**
  * Ankunft: Fahrzeug bis zum Halt, dann steigen die Genannten an der Tür aus (blenden ein) und gehen
  * zum Helden; steigt der Held selbst aus (Ankunft auf der Karte), geht er von dort selbst weiter.
  */
@@ -119,10 +89,9 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
   const f = verkehr.ankunft(a.route);
   if (!f) return console.warn(`Story-Fahrt: Route ${a.route} fehlt oder ist zugestellt`);
-  const steht = stehtAmHalt(f);
   // Abgebrochen (brichAnkunftAb): Das Fahrzeug fährt durch, niemand steigt aus.
   const abgebrochen = () => f.haltBei === null;
-  if (!(await warte(b, () => steht() || abgebrochen())))
+  if (!(await bisZumHalt(b, z, f, a.personen)))
     return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
   if (abgebrochen()) return;
   const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drinnen(verkehr, f));
@@ -269,8 +238,7 @@ async function abfahrt(
   if (!f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
   // Fährt es noch ein, erst warten, bis es steht: Die Türfelder rechnen von seiner Lage
   // (Vorbehalt des Verifizierers teil22, Crossroads).
-  const steht = stehtAmHalt(f);
-  await warte(b, () => f.haltBei === null || steht());
+  await bisZumHalt(b, z, f, a.personen);
   const drin = drinnen(verkehr, f);
   const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drin);
   const tuer = (i: number) => felder[i] ?? felder[0] ?? f.route.punkte[0] ?? { x: 0, y: 0 };

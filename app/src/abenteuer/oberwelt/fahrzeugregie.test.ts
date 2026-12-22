@@ -155,27 +155,31 @@ describe("Abfahrt im Gespräch", () => {
     loeseAbfahrt();
   });
 
-  it("hält es kurz vor dem Halt vor Wartenden, wird dort eingestiegen statt bis zur Frist gewartet", async () => {
+  it("steht es vor jemandem, der nicht weicht, wird dort eingestiegen, egal wie weit vor dem Halt", async () => {
     vi.useFakeTimers();
     try {
-      const bus = { ...amHalt(), strecke: HALT - 7 }; // Fernbus Ironwood
+      const bus = { ...amHalt(), strecke: HALT - 8.5 }; // Fernbus Ironwood
       const { buehne } = buehneMit([bus]);
       const bilder = new Set<() => void>();
       const events = {
         on: (_e: string, fn: () => void) => bilder.add(fn),
         off: (_e: string, fn: () => void) => bilder.delete(fn),
       };
-      const mitBild = { ...buehne, events: events as unknown as Fahrzeugbuehne["events"] };
+      const mitBild: Fahrzeugbuehne = {
+        verkehr: buehne.verkehr && { ...buehne.verkehr, stehtVorJemandem: () => true },
+        events: events as unknown as Fahrzeugbuehne["events"],
+      };
       const { z, held } = zugang();
       const fahrt = fahrzeugfahrt(mitBild, z, { route: "bus", art: "abfahrt", personen: ["held"] });
       await Promise.resolve();
       expect(held.alpha).toBe(1);
-      vi.advanceTimersByTime(500);
+      [...bilder].forEach((b) => b());
+      vi.advanceTimersByTime(3000);
       [...bilder].forEach((b) => b());
       // Der Held steht hier mehr als 6 Felder von der Tür; das Umstellen blendet (Attrappe sofort).
       await fahrt;
       expect(held.alpha).toBe(0);
-      expect(bus.haltBei).toBe(HALT - 7); // bleibt dort stehen, rollt nicht zum Halt nach
+      expect(bus.haltBei).toBe(HALT - 8.5); // bleibt dort stehen, rollt nicht zum Halt nach
       loeseAbfahrt();
     } finally {
       vi.useRealTimers();

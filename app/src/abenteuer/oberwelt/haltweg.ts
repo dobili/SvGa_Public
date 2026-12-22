@@ -1,0 +1,217 @@
+/**
+ * Der Weg eines Story-Fahrzeugs bis zu seinem Halt und wer dort im Weg steht (fahrzeugregie.ts).
+ *
+ * Warum (Messung des Verifizierers 22.12.2026, Fernbus Ironwood): Held, Mama und Juno warteten auf der
+ * Fahrbahn. Der Bus hielt 8,5 Felder vor seinem Halt vor ihnen, nur seine Nase war im Bild, und die
+ * Zeile hing bis zur Frist von 20 Sekunden, weil die Gruppe ihrerseits auf den Bus wartete. Jetzt
+ * tritt die Gruppe neben die Fahrbahn, sobald das Fahrzeug kommt, und es erreicht seinen Halt.
+ *
+ * - `haltewegVon` rechnet, welche Punkte im Weg liegen: die Spur vor der Front (dort bremst
+ *   verkehr.ts, hindernis) und die Grundrisse der Wagen bis zum Halt (fahrzeugkoerper.ts, trifft).
+ * - `raeumeHalteweg` schickt Held, Begleiter und Mitfahrende auf das nächste freie Feld daneben,
+ *   lieber auf den Gehweg als auf die andere Spur. Andere Figuren gehen nur, wenn sie in der Spur
+ *   stehen: Wer an der Haltestelle wartet (Edna), bleibt, wo er ist.
+ * Rolle im Gesamtbild: Hilfe der Fahrzeugregie, Wege über fuehrungsschicht.ts.
+ * Abhängigkeiten: Phaser, fahrbahn.ts, fahrzeuggrundriss.ts, fuehrungsschicht.ts, gefuehrterweg.ts,
+ * heldkoerper.ts, verkehr.ts.
+ */
+import Phaser from "phaser";
+import type { Feld } from "./belebung";
+import type { Fahrbahn } from "./fahrbahn";
+import {
+  eindringtiefe,
+  FIGURENSPIEL_PX,
+  fusskoerper,
+  ueberschneiden,
+  type Rechteck,
+} from "./fahrzeuggrundriss";
+import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import { blickZu, wegZu } from "./gefuehrterweg";
+import { fusskachel } from "./heldkoerper";
+import { ANFAHRFREI, feldVon, VORSCHAU, type Fahrzeug } from "./verkehr";
+import { lageBei } from "./verkehrsroute";
+
+/** Abstand der Stichproben entlang der Route (Felder). */
+const STICHPROBE = 0.5;
+/** Mitte einer Kachel. */
+const MITTE = 0.5;
+/** So weit (Felder) tritt jemand höchstens zur Seite. */
+const SEITE_HOECHSTENS = 5;
+/** So oft sieht die Regie nach, ob wieder jemand im Weg steht (ms). */
+const NACHSEHEN_MS = 200;
+
+/** Was auf dem Weg eines Fahrzeugs bis zum Halt liegt. */
+export interface Halteweg {
+  /** Liegt das Feld in der Spur, vor der das Fahrzeug bremst? */
+  spur(f: Feld): boolean;
+  /** Träfe ein Wagen diesen Körper (Kartenpixel) um mehr als `spiel` Pixel? */
+  trifft(koerper: Rechteck, spiel: number): boolean;
+  /** Liegt das Feld auf einer Fahrbahn (auch der anderen Spur)? */
+  strasse(f: Feld): boolean;
+}
+
+/**
+ * Der Halteweg eines Fahrzeugs von seiner Lage bis zum Halt; ohne Halt leer.
+ * Eingaben: Fahrzeug, seine Grundrisse je Strecke (verkehrsschicht.ts), Fahrbahnen, Kachelgröße.
+ * Beispiel: Fernbus Ironwood nach links auf Reihe 29, Halt (13,29) → Spur von der Front bis Spalte 7.
+ */
+export function haltewegVon(
+  f: Fahrzeug,
+  grundrisse: (strecke: number) => readonly Rechteck[],
+  fahrbahnen: readonly Fahrbahn[],
+  k: number,
+): Halteweg {
+  const halt = f.haltBei ?? f.strecke;
+  const spur = new Set<string>();
+  const flaechen: Rechteck[] = [];
+  const front = f.laenge / 2 + VORSCHAU + ANFAHRFREI + 1;
+  for (let s = f.strecke; s <= halt + front; s += STICHPROBE) {
+    const feld = feldVon(lageBei(f.route, s));
+    spur.add(`${feld.x},${feld.y}`);
+    if (s <= halt) flaechen.push(...grundrisse(s));
+  }
+  if (f.haltBei !== null) flaechen.push(...grundrisse(halt));
+  return {
+    spur: (p) => spur.has(`${p.x},${p.y}`),
+    trifft: (koerper, spiel) =>
+      flaechen.some((g) => ueberschneiden(g, koerper) && eindringtiefe(g, koerper) > spiel),
+    strasse: (p) => fahrbahnen.some((b) => aufFahrbahn(b, p, k)),
+  };
+}
+
+/** Liegt die Mitte des Felds zwischen den Bordsteinen der Fahrbahn? */
+function aufFahrbahn(b: Fahrbahn, p: Feld, k: number): boolean {
+  const [entlang, quer] = b.a === "w" ? [p.x, p.y] : [p.y, p.x];
+  const [von, bis] = b.a === "w" ? [b.oben, b.unten] : [b.links, b.rechts];
+  const mitte = (quer + MITTE) * k;
+  return entlang >= b.von && entlang <= b.bis && mitte > (von ?? 0) && mitte < (bis ?? 0);
+}
+
+/**
+ * Das nächste Feld neben dem Halteweg, das zu Fuß erreichbar ist: zuerst neben der Straße, sonst
+ * auf der anderen Spur; null, wenn es keines gibt.
+ * Eingaben: Feld der Person, begehbar, was im Weg liegt, Straße.
+ * Beispiel: Held auf (20,29), Bus auf Reihe 29, Gehweg Reihe 28 → (20,28) oder, wenn der Wagen über
+ * den Bordstein ragt, (20,27).
+ */
+export function seitenfeld(
+  hier: Feld,
+  frei: Fuehrungszugang["frei"],
+  imWeg: (f: Feld) => boolean,
+  strasse: (f: Feld) => boolean,
+): Feld | null {
+  const daneben: Feld[] = [];
+  for (let y = hier.y - SEITE_HOECHSTENS; y <= hier.y + SEITE_HOECHSTENS; y++)
+    for (let x = hier.x - SEITE_HOECHSTENS; x <= hier.x + SEITE_HOECHSTENS; x++)
+      if (frei(x, y) && !imWeg({ x, y })) daneben.push({ x, y });
+  for (const ziele of [daneben.filter((f) => !strasse(f)), daneben]) {
+    const weg = ziele.length > 0 ? wegZu(hier, ziele, frei) : null;
+    const ende = weg?.at(-1);
+    if (ende && weg && weg.length <= SEITE_HOECHSTENS + 1) return ende;
+  }
+  return null;
+}
+
+/** Eine Person auf der Karte, die im Weg stehen kann. */
+interface Person {
+  /** Name für `#gehe` („held“, „juno“). */
+  readonly wer: string;
+  readonly sprite: Phaser.GameObjects.Sprite;
+  /** Gehört zur Gruppe (Held, Begleiter, Mitfahrende): macht auch neben der Spur Platz. */
+  readonly gruppe: boolean;
+}
+
+const GEFOLGE = "gefolge:";
+const GEIST = "begleiter:";
+
+/** Held, Begleiter und Figuren der Karte, die sichtbar sind (der Geist zählt nicht). */
+function personen(z: Fuehrungszugang, mitfahrende: readonly string[]): Person[] {
+  const liste: Person[] = z.held.alpha > 0 ? [{ wer: "held", sprite: z.held, gruppe: true }] : [];
+  for (const kind of z.szene.children.list) {
+    if (!(kind instanceof Phaser.GameObjects.Sprite) || kind === z.held || !kind.name) continue;
+    if (!kind.visible || kind.alpha <= 0 || kind.name.startsWith(GEIST)) continue;
+    const begleiter = kind.name.startsWith(GEFOLGE);
+    const wer = begleiter ? kind.name.slice(GEFOLGE.length) : kind.name;
+    liste.push({ wer, sprite: kind, gruppe: begleiter || mitfahrende.includes(wer) });
+  }
+  return liste;
+}
+
+/** Körper der Person, als stünde ihr Punkt auf (x, y): der Held mit seinem Körper (auch auf dem Rad). */
+function koerperAuf(p: Person, x: number, y: number): Rechteck {
+  const b = p.wer === "held" ? p.sprite.body : null;
+  if (!(b instanceof Phaser.Physics.Arcade.Body)) return fusskoerper({ x, y });
+  return { x: b.x + x - p.sprite.x, y: b.y + y - p.sprite.y, breite: b.width, hoehe: b.height };
+}
+
+/** Was die Regie vom Fahrzeug und der Szene braucht. */
+export interface Raeumung {
+  readonly events: Phaser.Events.EventEmitter;
+  readonly fahrzeug: Fahrzeug;
+  /** Der Halteweg jetzt (verkehrsschicht.ts); er wird kürzer, während das Fahrzeug kommt. */
+  readonly halteweg: () => Halteweg | null;
+  readonly mitfahrende: readonly string[];
+}
+
+/**
+ * Hält den Weg bis zum Halt frei, bis `beende` gerufen wird: Wer darin steht (nicht, wer gerade
+ * geht), tritt zur Seite und schaut zum Fahrzeug. Sieht alle NACHSEHEN_MS nach, weil eine Figur mit
+ * `#gehe` in derselben Zeile erst später neben dem Helden steht (Mama in Ironwood).
+ * Ausgabe: `beende`, erfüllt, wenn alle angefangenen Schritte zur Seite fertig sind.
+ */
+export function raeumeHalteweg(z: Fuehrungszugang, r: Raeumung): () => Promise<void> {
+  const unterwegs = new Map<string, Promise<void>>();
+  const zuletzt = new Map<string, string>();
+  let naechstes = 0;
+  const pruefe = () => {
+    const f = r.fahrzeug;
+    if (Date.now() < naechstes || f.haltBei === null || f.strecke >= f.haltBei) return;
+    naechstes = Date.now() + NACHSEHEN_MS;
+    const weg = r.halteweg();
+    if (!weg) return;
+    const alle = personen(z, r.mitfahrende);
+    const vergeben = new Set(alle.map((p) => schluessel(fusskachel(p.sprite, z.kachel))));
+    for (const p of alle) {
+      const ort = `${p.sprite.x},${p.sprite.y}`;
+      const steht = zuletzt.get(p.wer) === ort;
+      zuletzt.set(p.wer, ort);
+      if (!steht || unterwegs.has(p.wer)) continue;
+      const ziel = platzNeben(z, p, weg, vergeben);
+      if (!ziel) continue;
+      vergeben.add(schluessel(ziel));
+      const blick = blickZu(ziel, fusskachel(p.sprite, z.kachel));
+      const auftrag = { wer: p.wer, ziel: { feld: ziel, ...(blick ? { blick } : {}) } };
+      unterwegs.set(
+        p.wer,
+        fuehre(z, auftrag).finally(() => unterwegs.delete(p.wer)),
+      );
+    }
+  };
+  r.events.on("update", pruefe);
+  return async () => {
+    r.events.off("update", pruefe);
+    await Promise.all(unterwegs.values());
+  };
+}
+
+const schluessel = (f: Feld): string => `${f.x},${f.y}`;
+
+/** Steht die Person im Halteweg, das Feld, auf das sie zur Seite tritt; sonst null. */
+function platzNeben(
+  z: Fuehrungszugang,
+  p: Person,
+  weg: Halteweg,
+  vergeben: ReadonlySet<string>,
+): Feld | null {
+  // Der Held zählt für das Fahrzeug bei jeder Berührung, die übrigen erst ab FIGURENSPIEL_PX.
+  const spiel = p.wer === "held" ? 0 : FIGURENSPIEL_PX;
+  const hier = fusskachel(p.sprite, z.kachel);
+  const steckt = p.gruppe && weg.trifft(koerperAuf(p, p.sprite.x, p.sprite.y), spiel);
+  if (!weg.spur(hier) && !steckt) return null;
+  const mitte = (n: number) => (n + MITTE) * z.kachel;
+  const imWeg = (f: Feld) =>
+    vergeben.has(schluessel(f)) ||
+    weg.spur(f) ||
+    weg.trifft(koerperAuf(p, mitte(f.x), mitte(f.y)), spiel);
+  return seitenfeld(hier, z.weg ?? z.frei, imWeg, (f) => weg.strasse(f));
+}

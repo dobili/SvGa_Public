@@ -7,7 +7,6 @@ import copy
 
 from pipeline.abenteuer.questvorbei import GEPRUEFT, befunde, gesetzt, quests, ungeprueft, wege
 
-
 # Merker, die erst nach dem verlangten Knoten wahr werden, also nie zu früh: am Ende des Epilogs
 # (epilog_lily) und nach dem Sieg gegen die Bullies (clique_sieg).
 SPAETER_GESETZT = {

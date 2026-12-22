@@ -10,9 +10,10 @@
  * und eine Bank, in der eine Figur verschwände, meiden die Zielfelder (fuehrungsschicht.ts).
  * Gemessen wird je Rahmen einmal (deckende Pixel, sitzumriss.ts); je Bild prüft die Schicht nur
  * Bilder über der Figur, deren Rahmen sie schneidet: wenige Dutzend Punkte je Bild.
+ * Häuser der Probe (guckloch.ts, 22.12.2026) blenden nicht ganz, sondern öffnen ein Loch.
  * Rolle im Gesamtbild: szene.ts legt die Schicht an (richteDurchblickEin, Bilder aus
  * stelleMoebelAuf), sie prüft nach jedem update; useBuehne.ts nennt die Sprecher des Gesprächs (`beteilige`, `entlasse`).
- * Abhängigkeiten: Phaser, durchblick.ts, heldtiefe.ts, sitzumriss.ts, vordergrund.ts.
+ * Abhängigkeiten: Phaser, durchblick.ts, gucklochhaus.ts, heldtiefe.ts, sitzumriss.ts, vordergrund.ts.
  */
 import Phaser from "phaser";
 import {
@@ -28,6 +29,8 @@ import {
   type Rechteck,
 } from "./durchblick";
 import { heldtiefe, sichtbaresHeldbild, type Tiefenmoebel } from "./heldtiefe";
+import { GUCKLOCH_HAEUSER } from "./guckloch";
+import { Gucklochhaus, type Lochfigur } from "./gucklochhaus";
 import type { Moebel } from "./moebel";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import type { Feld } from "./gefuehrterweg";
@@ -38,6 +41,15 @@ import { VORGABE_AB } from "./vordergrund";
 /** Betten erkennt man am Namen (wie vordergrund.ts); ihre Decke deckt die Liegende mit Absicht. */
 const BETT = /Bett/;
 
+/** Namen der Sprites, die mit dem Helden gehen. */
+const MITGEHEND = /^(gefolge|begleiter):/;
+
+/** Eine Figur der Szene mit ihrem Namen („held“, Name des Sprites). */
+interface Figur {
+  readonly name: string;
+  readonly sprite: Phaser.GameObjects.Sprite;
+}
+
 /** Ein Möbelbild, das blenden darf. */
 interface Blendbild {
   readonly bild: Phaser.GameObjects.Image;
@@ -46,6 +58,8 @@ interface Blendbild {
   readonly grund: number;
   /** Figuren (Name, „held“), die es im letzten Bild verdeckte. */
   readonly verdeckt: Set<string>;
+  /** Haus mit Guckloch (guckloch.ts): bleibt deckend, nur um die Figur entsteht ein Loch. */
+  readonly haus?: Gucklochhaus;
 }
 
 /** Gemessene Deckmasken je „Textur|Rahmen“, jede einmal. */
@@ -97,6 +111,7 @@ export class Durchblick {
   /** Sitz- und Liegemöbel: blenden nicht, zählen aber für Zielfelder (`verdecktAuf`). */
   private readonly sitzbilder: { bild: Phaser.GameObjects.Image; zuschnitt?: Rechteck }[] = [];
   private readonly beteiligte = new Set<string>();
+  private readonly haeuser = new Map<Moebel, Gucklochhaus>();
 
   constructor(private readonly szene: Phaser.Scene) {}
 
@@ -106,7 +121,18 @@ export class Durchblick {
       this.sitzbilder.push({ bild, ...(zuschnitt ? { zuschnitt } : {}) });
       return;
     }
-    this.bilder.push({ bild, zuschnitt, grund: m.deckkraft ?? 1, verdeckt: new Set() });
+    const haus = this.hausFuer(m, bild);
+    const grund = m.deckkraft ?? 1;
+    this.bilder.push({ bild, zuschnitt, grund, verdeckt: new Set(), ...(haus ? { haus } : {}) });
+  }
+
+  /** Das Haus mit Guckloch zu einem Möbel der Probe, sonst undefined (blendet dann ganz). */
+  private hausFuer(m: Moebel, bild: Phaser.GameObjects.Image): Gucklochhaus | undefined {
+    if (!GUCKLOCH_HAEUSER.has(m.name)) return undefined;
+    const haus = this.haeuser.get(m) ?? new Gucklochhaus((b) => lageVon(b, undefined));
+    if (!haus.nimm(bild)) return undefined;
+    this.haeuser.set(m, haus);
+    return haus;
   }
 
   /** Eine Figur spricht im Gespräch (`#sprecher`, Name des Sprites): Sie darf nicht verdeckt sein. */
@@ -129,11 +155,58 @@ export class Durchblick {
         if (this.verdeckt(eintrag, sprite, vorher)) eintrag.verdeckt.add(name);
         else eintrag.verdeckt.delete(name);
       }
+      if (eintrag.haus) continue;
       const ziel = eintrag.verdeckt.size > 0 ? eintrag.grund * DURCHSICHT : eintrag.grund;
       if (eintrag.bild.alpha !== ziel) {
         eintrag.bild.setAlpha(deckkraftSchritt(eintrag.bild.alpha, ziel, deltaMs));
       }
     }
+    if (this.haeuser.size === 0) return;
+    const mitgehend = this.mitgehende();
+    for (const haus of this.haeuser.values()) this.schrittHaus(haus, deltaMs, figuren, mitgehend);
+  }
+
+  /**
+   * Löcher eines Hauses: Held, Sprechende und wer mit dem Helden geht, jeder, solange er selbst
+   * verdeckt ist. Bis zur Nachprüfung (22.12.2026) schloss sich Junos Loch, sobald der Held
+   * heraustrat; blieb sie dahinter stehen, ragte nur ihr Kopf über die Dachkante.
+   */
+  private schrittHaus(
+    haus: Gucklochhaus,
+    deltaMs: number,
+    figuren: readonly Figur[],
+    mitgehend: readonly Figur[],
+  ): void {
+    const teile = this.bilder.filter((b) => b.haus === haus && b.bild.active);
+    for (const { name, sprite } of mitgehend) {
+      for (const teil of teile) {
+        if (this.verdeckt(teil, sprite, teil.verdeckt.has(name))) teil.verdeckt.add(name);
+        else teil.verdeckt.delete(name);
+      }
+    }
+    haus.schritt(
+      deltaMs,
+      [...figuren, ...mitgehend].map((f) => this.lochfigur(haus, f)),
+    );
+  }
+
+  /** Juno, Mama und Ambrose neben dem Helden (gefolgeschicht.ts, begleiterschicht.ts). */
+  private mitgehende(): Figur[] {
+    return this.szene.children.list.flatMap((kind) =>
+      kind instanceof Phaser.GameObjects.Sprite && MITGEHEND.test(kind.name)
+        ? [{ name: kind.name, sprite: kind }]
+        : [],
+    );
+  }
+
+  /** Lage einer Figur fürs Guckloch; verdeckt, wenn irgendein Teil des Hauses sie verdeckt. */
+  private lochfigur(haus: Gucklochhaus, { name, sprite }: Figur): Lochfigur {
+    return {
+      name,
+      rechteck: sichtbaresHeldbild(sprite, sichtbarImSprite(sprite)),
+      tiefe: sprite.depth,
+      verdeckt: this.bilder.some((b) => b.haus === haus && b.verdeckt.has(name)),
+    };
   }
 
   /**
@@ -161,8 +234,8 @@ export class Durchblick {
   }
 
   /** Die sichtbaren Figuren des Gesprächs, die auf der Karte stehen. */
-  private figurenImGespraech(): { name: string; sprite: Phaser.GameObjects.Sprite }[] {
-    const liste: { name: string; sprite: Phaser.GameObjects.Sprite }[] = [];
+  private figurenImGespraech(): Figur[] {
+    const liste: Figur[] = [];
     for (const name of this.beteiligte) {
       const sprite = this.szene.children.getByName(name);
       if (sprite instanceof Phaser.GameObjects.Sprite) liste.push({ name, sprite });

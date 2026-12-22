@@ -24,18 +24,11 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
   "crossroads-aussen: rinderStrasse: fahrbahn":
     "Geschichte: „Dahinter stehen Rinder mitten auf dem Asphalt“ (Viehgatter vor der Minenstraße)",
 };
-/** Bekannte Stellen vor der ersten Behebung; darf nur kürzer werden. */
-const OFFEN: readonly string[] = [
-  "kuerbishof-hof: wildpferde: tiere",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer: kuehe+wildpferde: tiere",
-  "weg-maple-cedar-landstrasse-flohmarkt-leer: wildpferde: tiere",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer: kuehe+wildpferde: tiere",
-  "weg-maple-cedar-landstrasse-gatter-offen-leer: wildpferde: tiere",
-  "weg-maple-cedar-landstrasse-gatter-offen: kuehe+wildpferde: tiere",
-  "weg-maple-cedar-landstrasse-gatter-offen: wildpferde: tiere",
-  "weg-maple-cedar-landstrasse: kuehe+wildpferde: tiere",
-  "weg-maple-cedar-landstrasse: wildpferde: tiere",
-];
+/**
+ * Bekannt, noch nicht behoben; darf nur kürzer werden. Kürbishof: Die drei Pferde rennen sechs Felder
+ * weit auf einer Linie und holen einander ein.
+ */
+const OFFEN: readonly string[] = ["kuerbishof-hof: wildpferde: tiere"];
 
 const lies = (pfad: string): unknown => JSON.parse(readFileSync(new URL(pfad, INHALTE), "utf8"));
 

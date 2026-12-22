@@ -56,6 +56,8 @@ class Wahl:
 SITZ = {"sitzen": "sitting"}
 VOGEL_IDLE = "Vogel steht am Boden (Idle); Fliegen ist die Animation am gestreckten Flugzustand."
 VOGEL_SITZT = VOGEL_IDLE + " Verhalten „sitzen“ zeigt den Sitzzustand."
+# Große Tiere im Maß des Menschen (Autor 22.12.2026: „Ja, Tiere gerne realistisch“).
+MENSCHENMASS = " Fester Maßstab, realistisch groß (1,75 m = 30,5 Pixel, nie über 1,0): "
 VIERBEINER = "Idle steht schon auf vier Beinen, die Animation hängt an Idle."
 AUFRECHT = (
     "Idle steht aufrecht auf den Hinterbeinen: Standbild ist der Vierbeiner-Zustand, "
@@ -185,20 +187,33 @@ WAHL: dict[str, Wahl] = {
         "wippen:standing on",
         AUFRECHT.replace(", an dem auch die Animation hängt", "")
         + " Keine Laufanimation (wippt); schwimmt im Moor des Bayou (auch auf der Pelikaninsel; "
-        "das Moorwasser ist halb durchsichtig).",
+        "das Moorwasser ist halb durchsichtig)."
+        + MENSCHENMASS
+        + "3,5 m lang, 60 Pixel, etwa doppelt so lang wie ein Mensch groß ist.",
         {},
         "swimming",
         "moor",
+        massstab=1,
     ),
     # Wasser
     "robbe": Wahl(
         "idle",
         "swimming",
-        "Robbe liegt an Land (Idle); im Spiel schwimmt sie immer (Schwimmzustand).",
+        "Robbe liegt an Land (Idle); im Spiel schwimmt sie immer (Schwimmzustand)."
+        + MENSCHENMASS
+        + "1,6 m lang, 28 Pixel.",
         {},
         "swimming",
+        massstab=0.53,
     ),
-    "delfin": Wahl("swimming", "swimming", NUR_WASSER, {}, "swimming"),
+    "delfin": Wahl(
+        "swimming",
+        "swimming",
+        NUR_WASSER + MENSCHENMASS + "2,5 m lang, 44 Pixel.",
+        {},
+        "swimming",
+        massstab=0.78,
+    ),
     "qualle": Wahl("swimming", "swimming", NUR_WASSER, {}, "swimming"),
     "hecht": Wahl("swimming", "swimming", NUR_WASSER, {}, "swimming"),
     # Insekten
@@ -235,8 +250,26 @@ WAHL: dict[str, Wahl] = {
     ),
     "schaf": Wahl("idle", "idle", VIERBEINER),
     "ziege": Wahl("idle", "idle", VIERBEINER + " " + ZIEGE_LIEGT, {"liegen": "lying"}),
-    "reh": Wahl("idle", "idle", VIERBEINER + " " + LIEGT + " " + AEST, HUFTIER_RUHE),
-    "hirsch": Wahl("idle", "idle", VIERBEINER + " " + LIEGT + " " + AEST, HUFTIER_RUHE),
+    "reh": Wahl(
+        "idle",
+        "idle",
+        VIERBEINER + " " + LIEGT + " " + AEST + MENSCHENMASS + "1,2 m.",
+        HUFTIER_RUHE,
+        massstab=0.78,
+    ),
+    "hirsch": Wahl(
+        "idle",
+        "idle",
+        VIERBEINER
+        + " "
+        + LIEGT
+        + " "
+        + AEST
+        + MENSCHENMASS
+        + "2,0 m mit Geweih wären 35; nicht höher als das Pferd.",
+        HUFTIER_RUHE,
+        massstab=0.93,
+    ),
     "kuh": Wahl(
         "idle",
         "idle",
@@ -248,17 +281,24 @@ WAHL: dict[str, Wahl] = {
         {"liegen": "sitting", "grasen": "grazing"},
         massstab=0.96,
     ),
-    "pferd": Wahl("idle", "idle", VIERBEINER + " „grasen“ mit gesenktem Kopf.", {"grasen": "grazing"}),
-    "pony": Wahl("idle", "idle", VIERBEINER),
+    "pferd": Wahl(
+        "idle",
+        "idle",
+        VIERBEINER
+        + " „grasen“ mit gesenktem Kopf."
+        + MENSCHENMASS
+        + "2,1 m mit Kopf wären 37 Pixel, das Bild reicht bis 29.",
+        {"grasen": "grazing"},
+        massstab=1,
+    ),
+    "pony": Wahl("idle", "idle", VIERBEINER + MENSCHENMASS + "1,3 m.", massstab=0.92),
     "bison": Wahl(
         "idle",
         "idle",
-        VIERBEINER + " Fester Maßstab 0,5 (Großkacheln Hochebene 6.12.2026): Nach der Höhe (0,42) "
-        "wurde der Bison 20 hoch und nur 21 lang, kürzer als das Pferd (22 × 23), weil das Bild ihn "
-        "fast so hoch wie lang zeichnet; ein Bison ist aber 3 m lang (Pferd 2,2 m) und massiger. "
-        "Nach der Länge (0,61) wäre er 29 hoch, weit über der Figur. 0,5 gibt 24 × 26: etwas höher und "
-        "länger als das Pferd, Buckel knapp über dem Kopf der Figur wie in echt (1,9 m).",
-        massstab=0.5,
+        VIERBEINER
+        + MENSCHENMASS
+        + "1,9 m wären 33; etwas höher als die Kuh, unter dem Pferd. Bis 22.12.2026 0,5 (24 × 26).",
+        massstab=0.58,
     ),
     # Maschinen
     "lieferroboter": Wahl("idle", "idle", MASCHINE),

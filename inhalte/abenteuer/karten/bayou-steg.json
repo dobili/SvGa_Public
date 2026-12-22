@@ -5574,8 +5574,8 @@
      "id": 18,
      "name": "alligator",
      "type": "tier",
-     "x": 464,
-     "y": 432,
+     "x": 416,
+     "y": 448,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -5589,7 +5589,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "26,34"
+       "value": "26,33"
       },
       {
        "name": "verhalten",

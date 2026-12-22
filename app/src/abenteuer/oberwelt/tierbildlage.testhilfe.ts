@@ -24,6 +24,8 @@ const FUSSSTREIFEN = 6;
 const SPIELRAUM = 4;
 /** Von vorn ist ein Vierbeiner schmaler als von der Seite (Kuh 19 zu 32 Pixel, Pferd ähnlich). */
 const ANTEIL_VORN = 0.65;
+/** Ein Schwimmer ist etwa halb so breit wie lang (Alligator 58 × 30, Delfin 56 × 32). */
+const SCHWIMMER_QUER = 0.5;
 /** Zwei Tiere stehen übereinander, wenn sie mehr als diesen Teil des kleineren Bildes teilen. */
 const DECKUNG_HOECHSTENS = 0.25;
 
@@ -52,6 +54,16 @@ export interface Untergrund {
   readonly wasser: Freiabfrage;
 }
 
+/**
+ * Bild eines Schwimmers: Die Mitte seiner Wasserfläche liegt auf der Feldmitte (tiere.ts,
+ * schwimmUrsprungY). Senkrecht sieht man ihn von oben, dann ist er so hoch, wie er lang ist.
+ */
+function schwimmbildAuf(f: Feld, laenge: number, senkrecht: boolean): Bild {
+  const quer = laenge * SCHWIMMER_QUER;
+  const [b, h] = senkrecht ? [quer, laenge] : [laenge, quer];
+  return { x: (f.x + 0.5) * KACHEL - b / 2, y: (f.y + 0.5) * KACHEL - h / 2, b, h };
+}
+
 function bildAuf(f: Feld, laenge: number, hoehe: number, s: { dx: number; dy: number }): Bild {
   const mitte = (f.x + 0.5) * KACHEL + s.dx;
   return { x: mitte - laenge / 2, y: (f.y + 1) * KACHEL + s.dy - hoehe, b: laenge, h: hoehe };
@@ -73,15 +85,17 @@ export function tierwege(v: Belebung, frei: Freiabfrage): Tierweg[] {
   const weite = Math.ceil((bild.breite * bild.massstab) / KACHEL);
   return scharplaetze(v, scharGroesse(v.name), weite, frei).map((platz, i) => {
     const felder = betreteneFelder(platz);
-    const seitlich = schwimmt || felder.some((f) => f.x !== platz.feld.x);
-    const breite = seitlich ? laenge : laenge * ANTEIL_VORN;
+    const quer = felder.some((f) => f.y === platz.bis.y && f.x !== platz.bis.x);
+    const breite = felder.some((f) => f.x !== platz.feld.x) ? laenge : laenge * ANTEIL_VORN;
     const hoehe = (mass.gemessen ?? 0) * bild.massstab;
     const streuung = scharstreuung(v.name, i, schwimmt);
     return {
       name: v.name,
       nr: i + 1,
       schwimmt,
-      bilder: felder.map((f) => bildAuf(f, breite, hoehe, streuung)),
+      bilder: felder.map((f) =>
+        schwimmt ? schwimmbildAuf(f, laenge, !quer) : bildAuf(f, breite, hoehe, streuung),
+      ),
     };
   });
 }
@@ -92,6 +106,16 @@ function amFuss(b: Bild, trifft: Freiabfrage): boolean {
   for (const y of [unten - FUSSSTREIFEN, unten]) {
     for (let x = b.x + SPIELRAUM; x <= b.x + b.b - SPIELRAUM; x++) {
       if (trifft(Math.floor(x / KACHEL), Math.floor((y - SPIELRAUM) / KACHEL))) return true;
+    }
+  }
+  return false;
+}
+
+/** Ragt das Bild eines Schwimmers irgendwo über das Wasser hinaus (Rand der Wellen ausgenommen)? */
+function ueberUfer(b: Bild, wasser: Freiabfrage): boolean {
+  for (let y = b.y + SPIELRAUM; y <= b.y + b.h - SPIELRAUM; y += SPIELRAUM) {
+    for (let x = b.x + SPIELRAUM; x <= b.x + b.b - SPIELRAUM; x += SPIELRAUM) {
+      if (!wasser(Math.floor(x / KACHEL), Math.floor(y / KACHEL))) return true;
     }
   }
   return false;
@@ -115,8 +139,9 @@ export function tierbildbefunde(wege: readonly Tierweg[], u: Untergrund): string
     const melde = (art: string, trifft: Freiabfrage) => {
       if (w.bilder.some((b) => amFuss(b, trifft))) befunde.add(`${w.name}: ${art}`);
     };
-    if (w.schwimmt) melde("ufer", (x, y) => !u.wasser(x, y));
-    else {
+    if (w.schwimmt) {
+      if (w.bilder.some((b) => ueberUfer(b, u.wasser))) befunde.add(`${w.name}: ufer`);
+    } else {
       melde("wand", (x, y) => !u.frei(x, y));
       melde("fahrbahn", u.fahrbahn);
     }

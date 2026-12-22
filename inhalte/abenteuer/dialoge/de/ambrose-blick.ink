@@ -59,7 +59,7 @@ VAR pruittGetroffen = false
 {ambroseFehlt(): -> END}
 Ein ganzes Haus in Pappschachteln. Zu meiner Zeit brauchte man dafür zwei Fuhrwerke und einen Vetter. #sprecher:ambrose #stimmung:nachdenklich
 * [Wir hatten einen Lastwagen. #gedanke]
-    Einen Wagen ohne Pferde, der ein Haus trägt. Ich glaube dir kein Wort, und doch steht er draußen. #sprecher:ambrose #stimmung:ueberrascht
+    Einen Wagen ohne Pferde, der ein Haus trägt. Ich glaube dir kein Wort, und doch sind die Kisten hier. #sprecher:ambrose #stimmung:ueberrascht
 * [Mama packt das in einer Woche aus. #gedanke]
     Deine Mutter klingt nach jemandem, der Wort hält. Die Kisten wissen es nur noch nicht. #sprecher:ambrose #stimmung:laechelt
 * [Mir fehlt mein altes Zimmer. #gedanke]
@@ -92,8 +92,8 @@ Nur die Veranden kenne ich. Auf einer Veranda sitzt man in jedem Jahrhundert gle
 
 === blick_mapleFalls_park_skater ===
 {ambroseFehlt(): -> END}
-Ein Fluss, eine Eiche, eine Bank. So sieht ein Ort aus, an dem man in Ruhe verlieren darf. #sprecher:ambrose #stimmung:laechelt
-Und das Kind dort hat Schrammen an beiden Knien und lacht trotzdem. Donnerwetter. #sprecher:ambrose #stimmung:ueberrascht
+Ein Fluss, ein Ahorn, eine Bank. So sieht ein Ort aus, an dem man in Ruhe verlieren darf. #sprecher:ambrose #stimmung:laechelt
+Und da liegt ein Brettchen auf vier kleinen Rädern. Donnerwetter. Wer spielt denn darauf? #sprecher:ambrose #stimmung:ueberrascht
 * [Das ist ein Skateboard. #gedanke]
     Ein Brett, auf dem man fährt, statt zu denken. Ich bleibe bei meinem. #sprecher:ambrose #stimmung:lacht
 * [Ist der Fluss wie der Mississippi? #gedanke]
@@ -221,7 +221,7 @@ Hier unten liegt die Zeit in Stapeln. Jeder Jahrgang sauber gebunden, als könnt
 === blick_cedarCreek_drechslerei_spaene ===
 {ambroseFehlt(): -> END}
 Späne, eine Drehbank, halbfertige Springer. So entsteht ein Schachspiel: erst aus Holz, dann aus Geduld. #sprecher:ambrose #stimmung:laechelt
-Ich könnte dem Mann stundenlang zusehen. #sprecher:ambrose #stimmung:nachdenklich
+Hier könnte ich stundenlang zusehen. #sprecher:ambrose #stimmung:nachdenklich
 * [Der Springer ist am schwersten, oder? #gedanke]
     Gewiss. Einen Turm dreht jeder Lehrjunge. Für ein Pferdegesicht braucht es einen Meister. #sprecher:ambrose #stimmung:stolz
 * [Dein Brett ist auch aus Holz. #gedanke]
@@ -338,8 +338,8 @@ Die Maultiere sind fort, der Pfad ist geblieben. So geht es manchem von uns. #sp
     Niemand, wie mir scheint. Sie brummen und fahren von allein. Die Maultiere wären gekränkt. #sprecher:ambrose #stimmung:lacht
 * [Du bist doch auch geblieben. #gedanke]
     Eben. Der Pfad und ich, wir verstehen uns. #sprecher:ambrose #stimmung:laechelt
-* [Die Fabrik da drüben ist riesig. #gedanke]
-    Schornsteine kenne ich. Nur waren unsere kleiner, und der Himmel darüber war schwärzer. #sprecher:ambrose #stimmung:nachdenklich
+* [Hattet ihr auch Kanäle? #gedanke]
+    Den Fluss hatten wir. Er hat die Arbeit umsonst gemacht, und niemand musste graben. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_wegRivertonIronwood_bruecke_hoehe ===
@@ -349,8 +349,8 @@ So hoch über dem Wasser, und nichts wackelt. Ich gehe trotzdem in der Mitte, we
     Das weiß ich. Meine Knie wissen es noch nicht. #sprecher:ambrose #stimmung:lacht
 * [Die hält schon über hundert Jahre. #gedanke]
     Dann ist sie fast in meinem Alter. Wir alten Herrschaften halten mehr aus, als man denkt. #sprecher:ambrose #stimmung:stolz
-* [Schau mal, Schafe. #gedanke]
-    Schafe ziehen immer alle zugleich. Kein Plan, aber eine beneidenswerte Einigkeit. #sprecher:ambrose #stimmung:lacht
+* [Der Wind pfeift hier ganz schön. #gedanke]
+    Er pfeift durch mich hindurch. Seltsam, aber nicht unangenehm. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_lockport_aussen_schleuse ===

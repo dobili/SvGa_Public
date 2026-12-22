@@ -59,7 +59,7 @@ VAR pruittGetroffen = false
 {ambroseFehlt(): -> END}
 A whole house in pasteboard boxes. In my day that took two wagons and a cousin. #sprecher:ambrose #stimmung:nachdenklich
 * [We had a truck. #gedanke]
-    A wagon without horses that carries a house. I don't believe a word of it, and yet it stands outside. #sprecher:ambrose #stimmung:ueberrascht
+    A wagon without horses that carries a house. I don't believe a word of it, and yet the boxes are here. #sprecher:ambrose #stimmung:ueberrascht
 * [Mom will unpack all this in a week. #gedanke]
     Your mother sounds like someone who keeps her word. The boxes just don't know it yet. #sprecher:ambrose #stimmung:laechelt
 * [I miss my old room. #gedanke]
@@ -92,8 +92,8 @@ Only the porches I recognize. You sit on a porch the same way in every century. 
 
 === blick_mapleFalls_park_skater ===
 {ambroseFehlt(): -> END}
-A river, an oak, a bench. That's what a place looks like where one may lose in peace. #sprecher:ambrose #stimmung:laechelt
-And that child over there has scrapes on both knees and laughs anyway. Good heavens. #sprecher:ambrose #stimmung:ueberrascht
+A river, a maple, a bench. That's what a place looks like where one may lose in peace. #sprecher:ambrose #stimmung:laechelt
+And there lies a little board on four small wheels. Good heavens. Who plays on that? #sprecher:ambrose #stimmung:ueberrascht
 * [That's a skateboard. #gedanke]
     A board you ride instead of thinking. I'll stick with mine. #sprecher:ambrose #stimmung:lacht
 * [Is the river like the Mississippi? #gedanke]
@@ -221,7 +221,7 @@ Down here time lies in stacks. Every year neatly bound, as if you could open it 
 === blick_cedarCreek_drechslerei_spaene ===
 {ambroseFehlt(): -> END}
 Shavings, a lathe, half-finished knights. That's how a chess set comes into being: first out of wood, then out of patience. #sprecher:ambrose #stimmung:laechelt
-I could watch the man for hours. #sprecher:ambrose #stimmung:nachdenklich
+I could watch in here for hours. #sprecher:ambrose #stimmung:nachdenklich
 * [The knight is the hardest, isn't it? #gedanke]
     Certainly. Any apprentice can turn a rook. A horse's face takes a master. #sprecher:ambrose #stimmung:stolz
 * [Your board is made of wood too. #gedanke]
@@ -338,8 +338,8 @@ The mules are gone, the path has stayed. That's how it goes for some of us. #spr
     Nobody, it seems. They hum and go by themselves. The mules would be offended. #sprecher:ambrose #stimmung:lacht
 * [But you stayed too. #gedanke]
     Exactly. The path and I understand each other. #sprecher:ambrose #stimmung:laechelt
-* [That factory over there is huge. #gedanke]
-    Smokestacks I know. Only ours were smaller, and the sky above them was blacker. #sprecher:ambrose #stimmung:nachdenklich
+* [Did you have canals too? #gedanke]
+    We had the river. It did the work for free, and nobody had to dig. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_wegRivertonIronwood_bruecke_hoehe ===
@@ -349,8 +349,8 @@ So high above the water, and nothing sways. I'll walk in the middle all the same
     I know that. My knees don't know it yet. #sprecher:ambrose #stimmung:lacht
 * [It's been holding for over a hundred years. #gedanke]
     Then it's nearly my age. We old folks can take more than people think. #sprecher:ambrose #stimmung:stolz
-* [Look, sheep. #gedanke]
-    Sheep always move all at once. No plan, but an enviable unity. #sprecher:ambrose #stimmung:lacht
+* [The wind really whistles up here. #gedanke]
+    It whistles right through me. Odd, but not unpleasant. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_lockport_aussen_schleuse ===

@@ -21297,7 +21297,7 @@
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 64,
-     "y": 1552,
+     "y": 1536,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -21306,7 +21306,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1608
+       "value": 1592
       },
       {
        "name": "kollision",

@@ -33,8 +33,6 @@ PIXELGENAU: dict[str, list] = {
 }
 # Von Claude am vergrößerten Bild bestimmt, wo die Bauteile nicht reichen
 HAND: dict[str, list[list[int]]] = {
-    # Kirche Ironwood: braune Dachflächen links und rechts des Giebels bis zur Giebelkante (gestuft je
-    # 4 Pixel), ohne Turmspitze mit Kreuz (x 36 bis 44) und ohne die senkrechte Giebelfront mit Rosette
     # Fabrikruine: kein Dach mehr, also kein Dachschnee (Leerliste: keine Fläche)
     "wr12Fabrikruine": [],
     # Summit City und Hochebene (Fund D11, 22.12.2026: Schnee über Fenstern und Wänden). Die Giebelfront
@@ -58,24 +56,6 @@ HAND: dict[str, list[list[int]]] = {
         [278, 24, 302, 49],
         [278, 73, 302, 188],
     ],
-    "iw5Kirche": [
-        [8, 4, 36, 56],
-        [44, 4, 72, 56],
-        [8, 56, 34, 60],
-        [46, 56, 72, 60],
-        [8, 60, 31, 64],
-        [49, 60, 72, 64],
-        [8, 64, 27, 68],
-        [53, 64, 72, 68],
-        [8, 68, 24, 72],
-        [56, 68, 72, 72],
-        [8, 72, 21, 76],
-        [59, 72, 72, 76],
-        [8, 76, 17, 80],
-        [63, 76, 72, 80],
-        [8, 80, 14, 84],
-        [66, 80, 72, 84],
-    ],
 }
 
 # Giebel zur Kamera (Spitze x, Spitze y, links, rechts, unten): die senkrechte Giebelfront im Dachrechteck
@@ -87,7 +67,6 @@ GIEBEL: dict[str, tuple[int, int, int, int, int]] = {
     "ld14BlockhuetteGruen": (40, 28, 4, 76, 56),
     "ld14BlockhuetteKamin": (34, 26, 4, 64, 54),
     "ld20Dorfbaeckerei": (56, 36, 8, 104, 88),
-    "iw5Kesselhaus": (40, 104, -4, 84, 124),
     # Summit City (Fund D11, 22.12.2026), gleiche Bilder wie die Häuser oben
     # Summit City und Hochebene, Dachkante je Bild am vergrößerten Bild bestimmt
     "pw7Campbude": (40, 27, 0, 80, 47),

@@ -61,6 +61,10 @@ describe("Texte der Spielfassung", () => {
     expect(meldearten("spiel")).not.toContain("buch");
     expect(meldearten("voll")).toContain("buch");
     expect(weitergabeadresse("spiel", false)).toBe("https://chessfare.com/");
+    for (const teil of ["weitergeben.text", "weitergeben.betreff"] as const) {
+      expect(tFassung(teil, {}, "spiel")).not.toContain("kostenlos");
+      expect(tFassung(teil, {}, "buch")).not.toMatch(/Abenteuer|Chessfare/);
+    }
     // Die Apps aus dem Store nennen nie die kostenlose Webseite (Vorgabe des Autors, 22.12.2026).
     expect(weitergabeadresse("spiel", true)).toContain("id=com.schachvongrundauf.chessfare");
     expect(weitergabeadresse("buch", true)).toContain("id=com.schachvongrundauf.app");

@@ -105,3 +105,17 @@ test("die App aus dem Store gibt ihre Store-Seite weiter, nicht die kostenlose W
     "https://play.google.com/store/apps/details?id=com.schachvongrundauf.app",
   );
 });
+
+test("Trainingsseiten: Link zur Startseite auf der Webseite, nicht in der App aus dem Store", async ({
+  page,
+}) => {
+  await page.goto("/training/");
+  const startseite = page.locator('footer a[href="/"]');
+  await expect(startseite).toHaveCount(1);
+  await starteImBrowser(page);
+  await page.goto("/app/?fassung=buch");
+  await oeffneProfil(page);
+  await page.goto("/training/");
+  await expect(page.locator('footer a[href="/app/"]')).toBeVisible();
+  await expect(startseite).toHaveCount(0);
+});

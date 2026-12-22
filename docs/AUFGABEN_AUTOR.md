@@ -168,20 +168,6 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
-- [ ] N3530. **Schach-App: Profil als Übersicht (0.4.17, nur Beta):** Öffne Profil. Oben stehen Name,
-      Wertung und Stufe, darunter sieben Zeilen. Tippe jede an und gehe mit „Zurück“ wieder heraus:
-      Du landest an derselben Stelle im Profil. Fehlt dir etwas, das früher dort stand?
-- [ ] N3531. **Schach-App: Training und Spielen (0.4.17, nur Beta):** Im Training stehen die Trainer
-      direkt unter dem Stapel, „Deine Sammlungen“ ganz unten. Unter Spielen gibt es „Deine
-      Spielstärke“ nicht mehr, sie steht unter Profil > Wertung. „Schachvarianten“ hat unten eine
-      feste Startleiste, „Freie Partie“ öffnet mit „Mensch“.
-- [ ] N3532. **Schach-App: Abbildung suchen (0.4.17, nur Beta):** Nachschlagen > Abbildung suchen,
-      „Fesselung“ eingeben und einen Treffer öffnen.
-- [ ] N3533. **Schach-App: Taktikwertung (0.4.17, nur Beta):** Löse im Taktiktrainer eine neue Aufgabe.
-      Danach steht dort deine Taktikwertung, im Profil unter Wertung auch der höchste Stand; die
-      Kurve kommt ab dem zweiten Übungstag.
-- [ ] N3534. **Schach-App dunkel (0.4.17, nur Beta):** Dieselben Seiten im dunklen Farbschema ansehen,
-      auch quer.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß

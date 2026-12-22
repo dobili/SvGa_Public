@@ -10286,3 +10286,12 @@ antworten richtig (geprüft am 22.12.2026).
 Lücken in der Begleitung: Juno holt den Helden in Akt 2 am Ortsschild ein; Juno und Mama gehen in
 Hochebene, Goldmine und Jahrmarkt mit; je ein Satz erklärt, warum sie in Desert Springs und in der
 Halle der Capital Arena bleiben. Kühe werden realistisch groß (gleiches Bild, größerer Maßstab).
+
+## App-Umbau abgenommen, Guckloch zur Probe (22.12.2026)
+
+Der Autor zum App-Umbau A bis J (0.4.17): „sieht alles gut aus, ist so abgenommen, was du gemacht
+hast.“ N3530 bis N3534 sind damit erledigt.
+
+Steht der Held hinter einem Haus, soll nur ein weicher, runder Bereich um ihn durchsichtig werden,
+nicht das ganze Haus (Wunsch des Autors). Probe an Schule (Maple Falls) und Bäckerei (Riverton),
+Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urteil.

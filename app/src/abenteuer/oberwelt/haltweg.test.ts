@@ -79,12 +79,21 @@ function person(name: string, x: number, y: number, koerper?: [number, number, n
 }
 
 /** Lässt die Räumung laufen; Ausgabe: Felder aller Personen danach. */
-async function raeume(leute: InstanceType<typeof attrappe.Sprite>[], f: Fahrzeug) {
+async function raeume(
+  leute: InstanceType<typeof attrappe.Sprite>[],
+  f: Fahrzeug,
+  gesperrt: readonly { x: number; y: number }[] = [],
+) {
   const held = leute[0];
   const z = { held, kachel: K, frei, szene: { children: { list: leute } } };
   vi.mocked(fuehre).mockImplementation((_z, a) => {
     const wer = leute.find((s) => s.name === a.wer || s.name === `gefolge:${a.wer}`);
     const ziel = "feld" in a.ziel ? a.ziel.feld : { x: 0, y: 0 };
+    // Wie die Wegsuche: Auf ein besetztes Feld (auch das des Geists) geht niemand.
+    const steht = (s: { x: number; y: number }) =>
+      Math.floor(s.x / K) === ziel.x && Math.floor(s.y / K) === ziel.y;
+    if (leute.some(steht) || gesperrt.some((g) => g.x === ziel.x && g.y === ziel.y))
+      return Promise.resolve();
     if (wer) Object.assign(wer, { x: (ziel.x + 0.5) * K, y: (ziel.y + 0.5) * K, body: null });
     return Promise.resolve();
   });
@@ -139,6 +148,16 @@ describe("Halteweg eines Story-Fahrzeugs", () => {
     const [danach] = await raeume([held], f);
     expect(danach && halteweg(f).spur(danach)).toBe(false);
     expect(danach && [27, 32].includes(danach.y)).toBe(true); // Reihe 28 ragt der Bus hinein
+  });
+
+  it("Ambrose schwebt auf dem nächsten Feld, ein Tier sitzt daneben: der Held weicht woanders hin", async () => {
+    const f = bus(40);
+    const danach = await raeume([person("held", 17, 29), person("begleiter:ambrose", 17, 28)], f, [
+      { x: 17, y: 27 },
+      { x: 16, y: 27 },
+    ]);
+    expect(danach[0] && halteweg(f).spur(danach[0])).toBe(false);
+    expect(danach[1]).toMatchObject({ x: 17, y: 28 }); // der Geist macht keinen Platz
   });
 
   it("wer am Gehweg wartet (Edna), bleibt; eine Figur in der Spur geht zur Seite", async () => {

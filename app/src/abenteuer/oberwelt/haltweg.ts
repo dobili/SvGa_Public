@@ -124,7 +124,7 @@ interface Person {
 const GEFOLGE = "gefolge:";
 const GEIST = "begleiter:";
 
-/** Held, Begleiter und Figuren der Karte, die sichtbar sind (der Geist zählt nicht). */
+/** Held, Begleiter und Figuren der Karte, die sichtbar sind (der Geist steht niemandem im Weg). */
 function personen(z: Fuehrungszugang, mitfahrende: readonly string[]): Person[] {
   const liste: Person[] = z.held.alpha > 0 ? [{ wer: "held", sprite: z.held, gruppe: true }] : [];
   for (const kind of z.szene.children.list) {
@@ -135,6 +135,24 @@ function personen(z: Fuehrungszugang, mitfahrende: readonly string[]): Person[] 
     liste.push({ wer, sprite: kind, gruppe: begleiter || mitfahrende.includes(wer) });
   }
   return liste;
+}
+
+/**
+ * Felder, auf denen schon jemand steht, auch der Geist: Die Wegsuche (fuehrungsschicht.ts, freiFuer)
+ * lässt niemanden auf sein Feld, und der Held blieb deshalb auf der Fahrbahn (Ambrose auf (17,28)).
+ * `ohne`: diese Figuren zählen nicht.
+ */
+export function besetzteFelder(
+  z: Fuehrungszugang,
+  ohne: readonly Phaser.GameObjects.Sprite[] = [],
+): Set<string> {
+  const felder = new Set<string>();
+  if (!ohne.includes(z.held)) felder.add(schluessel(fusskachel(z.held, z.kachel)));
+  for (const kind of z.szene.children.list) {
+    if (!(kind instanceof Phaser.GameObjects.Sprite) || !kind.name || !kind.visible) continue;
+    if (kind.alpha > 0 && !ohne.includes(kind)) felder.add(schluessel(fusskachel(kind, z.kachel)));
+  }
+  return felder;
 }
 
 /** Körper der Person, als stünde ihr Punkt auf (x, y): der Held mit seinem Körper (auch auf dem Rad). */
@@ -162,6 +180,7 @@ export interface Raeumung {
 export function raeumeHalteweg(z: Fuehrungszugang, r: Raeumung): () => Promise<void> {
   const unterwegs = new Map<string, Promise<void>>();
   const zuletzt = new Map<string, string>();
+  const unerreichbar = new Set<string>(); // dorthin ging der Weg nicht (Statist, Tier auf dem Feld)
   let naechstes = 0;
   const pruefe = () => {
     const f = r.fahrzeug;
@@ -169,9 +188,8 @@ export function raeumeHalteweg(z: Fuehrungszugang, r: Raeumung): () => Promise<v
     naechstes = Date.now() + NACHSEHEN_MS;
     const weg = r.halteweg();
     if (!weg) return;
-    const alle = personen(z, r.mitfahrende);
-    const vergeben = new Set(alle.map((p) => schluessel(fusskachel(p.sprite, z.kachel))));
-    for (const p of alle) {
+    const vergeben = new Set([...besetzteFelder(z), ...unerreichbar]);
+    for (const p of personen(z, r.mitfahrende)) {
       const ort = `${p.sprite.x},${p.sprite.y}`;
       const steht = zuletzt.get(p.wer) === ort;
       zuletzt.set(p.wer, ort);
@@ -183,7 +201,10 @@ export function raeumeHalteweg(z: Fuehrungszugang, r: Raeumung): () => Promise<v
       const auftrag = { wer: p.wer, ziel: { feld: ziel, ...(blick ? { blick } : {}) } };
       unterwegs.set(
         p.wer,
-        fuehre(z, auftrag).finally(() => unterwegs.delete(p.wer)),
+        fuehre(z, auftrag).finally(() => {
+          unterwegs.delete(p.wer);
+          if (`${p.sprite.x},${p.sprite.y}` === ort) unerreichbar.add(schluessel(ziel));
+        }),
       );
     }
   };

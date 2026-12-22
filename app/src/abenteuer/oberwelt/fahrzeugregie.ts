@@ -16,14 +16,9 @@
 import Phaser from "phaser";
 import { blendeFigur } from "./figurblende";
 import type { Feld } from "./belebung";
-import {
-  feldNaheTuer,
-  schrittInsFahrzeug,
-  tuerfelder,
-  type Fahrzeugauftrag,
-} from "./fahrzeugauftrag";
+import { anDieTuer, holeHeran } from "./einsteigen";
+import { schrittInsFahrzeug, tuerfelder, type Fahrzeugauftrag } from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
-import { wegZu } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
 import { raeumeHalteweg } from "./haltweg";
 import { stehtAmHalt, warte, type Fahrzeugbuehne } from "./haltwarten";
@@ -123,19 +118,6 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
   await Promise.all(a.personen.map((wer) => fuehre(z, { wer, ziel: { name: "held" } })));
 }
 
-/**
- * So lang (Felder) darf der Weg einer Person zur Tür sein, dann geht sie ihn ganz; sonst wird sie nahe
- * der Tür aufgestellt. Weglänge statt Luftlinie (Weiterprobe 22.12.2026, Wüstenzug Port Delacroix:
- * nah in der Luftlinie, außen herum gut 4 Sekunden).
- */
-const NAHE_FELDER = 6;
-/** Höchstens so lang (Felder) ist der Weg vom Aufstellfeld zur Tür. */
-const KURZER_WEG = 4;
-/** So lange blendet eine Person beim Umstellen an die Tür aus und wieder ein (ms). */
-const UMSTELLEN_MS = 200;
-/** So nah (Felder) muss eine Person nach ihrem Weg an ihrem Türfeld sein, sonst fand sie keinen Weg. */
-const AN_DER_TUER = 1;
-
 /** Kamera für `>abfahrt` (useBuehne.ts): fährt zum Punkt, wenn die Zeile selbst keinen Schwenk hat. */
 export type Zeige = (punkt: { readonly x: number; readonly y: number }) => void;
 
@@ -168,57 +150,6 @@ function bildNachSchwenk(z: Fuehrungszugang, mitte: { x: number; y: number }, ze
 }
 
 /**
- * Wer einen weiteren Weg als NAHE_FELDER hat oder nicht im Bild ist, steht zuerst nahe der Tür und geht den Rest
- * (Vorgabe S2, Punkt 2: am Steg kam der Held nie ins Bild, der Bus fuhr ohne ihn sichtbar ab). Steht
- * die Person jetzt im Bild, blendet sie dabei kurz aus und wieder ein (Vorbehalt des Verifizierers
- * teil22: sie sprang sichtbar 4 bis 29 Felder weit).
- */
-async function holeHeran(
-  z: Fuehrungszugang,
-  wer: string,
-  tuer: Feld,
-  bild: Phaser.Geom.Rectangle,
-  drin: (x: number, y: number) => boolean,
-): Promise<void> {
-  const figur = figurZu(z, wer);
-  if (!figur) return;
-  const hier = fusskachel(figur, z.kachel);
-  if (weglaenge(z, hier, tuer) <= NAHE_FELDER && bild.contains(figur.x, figur.y)) return;
-  // Nur ein Feld, von dem der Weg zur Tür auch kurz ist (nicht hinter einer Bank oder am Gleis).
-  const abseits = (x: number, y: number) => drin(x, y) || weglaenge(z, { x, y }, tuer) > KURZER_WEG;
-  const feld = feldNaheTuer(tuer, hier, tuerfrei(z), abseits);
-  const sichtbar = z.szene.cameras.main.worldView.contains(figur.x, figur.y);
-  if (sichtbar) await blende(z, figur, 0);
-  stelle(z, { wer, feld, liegt: false });
-  if (sichtbar) await blende(z, figur, 1);
-}
-
-/** Felder bis zur Tür auf dem Weg, den die Person ginge; unendlich ohne Weg. */
-const weglaenge = (z: Fuehrungszugang, von: Feld, tuer: Feld): number =>
-  wegZu(von, [tuer], z.weg ?? z.frei)?.length ?? Infinity;
-
-/** Blendet eine Figur in UMSTELLEN_MS auf die Deckkraft `ziel`. */
-function blende(z: Fuehrungszugang, figur: Phaser.GameObjects.Sprite, ziel: number): Promise<void> {
-  return new Promise((fertig) => {
-    z.szene.tweens.add({
-      targets: figur,
-      alpha: ziel,
-      duration: UMSTELLEN_MS,
-      onComplete: () => fertig(),
-    });
-  });
-}
-
-/** Nach dem Weg: Wer die Tür nicht erreicht hat (kein Weg), steht jetzt an ihr (Punkt 2). */
-function anDieTuer(z: Fuehrungszugang, wer: string, tuer: Feld): void {
-  const figur = figurZu(z, wer);
-  if (!figur) return;
-  const hier = fusskachel(figur, z.kachel);
-  if (Math.max(Math.abs(hier.x - tuer.x), Math.abs(hier.y - tuer.y)) <= AN_DER_TUER) return;
-  stelle(z, { wer, feld: tuer, liegt: false });
-}
-
-/**
  * Abfahrt (Vorgabe S2, 22.12.2026, Foto des Autors „Ihr steigt ein“ ohne Bus): Das Fahrzeug steht
  * und ist im Bild (fehlt es, steht es gleich am Halt), die Genannten gehen sichtbar zur Tür und
  * steigen ein; dann ist „Weiter“ frei. Abfahren tut es erst mit der nächsten Zeile oder dem
@@ -243,9 +174,13 @@ async function abfahrt(
   const felder = tuerfelder(f, a.personen.length, tuerfrei(z), heldfeld(z), drin);
   const tuer = (i: number) => felder[i] ?? felder[0] ?? f.route.punkte[0] ?? { x: 0, y: 0 };
   const bild = bildNachSchwenk(z, fahrzeugmitte(f, z.kachel), zeige);
-  await Promise.all(a.personen.map((wer, i) => holeHeran(z, wer, tuer(i), bild, drin)));
+  const leute = a.personen.flatMap((wer, i) => {
+    const figur = figurZu(z, wer);
+    return figur ? [{ wer, figur, tuer: tuer(i) }] : [];
+  });
+  await holeHeran(z, leute, bild, drin);
   await Promise.all(a.personen.map((wer, i) => fuehre(z, { wer, ziel: { feld: tuer(i) } })));
-  a.personen.forEach((wer, i) => anDieTuer(z, wer, tuer(i)));
+  leute.forEach((p) => anDieTuer(z, p));
   await steigeEin(z, f, a.personen, tuer);
   ausstehend = { verkehr, route: a.route };
 }

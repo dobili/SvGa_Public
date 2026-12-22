@@ -170,25 +170,28 @@ def skalierte_feine_maske(angabe: dict, eintrag: dict) -> list[str] | None:
     if eintrag.get("drehung", 0) % (2 * VIERTELDREHUNG) == VIERTELDREHUNG:
         breite, hoehe = hoehe, breite
     spalten, reihen = raster(breite, hoehe)
-    return [
-        "".join(
-            "#"
-            if _zelldeckung(flaeche, x * ZELLPIXEL, y * ZELLPIXEL) > ZELLANTEIL * ZELLPIXEL**2 + RUNDUNGSSPIEL
-            else "."
-            for x in range(spalten * ZELLEN_JE_KACHEL)
-        )
-        for y in range(reihen * ZELLEN_JE_KACHEL)
-    ]
+    schwelle = ZELLANTEIL * ZELLPIXEL**2 + RUNDUNGSSPIEL
+    deckung = _zelldeckung(flaeche, spalten * ZELLEN_JE_KACHEL, reihen * ZELLEN_JE_KACHEL)
+    return ["".join("#" if d > schwelle else "." for d in zeile) for zeile in deckung]
 
 
-def _zelldeckung(flaeche: list[Rechteck], links: float, oben: float) -> float:
-    """Wie viel Fläche (Pixel²) die Rechtecke von der Zelle ab (links, oben) decken.
-    Beispiel: [(0, 0, 2, 4)], Zelle (0, 0) → 8."""
-    return sum(
-        max(0.0, min(x1, links + ZELLPIXEL) - max(x0, links))
-        * max(0.0, min(y1, oben + ZELLPIXEL) - max(y0, oben))
-        for x0, y0, x1, y1 in flaeche
-    )
+def _zelldeckung(flaeche: list[Rechteck], spalten: int, reihen: int) -> list[list[float]]:
+    """Wie viel Fläche (Pixel²) die Rechtecke von jeder Zelle eines Rasters decken, als Reihen.
+
+    Warum so herum: Jedes Rechteck zählt nur in den Zellen, die es berührt. Vorher wurde jede Zelle
+    mit jedem Rechteck verglichen; das kostete in vielen Kartenprüfungen fast die ganze Zeit
+    (Messung 22.12.2026).
+    Beispiel: [(0, 0, 2, 4)] in 2 × 1 Zellen → [[8, 0]].
+    """
+    deckung = [[0.0] * spalten for _ in range(reihen)]
+    for x0, y0, x1, y1 in flaeche:
+        for y in range(max(0, int(y0 // ZELLPIXEL)), min(reihen, math.ceil(y1 / ZELLPIXEL))):
+            oben = y * ZELLPIXEL
+            hoch = max(0.0, min(y1, oben + ZELLPIXEL) - max(y0, oben))
+            for x in range(max(0, int(x0 // ZELLPIXEL)), min(spalten, math.ceil(x1 / ZELLPIXEL))):
+                links = x * ZELLPIXEL
+                deckung[y][x] += max(0.0, min(x1, links + ZELLPIXEL) - max(x0, links)) * hoch
+    return deckung
 
 
 def _tuerreihe(von: float, bis: float) -> int:

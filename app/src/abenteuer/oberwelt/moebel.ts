@@ -25,7 +25,8 @@ import { feinsperrenAus, feinsperrRechtecke, moebelRechtecke, type Rechteck } fr
 import { moebellage } from "./moebellage";
 import type { Moebelform } from "./moebelform";
 import type { Dachangabe } from "./winter";
-import { dachfein, feinheit, zugeschnitten } from "./feinbild";
+import { winterangaben } from "./winterumriss";
+import { feinheit, zugeschnitten } from "./feinbild";
 import { starteDampfloop, type Dampfangabe } from "./dampfloop";
 import { richteTuerrahmenEin, tuerbilderAus, type Tuerangabe, type Tuerbilder } from "./tuerbilder";
 
@@ -60,6 +61,8 @@ export interface Moebelangabe extends Tuerangabe {
   readonly art?: string;
   /** Schnee im Winter höchstens bis zu dieser Bildzeile in Spielpixeln (winter.ts, dachschnee). */
   readonly dach?: Dachangabe;
+  /** Dunkler Rand der Form bleibt im Schnee stehen (winterumriss.ts). */
+  readonly dach_umriss?: boolean;
   /** Laubbaum auf hellem Belag (Beet in Platten): im Winter ohne Schnee halber Schleier (kahlbaum.ts). */
   readonly boden_hell?: boolean;
   /**
@@ -262,12 +265,8 @@ export function teileJeTextur(
   for (const m of moebel) {
     const liste = karte.get(m.schluessel) ?? [];
     const rahmen = m.rahmen ?? null;
-    const dach =
-      m.angabe.dach === undefined ? {} : { dach: dachfein(m.angabe.dach, feinheit(m.angabe)) };
-    const hell = m.angabe.boden_hell === true ? { hell: true } : {};
-    const fein = feinheit(m.angabe) === 1 ? {} : { fein: feinheit(m.angabe) };
     if (!liste.some((t) => t.rahmen === rahmen))
-      liste.push({ rahmen, sorte: sorteDes(m), ...dach, ...hell, ...fein });
+      liste.push({ rahmen, sorte: sorteDes(m), ...winterangaben(m.angabe) });
     karte.set(m.schluessel, liste);
   }
   return karte;

@@ -239,17 +239,20 @@ def gedaempft(breite: int, hoehe: int, pixel: list) -> list:
 
 
 HECKE = re.compile(r"hecke|busch", re.I)
+# Gezeichnete Grashänge (Möbel der Art „boden“) färben sich wie das Gras um sie (Bahndamm, 22.12.2026)
+HANG = re.compile(r"boeschung", re.I)
 NADEL = re.compile(r"nadel|kiefer|tanne|zeder|zypresse|pinie|kegelbaum|mammut", re.I)
 
 
 def sorte(name: str, art: str | None) -> str:
     """Wie ein Möbel im Winter gefärbt wird: laubbaum, nadelbaum, busch, pflanze, haus oder sonst.
-    Beispiel: (``pw7Tanne``, baum) → nadelbaum; (``wg4Laubbaum``, baum) → laubbaum."""
+    Beispiel: (``pw7Tanne``, baum) → nadelbaum; (``wg4Laubbaum``, baum) → laubbaum;
+    (``wc9BoeschungNord``, boden) → pflanze: Der Grashang blieb sommergrün im fahlen Gras."""
     if art == "baum":
         return "nadelbaum" if NADEL.search(name) else "laubbaum"
     if art in ("busch", "hecke") or HECKE.search(name):
         return "busch"
-    if art == "pflanze":
+    if art == "pflanze" or HANG.search(name):
         return "pflanze"
     return "haus" if art in ("gebaeude", "haus") else "sonst"
 
@@ -295,7 +298,12 @@ def winterliche_moebel(
     hell = bool((angabe or {}).get("boden_hell"))
     # Schon kahl gezeichnete Laubbäume (Katalogfeld ``kahl``, Gemini 7.12.2026) nur fahl wie eine Pflanze
     wie = "pflanze" if (angabe or {}).get("kahl") else sorte(name, art)
-    neu.putdata(faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell))
+    farben = faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell)
+    if wie == "haus" and (angabe or {}).get("dach_umriss") and (zeit or "winter") == "winter":
+        from pipeline.abenteuer.schneeflaechen import umriss_bewahrt  # nutzt diese Datei
+
+        farben = umriss_bewahrt(rgba.width, rgba.height, pixel, farben)
+    neu.putdata(farben)
     return neu
 
 
@@ -341,7 +349,8 @@ def ist_winter(szene: dict) -> bool:
 
 
 # Blumen und Pilze bleiben beim Umfärben bunt; in Winterszenen (mit und ohne Schnee) kommen sie weg.
-BLUEHT = re.compile(r"blume|pilz(?!kiosk)", re.I)
+# Dazu Löwenzahn und die reifen Kürbisse im Feld (Bahndamm, 22.12.2026); Kürbisware im Korb bleibt.
+BLUEHT = re.compile(r"blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$", re.I)
 
 
 # Pfützen sind offenes Wasser; im Schnee gehören sie weg (Durchsicht Riverton 6.12.2026, Vorplatz und

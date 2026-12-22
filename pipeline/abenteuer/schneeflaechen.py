@@ -20,6 +20,8 @@ from pipeline.abenteuer.winter import (
 
 # In Schneeflächen bleiben nur Umrisse stehen; Schattenseiten des Daches tragen auch Schnee (Kantine).
 FLAECHE_DUNKEL = 0.05
+# Nur dunkle Randpixel sind Umriss (``umriss_bewahrt``); helle Kanten tragen weiter Schnee.
+UMRISS_DUNKEL = 0.35
 
 
 def ist_flaechenliste(dach: Dach) -> bool:
@@ -42,6 +44,25 @@ def flaechenschnee(breite: int, hoehe: int, pixel: list, flaechen: list[list[int
                 if p[3] and _hell(p) >= FLAECHE_DUNKEL:
                     neu[y * breite + x] = (*_schneeton(*p[:3]), p[3])
     return neu
+
+
+def umriss_bewahrt(breite: int, hoehe: int, alt: list, neu: list) -> list:
+    """Dunkle Pixel am Rand der Form behalten ihre Farbe von vor dem Schnee (Katalogfeld ``dach_umriss``).
+    Warum (Fund D6, 22.12.2026): Schneehaube und Schneeflächen färben auch den dunklen Dachrand weiß. Der
+    Wasserturm in Riverton steht vor Schnee und verlor so seine Form. ``alt`` und ``neu`` zeilenweise RGBA
+    vor und nach dem Schnee; der Bildrand zählt als Rand. Beispiel: oberste Dachreihe (58, 58, 80) bleibt,
+    der Schnee beginnt darunter. Wie umrissBewahrt in app/src/abenteuer/oberwelt/winterumriss.ts."""
+
+    def deckend(x: int, y: int) -> bool:
+        return 0 <= x < breite and 0 <= y < hoehe and alt[y * breite + x][3] > 0
+
+    fertig = list(neu)
+    for i, p in enumerate(alt):
+        x, y = i % breite, i // breite
+        rand = not all(deckend(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        if p[3] and rand and _hell(p) < UMRISS_DUNKEL:
+            fertig[i] = p
+    return fertig
 
 
 def heckenschnee(breite: int, hoehe: int, pixel: list) -> list:

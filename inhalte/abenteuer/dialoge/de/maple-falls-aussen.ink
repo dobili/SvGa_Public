@@ -175,6 +175,8 @@ Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf d
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
 // vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.
 === juno_fahrrad ===
+// Züge fahren nur, wo Gleise liegen (Befund des Autors, 22.12.2026, zugstrecke.py): Die Strecke endet in
+// Cedar Creek am Prellbock, das letzte Stück nach Maple Falls fährt der Bus.
 // Szenenbild (30.11.2026): Junos grünes Rad im Zug nach Riverton; die Karte beginnt dort am Kanalweg.
 {junoFahrradGesehen:
     Das Rad steht bereit. Der Zug wartet nicht. #sprecher:juno #stimmung:laechelt
@@ -185,14 +187,14 @@ Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf d
     // „auf dem Gepäckträger“ klang nach Mitfahren und passte nicht zum Bild.
     Juno wartet schon neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad lehnt daneben}. #sprecher:erzaehler #klang:fahrradklingel
     Ich frag gar nicht. Ich komm einfach mit. #sprecher:juno #stimmung:froh
-    Bis Riverton nimmt uns der Zug mit, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
+    {fahrradErhalten:Erst mit den Rädern nach Cedar Creek, da fängt die Bahn an.|Der Bus nimmt uns mit nach Cedar Creek, da fängt die Bahn an.} Bis Riverton mit dem Zug, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }
 * [Mit Juno nach Riverton fahren]
     // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
     {fahrradErhalten:
-        Im Zug lehnen eure Räder an der Tür, dein rotes neben Junos grünem. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek steht der Zug schon am Prellbock. Drinnen lehnen eure Räder an der Tür, dein rotes neben Junos grünem. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     - else:
-        Im Zug lehnt Junos grünes Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek steht der Zug schon am Prellbock. Drinnen lehnt Junos grünes Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     }
     ~ reise("riverton.aussen", "bahnhof")
     -> END
@@ -213,7 +215,7 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
     ~ return "Vier Nadeln im Tagebuch. Und ein Foto von deiner Mama. Mit Glitzer, diesmal ja."
 // Lektorat 20.11.2026: Junos „Ich warte. Das Rad auch.“ (juno_fahrrad) greift sie hier auf.
 - verbotGesehen and not ankunftIronwoodGesehen:
-    ~ return "Das Rad steht noch vor deiner Tür. Zug bis Riverton, dann am Kanal entlang."
+    ~ return "Das Rad steht noch vor deiner Tür. Nach Cedar Creek, Zug bis Riverton, dann am Kanal entlang."
 - nadelRiverton > 0:
     ~ return "Riverton hat im Tagebuch sieben Seiten. Eine davon ist nur Regen."
 - endeAkt1Gesehen:

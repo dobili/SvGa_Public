@@ -582,6 +582,8 @@ Vor Menschen hat man Angst, vor Schulden, vor dem Zahnarzt. Aber vor einer Stadt
 - Nicht zum Turnier, sagst du. Das ist eine Unterscheidung, die Advokaten machen. #sprecher:ambrose #stimmung:laechelt
 Er klingt nicht tadelnd. Er klingt neugierig. #sprecher:erzaehler
 Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprecher:erzaehler
+// Der Weg (Entscheidung des Autors, 22.12.2026): Wer gleich loslief, ging zehn Karten zu Fuß.
+Bis Samstag ist noch Zeit. Juno weiß bestimmt, wie man nach Ironwood kommt. #sprecher:erzaehler
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).

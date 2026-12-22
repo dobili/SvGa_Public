@@ -43,6 +43,9 @@ OHNE = re.compile(
 )
 
 GEPRUEFT: dict[str, str] = {
+    "aufzaehlung:juno:maple-falls-wohnzimmer.nicht_ironwood@mapleFalls.wohnzimmer": (
+        "Der Satz verweist auf sie; sie steht draußen vor dem Haus (fest_auf, 22.12.2026)"
+    ),
     "aufzaehlung:juno:maple-falls-wohnzimmer.aufbruch_morgen@mapleFalls.wohnzimmer": (
         "Sie wartet laut Text am Park, an der Landstraße (junoLandstrasse), nicht hier"
     ),

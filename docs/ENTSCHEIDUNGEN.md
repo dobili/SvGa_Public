@@ -10314,8 +10314,12 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
 - **Store:** Das Spiel immer einzeln und kostenpflichtig, die App ohne Spiel einzeln und kostenlos. Die
   Texte und die Store-Fassungen selbst weisen nicht auf die kostenlose Fassung der Website hin.
   Laut Google lässt sich eine einmal kostenlos angebotene App nicht mehr kostenpflichtig machen: Der Preis
-  des Spiels wird vor der ersten Veröffentlichung gesetzt. Ob auch Apple gemeint ist, ist offen.
+  des Spiels wird vor der ersten Veröffentlichung gesetzt. Nur Google Play; Apple vorerst nicht (zu teuer).
 - **Spielzeit:** „Mehr als zehn Stunden“ darf in die Texte (der Autor brauchte 13 Stunden).
 - **Kiefern:** Stamm rindenbraun statt rot, sonst das gleiche Bild.
 - **Zweige:** Der Hauptchat entscheidet, welche Helfer eigene Arbeitszweige anlegen. Beta und main lädt nur
   der Hauptchat hoch, main nur nach Freigabe des Autors.
+- **Dachrand im Schnee:** halb Dachfarbe, halb Schnee (Widerspruch genügt).
+- **Kahle Bäume Silicon Bay:** gezeichnetes Bild wie die Nachbarn. Laubbäume werden nie gerechnet entlaubt.
+- **Neue Gemini-Bilder** wählt der Hauptchat selbst aus, ohne Auswahlmappe. Ein vorhandenes Bild auf einer
+  Karte zu ersetzen bleibt Entscheidung des Autors. Zeitsprungbilder: Schulvormittag A, Abend B, Freitag A.

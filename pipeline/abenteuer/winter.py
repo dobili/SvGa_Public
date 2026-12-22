@@ -295,7 +295,12 @@ def winterliche_moebel(
     hell = bool((angabe or {}).get("boden_hell"))
     # Schon kahl gezeichnete Laubbäume (Katalogfeld ``kahl``, Gemini 7.12.2026) nur fahl wie eine Pflanze
     wie = "pflanze" if (angabe or {}).get("kahl") else sorte(name, art)
-    neu.putdata(faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell))
+    farben = faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell)
+    if wie == "haus" and (angabe or {}).get("dach_umriss") and (zeit or "winter") == "winter":
+        from pipeline.abenteuer.schneeflaechen import umriss_bewahrt  # nutzt diese Datei
+
+        farben = umriss_bewahrt(rgba.width, rgba.height, pixel, farben)
+    neu.putdata(farben)
     return neu
 
 

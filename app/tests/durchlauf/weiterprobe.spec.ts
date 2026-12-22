@@ -223,6 +223,7 @@ interface Ergebnis {
   readonly wechsel?: (readonly [number, boolean])[];
   readonly amHalt?: { rest: number; steht: boolean } | null;
   readonly fehler?: string;
+  readonly zuletzt?: object[];
 }
 
 /** Eine Stelle: Wechsel des Knopfs auf der Einsteige-Zeile (ms seit ihrem Erscheinen). */
@@ -245,7 +246,14 @@ async function messe(s: Stelle, davor: number | null): Promise<Ergebnis> {
       await cdp.send("Emulation.setCPUThrottlingRate", { rate: DROSSELUNG });
     }
     await zeichneAuf(seite);
-    if (!(await bisZurZeile(seite, s))) return { ...s, fehler: "Zeile nicht erreicht" };
+    if (!(await bisZurZeile(seite, s))) {
+      // Wo es hing: ein Foto und die letzten Zeilen (einmal am Highway, 22.12.2026, nie wiederholt).
+      await seite.screenshot({ path: join(ORDNER, `haengt-${s.route}-${davor ?? "frei"}.png`) });
+      const zuletzt = await seite.evaluate(() =>
+        ((globalThis as { __weiter?: object[] }).__weiter ?? []).slice(-3),
+      );
+      return { ...s, davor, zuletzt, amHalt: await halt(seite, s.route), fehler: "Zeile fehlt" };
+    }
     if (EILIG) await tippeGesperrt(seite);
     await seite.waitForTimeout(BEOBACHTEN_MS);
     const amHalt = await halt(seite, s.route);

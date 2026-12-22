@@ -174,4 +174,51 @@ describe("Briefe nach dem Epilog, deren Besuch schon war", () => {
     const offen = { ...haengt, dialogvariablen: {} };
     expect(werteEreignisAus(offen, QUESTS, ort, JETZT).erledigt).toEqual([]);
   });
+
+  it("Brief vor dem Besuch: alles wie bisher, der Besuch erledigt die Quest genau einmal", () => {
+    const melde = (stand: Abenteuerstand, knoten: string) =>
+      werteEreignisAus(stand, QUESTS, { art: "dialog", knoten }, JETZT);
+    const nachBrief = melde(START, "maple-falls-wohnzimmer.post_brief_pruitt");
+    expect(nachBrief.begonnen).toEqual(["ghostTown.postPruitt"]);
+    expect(nachBrief.erledigt).toEqual([]);
+    // Der Knoten setzt seinen Merker, bevor die Oberwelt ihn meldet (beiKnoten in useDialogende.ts).
+    const imSaloon = { ...nachBrief.stand, dialogvariablen: { steinAuftragGesehen: true } };
+    const besuch = melde(imSaloon, "ghost-town-aussen.stein_auftrag");
+    expect(besuch.erledigt).toEqual(["ghostTown.postPruitt"]);
+    expect(besuch.begonnen).toEqual(["ghostTown.steinName"]);
+    const danach = werteEreignisAus(
+      besuch.stand,
+      QUESTS,
+      { art: "ort", karte: "ghostTown.saloon" },
+      JETZT,
+    );
+    expect(danach.erledigt).toEqual([]);
+  });
+
+  it("die Belohnung eines hängenden Schritts kommt genau einmal", () => {
+    const wirkung = { art: "muenzen", anzahl: 5 } as const;
+    const quest = QUESTS.filter((q) => q.kennung === "ghostTown.postPruitt").map((q) => ({
+      ...q,
+      schritte: q.schritte.map((s) => ({ ...s, wirkungen: [wirkung] })),
+    })) as unknown as Questdaten[];
+    const stand: Abenteuerstand = {
+      ...START,
+      dialogvariablen: { steinAuftragGesehen: true },
+      quests: [
+        {
+          kennung: "ghostTown.postPruitt",
+          schritt: 0,
+          erledigt: false,
+          angenommen: JETZT.toISOString(),
+          erledigtAm: null,
+        },
+      ],
+    };
+    const ort = { art: "ort", karte: "ghostTown.aussen" } as const;
+    const erst = werteEreignisAus(stand, quest, ort, JETZT);
+    expect(erst.wirkungen).toEqual([wirkung]);
+    expect(werteEreignisAus(erst.stand, quest, ort, JETZT).wirkungen).toEqual([]);
+    const besuch = { art: "dialog", knoten: "ghost-town-aussen.stein_auftrag" } as const;
+    expect(werteEreignisAus(erst.stand, quest, besuch, JETZT).wirkungen).toEqual([]);
+  });
 });

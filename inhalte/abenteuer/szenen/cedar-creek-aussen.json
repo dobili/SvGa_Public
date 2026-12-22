@@ -222,8 +222,8 @@
     },
     {
       "moebel": "mfLaterne",
-      "feld": [24, 17],
-      "versatz": [13, -4]
+      "feld": [24, 16],
+      "versatz": [29, 0]
     },
     {
       "moebel": "mf6Haltestelle",
@@ -663,7 +663,7 @@
     },
     {
       "moebel": "cc4NadelbaumB",
-      "feld": [28, 27]
+      "feld": [27, 27]
     },
     {
       "moebel": "cc4Nadelbaum",

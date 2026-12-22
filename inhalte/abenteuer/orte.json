@@ -1211,6 +1211,12 @@
     },
     {
       "kennung": "wegMapleCedar",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        }
+      ],
       "name": "ort.wegMapleCedar.name",
       "nummer": 0,
       "staffel": 1,
@@ -1346,6 +1352,7 @@
         {
           "name": "zurueckPark",
           "art": "uebergang",
+          "dialog": "weg-maple-cedar.zurueck_park",
           "ziel": {
             "karte": "mapleFalls.park",
             "ausloeser": "landstrasse"
@@ -9148,6 +9155,12 @@
     },
     {
       "kennung": "kuerbishof",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        }
+      ],
       "brett": "scheune",
       "name": "ort.kuerbishof.name",
       "nummer": 0,

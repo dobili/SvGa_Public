@@ -16,6 +16,12 @@ EXTERNAL reise(karte, ausloeser)
 EXTERNAL oeffneLaden(laden)
 EXTERNAL gibFund(kennung)
 
+// Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR endeAkt1Gesehen = false
+VAR junoHeimGesehen = false
+VAR highwayAufbruchGesehen = false
+VAR ankunftSummitGesehen = false
+VAR arenaGesehen = false
 VAR ambroseNenntNamen = false
 VAR held = "Du"
 VAR abernathyGetroffen = false
@@ -396,12 +402,18 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 ~ oeffneLaden("mapleFalls.kiosk")
 -> END
 
+// Geht Juno jenseits der Ortsgrenze mit (orte.json wegMapleCedar.begleiter)? In Maple Falls ist sie nach
+// Riverton zu Hause; am Ortsschild kommt sie dazu und verabschiedet sich dort (Autor, 22.12.2026).
+=== function junoDabei() ===
+~ return begleiter == "juno" or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
+
 === landstrasse ===
 {
 - not aufbruchGesehen:
     Hier beginnt die Landstraße nach Cedar Creek. Für heute bleibst du lieber in der Stadt. #sprecher:erzaehler
 - ankunftCedarCreekGesehen:
-    Die Landstraße nach Cedar Creek. {begleiter == "juno":Ihr kennt|Du kennst} den Weg schon. #sprecher:erzaehler
+    {begleiter != "juno" and junoDabei(): Am Ortsschild holt Juno dich ein, den Rucksack auf dem Rücken. #sprecher:erzaehler}
+    Die Landstraße nach Cedar Creek. {junoDabei():Ihr kennt|Du kennst} den Weg schon. #sprecher:erzaehler
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
 // (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
 // Creek. Vorher wartete sie nur im Text, und am Obststand legte sie einen Dollar in die Dose,
@@ -452,6 +464,7 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
 // Vor dem Übergang „zedernpfad“ (wenn: nadelCedarCreek).
 === stamm_s2 ===
 {nadelCedarCreek >= 1:
+    {begleiter != "juno" and junoDabei(): Am Anfang des Pfads holt Juno dich ein, den Rucksack auf dem Rücken. #sprecher:erzaehler}
     -> END
 - else:
     Hinter der Brücke liegt eine umgestürzte Zeder quer über dem Pfad. Von hier kommst du nicht weiter. #sprecher:erzaehler

@@ -17,14 +17,6 @@ const GEPRUEFT = {
 };
 
 const OFFEN = {
-  "weg|cedarCreek.aussen>wegMapleCedar.zedernpfad|juno|fort":
-    "Akt 2: Juno wohnt in Maple Falls und begleitet nur ab Cedar Creek; am Weg fehlt der Satz.",
-  "weg|wegMapleCedar.zedernpfad>cedarCreek.aussen|juno|dazu":
-    "Akt 2: Juno wohnt in Maple Falls und begleitet nur ab Cedar Creek; am Weg fehlt der Satz.",
-  "weg|cedarCreek.aussen>wegMapleCedar.flussweg|juno|fort":
-    "Wie der Zedernpfad.",
-  "weg|wegMapleCedar.flussweg>cedarCreek.aussen|juno|dazu":
-    "Wie der Zedernpfad.",
   "weg|desertSprings.aussen>wegDelacroixDesert.felsbogen|juno|fort":
     "Rückweg in den Canyon: Der Ort hat keine Begleiter.",
   "weg|desertSprings.aussen>wegDelacroixDesert.felsbogen|mutter|fort":

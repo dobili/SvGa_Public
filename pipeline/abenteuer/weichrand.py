@@ -34,13 +34,17 @@ from pipeline.abenteuer.klippe import (
 )
 from pipeline.abenteuer.randmaler import Ringe, landfarbe, maske, ringe, wasserfarbe, wegfarbe
 from pipeline.abenteuer.randzug import flaeche, randzuege
-from pipeline.abenteuer.saum import GRUEN
+from pipeline.abenteuer.saum import BUESCHEL_TIEFE, GRUEN
 from pipeline.abenteuer.uferart import gezeichnetes_raster, uferart, weich
 
 Feld = tuple[int, int]
 ACHT = ((0, -1), (1, 0), (0, 1), (-1, 0), (1, 1), (-1, 1), (1, -1), (-1, -1))
 # Watt ist dem Namen nach Wasser, im Raster aber ein Boden mit Rand wie Sand oder Erde.
 WATT = "wasser_watt"
+# Böden, gegen die ein Weg im Grundbild keine Randkacheln zeigt (``_schlicht``). Nur Nadelstreu: An rotem
+# Sand, Sumpf und Watt tragen die Wegfelder eigene Ränder und müssen flach neu gemalt werden (Probe
+# über alle 190 Kartenbilder, 22.12.2026).
+OHNE_RANDKACHEL = frozenset({"nadelstreu"})
 
 
 @dataclass
@@ -56,6 +60,8 @@ class Auftrag:
     hart: set[Feld] = field(default_factory=set)  # Felder der Fläche, die Kacheln bleiben
     stirn: set[tuple[Feld, Feld]] = field(default_factory=set)  # feste Kanten (Wegende an der Tür)
     nur_umriss: set[Feld] = field(default_factory=set)  # Land für den Umriss, wird nicht bemalt
+    treppen: set[Feld] = field(default_factory=set)  # Treppenfelder im Fels (``_schlicht``)
+    vorher: object = None  # Pixel des Bodens vor den Säumen (``_schlicht``, ``_lose_franse``), sonst None
 
     def fest(self, feld: Feld, richtung: Feld) -> bool:
         """Ob die Kante des Felds zu diesem Nachbarn bleibt, wo sie ist."""
@@ -255,6 +261,39 @@ def _naechste_art(nachbarn: list[tuple[int, int, str]], u: int, v: int) -> str:
     return min(nachbarn, key=abstand)[2]
 
 
+def _schlicht(auftrag: Auftrag, feld: Feld, land: list[tuple[int, int, str]]) -> bool:
+    """Ob ein Weg hier an Boden ohne Randkacheln grenzt (Nadelstreu) und sein Grundbild deshalb sauber ist.
+
+    Warum (Durchsicht Akt 1, 22.12.2026, Zedernpfad): Die Randfelder des Wegs wurden mit der flachen
+    Innenkachel neu gemalt. Körnung und Felsschatten fehlten dort und blieben nur in den inneren Feldern
+    stehen: ein hartes Schattenrechteck und helle Kachelflecken. An Gras und Sand trägt das Grundbild
+    Randkacheln, dort bleibt die Innenkachel nötig (``OHNE_RANDKACHEL``). Treppenfelder ebenso: Über der
+    Rampe (149..150, 9) des Zedernpfads käme sonst ein einzelner Balken quer über dem Weg zum Vorschein.
+    """
+    if auftrag.vorher is None or feld in auftrag.treppen:
+        return False
+    return {art for _, _, art in land} <= OHNE_RANDKACHEL
+
+
+def _lose_franse(r: Ringe, auftrag: Auftrag, feld: Feld, u: int, v: int) -> bool:
+    """Ob das Landpixel im Saumstreifen einer Wegkante liegt, von der sich der Umriss gelöst hat.
+
+    Warum (Durchsicht Akt 1, 22.12.2026): Der Saum „fransen“ setzt an der Kachelkante an, danach zieht
+    sich der geglättete Umriss an Wegecken zurück; die Fransen blieben als dünne eckige Linie neben dem
+    Weg stehen. Lose ist eine Franse, wenn das Wegpixel an ihrer Wurzel nicht mehr zum Weg gehört.
+    """
+    lose = False
+    for dx, dy in ACHT[:4]:
+        tiefe = {(1, 0): K - 1 - u, (-1, 0): u, (0, 1): K - 1 - v, (0, -1): v}[(dx, dy)]
+        if tiefe >= BUESCHEL_TIEFE[1] or (feld[0] + dx, feld[1] + dy) not in auftrag.felder:
+            continue
+        wurzel = (feld[0] * K + u + dx * (tiefe + 1), feld[1] * K + v + dy * (tiefe + 1))
+        if r.drin(*wurzel):
+            return False
+        lose = True
+    return lose
+
+
 def _male_feld(px, r: Ringe, auftrag: Auftrag, feld: Feld, kacheln: Callable) -> None:
     """Malt ein Feld am Rand neu: Fläche innerhalb des Umrisses, Land außerhalb, dazu der Rand.
 
@@ -265,12 +304,15 @@ def _male_feld(px, r: Ringe, auftrag: Auftrag, feld: Feld, kacheln: Callable) ->
     nachbarn = [
         (dx, dy, auftrag.land[n]) for dx, dy in ACHT if (n := (feld[0] + dx, feld[1] + dy)) in auftrag.land
     ]
-    innen = kacheln(None)
+    innen, vorher = kacheln(None), auftrag.vorher
+    schlicht = _schlicht(auftrag, feld, nachbarn + ([(0, 0, eigen)] if eigen else []))
     einheitlich = eigen or (nachbarn[0][2] if len({n[2] for n in nachbarn}) == 1 else None)
     for v in range(K):
         for u in range(K):
             x, y = feld[0] * K + u, feld[1] * K + v
             drin = r.drin(x, y)
+            if schlicht and eigen and not drin and _lose_franse(r, auftrag, feld, u, v):
+                px[x, y] = vorher[x, y]
             if eigen and not drin and not r.ferne(x, y):
                 continue
             art = einheitlich or _naechste_art(nachbarn, u, v)
@@ -281,7 +323,8 @@ def _male_feld(px, r: Ringe, auftrag: Auftrag, feld: Feld, kacheln: Callable) ->
             elif auftrag.wasser:
                 px[x, y] = wasserfarbe(r, x, y, innen[u, v], land, stil)
             else:
-                px[x, y] = wegfarbe(r, x, y, innen[u, v], stil)
+                weg = vorher[x, y] if schlicht and not eigen else innen[u, v]
+                px[x, y] = wegfarbe(r, x, y, weg, stil)
 
 
 def male(bild: Image.Image, auftrag: Auftrag, kachel_aus: Callable[[str], Image.Image]) -> int:
@@ -323,19 +366,24 @@ def weiche_raender(
     boeden: dict,
     kachel_aus: Callable[[str], Image.Image],
     stirn: set[tuple[Feld, Feld]] = frozenset(),
+    vorher: Image.Image | None = None,
 ) -> int:
     """Malt alle weichen Ränder einer Außenkarte: erst die Wege, dann das Wasser.
 
     Eingaben: Bodenbild nach Variation und Säumen, Szene, ``gezeichnet`` und Böden wie oben,
     ``kachel_aus(bodenart)`` für die Innenkachel, ``stirn``: Kanten von Wegenden an Tür oder Tor,
-    die gerade bleiben (``treppenrand.stirnkanten``). Ausgabe: Zahl der neu gemalten Felder.
+    die gerade bleiben (``treppenrand.stirnkanten``), ``vorher``: das Bodenbild vor den Säumen, für Wege
+    an Boden ohne Randkacheln (``_schlicht``, ``_lose_franse``). Ausgabe: Zahl der neu gemalten Felder.
     Beispiel: Hütten am Long Ridge Trail → der Erdweg schwingt, der Bach hat schräge Ufer.
     Sonderfall: Innenkarten bleiben unverändert (0).
     """
     if szene.get("art") != "aussen":
         return 0
     gemalt = 0
+    treppen = {(x, y) for x, y, _ in treppenfelder(raster(szene), strassenzeichen(szene))}
     for auftrag in wegauftraege(szene, gezeichnet, boeden, kachel_aus):
         auftrag.stirn = set(stirn)
+        auftrag.treppen = treppen
+        auftrag.vorher = vorher.load() if vorher else None
         gemalt += male(bild, auftrag, kachel_aus)
     return gemalt + male(bild, wasserauftrag(szene, gezeichnet, kachel_aus), kachel_aus)

@@ -10,9 +10,10 @@
  * und eine Bank, in der eine Figur verschwände, meiden die Zielfelder (fuehrungsschicht.ts).
  * Gemessen wird je Rahmen einmal (deckende Pixel, sitzumriss.ts); je Bild prüft die Schicht nur
  * Bilder über der Figur, deren Rahmen sie schneidet: wenige Dutzend Punkte je Bild.
+ * Häuser der Probe (guckloch.ts, 22.12.2026) blenden nicht ganz, sondern öffnen ein Loch.
  * Rolle im Gesamtbild: szene.ts legt die Schicht an (richteDurchblickEin, Bilder aus
  * stelleMoebelAuf), sie prüft nach jedem update; useBuehne.ts nennt die Sprecher des Gesprächs (`beteilige`, `entlasse`).
- * Abhängigkeiten: Phaser, durchblick.ts, heldtiefe.ts, sitzumriss.ts, vordergrund.ts.
+ * Abhängigkeiten: Phaser, durchblick.ts, gucklochhaus.ts, heldtiefe.ts, sitzumriss.ts, vordergrund.ts.
  */
 import Phaser from "phaser";
 import {
@@ -28,6 +29,8 @@ import {
   type Rechteck,
 } from "./durchblick";
 import { heldtiefe, sichtbaresHeldbild, type Tiefenmoebel } from "./heldtiefe";
+import { GUCKLOCH_HAEUSER } from "./guckloch";
+import { Gucklochhaus, type Lochfigur } from "./gucklochhaus";
 import type { Moebel } from "./moebel";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import type { Feld } from "./gefuehrterweg";
@@ -46,6 +49,8 @@ interface Blendbild {
   readonly grund: number;
   /** Figuren (Name, „held“), die es im letzten Bild verdeckte. */
   readonly verdeckt: Set<string>;
+  /** Haus mit Guckloch (guckloch.ts): bleibt deckend, nur um die Figur entsteht ein Loch. */
+  readonly haus?: Gucklochhaus;
 }
 
 /** Gemessene Deckmasken je „Textur|Rahmen“, jede einmal. */
@@ -97,6 +102,7 @@ export class Durchblick {
   /** Sitz- und Liegemöbel: blenden nicht, zählen aber für Zielfelder (`verdecktAuf`). */
   private readonly sitzbilder: { bild: Phaser.GameObjects.Image; zuschnitt?: Rechteck }[] = [];
   private readonly beteiligte = new Set<string>();
+  private readonly haeuser = new Map<Moebel, Gucklochhaus>();
 
   constructor(private readonly szene: Phaser.Scene) {}
 
@@ -106,7 +112,18 @@ export class Durchblick {
       this.sitzbilder.push({ bild, ...(zuschnitt ? { zuschnitt } : {}) });
       return;
     }
-    this.bilder.push({ bild, zuschnitt, grund: m.deckkraft ?? 1, verdeckt: new Set() });
+    const haus = this.hausFuer(m, bild);
+    const grund = m.deckkraft ?? 1;
+    this.bilder.push({ bild, zuschnitt, grund, verdeckt: new Set(), ...(haus ? { haus } : {}) });
+  }
+
+  /** Das Haus mit Guckloch zu einem Möbel der Probe, sonst undefined (blendet dann ganz). */
+  private hausFuer(m: Moebel, bild: Phaser.GameObjects.Image): Gucklochhaus | undefined {
+    if (!GUCKLOCH_HAEUSER.has(m.name)) return undefined;
+    const haus = this.haeuser.get(m) ?? new Gucklochhaus((b) => lageVon(b, undefined));
+    if (!haus.nimm(bild)) return undefined;
+    this.haeuser.set(m, haus);
+    return haus;
   }
 
   /** Eine Figur spricht im Gespräch (`#sprecher`, Name des Sprites): Sie darf nicht verdeckt sein. */
@@ -129,11 +146,31 @@ export class Durchblick {
         if (this.verdeckt(eintrag, sprite, vorher)) eintrag.verdeckt.add(name);
         else eintrag.verdeckt.delete(name);
       }
+      if (eintrag.haus) continue;
       const ziel = eintrag.verdeckt.size > 0 ? eintrag.grund * DURCHSICHT : eintrag.grund;
       if (eintrag.bild.alpha !== ziel) {
         eintrag.bild.setAlpha(deckkraftSchritt(eintrag.bild.alpha, ziel, deltaMs));
       }
     }
+    for (const haus of this.haeuser.values()) {
+      haus.schritt(
+        deltaMs,
+        figuren.map((f) => this.lochfigur(haus, f)),
+      );
+    }
+  }
+
+  /** Lage einer Figur fürs Guckloch; verdeckt, wenn irgendein Teil des Hauses sie verdeckt. */
+  private lochfigur(
+    haus: Gucklochhaus,
+    { name, sprite }: { name: string; sprite: Phaser.GameObjects.Sprite },
+  ): Lochfigur {
+    return {
+      name,
+      rechteck: sichtbaresHeldbild(sprite, sichtbarImSprite(sprite)),
+      tiefe: sprite.depth,
+      verdeckt: this.bilder.some((b) => b.haus === haus && b.verdeckt.has(name)),
+    };
   }
 
   /**

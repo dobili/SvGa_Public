@@ -284,6 +284,10 @@ def winterliche_moebel(
 ) -> Image.Image:
     """Ein Möbelbild in der Jahreszeit der Szene (ohne Szene: Schnee wie bisher).
     ``angabe`` (Katalogeintrag): sein ``dach`` in Spielpixeln wird auf die Bildhöhe umgerechnet."""
+    if szene and szene.get("art") == "innen" and jahreszeit(szene):
+        from pipeline.abenteuer.offenehalle import moebel_in_halle  # nutzt diese Datei
+
+        return moebel_in_halle(bild, art)
     rgba = bild.convert("RGBA")
     zeit = jahreszeit(szene) if szene is not None else "winter"
     dach = (angabe or {}).get("dach")

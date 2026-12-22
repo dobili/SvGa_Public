@@ -128,6 +128,10 @@
       "moebel": "sc16Gelaender",
       "feld": [5, 4],
       "versatz": [4, 4],
+      "figur_davor": {
+        "feld": [6, 5],
+        "grund": "Victor steht vor dem Geländer: Das Bild ragt 4 Pixel in seine Kachel, seine Füße beginnen darunter"
+      },
       "maske_fein": ["............", "############", "############", "............"],
       "maske_fein_grund": "Sperre bleibt, wo sie vor dem Tieferlegen des Bilds war (Gesprächswege am Geländer)"
     },

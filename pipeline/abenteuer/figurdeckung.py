@@ -18,9 +18,6 @@ from pipeline.abenteuer.deckrahmen import lade as lade_rahmen
 from pipeline.abenteuer.objektform import hat_form
 
 K = 16
-# So viele Pixel darf ein Bild von oben in die Kachel ragen: Der Fußkörper (12 × 4 px) beginnt erst
-# darunter, die Figur steht davor (Geländer der Bergstation, 22.12.2026, Victor am Geländer).
-FUSSLUFT = 4
 
 
 @cache
@@ -43,5 +40,19 @@ def gedeckte_kacheln(s: dict) -> tuple[int, int, int, int]:
         (s["x"] + links) // K,
         (s["y"] + oben) // K,
         (s["x"] + rechts - 1) // K,
-        max((s["y"] + oben) // K, (s["y"] + unten - 1 - FUSSLUFT) // K),
+        (s["y"] + unten - 1) // K,
     )
+
+
+def geprueft_davor(eintrag: dict) -> set[tuple[int, int]]:
+    """Fuß- und Kopfkachel einer Figur, die nach Ansicht sichtbar vor genau diesem Möbel steht.
+
+    Format am Szeneneintrag: ``"figur_davor": {"feld": [6, 5], "grund": "…"}`` (Fußfeld der Figur).
+    Ohne Grund gilt die Ausnahme nicht; jede andere Figur und jedes andere Möbel bleibt ein Befund.
+    Beispiel: Victor am Geländer der Bergstation → {(6, 5), (6, 4)}.
+    """
+    ausnahme = eintrag.get("figur_davor", {})
+    if not str(ausnahme.get("grund", "")).strip():
+        return set()
+    x, y = ausnahme["feld"]
+    return {(x, y), (x, y - 1)}

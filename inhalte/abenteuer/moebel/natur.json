@@ -553,8 +553,8 @@
     },
     "ntKahlBirke": {
       "quelle": "spiel/eigene/natur_kahl_birke_gross.png",
-      "quelle_fein": "spiel/eigene/f2/natur_kahl_birke_gross.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_birke_gross.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 80,
       "kollision": true,
@@ -589,8 +589,8 @@
     },
     "ntKahlBirkeKlein": {
       "quelle": "spiel/eigene/natur_kahl_birke_klein.png",
-      "quelle_fein": "spiel/eigene/f2/natur_kahl_birke_klein.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/natur_kahl_birke_klein.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 64,
       "kollision": true,

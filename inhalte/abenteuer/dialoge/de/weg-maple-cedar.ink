@@ -86,7 +86,7 @@ VAR hierKarte = ""
 // Geschichte, „tafel == 1“ galt deshalb immer (python -m pipeline.abenteuer.inkbesuche, 17.11.2026).
 {not tafelGesehen: Hinter dem Park hört die Stadt einfach auf. Ein Schild: „Maple Falls, 2 140 Einwohner.“ #sprecher:erzaehler}
 Neben dem Ortsschild steht ein kleiner Holzkasten mit Dach, darin eine Tafel mit Magnetfiguren: „Rätsel am Ortsausgang. Wer es löst, darf gehen. Wer nicht, auch.“ #sprecher:erzaehler
-{not tafelGesehen:
+{not tafelGesehen and junoDabei():
     Das macht Mr. Pratt. Jeden Monat ein neues – niemand weiß, warum. #sprecher:juno #stimmung:froh
 }
 ~ tafelGesehen = true
@@ -291,7 +291,7 @@ Unter dem großen Baum steht eine kleine Holzkiste. Darin klimpern Münzen. #spr
 // Spieltest Akt 1 (7.12.2026, Bündel 3): „Viermal“ auch um 19 Uhr; jetzt schlägt die Uhr nach der
 // Spieluhr (`#klang:turmuhr`, ton/glockenschlag.ts), und der Text nennt keine Zahl.
 ~ schildCedarGesehen = true
-Hier wird es still. Weiter vorn, wo der Pfad beginnt, stehen die ersten Zedern. Selbst Juno redet leiser. #sprecher:erzaehler
+Hier wird es still. Weiter vorn, wo der Pfad beginnt, stehen die ersten Zedern. {junoDabei():Selbst Juno redet leiser.} #sprecher:erzaehler
 Ein Schild aus Holz: „Cedar Creek. Gegr. 1851.“ #sprecher:erzaehler
 Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr
 -> END
@@ -517,7 +517,7 @@ Diese Woche fehlen wieder sechs. Ich frag nicht, wer. #sprecher:ada #stimmung:na
 Ich schreib bloß einen Zettel. #sprecher:ada #stimmung:nachdenklich
 Drüben am Feld hebt ein Mann zwei Finger zum Gruß, das ist alles. #sprecher:erzaehler
 Otis. Redet mit den Kühen. #sprecher:ada #stimmung:laechelt
-Gatter zu, wenn ihr geht. #sprecher:ada #stimmung:neutral
+{junoDabei():Gatter zu, wenn ihr geht.|Gatter zu, wenn du gehst.} #sprecher:ada #stimmung:neutral
 -> END
 
 === ada_alltag ===
@@ -534,6 +534,7 @@ Man weiß ja nie. #sprecher:ada #stimmung:laechelt
 === faehrstein ===
 {faehrsteinGesehen: -> faehrstein_spaeter}
 ~ faehrsteinGesehen = true
+{abschiedGesehen: -> faehrstein_ohne}
 // Gutachten K1.12: Ambroses erster Satz seit dem Aufbruch, mit Porträt und Pause, vor dem Stein.
 Hier ist es schöner. #sprecher:ambrose #stimmung:still
 Seit dem Aufbruch hat er kaum ein Wort gesagt. #sprecher:erzaehler #pause:2
@@ -556,7 +557,14 @@ Am Fluss kann man wenigstens denken. #sprecher:ambrose #stimmung:nachdenklich
 Ich war neun. #sprecher:ambrose #stimmung:laechelt
 Ich verlor gegen einen Matrosen aus Marseille und weinte. Er schenkte mir eine Orange. #sprecher:ambrose #stimmung:laechelt
 Daran habe ich seit … Ich wusste nicht, dass ich das noch weiß. #sprecher:ambrose #stimmung:lacht
-Juno hat nichts gehört. Sie fotografiert den Stein für das Tagebuch. #sprecher:erzaehler
+{junoDabei(): Juno hat nichts gehört. Sie fotografiert den Stein für das Tagebuch. #sprecher:erzaehler}
+-> END
+
+// Erst nach dem Abschied am Stein: Silas erzählt, Ambrose schweigt.
+=== faehrstein_ohne ===
+Wo das Ufer flach ist, liegt ein großer Stein im Gras. Darin sind Linien eingeritzt, acht mal acht. #sprecher:erzaehler
+Mein Großvater hat hier Leute übergesetzt. Als es die Brücke noch nicht gab. #sprecher:silas #stimmung:nachdenklich
+Die Fährleute haben auf dem Stein gespielt, während sie warteten. Mit Kieseln – helle und dunkle. #sprecher:silas #stimmung:laechelt
 -> END
 
 === faehrstein_spaeter ===

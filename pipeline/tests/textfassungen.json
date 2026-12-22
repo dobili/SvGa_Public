@@ -1,0 +1,89 @@
+[
+  {
+    "fund": "13a Zedernwald allein",
+    "knoten": "cedar-creek-aussen.zedernwald",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "aufbruchRivertonGesehen": true,
+      "junoHeimGesehen": true
+    },
+    "sagt": ["Waldweg"],
+    "sagt_nicht": ["Juno"]
+  },
+  {
+    "fund": "13a Zedernwald mit Juno",
+    "knoten": "cedar-creek-aussen.zedernwald",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "aufbruchRivertonGesehen": true,
+      "begleiter": "juno"
+    },
+    "sagt": ["Juno läuft schon"]
+  },
+  {
+    "fund": "13b Schild allein",
+    "knoten": "weg-maple-cedar.schild_cedar",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "abschiedGesehen": true,
+      "ankunftRivertonGesehen": true
+    },
+    "sagt": ["Hier wird es still"],
+    "sagt_nicht": ["Juno"]
+  },
+  {
+    "fund": "13b Schild mit Juno",
+    "knoten": "weg-maple-cedar.schild_cedar",
+    "vars": {
+      "begleiter": "juno"
+    },
+    "sagt": ["Selbst Juno redet leiser"]
+  },
+  {
+    "fund": "13c Tafel allein",
+    "knoten": "weg-maple-cedar.tafel",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "abschiedGesehen": true,
+      "ankunftRivertonGesehen": true,
+      "nadelCedarCreek": 1
+    },
+    "sagt_nicht": ["Das macht Mr. Pratt"]
+  },
+  {
+    "fund": "13d Fährstein nach dem Abschied",
+    "knoten": "weg-maple-cedar.faehrstein",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "abschiedGesehen": true,
+      "ankunftRivertonGesehen": true,
+      "nadelCedarCreek": 1
+    },
+    "sagt": ["Mein Großvater"],
+    "sagt_nicht": ["Hier ist es schöner", "Juno"]
+  },
+  {
+    "fund": "13d Fährstein mit Juno",
+    "knoten": "weg-maple-cedar.faehrstein",
+    "vars": {
+      "begleiter": "juno"
+    },
+    "sagt": ["Hier ist es schöner", "Juno hat nichts gehört"]
+  },
+  {
+    "fund": "13e Ada allein",
+    "knoten": "weg-maple-cedar.ada",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "abschiedGesehen": true,
+      "ankunftRivertonGesehen": true
+    },
+    "sagt": ["wenn du gehst"],
+    "sagt_nicht": ["wenn ihr geht"]
+  },
+  {
+    "fund": "17 Ambrose an der Haltestelle",
+    "knoten": "cedar-creek-aussen.victor_weg",
+    "sagt_nicht": ["Weg zum Steg"]
+  }
+]

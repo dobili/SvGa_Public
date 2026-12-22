@@ -10329,3 +10329,7 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
 - **PixelLab:** Das Guthaben des Abos darf für sinnvolle Figuren und Zustände genutzt werden, ohne einzeln zu
   fragen (keine Zusatzkäufe). Zane, Rae und Kip bekommen eigene Figuren passend zu ihren Porträts; bisher
   trugen sie auf der Karte das Bild anderer Personen.
+- **Leuchtende Fenster:** Probe in Maple Falls gefällt dem Autor, wird umgesetzt.
+- **Figuren nachts:** Keine Betten und Schlafzimmer für alle. Hauptfiguren setzen sich nachts auch einmal hin;
+  wer schlafen soll und für die Geschichte nicht gebraucht wird, ist nicht anzutreffen. Auswahl und Umsetzung
+  überlässt der Autor uns; fehlende Sitzbilder kommen von PixelLab.

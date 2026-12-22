@@ -64,10 +64,9 @@ describe("Dachumriss im Schnee (Wasserturm Riverton, 22.12.2026)", () => {
   it("winterangaben nennt nur gesetzte Felder", () => {
     const grund = { quelle: "", breite: 48, hoehe: 112, kollision: true };
     expect(winterangaben(grund)).toEqual({});
-    expect(winterangaben({ ...grund, dach: 50, dach_umriss: true, boden_hell: true })).toEqual({
+    expect(winterangaben({ ...grund, dach: 50, dach_umriss: true })).toEqual({
       dach: 50,
       umriss: true,
-      hell: true,
     });
   });
 });

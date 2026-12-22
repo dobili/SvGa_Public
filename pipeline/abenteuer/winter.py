@@ -3,8 +3,8 @@
 Zwei Jahreszeiten (Szeneneigenschaft ``jahreszeit``, RO53.5 vom 24.11.2026):
 - ``winter``: Schnee (Norden und Berge). Gras wird Schnee, Bäume und Büsche tragen Schneekappen, auch
   Herbstlaub; Häuser tragen Schnee auf dem Dach (``dachschnee``).
-- ``winter_mild``: Winter ohne Schnee (Süden). Gras wird fahl (``fahlfarbe``), Laubbäume kahl
-  (``kahlbaum.py``), Büsche und Hecken gedämpft; Nadelbäume und Häuser bleiben.
+- ``winter_mild``: Winter ohne Schnee (Süden). Gras wird fahl (``fahlfarbe``), Laubbäume sind kahl
+  gezeichnet (Katalogfeld ``kahl``), Büsche und Hecken gedämpft; Nadelbäume und Häuser bleiben.
 - ``herbst`` (Epilog in Maple Falls, ``epilogHerbst``, 8.12.2026): buntes Laub, gilbendes Gras, kein
   Schnee; die Regeln stehen in ``herbst.py``.
 Welche Sorte ein Möbel ist, sagt ``sorte`` nach Katalogart und Name.
@@ -29,7 +29,7 @@ import math
 import re
 from typing import TYPE_CHECKING
 
-from pipeline.abenteuer.kahlbaum import ist_herbstbaum, ist_warm, kahl
+from pipeline.abenteuer.baumkrone import ist_herbstbaum, ist_warm
 from pipeline.abenteuer.kartentiled import JAHRESZEITEN
 
 if TYPE_CHECKING:
@@ -241,7 +241,7 @@ def gedaempft(breite: int, hoehe: int, pixel: list) -> list:
 HECKE = re.compile(r"hecke|busch", re.I)
 # Gezeichnete Grashänge (Möbel der Art „boden“) färben sich wie das Gras um sie (Bahndamm, 22.12.2026)
 HANG = re.compile(r"boeschung", re.I)
-NADEL = re.compile(r"nadel|kiefer|tanne|zeder|zypresse|pinie|kegelbaum|mammut", re.I)
+NADEL = re.compile(r"nadel|kiefer|tanne|zeder|fichte|zypresse|pinie|kegelbaum|mammut", re.I)
 
 
 def sorte(name: str, art: str | None) -> str:
@@ -257,20 +257,16 @@ def sorte(name: str, art: str | None) -> str:
     return "haus" if art in ("gebaeude", "haus") else "sonst"
 
 
-def faerbe(
-    wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach = None, hell: bool = False
-) -> list:
-    """Ein Möbelbild (zeilenweise RGBA) für die Jahreszeit nach seiner ``sorte``; ``hell``
-    (Katalogfeld ``boden_hell``): kahler Baum auf hellem Belag mit halbem Schleier (kahlbaum.py)."""
+def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach = None) -> list:
+    """Ein Möbelbild (zeilenweise RGBA) für die Jahreszeit nach seiner ``sorte``."""
     if zeit == "herbst":
         from pipeline.abenteuer.herbst import herbstlich  # herbst.py nutzt die Farbregeln dieser Datei
 
         return herbstlich(wie, pixel, breite, hoehe)
     if zeit == "winter_mild":
-        if wie == "laubbaum":  # der Schatten am Boden wird fahl wie das Gras
-            kahler = kahl(breite, hoehe, pixel, hell)
-            return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in kahler]
-        if wie == "pflanze":  # Schilf, Strandgras: fahl wie das Gras
+        # Schilf, Strandgras und der Boden unter Bäumen: fahl wie das Gras. Das Laub fällt nicht durch
+        # Rechnen; in diesen Szenen stehen gezeichnete kahle Bäume (test_abenteuer_kahle_baeume.py).
+        if wie in ("laubbaum", "pflanze"):
             return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in pixel]
         return gedaempft(breite, hoehe, pixel) if wie == "busch" else list(pixel)
     if wie == "haus":
@@ -301,10 +297,9 @@ def winterliche_moebel(
 
     neu = Image.new("RGBA", rgba.size)
     pixel = list(rgba.getdata())
-    hell = bool((angabe or {}).get("boden_hell"))
     # Schon kahl gezeichnete Laubbäume (Katalogfeld ``kahl``, Gemini 7.12.2026) nur fahl wie eine Pflanze
     wie = "pflanze" if (angabe or {}).get("kahl") else sorte(name, art)
-    farben = faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell)
+    farben = faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen)
     if wie == "haus" and (angabe or {}).get("dach_umriss") and (zeit or "winter") == "winter":
         from pipeline.abenteuer.schneeflaechen import umriss_bewahrt  # nutzt diese Datei
 

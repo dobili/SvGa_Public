@@ -93,6 +93,9 @@ def test_fester_platz_versperrt_keine_nebenquest():
     ]
     mappe = "{ kellerclubFertig: true, aussageGesehen: true, spurenPM: 6, mappeGezeigt: false }"
     assert nach_dem_epilog("lin", mappe, 10) == ["capitalArena.halle.lin"]
+    # Kellerclub noch offen: Der Pfeil zeigt in die Halle, also steht sie auch dort (Verifizierer).
+    beides = "{ kellerclubFertig: false, aussageGesehen: true, spurenPM: 6, mappeGezeigt: false }"
+    assert "capitalArena.halle.lin" in nach_dem_epilog("lin", beides, 10)
     danach = "{ kellerclubFertig: true, aussageGesehen: true, spurenPM: 6, mappeGezeigt: true }"
     assert len(nach_dem_epilog("lin", danach, 10)) == 1
 

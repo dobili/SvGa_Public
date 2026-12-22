@@ -4350,19 +4350,19 @@
       "festhalten": "regel1",
       "fest_auf": [
         {
-          "wenn": "epilogGesehen und nicht kellerclubFertig",
-          "karte": "siliconBay.kellerclub"
-        },
-        {
-          "wenn": "epilogGesehen und aussageGesehen und spurenPM >= 6 und nicht mappeGezeigt",
+          "wenn": "epilogGesehen und kellerclubFertig und aussageGesehen und spurenPM >= 6 und nicht mappeGezeigt",
           "karte": "capitalArena.halle"
         },
         {
-          "wenn": "epilogGesehen und stunde >= 9 und stunde < 18",
+          "wenn": "epilogGesehen und nicht kellerclubFertig und (nicht aussageGesehen oder spurenPM < 6 oder mappeGezeigt)",
+          "karte": "siliconBay.kellerclub"
+        },
+        {
+          "wenn": "epilogGesehen und stunde >= 9 und stunde < 18 und (nicht aussageGesehen oder spurenPM < 6 oder mappeGezeigt)",
           "karte": "siliconBay.akademie"
         },
         {
-          "wenn": "epilogGesehen",
+          "wenn": "epilogGesehen und (nicht aussageGesehen oder spurenPM < 6 oder mappeGezeigt)",
           "karte": "siliconBay.kellerclub"
         }
       ],

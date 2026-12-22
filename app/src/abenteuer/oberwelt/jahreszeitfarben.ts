@@ -184,7 +184,7 @@ export function faerbeDaten(
     if (sorte_ === "haus") {
       const alt = umriss ? Uint8ClampedArray.from(d) : null;
       dachschnee(d, breite, hoehe, dach, fein);
-      if (alt) umrissBewahrt(d, alt, breite, hoehe, fein);
+      if (alt) umrissBewahrt(d, alt, { breite, hoehe, dach, fein });
     } else {
       const lang = Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite);
       faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein);

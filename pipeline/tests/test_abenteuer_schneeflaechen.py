@@ -81,18 +81,21 @@ def test_farmhaus_ohne_fluegelwand_und_holzgiebel():
     assert any(x0 <= 4 < x1 and y0 <= 126 < y1 for x0, y0, x1, y1 in flaechen), "linke Traufe mit Schnee"
 
 
-def test_umriss_bleibt_im_schnee_nur_mit_dach_umriss():
+def test_umriss_scheint_im_schnee_durch_nur_mit_dach_umriss():
     """Fund D6 (22.12.2026): Der Wasserturm in Riverton verlor vor Schnee seine Form. Mit ``dach_umriss``
-    bleibt der dunkle Rand, das Dach wird Schnee; gleiche Farben wie in winterumriss.test.ts."""
+    scheint der dunkle Rand grau durch den Schnee (Wunsch des Autors), neben dem Dach bleibt er dunkel;
+    gleiche Farben wie in winterumriss.test.ts."""
     from pipeline.abenteuer.schneeflaechen import flaechenschnee, umriss_bewahrt
 
     dunkel, braun = (58, 58, 80, 255), (123, 91, 58, 255)
     alt = [dunkel] * 3 + [dunkel, braun, dunkel] * 2 + [dunkel] * 3
     neu = flaechenschnee(3, 4, alt, [[0, 0, 3, 4]])
     assert neu[0] != dunkel
-    fertig = umriss_bewahrt(3, 4, alt, neu)
-    assert fertig[0] == fertig[3] == dunkel
+    fertig = umriss_bewahrt(3, 4, alt, neu, [[0, 0, 3, 4]])
+    assert fertig[0] == fertig[3] == (134, 133, 143, 255)
     assert fertig[4] == (214, 213, 211, 255)
+    wand = umriss_bewahrt(3, 4, alt, flaechenschnee(3, 4, alt, [[0, 0, 3, 2]]), [[0, 0, 3, 2]])
+    assert wand[0] == (134, 133, 143, 255) and wand[9] == dunkel
     assert B.katalog()["rv5Wasserturm"]["dach_umriss"] is True
 
 
@@ -105,6 +108,6 @@ def test_heller_dachstreifen_unterbricht_den_umriss_nicht():
     dunkel, spaeter, hell = (58, 58, 80, 255), (40, 40, 60, 255), (200, 200, 210, 255)
     alt = [dunkel, hell, hell, spaeter, hell, hell]
     neu = flaechenschnee(1, 6, alt, [[0, 0, 1, 6]])
-    fertig = umriss_bewahrt(1, 6, alt, neu)
-    assert fertig[:4] == [dunkel, dunkel, spaeter, spaeter]
+    fertig = umriss_bewahrt(1, 6, alt, neu, [[0, 0, 1, 6]])
+    assert fertig[:4] == [(134, 133, 143, 255)] * 2 + [(122, 122, 130, 255)] * 2
     assert fertig[4:] == neu[4:]

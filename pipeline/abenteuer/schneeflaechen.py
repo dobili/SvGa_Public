@@ -14,7 +14,9 @@ from pipeline.abenteuer.winter import (
     Dach,
     _hausfarbe,
     _hell,
+    _runde,
     _schneeton,
+    dachende,
     winterlaub,
 )
 
@@ -24,6 +26,8 @@ FLAECHE_DUNKEL = 0.05
 UMRISS_DUNKEL = 0.35
 # So weit (Spielpixel) reicht der dunkle Rand über eine helle Lücke (Dachstreifen des Wohnwagens)
 UMRISS_LUECKE = 6
+# Anteil der Dachfarbe am Rand, der Rest ist Schnee: Der Rand scheint durch (Autor, 22.12.2026)
+UMRISS_ANTEIL = 0.5
 
 
 def ist_flaechenliste(dach: Dach) -> bool:
@@ -48,28 +52,57 @@ def flaechenschnee(breite: int, hoehe: int, pixel: list, flaechen: list[list[int
     return neu
 
 
-def umriss_bewahrt(breite: int, hoehe: int, alt: list, neu: list) -> list:
-    """Dunkle Pixel am Rand der Form behalten ihre Farbe von vor dem Schnee (Katalogfeld ``dach_umriss``).
-    Warum (Fund D6, 22.12.2026): Schneehaube und Schneeflächen färben auch den dunklen Dachrand weiß. Der
-    Wasserturm in Riverton steht vor Schnee und verlor so seine Form. ``alt`` und ``neu`` zeilenweise RGBA
-    vor und nach dem Schnee; der Bildrand zählt als Rand. Beispiel: oberste Dachreihe (58, 58, 80) bleibt,
-    der Schnee beginnt darunter. Verschneite Lücken im Rand schließt ``_luecke`` (Wohnwagen, dessen heller
-    Dachstreifen bis an den Rand reicht). Wie umrissBewahrt in app/src/abenteuer/oberwelt/winterumriss.ts."""
+def auf_dach(dach: Dach, breite: int, x: int, y: int) -> bool:
+    """Liegt (x, y) nach dem Katalogfeld ``dach`` auf dem Dach? Beispiel: Schuppen [44, 28, 44], Spalte 0,
+    Zeile 30 → True, Zeile 50 (Wand) → False. Ohne Angabe False. Wie aufDach in winterumriss.ts."""
+    if dach is None:
+        return False
+    if ist_flaechenliste(dach):
+        return any(x0 <= x < x1 and y0 <= y < y1 for x0, y0, x1, y1 in dach)
+    return 0 <= x < breite and y < dachende(dach, breite, x)
+
+
+def _durchscheinend(farbe: tuple) -> tuple:
+    """Dachfarbe unter dünnem Schnee: ``UMRISS_ANTEIL`` Farbe, der Rest Schneeton. Schwarz wird grau."""
+    schnee = _schneeton(*farbe[:3])
+    teile = zip(farbe[:3], schnee, strict=True)
+    return (*(_runde(UMRISS_ANTEIL * f + (1 - UMRISS_ANTEIL) * w) for f, w in teile), farbe[3])
+
+
+def umriss_bewahrt(breite: int, hoehe: int, alt: list, neu: list, dach: Dach = None) -> list:
+    """Der dunkle Rand des Dachs scheint durch den Schnee (Katalogfeld ``dach_umriss``).
+    Warum (Fund D6 und Autor, 22.12.2026): Schneehaube und Schneeflächen färben auch den dunklen Dachrand
+    weiß, der Wasserturm in Riverton verlor vor Schnee seine Form. Ganz dunkel wirkte der Rand zu hart,
+    deshalb Dachfarbe und Schnee gemischt (``_durchscheinend``). ``alt`` und ``neu`` zeilenweise RGBA vor
+    und nach dem Schnee, ``dach`` in Zeilen dieses Bilds; der Bildrand zählt als Rand. Dunkle Randpixel
+    neben dem Dach (Wand) behalten ihre Farbe. Verschneite Lücken im Rand schließt ``_luecke`` (Wohnwagen).
+    Beispiel: oberste Dachreihe (58, 58, 80) → Mittelgrau, der Schnee beginnt darunter.
+    Wie umrissBewahrt in app/src/abenteuer/oberwelt/winterumriss.ts."""
 
     def deckend(x: int, y: int) -> bool:
         return 0 <= x < breite and 0 <= y < hoehe and alt[y * breite + x][3] > 0
+
+    def am_dach(x: int, y: int) -> bool:  # Dach darunter oder daneben: Die Angabe beginnt oft unter dem Rand
+        return any(auf_dach(dach, breite, x + dx, y + dy) for dx, dy in ((0, 1), (1, 0), (-1, 0)))
 
     fertig = list(neu)
     dunkel, luecken = {}, []
     for i, p in enumerate(alt):
         x, y = i % breite, i // breite
-        rand = not all(deckend(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-        if not p[3] or not rand:
+        if not p[3]:
             continue
-        if _hell(p) < UMRISS_DUNKEL:
+        rand = not all(deckend(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        verschneit = tuple(neu[i][:3]) == _schneeton(*p[:3])
+        if _hell(p) >= UMRISS_DUNKEL:
+            if rand and verschneit:
+                luecken.append((x, y))
+        elif auf_dach(dach, breite, x, y) or (rand and am_dach(x, y)):
+            if rand or not verschneit:
+                fertig[i] = _durchscheinend(p)
+            if rand:
+                dunkel[x, y] = fertig[i]
+        elif rand:
             fertig[i] = dunkel[x, y] = p
-        elif tuple(neu[i][:3]) == _schneeton(*p[:3]):
-            luecken.append((x, y))
     for x, y in luecken:
         farbe = _luecke(x, y, dunkel)
         if farbe:

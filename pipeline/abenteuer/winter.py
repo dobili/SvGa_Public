@@ -302,7 +302,7 @@ def winterliche_moebel(
     if wie == "haus" and (angabe or {}).get("dach_umriss") and (zeit or "winter") == "winter":
         from pipeline.abenteuer.schneeflaechen import umriss_bewahrt  # nutzt diese Datei
 
-        farben = umriss_bewahrt(rgba.width, rgba.height, pixel, farben)
+        farben = umriss_bewahrt(rgba.width, rgba.height, pixel, farben, zeilen)
     neu.putdata(farben)
     return neu
 

@@ -102,6 +102,11 @@ describe("passtZurStunde", () => {
     expect(passtZurStunde("tag", 21)).toBe(true);
     expect(passtZurStunde("arbeit", 17)).toBe(true);
     expect(passtZurStunde("arbeit", 19)).toBe(false);
+    // Kinder erst ab 8 Uhr und bis 21 Uhr (Befund D7), Erwachsene mit „tag“ schon ab 6.
+    expect(passtZurStunde("kinder", 7)).toBe(false);
+    expect(passtZurStunde("kinder", 8)).toBe(true);
+    expect(passtZurStunde("kinder", 21)).toBe(false);
+    expect(passtZurStunde("tag", 6)).toBe(true);
     expect(passtZurStunde("nacht", 2)).toBe(true);
     expect(passtZurStunde("nacht", 12)).toBe(false);
     expect(passtZurStunde("immer", 3)).toBe(true);

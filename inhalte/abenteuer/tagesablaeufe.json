@@ -221,6 +221,12 @@
           "feld": [13, 12],
           "tut": "sitzt"
         }
+      ],
+      "fest_auf": [
+        {
+          "wenn": "sonntagRivertonGesehen und nicht clubkampfRivertonBesprochen und ausgangRivertonClubkampf != \"niederlage\" und (fahrradErhalten oder nicht gefundenSchluessel)",
+          "karte": "riverton.pavillon"
+        }
       ]
     },
     "ambrose": {
@@ -2509,6 +2515,12 @@
           "von": 21,
           "bis": 7
         }
+      ],
+      "fest_auf": [
+        {
+          "wenn": "maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0",
+          "karte": "cedarCreek.aussen"
+        }
       ]
     },
     "dime": {
@@ -3432,7 +3444,13 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["riverton.bahnhofshalle"]
+      "questorte": ["riverton.bahnhofshalle"],
+      "fest_auf": [
+        {
+          "wenn": "sonntagRivertonGesehen und nicht clubkampfRivertonBesprochen und ausgangRivertonClubkampf != \"niederlage\"",
+          "karte": "riverton.pavillon"
+        }
+      ]
     },
     "hector": {
       "ort": "mapleFalls",
@@ -3889,9 +3907,57 @@
       ]
     },
     "juno": {
-      "orte": ["capitalArena", "mapleFalls"],
-      "folgt_geschichte": true,
-      "questorte": ["mapleFalls.clubraum"]
+      "ort": "mapleFalls",
+      "kind": true,
+      "vielfalt_ausnahme": "zwei_plaetze_vorgabe_d8",
+      "questorte": ["mapleFalls.clubraum"],
+      "fest_wenn": "junoGetroffen und nicht clubBeigetreten",
+      "fest_auf": [
+        {
+          "wenn": "nicht junoGetroffen und nicht clubBeigetreten",
+          "karte": "mapleFalls.aussen"
+        },
+        {
+          "wenn": "clubBeigetreten und nicht aufbruchGesehen",
+          "karte": "mapleFalls.clubraum"
+        },
+        {
+          "wenn": "(angelnOffen und nicht angelnGesehen) oder (verbotGesehen und nicht ankunftIronwoodGesehen)",
+          "karte": "mapleFalls.aussen"
+        }
+      ],
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 8,
+          "karte": "mapleFalls.aussen",
+          "feld": [55, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "arbeit",
+          "von": 8,
+          "bis": 16,
+          "karte": "mapleFalls.clubraum",
+          "feld": [22, 8],
+          "tut": "steht",
+          "figur": "junoClub"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 21,
+          "karte": "mapleFalls.aussen",
+          "feld": [55, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
     },
     "kade": {
       "ort": "capitalArena",
@@ -4230,6 +4296,12 @@
     "lily": {
       "ort": "mapleFalls",
       "kind": true,
+      "fest_auf": [
+        {
+          "wenn": "dinerLilyOffen und nicht dinerLos und nicht lilyKreideGesehen und nicht mamaSpielt und stunde >= 7 und stunde < 18",
+          "karte": "mapleFalls.aussen"
+        }
+      ],
       "bloecke": [
         {
           "art": "arbeit",
@@ -4276,6 +4348,17 @@
       "kind": false,
       "questorte": ["capitalArena.halle"],
       "festhalten": "regel1",
+      "fest_auf": [
+        {
+          "wenn": "epilogGesehen und nicht kellerclubFertig",
+          "karte": "siliconBay.kellerclub"
+        },
+        {
+          "wenn": "epilogGesehen und stunde >= 9 und stunde < 18",
+          "karte": "siliconBay.akademie"
+        },
+        { "wenn": "epilogGesehen", "karte": "siliconBay.kellerclub" }
+      ],
       "bloecke": [
         {
           "art": "zuhause",
@@ -4478,6 +4561,12 @@
           "art": "zuhause",
           "von": 21,
           "bis": 7
+        }
+      ],
+      "fest_auf": [
+        {
+          "wenn": "maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0",
+          "karte": "cedarCreek.aussen"
         }
       ]
     },
@@ -4731,7 +4820,7 @@
         }
       ],
       "questorte": ["mapleFalls.wohnzimmer"],
-      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen) oder (dinerLilyOffen und nicht dinerLos) oder (epilogGesehen und nicht postGesehen)"
+      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen und nicht mamaSpielt) oder (dinerLilyOffen und nicht dinerLos und nicht mamaSpielt) oder (epilogGesehen und nicht postGesehen)"
     },
     "ngata": {
       "ort": "sternwarte",
@@ -4792,7 +4881,13 @@
     "nova": {
       "orte": ["capitalArena", "crossroads", "riverton", "siliconBay"],
       "folgt_geschichte": true,
-      "questorte": ["crossroads.raststaette"]
+      "questorte": ["crossroads.raststaette"],
+      "fest_auf": [
+        {
+          "wenn": "epilogGesehen",
+          "karte": "siliconBay.kellerclub"
+        }
+      ]
     },
     "odette": {
       "ort": "wegGhostCapital",
@@ -5000,7 +5095,13 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["cedarCreek.bibliothek"]
+      "questorte": ["cedarCreek.bibliothek"],
+      "fest_auf": [
+        {
+          "wenn": "maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0",
+          "karte": "cedarCreek.aussen"
+        }
+      ]
     },
     "okoro": {
       "ort": "desertSprings",
@@ -5374,7 +5475,13 @@
           "tut": "steht"
         }
       ],
-      "fest_wenn": "nicht harlanGetroffen"
+      "fest_wenn": "nicht harlanGetroffen",
+      "fest_auf": [
+        {
+          "wenn": "sonntagRivertonGesehen und nicht clubkampfRivertonBesprochen und ausgangRivertonClubkampf != \"niederlage\"",
+          "karte": "riverton.pavillon"
+        }
+      ]
     },
     "pratt": {
       "ort": "wegMapleCedar",
@@ -6166,7 +6273,13 @@
       ],
       "questorte": ["riverton.pavillon"],
       "festhalten": "regel1",
-      "fest_wenn": "nicht clubkampfRivertonBesprochen oder nicht rivertonMontagErlebt"
+      "fest_wenn": "nicht clubkampfRivertonBesprochen oder nicht rivertonMontagErlebt",
+      "fest_auf": [
+        {
+          "wenn": "rivertonMontagErlebt und nicht slickAbschiedGesehen",
+          "karte": "riverton.wohnwagen"
+        }
+      ]
     },
     "sol": {
       "ort": "summitCity",
@@ -6428,6 +6541,12 @@
           "von": 23,
           "bis": 2
         }
+      ],
+      "fest_auf": [
+        {
+          "wenn": "epilogGesehen",
+          "karte": "siliconBay.kellerclub"
+        }
       ]
     },
     "theron": {
@@ -6674,6 +6793,10 @@
         "summitCity.bergstation"
       ],
       "fest_auf": [
+        {
+          "wenn": "victorSeiteGegeben und clubkampfSummitCityNadel == 0",
+          "karte": "summitCity.huette"
+        },
         {
           "wenn": "ausgangCapitalArenaKreidenacht2 != \"\" und ausgangCapitalArenaKreidenacht2 != \"abgebrochen\" und nicht kreidenachtErledigt",
           "karte": "capitalArena.ubahnhof"

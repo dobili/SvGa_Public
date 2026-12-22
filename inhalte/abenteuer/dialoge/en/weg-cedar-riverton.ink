@@ -447,6 +447,6 @@ Have another look; the next freight train is coming soon. #sprecher:rosalind #st
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schaffner_unterwegs ===
-Mr. Quinn sits on the bench by the signal box, his cap beside him, the two-faced clock silent on his knee. #sprecher:erzaehler
-Off duty. The trains run anyway, just without my blessing. #sprecher:schaffner #stimmung:laechelt
+{hierKarte == "wegCedarRiverton.zedernwald":Mr. Quinn sits on the log bench by the track|Mr. Quinn sits on the bench by the signal box}, his cap beside him, the two-faced clock silent on his knee. #sprecher:erzaehler
+{hierKarte == "wegCedarRiverton.zedernwald":Lunch break.|Off duty.} The trains run anyway, just without my blessing. #sprecher:schaffner #stimmung:laechelt
 -> END

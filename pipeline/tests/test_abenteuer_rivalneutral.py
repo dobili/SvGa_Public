@@ -25,3 +25,11 @@ def test_meldet_fehlende_variablen(tmp_path):
     befunde = rivalneutral.ink_befunde(tmp_path)
     assert len(befunde) == 1
     assert "rv_er" in befunde[0]
+
+
+def test_questtext_vor_dem_namen(tmp_path):
+    datei = tmp_path / "de.json"
+    datei.write_text(
+        '{"quest.besserWerden.schritt1": "Den Jungen mit dem Tablet ansprechen."}', encoding="utf-8"
+    )
+    assert len(rivalneutral.spieltext_befunde(datei)) == 1

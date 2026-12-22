@@ -1587,7 +1587,7 @@
       "feld": [17, 158],
       "eigenschaften": {
         "tun": "hüpft von Baumstumpf zu Baumstumpf",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "14,156",
         "bis": "19,159",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.kind"

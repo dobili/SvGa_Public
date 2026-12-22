@@ -1690,7 +1690,7 @@
       "feld": [28, 66],
       "eigenschaften": {
         "tun": "starrt in die Baumkrone",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "26,64",
         "bis": "30,68",
         "sagt": "statist.wegCrossroadsPinewood.riesenbaeume.eichhoernchenjunge"
@@ -1726,7 +1726,7 @@
       "feld": [9, 95],
       "eigenschaften": {
         "tun": "wartet in weißer Weste auf seinen Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "9,95",
         "bis": "9,95"
       }
@@ -1737,7 +1737,7 @@
       "feld": [11, 95],
       "eigenschaften": {
         "tun": "wartet in weißer Weste auf seinen Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "11,95",
         "bis": "11,95"
       }
@@ -1748,7 +1748,7 @@
       "feld": [13, 95],
       "eigenschaften": {
         "tun": "wartet in weißer Weste auf seinen Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "13,95",
         "bis": "13,95"
       }
@@ -1759,7 +1759,7 @@
       "feld": [15, 95],
       "eigenschaften": {
         "tun": "wartet in weißer Weste auf seinen Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "15,95",
         "bis": "15,95"
       }
@@ -1770,7 +1770,7 @@
       "feld": [9, 88],
       "eigenschaften": {
         "tun": "wartet in schwarzer Weste auf seinen Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "9,88",
         "bis": "9,88"
       }
@@ -1781,7 +1781,7 @@
       "feld": [11, 88],
       "eigenschaften": {
         "tun": "wartet in schwarzer Weste auf seinen Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "11,88",
         "bis": "11,88"
       }
@@ -1792,7 +1792,7 @@
       "feld": [13, 88],
       "eigenschaften": {
         "tun": "wartet in schwarzer Weste auf seinen Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "13,88",
         "bis": "13,88"
       }
@@ -1803,7 +1803,7 @@
       "feld": [15, 88],
       "eigenschaften": {
         "tun": "wartet in schwarzer Weste auf seinen Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "15,88",
         "bis": "15,88"
       }

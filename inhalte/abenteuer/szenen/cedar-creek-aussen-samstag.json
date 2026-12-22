@@ -1383,7 +1383,7 @@
       "feld": [31, 28],
       "eigenschaften": {
         "tun": "baut unter der Zeder eine Hütte aus Ästen",
-        "wann": "tag",
+        "wann": "kinder",
         "sagt": "statist.cedarCreek.aussen.kindMitHuette"
       }
     },

@@ -205,6 +205,7 @@
         },
         {
           "kennung": "mapleFalls.juno",
+          "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-aussen.juno",
@@ -282,7 +283,7 @@
           "nachts_heim": true,
           "name": "figur.owen.name",
           "sprite": "figuren/owen.png",
-          "dialog": "maple-falls-aussen.calloway",
+          "dialog": "maple-falls-aussen.owen",
           "wenn": "endeAkt1Gesehen"
         },
         {
@@ -295,6 +296,7 @@
         },
         {
           "kennung": "mapleFalls.junoClub",
+          "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-clubraum.juno",
@@ -934,7 +936,11 @@
           "name": "figur.okafor.name",
           "sprite": "figuren/okafor.png",
           "dialog": "cedar-creek-archiv.karton",
-          "wenn": "okaforGetroffen und nicht archivGeordnet"
+          "wenn": "okaforGetroffen und nicht archivGeordnet",
+          "auftritt": {
+            "wartet": "nicht archivGeordnet",
+            "von": "kellerAusgang"
+          }
         },
         {
           "kennung": "cedarCreek.botMarie",
@@ -1803,21 +1809,33 @@
           "name": "figur.pops.name",
           "sprite": "figuren/pops.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.harlanPavillon",
           "name": "figur.harlan.name",
           "sprite": "figuren/harlan.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.albescuPavillon",
           "name": "figur.albescu.name",
           "sprite": "figuren/albescu.png",
           "dialog": "riverton-pavillon.zuschauer",
-          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen",
+          "auftritt": {
+            "wartet": "nicht sonntagRivertonGesehen",
+            "von": "pavillonAusgang"
+          }
         },
         {
           "kennung": "riverton.pops",
@@ -3935,7 +3953,11 @@
           "datei": "karten/silicon-bay-akademie.json",
           "name": "ort.siliconBay.akademie",
           "innen": true,
-          "musik": "musik/silicon-bay.akademie.m4a"
+          "musik": "musik/silicon-bay.akademie.m4a",
+          "eingang": {
+            "dialog": "silicon-bay-akademie.lin_zettel",
+            "wenn": "epilogGesehen und nicht kellerclubFertig und nicht linZettelGesehen"
+          }
         },
         {
           "kennung": "siliconBay.serverraum",
@@ -6390,7 +6412,7 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "summit-city-huette.victor_huette",
-          "wenn": "endeAkt3Gesehen und (nicht victorKriseGesehen oder victorSeiteGegeben)",
+          "wenn": "endeAkt3Gesehen und (nicht victorKriseGesehen oder (victorSeiteGegeben und clubkampfSummitCityNadel == 0))",
           "auftritt": {
             "wartet": "nicht victorKriseGesehen",
             "von": "huetteAusgang"
@@ -7870,7 +7892,7 @@
           "name": "figur.pruitt.name",
           "sprite": "figuren/pruitt.png",
           "dialog": "ghost-town-aussen.pruitt",
-          "wenn": "nicht gaestebuchGesehen oder steinSchildGesehen"
+          "wenn": "(grabGesehen und nicht gaestebuchGesehen) oder steinSchildGesehen"
         },
         {
           "kennung": "ghostTown.victorBus",

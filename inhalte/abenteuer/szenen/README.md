@@ -83,7 +83,7 @@ nachträgliches Möblieren:
   der Kachel direkt unter der Haustür. Bäume ganz (nicht Krone oder Stamm allein).
 - **Belebung** (Regel 10.53, `docs/spiel/16_Statisten_und_Tiere.md`):
   - Statisten: `"typ": "statist"`, Eigenschaften `von`, `bis`, `tun`, `wann` (`morgen` 5–12, `tag`
-    6–22, `arbeit` 6–18 für Tagesarbeit wie Bau, Post, Markt, Schule, seit 1.12.2026, `abend` 16–24,
+    6–22, `kinder` 8–21 für alle Kinder (22.12.2026), `arbeit` 6–18 für Tagesarbeit wie Bau, Post, Markt, Schule, seit 1.12.2026, `abend` 16–24,
     `nacht` 20–6, `immer`; oberwelt/belebung.ts). Ansprechbare Statisten
     haben zusätzlich `sagt` mit dem Textschlüssel `statist.<karte>.<name>`. Wer einen Zug vorspielt, hat `zeigt` mit der Kennung aus `inhalte/abenteuer/vorfuehrungen.json`.
     Das Bild folgt der Rolle (seit 24.11.2026, Dokument 16, Abschnitt 3.5): Der Name nennt die Rolle

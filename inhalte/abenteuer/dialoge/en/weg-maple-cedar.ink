@@ -86,7 +86,7 @@ VAR hierKarte = ""
 // Geschichte, „tafel == 1“ galt deshalb immer (python -m pipeline.abenteuer.inkbesuche, 17.11.2026).
 {not tafelGesehen: Behind the park the town simply stops. A sign: “Maple Falls, pop. 2,140.” #sprecher:erzaehler}
 Next to the town sign stands a little wooden box with a roof, a board with magnetic pieces inside: “Puzzle at the edge of town. Solve it and you may leave. Don't, and you may too.” #sprecher:erzaehler
-{not tafelGesehen:
+{not tafelGesehen and junoDabei():
     Mr. Pratt does that. A new one every month – nobody knows why. #sprecher:juno #stimmung:froh
 }
 ~ tafelGesehen = true
@@ -288,7 +288,7 @@ A small wooden box sits under the big tree. Coins jingle inside. #sprecher:erzae
 === schild_cedar ===
 // VC19, VC20: Gründungsjahr statt Witz; die Uhr spricht. Am Ende des Flusswegs stehen die Zedern.
 ~ schildCedarGesehen = true
-It gets quiet here. Further ahead, where the trail begins, the first cedars stand. Even Juno talks more quietly. #sprecher:erzaehler
+It gets quiet here. Further ahead, where the trail begins, the first cedars stand. {junoDabei():Even Juno talks more quietly.} #sprecher:erzaehler
 A wooden sign: “Cedar Creek. Founded 1851.” #sprecher:erzaehler
 From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. #sprecher:erzaehler #klang:turmuhr
 -> END
@@ -531,6 +531,7 @@ You never know. #sprecher:ada #stimmung:laechelt
 === faehrstein ===
 {faehrsteinGesehen: -> faehrstein_spaeter}
 ~ faehrsteinGesehen = true
+{abschiedGesehen: -> faehrstein_ohne}
 // Gutachten K1.12: Ambroses erster Satz seit dem Aufbruch, mit Porträt und Pause, vor dem Stein.
 It's nicer here. #sprecher:ambrose #stimmung:still
 Since setting out he has hardly said a word. #sprecher:erzaehler #pause:2
@@ -553,7 +554,14 @@ By the river, at least, you can think. #sprecher:ambrose #stimmung:nachdenklich
 I was nine. #sprecher:ambrose #stimmung:laechelt
 I lost to a sailor from Marseille and cried. He gave me an orange. #sprecher:ambrose #stimmung:laechelt
 I haven't thought of that since … I didn't know I still remembered it. #sprecher:ambrose #stimmung:lacht
-Juno didn't hear anything. She's photographing the stone for the journal. #sprecher:erzaehler
+{junoDabei(): Juno didn't hear anything. She's photographing the stone for the journal. #sprecher:erzaehler}
+-> END
+
+// Erst nach dem Abschied am Stein: Silas erzählt, Ambrose schweigt.
+=== faehrstein_ohne ===
+Where the bank is flat, a big stone lies in the grass. Lines are carved into it, eight by eight. #sprecher:erzaehler
+My grandfather ferried people across here. Back when there was no bridge yet. #sprecher:silas #stimmung:nachdenklich
+The ferrymen played on the stone while they waited. With pebbles – light ones and dark ones. #sprecher:silas #stimmung:laechelt
 -> END
 
 === faehrstein_spaeter ===
@@ -616,7 +624,7 @@ Come back if you want to see them again. I'm here all weekend. #sprecher:odette 
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ada_unterwegs ===
 {ablauf == "nacht": Ada is still sitting on the bench by the roadside, looking into the darkness over the meadow.|Ada sits on the bench by the roadside, her rubber boots off.} #sprecher:erzaehler
-The buckets are empty for today. You never know what'll come in tomorrow. #sprecher:ada #stimmung:laechelt
+The buckets are empty. You never know what'll come in next. #sprecher:ada #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt gegnerin zu manchen Stunden
@@ -624,8 +632,8 @@ The buckets are empty for today. You never know what'll come in tomorrow. #sprec
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === gegnerin_unterwegs ===
-Nia sits on a bench by the river path, the skateboard across her knees, tapping on the board stuck to it. #sprecher:erzaehler
-Blitz again tomorrow. Today I'm slow. #sprecher:nia #stimmung:laechelt
+{hierKarte == "wegMapleCedar.zedernpfad":Nia sits on a log bench among the cedars|Nia sits on a bench by the river path}, the skateboard across her knees, tapping on the board stuck to it. #sprecher:erzaehler
+{hierKarte == "wegMapleCedar.zedernpfad":Blitz again in a bit. At noon I'm slow.|Blitz again tomorrow. Today I'm slow.} #sprecher:nia #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt pratt zu manchen Stunden

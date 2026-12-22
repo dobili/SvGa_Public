@@ -409,7 +409,7 @@ Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. 
     Abends rechne ich nicht. Abends schaue ich. Morgen früh an der Schule. #sprecher:annek #stimmung:laechelt
 - else:
     {annekGetroffen:Annek|Eine Frau in Trainingsjacke} steht in der Turnhalle und sammelt die Bälle vom Boden auf. #sprecher:erzaehler
-    Gleich wieder draußen bei den Steintischen. Erst die Bälle, dann die Brüche. #sprecher:annek #stimmung:laechelt
+    Die Steintische laufen nicht weg. Erst die Bälle, dann die Brüche. #sprecher:annek #stimmung:laechelt
 }
 -> END
 

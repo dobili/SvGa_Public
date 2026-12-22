@@ -1445,12 +1445,12 @@
     {
       "name": "kindSteinehuepfen",
       "typ": "statist",
-      "feld": [64, 21],
+      "feld": [64, 20],
       "eigenschaften": {
         "tun": "lässt Steine über das Wasser hüpfen",
-        "wann": "tag",
-        "von": "63,21",
-        "bis": "65,21",
+        "wann": "kinder",
+        "von": "63,20",
+        "bis": "65,20",
         "sagt": "statist.wegMapleCedar.flussweg.kindSteinehuepfen"
       }
     },

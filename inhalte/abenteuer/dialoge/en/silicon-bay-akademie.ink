@@ -81,6 +81,16 @@ VAR tageszeit = "tag"
 VAR amplatz = true
 VAR reiheTheoFehlerfrei = false
 
+// Nach dem Epilog ist Dr. Lin im Kellerclub, bis er geschafft ist (tagesablaeufe.json, fest_auf). Wer sie
+// für eine Revanche hier sucht, erfährt beim Betreten einmal, wo sie ist (orte.json `eingang`).
+VAR linZettelGesehen = false
+
+=== lin_zettel ===
+~ linZettelGesehen = true
+Behind the glass wall the screens are glowing, but Dr. Lin's desk is empty. #sprecher:erzaehler #schwenk:19,13
+On it lies a note in her handwriting: “I'm teaching down at the harbor, in the shop with the ‘Coming soon’ sign. Rematches here again later. E. L.” #sprecher:erzaehler #schwenk:held
+-> END
+
 // ---------------------------------------------------------------- Dr. Lin
 
 === lin ===

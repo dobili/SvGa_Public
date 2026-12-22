@@ -1764,7 +1764,8 @@
           "text": "quest.spielberichte.schritt2",
           "ereignis": {
             "art": "dialog",
-            "knoten": "silicon-bay-serverraum.schummelgeraete"
+            "knoten": "silicon-bay-serverraum.schummelgeraete",
+            "variable": "ohrempfaengerGefunden"
           },
           "wirkungen": [
             {
@@ -4139,7 +4140,8 @@
           "text": "quest.finchJagd.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "weg-ghost-capital.odette_koenig"
+            "knoten": "weg-ghost-capital.odette_koenig",
+            "variable": "finchKoenigErhalten"
           },
           "ziel": {
             "karte": "wegGhostCapital.leuchtturm",
@@ -4158,7 +4160,8 @@
           "text": "quest.finchJagd.schritt3",
           "ereignis": {
             "art": "dialog",
-            "knoten": "weg-ghost-capital.odette_geloest"
+            "knoten": "weg-ghost-capital.odette_geloest",
+            "variable": "finchErledigt"
           },
           "ziel": {
             "karte": "wegGhostCapital.leuchtturm",
@@ -4249,14 +4252,16 @@
           "text": "quest.kreidespringer.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "capital-arena-innenstadt.kreide5"
+            "knoten": "capital-arena-innenstadt.kreide5",
+            "variable": "kreide5Gefunden"
           }
         },
         {
           "text": "quest.kreidespringer.schritt2",
           "ereignis": {
             "art": "dialog",
-            "knoten": "capital-arena-ubahnhof.mo_victor"
+            "knoten": "capital-arena-ubahnhof.mo_victor",
+            "variable": "kreidenachtErledigt"
           },
           "ziel": {
             "karte": "capitalArena.ubahnhof",
@@ -4580,7 +4585,8 @@
           "text": "quest.postPruitt.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "ghost-town-aussen.stein_auftrag"
+            "knoten": "ghost-town-aussen.stein_auftrag",
+            "variable": "steinAuftragGesehen"
           },
           "ziel": {
             "karte": "ghostTown.saloon",
@@ -4641,7 +4647,8 @@
           "text": "quest.postRivale.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "desert-springs-antiquariat.kiste_beginn"
+            "knoten": "desert-springs-antiquariat.kiste_beginn",
+            "variable": "kisteBegonnen"
           },
           "ziel": {
             "karte": "desertSprings.antiquariat",
@@ -4774,7 +4781,8 @@
           "text": "quest.postTeague.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "ironwood-museum.saecke_beginn"
+            "knoten": "ironwood-museum.saecke_beginn",
+            "variable": "saeckeBegonnen"
           },
           "ziel": {
             "karte": "ironwood.museum",
@@ -4868,7 +4876,8 @@
           "text": "quest.postHector.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "maple-falls-diner.pacht_beginn"
+            "knoten": "maple-falls-diner.pacht_beginn",
+            "variable": "pachtBegonnen"
           },
           "ziel": {
             "karte": "mapleFalls.diner",
@@ -4946,7 +4955,8 @@
           "text": "quest.postTamsin.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "weg-riverton-ironwood.waerterhaus_klopfen"
+            "knoten": "weg-riverton-ironwood.waerterhaus_klopfen",
+            "variable": "bitteKlopfenBegonnen"
           },
           "ziel": {
             "karte": "wegRivertonIronwood.bruecke",
@@ -5026,7 +5036,8 @@
           "text": "quest.postTheo.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "silicon-bay-kellerclub.lin_beginn"
+            "knoten": "silicon-bay-kellerclub.lin_beginn",
+            "variable": "kellerclubBegonnen"
           },
           "ziel": {
             "karte": "siliconBay.kellerclub",

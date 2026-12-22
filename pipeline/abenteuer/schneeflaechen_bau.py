@@ -47,15 +47,6 @@ HAND: dict[str, list[list[int]]] = {
     # Diese beiden Dächer zeigten im Schnee schon ihren dunklen Rand; die Flächen lassen ihn stehen
     "hb7TurnhalleBogendach": [[20, 16, 139, 21], [19, 21, 141, 33], [18, 33, 142, 95]],
     "cp8Schuppen": [[8, 2, 88, 62]],
-    "hb7Schule": [
-        [156, 4, 228, 24],
-        [7, 24, 76, 188],
-        [100, 24, 278, 188],
-        [302, 24, 377, 188],
-        [76, 45, 100, 188],
-        [278, 24, 302, 49],
-        [278, 73, 302, 188],
-    ],
 }
 
 # Giebel zur Kamera (Spitze x, Spitze y, links, rechts, unten): die senkrechte Giebelfront im Dachrechteck
@@ -73,7 +64,6 @@ GIEBEL: dict[str, tuple[int, int, int, int, int]] = {
     "sc01Stadel": (39, 43, 4, 74, 71),
     "gcFaehrhausHolz": (40, 45, 3, 77, 76),
     "sc7Talstation": (64, 20, 0, 128, 57),
-    "hb7Schule": (191, 160, 131, 251, 198),
     "ld14SchuppenRot": LOCKPORTSCHUPPEN,
     "ld14SchuppenBlau": LOCKPORTSCHUPPEN,
     "ld14Bootsschuppen": LOCKPORTSCHUPPEN,

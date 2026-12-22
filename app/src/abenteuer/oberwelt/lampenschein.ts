@@ -41,7 +41,7 @@ const TEXTUR = "lampenschein";
 /** Bis zu diesem Anteil des Halbmessers fällt der Schein schnell, danach weich aus. */
 const KERN = 0.35;
 /** Dauer des Ein- und Ausblendens (wie das Tageslicht, toenungsschicht.ts). */
-const UMBLENDEN_MS = 2000;
+export const UMBLENDEN_MS = 2000;
 /** Art der Lichtkegel durchs Fenster (lichtquellen.ts): verblassen mit dem Tageslicht. */
 const LICHTKEGEL = "licht";
 

@@ -35,8 +35,8 @@ export interface Jahreszeitangabe {
  * Korb) stehen in keinem Winter (winter.py, BLUEHT).
  */
 const BLUEHT = /blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$/i;
-/** Offene Pfützen liegen nicht im Schnee (winter.py, PFUETZE). */
-const PFUETZE = /pfuetze/i;
+/** Offene Pfützen und Seerosen gibt es nicht im Schnee (winter.py, PFUETZE). */
+const PFUETZE = /pfuetze|seerose/i;
 /**
  * Tiere, die man im Winter (mit und ohne Schnee) nicht sieht: Insekten, Frösche, Echsen, Schildkröten,
  * Fledermäuse, Murmeltiere (Spieltest 8.12.2026: Libellen im Schneetreiben am Kanalweg). Gleiche Regel

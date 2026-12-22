@@ -52,6 +52,9 @@ describe("Jahreszeit nach dem Stand", () => {
     expect(winterfremd("n1Kuerbis", "winter_mild")).toBe(true);
     expect(winterfremd("n1Kuerbis", "herbst")).toBe(false);
     expect(winterfremd("iw8KorbKuerbis", "winter")).toBe(false);
+    // Steinbruchgrube (22.12.2026): Seerosen trugen Schneehauben auf offenem Wasser
+    expect(winterfremd("mf27Seerose1", "winter")).toBe(true);
+    expect(winterfremd("mf27Seerose1", "herbst")).toBe(false);
     // Sommertiere ruhen im Winter (Libellen im Schneetreiben am Kanalweg, Spieltest 8.12.2026)
     expect(ruhendesTier("libellen", "winter")).toBe(true);
     expect(ruhendesTier("schmetterlinge", "winter_mild")).toBe(true);

@@ -355,7 +355,8 @@ BLUEHT = re.compile(r"blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$", re.I)
 
 # Pfützen sind offenes Wasser; im Schnee gehören sie weg (Durchsicht Riverton 6.12.2026, Vorplatz und
 # Promenade im Zustand „tische-kaputt“). Im Winter ohne Schnee (Süden, Regen) dürfen sie bleiben.
-PFUETZE = re.compile(r"pfuetze", re.I)
+# Seerosen trugen Schneehauben auf offenem Wasser (Steinbruchgrube, 22.12.2026).
+PFUETZE = re.compile(r"pfuetze|seerose", re.I)
 
 # Tiere, die man im Winter (mit und ohne Schnee) nicht sieht: Insekten fliegen nicht, Frösche, Echsen,
 # Schildkröten, Fledermäuse und Murmeltiere ruhen (Spieltest 8.12.2026: Libellen im Schneetreiben am
@@ -392,5 +393,5 @@ def winterbefunde(szene: dict) -> list[str]:
     ]
     if ist_winter(szene):
         pfuetzen = sorted(set(filter(PFUETZE.search, objekte)))
-        befunde += [f"{n}: offene Pfütze im Schnee gehört nicht in eine Winterszene" for n in pfuetzen]
+        befunde += [f"{n}: offene Pfützen und Seerosen gehören nicht in den Schnee" for n in pfuetzen]
     return befunde

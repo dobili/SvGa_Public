@@ -78,6 +78,9 @@ def test_alternative_hintergruende():
     feld = [{"moebel": m} for m in ("wc5Loewenzahn", "n1Kuerbis", "iw8KorbKuerbis")]
     assert J.fuer_jahreszeit({"objekte": feld}, "winter_mild")["objekte"] == [{"moebel": "iw8KorbKuerbis"}]
     assert J.fuer_jahreszeit({"objekte": feld}, "herbst")["objekte"] == feld
+    rosen = {"objekte": [{"moebel": "mf27Seerose1"}]}  # Schneehauben auf offenem Wasser (22.12.2026)
+    assert J.fuer_jahreszeit(rosen, "winter")["objekte"] == []
+    assert J.fuer_jahreszeit(rosen, "herbst")["objekte"] == rosen["objekte"]
 
 
 def test_ruhende_tiere_im_winter():

@@ -1,6 +1,12 @@
 /** Tests für das Lesen der Engine-Ausgaben und die Bewertung in Worten (Konzept 8.1). */
 import { describe, expect, it } from "vitest";
-import { leseBesterZug, leseInfozeile } from "./uci";
+import {
+  leseBesterZug,
+  leseInfozeile,
+  merkeZeile,
+  ordneVarianten,
+  type Zeilenspeicher,
+} from "./uci";
 import { wertAlsZahl, wertInWorten } from "./wertInWorten";
 
 describe("leseInfozeile", () => {
@@ -56,5 +62,45 @@ describe("wertInWorten", () => {
   it("Matt", () => {
     expect(wertInWorten({ art: "matt", zuege: -3 })).toBe("Matt in 3 für Schwarz");
     expect(wertAlsZahl({ art: "matt", zuege: 2 })).toBe("#2");
+  });
+});
+
+describe("ordneVarianten", () => {
+  /** Sammelt Infozeilen wie der Engine-Dienst und nennt danach die ersten Züge. */
+  const ersteZuege = (zeilen: readonly string[], anzahl: number) => {
+    const speicher: Zeilenspeicher = new Map();
+    for (const zeile of zeilen) {
+      const info = leseInfozeile(zeile, true);
+      if (info) merkeZeile(speicher, info);
+    }
+    return ordneVarianten(speicher, anzahl).map((v) => `${v.nummer} ${v.zuege[0] ?? ""}`);
+  };
+
+  it("verliert keinen Zug, wenn zwei mitten in einer Tiefe den Platz tauschen (Abb. 12.1)", () => {
+    const zeilen = [
+      "info depth 14 multipv 1 score cp 500 pv d3h7",
+      "info depth 14 multipv 2 score cp 480 pv d2b1",
+      "info depth 14 multipv 3 score cp 100 pv a2a3",
+      "info depth 15 multipv 1 score cp 520 pv d2b1",
+    ];
+    expect(ersteZuege(zeilen, 3)).toEqual(["1 d2b1", "2 d3h7", "3 a2a3"]);
+  });
+
+  it("folgt der letzten Reihenfolge der Engine, auch wenn sie eine kleinere Tiefe nennt", () => {
+    const zeilen = [
+      "info depth 15 multipv 1 score cp 100 pv f1e1",
+      "info depth 14 multipv 2 score cp 300 pv d3h7",
+      "info depth 14 multipv 1 score cp 300 pv d3h7",
+      "info depth 15 multipv 2 score cp 100 pv f1e1",
+    ];
+    expect(ersteZuege(zeilen, 2)).toEqual(["1 d3h7", "2 f1e1"]);
+  });
+
+  it("nennt höchstens die verlangte Zahl, die tiefsten Zeilen zuerst", () => {
+    const zeilen = [
+      "info depth 5 multipv 1 score cp 30 pv e2e4",
+      "info depth 6 multipv 1 score cp 35 pv d2d4",
+    ];
+    expect(ersteZuege(zeilen, 1)).toEqual(["1 d2d4"]);
   });
 });

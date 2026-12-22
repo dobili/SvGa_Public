@@ -72,6 +72,18 @@ describe("Taktiktrainer", () => {
     );
     expect(matt.every((a) => a.mattbild !== null)).toBe(true);
   });
+
+  it("wechselt die Aufgaben von Runde zu Runde und behält einen Teil aus dem Buch", () => {
+    for (const stufe of [null, 1]) {
+      const runden = [1, 2, 3, 4, 5].map((saat) =>
+        taktikrunde(daten.aufgaben, { thema: "gemischt", stufe }, RUNDE, festerZufall(saat)),
+      );
+      const verschiedene = new Set(runden.flat().map((a) => a.id));
+      expect(verschiedene.size).toBeGreaterThan(RUNDE * 3);
+      for (const runde of runden)
+        expect(runde.filter((a) => a.herkunft.quelle === "buch").length).toBeGreaterThanOrEqual(2);
+    }
+  });
 });
 
 describe("vorgewaehltesThema", () => {

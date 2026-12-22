@@ -46,7 +46,7 @@ jobs:
           ruff check pipeline
           ruff format --check pipeline
       - name: Tests (pytest)
-        run: python -m pytest -q
+        run: python -m pytest -q -n auto --dist loadfile
       - name: Daten gegen die Schemas
         run: python -m pipeline.pruefen.daten app/public/daten/de/a1
 

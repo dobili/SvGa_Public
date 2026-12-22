@@ -82,6 +82,42 @@ export function leseInfozeile(zeile: string, weissAmZug: boolean): Infozeile | n
   };
 }
 
+/** Die zuletzt genannte Infozeile je erstem Zug, solange ein Auftrag läuft. */
+export type Zeilenspeicher = Map<string, Infozeile>;
+
+/** Merkt sich eine Infozeile unter ihrem ersten Zug; die neueste steht am Ende. */
+export function merkeZeile(speicher: Zeilenspeicher, info: Infozeile): void {
+  const zug = info.variante.zuege[0] ?? "";
+  speicher.delete(zug);
+  speicher.set(zug, info);
+}
+
+/**
+ * Die Varianten eines Auftrags in der Reihenfolge der Engine, höchstens `anzahl`, jeder Zug einmal.
+ *
+ * Warum: Endet die Rechenzeit mitten in einer Tiefe, stammen die Zeilen aus zwei Tiefen. Tauschen
+ * dabei zwei Züge den Platz, stand früher ein Zug doppelt da und der andere fehlte (App-Prüfung,
+ * 22.12.2026: „–“ statt eines Werts bei den Kandidaten zu Abb. 12.1). Je Platz gilt die neueste
+ * Zeile; bleibt ein Platz leer, rückt der verdrängte Zug mit der größten Tiefe nach.
+ * Beispiel: Tiefe 14 „1. Lxh7+, 2. Db1“, dann Tiefe 15 nur noch „1. Db1“ → Db1, Lxh7+.
+ */
+export function ordneVarianten(speicher: Zeilenspeicher, anzahl: number): Variante[] {
+  const neuesteZuerst = [...speicher.values()].reverse();
+  const jePlatz = new Map<number, Infozeile>();
+  for (const info of neuesteZuerst)
+    if (!jePlatz.has(info.variante.nummer)) jePlatz.set(info.variante.nummer, info);
+  const gueltige = [...jePlatz.values()];
+  const verdraengte = neuesteZuerst
+    .filter((info) => !gueltige.includes(info))
+    .sort((a, b) => b.tiefe - a.tiefe)
+    .slice(0, Math.max(0, anzahl - gueltige.length));
+  // Bei gleichem Platz steht die gültige Zeile vor der verdrängten (sort ist stabil).
+  return [...gueltige, ...verdraengte]
+    .sort((a, b) => a.variante.nummer - b.variante.nummer)
+    .slice(0, anzahl)
+    .map((info, i) => ({ ...info.variante, nummer: i + 1 }));
+}
+
 /** Liest den Zug aus „bestmove e2e4 ponder e7e5“; „(none)“ heißt: kein legaler Zug. */
 export function leseBesterZug(zeile: string): string | null | undefined {
   const treffer = /^bestmove\s+(\S+)/.exec(zeile.trim());

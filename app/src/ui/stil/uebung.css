@@ -16,10 +16,20 @@
   gap: var(--raster);
 }
 
-/* Aufgabentext aus dem Buch über dem Brett (Ausnahme des Autors, 20.12.2026). */
+/* Auftrag aus dem Buch über dem Brett (Ausnahme des Autors, 20.12.2026): Unterschrift, Text. */
 .uebung-aufgabe {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) / 2);
   line-height: 1.5;
+}
+
+.uebung-aufgabe p {
+  margin: 0;
+}
+
+.uebung-lage {
+  font-weight: 600;
 }
 
 .uebung-hilfe {

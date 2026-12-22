@@ -17,7 +17,7 @@
 import { useMemo } from "react";
 import { useNavigation } from "../../app/navigationsKontext";
 import type { Uebungsverweis } from "../../app/stapel";
-import { ladeKapitel, type Kapitel } from "../../daten/laden";
+import { ladeKapitel, type Kapitel, type Textteil } from "../../daten/laden";
 import type { Uebung as UebungDaten } from "../../daten/generiert/uebung";
 import { t } from "../../i18n/sprache";
 import { ROLLENBUCHSTABE, stellungAusFen } from "../../schach/stellung";
@@ -166,6 +166,33 @@ function Weiter({ reihe, hier }: { reihe: readonly Uebungsverweis[]; hier: strin
   );
 }
 
+/**
+ * Der Auftrag aus dem Buch: erst die Unterschrift des Diagramms, dann der Text der Übung.
+ *
+ * Warum beides: Im Buch steht der Auftrag oft nur unter dem Diagramm. Die Übungen 35 bis 49
+ * („Weiß am Zug setzt in zwei Zügen matt.“) haben gar keinen eigenen Text, und Unterschriften wie
+ * „Nach 1. e4 e5 2. Sf3 d5, Weiß am Zug.“ sagen, wie die Stellung entstand (App-Prüfung,
+ * 22.12.2026). Sonderfall: Eine Übung ohne Diagramm zeigt nur ihren Text.
+ */
+function Aufgabentext(props: Readonly<Record<"auftrag" | "aufgabe", readonly Textteil[]>>) {
+  const { navigiere } = useNavigation();
+  const beiVerweis = (nummer: string) => navigiere({ bildschirm: "abbildung", nummer });
+  return (
+    <div className="uebung-aufgabe" data-testid="uebung-aufgabe">
+      {props.auftrag.length > 0 && (
+        <p className="uebung-lage" data-testid="uebung-lage">
+          <Buchtext teile={props.auftrag} aktionen={{ beiVerweis }} />
+        </p>
+      )}
+      {props.aufgabe.length > 0 && (
+        <p>
+          <Buchtext teile={props.aufgabe} aktionen={{ beiVerweis }} />
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Inhalt, sobald Kapitel und Übung da sind. */
 function Inhalt({
   kapitel,
@@ -178,7 +205,8 @@ function Inhalt({
 }) {
   const { navigiere } = useNavigation();
   const erste = uebung.abbildungen[0];
-  const startFen = kapitel.abbildungen.find((a) => a.id === erste)?.fen ?? null;
+  const diagramm = kapitel.abbildungen.find((a) => a.id === erste);
+  const startFen = diagramm?.fen ?? null;
   const aufgabe = useMemo(
     () =>
       aufgabeZu(startFen, uebung.erklaerung?.loesung ?? null, [
@@ -193,12 +221,7 @@ function Inhalt({
   const fertig = s.status !== "offen" || (aufgabe.art === "denken" && s.hilfeFrei);
   return (
     <div className="uebung" data-testid="uebung">
-      <p className="uebung-aufgabe" data-testid="uebung-aufgabe">
-        <Buchtext
-          teile={uebung.aufgabe}
-          aktionen={{ beiVerweis: (nummer) => navigiere({ bildschirm: "abbildung", nummer }) }}
-        />
-      </p>
+      <Aufgabentext auftrag={diagramm?.unterschrift ?? []} aufgabe={uebung.aufgabe} />
       <p className="hinweis" data-tour="uebung-auftrag">
         {aufgabe.art === "zug" ? t("uebung.auftragZug") : t("uebung.auftragDenken")}
         {erste && (

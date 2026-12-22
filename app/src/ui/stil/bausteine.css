@@ -39,7 +39,7 @@
 .reiter:has(svg) {
   flex-direction: column;
   gap: 2px;
-  padding: 4px 2px;
+  padding: 4px 6px;
 }
 
 .reiter[aria-selected="true"] {
@@ -495,6 +495,8 @@
   line-height: 1.15;
   text-wrap: balance;
   overflow-wrap: anywhere;
+  /* Bei großer Schrift „Schnell-schach“ statt „Schnellsc-hach“ (App-Prüfung, 22.12.2026). */
+  hyphens: auto;
 }
 
 .segment:first-child {

@@ -124,7 +124,7 @@
   display: flex;
   align-items: center;
   gap: var(--raster);
-  padding: 0 var(--raster);
+  padding: calc(var(--raster) / 2) var(--raster);
   cursor: pointer;
 }
 

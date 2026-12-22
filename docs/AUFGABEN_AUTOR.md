@@ -147,6 +147,12 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       laut Geschichte den Verkehr auf und rollt nach dem Gespräch an den Rand. Bitte ausprobieren:
       Straße queren, gegen einen stehenden und einen fahrenden Bus laufen, einem Auto bis zum Ende
       seiner Route folgen.
+- [ ] N3526. **Schach-App: vier Korrekturen (0.4.15, nur Beta):** (1) Bei Bewertungen mit mehreren
+      Zügen fehlt kein Zug mehr, statt eines Werts stand manchmal „–“. (2) Tippst du schnell zweimal
+      auf „Zurück“, verlässt du die App nicht mehr. (3) Der Taktiktrainer zeigt wechselnde Runden,
+      höchstens ein Viertel der Aufgaben kommt aus dem Buch. (4) Die Aufträge der Übungen 35 bis 49,
+      Namen wie „Chess.com“ und die große Schrift sind durchgesehen. Bitte ausprobieren: zwei
+      Taktikrunden hintereinander, einen Doppeltipp auf „Zurück“, eine Übung ab Nummer 35.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß

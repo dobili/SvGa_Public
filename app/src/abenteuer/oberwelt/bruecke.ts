@@ -3,8 +3,8 @@
  * weg-ironwood-silicon-glasbruecke). Ohne eigene Regel lägen Fahrzeuge nach ihrer Radlinie über
  * dem Deck und fuhren sichtbar über die Brücke.
  *
- * Regel: Berührt das Bild eines Wagens die Bildfläche eines Möbels mit Katalogart „bruecke“ (ein
- * Feld rundum dazu), wird es knapp unter der Oberkante dieser Fläche gezeichnet: unter Deck, Geländer
+ * Regel: Fährt ein Wagen unter einem Möbel mit Katalogart „bruecke“ durch und berührt sein Bild noch
+ * dessen Bildfläche (ein Feld rundum dazu), wird es knapp unter der Oberkante dieser Fläche gezeichnet: unter Deck, Geländer
  * und allem, was auf der Brücke steht (deren Fuß liegt tiefer im Bild), über dem Boden; höher als
  * seine eigene Tiefe wird es dabei nie (tiefeUnterBrueckeBild). Bis 22.12.2026 zählte nur sein
  * Tiefenpunkt: Fuhr ein Wagen unten heraus, sprang er von 143 auf 286 über Deck und Held (200),
@@ -50,23 +50,29 @@ export function tiefeUnterBruecke(
 }
 
 /**
- * Zeichentiefe eines Wagenbilds unter der Brücke (Bildrechteck in Kartenpixeln, eigene Tiefe), oder
- * null, wenn das Bild keine Brückenfläche berührt. Nie höher als die eigene Tiefe: Wer nördlich der
- * Brücke fährt und die Fläche nur streift, rückt nicht vor Figuren dort.
+ * Zeichentiefe eines Wagenbilds unter der Brücke, oder null, wenn der Wagen unter keiner Brücke ist.
+ * Zwei Fälle: Sein Tiefenpunkt liegt in der Fläche (tiefeUnterBruecke), oder er fährt unter dem
+ * Deck durch, also liegt seine Mitte in x zwischen den Enden der Brücke (ohne das Feld Rand), und
+ * sein Bild berührt die Fläche noch. Wer nur daneben hält, behält seine Tiefe: Der Bus an der
+ * Haltestelle in Ironwood (Mitte x 200) ragt mit dem Bild in die Fläche der Kanalbrücke (bis x 176);
+ * er rutschte unter das Deck, und ein Held hinter ihm lag vor ihm (Verifizierer 22.12.2026, teil25).
+ * Eingaben: Flächen, Bildrechteck in Kartenpixeln, eigene Tiefe, Kachelgröße (Rand der Flächen).
+ * Nie höher als die eigene Tiefe: Wer nördlich der Brücke fährt und die Fläche nur streift, rückt
+ * nicht vor Figuren dort.
  * Beispiel: Wagen nach Süden, Bild y 240 bis 300 (Punkt 286), Fläche bis 270, Oberkante 144 → 143.
  */
 export function tiefeUnterBrueckeBild(
   flaechen: readonly Brueckenflaeche[],
   bild: Brueckenflaeche,
   eigen: number,
+  kachel: number,
 ): number | null {
-  const treffer = flaechen.filter(
-    (f) =>
-      bild.links <= f.rechts &&
-      bild.rechts >= f.links &&
-      bild.oben <= f.unten &&
-      bild.unten >= f.oben,
-  );
+  const mitte = (bild.links + bild.rechts) / 2;
+  const treffer = flaechen.filter((f) => {
+    if (tiefeUnterBruecke([f], mitte, eigen) !== null) return true;
+    const darunter = mitte >= f.links + kachel && mitte <= f.rechts - kachel;
+    return darunter && bild.oben <= f.unten && bild.unten >= f.oben;
+  });
   if (treffer.length === 0) return null;
   return Math.min(eigen, Math.min(...treffer.map((f) => f.oben)) - 1);
 }

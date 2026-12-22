@@ -30,9 +30,7 @@ PORTRAETORDNER = ("blatt", "gross")
 # Offen, bis PixelLab eine eigene Figur liefert (Wortlaut für die Mappe an den Hauptchat, 10.12.2026).
 OFFEN: dict[str, str] = {}
 # Benannte Figur mit eigenem Porträt und fremdem Kartenbild (Kennung ohne Ort → Grund); wird nur kürzer.
-GETEILT: dict[str, str] = {
-    "ruben": "Bild des Fährkapitäns Fall; man trifft beide in verschiedenen Akten (Hauptchat 22.12.2026)",
-}
+GETEILT: dict[str, str] = {}
 
 
 def kennung(name: str) -> str:

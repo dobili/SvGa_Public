@@ -1925,7 +1925,7 @@
         {
           "kennung": "riverton.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "riverton-aussen.ruben_anleger",
           "wenn": "lastkahnFrei"
         }
@@ -2473,7 +2473,7 @@
         {
           "kennung": "lockport.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "lockport-aussen.kai"
         },
         {
@@ -2948,7 +2948,7 @@
         {
           "kennung": "ironwood.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "ironwood-aussen.anleger",
           "wenn": "lastkahnFrei"
         }

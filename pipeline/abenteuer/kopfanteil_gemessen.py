@@ -227,6 +227,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "remy": (1, 17, 30, "jugend"),
     "rosa": (2, 16, 30, "erwachsen"),
     "rosie": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "ruben": (3, 12, 30, "erwachsen"),  # 22.12.2026 (neu gebaut, Kinn ohne Bart geschätzt)
     "ruth-keene": (2, 16, 30, "erwachsen"),
     "sam": (1, 15, 30, "jugend"),
     "schaffner": (5, 16, 30, "erwachsen"),

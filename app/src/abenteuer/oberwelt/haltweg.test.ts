@@ -35,7 +35,7 @@ vi.mock("./fuehrungsschicht", () => ({ fuehre: vi.fn() }));
 
 import type { Fahrbahn } from "./fahrbahn";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
-import { haltewegVon, raeumeHalteweg, seitenfeld } from "./haltweg";
+import { haltewegVon, raeumeHalteweg, seitenfeld, tretenZurSeite } from "./haltweg";
 import { stehtAmHalt } from "./haltwarten";
 import type { Fahrzeug } from "./verkehr";
 import type { Route } from "./verkehrsroute";
@@ -168,6 +168,23 @@ describe("Halteweg eines Story-Fahrzeugs", () => {
     expect(danach[0]).toMatchObject({ x: 20, y: 26 });
     expect(danach[1]).toMatchObject({ x: 13, y: 28 });
     expect(danach[2]?.y).not.toBe(29);
+  });
+
+  it("nach dem Aussteigen gehen alle vom Bus und von der Fahrbahn auf den Gehweg (Raststätte)", async () => {
+    const leute = [person("held", 13, 31), person("gefolge:juno", 14, 30), person("edna", 20, 30)];
+    vi.mocked(fuehre).mockClear();
+    vi.mocked(fuehre).mockResolvedValue(undefined);
+    const z = { held: leute[0], kachel: K, frei, szene: { children: { list: leute } } };
+    const weg = halteweg(bus(HALT));
+    await tretenZurSeite(z as unknown as Fuehrungszugang, weg, ["held", "juno"]);
+    const ziele = vi.mocked(fuehre).mock.calls.map(([, a]) => [a.wer, a.ziel] as const);
+    expect(ziele.map(([wer]) => wer)).toEqual(["held", "juno"]); // Edna geht das nichts an
+    for (const [, ziel] of ziele) expect("feld" in ziel && !weg.strasse(ziel.feld)).toBe(true);
+    // Wer schon auf dem Gehweg steht, bleibt.
+    vi.mocked(fuehre).mockClear();
+    const oben = { ...z, held: person("held", 13, 27), szene: { children: { list: [] } } };
+    await tretenZurSeite(oben as unknown as Fuehrungszugang, weg, ["held"]);
+    expect(fuehre).not.toHaveBeenCalled();
   });
 
   it("lieber der Gehweg als die andere Spur, ohne Gehweg die andere Spur, sonst nichts", () => {

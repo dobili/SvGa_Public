@@ -157,6 +157,33 @@ export function schrittInsFahrzeug(f: Fahrzeug, tuer: Feld): Feld {
   return { x: quer.x * s + 0, y: quer.y * s + 0 };
 }
 
+/**
+ * Türfelder zum Einsteigen wie `tuerfelder`, aber nicht auf Feldern, auf denen jemand steht: Die Tür
+ * bleibt auf ihrer Seite (Gehweg) und rückt am Wagen entlang. Warum (Weiterprobe 22.12.2026): Mama
+ * winkt in Ironwood genau an der Bustür, der Held stand dann auf ihr. Ist auf der Seite kein Platz,
+ * bleibt es bei der gewöhnlichen Tür.
+ * Beispiel: Tür (14,28) und (13,28), Mama auf (14,28) → (13,28) und (12,28).
+ */
+export function freieTuerfelder(
+  f: Fahrzeug,
+  anzahl: number,
+  frei: (x: number, y: number) => boolean,
+  held: Feld | undefined,
+  drin: (x: number, y: number) => boolean,
+  besetzt: (x: number, y: number) => boolean,
+): Feld[] {
+  const tueren = tuerfelder(f, anzahl, frei, held, drin);
+  const erste = tueren[0];
+  if (!erste || !tueren.some((t) => besetzt(t.x, t.y))) return tueren;
+  const seite = schrittInsFahrzeug(f, erste);
+  const offen = (x: number, y: number) => {
+    const hier = schrittInsFahrzeug(f, { x, y });
+    return frei(x, y) && !besetzt(x, y) && hier.x === seite.x && hier.y === seite.y;
+  };
+  const gerueckt = tuerfelder(f, anzahl, offen, held, drin);
+  return gerueckt.every((t) => offen(t.x, t.y) && !drin(t.x, t.y)) ? gerueckt : tueren;
+}
+
 /** Ringe um die Tür, auf die eine ferne Person zuerst gestellt wird (Felder). */
 const NAHE_RINGE = [2, 3, 1] as const;
 

@@ -9,11 +9,13 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
+import { GEHALTEN } from "./begleiterweg";
 import { feldNaheTuer } from "./fahrzeugauftrag";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { wegZu } from "./gefuehrterweg";
 import { besetzteFelder } from "./haltweg";
 import { fusskachel } from "./heldkoerper";
+import { mitSchritt, type Begehbar } from "./standlage";
 import { stelle } from "./stellschicht";
 
 /**
@@ -38,6 +40,12 @@ export interface Einsteigende {
   readonly imBild: boolean;
 }
 
+/** `frei` weiter eingeschränkt; die Schrittregeln der Karte (Geländer, Absätze) bleiben. */
+function nurWo(frei: Begehbar, dazu: (x: number, y: number) => boolean): Begehbar {
+  const beides = (x: number, y: number) => frei(x, y) && dazu(x, y);
+  return frei.schritt ? mitSchritt(beides, frei.schritt, frei.punkt) : beides;
+}
+
 const schluessel = (f: Feld): string => `${f.x},${f.y}`;
 
 /**
@@ -47,17 +55,14 @@ const schluessel = (f: Feld): string => `${f.x},${f.y}`;
  * Beispiel: Held und Juno weit weg, Türen (14,28) und (13,28) → zwei Felder, von denen beide ohne
  * Umweg an die Tür kommen. Sonderfall: Ohne passendes Feld die Tür selbst.
  */
-export function aufstellung(
-  leute: readonly Einsteigende[],
-  frei: (x: number, y: number) => boolean,
-): Feld[] {
+export function aufstellung(leute: readonly Einsteigende[], frei: Begehbar): Feld[] {
   const start = new Map<number, Feld>();
   /** Weg der Person i von `von` zu ihrer Tür, ohne die Felder und Türen der anderen. */
   const weg = (i: number, von: Feld, dazu?: Feld): number => {
     const andere = new Set(leute.flatMap((l, j) => (j === i ? [] : [schluessel(l.tuer)])));
     for (const [j, f] of start) if (j !== i) andere.add(schluessel(f));
     if (dazu) andere.add(schluessel(dazu));
-    const offen = (x: number, y: number) => frei(x, y) && !andere.has(`${x},${y}`);
+    const offen = nurWo(frei, (x, y) => !andere.has(`${x},${y}`));
     const tuer = leute[i]?.tuer ?? von;
     return wegZu(von, [tuer], offen, SUCHGRENZE)?.length ?? Infinity;
   };
@@ -98,12 +103,15 @@ export async function holeHeran(
   bild: Phaser.Geom.Rectangle,
   drin: (x: number, y: number) => boolean,
 ): Promise<void> {
-  const weg = z.weg ?? z.frei;
-  const andere = besetzteFelder(
-    z,
-    leute.map((p) => p.figur),
+  // Begleiter bleiben stehen, auch wenn der Held gleich umgestellt wird: Sonst sprangen Mama und Juno
+  // hinter ihm her und liefen um das ganze Auto (Highway Desert Springs, 5,6 s).
+  for (const p of leute) if (p.figur !== z.held) p.figur.setData(GEHALTEN, true);
+  const andere = unbeteiligte(z, leute);
+  // Dieselbe Grundlage wie die Wegsuche (freiFuer): Schritte der Karte, nicht unter Fahrzeugen.
+  const frei = nurWo(
+    z.weg ?? z.frei,
+    (x, y) => !drin(x, y) && z.verkehr?.(x, y) !== true && !andere.has(`${x},${y}`),
   );
-  const frei = (x: number, y: number) => weg(x, y) && !drin(x, y) && !andere.has(`${x},${y}`);
   const einsteigende = leute.map((p) => ({
     hier: fusskachel(p.figur, z.kachel),
     tuer: p.tuer,
@@ -119,6 +127,14 @@ export async function holeHeran(
       stelle(z, { wer, feld, liegt: false });
       if (sichtbar) await blende(z, figur, 1);
     }),
+  );
+}
+
+/** Felder, auf denen jemand steht, der nicht einsteigt (Mama an der Bustür, Edna, der Geist). */
+export function unbeteiligte(z: Fuehrungszugang, leute: readonly Pick<Person, "figur">[]) {
+  return besetzteFelder(
+    z,
+    leute.map((p) => p.figur),
   );
 }
 

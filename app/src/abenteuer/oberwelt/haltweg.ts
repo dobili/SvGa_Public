@@ -215,20 +215,45 @@ export function raeumeHalteweg(z: Fuehrungszugang, r: Raeumung): () => Promise<v
   };
 }
 
+/**
+ * Nach dem Aussteigen (Ankunft im Fahrzeug, fahrzeugregie.ts): Wer von der Gruppe noch im Weg des
+ * Fahrzeugs oder auf der Fahrbahn steht, geht auf den Gehweg. Warum (Verifizierer 22.12.2026,
+ * Raststätte vor der Glasbrücke): Der Held stand auf der Fahrbahn vor dem Bus, Juno im Bus.
+ * Ohne Gehweg in der Nähe bleiben alle, wo sie sind. Ausgabe: erfüllt, wenn alle angekommen sind.
+ */
+export async function tretenZurSeite(
+  z: Fuehrungszugang,
+  weg: Halteweg,
+  gruppe: readonly string[],
+): Promise<void> {
+  const vergeben = besetzteFelder(z);
+  await Promise.all(
+    personen(z, gruppe).map((p) => {
+      const hier = fusskachel(p.sprite, z.kachel);
+      if (!p.gruppe || (!weg.strasse(hier) && !weg.spur(hier))) return undefined;
+      const ziel = platzNeben(z, p, weg, vergeben, true);
+      if (!ziel || weg.strasse(ziel)) return undefined;
+      vergeben.add(schluessel(ziel));
+      return fuehre(z, { wer: p.wer, ziel: { feld: ziel } });
+    }),
+  );
+}
+
 const schluessel = (f: Feld): string => `${f.x},${f.y}`;
 
-/** Steht die Person im Halteweg, das Feld, auf das sie zur Seite tritt; sonst null. */
+/** Steht die Person im Halteweg (oder `immer`), das Feld, auf das sie zur Seite tritt; sonst null. */
 function platzNeben(
   z: Fuehrungszugang,
   p: Person,
   weg: Halteweg,
   vergeben: ReadonlySet<string>,
+  immer = false,
 ): Feld | null {
   // Der Held zählt für das Fahrzeug bei jeder Berührung, die übrigen erst ab FIGURENSPIEL_PX.
   const spiel = p.wer === "held" ? 0 : FIGURENSPIEL_PX;
   const hier = fusskachel(p.sprite, z.kachel);
   const steckt = p.gruppe && weg.trifft(koerperAuf(p, p.sprite.x, p.sprite.y), spiel);
-  if (!weg.spur(hier) && !steckt) return null;
+  if (!immer && !weg.spur(hier) && !steckt) return null;
   const mitte = (n: number) => (n + MITTE) * z.kachel;
   const imWeg = (f: Feld) =>
     vergeben.has(schluessel(f)) ||

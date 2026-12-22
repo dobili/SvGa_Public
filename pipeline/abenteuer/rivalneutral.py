@@ -36,6 +36,10 @@ GESCHLECHT = re.compile(r"\b(Junge|Jungen|Sohn|Sohnes|Rivale|Rivalen|Bursche)\b"
 PLATZHALTER = re.compile(r"\{(rivale|rv_\w+)\}|\{rivalin:")
 LOGIK = ("~", "VAR", "CONST", "EXTERNAL", "INCLUDE", "===", "->")
 
+# Spieltexte, die vom Rivalen sprechen, bevor sein Name fällt: Dort gilt das Geschlecht ohne {rivale} im
+# Satz (Lesen der Questtexte, 22.12.2026: „Den Jungen mit dem Tablet ansprechen“).
+OHNE_NAMEN = ("figur.kapuze.name", "quest.besserWerden.schritt1", "quest.kreidenacht.schritt3")
+
 # (Datei, Anfang des Textes): Grund, warum die Stelle bleibt.
 GEPRUEFT: dict[tuple[str, str], str] = {}
 
@@ -89,7 +93,10 @@ def spieltext_befunde(pfad: Path = SPIELTEXTE) -> list[str]:
     for schluessel, text in json.loads(pfad.read_text(encoding="utf-8")).items():
         if not isinstance(text, str) or _geprueft(pfad.name, text):
             continue
-        ergebnis += [f"{pfad.name}:{schluessel}: {b}: {text[:90]}" for b in pruefe_text(text)]
+        funde = pruefe_text(text)
+        if schluessel in OHNE_NAMEN:
+            funde += [f"Wort mit Geschlecht: {w}" for w in GESCHLECHT.findall(text)]
+        ergebnis += [f"{pfad.name}:{schluessel}: {b}: {text[:90]}" for b in funde]
     return ergebnis
 
 

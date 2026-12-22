@@ -1980,7 +1980,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "immer"
+       "value": "tag"
       },
       {
        "name": "sagt",
@@ -2013,7 +2013,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "immer"
+       "value": "tag"
       },
       {
        "name": "sagt",
@@ -2046,7 +2046,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "immer"
+       "value": "tag"
       },
       {
        "name": "sagt",

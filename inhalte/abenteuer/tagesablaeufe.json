@@ -3909,7 +3909,7 @@
     "juno": {
       "ort": "mapleFalls",
       "kind": true,
-      "vielfalt_ausnahme": "Zwei Plätze nach Vorgabe (D8, 22.12.2026): Club und vor der Schule. Ihre Dialoge setzen einen der beiden voraus; ab Akt 1 geht sie meist mit.",
+      "vielfalt_ausnahme": "zwei_plaetze_vorgabe_d8",
       "questorte": ["mapleFalls.clubraum"],
       "fest_wenn": "junoGetroffen und nicht clubBeigetreten",
       "fest_auf": [

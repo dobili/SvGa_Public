@@ -12,16 +12,19 @@
  */
 import type { Bildlage } from "./durchblick";
 
-/** Häuser der Probe: Schule in Maple Falls, Bäckerei in Riverton. */
-export const GUCKLOCH_HAEUSER: ReadonlySet<string> = new Set(["mf4Schule", "rv8Baeckerei"]);
+/** Häuser der Probe: rotes Haus in Maple Falls, Bäckerei in Riverton (hinter beide kommt man). */
+export const GUCKLOCH_HAEUSER: ReadonlySet<string> = new Set([
+  "mf11HausHintenBRot",
+  "rv8Baeckerei",
+]);
 /** Bis zu diesem Abstand von der Körpermitte gilt die volle Durchsicht (Weltpixel). */
 export const INNEN = 14;
 /** Ab diesem Abstand ist das Haus wieder ganz deckend (Weltpixel). */
 export const AUSSEN = 36;
 /** Deckkraft des Hauses in der Mitte des Lochs. */
 export const LOCH_DECKKRAFT = 0.2;
-/** So viele Löcher zugleich: der Held und bis zu drei sprechende Figuren. */
-export const LOECHER_HOECHSTENS = 4;
+/** So viele Löcher zugleich: der Held, Sprechende und wer mit ihm geht. */
+export const LOECHER_HOECHSTENS = 6;
 
 /** Ein Loch in Bildpixeln: Mitte, innerer und äußerer Radius, Öffnung 0 (zu) bis 1 (offen). */
 export interface Loch {

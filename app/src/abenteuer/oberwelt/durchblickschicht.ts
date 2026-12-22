@@ -41,6 +41,15 @@ import { VORGABE_AB } from "./vordergrund";
 /** Betten erkennt man am Namen (wie vordergrund.ts); ihre Decke deckt die Liegende mit Absicht. */
 const BETT = /Bett/;
 
+/** Namen der Sprites, die mit dem Helden gehen. */
+const MITGEHEND = /^(gefolge|begleiter):/;
+
+/** Eine Figur der Szene mit ihrem Namen („held“, Name des Sprites). */
+interface Figur {
+  readonly name: string;
+  readonly sprite: Phaser.GameObjects.Sprite;
+}
+
 /** Ein Möbelbild, das blenden darf. */
 interface Blendbild {
   readonly bild: Phaser.GameObjects.Image;
@@ -152,19 +161,36 @@ export class Durchblick {
         eintrag.bild.setAlpha(deckkraftSchritt(eintrag.bild.alpha, ziel, deltaMs));
       }
     }
-    for (const haus of this.haeuser.values()) {
-      haus.schritt(
-        deltaMs,
-        figuren.map((f) => this.lochfigur(haus, f)),
-      );
+    for (const haus of this.haeuser.values()) this.schrittHaus(haus, deltaMs, figuren);
+  }
+
+  /** Löcher eines Hauses: Held und Sprechende, und solange der Held verdeckt ist, wer mit ihm geht. */
+  private schrittHaus(haus: Gucklochhaus, deltaMs: number, figuren: readonly Figur[]): void {
+    const teile = this.bilder.filter((b) => b.haus === haus && b.bild.active);
+    const mitgehend = teile.some((b) => b.verdeckt.has("held")) ? this.mitgehende() : [];
+    for (const { name, sprite } of mitgehend) {
+      for (const teil of teile) {
+        if (this.verdeckt(teil, sprite, teil.verdeckt.has(name))) teil.verdeckt.add(name);
+        else teil.verdeckt.delete(name);
+      }
     }
+    haus.schritt(
+      deltaMs,
+      [...figuren, ...mitgehend].map((f) => this.lochfigur(haus, f)),
+    );
+  }
+
+  /** Juno, Mama und Ambrose neben dem Helden (gefolgeschicht.ts, begleiterschicht.ts). */
+  private mitgehende(): Figur[] {
+    return this.szene.children.list.flatMap((kind) =>
+      kind instanceof Phaser.GameObjects.Sprite && MITGEHEND.test(kind.name)
+        ? [{ name: kind.name, sprite: kind }]
+        : [],
+    );
   }
 
   /** Lage einer Figur fürs Guckloch; verdeckt, wenn irgendein Teil des Hauses sie verdeckt. */
-  private lochfigur(
-    haus: Gucklochhaus,
-    { name, sprite }: { name: string; sprite: Phaser.GameObjects.Sprite },
-  ): Lochfigur {
+  private lochfigur(haus: Gucklochhaus, { name, sprite }: Figur): Lochfigur {
     return {
       name,
       rechteck: sichtbaresHeldbild(sprite, sichtbarImSprite(sprite)),
@@ -198,8 +224,8 @@ export class Durchblick {
   }
 
   /** Die sichtbaren Figuren des Gesprächs, die auf der Karte stehen. */
-  private figurenImGespraech(): { name: string; sprite: Phaser.GameObjects.Sprite }[] {
-    const liste: { name: string; sprite: Phaser.GameObjects.Sprite }[] = [];
+  private figurenImGespraech(): Figur[] {
+    const liste: Figur[] = [];
     for (const name of this.beteiligte) {
       const sprite = this.szene.children.getByName(name);
       if (sprite instanceof Phaser.GameObjects.Sprite) liste.push({ name, sprite });

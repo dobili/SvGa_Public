@@ -20,7 +20,7 @@ INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 # Obergrenze der offenen, gemeldeten Funde: darf nur sinken (Ziel 0).
 OFFEN_HOECHSTENS = 26
 SEKUNDEN = 1200
-# Startwert 2 kommt bis nach dem Epilog; Startwert 1 bleibt in der Simulation nach der Arena hängen (22.12.2026).
+# Startwert 2 kommt bis nach dem Epilog; Startwert 1 bleibt in der Simulation nach der Arena hängen.
 STARTWERT = "2"
 
 

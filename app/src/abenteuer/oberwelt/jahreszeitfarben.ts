@@ -47,7 +47,7 @@ const FAHL_STROH = [
 const HECKE = /hecke|busch/i;
 /** Gezeichnete Grashänge (Art „boden“) färben sich wie das Gras um sie (winter.py, HANG). */
 const HANG = /boeschung/i;
-const NADEL = /nadel|kiefer|tanne|zeder|zypresse|pinie|kegelbaum|mammut/i;
+const NADEL = /nadel|kiefer|tanne|zeder|fichte|zypresse|pinie|kegelbaum|mammut/i;
 
 /**
  * Winter ohne Schnee: Grün wird fahl (zum Grau mit einem Stich Stroh), alles andere bleibt.

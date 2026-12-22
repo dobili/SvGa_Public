@@ -241,7 +241,7 @@ def gedaempft(breite: int, hoehe: int, pixel: list) -> list:
 HECKE = re.compile(r"hecke|busch", re.I)
 # Gezeichnete Grashänge (Möbel der Art „boden“) färben sich wie das Gras um sie (Bahndamm, 22.12.2026)
 HANG = re.compile(r"boeschung", re.I)
-NADEL = re.compile(r"nadel|kiefer|tanne|zeder|zypresse|pinie|kegelbaum|mammut", re.I)
+NADEL = re.compile(r"nadel|kiefer|tanne|zeder|fichte|zypresse|pinie|kegelbaum|mammut", re.I)
 
 
 def sorte(name: str, art: str | None) -> str:

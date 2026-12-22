@@ -30,8 +30,11 @@ export interface Jahreszeitangabe {
   readonly jahreszeit_zustaende?: Readonly<Record<string, Jahreszeit>>;
 }
 
-/** Blumen und Pilze (nicht der Pilzkiosk) blühen in keinem Winter (winter.py, BLUEHT). */
-const BLUEHT = /blume|pilz(?!kiosk)/i;
+/**
+ * Blumen, Löwenzahn, Pilze (nicht der Pilzkiosk) und die reifen Kürbisse im Feld (nicht die Ware im
+ * Korb) stehen in keinem Winter (winter.py, BLUEHT).
+ */
+const BLUEHT = /blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$/i;
 /** Offene Pfützen liegen nicht im Schnee (winter.py, PFUETZE). */
 const PFUETZE = /pfuetze/i;
 /**

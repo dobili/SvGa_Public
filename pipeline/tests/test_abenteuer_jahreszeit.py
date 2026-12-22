@@ -74,6 +74,10 @@ def test_alternative_hintergruende():
         {"objekte": [{"moebel": "wc5Wildblumen"}, {"moebel": "rv9PfuetzeKlein"}]}, "winter"
     )
     assert szene == {"objekte": [], "jahreszeit": "winter", "belebung": []}
+    # Bahndamm (22.12.2026): Löwenzahn und Kürbisfeld fehlen nur in der Winterfassung, Ware im Korb bleibt
+    feld = [{"moebel": m} for m in ("wc5Loewenzahn", "n1Kuerbis", "iw8KorbKuerbis")]
+    assert J.fuer_jahreszeit({"objekte": feld}, "winter_mild")["objekte"] == [{"moebel": "iw8KorbKuerbis"}]
+    assert J.fuer_jahreszeit({"objekte": feld}, "herbst")["objekte"] == feld
 
 
 def test_ruhende_tiere_im_winter():

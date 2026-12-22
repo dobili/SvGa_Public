@@ -300,9 +300,17 @@ function besitzvariablen(st) {
   return v;
 }
 
+/**
+ * Ortsvariablen des letzten Ansprechens (gesamtsimulation-uhr.cjs, angesprochen): kein Fortschritt.
+ * Warum: Mit Uhr wechselten sie bei jeder Figur, der Stand galt nie als ruhig, und der Spieler blieb
+ * bis zum Zeitbudget in Maple Falls (Lauf mit SIM_STUNDE=22, 22.12.2026).
+ */
+const KEIN_FORTSCHRITT = new Set(["amplatz", "ablauf", "tageszeit"]);
+
 /** Fingerabdruck des Spielstands; Zähler sind gekappt, damit Wiederholungen ruhig werden. */
 function zustand(st) {
   const vars = Object.entries(st.vars)
+    .filter(([n]) => !KEIN_FORTSCHRITT.has(n))
     .filter(([n]) => !n.startsWith("siege") && !n.startsWith("remis") && !n.startsWith("partien"))
     .map(([n, w]) => [n, typeof w === "number" ? Math.min(w, 5) : w]);
   const zaehler = (o, m) =>

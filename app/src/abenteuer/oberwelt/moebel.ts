@@ -266,8 +266,9 @@ export function teileJeTextur(
       m.angabe.dach === undefined ? {} : { dach: dachfein(m.angabe.dach, feinheit(m.angabe)) };
     const hell = m.angabe.boden_hell === true ? { hell: true } : {};
     const fein = feinheit(m.angabe) === 1 ? {} : { fein: feinheit(m.angabe) };
+    const rand = m.angabe.art === "zaun" || m.angabe.art === "tuer" ? { rand: true } : {};
     if (!liste.some((t) => t.rahmen === rahmen))
-      liste.push({ rahmen, sorte: sorteDes(m), ...dach, ...hell, ...fein });
+      liste.push({ rahmen, sorte: sorteDes(m), ...dach, ...hell, ...fein, ...rand });
     karte.set(m.schluessel, liste);
   }
   return karte;

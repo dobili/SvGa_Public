@@ -13,6 +13,7 @@ import {
   oeffneAbbildung,
   oeffneEinstellungen,
   oeffneProfil,
+  oeffneProfilseite,
   oeffneTrainer,
   starteImBrowser,
   waehleInZeile,
@@ -56,12 +57,22 @@ async function tourschritte(page: Page): Promise<{ ziel: boolean; text: string }
   return schritte;
 }
 
+/** Alle Tourschritte des Profils: Übersicht und jede Unterseite (Umbau 22.12.2026). */
+async function profiltouren(page: Page): Promise<{ ziel: boolean; text: string }[]> {
+  await oeffneProfil(page);
+  const alle = [...(await tourschritte(page))];
+  for (const seite of ["wertung", "erfolge", "rekorde", "weg", "aussehen", "partien"] as const) {
+    await oeffneProfilseite(page, seite);
+    alle.push(...(await tourschritte(page)));
+  }
+  return alle;
+}
+
 test("N2361, N2309: Touren von Profil und Einstellungen zeigen jeden Schritt an einem Ziel", async ({
   page,
 }) => {
   await starteImBrowser(page);
-  await oeffneProfil(page);
-  const profil = await tourschritte(page);
+  const profil = await profiltouren(page);
   expect(profil.every((s) => s.ziel)).toBe(true);
   const texte = profil.map((s) => s.text).join(" ");
   for (const teil of [

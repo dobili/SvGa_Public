@@ -19,6 +19,10 @@ describe("offene Stufen beim ersten Zeigen", () => {
     expect(offeneStufenAnfangs(null, null).size).toBe(0);
   });
 
+  it("mit Merker kommt die Stufe des gewählten Gegners dazu (App-Prüfung, 22.12.2026)", () => {
+    expect([...offeneStufenAnfangs("1", "kiki")]).toEqual([1, SPASSGRUPPE]);
+  });
+
   it("Gruppe „Zum Spaß“ (0.2.88): Schlüssel 0 im Merker und für einen Spaß-Bot", () => {
     expect([...offeneStufenAnfangs("0,1", null)]).toEqual([SPASSGRUPPE, 1]);
     expect([...offeneStufenAnfangs(null, "kiki")]).toEqual([SPASSGRUPPE]);

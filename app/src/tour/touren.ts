@@ -16,6 +16,8 @@ import type { TrainerKennung } from "../training/trainer";
 import { STARTTOUREN } from "./starttouren";
 import { VARIANTENTOUREN, zusatztour, type Variantentour } from "./variantentouren";
 import { TRAINERTOUREN } from "./trainertouren";
+import type { Profilseite } from "../ui/komponenten/profilseiten/kennungen";
+import { PROFILTOUREN } from "./profiltouren";
 import { ZUSATZTOUREN, type Zusatztour } from "./zusatztouren";
 
 /** Ein Schritt der Tour. */
@@ -54,6 +56,7 @@ export type TourKennung =
   | "lernsammlung"
   | Variantentour
   | Zusatztour
+  | Profilseite
   | "nachschlagen"
   | "glossar"
   | "begriff"
@@ -87,6 +90,7 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
   ...STARTTOUREN,
   ...VARIANTENTOUREN,
   ...ZUSATZTOUREN,
+  ...PROFILTOUREN,
   haupt: tour("tour.titel.haupt", [
     mitte("tour.haupt.willkommen"),
     ziel("leiste-buch", "tour.haupt.buch"),
@@ -144,11 +148,11 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
   training: tour("tour.titel.training", [
     ziel("training-faellig", "tour.training.faellig"),
     ziel("training-prinzip", "tour.training.prinzip"),
+    ziel("training-kapitel", "tour.training.kapitel"),
     ziel("training-sammlung", "tour.training.sammlung"),
     ziel("training-varianten", "tour.training.varianten"),
     ziel("training-fehler", "tour.training.fehler"),
     ziel("training-website", "tour.training.website"),
-    ziel("training-kapitel", "tour.training.kapitel"),
   ]),
   ...TRAINERTOUREN,
   lernsammlung: tour("tour.titel.lernsammlung", [
@@ -161,6 +165,7 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
   ]),
   nachschlagen: tour("tour.titel.nachschlagen", [
     ziel("nachschlagen-glossar", "tour.nachschlagen.glossar"),
+    ziel("nachschlagen-abbildungssuche", "tour.nachschlagen.abbildungssuche"),
     ziel("nachschlagen-denkroutine", "tour.nachschlagen.denkroutine"),
     ziel("nachschlagen-checkliste", "tour.nachschlagen.checkliste"),
     ziel("nachschlagen-steckbriefe", "tour.nachschlagen.steckbriefe"),
@@ -197,7 +202,6 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("spielen-vorschlag", "spielenneu.tour.vorschlag"),
     ziel("spielen-rivale", "tour.spielen.rivale"),
     ziel("spielen-turnier", "tour.spielen.turnier"),
-    ziel("spielen-spielstaerke", "tour.spielen.spielstaerke"),
     ziel("spielen-kacheln", "spielenneu.tour.kacheln"),
     ziel("spielen-abenteuer", "tour.spielen.abenteuer"),
     ziel("spielen-zuletzt", "spielenneu.tour.zuletzt"),
@@ -248,28 +252,6 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("lernpfad-station", "tour.lernpfad.station"),
     ziel("lernpfad-nebenaufgaben", "tour.lernpfad.nebenaufgaben"),
     ziel("lernpfad-orden", "tour.lernpfad.orden"),
-  ]),
-  // Profil (seit 0.2.134): Name, Porträt, Einstellungen, Wertung, Fortschritt, Partien.
-  ich: tour("tour.titel.ich", [
-    ziel("profil-karte", "tour.ich.profilkarte"),
-    ziel("profil-klappen", "tour.ich.klappen", true),
-    ziel("profil-einstellungen", "einstellungenneu.tour.einstieg"),
-    ziel("profil-weitergeben", "tour.ich.weitergeben"),
-    ziel("einstellungen-wertung", "tour.ich.wertung"),
-    ziel("einstellungen-fortschritt", "tour.ich.fortschritt"),
-    // Profil neu und Gamifizierung (Prüfung der Tour, 31.10.2026): die Abschnitte darunter.
-    ziel("profil-erfolge", "tour.ich.erfolge"),
-    ziel("profil-lernpfad", "tour.ich.lernpfad"),
-    ziel("profil-themen", "tour.ich.themen"),
-    ziel("profil-rekorde", "tour.ich.rekorde"),
-    // Karten seit Anfang Dezember (Prüfung der Tour, 8.12.2026).
-    ziel("profil-ziele", "tour.ich.ziele"),
-    ziel("profil-rueckblicke", "tour.ich.rueckblicke"),
-    ziel("profil-fundstuecke", "tour.ich.fundstuecke"),
-    ziel("profil-botalbum", "tour.ich.botalbum"),
-    ziel("profil-extras", "tour.ich.extras"),
-    ziel("spielen-partien", "tour.spielen.partien"),
-    ziel("spielen-filter", "tour.spielen.filter"),
   ]),
   einstellungen: tour("tour.titel.einstellungen", [
     // Seit 7.11.2026 (Wunsch des Autors): Brett und Figuren nur im Profil, oben führt eine Zeile hin.

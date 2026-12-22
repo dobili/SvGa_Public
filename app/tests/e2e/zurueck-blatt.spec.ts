@@ -6,7 +6,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { oeffnePartie } from "./auswertungpartie";
-import { ladeMitSprung, oeffneProfil, starteImBrowser } from "./hilfen";
+import { ladeMitSprung, oeffneProfilseite, starteImBrowser } from "./hilfen";
 import { blatt, oeffnePartieEinstellen } from "./spielenhilfen";
 
 /** Breite eines kleinen Handys. */
@@ -35,26 +35,29 @@ test("Lernpfad: Zurück schließt das Infofenster, erst die zweite Zurück-Taste
   await expect(page.locator(".kapitelliste")).toBeVisible();
 });
 
-test("Profil-Startseite: Zurück schließt das Infofenster und bleibt in der App", async ({
+test("Profil › Erfolge: Zurück schließt das Infofenster und bleibt in der App", async ({
   page,
 }) => {
   await page.setViewportSize(HANDY);
   await starteImBrowser(page);
-  await oeffneProfil(page);
-  const profil = page.getByRole("heading", { name: "Profil", level: 1 });
+  await oeffneProfilseite(page, "erfolge");
+  const erfolge = page.getByRole("heading", { name: "Erfolge", level: 1 });
   await page.getByTestId("abzeichen-erstePartie").getByRole("button").click();
   await expect(page.getByTestId("infofenster")).toBeVisible();
   await page.goBack();
   await expect(page.getByTestId("infofenster")).toHaveCount(0);
-  await expect(profil).toBeVisible();
-  // Über „Schließen“ zu: Danach führt eine einzige Zurück-Taste vom Lernpfad zurück ins Profil.
+  await expect(erfolge).toBeVisible();
+  // Über „Schließen“ zu: Danach führt eine einzige Zurück-Taste ins Profil, vom Lernpfad auf seine Seite.
   await page.getByTestId("abzeichen-erstePartie").getByRole("button").click();
   await page.getByTestId("infofenster").getByRole("button", { name: "Schließen" }).click();
   await expect(page.getByTestId("infofenster")).toHaveCount(0);
-  await page.getByTestId("lernpfad-knopf-profil").click();
-  await expect(page.getByRole("heading", { name: "Dein Weg durchs Buch" })).toBeVisible();
   await page.goBack();
-  await expect(profil).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Profil", level: 1 })).toBeVisible();
+  await page.getByTestId("profilzeile-weg").click();
+  await page.getByTestId("lernpfad-knopf-profil").click();
+  await expect(page.getByTestId("lernpfad-knopf-profil")).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByTestId("lernpfad-knopf-profil")).toBeVisible();
 });
 
 test("Partie einstellen: Zurück schließt nur das Blatt", async ({ page }) => {

@@ -31,7 +31,10 @@
 
 .variantenzeile-gesperrt {
   cursor: default;
-  opacity: 0.7;
+  /* Gestrichelt und leiser statt durchscheinend: Mit 70 % Deckkraft lag „So wird sie frei“ bei
+     3,5 : 1 und damit unter der Lesbarkeitsgrenze (22.12.2026). */
+  border-style: dashed;
+  color: var(--text-leise);
 }
 
 .variantenzeile-name {

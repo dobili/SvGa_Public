@@ -7,7 +7,12 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { eintrag, spielePartienEin } from "./auswertungpartie";
-import { oeffneEinstellungsseite, oeffneProfil, starteImBrowser } from "./hilfen";
+import {
+  oeffneEinstellungsseite,
+  oeffneProfil,
+  oeffneProfilseite,
+  starteImBrowser,
+} from "./hilfen";
 import { gesehenFuer, setzeDaten } from "./zustand";
 
 /** So lange darf eine (unerwünschte) Gratulation nach dem Laden erscheinen (ms). */
@@ -103,7 +108,7 @@ test.describe("Ortszeit Berlin", () => {
       page.getByRole("button", { name: "Daten sichern (Datei)" }).click(),
     ]);
     expect(sicherung.suggestedFilename()).toBe("schach-von-grund-auf-sicherung-2026-11-18.json");
-    await oeffneProfil(page);
+    await oeffneProfilseite(page, "partien");
     await page
       .locator(".partienliste li.partieeintrag")
       .first()

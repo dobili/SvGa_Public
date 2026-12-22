@@ -6,7 +6,7 @@
  * test-results/bilder/ für den Bericht an den Autor.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 const TAG = (tag: number) => `2026-10-${tag}T10:00:00.000Z`;
 
@@ -19,6 +19,13 @@ const STAND = {
     { partieId: "w4", zeit: TAG(30), tempo: "blitz", wertung: 1180, ergebnis: 1 },
   ].map((p) => ({ ...p, gegner: 1300, phasen: {} })),
   rekorde: { bot: { wert: 1474, datum: TAG(31) }, lerntageWoche: { wert: 4, datum: TAG(30) } },
+  taktikwertung: {
+    zahl: 1284,
+    aufgaben: 48,
+    hoechste: 1310,
+    gewertet: [],
+    verlauf: [1200, 1236, 1310, 1284].map((zahl, i) => ({ tag: `2026-10-${26 + i}`, zahl })),
+  },
   verdient: {
     "orden:teil-grundlagen": TAG(30),
     "orden:bots-1-3-einmal": TAG(27),
@@ -37,7 +44,8 @@ function schreibeStand(stand: typeof STAND): Promise<boolean> {
       const bereich = db.transaction("nutzerdaten", "readwrite").objectStore("nutzerdaten");
       const lesen = bereich.get("aktuell");
       lesen.onsuccess = () => {
-        const alt = lesen.result as { spiel?: Record<string, unknown> } | undefined;
+        const alt = lesen.result as
+          { spiel?: Record<string, unknown>; fortschritt?: Record<string, unknown> } | undefined;
         if (!alt?.spiel) {
           db.close();
           fertig(false);
@@ -47,6 +55,7 @@ function schreibeStand(stand: typeof STAND): Promise<boolean> {
           ...alt,
           rekorde: stand.rekorde,
           verdient: stand.verdient,
+          fortschritt: { ...alt.fortschritt, taktikwertung: stand.taktikwertung },
           spiel: { ...alt.spiel, wertung: stand.wertung },
         };
         const schreiben = bereich.put(neu, "aktuell");
@@ -79,15 +88,22 @@ for (const schema of ["dunkel", "hell"] as const) {
     await page.goto("/app/");
     await expect.poll(() => page.evaluate(schreibeStand, STAND)).toBe(true);
     await page.reload();
-    await oeffneProfil(page);
+    await oeffneProfilseite(page, "erfolge");
     const erfolge = page.getByTestId("erfolge");
     await expect(erfolge.getByTestId("erfolge-glanzstueck")).toContainText("Teil Grundlagen");
     // Zurückgeholt (31.10.2026): Stand offener Stücke im Regal auf einen Blick.
     await expect(erfolge.getByTestId("stand-orden-teil-eroeffnung")).toHaveText(/^0 von \d+$/);
     await erfolge.screenshot({ path: `test-results/bilder/profil-erfolge-${schema}.png` });
+    await oeffneProfilseite(page, "wertung");
     const wertung = page.getByTestId("wertung");
     await expect(wertung.getByTestId("wertung-zahl-blitz")).toHaveText("1180");
     await wertung.screenshot({ path: `test-results/bilder/profil-wertung-${schema}.png` });
+    await expect(page.getByTestId("taktikwertung-zahl")).toHaveText("1284");
+    await page.screenshot({
+      path: `test-results/bilder/profil-wertungsseite-${schema}.png`,
+      fullPage: true,
+    });
+    await oeffneProfilseite(page, "rekorde");
     const rekorde = page.getByTestId("rekordtafel");
     await expect(rekorde.getByTestId("rekord-bot")).toContainText("1474");
     await expect(

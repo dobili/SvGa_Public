@@ -6,8 +6,8 @@
  * Rolle im Gesamtbild: Plan „Genauigkeit und Spielstärke neu eichen“, Entscheidung 4 des Autors
  * (18.10.2026): Eine einzelne Partie streut stark, über zehn Partien gleicht sich das aus. Eine
  * eigene Zahl je Zeitklasse aus dem Elo-Modell (spiel/elomodell.ts, Entscheidung des Autors,
- * 23.10.2026); eine Zahl je Phase nur, wenn ihre Spanne schmal genug ist. Steht im Bereich
- * Spielen ganz oben über dem Gegner (Spielen.tsx).
+ * 23.10.2026); eine Zahl je Phase nur, wenn ihre Spanne schmal genug ist. Steht seit dem
+ * 22.12.2026 im Profil auf der Seite „Wertung“ (profilseiten.tsx), vorher im Bereich Spielen.
  * Je Zeitklasse steht auch die Elo-Wertung aus den Ergebnissen dabei (Empfehlung, vom Autor am
  * 24.10.2026 angenommen): Zugqualität und Ergebnisse nebeneinander erklären sich gegenseitig.
  * Alle drei Zeitarten stehen gleichzeitig als Kacheln nebeneinander (Wunsch des Autors,

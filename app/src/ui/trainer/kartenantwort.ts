@@ -9,6 +9,7 @@
  * Abhängigkeiten: speicher, training/wiederholung.ts, useRunde.
  */
 import { useMemo } from "react";
+import type { Nutzerdaten } from "../../speicher/format";
 import { notiereTrainerantwort } from "../../speicher/fortschritt";
 import { notiereThemenantwort } from "../../speicher/themenprotokoll";
 import { aendere, useSpeicher } from "../../speicher/speicher";
@@ -36,6 +37,7 @@ export function useFaelligeAufgaben(trainer: WiederholterTrainer): readonly stri
  * Beispiel: „Lösung zeigen“ bei „taktik-b-7.6“ → Runde zählt falsch, Karte in Kasten 1.
  * Gamifizierung G1: Mit Thema (etwa „taktik:gabel“, speicher/themenprotokoll.ts) zählt die
  * Antwort auch im Antwortprotokoll je Thema.
+ * `dazu` trägt weitere Folgen der Antwort im selben Schritt ein (Taktikwertung).
  * Sonderfall: Eine zweite Antwort auf dieselbe Aufgabe zählt nicht (wie in useRunde).
  */
 export function antworteMitKarte(
@@ -44,6 +46,7 @@ export function antworteMitKarte(
   aufgabe: string,
   richtig: boolean,
   thema: string | null = null,
+  dazu: (daten: Nutzerdaten, jetzt: Date) => Nutzerdaten = (daten) => daten,
 ): void {
   if (runde.ergebnis !== null) return;
   runde.beantworte(richtig);
@@ -51,6 +54,8 @@ export function antworteMitKarte(
   const jetzt = new Date();
   void aendere((daten) => {
     const mitKarte = notiereTrainerantwort(daten, karte, richtig, jetzt);
-    return thema === null ? mitKarte : notiereThemenantwort(mitKarte, thema, richtig, jetzt);
+    const mitThema =
+      thema === null ? mitKarte : notiereThemenantwort(mitKarte, thema, richtig, jetzt);
+    return dazu(mitThema, jetzt);
   });
 }

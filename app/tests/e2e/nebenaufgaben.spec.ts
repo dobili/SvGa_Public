@@ -8,7 +8,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 /** Schwere und kritische Verstöße (wie barrierefreiheit.spec.ts). */
 async function schwereVerstoesse(page: Page): Promise<string[]> {
@@ -30,7 +30,7 @@ test("Profil: Infofenster zu Orden, Abzeichen und Ring, mit Stand, Teilen und Lo
     window.localStorage.setItem("svga.ringeGefeiert", "ich-bots-1-3-einmal");
   });
   await starteImBrowser(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "erfolge");
   // Ein verdienter Orden: „Geschafft“ und „Teilen“, kein Knopf zum Ort.
   const orden = page.getByTestId("orden-bots-1-3-einmal").getByRole("button");
   await orden.click();
@@ -42,7 +42,8 @@ test("Profil: Infofenster zu Orden, Abzeichen und Ring, mit Stand, Teilen und Lo
   await fenster.getByRole("button", { name: "Schließen" }).click();
   await expect(fenster).toHaveCount(0);
   await expect(orden).toBeFocused();
-  // Ein Ring in „Dein Fortschritt“ zeigt jetzt auch seine Bedingung.
+  // Ein Ring in „Dein Fortschritt“ (Seite „Dein Weg durchs Buch“) zeigt jetzt auch seine Bedingung.
+  await oeffneProfilseite(page, "weg");
   await page
     .getByTestId("ich-fortschritt")
     .getByRole("button", { name: /^Übungen gelöst/ })
@@ -50,6 +51,8 @@ test("Profil: Infofenster zu Orden, Abzeichen und Ring, mit Stand, Teilen und Lo
   await expect(fenster.getByTestId("infofenster-bedingung")).toHaveText("Übungen gelöst: alle 86");
   await expect(fenster.getByTestId("infofenster-stand")).toHaveText("0 von 86");
   await page.keyboard.press("Escape");
+  await expect(fenster).toHaveCount(0);
+  await oeffneProfilseite(page, "erfolge");
   // Ein offenes Abzeichen: Stand und der Knopf zum Spielen.
   await page.getByTestId("abzeichen-erstePartie").getByRole("button").click();
   await expect(fenster.getByTestId("infofenster-stand")).toHaveText("0 von 1");

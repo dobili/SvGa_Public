@@ -3,7 +3,7 @@
  * Brett (R38), Startanimation (R39), Wechsel der Spalten mit der Fenstergröße (R40).
  */
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneAbbildung, oeffneEinstellungen, oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneAbbildung, oeffneEinstellungen, oeffneProfilseite, starteImBrowser } from "./hilfen";
 import { oeffneSpielen, spieleFenGegenStufe, spieleVorschlag } from "./spielenhilfen";
 
 async function beginnePartie(seite: Page): Promise<void> {
@@ -104,7 +104,7 @@ test("Ergebnis auf dem Brett (R38): erscheint beim Matt, verschwindet, die Karte
   await expect(page.getByTestId("partieende")).toContainText("Matt. Die Engine hat gewonnen.");
   // Eine schon beendete Partie neu öffnen zeigt die Blende nicht noch einmal (seit 0.2.134
   // stehen die gespielten Partien im Profil).
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page.locator(".partienliste li.partieeintrag").first().getByRole("button").first().click();
   await expect(page.getByTestId("partieende")).toBeVisible();
   await expect(blende).toHaveCount(0);

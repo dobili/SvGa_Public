@@ -8,7 +8,7 @@
  */
 import { expect, test } from "@playwright/test";
 import { spielePartienEin } from "./auswertungpartie";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 const START = "3qr1k1/5ppp/8/8/8/8/5PPP/3QR1K1 w - - 0 1";
 const SANS = ["Qxd8", "Rxd8", "Kf1", "Kf8", "Ke2", "Ke7"];
@@ -57,7 +57,7 @@ test("Phasenkarten: Mittelspiel am Anfang, Turmendspiel an der Phasengrenze", as
   await page.setViewportSize({ width: 393, height: 851 });
   await starteImBrowser(page);
   await spielePartienEin(page, [eintrag()]);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page
     .locator(".partienliste li.partieeintrag")
     .first()

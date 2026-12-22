@@ -1,12 +1,12 @@
 /**
- * Bereich Nachschlagen: Glossar, Denkroutine, Gesamt-Checkliste (Pflichtenheft 8, Navigation),
+ * Bereich Nachschlagen: Glossar, Suche nach Abbildungen (22.12.2026), Denkroutine, Gesamt-Checkliste (Pflichtenheft 8, Navigation),
  * dazu die Steckbriefe (Eröffnungen und Fallenchecks) und die Werkzeuge des Buches.
  *
  * Rolle im Gesamtbild: Startseite des Bereichs in der Leiste unten. Die Suche im Glossar beginnt
  * direkt hier, weil Leser meist einen Begriff aus dem Buch nachschlagen wollen.
  * Abhängigkeiten: daten/laden.ts, Navigation, i18n, lucide-react.
  */
-import { BookA, IdCard, ListChecks, Route, Wrench } from "lucide-react";
+import { BookA, IdCard, ImageIcon, ListChecks, Route, Wrench } from "lucide-react";
 import { useNavigation } from "../../app/navigationsKontext";
 import { ladeGlossar } from "../../daten/laden";
 import { t, tZahl } from "../../i18n/sprache";
@@ -63,6 +63,13 @@ export function Nachschlagen() {
         zusatz={tZahl("glossar.anzahl", anzahl, { anzahl })}
         beiKlick={() => navigiere({ bildschirm: "glossar" })}
         tour="nachschlagen-glossar"
+      />
+      <Eintrag
+        symbol={<ImageIcon size={SYMBOLGROESSE} />}
+        titel={t("abbildungssuche.titel")}
+        zusatz={t("abbildungssuche.zusatz")}
+        beiKlick={() => navigiere({ bildschirm: "zusatz", kennung: "abbildungssuche" })}
+        tour="nachschlagen-abbildungssuche"
       />
       <Eintrag
         symbol={<Route size={SYMBOLGROESSE} />}

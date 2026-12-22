@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { eintrag, spielePartienEin } from "./auswertungpartie";
-import { oeffneEinstellungen, oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneEinstellungen, oeffneProfil, oeffneProfilseite, starteImBrowser } from "./hilfen";
 import { oeffneSpielen, oeffneSpielseite } from "./spielenhilfen";
 import { gesehenFuer, setzeDaten } from "./zustand";
 
@@ -95,7 +95,7 @@ test("Profil: Kennzahlen, Ring der Trainer bis 18, Tour mit allen Karten (N2374,
       eingeschaetzt: {},
     },
   });
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "weg");
   const kennzahlen = page.getByTestId("fortschritt-kennzahlen").locator("li");
   await expect(kennzahlen).toHaveCount(3);
   await expect(kennzahlen.nth(0)).toContainText("1Übungen gelöst");
@@ -106,7 +106,7 @@ test("Profil: Kennzahlen, Ring der Trainer bis 18, Tour mit allen Karten (N2374,
       .getByTestId("ich-fortschritt")
       .getByRole("button", { name: "Trainings erstmalig absolviert: 0 von 18" }),
   ).toBeVisible();
-  const texte = (await tourschritte(page)).map((s) => s.text).join(" ");
+  const texte = (await profiltouren(page)).map((s) => s.text).join(" ");
   for (const teil of [
     "Deine Erfolge",
     "Dein Weg durchs Buch",
@@ -119,6 +119,17 @@ test("Profil: Kennzahlen, Ring der Trainer bis 18, Tour mit allen Karten (N2374,
   expect(texte).toContain("als Kacheln");
   expect(texte).not.toContain("Reiter „Blitz");
 });
+
+/** Alle Tourschritte des Profils: Übersicht und jede Unterseite (Umbau 22.12.2026). */
+async function profiltouren(page: Page): Promise<{ ziel: boolean; text: string }[]> {
+  await oeffneProfil(page);
+  const alle = [...(await tourschritte(page))];
+  for (const seite of ["wertung", "erfolge", "rekorde", "weg", "aussehen", "partien"] as const) {
+    await oeffneProfilseite(page, seite);
+    alle.push(...(await tourschritte(page)));
+  }
+  return alle;
+}
 
 test("Spielen: jeder Tourschritt auf jeder Seite hebt ein Ziel hervor (N2362)", async ({
   page,

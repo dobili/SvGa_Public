@@ -4,9 +4,11 @@ import {
   bildpixel,
   BLENDE_MS,
   deckanteile,
+  deckbreite,
   deckkraftSchritt,
   deckmaskeAus,
   DURCHSICHT,
+  istDuenn,
   istVerdeckt,
   sichtbarZuerst,
   type Bildlage,
@@ -114,6 +116,26 @@ describe("deckanteile und istVerdeckt", () => {
     expect(istVerdeckt({ ganz: 0.3, oben: 0.4 }, false)).toBe(false);
     expect(istVerdeckt({ ganz: 0.3, oben: 0.4 }, true)).toBe(true);
     expect(istVerdeckt({ ganz: 0.3, oben: 0.3 }, true)).toBe(false);
+  });
+
+  it("dünnes Möbel (Stehlampe, Befund 22.12.2026): nur die ganze Figur zählt, der Kopf nicht", () => {
+    expect(istVerdeckt({ oben: 0.8, ganz: 0.5 }, false, true)).toBe(false);
+    expect(istVerdeckt({ oben: 0.8, ganz: 0.5 }, false)).toBe(true);
+    expect(istVerdeckt({ oben: 0.9, ganz: 0.7 }, false, true)).toBe(true);
+    expect(istVerdeckt({ oben: 0.9, ganz: 0.5 }, true, true)).toBe(true);
+  });
+
+  it("dünn heißt: deckend schmaler als die Figur; gedreht oder beschnitten nie", () => {
+    const deckt = Uint8Array.from([0, 1, 0, 0, 0, 1, 1, 0]);
+    expect(deckbreite({ breite: 4, hoehe: 2, deckt })).toBe(2);
+    expect(deckbreite({ breite: 4, hoehe: 2, deckt: new Uint8Array(8) })).toBe(0);
+    const lampe = lage(0, 0, 16, 48);
+    expect(istDuenn(lampe, 15, 18.4)).toBe(true);
+    expect(istDuenn(lampe, 40, 18.4)).toBe(false);
+    expect(istDuenn({ ...lampe, massstabX: 0.5 }, 30, 18.4)).toBe(true);
+    expect(istDuenn({ ...lampe, drehung: 1 }, 15, 18.4)).toBe(false);
+    const teil = { x: 0, y: 0, breite: 10, hoehe: 10 };
+    expect(istDuenn({ ...lampe, zuschnitt: teil }, 15, 18.4)).toBe(false);
   });
 
   it("ohne Fläche: nichts gedeckt", () => {

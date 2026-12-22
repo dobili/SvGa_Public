@@ -11,7 +11,9 @@
  * Regel: Gezählt werden nur deckende Pixel des Bildes (Deckkraft ab 40, wie sitzumriss.ts), nicht
  * sein Rahmen: Die Figur gilt als verdeckt, wenn das Bild über ihr liegt (größere Zeichentiefe) und
  * mindestens die Hälfte ihrer oberen Hälfte (Kopf und Rumpf) oder 60 % der ganzen Figur deckt. Ein
- * Zaun vor den Beinen bleibt also deckend, eine Krone über dem Kopf nicht. Damit es an der Grenze
+ * Zaun vor den Beinen bleibt also deckend, eine Krone über dem Kopf nicht. Dünne Möbel (Stehlampe,
+ * Laterne, schmaler als der Held) blenden im freien Laufen erst ab 60 % der ganzen Figur: Ihr
+ * halb durchsichtiger Schirm färbte den Kopf violett (Befund 22.12.2026, `duenn`). Damit es an der Grenze
  * nicht flackert, endet „verdeckt“ erst NACHLASS darunter, und die Deckkraft ändert sich weich.
  *
  * Rolle im Gesamtbild: reine Rechnung ohne Phaser; durchblickschicht.ts misst die Bilder in der
@@ -131,13 +133,40 @@ export function deckanteile(lage: Bildlage, maske: Deckmaske, figur: Rechteck): 
 }
 
 /**
- * Verdeckt das Bild die Figur? `vorher`: war sie im letzten Bild verdeckt (dann gilt die Schwelle
- * um NACHLASS niedriger, damit es an der Grenze nicht flackert).
- * Beispiel: oben 0,5 → verdeckt; danach oben 0,4 → bleibt verdeckt; oben 0,3 → frei.
+ * Breite der deckenden Pixel einer Maske (Bildpixel, vom linken bis zum rechten deckenden Rand).
+ * Beispiel: Stehlampe, Rahmen 16 breit, Schirm 15 → 15; leere Maske → 0.
  */
-export function istVerdeckt(anteile: Deckanteile, vorher: boolean): boolean {
+export function deckbreite(maske: Deckmaske): number {
+  let [links, rechts] = [maske.breite, -1];
+  maske.deckt.forEach((deckt, i) => {
+    if (deckt !== 1) return;
+    links = Math.min(links, i % maske.breite);
+    rechts = Math.max(rechts, i % maske.breite);
+  });
+  return Math.max(0, rechts - links + 1);
+}
+
+/**
+ * Ist das Möbel schmaler als die Figur (Stehlampe, Laterne, Topfpflanze)? Gedrehte und beschnittene
+ * Bilder zählen nie als dünn: Ein Bildteil (Stamm, Mast) gehört zu einem breiteren Möbel.
+ * Eingaben: Lage, Breite der deckenden Pixel (deckbreite), Breite der Figur in Weltpixeln.
+ * Beispiel: Stehlampe 15 breit, Held innen 18,4 → dünn; Baumkrone 40 breit → nicht.
+ */
+export function istDuenn(lage: Bildlage, deckend: number, figurbreite: number): boolean {
+  if (lage.zuschnitt || lage.drehung !== 0) return false;
+  return deckend * Math.abs(lage.massstabX) < figurbreite;
+}
+
+/**
+ * Verdeckt das Bild die Figur? `vorher`: war sie im letzten Bild verdeckt (dann gilt die Schwelle
+ * um NACHLASS niedriger, damit es an der Grenze nicht flackert). `duenn`: nur die ganze Figur zählt.
+ * Beispiel: oben 0,5 → verdeckt; danach oben 0,4 → bleibt verdeckt; oben 0,3 → frei; Stehlampe mit
+ * oben 0,8 und ganz 0,5 → frei.
+ */
+export function istVerdeckt(anteile: Deckanteile, vorher: boolean, duenn = false): boolean {
   const nachlass = vorher ? NACHLASS : 0;
-  return anteile.oben >= OBEN_ANTEIL - nachlass || anteile.ganz >= GANZ_ANTEIL - nachlass;
+  if (anteile.ganz >= GANZ_ANTEIL - nachlass) return true;
+  return !duenn && anteile.oben >= OBEN_ANTEIL - nachlass;
 }
 
 /**

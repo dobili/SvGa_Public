@@ -17,9 +17,11 @@
 import Phaser from "phaser";
 import {
   deckanteile,
+  deckbreite,
   deckkraftSchritt,
   deckmaskeAus,
   DURCHSICHT,
+  istDuenn,
   istVerdeckt,
   ueberlappen,
   ZIEL_ANTEIL,
@@ -48,16 +50,22 @@ interface Blendbild {
   readonly verdeckt: Set<string>;
 }
 
+/** Deckmaske mit der Breite ihrer deckenden Pixel (für dünne Möbel). */
+interface Messung extends Deckmaske {
+  readonly deckend: number;
+}
+
 /** Gemessene Deckmasken je „Textur|Rahmen“, jede einmal. */
-const masken = new Map<string, Deckmaske | null>();
+const masken = new Map<string, Messung | null>();
 
 /** Die Deckmaske des aktuellen Rahmens eines Bildes, oder null ohne Pixel. */
-function maskeVon(bild: Phaser.GameObjects.Image): Deckmaske | null {
+function maskeVon(bild: Phaser.GameObjects.Image): Messung | null {
   const schluessel = `${bild.texture.key}|${String(bild.frame.name)}`;
   if (!masken.has(schluessel)) {
     const daten = pixelDesRahmens(bild.frame);
     const [b, h] = [bild.frame.cutWidth, bild.frame.cutHeight];
-    masken.set(schluessel, daten ? deckmaskeAus(daten, b, h) : null);
+    const maske = daten ? deckmaskeAus(daten, b, h) : null;
+    masken.set(schluessel, maske ? { ...maske, deckend: deckbreite(maske) } : null);
   }
   return masken.get(schluessel) ?? null;
 }
@@ -178,7 +186,10 @@ export class Durchblick {
     if (!ueberlappen(grenzenVon(bild), rechteck)) return false;
     const maske = maskeVon(bild);
     if (!maske) return false;
-    return istVerdeckt(deckanteile(lageVon(bild, zuschnitt), maske, rechteck), vorher);
+    const lage = lageVon(bild, zuschnitt);
+    // Im Gespräch zählt der Kopf auch hinter dünnen Möbeln (Spieltest P6), beim Laufen nicht.
+    const duenn = this.beteiligte.size === 0 && istDuenn(lage, maske.deckend, rechteck.breite);
+    return istVerdeckt(deckanteile(lage, maske, rechteck), vorher, duenn);
   }
 }
 

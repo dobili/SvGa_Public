@@ -168,10 +168,26 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3540. **Akt 1 mit frischem Spielstand (0.4.19, nur Beta):** Fang ein neues Spiel an und spiel bis zur
+      Ankunft in Riverton. Achte besonders auf: (1) Drei neue Bilder, wenn Zeit vergeht: Schulvormittag, Abend
+      mit Rucksack und Freitagmorgen vor der Fahrt nach Cedar Creek. (2) Niemand steht an zwei Orten zugleich
+      oder verschwindet ohne Grund, besonders Mama, Juno, Coach Delgado und Sam. (3) Sprichst du Zwillinge, Mr.
+      Dunmore, Mr. Kettering, Carla oder Mrs. Calloway noch einmal an, kommt eine kurze Zeile statt der ganzen
+      Szene. (4) Spricht Ambrose über etwas, ist es im Bild. (5) Kinder sind abends ab 21 Uhr zu Hause.
+      Nach dem Zeitsprung in den Oktober steht der Weg im Tagebuch unter „Was jetzt?“, dort gibt es keinen
+      Pfeil. Bekannt und noch offen: Mama ist auch tief in der Nacht oft wach.
+- [ ] N3541. **Licht am Abend (0.4.19, nur Beta, dein Wunsch):** In Maple Falls leuchten Diner, dein Haus und
+      die Schule nur, wenn drinnen jemand wach ist. Zedernpfad und Riesenbäume sind nachts dunkel, der Dachboden
+      auch, und der Pavillon in Riverton folgt der Uhr. Weitere Häuser und Fenster von innen kommen später.
+- [ ] N3542. **Kiefern und Pavillonwasser (0.4.19, nur Beta):** Beide Kiefernarten haben braune Stämme, das
+      Wasser am Pavillon in Riverton hat die Farbe des Kanals.
+- [ ] N3543. **Neue Webseite und Kurs „Erste Schritte“ (0.4.19, nur Beta):** Schau dir die Startseite an und
+      fang in der App den Kurs „Erste Schritte“ an. Neu sind auch die Zeile mit der Aufgabe des Tages und die
+      Erinnerung. Webseite und Kurs gehen nur zusammen auf die echte Seite; den Zeitpunkt nennst du.
 - [ ] N3535. **Bus und Juno (0.4.18, nur Beta, deine Befunde vom 22.12.):** (1) Steigst du irgendwo
       in Bus oder Zug, gehen alle zur Tür, steigen sichtbar ein, und erst dann wird „Weiter“ frei,
       genau einmal. (2) Nach Akt 1 fährt Juno mit nach Hause und geht mit dir durch Cedar Creek und
-      den Zedernwald bis Riverton. (3) Später holt sie dich am Ortsschild von Maple Falls ein und
+      den Zedernwald bis Riverton. (3) Später holt sie dich am Rand des Parks von Maple Falls ein und
       verabschiedet sich dort wieder. In der Halle der Capital Arena bleiben Juno und Mama bis zum
       Abschied.
 - [ ] N3536. **Runder Bereich statt durchsichtigem Haus, Probe (0.4.18, nur Beta, dein Wunsch):**

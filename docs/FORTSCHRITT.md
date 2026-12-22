@@ -1,3 +1,13 @@
+Stand: 22.12.2026 nachts (Haupt-Chat): **0.4.19 für beta** (main bleibt 0.4.8): Akt 1 (S2:
+schluss/akt1-fertig, schluss/akt1-nachtrag: niemand doppelt, Kinder nachts zu Hause, drei Zeitsprungbilder,
+Blickpunkte, kurze Fassungen beim zweiten Ansprechen), Licht nach der Uhr und leuchtende Fenster als Probe
+(S4: dunst-nur-tag, pavillon-licht, dachboden-nacht, fenster-maple), braune Kiefern und Pavillonwasser (S3),
+neue Webseite und Kurs (App-Nebenchat: app-store, webseite-kursbild).
+Folgt: Winter (S3: dachrand-weich, laubbaum-kahl, riverton-winter), eigene Figuren für Zane, Rae, Kip und
+Ruben (S3), Herden (S4: tiere-sperre), Züge nur an Gleisen und Hinweis auf Juno nach „Nicht Ironwood“ (S2),
+Nachtleben der Figuren (S2), übrige Reisen (S2: schluss/reisen-zu-dritt), Hänger an der Kantine Ironwood
+klären (S4).
+
 Stand: 22.12.2026 abends (Haupt-Chat): **0.4.18 für beta** (main bleibt 0.4.8): Einsteigen mit
 Zählsperre für „Weiter“ (S4, buehnensperre.ts), Juno bis Riverton und die vier Begleitlücken (S2),
 Guckloch als Probe an zwei Häusern (guckloch.ts), Furt und vier Hintergründe, kartenbildstand.py,

@@ -5,7 +5,7 @@
  * die Karte das Ziel und das Profil zeigt es unter „Erreichte Ziele“.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneProfil, oeffneReiter, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, oeffneReiter, starteImBrowser } from "./hilfen";
 
 const JETZT = "2026-10-29T12:00:00";
 
@@ -111,7 +111,7 @@ test("Eigene Ziele: Vorschlag anheften, lösen, Spielen, erreicht mit Feier und 
     "Ziel erreicht: Lotte im Schnellschach besiegt!",
   );
   await expect(angeheftet).toHaveCount(0);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "rekorde");
   const karte = page.getByTestId("profilkarte-ziele");
   await expect(karte.getByText("1 eigenes Ziel erreicht.")).toBeVisible();
   await expect(karte.getByText(/Lotte im Schnellschach besiegt/)).toBeVisible();

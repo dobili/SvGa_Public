@@ -6,7 +6,7 @@
  * ruhiger Monat mit wenigen Lerntagen bekommt einen freundlichen Satz.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 /** Dienstag, 3. November 2026, mittags: der Oktober ist fertig. */
 const JETZT = "2026-11-03T12:00:00";
@@ -118,7 +118,7 @@ test("Startkarte, Bildschirm „Dein Oktober“, Profil und Teilen", async ({ pa
   await page.reload();
   await expect(page.getByRole("heading", { name: "Buch" })).toBeVisible();
   await expect(page.getByTestId("rueckblick-karte")).toHaveCount(0);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "rekorde");
   const profil = page.getByTestId("rueckblicke");
   await profil.getByRole("button", { name: "Oktober 2026" }).click();
   await expect(page.getByRole("heading", { name: "Dein Oktober" })).toBeVisible();

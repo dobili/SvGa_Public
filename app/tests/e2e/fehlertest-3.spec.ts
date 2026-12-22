@@ -11,7 +11,7 @@ import {
   oeffneAbbildung,
   oeffneEinstellungen,
   oeffneEinstellungsseite,
-  oeffneProfil,
+  oeffneProfilseite,
   starteImBrowser,
 } from "./hilfen";
 
@@ -89,7 +89,7 @@ test("„Los geht's“ im Profil zu „Erste Partie“: Bereich Spielen, Leiste 
 }) => {
   await page.setViewportSize(HANDY);
   await starteImBrowser(page);
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "erfolge");
   await page.getByTestId("abzeichen-erstePartie").getByRole("button").click();
   await page.getByTestId("infofenster").getByRole("button", { name: "Los geht's" }).click();
   await expect(page.getByRole("heading", { name: "Spielen" })).toBeVisible();
@@ -145,7 +145,7 @@ test("voller Gerätespeicher: eigene Meldung, kein Absturz, nichts geht verloren
   await page.clock.runFor(VERWEILZEIT_MS);
   await expect(hinweis).toHaveCount(0);
   await page.reload();
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "weg");
   await expect(page.getByTestId("ich-abbildungen")).toHaveText(/^2 von \d+$/);
 });
 

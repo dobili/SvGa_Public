@@ -6,8 +6,9 @@
  * sie den Stand des Kapitels aus Sicht des Lesers zeigen. Übungen und Trainer zeigen Zahlen,
  * sobald es die Trainer gibt (AP 13); bis dahin ein ehrlicher Satz statt „0 von 12“.
  * Alles als Kreisanzeigen (Wunsch des Autors, 18.10.2026). Seit „Weniger Text“ P4 (31.10.2026)
- * Ringe mit Zeichen und „x/y“; der Übungsring (golden umrandet, Pfeil nach unten) ersetzt den Satz
- * „4 Übungen im Kapitel, noch keine versucht …“ und springt zu den Übungen. Die Namen der Ringe,
+ * Ringe mit Zeichen und „x/y“, seit dem 22.12.2026 mit kurzem Namen darunter (App-Prüfung: Die
+ * Zeichen allein waren nicht zu deuten); der Übungsring (golden umrandet, Pfeil nach unten) ersetzt den Satz
+ * „4 Übungen im Kapitel, noch keine versucht …“ und springt zu den Übungen. Die vollen Namen,
  * dieser Satz und „Zur Gesamt-Checkliste“ stehen im ⓘ.
  * Abhängigkeiten: speicher, app/lernstand.ts, daten/laden.ts, Kreisanzeige (Ring), Infoblase, i18n,
  * Stil in ui/stil/wenigertext-seiten.css.
@@ -35,6 +36,8 @@ import { Titelsymbol } from "../bausteine/Titelsymbol";
 /** Ein Ring der Karte: Name (für ⓘ und Bildschirmleser), Anteil, Zeichen in der Mitte. */
 interface Ringangaben {
   readonly name: string;
+  /** Kurzer Name unter dem Ring, etwa „Lernziele“. */
+  readonly kurz: string;
   readonly anteil: Anteil;
   readonly symbol: LucideIcon;
   readonly testid: string;
@@ -55,7 +58,7 @@ interface Ringsprung {
  * nach unten (sie springen zu „Übungen aus dem Buch“).
  */
 function Symbolring({ ring, sprung }: { ring: Ringangaben; sprung: Ringsprung }) {
-  const { name, anteil, symbol, testid } = ring;
+  const { name, kurz, anteil, symbol, testid } = ring;
   const voll = t("fortschritt.anteil", { erreicht: anteil.erreicht, gesamt: anteil.gesamt });
   const inhalt = (
     <>
@@ -69,6 +72,7 @@ function Symbolring({ ring, sprung }: { ring: Ringangaben; sprung: Ringsprung })
         </span>
         {sprung.golden && <ArrowDown size={PFEILGROESSE} aria-hidden="true" />}
       </span>
+      <span className="kapitelring-name">{kurz}</span>
     </>
   );
   return (
@@ -173,27 +177,28 @@ function Trainerstaende({
   ));
 }
 
+/** Was ein Ring zählt; daraus der volle und der kurze Name. */
+type Ringart = "abbildungen" | "warum" | "lernziele" | "uebungen";
+
 /** Die Ringe des Kapitels; Warum-Fragen, Lernziele und Übungen nur, wo es sie gibt. */
 function kapitelringe(
   stand: ReturnType<typeof kapitelfortschritt>,
   lernziele: Anteil | null,
 ): { ringe: Ringangaben[]; uebungen: Ringangaben | null } {
-  const ring = (name: Textschluessel, anteil: Anteil, symbol: LucideIcon, testid: string) => ({
-    name: t(name),
+  const ring = (art: Ringart, anteil: Anteil, symbol: LucideIcon, testid: string) => ({
+    name: t(`fortschritt.${art}`),
+    kurz: t(`wenigertext.seiten.ring.${art}`),
     anteil,
     symbol,
     testid,
   });
-  const ringe = [
-    ring("fortschritt.abbildungen", stand.abbildungen, LayoutGrid, "fortschritt-abbildungen"),
-  ];
+  const ringe = [ring("abbildungen", stand.abbildungen, LayoutGrid, "fortschritt-abbildungen")];
   if (stand.warum.gesamt > 0)
-    ringe.push(ring("fortschritt.warum", stand.warum, CircleHelp, "fortschritt-warum"));
-  if (lernziele)
-    ringe.push(ring("fortschritt.lernziele", lernziele, ListChecks, "fortschritt-lernziele"));
+    ringe.push(ring("warum", stand.warum, CircleHelp, "fortschritt-warum"));
+  if (lernziele) ringe.push(ring("lernziele", lernziele, ListChecks, "fortschritt-lernziele"));
   const uebungen =
     stand.uebungen.gesamt > 0
-      ? ring("fortschritt.uebungen", stand.uebungen, Puzzle, "fortschritt-uebungen")
+      ? ring("uebungen", stand.uebungen, Puzzle, "fortschritt-uebungen")
       : null;
   return { ringe, uebungen };
 }

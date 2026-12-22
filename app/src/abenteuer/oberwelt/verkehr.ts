@@ -7,13 +7,12 @@
  * zeichnet und ruft `schrittVerkehr` je Bild. Sparsam (Auftrag): Eine Route rechnet nur, solange
  * ein Teil von ihr in Sichtnähe des Helden liegt (`inSicht`); sonst verschwinden ihre Fahrzeuge,
  * neue entstehen später wieder am Anfang. Andere Karten rechnen nichts.
- * Abhängigkeiten: verkehrsroute.ts.
- * Beispiel: Auto auf der Hauptstraße, Held 2 Felder davor auf der Fahrbahn → es bremst und steht;
- * der Held geht weiter → es fährt an.
+ * Abhängigkeiten: verkehrsroute.ts, verkehrssicht.ts. Beispiel: Auto auf der Hauptstraße, Held 2
+ * Felder davor auf der Fahrbahn → es bremst und steht; der Held geht weiter → es fährt an.
  */
 import type { Feld } from "./belebung";
 import { laenge, lageBei, type Lage, type Route } from "./verkehrsroute";
-import { ausserSicht, fahrzeugAusserSicht } from "./verkehrssicht";
+import { ausserSicht, fahrzeugAusserSicht, hinterDemRand } from "./verkehrssicht";
 
 /** So viele Felder vor seiner Front prüft ein Fahrzeug auf Hindernisse (hält etwa 1 bis 2 davor). */
 export const VORSCHAU = 2;
@@ -340,7 +339,8 @@ export function schrittVerkehr(
   // Vorderste zuerst: Wer dahinter fährt, sieht schon die neue Lage des Vordermanns.
   for (const f of [...v.fahrzeuge].sort((a, b) => b.strecke - a.strecke)) {
     const faehrt = sichtbar.has(f.route.name) || f.haltBei !== null;
-    const ende = faehrt ? bewege(f, v, belegt, dt, darf) : true;
+    const zurueck = darf && hinterDemRand(f, RAND_FELDER) && einfahrtBelegt(f, () => false, darf);
+    const ende = zurueck || (faehrt ? bewege(f, v, belegt, dt, darf) : true);
     // Am Endpunkt auf der Karte angekommen: erst außer Sicht weg (Wunsch des Autors 21.12.2026).
     if (ende || (f.angekommen && fahrzeugAusserSicht(f, sicht))) weg.push(f);
   }

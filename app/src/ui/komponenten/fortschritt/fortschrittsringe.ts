@@ -134,12 +134,14 @@ export function useFortschrittsringe(): {
   const buchringe: Symbolringangabe[] = [
     {
       name: t("fortschritt.abbildungen"),
+      legende: t("wenigertext.seiten.ring.abbildungen"),
       symbol: LayoutGrid,
       anteil: abbildungen,
       testid: "ich-abbildungen",
     },
     {
       name: t("fortschritt.uebungen"),
+      legende: t("wenigertext.seiten.ring.uebungen"),
       symbol: ClipboardCheck,
       anteil: uebungsanteil(fortschritt),
       testid: "ich-uebungen",
@@ -148,6 +150,7 @@ export function useFortschrittsringe(): {
       ? [
           {
             name: t("fortschritt.lernziele"),
+            legende: t("wenigertext.seiten.ring.lernziele"),
             symbol: ListChecks,
             anteil: lernziele,
             testid: "ich-lernziele",
@@ -156,6 +159,7 @@ export function useFortschrittsringe(): {
       : []),
     {
       name: t("fortschritt.trainerErstmals"),
+      legende: t("wenigertext.seiten.ring.trainings"),
       symbol: Dumbbell,
       anteil: erstmalsTrainiert(fortschritt),
       testid: "ich-trainer",

@@ -6,7 +6,12 @@
  */
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
-import { oeffneAbbildung, oeffneEinstellungsseite, oeffneProfil, starteImBrowser } from "./hilfen";
+import {
+  oeffneAbbildung,
+  oeffneEinstellungsseite,
+  oeffneProfilseite,
+  starteImBrowser,
+} from "./hilfen";
 
 const GRUND = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 /** So lange darf das Einlesen einer Partie samt Auswertung dauern (ms). */
@@ -165,7 +170,7 @@ test("Laden aus Grundstellung, FEN, Stellungseditor, Partie (mit Engine-Folgen),
   await page.getByRole("button", { name: "Ja, Daten ersetzen" }).click();
   await expect(page.getByText("Sicherung eingespielt.")).toBeVisible();
   // Eine Partie einlesen (für die Quelle „Partie“).
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await page.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = page.getByTestId("pgnimport");
   await formular.getByLabel("PGN der Partie").fill("1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0");
@@ -276,7 +281,7 @@ test("zwei Tabs: eine Variante im ersten Tab überlebt eine Änderung im zweiten
   await page.getByTestId("variante-speichern").click();
   await expect(page.getByTestId("variantenstatus")).toContainText("Gespeichert");
   // Der zweite Tab ändert etwas anderes und speichert seinen ganzen Stand.
-  await oeffneProfil(zweite);
+  await oeffneProfilseite(zweite, "partien");
   await zweite.getByRole("button", { name: "Partie einlesen (PGN)", exact: true }).click();
   const formular = zweite.getByTestId("pgnimport");
   await formular.getByLabel("PGN der Partie").fill("1. f3 e5 2. g4 Qh4# 0-1");
@@ -287,7 +292,7 @@ test("zwei Tabs: eine Variante im ersten Tab überlebt eine Änderung im zweiten
   await page.reload();
   await oeffneVarianten(page);
   await expect(page.getByTestId("variantenkarte")).toContainText("2 Züge");
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await expect(page.locator(".partienliste li.partieeintrag")).toHaveCount(1);
 });
 
@@ -314,7 +319,7 @@ test("Probepartie von hier: zählt nicht, Züge als Abzweig in die Variante", as
   await expect(page.getByTestId("variantenstatus")).toContainText("Gespeichert");
   await expect(page.getByTestId("variantenzeile")).toContainText("1. e4");
   // Nichts davon steht in der Partienliste.
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "partien");
   await expect(page.locator(".partienliste li.partieeintrag")).toHaveCount(0);
 });
 

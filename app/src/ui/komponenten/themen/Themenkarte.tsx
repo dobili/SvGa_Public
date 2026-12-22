@@ -14,15 +14,11 @@
  */
 
 import { Star, Zap } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
 import { t } from "../../../i18n/sprache";
-import { aendere } from "../../../speicher/speicher";
 import { naechsteRegel } from "../../../training/meisterschaft";
-import {
-  mitNeuenStufen,
-  type Themenmedaille as Medaille,
-} from "../../../training/meisterschaftsstand";
+import type { Themenmedaille as Medaille } from "../../../training/meisterschaftsstand";
 import { trainerZumThema } from "../../../training/themennamen";
 import "../../stil/themen.css";
 import { MitInfoblase } from "../bausteine/Infoblase";
@@ -30,7 +26,7 @@ import { Leerzustand } from "../bausteine/Leerzustand";
 import { MedailleTeilen } from "./MedailleTeilen";
 import { Themenmedaille } from "./Themenmedaille";
 import { fortschrittstext, themenname } from "./thementexte";
-import { useThemenmedaillen } from "./useMeisterschaft";
+import { useThemenmedaillen, useThemennachtrag } from "./useMeisterschaft";
 
 /** Größe des Sterns vor der Überschrift (Bildpunkte, wie Titelsymbol). */
 const TITELZEICHEN = 18;
@@ -118,9 +114,7 @@ export function Themenkarte() {
   const { navigiere } = useNavigation();
   const medaillen = useThemenmedaillen();
   const [offen, setzeOffen] = useState<string | null>(null);
-  useEffect(() => {
-    void aendere((d) => mitNeuenStufen(d, new Date()).daten);
-  }, []);
+  useThemennachtrag();
   const leer = medaillen.length === 0;
   return (
     <section className="karte" data-testid="themenkarte" data-tour="profil-themen">

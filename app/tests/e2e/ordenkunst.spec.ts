@@ -54,6 +54,7 @@ test("Profil: Abzeichen im Regal mit eigenem Bild, ein Tipp zeigt die Bedingung"
   await starteImBrowser(page);
   await page.goto("/app/");
   await leiste(page).getByRole("button", { name: "Profil", exact: true }).click();
+  await page.getByTestId("profilzeile-erfolge").click();
   // Seit dem Profil neu (31.10.2026) ein Regal zum Wischen in „Deine Erfolge“.
   const gitter = page.getByTestId("erfolge-regal-abzeichen");
   const matt = page.getByTestId("abzeichen-erstesMatt");

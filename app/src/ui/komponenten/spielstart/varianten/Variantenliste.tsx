@@ -1,5 +1,5 @@
 /**
- * Liste der Schachvarianten auf der Seite „Varianten“: je Variante Name, Regel in einem Satz und
+ * Liste der Schachvarianten auf der Seite „Schachvarianten“: je Variante Name, Regel in einem Satz und
  * wie sie frei ist; gesperrte zeigen das Ziel, das sie freischaltet (Freigabe des Autors 14.12.2026).
  *
  * Rolle im Gesamtbild: Teil von seiten/VariantenSeite.tsx. Eine Zeile ist ein Auswahlknopf

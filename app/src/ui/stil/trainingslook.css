@@ -245,6 +245,15 @@
 }
 
 /* ---------- Kacheln ---------- */
+/* „Deine Sammlungen“ unter den Trainern, Überschrift wie die Reihen (Umbau 22.12.2026). */
+.trainingssammlungen h2 {
+  margin: 0 0 var(--raster);
+  padding: 0 4px;
+  font-family: var(--schrift-titel);
+  font-size: var(--groesse-titel-gross);
+  font-weight: 600;
+}
+
 .trainingskacheln {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));

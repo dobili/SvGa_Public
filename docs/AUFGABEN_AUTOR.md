@@ -160,6 +160,28 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       (4) Dazu gefunden: Auf den Baggern in Port Delacroix und im Steinbruch stehst du nicht mehr
       auf der Kette, und das Geländer der Bergstation in Summit City hat keine Stufe mehr. Bitte
       ausprobieren: von unten an ein Auto, das Tor am Kanalweg, die Lampe von unten.
+- [ ] N3528. **Waldwege und Kleinigkeiten in Akt 1 (0.4.17, nur Beta):** (1) Auf dem Zedernpfad und im
+      Zedernwald haben die Wege weiche Ränder, die zweite eckige Kante daneben ist weg, und der
+      Schatten der Felsen läuft weich über den Weg. (2) In Cedar Creek steht die Laterne vor der
+      Bibliothek auf dem Gehweg, und die Tanne verdeckt den Fahrplan nicht mehr. (3) Auf der
+      Landstraße steht der Traktor ganz auf der Wiese. (4) Am Bahndamm und am Wohnwagen in Riverton
+      wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
+      neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
+      dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3530. **Schach-App: Profil als Übersicht (0.4.17, nur Beta):** Öffne Profil. Oben stehen Name,
+      Wertung und Stufe, darunter sieben Zeilen. Tippe jede an und gehe mit „Zurück“ wieder heraus:
+      Du landest an derselben Stelle im Profil. Fehlt dir etwas, das früher dort stand?
+- [ ] N3531. **Schach-App: Training und Spielen (0.4.17, nur Beta):** Im Training stehen die Trainer
+      direkt unter dem Stapel, „Deine Sammlungen“ ganz unten. Unter Spielen gibt es „Deine
+      Spielstärke“ nicht mehr, sie steht unter Profil > Wertung. „Schachvarianten“ hat unten eine
+      feste Startleiste, „Freie Partie“ öffnet mit „Mensch“.
+- [ ] N3532. **Schach-App: Abbildung suchen (0.4.17, nur Beta):** Nachschlagen > Abbildung suchen,
+      „Fesselung“ eingeben und einen Treffer öffnen.
+- [ ] N3533. **Schach-App: Taktikwertung (0.4.17, nur Beta):** Löse im Taktiktrainer eine neue Aufgabe.
+      Danach steht dort deine Taktikwertung, im Profil unter Wertung auch der höchste Stand; die
+      Kurve kommt ab dem zweiten Übungstag.
+- [ ] N3534. **Schach-App dunkel (0.4.17, nur Beta):** Dieselben Seiten im dunklen Farbschema ansehen,
+      auch quer.
 - [ ] N3524. **Kleinigkeiten aus deinen Fotos vom 21.12. (0.4.11, nur Beta):** Am Kanalsteg
       liegt die Seilrolle ganz auf den Bohlen, an der Eisenbrücke Richtung Ironwood ist das weiße
       Stück unter dem Helden weg (es war ein Graffiti am Boden), der Blechfink hängt am Steinfuß
@@ -721,8 +743,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### App: Website, erster Start und Rundgang
 
-- [ ] N3043. **Drei Webseiten (8.12.2026):** Erst nach dem Einrichten in Cloudflare (Teil 2,
-      W1). Auf dem Handy nacheinander öffnen:
+- [ ] N3043. **Drei Webseiten (8.12.2026):** Die Adressen sind eingerichtet (22.12.).
+      Auf dem Handy nacheinander öffnen:
       chessfare.com: Logo, ein Satz, „Bald bei Google Play“, Geschichte, Merkmale, Fotos aus dem
       Spiel, das Buch mit Thalia, Amazon und ISBN (kein Link auf schach-von-grund-auf.com), „Für
       Eltern und Lehrkräfte“, ganz unten „Jetzt schon spielen“; oben „English“ wechselt auf
@@ -894,7 +916,7 @@ Das Buch ist erschienen; Buchbefunde stehen deshalb nicht mehr hier.
 
 Offen aus deinen Antworten über die Entscheidungsseite (8.11.2026): deine Rückfragen zu Q10-2
 („Betrifft das die Anzeige im Spiel oder unter Profil?“: gemeint ist die Karte „Deine
-Spielstärke“ unter „Spielen“ in der App, nicht das Spiel).
+Spielstärke“ unter Profil > Wertung in der App, nicht das Spiel).
 
 Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfehlung folgen“, „Nein“
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,

@@ -71,7 +71,7 @@ export const STARTTOUREN: Readonly<Record<"start.buch" | "start.spielen", Tour>>
       mitte("starttour.spielen.auswertung"),
       mitte("starttour.spielen.einlesen", {
         text: "starttour.spielen.einlesenKnopf",
-        ansicht: { bildschirm: "ich" },
+        ansicht: { bildschirm: "zusatz", kennung: "profil-partien" },
       }),
       ...LEISTE,
       INSTALLIEREN,

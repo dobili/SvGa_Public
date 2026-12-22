@@ -64,6 +64,7 @@ import type { Abenteuerstand, Ruheplatz, Sicherung } from "../abenteuer/schnitts
 import { abenteuerplaetzeAus, abenteuersicherungenAus } from "./abenteuerplaetzeLesen";
 import { abweichungsstandAus } from "./abweichungenLesen";
 import { kapiteltestsAus, type Kapiteltests } from "./kapiteltestsLesen";
+import { LEERE_TAKTIKWERTUNG, taktikwertungAus, type Taktikwertung } from "./taktikwertungLesen";
 import { erfolgsstandAus } from "./abenteuererfolgeLesen";
 import { LEERER_ERFOLGSSTAND, type Erfolgsstand } from "../abenteuer/schnittstelle/erfolge";
 import { LEERER_ABWEICHUNGSSTAND, type Abweichungsstand } from "../training/eigeneabweichungen";
@@ -142,6 +143,11 @@ export interface Fortschritt {
    * Zusätzliches Feld wie „warum“; ältere Daten bekommen ein leeres.
    */
   readonly kapiteltests: Kapiteltests;
+  /**
+   * Taktikwertung (training/taktikwertung.ts, 22.12.2026). Zusätzliches Feld wie „warum“; ältere
+   * Daten bekommen den leeren Stand.
+   */
+  readonly taktikwertung: Taktikwertung;
 }
 
 /** Die Nutzerdaten; die Felder der Gamifizierung (ab Format 7) stehen in Gamifizierungsdaten. */
@@ -209,6 +215,7 @@ export function leereDaten(jetzt: Date): Nutzerdaten {
       warum: {},
       eingeschaetzt: {},
       kapiteltests: {},
+      taktikwertung: LEERE_TAKTIKWERTUNG,
     },
     letzteSicherung: null,
     spiel: LEERER_SPIELSTAND,
@@ -301,6 +308,7 @@ function fortschrittAus(roh: unknown): Fortschritt {
       typeof wert === "string" ? wert : null,
     ),
     kapiteltests: kapiteltestsAus(teil.kapiteltests),
+    taktikwertung: taktikwertungAus(teil.taktikwertung),
   };
 }
 

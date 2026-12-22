@@ -6,7 +6,7 @@
  * Warum-Frage). Bildschirmfoto in Handygröße.
  */
 import { expect, test } from "@playwright/test";
-import { oeffneProfil, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, starteImBrowser } from "./hilfen";
 
 test("Lernpfad: Stationen, Figur, Satz, Abhaken füllt Station 0, Tipp öffnet das Kapitel", async ({
   page,
@@ -47,7 +47,7 @@ test("Lernpfad: Stationen, Figur, Satz, Abhaken füllt Station 0, Tipp öffnet d
   await page.getByTestId("lernpfad-station-1").click();
   await expect(page.getByRole("heading", { name: "Kapitel 1", level: 1 })).toBeVisible();
   // Auch aus dem Profil erreichbar.
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "weg");
   await page.getByTestId("lernpfad-knopf-profil").click();
   await expect(page.getByRole("heading", { name: "Dein Weg durchs Buch" })).toBeVisible();
 });

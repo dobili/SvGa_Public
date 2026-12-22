@@ -33,22 +33,21 @@ export function portraet(kennung: string): string {
 }
 
 /**
- * Die offenen Stufen beim ersten Zeigen: aus dem Merker, sonst die Stufe des gewählten Gegners
- * (bei einem Spaß-Bot die Gruppe „Zum Spaß“, Schlüssel 0).
- * Beispiel: Merker „0,2,5“ → Spaß, Stufen 2 und 5 offen; kein Merker, Gegner Timo (Gruppe 4) → Stufe 4.
+ * Die offenen Stufen beim ersten Zeigen: die aus dem Merker und immer die Stufe des gewählten oder
+ * vorgeschlagenen Gegners (bei einem Spaß-Bot die Gruppe „Zum Spaß“, Schlüssel 0). Bis zum
+ * 22.12.2026 galt mit Merker nur er: Dann stand Stufe 1 offen, obwohl Stufe 6 vorgeschlagen war.
+ * Beispiel: Merker „0,2,5“ → Spaß, Stufen 2 und 5 offen; Gegner Timo (Gruppe 4) → dazu Stufe 4.
  */
 export function offeneStufenAnfangs(merker: string | null, bot: string | null): Set<number> {
-  if (merker !== null) {
-    return new Set(
-      merker
-        .split(",")
-        // Leere Teile fallen weg: Number("") wäre 0, der Schlüssel der Spaß-Gruppe.
-        .filter((teil) => teil.trim() !== "")
-        .map(Number)
-        .filter((n) => n === SPASSGRUPPE || STUFENNUMMERN.some((s) => s === n)),
-    );
-  }
+  const offen = new Set(
+    (merker ?? "")
+      .split(",")
+      // Leere Teile fallen weg: Number("") wäre 0, der Schlüssel der Spaß-Gruppe.
+      .filter((teil) => teil.trim() !== "")
+      .map(Number)
+      .filter((n) => n === SPASSGRUPPE || STUFENNUMMERN.some((s) => s === n)),
+  );
   const gewaehlt = gegnerVon(bot);
-  if (!gewaehlt) return new Set();
-  return new Set([istSpassbot(gewaehlt) ? SPASSGRUPPE : klasseVon(gewaehlt).nummer]);
+  if (gewaehlt) offen.add(istSpassbot(gewaehlt) ? SPASSGRUPPE : klasseVon(gewaehlt).nummer);
+  return offen;
 }

@@ -10,7 +10,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { eintrag, spielePartienEin } from "./auswertungpartie";
-import { oeffneProfil, oeffneReiter, starteImBrowser } from "./hilfen";
+import { oeffneProfilseite, oeffneReiter, starteImBrowser } from "./hilfen";
 import { abbildungenVon, gesehenFuer, liesDaten, setzeDaten } from "./zustand";
 
 const LEER = { gesehen: {}, uebungen: {}, trainer: {}, warum: {}, eingeschaetzt: {} };
@@ -212,7 +212,7 @@ test("Zehn gewertete Partien mit schwacher Eröffnung: Hinweis auf Heute, Verlau
     tempo: "rapid",
   }));
   await setzeDaten(page, { spiel: { ...((await liesDaten(page)).spiel as object), wertung } });
-  await oeffneProfil(page);
+  await oeffneProfilseite(page, "wertung");
   const profilkarte = page.locator("section").filter({ hasText: "Nach Phasen" }).first();
   const balken = profilkarte.getByRole("button", { name: /^Eröffnung/ });
   await balken.click();

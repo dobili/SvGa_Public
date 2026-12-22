@@ -113,6 +113,8 @@ export async function spieleFenGegenStufe(
   await seite.getByText("Eigene Stellung eingeben (FEN)").click();
   await seite.getByLabel("Stellung als FEN").fill(fen);
   await seite.getByRole("button", { name: "Stellung übernehmen" }).click();
+  // Seit dem 22.12.2026 ist „Mensch“ für die Grundstellung vorgewählt; hier spielt die Engine.
+  await seite.getByRole("switch", { name: /^Mensch/ }).setChecked(false);
   if (zwischendurch) await zwischendurch();
   await startknopf(seite).click();
 }

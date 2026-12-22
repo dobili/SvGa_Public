@@ -1675,6 +1675,7 @@
           "datei": "karten/riverton-pavillon.json",
           "name": "ort.riverton.pavillon",
           "innen": true,
+          "offen": true,
           "musik": "musik/riverton.pavillon.m4a",
           "eingang": {
             "dialog": "riverton-pavillon.eingang_pavillon",

@@ -2,7 +2,8 @@
  * Tönung nach der Spieluhr (Wunsch des Autors, 22.11.2026): Auf Außenkarten wird es morgens
  * dämmrig, abends warm, nachts dunkelblau; mittags gibt es keinen Schleier. Seit dem 30.11.2026
  * gleitet das Licht über die Stunden (tageslicht.ts): Ab dem Feierabend der Figuren sieht man
- * den Unterschied zum Mittag. Innenräume dezent, nachts nur etwas gedämpft.
+ * den Unterschied zum Mittag. Innenräume dezent, nachts nur etwas gedämpft; offene Hallen
+ * (orte.json `offen`) wie draußen, etwas heller.
  *
  * Geschichte geht vor: Was Dialog, orte.json oder Szene festlegen (Nebel, Sepia, dunkel, die erste
  * Nacht …), gilt vor der Uhr. Reihenfolge: Dialogvariable `toenung.<karte>` („keine“ hebt auf),
@@ -19,7 +20,7 @@
 import { erfuellt } from "../regeln/bedingung";
 import { spielminuteJetzt } from "../regeln/spieluhr";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { tageslicht } from "./tageslicht";
+import { offenesLicht, tageslicht } from "./tageslicht";
 import {
   istToenung,
   KEINE_TOENUNG,
@@ -32,13 +33,19 @@ import {
   type Toenung,
 } from "./toenung";
 
+/** Karteneintrag aus orte.json: `offen` ist ein Innenraum ohne Wände (Pavillon von Riverton). */
+interface Lichteintrag extends Lichtangabe {
+  readonly kennung: string;
+  readonly offen?: boolean;
+}
+
 /** Was von der Welt für die Tönung zählt. */
 export interface Toenungswelt {
   readonly karte: object;
   readonly kennung: string;
   readonly innen: boolean;
   readonly erinnerung: boolean;
-  readonly ort: { readonly karten: readonly ({ readonly kennung: string } & Lichtangabe)[] };
+  readonly ort: { readonly karten: readonly Lichteintrag[] };
 }
 
 type Uhrstand = Pick<Abenteuerstand, "dialogvariablen" | "spieluhr">;
@@ -75,7 +82,8 @@ export function lichtJetzt(w: Toenungswelt, stand: Uhrstand): Licht {
   if (gesetzt === KEINE_TOENUNG) return lichtAus(null);
   if (istToenung(gesetzt)) return lichtAus(gesetzt);
   const eintrag = w.ort.karten.find((x) => x.kennung === w.kennung);
-  const uhr = tageslicht(spielminuteJetzt(stand), w.innen, erfuellt(WINTERLICHT, variablen));
+  const [minute, winter] = [spielminuteJetzt(stand), erfuellt(WINTERLICHT, variablen)];
+  const uhr = eintrag?.offen ? offenesLicht(minute, winter) : tageslicht(minute, w.innen, winter);
   const ausOrten = lichtAusOrten(eintrag, variablen);
   if (ausOrten) return festesLicht(ausOrten, uhr, w.erinnerung);
   const ausKarte = ausOrten === undefined ? toenungAusKarte(w.karte) : null;

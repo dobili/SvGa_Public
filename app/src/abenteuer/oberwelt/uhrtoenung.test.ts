@@ -1,7 +1,15 @@
 /** Tests der Tönung nach der Spieluhr (uhrtoenung.ts): Uhr, Vorrang der Geschichte, innen. */
 import { describe, expect, it } from "vitest";
 import { MINUTEN_JE_TAG } from "../regeln/spieluhr";
+import orte from "../../../../inhalte/abenteuer/orte.json";
+import { lichtstaerke } from "./tageslicht";
 import { lichtJetzt, toenungJetzt, type Toenungswelt } from "./uhrtoenung";
+
+interface Ortsliste {
+  readonly orte: readonly {
+    readonly karten: readonly { kennung: string; innen: boolean; offen?: boolean }[];
+  }[];
+}
 
 const um = (stunde: number) => MINUTEN_JE_TAG + stunde * 60;
 const karte = (toenung?: string) =>
@@ -82,5 +90,27 @@ describe("Tönung nach der Spieluhr", () => {
     expect(toenungJetzt(welt({ karte: karte("dunst"), erinnerung: true }), stand(22))).toBe(
       "dunst",
     );
+  });
+
+  // Befund 22.12.2026: Der offene Pavillon von Riverton blieb nachts hell, vor ihm war es dunkel.
+  it("offene Halle (orte.json `offen`): Licht der Uhr wie draußen, etwas heller", () => {
+    const kennung = "riverton.pavillon";
+    const pavillon = welt({ kennung, innen: true, ort: { karten: [{ kennung, offen: true }] } });
+    const stunden = [7, 12, 17, 19, 23];
+    const draussen = stunden.map((s) => toenungJetzt(welt(), stand(s)));
+    expect(stunden.map((s) => toenungJetzt(pavillon, stand(s)))).toEqual(draussen);
+    for (const s of [17, 19, 23]) {
+      const [dach, frei] = [pavillon, welt()].map((w) =>
+        lichtstaerke(lichtJetzt(w, stand(s)).schleier),
+      );
+      expect(dach).toBeLessThan(frei ?? 0);
+      expect(dach).toBeGreaterThan((frei ?? 0) / 2);
+    }
+  });
+
+  it("nur der Pavillon ist in orte.json offen", () => {
+    const karten = (orte as Ortsliste).orte.flatMap((o) => o.karten);
+    const offen = karten.filter((k) => k.offen);
+    expect(offen.map((k) => [k.kennung, k.innen])).toEqual([["riverton.pavillon", true]]);
   });
 });

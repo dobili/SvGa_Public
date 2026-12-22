@@ -23,15 +23,6 @@ WURZEL = Path(__file__).resolve().parents[2]
 INHALTE = WURZEL / "inhalte" / "abenteuer"
 SCHNEE_TYPEN = ("dach",)
 AUSSPAREN = ("schild", "fenster", "tuer", "sonstiges", "schornstein")
-# Winterkarten nach orte.json (jahreszeit_zustaende „winter“) und Szenen mit eigener Jahreszeit
-WINTERKARTEN = (
-    "riverton-aussen",
-    "weg-riverton-ironwood-1",
-    "weg-riverton-ironwood-2",
-    "lockport-aussen",
-    "ironwood-aussen",
-    "steinbruch-grube",
-)
 # Von Claude am vergrößerten Bild bestimmt, wo die Bauteile nicht reichen
 HAND: dict[str, list[list[int]]] = {
     # Kirche Ironwood: braune Dachflächen links und rechts des Giebels bis zur Giebelkante (gestuft je
@@ -283,10 +274,26 @@ def katalog() -> dict:
     return eintraege
 
 
+def winterkarten() -> list[str]:
+    """Szenen, auf denen im Spiel Schnee liegt: jede Fassung einer Karte mit ``winter`` in den
+    ``jahreszeit_zustaende`` (orte.json) und Szenen, die selbst ``winter`` tragen.
+    Warum (Fund D11, 22.12.2026): Eine feste Liste kannte Summit City und die Hochebene nicht, dort lag
+    der Schnee über Fenstern und Wänden. Beispiel: ``summit-city-aussen``, ``riverton-aussen-nachspiel``."""
+    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
+    namen = set()
+    for karte in (k for ort in orte for k in ort["karten"]):
+        verschneit = "winter" in karte.get("jahreszeit_zustaende", {}).values()
+        for datei in (karte["datei"], *karte.get("zustaende", {}).values()):
+            szene = INHALTE / "szenen" / Path(datei).name
+            if verschneit or json.loads(szene.read_text(encoding="utf-8")).get("jahreszeit") == "winter":
+                namen.add(szene.stem)
+    return sorted(namen)
+
+
 def gebaeude_ohne_dach() -> list[str]:
-    """Gebäude auf Winterkarten ohne Katalogangabe ``dach`` (Dauertest: Obergrenze, die nur sinkt)."""
+    """Gebäude auf Winterkarten ohne Katalogangabe ``dach`` (Dauertest „0 Befunde“)."""
     kat, namen = katalog(), set()
-    for szene in WINTERKARTEN:
+    for szene in winterkarten():
         daten = json.loads((INHALTE / "szenen" / f"{szene}.json").read_text(encoding="utf-8"))
         for o in daten["objekte"]:
             angabe = kat.get(o.get("moebel"), {})

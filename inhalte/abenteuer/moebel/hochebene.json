@@ -659,6 +659,7 @@
       "fein": 1.5,
       "breite": 160,
       "hoehe": 144,
+      "dach": [[16, 15, 144, 97]],
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

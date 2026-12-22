@@ -4,14 +4,18 @@ Warum: Bei früheren Prüfläufen tauschten Helfer Bilder oder Katalogeinträge 
 guten Karten Teile zu groß und Kollisionen falsch (Befund des Autors 22.12.2026: „nichts
 verschlimmern“). Ein Katalogeintrag wirkt auf alle Karten, die ihn benutzen, deshalb reicht der Blick
 auf die geänderte Datei nicht. Dieses Werkzeug vergleicht die gebauten Karten beider Stände Teil für
-Teil: Lage, Größe, Tiefe, Sperre, übrige Eigenschaften, dazu Kachelebenen und Bilddateien.
+Teil: Lage, Größe, Tiefe, Sperre, übrige Eigenschaften, dazu Kachelebenen und Bilddateien. Den
+Möbelkatalog und seine Korrekturen vergleicht es zusätzlich selbst: Die App liest Sperren wie
+``maske_fein`` direkt dort, in der gebauten Karte sieht man sie nicht. Je Eintrag stehen die Karten
+dabei, die ihn benutzen. Dazu kommen die Tagesabläufe (Standorte der Figuren).
 Was nicht in der Liste gewollter Änderungen steht, ist ein Befund.
 
 Aufruf: ``python -m pipeline.abenteuer.kartenwaechter BASIS [--gewollt LISTE.json]
 [--privat PRIVAT --privatbasis COMMIT]``
 Verglichen wird der Arbeitsstand (auch Unversioniertes) mit BASIS, etwa ``ef220b82b``.
 Die Liste: ``[{"karte": "maple-falls-wohnzimmer", "teil": "wzStehlampe", "arten": ["sperre"],
-"grund": "…"}]``; ``karte`` ist der Dateiname ohne Endung, bei Bildern ``"bild"``; Platzhalter wie
+"grund": "…"}]``; ``karte`` ist der Dateiname ohne Endung, bei Bildern ``"bild"``, beim Katalog
+``"katalog"``, bei Tagesabläufen ``"tagesablauf"``; Platzhalter wie
 ``*`` sind erlaubt, ``arten`` ist Pflicht. Rückgabe 1, solange Befunde offen sind.
 """
 
@@ -27,10 +31,15 @@ from typing import NamedTuple
 
 KARTEN = "inhalte/abenteuer/karten"
 MOEBEL = Path("inhalte/abenteuer/moebel")
+KORREKTUREN = Path("inhalte/abenteuer/katalog_korrekturen")
+SZENEN = Path("inhalte/abenteuer/szenen")
+TAGESABLAEUFE = "inhalte/abenteuer/tagesablaeufe.json"
+MASSWORTE = ("breite", "hoehe", "massstab")
 SPERRWORTE = ("kollision", "maske", "sperr", "freigeb", "begehbar")
 TIEFENWORTE = ("tiefe", "ebene", "linie", "vorn", "teilbereich")
 BILDENDUNGEN = (".png", ".webp", ".jpg")
 GLEICHZEITIG = 8
+SAMMELNAMEN = ("bild", "katalog", "tagesablauf")
 
 
 class Abweichung(NamedTuple):
@@ -174,6 +183,62 @@ def kartenabweichungen(wurzel: Path, basis: str) -> list[Abweichung]:
         return [a for liste in helfer.map(eine, sorted(dateien.items())) for a in liste]
 
 
+def art_im_katalog(feld: str) -> str:
+    """Art eines Katalogfelds. Beispiel: ``breite`` → ``groesse``, ``quelle`` → ``bild``."""
+    if feld in MASSWORTE:
+        return "groesse"
+    return "bild" if feld == "quelle" else art_der_eigenschaft(feld)
+
+
+def vergleiche_eintraege(bereich: str, alt: dict, neu: dict, zusatz: dict) -> list[Abweichung]:
+    """Vergleicht zwei Verzeichnisse Name → Angabe, Feld für Feld; ``zusatz`` ergänzt den Text."""
+    aus = []
+    for name in sorted(alt.keys() | neu.keys()):
+        a, b = alt.get(name), neu.get(name)
+        if a == b:
+            continue
+        ort = zusatz.get(name, "")
+        if name not in alt or name not in neu:
+            art = "neu" if name not in alt else "entfernt"
+            aus.append(Abweichung(bereich, name, art, f"Eintrag {ort}"))
+        elif isinstance(a, dict) and isinstance(b, dict):
+            for feld in sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k)):
+                aus.append(Abweichung(bereich, name, art_im_katalog(feld), f"{feld} {ort}"))
+        else:
+            aus.append(Abweichung(bereich, name, "eigenschaft", f"Wert {ort}"))
+    return aus
+
+
+def kartennutzung(wurzel: Path) -> dict[str, str]:
+    """Möbelname → „in N Karten: …“, aus allen Szenen; zeigt, wie weit ein Katalogeintrag wirkt."""
+    orte: dict[str, set[str]] = {}
+    for datei in sorted((wurzel / SZENEN).glob("**/*.json")):
+        for o in json.loads(datei.read_text("utf-8")).get("objekte", []):
+            orte.setdefault(o.get("moebel", ""), set()).add(datei.stem)
+    return {n: f"(in {len(k)} Karten: {', '.join(sorted(k))})" for n, k in orte.items()}
+
+
+def katalogabweichungen(wurzel: Path, basis: str) -> list[Abweichung]:
+    """Geänderte Einträge in Möbelkatalog, Katalogkorrekturen und Tagesabläufen."""
+    aus: list[Abweichung] = []
+    nutzung: dict[str, str] | None = None
+    bereiche = ((str(MOEBEL), "katalog"), (str(KORREKTUREN), "katalog"))
+    for ordner, bereich in (*bereiche, (TAGESABLAEUFE, "tagesablauf")):
+        for pfad, kuerzel in sorted(geaenderte(wurzel, basis, ordner).items()):
+            if not pfad.endswith(".json"):
+                continue
+            alt = {} if kuerzel == "A" else json.loads(git(wurzel, "show", f"{basis}:{pfad}"))
+            neu = {} if kuerzel == "D" else json.loads((wurzel / pfad).read_text("utf-8"))
+            if isinstance(alt, list) or isinstance(neu, list):
+                alt, neu = ({str(x): 1 for x in d} for d in (alt, neu))
+            nutzung = kartennutzung(wurzel) if nutzung is None else nutzung
+            for huelle in ("moebel", "figuren", "eintraege"):
+                if huelle in alt or huelle in neu:
+                    alt, neu = alt.get(huelle, {}), neu.get(huelle, {})
+            aus += vergleiche_eintraege(bereich, alt, neu, nutzung)
+    return aus
+
+
 def bildnutzung(wurzel: Path) -> dict[str, list[str]]:
     """Dateiname eines Bilds → Möbelnamen, deren ``quelle`` darauf zeigt."""
     aus: dict[str, list[str]] = {}
@@ -220,14 +285,14 @@ def main(argumente: list[str] | None = None) -> int:
     if bool(a.privat) != bool(a.privatbasis):
         leser.error("--privat und --privatbasis gehören zusammen")
     wurzel = Path(git(Path.cwd(), "rev-parse", "--show-toplevel").strip())
-    alle = kartenabweichungen(wurzel, a.basis)
+    alle = kartenabweichungen(wurzel, a.basis) + katalogabweichungen(wurzel, a.basis)
     if a.privat:
         alle += bildabweichungen(wurzel, a.privat, a.privatbasis)
     liste = json.loads(a.gewollt.read_text("utf-8")) if a.gewollt else []
     offen = [x for x in alle if not ist_gewollt(x, liste)]
     for x in offen:
         print(f"{x.karte}: {x.teil} [{x.art}] {x.text}")
-    karten = len({x.karte for x in alle if x.karte != "bild"})
+    karten = len({x.karte for x in alle if x.karte not in SAMMELNAMEN})
     print(f"{len(alle)} Abweichungen in {karten} Karten, {len(offen)} nicht gewollt")
     return 1 if offen else 0
 

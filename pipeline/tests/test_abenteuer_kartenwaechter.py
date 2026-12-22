@@ -6,7 +6,11 @@ fällt es erst dem Autor beim Spielen auf.
 
 import copy
 
-from pipeline.abenteuer.kartenwaechter import ist_gewollt, vergleiche_karte
+from pipeline.abenteuer.kartenwaechter import (
+    ist_gewollt,
+    vergleiche_eintraege,
+    vergleiche_karte,
+)
 
 
 def karte() -> dict:
@@ -72,3 +76,14 @@ def test_gewollt_gilt_nur_fuer_die_genannte_art() -> None:
     assert not ist_gewollt(a, [regel])
     assert ist_gewollt(a, [regel | {"arten": ["groesse"]}])
     assert not ist_gewollt(a, [regel | {"arten": ["groesse"], "grund": ""}])
+
+
+def test_katalogsperre_und_groesse_nennen_die_karten() -> None:
+    """Die feine Sperre steht nur im Katalog (Probe 22.12.2026: in der Karte blieb sie unsichtbar)."""
+    alt = {"lampe": {"maske_fein": ["####"], "breite": 16}}
+    neu = {"lampe": {"maske_fein": ["...."], "breite": 24}}
+    aus = vergleiche_eintraege("katalog", alt, neu, {"lampe": "(in 3 Karten: a, b, c)"})
+    assert [(a.art, a.text) for a in aus] == [
+        ("groesse", "breite (in 3 Karten: a, b, c)"),
+        ("sperre", "maske_fein (in 3 Karten: a, b, c)"),
+    ]

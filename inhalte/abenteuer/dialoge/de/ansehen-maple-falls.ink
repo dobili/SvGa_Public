@@ -32,6 +32,8 @@ VAR ersteLektionBesprochen = false
 VAR angesehenTischPizzakarton = false
 VAR angesehenKreidebrett = false
 VAR lilyGeholfen = false
+// Aus maple-falls-aussen.ink: Seit Lily neu gemalt hat, sind es acht Felder je Reihe, nicht neun.
+VAR lilyKreideGesehen = false
 VAR angesehenBildschirmPult = false
 VAR nadelCedarCreek = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -84,7 +86,7 @@ VAR abschiedGesehen = false
 {
 - lilyGeholfen:
     Neben dem Kreidebrett ist ein L gemalt, dann noch eins und noch eins, bis zur Ecke. Weiß, schwarz, weiß, schwarz. #sprecher:erzaehler
-    {not angesehenKreidebrett and not abschiedGesehen:
+    {not angesehenKreidebrett and not abschiedGesehen and not lilyKreideGesehen:
         ~ angesehenKreidebrett = true
         Neun Felder in einer Reihe. Sie wird es merken, wenn sie so weit ist. #sprecher:ambrose #stimmung:lacht
         Der Springer zuerst. #sprecher:ambrose #stimmung:lacht

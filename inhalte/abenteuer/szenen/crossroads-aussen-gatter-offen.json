@@ -1416,7 +1416,7 @@
       "feld": [20, 27],
       "eigenschaften": {
         "tun": "malt mit Kreide ein Brett auf den Asphalt",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "18,27",
         "bis": "24,27",
         "sagt": "statist.crossroads.aussen.kreidekind"

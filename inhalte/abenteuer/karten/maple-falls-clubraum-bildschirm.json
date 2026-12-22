@@ -1513,7 +1513,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "kinder"
       },
       {
        "name": "sagt",
@@ -1630,6 +1630,11 @@
        "value": "20,8"
       },
       {
+       "name": "wann",
+       "type": "string",
+       "value": "tag"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "sitzt bei Carla am Brett und zählt Angreifer"
@@ -1661,6 +1666,11 @@
        "name": "bis",
        "type": "string",
        "value": "19,9"
+      },
+      {
+       "name": "wann",
+       "type": "string",
+       "value": "tag"
       },
       {
        "name": "tun",

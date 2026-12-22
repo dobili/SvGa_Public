@@ -204,7 +204,7 @@
       "feld": [1, 8],
       "eigenschaften": {
         "tun": "sitzt Theo gegenüber und stellt ihm eine Falle",
-        "wann": "tag",
+        "wann": "kinder",
         "sagt": "statist.siliconBay.kellerclub.maedchenZopf",
         "rolle": "kind",
         "sitzt": "rechts"
@@ -216,7 +216,7 @@
       "feld": [1, 11],
       "eigenschaften": {
         "tun": "sitzt am Brett und zählt an den Fingern",
-        "wann": "tag",
+        "wann": "kinder",
         "sagt": "statist.siliconBay.kellerclub.jungeLatzhose",
         "rolle": "kind",
         "sitzt": "rechts"
@@ -228,7 +228,7 @@
       "feld": [4, 11],
       "eigenschaften": {
         "tun": "sitzt am Brett und wartet auf den Zug",
-        "wann": "tag",
+        "wann": "kinder",
         "rolle": "kind",
         "sitzt": "links"
       }
@@ -239,7 +239,7 @@
       "feld": [6, 11],
       "eigenschaften": {
         "tun": "sitzt am Brett und hält einen Springer in der Hand",
-        "wann": "tag",
+        "wann": "kinder",
         "sagt": "statist.siliconBay.kellerclub.maedchenBrille",
         "rolle": "kind",
         "sitzt": "rechts"
@@ -251,7 +251,7 @@
       "feld": [9, 11],
       "eigenschaften": {
         "tun": "sitzt am Brett und kichert",
-        "wann": "tag",
+        "wann": "kinder",
         "rolle": "kind",
         "sitzt": "links"
       }

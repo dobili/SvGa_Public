@@ -270,11 +270,11 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
 ~ revancheSummitCity = false
 // Revanche um eine bessere Nadel: nur Wards Satz, nicht noch einmal die ganze Nadelszene mit Juno.
 {clubkampfSummitCityNadel > 0:
-    ~ clubkampfSummitCityNadel = nadelSummitCity
     Eine bessere Nadel. Bis zum letzten Bauern, wie versprochen. #sprecher:ward #stimmung:neutral
+    ~ clubkampfSummitCityNadel = nadelSummitCity
     -> END
 }
-~ clubkampfSummitCityNadel = nadelSummitCity
+// Der Merker kommt erst ganz am Ende (ward_nadel_ende): {rivale} klatscht noch und bleibt so lange stehen.
 {ausgangSummitCityClubkampf == "remis":
     Remis. Bis zum letzten Bauern. #sprecher:ward #stimmung:neutral
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward bleibt im Sessel.
@@ -311,7 +311,7 @@ Ich hab eine Seite frei gelassen! #sprecher:juno #stimmung:froh
 // Hauptweg (11.12.2026): Juno plant die Reise zur Meisterschaft im Tagebuch, die Strecke hat Mama ihr gesagt.
 Die nächste ist für die Meisterschaft! Mama sagt, morgen geht es hinunter zum Geysirbecken und dann nach Crossroads. #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
-{abschiedGesehen: -> END}
+{abschiedGesehen: -> ward_nadel_ende}
 * [„Es war keine schöne Partie.“]
 // Spieltest Akt 4 (Bündel B, 8.12.2026): Nach einem Sieg in zehn Zügen (Ward stellte die Dame
 // ein) lobte Ambrose eine makellose Partie. Kurze Partien bekommen jetzt eigene Sätze.
@@ -320,11 +320,15 @@ Sie war makellos. #sprecher:ambrose #stimmung:laechelt
 Fast. Ein, zwei Züge waren ungenau. #sprecher:ambrose #stimmung:froh
 Aber sie war schön. Ich wusste nicht, dass etwas so Stilles schön sein kann. #sprecher:ambrose #stimmung:froh
 Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
--> END
+-> ward_nadel_ende
 
 === ward_kurze_partie ===
 Kurz war sie. Sie hat sich einmal verrechnet, und du hast es gesehen. #sprecher:ambrose #stimmung:laechelt
 Das ist nicht wenig. Gegen sie sieht man so etwas einmal im Jahr. #sprecher:ambrose #stimmung:froh
+-> ward_nadel_ende
+
+=== ward_nadel_ende ===
+~ clubkampfSummitCityNadel = nadelSummitCity
 -> END
 
 === ward_alltag ===

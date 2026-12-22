@@ -1,0 +1,218 @@
+[
+  {
+    "fund": "5 Zwillinge drinnen",
+    "knoten": "cedar-creek-bibliothek.zwillinge",
+    "sagt": ["flüstern um die Wette"],
+    "sagt_nicht": ["draußen"]
+  },
+  {
+    "fund": "8 Diner nach Mamas Partie",
+    "knoten": "maple-falls-wohnzimmer.mutter",
+    "vars": {
+      "ankunftGesehen": true,
+      "joGetroffen": true,
+      "mamaSpielt": true,
+      "abschiedGesehen": true,
+      "nadelRiverton": 1,
+      "ankunftIronwoodGesehen": true,
+      "fotoGefunden": true,
+      "mamaFotoGesehen": true,
+      "mamaInKantine": true,
+      "ersteLektionBesprochen": true,
+      "ersterAbendGesehen": true,
+      "aufbruchGesehen": true
+    },
+    "sagt_nicht": ["Diner?"]
+  },
+  {
+    "fund": "9 Bank vor der Rückgabe",
+    "knoten": "maple-falls-park.parkbank",
+    "vars": {
+      "abernathyGetroffen": true,
+      "parkbankBrettGefunden": true,
+      "parkbankRaetselBestanden": true
+    },
+    "sagt": ["eingesteckt"],
+    "sagt_nicht": ["hat sein Brett wieder"]
+  },
+  {
+    "fund": "9 Bank nach der Rückgabe",
+    "knoten": "maple-falls-park.parkbank",
+    "vars": {
+      "abernathyGetroffen": true,
+      "parkbankBrettGefunden": true,
+      "parkbankRaetselBestanden": true,
+      "abernathyBrief": true
+    },
+    "sagt": ["hat sein Brett wieder"]
+  },
+  {
+    "fund": "11 Carla vor Juno",
+    "knoten": "maple-falls-aussen.carla",
+    "sagt": ["ein paar Jahre älter als du"],
+    "sagt_nicht": ["älter als Juno"]
+  },
+  {
+    "fund": "11 Carla nach Juno",
+    "knoten": "maple-falls-aussen.carla",
+    "vars": {
+      "junoGetroffen": true
+    },
+    "sagt": ["älter als Juno, und schraubt"]
+  },
+  {
+    "fund": "12 Carla im Club",
+    "knoten": "maple-falls-aussen.carla",
+    "vars": {
+      "nadelIronwood": 1
+    },
+    "sagt_nicht": ["wartet auf die Kinder"]
+  },
+  {
+    "fund": "13a Zedernwald allein",
+    "knoten": "cedar-creek-aussen.zedernwald",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "aufbruchRivertonGesehen": true,
+      "junoHeimGesehen": true
+    },
+    "sagt": ["Waldweg"],
+    "sagt_nicht": ["Juno"]
+  },
+  {
+    "fund": "13a Zedernwald mit Juno",
+    "knoten": "cedar-creek-aussen.zedernwald",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "aufbruchRivertonGesehen": true,
+      "begleiter": "juno"
+    },
+    "sagt": ["Juno läuft schon"]
+  },
+  {
+    "fund": "13b Schild allein",
+    "knoten": "weg-maple-cedar.schild_cedar",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "abschiedGesehen": true,
+      "ankunftRivertonGesehen": true
+    },
+    "sagt": ["Hier wird es still"],
+    "sagt_nicht": ["Juno"]
+  },
+  {
+    "fund": "13b Schild mit Juno",
+    "knoten": "weg-maple-cedar.schild_cedar",
+    "vars": {
+      "begleiter": "juno"
+    },
+    "sagt": ["Selbst Juno redet leiser"]
+  },
+  {
+    "fund": "13c Tafel allein",
+    "knoten": "weg-maple-cedar.tafel",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "abschiedGesehen": true,
+      "ankunftRivertonGesehen": true,
+      "nadelCedarCreek": 1
+    },
+    "sagt_nicht": ["Das macht Mr. Pratt"]
+  },
+  {
+    "fund": "13d Fährstein nach dem Abschied",
+    "knoten": "weg-maple-cedar.faehrstein",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "abschiedGesehen": true,
+      "ankunftRivertonGesehen": true,
+      "nadelCedarCreek": 1
+    },
+    "sagt": ["Mein Großvater"],
+    "sagt_nicht": ["Hier ist es schöner", "Juno"]
+  },
+  {
+    "fund": "13d Fährstein mit Juno",
+    "knoten": "weg-maple-cedar.faehrstein",
+    "vars": {
+      "begleiter": "juno"
+    },
+    "sagt": ["Hier ist es schöner", "Juno hat nichts gehört"]
+  },
+  {
+    "fund": "13e Ada allein",
+    "knoten": "weg-maple-cedar.ada",
+    "vars": {
+      "endeAkt1Gesehen": true,
+      "abschiedGesehen": true,
+      "ankunftRivertonGesehen": true
+    },
+    "sagt": ["wenn du gehst"],
+    "sagt_nicht": ["wenn ihr geht"]
+  },
+  {
+    "fund": "14 Rat vor Sams Partie",
+    "knoten": "maple-falls-dachboden.ambrose_rat",
+    "vars": {
+      "clubBeigetreten": true,
+      "reiheSamBestanden": true,
+      "reiheJunoBestanden": true
+    },
+    "sagt": ["Erst der Junge"],
+    "sagt_nicht": ["Die Trainerin wartet"]
+  },
+  {
+    "fund": "14 Rat nach Sams Partie",
+    "knoten": "maple-falls-dachboden.ambrose_rat",
+    "vars": {
+      "clubBeigetreten": true,
+      "reiheSamBestanden": true,
+      "reiheJunoBestanden": true,
+      "siegeMapleFallsSamPartie": 1
+    },
+    "sagt": ["Die Trainerin wartet"]
+  },
+  {
+    "fund": "15 Bus am Freitag",
+    "knoten": "maple-falls-park.bushaltestelle",
+    "vars": {
+      "aufbruchGesehen": true,
+      "ankunftCedarCreekGesehen": true
+    },
+    "sagt": ["nur samstags"],
+    "sagt_nicht": ["biegt gerade um die Ecke"]
+  },
+  {
+    "fund": "15 Bus am Samstag",
+    "knoten": "maple-falls-park.bushaltestelle",
+    "vars": {
+      "aufbruchGesehen": true,
+      "ankunftCedarCreekGesehen": true,
+      "nachtImLesesaal": true
+    },
+    "sagt": ["biegt gerade um die Ecke"]
+  },
+  {
+    "fund": "17 Ambrose an der Haltestelle",
+    "knoten": "cedar-creek-aussen.victor_weg",
+    "sagt_nicht": ["Weg zum Steg"]
+  },
+  {
+    "fund": "19 Carla zum zweiten Mal",
+    "knoten": "maple-falls-aussen.carla",
+    "vars": {
+      "nadelMapleFalls": 1,
+      "carlaBGesehen": true
+    },
+    "sagt_nicht": ["Wie war der Clubkampf"]
+  },
+  {
+    "fund": "19 Mrs. Calloway zum zweiten Mal",
+    "knoten": "maple-falls-aussen.calloway",
+    "vars": {
+      "nadelMapleFalls": 1,
+      "callowayBGesehen": true
+    },
+    "sagt_nicht": ["eine Nadel abgenommen"]
+  }
+]

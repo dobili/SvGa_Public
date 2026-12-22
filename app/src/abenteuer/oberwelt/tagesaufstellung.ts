@@ -20,6 +20,7 @@ import {
   type Tagesablaeufe,
 } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { nachtsheim } from "../regeln/nachtsheim";
 import { zielangabe, zielangaben } from "./zielsuche";
 
 let vorrat: Promise<Tagesablaeufe> | null = null;
@@ -44,20 +45,21 @@ export function geladeneAblaeufe(): Tagesablaeufe | null {
 
 /** Wen die Geschichte auf einer Karte festhält, fernhält oder fortgeschickt hat (Regel 1). */
 export type Geschichtslage = Required<
-  Pick<Aufstellung, "zuordnung" | "fest" | "anderswo" | "fort">
+  Pick<Aufstellung, "zuordnung" | "fest" | "anderswo" | "fehlt" | "fort">
 >;
 
 /**
- * Die Lage der Geschichte für eine Karte des Orts, ohne sie zu laden: für die Aufstellung
+ * Die Lage der Geschichte für eine Karte des Orts zur Stunde, ohne sie zu laden: für die Aufstellung
  * (nachUhr) und die leuchtenden Fenster (fensterwache.ts), damit beide dasselbe sagen.
  */
 export function geschichtslage(
   kennung: string,
-  ort: Pick<Ortdaten, "figuren">,
+  ort: Pick<Ortdaten, "kennung" | "figuren">,
   stand: Abenteuerstand,
   daten: Spieldaten,
   variablen: Readonly<Record<string, unknown>>,
   ablaeufe: Tagesablaeufe,
+  stunde: number,
 ): Geschichtslage {
   const zuordnung = personenDerFiguren(ort.figuren, ablaeufe);
   // Regel 1: Ziele laufender und nächster Schritte und der erste Schritt jeder noch nicht begonnenen
@@ -72,12 +74,15 @@ export function geschichtslage(
     ),
   );
   const fest = festgehaltene(ort.figuren, zuordnung, ziele, variablen, ablaeufe);
+  // Nachts nach Hause (Befund N6, 22.12.2026): Das `wenn` der Szene hält diese Personen nicht mehr.
+  const heim = nachtsheim(ort, zuordnung, ziele, variablen, ablaeufe, stunde);
+  for (const p of heim.frei) fest.delete(p);
   // Ortsgebunden festgehalten (fest_auf): hier fest, anderswo nicht da (12.12.2026, Musikhaus-Saal).
   const gebunden = festAuf(ablaeufe, kennung, variablen);
   for (const p of gebunden.hier) fest.add(p);
   for (const p of gebunden.anderswo) fest.delete(p);
   const fort = fortgeschickte(ort.figuren, zuordnung, variablen);
-  return { zuordnung, fest, anderswo: gebunden.anderswo, fort };
+  return { zuordnung, fest, anderswo: gebunden.anderswo, fehlt: heim.fehlt, fort };
 }
 
 /**
@@ -97,7 +102,7 @@ export function nachUhr<T extends object>(
   ablaeufe: Tagesablaeufe,
   stunde: number = stundeJetzt(stand),
 ): T {
-  const lage = geschichtslage(kennung, ort, stand, daten, variablen, ablaeufe);
+  const lage = geschichtslage(kennung, ort, stand, daten, variablen, ablaeufe, stunde);
   return nachTagesablauf(karte, {
     karte: kennung,
     stunde,

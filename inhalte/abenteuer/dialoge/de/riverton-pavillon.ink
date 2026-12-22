@@ -153,7 +153,7 @@ Sonntag ist das letzte Spiel. Bist du so weit? #sprecher:slick #stimmung:nachden
     ~ sonntagRivertonGesehen = true
     Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
-Trotzdem sind alle gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu. #sprecher:erzaehler
+Trotzdem sind alle gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu. #sprecher:erzaehler #gehe:popsPavillon>14,20;harlanPavillon>11,20;albescuPavillon>15,20
 Slick wartet in der Mitte des Pavillons, am großen Bodenbrett. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler #schwenk:slick
 Er redet kaum. #sprecher:erzaehler
 Blitz? Drei Minuten. #sprecher:slick #stimmung:laechelt

@@ -104,8 +104,9 @@ VAR ablauf = "szene"
 // Spieltest Akt 1 (7.12.2026, Bündel 3): Der Club nach der Schule stand bis zum Heimweg auf 7 Uhr morgens.
 // Stundenbrücke H1 (Zeitbrücken, 9.12.2026): Vom Morgen bis nach der letzten Stunde vergeht der
 // Schulvormittag. Juno bittet {held} per Zettel in Raum 12 (der Club), erzählt als kurze Szene.
-In Mathe schiebt dir Juno einen Zettel zu: ein Schachbrett aus Kästchen, darunter „Raum 12! Nach der letzten Stunde!!“. In der großen Pause zeigt sie dir den Weg, zweimal. #sprecher:erzaehler
-Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:tag
+In Mathe schiebt dir Juno einen Zettel zu: ein Schachbrett aus Kästchen, darunter „Raum 12! Nach der letzten Stunde!!“. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+In der großen Pause zeigt sie dir den Weg. Zweimal, falls du ihn vergisst. #sprecher:erzaehler
+Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:14 #szenenbild:aus
 Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZaehlen
 // Auftritt (26.11.2026): Juno kommt mit {held} herein; bis hierher wartet sie unsichtbar in der Tür
 // (orte.json, junoClub auftritt.wartet „nicht clubBeigetreten“), sonst käme sie erst nach dem Gespräch.
@@ -668,7 +669,7 @@ Während die anderen einpacken, holst du das Brett aus der Tasche und legst es a
 // tagebuch.eintrag.besserWerden, „Ich will besser werden.“).
 // Plausibilität Akt 1 (11.12.2026): Den Plan „Freitag zu Fuß, Nacht in der Bibliothek“ nannte bisher
 // erst {held} zu Hause (maple-falls-wohnzimmer.aufbruch). Juno schlägt ihn hier vor, auf dem Hauptweg.
-- Samstag spielen wir in Cedar Creek. Die Vorhut geht immer schon Freitag, zu Fuß, und schläft in der Bibliothek. #sprecher:juno #stimmung:froh #schwenk:junoClub
+- Samstag spielen wir in Cedar Creek. Freitag haben wir frei. Die Vorhut geht dann immer schon los, zu Fuß, und schläft in der Bibliothek. #sprecher:juno #stimmung:froh #schwenk:junoClub
 Kommst du mit? Ich kenn den Weg. #sprecher:juno #stimmung:laechelt
 Juno hat das Clubtagebuch für dich liegen lassen, aufgeschlagen bei deiner Seite. Du schlägst eine neue auf. #sprecher:erzaehler #musik:aus
 In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch #schwenk:held

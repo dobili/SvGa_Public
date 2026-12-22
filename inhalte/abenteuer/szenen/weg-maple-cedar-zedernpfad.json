@@ -2866,7 +2866,7 @@
       "feld": [164, 18],
       "eigenschaften": {
         "tun": "sammeln Zapfen in einen Eimer",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "161,18",
         "bis": "168,18"
       }
@@ -2877,7 +2877,7 @@
       "feld": [167, 19],
       "eigenschaften": {
         "tun": "sammelt Zapfen in den Eimer",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "166,19",
         "bis": "169,19"
       }

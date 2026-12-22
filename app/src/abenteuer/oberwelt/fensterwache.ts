@@ -5,7 +5,8 @@
  * Regel: Ein Raum ist wach, wenn man beim Betreten jemanden Waches anträfe. Dieselben Quellen wie
  * die Aufstellung der Figuren (tagesaufstellung.ts): der Tagesablauf zur Stunde, und die Geschichte
  * geht vor (Mama bleibt am ersten Abend auf, auch wenn sie sonst schliefe). Wer schläft oder
- * liegt, zählt nicht; Statisten auch nicht. Juno und andere ohne Tagesablauf zählen nicht: Sie
+ * liegt, zählt nicht; wer nachts nur „zu Hause“ ist, ohne auf einer Karte zu stehen (Kinder,
+ * regeln/nachtsheim.ts), auch nicht; Statisten auch nicht. Juno und andere ohne Tagesablauf zählen nicht: Sie
  * stehen zu jeder Stunde an ihrem Platz, das Schulhaus leuchtete sonst die ganze Nacht.
  * Welche Räume und Personen zu einem Haus gehören, steht in fensterglas.json (`aussen`).
  * Rolle im Gesamtbild: ergänzt das Licht (toenung.ts, `wach`) für glasschicht.ts, gerufen von
@@ -37,7 +38,10 @@ const LIEGT = "liegt";
 type Variablen = Readonly<Record<string, unknown>>;
 
 /** Alles, wonach sich die Wache richtet. */
-export interface Wachlage extends Pick<Geschichtslage, "zuordnung" | "fest" | "anderswo" | "fort"> {
+export interface Wachlage extends Pick<
+  Geschichtslage,
+  "zuordnung" | "fest" | "anderswo" | "fehlt" | "fort"
+> {
   readonly figuren: readonly Ortsfigur[];
   readonly ablaeufe: Tagesablaeufe;
   readonly variablen: Variablen;
@@ -52,13 +56,14 @@ export function istWach(r: Fensterraum, l: Wachlage): boolean {
   const nachUhr = Object.entries(l.ablaeufe.figuren).some(([person, ablauf]) => {
     if (l.fest.has(person) || l.anderswo.has(person) || l.fort.has(person)) return false;
     const block = blockZur(ablauf, l.stunde, l.variablen);
-    return block?.karte === r.raum && block.art !== SCHLAF && block.tut !== LIEGT;
+    if (!block?.feld || block.karte !== r.raum) return false; // zu Hause, aber auf keiner Karte
+    return block.art !== SCHLAF && block.tut !== LIEGT;
   });
   if (nachUhr) return true;
   return l.figuren.some((f) => {
     const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
     const person = l.zuordnung.get(name);
-    if (!r.personen.includes(name) || !person) return false;
+    if (!r.personen.includes(name) || !person || l.fehlt.has(name)) return false;
     const steht = f.wenn === undefined || erfuellt(f.wenn, l.variablen);
     return l.fest.has(person) && !l.anderswo.has(person) && steht && !schlaeft(person, l);
   });
@@ -93,7 +98,7 @@ export function mitWache(licht: Licht, w: Wachwelt, stand: Abenteuerstand): Lich
   const variablen = stand.dialogvariablen;
   const stunde = stundeJetzt(stand);
   const wach = raeume.filter((r) => {
-    const lage = geschichtslage(r.raum, w.ort, stand, w.daten, variablen, ablaeufe);
+    const lage = geschichtslage(r.raum, w.ort, stand, w.daten, variablen, ablaeufe, stunde);
     return istWach(r, { ...lage, figuren: w.ort.figuren, ablaeufe, variablen, stunde });
   });
   return { ...licht, wach: wach.map((r) => r.raum) };

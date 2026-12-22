@@ -100,8 +100,9 @@ VAR ablauf = "szene"
 === coach_erstes_treffen ===
 // Szene 5, zweiter Teil, nach dem Roman, Kapitel 5, und der Dialogprüfung (VM30 bis VM33).
 ~ clubBeigetreten = true
-In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. At the long break she shows you the way, twice. #sprecher:erzaehler
-After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:tag
+In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
+After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:14 #szenenbild:aus
 Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZaehlen
 // Auftritt (26.11.2026): Juno kommt mit {held} herein; bis hierher wartet sie unsichtbar in der Tür
 // (orte.json, junoClub auftritt.wartet „nicht clubBeigetreten“), sonst käme sie erst nach dem Gespräch.
@@ -664,7 +665,7 @@ While the others pack up, you take the board out of your bag and lay it on a des
 // tagebuch.eintrag.besserWerden, „Ich will besser werden.“).
 // Plausibilität Akt 1 (11.12.2026): Den Plan „Freitag zu Fuß, Nacht in der Bibliothek“ nannte bisher
 // erst {held} zu Hause (maple-falls-wohnzimmer.aufbruch). Juno schlägt ihn hier vor, auf dem Hauptweg.
-- Saturday we play in Cedar Creek. The advance party always goes on Friday, on foot, and sleeps in the library. #sprecher:juno #stimmung:froh #schwenk:junoClub
+- Saturday we play in Cedar Creek. We have Friday off. The advance party always sets out then, on foot, and sleeps in the library. #sprecher:juno #stimmung:froh #schwenk:junoClub
 Are you coming? I know the way. #sprecher:juno #stimmung:laechelt
 Juno left the club journal out for you, open at your page. You turn to a new one. #sprecher:erzaehler #musik:aus
 In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch #schwenk:held

@@ -18,6 +18,8 @@ EXTERNAL gibFund(kennung)
 
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR endeAkt1Gesehen = false
+// Aus cedar-creek-bibliothek.ink: die Nacht vor dem Auswärtsspiel, danach ist Samstag.
+VAR nachtImLesesaal = false
 VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
 VAR ankunftSummitGesehen = false
@@ -148,6 +150,9 @@ There's a pawn missing. #sprecher:ambrose #stimmung:lacht
     -> END
 - not parkbankBrettGefunden: -> parkbank_fund
 - not parkbankRaetselBestanden: -> parkbank_raetsel
+- not abernathyBrief:
+    The bench is empty. You have the green board in your backpack, for Mr. Abernathy. #sprecher:erzaehler
+    -> END
 - else:
     Nothing lies on the bench any more. Mr. Abernathy has his board back. #sprecher:erzaehler
     -> END
@@ -367,6 +372,11 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     A note on the timetable: “Mr. Kettering only drives to Cedar Creek on Saturdays.” #sprecher:erzaehler
     {begleiter == "juno":Juno is already with you. On foot, along the river.|Juno is waiting on the country road. On foot, along the river.} #sprecher:erzaehler
     -> END
+// Probelauf Akt 1 (22.12.2026): Am Freitag nach der ersten Ankunft zurückgelaufen, fuhr der Bus doch.
+- not (nachtImLesesaal or endeAkt1Gesehen):
+    A note on the timetable: “Mr. Kettering only drives to Cedar Creek on Saturdays.” #sprecher:erzaehler
+    Today is Friday. The way back is on foot again, along the river. #sprecher:erzaehler
+    -> END
 - else:
     The bus to Cedar Creek is just turning the corner to the stop. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 }
@@ -378,6 +388,10 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
         You get on. #sprecher:erzaehler #fahrzeug:bus>abfahrt:held
     }
     The bus pulls away, along the country road to Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
+    {not junoSchonDa() and junoDabei():
+        At the corner Juno waves her backpack, and the bus stops once more. #sprecher:erzaehler
+        ~ junoEinholenErzaehlt = true
+    }
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 * [Not now]
@@ -422,9 +436,9 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {not junoSchonDa() and junoDabei() and not junoEinholenErzaehlt:
         ~ junoEinholenErzaehlt = true
         {tageszeit == "nacht":
-            At the town sign Juno catches up with you, out of breath. She won't let you walk alone in the dark. #sprecher:erzaehler
+            At the edge of the park Juno catches up with you, out of breath. She won't let you walk alone in the dark. #sprecher:erzaehler
         - else:
-            At the town sign Juno catches up with you, her backpack on. #sprecher:erzaehler
+            At the edge of the park Juno catches up with you, her backpack on. #sprecher:erzaehler
         }
     }
     The country road to Cedar Creek. You{junoDabei(): both} already know the way. #sprecher:erzaehler
@@ -438,7 +452,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {not landstrasseMitJuno: Juno walks beside you, backpack on her back. Two hours, along the river. #sprecher:erzaehler}
     ~ landstrasseMitJuno = true
 - else:
-    Juno is waiting at the town sign. Two hours, along the river. #sprecher:erzaehler
+    Juno is already waiting where the country road begins. Two hours, along the river. #sprecher:erzaehler
     There you are! I brought cookies. #sprecher:juno #stimmung:froh
     ~ begleiter = "juno"
     ~ landstrasseMitJuno = true

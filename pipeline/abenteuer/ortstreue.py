@@ -57,6 +57,7 @@ from pipeline.abenteuer.ortstreue_woerter import (
     PHASEN,
     ZEITWOERTER,
     Ortswort,
+    feierabend_zu_frueh,
     ortswoerter,
     phase,
 )
@@ -154,23 +155,23 @@ def phasen_des_blocks(block: dict) -> list[str]:
     return [p for p, _ in PHASEN if p in gefunden]
 
 
-def _dinge_nahe(szene: dict, katalog: dict, feld: list[int]) -> str:
-    """Kennzeichen (Möbelkennung, Bildquelle, Art, Auslösername, Boden) im UMKREIS um das Feld."""
+def _dinge_nahe(szene: dict, katalog: dict, feld: list[int], umkreis: int = UMKREIS) -> str:
+    """Kennzeichen (Möbelkennung, Bildquelle, Art, Auslösername, Boden) im Umkreis um das Feld."""
     px, py = feld
     teile = []
     for objekt in szene.get("objekte", []):
         if objekt.get("feld") and any(
-            max(abs(x - px), abs(y - py)) <= UMKREIS for x, y in _belegte_felder(objekt, katalog)
+            max(abs(x - px), abs(y - py)) <= umkreis for x, y in _belegte_felder(objekt, katalog)
         ):
             eintrag = katalog.get(objekt.get("moebel", ""), {})
             teile.append(f"{objekt.get('moebel', '')} {eintrag.get('quelle', '')} {eintrag.get('art', '')}")
     for ausloeser in szene.get("ausloeser", []):
         x, y = ausloeser.get("feld", (-99, -99))
-        if max(abs(x - px), abs(y - py)) <= UMKREIS:
+        if max(abs(x - px), abs(y - py)) <= umkreis:
             teile.append(f"Auslöser {ausloeser['name']}")
     raster, boeden = szene.get("raster") or [], szene.get("boeden") or {}
-    for y in range(py - UMKREIS, py + UMKREIS + 1):
-        for x in range(px - UMKREIS, px + UMKREIS + 1):
+    for y in range(py - umkreis, py + umkreis + 1):
+        for x in range(px - umkreis, px + umkreis + 1):
             if 0 <= y < len(raster) and 0 <= x < len(raster[y]):
                 teile.append(f"Boden {boeden.get(raster[y][x], '')}")
     return " ".join(teile)
@@ -182,7 +183,7 @@ def erfuellt(wort: Ortswort, karte: str, szene: dict, katalog: dict, feld: list[
         return True
     if wort.art and szene.get("art", "aussen") == wort.art:
         return True
-    return bool(wort.dinge and wort.dinge.search(_dinge_nahe(szene, katalog, feld)))
+    return bool(wort.dinge and wort.dinge.search(_dinge_nahe(szene, katalog, feld, wort.umkreis or UMKREIS)))
 
 
 def _text(zeile_text: str, werte: dict) -> str:
@@ -325,6 +326,10 @@ def blockfunde(welt: Welt, dialoge: Dialoge, person: str, block: dict) -> list[F
             for name, muster, passend in ZEITWOERTER if zeile.knoten not in erzaehlte_zeit else ():
                 if muster.search(text) and tageszeit not in passend:
                     funde.append(Fund("zeit", person, stelle, zeile.nummer, text, f"{lage}: {name}"))
+            if ist_abseits(zeile.knoten) and feierabend_zu_frueh(
+                text, welt.ablauf[person].get("bloecke", []), block
+            ):
+                funde.append(Fund("zeit", person, stelle, zeile.nummer, text, f"{lage}: Arbeit folgt noch"))
     return funde
 
 

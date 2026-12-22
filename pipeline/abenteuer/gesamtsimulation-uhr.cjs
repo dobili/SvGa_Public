@@ -31,6 +31,8 @@ const PHASEN = [
   ["abend", 18],
   ["nacht", 21],
 ];
+/** Nacht der Kinder und aller mit `nachts_heim`, wie NACHT in regeln/nachtsheim.ts. */
+const NACHT = { von: 21, bis: 7 };
 /** Kachelgröße der Karten in Pixeln (Tiled-Koordinaten in Felder), wie KACHEL in tagesablauf.ts. */
 const KACHEL = 16;
 /** Abstand zum Szenenfeld, der noch „am Platz“ gilt, wie NAH_AM_PLATZ in regeln/ortstreue.ts. */
@@ -146,8 +148,35 @@ function zielobjekte(welt, st, gilt) {
     if (e.art === "partie") ziele.add(name(u.gegner[e.begegnung]));
     for (const n of u.dialogfiguren[e.knoten] || []) ziele.add(n);
   }
-  if (laufend.length === 0) for (const z of LUECKENZIELE) ziele.add(z);
+  // Wie oberwelt/wasjetzt.ts nur bis zum Beitritt zum Schachteam; danach stünde Juno in jeder Lücke
+  // zwischen zwei Quests vor der Schule und im Club zugleich fest.
+  if (laufend.length === 0 && !st.vars.clubBeigetreten)
+    for (const z of LUECKENZIELE) ziele.add(z);
   return ziele;
+}
+
+/**
+ * Nachts nach Hause wie nachtsheim in regeln/nachtsheim.ts (Befund N6, 22.12.2026): Personen, die
+ * das `wenn` der Szene von 21 bis 7 Uhr nicht hält (frei), und Objekte, die dann fehlen (fehlt).
+ */
+function nachtsHeim(u, st, ort, ziele, gilt) {
+  const frei = new Set();
+  const fehlt = new Set();
+  if (!imBlock(NACHT, st.stunde)) return { frei, fehlt };
+  const person = (name) => u.person[`${ort.kennung}.${name}`];
+  const gebraucht = new Set([...ziele].map((z) => person(z) || z));
+  for (const f of ort.figuren) {
+    const regel = f.nachts_heim;
+    if (!regel || (f.wenn && !gilt(st, f.wenn))) continue;
+    if (regel !== true && !gilt(st, regel)) continue;
+    const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
+    const p = person(name);
+    if (gebraucht.has(p || name)) continue;
+    const ablauf = p && u.ablaeufe[p];
+    if (ablauf?.ort === ort.kennung && ablauf.bloecke) frei.add(p);
+    else fehlt.add(name);
+  }
+  return { frei, fehlt };
 }
 
 /**
@@ -163,7 +192,8 @@ function nachUhr(welt, st, karte, objekte, gilt) {
     o.typ === "figur" &&
     u.ablaeufe[u.person[`${ort.kennung}.${o.name}`]]?.ort === ort.kennung;
   // Niemand mit Ablauf kann hier stehen oder hinkommen: nichts zu tun (spart die Zielsuche).
-  if (!u.aufKarte[karte] && !objekte.some(heimisch)) return objekte;
+  const nachtig = ort.figuren.some((f) => f.nachts_heim);
+  if (!u.aufKarte[karte] && !nachtig && !objekte.some(heimisch)) return objekte;
   const ziele = zielobjekte(welt, st, gilt);
   const fest = new Set();
   // Von der Geschichte fortgeschickt: alle Figuren der Person hier mit `wenn`, keines gilt
@@ -180,6 +210,8 @@ function nachUhr(welt, st, karte, objekte, gilt) {
     if (festWenn && gilt(st, festWenn)) fest.add(p);
     if (p) sichtbar.set(p, sichtbar.get(p) || !f.wenn || gilt(st, f.wenn));
   }
+  const heim = nachtsHeim(u, st, ort, ziele, gilt);
+  for (const p of heim.frei) fest.delete(p);
   const fort = new Set([...sichtbar].filter(([, da]) => !da).map(([p]) => p));
   // fest_auf (12.12.2026, wie festAuf in regeln/tagesablauf.ts): hier fest, anderswo nicht da.
   const anderswo = new Set();
@@ -192,7 +224,9 @@ function nachUhr(welt, st, karte, objekte, gilt) {
     }
   }
   const woanders = (o) =>
-    o.typ === "figur" && anderswo.has(u.person[`${ort.kennung}.${o.name}`]);
+    o.typ === "figur" &&
+    (heim.fehlt.has(o.name) ||
+      anderswo.has(u.person[`${ort.kennung}.${o.name}`]));
   const beweglich = (o) => {
     const p = o.typ === "figur" && u.person[`${ort.kennung}.${o.name}`];
     // Nur im Heimatort zählt die Uhr; anderswo stellt die Geschichte (Mama in Ironwood).

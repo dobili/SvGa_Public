@@ -221,6 +221,18 @@ describe("Tiere", () => {
     expect(b.x).toBeCloseTo(10);
   });
 
+  it("folgen im Revier: der Hund kommt am Gehweg mit, aber nie auf die Fahrbahn (N5)", () => {
+    const v = { ...eintrag("tier", "folgen"), von: { x: 5, y: 5 }, bis: { x: 9, y: 5 } };
+    const nach = (revier: boolean) => {
+      const hund = neueBewegung({ x: 5, y: 5 });
+      laufe(hund, { ...v, revier }, 3, umgebung({ x: 8, y: 7 }));
+      return hund;
+    };
+    expect(nach(true).y).toBe(5);
+    expect(nach(true).x).toBeGreaterThan(5);
+    expect(nach(false).y).toBeGreaterThan(5);
+  });
+
   it("folgen: läuft ein paar Kacheln nach und bleibt dann stehen", () => {
     const v = eintrag("tier", "folgen");
     const b = neueBewegung(v.feld);

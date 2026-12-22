@@ -12,6 +12,7 @@
  */
 import type { ComponentType } from "react";
 import { Abbildungssuche } from "../ui/bildschirme/Abbildungssuche";
+import { ErsteSchritte } from "../ui/bildschirme/ErsteSchritte";
 import { Lernpfad } from "../ui/bildschirme/Lernpfad";
 import { Herausforderung } from "../ui/komponenten/teilen/Herausforderung";
 import { ALBUM } from "../ui/komponenten/fundstuecke/album";
@@ -35,6 +36,7 @@ import { Kapiteltest } from "../ui/bildschirme/Kapiteltest";
 import { ANSICHT_KAPITELTEST } from "../ui/komponenten/kapiteltest/kapiteltestansicht";
 import { VariantenAbfrage } from "../ui/bildschirme/VariantenAbfrage";
 import { ANSICHT_VARIANTENKARTE, Variantenkarte } from "../ui/bildschirme/Variantenkarte";
+import { ERSTESCHRITTE } from "../training/ersteschritte/kursvorschlag";
 import { nachgeladen } from "./nachladen";
 import { ANSICHT_DRUCK } from "../druck/druckwahl";
 import {
@@ -85,6 +87,8 @@ export interface Zusatzansicht {
 export const ZUSATZANSICHTEN: readonly Zusatzansicht[] = [
   // P2 Lernpfad durchs Buch (ui/bildschirme/Lernpfad.tsx)
   { kennung: "lernpfad", Bildschirm: Lernpfad },
+  // Kurs am Brett für alle, die Schach gerade erst lernen (22.12.2026), Wert: Lektion.
+  { kennung: ERSTESCHRITTE, Bildschirm: ErsteSchritte },
   // P9: geteilte Aufgabe aus einem Link (ui/komponenten/teilen/Herausforderung.tsx).
   { kennung: "herausforderung", Bildschirm: Herausforderung },
   { kennung: ALBUM, Bildschirm: Fundstueckalbum },

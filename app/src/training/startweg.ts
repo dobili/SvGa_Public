@@ -1,6 +1,6 @@
 /**
- * Der Startweg des Lesers („Ich lese das Buch“, „Ich will spielen“, „Erst umsehen“) und wie er die
- * Reihenfolge der Vorschläge auf der Karte „Heute“ verschiebt.
+ * Der Startweg des Lesers („Ich lerne Schach gerade erst“, „Ich will spielen“, „Ich lese das Buch“,
+ * „Erst umsehen“) und wie er die Reihenfolge der Vorschläge auf der Karte „Heute“ verschiebt.
  *
  * Rolle im Gesamtbild: Wunsch des Autors (6.11.2026, Q15-5): Die Vorschläge sollen zur Startwahl
  * passen und in den Einstellungen änderbar sein. Wer spielen will, bekommt Partie, Taktik und
@@ -11,8 +11,8 @@
  */
 import { liesMerker, schreibeMerker } from "../app/merker";
 
-export type Startweg = "buch" | "spielen" | "umsehen";
-export const STARTWEGE: readonly Startweg[] = ["buch", "spielen", "umsehen"];
+export type Startweg = "lernen" | "spielen" | "buch" | "umsehen";
+export const STARTWEGE: readonly Startweg[] = ["lernen", "spielen", "buch", "umsehen"];
 
 /** Merker des Startwegs auf dem Gerät. */
 export const MERKER_STARTWEG = "startweg";
@@ -28,6 +28,17 @@ const VORRANG_SPIELEN: Readonly<Record<string, number>> = {
   phase: 13,
   thema: 14,
   kurzplan: 16,
+};
+
+/**
+ * Ränge für alle, die Schach gerade erst lernen (Einstieg ohne Buch, 22.12.2026): erst der Kurs
+ * „Erste Schritte“, danach Partien vor dem Buch.
+ */
+const VORRANG_LERNEN: Readonly<Record<string, number>> = { ersteschritte: 5, partie: 12 };
+
+const VORRANG: Partial<Record<Startweg, Readonly<Record<string, number>>>> = {
+  spielen: VORRANG_SPIELEN,
+  lernen: VORRANG_LERNEN,
 };
 
 /** Der gemerkte Startweg; ohne gültigen Merker der Buchweg. */
@@ -47,5 +58,5 @@ export function merkeStartweg(weg: Startweg): void {
  * Sonderfall: „Erst umsehen“ und der Buchweg behalten die Grundreihenfolge.
  */
 export function rangFuerWeg(kennung: string, rang: number, weg: Startweg): number {
-  return weg === "spielen" ? (VORRANG_SPIELEN[kennung] ?? rang) : rang;
+  return VORRANG[weg]?.[kennung] ?? rang;
 }

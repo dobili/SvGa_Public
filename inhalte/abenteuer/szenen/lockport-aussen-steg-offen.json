@@ -697,7 +697,7 @@
       "feld": [12, 24],
       "eigenschaften": {
         "tun": "geht mit dem Ranzen nach Hause",
-        "wann": "tag",
+        "wann": "kinder",
         "von": "12,24",
         "bis": "12,31",
         "sagt": "statist.lockport.aussen.schulkind"

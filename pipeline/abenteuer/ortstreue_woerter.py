@@ -27,13 +27,15 @@ GESPROCHEN_HIER = re.compile(r"\bhier\b|\b[Dd]ies(?:e[rnms]?)?\b|\bWillkommen\b|
 
 @dataclass(frozen=True)
 class Ortswort:
-    """Ein Ortswort: Name, Muster im Text, passende Karten, Art der Szene, Muster für Dinge."""
+    """Ein Ortswort: Name, Muster im Text, passende Karten, Art der Szene, Muster für Dinge und wie
+    viele Felder das Ding höchstens entfernt sein darf (0: die Vorgabe der Prüfung)."""
 
     name: str
     muster: re.Pattern
     karten: frozenset[str] = frozenset()
     art: str = ""
     dinge: re.Pattern | None = None
+    umkreis: int = 0
 
 
 def phase(stunde: int) -> str:
@@ -81,6 +83,13 @@ DINGWOERTER = (
         _m(r"\bauf (?:der|einer|seiner|ihrer) (?:Bank|Parkbank)\b"),
         dinge=_m(r"Bank|Bench|Sofa|Couch", re.I),
     ),
+    # Ein Text für mehrere Plätze (Probelauf 22.12.2026): Dunmore saß mittags am Bahnsteig und erzählte
+    # von der Stammbank an der Wiese, Nia auf dem Zedernpfad von der Bank am Flussweg.
+    Ortswort("stammbank", _m(r"\bStammbank\b"), dinge=_m(r"Stammbank")),
+    Ortswort("bahnsteig", _m(r"\b(?:am|auf dem) Bahnsteig\b"), dinge=_m(r"Bahnsteig|Gleis|Bahnhof", re.I)),
+    Ortswort("flussweg", _m(r"\bam Flussweg\b"), frozenset({"wegMapleCedar.flussweg"})),
+    Ortswort("stellwerk", _m(r"\bam Stellwerk\b"), dinge=_m(r"Stellwerk", re.I)),
+    Ortswort("rundtisch", _m(r"\b(?:am|einem) runden Tisch\b"), dinge=_m(r"Rundtisch"), umkreis=1),
     Ortswort(
         "tuer",
         _m(r"\b(?:in|an|vor) der Tür\b|\bim Türrahmen\b"),
@@ -104,6 +113,20 @@ ZEITWOERTER: tuple[tuple[str, re.Pattern, frozenset[str]], ...] = (
     ("tag", _m(r"\bGuten Tag\b|\bin der Sonne\b|\bMittagssonne\b"), TAGHELL),
     ("dunkel", _m(r"\bunter den Sternen\b|\bEs ist (?:schon )?dunkel\b"), DUNKEL),
 )
+
+# Der Arbeitstag ist vorbei: passt nur, wenn danach keine Arbeit mehr kommt.
+DIENSTSCHLUSS = _m(r"\bFeierabend\b|\bDienstschluss\b|\bFür heute\b|\bmorgen wieder\b", re.I)
+
+
+def feierabend_zu_frueh(text: str, bloecke: list[dict], block: dict) -> bool:
+    """Sagt die Zeile in einer Pause (Block „freizeit“) Feierabend, obwohl am selben Tag noch ein
+    Arbeitsblock folgt?
+
+    Warum: Die Tageszeit „tag“ reicht von 9 bis 18 Uhr; „Feierabend“ um 12 Uhr fiel deshalb nicht auf.
+    Beispiel: Dunmore 12 bis 13 Uhr, Arbeit wieder ab 13 Uhr → True; 16 bis 21 Uhr → False.
+    """
+    spaeter = any(b.get("art") == "arbeit" and b["von"] >= block["bis"] > block["von"] for b in bloecke)
+    return block.get("art") == "freizeit" and spaeter and bool(DIENSTSCHLUSS.search(text))
 
 
 @lru_cache(maxsize=1)

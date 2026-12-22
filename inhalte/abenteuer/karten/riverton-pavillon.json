@@ -1980,7 +1980,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "immer"
+       "value": "tag"
       },
       {
        "name": "sagt",
@@ -2013,7 +2013,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "immer"
+       "value": "tag"
       },
       {
        "name": "sagt",
@@ -2046,7 +2046,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "immer"
+       "value": "tag"
       },
       {
        "name": "sagt",
@@ -4661,6 +4661,11 @@
    "name": "kennung",
    "type": "string",
    "value": "riverton.pavillon"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

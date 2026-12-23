@@ -192,7 +192,7 @@ GEPRUEFT: dict[str, str] = {
 # Szenenbild und Knoten → Grund (Schlüssel ohne „bild_nach_ansprechen:“).
 BILDER: dict[str, str] = {
     "sammlungWanderer:capital-arena-aussen.wanderer_buch@capitalArena.aussen": KEIN_SPRUNG,
-    "brueckeNovaHotel:capital-arena-halle.finale_angebot@capitalArena.halle": GEMELDET,
+    "brueckeNovaHotelPullover:capital-arena-halle.finale_angebot@capitalArena.halle": GEMELDET,
     "brueckeBachSteine:cedar-creek-aussen.ende_akt1@cedarCreek.aussen": GEWOLLT,
     "zugWueste:desert-springs-aussen.bahnhof_ende@desertSprings.aussen": EINGANG,
     "brueckeGarageReifen:desert-springs-garage.mira_weil_ich_kann@desertSprings.garage": GEMELDET,

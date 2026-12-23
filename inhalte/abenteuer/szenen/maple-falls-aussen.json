@@ -1226,13 +1226,13 @@
       "feld": [0, 41]
     },
     {
-      "moebel": "mf12FahrradKopfueber",
+      "moebel": "mf23RadKleinKopfueber",
       "feld": [29, 24],
       "versatz": [6, 0],
       "wenn": "nadelMapleFalls < 1"
     },
     {
-      "moebel": "mf12FahrradSteht",
+      "moebel": "mf23RadKleinSteht",
       "feld": [26, 24],
       "versatz": [2, 0],
       "wenn": "nadelMapleFalls >= 1 und nicht endeAkt1Gesehen"

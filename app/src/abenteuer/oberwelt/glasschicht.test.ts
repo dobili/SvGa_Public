@@ -98,4 +98,13 @@ describe("Glasschicht", () => {
     haus.frame.name = `${name}Offen`;
     expect(sichtbar()).toEqual([0, 0, 0]);
   });
+
+  it("hellt ein Schaufenster mit Waren nur auf, die Tür daneben leuchtet voll", () => {
+    const { schicht, bilder } = szeneMit({ name: "sa8LadenC" });
+    schicht.setzeWache(["riverton.spielwarenladen"]);
+    schicht.zeige(1, true);
+    const hell = bilder.map((b) => b.alpha).filter((a) => a > 0);
+    expect(Math.max(...hell)).toBe(1);
+    expect(Math.min(...hell)).toBeLessThan(0.5);
+  });
 });

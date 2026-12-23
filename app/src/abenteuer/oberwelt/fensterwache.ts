@@ -1,5 +1,5 @@
 /**
- * Leuchtende Fenster (Probe an drei Häusern in Maple Falls, 22.12.2026): Hinter welchen Fenstern
+ * Leuchtende Fenster (22.12.2026, erst drei Häuser, dann alle mit Innenraum): Hinter welchen Fenstern
  * einer Außenkarte ist gerade jemand wach?
  *
  * Regel: Ein Raum ist wach, wenn man beim Betreten jemanden Waches anträfe. Dieselben Quellen wie
@@ -29,7 +29,7 @@ export interface Fensterraum {
   readonly personen: readonly string[];
 }
 
-/** Die Räume hinter den Fenstern der Probe. */
+/** Die Räume hinter leuchtenden Fenstern. */
 const RAEUME: readonly Fensterraum[] = Object.values(glasdaten.aussen);
 /** Arten und Haltungen, in denen niemand wach ist. */
 const SCHLAF = "schlaf";
@@ -88,7 +88,7 @@ interface Wachwelt {
 }
 
 /**
- * Das Licht mit den Räumen, in denen jemand wach ist. Innen, in Orten ohne Fenster der Probe und
+ * Das Licht mit den Räumen, in denen jemand wach ist. Innen, in Orten ohne leuchtende Fenster und
  * bevor die Tagesabläufe geladen sind, bleibt es, wie es ist.
  */
 export function mitWache(licht: Licht, w: Wachwelt, stand: Abenteuerstand): Licht {

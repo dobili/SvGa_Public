@@ -2,8 +2,8 @@
  * Fensterscheiben nach der Tageszeit: eine zweite Lage genau auf den Glasflächen eines
  * Möbelbildes. Innen wird der Himmel hinter dem Fenster nachts dunkelblau (Befund 22.12.2026: auf
  * dem Dachboden der Whitlocks stand um 23 Uhr blauer Himmel im runden Fenster). Außen leuchten
- * abends die Fenster, hinter denen jemand wach ist (Probe an drei Häusern in Maple Falls,
- * 22.12.2026, fensterwache.ts).
+ * abends die Fenster, hinter denen jemand wach ist (22.12.2026, fensterwache.ts; die Häuser
+ * stehen in fensterglas.json).
  *
  * Wie: Zu jedem Möbel, dessen Glas in fensterglas.json steht (Zeilen aus Spalten, gemessen am
  * Bild), ein Bild mit nur diesen Pixeln, deckungsgleich mit dem Möbel und in der Zeichenfolge
@@ -34,6 +34,8 @@ interface Fensterhaus {
   readonly raum: string;
   readonly schein: readonly Scheinpunkt[];
   readonly zeilen: readonly Glaszeile[];
+  /** Schaufenster mit Waren im Bild: nur aufgehellt, damit man sie noch sieht. */
+  readonly auslage?: readonly Glaszeile[];
 }
 
 /** Glasflächen: Zeile, erste Spalte, Spalte nach der letzten (Bildpixel). */
@@ -45,6 +47,8 @@ const AUSSEN = glasdaten.aussen as unknown as Readonly<Record<string, Fensterhau
 const NACHTGLAS = 0x35_38_58;
 /** Farbe leuchtender Scheiben: warmes Zimmerlicht. */
 const FENSTERLICHT = 0xff_c8_59;
+/** Deckkraft des Lichts über den Waren eines Schaufensters. */
+const AUSLAGE_DECKKRAFT = 0.35;
 /** Schlüssel der Texturen, je Möbel und Zuschnitt eine. */
 const TEXTUR = "glas";
 
@@ -57,6 +61,8 @@ interface Scheibe {
   readonly schein: Lampenschein | null;
   /** Nur bei diesem Rahmen des Möbelbildes zu sehen (Stufe einer Tür, tuerschicht.ts); null: immer. */
   readonly rahmen: string | null;
+  /** Deckkraft bei voller Stärke. */
+  readonly voll: number;
   staerke: number;
   /** Wohin sie zuletzt blendete. */
   ziel: number;
@@ -123,7 +129,7 @@ export class Glasschicht {
     for (const s of this.scheiben) {
       const { bild, grund } = s.moebel;
       const passt = s.rahmen === null || s.rahmen === bild.frame.name;
-      const alpha = passt ? s.staerke * (bild.alpha / (grund || 1)) : 0;
+      const alpha = passt ? s.voll * s.staerke * (bild.alpha / (grund || 1)) : 0;
       if (s.glas.alpha !== alpha) s.glas.setAlpha(alpha);
     }
   }
@@ -140,8 +146,11 @@ export class Glasschicht {
     const glas = this.scheibe(eintrag, name, haus.zeilen).setTint(FENSTERLICHT);
     const erstes = !this.scheiben.some((s) => s.moebel.moebel === eintrag.moebel);
     const schein = erstes ? this.scheinVon(eintrag, haus.schein) : null;
-    const lage = { moebel: eintrag, raum: haus.raum, rahmen: null };
-    this.scheiben.push({ glas, ...lage, schein, staerke: 0, ziel: 0 });
+    const lage = { moebel: eintrag, raum: haus.raum, rahmen: null, staerke: 0, ziel: 0 };
+    this.scheiben.push({ glas, ...lage, schein, voll: 1 });
+    if (!haus.auslage) return;
+    const waren = this.scheibe(eintrag, `${name}:auslage`, haus.auslage).setTint(FENSTERLICHT);
+    this.scheiben.push({ glas: waren, ...lage, schein: null, voll: AUSLAGE_DECKKRAFT });
   }
 
   /**
@@ -155,7 +164,7 @@ export class Glasschicht {
       if (!zeilen) continue; // ganz offen: kein Glas
       const glas = this.scheibe(eintrag, stufe, zeilen);
       glas.setTint(NACHTGLAS).setBlendMode(Phaser.BlendModes.MULTIPLY);
-      const lage = { moebel: eintrag, raum: null, rahmen: tuerbilder ? stufe : null };
+      const lage = { moebel: eintrag, raum: null, rahmen: tuerbilder ? stufe : null, voll: 1 };
       this.scheiben.push({ glas, ...lage, schein: null, staerke: 0, ziel: 0 });
     }
   }

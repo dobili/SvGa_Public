@@ -85,6 +85,8 @@ export class Tonwaechter {
       this.uhrAb = null;
       return null;
     }
+    // Kleiner als zuletzt: ein anderer Tonerzeuger, seine Uhr beginnt bei 0.
+    if (this.uhrAb && l.uhr < this.uhrAb.uhr) this.vergissUhr();
     if (this.uhrSteht(l))
       return this.greifeEin(this.eingriffe === 0 ? "wecken" : "erneuern", "die Uhr steht");
     if (klingt(l)) {
@@ -110,7 +112,10 @@ export class Tonwaechter {
   beruehrung(jetzt: number, zustand: string): Eingriff | null {
     const { offen } = this;
     this.offen = null;
-    if (offen) return offen;
+    if (offen) {
+      this.vergissUhr();
+      return offen;
+    }
     if (zustand === "running") {
       this.vergeblichSeit = null;
       return null;
@@ -118,6 +123,7 @@ export class Tonwaechter {
     this.vergeblichSeit ??= jetzt;
     if (jetzt - this.vergeblichSeit < FREIGABE_MS || this.eingriffe >= HOECHSTENS) return null;
     this.vergeblichSeit = null;
+    this.vergissUhr();
     this.eingriffe++;
     this.anlass = `trotz Berührung ${zustand}`;
     return "erneuern";
@@ -128,6 +134,16 @@ export class Tonwaechter {
     this.eingriffe = 0;
     this.stillSeit = null;
     this.offen = null;
+  }
+
+  /**
+   * Nach einem Eingriff am Tonerzeuger neu messen. Warum (Verifizierer, 23.12.2026): Gegen den alten
+   * Stand schien die Uhr des neuen zu stehen, und er legte 2 s später grundlos noch einen an.
+   */
+  private vergissUhr(): void {
+    this.uhrAb = null;
+    this.uhrGut = false;
+    this.stillSeit = null;
   }
 
   /** Zählt den Eingriff; „neustart“ gilt gleich, die anderen warten auf die nächste Berührung. */

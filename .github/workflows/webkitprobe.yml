@@ -14,8 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Fassungswechsel", ref: s4-webkit-probe, tests: "fassungswechsel paketsperre", mal: 4 }
-          - { name: "Maia unbehandelt", ref: s4-webkit-probe, tests: "abenteuer-hintergrund -g mitten", mal: 40 }
+          - { name: "Maia endgültig", ref: s4-webkit-probe, tests: "abenteuer-hintergrund -g mitten", mal: 40 }
     defaults:
       run:
         working-directory: app

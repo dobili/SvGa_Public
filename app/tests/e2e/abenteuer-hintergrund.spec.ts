@@ -35,6 +35,13 @@ const SPIEL_GELADEN = "Spiel geladen. Musik kommt beim ersten Hören dazu.";
  * 20.11.2026); Chromium bricht dieselben Vorgänge still ab. Deshalb erwartet und übergangen nur dort.
  */
 const WEBKIT_ABBRUCH = /Context is stopped|Cache API operation failed/;
+/**
+ * Ebenso meldet WebKit einen Abruf, den das Neuladen abbricht, als „… due to access control checks“.
+ * Gemessen am 23.12.2026 in CI (Lauf 51403405104, 40-mal): 14 Meldungen, alle von der verlassenen
+ * Seite, bevor die neue stand, keine unbehandelte Ablehnung; vor 0.4.23 genauso. Deshalb nur bis zum
+ * Ende des Neuladens übergangen; danach ist dieselbe Meldung ein Fund.
+ */
+const WEBKIT_ABGEBROCHENER_ABRUF = /due to access control checks/;
 
 /** Liegt Maia vollständig im Speicher „maia-1“ (wie maiaGeladen in app/maiapaket.ts)? */
 function maiaImSpeicher(seite: Page): Promise<boolean> {
@@ -121,11 +128,6 @@ test("Maia im Hintergrund: Neuladen mitten im Laden, keine losen Fehler, danach 
   test.slow();
   test.info().setTimeout(test.info().timeout + PAKET_FRIST_MS);
   const funde = beobachte(page);
-  await page.addInitScript(() => {
-    window.addEventListener("unhandledrejection", (e) =>
-      localStorage.setItem("probe.unbehandelt", `${localStorage.getItem("probe.unbehandelt") ?? ""}|${String(e.reason)}`),
-    );
-  });
   await starteImBrowser(page, { weitermachen: true });
   await expect.poll(() => page.evaluate(schreibeStandImBrowser, GRUNDSTAND)).toBe(true);
   await page.reload();
@@ -148,9 +150,8 @@ test("Maia im Hintergrund: Neuladen mitten im Laden, keine losen Fehler, danach 
   await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 40000 });
   await warteAufHintergrund(page);
   expect(await maiaImSpeicher(page)).toBe(true);
-  const unbehandelt = await page.evaluate(() => localStorage.getItem("probe.unbehandelt"));
-  if (funde.length > 0 || unbehandelt)
-    console.log(`PROBE gesamt=${funde.length} beimNeuladen=${beimNeuladen} unbehandelt=${String(unbehandelt)}`);
-  const lose = browserName === "webkit" ? funde.filter((f) => !WEBKIT_ABBRUCH.test(f)) : funde;
+  const erwartet = (fund: string, nummer: number) =>
+    WEBKIT_ABBRUCH.test(fund) || (nummer < beimNeuladen && WEBKIT_ABGEBROCHENER_ABRUF.test(fund));
+  const lose = browserName === "webkit" ? funde.filter((f, i) => !erwartet(f, i)) : funde;
   expect(lose).toEqual([]);
 });

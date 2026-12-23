@@ -166,6 +166,12 @@ describe("nachtsheim", () => {
     }
   });
 
+  it("schickt Nova heim, während novaServer noch unsichtbar in der Tür wartet", () => {
+    const stand = { ankunftSiliconBayGesehen: true };
+    expect(weg("siliconBay", stand, [], 3)).toEqual(expect.arrayContaining(["nova", "novaKeller"]));
+    expect(weg("siliconBay", stand, [], 3)).not.toContain("novaServer");
+  });
+
   it("lässt niemanden vor den Augen des Spielers verschwinden", () => {
     // Um 20 Uhr aufgestellt; nach Gespräch oder Partie auf derselben Karte gilt 20 Uhr weiter.
     const vorher = { karte: "cedarCreek.bibliothek", figuren: new Map(), stunde: 20 };

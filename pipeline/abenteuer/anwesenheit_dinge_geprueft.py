@@ -26,6 +26,7 @@ KELLER = "Ray ist von 6 bis 18 Uhr hier; abends und nachts sagt der Text, dass d
 
 # „Karte.Auslöser:Person“ → Grund.
 GEPRUEFT: dict[str, str] = {
+    "portDelacroix.musikhaus.schild:odile": "braucht nennt Remy; er geht als Kind früher heim als sie.",
     "wegCedarRiverton.bahndamm.weiterRiverton:juno": JUNO,
     "cedarCreek.aussen.basar:ivy": ANKUNFT,
     "cedarCreek.aussen.basar:jonah": ANKUNFT,

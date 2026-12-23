@@ -294,12 +294,12 @@ I never showed anyone the 1858 game. They only printed the result. #sprecher:amb
 - He was being polite. #sprecher:ambrose #stimmung:nachdenklich
 * [“He was never polite. He was insufferable.”]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Der Held stand am Reifenstapel, vier Felder vom Clubtisch; er geht an den Tisch.
-- That hits home. On the club table, between a spark plug and a cookie tin, lies the position. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858
+- That hits home. On the club table, between a spark plug and a cookie tin, lies the position. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858_vorher
 White stands well. The pawn you could have taken and gone home. #sprecher:erzaehler
 And next to it, the open file. #sprecher:erzaehler
 There. The rook goes there. #sprecher:ambrose #stimmung:nachdenklich
 Now you, for Black. Look for what he looked for. #sprecher:ambrose #stimmung:nachdenklich
-You know it exists: the quiet move. The bishop, one square back – it covers everything. #sprecher:erzaehler
+You know it exists: the quiet move. The bishop, one square back – it covers everything. #sprecher:erzaehler #bild:stellung1858
 Remarkably unnecessary. #sprecher:ambrose #stimmung:still
 He shows you what he played afterwards. A check that achieves nothing. #sprecher:erzaehler #klang:figuren_kippen
 A retreat. A second check. #sprecher:erzaehler

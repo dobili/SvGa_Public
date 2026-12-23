@@ -19,11 +19,23 @@ VAR junoHeimGesehen = false
 VAR ohrstoepselGefunden = false
 VAR ohrempfaengerGefunden = false
 VAR novaVersprechen = false
+// Aus capital-arena-halle.ink, hier nur gelesen.
+VAR aussageGesehen = false
 VAR angesehenHintertuer = false
 
 === schummelgeraete ===
 {ohrempfaengerGefunden:
     Die Schublade ist zu. Tausend grüne Lichter blinken, ohne Takt. #sprecher:erzaehler
+    -> END
+}
+// Nach ihrer Erklärung in der Arena ist Nova nicht mehr hier; die Bitte zu schweigen käme zu spät.
+{aussageGesehen:
+    ~ ohrempfaengerGefunden = true
+    ~ novaVersprechen = true
+    Kalt wie in einem Kühlschrank. Schränke aus Metall in langen Reihen, tausend grüne Lichter, ohne Takt. #sprecher:erzaehler
+    In der dritten Schublade eines Rollschranks liegt eine weiße Schachtel. Darin, je in einer Mulde: Ohrstöpsel. Fünf Mulden sind leer. #sprecher:erzaehler
+    Nova hat es selbst gesagt, vor allen. Die Schachtel ändert daran nichts mehr. #sprecher:erzaehler
+    Einen Stöpsel steckst du ein. #sprecher:erzaehler
     -> END
 }
 Kalt wie in einem Kühlschrank. Schränke aus Metall in langen Reihen, tausend grüne Lichter, ohne Takt. #sprecher:erzaehler

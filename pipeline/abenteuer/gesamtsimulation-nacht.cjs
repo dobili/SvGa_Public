@@ -37,11 +37,13 @@ function nachtsHeim(u, st, ort, ziele, gilt) {
   const da = ort.figuren.filter((f) => !f.wenn || gilt(st, f.wenn));
   const nameVon = (f) => f.kennung.slice(f.kennung.indexOf(".") + 1);
   const szene = (f) => f.nachtszene === true || (f.nachtszene && gilt(st, f.nachtszene));
-  const wach = new Set(da.filter(szene).map((f) => person(nameVon(f)) || nameVon(f)));
+  // Wer noch unsichtbar auf den Auftritt wartet (novaServer), hält nur sich selbst, nicht die Person.
+  const wartet = (f) => Boolean(f.auftritt?.wartet) && gilt(st, f.auftritt.wartet);
+  const wach = new Set(da.filter((f) => szene(f) && !wartet(f)).map((f) => person(nameVon(f)) || nameVon(f)));
   for (const f of da) {
     const name = nameVon(f);
     const p = person(name);
-    if (wach.has(p || name)) continue;
+    if (wach.has(p || name) || szene(f)) continue;
     const ablauf = p && u.ablaeufe[p];
     if (name === "ambrose" || !geschichteRuht(ort, st, gilt, ablauf?.kind === true)) {
       const regel = f.nachts_heim;

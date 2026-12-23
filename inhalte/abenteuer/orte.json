@@ -211,6 +211,7 @@
         },
         {
           "kennung": "mapleFalls.juno",
+          "nachtszene": "(nicht junoGetroffen und nicht clubBeigetreten) oder (angelnOffen und nicht angelnGesehen)",
           "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
@@ -4164,7 +4165,7 @@
           "name": "figur.nova.name",
           "sprite": "figuren/nova.png",
           "dialog": "silicon-bay-serverraum.schummelgeraete_nova",
-          "wenn": "nicht novaVersprechen",
+          "wenn": "nicht novaVersprechen und nicht aussageGesehen",
           "nachtszene": true,
           "auftritt": {
             "wartet": "nicht ohrempfaengerGefunden",
@@ -5272,7 +5273,7 @@
           "karte": "portDelacroix.musikhaus",
           "art": "gegenstand",
           "dialog": "port-delacroix-musikhaus.schild",
-          "braucht": "odile",
+          "braucht": "remy",
           "braucht_wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen"
         },
         {
@@ -8498,6 +8499,7 @@
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
           "dialog": "weg-ghost-capital.odette",
+          "uhr": true,
           "wenn": "flohmarktKarteErhalten oder odetteAmSee oder (endeAkt3Gesehen und nicht odetteGetroffen)"
         },
         {

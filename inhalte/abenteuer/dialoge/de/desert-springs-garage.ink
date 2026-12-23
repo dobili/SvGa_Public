@@ -295,12 +295,12 @@ Die Partie von 1858 habe ich niemandem gezeigt. Man hat nur das Ergebnis gedruck
 - Er war höflich. #sprecher:ambrose #stimmung:nachdenklich
 * [„Er war nie höflich. Er war unerträglich.“]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Der Held stand am Reifenstapel, vier Felder vom Clubtisch; er geht an den Tisch.
-- Das sitzt. Auf dem Clubtisch, zwischen einer Zündkerze und einer Keksdose, liegt die Stellung. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858
+- Das sitzt. Auf dem Clubtisch, zwischen einer Zündkerze und einer Keksdose, liegt die Stellung. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858_vorher
 Weiß steht gut. Der Bauer, den man nehmen und nach Hause gehen konnte. #sprecher:erzaehler
 Und daneben die offene Linie. #sprecher:erzaehler
 Da. Dorthin der Turm. #sprecher:ambrose #stimmung:nachdenklich
 Jetzt du, für Schwarz. Such, was er gesucht hat. #sprecher:ambrose #stimmung:nachdenklich
-Du weißt, dass es ihn gibt: den stillen Zug. Den Läufer, ein Feld zurück – er deckt alles. #sprecher:erzaehler
+Du weißt, dass es ihn gibt: den stillen Zug. Den Läufer, ein Feld zurück – er deckt alles. #sprecher:erzaehler #bild:stellung1858
 Bemerkenswert unnötig. #sprecher:ambrose #stimmung:still
 Er zeigt dir, was er danach spielte. Ein Schach, das nichts bringt. #sprecher:erzaehler #klang:figuren_kippen
 Ein Rückzug. Ein zweites Schach. #sprecher:erzaehler

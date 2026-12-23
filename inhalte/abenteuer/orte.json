@@ -4919,7 +4919,7 @@
         {
           "kennung": "portDelacroix.notzeltjunge",
           "name": "figur.notzeltjunge.name",
-          "sprite": "figuren/zeitungsjunge.png",
+          "sprite": "figuren/notzeltjunge.png",
           "dialog": "port-delacroix-turnhalle.notzeltjunge",
           "gegner": "portDelacroix.notzeltjunge",
           "wenn": "bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"

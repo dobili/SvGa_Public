@@ -11006,6 +11006,13 @@
       "folgt_geschichte": true,
       "vielfalt_ausnahme": "nur_waehrend_der_taue"
     },
+    "notzeltjunge": {
+      "ort": "portDelacroix",
+      "kind": true,
+      "folgt_geschichte": true,
+      "vielfalt_ausnahme": "nur_bis_zum_simultan",
+      "beschreibung": "Einzelne Szene, kein Alltag: steht nur, solange bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
+    },
     "wren": {
       "ort": "wegDelacroixDesert",
       "kind": false,

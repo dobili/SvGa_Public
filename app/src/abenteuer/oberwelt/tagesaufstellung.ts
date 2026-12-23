@@ -68,8 +68,11 @@ export function geschichtslage(
   const kommende = daten.quests
     .filter((q) => q.haupt && !stand.quests.some((s) => s.kennung === q.kennung))
     .flatMap((q) => (q.schritte[0] ? [zielangabe(q.schritte[0], daten, variablen)] : []));
+  // Die Umwege der Ziele lesen auch, was erst das Protokoll weiß (bullyJojoBesiegt gleich nach dem
+  // Sieg): Sonst galt Jojo noch als Ziel und blieb stehen, während die anderen gingen (23.12.2026).
+  const jetzt = { ...stand, dialogvariablen: variablen as Abenteuerstand["dialogvariablen"] };
   const ziele = new Set(
-    [...zielangaben(stand, daten), ...kommende, ...naechsteZiele(stand, daten, variablen)].flatMap(
+    [...zielangaben(jetzt, daten), ...kommende, ...naechsteZiele(stand, daten, variablen)].flatMap(
       (z) => (z?.objekt ? [z.objekt] : []),
     ),
   );

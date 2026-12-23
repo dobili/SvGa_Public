@@ -605,7 +605,7 @@ Auf dem Fahrplan steht Maple Falls. Der Bus kommt, sobald jemand mitwill. #sprec
     {reisenZuDritt:
         ~ reisenZuDritt = false
         ~ mamaHeimgefahren = true
-        In Maple Falls geht Mama schon mal aufschließen, und Juno rennt hinüber zum gelben Haus. #sprecher:erzaehler
+        In Maple Falls geht Mama schon mal aufschließen, und Juno rennt hinüber zum Haus mit dem roten Dach. #sprecher:erzaehler
     }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END

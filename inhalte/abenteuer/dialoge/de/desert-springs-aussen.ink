@@ -344,10 +344,11 @@ Am Fahrplan: Morgenzug nach Port Delacroix und Cedar Creek. Der Zug fährt gleic
         Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
-    Erst am nächsten Morgen hält er in Cedar Creek, am Ende der Strecke. Von dort fährt der Bus nach Maple Falls. #sprecher:erzaehler #uhr:morgen
+    Erst am nächsten Morgen hält er in Cedar Creek, am Ende der Strecke. #sprecher:erzaehler #uhr:morgen
+    Von dort fährt der Bus nach Maple Falls. #sprecher:erzaehler #szenenbild:busfahrtZedern
     {mamaHier():
         ~ mamaHeimgefahren = true
-        In Maple Falls geht Mama schon mal aufschließen.{highwayAufbruchGesehen: Juno rennt hinüber zum gelben Haus.} #sprecher:erzaehler
+        In Maple Falls geht Mama schon mal aufschließen.{highwayAufbruchGesehen: Juno rennt hinüber zum Haus mit dem roten Dach.} #sprecher:erzaehler
     }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END

@@ -1989,7 +1989,8 @@
           "gegner": "riverton.bullyZane",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
+          "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.dante",
@@ -1999,7 +2000,8 @@
           "gegner": "riverton.bullyDante",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0"
+          "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.jojo",
@@ -2009,7 +2011,8 @@
           "gegner": "riverton.bullyJojo",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0"
+          "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.ruben",

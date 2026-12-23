@@ -283,7 +283,8 @@ First we dock at the levee. Whoever stays aboard rides back with me as soon as w
     }
 }
 At night the Gulf Star casts off again. #sprecher:erzaehler #uhr:nacht #licht:nacht #figur:mutter:aus
-Two days later the glass towers of Silicon Bay rise out of the haze. #sprecher:erzaehler #uhr:morgen+2 #szenenbild:brueckeFaehreMorgen
+Two days of nothing but water and a flat coast. #sprecher:erzaehler #uhr:morgen+2 #szenenbild:brueckeFaehreMorgen
+Then the glass towers of Silicon Bay rise out of the haze. #sprecher:erzaehler #szenenbild:aus
 ~ reise("siliconBay.hafen", "faehre")
 -> END
 

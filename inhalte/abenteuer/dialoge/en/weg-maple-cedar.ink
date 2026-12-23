@@ -420,6 +420,9 @@ A white boxwood pawn. A square is burned into the underside of its base. #sprech
     ~ mamaHeimgefahren = true
     Mama takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
     {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno runs ahead, to the house with the red roof. #sprecher:erzaehler}
+// Nach dem Highway geht Juno auch ohne Mama mit (Hauptchat, 23.12.2026): derselbe Satz, sonst verschwände sie still.
+- else:
+    {(highwayAufbruchGesehen or ankunftSummitGesehen) and not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno runs ahead, to the house with the red roof. #sprecher:erzaehler}
 }
 {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
     At the town sign Juno stops. #sprecher:erzaehler
@@ -438,6 +441,9 @@ I'm heading home. See you later! #sprecher:juno #stimmung:froh
     ~ mamaHeimgefahren = true
     Mama takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
     {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno runs ahead, to the house with the red roof. #sprecher:erzaehler}
+// Nach dem Highway geht Juno auch ohne Mama mit (Hauptchat, 23.12.2026): derselbe Satz, sonst verschwände sie still.
+- else:
+    {(highwayAufbruchGesehen or ankunftSummitGesehen) and not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno runs ahead, to the house with the red roof. #sprecher:erzaehler}
 }
 {nadelCedarCreek >= 1:
     {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:

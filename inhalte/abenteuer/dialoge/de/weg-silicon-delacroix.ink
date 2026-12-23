@@ -283,7 +283,8 @@ Erst legen wir am Deich an. Wer an Bord bleibt, fährt mit mir zurück, sobald e
     }
 }
 In der Nacht legt die Gulf Star wieder ab. #sprecher:erzaehler #uhr:nacht #licht:nacht #figur:mutter:aus
-Zwei Tage später tauchen die Glastürme von Silicon Bay aus dem Dunst auf. #sprecher:erzaehler #uhr:morgen+2 #szenenbild:brueckeFaehreMorgen
+Zwei Tage lang nur Wasser und flache Küste. #sprecher:erzaehler #uhr:morgen+2 #szenenbild:brueckeFaehreMorgen
+Dann tauchen die Glastürme von Silicon Bay aus dem Dunst auf. #sprecher:erzaehler #szenenbild:aus
 ~ reise("siliconBay.hafen", "faehre")
 -> END
 

@@ -423,6 +423,9 @@ Ein weißer Bauer aus Buchsbaum. Unter dem Fuß ist ein Feld eingebrannt. #sprec
     ~ mamaHeimgefahren = true
     Mama nimmt dir den Rucksack ab. „Ich setz schon mal Wasser auf.“ #sprecher:erzaehler
     {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno rennt voraus, zum Haus mit dem roten Dach. #sprecher:erzaehler}
+// Nach dem Highway geht Juno auch ohne Mama mit (Hauptchat, 23.12.2026): derselbe Satz, sonst verschwände sie still.
+- else:
+    {(highwayAufbruchGesehen or ankunftSummitGesehen) and not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno rennt voraus, zum Haus mit dem roten Dach. #sprecher:erzaehler}
 }
 {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
     Am Ortsschild bleibt Juno stehen. #sprecher:erzaehler
@@ -441,6 +444,9 @@ Ich geh nach Hause. Bis nachher! #sprecher:juno #stimmung:froh
     ~ mamaHeimgefahren = true
     Mama nimmt dir den Rucksack ab. „Ich setz schon mal Wasser auf.“ #sprecher:erzaehler
     {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno rennt voraus, zum Haus mit dem roten Dach. #sprecher:erzaehler}
+// Nach dem Highway geht Juno auch ohne Mama mit (Hauptchat, 23.12.2026): derselbe Satz, sonst verschwände sie still.
+- else:
+    {(highwayAufbruchGesehen or ankunftSummitGesehen) and not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno rennt voraus, zum Haus mit dem roten Dach. #sprecher:erzaehler}
 }
 {nadelCedarCreek >= 1:
     {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:

@@ -26,6 +26,7 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR stunde = 12
 VAR angesprochen = false
 VAR finaleTischGesehen = false
 VAR novaHandGesehen = false
@@ -327,6 +328,10 @@ Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
 
 === pressetisch ===
 {
+// Nachts sind Dr. Lin und die Reporter weg; Novas Aussage wartet auf sie (`braucht` in orte.json, S2, 23.12.2026).
+- stunde >= 23 or stunde < 7:
+    Auf dem Pressetisch liegen Notizblöcke und Stifte. Um diese Zeit schreibt hier keiner. #sprecher:erzaehler
+    -> END
 - aussageGesehen:
     Am Pressetisch schreiben Reporter. Einer fotografiert die Turniertafel. #sprecher:erzaehler
     -> END

@@ -4284,6 +4284,7 @@
           "gegner": "siliconBay.bullyRae",
           "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
+          "nachtszene": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
           "anspricht": "bullyRaeAngesprochen < 2 und nicht bullyRaeGespielt"
         },
         {
@@ -4294,6 +4295,7 @@
           "gegner": "siliconBay.bullyMika",
           "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
+          "nachtszene": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
           "anspricht": "nicht bullyMikaBesiegt und bullyMikaAngesprochen < 3 und nadelSiliconBay >= 0"
         },
         {
@@ -4304,6 +4306,7 @@
           "gegner": "siliconBay.bullyBrick",
           "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
+          "nachtszene": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
           "anspricht": "nicht bullyBrickBesiegt und bullyBrickAngesprochen < 3 und nadelSiliconBay >= 0"
         }
       ],
@@ -5267,7 +5270,9 @@
           "name": "schild",
           "karte": "portDelacroix.musikhaus",
           "art": "gegenstand",
-          "dialog": "port-delacroix-musikhaus.schild"
+          "dialog": "port-delacroix-musikhaus.schild",
+          "braucht": "odile",
+          "braucht_wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen"
         },
         {
           "name": "zettelMusikhaus",
@@ -5603,7 +5608,9 @@
           "name": "ereignisSeilschaft",
           "karte": "wegDelacroixDesert.felsbogen",
           "art": "dialog",
-          "dialog": "weg-delacroix-desert.ereignis_seilschaft"
+          "dialog": "weg-delacroix-desert.ereignis_seilschaft",
+          "braucht": "wren",
+          "braucht_wenn": "versoehnungGesehen"
         },
         {
           "name": "seite06",
@@ -6418,7 +6425,7 @@
           "karte": "hochebene.schule",
           "art": "dialog",
           "dialog": "hochebene.ereignis_diplom",
-          "braucht": "annek",
+          "braucht": "kiraSchule",
           "braucht_wenn": "diplomtagAufgebaut und nicht diplomFertig"
         },
         {
@@ -6803,7 +6810,9 @@
           "name": "drachenbrunnen",
           "karte": "summitCity.aussen",
           "art": "gegenstand",
-          "dialog": "summit-city-aussen.drachenfest"
+          "dialog": "summit-city-aussen.drachenfest",
+          "braucht": "solFest",
+          "braucht_wenn": "wardBleibGesehen und nicht drachenfestVorbei"
         },
         {
           "name": "pokal",
@@ -6881,7 +6890,9 @@
           "name": "aussicht",
           "karte": "summitCity.bergstation",
           "art": "dialog",
-          "dialog": "summit-city-bergstation.aussicht"
+          "dialog": "summit-city-bergstation.aussicht",
+          "braucht": "victor",
+          "braucht_wenn": "brueckeBergGebeten und nicht brueckeBergGesehen"
         },
         {
           "name": "stadelTuer",
@@ -7248,7 +7259,8 @@
           "kennung": "crossroads.darlene",
           "name": "figur.darlene.name",
           "sprite": "figuren/darlene.png",
-          "dialog": "crossroads-raststaette.darlene"
+          "dialog": "crossroads-raststaette.darlene",
+          "nachtszene": "nicht raststaetteBetreten"
         },
         {
           "kennung": "crossroads.nova",
@@ -7554,7 +7566,9 @@
           "name": "schachautomat",
           "karte": "jahrmarkt.festplatz",
           "art": "dialog",
-          "dialog": "jahrmarkt.schachautomat"
+          "dialog": "jahrmarkt.schachautomat",
+          "braucht": "dolores",
+          "braucht_wenn": "nicht tuerkeGeheimnisGeloest"
         },
         {
           "name": "riesenrad",
@@ -7707,7 +7721,9 @@
           "name": "ereignisLebendschach",
           "karte": "wegCrossroadsPinewood.riesenbaeume",
           "art": "dialog",
-          "dialog": "weg-crossroads-pinewood.ereignis_lebendschach"
+          "dialog": "weg-crossroads-pinewood.ereignis_lebendschach",
+          "braucht": "ezraWeg",
+          "braucht_wenn": "nicht lebendschachBelohnt"
         },
         {
           "name": "seite10",
@@ -7825,7 +7841,9 @@
           "name": "lagerfeuer",
           "karte": "pinewoodCamp.aussen",
           "art": "gegenstand",
-          "dialog": "pinewood-camp-aussen.lagerfeuer"
+          "dialog": "pinewood-camp-aussen.lagerfeuer",
+          "braucht": "dex",
+          "braucht_wenn": "ankunftCampGesehen und nicht lagerfeuerGesehen"
         },
         {
           "name": "kiosk",
@@ -8116,6 +8134,7 @@
           "sprite": "figuren/victor.png",
           "dialog": "ghost-town-aussen.grab_abschluss",
           "wenn": "nicht grabGesehen",
+          "nachtszene": true,
           "auftritt": {
             "wartet": "nicht grabGesehen",
             "von": "wegCapital"
@@ -8181,7 +8200,9 @@
           "name": "grab",
           "karte": "ghostTown.aussen",
           "art": "gegenstand",
-          "dialog": "ghost-town-aussen.grab"
+          "dialog": "ghost-town-aussen.grab",
+          "braucht": "pruittAussen",
+          "braucht_wenn": "nicht grabGesehen und nicht grabBusGekommen"
         },
         {
           "name": "sternenhimmel",
@@ -8533,7 +8554,9 @@
           "name": "fundLinse",
           "karte": "wegGhostCapital.waerterhaus",
           "art": "gegenstand",
-          "dialog": "weg-ghost-capital.fund_linse"
+          "dialog": "weg-ghost-capital.fund_linse",
+          "braucht": "abeWaerterhaus",
+          "braucht_wenn": "nicht linseGefunden"
         },
         {
           "name": "weiterCapital",
@@ -8551,7 +8574,9 @@
           "name": "ereignisWeltschachtag",
           "karte": "wegGhostCapital.seeufer",
           "art": "dialog",
-          "dialog": "weg-ghost-capital.ereignis_weltschachtag"
+          "dialog": "weg-ghost-capital.ereignis_weltschachtag",
+          "braucht": "abeUfer",
+          "braucht_wenn": "nicht weltschachtagErledigt"
         },
         {
           "name": "seite12",
@@ -9034,6 +9059,7 @@
           "dialog": "bullies.kip",
           "gegner": "capitalArena.bullyKip",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "bullyKipAngesprochen < 2 und nicht bullyKipGespielt"
         },
         {
@@ -9043,6 +9069,7 @@
           "dialog": "bullies.trey",
           "gegner": "capitalArena.bullyTrey",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "nicht bullyTreyBesiegt und bullyTreyAngesprochen < 3 und vorrundeGeschafft >= 0"
         },
         {
@@ -9052,6 +9079,7 @@
           "dialog": "bullies.sloane",
           "gegner": "capitalArena.bullySloane",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "nicht bullySloaneBesiegt und bullySloaneAngesprochen < 3 und vorrundeGeschafft >= 0"
         }
       ],
@@ -9132,7 +9160,9 @@
           "name": "pressetisch",
           "karte": "capitalArena.halle",
           "art": "gegenstand",
-          "dialog": "capital-arena-halle.pressetisch"
+          "dialog": "capital-arena-halle.pressetisch",
+          "braucht": "nova",
+          "braucht_wenn": "vorrundeGeschafft und nicht aussageGesehen"
         },
         {
           "name": "fanshop",
@@ -9177,7 +9207,9 @@
           "name": "ereignisKreidenacht",
           "karte": "capitalArena.ubahnhof",
           "art": "dialog",
-          "dialog": "capital-arena-ubahnhof.ereignis_kreidenacht"
+          "dialog": "capital-arena-ubahnhof.ereignis_kreidenacht",
+          "braucht": "mo",
+          "braucht_wenn": "nicht kreidenachtErledigt"
         },
         {
           "name": "fahnen",
@@ -9417,7 +9449,9 @@
           "name": "ereignisHausboot",
           "karte": "bayou.steg",
           "art": "dialog",
-          "dialog": "bayou.ereignis_hausboot"
+          "dialog": "bayou.ereignis_hausboot",
+          "braucht": "pepe",
+          "braucht_wenn": "nicht hausbootErledigt"
         },
         {
           "name": "luftboot",

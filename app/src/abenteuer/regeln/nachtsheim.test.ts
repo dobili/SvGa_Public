@@ -140,6 +140,32 @@ describe("nachtsheim", () => {
     );
   });
 
+  it("hält auch die Cliquen in Silicon Bay und Capital Arena, bis alle drei besiegt sind", () => {
+    const faelle: [string, string[], string[], Record<string, unknown>][] = [
+      [
+        "siliconBay",
+        ["rae", "mika", "brick"],
+        ["Rae", "Mika", "Brick"],
+        { ankunftSiliconBayGesehen: true },
+      ],
+      [
+        "capitalArena",
+        ["kip", "trey", "sloane"],
+        ["Kip", "Trey", "Sloane"],
+        { arenaGesehen: true },
+      ],
+    ];
+    for (const [ort, clique, namen, stand] of faelle) {
+      const besiegt = (n: number) =>
+        Object.fromEntries(namen.slice(0, n).map((name) => [`bully${name}Besiegt`, true]));
+      for (const h of [21, 23, 3, 6]) {
+        for (const n of clique)
+          expect(weg(ort, { ...stand, ...besiegt(2) }, [], h)).not.toContain(n);
+      }
+      expect(weg(ort, { ...stand, ...besiegt(3) })).toEqual(expect.arrayContaining(clique));
+    }
+  });
+
   it("lässt niemanden vor den Augen des Spielers verschwinden", () => {
     // Um 20 Uhr aufgestellt; nach Gespräch oder Partie auf derselben Karte gilt 20 Uhr weiter.
     const vorher = { karte: "cedarCreek.bibliothek", figuren: new Map(), stunde: 20 };

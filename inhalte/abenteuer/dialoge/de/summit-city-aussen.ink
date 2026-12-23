@@ -25,6 +25,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 
+// Stunde der Spieluhr (App, 0 bis 23): wer nachts da ist (S2, 23.12.2026).
+VAR stunde = 12
 VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
@@ -329,7 +331,7 @@ Noch eine mit dem Drachen? Die Bretter stehen bis Mitternacht. #sprecher:sol #st
 
 === drachenfest_alltag ===
 {~Am Drachenbrunnen liegt eine vergessene Figur mit Flügeln.|Ein Murmeltier sitzt auf dem Brunnenrand und pfeift.|Die Laternen vom Fest hängen noch. Am Brunnen erklärt ein Vater seinem Sohn den Drachen.} #sprecher:erzaehler
-+ [Am Festtisch eine Partie mit dem Drachen spielen]
++ {stunde >= 10 and stunde < 21} [Am Festtisch eine Partie mit dem Drachen spielen]
     -> drachenfest_angebot
 + [Weitergehen]
     -> END

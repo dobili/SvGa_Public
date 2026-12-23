@@ -2131,6 +2131,7 @@
     "darlene": {
       "ort": "crossroads",
       "kind": false,
+      "fest_wenn": "nicht raststaetteBetreten oder nicht darleneGetroffen",
       "bloecke": [
         {
           "art": "freizeit",
@@ -6118,7 +6119,7 @@
     },
     "theo": {
       "ort": "siliconBay",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
@@ -6163,16 +6164,6 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
           "bis": 7
         }
       ],
@@ -7221,11 +7212,11 @@
     },
     "botFiona": {
       "ort": "portDelacroix",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 8,
+          "von": 7,
           "bis": 10,
           "karte": "portDelacroix.aussen",
           "feld": [54, 44],
@@ -7258,27 +7249,17 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 8
+          "bis": 7
         }
       ]
     },
     "botJuna": {
       "ort": "desertSprings",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 8,
+          "von": 7,
           "bis": 12,
           "karte": "desertSprings.antiquariat",
           "feld": [6, 10],
@@ -7300,25 +7281,15 @@
         {
           "art": "freizeit",
           "von": 19,
-          "bis": 22,
+          "bis": 21,
           "karte": "desertSprings.aussen",
           "feld": [18, 17],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 8
+          "von": 21,
+          "bis": 7
         }
       ]
     },
@@ -9826,11 +9797,11 @@
     "rae": {
       "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "siliconBay.hafen",
           "feld": [6, 29],
@@ -9857,35 +9828,25 @@
         {
           "art": "freizeit",
           "von": 20,
-          "bis": 22,
+          "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [24, 53],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "kip": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [38, 35],
@@ -9910,25 +9871,15 @@
         {
           "art": "freizeit",
           "von": 17,
-          "bis": 20,
+          "bis": 21,
           "karte": "capitalArena.aussen",
           "feld": [36, 40],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
@@ -10042,7 +9993,7 @@
     },
     "tilly": {
       "ort": "summitCity",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
@@ -10055,13 +10006,13 @@
         },
         {
           "art": "zuhause",
-          "von": 5,
-          "bis": 23
+          "von": 7,
+          "bis": 21
         },
         {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"
@@ -10173,11 +10124,11 @@
     "mika": {
       "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "siliconBay.hafen",
           "feld": [8, 28],
@@ -10204,36 +10155,26 @@
         {
           "art": "freizeit",
           "von": 20,
-          "bis": 22,
+          "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [23, 53],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "brick": {
       "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "siliconBay.hafen",
           "feld": [8, 30],
@@ -10260,35 +10201,25 @@
         {
           "art": "freizeit",
           "von": 20,
-          "bis": 22,
+          "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [22, 53],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "trey": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [37, 38],
@@ -10313,35 +10244,25 @@
         {
           "art": "freizeit",
           "von": 17,
-          "bis": 20,
+          "bis": 21,
           "karte": "capitalArena.aussen",
           "feld": [34, 41],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "sloane": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [40, 38],
@@ -10366,25 +10287,15 @@
         {
           "art": "freizeit",
           "von": 17,
-          "bis": 20,
+          "bis": 21,
           "karte": "capitalArena.aussen",
           "feld": [35, 40],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },

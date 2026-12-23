@@ -98,8 +98,7 @@ AUSNAHMEN: dict[str, str] = {
     "rv15BankLangSenkrecht": "senkrecht gestellte Gartenbank; die Bildhöhe ist ihre Länge",
     "ri8Klapptisch": "Klapptisch mit aufgestelltem Brett und Figuren; die Höhe enthält das Brett",
     "wds6Spieltisch": "Tisch unter einem Sonnenschirm; die Höhe ist der Schirm",
-    "rv9Bildschirmtisch": "Perfect-Move-Tisch mit hohem Bildschirm (Absicht: Kiosk, kein Tisch)",
-    "rv9BildschirmtischKaputt": "wie rv9Bildschirmtisch, umgestürzt",
+    "rv9BildschirmtischKaputt": "Perfect-Move-Tisch mit hohem Bildschirm, umgestürzt (Kiosk, kein Tisch)",
     "rv27Bildschirmtisch": "Tisch mit vier Bänken (Gemini D1); die Bildhöhe ist die ganze Sitzgruppe",
     "rv14BildschirmtischAus": "wie rv27Bildschirmtisch, Platte erloschen",
     "cc4Hobelbank": "Hobelbank mit Werkzeugwand dahinter; die Höhe ist die Wand",
@@ -107,22 +106,16 @@ AUSNAHMEN: dict[str, str] = {
     "pd9Werkbank": "Werkbank mit Werkzeugwand dahinter; die Höhe ist die Wand",
     "rv5Werkbank": "Werkbank mit Werkzeugwand dahinter; die Höhe ist die Wand",
     "hb7Steintisch": "Steintisch aus einem Felsblock bei den Felstürmen, kein Möbel",
-    "ca7Tribuene": "Tribüne mit mehreren Sitzreihen übereinander",
     "n6Tribuene": "Tribüne mit mehreren Sitzreihen übereinander",
     "n6Flutlicht": "Flutlichtmast am Festplatz, höher als eine Straßenlaterne",
     "wzArbeitsplatte": "Küchenzeile an der Wand: Bild zeigt Platte und Front, die Wand trägt die Höhe",
     "mf5Buffet": "Küchenzeile an der Wand: Bild zeigt Platte und Front, die Wand trägt die Höhe",
     "rv8Wandbord": "Wandbord, hängt an der Wand und steht nicht auf dem Boden",
     # Erstmals gemessen am 27.11.2026 (vorher ohne Bildhöhe, daher ungeprüft); im Spiel angesehen.
-    "fzKioskGemini": "Kiosk-Häuschen mit Blechdach am Fähranleger, ein kleines Gebäude; Theke ist "
-    "nur das Verkaufsfenster in Hüfthöhe",
     "rv14Fahrkartenschalter": "Schalterwand mit Glasaufsatz bis unter die Decke der Bahnhofshalle; "
     "der Tresen davor ist das untere Drittel",
-    "n15TribueneBlickOben": "Tribüne mit mehreren Sitzreihen übereinander, von hinten",
     "sc17Drachenbrett": "Schachtisch am Drachenbrunnen mit großem Brett, damit Zuschauer und Spieler "
     "die Stellung mit dem Drachen sehen; Brett von oben, Maßstab unter 0,7 wäre unscharf",
-    "caFanshopStand": "Marktstand mit Markise auf Stangen; die Höhe ist das Dach, der Tresen darunter "
-    "in Hüfthöhe",
     "sb5Empfang": "Empfangstresen mit zwei Felder tiefer Arbeitsfläche von oben; die Vorderseite "
     "steht in Hüfthöhe",
     "kt10KlapptischTablet": "Klapptisch mit aufgestelltem Tablet und Wasserflasche; die Höhe enthält "
@@ -137,8 +130,6 @@ AUSNAHMEN: dict[str, str] = {
     "rq12ThekeSeiteKlappe": "Seitenteil einer Theke, von der Seite gesehen: die Bildhöhe ist ihre Länge",
     "ca27FanshopTresen": "Tresen mit Warenwand dahinter; die Höhe ist die Wand, der Tresen in Hüfthöhe",
     "gt12Postschalter": "Postschalter mit Gitteraufsatz bis über Kopfhöhe; der Tresen ist das untere Drittel",
-    "ca27TribuenePublikum": "Tribüne mit Publikum in mehreren Reihen übereinander",
-    "ca27TribuenePublikumSteht": "Tribüne mit stehendem Publikum in mehreren Reihen übereinander",
     "ca27Cafetisch": "Sitzgruppe aus Tisch und zwei Stühlen auf einer Pflasterplatte; die Höhe enthält die "
     "Stühle dahinter und davor (wie ein Picknicktisch)",
     "sc27Bierbank": "Bierzeltgarnitur: Tisch mit Bank davor, wie ein Picknicktisch (Band PICKNICK bis 1,3)",
@@ -146,7 +137,6 @@ AUSNAHMEN: dict[str, str] = {
     "cc4Kellertuer": INNENTUER,
     "wzTuer": INNENTUER,
     "mf2Haustuer": INNENTUER,
-    "sb5Tuer": INNENTUER,
 }
 
 
@@ -159,8 +149,7 @@ AUSSEN_BAENDER: dict[str, tuple[float, float]] = {
     "busch": (0.3, 2.5),  # Grasbüschel bis Strauch
 }
 AUSSEN_AUSNAHMEN: dict[str, str] = {
-    "cp7Mammutbaum": "Mammutbaum am Riesenbaumweg: soll riesig sein (Name des Wegs)",
-    "ntMammutbaumZweige": "Mammutbaum mit Zweigen (Gemini, Ersatz für cp7Mammutbaum): soll riesig sein",
+    "ntMammutbaumZweige": "Mammutbaum am Riesenbaumweg (Gemini): soll riesig sein",
     "sx7RangerTor": "Torbogen mit Schild am Eingang des Nationalparks, kein Weidetor",
 }
 # Unter diesem Maßstab wird Pixelkunst unscharf (Bildpunkte fallen weg oder verschmieren).

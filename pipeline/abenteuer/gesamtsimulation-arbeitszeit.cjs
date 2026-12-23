@@ -10,8 +10,8 @@ const { join } = require("node:path");
 const { kartenOhneWeg } = require("./gesamtsimulation-bericht.cjs");
 
 const DIALOGE = join(__dirname, "../../inhalte/abenteuer/dialoge/de");
-/** Schritte je Arbeitszeit: genug für Gespräch, Partie in allen Ausgängen und Dank. */
-const ARBEITSZEIT_SCHRITTE = 400;
+/** Anläufe je Arbeitszeit: genug für Gespräch, Partie in allen Ausgängen und Dank. */
+const ANLAEUFE = 40;
 
 /** Läden, die eine Hilfskarte verkaufen. Beispiel: „klaresFluestern“ → [desertSprings.antiquariat]. */
 const verkaeufer = (welt, karte) =>
@@ -49,11 +49,12 @@ function arbeitszeiten(welt, dateien) {
 
 /**
  * Holt fehlende Hilfskarten nach: je Karte zu jedem Tagesblock der Figur, die sie gibt oder
- * verkauft, und dort bleiben, bis die Karte einen Weg hat. `geh` und `bleibe` kommen aus
- * gesamtsimulation-rueckkehr.cjs. Ausgabe: die nachgeholten Karten.
+ * verkauft, und dort bleiben, bis die Karte einen Weg hat. `hin` kommt aus
+ * gesamtsimulation-rueckkehr.cjs. Die Uhr steht dabei: `bleibe` stellt sie gleich nach dem ersten
+ * Besuch auf die nächste Tageszeit, und Dash war beim zweiten Wort schon weg (23.12.2026). Ausgabe: die nachgeholten Karten.
  * Beispiel (Start 9 Uhr): Dash um 8 Uhr am Food-Truck → „gruebelfalle“.
  */
-function arbeitszeitenNachholen(welt, st, frist, { hin, bleibe, h }) {
+function arbeitszeitenNachholen(welt, st, frist, { hin, h }) {
   if (st.stunde === null || st.stunde === undefined || !welt.uhr) return [];
   const geholt = [];
   for (const karte of kartenOhneWeg(welt, st)) {
@@ -63,10 +64,13 @@ function arbeitszeitenNachholen(welt, st, frist, { hin, bleibe, h }) {
       if (fertig() || Date.now() > frist) break;
       if (!ort || !st.besucht.has(ort.kennung)) continue;
       if (zeit.stunde < st.stunde) st.tag = (st.tag ?? 1) + 1;
-      st.stunde = zeit.stunde;
       st.zielOrte = new Set([ort.kennung]);
-      hin(welt, st, zeit.karte);
-      bleibe(welt, st, h, zeit.karte, ARBEITSZEIT_SCHRITTE, fertig);
+      for (let n = 0; n < ANLAEUFE && !fertig(); n++) {
+        st.stunde = zeit.stunde;
+        st.versuche = {};
+        hin(welt, st, zeit.karte);
+        h.besucheKarte(welt, st);
+      }
     }
     if (fertig()) geholt.push(karte);
   }

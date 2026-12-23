@@ -183,6 +183,16 @@ def nachgerundet(punkte: list[Punkt], zug: Zug, rund: Callable[[Punkt], bool]) -
     return punkte
 
 
+def in_rechtecken(stellen: list[list[int]] | None) -> Callable[[Punkt], bool] | None:
+    """Prüfung „liegt der Punkt (Pixel) in einem der Rechtecke [x, y, Breite, Höhe] (Felder)?“.
+
+    Beispiel: ``[[49, 28, 6, 8]]`` (Szenenfeld ``ufer_rund``, Cedar Creek). Sonderfall: ohne Rechtecke None.
+    """
+    if not stellen:
+        return None
+    return lambda p: any(x <= p[0] / K <= x + b and y <= p[1] / K <= y + h for x, y, b, h in stellen)
+
+
 def _mitte(a: Punkt, punkt: Punkt, b: Punkt) -> Punkt:
     """Gewichtete Mitte aus einem Punkt und seinen beiden Nachbarn."""
     return ((a[0] + 2 * punkt[0] + b[0]) / 4, (a[1] + 2 * punkt[1] + b[1]) / 4)
@@ -260,7 +270,8 @@ def randzuege(
     for umriss in umrisse(felder, fest):
         heimat, haelt = stuetzpunkte(umriss)
         glatt = glaette((heimat, haelt))
-        if rund:
-            glatt = nachgerundet(glatt, (heimat, haelt), rund)
-        zuege.append(glatt if any(haelt) else teichrund(flaechentreu(glatt, heimat), heimat))
+        if not any(haelt):
+            glatt = teichrund(flaechentreu(glatt, heimat), heimat)
+        # Zuletzt, sonst zöge flaechentreu die Punkte wieder auf AUSSCHLAG zurück.
+        zuege.append(nachgerundet(glatt, (heimat, haelt), rund) if rund else glatt)
     return sorted(zuege, key=lambda z: -abs(flaeche(z)))

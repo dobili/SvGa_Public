@@ -261,7 +261,9 @@ def variiere(szene: dict, grund: Image.Image, gezeichnet: dict, materialien: dic
     Beispiel: Campus Silicon Bay, Pflaster: etwa jede sechste Kachel eine andere Pflasterkachel,
     hier und da ein Fleck, selten ein Gully. Kaffeehaus London: Dielen als versetzte Bretter.
     Jahrmarkt: Erde mit Krume, Steinchen und Tonflecken, Grasbüschel frei gestreut.
-    Sonderfall: Felder mit Gully bekommen keine Streuung.
+    Sonderfälle: Felder mit Gully bekommen keine Streuung; Rechtecke aus dem Szenenfeld ``boden_glatt``
+    [x, y, Breite, Höhe] auch keine Tonflecken und Krume (schmaler Weg in Cedar Creek: Flecken nur auf
+    den wenigen Feldern ohne Randkachel sahen wie eckige Flicken aus).
     """
     if not aktiv(szene, materialien):
         return grund

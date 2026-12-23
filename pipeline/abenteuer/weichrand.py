@@ -34,7 +34,7 @@ from pipeline.abenteuer.klippe import (
     treppenfelder,
 )
 from pipeline.abenteuer.randmaler import Ringe, landfarbe, maske, ringe, wasserfarbe, wegfarbe
-from pipeline.abenteuer.randzug import flaeche, randzuege
+from pipeline.abenteuer.randzug import flaeche, in_rechtecken, randzuege
 from pipeline.abenteuer.saum import BUESCHEL_TIEFE, GRUEN
 from pipeline.abenteuer.uferart import gezeichnetes_raster, uferart, weich
 
@@ -393,8 +393,5 @@ def weiche_raender(
         auftrag.vorher = vorher.load() if vorher else None
         gemalt += male(bild, auftrag, kachel_aus)
     wasser = wasserauftrag(szene, gezeichnet, kachel_aus)
-    if stellen := szene.get("ufer_rund"):
-        wasser.rund = lambda p: any(
-            x <= p[0] / K <= x + b and y <= p[1] / K <= y + h for x, y, b, h in stellen
-        )
+    wasser.rund = in_rechtecken(szene.get("ufer_rund"))
     return gemalt + male(bild, wasser, kachel_aus)

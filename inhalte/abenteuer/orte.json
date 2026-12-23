@@ -136,6 +136,7 @@
         },
         {
           "kennung": "mapleFalls.mutter",
+          "uhr": true,
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter",
@@ -284,6 +285,7 @@
         },
         {
           "kennung": "mapleFalls.owen",
+          "uhr": true,
           "nachts_heim": true,
           "name": "figur.owen.name",
           "sprite": "figuren/owen.png",
@@ -835,6 +837,7 @@
         },
         {
           "kennung": "cedarCreek.zwillinge",
+          "uhr": true,
           "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
@@ -843,6 +846,7 @@
         },
         {
           "kennung": "cedarCreek.jonah",
+          "uhr": true,
           "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
@@ -1311,6 +1315,7 @@
         },
         {
           "kennung": "wegMapleCedar.pratt",
+          "uhr": true,
           "nachts_heim": true,
           "name": "figur.pratt.name",
           "sprite": "figuren/pratt.png",

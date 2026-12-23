@@ -128,9 +128,10 @@ function zielobjekte(welt, st, gilt) {
   const ziele = new Set();
   const laufend = st.staende.filter((s) => !s.fertig);
   // Laufende und nächste Schritte (laufende Hauptquests) und der erste Schritt jeder noch nicht
-  // begonnenen Hauptquest (wie die App, oberwelt/tagesaufstellung.ts).
+  // begonnenen Hauptquest, die an einem Ort beginnt (wie oberwelt/tagesaufstellung.ts).
   const kommende = welt.quests
-    .filter((q) => q.haupt && !st.staende.some((s) => s.k === q.kennung))
+    .filter((q) => q.haupt && q.start?.art === "ort")
+    .filter((q) => !st.staende.some((s) => s.k === q.kennung))
     .map((q) => ({ k: q.kennung, i: 0 }));
   const naechste = laufend
     .filter((s) => welt.quests.some((q) => q.haupt && q.kennung === s.k))

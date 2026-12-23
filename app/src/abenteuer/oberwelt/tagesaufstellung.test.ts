@@ -42,3 +42,40 @@ describe("geschichtslage", () => {
     expect(festgehalten({ bullyJojoBesiegt: true })).toEqual([]);
   });
 });
+
+describe("Mama in der Nacht (Nachtleben, 23.12.2026)", () => {
+  const NACHTS = 3;
+  const mamaBleibt = (werte: Record<string, boolean>, laufend: readonly object[] = []): boolean => {
+    const dialogvariablen = {
+      ankunftGesehen: true,
+      ersteNachtGesehen: true,
+      treppeAbendGesehen: true,
+      ersteLektionBesprochen: true,
+      ersterAbendGesehen: true,
+      junoGetroffen: true,
+      clubBeigetreten: true,
+      endeAkt1Gesehen: true,
+      ...werte,
+    };
+    const stand = { dialogvariablen, quests: laufend } as unknown as Abenteuerstand;
+    const daten = { ...quests, ...orte, runden: [], begegnungen: [] } as unknown as Spieldaten;
+    const ort = orte.orte.find((o) => o.kennung === "mapleFalls") as unknown as Ortdaten;
+    const plan = ablaeufe as unknown as Tagesablaeufe;
+    const variablen = { ...dialogvariablen, stunde: NACHTS };
+    const karte = "mapleFalls.wohnzimmer";
+    return geschichtslage(karte, ort, stand, daten, variablen, plan, NACHTS).fest.has("mutter");
+  };
+
+  it("ist um drei Uhr nicht da, auch wenn noch die Einladung ins Diner offen ist", () => {
+    expect(mamaBleibt({ joGetroffen: true })).toBe(false);
+  });
+
+  it("bleibt, solange ein laufender Schritt sie braucht", () => {
+    const turnier = { kennung: "ironwood.turnier", schritt: 0, angenommen: "", erledigt: null };
+    expect(mamaBleibt({}, [turnier])).toBe(true);
+  });
+
+  it("bleibt in der ersten Nacht", () => {
+    expect(mamaBleibt({ ersteNachtGesehen: false })).toBe(true);
+  });
+});

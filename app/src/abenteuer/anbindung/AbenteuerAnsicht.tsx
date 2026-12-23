@@ -46,6 +46,7 @@ import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { useTitelmusik } from "../ton/useTitelmusik";
 import { useAktton } from "../paket/aktton";
 import { nurSpiel } from "../../pwa/fassung";
+import { Neuigkeitenfenster } from "../../ui/komponenten/neuigkeiten/Neuigkeitenfenster";
 import { useAbenteuerstand, useAppdienste } from "./dienste";
 import { Spielmenue } from "./Spielmenue";
 import { DatenUndRechtliches } from "./DatenUndRechtliches";
@@ -371,6 +372,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
       {erfolge && imMenue && <Erfolgsfenster beiSchliessen={() => setzeErfolge(false)} />}
       {rechtliches && <DatenUndRechtliches beiSchliessen={() => setzeRechtliches(false)} />}
       <Betahinweis bereit={!startbild} beiMelden={() => setzeMelden(true)} />
+      <Neuigkeitenfenster imSpiel erlaubt={!inWelt && !neu && !startbild && !menue} />
       {melden && <Meldefenster beiSchliessen={() => setzeMelden(false)} />}
       {startbild && (
         <Startbild

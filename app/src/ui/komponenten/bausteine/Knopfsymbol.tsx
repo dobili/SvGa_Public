@@ -23,6 +23,7 @@ import {
   Save,
   Settings,
   Share2,
+  Sparkles,
   Trash2,
   Undo2,
   Upload,
@@ -57,6 +58,7 @@ const ZEICHEN = {
   aktualisieren: RefreshCw,
   fehlerMelden: Bug,
   einstellungen: Settings,
+  neuigkeiten: Sparkles,
 } as const satisfies Readonly<Record<string, LucideIcon>>;
 
 export type Knopfaktion = keyof typeof ZEICHEN;

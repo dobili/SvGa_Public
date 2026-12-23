@@ -168,6 +168,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "kellner-london": (1, 14, 30, "erwachsen"),
     "kettering": (1, 15, 30, "erwachsen"),
     "kiki": (1, 16, 30, "erwachsen"),
+    "kip": (1, 13, 30, "jugend"),  # Bully 22.12.2026 (neu gebaut, Kopf 44 %)
     "kira": (1, 14, 30, "jugend"),
     "kit": (1, 15, 30, "jugend"),
     "kowalczyk": (2, 15, 30, "erwachsen"),
@@ -219,6 +220,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "pratt": (1, 16, 30, "alt"),
     "priya": (4, 16, 30, "erwachsen"),
     "pruitt": (1, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "rae": (4, 16, 30, "jugend"),  # Bully 22.12.2026 (neu gebaut, Kopf 44 %)
     "rafe-vell": (1, 12, 30, "jugend"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ray": (5, 17, 30, "alt"),
     "ray-castillo": (3, 17, 30, "erwachsen"),
@@ -299,6 +301,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "ward": (1, 15, 29, "alt"),
     "wendell": (3, 14, 30, "alt"),  # Blindschach 14.12.2026
     "wren": (3, 12, 30, "erwachsen"),  # S3 12.12.2026, Scheitel unter dem Kletterhelm
+    "zane": (2, 14, 30, "jugend"),  # Bully 22.12.2026 (neu gebaut, Kopf 44 %)
     "zeitungsjunge": (5, 16, 26, "kind"),
     "zeitungsleser": (4, 16, 30, "erwachsen"),
     "zoe": (2, 15, 31, "jugend"),

@@ -1939,7 +1939,7 @@
         {
           "kennung": "riverton.zane",
           "name": "figur.zane.name",
-          "sprite": "figuren/skater-jo.png",
+          "sprite": "figuren/zane.png",
           "dialog": "bullies.zane",
           "gegner": "riverton.bullyZane",
           "wenn": "ankunftRivertonGesehen",
@@ -4136,7 +4136,7 @@
         {
           "kennung": "siliconBay.rae",
           "name": "figur.rae.name",
-          "sprite": "figuren/bot-nele.png",
+          "sprite": "figuren/rae.png",
           "dialog": "bullies.rae",
           "gegner": "siliconBay.bullyRae",
           "wenn": "ankunftSiliconBayGesehen",
@@ -8812,7 +8812,7 @@
         {
           "kennung": "capitalArena.kip",
           "name": "figur.kip.name",
-          "sprite": "figuren/bot-luis.png",
+          "sprite": "figuren/kip.png",
           "dialog": "bullies.kip",
           "gegner": "capitalArena.bullyKip",
           "wenn": "arenaGesehen und nicht finaleBesprochen",

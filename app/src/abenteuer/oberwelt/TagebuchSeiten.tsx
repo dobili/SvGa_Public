@@ -29,7 +29,7 @@ import { TAGESGEGNER } from "../regeln/tagesgegner";
 import { EigeneSeiten } from "./Tagebuchseite";
 import { WasBisherGeschah } from "./WasBisherGeschah";
 import { wasJetzt } from "./wasjetzt";
-import { zielangabe } from "./zielsuche";
+import { hatPfeil } from "./zielsuche";
 
 /** Was jede Seite liest. */
 export interface Seitendaten {
@@ -82,12 +82,10 @@ export function AufgabenSeite({
         {laufend.map((q) => {
           const quest = questdaten(q.kennung);
           const schritt = quest ? naechsterSchritt(quest, q) : null;
-          const datenSchritt = quest?.schritte[q.schritt];
-          const hatZiel = datenSchritt ? zielangabe(datenSchritt, daten) !== null : false;
           const titel = tSpiel(quest?.titel ?? q.kennung);
           return (
             <li key={q.kennung}>
-              {hatZiel && (
+              {hatPfeil(q, daten) && (
                 <Zielpfeilknopf
                   titel={titel}
                   an={verfolgt === q.kennung}

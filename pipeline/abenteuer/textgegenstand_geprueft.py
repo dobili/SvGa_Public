@@ -15,20 +15,20 @@ GEPRUEFT: dict[str, str] = {
         "Perfect Move fort ist; die Ankunft läuft nur beim ersten Kommen (ankunftRivertonGesehen)"
     ),
     "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe@wegGhostCapital.leuchtturm": (
-        "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
-        "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+        "Abes Figurenbild hält das Fernrohr, seit dem Kopfneubau gesenkt in der Hand (nachgesehen "
+        "23.12.2026); kein eigenes Kartenteil nötig"
     ),
     "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe@wegGhostCapital.waerterhaus": (
-        "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
-        "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+        "Abes Figurenbild hält das Fernrohr, seit dem Kopfneubau gesenkt in der Hand (nachgesehen "
+        "23.12.2026); kein eigenes Kartenteil nötig"
     ),
     "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe_angebot@wegGhostCapital.leuchtturm": (
-        "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
-        "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+        "Abes Figurenbild hält das Fernrohr, seit dem Kopfneubau gesenkt in der Hand (nachgesehen "
+        "23.12.2026); kein eigenes Kartenteil nötig"
     ),
     "fehlt_auf_karte:fernrohr:weg-ghost-capital.abe_angebot@wegGhostCapital.waerterhaus": (
-        "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
-        "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
+        "Abes Figurenbild hält das Fernrohr, seit dem Kopfneubau gesenkt in der Hand (nachgesehen "
+        "23.12.2026); kein eigenes Kartenteil nötig"
     ),
     "fehlt_auf_karte:bus:maple-falls-aussen.juno_frueh@mapleFalls.aussen": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Juno läuft zum Bus („sie muss los, zum Bus“), der Bus "
@@ -118,7 +118,7 @@ GEPRUEFT: dict[str, str] = {
     ),
     "fehlt_auf_karte:schild:weg-riverton-ironwood.waerterhaus@wegRivertonIronwood.bruecke": (
         "Das Schild ist ins Bild des Wärterhauses gemalt (waerterhaus_vernagelt.png, "
-        "werkzeuge/riverton_schilder_0812.py), rechts neben der vernagelten Tür"
+        "werkzeuge/riverton_schilder_0812.py), links neben der vernagelten Tür"
     ),
     "fehlt_im_bild:schild:desert-springs-aussen.ankunft_zu_fuss@desertSprings.aussen": (
         "„Das Schild sagt alles“ greift die vorige Zeile auf, die das Ortsschild mit #bild und "
@@ -146,8 +146,8 @@ GEPRUEFT: dict[str, str] = {
         "steht direkt am Auslöser tafel"
     ),
     "fehlt_auf_karte:schild:weg-riverton-ironwood.waerterhaus_zettel@wegRivertonIronwood.bruecke": (
-        "Das alte Schild ist ins Bild des Wärterhauses gemalt (wie waerterhaus); der Zettel darunter "
-        "ist für ein eigenes Kartenobjekt zu klein"
+        "Schild und Zettel sind ins Bild des Wärterhauses nach dem Abspann gemalt "
+        "(waerterhaus_offen.png), untereinander links neben der Tür"
     ),
     "fehlt_auf_karte:buehne:silicon-bay-akademie.nova_erstes_treffen@siliconBay.akademie": (
         "„Das Lächeln vom Podium in Riverton“: Erinnerung, kein Podium in der Akademie"

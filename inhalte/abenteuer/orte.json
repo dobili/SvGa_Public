@@ -2769,7 +2769,7 @@
     },
     {
       "kennung": "ironwood",
-      "nachtszenen": "einladungVerabredet und nicht einladungGesehen",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",

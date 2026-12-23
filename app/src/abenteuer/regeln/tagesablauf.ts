@@ -46,6 +46,8 @@ export interface Ablaufblock {
 /** Ablauf einer Person aus tagesablaeufe.json (nur, was die App braucht). */
 export interface Tagesablauf {
   readonly ort?: string;
+  /** Kinder sind schon ab 21 Uhr zu Hause (regeln/nachtsheim.ts). */
+  readonly kind?: boolean;
   readonly bloecke?: readonly Ablaufblock[];
   readonly folgt_geschichte?: boolean;
   /**

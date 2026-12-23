@@ -28,6 +28,7 @@ import { Tagesgegnerzeile } from "./Tagesgegnerzeile";
 import { TAGESGEGNER } from "../regeln/tagesgegner";
 import { EigeneSeiten } from "./Tagebuchseite";
 import { WasBisherGeschah } from "./WasBisherGeschah";
+import { zielRuht } from "./tagesaufstellung";
 import { wasJetzt } from "./wasjetzt";
 import { hatPfeil } from "./zielsuche";
 
@@ -64,6 +65,9 @@ export function AufgabenSeite({
           quests={stand.quests}
           leer={laufend.length === 0}
         />
+      )}
+      {zielRuht(stand, daten) && (
+        <p data-testid="abenteuer-ziel-ruht">{tSpiel("tagebuch.zielRuht")}</p>
       )}
       <ul>
         <Tagesraetselzeile stand={stand} beiLoesen={beiTagesraetsel} />

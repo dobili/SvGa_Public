@@ -19,7 +19,9 @@ import {
 const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
 const lies = <T>(name: string): T => JSON.parse(readFileSync(new URL(name, INHALTE), "utf8")) as T;
 const ablaeufe = lies<Tagesablaeufe>("tagesablaeufe.json");
-const { orte } = lies<{ orte: { kennung: string; figuren: Ortsfigur[] }[] }>("orte.json");
+const { orte } = lies<{
+  orte: { kennung: string; figuren: Ortsfigur[]; nachtszenen?: boolean | string }[];
+}>("orte.json");
 
 /** Wer nachts nicht am Szenenplatz steht: freie Personen und fehlende Objekte zusammen. */
 function weg(
@@ -46,23 +48,32 @@ describe("nachtsheim", () => {
     expect(weg("mapleFalls", { endeAkt1Gesehen: true })).toContain("owen");
   });
 
-  it("lässt die Zwillinge bis zur Ankunftsszene auf der Treppe", () => {
-    expect(weg("cedarCreek", { nadelRiverton: 0 })).not.toContain("zwillinge");
-    expect(weg("cedarCreek", { nadelRiverton: 0 })).not.toContain("jonah");
+  it("lässt die Geschichte in Akt 1 nachts ruhen: kein Ziel, kein Ankunftsdialog hält jemanden", () => {
+    // Clubkampf um vier Uhr früh, Zwillinge um drei auf dem Gehweg (Verifizierer, 23.12.2026).
+    expect(weg("cedarCreek", { nadelRiverton: 0 }, ["dex"])).toEqual(
+      expect.arrayContaining(["zwillinge", "jonah", "dex", "okafor"]),
+    );
+    const club = { ersteNachtGesehen: true, clubBeigetreten: true };
+    expect(weg("mapleFalls", club, ["coachDelgado"], 3)).toEqual(
+      expect.arrayContaining(["coachDelgado", "juno", "lily", "sam"]),
+    );
+    // Erwachsene erst ab 23 Uhr, Kinder ab 21 Uhr.
+    expect(weg("mapleFalls", club, [], 22)).not.toContain("coachDelgado");
+    expect(weg("mapleFalls", club, [], 21)).toContain("juno");
+    expect(weg("mapleFalls", club, [], 7)).toEqual([]);
   });
 
-  it("hält, wer Ziel eines Schritts, Umwegs oder von „Was jetzt?“ ist", () => {
-    expect(weg("cedarCreek", {}, ["dex"])).not.toContain("dex");
-    // Auch über eine andere Figur derselben Person: Ziel ist Carla im Club.
-    expect(weg("mapleFalls", { nadelIronwood: 1 })).toContain("carla");
-    expect(weg("mapleFalls", { nadelIronwood: 1 }, ["carlaClub"])).not.toContain("carla");
+  it("lässt Szenen in der Nacht laufen: erster Abend, Sternennacht", () => {
+    expect(weg("mapleFalls", {}, [], 23)).not.toContain("mutter");
+    const sterne = { maeEingeladen: true, nadelCedarCreek: 0 };
+    expect(weg("cedarCreek", sterne, ["maeSteg"])).not.toContain("maeSteg");
+    expect(weg("cedarCreek", { ...sterne, sternennachtGesehen: true })).toContain("okafor");
   });
 
-  it("hält Mae, solange sie zur Sternennacht einladen kann", () => {
-    const bereit = { reiheMaeBestanden: true };
-    expect(weg("cedarCreek", bereit)).not.toContain("mae");
-    expect(weg("cedarCreek", { ...bereit, maeEingeladen: true })).toContain("mae");
-    expect(weg("cedarCreek", { ...bereit, nachtImLesesaal: true })).toContain("mae");
+  it("hält anderswo weiter, wer Ziel eines Schritts ist", () => {
+    const bereit = { slickGetroffen: true, zuschauenAngeboten: true };
+    expect(weg("riverton", bereit)).toContain("tamsin");
+    expect(weg("riverton", bereit, ["tamsin"])).not.toContain("tamsin");
   });
 
   it("hält Tamsin bis zu Slicks erstem Auftritt und solange sie „Zuschauen“ anbieten kann", () => {
@@ -75,12 +86,6 @@ describe("nachtsheim", () => {
   it("hält Mrs. Albescu, wenn der Held den Schlüssel bringt", () => {
     expect(weg("riverton")).toContain("albescu");
     expect(weg("riverton", { gefundenSchluessel: true })).not.toContain("albescu");
-  });
-
-  it("hält Odette, bis ihr Flohmarkt erledigt ist", () => {
-    const da = { nadelMapleFalls: 1 };
-    expect(weg("wegMapleCedar", da)).not.toContain("odette");
-    expect(weg("wegMapleCedar", { ...da, flohmarktKarteErhalten: true })).toContain("odette");
   });
 
   it("lässt niemanden vor den Augen des Spielers verschwinden", () => {

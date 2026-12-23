@@ -1,0 +1,52 @@
+// Gesamtsimulation, die Nacht: wer wann nach Hause geht, wie regeln/nachtsheim.ts in der App
+// (aus gesamtsimulation-uhr.cjs ausgelagert, Größengrenze 400 Zeilen).
+"use strict";
+
+/** Stunden eines Tages. */
+const STUNDEN = 24;
+/** Nacht der Kinder und aller mit `nachts_heim`, wie NACHT in regeln/nachtsheim.ts. */
+const NACHT = { von: 21, bis: 7 };
+/** Ruhe der Geschichte für Erwachsene an Orten mit `nachtszenen`, wie RUHE in regeln/nachtsheim.ts. */
+const RUHE = { von: 23, bis: 7 };
+
+/** Liegt `stunde` im Block (über Mitternacht, 0 bis 0 ganzer Tag)? */
+function imBlock(b, stunde) {
+  const laenge = (b.bis - b.von + STUNDEN) % STUNDEN || STUNDEN;
+  return (stunde - b.von + STUNDEN) % STUNDEN < laenge;
+}
+
+/** Ruht die Geschichte an diesem Ort? Wie geschichteRuht in regeln/nachtsheim.ts. */
+function geschichteRuht(ort, st, gilt, kind) {
+  const szene = ort.nachtszenen;
+  if (szene === undefined || szene === true) return false;
+  return imBlock(kind ? NACHT : RUHE, st.stunde) && (szene === false || !gilt(st, szene));
+}
+
+/**
+ * Nachts nach Hause wie nachtsheim in regeln/nachtsheim.ts (Befund N6, 22.12.2026): Personen, die
+ * das `wenn` der Szene von 21 bis 7 Uhr nicht hält (frei), und Objekte, die dann fehlen (fehlt).
+ */
+function nachtsHeim(u, st, ort, ziele, gilt) {
+  const frei = new Set();
+  const fehlt = new Set();
+  const ruht = geschichteRuht(ort, st, gilt, true);
+  if (!imBlock(NACHT, st.stunde)) return { frei, fehlt, ruht };
+  const person = (name) => u.person[`${ort.kennung}.${name}`];
+  const gebraucht = new Set([...ziele].map((z) => person(z) || z));
+  for (const f of ort.figuren) {
+    if (f.wenn && !gilt(st, f.wenn)) continue;
+    const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
+    const p = person(name);
+    const ablauf = p && u.ablaeufe[p];
+    if (name === "ambrose" || !geschichteRuht(ort, st, gilt, ablauf?.kind === true)) {
+      const regel = f.nachts_heim;
+      if (!regel || (regel !== true && !gilt(st, regel))) continue;
+      if (gebraucht.has(p || name)) continue;
+    }
+    if (ablauf?.ort === ort.kennung && ablauf.bloecke) frei.add(p);
+    else fehlt.add(name);
+  }
+  return { frei, fehlt, ruht };
+}
+
+module.exports = { imBlock, geschichteRuht, nachtsHeim };

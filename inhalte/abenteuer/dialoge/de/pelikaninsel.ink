@@ -158,13 +158,15 @@ An einem Pfahl hängt ein kleiner Fink aus Blech. Darunter im Sand steckt ein we
     Erst gucken, wer kommt. Dann die Netze. #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "tag":
     {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht bei den Fässern und schält einen Apfel mit dem Taschenmesser. #sprecher:erzaehler
-    Mittag. Um eins hänge ich wieder an den Netzen. #sprecher:oldPete #stimmung:laechelt
+    Mittag. Um eins hänge ich wieder an den Netzen.{not netzeBestanden: Komm vorbei, vier Augen finden das Loch schneller.} #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "abend":
     {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht am Leuchtfeuer und sieht aufs Wasser hinaus. #sprecher:erzaehler
     Abends zähle ich die Boote, die heimkommen. Heute alle. #sprecher:oldPete #stimmung:laechelt
+    {not netzeBestanden: Morgen ab neun suche ich das Loch im großen Netz. Vier Augen finden es schneller. #sprecher:oldPete #stimmung:nachdenklich}
 - else:
     {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht im Pfahlhaus am runden Tisch und mischt ein Kartenspiel. #sprecher:erzaehler
     Nachts spiel ich Karten gegen mich selbst. Ich verliere immer knapp. #sprecher:oldPete #stimmung:lacht
+    {not netzeBestanden: Morgen ab neun suche ich das Loch im großen Netz. Vier Augen finden es schneller. #sprecher:oldPete #stimmung:nachdenklich}
 }
 -> END
 

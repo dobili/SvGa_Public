@@ -18,6 +18,7 @@
  */
 import type { Ortdaten, Spieldaten } from "../daten/laden";
 import { erfuellt } from "../regeln/bedingung";
+import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import {
   MINUTEN_JE_STUNDE,
   MINUTEN_JE_TAG,
@@ -69,7 +70,7 @@ export interface Wachlage extends Pick<
 }
 
 /**
- * Ist in dem Raum jemand wach? Beispiel: Wohnzimmer um 20 Uhr → true (Mama), um 3 Uhr → false,
+ * Ist in dem Raum jemand wach? Beispiel: Wohnzimmer um 20 Uhr → true (Mama), ab 23 Uhr → false,
  * am ersten Abend auch um 3 Uhr → true (sie wartet, `fest_wenn`).
  */
 export function istWach(r: Fensterraum, l: Wachlage): boolean {
@@ -133,7 +134,8 @@ export function mitWache(licht: Licht, w: Wachwelt, stand: Abenteuerstand): Lich
   const haeuser = Object.entries(ZEITEN[w.ort.kennung] ?? {});
   const bewohnt = Object.entries(BEWOHNT[w.ort.kennung] ?? {});
   if (w.innen || !ablaeufe || raeume.length + haeuser.length + bewohnt.length === 0) return licht;
-  const variablen = stand.dialogvariablen;
+  // Mit den Werten aus dem Besitz wie die Karte selbst: Bedingungen fragen auch nach `stunde`.
+  const variablen = { ...stand.dialogvariablen, ...variablenAusBesitz(stand) };
   const stunde = stundeJetzt(stand);
   const brennt = (r: Fensterraum) => {
     const lage = geschichtslage(r.raum, w.ort, stand, w.daten, variablen, ablaeufe, stunde);

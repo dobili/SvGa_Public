@@ -13,6 +13,9 @@ VAR ausgangPortDelacroixRemyPartie = ""
 VAR ausgangPortDelacroixLouPartie = ""
 VAR ausgangDesertSpringsTomasPartie = ""
 VAR ausgangDesertSpringsDotPartie = ""
+// Aus desert-springs-garage.ink, hier nur gelesen: Hinweis auf „Dots Partie“ (23.12.2026).
+VAR margaretErzaehlt = false
+VAR ausgangDesertSpringsDotFernpartie = ""
 VAR ausgangSummitCityKitPartie = ""
 VAR ausgangSummitCityHaraldsenPartie = ""
 
@@ -119,6 +122,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "sieg":
     Dot stellt die Teetasse ab und betrachtet die Stellung lange. #sprecher:erzaehler
     Okoro hätte dir die Hand geschüttelt. Dann ist Mira dran, hier in der Garage. #sprecher:dot #stimmung:laechelt
+    {margaretErzaehlt and ausgangDesertSpringsDotFernpartie == "": Und Margarets letzte Partie liegt noch auf meinem Steckbrett, Liebes. Frag mich danach, wenn du magst. #sprecher:dot #stimmung:nachdenklich}
     -> END
 - "remis":
     Remis. Das ist bei mir schon viel. #sprecher:dot #stimmung:laechelt

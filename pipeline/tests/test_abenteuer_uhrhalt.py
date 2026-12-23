@@ -13,11 +13,6 @@ INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 
 # Noch nicht je Figur entschieden, ob die Geschichte sie halten soll (Auftrag Nachtleben).
 OFFEN = {
-    "mapleFalls.mutter",
-    "mapleFalls.owen",
-    "cedarCreek.zwillinge",
-    "cedarCreek.jonah",
-    "wegMapleCedar.pratt",
     "riverton.tamsin",
     "riverton.albescu",
     "ironwood.bigJoe",

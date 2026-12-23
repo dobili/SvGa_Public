@@ -334,6 +334,10 @@
         "ausloeser"
       ],
       "properties": {
+        "nachtszenen": {
+          "description": "Trägt der Ort dieses Feld, ruht dort nachts die Geschichte (Hauptchat, 23.12.2026): Erwachsene von 23 bis 7 Uhr, Kinder ab 21 Uhr, auch wenn ein Questschritt, `wenn`, `fest_wenn` oder `fest_auf` sie festhielte. Die Bedingung sagt, wann dort doch eine Szene in der Nacht spielt; false: nie (app/src/abenteuer/regeln/nachtsheim.ts).",
+          "type": ["boolean", "string"]
+        },
         "kennung": { "$ref": "#/$defs/kennung" },
         "name": { "$ref": "#/$defs/textschluessel" },
         "nummer": {

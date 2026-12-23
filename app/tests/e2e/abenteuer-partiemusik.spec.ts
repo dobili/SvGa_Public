@@ -52,3 +52,35 @@ test("Kampfmusik: in der Partie das Kampfthema statt Stille", async ({ page, bro
   await expect(page.getByTestId("partiestatus")).toBeVisible({ timeout: ENGINE_FRIST });
   await expect.poll(() => page.evaluate(sollMusik)).toBe("mapleFalls.clubkampf");
 });
+
+/** Merkt sich die Tonerzeuger der Seite, damit der Test sie anhalten kann wie das iPhone im Hintergrund. */
+function merkeTonerzeuger(): void {
+  const Echt = window.AudioContext;
+  const alle: AudioContext[] = [];
+  (globalThis as { __ton?: AudioContext[] }).__ton = alle;
+  window.AudioContext = class extends Echt {
+    constructor(optionen?: AudioContextOptions) {
+      super(optionen);
+      alle.push(this);
+    }
+  };
+}
+
+/** Zustand des jüngsten Tonerzeugers. */
+function tonzustand(): string | null {
+  return (globalThis as { __ton?: AudioContext[] }).__ton?.at(-1)?.state ?? null;
+}
+
+test("Angehaltener Ton: die nächste Berührung weckt ihn, auch bei ausgeschaltetem Ton der App", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "WebKit im Test gibt Web Audio nicht verlässlich frei");
+  await page.addInitScript(merkeTonerzeuger);
+  await starteMitStand(page, STAND);
+  await page.locator(".abenteuer-welt canvas").click({ position: { x: 5, y: 5 } });
+  await page.evaluate(() => (globalThis as { __ton?: AudioContext[] }).__ton?.at(-1)?.suspend());
+  expect(await page.evaluate(tonzustand)).toBe("suspended");
+  await page.locator(".abenteuer-welt canvas").click({ position: { x: 5, y: 5 } });
+  await expect.poll(() => page.evaluate(tonzustand)).toBe("running");
+});

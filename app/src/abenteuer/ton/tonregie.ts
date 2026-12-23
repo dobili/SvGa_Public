@@ -103,6 +103,7 @@ function tonfehler(fehler: unknown): void {
 
 export class Tonregie {
   private lage: Tonlage = STILLE_LAGE;
+  private letzteKarte: Tonlage | null = null; // für partieMitKartenton
   private laut = false;
   /** Klangquellen der aktuellen Karte (T28) und was davon gerade beim Helden klingt. */
   private orte: readonly Klangort[] = [];
@@ -174,6 +175,13 @@ export class Tonregie {
   partieBeginnt(kampfthema: string | null): void {
     if (kampfthema === null || this.lage.bleibt) return;
     this.lage = { ...this.lage, szeneMusik: kampfthema };
+    this.spiele();
+  }
+
+  /** Partie ohne Kampfthema (Reisebrett, Finale): Der Ton der verlassenen Karte läuft weiter. */
+  partieMitKartenton(): void {
+    if (this.lage !== STILLE_LAGE || this.letzteKarte === null) return;
+    this.lage = this.letzteKarte;
     this.spiele();
   }
 
@@ -288,6 +296,9 @@ export class Tonregie {
 
   /** Das Abenteuer wird verlassen: alles blendet aus, die Lage beginnt neu. */
   verlassen(): void {
+    const { karteMusik } = this.lage;
+    if (karteMusik !== null && karteMusik !== TITELMUSIK)
+      this.letzteKarte = betritt(STILLE_LAGE, karteMusik, this.lage.karteGeraeusch);
     this.lage = STILLE_LAGE;
     this.orte = [];
     this.nah = KEINE_NAEHE;

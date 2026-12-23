@@ -184,17 +184,17 @@ Es ist trotzdem schön, sie noch einmal gespielt zu haben. #sprecher:ambrose #st
 }
 Pépé steckt das Streichholz zurück in die Schachtel. #sprecher:erzaehler
 Gut. Dann brennt heute nichts. #sprecher:pepe #stimmung:laechelt
-Die Kiste bringe ich ins Musikhaus, da gehört sie hin. Das eine Blatt behältst du. #sprecher:pepe #stimmung:laechelt
+Die Blätter bringe ich ins Musikhaus, da gehören sie hin. Das eine behältst du. #sprecher:pepe #stimmung:laechelt
 ~ gibFund("formularCafeDesExiles")
 -> END
 
 === pepe_danach ===
-{~Die Kiste steht jetzt im Musikhaus. Henri hat sie neben das Klavier gestellt.|Mein Urgroßvater hätte dir einen Kaffee ausgegeben. Ich hab nur Wasser, aber viel davon.|Hörst du die Frösche? Die spielen auch, nur ohne Brett.} #sprecher:pepe #stimmung:laechelt
+{~Die Blätter sind jetzt im Musikhaus, im Trockenen. Henri liest jeden Abend eins.|Mein Urgroßvater hätte dir einen Kaffee ausgegeben. Ich hab nur Wasser, aber viel davon.|Hörst du die Frösche? Die spielen auch, nur ohne Brett.} #sprecher:pepe #stimmung:laechelt
 -> END
 
 === ereignis_hausboot ===
 {hausbootErledigt:
-    Das Hausboot schaukelt leise. Die Blechkiste ist fort. #sprecher:erzaehler
+    Das Hausboot schaukelt leise. Die Blechkiste ist leer. #sprecher:erzaehler
     -> END
 }
 Am Ende des Stegs liegt ein Hausboot. Eine Laterne brennt, obwohl es Tag ist. #sprecher:erzaehler

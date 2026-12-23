@@ -28,3 +28,12 @@ def sichtanteil(ansicht: kamera.Ansicht, groesse: Feld, held, schwenks, felder) 
         ecken = [kamera.ausschnitt(ansicht, groesse, kamera.kachelmitte(lage), s) for s in schwenks]
         gut += any(kamera.im_bild(ansicht, ecke, f) for ecke in ecken for f in felder)
     return gut, len(held)
+
+
+def weitester_abstand(held, felder) -> int:
+    """Abstand zur Figur in Feldern aus der ungünstigsten Lage des Helden (waagrecht oder senkrecht).
+
+    Beispiel: Musikhaus, Held auf vier möglichen Feldern neben Miss Odiles Platz, sie geht auf (15,6)
+    → bis zu vier Felder, obwohl die nächste Lage nur eines entfernt ist.
+    """
+    return max(min(max(abs(h[0] - f[0]), abs(h[1] - f[1])) for f in felder) for h in held)

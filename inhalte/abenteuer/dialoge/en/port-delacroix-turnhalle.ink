@@ -376,7 +376,7 @@ Nobody claps. But faces that wouldn't look at you after the tournament are looki
 Remy stands between the tables, the trumpet under his arm. He says nothing. #sprecher:erzaehler #schwenk:remy
 He nods. Once. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
-    The pin is a little brass lyre, tarnished green where the salt water was. Miss Odile pins it on you, next to the glass one. #sprecher:erzaehler #schwenk:odile
+    The pin is a little brass lyre, tarnished green where the salt water was. Miss Odile pins it on you, next to the glass one. #sprecher:erzaehler #gehe:odile>held #schwenk:held
 }
 // Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
 Tomorrow morning the desert train leaves westward from the station. It stops at the canyon, and from there the old canyon trail leads to Desert Springs. Mira Castillo plays there, in a garage by the motel. #sprecher:odile #stimmung:laechelt #schwenk:odile

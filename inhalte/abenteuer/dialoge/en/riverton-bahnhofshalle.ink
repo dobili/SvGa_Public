@@ -84,8 +84,8 @@ Now it's right. And I'll give you an extra minute, for the day you need it. #spr
 // Kleine Geschichte Mr. Harlan, Stufen C und D (Ortsblatt Riverton).
 === harlan_spaeter ===
 {endeAkt3Gesehen:
-    Next to the big clock hangs a second, small one now. Below it a cardboard sign: “For people with time.” #sprecher:erzaehler
-    Mr. Harlan looks up from his board. #sprecher:erzaehler
+    Mr. Harlan is turning a second, small clock in his hand. A cardboard tag dangles from it: “For people with time.” #sprecher:erzaehler
+    He doesn't wind it. #sprecher:erzaehler
     Sit down. Nothing ticks here. #sprecher:harlan #stimmung:laechelt
 - else:
     On the bench under the clock stands a second board, the pieces in the middle of a game. #sprecher:erzaehler

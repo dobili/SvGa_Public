@@ -378,7 +378,7 @@ Niemand klatscht. Aber Gesichter, die dich nach dem Turnier nicht angesehen habe
 Remy steht zwischen den Tischen, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
 Er nickt. Einmal. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
-    Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #schwenk:odile
+    Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #gehe:odile>held #schwenk:held
 }
 // Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
 Morgen früh fährt am Bahnhof der Wüstenzug nach Westen. Er hält am Canyon, von dort führt der alte Canyonpfad nach Desert Springs. Dort spielt Mira Castillo, in einer Garage am Motel. #sprecher:odile #stimmung:laechelt #schwenk:odile

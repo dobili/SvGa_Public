@@ -25,7 +25,7 @@ import { durchblickDer, type Gemerkt } from "./durchblickschicht";
 import glasdaten from "./fensterglas.json" with { type: "json" };
 import { feinheit } from "./feinbild";
 import { glaszeilen, type Glaszeile } from "./glasflaeche";
-import { hausraeume } from "./hausraum";
+import { hausraeume, mitFeld } from "./hausraum";
 import { Lampenschein, UMBLENDEN_MS } from "./lampenschein";
 
 /** Schein eines Fensters: Mitte und Halbmesser in Bildpixeln. */
@@ -42,7 +42,11 @@ interface Fensterhaus {
 
 /** Glasflächen: Zeile, erste Spalte, Spalte nach der letzten (Bildpixel). */
 const SCHEIBEN = glasdaten.scheiben as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
-/** Fenster von innen: Möbel → Scheibe; mehrere Namen teilen sich ein Bild (wzFenster, mf2Fenster). */
+/**
+ * Fenster und Glastüren von innen: Möbel → Scheibe; mehrere Namen teilen sich ein Bild (wzFenster,
+ * mf2Fenster). „Möbel@x,y“ meint nur das auf diesem Feld (hausraum.ts, mitFeld): Dieselbe Glastür
+ * führt in Silicon Bay aus der Lobby ins Freie, im Serverraum in einen hellen Flur.
+ */
 const INNEN: Readonly<Record<string, string>> = glasdaten.innen;
 const WOHNHAEUSER = glasdaten.wohnhaeuser as unknown as Readonly<
   Record<string, Omit<Fensterhaus, "raum">>
@@ -141,8 +145,9 @@ export class Glasschicht {
 
   /** Legt die Scheibe zu einem Möbelbild an, wenn seine Glasflächen bekannt sind. */
   private nimm(eintrag: Gemerkt): void {
-    if (INNEN[eintrag.moebel.name]) {
-      this.nimmInnen(eintrag);
+    const innen = INNEN[eintrag.moebel.name] ?? INNEN[mitFeld(eintrag.moebel)];
+    if (innen) {
+      this.nimmInnen(eintrag, innen);
       return;
     }
     const eigenes = AUSSEN[eintrag.moebel.name];
@@ -164,10 +169,10 @@ export class Glasschicht {
    * Ein Fenster von innen. Eine Tür, die sich öffnet (tuerbilder.ts), bekommt je Stufe eine Scheibe,
    * zu sehen nur bei deren Bild: Sonst bliebe das Dunkel in der offenen Tür stehen.
    */
-  private nimmInnen(eintrag: Gemerkt): void {
+  private nimmInnen(eintrag: Gemerkt, scheibe: string): void {
     const { name, tuerbilder } = eintrag.moebel;
     for (const stufe of tuerbilder?.folge ?? [name]) {
-      const zeilen = SCHEIBEN[INNEN[stufe] ?? ""];
+      const zeilen = SCHEIBEN[tuerbilder ? (INNEN[stufe] ?? "") : scheibe];
       if (!zeilen) continue; // ganz offen: kein Glas
       const glas = this.scheibe(eintrag, stufe, zeilen);
       glas.setTint(NACHTGLAS).setBlendMode(Phaser.BlendModes.MULTIPLY);

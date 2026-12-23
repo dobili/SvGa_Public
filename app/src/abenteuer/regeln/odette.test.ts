@@ -17,22 +17,25 @@ function wenn(kennung: string): string {
 
 describe("Odette", () => {
   it("steht nach Akt 1 in jedem Stand an genau einem Ort", () => {
-    const wahl = [false, true];
-    for (const odetteGetroffen of wahl)
-      for (const flohmarktKarteErhalten of wahl)
-        for (const odetteAmSee of wahl) {
-          const stand = {
-            nadelMapleFalls: 1,
-            endeAkt1Gesehen: true,
-            odetteGetroffen,
-            flohmarktKarteErhalten,
-            odetteAmSee,
-          };
-          const orteMitIhr = ["wegMapleCedar.odette", "wegGhostCapital.odette"].filter((k) =>
-            erfuellt(wenn(k), stand),
-          );
-          expect(orteMitIhr, JSON.stringify(stand)).toHaveLength(1);
-        }
+    const namen = ["odetteGetroffen", "flohmarktKarteErhalten", "odetteAmSee", "endeAkt3Gesehen"];
+    for (let bits = 0; bits < 2 ** namen.length; bits += 1) {
+      const wahl = Object.fromEntries(
+        namen.map((n, i) => [n, Math.floor(bits / 2 ** i) % 2 === 1]),
+      );
+      const stand = { nadelMapleFalls: 1, endeAkt1Gesehen: true, ...wahl };
+      const orteMitIhr = ["wegMapleCedar.odette", "wegGhostCapital.odette"].filter((k) =>
+        erfuellt(wenn(k), stand),
+      );
+      expect(orteMitIhr, JSON.stringify(stand)).toHaveLength(1);
+    }
+  });
+
+  it("wartet ungetroffen am Flohmarkt, bis Akt 4 beginnt, dann am See", () => {
+    const stand = { nadelMapleFalls: 1, endeAkt1Gesehen: true };
+    expect(erfuellt(wenn("wegMapleCedar.odette"), stand)).toBe(true);
+    expect(erfuellt(wenn("wegGhostCapital.odette"), { ...stand, endeAkt3Gesehen: true })).toBe(
+      true,
+    );
   });
 
   it("bleibt für begonnene Fallen am Flohmarkt und ist nach der Karte am See", () => {

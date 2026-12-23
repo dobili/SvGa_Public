@@ -1359,7 +1359,7 @@
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
           "dialog": "weg-maple-cedar.ereignis_flohmarkt",
-          "wenn": "nadelMapleFalls >= 1 und (nicht endeAkt1Gesehen oder (odetteGetroffen und nicht flohmarktKarteErhalten und nicht odetteAmSee))"
+          "wenn": "nadelMapleFalls >= 1 und (nicht endeAkt1Gesehen oder (nicht flohmarktKarteErhalten und nicht odetteAmSee und (odetteGetroffen oder nicht endeAkt3Gesehen)))"
         },
         {
           "kennung": "wegMapleCedar.tessaFluss",
@@ -1502,7 +1502,7 @@
           "art": "dialog",
           "dialog": "weg-maple-cedar.ereignis_flohmarkt",
           "braucht": "odette",
-          "braucht_wenn": "nadelMapleFalls >= 1 und (nicht endeAkt1Gesehen oder (odetteGetroffen und nicht flohmarktKarteErhalten und nicht odetteAmSee))"
+          "braucht_wenn": "nadelMapleFalls >= 1 und (nicht endeAkt1Gesehen oder (nicht flohmarktKarteErhalten und nicht odetteAmSee und (odetteGetroffen oder nicht endeAkt3Gesehen)))"
         },
         {
           "name": "seite00",
@@ -8495,7 +8495,7 @@
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
           "dialog": "weg-ghost-capital.odette",
-          "wenn": "nicht odetteGetroffen oder flohmarktKarteErhalten oder odetteAmSee"
+          "wenn": "flohmarktKarteErhalten oder odetteAmSee oder (endeAkt3Gesehen und nicht odetteGetroffen)"
         },
         {
           "kennung": "wegGhostCapital.wanderer",

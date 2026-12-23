@@ -66,7 +66,13 @@
   "objekte": [
     {
       "moebel": "lpLinde",
-      "feld": [35, 37]
+      "feld": [35, 37],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlLinde",
+      "feld": [35, 37],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "ld18Kurbelwinde",
@@ -314,7 +320,13 @@
     },
     {
       "moebel": "mfAhorn",
-      "feld": [19, 40]
+      "feld": [19, 40],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlAhorn",
+      "feld": [19, 40],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "bqParkbank",
@@ -341,72 +353,172 @@
     {
       "moebel": "mf4BaumRot",
       "feld": [2, 47],
-      "versatz": [-4, 1]
+      "versatz": [-4, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [2, 47],
+      "versatz": [-4, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
       "feld": [29, 47],
-      "versatz": [0, 1]
+      "versatz": [0, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [29, 47],
+      "versatz": [0, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
       "feld": [61, 47],
-      "versatz": [7, 7]
+      "versatz": [7, 7],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [61, 47],
+      "versatz": [7, 7],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
       "feld": [5, 47],
-      "versatz": [7, 6]
+      "versatz": [7, 6],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [5, 47],
+      "versatz": [7, 6],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
       "feld": [11, 47],
-      "versatz": [-2, 1]
+      "versatz": [-2, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [11, 47],
+      "versatz": [-2, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
       "feld": [19, 47],
-      "versatz": [7, 0]
+      "versatz": [7, 0],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [19, 47],
+      "versatz": [7, 0],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
       "feld": [24, 47],
-      "versatz": [4, 6]
+      "versatz": [4, 6],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [24, 47],
+      "versatz": [4, 6],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
       "feld": [57, 47],
-      "versatz": [-8, 7]
+      "versatz": [-8, 7],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [57, 47],
+      "versatz": [-8, 7],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
       "feld": [65, 47],
-      "versatz": [0, 3]
+      "versatz": [0, 3],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [65, 47],
+      "versatz": [0, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
       "feld": [69, 47],
-      "versatz": [-5, 5]
+      "versatz": [-5, 5],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [69, 47],
+      "versatz": [-5, 5],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [70, 27]
+      "feld": [70, 27],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [70, 27],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [1, 22]
+      "feld": [1, 22],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [1, 22],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [5, 22]
+      "feld": [5, 22],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [5, 22],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
-      "feld": [71, 37]
+      "feld": [71, 37],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [71, 37],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
-      "feld": [9, 23]
+      "feld": [9, 23],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [9, 23],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg6BootLaengs",
@@ -420,15 +532,33 @@
     },
     {
       "moebel": "wg4Erle",
-      "feld": [48, 1]
+      "feld": [48, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [48, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
-      "feld": [49, 23]
+      "feld": [49, 23],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [49, 23],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [53, 22]
+      "feld": [53, 22],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [53, 22],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4Gemuesebeet",
@@ -440,11 +570,23 @@
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [47, 36]
+      "feld": [47, 36],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [47, 36],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
-      "feld": [54, 37]
+      "feld": [54, 37],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [54, 37],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "ld9SchildAnkerTaue",
@@ -453,11 +595,23 @@
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [45, 3]
+      "feld": [45, 3],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [45, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Erle",
-      "feld": [51, 5]
+      "feld": [51, 5],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp170",
+      "feld": [51, 5],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "ld20Dorfbaeckerei",
@@ -477,7 +631,13 @@
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [60, 41]
+      "feld": [60, 41],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [60, 41],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf2Blumenbeet",
@@ -896,11 +1056,17 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["rustikal", "klassisch", "natur", "einfach", "laendlich", "landhaus", "modern"],
+  "stil": [
+    "rustikal",
+    "klassisch",
+    "natur",
+    "einfach",
+    "laendlich",
+    "landhaus",
+    "modern"
+  ],
   "ufer": "stein",
   "datei": "karten/lockport-aussen.json",
   "wasserton": "kanal",
-  "sperren": [
-    [26, 9]
-  ]
+  "sperren": [[26, 9]]
 }

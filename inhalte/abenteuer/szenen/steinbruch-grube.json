@@ -132,19 +132,43 @@
     },
     {
       "moebel": "st5Birke",
-      "feld": [6, 1]
+      "feld": [6, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [6, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5BirkeKlein",
-      "feld": [28, 1]
+      "feld": [28, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [28, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5BirkeKlein",
-      "feld": [50, 1]
+      "feld": [50, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [50, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5Birke",
-      "feld": [63, 2]
+      "feld": [63, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [63, 2],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Busch",
@@ -456,11 +480,23 @@
     },
     {
       "moebel": "st5Birke",
-      "feld": [20, 1]
+      "feld": [20, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [20, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5BirkeKlein",
-      "feld": [57, 1]
+      "feld": [57, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [57, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "scFelsGross",
@@ -604,7 +640,13 @@
     },
     {
       "moebel": "st5BirkeKlein",
-      "feld": [3, 42]
+      "feld": [3, 42],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [3, 42],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Busch",
@@ -681,32 +723,74 @@
     {
       "moebel": "st5BirkeKlein",
       "feld": [0, 28],
-      "vorn": true
+      "vorn": true,
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [0, 28],
+      "vorn": true,
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5BirkeKlein",
       "feld": [0, 37],
-      "vorn": true
+      "vorn": true,
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [0, 37],
+      "vorn": true,
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5BirkeKlein",
       "feld": [0, 45],
-      "vorn": true
+      "vorn": true,
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [0, 45],
+      "vorn": true,
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5BirkeKlein",
       "feld": [67, 28],
-      "vorn": true
+      "vorn": true,
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [67, 28],
+      "vorn": true,
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5BirkeKlein",
       "feld": [67, 35],
-      "vorn": true
+      "vorn": true,
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [67, 35],
+      "vorn": true,
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "st5BirkeKlein",
       "feld": [67, 44],
-      "vorn": true
+      "vorn": true,
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [67, 44],
+      "vorn": true,
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Busch",

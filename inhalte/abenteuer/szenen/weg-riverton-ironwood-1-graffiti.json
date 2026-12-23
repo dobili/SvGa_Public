@@ -523,23 +523,53 @@
     },
     {
       "moebel": "wg4ObstbaumKlein",
-      "feld": [3, 47]
+      "feld": [3, 47],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlObstbaum",
+      "feld": [3, 47],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4ObstbaumKlein",
-      "feld": [8, 49]
+      "feld": [8, 49],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlObstbaum",
+      "feld": [8, 49],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4ObstbaumKlein",
-      "feld": [12, 46]
+      "feld": [12, 46],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlObstbaum",
+      "feld": [12, 46],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4ObstbaumKlein",
-      "feld": [5, 55]
+      "feld": [5, 55],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlObstbaum",
+      "feld": [5, 55],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4ObstbaumKlein",
-      "feld": [11, 57]
+      "feld": [11, 57],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlObstbaum",
+      "feld": [11, 57],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "cc7Picknicktisch",
@@ -549,7 +579,13 @@
     },
     {
       "moebel": "wg4Laubbaum",
-      "feld": [1, 60]
+      "feld": [1, 60],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [1, 60],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Gras",
@@ -1112,11 +1148,23 @@
     },
     {
       "moebel": "wg4ObstbaumKlein",
-      "feld": [10, 80]
+      "feld": [10, 80],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlObstbaum",
+      "feld": [10, 80],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4ObstbaumKlein",
-      "feld": [13, 80]
+      "feld": [13, 80],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlObstbaum",
+      "feld": [13, 80],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4BuschBluete",
@@ -1559,99 +1607,235 @@
     },
     {
       "moebel": "wr5Pappel",
-      "feld": [14, 166]
+      "feld": [14, 166],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [14, 166],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wr5Pappel",
-      "feld": [12, 172]
+      "feld": [12, 172],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [12, 172],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wr5Pappel",
-      "feld": [14, 178]
+      "feld": [14, 178],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [14, 178],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wr5Pappel",
-      "feld": [12, 184]
+      "feld": [12, 184],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [12, 184],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [28, 1],
-      "versatz": [4, 6]
+      "versatz": [4, 6],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [28, 1],
+      "versatz": [4, 6],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [28, 13],
-      "versatz": [-1, -5]
+      "versatz": [-1, -5],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [28, 13],
+      "versatz": [-1, -5],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [29, 26],
-      "versatz": [2, 1]
+      "versatz": [2, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [29, 26],
+      "versatz": [2, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [30, 38],
-      "versatz": [1, 6]
+      "versatz": [1, 6],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [30, 38],
+      "versatz": [1, 6],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [28, 53],
-      "versatz": [-4, 1]
+      "versatz": [-4, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [28, 53],
+      "versatz": [-4, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
       "feld": [28, 66],
-      "versatz": [1, 0]
+      "versatz": [1, 0],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [28, 66],
+      "versatz": [1, 0],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [30, 74],
-      "versatz": [-5, 5]
+      "versatz": [-5, 5],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [30, 74],
+      "versatz": [-5, 5],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [29, 90],
-      "versatz": [-1, 5]
+      "versatz": [-1, 5],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [29, 90],
+      "versatz": [-1, 5],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
       "feld": [28, 98],
-      "versatz": [4, -5]
+      "versatz": [4, -5],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [28, 98],
+      "versatz": [4, -5],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
       "feld": [29, 113],
-      "versatz": [-5, -6]
+      "versatz": [-5, -6],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [29, 113],
+      "versatz": [-5, -6],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [28, 125],
-      "versatz": [5, 2]
+      "versatz": [5, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [28, 125],
+      "versatz": [5, 2],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
       "feld": [28, 134],
-      "versatz": [1, 4]
+      "versatz": [1, 4],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [28, 134],
+      "versatz": [1, 4],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
       "feld": [28, 145],
-      "versatz": [1, 5]
+      "versatz": [1, 5],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [28, 145],
+      "versatz": [1, 5],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
       "feld": [28, 157],
-      "versatz": [3, -3]
+      "versatz": [3, -3],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [28, 157],
+      "versatz": [3, -3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
       "feld": [29, 171],
-      "versatz": [2, 2]
+      "versatz": [2, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [29, 171],
+      "versatz": [2, 2],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
       "feld": [28, 182],
-      "versatz": [0, -3]
+      "versatz": [0, -3],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [28, 182],
+      "versatz": [0, -3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4BuschBreit",
@@ -1850,27 +2034,63 @@
     },
     {
       "moebel": "wg4LaubbaumB",
-      "feld": [3, 166]
+      "feld": [3, 166],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [3, 166],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
-      "feld": [8, 172]
+      "feld": [8, 172],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [8, 172],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
-      "feld": [3, 179]
+      "feld": [3, 179],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [3, 179],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
-      "feld": [9, 182]
+      "feld": [9, 182],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [9, 182],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4LaubbaumB",
-      "feld": [6, 90]
+      "feld": [6, 90],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [6, 90],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
-      "feld": [11, 89]
+      "feld": [11, 89],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [11, 89],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Gras",

@@ -998,7 +998,8 @@ auf jeder soll etwas passieren, das man entdecken kann. Die Geschichten dazu ste
     Wohnhäuser. Häuser in einer Straße dürfen verschieden groß sein, aber nicht um mehr als das
     Doppelte, außer bei Fabrik, Kirche oder Hochhaus.
 67. **Winter an Bäumen** (Gutachten Runde 8, Befund k). Im Winterzustand (`"jahreszeit": "winter"`)
-    behält jeder Baum einen sichtbaren Stamm. Laubbäume sind kahl oder tragen Schnee auf der Krone,
+    behält jeder Baum einen sichtbaren Stamm. Laubbäume sind kahl gezeichnet (`ntKahl*`, seit 23.12.2026
+    auch im Schnee, der Rasenfleck am Stamm wird weiß; Dauertest `test_abenteuer_kahle_baeume.py`),
     Nadelbäume bleiben dunkelgrün mit Schneekappen. Ein weißer Kreis ohne Stamm liest sich als
     Schneeball und ist ein Befund. Herbstlaub (Rot, Orange, Gelb) trägt die Kappe wie Grün; Häuser
     tragen Schnee auf dem Dach bis zur Traufe (RO53.5).

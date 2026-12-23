@@ -1075,6 +1075,10 @@
     "rahmen": [16, 33, 31, 50],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/waerterhaus_offen.png": {
+    "rahmen": [16, 33, 31, 50],
+    "herkunft": "von Hand"
+  },
   "spiel/eigene/faehre_kajuete_m.png": {
     "rahmen": [16, 72, 30, 96],
     "herkunft": "von Hand",

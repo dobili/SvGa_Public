@@ -1103,7 +1103,8 @@
     {
       "moebel": "wsgOhrstoepsel",
       "feld": [84, 10],
-      "versatz": [8, 9]
+      "versatz": [8, 9],
+      "wenn": "nicht ohrstoepselGefunden"
     },
     {
       "moebel": "ntKahlCity9",

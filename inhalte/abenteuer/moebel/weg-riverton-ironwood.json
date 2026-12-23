@@ -1371,6 +1371,25 @@
       "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Haus unter dem Dachfirst bis zur Türschwelle (Stufe vorn frei)",
       "sortierlinie": 59
     },
+    "wr12WaerterhausOffen": {
+      "quelle": "spiel/eigene/waerterhaus_offen.png",
+      "quelle_fein": "spiel/eigene/f15/waerterhaus_offen.png",
+      "fein": 1.5,
+      "kleinbau": "Häuschen des Brückenwärters mit einem Raum, bewusst kleiner als ein Wohnhaus (10.85)",
+      "breite": 48,
+      "hoehe": 64,
+      "dach": [[0, 0, 31, 17], [39, 0, 43, 27], [5, 17, 12, 24], [33, 16, 39, 21], [31, 10, 33, 19], [12, 17, 16, 20], [5, 24, 9, 27], [36, 21, 39, 24], [38, 10, 39, 16], [12, 20, 14, 22], [5, 27, 7, 29], [41, 27, 43, 29], [16, 17, 18, 18], [34, 21, 36, 22], [9, 24, 11, 25], [37, 24, 39, 25], [30, 17, 31, 18], [16, 18, 17, 19], [32, 19, 33, 20], [14, 20, 15, 21], [12, 22, 13, 23], [35, 22, 36, 23], [9, 25, 10, 26], [38, 25, 39, 26], [7, 27, 8, 28], [40, 27, 41, 28], [5, 29, 6, 30], [42, 29, 43, 30]],
+      "dach_umriss": true,
+      "kollision": true,
+      "art": "gebaeude",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "blick": "unten",
+      "beschreibung": "Brückenwärterhaus im Epilog: Bretter ab, Tür frisch gestrichen, Fenster geputzt, kleines Fenster neben der Tür, neuer Zettel unter dem alten Schild; sonst wie wr12WaerterhausVernagelt (werkzeuge/waerterhaus_offen_2312.py)",
+      "maske_fein": ["............", "............", "............", "............", ".##########.", ".##########.", ".##########.", ".##########.", ".##########.", ".##########.", ".##########.", ".##########.", ".##########.", ".##########.", ".##########.", "............"],
+      "maske_fein_von_hand": "wie wr12WaerterhausVernagelt: Haus unter dem Dachfirst bis zur Türschwelle (Stufe vorn frei)",
+      "sortierlinie": 59
+    },
     "wr12Fabrikruine": {
       "quelle": "spiel/eigene/fabrikruine.png",
       "quelle_fein": "spiel/eigene/f15/fabrikruine.png",

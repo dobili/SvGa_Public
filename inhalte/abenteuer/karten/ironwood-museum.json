@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 44,
+ "nextobjectid": 45,
  "layers": [
   {
    "id": 1,
@@ -1959,11 +1959,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht glasfunkeGefunden"
       }
      ]
     },
     {
      "id": 39,
+     "name": "iw23VitrineOhneFunke",
+     "type": "moebel",
+     "x": 272,
+     "y": 144,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 184
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "glasfunkeGefunden"
+      }
+     ]
+    },
+    {
+     "id": 40,
      "name": "iw8Schaukasten3",
      "type": "moebel",
      "x": 304,
@@ -1986,7 +2019,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "cc6TuerSued",
      "type": "moebel",
      "x": 112,
@@ -2014,7 +2047,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 112,
@@ -2037,7 +2070,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 43,
      "name": "cc6TuerSued",
      "type": "moebel",
      "x": 128,
@@ -2065,7 +2098,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 44,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 128,

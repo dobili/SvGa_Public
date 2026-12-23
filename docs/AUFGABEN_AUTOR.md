@@ -168,6 +168,21 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3544. **Reisen zu dritt und Zug (0.4.20, nur Beta):** (1) Fahren Mama und Juno mit, steigen beide ein,
+      kommen neben dir an oder verabschieden sich mit einem Satz. (2) In Cedar Creek fährt ein Zug nach
+      Riverton, aber erst, wenn du einmal dort warst; Züge gibt es nur noch an Orten mit Gleisen, das letzte
+      Stück nach Maple Falls fährt der Bus. (3) Nach Mamas Nein zu Ironwood zeigt der Pfeil auf Juno.
+      (4) In Ironwood fahren nach Victors Einladung beide Haltestellen zuerst nach Silicon Bay, wie der Pfeil.
+- [ ] N3545. **Winter (0.4.20, nur Beta):** Laubbäume sind auf allen Schneekarten kahl und haben sonst Laub.
+      Schnee liegt nur auf den Dachflächen, mit weichem Rand. In Silicon Bay sind die Laubbäume immer kahl.
+- [ ] N3546. **Figuren (0.4.20, nur Beta):** Zane, Rae, Kip, Ruben und der Junge aus dem Notzelt haben eigene
+      Figuren passend zum Porträt. Zanes und Raes Gruppe bleibt am Platz, bis du alle drei besiegt hast; danach
+      gehen sie gemeinsam hinaus und sind nachts zu Hause. Wer nach einer Partie geht, spricht erst zu Ende.
+      Passanten laufen an den Seiten der Wege.
+- [ ] N3547. **Fenster von innen, Ufer und Felsen (0.4.20, nur Beta):** Nachts sind die Fenster in den Räumen
+      dunkel, auch die Glastür der Bahnhofshalle in Riverton. Die Ufer in Cedar Creek und im Zedernwald sind
+      rund, und an Felskanten am Kartenrand gibt es keine hellen Blöcke mehr. Junos Haus heißt im Text jetzt
+      „das Haus mit dem roten Dach“, passend zum Bild.
 - [ ] N3540. **Akt 1 mit frischem Spielstand (0.4.19, nur Beta):** Fang ein neues Spiel an und spiel bis zur
       Ankunft in Riverton. Achte besonders auf: (1) Drei neue Bilder, wenn Zeit vergeht: Schulvormittag, Abend
       mit Rucksack und Freitagmorgen vor der Fahrt nach Cedar Creek. (2) Niemand steht an zwei Orten zugleich

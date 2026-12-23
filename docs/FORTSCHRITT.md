@@ -1,3 +1,11 @@
+Stand: 23.12.2026 morgens (Haupt-Chat): **0.4.20 vorbereitet** (beta 0.4.19, main 0.4.8; Hochladen erst nach dem
+Akt-1-Test des Autors). Darin: s3/paket-0420 (Figuren, Winter, Ufer, Felskanten), s3/winterbaeume-0421,
+schluss/laufplatz, zane-0420, reisen-worte (Reisen zu dritt, Bus Ironwood, rotes Dach), innenfenster-0420.
+Privat: entwurf-0420, vor dem Hochladen auf main.
+Folgt: schluss/akt2-funde mit den zwölf Zeitsprungbildern (privat s3/szenenbilder-2312), nachtleben-probe,
+fenster-haeuser-1 (S4), tiere-sperre (nur „gleich“, wird nachgebessert), s3/ausnahmen-karten (Lücken hinter
+Möbeln, durchlaufbare Dinge, unsichtbare Wände), Probelauf Akt 3 (Verifizierer), dann Akt 4.
+
 Stand: 22.12.2026 nachts (Haupt-Chat): **0.4.19 für beta** (main bleibt 0.4.8): Akt 1 (S2:
 schluss/akt1-fertig, schluss/akt1-nachtrag: niemand doppelt, Kinder nachts zu Hause, drei Zeitsprungbilder,
 Blickpunkte, kurze Fassungen beim zweiten Ansprechen), Licht nach der Uhr und leuchtende Fenster als Probe

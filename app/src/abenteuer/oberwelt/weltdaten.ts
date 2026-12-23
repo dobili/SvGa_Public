@@ -20,7 +20,7 @@ export { ladeDialog } from "../dialog/dialogdatei";
 import { liesBelebung, statistenbild, statistenportraet, statistensatz } from "./belebung";
 import type { SprechblasenInhalt } from "./Sprechblase";
 import { ohneAbwesende } from "../regeln/abwesenheit";
-import { ohneFigurenNachBedingung } from "../regeln/figurbedingung";
+import { dingbedingungen, ohneFigurenNachBedingung } from "../regeln/figurbedingung";
 import { wennMitVorbei } from "../regeln/vorbeilauf";
 import {
   aufstellungsstunde,
@@ -215,20 +215,19 @@ export async function ladeWelt(
   ]);
   // Jahreszeit (kartenjahreszeit.ts), Ambrose im Tiefpunkt fort, Figuren und Möbel nach `wenn`.
   const jz = jahreszeitlich(geladen, fund.karte, variablen, kartenkennung, fassung.zustand);
-  const wennZu = (name: string) => wennMitVorbei(figurZu(fund.ort, name));
+  const dinge = dingbedingungen(fund.ort.ausloeser, kartenkennung);
+  const wennZu = (n: string, typ = "figur") =>
+    typ === "ausloeser" ? dinge.get(n) : wennMitVorbei(figurZu(fund.ort, n));
   const gehend = gehendeFiguren(vorher, kartenkennung, wennZu, variablen);
   const ohneVerborgene = ohneFigurenNachBedingung(
     ohneAbwesende(jz.karte, variablen as Abenteuerstand["dialogvariablen"]),
-    (name) => (gehend.includes(name) ? undefined : wennZu(name)),
+    (name, typ) => (gehend.includes(name) ? undefined : wennZu(name, typ)),
     variablen,
   );
   // Begleiter (regeln/gefolge.ts) gehen mit dem Helden und stehen nicht an ihrem Platz.
-  const begleiter =
-    fund.ort.art === "erinnerung"
-      ? []
-      : begleiterFuer(fund.ort.begleiter, variablen, kartenkennung);
-  // Tagesabläufe (regeln/tagesablauf.ts): die Uhr stellt die Figuren auf, die Geschichte geht vor.
-  // Auf derselben Karte bleibt die Stunde des letzten Aufbaus (Coach nach der Partie, 28.11.2026).
+  const erinnerung = fund.ort.art === "erinnerung";
+  const begleiter = erinnerung ? [] : begleiterFuer(fund.ort.begleiter, variablen, kartenkennung);
+  // Tagesabläufe (regeln/tagesablauf.ts); auf derselben Karte bleibt die Stunde des letzten Aufbaus.
   const stunde = aufstellungsstunde(vorher, kartenkennung, stundeJetzt(stand ?? {}));
   const aufgestellt = stand
     ? nachUhr(
@@ -250,7 +249,6 @@ export async function ladeWelt(
     begleitendeObjekte(fund.ort, begleiter, vorher),
   );
   const karte = gesperrt.karte;
-  const erinnerung = fund.ort.art === "erinnerung";
   const spriteVon = (name: string) => spriteZu(daten.orte, fund.ort, name);
   const standbildindex = await ladeStandbildindex();
   const gefolgebilder = await begleiterbilderFuer(daten.orte, begleiter);
@@ -271,7 +269,7 @@ export async function ladeWelt(
     daten,
     ort: fund.ort,
     innen: fund.karte.innen,
-    erinnerung: fund.ort.art === "erinnerung",
+    erinnerung,
     karte,
     kachelbild: stilbild ?? kachelbild,
     heldbild,

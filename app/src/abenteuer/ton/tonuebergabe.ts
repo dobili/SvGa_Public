@@ -8,12 +8,15 @@
  * nächste übernimmt ihn, ohne dass er abreißt. Geht es in die Lern-App, blendet er wie bisher gleich
  * aus.
  * Rolle im Gesamtbild: ton/useAbenteuerton.ts meldet Aufbau, Abbau und Stummschalter.
- * Abhängigkeiten: app/sichtbareAnsicht.ts, app/ton.ts, schnittstelle/modul.ts, ton/tonregie.ts.
+ * Abhängigkeiten: app/sichtbareAnsicht.ts, app/ton.ts, schnittstelle/modul.ts, ton/tonregie.ts,
+ * ton/tonwache.ts, ton/tonprotokoll.ts.
  */
 import { sichtbareZusatzansicht } from "../../app/sichtbareAnsicht";
 import { entsperreTon, halteTonWach, setzeTonsitzung } from "../../app/ton";
 import { ANSICHT_ABENTEUER } from "../schnittstelle/modul";
+import { vermerke } from "./tonprotokoll";
 import { tonregie } from "./tonregie";
+import { bewacheTon } from "./tonwache";
 
 /**
  * So lange (ms) klingt der Ton weiter, wenn die nächste Ansicht des Spiels noch lädt. Großzügig für
@@ -39,14 +42,19 @@ export function haltTonWach(): void {
   const schlafeNicht = halteTonWach();
   const beiSichtwechsel = () => {
     if (document.visibilityState !== "visible") return;
+    vermerke("Seite wieder sichtbar");
     entsperreTon();
     tonregie.nachgeladen();
   };
   document.addEventListener("visibilitychange", beiSichtwechsel);
+  const wacheAus = bewacheTon();
+  vermerke("Ton wach");
   schlafe = () => {
+    wacheAus();
     schlafeNicht();
     setzeTonsitzung("auto");
     document.removeEventListener("visibilitychange", beiSichtwechsel);
+    vermerke("Ton schläft (stumm oder Spiel verlassen)");
   };
 }
 
@@ -63,6 +71,7 @@ export function tonLaeuft(): boolean {
 
 /** Eine Ansicht des Abenteuers ist da und führt den Ton (weiter). */
 export function uebernimmTon(): void {
+  vermerke("Ansicht übernimmt den Ton");
   clearTimeout(frist);
   imSpiel = true;
 }

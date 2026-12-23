@@ -16,8 +16,10 @@ function stelleSeiteBereit() {
   vi.stubGlobal("navigator", { audioSession: sitzung });
   vi.stubGlobal("window", {
     addEventListener: () => undefined,
+    localStorage: { getItem: () => null, setItem: () => undefined },
     AudioContext: class {
       state = "interrupted";
+      currentTime = 0;
       resume = resume;
     },
   });

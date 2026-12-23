@@ -10,7 +10,11 @@ import { istGestoppterTon, mitTon, verwirfTonerzeuger } from "../../app/ton";
 import { liesPaketdatei } from "../paket/paketlader";
 import type { Musikmessung } from "./musikspuren";
 import type { Mischlage } from "./spurenmischung";
-import { Tonspieler, type Laden } from "./tonspieler";
+import type { Musikzustand } from "./tonwaechter";
+import { vermerke } from "./tonprotokoll";
+import { Spielfehler } from "../schnittstelle/spielfehler";
+import { Tonspieler } from "./tonspieler";
+import type { Laden } from "./tonvorrat";
 
 /** Was die Regie vom Spieler braucht (im Test ein Mitschreiber). */
 export interface Spielwerk {
@@ -38,13 +42,27 @@ export interface Spielwerk {
   setzeDialog?(aktiv: boolean): void;
   /** Was an Musikspuren klingt (Tonmesser); im Test entbehrlich. */
   musikmessung?(): Musikmessung | null;
+  /** Was die Musik gerade tut, für den Wächter (ton/tonwache.ts); im Test entbehrlich. */
+  musikzustand?(soll: string | null): Musikzustand;
+  /** Beginnt das verlangte Stück neu, auch wenn es zu laufen scheint. */
+  vergissMusik?(): void;
 }
 
-/** Liest eine Paketdatei als Bytes; fehlt sie, null (erwartet: Es gibt noch keine Tondatei). */
-const ausDemPaket: Laden = (pfad) =>
-  liesPaketdatei(pfad)
-    .then((antwort) => (antwort.ok ? antwort.arrayBuffer() : null))
-    .catch(() => null);
+/** Status, mit dem der Paketlader „gibt es nicht“ meldet. */
+const KEINE_DATEI = 404;
+
+/**
+ * Liest eine Paketdatei als Bytes. Gibt es sie nicht, null (Paket ohne Ton); scheitert das Laden
+ * aus einem anderen Grund, geht der Fehler weiter, damit der Vorrat es neu versucht.
+ */
+const ausDemPaket: Laden = async (pfad) => {
+  try {
+    return await (await liesPaketdatei(pfad)).arrayBuffer();
+  } catch (fehler: unknown) {
+    if (fehler instanceof Spielfehler && fehler.werte.status === KEINE_DATEI) return null;
+    throw fehler;
+  }
+};
 
 let spieler: { readonly werk: Tonspieler; readonly ctx: AudioContext } | null = null;
 
@@ -55,10 +73,18 @@ let spieler: { readonly werk: Tonspieler; readonly ctx: AudioContext } | null = 
 export function spielwerk(): Spielwerk | null {
   return (
     mitTon((ctx) => {
-      if (spieler?.ctx !== ctx) spieler = { werk: new Tonspieler(ctx, ausDemPaket), ctx };
+      if (spieler?.ctx !== ctx) {
+        spieler = { werk: new Tonspieler(ctx, ausDemPaket), ctx };
+        ctx.addEventListener?.("statechange", () => vermerke(`Tonerzeuger: ${ctx.state}`));
+      }
       return spieler.werk;
     }) ?? null
   );
+}
+
+/** Der Spieler, wenn es schon einen gibt; legt keinen an (Beobachter, ton/tonwache.ts). */
+export function vorhandenesSpielwerk(): Spielwerk | null {
+  return spieler?.werk ?? null;
 }
 
 /**

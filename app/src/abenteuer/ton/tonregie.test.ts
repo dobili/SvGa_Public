@@ -223,10 +223,10 @@ describe("Tonregie und räumliche Geräusche", () => {
     expect(faktoren.at(-1)).toBe(1);
     jetzt = 10000;
     regie.heldBei(30, 30);
-    expect(regie.raumpegel ?? 1).toBeLessThan(0.4);
+    expect(regie.messung().raum ?? 1).toBeLessThan(0.4);
     jetzt = 10200;
     regie.heldBei(1, 0);
-    expect(regie.raumpegel).toBe(1);
+    expect(regie.messung().raum).toBe(1);
   });
 });
 

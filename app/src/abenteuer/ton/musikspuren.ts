@@ -64,7 +64,7 @@ export class Musikspuren {
   }
 
   /**
-   * Lädt und startet die Spuren. Ausgabe false, wenn es keinen Grund gibt (dann spielt der
+   * Lädt und startet die Spuren. Ausgabe false, wenn eine Spur fehlt (dann spielt der
    * Tonspieler die volle Mischung). `gilt` sagt nach dem Laden, ob der Wunsch noch aktuell ist;
    * `einDauer` ist das Einblenden in Sekunden.
    */
@@ -78,7 +78,8 @@ export class Musikspuren {
     const geladen = await this.ladeSpuren(stamm, a);
     const puffer = new Map<Spurname, AudioBuffer>();
     for (const [s, p] of geladen) if (p) puffer.set(s, p);
-    if (!puffer.has("grund")) return false;
+    // Fehlt oder scheitert eine Spur, klingt die volle Mischung statt eines Lochs im Stück.
+    if (puffer.size < a.spuren.length) return false;
     if (!gilt()) return true;
     // Kam inzwischen ein anderes Stück in Spuren dazwischen, blendet es jetzt aus.
     this.stoppe(MUSIK_AUS_S);

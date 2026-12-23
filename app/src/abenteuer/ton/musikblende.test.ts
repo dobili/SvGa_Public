@@ -14,7 +14,8 @@ import {
   RUECKKEHR_EIN_S,
   type Kurvenpunkt,
 } from "./musikblende";
-import { Tonspieler, type Laden } from "./tonspieler";
+import { Tonspieler } from "./tonspieler";
+import type { Laden } from "./tonvorrat";
 
 /** Pegel eines Reglers zur Zeit t; vor seinem ersten Eintrag gab es ihn noch nicht (still). */
 function pegel(r: { kurve: readonly Kurvenpunkt[] }, t: number): number {

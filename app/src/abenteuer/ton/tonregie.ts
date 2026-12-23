@@ -60,6 +60,8 @@ export interface Tonmessung {
   readonly dialog: boolean;
   readonly raum: number | null;
   readonly mischlage: Mischlage;
+  /** Spitze am Ausgang der Musik gerade jetzt (0 bis 1): Kommt wirklich etwas an? */
+  readonly spitze: number | null;
 }
 
 /** Der Fehlerweg eines Spielers (spielwerk.ts, `tonfehler`). */
@@ -109,6 +111,7 @@ export class Tonregie {
       dialog: this.dialogAktiv,
       raum: this.raum.pegel,
       mischlage: this.mischung.lage,
+      spitze: werk?.musikzustand?.(null).spitze ?? null,
     };
   }
 
@@ -162,11 +165,6 @@ export class Tonregie {
   /** Eine Partie oder Runde ist zu Ende (Steigerung des Kampfthemas je Sieg). */
   ergebnis(sieg: boolean): void {
     this.mischung.ergebnis(sieg);
-  }
-
-  /** Der zuletzt gesetzte Pegel des Dauergeräuschs (Pegelprotokoll, Tests). */
-  get raumpegel(): number | null {
-    return this.raum.pegel;
   }
 
   /** Ist Ton zu hören (Ton der App an, nicht stumm, ein Regler über 0)? */
@@ -284,6 +282,17 @@ export class Tonregie {
     this.kampfthema = null;
     if (karteMusik === null && karteGeraeusch === null) return;
     this.lage = betritt(STILLE_LAGE, karteMusik, karteGeraeusch);
+  }
+
+  /** Welche Musik jetzt hörbar sein müsste, null bei gewollter Stille (Wächter, ton/tonwache.ts). */
+  get hoerbaresSoll(): string | null {
+    return this.laut && this.pegel?.musik ? soll(this.lage).musik : null;
+  }
+
+  /** Beginnt die Musik neu, weil sie ausgeblieben ist (Wächter). */
+  starteMusikNeu(): void {
+    this.mitWerk((w) => w.vergissMusik?.());
+    this.spiele();
   }
 
   /** Das Abenteuer wird verlassen: alles blendet aus, die Lage beginnt neu. */

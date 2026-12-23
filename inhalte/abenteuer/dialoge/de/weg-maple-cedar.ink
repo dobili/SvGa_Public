@@ -357,7 +357,7 @@ Drei Stück hab ich, eine gemeiner als die andere. #sprecher:odette #stimmung:la
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
 * [Nicht jetzt]
-    Ich bin das ganze Wochenende hier. Die Fallen laufen nicht weg. #sprecher:odette #stimmung:laechelt
+    Ich bin noch eine Weile hier. Die Fallen laufen nicht weg. #sprecher:odette #stimmung:laechelt
     -> END
 
 === flohmarkt_karte ===
@@ -647,7 +647,7 @@ Am Apfelstand hängt ein Zeitungsausschnitt. Vielleicht weiß Ada mehr. #spreche
 === flohmarkt_rueckmeldung ===
 {wegMapleCedarFinchFallenBestanden: -> ereignis_flohmarkt}
 Eine hat dich erwischt. Sieht eben aus wie Patt. #sprecher:odette #stimmung:lacht
-Komm wieder, wenn du sie noch einmal sehen willst. Ich bin das ganze Wochenende hier. #sprecher:odette #stimmung:laechelt
+Komm wieder, wenn du sie noch einmal sehen willst. Ich bin noch eine Weile hier. #sprecher:odette #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ada zu manchen Stunden

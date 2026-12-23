@@ -354,7 +354,7 @@ I've got three of them, each one meaner than the last. #sprecher:odette #stimmun
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
 * [Not now]
-    I'm here all weekend. The traps aren't going anywhere. #sprecher:odette #stimmung:laechelt
+    I'll be here for a while. The traps aren't going anywhere. #sprecher:odette #stimmung:laechelt
     -> END
 
 === flohmarkt_karte ===
@@ -644,7 +644,7 @@ A newspaper clipping hangs at the apple stand. Maybe Ada knows more. #sprecher:e
 === flohmarkt_rueckmeldung ===
 {wegMapleCedarFinchFallenBestanden: -> ereignis_flohmarkt}
 One of them got you. It just looks like stalemate. #sprecher:odette #stimmung:lacht
-Come back if you want to see them again. I'm here all weekend. #sprecher:odette #stimmung:laechelt
+Come back if you want to see them again. I'll be here for a while. #sprecher:odette #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ada zu manchen Stunden

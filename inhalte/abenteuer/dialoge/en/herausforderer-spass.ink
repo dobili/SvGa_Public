@@ -170,7 +170,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_onkel_otto_erst ===
 ~ getroffenBotOnkelOtto = true
-A stout man with pink fingers laughs loudly at a joke only he has heard. #sprecher:erzaehler
+A man in a light green shirt, his fingers pink from cotton candy, laughs loudly at a joke only he has heard. #sprecher:erzaehler
 Uncle Otto, that's what everyone here calls me, not just Kiki and Bodo. Cotton candy? #sprecher:botOnkelOtto #stimmung:laechelt
 In chess I take whatever I can get. And if there's nothing to take, I move whatever. As long as it keeps spinning. #sprecher:botOnkelOtto #stimmung:laechelt
 My Hilde says I play the way I make cotton candy: lots of air, not much inside. #sprecher:botOnkelOtto #stimmung:laechelt
@@ -268,7 +268,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_tante_hilde_erst ===
 ~ getroffenBotTanteHilde = true
-An older woman in a smock apron and a headscarf full of flowers smiles kindly. #sprecher:erzaehler
+An older woman in a yellow-and-white checked dress smiles kindly. #sprecher:erzaehler
 Aunt Hilde. My Otto makes the cotton candy, I make sure nobody knocks over too many cans. #sprecher:botTanteHilde #stimmung:laechelt
 In chess I'm careful. First I pay close attention, then I pay attention again, and then I play something crazy after all. Don't know why myself. #sprecher:botTanteHilde #stimmung:laechelt
 Kiki and Bodo, our niece and nephew, play even wilder than I do. #sprecher:botTanteHilde #stimmung:laechelt
@@ -286,7 +286,7 @@ Well, once more? I'll pay close attention this time, too. #sprecher:botTanteHild
 - einschaetzungGrob == "leichter":
     She pays attention and then forgets to what. Wait patiently, her mistakes come on their own. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
-    A careful lady with a die in her apron pocket. Play solidly; sooner or later the die rolls against her. #sprecher:ambrose #stimmung:nachdenklich
+    A careful lady with a die in her pocket. Play solidly; sooner or later the die rolls against her. #sprecher:ambrose #stimmung:nachdenklich
 - else:
     Today her die rolls right more often than you would like. Pay close attention. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -366,7 +366,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_bodo_erst ===
 ~ getroffenBotBodo = true
-A big guy in a leather vest is whistling along to the music from the stage. #sprecher:erzaehler
+A big guy in a yellow T-shirt is whistling along to the music from the stage. #sprecher:erzaehler
 Bodo! I'd rather be at the bumper cars, but there aren't any here. So, the carousel. Way too slow. #sprecher:botBodo #stimmung:laechelt
 In chess it's: full throttle at the king! And when I can't think of anything, bam, some move. #sprecher:botBodo #stimmung:laechelt
 Aunt Hilde says I got Uncle Otto's speed. And Kiki got the luck. #sprecher:botBodo #stimmung:laechelt

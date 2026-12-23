@@ -42,7 +42,6 @@ GEPRUEFT: dict[str, str] = {
     "einstieg:botOnkelOtto:herausforderer-spass.bot_onkel_otto_erst": _ORTSNEUTRAL,
     "einstieg:botTanteHilde:herausforderer-spass.bot_tante_hilde_erst": _ORTSNEUTRAL,
     "einstieg:botFmDuarte:herausforderer-10.bot_fm_duarte_erst": _ORTSNEUTRAL,
-    "einstieg:botFrauHoffmann:herausforderer-10.bot_frau_hoffmann_erst": _ORTSNEUTRAL,
     "einstieg:botGmBerglund:herausforderer-10.bot_gm_berglund_erst": _ORTSNEUTRAL,
     "einstieg:botGmIvanova:herausforderer-10.bot_gm_ivanova_erst": _ORTSNEUTRAL,
     "einstieg:botImKraft:herausforderer-10.bot_im_kraft_erst": _ORTSNEUTRAL,

@@ -893,7 +893,7 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 ~ bullyTreyAngesprochen = bullyTreyAngesprochen + 1
 {
 - vorrundeGeschafft  and bullyTreyAngesprochen <= 3: Got through the prelims? Anyone can, with thinking time. #sprecher:trey #stimmung:spoettisch
-- else: {~In there they play with two hours. Two hours! For one game!|A tournament with thinking time is a reading hour.|The real players stand outside.} #sprecher:trey #stimmung:spoettisch
+- else: {~In the hall they play with two hours. Two hours! For one game!|A tournament with thinking time is a reading hour.|The real players stand outside.} #sprecher:trey #stimmung:spoettisch
 }
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> trey_angebot

@@ -41,7 +41,7 @@ VAR abschiedGesehen = false
 {not amplatz: -> theron_unterwegs}
 {theronGetroffen: -> theron_alltag}
 ~ theronGetroffen = true
-Am Bootssteg liegt ein flaches Luftboot mit einem riesigen Propeller. Ein Mann mit Sonnenbrille winkt. #sprecher:erzaehler
+Am Bootssteg liegt ein flaches Luftboot mit einem riesigen Propeller. Ein Mann mit einer Fliegerbrille auf der Stirn winkt. #sprecher:erzaehler
 Theron. Ich fahre Leute durch den Bayou. #sprecher:theron #stimmung:laechelt
 Morgens, wenn der Nebel liegt, spielen wir Nebelschach. #sprecher:theron #stimmung:laechelt
 -> theron_regel ->
@@ -255,10 +255,10 @@ An der Reuse am Steg hängt ein kleiner Fink aus Blech. Zwischen den Maschen ste
 === theron_unterwegs ===
 {
 - tageszeit == "tag":
-    {theronGetroffen:Theron|Ein Mann mit Sonnenbrille} steht in der Krebshütte am Tisch und schält Flusskrebse. #sprecher:erzaehler
+    {theronGetroffen:Theron|Ein Mann mit einer Fliegerbrille auf der Stirn} steht in der Krebshütte am Tisch und schält Flusskrebse. #sprecher:erzaehler
     Mittag. Krebse schälen ist wie Nebelschach: Man fühlt mehr, als man sieht. #sprecher:theron #stimmung:laechelt
 - else:
-    {theronGetroffen:Theron|Ein Mann mit Sonnenbrille} steht am anderen Ende des Stegs und sieht dem Abendnebel zu. #sprecher:erzaehler
+    {theronGetroffen:Theron|Ein Mann mit einer Fliegerbrille auf der Stirn} steht am anderen Ende des Stegs und sieht dem Abendnebel zu. #sprecher:erzaehler
     Der Propeller schläft. Morgen früh im Nebel wieder. #sprecher:theron #stimmung:laechelt
 }
 -> END

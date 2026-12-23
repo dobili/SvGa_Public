@@ -320,7 +320,6 @@ Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nach
 Weiße Jacke, das Zeichen auf dem Ärmel. Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
 An Tisch zwei räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler #schwenk:kade
-Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)

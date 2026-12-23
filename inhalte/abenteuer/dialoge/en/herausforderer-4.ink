@@ -406,7 +406,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 // vor der Vorstellung; die läuft beim nächsten Ansprechen.
 === bot_opa_heinz_brief ===
 ~ briefHeinzZugestellt = true
-{amplatz:An old man in a skipper's cap takes the letter and holds it at arm's length so he can read the writing.|An old man in a skipper's cap takes the letter, puts on his glasses and still holds it at arm's length.} #sprecher:erzaehler
+{amplatz:An old man with a white beard takes the letter and holds it at arm's length so he can read the writing.|An old man with a white beard takes the letter, puts on his glasses and still holds it at arm's length.} #sprecher:erzaehler
 “To the Skipper of the Margarethe, Lockport.” The Margarethe? That was my great-grandfather's barge! #sprecher:botOpaHeinz #stimmung:ueberrascht
 As he reads, he runs his finger along under the lines. #sprecher:erzaehler
 “Forty crates of maple chessmen, for the merchants in New Orleans. Store dry. On arrival one crate was missing.” #sprecher:botOpaHeinz #stimmung:nachdenklich
@@ -417,7 +417,7 @@ Tell the man at the museum the crate isn't lost. It's been played with for a hun
 
 === bot_opa_heinz_erst ===
 ~ getroffenBotOpaHeinz = true
-An old man in a skipper's cap mutters the moves of an endgame to himself, just kings and a few pawns. #sprecher:erzaehler
+An old man with a white beard mutters the moves of an endgame to himself, just kings and a few pawns. #sprecher:erzaehler
 Heinz. Forty years on the barge, up and down past Lockport. #sprecher:botOpaHeinz #stimmung:laechelt
 I learned chess at the lock, in the long nights waiting for the water. In the end there's always not much left, on the board too. #sprecher:botOpaHeinz #stimmung:nachdenklich
 My daughter lives in Cedar Creek, with my granddaughters Marie and Lotte. I can't do openings. But I know how it ends. #sprecher:botOpaHeinz #stimmung:laechelt

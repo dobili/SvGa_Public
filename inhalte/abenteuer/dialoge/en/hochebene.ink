@@ -62,7 +62,7 @@ VAR finchTurmBGezaehlt = false
 === kira_regel ===
 ~ kiraGetroffen = true
 ~ varianteFalkeUndBisonGelernt = true
-At the foot of the rock towers stands a flat stone table. A girl with a school backpack and a basketball under her arm is setting up pieces on a worn board. #sprecher:erzaehler
+At the foot of the rock towers stands a flat stone table. A girl in a denim jacket with a basketball under her arm is setting up pieces on a worn board. #sprecher:erzaehler
 You don't know these. This is almost chess, only better. #sprecher:kira #stimmung:froh
 I'm Kira. The bus leaves in half an hour, that's enough for one explanation. #sprecher:kira #stimmung:laechelt
 * [“What kind of pieces are those?”]
@@ -420,10 +420,10 @@ Kira comes running across the yard, a stack of painted diplomas in her hands. #s
 === kira_unterwegs ===
 {
 - tageszeit == "tag":
-    {kiraGetroffen:Kira|A girl with a school backpack} is standing in the schoolyard, eating an apple down to the stalk. #sprecher:erzaehler
+    {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the schoolyard, eating an apple down to the stalk. #sprecher:erzaehler
     Lunch. At one I'm back at the rock towers. #sprecher:kira #stimmung:froh
 - else:
-    {kiraGetroffen:Kira|A girl with a school backpack} is standing in the gym, throwing a ball against the wall, always at the same spot. #sprecher:erzaehler
+    {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the gym, throwing a ball against the wall, always at the same spot. #sprecher:erzaehler
     Forty-eight. Forty-nine. Tomorrow at the rock towers, we'll play there. #sprecher:kira #stimmung:froh
 }
 -> END

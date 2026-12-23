@@ -62,7 +62,7 @@ VAR finchTurmBGezaehlt = false
 === kira_regel ===
 ~ kiraGetroffen = true
 ~ varianteFalkeUndBisonGelernt = true
-Am Fuß der Felstürme steht ein flacher Steintisch. Ein Mädchen mit Schulrucksack und Basketball unter dem Arm stellt Figuren auf ein abgegriffenes Brett. #sprecher:erzaehler
+Am Fuß der Felstürme steht ein flacher Steintisch. Ein Mädchen in Jeansjacke, einen Basketball unter dem Arm, stellt Figuren auf ein abgegriffenes Brett. #sprecher:erzaehler
 Die kennst du nicht. Das hier ist fast Schach, nur besser. #sprecher:kira #stimmung:froh
 Ich bin Kira. Der Bus fährt in einer halben Stunde, das reicht für eine Erklärung. #sprecher:kira #stimmung:laechelt
 * [„Was sind das für Figuren?“]
@@ -421,10 +421,10 @@ Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. 
 === kira_unterwegs ===
 {
 - tageszeit == "tag":
-    {kiraGetroffen:Kira|Ein Mädchen mit Schulrucksack} steht auf dem Schulhof und isst einen Apfel bis auf den Stiel. #sprecher:erzaehler
+    {kiraGetroffen:Kira|Ein Mädchen in Jeansjacke} steht auf dem Schulhof und isst einen Apfel bis auf den Stiel. #sprecher:erzaehler
     Mittag. Um eins bin ich wieder an den Felstürmen. #sprecher:kira #stimmung:froh
 - else:
-    {kiraGetroffen:Kira|Ein Mädchen mit Schulrucksack} steht in der Turnhalle und wirft einen Ball gegen die Wand, immer auf dieselbe Stelle. #sprecher:erzaehler
+    {kiraGetroffen:Kira|Ein Mädchen in Jeansjacke} steht in der Turnhalle und wirft einen Ball gegen die Wand, immer auf dieselbe Stelle. #sprecher:erzaehler
     Achtundvierzig. Neunundvierzig. Morgen an den Felstürmen, da spielen wir. #sprecher:kira #stimmung:froh
 }
 -> END

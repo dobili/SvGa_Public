@@ -498,7 +498,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-{amplatz:By the roadside stands a young woman with a backpack. A picture of a chess queen is stuck on it.|A young woman with a backpack sits on a bench. A picture of a chess queen is stuck on the backpack.} #sprecher:erzaehler
+{amplatz:By the roadside stands an older woman with long white hair, looking along the road.|An older woman with long white hair sits on a bench, looking along the path.} #sprecher:erzaehler
 Hi! I'm Clara. I go hiking, and my queen hikes with me. #sprecher:botClara #stimmung:laechelt
 Most of the time she sets off on move two, out into the open. #sprecher:botClara #stimmung:laechelt
 Usually something gets lost along the way. My friend Ronja down by the river thinks that's reckless. #sprecher:botClara #stimmung:laechelt
@@ -596,7 +596,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_onkel_bernd_erst ===
 ~ getroffenBotOnkelBernd = true
-{amplatz:A man in a plaid shirt wipes his hands on his trousers when he sees you.|A man in a plaid shirt raises a hand in greeting when he sees you.} #sprecher:erzaehler
+{amplatz:A man in a yellow shirt wipes his hands on his trousers when he sees you.|A man in a yellow shirt raises a hand in greeting when he sees you.} #sprecher:erzaehler
 Well, company! I'm Bernd. The kids from the farm call me Uncle Bernd, though I'm only the neighbor. #sprecher:botOnkelBernd #stimmung:laechelt
 I like playing endgames. King and pawns, nice and calm. That's why I want to trade off whatever I can. Usually I lose something first. #sprecher:botOnkelBernd #stimmung:laechelt
 On the way there I'll happily give away a pawn now and then. My neighbor Krause says I should stick to building fences. #sprecher:botOnkelBernd #stimmung:laechelt

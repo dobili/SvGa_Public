@@ -47,7 +47,7 @@ VAR tageszeit = "tag"
 {lockportTafelSchleuseBestanden: -> tafel_geloest}
 {imogenGetroffen: -> tafel_angebot}
 ~ imogenGetroffen = true
-Neben der Tafel steht eine Frau in Ölzeug, einen Schlüsselbund am Gürtel. #sprecher:erzaehler
+Neben der Tafel steht eine Frau mit einem Schlüsselbund am Gürtel. #sprecher:erzaehler
 Imogen Rourke, Schleusenwärterin. Erst das Wasser, dann das Boot. #sprecher:imogen #stimmung:nachdenklich
 -> tafel_angebot
 

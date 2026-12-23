@@ -104,7 +104,7 @@ VAR amplatz = true
 
 === bot_nele_erst ===
 ~ getroffenBotNele = true
-{amplatz:In the gatehouse a woman keeps an eye on the screens of the gate cameras.|A woman in a gatekeeper's uniform nods to you.} #sprecher:erzaehler
+{amplatz:In the gatehouse a woman keeps an eye on the screens of the gate cameras.|A woman with blond curls nods to you.} #sprecher:erzaehler
 Nele, gatekeeper. Nobody gets past here without me seeing them. #sprecher:botNele #stimmung:nachdenklich
 At the board I stand like a wall and wait for your mistake. I rarely attack. But I forgive even more rarely. #sprecher:botNele #stimmung:laechelt
 Ms. Demir and Katrin from the works sometimes drop in for a game. I hold the wall against both of them. #sprecher:botNele #stimmung:laechelt
@@ -692,7 +692,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_katrin_erst ===
 ~ getroffenBotKatrin = true
-{amplatz:A woman in oil-stained overalls puts down a wrench and grins at you.|A woman in oil-stained overalls wipes her hands on a rag and grins at you.} #sprecher:erzaehler
+{amplatz:A woman in a green checked shirt puts down a wrench and grins at you.|A woman in a green checked shirt wipes her hands on a rag and grins at you.} #sprecher:erzaehler
 Katrin. I fix whatever breaks at the works. And that's a lot. #sprecher:botKatrin #stimmung:lacht
 At the board I attack with the queen out in front. I don't like sending her home. #sprecher:botKatrin #stimmung:laechelt
 If you survive my kingside attack, I get nervous. Ms. Demir says I should plan more. I say I'm a mechanic. #sprecher:botKatrin #stimmung:laechelt
@@ -790,7 +790,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_frau_romero_erst ===
 ~ getroffenBotFrauRomero = true
-{amplatz:A woman in an apron tastes from a big spoon and nods, satisfied.|A woman in an apron nods to you as if she knew you from lunch.} #sprecher:erzaehler
+{amplatz:A woman with a hairband tastes from a big spoon and nods, satisfied.|A woman with a hairband nods to you as if she knew you from lunch.} #sprecher:erzaehler
 Romero. I cook here for the whole shift. #sprecher:botFrauRomero #stimmung:laechelt
 At the board I strike when there's material to be had, and I'm happy to calculate a line for it. I never give away a pawn willingly. #sprecher:botFrauRomero #stimmung:lacht
 My son Marco does the tours at the museum. He knows the theory. I know the pots and the material. #sprecher:botFrauRomero #stimmung:laechelt

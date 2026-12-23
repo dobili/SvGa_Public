@@ -695,7 +695,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_sommer_erst ===
 ~ getroffenBotFrauSommer = true
-Eine Frau in Laufkleidung dehnt sich und klopft den Staub von den Schuhen. #sprecher:erzaehler
+Eine Frau in blauer Bluse dehnt sich und klopft den Staub von den Schuhen. #sprecher:erzaehler
 Sommer. Ich laufe jeden Tag bis zum Canyon und zurück. #sprecher:botFrauSommer #stimmung:laechelt
 Am Brett spare ich auch Zeit. Rochieren? Kostet einen Zug. Meistens bleibt mein König in der Mitte und läuft mit. #sprecher:botFrauSommer #stimmung:laechelt
 Meistens bin ich schneller. Manchmal nicht. Defne von der Tankstelle rechnet mir hinterher vor, wo. #sprecher:botFrauSommer #stimmung:laechelt

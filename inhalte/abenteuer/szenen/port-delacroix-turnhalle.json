@@ -395,6 +395,26 @@
       "name": "notzeltjunge",
       "feld": [6, 9],
       "blick": "rechts"
+    },
+    {
+      "name": "mitspielerNord",
+      "feld": [3, 5],
+      "sitzt": "unten"
+    },
+    {
+      "name": "mitspielerSued",
+      "feld": [3, 7],
+      "sitzt": "oben"
+    },
+    {
+      "name": "mitspielerNord2",
+      "feld": [7, 9],
+      "sitzt": "unten"
+    },
+    {
+      "name": "mitspielerSued2",
+      "feld": [7, 11],
+      "sitzt": "oben"
     }
   ],
   "belebung": [

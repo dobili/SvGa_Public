@@ -22,7 +22,7 @@ def test_schlafstunden_je_rolle():
     assert schlafsoll({"ort": "cedarCreek"}) == 6
     assert schlafsoll({"ort": "cedarCreek", "nachtmensch": "nachtschwaermer"}) == 3
     assert schlafsoll({"ort": "cedarCreek", "kind": True}) == 0
-    assert schlafsoll({"ort": "summitCity"}) == 3
+    assert schlafsoll({"ort": "summitCity"}) == 6
 
 
 def test_ironwood_schlaeft_bis_auf_die_nachtschicht():

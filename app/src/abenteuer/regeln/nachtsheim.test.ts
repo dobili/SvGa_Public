@@ -110,6 +110,25 @@ describe("nachtsheim", () => {
     expect(weg("ironwood", offen(23), ["gus"], 23)).toContain("gus");
   });
 
+  it("lässt in Akt 3 und 4 nur da, wer nachts eine Szene hat (`nachtszene`)", () => {
+    // Kreidenacht: {rivale} ist Kind, spielt aber nach Runde zwei nachts im U-Bahnhof.
+    const kreide = { ankunftCapitalArenaGesehen: true, ausgangCapitalArenaKreidenacht2: "sieg" };
+    expect(weg("capitalArena", kreide)).not.toContain("victor");
+    expect(weg("capitalArena", { ...kreide, kreidenachtErledigt: true })).toContain("victor");
+    // Nach dem Finale stehen alle drei für den Abschied auf der Treppe, die anderen Kinder nicht.
+    const abend = weg("capitalArena", { arenaGesehen: true, finaleBesprochen: true });
+    for (const n of ["junoAbschied", "victorAbschied", "grahamAbschied"]) {
+      expect(abend).not.toContain(n);
+    }
+    expect(abend).toContain("miraHalle");
+    // Lagerfeuer: Die Kinder bleiben bis 23 Uhr, danach nicht mehr.
+    const lager = (stunde: number) => ({ ankunftCampGesehen: true, stunde });
+    expect(weg("pinewoodCamp", lager(22), [], 22)).not.toContain("sam");
+    expect(weg("pinewoodCamp", lager(23), [], 23)).toContain("sam");
+    const danach = { ...lager(22), lagerfeuerGesehen: true };
+    expect(weg("pinewoodCamp", danach, [], 22)).toContain("sam");
+  });
+
   it("lässt niemanden vor den Augen des Spielers verschwinden", () => {
     // Um 20 Uhr aufgestellt; nach Gespräch oder Partie auf derselben Karte gilt 20 Uhr weiter.
     const vorher = { karte: "cedarCreek.bibliothek", figuren: new Map(), stunde: 20 };

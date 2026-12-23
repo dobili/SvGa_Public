@@ -9,7 +9,7 @@
  * regeln/nachtsheim.ts, regeln/tagesablauf.ts, regeln/spieluhr.ts, zielsuche.ts.
  */
 import type { Spieldaten } from "../daten/laden";
-import { geschichteRuht } from "../regeln/nachtsheim";
+import { geschichteRuht, hatNachtszene } from "../regeln/nachtsheim";
 import { stundeJetzt } from "../regeln/spieluhr";
 import { personenDerFiguren, type Tagesablaeufe } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
@@ -37,6 +37,8 @@ export function zielruhe(
   const person = ablaeufe && personenDerFiguren(ort.figuren, ablaeufe).get(ziel.objekt);
   const kind = person ? ablaeufe.figuren[person]?.kind === true : false;
   const stunde = stundeJetzt(stand);
-  if (!geschichteRuht(ort, { ...stand.dialogvariablen, stunde }, stunde, kind)) return null;
+  const variablen = { ...stand.dialogvariablen, stunde };
+  if (hatNachtszene(figur, variablen)) return null;
+  if (!geschichteRuht(ort, variablen, stunde, kind)) return null;
   return figur.ruht_text ?? BIS_MORGEN;
 }

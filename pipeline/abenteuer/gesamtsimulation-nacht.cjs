@@ -33,10 +33,14 @@ function nachtsHeim(u, st, ort, ziele, gilt) {
   if (!imBlock(NACHT, st.stunde)) return { frei, fehlt, ruht };
   const person = (name) => u.person[`${ort.kennung}.${name}`];
   const gebraucht = new Set([...ziele].map((z) => person(z) || z));
-  for (const f of ort.figuren) {
-    if (f.wenn && !gilt(st, f.wenn)) continue;
-    const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
+  const da = ort.figuren.filter((f) => !f.wenn || gilt(st, f.wenn));
+  const nameVon = (f) => f.kennung.slice(f.kennung.indexOf(".") + 1);
+  const szene = (f) => f.nachtszene === true || (f.nachtszene && gilt(st, f.nachtszene));
+  const wach = new Set(da.filter(szene).map((f) => person(nameVon(f)) || nameVon(f)));
+  for (const f of da) {
+    const name = nameVon(f);
     const p = person(name);
+    if (wach.has(p || name)) continue;
     const ablauf = p && u.ablaeufe[p];
     if (name === "ambrose" || !geschichteRuht(ort, st, gilt, ablauf?.kind === true)) {
       const regel = f.nachts_heim;
@@ -49,4 +53,16 @@ function nachtsHeim(u, st, ort, ziele, gilt) {
   return { frei, fehlt, ruht };
 }
 
-module.exports = { imBlock, geschichteRuht, nachtsHeim };
+/**
+ * SIM_ANKUNFT=3: Jede Karte betritt die Simulation beim ersten Mal um diese Stunde. Warum (S2,
+ * 23.12.2026): Die Uhr der Simulation läuft nicht von selbst, `#uhr` stellt sie schon am ersten Abend.
+ * Läufe mit SIM_STUNDE=3 und 23 waren danach gleich und prüften die Nacht in den späteren Orten nicht.
+ */
+function ankunftszeit(st) {
+  const wert = process.env.SIM_ANKUNFT;
+  if (!wert || st.stunde === null || st.stunde === undefined) return;
+  if (Number(wert) < st.stunde) st.tag = (st.tag ?? 1) + 1;
+  st.stunde = Number(wert) % STUNDEN;
+}
+
+module.exports = { imBlock, geschichteRuht, nachtsHeim, ankunftszeit };

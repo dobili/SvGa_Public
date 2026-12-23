@@ -14,6 +14,7 @@ import { RUHENDE_SCHEU, fliehtInRuhe, type Tierangabe } from "./scheutiere";
 import { auffliegen, fliegtAuf, type Flug } from "./auffliegen";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
 import { fortGeht, pauseNachAnkunft, umkehrziel, wegziel, type Wegstand } from "./laufweg";
+import { GEGEN } from "./gegenrichtung";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
 /** Zustand eines bewegten Statisten oder Tiers; Kachelkoordinaten, die Mitte ist ganzzahlig. */
@@ -193,14 +194,6 @@ export function heldImWeg(b: Bewegung, u: Pick<Umgebung, "held">): boolean {
   };
   return !sperreAn(u.held, b.x, b.y, gestreckt);
 }
-
-/** Die Gegenrichtung: Wer den Helden anschaut, blickt ihm entgegen. */
-const GEGEN: Readonly<Record<Richtung, Richtung>> = {
-  oben: "unten",
-  unten: "oben",
-  links: "rechts",
-  rechts: "links",
-};
 
 /** So lange bleibt ein angesprochener Statist höchstens stehen (s); danach geht er doch weiter. */
 const ZUHOEREN_HOECHSTENS = 60;

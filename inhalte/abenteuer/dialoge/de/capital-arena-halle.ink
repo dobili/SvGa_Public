@@ -398,7 +398,7 @@ Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehl
 // Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026; seit 18.12.2026 ca28TribueneJubel im Figurenmaß (B13).
 ~ publikumSteht = true
 // Browserprobe (23.12.2026): Möbel mit Bedingung schalten erst nach dem Gespräch um; das Bild zeigt es sofort.
-Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehen
+Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehenPullover
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei #szenenbild:aus
 Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral
@@ -612,7 +612,7 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
 - else:
     ~ finaleTischGesehen = true
     // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-    Bis zum Abend zeigt dir Nova die Stadt. In der Lobby des Spielerhotels hängen Kronleuchter und Schachbilder ohne Schrift. #sprecher:erzaehler #szenenbild:brueckeNovaHotel #uhr:11
+    Bis zum Abend zeigt dir Nova die Stadt. In der Lobby des Spielerhotels hängen Kronleuchter und Schachbilder ohne Schrift. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
     Am Fluss lehnt ihr am Geländer, vor euch eine alte Steinbrücke in der tiefen Sonne. Nova erzählt, wie ihr Vater das Gerät zum ersten Mal mitgebracht hat. #sprecher:erzaehler #szenenbild:brueckeNovaFluss #uhr:18
     Am Abend steht auf der Bühne ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,7 #szenenbild:aus
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.

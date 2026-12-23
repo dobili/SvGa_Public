@@ -389,6 +389,10 @@
       "beschreibung": "glattes schwarzes Haar, weiße Jacke",
       "passt": ["haar", "jacke"]
     },
+    "nova-pullover": {
+      "beschreibung": "Nova ab dem Serverraum: glattes schwarzes Haar, zu großer grauer Strickpullover, dunkelblaue Jeans",
+      "passt": ["haar", "hose", "pullover"]
+    },
     "odile": {
       "beschreibung": "weißer Dutt, weiße Jacke, dunkelblaues Kleid",
       "passt": ["dutt", "haar", "jacke", "kleid"]

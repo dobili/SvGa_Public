@@ -206,6 +206,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "nita-vell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "notzeltjunge": (1, 14, 29, "kind"),  # 22.12.2026 (neu gebaut)
     "nova": (1, 16, 30, "jugend"),
+    "nova-pullover": (1, 16, 30, "jugend"),  # 23.12.2026 (Kopf wie nova)
     "odette": (2, 16, 29, "alt"),
     "odile": (1, 16, 30, "erwachsen"),
     "okafor": (1, 15, 29, "alt"),

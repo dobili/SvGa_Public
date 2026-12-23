@@ -10,7 +10,9 @@ technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
   der Autor testet. `main` bleibt an seine Freigabe gebunden.
 - 55 Szenenbilder zeigen die Spielfigur mit braunem Haar und blauem Pulli statt mit dem Aussehen von der Karte.
   Zuerst entstehen fünf Bilder je als Held und als Heldin (Gemini ändert nur das Kind, eine Maske setzt nur die
-  Figur ins Original). Über die übrigen 50 entscheidet der Autor nach dieser Probe.
+  Figur ins Original). Nach der Probe hat der Autor zugestimmt: Auch die übrigen 50 kommen, und andere
+  Figuren, die nicht wie ihr Porträt aussehen, werden dabei berichtigt (dazu zehn Bilder ohne Spielfigur).
+  Es soll wenig kosten; der Haupt-Chat begrenzt es auf 8 Dollar.
 
 ## Zeitklasse der Wertung nach genutzter Bedenkzeit (8.12.2026)
 

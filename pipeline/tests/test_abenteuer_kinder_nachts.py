@@ -22,8 +22,9 @@ HAUPTORDNER = Path(__file__).resolve().parents[2]
 STAENDE = sorted((HAUPTORDNER / "pipeline" / "tests" / "altstaende").glob("*.json"))
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 # Funde in Orten der Akte 2 bis 4 (folgen nach dem Urteil zu Akt 1): Die Zahl sinkt nur.
-# Seit {rivale}, Nova und das Testteam mitzählen und 22 Uhr geprüft wird: 26 statt 12 (23.12.2026).
-OFFEN_HOECHSTENS = 26
+# Seit {rivale}, Nova und das Testteam mitzählen und 22 Uhr geprüft wird: 26 statt 12
+# (23.12.2026), mit den Orten der ersten Strecke von Akt 2 noch 23.
+OFFEN_HOECHSTENS = 23
 JUGEND_BIS = 17
 # Jugendliche, deren Ort noch die alten Nächte hat (Akte 3 und 4): schlafen dort nach der Uhr.
 NOCH_ALTE_NAECHTE = {"remy", "celeste", "tomas", "kit", "bea", "marcus", "kade"}
@@ -75,9 +76,9 @@ def ergebnis() -> dict:
     return json.loads(lauf.stdout)
 
 
-def test_akt_1_ist_nachts_ohne_kinder(ergebnis):
+def test_umgestellte_orte_sind_nachts_ohne_kinder(ergebnis):
     assert len(STAENDE) >= 4
-    assert {"mapleFalls", "cedarCreek", "wegMapleCedar", "wegCedarRiverton"} <= set(ergebnis["orte"])
+    assert NEUE_NACHT <= set(ergebnis["orte"])
     assert [f for f in ergebnis["funde"] if f.split(":")[0] in ergebnis["orte"]] == []
 
 

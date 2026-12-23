@@ -1707,6 +1707,7 @@
     },
     {
       "kennung": "riverton",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -2264,6 +2265,7 @@
     },
     {
       "kennung": "wegRivertonIronwood",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -2480,6 +2482,7 @@
     },
     {
       "kennung": "lockport",
+      "nachtszenen": false,
       "brett": "kreidetafel",
       "name": "ort.lockport.name",
       "nummer": 0,
@@ -2766,6 +2769,7 @@
     },
     {
       "kennung": "ironwood",
+      "nachtszenen": "einladungVerabredet und nicht einladungGesehen und stunde >= 7 und stunde < 23",
       "begleiter": [
         {
           "name": "juno",
@@ -3001,7 +3005,8 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "ironwood-aussen.victor_bruecke",
-          "wenn": "einladungVerabredet und nicht einladungGesehen"
+          "wenn": "einladungVerabredet und nicht einladungGesehen",
+          "ruht_text": "ruht.victorBruecke"
         },
         {
           "kennung": "ironwood.grahamHale",

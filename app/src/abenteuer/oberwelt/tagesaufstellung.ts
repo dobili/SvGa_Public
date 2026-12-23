@@ -20,7 +20,7 @@ import {
   type Tagesablaeufe,
 } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { geschichteRuht, nachtsheim } from "../regeln/nachtsheim";
+import { nachtsheim } from "../regeln/nachtsheim";
 import { zielangabe, zielangaben } from "./zielsuche";
 
 let vorrat: Promise<Tagesablaeufe> | null = null;
@@ -118,21 +118,6 @@ export function nachUhr<T extends object>(
     innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,
     variablen,
   });
-}
-
-/**
- * Schläft gerade, wer als Nächstes gebraucht wird? Dann sagt das Tagebuch, dass man warten kann
- * (Hauptchat, 23.12.2026: Der Pfeil zeigt weiter auf den Ort, dort steht nachts aber niemand).
- * Beispiel: Schritt „Partie gegen Sam“, 3 Uhr → true; Ziel ist das Brett im Zimmer → false.
- */
-export function zielRuht(stand: Abenteuerstand, daten: Spieldaten): boolean {
-  const ziel = zielangaben(stand, daten)[0];
-  const kennung = ziel?.ort ?? ziel?.karte?.split(".")[0];
-  const ort = daten.orte.find((o) => o.kennung === kennung);
-  if (!ort || !ziel?.objekt) return false;
-  const figur = ort.figuren.some((f) => f.kennung === `${ort.kennung}.${ziel.objekt}`);
-  const variablen = { ...stand.dialogvariablen, stunde: stundeJetzt(stand) };
-  return figur && geschichteRuht(ort, variablen, stundeJetzt(stand));
 }
 
 /**

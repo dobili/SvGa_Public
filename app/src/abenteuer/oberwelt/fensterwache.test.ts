@@ -242,10 +242,10 @@ describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
     const um = (r: { raum: string; personen: string[] }) =>
       [0, 3, 12, 22].map((stunde) => wach(r, stunde, IRONWOOD_ALLTAG));
     expect(um(ironwood["iw18KantineBreit@56,0"])).toEqual([true, true, true, true]);
-    expect(um(ironwood["iw18BahnhofMuseum@10,38"])).toEqual([false, true, true, false]);
-    expect(um(ironwood["iw5StadthausGrau@21,35"])).toEqual([false, true, false, true]);
-    expect(um(ironwood["iw5ReihenhausHoch@40,0"])).toEqual([true, false, true, true]);
-    expect(um(lockport["mf4Bauernhaus@4,0"])).toEqual([true, false, false, true]);
+    expect(um(ironwood["iw18BahnhofMuseum@10,38"])).toEqual([false, false, true, true]);
+    expect(um(ironwood["iw5StadthausGrau@21,35"])).toEqual([false, false, false, true]);
+    expect(um(ironwood["iw5ReihenhausHoch@40,0"])).toEqual([false, false, true, true]);
+    expect(um(lockport["mf4Bauernhaus@4,0"])).toEqual([false, false, false, true]);
   });
 
   it("jedes Haus steht im Ort und hat Glasflächen; leere Häuser haben keine Zeiten", () => {

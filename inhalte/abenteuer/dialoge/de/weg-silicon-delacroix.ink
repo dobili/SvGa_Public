@@ -210,15 +210,17 @@ Wer es löst, darf einmal das Horn blasen. #sprecher:kapitaen #stimmung:lacht
     -> END
 
 === kapitaen_horn ===
-// Teil 85 (23.12.2026): Der Kapitän nahm die Zettel vom Steuer aus; der Rahmen hängt vier Reihen weiter oben.
-Der Kapitän nimmt die drei Zettel vom Rahmen, faltet sie und steckt sie in die Brusttasche. „Dreißig Jahre.“ #sprecher:erzaehler #gehe:kapitaen>12,67 #schwenk:kapitaen
-~ kapitaensproblemGeloest = true
-Er zeigt auf die Kordel über dem Steuer. #sprecher:erzaehler #gehe:kapitaen>15,69 #schwenk:held
+Dreißig Jahre. #sprecher:kapitaen #stimmung:nachdenklich
+Er zeigt auf die Kordel über dem Steuer. #sprecher:erzaehler
 Zieh. Kräftig. #sprecher:kapitaen #stimmung:laechelt
 Ein tiefer Ton rollt über das Wasser. Auf einem Fischerboot in der Ferne winkt jemand zurück. #sprecher:erzaehler
 ~ gibFund("kapitaensmuetze")
 Er zieht eine blaue Mütze aus der Manteltasche und setzt sie dir auf. #sprecher:erzaehler
 Die gehört jetzt dir. Meine bleibt, wo sie ist. #sprecher:kapitaen #stimmung:laechelt
+// Teil 85 (23.12.2026): Der Rahmen hängt vier Reihen über dem Steuer; der Kapitän geht hin. Zuletzt, weil
+// die Zettel mit kapitaensproblemGeloest erst nach dem Gespräch verschwinden (Hauptchat).
+Dann geht er zur Kajüte, nimmt die drei Zettel vom Rahmen und steckt sie in die Brusttasche. #sprecher:erzaehler #gehe:kapitaen>12,67 #schwenk:kapitaen
+~ kapitaensproblemGeloest = true
 -> END
 
 === kapitaen_danach ===

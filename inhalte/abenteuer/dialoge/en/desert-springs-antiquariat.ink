@@ -286,13 +286,13 @@ I'm taking the bus back to Silicon Bay. I'll write you another card. #sprecher:v
 === okoro_unterwegs ===
 {
 - tageszeit == "morgen":
-    {okoroGetroffen:Mr. Okoro|A man with reading glasses pushed up on his forehead} is standing outside the general store, counting change in his hand. #sprecher:erzaehler
+    {okoroGetroffen:Mr. Okoro|A man with glasses and a bow tie} is standing outside the general store, counting change in his hand. #sprecher:erzaehler
     I open the bookshop at nine. Books are early risers. I'm not. #sprecher:okoro #stimmung:laechelt
 - tageszeit == "tag":
-    {okoroGetroffen:Mr. Okoro|A man with reading glasses pushed up on his forehead} is standing at the old station, looking along the tracks. #sprecher:erzaehler
+    {okoroGetroffen:Mr. Okoro|A man with glasses and a bow tie} is standing at the old station, looking along the tracks. #sprecher:erzaehler
     Lunch. At one I'm back in the shop. #sprecher:okoro #stimmung:laechelt
 - else:
-    {okoroGetroffen:Mr. Okoro|A man with reading glasses pushed up on his forehead} is standing outside the diner, reading a book in the last of the light. #sprecher:erzaehler
+    {okoroGetroffen:Mr. Okoro|A man with glasses and a bow tie} is standing outside the diner, reading a book in the last of the light. #sprecher:erzaehler
     In the evening I read what I sell during the day. Tomorrow at nine in the shop. #sprecher:okoro #stimmung:laechelt
 }
 -> END

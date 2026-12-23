@@ -406,7 +406,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 // vor der Vorstellung; die läuft beim nächsten Ansprechen.
 === bot_opa_heinz_brief ===
 ~ briefHeinzZugestellt = true
-{amplatz:Ein alter Mann mit Schiffermütze nimmt den Brief und hält ihn weit von sich, damit er die Schrift lesen kann.|Ein alter Mann mit Schiffermütze nimmt den Brief, setzt die Brille auf und hält ihn trotzdem weit von sich.} #sprecher:erzaehler
+{amplatz:Ein alter Mann mit weißem Bart nimmt den Brief und hält ihn weit von sich, damit er die Schrift lesen kann.|Ein alter Mann mit weißem Bart nimmt den Brief, setzt die Brille auf und hält ihn trotzdem weit von sich.} #sprecher:erzaehler
 „An den Schiffer der Margarethe, Lockport.“ Die Margarethe? Das war der Kahn von meinem Urgroßvater! #sprecher:botOpaHeinz #stimmung:ueberrascht
 Er fährt beim Lesen mit dem Finger unter den Zeilen entlang. #sprecher:erzaehler
 „Vierzig Kisten Schachfiguren aus Ahorn, für die Händler in New Orleans. Trocken lagern. Bei der Ankunft fehlte eine Kiste.“ #sprecher:botOpaHeinz #stimmung:nachdenklich
@@ -417,7 +417,7 @@ Sag dem Mann im Museum, die Kiste ist nicht verloren. Die wird seit hundertsechz
 
 === bot_opa_heinz_erst ===
 ~ getroffenBotOpaHeinz = true
-Ein alter Mann mit Schiffermütze murmelt die Züge eines Endspiels vor sich hin, nur Könige und ein paar Bauern. #sprecher:erzaehler
+Ein alter Mann mit weißem Bart murmelt die Züge eines Endspiels vor sich hin, nur Könige und ein paar Bauern. #sprecher:erzaehler
 Heinz. Vierzig Jahre auf dem Lastkahn, Lockport rauf und runter. #sprecher:botOpaHeinz #stimmung:laechelt
 Schach hab ich an der Schleuse gelernt, in den langen Nächten, wenn man auf das Wasser wartet. Da bleibt am Ende immer wenig übrig, auch auf dem Brett. #sprecher:botOpaHeinz #stimmung:nachdenklich
 Meine Tochter wohnt in Cedar Creek, mit meinen Enkelinnen Marie und Lotte. Die Eröffnung kann ich nicht. Aber das Ende kenn ich. #sprecher:botOpaHeinz #stimmung:laechelt

@@ -22,7 +22,7 @@ VAR amplatz = true
     -> END
 }
 ~ waltGetroffen = true
-{amplatz:A man in a straw hat wipes his hands on his overalls.|A man in a straw hat and overalls looks your way.} #sprecher:erzaehler
+{amplatz:A man in an orange cap wipes his hands on his vest.|A man in an orange cap looks your way.} #sprecher:erzaehler
 Walt Miller. The gate's mostly shut, on account of the cows. #sprecher:walt #stimmung:laechelt
 Whoever gets it open is welcome here. #sprecher:walt #stimmung:laechelt
 -> END

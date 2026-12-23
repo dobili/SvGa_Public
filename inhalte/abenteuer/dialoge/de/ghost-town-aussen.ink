@@ -127,7 +127,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
     -> END
 }
 ~ pruittGetroffen = true
-Etwas piept. Hinter dem Saloon kommt ein alter Mann mit Strohhut hervor und schwenkt ein Gerät an einer Stange über den Boden. #sprecher:erzaehler #klang:metalldetektor
+Etwas piept. Hinter dem Saloon kommt ein alter Mann mit breitem Hut hervor und schwenkt ein Gerät an einer Stange über den Boden. #sprecher:erzaehler #klang:metalldetektor
 Hufnagel. Der dreiundvierzigste diese Woche. #sprecher:pruitt #stimmung:laechelt
 Besuch! Ich hab seit April keinen gehabt. #sprecher:pruitt #stimmung:froh
 Pruitt. Ich bin die Einwohnerzahl. #sprecher:pruitt #stimmung:froh
@@ -163,7 +163,7 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
 // mit ambrose.angekommen; Junos gelbe Blume auf e4, das einzige Farbige im Bild.
 {not pruittGetroffen:
     ~ pruittGetroffen = true
-    Ein alter Mann mit Strohhut und einem Metalldetektor eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
+    Ein alter Mann mit breitem Hut und einem Metalldetektor eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
     Pruitt. Ich bin die Einwohnerzahl. #sprecher:pruitt #stimmung:laechelt
 - else:
     // Gehdauer (gehdauer.py, 3.12.2026): Wer Pruitt schon kennt, wartete sonst 12 s, bis er gehend
@@ -377,10 +377,10 @@ Jetzt hab ich einen Nachbarn mit Namen. #sprecher:pruitt #stimmung:laechelt
 === pruitt_unterwegs ===
 {
 - tageszeit == "morgen":
-    {pruittGetroffen:Pruitt|Ein Mann mit Lederschürze} steht im Laden an der Waage und wiegt eine Handvoll Hufnägel ab. #sprecher:erzaehler
+    {pruittGetroffen:Pruitt|Ein Mann mit Lederweste} steht im Laden an der Waage und wiegt eine Handvoll Hufnägel ab. #sprecher:erzaehler
     Nägel nach Gewicht, wie früher. Ab neun bin ich drüben im Saloon. #sprecher:pruitt #stimmung:neutral
 - else:
-    {pruittGetroffen:Pruitt|Ein Mann mit Lederschürze} steht in der Post vor den Fächern und sieht in ein leeres hinein. #sprecher:erzaehler
+    {pruittGetroffen:Pruitt|Ein Mann mit Lederweste} steht in der Post vor den Fächern und sieht in ein leeres hinein. #sprecher:erzaehler
     Keine Post. Wie jeden Tag. Um eins bin ich wieder im Saloon. #sprecher:pruitt #stimmung:neutral
 }
 -> END

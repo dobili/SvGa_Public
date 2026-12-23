@@ -198,7 +198,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_opa_walter_erst ===
 ~ getroffenBotOpaWalter = true
-An old man in a flat cap shifts impatiently from one foot to the other. #sprecher:erzaehler
+An old man with a white beard and glasses shifts impatiently from one foot to the other. #sprecher:erzaehler
 Walter! Grandpa Walter to anyone who asks fast enough. I move before you've breathed out. #sprecher:botOpaWalter #stimmung:laechelt
 I'm up here in the mountains for the fresh air. My Ilse is minding our townhouse in Capital Arena meanwhile. #sprecher:botOpaWalter #stimmung:laechelt
 She has been looking for the beautiful move for sixty years. I find the fast one. #sprecher:botOpaWalter #stimmung:laechelt
@@ -298,7 +298,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_fm_duarte_erst ===
 ~ getroffenBotFmDuarte = true
-A man in firefighter's trousers with red suspenders stretches and rolls his shoulders. #sprecher:erzaehler
+A man in a purple sweater stretches and rolls his shoulders. #sprecher:erzaehler
 Duarte. When the alarm goes, I'm in the truck in forty seconds. On the board I'm just as quick to reach the king. #sprecher:botFmDuarte #stimmung:laechelt
 I attack it wherever I find it. You can clean up afterward. #sprecher:botFmDuarte #stimmung:laechelt
 I earned my master title between two call-outs. My colleagues watched from the truck. #sprecher:botFmDuarte #stimmung:laechelt
@@ -396,7 +396,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_gm_ivanova_erst ===
 ~ getroffenBotGmIvanova = true
-A woman with a severe bun closes a book, keeping her finger in it as a bookmark. #sprecher:erzaehler
+A blonde woman in a dark blazer closes a book, keeping her finger in it as a bookmark. #sprecher:erzaehler
 Ivanova. I trade until only the essentials are left. #sprecher:botGmIvanova #stimmung:laechelt
 In the endgame there are no more excuses. Every move is right or wrong. #sprecher:botGmIvanova #stimmung:laechelt
 My teacher made me play nothing but endgames for a year. I was twelve and hated her for it. Today I thank her. #sprecher:botGmIvanova #stimmung:laechelt
@@ -592,8 +592,8 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_frau_hoffmann_erst ===
 ~ getroffenBotFrauHoffmann = true
-A woman in an apron with pinned-up curls puts her hands on her hips. #sprecher:erzaehler
-Hoffmann, the place is mine. Coffee's coming, chess right now. #sprecher:botFrauHoffmann #stimmung:laechelt
+A woman in a purple blouse puts her hands on her hips. #sprecher:erzaehler
+{amplatz:Hoffmann, the place is mine. Coffee's coming, chess right now.|Hoffmann, I own the café in town. Coffee's there, chess right now.} #sprecher:botFrauHoffmann #stimmung:laechelt
 My king stays where it is. Everything else goes forward, the queen in front as soon as the way is clear. #sprecher:botFrauHoffmann #stimmung:laechelt
 As a young thing I waited tables in a coffeehouse. The gentlemen there played all day. At some point I joined in and cleaned them all out. #sprecher:botFrauHoffmann #stimmung:laechelt
 -> bot_frau_hoffmann_rat ->
@@ -789,7 +789,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_wim_okafor_erst ===
 ~ getroffenBotWimOkafor = true
-A woman in a dark blue uniform stands ramrod straight and gives a curt nod. #sprecher:erzaehler
+A woman in a red checked shirt stands ramrod straight and gives a curt nod. #sprecher:erzaehler
 Okafor, police sergeant. At the board I hold the title WIM, Woman International Master. #sprecher:botWimOkafor #stimmung:laechelt
 My aunt runs the library in Cedar Creek. At eight I joined her chess club and lost every game. #sprecher:botWimOkafor #stimmung:laechelt
 That's where I learned to defend. Only when everything is secure do I attack. Duty is duty. #sprecher:botWimOkafor #stimmung:laechelt

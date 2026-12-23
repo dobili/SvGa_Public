@@ -317,7 +317,6 @@ Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachde
 White jacket, the logo on the sleeve. He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
 At table two a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler #schwenk:kade
-His hair falls over his ears. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)

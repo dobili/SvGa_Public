@@ -41,7 +41,7 @@ VAR abschiedGesehen = false
 {not amplatz: -> theron_unterwegs}
 {theronGetroffen: -> theron_alltag}
 ~ theronGetroffen = true
-A flat airboat with a giant propeller is tied up at the dock. A man in sunglasses waves. #sprecher:erzaehler
+A flat airboat with a giant propeller is tied up at the dock. A man with flying goggles on his forehead waves. #sprecher:erzaehler
 Theron. I take folks through the bayou. #sprecher:theron #stimmung:laechelt
 In the mornings, when the fog is down, we play fog chess. #sprecher:theron #stimmung:laechelt
 -> theron_regel ->
@@ -255,10 +255,10 @@ A little tin finch hangs from the fish trap at the dock. Stuck between the meshe
 === theron_unterwegs ===
 {
 - tageszeit == "tag":
-    {theronGetroffen:Theron|A man in sunglasses} is standing at the table in the crawfish shack, peeling crawfish. #sprecher:erzaehler
+    {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the table in the crawfish shack, peeling crawfish. #sprecher:erzaehler
     Lunch. Peeling crawfish is like fog chess: you feel more than you see. #sprecher:theron #stimmung:laechelt
 - else:
-    {theronGetroffen:Theron|A man in sunglasses} is standing at the far end of the jetty, watching the evening mist. #sprecher:erzaehler
+    {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the far end of the jetty, watching the evening mist. #sprecher:erzaehler
     The propeller's asleep. Tomorrow morning in the fog again. #sprecher:theron #stimmung:laechelt
 }
 -> END

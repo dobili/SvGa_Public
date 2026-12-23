@@ -104,7 +104,7 @@ VAR amplatz = true
 
 === bot_nele_erst ===
 ~ getroffenBotNele = true
-{amplatz:Im Pförtnerhaus behält eine Frau die Bildschirme der Torkameras im Blick.|Eine Frau in Pförtneruniform nickt dir zu.} #sprecher:erzaehler
+{amplatz:Im Pförtnerhaus behält eine Frau die Bildschirme der Torkameras im Blick.|Eine Frau mit blonden Locken nickt dir zu.} #sprecher:erzaehler
 Nele, Pförtnerin. Hier kommt keiner vorbei, den ich nicht gesehen habe. #sprecher:botNele #stimmung:nachdenklich
 Am Brett stehe ich wie eine Mauer und warte auf deinen Fehler. Ich greife selten an. Aber ich verzeihe noch seltener. #sprecher:botNele #stimmung:laechelt
 Frau Demir und Katrin aus dem Werk kommen manchmal auf eine Partie herein. Gegen beide halte ich die Mauer. #sprecher:botNele #stimmung:laechelt
@@ -692,7 +692,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_katrin_erst ===
 ~ getroffenBotKatrin = true
-{amplatz:Eine Frau in ölverschmiertem Overall legt einen Schraubenschlüssel weg und grinst dich an.|Eine Frau in ölverschmiertem Overall wischt sich die Hände an einem Lappen ab und grinst dich an.} #sprecher:erzaehler
+{amplatz:Eine Frau im grünen Karohemd legt einen Schraubenschlüssel weg und grinst dich an.|Eine Frau im grünen Karohemd wischt sich die Hände an einem Lappen ab und grinst dich an.} #sprecher:erzaehler
 Katrin. Ich repariere, was im Werk kaputtgeht. Und das ist viel. #sprecher:botKatrin #stimmung:lacht
 Am Brett greife ich mit der Dame vorneweg an. Nach Hause lasse ich sie nicht gern. #sprecher:botKatrin #stimmung:laechelt
 Wenn du meinen Königsangriff überstehst, werde ich nervös. Frau Demir sagt, ich soll mehr planen. Ich sage, ich bin Mechanikerin. #sprecher:botKatrin #stimmung:laechelt
@@ -790,7 +790,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_romero_erst ===
 ~ getroffenBotFrauRomero = true
-{amplatz:Eine Frau mit Schürze probiert von einem großen Löffel und nickt zufrieden.|Eine Frau mit Schürze nickt dir zu, als kenne sie dich schon vom Mittagessen.} #sprecher:erzaehler
+{amplatz:Eine Frau mit Haarband probiert von einem großen Löffel und nickt zufrieden.|Eine Frau mit Haarband nickt dir zu, als kenne sie dich schon vom Mittagessen.} #sprecher:erzaehler
 Romero. Ich koche hier für die ganze Schicht. #sprecher:botFrauRomero #stimmung:laechelt
 Am Brett schlage ich zu, wenn Material zu holen ist, und rechne dafür gern eine Variante durch. Einen Bauern verschenke ich nie freiwillig. #sprecher:botFrauRomero #stimmung:lacht
 Mein Sohn Marco macht die Führungen im Museum. Er kennt die Theorie. Ich kenne die Töpfe und das Material. #sprecher:botFrauRomero #stimmung:laechelt

@@ -3,6 +3,7 @@
   "orte": [
     {
       "kennung": "mapleFalls",
+      "nachtszenen": "nicht ersteNachtGesehen oder (dinerLos und nicht dinerAbendErlebt) oder (epilogHinauf und nicht epilogGesehen)",
       "begleiter": [
         {
           "name": "juno",
@@ -136,6 +137,7 @@
         },
         {
           "kennung": "mapleFalls.mutter",
+          "uhr": true,
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter",
@@ -284,6 +286,7 @@
         },
         {
           "kennung": "mapleFalls.owen",
+          "uhr": true,
           "nachts_heim": true,
           "name": "figur.owen.name",
           "sprite": "figuren/owen.png",
@@ -699,6 +702,7 @@
     },
     {
       "kennung": "cedarCreek",
+      "nachtszenen": "(maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0) oder (nachtImLesesaal und nicht lesesaalMorgen)",
       "begleiter": [
         {
           "name": "juno",
@@ -839,6 +843,7 @@
         },
         {
           "kennung": "cedarCreek.zwillinge",
+          "uhr": true,
           "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
@@ -847,6 +852,7 @@
         },
         {
           "kennung": "cedarCreek.jonah",
+          "uhr": true,
           "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
@@ -1249,6 +1255,7 @@
     },
     {
       "kennung": "wegMapleCedar",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -1319,6 +1326,7 @@
         },
         {
           "kennung": "wegMapleCedar.pratt",
+          "uhr": true,
           "nachts_heim": true,
           "name": "figur.pratt.name",
           "sprite": "figuren/pratt.png",
@@ -1527,6 +1535,7 @@
     },
     {
       "kennung": "wegCedarRiverton",
+      "nachtszenen": "endeAkt1Gesehen und nicht testteamWaldDurch und nicht ankunftRivertonGesehen",
       "begleiter": [
         {
           "name": "juno",

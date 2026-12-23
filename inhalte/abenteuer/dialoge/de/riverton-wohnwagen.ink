@@ -44,7 +44,7 @@ Ich hab seit März keinen neuen. #sprecher:slick #stimmung:bitter #pause:2
 Ich dachte, wenn ich laut genug bin, hören die im Rathaus, dass da noch jemand ist. #sprecher:slick #stimmung:bitter
 Er reibt sich das Gesicht. #sprecher:erzaehler
 Haben sie nicht. #sprecher:slick #stimmung:bitter
-Er hält dir einen weißen Springer aus Stein hin. Die Mähne ist an einer Stelle abgestoßen. #sprecher:erzaehler
+Er hält dir einen weißen Springer aus Stein hin. Die Mähne ist an einer Stelle abgestoßen. #sprecher:erzaehler #gehe:slickWohnwagen>held
 Aus dem letzten Satz. Nimm ihn mit. #sprecher:slick #stimmung:nachdenklich
 Stell ihn irgendwo hin, wo gespielt wird. #sprecher:slick #stimmung:nachdenklich
 * [Den Springer nehmen]

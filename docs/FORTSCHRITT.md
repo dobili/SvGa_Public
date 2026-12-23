@@ -1,8 +1,18 @@
+Stand: 23.12.2026 nachmittags (Haupt-Chat): **0.4.22 für beta** (main bleibt 0.4.8). Darin: Kamera begleitet
+ankommende Fahrzeuge und kürzere Ankünfte (S4: fahrzeugkamera mit ankunft-dauer, „Abbrechen“ in Crossroads
+repariert), Fensterlicht in Ironwood und Lockport, dunkle Scheiben innen bei Nacht (fenster-haeuser-2,
+fenster-innen-2), Nachtleben Akt 1 (S2: nachtleben-probe mit textreste-0422 und naehe-0422), Wärterhaus im Epilog
+und mitgenommene Dinge verschwinden (S3: veraenderungen-0422). Privat: entwurf-0422, auf main.
+Volle Prüfung grün, Simulation Startwerte 1 bis 3 ohne Meldung, alle Urteile „besser“ (Teile 74 und 78 bis 84).
+Folgt in 0.4.23: nachtleben-akt2, textreste-0423 (S2), Paketladen mit Zeitgrenze und „Erneut versuchen“ (S4), Fähre
+sd12BrettGerahmt (S3). Danach Nachtleben Akte 3 und 4, A5 Paket 3 bis A10, Prüfer zusammenlegen.
+
 Stand: 23.12.2026 mittags (Haupt-Chat): **0.4.21 für beta** (main bleibt 0.4.8). Darin: Heldenbilder (54
 Szenenbilder je als Held und als Heldin, 11 mit berichtigten Nebenfiguren) und eigene Bildmitte im Hochformat
 für 59 Bilder (S3), schluss/bildsaetze und schluss/akt4-funde (S2: Akte 2 bis 4, zwölf Zeitsprungbilder,
 Sichtprüfung `teils_ausser_sicht`), Lücken und Sperren hinter Möbeln (s3/mauerluecken), Tiere sperren
 (tiere-sperre), „Was ist neu“ (App-Nebenchat, neuigkeiten). Privat: entwurf-0421, auf main.
+Volle Prüfung grün, Simulation Startwerte 1 bis 3 ohne Meldung, alle Urteile „besser“ (Teile 70 bis 77).
 Folgt in 0.4.22: ankunft-dauer, Kamera begleitet ankommende Fahrzeuge (Wunsch des Autors 23.12.),
 fenster-haeuser-2, fenster-innen-2 (S4), Nachtleben Akt 1 (S2). Danach Nachtleben Akte 2 bis 4 und A5 bis A10.
 

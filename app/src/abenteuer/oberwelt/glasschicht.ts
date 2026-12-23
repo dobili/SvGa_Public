@@ -25,7 +25,7 @@ import { durchblickDer, type Gemerkt } from "./durchblickschicht";
 import glasdaten from "./fensterglas.json" with { type: "json" };
 import { feinheit } from "./feinbild";
 import { glaszeilen, type Glaszeile } from "./glasflaeche";
-import { hausraum } from "./hausraum";
+import { hausraeume, mitFeld } from "./hausraum";
 import { Lampenschein, UMBLENDEN_MS } from "./lampenschein";
 
 /** Schein eines Fensters: Mitte und Halbmesser in Bildpixeln. */
@@ -42,17 +42,16 @@ interface Fensterhaus {
 
 /** Glasflächen: Zeile, erste Spalte, Spalte nach der letzten (Bildpixel). */
 const SCHEIBEN = glasdaten.scheiben as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
-/** Fenster von innen: Möbel → Scheibe; mehrere Namen teilen sich ein Bild (wzFenster, mf2Fenster). */
+/**
+ * Fenster und Glastüren von innen: Möbel → Scheibe; mehrere Namen teilen sich ein Bild (wzFenster,
+ * mf2Fenster). „Möbel@x,y“ meint nur das auf diesem Feld (hausraum.ts, mitFeld): Dieselbe Glastür
+ * führt in Silicon Bay aus der Lobby ins Freie, im Serverraum in einen hellen Flur.
+ */
 const INNEN: Readonly<Record<string, string>> = glasdaten.innen;
 const WOHNHAEUSER = glasdaten.wohnhaeuser as unknown as Readonly<
   Record<string, Omit<Fensterhaus, "raum">>
 >;
-const AUSSEN: Readonly<Record<string, Fensterhaus>> = {
-  ...(glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>),
-  ...Object.fromEntries(
-    Object.entries(WOHNHAEUSER).map(([name, haus]) => [name, { ...haus, raum: hausraum(name) }]),
-  ),
-};
+const AUSSEN = glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>;
 /** Farbe zum Malnehmen: Himmelblau (0x96c4e8) wird Nachtblau wie im Bild „Fenster bei Nacht“. */
 const NACHTGLAS = 0x35_38_58;
 /** Farbe leuchtender Scheiben: warmes Zimmerlicht. */
@@ -66,8 +65,8 @@ const TEXTUR = "glas";
 interface Scheibe {
   readonly glas: Phaser.GameObjects.Image;
   readonly moebel: Gemerkt;
-  /** Raum hinter dem Fenster; null innen (der Himmel richtet sich nur nach der Zeit). */
-  readonly raum: string | null;
+  /** Räume hinter dem Fenster; null innen (der Himmel richtet sich nur nach der Zeit). */
+  readonly raeume: readonly string[] | null;
   readonly schein: Lampenschein | null;
   /** Nur bei diesem Rahmen des Möbelbildes zu sehen (Stufe einer Tür, tuerschicht.ts); null: immer. */
   readonly rahmen: string | null;
@@ -126,8 +125,8 @@ export class Glasschicht {
   }
 
   /** Wohin die Scheibe blendet: innen nach der Nacht, außen nur, wenn drinnen jemand wach ist. */
-  private ziel({ raum }: Scheibe): number {
-    return raum === null || this.wach.has(raum) ? this.nacht : 0;
+  private ziel({ raeume }: Scheibe): number {
+    return raeume === null || raeume.some((r) => this.wach.has(r)) ? this.nacht : 0;
   }
 
   /**
@@ -146,17 +145,20 @@ export class Glasschicht {
 
   /** Legt die Scheibe zu einem Möbelbild an, wenn seine Glasflächen bekannt sind. */
   private nimm(eintrag: Gemerkt): void {
-    if (INNEN[eintrag.moebel.name]) {
-      this.nimmInnen(eintrag);
+    const innen = INNEN[eintrag.moebel.name] ?? INNEN[mitFeld(eintrag.moebel)];
+    if (innen) {
+      this.nimmInnen(eintrag, innen);
       return;
     }
-    const haus = AUSSEN[eintrag.moebel.name];
+    const eigenes = AUSSEN[eintrag.moebel.name];
+    const haus = eigenes ?? WOHNHAEUSER[eintrag.moebel.name];
     if (!haus) return;
+    const raeume = eigenes ? [eigenes.raum] : hausraeume(eintrag.moebel);
     const { name } = eintrag.moebel;
     const glas = this.scheibe(eintrag, name, haus.zeilen).setTint(FENSTERLICHT);
     const erstes = !this.scheiben.some((s) => s.moebel.moebel === eintrag.moebel);
     const schein = erstes ? this.scheinVon(eintrag, haus.schein) : null;
-    const lage = { moebel: eintrag, raum: haus.raum, rahmen: null, staerke: 0, ziel: 0 };
+    const lage = { moebel: eintrag, raeume, rahmen: null, staerke: 0, ziel: 0 };
     this.scheiben.push({ glas, ...lage, schein, voll: 1 });
     if (!haus.auslage) return;
     const waren = this.scheibe(eintrag, `${name}:auslage`, haus.auslage).setTint(FENSTERLICHT);
@@ -167,14 +169,14 @@ export class Glasschicht {
    * Ein Fenster von innen. Eine Tür, die sich öffnet (tuerbilder.ts), bekommt je Stufe eine Scheibe,
    * zu sehen nur bei deren Bild: Sonst bliebe das Dunkel in der offenen Tür stehen.
    */
-  private nimmInnen(eintrag: Gemerkt): void {
+  private nimmInnen(eintrag: Gemerkt, scheibe: string): void {
     const { name, tuerbilder } = eintrag.moebel;
     for (const stufe of tuerbilder?.folge ?? [name]) {
-      const zeilen = SCHEIBEN[INNEN[stufe] ?? ""];
+      const zeilen = SCHEIBEN[tuerbilder ? (INNEN[stufe] ?? "") : scheibe];
       if (!zeilen) continue; // ganz offen: kein Glas
       const glas = this.scheibe(eintrag, stufe, zeilen);
       glas.setTint(NACHTGLAS).setBlendMode(Phaser.BlendModes.MULTIPLY);
-      const lage = { moebel: eintrag, raum: null, rahmen: tuerbilder ? stufe : null, voll: 1 };
+      const lage = { moebel: eintrag, raeume: null, rahmen: tuerbilder ? stufe : null, voll: 1 };
       this.scheiben.push({ glas, ...lage, schein: null, staerke: 0, ziel: 0 });
     }
   }

@@ -168,6 +168,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3554. **Warten auf Bus und Zug (0.4.22, nur Beta, dein Wunsch):** Wartet das Gespräch auf ein Fahrzeug,
+      fährt die Kamera zu ihm, begleitet es bis zum Halt, zeigt das Aussteigen und kehrt zu dir zurück. Ist das
+      Fahrzeug schon im Bild, bleibt sie ruhig. Zum Ausprobieren: der Bus am Park in Maple Falls.
+- [ ] N3555. **Nacht in Akt 1 (0.4.22, nur Beta):** Kinder sind ab 21 Uhr zu Hause. Ab 23 Uhr sind nur Hector,
+      Skater-Jo, Mr. Kettering und Erik unterwegs, und am gesperrten Weg stehen Zoe, Benji und Imani. Mama sitzt
+      abends am Esstisch, sobald er aufgebaut ist. Fenster und Glastüren in den Räumen sind nachts dunkel, und in
+      Ironwood und Lockport leuchten abends die Häuser.
 - [ ] N3550. **Deine Figur auf den Bildern (0.4.21, nur Beta):** Auf den Szenenbildern siehst du jetzt deine
       gewählte Figur, als Held oder als Heldin, statt eines Jungen im blauen Pulli. Halte das Handy hoch: Auch
       dann sollte die Person zu sehen sein, um die es im Satz geht.
@@ -207,8 +214,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Dunmore, Mr. Kettering, Carla oder Mrs. Calloway noch einmal an, kommt eine kurze Zeile statt der ganzen
       Szene. (4) Spricht Ambrose über etwas, ist es im Bild. (5) Kinder sind abends ab 21 Uhr zu Hause.
       Nach dem Zeitsprung in den Oktober steht der Weg im Tagebuch unter „Was jetzt?“, dort gibt es keinen
-      Pfeil. Bekannt und noch offen: Mama ist auch tief in der Nacht oft wach,
-      Juno steht um 23 Uhr allein im Clubraum, und manche Passanten laufen noch durch andere Figuren.
+      Pfeil. Bekannt und noch offen: Manche Passanten laufen noch durch
+      andere Figuren.
 - [ ] N3541. **Licht am Abend (0.4.19, nur Beta, dein Wunsch):** In Maple Falls leuchten Diner, dein Haus und
       die Schule nur, wenn drinnen jemand wach ist. Zedernpfad und Riesenbäume sind nachts dunkel, der Dachboden
       auch, und der Pavillon in Riverton folgt der Uhr. Weitere Häuser und Fenster von innen kommen später.

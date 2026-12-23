@@ -10,6 +10,11 @@
  * nächster oder kommender Schritt, Umweg, „Was jetzt?“; oberwelt/tagesaufstellung.ts), bleibt sie.
  * Kann sie gerade eine neue Quest vergeben, sagt das ihre Bedingung in `nachts_heim`. Beispiel: Mae
  * bleibt, solange sie zur Sternennacht einladen kann.
+ * Die Geschichte ruht (Hauptchat, 23.12.2026): Trägt ein Ort `nachtszenen`, hält ihn nachts gar nichts
+ * mehr fest, weder ein Questschritt noch `wenn`, `fest_wenn` oder `fest_auf`; Erwachsene von 23 bis 7
+ * Uhr, Kinder ab 21 Uhr. Der Clubkampf lief sonst um vier Uhr früh. Nur solange die Bedingung in
+ * `nachtszenen` gilt, spielt dort eine Szene in der Nacht (erster Abend mit Mama, Sternennacht), und es
+ * bleibt bei der Regel oben. „Warten …“ führt immer zum Morgen (useWarten.tsx).
  * Niemand verschwindet vor den Augen des Spielers: Solange der Held auf der Karte bleibt (auch über
  * Gespräch und Partie), gilt die Stunde des letzten Aufbaus (aufstellungsstunde, regeln/auftritt.ts).
  * Rolle im Gesamtbild: reine Regel; dieselbe rechnet die Gesamtsimulation
@@ -21,6 +26,10 @@ import { imBlock, type Ortsfigur, type Tagesablaeufe } from "./tagesablauf";
 
 /** Die Nacht der Kinder aus tagesablaeufe.json („zuhause“), hier für alle mit `nachts_heim`. */
 const NACHT = { von: 21, bis: 7 } as const;
+/** So lange ruht die Geschichte für Erwachsene. */
+const RUHE = { von: 23, bis: 7 } as const;
+/** Ambrose schläft nie; er wohnt im Brett. */
+const GEIST = "ambrose";
 
 /** Wer nachts nicht an seinem Szenenplatz steht. */
 export interface Nachtsheim {
@@ -28,6 +37,31 @@ export interface Nachtsheim {
   readonly frei: ReadonlySet<string>;
   /** Objektnamen ohne Tagesablauf an diesem Ort: Sie fehlen auf der Karte. */
   readonly fehlt: ReadonlySet<string>;
+  /** Ruht die Geschichte hier (`nachtszenen`)? Dann hält `fest_auf` die Freien auch nicht. */
+  readonly ruht: boolean;
+}
+
+/** Ein Ort, soweit die Nachtregel ihn liest. */
+interface Nachtort {
+  readonly kennung: string;
+  readonly figuren: readonly Ortsfigur[];
+  readonly nachtszenen?: boolean | string;
+}
+
+/**
+ * Ruht die Geschichte an diesem Ort zur Stunde? Nur mit `nachtszenen`, und nicht, solange dort eine
+ * Szene in der Nacht spielt. Beispiel: Maple Falls, 3 Uhr, Club beigetreten → true; am ersten Abend
+ * (nicht ersteNachtGesehen) → false. `kind`: Kinder gehen schon um 21 Uhr heim.
+ */
+export function geschichteRuht(
+  ort: Pick<Nachtort, "nachtszenen">,
+  variablen: Readonly<Record<string, unknown>>,
+  stunde: number,
+  kind = false,
+): boolean {
+  const szene = ort.nachtszenen;
+  if (szene === undefined || szene === true || !imBlock(kind ? NACHT : RUHE, stunde)) return false;
+  return szene === false || !erfuellt(szene, variablen);
 }
 
 /**
@@ -38,7 +72,7 @@ export interface Nachtsheim {
  * Sonderfall: tagsüber (7 bis 21 Uhr) beide leer.
  */
 export function nachtsheim(
-  ort: { readonly kennung: string; readonly figuren: readonly Ortsfigur[] },
+  ort: Nachtort,
   zuordnung: ReadonlyMap<string, string>,
   ziele: ReadonlySet<string>,
   variablen: Readonly<Record<string, unknown>>,
@@ -47,20 +81,24 @@ export function nachtsheim(
 ): Nachtsheim {
   const frei = new Set<string>();
   const fehlt = new Set<string>();
-  if (!imBlock(NACHT, stunde)) return { frei, fehlt };
+  const ruht = geschichteRuht(ort, variablen, stunde, true);
+  if (!imBlock(NACHT, stunde)) return { frei, fehlt, ruht };
   const nameVon = (f: Ortsfigur): string => f.kennung.slice(f.kennung.indexOf(".") + 1);
   const gebraucht = new Set([...ziele].map((z) => zuordnung.get(z) ?? z));
   for (const f of ort.figuren) {
-    const regel = f.nachts_heim;
-    if (regel === undefined || regel === false) continue;
     if (f.wenn !== undefined && !erfuellt(f.wenn, variablen)) continue;
-    if (regel !== true && !erfuellt(regel, variablen)) continue;
     const name = nameVon(f);
     const person = zuordnung.get(name);
-    if (gebraucht.has(person ?? name)) continue;
     const ablauf = person === undefined ? undefined : ablaeufe.figuren[person];
+    const ruhtSie = name !== GEIST && geschichteRuht(ort, variablen, stunde, ablauf?.kind === true);
+    if (!ruhtSie) {
+      const regel = f.nachts_heim;
+      if (regel === undefined || regel === false) continue;
+      if (regel !== true && !erfuellt(regel, variablen)) continue;
+      if (gebraucht.has(person ?? name)) continue;
+    }
     if (person !== undefined && ablauf?.ort === ort.kennung && ablauf.bloecke) frei.add(person);
     else fehlt.add(name);
   }
-  return { frei, fehlt };
+  return { frei, fehlt, ruht };
 }

@@ -38,7 +38,7 @@ There's no signal, the internet doesn't make it across the water. We don't miss 
 === old_pete ===
 {not amplatz: -> old_pete_unterwegs}
 {netzeBestanden:
-    The net holds again. I put the driftwood rook on the rack for you. #sprecher:oldPete #stimmung:laechelt
+    The net holds again. I tucked the driftwood rook into the mesh for you. #sprecher:oldPete #stimmung:laechelt
     -> END
 }
 {peteGetroffen: -> old_pete_netze}
@@ -59,7 +59,7 @@ Help me look: where's the hole? Which piece is hanging? #sprecher:oldPete #stimm
 
 === netze ===
 {netzeBestanden:
-    The net is mended. Old Pete has laid a little driftwood rook beside it. #sprecher:erzaehler
+    The net is mended. Tucked into the mesh is a little driftwood rook, for you. #sprecher:erzaehler
     ~ gibFund("treibholzTurm")
     -> END
 }
@@ -158,13 +158,15 @@ A little tin finch hangs from a post. Below it, stuck in the sand, is a white bo
     First see who's coming. Then the nets. #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "tag":
     {peteGetroffen:Old Pete|An old man in a woolly hat} is standing by the barrels, peeling an apple with his pocketknife. #sprecher:erzaehler
-    Lunch. At one I'm back at the nets. #sprecher:oldPete #stimmung:laechelt
+    Lunch. At one I'm back at the nets.{not netzeBestanden: Come by, four eyes find the hole faster.} #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "abend":
     {peteGetroffen:Old Pete|An old man in a woolly hat} is standing at the beacon, looking out over the water. #sprecher:erzaehler
     In the evening I count the boats coming home. All of them today. #sprecher:oldPete #stimmung:laechelt
+    {not netzeBestanden: From nine tomorrow I'll be looking for the hole in the big net. Four eyes find it faster. #sprecher:oldPete #stimmung:nachdenklich}
 - else:
     {peteGetroffen:Old Pete|An old man in a woolly hat} is standing at the round table in the stilt house, shuffling a deck of cards. #sprecher:erzaehler
     At night I play cards against myself. I always lose by a hair. #sprecher:oldPete #stimmung:lacht
+    {not netzeBestanden: From nine tomorrow I'll be looking for the hole in the big net. Four eyes find it faster. #sprecher:oldPete #stimmung:nachdenklich}
 }
 -> END
 

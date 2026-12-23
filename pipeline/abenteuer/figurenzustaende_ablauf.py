@@ -19,6 +19,8 @@ Rolle im Gesamtbild: Teil von figurenzustaende.py (Aufruf, Seite für den Autor)
 import json
 from pathlib import Path
 
+from pipeline.abenteuer.tagesablauf_nacht import NIE_NACH_UHR
+
 ABLAEUFE = "tagesablaeufe.json"
 KACHEL = 16
 ORDNER = {"stuhl": "sitzstuhl", "boden": "sitzboden", "liegen": "schlaf"}
@@ -60,9 +62,19 @@ def bild_der_person(person: str, ort: str, bilder: dict[str, str]) -> str | None
     return next((b for k, b in bilder.items() if k.endswith(f".{person}")), None)
 
 
-def szenen_je_karte(orte: list[dict]) -> dict[str, str]:
-    """Kartenkennung → Szenenname (Datei ohne Endung). Beispiel: mapleFalls.park → maple-falls-park."""
-    return {k["kennung"]: Path(k["datei"]).stem for o in orte for k in o.get("karten", []) if k.get("datei")}
+def szene_der_person(person: str, karte: str, orte: list[dict]) -> str | None:
+    """Szene, in der der Ablauf dieser Person auf der Karte gilt: die erste Fassung, sonst die nächste,
+    wenn die Geschichte sie in der ersten immer festhält (NIE_NACH_UHR, tagesablauf_nacht.py).
+
+    Warum (23.12.2026): Mama sitzt abends am Esstisch (16,6). Am Umzugstag steht dort noch kein Stuhl,
+    aber da stellt sie die Szene hin, nicht die Uhr; die Prüfung meldete trotzdem „boden“.
+    Beispiel: („mutter“, „mapleFalls.wohnzimmer“) → „maple-falls-wohnzimmer-tisch“.
+    """
+    for k in (k for o in orte for k in o.get("karten", []) if k["kennung"] == karte and k.get("datei")):
+        for datei in (k["datei"], *k.get("zustaende", {}).values()):
+            if (person, Path(datei).stem) not in NIE_NACH_UHR:
+                return Path(datei).stem
+    return None
 
 
 def bloecke(daten: Path) -> list[tuple[str, str, dict]]:
@@ -130,11 +142,11 @@ def ohne_stuhlbild(daten: Path, privat: Path, bilder: dict[str, str], katalog: d
     """Personen der Tagesabläufe ohne Stuhlbild: „karte@x,y“ → freies Nachbarfeld."""
     from pipeline.abenteuer.tagesablauf import Karten
 
-    karten = szenen_je_karte(json.loads((daten / "orte.json").read_text(encoding="utf-8"))["orte"])
+    orte = json.loads((daten / "orte.json").read_text(encoding="utf-8"))["orte"]
     plaetze = Karten()
     ergebnis: dict[str, dict[str, list[int]]] = {}
     for person, ort, block in bloecke(daten):
-        szene = karten.get(block.get("karte", ""))
+        szene = szene_der_person(person, block.get("karte", ""), orte)
         bild = bild_der_person(person, ort, bilder)
         if not szene or not bild or block.get("tut") != "sitzt":
             continue

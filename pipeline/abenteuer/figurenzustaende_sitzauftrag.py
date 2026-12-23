@@ -83,10 +83,10 @@ def _aus_ablaeufen(
     daten: Path, auftrag: Auftrag, fehlend: set[str], bilder: dict, katalog: dict, kachel: int
 ) -> None:
     """Sitzblöcke der Tagesabläufe auf einem Sitzmöbel."""
-    karten = A.szenen_je_karte(json.loads((daten / "orte.json").read_text(encoding="utf-8"))["orte"])
+    orte = json.loads((daten / "orte.json").read_text(encoding="utf-8"))["orte"]
     for person, ort, block in A.bloecke(daten):
         bild = A.bild_der_person(person, ort, bilder)
-        szene = karten.get(block.get("karte", ""))
+        szene = A.szene_der_person(person, block.get("karte", ""), orte)
         if bild not in fehlend or block.get("tut") != "sitzt" or not szene:
             continue
         objekte = json.loads((daten / "szenen" / f"{szene}.json").read_text(encoding="utf-8")).get(

@@ -77,6 +77,8 @@ VAR basarGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Uhr des Spiels (0 bis 23): Nachts ruht die Geschichte (regeln/nachtsheim.ts, 23.12.2026).
+VAR stunde = 12
 VAR hierKarte = ""
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefKetteringZugestellt diese Datei (kettering_brief).
@@ -100,6 +102,8 @@ VAR mamaHeimgefahren = false
 Cedar Creek is smaller than Maple Falls and looks older. In the middle, where other towns have a church, stands the library. #sprecher:erzaehler #musik:karte #schwenk:mf2Bibliothek
 // Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 20): Die Zwillinge stehen auf dem Gehweg gegenüber,
 // nicht auf der Treppe; der Text folgt dem Bild.
+// Nachts schlafen die Zwillinge (Verifizierer, 23.12.2026: Kinder um drei Uhr auf dem Gehweg).
+{stunde >= 21 or stunde < 7: -> ankunft_nacht}
 Across the street, on the sidewalk, stand two children who look exactly alike, chess pieces in their hands and no board. #sprecher:erzaehler #schwenk:zwillinge
 I won! #sprecher:ivy #stimmung:laechelt
 You moved the rook when I wasn't looking! #sprecher:jonah #stimmung:bitter
@@ -110,6 +114,12 @@ You never look! #sprecher:ivy #stimmung:lacht
     They fall silent and watch you go. #sprecher:erzaehler
 - Even the street whispers here. #sprecher:juno #stimmung:laechelt #schwenk:held
 Mrs. Okafor is expecting us. The coach only comes tomorrow, with the bus. #sprecher:juno #stimmung:neutral
+-> END
+
+=== ankunft_nacht ===
+The street is empty. Hardly a window still has light. #sprecher:erzaehler
+Even the street whispers here. #sprecher:juno #stimmung:laechelt #schwenk:held
+Mrs. Okafor is expecting us, but not at this hour. We'll wait until it's light. The coach only comes after that, with the bus. #sprecher:juno #stimmung:neutral
 -> END
 
 // ---------------------------------------------------------------- Plakat

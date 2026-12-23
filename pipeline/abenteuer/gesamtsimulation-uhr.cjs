@@ -13,6 +13,7 @@
 // (regeln/spieluhr.ts, ZIELE). Kommt die Simulation nicht weiter, wartet sie wie ein Spieler auf
 // der Bank bis zur nächsten Phase (warte).
 "use strict";
+const { imBlock, nachtsHeim } = require("./gesamtsimulation-nacht.cjs");
 const fs = require("fs");
 const path = require("path");
 
@@ -31,8 +32,6 @@ const PHASEN = [
   ["abend", 18],
   ["nacht", 21],
 ];
-/** Nacht der Kinder und aller mit `nachts_heim`, wie NACHT in regeln/nachtsheim.ts. */
-const NACHT = { von: 21, bis: 7 };
 /** Kachelgröße der Karten in Pixeln (Tiled-Koordinaten in Felder), wie KACHEL in tagesablauf.ts. */
 const KACHEL = 16;
 /** Abstand zum Szenenfeld, der noch „am Platz“ gilt, wie NAH_AM_PLATZ in regeln/ortstreue.ts. */
@@ -115,12 +114,6 @@ function personen(orte, ablaeufe) {
   return zuordnung;
 }
 
-/** Liegt `stunde` im Block (über Mitternacht, 0 bis 0 ganzer Tag)? */
-function imBlock(b, stunde) {
-  const laenge = (b.bis - b.von + STUNDEN) % STUNDEN || STUNDEN;
-  return (stunde - b.von + STUNDEN) % STUNDEN < laenge;
-}
-
 /** Objektnamen, die laufende Questschritte brauchen (Regel 1), wie zielangaben in der App. */
 function zielobjekte(welt, st, gilt) {
   const u = uhrdaten(welt);
@@ -129,9 +122,10 @@ function zielobjekte(welt, st, gilt) {
   const ziele = new Set();
   const laufend = st.staende.filter((s) => !s.fertig);
   // Laufende und nächste Schritte (laufende Hauptquests) und der erste Schritt jeder noch nicht
-  // begonnenen Hauptquest (wie die App, oberwelt/tagesaufstellung.ts).
+  // begonnenen Hauptquest, die an einem Ort beginnt (wie oberwelt/tagesaufstellung.ts).
   const kommende = welt.quests
-    .filter((q) => q.haupt && !st.staende.some((s) => s.k === q.kennung))
+    .filter((q) => q.haupt && q.start?.art === "ort")
+    .filter((q) => !st.staende.some((s) => s.k === q.kennung))
     .map((q) => ({ k: q.kennung, i: 0 }));
   const naechste = laufend
     .filter((s) => welt.quests.some((q) => q.haupt && q.kennung === s.k))
@@ -157,30 +151,6 @@ function zielobjekte(welt, st, gilt) {
 }
 
 /**
- * Nachts nach Hause wie nachtsheim in regeln/nachtsheim.ts (Befund N6, 22.12.2026): Personen, die
- * das `wenn` der Szene von 21 bis 7 Uhr nicht hält (frei), und Objekte, die dann fehlen (fehlt).
- */
-function nachtsHeim(u, st, ort, ziele, gilt) {
-  const frei = new Set();
-  const fehlt = new Set();
-  if (!imBlock(NACHT, st.stunde)) return { frei, fehlt };
-  const person = (name) => u.person[`${ort.kennung}.${name}`];
-  const gebraucht = new Set([...ziele].map((z) => person(z) || z));
-  for (const f of ort.figuren) {
-    const regel = f.nachts_heim;
-    if (!regel || (f.wenn && !gilt(st, f.wenn))) continue;
-    if (regel !== true && !gilt(st, regel)) continue;
-    const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
-    const p = person(name);
-    if (gebraucht.has(p || name)) continue;
-    const ablauf = p && u.ablaeufe[p];
-    if (ablauf?.ort === ort.kennung && ablauf.bloecke) frei.add(p);
-    else fehlt.add(name);
-  }
-  return { frei, fehlt };
-}
-
-/**
  * Die Objekte der Karte nach der Uhr: Figuren mit Ablauf (nicht festgehalten) gehen dorthin, wo
  * ihr Block sie hinstellt; ohne Uhr bleibt alles, wie es ist.
  */
@@ -193,7 +163,7 @@ function nachUhr(welt, st, karte, objekte, gilt) {
     o.typ === "figur" &&
     u.ablaeufe[u.person[`${ort.kennung}.${o.name}`]]?.ort === ort.kennung;
   // Niemand mit Ablauf kann hier stehen oder hinkommen: nichts zu tun (spart die Zielsuche).
-  const nachtig = ort.figuren.some((f) => f.nachts_heim);
+  const nachtig = ort.nachtszenen !== undefined || ort.figuren.some((f) => f.nachts_heim);
   if (!u.aufKarte[karte] && !nachtig && !objekte.some(heimisch)) return objekte;
   const ziele = zielobjekte(welt, st, gilt);
   const fest = new Set();
@@ -218,8 +188,9 @@ function nachUhr(welt, st, karte, objekte, gilt) {
   const anderswo = new Set();
   for (const [p, a] of Object.entries(u.ablaeufe)) {
     const glied = (a.fest_auf || []).find((g) => gilt(st, g.wenn));
-    if (glied && glied.karte === karte) fest.add(p);
-    else if (glied) {
+    if (glied && glied.karte === karte) {
+      if (!heim.ruht || !heim.frei.has(p)) fest.add(p);
+    } else if (glied) {
       anderswo.add(p);
       fest.delete(p);
     }

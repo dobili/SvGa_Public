@@ -38,7 +38,7 @@ Empfang gibt es keinen, das Internet kommt nicht über das Wasser. Uns fehlt nic
 === old_pete ===
 {not amplatz: -> old_pete_unterwegs}
 {netzeBestanden:
-    Das Netz hält wieder. Den Turm aus Treibholz hab ich dir ans Gestell gelegt. #sprecher:oldPete #stimmung:laechelt
+    Das Netz hält wieder. Den Turm aus Treibholz hab ich dir in die Maschen gesteckt. #sprecher:oldPete #stimmung:laechelt
     -> END
 }
 {peteGetroffen: -> old_pete_netze}
@@ -59,7 +59,7 @@ Hilf mir suchen: Wo ist das Loch? Welche Figur hängt? #sprecher:oldPete #stimmu
 
 === netze ===
 {netzeBestanden:
-    Das Netz ist geflickt. Old Pete hat einen kleinen Turm aus Treibholz danebengelegt. #sprecher:erzaehler
+    Das Netz ist geflickt. Zwischen den Maschen steckt ein kleiner Turm aus Treibholz, für dich. #sprecher:erzaehler
     ~ gibFund("treibholzTurm")
     -> END
 }
@@ -158,13 +158,15 @@ An einem Pfahl hängt ein kleiner Fink aus Blech. Darunter im Sand steckt ein we
     Erst gucken, wer kommt. Dann die Netze. #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "tag":
     {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht bei den Fässern und schält einen Apfel mit dem Taschenmesser. #sprecher:erzaehler
-    Mittag. Um eins hänge ich wieder an den Netzen. #sprecher:oldPete #stimmung:laechelt
+    Mittag. Um eins hänge ich wieder an den Netzen.{not netzeBestanden: Komm vorbei, vier Augen finden das Loch schneller.} #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "abend":
     {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht am Leuchtfeuer und sieht aufs Wasser hinaus. #sprecher:erzaehler
     Abends zähle ich die Boote, die heimkommen. Heute alle. #sprecher:oldPete #stimmung:laechelt
+    {not netzeBestanden: Morgen ab neun suche ich das Loch im großen Netz. Vier Augen finden es schneller. #sprecher:oldPete #stimmung:nachdenklich}
 - else:
     {peteGetroffen:Old Pete|Ein alter Mann mit Wollmütze} steht im Pfahlhaus am runden Tisch und mischt ein Kartenspiel. #sprecher:erzaehler
     Nachts spiel ich Karten gegen mich selbst. Ich verliere immer knapp. #sprecher:oldPete #stimmung:lacht
+    {not netzeBestanden: Morgen ab neun suche ich das Loch im großen Netz. Vier Augen finden es schneller. #sprecher:oldPete #stimmung:nachdenklich}
 }
 -> END
 

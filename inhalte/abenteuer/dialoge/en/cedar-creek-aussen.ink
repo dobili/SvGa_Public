@@ -22,6 +22,11 @@ EXTERNAL oeffneLaden(laden)
 
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR ketteringAGesehen = false
+VAR ketteringBGesehen = false
+VAR zwillingeAGesehen = false
+VAR zwillingeBGesehen = false
 VAR arenaGesehen = false
 VAR begleiter = ""
 VAR rivalin = false
@@ -716,9 +721,14 @@ Tell the man at the museum the line is still running. #sprecher:kettering #stimm
 -> bus_zurueck.wahl
 
 === kettering_a ===
-The bus driver has pushed his cap back. #sprecher:erzaehler #gehe:held>kettering
-Thirty-one years I've been driving this route. Every bend has a name. #sprecher:kettering #stimmung:laechelt
-Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
+{ketteringAGesehen:
+    Well, fourth board? The bus is waiting, and so am I. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+- else:
+    ~ ketteringAGesehen = true
+    The bus driver has pushed his cap back. #sprecher:erzaehler #gehe:held>kettering
+    Thirty-one years I've been driving this route. Every bend has a name. #sprecher:kettering #stimmung:laechelt
+    Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
+}
 + [“Which bend is the nicest?”]
     The Widow. Right after it you can see the waterfall. #sprecher:kettering #stimmung:laechelt
 + [“Doesn't it get boring?”]
@@ -726,6 +736,11 @@ Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
 - -> bus_zurueck.wahl
 
 === kettering_b ===
+{ketteringBGesehen:
+    Still under review. Still running, too. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+    -> bus_zurueck.wahl
+}
+~ ketteringBGesehen = true
 The line's under review, they told me. What there is to review, I couldn't say. #sprecher:kettering #stimmung:nachdenklich #gehe:held>kettering
 He looks down the street. #sprecher:erzaehler
 I'll keep driving it, anyway, as long as they let me. #sprecher:kettering #stimmung:nachdenklich
@@ -761,6 +776,12 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
 }
 
 === zwillinge_a ===
+{zwillingeAGesehen:
+    The twins are holding their rooks out at each other again. Nobody has moved. #sprecher:erzaehler
+    He's still watching. #sprecher:ivy #stimmung:lacht
+    -> END
+}
+~ zwillingeAGesehen = true
 // Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
 The twins are still standing on the sidewalk. Now each of them has a rook in their fist. #sprecher:erzaehler
 This time I'm watching the whole time. #sprecher:jonah #stimmung:nachdenklich
@@ -774,6 +795,12 @@ Then you'll never move! #sprecher:ivy #stimmung:lacht
 -> END
 
 === zwillinge_b ===
+{zwillingeBGesehen:
+    Ivy draws a tally mark on the slip of paper. Jonah draws one next to it. #sprecher:erzaehler
+    Thirteen all, says Miss Ashby. She can count. #sprecher:ivy #stimmung:lacht
+    -> END
+}
+~ zwillingeBGesehen = true
 The twins are standing on the sidewalk again. Ivy now has a slip of paper with tally marks. #sprecher:erzaehler
 Miss Ashby from the library keeps the list. She's the referee; the list hangs on the counter. #sprecher:ivy #stimmung:laechelt
 Thirteen to twelve. For me. #sprecher:jonah #stimmung:laechelt

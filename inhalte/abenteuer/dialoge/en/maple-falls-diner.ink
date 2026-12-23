@@ -18,6 +18,9 @@
 // E nach dem Abspann (Abenteuer 5 „Die Pacht“, Abschnitt am Ende der Datei): Schachabend für die
 //    Pacht; danach hängt das zweite gerahmte Tischset, und der Kakao geht aufs Haus.
 
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR hectorCGesehen = false
+VAR hectorBGesehen = false
 VAR held = "Du"
 VAR dinerAbendGesehen = false
 VAR dinerAbendErlebt = false
@@ -91,6 +94,12 @@ Those are lying there because I never solve one. I buy them every week anyway. #
 - -> END
 
 === hector_b ===
+{hectorBGesehen:
+    Hector straightens the frame on the wall. #sprecher:erzaehler
+    Somebody asked again today who drew that. #sprecher:hector #stimmung:froh
+    -> hector_sets
+}
+~ hectorBGesehen = true
 On the wall behind the counter hangs a paper placemat in a frame. With an arrow on it – in your handwriting. #sprecher:erzaehler
 The first one anybody's ever solved in here. On the first evening – I show it to everybody. #sprecher:hector #stimmung:froh
 Most people just nod. But I know what it means. #sprecher:hector #stimmung:laechelt
@@ -105,6 +114,11 @@ Most people just nod. But I know what it means. #sprecher:hector #stimmung:laech
 - -> hector_sets
 
 === hector_c ===
+{hectorCGesehen:
+    Mate in two. I checked it again this morning. Still right! #sprecher:hector #stimmung:froh
+    -> hector_sets
+}
+~ hectorCGesehen = true
 Did you hear? I solved one. #sprecher:hector #stimmung:froh
 Myself! Mate in two! #sprecher:hector #stimmung:froh
 First I moved the queen, then I noticed that's wrong, then the rook. And then there it was. #sprecher:hector #stimmung:laechelt

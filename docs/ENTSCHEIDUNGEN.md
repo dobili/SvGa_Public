@@ -10333,3 +10333,7 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
 - **Figuren nachts:** Keine Betten und Schlafzimmer für alle. Hauptfiguren setzen sich nachts auch einmal hin;
   wer schlafen soll und für die Geschichte nicht gebraucht wird, ist nicht anzutreffen. Auswahl und Umsetzung
   überlässt der Autor uns; fehlende Sitzbilder kommen von PixelLab.
+- **Züge:** In Maple Falls gibt es keine Schienen. Nach Ironwood geht es mit dem Rad nach Cedar Creek, von dort
+  mit dem Zug nach Riverton und dann am Kanal entlang; der Heimweg entsprechend. Nach Mamas Nein zeigt der
+  Pfeil zuerst auf Juno, ein Satz weist auf sie hin. Zu Fuß bleibt möglich.
+- **Pfeil zwischen zwei Hauptaufgaben:** bleibt aus, der Weg steht unter „Was jetzt?“.

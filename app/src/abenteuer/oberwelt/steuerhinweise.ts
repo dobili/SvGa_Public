@@ -33,6 +33,8 @@ export interface Hinweislage {
   readonly aktionSichtbar: boolean;
   /** Eine Außenkarte: Dort kann der Held rennen (gangart.ts). Fehlt: wie innen. */
   readonly draussen?: boolean;
+  /** Im Tagebuch steht eine Aufgabe mit Pfeil (zielsuche.ts, hatPfeil). Fehlt: keine. */
+  readonly pfeilImTagebuch?: boolean;
 }
 
 /** Ob der Hinweis schon kam. */
@@ -45,8 +47,10 @@ function gesehen(stand: Abenteuerstand, hinweis: Steuerhinweis): boolean {
  * - Steuerkreuz: sobald die Welt zum ersten Mal frei ist (nach der Einleitung im Wohnzimmer);
  * - Aktionsknopf: sobald er zum ersten Mal erscheint;
  * - Tagebuch: sobald die erste Quest im Tagebuch steht (nach der Meldung „Neu im Tagebuch“),
- *   nicht in Erinnerungen;
- * - Menü: danach einmal, ebenfalls nicht in Erinnerungen;
+ *   nicht in Erinnerungen und nur, solange dort eine Aufgabe mit Pfeil steht: Zwischen zwei Quests
+ *   gibt es nur „Was jetzt?“, und der Hinweis schickte den Spieler zu einem Pfeil, den es nicht gab
+ *   (Durchlauf 22.12.2026, nach dem Zeitsprung in den Oktober). Er kommt dann mit der nächsten;
+ * - Menü: einmal, ebenfalls nicht in Erinnerungen;
  * - Rennen: danach, ab Akt 2, beim ersten Mal draußen (gangart.ts).
  * Beispiel: neuer Spielstand, Einleitung vorbei → „steuerkreuz“; danach am Karton → „aktion“.
  * Sonderfall: Ein alter Spielstand mit Quests bekommt die Hinweise der Reihe nach einmal.
@@ -56,7 +60,7 @@ export function faelligerHinweis(stand: Abenteuerstand, lage: Hinweislage): Steu
   if (!gesehen(stand, "steuerkreuz")) return "steuerkreuz";
   if (lage.aktionSichtbar && !gesehen(stand, "aktion")) return "aktion";
   if (lage.erinnerung || stand.quests.length === 0) return null;
-  if (!gesehen(stand, "tagebuch")) return "tagebuch";
+  if (lage.pfeilImTagebuch === true && !gesehen(stand, "tagebuch")) return "tagebuch";
   if (!gesehen(stand, "menue")) return "menue";
   const rennen = lage.draussen === true && stand.handlung.akt >= RENNEN_AB_AKT;
   if (rennen && !gesehen(stand, "rennen")) return "rennen";

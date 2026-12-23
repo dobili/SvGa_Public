@@ -10,6 +10,7 @@ import type { Spieldaten } from "../daten/laden";
 import { leererAbenteuerstand } from "../regeln/spielstand";
 import type { Abenteuerstand, Queststand } from "../schnittstelle/spielstand";
 import {
+  hatPfeil,
   kartenbildAus,
   lueckenziel,
   verfolgtesZiel,
@@ -150,6 +151,15 @@ describe("zielangabe", () => {
   it("leitet eine Aufgabenrunde auf ihren Steller ab", () => {
     const sam = daten.quests.find((q) => q.kennung === "mapleFalls.viertesBrett")?.schritte[0];
     expect(sam && zielangabe(sam, daten)).toEqual({ ort: "mapleFalls", objekt: "sam" });
+  });
+});
+
+describe("hatPfeil", () => {
+  it("laufende Aufgabe mit Ziel ja, erledigte oder unbekannte nein", () => {
+    const laufend = quest("mapleFalls.ersterAbend");
+    expect(hatPfeil(laufend, daten)).toBe(true);
+    expect(hatPfeil({ ...laufend, erledigt: true }, daten)).toBe(false);
+    expect(hatPfeil(quest("mapleFalls.gibtEsNicht"), daten)).toBe(false);
   });
 });
 

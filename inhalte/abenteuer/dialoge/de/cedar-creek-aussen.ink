@@ -22,6 +22,11 @@ EXTERNAL oeffneLaden(laden)
 
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR ketteringAGesehen = false
+VAR ketteringBGesehen = false
+VAR zwillingeAGesehen = false
+VAR zwillingeBGesehen = false
 VAR arenaGesehen = false
 VAR begleiter = ""
 VAR rivalin = false
@@ -731,9 +736,14 @@ Sag dem Mann im Museum, die Linie fährt noch. #sprecher:kettering #stimmung:lae
 -> bus_zurueck.wahl
 
 === kettering_a ===
-Der Busfahrer hat die Mütze in den Nacken geschoben. #sprecher:erzaehler #gehe:held>kettering
-Einunddreißig Jahre fahr ich diese Strecke. Jede Kurve hat einen Namen. #sprecher:kettering #stimmung:laechelt
-Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
+{ketteringAGesehen:
+    Na, viertes Brett? Der Bus wartet, ich auch. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+- else:
+    ~ ketteringAGesehen = true
+    Der Busfahrer hat die Mütze in den Nacken geschoben. #sprecher:erzaehler #gehe:held>kettering
+    Einunddreißig Jahre fahr ich diese Strecke. Jede Kurve hat einen Namen. #sprecher:kettering #stimmung:laechelt
+    Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
+}
 + [„Welche Kurve ist die schönste?“]
     Die Witwe. Nach der sieht man den Wasserfall. #sprecher:kettering #stimmung:laechelt
 + [„Wird es nicht langweilig?“]
@@ -741,6 +751,11 @@ Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
 - -> bus_zurueck.wahl
 
 === kettering_b ===
+{ketteringBGesehen:
+    Geprüft wird immer noch. Gefahren auch. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+    -> bus_zurueck.wahl
+}
+~ ketteringBGesehen = true
 Die Linie wird geprüft, haben sie gesagt. Was es da zu prüfen gibt, weiß ich nicht. #sprecher:kettering #stimmung:nachdenklich #gehe:held>kettering
 Er sieht die Straße hinunter. #sprecher:erzaehler
 Ich fahr sie jedenfalls, solange sie mich lassen. #sprecher:kettering #stimmung:nachdenklich
@@ -776,6 +791,12 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
 }
 
 === zwillinge_a ===
+{zwillingeAGesehen:
+    Die Zwillinge halten sich wieder die Türme hin. Keiner hat gezogen. #sprecher:erzaehler
+    Er guckt immer noch. #sprecher:ivy #stimmung:lacht
+    -> END
+}
+~ zwillingeAGesehen = true
 // Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
 Die Zwillinge stehen noch auf dem Gehweg. Jetzt hat jeder einen Turm in der Faust. #sprecher:erzaehler
 Diesmal guck ich die ganze Zeit. #sprecher:jonah #stimmung:nachdenklich
@@ -789,6 +810,12 @@ Dann ziehst du ja nie! #sprecher:ivy #stimmung:lacht
 -> END
 
 === zwillinge_b ===
+{zwillingeBGesehen:
+    Ivy malt einen Strich auf den Zettel. Jonah malt daneben auch einen. #sprecher:erzaehler
+    Dreizehn zu dreizehn, sagt Miss Ashby. Die kann zählen. #sprecher:ivy #stimmung:lacht
+    -> END
+}
+~ zwillingeBGesehen = true
 Die Zwillinge stehen wieder auf dem Gehweg. Ivy hat jetzt einen Zettel mit Strichen dabei. #sprecher:erzaehler
 Miss Ashby aus der Bibliothek führt die Liste. Sie ist die Schiedsrichterin, die Liste hängt am Tresen. #sprecher:ivy #stimmung:laechelt
 Dreizehn zu zwölf. Für mich. #sprecher:jonah #stimmung:laechelt

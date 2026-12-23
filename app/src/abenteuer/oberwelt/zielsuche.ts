@@ -162,6 +162,16 @@ export function zielangaben(stand: Abenteuerstand, daten: Spieldaten): Zielangab
 }
 
 /**
+ * Hat diese Aufgabe im Tagebuch einen Pfeil? Nur, wenn sie läuft und ihr Schritt ein Ziel hat.
+ * Für die Seite „Aufgaben“ (TagebuchSeiten.tsx) und den Hinweis auf den Pfeil (steuerhinweise.ts),
+ * damit beide dasselbe meinen. Beispiel: erster Abend, Schritt „mit Mama“ → true; erledigt → false.
+ */
+export function hatPfeil(q: Abenteuerstand["quests"][number], daten: Spieldaten): boolean {
+  const schritt = daten.quests.find((x) => x.kennung === q.kennung)?.schritte[q.schritt];
+  return !q.erledigt && schritt !== undefined && zielangabe(schritt, daten) !== null;
+}
+
+/**
  * Das Ziel zwischen zwei Quests (wasjetzt.ts) mit seinem Textschlüssel, oder null.
  * Beispiel: erste Nacht vorbei, Juno noch nicht getroffen → „tagebuch.wasJetzt.juno“, Juno draußen;
  * „Wieder zusammen“ erledigt → „tagebuch.wasJetzt.summitCity“, Diner an der Wüstenstraße.

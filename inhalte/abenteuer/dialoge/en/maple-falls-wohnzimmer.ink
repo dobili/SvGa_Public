@@ -168,7 +168,7 @@ Down in the living room Mom stands between the boxes, looking for the screws for
 ~ setzeSzene("akt1.ankunft")
 // Erstspieler-Durchgang 20.11.2026: kürzer bis zum ersten Schritt; Sofa und Rauschen erzählt schon die Einleitung.
 By evening the moving truck is gone. Boxes everywhere, the light falling in long, dusty stripes. #sprecher:erzaehler #musik:aus #bild:einzug_wohnzimmer #uhr:abend #schwenk:mf4KartonStapel
-Most of the boxes have just one name on them, yours or hers. #sprecher:erzaehler #bild:aus
+Most of the boxes have just one name on them, yours or hers. #sprecher:erzaehler #bild:aus #schwenk:mutter
 Anything with just one name on it goes in the living room. #sprecher:mutter #stimmung:muede #schwenk:mutter
 Hear that? The waterfall. That's where the name comes from. #sprecher:mutter #stimmung:laechelt
 You get used to it, the realtor says. After a week you don't hear it anymore. #sprecher:mutter #stimmung:nachdenklich

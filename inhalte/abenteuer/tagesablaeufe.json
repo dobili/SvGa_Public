@@ -1988,11 +1988,12 @@
     },
     "carla": {
       "ort": "mapleFalls",
-      "kind": false,
+      "kind": true,
+      "vielfalt_ausnahme": "zwei_plaetze_vorgabe_d8",
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 9,
           "karte": "mapleFalls.aussen",
           "feld": [28, 24],
@@ -2015,25 +2016,9 @@
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "mapleFalls.diner",
-          "feld": [11, 11],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "mapleFalls.diner",
-          "feld": [11, 11],
-          "tut": "sitzt"
+          "bis": 7
         }
       ]
     },
@@ -5987,11 +5972,12 @@
     },
     "sam": {
       "ort": "mapleFalls",
-      "kind": false,
+      "kind": true,
+      "vielfalt_ausnahme": "zwei_plaetze_vorgabe_d8",
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
           "karte": "mapleFalls.clubraum",
           "feld": [5, 8],
@@ -6014,25 +6000,9 @@
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "mapleFalls.diner",
-          "feld": [6, 6],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "mapleFalls.diner",
-          "feld": [6, 6],
-          "tut": "sitzt"
+          "bis": 7
         }
       ],
       "fest_wenn": "nicht clubBeigetreten"

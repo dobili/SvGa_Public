@@ -16,6 +16,7 @@ import {
   fortgeschickte,
   nachTagesablauf,
   personenDerFiguren,
+  type Aufstellung,
   type Tagesablaeufe,
 } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
@@ -23,33 +24,43 @@ import { nachtsheim } from "../regeln/nachtsheim";
 import { zielangabe, zielangaben } from "./zielsuche";
 
 let vorrat: Promise<Tagesablaeufe> | null = null;
+/** Die Abläufe, sobald sie da sind (geladeneAblaeufe). */
+let geladen: Tagesablaeufe | null = null;
 
 /** Die Abläufe aus dem Paket, einmal je Sitzung (daten/tagesablaeufe.json). */
 export function ladeTagesablaeufe(): Promise<Tagesablaeufe> {
-  vorrat ??= liesPaketJson<Tagesablaeufe>("daten/tagesablaeufe.json").catch((fehler: unknown) => {
-    vorrat = null;
-    throw fehler;
-  });
+  vorrat ??= liesPaketJson<Tagesablaeufe>("daten/tagesablaeufe.json")
+    .then((ablaeufe) => (geladen = ablaeufe))
+    .catch((fehler: unknown) => {
+      vorrat = null;
+      throw fehler;
+    });
   return vorrat;
 }
 
+/** Die Abläufe ohne Warten; null, bevor die erste Karte mit Uhr geladen ist (fensterwache.ts). */
+export function geladeneAblaeufe(): Tagesablaeufe | null {
+  return geladen;
+}
+
+/** Wen die Geschichte auf einer Karte festhält, fernhält oder fortgeschickt hat (Regel 1). */
+export type Geschichtslage = Required<
+  Pick<Aufstellung, "zuordnung" | "fest" | "anderswo" | "fehlt" | "fort">
+>;
+
 /**
- * Die Karte nach Uhr und Geschichte. Eingaben: geladene Karte (Bedingungen schon angewandt),
- * Kennung, Ort, Spielstand, Spieldaten, Dialogvariablen, Abläufe und die Stunde der Aufstellung
- * (Vorgabe: die Uhr des Stands; auf derselben Karte die des letzten Aufbaus, regeln/auftritt.ts).
- * Beispiel: Maple Falls außen um 23 Uhr: Carla sitzt im Park statt vor ihrem Haus, außer ein
- * Questschritt braucht sie dort.
+ * Die Lage der Geschichte für eine Karte des Orts zur Stunde, ohne sie zu laden: für die Aufstellung
+ * (nachUhr) und die leuchtenden Fenster (fensterwache.ts), damit beide dasselbe sagen.
  */
-export function nachUhr<T extends object>(
-  karte: T,
+export function geschichtslage(
   kennung: string,
-  ort: Ortdaten,
+  ort: Pick<Ortdaten, "kennung" | "figuren">,
   stand: Abenteuerstand,
   daten: Spieldaten,
   variablen: Readonly<Record<string, unknown>>,
   ablaeufe: Tagesablaeufe,
-  stunde: number = stundeJetzt(stand),
-): T {
+  stunde: number,
+): Geschichtslage {
   const zuordnung = personenDerFiguren(ort.figuren, ablaeufe);
   // Regel 1: Ziele laufender und nächster Schritte und der erste Schritt jeder noch nicht begonnenen
   // Hauptquest (sonst träfe man Odile draußen, bevor die Quest in der Turnhalle beginnt, und ihr
@@ -70,14 +81,32 @@ export function nachUhr<T extends object>(
   const gebunden = festAuf(ablaeufe, kennung, variablen);
   for (const p of gebunden.hier) fest.add(p);
   for (const p of gebunden.anderswo) fest.delete(p);
+  const fort = fortgeschickte(ort.figuren, zuordnung, variablen);
+  return { zuordnung, fest, anderswo: gebunden.anderswo, fehlt: heim.fehlt, fort };
+}
+
+/**
+ * Die Karte nach Uhr und Geschichte. Eingaben: geladene Karte (Bedingungen schon angewandt),
+ * Kennung, Ort, Spielstand, Spieldaten, Dialogvariablen, Abläufe und die Stunde der Aufstellung
+ * (Vorgabe: die Uhr des Stands; auf derselben Karte die des letzten Aufbaus, regeln/auftritt.ts).
+ * Beispiel: Maple Falls außen um 23 Uhr: Carla sitzt im Park statt vor ihrem Haus, außer ein
+ * Questschritt braucht sie dort.
+ */
+export function nachUhr<T extends object>(
+  karte: T,
+  kennung: string,
+  ort: Ortdaten,
+  stand: Abenteuerstand,
+  daten: Spieldaten,
+  variablen: Readonly<Record<string, unknown>>,
+  ablaeufe: Tagesablaeufe,
+  stunde: number = stundeJetzt(stand),
+): T {
+  const lage = geschichtslage(kennung, ort, stand, daten, variablen, ablaeufe, stunde);
   return nachTagesablauf(karte, {
     karte: kennung,
     stunde,
-    zuordnung,
-    fest,
-    anderswo: gebunden.anderswo,
-    fehlt: heim.fehlt,
-    fort: fortgeschickte(ort.figuren, zuordnung, variablen),
+    ...lage,
     ablaeufe,
     innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,
     variablen,

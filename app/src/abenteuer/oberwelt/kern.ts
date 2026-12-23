@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type Phaser from "phaser";
 import { findeKarte, type Ortdaten } from "../daten/laden";
+import { mitWache } from "./fensterwache";
 import { merkeFahrzeugankunft } from "./fahrzeugregie";
 import { appdienste } from "../modul/abenteuer";
 import { liesPaketJson } from "../paket/paketlader";
@@ -264,8 +265,10 @@ export function useOberweltkern(): Oberweltkern {
     toenung: licht.toenung,
     licht,
     zeigeToenung: (l) => {
-      setzeLicht(l);
-      szeneAus(spiel)?.setzeToenung(l);
+      const [w, aktuell] = [weltRef.current, standRef.current];
+      const mit = w && aktuell ? mitWache(l, w, aktuell) : l; // leuchtende Fenster
+      setzeLicht(mit);
+      szeneAus(spiel)?.setzeToenung(mit);
     },
     position: (aktuell) => {
       const szene = szeneAus(spiel);

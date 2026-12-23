@@ -25,6 +25,9 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(fund)
 EXTERNAL schreibeTagebuch(name)
 
+// Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR callowayCGesehen = false
+VAR carlaAGesehen = false
 VAR fahrradErhalten = false
 // Nach dem Abspann, Abenteuer 1 „Was hängt?“ (lily_nachspiel): epilogGesehen setzt
 // maple-falls-dachboden.ink, die übrigen die Hülle (Runde, Duell) und diese Datei.
@@ -402,6 +405,12 @@ Leute, die verlieren können. Dann hätte sie mich nicht gemocht. #sprecher:ambr
 // Stufe C (nach Akt 1): Owen Fisk sitzt auf dem zweiten Stuhl und lernt Karten. Sie spricht von
 // Margaret zum ersten Mal in der Vergangenheit.
 === calloway_c ===
+{callowayCGesehen:
+    Owen legt drei Karten ab und grinst. Mrs. Calloway sieht auf ihre eigenen und seufzt. #sprecher:erzaehler
+    Er lernt zu schnell. Das sage ich ihm natürlich nicht. #sprecher:calloway #stimmung:froh
+    -> END
+}
+~ callowayCGesehen = true
 Auf dem zweiten Stuhl sitzt ein Junge mit Fahrradhelm und hält fünf Karten wie einen Fächer. Owen Fisk von gegenüber. #sprecher:erzaehler
 Ich bringe ihm Rommé bei. Er bringt mir bei, wie man ein Telefon lauter stellt. #sprecher:calloway #stimmung:froh
 Margaret hat nie Karten gespielt. Sie fand, Karten sind Glück, und Glück war ihr zu laut. #sprecher:calloway #stimmung:nachdenklich
@@ -450,6 +459,12 @@ Das weiß kaum einer. #sprecher:calloway #stimmung:laechelt
 
 // Stufe A (Ankunft): Sie repariert ein Fahrrad am Zaun und winkt ab, wenn es um Schach geht.
 === carla_a ===
+{carlaAGesehen:
+    Die Kette ist wieder abgesprungen. Carla sagt ein Wort, das Juno nicht hören soll. #sprecher:erzaehler
+    Hast du nichts gehört? Gut. #sprecher:carla #stimmung:laechelt
+    -> END
+}
+~ carlaAGesehen = true
 Vor dem gelben Haus kniet ein Mädchen, {junoGetroffen:älter als Juno|ein paar Jahre älter als du}, und schraubt an einem Fahrrad. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     Du bist Junos neues viertes Brett? Viel Glück. #sprecher:carla #stimmung:laechelt
@@ -565,9 +580,11 @@ Nimm einen Karton, irgendeinen. Wir gehen zusammen rein. #sprecher:mutter #stimm
 === einleitung_hinein ===
 // Geführte Wege (Wunsch des Autors, 20.11.2026): Beide gehen sichtbar zur Haustür, statt ins Haus
 // gebeamt zu werden; Mama zuerst, {held} folgt ihr (#gehe, oberwelt/gefuehrterweg.ts).
+// Mama bleibt neben der Tür stehen (4,21), statt durch sie zu verschwinden: Sonst folgte {held}
+// niemandem und stand allein davor (Verifizierer, 22.12.2026).
 * [Einen Karton nehmen und mit Mama hineingehen]
-    Mama geht voraus und hält die Haustür auf. #sprecher:erzaehler #gehe:mutterAussen>haustuer
-    Du nimmst den obersten Karton und folgst ihr. #sprecher:erzaehler #gehe:held>mutterAussen
+    Mama geht voraus und hält die Haustür auf. #sprecher:erzaehler #gehe:mutterAussen>4,21
+    Du nimmst den obersten Karton und folgst ihr. #sprecher:erzaehler #gehe:held>3,21
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 

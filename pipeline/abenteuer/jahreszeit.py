@@ -29,12 +29,15 @@ Regeln (nur Außenkarten, je Stand und Fassung):
    in den Sommer), ebenso nicht Schnee und Herbst. Winter ohne Schnee liegt dazwischen und darf an
    beide grenzen.
 Wetterwörter der Dialoge gegen das Kartenwetter: jahreszeit_wetter.py.
-Aufruf: ``python -m pipeline.abenteuer.jahreszeit [--alternativen]``. Dauertest
+Bilder (``--bilder``, 23.12.2026): Jede erreichbare Fassung hat in ihrer Jahreszeit einen Hintergrund im
+privaten Paket; ob er zur Szene passt, prüft kartenbildstand.py (zeichnet alle neu).
+Aufruf: ``python -m pipeline.abenteuer.jahreszeit [--alternativen | --bilder]``. Dauertest
 ``test_abenteuer_jahreszeit.py`` (0 Befunde).
 """
 
 import itertools
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -43,6 +46,7 @@ from pipeline.abenteuer.bedingung import erfuellt
 from pipeline.abenteuer.bedingung import variablen as bedingungsvariablen
 from pipeline.abenteuer.kartenbau import raster
 from pipeline.abenteuer.winter import BLUEHT, PFUETZE, SOMMERTIER
+from pipeline.abenteuer.zustaende import bildname
 
 INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 SZENEN = INHALTE / "szenen"
@@ -89,8 +93,8 @@ WINTERZEIT = "kaufGesehen und nadelDesertSprings < 1"
 
 # Stände der Geschichte, je mit den Variablen, die bis dahin sicher gesetzt sind (sie wachsen nur).
 # Alle anderen Variablen einer Bedingung (Nebenquests: lockportSteg, gatterschluessel …) gehen die
-# Fälle durch: nicht gesetzt oder gesetzt. Ende Akt 3: Nadel und Abschied in Desert Springs liegen
-# in einer Folge, dazwischen kommt niemand in den Norden.
+# Fälle durch: nicht gesetzt oder gesetzt. Zwischen der Nadel in Desert Springs und dem Ende
+# von Akt 3 fährt man mit der Monatskarte noch in den Norden (23.12.2026: Ironwood „vermietet“ ohne Schnee).
 _SCHRITTE = [
     ("Akt 1", {}),
     ("Akt 1 nach der Nadel", {"nadelMapleFalls": 1}),
@@ -98,7 +102,8 @@ _SCHRITTE = [
     ("Akt 2 nach Slicks Abschied", {"slickAbschiedGesehen": True}),
     ("Akt 2 nach der Nadel in Ironwood", {"nadelIronwood": 1}),
     ("Wintereinbruch und Akt 3", {"kaufGesehen": True, "einladungGesehen": True}),
-    ("Ende Akt 3", {"nadelDesertSprings": 1, "endeAkt3Gesehen": True}),
+    ("Akt 3 nach der Nadel in Desert Springs", {"nadelDesertSprings": 1}),
+    ("Ende Akt 3", {"endeAkt3Gesehen": True}),
     ("Akt 4 und Finale", {"ausgangCapitalArenaFinale": "sieg"}),
     # Nach dem Abschied (Postgame): im Winter des Gerätekalenders liegt in Summit City Schnee
     # (Befund des Autors 17.12.2026, Schneeturnier; Variable saison aus regeln/saison.ts).
@@ -284,12 +289,39 @@ def pruefe() -> list[str]:
     return befunde
 
 
+def erwartete_bilder(orte: dict | None = None, szenen: dict | None = None) -> dict[str, list[str]]:
+    """Dateiname des Hintergrunds → Stände der Geschichte, in denen die App ihn lädt (alle Karten).
+
+    Beispiel: „riverton.aussen-tische-kaputt.winter.png“ → [„Wintereinbruch und Akt 3“]."""
+    orte, szenen = orte or lade_orte(), szenen or lade_szenen()
+    ergebnis: dict[str, list[str]] = {}
+    for eintrag in karteneintraege(orte).values():
+        for stand, name, zeit in zeitpunkte(eintrag, szenen):
+            endung = "" if zeit == szenen[name].get("jahreszeit") else f".{zeit}"
+            staende = ergebnis.setdefault(f"{bildname(szenen[name])[0]}{endung}.png", [])
+            if stand not in staende:
+                staende.append(stand)
+    return ergebnis
+
+
+def fehlende_bilder(privat: Path) -> list[str]:
+    """Hintergründe, die im Paket fehlen, je mit den Ständen: Dort zeigte das Spiel keinen Boden."""
+    ordner = privat / "spiel" / "grafik" / "karten"
+    fehlt = {d: st for d, st in erwartete_bilder().items() if not (ordner / d).exists()}
+    return [f"{d} fehlt: {', '.join(st)}" for d, st in fehlt.items()]
+
+
 def main() -> int:
-    """Befunde drucken; mit ``--alternativen`` die Hintergründe, die kartenbild.py dazu zeichnet."""
+    """Befunde drucken; mit ``--alternativen`` die Hintergründe, die kartenbild.py dazu zeichnet,
+    mit ``--bilder`` die fehlenden Hintergründe (braucht SVGA_PRIVAT)."""
     if "--alternativen" in sys.argv[1:]:
         for szene, zeiten in sorted(alternativen().items()):
             print(f"{szene}: {', '.join(sorted(zeiten))}")
         return 0
+    if "--bilder" in sys.argv[1:]:
+        fehlend = fehlende_bilder(Path(os.environ["SVGA_PRIVAT"]))
+        print("\n".join([*fehlend, f"{len(erwartete_bilder())} Bilder erwartet, {len(fehlend)} fehlen"]))
+        return 1 if fehlend else 0
     befunde = pruefe()
     for b in befunde:
         print(b)

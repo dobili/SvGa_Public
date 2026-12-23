@@ -44,7 +44,7 @@ I haven't had a new one since March. #sprecher:slick #stimmung:bitter #pause:2
 I figured if I was loud enough, the folks at city hall would hear there's still somebody here. #sprecher:slick #stimmung:bitter
 He rubs his face. #sprecher:erzaehler
 They didn't. #sprecher:slick #stimmung:bitter
-He holds out a white stone knight to you. The mane is chipped in one spot. #sprecher:erzaehler
+He holds out a white stone knight to you. The mane is chipped in one spot. #sprecher:erzaehler #gehe:slickWohnwagen>held
 From the last set. Take it with you. #sprecher:slick #stimmung:nachdenklich
 Put it somewhere people play. #sprecher:slick #stimmung:nachdenklich
 * [Take the knight]

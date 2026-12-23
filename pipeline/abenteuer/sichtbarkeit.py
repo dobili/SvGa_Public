@@ -47,7 +47,7 @@ from pipeline.abenteuer import sichtbarkeit_kamera as kamera
 from pipeline.abenteuer.anwesenheit import BEGLEITUNG, OHNE_PLATZ, SPRECHER_ALS_FIGUR, lade_welt
 from pipeline.abenteuer.begleitende import nach_akt1
 from pipeline.abenteuer.figurenort import DATEN, _fluss
-from pipeline.abenteuer.sichtbarkeit_anteil import sichtanteil
+from pipeline.abenteuer.sichtbarkeit_anteil import sichtanteil, weitester_abstand
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, Karte, heldfelder, lade_karten
 from pipeline.abenteuer.sichtbarkeit_namen import lesetext, satzanfaenge
@@ -58,11 +58,12 @@ NAEHE_FELDER = 2
 TAG = re.compile(r"#(\w+)(?::([^#]*))?")
 FELD = re.compile(r"^\s*(\d+)\s*,\s*(\d+)\s*$")
 # Wendungen für Körperkontakt und Nähe (Erzählzeilen).
+DIR = r"(?:sie |ihn |es )?dir"  # „steckt dir“, „steckt sie dir an“ (Miss Odiles Nadel, 23.12.2026)
 NAEHE = re.compile(
     r"\bumarm|\bdrückt dich|\bgibt (?:dir|jedem|allen|euch|uns)\b[^.]*\bdie Hand|schüttelt\b[^.]*\bHand|"
-    r"\breicht dir|\bsteckt dir|\bklopft dir|\blegt dir|\bflüstert|\bzeigt dir|\bdrückt dir|"
+    rf"\breicht {DIR}|\bsteckt {DIR}|\bklopft dir|\blegt {DIR}|\bflüstert|\bzeigt dir|\bdrückt {DIR}|"
     r"\bnimmt deine Hand|\bnimmt dich|\bküsst|\bhält dir|\bzupft dich|\bstupst dich|\bzieht dich|"
-    r"\bpackt dich|\bwuschelt|\bknufft|\bgibt dir\b|\bschiebt dir|\bdrückt (?:es|ihn|sie) dir"
+    rf"\bpackt dich|\bwuschelt|\bknufft|\bgibt {DIR}\b|\bschiebt {DIR}"
 )
 # Am Satzanfang: verweist auf die zuletzt genannte Figur.
 VERWEIS = re.compile(r"^(?:Er|Sie|Der Mann|Die Frau|Der Junge|Das Mädchen|Die Alte|Der Alte)\b")
@@ -254,7 +255,10 @@ def _pruefe_figur(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprech
             lauf.funde.append((fund(pruefung), objekt))
         elif gut < alle and sprecher == "erzaehler" and format_ == "hoch":
             lauf.funde.append((fund("teils_ausser_sicht"), objekt))
-    if sprecher == "erzaehler" and _naehe(text) and abstand > NAEHE_FELDER:
+    # Berührung (23.12.2026, Miss Odiles Nadel): aus jeder Lage des Helden, nicht nur aus der nächsten.
+    kommt_her = any(f"{o}>held" in zeile.text for o in objekte)
+    weit = 0 if kommt_her else weitester_abstand(stand.held, felder)
+    if sprecher == "erzaehler" and _naehe(text) and weit > NAEHE_FELDER:
         lauf.funde.append((fund("naehe"), objekt))
 
 

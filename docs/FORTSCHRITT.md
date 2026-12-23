@@ -6,6 +6,8 @@ neue Webseite und Kurs (App-Nebenchat: app-store, webseite-kursbild). Dazu schlu
 Haustür, Juno im Clubraum, Zwillinge und Kettering kurz, Sam und Carla nachts zu Hause) und
 fenster-hinweis-0419 (S4). Zwei Hänger des Simulationsspielers behoben (Port Delacroix, Gulf Star), kein
 Spielfehler; Startwerte 1 bis 3 ohne Uhr bis zum Abspann ohne offene Quest.
+Hinweis: Der Cloudflare-Bau „schach-von-grund-auf“ brach auf 92d3b1e15 nach 20 Sekunden ab, „chessfare“ lief
+auf demselben Stand durch. Nur ein neuer Push stößt ihn von hier aus neu an (Neustart über GitHub gesperrt).
 Folgt: Winter (S3: dachrand-weich, laubbaum-kahl, riverton-winter), eigene Figuren für Zane, Rae, Kip und
 Ruben (S3), Herden (S4: tiere-sperre), Züge nur an Gleisen und Hinweis auf Juno nach „Nicht Ironwood“ (S2),
 Nachtleben der Figuren (S2), übrige Reisen (S2: schluss/reisen-zu-dritt), Pendelschutz im

@@ -2179,6 +2179,22 @@
       ],
       "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt"
     },
+    "iw23VitrineOhneFunke": {
+      "quelle": "spiel/eigene/vitrine_ohne_glasfunke.png",
+      "quelle_fein": "spiel/eigene/f25/vitrine_ohne_glasfunke.png",
+      "fein": 2.5,
+      "sortierlinie": 40,
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "vitrine",
+      "blick": "unten",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "maske_fein": ["........", "........", "........", "........", "........", "........", "........", ".######.", ".######.", "########", "########", "########"],
+      "maske_fein_von_hand": "Kollision Katalog 18.12.2026 (Befunde des Autors, Verifizierer): B17: aufrechtes Möbel sperrt nur seinen Fuß (Zeilen der Maske vor Teil 1, deckende Zellen des Bilds), dahinter begehbar und verdeckt",
+      "beschreibung": "Schaukasten wie iw9VitrineGlasfunke, nachdem der Glasfunke mitgenommen ist (werkzeuge/mitgenommen_2312.py)"
+    },
     "iw9VitrineLeer": {
       "quelle": "spiel/eigene/n1412/iw9VitrineLeer/vitrine_leer_tief_voll.png",
       "quelle_fein": "spiel/eigene/f25/n1412/iw9VitrineLeer/vitrine_leer_tief_voll.png",

@@ -48,29 +48,15 @@ import {
   schwenkeKamera,
   schwenkeZurueck,
   schwenkeZuPunkt,
-  type Dialoglage,
+  schwenkpunkt,
 } from "./schwenkschicht";
+import { dialoglage, ruhig } from "./dialoglage";
 import { begleitfigur } from "./begleitkamera";
 import { fahrzeugauftrag } from "./fahrzeugauftrag";
+import { fahrzeugkamera, type Fahrzeugkamera } from "./fahrzeugkamera";
 import { Buehnensperre } from "./buehnensperre";
 import { brichAnkunftAb, fahrzeugfahrt, loeseAbfahrt, zeigeHeldWieder } from "./fahrzeugregie";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
-
-/** Bewegung reduziert (Systemeinstellung)? Dann springt die Kamera statt zu fahren. */
-function ruhig(): boolean {
-  return typeof window.matchMedia === "function"
-    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    : false;
-}
-
-/** Lage des Dialogfensters (dialog/Dialog.tsx) auf dem Bildschirm, oder null. */
-function dialoglage(): Dialoglage {
-  const fenster = document.querySelector("[data-testid='abenteuer-dialog']");
-  // Eine Sprechblase bei der Figur ist kein Fenster am Rand; sie verdeckt keinen Streifen.
-  if (!fenster || fenster.classList.contains("abenteuer-sprechblase")) return null;
-  const r = fenster.getBoundingClientRect();
-  return { links: r.left, oben: r.top };
-}
 
 /** So viele Bilder wartet ein Schwenk höchstens auf die Szene (gut eine Sekunde). */
 const SCHWENK_WARTEBILDER = 90;
@@ -143,6 +129,8 @@ export function useBuehne(k: Oberweltkern): Buehne {
   const [sperre] = useState(() => new Buehnensperre(setzeLaeuft));
   // Warten auf ein ankommendes Fahrzeug (Befund 8 des Autors, 14.12.2026): „Abbrechen“ im Dialog.
   const [wartendeRoute, setzeWartendeRoute] = useState<string | null>(null);
+  // Kamera der laufenden Story-Fahrt (fahrzeugkamera.ts); endet mit der Zeile.
+  const fahrtkamera = useRef<Fahrzeugkamera | null>(null);
   // Wen dieses Gespräch versetzt hat (#stelle: Auftrag, #gehe: null); am Ende gemerkt (figurlagen.ts).
   const bewegt = useRef(new Map<string, Stellauftrag | null>());
   // `#erinnerung` bis `#erinnerung:aus` im Dialog: Dort lebt Ambrose, kein Begleiter. Ohne Tag gilt
@@ -199,7 +187,9 @@ export function useBuehne(k: Oberweltkern): Buehne {
     // Wartet die Zeile auf eine gehende Figur, begleitet die Kamera sie (begleitkamera.ts).
     const held = { x: zugang.held.x, y: zugang.held.y };
     const lage = (n: string) => figurlage(zugang, n);
-    const name = begleitfigur(wege, tags.schwenk !== undefined, lage, held, tags.sprecher);
+    // Kommt mit derselben Zeile ein Fahrzeug, gehört die Kamera ihm (fahrzeugkamera.ts).
+    const andere = tags.schwenk !== undefined || fahrzeugauftrag(tags.fahrzeug)?.art === "ankunft";
+    const name = begleitfigur(wege, andere, lage, held, tags.sprecher);
     // Nur Wege nebenbei: Die Kamera bleibt bei der Figur, bis die nächste Zeile oder das Ende kommt.
     const zurueck = name !== null && wege.some((w) => !w.nebenbei);
     if (name) begleiteFigur(zugang, name, dialoglage(), ruhig());
@@ -228,7 +218,14 @@ export function useBuehne(k: Oberweltkern): Buehne {
       schwenk === undefined
         ? (p: { x: number; y: number }) => schwenkeZuPunkt(zugang, p, dialoglage(), ruhig())
         : undefined;
-    void fahrzeugfahrt(szene, zugang, auftrag, zeige).then(() => {
+    // Wartet die Zeile auf ein Fahrzeug, begleitet die Kamera es bis zum Halt (23.12.2026).
+    const ziel = schwenk === undefined ? null : schwenkpunkt(zugang, schwenk);
+    const kamera =
+      schwenk === undefined || ziel
+        ? fahrzeugkamera(zugang, dialoglage, ruhig(), { schwenk: ziel })
+        : undefined;
+    fahrtkamera.current = kamera ?? null;
+    void fahrzeugfahrt(szene, zugang, auftrag, zeige, kamera).then(() => {
       gefahren();
       setzeWartendeRoute(null);
     });
@@ -259,6 +256,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
   const spieleZeile = (tags: Readonly<Record<string, string>>): void => {
     // Wer in der Zeile davor eingestiegen ist, fährt jetzt ab (fahrzeugregie.ts, ohne Warten).
     loeseAbfahrt();
+    fahrtkamera.current?.beende();
     const szene = szeneAus(k.spiel);
     if (!szene) return;
     setzeImGespraech(szene, true); // Begleiter steigen vom Rad (gespraechsruhe.ts)
@@ -316,6 +314,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
       bewegt.current = new Map();
       if (zugang) stehAuf(zugang);
       sperre.leere();
+      fahrtkamera.current?.beende();
       loeseAbfahrt(); // eingestiegen in der letzten Zeile: das Fahrzeug fährt jetzt ab
       if (zugang) zeigeHeldWieder(zugang); // eingestiegen, aber keine Reise (fahrzeugregie.ts)
       if (zugang) wendeZurueck(zugang);

@@ -49,11 +49,6 @@
       "versatz": [0, 3]
     },
     {
-      "moebel": "cc13Bibliotheksleiter",
-      "feld": [12, 2],
-      "vorn": true
-    },
-    {
       "moebel": "cc4PinnwandK",
       "feld": [13, 1],
       "an_wand": true,

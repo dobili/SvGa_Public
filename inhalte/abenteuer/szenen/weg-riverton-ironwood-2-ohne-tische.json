@@ -189,7 +189,15 @@
       "moebel": "wr12WaerterhausVernagelt",
       "feld": [8, 12],
       "versatz": [12, 0],
-      "massstab": 1.5
+      "massstab": 1.5,
+      "wenn": "nicht epilogGesehen"
+    },
+    {
+      "moebel": "wr12WaerterhausOffen",
+      "feld": [8, 12],
+      "versatz": [12, 0],
+      "massstab": 1.5,
+      "wenn": "epilogGesehen"
     },
     {
       "moebel": "gt7Laterne",

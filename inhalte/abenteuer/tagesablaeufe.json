@@ -215,6 +215,7 @@
       "folgt_geschichte": true
     },
     "annek": {
+      "fest_wenn": "diplomtagAufgebaut und nicht diplomFertig",
       "ort": "hochebene",
       "kind": false,
       "questorte": ["hochebene.schule"],

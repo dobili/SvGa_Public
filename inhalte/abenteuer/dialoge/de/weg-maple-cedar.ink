@@ -331,6 +331,11 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
     Am Aufsteller steht: „Flohmarkt am Wochenende.“ #sprecher:erzaehler
     -> END
 }
+// Nach Akt 1 ist Odette unterwegs, sobald die Karte vergeben ist; vorher bleibt sie für die Fallen (S2, 23.12.2026).
+{endeAkt1Gesehen and flohmarktKarteErhalten:
+    Auf den Tischen stehen noch Lampen und Kisten. Odette ist gerade nicht da. #sprecher:erzaehler
+    -> END
+}
 {flohmarktKarteErhalten: -> flohmarkt_spaeter}
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}

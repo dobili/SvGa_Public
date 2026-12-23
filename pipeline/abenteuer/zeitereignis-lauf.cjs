@@ -32,6 +32,7 @@ const fs = require("fs");
 const path = require("path");
 const { ladeWelt, neuerStand, objekteJetzt, zufall, gilt } = require("./gesamtsimulation-regeln.cjs");
 const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.cjs");
+const { statistDa } = require("./gesamtsimulation-nacht.cjs");
 const { eiligerSpieler } = require("./ambrose-danach-eilig.cjs");
 const { launischerSpieler } = require("./ambrose-danach-launisch.cjs");
 const { sprecherDer, begleiter, inkVariablen } = require("./anwesenheit-lauf.cjs");
@@ -42,7 +43,7 @@ const DATEN = path.join(__dirname, "..", "..", "inhalte", "abenteuer");
 /** Sprecher ohne Platz auf der Karte (wie anwesenheit-lauf.cjs). */
 const OHNE_PLATZ = new Set(["erzaehler", "held", "ambrose"]);
 /** Sprecher, die eine Figur unter anderem Namen sind. */
-const SPRECHER_ALS_FIGUR = { joggerin: "tessa", faehrmann: "pike" };
+const SPRECHER_ALS_FIGUR = { joggerin: "tessa", faehrmann: "pike", silas: "angler" };
 /** Das Zuhause als Ort einer Erzählzeile; erlaubt nur auf diesen Karten. */
 const ZUHAUSE = /\b(zu Hause|daheim|im Wohnzimmer|in der Küche|in deinem Zimmer)\b/i;
 const ANRUF = /\bDein (Telefon|Handy)\b/;
@@ -86,7 +87,7 @@ const EREIGNISSE = ereignisse(process.argv.includes("--dinge"));
 function anwesende(welt, st, karte, mitBedingung) {
   const objekte = objekteJetzt(welt, st, karte);
   const namen = sprecherDer(welt, st, karte, objekte, mitBedingung);
-  for (const o of objekte) if (o.typ === "statist") namen.add(o.name);
+  for (const [name, wann] of Object.entries(welt.statisten[karte] || {})) if (statistDa(wann, st.stunde)) namen.add(name);
   return namen;
 }
 

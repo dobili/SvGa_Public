@@ -76,14 +76,19 @@ function statistenzeiten(datei) {
   return Object.fromEntries(objekte.filter((o) => o.type === "statist").map((o) => [o.name, wann(o) || "immer"]));
 }
 
+/** Steht ein Statist mit dieser Tageszeit gerade da? Beispiel: „tag“ (6 bis 22 Uhr), 3 Uhr → false. */
+function statistDa(wann, stunde) {
+  const zeit = STATISTENZEIT[wann];
+  return Boolean(wann) && (stunde == null || !zeit || imBlock({ von: zeit[0], bis: zeit[1] }, stunde));
+}
+
 /** Dinge, die eine Person brauchen, wie mitBraucht in regeln/brauchtfigur.ts: ohne sie „niemand_da“. */
 function mitBraucht(welt, st, a, objekte, gilt) {
-  if (!a?.braucht || objekte.some((o) => o.name === a.braucht)) return a;
-  const wann = welt.statisten[st.karte]?.[a.braucht];
-  const zeit = STATISTENZEIT[wann];
-  if (wann && (st.stunde == null || !zeit || imBlock({ von: zeit[0], bis: zeit[1] }, st.stunde))) return a;
+  // Der Auslöser kann heißen wie die Person (Henrik im Gasthaus): Er zählt nicht als sie.
+  if (!a?.braucht || objekte.some((o) => o.name === a.braucht && o.typ !== "ausloeser")) return a;
+  if (statistDa(welt.statisten[st.karte]?.[a.braucht], st.stunde)) return a;
   if (a.braucht_wenn && !gilt(st, a.braucht_wenn)) return a;
   return { ...a, dialog: "ansehen-dinge.niemand_da" };
 }
 
-module.exports = { statistenzeiten, mitBraucht, imBlock, geschichteRuht, nachtsHeim, ankunftszeit };
+module.exports = { statistenzeiten, statistDa, mitBraucht, imBlock, geschichteRuht, nachtsHeim, ankunftszeit };

@@ -328,6 +328,11 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
     The sign says: “Flea market on the weekend.” #sprecher:erzaehler
     -> END
 }
+// Nach Akt 1 ist Odette unterwegs, sobald die Karte vergeben ist; vorher bleibt sie für die Fallen (S2, 23.12.2026).
+{endeAkt1Gesehen and flohmarktKarteErhalten:
+    Lamps and boxes still stand on the tables. Odette isn't here right now. #sprecher:erzaehler
+    -> END
+}
 {flohmarktKarteErhalten: -> flohmarkt_spaeter}
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}

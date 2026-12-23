@@ -1006,6 +1006,7 @@
           "karte": "cedarCreek.aussen",
           "art": "dialog",
           "dialog": "cedar-creek-aussen.zwillinge",
+          "braucht": "zwillinge",
           "wenn": "zwillingeStreitOffen und nicht teamAngekommen",
           "vorbei": {
             "radius": 4,

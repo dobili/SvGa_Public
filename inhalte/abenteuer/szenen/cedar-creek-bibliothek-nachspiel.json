@@ -322,12 +322,12 @@
   "figuren": [
     {
       "name": "coachBibliothek",
-      "feld": [11, 5],
+      "feld": [10, 5],
       "blick": "unten"
     },
     {
       "name": "samBibliothek",
-      "feld": [10, 5],
+      "feld": [9, 5],
       "blick": "unten"
     },
     {
@@ -337,7 +337,7 @@
     },
     {
       "name": "dex",
-      "feld": [9, 6],
+      "feld": [8, 6],
       "blick": "rechts"
     },
     {
@@ -347,7 +347,7 @@
     },
     {
       "name": "juno",
-      "feld": [13, 9],
+      "feld": [12, 10],
       "blick": "oben"
     }
   ],

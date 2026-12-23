@@ -28,7 +28,7 @@ Abhängigkeiten: ortstreue_ink.py, schwenkstellen_geprueft.py, sonst die Standar
 import json
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from pipeline.abenteuer.ortstreue_ink import ist_abseits
@@ -120,6 +120,8 @@ class Kartenobjekte:
     moebel: list[str]
     breite: int
     hoehe: int
+    # Figuren, die nur in einer Fassung der Karte stehen (Sam in der Bibliothek beim Auswärtsspiel).
+    fassungsfiguren: set[str] = field(default_factory=set)
 
 
 def lies_karte(datei: Path) -> Kartenobjekte:
@@ -152,7 +154,7 @@ def aufloesbar(ziel: str, obj: Kartenobjekte) -> bool:
         return int(feld[1]) < obj.breite and int(feld[2]) < obj.hoehe
     if ziel in BEGLEITERNAMEN:
         return True
-    return ziel in obj.figuren or ziel in obj.ausloeser or ziel in obj.moebel
+    return ziel in obj.fassungsfiguren or ziel in obj.figuren or ziel in obj.ausloeser or ziel in obj.moebel
 
 
 def tags_von(text: str) -> dict[str, str]:
@@ -228,6 +230,16 @@ def kartendateien() -> tuple[dict[str, Path], dict[str, str]]:
     return dateien, stamm
 
 
+def fassungsfiguren() -> dict[str, set[str]]:
+    """Kennung → Figuren aller Fassungen der Karte (``zustaende``); ob sie da sind, prüft sichtbarkeit."""
+    orte = json.loads((DATEN / "orte.json").read_text(encoding="utf-8"))["orte"]
+    return {
+        k["kennung"]: set().union(*(lies_karte(DATEN / d).figuren for d in k.get("zustaende", {}).values()))
+        for ort in orte
+        for k in ort["karten"]
+    }
+
+
 def ankunftsorte(dateien: dict[str, Path]) -> dict[str, tuple[str, str, str]]:
     """„datei.knoten“ → (Karte, Herkunft, Zielkarte) für Eingänge und Übergänge (orte.json).
 
@@ -264,6 +276,9 @@ def stellen(alle: bool = False) -> list[Stelle]:
     """Alle Erzählzeilen in Ankunftsknoten (mit ``alle``: in jedem Knoten) mit Status."""
     dateien, stamm = kartendateien()
     objekte = {k: lies_karte(p) for k, p in dateien.items() if p.exists()}
+    for kennung, namen in fassungsfiguren().items():
+        if kennung in objekte:
+            objekte[kennung].fassungsfiguren = namen
     plaetze = ankunftsorte(dateien)
     namen = figurnamen()
     ergebnis: list[Stelle] = []

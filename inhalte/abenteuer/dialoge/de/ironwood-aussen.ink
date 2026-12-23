@@ -584,8 +584,8 @@ Die h-Linie ist breiter als die a-Linie. Aber es sind acht. #sprecher:juno #stim
         -> END
 - else:
     Ein leerer Anleger am schwarzen Kanal. Hier hat lange kein Kahn mehr festgemacht. #sprecher:erzaehler
+    -> END
 }
--> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt grahamHale zu manchen Stunden
 // woanders hin (Bank am Bahnsteig, nachts Kantine);

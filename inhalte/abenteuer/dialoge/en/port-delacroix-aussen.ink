@@ -135,7 +135,7 @@ You get on. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
     On the train the violin case lies on the seat beside you. The lid is open. #sprecher:erzaehler #szenenbild:wuestenzug
     Ambrose and you talk little. It's the silence of two who have quarreled and want to start over. #sprecher:erzaehler
 - else:
-    On the train the violin case lies on the seat beside you. The lid is closed. #sprecher:erzaehler #szenenbild:wuestenzug
+    On the train the violin case lies on the seat beside you. The lid is closed. #sprecher:erzaehler #szenenbild:zugWueste
     Not a sound comes from the case. Outside, the land turns flat and then red. #sprecher:erzaehler
 }
 Around noon the train stops at a lonely platform by the canyon. You get off. #sprecher:erzaehler #uhr:tag

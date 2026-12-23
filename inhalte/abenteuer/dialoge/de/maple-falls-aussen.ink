@@ -192,7 +192,7 @@ Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf d
 * [Mit Juno nach Riverton fahren]
     // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
     {fahrradErhalten:
-        In Cedar Creek steht der Zug schon am Prellbock. Drinnen lehnen eure Räder an der Tür, dein rotes neben Junos grünem. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek steht der Zug schon am Prellbock. Drinnen lehnt Junos grünes Rad an der Tür, dein rotes eine Tür weiter. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     - else:
         In Cedar Creek steht der Zug schon am Prellbock. Drinnen lehnt Junos grünes Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     }

@@ -448,9 +448,9 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Bevor du weiterspielst: eine Woche hier oben. Holz, Endspiele, Luft. #sprecher:ward #stimmung:neutral
-Am ersten Morgen hackst du Holz im Schnee. Ward stapelt die Scheite, ohne zu zählen, und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+Am ersten Morgen hackt Ward Holz im Schnee, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Abends am Kamin: König und Bauer gegen König, immer wieder, bis du die Felder siehst, bevor du sie zählst. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Oben verschwindet die Seilbahn im Weiß. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 

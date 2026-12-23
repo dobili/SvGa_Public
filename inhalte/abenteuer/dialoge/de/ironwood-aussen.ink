@@ -441,7 +441,7 @@ Wer will, darf im Lesesaal schlafen. Zwischen den Endspielbüchern. #sprecher:ju
 Am Abend nehmt ihr den Bus nach Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
 Drei Tage lang liest du Endspiele, bis du sie im Schlaf aufstellen kannst. Mrs. Okafor reicht von der Leiter immer noch ein Buch herunter. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
 Auf der Bibliothekstreppe spielt ihr Blitz gegen Ivy und Jonah. Ivy gewinnt zweimal, Jonah sagt, sie hat geschummelt. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
-Neun Tage nach Ironwood fahrt ihr nach Hause. Juno schläft am Fenster, das Tagebuch auf dem Schoß. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:15+5 #licht:tag
+Neun Tage nach Ironwood fahrt ihr nach Hause. Juno schläft am Fenster, das Tagebuch auf dem Schoß. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
 ~ reise("mapleFalls.aussen", "start")
 -> END
 

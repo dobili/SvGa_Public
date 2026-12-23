@@ -136,7 +136,7 @@ Du steigst ein. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
     Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist offen. #sprecher:erzaehler #szenenbild:wuestenzug
     Ambrose und du redet wenig. Es ist das Schweigen von zwei, die sich gestritten haben und wieder anfangen wollen. #sprecher:erzaehler
 - else:
-    Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist zu. #sprecher:erzaehler #szenenbild:wuestenzug
+    Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist zu. #sprecher:erzaehler #szenenbild:zugWueste
     Aus dem Kasten kommt kein Laut. Draußen wird das Land flach und dann rot. #sprecher:erzaehler
 }
 Gegen Mittag hält der Zug an einem einsamen Bahnsteig am Canyon. Du steigst aus. #sprecher:erzaehler #uhr:tag

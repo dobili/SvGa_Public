@@ -182,7 +182,7 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
 * [Ride to Riverton with Juno]
     // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
     {fahrradErhalten:
-        In Cedar Creek the train is already waiting at the end of the line. Inside, your bikes lean against the door, your red one next to Juno's green one. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek the train is already waiting at the end of the line. Inside, Juno's green bike leans against the door, your red one a door further on. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     - else:
         In Cedar Creek the train is already waiting at the end of the line. Inside, Juno's green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     }

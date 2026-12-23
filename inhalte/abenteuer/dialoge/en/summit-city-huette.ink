@@ -440,9 +440,9 @@ Ward bought the notebook years ago at the antique bookshop in Desert Springs. Th
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimmung:neutral
-On the first morning you chop wood in the snow. Ward stacks the logs without counting and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+On the first morning Ward chops wood in the snow, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-On the fourth day you climb on snowshoes up to the mountain station. At the top the cable car disappears into the white. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+On the fourth day you climb on snowshoes up to the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 

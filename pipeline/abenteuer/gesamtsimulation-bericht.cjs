@@ -101,4 +101,4 @@ function sackgasse(welt, st) {
   return hauptOffen || !st.abspann || datenFehlen;
 }
 
-module.exports = { bericht, sackgasse, pflichtpartienOhneWiederholung };
+module.exports = { bericht, kartenOhneWeg, sackgasse, pflichtpartienOhneWiederholung };

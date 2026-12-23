@@ -178,6 +178,12 @@ function offeneUebergaenge(welt, st) {
   return liste;
 }
 
+/**
+ * Derselbe Stand mit der Laterne aus Ednas Laden. Sie ist freiwillig, und die Simulation kauft sie nie;
+ * ohne sie blieb der Steinbruch hinter Ironwood ungeprüft (23.12.2026).
+ */
+const mitLaterne = (st) => ({ ...st, besitz: new Set([...st.besitz, "laterne"]) });
+
 /** Trägt einen Fund ein (je Schlüssel einmal, mit den Ständen, in denen er auftrat). */
 function merke(funde, fund, bild) {
   const alt = funde.get(fund.schluessel) || { ...fund, staende: [] };
@@ -297,8 +303,14 @@ function lauf(startwert, sekunden, funde, abgelaufen = []) {
     const bild = kurzbild(st, namen);
     if (staende.has(bild)) return false;
     staende.add(bild);
-    for (const [karte, a] of offeneUebergaenge(welt, st))
+    const offen = offeneUebergaenge(welt, st);
+    const bekannt = new Set(offen.map(([, a]) => a));
+    const licht = mitLaterne(st);
+    const dunkel = offeneUebergaenge(welt, licht).filter(([, a]) => !bekannt.has(a));
+    for (const [karte, a] of offen)
       for (const f of pruefeUebergang(buehne, st, karte, a)) merke(funde, f, bild);
+    for (const [karte, a] of dunkel)
+      for (const f of pruefeUebergang(buehne, licht, karte, a)) merke(funde, f, bild);
     return false; // weiterspielen
   };
   const frist = Date.now() + sekunden * MILLISEKUNDEN;
@@ -336,4 +348,4 @@ function hauptprogramm(liste) {
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
 
-module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };
+module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, mitLaterne, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };

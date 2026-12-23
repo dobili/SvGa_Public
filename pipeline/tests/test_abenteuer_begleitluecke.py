@@ -114,3 +114,16 @@ def test_lauf_ohne_neue_funde():
         timeout=SEKUNDEN + 600,
     )
     assert ergebnis.returncode == 0, ergebnis.stdout[-4000:] + ergebnis.stderr[-1000:]
+
+
+def test_mit_laterne_gehoert_der_steinbruch_dazu():
+    """Die Laterne ist freiwillig; die Prüfung geht die dunklen Wege trotzdem ab (23.12.2026)."""
+    stand = "{ vars: { ankunftIronwoodGesehen: true }, besitz: new Set(), karte: 'ironwood.aussen' }"
+    welt = "require('./pipeline/abenteuer/gesamtsimulation-welt.cjs').ladeWelt()"
+    ziele = "b.offeneUebergaenge(w, st).map(([, a]) => a.ziel.karte)"
+    ohne, mit = node(
+        f"((w, s) => [s, b.mitLaterne(s)].map((st) => {ziele}))({welt}, "
+        f"Object.assign(require('./pipeline/abenteuer/gesamtsimulation-regeln.cjs').neuerStand(1), {stand}))"
+    )
+    assert "steinbruch.stollen" not in ohne
+    assert "steinbruch.stollen" in mit

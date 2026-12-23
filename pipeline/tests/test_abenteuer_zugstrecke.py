@@ -1,7 +1,16 @@
 """Tests für die Zugstrecke (pipeline/abenteuer/zugstrecke.py, Befund des Autors 22.12.2026)."""
 
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
 from pipeline.abenteuer.zugstrecke import befunde, lade_gleiskarten, lade_reisen, zugreisen
 
+HAUPTORDNER = Path(__file__).resolve().parents[2]
+INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 GLEISE = {"riverton.aussen": "Riverton", "cedarCreek.aussen": "Cedar Creek"}
 ABENDZUG = """=== heimfahrt ===
 * [Mit dem Abendzug nach Hause fahren]
@@ -50,3 +59,31 @@ def test_abfahrt_ohne_gleis_ist_ein_befund_bis_der_bahnhof_genannt_ist():
 def test_ein_schachzug_ist_keine_zugfahrt():
     text = '=== a ===\nZug zwölf. Da hat es angefangen.\n~ reise("mapleFalls.park", "start")\n'
     assert zugreisen("a", text, "a.b") == []
+
+
+FAHRT = """
+const R = require("./pipeline/abenteuer/gesamtsimulation-regeln.cjs");
+const { wendeFolgenAn } = require("./pipeline/abenteuer/gesamtsimulation-dialoge.cjs");
+const welt = R.ladeWelt();
+const meldungen = [false, true].map((besucht) => {
+  const st = R.neuerStand(1);
+  st.karte = "cedarCreek.aussen";
+  st.vars.ankunftRivertonGesehen = besucht;
+  const folgen = { reise: { karte: "riverton.aussen" }, fahrten: [] };
+  wendeFolgenAn(welt, st, folgen, null, () => true);
+  return [...st.meldungen].filter((m) => m.startsWith("Fahrt zu früh"));
+});
+console.log(JSON.stringify(meldungen));
+"""
+
+
+def test_simulation_meldet_den_zug_vor_dem_ersten_besuch():
+    """Fund 23.12.2026: Der Zug nach Riverton fuhr im neuen Spiel, und die Simulation blieb grün."""
+    if shutil.which("node") is None or not INKJS.exists():
+        pytest.skip("Node oder app/node_modules/inkjs fehlt (vorher im Ordner app/ npm ci)")
+    lauf = subprocess.run(
+        ["node", "-e", FAHRT], cwd=HAUPTORDNER, capture_output=True, text=True, timeout=120, check=True
+    )
+    vorher, nachher = json.loads(lauf.stdout)
+    assert vorher == ["Fahrt zu früh: cedarCreek.aussen → riverton.aussen"]
+    assert nachher == []

@@ -6281,7 +6281,7 @@
     "tomas": {
       "ort": "desertSprings",
       "kind": true,
-      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1",
+      "fest_wenn": "versoehnungGesehen und nadelDesertSprings < 1",
       "bloecke": [
         {
           "art": "arbeit",

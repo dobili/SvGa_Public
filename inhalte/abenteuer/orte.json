@@ -2155,12 +2155,16 @@
         {
           "name": "dosentrophaeen",
           "art": "gegenstand",
-          "dialog": "riverton-wohnwagen.dosentrophaeen"
+          "dialog": "riverton-wohnwagen.dosentrophaeen",
+          "braucht": "slickWohnwagen",
+          "braucht_wenn": "nicht slickAbschiedGesehen"
         },
         {
           "name": "fahrrad",
           "art": "gegenstand",
-          "dialog": "riverton-schuppen.fahrrad"
+          "dialog": "riverton-schuppen.fahrrad",
+          "braucht": "albescuSchuppen",
+          "braucht_wenn": "nicht fahrradErhalten"
         },
         {
           "name": "anlegerSchild",
@@ -2612,7 +2616,8 @@
           "name": "tafelSchleuse",
           "karte": "lockport.aussen",
           "art": "gegenstand",
-          "dialog": "lockport-aussen.tafel_schleuse"
+          "dialog": "lockport-aussen.tafel_schleuse",
+          "braucht": "imogen"
         },
         {
           "name": "steg",
@@ -2638,7 +2643,8 @@
           "name": "kai",
           "karte": "lockport.aussen",
           "art": "dialog",
-          "dialog": "lockport-aussen.kai"
+          "dialog": "lockport-aussen.kai",
+          "braucht": "ruben"
         },
         {
           "name": "henriksBoot",
@@ -2693,7 +2699,9 @@
           "name": "lastkahn",
           "karte": "lockport.aussen",
           "art": "dialog",
-          "dialog": "lockport-aussen.lastkahn"
+          "dialog": "lockport-aussen.lastkahn",
+          "braucht": "ruben",
+          "braucht_wenn": "lastkahnFrei"
         },
         {
           "name": "bauernhausTuer",
@@ -3204,7 +3212,9 @@
         {
           "name": "postsack",
           "art": "gegenstand",
-          "dialog": "ironwood-museum.postsack"
+          "dialog": "ironwood-museum.postsack",
+          "braucht": "teague",
+          "braucht_wenn": "nicht saeckeFertig und nicht umschlagGeoeffnet"
         },
         {
           "name": "vitrine1858",
@@ -3219,7 +3229,9 @@
         {
           "name": "anleger",
           "art": "gegenstand",
-          "dialog": "ironwood-aussen.anleger"
+          "dialog": "ironwood-aussen.anleger",
+          "braucht": "ruben",
+          "braucht_wenn": "lastkahnFrei"
         },
         {
           "name": "pfoertnerTuer",

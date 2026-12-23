@@ -15,6 +15,7 @@ const {
   uhrvariablen,
   warte,
 } = require("./gesamtsimulation-uhr.cjs");
+const { ankunftszeit } = require("./gesamtsimulation-nacht.cjs");
 // Laden der Welt (Daten, Ink, Objekte der Karten) steht seit dem 20.11.2026 in
 // gesamtsimulation-welt.cjs (Regel 4); hier nur weitergereicht, damit die Aufrufer bleiben.
 const { ladeWelt, figurenOhneKarte } = require("./gesamtsimulation-welt.cjs");
@@ -283,6 +284,7 @@ function betrete(welt, st, karte) {
     st.zeitachse.push({ art: "ort", ort: ort.kennung });
   st.karte = karte;
   st.letzterOrt = ort.kennung;
+  if (!st.karteBesucht[karte]) ankunftszeit(st);
   st.karteBesucht[karte] = ++st.uhr;
   if (!st.besucht.has(ort.kennung)) {
     st.besucht.add(ort.kennung);

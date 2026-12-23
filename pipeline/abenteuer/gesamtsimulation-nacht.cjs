@@ -49,4 +49,23 @@ function nachtsHeim(u, st, ort, ziele, gilt) {
   return { frei, fehlt, ruht };
 }
 
-module.exports = { imBlock, geschichteRuht, nachtsHeim };
+/**
+ * SIM_ANKUNFT=3: Jede Karte betritt die Simulation beim ersten Mal um diese Stunde. Warum (S2,
+ * 23.12.2026): Die Uhr der Simulation läuft nicht von selbst, `#uhr` stellt sie schon am ersten Abend.
+ * Läufe mit SIM_STUNDE=3 und 23 waren danach gleich und prüften die Nacht in den späteren Orten nicht.
+ */
+function ankunftszeit(st) {
+  const wert = process.env.SIM_ANKUNFT;
+  if (!wert || st.stunde === null || st.stunde === undefined) return;
+  if (Number(wert) < st.stunde) st.tag = (st.tag ?? 1) + 1;
+  st.stunde = Number(wert) % STUNDEN;
+}
+
+/** Dinge, die eine Person brauchen, wie mitBraucht in regeln/brauchtfigur.ts: ohne sie „niemand_da“. */
+function mitBraucht(st, a, objekte, gilt) {
+  if (!a?.braucht || objekte.some((o) => o.name === a.braucht)) return a;
+  if (a.braucht_wenn && !gilt(st, a.braucht_wenn)) return a;
+  return { ...a, dialog: "ansehen-dinge.niemand_da" };
+}
+
+module.exports = { mitBraucht, imBlock, geschichteRuht, nachtsHeim, ankunftszeit };

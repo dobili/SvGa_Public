@@ -419,6 +419,7 @@ A white boxwood pawn. A square is burned into the underside of its base. #sprech
     ~ reisenZuDritt = false
     ~ mamaHeimgefahren = true
     Mama takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
+    {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno runs ahead, to the house with the red roof. #sprecher:erzaehler}
 }
 {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
     At the town sign Juno stops. #sprecher:erzaehler
@@ -436,6 +437,7 @@ I'm heading home. See you later! #sprecher:juno #stimmung:froh
     ~ reisenZuDritt = false
     ~ mamaHeimgefahren = true
     Mama takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
+    {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno runs ahead, to the house with the red roof. #sprecher:erzaehler}
 }
 {nadelCedarCreek >= 1:
     {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:

@@ -340,10 +340,11 @@ On the timetable: morning train to Port Delacroix and Cedar Creek. The train's a
         You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
-    It isn't until the next morning that it stops in Cedar Creek, at the end of the line. From there the bus goes to Maple Falls. #sprecher:erzaehler #uhr:morgen
+    It isn't until the next morning that it stops in Cedar Creek, at the end of the line. #sprecher:erzaehler #uhr:morgen
+    From there the bus goes to Maple Falls. #sprecher:erzaehler #szenenbild:busfahrtZedern
     {mamaHier():
         ~ mamaHeimgefahren = true
-        In Maple Falls Mama goes ahead to unlock the door.{highwayAufbruchGesehen: Juno runs over to the yellow house.} #sprecher:erzaehler
+        In Maple Falls Mama goes ahead to unlock the door.{highwayAufbruchGesehen: Juno runs over to the house with the red roof.} #sprecher:erzaehler
     }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END

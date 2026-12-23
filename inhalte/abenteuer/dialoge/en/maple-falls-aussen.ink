@@ -111,7 +111,7 @@ Morning! I'll explain everything tomorrow! #sprecher:juno #stimmung:froh
 ~ junoGetroffen = true
 {angesprochen:A girl with two braids comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl with two braids and a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler
 You're the kid from the Whitlock house! #sprecher:juno #stimmung:froh #schwenk:juno
-Juno Martínez. Two houses down, the yellow one. #sprecher:juno #stimmung:laechelt
+Juno Martínez. Two houses down, the one with the red roof. #sprecher:juno #stimmung:laechelt
 Everyone's talking about you. #sprecher:juno #stimmung:laechelt
 Mrs. Whitlock had seventeen cats, people say. It was three. #sprecher:juno #stimmung:lacht
 She sees the corner of the board sticking out of your backpack. #sprecher:erzaehler
@@ -455,7 +455,7 @@ Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
     -> END
 }
 ~ carlaAGesehen = true
-In front of the yellow house a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
+In front of the house with the red roof a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     You're Juno's new fourth board? Good luck. #sprecher:carla #stimmung:laechelt
     She'll talk until you drop. #sprecher:carla #stimmung:laechelt

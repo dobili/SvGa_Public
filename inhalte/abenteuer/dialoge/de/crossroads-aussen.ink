@@ -249,7 +249,7 @@ Die Fahrerin lehnt sich aus dem Fenster: „Ich fahre die große Runde, einmal d
     ~ mamaHeimgefahren = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los. Stunden später rauscht hinter den Ahornbäumen der Wasserfall von Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
-    {not arenaGesehen and not abschiedGesehen:In Maple Falls rennt Juno los, hinüber zum gelben Haus. Mama geht schon mal aufschließen.} #sprecher:erzaehler
+    {not arenaGesehen and not abschiedGesehen:In Maple Falls rennt Juno los, hinüber zum Haus mit dem roten Dach. Mama geht schon mal aufschließen.} #sprecher:erzaehler
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Cedar Creek]

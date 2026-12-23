@@ -52,6 +52,13 @@ registerRoute(
   new NavigationRoute(createHandlerBoundToURL("app/index.html"), { allowlist: [/^\/app(\/|$)/] }),
 );
 
+/**
+ * Beim Aktivieren auch Seiten übernehmen, die noch kein Service Worker steuert (allererster
+ * Besuch). Warum (Befund 23.12.2026): Ging der Leser danach ohne Neuladen offline, scheiterte jeder
+ * noch nicht geladene Bildschirm („Hier ist etwas schiefgegangen“), obwohl alles auf dem Gerät lag.
+ */
+self.addEventListener("activate", (ereignis) => ereignis.waitUntil(self.clients.claim()));
+
 /** Zählt, wie viele Dateien des Kerns schon im Speicher liegen (ohne Sprachpakete, V4). */
 async function offlineStand(): Promise<{ gesamt: number; vorhanden: number }> {
   const speicher = await caches.open(cacheNames.precache);

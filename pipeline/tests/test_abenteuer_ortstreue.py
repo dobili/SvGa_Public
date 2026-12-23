@@ -36,12 +36,14 @@ def test_dunmore_auf_der_bank():
     assert _gespraech(welt, dialoge, "dunmore", arbeit)[5] is True
 
 
-def test_zwillinge_sind_kinder_und_bei_der_ankunft_auf_der_treppe():
-    """Kinder (21 bis 7 Uhr zu Hause) und fest_wenn bis nach der Ankunft in Cedar Creek."""
+def test_zwillinge_sind_kinder_und_warten_bis_zu_ihrem_streit():
+    """Kinder (21 bis 7 Uhr zu Hause) und fest_wenn, bis man sie getroffen hat (23.12.2026)."""
     ablauf = lade_welt().ablauf
     for person in ("zwillinge", "jonah"):
         assert ablauf[person]["kind"] is True
-        assert ablauf[person]["fest_wenn"] == "nicht ankunftCedarCreekGesehen"
+        assert ablauf[person]["fest_wenn"] == (
+            "nicht ankunftCedarCreekGesehen oder (zwillingeStreitOffen und nicht teamAngekommen)"
+        )
 
 
 def test_bedingungen_mit_drei_werten():

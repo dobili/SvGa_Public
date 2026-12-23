@@ -41,7 +41,7 @@ import { usePixelrahmen } from "./pixelrahmen";
 import { loeschePaket } from "../paket/paketlader";
 import { leererAbenteuerstand } from "../regeln/spielstand";
 import { naechsterDurchlauf, type Spielpluswahl } from "../regeln/durchlauf";
-import type { Abenteuermodul, Appdienste } from "../schnittstelle/modul";
+import type { Appdienste } from "../schnittstelle/modul";
 import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { useTitelmusik } from "../ton/useTitelmusik";
 import { useAktton } from "../paket/aktton";
@@ -70,18 +70,11 @@ import {
   startbildErlaubt,
 } from "./spielsitzung";
 import { useSpeicherplaetze, type Speicherplaetze } from "./useSpeicherplaetze";
+import { ladeModul } from "./modulvorrat";
 import { usePaketzustand, type Paketlage } from "./usePaketzustand";
 
 /** Die Oberwelt aus dem geladenen Baustein. */
 type Oberweltbaustein = ComponentType<{ readonly wert: string | null }>;
-
-/** Der geladene Baustein, einmal je Seite. */
-let modulVorrat: Promise<Abenteuermodul> | null = null;
-
-function ladeModul(): Promise<Abenteuermodul> {
-  modulVorrat ??= import("../modul/abenteuer").then((m) => m.modul);
-  return modulVorrat;
-}
 
 /**
  * Was die Ansicht zeigt: „einstieg“ (Paket und Speicher werden geprüft, Startkarte), „menue“

@@ -176,6 +176,10 @@
           "description": "Von 21 bis 7 Uhr ist die Person nicht an ihrem Szenenplatz, auch wenn `wenn` gilt (Befund N6, 22.12.2026): true oder eine Bedingung, ab wann das gilt; ausgenommen, wer Ziel einer Quest ist (app/src/abenteuer/regeln/nachtsheim.ts). Kann die Person selbst eine Quest beginnen, schließt die Bedingung diesen Stand aus.",
           "type": ["boolean", "string"]
         },
+        "nachtszene": {
+          "description": "Solange das gilt (true: immer), bleibt diese Figur auch nachts für ihre Szene da, obwohl die Geschichte am Ort ruht (`nachtszenen`), andere nicht (app/src/abenteuer/regeln/nachtsheim.ts, 23.12.2026). Beispiel: {rivale} an der Stahlbrücke bis 23 Uhr.",
+          "type": ["boolean", "string"]
+        },
         "ruht_text": {
           "description": "Textschlüssel: wann diese Person wieder da ist, wenn sie nachts fehlt und als Nächstes gebraucht wird (Stahlbrücke in Ironwood, 23.12.2026). Ohne ihn sagen Tagebuch und „Warten …“ allgemein „bis zum Morgen“ (app/src/abenteuer/oberwelt/zielruhe.ts).",
           "$ref": "#/$defs/textschluessel"
@@ -246,6 +250,16 @@
         "dialog": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$"
+        },
+        "braucht": {
+          "description": "Objektname der Person, ohne die dieser Dialog nicht spielen kann. Steht sie gerade nicht auf der Karte, sagt das Ding nur „Um diese Zeit ist hier niemand“ (ansehen-dinge.niemand_da; app/src/abenteuer/regeln/brauchtfigur.ts, 23.12.2026). Beispiel: Fahrrad im Schuppen braucht albescuSchuppen.",
+          "type": "string",
+          "minLength": 1
+        },
+        "braucht_wenn": {
+          "description": "`braucht` gilt nur, solange diese Bedingung gilt (Sprache wie `wenn`). Beispiel: „nicht fahrradErhalten“.",
+          "type": "string",
+          "minLength": 1
         },
         "aktion": {
           "description": "dialog: Text des Aktionsknopfs. Ohne Angabe „Ansehen“ (Dinge: Fahrplan, Schild, Fernrohr); „sprechen“ für Personen, die als Auslöser stehen (Henrik im Gasthaus). Befund des Autors 29.11.2026: Am Zettel der Haltestelle stand „Sprechen“.",

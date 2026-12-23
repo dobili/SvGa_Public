@@ -50,3 +50,8 @@ export const PIXELLAB_RAHMEN = 32;
 export function figurzeichenmassstab(rahmenbreite: number, faktor: number): number {
   return rahmenbreite >= PIXELLAB_RAHMEN ? GROSS_MASSSTAB * faktor : 1;
 }
+
+/** Laufbilder je Sekunde beim Gehen (hier statt in figurbilder.ts, damit tiere.ts ohne Phaser rechnet). */
+export const BILDRATE = 10;
+/** Bilder je Sekunde beim Rennen; ohne Rennreihe laufen die Gehbilder so schnell. */
+export const RENN_BILDRATE = 16;

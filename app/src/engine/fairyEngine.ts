@@ -12,6 +12,7 @@
  * Abhängigkeiten: spiel/varianten/enginebefehle.ts, spiel/varianten/variantenengine.ts (Typen).
  */
 import { FAIRY_JS, FAIRY_WASM } from "../daten/generiert/fairyfassung";
+import { VARIANTENENGINE_SPEICHER } from "../sw/variantenfassungen";
 import { enginevorbereitung } from "../spiel/varianten/enginebefehle";
 import type { Engineangabe } from "../spiel/varianten/variante";
 import type {
@@ -204,13 +205,19 @@ export const FAIRY_DATEIEN = [FAIRY_PFAD, `engine-varianten/${FAIRY_WASM}`] as c
 
 /**
  * Ruft beide Dateien einmal ab, damit der Service Worker sie für offline ablegt
- * (sw/variantenengine.ts). Aufruf beim Laden des Abenteuer-Pakets (1 MB). Wirft bei Netzfehlern.
+ * (sw/variantenengine.ts). Steuert er die Seite noch nicht (allererster Besuch), legt die Seite sie
+ * selbst in denselben Speicher (23.12.2026; vorher fehlte die Engine dann ohne Netz). Aufruf beim Laden des Abenteuer-Pakets (1 MB). Wirft bei Netzfehlern.
  */
 export async function ladeFairyVorab(): Promise<void> {
   for (const datei of FAIRY_DATEIEN) {
-    const antwort = await fetch(`${import.meta.env.BASE_URL}${datei}`);
+    const adresse = new URL(`${import.meta.env.BASE_URL}${datei}`, window.location.href).href;
+    const speicher = "caches" in window ? await caches.open(VARIANTENENGINE_SPEICHER) : null;
+    if (await speicher?.match(adresse)) continue;
+    const antwort = await fetch(adresse);
     if (!antwort.ok) throw new Error(`Variantenengine ${datei} nicht geladen (${antwort.status})`);
+    const abzulegen = antwort.clone();
     await antwort.arrayBuffer();
+    if (speicher && !(await speicher.match(adresse))) await speicher.put(adresse, abzulegen);
   }
 }
 

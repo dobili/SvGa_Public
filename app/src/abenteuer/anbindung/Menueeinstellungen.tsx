@@ -28,7 +28,7 @@ export function Menueeinstellungen({ beiSchliessen }: { readonly beiSchliessen: 
           <h3>{tSpiel("warten.titel")}</h3>
           {lage.ruht && (
             <p className="abenteuer-hinweistext" data-testid="abenteuer-warten-ruht">
-              {tSpiel(lage.ruht)}
+              {lage.ruht}
             </p>
           )}
           <div className="abenteuer-wartezeile">

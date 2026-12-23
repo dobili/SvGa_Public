@@ -345,12 +345,13 @@ export class Belebungsschicht {
     // „rennen“ (Kinder an den Fahnen) rennt auch im Bild, Schwimmbilder schwimmen (tiere.ts).
     const schwimmt = d.tier !== undefined && mitSchwimmbildern(d.tier, d.v.verhalten);
     const flug = fliegt && d.tier?.flugreihe != null; // eigene Flugreihe (Gans, S3)
-    const gang = gangname(schwimmt, flug, d.v.verhalten === "rennen");
+    const rennt = d.v.verhalten === "rennen";
+    const gang = gangname(schwimmt, flug, rennt);
     if (!steht(d.b)) {
       d.sprite.anims.play(gang(d.bogen, d.b.richtung), true);
       // Gehbilder im Takt der Füße (tiere.ts, gangfaktor); Flieger und Schwimmer wie bisher.
       const amBoden = d.tier && !schwimmt && !fliegt;
-      d.sprite.anims.timeScale = amBoden ? gangfaktor(d.tier, tempoJetzt(d.b, d.v), k) : 1;
+      d.sprite.anims.timeScale = amBoden ? gangfaktor(d.tier, tempoJetzt(d.b, d.v), k, rennt) : 1;
     } else {
       if (d.sprite.anims.isPlaying) d.sprite.anims.stop();
       // Wer sitzt, behält sein Sitzbild (Stuhl oder Boden, figurensitz.ts), sonst das Standbild;

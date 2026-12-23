@@ -1,3 +1,26 @@
+Stand: 23.12.2026 nachts (Haupt-Chat): **0.4.24 für beta** (main bleibt 0.4.8). Darin: Musik (S4, ton-kopfhoerer:
+durchlaufend im Rätsel, Neuversuch nach gescheitertem Laden, Wächter, Tonprotokoll auf der Aufgabenseite,
+Dauertest `abenteuer-musikdauer`), 18 Schachbilder mit richtigen Stellungen, Ivys Oberteil, Klapptisch fein, Nova im
+Pullover (portraetsaetze.json), Slicks Wohnwagen mit Karton und Dosenpokalen, Marktstände Entwurf A (S3),
+Schulbeginn an der Schultür, Zurufe erst in der Nähe (Prüfung „Zuruf“), Beschreibungen nach den Bildern (S2),
+Wartende treten nicht mehr auf der Stelle. Gewollte Kartenänderungen: privat arbeit/version-0424/gewollt.json.
+Folgt in 0.4.25: Rad des Helden im Figurstil (S3, freigegeben), Güterzug am Bahndamm und Lagerfeuer (S4), falsch
+benannte Katalogbilder und ihre Einsätze (S3), Nachtleben Akte 3 und 4, Auswärtsspiel Cedar Creek an drei
+Brettern (S2). Danach A5 Paket 3 bis A10, Prüfer zusammenlegen.
+
+Stand: 23.12.2026 abends (Haupt-Chat): **0.4.23 auf beta** (main 0.4.8), geprüft: pytest 3348, vitest 6051, fünf Durchläufe (zwei nachts).
+Darin: Nachtruhe Akt 2, Dinge, die eine abwesende Person brauchen (Feld `braucht`, Prüfung `anwesenheit_dinge`),
+Rivale wartet an der Stahlbrücke bis 23 Uhr (S2); Paketladen mit Zeitgrenze, „Erneut versuchen“, „Mit der vorhandenen
+Fassung weiterspielen“, erster Besuch danach offline, Wolkenmeer nachts dunkel (S4); Zettel auf der Fähre,
+Funkgerät am Diner, Klapphocker 0,40, Campingstuhl 0,55, Prüfungen `unsichtbar` und Jahreszeitbilder (S3).
+WebKit-Befund geklärt (Testwerkzeug, kein App-Fehler). Ton (Befund des Autors 23.12.): `halteTonWach` weckt den
+angehaltenen Tonerzeuger auch im Abenteuer (bisher nur bei eingeschaltetem Ton der App), Reisebrett und Finale
+behalten den Ton der Karte. Offen: Musik weg mit Bluetooth-Kopfhörern am iPhone (S4, Zweig ton-kopfhoerer),
+Schulvormittagsbild an die Schultür statt ins Gespräch mit dem Coach (S2, schluss/schulbeginn-0424).
+Folgt in 0.4.24: aussehen-0424 (S2), ausnahmen-2-0424, Auslöser Musikhaus/Raststätte/Kantine (S3), Nova im Pullover
+(Bilder S3, portraetsatz S4; Probe vom Autor freigegeben), Nachtleben Akte 3
+und 4. Vom Autor freigegeben: Imogen, Ada, Marian Shaw umfärben, neues Porträt für Onkel Otto (S3).
+
 Stand: 23.12.2026 nachmittags (Haupt-Chat): **0.4.22 für beta** (main bleibt 0.4.8). Darin: Kamera begleitet
 ankommende Fahrzeuge und kürzere Ankünfte (S4: fahrzeugkamera mit ankunft-dauer, „Abbrechen“ in Crossroads
 repariert), Fensterlicht in Ironwood und Lockport, dunkle Scheiben innen bei Nacht (fenster-haeuser-2,

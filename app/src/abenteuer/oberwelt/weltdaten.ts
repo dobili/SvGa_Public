@@ -2,8 +2,8 @@
  * Weltdaten der Oberwelt: Laden von Spieldaten, Karte und Bildern für eine Karte des Spielstands,
  * dazu die Deutung der Tiled-Objekte über orte.json (Auslöser je Karte, Figuren, Aktionsknopf).
  *
- * Rolle im Gesamtbild: Hilfen für oberwelt/Oberwelt.tsx; Platzhalterbilder bis zur Grafik (A10).
- * Abhängigkeiten: paket/paketlader.ts, daten/laden.ts, oberwelt/szene.ts (Treffer), texte/texte.ts.
+ * Rolle im Gesamtbild: Hilfen für oberwelt/Oberwelt.tsx. Abhängigkeiten: paket/paketlader.ts,
+ * daten/laden.ts, oberwelt/szene.ts (Treffer), texte/texte.ts.
  * Beispiel: `ausloeserFuer(ort, "mapleFalls.clubraum", "schule")` liefert den Eintrag mit
  * `karte: "mapleFalls.clubraum"` (Rückweg nach draußen), auf der Außenkarte den Eintrag ohne Karte.
  */
@@ -21,6 +21,8 @@ import { liesBelebung, statistenbild, statistenportraet, statistensatz } from ".
 import type { SprechblasenInhalt } from "./Sprechblase";
 import { ohneAbwesende } from "../regeln/abwesenheit";
 import { dingbedingungen, ohneFigurenNachBedingung } from "../regeln/figurbedingung";
+import { anwesende } from "./statistenzeiten";
+import { mitBraucht } from "../regeln/brauchtfigur";
 import { wennMitVorbei } from "../regeln/vorbeilauf";
 import {
   aufstellungsstunde,
@@ -31,7 +33,7 @@ import {
 } from "../regeln/auftritt";
 import type { Abenteuerstand, Heldfigur } from "../schnittstelle/spielstand";
 import { ERSATZFIGUR, heldbogenpfad } from "../regeln/heldfigur";
-import { rivalinbogen, rivalinGewaehlt } from "../regeln/rivalform";
+import { andererBogenFuer, figurenbilderFuer } from "./andererbogen";
 import { ladeTagesablaeufe, nachUhr } from "./tagesaufstellung";
 import { stundeJetzt } from "../regeln/spieluhr";
 import { mitSichtsperre } from "../regeln/sichtsperre";
@@ -127,28 +129,6 @@ export function figurennamen(karte: object): string[] {
       return objekt.type === "figur" && objekt.name ? [objekt.name] : [];
     }),
   );
-}
-
-/**
- * Die Bögen der Figuren einer Karte (Pfad aus `sprite` in orte.json), nur wo das Paket ein Bild hat.
- * Beispiel: Objekt „juno“, Sprite „figuren/juno.png“ → { juno: "blob:…" }.
- */
-async function figurenbilderFuer(
-  spriteVon: (name: string) => string | undefined,
-  karte: object,
-  rivalin: boolean,
-): Promise<Record<string, string>> {
-  const paare = await Promise.all(
-    figurennamen(karte).map(async (name) => {
-      const sprite = spriteVon(name);
-      // Rivalin Victoria: ihr Bogen, solange er fehlt Victors (regeln/rivalform.ts).
-      const ihrer = sprite ? rivalinbogen(sprite, rivalin) : null;
-      const eigene = ihrer ? await figurenbildAdresse(ihrer) : null;
-      const adresse = eigene ?? (sprite ? await figurenbildAdresse(sprite) : null);
-      return adresse ? ([name, adresse] as const) : null;
-    }),
-  );
-  return Object.fromEntries(paare.filter((p) => p !== null));
 }
 
 /**
@@ -250,6 +230,7 @@ export async function ladeWelt(
   );
   const karte = gesperrt.karte;
   const spriteVon = (name: string) => spriteZu(daten.orte, fund.ort, name);
+  const andererBogen = andererBogenFuer(variablen, erinnerung);
   const standbildindex = await ladeStandbildindex();
   const gefolgebilder = await begleiterbilderFuer(daten.orte, begleiter);
   const [stilbild, heldfigur, figurenbilder, moebel, hintergrund, belebungsbilder, geisterbilder] =
@@ -258,7 +239,7 @@ export async function ladeWelt(
         `grafik/stil-${kachelstil(fund.ort, fund.karte.innen, karte)}.png`,
       ),
       heldfigurbogen(erinnerung, gewaehlteFigur),
-      figurenbilderFuer(spriteVon, karte, rivalinGewaehlt(variablen)),
+      figurenbilderFuer(spriteVon, figurennamen(karte), andererBogen),
       ladeMoebel(karte, fund.ort.kennung),
       paketdateiAlsAdresseOderNull(jz.hintergrund),
       belebungsbilderFuer(karte),
@@ -267,7 +248,7 @@ export async function ladeWelt(
   return {
     kennung: kartenkennung,
     daten,
-    ort: fund.ort,
+    ort: mitBraucht(fund.ort, kartenkennung, anwesende(karte, stunde, begleiter), variablen),
     innen: fund.karte.innen,
     erinnerung,
     karte,
@@ -282,7 +263,7 @@ export async function ladeWelt(
       figurennamen(karte),
       spriteVon,
       standbildindex,
-      rivalinGewaehlt(variablen),
+      andererBogen,
     ),
     geister: geisterDerKarte(
       figurennamen(karte),

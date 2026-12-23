@@ -5,8 +5,8 @@
  * Rolle im Gesamtbild: Vorbild ist app/maiapaket.ts. Unterschiede: Das Verzeichnis paket.json
  * trägt eine Version und je Datei eine Prüfsumme; der Cache heißt „abenteuer-<version>“, ältere
  * Caches werden nach erfolgreichem Laden gelöscht. Der Code des Spiels (assets/abenteuer-*.js)
- * geht den Weg der Sprachpakete über den Service Worker (sw/dateiliste.ts); hier bitten wir ihn
- * nach dem Laden der Daten, auch den Code vollständig vorzuhalten.
+ * geht den Weg der Sprachpakete über den Service Worker (sw/dateiliste.ts); aktton.ts
+ * bittet ihn nach dem Laden der Daten im Hintergrund, auch den Code vorzuhalten (spielcode.ts).
  * Lesen: `liesPaketdatei` nimmt die Datei aus dem Cache; fehlt sie (Entwicklung, Cache geleert),
  * aus dem Netz. So läuft das Spiel in der Entwicklung ohne „Download“.
  * Leistung auf einfachen Handys (Prüfung „zugang“, 15.11.2026): Das Verzeichnis (gut 500 KB JSON)
@@ -20,11 +20,9 @@
  * 20.11.2026, Regel 4), Verzeichnis und Größe vom Server in paketserver.ts.
  * Ton in zwei Fassungen (RO41, 26.11.2026): Das Gerät lädt nur Opus oder nur AAC (tonfassung.ts);
  * Aufrufer nennen den m4a-Namen, `geraetepfad` setzt ihn um, das Nachladen lässt die andere aus.
- * Abhängigkeiten: schnittstelle/paket.ts, app/sprachpaket.ts (Code-Baustein nachladen).
+ * Abhängigkeiten: schnittstelle/paket.ts.
  */
 import { netzAus, speicherVoll } from "../../app/datenfluss";
-import { ladeSprachpaket } from "../../app/sprachpaket";
-import { PAKET_ABENTEUER } from "../../sw/dateiliste";
 import {
   VERZEICHNIS_DATEI,
   type Ladefortschritt,
@@ -41,8 +39,6 @@ import {
   mitZeitlimit,
   protokollVon,
 } from "./ladehilfen";
-import { ladeFairyVorab } from "../../engine/fairyEngine";
-import { ladeMaerchenregelnVorab } from "../../spiel/varianten/maerchenregeln";
 import { adresse, cachename, CACHE_PRAEFIX, mitCache } from "./paketadresse";
 import { fehltMitGroesse, SERVER_ZEITLIMIT_MS, verzeichnisVomServer } from "./paketserver";
 import { passtZurFassung, tonfassung, tonpfad } from "./tonfassung";
@@ -137,7 +133,7 @@ function gleichzeitig(): number {
 
 /**
  * Lädt das Paket der aktuellen Version (nur Fehlendes), legt zuletzt das Verzeichnis ab (das
- * heißt „vollständig“), löscht ältere Versionen und bittet den Service Worker um den Code.
+ * heißt „vollständig“) und löscht ältere Versionen.
  * Jede Datei bekommt bis zu drei Versuche (datenfluss.ts); danach wirft es, Geladenes bleibt für
  * den nächsten Versuch erhalten.
  */
@@ -170,13 +166,7 @@ export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
     }
   }
   fortschritt(verzeichnis.bytes, verzeichnis.bytes);
-  // Der Code-Baustein liegt beim Service Worker; ohne ihn (Entwicklung) ist nichts zu tun.
-  await ladeSprachpaket(PAKET_ABENTEUER);
-  // Die Variantenengine gehört zum Paket (offline); ohne sie spielt der vorläufige Gegner.
-  await ladeFairyVorab().catch((fehler: unknown) => console.warn("Variantenengine fehlt", fehler));
-  await ladeMaerchenregelnVorab().catch((fehler: unknown) =>
-    console.warn("Märchenregeln fehlen", fehler),
-  );
+  // Den Code für das Spielen ohne Netz sichert danach aktton.ts im Hintergrund (spielcode.ts).
   melde();
 }
 

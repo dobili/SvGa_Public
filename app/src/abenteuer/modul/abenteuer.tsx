@@ -12,6 +12,7 @@ import { Oberwelt } from "../oberwelt/Oberwelt";
 import { abenteuerErweiterung } from "../anbindung/Kartenleiste";
 import type { Abenteuermodul, Appdienste } from "../schnittstelle/modul";
 import { verbindeHeldwahl } from "../regeln/heldfigur";
+import { verbindePortraetsaetze } from "../regeln/portraetsatz";
 import { rivalformen, rivalinGewaehlt, rivalinJetzt, verbindeRivalwahl } from "../regeln/rivalform";
 import { spielsprache, verbindeTextformen } from "../texte/texte";
 
@@ -30,6 +31,8 @@ export const modul: Abenteuermodul = {
     verbindeRivalwahl(() => rivalinGewaehlt(neue.liesStand()?.dialogvariablen ?? {}));
     // Szenenbilder zeigen die gewählte Figur (dialog/bildsprache.ts).
     verbindeHeldwahl(() => neue.liesStand()?.held.figur ?? null);
+    // Porträts folgen der Kleidung der Person (regeln/portraetsatz.ts).
+    verbindePortraetsaetze(() => neue.liesStand()?.dialogvariablen ?? {});
     verbindeTextformen(() => rivalformen(rivalinJetzt(), spielsprache()));
   },
   Oberwelt,

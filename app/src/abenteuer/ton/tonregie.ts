@@ -10,8 +10,7 @@
  * einmalige Geräusch, auch wenn der Ton aus ist (wer nicht hört, schaltet ihn oft gar nicht ein).
  * Titelmusik (28.11.2026): Unter Startbild und Hauptmenü spielt das Titelstück durchgehend
  * (`titelAn`, ton/useTitelmusik.ts); beim Spielbeginn blendet es in 1 s aus (`titelAus`).
- * Abhängigkeiten: ton/tonplan.ts, ton/tonspieler.ts, ton/untertitel.ts, app/ton.ts (Tonerzeuger),
- * paket/paketlader.ts (Dateien).
+ * Abhängigkeiten: ton/tonplan.ts, ton/spielwerk.ts (Spieler), ton/untertitel.ts, app/ton.ts.
  */
 import {
   EINZELSCHLAG,
@@ -19,9 +18,8 @@ import {
   SCHLAGABSTAND_MS,
   schlaegeFuerZeile,
 } from "./glockenschlag";
-import { istGestoppterTon, mitTon, verwirfTonerzeuger } from "../../app/ton";
+import { istGestoppterTon } from "../../app/ton";
 import { beiTonladestand, tonladestand } from "../paket/aktton";
-import { liesPaketdatei } from "../paket/paketlader";
 import {
   befehleAus,
   betritt,
@@ -39,7 +37,7 @@ import { artVon, Raumregie, type Raumuhr } from "./raumregie";
 import { Mischregie } from "./mischregie";
 import type { Musikmessung } from "./musikspuren";
 import type { Mischlage } from "./spurenmischung";
-import { Tonspieler, type Laden } from "./tonspieler";
+import { spielwerk, tonfehler, type Spielwerk } from "./spielwerk";
 import { leereUntertitel, meldeUntertitel, type Untertitelart } from "./untertitel";
 
 /**
@@ -53,32 +51,6 @@ export const TITEL_AUSBLENDEN_S = 1;
 /** Was zuletzt als Text gemeldet wurde je Spur; undefined heißt „beim nächsten Mal melden“. */
 type Gemeldet = Partial<Record<"musik" | "geraeusch" | "quelle", string | null>>;
 
-/** Was die Regie vom Spieler braucht (im Test ein Mitschreiber). */
-export interface Spielwerk {
-  setzePegel(musik: number, geraeusche: number): void;
-  /** `ausblenden`: Sekunden für das Ausblenden bei null (sonst die Vorgabe des Spielers). */
-  spieleSchleife(
-    spur: "musik" | "geraeusch" | "quelle",
-    angabe: string | null,
-    ausblenden?: number,
-  ): Promise<void>;
-  setzeNaehe(anteil: number): void;
-  spieleEinmal(angabe: string): Promise<void>;
-  stoppeAlles(): void;
-  /** Fehlende Stücke vergessen (nach dem Nachladen des Tons); im Test entbehrlich. */
-  vergissFehlende?(): void;
-  /** Pegel des Dauergeräuschs nach Ort und Ankunft (ton/raumregie.ts); im Test entbehrlich. */
-  setzeRaum?(faktor: number): void;
-  /** Lage der Spurenmischung (ton/mischregie.ts); im Test entbehrlich. */
-  setzeMischlage?(lage: Mischlage): void;
-  /** Neue Karte: Ausdünnen zählt neu; im Test entbehrlich. */
-  neueKarte?(): void;
-  /** Musik unter einer Dialogzeile 3 dB leiser; im Test entbehrlich. */
-  setzeDialog?(aktiv: boolean): void;
-  /** Was an Musikspuren klingt (Tonmesser); im Test entbehrlich. */
-  musikmessung?(): Musikmessung | null;
-}
-
 /** Was der Tonmesser meldet (Oberflächentests, Pegelprotokoll): Musik, Spuren, Dialog, Raum. */
 export interface Tonmessung {
   readonly musik: string | null;
@@ -88,21 +60,19 @@ export interface Tonmessung {
   readonly dialog: boolean;
   readonly raum: number | null;
   readonly mischlage: Mischlage;
+  /** Spitze am Ausgang der Musik gerade jetzt (0 bis 1): Kommt wirklich etwas an? */
+  readonly spitze: number | null;
 }
 
-/**
- * Ein Ton, der nicht spielt, ist kein Fehler für den Leser: Safari wirft etwa „Context is stopped“,
- * wenn der Tonerzeuger beim Seitenwechsel oder im Hintergrund angehalten ist. Vermerkt für die
- * Fehlersuche, statt als unbehandelte Ausnahme die Seite zu stören (Affentest in WebKit). Ist der
- * Erzeuger gestoppt, wird er samt Spieler verworfen; der nächste Ton legt beide neu an.
- */
-function tonfehler(fehler: unknown): void {
-  if (istGestoppterTon(fehler)) verwirfSpielwerk();
-  console.warn("Ton nicht gespielt:", fehler);
-}
+/** Der Fehlerweg eines Spielers (spielwerk.ts, `tonfehler`). */
+const fehlerVon = (werk: Spielwerk) => (fehler: unknown) => tonfehler(fehler, werk);
 
 export class Tonregie {
   private lage: Tonlage = STILLE_LAGE;
+  private letzteKarte: Tonlage | null = null; // für partieMitKartenton
+  /** Das Kampfthema der laufenden Partie; `rueckkehr`: Die nächste Musik folgt darauf (kurze Blende). */
+  private kampfthema: string | null = null;
+  private rueckkehr = false;
   private laut = false;
   /** Klangquellen der aktuellen Karte (T28) und was davon gerade beim Helden klingt. */
   private orte: readonly Klangort[] = [];
@@ -114,6 +84,9 @@ export class Tonregie {
   /** Lage der Spurenmischung: Innenraum, Siege, Musiker (Klangplan A0.1). */
   private readonly mischung: Mischregie;
   private dialogAktiv = false;
+  /** Zuletzt eingestellte Pegel und der Spieler, der sie schon hat (undefined: noch keiner gefragt). */
+  private pegel: { readonly musik: number; readonly geraeusche: number } | null = null;
+  private eingerichtet: Spielwerk | null | undefined = undefined;
 
   constructor(
     private readonly werk: () => Spielwerk | null,
@@ -138,6 +111,7 @@ export class Tonregie {
       dialog: this.dialogAktiv,
       raum: this.raum.pegel,
       mischlage: this.mischung.lage,
+      spitze: werk?.musikzustand?.(null).spitze ?? null,
     };
   }
 
@@ -173,18 +147,24 @@ export class Tonregie {
    */
   partieBeginnt(kampfthema: string | null): void {
     if (kampfthema === null || this.lage.bleibt) return;
-    this.lage = { ...this.lage, szeneMusik: kampfthema };
+    this.kampfthema = kampfthema;
+    // Dauergeräusch und Klangquellen der Karte schweigen in der Partie.
+    this.lage = { ...this.lage, szeneMusik: kampfthema, szeneGeraeusch: null };
+    this.orte = [];
+    this.nah = KEINE_NAEHE;
+    this.spiele();
+  }
+
+  /** Partie ohne Kampfthema (Reisebrett, Finale): Der Ton der verlassenen Karte läuft weiter. */
+  partieMitKartenton(): void {
+    if (this.lage !== STILLE_LAGE || this.letzteKarte === null) return;
+    this.lage = this.letzteKarte;
     this.spiele();
   }
 
   /** Eine Partie oder Runde ist zu Ende (Steigerung des Kampfthemas je Sieg). */
   ergebnis(sieg: boolean): void {
     this.mischung.ergebnis(sieg);
-  }
-
-  /** Der zuletzt gesetzte Pegel des Dauergeräuschs (Pegelprotokoll, Tests). */
-  get raumpegel(): number | null {
-    return this.raum.pegel;
   }
 
   /** Ist Ton zu hören (Ton der App an, nicht stumm, ein Regler über 0)? */
@@ -195,6 +175,7 @@ export class Tonregie {
   /** Lautstärken und Stummschalter (Einstellungen); `tonAn` ist der allgemeine Ton der App. */
   stelleEin(e: Abenteuerton, tonAn: boolean): void {
     const p = pegel(e, tonAn);
+    this.pegel = p;
     this.laut = p.musik > 0 || p.geraeusche > 0;
     // Frisch eingeschaltet: Was gerade klingt, gleich als Text zeigen.
     if (e.untertitel && !this.untertitelAn) this.gemeldet = {};
@@ -250,12 +231,12 @@ export class Tonregie {
   private spieleKlang(kennung: string, tags: Readonly<Record<string, string>>): void {
     const schlaege = kennung === GLOCKE_NACH_UHR ? schlaegeFuerZeile(tags) : 0;
     if (schlaege === 0) {
-      this.mitWerk((w) => void w.spieleEinmal(kennung).catch(tonfehler));
+      this.mitWerk((w) => void w.spieleEinmal(kennung).catch(fehlerVon(w)));
       return;
     }
     for (let i = 0; i < schlaege; i++)
       setTimeout(
-        () => this.mitWerk((w) => void w.spieleEinmal(EINZELSCHLAG).catch(tonfehler)),
+        () => this.mitWerk((w) => void w.spieleEinmal(EINZELSCHLAG).catch(fehlerVon(w))),
         i * SCHLAGABSTAND_MS,
       );
   }
@@ -286,9 +267,41 @@ export class Tonregie {
     this.spiele();
   }
 
+  /**
+   * Eine Ansicht des Abenteuers geht, die nächste kommt (ton/tonuebergabe.ts): Was klingt, klingt
+   * weiter; es gilt wieder der Ton der Karte, den die nächste Ansicht mit `stelleEin` beginnt.
+   * Sonderfall: Ohne bekannte Karte (App in der Partie neu geöffnet) bleibt das Kampfthema, bis die
+   * Welt ihre Karte betritt.
+   */
+  uebergib(): void {
+    this.setzeDialog(false);
+    leereUntertitel();
+    const { karteMusik, karteGeraeusch, szeneMusik } = this.lage;
+    // Nur das Kampfthema weicht schnell; Musik eines Moments (Sieg, Finale) klingt gewöhnlich aus.
+    this.rueckkehr = this.kampfthema !== null && szeneMusik === this.kampfthema;
+    this.kampfthema = null;
+    if (karteMusik === null && karteGeraeusch === null) return;
+    this.lage = betritt(STILLE_LAGE, karteMusik, karteGeraeusch);
+  }
+
+  /** Welche Musik jetzt hörbar sein müsste, null bei gewollter Stille (Wächter, ton/tonwache.ts). */
+  get hoerbaresSoll(): string | null {
+    return this.laut && this.pegel?.musik ? soll(this.lage).musik : null;
+  }
+
+  /** Beginnt die Musik neu, weil sie ausgeblieben ist (Wächter). */
+  starteMusikNeu(): void {
+    this.mitWerk((w) => w.vergissMusik?.());
+    this.spiele();
+  }
+
   /** Das Abenteuer wird verlassen: alles blendet aus, die Lage beginnt neu. */
   verlassen(): void {
+    const { karteMusik } = this.lage;
+    if (karteMusik !== null && karteMusik !== TITELMUSIK)
+      this.letzteKarte = betritt(STILLE_LAGE, karteMusik, this.lage.karteGeraeusch);
     this.lage = STILLE_LAGE;
+    this.rueckkehr = false;
     this.orte = [];
     this.nah = KEINE_NAEHE;
     this.gemeldet = {};
@@ -324,13 +337,29 @@ export class Tonregie {
     this.raum.geraeusch(artVon(soll(this.lage).geraeusch));
     this.mischung.musikJetzt(soll(this.lage).musik, this.lage.szeneMusik);
     const s = this.laut ? soll(this.lage) : { musik: null, geraeusch: null };
+    // Die kurze Blende gilt einmal: für die Musik, die das Kampfthema ablöst.
+    const rueckkehr = this.rueckkehr && s.musik !== null && this.lage.szeneMusik === undefined;
+    this.rueckkehr &&= this.lage.szeneMusik !== undefined;
     this.mitWerk((werk) => {
-      void werk.spieleSchleife("musik", s.musik, ausblenden).catch(tonfehler);
-      void werk.spieleSchleife("geraeusch", s.geraeusch).catch(tonfehler);
+      const fehler = fehlerVon(werk);
+      void werk.spieleSchleife("musik", s.musik, ausblenden, rueckkehr).catch(fehler);
+      void werk.spieleSchleife("geraeusch", s.geraeusch).catch(fehler);
       // Die Quelle schweigt im Dialog mit eigener Musik nicht: Sie gehört zum Ort, nicht zur Szene.
-      void werk.spieleSchleife("quelle", this.laut ? this.nah.musik : null).catch(tonfehler);
+      void werk.spieleSchleife("quelle", this.laut ? this.nah.musik : null).catch(fehler);
       werk.setzeNaehe(this.laut && this.nah.musik ? this.nah.anteil : 0);
     });
+  }
+
+  /**
+   * Ein neuer Spieler kennt weder Lautstärke noch Lage (alle Regler stehen auf 1): beides setzen.
+   * Warum (23.12.2026): Nach „Context is stopped“ spielte er sonst mit voller Lautstärke weiter.
+   */
+  private richteEin(werk: Spielwerk): void {
+    this.eingerichtet = werk;
+    if (this.pegel) werk.setzePegel(this.pegel.musik, this.pegel.geraeusche);
+    if (this.raum.pegel !== null) werk.setzeRaum?.(this.raum.pegel);
+    werk.setzeMischlage?.(this.mischung.lage);
+    if (this.dialogAktiv) werk.setzeDialog?.(true);
   }
 
   /**
@@ -340,41 +369,20 @@ export class Tonregie {
    */
   private mitWerk(arbeit: (werk: Spielwerk) => void): void {
     const werk = this.werk();
-    if (!werk) return;
+    if (!werk) {
+      this.eingerichtet = null;
+      return;
+    }
+    // Der erste Spieler bekommt alles über die gewöhnlichen Aufrufe.
+    if (this.eingerichtet === undefined) this.eingerichtet = werk;
     try {
+      if (werk !== this.eingerichtet) this.richteEin(werk);
       arbeit(werk);
     } catch (fehler: unknown) {
       if (!istGestoppterTon(fehler)) throw fehler;
-      tonfehler(fehler);
+      tonfehler(fehler, werk);
     }
   }
-}
-
-/** Liest eine Paketdatei als Bytes; fehlt sie, null (erwartet: Es gibt noch keine Tondatei). */
-const ausDemPaket: Laden = (pfad) =>
-  liesPaketdatei(pfad)
-    .then((antwort) => (antwort.ok ? antwort.arrayBuffer() : null))
-    .catch(() => null);
-
-let spieler: { readonly werk: Tonspieler; readonly ctx: AudioContext } | null = null;
-
-/**
- * Der Spieler über dem gemeinsamen Tonerzeuger; null ohne Web Audio oder bei gestopptem Erzeuger.
- * Wechselt der Erzeuger (der alte war gestoppt), entsteht ein neuer Spieler.
- */
-function spielwerk(): Spielwerk | null {
-  return (
-    mitTon((ctx) => {
-      if (spieler?.ctx !== ctx) spieler = { werk: new Tonspieler(ctx, ausDemPaket), ctx };
-      return spieler.werk;
-    }) ?? null
-  );
-}
-
-/** Vergisst Spieler und Tonerzeuger, nachdem der Browser den Erzeuger gestoppt hat. */
-function verwirfSpielwerk(): void {
-  if (spieler) verwirfTonerzeuger();
-  spieler = null;
 }
 
 /** Die eine Tonregie des Abenteuers. */

@@ -132,10 +132,11 @@ I won on time. My bishop's still offended, though. #sprecher:juno #stimmung:froh
 -> quinn_angebot
 
 // Kapitel 17: Der Güterzug, lange bevor man ihn sieht; Ambroses erste Andeutung von 1866.
+// Der Zug fährt wirklich (Befund des Autors, 23.12.2026), sein Geräusch gehört zur Route (vorbeifahrt.ts).
 === gueterzug ===
 ~ gueterzugGesehen = true
-First the rail sings. Then the ground trembles. #sprecher:erzaehler #klang:gueterzug
-Then a freight train rattles past, forty cars. You count them. #sprecher:erzaehler
+First the rail sings. Then the ground trembles. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
+Then a long freight train rattles past. You count the cars. #sprecher:erzaehler
 {abschiedGesehen: ->->}
 So fast. #sprecher:ambrose #stimmung:ueberrascht #pause:2
 He doesn't sound impressed. He sounds tired. #sprecher:erzaehler
@@ -143,7 +144,7 @@ It took me eleven days. From New Orleans to … well. #sprecher:ambrose #stimmun
 Eleven days, and I never arrived. #sprecher:ambrose #stimmung:traurig
 * [Wait to see if he goes on]
 * [“Where to?”]
-    He doesn't answer. The last car is long gone. #sprecher:erzaehler
+    He doesn't answer. The last car is long gone. #sprecher:erzaehler #fahrzeug:gueterzug>fort
 - ->->
 
 === quinn_angebot ===
@@ -294,7 +295,8 @@ My first idea is the bishop forward. Will you take a look before we hang it up? 
 ~ zugpartieErledigt = true
 Marian looks at the board. #sprecher:erzaehler #gehe:held>38,9 #schwenk:38,7
 The bishop would have been hanging. And Clyde sees that kind of thing right away. #sprecher:rosalind #stimmung:nachdenklich
-You hang the better move on the signal. The freight train rattles past; from the cab a hand waves a board. #sprecher:erzaehler
+You hang the better move on the signal. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
+The freight train rattles past; from the cab a hand waves a board. #sprecher:erzaehler
 Here, the old signal paddle from the signal box. I haven't needed it since we got electricity. #sprecher:rosalind #stimmung:nachdenklich
 ~ gibFund("signalkelle")
 {not abschiedGesehen:

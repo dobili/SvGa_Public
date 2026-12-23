@@ -65,7 +65,15 @@ Ein Ink-Tag lässt ein Fahrzeug einer Route im Gespräch ankommen oder abfahren
   die Genannten an der Tür aussteigen.
 - `#fahrzeug:ROUTE>abfahrt` fährt das stehende Fahrzeug weiter; `>abfahrt:held,juno` lässt die
   Genannten vorher zur Tür gehen und einsteigen. Ohne `held` heißt das etwa „Mama fährt weg“.
-- Der Dialog wartet, bis das erledigt ist, höchstens 20 Sekunden. Routen mit `"story": true` fahren
+- `#fahrzeug:ROUTE>vorbei` (23.12.2026, `vorbeifahrt.ts`) lässt ein Fahrzeug am Helden vorbeifahren;
+  seine Front ist nach 5 Sekunden bei ihm. Der Dialog wartet nicht, „Weiter“ überspringt es.
+  `#fahrzeug:ROUTE>fort` wartet, bis der letzte Wagen außer Sicht ist („Der letzte Wagen ist längst
+  vorbei“), höchstens 8 Sekunden. Kommt auf demselben Gleis schon ein Zug im Takt, ist er es.
+- Trägt die Route `klang` (Bahndamm: `gueterzug`), klingt jedes ihrer Fahrzeuge einmal im Vorbeifahren,
+  passend zur Lage und leiser mit dem Abstand zum Gleis. So gibt es das Geräusch nie ohne Zug; ein
+  eigenes `#klang` braucht die Zeile dann nicht. `nur_bei: [von, bis]` (Spalten): Im Takt kommt nur
+  etwas, wenn der Held dort steht.
+- Der Dialog wartet bei `ankunft` und `abfahrt`, bis das erledigt ist, höchstens 20 Sekunden. Routen mit `"story": true` fahren
   nur auf Ansage.
 - Nach einer Fahrt (Zug, Bus, Fähre, Boot, Schnellreise) steigt der Held vom Rad und kommt zu Fuß an
   (`fahrt.ts`, Übergangsfeld `fahrzeug`).
@@ -80,6 +88,9 @@ Ein Ink-Tag lässt ein Fahrzeug einer Route im Gespräch ankommen oder abfahren
   `fahrzeugpassung.ts`; Befund „zu_breit“, Hinweis „verkleinert“ (nur mit `SVGA_PRIVAT`).
 - `python -m pipeline.abenteuer.strassenecke`: Fahrbahnränder an Gehweg oder Pflaster springen an
   Ecken nicht in Kachelstufen.
+- `python -m pipeline.abenteuer.fahrzeugklang`: Zu jedem Fahrzeuggeräusch (`#klang:bus`, `wagen` …) und
+  jeder erzählten Vorbeifahrt gibt es ein sichtbares Fahrzeug (`#fahrzeug`, Szenenbild) oder einen
+  Grund. Dauertest „0 Befunde“.
 - `fahrbahn.py`: Autobahn und Schnellstraße sind von keinem begehbaren Feld aus erreichbar.
 - Gleise: `gleisnaht.py` (ein Gleis am Kartenrand setzt sich auf der Nachbarkarte fort),
   `gleishoehe.py` (ein waagrechtes Gleis wechselt nicht sprunghaft zwischen offen und Felskante),

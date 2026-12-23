@@ -7,7 +7,7 @@
  */
 import type Phaser from "phaser";
 import type { Halteweg } from "./haltweg";
-import type { Fahrzeug } from "./verkehr";
+import type { Fahrzeug, Sicht, Verkehr } from "./verkehr";
 
 /** Länger wartet kein Dialog auf ein Fahrzeug (ms): danach geht es ohne weiter. */
 const FRIST_MS = 20_000;
@@ -30,17 +30,24 @@ export interface Fahrzeugbuehne {
     halteweg?(f: Fahrzeug): Halteweg;
     /** Steht das Fahrzeug vor jemandem (Held, Figur, Begleiter, Tier), nicht vor einem anderen Wagen? */
     stehtVorJemandem?(f: Fahrzeug): boolean;
+    /** Zustand und Kameraausschnitt für Vorbeifahrten (vorbeifahrt.ts). */
+    readonly verkehr?: Verkehr;
+    sicht?(): Sicht;
   } | null;
   readonly events: Phaser.Events.EventEmitter;
 }
 
-/** Wartet Bild für Bild, bis `fertig` gilt; Ausgabe false nach der Frist. */
-export function warte(buehne: Fahrzeugbuehne, fertig: () => boolean): Promise<boolean> {
+/** Wartet Bild für Bild, bis `fertig` gilt; Ausgabe false nach der Frist (ms). */
+export function warte(
+  buehne: Fahrzeugbuehne,
+  fertig: () => boolean,
+  frist = FRIST_MS,
+): Promise<boolean> {
   if (fertig()) return Promise.resolve(true);
   return new Promise((loese) => {
     const beginn = Date.now();
     const pruefe = () => {
-      const zeitUm = Date.now() - beginn > FRIST_MS;
+      const zeitUm = Date.now() - beginn > frist;
       if (!fertig() && !zeitUm) return;
       buehne.events.off("update", pruefe);
       loese(!zeitUm);

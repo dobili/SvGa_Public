@@ -227,12 +227,14 @@ GEPRUEFT: dict[str, str] = {
         "endet mit Szenenbild oder reise, der Wechsel ist auf dieser Karte nie zu sehen "
         "(Nachtzug)"
     ),
-    "unter_den_fuessen_figur:odetteGetroffen:weg-ghost-capital.odette_erstes@wegGhostCapital.leuchtturm": ODETTE,
+    "unter_den_fuessen_figur:odetteGetroffen:weg-ghost-capital.odette_erstes"
+    "@wegGhostCapital.leuchtturm": ODETTE,
     "unter_den_fuessen_figur:odetteAmSee:weg-ghost-capital.odette_erstes@wegGhostCapital.leuchtturm": ODETTE,
     "unter_den_fuessen_figur:odetteGetroffen:weg-maple-cedar.ereignis_flohmarkt@wegMapleCedar.landstrasse": (
         ODETTE
     ),
-    "unter_den_fuessen_figur:flohmarktKarteErhalten:weg-maple-cedar.flohmarkt_karte@wegMapleCedar.landstrasse": (
+    "unter_den_fuessen_figur:flohmarktKarteErhalten:weg-maple-cedar.flohmarkt_karte"
+    "@wegMapleCedar.landstrasse": (
         "In Akt 1 bleibt sie; danach geht sie nach der Übergabe sichtbar durch den nächsten Übergang "
         "hinaus (regeln/auftritt.ts), weiter zum Seeufer"
     ),

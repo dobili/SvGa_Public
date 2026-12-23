@@ -261,16 +261,21 @@ def variiere(szene: dict, grund: Image.Image, gezeichnet: dict, materialien: dic
     Beispiel: Campus Silicon Bay, Pflaster: etwa jede sechste Kachel eine andere Pflasterkachel,
     hier und da ein Fleck, selten ein Gully. Kaffeehaus London: Dielen als versetzte Bretter.
     Jahrmarkt: Erde mit Krume, Steinchen und Tonflecken, Grasbüschel frei gestreut.
-    Sonderfall: Felder mit Gully bekommen keine Streuung.
+    Sonderfälle: Felder mit Gully bekommen keine Streuung; Rechtecke aus dem Szenenfeld ``boden_glatt``
+    [x, y, Breite, Höhe] auch keine Tonflecken und Krume (schmaler Weg in Cedar Creek: Flecken nur auf
+    den wenigen Feldern ohne Randkachel sahen wie eckige Flicken aus).
     """
     if not aktiv(szene, materialien):
         return grund
     boeden = materialien["boeden"]
     bild = grund.copy()
     gullys = _kachelweise(szene, bild, gezeichnet, boeden, kachel_aus)
+    glatt = {
+        (x + i, y + j) for x, y, b, h in szene.get("boden_glatt", []) for i in range(b) for j in range(h)
+    }
     je_boden: dict[str, dict] = {}
     for ort, (name, feld) in gezeichnet.items():
-        if ort not in gullys and boeden.get(name, {}).get("variation"):
+        if ort not in gullys and ort not in glatt and boeden.get(name, {}).get("variation"):
             je_boden.setdefault(name, {})[ort] = list(feld)
     for name in sorted(je_boden):
         bild = _flaechig(bild, szene["karte"], name, boeden[name], je_boden[name], kachel_aus)

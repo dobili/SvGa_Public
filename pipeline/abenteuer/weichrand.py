@@ -34,7 +34,7 @@ from pipeline.abenteuer.klippe import (
     treppenfelder,
 )
 from pipeline.abenteuer.randmaler import Ringe, landfarbe, maske, ringe, wasserfarbe, wegfarbe
-from pipeline.abenteuer.randzug import flaeche, randzuege
+from pipeline.abenteuer.randzug import flaeche, in_rechtecken, randzuege
 from pipeline.abenteuer.saum import BUESCHEL_TIEFE, GRUEN
 from pipeline.abenteuer.uferart import gezeichnetes_raster, uferart, weich
 
@@ -58,6 +58,7 @@ class Auftrag:
     wasser: bool
     land: dict[Feld, str] = field(default_factory=dict)  # Landfelder am Rand → Bodenart
     offen: set[Feld] = field(default_factory=set)  # Nachbarfelder ohne Rand
+    rund: Callable[[tuple[float, float]], bool] | None = None  # Ufer nachrunden (Szenenfeld ufer_rund)
     hart: set[Feld] = field(default_factory=set)  # Felder der Fläche, die Kacheln bleiben
     stirn: set[tuple[Feld, Feld]] = field(default_factory=set)  # feste Kanten (Wegende an der Tür)
     nur_umriss: set[Feld] = field(default_factory=set)  # Land für den Umriss, wird nicht bemalt
@@ -347,7 +348,7 @@ def male(bild: Image.Image, auftrag: Auftrag, kachel_aus: Callable[[str], Image.
     }
     if not frei:
         return 0
-    zuege = randzuege(auftrag.felder, auftrag.fest)
+    zuege = randzuege(auftrag.felder, auftrag.fest, auftrag.rund)
     r = ringe(maske(bild.size, zuege, [flaeche(z) for z in zuege]), auftrag.offen)
     lager: dict[str | None, object] = {None: auftrag.innen.load()}
 
@@ -391,4 +392,6 @@ def weiche_raender(
         auftrag.treppen = treppen
         auftrag.vorher = vorher.load() if vorher else None
         gemalt += male(bild, auftrag, kachel_aus)
-    return gemalt + male(bild, wasserauftrag(szene, gezeichnet, kachel_aus), kachel_aus)
+    wasser = wasserauftrag(szene, gezeichnet, kachel_aus)
+    wasser.rund = in_rechtecken(szene.get("ufer_rund"))
+    return gemalt + male(bild, wasser, kachel_aus)

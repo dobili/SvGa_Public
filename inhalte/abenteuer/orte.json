@@ -1723,6 +1723,9 @@
           "zustaende": {
             "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",
             "slickAbschiedGesehen": "karten/riverton-pavillon-perfect-move.json"
+          },
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
           }
         },
         {

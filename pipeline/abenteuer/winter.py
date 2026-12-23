@@ -285,6 +285,10 @@ def winterliche_moebel(
     ``angabe`` (Katalogeintrag): sein ``dach`` in Spielpixeln wird auf die Bildbreite umgerechnet. Warum
     nicht auf die Höhe: Die Blockhütten in Lockport sind höher als ihre Katalogangabe, das Spiel zeigt sie
     unverzerrt; die Vorschau legte den Schnee dort zu tief (Deckungsprüfung 22.12.2026)."""
+    if szene and szene.get("art") == "innen" and jahreszeit(szene):
+        from pipeline.abenteuer.offenehalle import moebel_in_halle  # nutzt diese Datei
+
+        return moebel_in_halle(bild, art)
     rgba = bild.convert("RGBA")
     zeit = jahreszeit(szene) if szene is not None else "winter"
     dach = (angabe or {}).get("dach")

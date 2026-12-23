@@ -68,6 +68,25 @@ def _haelt_fest(eintrag: dict, fluss, knoten: str) -> bool:
     return bool(variablen & _gesetzt_oder_bewacht(fluss, knoten))
 
 
+def _gleiche_bedingung(eintrag: dict, ort: dict, fluss, datei: str, index: int) -> bool:
+    """Hält ``fest_wenn`` die Person genau so lange fest, wie die Sprechenden der Zeile da sind?
+
+    Beispiel (23.12.2026): {rivale} steht nach dem Epilog im Antiquariat (``wenn`` „epilogGesehen und
+    nicht kisteSiebenFertig“), Mr. Okoro hat dieselbe Bedingung als ``fest_wenn`` → ja.
+    """
+    fest = eintrag.get("fest_wenn")
+    if not fest:
+        return False
+    bedingungen = []
+    for f in ort["figuren"]:
+        if not f.get("dialog", "").startswith(f"{datei}."):
+            continue
+        start = _start(fluss, f["dialog"])
+        if start is not None and index in erreichbar(fluss, start):
+            bedingungen.append(f.get("wenn"))
+    return bool(bedingungen) and all(b == fest for b in bedingungen)
+
+
 def schwenkfunde(welt: Welt, dialoge: Dialoge) -> list[Fund]:
     """Funde „schwenk“: Ein fremder Dialog schwenkt auf eine Person, die die Uhr woanders hinstellt."""
     funde = []
@@ -83,7 +102,10 @@ def schwenkfunde(welt: Welt, dialoge: Dialoge) -> list[Fund]:
                     person = _person_zur_figur(welt, ort, name)
                     if not person or index in _eigene_zeilen(welt, fluss, datei, ort, person):
                         continue
-                    if _haelt_fest(welt.ablauf[person], fluss, zeile.knoten):
+                    ablauf = welt.ablauf[person]
+                    if _haelt_fest(ablauf, fluss, zeile.knoten):
+                        continue
+                    if _gleiche_bedingung(ablauf, eintrag, fluss, datei, index):
                         continue
                     text = _text(zeile.text, {})
                     funde.append(Fund("schwenk", person, f"{datei}.{zeile.knoten}", zeile.nummer, text, ort))

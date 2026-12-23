@@ -93,7 +93,7 @@ Das ist von meinem Foto! Da hast du Ketchup am Kinn! #sprecher:juno #stimmung:fr
 {rivale} nickt, steckt das Telefon weg und geht zur Gondel. #sprecher:erzaehler #gehe:victorAnkunft>seilbahnTal
 * [„Der Trainer, der kein Mensch ist.“]
 - Am anderen Ende war ein Mensch. Aber ich glaube, er ist nur der Bote. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
-Die Hütte der Großmeisterin liegt eine Stunde über der Stadt. Mama bleibt unten. #sprecher:erzaehler
+Die Hütte der Großmeisterin liegt am Hang über der Stadt. Mama bleibt unten. #sprecher:erzaehler
 Sie hat mich in neunzehn Zügen geschlagen. Ich will ihr nicht gleich am ersten Tag begegnen. #sprecher:mutter #stimmung:nachdenklich
 -> END
 

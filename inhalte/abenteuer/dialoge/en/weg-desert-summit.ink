@@ -454,7 +454,7 @@ Show that it's enough. #sprecher:zoe #stimmung:laechelt
     -> END
 
 === testteam_gitter_genug ===
-Zoe puts the pieces back in the box. #sprecher:erzaehler
+Zoe puts the pieces back in the box. #sprecher:erzaehler #schwenk:testteamZoe
 Three honest tries. That's enough for us. #sprecher:zoe #stimmung:laechelt
 Go on through. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen

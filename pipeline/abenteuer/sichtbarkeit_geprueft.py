@@ -25,6 +25,17 @@ NACH_PARTIE_MONTAG = (
     "steht dann bei Slick in der Mitte des Pavillons"
 )
 GEPRUEFT: dict[str, str] = {
+    # Aus jeder Lage des Helden im Bild (23.12.2026, sichtbarkeit_anteil.py).
+    "teils_ausser_sicht:bigJoe:ironwood-kantine.mama@ironwood.kantine": (
+        "Beschreibt den freien Platz und eine Gewohnheit von Big Joe; er tut gerade nichts."
+    ),
+    "teils_ausser_sicht:mutter:maple-falls-aussen.einleitung@mapleFalls.aussen": (
+        "Beginn des Spiels: Der Held steht am festen Startfeld neben Mama, nicht an einem Übergang."
+    ),
+    "teils_ausser_sicht:victor:maple-falls-clubraum.victor_trifft@mapleFalls.clubraum": (
+        "{rivale} wartet bis dahin unsichtbar in der Tür, ansprechen kann man nur den Coach; neben "
+        "ihm (15,4) ist das Ziel (13,6) im Bild. Die Prüfung setzt den Helden auch neben {rivale}."
+    ),
     # Seit 23.12.2026 liest die Prüfung auch spätere Sätze und Aufzählungen (sichtbarkeit_namen.py).
     "ausser_sicht:dex:pinewood-camp-aussen.tandem_angebot@pinewoodCamp.aussen": (
         "Nur nachts: Dex und Mae schlafen im Zelt und sind nicht am Feuer (Tagesablauf)."
@@ -111,12 +122,10 @@ GEPRUEFT: dict[str, str] = {
     "ausser_sicht_quer:slick:riverton-pavillon.slick_nach_revanche@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht_quer:slick:riverton-pavillon.slick_unterwegs@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht:mutter:ironwood-kantine.mama_nach_partie@ironwood.kantine": NACH_PARTIE_KANTINE,
-    "ausser_sicht:mutter:ironwood-kantine.heft_satz@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:mutter:ironwood-kantine.mama_karte@ironwood.kantine": NACH_PARTIE_KANTINE,
     "naehe:mutter:ironwood-kantine.mama_karte@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:mutter:ironwood-kantine.mama_alltag@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht_quer:mutter:ironwood-kantine.mama_nach_partie@ironwood.kantine": NACH_PARTIE_KANTINE,
-    "ausser_sicht_quer:mutter:ironwood-kantine.heft_satz@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht_quer:mutter:ironwood-kantine.mama_karte@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht_quer:mutter:ironwood-kantine.mama_alltag@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:victor:maple-falls-clubraum.victor_trifft@mapleFalls.clubraum": (

@@ -39,6 +39,7 @@ class Karte:
     ankunft: set[Feld] = field(default_factory=set)  # wo der Held beim Eingang steht
     uebergaenge: set[str] = field(default_factory=set)  # Namen der Übergänge dieser Karte
     gesperrt: set[Feld] = field(default_factory=set)  # Wände und Möbel der Grundkarte (karten.py)
+    ohne_begleiter: set[str] = field(default_factory=set)  # Begleiter des Orts, die hier eigene Figur sind
 
     def objekte_von(self, sprecher: str) -> list[str]:
         """Objektnamen auf dieser Karte, die einen Sprecher zeigen (``juno`` → ``junoClub``)."""
@@ -119,6 +120,9 @@ def lade_karten(daten: Path = DATEN) -> tuple[dict[str, Karte], list[Einstieg]]:
                 a["name"]
                 for a in ort.get("ausloeser", [])
                 if a.get("art") == "uebergang" and a.get("karte") in (None, karte.kennung)
+            }
+            karte.ohne_begleiter = {
+                b["name"] for b in ort.get("begleiter", []) if karte.kennung in b.get("wenn_karte", {})
             }
             for datei in [angabe["datei"], *(angabe.get("zustaende") or {}).values()]:
                 groesse, objekte = _rohobjekte(daten / datei)

@@ -611,7 +611,7 @@ Die h-Linie ist breiter als die a-Linie. Aber es sind acht. #sprecher:juno #stim
 
 === anleger ===
 {lastkahnFrei:
-    Am Anleger liegt die Ashford Belle, der Kahn aus Lockport. Kapitän Ruben sitzt auf der Kaimauer neben dem Kahn und hebt die Hand. #sprecher:erzaehler
+    Am Anleger liegt die Ashford Belle, der Kahn aus Lockport. Kapitän Ruben steht am Kai neben dem Kahn und hebt die Hand. #sprecher:erzaehler
     Die Fahrt kostet 5 Münzen. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Mit der Ashford Belle nach Lockport (5 Münzen)]
         ~ zahle(5)

@@ -5099,6 +5099,7 @@
       "ort": "desertSprings",
       "kind": false,
       "questorte": ["desertSprings.antiquariat"],
+      "fest_wenn": "epilogGesehen und nicht kisteSiebenFertig",
       "festhalten": "regel1",
       "bloecke": [
         {

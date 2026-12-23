@@ -17,6 +17,9 @@
 // --bis VARIABLE (statt --akt, 19.11.2026): der Stand, sobald diese Dialogvariable wahr ist, etwa
 //   novaBitteGehoert (Crossroads vor Pinewood Camp) oder finaleBesprochen (vor dem Abschied). Im
 //   Stand steht dann der Akt, in dem die Simulation gerade spielt.
+// Einführungshinweise (Befund des Verifizierers, 23.12.2026): Die Simulation tippt die Hinweise
+//   zu Steuerkreuz, Aktion, Tagebuch, Menü und Rennen nie weg; der Stand hakt sie ab (EINFUEHRUNG),
+//   sonst hält ein offener Hinweis im Browser Blickpunkte und Ereignisse an.
 // Ausgabe: JSON mit Variablen, Besitz, Karten, Münzen, Queststand, Karte, besuchten Orten, Runden
 // und Partien der Simulation. Rückgabewert 1, wenn der Aktbeginn im Zeitbudget nicht erreicht wird.
 "use strict";
@@ -33,6 +36,28 @@ const AKTENDE = {
   3: "einladungGesehen",
   4: "endeAkt3Gesehen",
 };
+
+/**
+ * Merker der Einführungshinweise (app/src/abenteuer/oberwelt/steuerhinweise.ts, hinweisvariable):
+ * Ein Spieler ab Akt 2 hat sie alle gesehen. Ohne sie zeigt die App den ersten Hinweis und pausiert
+ * währenddessen die Blickpunkte (Oberwelt.tsx, `ungestoert`).
+ */
+const EINFUEHRUNG = [
+  "hinweisSteuerkreuz",
+  "hinweisAktion",
+  "hinweisTagebuch",
+  "hinweisMenue",
+  "hinweisRennen",
+];
+
+/**
+ * Die Variablen des Stands mit abgehakten Einführungshinweisen (neues Objekt, die Simulation bleibt
+ * unverändert). Beispiel: { endeAkt1Gesehen: true } → dazu hinweisSteuerkreuz … hinweisRennen: true.
+ * Auch für blickstaende.cjs, damit jeder Stand für den Browser dieselben Merker hat.
+ */
+function mitEinfuehrung(vars) {
+  return { ...vars, ...Object.fromEntries(EINFUEHRUNG.map((name) => [name, true])) };
+}
 
 /** Der Akt, in dem die Simulation steht: der letzte, dessen Endvariable schon wahr ist, plus eins. */
 function aktAus(st) {
@@ -76,7 +101,7 @@ function hauptprogramm(liste) {
   }
   const stand = {
     akt: akt || aktAus(st),
-    vars: st.vars,
+    vars: mitEinfuehrung(st.vars),
     besitz: [...st.besitz],
     karten: st.karten,
     muenzen: st.muenzen,
@@ -91,5 +116,7 @@ function hauptprogramm(liste) {
     `${bis ? `Bis ${bis}` : `Akt ${akt}`}: Stand auf ${st.karte}, ${st.staende.length} Quests, ${st.muenzen} Münzen → ${ziel}`,
   );
 }
+
+module.exports = { mitEinfuehrung };
 
 if (require.main === module) hauptprogramm(process.argv.slice(2));

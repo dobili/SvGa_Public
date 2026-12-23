@@ -27,12 +27,22 @@ async function tuer(seite: Page, name: string): Promise<Tuerstand | null> {
   }, name);
 }
 
-/** Hält eine Taste, bis die Tür den erwarteten Rahmen zeigt; dann los. */
+/**
+ * Hält eine Taste, bis die Tür den erwarteten Rahmen zeigt; dann los. Gesehen wird in jedem Bild:
+ * Mit wachsenden Pausen zwischen den Blicken lief der Held unter Last durch die Tür bis ans
+ * Geländer, und sie war schon wieder zu (Lauf vom 23.12.2026).
+ */
 async function laufeBis(seite: Page, taste: string, name: string, rahmen: RegExp): Promise<void> {
   await seite.keyboard.down(taste);
-  await expect
-    .poll(async () => (await tuer(seite, name))?.rahmen ?? "", { timeout: FRIST_MS })
-    .toMatch(rahmen);
+  await seite.waitForFunction(
+    ({ n, muster }) => {
+      const haken = (globalThis as { __tueren?: () => Tuerstand[] }).__tueren;
+      const stand = haken?.().find((t) => t.name === n);
+      return stand !== undefined && new RegExp(muster).test(stand.rahmen);
+    },
+    { n: name, muster: rahmen.source },
+    { polling: "raf", timeout: FRIST_MS },
+  );
   await seite.keyboard.up(taste);
 }
 

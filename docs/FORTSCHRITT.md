@@ -3,6 +3,7 @@ ankommende Fahrzeuge und kürzere Ankünfte (S4: fahrzeugkamera mit ankunft-daue
 repariert), Fensterlicht in Ironwood und Lockport, dunkle Scheiben innen bei Nacht (fenster-haeuser-2,
 fenster-innen-2), Nachtleben Akt 1 (S2: nachtleben-probe mit textreste-0422 und naehe-0422), Wärterhaus im Epilog
 und mitgenommene Dinge verschwinden (S3: veraenderungen-0422). Privat: entwurf-0422, auf main.
+Volle Prüfung grün, Simulation Startwerte 1 bis 3 ohne Meldung, alle Urteile „besser“ (Teile 74 und 78 bis 84).
 Folgt in 0.4.23: nachtleben-akt2, textreste-0423 (S2), Paketladen mit Zeitgrenze und „Erneut versuchen“ (S4), Fähre
 sd12BrettGerahmt (S3). Danach Nachtleben Akte 3 und 4, A5 Paket 3 bis A10, Prüfer zusammenlegen.
 

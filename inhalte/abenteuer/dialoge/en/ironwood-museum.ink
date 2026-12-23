@@ -178,13 +178,13 @@ Longer. #sprecher:ambrose #stimmung:still
 
 === fund_glasfunke ===
 {glasfunkeGefunden:
-    Nothing lies in front of the display case anymore. Inside, only old tickets. #sprecher:erzaehler
+    There's nothing on top of the display case anymore. Inside, only old tickets. #sprecher:erzaehler
     -> END
 }
 // Plausibility act 2 (11.12.2026): a keeper gives nothing away from the collection; the splinter
-// lies on the floor in front of the display case.
-Something sparkles on the floor in front of a display case: a small splinter of glass, cut like a gem. A spark of glass. #sprecher:erzaehler
-Mr. Teague nods: “Take it. It's not part of the collection, a visitor must have dropped it.” #sprecher:erzaehler #schwenk:teague
+// lies on top of the display case (S3, 23.12.2026).
+Something sparkles on top of a display case: a small splinter of glass, cut like a gem. A spark of glass. #sprecher:erzaehler
+Mr. Teague nods: “Take it. It's not part of the collection, a visitor must have left it there.” #sprecher:erzaehler #schwenk:teague
 ~ gibFund("glasfunke")
 // Erst hier (23.12.2026): Die Variable nimmt den Funken auf der Karte aus dem Schaukasten.
 ~ glasfunkeGefunden = true

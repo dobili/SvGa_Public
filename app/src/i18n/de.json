@@ -32,6 +32,8 @@
   "abenteuer.schriftzug.hinten": "fare",
   "abenteuer.einleitung": "Reise von Stadt zu Stadt. Lerne Schach mit Ambrose, einem alten Meister. Fordere die Schachclubs heraus.",
   "abenteuer.laden": "Spiel herunterladen",
+  "abenteuer.erneut": "Erneut versuchen",
+  "abenteuer.bisherige": "Mit der vorhandenen Fassung weiterspielen",
   "abenteuer.groesse": "Das Spiel muss einmal heruntergeladen werden: etwa {mb} MB, mit Maia für menschlich spielende Gegner. Spielen kannst du schon nach dem ersten Teil; Geräusche und Maia laden danach im Hintergrund. Am besten im WLAN.",
   "abenteuer.groesseUnbekannt": "Das Spiel muss einmal heruntergeladen werden. Das sind viele Daten, am besten im WLAN.",
   "abenteuer.speichertSelbst": "Dein Spiel wird von selbst gespeichert.",

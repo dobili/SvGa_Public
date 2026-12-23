@@ -58,7 +58,7 @@ VAR pokalregalGesehen = false
 // Kapitel 27 (Roman): Mama kommt in die Kantine, Big Joe hält sie fest.
 VAR mamaInKantine = false
 // kaufGesehen setzt ironwood-aussen.ink (Szene 49, der Kauf). Danach zeigt die Karte das Logo über
-// der Schachecke und den Karton mit den Pokalen an der Tür; die Texte folgen dem.
+// der Schachecke, und die Pokale sind fort (S3, 23.12.2026); die Texte folgen dem.
 VAR kaufGesehen = false
 VAR morgenNachFeier = false
 // Gutachten L1.3: Wer die Feier ablehnt, bekommt sie nicht noch einmal angeboten.
@@ -86,7 +86,7 @@ VAR amplatz = true
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
 - kaufGesehen:
-    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür stehen noch drei Kartons, zugeklebt. #sprecher:erzaehler
+    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür steht noch ein offener Karton. Er ist leer. #sprecher:erzaehler
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
@@ -273,7 +273,7 @@ Big Joe lacht so laut, dass die Fenster klirren. #sprecher:erzaehler
 // fort (orte.json, wenn); Big Joe holt die letzten Kisten, bis er in Akt 4 nach Crossroads fährt.
 // Das Stahlbrett steht seit dem Kauf in seiner Garage (ironwood-aussen.kauf).
 === big_joe_nach_kauf ===
-Big Joe sitzt auf einem Stuhl zwischen den Kartons und reißt Klebeband ab. Das Geräusch hallt durch den leeren Raum. #sprecher:erzaehler
+Big Joe steht zwischen den Kartons und reißt Klebeband ab. Das Geräusch hallt durch den leeren Raum. #sprecher:erzaehler
 {~Die Garage ist eng, Kumpel, aber sie gehört uns. Hier hole ich nur noch, was uns gehört.|Dreißig Jahre, Kumpel. Und die Kisten sind in zwei Stunden gepackt.|Laurie hat gesagt, sie hilft beim Streichen. Die Garage kriegt Grün, wie die Blumenkästen bei Ruth.} #sprecher:bigJoe #stimmung:nachdenklich
 + {mamaSpielt and not feierGesehen} [„Wird noch gefeiert?“]
     // Wer die Feier abgelehnt hat, kann sie nachholen (Nebenquest ironwood.feier), jetzt in der Garage.

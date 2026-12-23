@@ -2,8 +2,8 @@
  * Weltdaten der Oberwelt: Laden von Spieldaten, Karte und Bildern für eine Karte des Spielstands,
  * dazu die Deutung der Tiled-Objekte über orte.json (Auslöser je Karte, Figuren, Aktionsknopf).
  *
- * Rolle im Gesamtbild: Hilfen für oberwelt/Oberwelt.tsx; Platzhalterbilder bis zur Grafik (A10).
- * Abhängigkeiten: paket/paketlader.ts, daten/laden.ts, oberwelt/szene.ts (Treffer), texte/texte.ts.
+ * Rolle im Gesamtbild: Hilfen für oberwelt/Oberwelt.tsx. Abhängigkeiten: paket/paketlader.ts,
+ * daten/laden.ts, oberwelt/szene.ts (Treffer), texte/texte.ts.
  * Beispiel: `ausloeserFuer(ort, "mapleFalls.clubraum", "schule")` liefert den Eintrag mit
  * `karte: "mapleFalls.clubraum"` (Rückweg nach draußen), auf der Außenkarte den Eintrag ohne Karte.
  */
@@ -21,6 +21,7 @@ import { liesBelebung, statistenbild, statistenportraet, statistensatz } from ".
 import type { SprechblasenInhalt } from "./Sprechblase";
 import { ohneAbwesende } from "../regeln/abwesenheit";
 import { dingbedingungen, ohneFigurenNachBedingung } from "../regeln/figurbedingung";
+import { anwesende } from "./statistenzeiten";
 import { mitBraucht } from "../regeln/brauchtfigur";
 import { wennMitVorbei } from "../regeln/vorbeilauf";
 import {
@@ -250,7 +251,6 @@ export async function ladeWelt(
     begleitendeObjekte(fund.ort, begleiter, vorher),
   );
   const karte = gesperrt.karte;
-  const da = [...figurennamen(karte), ...begleiter];
   const spriteVon = (name: string) => spriteZu(daten.orte, fund.ort, name);
   const standbildindex = await ladeStandbildindex();
   const gefolgebilder = await begleiterbilderFuer(daten.orte, begleiter);
@@ -269,7 +269,7 @@ export async function ladeWelt(
   return {
     kennung: kartenkennung,
     daten,
-    ort: mitBraucht(fund.ort, kartenkennung, da, variablen),
+    ort: mitBraucht(fund.ort, kartenkennung, anwesende(karte, stunde, begleiter), variablen),
     innen: fund.karte.innen,
     erinnerung,
     karte,

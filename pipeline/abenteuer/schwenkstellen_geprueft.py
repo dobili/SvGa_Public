@@ -146,7 +146,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-aussen:Du stehst an der Haltestelle", "ironwood-aussen:Graham Hale telefoniert am",
         "ironwood-aussen:Graham Hale dreht sich zu", "ironwood-kantine:{~Der Ofen in der Ecke",
         "ironwood-kantine:Er stellt sich als Big Joe", "ironwood-kantine:Big Joe hat Ringe unter den",
-        "ironwood-kantine:Big Joe steckt dir die", "ironwood-kantine:Big Joe sitzt auf einem Stuhl",
+        "ironwood-kantine:Big Joe steckt dir die", "ironwood-kantine:Big Joe steht zwischen den Kartons",
         "ironwood-kantine:Big Joe zieht einen", "ironwood-kantine:{kaufGesehen:Big Joe holt",
         "ironwood-museum:Über der Tür ein handgemaltes", "ironwood-museum:Mr. Teague ist da. Achtzig,",
         "ironwood-museum:Die Postsäcke liegen in der",

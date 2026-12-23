@@ -16,7 +16,8 @@ from pipeline.abenteuer.ton import lautheit as L  # noqa: E402
 
 SEKUNDEN = 20
 HZ = 440.0
-PRIVAT = Path(__file__).resolve().parents[2].parent / "schach-abenteuer-inhalte"
+DANEBEN = Path(__file__).resolve().parents[2].parent / "schach-abenteuer-inhalte"
+PRIVAT = Path(os.environ.get("SVGA_PRIVAT") or DANEBEN)
 PROBE = PRIVAT / "hoerprobe" / "ortsthemen"
 # Probestücke, die keine Schleifen sind (Demos): nur Spitze und Ausreißer zählen.
 EINMAL = {"mapleFalls.allein.m4a"}

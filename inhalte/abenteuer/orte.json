@@ -502,7 +502,8 @@
           "name": "kiosk",
           "art": "gegenstand",
           "karte": "mapleFalls.park",
-          "dialog": "maple-falls-park.kiosk"
+          "dialog": "maple-falls-park.kiosk",
+          "braucht": "patel"
         },
         {
           "name": "dinerTuer",
@@ -919,7 +920,8 @@
           "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen",
           "auftritt": {
             "wartet": "nicht teamAngekommen"
-          }
+          },
+          "nachtszene": "nachtImLesesaal und nicht teamAngekommen"
         },
         {
           "kennung": "cedarCreek.samCedar",
@@ -929,7 +931,8 @@
           "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen",
           "auftritt": {
             "wartet": "nicht teamAngekommen"
-          }
+          },
+          "nachtszene": "nachtImLesesaal und nicht teamAngekommen"
         },
         {
           "kennung": "cedarCreek.coachBibliothek",
@@ -1123,7 +1126,9 @@
         {
           "name": "karton1858",
           "art": "gegenstand",
-          "dialog": "cedar-creek-archiv.karton"
+          "dialog": "cedar-creek-archiv.karton",
+          "braucht": "okaforArchiv",
+          "braucht_wenn": "okaforGetroffen und nicht archivGeordnet und (nadelCedarCreek == 0 oder ordnenAngeboten)"
         },
         {
           "name": "programmheft",
@@ -1495,7 +1500,9 @@
           "name": "ereignisFlohmarkt",
           "karte": "wegMapleCedar.landstrasse",
           "art": "dialog",
-          "dialog": "weg-maple-cedar.ereignis_flohmarkt"
+          "dialog": "weg-maple-cedar.ereignis_flohmarkt",
+          "braucht": "odette",
+          "braucht_wenn": "nadelMapleFalls >= 1 und nicht endeAkt1Gesehen"
         },
         {
           "name": "seite00",
@@ -1517,7 +1524,9 @@
         {
           "name": "faehrstein",
           "art": "gegenstand",
-          "dialog": "weg-maple-cedar.faehrstein"
+          "dialog": "weg-maple-cedar.faehrstein",
+          "braucht": "angler",
+          "braucht_wenn": "nicht faehrsteinGesehen und nicht abschiedGesehen"
         },
         {
           "name": "holztor",
@@ -1980,7 +1989,8 @@
           "gegner": "riverton.bullyZane",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
+          "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.dante",
@@ -1990,7 +2000,8 @@
           "gegner": "riverton.bullyDante",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0"
+          "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.jojo",
@@ -2000,7 +2011,8 @@
           "gegner": "riverton.bullyJojo",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0"
+          "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.ruben",
@@ -2135,7 +2147,9 @@
         {
           "name": "fundZeitungsausschnitt",
           "art": "gegenstand",
-          "dialog": "riverton-bahnhofshalle.fund_zeitungsausschnitt"
+          "dialog": "riverton-bahnhofshalle.fund_zeitungsausschnitt",
+          "braucht": "pops",
+          "braucht_wenn": "nicht odumAufgabeBestanden"
         },
         {
           "name": "fundTaubenfeder",
@@ -2169,7 +2183,9 @@
         {
           "name": "anlegerSchild",
           "art": "gegenstand",
-          "dialog": "riverton-aussen.anleger_schild"
+          "dialog": "riverton-aussen.anleger_schild",
+          "braucht": "ruben",
+          "braucht_wenn": "lastkahnFrei"
         },
         {
           "name": "pegelhausTuer",
@@ -2577,7 +2593,8 @@
           "name": "figur.henrik.name",
           "sprite": "figuren/henrik.png",
           "dialog": "lockport-aussen.henriks_boot",
-          "wenn": "lockportTaueBestanden und nicht taueErledigt"
+          "wenn": "lockportTaueBestanden und nicht taueErledigt",
+          "nachtszene": true
         }
       ],
       "ausloeser": [
@@ -2657,13 +2674,16 @@
           "karte": "lockport.gasthaus",
           "art": "dialog",
           "dialog": "lockport-gasthaus.henrik",
-          "aktion": "sprechen"
+          "aktion": "sprechen",
+          "braucht": "henrik"
         },
         {
           "name": "fundKegel",
           "karte": "lockport.gasthaus",
           "art": "gegenstand",
-          "dialog": "lockport-gasthaus.fund_kegel"
+          "dialog": "lockport-gasthaus.fund_kegel",
+          "braucht": "henrik",
+          "braucht_wenn": "nicht kegelKerbeGefunden"
         },
         {
           "name": "kegelbahn",

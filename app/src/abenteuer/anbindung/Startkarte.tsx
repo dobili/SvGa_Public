@@ -53,6 +53,7 @@ export function Startkarte({
   figur,
   beiFigur,
   beiLaden,
+  beiBisheriger,
   beiStart,
   beiZurueck,
 }: {
@@ -70,6 +71,8 @@ export function Startkarte({
   figur: Heldfigur;
   beiFigur: (figur: Heldfigur) => void;
   beiLaden: () => void;
+  /** Weiter mit dem älteren Paket, wenn das Laden der neuen Fassung scheiterte. */
+  beiBisheriger: () => void;
   beiStart: () => void;
   /** Zurück ins Hauptmenü (Neues Spiel, wenn es schon Spielstände gibt); fehlt sonst. */
   beiZurueck?: () => void;
@@ -123,7 +126,19 @@ export function Startkarte({
           onClick={beiLaden}
           disabled={laedt}
         >
-          {laedt ? t("abenteuer.laedt", { mb: mbText(zustand.gesamt) }) : t("abenteuer.laden")}
+          {laedt
+            ? t("abenteuer.laedt", { mb: mbText(zustand.gesamt) })
+            : t(zustand.art === "fehler" ? "abenteuer.erneut" : "abenteuer.laden")}
+        </button>
+      )}
+      {zustand.art === "fehler" && zustand.bisher && (
+        <button
+          type="button"
+          className="knopf-zweit"
+          data-testid="abenteuer-bisherige"
+          onClick={beiBisheriger}
+        >
+          {t("abenteuer.bisherige")}
         </button>
       )}
       {beiZurueck && (

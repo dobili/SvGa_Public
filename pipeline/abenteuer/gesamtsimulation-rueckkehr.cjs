@@ -252,7 +252,7 @@ function nachholen(welt, st, frist, h) {
       () => false,
     );
   }
-  geholt.push(...arbeitszeitenNachholen(welt, st, frist, { hin, bleibe, h }));
+  geholt.push(...arbeitszeitenNachholen(welt, st, frist, { hin, h }));
   st.zielOrte = null;
   st.zuFuss = false;
   return geholt;

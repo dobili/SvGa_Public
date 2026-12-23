@@ -51,7 +51,8 @@ Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt
 She'll be cross with me. Let her. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,10>nebenbei #schwenk:omaRuth
 Mom's old room, right next to the kitchen. From back then you only remember the hot chocolate, not this door. #sprecher:erzaehler #gehe:held>10,10 #schwenk:held
 A narrow bed with a purple blanket, a desk, a wardrobe. All still there. #sprecher:erzaehler
-Grandma Ruth takes a photo out of the desk drawer: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
+// Bild und Satz (Hauptchat, 23.12.2026): Das Bild zeigt das Foto gerahmt an der Wand, nicht in der Schublade.
+Grandma Ruth points at a framed photo on the wall, then takes it down and hands it to you: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
 “State Youth Championship 2001. Final. Laura M., Steelworkers' Club Ironwood.” #sprecher:erzaehler
 ~ gibFund("foto2001")
 She looks so sure of herself. #sprecher:erzaehler #bild:aus #pause

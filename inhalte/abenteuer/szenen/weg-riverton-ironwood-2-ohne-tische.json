@@ -1453,7 +1453,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [2, 9],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1463,7 +1463,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [8, 44],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1473,7 +1473,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [12, 4],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1539,7 +1539,7 @@
       "feld": [2, 50]
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [14, 70],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1549,7 +1549,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [13, 90],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1559,7 +1559,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [32, 70],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1569,7 +1569,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [32, 100],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },

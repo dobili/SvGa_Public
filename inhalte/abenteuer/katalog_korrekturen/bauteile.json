@@ -9354,7 +9354,7 @@
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
-    "uebernommen_von": "sd6Steuerhaus"
+    "uebernommen_von": "sd6Kontrollkabine"
   },
   "iw8SchuppenRot": {
     "bauteile": [
@@ -21310,7 +21310,7 @@
         "hinweis": "drei Schaltkästen"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie sd6Steuerhaus, von Hand geprüft)"
+    "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie sd6Kontrollkabine, von Hand geprüft)"
   },
   "sb8LadenBimbum": {
     "bauteile": [
@@ -23104,7 +23104,7 @@
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
   },
-  "sd6Steuerhaus": {
+  "sd6Kontrollkabine": {
     "bauteile": [
       {
         "typ": "dach",

@@ -1535,7 +1535,7 @@
     },
     {
       "kennung": "wegCedarRiverton",
-      "nachtszenen": false,
+      "nachtszenen": "endeAkt1Gesehen und nicht testteamWaldDurch und nicht ankunftRivertonGesehen",
       "begleiter": [
         {
           "name": "juno",

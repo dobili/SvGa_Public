@@ -4801,6 +4801,7 @@
       ]
     },
     "nova": {
+      "kind": true,
       "orte": ["capitalArena", "crossroads", "riverton", "siliconBay"],
       "folgt_geschichte": true,
       "questorte": ["crossroads.raststaette"],
@@ -6321,6 +6322,7 @@
       "fest_wenn": "nicht glasfunkeGefunden"
     },
     "testteamBenji": {
+      "kind": true,
       "orte": [
         "capitalArena",
         "wegCedarRiverton",
@@ -6330,6 +6332,7 @@
       "folgt_geschichte": true
     },
     "testteamImani": {
+      "kind": true,
       "orte": [
         "capitalArena",
         "wegCedarRiverton",
@@ -6339,6 +6342,7 @@
       "folgt_geschichte": true
     },
     "testteamZoe": {
+      "kind": true,
       "orte": [
         "capitalArena",
         "wegCedarRiverton",
@@ -6644,6 +6648,7 @@
       "fest_wenn": "nicht aussageGesehen oder nicht nachspielregelGesagt"
     },
     "victor": {
+      "kind": true,
       "orte": [
         "capitalArena",
         "cedarCreek",

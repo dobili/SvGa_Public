@@ -17,6 +17,7 @@ import { erzeugeTieranimationen, gangname } from "./schwimmbilder";
 import { sitzlageAuf, sitzsperre, type Sitzlage } from "./sitzplatz";
 import { legeSitzausschnitt } from "./vordergrund";
 import { sperreAus, Tierweg } from "./tierweg";
+import { koerperflaeche, sperrtInSchar } from "./grosstiere";
 import { inDerEnge } from "./heldkoerper";
 import { scharplaetze, type Freiabfrage } from "./scharwahl";
 import Phaser from "phaser";
@@ -227,11 +228,9 @@ export class Belebungsschicht {
       }
       sprite.setScale(massstabFuer(art, tier.massstab));
       streueTierbild(sprite, v.name, i, v.verhalten === "schwimmen"); // locker, kein Raster
-      // Das erste Tier einer Schar hält den Helden auf (belebungsbewegung.ts, haeltAuf); die
-      // übrigen stehen locker darum und bleiben durchlässig, damit eine Schar keinen Weg zustellt.
-      const sperre = i === 0 && haeltAuf(v) ? this.neueSperre() : null;
+      // Von kleinen Tieren sperrt nur das erste der Schar, von großen jedes (grosstiere.ts).
+      const sperre = sperrtInSchar(v, i) && haeltAuf(v) ? this.neueSperre() : null;
       const ruht = i === 0 ? this.ruheplatz(v) : null;
-      // Schwimmer bleiben auf ihrem Weg im Wasser (tiere.ts, scharplatz).
       this.fuegeHinzu(platz, sprite, bogen, sperre, {
         tier,
         ...(ruht ? { tiefe: ruht.tiefe } : {}),
@@ -241,8 +240,7 @@ export class Belebungsschicht {
 
   /**
    * Ein Tier, das auf einem Sitzmöbel sitzt oder schläft (Katze auf dem Sessel): liegt knapp über dem
-   * Möbel, und dessen vorderer Teil liegt über ihm (vordergrund.ts, Auftrag des Haupt-Chats,
-   * 23.11.2026). Ausgabe: die Lage auf dem Möbel, sonst null.
+   * Möbel, dessen vorderer Teil über ihm (vordergrund.ts). Ausgabe: Lage auf dem Möbel, sonst null.
    */
   private ruheplatz(v: Belebung): Sitzlage | null {
     if (v.verhalten !== "sitzen" && v.verhalten !== "schlafen") return null;
@@ -278,9 +276,9 @@ export class Belebungsschicht {
     this.zeige(d);
   }
 
-  /** Die Sperrflächen der Statisten, für den Zusammenstoß mit dem Helden. */
+  /** Sperrflächen der Statisten und Tiere. */
   sperren(): Phaser.GameObjects.Rectangle[] {
-    return this.darsteller.flatMap((d) => (d.sperre ? [d.sperre] : []));
+    return this.darsteller.flatMap((d) => d.sperre ?? []);
   }
   /** Lebendschach (lebendschachschicht.ts): Kinder nach Namensanfang; `ruhe` blendet sie aus. */
   kinder(praefix: string): { readonly name: string; readonly bogen: string }[] {
@@ -321,7 +319,8 @@ export class Belebungsschicht {
         py > sicht.y - RAND * k &&
         py < sicht.bottom + RAND * k;
       const ruht = this.ruhende.has(d.v.name);
-      if (nah && !ruht && !belebungStill()) schritt(d.b, d.v, dt, umgebung);
+      if (nah && !ruht && !belebungStill())
+        schritt(d.b, d.v, dt, this.tierweg.umgebungFuer(d, umgebung));
       const fort = d.b.fort !== undefined; // „durch“: hinausgegangen, bis sie wiederkommt (laufweg.ts)
       d.sprite.setVisible(nah && !ruht && !fort);
       if ((ruht || fort) && d.sperre?.body instanceof Phaser.Physics.Arcade.StaticBody)
@@ -385,7 +384,7 @@ export class Belebungsschicht {
     const k = this.kachel;
     // In einer Enge (heldkoerper.ts, inDerEnge) sperrt sie ihre ganze Kachel, sonst den Fußstreifen.
     const eng = this.frei ? inDerEnge(this.frei, Math.round(d.b.x), Math.round(d.b.y)) : false;
-    const f = sitzsperre(d.versatz?.dx ?? 0, d.versatz?.dy ?? 0, !eng);
+    const f = koerperflaeche(d.v, d.b, sitzsperre(d.versatz?.dx ?? 0, d.versatz?.dy ?? 0, !eng));
     const inKacheln = { x: f.x / k, y: f.y / k, breite: f.breite / k, hoehe: f.hoehe / k };
     const an = sperreAn(held, d.b.x, d.b.y, inKacheln) && !sperreAus(d.v, d.b); // eingeklemmt, im Flug
     const { x: mx, y: my } = statistenpunkt(d, this.lagen.punkt, k); // wie das Bild (zeige)

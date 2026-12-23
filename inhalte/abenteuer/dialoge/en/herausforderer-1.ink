@@ -498,7 +498,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-{amplatz:By the roadside stands an older woman with long white hair, looking along the road.|An older woman with long white hair sits on a bench, looking along the path.} #sprecher:erzaehler
+{amplatz:By the roadside stands a woman with long white hair, looking along the road.|A woman with long white hair sits on a bench, looking along the path.} #sprecher:erzaehler
 Hi! I'm Clara. I go hiking, and my queen hikes with me. #sprecher:botClara #stimmung:laechelt
 Most of the time she sets off on move two, out into the open. #sprecher:botClara #stimmung:laechelt
 Usually something gets lost along the way. My friend Ronja down by the river thinks that's reckless. #sprecher:botClara #stimmung:laechelt

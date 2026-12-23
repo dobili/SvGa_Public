@@ -1,13 +1,22 @@
 """Tests zu pipeline/abenteuer/bildpruefung.py: fehlende, ungenutzte und falsch geformte Bilder
 der Großansicht (#bild) und der Fundbilder, mit erfundenen Dialogen und Bildern."""
 
+import os
 from pathlib import Path
 
 import pytest
 
 Image = pytest.importorskip("PIL.Image")  # Pillow fehlt in Actions
 
-from pipeline.abenteuer.bildpruefung import bericht, dateiname, pruefe  # noqa: E402
+from pipeline.abenteuer.bildpruefung import (  # noqa: E402
+    bericht,
+    dateiname,
+    fassungsfehler,
+    grundname,
+    pruefe,
+)
+
+PRIVAT = Path(os.environ.get("SVGA_PRIVAT", "/gibt/es/nicht"))
 
 
 def lege_bild(ordner: Path, name: str, mass: tuple[int, int]) -> None:
@@ -73,3 +82,24 @@ def test_sprachfassung_zaehlt_zum_grundbild(tmp_path: Path) -> None:
     lage = pruefe(privat, dialoge, (daten,))
     assert "sternen-himmel.en" not in lage.ungenutzt
     assert "alt.en" in lage.ungenutzt
+
+
+def test_heldenfassung_zaehlt_zum_grundbild() -> None:
+    assert grundname("bus.heldin") == grundname("bus.held.en") == grundname("bus.en") == "bus"
+
+
+def test_fassungen_brauchen_grundbild_und_gegenstueck() -> None:
+    assert fassungsfehler({"bus", "bus.held", "bus.heldin", "brief", "brief.en"}) == []
+    assert fassungsfehler({"bus", "bus.held"}) == ["bus: Fassung heldin fehlt"]
+    assert fassungsfehler({"bus.held", "bus.heldin"}) == ["bus: Grundbild fehlt"]
+    # Ein Bild mit Schrift: Die Heldenfassung geht der Sprachfassung vor, sie muss es je Sprache geben.
+    assert fassungsfehler({"buch", "buch.en", "buch.held", "buch.heldin"}) == [
+        "buch: Fassung held.en fehlt",
+        "buch: Fassung heldin.en fehlt",
+    ]
+
+
+@pytest.mark.skipif(not PRIVAT.is_dir(), reason="private Bilder fehlen (SVGA_PRIVAT)")
+def test_jede_fassung_im_paket_hat_ihr_grundbild() -> None:
+    namen = {datei.stem for datei in (PRIVAT / "spiel" / "bilder").glob("*.webp")}
+    assert fassungsfehler(namen) == []

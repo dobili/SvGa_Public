@@ -4,6 +4,20 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Szenenbilder als Held und als Heldin (23.12.2026)
+
+Zusage des Autors (23.12.2026): Szenenbilder, auf denen das Kind zu sehen ist, zeigen die gewählte
+Figur (rotbraunes Haar, grüne Jacke, die Heldin mit Pferdeschwanz) statt eines Jungen im blauen
+Kapuzenpulli. Dabei sind auch andere Figuren berichtigt, die nicht zu Porträt und Spielfigur passten.
+
+- Neben `bilder/<name>.webp` liegen `<name>.held.webp` und `<name>.heldin.webp`, mit Schrift dazu
+  `<name>.held.en.webp`. Die App nimmt die genaueste Fassung und fällt auf das Grundbild zurück
+  (dialog/bildsprache.ts).
+- Im Hintergrund lädt nur die Fassung der gewählten Figur; das Grundbild lädt dann nicht mit
+  (Feld `ersetzt` im Verzeichnis). Ein Leser lädt also nicht mehr Bilder als vorher.
+- Die Bildprüfung verlangt zu jeder Fassung das Grundbild und das Gegenstück
+  (pipeline/abenteuer/bildpruefung.py, Dauertest mit SVGA_PRIVAT).
+
 ## Zeitklasse der Wertung nach genutzter Bedenkzeit (8.12.2026)
 
 Wunsch des Autors (8.12.2026): Wer Klassisch einstellt und nach drei Minuten fertig ist, hat

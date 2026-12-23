@@ -38,7 +38,7 @@ There's no signal, the internet doesn't make it across the water. We don't miss 
 === old_pete ===
 {not amplatz: -> old_pete_unterwegs}
 {netzeBestanden:
-    The net holds again. I put the driftwood rook on the rack for you. #sprecher:oldPete #stimmung:laechelt
+    The net holds again. I tucked the driftwood rook into the mesh for you. #sprecher:oldPete #stimmung:laechelt
     -> END
 }
 {peteGetroffen: -> old_pete_netze}
@@ -59,7 +59,7 @@ Help me look: where's the hole? Which piece is hanging? #sprecher:oldPete #stimm
 
 === netze ===
 {netzeBestanden:
-    The net is mended. Old Pete has laid a little driftwood rook beside it. #sprecher:erzaehler
+    The net is mended. Tucked into the mesh is a little driftwood rook, for you. #sprecher:erzaehler
     ~ gibFund("treibholzTurm")
     -> END
 }

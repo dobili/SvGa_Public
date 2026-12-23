@@ -58,7 +58,7 @@ VAR pokalregalGesehen = false
 // Kapitel 27 (Roman): Mama kommt in die Kantine, Big Joe hält sie fest.
 VAR mamaInKantine = false
 // kaufGesehen setzt ironwood-aussen.ink (Szene 49, der Kauf). Danach zeigt die Karte das Logo über
-// der Schachecke und den Karton mit den Pokalen an der Tür; die Texte folgen dem.
+// der Schachecke, und die Pokale sind fort (S3, 23.12.2026); die Texte folgen dem.
 VAR kaufGesehen = false
 VAR morgenNachFeier = false
 // Gutachten L1.3: Wer die Feier ablehnt, bekommt sie nicht noch einmal angeboten.
@@ -86,7 +86,7 @@ VAR amplatz = true
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
 - kaufGesehen:
-    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür stehen noch drei Kartons, zugeklebt. #sprecher:erzaehler
+    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür steht noch ein offener Karton. Er ist leer. #sprecher:erzaehler
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):

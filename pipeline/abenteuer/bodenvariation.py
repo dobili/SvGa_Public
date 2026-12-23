@@ -270,7 +270,9 @@ def variiere(szene: dict, grund: Image.Image, gezeichnet: dict, materialien: dic
     boeden = materialien["boeden"]
     bild = grund.copy()
     gullys = _kachelweise(szene, bild, gezeichnet, boeden, kachel_aus)
-    glatt = {(x + i, y + j) for x, y, b, h in szene.get("boden_glatt", []) for i in range(b) for j in range(h)}
+    glatt = {
+        (x + i, y + j) for x, y, b, h in szene.get("boden_glatt", []) for i in range(b) for j in range(h)
+    }
     je_boden: dict[str, dict] = {}
     for ort, (name, feld) in gezeichnet.items():
         if ort not in gullys and ort not in glatt and boeden.get(name, {}).get("variation"):

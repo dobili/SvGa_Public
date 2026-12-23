@@ -57,12 +57,13 @@ def test_nachrunden_wirkt_nur_im_rechteck_und_hoechstens_bis_zur_schranke():
     neu = rz.nachgerundet(glatt, zug, drin)
     assert all(n == g for n, g, h in zip(neu, glatt, zug[0], strict=True) if not drin(h))
     assert any(n != g for n, g in zip(neu, glatt, strict=True))
-    assert all(math.dist(n, h) <= rz.RUND_AUSSCHLAG + 1e-6 for n, h in zip(neu, zug[0], strict=True) if drin(h))
+    weiten = [math.dist(n, h) for n, h in zip(neu, zug[0], strict=True) if drin(h)]
+    assert max(weiten) <= rz.RUND_AUSSCHLAG + 1e-6
     assert rz.in_rechtecken(None) is None
 
 
 def test_ufer_der_szenen_ohne_ecken():
-    """Jede Stelle aus ``ufer_rund``: vorher eine Ecke, nachher höchstens ``KNICK_HOECHSTENS`` Grad."""
+    """Jede Stelle aus ``ufer_rund``: vorher eine Ecke, nachher keine über ``KNICK_HOECHSTENS``."""
     szenen = _mit("ufer_rund")
     assert {"cedar-creek-aussen", "cedar-creek-aussen-samstag", "weg-cedar-riverton-zedernwald"} <= set(szenen)
     for name, szene in szenen.items():
@@ -73,7 +74,7 @@ def test_ufer_der_szenen_ohne_ecken():
 
 
 def test_rechtecke_liegen_auf_der_karte():
-    """``ufer_rund`` und ``boden_glatt``: innerhalb der Karte; geglättet wird nur Boden (oder der Kartenrand)."""
+    """``ufer_rund`` und ``boden_glatt``: auf der Karte; geglättet wird nur Boden (oder Kartenrand)."""
     for feld in ("ufer_rund", "boden_glatt"):
         for name, szene in _mit(feld).items():
             zeilen = raster(szene)

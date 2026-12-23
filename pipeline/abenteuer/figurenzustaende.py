@@ -141,9 +141,9 @@ def _aus_ink(daten: Path, bilder: dict[str, str], bedarf: dict[str, Bedarf]) -> 
 
 def _aus_ablaeufen(daten: Path, bilder: dict[str, str], katalog: dict, bedarf: dict[str, Bedarf]) -> None:
     """Sitzende und Liegende der Tagesabläufe (figurenzustaende_ablauf.py)."""
-    karten = A.szenen_je_karte(lade_orte(daten))
+    orte = lade_orte(daten)
     for person, ort, block in A.bloecke(daten):
-        szene = karten.get(block.get("karte", ""))
+        szene = A.szene_der_person(person, block.get("karte", ""), orte)
         bild = A.bild_der_person(person, ort, bilder)
         if not szene or not bild:
             continue

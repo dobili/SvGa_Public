@@ -1,10 +1,11 @@
 /**
  * Kampfmusik in der Partie (ton/usePartiemusik.ts, Befund des Autors 10.12.2026): Während der
  * Partie will die Tonregie das Kampfthema spielen, nicht Stille; auf der Karte vorher das Ortsthema.
- * Aufbau wie abenteuer-vorauszug.spec.ts (Clubkampf gegen Coach Delgado in Maple Falls). Gemessen
+ * Aufbau wie abenteuer-vorauszug.spec.ts (Clubkampf gegen Coach Delgado in Maple Falls).
+ * Dazu die Rückkehr aus Partie und Rätsel ohne Stille dazwischen (23.12.2026). Gemessen
  * wird über den Tonmesser (`soll`: was die Lage spielen will, auch ohne hörbaren Ton im Testbrowser).
  */
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
   BEREIT_FUER_CLUBKAMPF,
   EINLEITUNG_GESEHEN,
@@ -34,11 +35,8 @@ function sollMusik(): string | null {
   return messer?.().soll ?? null;
 }
 
-test("Kampfmusik: in der Partie das Kampfthema statt Stille", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "Partie mit Engine, wie die Zeithinweise nur in Chromium");
-  test.slow();
-  await starteMitStand(page, STAND);
-  expect(await page.evaluate(sollMusik)).toContain("maple-falls.club");
+/** Spricht Coach Delgado an und geht durch das Gespräch bis zur Deckwahl. */
+async function zurDeckwahl(page: Page): Promise<void> {
   await page.getByTestId("abenteuer-aktion").click();
   const deckwahl = page.getByTestId("abenteuer-deckwahl");
   for (let i = 0; i < 40 && !(await deckwahl.isVisible()); i++) {
@@ -48,7 +46,141 @@ test("Kampfmusik: in der Partie das Kampfthema statt Stille", async ({ page, bro
     else if (await weiter.isVisible()) await weiter.click();
     else await page.waitForTimeout(100);
   }
+  await expect(deckwahl).toBeVisible();
+}
+
+test("Kampfmusik: in der Partie das Kampfthema statt Stille", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Partie mit Engine, wie die Zeithinweise nur in Chromium");
+  test.slow();
+  await starteMitStand(page, STAND);
+  expect(await page.evaluate(sollMusik)).toContain("maple-falls.club");
+  await zurDeckwahl(page);
   await page.getByTestId("abenteuer-deck-los").click();
   await expect(page.getByTestId("partiestatus")).toBeVisible({ timeout: ENGINE_FRIST });
   await expect.poll(() => page.evaluate(sollMusik)).toBe("mapleFalls.clubkampf");
+});
+
+/** Zeichnet auf, was die Tonregie spielen will (je Wechsel) und jede Tonsitzung (wie am iPhone). */
+function zeichneTonAuf(): void {
+  const welt = globalThis as {
+    __verlauf?: (string | null)[];
+    __sitzungen?: string[];
+    __tonmesser?: () => { soll: string | null };
+  };
+  const verlauf: (string | null)[] = [];
+  const sitzungen: string[] = [];
+  welt.__verlauf = verlauf;
+  welt.__sitzungen = sitzungen;
+  Object.defineProperty(navigator, "audioSession", {
+    configurable: true,
+    value: {
+      set type(art: string) {
+        sitzungen.push(art);
+      },
+    },
+  });
+  setInterval(() => {
+    const soll = welt.__tonmesser?.().soll;
+    if (soll !== undefined && soll !== verlauf.at(-1)) verlauf.push(soll);
+  }, 20);
+}
+
+/** Beginnt die Aufzeichnung neu, sobald die Karte klingt. */
+async function beginneAufzeichnung(page: Page): Promise<void> {
+  await expect.poll(() => page.evaluate(sollMusik)).toContain("maple-falls.club");
+  await page.evaluate(() => {
+    const welt = globalThis as { __verlauf?: unknown[]; __sitzungen?: unknown[] };
+    welt.__verlauf?.splice(0);
+    welt.__sitzungen?.splice(0);
+  });
+}
+
+/** Was seit dem Beginn der Aufzeichnung lief: Musik je Wechsel, Tonsitzungen. */
+function aufzeichnung(): { musik: (string | null)[]; sitzungen: string[] } {
+  const welt = globalThis as { __verlauf?: (string | null)[]; __sitzungen?: string[] };
+  return { musik: welt.__verlauf ?? [], sitzungen: welt.__sitzungen ?? [] };
+}
+
+const KARTENMUSIK = "musik/maple-falls.club.m4a";
+const AUFGABENRUNDE = {
+  kennung: "mapleFalls.reiheSam#e2e",
+  runde: "mapleFalls.reiheSam",
+  steller: "figur.sam.name",
+  kapitel: 0,
+  buchuebungen: ["ueb:droh-ignorieren"],
+  themen: ["haengend"],
+  anzahl: 2,
+  schwierigkeit: 1,
+  versuch: 1,
+  zaehltFuerApp: true,
+};
+
+// Befund des Autors, 23.12.2026: „Die Musik kommt nach einer Partie oder einem Schachrätsel nicht
+// sofort wieder.“ Zwischen den Ansichten des Spiels ist nie Stille (ton/tonuebergabe.ts).
+test("Karte → Rätsel → Karte: die Musik läuft durch, ohne neu zu beginnen", async ({ page }) => {
+  await page.addInitScript(zeichneTonAuf);
+  await starteMitStand(page, { ...STAND, laufendeAufgaben: AUFGABENRUNDE });
+  await beginneAufzeichnung(page);
+  await page.getByRole("button", { name: "Weitermachen" }).click();
+  await expect(page.getByTestId("trainerrunde")).toBeVisible({ timeout: 20_000 });
+  await page.getByTestId("abenteuer-test-bestehen").click();
+  await page.getByTestId("abenteuer-aufgaben-zurueck").click();
+  await expect(page.getByTestId("abenteuer-rundenergebnis")).toBeVisible({ timeout: 30_000 });
+  expect(await page.evaluate(aufzeichnung)).toEqual({ musik: [KARTENMUSIK], sitzungen: [] });
+});
+
+test("Karte → Partie → Karte: vom Kampfthema gleich zur Musik der Karte", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Partie mit Engine, wie die Zeithinweise nur in Chromium");
+  test.slow();
+  await page.addInitScript(zeichneTonAuf);
+  await starteMitStand(page, STAND);
+  await zurDeckwahl(page);
+  await beginneAufzeichnung(page);
+  await page.getByTestId("abenteuer-deck-los").click();
+  await expect(page.getByTestId("partiestatus")).toBeVisible({ timeout: ENGINE_FRIST });
+  await expect.poll(() => page.evaluate(sollMusik)).toBe("mapleFalls.clubkampf");
+  const einstieg = page.getByTestId("abenteuer-erzaehlung-weiter");
+  if (await einstieg.isVisible()) await einstieg.click();
+  await page.getByTestId("abenteuer-test-sieg").click();
+  await page.getByTestId("partie-zurueck-zur-stadt").click();
+  await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 40_000 });
+  const { musik, sitzungen } = await page.evaluate(aufzeichnung);
+  expect(musik.slice(0, 3)).toEqual([KARTENMUSIK, "mapleFalls.clubkampf", KARTENMUSIK]);
+  expect(musik).not.toContain(null);
+  expect(sitzungen).toEqual([]);
+});
+
+/** Merkt sich die Tonerzeuger der Seite, damit der Test sie anhalten kann wie das iPhone im Hintergrund. */
+function merkeTonerzeuger(): void {
+  const Echt = window.AudioContext;
+  const alle: AudioContext[] = [];
+  (globalThis as { __ton?: AudioContext[] }).__ton = alle;
+  window.AudioContext = class extends Echt {
+    constructor(optionen?: AudioContextOptions) {
+      super(optionen);
+      alle.push(this);
+    }
+  };
+}
+
+/** Zustand des jüngsten Tonerzeugers. */
+function tonzustand(): string | null {
+  return (globalThis as { __ton?: AudioContext[] }).__ton?.at(-1)?.state ?? null;
+}
+
+test("Angehaltener Ton: die nächste Berührung weckt ihn, auch bei ausgeschaltetem Ton der App", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "WebKit im Test gibt Web Audio nicht verlässlich frei");
+  await page.addInitScript(merkeTonerzeuger);
+  await starteMitStand(page, STAND);
+  await page.locator(".abenteuer-welt canvas").click({ position: { x: 5, y: 5 } });
+  await page.evaluate(() => (globalThis as { __ton?: AudioContext[] }).__ton?.at(-1)?.suspend());
+  expect(await page.evaluate(tonzustand)).toBe("suspended");
+  await page.locator(".abenteuer-welt canvas").click({ position: { x: 5, y: 5 } });
+  await expect.poll(() => page.evaluate(tonzustand)).toBe("running");
 });

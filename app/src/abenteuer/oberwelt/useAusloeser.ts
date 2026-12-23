@@ -13,6 +13,7 @@ import { fahreNach } from "./fahrt";
 import { useRef, useState } from "react";
 import { ambroseSprichtJetzt } from "../regeln/abwesenheit";
 import { ANGESPROCHEN } from "../regeln/ansprechen";
+import { NIEMAND_DA } from "../regeln/brauchtfigur";
 import { ausloeserfigur, figureigenschaften, ortsvariablen } from "../regeln/ortstreue";
 import { WERTUNG_OHNE } from "../regeln/gegnerstaerke";
 import { herausfordererVariablen } from "../regeln/herausforderer";
@@ -23,6 +24,9 @@ import { meldetBeimBeruehren } from "../regeln/ortsereignis";
 import { stundeJetzt } from "../regeln/spieluhr";
 import { ankunftNachher } from "./eingang";
 import { tSpiel } from "../texte/texte";
+import { statistenzeiten } from "./statistenzeiten";
+import { geladeneAblaeufe } from "./tagesaufstellung";
+import { fehlende, fehlvariablen } from "./wiederda";
 import { szeneAus, type Oberweltkern } from "./kern";
 import type { SprechblasenInhalt } from "./Sprechblase";
 import type { Ausloesertreffer } from "./szene";
@@ -149,6 +153,16 @@ export function useAusloeser(
     const figur = ausloeserfigur(welt.ort.figuren, welt.ort.kennung, welt.karte, a.dialog);
     const eigenschaften = figur ? figureigenschaften(welt.karte, figur) : undefined;
     setzeVariablen({ [ANGESPROCHEN]: vonSelbst, ...ortsvariablen(eigenschaften, stunde) });
+    const stand = k.standRef.current;
+    const ablaeufe = geladeneAblaeufe();
+    if (a.dialog === NIEMAND_DA && a.braucht && stand && ablaeufe) {
+      const variablen = { ...stand.dialogvariablen, ...variablenAusBesitz(stand) };
+      const wann = statistenzeiten(welt.karte).get(a.braucht);
+      const lage = { stand, daten: welt.daten, ablaeufe, variablen };
+      setzeVariablen(
+        fehlvariablen(fehlende(lage, welt.ort, welt.kennung, a.braucht, stunde, wann)),
+      );
+    }
     k.melde({ art: "ort", karte: welt.kennung, ausloeser: name }, welt);
     dialoge.oeffneDialog(a.dialog);
   };

@@ -47,9 +47,9 @@ const wartende = orte.flatMap((o) =>
 );
 
 describe("wartende Auftritte in den Daten", () => {
-  it("es gibt sie (Hale, {rivale}, Juno, Mama in Ironwood)", () => {
+  it("es gibt sie (Hale, {rivale}, Mama in Ironwood)", () => {
     expect(wartende.map((w) => name(w.figur))).toEqual(
-      expect.arrayContaining(["haleClub", "victorClub", "junoClub", "mama"]),
+      expect.arrayContaining(["haleClub", "victorClub", "mama"]),
     );
   });
 

@@ -603,12 +603,12 @@
     },
     {
       "moebel": "rv5Marktstand",
-      "feld": [15, 30],
+      "feld": [15, 29],
       "id": "stand1"
     },
     {
       "moebel": "rv5Marktstand",
-      "feld": [21, 30],
+      "feld": [21, 29],
       "id": "stand2"
     },
     {
@@ -671,49 +671,49 @@
     {
       "moebel": "rv8KorbAepfel",
       "auf": "stand1",
-      "versatz": [-24, 3],
+      "versatz": [-24, 16],
       "massstab": 0.75
     },
     {
       "moebel": "rv8KorbBananen",
       "auf": "stand1",
-      "versatz": [-8, 3],
+      "versatz": [-8, 16],
       "massstab": 0.75
     },
     {
       "moebel": "rv8KorbTrauben",
       "auf": "stand1",
-      "versatz": [8, 3],
+      "versatz": [8, 16],
       "massstab": 0.75
     },
     {
       "moebel": "rv8KorbMais",
       "auf": "stand1",
-      "versatz": [24, 3],
+      "versatz": [24, 16],
       "massstab": 0.75
     },
     {
       "moebel": "rv8KorbMoehren",
       "auf": "stand2",
-      "versatz": [-24, 3],
+      "versatz": [-24, 16],
       "massstab": 0.75
     },
     {
       "moebel": "rv8KorbKohl",
       "auf": "stand2",
-      "versatz": [-8, 3],
+      "versatz": [-8, 16],
       "massstab": 0.75
     },
     {
       "moebel": "rv8KorbAepfel",
       "auf": "stand2",
-      "versatz": [8, 3],
+      "versatz": [8, 16],
       "massstab": 0.75
     },
     {
       "moebel": "rv8KorbMoehren",
       "auf": "stand2",
-      "versatz": [24, 3],
+      "versatz": [24, 16],
       "massstab": 0.75
     },
     {

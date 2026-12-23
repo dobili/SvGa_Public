@@ -85,7 +85,10 @@ describe("Daten der Auslöser im Vorbeigehen", () => {
       .map((a) => [`${o.kennung}.${a.name}`, o.kennung, a] as const),
   );
   it("gibt es (der Steg von Cedar Creek)", () => {
-    expect(mitVorbei.map(([kennung]) => kennung)).toEqual(["cedarCreek.steg"]);
+    expect(mitVorbei.map(([kennung]) => kennung)).toEqual([
+      "cedarCreek.zwillingeStreit",
+      "cedarCreek.steg",
+    ]);
   });
   it.each(mitVorbei)("%s: Dialog, lesbare Bedingung, Feld auf einer Szene", (_, ort, a) => {
     expect(a.dialog).toBeTruthy();

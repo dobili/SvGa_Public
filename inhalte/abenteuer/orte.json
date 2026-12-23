@@ -80,6 +80,10 @@
           "kennung": "mapleFalls.clubraum",
           "datei": "karten/maple-falls-clubraum.json",
           "name": "ort.mapleFalls.clubraum",
+          "eingang": {
+            "dialog": "maple-falls-clubraum.raum_zwoelf",
+            "wenn": "schulVormittagGesehen und nicht raumZwoelfGesehen und nicht clubBeigetreten"
+          },
           "innen": true,
           "musik": "musik/maple-falls.club.m4a",
           "zustaende": {
@@ -211,6 +215,7 @@
         },
         {
           "kennung": "mapleFalls.juno",
+          "nachtszene": "nicht junoGetroffen und nicht clubBeigetreten",
           "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
@@ -307,10 +312,7 @@
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-clubraum.juno",
-          "wenn": "(clubBeigetreten oder junoGetroffen) und (nicht aufbruchGesehen oder endeAkt1Gesehen)",
-          "auftritt": {
-            "wartet": "nicht clubBeigetreten"
-          }
+          "wenn": "(clubBeigetreten oder junoGetroffen) und (nicht aufbruchGesehen oder endeAkt1Gesehen)"
         },
         {
           "kennung": "mapleFalls.botTom",
@@ -502,7 +504,8 @@
           "name": "kiosk",
           "art": "gegenstand",
           "karte": "mapleFalls.park",
-          "dialog": "maple-falls-park.kiosk"
+          "dialog": "maple-falls-park.kiosk",
+          "braucht": "patel"
         },
         {
           "name": "dinerTuer",
@@ -919,7 +922,8 @@
           "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen",
           "auftritt": {
             "wartet": "nicht teamAngekommen"
-          }
+          },
+          "nachtszene": "nachtImLesesaal und nicht teamAngekommen"
         },
         {
           "kennung": "cedarCreek.samCedar",
@@ -929,7 +933,8 @@
           "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen",
           "auftritt": {
             "wartet": "nicht teamAngekommen"
-          }
+          },
+          "nachtszene": "nachtImLesesaal und nicht teamAngekommen"
         },
         {
           "kennung": "cedarCreek.coachBibliothek",
@@ -997,6 +1002,18 @@
         {
           "name": "bushaltestelle",
           "art": "start"
+        },
+        {
+          "name": "zwillingeStreit",
+          "karte": "cedarCreek.aussen",
+          "art": "dialog",
+          "dialog": "cedar-creek-aussen.zwillinge",
+          "braucht": "zwillinge",
+          "wenn": "zwillingeStreitOffen und nicht teamAngekommen",
+          "vorbei": {
+            "radius": 4,
+            "wenn": "zwillingeStreitOffen und nicht teamAngekommen und stunde >= 7 und stunde < 21"
+          }
         },
         {
           "name": "busZurueck",
@@ -1123,7 +1140,9 @@
         {
           "name": "karton1858",
           "art": "gegenstand",
-          "dialog": "cedar-creek-archiv.karton"
+          "dialog": "cedar-creek-archiv.karton",
+          "braucht": "okaforArchiv",
+          "braucht_wenn": "okaforGetroffen und nicht archivGeordnet und (nadelCedarCreek == 0 oder ordnenAngeboten)"
         },
         {
           "name": "programmheft",
@@ -1495,7 +1514,9 @@
           "name": "ereignisFlohmarkt",
           "karte": "wegMapleCedar.landstrasse",
           "art": "dialog",
-          "dialog": "weg-maple-cedar.ereignis_flohmarkt"
+          "dialog": "weg-maple-cedar.ereignis_flohmarkt",
+          "braucht": "odette",
+          "braucht_wenn": "nadelMapleFalls >= 1 und nicht endeAkt1Gesehen"
         },
         {
           "name": "seite00",
@@ -1517,7 +1538,9 @@
         {
           "name": "faehrstein",
           "art": "gegenstand",
-          "dialog": "weg-maple-cedar.faehrstein"
+          "dialog": "weg-maple-cedar.faehrstein",
+          "braucht": "angler",
+          "braucht_wenn": "nicht faehrsteinGesehen und nicht abschiedGesehen"
         },
         {
           "name": "holztor",
@@ -1980,7 +2003,8 @@
           "gegner": "riverton.bullyZane",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
+          "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.dante",
@@ -1990,7 +2014,8 @@
           "gegner": "riverton.bullyDante",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0"
+          "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.jojo",
@@ -2000,7 +2025,8 @@
           "gegner": "riverton.bullyJojo",
           "uhr": true,
           "wenn": "ankunftRivertonGesehen",
-          "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0"
+          "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0",
+          "nachtszene": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)"
         },
         {
           "kennung": "riverton.ruben",
@@ -2135,7 +2161,9 @@
         {
           "name": "fundZeitungsausschnitt",
           "art": "gegenstand",
-          "dialog": "riverton-bahnhofshalle.fund_zeitungsausschnitt"
+          "dialog": "riverton-bahnhofshalle.fund_zeitungsausschnitt",
+          "braucht": "pops",
+          "braucht_wenn": "nicht odumAufgabeBestanden"
         },
         {
           "name": "fundTaubenfeder",
@@ -2155,17 +2183,23 @@
         {
           "name": "dosentrophaeen",
           "art": "gegenstand",
-          "dialog": "riverton-wohnwagen.dosentrophaeen"
+          "dialog": "riverton-wohnwagen.dosentrophaeen",
+          "braucht": "slickWohnwagen",
+          "braucht_wenn": "nicht slickAbschiedGesehen"
         },
         {
           "name": "fahrrad",
           "art": "gegenstand",
-          "dialog": "riverton-schuppen.fahrrad"
+          "dialog": "riverton-schuppen.fahrrad",
+          "braucht": "albescuSchuppen",
+          "braucht_wenn": "nicht fahrradErhalten"
         },
         {
           "name": "anlegerSchild",
           "art": "gegenstand",
-          "dialog": "riverton-aussen.anleger_schild"
+          "dialog": "riverton-aussen.anleger_schild",
+          "braucht": "ruben",
+          "braucht_wenn": "lastkahnFrei"
         },
         {
           "name": "pegelhausTuer",
@@ -2565,7 +2599,7 @@
         {
           "kennung": "lockport.imogen",
           "name": "figur.imogen.name",
-          "sprite": "figuren/statist-18.png",
+          "sprite": "figuren/imogen.png",
           "dialog": "lockport-aussen.tafel_schleuse"
         },
         {
@@ -2573,7 +2607,8 @@
           "name": "figur.henrik.name",
           "sprite": "figuren/henrik.png",
           "dialog": "lockport-aussen.henriks_boot",
-          "wenn": "lockportTaueBestanden und nicht taueErledigt"
+          "wenn": "lockportTaueBestanden und nicht taueErledigt",
+          "nachtszene": true
         }
       ],
       "ausloeser": [
@@ -2612,7 +2647,8 @@
           "name": "tafelSchleuse",
           "karte": "lockport.aussen",
           "art": "gegenstand",
-          "dialog": "lockport-aussen.tafel_schleuse"
+          "dialog": "lockport-aussen.tafel_schleuse",
+          "braucht": "imogen"
         },
         {
           "name": "steg",
@@ -2638,7 +2674,8 @@
           "name": "kai",
           "karte": "lockport.aussen",
           "art": "dialog",
-          "dialog": "lockport-aussen.kai"
+          "dialog": "lockport-aussen.kai",
+          "braucht": "ruben"
         },
         {
           "name": "henriksBoot",
@@ -2651,13 +2688,16 @@
           "karte": "lockport.gasthaus",
           "art": "dialog",
           "dialog": "lockport-gasthaus.henrik",
-          "aktion": "sprechen"
+          "aktion": "sprechen",
+          "braucht": "henrik"
         },
         {
           "name": "fundKegel",
           "karte": "lockport.gasthaus",
           "art": "gegenstand",
-          "dialog": "lockport-gasthaus.fund_kegel"
+          "dialog": "lockport-gasthaus.fund_kegel",
+          "braucht": "henrik",
+          "braucht_wenn": "nicht kegelKerbeGefunden"
         },
         {
           "name": "kegelbahn",
@@ -2693,7 +2733,9 @@
           "name": "lastkahn",
           "karte": "lockport.aussen",
           "art": "dialog",
-          "dialog": "lockport-aussen.lastkahn"
+          "dialog": "lockport-aussen.lastkahn",
+          "braucht": "ruben",
+          "braucht_wenn": "lastkahnFrei"
         },
         {
           "name": "bauernhausTuer",
@@ -2769,7 +2811,7 @@
     },
     {
       "kennung": "ironwood",
-      "nachtszenen": "einladungVerabredet und nicht einladungGesehen und stunde >= 7 und stunde < 23",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -3006,7 +3048,8 @@
           "sprite": "figuren/victor.png",
           "dialog": "ironwood-aussen.victor_bruecke",
           "wenn": "einladungVerabredet und nicht einladungGesehen",
-          "ruht_text": "ruht.victorBruecke"
+          "ruht_text": "ruht.victorBruecke",
+          "nachtszene": "stunde >= 7 und stunde < 23"
         },
         {
           "kennung": "ironwood.grahamHale",
@@ -3210,7 +3253,9 @@
         {
           "name": "postsack",
           "art": "gegenstand",
-          "dialog": "ironwood-museum.postsack"
+          "dialog": "ironwood-museum.postsack",
+          "braucht": "teague",
+          "braucht_wenn": "nicht saeckeFertig und nicht umschlagGeoeffnet"
         },
         {
           "name": "vitrine1858",
@@ -3225,7 +3270,9 @@
         {
           "name": "anleger",
           "art": "gegenstand",
-          "dialog": "ironwood-aussen.anleger"
+          "dialog": "ironwood-aussen.anleger",
+          "braucht": "ruben",
+          "braucht_wenn": "lastkahnFrei"
         },
         {
           "name": "pfoertnerTuer",
@@ -3903,7 +3950,8 @@
           "name": "ereignisStream",
           "karte": "wegIronwoodSilicon.glasbruecke",
           "art": "dialog",
-          "dialog": "weg-ironwood-silicon.ereignis_stream"
+          "dialog": "weg-ironwood-silicon.ereignis_stream",
+          "braucht": "kiki"
         },
         {
           "name": "kreide2",

@@ -25,6 +25,7 @@ EXTERNAL oeffneLaden(laden)
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR ketteringAGesehen = false
 VAR ketteringBGesehen = false
+VAR zwillingeStreitOffen = false
 VAR zwillingeAGesehen = false
 VAR zwillingeBGesehen = false
 VAR arenaGesehen = false
@@ -101,19 +102,12 @@ VAR mamaHeimgefahren = false
 ~ ankunftCedarCreekGesehen = true
 {not schildCedarGesehen: Zwischen den Bäumen schlägt eine Uhr, langsam, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr #musik:aus #pause:3}
 Cedar Creek ist kleiner als Maple Falls und sieht älter aus. In der Mitte, wo woanders eine Kirche steht, steht die Bibliothek. #sprecher:erzaehler #musik:karte #schwenk:mf2Bibliothek
-// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 20): Die Zwillinge stehen auf dem Gehweg gegenüber,
-// nicht auf der Treppe; der Text folgt dem Bild.
-// Nachts schlafen die Zwillinge (Verifizierer, 23.12.2026: Kinder um drei Uhr auf dem Gehweg).
+// Befund des Autors (23.12.2026): Der Held stand bei der Ankunft weit weg und außerhalb des Bildes und rief
+// den Zwillingen zu. Ihr Streit wartet jetzt gegenüber der Bibliothek, bis man in ihre Nähe kommt
+// (zwillinge_streit, orte.json Auslöser zwillingeStreit mit `vorbei`, nur am Tag).
+~ zwillingeStreitOffen = true
 {stunde >= 21 or stunde < 7: -> ankunft_nacht}
-Gegenüber, auf dem Gehweg, stehen zwei Kinder, die gleich aussehen, mit Figuren in den Händen und ohne Brett. #sprecher:erzaehler #schwenk:zwillinge
-Ich hab gewonnen! #sprecher:ivy #stimmung:laechelt
-Du hast den Turm bewegt, als ich nicht geguckt hab! #sprecher:jonah #stimmung:bitter
-Du guckst nie! #sprecher:ivy #stimmung:lacht
-* [„Wer hat denn gewonnen?“]
-    Beide zeigen auf sich. Dann aufeinander. #sprecher:erzaehler
-* [Leise vorbeigehen]
-    Sie verstummen und sehen euch nach. #sprecher:erzaehler
-- Hier flüstert sogar die Straße. #sprecher:juno #stimmung:laechelt #schwenk:held
+Hier flüstert sogar die Straße. #sprecher:juno #stimmung:laechelt #schwenk:held
 Mrs. Okafor erwartet uns. Der Coach kommt erst morgen mit dem Bus. #sprecher:juno #stimmung:neutral
 -> END
 
@@ -202,7 +196,7 @@ Ambrose bleibt am Geländer stehen und sieht aufs Wasser, als warte er auf etwas
 // Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 25, 26): Die drei stehen am Fernrohr beim roten
 // Schuppen, oberhalb des Stegs, die Decke (rv8Plane) liegt darunter; Juno geht mit {held}. Niemand hat ein
 // Bild für das Sitzen am Boden, also erzählt der Text kein Hinsetzen.
-Es wird dunkel. Oberhalb des Stegs, beim großen Fernrohr, haben Mae und Dex eine Decke ausgebreitet. #sprecher:erzaehler #uhr:abend #schwenk:maeSteg
+Es wird dunkel. Oberhalb des Stegs, beim großen Fernrohr, haben Mae und Dex eine Decke ausgebreitet. #sprecher:erzaehler #uhr:abend #schwenk:46,15
 Mrs. Okafor hat eine Thermoskanne dabei. #sprecher:erzaehler
 Da bist du ja! Gleich geht es los! #sprecher:mae #stimmung:froh
 * [Zu ihnen gehen]
@@ -419,10 +413,13 @@ Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #s
 {nachtImLesesaal and tageszeit == "morgen": Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
 // Plausibilität Akt 1 (11.12.2026): erst der Anlass (etwas blitzt), dann das Bücken; Rosa sagt, warum er niemandem fehlt.
 Im Schilf neben dem Steg blitzt etwas, wo das Wasser die Halme bewegt. Du bückst dich: ein großer Schlüssel mit einem runden Griff, rostig bis auf eine blanke Stelle. #sprecher:erzaehler
-// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
-{not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut, die Angel im Halter neben sich, und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
-Den hat ein Angler verloren. Vor zwei Jahren schon. Er ist nie wiedergekommen. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
-Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
+// Ohne Rosa (nachts, im Waschsalon) hebt {held} den Schlüssel allein auf (S2, 23.12.2026).
+{rosaAmBach():
+    // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
+    {not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut, die Angel im Halter neben sich, und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
+    Den hat ein Angler verloren. Vor zwei Jahren schon. Er ist nie wiedergekommen. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
+    Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
+}
 ~ gibFund("schluessel")
 -> END
 
@@ -811,6 +808,7 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
 
 === zwillinge ===
 {not amplatz: -> zwillinge_unterwegs}
+{zwillingeStreitOffen and nadelCedarCreek == 0: -> zwillinge_streit}
 {
 - nadelRiverton > 0:
     Die Zwillinge flüstern miteinander und winken dich weiter. Heute ist ein Geheimnis dran, kein Schach. #sprecher:erzaehler
@@ -819,6 +817,19 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
 - else: -> zwillinge_a
 }
 
+// Erste Begegnung, im Vorbeigehen gegenüber der Bibliothek (bis zum 23.12.2026 Teil der Ankunft).
+=== zwillinge_streit ===
+~ zwillingeStreitOffen = false
+Gegenüber der Bibliothek, auf dem Gehweg, stehen zwei Kinder, die gleich aussehen, mit Figuren in den Händen und ohne Brett. #sprecher:erzaehler
+Ich hab gewonnen! #sprecher:ivy #stimmung:laechelt
+Du hast den Turm bewegt, als ich nicht geguckt hab! #sprecher:jonah #stimmung:bitter
+Du guckst nie! #sprecher:ivy #stimmung:lacht
+* [„Wer hat denn gewonnen?“]
+    Beide zeigen auf sich. Dann aufeinander. #sprecher:erzaehler
+* [Leise vorbeigehen]
+    Sie verstummen und sehen euch nach. #sprecher:erzaehler
+- -> END
+
 === zwillinge_a ===
 {zwillingeAGesehen:
     Die Zwillinge halten sich wieder die Türme hin. Keiner hat gezogen. #sprecher:erzaehler
@@ -826,7 +837,7 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
     -> END
 }
 ~ zwillingeAGesehen = true
-// Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
+// Gutachten K1 (Nachtrag): Der Streit steht schon in zwillinge_streit; hier eine neue Runde.
 Die Zwillinge stehen noch auf dem Gehweg. Jetzt hat jeder einen Turm in der Faust. #sprecher:erzaehler
 Diesmal guck ich die ganze Zeit. #sprecher:jonah #stimmung:nachdenklich
 Dann ziehst du ja nie! #sprecher:ivy #stimmung:lacht
@@ -870,3 +881,7 @@ Für mich! #sprecher:ivy #stimmung:bitter
 {hierKarte == "cedarCreek.waschsalon":Rosa sitzt im Waschsalon auf der Wartebank und sieht der Trommel beim Drehen zu.|Rosa sitzt auf der Bank am Bach und sieht aufs dunkle Wasser.} #sprecher:erzaehler
 Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 -> END
+
+// Rosa sagt beim Schlüssel, wem er gehörte; nachts und im Waschsalon ist sie nicht am Bach (Tagesablauf).
+=== function rosaAmBach() ===
+~ return (stunde >= 5 and stunde < 10) or (stunde >= 12 and stunde < 23)

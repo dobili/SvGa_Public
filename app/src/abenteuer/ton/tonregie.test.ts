@@ -1,7 +1,8 @@
 /** Tests für tonregie.ts: Regie mit einem Mitschreiber statt Web Audio (Atmosphäre T1, T2). */
 import { describe, expect, it, vi } from "vitest";
 import { tagsAus } from "../dialog/geschichte";
-import { Tonregie, type Spielwerk } from "./tonregie";
+import { Tonregie } from "./tonregie";
+import type { Spielwerk } from "./spielwerk";
 import { STANDARD_ABENTEUERTON } from "./tonplan";
 
 /** Schreibt mit, was gespielt würde. */
@@ -55,6 +56,80 @@ describe("Tonregie", () => {
     expect(regie.soll.musik).toBe("maple-falls");
     regie.stelleEin(STANDARD_ABENTEUERTON, true);
     expect(protokoll.at(-2)).toBe("musik maple-falls");
+  });
+
+  it("Partie ohne Kampfthema: der Ton der verlassenen Karte läuft weiter, nicht der des Menüs", () => {
+    const { protokoll, werk } = mitschreiber();
+    const regie = new Tonregie(() => werk);
+    regie.stelleEin(STANDARD_ABENTEUERTON, true);
+    regie.partieMitKartenton();
+    expect(regie.soll.musik).toBeNull();
+    regie.karteBetreten("musik/dachboden.ogg", "wind");
+    regie.dialogzeile(tagsAus(["musik:aus"]));
+    regie.verlassen();
+    regie.titelAn();
+    regie.verlassen();
+    regie.partieMitKartenton();
+    expect(protokoll.slice(-2)).toEqual(["musik musik/dachboden.ogg", "geraeusch wind"]);
+    // Kein zweiter Anlauf über ein Kampfthema hinweg.
+    regie.partieBeginnt("mapleFalls.clubkampf");
+    regie.partieMitKartenton();
+    expect(regie.soll.musik).toBe("mapleFalls.clubkampf");
+  });
+
+  it("Übergabe: Die Karte klingt im Rätsel weiter, nach der Partie folgt sie dem Kampfthema", () => {
+    const { protokoll, werk } = mitschreiber();
+    const regie = new Tonregie(() => werk);
+    regie.stelleEin(STANDARD_ABENTEUERTON, true);
+    regie.karteBetreten("maple-falls", "wind");
+    const vorher = protokoll.length;
+    regie.uebergib();
+    expect(protokoll.length).toBe(vorher); // nichts angehalten, nichts neu begonnen
+    expect(regie.soll).toEqual({ musik: "maple-falls", geraeusch: "wind" });
+    regie.partieBeginnt("mapleFalls.clubkampf");
+    expect(regie.soll).toEqual({ musik: "mapleFalls.clubkampf", geraeusch: null });
+    regie.uebergib();
+    regie.stelleEin(STANDARD_ABENTEUERTON, true);
+    expect(protokoll.slice(-2)).toEqual(["musik maple-falls", "geraeusch wind"]);
+  });
+
+  it("Übergabe aus der Partie ohne bekannte Karte: das Kampfthema bleibt bis zur Karte", () => {
+    const regie = new Tonregie(() => mitschreiber().werk);
+    regie.stelleEin(STANDARD_ABENTEUERTON, true);
+    regie.partieBeginnt("mapleFalls.clubkampf");
+    regie.uebergib();
+    expect(regie.soll.musik).toBe("mapleFalls.clubkampf");
+    regie.karteBetreten("maple-falls", "wind");
+    expect(regie.soll).toEqual({ musik: "maple-falls", geraeusch: "wind" });
+  });
+
+  it("kurze Blende nur vom Kampfthema zur Karte, nicht nach der Musik eines Moments", () => {
+    const { werk } = mitschreiber();
+    const musik: string[] = [];
+    const regie = new Tonregie(() => ({
+      ...werk,
+      spieleSchleife: async (spur, angabe, _ausblenden, rueckkehr) => {
+        if (spur === "musik") musik.push(`${angabe ?? "aus"}${rueckkehr ? " schnell" : ""}`);
+      },
+    }));
+    const zurueck = () => {
+      musik.length = 0;
+      regie.uebergib();
+      regie.stelleEin(STANDARD_ABENTEUERTON, true);
+      regie.karteBetreten("maple-falls");
+      return [...musik];
+    };
+    regie.karteBetreten("maple-falls");
+    expect(zurueck()).toEqual(["maple-falls", "maple-falls"]);
+    regie.partieBeginnt("mapleFalls.clubkampf");
+    expect(zurueck()).toEqual(["maple-falls schnell", "maple-falls"]);
+    regie.partieBeginnt("mapleFalls.clubkampf");
+    regie.dialogzeile(tagsAus(["musik:fanfare"]));
+    expect(zurueck()).toEqual(["maple-falls", "maple-falls"]);
+    // In der Partie neu geladen: Die Karte ist erst mit dem Betreten bekannt.
+    regie.verlassen();
+    regie.partieBeginnt("mapleFalls.clubkampf");
+    expect(zurueck()).toEqual(["mapleFalls.clubkampf", "maple-falls schnell"]);
   });
 
   it("Klangquelle: lauter in der Nähe, still außer Reichweite (T28)", () => {
@@ -148,10 +223,41 @@ describe("Tonregie und räumliche Geräusche", () => {
     expect(faktoren.at(-1)).toBe(1);
     jetzt = 10000;
     regie.heldBei(30, 30);
-    expect(regie.raumpegel ?? 1).toBeLessThan(0.4);
+    expect(regie.messung().raum ?? 1).toBeLessThan(0.4);
     jetzt = 10200;
     regie.heldBei(1, 0);
-    expect(regie.raumpegel).toBe(1);
+    expect(regie.messung().raum).toBe(1);
+  });
+});
+
+describe("Neuer Tonspieler (23.12.2026)", () => {
+  it("ersetzt (Erzeuger gestoppt) bekommt er Lautstärke, Raum, Mischlage und Dialogabsenkung", () => {
+    const erster = mitschreiber();
+    const zweiter = mitschreiber();
+    const mehr: string[] = [];
+    let jetzt = erster.werk;
+    const regie = new Tonregie(() => jetzt);
+    regie.stelleEin(STANDARD_ABENTEUERTON, true);
+    regie.karteBetreten("maple-falls", "wind");
+    regie.dialogzeile(tagsAus(["sprecher:coach"]));
+    jetzt = {
+      ...zweiter.werk,
+      setzeRaum: (f) => mehr.push(`raum ${f}`),
+      setzeMischlage: () => mehr.push("mischlage"),
+      setzeDialog: (a) => mehr.push(`dialog ${a}`),
+    };
+    regie.dialogzeile(tagsAus(["sprecher:juno"]));
+    expect(zweiter.protokoll).toEqual(["pegel 0.6 0.8", "musik maple-falls", "geraeusch wind"]);
+    expect(mehr).toEqual([expect.stringMatching(/^raum /), "mischlage", "dialog true"]);
+    // Danach ist er eingerichtet: kein zweites Mal.
+    regie.dialogzeile(tagsAus(["sprecher:juno"]));
+    expect(mehr).toHaveLength(3);
+  });
+
+  it("der erste Spieler bekommt die Lautstärke nur einmal", () => {
+    const { protokoll, werk } = mitschreiber();
+    new Tonregie(() => werk).stelleEin(STANDARD_ABENTEUERTON, true);
+    expect(protokoll.filter((z) => z.startsWith("pegel"))).toHaveLength(1);
   });
 });
 
@@ -160,11 +266,13 @@ describe("Tonregie und Musik in Spuren", () => {
     const { werk } = mitschreiber();
     const dialog: boolean[] = [];
     const lagen: unknown[] = [];
-    const regie = new Tonregie(() => ({
+    // Ein Spieler für alle Aufrufe, wie im Spiel (ein anderer würde neu eingerichtet).
+    const einer: Spielwerk = {
       ...werk,
       setzeDialog: (a) => dialog.push(a),
       setzeMischlage: (l) => lagen.push(l),
-    }));
+    };
+    const regie = new Tonregie(() => einer);
     regie.stelleEin(STANDARD_ABENTEUERTON, true);
     regie.karteBetreten("musik/a.ogg", null, [], [], {
       kennung: "mapleFalls.clubraum",

@@ -110,6 +110,17 @@ describe("nachtsheim", () => {
     expect(weg("ironwood", offen(23), ["gus"], 23)).toContain("gus");
   });
 
+  it("hält Zanes Clique auch nachts an ihrem Platz, bis alle drei besiegt sind (Zusage an den Autor)", () => {
+    const clique = ["zane", "dante", "jojo"];
+    const da = { ankunftRivertonGesehen: true, bullyZaneBesiegt: true, bullyDanteBesiegt: true };
+    for (const h of [21, 23, 3, 6]) {
+      for (const n of clique) expect(weg("riverton", da, [], h)).not.toContain(n);
+    }
+    expect(weg("riverton", { ...da, bullyJojoBesiegt: true })).toEqual(
+      expect.arrayContaining(clique),
+    );
+  });
+
   it("lässt niemanden vor den Augen des Spielers verschwinden", () => {
     // Um 20 Uhr aufgestellt; nach Gespräch oder Partie auf derselben Karte gilt 20 Uhr weiter.
     const vorher = { karte: "cedarCreek.bibliothek", figuren: new Map(), stunde: 20 };

@@ -49,6 +49,7 @@ for (const datei of process.argv.slice(1)) {
         for (const o of R.objekteJetzt(w, st, k.kennung)) {
           const f = ort.figuren.find((x) => x.kennung === `${ort.kennung}.${o.name}`);
           if (o.typ !== "figur" || (f && !R.gilt(st, f.wenn))) continue;
+          if (f && (f.nachtszene === true || (f.nachtszene && R.gilt(st, f.nachtszene)))) continue;
           const kind = Object.entries(ablauf).find(
             ([p, a]) => a.kind && (p === o.name || (f && w.uhr?.person[f.kennung] === p)),
           );

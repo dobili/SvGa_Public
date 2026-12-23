@@ -23,7 +23,7 @@ import {
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_HOEHE } from "./heldkoerper";
 import type { Umriss } from "./sitzplatz";
 import type { Richtung } from "./szene";
-import { figurzeichenmassstab } from "./weltmassstab";
+import { BILDRATE, figurzeichenmassstab, RENN_BILDRATE } from "./weltmassstab";
 import { merkeZustandsfaktoren, vergissZustandsfaktor } from "./zustandshoehe";
 
 /** Bild je Blickrichtung im Spritesheet des Helden (grafik/held.png: unten, links, rechts, oben). */
@@ -40,15 +40,12 @@ export const FIGUR_HOEHE = 32;
 /** Rahmen eines PixelLab-Bogens und Abstand der Füße vom unteren Rand. */
 export const GROSS_RAHMEN = 32;
 const GROSS_FUSSRAND = 2;
-/** Laufbilder je Richtung und Bilder je Sekunde. */
+/** Laufbilder je Richtung. */
 const LAUFBILDER = 6;
-const BILDRATE = 10;
 /** Erstes Laufbild im Bogen (zweite Reihe, 24 Rahmen breit). */
 const LAUF_BEGINN = 24;
 /** Erstes Rennbild (sechste Reihe, PixelLab „Running“, skripte/figurenbogen.mjs, 21.11.2026). */
 export const RENN_BEGINN = 120;
-/** Bilder je Sekunde beim Rennen; ohne Rennreihe laufen die Gehbilder so schnell. */
-const RENN_BILDRATE = 16;
 
 /** Reihenfolge der Richtungen bei LimeZu. */
 const REIHENFOLGE: readonly Richtung[] = ["rechts", "oben", "links", "unten"];

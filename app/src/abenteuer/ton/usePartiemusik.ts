@@ -8,6 +8,7 @@
  * Kampfthema der Begegnung nach Akt (ton/kampfmusik.ts), beim Verlassen ausblenden. Kommt die Welt
  * zurück, blendet die Karte ihre Musik ein (ton/musikblende.ts: erst aus, dann ein).
  * Eine schon beendete Partie (aus „Meine Partien“ geöffnet) bleibt ohne Kampfmusik.
+ * Partien ohne Kampfthema (Reisebrett, Finale) behalten den Ton der Karte (23.12.2026).
  * Abhängigkeiten: ton/kampfmusik.ts, ton/tonregie.ts, ton/useAbenteuerton.ts, anbindung/dienste.ts.
  */
 import { useEffect, useState } from "react";
@@ -36,7 +37,10 @@ export function usePartiemusik(partie: Partie, begegnung: Begegnungsdaten | null
   const [lief] = useState(partie.ende === null);
   const thema = lief ? partiethema(begegnung, stand?.handlung.akt ?? null) : null;
   useAbenteuerton();
+  // Erst wenn die Begegnung geladen ist, steht fest, dass die Partie kein Kampfthema hat.
+  const ohneThema = lief && begegnung !== null && stand !== null && thema === null;
   useEffect(() => {
-    tonregie.partieBeginnt(thema);
-  }, [thema]);
+    if (ohneThema) tonregie.partieMitKartenton();
+    else tonregie.partieBeginnt(thema);
+  }, [thema, ohneThema]);
 }

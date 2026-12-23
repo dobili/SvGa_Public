@@ -5,6 +5,13 @@ import { describe, expect, it } from "vitest";
 import glasdaten from "./fensterglas.json" with { type: "json" };
 import { glaszeilen } from "./glasflaeche";
 
+/** Bilder, die breiter sind als zwei Kacheln (32 Pixel). */
+const BREITER: Readonly<Record<string, number>> = {
+  berge: 48,
+  glastuerDreifach: 48,
+  wolkenmeer: 64,
+};
+
 describe("glaszeilen", () => {
   it("verschiebt um den Zuschnitt und lässt Weggeschnittenes weg", () => {
     expect(glaszeilen([[10, 4, 9]], 2, 3)).toEqual([{ x: 2, y: 7, breite: 5 }]);
@@ -15,11 +22,11 @@ describe("glaszeilen", () => {
 
   it("die Glasflächen innen liegen im Bild, jedes Fenster hat eine", () => {
     for (const [name, zeilen] of Object.entries(glasdaten.scheiben)) {
-      const breite = ["berge", "glastuerDreifach"].includes(name) ? 48 : 32;
-
+      const breite = BREITER[name] ?? 32;
+      const hoehe = name.startsWith("wolkenmeer") ? 64 : 32;
       for (const [y = -1, von = -1, bis = 99] of zeilen) {
         expect(y).toBeGreaterThanOrEqual(0);
-        expect(y).toBeLessThan(32);
+        expect(y).toBeLessThan(hoehe);
         expect(von).toBeGreaterThanOrEqual(0);
         expect(bis).toBeGreaterThan(von);
         expect(bis).toBeLessThanOrEqual(breite);

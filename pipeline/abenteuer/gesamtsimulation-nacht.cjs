@@ -1,6 +1,7 @@
 // Gesamtsimulation, die Nacht: wer wann nach Hause geht, wie regeln/nachtsheim.ts in der App
 // (aus gesamtsimulation-uhr.cjs ausgelagert, Größengrenze 400 Zeilen).
 "use strict";
+const fs = require("fs");
 
 /** Stunden eines Tages. */
 const STUNDEN = 24;
@@ -33,10 +34,14 @@ function nachtsHeim(u, st, ort, ziele, gilt) {
   if (!imBlock(NACHT, st.stunde)) return { frei, fehlt, ruht };
   const person = (name) => u.person[`${ort.kennung}.${name}`];
   const gebraucht = new Set([...ziele].map((z) => person(z) || z));
-  for (const f of ort.figuren) {
-    if (f.wenn && !gilt(st, f.wenn)) continue;
-    const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
+  const da = ort.figuren.filter((f) => !f.wenn || gilt(st, f.wenn));
+  const nameVon = (f) => f.kennung.slice(f.kennung.indexOf(".") + 1);
+  const szene = (f) => f.nachtszene === true || (f.nachtszene && gilt(st, f.nachtszene));
+  const wach = new Set(da.filter(szene).map((f) => person(nameVon(f)) || nameVon(f)));
+  for (const f of da) {
+    const name = nameVon(f);
     const p = person(name);
+    if (wach.has(p || name)) continue;
     const ablauf = p && u.ablaeufe[p];
     if (name === "ambrose" || !geschichteRuht(ort, st, gilt, ablauf?.kind === true)) {
       const regel = f.nachts_heim;
@@ -49,4 +54,36 @@ function nachtsHeim(u, st, ort, ziele, gilt) {
   return { frei, fehlt, ruht };
 }
 
-module.exports = { imBlock, geschichteRuht, nachtsHeim };
+/**
+ * SIM_ANKUNFT=3: Jede Karte betritt die Simulation beim ersten Mal um diese Stunde. Warum (S2,
+ * 23.12.2026): Die Uhr der Simulation läuft nicht von selbst, `#uhr` stellt sie schon am ersten Abend.
+ * Läufe mit SIM_STUNDE=3 und 23 waren danach gleich und prüften die Nacht in den späteren Orten nicht.
+ */
+function ankunftszeit(st) {
+  const wert = process.env.SIM_ANKUNFT;
+  if (!wert || st.stunde === null || st.stunde === undefined) return;
+  if (Number(wert) < st.stunde) st.tag = (st.tag ?? 1) + 1;
+  st.stunde = Number(wert) % STUNDEN;
+}
+
+/** Stunden der Statisten wie STUNDEN in oberwelt/belebung.ts. */
+const STATISTENZEIT = { morgen: [5, 12], tag: [6, 22], kinder: [8, 21], arbeit: [6, 18], abend: [16, 0], nacht: [20, 6] };
+
+/** Name → Tageszeit der Statisten einer Karte wie oberwelt/statistenzeiten.ts. */
+function statistenzeiten(datei) {
+  const objekte = JSON.parse(fs.readFileSync(datei, "utf8")).layers.flatMap((l) => l.objects || []);
+  const wann = (o) => (o.properties || []).find((p) => p.name === "wann")?.value;
+  return Object.fromEntries(objekte.filter((o) => o.type === "statist").map((o) => [o.name, wann(o) || "immer"]));
+}
+
+/** Dinge, die eine Person brauchen, wie mitBraucht in regeln/brauchtfigur.ts: ohne sie „niemand_da“. */
+function mitBraucht(welt, st, a, objekte, gilt) {
+  if (!a?.braucht || objekte.some((o) => o.name === a.braucht)) return a;
+  const wann = welt.statisten[st.karte]?.[a.braucht];
+  const zeit = STATISTENZEIT[wann];
+  if (wann && (st.stunde == null || !zeit || imBlock({ von: zeit[0], bis: zeit[1] }, st.stunde))) return a;
+  if (a.braucht_wenn && !gilt(st, a.braucht_wenn)) return a;
+  return { ...a, dialog: "ansehen-dinge.niemand_da" };
+}
+
+module.exports = { statistenzeiten, mitBraucht, imBlock, geschichteRuht, nachtsHeim, ankunftszeit };

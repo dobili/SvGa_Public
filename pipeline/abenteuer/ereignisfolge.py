@@ -21,6 +21,9 @@ Vorgehen:
 - **zu_frueh:** Eine Zeile kündigt etwas für später an („morgen“, „nächste Woche“, „in ein paar Tagen“;
   SPAETER) und setzt in derselben oder der nächsten Zeile einen Schalter dieser Karte, ohne Sprung.
 
+- **bild_nach_ansprechen:** Das Gespräch einer Figur beginnt mit einem Szenenbild: Sie hat den Helden
+  schon angesprochen, dann erst vergeht die Zeit davor (ereignisfolge_bild.py, Clubraum 23.12.2026).
+
 Jeder Fund ist behoben oder steht mit Grund in ``ereignisfolge_geprueft.GEPRUEFT``. Der Dauertest
 (pipeline/tests/test_abenteuer_ereignisfolge.py) hält die offenen Funde unter einer Obergrenze, die nur
 sinken darf. Regel: MENSCHLICHES_AUGE G6, G15, X3.
@@ -36,6 +39,7 @@ from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 
+from pipeline.abenteuer.ereignisfolge_bild import bilder_am_anfang
 from pipeline.abenteuer.ereignisfolge_geprueft import GEPRUEFT
 from pipeline.abenteuer.figurenort import DATEN, _fluss, lade_orte
 from pipeline.abenteuer.inkfluss import erreichbar
@@ -196,6 +200,12 @@ def funde(daten: Path = DATEN) -> list[Fund]:
         start = fluss.namen.get((knoten,)) if fluss else None
         if start is not None:
             _pruefe_einstieg(fluss, start, datei, einstieg.karte, schalt, gefunden)
+            if einstieg.art == "figur":
+                for bild, index in bilder_am_anfang(fluss, start):
+                    z = fluss.zeilen[index]
+                    text = z.text.strip()[:140]
+                    f = Fund("bild_nach_ansprechen", bild, datei, z.nummer, z.knoten, einstieg.karte, text)
+                    gefunden.setdefault(f.schluessel, f)
     return sorted(gefunden.values(), key=lambda f: (f.datei, f.zeile, f.pruefung))
 
 

@@ -6502,6 +6502,8 @@
     },
     "mf12InnentuerHolz": {
       "quelle": "spiel/eigene/innentuer_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/innentuer_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 48,
       "kollision": false,
@@ -6514,6 +6516,8 @@
     },
     "mf12InnentuerHolzDurchgang": {
       "quelle": "spiel/eigene/innentuer_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/innentuer_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 48,
       "kollision": false,

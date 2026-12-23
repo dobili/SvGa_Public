@@ -259,6 +259,8 @@
     },
     "gt7Saguaro": {
       "quelle": "spiel/eigene/kaktus_saguaro.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/kaktus_saguaro.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 64,
       "kollision": true,
@@ -285,6 +287,8 @@
     },
     "gt7Kaktus": {
       "quelle": "spiel/eigene/kaktus_klein.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/kaktus_klein.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

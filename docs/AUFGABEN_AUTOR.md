@@ -187,6 +187,9 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       weitere Orte haben abends Licht. Wohnhäuser schalten es nach und nach ein und bis spätestens 23 Uhr aus,
       Läden und Häuser mit Innenraum leuchten nur, wenn drinnen jemand wach ist. (2) Auf langsamen Handys ist
       eine angetippte Figur nicht mehr gleich wieder abgewählt, im Spiel und in der Schach-App.
+- [ ] N3549. **Kahn und Rays Revanche (0.4.20, nur Beta):** Der Kahn ab Riverton und ab Ironwood lässt sich jetzt
+      nehmen. Bisher endete das Gespräch vor der Auswahl. Dasselbe galt für Rays Revanche im Entenschach
+      (Sturmkeller zwischen Summit City und Crossroads).
 - [ ] N3540. **Akt 1 mit frischem Spielstand (0.4.19, nur Beta):** Fang ein neues Spiel an und spiel bis zur
       Ankunft in Riverton. Achte besonders auf: (1) Drei neue Bilder, wenn Zeit vergeht: Schulvormittag, Abend
       mit Rucksack und Freitagmorgen vor der Fahrt nach Cedar Creek. (2) Niemand steht an zwei Orten zugleich

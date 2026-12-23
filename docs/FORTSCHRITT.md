@@ -1,6 +1,7 @@
 Stand: 23.12.2026 morgens (Haupt-Chat): **0.4.20 vorbereitet** (beta 0.4.19, main 0.4.8; Hochladen erst nach dem
 Akt-1-Test des Autors). Darin: s3/paket-0420 (Figuren, Winter, Ufer, Felskanten), s3/winterbaeume-0421,
-schluss/laufplatz, zane-0420, reisen-worte (Reisen zu dritt, Bus Ironwood, rotes Dach), innenfenster-0420, fenster-haeuser-1 und tipp-einmal (S4).
+schluss/laufplatz, zane-0420, reisen-worte (Reisen zu dritt, Bus Ironwood, rotes Dach), innenfenster-0420,
+fenster-haeuser-1 und tipp-einmal (S4), kahnfahrt-wahl (S2; der Fehler steckt auch in 0.4.8 auf main).
 Privat: entwurf-0420, vor dem Hochladen auf main.
 Folgt: schluss/akt2-funde mit den zwölf Zeitsprungbildern (privat s3/szenenbilder-2312), nachtleben-probe,
 tiere-sperre (nur „gleich“, wird nachgebessert), s3/ausnahmen-karten (Lücken hinter

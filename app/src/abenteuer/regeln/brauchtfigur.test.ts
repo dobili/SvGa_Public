@@ -17,6 +17,9 @@ const orte = daten.orte as unknown as {
 }[];
 const riverton = orte.find((o) => o.kennung === "riverton");
 
+/** Statisten mit Uhrzeit, die ein Ding braucht (oberwelt/statistenzeiten.ts). */
+const STATISTEN = ["henrik", "patel", "angler"];
+
 /** Der Dialog am Fahrrad im Schuppen. */
 function fahrrad(anwesend: string[], variablen: Record<string, unknown> = {}): string | undefined {
   if (!riverton) throw new Error("Riverton fehlt");
@@ -36,7 +39,7 @@ describe("mitBraucht", () => {
 
   it("nennt in den Daten nur Figuren, die es am Ort gibt", () => {
     for (const o of orte) {
-      const namen = new Set(o.figuren.map((f) => f.kennung.split(".")[1]));
+      const namen = new Set([...STATISTEN, ...o.figuren.map((f) => f.kennung.split(".")[1])]);
       for (const a of o.ausloeser) if (a.braucht) expect(namen, a.name).toContain(a.braucht);
     }
   });

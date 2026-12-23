@@ -244,6 +244,8 @@
   "tagebuch.nichtsOffen": "Nothing right now. I'm looking around.",
   "tagebuch.zielRuht": "{wann} In the ☰ menu I can use “Wait …” to skip ahead.",
   "ruht.victorBruecke": "{rivale} is no longer at the steel bridge. In the evening {rv_er} will be waiting there again, until eleven o'clock.",
+  "ruht.niemand": "No one is there right now, not until {um}:00.",
+  "ruht.person": "{name} isn't there right now, not until {um}:00.",
   "ruht.morgen": "At this hour everyone there is asleep, until the morning.",
   "tagebuch.wasJetzt": "What now?",
   "tagebuch.wasJetzt.ersteNacht": "It's late. The board is upstairs in my room now, on the desk. I wonder if Ambrose is still awake.",

@@ -36,6 +36,7 @@ NOTIZFELDER = {
     "nachts_heim",
     # Szenen, für die ein Ort nachts wach bleibt (orte.json, nachtsheim.ts, 23.12.2026): Bedingung.
     "nachtszenen",
+    "nachtszene",
     "braucht_wenn",
     # Auftritt (orte.json `auftritt.wartet`, regeln/auftritt.ts): Bedingung, solange die Figur
     # unsichtbar wartet (Bus in Cedar Creek, 19.12.2026: drei Bedingungen, über 40 Zeichen).

@@ -12,7 +12,7 @@ export function Warteauswahl({
   beiZiel,
   beiAbbruch,
 }: {
-  /** Textschlüssel, wann das nächste Ziel wieder da ist (zielruhe.ts), sonst null. */
+  /** Satz, wann das nächste Ziel wieder da ist (zielruhe.ts), sonst null. */
   readonly ruht: string | null;
   readonly beiZiel: (ziel: Warteziel) => void;
   readonly beiAbbruch: () => void;
@@ -23,7 +23,7 @@ export function Warteauswahl({
       data-testid="abenteuer-warteauswahl"
     >
       <h3>{tSpiel("warten.titel")}</h3>
-      {ruht && <p className="abenteuer-hinweistext">{tSpiel(ruht)}</p>}
+      {ruht && <p className="abenteuer-hinweistext">{ruht}</p>}
       <div className="abenteuer-wartezeile">
         {WARTEZIELE.map((z) => (
           <button key={z} type="button" className="knopf-haupt" onClick={() => beiZiel(z)}>

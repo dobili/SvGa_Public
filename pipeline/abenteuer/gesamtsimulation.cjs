@@ -147,7 +147,7 @@ function besucheKarte(welt, st) {
   const objekte = objekteJetzt(welt, st, hier);
   for (const o of objekte) {
     if (st.karte !== hier) return [];
-    const a = mitBraucht(st, ausloeserFuer(ort, hier, o.name), objekte, gilt);
+    const a = mitBraucht(welt, st, ausloeserFuer(ort, hier, o.name), objekte, gilt);
     if (a && a.art === "uebergang") {
       wege.push(a);
       continue;

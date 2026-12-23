@@ -78,6 +78,8 @@ export interface Ortsfigur {
   readonly uhr?: boolean;
   /** Von 21 bis 7 Uhr nicht am Szenenplatz, immer oder nach Bedingung (regeln/nachtsheim.ts). */
   readonly nachts_heim?: boolean | string;
+  /** Solange das gilt, bleibt die Figur auch nachts für ihre Szene da (regeln/nachtsheim.ts). */
+  readonly nachtszene?: boolean | string;
 }
 
 const STUNDEN_JE_TAG = 24;

@@ -52,7 +52,7 @@
 -> END
 
 === fahrkartenschalter ===
-{~Ein alter Fahrkartenschalter. Hinter der Scheibe ist es dunkel, durch die Lücke im Tresen gingen früher die Fahrkarten.|„Ticket“ steht über der Scheibe. Du rüttelst an der kleinen Tür daneben. Sie ist abgeschlossen.} #sprecher:erzaehler
+{~Ein alter Fahrkartenschalter. Hinter der Scheibe sitzt niemand mehr, durch die Lücke im Tresen gingen früher die Fahrkarten.|„Ticket“ steht über der Scheibe. Du rüttelst an der kleinen Tür daneben. Sie ist abgeschlossen.} #sprecher:erzaehler
 -> END
 
 === automat ===

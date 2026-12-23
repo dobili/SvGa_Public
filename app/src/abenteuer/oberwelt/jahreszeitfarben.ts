@@ -28,6 +28,7 @@ import {
   winterfarbe,
   winterlaub,
 } from "./winter";
+import { umrissBewahrt, type Winterangaben } from "./winterumriss";
 
 /** Die Jahreszeiten einer Karte (ohne Eigenschaft: wie die Bilder der Pakete). */
 export type Jahreszeit = "winter" | "winter_mild" | "herbst";
@@ -45,6 +46,8 @@ const FAHL_STROH = [
   [0.72, 0],
 ] as const;
 const HECKE = /hecke|busch/i;
+/** Gezeichnete Grashänge (Art „boden“) färben sich wie das Gras um sie (winter.py, HANG). */
+const HANG = /boeschung/i;
 const NADEL = /nadel|kiefer|tanne|zeder|zypresse|pinie|kegelbaum|mammut/i;
 
 /**
@@ -140,11 +143,14 @@ function herbstbaum(d: Uint8ClampedArray, breite: number, hoehe: number, fein: n
   }
 }
 
-/** Die Sorte nach Katalogart und Name. Beispiel: („pw7Tanne“, baum) → nadelbaum. */
+/**
+ * Die Sorte nach Katalogart und Name. Beispiel: („pw7Tanne“, baum) → nadelbaum;
+ * („wc9BoeschungNord“, boden) → pflanze (der Grashang wird fahl wie das Gras um ihn).
+ */
 export function sorte(name: string, art: string | undefined): Sorte {
   if (art === "baum") return NADEL.test(name) ? "nadelbaum" : "laubbaum";
   if (art === "busch" || art === "hecke" || HECKE.test(name)) return "busch";
-  if (art === "pflanze") return "pflanze";
+  if (art === "pflanze" || HANG.test(name)) return "pflanze";
   return art === "gebaeude" || art === "haus" ? "haus" : "sonst";
 }
 
@@ -172,12 +178,15 @@ export function faerbeDaten(
   d: Uint8ClampedArray,
   breite: number,
   hoehe: number,
-  zusatz: { readonly dach?: Dachangabe; readonly hell?: boolean; readonly fein?: number } = {},
+  zusatz: Winterangaben = {},
 ): void {
-  const { dach, hell = false, fein = 1 } = zusatz;
+  const { dach, umriss = false, hell = false, fein = 1 } = zusatz;
   if (zeit === "winter") {
-    if (sorte_ === "haus") dachschnee(d, breite, hoehe, dach, fein);
-    else {
+    if (sorte_ === "haus") {
+      const alt = umriss ? Uint8ClampedArray.from(d) : null;
+      dachschnee(d, breite, hoehe, dach, fein);
+      if (alt) umrissBewahrt(d, alt, { breite, hoehe, dach, fein });
+    } else {
       const lang = Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite);
       faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein);
     }
@@ -232,6 +241,8 @@ export interface Texturteil {
   readonly sorte: Sorte;
   /** Katalogfeld `dach` in Zeilen der Textur (winter.ts, dachschnee); fehlt meist. */
   readonly dach?: Dachangabe;
+  /** Katalogfeld `dach_umriss`: dunkler Rand der Form bleibt im Schnee (winterumriss.ts). */
+  readonly umriss?: boolean;
   /** Geländer oder Durchgang: In einer offenen Halle verschneit nur der Rasen im Bild. */
   readonly rand?: boolean;
   /** Katalogfeld `boden_hell`: kahler Baum auf hellem Belag, halber Schleier (kahlbaum.ts). */

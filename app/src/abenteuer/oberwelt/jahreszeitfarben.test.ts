@@ -145,6 +145,8 @@ describe("Sorte und Jahreszeit", () => {
     expect(sorte("cc4Hecke", undefined)).toBe("busch");
     expect(sorte("ws5Schilf", "pflanze")).toBe("pflanze");
     expect(sorte("sa8Baeckerei", "gebaeude")).toBe("haus");
+    // Gezeichneter Grashang am Bahndamm: fahl wie das Gras (22.12.2026)
+    expect(sorte("wc9BoeschungNord", "boden")).toBe("pflanze");
   });
 
   it("liest die Eigenschaft jahreszeit", () => {

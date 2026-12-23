@@ -153,6 +153,9 @@ def test_sorte_und_jahreszeit():
     assert sorte("cc4Hecke", None) == "busch"
     assert sorte("ws5Schilf", "pflanze") == "pflanze"
     assert sorte("sa8Baeckerei", "gebaeude") == "haus"
+    # Gezeichneter Grashang am Bahndamm: fahl wie das Gras (22.12.2026), der Feuerlöscher bleibt rot
+    assert sorte("wc9BoeschungNord", "boden") == "pflanze"
+    assert sorte("fzFeuerloescher", "deko") == "sonst"
     assert jahreszeit({"jahreszeit": "winter_mild"}) == "winter_mild"
     assert jahreszeit({"jahreszeit": "sommer"}) is None
     befunde = winterbefunde({"jahreszeit": "winter_mild", "objekte": [{"moebel": "wg4BlumeBlau"}]})

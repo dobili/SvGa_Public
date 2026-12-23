@@ -3777,11 +3777,15 @@
       "kind": true,
       "vielfalt_ausnahme": "zwei_plaetze_vorgabe_d8",
       "questorte": ["mapleFalls.clubraum"],
-      "fest_wenn": "junoGetroffen und nicht clubBeigetreten",
+      "fest_wenn": "junoGetroffen und nicht clubBeigetreten und nicht schulVormittagGesehen",
       "fest_auf": [
         {
           "wenn": "nicht junoGetroffen und nicht clubBeigetreten",
           "karte": "mapleFalls.aussen"
+        },
+        {
+          "wenn": "schulVormittagGesehen und nicht clubBeigetreten",
+          "karte": "mapleFalls.clubraum"
         },
         {
           "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen und (nicht reiheJunoBestanden oder (stunde >= 7 und stunde < 21))",

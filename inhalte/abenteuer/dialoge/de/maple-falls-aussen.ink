@@ -46,6 +46,7 @@ VAR verbotGesehen = false
 VAR junoFahrradGesehen = false
 VAR ausgangMapleFallsClubkampf = ""
 VAR junoAnDerSchultuer = false
+VAR schulVormittagGesehen = false
 VAR nadelRiverton = 0
 VAR einladungGesehen = false
 VAR ausgangMapleFallsErsteLektion = ""
@@ -131,10 +132,12 @@ Sag ja. #sprecher:juno #stimmung:laechelt
 - Sie klopft auf das Heft. #sprecher:erzaehler
 Das ist das Clubtagebuch. Da kommt alles rein. #sprecher:juno #stimmung:laechelt
 Du kommst auch rein. Wie schreibt man dich? #sprecher:juno #stimmung:laechelt
-{junoAnDerSchultuer:Raum 12 im Erdgeschoss. Komm, ich bring dich hin.|Nach der Schule, Raum 12 im Erdgeschoss. Keine Ausrede.} #sprecher:juno #stimmung:laechelt
+Nach der Schule, Raum 12 im Erdgeschoss. Keine Ausrede. #sprecher:juno #stimmung:laechelt
 {not abschiedGesehen:
     Eine junge Dame mit Tagebuch und Glitzer. Sie wird dich überallhin schleppen. #sprecher:ambrose #stimmung:laechelt
 }
+// An der Schultür (schultuer) geht es gleich hinein: erst der Schulvormittag, dann der Clubraum.
+{junoAnDerSchultuer: -> schulvormittag}
 -> END
 
 // Die Schultür (Übergang „schule“, wenn: junoGetroffen oder clubBeigetreten). Warum: Das Treffen an
@@ -143,13 +146,25 @@ Du kommst auch rein. Wie schreibt man dich? #sprecher:juno #stimmung:laechelt
 // neben der Schule; Juno ruft, die Szene läuft von selbst, danach geht die Tür auf. Die App fragt
 // `wenn` nach dem Dialog mit den neuen Variablen (oberwelt/useDialogende.ts).
 === schultuer ===
-{junoGetroffen or clubBeigetreten: -> END}
+{clubBeigetreten or schulVormittagGesehen: -> END}
+{junoGetroffen: -> schulvormittag}
 // Wunsch des Autors (28.11.2026): Juno kommt herüber, die Kamera zeigt zuerst, wer ruft.
 Du hast die Hand schon an der Schultür, da ruft jemand von der Bushaltestelle nebenan. #sprecher:erzaehler #schwenk:juno
 Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 ~ junoAnDerSchultuer = true
 ~ angesprochen = true
 -> juno_trifft
+
+// Befund des Autors (23.12.2026, 0.4.22): Der Schulvormittag lief erst, als der Held schon im Clubraum
+// stand und der Coach ihn angesprochen hatte. Jetzt läuft er beim ersten Durchgehen der Tür nach dem
+// Gespräch mit Juno, noch vor dem Clubraum; die Uhr steht auf 14, bevor die Karte sich aufstellt. Der
+// Merker folgt erst am Ende: Wer mitten im Bild neu lädt, sieht es beim nächsten Durchgehen noch einmal.
+=== schulvormittag ===
+In Mathe schiebt dir Juno einen Zettel zu: ein Schachbrett aus Kästchen, darunter „Raum 12! Nach der letzten Stunde!!“. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+In der großen Pause zeigt sie dir den Weg. Zweimal, falls du ihn vergisst. #sprecher:erzaehler
+Nach der letzten Stunde läutet die Schulglocke. #sprecher:erzaehler #klang:schulglocke #uhr:14
+~ schulVormittagGesehen = true
+-> END
 
 // ---------------------------------------------------------------- Zeitbrücke B3: Angeln mit Sam
 // Auftrag Zeitbrücken (9.12.2026): Nach Mamas Nein (maple-falls-wohnzimmer.nicht_ironwood) vergehen

@@ -177,9 +177,6 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Dein Rivale wartet an der Stahlbrücke bis 23 Uhr, solange ihr verabredet seid.
 - [ ] N3558. **Musik nach dem App-Wechsel (0.4.23, nur Beta):** Verlasse das Spiel kurz, etwa für eine Nachricht,
       und komm zurück. Spätestens beim ersten Tippen auf den Bildschirm läuft die Musik wieder.
-- [ ] N3559. **Musik mit Bluetooth-Kopfhörern (0.4.23, nur Beta, iPhone):** Verbinde die Kopfhörer und öffne das
-      Spiel. Hörst du Musik und Zugtöne? Neu dabei: Das Spiel hält jetzt andere Musik (etwa Spotify) an und
-      klingt auch, wenn das iPhone auf lautlos steht. Schaltest du den Ton im Spiel stumm, läuft deine eigene Musik.
 - [ ] N3554. **Warten auf Bus und Zug (0.4.22, nur Beta, dein Wunsch):** Wartet das Gespräch auf ein Fahrzeug,
       fährt die Kamera zu ihm, begleitet es bis zum Halt, zeigt das Aussteigen und kehrt zu dir zurück. Ist das
       Fahrzeug schon im Bild, bleibt sie ruhig. Zum Ausprobieren: der Bus am Park in Maple Falls.

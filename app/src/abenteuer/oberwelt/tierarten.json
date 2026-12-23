@@ -56,7 +56,7 @@
       ]
     },
     "huftiere": {
-      "arten": ["pferd", "pony", "esel", "schaf", "schimmel", "schwein"],
+      "arten": ["pferd", "wildpferd", "pony", "esel", "schaf", "schimmel", "schwein"],
       "verhalten": ["stehen", "grasen", "schlafen", "ausweichen", "rennen", "folgen"]
     },
     "huftiere_liegend": {
@@ -381,6 +381,19 @@
     },
     "pferd": {
       "quelle": "ki-roh/zuordnung_23-11.json#tier.pferd",
+      "breite": 64,
+      "hoehe": 64,
+      "schnitt": "pixellab",
+      "massstab": 0.625,
+      "massstab_nach": "fest",
+      "gemessen": 46,
+      "gemessen_laenge": 50,
+      "fuss": 56,
+      "schritt": 8.8,
+      "zustaende": ["grasen"]
+    },
+    "wildpferd": {
+      "quelle": "werkzeuge/wildpferd_2312.py (Bogen pferd ohne Zaumzeug)",
       "breite": 64,
       "hoehe": 64,
       "schnitt": "pixellab",
@@ -983,6 +996,7 @@
     "taube": "taube",
     "wapiti": "hirsch",
     "waschbaer": "waschbaer",
+    "wildpferd": "wildpferd",
     "ziege": "ziege"
   }
 }

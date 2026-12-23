@@ -25,7 +25,16 @@ import { tierartVon, TIERBILDER } from "./tiere";
 import tierarten from "./tierarten.json";
 
 /** Arten, von denen jedes Tier der Herde sperrt. */
-const SPERRT = new Set(["kuh", "pferd", "pony", "esel", "schimmel", "bison", "hirsch"]);
+const SPERRT = new Set([
+  "kuh",
+  "pferd",
+  "wildpferd",
+  "pony",
+  "esel",
+  "schimmel",
+  "bison",
+  "hirsch",
+]);
 /** Dazu Arten, die breiter als ihre Kachel sind und Abstand brauchen. */
 const BRAUCHT_ABSTAND = new Set([...SPERRT, "pelikan"]);
 /** So weit (Kacheln, auch schräg) liegt das Nachbarfeld eines großen Tiers. */

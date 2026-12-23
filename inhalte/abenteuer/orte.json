@@ -4124,7 +4124,7 @@
         {
           "kennung": "siliconBay.novaServer",
           "name": "figur.nova.name",
-          "sprite": "figuren/nova-pullover.png",
+          "sprite": "figuren/nova.png",
           "dialog": "silicon-bay-serverraum.schummelgeraete_nova",
           "wenn": "nicht novaVersprechen",
           "auftritt": {

@@ -1458,6 +1458,8 @@
     },
     "sc27Festbuehne": {
       "quelle": "spiel/eigene/festbuehne_aufbau.png",
+      "quelle_fein": "spiel/eigene/f2/festbuehne_aufbau.png",
+      "fein": 2,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,

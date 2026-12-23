@@ -4724,6 +4724,8 @@
     },
     "rv27Gedenktafel": {
       "quelle": "spiel/eigene/gedenktafel_odum.png",
+      "quelle_fein": "spiel/eigene/f2/gedenktafel_odum.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

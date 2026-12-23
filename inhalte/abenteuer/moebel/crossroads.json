@@ -1725,6 +1725,8 @@
     },
     "cr12KisteMaerchenfiguren": {
       "quelle": "spiel/eigene/kiste_maerchenfiguren.png",
+      "quelle_fein": "spiel/eigene/f2/kiste_maerchenfiguren.png",
+      "fein": 2,
       "breite": 16,
       "sichtbar_breite": 12,
       "hoehe": 16,

@@ -492,6 +492,8 @@
     },
     "ca7Buehne": {
       "quelle": "spiel/eigene/buehne_finale.png",
+      "quelle_fein": "spiel/eigene/f2/buehne_finale.png",
+      "fein": 2,
       "blickziel": true,
       "breite": 96,
       "hoehe": 48,

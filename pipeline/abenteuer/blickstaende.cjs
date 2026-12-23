@@ -26,6 +26,7 @@ const {
   faelligeBlickpunkte,
   ladeBlickpunkte,
 } = require("./gesamtsimulation-blickpunkte.cjs");
+const { mitEinfuehrung } = require("./aktstand.cjs");
 
 /** Liest --name wert aus der Befehlszeile. */
 function wert(liste, name, vorgabe) {
@@ -33,11 +34,14 @@ function wert(liste, name, vorgabe) {
   return i >= 0 && liste[i + 1] !== undefined ? liste[i + 1] : vorgabe;
 }
 
-/** Der Stand in der Form von aktstand.cjs (tiefe Kopie, damit die Simulation ihn nicht ändert). */
+/**
+ * Der Stand in der Form von aktstand.cjs (tiefe Kopie, damit die Simulation ihn nicht ändert), mit
+ * abgehakten Einführungshinweisen wie dort: Ein offener Hinweis hält im Browser die Blickpunkte an.
+ */
 function standAus(st) {
   return JSON.parse(
     JSON.stringify({
-      vars: st.vars,
+      vars: mitEinfuehrung(st.vars),
       besitz: [...st.besitz],
       karten: st.karten,
       muenzen: st.muenzen,

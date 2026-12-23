@@ -1,3 +1,11 @@
+Stand: 23.12.2026 mittags (Haupt-Chat): **0.4.21 für beta** (main bleibt 0.4.8). Darin: Heldenbilder (54
+Szenenbilder je als Held und als Heldin, 11 mit berichtigten Nebenfiguren) und eigene Bildmitte im Hochformat
+für 59 Bilder (S3), schluss/bildsaetze und schluss/akt4-funde (S2: Akte 2 bis 4, zwölf Zeitsprungbilder,
+Sichtprüfung `teils_ausser_sicht`), Lücken und Sperren hinter Möbeln (s3/mauerluecken), Tiere sperren
+(tiere-sperre), „Was ist neu“ (App-Nebenchat, neuigkeiten). Privat: entwurf-0421, auf main.
+Folgt in 0.4.22: ankunft-dauer, Kamera begleitet ankommende Fahrzeuge (Wunsch des Autors 23.12.),
+fenster-haeuser-2, fenster-innen-2 (S4), Nachtleben Akt 1 (S2). Danach Nachtleben Akte 2 bis 4 und A5 bis A10.
+
 Stand: 23.12.2026 (App-Nebenchat, Zweig `neuigkeiten`): **„Was ist neu“ nach jedem Update auf main** (Wunsch
 des Autors, 23.12.2026). Texte in `app/src/neuigkeiten.json` (Schema `schemas/neuigkeiten.schema.json`): je
 Version Datum und höchstens acht Sätze auf Deutsch und Englisch, getrennt für App und Spiel. Wer die App schon
@@ -17,7 +25,8 @@ Entwurf für die nächste Version auf main (alles seit 0.4.8), zum Lesen für de
 5. Im Schach-Abenteuer reisen deine Begleiter jetzt sichtbar mit dir.
 6. Winter, Nacht und Licht sehen an vielen Orten schöner aus.
 7. Viele Figuren haben ein eigenes Aussehen bekommen und verhalten sich natürlicher.
-8. Außerdem haben wir viele kleine Fehler behoben, an denen man im Spiel hängen bleiben konnte.
+8. Auf den Szenenbildern siehst du jetzt deine eigene Spielfigur, und wir haben viele kleine Fehler
+   behoben.
 
 Stand: 23.12.2026 morgens (Haupt-Chat): **0.4.20 für beta** (main bleibt 0.4.8; der Autor hat die Beta
 dauerhaft freigegeben). Volle Prüfung grün, Simulation Startwerte 1 bis 3 bis zum Abspann, 34 von 34 Orten,

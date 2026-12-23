@@ -139,7 +139,7 @@ describe("Sorte und Jahreszeit", () => {
     expect(sorte("ntFichteGross", "baum")).toBe("nadelbaum");
     expect(sorte("wg4Laubbaum", "baum")).toBe("laubbaum");
     expect(sorte("cc4Hecke", undefined)).toBe("busch");
-    expect(sorte("ws5Schilf", "pflanze")).toBe("pflanze");
+    expect(sorte("ws5Jungtrieb", "pflanze")).toBe("pflanze");
     expect(sorte("sa8Baeckerei", "gebaeude")).toBe("haus");
     // Gezeichneter Grashang am Bahndamm: fahl wie das Gras (22.12.2026)
     expect(sorte("wc9BoeschungNord", "boden")).toBe("pflanze");

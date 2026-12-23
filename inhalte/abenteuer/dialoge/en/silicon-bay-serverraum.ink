@@ -31,7 +31,6 @@ VAR angesehenHintertuer = false
 // Nach ihrer Erklärung in der Arena ist Nova nicht mehr hier; die Bitte zu schweigen käme zu spät.
 {aussageGesehen:
     ~ ohrempfaengerGefunden = true
-    ~ novaVersprechen = true
     Cold as a refrigerator. Metal cabinets in long rows, a thousand green lights, out of rhythm. #sprecher:erzaehler
     In the third drawer of a rolling cabinet lies a white box. Inside, each in its own hollow: earpieces. Five hollows are empty. #sprecher:erzaehler
     Nova said it herself, in front of everyone. The box changes nothing about that anymore. #sprecher:erzaehler

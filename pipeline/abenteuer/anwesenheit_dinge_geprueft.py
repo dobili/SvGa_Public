@@ -1,6 +1,6 @@
 """Szenen an Dingen, in denen die Person nicht fehlt oder nicht nötig ist (anwesenheit_dinge.py)."""
 
-ANKUNFT = "Die Ankunft bei Nacht hat eine eigene Fassung ohne Ivy und Jonah (ankunft_nacht, 21 bis 7 Uhr)."
+ZWILLINGE = "Ivy und Jonah stehen und gehen zusammen; braucht nennt Ivy (zwillinge)."
 BUS = (
     "Der Bus bringt sie; bis dahin bleiben sie auch nachts für die Szene da (nachtszene an "
     "coachCedar, samCedar)."
@@ -27,15 +27,8 @@ KELLER = "Ray ist von 6 bis 18 Uhr hier; abends und nachts sagt der Text, dass d
 # „Karte.Auslöser:Person“ → Grund.
 GEPRUEFT: dict[str, str] = {
     "portDelacroix.musikhaus.schild:odile": "braucht nennt Remy; er geht als Kind früher heim als sie.",
+    "cedarCreek.aussen.zwillingeStreit:jonah": ZWILLINGE,
     "wegCedarRiverton.bahndamm.weiterRiverton:juno": JUNO,
-    "cedarCreek.aussen.basar:ivy": ANKUNFT,
-    "cedarCreek.aussen.basar:jonah": ANKUNFT,
-    "cedarCreek.aussen.busZurueck:ivy": ANKUNFT,
-    "cedarCreek.aussen.busZurueck:jonah": ANKUNFT,
-    "cedarCreek.aussen.plakat:ivy": ANKUNFT,
-    "cedarCreek.aussen.plakat:jonah": ANKUNFT,
-    "cedarCreek.aussen.steg:ivy": ANKUNFT,
-    "cedarCreek.aussen.steg:jonah": ANKUNFT,
     "cedarCreek.aussen.busZurueck:coachDelgado": BUS,
     "cedarCreek.aussen.busZurueck:sam": BUS,
     "cedarCreek.aussen.plakat:coachDelgado": BUS,

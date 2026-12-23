@@ -225,10 +225,11 @@ That's Remy. He helps in the tent every evening. During the day he stands at his
 // Kapitel 37: Das Brett liegt im Geigenkasten; der Held sammelt Bretter mit dem Handkarren.
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
+The woman with the white hair is called Miss Odile. She's a music teacher and has run the club for thirty years. #sprecher:erzaehler
+That's enough for today. There's a camp bed free in the relief tent, next to your mom. Come and see me in the morning. #sprecher:odile #stimmung:nachdenklich
 You spend the night on a camp bed in the relief tent, next to Mom. Outside, the water is draining away. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:brueckeNotzeltNacht
 The next morning the gym is empty except for the folding tables. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
-The woman with the white hair is called Miss Odile. She's a music teacher and has run the club for thirty years. #sprecher:erzaehler
-She lays your board in an empty violin case and closes the lid. #sprecher:erzaehler
+Miss Odile lays your board in an empty violin case and closes the lid. #sprecher:erzaehler
 It's dry in there. Fetch it when you need it, not before. #sprecher:odile #stimmung:nachdenklich
 * [Nod]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 44): kein Handkarren im Bild; er steht draußen.

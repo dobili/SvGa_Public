@@ -137,7 +137,8 @@ VAR reiheDotFehlerfrei = false
 ~ miraGarageGesehen = true
 // Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Tomás winkt dich in die Garage: Ein Reifen ist platt, und allein hebt er das Rad nicht. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
+Gespielt wird bei uns abends. Fass erst mal mit an, das Rad krieg ich allein nicht hoch. #sprecher:tomas #stimmung:laechelt #schwenk:tomas
+Der Reifen ist platt. Zu zweit hebt ihr das Rad von der Achse. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
 Danach der Ölwechsel. Tomás liegt auf dem Rollbrett unter dem Pick-up, nur seine Beine schauen heraus, und du reichst die Schlüssel an. #sprecher:erzaehler #szenenbild:brueckeGarageOel #uhr:16
 Als es dunkel wird, kommt Mira. Staubig bis zu den Ohren. #sprecher:erzaehler #musik:mira #uhr:abend #szenenbild:aus
 Sie stützt sich auf einen Tisch und sieht dich an. #sprecher:erzaehler

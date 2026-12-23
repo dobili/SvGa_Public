@@ -3499,7 +3499,7 @@
           "bis": 7
         }
       ],
-      "fest_wenn": "nicht ankunftCedarCreekGesehen"
+      "fest_wenn": "nicht ankunftCedarCreekGesehen oder (zwillingeStreitOffen und nicht teamAngekommen)"
     },
     "zwillinge": {
       "ort": "cedarCreek",
@@ -3543,7 +3543,7 @@
           "bis": 7
         }
       ],
-      "fest_wenn": "nicht ankunftCedarCreekGesehen"
+      "fest_wenn": "nicht ankunftCedarCreekGesehen oder (zwillingeStreitOffen und nicht teamAngekommen)"
     },
     "joss": {
       "ort": "hochebene",

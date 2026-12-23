@@ -31,7 +31,6 @@ VAR angesehenHintertuer = false
 // Nach ihrer Erklärung in der Arena ist Nova nicht mehr hier; die Bitte zu schweigen käme zu spät.
 {aussageGesehen:
     ~ ohrempfaengerGefunden = true
-    ~ novaVersprechen = true
     Kalt wie in einem Kühlschrank. Schränke aus Metall in langen Reihen, tausend grüne Lichter, ohne Takt. #sprecher:erzaehler
     In der dritten Schublade eines Rollschranks liegt eine weiße Schachtel. Darin, je in einer Mulde: Ohrstöpsel. Fünf Mulden sind leer. #sprecher:erzaehler
     Nova hat es selbst gesagt, vor allen. Die Schachtel ändert daran nichts mehr. #sprecher:erzaehler

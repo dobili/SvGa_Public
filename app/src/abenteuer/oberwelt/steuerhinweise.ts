@@ -8,15 +8,24 @@
  * Zeile im Moment, in dem das Ding zum ersten Mal gebraucht wird (wie erklaerungen.ts für Münzen).
  * Rolle im Gesamtbild: reine Regel für oberwelt/Steuerhinweis.tsx (zeigt die Zeile und hakt ab).
  * Ob ein Hinweis schon kam, merkt sich der Spielstand in den Dialogvariablen.
- * Abhängigkeiten: schnittstelle/spielstand.ts.
+ * Abhängigkeiten: regeln/spieluhr.ts, schnittstelle/spielstand.ts.
  */
+import { stundeJetzt } from "../regeln/spieluhr";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 
 /** Die Hinweise, in der Reihenfolge, in der ein neuer Spieler ihnen begegnet. */
-export type Steuerhinweis = "steuerkreuz" | "aktion" | "tagebuch" | "menue" | "rennen";
+export type Steuerhinweis = "steuerkreuz" | "aktion" | "tagebuch" | "menue" | "rennen" | "warten";
 
 /** Ab diesem Akt kommt der Hinweis zum Rennen (nach Akt 1, Wunsch des Autors, 21.11.2026). */
 const RENNEN_AB_AKT = 2;
+/** In diesen Stunden schlafen die meisten Figuren (pipeline/abenteuer/tagesablauf_nacht.py). */
+const NACHTRUHE = { von: 23, bis: 5 } as const;
+
+/** Schlafen gerade die meisten? Beispiel: 23 Uhr und 3 Uhr ja, 5 Uhr und 22 Uhr nein. */
+function nachtruhe(stand: Abenteuerstand): boolean {
+  const stunde = stundeJetzt(stand);
+  return stunde >= NACHTRUHE.von || stunde < NACHTRUHE.bis;
+}
 
 /** Dialogvariable, die einen Hinweis abhakt. Beispiel: „hinweisSteuerkreuz“. */
 export function hinweisvariable(hinweis: Steuerhinweis): string {
@@ -51,7 +60,10 @@ function gesehen(stand: Abenteuerstand, hinweis: Steuerhinweis): boolean {
  *   gibt es nur „Was jetzt?“, und der Hinweis schickte den Spieler zu einem Pfeil, den es nicht gab
  *   (Durchlauf 22.12.2026, nach dem Zeitsprung in den Oktober). Er kommt dann mit der nächsten;
  * - Menü: einmal, ebenfalls nicht in Erinnerungen;
- * - Rennen: danach, ab Akt 2, beim ersten Mal draußen (gangart.ts).
+ * - Rennen: danach, ab Akt 2, beim ersten Mal draußen (gangart.ts);
+ * - Warten: in der ersten Nachtruhe nach dem Beitritt zum Club. Seit dem Nachtleben (23.12.2026)
+ *   sind nachts die meisten nicht anzutreffen, und nichts sagte, dass man vorspulen kann. In freier
+ *   Welt geht das immer (useWarten.tsx); Erinnerungen haben kein Spielmenü.
  * Beispiel: neuer Spielstand, Einleitung vorbei → „steuerkreuz“; danach am Karton → „aktion“.
  * Sonderfall: Ein alter Spielstand mit Quests bekommt die Hinweise der Reihe nach einmal.
  */
@@ -64,6 +76,8 @@ export function faelligerHinweis(stand: Abenteuerstand, lage: Hinweislage): Steu
   if (!gesehen(stand, "menue")) return "menue";
   const rennen = lage.draussen === true && stand.handlung.akt >= RENNEN_AB_AKT;
   if (rennen && !gesehen(stand, "rennen")) return "rennen";
+  const imClub = stand.dialogvariablen["clubBeigetreten"] === true;
+  if (imClub && nachtruhe(stand) && !gesehen(stand, "warten")) return "warten";
   return null;
 }
 

@@ -137,7 +137,7 @@ export function Oberwelt() {
   const aktionDa = welt !== null && aktionFuer(welt, treffer) !== null;
   const neben = useVerscheuchen(spiel, weltFrei, warten.ruhe, aktionDa); // Tier vor dem Helden
   const hinweis = useSteuerhinweis(k, {
-    frei: weltFrei,
+    frei: weltFrei && !warten.offen,
     erinnerung: welt?.erinnerung === true,
     aktionSichtbar: aktionDa,
     draussen: welt !== null && !welt.innen,

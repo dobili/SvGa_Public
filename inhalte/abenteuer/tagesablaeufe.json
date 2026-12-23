@@ -1,5 +1,5 @@
 {
-  "erklaerung": "Tagesabläufe der benannten Figuren (Wunsch des Autors, 22.11.2026; Entwurf aus pipeline/abenteuer/tagesablauf_entwurf.py, Prüfung pipeline/abenteuer/tagesablauf.py). Stunden der Spieluhr 0 bis 23 (Morgen 6–9, Tag 9–18, Abend 18–21, Nacht 21–6). bloecke: art (arbeit, freizeit, nacht, schlaf, zuhause), von, bis (bis ausschließlich, über Mitternacht möglich, 0 bis 0 heißt den ganzen Tag), karte und feld, tut (steht, sitzt, sitzt am Boden, liegt), blick beim Stehen (oben, unten, links, rechts). Sitzen auf dem Möbel (24.11.2026, Widerspruch des Autors zu RO51): Ohne Stuhlbild steht die Person auf einem guten Stehplatz daneben (app/src/abenteuer/regeln/ohnesitzbild.json, stehplatz.py); kommt das Bild, sitzt sie von selbst. Stehend bleiben nur Plätze ohne Stuhl in einer Fassung (Mutter im Wohnzimmer nach dem Umzugstag, Big Joe, Graham Hale, Gus, Hank, Priya und Teague nachts in der Kantine, deren geräumte Fassung in Akt 3 keine Stühle hat). Ohne Karte unsichtbar, ohne Kollision, nicht ansprechbar: schlaf (drei Stunden, Beginn 22 bis 2 Uhr) und zuhause (Kinder bis 13, 21 bis 7 Uhr). nacht: wach zwischen 21 und 6 Uhr, drinnen (Diner, Kantine, eigene Wohnung) oder unter einer Laterne. ohne_schlaf: geist, roboter, dienst (für den Spieler). hinweis: ueber_grenze (Wege, zu wenige Figuren). folgt_geschichte: Figur in mehreren Orten ohne Heimat, steht immer, wo die Szene sie hinstellt. Regel 1: Ein offener Questschritt hält seine Figur wach an ihrem Questort (questorte; festhalten = regel1, wo der Ablauf sie sonst woanders hätte). fest_wenn (28.11.2026): Bedingung, solange die Szene die Person festhält, weil ein Ankunftsdialog sie an ihrem Platz beschreibt (Zwillinge auf der Bibliothekstreppe). Wechsel nur beim Kartenwechsel. Ortstreue der Dialoge: pipeline/abenteuer/ortstreue.py, App regeln/ortstreue.ts (Dialogvariablen amplatz, ablauf, tageszeit).",
+  "erklaerung": "Tagesabläufe der benannten Figuren (Wunsch des Autors, 22.11.2026; Entwurf aus pipeline/abenteuer/tagesablauf_entwurf.py, Prüfung pipeline/abenteuer/tagesablauf.py). Stunden der Spieluhr 0 bis 23 (Morgen 6–9, Tag 9–18, Abend 18–21, Nacht 21–6). bloecke: art (arbeit, freizeit, nacht, schlaf, zuhause), von, bis (bis ausschließlich, über Mitternacht möglich, 0 bis 0 heißt den ganzen Tag), karte und feld, tut (steht, sitzt, sitzt am Boden, liegt), blick beim Stehen (oben, unten, links, rechts). Sitzen auf dem Möbel (24.11.2026, Widerspruch des Autors zu RO51): Ohne Stuhlbild steht die Person auf einem guten Stehplatz daneben (app/src/abenteuer/regeln/ohnesitzbild.json, stehplatz.py); kommt das Bild, sitzt sie von selbst. Stehend bleiben nur Plätze ohne Stuhl in einer Fassung (Mutter im Wohnzimmer nach dem Umzugstag, Big Joe, Graham Hale, Gus, Hank, Priya und Teague nachts in der Kantine, deren geräumte Fassung in Akt 3 keine Stühle hat). Ohne Karte unsichtbar, ohne Kollision, nicht ansprechbar: schlaf (drei Stunden, Beginn 22 bis 2 Uhr; in Orten mit neuer Nacht sechs Stunden, tagesablauf_nacht.py) und zuhause (Kinder bis 13, 21 bis 7 Uhr). nacht: wach zwischen 21 und 6 Uhr, drinnen (Diner, Kantine, eigene Wohnung) oder unter einer Laterne. nachtmensch: Grund, warum jemand nachts da ist (GRUENDE in tagesablauf_nacht.py). ohne_schlaf: geist, roboter, dienst (für den Spieler). hinweis: ueber_grenze (Wege, zu wenige Figuren). folgt_geschichte: Figur in mehreren Orten ohne Heimat, steht immer, wo die Szene sie hinstellt. Regel 1: Ein offener Questschritt hält seine Figur wach an ihrem Questort (questorte; festhalten = regel1, wo der Ablauf sie sonst woanders hätte). fest_wenn (28.11.2026): Bedingung, solange die Szene die Person festhält, weil ein Ankunftsdialog sie an ihrem Platz beschreibt (Zwillinge auf der Bibliothekstreppe). Wechsel nur beim Kartenwechsel. Ortstreue der Dialoge: pipeline/abenteuer/ortstreue.py, App regeln/ortstreue.ts (Dialogvariablen amplatz, ablauf, tageszeit).",
   "schemaVersion": 1,
   "figuren": {
     "abe": {
@@ -59,7 +59,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "mapleFalls.park",
           "feld": [3, 12],
@@ -84,23 +84,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "mapleFalls.diner",
           "feld": [1, 9],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "mapleFalls.diner",
-          "feld": [1, 9],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ],
       "questorte": ["mapleFalls.park"]
@@ -111,7 +103,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "wegMapleCedar.landstrasse",
           "feld": [49, 14],
@@ -152,23 +144,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "wegMapleCedar.flussweg",
           "feld": [87, 13],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "wegMapleCedar.flussweg",
-          "feld": [87, 13],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -643,7 +627,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "cedarCreek.waschsalon",
           "feld": [10, 5],
@@ -684,23 +668,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "cedarCreek.aussen",
           "feld": [17, 5],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "cedarCreek.aussen",
-          "feld": [17, 5],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ],
       "questorte": ["cedarCreek.waschsalon"]
@@ -954,16 +930,8 @@
       "ort": "cedarCreek",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "cedarCreek.aussen",
-          "feld": [9, 14],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "cedarCreek.aussen",
           "feld": [9, 14],
@@ -1004,7 +972,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ]
     },
@@ -1106,7 +1074,7 @@
       "bloecke": [
         {
           "art": "nacht",
-          "von": 2,
+          "von": 5,
           "bis": 6,
           "karte": "mapleFalls.diner",
           "feld": [7, 8],
@@ -1155,7 +1123,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ]
     },
@@ -1422,16 +1390,8 @@
       "ort": "mapleFalls",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "mapleFalls.diner",
-          "feld": [7, 11],
-          "tut": "sitzt"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 13,
           "karte": "mapleFalls.park",
           "feld": [30, 25],
@@ -1464,7 +1424,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ]
     },
@@ -1623,16 +1583,8 @@
       "ort": "wegCedarRiverton",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "wegCedarRiverton.zedernwald",
-          "feld": [63, 12],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "wegCedarRiverton.zedernwald",
           "feld": [63, 12],
@@ -1673,7 +1625,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ]
     },
@@ -1940,6 +1892,14 @@
       "kind": false,
       "bloecke": [
         {
+          "art": "nacht",
+          "von": 5,
+          "bis": 7,
+          "karte": "mapleFalls.diner",
+          "feld": [4, 6],
+          "tut": "sitzt"
+        },
+        {
           "art": "freizeit",
           "von": 7,
           "bis": 9,
@@ -1966,23 +1926,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "mapleFalls.diner",
           "feld": [4, 6],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 7,
-          "karte": "mapleFalls.diner",
-          "feld": [4, 6],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -2117,6 +2069,14 @@
       "kind": false,
       "bloecke": [
         {
+          "art": "nacht",
+          "von": 5,
+          "bis": 6,
+          "karte": "mapleFalls.diner",
+          "feld": [11, 4],
+          "tut": "sitzt"
+        },
+        {
           "art": "freizeit",
           "von": 6,
           "bis": 10,
@@ -2143,23 +2103,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "mapleFalls.diner",
           "feld": [11, 4],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "mapleFalls.diner",
-          "feld": [11, 4],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ],
       "questorte": ["mapleFalls.clubraum"],
@@ -2694,7 +2646,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "cedarCreek.drechslerei",
           "feld": [9, 9],
@@ -2735,23 +2687,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "cedarCreek.aussen",
           "feld": [30, 30],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "cedarCreek.aussen",
-          "feld": [30, 30],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -2954,7 +2898,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "wegCedarRiverton.zedernwald",
           "feld": [29, 16],
@@ -2995,23 +2939,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "wegCedarRiverton.zedernwald",
           "feld": [54, 3],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "wegCedarRiverton.zedernwald",
-          "feld": [54, 3],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -3476,7 +3412,8 @@
           "tut": "steht"
         }
       ],
-      "fest_wenn": "nicht dinerAbendErlebt"
+      "fest_wenn": "nicht dinerAbendErlebt",
+      "nachtmensch": "diner"
     },
     "henri": {
       "ort": "portDelacroix",
@@ -3903,7 +3840,7 @@
           "karte": "mapleFalls.aussen"
         },
         {
-          "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen",
+          "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen und (nicht reiheJunoBestanden oder (stunde >= 7 und stunde < 21))",
           "karte": "mapleFalls.clubraum"
         },
         {
@@ -4059,7 +3996,8 @@
           "tut": "steht"
         }
       ],
-      "fest_wenn": "(nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen) oder (saeckeBriefe und nicht briefKetteringZugestellt)"
+      "fest_wenn": "(nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen) oder (saeckeBriefe und nicht briefKetteringZugestellt)",
+      "nachtmensch": "bus"
     },
     "kiki": {
       "ort": "wegIronwoodSilicon",
@@ -4758,7 +4696,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 9,
           "karte": "mapleFalls.wohnzimmer",
           "feld": [16, 7],
@@ -4786,33 +4724,25 @@
           "von": 17,
           "bis": 21,
           "karte": "mapleFalls.wohnzimmer",
-          "feld": [18, 7],
-          "tut": "steht"
+          "feld": [16, 6],
+          "tut": "sitzt"
         },
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "mapleFalls.wohnzimmer",
-          "feld": [18, 7],
-          "tut": "steht"
+          "feld": [16, 6],
+          "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "mapleFalls.wohnzimmer",
-          "feld": [18, 7],
-          "tut": "steht"
+          "von": 23,
+          "bis": 5
         }
       ],
       "questorte": ["mapleFalls.wohnzimmer"],
-      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen und nicht mamaSpielt) oder (dinerLilyOffen und nicht dinerLos und nicht mamaSpielt) oder (epilogGesehen und nicht postGesehen)"
+      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (stunde >= 5 und stunde < 23 und ((studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen und nicht mamaSpielt) oder (dinerLilyOffen und nicht dinerLos und nicht mamaSpielt) oder (epilogGesehen und nicht postGesehen)))"
     },
     "ngata": {
       "ort": "sternwarte",
@@ -5027,7 +4957,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "cedarCreek.bibliothek",
           "feld": [13, 7],
@@ -5076,15 +5006,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "cedarCreek.aussen",
-          "feld": [31, 30],
-          "tut": "sitzt"
+          "bis": 5
         }
       ],
       "questorte": ["cedarCreek.bibliothek"],
@@ -5482,7 +5404,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "wegMapleCedar.landstrasse",
           "feld": [6, 13],
@@ -5531,15 +5453,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "wegMapleCedar.flussweg",
-          "feld": [54, 20],
-          "tut": "sitzt"
+          "bis": 5
         }
       ]
     },
@@ -5799,7 +5713,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "cedarCreek.aussen",
           "feld": [53, 14],
@@ -5840,23 +5754,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
+          "bis": 23,
           "karte": "cedarCreek.aussen",
           "feld": [50, 24],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "cedarCreek.aussen",
-          "feld": [50, 24],
-          "tut": "sitzt"
         }
       ],
       "fest_wenn": "nicht gefundenSchluessel"
@@ -6012,8 +5918,13 @@
       "kind": false,
       "bloecke": [
         {
+          "art": "schlaf",
+          "von": 4,
+          "bis": 7
+        },
+        {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
           "karte": "wegCedarRiverton.bahndamm",
           "feld": [57, 10],
@@ -6054,25 +5965,13 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 23,
-          "karte": "wegCedarRiverton.bahndamm",
-          "feld": [39, 4],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
+          "bis": 4,
           "karte": "wegCedarRiverton.bahndamm",
           "feld": [39, 4],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "nachtmensch": "nachtzug"
     },
     "schiffskoch": {
       "ort": "wegSiliconDelacroix",
@@ -6127,8 +6026,13 @@
       "kind": false,
       "bloecke": [
         {
+          "art": "schlaf",
+          "von": 4,
+          "bis": 7
+        },
+        {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
           "karte": "mapleFalls.park",
           "feld": [16, 24],
@@ -6169,26 +6073,14 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
-          "karte": "mapleFalls.diner",
-          "feld": [11, 7],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
+          "bis": 4,
           "karte": "mapleFalls.diner",
           "feld": [11, 7],
           "tut": "sitzt"
         }
       ],
-      "questorte": ["mapleFalls.park"]
+      "questorte": ["mapleFalls.park"],
+      "nachtmensch": "nachtschwaermer"
     },
     "slick": {
       "ort": "riverton",
@@ -9581,7 +9473,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "mapleFalls.park",
           "feld": [17, 11],
@@ -9606,15 +9498,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 3,
+          "bis": 23,
           "karte": "mapleFalls.aussen",
           "feld": [34, 12],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9622,16 +9514,13 @@
       "ort": "cedarCreek",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 0,
-          "bis": 6,
-          "karte": "cedarCreek.aussen",
-          "feld": [26, 25],
-          "tut": "steht"
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
         },
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 8,
           "bis": 10,
           "karte": "cedarCreek.aussen",
           "feld": [26, 25],
@@ -9662,11 +9551,15 @@
           "tut": "sitzt"
         },
         {
-          "art": "schlaf",
+          "art": "nacht",
           "von": 21,
-          "bis": 0
+          "bis": 5,
+          "karte": "cedarCreek.aussen",
+          "feld": [26, 25],
+          "tut": "steht"
         }
-      ]
+      ],
+      "nachtmensch": "nachtschwaermer"
     },
     "botHolger": {
       "ort": "wegRivertonIronwood",
@@ -10152,6 +10045,7 @@
       ]
     },
     "zane": {
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10197,6 +10091,7 @@
       ]
     },
     "dante": {
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10242,6 +10137,7 @@
       ]
     },
     "jojo": {
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10287,6 +10183,7 @@
       ]
     },
     "rae": {
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
@@ -10304,7 +10201,7 @@
           "von": 12,
           "bis": 14,
           "karte": "siliconBay.altstadt",
-          "feld": [14, 42],
+          "feld": [17, 51],
           "tut": "steht"
         },
         {
@@ -10321,7 +10218,7 @@
           "von": 20,
           "bis": 22,
           "karte": "siliconBay.aussen",
-          "feld": [29, 53],
+          "feld": [24, 53],
           "tut": "steht"
         },
         {
@@ -10623,6 +10520,7 @@
       "vielfalt_ausnahme": "gast_ihrer_stunde"
     },
     "mika": {
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
@@ -10678,6 +10576,7 @@
       ]
     },
     "brick": {
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
@@ -10695,7 +10594,7 @@
           "von": 12,
           "bis": 14,
           "karte": "siliconBay.altstadt",
-          "feld": [34, 51],
+          "feld": [18, 51],
           "tut": "steht"
         },
         {
@@ -10712,7 +10611,7 @@
           "von": 20,
           "bis": 22,
           "karte": "siliconBay.aussen",
-          "feld": [19, 53],
+          "feld": [22, 53],
           "tut": "steht"
         },
         {

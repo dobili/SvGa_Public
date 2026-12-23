@@ -136,6 +136,7 @@
         },
         {
           "kennung": "mapleFalls.mutter",
+          "uhr": true,
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter",
@@ -284,6 +285,7 @@
         },
         {
           "kennung": "mapleFalls.owen",
+          "uhr": true,
           "nachts_heim": true,
           "name": "figur.owen.name",
           "sprite": "figuren/owen.png",
@@ -835,6 +837,7 @@
         },
         {
           "kennung": "cedarCreek.zwillinge",
+          "uhr": true,
           "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.ivy.name",
           "sprite": "figuren/ivy.png",
@@ -843,6 +846,7 @@
         },
         {
           "kennung": "cedarCreek.jonah",
+          "uhr": true,
           "nachts_heim": "ankunftCedarCreekGesehen",
           "name": "figur.jonah.name",
           "sprite": "figuren/jonah.png",
@@ -996,6 +1000,13 @@
         {
           "name": "bahnhof",
           "art": "start"
+        },
+        {
+          "name": "zugRiverton",
+          "karte": "cedarCreek.aussen",
+          "art": "dialog",
+          "dialog": "cedar-creek-aussen.zug_riverton",
+          "wenn": "ankunftRivertonGesehen"
         },
         {
           "name": "bibliothekTuer",
@@ -1304,6 +1315,7 @@
         },
         {
           "kennung": "wegMapleCedar.pratt",
+          "uhr": true,
           "nachts_heim": true,
           "name": "figur.pratt.name",
           "sprite": "figuren/pratt.png",
@@ -1942,6 +1954,7 @@
           "sprite": "figuren/skater-jo.png",
           "dialog": "bullies.zane",
           "gegner": "riverton.bullyZane",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
         },
@@ -1951,6 +1964,7 @@
           "sprite": "figuren/dante.png",
           "dialog": "bullies.dante",
           "gegner": "riverton.bullyDante",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0"
         },
@@ -1960,6 +1974,7 @@
           "sprite": "figuren/jojo.png",
           "dialog": "bullies.jojo",
           "gegner": "riverton.bullyJojo",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0"
         },
@@ -4139,6 +4154,7 @@
           "sprite": "figuren/bot-nele.png",
           "dialog": "bullies.rae",
           "gegner": "siliconBay.bullyRae",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "bullyRaeAngesprochen < 2 und nicht bullyRaeGespielt"
         },
@@ -4148,6 +4164,7 @@
           "sprite": "figuren/mika.png",
           "dialog": "bullies.mika",
           "gegner": "siliconBay.bullyMika",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "nicht bullyMikaBesiegt und bullyMikaAngesprochen < 3 und nadelSiliconBay >= 0"
         },
@@ -4157,6 +4174,7 @@
           "sprite": "figuren/brick.png",
           "dialog": "bullies.brick",
           "gegner": "siliconBay.bullyBrick",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "nicht bullyBrickBesiegt und bullyBrickAngesprochen < 3 und nadelSiliconBay >= 0"
         }

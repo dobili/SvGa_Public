@@ -190,7 +190,7 @@ function fasseAn(welt, st, ort, hier, o, a) {
       st.meldungen.add(`Objekt ohne Eintrag in orte.json: ${hier}.${o.name}`);
     return false;
   }
-  if (a.art === "start") return false;
+  if (a.art === "start" || !gilt(st, a.wenn)) return false; // `wenn`: figurbedingung.ts
   melde(welt, st, { art: "ort", karte: hier, ausloeser: a.name });
   if (a.dialog)
     wendeFolgenAn(

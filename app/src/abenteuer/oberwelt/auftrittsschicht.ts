@@ -9,12 +9,15 @@
  * {rivale} plötzlich im Raum. Wer dazukommt, soll man hereinkommen sehen.
  * Die Wege beginnen erst, wenn die Oberwelt sie freigibt (`gibFrei`, Oberwelt.tsx): solange die
  * Ergebniskarte der Partie offen ist, sähe man sie nicht. Wartende stehen sofort an ihrem Platz.
+ * Wer geht, wartet das Gespräch ab (Fund 23.12.2026): Nach dem dritten Sieg liefen Zane, Dante und
+ * Jojo los, während Jojo dem Helden noch antwortete.
  * Sonderfälle: Sitzende und Liegende gehen nicht; sie blenden an ihrem Platz ein oder aus. Ohne
  * Übergang auf der Karte ebenso.
  * Rolle im Gesamtbild: Teil der Szene (szene.ts). Abhängigkeiten: Phaser, auftrittsbild.ts,
  * fuehrungsschicht.ts, standlage.ts, regeln/auftritt.ts, sitzrichtung.ts, zuwendungsschicht.ts.
  */
 import Phaser from "phaser";
+import { imGespraech } from "./gespraechsruhe";
 import { eingangsfeld, type Auftrittsfeld, type Auftrittsplan } from "../regeln/auftritt";
 import type { Sichtfeld } from "../regeln/sichtsperre";
 import {
@@ -45,6 +48,8 @@ export interface Szenenauftritt {
 
 /** So lange (ms) steht die Karte still, bevor die erste Figur hereinkommt: erst sehen, dann gehen. */
 const VERZUG_MS = 400;
+/** So oft (ms) sieht eine Gehende nach, ob das Gespräch zu Ende ist. */
+const GESPRAECH_MS = 200;
 
 /** Eine Figur der Karte (Sprite mit Namen), oder null. */
 function figurNamens(z: Fuehrungszugang, name: string): Phaser.Physics.Arcade.Sprite | null {
@@ -118,7 +123,17 @@ export class Auftrittsschicht {
 
   private beginne(): void {
     for (const name of this.auftritt?.plan.kommen ?? []) this.komm(name);
-    for (const { name } of this.auftritt?.plan.gehen ?? []) this.geh(name);
+    this.gehtNachGespraech((this.auftritt?.plan.gehen ?? []).map((g) => g.name));
+  }
+
+  /** Alle Gehenden brechen zusammen auf, sobald kein Gespräch mehr läuft. */
+  private gehtNachGespraech(namen: readonly string[]): void {
+    if (namen.length === 0) return;
+    if (imGespraech(this.z.szene)) {
+      this.z.szene.time.delayedCall(GESPRAECH_MS, () => this.gehtNachGespraech(namen));
+      return;
+    }
+    for (const name of namen) this.geh(name);
   }
 
   /** Erscheint am Übergang und geht zum eigenen Platz (oder blendet dort ein). */
@@ -154,7 +169,8 @@ export class Auftrittsschicht {
   /** Geht zum nächsten Übergang hinaus (oder blendet am Platz aus). */
   private geh(name: string): void {
     const figur = figurNamens(this.z, name);
-    if (!figur) return;
+    // Schon fort: Ein `#gehe` des Gesprächs hat sie hinausgeführt.
+    if (!figur || figur.getData(GEGANGEN) === true) return;
     const hier = platz(this.z, name);
     const von = this.auftritt?.von[name];
     const feld = hier && !ruht(figur) ? eingangsfeld(hier, uebergangsfelder(this.z), von) : null;

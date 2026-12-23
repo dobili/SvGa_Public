@@ -756,10 +756,10 @@
     {
       "name": "laeufer",
       "typ": "statist",
-      "feld": [46, 24],
+      "feld": [46, 25],
       "eigenschaften": {
-        "von": "46,24",
-        "bis": "57,24",
+        "von": "46,25",
+        "bis": "57,25",
         "tun": "zwei Kinder laufen um die Wette",
         "wann": "kinder"
       }

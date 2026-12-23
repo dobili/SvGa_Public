@@ -2573,8 +2573,8 @@
       "typ": "statist",
       "feld": [20, 10],
       "eigenschaften": {
-        "von": "17,9",
-        "bis": "28,10",
+        "von": "17,10",
+        "bis": "23,11",
         "tun": "lässt einen Drachen steigen",
         "wann": "kinder"
       }

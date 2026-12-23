@@ -6,7 +6,7 @@
       "statisten": [
         {
           "name": "kindA",
-          "x": 32,
+          "x": 37,
           "y": 40,
           "tun": "rennt zwischen den Fahnenmasten herum",
           "bild": "statist-02",
@@ -16,7 +16,7 @@
         },
         {
           "name": "kindB",
-          "x": 44,
+          "x": 35,
           "y": 41,
           "tun": "rennt hinter kindA her, zwischen den Fahnenmasten",
           "bild": "statist-05",
@@ -26,7 +26,7 @@
         },
         {
           "name": "fans",
-          "x": 20,
+          "x": 12,
           "y": 45,
           "tun": "laufen mit Schals zur Halle",
           "bild": null,
@@ -676,8 +676,8 @@
         },
         {
           "name": "postbotin",
-          "x": 45,
-          "y": 8,
+          "x": 40,
+          "y": 10,
           "tun": "fährt mit dem Rad die Post aus",
           "bild": null,
           "rolle": null,
@@ -917,7 +917,7 @@
         {
           "name": "betreuerin",
           "x": 20,
-          "y": 90,
+          "y": 89,
           "tun": "zählt Westen in einem Wäschekorb",
           "bild": null,
           "rolle": null,

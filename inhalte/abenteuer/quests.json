@@ -1136,7 +1136,16 @@
           "ereignis": {
             "art": "ort",
             "karte": "ironwood.aussen"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "verbotGesehen und nicht junoFahrradGesehen und nicht ankunftIronwoodGesehen",
+              "ziel": {
+                "karte": "mapleFalls.aussen",
+                "objekt": "juno"
+              }
+            }
+          ]
         },
         {
           "text": "quest.turnier.schritt3",
@@ -5125,6 +5134,48 @@
           },
           "umwege": [
             {
+              "wenn": "bullyZaneBesiegt und nicht bullyDanteBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "dante"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyJojoBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "jojo"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyMikaBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "mika"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyBrickBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "brick"
+              }
+            },
+            {
+              "wenn": "bullyKipBesiegt und nicht bullyTreyBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "trey"
+              }
+            },
+            {
+              "wenn": "bullyKipBesiegt und nicht bullySloaneBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "sloane"
+              }
+            },
+            {
               "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
               "ziel": {
                 "karte": "siliconBay.hafen",
@@ -5160,6 +5211,48 @@
           },
           "umwege": [
             {
+              "wenn": "bullyZaneBesiegt und nicht bullyDanteBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "dante"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyJojoBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "jojo"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyMikaBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "mika"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyBrickBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "brick"
+              }
+            },
+            {
+              "wenn": "bullyKipBesiegt und nicht bullyTreyBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "trey"
+              }
+            },
+            {
+              "wenn": "bullyKipBesiegt und nicht bullySloaneBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "sloane"
+              }
+            },
+            {
               "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
               "ziel": {
                 "karte": "siliconBay.hafen",
@@ -5194,6 +5287,48 @@
             "objekt": "zane"
           },
           "umwege": [
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyDanteBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "dante"
+              }
+            },
+            {
+              "wenn": "bullyZaneBesiegt und nicht bullyJojoBesiegt",
+              "ziel": {
+                "karte": "riverton.bahnhofshalle",
+                "objekt": "jojo"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyMikaBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "mika"
+              }
+            },
+            {
+              "wenn": "bullyRaeBesiegt und nicht bullyBrickBesiegt",
+              "ziel": {
+                "karte": "siliconBay.hafen",
+                "objekt": "brick"
+              }
+            },
+            {
+              "wenn": "bullyKipBesiegt und nicht bullyTreyBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "trey"
+              }
+            },
+            {
+              "wenn": "bullyKipBesiegt und nicht bullySloaneBesiegt",
+              "ziel": {
+                "karte": "capitalArena.aussen",
+                "objekt": "sloane"
+              }
+            },
             {
               "wenn": "bullyZaneBesiegt und nicht bullyRaeBesiegt",
               "ziel": {

@@ -725,12 +725,12 @@
     {
       "name": "postbotin",
       "typ": "statist",
-      "feld": [45, 8],
+      "feld": [40, 10],
       "eigenschaften": {
         "tun": "fährt mit dem Rad die Post aus",
         "wann": "morgen",
-        "von": "45,8",
-        "bis": "53,8",
+        "von": "40,10",
+        "bis": "53,10",
         "sagt": "statist.lockport.aussen.postbotin"
       }
     },
@@ -763,7 +763,7 @@
       "eigenschaften": {
         "tun": "streicht die Bordwand des Lastkahns",
         "wann": "arbeit",
-        "von": "11,20",
+        "von": "12,20",
         "bis": "14,20",
         "sagt": "statist.lockport.aussen.kahnmaler",
         "blick": "links"
@@ -896,11 +896,17 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["rustikal", "klassisch", "natur", "einfach", "laendlich", "landhaus", "modern"],
+  "stil": [
+    "rustikal",
+    "klassisch",
+    "natur",
+    "einfach",
+    "laendlich",
+    "landhaus",
+    "modern"
+  ],
   "ufer": "stein",
   "datei": "karten/lockport-aussen.json",
   "wasserton": "kanal",
-  "sperren": [
-    [26, 9]
-  ]
+  "sperren": [[26, 9]]
 }

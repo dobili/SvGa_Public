@@ -803,7 +803,7 @@ Mika lowers her phone. Okay. We'll cut that out. #sprecher:erzaehler
 -> END
 
 === mika_still ===
-Mika films the harbour, not you. #sprecher:erzaehler
+{amplatz:Mika films the harbor, not you.|Mika films the market stalls, not you.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Brick (Raes Clique)

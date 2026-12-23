@@ -59,7 +59,6 @@ GEPRUEFT: dict[str, str] = {
         "Die Zeile beschreibt nur Kip und die beiden anderen, keinen Ort."
     ),
     "einstieg:brick:bullies.brick_wieder": _ORTSNEUTRAL,
-    "einstieg:mika:bullies.mika_wieder": _ORTSNEUTRAL,
     "einstieg:rae:bullies.rae_nach_sieg_bully": _ORTSNEUTRAL,
     "schwenk:sam:maple-falls-clubraum.sam_partie_danach": (
         "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "

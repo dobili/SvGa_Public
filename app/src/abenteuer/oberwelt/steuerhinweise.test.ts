@@ -69,6 +69,38 @@ describe("faelligerHinweis", () => {
     expect(folge(akt2, MIT_PFEIL)).toEqual(["steuerkreuz", "tagebuch", "menue"]);
   });
 
+  describe("Warten in der Nacht (23.12.2026)", () => {
+    const VORHER = ["steuerkreuz", "tagebuch", "menue"];
+    const um = (
+      stunde: number,
+      variablen: Record<string, boolean> = { clubBeigetreten: true },
+    ) => ({
+      ...LEER,
+      quests: [QUEST],
+      spieluhr: (24 + stunde) * 60,
+      dialogvariablen: { ...LEER.dialogvariablen, ...variablen },
+    });
+
+    it("kommt zwischen 23 und 5 Uhr, einmal, nach den übrigen", () => {
+      for (const stunde of [23, 0, 4]) {
+        expect(folge(um(stunde), MIT_PFEIL)).toEqual([...VORHER, "warten"]);
+      }
+    });
+
+    it("schweigt am Tag, abends, vor dem Beitritt, in Erinnerungen und solange die Welt nicht frei ist", () => {
+      for (const stunde of [5, 12, 22]) expect(folge(um(stunde), MIT_PFEIL)).toEqual(VORHER);
+      expect(folge(um(3, {}), MIT_PFEIL)).toEqual(VORHER);
+      expect(folge(um(3), { ...MIT_PFEIL, erinnerung: true })).toEqual(["steuerkreuz"]);
+      expect(folge(um(3), { ...MIT_PFEIL, frei: false })).toEqual([]);
+    });
+
+    it("kommt auch in einem alten Spielstand, der die übrigen Hinweise schon kennt", () => {
+      const alt = { clubBeigetreten: true, hinweisSteuerkreuz: true, hinweisAktion: true };
+      const stand = um(3, { ...alt, hinweisTagebuch: true, hinweisMenue: true });
+      expect(folge(stand, { ...MIT_PFEIL, aktionSichtbar: true })).toEqual(["warten"]);
+    });
+  });
+
   it("merkt sich jeden Hinweis in einer Dialogvariablen", () => {
     expect(hinweisvariable("tagebuch")).toBe("hinweisTagebuch");
     expect(hakeAb(LEER, "menue").dialogvariablen["hinweisMenue"]).toBe(true);

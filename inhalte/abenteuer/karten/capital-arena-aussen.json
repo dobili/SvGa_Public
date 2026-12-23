@@ -15180,7 +15180,7 @@
      "id": 51,
      "name": "kindA",
      "type": "statist",
-     "x": 512,
+     "x": 592,
      "y": 640,
      "width": 16,
      "height": 16,
@@ -15190,12 +15190,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "31,40"
+       "value": "37,40"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "45,40"
+       "value": "41,40"
       },
       {
        "name": "tun",
@@ -15218,7 +15218,7 @@
      "id": 52,
      "name": "kindB",
      "type": "statist",
-     "x": 704,
+     "x": 560,
      "y": 656,
      "width": 16,
      "height": 16,
@@ -15228,7 +15228,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "31,41"
+       "value": "35,41"
       },
       {
        "name": "bis",
@@ -15256,7 +15256,7 @@
      "id": 53,
      "name": "fans",
      "type": "statist",
-     "x": 320,
+     "x": 192,
      "y": 720,
      "width": 16,
      "height": 16,
@@ -15271,7 +15271,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "26,45"
+       "value": "22,45"
       },
       {
        "name": "tun",

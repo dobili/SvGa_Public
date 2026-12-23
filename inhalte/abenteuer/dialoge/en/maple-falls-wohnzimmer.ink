@@ -561,6 +561,8 @@ People are afraid of other people, of debts, of the dentist. But of a town. #spr
 - Not to the tournament, you say. That is a distinction lawyers make. #sprecher:ambrose #stimmung:laechelt
 He doesn't sound reproachful. He sounds curious. #sprecher:erzaehler
 For the first time since Riverton, something interests him more than the tables. #sprecher:erzaehler
+// Der Weg (Entscheidung des Autors, 22.12.2026): Wer gleich loslief, ging zehn Karten zu Fuß.
+There is still time until Saturday. Juno will surely know how to get to Ironwood. #sprecher:erzaehler
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).

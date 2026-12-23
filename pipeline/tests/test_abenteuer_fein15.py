@@ -134,7 +134,9 @@ AUSNAHMEN_FEINER = {2.0: 105, 2.5: 121}
 # Einträge mit fein 1.5 (Gebäude, Teile der Wahl „heute“ mit 1,5-Fassung; dazu die vier Hütten Summit
 # City, 12.12.2026 abends; dazu die zwei kahlen Birken am Bahndamm, 22.12.2026, und vier kahle
 # Bäume für die Schneekarten, 23.12.2026); steht fest wie oben.
-ANDERTHALB = 241  # ein Eintrag mit 1,5 hat seit dem 14.12.2026 eine Neuzeichnung mit 2,5
+# Ein Eintrag mit 1,5 hat seit dem 14.12.2026 eine Neuzeichnung mit 2,5; dazu kam am 23.12.2026 das
+# Wärterhaus im Epilog (wr12WaerterhausOffen, gleiche Dichte wie das vernagelte).
+ANDERTHALB = 242
 
 
 def test_ausnahmen_feiner_nur_nach_mappe3():

@@ -53,7 +53,7 @@ Die Bretter vor dem Stolleneingang sind nur noch angelehnt. Du schiebst sie zur 
 Die Schublade am Tisch klemmt, dann gibt sie nach. Darin liegt ein Logbuch, die Seiten gewellt vom Wasser. Die letzte Eintragung ist von 1866. #sprecher:erzaehler
 „Februar 1866. Gideon, der Schmied, holt zwei Kerzen für den kranken Fremden über dem Laden. Er schreibe noch einen Brief.“ #sprecher:erzaehler
 ~ gibFund("logbuch1866")
-Dahinter ist eine alte Grubenlampe verstaut. #sprecher:erzaehler
+Darunter liegt eine alte Grubenlampe. #sprecher:erzaehler
 ~ gibFund("grubenlampe1866")
 {ambroseSprichtWieder:
     {not abschiedGesehen:

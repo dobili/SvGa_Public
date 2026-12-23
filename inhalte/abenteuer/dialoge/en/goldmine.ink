@@ -53,7 +53,7 @@ The boards in front of the mine entrance are only leaning there now. You push th
 The table drawer sticks, then it gives. Inside lies a logbook, its pages warped by water. The last entry is from 1866. #sprecher:erzaehler
 “February 1866. Gideon the blacksmith fetches two candles for the sick stranger above the store. Says he is still writing a letter.” #sprecher:erzaehler
 ~ gibFund("logbuch1866")
-Behind it an old miner's lamp is stowed away. #sprecher:erzaehler
+Under it lies an old miner's lamp. #sprecher:erzaehler
 ~ gibFund("grubenlampe1866")
 {ambroseSprichtWieder:
     {not abschiedGesehen:

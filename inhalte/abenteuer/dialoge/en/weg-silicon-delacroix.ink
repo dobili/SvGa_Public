@@ -210,9 +210,10 @@ Whoever solves it gets to blow the horn once. #sprecher:kapitaen #stimmung:lacht
     -> END
 
 === kapitaen_horn ===
+// Teil 85 (23.12.2026): Der Kapitän nahm die Zettel vom Steuer aus; der Rahmen hängt vier Reihen weiter oben.
+The captain takes the three slips from the frame, folds them and puts them in his breast pocket. “Thirty years.” #sprecher:erzaehler #gehe:kapitaen>12,67 #schwenk:kapitaen
 ~ kapitaensproblemGeloest = true
-The captain takes the three slips from the frame, folds them and puts them in his breast pocket. “Thirty years.” #sprecher:erzaehler
-He points to the cord above the helm. #sprecher:erzaehler
+He points to the cord above the helm. #sprecher:erzaehler #gehe:kapitaen>15,69 #schwenk:held
 Pull. Hard. #sprecher:kapitaen #stimmung:laechelt
 A deep note rolls across the water. On a fishing boat far off, someone waves back. #sprecher:erzaehler
 ~ gibFund("kapitaensmuetze")

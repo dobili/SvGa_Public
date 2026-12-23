@@ -14,14 +14,29 @@ import {
 } from "../regeln/tagesablauf";
 import { nachtsheim } from "../regeln/nachtsheim";
 import glasdaten from "./fensterglas.json" with { type: "json" };
-import { istWach } from "./fensterwache";
+import { hausBrennt, istWach } from "./fensterwache";
+import wohnhauslicht from "./wohnhauslicht.json" with { type: "json" };
 
 const INHALTE = "../inhalte/abenteuer";
 const lies = <T>(pfad: string): T => JSON.parse(readFileSync(`${INHALTE}/${pfad}`, "utf8")) as T;
 const ablaeufe = lies<Tagesablaeufe>("tagesablaeufe.json");
-const orte = lies<{ orte: { kennung: string; figuren: Ortsfigur[] }[] }>("orte.json").orte;
-const figuren = orte.find((o) => o.kennung === "mapleFalls")?.figuren ?? [];
-const ORT = { kennung: "mapleFalls", figuren };
+interface Karteneintrag {
+  kennung: string;
+  datei: string;
+  zustaende?: Record<string, string>;
+}
+interface Ort {
+  kennung: string;
+  figuren: Ortsfigur[];
+  karten: Karteneintrag[];
+}
+const orte = lies<{ orte: Ort[] }>("orte.json").orte;
+/** Der Ort eines Raums: „riverton.pegelhaus“ → Riverton. */
+function ortVon(raum: string): Ort {
+  const ort = orte.find((o) => o.karten.some((k) => k.kennung === raum));
+  if (!ort) throw new Error(`Raum ${raum} fehlt in orte.json`);
+  return ort;
+}
 const { mf4Diner: DINER, mf4VillaWhitlock: HAUS, mf4Schule: SCHULE } = glasdaten.aussen;
 
 /** Mamas Festhalten in Akt 1 ist vorbei, Hector kennt den Helden, der Club auch (Alltag). */
@@ -43,10 +58,12 @@ function wach(
   stunde: number,
   variablen: Readonly<Record<string, unknown>> = ALLTAG,
 ): boolean {
+  const ort = ortVon(raum.raum);
+  const { figuren } = ort;
   const zuordnung = personenDerFiguren(figuren, ablaeufe);
   const fest = festgehaltene(figuren, zuordnung, new Set(), variablen, ablaeufe);
   const { hier, anderswo } = festAuf(ablaeufe, raum.raum, variablen);
-  const heim = nachtsheim(ORT, zuordnung, new Set(), variablen, ablaeufe, stunde);
+  const heim = nachtsheim(ort, zuordnung, new Set(), variablen, ablaeufe, stunde);
   for (const p of heim.frei) fest.delete(p);
   for (const p of hier) fest.add(p);
   for (const p of anderswo) fest.delete(p);
@@ -70,6 +87,36 @@ describe("istWach", () => {
     const abend = { ...ALLTAG, dinerLos: true, dinerAbendErlebt: false };
     expect(wach(HAUS, 20, abend)).toBe(false);
     expect(wach(DINER, 20, abend)).toBe(true);
+  });
+
+  it("Cedar Creek: Bibliothek bis 21 Uhr, der Waschsalon schließt um 16 Uhr", () => {
+    const { mf2Bibliothek, cc5Seiteneingang, mf2Waschsalon } = glasdaten.aussen;
+    expect([17, 20, 21, 23, 3].map((h) => wach(mf2Bibliothek, h, {}))).toEqual([
+      true,
+      true,
+      false,
+      false,
+      false,
+    ]);
+    expect(cc5Seiteneingang.raum).toBe(mf2Bibliothek.raum);
+    expect([15, 17, 20, 23].map((h) => wach(mf2Waschsalon, h, {}))).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  it("Riverton: Bahnhof die ganze Nacht, Schuppen und Wohnwagen nur mit der Geschichte", () => {
+    const h = glasdaten.aussen;
+    const alltag = { harlanGetroffen: true };
+    expect([17, 20, 23, 3].map((x) => wach(h.rv8Bahnhof, x, alltag))).not.toContain(false);
+    expect([20, 22].map((x) => wach(h.sa8LadenC, x, alltag))).toEqual([true, false]);
+    expect(wach(h.rv14Pegelhaus, 20, alltag)).toBe(true);
+    expect(wach(h.rv14Fahrradschuppen, 20, alltag)).toBe(false);
+    expect(wach(h.rv14Fahrradschuppen, 20, { ...alltag, schuppenOffen: true })).toBe(true);
+    expect(wach(h.rv5Wohnwagen, 20, alltag)).toBe(false);
+    expect(wach(h.rv5Wohnwagen, 20, { ...alltag, rivertonMontagGesehen: true })).toBe(true);
   });
 });
 
@@ -105,12 +152,74 @@ describe("Kinder nachts zu Hause (regeln/nachtsheim.ts)", () => {
   });
 });
 
+describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
+  const minute = (uhr: string) => Number(uhr.slice(0, 2)) * 60 + Number(uhr.slice(3));
+
+  it("brennt vom Morgen bis zum Abend, auch am dritten Spieltag, nachts nicht", () => {
+    const zeit = { an: "06:15", aus: "22:30" };
+    const am = (uhr: string) => hausBrennt(zeit, 2 * 24 * 60 + minute(uhr));
+    expect(["06:00", "06:15", "19:00", "22:15", "22:30", "03:00"].map(am)).toEqual([
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("geht zwischen 21:30 und 23 Uhr aus und ab 6 Uhr an, je Ort zu verschiedenen Zeiten", () => {
+    for (const haeuser of Object.values(wohnhauslicht.zeiten)) {
+      const zeiten = Object.values(haeuser);
+      for (const z of zeiten) {
+        expect(minute(z.aus)).toBeGreaterThanOrEqual(minute("21:30"));
+        expect(minute(z.aus)).toBeLessThanOrEqual(minute("23:00"));
+        expect(minute(z.an)).toBeGreaterThanOrEqual(minute("06:00"));
+        expect(minute(z.an)).toBeLessThanOrEqual(minute("07:00"));
+      }
+      expect(new Set(zeiten.map((z) => z.aus)).size).toBe(zeiten.length);
+    }
+  });
+
+  it("jedes Haus steht im Ort und hat Glasflächen; leere Häuser haben keine Zeiten", () => {
+    const inSzene = (ort: string): Set<string> => {
+      const datei = ortVon(`${ort}.aussen`).karten.find(
+        (k) => k.kennung === `${ort}.aussen`,
+      )?.datei;
+      const szene = lies<{ objekte: { moebel?: string }[] }>(
+        (datei ?? "").replace("karten/", "szenen/"),
+      );
+      return new Set(szene.objekte.map((o) => o.moebel ?? ""));
+    };
+    for (const [ort, haeuser] of Object.entries(wohnhauslicht.zeiten)) {
+      const da = inSzene(ort);
+      for (const name of Object.keys(haeuser)) {
+        expect(da.has(name), `${ort}: ${name}`).toBe(true);
+        expect(Object.keys(glasdaten.wohnhaeuser)).toContain(name);
+      }
+    }
+    for (const [ort, haeuser] of Object.entries(wohnhauslicht.dunkel))
+      for (const name of Object.keys(haeuser)) {
+        expect(inSzene(ort).has(name), `${ort}: ${name}`).toBe(true);
+        expect(Object.keys(glasdaten.wohnhaeuser)).not.toContain(name);
+      }
+  });
+});
+
 describe("fensterglas.json", () => {
-  it("die Personen stehen in der Szene ihres Raums", () => {
-    for (const { raum, personen } of [DINER, HAUS, SCHULE]) {
-      const datei = `szenen/${raum.replace("mapleFalls.", "maple-falls-")}.json`;
-      const namen = lies<{ figuren: { name: string }[] }>(datei).figuren.map((f) => f.name);
-      expect(namen).toEqual(expect.arrayContaining(personen));
+  it("die Personen stehen in einer Fassung ihres Raums und haben einen Tagesablauf", () => {
+    for (const { raum, personen } of Object.values(glasdaten.aussen)) {
+      const ort = ortVon(raum);
+      const karte = ort.karten.find((k) => k.kennung === raum);
+      const dateien = karte ? [karte.datei, ...Object.values(karte.zustaende ?? {})] : [];
+      const namen = dateien.flatMap((d) =>
+        lies<{ figuren?: { name: string }[] }>(d.replace("karten/", "szenen/")).figuren?.map(
+          (f) => f.name,
+        ),
+      );
+      expect(namen, raum).toEqual(expect.arrayContaining(personen));
+      const zuordnung = personenDerFiguren(ort.figuren, ablaeufe);
+      for (const p of personen) expect(zuordnung.has(p), `${raum}: ${p}`).toBe(true);
     }
   });
 });

@@ -55,7 +55,9 @@ function szeneMit(moebel: object = { name: "mf4Diner" }, rahmen = "") {
     scaleY: 1,
     getTopLeft: () => ({ x: 0, y: 0 }),
   };
-  gemerkte.liste = [{ moebel, bild: haus, zuschnitt: undefined, grund: 1 }];
+  gemerkte.liste = [
+    { moebel: { angabe: {}, ...moebel }, bild: haus, zuschnitt: undefined, grund: 1 },
+  ];
   const schicht = new Glasschicht(szene, 1, { breite: 500, hoehe: 500 });
   return { schicht, tweens, haus, bilder, scheibe: () => bilder[0]?.alpha };
 }
@@ -97,5 +99,14 @@ describe("Glasschicht", () => {
     expect(sichtbar()).toEqual([0, 0, 1]);
     haus.frame.name = `${name}Offen`;
     expect(sichtbar()).toEqual([0, 0, 0]);
+  });
+
+  it("hellt ein Schaufenster mit Waren nur auf, die Tür daneben leuchtet voll", () => {
+    const { schicht, bilder } = szeneMit({ name: "sa8LadenC" });
+    schicht.setzeWache(["riverton.spielwarenladen"]);
+    schicht.zeige(1, true);
+    const hell = bilder.map((b) => b.alpha).filter((a) => a > 0);
+    expect(Math.max(...hell)).toBe(1);
+    expect(Math.min(...hell)).toBeLessThan(0.5);
   });
 });

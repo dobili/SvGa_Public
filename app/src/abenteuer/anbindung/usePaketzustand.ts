@@ -5,10 +5,14 @@
  * Rolle im Gesamtbild: Startkarte, Hauptmenü und Startbild fragen, ob das Paket da ist (Bilder,
  * Einstieg in die Welt). Ohne Cache-Speicher (gesperrte Website-Daten) gilt das Paket als fehlend;
  * das Laden meldet dann seinen Fehler auf der Startkarte, statt dass die Prüfung ewig läuft.
+ * Scheitert das Laden einer neuen Fassung, liegt die alte noch vollständig auf dem Gerät
+ * (paketlader.ts löscht sie erst nach dem Laden der neuen): Dann bietet die Startkarte an, mit ihr
+ * weiterzuspielen (23.12.2026), auf demselben Weg wie ohne Netz; beim nächsten Öffnen lädt die neue.
  * Abhängigkeiten: dienste.ts (Paketzustand), schnittstelle/modul.ts, schnittstelle/paket.ts.
  */
 import { useEffect, useRef, useState } from "react";
 import type { Appdienste } from "../schnittstelle/modul";
+import { paketzustand } from "../paket/paketlader";
 import type { Paketzustand } from "../schnittstelle/paket";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { aktualisierePaketzustand } from "./dienste";
@@ -23,6 +27,13 @@ export interface Paketlage {
   readonly da: boolean;
   /** Lädt das Paket mit Fortschritt; Fehler landen im Zustand. */
   readonly lade: () => void;
+  /** Nach einem Ladefehler: weiter mit dem älteren Paket, das noch da ist. */
+  readonly spieleBisherige: () => void;
+}
+
+/** Liegt ein vollständiges Paket auf dem Gerät (auch ein älteres)? */
+function istDa(zustand: Paketzustand): boolean {
+  return zustand.art === "vorhanden" || zustand.art === "veraltet";
 }
 
 /** Der Paketzustand der Hülle; `stand` entscheidet, ob eine neue Version gleich lädt. */
@@ -47,9 +58,14 @@ export function usePaketzustand(dienste: Appdienste, stand: Abenteuerstand | nul
     dienste
       .ladePaket((geladen, gesamt) => setzeZustand({ art: "laedt", geladen, gesamt }))
       .then(() => aktualisierePaketzustand().then(setzeZustand))
-      .catch(() => {
+      .catch(async () => {
         const online = typeof navigator === "undefined" || navigator.onLine;
-        setzeZustand({ art: "fehler", grund: online ? "unbekannt" : "ohneNetz" });
+        const bisher = await paketzustand().catch((): Paketzustand => ({ art: "fehlt" }));
+        setzeZustand({
+          art: "fehler",
+          grund: online ? "unbekannt" : "ohneNetz",
+          ...(istDa(bisher) ? { bisher } : {}),
+        });
       });
   };
   // Neue Version des Spiels auf dem Server (Wunsch des Autors, 19.11.2026): mit Spielstand gleich
@@ -61,6 +77,9 @@ export function usePaketzustand(dienste: Appdienste, stand: Abenteuerstand | nul
     lade();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zustand, stand]);
-  const da = zustand.art === "vorhanden" || zustand.art === "veraltet";
-  return { zustand, setzeZustand, geprueft, da, lade };
+  const da = istDa(zustand);
+  const spieleBisherige = () => {
+    if (zustand.art === "fehler" && zustand.bisher) setzeZustand(zustand.bisher);
+  };
+  return { zustand, setzeZustand, geprueft, da, lade, spieleBisherige };
 }

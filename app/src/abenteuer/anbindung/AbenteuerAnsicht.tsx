@@ -346,6 +346,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
           figur={neueFigur}
           beiFigur={setzeNeueFigur}
           beiLaden={paket.lade}
+          beiBisheriger={paket.spieleBisherige}
           beiStart={neu || !stand ? starteNeu : () => einstieg.oeffneWelt(platzkennung(stand))}
           beiZurueck={
             ansicht === "neu" && plaetze.plaetze.length > 0

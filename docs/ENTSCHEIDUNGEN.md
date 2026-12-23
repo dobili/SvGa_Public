@@ -8,6 +8,8 @@ technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
 - Wunsch des Autors: Bei jedem Update von der Beta auf `main` zeigt die App eine stark zusammengefasste
   Übersicht, woran gearbeitet wurde, höchstens 8 Sätze, keine Einzelheiten.
+- Hintergrund: Es sind Bücher verkauft, also gibt es echte Leser. Die Ausnahme aus Regel 9 (Speicherformat
+  frei änderbar) ist damit erloschen; Lern- und Spielstände überstehen jede Version.
 - Umsetzung (App-Nebenchat, Zweig neuigkeiten): einmal nach dem Update, danach nachlesbar; Text je Fassung.
   Der Haupt-Chat schreibt den Text zu jedem Update und zeigt ihn dem Autor vorher.
 

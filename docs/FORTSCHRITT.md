@@ -1,4 +1,4 @@
-Stand: 23.12.2026 abends (Haupt-Chat): **0.4.23 in der Schlussprüfung, noch nicht auf beta** (beta 0.4.22, main 0.4.8).
+Stand: 23.12.2026 abends (Haupt-Chat): **0.4.23 auf beta** (main 0.4.8), geprüft: pytest 3348, vitest 6051, fünf Durchläufe (zwei nachts).
 Darin: Nachtruhe Akt 2, Dinge, die eine abwesende Person brauchen (Feld `braucht`, Prüfung `anwesenheit_dinge`),
 Rivale wartet an der Stahlbrücke bis 23 Uhr (S2); Paketladen mit Zeitgrenze, „Erneut versuchen“, „Mit der vorhandenen
 Fassung weiterspielen“, erster Besuch danach offline, Wolkenmeer nachts dunkel (S4); Zettel auf der Fähre,

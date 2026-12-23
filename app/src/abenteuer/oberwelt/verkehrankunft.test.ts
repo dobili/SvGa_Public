@@ -4,7 +4,8 @@
  * wenigen Sekunden an. „Abbrechen“ (fahreAb) lässt sie durchfahren.
  */
 import { describe, expect, it } from "vitest";
-import { ANFAHRT_FELDER, fahreAb, neuerVerkehr, schrittVerkehr, setzeZumHalt } from "./verkehr";
+import { ANFAHRT_FELDER } from "./einfahrt";
+import { fahreAb, neuerVerkehr, schrittVerkehr, setzeZumHalt } from "./verkehr";
 import { liesRouten, streckeZu, type Route } from "./verkehrsroute";
 
 /** Route des Fernbusses in Crossroads (crossroads-aussen.json, Stand 14.12.2026). */
@@ -47,9 +48,32 @@ describe("Story-Ankunft", () => {
     const halt = streckeZu(FERNBUS, FERNBUS.halt ?? { x: 0, y: 0 });
     expect(halt).toBeGreaterThan(100);
     const f = setzeZumHalt(v, FERNBUS, halt);
-    expect(f?.strecke).toBe(halt - ANFAHRT_FELDER - WAGEN);
+    expect(f?.strecke).toBe(halt - ANFAHRT_FELDER - WAGEN / 2);
     const dauer = sekundenBis(v, () => f?.tempo === 0 && f.strecke === halt);
     expect(dauer).toBeLessThan(6);
+  });
+
+  it("ein langer Zug fährt zügiger ein und bremst vor dem Halt", () => {
+    const ZUG = 26;
+    const v = neuerVerkehr(
+      [FERNBUS],
+      () => 0,
+      () => ZUG,
+    );
+    const f = setzeZumHalt(v, FERNBUS, 60);
+    const schnellste = f?.tempo ?? 0;
+    expect(schnellste).toBeGreaterThan(6);
+    let vorDemHalt = schnellste;
+    const dauer = sekundenBis(v, () => {
+      if (f && f.tempo > 0) vorDemHalt = f.tempo;
+      return f?.tempo === 0 && f.strecke === 60;
+    });
+    expect(dauer).toBeLessThan(5);
+    expect(vorDemHalt).toBeLessThan(5);
+    // Danach wieder das Tempo der Route.
+    if (f) fahreAb(f);
+    sekundenBis(v, () => false, 3);
+    expect(f?.tempo).toBe(FERNBUS.tempo);
   });
 
   it("kurze Route: beginnt am Anfang", () => {

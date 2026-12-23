@@ -30,8 +30,8 @@ Nachwirkung (seit 23.12.2026, Probelauf Akt 2): Eine Figur bleibt nach einem Ges
 es sie hingestellt hat. Ein dritter Durchgang geht ihren Dialog auch von diesen Feldern aus ab
 (_nachwirkung).
 
-Aussteigen (seit 23.12.2026, Probelauf Akt 3): ``#fahrzeug:ROUTE>ankunft>aus:X`` führt X danach vom Halt
-der Route (Szenenfeld ``verkehr``) zum Helden; auch dieser Weg zählt, dazu EINFAHRT_MS für die Anfahrt.
+Fahrzeuge (seit 23.12.2026): Ankunft und Weg nach dem Aussteigen misst gehdauer_fahrzeug.py mit der
+strengeren Grenze FAHRZEUG_GRENZE_MS.
 
 Seit dem Vorschlag des Autors (3.12.2026) begleitet die Kamera eine Figur, auf die „Weiter“ wartet
 (begleitkamera.ts); man sieht, dass noch etwas läuft. Deshalb ist Warten bis zwölf Sekunden
@@ -44,7 +44,8 @@ Dauertest: pipeline/tests/test_abenteuer_gehdauer.py („0 Befunde“).
 
 Aufruf: ``python -m pipeline.abenteuer.gehdauer [--alle]`` (Befunde und Hinweise; mit ``--alle`` auch Wege ab
 fünf Sekunden und Geprüftes).
-Abhängigkeiten: sichtbarkeit.py (Durchlauf und Lage), sichtbarkeit_karte.py, figurenort.py.
+Abhängigkeiten: sichtbarkeit.py (Durchlauf und Lage), sichtbarkeit_karte.py, figurenort.py,
+gehdauer_fahrzeug.py.
 """
 
 import json
@@ -52,12 +53,12 @@ import re
 import sys
 from collections import deque
 from dataclasses import dataclass
-from functools import lru_cache
 from pathlib import Path
 
 from pipeline.abenteuer import sichtbarkeit as sicht
 from pipeline.abenteuer.anwesenheit import lade_welt
 from pipeline.abenteuer.figurenort import DATEN, _fluss, lade_orte
+from pipeline.abenteuer.gehdauer_fahrzeug import AUSGESTIEGEN, FAHRZEUG_GRENZE_MS, aussteigen
 from pipeline.abenteuer.sichtbarkeit_karte import NACHBARN, Einstieg, Feld, Karte, heldfelder, lade_karten
 
 # Tempo der App (fuehrungsschicht.ts FIGUR_MS_JE_KACHEL, RENN_MS_JE_KACHEL; szene.ts TEMPO, KACHEL).
@@ -75,9 +76,6 @@ GRENZE_MS = 12000
 HINWEIS_MS = 8000
 # Mit --alle zeigt die Liste auch Wege ab dieser Dauer (zur Übersicht).
 UEBERSICHT_MS = 5000
-# Einfahrt eines Fahrzeugs der Geschichte bis zum Halt (fahrzeugregie.ts, gemessen am Morgenzug: 4 s).
-EINFAHRT_MS = 4000
-AUSSTEIGEN = re.compile(r"(\w+)>ankunft>aus:([\w,]+)(?:>zu:(\d+),(\d+))?")
 
 # Start einer Partie, Runde oder eines Simultans in einer Ink-Zeile.
 START = re.compile(r'beginne(?:Partie|Aufgaben|Simultan)\("([^"]+)"\)')
@@ -110,6 +108,11 @@ class Fund:
     def schluessel(self) -> str:
         """Kennung für GEPRUEFT: „Datei.Knoten:wer>ziel@Karte“."""
         return f"{self.datei}.{self.knoten}:{self.wer}>{self.ziel}@{self.karte}"
+
+    @property
+    def grenze(self) -> int:
+        """Ab so vielen ms ein Befund: Fahrzeugankünfte strenger als Wege."""
+        return FAHRZEUG_GRENZE_MS if self.ziel == AUSGESTIEGEN else GRENZE_MS
 
     def geprueft(self) -> str | None:
         """Der Grund aus GEPRUEFT, sonst None."""
@@ -151,35 +154,6 @@ def _ms_je_feld(wer: str, zusatz: list[str]) -> float:
     return RENN_MS_JE_FELD if "rennt" in zusatz else FIGUR_MS_JE_FELD
 
 
-@lru_cache(maxsize=1)
-def haltepunkte(daten: Path = DATEN) -> dict[tuple[str, str], Feld]:
-    """(Karte, Route) → Halt aus dem Szenenfeld ``verkehr``, erste Fassung mit dieser Route zuerst."""
-    punkte: dict[tuple[str, str], Feld] = {}
-    for ort in lade_orte(daten):
-        for karte in ort["karten"]:
-            for datei in [karte.get("datei"), *(karte.get("zustaende") or {}).values()]:
-                pfad = daten / "szenen" / Path(datei or "").name
-                if not datei or not pfad.exists():
-                    continue
-                for r in json.loads(pfad.read_text(encoding="utf-8")).get("verkehr") or []:
-                    if r.get("halt"):
-                        x, y = r["halt"][:2]
-                        punkte.setdefault((karte["kennung"], r["name"]), (round(x), round(y)))
-    return punkte
-
-
-def aussteigewege(lauf: sicht.Lauf, stand: sicht.Stand, wert: str):
-    """Wie wege_der_zeile für ``#fahrzeug:ROUTE>ankunft>aus:…``: vom Halt zum Helden (oder ``>zu:x,y``)."""
-    treffer = AUSSTEIGEN.fullmatch(wert)
-    halt = haltepunkte().get((lauf.karte.kennung, treffer[1])) if treffer else None
-    if halt is None or "held" in treffer[2].split(","):
-        return []
-    ziel = frozenset({(int(treffer[3]), int(treffer[4]))} if treffer[3] else stand.held)
-    felder = weglaenge(lauf.karte, frozenset({halt}), ziel)
-    ms = EINFAHRT_MS + round(felder * FIGUR_MS_JE_FELD * UMWEGFAKTOR)
-    return [(wer, "held", felder, ms) for wer in treffer[2].split(",")]
-
-
 def wege_der_zeile(lauf: sicht.Lauf, stand: sicht.Stand, tags: list[tuple[str, str]]):
     """(wer, Ziel, Felder, ms) für jeden wartenden Weg einer Zeile (``#gehe`` ohne ``nebenbei``)."""
     ergebnis = []
@@ -187,7 +161,11 @@ def wege_der_zeile(lauf: sicht.Lauf, stand: sicht.Stand, tags: list[tuple[str, s
     danach = sicht._bewege(lauf, stand, [t for t in tags if t[0] == "stelle"])
     for name, wert in tags:
         if name == "fahrzeug":
-            ergebnis += aussteigewege(lauf, danach, wert)
+            ergebnis += [
+                (wer, AUSGESTIEGEN, felder, einfahrt + round(felder * FIGUR_MS_JE_FELD * UMWEGFAKTOR))
+                for wer, start, ziel, einfahrt in aussteigen(lauf.karte.kennung, danach.held, wert)
+                for felder in [weglaenge(lauf.karte, start, ziel)]
+            ]
         if name != "gehe":
             continue
         for teil in wert.split(";"):
@@ -359,15 +337,15 @@ def _nachwirkung(karten, reihe, warten, enden, einmal) -> None:
 
 
 def befunde(wege: list[Fund] | None = None) -> list[Fund]:
-    """Wege ab GRENZE_MS ohne Grund in GEPRUEFT."""
+    """Wege ab ihrer Grenze (GRENZE_MS, Fahrzeuge FAHRZEUG_GRENZE_MS) ohne Grund in GEPRUEFT."""
     wege = alle_wege() if wege is None else wege
-    return [f for f in wege if f.ms >= GRENZE_MS and f.geprueft() is None]
+    return [f for f in wege if f.ms >= f.grenze and f.geprueft() is None]
 
 
 def hinweise(wege: list[Fund] | None = None) -> list[Fund]:
     """Wege zwischen HINWEIS_MS und GRENZE_MS: erträglich mit begleitender Kamera, aber lang."""
     wege = alle_wege() if wege is None else wege
-    return [f for f in wege if HINWEIS_MS <= f.ms < GRENZE_MS]
+    return [f for f in wege if HINWEIS_MS <= f.ms < f.grenze]
 
 
 def zeile_fuer(fund: Fund) -> str:
@@ -388,7 +366,8 @@ def main(argumente: list[str] | None = None) -> int:
         marke = "Befund   " if fund in offen else "Hinweis  " if fund in lang else "kurz     "
         print(("geprüft  " if fund.geprueft() else marke) + zeile_fuer(fund))
     print(
-        f"{len(offen)} Befunde (ab {GRENZE_MS // 1000} s), {len(lang)} Hinweise (ab {HINWEIS_MS // 1000} s)"
+        f"{len(offen)} Befunde (ab {GRENZE_MS // 1000} s, Fahrzeuge ab {FAHRZEUG_GRENZE_MS // 1000} s), "
+        f"{len(lang)} Hinweise (ab {HINWEIS_MS // 1000} s)"
     )
     return 1 if offen else 0
 

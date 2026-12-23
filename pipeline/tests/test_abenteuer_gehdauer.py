@@ -9,7 +9,7 @@ oder steht mit Grund in GEPRUEFT, „0 Befunde“; ab 8 s meldet das Werkzeug Hi
 
 from pathlib import Path
 
-from pipeline.abenteuer import gehdauer
+from pipeline.abenteuer import gehdauer, gehdauer_fahrzeug
 from pipeline.abenteuer.gehdauer import GEPRUEFT, GRENZE_MS, alle_wege, befunde, hinweise, weglaenge
 from pipeline.abenteuer.sichtbarkeit_karte import Karte
 
@@ -107,7 +107,7 @@ def test_figur_steht_noch_wo_ein_gespraech_sie_liess(monkeypatch):
 def test_aussteigen_zaehlt_vom_halt_bis_zum_helden():
     """Probelauf Akt 3 (23.12.2026): Mama lief vom Morgenzug durch die Stadt, und nichts meldete es."""
     kennung, route = "desertSprings.aussen", "morgenzug"
-    halt = gehdauer.haltepunkte()[(kennung, route)]
+    halt = gehdauer_fahrzeug.haltepunkte()[(kennung, route)]
     karte = Karte(kennung=kennung, ort="desertSprings", groesse=(60, 40))
     lauf = gehdauer.sicht.Lauf(karte, [], set(), {})
     nah = gehdauer.sicht.Stand(frozenset({(halt[0] + 3, halt[1] + 5)}), {})
@@ -115,3 +115,22 @@ def test_aussteigen_zaehlt_vom_halt_bis_zum_helden():
     tags = [("fahrzeug", f"{route}>ankunft>aus:mamaZug")]
     assert gehdauer.wege_der_zeile(lauf, nah, tags)[0][3] < GRENZE_MS
     assert gehdauer.wege_der_zeile(lauf, fern, tags)[0][3] >= GRENZE_MS
+
+
+def test_fahrzeugankunft_ueber_acht_sekunden_ist_ein_befund(monkeypatch):
+    """Befund aus dem Akt-4-Probelauf (23.12.2026): Lief {rivale} in Ghost Town vom Bus zum Grab, war
+    „Weiter“ 12 Sekunden gesperrt. Für Wege allein läge das noch unter der Grenze."""
+    from pipeline.abenteuer.inkfluss import lies
+
+    echt = gehdauer._fluss
+
+    def ohne_ziel(daten, datei):
+        if datei != "ghost-town-aussen":
+            return echt(daten, datei)
+        text = (INK / f"{datei}.ink").read_text(encoding="utf-8")
+        assert ">aus:victorBus>zu:50,24" in text
+        return lies(text.replace(">aus:victorBus>zu:50,24", ">aus:victorBus"))
+
+    monkeypatch.setattr(gehdauer, "_fluss", ohne_ziel)
+    offen = gehdauer.befunde()
+    assert [(f.wer, f.ziel) for f in offen] == [("victorBus", gehdauer.AUSGESTIEGEN)]

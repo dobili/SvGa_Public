@@ -9,7 +9,7 @@ from pathlib import Path
 from pipeline.abenteuer import aussehen as a
 
 # Stand 23.12.2026: gemeldet, die Texte folgen; nur senken.
-OBERGRENZE_OFFEN = 43
+OBERGRENZE_OFFEN = 3
 
 
 def test_keine_neuen_funde():

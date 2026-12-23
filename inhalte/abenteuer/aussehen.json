@@ -178,7 +178,7 @@
     },
     "bot-nele": {
       "beschreibung": "langes lockiges blondes Haar, rosa Oberteil, dunkle Hose",
-      "passt": ["haar", "hose"]
+      "passt": ["haar", "hose", "locken"]
     },
     "bot-oma-ilse": {
       "beschreibung": "weißer Dutt mit rosa Haarband, Brille, rosa Strickjacke",
@@ -188,6 +188,10 @@
     "bot-onkel-bernd": {
       "beschreibung": "Glatze, grauer Bart, einfarbig gelbes Hemd, dunkle Hose",
       "passt": ["bart", "glatze", "hemd", "hose"]
+    },
+    "bot-onkel-otto": {
+      "beschreibung": "graues Haar, hellgrünes Hemd; nur die Figur trägt Hut und Bart",
+      "passt": ["haar", "hemd"]
     },
     "bot-opa-heinz": {
       "beschreibung": "Halbglatze, weißer Bart, grüne Jacke, helles Hemd",

@@ -46,6 +46,7 @@ VAR verbotGesehen = false
 VAR junoFahrradGesehen = false
 VAR ausgangMapleFallsClubkampf = ""
 VAR junoAnDerSchultuer = false
+VAR schulVormittagGesehen = false
 VAR nadelRiverton = 0
 VAR einladungGesehen = false
 VAR ausgangMapleFallsErsteLektion = ""
@@ -131,10 +132,12 @@ Say yes. #sprecher:juno #stimmung:laechelt
 - She taps the notebook. #sprecher:erzaehler
 This is the club journal. Everything goes in here. #sprecher:juno #stimmung:laechelt
 You're going in too. How do you spell your name? #sprecher:juno #stimmung:laechelt
-{junoAnDerSchultuer:Room 12, ground floor. Come on, I'll take you.|After school, Room 12, ground floor. No excuses.} #sprecher:juno #stimmung:laechelt
+After school, Room 12, ground floor. No excuses. #sprecher:juno #stimmung:laechelt
 {not abschiedGesehen:
     A young lady with a journal and glitter. She will drag you everywhere. #sprecher:ambrose #stimmung:laechelt
 }
+// An der Schultür (schultuer) geht es gleich hinein: erst der Schulvormittag, dann der Clubraum.
+{junoAnDerSchultuer: -> schulvormittag}
 -> END
 
 // Die Schultür (Übergang „schule“, wenn: junoGetroffen oder clubBeigetreten). Warum: Das Treffen an
@@ -143,13 +146,25 @@ You're going in too. How do you spell your name? #sprecher:juno #stimmung:laeche
 // neben der Schule; Juno ruft, die Szene läuft von selbst, danach geht die Tür auf. Die App fragt
 // `wenn` nach dem Dialog mit den neuen Variablen (oberwelt/useDialogende.ts).
 === schultuer ===
-{junoGetroffen or clubBeigetreten: -> END}
+{clubBeigetreten or schulVormittagGesehen: -> END}
+{junoGetroffen: -> schulvormittag}
 // Wunsch des Autors (28.11.2026): Juno kommt herüber, die Kamera zeigt zuerst, wer ruft.
 Your hand is already on the school door when someone calls out from the bus stop next door. #sprecher:erzaehler #schwenk:juno
 You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 ~ junoAnDerSchultuer = true
 ~ angesprochen = true
 -> juno_trifft
+
+// Befund des Autors (23.12.2026, 0.4.22): Der Schulvormittag lief erst, als der Held schon im Clubraum
+// stand und der Coach ihn angesprochen hatte. Jetzt läuft er beim ersten Durchgehen der Tür nach dem
+// Gespräch mit Juno, noch vor dem Clubraum; die Uhr steht auf 14, bevor die Karte sich aufstellt. Der
+// Merker folgt erst am Ende: Wer mitten im Bild neu lädt, sieht es beim nächsten Durchgehen noch einmal.
+=== schulvormittag ===
+In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
+After the last period the school bell rings. #sprecher:erzaehler #klang:schulglocke #uhr:14
+~ schulVormittagGesehen = true
+-> END
 
 // Befund des Autors (20.12.2026 abends): Die Brücke lief auf der Landstraße, Juno sprach außer Bild.
 // Seitdem zählt sie nur auf mapleFalls.aussen (zeitbruecken.json „karte“); Juno kommt zum Helden.

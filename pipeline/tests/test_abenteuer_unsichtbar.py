@@ -20,15 +20,14 @@ from pipeline.abenteuer.unsichtbar import pruefe, pruefe_szene  # noqa: E402
 from pipeline.abenteuer.unsichtbar_geprueft import OFFEN  # noqa: E402
 
 PRIVAT = Path(os.environ.get("SVGA_PRIVAT", "."))
-OFFEN_HOECHSTENS = 5  # darf nur sinken
 
 
 def test_keine_unsichtbaren_gegenstaende():
     assert [b.text() for b in pruefe(PRIVAT)] == []
 
 
-def test_offene_liste_waechst_nicht():
-    assert len(OFFEN) <= OFFEN_HOECHSTENS
+def test_offene_liste_bleibt_leer():
+    assert OFFEN == {}
 
 
 def test_findet_die_zettel_unter_der_kajuete():

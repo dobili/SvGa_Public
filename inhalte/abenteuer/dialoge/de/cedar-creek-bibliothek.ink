@@ -280,7 +280,7 @@ Sie reicht dir die Nadel über das Brett. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Revanche, wenn ich ausgeschlafen bin.|Noch einmal, wenn du magst.} #sprecher:okafor #stimmung:laechelt
 // Ergebnis des Auswärtsspiels: Sam gewinnt, Juno spielt remis; mit einem Remis des Helden 2:1, sonst 2½:½.
 {bretterVerteilt:
-    Die anderen sind fertig und kommen an dein Brett. #sprecher:erzaehler #gehe:coachBibliothek>10,5;samBibliothek>9,5;dex>8,6;juno>12,10;mae>10,10
+    Die anderen sind fertig und kommen an dein Brett. #sprecher:erzaehler #gehe:coachBibliothek>9,6;samBibliothek>11,10;dex>8,6;juno>12,10;mae>10,10
     Gewonnen. Dex hat sich verrechnet. Einmal. #sprecher:sam #stimmung:laechelt
     Remis. Und meine Dame lebt noch! #sprecher:juno #stimmung:froh
     {ausgangCedarCreekClubkampf == "remis":Ein Sieg, zwei Remis. Zwei zu eins für Maple Falls.|Zwei Siege, ein Remis. Zweieinhalb zu einhalb für Maple Falls.} #sprecher:coachDelgado #stimmung:froh

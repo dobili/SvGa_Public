@@ -269,7 +269,7 @@ She hands you the pin across the board. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Rematch, once I've had some sleep.|Again, if you like.} #sprecher:okafor #stimmung:laechelt
 // Ergebnis des Auswärtsspiels: Sam gewinnt, Juno spielt remis; mit einem Remis des Helden 2:1, sonst 2½:½.
 {bretterVerteilt:
-    The others are finished and come over to your board. #sprecher:erzaehler #gehe:coachBibliothek>10,5;samBibliothek>9,5;dex>8,6;juno>12,10;mae>10,10
+    The others are finished and come over to your board. #sprecher:erzaehler #gehe:coachBibliothek>9,6;samBibliothek>11,10;dex>8,6;juno>12,10;mae>10,10
     Won. Dex miscounted. Once. #sprecher:sam #stimmung:laechelt
     Draw. And my queen's still alive! #sprecher:juno #stimmung:froh
     {ausgangCedarCreekClubkampf == "remis":One win, two draws. Two to one for Maple Falls.|Two wins, one draw. Two and a half to a half for Maple Falls.} #sprecher:coachDelgado #stimmung:froh

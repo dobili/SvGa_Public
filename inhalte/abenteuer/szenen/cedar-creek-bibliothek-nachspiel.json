@@ -322,13 +322,13 @@
   "figuren": [
     {
       "name": "coachBibliothek",
-      "feld": [10, 5],
-      "blick": "unten"
+      "feld": [9, 6],
+      "blick": "rechts"
     },
     {
       "name": "samBibliothek",
-      "feld": [9, 5],
-      "blick": "unten"
+      "feld": [11, 10],
+      "blick": "oben"
     },
     {
       "name": "okafor",

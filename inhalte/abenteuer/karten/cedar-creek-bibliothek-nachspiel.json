@@ -1221,8 +1221,8 @@
      "id": 11,
      "name": "coachBibliothek",
      "type": "figur",
-     "x": 160,
-     "y": 80,
+     "x": 144,
+     "y": 96,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1231,7 +1231,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "rechts"
       }
      ]
     },
@@ -1239,8 +1239,8 @@
      "id": 12,
      "name": "samBibliothek",
      "type": "figur",
-     "x": 144,
-     "y": 80,
+     "x": 176,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1249,7 +1249,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "oben"
       }
      ]
     },

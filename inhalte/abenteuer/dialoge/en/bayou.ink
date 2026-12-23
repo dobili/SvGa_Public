@@ -189,7 +189,7 @@ I'll take the box to the music house, that's where it belongs. You keep that one
 -> END
 
 === pepe_danach ===
-{~The box is in the music house now. Henri put it next to the piano.|My great-grandfather would've bought you a coffee. All I've got is water, but plenty of it.|Hear the frogs? They play too, just without a board.} #sprecher:pepe #stimmung:laechelt
+{~The box is in the music house now, nice and dry. Henri reads a page from it every evening.|My great-grandfather would've bought you a coffee. All I've got is water, but plenty of it.|Hear the frogs? They play too, just without a board.} #sprecher:pepe #stimmung:laechelt
 -> END
 
 === ereignis_hausboot ===

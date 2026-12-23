@@ -73,7 +73,7 @@ Das hat diese Woche noch niemand erraten. Hier, deine Münze. #sprecher:ike #sti
 === dolores_lieferung ===
 ~ lieferungAbgegeben = true
 Darlenes Kiste! Endlich Glühbirnen. #sprecher:dolores #stimmung:froh
-Die halbe Lichterkette war dunkel. #sprecher:dolores #stimmung:froh
+Meine letzte Ersatzbirne steckt seit gestern im Riesenrad. #sprecher:dolores #stimmung:froh
 Sag Darlene, die Zuckerwatte geht aufs Haus. Und für dich ist auch was drin. #sprecher:dolores #stimmung:laechelt
 -> END
 

@@ -215,8 +215,8 @@ Mrs. Albescu goes ahead into the shed. #sprecher:erzaehler #gehe:albescu>schuppe
 // Räder vor der Tür, D ein handgemaltes Schild.
 {
 - endeAkt3Gesehen:
-    A new sign hangs over the workshop, hand-painted: “Same-day repair”. #sprecher:erzaehler
     Mrs. Albescu waves a wrench. #sprecher:erzaehler
+    I painted a sign: “Same-day repair”. It's still drying. #sprecher:albescu #stimmung:froh
     Chain slipping? Come here. #sprecher:albescu #stimmung:froh
 - nadelIronwood > 0:
     In front of the workshop a bike stands upside down. Mrs. Albescu sits on a stool in front of it, turning the chain. #sprecher:erzaehler
